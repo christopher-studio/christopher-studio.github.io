@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HANDS — ASL Sign Basics · Christopher Studio</title>
-<meta name="description" content="Fifty famous ASL signs, each with a diagram (start hand, finish hand, movement arrow) and a breakdown into handshape, location and movement — with the ASL gloss and a Japanese meaning. Studio E of Christopher Studio.">
+<title>HANDS — Sign Language Streaming · Christopher Studio</title>
+<meta name="description" content="HANDS — a streaming home for sign-language video: ASL news, lessons, stories, signed music and comedy, plus JSL, a 50-sign ASL dictionary with diagrams, and a fingerspelling chart. Studio E of Christopher Studio.">
 <meta name="apple-mobile-web-app-title" content="HANDS">
 <style>
 :root{
@@ -110,15 +110,267 @@ footer .ja{display:block}
   .grid{grid-template-columns:1fr}
   .sign h2{font-size:24px}
 }
+
+/* ============ HANDS v3 — streaming platform layer ============ */
+:root{ --navh:64px; }
+body{padding-top:0}
+.topbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  min-height:var(--navh);padding:10px 0 12px;
+  background:linear-gradient(180deg, rgba(11,12,14,.97) 70%, rgba(11,12,14,.85));
+  border-bottom:2px solid var(--edge);
+}
+.topbar .back{flex:0 0 auto;padding:8px 13px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:24px;letter-spacing:.03em}
+.brand svg{flex:0 0 auto}
+.brand .e{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--rec);letter-spacing:.18em;align-self:flex-start;margin-top:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;
+  color:var(--dim);background:var(--rack);border:2px solid var(--edge);
+  border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;
+  transition:transform .18s var(--spring), color .15s, border-color .15s, background .15s;
+}
+.tab:active{transform:scale(.95)}
+.tab.on{color:var(--void);background:var(--amber);border-color:var(--amber)}
+.tab .ja{font-size:11px;letter-spacing:.02em}
+.navsearch{flex:1 1 170px;min-width:140px;display:flex}
+.navsearch input{
+  flex:1;font-family:inherit;font-size:15px;color:var(--bone);
+  background:var(--rack);border:2px solid var(--edge);border-radius:999px;
+  padding:10px 16px;outline:none;min-height:44px;
+}
+.navsearch input:focus{border-color:var(--amber)}
+.mylist-btn{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;
+  font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;
+  color:var(--bone);background:var(--rack);border:2px solid var(--edge);
+  border-radius:999px;padding:10px 16px;cursor:pointer;
+  transition:transform .18s var(--spring), border-color .15s;
+}
+.mylist-btn:active{transform:scale(.95)}
+.mylist-btn .n{color:var(--amber)}
+.view{display:none}
+.view.on{display:block}
+#view-dict .controls{top:calc(var(--navh) + 14px)}
+@media (max-width:700px){
+  .topbar{position:static}
+  #view-dict .controls{top:0}
+  .brand{font-size:21px}
+}
+/* hero */
+.hero{
+  position:relative;margin-top:18px;border:2px solid var(--edge);border-radius:var(--r-lg);
+  overflow:hidden;min-height:400px;display:flex;align-items:flex-end;
+  background:#000;
+}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(78deg, rgba(11,12,14,.94) 30%, rgba(11,12,14,.45) 62%, rgba(11,12,14,.08)), linear-gradient(0deg, rgba(11,12,14,.9), transparent 55%)}
+.hero .inner{position:relative;padding:26px clamp(16px,3.5vw,34px) 28px;max-width:640px}
+.hero .kick{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--amber)}
+.hero h2{font-size:clamp(28px,5.2vw,46px);font-weight:900;line-height:1.12;margin-top:9px}
+.hero p{margin-top:11px;font-size:15px;line-height:1.65;color:var(--bone)}
+.hero p .ja{display:block;margin-top:5px;font-size:13px;color:#CFC8B8;line-height:1.7}
+.hero .meta{margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--dim);display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.hero .acts{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;min-height:50px;
+  font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:.02em;
+  border-radius:999px;padding:12px 24px;cursor:pointer;border:2px solid transparent;
+  transition:transform .18s var(--spring), background .15s, border-color .15s;
+}
+.btn:active{transform:scale(.96)}
+.btn.play{background:var(--bone);color:var(--void)}
+.btn.ghost{background:rgba(237,232,220,.12);color:var(--bone);border-color:var(--edge)}
+.btn.ghost[aria-pressed="true"]{background:var(--amber);color:var(--void);border-color:var(--amber)}
+.badge{
+  display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;
+  border:1.5px solid var(--amber);color:var(--amber);border-radius:6px;padding:2.5px 7px;line-height:1.3;
+}
+.badge.cc{border-color:var(--dim);color:var(--bone)}
+/* rows */
+.vrow{margin-top:34px}
+.vrow h3{font-size:20px;font-weight:900;letter-spacing:.02em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vrow h3 .ja{font-size:13px;color:var(--dim);font-weight:700}
+.vrow h3 .cnt{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.12em}
+.track{
+  margin-top:13px;display:flex;gap:13px;overflow-x:auto;padding:4px 2px 14px;
+  scroll-snap-type:x proximity;scrollbar-width:thin;
+}
+.vcard{
+  flex:0 0 248px;scroll-snap-align:start;text-align:left;cursor:pointer;
+  background:linear-gradient(160deg, rgba(237,232,220,.065), rgba(237,232,220,.025));
+  border:2px solid var(--edge);border-radius:var(--r-md);padding:0;overflow:hidden;color:var(--bone);
+  font-family:inherit;transition:transform .18s var(--spring), border-color .15s;
+}
+.vcard:hover{border-color:var(--amber)}
+.vcard:active{transform:scale(.97)}
+.vcard .thumb{position:relative;aspect-ratio:16/9;background:#000}
+.vcard .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .dur{
+  position:absolute;right:7px;bottom:7px;background:rgba(11,12,14,.88);color:var(--bone);
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+  border-radius:6px;padding:2.5px 7px;
+}
+.vcard .body{padding:11px 13px 13px}
+.vcard .t{font-size:14.5px;font-weight:800;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.vcard .m{margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard .badges{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.vgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:14px}
+.vgrid .vcard{flex:none;width:100%}
+.sec-note{margin-top:8px;font-size:13px;color:var(--dim);line-height:1.7}
+.sec-note .ja{display:block}
+.mylist-empty{
+  margin-top:13px;border:2px dashed var(--edge);border-radius:var(--r-md);
+  padding:20px 18px;color:var(--dim);font-size:14px;line-height:1.7;
+}
+.mylist-empty .ja{display:block;font-size:12.5px}
+/* modal */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;
+  background:rgba(5,6,8,.82);padding:22px 12px;overflow-y:auto;
+}
+.modal.on{display:flex}
+.panel{
+  width:100%;max-width:880px;background:var(--coal);border:2px solid var(--edge);
+  border-radius:var(--r-lg);overflow:hidden;margin:auto 0;
+}
+.panel .frame{position:relative;aspect-ratio:16/9;background:#000}
+.panel .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.panel .pbody{padding:20px clamp(16px,3vw,28px) 24px}
+.panel h3{font-size:clamp(20px,3.4vw,27px);font-weight:900;line-height:1.3}
+.panel .meta{margin-top:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;color:var(--dim);display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.panel .desc{margin-top:13px;font-size:14.5px;line-height:1.7}
+.panel .desc .ja{display:block;margin-top:6px;font-size:13px;color:var(--dim);line-height:1.75}
+.panel .acts{margin-top:17px;display:flex;gap:10px;flex-wrap:wrap}
+.xbtn{
+  position:absolute;top:10px;right:10px;z-index:3;width:46px;height:46px;border-radius:50%;
+  background:rgba(11,12,14,.9);border:2px solid var(--edge);color:var(--bone);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.xbtn:active{transform:scale(.94)}
+.watchlink{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--amber)}
+/* fingerspelling */
+.finger-note{max-width:760px}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin-top:16px}
+.fcell{
+  border:2px solid var(--edge);border-radius:var(--r-md);padding:12px 8px 10px;text-align:center;
+  background:linear-gradient(160deg, rgba(237,232,220,.065), rgba(237,232,220,.025));
+}
+.fcell svg{width:100%;height:auto;display:block}
+.fcell .L{font-size:21px;font-weight:900;margin-top:7px;letter-spacing:.04em}
+.fcell .fnote{font-size:11px;color:var(--dim);line-height:1.5;margin-top:3px;min-height:2.9em}
+.fsec{margin-top:36px}
+.fsec h3{font-size:20px;font-weight:900}
+.fsec h3 .ja{font-size:13px;color:var(--dim);margin-left:9px}
+@media (max-width:560px){
+  .vcard{flex-basis:206px}
+  .hero{min-height:340px}
+}
 </style>
 </head>
 <body>
-
-<a class="back" href="../" aria-label="Back to the Christopher Studio entrance">
+<nav class="topbar" aria-label="HANDS">
+  <a class="back" href="../" aria-label="Back to the Christopher Studio entrance">
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12 H4 M10 5 L3 12 L10 19"/></svg>
   STUDIO
 </a>
+  <div class="brand">
+    <svg width="26" height="31" viewBox="0 0 52 62" aria-hidden="true"><g fill="#EDE8DC"><rect x="6" y="14" width="7.5" height="22" rx="3.75"/><rect x="15.5" y="7" width="7.5" height="29" rx="3.75"/><rect x="25" y="10" width="7.5" height="26" rx="3.75"/><rect x="34.5" y="16" width="7.5" height="20" rx="3.75"/><path d="M6 32 h36 v12 a14 14 0 0 1 -14 14 h-6 a16 16 0 0 1 -16 -16 z"/><rect x="0" y="34" width="8" height="17" rx="4" transform="rotate(38 4 42)"/></g></svg>
+    HANDS <span class="e">STUDIO E</span>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" class="tab on" data-view="home" role="tab" aria-selected="true">HOME <span class="ja" lang="ja">ホーム</span></button>
+    <button type="button" class="tab" data-view="dict" role="tab" aria-selected="false">DICTIONARY <span class="ja" lang="ja">辞典</span></button>
+    <button type="button" class="tab" data-view="finger" role="tab" aria-selected="false">FINGERSPELLING <span class="ja" lang="ja">指文字</span></button>
+  </div>
+  <div class="navsearch" role="search">
+    <input id="vsearch" type="search" placeholder="Search videos — try “news”, 「ニュース」…" aria-label="Search videos">
+  </div>
+  <button type="button" class="mylist-btn" id="mylistBtn" aria-label="Go to My List">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 3 h13 v18 l-6.5 -4.2 L6 21 z"/></svg>
+    MY LIST <span lang="ja">マイリスト</span> <span class="n" id="mylistCount">0</span>
+  </button>
+</nav>
 
+<section class="view on" id="view-home">
+  <div id="heroSlot"></div>
+  <div id="searchSlot" style="display:none">
+    <div class="vrow">
+      <h3>SEARCH RESULTS <span class="ja" lang="ja">検索結果</span> <span class="cnt" id="searchCount"></span></h3>
+      <div class="vgrid" id="searchGrid"></div>
+      <p class="empty" id="searchEmpty" style="display:none">No video matches that search yet.<br><span lang="ja">該当する動画はまだありません。</span></p>
+    </div>
+  </div>
+  <div id="browseSlot">
+    <div class="vrow" id="mylistRow" style="display:none">
+      <h3>MY LIST <span class="ja" lang="ja">マイリスト</span> <span class="cnt" id="mylistCnt"></span></h3>
+      <div class="track" id="mylistTrack"></div>
+    </div>
+    <div id="rowsSlot"></div>
+  </div>
+  <footer>
+    <b>Watching in sign language, first.</b> Every video here is signed — news, lessons, stories, music and comedy made by Deaf creators and sign-language channels, embedded from YouTube. The videos belong to their creators; HANDS is a doorway, not a copy.
+    <span class="ja" lang="ja">ここにある動画はすべて手話の動画です。ニュース、レッスン、物語、音楽、コメディ——ろうのクリエイターと手話チャンネルの作品を、YouTube の埋め込みで届けています。動画の権利は各クリエイターにあります。HANDS はコピーではなく、入口です。</span>
+    <span class="ja" lang="ja" style="margin-top:8px">Christopher Studio · Studio E — HANDS. New videos are added to the shelves over time.</span>
+  </footer>
+</section>
+
+<section class="view" id="view-finger">
+  <header>
+    <div class="kicker">STUDIO <span class="dot">E</span> · FINGERSPELLING · <span lang="ja">指文字</span></div>
+    <h1 style="font-size:clamp(32px,6vw,54px)">The ASL Alphabet <span lang="ja" style="font-size:.52em;color:var(--dim)">ASLの指文字</span></h1>
+    <p class="lede">One hand, twenty-six letters. Fingerspelling spells out names and words letter by letter — it is how new words enter the conversation.
+      <span class="ja" lang="ja">片手で26文字。指文字は名前や単語を1文字ずつ綴る方法で、新しい言葉が会話に入ってくる入口です。</span>
+    </p>
+    <div class="howto finger-note">
+      <b>SCHEMATICS, HONESTLY —</b> these drawings show the <i>shape idea</i> of each letter — which fingers are up, bent or folded — not the exact look of a real hand. Letters marked with an arrow move: <b>J</b> traces its own curve and <b>Z</b> draws a Z in the air. Japanese Sign Language has its own, different fingerspelling — this chart is ASL only.
+      <span class="ja" lang="ja">模式図の正直な注記：この図は「どの指が立って、曲がって、折れているか」という形の考え方を示すもので、本物の手の見た目そのものではありません。矢印つきの文字は動きます（J は曲線を描き、Z は空中に Z を書きます）。日本手話の指文字は別の体系で、この表は ASL 専用です。</span>
+    </div>
+  </header>
+  <div class="fsec">
+    <h3>A – Z <span class="ja" lang="ja">アルファベット</span></h3>
+    <div class="fgrid" id="alphaGrid"></div>
+  </div>
+  <div class="fsec">
+    <h3>NUMBERS 1 – 10 <span class="ja" lang="ja">数字</span></h3>
+    <p class="sec-note">Numbers 6–9 touch the thumb to one fingertip — pinky for 6, then ring, middle, index.<span class="ja" lang="ja">6〜9 は親指を指先に触れます（6＝小指、次に薬指、中指、人差し指の順）。</span></p>
+    <div class="fgrid" id="numGrid"></div>
+  </div>
+  <footer>
+    <b>Practice tip.</b> Learn your own name first — it is the word you will fingerspell most. Then the letters that look alike (M / N, K / P) side by side: the difference is the lesson.
+    <span class="ja" lang="ja">練習のコツ：まず自分の名前を覚えること。一番よく使う言葉だからです。次に、似ている文字（M と N、K と P）を並べて比べること——違いこそがレッスンです。</span>
+  </footer>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="panel">
+    <div class="frame">
+      <button type="button" class="xbtn" id="mClose" aria-label="Close player">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg>
+      </button>
+      <iframe id="mFrame" title="Video player" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="pbody">
+      <h3 id="mTitle"></h3>
+      <div class="meta" id="mMeta"></div>
+      <p class="desc" id="mDesc"></p>
+      <div class="acts">
+        <button type="button" class="btn ghost" id="mList" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 v14 M5 12 h14"/></svg>
+          <span id="mListLabel">ADD TO MY LIST</span>
+        </button>
+        <a class="btn ghost" id="mWatch" href="#" target="_blank" rel="noopener" style="text-decoration:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 h8 v8"/></svg>
+          WATCH ON YOUTUBE
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="view" id="view-dict">
 <header>
   <div class="kicker">STUDIO <span class="dot">E</span> · SIGN LANGUAGE · <span lang="ja">手話の部屋</span></div>
   <h1>HANDS
@@ -147,7 +399,7 @@ footer .ja{display:block}
   <span class="ja" lang="ja">模式図は「どこで・どちらへ動くか」を示す概略図で、本物の手の見た目そのものではありません。このページは学習の入口としての説明です。ASLにも地域差があり、最終的にはろうのサイナーの動画が一番確かな手本です。</span>
   <span class="ja" lang="ja" style="margin-top:8px">Christopher Studio · Studio E — HANDS. More signs are added to the list over time.</span>
 </footer>
-
+</section>
 <script>
 /* ================================================================
    THE SIGN LIST — this page is data-driven on purpose.
@@ -644,6 +896,387 @@ CATS.forEach(function(c){
 });
 searchEl.addEventListener("input", render);
 render();
+</script>
+<script>
+/* ================================================================
+HANDS v3 — the video shelves. Data-driven like SIGNS:
+to add a video, append ONE entry to VIDEOS (verify the ID first —
+it must be a real, public, embeddable YouTube video).
+id YouTube video ID
+t title (as published)
+ch channel name
+cat news | lessons | stories | music | comedy | jsl
+y year · dur "m:ss"
+lang "ASL" | "JSL" cc:1 when captions are confirmed
+hero:1 the featured video on the home screen
+d [EN, JA] one-line description, written for HANDS
+================================================================ */
+var VCATS = [
+["news", "ASL NEWS", "手話ニュース"],
+["lessons", "ASL LESSONS", "ASLレッスン"],
+["stories", "STORIES & KIDS", "ストーリー＆キッズ"],
+["music", "SIGNED MUSIC", "手話ソング"],
+["comedy", "COMEDY & TALK", "コメディ＆トーク"],
+["jsl", "JAPANESE SIGN LANGUAGE", "日本手話"]
+];
+var VIDEOS = [
+/* ---- hero ---- */
+{id:"fKUBNQc83sg", hero:1, cat:"music", t:"I See the Light (From “Tangled”) (ASL Version In Collaboration With Deaf West)", ch:"DisneyMusicVEVO", y:2023, dur:"3:23", lang:"ASL",
+d:["Disney's Tangled duet performed in ASL with Deaf West Theatre — a full signed production, not an overlay.", "ディズニー『塔の上のラプンツェル』のデュエットを、Deaf West Theatre と共に ASL で演じた本格的な手話ミュージカル映像。"]},
+/* ---- news ---- */
+{id:"mRYOO406pYA", cat:"news", t:"Preview of October 1 | Top Stories (Government shuts down)", ch:"The Daily Moth", y:2025, dur:"3:07", lang:"ASL",
+d:["The Daily Moth's daily ASL news briefing — the day's top stories, signed.", "The Daily Moth の毎日の ASL ニュース。その日のトップニュースを手話で。"]},
+{id:"ldIs6glGoXI", cat:"news", t:"Preview of February 18, 2026 | Top Stories", ch:"The Daily Moth", y:2026, dur:"2:27", lang:"ASL",
+d:["A Daily Moth top-stories roundup in ASL.", "The Daily Moth のトップニュースまとめ（ASL）。"]},
+{id:"_z1JU2ZyrX8", cat:"news", t:"CSD and Walmart team up to offer direct ASL customer support and create deaf jobs", ch:"The Daily Moth", y:2026, dur:"12:30", lang:"ASL",
+d:["A longer Daily Moth report: direct ASL customer support at Walmart, and what it means for Deaf jobs.", "Walmart の ASL 直接サポートと、ろう者の仕事への意味を追った Daily Moth の長編レポート。"]},
+{id:"s6ESeeuSJNw", cat:"news", t:"ICE detains 5-year-old boy", ch:"The Daily Moth", y:2026, dur:"2:50", lang:"ASL",
+d:["Daily Moth news report in ASL on a detention story that made national headlines.", "全国ニュースになった拘留の話題を伝える Daily Moth の ASL レポート。"]},
+{id:"8kACts6NmD4", cat:"news", t:"Strangers pull off dramatic rescue", ch:"Sign1News", y:2018, dur:"0:35", lang:"ASL",
+d:["A 35-second Sign1News clip: strangers pull off a dramatic rescue, reported in ASL.", "見知らぬ人同士の劇的な救出を伝える Sign1News の35秒ニュース（ASL）。"]},
+{id:"Nxwg9npYh_k", cat:"news", t:"Fox News apologizes for misleading NFL/Eagles tweet (ASL - 6.5.18)", ch:"Sign1News", y:2018, dur:"1:19", lang:"ASL",
+d:["Sign1News reports a network apology — sports news in ASL.", "放送局の謝罪を伝える Sign1News のスポーツニュース（ASL）。"]},
+{id:"BHsY7W63wSI", cat:"news", t:"ICYMI Justin Beiber battling Lyme Disease", ch:"Sign1News", y:2020, dur:"0:46", lang:"ASL",
+d:["Sign1News entertainment brief in ASL.", "Sign1News のエンタメ短報（ASL）。"]},
+/* ---- lessons ---- */
+{id:"DaMjr4AfYA0", cat:"lessons", t:"Learn Sign Language: Lesson 01 (ASL)", ch:"William Grant Vicars", y:2017, dur:"44:31", lang:"ASL",
+d:["Dr. Bill Vicars of Lifeprint — Lesson 1 of the most-used free ASL course on the internet.", "Lifeprint の Bill Vicars 博士による、ネットで最も使われている無料 ASL 講座の第1課。"]},
+{id:"U0qG639Vx-0", cat:"lessons", t:"Learn Sign Language: Lesson 02 (ASL)", ch:"William Grant Vicars", y:2018, dur:"39:16", lang:"ASL",
+d:["Lesson 2 with Dr. Bill and Jen — keep going from Lesson 1.", "Bill 博士と Jen による第2課。第1課の続きに。"]},
+{id:"ianCxd71xIo", cat:"lessons", t:"“100 Basic Signs” (American Sign Language)", ch:"William Grant Vicars", y:2013, dur:"24:15", lang:"ASL",
+d:["One hundred basic signs in one sitting — the classic Lifeprint vocabulary run-through.", "基本の100サインを一気に。Lifeprint の定番ボキャブラリー総ざらい。"]},
+{id:"ChiWKqGbxYc", cat:"lessons", t:"101 Most Searched ASL Phrases and Signs", ch:"William Grant Vicars", y:2025, dur:"30:44", lang:"ASL",
+d:["The phrases people search for most, signed and explained by Dr. Bill.", "よく検索されるフレーズとサイン101を Bill 博士が実演・解説。"]},
+{id:"uyW_BqHK-DM", cat:"lessons", t:"ASL Slang | 20+ Signs & Phrases | Pah! Bing! FSH!", ch:"Learn How to Sign", y:2023, dur:"10:01", lang:"ASL",
+d:["Sarah teaches the slang textbooks skip — PAH!, success signs and everyday expressions.", "教科書が飛ばすスラングを Sarah が教える回。PAH! など日常の表現が満載。"]},
+{id:"NdK97BAt3V0", cat:"lessons", t:"4 Rules for Having an ASL Conversation | Hearing and Deaf", ch:"Learn How to Sign", y:2024, dur:"11:55", lang:"ASL",
+d:["Four rules for real ASL conversation — eye contact, attention-getting, and Deaf cultural norms.", "実際の ASL 会話の4つのルール。アイコンタクトや注意の引き方など、ろう文化の作法も。"]},
+{id:"RhQvlq-mZtA", cat:"lessons", t:"Learn 40 conversational words and phrases for beginners in American Sign Language ASL", ch:"ASLMeredith", y:2016, dur:"7:56", lang:"ASL",
+d:["Meredith's beginner set: 40 conversational words and phrases to start talking.", "Meredith の初心者セット。会話のための40の単語とフレーズ。"]},
+{id:"w43Ug7vGGvY", cat:"lessons", t:"Learn ASL: How to Sign the Days of the Week in American Sign Language", ch:"ASLMeredith", y:2018, dur:"3:31", lang:"ASL",
+d:["Monday to Sunday in ASL — a short, clear Meredith lesson.", "月曜から日曜までを ASL で。Meredith の短く分かりやすいレッスン。"]},
+/* ---- stories & kids ---- */
+{id:"GIsIuMQqbXs", cat:"stories", t:"ASL Nook's Introduction", ch:"Sheena McFeely", y:2013, dur:"1:24", lang:"ASL",
+d:["Meet the ASL Nook family — the start of the beloved signed-story series for kids.", "子ども向け手話ストーリーの人気シリーズ「ASL Nook」の家族紹介。"]},
+{id:"8NqJiAu9W3Y", cat:"stories", t:"ASL Nook - Thanksgiving in ASL", ch:"Sheena McFeely", y:2013, dur:"2:39", lang:"ASL",
+d:["A Thanksgiving story signed for the whole family.", "家族みんなで観られる、感謝祭の手話ストーリー。"]},
+{id:"2YGVlCwNZn0", cat:"stories", t:"ASL Nook - Family Episode", ch:"Sheena McFeely", y:2015, dur:"3:56", lang:"ASL",
+d:["The ASL Nook family episode — family signs woven into a story.", "家族のサインを物語に織り込んだ ASL Nook の回。"]},
+{id:"WLs_wck1feg", cat:"stories", t:"ASL Nook - Zoo Animals", ch:"Sheena McFeely", y:2014, dur:"4:20", lang:"ASL",
+d:["Zoo animals in ASL, story-style, for young signers.", "動物園の動物たちを物語仕立てで。小さなサイナー向け。"]},
+{id:"59-GEV8cXe4", cat:"stories", t:"ASL Nook - Disney in ASL", ch:"Sheena McFeely", y:2014, dur:"6:17", lang:"ASL",
+d:["Disney favourites retold in ASL by the Nook family.", "ディズニーの人気者を Nook 家族が ASL で語り直す回。"]},
+{id:"L-3GxazfIw8", cat:"stories", t:"Deaf Awareness Month: “The Deaf Tree” ASL Story", ch:"Sorenson", y:2015, dur:"4:16", lang:"ASL",
+d:["“The Deaf Tree” — an original ASL story for Deaf Awareness Month.", "ろう啓発月間のためのオリジナル ASL ストーリー「The Deaf Tree」。"]},
+{id:"W_S1Xne_LZ4", cat:"stories", t:"“The Gingerbread Man”: ASL Storytelling", ch:"RMDSCO", y:2020, dur:"13:21", lang:"ASL",
+d:["The Gingerbread Man told in full ASL storytelling style — classifiers doing the running.", "ジンジャーブレッドマンを本格的な ASL ストーリーテリングで。類辞（classifier）が走ります。"]},
+{id:"TwPz10rrDt8", cat:"stories", t:"ASL Storytelling - How the Elephant got its Trunk", ch:"Statewide Outreach Center Videos", y:2020, dur:"3:59", lang:"ASL",
+d:["Kipling's Just So story — how the elephant got its trunk — in ASL.", "キプリングの「ぞうの鼻が長くなったわけ」を ASL で。"]},
+/* ---- signed music ---- */
+{id:"fFMCFXWbJrA", cat:"music", t:"“This is Me” The Greatest Showman - ASL", ch:"Sarah Tubert", y:2018, dur:"4:01", lang:"ASL",
+d:["Sarah Tubert's ASL performance of “This Is Me” — one of the most-shared signed songs ever.", "Sarah Tubert による「This Is Me」の ASL パフォーマンス。最もシェアされた手話ソングの一つ。"]},
+{id:"H3KSKS3TTbc", cat:"music", t:"Pharrell's “Happy” in ASL by Deaf Film Camp at CM7", ch:"CM7 Deaf Film Camp", y:2014, dur:"4:14", lang:"ASL",
+d:["Deaf Film Camp campers perform Pharrell's “Happy” entirely in ASL.", "Deaf Film Camp の参加者たちが Pharrell の「Happy」を全編 ASL で。"]},
+{id:"YBvRFdDGTM8", cat:"music", t:"Céline Dion - I'm Alive (ASL Video)", ch:"CelineDionVEVO", y:2024, dur:"3:32", lang:"ASL",
+d:["Céline Dion's official ASL video for “I'm Alive”.", "Céline Dion「I'm Alive」の公式 ASL ビデオ。"]},
+{id:"jBQIqmofcuc", cat:"music", t:"Shake it off ASL", ch:"Amber G Productions", y:2014, dur:"3:35", lang:"ASL",
+d:["Amber G's high-energy ASL cover of Taylor Swift's “Shake It Off”.", "Taylor Swift「Shake It Off」を Amber G がエネルギッシュに ASL カバー。"]},
+{id:"8JrfrkaKxqY", cat:"music", t:"Good Bye Earl ASL", ch:"Amber G Productions", y:2016, dur:"4:15", lang:"ASL",
+d:["The Chicks' “Goodbye Earl” as a full ASL story-performance.", "The Chicks「Goodbye Earl」を物語仕立ての ASL パフォーマンスで。"]},
+{id:"5LL7588WA_0", cat:"music", t:"Don't stop believing an ASL Cover of Journey", ch:"Amber G Productions", y:2016, dur:"4:10", lang:"ASL",
+d:["Journey's anthem, signed by Amber G.", "Journey のアンセムを Amber G が手話で。"]},
+{id:"jo4LL8M31eI", cat:"music", t:"This IS Me an ASL interpretation", ch:"Amber G Productions", y:2018, dur:"3:50", lang:"ASL",
+d:["Amber G's interpretation of “This Is Me” from The Greatest Showman.", "『グレイテスト・ショーマン』の「This Is Me」を Amber G が解釈。"]},
+/* ---- comedy & talk ---- */
+{id:"-GFMDRsb_Rk", cat:"comedy", t:"“Is our son Deaf?” - Keith Wann ASL Comedy", ch:"Keith Wann", y:2012, dur:"2:39", lang:"ASL",
+d:["CODA comedian Keith Wann's signature bit, performed in ASL.", "CODA コメディアン Keith Wann の代表ネタを ASL で。"]},
+{id:"Jj44gL2OQ3I", cat:"comedy", t:"If Deaf People Behave Like ASL Signs!", ch:"Deafies in Drag", y:2021, dur:"3:29", lang:"ASL",
+d:["Deafies in Drag act out what happens if people behaved the way signs look.", "「人がサインの見た目通りに振る舞ったら」を演じる Deafies in Drag のコント。"]},
+{id:"vjfMn2e0bEc", cat:"comedy", t:"Deaf 101: Walking Through", ch:"Deafies in Drag", y:2019, dur:"4:19", lang:"ASL",
+d:["Deaf 101 comedy: the everyday art of walking through a signed conversation.", "手話の会話の間を通り抜ける日常あるあるを笑いにした Deaf 101。"]},
+{id:"YnzLnArqLeQ", cat:"comedy", t:"Starducks' Sign Language Cafe", ch:"Deafies in Drag", y:2018, dur:"4:27", lang:"ASL",
+d:["A coffee-shop sketch flipped: at Starducks, signing is the house language.", "カフェのコントを反転させた一本。Starducks では手話が店の共通語。"]},
+{id:"2TbOA5sG6mQ", cat:"comedy", t:"Talking With Deaf People: Expectations vs. Reality", ch:"Sign Duo", y:2024, dur:"12:39", lang:"ASL",
+d:["Sign Duo on expectations vs. reality when hearing people talk with Deaf people.", "聴者がろう者と話すときの「期待 vs 現実」を Sign Duo が描く。"]},
+{id:"4K4OjRaKu9Y", cat:"comedy", t:"Alyson Urdahl - 2020 ASL StorySlam", ch:"Ex Fabula", y:2020, dur:"8:25", lang:"ASL",
+d:["A live ASL StorySlam performance — true stories, told signed, on stage.", "ASL StorySlam のライブ。実話をステージで手話で語る。"]},
+{id:"dmsqXwnqIw4", cat:"comedy", t:"Spoken Without Words: Poetry with ASL SLAM", ch:"Great Big Story", y:2017, dur:"2:52", lang:"ASL",
+d:["Great Big Story profiles ASL SLAM — poetry performed in sign, no voice needed.", "声なしで演じる詩、ASL SLAM を Great Big Story が紹介。"]},
+/* ---- JSL ---- */
+{id:"NH9UO_Jpgl4", cat:"jsl", t:"3分でサクッと！初心者必見！基本の単語30選！", ch:"しゅわしゅわ。", y:2022, dur:"2:35", lang:"JSL",
+d:["Thirty basic JSL words in three minutes — a fast first step into Japanese Sign Language.", "基本の日本手話30語を3分で。日本手話への速い第一歩。"]},
+{id:"HN7DTqzJGeo", cat:"jsl", t:"これから手話を始めようと考えている人が最初に覚えたい20の手話単語", ch:"Sign Lab.〜手話の世界の歩き方〜", y:2023, dur:"11:34", lang:"JSL",
+d:["Sign Lab's twenty words to learn first when starting JSL.", "日本手話を始める人が最初に覚えたい20語を Sign Lab が紹介。"]},
+{id:"XLtRiRClMyQ", cat:"jsl", t:"コミュニケーションの第一歩！あいさつの手話表現", ch:"こだYouTube手話サークル", y:2020, dur:"19:07", lang:"JSL",
+d:["Greetings in JSL — the first step of communication, taught slowly and clearly.", "あいさつの日本手話。コミュニケーションの第一歩をゆっくり丁寧に。"]},
+{id:"vrDh7ncU_ic", cat:"jsl", t:"手話入門、初心者向け", ch:"こだYouTube手話サークル", y:2020, dur:"12:09", lang:"JSL",
+d:["Learn the JSL fingerspelling chart — fifty sounds, one hand, a different system from ASL.", "日本手話の指文字を覚える回。50音を片手で表す、ASL とは別の体系。"]},
+{id:"i2252mjBtzY", cat:"jsl", t:"手話読み取り / 手話検定4級 / 日本手話", ch:"オンライン手話大学", y:2020, dur:"3:49", lang:"JSL", cc:1,
+d:["A three-minute JSL reading-comprehension drill from Online Sign Language University, with captions.", "オンライン手話大学の3分読み取りレッスン。字幕つき。"]},
+{id:"ZMRH46SMYPQ", cat:"jsl", t:"君が代（日本手話）演奏・字幕 Kimigayo in JSL (basic version)", ch:"君が代日本手話版", y:2021, dur:"1:10", lang:"JSL", cc:1,
+d:["Japan's national anthem performed in JSL, with captions.", "日本の国歌「君が代」を日本手話で。字幕つき。"]},
+{id:"bD6fIIpT7Q0", cat:"jsl", t:"JSL Sign language song 手話ソング ありがとう (w. subtitles)", ch:"oga Akita", y:2011, dur:"5:32", lang:"JSL", cc:1,
+d:["A gentle JSL sign-song of gratitude — “Arigatou” — with subtitles.", "感謝の手話ソング「ありがとう」を日本手話で。字幕つき。"]}
+];
+</script>
+<script>
+/* ---- platform logic ---- */
+var LS_KEY = "hands-mylist-v1";
+function loadList(){ try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; } catch(e){ return []; } }
+function saveList(a){ try { localStorage.setItem(LS_KEY, JSON.stringify(a)); } catch(e){} }
+var myList = loadList();
+function inList(id){ return myList.indexOf(id) !== -1; }
+function byId(id){ for (var i=0;i<VIDEOS.length;i++) if (VIDEOS[i].id===id) return VIDEOS[i]; return null; }
+function vcatLabel(id){ for (var i=0;i<VCATS.length;i++) if (VCATS[i][0]===id) return VCATS[i]; return [id,id,""]; }
+function badges(v){
+  var h = '<span class="badge">'+v.lang+'</span>';
+  if (v.cc) h += '<span class="badge cc">CC · <span lang="ja">字幕</span></span>';
+  return h;
+}
+function cardHTMLv(v){
+  return '<button type="button" class="vcard" data-vid="'+v.id+'" aria-label="'+esc(v.t)+'">' +
+    '<span class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg">' +
+    '<span class="dur">'+v.dur+'</span></span>' +
+    '<span class="body"><span class="t">'+esc(v.t)+'</span>' +
+    '<span class="m">'+esc(v.ch)+' · '+v.y+'</span>' +
+    '<span class="badges">'+badges(v)+'</span></span></button>';
+}
+function heroHTML(v){
+  return '<div class="hero">' +
+    '<img class="bg" alt="" src="https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg\'">' +
+    '<div class="shade"></div><div class="inner">' +
+    '<div class="kick">FEATURED · <span lang="ja">今日のおすすめ</span></div>' +
+    '<h2>'+esc(v.t)+'</h2>' +
+    '<p>'+esc(v.d[0])+'<span class="ja" lang="ja">'+esc(v.d[1])+'</span></p>' +
+    '<div class="meta"><span>'+esc(v.ch)+'</span><span>'+v.y+'</span><span>'+v.dur+'</span>'+badges(v)+'</div>' +
+    '<div class="acts">' +
+    '<button type="button" class="btn play" data-play="'+v.id+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5 v15 l13 -7.5 z"/></svg> PLAY <span lang="ja">再生</span></button>' +
+    '<button type="button" class="btn ghost" data-list="'+v.id+'" aria-pressed="'+inList(v.id)+'">' +
+    (inList(v.id)
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg> IN MY LIST <span lang="ja">追加済み</span>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5 v14 M5 12 h14"/></svg> MY LIST <span lang="ja">マイリスト</span>') +
+    '</button></div></div></div>';
+}
+function renderHome(){
+  var hero = null, i;
+  for (i=0;i<VIDEOS.length;i++) if (VIDEOS[i].hero) hero = VIDEOS[i];
+  document.getElementById("heroSlot").innerHTML = hero ? heroHTML(hero) : "";
+  var html = "";
+  VCATS.forEach(function(c){
+    var vs = VIDEOS.filter(function(v){ return v.cat===c[0]; });
+    if (!vs.length) return;
+    html += '<div class="vrow"><h3>'+c[1]+' <span class="ja" lang="ja">'+c[2]+'</span> <span class="cnt">'+vs.length+' VIDEOS</span></h3><div class="track">';
+    vs.forEach(function(v){ html += cardHTMLv(v); });
+    html += '</div></div>';
+  });
+  document.getElementById("rowsSlot").innerHTML = html;
+  renderMyRow();
+}
+function renderMyRow(){
+  var row = document.getElementById("mylistRow");
+  document.getElementById("mylistCount").textContent = myList.length;
+  if (!myList.length){ row.style.display = "none"; return; }
+  row.style.display = "";
+  document.getElementById("mylistCnt").textContent = myList.length + (myList.length===1 ? " VIDEO" : " VIDEOS");
+  var html = "";
+  myList.forEach(function(id){ var v = byId(id); if (v) html += cardHTMLv(v); });
+  document.getElementById("mylistTrack").innerHTML = html;
+}
+function toggleList(id){
+  var i = myList.indexOf(id);
+  if (i === -1) myList.push(id); else myList.splice(i,1);
+  saveList(myList);
+  renderHome();
+  if (currentVideo && currentVideo.id === id) syncModalListBtn();
+  runVideoSearch();
+}
+/* modal */
+var modal = document.getElementById("modal");
+var mFrame = document.getElementById("mFrame");
+var currentVideo = null;
+function openVideo(id){
+  var v = byId(id); if (!v) return;
+  currentVideo = v;
+  document.getElementById("mTitle").textContent = v.t;
+  var c = vcatLabel(v.cat);
+  document.getElementById("mMeta").innerHTML =
+    '<span>'+esc(v.ch)+'</span><span>'+v.y+'</span><span>'+v.dur+'</span><span>'+c[1]+' · <span lang="ja">'+c[2]+'</span></span>'+badges(v);
+  document.getElementById("mDesc").innerHTML = esc(v.d[0])+'<span class="ja" lang="ja">'+esc(v.d[1])+'</span>';
+  document.getElementById("mWatch").href = "https://www.youtube.com/watch?v="+v.id;
+  syncModalListBtn();
+  mFrame.src = "https://www.youtube.com/embed/"+v.id+"?autoplay=1&rel=0";
+  modal.classList.add("on");
+  document.getElementById("mClose").focus();
+}
+function syncModalListBtn(){
+  if (!currentVideo) return;
+  var on = inList(currentVideo.id);
+  var b = document.getElementById("mList");
+  b.setAttribute("aria-pressed", on ? "true" : "false");
+  document.getElementById("mListLabel").textContent = on ? "IN MY LIST — TAP TO REMOVE" : "ADD TO MY LIST";
+}
+function closeVideo(){
+  modal.classList.remove("on");
+  mFrame.src = "";
+  currentVideo = null;
+}
+document.getElementById("mClose").addEventListener("click", closeVideo);
+document.getElementById("mList").addEventListener("click", function(){ if (currentVideo) toggleList(currentVideo.id); });
+modal.addEventListener("click", function(e){ if (e.target === modal) closeVideo(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("on")) closeVideo(); });
+/* delegated clicks: cards, hero buttons */
+document.addEventListener("click", function(e){
+  var card = e.target.closest(".vcard");
+  if (card){ openVideo(card.getAttribute("data-vid")); return; }
+  var play = e.target.closest("[data-play]");
+  if (play){ openVideo(play.getAttribute("data-play")); return; }
+  var lb = e.target.closest("[data-list]");
+  if (lb){ toggleList(lb.getAttribute("data-list")); }
+});
+/* tabs */
+var tabBtns = document.querySelectorAll(".tab");
+function showView(name){
+  tabBtns.forEach(function(b){
+    var on = b.getAttribute("data-view") === name;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  ["home","dict","finger"].forEach(function(n){
+    document.getElementById("view-"+n).classList.toggle("on", n === name);
+  });
+  window.scrollTo(0,0);
+}
+tabBtns.forEach(function(b){ b.addEventListener("click", function(){ showView(b.getAttribute("data-view")); }); });
+document.getElementById("mylistBtn").addEventListener("click", function(){
+  showView("home");
+  var row = document.getElementById("mylistRow");
+  if (myList.length){ row.scrollIntoView({behavior:"smooth", block:"start"}); }
+});
+/* video search */
+var vsearchEl = document.getElementById("vsearch");
+function runVideoSearch(){
+  var q = (vsearchEl.value || "").trim().toLowerCase();
+  var slot = document.getElementById("searchSlot");
+  if (!q){
+    slot.style.display = "none";
+    document.getElementById("browseSlot").style.display = "";
+    document.getElementById("heroSlot").style.display = "";
+    return;
+  }
+  document.getElementById("browseSlot").style.display = "none";
+  document.getElementById("heroSlot").style.display = "none";
+  slot.style.display = "";
+  var hits = VIDEOS.filter(function(v){
+    var c = vcatLabel(v.cat);
+    var hay = (v.t+" "+v.ch+" "+v.lang+" "+c[1]+" "+c[2]+" "+v.d[0]+" "+v.d[1]).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+  document.getElementById("searchCount").textContent = hits.length + (hits.length===1 ? " VIDEO" : " VIDEOS");
+  document.getElementById("searchGrid").innerHTML = hits.map(cardHTMLv).join("");
+  document.getElementById("searchEmpty").style.display = hits.length ? "none" : "block";
+}
+vsearchEl.addEventListener("input", function(){
+  if (!document.getElementById("view-home").classList.contains("on")) showView("home");
+  runVideoSearch();
+});
+renderHome();
+
+/* ================================================================
+   FINGERSPELLING — schematic hand renderer.
+   Each letter is a recipe: f = [index, middle, ring, pinky] states
+   (2 = straight up, 1 = half-bent, 0 = folded), spread = fan the
+   raised fingers apart, th = thumb style, rot = whole-hand tilt,
+   plus special flags (ring = thumb-finger circle, cross = R,
+   oval = O, arrow = motion path for J / Z).
+   These are shape diagrams, not photographs — see the tab's note.
+   ================================================================ */
+function handSVG(cfg){
+  var A = "#E8A33D";
+  var s = '<svg viewBox="0 0 100 104" role="img" aria-label="Schematic hand for '+(cfg.label||"")+'">';
+  s += '<g transform="rotate('+(cfg.rot||0)+' 50 58)">';
+  /* thumb behind palm for tucked styles */
+  if (cfg.th === "tuck") s += '<rect x="30" y="66" width="9" height="20" rx="4.5" fill="'+A+'" transform="rotate(24 34 76)"/>';
+  /* palm */
+  s += '<rect x="31" y="54" width="38" height="38" rx="11" fill="'+A+'"/>';
+  /* fingers */
+  var xs = [37.5, 47.5, 57.5, 67.5];
+  var baseLen = [34, 38, 34, 26];
+  for (var i=0;i<4;i++){
+    var st = cfg.f[i], cx = xs[i];
+    var spread = (cfg.spread && st===2) ? (i-1.5)*5 : 0;
+    var fx = cx + spread;
+    if (st === 2){
+      s += '<rect x="'+(fx-4)+'" y="'+(58-baseLen[i])+'" width="8" height="'+baseLen[i]+'" rx="4" fill="'+A+'"/>';
+    } else if (st === 1){
+      s += '<rect x="'+(fx-4)+'" y="38" width="8" height="22" rx="4" fill="'+A+'"/>';
+      s += '<rect x="'+(fx-4)+'" y="34" width="15" height="8" rx="4" fill="'+A+'"/>';
+    } else {
+      s += '<rect x="'+(cx-4)+'" y="47" width="8" height="11" rx="4" fill="'+A+'"/>';
+    }
+  }
+  if (cfg.cross) s += '<path d="M40 22 L62 46 M62 22 L40 46" stroke="#0B0C0E" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>';
+  if (cfg.ring) s += '<circle cx="34" cy="26" r="10" fill="none" stroke="'+A+'" stroke-width="7"/>';
+  if (cfg.oval) s += '<circle cx="50" cy="42" r="21" fill="none" stroke="'+A+'" stroke-width="9"/>';
+  /* thumb styles (drawn over the palm) */
+  switch(cfg.th){
+    case "up":    s += '<rect x="22" y="42" width="9" height="30" rx="4.5" fill="'+A+'" transform="rotate(14 26 70)"/>'; break;
+    case "across":s += '<rect x="33" y="76" width="34" height="9" rx="4.5" fill="'+A+'" transform="rotate(-7 50 80)"/>'; break;
+    case "front": s += '<rect x="34" y="62" width="32" height="9" rx="4.5" fill="'+A+'" transform="rotate(-4 50 66)"/>'; break;
+    case "out":   s += '<rect x="8" y="52" width="26" height="9" rx="4.5" fill="'+A+'" transform="rotate(-12 20 56)"/>'; break;
+    case "peek":  s += '<rect x="45" y="40" width="9" height="20" rx="4.5" fill="'+A+'"/>'; break;
+    case "diag":  s += '<rect x="30" y="58" width="9" height="30" rx="4.5" fill="'+A+'" transform="rotate(-38 34 70)"/>'; break;
+  }
+  s += '</g>';
+  if (cfg.arrow) s += '<path d="'+cfg.arrow+'" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>';
+  s += '</svg>';
+  return s;
+}
+var ALPHA = [
+  ["A",{f:[0,0,0,0],th:"up"},"Thumb rests up along the fist."],
+  ["B",{f:[2,2,2,2],th:"across"},"Four fingers up together; thumb folds across the palm."],
+  ["C",{f:[1,1,1,1],th:"diag"},"Hand curves into a C — fingers and thumb both bent."],
+  ["D",{f:[2,0,0,0],th:"across"},"Index up; the other fingertips meet the thumb."],
+  ["E",{f:[0,0,0,0],th:"front"},"All fingers folded tight; thumb across the front."],
+  ["F",{f:[0,2,2,2],ring:1,th:"none"},"Thumb and index make a circle; three fingers up."],
+  ["G",{f:[2,0,0,0],th:"up",rot:-90},"Index points sideways, like pointing at the horizon."],
+  ["H",{f:[2,2,0,0],th:"tuck",rot:-90},"Index and middle together, pointing sideways."],
+  ["I",{f:[0,0,0,2],th:"across"},"Only the pinky stands."],
+  ["J",{f:[0,0,0,2],th:"across",arrow:"M78 62 q14 10 6 26 q-6 11 -20 10"},"I with motion — the pinky traces a J curve."],
+  ["K",{f:[2,2,0,0],spread:1,th:"peek"},"V with the thumb rising between the two fingers."],
+  ["L",{f:[2,0,0,0],th:"out"},"Index up, thumb out — an L shape."],
+  ["M",{f:[1,1,1,0],th:"tuck"},"Thumb tucked under three folded fingers."],
+  ["N",{f:[1,1,0,0],th:"tuck"},"Like M, but the thumb hides under two fingers."],
+  ["O",{f:[0,0,0,0],oval:1,th:"none"},"Fingertips meet the thumb — a round O."],
+  ["P",{f:[2,2,0,0],spread:1,th:"peek",rot:140},"K tipped downward — the fingers point at the floor."],
+  ["Q",{f:[2,0,0,0],th:"up",rot:168},"G pointing down."],
+  ["R",{f:[2,2,0,0],cross:1,th:"across"},"Index and middle crossed over each other."],
+  ["S",{f:[0,0,0,0],th:"front"},"A fist with the thumb lying across the fingers."],
+  ["T",{f:[0,0,0,0],th:"peek"},"Thumb peeks up between index and middle."],
+  ["U",{f:[2,2,0,0],th:"tuck"},"Index and middle up, held together."],
+  ["V",{f:[2,2,0,0],spread:1,th:"tuck"},"Index and middle up, spread into a V."],
+  ["W",{f:[2,2,2,0],spread:1,th:"diag"},"Three fingers up and spread."],
+  ["X",{f:[1,0,0,0],th:"across"},"Index bent into a hook; the rest folded."],
+  ["Y",{f:[0,0,0,2],th:"out"},"Thumb out and pinky up — the “hang loose” shape."],
+  ["Z",{f:[2,0,0,0],th:"across",arrow:"M22 16 H62 L26 46 H64"},"Index draws the letter Z in the air."]
+];
+var NUMS = [
+  ["1",{f:[2,0,0,0],th:"tuck"},"Index up alone."],
+  ["2",{f:[2,2,0,0],spread:1,th:"tuck"},"V for two."],
+  ["3",{f:[2,2,0,0],spread:1,th:"out"},"Thumb joins index and middle — three digits up."],
+  ["4",{f:[2,2,2,2],spread:1,th:"across"},"Four fingers up, thumb folded in."],
+  ["5",{f:[2,2,2,2],spread:1,th:"out"},"The whole hand open — all five."],
+  ["6",{f:[2,2,2,0],th:"diag",ring:0},"Pinky tip touches the thumb; three fingers up."],
+  ["7",{f:[2,2,0,2],th:"diag"},"Ring fingertip touches the thumb."],
+  ["8",{f:[2,0,2,2],th:"diag"},"Middle fingertip touches the thumb."],
+  ["9",{f:[0,2,2,2],th:"diag"},"Index fingertip touches the thumb — like F."],
+  ["10",{f:[0,0,0,0],th:"up"},"An A with the thumb up — give it a small shake."]
+];
+function fcell(pair){
+  var cfg = pair[1]; cfg.label = pair[0];
+  return '<div class="fcell">'+handSVG(cfg)+'<div class="L">'+pair[0]+'</div><div class="fnote">'+pair[2]+'</div></div>';
+}
+document.getElementById("alphaGrid").innerHTML = ALPHA.map(fcell).join("");
+document.getElementById("numGrid").innerHTML = NUMS.map(fcell).join("");
 </script>
 </body>
 </html>
