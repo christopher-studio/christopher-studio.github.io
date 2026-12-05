@@ -376,8 +376,8 @@ body{padding-top:0}
   <h1>HANDS
     <svg class="hand-glyph" width="52" height="62" viewBox="0 0 52 62" aria-hidden="true"><g fill="#EDE8DC"><rect x="6" y="14" width="7.5" height="22" rx="3.75"/><rect x="15.5" y="7" width="7.5" height="29" rx="3.75"/><rect x="25" y="10" width="7.5" height="26" rx="3.75"/><rect x="34.5" y="16" width="7.5" height="20" rx="3.75"/><path d="M6 32 h36 v12 a14 14 0 0 1 -14 14 h-6 a16 16 0 0 1 -16 -16 z"/><rect x="0" y="34" width="8" height="17" rx="4" transform="rotate(38 4 42)"/></g></svg>
   </h1>
-  <p class="lede">Fifty famous ASL signs, each with a diagram and a breakdown — the <b>handshape</b>, where it happens (<b>location</b>), and how it moves (<b>movement</b>). Each sign also carries its ASL gloss, the written form signers use.
-    <span class="ja" lang="ja">有名なASL（アメリカ手話）のサイン50個に、模式図と「手の形・位置・動き」の分解説明を付けました。各サインにはASLのグロス（手話の表記法）と日本語の意味つき。あとから追加していける作りになっています。</span>
+  <p class="lede">Fifty famous ASL signs, each with a diagram and a breakdown — the <b>handshape</b>, where it happens (<b>location</b>), and how it moves (<b>movement</b>). Each sign also carries its ASL gloss, the written form signers use. Plus three guests: the same “thank you” in <b>JSL</b>, <b>BSL</b> and <b>LSF</b> — because sign language is not one language.
+    <span class="ja" lang="ja">有名なASL（アメリカ手話）のサイン50個に、模式図と「手の形・位置・動き」の分解説明を付けました。各サインにはASLのグロス（手話の表記法）と日本語の意味つき。あとから追加していける作りになっています。加えて、日本手話（JSL）・イギリス手話（BSL）・フランス手話（LSF）の「ありがとう」3件も収録——手話は世界共通ではありません。</span>
   </p>
   <div class="howto">
     <b>HOW TO READ —</b> in each diagram the solid amber hand is the <b>start</b>, the outlined hand is the <b>finish</b>, and the arrow is the movement. Descriptions are written for a right-handed signer; mirror everything if your left hand leads. A sign is never just hands: eyebrows and mouth are grammar too (wh-questions like WHAT and WHERE are signed with furrowed brows and a slight head tilt).
@@ -823,7 +823,28 @@ var SIGNS = [
    place:["The bent hand starts above the waiting palm","曲げた手は手のひらの上から始める"],
    move:["Arc the bent hand down so its fingertips land in the open palm","弧を描いて下ろし、指先を開いた手のひらに着地させる"],
    cap:["BENT HAND ARCS INTO THE OPEN PALM","曲げた手が弧を描いて手のひらへ"],
-   fig:{h:[["palm",150,160,0.6,90,2],["claw",114,114,0.62,0,0],["claw",150,142,0.62,0,1]], a:["M124 98 Q146 106 149 124"]}}
+   fig:{h:[["palm",150,160,0.6,90,2],["claw",114,114,0.62,0,0],["claw",150,142,0.62,0,1]], a:["M124 98 Q146 106 149 124"]}},
+  {en:"ARIGATOU (JSL)", gloss:"ARIGATOU", ja:"ありがとう（日本手話）", cat:"greetings", lang:"JSL · 日本手話",
+   hand:["The right hand held vertically like a hand-sword (tegatana, little-finger edge down); the left hand waits flat below","右手は手刀（小指側を下にした縦の平手）。左手は下で平らに待つ"],
+   place:["The edge of the right hand rests on the back of the left hand, in front of the chest","右手の手刀を、胸の前で左手の甲の上に置く"],
+   move:["Raise the right hand straight up, with a small bow of the head","右手を真上に上げ、軽く頭を下げる"],
+   note:["From sumo: the winner's tegatana gesture over the prize money. Added for The Forgettable Words sign special.","由来は相撲。勝者が懸賞金の上で手刀を切る所作から。『残らない言葉たち』手話特別編のために追加。"],
+   cap:["HAND-SWORD ON THE LEFT HAND → RISES STRAIGHT UP","左手の甲に手刀 → 真上に上げる"],
+   fig:{h:[["palm",146,162,0.62,90,2],["palm",148,130,0.58,0,0],["palm",198,102,0.58,0,1]], a:["M222 122 L222 82"]}},
+  {en:"THANK YOU (BSL)", gloss:"THANK-YOU / PLEASE", ja:"ありがとう（イギリス手話）", cat:"greetings", lang:"BSL · BRITISH SIGN LANGUAGE",
+   hand:["A flat hand, fingers together","平手、指をそろえる"],
+   place:["Fingertips touch your chin","指先をあごに当てる"],
+   move:["Move the hand DOWN and away from you — not forward. The palm ends facing the person","手は前ではなく、下・外へ出す。手のひらは相手を向いて終わる"],
+   note:["The same sign often serves as PLEASE — the mouth pattern tells them apart. ASL's thank-you goes forward; BSL's goes down. Added for The Forgettable Words sign special.","PLEASE と同じサインの場合が多く、口の形で区別します。ASL が「前へ」なら BSL は「下へ」。『残らない言葉たち』手話特別編のために追加。"],
+   cap:["CHIN → DOWN AND AWAY","あご → 下・外へ"],
+   fig:{h:[["palm",150,110,0.62,0,0],["palm",202,166,0.7,34,1]], a:["M170 122 Q196 142 200 154"]}},
+  {en:"MERCI (LSF)", gloss:"MERCI", ja:"ありがとう（フランス手話）", cat:"greetings", lang:"LSF · LANGUE DES SIGNES FRANÇAISE",
+   hand:["A flat hand, fingers together, palm toward you","平手、指をそろえ、手のひらは自分向き"],
+   place:["Fingertips touch your chin","指先をあごに当てる"],
+   move:["Move the hand forward, toward the person you are thanking — with a smile; in LSF the face is part of the sign","感謝する相手に向けて前へ出す。笑顔つきで（LSF では表情もサインの一部）"],
+   note:["ASL's ancestor: in 1817 the French teacher Laurent Clerc carried LSF across the Atlantic — which is why the ASL and LSF thank-yous are nearly the same sign, and BSL's is not. Added for The Forgettable Words sign special.","ASL のご先祖。1817年にフランス人の教師ローラン・クレルクが LSF を大西洋の向こうへ運んだため、ASL と LSF の「ありがとう」はほぼ同じ形で、BSL だけが違います。『残らない言葉たち』手話特別編のために追加。"],
+   cap:["CHIN → FORWARD, TOWARD THE PERSON","あご → 相手に向けて前へ"],
+   fig:{h:[["palm",150,110,0.62,0,0],["palm",212,142,0.76,14,1]], a:["M170 122 Q196 130 204 138"]}}
 ];
 
 var grid = document.getElementById("grid");
@@ -846,7 +867,7 @@ function rowHTML(labEn, labJa, pair){
 function cardHTML(s, idx){
   var h = '<article class="sign" data-cat="'+s.cat+'">';
   h += '<span class="no">No.'+String(idx+1).padStart(2,"0")+'</span>';
-  h += '<div class="cat">'+catLabel(s.cat)+'</div>';
+  h += '<div class="cat">'+catLabel(s.cat)+(s.lang ? ' · '+esc(s.lang) : ' · ASL')+'</div>';
   h += '<h2>'+esc(s.en)+'</h2>';
   h += '<span class="gloss">GLOSS <b>'+esc(s.gloss)+'</b></span>';
   h += '<div class="ja-mean" lang="ja">'+esc(s.ja)+'</div>';
@@ -870,7 +891,7 @@ function render(){
   SIGNS.forEach(function(s, i){
     if (activeCat !== "all" && s.cat !== activeCat) return;
     if (q){
-      var hay = (s.en+" "+s.gloss+" "+s.ja+" "+s.hand[0]+" "+s.hand[1]).toLowerCase();
+      var hay = (s.en+" "+s.gloss+" "+s.ja+" "+(s.lang||"ASL")+" "+s.hand[0]+" "+s.hand[1]).toLowerCase();
       if (hay.indexOf(q) === -1) return;
     }
     html += cardHTML(s, i); shown++;
