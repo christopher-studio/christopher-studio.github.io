@@ -1111,6 +1111,18 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .fs-letter.swap{opacity:0;transform:translateY(6px)}
 .fs-hand{flex:1 1 auto;min-width:0}
 .fs-hand svg{width:100%;height:auto;display:block}
+/* HANDS readout column is height-driven (2026-12-06, Ryuichi capture):
+   the stage (118px, 104px small) is the hard bound and the hand —
+   fingerspelling or word sign — is fitted INSIDE it. Before this the
+   hand's height followed its width and the fist spilled past the
+   card's bottom edge. */
+.fs-side{height:100%;transition:width .35s ease}
+.fs-row{height:100%}
+.fs-hand{display:flex;align-items:center;justify-content:center;height:100%}
+#cardInE .fs-hand svg{width:100%;height:100%}
+/* word signs: the readout carries the whole word, set smaller */
+.fs-side.word{width:clamp(196px,24vw,264px)}
+.fs-letter.word{min-width:0;white-space:normal;line-height:1.05;font-size:var(--wfs,24px)}
 .mot-sweep{position:absolute;top:-10%;bottom:-10%;left:0;width:42%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,240,190,.22) 38%,rgba(255,240,190,.55) 50%,rgba(255,240,190,.22) 62%,transparent 100%);transform:translateX(-70%)}
 </style>
 <style id="studio-chrome-fix">
@@ -1442,7 +1454,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         </div>
 
         <div class="logo-stage st-e">
-          <div class="logo-box" data-logo="signs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-signs" role="img" aria-label="SIGNS — the letter I drawn as the ASL fingerspelling I hand: pinky raised, thumb across the folded fingers"><text x="56" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">S</text><g transform="translate(156,64) scale(1.6)"><g class="sg-hand"><path d="M-9 16 C-13 15.5 -14.5 10 -14.5 4 C-14.5 -1 -13 -4.5 -10.5 -5.5 C-9.5 -9.5 -6.5 -10.5 -5 -7.5 C-4 -11 -0.5 -11.8 0.8 -8.6 C2 -10.8 5.5 -10.2 6.2 -7.2 C6.8 -10 7.2 -14 7.6 -18 C8 -22.5 9.5 -25.5 11.8 -25.3 C14 -25 15 -21.5 14.8 -17 L14.2 -6 C14 0 13.5 6 12.5 10 C11.5 14 9 15.8 5 16 C0 16.8 -4 16.8 -9 16 Z" fill="#C77F1F"/><path d="M-11.5 -0.5 C-5 1.8 2 0.8 8.5 -2.8" stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M-11 5.5 C-4.5 7.6 3 6.6 9.5 2.6" stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M7.3 -12.8 Q11 -11.2 14.5 -13" stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/></g></g><text x="280" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">G</text><text x="392" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">N</text><text x="504" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">S</text></svg><div class="fs-side" aria-hidden="true"><div class="fs-row"><div class="fs-letter" id="fsLetter">S</div><div class="fs-hand" id="fsHand"></div></div></div></div>
+          <div class="logo-box" data-logo="signs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-signs" role="img" aria-label="SIGNS — in a loop, one letter at a time morphs into its own ASL fingerspelling hand and back, the hand travelling from S to S"><g class="wm-slot"><text class="wm-letter" x="56" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">S</text><g class="wm-handwrap" opacity="0"><g class="wm-handfit"><g transform="rotate(0 50 58)"><path d="M33 92 L31.5 62 C31 54 33.5 49 37.5 49.5 C38.5 46 42.5 45.2 44.5 48 C46 45 50.5 44.8 52 47.8 C53.5 45.2 58 45.2 59.5 48.2 C61 45.8 65.5 46.2 67 49.8 C69.5 51 71 55 70.8 62 L70 92 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/><path d="M34 60 Q38 63 42 60" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M44 60 Q48 63 52 60" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M54 60 Q58 63 62 60" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M63 60 Q67 63 71 60" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M43 52 L43 59" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M53 52 L53 59" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M62 52 L62 59" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M36 74 Q50 79 66 73" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M30.3 81.6 L62.8 57.4 Q69.0 56.6 67.2 62.6 L37.7 90.4 Q34.0 86.0 30.3 81.6 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/></g></g></g></g><g class="wm-slot"><text class="wm-letter" x="168" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">I</text><g class="wm-handwrap" opacity="0"><g class="wm-handfit"><g transform="rotate(0 50 58)"><path d="M31 92 L30.4 67 C30.1 58 33 53.4 39.5 52.6 L60.5 52.6 C67 53.4 69.9 58 69.6 67 L69 92 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/><path d="M35 70 Q47 65 57 69" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33.7 56 A4.3 4.085 0 0 1 42.3 56 Z" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M34.300000000000004 63.699999999999996 Q38 66.7 41.699999999999996 63.699999999999996" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M43.3 56 A4.7 4.465 0 0 1 52.7 56 Z" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M43.9 64.10000000000001 Q48 67.10000000000001 52.1 64.10000000000001" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M53.7 56 A4.3 4.085 0 0 1 62.3 56 Z" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M54.300000000000004 63.699999999999996 Q58 66.7 61.699999999999996 63.699999999999996" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M63.4 60 L63.791999999999994 36 Q64.192 31 67 31 Q69.808 31 70.20800000000001 36 L70.6 60 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/><path d="M64.2 40 Q67 42.4 69.8 40" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M64.2 48 Q67 50.4 69.8 48" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33.3 68.6 L62.0 61.7 Q68.0 63.4 64.0 68.3 L36.7 79.4 Q35.0 74.0 33.3 68.6 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/></g></g></g></g><g class="wm-slot"><text class="wm-letter" x="280" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">G</text><g class="wm-handwrap" opacity="0"><g class="wm-handfit"><g transform="rotate(-90 50 58)"><path d="M31 92 L30.4 67 C30.1 58 33 53.4 39.5 52.6 L60.5 52.6 C67 53.4 69.9 58 69.6 67 L69 92 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/><path d="M35 70 Q47 65 57 69" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33.5 60 L34.09 28 Q34.49 23 38 23 Q41.51 23 41.91 28 L42.5 60 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/><path d="M34.3 35 Q38 37.4 41.7 35" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M34.3 45 Q38 47.4 41.7 45" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M43.3 56 A4.7 4.465 0 0 1 52.7 56 Z" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M43.9 64.10000000000001 Q48 67.10000000000001 52.1 64.10000000000001" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M53.7 56 A4.3 4.085 0 0 1 62.3 56 Z" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M54.300000000000004 63.699999999999996 Q58 66.7 61.699999999999996 63.699999999999996" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M63.5 56 A3.5 3.3249999999999997 0 0 1 70.5 56 Z" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M64.1 62.9 Q67 65.9 69.9 62.9" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33.5 87 C27.5 80 23.8 66 24.3 50 C24.6 42.3 27.8 38.2 30.8 40.8 C33.8 43.4 34.1 50 34.2 58 C34.3 68 34.2 78 33.9 87 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/></g></g></g></g><g class="wm-slot"><text class="wm-letter" x="392" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">N</text><g class="wm-handwrap" opacity="0"><g class="wm-handfit"><g transform="rotate(0 50 58)"><path d="M31 92 L30.4 67 C30.1 58 33 53.4 39.5 52.6 L60.5 52.6 C67 53.4 69.9 58 69.6 67 L69 92 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/><path d="M35 70 Q47 65 57 69" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33.5 60 L33.5 43 Q33.5 38 38 38 Q42.5 38 42.5 43 L42.5 60 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="38" cy="42.6" rx="5.2" ry="11.5" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M34 48 Q38 52 42 48" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M34 55 Q38 58.5 42 55" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M43.3 60 L43.3 41 Q43.3 36 48 36 Q52.7 36 52.7 41 L52.7 60 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="48" cy="40.6" rx="5.4" ry="12.5" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M44 46 Q48 50 52 46" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M44 53 Q48 56.5 52 53" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M53.7 56 A4.3 4.085 0 0 1 62.3 56 Z" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M54.300000000000004 63.699999999999996 Q58 66.7 61.699999999999996 63.699999999999996" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M63.5 56 A3.5 3.3249999999999997 0 0 1 70.5 56 Z" fill="#C77F1F" stroke="#7A4E0E" stroke-width="1.2"/><path d="M64.1 62.9 Q67 65.9 69.9 62.9" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M42.5 92 C43 84.2 47 80.3 50 80.3 C53 80.3 57 84.2 57.5 92 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/></g></g></g></g><g class="wm-slot"><text class="wm-letter" x="504" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">S</text><g class="wm-handwrap" opacity="0"><g class="wm-handfit"><g transform="rotate(0 50 58)"><path d="M33 92 L31.5 62 C31 54 33.5 49 37.5 49.5 C38.5 46 42.5 45.2 44.5 48 C46 45 50.5 44.8 52 47.8 C53.5 45.2 58 45.2 59.5 48.2 C61 45.8 65.5 46.2 67 49.8 C69.5 51 71 55 70.8 62 L70 92 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/><path d="M34 60 Q38 63 42 60" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M44 60 Q48 63 52 60" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M54 60 Q58 63 62 60" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M63 60 Q67 63 71 60" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M43 52 L43 59" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M53 52 L53 59" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M62 52 L62 59" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M36 74 Q50 79 66 73" stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M30.3 81.6 L62.8 57.4 Q69.0 56.6 67.2 62.6 L37.7 90.4 Q34.0 86.0 30.3 81.6 Z" fill="#E8A33D" stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"/></g></g></g></g></svg><div class="fs-side" id="fsSide" aria-hidden="true"><div class="fs-row"><div class="fs-letter" id="fsLetter">S</div><div class="fs-hand" id="fsHand"></div></div></div></div>
         </div>
 
         <div class="tile-main">
@@ -3607,7 +3619,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     return frames[frames.length-1][1];
   }
   function phase(now, dur, off){ var p=((now/1000+(off||0))%dur+dur)%dur; return p/dur; }
-  var dbg = {brain:{}, photos:{}, nobel:{}, hands:{}};
+  var dbg = {brain:{}, photos:{}, nobel:{}, hands:{}, signs:{}};
   window.__mot = dbg;
 
   /* ---------- BRAIN A ---------- */
@@ -3682,6 +3694,9 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   var hBox = box("signs");
   var hStage = document.getElementById("fsHand");
   var hLetter = document.getElementById("fsLetter");
+  var hSide = document.getElementById("fsSide");
+  dbg.hands.mode = "spell";
+  dbg.hands.sign = "";
   var HA = "#E8A33D";
   var HSEAM = 'stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"';
   var HEDGE = 'stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"';
@@ -3854,10 +3869,424 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     hStage.innerHTML = s;
     dbg.hands.rot = hCur[48];
   }
+  /* ---------- HANDS: word signs from the dictionary ----------
+     Ported from the HANDS page itself (sign-language/index.html):
+     the same 53 fig recipes, the same glyph paths, the same motion
+     reader (spring travel along the recipe's own arrow, taps, rubs,
+     shape crossfades) — so what the card shows can never drift from
+     the dictionary. Presentation is adapted to this cream stage
+     only: the figure's taupe lines go one shade deeper, and the
+     solid hand takes the portal hand's own dark edge. Between
+     fingerspelling cycles the card plays one random dictionary
+     sign (never the same one twice in a row) and the readout at
+     the left carries the whole word while it plays. */
+  var HSIGNS = [{"en":"HELLO","fig":{"h":[["palm",106,46,0.62,0,0],["palm",56,66,0.62,-32,1]],"a":["M92 28 Q60 26 52 44"]}},{"en":"GOODBYE","fig":{"h":[["palm",104,54,0.62,0,0]],"k":[[128,30]],"t":[[146,36,"×2"]]}},{"en":"THANK YOU","fig":{"h":[["palm",150,110,0.62,0,0],["palm",216,152,0.78,18,1]],"a":["M170 122 Q198 134 206 144"],"t":[[192,104,"OUT"]]}},{"en":"PLEASE","fig":{"h":[["palm",150,142,0.66,90,0]],"a":["M174 140 A12 12 0 1 1 186 128"]}},{"en":"SORRY","fig":{"h":[["fist",150,140,0.95,0,0]],"a":["M174 140 A12 12 0 1 1 186 128"]}},{"en":"WELCOME","fig":{"h":[["palm",80,148,0.6,-18,0],["palm",128,158,0.6,8,1]],"a":["M94 132 Q114 124 126 136"]}},{"en":"GOOD","fig":{"h":[["palm",150,164,0.6,90,2],["palm",150,110,0.6,0,0],["palm",150,148,0.6,90,1]],"a":["M172 118 L172 138"]}},{"en":"BAD","fig":{"h":[["palm",150,110,0.6,0,0],["palm",204,138,0.6,165,1]],"a":["M168 114 Q192 118 198 128"]}},{"en":"NICE","fig":{"h":[["palm",152,156,0.6,90,2],["palm",126,142,0.6,90,0],["palm",184,142,0.6,90,1]],"a":["M142 128 L172 128"]}},{"en":"FINE","fig":{"h":[["palm",150,140,0.64,0,0]],"t":[[188,124,"×2"]]}},{"en":"HAPPY","fig":{"h":[["palm",150,146,0.66,0,0],["palm",150,106,0.66,0,1]],"a":["M126 132 Q118 114 126 100"],"t":[[188,96,"×2"]]}},{"en":"SAD","fig":{"h":[["palm",112,56,0.6,0,0],["palm",188,56,0.6,0,0],["palm",112,96,0.6,0,1],["palm",188,96,0.6,0,1]],"a":["M84 66 L84 88","M216 66 L216 88"]}},{"en":"LOVE","fig":{"h":[["fist",130,140,0.95,-18,0],["fist",170,140,0.95,18,0]]}},{"en":"LIKE","fig":{"h":[["palm",150,140,0.62,0,0],["pinch",202,116,0.95,0,1]],"a":["M168 128 Q186 120 194 114"]}},{"en":"ANGRY","fig":{"h":[["claw",150,84,0.72,0,0],["claw",150,52,0.8,0,1]],"a":["M178 76 Q186 60 178 48"]}},{"en":"TIRED","fig":{"h":[["palm",112,128,0.58,0,0],["palm",188,128,0.58,0,0],["palm",112,156,0.58,-28,1],["palm",188,156,0.58,28,1]],"a":["M84 136 L84 148","M216 136 L216 148"]}},{"en":"HUNGRY","fig":{"h":[["chand",150,104,0.85,0,0],["chand",150,164,0.85,0,1]],"a":["M176 112 L176 152"]}},{"en":"EXCITED","fig":{"h":[["palm",126,142,0.5,0,0],["palm",174,142,0.5,0,0],["palm",126,112,0.5,0,1],["palm",174,120,0.5,0,1]],"a":["M104 128 Q98 116 104 106","M196 128 Q202 118 196 110"]}},{"en":"FRIEND","fig":{"h":[["hook",136,132,0.85,90,0],["hook",164,132,0.85,-90,0]],"t":[[196,120,"×2"]]}},{"en":"FAMILY","fig":{"h":[["fhand",100,134,0.62,0,0],["fhand",200,134,0.62,0,0],["fhand",136,142,0.62,0,1],["fhand",164,142,0.62,0,1]],"a":["M112 116 Q126 122 132 132","M188 116 Q174 122 168 132"]}},{"en":"MOTHER","fig":{"h":[["palm",150,110,0.62,0,0]],"t":[[188,98,"×2"]]}},{"en":"FATHER","fig":{"h":[["palm",150,58,0.62,0,0]],"t":[[188,44,"×2"]]}},{"en":"TEACHER","fig":{"h":[["pinch",108,46,0.7,0,0],["pinch",192,46,0.7,0,0],["pinch",90,88,0.7,0,1],["pinch",210,88,0.7,0,1]],"a":["M100 62 Q88 72 88 80","M200 62 Q212 72 212 80"]}},{"en":"DEAF","fig":{"h":[["index",110,62,0.6,0,0],["index",130,80,0.6,0,1]],"a":["M116 70 Q124 76 128 78"]}},{"en":"EAT","fig":{"h":[["pinch",150,98,0.85,0,0]],"k":[[150,84]],"t":[[184,100,"×2"]]}},{"en":"DRINK","fig":{"h":[["chand",150,86,0.85,-14,0]],"a":["M176 62 Q190 74 182 90"]}},{"en":"GO","fig":{"h":[["index",112,124,0.62,90,0],["index",112,150,0.62,90,0],["index",180,124,0.62,90,1],["index",180,150,0.62,90,1]],"a":["M140 108 L168 108","M140 168 L168 168"]}},{"en":"COME","fig":{"h":[["index",184,124,0.62,90,0],["index",184,150,0.62,90,0],["index",120,124,0.62,90,1],["index",120,150,0.62,90,1]],"a":["M166 108 L138 108","M166 168 L138 168"]}},{"en":"HELP","fig":{"h":[["palm",150,158,0.6,90,2],["fist",150,132,0.95,0,0],["fist",150,98,0.95,0,1]],"a":["M190 124 L190 92"]}},{"en":"WANT","fig":{"h":[["claw",100,138,0.62,0,0],["claw",200,138,0.62,0,0],["claw",128,150,0.62,0,1],["claw",172,150,0.62,0,1]],"a":["M110 120 Q124 130 128 140","M190 120 Q176 130 172 140"]}},{"en":"NEED","fig":{"h":[["hook",150,124,0.9,0,0],["hook",150,152,0.9,0,1]],"a":["M178 130 L178 144"],"t":[[198,116,"×2"]]}},{"en":"KNOW","fig":{"h":[["palm",116,44,0.58,0,0]],"t":[[64,28,"×2"]]}},{"en":"UNDERSTAND","fig":{"h":[["hook",138,42,0.65,0,0],["index",148,20,0.6,0,1]],"a":["M160 32 Q166 24 162 14"]}},{"en":"LEARN","fig":{"h":[["palm",150,160,0.6,90,2],["pinch",150,132,0.75,0,0],["pinch",150,56,0.75,0,1]],"a":["M172 124 Q182 84 170 62"]}},{"en":"WHAT","fig":{"brows":1,"h":[["palm",102,148,0.58,-14,0],["palm",198,148,0.58,14,0]],"k":[[82,126],[218,126]]}},{"en":"WHERE","fig":{"brows":1,"h":[["index",114,88,0.66,0,0]],"k":[[114,52]]}},{"en":"WHEN","fig":{"brows":1,"h":[["index",164,100,0.66,0,0],["index",126,88,0.66,-38,1]],"a":["M118 64 Q136 42 158 54"]}},{"en":"WHO","fig":{"brows":1,"h":[["hook",150,108,0.85,0,0]],"t":[[188,96,"×2"]]}},{"en":"WHY","fig":{"brows":1,"h":[["palm",150,58,0.6,0,0],["palm",204,88,0.6,24,1]],"a":["M170 52 Q192 60 198 74"]}},{"en":"HOW","fig":{"brows":1,"h":[["fist",134,132,0.9,0,2],["fist",164,132,0.9,0,0],["palm",206,142,0.6,90,1]],"a":["M174 114 Q196 116 202 128"]}},{"en":"HOME","fig":{"h":[["pinch",132,76,0.78,0,0],["pinch",116,54,0.78,0,1]],"a":["M124 62 Q115 57 114 54"]}},{"en":"SCHOOL","fig":{"h":[["palm",150,160,0.6,90,2],["palm",150,132,0.6,90,0],["palm",150,147,0.6,90,1]],"a":["M188 126 L188 138"],"t":[[208,116,"×2"]]}},{"en":"WORK","fig":{"h":[["fist",136,150,0.95,0,2],["fist",136,124,0.95,0,0]],"a":["M172 116 L172 130"],"t":[[194,108,"×2"]]}},{"en":"TIME","fig":{"c":[[128,152,11]],"h":[["hook",128,124,0.85,180,0]],"t":[[162,114,"×2"]]}},{"en":"TODAY","fig":{"h":[["yhand",88,138,0.68,0,0],["yhand",212,138,0.68,0,0],["yhand",88,162,0.68,0,1],["yhand",212,162,0.68,0,1]],"a":["M56 144 L56 156","M244 144 L244 156"],"t":[[186,182,"×2"]]}},{"en":"NAME","fig":{"h":[["hhand",150,148,0.72,0,2],["hhand",150,128,0.72,0,0]],"a":["M190 120 L190 132"],"t":[[212,110,"×2"]]}},{"en":"SIGN","fig":{"h":[["index",120,144,0.66,0,0],["index",180,144,0.66,0,0]],"a":["M94 124 Q116 110 140 120","M160 172 Q182 182 206 168"]}},{"en":"BEAUTIFUL","fig":{"h":[["palm",150,58,0.68,0,0],["pinch",150,108,0.82,0,1]],"a":["M110 28 A46 46 0 1 1 190 28"]}},{"en":"MORE","fig":{"h":[["pinch",132,136,0.75,0,0],["pinch",168,136,0.75,0,0]],"a":["M114 120 Q126 126 130 132","M186 120 Q174 126 170 132"],"t":[[204,112,"×2"]]}},{"en":"AGAIN","fig":{"h":[["palm",150,160,0.6,90,2],["claw",114,114,0.62,0,0],["claw",150,142,0.62,0,1]],"a":["M124 98 Q146 106 149 124"]}},{"en":"ARIGATOU (JSL)","fig":{"h":[["palm",146,162,0.62,90,2],["palm",148,130,0.58,0,0],["palm",198,102,0.58,0,1]],"a":["M222 122 L222 82"]}},{"en":"THANK YOU (BSL)","fig":{"h":[["palm",150,110,0.62,0,0],["palm",202,166,0.7,34,1]],"a":["M170 122 Q196 142 200 154"]}},{"en":"MERCI (LSF)","fig":{"h":[["palm",150,110,0.62,0,0],["palm",212,142,0.76,14,1]],"a":["M170 122 Q196 130 204 138"]}}];
+  var HSOV = {"GOODBYE":{"type":"wave"},"FINE":{"type":"press"},"WHO":{"type":"nod"},"WHAT":{"type":"shake"},"WHERE":{"type":"shake","mag":5},"FRIEND":{"type":"swap"},"LOVE":{"type":"squeeze"},"DRINK":{"type":"tip"},"SIGN":{"type":"circles"},"MORE":{"type":"arrow"},"PLEASE":{"type":"orbit"},"SORRY":{"type":"orbit"},"BEAUTIFUL":{"type":"facecircle"},"EXCITED":{"type":"travel","alt":1},"SAD":{"type":"travel","slow":1},"TIME":{"type":"tap","dir":[0,1]},"UNDERSTAND":{"type":"travel","morphAt":0.45}};
+  function hsgGlyph(name, mode){
+    var fill = mode===0 ? "#E8A33D" : (mode===2 ? "#26272E" : "none");
+    var stroke = mode===0 ? "#7A4E0E" : (mode===2 ? "#A79F8E" : "#E8A33D");
+    var sw = mode===1 ? 2.4 : 1.8;
+    var seam = mode===1 ? "" : 'stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"';
+    var open = '<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round">';
+    var P = {
+      palm: "M-10 16 C-14 16 -16.5 12 -17 5 L-17 -2 C-21 -3.5 -24.5 -7.5 -25 -12.5 C-25.3 -16 -22 -17.5 -20.3 -14.8 C-18.3 -11.5 -16.8 -8.5 -16 -5.5 L-15.5 -21 C-15.5 -27 -14 -30 -11.8 -30 C-9.6 -30 -8.5 -27 -8.5 -22 L-8.2 -13.5 C-7.5 -20 -6.8 -28 -4 -30.5 C-1.5 -32.8 1 -31 1.2 -25 L1 -14 C1.8 -20 2.8 -27 5 -28.5 C7.5 -30 9.2 -27.5 9.2 -22 L9 -13.5 C9.8 -18 11.2 -22.5 13.5 -23 C16 -23.5 17.2 -21 17.2 -16 L17 4 C16.8 10 14.5 15 10.5 16 Z",
+      claw: "M-10 16 C-14 16 -16.5 12 -17 5 L-17 -2 C-21 -3.5 -24.5 -7.5 -25 -12.5 C-25.3 -16 -22 -17.5 -20.3 -14.8 C-18.3 -11.5 -16.8 -8.5 -16 -5.5 L-15.5 -13 C-15.8 -19 -14 -22.5 -11 -22.5 C-8 -22.5 -7.2 -18 -8.2 -12.8 C-8.6 -10 -7.5 -8.5 -6.2 -9.5 C-5.5 -15 -4.8 -21 -1.5 -22 C1.8 -22.8 3 -18.5 2 -13 C1.6 -10.5 3 -9 4.2 -10.2 C5 -15 5.8 -20 8.5 -20.5 C11.2 -21 12.2 -17 11.2 -12.5 C10.8 -10.2 12 -8.8 13 -9.8 C13.8 -14 14.5 -18 16 -18 C17.8 -18 18.2 -14.5 17.8 -11 L17 4 C16.8 10 14.5 15 10.5 16 Z",
+      fist: "M-9 15 C-13.5 14.5 -15 9 -15 3 C-18.5 1.5 -19.5 -3 -17.5 -7.5 C-16 -11 -12.5 -11.5 -11 -8 C-9.5 -12.5 -6 -13.5 -4.8 -10.5 C-3.8 -13.8 -0.5 -14.2 0.8 -11 C1.8 -14 5 -13.8 6 -11 C7.2 -13.2 10.5 -12.5 11.8 -9.5 C13.5 -6 14.5 -1 14.2 5 C14 11 11.5 14.5 7 15 C2 16 -4 16 -9 15 Z",
+      index:"M-7 15 C-11 14.5 -12.5 9 -12.5 4 C-15.5 2.5 -16 -2 -13.5 -4.5 C-11.5 -6.5 -9.5 -6 -8.5 -5 L-8 -24 C-8 -29.5 -5.5 -32 -3.8 -30.5 C-2 -29 -1.8 -25 -1.8 -20 L-1.5 -6 C0 -9.5 3 -10.5 4.5 -7.5 C6 -10 9.5 -9.5 10.8 -6.5 C12.5 -3.5 13 2 12.5 7 C12 12 9.5 14.5 6 15 C2 15.8 -3 15.8 -7 15 Z",
+      yhand:"M-9 14.5 C-13 14 -14.5 9 -14.5 3 C-19 1.5 -23.5 -1 -23 -5.5 C-22.7 -8.8 -18.5 -9.5 -15.8 -6 C-14 -4.5 -13.5 -7 -12.5 -8 C-10 -11 -6.5 -11.5 -5 -8.8 C-3.8 -11.2 -0.5 -11 0.8 -8.5 C2.5 -10.5 5.5 -9.8 6.8 -7 L8 -17 C8.3 -21.5 10 -24 12.3 -23.5 C14.6 -23 15.5 -20 15.3 -15 L14.5 3 C14 9 12 13.5 8 14.5 C3 15.5 -4 15.5 -9 14.5 Z",
+      hook: "M-8 15 C-12.5 14.5 -14 9 -14 3 C-14 0 -13 -3 -11 -5 L-10 -16 C-10 -22 -7.5 -25.5 -4 -25.5 C-0.5 -25.5 1.5 -22.5 0.8 -18.5 C0.3 -15.5 -2 -14 -3.8 -15.5 C-5.5 -16.8 -5.8 -13 -5 -9.5 C-3 -12 0 -12.8 1.5 -10.5 C3 -12.5 6 -12 7.2 -9.8 C9 -11.5 11.5 -9.5 12.2 -6 C13.5 -2 13.8 4 12.8 9 C12 13.5 9 15 5 15.5 C0 16 -4 16 -8 15 Z",
+      hhand:"M-13 12 C-17.5 11 -19.5 5 -19 -1 C-18.6 -6 -15 -9.5 -10.5 -9.5 L14 -8.5 C19 -8.5 22 -6.5 22 -3.8 C22 -1 19.5 0.8 14.5 1 L-8 2 C-6.5 4.5 -6.8 8 -9.5 10.5 C-10.8 11.8 -12 12.2 -13 12 Z",
+      pinch:"M0 17 C-11 17 -15.5 10 -15 1 C-14.6 -7 -9 -16.5 -3.5 -23.5 C-1.5 -26.5 1.5 -26.5 3.5 -23.5 C9 -16.5 14.6 -7 15 1 C15.5 10 11 17 0 17 Z",
+      chand:"M13.5 -18.5 C4 -24.5 -8 -23.5 -15 -15.5 C-22 -7.5 -22 6 -15.5 13.5 C-9.5 20.5 1 22.5 10.5 17.5 L5 8.5 C0.5 11 -5 9.8 -8.2 5.2 C-11.5 0.5 -11.3 -6.5 -8 -11 C-5 -15.2 0.5 -16.8 5.5 -14.5 Z",
+      fhand:"M-10 16 C-14 16 -16 12 -16.5 5 L-16 -3 C-16.8 -8.5 -15.6 -13.2 -12.9 -15.3 C-11.4 -16.6 -9.7 -16.7 -8.6 -16 C-7.9 -15.5 -8.3 -14 -9.4 -13 C-10.3 -12.2 -10.1 -10.4 -8.7 -9.7 C-7.7 -9.2 -6.7 -9.9 -6.8 -11 L-6 -24 C-6 -29.5 -3.5 -32 0 -30.5 C3 -29.5 3.2 -24 3 -15 C3.8 -21 5 -26.5 7.5 -27 C10 -27.5 11 -24 10.8 -19 L10.5 -12 C11.2 -16.5 12.5 -20.5 14.5 -20.5 C16.8 -20.5 17.5 -17.5 17.3 -13 L16.8 4 C16.5 10 14 15 10 16 Z"
+    };
+    switch(name){
+      case "palm": return open + '<path d="'+P.palm+'"/></g>';
+      case "claw": return open + '<path d="'+P.claw+'"/></g>';
+      case "fist": return open + '<path d="'+P.fist+'"/>' +
+        '<path d="M-12.5 0.5 Q0 5.5 12.5 -0.5" '+seam+'/><path d="M-12 7 Q0 11.5 11.5 5.5" '+seam+'/></g>';
+      case "index": return open + '<path d="'+P.index+'"/></g>';
+      case "yhand": return open + '<path d="'+P.yhand+'"/></g>';
+      case "hook": return open + '<path d="'+P.hook+'"/></g>';
+      case "pinch": return open + '<path d="'+P.pinch+'"/>' +
+        '<path d="M-6.5 -3 C-5 -10 -3 -17 -1.2 -22.5" '+seam+'/><path d="M6.5 -3 C5 -10 3 -17 1.2 -22.5" '+seam+'/><path d="M0 -6 C0 -12 0 -18 0 -22.5" '+seam+'/></g>';
+      case "hhand": return open + '<path d="'+P.hhand+'"/><path d="M-8 -3.4 L19.5 -3.6" '+seam+'/></g>';
+      case "chand": return open + '<path d="'+P.chand+'"/>' +
+        '<path d="M8.5 -16 C5.8 -12 5 -8.5 5.4 -4.5" '+seam+'/><path d="M6.8 11.5 C4.6 8.8 3.9 5.8 4.1 2.5" '+seam+'/></g>';
+      case "fhand": return open + '<path fill-rule="evenodd" d="'+P.fhand+' M-10.7 -15.6 C-9.7 -15.6 -9.1 -14.5 -9.1 -13.3 C-9.1 -12.1 -9.8 -11 -10.7 -11 C-11.6 -11 -12.3 -12.1 -12.3 -13.3 C-12.3 -14.5 -11.7 -15.6 -10.7 -15.6 Z"/></g>';
+    }
+    return "";
+  }
+  function hsgFigure(s){
+    var f = s.fig || {};
+    var reps = (f.t || []).some(function(t){ return String(t[2]).indexOf("×") > -1; }) ? 2 : 1;
+    var out = '<svg class="sg-fig" data-en="' + s.en + '" data-reps="' + reps + '" viewBox="0 0 300 190" role="img" aria-label="' + (window.__sgT ? window.__sgT('diagramFor') : 'Sign diagram for') + ' ' + s.en + '">';
+    out += '<defs><marker id="ah-'+s.en.replace(/\s/g,"")+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E8A33D"/></marker></defs>';
+    /* figure: head, face, neck, shoulders — nothing below the shoulders */
+    out += '<g fill="none" stroke="#8A8172" stroke-width="2.5">';
+    out += '<circle cx="150" cy="54" r="31"/>';
+    out += '<path d="M139 84 L139 102 M161 84 L161 102"/>';
+    out += '<path d="M50 186 C58 142 84 124 120 117 L180 117 C216 124 242 142 250 186"/>';
+    out += '</g>';
+    if (f.brows){
+      out += '<g stroke="#8A8172" stroke-width="2.5" stroke-linecap="round"><path d="M128 44 L142 49 M172 49 L186 44"/></g>';
+      out += '<circle cx="136" cy="56" r="2.4" fill="#8A8172"/><circle cx="164" cy="56" r="2.4" fill="#8A8172"/>';
+      out += '<path d="M142 72 L158 72" stroke="#8A8172" stroke-width="2.5" stroke-linecap="round"/>';
+    } else {
+      out += '<circle cx="138" cy="52" r="2.6" fill="#8A8172"/><circle cx="162" cy="52" r="2.6" fill="#8A8172"/>';
+      out += '<path d="M141 70 q9 5 18 0" fill="none" stroke="#8A8172" stroke-width="2.5"/>';
+    }
+    var mid = 'ah-' + s.en.replace(/\s/g,"");
+    (f.c || []).forEach(function(c){
+      out += '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="none" stroke="#8A8172" stroke-width="2.2"/>';
+    });
+    (f.a || []).forEach(function(d){
+      out += '<path class="sg-a" d="'+d+'" fill="none" stroke="#E8A33D" stroke-width="3" stroke-linecap="round" marker-end="url(#'+mid+')"/>';
+    });
+    (f.k || []).forEach(function(p){
+      out += '<g class="sg-k"><path d="M'+(p[0]-5)+' '+(p[1]-7)+' q-4 7 -1 13" fill="none" stroke="#E8A33D" stroke-width="2.6" stroke-linecap="round"/>';
+      out += '<path d="M'+(p[0]+5)+' '+(p[1]-7)+' q4 7 1 13" fill="none" stroke="#E8A33D" stroke-width="2.6" stroke-linecap="round"/></g>';
+    });
+    /* Hands. Mode 0 (start) hands are wrapped in an animator group (.sg-mv):
+       at rest the wrapper carries no transform, so the settled pose is the
+       canonical recipe byte-for-byte. Mode 1 (finish) hands stay as the
+       outline target (.sg-ghost). When a pair changes handshape mid-sign,
+       a solid finish-shape copy (.sg-morph, opacity 0) is added for the
+       animator to crossfade into at the end of the travel. */
+    var mvIdx = 0, ghIdx = 0;
+    var starts = (f.h || []).filter(function(h){ return (h[5]||0)===0; });
+    var fins   = (f.h || []).filter(function(h){ return h[5]===1; });
+    (f.h || []).forEach(function(h){
+      var tf = 'translate('+h[1]+' '+h[2]+') scale('+h[3]+') rotate('+(h[4]||0)+')';
+      var mode = h[5]||0;
+      if (mode === 0){
+        out += '<g class="sg-mv" data-mv="'+(mvIdx++)+'"><g transform="'+tf+'">' + hsgGlyph(h[0], 0) + '</g></g>';
+      } else if (mode === 1){
+        out += '<g class="sg-ghost" data-gh="'+(ghIdx++)+'"><g transform="'+tf+'">' + hsgGlyph(h[0], 1) + '</g></g>';
+      } else {
+        out += '<g class="sg-sup"><g transform="'+tf+'">' + hsgGlyph(h[0], 2) + '</g></g>';
+      }
+    });
+    starts.forEach(function(h, j){
+      var fin = fins[j];
+      if (fin && fin[0] !== h[0]){
+        var tf = 'translate('+fin[1]+' '+fin[2]+') scale('+fin[3]+') rotate('+(fin[4]||0)+')';
+        out += '<g class="sg-morph" data-morph="'+j+'" opacity="0"><g transform="'+tf+'">' + hsgGlyph(fin[0], 0) + '</g></g>';
+      }
+    });
+    (f.t || []).forEach(function(t){
+      out += '<text x="'+t[0]+'" y="'+t[1]+'" font-family="ui-monospace,Menlo,monospace" font-size="14" font-weight="700" fill="#E8A33D">'+t[2]+'</text>';
+    });
+    out += '</svg>';
+    return out;
+  }
+  function hsgClamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function hsgLerp(a,b,t){ return a+(b-a)*t; }
+  function hsgSmooth(t){ return t*t*(3-2*t); }
+  function hsgParseTF(str){
+    var m = /translate\((-?[\d.]+)[ ,]+(-?[\d.]+)\)\s*scale\((-?[\d.]+)\)\s*rotate\((-?[\d.]+)\)/.exec(str||"");
+    return m ? {x:+m[1], y:+m[2], s:+m[3], r:+m[4]} : {x:0,y:0,s:1,r:0};
+  }
+  /* SVG endpoint-to-centre conversion for an arc path (spec F.6.5),
+     so PLEASE / SORRY rub the exact circle their arrow draws. */
+  function hsgArcInfo(path){
+    var d = path.getAttribute("d") || "";
+    var mM = /M\s*(-?[\d.]+)[ ,]+(-?[\d.]+)/.exec(d);
+    var mA = /A\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+([01])\s+([01])\s+(-?[\d.]+)[ ,]+(-?[\d.]+)/.exec(d);
+    if (!mM || !mA) return null;
+    var x1=+mM[1], y1=+mM[2], rx=+mA[1], ry=+mA[2];
+    var laf=+mA[4], swf=+mA[5], x2=+mA[6], y2=+mA[7];
+    var dx=(x1-x2)/2, dy=(y1-y2)/2;
+    var lam=(dx*dx)/(rx*rx)+(dy*dy)/(ry*ry);
+    if (lam>1){ var sq=Math.sqrt(lam); rx*=sq; ry*=sq; }
+    var num=rx*rx*ry*ry - rx*rx*dy*dy - ry*ry*dx*dx;
+    var den=rx*rx*dy*dy + ry*ry*dx*dx;
+    var co = den ? Math.sqrt(Math.max(0, num/den)) : 0;
+    if (laf===swf) co=-co;
+    var cxp=co*rx*dy/ry, cyp=-co*ry*dx/rx;
+    var cx=cxp+(x1+x2)/2, cy=cyp+(y1+y2)/2;
+    return {cx:cx, cy:cy, x1:x1, y1:y1, sweep:swf,
+            a0:Math.atan2(y1-cy, x1-cx),
+            r:Math.hypot(x1-cx, y1-cy)};
+  }
+  function hsgBuildState(svg){
+    var en = svg.getAttribute("data-en") || "";
+    var ov = HSOV[en] || {};
+    var movers = [], ghosts = [], morphs = {};
+    svg.querySelectorAll(".sg-mv").forEach(function(el){
+      movers.push({el:el, from:hsgParseTF(el.firstChild.getAttribute("transform")), p:0, v:0});
+    });
+    svg.querySelectorAll(".sg-ghost").forEach(function(el){
+      ghosts.push(hsgParseTF(el.firstChild.getAttribute("transform")));
+    });
+    svg.querySelectorAll(".sg-morph").forEach(function(el){
+      morphs[el.getAttribute("data-morph")] = el;
+    });
+    movers.forEach(function(mv, j){
+      mv.to = ghosts[j] || null;
+      mv.morph = morphs[j] || null;
+      mv.morphAt = ov.morphAt || 0.72;
+    });
+    var sup = svg.querySelector(".sg-sup");
+    var supPos = sup ? hsgParseTF(sup.firstChild.getAttribute("transform")) : null;
+    var tick = svg.querySelector(".sg-k");
+    var arrows = Array.prototype.slice.call(svg.querySelectorAll(".sg-a"));
+    var type = ov.type;
+    if (!type) type = ghosts.length ? "travel" : "tap";
+    var tapTarget = ov.dir ? null : (supPos || {x:150, y:54});
+    return {
+      svg: svg, en: en, ov: ov, type: type, movers: movers,
+      arrows: arrows, tick: tick,
+      arc: (type==="orbit" && arrows.length) ? hsgArcInfo(arrows[0]) : null,
+      tapTarget: tapTarget,
+      reps: parseInt(svg.getAttribute("data-reps") || "1", 10),
+      T: ov.slow ? 5800 : 4300,
+      acc: 0
+    };
+  }
+  /* target travel phase u in [0,1]: out, back, (x reps), then rest */
+  function hsgTargetU(lt, T, reps){
+    var ph = hsgClamp((lt / T - 0.14) / 0.72, 0, 1);
+    if (ph <= 0 || ph >= 1) return 0;
+    var seg = ph * reps, k = Math.floor(seg), f = seg - k;
+    if (k >= reps) return 0;
+    return (k % 2 === 0) ? f : 1 - f;
+  }
+  /* bump envelope for taps / oscillations: reps smooth bumps */
+  function hsgBump(lt, T, reps){
+    var ph = hsgClamp((lt / T - 0.14) / 0.72, 0, 1);
+    if (ph <= 0 || ph >= 1) return 0;
+    return Math.abs(Math.sin(Math.PI * ph * reps));
+  }
+  function hsgWinEnv(lt, T){
+    var ph = hsgClamp((lt / T - 0.14) / 0.72, 0, 1);
+    return Math.sin(Math.PI * ph);
+  }
+  function hsgSetPose(mv, dx, dy, extraRot, extraScale){
+    if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05 && Math.abs(extraRot) < 0.05 && Math.abs(extraScale - 1) < 0.002){
+      if (mv.el.hasAttribute("transform")) mv.el.removeAttribute("transform");
+      return;
+    }
+    var cx = mv.from.x, cy = mv.from.y;
+    var t = "translate(" + dx.toFixed(2) + " " + dy.toFixed(2) + ")";
+    if (Math.abs(extraRot) > 0.05) t += " rotate(" + extraRot.toFixed(2) + " " + cx + " " + cy + ")";
+    if (Math.abs(extraScale - 1) > 0.002)
+      t += " translate(" + cx + " " + cy + ") scale(" + extraScale.toFixed(3) + ") translate(" + (-cx) + " " + (-cy) + ")";
+    mv.el.setAttribute("transform", t);
+  }
+  function hsgPoseTravel(st, mv, p){
+    var from = mv.from, to = mv.to;
+    var x, y;
+    var arrow = st.arrows.length ? st.arrows[Math.min(+mv.el.getAttribute("data-mv"), st.arrows.length - 1)] : null;
+    if (st.type === "facecircle"){
+      var C = {x:150, y:58}, R = 30, a0 = -Math.PI/2, a = a0 + (Math.PI * 1.72) * p;
+      x = from.x + (C.x + R*Math.cos(a)) - (C.x + R*Math.cos(a0));
+      y = from.y + (C.y + R*Math.sin(a)) - (C.y + R*Math.sin(a0));
+      var blend = hsgSmooth(hsgClamp((p - 0.78) / 0.22, 0, 1));
+      x = hsgLerp(x, to.x, blend); y = hsgLerp(y, to.y, blend);
+    } else if (arrow){
+      var L = arrow.getTotalLength();
+      var pt = arrow.getPointAtLength(L * p), p0 = arrow.getPointAtLength(0), p1 = arrow.getPointAtLength(L);
+      var estX = from.x + (p1.x - p0.x), estY = from.y + (p1.y - p0.y);
+      var corr = p * p;
+      x = from.x + (pt.x - p0.x) + (to.x - estX) * corr;
+      y = from.y + (pt.y - p0.y) + (to.y - estY) * corr;
+    } else {
+      x = hsgLerp(from.x, to.x, p); y = hsgLerp(from.y, to.y, p);
+      var dist = Math.hypot(to.x - from.x, to.y - from.y);
+      if (dist > 1){
+        var bulge = Math.sin(Math.PI * p) * Math.min(9, dist * 0.14);
+        x += (-(to.y - from.y) / dist) * bulge;
+        y += ((to.x - from.x) / dist) * bulge;
+      }
+    }
+    var rot = (to.r - from.r) * p;
+    var sc = Math.pow(to.s / from.s, p);
+    hsgSetPose(mv, x - from.x, y - from.y, rot, sc);
+    if (mv.morph){
+      var ma = hsgSmooth(hsgClamp((p - mv.morphAt) / (1 - mv.morphAt), 0, 1));
+      mv.el.setAttribute("opacity", (1 - ma).toFixed(3));
+      mv.morph.setAttribute("opacity", ma.toFixed(3));
+    }
+  }
+  /* one step of the dictionary motion reader for the mounted sign */
+  function hsgStep(st, dt){
+    st.acc += dt * 1000;
+    var lt = st.acc % st.T;
+    var type = st.type;
+    if (type === "travel" || type === "facecircle"){
+      st.movers.forEach(function(mv, j){
+        var ltj = st.ov.alt ? (lt + j * st.T / 2) % st.T : lt;
+        var u = hsgTargetU(ltj, st.T, st.reps);
+        var steps = 3, sdt = dt / steps;
+        for (var i = 0; i < steps; i++){
+          mv.v += (130 * (u - mv.p) - 15.5 * mv.v) * sdt;
+          mv.p += mv.v * sdt;
+        }
+        mv.p = hsgClamp(mv.p, -0.08, 1.08);
+        hsgPoseTravel(st, mv, hsgClamp(mv.p, 0, 1));
+      });
+      var moving = st.movers.some(function(mv){ return Math.abs(mv.v) > 0.25; });
+      st.arrows.forEach(function(a){ a.style.opacity = moving ? "1" : "0.55"; });
+    }
+    else if (type === "orbit"){
+      var ph = hsgClamp((lt / st.T - 0.14) / 0.72, 0, 1);
+      st.movers.forEach(function(mv){
+        if (!st.arc){ hsgSetPose(mv, 0, 0, 0, 1); return; }
+        var dirn = st.arc.sweep ? 1 : -1;
+        var a = st.arc.a0 + dirn * Math.PI * 4 * ph;
+        var nx = st.arc.cx + st.arc.r * Math.cos(a), ny = st.arc.cy + st.arc.r * Math.sin(a);
+        hsgSetPose(mv, nx - st.arc.x1, ny - st.arc.y1, 0, 1);
+      });
+    }
+    else if (type === "arrow"){
+      var u2 = hsgTargetU(lt, st.T, st.reps);
+      st.movers.forEach(function(mv, j){
+        var arrow = st.arrows[Math.min(j, st.arrows.length - 1)];
+        if (!arrow){ hsgSetPose(mv, 0, 0, 0, 1); return; }
+        var L = arrow.getTotalLength();
+        var pt = arrow.getPointAtLength(L * u2), p0 = arrow.getPointAtLength(0);
+        var ox = (pt.x - p0.x) * 0.85, oy = (pt.y - p0.y) * 0.85;
+        if (j >= st.arrows.length) ox = -ox;
+        hsgSetPose(mv, ox, oy, 0, 1);
+      });
+    }
+    else if (type === "circles"){
+      var phc = hsgClamp((lt / st.T - 0.14) / 0.72, 0, 1);
+      st.movers.forEach(function(mv, j){
+        var dirn = j % 2 ? -1 : 1;
+        var a = dirn * Math.PI * 2 * phc + j * Math.PI;
+        var ox = (Math.cos(a) - Math.cos(j * Math.PI)) * 11;
+        var oy = (Math.sin(a) - Math.sin(j * Math.PI)) * 11;
+        hsgSetPose(mv, ox, oy, 0, 1);
+      });
+    }
+    else if (type === "swap"){
+      var u3 = hsgTargetU(lt, st.T, 1);
+      if (st.movers.length === 2){
+        var A = st.movers[0], B = st.movers[1];
+        var arcY = -Math.sin(Math.PI * u3) * 8;
+        hsgSetPose(A, (B.from.x - A.from.x) * u3, (B.from.y - A.from.y) * u3 + arcY, (B.from.r - A.from.r) * u3, 1);
+        hsgSetPose(B, (A.from.x - B.from.x) * u3, (A.from.y - B.from.y) * u3 + arcY, (A.from.r - B.from.r) * u3, 1);
+      }
+    }
+    else if (type === "shake"){
+      var amt = Math.sin((lt / st.T) * Math.PI * 2 * st.reps * 1.5) * hsgWinEnv(lt, st.T);
+      st.movers.forEach(function(mv){ hsgSetPose(mv, amt * (st.ov.mag || 6), 0, amt * 2.2, 1); });
+      if (st.tick) st.tick.style.opacity = (0.45 + 0.55 * Math.abs(amt)).toFixed(2);
+    }
+    else if (type === "wave"){
+      var wv = Math.sin((lt / st.T) * Math.PI * 2 * st.reps) * hsgWinEnv(lt, st.T);
+      st.movers.forEach(function(mv){ hsgSetPose(mv, 0, -Math.abs(wv) * 3, wv * 13, 1); });
+      if (st.tick) st.tick.style.opacity = (0.45 + 0.55 * Math.abs(wv)).toFixed(2);
+    }
+    else if (type === "nod"){
+      var nd = hsgBump(lt, st.T, st.reps);
+      st.movers.forEach(function(mv){ hsgSetPose(mv, 0, nd * 2.5, nd * 16, 1); });
+    }
+    else if (type === "press"){
+      var pr = hsgBump(lt, st.T, st.reps);
+      st.movers.forEach(function(mv){ hsgSetPose(mv, 0, pr * 1.6, 0, 1 - pr * 0.07); });
+    }
+    else if (type === "tip"){
+      var tp = hsgTargetU(lt, st.T, 1);
+      st.movers.forEach(function(mv){ hsgSetPose(mv, tp * 3, -tp * 5, -tp * 30, 1); });
+    }
+    else if (type === "squeeze"){
+      var sq = hsgBump(lt, st.T, 2);
+      st.movers.forEach(function(mv){
+        var inw = (mv.from.x < 150 ? 1 : -1) * 3.2 * sq;
+        hsgSetPose(mv, inw, 0, 0, 1 + sq * 0.055);
+      });
+    }
+    else { /* tap */
+      var ta = hsgBump(lt, st.T, st.reps);
+      st.movers.forEach(function(mv){
+        var dx, dy;
+        if (st.ov.dir){ dx = st.ov.dir[0]; dy = st.ov.dir[1]; }
+        else {
+          var tx = st.tapTarget.x - mv.from.x, ty = st.tapTarget.y - mv.from.y;
+          var d = Math.hypot(tx, ty) || 1;
+          var mag = hsgClamp(d * 0.4, 4, 11);
+          dx = tx / d * mag; dy = ty / d * mag;
+          hsgSetPose(mv, dx * ta, dy * ta, 0, 1);
+          return;
+        }
+        hsgSetPose(mv, dx * 8 * ta, dy * 8 * ta, 0, 1);
+      });
+      if (st.tick) st.tick.style.opacity = (0.35 + 0.65 * ta).toFixed(2);
+    }
+  }
+  /* the slot machine: fingerspelling S-I-G-N-S, then one word sign */
+  var hMode = "spell", hSignState = null, hSignTime = 0, hSignDur = 5.6, hLastSign = -1;
+  function hWordSize(lines){
+    var L = 0;
+    for (var i = 0; i < lines.length; i++) L = Math.max(L, lines[i].length);
+    return L <= 4 ? 30 : L === 5 ? 27 : L === 6 ? 24 : L === 7 ? 22 : L === 8 ? 20 : 18;
+  }
+  function hSwapText(html){
+    if (!hLetter) return;
+    hLetter.classList.add("swap");
+    setTimeout(function(){
+      hLetter.innerHTML = html;
+      hLetter.classList.remove("swap");
+    }, 190);
+  }
+  function hEnterSign(){
+    if (!hStage || HSIGNS.length < 2) return false;
+    var idx = hLastSign;
+    while (idx === hLastSign) idx = Math.floor(Math.random() * HSIGNS.length);
+    hLastSign = idx;
+    var s = HSIGNS[idx];
+    hStage.innerHTML = hsgFigure(s);
+    var svg = hStage.querySelector("svg");
+    if (!svg) return false;
+    hSignState = hsgBuildState(svg);
+    hSignDur = hSignState.T / 1000 + 1.3;
+    hSignTime = 0;
+    hMode = "sign";
+    var lines = s.en.split(" ");
+    if (hLetter){
+      hLetter.classList.add("word");
+      hLetter.style.setProperty("--wfs", hWordSize(lines) + "px");
+    }
+    if (hSide) hSide.classList.add("word");
+    hSwapText(lines.join("<br>"));
+    dbg.hands.mode = "sign";
+    dbg.hands.sign = s.en;
+    return true;
+  }
+  function hExitSign(){
+    hMode = "spell";
+    hSignState = null;
+    if (hStage) hStage.innerHTML = "";
+    if (hLetter){
+      hLetter.classList.remove("word");
+      hLetter.style.removeProperty("--wfs");
+    }
+    if (hSide) hSide.classList.remove("word");
+    hLetterCur = "S"; hLetterCand = "S"; hLetterCandSince = 0;
+    hSwapText("S");
+    hSetStep(0);
+    hStepTime = 0;
+    dbg.hands.mode = "spell";
+    dbg.hands.sign = "";
+  }
+
   function driveHands(now, dt){
     if(!hStage || !inView(hBox)) return;
+    if(hMode === "sign"){
+      if(hSignState) hsgStep(hSignState, dt);
+      hSignTime += dt;
+      if(hSignTime >= hSignDur) hExitSign();
+      return;
+    }
     hStepTime += dt;
-    if(hStepTime >= 2.4){ hStepTime = 0; hSetStep((hStep+1)%HSEQ.length); }
+    if(hStepTime >= 2.4){
+      hStepTime = 0;
+      if(hStep >= HSEQ.length - 1){ if(hEnterSign()) return; hSetStep(0); }
+      else hSetStep(hStep + 1);
+    }
     var K=52, D=11.5;
     var remain = dt;
     while(remain > 0){
@@ -3872,6 +4301,67 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     hUpdateLetter(now);
   }
 
+
+  /* ---------- SIGNS wordmark: the wave ----------
+     Each letter of the SIGNS logo morphs into its OWN audited
+     fingerspelling hand (the HANDS site's handSVG glyphs for
+     S / I / G / N, baked in as markup) and back — one letter at a
+     time, the hand state travelling left to right and looping.
+     Same spring (K=52, D=11.5) and step (2.4s) as the HANDS card
+     morph above. Slot centres are fixed, so the wordmark never
+     shifts sideways; letter and hand crossfade with a spring
+     scale, so every intermediate state stays readable. Reduced
+     motion: all five hands shown, static. */
+  var wmSlots = [];
+  var wmActive = 0, wmTime = 0;
+  (function(){
+    var logo = document.querySelector('.logo-signs');
+    if(!logo) return;
+    var cxs = [56,168,280,392,504];
+    logo.querySelectorAll('.wm-slot').forEach(function(slot, i){
+      var fit = slot.querySelector('.wm-handfit');
+      var cx = cxs[i] || 56;
+      var sc = 1.45, tx = cx - 50*sc, ty = 93 - 92*sc;
+      try {
+        var bb = fit.getBBox();
+        if (bb.width > 0 && bb.height > 0){
+          sc = Math.min(76 / bb.height, 106 / bb.width);
+          tx = cx - (bb.x + bb.width/2) * sc;
+          ty = 93 - (bb.y + bb.height) * sc;
+        }
+      } catch(e) {}
+      fit.setAttribute('transform', 'translate(' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ') scale(' + sc.toFixed(3) + ')');
+      wmSlots.push({ letter: slot.querySelector('.wm-letter'), wrap: slot.querySelector('.wm-handwrap'), cx: cx, v: 0, vel: 0 });
+    });
+  })();
+  function wmRender(){
+    for (var i=0;i<wmSlots.length;i++){
+      var S = wmSlots[i], v = S.v;
+      S.letter.setAttribute('opacity', (1-v).toFixed(3));
+      S.letter.setAttribute('transform', 'translate(' + S.cx + ' 90) scale(' + (1-0.16*v).toFixed(3) + ') translate(' + (-S.cx) + ' -90)');
+      S.wrap.setAttribute('opacity', v.toFixed(3));
+      S.wrap.setAttribute('transform', 'translate(' + S.cx + ' 93) scale(' + (0.78+0.22*v).toFixed(3) + ') translate(' + (-S.cx) + ' -93)');
+    }
+  }
+  function driveSigns(now, dt){
+    if (!wmSlots.length || !inView(hBox)) return;
+    wmTime += dt;
+    if (wmTime >= 2.4){ wmTime = 0; wmActive = (wmActive+1) % wmSlots.length; }
+    var K=52, D=11.5, remain = dt;
+    while (remain > 0){
+      var stepDt = Math.min(remain, 1/30);
+      for (var i=0;i<wmSlots.length;i++){
+        var S = wmSlots[i], tgt = (i===wmActive) ? 1 : 0;
+        var acc = K*(tgt-S.v) - D*S.vel;
+        S.vel += acc*stepDt; S.v += S.vel*stepDt;
+      }
+      remain -= stepDt;
+    }
+    wmRender();
+    dbg.signs.active = wmActive;
+    dbg.signs.v = wmSlots.map(function(S){ return +S.v.toFixed(3); });
+  }
+
   if(reduced){
     /* one static frame: the settled I (the wordmark's own letter), letter readout shows I */
     hCur = HSEQ[1].pts.slice(); hTgt = HSEQ[1].pts.slice();
@@ -3880,6 +4370,9 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     dbg.hands.step = 1;
     dbg.hands.letter = "I";
     hRender(performance.now());
+    for (var wri=0; wri<wmSlots.length; wri++) wmSlots[wri].v = 1;
+    if (wmSlots.length) wmRender();
+    dbg.signs.active = -1;
   } else {
     var lastT = performance.now();
     var loop = function(now){
@@ -3889,6 +4382,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
         if(inView(pBox)) drivePhotos(now);
         if(inView(nBox)) driveNobel(now);
         driveHands(now, dt);
+        driveSigns(now, dt);
       }
       requestAnimationFrame(loop);
     };
