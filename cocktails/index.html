@@ -200,6 +200,17 @@ body.mk-lock{overflow:hidden}
 <style id="studio-chrome-fix">
 @media (max-width:559px){.mast{padding-top:58px}}
 </style>
+<!-- STUDIO MOTION v1 (2026-12-06): shared transition vocabulary — source of
+     record: studio-portal-src/MOTION-SNIPPET.html -->
+<style id="studio-motion">
+:root{
+  --mv-text:cubic-bezier(.22,1,.36,1);
+  --mv-panel:cubic-bezier(.22,1,.36,1);
+  --mv-out:cubic-bezier(.5,0,.75,0);
+  --ease-ui:cubic-bezier(.25,1,.5,1);
+  --ease-fade:cubic-bezier(.65,0,.35,1);
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2171,7 +2182,7 @@ window.__STUDIO_APPLY_LANG__ = function(lang){
 #bgmPanel .bp-sleep button{border-radius:999px;border:1px solid rgba(237,232,220,.3);background:transparent;color:#EDE8DC;font:700 9.5px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.14em;padding:7px 10px;cursor:pointer}
 #bgmPanel .bp-sleep button.on{border-color:#FFB340;color:#FFB340}
 #bgmPanel .bp-sleep span{font-size:9.5px;letter-spacing:.12em;color:#A79F8E}
-#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease,background-color .8s ease}
+#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s var(--ease-fade),background-color .8s var(--ease-fade)}
 body.mood-focus #bgmTint{background:#7FB2FF;opacity:.07}
 body.mood-relax #bgmTint{background:#FF9E57;opacity:.085}
 body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
