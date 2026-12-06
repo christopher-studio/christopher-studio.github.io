@@ -55,6 +55,23 @@
   nav{position:fixed; top:0; left:0; right:0; z-index:110; display:flex;
     justify-content:space-between; align-items:center; padding:18px 22px;
     mix-blend-mode:difference; color:#fff; pointer-events:none;}
+  /* the nav veil: a frosted paper strip under the fixed chrome. Text
+     scrolling beneath the brand line fades and blurs out before it can
+     print over the brand — the garbled double-print Ryuichi shot on
+     his iPad (chapter head parked at the top, "chapter" and
+     CHRISTOPHER studio on the same line). Sibling of nav, never
+     blended with it; the tint is the site's own paper, the blur is
+     the chrome's own glass language. */
+  .nav-veil{position:fixed; top:0; left:0; right:0; height:54px; z-index:109; pointer-events:none;
+    opacity:0; transition:opacity .3s ease;
+    background:linear-gradient(180deg, rgba(243,236,219,.16), rgba(243,236,219,.05) 68%, rgba(243,236,219,0));
+    backdrop-filter:blur(10px) saturate(1.05); -webkit-backdrop-filter:blur(10px) saturate(1.05);}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .nav-veil{background:linear-gradient(180deg, rgba(243,236,219,.9), rgba(243,236,219,.5) 68%, rgba(243,236,219,0));}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .nav-veil{background:linear-gradient(180deg, rgba(243,236,219,.94), rgba(243,236,219,.55) 68%, rgba(243,236,219,0)); backdrop-filter:none; -webkit-backdrop-filter:none;}
+  }
   nav .brand{font-weight:700; letter-spacing:.14em; font-size:13px;}
   nav .brand em{font-family:Georgia,serif; font-style:italic; font-weight:400; letter-spacing:0;}
   nav .meta{font-size:12px; letter-spacing:.18em; font-variant-numeric:tabular-nums;}
@@ -178,6 +195,13 @@
   .dive-label .gsub,.noir-label .gsub{color:#E9DFC8;}
   .gchap{padding:7svh 22px 9svh;}
   .gchap .chead{margin-bottom:26px;}
+  /* chapter landings stop below the fixed nav, so the brand line and a
+     chapter head's kicker never print over each other (Ryuichi's
+     2026-12-05 iPad shot: CHRISTOPHER studio garbled across "chapter"
+     on the Contest Wall head). The chapter menu's JS scroll honours
+     the same 84px offset. */
+  #diveWrap,#riverWrap,#greenSec,#stillSec,#streetSec,#creatSec,#featured,
+  #goldSec,#indSec,#noirWrap,#crateSec{scroll-margin-top:84px;}
 
   /* ---------- v7.27: chapter titles = the final logo artworks ----------
      Each chapter's word is now its determined title artwork (inline SVG,
@@ -454,21 +478,32 @@
     border:1px solid rgba(77,43,33,.25); box-shadow:0 10px 24px rgba(25,23,19,.13);
     padding:16px 18px 14px; font-size:13.5px; line-height:1.65;}
   .wall-label b{letter-spacing:.16em; font-size:11px; display:block; margin-bottom:6px; color:#9A7B2D;}
-  /* the crate (v7.34): the prints stand as SPINES — the side edge of
+  /* the crate (v7.35): the prints stand as SPINES — the side edge of
      each framed print, packed tight like records in a crate (the
      Plastic Vinyl model). The full photograph never shows in the row;
      each spine carries its photograph's own quote (PHOTO_QUOTES), set
-     vertically and fitted whole — shrunk to fit, never clipped. A 5px
-     sliver of the photograph runs down the spine as its edge tone.
-     Spine thickness follows the quote: longer words, a thicker print.
-     Drag flips through the spines; tap one to pull the print out,
-     tap it again to see the photograph full size in the lightbox. */
-  .wallgrid{display:flex; gap:2px; align-items:flex-end; margin-top:30px;
-    overflow-x:auto; padding:36px 14px 0; scrollbar-width:none;
-    cursor:grab; touch-action:pan-y; -webkit-overflow-scrolling:touch;
+     vertically and fitted whole — never clipped. A 5px sliver of the
+     photograph runs down the spine as its edge tone.
+     THIN-SPINE MODEL (Ryuichi, 2026-12-05: 「文字が読めたら限界まで
+     細くして」): a spine is as thin as its quote allows and no thinner
+     claim is made by the panel — the quote runs VERTICALLY, so length
+     is absorbed along the spine's length (328px of column) first, by
+     modest type adaptation (12.5px down to the 11px floor), and only
+     then by a second (or, for the very longest, third/fourth) vertical
+     column. Every size is DEFINITE — the spine width, the quote's
+     width and height are set in px by fitCrate() — because WebKit's
+     intrinsic sizing of vertical text inside a flex row inflates the
+     panel to the quote's full run length (the ~650px blank slabs
+     Ryuichi photographed on his iPad). No engine is left to guess.
+     The row is one band on a transform track: drag moves it 1:1,
+     release glides with momentum, the edges rubber-band, and the
+     spines lean with the throw (see the crate engine script). */
+  .wallgrid{margin-top:30px; overflow:hidden; padding:36px 14px 0;
+    cursor:grab; touch-action:pan-y;
     border-bottom:14px solid #5D3D27; border-radius:0 0 8px 8px;
     background:linear-gradient(180deg, rgba(93,61,39,0) 76%, rgba(93,61,39,.18));}
-  .wallgrid::-webkit-scrollbar{display:none;}
+  .walltrack{display:flex; gap:2px; align-items:flex-end; height:352px;
+    will-change:transform;}
   .wallgrid.dragging{cursor:grabbing;}
   /* drag claim must hold on the actual touch targets too: WebKit resolves
      the gesture from the element under the finger, and the spines' quote
@@ -478,25 +513,25 @@
   .wallgrid, .wallgrid *{touch-action:pan-y;}
   .wallgrid *{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none;}
   .wallgrid.dragging .sp-face{transition:none;}
-  .spine{flex:0 0 auto; margin:0; height:352px; position:relative; cursor:pointer;
+  .spine{flex:0 0 auto; min-width:0; margin:0; height:352px; position:relative; cursor:pointer;
     -webkit-tap-highlight-color:transparent; transform-origin:50% 100%;
     transition:transform .5s var(--spring);}
-  .spine .sp-face{height:100%; box-sizing:border-box; display:flex; flex-direction:row;
+  .spine .sp-face{height:100%; width:100%; box-sizing:border-box; display:flex; flex-direction:row;
     padding:13px 6px 11px 7px; border-radius:2px 2px 1px 1px;
     box-shadow:inset 2px 0 3px rgba(255,248,235,.20), inset -3px 0 5px rgba(0,0,0,.28), 0 6px 12px rgba(25,23,19,.25);
-    transform:skewX(var(--lean,0deg));
-    transition:transform .3s ease-out, box-shadow .5s var(--spring);}
+    transform-origin:50% 100%;
+    transition:box-shadow .5s var(--spring);}
   .spine.m-walnut .sp-face{background:linear-gradient(90deg,#6B4630,#4A2C17 70%,#38200F);}
   .spine.m-gilt .sp-face{background:linear-gradient(90deg,#DCBB62,#B08D38 70%,#96762C);}
   .spine.m-black .sp-face{background:linear-gradient(90deg,#33302A,#1B1A17 70%,#100F0E);}
   .spine.m-bone .sp-face{background:linear-gradient(90deg,#F7EEDA,#EBDCBA 70%,#DFCFA9);}
-  .spine .sp-sliver{flex:0 0 5px; margin-right:5px; border-radius:1px; overflow:hidden;
+  .spine .sp-sliver{flex:0 0 5px; min-width:5px; position:relative; margin-right:5px; border-radius:1px; overflow:hidden;
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);}
-  .spine .sp-sliver img{display:block; width:100%; height:100%; object-fit:cover; object-position:center;
+  .spine .sp-sliver img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center;
     -webkit-user-drag:none; user-select:none; pointer-events:none;}
-  .spine .sp-quote{writing-mode:vertical-rl; text-orientation:mixed; overflow:hidden;
+  .spine .sp-quote{flex:none; writing-mode:vertical-rl; text-orientation:mixed; overflow:hidden;
     font-family:Georgia,'Times New Roman',serif; font-size:12.5px; line-height:1.5;
-    letter-spacing:.02em; max-width:96px;}
+    letter-spacing:.02em; width:18.75px; height:328px;}
   .spine.m-walnut .sp-quote, .spine.m-black .sp-quote{color:#F1E7CE;}
   .spine.m-gilt .sp-quote{color:#2E1F0C;}
   .spine.m-bone .sp-quote{color:#4A3421;}
@@ -883,6 +918,7 @@
 </div>
 
 <div class="progress" id="progress"></div>
+<div class="nav-veil" aria-hidden="true"></div>
 <nav>
   <div class="brand">CHRISTOPHER <em>studio</em></div>
   <div class="nav-actions">
@@ -1025,7 +1061,7 @@
 <section class="gchap wallsec" id="crateSec">
   <div class="chead"><div class="no">chapter</div><h2 class="wall-ttl">THE CONTEST <span class="amp">WALL</span></h2></div>
   <p class="wall-label"><b>191 PRINTS · 60 CONTESTS · GURUSHOTS</b>A deliberate second keeping. Every print in this crate also lives in its own chapter — these are the photographs sent out from this album to compete, entered in GuruShots contests from October to December 2025 and gathered back into one crate. Each spine carries its photograph&#8217;s own words &#8212; the quote that travels with it. Drag to flip through the spines; tap one to pull the print out, and tap it again to see it full size.</p>
-  <div class="wallgrid" id="wallGrid"></div>
+  <div class="wallgrid" id="wallGrid"><div class="walltrack" id="wallTrack"></div></div>
 </section>
 
 <footer class="finale" id="finale">
@@ -3521,7 +3557,7 @@
     b.addEventListener("click", function(){
       closeMenu();
       var target = document.getElementById(mc[2]);
-      if(target) window.scrollTo({ top: target.offsetTop, behavior: reduced ? "auto" : "smooth" });
+      if(target) window.scrollTo({ top: Math.max(0, target.offsetTop - 84), behavior: reduced ? "auto" : "smooth" });
     });
     chapterMenu.appendChild(b); menuItems.push(b);
   });
@@ -3766,7 +3802,7 @@
   var GALLERY = [{"f": "assets/IMG_0627.jpg", "t": "Spotlight on the Rock", "c": "Slightly Off Center"}, {"f": "assets/IMG_1737.jpg", "t": "Looking Up at the Lights", "c": "Slightly Off Center"}, {"f": "assets/IMG_5486.jpg", "t": "Two Figures at the End of the Alley", "c": "Slightly Off Center"}, {"f": "assets/IMG_2682.jpg", "t": "Use at Your Own Risk", "c": "Slightly Off Center"}, {"f": "assets/IMG_9588.jpg", "t": "Boots in the Bare Branches", "c": "Asymmetrical Balance"}, {"f": "assets/IMG_2039.jpg", "t": "Honolulu Through My Sunglasses", "c": "Asymmetrical Balance"}, {"f": "assets/IMG_3066.jpg", "t": "Gold on Blue", "c": "Photographer of the Week"}, {"f": "assets/IMG_8059.jpg", "t": "A Wall of Japanese Classics", "c": "Photographer of the Week"}, {"f": "assets/IMG_5422.jpg", "t": "Wings of Bone and Branch", "c": "Photographer of the Week"}, {"f": "assets/IMG_3439.jpg", "t": "School Crossing After Dark", "c": "Photographer of the Week"}, {"f": "assets/116_city-skyline-aerial-sunset_FullSizeRender.jpg", "t": "City From Above", "c": "Photographer of the Week"}, {"f": "assets/IMG_3715__2A47BB9E.jpg", "t": "Forest Cathedral", "c": "In A Dream"}, {"f": "assets/039_aquarium-crowd-silhouette_IMG_9516.jpg", "t": "Inside the Blue", "c": "500 Guru's Picks"}, {"f": "assets/IMG_4691.jpg", "t": "Through the Arch", "c": "500 Guru's Picks"}, {"f": "assets/IMG_6312.jpg", "t": "Moon Jelly Bloom", "c": "500 Guru's Picks"}, {"f": "assets/062_orange-cloud-city-sunset_IMG_4481.jpg", "t": "The Cloud That Ate the City", "c": "500 Guru's Picks"}, {"f": "assets/037_waterfront-boardwalk_IMG_8073.jpg", "t": "The Boardwalk", "c": "Wooden Structures"}, {"f": "assets/070_cabin-window-garden-view_IMG_5713.jpg", "t": "Cabin Window", "c": "Wooden Structures"}, {"f": "assets/IMG_5366.jpg", "t": "Brick and Stairs", "c": "Color Hunt: Brown"}, {"f": "assets/IMG_6307.jpg", "t": "The Chestnut", "c": "Color Hunt: Brown"}, {"f": "assets/IMG_1741.jpg", "t": "The Rock Tunnel", "c": "Color Hunt: Brown"}, {"f": "assets/054_whisky-barrels_IMG_2424.jpg", "t": "Barrel House", "c": "Color Hunt: Brown"}, {"f": "assets/IMG_7462.jpg", "t": "Turquoise Through the Pines", "c": "Photographer of the Week"}, {"f": "assets/108_deer-in-field_IMG_6235.jpg", "t": "Deer Above the Town", "c": "Photographer of the Week"}, {"f": "assets/IMG_5384.jpg", "t": "The Bread Thief", "c": "Photographer of the Week"}, {"f": "assets/IMG_9327.jpg", "t": "Fire Over Water", "c": "Photographer of the Week"}, {"f": "assets/017_niagara-falls-from-rocks_IMG_3940.jpg", "t": "Niagara, From the Rocks", "c": "Show Us What You Got"}, {"f": "assets/024_tree-canopy-sky_IMG_0086.jpg", "t": "Green Light", "c": "Summer Time"}, {"f": "assets/IMG_4179.jpg", "t": "The Wading Tree", "c": "Summer Time"}, {"f": "assets/023_pool-canada-flag_IMG_4400.jpg", "t": "Splash Zone", "c": "Summer Time"}, {"f": "assets/IMG_2337.jpg", "t": "Breaking Blue", "c": "Summer Time"}, {"f": "assets/035_rocky-shore-people_IMG_7710.jpg", "t": "Low Tide Explorers", "c": "Seaside Living"}, {"f": "assets/031_tropical-beach-palms_IMG_2455.jpg", "t": "Palm Beach Afternoon", "c": "Seaside Living"}, {"f": "assets/IMG_6760.jpg", "t": "Arms Wide Open", "c": "People Around The World"}, {"f": "assets/065_coins-texture_IMG_5072.jpg", "t": "A Pocketful of Coins", "c": "Photographer of the Week"}, {"f": "assets/055_blue-wall-lamp_IMG_2533.jpg", "t": "Shinjuku Blue", "c": "Photographer of the Week"}, {"f": "assets/034_open-sign-shopwindow_IMG_7512.jpg", "t": "Open", "c": "Photographer of the Week"}, {"f": "assets/085_viva-las-vegas-graffiti_IMG_8810.jpg", "t": "Viva Las Vegas", "c": "Photographer of the Week"}, {"f": "assets/049_night-fountain-plaza_IMG_0992.jpg", "t": "Fountain Lights", "c": "Night Photography"}, {"f": "assets/048_night-road-streetlights_IMG_0746.jpg", "t": "The Quiet Road Home", "c": "Night Photography"}, {"f": "assets/041_night-street-lowangle_IMG_0345.jpg", "t": "Nikko After Dark", "c": "Night Photography"}, {"f": "assets/033_night-streetlamp-flare_IMG_2565.jpg", "t": "Streetlamp Flare", "c": "Night Photography"}, {"f": "assets/045_seascape-gradient-vertical_IMG_0549.jpg", "t": "Ishigaki Blue Gradient", "c": "Screen Stars - Endless Waterscapes"}, {"f": "assets/028_beach-foam-on-sand_IMG_2115.jpg", "t": "Foam on Hawaiian Sand", "c": "Screen Stars - Endless Waterscapes"}, {"f": "assets/032_sunset-pier-silhouette_IMG_6069.jpg", "t": "Pier Into the Sunset", "c": "Screen Stars - Endless Waterscapes"}, {"f": "assets/027_duck-on-rock-pond_IMG_1035.jpg", "t": "The Duck on the Rock", "c": "Wild Animals"}, {"f": "assets/079_topiary-sculpture_IMG_8484.jpg", "t": "Santa Monica Topiary", "c": "Sculptures And Statues"}, {"f": "assets/IMG_3476.jpg", "t": "Skull on Brick", "c": "Photographer of the Week"}, {"f": "assets/IMG_9974.jpg", "t": "The Gum Wall", "c": "Photographer of the Week"}, {"f": "assets/009_tea-packets-wall_IMG_2119.jpg", "t": "Coffee From Everywhere", "c": "Photographer of the Week"}, {"f": "assets/086_winner-chicken-dinner-neon_IMG_8833.jpg", "t": "Winner Winner", "c": "Color Hunt: Red"}, {"f": "assets/080_red-cross-artwork-shop_IMG_8544.jpg", "t": "The Red Cross Corner", "c": "Color Hunt: Red"}, {"f": "assets/061_red-patterned-street-pillars_IMG_4307.jpg", "t": "Canada Post Red", "c": "Color Hunt: Red"}, {"f": "assets/IMG_0027.jpg", "t": "Don't Do Coke in the Bathroom", "c": "Color Hunt: Red"}, {"f": "assets/IMG_5758.jpg", "t": "Maple Light", "c": "Splendid Springtime"}, {"f": "assets/071_moss-wall-art_IMG_5731.jpg", "t": "The Garden Bee", "c": "Splendid Springtime"}, {"f": "assets/043_forest-person-backview_IMG_0472.jpg", "t": "New Leaves", "c": "Splendid Springtime"}, {"f": "assets/IMG_2296.jpg", "t": "First Spring", "c": "Splendid Springtime"}, {"f": "assets/113_colorful-signs-on-ground_IMG_7018.jpg", "t": "Best Friend, in Writing", "c": "Friendship"}, {"f": "assets/038_beach-signpost-people_IMG_9385.jpg", "t": "Beach Day Together", "c": "Friendship"}, {"f": "assets/068_sunset-afterglow-water_IMG_5223.jpg", "t": "Deep Blue Hour", "c": "Cool Tones"}, {"f": "assets/IMG_5081.jpg", "t": "Turquoise Pool at Night", "c": "Cool Tones"}, {"f": "assets/013_aerial-city-view_IMG_3792.jpg", "t": "The City in Blue", "c": "Cool Tones"}, {"f": "assets/029_wave-foam-closeup_IMG_2333.jpg", "t": "Blue Foam", "c": "Cool Tones"}, {"f": "assets/096_burrard-bridge-walkway-dusk_IMG_3891.jpg", "t": "Crows on the Bridge at Dusk", "c": "All Tall Buildings"}, {"f": "assets/090_hornby-street-courthouse-vancouver_IMG_1125.jpg", "t": "Looking Up at the Marine Building", "c": "All Tall Buildings"}, {"f": "assets/IMG_0559.jpg", "t": "The Road to the Sea", "c": "Travel Photography"}, {"f": "assets/082_caesars-palace-sign_IMG_8715.jpg", "t": "Caesars Palace After Dark", "c": "Travel Photography"}, {"f": "assets/112_hard-rock-surfboard-sign_IMG_6963.jpg", "t": "Hard Rock Bali", "c": "Travel Photography"}, {"f": "assets/094_bc-parliament-victoria_IMG_3201.jpg", "t": "The Parliament Buildings, Victoria", "c": "Travel Photography"}, {"f": "assets/IMG_1660.jpg", "t": "Sit, Talk, Learn, Love", "c": "Inspire Me"}, {"f": "assets/IMG_3987.jpg", "t": "Last Light on the Water", "c": "Mostly Black"}, {"f": "assets/IMG_6863.jpg", "t": "The Fog Clock", "c": "Mostly Black"}, {"f": "assets/069_red-skeleton-halloween_IMG_5419.jpg", "t": "Red Bones", "c": "Mostly Black"}, {"f": "assets/IMG_2871.jpg", "t": "The Blue Cube", "c": "Mostly Black"}, {"f": "assets/084_fremont-street-las-vegas_IMG_8790.jpg", "t": "Fremont Street Nights", "c": "Photographer of the Week"}, {"f": "assets/IMG_3206.jpg", "t": "Under the Dome", "c": "Photographer of the Week"}, {"f": "assets/IMG_5269.jpg", "t": "Sun Over the Harbor", "c": "Photographer of the Week"}, {"f": "assets/IMG_2814.jpg", "t": "Tsutenkaku Over Osaka", "c": "Photographer of the Week"}, {"f": "assets/IMG_1764.jpg", "t": "Stairs Into the Green", "c": "Color Hunt: Green"}, {"f": "assets/063_park-lawn-river-bridge_IMG_4678.jpg", "t": "Green Lawn, Blue Sky", "c": "Color Hunt: Green"}, {"f": "assets/015_riverbank-trees_IMG_3903.jpg", "t": "Ducks by the Green Pond", "c": "Color Hunt: Green"}, {"f": "assets/042_jungle-path-person_IMG_0470.jpg", "t": "The Green Tunnel", "c": "Color Hunt: Green"}, {"f": "assets/IMG_3073.jpg", "t": "The Indoor Cosmos", "c": "Anything Goes"}, {"f": "assets/IMG_6349.jpg", "t": "King of the Rock", "c": "Large Animals"}, {"f": "assets/IMG_0636.jpg", "t": "Sunbathing Sea Lions", "c": "Large Animals"}, {"f": "assets/IMG_3225.jpg", "t": "Time on Purple", "c": "Gorgeous Homes"}, {"f": "assets/083_friends-tv-set-room_IMG_8769.jpg", "t": "The Alphabet Room", "c": "Gorgeous Homes"}, {"f": "assets/IMG_2031.jpg", "t": "Monsters on the Wall", "c": "Colorful Buildings"}, {"f": "assets/IMG_4013.jpg", "t": "Monster Burger", "c": "Colorful Buildings"}, {"f": "assets/074_pink-coral-closeup_IMG_6300.jpg", "t": "Pink Coral", "c": "Something Wet"}, {"f": "assets/044_gray-animal-closeup-uncertain_IMG_0497.jpg", "t": "The Smallest Passenger", "c": "Something Wet"}, {"f": "assets/046_wet-road-windshield_IMG_0557.jpg", "t": "Rain on the Windshield", "c": "Something Wet"}, {"f": "assets/IMG_5027.jpg", "t": "Bottoms Up", "c": "Expressing Emotion"}, {"f": "assets/IMG_3679.jpg", "t": "Deep in Thought", "c": "Expressing Emotion"}, {"f": "assets/IMG_2962.jpg", "t": "Sleepy Together", "c": "Expressing Emotion"}, {"f": "assets/064_climbing-glass-wall_9FAD810B-7858-4DAC-AB51-DC5BEAF6FF15.jpg", "t": "Pure Freedom", "c": "Expressing Emotion"}, {"f": "assets/007_starbucks-iced-coffee_IMG_2030.jpg", "t": "Coffee Break", "c": "Artistic VS Mundane"}, {"f": "assets/IMG_2009.jpg", "t": "The One That Got Away", "c": "Artistic VS Mundane"}, {"f": "assets/IMG_0023.jpg", "t": "Every Sticker Tells a Story", "c": "Artistic VS Mundane"}, {"f": "assets/IMG_0796.jpg", "t": "Heads in Transit", "c": "Artistic VS Mundane"}, {"f": "assets/IMG_4455.jpg", "t": "Amethyst Dreams", "c": "In A Dream"}, {"f": "assets/002_white-sand-dunes_IMG_2383.jpg", "t": "Between Blue and Gold", "c": "In A Dream"}, {"f": "assets/IMG_7986.jpg", "t": "Wish Upon a Star", "c": "In A Dream"}, {"f": "assets/photo-643_singular_display_fullPicture.jpg", "t": "Still Water, Lone Heron", "c": "By The Water"}, {"f": "assets/078_hollywood-sign_IMG_8325.jpg", "t": "Hollywood, In Letters", "c": "Traveling The World"}, {"f": "assets/IMG_0945.jpg", "t": "Golden Hour Eruption", "c": "Dramatic Sky"}, {"f": "assets/IMG_3897.jpg", "t": "Harvest Pile", "c": "Become a Champion!"}, {"f": "assets/006_colorful-lights-pattern_IMG_6403.jpg", "t": "A Thousand Lights", "c": "Become a Champion!"}, {"f": "assets/IMG_0564.jpg", "t": "The Kiss", "c": "Become a Champion!"}, {"f": "assets/IMG_9421.jpg", "t": "Autumn on the Avenue", "c": "Become a Champion!"}, {"f": "assets/IMG_4073.jpg", "t": "Rainbow Profile", "c": "Colorful Rainbows"}, {"f": "assets/IMG_9507.jpg", "t": "Eels in the Deep Blue", "c": "Color Hunt: Blue"}, {"f": "assets/103_brooklyn-bridge-skyline_IMG_4683.jpg", "t": "Blue Over Brooklyn", "c": "Color Hunt: Blue"}, {"f": "assets/IMG_3876.jpg", "t": "Turquoise Shallows", "c": "Color Hunt: Blue"}, {"f": "assets/059_aquarium-coral-reef_IMG_3777.jpg", "t": "Life in the Blue", "c": "Color Hunt: Blue"}, {"f": "assets/081_earth-dome-night_IMG_8674.jpg", "t": "Earth at Night", "c": "Photographer of the Week"}, {"f": "assets/IMG_8510.jpg", "t": "Wheel of Light", "c": "Photographer of the Week"}, {"f": "assets/097_birds-flock-over-skyline_IMG_3960.jpg", "t": "Evening Flight", "c": "Photographer of the Week"}, {"f": "assets/IMG_2634.jpg", "t": "Two of a Kind", "c": "Photographer of the Week"}, {"f": "assets/051_summit-signpost-nokogiriyama_IMG_1757.jpg", "t": "Top of Nokogiriyama", "c": "Your Preferred Activity"}, {"f": "assets/036_rocky-coast-cloudy_IMG_7711.jpg", "t": "Fishing the Shore", "c": "Your Preferred Activity"}, {"f": "assets/IMG_5395.jpg", "t": "A Tower of Guitars", "c": "Your Preferred Activity"}, {"f": "assets/093_white-cat-on-lap_IMG_3012.jpg", "t": "Pure Joy", "c": "Meaningful Expressions"}, {"f": "assets/022_white-kitten_IMG_4218.jpg", "t": "Wide-Eyed Wonder", "c": "Meaningful Expressions"}, {"f": "assets/077_milky-way-night-sky_IMG_7712.jpg", "t": "River of Stars", "c": "Screen Stars - Epic Landscapes"}, {"f": "assets/IMG_8083.jpg", "t": "The Coastal Road", "c": "Screen Stars - Epic Landscapes"}, {"f": "assets/IMG_2232.jpg", "t": "Green Valleys", "c": "Screen Stars - Epic Landscapes"}, {"f": "assets/056_mt-fuji-lakeside_IMG_2747.jpg", "t": "Volcano Across the Bay", "c": "Screen Stars - Epic Landscapes"}, {"f": "assets/IMG_3716.jpg", "t": "Layers of Yesterday", "c": "Layering in Photography"}, {"f": "assets/010_green-tea-fields_IMG_2813.jpg", "t": "Layers of Tea", "c": "Layering in Photography"}, {"f": "assets/IMG_7323.jpg", "t": "Alley in Decay", "c": "Destroyed"}, {"f": "assets/088_graffiti-bar-interior_IMG_0030.jpg", "t": "The Ruined Bathroom", "c": "Destroyed"}, {"f": "assets/052_dead-tree-forest_IMG_1765.jpg", "t": "Broken in the Forest", "c": "Destroyed"}, {"f": "assets/004_messy-desk-room_IMG_4011.jpg", "t": "After the Mess", "c": "Destroyed"}, {"f": "assets/IMG_9228.jpg", "t": "Framed by Branches", "c": "Framed It"}, {"f": "assets/IMG_5389.jpg", "t": "Through the Fence", "c": "Framed It"}, {"f": "assets/060_rock-cave-shrine_IMG_3825.jpg", "t": "Home in the Rock", "c": "Framed It"}, {"f": "assets/IMG_5750.jpg", "t": "Nature's Window", "c": "Framed It"}, {"f": "assets/IMG_3137.jpg", "t": "Portrait of a Gull", "c": "Extraordinary Nature"}, {"f": "assets/IMG_3815.jpg", "t": "The Reef Garden", "c": "Extraordinary Nature"}, {"f": "assets/IMG_3267.jpg", "t": "Peacock's Stroll", "c": "Extraordinary Nature"}, {"f": "assets/026_waterfall-rocks_IMG_1032.jpg", "t": "Silk Over Moss", "c": "Extraordinary Nature"}, {"f": "assets/IMG_3391.jpg", "t": "Harbor, Mirrored", "c": "Mirrored Reflections"}, {"f": "assets/058_tv-tower-reflecting-pool_IMG_3471.jpg", "t": "Nagoya, Reflected", "c": "Mirrored Reflections"}, {"f": "assets/040_city-buildings-mirror-sunset_IMG_0099.jpg", "t": "Sunset in the Mirror", "c": "Mirrored Reflections"}, {"f": "assets/089_lake-reflection-dusk_IMG_0117.jpg", "t": "Fuji, Doubled", "c": "Mirrored Reflections"}, {"f": "assets/BB44A64D-85CF-4FFB-B090-FC2032DD2AA6.jpg", "t": "Gitanes on the Wall", "c": "Belongs On A Wall"}, {"f": "assets/IMG_4219.jpg", "t": "Golden Gaze", "c": "All Cats"}, {"f": "assets/IMG_3912.jpg", "t": "Middle of Nowhere", "c": "Peaceful"}, {"f": "assets/012_guitar-closeup_IMG_3675.jpg", "t": "Center of Sound", "c": "Centered"}, {"f": "assets/IMG_8753.jpg", "t": "A Wall of Color", "c": "Color Fusion"}, {"f": "assets/IMG_9224.jpg", "t": "Aurora Over the Pines", "c": "Photographer of the Week"}, {"f": "assets/IMG_3452.jpg", "t": "The Look Back", "c": "Photographer of the Week"}, {"f": "assets/IMG_3409.jpg", "t": "Nagoya Castle Under Blue Skies", "c": "Photographer of the Week"}, {"f": "assets/020_campfire-sparks_IMG_4109.jpg", "t": "Fire and Sparks", "c": "Photographer of the Week"}, {"f": "assets/018_niagara-waterfall-rainbow_4A6B7A1C-E527-40FC-8548-285E195B9F50.jpg", "t": "Niagara's Roar", "c": "The Beauty of Earth"}, {"f": "assets/076_turquoise-mountain-lake_IMG_7419.jpg", "t": "Turquoise Above the Valley", "c": "The Beauty of Earth"}, {"f": "assets/050_mt-fuji-over-bay_IMG_1397.jpg", "t": "Fuji Across the Bay", "c": "The Beauty of Earth"}, {"f": "assets/101_oculus-interior-nyc_IMG_4568.jpg", "t": "White Ribs of the Oculus", "c": "Mostly White"}, {"f": "assets/IMG_2117.jpg", "t": "White Geometry", "c": "Mostly White"}, {"f": "assets/100_snow-covered-trees_IMG_4563.jpg", "t": "Town in White", "c": "Mostly White"}, {"f": "assets/IMG_0101.jpg", "t": "Portrait of a Pigeon", "c": "For My Portfolio"}, {"f": "assets/102_manhattan-bridge-dumbo_IMG_4661.jpg", "t": "DUMBO's Bridge", "c": "For My Portfolio"}, {"f": "assets/IMG_6991.jpg", "t": "Silk Water, Bali", "c": "For My Portfolio"}, {"f": "assets/075_suspension-bridge-forest_IMG_6411.jpg", "t": "Into the Forest", "c": "For My Portfolio"}, {"f": "assets/IMG_0554.jpg", "t": "Golden Drifter", "c": "SuperStar Photographer"}, {"f": "assets/IMG_0100.jpg", "t": "The Reading Room", "c": "SuperStar Photographer"}, {"f": "assets/107_turtle-on-grass_IMG_6059.jpg", "t": "Backlit Wanderer", "c": "SuperStar Photographer"}, {"f": "assets/066_sea-and-cable-mountains_IMG_5179.jpg", "t": "Lions Gate Diagonal", "c": "SuperStar Photographer"}, {"f": "assets/IMG_1633.jpg", "t": "Cat in the Light", "c": "Best of Black & White"}, {"f": "assets/IMG_1872.jpg", "t": "Night Playground", "c": "Best of Black & White"}, {"f": "assets/091_goose-night-silhouette_IMG_1304.jpg", "t": "Backlit Goose", "c": "Best of Black & White"}, {"f": "assets/IMG_5400.jpg", "t": "Crosswalk Geometry", "c": "Best of Black & White"}, {"f": "assets/087_cat-on-bathroom-sink_IMG_9746.jpg", "t": "Window Light Cat", "c": "SOOC"}, {"f": "assets/011_four-leaf-clover-hand_IMG_3615.jpg", "t": "A Little Luck", "c": "SOOC"}, {"f": "assets/099_bay-mountains-from-ferry_IMG_4230.jpg", "t": "Harbor at Dusk", "c": "SOOC"}, {"f": "assets/IMG_2681.jpg", "t": "Toward the Light", "c": "At The Railroad"}, {"f": "assets/IMG_5534.jpg", "t": "Steel in the Sun", "c": "At The Railroad"}, {"f": "assets/110_tokyo-street-wires_IMG_6457.jpg", "t": "Under the Elevated Line", "c": "At The Railroad"}, {"f": "assets/047_cumulonimbus-powerlines_IMG_0561.jpg", "t": "Small Wires, Giant Sky", "c": "Juxtaposition"}, {"f": "assets/IMG_3775.jpg", "t": "An Unexpected Guest", "c": "Juxtaposition"}, {"f": "assets/067_two-silhouettes-sunset-bay_IMG_5210.jpg", "t": "Watching the Day End", "c": "Inspire Me"}, {"f": "assets/092_concert-red-lights-crowd_IMG_1927.jpg", "t": "Arena Lights", "c": "Talent"}, {"f": "assets/005_concert-stage-crowd_IMG_4619.jpg", "t": "Hands Up", "c": "Talent"}, {"f": "assets/IMG_6365.jpg", "t": "The Gondolier and the Painter", "c": "Talent"}, {"f": "assets/IMG_8548.jpg", "t": "Window Seat", "c": "Talent"}, {"f": "assets/095_coneflowers-closeup_IMG_3301.jpg", "t": "Cornflower Close-Up", "c": "Screen Stars - Stunning Blossom"}, {"f": "assets/IMG_0661.jpg", "t": "Sunflowers by the Window", "c": "Screen Stars - Stunning Blossom"}, {"f": "assets/IMG_6778.jpg", "t": "Squirrel in the Clover", "c": "Screen Stars - Stunning Blossom"}, {"f": "assets/072_rainbow-green-slope_IMG_5804.jpg", "t": "Rainbow in the Sprinkler Mist", "c": "Screen Stars - Stunning Blossom"}];
   (function buildCrate(){
     if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", buildCrate); return; }
-    var grid = document.getElementById("wallGrid"); if(!grid) return;
+    var grid = document.getElementById("wallTrack"); if(!grid) return;
     var moulds = ["m-walnut", "m-gilt", "m-black", "m-bone"];
     var byFile = {};
     photos.forEach(function(p, ix){ byFile[p.file] = ix; });
@@ -3779,18 +3815,67 @@
       });
       out = null;
     }
-    /* the spine text is the photograph's quote, whole: shrink the type
-       (and, for the longest quotes, widen the spine) until nothing clips */
-    function fitQuote(q){
-      var fs = 12.5;
-      q.style.maxWidth = "96px"; q.style.fontSize = fs + "px";
-      function over(){ return q.scrollHeight > q.clientHeight + 1 || q.scrollWidth > q.clientWidth + 1; }
-      while(over() && fs > 11){ fs -= 0.5; q.style.fontSize = fs + "px"; }
-      if(over()){ q.style.maxWidth = "132px"; }
-      while(over() && fs > 9.5){ fs -= 0.5; q.style.fontSize = fs + "px"; }
-    }
+    /* THIN-SPINE FIT (v7.35): the quote's length is absorbed along the
+       spine's length first — measure each quote's true single-column
+       run (Range geometry, not scroll overflow, which vertical text
+       reports inconsistently), step the type down from 12.5px toward
+       the 11px floor only while it buys a thinner spine, and give the
+       quote exactly the columns it still needs. Every resulting size
+       is DEFINITE (quote width/height and spine width in px), so no
+       engine's intrinsic sizing can inflate a spine into a blank
+       slab — the WebKit failure Ryuichi photographed. A final Range
+       check widens any quote that still overflows, one column at a
+       time, in the reader's own engine. */
     var quoteEls = [];
-    function fitAll(){ quoteEls.forEach(fitQuote); }
+    var AVAIL_H = 328; /* 352 spine - 13 top - 11 bottom face padding */
+    function measureRun(q, fs){
+      q.style.fontSize = fs + "px";
+      q.style.width = (fs * 1.5 * 0.99) + "px";
+      q.style.height = "10000px";
+      var r = document.createRange();
+      r.selectNodeContents(q);
+      var h = r.getBoundingClientRect().height;
+      r.detach();
+      return h;
+    }
+    function fitAll(){
+      if(!quoteEls.length) return;
+      var sizes = [12.5, 12, 11.5, 11];
+      var runs = quoteEls.map(function(){ return []; });
+      sizes.forEach(function(fs, si){
+        quoteEls.forEach(function(q, qi){
+          q.style.alignSelf = "flex-start";
+          q.style.maxWidth = "none";
+          runs[qi][si] = measureRun(q, fs);
+        });
+      });
+      quoteEls.forEach(function(q, qi){
+        var best = null;
+        sizes.forEach(function(fs, si){
+          var cols = Math.max(1, Math.ceil(runs[qi][si] / AVAIL_H));
+          if(!best || cols < best.cols || (cols === best.cols && fs > best.fs)) best = { fs: fs, cols: cols };
+        });
+        function apply(b){
+          q.style.alignSelf = "";
+          q.style.fontSize = b.fs + "px";
+          q.style.height = AVAIL_H + "px";
+          q.style.width = (b.cols * b.fs * 1.5) + "px";
+          q.style.maxWidth = "none";
+          var fig = q.closest(".spine");
+          if(fig) fig.style.width = (23 + b.cols * b.fs * 1.5) + "px";
+        }
+        apply(best);
+        var guard = 0;
+        while(guard++ < 4){
+          var r = document.createRange(); r.selectNodeContents(q);
+          var rect = r.getBoundingClientRect(); r.detach();
+          if(rect.height <= AVAIL_H + 1 && rect.width <= best.cols * best.fs * 1.5 + 1) break;
+          best = { fs: best.fs, cols: best.cols + 1 };
+          apply(best);
+        }
+      });
+      if(window.__crateRelayout) window.__crateRelayout();
+    }
     GALLERY.forEach(function(g, gi){
       var ix = byFile[g.f]; if(ix === undefined) return;
       var p = photos[ix];
@@ -3815,7 +3900,7 @@
           var prev = self.previousElementSibling, next = self.nextElementSibling;
           if(prev){ prev.classList.add("fan-l"); if(prev.previousElementSibling) prev.previousElementSibling.classList.add("fan-l2"); }
           if(next){ next.classList.add("fan-r"); if(next.nextElementSibling) next.nextElementSibling.classList.add("fan-r2"); }
-          setTimeout(function(){ self.scrollIntoView({ behavior:"smooth", inline:"center", block:"nearest" }); }, 80);
+          setTimeout(function(){ if(window.__crateFocus) window.__crateFocus(self); }, 80);
         }
         fig.addEventListener("click", tap);
         fig.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tap(); } });
@@ -3936,44 +4021,168 @@
 })();
 </script>
 <script>
-/* The crate is for digging through: grab the row and throw it —
-   momentum carries the flip, the way the record-shelf reel feels.
-   Horizontal drags are claimed by the strip (touch-action: pan-y
-   keeps vertical page scroll native), and a real drag never taps. */
+/* The crate is for digging through — motion model "1: record digging"
+   (Ryuichi, confirmed 2026-12-05 21:34, the tactile standard's own
+   numbers). The row is ONE band on a transform track: a drag takes it
+   1:1 with the finger; the spines lean with the throw — lean angle =
+   clamp(velocity x 0.85, -24deg, 24deg), strongest at the shelf's
+   centre and falling off over 340px, chased by a 120/14 spring so it
+   breathes rather than snaps; release glides with momentum decaying
+   x0.945 per frame (dt-corrected); the ends rubber-band at 0.38 while
+   held, and a 260/20 spring settles the band back into alignment when
+   it stops (the same spring glides a tapped spine to centre).
+   Horizontal drags are claimed by the strip (touch-action: pan-y on
+   the strip and everything in it keeps vertical page scroll native),
+   and a real drag never taps. Reduced motion: no momentum, no lean. */
 (function(){
   var grid = document.getElementById("wallGrid");
-  if(!grid) return;
+  var track = document.getElementById("wallTrack");
+  if(!grid || !track) return;
   grid.addEventListener("dragstart", function(e){ e.preventDefault(); });
-  var down = null, moved = 0, vx = 0, lastX = 0, lastT = 0, startScroll = 0, raf = null;
-  function stopMomentum(){ if(raf) cancelAnimationFrame(raf); raf = null; }
+  var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var PAD = 14; /* the strip's horizontal padding */
+  var x = 0, v = 0;                 /* band offset px, velocity px/s */
+  var minX = 0;
+  var lean = 0, leanV = 0;          /* shared lean angle + spring velocity */
+  var mode = "idle";                /* idle | drag | glide | spring */
+  var springTarget = 0;
+  var raf = null, lastT = 0;
+  var spines = [];
+  function clamp(val, a, b){ return Math.max(a, Math.min(b, val)); }
+  function collect(){
+    spines = Array.prototype.map.call(track.children, function(fig){
+      return { fig: fig, face: fig.querySelector(".sp-face"), off: fig.offsetLeft, w: fig.offsetWidth, lastA: null };
+    });
+    bounds();
+  }
+  function bounds(){
+    var tw = track.scrollWidth;
+    minX = Math.min(0, grid.clientWidth - PAD * 2 - tw);
+    x = clamp(x, minX, 0);
+  }
+  function render(){
+    track.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
+    var gw = grid.clientWidth, centre = gw / 2, i, s, c, f, a;
+    for(i = 0; i < spines.length; i++){
+      s = spines[i]; if(!s.face) continue;
+      c = PAD + s.off + s.w / 2 + x;
+      if(c < -90 || c > gw + 90){ if(s.lastA){ s.face.style.transform = ""; s.lastA = 0; } continue; }
+      f = 1 - Math.min(1, Math.abs(c - centre) / 340);
+      a = lean * f;
+      if(s.lastA === null || Math.abs(a - s.lastA) > 0.04){
+        s.face.style.transform = a ? "skewX(" + a.toFixed(2) + "deg)" : "";
+        s.lastA = a;
+      }
+    }
+  }
+  function springStep(st, target, k, c, dt){
+    var n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n, i;
+    for(i = 0; i < n; i++){ st.v += (-k * (st.x - target) - c * st.v) * h; st.x += st.v * h; }
+    return st;
+  }
+  function loop(t){
+    raf = requestAnimationFrame(loop);
+    var dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016); lastT = t;
+    if(mode === "glide"){
+      x += v * dt;
+      v *= Math.pow(0.945, dt * 60);
+      if(x > 0 || x < minX){ springTarget = x > 0 ? 0 : minX; mode = "spring"; }
+      else if(Math.abs(v) < 14){ v = 0; mode = "idle"; }
+    } else if(mode === "spring"){
+      var st = springStep({ x: x, v: v }, springTarget, 260, 20, dt);
+      x = st.x; v = st.v;
+      if(Math.abs(x - springTarget) < 0.4 && Math.abs(v) < 10){ x = springTarget; v = 0; mode = "idle"; }
+    }
+    var lt = (!REDUCED && (mode === "drag" || mode === "glide")) ? clamp(v / 60 * 0.85, -24, 24) : 0;
+    var ls = springStep({ x: lean, v: leanV }, lt, 120, 14, dt);
+    lean = ls.x; leanV = ls.v;
+    render();
+    if(mode === "idle" && Math.abs(lean) < 0.05 && Math.abs(leanV) < 0.05){
+      lean = 0; leanV = 0; render();
+      cancelAnimationFrame(raf); raf = null; lastT = 0;
+    }
+  }
+  function start(){ if(!raf){ lastT = 0; raf = requestAnimationFrame(loop); } }
+  /* drag: 1:1 with the finger, rubber-banded past the ends */
+  var down = null, moved = 0, startX = 0, startOff = 0, lastPX = 0, lastPT = 0, vel = 0;
   grid.addEventListener("pointerdown", function(e){
-    stopMomentum();
-    down = { x: e.clientX }; moved = 0; vx = 0;
-    lastX = e.clientX; lastT = performance.now(); startScroll = grid.scrollLeft;
+    if(e.button !== undefined && e.button > 0) return;
+    if(spines.length !== track.childElementCount) collect();
+    mode = "drag"; v = 0; vel = 0;
+    down = { x: e.clientX }; moved = 0;
+    startOff = x; lastPX = e.clientX; lastPT = performance.now();
     grid.classList.add("dragging");
+    start();
   });
   window.addEventListener("pointermove", function(e){
     if(!down) return;
     var dx = e.clientX - down.x;
     moved = Math.max(moved, Math.abs(dx));
-    grid.scrollLeft = startScroll - dx;
-    var now = performance.now(), dt = now - lastT;
-    if(dt > 0){ vx = Math.max(-55, Math.min(55, (e.clientX - lastX) / dt * 16)); lastX = e.clientX; lastT = now; }
-    grid.style.setProperty("--lean", Math.max(-4, Math.min(4, vx * 0.12)).toFixed(2) + "deg");
+    var raw = startOff + dx;
+    if(raw > 0) x = raw * 0.38;
+    else if(raw < minX) x = minX + (raw - minX) * 0.38;
+    else x = raw;
+    var now = performance.now(), dt = (now - lastPT) / 1000;
+    if(dt > 0.001){
+      var inst = (e.clientX - lastPX) / dt;
+      vel = vel * 0.65 + inst * 0.35;
+      lastPX = e.clientX; lastPT = now;
+    }
+    v = vel;
+    render();
   });
   function endDrag(){
-    if(!down) return; down = null; grid.classList.remove("dragging"); grid.style.setProperty("--lean", "0deg");
-    var v = -vx;
-    (function step(){
-      if(Math.abs(v) < 0.35){ raf = null; return; }
-      grid.scrollLeft += v; v *= 0.94; raf = requestAnimationFrame(step);
-    })();
+    if(!down) return;
+    down = null; grid.classList.remove("dragging");
+    if(x > 0 || x < minX){ springTarget = x > 0 ? 0 : minX; v = vel * 0.35; mode = "spring"; }
+    else if(REDUCED || Math.abs(vel) < 14){ v = 0; mode = "idle"; }
+    else { v = vel; mode = "glide"; }
+    start();
   }
   window.addEventListener("pointerup", endDrag);
   window.addEventListener("pointercancel", endDrag);
   grid.addEventListener("click", function(e){
     if(moved > 6){ e.stopPropagation(); e.preventDefault(); moved = 0; }
   }, true);
+  /* horizontal wheel / trackpad flips through the crate; vertical
+     wheel still scrolls the page */
+  grid.addEventListener("wheel", function(e){
+    if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if(spines.length !== track.childElementCount) collect();
+    mode = "idle"; v = 0;
+    x = clamp(x - e.deltaX, minX, 0);
+    render();
+  }, { passive: false });
+  /* a tapped (or keyboard-focused) spine glides to centre on the
+     snapback spring */
+  window.__crateFocus = function(fig){
+    if(spines.length !== track.childElementCount) collect();
+    bounds();
+    springTarget = clamp(grid.clientWidth / 2 - (PAD + fig.offsetLeft + fig.offsetWidth / 2), minX, 0);
+    mode = "spring";
+    start();
+  };
+  window.__crateRelayout = function(){ collect(); render(); };
+  track.addEventListener("focusin", function(e){
+    var fig = e.target.closest ? e.target.closest(".spine") : null;
+    if(fig) window.__crateFocus(fig);
+  });
+  window.addEventListener("resize", function(){ bounds(); render(); });
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ collect(); render(); });
+  else { collect(); render(); }
+  window.addEventListener("load", function(){ collect(); render(); });
+})();
+</script>
+<script>
+/* the nav veil exists only once the page has scrolled — at the top
+   of the wall there is nothing under the brand to separate from */
+(function(){
+  var veil = document.querySelector(".nav-veil");
+  if(!veil) return;
+  function onScroll(){ veil.style.opacity = window.scrollY > 8 ? "1" : "0"; }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 })();
 </script>
 <!-- PTR-SNIPPET v1 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. -->
