@@ -62,7 +62,7 @@ h1 .hand-glyph{display:inline-block;vertical-align:-6px;margin:0 2px}
   font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;
   color:var(--dim);background:var(--rack);border:2px solid var(--edge);
   border-radius:999px;padding:9px 14px;cursor:pointer;
-  transition:transform .18s var(--spring), color .15s, border-color .15s;
+  transition:transform .18s var(--spring), color .15s var(--ease-ui), border-color .15s var(--ease-ui);
 }
 .chip:active{transform:scale(.95)}
 .chip.on{color:var(--void);background:var(--amber);border-color:var(--amber)}
@@ -130,7 +130,7 @@ body{padding-top:0}
   font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;
   color:var(--dim);background:var(--rack);border:2px solid var(--edge);
   border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;
-  transition:transform .18s var(--spring), color .15s, border-color .15s, background .15s;
+  transition:transform .18s var(--spring), color .15s var(--ease-ui), border-color .15s var(--ease-ui), background .15s var(--ease-ui);
 }
 .tab:active{transform:scale(.95)}
 .tab.on{color:var(--void);background:var(--amber);border-color:var(--amber)}
@@ -147,7 +147,7 @@ body{padding-top:0}
   font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;
   color:var(--bone);background:var(--rack);border:2px solid var(--edge);
   border-radius:999px;padding:10px 16px;cursor:pointer;
-  transition:transform .18s var(--spring), border-color .15s;
+  transition:transform .18s var(--spring), border-color .15s var(--ease-ui);
 }
 .mylist-btn:active{transform:scale(.95)}
 .mylist-btn .n{color:var(--amber)}
@@ -178,7 +178,7 @@ body{padding-top:0}
   display:inline-flex;align-items:center;gap:9px;min-height:50px;
   font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:.02em;
   border-radius:999px;padding:12px 24px;cursor:pointer;border:2px solid transparent;
-  transition:transform .18s var(--spring), background .15s, border-color .15s;
+  transition:transform .18s var(--spring), background .15s var(--ease-ui), border-color .15s var(--ease-ui);
 }
 .btn:active{transform:scale(.96)}
 .btn.play{background:var(--bone);color:var(--void)}
@@ -202,7 +202,7 @@ body{padding-top:0}
   flex:0 0 248px;scroll-snap-align:start;text-align:left;cursor:pointer;
   background:linear-gradient(160deg, rgba(237,232,220,.065), rgba(237,232,220,.025));
   border:2px solid var(--edge);border-radius:var(--r-md);padding:0;overflow:hidden;color:var(--bone);
-  font-family:inherit;transition:transform .18s var(--spring), border-color .15s;
+  font-family:inherit;transition:transform .18s var(--spring), border-color .15s var(--ease-ui);
 }
 .vcard:hover{border-color:var(--amber)}
 .vcard:active{transform:scale(.97)}
@@ -272,6 +272,33 @@ body{padding-top:0}
 <style id="studio-chrome-fix">
 @media (min-width:560px){.topbar{padding-left:264px}}
 @media (max-width:559px){.topbar{padding-left:148px}}
+</style>
+<!-- STUDIO MOTION v1 (2026-12-06): shared transition vocabulary — source of
+     record: studio-portal-src/MOTION-SNIPPET.html -->
+<style id="studio-motion">
+:root{
+  --mv-text:cubic-bezier(.22,1,.36,1);
+  --mv-panel:cubic-bezier(.22,1,.36,1);
+  --mv-out:cubic-bezier(.5,0,.75,0);
+  --ease-ui:cubic-bezier(.25,1,.5,1);
+  --ease-fade:cubic-bezier(.65,0,.35,1);
+}
+@keyframes mvModalIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes mvModalOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.98)}}
+.modal{transition:opacity .18s var(--mv-out)}
+.modal.on .panel{animation:mvModalIn .3s var(--mv-panel) both}
+.modal.closing{opacity:0}
+.modal.closing .panel{animation:mvModalOut .18s var(--mv-out) both}
+@keyframes mvViewIn{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.view.on{animation:mvViewIn .2s var(--mv-text) both}
+/* number pop-in (transitions.dev): live counts re-enter digit by digit */
+.np-d{display:inline-block;animation:npIn .5s cubic-bezier(.34,1.45,.64,1) both}
+@keyframes npIn{from{opacity:0;transform:translateY(.45em);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){
+  .modal{transition:none}
+  .modal.on .panel,.modal.closing .panel,.view.on{animation:none}
+  .np-d{animation:none}
+}
 </style>
 </head>
 <body>
@@ -879,6 +906,33 @@ var SIGNS = [
 var grid = document.getElementById("grid");
 var emptyEl = document.getElementById("empty");
 var countEl = document.getElementById("count");
+/* number pop-in (transitions.dev, 2026-12-06): when a live count changes,
+   its digits re-enter with blur + slide (500ms, stagger 70ms, blur 2px,
+   cubic-bezier(0.34,1.45,0.64,1)); the settled value is never animated,
+   and reduced-motion / first render set the text plainly. */
+var __npRM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function popNum(el, str){
+  if (!el) return;
+  str = String(str);
+  if (el.__npPrev === str) return;
+  var first = el.__npPrev === undefined;
+  el.__npPrev = str;
+  if (first || __npRM){ el.textContent = str; return; }
+  el.textContent = "";
+  var di = 0;
+  for (var i = 0; i < str.length; i++){
+    var ch = str.charAt(i);
+    if (ch >= "0" && ch <= "9"){
+      var sp = document.createElement("span");
+      sp.className = "np-d";
+      sp.style.animationDelay = (di * 70) + "ms";
+      sp.textContent = ch;
+      el.appendChild(sp); di++;
+    } else {
+      el.appendChild(document.createTextNode(ch));
+    }
+  }
+}
 var chipsEl = document.getElementById("chips");
 var searchEl = document.getElementById("search");
 var activeCat = "all";
@@ -927,7 +981,7 @@ function render(){
   });
   grid.innerHTML = html;
   emptyEl.style.display = shown ? "none" : "block";
-  countEl.textContent = window.__sgFmt ? window.__sgFmt("showingFmt", shown, SIGNS.length) : "SHOWING " + shown + " / " + SIGNS.length + " SIGNS";
+  popNum(countEl, window.__sgFmt ? window.__sgFmt("showingFmt", shown, SIGNS.length) : "SHOWING " + shown + " / " + SIGNS.length + " SIGNS");
 }
 
 CATS.forEach(function(c){
@@ -1451,10 +1505,10 @@ function renderHome(){
 }
 function renderMyRow(){
   var row = document.getElementById("mylistRow");
-  document.getElementById("mylistCount").textContent = myList.length;
+  popNum(document.getElementById("mylistCount"), myList.length);
   if (!myList.length){ row.style.display = "none"; return; }
   row.style.display = "";
-  document.getElementById("mylistCnt").textContent = window.__sgVid ? window.__sgVid(myList.length) : myList.length + (myList.length===1 ? " VIDEO" : " VIDEOS");
+  popNum(document.getElementById("mylistCnt"), window.__sgVid ? window.__sgVid(myList.length) : myList.length + (myList.length===1 ? " VIDEO" : " VIDEOS"));
   var html = "";
   myList.forEach(function(id){ var v = byId(id); if (v) html += cardHTMLv(v); });
   document.getElementById("mylistTrack").innerHTML = html;
@@ -1482,6 +1536,7 @@ function openVideo(id){
   document.getElementById("mWatch").href = "https://www.youtube.com/watch?v="+v.id;
   syncModalListBtn();
   mFrame.src = "https://www.youtube.com/embed/"+v.id+"?autoplay=1&rel=0";
+  modal.classList.remove("closing");
   modal.classList.add("on");
   document.getElementById("mClose").focus();
 }
@@ -1493,9 +1548,18 @@ function syncModalListBtn(){
   document.getElementById("mListLabel").textContent = window.__sgListLabel ? window.__sgListLabel(on) : (on ? "IN MY LIST — TAP TO REMOVE" : "ADD TO MY LIST");
 }
 function closeVideo(){
-  modal.classList.remove("on");
-  mFrame.src = "";
-  currentVideo = null;
+  if (!modal.classList.contains("on") || modal.classList.contains("closing")){
+    if (!modal.classList.contains("on")){ mFrame.src = ""; currentVideo = null; }
+    return;
+  }
+  if (__npRM){ modal.classList.remove("on"); mFrame.src = ""; currentVideo = null; return; }
+  modal.classList.add("closing");
+  setTimeout(function(){
+    modal.classList.remove("on");
+    modal.classList.remove("closing");
+    mFrame.src = "";
+    currentVideo = null;
+  }, 180);
 }
 document.getElementById("mClose").addEventListener("click", closeVideo);
 document.getElementById("mList").addEventListener("click", function(){ if (currentVideo) toggleList(currentVideo.id); });
@@ -1548,7 +1612,7 @@ function runVideoSearch(){
     var hay = (v.t+" "+v.ch+" "+v.lang+" "+c[1]+" "+c[2]+" "+v.d[0]+" "+v.d[1]).toLowerCase();
     return hay.indexOf(q) !== -1;
   });
-  document.getElementById("searchCount").textContent = window.__sgVid ? window.__sgVid(hits.length) : hits.length + (hits.length===1 ? " VIDEO" : " VIDEOS");
+  popNum(document.getElementById("searchCount"), window.__sgVid ? window.__sgVid(hits.length) : hits.length + (hits.length===1 ? " VIDEO" : " VIDEOS"));
   document.getElementById("searchGrid").innerHTML = hits.map(cardHTMLv).join("");
   document.getElementById("searchEmpty").style.display = hits.length ? "none" : "block";
 }
@@ -2288,7 +2352,7 @@ window.__SIGNS_I18N__ = {"ko": {"finger": {"A":"엄지는 주먹 옆에 세워 �
 #bgmPanel .bp-sleep button{border-radius:999px;border:1px solid rgba(237,232,220,.3);background:transparent;color:#EDE8DC;font:700 9.5px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.14em;padding:7px 10px;cursor:pointer}
 #bgmPanel .bp-sleep button.on{border-color:#FFB340;color:#FFB340}
 #bgmPanel .bp-sleep span{font-size:9.5px;letter-spacing:.12em;color:#A79F8E}
-#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease,background-color .8s ease}
+#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s var(--ease-fade),background-color .8s var(--ease-fade)}
 body.mood-focus #bgmTint{background:#7FB2FF;opacity:.07}
 body.mood-relax #bgmTint{background:#FF9E57;opacity:.085}
 body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}

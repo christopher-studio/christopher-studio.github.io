@@ -70,14 +70,14 @@ a{color:inherit}
 .lang-toggle .lt{
   font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
   background:transparent;color:var(--dim);border:0;padding:7px 13px 8px;cursor:pointer;min-height:36px;
-  transition:background .15s ease,color .15s ease;
+  transition:background .15s var(--ease-ui),color .15s var(--ease-ui);
 }
 .lang-toggle .lt.is-on{background:var(--bone);color:var(--void)}
 .studio-btn{
   display:inline-flex;align-items:center;gap:8px;min-height:44px;
   font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--bone);
   text-decoration:none;border:1.5px solid var(--edge);border-radius:999px;padding:6px 15px 7px;
-  background:rgba(237,232,220,.05);transition:border-color .15s ease,transform .13s var(--press);
+  background:rgba(237,232,220,.05);transition:border-color .15s var(--ease-ui),transform .13s var(--press);
 }
 .studio-btn:active{transform:scale(.96)}
 .studio-btn svg{width:16px;height:16px;flex:none}
@@ -157,7 +157,7 @@ table.pt{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;
   display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;height:100%;min-height:56px;
   border-radius:7px;border:1px solid #22345a;background:var(--navy2);cursor:pointer;
   padding:5px 6px 6px;text-align:left;font-family:inherit;color:#fff;
-  transition:opacity .18s ease,border-color .18s ease;
+  transition:opacity .18s var(--ease-ui),border-color .18s var(--ease-ui);
 }
 .pt .cell:hover{border-color:var(--cat)}
 .pt .cell.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 12px rgba(255,215,94,.35)}
@@ -207,6 +207,17 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 @media (min-width:560px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 240px)}}
 @media (max-width:559px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 128px)}}
 .f-pill{display:none}
+</style>
+<!-- STUDIO MOTION v1 (2026-12-06): shared transition vocabulary — source of
+     record: studio-portal-src/MOTION-SNIPPET.html -->
+<style id="studio-motion">
+:root{
+  --mv-text:cubic-bezier(.22,1,.36,1);
+  --mv-panel:cubic-bezier(.22,1,.36,1);
+  --mv-out:cubic-bezier(.5,0,.75,0);
+  --ease-ui:cubic-bezier(.25,1,.5,1);
+  --ease-fade:cubic-bezier(.65,0,.35,1);
+}
 </style>
 </head>
 <body>
@@ -808,7 +819,7 @@ window.__STUDIO_DICT__ = {"nobelSignSub": {"en": "STUDIO D — THE NOBEL TABLE",
 #bgmPanel .bp-sleep button{border-radius:999px;border:1px solid rgba(237,232,220,.3);background:transparent;color:#EDE8DC;font:700 9.5px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.14em;padding:7px 10px;cursor:pointer}
 #bgmPanel .bp-sleep button.on{border-color:#FFB340;color:#FFB340}
 #bgmPanel .bp-sleep span{font-size:9.5px;letter-spacing:.12em;color:#A79F8E}
-#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease,background-color .8s ease}
+#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s var(--ease-fade),background-color .8s var(--ease-fade)}
 body.mood-focus #bgmTint{background:#7FB2FF;opacity:.07}
 body.mood-relax #bgmTint{background:#FF9E57;opacity:.085}
 body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}

@@ -41,7 +41,7 @@
   .l-sheet{display:flex; gap:6px; margin-top:22px;}
   .l-sheet .lt{width:44px; aspect-ratio:4/3; border-radius:4px; overflow:hidden; background:#2A1D17;
     opacity:.25; transform:translateY(8px) scale(.92);
-    transition:opacity .2s ease, transform .22s var(--spring);}
+    transition:opacity .2s var(--ease-ui), transform .22s var(--spring);}
   /* v7.1: elastic completion — when the count lands, the sheet pops once (≤220ms settle) */
   @keyframes lpop{0%{transform:scale(.94);} 100%{transform:scale(1);}}
   .loader.done .l-mid{animation:lpop .22s var(--spring);}
@@ -63,7 +63,7 @@
      blended with it; the tint is the site's own paper, the blur is
      the chrome's own glass language. */
   .nav-veil{position:fixed; top:0; left:0; right:0; height:54px; z-index:109; pointer-events:none;
-    opacity:0; transition:opacity .3s ease;
+    opacity:0; transition:opacity .3s var(--ease-ui);
     background:linear-gradient(180deg, rgba(243,236,219,.16), rgba(243,236,219,.05) 68%, rgba(243,236,219,0));
     backdrop-filter:blur(10px) saturate(1.05); -webkit-backdrop-filter:blur(10px) saturate(1.05);}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -639,7 +639,7 @@
     font-size:12px; letter-spacing:.18em; color:var(--ink-soft); text-transform:uppercase;}
   #topBtn{font:inherit; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer;
     background:var(--pop); border:2px solid var(--ink); color:var(--ink);
-    border-radius:999px; padding:11px 20px; box-shadow:4px 4px 0 var(--ink); transition:transform .12s, box-shadow .12s;}
+    border-radius:999px; padding:11px 20px; box-shadow:4px 4px 0 var(--ink); transition:transform .12s var(--ease-ui), box-shadow .12s var(--ease-ui);}
   #topBtn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink);}
 
   /* ---------- v7.1: halftone （網点） print texture ----------
@@ -785,7 +785,7 @@
   .lightbox figcaption{margin-top:16px; color:#f3efe3; font-size:12px; letter-spacing:.22em; text-transform:uppercase;}
   .lb-quote{margin:15px auto 0; max-width:600px; font-family:Georgia,serif; font-style:italic;
     font-size:clamp(14.5px,2.6vw,17px); line-height:1.55; color:#f3efe3;
-    opacity:0; transition:opacity .25s ease .06s;}
+    opacity:0; transition:opacity .25s var(--ease-ui) .06s;}
   .lightbox.show .lb-quote{opacity:1;}
   .lightbox.closing .lb-quote{opacity:0; transition:opacity .12s ease-in;}
   .lb-quote .qattr{display:block; margin-top:7px; font-style:normal; font-family:inherit;
@@ -906,6 +906,17 @@
 <style id="studio-chrome-fix">
 @media (min-width:560px){nav{padding-left:264px}}
 @media (max-width:559px){nav{padding-left:148px}}
+</style>
+<!-- STUDIO MOTION v1 (2026-12-06): shared transition vocabulary — source of
+     record: studio-portal-src/MOTION-SNIPPET.html -->
+<style id="studio-motion">
+:root{
+  --mv-text:cubic-bezier(.22,1,.36,1);
+  --mv-panel:cubic-bezier(.22,1,.36,1);
+  --mv-out:cubic-bezier(.5,0,.75,0);
+  --ease-ui:cubic-bezier(.25,1,.5,1);
+  --ease-fade:cubic-bezier(.65,0,.35,1);
+}
 </style>
 </head>
 <body>
@@ -4525,7 +4536,7 @@ window.__STUDIO_APPLY_LANG__ = function(lang){
 #bgmPanel .bp-sleep button{border-radius:999px;border:1px solid rgba(237,232,220,.3);background:transparent;color:#EDE8DC;font:700 9.5px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.14em;padding:7px 10px;cursor:pointer}
 #bgmPanel .bp-sleep button.on{border-color:#FFB340;color:#FFB340}
 #bgmPanel .bp-sleep span{font-size:9.5px;letter-spacing:.12em;color:#A79F8E}
-#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease,background-color .8s ease}
+#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s var(--ease-fade),background-color .8s var(--ease-fade)}
 body.mood-focus #bgmTint{background:#7FB2FF;opacity:.07}
 body.mood-relax #bgmTint{background:#FF9E57;opacity:.085}
 body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
