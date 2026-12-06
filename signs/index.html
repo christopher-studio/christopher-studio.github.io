@@ -890,8 +890,8 @@ function catLabel(id){
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
 function rowHTML(labEn, labJa, pair){
-  return '<div class="row"><div class="lab">'+labEn+' · <span class="lab-ja" lang="ja">'+labJa+'</span></div>'+
-         '<p>'+esc(pair[0])+'<span class="ja" lang="ja">'+esc(pair[1])+'</span></p></div>';
+  return '<div class="row"><div class="lab">'+labEn+'</div>'+
+         '<p>'+esc(pair[0])+(pair[1]?'<span class="ja" lang="ja">'+esc(pair[1])+'</span>':'')+'</p></div>';
 }
 function cardHTML(s, idx){
   var h = '<article class="sign" data-cat="'+s.cat+'">';
@@ -899,17 +899,17 @@ function cardHTML(s, idx){
   h += '<div class="cat">'+catLabel(s.cat)+(s.lang ? ' · '+esc(s.lang) : ' · ASL')+'</div>';
   h += '<h2>'+esc(s.en)+'</h2>';
   h += '<span class="gloss">GLOSS <b>'+esc(s.gloss)+'</b></span>';
-  h += '<div class="ja-mean" lang="ja">'+esc(s.ja)+'</div>';
+  if (s.ja) h += '<div class="ja-mean" lang="ja">'+esc(s.ja)+'</div>';
   if (s.fig){
     h += '<div class="diagram">' + figureSVG(s) +
-         '<div class="cap">'+esc(s.cap[0])+' · <span lang="ja">'+esc(s.cap[1])+'</span></div></div>';
+         '<div class="cap">'+esc(s.cap[0])+(s.cap[1]?' · <span lang="ja">'+esc(s.cap[1])+'</span>':'')+'</div></div>';
   }
   h += '<div class="rows">';
   h += rowHTML(window.__sgT?window.__sgT("handshape"):"HANDSHAPE","手の形", s.hand);
   h += rowHTML(window.__sgT?window.__sgT("location"):"LOCATION","位置", s.place);
   h += rowHTML(window.__sgT?window.__sgT("movement"):"MOVEMENT","動き", s.move);
   h += '</div>';
-  if (s.note) h += '<p class="note">'+esc(s.note[0])+'<span class="ja" lang="ja">'+esc(s.note[1])+'</span></p>';
+  if (s.note) h += '<p class="note">'+esc(s.note[0])+(s.note[1]?'<span class="ja" lang="ja">'+esc(s.note[1])+'</span>':'')+'</p>';
   h += '</article>';
   return h;
 }
@@ -1407,7 +1407,7 @@ function byId(id){ for (var i=0;i<VIDEOS.length;i++) if (VIDEOS[i].id===id) retu
 function vcatLabel(id){ for (var i=0;i<VCATS.length;i++) if (VCATS[i][0]===id) return VCATS[i]; return [id,id,""]; }
 function badges(v){
   var h = '<span class="badge">'+v.lang+'</span>';
-  if (v.cc) h += '<span class="badge cc">CC · <span lang="ja">字幕</span></span>';
+  if (v.cc) h += '<span class="badge cc">'+(window.__sgT?esc(window.__sgT('ccLab')):'CC · <span lang="ja">字幕</span>')+'</span>';
   return h;
 }
 function cardHTMLv(v){
@@ -1424,7 +1424,7 @@ function heroHTML(v){
     '<div class="shade"></div><div class="inner">' +
     '<div class="kick">' + (window.__sgT ? esc(window.__sgT('featured')) : 'FEATURED · <span lang="ja">今日のおすすめ</span>') + '</div>' +
     '<h2>'+esc(v.t)+'</h2>' +
-    '<p>'+esc(v.d[0])+'<span class="ja" lang="ja">'+esc(v.d[1])+'</span></p>' +
+    '<p>'+esc(v.d[0])+(v.d[1]?'<span class="ja" lang="ja">'+esc(v.d[1])+'</span>':'')+'</p>' +
     '<div class="meta"><span>'+esc(v.ch)+'</span><span>'+v.y+'</span><span>'+v.dur+'</span>'+badges(v)+'</div>' +
     '<div class="acts">' +
     '<button type="button" class="btn play" data-play="'+v.id+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5 v15 l13 -7.5 z"/></svg> ' + (window.__sgT ? esc(window.__sgT('playBtn')) : 'PLAY <span lang="ja">再生</span>') + '</button>' +
@@ -1442,7 +1442,7 @@ function renderHome(){
   VCATS.forEach(function(c){
     var vs = VIDEOS.filter(function(v){ return v.cat===c[0]; });
     if (!vs.length) return;
-    html += '<div class="vrow"><h3>'+c[1]+' <span class="ja" lang="ja">'+c[2]+'</span> <span class="cnt">'+(window.__sgVid?window.__sgVid(vs.length):vs.length+" VIDEOS")+'</span></h3><div class="track">';
+    html += '<div class="vrow"><h3>'+c[1]+(c[2]?' <span class="ja" lang="ja">'+c[2]+'</span>':'')+' <span class="cnt">'+(window.__sgVid?window.__sgVid(vs.length):vs.length+" VIDEOS")+'</span></h3><div class="track">';
     vs.forEach(function(v){ html += cardHTMLv(v); });
     html += '</div></div>';
   });
@@ -1477,7 +1477,7 @@ function openVideo(id){
   document.getElementById("mTitle").textContent = v.t;
   var c = vcatLabel(v.cat);
   document.getElementById("mMeta").innerHTML =
-    '<span>'+esc(v.ch)+'</span><span>'+v.y+'</span><span>'+v.dur+'</span><span>'+c[1]+' · <span lang="ja">'+c[2]+'</span></span>'+badges(v);
+    '<span>'+esc(v.ch)+'</span><span>'+v.y+'</span><span>'+v.dur+'</span><span>'+c[1]+(c[2]?' · <span lang="ja">'+c[2]+'</span>':'')+'</span>'+badges(v);
   document.getElementById("mDesc").innerHTML = esc(v.d[0])+'<span class="ja" lang="ja">'+esc(v.d[1])+'</span>';
   document.getElementById("mWatch").href = "https://www.youtube.com/watch?v="+v.id;
   syncModalListBtn();
@@ -1896,6 +1896,13 @@ window.__SIGNS_I18N__ = {"ko": {"finger": {"A":"엄지는 주먹 옆에 세워 �
   var ORIG_VCATS = VCATS.map(function(c){ return c.slice(); });
   var ORIG_VD = VIDEOS.map(function(v){ return v.d.slice(); });
   var cur = 'ja';
+  /* Page-dictionary corrections (mirrored in wire_signs.py): a CC badge
+     label for badges(), and the en video-search placeholder, whose en
+     value still carried a Japanese example word. */
+  if (window.__STUDIO_DICT__){
+    if (!window.__STUDIO_DICT__.ccLab) window.__STUDIO_DICT__.ccLab = {en:'CC', ja:'CC · 字幕', ko:'CC · 자막', es:'CC · subtítulos', fr:'CC · sous-titres', zh:'CC · 字幕', pt:'CC · legendas', de:'CC · Untertitel'};
+    if (window.__STUDIO_DICT__.videoSearchPh) window.__STUDIO_DICT__.videoSearchPh.en = 'Search videos — try “news”…';
+  }
   function T(){ return window.__SIGNS_I18N__[cur] || null; }
   function ui(k){ var t=T(); if(t && t.ui && t.ui[k]) return t.ui[k]; var d=window.__STUDIO_DICT__; return d && d[k] ? (d[k][cur] || d[k].en) : k; }
   window.__sgT = function(k){ return ui(k); };
@@ -1903,7 +1910,10 @@ window.__SIGNS_I18N__ = {"ko": {"finger": {"A":"엄지는 주먹 옆에 세워 �
   window.__sgVid = function(n){ if(T()) return n + ' ' + ui('videosSuffix'); return n + (n===1 ? ' VIDEO' : ' VIDEOS'); };
   window.__sgListLabel = function(on){ if(T()) return on ? ui('inMyList') : ui('addToList'); return on ? 'IN MY LIST — TAP TO REMOVE' : 'ADD TO MY LIST'; };
   function sweep(){
-    var on = !!T();
+    /* Japanese secondary lines are shown in ja mode only. The other
+       seven languages — en included — render the selected language
+       alone (same rule as fdesc / fingerChrome; re-scan 2026-12-06). */
+    var on = (cur !== 'ja');
     document.querySelectorAll('#view-dict [lang="ja"], #view-home [lang="ja"], #modal [lang="ja"]').forEach(function(x){
       if (x.hasAttribute('data-i18n')) return;
       if (on) x.style.display = 'none'; else x.style.removeProperty('display');
@@ -1936,6 +1946,35 @@ window.__SIGNS_I18N__ = {"ko": {"finger": {"A":"엄지는 주먹 옆에 세워 �
     t = document.querySelector(V + 'footer [data-i18n="practiceTip"]'); if (t) boldLead(t, ui('practiceTip'));
     document.querySelectorAll(V + 'footer [lang="ja"]').forEach(function(x){ x.style.display = 'none'; });
   }
+  /* The dict / home views' prose blocks show the SELECTED language only,
+     the same treatment fingerChrome gives the finger view (applyDict
+     restores the bilingual originals for ja/en, so this runs after it,
+     on every language change). The Japanese sibling lines of the
+     overwritten blocks are hidden in every mode — the primary line now
+     carries the selected language by itself. */
+  function dictChrome(){
+    var t;
+    t = document.querySelector('#view-dict .lede'); if (t) t.textContent = ui('lede');
+    t = document.querySelector('#view-dict .howto'); if (t) boldLead(t, ui('howto'));
+    t = document.querySelector('#view-dict [data-i18n="studyAid"]'); if (t) boldLead(t, ui('studyAid'));
+    t = document.querySelector('#view-dict #empty'); if (t) t.textContent = ui('emptySigns');
+    t = document.querySelector('#view-home [data-i18n="videoHeading"]'); if (t) t.textContent = ui('videoHeading');
+    t = document.querySelector('#view-home [data-i18n="videoLede"]'); if (t) t.textContent = ui('videoLede');
+    t = document.querySelector('#view-home #searchEmpty'); if (t) t.textContent = ui('noVideo');
+    var sr = document.querySelector('#view-home [data-i18n="searchResults"]');
+    if (sr && sr.childNodes[0]) { sr.childNodes[0].nodeValue = ui('searchResults') + ' '; var sj = sr.querySelector('.ja'); if (sj) sj.style.display = 'none'; }
+    var ml = document.querySelector('#view-home [data-i18n="tabMyList"]');
+    if (ml && ml.childNodes[0]) { ml.childNodes[0].nodeValue = ui('tabMyList') + ' '; var mj = ml.querySelector('.ja'); if (mj) mj.style.display = 'none'; }
+    document.querySelectorAll('#view-dict footer [lang="ja"]:not([data-i18n]), #view-home footer [lang="ja"]:not([data-i18n])').forEach(function(x){ x.style.display = 'none'; });
+    /* The view tabs and the My List button get the same single-language
+       treatment: primary label from the dictionary, Japanese gloss span
+       hidden in every mode (in ja mode the primary IS Japanese). */
+    [['[data-i18n="tabDict"]','tabDict'],['[data-i18n="tabFinger"]','tabFinger'],['[data-i18n="tabVideos"]','tabVideos'],['#mylistBtn','tabMyList']].forEach(function(pr){
+      var b = document.querySelector(pr[0]); if (!b) return;
+      for (var i=0;i<b.childNodes.length;i++){ var nd=b.childNodes[i]; if (nd.nodeType===3 && nd.nodeValue.trim()){ nd.nodeValue = ui(pr[1]) + ' '; break; } }
+      var js = b.querySelector('[lang="ja"]'); if (js) js.style.display = 'none';
+    });
+  }
   window.__STUDIO_APPLY_LANG__ = function(lang){
     cur = lang;
     if (window.__studioApplyDict) window.__studioApplyDict(lang);
@@ -1948,19 +1987,38 @@ window.__SIGNS_I18N__ = {"ko": {"finger": {"A":"엄지는 주먹 옆에 세워 �
         s.cap = tr.cap ? [tr.cap, ''] : o.cap;
         s.note = tr.note ? [tr.note, ''] : o.note;
         s.ja = tr.ja || o.ja;
-      } else { s.hand = o.hand; s.place = o.place; s.move = o.move; s.cap = o.cap; s.note = o.note; s.ja = o.ja; }
+      } else if (cur === 'ja') {
+        /* ja/en used to restore the bilingual [en, ja] pairs, which left
+           the full Japanese description visible in en mode (and English
+           leading in ja mode) — the 2026-12-05 audit's HANDS leftover.
+           Both now resolve to the selected language only, exactly like
+           the six translated tables above. For en the meaning line is
+           suppressed (s.ja = ''): the entry's English name is the h2. */
+        s.hand = [o.hand[1], '']; s.place = [o.place[1], '']; s.move = [o.move[1], ''];
+        s.cap = o.cap ? [o.cap[1], ''] : null;
+        s.note = o.note ? [o.note[1], ''] : null;
+        s.ja = o.ja;
+      } else { /* en */
+        s.hand = [o.hand[0], '']; s.place = [o.place[0], '']; s.move = [o.move[0], ''];
+        s.cap = o.cap ? [o.cap[0], ''] : null;
+        s.note = o.note ? [o.note[0], ''] : null;
+        s.ja = '';
+      }
     });
     CATS.forEach(function(c, i){
       if (t && t.cats && t.cats[c[0]]) { c[1] = t.cats[c[0]]; c[2] = ''; }
-      else { c[1] = ORIG_CATS[i][1]; c[2] = ORIG_CATS[i][2]; }
+      else if (cur === 'ja') { c[1] = ORIG_CATS[i][2]; c[2] = ''; }
+      else { c[1] = ORIG_CATS[i][1]; c[2] = ''; }
     });
     VCATS.forEach(function(c, i){
       if (t && t.vcats && t.vcats[c[0]]) { c[1] = t.vcats[c[0]]; c[2] = ''; }
-      else { c[1] = ORIG_VCATS[i][1]; c[2] = ORIG_VCATS[i][2]; }
+      else if (cur === 'ja') { c[1] = ORIG_VCATS[i][2]; c[2] = ''; }
+      else { c[1] = ORIG_VCATS[i][1]; c[2] = ''; }
     });
     VIDEOS.forEach(function(v, i){
       if (t && t.videos && t.videos[v.id]) v.d = [t.videos[v.id], ''];
-      else v.d = ORIG_VD[i];
+      else if (cur === 'ja') v.d = [ORIG_VD[i][1] || ORIG_VD[i][0], ''];
+      else v.d = [ORIG_VD[i][0], ''];
     });
     var chips = document.querySelectorAll('#chips .chip');
     chips.forEach(function(b, i){
@@ -1969,6 +2027,7 @@ window.__SIGNS_I18N__ = {"ko": {"finger": {"A":"엄지는 주먹 옆에 세워 �
     render(); renderHome();
     if (window.__sgRenderFinger) window.__sgRenderFinger();
     fingerChrome();
+    dictChrome();
     if (currentVideo){
       var c = vcatLabel(currentVideo.cat);
       document.getElementById('mMeta').innerHTML = '<span>'+esc(currentVideo.ch)+'</span><span>'+currentVideo.y+'</span><span>'+currentVideo.dur+'</span><span>'+c[1]+(c[2]?' · <span lang="ja">'+c[2]+'</span>':'')+'</span>'+badges(currentVideo);
