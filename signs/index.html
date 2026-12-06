@@ -474,7 +474,7 @@ function glyph(name, mode){
     case "hhand": return open + '<path d="'+P.hhand+'"/><path d="M-8 -3.4 L19.5 -3.6" '+seam+'/></g>';
     case "chand": return open + '<path d="'+P.chand+'"/>' +
       '<path d="M8.5 -16 C5.8 -12 5 -8.5 5.4 -4.5" '+seam+'/><path d="M6.8 11.5 C4.6 8.8 3.9 5.8 4.1 2.5" '+seam+'/></g>';
-    case "fhand": return open + '<path fill-rule="evenodd" d="'+P.fhand+' M-10.8 -15.4 C-9.5 -15.4 -9.4 -14.4 -9.4 -13.4 C-9.4 -12.4 -10 -11.4 -10.8 -11.4 C-11.6 -11.4 -12.2 -12.4 -12.2 -13.4 C-12.2 -14.4 -12.1 -15.4 -10.8 -15.4 Z"/></g>';
+    case "fhand": return open + '<path fill-rule="evenodd" d="'+P.fhand+' M-10.7 -15.6 C-9.7 -15.6 -9.1 -14.5 -9.1 -13.3 C-9.1 -12.1 -9.8 -11 -10.7 -11 C-11.6 -11 -12.3 -12.1 -12.3 -13.3 C-12.3 -14.5 -11.7 -15.6 -10.7 -15.6 Z"/></g>';
   }
   return "";
 }
@@ -1634,15 +1634,17 @@ function handSVG(cfg){
   if (cfg.oval){
     /* O: no ring shape. The four fingers arc over the top as one
        curved hand, the thumb arcs up from below, and their tips
-       meet — the O is the open space the two arcs enclose. */
-    s += '<path d="M34 92 L33.5 74 C33.3 68 36 65.5 40 65 L60 65 C64 65.5 66.7 68 66.5 74 L66 92 Z" fill="'+A+'" '+edge+'/>';
-    s += '<path d="M37 66 C37 40 43 28 50 28 C57 28 63 40 63 60" fill="none" stroke="'+EDGE+'" stroke-width="11.6" stroke-linecap="round"/>';
-    s += '<path d="M37 66 C37 40 43 28 50 28 C57 28 63 40 63 60" fill="none" stroke="'+A+'" stroke-width="8.6" stroke-linecap="round"/>';
-    s += '<path d="M40.5 32.5 L45 38" '+seam+'/>';
-    s += '<path d="M50 29.5 L50 36.5" '+seam+'/>';
-    s += '<path d="M59.5 32.5 L55 38" '+seam+'/>';
-    s += '<path d="M37 66 C41 73 47 74.5 51 72 C57 70 61 66 63 60" fill="none" stroke="'+EDGE+'" stroke-width="10.6" stroke-linecap="round"/>';
-    s += '<path d="M37 66 C41 73 47 74.5 51 72 C57 70 61 66 63 60" fill="none" stroke="'+A+'" stroke-width="7.6" stroke-linecap="round"/>';
+       meet — the O is the open space the two arcs enclose. The
+       arcs are kept wide and low so the enclosed space is round
+       like a real O, not a tall slot. */
+    s += '<path d="M35 92 L34.5 76 C34.3 70 36.5 67 40 66.5 L60 66.5 C63.5 67 65.7 70 65.5 76 L65 92 Z" fill="'+A+'" '+edge+'/>';
+    s += '<path d="M36 64 C33.5 50 37 37 44 34.8 C47.5 33.6 52.5 33.6 56 34.8 C63 37 66.5 50 64 58" fill="none" stroke="'+EDGE+'" stroke-width="11.6" stroke-linecap="round"/>';
+    s += '<path d="M36 64 C33.5 50 37 37 44 34.8 C47.5 33.6 52.5 33.6 56 34.8 C63 37 66.5 50 64 58" fill="none" stroke="'+A+'" stroke-width="8.6" stroke-linecap="round"/>';
+    s += '<path d="M41 37 L45.5 42" '+seam+'/>';
+    s += '<path d="M50 35 L50 41.5" '+seam+'/>';
+    s += '<path d="M59 37 L54.5 42" '+seam+'/>';
+    s += '<path d="M36 64 C39 68.5 44 70.5 49.5 69.5 C55.5 68.5 61 65.5 64 58" fill="none" stroke="'+EDGE+'" stroke-width="10.6" stroke-linecap="round"/>';
+    s += '<path d="M36 64 C39 68.5 44 70.5 49.5 69.5 C55.5 68.5 61 65.5 64 58" fill="none" stroke="'+A+'" stroke-width="7.6" stroke-linecap="round"/>';
     s += '</g>';
     if (cfg.arrow) s += '<path d="'+cfg.arrow+'" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>';
     return s + '</svg>';
@@ -1662,7 +1664,7 @@ function handSVG(cfg){
       var st = cfg.f[i], cx = xs[i];
       var spread = (cfg.spread && st===2) ? (i-1.5)*5 : 0;
       var fx = cx + spread;
-      if (cfg.pinch && ((cfg.pinch==="f" && i===0) || (cfg.pinch==="d" && i===1))){
+      if (cfg.pinch && ((cfg.pinch==="f" && i===0) || (cfg.pinch==="d" && i>=1))){
         /* this finger is drawn in the pinch block below, curving
            down to meet the thumb — not as a folded bump */
       } else if (cfg.hook && i===0){
@@ -1685,44 +1687,53 @@ function handSVG(cfg){
   }
   if (cfg.cross) s += '<path d="M40.5 27 L49 55" '+seam+'/>';
   if (cfg.pinch === "f"){
-    /* F: the index finger arcs down and its fingertip meets the
-       thumb tip rising from the palm. The "circle" of F is the
-       open space enclosed by the two fingers and the palm — no
-       ring shape is drawn. */
-    s += '<path d="M38 58 C37 47 34.8 38.5 33 34 C31.8 30.6 34 27.2 37.2 27.6 C40 28 41.6 31 40.4 34.2 C39.6 36.6 37.6 38 35.4 38.4" fill="none" stroke="'+EDGE+'" stroke-width="11.6" stroke-linecap="round"/>';
-    s += '<path d="M38 58 C37 47 34.8 38.5 33 34 C31.8 30.6 34 27.2 37.2 27.6 C40 28 41.6 31 40.4 34.2 C39.6 36.6 37.6 38 35.4 38.4" fill="none" stroke="'+A+'" stroke-width="8.6" stroke-linecap="round"/>';
-    s += '<path d="M37 86 C33 70 31.5 56 32.8 46.5 C33.6 42.4 34.4 39.8 35.4 38.4" fill="none" stroke="'+EDGE+'" stroke-width="10.6" stroke-linecap="round"/>';
-    s += '<path d="M37 86 C33 70 31.5 56 32.8 46.5 C33.6 42.4 34.4 39.8 35.4 38.4" fill="none" stroke="'+A+'" stroke-width="7.6" stroke-linecap="round"/>';
+    /* F, matched to a real hand (the owner's own F photo, 2026-12-06):
+       the thumb rises DIAGONALLY from the palm's base — never a
+       vertical bar at the left edge — and the index comes down from
+       its knuckle in a short arc; the two fingertips meet at mid
+       height on the left, and the "circle" is the small open space
+       enclosed by the index, the thumb and the palm's top edge. */
+    s += '<path d="M38 58 C37.6 50 37.2 43.5 35 39.8 C33.6 37 30.4 36.2 28.2 38 C26.3 39.5 25.6 42.2 26 45.2" fill="none" stroke="'+EDGE+'" stroke-width="10" stroke-linecap="round"/>';
+    s += '<path d="M38 58 C37.6 50 37.2 43.5 35 39.8 C33.6 37 30.4 36.2 28.2 38 C26.3 39.5 25.6 42.2 26 45.2" fill="none" stroke="'+A+'" stroke-width="7" stroke-linecap="round"/>';
+    s += '<path d="M36 85 C33 73 29.5 60 27.3 51 C26.7 48.6 26.2 46.8 26 45.2" fill="none" stroke="'+EDGE+'" stroke-width="10" stroke-linecap="round"/>';
+    s += '<path d="M36 85 C33 73 29.5 60 27.3 51 C26.7 48.6 26.2 46.8 26 45.2" fill="none" stroke="'+A+'" stroke-width="7" stroke-linecap="round"/>';
   }
   if (cfg.pinch === "d"){
-    /* D: the middle fingertip curls down beside the standing
-       index and meets the thumb tip, which crosses the palm front
-       diagonally. The ring is the space enclosed by the index,
-       the curled middle finger and the thumb — no circle drawn. */
+    /* D: the middle, ring AND pinky fingertips all curl down and
+       converge on the thumb tip below the standing index (the real
+       handshape — three fingertips pressing the thumb pad, forming
+       a small circle under the index). The ring and pinky travel
+       inward to the cluster; they are not bumps at their own
+       columns. The ring is the space the cluster encloses. */
     s += '<path d="M48 58 C49.5 50 50.5 44 48.5 39.5 C47 36.4 43.4 36 41.6 38.6 C40.2 40.7 41.4 44 44.5 46" fill="none" stroke="'+EDGE+'" stroke-width="11.6" stroke-linecap="round"/>';
     s += '<path d="M48 58 C49.5 50 50.5 44 48.5 39.5 C47 36.4 43.4 36 41.6 38.6 C40.2 40.7 41.4 44 44.5 46" fill="none" stroke="'+A+'" stroke-width="8.6" stroke-linecap="round"/>';
-    s += thumbAcross(35, 85, 43, 50, 9);
+    s += '<path d="M58 58 C58.8 52 57.8 47 54.8 44 C53 42 49.8 42.2 48.2 44.6 C47 46.6 47.8 49.4 49.8 51.3" fill="none" stroke="'+EDGE+'" stroke-width="11" stroke-linecap="round"/>';
+    s += '<path d="M58 58 C58.8 52 57.8 47 54.8 44 C53 42 49.8 42.2 48.2 44.6 C47 46.6 47.8 49.4 49.8 51.3" fill="none" stroke="'+A+'" stroke-width="8.1" stroke-linecap="round"/>';
+    s += '<path d="M67 58 C65.8 52.8 62.8 49.2 59 48 C56.2 47.1 53.9 48.8 53.4 51 C53.2 52 53.2 52.6 53.5 53" fill="none" stroke="'+EDGE+'" stroke-width="10.2" stroke-linecap="round"/>';
+    s += '<path d="M67 58 C65.8 52.8 62.8 49.2 59 48 C56.2 47.1 53.9 48.8 53.4 51 C53.2 52 53.2 52.6 53.5 53" fill="none" stroke="'+A+'" stroke-width="7.4" stroke-linecap="round"/>';
+    s += thumbAcross(35, 85, 48, 50, 9.5);
   }
   if (cfg.touch !== undefined && cfg.touch !== null){
     var tcx = xs[cfg.touch] + ((cfg.spread) ? (cfg.touch-1.5)*5 : 0);
     var ttop = 56 - Math.round(baseLen[cfg.touch]*0.55);
     /* the thumb is a tapered thumb shape (base wide, round tip),
        never a uniform bar, and its tip lands on the fingertip pad */
-    s += thumbAcross(35, 82, tcx, ttop+11, 9);
+    s += thumbAcross(34.5, 83, tcx, ttop+11, 9);
   }
   switch(cfg.th){
     /* thumbs are tapered shapes with a base and a tip — never bars */
     case "up":    s += '<path d="M33.5 87 C27.5 80 23.8 66 24.3 50 C24.6 42.3 27.8 38.2 30.8 40.8 C33.8 43.4 34.1 50 34.2 58 C34.3 68 34.2 78 33.9 87 Z" fill="'+A+'" '+edge+'/>'; break;
     case "across":s += thumbAcross(35, 88, 62, 71, 9.5); break;
     case "front": s += thumbAcross(35, 91, 63, 81, 9.5); break;
+    case "fronte":s += thumbAcross(34.5, 73, 63.5, 64, 9.5); break;
     case "frontmid": s += thumbAcross(35, 74, 63, 65, 9.5); break;
     case "frontdiag": s += thumbAcross(34, 86, 65, 60, 9.5); break;
-    case "out":   s += '<path d="M33.5 64.5 C24.5 62.5 14.5 59.5 8.2 55.8 C4.6 53.7 5.6 48.2 10.2 47.2 C19 45.4 28 50 34 56.5 Z" fill="'+A+'" '+edge+'/>'; break;
-    case "diag":  s += thumbAcross(31.5, 87, 45, 63, 9.5); break;
-    case "tuck":  s += '<path d="M49.5 84.5 C49.5 76.5 55.5 72.6 60.8 74.2 C65.8 75.7 67.8 80.2 66.3 84.8 C64.2 89.6 51.8 89.4 49.5 84.5 Z" fill="'+A+'" '+edge+'/>'; break;
+    case "out":   s += '<path d="M33.5 69 C24.5 67 14.5 63.5 8.4 59.5 C4.8 57.2 5.8 51.8 10.4 51 C19 49.4 28 54.5 34 61.5 Z" fill="'+A+'" '+edge+'/>'; break;
+    case "diag":  s += thumbAcross(34, 87, 44, 58, 9.5); break;
+    case "tuck":  s += thumbAcross(38, 86, 64, 74, 9); break;
     case "tucktip": s += '<path d="M42.5 92 C43 84.2 47 80.3 50 80.3 C53 80.3 57 84.2 57.5 92 Z" fill="'+A+'" '+edge+'/>'; break;
     case "peekT": s += '<path d="M38.4 52 C38.4 42.5 40.4 37.3 43 37.3 C45.6 37.3 47.6 42.5 47.6 52 Z" fill="'+PAD+'" stroke="'+EDGE+'" stroke-width="1.2"/><path d="M40.4 44.5 Q43 43.2 45.6 44.5" '+seam+'/>'; break;
-    case "peekV": s += '<path d="M36.8 90 C38.4 73.5 40.3 59.5 41.7 49 C42.3 44.2 45.5 44.2 46.1 49 C47.5 59.5 49.4 73.5 51 90 Z" fill="'+A+'" '+edge+'/>'; break;
+    case "peekV": s += thumbAcross(40.5, 76, 44, 42, 8.5); break;
   }
   s += '</g>';
   if (cfg.arrow) s += '<path d="'+cfg.arrow+'" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>';
@@ -1734,7 +1745,7 @@ var ALPHA = [
   ["B",{f:[2,2,2,2],th:"across"},"Four fingers up together; thumb folds across the palm.","4本の指をそろえて立て、親指は手のひらに折り込む。"],
   ["C",{f:[1,1,1,1],th:"diag"},"Hand curves into a C — fingers and thumb both bent.","手をCの形に曲げる——指も親指も湾曲させる。"],
   ["D",{f:[2,0,0,0],pinch:"d",th:"none"},"Index up; the other fingertips meet the thumb.","人差し指を立て、他の指先を親指に合わせる。"],
-  ["E",{f:[0,0,0,0],th:"front"},"All fingers folded tight; thumb across the front.","全ての指をきつく折り、親指は前面に横たえる。"],
+  ["E",{f:[0,0,0,0],th:"fronte"},"All fingers folded tight; thumb across the front.","全ての指をきつく折り、親指は前面に横たえる。"],
   ["F",{f:[0,2,2,2],pinch:"f",th:"none"},"Thumb and index make a circle; three fingers up.","親指と人差し指で輪を作り、3本の指を立てる。"],
   ["G",{f:[2,0,0,0],th:"up",rot:-90},"Index points sideways, like pointing at the horizon.","人差し指を横に向け、地平線を指すように。"],
   ["H",{f:[2,2,0,0],th:"tuck",rot:-90},"Index and middle together, pointing sideways.","人差し指と中指をそろえて横に向ける。"],
