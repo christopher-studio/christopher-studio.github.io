@@ -3267,53 +3267,81 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   }
 
   /* ---------- HANDS: fingerspelling morph ----------
-     Poses are the canonical HANDS recipes (ALPHA table):
-       S {f:[0,0,0,0], th:"frontdiag"}   I {f:[0,0,0,2], th:"frontmid"}
-       G {f:[2,0,0,0], th:"up", rot:-90} N {f:[1,1,0,0], th:"tucktip"}
-     (f states 2/1/0 -> curl 0 / .5 / 1). Every scalar is spring-driven,
-     so the hand MORPHS continuously; at rest the pose is the recipe. */
+     Poses are the canonical HANDS recipes (ALPHA table), f = curl per
+     finger in [index, middle, ring, pinky] order:
+       S {f:[1,1,1,1], thumb frontdiag}   I {f:[1,1,1,0], thumb frontmid}
+       G {f:[0,1,1,1], thumb up, rot:-90} N {f:[.5,.5,1,1], thumb tucktip}
+     The drawing is one anatomical silhouette (see HFING below): the
+     recipes fix WHICH fingers are open/folded; the shape itself is a
+     real-proportioned hand. Every scalar is spring-driven, so the hand
+     MORPHS continuously; at rest the pose is the recipe. */
   var hBox = box("signs");
   var hStage = document.getElementById("fsHand");
   var hLetter = document.getElementById("fsLetter");
   var HA = "#E8A33D";
   var HSEAM = 'stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"';
   var HEDGE = 'stroke="#7A4E0E" stroke-width="1.5" stroke-linejoin="round"';
-  var HPAD = "#C77F1F";
-  var HXS = [38,48,58,67], HLEN = [33,37,33,25];
-  var HTHUMB = {
-    up:       [[25.5,74],[24,57],[25.5,41]],
-    frontmid: [[34,70],[50,67],[66,64]],
-    frontdiag:[[33,67],[50,62],[67,56]],
-    tucktip:  [[43,91],[50,85.5],[57,91]]
-  };
-  var HSEQ = [
-    {L:"S", f:[1,1,1,1],     th:"frontdiag", rot:0},
-    {L:"I", f:[1,1,1,0],     th:"frontmid",  rot:0},
-    {L:"G", f:[0,1,1,1],     th:"up",        rot:-90},
-    {L:"N", f:[0.5,0.5,1,1], th:"tucktip",   rot:0},
-    {L:"S", f:[1,1,1,1],     th:"frontdiag", rot:0}
+  /* Anatomical hand model (2026-12-05 rebuild, Ryuichi capture: the old
+     uniform bars + box fist read as "a box with a band"). The hand is ONE
+     closed silhouette outline (21 points) plus a tapered thumb shape.
+     Finger proportions follow the real hand: middle longest, ring and
+     index next, pinky shortest AND thinnest, each finger its own width —
+     no uniform bars, no melted masses, no impossible joints. Finger
+     order left->right is index, middle, ring, pinky (thumb side left).
+     Each finger owns three silhouette triples (outer-mid / tip /
+     inner-mid) for extended / half / curled; a pose picks one triple per
+     finger, so a curled finger collapses to a knuckle bump on the fist's
+     top edge and the four bumps stay individually readable, with the
+     thumb crossing the front as its own tapered shape. */
+  var HFING = [
+    { ext:[[35.2,41.5],[39.5,28],[43.8,41.5]],     half:[[34.6,50.5],[39.5,46.5],[44.4,50.5]], curl:[[35.7,54],[39.5,51.5],[43.3,54]] },
+    { ext:[[43.6,41.5],[48,23.5],[52.4,41.5]],     half:[[43.1,50],[48,46],[52.9,50]],         curl:[[44,53.5],[48,50.5],[52,53.5]] },
+    { ext:[[52.3,42.5],[56.5,26],[60.7,42.5]],     half:[[51.6,50.5],[56.5,47],[61.4,50.5]],   curl:[[52.7,54],[56.5,51],[60.3,54]] },
+    { ext:[[61.3,47],[64.5,34],[67.7,47]],         half:[[60.6,51],[64.5,48],[68.4,51]],       curl:[[61.3,54.5],[64.5,52],[67.7,54.5]] }
   ];
-  function hTarget(p){
-    var t=[];
-    for(var i=0;i<4;i++) t.push(p.f[i]);
-    var th=HTHUMB[p.th];
-    for(var j=0;j<3;j++){ t.push(th[j][0]); t.push(th[j][1]); }
-    t.push(p.rot);
-    return t;
+  var HTIPY = [[28,51.5],[23.5,50.5],[26,51],[34,52]]; /* per-finger tip y: [extended, curled] */
+  function hOutlinePts(modes){
+    var pts = [[36.8,99],[33.9,80],[34.2,63]];
+    for(var i=0;i<4;i++){
+      var t = HFING[i][modes[i]];
+      pts.push(t[0], t[1], t[2]);
+      if(i<3){
+        var u = HFING[i+1][modes[i+1]];
+        var vOff = (modes[i]==="half" || modes[i+1]==="half") ? 0 : 2.6;
+        pts.push([ (t[2][0]+u[0][0])/2, (t[2][1]+u[0][1])/2 + vOff ]);
+      }
+    }
+    pts.push([68.6,63],[69.1,80],[63.2,99]);
+    return pts;
   }
-  var hCur = hTarget(HSEQ[0]).slice();
+  function hPose(modes, thumb, rot){
+    var o = hOutlinePts(modes), arr = [];
+    for(var i=0;i<o.length;i++){ arr.push(o[i][0], o[i][1]); }
+    for(var j=0;j<3;j++){ arr.push(thumb[j][0], thumb[j][1]); }
+    arr.push(rot);
+    return arr;
+  }
+  var HSEQ = [
+    {L:"S", f:[1,1,1,1],     pts:hPose(["curl","curl","curl","curl"], [[36,74],[50,64.5],[64,55.5]], 0)},
+    {L:"I", f:[1,1,1,0],     pts:hPose(["curl","curl","curl","ext"],  [[36,76],[49,70.5],[62,66]], 0)},
+    {L:"G", f:[0,1,1,1],     pts:hPose(["ext","curl","curl","curl"],  [[37,72],[33.5,58],[34.5,45]], -90)},
+    {L:"N", f:[0.5,0.5,1,1], pts:hPose(["half","half","curl","curl"], [[38,76],[47,67],[53.5,57.5]], 0)},
+    {L:"S", f:[1,1,1,1],     pts:hPose(["curl","curl","curl","curl"], [[36,74],[50,64.5],[64,55.5]], 0)}
+  ];
+  var hCur = HSEQ[0].pts.slice();
   var hVel = hCur.map(function(){ return 0; });
-  var hTgt = hTarget(HSEQ[0]).slice();
+  var hTgt = HSEQ[0].pts.slice();
   var hStep = 0, hStepTime = 0, hT0 = performance.now();
   function hSetStep(n){
-    hStep = n; hTgt = hTarget(HSEQ[n]);
+    hStep = n; hTgt = HSEQ[n].pts;
     dbg.hands.step = n;
   }
   /* live letter readout: the pose hCur is currently closest to, with each
      scalar normalised by its range across the five recipe targets */
-  var HTGTS = HSEQ.map(hTarget);
+  var HTGTS = HSEQ.map(function(p){ return p.pts; });
+  var HN = HTGTS[0].length;
   var HSC = [];
-  for(var si=0; si<11; si++){
+  for(var si=0; si<HN; si++){
     var mn=1e9, mx=-1e9;
     for(var sn=0; sn<HTGTS.length; sn++){ mn=Math.min(mn,HTGTS[sn][si]); mx=Math.max(mx,HTGTS[sn][si]); }
     HSC.push(Math.max(1, mx-mn));
@@ -3323,14 +3351,16 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     var best=0, bd=1e18;
     for(var n=0;n<HTGTS.length;n++){
       var t=HTGTS[n], d=0;
-      for(var i=0;i<11;i++){ var df=(hCur[i]-t[i])/HSC[i]; d+=df*df; }
+      for(var i=0;i<HN;i++){ var df=(hCur[i]-t[i])/HSC[i]; d+=df*df; }
       if(d<bd){ bd=d; best=n; }
     }
     return best;
   }
   function hUpdateLetter(now){
     if(!hLetter) return;
-    var L = HSEQ[hNearest()].L;
+    var ni = hNearest();
+    var L = HSEQ[ni].L;
+    dbg.hands.curl = HSEQ[ni].f;
     if(L !== hLetterCand){ hLetterCand = L; hLetterCandSince = now; }
     if(L !== hLetterCur && now-hLetterCandSince >= 90){
       hLetterCur = L;
@@ -3342,55 +3372,83 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     }
     dbg.hands.letter = hLetterCur;
   }
-  function hFingerGeom(cx, len, c){
-    return { cx:cx, top:56 - len*(1 - c*0.87), w:5.0 + 0.3*c };
+  function hSmooth(pts){
+    var n = pts.length, d = "";
+    for(var i=0;i<n;i++){
+      var p0 = pts[(i+n-1)%n], p1 = pts[i], p2 = pts[(i+1)%n], p3 = pts[(i+2)%n];
+      if(i===0) d = "M"+p1[0].toFixed(1)+" "+p1[1].toFixed(1);
+      d += "C"+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+" "+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+" "+
+           (p2[0]-(p3[0]-p1[0])/6).toFixed(1)+" "+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+" "+
+           p2[0].toFixed(1)+" "+p2[1].toFixed(1);
+    }
+    return d+"Z";
   }
-  function hFingerPath(g){
-    var cx = g.cx, top = g.top, w = g.w;
-    return 'M'+(cx-w).toFixed(2)+' 58 L'+(cx-w).toFixed(2)+' '+(top+4).toFixed(2)+
-           ' Q'+(cx-w).toFixed(2)+' '+top.toFixed(2)+' '+cx+' '+top.toFixed(2)+
-           ' Q'+(cx+w).toFixed(2)+' '+top.toFixed(2)+' '+(cx+w).toFixed(2)+' '+(top+4).toFixed(2)+
-           ' L'+(cx+w).toFixed(2)+' 58 Z';
+  function hNrm(p, q){
+    var dx = q[0]-p[0], dy = q[1]-p[1], l = Math.sqrt(dx*dx+dy*dy) || 1;
+    return [-dy/l, dx/l];
   }
-  var HFIST = "M33 92 L31.5 62 C31 54 33.5 49 37.5 49.5 C38.5 46 42.5 45.2 44.5 48 C46 45 50.5 44.8 52 47.8 C53.5 45.2 58 45.2 59.5 48.2 C61 45.8 65.5 46.2 67 49.8 C69.5 51 71 55 70.8 62 L70 92 Z";
+  /* the thumb as a tapered filled shape (base 9.2 wide -> tip 4.8) with a
+     rounded tip — never a fat round stroke lying across the fist */
+  function hThumbPath(a, b, c){
+    var nA = hNrm(a,b), nB = hNrm(a,c), nC = hNrm(b,c);
+    var wA = 4.6, wB = 3.7, wC = 2.4;
+    var tx = c[0]+(c[0]-b[0])*0.16, ty = c[1]+(c[1]-b[1])*0.16;
+    return "M"+(a[0]+nA[0]*wA).toFixed(1)+" "+(a[1]+nA[1]*wA).toFixed(1)+
+      "L"+(b[0]+nB[0]*wB).toFixed(1)+" "+(b[1]+nB[1]*wB).toFixed(1)+
+      "L"+(c[0]+nC[0]*wC).toFixed(1)+" "+(c[1]+nC[1]*wC).toFixed(1)+
+      "Q"+tx.toFixed(1)+" "+ty.toFixed(1)+" "+(c[0]-nC[0]*wC).toFixed(1)+" "+(c[1]-nC[1]*wC).toFixed(1)+
+      "L"+(b[0]-nB[0]*wB).toFixed(1)+" "+(b[1]-nB[1]*wB).toFixed(1)+
+      "L"+(a[0]-nA[0]*wA).toFixed(1)+" "+(a[1]-nA[1]*wA).toFixed(1)+
+      "Q"+a[0].toFixed(1)+" "+(a[1]+3.5).toFixed(1)+" "+(a[0]+nA[0]*wA).toFixed(1)+" "+(a[1]+nA[1]*wA).toFixed(1)+"Z";
+  }
+  /* how folded finger fi currently is, from its tip height (0 = extended) */
+  function hCurlProxy(fi){
+    var y = hCur[fi*8+9];
+    var e = HTIPY[fi][0], c = HTIPY[fi][1];
+    return Math.max(0, Math.min(1, (y-e)/(c-e)));
+  }
+  var HFCX = [39.5,48,56.5,64.5], HFHW = [3.8,4.0,3.8,3.2];
   function hRender(now){
     if(!hStage) return;
     var bob = Math.sin((now-hT0)/1500)*3.0;
     var sway = Math.sin((now-hT0)/2100)*1.7;
-    var minC = Math.min(hCur[0],hCur[1],hCur[2],hCur[3]);
-    var fistO = Math.max(0, Math.min(1, (minC-0.82)/0.18));
+    var pts = [];
+    for(var i=0;i<21;i++) pts.push([hCur[i*2], hCur[i*2+1]]);
     var s = '<svg viewBox="0 0 100 104" role="img" aria-label="fingerspelling hand">';
     s += '<g transform="translate(0 '+bob.toFixed(2)+')">';
-    s += '<g transform="rotate('+(hCur[10]+sway).toFixed(2)+' 50 58)">';
-    s += '<rect x="30" y="54" width="40" height="38" rx="11" fill="'+HA+'" '+HEDGE+'/>';
-    for(var f=0; f<4; f++){
-      var c = Math.max(0, Math.min(1.05, hCur[f]));
-      var g = hFingerGeom(HXS[f], HLEN[f], c);
-      s += '<path d="'+hFingerPath(g)+'" fill="'+HA+'" '+HEDGE+'/>';
-      if(c <= 0.3){
-        var jy = g.top + HLEN[f]*(1-c*0.87)*0.48;
-        s += '<path d="M'+(HXS[f]-g.w+1.2).toFixed(1)+' '+jy.toFixed(1)+' Q'+HXS[f]+' '+(jy+1.8).toFixed(1)+' '+(HXS[f]+g.w-1.2).toFixed(1)+' '+jy.toFixed(1)+'" stroke="rgba(122,78,14,.42)" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="'+(1-c/0.3).toFixed(2)+'"/>';
-      }
-      if(c > 0.3){
-        var po = Math.min(1, (c-0.3)/0.55);
-        var py = g.top + 9.5 + c*2.5;
-        s += '<ellipse cx="'+HXS[f]+'" cy="'+py.toFixed(1)+'" rx="'+(g.w+0.7).toFixed(1)+'" ry="5.6" fill="'+HPAD+'" '+HEDGE+' opacity="'+po.toFixed(2)+'"/>';
-        s += '<path d="M'+(HXS[f]-4.4)+' 64 Q'+HXS[f]+' 67.4 '+(HXS[f]+4.4)+' 64" '+HSEAM+' opacity="'+Math.min(1,c).toFixed(2)+'"/>';
+    s += '<g transform="rotate('+(hCur[48]+sway).toFixed(2)+' 50 58)">';
+    s += '<path d="'+hSmooth(pts)+'" fill="'+HA+'" '+HEDGE+'/>';
+    var prox = [hCurlProxy(0), hCurlProxy(1), hCurlProxy(2), hCurlProxy(3)];
+    /* seams dropping from each valley between two folded fingers */
+    for(var v=0; v<3; v++){
+      var so = Math.min(prox[v], prox[v+1]);
+      if(so > 0.5){
+        var vx = hCur[v*8+12], vy = hCur[v*8+13];
+        s += '<path d="M'+vx.toFixed(1)+' '+(vy+2.5).toFixed(1)+' L'+vx.toFixed(1)+' '+(vy+9.5).toFixed(1)+'" '+HSEAM+' opacity="'+Math.min(0.85,(so-0.5)*1.7).toFixed(2)+'"/>';
       }
     }
-    if(fistO > 0.01){
-      s += '<path d="'+HFIST+'" fill="'+HA+'" '+HEDGE+' opacity="'+fistO.toFixed(2)+'"/>';
-      s += '<g stroke="rgba(122,78,14,.55)" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="'+fistO.toFixed(2)+'">';
-      s += '<path d="M36 57 Q40 59.5 44 57"/><path d="M47.5 56 Q51.5 58.5 55.5 56"/><path d="M58.5 56.5 Q62.5 59 66.5 56.5"/>';
-      s += '</g>';
+    /* one crease across the folded-finger row when 3+ fingers are folded */
+    var nFold = 0, sumFold = 0;
+    for(var q=0;q<4;q++){ if(prox[q] > 0.55){ nFold++; sumFold += prox[q]; } }
+    if(nFold >= 3){
+      s += '<path d="M37 63.5 Q51 66.5 66.5 63.5" '+HSEAM+' opacity="'+Math.min(0.8,(sumFold/nFold-0.55)*1.6).toFixed(2)+'"/>';
     }
-    var thD = 'M'+hCur[4].toFixed(1)+' '+hCur[5].toFixed(1)+' Q'+hCur[6].toFixed(1)+' '+hCur[7].toFixed(1)+' '+hCur[8].toFixed(1)+' '+hCur[9].toFixed(1);
-    s += '<path d="'+thD+'" stroke="rgba(11,12,14,.34)" stroke-width="13" stroke-linecap="round" fill="none"/>';
-    s += '<path d="'+thD+'" stroke="'+HA+'" stroke-width="10.5" stroke-linecap="round" fill="none"/>';
+    /* joint crease across each extended finger */
+    for(var e2=0;e2<4;e2++){
+      if(prox[e2] < 0.25){
+        var tipY = hCur[e2*8+9], jy2 = (57+tipY)/2 + 1;
+        s += '<path d="M'+(HFCX[e2]-HFHW[e2]+0.9).toFixed(1)+' '+jy2.toFixed(1)+' Q'+HFCX[e2]+' '+(jy2+1.6).toFixed(1)+' '+(HFCX[e2]+HFHW[e2]-0.9).toFixed(1)+' '+jy2.toFixed(1)+'" stroke="rgba(122,78,14,.42)" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="'+((0.25-prox[e2])*2).toFixed(2)+'"/>';
+      }
+    }
+    /* thumb on top (it crosses the front in S / I / N) */
+    var ta = [hCur[42],hCur[43]], tb = [hCur[44],hCur[45]], tc = [hCur[46],hCur[47]];
+    s += '<path d="'+hThumbPath(ta,tb,tc)+'" fill="'+HA+'" '+HEDGE+'/>';
+    var nT = hNrm(tb,tc);
+    var mx = tb[0]+(tc[0]-tb[0])*0.55, my = tb[1]+(tc[1]-tb[1])*0.55;
+    s += '<path d="M'+(mx-nT[0]*3.1).toFixed(1)+' '+(my-nT[1]*3.1).toFixed(1)+' L'+(mx+nT[0]*3.1).toFixed(1)+' '+(my+nT[1]*3.1).toFixed(1)+'" stroke="rgba(122,78,14,.45)" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
     s += '</g></g></svg>';
     hStage.innerHTML = s;
-    dbg.hands.curl = [hCur[0],hCur[1],hCur[2],hCur[3]];
-    dbg.hands.rot = hCur[10];
+    dbg.hands.rot = hCur[48];
   }
   function driveHands(now, dt){
     if(!hStage || !inView(hBox)) return;
@@ -3412,7 +3470,8 @@ window.__STUDIO_APPLY_LANG__=function(lang){
 
   if(reduced){
     /* one static frame: the settled I (the wordmark's own letter), letter readout shows I */
-    hCur = hTarget(HSEQ[1]).slice(); hTgt = hTarget(HSEQ[1]).slice();
+    hCur = HSEQ[1].pts.slice(); hTgt = HSEQ[1].pts.slice();
+    dbg.hands.curl = HSEQ[1].f;
     if(hLetter){ hLetter.textContent = "I"; hLetterCur = "I"; }
     dbg.hands.step = 1;
     dbg.hands.letter = "I";
