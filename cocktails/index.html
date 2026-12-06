@@ -614,12 +614,14 @@ function mkGlassSVG(d,prefix,x,y,s){
     const bodyC=d.glass==='tiki'?'#8A5A30':(d.glass==='mug'?'#B87333':'#C9CED4'), lineC=d.glass==='julep'?'#8E959E':'#5E3A1A';
     return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse id="${prefix}-surf" cx="50" cy="44" rx="17" ry="4.6" fill="#3A2A18"/><path d="M31 44 L69 44 L65 134 Q64.5 139 59 139 L41 139 Q35.5 139 35 134 Z" fill="${bodyC}" fill-opacity=".55" stroke="${lineC}" stroke-width="1.6"/><g id="${prefix}-ice"></g><g id="${prefix}-gar"></g></g>`;
   }
-  return `<g transform="translate(${x} ${y}) scale(${s})"><clipPath id="${prefix}clip"><path d="${g.clip}"/></clipPath><g clip-path="url(#${prefix}clip)"><rect id="${prefix}-liq" x="0" y="150" width="100" height="0" fill="#888"/><g id="${prefix}-ice"></g><rect id="${prefix}-float" x="0" y="150" width="100" height="0" fill="#888"/><rect id="${prefix}-foam" x="0" y="150" width="100" height="0" fill="#F8F3E3"/></g><path d="${g.body}" ${glassStroke()}/>${g.stem?stemFoot(g.stem):''}${rimSVG(d,g)}<path id="${prefix}-frost" d="${g.body}" fill="#EAF2F6" opacity="0"/><g id="${prefix}-gar"></g></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><clipPath id="${prefix}clip"><path d="${g.clip}"/></clipPath><g clip-path="url(#${prefix}clip)"><rect id="${prefix}-liq" x="0" y="150" width="100" height="0" fill="#888"/><g id="${prefix}-ice"></g><rect id="${prefix}-float" x="0" y="150" width="100" height="0" fill="#888"/><rect id="${prefix}-foam" x="0" y="150" width="100" height="0" fill="#F8F3E3"/><rect id="${prefix}-sl" x="0" y="150" width="100" height="2.4" fill="#FFFFFF" opacity="0"/></g><path d="${g.body}" ${glassStroke()}/>${g.stem?stemFoot(g.stem):''}${rimSVG(d,g)}<path id="${prefix}-frost" d="${g.body}" fill="#EAF2F6" opacity="0"/><g id="${prefix}-gar"></g></g>`;
 }
 function mkVesselSVG(kind){
-  if(kind==='shaker') return `<g id="mk-vessel"><clipPath id="mkvclip"><path d="M61 132 L123 132 L118.5 318 L65.5 318 Z"/></clipPath><g clip-path="url(#mkvclip)"><polygon id="mk-vliq" points="65,318 119,318 119,318 65,318" fill="#888"/></g><path d="M58 128 L126 128 L121 322 Q120.5 332 111 332 L73 332 Q64 332 63 322 Z" fill="rgba(201,206,212,.30)" stroke="#9AA1A8" stroke-width="1.8"/><path id="mk-vfrost" d="M58 128 L126 128 L121 322 Q120.5 332 111 332 L73 332 Q64 332 63 322 Z" fill="#EDF3F6" opacity="0"/><path d="M64 84 L120 84 L126 128 L58 128 Z" fill="#C9CED4" stroke="#8E959E" stroke-width="1.6"/><rect x="76" y="66" width="32" height="20" rx="4" fill="#B9BFC6" stroke="#8E959E" stroke-width="1.4"/><g id="mk-vice"></g></g>`;
-  if(kind==='blender') return `<g id="mk-vessel"><clipPath id="mkvclip"><path d="M63 120 L121 120 L115 294 L69 294 Z"/></clipPath><g clip-path="url(#mkvclip)"><polygon id="mk-vliq" points="69,294 115,294 115,294 69,294" fill="#888"/><g id="mk-vspin" opacity="0"><path d="M72 196 q20 -16 40 0 M72 234 q20 -16 40 0" stroke="#FFFFFF" stroke-width="3.4" fill="none" stroke-linecap="round"/></g></g><path d="M58 108 L126 108 L118 300 L66 300 Z" fill="rgba(216,205,180,.08)" stroke="#D8CDB4" stroke-width="2"/><rect x="56" y="104" width="72" height="10" rx="4" fill="#3A2E1E"/><rect x="58" y="300" width="68" height="36" rx="6" fill="#241C12" stroke="#4A3A24" stroke-width="1.6"/><circle id="mk-vlamp" cx="92" cy="318" r="4.5" fill="#5A4A28"/><g id="mk-vice"></g></g>`;
-  return `<g id="mk-vessel"><clipPath id="mkvclip"><path d="M59 102 L125 102 L119.5 320 L64.5 320 Z"/></clipPath><g clip-path="url(#mkvclip)"><polygon id="mk-vliq" points="64,320 120,320 120,320 64,320" fill="#888"/></g><path d="M54 92 L130 92 L122 326 Q121 336 111 336 L73 336 Q63 336 62 326 Z" fill="rgba(216,205,180,.07)" stroke="#D8CDB4" stroke-width="2"/><path d="M118 130 h7 M117 180 h8 M118 230 h7" stroke="#D8CDB4" stroke-width="1.4" opacity=".6"/><g id="mk-vice"></g><g id="mk-spoon" opacity="0"><line x1="92" y1="96" x2="92" y2="306" stroke="#C9CED4" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="92" cy="312" rx="6" ry="9" fill="#C9CED4"/></g></g>`;
+  const liqEls=`<polygon id="mk-vliq" points="" fill="url(#mkvgrad)"/><polygon id="mk-vstrip" points="" fill="#FFFFFF" opacity=".15"/><polyline id="mk-vsurf" points="" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".55"/>`;
+  const liqDefs=`<defs><linearGradient id="mkvgrad" x1="0" y1="0" x2="0" y2="1"><stop id="mkvgs1" offset="0" stop-color="#DDDDDD"/><stop id="mkvgs2" offset="1" stop-color="#999999"/></linearGradient></defs>`;
+  if(kind==='shaker') return `<g id="mk-vessel">${liqDefs}<defs><linearGradient id="tinG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#788089"/><stop offset=".16" stop-color="#D8DDE2"/><stop offset=".38" stop-color="#AEB5BC"/><stop offset=".72" stop-color="#99A1A8"/><stop offset="1" stop-color="#6C737B"/></linearGradient></defs><clipPath id="mkvclip"><path d="M61 132 L123 132 L118.5 318 L65.5 318 Z"/></clipPath><g clip-path="url(#mkvclip)">${liqEls}</g><path d="M58 128 L126 128 L121 322 Q120.5 332 111 332 L73 332 Q64 332 63 322 Z" fill="url(#tinG)" fill-opacity=".46" stroke="#868D95" stroke-width="1.8"/><path id="mk-vfrost" d="M58 128 L126 128 L121 322 Q120.5 332 111 332 L73 332 Q64 332 63 322 Z" fill="#EDF3F6" opacity="0"/><path d="M71 142 L74.5 314" stroke="#FFFFFF" stroke-width="5" opacity=".20" stroke-linecap="round"/><path d="M111 142 L108.5 314" stroke="#33383E" stroke-width="4" opacity=".13" stroke-linecap="round"/><g id="mk-vcap"><path d="M64 86 L120 86 L126 128 L58 128 Z" fill="url(#tinG)" fill-opacity=".92" stroke="#7A818A" stroke-width="1.5"/><path d="M64 86 L120 86 L122.3 105 L61.7 105 Z" fill="#FFFFFF" opacity=".13"/><rect x="75" y="64" width="34" height="24" rx="5" fill="url(#tinG)" fill-opacity=".96" stroke="#7A818A" stroke-width="1.5"/><line x1="77.5" y1="76" x2="106.5" y2="76" stroke="#596067" stroke-width="1.6" opacity=".65"/></g><g id="mk-vice"></g></g>`;
+  if(kind==='blender') return `<g id="mk-vessel">${liqDefs}<clipPath id="mkvclip"><path d="M63 120 L121 120 L115 294 L69 294 Z"/></clipPath><g clip-path="url(#mkvclip)">${liqEls}<g id="mk-vspin" opacity="0"><path d="M72 196 q20 -16 40 0 M72 234 q20 -16 40 0" stroke="#FFFFFF" stroke-width="3.4" fill="none" stroke-linecap="round"/></g></g><path d="M58 108 L126 108 L118 300 L66 300 Z" fill="rgba(216,205,180,.08)" stroke="#D8CDB4" stroke-width="2"/><path d="M70 124 L74 288" stroke="#FFFFFF" stroke-width="4" opacity=".13" stroke-linecap="round"/><rect x="56" y="104" width="72" height="10" rx="4" fill="#3A2E1E"/><rect x="58" y="300" width="68" height="36" rx="6" fill="#241C12" stroke="#4A3A24" stroke-width="1.6"/><circle id="mk-vlamp" cx="92" cy="318" r="4.5" fill="#5A4A28"/><g id="mk-vice"></g></g>`;
+  return `<g id="mk-vessel">${liqDefs}<clipPath id="mkvclip"><path d="M59 102 L125 102 L119.5 320 L64.5 320 Z"/></clipPath><g clip-path="url(#mkvclip)">${liqEls}</g><path d="M54 92 L130 92 L122 326 Q121 336 111 336 L73 336 Q63 336 62 326 Z" fill="rgba(216,205,180,.07)" stroke="#D8CDB4" stroke-width="2"/><path d="M71 110 L75 312" stroke="#FFFFFF" stroke-width="4.5" opacity=".13" stroke-linecap="round"/><path d="M118 130 h7 M117 180 h8 M118 230 h7" stroke="#D8CDB4" stroke-width="1.4" opacity=".6"/><g id="mk-vice"></g><g id="mk-spoon" opacity="0"><line x1="92" y1="96" x2="92" y2="306" stroke="#C9CED4" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="92" cy="312" rx="6" ry="9" fill="#C9CED4"/></g></g>`;
 }
 function mkBottleSVG(hue,small){
   const w=small?9:13;
@@ -638,17 +640,72 @@ function paintGlass(p){
   if(fl){ if(MK.floatH>0){ const fh=MK.floatH*(MK.sinkFloat?17:9); fl.setAttribute('y',(MK.sinkFloat?bottom-fh:y).toFixed(1)); fl.setAttribute('height',fh.toFixed(1)); fl.setAttribute('fill',d.float||'#888'); } }
   const fo=document.getElementById(p+'-foam');
   if(fo){ if(MK.foamH>0){ fo.setAttribute('y',(y-MK.foamH*7).toFixed(1)); fo.setAttribute('height',(MK.foamH*7).toFixed(1)); } }
+  const sl=document.getElementById(p+'-sl');
+  if(sl){ let sy=y; if(MK.foamH>0) sy=y-MK.foamH*7; sl.setAttribute('y',sy.toFixed(1)); sl.setAttribute('opacity', MK.glassFrac>0.02? .34:0); }
   const fr=document.getElementById(p+'-frost');
   if(fr) fr.setAttribute('opacity', MK.step&&MK.step.t==='chill' ? (MK.prog*.5).toFixed(2) : (MK.chilledDone? .16:0));
 }
+/* Vessel interiors (local coords, centre x=92): bottom y, top y, half-widths.
+   Liquid is computed as the part of this trapezoid on the gravity side of a
+   LEVEL surface line — the surface stays horizontal in screen space no
+   matter how the vessel group itself is rotated (shake / strain), and the
+   surface offset is bisected so the liquid AREA (volume) is preserved. */
+const MK_VP={ mixing:{bot:320,top:130,bw:27,tw:30.5,cx:92}, shaker:{bot:318,top:140,bw:25.5,tw:29.5,cx:92}, blender:{bot:294,top:128,bw:22,tw:27.5,cx:92} };
+function mkClipHalf(poly,nx,ny,k){
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i], b=poly[(i+1)%poly.length];
+    const da=nx*a[0]+ny*a[1]-k, db=nx*b[0]+ny*b[1]-k;
+    if(da<=0) out.push(a);
+    if((da<0&&db>0)||(da>0&&db<0)){ const t=da/(da-db); out.push([a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]); }
+  }
+  return out;
+}
+function mkPolyArea(poly){ let s=0; for(let i=0;i<poly.length;i++){ const a=poly[i],b=poly[(i+1)%poly.length]; s+=a[0]*b[1]-b[0]*a[1]; } return Math.abs(s/2); }
+function mkPts(poly){ return poly.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '); }
 function paintVessel(){
   const el=document.getElementById('mk-vliq'); if(!el) return;
-  const kind=MK.plan.vessel, bot={mixing:320,shaker:318,blender:294}[kind], H={mixing:198,shaker:166,blender:156}[kind];
-  const bw={mixing:27,shaker:25.5,blender:22}[kind], tw={mixing:32,shaker:30,blender:28}[kind];
-  const y=bot-MK.vesselFrac*H, ht=bw+(tw-bw)*MK.vesselFrac, sl=MK.slosh||0;
-  el.setAttribute('points',`${92-bw},${bot} ${92+bw},${bot} ${(92+ht).toFixed(1)},${(y+sl).toFixed(1)} ${(92-ht).toFixed(1)},${(y-sl).toFixed(1)}`);
-  el.setAttribute('fill',mkCss(MK.dispCol));
+  const P=MK_VP[MK.plan.vessel]; if(!P) return;
+  const strip=document.getElementById('mk-vstrip'), surf=document.getElementById('mk-vsurf');
+  const frac=Math.max(0,Math.min(1,MK.vesselFrac||0));
+  const trap=[[P.cx-P.bw,P.bot],[P.cx+P.bw,P.bot],[P.cx+P.tw,P.top],[P.cx-P.tw,P.top]];
+  if(frac<=0.003){ el.setAttribute('points',''); if(strip)strip.setAttribute('points',''); if(surf)surf.setAttribute('points',''); return; }
+  /* target area = upright trapezoid fill at this fraction */
+  const h=frac*(P.bot-P.top), target=h*(2*P.bw+(P.tw-P.bw)*frac)/2;
+  /* level surface: local "up" = screen up rotated by -vesselRot; slosh adds a few degrees */
+  const th=((MK.vesselRot||0)+(MK.slosh||0)*1.6)*Math.PI/180;
+  const ux=-Math.sin(th), uy=-Math.cos(th);
+  const dots=trap.map(p=>ux*p[0]+uy*p[1]);
+  let lo=Math.min(...dots), hi=Math.max(...dots);
+  for(let i=0;i<26;i++){ const mid=(lo+hi)/2; if(mkPolyArea(mkClipHalf(trap,ux,uy,mid))<target) lo=mid; else hi=mid; }
+  const k=(lo+hi)/2;
+  const poly=mkClipHalf(trap,ux,uy,k);
+  el.setAttribute('points',mkPts(poly));
+  const g1=document.getElementById('mkvgs1'), g2=document.getElementById('mkvgs2');
+  if(g1) g1.setAttribute('stop-color',mkCss(mkLerp(MK.dispCol,[255,255,255],.30)));
+  if(g2) g2.setAttribute('stop-color',mkCss(mkLerp(MK.dispCol,[12,9,6],.20)));
+  if(strip) strip.setAttribute('points',mkPts(mkClipHalf(mkClipHalf(trap,ux,uy,k),-ux,-uy,-(k-6))));
+  if(surf){
+    const onLine=poly.filter(p=>Math.abs(ux*p[0]+uy*p[1]-k)<0.8);
+    if(onLine.length>=2){
+      let A=onLine[0],B=onLine[onLine.length-1],best=-1;
+      for(const a of onLine) for(const b of onLine){ const d=(a[0]-b[0])**2+(a[1]-b[1])**2; if(d>best){best=d;A=a;B=b;} }
+      surf.setAttribute('points',`${A[0].toFixed(1)},${A[1].toFixed(1)} ${B[0].toFixed(1)},${B[1].toFixed(1)}`);
+    } else surf.setAttribute('points','');
+  }
 }
+function mkVesselSurfY(){ const P=MK_VP[MK.plan.vessel]; if(!P) return 300; return P.bot-Math.max(0,Math.min(1,MK.vesselFrac||0))*(P.bot-P.top); }
+/* Strain pose: the vessel rotates about a pivot on its opening rim; liquid
+   leaves from the LIP — the opening corner that ends up lowest on screen —
+   and the translation is solved so the lip lands on MK.strainTarget. */
+const MK_STRAIN={ shaker:{pivot:[80,70], lip:[92,66]}, mixing:{pivot:[62,96], lip:[128,94]}, blender:{pivot:[62,110], lip:[126,108]} };
+const MK_STRAIN_ANG=115;
+function mkRotPt(p,c,deg){ const r=deg*Math.PI/180, dx=p[0]-c[0], dy=p[1]-c[1]; return [c[0]+dx*Math.cos(r)-dy*Math.sin(r), c[1]+dx*Math.sin(r)+dy*Math.cos(r)]; }
+function mkDropTargetY(where){
+  if(where==='glass') return MK.soloScene? 48+mkGlassSurfLocal()*1.9 : 158+mkGlassSurfLocal()*1.28;
+  return mkVesselSurfY();
+}
+function mkGlassSurfLocal(){ const g=GEO[MK.d.glass]; if(g.mug) return 44; const top=g.lt+3; let y=139-MK.glassFrac*(139-top); if(MK.foamH>0) y-=MK.foamH*7; return y; }
 function glassIceMarkup(){
   const d=MK.d,g=GEO[d.glass]; if(g.mug) return '';
   if(d.ice==='cubes') return iceCubes(g.ice.length?g.ice:[[38,80,16,12],[52,96,15,-16]], d.col);
@@ -656,27 +713,36 @@ function glassIceMarkup(){
   if(d.ice==='sphere') return `<circle cx="50" cy="${g.lt+22}" r="15" fill="url(#sphG)" stroke="rgba(160,195,210,.6)"/>`;
   return '';
 }
-function sceneSolo(hue){
+function sceneSolo(hue,small){
   const d=MK.d;
-  mkStage().innerHTML=`<svg viewBox="0 0 340 400" id="mk-svg">${defsSVG()}<ellipse cx="170" cy="356" rx="108" ry="10" fill="rgba(0,0,0,.4)"/>${mkGlassSVG(d,'g1',75,48,1.9)}<g id="mk-fx"></g><path id="mk-stream" d="" stroke="#DDD" stroke-width="3.4" fill="none" stroke-linecap="round" opacity="0"/>${mkBottleSVG(hue||'#C9A44C')}<g id="mk-extra"></g></svg>`;
+  mkStage().innerHTML=`<svg viewBox="0 0 340 400" id="mk-svg">${defsSVG()}<ellipse cx="170" cy="356" rx="108" ry="10" fill="rgba(0,0,0,.4)"/>${mkGlassSVG(d,'g1',75,48,1.9)}<g id="mk-fx"></g><path id="mk-stream" d="" stroke="#DDD" stroke-width="3.4" fill="none" stroke-linecap="round" opacity="0"/>${mkBottleSVG(hue||'#C9A44C',small)}<g id="mk-extra"></g></svg>`;
   const ice=document.getElementById('g1-ice'); if(ice&&MK.glassIce) ice.innerHTML=glassIceMarkup();
   const gar=document.getElementById('g1-gar'); if(gar&&MK.garnished) gar.innerHTML=garnishSVG(d,GEO[d.glass].gar?GEO[d.glass]:GEO.rocks);
   paintGlass('g1');
 }
-function scenePrep(hue){
+function scenePrep(hue,small){
   const d=MK.d;
-  mkStage().innerHTML=`<svg viewBox="0 0 340 400" id="mk-svg">${defsSVG()}<ellipse cx="92" cy="352" rx="72" ry="8" fill="rgba(0,0,0,.4)"/><ellipse cx="254" cy="352" rx="80" ry="8" fill="rgba(0,0,0,.4)"/>${mkVesselSVG(MK.plan.vessel)}${mkGlassSVG(d,'g2',189,158,1.28)}<g id="mk-fx"></g><path id="mk-stream" d="" stroke="#DDD" stroke-width="3.4" fill="none" stroke-linecap="round" opacity="0"/>${mkBottleSVG(hue||'#C9A44C')}<g id="mk-extra"></g></svg>`;
+  mkStage().innerHTML=`<svg viewBox="0 0 340 400" id="mk-svg">${defsSVG()}<ellipse cx="92" cy="352" rx="72" ry="8" fill="rgba(0,0,0,.4)"/><ellipse cx="254" cy="352" rx="80" ry="8" fill="rgba(0,0,0,.4)"/>${mkVesselSVG(MK.plan.vessel)}${mkGlassSVG(d,'g2',189,158,1.28)}<g id="mk-fx"></g><path id="mk-stream" d="" stroke="#DDD" stroke-width="3.4" fill="none" stroke-linecap="round" opacity="0"/>${mkBottleSVG(hue||'#C9A44C',small)}<g id="mk-extra"></g></svg>`;
   const ice=document.getElementById('g2-ice'); if(ice&&MK.glassIce) ice.innerHTML=glassIceMarkup();
   paintVessel(); paintGlass('g2');
 }
-function bottleAt(x,y){
+function bottleAt(){
   const b=document.getElementById('mk-bottle'); if(!b) return;
+  const x=MK.mouth[0], y=MK.mouth[1];
+  /* the bottle group rotates about its own origin, which is the mouth tip —
+     so the mouth stays pinned at MK.mouth over the vessel opening and the
+     stream can always start exactly there */
   b.setAttribute('transform',`translate(${x} ${y}) rotate(${(MK.tilt||0).toFixed(1)})`);
   b.setAttribute('opacity', MK.bottleOn?1:0);
   const st=document.getElementById('mk-stream');
-  if(st){ const on=MK.bottleOn&&MK.holding&&MK.tilt>52;
+  if(st){ const on=MK.bottleOn&&MK.holding&&MK.tilt>46;
     st.setAttribute('opacity', on?.9:0);
-    if(on){ const sy=MK.streamY||300; st.setAttribute('d',`M${x} ${y} q${3+Math.sin(MK.time*22)*1.6} ${(sy-y)/2} 0 ${sy-y}`); st.setAttribute('stroke',MK.streamCol||'#DDD'); } }
+    if(on){
+      const tx=MK.soloScene?170:92, ty=MK.soloScene? 48+mkGlassSurfLocal()*1.9 : mkVesselSurfY();
+      const sway=Math.sin(MK.time*22)*1.4;
+      st.setAttribute('d',`M${x} ${y} Q${(x+(tx-x)*.22+sway).toFixed(1)} ${((y+ty)/2).toFixed(1)} ${tx} ${ty.toFixed(1)}`);
+      st.setAttribute('stroke',MK.streamCol||'#DDD');
+    } }
 }
 /* ---- steps ---- */
 const MK_TITLES={chill:'グラスを冷やす',muddle:'マドルする',liquid:'注ぐ',dash:'振り出す',solid:'入れる',ice:'氷を入れる',stir:'ステアする',shake:'シェイクする',blend:'ブレンドする',swizzle:'スウィズルする','stir-lite':'軽くステアする',strain:'注ぐ','pour-out':'グラスへ注ぐ',topup:'満たす',float:'フロートさせる',garnish:'ガーニッシュをのせる',touch:'仕上げ',story:'作り方の伝説'};
@@ -704,7 +770,8 @@ function runStep(){
   document.getElementById('mk-recap').classList.add('hidden');
   const solo = plan.vessel==='glass' || ['chill','topup','float','garnish','touch','story'].includes(step.t);
   const hue = step.ing? hueOf(step.ing) : '#C9A44C';
-  if(solo) sceneSolo(hue); else scenePrep(hue);
+  if(solo) sceneSolo(hue, step.t==='dash'); else scenePrep(hue, step.t==='dash');
+  MK.soloScene=solo; MK.vesselRot=0; MK.shakeVel=[0,0]; MK.shakeCur=[0,0]; MK.shakeTarget=[0,0];
   MK.bottleOn = ['liquid','topup','float','dash'].includes(step.t);
   if(step.t==='liquid'){
     const c=mkHx(hueOf(step.ing));
@@ -714,9 +781,13 @@ function runStep(){
   if(step.t==='topup'){ MK.topStart=MK.glassFrac; MK.stepPoured=0; }
   if(step.t==='float'){ MK.sinkFloat=!!step.sink; MK.floatH=0; }
   if(step.t==='shake'){ MK.shakeDist=0; MK.shakeTarget=[0,0]; MK.shakeCur=[0,0]; }
-  MK.mouth = solo? [170,92] : [92,64];
-  MK.streamY = solo? 150 : 300;
+  /* bottle mouth anchor: centred over the receiving opening, just above its rim */
+  if(solo){ const g=GEO[MK.d.glass]; MK.mouth=[170, 48+((g.rim?g.rim[2]:40))*1.9-16]; }
+  else MK.mouth=[92, {shaker:112,mixing:78,blender:94}[plan.vessel]];
   MK.streamCol = hue;
+  /* a shaker is poured into OPEN — the cap only exists for shaking / straining */
+  const cap=document.getElementById('mk-vcap');
+  if(cap) cap.setAttribute('opacity', ['liquid','dash','ice','solid','muddle'].includes(step.t)?0:1);
   /* step-specific scene dressing */
   const fx=document.getElementById('mk-extra');
   if(step.t==='chill'){ const ice=document.getElementById('g1-ice'); if(ice) ice.innerHTML=iceCubes(GEO[MK.d.glass].ice&&GEO[MK.d.glass].ice.length?GEO[MK.d.glass].ice:[[36,50,13,18],[52,54,12,-14],[45,44,10,30]], null); }
@@ -737,6 +808,8 @@ function runStep(){
     if((MK.d.ice==='cubes'||MK.d.ice==='crushed')&&!MK.glassIce){ MK.glassIce=true; const ice=document.getElementById('g2-ice'); if(ice) ice.innerHTML=glassIceMarkup(); }
     MK.baseGlassFrac=MK.glassFrac; MK.baseVesselFrac=MK.vesselFrac;
     MK.targetGlassFrac= MK.d.ice==='cubes'||MK.d.ice==='crushed' ? .86 : .8;
+    const g=GEO[MK.d.glass]; const rimY= g.mug? 158+44*1.28 : 158+((g.rim?g.rim[2]:40))*1.28;
+    MK.strainTarget=[249, rimY-12];
   }
   if(step.t==='story'){ MK.glassFrac=(MK.i+1)/plan.steps.length*.78; MK.dispCol=mkHx(MK.d.col); paintGlass('g1'); }
   /* labels & buttons */
@@ -819,11 +892,11 @@ mkStageEl.addEventListener('pointerdown',e=>{
     if(MK.prog>=1) setTimeout(()=>completeStep(false),420);
   }
   else if(step.t==='solid'){
-    mkSpawnDrop(cx,54,MK.plan.vessel==='glass'?208:288,hueOf(step.ing),5);
+    mkSpawnDrop(cx,54,mkDropTargetY(MK.plan.vessel==='glass'?'glass':'vessel'),hueOf(step.ing),5);
     setTimeout(()=>completeStep(false),430);
   }
   else if(step.t==='ice'){
-    mkSpawnDrop(cx+(MK.count-1)*16-14,54,MK.plan.vessel==='glass'?200:284,'#DFEFF6',7);
+    mkSpawnDrop(cx+(MK.count-1)*16-14,54,mkDropTargetY(step.where),'#DFEFF6',7);
     MK.count++; mkMeter(); MK.prog=MK.count/3; mkMeter();
     if(MK.count>=3) setTimeout(()=>{
       if(step.where==='glass'){ MK.glassIce=true; const gi=document.getElementById('g1-ice'); if(gi) gi.innerHTML=glassIceMarkup(); }
@@ -861,7 +934,9 @@ mkStageEl.addEventListener('pointermove',e=>{
   }
   else if(step.t==='shake'){
     MK.shakeDist=(MK.shakeDist||0)+dist; MK.prog=MK.shakeDist/1700;
-    MK.shakeTarget=[Math.max(-30,Math.min(30,pt[0]-MK.downPt[0])),Math.max(-18,Math.min(18,pt[1]-MK.downPt[1]))];
+    const now=performance.now(), dtm=Math.max(1,now-(MK.lastMoveT||now)); MK.lastMoveT=now;
+    MK.ptrVel=[(pt[0]-lp[0])/dtm*16.7,(pt[1]-lp[1])/dtm*16.7];
+    MK.shakeTarget=[Math.max(-30,Math.min(30,(pt[0]-MK.downPt[0])*.55)),Math.max(-18,Math.min(18,(pt[1]-MK.downPt[1])*.55))];
     const vf=document.getElementById('mk-vfrost'); if(vf) vf.setAttribute('opacity',(Math.min(MK.prog,1)*.55).toFixed(2));
     mkMeter(); refreshNext();
   }
@@ -889,17 +964,17 @@ function mkLoop(t){
   const step=MK.step, plan=MK.plan;
   /* bottle tilt spring (stiffness 150 / damping 15 — tactile standard family) */
   const pourLike=step&&['liquid','topup','float'].includes(step.t);
-  const want=(pourLike&&MK.holding)?112:0;
+  const want=(pourLike&&MK.holding)? ({liquid:68,topup:62,float:55}[step.t]||68):0;
   MK.tiltV=(MK.tiltV||0)+(((want-(MK.tilt||0))*150)-(MK.tiltV||0)*15)*dt;
   MK.tilt=(MK.tilt||0)+MK.tiltV*dt;
   if(step&&step.t==='dash'&&MK.dashT!=null&&MK.dashT<1){
     MK.dashT=Math.min(1,MK.dashT+dt*2.6);
-    MK.tilt=Math.sin(MK.dashT*Math.PI)*124;
-    if(MK.dashT>.32&&!MK.dashSpawned){ MK.dashSpawned=true; mkSpawnDrop(MK.mouth[0],MK.mouth[1]+6,MK.streamY,hueOf(step.ing),2.6); }
+    MK.tilt=26+58*Math.sin(MK.dashT*Math.PI);
+    if(MK.dashT>.32&&!MK.dashSpawned){ MK.dashSpawned=true; mkSpawnDrop(MK.mouth[0],MK.mouth[1]+6,mkDropTargetY(MK.plan.vessel==='glass'?'glass':'vessel'),hueOf(step.ing),2.6); }
     if(MK.dashT>=1){ MK.tilt=0; MK.dashT=null; }
   }
-  if(MK.bottleOn||MK.tilt>2) bottleAt(MK.mouth[0],MK.mouth[1]);
-  const pouring=pourLike&&MK.holding&&MK.tilt>52&&!MK.advancing;
+  if(MK.bottleOn||MK.tilt>2) bottleAt();
+  const pouring=pourLike&&MK.holding&&MK.tilt>46&&!MK.advancing;
   if(pouring&&step.t==='liquid'){
     MK.stepPoured=Math.min(step.ing.p.ml, MK.stepPoured+dt*step.ing.p.ml/1.25);
     const f=step.ing.p.ml? MK.stepPoured/step.ing.p.ml : 1;
@@ -912,7 +987,8 @@ function mkLoop(t){
     MK.stepPoured=Math.min(1,MK.stepPoured+dt/1.4); MK.prog=MK.stepPoured;
     MK.glassFrac=(MK.topStart||0)+(0.93-(MK.topStart||0))*MK.stepPoured;
     MK.dispCol=mkLerp(MK.mix, mkHx(hueOf(step.ing)), .18*MK.stepPoured+.1);
-    if(Math.random()<.5) mkSpawnDrop(150+Math.random()*40,120+MK.glassFrac*120,196+Math.random()*30,'rgba(255,255,255,.5)',1.6);
+    const bsy=48+mkGlassSurfLocal()*1.9;
+    if(Math.random()<.5) mkSpawnDrop(150+Math.random()*40,bsy-26,bsy+8+Math.random()*22,'rgba(255,255,255,.5)',1.6);
     paintGlass('g1'); mkMeter();
     if(MK.stepPoured>=1) completeStep(false);
   }
@@ -927,22 +1003,39 @@ function mkLoop(t){
   }
   if(step&&(step.t==='strain'||step.t==='pour-out')&&MK.holding&&!MK.advancing){
     MK.prog=Math.min(1,MK.prog+dt/1.9);
+    const S=MK_STRAIN[plan.vessel], p=MK.prog, ang=MK_STRAIN_ANG*p;
+    const lipFull=mkRotPt(S.lip,S.pivot,MK_STRAIN_ANG);
+    const T=[(MK.strainTarget[0]-lipFull[0])*p+Math.sin(p*Math.PI)*10,(MK.strainTarget[1]-lipFull[1])*p-Math.sin(p*Math.PI)*16];
+    /* slight scale dip mid-swing keeps the vessel's far end on stage */
+    const sc=1-.2*Math.sin(p*Math.PI);
     const v=document.getElementById('mk-vessel');
-    if(v) v.setAttribute('transform',`translate(${(MK.prog*108).toFixed(1)} ${(-MK.prog*40).toFixed(1)}) rotate(${(-MK.prog*100).toFixed(1)} 126 100)`);
+    if(v) v.setAttribute('transform',`translate(${T[0].toFixed(1)} ${T[1].toFixed(1)}) rotate(${ang.toFixed(1)} ${S.pivot[0]} ${S.pivot[1]}) translate(${S.pivot[0]} ${S.pivot[1]}) scale(${sc.toFixed(3)}) translate(${-S.pivot[0]} ${-S.pivot[1]})`);
+    MK.vesselRot=ang;
+    MK.slosh=Math.max(-6,Math.min(6,(1-p)*4*Math.sin(MK.time*7)));
+    const lipSc=[S.pivot[0]+(S.lip[0]-S.pivot[0])*sc, S.pivot[1]+(S.lip[1]-S.pivot[1])*sc];
+    const lipR=mkRotPt(lipSc,S.pivot,ang), lipS=[T[0]+lipR[0],T[1]+lipR[1]];
+    /* liquid only starts to leave once the tilt passes ~45° */
+    let q=Math.max(0,Math.min(1,(ang-45)/70)); q=q*q*(3-2*q);
     const st=document.getElementById('mk-stream');
-    if(st){ st.setAttribute('opacity',MK.prog>0&&MK.prog<1?.9:0); st.setAttribute('stroke',mkCss(MK.dispCol)); st.setAttribute('d',`M226 158 q4 18 2 40`); }
-    MK.vesselFrac=(MK.baseVesselFrac||0)*(1-MK.prog);
-    MK.glassFrac=(MK.baseGlassFrac||0)+((MK.targetGlassFrac||.8)-(MK.baseGlassFrac||0))*MK.prog;
-    MK.dispCol=mkLerp(MK.mix, mkHx(MK.d.col), .55*MK.prog);
+    if(st){ const on=q>0.02&&MK.vesselFrac>0.01&&p<1;
+      st.setAttribute('opacity',on?.9:0); st.setAttribute('stroke',mkCss(MK.dispCol));
+      if(on){ const sy=158+mkGlassSurfLocal()*1.28; st.setAttribute('d',`M${lipS[0].toFixed(1)} ${lipS[1].toFixed(1)} Q${(lipS[0]+(253-lipS[0])*.3).toFixed(1)} ${((lipS[1]+sy)/2).toFixed(1)} 253 ${sy.toFixed(1)}`); } }
+    MK.vesselFrac=(MK.baseVesselFrac||0)*(1-q);
+    MK.glassFrac=(MK.baseGlassFrac||0)+((MK.targetGlassFrac||.8)-(MK.baseGlassFrac||0))*q;
+    MK.dispCol=mkLerp(MK.mix, mkHx(MK.d.col), .55*q);
     paintVessel(); paintGlass('g2'); mkMeter();
     if(MK.prog>=1) completeStep(false);
   }
   if(step&&step.t==='shake'){
-    MK.shakeCur=MK.shakeCur||[0,0]; const tg=MK.shakeTarget||[0,0];
-    MK.shakeCur[0]+=(tg[0]-MK.shakeCur[0])*Math.min(1,dt*16); MK.shakeCur[1]+=(tg[1]-MK.shakeCur[1])*Math.min(1,dt*16);
+    /* underdamped spring chasing the pointer: fast drags make the tin
+       oscillate like a real shake; on release it wobbles back upright */
+    MK.shakeCur=MK.shakeCur||[0,0]; MK.shakeVel=MK.shakeVel||[0,0]; const tg=MK.shakeTarget||[0,0];
+    for(let a=0;a<2;a++){ MK.shakeVel[a]+=(((tg[a]-MK.shakeCur[a])*120)-MK.shakeVel[a]*9)*dt; MK.shakeCur[a]+=MK.shakeVel[a]*dt; }
+    const rot=Math.max(-18,Math.min(18, MK.shakeCur[0]*.45+MK.shakeVel[0]*.05));
     const v=document.getElementById('mk-vessel');
-    if(v) v.setAttribute('transform',`translate(${MK.shakeCur[0].toFixed(1)} ${MK.shakeCur[1].toFixed(1)}) rotate(${(MK.shakeCur[0]*.35).toFixed(1)} 92 210)`);
-    MK.slosh=MK.shakeCur[0]*.12;
+    if(v) v.setAttribute('transform',`translate(${MK.shakeCur[0].toFixed(1)} ${MK.shakeCur[1].toFixed(1)}) rotate(${rot.toFixed(1)} 92 210)`);
+    MK.vesselRot=rot;
+    MK.slosh=Math.max(-8,Math.min(8,MK.shakeVel[0]*.045));
     if(MK.vesselFrac>0) paintVessel();
   }
   if(step&&step.t==='muddle'){
