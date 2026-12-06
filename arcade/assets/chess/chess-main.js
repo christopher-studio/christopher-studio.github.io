@@ -486,6 +486,25 @@ function rootSearch(state, depth) {
   return best;
 }
 function chooseAiMove(state, difficulty) {
+  /* BN-469: delegate to the ChessEngineV2 core (mailbox + PVS +
+     Skill table) through the internal position/go interface when
+     it is loaded; any failure falls back to the legacy search
+     below, untouched. The seed is a pure function of the position,
+     so a given position always gets the same V2 reply. */
+  if (window.ChessEngineV2) {
+    try {
+      const fen = toFEN(state);
+      const res = window.ChessEngineV2.go(fen, { skill: difficulty });
+      if (res && res.bestmove) {
+        const mv = matchUci(state, res.bestmove);
+        if (mv) {
+          window.__bn469AiHits = (window.__bn469AiHits || 0) + 1;
+          window.__bn469Last = res;
+          return mv;
+        }
+      }
+    } catch (e) { /* fall through to legacy search */ }
+  }
   const moves = legalMoves(state);
   if (moves.length === 0) return null;
   if (moves.length === 1) return moves[0];
@@ -2552,6 +2571,20 @@ const PUZZLES = [
     solutionUci: ["g1b6", "b8c8", "b6c7"],
     keyLine: "One check, two mates: the king chooses who delivers mate.",
     explanation: [ "初手は 1.Qb6+。クイーンのチェックで黒キングの逃げ道は Kc8 と Ka8 の2つだけになります。", "1...Kc8 には 2.Qc7#。クイーンがすぐそばまで寄って詰ませます。白キングとナイトが逃げ道を塞いでいます。", "もう一方の 1...Ka8 には 2.Nc7# で、どちらの応手でも詰みます。e8 のナイトが隅のキングを仕留めるのがこの問題のポイントです。" ],
+  },
+  {
+    id: "2026-11-30-mate2-queen-rook-file",
+    title: "第43問 — 2手で詰み",
+    intro: "白の手番。クイーンのチェックで黒キングを h ファイル側へ寄せ、ルークで仕留める2手詰めです。キングの行き先は2通りありますが、詰み手は同じです。",
+    source: "毎日のクイズ 2026-11-30 出題分（python-chess で検証済み）",
+    theme: "クイーンのチェックとルークのファイル詰み",
+    fen: "6k1/8/8/1n6/2K5/5R2/4Q3/4N3 w - - 0 1",
+    playerColor: "w",
+    mateIn: 2,
+    hints: ["まずクイーンでチェックをかけ、黒キングを盤の右端へ寄せましょう。", "クイーンは g ファイルからチェックします。キングが h8 でも h7 でも、詰ませる駒はルークです。", "初手は Qg2+。あとはルークを h ファイルに回せば詰みです。"],
+    solutionUci: ["e2g2", "g8h8", "f3h3"],
+    keyLine: "Drive the king to the edge with the queen, then let the rook close the file.",
+    explanation: ["初手は 1.Qg2+。g ファイルからのチェックで、黒キングは h8 か h7 のどちらかへ逃げるしかありません。b5 の黒ナイトはどちらの詰みにも関係しません。", "キングが h8 に逃げても h7 に逃げても、詰み手は同じ 2.Rh3# です。ルークが h ファイルを塞ぎ、クイーンが g ファイル側の逃げ道を抑えているため、キングに逃げ場がありません。", "ポイントは、チェックで相手の行き先を端に限定してから、もう1枚の大駒でその端を閉じる形です。行き先が2通りでも詰み手が1つに定まる読みができれば正解です。"]
   },
 ];
 
