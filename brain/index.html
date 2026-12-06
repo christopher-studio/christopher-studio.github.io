@@ -2231,10 +2231,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
      follow the sulci instead of cutting straight. Cerebrum only:
      the cerebellum and brainstem already read correctly as neurons.
      Mesh budget: BN-398 raised it to 23x40 = 920 vertices / 880
-     faces (perf guard re-checked by probe-bn398 frame timing).
-     Realism pass (2026-12-06): 29x52 = 1508 verts / 1456 faces with
-     Gouraud subdivision at draw time; frame timing re-measured in
-     studio-brain-realism (probe.cjs / perf2.cjs). */
+     faces (perf guard re-checked by probe-bn398 frame timing). */
   function shSmooth01(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
   /* BN-433 (marker bn433-1): shape base measured from the completed
      anatomical brain model -- Mox3DModels "Anatomical Human Brain"
@@ -2313,30 +2310,16 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     /* BN-398 (marker bn398-1): a third, finer octave so the gyri read
        at two scales -- broad folds plus the small wrinkles between
        them -- instead of one smooth blobby frequency. */
-    /* Realism pass (2026-12-06): the two broad octaves are sampled in
-       a mildly stretched + rotated frame, so the ridges ELONGATE like
-       real gyri instead of reading as isotropic blobs; a fourth, fine
-       octave adds the smallest wrinkles; and an S-curve on the
-       combined field narrows the sulci (crowns rise, valleys deepen,
-       the mean is roughly preserved, so the displacement centre in
-       buildShell still holds). */
-    var ax = u[0] * 0.86 + u[2] * 0.38, ay = u[1] * 0.60, az = u[2] * 0.86 - u[0] * 0.38;
-    var n1 = shNoise(ax * 2.6 + 11, ay * 2.6 + 5, az * 2.6 + 7);
-    var n2 = shNoise(ax * 5.3 + 3, ay * 5.3 + 13, az * 5.3 + 1);
+    var n1 = shNoise(u[0] * 2.6 + 11, u[1] * 2.6 + 5, u[2] * 2.6 + 7);
+    var n2 = shNoise(u[0] * 5.3 + 3, u[1] * 5.3 + 13, u[2] * 5.3 + 1);
     var n3 = shNoise(u[0] * 10.7 + 23, u[1] * 10.7 + 17, u[2] * 10.7 + 29);
-    var n4 = shNoise(u[0] * 21.4 + 31, u[1] * 21.4 + 7, u[2] * 21.4 + 13);
-    var r1 = 1 - Math.abs(2 * n1 - 1), r2 = 1 - Math.abs(2 * n2 - 1), r3 = 1 - Math.abs(2 * n3 - 1), r4 = 1 - Math.abs(2 * n4 - 1);
-    var f = 0.52 * r1 + 0.26 * r2 + 0.13 * r3 + 0.07 * r4;
-    f = f * f * (3 - 2 * f);
-    return Math.max(0, Math.min(1, f));
+    var r1 = 1 - Math.abs(2 * n1 - 1), r2 = 1 - Math.abs(2 * n2 - 1), r3 = 1 - Math.abs(2 * n3 - 1);
+    return Math.max(0, Math.min(1, 0.58 * r1 + 0.28 * r2 + 0.14 * r3));
   }
   /* BN-398: denser shell (was 17x30 = 510 verts / 480 faces) so the
      fold detail survives projection; still a single canvas painter
-     pass per frame, no new assets, no extra load.
-     Realism pass (2026-12-06): 29x52 = 1508 verts / 1456 faces, and
-     each face is Gouraud-subdivided at draw time (see drawShellFaces)
-     -- the silhouette and the shading both carry finer folds. */
-  var SH_LAT = 29, SH_LON = 52;
+     pass per frame, no new assets, no extra load. */
+  var SH_LAT = 23, SH_LON = 40;
   function buildShell() {
     shellMesh = null;
     if (!centroids) return;
@@ -2380,7 +2363,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         var dl = Math.sqrt(D[0] * D[0] + D[1] * D[1] + D[2] * D[2]) || 1;
         var f = shFold(u);
         fold[vi] = f;
-        var off = 7 + (f - 0.40) * 60;
+        var off = 8 + (f - 0.38) * 44;
         pos[vi * 3] = C[0] + (px - C[0]) * 1.05 + D[0] / dl * off;
         pos[vi * 3 + 1] = C[1] + (py - C[1]) * 1.05 + D[1] / dl * off;
         pos[vi * 3 + 2] = C[2] + (pz - C[2]) * 1.05 + D[2] / dl * off;
@@ -2395,7 +2378,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         /* BN-398: deeper sulcus AO (valleys fall to 0.42) and a richer,
            less washed base colour with a warm organic tint mixed in --
            the wet-tissue base the lighting pass then works on. */
-        var shade = 0.34 + 0.66 * shSmooth01((f - 0.10) / 0.60);
+        var shade = 0.42 + 0.58 * shSmooth01((f - 0.12) / 0.62);
         for (ch = 0; ch < 3; ch++) {
           var cc = shelfRgb[g1][ch] * (1 - mixB) + shelfRgb[g2][ch] * mixB;
           cc = cc + (235 - cc) * 0.16;
@@ -2403,11 +2386,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
           cc = cc * 0.88 + warm * 0.12;
           col[vi * 3 + ch] = cc * shade;
         }
-        /* Realism pass: fine organic mottling (subtle luminance
-           variation at ~30 world units) so the surface is living
-           tissue, not a uniform plastic tint. */
-        var mot = 0.93 + 0.14 * shNoise(pos[vi * 3] * 0.035 + 40, pos[vi * 3 + 1] * 0.035, pos[vi * 3 + 2] * 0.035);
-        col[vi * 3] *= mot; col[vi * 3 + 1] *= mot; col[vi * 3 + 2] *= mot * 0.99;
       }
     }
     function vAt(jj, kk) { jj = Math.max(0, Math.min(SH_LAT - 1, jj)); kk = ((kk % SH_LON) + SH_LON) % SH_LON; return jj * SH_LON + kk; }
@@ -2423,7 +2401,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       nrm[i0 * 3] = nx / nl; nrm[i0 * 3 + 1] = ny / nl; nrm[i0 * 3 + 2] = nz / nl;
     }
     var nf = (SH_LAT - 1) * SH_LON;
-    var faces = new Int32Array(nf * 4), fcol = new Float32Array(nf * 3), ffac = new Float32Array(nf);
+    var faces = new Int32Array(nf * 4), fcol = new Float32Array(nf * 3);
     var fi2 = 0;
     for (var j3 = 0; j3 < SH_LAT - 1; j3++) for (var k3 = 0; k3 < SH_LON; k3++, fi2++) {
       var a = j3 * SH_LON + k3, b = j3 * SH_LON + (k3 + 1) % SH_LON, c = (j3 + 1) * SH_LON + (k3 + 1) % SH_LON, d = (j3 + 1) * SH_LON + k3;
@@ -2433,23 +2411,12 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
          instead of only in the silhouette. */
       var fm = (fold[a] + fold[b] + fold[c] + fold[d]) / 4;
       var fv = (Math.abs(fold[a] - fm) + Math.abs(fold[b] - fm) + Math.abs(fold[c] - fm) + Math.abs(fold[d] - fm)) / 4;
-      var ff = 1 - Math.min(0.46, fv * 3.0);
-      ffac[fi2] = ff;
+      var ff = 1 - Math.min(0.38, fv * 2.4);
       for (var ch2 = 0; ch2 < 3; ch2++) fcol[fi2 * 3 + ch2] = (col[a * 3 + ch2] + col[b * 3 + ch2] + col[c * 3 + ch2] + col[d * 3 + ch2]) / 4 * ff;
     }
-    /* Realism pass: the per-face sulcus factor, distributed back to
-       the vertices (average over adjacent faces) so the smooth
-       Gouraud pass keeps the wrinkle darkening the flat pass had. */
-    var vsh = new Float32Array(nv), vcnt = new Float32Array(nv);
-    for (var fi4 = 0; fi4 < nf; fi4++) {
-      var q0 = faces[fi4 * 4], q1 = faces[fi4 * 4 + 1], q2 = faces[fi4 * 4 + 2], q3 = faces[fi4 * 4 + 3];
-      vsh[q0] += ffac[fi4]; vsh[q1] += ffac[fi4]; vsh[q2] += ffac[fi4]; vsh[q3] += ffac[fi4];
-      vcnt[q0]++; vcnt[q1]++; vcnt[q2]++; vcnt[q3]++;
-    }
-    for (var vv2 = 0; vv2 < nv; vv2++) vsh[vv2] = vcnt[vv2] ? vsh[vv2] / vcnt[vv2] : 1;
     var fMin = 1, fMax = 0;
     for (var fvi = 0; fvi < nv; fvi++) { if (fold[fvi] < fMin) fMin = fold[fvi]; if (fold[fvi] > fMax) fMax = fold[fvi]; }
-    shellMesh = { nv: nv, nf: nf, pos: pos, nrm: nrm, faces: faces, fcol: fcol, fold: fold, foldMin: fMin, foldMax: fMax, col: col, vsh: vsh, vr: new Float32Array(nv * 3), sx: new Float32Array(nv), sy: new Float32Array(nv), sd: new Float32Array(nv), snz: new Float32Array(nv), ssh: new Float32Array(nv), sadd: new Float32Array(nv * 3), order: [] };
+    shellMesh = { nv: nv, nf: nf, pos: pos, nrm: nrm, faces: faces, fcol: fcol, fold: fold, foldMin: fMin, foldMax: fMax, sx: new Float32Array(nv), sy: new Float32Array(nv), sd: new Float32Array(nv), snz: new Float32Array(nv), ssh: new Float32Array(nv), sadd: new Float32Array(nv * 3), order: [] };
   }
   var SH_P = { x: 0, y: 0, s: 1, depth: 0 };
   /* Shell render (BN-545 restored the paths the 2026-12-01 pass
@@ -2486,43 +2453,16 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       var rim = Math.pow(1 - facing, 3) * 0.55 * rimPulse;
       var ndh = Math.max(0, xr * hx + yr * hy + z2 * hz);
       var spec = Math.pow(ndh, 26) * (0.25 + 0.45 * (m.fold ? m.fold[v] : 0.5)) ;
-      var sss = Math.max(0, Math.min(1, (0.25 - ndl) / 0.9)) * facing * 0.16 * (1.15 - 0.5 * (m.fold ? m.fold[v] : 0.5));
+      var sss = Math.max(0, Math.min(1, (0.25 - ndl) / 0.9)) * facing * 0.16;
       var wave = 0;
       if (!reduced) {
         var wr = Math.sqrt(Math.pow(m.pos[v * 3] - 500, 2) + Math.pow(m.pos[v * 3 + 1] - 247, 2) + Math.pow(m.pos[v * 3 + 2], 2));
         var wv = Math.sin(now / 1500 - wr * 0.020);
         wave = wv > 0.82 ? (wv - 0.82) * 0.55 : 0;
       }
-      /* Realism pass additions: hemisphere ambient (cool crown /
-         warm base separation), a cool back fill so the dark side
-         keeps volume instead of going flat, and a broad clearcoat
-         sheen (the wet look -- a wide, weak lobe under the tight
-         crown specular). */
-      var hamb = 0.5 - 0.5 * yr;
-      var ha = 5 + 12 * hamb;
-      var ndl2 = xr * 0.55 + yr * 0.20 - z2 * 0.80;
-      var fill = ndl2 > 0 ? ndl2 : 0;
-      var sheen = Math.pow(ndh, 5) * facing * 19;
-      m.sadd[v * 3] = rim * 120 + spec * 190 + sss * 190 + wave * 90 + ha * 1.02 + fill * 26 + sheen;
-      m.sadd[v * 3 + 1] = rim * 140 + spec * 195 + sss * 70 + wave * 55 + ha * 0.94 + fill * 34 + sheen * 0.95;
-      m.sadd[v * 3 + 2] = rim * 190 + spec * 200 + sss * 55 + wave * 40 + ha * 0.88 + fill * 52 + sheen * 0.88;
-      /* Per-vertex final colour for the Gouraud pass (was: one flat
-         colour per face). The mode factors match the old face pass:
-         diffuse x0.92 in ghost, additive terms x0.45 in ghost. */
-      var difF = shellMode === "solid" ? 1 : 0.92;
-      var adF = shellMode === "solid" ? 1 : 0.45;
-      var vshV = m.vsh ? m.vsh[v] : 1;
-      var rr = m.col[v * 3] * vshV * m.ssh[v] * difF + m.sadd[v * 3] * adF;
-      var gg = m.col[v * 3 + 1] * vshV * m.ssh[v] * difF + m.sadd[v * 3 + 1] * adF;
-      var bb = m.col[v * 3 + 2] * vshV * m.ssh[v] * difF + m.sadd[v * 3 + 2] * adF;
-      if (shellMode === "solid") {
-        /* A gentle pull toward warm tissue tones (luminance kept):
-           the solid shell reads as a specimen, while ghost keeps the
-           shelf colours vivid for the nodes inside. */
-        var lum = 0.35 * rr + 0.45 * gg + 0.20 * bb;
-        rr += (lum * 1.06 - rr) * 0.18; gg += (lum * 0.60 - gg) * 0.18; bb += (lum * 0.52 - bb) * 0.18;
-      }
-      m.vr[v * 3] = rr; m.vr[v * 3 + 1] = gg; m.vr[v * 3 + 2] = bb;
+      m.sadd[v * 3] = rim * 120 + spec * 190 + sss * 190 + wave * 90;
+      m.sadd[v * 3 + 1] = rim * 140 + spec * 195 + sss * 70 + wave * 55;
+      m.sadd[v * 3 + 2] = rim * 190 + spec * 200 + sss * 55 + wave * 40;
     }
     var list = m.order; list.length = 0;
     for (i = 0; i < m.nf; i++) {
@@ -2530,54 +2470,22 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       list.push([(m.sd[a] + m.sd[b] + m.sd[c] + m.sd[d]) / 4, i]);
     }
     list.sort(function (p, q) { return p[0] - q[0]; });
-    /* Realism pass: Gouraud shading. Each quad is drawn as a 2x2
-       grid of sub-quads whose corners bilinearly interpolate the
-       per-vertex colours, positions and facing -- the flat mosaic
-       facets become continuous tissue gradients. In ghost mode the
-       alpha is fresnel-shaped (silhouette firmer, facing centre
-       clearer) so the shell reads as a glassy volume and the nodes
-       stay legible; solid keeps the flat shellAlpha. */
-    var SUB = 2, GN = SUB + 1;
-    var gx = new Float32Array(GN * GN), gy = new Float32Array(GN * GN), gf = new Float32Array(GN * GN);
-    var gr = new Float32Array(GN * GN), gg2 = new Float32Array(GN * GN), gb = new Float32Array(GN * GN);
-    var ghost = shellMode !== "solid";
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = shellAlpha;
     for (i = 0; i < list.length; i++) {
       var fi3 = list[i][1];
       var a2 = m.faces[fi3 * 4], b2 = m.faces[fi3 * 4 + 1], c2 = m.faces[fi3 * 4 + 2], d2 = m.faces[fi3 * 4 + 3];
-      var cn = [a2, b2, c2, d2];
-      var gp = 0;
-      for (var gj = 0; gj < GN; gj++) {
-        var tt = gj / SUB;
-        for (var gk = 0; gk < GN; gk++, gp++) {
-          var ss = gk / SUB;
-          var w0 = (1 - ss) * (1 - tt), w1 = ss * (1 - tt), w2 = ss * tt, w3 = (1 - ss) * tt;
-          var px = 0, py = 0, pr = 0, pg = 0, pb = 0, pf = 0;
-          for (var q = 0; q < 4; q++) {
-            var w = q === 0 ? w0 : (q === 1 ? w1 : (q === 2 ? w2 : w3));
-            var vi2 = cn[q];
-            px += m.sx[vi2] * w; py += m.sy[vi2] * w;
-            pr += m.vr[vi2 * 3] * w; pg += m.vr[vi2 * 3 + 1] * w; pb += m.vr[vi2 * 3 + 2] * w;
-            pf += (m.snz[vi2] > 0 ? m.snz[vi2] : 0) * w;
-          }
-          gx[gp] = px; gy[gp] = py; gr[gp] = pr; gg2[gp] = pg; gb[gp] = pb; gf[gp] = pf;
-        }
-      }
-      for (var sj = 0; sj < SUB; sj++) for (var sk = 0; sk < SUB; sk++) {
-        var p0 = sj * GN + sk, p1 = p0 + 1, p2 = p0 + GN + 1, p3 = p0 + GN;
-        var cr = Math.min(255, Math.max(0, Math.round((gr[p0] + gr[p1] + gr[p2] + gr[p3]) / 4)));
-        var cg = Math.min(255, Math.max(0, Math.round((gg2[p0] + gg2[p1] + gg2[p2] + gg2[p3]) / 4)));
-        var cb = Math.min(255, Math.max(0, Math.round((gb[p0] + gb[p1] + gb[p2] + gb[p3]) / 4)));
-        var al = shellAlpha;
-        if (ghost) {
-          var fa = (gf[p0] + gf[p1] + gf[p2] + gf[p3]) / 4;
-          al = shellAlpha * Math.min(1.2, 0.45 + 0.95 * Math.pow(1 - fa, 1.5));
-        }
-        ctx.fillStyle = "rgba(" + cr + "," + cg + "," + cb + "," + al.toFixed(3) + ")";
-        ctx.beginPath();
-        ctx.moveTo(gx[p0], gy[p0]); ctx.lineTo(gx[p1], gy[p1]); ctx.lineTo(gx[p2], gy[p2]); ctx.lineTo(gx[p3], gy[p3]);
-        ctx.closePath(); ctx.fill();
-      }
+      var sh = shellMode === "solid" ? 1 : 0.92;
+      /* BN-398: additive rim/spec/subsurface term (ghost keeps a
+         softened share so the sheen still reads through the nodes).
+         BN-545: solid takes the full term — it is the surface. */
+      var ad = shellMode === "solid" ? 1 : 0.45;
+      var ar = (m.sadd[a2 * 3] + m.sadd[b2 * 3] + m.sadd[c2 * 3] + m.sadd[d2 * 3]) / 4 * ad;
+      var ag = (m.sadd[a2 * 3 + 1] + m.sadd[b2 * 3 + 1] + m.sadd[c2 * 3 + 1] + m.sadd[d2 * 3 + 1]) / 4 * ad;
+      var ab = (m.sadd[a2 * 3 + 2] + m.sadd[b2 * 3 + 2] + m.sadd[c2 * 3 + 2] + m.sadd[d2 * 3 + 2]) / 4 * ad;
+      ctx.fillStyle = "rgb(" + Math.min(255, Math.round(m.fcol[fi3 * 3] * sh + ar)) + "," + Math.min(255, Math.round(m.fcol[fi3 * 3 + 1] * sh + ag)) + "," + Math.min(255, Math.round(m.fcol[fi3 * 3 + 2] * sh + ab)) + ")";
+      ctx.beginPath();
+      ctx.moveTo(m.sx[a2], m.sy[a2]); ctx.lineTo(m.sx[b2], m.sy[b2]); ctx.lineTo(m.sx[c2], m.sy[c2]); ctx.lineTo(m.sx[d2], m.sy[d2]);
+      ctx.closePath(); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
@@ -4310,7 +4218,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, openFull: expandFull, closeFull: closeFull,
     getConnections: function (i) { return { main: (adj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }), word: (wordAdj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }) }; },
     setAngles: function (yaw, pitch, roll) { oriQ = qFromEuler(yaw, pitch, roll || 0); camAnim = null; stopGlide(); },
-    getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: shellMode, alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "realism-2026-12-06", shapeBase: "bn433-glb-profile", lat: SH_LAT, lon: SH_LON, foldOctaves: 4, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+hemi-ambient+cool-fill+rim+spec-crown+clearcoat-sheen+sss-warm", shading: "gouraud-2x2+fresnel-ghost-alpha", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
+    getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: shellMode, alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "bn433-1", shapeBase: "bn433-glb-profile", lat: SH_LAT, lon: SH_LON, foldOctaves: 3, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+rim+spec-crown+sss-warm", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
     getReader: function () { return { hist: readerHist.length, savedScroll: savedListScroll }; },
     getFraming: function () {
       if (!dataReady) return null;
@@ -4340,7 +4248,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         pos: topics.map(function (_, i) { return [Math.round(sx[i]), Math.round(sy[i]), Math.round(sz[i])]; }),
         matrix: sphMatrix(performance.now()) };
     },
-    setSphereAngles: function (yaw, pitch, roll) { SPH_HOME = SPH_HOME || qFromEuler(0.5, -0.30, 0); sphQ = qFromEuler(yaw, pitch, roll || 0); sphAnim = null; stopGlide(); }
+    setSphereAngles: function (yaw, pitch, roll) { SPH_HOME = SPH_HOME || qFromEuler(0.5, -0.30, 0); sphQ = qFromEuler(yaw, pitch, roll || 0); sphAnim = null; stopGlide(); },
+    /* BRAIN-FEATURES hook (2026-12-06): read-only live projection + graph for the
+       feature layer in assets/brain-features.js (synapse / section / weakness /
+       ask / growth overlays). Additive only; the painter is untouched. */
+    getProj: function () { return { w: stageW, h: stageH, pts: projCache, dep: projDepth, genreOf: genreOf, shelfCss: shelfCss, edges: EDGES, wordEdges: WORD_EDGES, deg: deg, orphans: isOrphan }; }
   };
   var entryBtn = document.getElementById("libBrainBtn");
   if (entryBtn) entryBtn.addEventListener("click", function () {
@@ -4354,6 +4266,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 })();
 
 </script>
+<script src="assets/brain-features.js"></script>
 <script>window.__ptrExclude='.bv-stagewrap,.bv-panel,.bv-full,.bv-list,.bv-rail,button,a,input,select,textarea,[role="button"]';window.__ptrZone='.signbar,.bv-head';</script>
 <!-- PTR-SNIPPET v1.2 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. -->
 <style>
