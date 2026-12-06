@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>手話リレー場 — The Sign Relay · Christopher Studio</title>
+<meta name="description" content="One word — thank you — passed hand to hand through the sign languages of the world: ASL, JSL, BSL, LSF. Every diagram is the HANDS dictionary's own drawing.">
+<meta name="apple-mobile-web-app-title" content="RELAY">
+<style>
+:root{
+  --void:#0B0C0E; --coal:#121317; --rack:#1C1D23; --edge:#33353D;
+  --bone:#EDE8DC; --dim:#A79F8E; --amber:#E8A33D; --rec:#FF3B30;
+  --r-lg:22px; --r-md:14px;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --disp:"Archivo","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--edge) var(--void)}
+body{background:var(--void);color:var(--bone);font-family:var(--disp);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:84px 18px 64px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;color:var(--dim)}
+.kicker .dot{color:var(--amber)}
+h1{font-size:clamp(38px,8.5vw,64px);font-weight:800;letter-spacing:.01em;line-height:1.04;margin:10px 0 4px}
+h1 .relay-arrow{color:var(--amber)}
+.sub{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;color:var(--dim)}
+.lede{margin:18px 0 0;font-size:15.5px;line-height:1.75;color:var(--bone);max-width:44em}
+.lede .ja{display:block;margin-top:8px;color:var(--dim);font-size:14px;line-height:1.8}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+#playBtn{background:var(--amber);color:#171207;border:0;border-radius:999px;font:700 14px/1 var(--disp);letter-spacing:.06em;padding:14px 24px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:transform .18s var(--spring)}
+#playBtn:active{transform:scale(.95)}
+#playBtn[disabled]{opacity:.55;cursor:default}
+#status{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:var(--amber);min-height:1.2em}
+.hint{font-size:12.5px;color:var(--dim);margin-top:2px}
+/* ---- the relay track ---- */
+#track{position:relative;display:flex;align-items:stretch;gap:0;margin:22px 0 8px}
+.station{flex:1 1 0;min-width:0;background:var(--rack);border:1.5px solid var(--edge);border-radius:var(--r-md);padding:10px 8px 12px;cursor:pointer;text-align:center;color:var(--bone);font:inherit;transition:border-color .25s,transform .3s var(--spring),box-shadow .25s;position:relative}
+.station:hover{border-color:#55565e}
+.station.on{border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,163,61,.18);transform:translateY(-3px)}
+.station .figbox{background:var(--coal);border-radius:10px;padding:4px 2px}
+.station svg{width:100%;height:auto;display:block}
+.station .code{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.14em;margin-top:9px;color:var(--amber)}
+.station .word{font-size:14.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.station .cap{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--dim);margin-top:5px;line-height:1.5;min-height:2.6em}
+.conn{flex:0 0 30px;display:flex;align-items:center;justify-content:center;color:var(--amber)}
+.conn svg{display:block}
+#token{position:absolute;width:15px;height:15px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(232,163,61,.25),0 2px 10px rgba(0,0,0,.5);left:0;top:0;opacity:0;pointer-events:none;z-index:5}
+/* ---- the stage ---- */
+#stage{margin-top:20px;background:var(--rack);border:1px solid var(--edge);border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:minmax(0,420px) 1fr}
+#stageFig{background:var(--coal);display:flex;align-items:center;justify-content:center;padding:14px}
+#stageFig svg{width:100%;height:auto;display:block}
+#stageBody{padding:20px 22px 22px}
+#stageCode{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--amber)}
+#stageWord{font-size:27px;font-weight:800;margin:5px 0 2px}
+#stageCap{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dim);line-height:1.6}
+.row{margin-top:15px}
+.row .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--amber)}
+.row .txt{font-size:14.5px;line-height:1.7;margin-top:3px}
+.row.note .txt{color:var(--dim);font-size:13.5px}
+#replayBtn{margin-top:18px;background:transparent;color:var(--bone);border:1px solid var(--edge);border-radius:999px;font:600 12.5px/1 var(--disp);letter-spacing:.08em;padding:11px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .18s var(--spring)}
+#replayBtn:active{transform:scale(.95)}
+.foot{margin-top:26px;border-top:1px dashed var(--edge);padding-top:16px;font-size:12.5px;line-height:1.8;color:var(--dim);max-width:46em}
+.foot a{color:var(--amber);text-decoration:none;font-weight:700}
+#loading,#loaderr{margin:40px 0;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--dim);text-align:center}
+#loaderr{color:#D08159;display:none}
+@media (max-width:640px){
+  .wrap{padding:78px 13px 52px}
+  #track{flex-wrap:wrap;row-gap:10px}
+  .station{flex:1 1 40%}
+  .conn{display:none}
+  #stage{grid-template-columns:1fr}
+  #stageBody{padding:16px 16px 20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">STUDIO <span class="dot">●</span> · SIGN LANGUAGE · <span data-i18n="kickerRoom">手話の部屋</span></div>
+    <h1><span data-i18n="title">手話リレー場</span> <span class="relay-arrow" aria-hidden="true">→</span></h1>
+    <div class="sub">THE SIGN RELAY</div>
+    <p class="lede" data-i18n="lede" data-i18n-rich>One word — <b>“thank you”</b> — travels the world of sign languages, passed from hand to hand. Sign language is not one language: the same word changes shape as the language changes. Tap a station to see its sign big and in motion, or play the relay and follow the thanks along the track.
+      <span class="ja" lang="ja">ひとつの言葉——「ありがとう」が、手話の世界を手から手へ渡っていきます。手話は世界共通ではありません。同じ言葉でも、言語が変われば形が変わります。各駅をタップすると大きな図と解説が見られ、「リレーを再生」すると感謝が駅から駅へ届いていく様子を辿れます。</span>
+    </p>
+  </header>
+
+  <div class="controls">
+    <button id="playBtn" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5 v15 l13 -7.5 z"/></svg>
+      <span data-i18n="play">リレーを再生</span>
+    </button>
+    <span id="status" aria-live="polite"></span>
+  </div>
+  <p class="hint" data-i18n="tapHint">駅をタップすると、大きな図と「手の形・位置・動き」の解説が出ます</p>
+
+  <div id="loading" data-i18n="loading">辞典を読み込んでいます…</div>
+  <div id="loaderr" data-i18n="errLoad">辞典を読み込めませんでした。再読み込みしてください。</div>
+
+  <div id="track" hidden></div>
+
+  <section id="stage" hidden aria-live="off">
+    <div id="stageFig"></div>
+    <div id="stageBody">
+      <div id="stageCode"></div>
+      <h2 id="stageWord"></h2>
+      <div id="stageCap"></div>
+      <div class="row"><div class="lab" data-i18n="handshape">手の形</div><div class="txt" id="dHand"></div></div>
+      <div class="row"><div class="lab" data-i18n="location">位置</div><div class="txt" id="dPlace"></div></div>
+      <div class="row"><div class="lab" data-i18n="movement">動き</div><div class="txt" id="dMove"></div></div>
+      <div class="row note" id="noteRow"><div class="lab" data-i18n="note">メモ</div><div class="txt" id="dNote"></div></div>
+      <button id="replayBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <span data-i18n="replay">もう一度動かす</span>
+      </button>
+    </div>
+  </section>
+
+  <p class="foot"><span data-i18n="fromDict">図はすべて HANDS 辞典の正本の描画をそのまま使っています。辞典に新しい「ありがとう」が増えれば、このリレーの駅も増えます。</span>
+    <a href="./" data-i18n="backToDict">辞典にもどる</a>
+  </p>
+</div>
+
+<script>
+window.__STUDIO_DICT__ = {
+  "title":     {"ja":"手話リレー場","en":"The Sign Relay","ko":"수화 릴레이","es":"El relevo de señas","fr":"Le relais des signes","zh":"手语接力场","pt":"O revezamento de sinais","de":"Die Gebärden-Staffel"},
+  "kickerRoom":{"ja":"手話の部屋","en":"THE SIGN LANGUAGE ROOM","ko":"수화의 방","es":"LA SALA DE LENGUA DE SEÑAS","fr":"LA SALLE DES LANGUES DES SIGNES","zh":"手语之屋","pt":"A SALA DE LÍNGUAS DE SINAIS","de":"DER GEBÄRDENRAUM"},
+  "lede":      {"ja":"ひとつの言葉——「ありがとう」が、手話の世界を手から手へ渡っていきます。手話は世界共通ではありません。同じ言葉でも、言語が変われば形が変わります。各駅をタップすると大きな図と解説が見られ、「リレーを再生」すると感謝が駅から駅へ届いていく様子を辿れます。","en":"One word — “thank you” — travels the world of sign languages, passed from hand to hand. Sign language is not one language: the same word changes shape as the language changes. Tap a station to see its sign big and in motion, or play the relay and follow the thanks along the track.","ko":"하나의 단어 — “고마워요” — 가 수화의 세계를 손에서 손으로 건너갑니다. 수화는 세계 공통이 아닙니다. 같은 단어라도 언어가 바뀌면 모양이 바뀝니다. 각 역을 탭하면 큰 그림과 해설을 볼 수 있고, 릴레이를 재생하면 감사가 역에서 역으로 전해지는 모습을 따라갈 수 있습니다.","es":"Una palabra — «gracias» — recorre el mundo de las lenguas de señas, pasando de mano en mano. La lengua de señas no es universal: la misma palabra cambia de forma según la lengua. Toca una estación para ver su seña en grande y en movimiento, o reproduce el relevo y sigue las gracias por el recorrido.","fr":"Un mot — « merci » — traverse le monde des langues des signes, passant de main en main. La langue des signes n'est pas universelle : le même mot change de forme selon la langue. Touchez une station pour voir son signe en grand et en mouvement, ou lancez le relais et suivez les remerciements le long du parcours.","zh":"一个词——“谢谢”——在手语世界里手手相传。手语并非世界通用：同一个词，语言变了，形状也变。点按任意一站可查看放大的图示与讲解；播放接力，则能跟随这份感谢一站站传递下去。","pt":"Uma palavra — “obrigado” — atravessa o mundo das línguas de sinais, passando de mão em mão. A língua de sinais não é universal: a mesma palavra muda de forma conforme a língua. Toque numa estação para ver o sinal em grande e em movimento, ou reproduza o revezamento e acompanhe o agradecimento pelo percurso.","de":"Ein Wort — „danke“ — reist durch die Welt der Gebärdensprachen, von Hand zu Hand weitergegeben. Gebärdensprache ist nicht universell: Dasselbe Wort wechselt mit der Sprache seine Form. Tippen Sie auf eine Station, um ihr Zeichen groß und in Bewegung zu sehen, oder spielen Sie die Staffel ab und folgen Sie dem Dank entlang der Strecke."},
+  "play":      {"ja":"リレーを再生","en":"Play the relay","ko":"릴레이 재생","es":"Reproducir el relevo","fr":"Lancer le relais","zh":"播放接力","pt":"Reproduzir o revezamento","de":"Staffel abspielen"},
+  "tapHint":   {"ja":"駅をタップすると、大きな図と「手の形・位置・動き」の解説が出ます","en":"Tap a station for the big diagram and its handshape / location / movement breakdown","ko":"역을 탭하면 큰 그림과 ‘손 모양 · 위치 · 움직임’ 해설이 나옵니다","es":"Toca una estación para ver el diagrama grande y su desglose de forma, posición y movimiento","fr":"Touchez une station pour le grand schéma et son détail forme / emplacement / mouvement","zh":"点按一站，查看大图及“手形 · 位置 · 动作”讲解","pt":"Toque numa estação para ver o diagrama grande e a análise de forma, posição e movimento","de":"Tippen Sie auf eine Station für das große Diagramm und die Aufschlüsselung Handform / Position / Bewegung"},
+  "handshape": {"ja":"手の形","en":"HANDSHAPE","ko":"손 모양","es":"FORMA DE LA MANO","fr":"FORME DE LA MAIN","zh":"手形","pt":"FORMA DA MÃO","de":"HANDFORM"},
+  "location":  {"ja":"位置","en":"LOCATION","ko":"위치","es":"POSICIÓN","fr":"EMPLACEMENT","zh":"位置","pt":"POSIÇÃO","de":"POSITION"},
+  "movement":  {"ja":"動き","en":"MOVEMENT","ko":"움직임","es":"MOVIMIENTO","fr":"MOUVEMENT","zh":"动作","pt":"MOVIMENTO","de":"BEWEGUNG"},
+  "note":      {"ja":"メモ","en":"NOTE","ko":"메모","es":"NOTA","fr":"NOTE","zh":"备注","pt":"NOTA","de":"ANMERKUNG"},
+  "replay":    {"ja":"もう一度動かす","en":"Replay the sign","ko":"다시 움직이기","es":"Repetir el movimiento","fr":"Rejouer le signe","zh":"再播放一次","pt":"Repetir o movimento","de":"Zeichen erneut abspielen"},
+  "loading":   {"ja":"辞典を読み込んでいます…","en":"Loading the dictionary…","ko":"사전을 불러오는 중…","es":"Cargando el diccionario…","fr":"Chargement du dictionnaire…","zh":"正在加载词典…","pt":"Carregando o dicionário…","de":"Wörterbuch wird geladen…"},
+  "errLoad":   {"ja":"辞典を読み込めませんでした。再読み込みしてください。","en":"Couldn't load the dictionary. Please reload.","ko":"사전을 불러오지 못했습니다. 새로고침해 주세요.","es":"No se pudo cargar el diccionario. Recarga la página.","fr":"Impossible de charger le dictionnaire. Rechargez la page.","zh":"词典加载失败，请重新加载。","pt":"Não foi possível carregar o dicionário. Recarregue a página.","de":"Das Wörterbuch konnte nicht geladen werden. Bitte neu laden."},
+  "fromDict":  {"ja":"図はすべて HANDS 辞典の正本の描画をそのまま使っています。辞典に新しい「ありがとう」が増えれば、このリレーの駅も増えます。","en":"Every diagram is the HANDS dictionary's own drawing, used exactly as it is. When a new “thank you” joins the dictionary, this relay gains a station.","ko":"모든 그림은 HANDS 사전의 원본 도안을 그대로 사용합니다. 사전에 새로운 “고마워요”가 추가되면 이 릴레이에도 역이 늘어납니다.","es":"Cada diagrama es el dibujo original del diccionario HANDS, usado tal cual. Cuando un nuevo «gracias» se sume al diccionario, este relevo ganará una estación.","fr":"Chaque schéma est le dessin original du dictionnaire HANDS, utilisé tel quel. Quand un nouveau « merci » rejoindra le dictionnaire, ce relais gagnera une station.","zh":"所有图示均为 HANDS 词典的原图，未作改动。词典新增一个“谢谢”，这条接力就会多出一站。","pt":"Cada diagrama é o desenho original do dicionário HANDS, usado exatamente como é. Quando um novo “obrigado” entrar no dicionário, este revezamento ganhará uma estação.","de":"Jedes Diagramm ist die Originalzeichnung des HANDS-Wörterbuchs, unverändert übernommen. Kommt ein neues „Danke“ ins Wörterbuch, gewinnt diese Staffel eine Station."},
+  "backToDict":{"ja":"辞典にもどる","en":"Back to the dictionary","ko":"사전으로 돌아가기","es":"Volver al diccionario","fr":"Retour au dictionnaire","zh":"返回词典","pt":"Voltar ao dicionário","de":"Zurück zum Wörterbuch"},
+  "arrived":   {"ja":"届いた — ありがとう","en":"It arrived — thank you","ko":"도착했어요 — 고마워요","es":"Llegó — gracias","fr":"C'est arrivé — merci","zh":"送达了 —— 谢谢","pt":"Chegou — obrigado","de":"Angekommen — danke"},
+  "passing":   {"ja":"{0} へ渡しています…","en":"Passing it to {0}…","ko":"{0}에게 건네는 중…","es":"Pasándolo a {0}…","fr":"Transmission à {0}…","zh":"正在传递给 {0}…","pt":"Passando para {0}…","de":"Weitergeben an {0}…"}
+};
+</script>
+<script>
+(function(){
+  "use strict";
+  var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var animGen = 0; /* shared with the extracted animateSign() */
+  var SIGNS = null, I18N = null, stations = [], cur = -1, playing = false;
+  var track = document.getElementById("track");
+  var stage = document.getElementById("stage");
+  var statusEl = document.getElementById("status");
+  var playBtn = document.getElementById("playBtn");
+
+  function lang(){ try { return window.__studioLang ? window.__studioLang() : (localStorage.getItem("studio-lang") || "ja"); } catch(e){ return "ja"; } }
+  function str(k){ var d = window.__STUDIO_DICT__[k]; if(!d) return k; var l = lang(); return d[l] || d.en || k; }
+  /* sign content: ja -> pair[1]; a translated table -> its strings; else pair[0] */
+  function field(idx, key){
+    var s = SIGNS[idx], l = lang();
+    if (l === "ja") return s[key] ? s[key][1] : null;
+    var t = I18N && I18N[l] && I18N[l].signs && I18N[l].signs[idx];
+    if (t && t[key]) return t[key];
+    return s[key] ? s[key][0] : null;
+  }
+  function jaOf(idx){ var l = lang(); if (l === "ja") return SIGNS[idx].ja; var t = I18N && I18N[l] && I18N[l].signs && I18N[l].signs[idx]; return (t && t.ja) || SIGNS[idx].ja; }
+
+  /* ---- extract the dictionary's own code + data, verbatim ---- */
+  function slice(src, a, b){ var i = src.indexOf(a); if (i < 0) throw new Error("anchor missing: " + a); var j = src.indexOf(b, i); if (j < 0) throw new Error("anchor missing: " + b); return src.slice(i, j); }
+  function load(){
+    return fetch("./index.html", { credentials: "same-origin" }).then(function(r){
+      if (!r.ok) throw new Error("fetch " + r.status);
+      return r.text();
+    }).then(function(src){
+      var code = "";
+      code += slice(src, "var G2 = {", "function glyph(name, mode){");            /* glyph table */
+      code += slice(src, "function glyph(name, mode){", "var SIGNS = [");          /* glyph() + figureSVG() */
+      var signsSrc = slice(src, "var SIGNS = [", "\n];") + "\n];";
+      code += "var SIGNS = " + signsSrc.slice("var SIGNS = ".length) + ";\n";
+      code += slice(src, "function parseT(el){", "function escapeHtml");          /* parseT() + animateSign() */
+      var factory = new Function("animGen", "RM", code + "\nreturn { SIGNS: SIGNS, glyph: glyph, figureSVG: figureSVG, animateSign: animateSign };");
+      var api = factory(animGen, RM);
+      SIGNS = api.SIGNS;
+      window.__relayFigure = api.figureSVG; window.__relayAnimate = api.animateSign;
+      var il = src.indexOf("window.__SIGNS_I18N__ = ");
+      if (il >= 0){
+        var eol = src.indexOf("\n", il);
+        var json = src.slice(il + "window.__SIGNS_I18N__ = ".length, eol).replace(/;\s*$/, "");
+        try { I18N = JSON.parse(json); } catch(e){ I18N = null; }
+      }
+    });
+  }
+
+  function codeOf(s){ return s.lang ? s.lang.split(" ")[0].toUpperCase() : "ASL"; }
+  function fullOf(s){ return s.lang || "ASL · AMERICAN SIGN LANGUAGE"; }
+  function wordOf(s){
+    if (codeOf(s) === "JSL") return s.ja.replace(/（.*）$/, "");
+    return s.en.replace(/\s*\((JSL|BSL|LSF|DGS|ISL)\)\s*/g, "").trim();
+  }
+  function buildStations(){
+    var idx = [];
+    SIGNS.forEach(function(s, i){
+      var isThanks = (s.ja && s.ja.indexOf("ありがとう") === 0) || /THANK YOU|ARIGATOU|MERCI/.test(s.en || "");
+      if (isThanks) idx.push(i);
+    });
+    /* the dictionary's own language first, then the guests in data order */
+    idx.sort(function(a, b){ return (SIGNS[a].lang ? 1 : 0) - (SIGNS[b].lang ? 1 : 0) || a - b; });
+    stations = idx;
+  }
+
+  function render(){
+    track.innerHTML = "";
+    stations.forEach(function(idx, n){
+      var s = SIGNS[idx];
+      if (n > 0){
+        var c = document.createElement("div");
+        c.className = "conn"; c.setAttribute("aria-hidden", "true");
+        c.innerHTML = '<svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6 H15 M11 1.5 L15.5 6 L11 10.5"/></svg>';
+        track.appendChild(c);
+      }
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "station"; b.dataset.n = n;
+      b.setAttribute("aria-label", codeOf(s) + " — " + wordOf(s));
+      b.innerHTML = '<div class="figbox">' + window.__relayFigure(s) + '</div>' +
+        '<div class="code">' + codeOf(s) + '</div>' +
+        '<div class="word">' + wordOf(s) + '</div>' +
+        '<div class="cap"></div>';
+      b.addEventListener("click", function(){ select(n, true); });
+      track.appendChild(b);
+    });
+    var tk = document.createElement("div"); tk.id = "token"; track.appendChild(tk);
+    refreshText();
+    if (cur < 0) select(0, false);
+    else select(cur, false);
+  }
+  function refreshText(){
+    stations.forEach(function(idx, n){
+      var card = track.querySelector('.station[data-n="' + n + '"] .cap');
+      if (card) card.textContent = field(idx, "cap") || "";
+    });
+    if (cur >= 0) fillStage(stations[cur]);
+  }
+  function fillStage(idx){
+    var s = SIGNS[idx];
+    document.getElementById("stageCode").textContent = fullOf(s);
+    document.getElementById("stageWord").textContent = wordOf(s) + " · " + jaOf(idx).replace(/（.*）$/, "");
+    document.getElementById("stageCap").textContent = field(idx, "cap") || "";
+    document.getElementById("dHand").textContent = field(idx, "hand") || "";
+    document.getElementById("dPlace").textContent = field(idx, "place") || "";
+    document.getElementById("dMove").textContent = field(idx, "move") || "";
+    var note = field(idx, "note");
+    document.getElementById("noteRow").style.display = note ? "" : "none";
+    document.getElementById("dNote").textContent = note || "";
+  }
+  function select(n, animate){
+    cur = n;
+    var idx = stations[n];
+    Array.prototype.forEach.call(track.querySelectorAll(".station"), function(el){
+      el.classList.toggle("on", +el.dataset.n === n);
+    });
+    document.getElementById("stageFig").innerHTML = window.__relayFigure(SIGNS[idx]);
+    fillStage(idx);
+    if (animate && !RM) window.__relayAnimate(document.querySelector("#stageFig svg"), 1500);
+  }
+
+  function wait(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+  function travel(fromEl, toEl){
+    return new Promise(function(res){
+      if (RM || !fromEl || !toEl) { res(); return; }
+      var tk = document.getElementById("token");
+      var tr = track.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+      var x1 = a.left - tr.left + a.width / 2 - 7, y1 = a.top - tr.top + 26;
+      var x2 = b.left - tr.left + b.width / 2 - 7, y2 = b.top - tr.top + 26;
+      tk.style.opacity = "1";
+      var anim = tk.animate([
+        { transform: "translate(" + x1 + "px," + y1 + "px)" },
+        { transform: "translate(" + x2 + "px," + y2 + "px)" }
+      ], { duration: 620, easing: "cubic-bezier(.34,1.3,.64,1)", fill: "forwards" });
+      anim.onfinish = function(){ tk.style.opacity = "0"; res(); };
+    });
+  }
+  playBtn.addEventListener("click", function(){
+    if (playing || !stations.length) return;
+    playing = true; playBtn.disabled = true;
+    if (stage.getBoundingClientRect().top > window.innerHeight || stage.getBoundingClientRect().bottom < 0)
+      stage.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "nearest" });
+    (async function(){
+      for (var n = 0; n < stations.length; n++){
+        if (n > 0){
+          statusEl.textContent = str("passing").split("{0}").join(codeOf(SIGNS[stations[n]]));
+          await travel(track.querySelector('.station[data-n="' + (n - 1) + '"]'), track.querySelector('.station[data-n="' + n + '"]'));
+        }
+        select(n, true);
+        statusEl.textContent = codeOf(SIGNS[stations[n]]) + " · " + wordOf(SIGNS[stations[n]]);
+        await wait(RM ? 500 : 1750);
+      }
+      statusEl.textContent = str("arrived");
+      playing = false; playBtn.disabled = false;
+    })();
+  });
+  document.getElementById("replayBtn").addEventListener("click", function(){
+    if (cur >= 0 && !RM) window.__relayAnimate(document.querySelector("#stageFig svg"), 1500);
+  });
+  window.__STUDIO_APPLY_LANG__ = function(l){
+    var L = l || lang();
+    if (window.__studioApplyDict) window.__studioApplyDict(L);
+    /* this page's originals are Japanese-first, so set every non-rich
+       string exactly from the dictionary in every language (the generic
+       applier only restores originals for ja/en). */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+      if (el.hasAttribute("data-i18n-rich")) return;
+      var e = window.__STUDIO_DICT__[el.getAttribute("data-i18n")];
+      if (e){ var t = e[L] || e.en; if (t && el.textContent !== t) el.textContent = t; }
+    });
+    if (SIGNS) refreshText();
+  };
+  document.addEventListener("studio-lang-change", function(){ if (SIGNS) refreshText(); });
+
+  load().then(function(){
+    buildStations();
+    document.getElementById("loading").style.display = "none";
+    track.hidden = false; stage.hidden = false;
+    render();
+  }).catch(function(){
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("loaderr").style.display = "block";
+  });
+})();
+</script>
+
+<!-- PTR-SNIPPET v1.1 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). -->
+<style>
+#ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
+</style>
+<div id="ptr-ind" aria-hidden="true">引っぱって更新</div>
+<script>
+(function(){
+  var TH=80,startY=null,startX=0,dy=0,tracking=false;
+  var ind=document.getElementById('ptr-ind');
+  var EXCLUDE='canvas,[data-ptr-off]';
+  if(window.__ptrExclude)EXCLUDE+=','+window.__ptrExclude;
+  var STR={ja:['引っぱって更新','はなすと更新'],en:['Pull to refresh','Release to refresh'],ko:['당겨서 새로고침','놓으면 새로고침'],es:['Tira para actualizar','Suelta para actualizar'],fr:['Tirez pour actualiser','Relâchez pour actualiser'],zh:['下拉刷新','松开刷新'],zht:['下拉刷新','放開刷新'],pt:['Puxe para atualizar','Solte para atualizar'],de:['Ziehen zum Aktualisieren','Loslassen zum Aktualisieren'],it:['Tira per aggiornare','Rilascia per aggiornare']};
+  function ptrStr(){try{var l=localStorage.getItem('studio-lang');if(l&&STR[l])return STR[l];}catch(e){}return STR.ja;}
+  ind.textContent=ptrStr()[0];
+  function atTop(){var d=document.scrollingElement||document.documentElement;return (window.scrollY||0)<=0&&d.scrollTop<=0;}
+  function hardReload(){
+    try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+    var u=new URL(location.href);u.searchParams.set('_ptr',Date.now().toString());
+    location.replace(u.toString());
+  }
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){tracking=false;return;}
+    var t=e.target;
+    if(t&&t.closest&&t.closest(EXCLUDE)){tracking=false;return;}
+    if(!atTop()){tracking=false;return;}
+    startY=e.touches[0].clientY;startX=e.touches[0].clientX;dy=0;tracking=true;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!tracking||startY===null)return;
+    var dx=e.touches[0].clientX-startX;dy=e.touches[0].clientY-startY;
+    if(Math.abs(dx)>Math.abs(dy)){ind.style.transform='translate(-50%,-160%)';return;}
+    if(dy>8){
+      ind.style.transition='none';
+      ind.style.transform='translate(-50%,'+Math.min(dy*0.55,76)+'px)';
+      ind.textContent=dy>=TH?ptrStr()[1]:ptrStr()[0];
+    }
+  },{passive:true});
+  function end(){
+    if(!tracking)return;tracking=false;
+    ind.style.transition='transform .18s ease-out';
+    ind.style.transform='translate(-50%,-160%)';
+    if(dy>=TH)hardReload();
+    dy=0;startY=null;
+  }
+  document.addEventListener('touchend',end);
+  document.addEventListener('touchcancel',end);
+})();
+</script>
+<!-- /PTR-SNIPPET v1.1 -->
+<!-- LANG-SNIPPET v1 (2026-12-05, Ryuichi order): the global STUDIO language
+     switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
+     pages (portal, BRAIN, PHOTOS, HANDS, NOBEL, COCKTAILS, and every future
+     room). Do not remove. New STUDIO pages include this block before </body>,
+     after the PTR-SNIPPET block.
+     - The language pill is fixed at the TOP-LEFT and never moves on scroll
+       or swipe (position:fixed + safe-area inset, same pattern as the
+       portal's install pill).
+     - Languages: ja / en / ko / es / fr / zh / pt / de. The choice persists
+       in localStorage "studio-lang" (shared across the whole origin, so it
+       follows the reader from room to room). First visit defaults to ja.
+       zht / it values written by the BRAIN/NOBEL in-page selectors are
+       honoured as-is (their tables cover them).
+     - Pages translate themselves: BRAIN/NOBEL through their own
+       __studioSetLang tables; other pages register window.__STUDIO_DICT__
+       ({key: {lang: text}}) + data-i18n attributes, or a page hook
+       window.__STUDIO_APPLY_LANG__(lang). Elements carrying a Japanese
+       secondary line ([lang="ja"] inside a [data-i18n] element, or any
+       [data-ja2] element) are shown only in ja / en modes — the site's
+       designed bilingual presentation — and hidden in the other languages,
+       where the primary line carries the translation.
+     - The back-to-STUDIO pill is fixed at the TOP-LEFT, in the same row
+       as the language pill (its right-hand neighbour), visible in all
+       states, and is omitted only on the portal entrance itself.
+     - If a page's own header starts at the top-left, give it left clearance
+       for the pill (see STUDIO-CHROME.md) so nothing is ever covered. -->
+<style>
+#studio-lang-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-lang-btn:active{transform:scale(.96)}
+#studio-lang-btn svg{flex:none}
+#studio-lang-btn .sl-code{display:none}
+@media (max-width:559px){#studio-lang-btn .sl-name{display:none}#studio-lang-btn .sl-code{display:inline}}
+#studio-lang-menu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:none;flex-direction:column;min-width:176px;padding:6px;border-radius:14px;border:1px solid rgba(237,232,220,.3);background:rgba(14,14,18,.95);box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#studio-lang-menu.open{display:flex}
+#studio-lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#EDE8DC;font:600 13.5px/1.25 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;text-align:left;cursor:pointer;min-height:42px}
+#studio-lang-menu button:hover{background:rgba(237,232,220,.1)}
+#studio-lang-menu button .sl-dot{width:7px;height:7px;border-radius:50%;background:#FFB340;flex:none;visibility:hidden}
+#studio-lang-menu button.on .sl-dot{visibility:visible}
+#studio-back-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 136px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-back-btn:active{transform:scale(.96)}
+#studio-back-btn svg{flex:none}
+@media (max-width:559px){#studio-back-btn{left:calc(env(safe-area-inset-left,0px) + 90px);padding:8px 12px}#studio-back-btn .sl-back-name{display:none}}
+</style>
+<button type="button" id="studio-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 言語">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+  <span class="sl-name">日本語</span><span class="sl-code">JA</span>
+</button>
+<div id="studio-lang-menu" role="listbox" aria-label="Language / 言語"></div>
+<a id="studio-back-btn" href="../" aria-label="Back to Studio">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+  <span class="sl-back-name">STUDIO</span>
+</a>
+<script>
+(function(){
+  var KEY="studio-lang";
+  var LANGS=[
+    {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
+    {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
+    {c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"}
+  ];
+  var EXTRA={zht:"繁體中文",it:"Italiano"};
+  var HTMLLANG={zh:"zh-CN",zht:"zh-TW"};
+  var BACKLABEL={ja:"スタジオに戻る",en:"Back to Studio",ko:"스튜디오로 돌아가기",es:"Volver al Studio",fr:"Retour au Studio",zh:"返回 Studio",zht:"返回 Studio",pt:"Voltar ao Studio",de:"Zurück zum Studio",it:"Torna allo Studio"};
+  function stored(){
+    try{var v=localStorage.getItem(KEY);if(v)return v;}catch(e){}
+    return null;
+  }
+  function getLang(){
+    var v=stored();
+    if(v&&(isMenu(v)||EXTRA[v]))return v;
+    try{localStorage.setItem(KEY,"ja");}catch(e){}
+    return "ja";
+  }
+  function isMenu(c){for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return true;return false;}
+  function nameOf(c){
+    for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return LANGS[i];
+    if(EXTRA[c])return{c:c,n:EXTRA[c],s:c.toUpperCase()};
+    return LANGS[0];
+  }
+  var btn=document.getElementById("studio-lang-btn");
+  var menu=document.getElementById("studio-lang-menu");
+  var back=document.getElementById("studio-back-btn");
+  /* the back pill is omitted on the portal entrance itself */
+  (function(){
+    var seg=location.pathname.split("/").filter(function(x){return x.length>0;});
+    var isRoot=seg.length===0||(seg.length===1&&seg[0]==="index.html");
+    if(isRoot){if(back)back.style.display="none";return;}
+    if(back){
+      var depth=seg.length-(seg[seg.length-1]==="index.html"?1:0);
+      var href="";for(var i=0;i<depth;i++)href+="../";
+      back.setAttribute("href",href||"../");
+    }
+  })();
+  function buildMenu(){
+    if(!menu)return;
+    var cur=getLang(),h="";
+    LANGS.forEach(function(L){
+      h+='<button type="button" role="option" data-lang="'+L.c+'" aria-selected="'+(L.c===cur)+'" class="'+(L.c===cur?"on":"")+'"><span>'+L.n+'</span><span class="sl-dot" aria-hidden="true"></span></button>';
+    });
+    menu.innerHTML=h;
+    Array.prototype.forEach.call(menu.querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));closeMenu();});
+    });
+  }
+  function openMenu(){buildMenu();menu.classList.add("open");btn.setAttribute("aria-expanded","true");}
+  function closeMenu(){if(menu)menu.classList.remove("open");btn.setAttribute("aria-expanded","false");}
+  if(btn)btn.addEventListener("click",function(e){e.stopPropagation();if(menu.classList.contains("open"))closeMenu();else openMenu();});
+  document.addEventListener("click",function(e){if(menu&&menu.classList.contains("open")&&!menu.contains(e.target))closeMenu();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+
+  /* ---- generic dictionary application (pages register __STUDIO_DICT__) ---- */
+  function primaryNodes(el){
+    var out=[];
+    Array.prototype.forEach.call(el.childNodes,function(n){
+      if(n.nodeType===3)out.push(n);
+      else if(n.nodeType===1&&!n.hasAttribute("lang")&&!n.hasAttribute("data-i18n")&&!n.hasAttribute("data-ja2"))out.push.apply(out,primaryNodes(n));
+    });
+    return out;
+  }
+  function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function applyDict(lang){
+    var D=window.__STUDIO_DICT__;if(!D)return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n],[data-i18n-ph],[data-i18n-aria]"),function(el){
+      var key=el.getAttribute("data-i18n"),entry=key?D[key]:null;
+      if(entry&&el.hasAttribute("data-i18n-rich")){
+        /* rich elements (inline <b>/<span> ornaments): the designed
+           bilingual HTML is restored verbatim in ja/en; other languages
+           get the plain translated text. */
+        if(el.__slOrigHTML===undefined)el.__slOrigHTML=el.innerHTML;
+        if(lang==="ja"||lang==="en")el.innerHTML=el.__slOrigHTML;
+        else if(entry[lang])el.innerHTML=escHtml(entry[lang]);
+        entry=null;
+      }
+      if(entry){
+      if(el.__slOrig===undefined){
+        el.__slOrig=primaryNodes(el).map(function(n){return n.nodeValue;});
+      }
+      var nodes=primaryNodes(el);
+      var ja2=el.querySelectorAll('[lang="ja"],[data-ja2]');
+      if(el.hasAttribute("data-i18n-full")&&(lang==="ja"||lang==="en")&&entry[lang]){
+        /* element whose original text exists in only one of ja/en
+           (e.g. a Japanese-only label): use the dictionary value. */
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(lang==="ja"||lang==="en"){
+        nodes.forEach(function(n,i){if(el.__slOrig[i]!==undefined)n.nodeValue=el.__slOrig[i];});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(entry[lang]){
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.display="none";});
+      }
+      }
+      var ph=el.getAttribute("data-i18n-ph");
+      if(ph&&D[ph]){
+        if(el.__slPhOrig===undefined)el.__slPhOrig=el.getAttribute("placeholder")||"";
+        if(D[ph][lang])el.setAttribute("placeholder",D[ph][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("placeholder",el.__slPhOrig);
+      }
+      var ar=el.getAttribute("data-i18n-aria");
+      if(ar&&D[ar]){
+        if(el.__slAriaOrig===undefined)el.__slAriaOrig=el.getAttribute("aria-label")||"";
+        if(D[ar][lang])el.setAttribute("aria-label",D[ar][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("aria-label",el.__slAriaOrig);
+      }
+    });
+    if(D.title&&D.title[lang])document.title=D.title[lang];
+  }
+  var lastApplied=null;
+  function apply(lang){
+    lastApplied=lang;
+    var info=nameOf(lang);
+    if(btn){
+      btn.querySelector(".sl-name").textContent=info.n;
+      btn.querySelector(".sl-code").textContent=info.s;
+    }
+    if(back)back.setAttribute("aria-label",BACKLABEL[lang]||BACKLABEL.en);
+    document.documentElement.lang=HTMLLANG[lang]||lang;
+    window.__studioApplyDict=applyDict;
+    if(typeof window.__studioSetLang==="function"){
+      try{window.__studioSetLang(lang);}catch(e){}
+    }
+    if(typeof window.__STUDIO_APPLY_LANG__==="function"){
+      try{window.__STUDIO_APPLY_LANG__(lang);}catch(e){}
+    }else{
+      applyDict(lang);
+    }
+    try{document.dispatchEvent(new CustomEvent("studio-lang-change",{detail:{lang:lang}}));}catch(e){}
+  }
+  function setLang(l){
+    if(!isMenu(l))l="ja";
+    try{localStorage.setItem(KEY,l);}catch(e){}
+    apply(l);
+  }
+  window.__studioLang=function(){return getLang();};
+  window.__studioSetLangGlobal=setLang;
+  /* sync with in-page selectors (BRAIN / NOBEL) that change <html lang> */
+  if("MutationObserver" in window){
+    new MutationObserver(function(){
+      var l=stored();
+      if(l&&l!==lastApplied&&(isMenu(l)||EXTRA[l]))apply(l);
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  }
+  window.addEventListener("storage",function(e){
+    if(e.key===KEY&&e.newValue&&(isMenu(e.newValue)||EXTRA[e.newValue]))apply(e.newValue);
+  });
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){apply(getLang());});
+  else apply(getLang());
+})();
+</script>
+<!-- /LANG-SNIPPET v1 -->
+<!-- BGM-SNIPPET v1 (2026-12-05, Ryuichi order): the STUDIO BGM mini deck
+     for room pages. A small vinyl-record button fixed at the TOP-RIGHT of
+     every room page (opposite the language / back pills at the top-left);
+     it spins only while the BGM is really playing. Tapping it opens a
+     control panel: play / pause, stop, prev / next, volume, sleep timer.
+     Playback state (track, position, volume, mood, sleep deadline) is
+     shared with the portal deck through localStorage "studio-bgm-v1",
+     so the music picks up where it left off across rooms. Autoplay
+     limits mean a page load may need one tap to resume — the button
+     pulses in that case rather than faking playback.
+     Include right before
+</body>
+</html>
