@@ -1079,6 +1079,29 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   .rv{opacity:1}
 }
 </style>
+
+<style>
+/* ===== adopted card motions (2026-12-05, trial kadomosiyonshi-zuo) =====
+   BRAIN A / PHOTOS B / NOBEL A / HANDS morph. The old CSS motions on the
+   driven elements are switched off here; one JS driver (end of body)
+   writes transform/opacity ATTRIBUTES only. */
+#cardInE .sg-hand{animation:none !important}
+[data-logo="brain"] .mot-book-w,[data-logo="brain"] .mot-book-i,[data-logo="brain"] .mot-book-a,
+[data-logo="photos"] .print,[data-logo="photos"] .mot-blades,[data-logo="photos"] .mot-glint,
+[data-logo="nobel"] .mot-medal,[data-logo="nobel"] .mot-glint rect{animation:none !important}
+#cardInE .logo-box{gap:6px}
+#cardInE .logo-box>svg{width:auto;height:100%;flex:1 1 auto;min-width:0}
+.fs-side{flex:0 0 auto;width:clamp(72px,8.5vw,102px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fs-hand{width:100%}
+.fs-hand svg{width:100%;height:auto;display:block}
+.fs-sighs{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:clamp(11px,1.3vw,14px);letter-spacing:.3em;margin-right:-.3em;color:#9A7B24;opacity:0;transform:translateY(3px);transition:opacity .8s ease,transform .8s ease}
+.fs-sighs.show{opacity:1;transform:translateY(0)}
+.mot-sweep{position:absolute;top:-10%;bottom:-10%;left:0;width:42%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,240,190,.16) 38%,rgba(255,240,190,.42) 50%,rgba(255,240,190,.16) 62%,transparent 100%);transform:translateX(-70%)}
+</style>
+<style id="studio-chrome-fix">
+@media (min-width:560px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 128px)}}
+@media (max-width:559px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 88px)}}
+</style>
 </head>
 <body>
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
@@ -1086,7 +1109,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 <!-- studio signage plate -->
 <header class="signbar rv" id="signBar" style="--d:0s">
   <span class="sign-name"><span class="sq" aria-hidden="true"></span>CHRISTOPHER STUDIO</span>
-  <span class="sign-sub">RECORDING STUDIO · GAMES · BRAIN · COCKTAILS · HANDS · NOBEL · PHOTOS</span>
+  <span class="sign-sub" data-i18n="signTagline">RECORDING STUDIO · GAMES · BRAIN · COCKTAILS · HANDS · NOBEL · PHOTOS</span>
   <span class="sign-right">
     <span class="lamp" id="onairLamp"><span class="bulb" aria-hidden="true"></span>ON AIR</span>
     <span class="sign-jp" lang="ja">スタジオ</span>
@@ -1094,14 +1117,14 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 </header>
 
 <div class="subhead rv" style="--d:.05s">
-  <span><b>CHRISTOPHER-STUDIO.GITHUB.IO</b> — SESSION IN PROGRESS</span>
+  <span><b>CHRISTOPHER-STUDIO.GITHUB.IO</b> <span data-i18n="session">— SESSION IN PROGRESS</span></span>
   <span class="r">48 kHz / 24-BIT · VANCOUVER, BC → THE WEB</span>
 </div>
 
 <main class="stage">
   <section class="hero rv" id="heroLogo" style="--d:.07s" aria-label="Christopher Studio">
     <div class="hero-plate">
-      <span class="hero-hint" aria-hidden="true">TAP THE RECORD · STUDIO BGM</span>
+      <span class="hero-hint" aria-hidden="true" data-i18n="tapRecord">TAP THE RECORD · STUDIO BGM</span>
       <div class="hero-inner logo-box" data-logo="christopher">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1856 800" class="logo-svg logo-christopher"><g transform="translate(10,0)" class="mark-g"><defs><clipPath id="clipFilmH"><rect x="842.0" y="595" width="927.4" height="46" rx="6" /></clipPath><clipPath id="clipM4"><path d="M 370,400 L 577.3,539.8 A 250,250 0 1 1 577.3,260.2 Z" class="chomp-mark" /></clipPath></defs>
   <path d="M 370,400 L 577.3,539.8 A 250,250 0 1 1 577.3,260.2 Z" fill="#161616" class="chomp-mark" />
@@ -1225,7 +1248,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 
         <div class="roomplate" id="roomPlateA" aria-hidden="true">
           <span class="no">STUDIO <em>A</em></span>
-          <span class="onair"><i></i>IN SESSION</span>
+          <span class="onair" data-i18n="statusArcade"><i></i>IN SESSION</span>
         </div>
 
         <div class="logo-stage st-a">
@@ -1235,10 +1258,10 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         <div class="tile-main">
           <h2 class="vh">Arcade</h2>
           <div class="tile-row">
-            <span class="tile-go">Enter
+            <span class="tile-go" data-i18n="enter">Enter
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span class="tile-sub">THE GAME ROOM · <span lang="ja">遊戯室</span></span>
+            <span class="tile-sub" data-i18n="roomArcade">THE GAME ROOM · <span lang="ja">遊戯室</span></span>
           </div>
         </div>
       </div>
@@ -1251,7 +1274,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
          of the body. It installs the Studio entrance (this page). -->
     <div class="app-guide">
       <button type="button" class="app-guide-btn" id="appGuideBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="appGuideOverlay">
-        <span class="ag-label">Use as an app<span class="ag-jp" lang="ja">アプリとして使う</span></span>
+        <span class="ag-label" data-i18n="useAsApp">Use as an app<span class="ag-jp" lang="ja">アプリとして使う</span></span>
         <span class="ag-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 H20 M14 5 L21 12 L14 19"/></svg></span>
       </button>
     </div>
@@ -1268,20 +1291,21 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 
         <div class="roomplate" id="roomPlateC" aria-hidden="true">
           <span class="no">STUDIO <em>B</em></span>
-          <span class="onair"><i></i>OPEN SHELF</span>
+          <span class="onair" data-i18n="statusBrain"><i></i>OPEN SHELF</span>
         </div>
 
         <div class="logo-stage st-c">
           <div class="logo-box" data-logo="brain"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -26 564.2077922077922 152" class="logo-svg logo-brain"><rect x="-4.0" y="-13.0" width="110.0" height="116.0" fill="#17181C" /><path d="M33 0V40Q78 42 100.5 50.5Q123 59 131.0 83.0Q139 107 139 154V616Q139 663 133.0 686.5Q127 710 108.5 719.0Q90 728 54 730V770H375Q525 770 607.0 721.0Q689 672 689 583Q689 523 646.5 481.5Q604 440 518 415V411Q592 411 645.5 384.0Q699 357 728.5 310.0Q758 263 758 203Q758 152 733.5 114.0Q709 76 663 50Q619 25 557.0 12.5Q495 0 418 0ZM425 61Q586 61 586 206Q586 250 572.0 282.5Q558 315 528 336Q498 357 450.0 366.0Q402 375 334 375H286V175Q286 114 318.0 87.5Q350 61 425 61ZM286 435H345Q390 435 423.5 443.5Q457 452 479 468Q504 485 515.5 511.0Q527 537 527 571Q527 644 491.0 676.5Q455 709 375 709H304Q286 709 286 692Z" transform="translate(-0.75,100.00) scale(0.12987,-0.12987)" fill="#F5F1E8" /><rect x="106.0" y="-5.0" width="110.8" height="108.0" fill="#F5F1E8" stroke="#17181C" stroke-width="1.8" /><rect x="110.0" y="2.0" width="102.8" height="2.4" fill="#17181C" /><rect x="110.0" y="90" width="102.8" height="2.4" fill="#17181C" /><path d="M695 577Q695 494 647.0 438.0Q599 382 494 363L726 97Q750 69 783.0 54.5Q816 40 850 40V0H613L365 304Q349 324 335.0 335.0Q321 346 309.5 350.5Q298 355 287 355V159Q287 110 297.0 84.0Q307 58 338.0 49.0Q369 40 432 40V0H35V40Q79 40 101.5 49.0Q124 58 132.0 82.5Q140 107 140 154V616Q140 663 133.5 686.5Q127 710 107.0 719.0Q87 728 46 730V770H392Q536 770 615.5 719.0Q695 668 695 577ZM287 697V415H352Q446 415 492.5 452.0Q539 489 539 572Q539 636 500.0 675.0Q461 714 392 714H305Q287 714 287 697Z" transform="translate(108.50,100.00) scale(0.12987,-0.12987)" fill="#17181C" /><g class="mot-book-a"><rect x="216.8" y="-17.0" width="110.5" height="120.0" fill="#17181C" /><rect x="220.8" y="-10.0" width="102.5" height="2.4" fill="#C8A24A" /><rect x="220.8" y="90" width="102.5" height="2.4" fill="#C8A24A" /><path d="M-13 0V40Q35 45 60.0 61.5Q85 78 102 121L365 780H439L678 196Q699 145 714.0 115.5Q729 86 745.0 71.0Q761 56 782.5 50.0Q804 44 838 41V0H460V41Q508 43 529.0 51.0Q550 59 550 83Q550 97 543.0 119.5Q536 142 524 173L501 233H218Q194 179 182.5 143.0Q171 107 171 86Q171 56 193.5 48.0Q216 40 261 40V0ZM241 293H479L364 596H360Z" transform="translate(219.54,100.00) scale(0.12987,-0.12987)" fill="#F5F1E8" /></g><g class="mot-book-i"><rect x="327.3" y="-2.0" width="60.3" height="105.0" fill="#F5F1E8" stroke="#17181C" stroke-width="1.8" /><path d="M36 0V40Q81 42 103.5 52.0Q126 62 133.5 92.0Q141 122 141 184V586Q141 643 134.5 673.0Q128 703 107.5 715.5Q87 728 46 730V770H383V730Q342 728 321.5 715.5Q301 703 294.5 673.0Q288 643 288 586V184Q288 122 295.5 92.0Q303 62 325.5 52.0Q348 42 393 40V0Z" transform="translate(329.59,100.00) scale(0.12987,-0.12987)" fill="#17181C" /></g><g transform="rotate(9 387.6 103)" class="mot-book"><rect x="387.6" y="-8.0" width="128.6" height="111.0" fill="#17181C" /><rect x="391.6" y="-1.0" width="120.6" height="2.4" fill="#C8A24A" /><rect x="391.6" y="90" width="120.6" height="2.4" fill="#C8A24A" /><path d="M670 -10 227 621H223V191Q223 125 230.5 93.5Q238 62 260.5 52.0Q283 42 327 40V0H30V40Q79 42 103.5 52.0Q128 62 136.5 92.0Q145 122 145 184V586Q145 643 137.5 673.0Q130 703 107.5 715.5Q85 728 40 730V770H319L722 192H726V579Q726 645 718.5 676.5Q711 708 689.0 718.5Q667 729 622 730V770H919V730Q870 729 845.5 718.5Q821 708 812.5 678.0Q804 648 804 586V-10Z" transform="translate(390.86,100.00) scale(0.12987,-0.12987)" fill="#F5F1E8" /></g><rect x="-18" y="103" width="548.2" height="11" fill="#17181C" /><rect x="-8" y="114" width="10" height="9" fill="#17181C" /><rect x="510.2" y="114" width="10" height="9" fill="#17181C" /></svg></div>
+          <div class="mot-sweep" aria-hidden="true"></div>
         </div>
 
         <div class="tile-main">
           <h2 class="vh">Brain</h2>
           <div class="tile-row">
-            <span class="tile-go">Enter
+            <span class="tile-go" data-i18n="enter">Enter
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span class="tile-sub">THE KNOWLEDGE LIBRARY · <span lang="ja">知識の棚</span></span>
+            <span class="tile-sub" data-i18n="roomBrain">THE KNOWLEDGE LIBRARY · <span lang="ja">知識の棚</span></span>
           </div>
         </div>
       </div>
@@ -1298,7 +1322,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         <span class="screw br" aria-hidden="true"></span>
         <div class="roomplate" id="roomPlateP" aria-hidden="true">
           <span class="no">STUDIO <em>P</em></span>
-          <span class="onair"><i></i>NOW SHOWING</span>
+          <span class="onair" data-i18n="statusPhotos"><i></i>NOW SHOWING</span>
         </div>
 
         <div class="logo-stage st-p">
@@ -1308,10 +1332,10 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         <div class="tile-main">
           <h2 class="vh">All the Photos</h2>
           <div class="tile-row">
-            <span class="tile-go">Enter
+            <span class="tile-go" data-i18n="enter">Enter
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span class="tile-sub">THE GALLERY · <span lang="ja">展示室</span></span>
+            <span class="tile-sub" data-i18n="roomPhotos">THE GALLERY · <span lang="ja">展示室</span></span>
           </div>
         </div>
       </div>
@@ -1333,7 +1357,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 
         <div class="roomplate" id="roomPlateT" aria-hidden="true">
           <span class="no">STUDIO <em>C</em></span>
-          <span class="onair"><i></i>NOW POURING</span>
+          <span class="onair" data-i18n="statusCocktails"><i></i>NOW POURING</span>
         </div>
 
         <div class="logo-stage st-t">
@@ -1343,10 +1367,10 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         <div class="tile-main">
           <h2 class="vh">Cocktails</h2>
           <div class="tile-row">
-            <span class="tile-go">Enter
+            <span class="tile-go" data-i18n="enter">Enter
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span class="tile-sub">THE BACK BAR · <span lang="ja">バックバー</span></span>
+            <span class="tile-sub" data-i18n="roomCocktails">THE BACK BAR · <span lang="ja">バックバー</span></span>
           </div>
         </div>
       </div>
@@ -1374,10 +1398,10 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         <div class="tile-main">
           <h2 class="vh">Nobel</h2>
           <div class="tile-row">
-            <span class="tile-go">Enter
+            <span class="tile-go" data-i18n="enter">Enter
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span class="tile-sub">THE PRIZE ARCHIVE · <span lang="ja">ノーベル賞</span></span>
+            <span class="tile-sub" data-i18n="roomNobel">THE PRIZE ARCHIVE · <span lang="ja">ノーベル賞</span></span>
           </div>
         </div>
       </div>
@@ -1399,20 +1423,20 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 
         <div class="roomplate" id="roomPlateE" aria-hidden="true">
           <span class="no">STUDIO <em>H</em></span>
-          <span class="onair"><i></i>NOW SIGNING</span>
+          <span class="onair" data-i18n="statusHands"><i></i>NOW SIGNING</span>
         </div>
 
         <div class="logo-stage st-e">
-          <div class="logo-box" data-logo="signs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-signs" role="img" aria-label="SIGNS — the letter I drawn as the ASL fingerspelling I hand: pinky raised, thumb across the folded fingers"><text x="56" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">S</text><g transform="translate(156,64) scale(1.6)"><g class="sg-hand"><path d="M-9 16 C-13 15.5 -14.5 10 -14.5 4 C-14.5 -1 -13 -4.5 -10.5 -5.5 C-9.5 -9.5 -6.5 -10.5 -5 -7.5 C-4 -11 -0.5 -11.8 0.8 -8.6 C2 -10.8 5.5 -10.2 6.2 -7.2 C6.8 -10 7.2 -14 7.6 -18 C8 -22.5 9.5 -25.5 11.8 -25.3 C14 -25 15 -21.5 14.8 -17 L14.2 -6 C14 0 13.5 6 12.5 10 C11.5 14 9 15.8 5 16 C0 16.8 -4 16.8 -9 16 Z" fill="#C77F1F"/><path d="M-11.5 -0.5 C-5 1.8 2 0.8 8.5 -2.8" stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M-11 5.5 C-4.5 7.6 3 6.6 9.5 2.6" stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M7.3 -12.8 Q11 -11.2 14.5 -13" stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/></g></g><text x="280" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">G</text><text x="392" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">N</text><text x="504" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">S</text></svg></div>
+          <div class="logo-box" data-logo="signs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-signs" role="img" aria-label="SIGNS — the letter I drawn as the ASL fingerspelling I hand: pinky raised, thumb across the folded fingers"><text x="56" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">S</text><g transform="translate(156,64) scale(1.6)"><g class="sg-hand"><path d="M-9 16 C-13 15.5 -14.5 10 -14.5 4 C-14.5 -1 -13 -4.5 -10.5 -5.5 C-9.5 -9.5 -6.5 -10.5 -5 -7.5 C-4 -11 -0.5 -11.8 0.8 -8.6 C2 -10.8 5.5 -10.2 6.2 -7.2 C6.8 -10 7.2 -14 7.6 -18 C8 -22.5 9.5 -25.5 11.8 -25.3 C14 -25 15 -21.5 14.8 -17 L14.2 -6 C14 0 13.5 6 12.5 10 C11.5 14 9 15.8 5 16 C0 16.8 -4 16.8 -9 16 Z" fill="#C77F1F"/><path d="M-11.5 -0.5 C-5 1.8 2 0.8 8.5 -2.8" stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M-11 5.5 C-4.5 7.6 3 6.6 9.5 2.6" stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M7.3 -12.8 Q11 -11.2 14.5 -13" stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/></g></g><text x="280" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">G</text><text x="392" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">N</text><text x="504" y="90" text-anchor="middle" font-family="Archivo,'Helvetica Neue',Arial,sans-serif" font-size="94" font-weight="900" fill="#17181C">S</text></svg><div class="fs-side" aria-hidden="true"><div class="fs-hand" id="fsHand"></div><div class="fs-sighs" id="fsSighs">sighs</div></div></div>
         </div>
 
         <div class="tile-main">
           <h2 class="vh">HANDS — Sign Language Streaming</h2>
           <div class="tile-row">
-            <span class="tile-go">Enter
+            <span class="tile-go" data-i18n="enter">Enter
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span class="tile-sub">SIGN LANGUAGE STREAMING · <span lang="ja">手話のプラットフォーム</span></span>
+            <span class="tile-sub" data-i18n="roomHands">SIGN LANGUAGE STREAMING · <span lang="ja">手話のプラットフォーム</span></span>
           </div>
         </div>
       </div>
@@ -1470,13 +1494,13 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     <div class="console">
       <div class="con-row">
         <span class="d-label">CONSOLE</span>
-        <span class="d-item"><span class="no">STUDIO A</span> → <b>ARCADE</b> · THE GAME ROOM</span>
-        <span class="d-item"><span class="no">STUDIO B</span> → <b>BRAIN</b> · THE KNOWLEDGE LIBRARY</span>
-        <span class="d-item"><span class="no">STUDIO C</span> → <b>COCKTAILS</b> · THE BACK BAR</span>
-        <span class="d-item"><span class="no">STUDIO H</span> → <b>HANDS</b> · SIGN LANGUAGE STREAMING</span>
-        <span class="d-item"><span class="no">STUDIO N</span> → <b>NOBEL</b> · THE PRIZE ARCHIVE</span>
-        <span class="d-item"><span class="no">STUDIO P</span> → <b>ALL THE PHOTOS</b> · THE GALLERY</span>
-        <span class="d-item d-open">ON AIR — ON THE WEB, ALWAYS</span>
+        <span class="d-item"><span class="no">STUDIO A</span> → <b>ARCADE</b> <span data-i18n="consoleArcade">· THE GAME ROOM</span></span>
+        <span class="d-item"><span class="no">STUDIO B</span> → <b>BRAIN</b> <span data-i18n="consoleBrain">· THE KNOWLEDGE LIBRARY</span></span>
+        <span class="d-item"><span class="no">STUDIO C</span> → <b>COCKTAILS</b> <span data-i18n="consoleCocktails">· THE BACK BAR</span></span>
+        <span class="d-item"><span class="no">STUDIO H</span> → <b>HANDS</b> <span data-i18n="consoleHands">· SIGN LANGUAGE STREAMING</span></span>
+        <span class="d-item"><span class="no">STUDIO N</span> → <b>NOBEL</b> <span data-i18n="consoleNobel">· THE PRIZE ARCHIVE</span></span>
+        <span class="d-item"><span class="no">STUDIO P</span> → <b>ALL THE PHOTOS</b> <span data-i18n="consolePhotos">· THE GALLERY</span></span>
+        <span class="d-item d-open" data-i18n="onAirFooter">ON AIR — ON THE WEB, ALWAYS</span>
       </div>
       <div class="con-row gear" aria-hidden="true">
         <svg class="faders" viewBox="0 0 96 36">
@@ -1500,7 +1524,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
           <div class="lad" id="ladL"><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
           <div class="lad" id="ladR"><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
         </div>
-        <span class="d-item credit">STUDIO BGM — GENERATED IN-HOUSE · 5 TRACKS</span>
+        <span class="d-item credit" data-i18n="bgmLine">STUDIO BGM — GENERATED IN-HOUSE · 5 TRACKS</span>
       </div>
     </div>
   </div>
@@ -1519,7 +1543,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     </svg>
   </div>
 
-  <p class="eyebrow rv" style="--d:.47s">Control Room <span class="jp" lang="ja">コントロールルーム</span></p>
+  <p class="eyebrow rv" style="--d:.47s" data-i18n="controlRoom">Control Room <span class="jp" lang="ja">コントロールルーム</span></p>
   <h1 class="rv wm-h" style="--d:.54s"><span class="vh">Christopher Studio.</span><span class="logo-box wm-box" id="ctrlWordmark" data-logo="christopher-word"><svg viewBox="820 60 1046 620" class="logo-svg logo-wordmark" aria-hidden="true"><defs><clipPath id="clipFilmC"><rect x="842.0" y="595" width="927.4" height="46" rx="6" /></clipPath></defs><path d="M1158 583Q1182 583 1182.0 544.5Q1182 506 1165 412Q1152 349 1021 232Q863 92 674 32Q560 -4 451.5 -4.0Q343 -4 253.5 87.5Q164 179 164.0 304.5Q164 430 214.5 564.5Q265 699 350.5 821.5Q436 944 552.5 1057.0Q669 1170 795.0 1253.0Q921 1336 1059.0 1385.0Q1197 1434 1321 1434Q1419 1434 1488 1363Q1524 1325 1524.0 1267.5Q1524 1210 1468.0 1122.5Q1412 1035 1335.5 963.0Q1259 891 1177.5 841.0Q1096 791 1047.0 791.0Q998 791 963.0 821.5Q928 852 928.0 876.0Q928 900 938.5 929.0Q949 958 965 958Q961 953 961 948Q961 936 995.5 936.0Q1030 936 1111.0 997.0Q1192 1058 1257.5 1134.0Q1323 1210 1323 1248Q1323 1274 1288 1274Q1194 1274 1028.5 1186.5Q863 1099 712.0 961.0Q561 823 449.5 633.5Q338 444 338 293Q338 230 371.5 192.0Q405 154 474.5 154.0Q544 154 639.0 194.0Q734 234 819.5 292.0Q905 350 981.0 411.0Q1057 472 1102.5 518.0Q1148 564 1149.0 573.5Q1150 583 1158 583Z" transform="translate(830.84,300.00) scale(0.11683,-0.11683)" fill="#161616" />
     <path d="M942 295Q949 249 949.0 222.5Q949 196 939.5 176.5Q930 157 897.5 121.5Q865 86 820 50Q710 -37 595 -37Q430 -37 430 109Q430 236 651 615Q659 629 662 635Q585 581 367.5 340.5Q150 100 78 0Q72 -9 48.0 -20.0Q24 -31 10.5 -31.0Q-3 -31 -18.5 -22.5Q-34 -14 -38 -14Q-51 -14 -51.0 -5.5Q-51 3 -15.5 86.5Q20 170 78 294Q237 636 551 1184Q661 1376 723 1456Q767 1513 871 1513Q893 1513 896.0 1500.0Q899 1487 899.0 1472.0Q899 1457 893 1442L786 1275Q468 779 307 453Q463 643 610 746Q701 811 746.5 811.0Q792 811 829.0 796.5Q866 782 866 727Q866 707 801 579Q606 195 606.0 152.5Q606 110 641 110Q692 110 798 209Q878 284 899 305Q911 314 921 314Q940 314 942 295Z" transform="translate(966.83,300.00) scale(0.11683,-0.11683)" fill="#161616" />
     <path d="M389 545Q625 813 791 813Q832 813 858.5 788.5Q885 764 885.0 725.0Q885 686 829.5 594.5Q774 503 727 440Q702 408 670.5 408.0Q639 408 621.5 431.0Q604 454 604 485Q604 554 678 641L676 643Q643 640 512.5 513.0Q382 386 290.5 285.5Q199 185 92 41Q61 -2 39.5 -2.0Q18 -2 -17.5 11.5Q-53 25 -60.5 31.0Q-68 37 -68.0 51.0Q-68 65 -60.0 83.5Q-52 102 -30.5 136.0Q-9 170 34.5 246.0Q78 322 170.0 476.0Q262 630 280 662Q318 728 342 758Q387 815 494 815Q518 815 518 785Q518 738 431 608Z" transform="translate(1060.88,300.00) scale(0.11683,-0.11683)" fill="#161616" />
@@ -1606,7 +1630,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     <circle cx="1688.5" cy="518.0" r="3.7" fill="none" stroke="#161616" stroke-width="1.0" opacity="0.7"/>
     <circle cx="1688.5" cy="518.0" r="2.6" fill="#161616"/>
     <text x="1688.5" y="527.5" font-family="monospace" font-size="8.6" font-weight="700" letter-spacing="0.5" text-anchor="middle" fill="#161616">33&#8532;</text></g></svg></span></h1>
-  <p class="lede rv" style="--d:.61s">
+  <p class="lede rv" style="--d:.61s" data-i18n="lede" data-i18n-rich>
     Christopher Studio, after hours — a recording studio with <span class="annot">six rooms<svg class="squig" viewBox="0 0 170 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 25 3, 43 11, 66 6 S 112 3, 136 8 S 160 10, 167 5" vector-effect="non-scaling-stroke"/></svg></span> behind the glass: <b>a planet of games</b> in Studio A, <b>a library of curious things</b> in Studio B, <b>a back bar of classic cocktails</b> in Studio C, <b>a screening room of signed stories, lessons and news</b> in Studio H, <b>the Nobel archive</b> in Studio N, and <b>a wall of photographs</b> in Studio P. The rooms are up top; the record is on the desk.
     <span class="jp" lang="ja">Studio A はゲームの惑星、Studio B は知識の棚、Studio C はクラシックカクテルのバックバー、Studio H は手話のスクリーニングルーム、Studio N はノーベル賞の記録、Studio P は写真の壁。どれか一つを選んでください。</span>
   </p>
@@ -1952,15 +1976,15 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
      screen, not ARCADE. -->
 <div class="ag-overlay" id="appGuideOverlay" hidden>
   <div class="ag-card" id="appGuideCard" role="dialog" aria-modal="true" aria-labelledby="appGuideTitle">
-    <p class="ag-eyebrow">CHRISTOPHER STUDIO <span class="ag-rec">●</span> HOW TO</p>
-    <h3 class="ag-title" id="appGuideTitle">Use Christopher Studio as an app</h3>
-    <p class="ag-intro">Add this Studio entrance to your home screen and it opens right away, just like an app — all six rooms behind one door.<span class="ja" lang="ja">この Studio の入口をホーム画面に追加すると、アプリのようにすぐ開けます。6つの部屋への入口です。</span></p>
+    <p class="ag-eyebrow">CHRISTOPHER STUDIO <span class="ag-rec">●</span> <span data-i18n="howTo">HOW TO</span></p>
+    <h3 class="ag-title" id="appGuideTitle" data-i18n="agTitle">Use Christopher Studio as an app</h3>
+    <p class="ag-intro" data-i18n="agIntro">Add this Studio entrance to your home screen and it opens right away, just like an app — all six rooms behind one door.<span class="ja" lang="ja">この Studio の入口をホーム画面に追加すると、アプリのようにすぐ開けます。6つの部屋への入口です。</span></p>
     <ol class="ag-steps">
-      <li class="ag-step"><b>Stay on this page.</b> The steps below add this Studio entrance itself — there is no need to open any of the rooms first.<span class="ja" lang="ja">このページのままで大丈夫です。下の手順で、この Studio の入口そのものを追加します。部屋を開く必要はありません。</span></li>
-      <li class="ag-step"><b>iPhone / iPad (Safari):</b> tap the Share button, choose “Add to Home Screen”, then tap “Add”.<span class="ja" lang="ja">共有ボタンをタップし、「ホーム画面に追加」を選んで、「追加」を押します。</span></li>
-      <li class="ag-step"><b>Android (Chrome):</b> open the menu at the top right and choose “Install app” (or “Add to Home screen”).<span class="ja" lang="ja">右上のメニューを開き、「アプリをインストール」（または「ホーム画面に追加」）を選びます。</span></li>
+      <li class="ag-step"> data-i18n="agStep1" data-i18n-rich<b>Stay on this page.</b> The steps below add this Studio entrance itself — there is no need to open any of the rooms first.<span class="ja" lang="ja">このページのままで大丈夫です。下の手順で、この Studio の入口そのものを追加します。部屋を開く必要はありません。</span></li>
+      <li class="ag-step"> data-i18n="agStep2" data-i18n-rich<b>iPhone / iPad (Safari):</b> tap the Share button, choose “Add to Home Screen”, then tap “Add”.<span class="ja" lang="ja">共有ボタンをタップし、「ホーム画面に追加」を選んで、「追加」を押します。</span></li>
+      <li class="ag-step"> data-i18n="agStep3" data-i18n-rich<b>Android (Chrome):</b> open the menu at the top right and choose “Install app” (or “Add to Home screen”).<span class="ja" lang="ja">右上のメニューを開き、「アプリをインストール」（または「ホーム画面に追加」）を選びます。</span></li>
     </ol>
-    <button type="button" class="ag-close" id="appGuideClose">Close <span class="ja" lang="ja">／ 閉じる</span></button>
+    <button type="button" class="ag-close" id="appGuideClose" data-i18n="close">Close <span class="ja" lang="ja">／ 閉じる</span></button>
   </div>
 </div>
 <script>
@@ -2843,7 +2867,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   }catch(e){ /* decoration only — never break the door */ }
 })();
 </script>
-<!-- PTR-SNIPPET v1 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. -->
+<!-- PTR-SNIPPET v1.1 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). -->
 <style>
 #ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
 </style>
@@ -2854,6 +2878,9 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   var ind=document.getElementById('ptr-ind');
   var EXCLUDE='canvas,[data-ptr-off]';
   if(window.__ptrExclude)EXCLUDE+=','+window.__ptrExclude;
+  var STR={ja:['引っぱって更新','はなすと更新'],en:['Pull to refresh','Release to refresh'],ko:['당겨서 새로고침','놓으면 새로고침'],es:['Tira para actualizar','Suelta para actualizar'],fr:['Tirez pour actualiser','Relâchez pour actualiser'],zh:['下拉刷新','松开刷新'],zht:['下拉刷新','放開刷新'],pt:['Puxe para atualizar','Solte para atualizar'],de:['Ziehen zum Aktualisieren','Loslassen zum Aktualisieren'],it:['Tira per aggiornare','Rilascia per aggiornare']};
+  function ptrStr(){try{var l=localStorage.getItem('studio-lang');if(l&&STR[l])return STR[l];}catch(e){}return STR.ja;}
+  ind.textContent=ptrStr()[0];
   function atTop(){var d=document.scrollingElement||document.documentElement;return (window.scrollY||0)<=0&&d.scrollTop<=0;}
   function hardReload(){
     try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
@@ -2874,7 +2901,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     if(dy>8){
       ind.style.transition='none';
       ind.style.transform='translate(-50%,'+Math.min(dy*0.55,76)+'px)';
-      ind.textContent=dy>=TH?'はなすと更新':'引っぱって更新';
+      ind.textContent=dy>=TH?ptrStr()[1]:ptrStr()[0];
     }
   },{passive:true});
   function end(){
@@ -2888,6 +2915,469 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   document.addEventListener('touchcancel',end);
 })();
 </script>
-<!-- /PTR-SNIPPET v1 -->
+<!-- /PTR-SNIPPET v1.1 -->
+<script>
+/* STUDIO page dictionary for the global language switcher (LANG-SNIPPET v1) */
+window.__STUDIO_DICT__ = {"title": {"en": "Christopher Studio — A Recording Studio With Five Rooms · christopher-studio.github.io", "ja": "Christopher Studio — 5つの部屋のレコーディングスタジオ · christopher-studio.github.io", "de": "Christopher Studio — Ein Aufnahmestudio mit fünf Räumen · christopher-studio.github.io", "es": "Christopher Studio — Un estudio de grabación con cinco salas · christopher-studio.github.io", "fr": "Christopher Studio — Un studio d'enregistrement avec cinq pièces · christopher-studio.github.io", "ko": "Christopher Studio — 다섯 개의 방이 있는 레코딩 스튜디오 · christopher-studio.github.io", "pt": "Christopher Studio — Um estúdio de gravação com cinco salas · christopher-studio.github.io", "zh": "Christopher Studio — 拥有五个房间的录音棚 · christopher-studio.github.io"}, "signTagline": {"en": "RECORDING STUDIO · GAMES · BRAIN · COCKTAILS · HANDS · NOBEL · PHOTOS", "ja": "レコーディングスタジオ · ゲーム · ブレイン · カクテル · ハンズ · ノーベル · 写真", "de": "RECORDING STUDIO · SPIELE · BRAIN · COCKTAILS · HANDS · NOBEL · FOTOS", "es": "RECORDING STUDIO · JUEGOS · BRAIN · CÓCTELES · HANDS · NOBEL · FOTOS", "fr": "RECORDING STUDIO · JEUX · BRAIN · COCKTAILS · HANDS · NOBEL · PHOTOS", "ko": "RECORDING STUDIO · 게임 · BRAIN · 칵테일 · HANDS · NOBEL · 사진", "pt": "RECORDING STUDIO · JOGOS · BRAIN · COQUETÉIS · HANDS · NOBEL · FOTOS", "zh": "RECORDING STUDIO · 游戏 · BRAIN · 鸡尾酒 · HANDS · NOBEL · 照片"}, "session": {"en": "— SESSION IN PROGRESS", "ja": "— セッション進行中", "de": "— SESSION LÄUFT", "es": "— SESIÓN EN CURSO", "fr": "— SESSION EN COURS", "ko": "— 세션 진행 중", "pt": "— SESSÃO EM ANDAMENTO", "zh": "— 录制进行中"}, "tapRecord": {"en": "TAP THE RECORD · STUDIO BGM", "ja": "レコードをタップ · STUDIO BGM", "de": "TIPPE AUF DIE PLATTE · STUDIO BGM", "es": "TOCA EL DISCO · STUDIO BGM", "fr": "TOUCHEZ LE DISQUE · STUDIO BGM", "ko": "레코드를 탭하세요 · STUDIO BGM", "pt": "TOQUE NO DISCO · STUDIO BGM", "zh": "点一下唱片 · STUDIO BGM"}, "statusArcade": {"en": "IN SESSION", "ja": "セッション中", "de": "IN SESSION", "es": "IN SESSION", "fr": "IN SESSION", "ko": "IN SESSION", "pt": "IN SESSION", "zh": "IN SESSION"}, "statusBrain": {"en": "OPEN SHELF", "ja": "開架中", "de": "OPEN SHELF", "es": "OPEN SHELF", "fr": "OPEN SHELF", "ko": "OPEN SHELF", "pt": "OPEN SHELF", "zh": "OPEN SHELF"}, "statusPhotos": {"en": "NOW SHOWING", "ja": "展示中", "de": "NOW SHOWING", "es": "NOW SHOWING", "fr": "NOW SHOWING", "ko": "NOW SHOWING", "pt": "NOW SHOWING", "zh": "NOW SHOWING"}, "statusCocktails": {"en": "NOW POURING", "ja": "提供中", "de": "NOW POURING", "es": "NOW POURING", "fr": "NOW POURING", "ko": "NOW POURING", "pt": "NOW POURING", "zh": "NOW POURING"}, "statusHands": {"en": "NOW SIGNING", "ja": "手話で配信中", "de": "NOW SIGNING", "es": "NOW SIGNING", "fr": "NOW SIGNING", "ko": "NOW SIGNING", "pt": "NOW SIGNING", "zh": "NOW SIGNING"}, "enter": {"en": "Enter", "ja": "入る", "de": "Betreten", "es": "Entrar", "fr": "Entrer", "ko": "입장", "pt": "Entrar", "zh": "进入"}, "roomArcade": {"en": "THE GAME ROOM ·", "ja": "遊戯室", "de": "DER SPIELERAUM ·", "es": "LA SALA DE JUEGOS ·", "fr": "LA SALLE DE JEUX ·", "ko": "게임 룸 ·", "pt": "A SALA DE JOGOS ·", "zh": "游戏室 ·"}, "roomBrain": {"en": "THE KNOWLEDGE LIBRARY ·", "ja": "知識の棚", "de": "DIE WISSENSBIBLIOTHEK ·", "es": "LA BIBLIOTECA DEL CONOCIMIENTO ·", "fr": "LA BIBLIOTHÈQUE DU SAVOIR ·", "ko": "지식 도서관 ·", "pt": "A BIBLIOTECA DO CONHECIMENTO ·", "zh": "知识图书馆 ·"}, "roomPhotos": {"en": "THE GALLERY ·", "ja": "展示室", "de": "DIE GALERIE ·", "es": "LA GALERÍA ·", "fr": "LA GALERIE ·", "ko": "갤러리 ·", "pt": "A GALERIA ·", "zh": "画廊 ·"}, "roomCocktails": {"en": "THE BACK BAR ·", "ja": "バックバー", "de": "DIE HINTERE BAR ·", "es": "LA BARRA TRASERA ·", "fr": "L'ARRIÈRE-BAR ·", "ko": "백 바 ·", "pt": "O BAR DOS FUNDOS ·", "zh": "后吧台 ·"}, "roomNobel": {"en": "THE PRIZE ARCHIVE ·", "ja": "ノーベル賞", "de": "DAS PREISARCHIV ·", "es": "EL ARCHIVO DE PREMIOS ·", "fr": "LES ARCHIVES DES PRIX ·", "ko": "수상 아카이브 ·", "pt": "O ARQUIVO DE PRÊMIOS ·", "zh": "奖项档案室 ·"}, "roomHands": {"en": "SIGN LANGUAGE STREAMING ·", "ja": "手話のプラットフォーム", "de": "GEBÄRDENSPRACH-STREAMING ·", "es": "STREAMING EN LENGUA DE SEÑAS ·", "fr": "STREAMING EN LANGUE DES SIGNES ·", "ko": "수어 스트리밍 ·", "pt": "STREAMING EM LÍNGUA DE SINAIS ·", "zh": "手语直播 ·"}, "useAsApp": {"en": "Use as an app", "ja": "アプリとして使う", "de": "Als App verwenden", "es": "Usar como app", "fr": "Utiliser comme application", "ko": "앱으로 사용", "pt": "Usar como app", "zh": "作为应用使用"}, "controlRoom": {"en": "Control Room", "ja": "コントロールルーム", "de": "Kontrollraum", "es": "Sala de control", "fr": "Régie", "ko": "컨트롤 룸", "pt": "Sala de controle", "zh": "控制室"}, "lede": {"en": "Christopher Studio, after hours — a recording studio with six rooms behind the glass: a planet of games in Studio A, a library of curious things in Studio B, a back bar of classic cocktails in Studio C, a screening room of signed stories, lessons and news in Studio H, the Nobel archive in Studio N, and a wall of photographs in Studio P. The rooms are up top; the record is on the desk.", "ja": "Studio A はゲームの惑星、Studio B は知識の棚、Studio C はクラシックカクテルのバックバー、Studio H は手話のスクリーニングルーム、Studio N はノーベル賞の記録、Studio P は写真の壁。どれか一つを選んでください。", "de": "Christopher Studio, nach Feierabend — ein Aufnahmestudio mit sechs Räumen hinter Glas: ein Planet voller Spiele in Studio A, eine Bibliothek kurioser Dinge in Studio B, eine hintere Bar mit klassischen Cocktails in Studio C, ein Vorführraum mit Geschichten, Lektionen und Nachrichten in Gebärdensprache in Studio H, das Nobel-Archiv in Studio N und eine Wand voller Fotografien in Studio P. Die Räume sind oben; die Platte liegt auf dem Pult.", "es": "Christopher Studio, fuera de horario — un estudio de grabación con seis salas tras el cristal: un planeta de juegos en Studio A, una biblioteca de cosas curiosas en Studio B, una barra trasera de cócteles clásicos en Studio C, una sala de proyección de historias, lecciones y noticias en lengua de señas en Studio H, el archivo Nobel en Studio N y una pared de fotografías en Studio P. Las salas están arriba; el disco está sobre el escritorio.", "fr": "Christopher Studio, après les heures — un studio d'enregistrement avec six pièces derrière la vitre : une planète de jeux dans le Studio A, une bibliothèque de choses curieuses dans le Studio B, un arrière-bar de cocktails classiques dans le Studio C, une salle de projection d'histoires, de leçons et d'actualités en langue des signes dans le Studio H, les archives Nobel dans le Studio N et un mur de photographies dans le Studio P. Les pièces sont en haut ; le disque est sur le bureau.", "ko": "Christopher Studio, 영업이 끝난 뒤 — 유리 너머에 여섯 개의 방이 있는 레코딩 스튜디오: Studio A에는 게임의 행성, Studio B에는 호기심 가득한 것들의 도서관, Studio C에는 클래식 칵테일의 백 바, Studio H에는 수어로 전하는 이야기와 레슨, 뉴스를 상영하는 스크리닝 룸, Studio N에는 노벨 아카이브, 그리고 Studio P에는 사진의 벽이 있습니다. 방들은 위에 있고, 레코드는 책상 위에 있습니다.", "pt": "Christopher Studio, fora do horário — um estúdio de gravação com seis salas atrás do vidro: um planeta de jogos no Studio A, uma biblioteca de coisas curiosas no Studio B, um bar dos fundos de coquetéis clássicos no Studio C, uma sala de exibição de histórias, aulas e notícias em língua de sinais no Studio H, o arquivo Nobel no Studio N e uma parede de fotografias no Studio P. As salas ficam no topo; o disco está sobre a mesa.", "zh": "Christopher Studio，营业时间之后——一间录音棚，玻璃后面有六个房间：Studio A 是游戏的星球，Studio B 是装满奇妙事物的图书馆，Studio C 是供应经典鸡尾酒的后吧台，Studio H 是放映手语故事、课程和新闻的放映室，Studio N 是诺贝尔档案室，Studio P 是一面照片墙。房间在上面；唱片在桌子上。"}, "consoleArcade": {"en": "· THE GAME ROOM", "ja": "· 遊戯室", "de": "· DER SPIELERAUM", "es": "· LA SALA DE JUEGOS", "fr": "· LA SALLE DE JEUX", "ko": "· 게임 룸", "pt": "· A SALA DE JOGOS", "zh": "· 游戏室"}, "consoleBrain": {"en": "· THE KNOWLEDGE LIBRARY", "ja": "· 知識の棚", "de": "· DIE WISSENSBIBLIOTHEK", "es": "· LA BIBLIOTECA DEL CONOCIMIENTO", "fr": "· LA BIBLIOTHÈQUE DU SAVOIR", "ko": "· 지식 도서관", "pt": "· A BIBLIOTECA DO CONHECIMENTO", "zh": "· 知识图书馆"}, "consoleCocktails": {"en": "· THE BACK BAR", "ja": "· バックバー", "de": "· DIE HINTERE BAR", "es": "· LA BARRA TRASERA", "fr": "· L'ARRIÈRE-BAR", "ko": "· 백 바", "pt": "· O BAR DOS FUNDOS", "zh": "· 后吧台"}, "consoleHands": {"en": "· SIGN LANGUAGE STREAMING", "ja": "· 手話のプラットフォーム", "de": "· GEBÄRDENSPRACH-STREAMING", "es": "· STREAMING EN LENGUA DE SEÑAS", "fr": "· STREAMING EN LANGUE DES SIGNES", "ko": "· 수어 스트리밍", "pt": "· STREAMING EM LÍNGUA DE SINAIS", "zh": "· 手语直播"}, "consoleNobel": {"en": "· THE PRIZE ARCHIVE", "ja": "· ノーベル賞", "de": "· DAS PREISARCHIV", "es": "· EL ARCHIVO DE PREMIOS", "fr": "· LES ARCHIVES DES PRIX", "ko": "· 수상 아카이브", "pt": "· O ARQUIVO DE PRÊMIOS", "zh": "· 奖项档案室"}, "consolePhotos": {"en": "· THE GALLERY", "ja": "· 展示室", "de": "· DIE GALERIE", "es": "· LA GALERÍA", "fr": "· LA GALERIE", "ko": "· 갤러리", "pt": "· A GALERIA", "zh": "· 画廊"}, "bgmLine": {"en": "STUDIO BGM — GENERATED IN-HOUSE · 5 TRACKS", "ja": "STUDIO BGM — 自家生成 · 5トラック", "de": "STUDIO BGM — IM HAUS GENERIERT · 5 TRACKS", "es": "STUDIO BGM — GENERADA EN CASA · 5 PISTAS", "fr": "STUDIO BGM — GÉNÉRÉE EN INTERNE · 5 TITRES", "ko": "STUDIO BGM — 자체 제작 · 5곡", "pt": "STUDIO BGM — GERADA INTERNAMENTE · 5 FAIXAS", "zh": "STUDIO BGM — 内部生成 · 5 首曲目"}, "track1": {"en": "TRACK 1 — CHIPTUNE PLAYFUL", "ja": "トラック1 — チップチューン・プレイフル", "de": "TRACK 1 — CHIPTUNE VERSPIELT", "es": "TRACK 1 — CHIPTUNE JUGUETÓN", "fr": "TRACK 1 — CHIPTUNE LUDIQUE", "ko": "TRACK 1 — 칩튠 플레이풀", "pt": "TRACK 1 — CHIPTUNE BRINCALHÃO", "zh": "TRACK 1 — 芯片音乐·俏皮"}, "needle": {"en": "NEEDLE UP · SIDE A", "ja": "針を上げる · A面", "de": "NEEDLE UP · SIDE A", "es": "NEEDLE UP · SIDE A", "fr": "NEEDLE UP · SIDE A", "ko": "NEEDLE UP · SIDE A", "pt": "NEEDLE UP · SIDE A", "zh": "NEEDLE UP · SIDE A"}, "onAirFooter": {"en": "ON AIR — ON THE WEB, ALWAYS", "ja": "ON AIR — ウェブの上に、いつも", "de": "ON AIR — IM WEB, IMMER", "es": "ON AIR — EN LA WEB, SIEMPRE", "fr": "ON AIR — SUR LE WEB, TOUJOURS", "ko": "ON AIR — 웹 위에, 언제나", "pt": "ON AIR — NA WEB, SEMPRE", "zh": "ON AIR — 在网络上，始终在线"}, "howTo": {"en": "HOW TO", "ja": "使い方", "de": "SO GEHT'S", "es": "CÓMO SE USA", "fr": "MODE D'EMPLOI", "ko": "사용 방법", "pt": "COMO USAR", "zh": "使用方法"}, "agTitle": {"en": "Use Christopher Studio as an app", "ja": "Christopher Studio をアプリとして使う", "de": "Christopher Studio als App verwenden", "es": "Usa Christopher Studio como una app", "fr": "Utiliser Christopher Studio comme une application", "ko": "Christopher Studio를 앱으로 사용하기", "pt": "Use o Christopher Studio como um app", "zh": "将 Christopher Studio 作为应用使用"}, "agIntro": {"en": "Add this Studio entrance to your home screen and it opens right away, just like an app — all six rooms behind one door.", "ja": "この Studio の入口をホーム画面に追加すると、アプリのようにすぐ開けます。6つの部屋への入口です。", "de": "Füge diesen Studio-Eingang zu deinem Startbildschirm hinzu, und er öffnet sich sofort, genau wie eine App — alle sechs Räume hinter einer Tür.", "es": "Añade esta entrada del Studio a tu pantalla de inicio y se abrirá al instante, como una app: las seis salas tras una sola puerta.", "fr": "Ajoutez cette entrée du Studio à votre écran d'accueil et elle s'ouvrira aussitôt, comme une application — les six pièces derrière une seule porte.", "ko": "이 Studio 입구를 홈 화면에 추가하면 앱처럼 바로 열립니다 — 하나의 문 뒤에 여섯 개의 방이 모두 있습니다.", "pt": "Adicione esta entrada do Studio à sua tela inicial e ela abrirá na hora, como um app — as seis salas atrás de uma única porta.", "zh": "把这个 Studio 入口添加到主屏幕，它就会像应用一样立即打开——一扇门后面就是全部六个房间。"}, "agStep1": {"en": "Stay on this page. The steps below add this Studio entrance itself — there is no need to open any of the rooms first.", "ja": "このページのままで大丈夫です。下の手順で、この Studio の入口そのものを追加します。部屋を開く必要はありません。", "de": "Bleib auf dieser Seite. Die Schritte unten fügen diesen Studio-Eingang selbst hinzu — du musst vorher keinen der Räume öffnen.", "es": "Quédate en esta página. Los pasos siguientes añaden esta entrada del Studio en sí: no hace falta abrir ninguna sala primero.", "fr": "Restez sur cette page. Les étapes ci-dessous ajoutent cette entrée du Studio elle-même — nul besoin d'ouvrir l'une des pièces d'abord.", "ko": "이 페이지에 그대로 머무르세요. 아래 단계는 이 Studio 입구 자체를 추가합니다 — 먼저 어느 방을 열 필요가 없습니다.", "pt": "Permaneça nesta página. Os passos abaixo adicionam esta própria entrada do Studio — não é preciso abrir nenhuma sala antes.", "zh": "请停留在此页面。以下步骤添加的是这个 Studio 入口本身——无需先打开任何房间。"}, "agStep2": {"en": "iPhone / iPad (Safari): tap the Share button, choose “Add to Home Screen”, then tap “Add”.", "ja": "iPhone / iPad (Safari)：共有ボタンをタップし、「ホーム画面に追加」を選んで、「追加」を押します。", "de": "iPhone / iPad (Safari): Tippe auf die Teilen-Schaltfläche, wähle „Zum Home-Bildschirm“ und tippe dann auf „Hinzufügen“.", "es": "iPhone / iPad (Safari): toca el botón Compartir, elige «Añadir a pantalla de inicio» y luego toca «Añadir».", "fr": "iPhone / iPad (Safari) : touchez le bouton Partager, choisissez « Sur l'écran d'accueil », puis touchez « Ajouter ».", "ko": "iPhone / iPad (Safari): 공유 버튼을 탭하고 “홈 화면에 추가”를 선택한 뒤 “추가”를 탭하세요.", "pt": "iPhone / iPad (Safari): toque no botão Compartilhar, escolha “Adicionar à Tela de Início” e depois toque em “Adicionar”.", "zh": "iPhone / iPad（Safari）：点按分享按钮，选择“添加到主屏幕”，然后点按“添加”。"}, "agStep3": {"en": "Android (Chrome): open the menu at the top right and choose “Install app” (or “Add to Home screen”).", "ja": "Android (Chrome)：右上のメニューを開き、「アプリをインストール」（または「ホーム画面に追加」）を選びます。", "de": "Android (Chrome): Öffne das Menü oben rechts und wähle „App installieren“ (oder „Zum Startbildschirm hinzufügen“).", "es": "Android (Chrome): abre el menú de la esquina superior derecha y elige «Instalar app» (o «Añadir a pantalla de inicio»).", "fr": "Android (Chrome) : ouvrez le menu en haut à droite et choisissez « Installer l'application » (ou « Ajouter à l'écran d'accueil »).", "ko": "Android (Chrome): 오른쪽 위 메뉴를 열고 “앱 설치”(또는 “홈 화면에 추가”)를 선택하세요.", "pt": "Android (Chrome): abra o menu no canto superior direito e escolha “Instalar app” (ou “Adicionar à tela inicial”).", "zh": "Android（Chrome）：打开右上角菜单，选择“安装应用”（或“添加到主屏幕”）。"}, "close": {"en": "Close", "ja": "閉じる", "de": "Schließen", "es": "Cerrar", "fr": "Fermer", "ko": "닫기", "pt": "Fechar", "zh": "关闭"}, "phaseNeedleUp": {"en": "NEEDLE UP · SIDE A", "ja": "針を上げる · A面", "ko": "바늘 올림 · A면", "es": "AGUJA ARRIBA · CARA A", "fr": "BRAS LEVÉ · FACE A", "zh": "唱针抬起 · A面", "pt": "AGULHA LEVANTADA · LADO A", "de": "NADEL OBEN · SEITE A"}, "phaseSpinningUp": {"en": "SPINNING UP · SIDE A", "ja": "回転上昇中 · A面", "ko": "회전 상승 중 · A면", "es": "ACELERANDO · CARA A", "fr": "MONTÉE EN VITESSE · FACE A", "zh": "加速中 · A面", "pt": "ACELERANDO · LADO A", "de": "HOCHDREHEN · SEITE A"}, "phaseWindingDown": {"en": "WINDING DOWN · SIDE A", "ja": "回転低下中 · A面", "ko": "회전 하강 중 · A면", "es": "DESACELERANDO · CARA A", "fr": "RALENTISSEMENT · FACE A", "zh": "减速中 · A面", "pt": "DESACELERANDO · LADO A", "de": "AUSLAUFEN · SEITE A"}, "phaseSilentSpin": {"en": "SILENT SPIN · SIDE A", "ja": "無音で回転中 · A面", "ko": "무음 회전 중 · A면", "es": "GIRO SILENCIOSO · CARA A", "fr": "ROTATION SILENCIEUSE · FACE A", "zh": "静音旋转 · A面", "pt": "GIRO SILENCIOSO · LADO A", "de": "STUMMES DREHEN · SEITE A"}, "phaseNowSilent": {"en": "NOW PLAYING · SILENT — NO AUDIO FILE", "ja": "再生中 · 無音 — 音声ファイルなし", "ko": "재생 중 · 무음 — 오디오 파일 없음", "es": "REPRODUCIENDO · SILENCIO — SIN ARCHIVO DE AUDIO", "fr": "LECTURE · SILENCE — AUCUN FICHIER AUDIO", "zh": "播放中 · 静音 — 无音频文件", "pt": "TOCANDO · SILÊNCIO — SEM ARQUIVO DE ÁUDIO", "de": "WIEDERGABE · STUMM — KEINE AUDIODATEI"}, "nowPlayingPrefix": {"en": "NOW PLAYING · ", "ja": "再生中 · ", "ko": "재생 중 · ", "es": "REPRODUCIENDO · ", "fr": "LECTURE · ", "zh": "播放中 · ", "pt": "TOCANDO · ", "de": "WIEDERGABE · "}, "trackFmt": {"en": "TRACK {0} — {1}", "ja": "トラック{0} — {1}", "ko": "트랙 {0} — {1}", "es": "PISTA {0} — {1}", "fr": "TITRE {0} — {1}", "zh": "曲目 {0} — {1}", "pt": "FAIXA {0} — {1}", "de": "TITEL {0} — {1}"}};
+</script>
+<script>
+/* Portal hook for LANG-SNIPPET v1: generic dictionary + turntable deck labels. */
+window.__STUDIO_APPLY_LANG__=function(lang){
+  if(window.__studioApplyDict)window.__studioApplyDict(lang);
+  if(window.__deckLocalize)window.__deckLocalize(lang);
+};
+(function(){
+  var PHASES={'NEEDLE UP · SIDE A':'phaseNeedleUp','SPINNING UP · SIDE A':'phaseSpinningUp','WINDING DOWN · SIDE A':'phaseWindingDown','SILENT SPIN · SIDE A':'phaseSilentSpin','NOW PLAYING · SILENT — NO AUDIO FILE':'phaseNowSilent'};
+  function D(k){var d=window.__STUDIO_DICT__;return d&&d[k];}
+  function tr(k,lang){var e=D(k);return e&&(e[lang]||e.en);}
+  function render(lang){
+    var st=document.getElementById('deckState'),ti=document.getElementById('deckTitle');
+    if(st){
+      var raw=st.getAttribute('data-raw');
+      if(raw===null){raw=st.textContent.trim();st.setAttribute('data-raw',raw);}
+      var out=null;
+      if(PHASES[raw])out=tr(PHASES[raw],lang);
+      else if(raw.indexOf('NOW PLAYING · ')===0){var p=tr('nowPlayingPrefix',lang);if(p)out=p+raw.slice('NOW PLAYING · '.length);}
+      if(out!==null&&out!==undefined&&st.textContent!==out){st.__slBusy=true;st.textContent=out;st.__slBusy=false;}
+    }
+    if(ti){
+      var rawt=ti.getAttribute('data-raw');
+      if(rawt===null){rawt=ti.textContent.trim();ti.setAttribute('data-raw',rawt);}
+      var m=/^TRACK (\d+) — (.+)$/.exec(rawt),f=tr('trackFmt',lang);
+      if(m&&f){var o=f.split('{0}').join(m[1]).split('{1}').join(m[2]);if(ti.textContent!==o){ti.__slBusy=true;ti.textContent=o;ti.__slBusy=false;}}
+    }
+  }
+  window.__deckLocalize=render;
+  function watch(id){
+    var el=document.getElementById(id);if(!el)return;
+    new MutationObserver(function(){
+      if(el.__slBusy)return;
+      el.removeAttribute('data-raw');
+      render(window.__studioLang?window.__studioLang():'ja');
+    }).observe(el,{childList:true,characterData:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){watch('deckState');watch('deckTitle');});
+  else{watch('deckState');watch('deckTitle');}
+})();
+</script>
+
+<!-- LANG-SNIPPET v1 (2026-12-05, Ryuichi order): the global STUDIO language
+     switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
+     pages (portal, BRAIN, PHOTOS, HANDS, NOBEL, COCKTAILS, and every future
+     room). Do not remove. New STUDIO pages include this block before </body>,
+     after the PTR-SNIPPET block.
+     - The language pill is fixed at the TOP-LEFT and never moves on scroll
+       or swipe (position:fixed + safe-area inset, same pattern as the
+       portal's install pill).
+     - Languages: ja / en / ko / es / fr / zh / pt / de. The choice persists
+       in localStorage "studio-lang" (shared across the whole origin, so it
+       follows the reader from room to room). First visit defaults to ja.
+       zht / it values written by the BRAIN/NOBEL in-page selectors are
+       honoured as-is (their tables cover them).
+     - Pages translate themselves: BRAIN/NOBEL through their own
+       __studioSetLang tables; other pages register window.__STUDIO_DICT__
+       ({key: {lang: text}}) + data-i18n attributes, or a page hook
+       window.__STUDIO_APPLY_LANG__(lang). Elements carrying a Japanese
+       secondary line ([lang="ja"] inside a [data-i18n] element, or any
+       [data-ja2] element) are shown only in ja / en modes — the site's
+       designed bilingual presentation — and hidden in the other languages,
+       where the primary line carries the translation.
+     - The back-to-STUDIO pill is fixed at the BOTTOM-LEFT, visible in all
+       states, and is omitted only on the portal entrance itself.
+     - If a page's own header starts at the top-left, give it left clearance
+       for the pill (see STUDIO-CHROME.md) so nothing is ever covered. -->
+<style>
+#studio-lang-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-lang-btn:active{transform:scale(.96)}
+#studio-lang-btn svg{flex:none}
+#studio-lang-btn .sl-code{display:none}
+@media (max-width:559px){#studio-lang-btn .sl-name{display:none}#studio-lang-btn .sl-code{display:inline}}
+#studio-lang-menu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:none;flex-direction:column;min-width:176px;padding:6px;border-radius:14px;border:1px solid rgba(237,232,220,.3);background:rgba(14,14,18,.95);box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#studio-lang-menu.open{display:flex}
+#studio-lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#EDE8DC;font:600 13.5px/1.25 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;text-align:left;cursor:pointer;min-height:42px}
+#studio-lang-menu button:hover{background:rgba(237,232,220,.1)}
+#studio-lang-menu button .sl-dot{width:7px;height:7px;border-radius:50%;background:#FFB340;flex:none;visibility:hidden}
+#studio-lang-menu button.on .sl-dot{visibility:visible}
+#studio-back-btn{position:fixed;left:calc(env(safe-area-inset-left,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-back-btn:active{transform:scale(.96)}
+#studio-back-btn svg{flex:none}
+</style>
+<button type="button" id="studio-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 言語">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+  <span class="sl-name">日本語</span><span class="sl-code">JA</span>
+</button>
+<div id="studio-lang-menu" role="listbox" aria-label="Language / 言語"></div>
+<a id="studio-back-btn" href="../" aria-label="Back to Studio">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+  <span>STUDIO</span>
+</a>
+<script>
+(function(){
+  var KEY="studio-lang";
+  var LANGS=[
+    {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
+    {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
+    {c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"}
+  ];
+  var EXTRA={zht:"繁體中文",it:"Italiano"};
+  var HTMLLANG={zh:"zh-CN",zht:"zh-TW"};
+  var BACKLABEL={ja:"スタジオに戻る",en:"Back to Studio",ko:"스튜디오로 돌아가기",es:"Volver al Studio",fr:"Retour au Studio",zh:"返回 Studio",zht:"返回 Studio",pt:"Voltar ao Studio",de:"Zurück zum Studio",it:"Torna allo Studio"};
+  function stored(){
+    try{var v=localStorage.getItem(KEY);if(v)return v;}catch(e){}
+    return null;
+  }
+  function getLang(){
+    var v=stored();
+    if(v&&(isMenu(v)||EXTRA[v]))return v;
+    try{localStorage.setItem(KEY,"ja");}catch(e){}
+    return "ja";
+  }
+  function isMenu(c){for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return true;return false;}
+  function nameOf(c){
+    for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return LANGS[i];
+    if(EXTRA[c])return{c:c,n:EXTRA[c],s:c.toUpperCase()};
+    return LANGS[0];
+  }
+  var btn=document.getElementById("studio-lang-btn");
+  var menu=document.getElementById("studio-lang-menu");
+  var back=document.getElementById("studio-back-btn");
+  /* the back pill is omitted on the portal entrance itself */
+  (function(){
+    var seg=location.pathname.split("/").filter(function(x){return x.length>0;});
+    var isRoot=seg.length===0||(seg.length===1&&seg[0]==="index.html");
+    if(isRoot){if(back)back.style.display="none";return;}
+    if(back){
+      var depth=seg.length-(seg[seg.length-1]==="index.html"?1:0);
+      var href="";for(var i=0;i<depth;i++)href+="../";
+      back.setAttribute("href",href||"../");
+    }
+  })();
+  function buildMenu(){
+    if(!menu)return;
+    var cur=getLang(),h="";
+    LANGS.forEach(function(L){
+      h+='<button type="button" role="option" data-lang="'+L.c+'" aria-selected="'+(L.c===cur)+'" class="'+(L.c===cur?"on":"")+'"><span>'+L.n+'</span><span class="sl-dot" aria-hidden="true"></span></button>';
+    });
+    menu.innerHTML=h;
+    Array.prototype.forEach.call(menu.querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));closeMenu();});
+    });
+  }
+  function openMenu(){buildMenu();menu.classList.add("open");btn.setAttribute("aria-expanded","true");}
+  function closeMenu(){if(menu)menu.classList.remove("open");btn.setAttribute("aria-expanded","false");}
+  if(btn)btn.addEventListener("click",function(e){e.stopPropagation();if(menu.classList.contains("open"))closeMenu();else openMenu();});
+  document.addEventListener("click",function(e){if(menu&&menu.classList.contains("open")&&!menu.contains(e.target))closeMenu();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+
+  /* ---- generic dictionary application (pages register __STUDIO_DICT__) ---- */
+  function primaryNodes(el){
+    var out=[];
+    Array.prototype.forEach.call(el.childNodes,function(n){
+      if(n.nodeType===3)out.push(n);
+      else if(n.nodeType===1&&!n.hasAttribute("lang")&&!n.hasAttribute("data-i18n")&&!n.hasAttribute("data-ja2"))out.push.apply(out,primaryNodes(n));
+    });
+    return out;
+  }
+  function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function applyDict(lang){
+    var D=window.__STUDIO_DICT__;if(!D)return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n],[data-i18n-ph],[data-i18n-aria]"),function(el){
+      var key=el.getAttribute("data-i18n"),entry=key?D[key]:null;
+      if(entry&&el.hasAttribute("data-i18n-rich")){
+        /* rich elements (inline <b>/<span> ornaments): the designed
+           bilingual HTML is restored verbatim in ja/en; other languages
+           get the plain translated text. */
+        if(el.__slOrigHTML===undefined)el.__slOrigHTML=el.innerHTML;
+        if(lang==="ja"||lang==="en")el.innerHTML=el.__slOrigHTML;
+        else if(entry[lang])el.innerHTML=escHtml(entry[lang]);
+        entry=null;
+      }
+      if(entry){
+      if(el.__slOrig===undefined){
+        el.__slOrig=primaryNodes(el).map(function(n){return n.nodeValue;});
+      }
+      var nodes=primaryNodes(el);
+      var ja2=el.querySelectorAll('[lang="ja"],[data-ja2]');
+      if(el.hasAttribute("data-i18n-full")&&(lang==="ja"||lang==="en")&&entry[lang]){
+        /* element whose original text exists in only one of ja/en
+           (e.g. a Japanese-only label): use the dictionary value. */
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(lang==="ja"||lang==="en"){
+        nodes.forEach(function(n,i){if(el.__slOrig[i]!==undefined)n.nodeValue=el.__slOrig[i];});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(entry[lang]){
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.display="none";});
+      }
+      }
+      var ph=el.getAttribute("data-i18n-ph");
+      if(ph&&D[ph]){
+        if(el.__slPhOrig===undefined)el.__slPhOrig=el.getAttribute("placeholder")||"";
+        if(D[ph][lang])el.setAttribute("placeholder",D[ph][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("placeholder",el.__slPhOrig);
+      }
+      var ar=el.getAttribute("data-i18n-aria");
+      if(ar&&D[ar]){
+        if(el.__slAriaOrig===undefined)el.__slAriaOrig=el.getAttribute("aria-label")||"";
+        if(D[ar][lang])el.setAttribute("aria-label",D[ar][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("aria-label",el.__slAriaOrig);
+      }
+    });
+    if(D.title&&D.title[lang])document.title=D.title[lang];
+  }
+  var lastApplied=null;
+  function apply(lang){
+    lastApplied=lang;
+    var info=nameOf(lang);
+    if(btn){
+      btn.querySelector(".sl-name").textContent=info.n;
+      btn.querySelector(".sl-code").textContent=info.s;
+    }
+    if(back)back.setAttribute("aria-label",BACKLABEL[lang]||BACKLABEL.en);
+    document.documentElement.lang=HTMLLANG[lang]||lang;
+    window.__studioApplyDict=applyDict;
+    if(typeof window.__studioSetLang==="function"){
+      try{window.__studioSetLang(lang);}catch(e){}
+    }
+    if(typeof window.__STUDIO_APPLY_LANG__==="function"){
+      try{window.__STUDIO_APPLY_LANG__(lang);}catch(e){}
+    }else{
+      applyDict(lang);
+    }
+    try{document.dispatchEvent(new CustomEvent("studio-lang-change",{detail:{lang:lang}}));}catch(e){}
+  }
+  function setLang(l){
+    if(!isMenu(l))l="ja";
+    try{localStorage.setItem(KEY,l);}catch(e){}
+    apply(l);
+  }
+  window.__studioLang=function(){return getLang();};
+  window.__studioSetLangGlobal=setLang;
+  /* sync with in-page selectors (BRAIN / NOBEL) that change <html lang> */
+  if("MutationObserver" in window){
+    new MutationObserver(function(){
+      var l=stored();
+      if(l&&l!==lastApplied&&(isMenu(l)||EXTRA[l]))apply(l);
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  }
+  window.addEventListener("storage",function(e){
+    if(e.key===KEY&&e.newValue&&(isMenu(e.newValue)||EXTRA[e.newValue]))apply(e.newValue);
+  });
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){apply(getLang());});
+  else apply(getLang());
+})();
+</script>
+<!-- /LANG-SNIPPET v1 -->
+
+
+<script>
+/* ===== adopted signature motions (2026-12-05) =====
+   BRAIN A (books rock/shift + light sweep), PHOTOS B (prints pull out in
+   turn), NOBEL A (medal swing + glint sweep), HANDS (fingerspelling morph
+   S-I-G-N-S + "sighs"). Every SVG movement is written to transform/opacity
+   ATTRIBUTES from this one rAF loop — no CSS transforms on SVG internals.
+   Drivers run only while their card's logo-box carries .inview (the
+   portal's own IntersectionObserver); reduced motion renders one static
+   frame and starts nothing. */
+(function(){
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function box(name){ return document.querySelector('[data-logo="'+name+'"]'); }
+  function inView(b){
+    if(!b) return false;
+    if(b.classList.contains("inview")) return true;
+    var c = b.closest ? b.closest(".card") : null;
+    return !!(c && c.classList.contains("inview"));
+  }
+  function ease(u){ return u<0?0:u>1?1:u*u*(3-2*u); }
+  function kf(frames, t){
+    if(t<=frames[0][0]) return frames[0][1];
+    for(var i=1;i<frames.length;i++){
+      if(t<=frames[i][0]){
+        var p0=frames[i-1], p1=frames[i], u=(t-p0[0])/(p1[0]-p0[0]);
+        return p0[1]+(p1[1]-p0[1])*ease(u);
+      }
+    }
+    return frames[frames.length-1][1];
+  }
+  function phase(now, dur, off){ var p=((now/1000+(off||0))%dur+dur)%dur; return p/dur; }
+  var dbg = {brain:{}, photos:{}, nobel:{}, hands:{}};
+  window.__mot = dbg;
+
+  /* ---------- BRAIN A ---------- */
+  var bBox = box("brain"), bBook=null, bBookI=null, bBookA=null, bSweep=null;
+  var bBase = {a:9, x:387.6, y:103};
+  if(bBox){
+    bBook = bBox.querySelector(".mot-book");
+    bBookI = bBox.querySelector(".mot-book-i");
+    bBookA = bBox.querySelector(".mot-book-a");
+    if(bBox.parentElement) bSweep = bBox.parentElement.querySelector(".mot-sweep");
+    if(bBook){
+      var m = /rotate\(\s*(-?[\d.]+)[ ,]+(-?[\d.]+)[ ,]+(-?[\d.]+)\s*\)/.exec(bBook.getAttribute("transform")||"");
+      if(m) bBase = {a:parseFloat(m[1]), x:parseFloat(m[2]), y:parseFloat(m[3])};
+    }
+  }
+  var BOOKLIFE=[[0,0],[.52,0],[.60,3.2],[.68,-1],[.74,.45],[.80,0],[1,0]];
+  var BOOKSHIFT=[[0,0],[.58,0],[.68,1.6],[.78,-.6],[.86,0],[1,0]];
+  var BOOKSHIFT2=[[0,0],[.62,0],[.72,-1.1],[.82,.4],[.90,0],[1,0]];
+  var SWEEPKF=[[0,-70],[.34,260],[1,260]];
+  function driveBrain(now){
+    if(bBook){ var a=kf(BOOKLIFE, phase(now,8.5,0)); bBook.setAttribute("transform","rotate("+(bBase.a+a).toFixed(3)+" "+bBase.x+" "+bBase.y+")"); dbg.brain.rock=a; }
+    if(bBookI){ var t1=kf(BOOKSHIFT, phase(now,9.5,0)); bBookI.setAttribute("transform","translate("+t1.toFixed(3)+" 0)"); dbg.brain.shiftI=t1; }
+    if(bBookA){ var t2=kf(BOOKSHIFT2, phase(now,12.5,5)); bBookA.setAttribute("transform","translate("+t2.toFixed(3)+" 0)"); dbg.brain.shiftA=t2; }
+    if(bSweep){ var sw=kf(SWEEPKF, phase(now,6.8,0)); bSweep.style.transform="translateX("+sw.toFixed(2)+"%)"; dbg.brain.sweep=sw; }
+  }
+
+  /* ---------- PHOTOS B ---------- */
+  var pBox = box("photos"), pPrints = [];
+  if(pBox){
+    pBox.querySelectorAll(".print").forEach(function(el, i){
+      var bb = el.getBBox();
+      pPrints.push({el:el, i:i, cx:bb.x+bb.width/2, top:bb.y});
+    });
+  }
+  var PULL_TY=[[0,0],[.52,0],[.64,10],[.80,10],[.92,0],[1,0]];
+  var PULL_SC=[[0,1],[.52,1],[.64,1.16],[.80,1.16],[.92,1],[1,1]];
+  function drivePhotos(now){
+    for(var k=0;k<pPrints.length;k++){
+      var P=pPrints[k], ph=phase(now, 8, -P.i*1.1);
+      var ty=kf(PULL_TY, ph), sc=kf(PULL_SC, ph);
+      P.el.setAttribute("transform","translate(0 "+ty.toFixed(3)+") translate("+P.cx+" "+P.top+") scale("+sc.toFixed(4)+") translate("+(-P.cx)+" "+(-P.top)+")");
+      if(k===0){ dbg.photos.ty=ty; dbg.photos.sc=sc; }
+    }
+  }
+
+  /* ---------- NOBEL A ---------- */
+  var nBox = box("nobel"), nMedal=null, nGlint=null, nPivot=null, nGlintBase="";
+  if(nBox){
+    nMedal = nBox.querySelector(".mot-medal");
+    nGlint = nBox.querySelector(".mot-glint rect");
+    if(nMedal){ var nb=nMedal.getBBox(); nPivot={x:nb.x+nb.width/2, y:nb.y}; }
+    if(nGlint){ nGlintBase = nGlint.getAttribute("transform")||""; }
+  }
+  var SWING=[[0,0],[.22,3.4],[.55,-2.8],[.78,1.2],[1,0]];
+  var GTK=[[0,-95],[.58,-95],[.74,95],[1,95]];
+  var GOK=[[0,0],[.58,0],[.66,.5],[.74,0],[1,0]];
+  function driveNobel(now){
+    var ph=phase(now,5.6,0);
+    if(nMedal && nPivot){ var a=kf(SWING,ph); nMedal.setAttribute("transform","rotate("+a.toFixed(3)+" "+nPivot.x.toFixed(2)+" "+nPivot.y.toFixed(2)+")"); dbg.nobel.swing=a; }
+    if(nGlint){ var tx=kf(GTK,ph), op=kf(GOK,ph); nGlint.setAttribute("transform","translate("+tx.toFixed(2)+" 0) "+nGlintBase); nGlint.setAttribute("opacity", op.toFixed(3)); dbg.nobel.glintTx=tx; dbg.nobel.glintOp=op; }
+  }
+
+  /* ---------- HANDS: fingerspelling morph ----------
+     Poses are the canonical HANDS recipes (ALPHA table):
+       S {f:[0,0,0,0], th:"frontdiag"}   I {f:[0,0,0,2], th:"frontmid"}
+       G {f:[2,0,0,0], th:"up", rot:-90} N {f:[1,1,0,0], th:"tucktip"}
+     (f states 2/1/0 -> curl 0 / .5 / 1). Every scalar is spring-driven,
+     so the hand MORPHS continuously; at rest the pose is the recipe. */
+  var hBox = box("signs");
+  var hStage = document.getElementById("fsHand");
+  var hSighs = document.getElementById("fsSighs");
+  var HA = "#E8A33D";
+  var HSEAM = 'stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"';
+  var HXS = [38,48,58,67], HLEN = [33,37,33,25];
+  var HTHUMB = {
+    up:       [[25.5,74],[24,57],[25.5,41]],
+    frontmid: [[34,70],[50,67],[66,64]],
+    frontdiag:[[33,67],[50,62],[67,56]],
+    tucktip:  [[43,91],[50,85.5],[57,91]]
+  };
+  var HSEQ = [
+    {L:"S", f:[1,1,1,1],     th:"frontdiag", rot:0},
+    {L:"I", f:[1,1,1,0],     th:"frontmid",  rot:0},
+    {L:"G", f:[0,1,1,1],     th:"up",        rot:-90},
+    {L:"N", f:[0.5,0.5,1,1], th:"tucktip",   rot:0},
+    {L:"S", f:[1,1,1,1],     th:"frontdiag", rot:0}
+  ];
+  function hTarget(p){
+    var t=[];
+    for(var i=0;i<4;i++) t.push(p.f[i]);
+    var th=HTHUMB[p.th];
+    for(var j=0;j<3;j++){ t.push(th[j][0]); t.push(th[j][1]); }
+    t.push(p.rot);
+    return t;
+  }
+  var hCur = hTarget(HSEQ[0]).slice();
+  var hVel = hCur.map(function(){ return 0; });
+  var hTgt = hTarget(HSEQ[0]).slice();
+  var hStep = 0, hStepTime = 0, hT0 = performance.now();
+  function hSetStep(n){
+    hStep = n; hTgt = hTarget(HSEQ[n]);
+    if(hSighs) hSighs.classList.toggle("show", n===HSEQ.length-1);
+    dbg.hands.step = n;
+  }
+  function hFingerPath(cx, len, c){
+    var top = 56 - len*(1 - c*0.87);
+    var w = 4.4 + 0.25*c;
+    return 'M'+(cx-w).toFixed(2)+' 58 L'+(cx-w).toFixed(2)+' '+(top+4).toFixed(2)+
+           ' Q'+(cx-w).toFixed(2)+' '+top.toFixed(2)+' '+cx+' '+top.toFixed(2)+
+           ' Q'+(cx+w).toFixed(2)+' '+top.toFixed(2)+' '+(cx+w).toFixed(2)+' '+(top+4).toFixed(2)+
+           ' L'+(cx+w).toFixed(2)+' 58 Z';
+  }
+  var HFIST = "M33 92 L31.5 62 C31 54 33.5 49 37.5 49.5 C38.5 46 42.5 45.2 44.5 48 C46 45 50.5 44.8 52 47.8 C53.5 45.2 58 45.2 59.5 48.2 C61 45.8 65.5 46.2 67 49.8 C69.5 51 71 55 70.8 62 L70 92 Z";
+  function hRender(now){
+    if(!hStage) return;
+    var bob = Math.sin((now-hT0)/900)*1.1;
+    var minC = Math.min(hCur[0],hCur[1],hCur[2],hCur[3]);
+    var fistO = Math.max(0, Math.min(1, (minC-0.82)/0.18));
+    var s = '<svg viewBox="0 0 100 104" role="img" aria-label="fingerspelling hand">';
+    s += '<g transform="translate(0 '+bob.toFixed(2)+')">';
+    s += '<g transform="rotate('+hCur[10].toFixed(2)+' 50 58)">';
+    s += '<rect x="30" y="54" width="40" height="38" rx="11" fill="'+HA+'"/>';
+    for(var f=0; f<4; f++){
+      var c = Math.max(0, Math.min(1.05, hCur[f]));
+      s += '<path d="'+hFingerPath(HXS[f], HLEN[f], c)+'" fill="'+HA+'"/>';
+      if(hCur[f] > 0.25){
+        s += '<path d="M'+(HXS[f]-4)+' 64 Q'+HXS[f]+' 67 '+(HXS[f]+4)+' 64" '+HSEAM+' opacity="'+Math.min(1,hCur[f]).toFixed(2)+'"/>';
+      }
+    }
+    if(fistO > 0.01) s += '<path d="'+HFIST+'" fill="'+HA+'" opacity="'+fistO.toFixed(2)+'"/>';
+    var thD = 'M'+hCur[4].toFixed(1)+' '+hCur[5].toFixed(1)+' Q'+hCur[6].toFixed(1)+' '+hCur[7].toFixed(1)+' '+hCur[8].toFixed(1)+' '+hCur[9].toFixed(1);
+    s += '<path d="'+thD+'" stroke="rgba(11,12,14,.34)" stroke-width="11" stroke-linecap="round" fill="none"/>';
+    s += '<path d="'+thD+'" stroke="'+HA+'" stroke-width="9" stroke-linecap="round" fill="none"/>';
+    s += '</g></g></svg>';
+    hStage.innerHTML = s;
+    dbg.hands.curl = [hCur[0],hCur[1],hCur[2],hCur[3]];
+    dbg.hands.rot = hCur[10];
+  }
+  function driveHands(now, dt){
+    if(!hStage || !inView(hBox)) return;
+    hStepTime += dt;
+    if(hStepTime >= 1.5){ hStepTime = 0; hSetStep((hStep+1)%HSEQ.length); }
+    var K=110, D=15.5;
+    var remain = dt;
+    while(remain > 0){
+      var stepDt = Math.min(remain, 1/30);
+      for(var i=0;i<hCur.length;i++){
+        var acc = K*(hTgt[i]-hCur[i]) - D*hVel[i];
+        hVel[i] += acc*stepDt; hCur[i] += hVel[i]*stepDt;
+      }
+      remain -= stepDt;
+    }
+    hRender(now);
+  }
+
+  if(reduced){
+    /* one static frame: the settled I (the wordmark's own letter), sighs shown */
+    hCur = hTarget(HSEQ[1]).slice(); hTgt = hTarget(HSEQ[1]).slice();
+    if(hSighs) hSighs.classList.add("show");
+    dbg.hands.step = 1;
+    hRender(performance.now());
+  } else {
+    var lastT = performance.now();
+    var loop = function(now){
+      var dt = Math.min(0.25, (now-lastT)/1000); lastT = now;
+      if(!document.hidden){
+        if(inView(bBox)) driveBrain(now);
+        if(inView(pBox)) drivePhotos(now);
+        if(inView(nBox)) driveNobel(now);
+        driveHands(now, dt);
+      }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
 </body>
 </html>
