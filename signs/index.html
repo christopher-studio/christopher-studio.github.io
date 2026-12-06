@@ -1632,19 +1632,48 @@ function handSVG(cfg){
            ' L'+b1x.toFixed(1)+' '+b1y.toFixed(1)+' Q'+x1.toFixed(1)+' '+y1.toFixed(1)+' '+b2x.toFixed(1)+' '+b2y.toFixed(1)+' Z" fill="'+A+'" '+edge+'/>';
   }
   if (cfg.oval){
-    /* O: no ring shape. The four fingers arc over the top as one
-       curved hand, the thumb arcs up from below, and their tips
-       meet — the O is the open space the two arcs enclose. The
-       arcs are kept wide and low so the enclosed space is round
-       like a real O, not a tall slot. */
-    s += '<path d="M35 92 L34.5 76 C34.3 70 36.5 67 40 66.5 L60 66.5 C63.5 67 65.7 70 65.5 76 L65 92 Z" fill="'+A+'" '+edge+'/>';
-    s += '<path d="M36 64 C33.5 50 37 37 44 34.8 C47.5 33.6 52.5 33.6 56 34.8 C63 37 66.5 50 64 58" fill="none" stroke="'+EDGE+'" stroke-width="11.6" stroke-linecap="round"/>';
-    s += '<path d="M36 64 C33.5 50 37 37 44 34.8 C47.5 33.6 52.5 33.6 56 34.8 C63 37 66.5 50 64 58" fill="none" stroke="'+A+'" stroke-width="8.6" stroke-linecap="round"/>';
-    s += '<path d="M41 37 L45.5 42" '+seam+'/>';
-    s += '<path d="M50 35 L50 41.5" '+seam+'/>';
-    s += '<path d="M59 37 L54.5 42" '+seam+'/>';
-    s += '<path d="M36 64 C39 68.5 44 70.5 49.5 69.5 C55.5 68.5 61 65.5 64 58" fill="none" stroke="'+EDGE+'" stroke-width="10.6" stroke-linecap="round"/>';
-    s += '<path d="M36 64 C39 68.5 44 70.5 49.5 69.5 C55.5 68.5 61 65.5 64 58" fill="none" stroke="'+A+'" stroke-width="7.6" stroke-linecap="round"/>';
+    /* O, rebuilt 2026-12-06 (owner capture: the previous version
+       read as a ring sitting on a trapezoid pedestal — a toilet
+       seat / padlock, not a hand — because the four fingers were
+       ONE melted arc band). Real ASL O (Lifeprint photo): the
+       fingers arc over the top, the fingertips converge and meet
+       the thumb tip, and the ring is the space they enclose; the
+       palm below is a hand, never a pedestal. Final construction
+       (chosen by side-by-side prototype renders): the standard
+       palm; the thumb as an arc emerging from the palm's left edge
+       and reaching up across the front; the four finger BACKS as
+       four separate arc segments over the top — real gaps at the
+       seams plus a joint seam each, so every finger reads on its
+       own; and the four fingertip pads in a row along the hole's
+       bottom rim, tips resting on the thumb tip. The hole is the
+       negative space inside, ~17x18 and round. */
+    var oArc = function(d, we, wf){
+      return '<path d="'+d+'" fill="none" stroke="'+EDGE+'" stroke-width="'+we+'" stroke-linecap="round"/>'+
+             '<path d="'+d+'" fill="none" stroke="'+A+'" stroke-width="'+wf+'" stroke-linecap="round"/>';
+    };
+    /* palm: the ring's lower segments overlap its top edge, so the
+       ring grows out of the hand instead of sitting on it */
+    s += '<path d="M35 92 L33.5 68 C33.2 63 35 61.5 38 61.3 L62 61.3 C65 61.5 66.8 63 66.5 68 L65 92 Z" fill="'+A+'" '+edge+'/>';
+    s += '<path d="M55.5 71.5 Q60 70.8 63.8 72.2" '+seam+'/>';
+    /* thumb: out of the palm's left edge, across the front, its
+       tip rising to meet the fingertip row from below */
+    s += oArc('M34.5 73.5 C37.5 67.2 41.8 63.9 47.5 63.8 C49.5 63.8 51 64.2 52.3 65', 10.6, 7.6);
+    /* the four finger backs, one arc segment each */
+    s += oArc('M38.5 64.5 C35.5 56 34.8 47 37.2 40.8', 11.6, 8.6);
+    s += oArc('M39.3 38.6 C42.3 34.8 46.2 33.2 50.2 33.1', 11.6, 8.6);
+    s += oArc('M52.3 33.1 C56.2 33.3 59.8 35.2 62.2 39.3', 11.2, 8.2);
+    s += oArc('M63.6 41.3 C65.9 46.3 66.2 52 64.6 57.8', 10.4, 7.5);
+    /* one joint seam across each finger back */
+    s += '<path d="M31.8 49.5 L38.8 52.8" '+seam+'/>';
+    s += '<path d="M44.4 30.6 L45.2 37.2" '+seam+'/>';
+    s += '<path d="M56.9 32.9 L56.2 39.4" '+seam+'/>';
+    s += '<path d="M61.8 46.8 L67.6 49.6" '+seam+'/>';
+    /* the four fingertips in a row along the hole's bottom rim,
+       index leftmost, all four tips on the thumb */
+    s += '<ellipse cx="42.8" cy="61.3" rx="3.2" ry="4.2" transform="rotate(38 42.8 61.3)" fill="'+PAD+'" stroke="'+EDGE+'" stroke-width="1.1"/>';
+    s += '<ellipse cx="48.8" cy="62.8" rx="3.2" ry="4.2" transform="rotate(8 48.8 62.8)" fill="'+PAD+'" stroke="'+EDGE+'" stroke-width="1.1"/>';
+    s += '<ellipse cx="54.8" cy="62.6" rx="3.1" ry="4.1" transform="rotate(-14 54.8 62.6)" fill="'+PAD+'" stroke="'+EDGE+'" stroke-width="1.1"/>';
+    s += '<ellipse cx="60.2" cy="60.6" rx="3" ry="4" transform="rotate(-38 60.2 60.6)" fill="'+PAD+'" stroke="'+EDGE+'" stroke-width="1.1"/>';
     s += '</g>';
     if (cfg.arrow) s += '<path d="'+cfg.arrow+'" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>';
     return s + '</svg>';
