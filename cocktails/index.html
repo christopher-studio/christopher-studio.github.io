@@ -161,22 +161,44 @@ button.chip:active{background:#2A2114}
 .mkreg{margin-left:auto;background:none;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:5px 11px;font-size:11.5px;letter-spacing:.06em;cursor:pointer;font-family:inherit}
 .mkreg.on{color:var(--gold2);border-color:var(--gold2)}
 body.mk-lock{overflow:hidden}
+/* ---- search & request list (auto-add pipeline, 2026-12-06) ---- */
+.cksearch{margin:18px auto 0;max-width:560px;padding:0 4px}
+.ckq{display:flex;gap:8px}
+.ckq input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-size:14.5px;background:var(--panel);color:var(--cream);font-family:inherit}
+.ckq input::placeholder{color:var(--faint)}
+.ckq>button{flex:0 0 auto;border:1px solid var(--gold);border-radius:999px;padding:11px 20px;font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#171310;background:var(--gold);cursor:pointer;font-family:inherit}
+.ckq>button:active{transform:scale(.97)}
+.ckq-msg{margin-top:10px;font-size:13px;line-height:1.55;color:var(--gold2);text-align:center}
+.ckq-res{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:10px}
+.ckq-res button{font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 13px;border:1px solid #5A4A28;color:var(--gold2);background:#171310;cursor:pointer;font-family:inherit}
+.ckq-res button:active{background:#2A2114}
+.ckq-res button .vtag{font-size:11px;color:var(--faint);font-weight:600;margin-left:6px;letter-spacing:.04em}
+.ckreq{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:13px 15px 14px;text-align:left}
+.ckreq-head{display:flex;align-items:baseline;gap:8px}
+.ckreq-title{font-size:11px;letter-spacing:.26em;color:var(--gold);font-weight:700}
+.ckreq-count{font-size:11.5px;color:var(--faint)}
+.ckreq-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ckreq-chip{font-size:12px;border:1px solid #5A4A28;border-radius:999px;padding:5px 11px;color:var(--gold2);background:#171310}
+.ckreq-chip .of{color:var(--faint);font-size:11px;margin-left:5px}
+.ckreq-empty{font-size:12.5px;color:var(--faint);line-height:1.55;margin-top:8px}
+.ckreq-note{font-size:11.5px;color:var(--faint);line-height:1.6;margin-top:10px}
+.ckreq-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.ckreq-send{display:inline-flex;align-items:center;border:1px solid var(--gold);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold2);text-decoration:none}
+.ckreq-send:active{background:#2A2114}
+.ckreq-clear{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--dim);background:none;cursor:pointer;font-family:inherit}
+.varreq{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.varreq .vlab{font-size:11px;letter-spacing:.26em;color:var(--gold);font-weight:700;margin-bottom:8px}
+.varreq-row{display:flex;gap:8px}
+.varreq-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13.5px;background:#171310;color:var(--cream);font-family:inherit}
+.varreq-row input::placeholder{color:var(--faint)}
+.varreq-row button{flex:0 0 auto;border:1px solid var(--gold);border-radius:999px;padding:9px 16px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--gold2);background:transparent;cursor:pointer;font-family:inherit}
+.varreq-row button:active{background:#2A2114}
+.varreq-msg{font-size:12.5px;color:var(--gold2);margin-top:8px;line-height:1.5}
 .hidden{display:none!important}
 @media (max-width:420px){ .drink{width:92px} .iitem{width:80px} }
 </style>
 <style id="studio-chrome-fix">
 @media (max-width:559px){.mast{padding-top:58px}}
-</style>
-<!-- STUDIO MOTION v1 (2026-12-06): shared transition vocabulary — source of
-     record: studio-portal-src/MOTION-SNIPPET.html -->
-<style id="studio-motion">
-:root{
-  --mv-text:cubic-bezier(.22,1,.36,1);
-  --mv-panel:cubic-bezier(.22,1,.36,1);
-  --mv-out:cubic-bezier(.5,0,.75,0);
-  --ease-ui:cubic-bezier(.25,1,.5,1);
-  --ease-fade:cubic-bezier(.65,0,.35,1);
-}
 </style>
 </head>
 <body>
@@ -187,6 +209,20 @@ body.mk-lock{overflow:hidden}
     <div class="sub" data-i18n="tagline">Every serve, drawn as it leaves the pass.</div>
     <div class="count" data-i18n="canonLine">132 COCKTAILS · THE FULL IBA CANON + THE BEYOND IBA SHELF</div>
   </header>
+  <section class="cksearch" id="cksearch">
+    <form class="ckq" id="ckq-form" autocomplete="off">
+      <input id="ckq" type="search" enterkeyhint="search">
+      <button id="ckq-go" type="submit"></button>
+    </form>
+    <p class="ckq-msg" id="ckq-msg" hidden></p>
+    <div class="ckq-res" id="ckq-res"></div>
+    <div class="ckreq" id="ckreq">
+      <div class="ckreq-head"><span class="ckreq-title" id="ckreq-title"></span><span class="ckreq-count" id="ckreq-count"></span></div>
+      <div class="ckreq-chips" id="ckreq-chips"></div>
+      <p class="ckreq-note" id="ckreq-note"></p>
+      <div class="ckreq-actions"><a class="ckreq-send" id="ckreq-send" href="#" target="_blank" rel="noopener"></a><button class="ckreq-clear" id="ckreq-clear" type="button"></button></div>
+    </div>
+  </section>
   <nav class="nav">
     <button id="nav-bar" class="on" type="button" data-i18n="theBar">THE BAR</button>
     <button id="nav-index" type="button" data-i18n="theIndex">THE INDEX</button>
@@ -2135,7 +2171,7 @@ window.__STUDIO_APPLY_LANG__ = function(lang){
 #bgmPanel .bp-sleep button{border-radius:999px;border:1px solid rgba(237,232,220,.3);background:transparent;color:#EDE8DC;font:700 9.5px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.14em;padding:7px 10px;cursor:pointer}
 #bgmPanel .bp-sleep button.on{border-color:#FFB340;color:#FFB340}
 #bgmPanel .bp-sleep span{font-size:9.5px;letter-spacing:.12em;color:#A79F8E}
-#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s var(--ease-fade),background-color .8s var(--ease-fade)}
+#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease,background-color .8s ease}
 body.mood-focus #bgmTint{background:#7FB2FF;opacity:.07}
 body.mood-relax #bgmTint{background:#FF9E57;opacity:.085}
 body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
@@ -2324,6 +2360,159 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
                vol: vol, mood: mood, sleepEndsAt: sleepEndsAt, src: el.src, paused: el.paused };
     }, play: play, pause: pausePlayback, select: select };
   }catch(e){ /* the mini deck is a guest — never break the room */ }
+})();
+</script>
+<script>
+/* COCKTAILS search + request list: names the shelf does not have collect
+   here, on this device only (localStorage). The send button opens a
+   prefilled GitHub issue — no credentials live in this page. A daily job
+   (cocktails-request-processor) verifies each request against references
+   (the IBA official list, Difford's Guide, Liquor.com) and adds the ones
+   that check out to the shelf. Same architecture as HANDS (signs). */
+(function(){
+"use strict";
+var STR={
+en:{searchPh:"Search a cocktail by name…",searchBtn:"SEARCH",resultsLab:"ON THE SHELF",notFound:"\u201C{0}\u201D is not on the shelf yet \u2014 it has been added to the request list below.",reqTitle:"REQUEST LIST",reqEmpty:"Nothing here yet \u2014 cocktails you search for and can\u2019t find will collect on this device.",reqNote:"Saved only on this device. Send the list and each request is checked against references (the IBA official list, Difford\u2019s Guide, Liquor.com); the ones that check out are added to this shelf.",reqSend:"Send the list (GitHub)",reqClear:"Clear list",varOf:"variation of {0}",varLab:"REQUEST A VARIATION",varPh:"Name a variation that isn\u2019t on this card\u2026",varBtn:"REQUEST",varAdded:"\u201C{0}\u201D has been added to the request list.",varExists:"That variation is already on this card \u2014 see VARIATIONS above."},
+ja:{searchPh:"カクテル名で検索…",searchBtn:"検索",resultsLab:"棚にあります",notFound:"「{0}」はまだ棚にありません — 下のリクエストリストに追加しました。",reqTitle:"リクエストリスト",reqEmpty:"まだありません — 検索して見つからなかったカクテルが、この端末に自動で溜まります。",reqNote:"この端末の中だけに保存されます。送信すると、各リクエストが出典（IBA公式リスト／Difford's Guide／Liquor.com）で照合され、確認できたものからこの棚に追加されます。",reqSend:"リストを送る（GitHub）",reqClear:"リストを消去",varOf:"{0} のバリエーション",varLab:"バリエーションをリクエスト",varPh:"このカードに無いバリエーション名を入力…",varBtn:"リクエスト",varAdded:"「{0}」をリクエストリストに追加しました。",varExists:"そのバリエーションは既にこのカードにあります — 上のバリエーション欄を見てください。"},
+ko:{searchPh:"칵테일 이름으로 검색…",searchBtn:"검색",resultsLab:"선반에 있습니다",notFound:"\u201C{0}\u201D\uC740(\uB294) \uC544\uC9C1 \uC120\uBC18\uC5D0 \uC5C6\uC2B5\uB2C8\uB2E4 \u2014 \uC544\uB798 \uC694\uCCAD \uBAA9\uB85D\uC5D0 \uCD94\uAC00\uD588\uC2B5\uB2C8\uB2E4.",reqTitle:"요청 목록",reqEmpty:"아직 없습니다 — 검색해도 찾지 못한 칵테일이 이 기기에 자동으로 모입니다.",reqNote:"이 기기에만 저장됩니다. 목록을 보내면 각 요청이 출처(IBA 공식 리스트, Difford's Guide, Liquor.com)와 대조되고, 확인된 것부터 이 선반에 추가됩니다.",reqSend:"목록 보내기 (GitHub)",reqClear:"목록 지우기",varOf:"{0}의 배리에이션",varLab:"배리에이션 요청",varPh:"이 카드에 없는 배리에이션 이름을 입력…",varBtn:"요청",varAdded:"\u201C{0}\u201D\uC744(\uB97C) \uC694\uCCAD \uBAA9\uB85D\uC5D0 \uCD94\uAC00\uD588\uC2B5\uB2C8\uB2E4.",varExists:"그 배리에이션은 이미 이 카드에 있습니다 — 위의 배리에이션欄을 보세요."},
+es:{searchPh:"Busca un cóctel por nombre…",searchBtn:"BUSCAR",resultsLab:"EN LA ESTANTERÍA",notFound:"«{0}» aún no está en la estantería — se ha añadido a la lista de solicitudes de abajo.",reqTitle:"LISTA DE SOLICITUDES",reqEmpty:"Todavía nada — los cócteles que busques y no encuentres se guardarán en este dispositivo.",reqNote:"Se guarda solo en este dispositivo. Al enviar la lista, cada solicitud se contrasta con referencias (la lista oficial de la IBA, Difford's Guide, Liquor.com); las verificadas se añaden a esta estantería.",reqSend:"Enviar la lista (GitHub)",reqClear:"Borrar la lista",varOf:"variación de {0}",varLab:"SOLICITAR UNA VARIACIÓN",varPh:"Escribe una variación que no esté en esta ficha…",varBtn:"SOLICITAR",varAdded:"«{0}» se ha añadido a la lista de solicitudes.",varExists:"Esa variación ya está en esta ficha — mira VARIACIONES arriba."},
+fr:{searchPh:"Rechercher un cocktail par nom…",searchBtn:"CHERCHER",resultsLab:"SUR L'ÉTAGÈRE",notFound:"« {0} » n'est pas encore sur l'étagère — il a été ajouté à la liste de demandes ci-dessous.",reqTitle:"LISTE DE DEMANDES",reqEmpty:"Rien pour l'instant — les cocktails que vous cherchez sans les trouver s'accumuleront sur cet appareil.",reqNote:"Enregistré uniquement sur cet appareil. En envoyant la liste, chaque demande est vérifiée dans les références (la liste officielle de l'IBA, Difford's Guide, Liquor.com) ; celles qui sont confirmées sont ajoutées à cette étagère.",reqSend:"Envoyer la liste (GitHub)",reqClear:"Effacer la liste",varOf:"variation de {0}",varLab:"DEMANDER UNE VARIATION",varPh:"Nommez une variation absente de cette fiche…",varBtn:"DEMANDER",varAdded:"« {0} » a été ajouté à la liste de demandes.",varExists:"Cette variation est déjà sur cette fiche — voir VARIATIONS ci-dessus."},
+zh:{searchPh:"按名称搜索鸡尾酒…",searchBtn:"搜索",resultsLab:"已在架上",notFound:"“{0}”尚未上架——已加入下方的请求列表。",reqTitle:"请求列表",reqEmpty:"暂时没有——您搜索却找不到的鸡尾酒会自动保存在这台设备上。",reqNote:"仅保存在这台设备上。发送列表后，每个请求都会与参考资料（IBA 官方列表、Difford's Guide、Liquor.com）核对，核实无误的会被加入这个架子。",reqSend:"发送列表 (GitHub)",reqClear:"清除列表",varOf:"{0} 的变体",varLab:"请求一个变体",varPh:"输入这张卡上没有的变体名称…",varBtn:"请求",varAdded:"“{0}”已加入请求列表。",varExists:"这个变体已经在这张卡上了——请看上方的变体区。"},
+pt:{searchPh:"Pesquisar um cocktail pelo nome…",searchBtn:"PESQUISAR",resultsLab:"NA PRATELEIRA",notFound:"«{0}» ainda não está na prateleira — foi adicionado à lista de pedidos abaixo.",reqTitle:"LISTA DE PEDIDOS",reqEmpty:"Ainda nada — os cocktails que pesquisar e não encontrar ficarão guardados neste dispositivo.",reqNote:"Guardado apenas neste dispositivo. Ao enviar a lista, cada pedido é conferido nas referências (a lista oficial da IBA, Difford's Guide, Liquor.com); os confirmados são adicionados a esta prateleira.",reqSend:"Enviar a lista (GitHub)",reqClear:"Limpar a lista",varOf:"variação de {0}",varLab:"PEDIR UMA VARIAÇÃO",varPh:"Indique uma variação que não esteja nesta ficha…",varBtn:"PEDIR",varAdded:"«{0}» foi adicionado à lista de pedidos.",varExists:"Essa variação já está nesta ficha — veja VARIAÇÕES acima."},
+de:{searchPh:"Cocktail nach Namen suchen…",searchBtn:"SUCHEN",resultsLab:"IM REGAL",notFound:"„{0}“ steht noch nicht im Regal — er wurde unten in die Wunschliste aufgenommen.",reqTitle:"WUNSCHLISTE",reqEmpty:"Noch nichts — Cocktails, die Sie suchen und nicht finden, sammeln sich auf diesem Gerät.",reqNote:"Nur auf diesem Gerät gespeichert. Beim Senden wird jeder Wunsch mit Referenzen (die offizielle IBA-Liste, Difford's Guide, Liquor.com) abgeglichen; bestätigte werden in dieses Regal aufgenommen.",reqSend:"Liste senden (GitHub)",reqClear:"Liste löschen",varOf:"Variation von {0}",varLab:"VARIATION WÜNSCHEN",varPh:"Eine Variation nennen, die nicht auf dieser Karte steht…",varBtn:"WÜNSCHEN",varAdded:"„{0}“ wurde in die Wunschliste aufgenommen.",varExists:"Diese Variation steht bereits auf dieser Karte — siehe VARIATIONEN oben."}
+};
+var lang='ja'; try{ lang=localStorage.getItem('studio-lang')||'ja'; }catch(e){}
+var S=STR[lang]||STR.en;
+function T(k,a){ var s=S[k]||STR.en[k]||k; return a!=null? s.replace('{0}',a): s; }
+var REQ_KEY='cocktails-requests-v1';
+function reqLoad(){ try{ var a=JSON.parse(localStorage.getItem(REQ_KEY)||'[]'); return Array.isArray(a)?a.filter(function(e){ return e&&typeof e.w==='string'; }):[]; }catch(e){ return []; } }
+function reqSave(a){ try{ localStorage.setItem(REQ_KEY,JSON.stringify(a.slice(0,300))); }catch(e){} }
+function drinkById(id){ for(var i=0;i<DRINKS.length;i++) if(DRINKS[i].id===id) return DRINKS[i]; return null; }
+function reqRecord(w, of){
+  w=String(w||'').replace(/\s+/g,' ').trim();
+  if(!w||w.length>60) return;
+  var a=reqLoad(), now=Date.now(), hit=null;
+  for(var i=0;i<a.length;i++) if(a[i].w===w&&(a[i].of||'')===(of||'')){ hit=a[i]; break; }
+  if(hit){ hit.n=(hit.n||1)+1; hit.last=now; } else a.push({w:w,of:of||'',n:1,first:now,last:now});
+  a.sort(function(x,y){ return (y.last||0)-(x.last||0); });
+  reqSave(a); renderReq();
+}
+function reqSendURL(){
+  var list=reqLoad();
+  var head=list.slice(0,8).map(function(e){ return e.w; }).join('\u3001');
+  var title='[COCKTAILS\u672A\u53CE\u9332] '+head+(list.length>8?' \u307B\u304B'+(list.length-8)+'\u4EF6':'');
+  var lines=list.map(function(e){
+    var s='- '+e.w;
+    if(e.of){ var d=drinkById(e.of); s+=' \uFF08variation of '+(d?d.name:e.of)+' / slug: '+e.of+'\uFF09'; }
+    if(e.n>1) s+=' \uFF08'+e.n+'\u56DE\uFF09';
+    return s;
+  });
+  var body='COCKTAILS\uFF08THE BACK BAR\uFF09\u306E\u68DA\u306B\u672A\u53CE\u9332\u3060\u3063\u305F\u30AB\u30AF\u30C6\u30EB\uFF0F\u30D0\u30EA\u30A8\u30FC\u30B7\u30E7\u30F3\u306E\u30EA\u30AF\u30A8\u30B9\u30C8\u3067\u3059\u3002\u51FA\u5178\uFF08IBA\u516C\u5F0F\u30EA\u30B9\u30C8\uFF0FDifford\u2019s Guide\uFF0FLiquor.com \u7B49\uFF09\u3067\u691C\u8A3C\u306E\u3046\u3048\u3001\u8FFD\u52A0\u3092\u304A\u9858\u3044\u3057\u307E\u3059\u3002\n\n'+lines.join('\n')+'\n\n\u2014 COCKTAILS search / recipe card \u304B\u3089\u9001\u4FE1';
+  return 'https://github.com/christopher-studio/christopher-studio.github.io/issues/new?labels='+encodeURIComponent('cocktails-missing-request')+'&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+}
+var chipsEl=document.getElementById('ckreq-chips'), countEl=document.getElementById('ckreq-count'),
+    sendEl=document.getElementById('ckreq-send'), clearEl=document.getElementById('ckreq-clear');
+function renderReq(){
+  document.getElementById('ckreq-title').textContent=T('reqTitle');
+  document.getElementById('ckreq-note').textContent=T('reqNote');
+  sendEl.textContent=T('reqSend'); clearEl.textContent=T('reqClear');
+  var list=reqLoad();
+  countEl.textContent=list.length? '('+list.length+')':'';
+  chipsEl.innerHTML='';
+  if(!list.length){
+    var p=document.createElement('p'); p.className='ckreq-empty'; p.textContent=T('reqEmpty');
+    chipsEl.appendChild(p);
+    sendEl.setAttribute('href','#'); sendEl.style.opacity='.45'; sendEl.style.pointerEvents='none';
+  } else {
+    list.forEach(function(e){
+      var s=document.createElement('span'); s.className='ckreq-chip';
+      s.textContent=e.w+(e.n>1?' \u00D7'+e.n:'');
+      if(e.of){ var d=drinkById(e.of); var o=document.createElement('span'); o.className='of'; o.textContent=T('varOf', d?d.name:e.of); s.appendChild(o); }
+      chipsEl.appendChild(s);
+    });
+    sendEl.setAttribute('href',reqSendURL()); sendEl.style.opacity=''; sendEl.style.pointerEvents='';
+  }
+}
+if(clearEl) clearEl.addEventListener('click', function(){ try{ localStorage.removeItem(REQ_KEY); }catch(e){} renderReq(); });
+/* ---- name search ---- */
+function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s\-_'\u2019]+/g,' ').trim(); }
+function findMatches(q){
+  var nq=norm(q); if(!nq) return [];
+  var out=[];
+  DRINKS.forEach(function(d){
+    var nn=norm(d.name), ni=norm(d.id.replace(/-/g,' '));
+    if(nn.indexOf(nq)>=0||ni.indexOf(nq)>=0||(nn.length>=4&&nq.indexOf(nn)>=0)) out.push({t:'d',d:d});
+    (d.vars||[]).forEach(function(v){ var nv=norm(v.name); if(nv.indexOf(nq)>=0||(nv.length>=4&&nq.indexOf(nv)>=0)) out.push({t:'v',d:d,v:v}); });
+  });
+  return out;
+}
+function openDrink(d, varName){
+  var bar=document.getElementById('view-bar');
+  if(bar&&bar.classList.contains('hidden')){ var nb=document.getElementById('nav-bar'); if(nb) nb.click(); }
+  var wrap=document.getElementById('cardwrap-'+d.sec)||document.getElementById('coll-card');
+  if(!wrap) return;
+  openCard(d, wrap);
+  setTimeout(function(){
+    var card=wrap.querySelector('.card'); if(!card) return;
+    if(varName){ var vs=card.querySelector('.vars'); if(vs){ vs.classList.add('open'); vs.scrollIntoView({behavior:'smooth',block:'center'}); return; } }
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  }, 40);
+}
+var form=document.getElementById('ckq-form'), input=document.getElementById('ckq'),
+    resEl=document.getElementById('ckq-res'), msgEl=document.getElementById('ckq-msg');
+function showMsg(t){ if(!msgEl) return; if(t){ msgEl.textContent=t; msgEl.hidden=false; } else { msgEl.hidden=true; msgEl.textContent=''; } }
+function renderResults(list){
+  resEl.innerHTML='';
+  list.forEach(function(m){
+    var b=document.createElement('button'); b.type='button';
+    b.textContent=(m.t==='d'? m.d.name : m.v.name);
+    if(m.t==='v'){ var tag=document.createElement('span'); tag.className='vtag'; tag.textContent=T('varOf', m.d.name); b.appendChild(tag); }
+    b.addEventListener('click', function(){ openDrink(m.d, m.t==='v'? m.v.name : null); });
+    resEl.appendChild(b);
+  });
+}
+function doSearch(submitted){
+  var q=input.value.replace(/\s+/g,' ').trim();
+  if(!q){ renderResults([]); showMsg(''); return; }
+  var list=findMatches(q);
+  renderResults(list);
+  if(list.length){ showMsg(list.length+' \u00B7 '+T('resultsLab')); }
+  else if(submitted && norm(q).length>=2){ reqRecord(q); showMsg(T('notFound', q)); }
+  else showMsg('');
+}
+if(form) form.addEventListener('submit', function(ev){ ev.preventDefault(); doSearch(true); });
+if(input) input.addEventListener('input', function(){ doSearch(false); });
+if(input){ input.placeholder=T('searchPh'); input.setAttribute('aria-label', T('searchBtn')); }
+var goBtn=document.getElementById('ckq-go'); if(goBtn) goBtn.textContent=T('searchBtn');
+/* ---- per-card variation request ---- */
+function addVarReq(card, makeBtn){
+  if(card.querySelector('.varreq')) return;
+  var id=makeBtn.getAttribute('data-make'); var d=drinkById(id); if(!d) return;
+  var box=document.createElement('div'); box.className='varreq';
+  box.innerHTML='<div class="vlab"></div><div class="varreq-row"><input type="text" enterkeyhint="send"><button type="button"></button></div><p class="varreq-msg" hidden></p>';
+  box.querySelector('.vlab').textContent=T('varLab');
+  var inp=box.querySelector('input'); inp.placeholder=T('varPh'); inp.setAttribute('aria-label', T('varLab'));
+  var btn=box.querySelector('button'); btn.textContent=T('varBtn');
+  var msg=box.querySelector('.varreq-msg');
+  function submit(){
+    var name=inp.value.replace(/\s+/g,' ').trim(); if(!name) return;
+    var nn=norm(name), exists=(d.vars||[]).some(function(v){ return norm(v.name)===nn||norm(v.id.replace(/-/g,' '))===nn; });
+    msg.hidden=false;
+    if(exists){ msg.textContent=T('varExists'); return; }
+    reqRecord(name, d.id); msg.textContent=T('varAdded', name); inp.value='';
+  }
+  btn.addEventListener('click', submit);
+  inp.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); submit(); } });
+  card.insertBefore(box, makeBtn);
+}
+if(window.MutationObserver){
+  var mo=new MutationObserver(function(){
+    var mbs=document.querySelectorAll('.card .makebtn');
+    for(var i=0;i<mbs.length;i++){ var card=mbs[i].closest? mbs[i].closest('.card') : null; if(card) addVarReq(card, mbs[i]); }
+  });
+  mo.observe(document.body, {childList:true, subtree:true});
+}
+renderReq();
 })();
 </script>
 </body>
