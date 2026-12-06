@@ -929,6 +929,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 <script src="assets/library-i18n-1.js"></script>
 <script src="assets/library-i18n-2.js"></script>
 <script src="assets/library-i18n-3.js"></script>
+<script src="assets/brain-shell-data.js"></script>
 <script>
 /* ================= ARCADE module 23 — library engine (verbatim) ================= */
 
@@ -2340,6 +2341,14 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   function buildShell() {
     shellMesh = null;
     if (!centroids) return;
+    /* Model swap (2026-12-06): when the sampled real-scan shell data
+       is present (assets/brain-shell-data.js — a 5,000-direction
+       heightfield ray-cast from the actual "Anatomical Human Brain"
+       GLB by Mox3DModels, CC-BY), build the shell from it instead of
+       the procedural field. The field remains the fallback and still
+       drives node placement. */
+    var RD = (typeof window !== "undefined" && window.__SHELL_DATA__ && window.__SHELL_DATA__.pos && window.__SHELL_DATA__.tris) ? window.__SHELL_DATA__ : null;
+    if (RD) { buildShellFromData(RD); return; }
     var nv = SH_LAT * SH_LON;
     var pos = new Float32Array(nv * 3), nrm = new Float32Array(nv * 3), col = new Float32Array(nv * 3);
     var fold = new Float32Array(nv); /* BN-398: per-vertex fold height, drives sulcus AO + sheen variation */
@@ -2451,6 +2460,73 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     for (var fvi = 0; fvi < nv; fvi++) { if (fold[fvi] < fMin) fMin = fold[fvi]; if (fold[fvi] > fMax) fMax = fold[fvi]; }
     shellMesh = { nv: nv, nf: nf, pos: pos, nrm: nrm, faces: faces, fcol: fcol, fold: fold, foldMin: fMin, foldMax: fMax, col: col, vsh: vsh, vr: new Float32Array(nv * 3), sx: new Float32Array(nv), sy: new Float32Array(nv), sd: new Float32Array(nv), snz: new Float32Array(nv), ssh: new Float32Array(nv), sadd: new Float32Array(nv * 3), order: [] };
   }
+  /* Real-scan shell: geometry comes from RD (positions / triangles /
+     per-vertex fold sampled from the scanned mesh); colours, face
+     sulcus factor and vertex shading reuse exactly the procedural
+     path's math so both shells present identically. Triangles are
+     stored as degenerate quads (a,b,c,c) for the shared painter. */
+  function buildShellFromData(RD) {
+    var nv = RD.pos.length / 3, nf = RD.tris.length / 3;
+    var pos = new Float32Array(RD.pos), fold = new Float32Array(RD.fold);
+    var col = new Float32Array(nv * 3), nrm = new Float32Array(nv * 3);
+    var faces = new Int32Array(nf * 4);
+    var vi, g, ch, fi;
+    for (vi = 0; vi < nv; vi++) {
+      var b1 = 1e18, b2 = 1e18, g1 = 0, g2 = 0;
+      for (g = 0; g < NS; g++) {
+        var dx = pos[vi * 3] - centroids[g][0], dy = pos[vi * 3 + 1] - centroids[g][1], dz = pos[vi * 3 + 2] - centroids[g][2];
+        var dd = dx * dx + dy * dy + dz * dz;
+        if (dd < b1) { b2 = b1; g2 = g1; b1 = dd; g1 = g; } else if (dd < b2) { b2 = dd; g2 = g; }
+      }
+      var tB = Math.max(0, Math.min(1, (Math.sqrt(b2) - Math.sqrt(b1)) / (0.35 * Math.sqrt(b1) + 1e-6)));
+      var mixB = (1 - tB) * 0.5;
+      var f = fold[vi];
+      var shade = 0.34 + 0.66 * shSmooth01((f - 0.10) / 0.60);
+      for (ch = 0; ch < 3; ch++) {
+        var cc = shelfRgb[g1][ch] * (1 - mixB) + shelfRgb[g2][ch] * mixB;
+        cc = cc + (235 - cc) * 0.16;
+        var warm = ch === 0 ? 216 : (ch === 1 ? 118 : 104);
+        cc = cc * 0.88 + warm * 0.12;
+        col[vi * 3 + ch] = cc * shade;
+      }
+      var mot = 0.93 + 0.14 * shNoise(pos[vi * 3] * 0.035 + 40, pos[vi * 3 + 1] * 0.035, pos[vi * 3 + 2] * 0.035);
+      col[vi * 3] *= mot; col[vi * 3 + 1] *= mot; col[vi * 3 + 2] *= mot * 0.99;
+    }
+    var acc = new Float32Array(nv * 3);
+    for (fi = 0; fi < nf; fi++) {
+      var a = RD.tris[fi * 3], b = RD.tris[fi * 3 + 1], c = RD.tris[fi * 3 + 2];
+      faces[fi * 4] = a; faces[fi * 4 + 1] = b; faces[fi * 4 + 2] = c; faces[fi * 4 + 3] = c;
+      var ax = pos[b * 3] - pos[a * 3], ay = pos[b * 3 + 1] - pos[a * 3 + 1], az = pos[b * 3 + 2] - pos[a * 3 + 2];
+      var bx = pos[c * 3] - pos[a * 3], by = pos[c * 3 + 1] - pos[a * 3 + 1], bz = pos[c * 3 + 2] - pos[a * 3 + 2];
+      var nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+      acc[a * 3] += nx; acc[a * 3 + 1] += ny; acc[a * 3 + 2] += nz;
+      acc[b * 3] += nx; acc[b * 3 + 1] += ny; acc[b * 3 + 2] += nz;
+      acc[c * 3] += nx; acc[c * 3 + 1] += ny; acc[c * 3 + 2] += nz;
+    }
+    for (vi = 0; vi < nv; vi++) {
+      var nl = Math.sqrt(acc[vi * 3] * acc[vi * 3] + acc[vi * 3 + 1] * acc[vi * 3 + 1] + acc[vi * 3 + 2] * acc[vi * 3 + 2]) || 1;
+      nrm[vi * 3] = acc[vi * 3] / nl; nrm[vi * 3 + 1] = acc[vi * 3 + 1] / nl; nrm[vi * 3 + 2] = acc[vi * 3 + 2] / nl;
+    }
+    var fcol = new Float32Array(nf * 3), ffac = new Float32Array(nf);
+    for (fi = 0; fi < nf; fi++) {
+      var q0 = faces[fi * 4], q1 = faces[fi * 4 + 1], q2 = faces[fi * 4 + 2];
+      var fm = (fold[q0] + fold[q1] + fold[q2]) / 3;
+      var fv = (Math.abs(fold[q0] - fm) + Math.abs(fold[q1] - fm) + Math.abs(fold[q2] - fm)) / 3;
+      var ff = 1 - Math.min(0.46, fv * 3.0);
+      ffac[fi] = ff;
+      for (var ch3 = 0; ch3 < 3; ch3++) fcol[fi * 3 + ch3] = (col[q0 * 3 + ch3] + col[q1 * 3 + ch3] + col[q2 * 3 + ch3]) / 3 * ff;
+    }
+    var vsh = new Float32Array(nv), vcnt = new Float32Array(nv);
+    for (fi = 0; fi < nf; fi++) {
+      var r0 = faces[fi * 4], r1 = faces[fi * 4 + 1], r2 = faces[fi * 4 + 2];
+      vsh[r0] += ffac[fi]; vsh[r1] += ffac[fi]; vsh[r2] += ffac[fi];
+      vcnt[r0]++; vcnt[r1]++; vcnt[r2]++;
+    }
+    for (vi = 0; vi < nv; vi++) vsh[vi] = vcnt[vi] ? vsh[vi] / vcnt[vi] : 1;
+    var fMin = 1, fMax = 0;
+    for (vi = 0; vi < nv; vi++) { if (fold[vi] < fMin) fMin = fold[vi]; if (fold[vi] > fMax) fMax = fold[vi]; }
+    shellMesh = { nv: nv, nf: nf, pos: pos, nrm: nrm, faces: faces, fcol: fcol, fold: fold, foldMin: fMin, foldMax: fMax, col: col, vsh: vsh, real: true, vr: new Float32Array(nv * 3), sx: new Float32Array(nv), sy: new Float32Array(nv), sd: new Float32Array(nv), snz: new Float32Array(nv), ssh: new Float32Array(nv), sadd: new Float32Array(nv * 3), order: [] };
+  }
   var SH_P = { x: 0, y: 0, s: 1, depth: 0 };
   /* Shell render (BN-545 restored the paths the 2026-12-01 pass
      removed): ghost draws here at alpha ~0.35 over the dust and
@@ -2537,7 +2613,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
        alpha is fresnel-shaped (silhouette firmer, facing centre
        clearer) so the shell reads as a glassy volume and the nodes
        stay legible; solid keeps the flat shellAlpha. */
-    var SUB = 2, GN = SUB + 1;
+    var SUB = m.real ? 1 : 2, GN = SUB + 1;
     var gx = new Float32Array(GN * GN), gy = new Float32Array(GN * GN), gf = new Float32Array(GN * GN);
     var gr = new Float32Array(GN * GN), gg2 = new Float32Array(GN * GN), gb = new Float32Array(GN * GN);
     var ghost = shellMode !== "solid";
@@ -4284,7 +4360,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   window.__bn433 = {
     marker: "bn433-1",
     shapeBase: "bn433-glb-profile",
-    source: { model: "Anatomical Human Brain", author: "Mox3DModels", license: "CC-BY", via: "Sketchfab", glb: "exports/brain/brain_web.glb", glbBytes: 5016968, faces: 74997, verts: 100094, bboxM: [0.1107, 0.1399, 0.1526], sulciCompleted: "2026-11-28" },
+    source: { model: "Anatomical Human Brain", author: "Mox3DModels", license: "CC-BY", via: "Sketchfab", glb: "exports/brain/brain_web.glb", glbBytes: 5016968, faces: 74997, verts: 100094, bboxM: [0.1107, 0.1399, 0.1526], sulciCompleted: "2026-11-28", shellRuntime: "2026-12-06 model swap: assets/brain-shell-data.js = 5,000-direction outside-in ray-cast heightfield of the actual GLB cerebrum (cerebellum/brainstem cut, opening capped), fold = signed displacement from Taubin-smoothed self on the full-res scan, rank-mapped to the previous shell's fold distribution" },
     profile: { t: BN433_T, w: BN433_W, top: BN433_TOP },
     cerebellum: { centerM: [-0.0004, 0.0305, -0.052], spansM: [0.0819, 0.0289, 0.034], renderedAs: "neurons (BN-398 design)" },
     runtimeGlbLoaded: false
@@ -4310,7 +4386,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, openFull: expandFull, closeFull: closeFull,
     getConnections: function (i) { return { main: (adj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }), word: (wordAdj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }) }; },
     setAngles: function (yaw, pitch, roll) { oriQ = qFromEuler(yaw, pitch, roll || 0); camAnim = null; stopGlide(); },
-    getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: shellMode, alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "realism-2026-12-06", shapeBase: "bn433-glb-profile", lat: SH_LAT, lon: SH_LON, foldOctaves: 4, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+hemi-ambient+cool-fill+rim+spec-crown+clearcoat-sheen+sss-warm", shading: "gouraud-2x2+fresnel-ghost-alpha", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
+    getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: shellMode, alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "modelswap-2026-12-06", shapeBase: "mox3d-glb-heightfield", lat: SH_LAT, lon: SH_LON, foldOctaves: 4, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+hemi-ambient+cool-fill+rim+spec-crown+clearcoat-sheen+sss-warm", shading: "gouraud-2x2+fresnel-ghost-alpha", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
     getReader: function () { return { hist: readerHist.length, savedScroll: savedListScroll }; },
     getFraming: function () {
       if (!dataReady) return null;
