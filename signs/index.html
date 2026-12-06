@@ -2151,5 +2151,235 @@ window.__SIGNS_I18N__ = {"ko": {"finger": {"A":"엄지는 주먹 옆에 세워 �
 </script>
 <!-- /LANG-SNIPPET v1 -->
 
+<!-- BGM-SNIPPET v1 (2026-12-05, Ryuichi order): the STUDIO BGM mini deck
+     for room pages. A small vinyl-record button fixed at the TOP-RIGHT of
+     every room page (opposite the language / back pills at the top-left);
+     it spins only while the BGM is really playing. Tapping it opens a
+     control panel: play / pause, stop, prev / next, volume, sleep timer.
+     Playback state (track, position, volume, mood, sleep deadline) is
+     shared with the portal deck through localStorage "studio-bgm-v1",
+     so the music picks up where it left off across rooms. Autoplay
+     limits mean a page load may need one tap to resume — the button
+     pulses in that case rather than faking playback.
+     Include right before </body>, after the LANG-SNIPPET block.
+     Track files resolve against window.__BGM_BASE__ (default
+     "../portal-bgm/", right for pages one directory deep). -->
+<style>
+#bgmBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);z-index:100003;width:46px;height:46px;border-radius:50%;border:1px solid rgba(237,232,220,.35);padding:0;cursor:pointer;background:repeating-radial-gradient(circle at 50% 50%,#101116 0 1.6px,#1B1C22 1.6px 3.2px);box-shadow:0 4px 16px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+#bgmBtn .bgm-disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 6px,rgba(237,232,220,.05) 6px 6.8px,rgba(0,0,0,0) 6.8px 11px)}
+#bgmBtn.spinning .bgm-disc{animation:bgmspin 1.8s linear infinite}
+#bgmBtn .bgm-label{position:relative;width:19px;height:19px;border-radius:50%;background:#FF3B30;color:#14100C;font:800 6.4px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;text-align:center}
+#bgmBtn .bgm-label::after{content:"";position:absolute;left:50%;top:50%;width:3.6px;height:3.6px;margin:-1.8px 0 0 -1.8px;border-radius:50%;background:#0B0C0E}
+#bgmBtn.tone-2 .bgm-label{background:#FFB340}#bgmBtn.tone-3 .bgm-label{background:#8FD0C5}#bgmBtn.tone-4 .bgm-label{background:#E8C476}#bgmBtn.tone-5 .bgm-label{background:#B9A7E6}
+#bgmBtn.resume-ready{animation:bgmpulse 1.6s ease-in-out infinite}
+@keyframes bgmspin{to{transform:rotate(360deg)}}
+@keyframes bgmpulse{0%,100%{box-shadow:0 4px 16px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 5px rgba(255,59,48,.35),0 4px 16px rgba(0,0,0,.45)}}
+#bgmPanel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);right:calc(env(safe-area-inset-right,0px) + 12px);z-index:100003;width:248px;max-width:calc(100vw - 24px);border-radius:14px;border:1px solid rgba(237,232,220,.28);background:rgba(13,13,17,.92);color:#EDE8DC;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 38px rgba(0,0,0,.5);padding:12px 13px 11px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+#bgmPanel[hidden]{display:none}
+#bgmPanel .bp-title{font-size:11.5px;font-weight:800;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bgmPanel .bp-state{font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#A79F8E;margin-top:3px}
+#bgmPanel .bp-row{display:flex;align-items:center;gap:6px;margin-top:10px}
+#bgmPanel .bp-btn{flex:1;min-height:36px;border-radius:9px;border:1px solid rgba(237,232,220,.3);background:rgba(237,232,220,.06);color:#EDE8DC;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#bgmPanel .bp-btn:active{background:rgba(237,232,220,.16)}
+#bgmPanel .bp-btn.main{border-color:rgba(255,59,48,.65);color:#FF6B62;font-size:15px}
+#bgmPanel .bp-vol{display:flex;align-items:center;gap:8px;margin-top:11px}
+#bgmPanel .bp-vol span{font-size:9px;font-weight:700;letter-spacing:.2em;color:#A79F8E}
+#bgmPanel .bp-vol input{flex:1;accent-color:#FF3B30;height:22px}
+#bgmPanel .bp-sleep{display:flex;align-items:center;gap:8px;margin-top:9px}
+#bgmPanel .bp-sleep button{border-radius:999px;border:1px solid rgba(237,232,220,.3);background:transparent;color:#EDE8DC;font:700 9.5px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.14em;padding:7px 10px;cursor:pointer}
+#bgmPanel .bp-sleep button.on{border-color:#FFB340;color:#FFB340}
+#bgmPanel .bp-sleep span{font-size:9.5px;letter-spacing:.12em;color:#A79F8E}
+#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease,background-color .8s ease}
+body.mood-focus #bgmTint{background:#7FB2FF;opacity:.07}
+body.mood-relax #bgmTint{background:#FF9E57;opacity:.085}
+body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
+@media (prefers-reduced-motion: reduce){#bgmBtn.spinning .bgm-disc{animation-duration:6s}}
+</style>
+<button id="bgmBtn" type="button" aria-label="Studio BGM — open the player" aria-haspopup="true" aria-expanded="false">
+  <span class="bgm-disc" aria-hidden="true"></span>
+  <span class="bgm-label" id="bgmBtnLabel" aria-hidden="true">BGM</span>
+</button>
+<div id="bgmPanel" hidden role="dialog" aria-label="Studio BGM player">
+  <div class="bp-title" id="bgmTitle">TRACK 1 — CHIPTUNE PLAYFUL</div>
+  <div class="bp-state" id="bgmState">STOPPED</div>
+  <div class="bp-row">
+    <button class="bp-btn" id="bgmPrev" type="button" aria-label="Previous track">&#9198;</button>
+    <button class="bp-btn main" id="bgmPlay" type="button" aria-label="Play or pause">&#9654;</button>
+    <button class="bp-btn" id="bgmStop" type="button" aria-label="Stop">&#9632;</button>
+    <button class="bp-btn" id="bgmNext" type="button" aria-label="Next track">&#9197;</button>
+  </div>
+  <div class="bp-vol"><span>VOL</span><input id="bgmVol" type="range" min="0" max="100" step="1" value="85" aria-label="Volume"></div>
+  <div class="bp-sleep"><button id="bgmSleep" type="button">SLEEP OFF</button><span id="bgmSleepNote"></span></div>
+</div>
+<div id="bgmTint" aria-hidden="true"></div>
+<script>
+(function(){
+  try{
+    var KEY = "studio-bgm-v1";
+    var BASE = window.__BGM_BASE__ || "../portal-bgm/";
+    var TRACKS = [
+      { file: "track1-chiptune.mp3",   title: "CHIPTUNE PLAYFUL",    short: "CHIPTUNE",   tone: "tone-1" },
+      { file: "track2-funk.mp3",       title: "FUNK UPBEAT",         short: "FUNK",       tone: "tone-2" },
+      { file: "track3-ambient.mp3",    title: "WONDER AMBIENT",      short: "AMBIENT",    tone: "tone-3" },
+      { file: "track4-bossa.mp3",      title: "CAFE BOSSA",          short: "BOSSA",      tone: "tone-4" },
+      { file: "track5-orchestral.mp3", title: "ORCHESTRAL ADVENTURE", short: "ORCHESTRAL", tone: "tone-5" }
+    ];
+    function load(){
+      try{ var s = JSON.parse(localStorage.getItem(KEY) || "null"); if(s && typeof s === "object") return s; }catch(e){}
+      return {};
+    }
+    function save(){
+      S.pos = el ? el.currentTime || 0 : (S.pos || 0);
+      S.track = cur; S.vol = vol; S.playing = playing; S.mood = mood; S.sleepEndsAt = sleepEndsAt; S.ts = Date.now();
+      try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+    }
+    var S = load();
+    var cur = (typeof S.track === "number" && S.track >= 0 && S.track < TRACKS.length) ? S.track : 0;
+    var vol = (typeof S.vol === "number") ? Math.min(1, Math.max(0, S.vol)) : 0.85;
+    var mood = S.mood || "";
+    var sleepEndsAt = S.sleepEndsAt || 0;
+    var playing = false, needTap = false, fadeTimer = null;
+
+    var btn = document.getElementById("bgmBtn");
+    var btnLabel = document.getElementById("bgmBtnLabel");
+    var panel = document.getElementById("bgmPanel");
+    var titleEl = document.getElementById("bgmTitle");
+    var stateEl = document.getElementById("bgmState");
+    var playBtn = document.getElementById("bgmPlay");
+    var volEl = document.getElementById("bgmVol");
+    var sleepBtn = document.getElementById("bgmSleep");
+    var sleepNote = document.getElementById("bgmSleepNote");
+    if(!btn || !panel) return;
+
+    var el = new Audio();
+    el.loop = true; el.preload = "auto"; el.src = BASE + TRACKS[cur].file;
+    el.volume = vol;
+    try{ el.preservesPitch = false; }catch(e){}
+    if(typeof S.pos === "number" && S.pos > 1){
+      var seekPos = S.pos;
+      el.addEventListener("loadedmetadata", function(){ try{ el.currentTime = seekPos; }catch(e){} }, { once: true });
+    }
+
+    function applyMood(){
+      document.body.classList.remove("mood-focus", "mood-relax", "mood-work");
+      if(mood) document.body.classList.add("mood-" + mood);
+    }
+    function fmtClock(ms){
+      var s = Math.max(0, Math.round(ms / 1000));
+      return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+    }
+    function refresh(){
+      var t = TRACKS[cur];
+      btn.className = t.tone + (playing ? " spinning" : "") + (needTap ? " resume-ready" : "");
+      btn.id = "bgmBtn";
+      btnLabel.textContent = t.short.slice(0, 3);
+      titleEl.textContent = "TRACK " + (cur + 1) + " — " + t.title;
+      stateEl.textContent = needTap ? "TAP TO RESUME" : (playing ? "NOW PLAYING · " + t.short : (el.currentTime > 0.5 ? "PAUSED" : "STOPPED"));
+      playBtn.innerHTML = playing ? "&#10073;&#10073;" : "&#9654;";
+      if(document.activeElement !== volEl) volEl.value = Math.round(vol * 100);
+      if(sleepEndsAt > Date.now()){
+        sleepBtn.textContent = "SLEEP " + fmtClock(sleepEndsAt - Date.now());
+        sleepBtn.classList.add("on");
+        sleepNote.textContent = "then the music fades out";
+      } else {
+        sleepBtn.textContent = "SLEEP OFF";
+        sleepBtn.classList.remove("on");
+        sleepNote.textContent = "";
+      }
+    }
+    function rampTo(target, done){
+      if(fadeTimer) clearInterval(fadeTimer);
+      var step = (target - el.volume) / 14;
+      if(Math.abs(step) < 0.004){ el.volume = target; if(done) done(); return; }
+      fadeTimer = setInterval(function(){
+        var v = el.volume + step;
+        if((step > 0 && v >= target) || (step < 0 && v <= target)){ v = target; clearInterval(fadeTimer); fadeTimer = null; if(done) done(); }
+        el.volume = Math.min(1, Math.max(0, v));
+      }, 30);
+    }
+    function play(){
+      var p = el.play();
+      if(p && p.catch) p.catch(function(){ needTap = true; playing = false; refresh(); save(); });
+      playing = true; needTap = false;
+      el.volume = vol;
+      refresh(); save();
+    }
+    function pausePlayback(){
+      rampTo(0, function(){ el.pause(); el.volume = vol; });
+      playing = false; refresh(); save();
+    }
+    function stopPlayback(){
+      rampTo(0, function(){ el.pause(); try{ el.currentTime = 0; }catch(e){} el.volume = vol; refresh(); });
+      playing = false; refresh(); save();
+    }
+    function select(n, keepPos){
+      cur = ((n % TRACKS.length) + TRACKS.length) % TRACKS.length;
+      el.src = BASE + TRACKS[cur].file;
+      if(!keepPos){ try{ el.currentTime = 0; }catch(e){} }
+      if(playing) play(); else refresh();
+      save();
+    }
+    btn.addEventListener("click", function(){
+      if(panel.hidden){ panel.hidden = false; btn.setAttribute("aria-expanded", "true"); if(needTap) play(); }
+      else { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+      refresh();
+    });
+    document.addEventListener("pointerdown", function(e){
+      if(!panel.hidden && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)){
+        panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && !panel.hidden){ panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    });
+    playBtn.addEventListener("click", function(){ if(playing) pausePlayback(); else play(); });
+    document.getElementById("bgmStop").addEventListener("click", stopPlayback);
+    document.getElementById("bgmPrev").addEventListener("click", function(){ select(cur - 1); });
+    document.getElementById("bgmNext").addEventListener("click", function(){ select(cur + 1); });
+    volEl.addEventListener("input", function(){
+      vol = volEl.value / 100;
+      if(!fadeTimer) el.volume = vol;
+      save();
+    });
+    var SLEEP_STEPS = [0, 15, 30, 45, 60];
+    sleepBtn.addEventListener("click", function(){
+      var remain = sleepEndsAt > Date.now() ? Math.round((sleepEndsAt - Date.now()) / 60000) : 0;
+      var idx = 0;
+      for(var i = 0; i < SLEEP_STEPS.length; i++) if(Math.abs(SLEEP_STEPS[i] - remain) <= 7) idx = i;
+      idx = (idx + 1) % SLEEP_STEPS.length;
+      sleepEndsAt = SLEEP_STEPS[idx] ? Date.now() + SLEEP_STEPS[idx] * 60000 : 0;
+      refresh(); save();
+    });
+    el.addEventListener("error", function(){
+      /* a missing file must not spin forever: advance once, then rest */
+      if(playing){ select(cur + 1); }
+    });
+    setInterval(function(){
+      if(sleepEndsAt){
+        if(Date.now() >= sleepEndsAt){
+          sleepEndsAt = 0;
+          if(playing) stopPlayback(); else refresh();
+          save();
+        } else if(playing && sleepEndsAt - Date.now() < 12000){
+          el.volume = vol * Math.max(0, (sleepEndsAt - Date.now()) / 12000);
+        }
+      }
+      if(playing) save();
+      refresh();
+    }, 1000);
+    window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", function(){ if(document.hidden) save(); });
+
+    applyMood();
+    refresh();
+    if(S.playing){ play(); }   /* resumes if the browser allows it; otherwise the button pulses for one tap */
+    window.__bgm = { state: function(){
+      return { track: cur, playing: playing, needTap: needTap, pos: Math.round((el.currentTime || 0) * 10) / 10,
+               vol: vol, mood: mood, sleepEndsAt: sleepEndsAt, src: el.src, paused: el.paused };
+    }, play: play, pause: pausePlayback, select: select };
+  }catch(e){ /* the mini deck is a guest — never break the room */ }
+})();
+</script>
+
 </body>
 </html>
