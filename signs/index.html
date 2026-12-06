@@ -277,7 +277,7 @@ body{padding-top:0}
   STUDIO
 </a>
   <div class="brand">
-    <svg width="26" height="31" viewBox="0 0 52 62" aria-hidden="true"><g fill="#EDE8DC"><rect x="6" y="14" width="7.5" height="22" rx="3.75"/><rect x="15.5" y="7" width="7.5" height="29" rx="3.75"/><rect x="25" y="10" width="7.5" height="26" rx="3.75"/><rect x="34.5" y="16" width="7.5" height="20" rx="3.75"/><path d="M6 32 h36 v12 a14 14 0 0 1 -14 14 h-6 a16 16 0 0 1 -16 -16 z"/><rect x="0" y="34" width="8" height="17" rx="4" transform="rotate(38 4 42)"/></g></svg>
+    <svg width="26" height="31" viewBox="0 0 52 62" aria-hidden="true"><g fill="#EDE8DC" transform="translate(26 34)"><path d="M-10 16 C-14 16 -16.5 12 -17 5 L-17 -2 C-21 -3.5 -24.5 -7.5 -25 -12.5 C-25.3 -16 -22 -17.5 -20.3 -14.8 C-18.3 -11.5 -16.8 -8.5 -16 -5.5 L-15.5 -21 C-15.5 -27 -14 -30 -11.8 -30 C-9.6 -30 -8.5 -27 -8.5 -22 L-8.2 -13.5 C-7.5 -20 -6.8 -28 -4 -30.5 C-1.5 -32.8 1 -31 1.2 -25 L1 -14 C1.8 -20 2.8 -27 5 -28.5 C7.5 -30 9.2 -27.5 9.2 -22 L9 -13.5 C9.8 -18 11.2 -22.5 13.5 -23 C16 -23.5 17.2 -21 17.2 -16 L17 4 C16.8 10 14.5 15 10.5 16 Z"/></g></svg>
     HANDS <span class="e">STUDIO E</span>
   </div>
   <div class="tabs" role="tablist" aria-label="Sections">
@@ -374,7 +374,7 @@ body{padding-top:0}
 <header>
   <div class="kicker">STUDIO <span class="dot">E</span> · SIGN LANGUAGE · <span lang="ja">手話の部屋</span></div>
   <h1>HANDS
-    <svg class="hand-glyph" width="52" height="62" viewBox="0 0 52 62" aria-hidden="true"><g fill="#EDE8DC"><rect x="6" y="14" width="7.5" height="22" rx="3.75"/><rect x="15.5" y="7" width="7.5" height="29" rx="3.75"/><rect x="25" y="10" width="7.5" height="26" rx="3.75"/><rect x="34.5" y="16" width="7.5" height="20" rx="3.75"/><path d="M6 32 h36 v12 a14 14 0 0 1 -14 14 h-6 a16 16 0 0 1 -16 -16 z"/><rect x="0" y="34" width="8" height="17" rx="4" transform="rotate(38 4 42)"/></g></svg>
+    <svg class="hand-glyph" width="52" height="62" viewBox="0 0 52 62" aria-hidden="true"><g fill="#EDE8DC" transform="translate(26 34)"><path d="M-10 16 C-14 16 -16.5 12 -17 5 L-17 -2 C-21 -3.5 -24.5 -7.5 -25 -12.5 C-25.3 -16 -22 -17.5 -20.3 -14.8 C-18.3 -11.5 -16.8 -8.5 -16 -5.5 L-15.5 -21 C-15.5 -27 -14 -30 -11.8 -30 C-9.6 -30 -8.5 -27 -8.5 -22 L-8.2 -13.5 C-7.5 -20 -6.8 -28 -4 -30.5 C-1.5 -32.8 1 -31 1.2 -25 L1 -14 C1.8 -20 2.8 -27 5 -28.5 C7.5 -30 9.2 -27.5 9.2 -22 L9 -13.5 C9.8 -18 11.2 -22.5 13.5 -23 C16 -23.5 17.2 -21 17.2 -16 L17 4 C16.8 10 14.5 15 10.5 16 Z"/></g></svg>
   </h1>
   <p class="lede">Fifty famous ASL signs, each with a diagram and a breakdown — the <b>handshape</b>, where it happens (<b>location</b>), and how it moves (<b>movement</b>). Each sign also carries its ASL gloss, the written form signers use. Plus three guests: the same “thank you” in <b>JSL</b>, <b>BSL</b> and <b>LSF</b> — because sign language is not one language.
     <span class="ja" lang="ja">有名なASL（アメリカ手話）のサイン50個に、模式図と「手の形・位置・動き」の分解説明を付けました。各サインにはASLのグロス（手話の表記法）と日本語の意味つき。あとから追加していける作りになっています。加えて、日本手話（JSL）・イギリス手話（BSL）・フランス手話（LSF）の「ありがとう」3件も収録——手話は世界共通ではありません。</span>
@@ -435,42 +435,34 @@ function glyph(name, mode){
   var fill = mode===0 ? "#E8A33D" : (mode===2 ? "#26272E" : "none");
   var stroke = mode===0 ? "none" : (mode===2 ? "#A79F8E" : "#E8A33D");
   var sw = mode===1 ? 2.4 : 1.8;
-  var seam = 'stroke="rgba(11,12,14,.35)" stroke-width="1.4" fill="none"';
-  var open = '<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'">';
+  var seam = mode===1 ? "" : 'stroke="rgba(11,12,14,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"';
+  var open = '<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round">';
+  var P = {
+    palm: "M-10 16 C-14 16 -16.5 12 -17 5 L-17 -2 C-21 -3.5 -24.5 -7.5 -25 -12.5 C-25.3 -16 -22 -17.5 -20.3 -14.8 C-18.3 -11.5 -16.8 -8.5 -16 -5.5 L-15.5 -21 C-15.5 -27 -14 -30 -11.8 -30 C-9.6 -30 -8.5 -27 -8.5 -22 L-8.2 -13.5 C-7.5 -20 -6.8 -28 -4 -30.5 C-1.5 -32.8 1 -31 1.2 -25 L1 -14 C1.8 -20 2.8 -27 5 -28.5 C7.5 -30 9.2 -27.5 9.2 -22 L9 -13.5 C9.8 -18 11.2 -22.5 13.5 -23 C16 -23.5 17.2 -21 17.2 -16 L17 4 C16.8 10 14.5 15 10.5 16 Z",
+    claw: "M-10 16 C-14 16 -16.5 12 -17 5 L-17 -2 C-21 -3.5 -24.5 -7.5 -25 -12.5 C-25.3 -16 -22 -17.5 -20.3 -14.8 C-18.3 -11.5 -16.8 -8.5 -16 -5.5 L-15.5 -13 C-15.8 -19 -14 -22.5 -11 -22.5 C-8 -22.5 -7.2 -18 -8.2 -12.8 C-8.6 -10 -7.5 -8.5 -6.2 -9.5 C-5.5 -15 -4.8 -21 -1.5 -22 C1.8 -22.8 3 -18.5 2 -13 C1.6 -10.5 3 -9 4.2 -10.2 C5 -15 5.8 -20 8.5 -20.5 C11.2 -21 12.2 -17 11.2 -12.5 C10.8 -10.2 12 -8.8 13 -9.8 C13.8 -14 14.5 -18 16 -18 C17.8 -18 18.2 -14.5 17.8 -11 L17 4 C16.8 10 14.5 15 10.5 16 Z",
+    fist: "M-9 15 C-13.5 14.5 -15 9 -15 3 C-18.5 1.5 -19.5 -3 -17.5 -7.5 C-16 -11 -12.5 -11.5 -11 -8 C-9.5 -12.5 -6 -13.5 -4.8 -10.5 C-3.8 -13.8 -0.5 -14.2 0.8 -11 C1.8 -14 5 -13.8 6 -11 C7.2 -13.2 10.5 -12.5 11.8 -9.5 C13.5 -6 14.5 -1 14.2 5 C14 11 11.5 14.5 7 15 C2 16 -4 16 -9 15 Z",
+    index:"M-7 15 C-11 14.5 -12.5 9 -12.5 4 C-15.5 2.5 -16 -2 -13.5 -4.5 C-11.5 -6.5 -9.5 -6 -8.5 -5 L-8 -24 C-8 -29.5 -5.5 -32 -3.8 -30.5 C-2 -29 -1.8 -25 -1.8 -20 L-1.5 -6 C0 -9.5 3 -10.5 4.5 -7.5 C6 -10 9.5 -9.5 10.8 -6.5 C12.5 -3.5 13 2 12.5 7 C12 12 9.5 14.5 6 15 C2 15.8 -3 15.8 -7 15 Z",
+    yhand:"M-9 14.5 C-13 14 -14.5 9 -14.5 3 C-19 1.5 -23.5 -1 -23 -5.5 C-22.7 -8.8 -18.5 -9.5 -15.8 -6 C-14 -4.5 -13.5 -7 -12.5 -8 C-10 -11 -6.5 -11.5 -5 -8.8 C-3.8 -11.2 -0.5 -11 0.8 -8.5 C2.5 -10.5 5.5 -9.8 6.8 -7 L8 -17 C8.3 -21.5 10 -24 12.3 -23.5 C14.6 -23 15.5 -20 15.3 -15 L14.5 3 C14 9 12 13.5 8 14.5 C3 15.5 -4 15.5 -9 14.5 Z",
+    hook: "M-8 15 C-12.5 14.5 -14 9 -14 3 C-14 0 -13 -3 -11 -5 L-10 -16 C-10 -22 -7.5 -25.5 -4 -25.5 C-0.5 -25.5 1.5 -22.5 0.8 -18.5 C0.3 -15.5 -2 -14 -3.8 -15.5 C-5.5 -16.8 -5.8 -13 -5 -9.5 C-3 -12 0 -12.8 1.5 -10.5 C3 -12.5 6 -12 7.2 -9.8 C9 -11.5 11.5 -9.5 12.2 -6 C13.5 -2 13.8 4 12.8 9 C12 13.5 9 15 5 15.5 C0 16 -4 16 -8 15 Z",
+    hhand:"M-13 12 C-17.5 11 -19.5 5 -19 -1 C-18.6 -6 -15 -9.5 -10.5 -9.5 L14 -8.5 C19 -8.5 22 -6.5 22 -3.8 C22 -1 19.5 0.8 14.5 1 L-8 2 C-6.5 4.5 -6.8 8 -9.5 10.5 C-10.8 11.8 -12 12.2 -13 12 Z",
+    pinch:"M0 17 C-11 17 -15.5 10 -15 1 C-14.6 -7 -9 -16.5 -3.5 -23.5 C-1.5 -26.5 1.5 -26.5 3.5 -23.5 C9 -16.5 14.6 -7 15 1 C15.5 10 11 17 0 17 Z",
+    chand:"M13.5 -18.5 C4 -24.5 -8 -23.5 -15 -15.5 C-22 -7.5 -22 6 -15.5 13.5 C-9.5 20.5 1 22.5 10.5 17.5 L5 8.5 C0.5 11 -5 9.8 -8.2 5.2 C-11.5 0.5 -11.3 -6.5 -8 -11 C-5 -15.2 0.5 -16.8 5.5 -14.5 Z",
+    fhand:"M-10 16 C-14 16 -16 12 -16.5 5 L-16 -3 C-16 -7 -13.5 -9.5 -11 -8.5 C-9 -7.8 -7.5 -9 -6.8 -11 L-6 -24 C-6 -29.5 -3.5 -32 0 -30.5 C3 -29.5 3.2 -24 3 -15 C3.8 -21 5 -26.5 7.5 -27 C10 -27.5 11 -24 10.8 -19 L10.5 -12 C11.2 -16.5 12.5 -20.5 14.5 -20.5 C16.8 -20.5 17.5 -17.5 17.3 -13 L16.8 4 C16.5 10 14 15 10 16 Z"
+  };
   switch(name){
-    case "palm": return open +
-      '<rect x="-19" y="-34" width="7.5" height="22" rx="3.75"/><rect x="-9.5" y="-41" width="7.5" height="29" rx="3.75"/>' +
-      '<rect x="0" y="-38" width="7.5" height="26" rx="3.75"/><rect x="9.5" y="-32" width="7.5" height="20" rx="3.75"/>' +
-      '<path d="M-19 -16 h36 v12 a14 14 0 0 1 -14 14 h-6 a16 16 0 0 1 -16 -16 z"/>' +
-      '<rect x="-25" y="-14" width="8" height="17" rx="4" transform="rotate(38 -21 -6)"/></g>';
-    case "claw": return open +
-      '<rect x="-19" y="-26" width="7.5" height="15" rx="3.75"/><rect x="-9.5" y="-31" width="7.5" height="19" rx="3.75"/>' +
-      '<rect x="0" y="-29" width="7.5" height="17" rx="3.75"/><rect x="9.5" y="-24" width="7.5" height="13" rx="3.75"/>' +
-      '<path d="M-19 -14 h36 v12 a14 14 0 0 1 -14 14 h-6 a16 16 0 0 1 -16 -16 z"/>' +
-      '<rect x="-25" y="-12" width="8" height="15" rx="4" transform="rotate(38 -21 -5)"/></g>';
-    case "pinch": return open +
-      '<rect x="-7" y="13" width="14" height="13" rx="5"/>' +
-      '<path d="M-12 16 C-13 2 -9 -8 -4 -13 C-2 -18 2 -18 4 -13 C9 -8 13 2 12 16 C5 20 -5 20 -12 16 Z"/>' +
-      '<path d="M-4 -11 C-5 -3 -5 5 -4 13" '+seam+'/><path d="M4 -11 C5 -3 5 5 4 13" '+seam+'/></g>';
-    case "fist": return open +
-      '<rect x="-13" y="-14" width="26" height="28" rx="10"/><circle cx="-14" cy="2" r="6"/></g>';
-    case "chand": return '<g fill="none" stroke="'+(mode===2?"#A79F8E":"#E8A33D")+'" stroke-width="'+(mode===1?5.5:7.5)+'" stroke-linecap="round" opacity="'+(mode===1?0.75:1)+'">' +
-      '<path d="M11 -17 A18 18 0 1 0 11 17"/></g>';
-    case "index": return open +
-      '<rect x="-11" y="-6" width="22" height="20" rx="8"/><rect x="-3.5" y="-31" width="7.5" height="27" rx="3.75"/><circle cx="-12" cy="3" r="5"/></g>';
-    case "yhand": return open +
-      '<rect x="-12" y="-12" width="24" height="25" rx="9"/>' +
-      '<rect x="-24" y="-8" width="8" height="16" rx="4" transform="rotate(-38 -20 0)"/>' +
-      '<rect x="13" y="-24" width="7.5" height="17" rx="3.75" transform="rotate(24 17 -15)"/></g>';
-    case "fhand": return open +
-      '<rect x="-11" y="-32" width="7" height="19" rx="3.5"/><rect x="-2" y="-35" width="7" height="22" rx="3.5"/><rect x="7" y="-31" width="7" height="18" rx="3.5"/>' +
-      '<circle cx="-2" cy="-2" r="8"/></g>';
-    case "hook": return open +
-      '<rect x="-12" y="-4" width="24" height="19" rx="8"/>' +
-      '<path d="M0 -4 L0 -16 Q0 -24 8 -23 Q15 -22 13 -14" fill="none" stroke="'+(mode===0?"#E8A33D":(mode===2?"#A79F8E":"#E8A33D"))+'" stroke-width="6" stroke-linecap="round"/></g>';
-    case "hhand": return open +
-      '<rect x="-21" y="-9" width="36" height="7.5" rx="3.75"/><rect x="-21" y="1" width="36" height="7.5" rx="3.75"/>' +
-      '<rect x="-21" y="-11" width="15" height="23" rx="7"/></g>';
+    case "palm": return open + '<path d="'+P.palm+'"/></g>';
+    case "claw": return open + '<path d="'+P.claw+'"/></g>';
+    case "fist": return open + '<path d="'+P.fist+'"/></g>';
+    case "index": return open + '<path d="'+P.index+'"/></g>';
+    case "yhand": return open + '<path d="'+P.yhand+'"/></g>';
+    case "hook": return open + '<path d="'+P.hook+'"/></g>';
+    case "pinch": return open + '<path d="'+P.pinch+'"/>' +
+      '<path d="M-6.5 -3 C-5 -10 -3 -17 -1.2 -22.5" '+seam+'/><path d="M6.5 -3 C5 -10 3 -17 1.2 -22.5" '+seam+'/><path d="M0 -6 C0 -12 0 -18 0 -22.5" '+seam+'/></g>';
+    case "hhand": return open + '<path d="'+P.hhand+'"/><path d="M-8 -3.4 L19.5 -3.6" '+seam+'/></g>';
+    case "chand": return open + '<path d="'+P.chand+'"/>' +
+      '<path d="M8.5 -16 C5.8 -12 5 -8.5 5.4 -4.5" '+seam+'/><path d="M6.8 11.5 C4.6 8.8 3.9 5.8 4.1 2.5" '+seam+'/></g>';
+    case "fhand": return open + '<path d="'+P.fhand+'"/>' +
+      '<circle cx="-11" cy="-20" r="8.5" fill="none" stroke="'+(mode===2?"#A79F8E":"#E8A33D")+'" stroke-width="'+(mode===1?4.5:6.5)+'"/></g>';
   }
   return "";
 }
@@ -1213,39 +1205,77 @@ renderHome();
    ================================================================ */
 function handSVG(cfg){
   var A = "#E8A33D";
+  var seam = 'stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"';
   var s = '<svg viewBox="0 0 100 104" role="img" aria-label="Schematic hand for '+(cfg.label||"")+'">';
   s += '<g transform="rotate('+(cfg.rot||0)+' 50 58)">';
-  /* thumb behind palm for tucked styles */
-  if (cfg.th === "tuck") s += '<rect x="30" y="66" width="9" height="20" rx="4.5" fill="'+A+'" transform="rotate(24 34 76)"/>';
-  /* palm */
-  s += '<rect x="31" y="54" width="38" height="38" rx="11" fill="'+A+'"/>';
-  /* fingers */
-  var xs = [37.5, 47.5, 57.5, 67.5];
-  var baseLen = [34, 38, 34, 26];
-  for (var i=0;i<4;i++){
-    var st = cfg.f[i], cx = xs[i];
-    var spread = (cfg.spread && st===2) ? (i-1.5)*5 : 0;
-    var fx = cx + spread;
-    if (st === 2){
-      s += '<rect x="'+(fx-4)+'" y="'+(58-baseLen[i])+'" width="8" height="'+baseLen[i]+'" rx="4" fill="'+A+'"/>';
-    } else if (st === 1){
-      s += '<rect x="'+(fx-4)+'" y="38" width="8" height="22" rx="4" fill="'+A+'"/>';
-      s += '<rect x="'+(fx-4)+'" y="34" width="15" height="8" rx="4" fill="'+A+'"/>';
-    } else {
-      s += '<rect x="'+(cx-4)+'" y="47" width="8" height="11" rx="4" fill="'+A+'"/>';
+  var xs = [38, 48, 58, 67];
+  var baseLen = [33, 37, 33, 25];
+  var allFolded = cfg.f.every(function(v){ return v===0; });
+  function fingerPath(cx, len){
+    var w = 4.4, top = 56 - len;
+    return 'M'+(cx-w)+' 58 L'+(cx-w)+' '+(top+4)+' Q'+(cx-w)+' '+top+' '+cx+' '+top+' Q'+(cx+w)+' '+top+' '+(cx+w)+' '+(top+4)+' L'+(cx+w)+' 58 Z';
+  }
+  function bentPath(cx, len){
+    var w = 4.6, top = 56 - Math.round(len*0.55);
+    return 'M'+(cx-w)+' 58 L'+(cx-w)+' '+(top+5)+' Q'+(cx-w)+' '+top+' '+cx+' '+top+' Q'+(cx+w)+' '+top+' '+(cx+w)+' '+(top+5)+' L'+(cx+w)+' 58 Z';
+  }
+  function bump(cx){
+    return '<path d="M'+(cx-4.6)+' 55.5 A4.6 4.6 0 0 1 '+(cx+4.6)+' 55.5 Z" fill="'+A+'"/>' +
+           '<path d="M'+(cx-4)+' 64 Q'+cx+' 67 '+(cx+4)+' 64" '+seam+'/>';
+  }
+  if (cfg.oval){
+    s += '<path d="M39 58 L61 58 L57.5 92 L42.5 92 Z" fill="'+A+'"/>';
+    s += '<circle cx="50" cy="39" r="19.5" fill="none" stroke="'+A+'" stroke-width="10.5"/>';
+    s += '</g>';
+    if (cfg.arrow) s += '<path d="'+cfg.arrow+'" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>';
+    return s + '</svg>';
+  }
+  if (allFolded && !cfg.hook){
+    /* fist mass with knuckle scallops */
+    s += '<path d="M33 92 L31.5 62 C31 54 33.5 49 37.5 49.5 C38.5 46 42.5 45.2 44.5 48 C46 45 50.5 44.8 52 47.8 C53.5 45.2 58 45.2 59.5 48.2 C61 45.8 65.5 46.2 67 49.8 C69.5 51 71 55 70.8 62 L70 92 Z" fill="'+A+'"/>';
+    [38,48,58,67].forEach(function(cx){ s += '<path d="M'+(cx-4)+' 60 Q'+cx+' 63 '+(cx+4)+' 60" '+seam+'/>'; });
+  } else {
+    s += '<rect x="30" y="54" width="40" height="38" rx="11" fill="'+A+'"/>';
+    for (var i=0;i<4;i++){
+      var st = cfg.f[i], cx = xs[i];
+      var spread = (cfg.spread && st===2) ? (i-1.5)*5 : 0;
+      var fx = cx + spread;
+      if (cfg.hook && i===0){
+        s += '<path d="M38 58 L38 39 C38 30 44 25.5 49.5 28.5 C54 31 53.5 37.5 48.5 39" fill="none" stroke="'+A+'" stroke-width="8.6" stroke-linecap="round"/>';
+      } else if (cfg.touch === i || st === 1){
+        s += '<path d="'+bentPath(fx, baseLen[i])+'" fill="'+A+'"/>';
+        var btop = 56 - Math.round(baseLen[i]*0.55);
+        s += '<path d="M'+(fx-4)+' '+(btop+9)+' Q'+fx+' '+(btop+13)+' '+(fx+4)+' '+(btop+9)+'" '+seam+'/>';
+      } else if (st === 2){
+        var rotAttr = '';
+        if (cfg.cross && i===0) rotAttr = ' transform="rotate(10 38 58)"';
+        if (cfg.cross && i===1) rotAttr = ' transform="rotate(-10 48 58)"';
+        s += '<path d="'+fingerPath(fx, baseLen[i])+'" fill="'+A+'"'+rotAttr+'/>';
+      } else {
+        s += bump(cx);
+      }
     }
   }
-  if (cfg.cross) s += '<path d="M40 22 L62 46 M62 22 L40 46" stroke="#0B0C0E" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>';
-  if (cfg.ring) s += '<circle cx="34" cy="26" r="10" fill="none" stroke="'+A+'" stroke-width="7"/>';
-  if (cfg.oval) s += '<circle cx="50" cy="42" r="21" fill="none" stroke="'+A+'" stroke-width="9"/>';
-  /* thumb styles (drawn over the palm) */
+  if (cfg.cross) s += '<path d="M40.5 27 L49 55" '+seam+'/>';
+  if (cfg.ring === "f") s += '<circle cx="36" cy="29" r="10" fill="none" stroke="'+A+'" stroke-width="7"/>';
+  if (cfg.ring === "d") s += '<circle cx="49" cy="46" r="8.6" fill="none" stroke="'+A+'" stroke-width="6.4"/>';
+  if (cfg.touch !== undefined && cfg.touch !== null){
+    var tcx = xs[cfg.touch] + ((cfg.spread) ? (cfg.touch-1.5)*5 : 0);
+    var ttop = 56 - Math.round(baseLen[cfg.touch]*0.55);
+    s += '<path d="M35 80 L'+tcx+' '+(ttop+12)+'" stroke="'+A+'" stroke-width="9" stroke-linecap="round" fill="none"/>';
+  }
   switch(cfg.th){
-    case "up":    s += '<rect x="22" y="42" width="9" height="30" rx="4.5" fill="'+A+'" transform="rotate(14 26 70)"/>'; break;
-    case "across":s += '<rect x="33" y="76" width="34" height="9" rx="4.5" fill="'+A+'" transform="rotate(-7 50 80)"/>'; break;
-    case "front": s += '<rect x="34" y="62" width="32" height="9" rx="4.5" fill="'+A+'" transform="rotate(-4 50 66)"/>'; break;
-    case "out":   s += '<rect x="8" y="52" width="26" height="9" rx="4.5" fill="'+A+'" transform="rotate(-12 20 56)"/>'; break;
-    case "peek":  s += '<rect x="45" y="40" width="9" height="20" rx="4.5" fill="'+A+'"/>'; break;
-    case "diag":  s += '<rect x="30" y="58" width="9" height="30" rx="4.5" fill="'+A+'" transform="rotate(-38 34 70)"/>'; break;
+    case "up":    s += '<rect x="21" y="40" width="9" height="34" rx="4.5" fill="'+A+'" transform="rotate(10 25 74)"/>'; break;
+    case "across":s += '<rect x="33" y="71" width="34" height="9" rx="4.5" fill="'+A+'" transform="rotate(-5 50 75)"/>'; break;
+    case "front": s += '<rect x="33" y="77" width="34" height="9" rx="4.5" fill="'+A+'" transform="rotate(-4 50 81)"/>'; break;
+    case "frontmid": s += '<rect x="33" y="63" width="34" height="9" rx="4.5" fill="'+A+'" transform="rotate(-4 50 67)"/>'; break;
+    case "frontdiag": s += '<rect x="32" y="59" width="36" height="9" rx="4.5" fill="'+A+'" transform="rotate(-16 50 63)"/>'; break;
+    case "out":   s += '<rect x="6" y="53" width="27" height="9" rx="4.5" fill="'+A+'" transform="rotate(-10 20 57)"/>'; break;
+    case "diag":  s += '<rect x="28" y="58" width="9" height="28" rx="4.5" fill="'+A+'" transform="rotate(-20 33 72)"/>'; break;
+    case "tuck":  s += '<rect x="50" y="75" width="19" height="8.5" rx="4.25" fill="'+A+'" transform="rotate(-6 59 79)"/>'; break;
+    case "tucktip": s += '<path d="M42.5 92 C42.5 84.5 57.5 84.5 57.5 92 Z" fill="'+A+'"/>'; break;
+    case "peekT": s += '<path d="M38.2 51.5 C38.2 38.5 47.8 38.5 47.8 51.5 Z" fill="'+A+'"/>'; break;
+    case "peekV": s += '<path d="M36.5 90 C38.5 72 40.5 58 41.8 48.5 C42.5 43.8 44.8 43.8 45.5 48.5 C46.8 58 48.5 72 50.5 90 Z" fill="'+A+'"/>'; break;
   }
   s += '</g>';
   if (cfg.arrow) s += '<path d="'+cfg.arrow+'" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>';
@@ -1256,29 +1286,29 @@ var ALPHA = [
   ["A",{f:[0,0,0,0],th:"up"},"Thumb rests up along the fist."],
   ["B",{f:[2,2,2,2],th:"across"},"Four fingers up together; thumb folds across the palm."],
   ["C",{f:[1,1,1,1],th:"diag"},"Hand curves into a C — fingers and thumb both bent."],
-  ["D",{f:[2,0,0,0],th:"across"},"Index up; the other fingertips meet the thumb."],
+  ["D",{f:[2,0,0,0],ring:"d",th:"none"},"Index up; the other fingertips meet the thumb."],
   ["E",{f:[0,0,0,0],th:"front"},"All fingers folded tight; thumb across the front."],
-  ["F",{f:[0,2,2,2],ring:1,th:"none"},"Thumb and index make a circle; three fingers up."],
+  ["F",{f:[0,2,2,2],ring:"f",th:"none"},"Thumb and index make a circle; three fingers up."],
   ["G",{f:[2,0,0,0],th:"up",rot:-90},"Index points sideways, like pointing at the horizon."],
   ["H",{f:[2,2,0,0],th:"tuck",rot:-90},"Index and middle together, pointing sideways."],
-  ["I",{f:[0,0,0,2],th:"across"},"Only the pinky stands."],
-  ["J",{f:[0,0,0,2],th:"across",arrow:"M78 62 q14 10 6 26 q-6 11 -20 10"},"I with motion — the pinky traces a J curve."],
-  ["K",{f:[2,2,0,0],spread:1,th:"peek"},"V with the thumb rising between the two fingers."],
+  ["I",{f:[0,0,0,2],th:"frontmid"},"Only the pinky stands."],
+  ["J",{f:[0,0,0,2],th:"frontmid",arrow:"M78 62 q14 10 6 26 q-6 11 -20 10"},"I with motion — the pinky traces a J curve."],
+  ["K",{f:[2,2,0,0],spread:1,th:"peekV"},"V with the thumb rising between the two fingers."],
   ["L",{f:[2,0,0,0],th:"out"},"Index up, thumb out — an L shape."],
-  ["M",{f:[1,1,1,0],th:"tuck"},"Thumb tucked under three folded fingers."],
-  ["N",{f:[1,1,0,0],th:"tuck"},"Like M, but the thumb hides under two fingers."],
+  ["M",{f:[1,1,1,0],th:"tucktip"},"Thumb tucked under three folded fingers."],
+  ["N",{f:[1,1,0,0],th:"tucktip"},"Like M, but the thumb hides under two fingers."],
   ["O",{f:[0,0,0,0],oval:1,th:"none"},"Fingertips meet the thumb — a round O."],
-  ["P",{f:[2,2,0,0],spread:1,th:"peek",rot:140},"K tipped downward — the fingers point at the floor."],
+  ["P",{f:[2,2,0,0],spread:1,th:"peekV",rot:140},"K tipped downward — the fingers point at the floor."],
   ["Q",{f:[2,0,0,0],th:"up",rot:168},"G pointing down."],
-  ["R",{f:[2,2,0,0],cross:1,th:"across"},"Index and middle crossed over each other."],
-  ["S",{f:[0,0,0,0],th:"front"},"A fist with the thumb lying across the fingers."],
-  ["T",{f:[0,0,0,0],th:"peek"},"Thumb peeks up between index and middle."],
+  ["R",{f:[2,2,0,0],cross:1,th:"frontmid"},"Index and middle crossed over each other."],
+  ["S",{f:[0,0,0,0],th:"frontdiag"},"A fist with the thumb lying across the fingers."],
+  ["T",{f:[0,0,0,0],th:"peekT"},"Thumb peeks up between index and middle."],
   ["U",{f:[2,2,0,0],th:"tuck"},"Index and middle up, held together."],
   ["V",{f:[2,2,0,0],spread:1,th:"tuck"},"Index and middle up, spread into a V."],
-  ["W",{f:[2,2,2,0],spread:1,th:"diag"},"Three fingers up and spread."],
-  ["X",{f:[1,0,0,0],th:"across"},"Index bent into a hook; the rest folded."],
+  ["W",{f:[2,2,2,0],spread:1,th:"front"},"Three fingers up and spread."],
+  ["X",{f:[0,0,0,0],hook:1,th:"frontmid"},"Index bent into a hook; the rest folded."],
   ["Y",{f:[0,0,0,2],th:"out"},"Thumb out and pinky up — the “hang loose” shape."],
-  ["Z",{f:[2,0,0,0],th:"across",arrow:"M22 16 H62 L26 46 H64"},"Index draws the letter Z in the air."]
+  ["Z",{f:[2,0,0,0],th:"frontmid",arrow:"M22 16 H62 L26 46 H64"},"Index draws the letter Z in the air."]
 ];
 var NUMS = [
   ["1",{f:[2,0,0,0],th:"tuck"},"Index up alone."],
@@ -1286,10 +1316,10 @@ var NUMS = [
   ["3",{f:[2,2,0,0],spread:1,th:"out"},"Thumb joins index and middle — three digits up."],
   ["4",{f:[2,2,2,2],spread:1,th:"across"},"Four fingers up, thumb folded in."],
   ["5",{f:[2,2,2,2],spread:1,th:"out"},"The whole hand open — all five."],
-  ["6",{f:[2,2,2,0],th:"diag",ring:0},"Pinky tip touches the thumb; three fingers up."],
-  ["7",{f:[2,2,0,2],th:"diag"},"Ring fingertip touches the thumb."],
-  ["8",{f:[2,0,2,2],th:"diag"},"Middle fingertip touches the thumb."],
-  ["9",{f:[0,2,2,2],th:"diag"},"Index fingertip touches the thumb — like F."],
+  ["6",{f:[2,2,2,1],touch:3,th:"touch"},"Pinky tip touches the thumb; three fingers up."],
+  ["7",{f:[2,2,1,2],touch:2,th:"touch"},"Ring fingertip touches the thumb."],
+  ["8",{f:[2,1,2,2],touch:1,th:"touch"},"Middle fingertip touches the thumb."],
+  ["9",{f:[1,2,2,2],touch:0,th:"touch"},"Index fingertip touches the thumb — like F."],
   ["10",{f:[0,0,0,0],th:"up"},"An A with the thumb up — give it a small shake."]
 ];
 function fcell(pair){
