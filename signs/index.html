@@ -253,12 +253,12 @@ body{padding-top:0}
 .watchlink{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--amber)}
 /* fingerspelling */
 .finger-note{max-width:760px}
-.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin-top:16px}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));margin-top:16px}
 .fcell{
   border:2px solid var(--edge);border-radius:var(--r-md);padding:12px 8px 10px;text-align:center;
   background:linear-gradient(160deg, rgba(237,232,220,.065), rgba(237,232,220,.025));
 }
-.fcell svg{width:100%;height:auto;display:block}
+.fcell svg{width:100%;max-width:158px;height:auto;display:block;margin:0 auto}
 .fcell .L{font-size:21px;font-weight:900;margin-top:7px;letter-spacing:.04em}
 .fcell .fnote{font-size:11px;color:var(--dim);line-height:1.5;margin-top:3px;min-height:2.9em}
 .fsec{margin-top:36px}
@@ -270,24 +270,22 @@ body{padding-top:0}
 }
 </style>
 <style id="studio-chrome-fix">
-@media (min-width:560px){.topbar{padding-left:136px}}
-@media (max-width:559px){.topbar{padding-left:96px}}
+@media (min-width:560px){.topbar{padding-left:264px}}
+@media (max-width:559px){.topbar{padding-left:148px}}
 </style>
 </head>
 <body>
 <nav class="topbar" aria-label="HANDS">
-  <a class="back" href="../" aria-label="Back to the Christopher Studio entrance">
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12 H4 M10 5 L3 12 L10 19"/></svg>
-  STUDIO
-</a>
+  <!-- No back button here: the one universal back-to-STUDIO control is the
+       LANG-SNIPPET fixed pill at bottom-left (Ryuichi's rule, 2026-12-05). -->
   <div class="brand">
     <svg width="26" height="31" viewBox="0 0 52 62" aria-hidden="true"><g fill="#EDE8DC" transform="translate(26 34)"><path d="M-10 16 C-14 16 -16.5 12 -17 5 L-17 -2 C-21 -3.5 -24.5 -7.5 -25 -12.5 C-25.3 -16 -22 -17.5 -20.3 -14.8 C-18.3 -11.5 -16.8 -8.5 -16 -5.5 L-15.5 -21 C-15.5 -27 -14 -30 -11.8 -30 C-9.6 -30 -8.5 -27 -8.5 -22 L-8.2 -13.5 C-7.5 -20 -6.8 -28 -4 -30.5 C-1.5 -32.8 1 -31 1.2 -25 L1 -14 C1.8 -20 2.8 -27 5 -28.5 C7.5 -30 9.2 -27.5 9.2 -22 L9 -13.5 C9.8 -18 11.2 -22.5 13.5 -23 C16 -23.5 17.2 -21 17.2 -16 L17 4 C16.8 10 14.5 15 10.5 16 Z"/></g></svg>
     HANDS <span class="e">STUDIO E</span>
   </div>
   <div class="tabs" role="tablist" aria-label="Sections">
     <button type="button" class="tab on" data-view="dict" role="tab" aria-selected="true" data-i18n="tabDict">DICTIONARY <span class="ja" lang="ja">辞典</span></button>
-    <button type="button" class="tab" data-view="home" role="tab" aria-selected="false" data-i18n="tabVideos">VIDEOS <span class="ja" lang="ja">動画</span></button>
     <button type="button" class="tab" data-view="finger" role="tab" aria-selected="false" data-i18n="tabFinger">FINGERSPELLING <span class="ja" lang="ja">指文字</span></button>
+    <button type="button" class="tab" data-view="home" role="tab" aria-selected="false" data-i18n="tabVideos">VIDEOS <span class="ja" lang="ja">動画</span></button>
   </div>
   <div class="navsearch" role="search">
     <input id="vsearch" type="search" placeholder="Search videos — try “news”, 「ニュース」…" aria-label="Search videos" data-i18n-ph="videoSearchPh" data-i18n-aria="videoSearchAria">
@@ -384,8 +382,8 @@ body{padding-top:0}
     <span class="ja" lang="ja">有名なASL（アメリカ手話）のサイン50個に、模式図と「手の形・位置・動き」の分解説明を付けました。各サインにはASLのグロス（手話の表記法）と日本語の意味つき。あとから追加していける作りになっています。加えて、日本手話（JSL）・イギリス手話（BSL）・フランス手話（LSF）の「ありがとう」3件も収録——手話は世界共通ではありません。</span>
   </p>
   <div class="howto" data-i18n="howto" data-i18n-rich>
-    <b>HOW TO READ —</b> in each diagram the solid amber hand is the <b>start</b>, the outlined hand is the <b>finish</b>, and the arrow is the movement. Descriptions are written for a right-handed signer; mirror everything if your left hand leads. A sign is never just hands: eyebrows and mouth are grammar too (wh-questions like WHAT and WHERE are signed with furrowed brows and a slight head tilt).
-    <span class="ja" lang="ja">模式図の読み方：塗りの手＝スタート、輪郭の手＝終わりの位置、矢印＝動き。説明は右利き基準です（左利きの人は左右反転）。手話は手だけではなく眉や口の動きも文法の一部です（WHAT や WHERE のような疑問詞は、眉を寄せて少し首を傾げます）。</span>
+    <b>HOW TO READ —</b> in each diagram the solid amber hand is the <b>start</b>, the outlined hand is the <b>finish</b>, and the arrow is the movement. The diagrams move — watch the solid hand travel the arrow's path. Descriptions are written for a right-handed signer; mirror everything if your left hand leads. A sign is never just hands: eyebrows and mouth are grammar too (wh-questions like WHAT and WHERE are signed with furrowed brows and a slight head tilt).
+    <span class="ja" lang="ja">模式図の読み方：塗りの手＝スタート、輪郭の手＝終わりの位置、矢印＝動き。模式図は動きます——塗りの手が矢印の向きに動くところを見てください。説明は右利き基準です（左利きの人は左右反転）。手話は手だけではなく眉や口の動きも文法の一部です（WHAT や WHERE のような疑問詞は、眉を寄せて少し首を傾げます）。</span>
   </div>
 </header>
 
@@ -423,6 +421,16 @@ body{padding-top:0}
    The figure is shoulders-up, facing you: the signer's right hand
    appears on YOUR left. Canvas is 300 x 190: head centre (150,54),
    chin (150,84), chest centre (150,140), frame bottom 190.
+
+   MOTION STANDARD (2026-12-05, Ryuichi's order): every diagram
+   animates itself from this recipe — the animator below reads the
+   fig (start hand travels to the finish hand along the arrows;
+   tap ticks and ×2 labels become repeated taps; circular arrows
+   become rubs). A new sign needs ONLY a correct fig recipe —
+   accurate handshapes, an honest start / finish / arrows that
+   match its move text — and it moves like the rest. Never add a
+   sign with an invented shape, or arrows its move text doesn't
+   describe: motion plus an accurate hand is the standard.
    ================================================================ */
 var CATS = [
   ["all",       "ALL",       "全部"],
@@ -456,7 +464,8 @@ function glyph(name, mode){
   switch(name){
     case "palm": return open + '<path d="'+P.palm+'"/></g>';
     case "claw": return open + '<path d="'+P.claw+'"/></g>';
-    case "fist": return open + '<path d="'+P.fist+'"/></g>';
+    case "fist": return open + '<path d="'+P.fist+'"/>' +
+      '<path d="M-12.5 0.5 Q0 5.5 12.5 -0.5" '+seam+'/><path d="M-12 7 Q0 11.5 11.5 5.5" '+seam+'/></g>';
     case "index": return open + '<path d="'+P.index+'"/></g>';
     case "yhand": return open + '<path d="'+P.yhand+'"/></g>';
     case "hook": return open + '<path d="'+P.hook+'"/></g>';
@@ -474,7 +483,8 @@ function glyph(name, mode){
 /* ---- the shoulders-up figure + a sign's diagram ---- */
 function figureSVG(s){
   var f = s.fig || {};
-  var out = '<svg viewBox="0 0 300 190" role="img" aria-label="Sign diagram for ' + s.en + '">';
+  var reps = (f.t || []).some(function(t){ return String(t[2]).indexOf("×") > -1; }) ? 2 : 1;
+  var out = '<svg class="sg-fig" data-en="' + s.en + '" data-reps="' + reps + '" viewBox="0 0 300 190" role="img" aria-label="Sign diagram for ' + s.en + '">';
   out += '<defs><marker id="ah-'+s.en.replace(/\s/g,"")+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E8A33D"/></marker></defs>';
   /* figure: head, face, neck, shoulders — nothing below the shoulders */
   out += '<g fill="none" stroke="#A79F8E" stroke-width="2.5">';
@@ -495,14 +505,38 @@ function figureSVG(s){
     out += '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="none" stroke="#A79F8E" stroke-width="2.2"/>';
   });
   (f.a || []).forEach(function(d){
-    out += '<path d="'+d+'" fill="none" stroke="#E8A33D" stroke-width="3" stroke-linecap="round" marker-end="url(#'+mid+')"/>';
+    out += '<path class="sg-a" d="'+d+'" fill="none" stroke="#E8A33D" stroke-width="3" stroke-linecap="round" marker-end="url(#'+mid+')"/>';
   });
   (f.k || []).forEach(function(p){
-    out += '<path d="M'+(p[0]-5)+' '+(p[1]-7)+' q-4 7 -1 13" fill="none" stroke="#E8A33D" stroke-width="2.6" stroke-linecap="round"/>';
-    out += '<path d="M'+(p[0]+5)+' '+(p[1]-7)+' q4 7 1 13" fill="none" stroke="#E8A33D" stroke-width="2.6" stroke-linecap="round"/>';
+    out += '<g class="sg-k"><path d="M'+(p[0]-5)+' '+(p[1]-7)+' q-4 7 -1 13" fill="none" stroke="#E8A33D" stroke-width="2.6" stroke-linecap="round"/>';
+    out += '<path d="M'+(p[0]+5)+' '+(p[1]-7)+' q4 7 1 13" fill="none" stroke="#E8A33D" stroke-width="2.6" stroke-linecap="round"/></g>';
   });
+  /* Hands. Mode 0 (start) hands are wrapped in an animator group (.sg-mv):
+     at rest the wrapper carries no transform, so the settled pose is the
+     canonical recipe byte-for-byte. Mode 1 (finish) hands stay as the
+     outline target (.sg-ghost). When a pair changes handshape mid-sign,
+     a solid finish-shape copy (.sg-morph, opacity 0) is added for the
+     animator to crossfade into at the end of the travel. */
+  var mvIdx = 0, ghIdx = 0;
+  var starts = (f.h || []).filter(function(h){ return (h[5]||0)===0; });
+  var fins   = (f.h || []).filter(function(h){ return h[5]===1; });
   (f.h || []).forEach(function(h){
-    out += '<g transform="translate('+h[1]+' '+h[2]+') scale('+h[3]+') rotate('+(h[4]||0)+')">' + glyph(h[0], h[5]||0) + '</g>';
+    var tf = 'translate('+h[1]+' '+h[2]+') scale('+h[3]+') rotate('+(h[4]||0)+')';
+    var mode = h[5]||0;
+    if (mode === 0){
+      out += '<g class="sg-mv" data-mv="'+(mvIdx++)+'"><g transform="'+tf+'">' + glyph(h[0], 0) + '</g></g>';
+    } else if (mode === 1){
+      out += '<g class="sg-ghost" data-gh="'+(ghIdx++)+'"><g transform="'+tf+'">' + glyph(h[0], 1) + '</g></g>';
+    } else {
+      out += '<g class="sg-sup"><g transform="'+tf+'">' + glyph(h[0], 2) + '</g></g>';
+    }
+  });
+  starts.forEach(function(h, j){
+    var fin = fins[j];
+    if (fin && fin[0] !== h[0]){
+      var tf = 'translate('+fin[1]+' '+fin[2]+') scale('+fin[3]+') rotate('+(fin[4]||0)+')';
+      out += '<g class="sg-morph" data-morph="'+j+'" opacity="0"><g transform="'+tf+'">' + glyph(fin[0], 0) + '</g></g>';
+    }
   });
   (f.t || []).forEach(function(t){
     out += '<text x="'+t[0]+'" y="'+t[1]+'" font-family="ui-monospace,Menlo,monospace" font-size="14" font-weight="700" fill="#E8A33D">'+t[2]+'</text>';
@@ -916,6 +950,333 @@ render();
 </script>
 <script>
 /* ================================================================
+   SIGN MOTION — the diagrams move (Ryuichi's order, 2026-12-05).
+   Every sign animates from its own fig recipe; there is no per-sign
+   artwork. The solid start hand (.sg-mv) travels to the outline
+   finish hand (.sg-ghost) following the recipe's own arrow, taps
+   where the recipe shows tap ticks / a ×2 label, rubs the circle
+   PLEASE and SORRY draw, and so on. Handshape changes mid-sign
+   (LIKE palm→pinch, HOW fist→palm…) crossfade into the solid
+   finish-shape copy (.sg-morph) at the end of the travel.
+   Method — the same as the portal HANDS card: JS writes SVG
+   transform attributes only (no CSS transforms inside the SVG),
+   the travel is spring-driven, and the settled poses are the
+   canonical recipe untouched (the wrapper groups carry no
+   transform at rest). Only diagrams actually on screen are driven
+   (IntersectionObserver + one shared rAF, desynchronised cycles),
+   and with prefers-reduced-motion nothing moves at all.
+   ================================================================ */
+(function(){
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  /* Per-sign reading of the recipe, only where the generic rules
+     would misread the move text. Everything not listed here is
+     derived automatically: travel when a finish hand exists,
+     otherwise taps toward the support hand / tap tick / face. */
+  var OV = {
+    "GOODBYE":   {type:"wave"},
+    "FINE":      {type:"press"},
+    "WHO":       {type:"nod"},
+    "WHAT":      {type:"shake"},
+    "WHERE":     {type:"shake", mag:5},
+    "FRIEND":    {type:"swap"},
+    "LOVE":      {type:"squeeze"},
+    "DRINK":     {type:"tip"},
+    "SIGN":      {type:"circles"},
+    "MORE":      {type:"arrow"},
+    "PLEASE":    {type:"orbit"},
+    "SORRY":     {type:"orbit"},
+    "BEAUTIFUL": {type:"facecircle"},
+    "EXCITED":   {type:"travel", alt:1},
+    "SAD":       {type:"travel", slow:1},
+    "TIME":      {type:"tap", dir:[0,1]},
+    "UNDERSTAND":{type:"travel", morphAt:0.45}
+  };
+
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function smooth(t){ return t*t*(3-2*t); }
+  function parseTF(str){
+    var m = /translate\((-?[\d.]+)[ ,]+(-?[\d.]+)\)\s*scale\((-?[\d.]+)\)\s*rotate\((-?[\d.]+)\)/.exec(str||"");
+    return m ? {x:+m[1], y:+m[2], s:+m[3], r:+m[4]} : {x:0,y:0,s:1,r:0};
+  }
+  function hashStr(s){ var h=0; for (var i=0;i<s.length;i++) h=(h*31 + s.charCodeAt(i))|0; return Math.abs(h); }
+
+  /* SVG endpoint→centre conversion for an arc path (spec F.6.5),
+     so PLEASE / SORRY rub the exact circle their arrow draws. */
+  function arcInfo(path){
+    var d = path.getAttribute("d") || "";
+    var mM = /M\s*(-?[\d.]+)[ ,]+(-?[\d.]+)/.exec(d);
+    var mA = /A\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+([01])\s+([01])\s+(-?[\d.]+)[ ,]+(-?[\d.]+)/.exec(d);
+    if (!mM || !mA) return null;
+    var x1=+mM[1], y1=+mM[2], rx=+mA[1], ry=+mA[2];
+    var laf=+mA[4], swf=+mA[5], x2=+mA[6], y2=+mA[7];
+    var dx=(x1-x2)/2, dy=(y1-y2)/2;
+    var lam=(dx*dx)/(rx*rx)+(dy*dy)/(ry*ry);
+    if (lam>1){ var sq=Math.sqrt(lam); rx*=sq; ry*=sq; }
+    var num=rx*rx*ry*ry - rx*rx*dy*dy - ry*ry*dx*dx;
+    var den=rx*rx*dy*dy + ry*ry*dx*dx;
+    var co = den ? Math.sqrt(Math.max(0, num/den)) : 0;
+    if (laf===swf) co=-co;
+    var cxp=co*rx*dy/ry, cyp=-co*ry*dx/rx;
+    var cx=cxp+(x1+x2)/2, cy=cyp+(y1+y2)/2;
+    return {cx:cx, cy:cy, x1:x1, y1:y1, sweep:swf,
+            a0:Math.atan2(y1-cy, x1-cx),
+            r:Math.hypot(x1-cx, y1-cy)};
+  }
+
+  function buildState(svg){
+    var en = svg.getAttribute("data-en") || "";
+    var ov = OV[en] || {};
+    var movers = [], ghosts = [], morphs = {};
+    svg.querySelectorAll(".sg-mv").forEach(function(el){
+      movers.push({el:el, from:parseTF(el.firstChild.getAttribute("transform")), p:0, v:0});
+    });
+    svg.querySelectorAll(".sg-ghost").forEach(function(el){
+      ghosts.push(parseTF(el.firstChild.getAttribute("transform")));
+    });
+    svg.querySelectorAll(".sg-morph").forEach(function(el){
+      morphs[el.getAttribute("data-morph")] = el;
+    });
+    movers.forEach(function(mv, j){
+      mv.to = ghosts[j] || null;
+      mv.morph = morphs[j] || null;
+      mv.morphAt = ov.morphAt || 0.72;
+    });
+    var sup = svg.querySelector(".sg-sup");
+    var supPos = sup ? parseTF(sup.firstChild.getAttribute("transform")) : null;
+    var tick = svg.querySelector(".sg-k");
+    var arrows = Array.prototype.slice.call(svg.querySelectorAll(".sg-a"));
+    var type = ov.type;
+    if (!type) type = ghosts.length ? "travel" : "tap";
+    /* tap target: support hand first, then a tick position is not in
+       the DOM as data — fall back to the face centre (150,54). */
+    var tapTarget = ov.dir ? null : (supPos || {x:150, y:54});
+    return {
+      svg: svg, en: en, ov: ov, type: type, movers: movers,
+      arrows: arrows, tick: tick,
+      arc: (type==="orbit" && arrows.length) ? arcInfo(arrows[0]) : null,
+      tapTarget: tapTarget,
+      reps: parseInt(svg.getAttribute("data-reps") || "1", 10),
+      T: ov.slow ? 5800 : 4300,
+      off: (hashStr(en) % 2600),
+      active: false
+    };
+  }
+
+  /* target travel phase u in [0,1]: out, back, (×reps), then rest */
+  function targetU(lt, T, reps){
+    var ph = clamp((lt / T - 0.14) / 0.72, 0, 1);
+    if (ph <= 0 || ph >= 1) return 0;
+    var seg = ph * reps, k = Math.floor(seg), f = seg - k;
+    if (k >= reps) return 0;
+    return (k % 2 === 0) ? f : 1 - f;
+  }
+  /* bump envelope for taps / oscillations: reps smooth bumps */
+  function bumpAmt(lt, T, reps){
+    var ph = clamp((lt / T - 0.14) / 0.72, 0, 1);
+    if (ph <= 0 || ph >= 1) return 0;
+    return Math.abs(Math.sin(Math.PI * ph * reps));
+  }
+  function winEnv(lt, T){
+    var ph = clamp((lt / T - 0.14) / 0.72, 0, 1);
+    return Math.sin(Math.PI * ph);
+  }
+
+  function setPose(mv, dx, dy, extraRot, extraScale){
+    if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05 && Math.abs(extraRot) < 0.05 && Math.abs(extraScale - 1) < 0.002){
+      if (mv.el.hasAttribute("transform")) mv.el.removeAttribute("transform");
+      return;
+    }
+    var cx = mv.from.x, cy = mv.from.y;
+    var t = "translate(" + dx.toFixed(2) + " " + dy.toFixed(2) + ")";
+    if (Math.abs(extraRot) > 0.05) t += " rotate(" + extraRot.toFixed(2) + " " + cx + " " + cy + ")";
+    if (Math.abs(extraScale - 1) > 0.002)
+      t += " translate(" + cx + " " + cy + ") scale(" + extraScale.toFixed(3) + ") translate(" + (-cx) + " " + (-cy) + ")";
+    mv.el.setAttribute("transform", t);
+  }
+
+  function poseTravel(st, mv, p){
+    var from = mv.from, to = mv.to;
+    var x, y;
+    var arrow = st.arrows.length ? st.arrows[Math.min(+mv.el.getAttribute("data-mv"), st.arrows.length - 1)] : null;
+    if (st.type === "facecircle"){
+      var C = {x:150, y:58}, R = 30, a0 = -Math.PI/2, a = a0 + (Math.PI * 1.72) * p;
+      x = from.x + (C.x + R*Math.cos(a)) - (C.x + R*Math.cos(a0));
+      y = from.y + (C.y + R*Math.sin(a)) - (C.y + R*Math.sin(a0));
+      var blend = smooth(clamp((p - 0.78) / 0.22, 0, 1));
+      x = lerp(x, to.x, blend); y = lerp(y, to.y, blend);
+    } else if (arrow){
+      var L = arrow.getTotalLength();
+      var pt = arrow.getPointAtLength(L * p), p0 = arrow.getPointAtLength(0), p1 = arrow.getPointAtLength(L);
+      var estX = from.x + (p1.x - p0.x), estY = from.y + (p1.y - p0.y);
+      var corr = p * p;
+      x = from.x + (pt.x - p0.x) + (to.x - estX) * corr;
+      y = from.y + (pt.y - p0.y) + (to.y - estY) * corr;
+    } else {
+      x = lerp(from.x, to.x, p); y = lerp(from.y, to.y, p);
+      var dist = Math.hypot(to.x - from.x, to.y - from.y);
+      if (dist > 1){
+        var bulge = Math.sin(Math.PI * p) * Math.min(9, dist * 0.14);
+        x += (-(to.y - from.y) / dist) * bulge;
+        y += ((to.x - from.x) / dist) * bulge;
+      }
+    }
+    var rot = (to.r - from.r) * p;
+    var sc = Math.pow(to.s / from.s, p);
+    setPose(mv, x - from.x, y - from.y, rot, sc);
+    if (mv.morph){
+      var ma = smooth(clamp((p - mv.morphAt) / (1 - mv.morphAt), 0, 1));
+      mv.el.setAttribute("opacity", (1 - ma).toFixed(3));
+      mv.morph.setAttribute("opacity", ma.toFixed(3));
+    }
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (document.hidden) { lastT = now; return; }
+    var dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
+    lastT = now;
+    states.forEach(function(st){
+      if (!st.active || !st.svg.getClientRects().length) return;
+      var lt = (now + st.off) % st.T;
+      var type = st.type;
+      if (type === "travel" || type === "facecircle"){
+        st.movers.forEach(function(mv, j){
+          var ltj = st.ov.alt ? (lt + j * st.T / 2) % st.T : lt;
+          var u = targetU(ltj, st.T, st.reps);
+          /* spring toward the timeline target (portal method) */
+          var steps = 3, sdt = dt / steps;
+          for (var i = 0; i < steps; i++){
+            mv.v += (130 * (u - mv.p) - 15.5 * mv.v) * sdt;
+            mv.p += mv.v * sdt;
+          }
+          mv.p = clamp(mv.p, -0.08, 1.08);
+          poseTravel(st, mv, clamp(mv.p, 0, 1));
+        });
+        var moving = st.movers.some(function(mv){ return Math.abs(mv.v) > 0.25; });
+        st.arrows.forEach(function(a){ a.style.opacity = moving ? "1" : "0.55"; });
+      }
+      else if (type === "orbit"){
+        var ph = clamp((lt / st.T - 0.14) / 0.72, 0, 1);
+        st.movers.forEach(function(mv){
+          if (!st.arc){ setPose(mv, 0, 0, 0, 1); return; }
+          var dirn = st.arc.sweep ? 1 : -1;
+          var a = st.arc.a0 + dirn * Math.PI * 4 * ph;
+          var nx = st.arc.cx + st.arc.r * Math.cos(a), ny = st.arc.cy + st.arc.r * Math.sin(a);
+          setPose(mv, nx - st.arc.x1, ny - st.arc.y1, 0, 1);
+        });
+      }
+      else if (type === "arrow"){
+        var u2 = targetU(lt, st.T, st.reps);
+        st.movers.forEach(function(mv, j){
+          var arrow = st.arrows[Math.min(j, st.arrows.length - 1)];
+          if (!arrow){ setPose(mv, 0, 0, 0, 1); return; }
+          var L = arrow.getTotalLength();
+          var pt = arrow.getPointAtLength(L * u2), p0 = arrow.getPointAtLength(0);
+          var ox = (pt.x - p0.x) * 0.85, oy = (pt.y - p0.y) * 0.85;
+          if (j >= st.arrows.length) ox = -ox;
+          setPose(mv, ox, oy, 0, 1);
+        });
+      }
+      else if (type === "circles"){
+        var phc = clamp((lt / st.T - 0.14) / 0.72, 0, 1);
+        st.movers.forEach(function(mv, j){
+          var dirn = j % 2 ? -1 : 1;
+          var a = dirn * Math.PI * 2 * phc + j * Math.PI;
+          var ox = (Math.cos(a) - Math.cos(j * Math.PI)) * 11;
+          var oy = (Math.sin(a) - Math.sin(j * Math.PI)) * 11;
+          setPose(mv, ox, oy, 0, 1);
+        });
+      }
+      else if (type === "swap"){
+        var u3 = targetU(lt, st.T, 1);
+        if (st.movers.length === 2){
+          var A = st.movers[0], B = st.movers[1];
+          var arcY = -Math.sin(Math.PI * u3) * 8;
+          setPose(A, (B.from.x - A.from.x) * u3, (B.from.y - A.from.y) * u3 + arcY, (B.from.r - A.from.r) * u3, 1);
+          setPose(B, (A.from.x - B.from.x) * u3, (A.from.y - B.from.y) * u3 + arcY, (A.from.r - B.from.r) * u3, 1);
+        }
+      }
+      else if (type === "shake"){
+        var amt = Math.sin((lt / st.T) * Math.PI * 2 * st.reps * 1.5) * winEnv(lt, st.T);
+        st.movers.forEach(function(mv){ setPose(mv, amt * (st.ov.mag || 6), 0, amt * 2.2, 1); });
+        if (st.tick) st.tick.style.opacity = (0.45 + 0.55 * Math.abs(amt)).toFixed(2);
+      }
+      else if (type === "wave"){
+        var wv = Math.sin((lt / st.T) * Math.PI * 2 * st.reps) * winEnv(lt, st.T);
+        st.movers.forEach(function(mv){ setPose(mv, 0, -Math.abs(wv) * 3, wv * 13, 1); });
+        if (st.tick) st.tick.style.opacity = (0.45 + 0.55 * Math.abs(wv)).toFixed(2);
+      }
+      else if (type === "nod"){
+        var nd = bumpAmt(lt, st.T, st.reps);
+        st.movers.forEach(function(mv){ setPose(mv, 0, nd * 2.5, nd * 16, 1); });
+      }
+      else if (type === "press"){
+        var pr = bumpAmt(lt, st.T, st.reps);
+        st.movers.forEach(function(mv){ setPose(mv, 0, pr * 1.6, 0, 1 - pr * 0.07); });
+      }
+      else if (type === "tip"){
+        var tp = targetU(lt, st.T, 1);
+        st.movers.forEach(function(mv){ setPose(mv, tp * 3, -tp * 5, -tp * 30, 1); });
+      }
+      else if (type === "squeeze"){
+        var sq = bumpAmt(lt, st.T, 2);
+        st.movers.forEach(function(mv){
+          var inw = (mv.from.x < 150 ? 1 : -1) * 3.2 * sq;
+          setPose(mv, inw, 0, 0, 1 + sq * 0.055);
+        });
+      }
+      else { /* tap */
+        var ta = bumpAmt(lt, st.T, st.reps);
+        st.movers.forEach(function(mv){
+          var dx, dy;
+          if (st.ov.dir){ dx = st.ov.dir[0]; dy = st.ov.dir[1]; }
+          else {
+            var tx = st.tapTarget.x - mv.from.x, ty = st.tapTarget.y - mv.from.y;
+            var d = Math.hypot(tx, ty) || 1;
+            var mag = clamp(d * 0.4, 4, 11);
+            dx = tx / d * mag; dy = ty / d * mag;
+            setPose(mv, dx * ta, dy * ta, 0, 1);
+            return;
+          }
+          setPose(mv, dx * 8 * ta, dy * 8 * ta, 0, 1);
+        });
+        if (st.tick) st.tick.style.opacity = (0.35 + 0.65 * ta).toFixed(2);
+      }
+    });
+  }
+
+  var states = [];
+  var seen = new WeakSet();
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var st = stateBySvg.get(e.target);
+      if (st) st.active = e.isIntersecting;
+    });
+  }, {threshold: 0.2}) : null;
+  var stateBySvg = new Map();
+  function scan(){
+    document.querySelectorAll("#grid svg.sg-fig").forEach(function(svg){
+      if (seen.has(svg)) return;
+      seen.add(svg);
+      var st = buildState(svg);
+      states.push(st);
+      stateBySvg.set(svg, st);
+      if (io) io.observe(svg); else st.active = true;
+    });
+  }
+  scan();
+  var grid = document.getElementById("grid");
+  if (grid && "MutationObserver" in window){
+    new MutationObserver(function(){ scan(); }).observe(grid, {childList: true});
+  }
+  var lastT = performance.now();
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ================================================================
 HANDS v3 — the video shelves. Data-driven like SIGNS:
 to add a video, append ONE entry to VIDEOS (verify the ID first —
 it must be a real, public, embeddable YouTube video).
@@ -1209,77 +1570,129 @@ renderHome();
    ================================================================ */
 function handSVG(cfg){
   var A = "#E8A33D";
+  /* Legibility pass (2026-12-05, the portal HANDS card's recipe):
+     every shape keeps its exact recipe geometry — same finger
+     states, lengths, thumb styles, rotations — and gains the dark
+     edge (#7A4E0E), fingertip pads (#C77F1F) with fold seams on
+     bent fingers, joint lines on straight fingers, and knuckle
+     creases on fists, so each letter reads at a glance. */
+  var EDGE = "#7A4E0E", PAD = "#C77F1F";
   var seam = 'stroke="rgba(11,12,14,.38)" stroke-width="1.6" fill="none" stroke-linecap="round"';
+  var edge = 'stroke="'+EDGE+'" stroke-width="1.5" stroke-linejoin="round"';
   var s = '<svg viewBox="0 0 100 104" role="img" aria-label="Schematic hand for '+(cfg.label||"")+'">';
   s += '<g transform="rotate('+(cfg.rot||0)+' 50 58)">';
   var xs = [38, 48, 58, 67];
-  var baseLen = [33, 37, 33, 25];
+  var baseLen = [33, 37, 33, 25];           /* middle longest, pinky shortest */
+  var baseW   = [4.5, 4.7, 4.5, 3.6];       /* …and the pinky is the thinnest */
   var allFolded = cfg.f.every(function(v){ return v===0; });
-  function fingerPath(cx, len){
-    var w = 4.4, top = 56 - len;
-    return 'M'+(cx-w)+' 58 L'+(cx-w)+' '+(top+4)+' Q'+(cx-w)+' '+top+' '+cx+' '+top+' Q'+(cx+w)+' '+top+' '+(cx+w)+' '+(top+4)+' L'+(cx+w)+' 58 Z';
+  function fingerPath(cx, len, w){
+    /* a finger: wider at the base, gently tapered, round tip */
+    var top = 56 - len, tw = w*0.78;
+    return 'M'+(cx-w)+' 60 L'+(cx-tw-0.4)+' '+(top+5)+' Q'+(cx-tw)+' '+top+' '+cx+' '+top+' Q'+(cx+tw)+' '+top+' '+(cx+tw+0.4)+' '+(top+5)+' L'+(cx+w)+' 60 Z';
   }
-  function bentPath(cx, len){
-    var w = 4.6, top = 56 - Math.round(len*0.55);
-    return 'M'+(cx-w)+' 58 L'+(cx-w)+' '+(top+5)+' Q'+(cx-w)+' '+top+' '+cx+' '+top+' Q'+(cx+w)+' '+top+' '+(cx+w)+' '+(top+5)+' L'+(cx+w)+' 58 Z';
+  function bentFinger(cx, len, w){
+    /* a bent finger: the rising segment, then the fingertip folds
+       forward — drawn as the pad cap over the segment's top */
+    var top = 56 - Math.round(len*0.55);
+    var seg = '<path d="M'+(cx-w)+' 60 L'+(cx-w)+' '+(top+5)+' Q'+(cx-w)+' '+top+' '+cx+' '+top+' Q'+(cx+w)+' '+top+' '+(cx+w)+' '+(top+5)+' L'+(cx+w)+' 60 Z" fill="'+A+'" '+edge+'/>';
+    var pad = '<ellipse cx="'+cx+'" cy="'+(top+4.6)+'" rx="'+(w+0.7)+'" ry="'+(Math.round(len*0.30)+1.5)+'" fill="'+PAD+'" stroke="'+EDGE+'" stroke-width="1.2"/>';
+    return seg + pad + bentDetail(cx, len);
   }
-  function bump(cx){
-    return '<path d="M'+(cx-4.6)+' 55.5 A4.6 4.6 0 0 1 '+(cx+4.6)+' 55.5 Z" fill="'+A+'"/>' +
-           '<path d="M'+(cx-4)+' 64 Q'+cx+' 67 '+(cx+4)+' 64" '+seam+'/>';
+  function jointLines(cx, top, len, hw){
+    /* two knuckle lines across a straight finger */
+    var y1 = top + Math.round(len*0.36), y2 = top + Math.round(len*0.68), w = (hw || 4.4) - 0.8;
+    return '<path d="M'+(cx-w)+' '+y1+' Q'+cx+' '+(y1+2.4)+' '+(cx+w)+' '+y1+'" '+seam+'/>'+
+           '<path d="M'+(cx-w)+' '+y2+' Q'+cx+' '+(y2+2.4)+' '+(cx+w)+' '+y2+'" '+seam+'/>';
+  }
+  function bentDetail(cx, len){
+    /* fold seams under the fingertip pad of a bent finger */
+    var top = 56 - Math.round(len*0.55);
+    return '<path d="M'+(cx-4)+' '+(top+10)+' Q'+cx+' '+(top+14)+' '+(cx+4)+' '+(top+10)+'" '+seam+'/>'+
+           '<path d="M'+(cx-4)+' '+(top+17)+' Q'+cx+' '+(top+20.5)+' '+(cx+4)+' '+(top+17)+'" '+seam+'/>';
+  }
+  var bumpR = [4.3, 4.7, 4.3, 3.5];
+  function bump(cx, i){
+    var r = bumpR[i];
+    return '<path d="M'+(cx-r)+' 56 A'+r+' '+(r*0.95)+' 0 0 1 '+(cx+r)+' 56 Z" fill="'+PAD+'" stroke="'+EDGE+'" stroke-width="1.2"/>'+
+           '<path d="M'+(cx-r+0.6)+' '+(56+r+3.4)+' Q'+cx+' '+(56+r+6.4)+' '+(cx+r-0.6)+' '+(56+r+3.4)+'" '+seam+'/>';
+  }
+  /* A thumb lying from (x1,y1) to its tip at (x2,y2): tapered —
+     wider at the base, narrower with a rounded cap at the tip.
+     Never a uniform band. */
+  function thumbAcross(x1, y1, x2, y2, w){
+    var dx = x2-x1, dy = y2-y1, d = Math.hypot(dx, dy) || 1;
+    var px = -dy/d, py = dx/d;
+    var bw = w*0.60, tw = w*0.36;
+    var b1x = x1+px*bw, b1y = y1+py*bw, b2x = x1-px*bw, b2y = y1-py*bw;
+    var t1x = x2+px*tw, t1y = y2+py*tw, t2x = x2-px*tw, t2y = y2-py*tw;
+    var cxp = x2 + dx/d*w*0.55, cyp = y2 + dy/d*w*0.55;
+    return '<path d="M'+b2x.toFixed(1)+' '+b2y.toFixed(1)+' L'+t2x.toFixed(1)+' '+t2y.toFixed(1)+
+           ' Q'+cxp.toFixed(1)+' '+cyp.toFixed(1)+' '+t1x.toFixed(1)+' '+t1y.toFixed(1)+
+           ' L'+b1x.toFixed(1)+' '+b1y.toFixed(1)+' Q'+x1.toFixed(1)+' '+y1.toFixed(1)+' '+b2x.toFixed(1)+' '+b2y.toFixed(1)+' Z" fill="'+A+'" '+edge+'/>';
   }
   if (cfg.oval){
-    s += '<path d="M39 58 L61 58 L57.5 92 L42.5 92 Z" fill="'+A+'"/>';
+    s += '<path d="M38.5 92 L40.5 58 L59.5 58 L61.5 92 Z" fill="'+A+'" '+edge+'/>';
+    s += '<circle cx="50" cy="39" r="19.5" fill="none" stroke="'+EDGE+'" stroke-width="13.5"/>';
     s += '<circle cx="50" cy="39" r="19.5" fill="none" stroke="'+A+'" stroke-width="10.5"/>';
     s += '</g>';
     if (cfg.arrow) s += '<path d="'+cfg.arrow+'" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>';
     return s + '</svg>';
   }
   if (allFolded && !cfg.hook){
-    /* fist mass with knuckle scallops */
-    s += '<path d="M33 92 L31.5 62 C31 54 33.5 49 37.5 49.5 C38.5 46 42.5 45.2 44.5 48 C46 45 50.5 44.8 52 47.8 C53.5 45.2 58 45.2 59.5 48.2 C61 45.8 65.5 46.2 67 49.8 C69.5 51 71 55 70.8 62 L70 92 Z" fill="'+A+'"/>';
+    /* fist mass with knuckle scallops, creases and finger separations */
+    s += '<path d="M33 92 L31.5 62 C31 54 33.5 49 37.5 49.5 C38.5 46 42.5 45.2 44.5 48 C46 45 50.5 44.8 52 47.8 C53.5 45.2 58 45.2 59.5 48.2 C61 45.8 65.5 46.2 67 49.8 C69.5 51 71 55 70.8 62 L70 92 Z" fill="'+A+'" '+edge+'/>';
     [38,48,58,67].forEach(function(cx){ s += '<path d="M'+(cx-4)+' 60 Q'+cx+' 63 '+(cx+4)+' 60" '+seam+'/>'; });
+    [43,53,62].forEach(function(x){ s += '<path d="M'+x+' 52 L'+x+' 59" '+seam+'/>'; });
+    s += '<path d="M36 74 Q50 79 66 73" '+seam+'/>';
   } else {
-    s += '<rect x="30" y="54" width="40" height="38" rx="11" fill="'+A+'"/>';
+    /* palm: a hand body, not a box — narrower at the wrist,
+       softly bulged at the thumb side, knuckle edge on top */
+    s += '<path d="M31 92 L30.4 67 C30.1 58 33 53.4 39.5 52.6 L60.5 52.6 C67 53.4 69.9 58 69.6 67 L69 92 Z" fill="'+A+'" '+edge+'/>';
+    s += '<path d="M35 70 Q47 65 57 69" '+seam+'/>';
     for (var i=0;i<4;i++){
       var st = cfg.f[i], cx = xs[i];
       var spread = (cfg.spread && st===2) ? (i-1.5)*5 : 0;
       var fx = cx + spread;
       if (cfg.hook && i===0){
+        s += '<path d="M38 58 L38 39 C38 30 44 25.5 49.5 28.5 C54 31 53.5 37.5 48.5 39" fill="none" stroke="'+EDGE+'" stroke-width="11.6" stroke-linecap="round"/>';
         s += '<path d="M38 58 L38 39 C38 30 44 25.5 49.5 28.5 C54 31 53.5 37.5 48.5 39" fill="none" stroke="'+A+'" stroke-width="8.6" stroke-linecap="round"/>';
       } else if (cfg.touch === i || st === 1){
-        s += '<path d="'+bentPath(fx, baseLen[i])+'" fill="'+A+'"/>';
-        var btop = 56 - Math.round(baseLen[i]*0.55);
-        s += '<path d="M'+(fx-4)+' '+(btop+9)+' Q'+fx+' '+(btop+13)+' '+(fx+4)+' '+(btop+9)+'" '+seam+'/>';
+        s += bentFinger(fx, baseLen[i], baseW[i]);
       } else if (st === 2){
         var rotAttr = '';
         if (cfg.cross && i===0) rotAttr = ' transform="rotate(10 38 58)"';
         if (cfg.cross && i===1) rotAttr = ' transform="rotate(-10 48 58)"';
-        s += '<path d="'+fingerPath(fx, baseLen[i])+'" fill="'+A+'"'+rotAttr+'/>';
+        if (rotAttr) s += '<g'+rotAttr+'>';
+        s += '<path d="'+fingerPath(fx, baseLen[i], baseW[i])+'" fill="'+A+'" '+edge+'/>';
+        s += jointLines(fx, 56 - baseLen[i], baseLen[i], baseW[i]);
+        if (rotAttr) s += '</g>';
       } else {
-        s += bump(cx);
+        s += bump(cx, i);
       }
     }
   }
   if (cfg.cross) s += '<path d="M40.5 27 L49 55" '+seam+'/>';
-  if (cfg.ring === "f") s += '<circle cx="36" cy="29" r="10" fill="none" stroke="'+A+'" stroke-width="7"/>';
-  if (cfg.ring === "d") s += '<circle cx="49" cy="46" r="8.6" fill="none" stroke="'+A+'" stroke-width="6.4"/>';
+  if (cfg.ring === "f"){ s += '<circle cx="36" cy="29" r="10" fill="none" stroke="'+EDGE+'" stroke-width="10"/>'; s += '<circle cx="36" cy="29" r="10" fill="none" stroke="'+A+'" stroke-width="7"/>'; }
+  if (cfg.ring === "d"){ s += '<circle cx="49" cy="46" r="8.6" fill="none" stroke="'+EDGE+'" stroke-width="9.4"/>'; s += '<circle cx="49" cy="46" r="8.6" fill="none" stroke="'+A+'" stroke-width="6.4"/>'; }
   if (cfg.touch !== undefined && cfg.touch !== null){
     var tcx = xs[cfg.touch] + ((cfg.spread) ? (cfg.touch-1.5)*5 : 0);
     var ttop = 56 - Math.round(baseLen[cfg.touch]*0.55);
+    s += '<path d="M35 80 L'+tcx+' '+(ttop+12)+'" stroke="'+EDGE+'" stroke-width="12" stroke-linecap="round" fill="none"/>';
     s += '<path d="M35 80 L'+tcx+' '+(ttop+12)+'" stroke="'+A+'" stroke-width="9" stroke-linecap="round" fill="none"/>';
   }
   switch(cfg.th){
-    case "up":    s += '<rect x="21" y="40" width="9" height="34" rx="4.5" fill="'+A+'" transform="rotate(10 25 74)"/>'; break;
-    case "across":s += '<rect x="33" y="71" width="34" height="9" rx="4.5" fill="'+A+'" transform="rotate(-5 50 75)"/>'; break;
-    case "front": s += '<rect x="33" y="77" width="34" height="9" rx="4.5" fill="'+A+'" transform="rotate(-4 50 81)"/>'; break;
-    case "frontmid": s += '<rect x="33" y="63" width="34" height="9" rx="4.5" fill="'+A+'" transform="rotate(-4 50 67)"/>'; break;
-    case "frontdiag": s += '<rect x="32" y="59" width="36" height="9" rx="4.5" fill="'+A+'" transform="rotate(-16 50 63)"/>'; break;
-    case "out":   s += '<rect x="6" y="53" width="27" height="9" rx="4.5" fill="'+A+'" transform="rotate(-10 20 57)"/>'; break;
-    case "diag":  s += '<rect x="28" y="58" width="9" height="28" rx="4.5" fill="'+A+'" transform="rotate(-20 33 72)"/>'; break;
-    case "tuck":  s += '<rect x="50" y="75" width="19" height="8.5" rx="4.25" fill="'+A+'" transform="rotate(-6 59 79)"/>'; break;
-    case "tucktip": s += '<path d="M42.5 92 C42.5 84.5 57.5 84.5 57.5 92 Z" fill="'+A+'"/>'; break;
-    case "peekT": s += '<path d="M38.2 51.5 C38.2 38.5 47.8 38.5 47.8 51.5 Z" fill="'+A+'"/>'; break;
-    case "peekV": s += '<path d="M36.5 90 C38.5 72 40.5 58 41.8 48.5 C42.5 43.8 44.8 43.8 45.5 48.5 C46.8 58 48.5 72 50.5 90 Z" fill="'+A+'"/>'; break;
+    /* thumbs are tapered shapes with a base and a tip — never bars */
+    case "up":    s += '<path d="M33.5 87 C27.5 80 23.8 66 24.3 50 C24.6 42.3 27.8 38.2 30.8 40.8 C33.8 43.4 34.1 50 34.2 58 C34.3 68 34.2 78 33.9 87 Z" fill="'+A+'" '+edge+'/>'; break;
+    case "across":s += thumbAcross(35, 88, 62, 71, 9.5); break;
+    case "front": s += thumbAcross(35, 91, 63, 81, 9.5); break;
+    case "frontmid": s += thumbAcross(35, 74, 63, 65, 9.5); break;
+    case "frontdiag": s += thumbAcross(34, 86, 65, 60, 9.5); break;
+    case "out":   s += '<path d="M33.5 64.5 C24.5 62.5 14.5 59.5 8.2 55.8 C4.6 53.7 5.6 48.2 10.2 47.2 C19 45.4 28 50 34 56.5 Z" fill="'+A+'" '+edge+'/>'; break;
+    case "diag":  s += thumbAcross(31.5, 87, 45, 63, 9.5); break;
+    case "tuck":  s += '<path d="M49.5 84.5 C49.5 76.5 55.5 72.6 60.8 74.2 C65.8 75.7 67.8 80.2 66.3 84.8 C64.2 89.6 51.8 89.4 49.5 84.5 Z" fill="'+A+'" '+edge+'/>'; break;
+    case "tucktip": s += '<path d="M42.5 92 C43 84.2 47 80.3 50 80.3 C53 80.3 57 84.2 57.5 92 Z" fill="'+A+'" '+edge+'/>'; break;
+    case "peekT": s += '<path d="M38.4 52 C38.4 42.5 40.4 37.3 43 37.3 C45.6 37.3 47.6 42.5 47.6 52 Z" fill="'+PAD+'" stroke="'+EDGE+'" stroke-width="1.2"/><path d="M40.4 44.5 Q43 43.2 45.6 44.5" '+seam+'/>'; break;
+    case "peekV": s += '<path d="M36.8 90 C38.4 73.5 40.3 59.5 41.7 49 C42.3 44.2 45.5 44.2 46.1 49 C47.5 59.5 49.4 73.5 51 90 Z" fill="'+A+'" '+edge+'/>'; break;
   }
   s += '</g>';
   if (cfg.arrow) s += '<path d="'+cfg.arrow+'" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>';
@@ -1384,7 +1797,7 @@ document.getElementById("numGrid").innerHTML = NUMS.map(fcell).join("");
 <!-- /PTR-SNIPPET v1.1 -->
 <script>
 /* STUDIO page dictionary for the global language switcher (LANG-SNIPPET v1) */
-window.__STUDIO_DICT__ = {"tabDict": {"en": "DICTIONARY", "ja": "辞典", "ko": "사전", "es": "DICCIONARIO", "fr": "DICTIONNAIRE", "zh": "词典", "pt": "DICIONÁRIO", "de": "WÖRTERBUCH"}, "tabVideos": {"en": "VIDEOS", "ja": "動画", "ko": "동영상", "es": "VIDEOS", "fr": "VIDÉOS", "zh": "视频", "pt": "VÍDEOS", "de": "VIDEOS"}, "tabFinger": {"en": "FINGERSPELLING", "ja": "指文字", "ko": "지문자", "es": "DELETREO DACTILOLÓGICO", "fr": "DACTYLOLOGIE", "zh": "手指字母", "pt": "DATILOLOGIA", "de": "FINGERALPHABET"}, "tabMyList": {"en": "MY LIST", "ja": "マイリスト", "ko": "내 목록", "es": "MI LISTA", "fr": "MA LISTE", "zh": "我的清单", "pt": "MINHA LISTA", "de": "MEINE LISTE"}, "kickerRoom": {"en": "The Sign Language Room", "ja": "手話の部屋", "ko": "수화의 방", "es": "La sala de la lengua de señas", "fr": "La salle des langues des signes", "zh": "手语小屋", "pt": "A Sala da Língua de Sinais", "de": "Der Raum der Gebärdensprache"}, "lede": {"en": "Fifty famous ASL signs, each with a diagram and a breakdown — the handshape, where it happens (location), and how it moves (movement). Each sign also carries its ASL gloss, the written form signers use. Plus three guests: the same “thank you” in JSL, BSL and LSF — because sign language is not one language.", "ja": "有名なASL（アメリカ手話）のサイン50個に、模式図と「手の形・位置・動き」の分解説明を付けました。各サインにはASLのグロス（手話の表記法）と日本語の意味つき。あとから追加していける作りになっています。加えて、日本手話（JSL）・イギリス手話（BSL）・フランス手話（LSF）の「ありがとう」3件も収録——手話は世界共通ではありません。", "ko": "유명한 ASL 수화 50개에 각각 도해와 해설 — 손 모양, 수화를 하는 위치(위치), 움직이는 방식(동작) — 을 붙였습니다. 각 수화에는 수화자가 사용하는 표기법인 ASL 글로스도 함께 실려 있습니다. 여기에 게스트 3개가 더해집니다: JSL, BSL, LSF로 각각 표현하는 “고마워요” — 수화는 하나의 언어가 아니기 때문입니다.", "es": "Cincuenta señas famosas de ASL, cada una con un diagrama y un desglose — la forma de la mano, dónde ocurre (ubicación) y cómo se mueve (movimiento). Cada seña lleva también su glosa de ASL, la forma escrita que usan las personas signantes. Más tres invitadas: el mismo «gracias» en JSL, BSL y LSF — porque la lengua de señas no es una sola lengua.", "fr": "Cinquante signes célèbres de l'ASL, chacun avec un schéma et une explication détaillée — la configuration de la main, l'endroit où il se fait (emplacement) et la façon dont il bouge (mouvement). Chaque signe comporte aussi sa glose en ASL, la forme écrite utilisée par les signeurs. Plus trois invités : le même « merci » en JSL, BSL et LSF — parce que la langue des signes n'est pas une seule langue.", "zh": "五十个著名的 ASL 手语，每个都配有示意图和分解说明——手形、做手势的位置（部位）以及移动方式（动作）。每个手语还附有 ASL 书面记号（gloss），即手语使用者使用的书写形式。另外还有三位嘉宾：分别用 JSL、BSL 和 LSF 表示的同一个“谢谢”——因为手语并不是一种统一的语言。", "pt": "Cinquenta sinais famosos da ASL, cada um com um diagrama e uma explicação detalhada — a configuração da mão, onde acontece (localização) e como se move (movimento). Cada sinal traz também a sua glosa em ASL, a forma escrita que os sinalizantes usam. Mais três convidados: o mesmo “obrigado” em JSL, BSL e LSF — porque a língua de sinais não é uma só língua.", "de": "Fünfzig berühmte ASL-Zeichen, jedes mit einem Diagramm und einer Aufschlüsselung — die Handform, wo es stattfindet (Ausführungsort) und wie es sich bewegt (Bewegung). Jedes Zeichen trägt auch seine ASL-Glosse, die Schriftform, die Gebärdende verwenden. Dazu drei Gäste: dasselbe „Danke“ in JSL, BSL und LSF — weil Gebärdensprache nicht eine einzige Sprache ist."}, "howto": {"en": "HOW TO READ — in each diagram the solid amber hand is the start, the outlined hand is the finish, and the arrow is the movement. Descriptions are written for a right-handed signer; mirror everything if your left hand leads. A sign is never just hands: eyebrows and mouth are grammar too (wh-questions like WHAT and WHERE are signed with furrowed brows and a slight head tilt).", "ja": "模式図の読み方：塗りの手＝スタート、輪郭の手＝終わりの位置、矢印＝動き。説明は右利き基準です（左利きの人は左右反転）。手話は手だけではなく眉や口の動きも文法の一部です（WHAT や WHERE のような疑問詞は、眉を寄せて少し首を傾げます）。", "ko": "읽는 법 — 각 도해에서 진한 호박색 손은 시작, 윤곽만 그려진 손은 마무리, 화살표는 움직임입니다. 설명은 오른손잡이 수화자를 기준으로 쓰였습니다; 왼손이 주도적이라면 모든 것을 좌우로 뒤집으세요. 수화는 손만으로 이루어지지 않습니다: 눈썹과 입도 문법의 일부입니다(WHAT, WHERE 같은 의문사는 눈썹을 찌푸리고 머리를 살짝 기울이며 표현합니다).", "es": "CÓMO LEERLO — en cada diagrama, la mano ámbar sólida es el inicio, la mano con solo el contorno es el final y la flecha es el movimiento. Las descripciones están escritas para una persona signante diestra; invierte todo si tu mano izquierda es la dominante. Una seña nunca son solo las manos: las cejas y la boca también son gramática (las preguntas con palabras interrogativas como WHAT y WHERE se signan con las cejas fruncidas y una ligera inclinación de la cabeza).", "fr": "COMMENT LIRE — dans chaque schéma, la main ambrée pleine est le départ, la main en contour est l'arrivée, et la flèche est le mouvement. Les descriptions sont écrites pour un signeur droitier ; inversez tout si votre main gauche domine. Un signe ne se fait jamais qu'avec les mains : les sourcils et la bouche font aussi partie de la grammaire (les questions en wh- comme WHAT et WHERE se signent avec les sourcils froncés et une légère inclinaison de la tête).", "zh": "如何看图——在每幅示意图中，实心的琥珀色手是起始位置，轮廓手是结束位置，箭头表示动作。说明以右手为主导手的手语者为准；如果您以左手为主导，请将左右全部镜像。手语从来不只是手的动作：眉毛和嘴巴也是语法的一部分（WHAT、WHERE 等 wh- 疑问词在打手势时要皱眉，并微微歪头）。", "pt": "COMO LER — em cada diagrama, a mão âmbar preenchida é o início, a mão apenas contornada é o fim, e a seta é o movimento. As descrições foram escritas para um sinalizante destro; inverta tudo se a sua mão esquerda for a dominante. Um sinal nunca é só mãos: as sobrancelhas e a boca também são gramática (perguntas com palavras interrogativas como WHAT e WHERE são sinalizadas com as sobrancelhas franzidas e uma ligeira inclinação da cabeça).", "de": "SO LIEST DU ES — in jedem Diagramm ist die gefüllte bernsteinfarbene Hand der Anfang, die nur umrissene Hand das Ende und der Pfeil die Bewegung. Die Beschreibungen sind für einen rechtshändigen Gebärdenden geschrieben; spiegeln Sie alles, wenn Ihre linke Hand führt. Ein Zeichen ist nie nur Hände: Augenbrauen und Mund sind auch Grammatik (W-Fragen wie WHAT und WHERE werden mit zusammengezogenen Brauen und leicht geneigtem Kopf gebärdet)."}, "searchPh": {"en": "Search a sign — try “thank”…", "ja": "サインを検索 — 「ありがとう」など", "ko": "수화를 검색해 보세요 — “thank”를 입력해 보세요…", "es": "Busca una seña — prueba con «thank»…", "fr": "Rechercher un signe — essayez « merci »…", "zh": "搜索手语——试试“谢谢”…", "pt": "Pesquisar um sinal — experimente “obrigado”…", "de": "Ein Zeichen suchen — versuchen Sie „danke“…"}, "searchAria": {"en": "Search signs", "ja": "サインを検索", "ko": "수화 검색", "es": "Buscar señas", "fr": "Rechercher des signes", "zh": "搜索手语", "pt": "Pesquisar sinais", "de": "Zeichen suchen"}, "emptySigns": {"en": "No sign matches that search yet.", "ja": "該当するサインはまだありません。", "ko": "그 검색어와 일치하는 수화가 아직 없습니다.", "es": "Todavía ninguna seña coincide con esa búsqueda.", "fr": "Aucun signe ne correspond encore à cette recherche.", "zh": "目前还没有符合该搜索的手语。", "pt": "Ainda nenhum sinal corresponde a essa pesquisa.", "de": "Noch kein Zeichen entspricht dieser Suche."}, "showingFmt": {"en": "SHOWING {0} / {1} SIGNS", "ja": "{0} / {1} 件のサインを表示中", "ko": "{0} / {1}개의 수화 표시 중", "es": "MOSTRANDO {0} / {1} SEÑAS", "fr": "AFFICHAGE DE {0} / {1} SIGNES", "zh": "正在显示 {0} / {1} 个手语", "pt": "MOSTRANDO {0} / {1} SINAIS", "de": "ES WERDEN {0} / {1} ZEICHEN ANGEZEIGT"}, "handshape": {"en": "HANDSHAPE", "ja": "手の形", "ko": "손 모양", "es": "FORMA DE LA MANO", "fr": "CONFIGURATION DE LA MAIN", "zh": "手形", "pt": "CONFIGURAÇÃO DA MÃO", "de": "HANDFORM"}, "location": {"en": "LOCATION", "ja": "位置", "ko": "위치", "es": "UBICACIÓN", "fr": "EMPLACEMENT", "zh": "位置", "pt": "LOCALIZAÇÃO", "de": "AUSFÜHRUNGSORT"}, "movement": {"en": "MOVEMENT", "ja": "動き", "ko": "동작", "es": "MOVIMIENTO", "fr": "MOUVEMENT", "zh": "动作", "pt": "MOVIMENTO", "de": "BEWEGUNG"}, "noteLab": {"en": "NOTE", "ja": "メモ", "ko": "메모", "es": "NOTA", "fr": "NOTE", "zh": "备注", "pt": "NOTA", "de": "HINWEIS"}, "studyAid": {"en": "A study aid, honestly labelled. The diagrams are schematics — they show where a sign happens and which way it travels, not the exact look of a real hand. ASL has regional variation, and a Deaf signer's hands on video are always the gold standard. Signs marked as pairs (GOOD / BAD, MOTHER / FATHER) share a starting point on purpose — the difference is the lesson.", "ja": "模式図は「どこで・どちらへ動くか」を示す概略図で、本物の手の見た目そのものではありません。このページは学習の入口としての説明です。ASLにも地域差があり、最終的にはろうのサイナーの動画が一番確かな手本です。", "ko": "솔직하게 밝힌 학습 보조 자료입니다. 도해는 개략도입니다 — 수화가 어디에서 이루어지고 어느 방향으로 이동하는지를 보여줄 뿐, 실제 손의 정확한 모습은 아닙니다. ASL에도 지역차가 있으며, 농인 수화자의 손을 영상으로 보는 것이 언제나 가장 확실한 기준입니다. 쌍으로 표시된 수화(GOOD / BAD, MOTHER / FATHER)는 의도적으로 같은 출발점을 공유합니다 — 그 차이가 바로 배울 점입니다.", "es": "Una ayuda de estudio, etiquetada con honestidad. Los diagramas son esquemas — muestran dónde ocurre una seña y en qué dirección se desplaza, no el aspecto exacto de una mano real. La ASL tiene variación regional, y las manos de una persona signante sorda en video son siempre el patrón de referencia. Las señas marcadas como pares (GOOD / BAD, MOTHER / FATHER) comparten un punto de partida a propósito — la diferencia es la lección.", "fr": "Un outil d'étude, honnêtement présenté. Les schémas sont des représentations simplifiées — ils montrent où un signe se fait et dans quelle direction il se déplace, pas l'apparence exacte d'une vraie main. L'ASL connaît des variations régionales, et les mains d'un signeur Sourd en vidéo restent toujours la référence absolue. Les signes marqués comme paires (GOOD / BAD, MOTHER / FATHER) partagent volontairement un point de départ — la différence est la leçon.", "zh": "一份诚实标注的学习辅助材料。示意图是简图——它们展示手语在什么位置做、朝哪个方向移动，而不是真实手部的确切外观。ASL 存在地区差异，视频中聋人手语者的双手永远是黄金标准。标为成对的手语（GOOD / BAD、MOTHER / FATHER）有意共用同一个起始点——区别正是要学的内容。", "pt": "Um recurso de estudo, honestamente identificado. Os diagramas são esquemáticos — mostram onde um sinal acontece e para onde ele se desloca, não o aspeto exato de uma mão real. A ASL tem variações regionais, e as mãos de um sinalizante Surdo em vídeo são sempre o padrão de ouro. Os sinais marcados como pares (GOOD / BAD, MOTHER / FATHER) partilham propositadamente um ponto de partida — a diferença é a lição.", "de": "Eine Lernhilfe, ehrlich gekennzeichnet. Die Diagramme sind Schemata — sie zeigen, wo ein Zeichen stattfindet und wohin es sich bewegt, nicht das genaue Aussehen einer echten Hand. ASL hat regionale Unterschiede, und die Hände eines gehörlosen Gebärdenden im Video sind immer der Goldstandard. Zeichen, die als Paare markiert sind (GOOD / BAD, MOTHER / FATHER), teilen sich absichtlich einen Ausgangspunkt — der Unterschied ist die Lektion."}, "dictFooter": {"en": "Christopher Studio · Studio E — HANDS. More signs are added to the list over time.", "ja": "Christopher Studio · Studio E — HANDS。リストには随時サインが追加されます。", "ko": "Christopher Studio · Studio E — HANDS. 목록에는 시간이 지나며 수화가 더 추가됩니다.", "es": "Christopher Studio · Studio E — HANDS. Con el tiempo se añaden más señas a la lista.", "fr": "Christopher Studio · Studio E — HANDS. D'autres signes sont ajoutés à la liste au fil du temps.", "zh": "Christopher Studio · Studio E — HANDS。列表会随时间不断添加更多手语。", "pt": "Christopher Studio · Studio E — HANDS. Mais sinais são adicionados à lista ao longo do tempo.", "de": "Christopher Studio · Studio E — HANDS. Die Liste wird mit der Zeit um weitere Zeichen ergänzt."}, "videoHeading": {"en": "Watching in sign language, first.", "ja": "まず、手話で観る。", "ko": "먼저, 수화로 시청하기.", "es": "Ver en lengua de señas, primero.", "fr": "Regarder en langue des signes, d'abord.", "zh": "先用手语观看。", "pt": "Ver em língua de sinais, primeiro.", "de": "Zuerst in Gebärdensprache schauen."}, "videoLede": {"en": "Every video here is signed — news, lessons, stories, music and comedy made by Deaf creators and sign-language channels, embedded from YouTube. The videos belong to their creators; HANDS is a doorway, not a copy.", "ja": "ここにある動画はすべて手話の動画です。ニュース、レッスン、物語、音楽、コメディ——ろうのクリエイターと手話チャンネルの作品を、YouTube の埋め込みで届けています。動画の権利は各クリエイターにあります。HANDS はコピーではなく、入口です。", "ko": "이곳의 모든 영상은 수화로 되어 있습니다 — 농인 창작자와 수화 채널이 만든 뉴스, 수업, 이야기, 음악, 코미디를 YouTube에서 임베드했습니다. 영상은 각 창작자의 것입니다; HANDS는 복사가 아니라 문입니다.", "es": "Todos los videos aquí están signados — noticias, lecciones, historias, música y comedia creados por creadores sordos y canales de lengua de señas, incrustados desde YouTube. Los videos pertenecen a sus creadores; HANDS es una puerta, no una copia.", "fr": "Chaque vidéo ici est signée — actualités, leçons, histoires, musique et humour créés par des créateurs Sourds et des chaînes de langue des signes, intégrées depuis YouTube. Les vidéos appartiennent à leurs créateurs ; HANDS est une porte d'entrée, pas une copie.", "zh": "这里的每个视频都是手语视频——由聋人创作者和手语频道制作的新闻、课程、故事、音乐和喜剧，从 YouTube 嵌入。视频归其创作者所有；HANDS 是一扇门，而不是复制品。", "pt": "Todos os vídeos aqui são sinalizados — notícias, aulas, histórias, música e comédia feitos por criadores Surdos e canais de língua de sinais, incorporados do YouTube. Os vídeos pertencem aos seus criadores; o HANDS é uma porta de entrada, não uma cópia.", "de": "Jedes Video hier ist gebärdet — Nachrichten, Unterricht, Geschichten, Musik und Comedy von gehörlosen Creatorn und Gebärdensprachkanälen, eingebettet von YouTube. Die Videos gehören ihren Creatorn; HANDS ist eine Tür, keine Kopie."}, "videoFooter": {"en": "Christopher Studio · Studio E — HANDS. New videos are added to the shelves over time.", "ja": "Christopher Studio · Studio E — HANDS。動画は随時追加されます。", "ko": "Christopher Studio · Studio E — HANDS. 선반에는 시간이 지나며 새 영상이 추가됩니다.", "es": "Christopher Studio · Studio E — HANDS. Con el tiempo se añaden nuevos videos a las estanterías.", "fr": "Christopher Studio · Studio E — HANDS. De nouvelles vidéos sont ajoutées aux étagères au fil du temps.", "zh": "Christopher Studio · Studio E — HANDS。书架会随时间不断添加新视频。", "pt": "Christopher Studio · Studio E — HANDS. Novos vídeos são adicionados às prateleiras ao longo do tempo.", "de": "Christopher Studio · Studio E — HANDS. Neue Videos kommen mit der Zeit in die Regale."}, "searchResults": {"en": "SEARCH RESULTS", "ja": "検索結果", "ko": "검색 결과", "es": "RESULTADOS DE LA BÚSQUEDA", "fr": "RÉSULTATS DE RECHERCHE", "zh": "搜索结果", "pt": "RESULTADOS DA PESQUISA", "de": "SUCHERGEBNISSE"}, "noVideo": {"en": "No video matches that search yet.", "ja": "該当する動画はまだありません。", "ko": "그 검색어와 일치하는 영상이 아직 없습니다.", "es": "Todavía ningún video coincide con esa búsqueda.", "fr": "Aucune vidéo ne correspond encore à cette recherche.", "zh": "目前还没有符合该搜索的视频。", "pt": "Ainda nenhum vídeo corresponde a essa pesquisa.", "de": "Noch kein Video entspricht dieser Suche."}, "addToList": {"en": "ADD TO MY LIST", "ja": "マイリストに追加", "ko": "내 목록에 추가", "es": "AÑADIR A MI LISTA", "fr": "AJOUTER À MA LISTE", "zh": "添加到我的清单", "pt": "ADICIONAR À MINHA LISTA", "de": "ZU MEINER LISTE HINZUFÜGEN"}, "inMyList": {"en": "IN MY LIST", "ja": "追加済み", "ko": "내 목록에 있음", "es": "EN MI LISTA", "fr": "DANS MA LISTE", "zh": "已在我的清单中", "pt": "NA MINHA LISTA", "de": "IN MEINER LISTE"}, "watchYt": {"en": "WATCH ON YOUTUBE", "ja": "YouTubeで観る", "ko": "YouTube에서 보기", "es": "VER EN YOUTUBE", "fr": "REGARDER SUR YOUTUBE", "zh": "在 YOUTUBE 上观看", "pt": "VER NO YOUTUBE", "de": "AUF YOUTUBE ANSEHEN"}, "videosSuffix": {"en": "VIDEOS", "ja": "本の動画", "ko": "개의 영상", "es": "VIDEOS", "fr": "VIDÉOS", "zh": "个视频", "pt": "VÍDEOS", "de": "VIDEOS"}, "fingerTitle": {"en": "The ASL Alphabet", "ja": "ASLの指文字", "ko": "ASL 알파벳", "es": "El alfabeto de ASL", "fr": "L'alphabet de l'ASL", "zh": "ASL 字母表", "pt": "O Alfabeto da ASL", "de": "Das ASL-Alphabet"}, "fingerIntro": {"en": "One hand, twenty-six letters. Fingerspelling spells out names and words letter by letter — it is how new words enter the conversation.", "ja": "片手で26文字。指文字は名前や単語を1文字ずつ綴る方法で、新しい言葉が会話に入ってくる入口です。", "ko": "한 손으로 스물여섯 글자. 지문자는 이름과 단어를 글자 하나씩 철자하는 방식입니다 — 새 단어가 대화에 들어오는 방법입니다.", "es": "Una mano, veintiséis letras. El deletreo dactilológico deletrea nombres y palabras letra por letra — es la forma en que las palabras nuevas entran en la conversación.", "fr": "Une main, vingt-six lettres. La dactylologie épelle les noms et les mots lettre par lettre — c'est ainsi que de nouveaux mots entrent dans la conversation.", "zh": "一只手，二十六个字母。手指字母逐个字母拼出名字和单词——新词就是这样进入对话的。", "pt": "Uma mão, vinte e seis letras. A datilologia soletra nomes e palavras letra a letra — é assim que palavras novas entram na conversa.", "de": "Eine Hand, sechsundzwanzig Buchstaben. Das Fingeralphabet buchstabiert Namen und Wörter Buchstabe für Buchstabe — so kommen neue Wörter ins Gespräch."}, "schematicNote": {"en": "SCHEMATICS, HONESTLY — these drawings show the shape idea of each letter — which fingers are up, bent or folded — not the exact look of a real hand. Letters marked with an arrow move: J traces its own curve and Z draws a Z in the air. Japanese Sign Language has its own, different fingerspelling — this chart is ASL only.", "ja": "模式図の正直な注記：この図は「どの指が立って、曲がって、折れているか」という形の考え方を示すもので、本物の手の見た目そのものではありません。矢印つきの文字は動きます（J は曲線を描き、Z は空中に Z を書きます）。日本手話の指文字は別の体系で、この表は ASL 専用です。", "ko": "솔직한 개략도 — 이 그림들은 각 글자의 모양 개념 — 어떤 손가락이 서 있고, 구부러져 있고, 접혀 있는지 — 을 보여줄 뿐, 실제 손의 정확한 모습은 아닙니다. 화살표가 표시된 글자는 움직입니다: J는 자기 곡선을 따라 그리고 Z는 공중에 Z를 그립니다. 일본 수화에는 그 자체의 다른 지문자가 있습니다 — 이 표는 ASL 전용입니다.", "es": "ESQUEMAS, CON HONESTIDAD — estos dibujos muestran la idea de la forma de cada letra — qué dedos están levantados, doblados o plegados — no el aspecto exacto de una mano real. Las letras marcadas con una flecha se mueven: la J traza su propia curva y la Z dibuja una Z en el aire. La lengua de señas japonesa tiene su propio deletreo dactilológico, diferente — esta tabla es solo de ASL.", "fr": "SCHÉMAS, EN TOUTE HONNÊTETÉ — ces dessins montrent l'idée de la forme de chaque lettre — quels doigts sont levés, pliés ou repliés — pas l'apparence exacte d'une vraie main. Les lettres marquées d'une flèche bougent : J trace sa propre courbe et Z dessine un Z dans l'air. La langue des signes japonaise a sa propre dactylologie, différente — ce tableau concerne uniquement l'ASL.", "zh": "关于示意图的诚实说明——这些图展示每个字母的形状概念——哪些手指竖起、弯曲或折叠——而不是真实手部的确切外观。标有箭头的字母会动：J 画出自己的曲线，Z 在空中画出一个 Z。日本手语有自己不同的手指字母——本表仅适用于 ASL。", "pt": "ESQUEMAS, COM HONESTIDADE — estes desenhos mostram a ideia da forma de cada letra — quais dedos estão levantados, dobrados ou recolhidos — não o aspeto exato de uma mão real. As letras marcadas com uma seta movem-se: o J traça a sua própria curva e o Z desenha um Z no ar. A Língua de Sinais Japonesa tem a sua própria datilologia, diferente — esta tabela é só da ASL.", "de": "SCHEMATA, EHRLICH GESAGT — diese Zeichnungen zeigen die Formidee jedes Buchstabens — welche Finger oben, gebeugt oder gefaltet sind — nicht das genaue Aussehen einer echten Hand. Buchstaben mit einem Pfeil bewegen sich: J zeichnet seine eigene Kurve nach und Z malt ein Z in die Luft. Die Japanische Gebärdensprache hat ihr eigenes, anderes Fingeralphabet — diese Tabelle gilt nur für ASL."}, "azLabel": {"en": "Alphabet", "ja": "アルファベット", "ko": "알파벳", "es": "Alfabeto", "fr": "Alphabet", "zh": "字母表", "pt": "Alfabeto", "de": "Alphabet"}, "numbersLabel": {"en": "Numbers", "ja": "数字", "ko": "숫자", "es": "Números", "fr": "Nombres", "zh": "数字", "pt": "Números", "de": "Zahlen"}, "numbersNote": {"en": "Numbers 6–9 touch the thumb to one fingertip — pinky for 6, then ring, middle, index.", "ja": "6〜9 は親指を指先に触れます（6＝小指、次に薬指、中指、人差し指の順）。", "ko": "숫자 6–9는 엄지를 손가락 끝에 닿게 합니다 — 6은 새끼손가락, 그다음 약지, 중지, 검지 순입니다.", "es": "Los números 6–9 tocan la yema de un dedo con el pulgar — el meñique para el 6, luego el anular, el medio y el índice.", "fr": "Les nombres de 6 à 9 touchent le pouce du bout d'un doigt — l'auriculaire pour 6, puis l'annulaire, le majeur, l'index.", "zh": "数字 6–9 是用拇指触碰一根手指的指尖——6 是小指，然后依次是无名指、中指、食指。", "pt": "Os números 6–9 tocam com o polegar na ponta de um dedo — mindinho para o 6, depois anelar, médio, indicador.", "de": "Die Zahlen 6–9 berühren mit dem Daumen eine Fingerspitze — kleiner Finger für 6, dann Ring-, Mittel-, Zeigefinger."}, "practiceTip": {"en": "Practice tip. Learn your own name first — it is the word you will fingerspell most. Then the letters that look alike (M / N, K / P) side by side: the difference is the lesson.", "ja": "練習のコツ：まず自分の名前を覚えること。一番よく使う言葉だからです。次に、似ている文字（M と N、K と P）を並べて比べること——違いこそがレッスンです。", "ko": "연습 팁. 먼저 자기 이름을 배우세요 — 가장 자주 지문자로 표현하게 될 단어입니다. 그다음 비슷하게 생긴 글자들(M / N, K / P)을 나란히 비교하세요: 그 차이가 바로 배울 점입니다.", "es": "Consejo de práctica. Aprende primero tu propio nombre — es la palabra que más deletrearás. Luego las letras que se parecen (M / N, K / P) una al lado de la otra: la diferencia es la lección.", "fr": "Conseil d'entraînement. Apprenez d'abord votre propre nom — c'est le mot que vous épellerez le plus souvent. Ensuite, les lettres qui se ressemblent (M / N, K / P) côte à côte : la différence est la leçon.", "zh": "练习小贴士。先学自己的名字——这是您最常拼写的词。然后把长得相似的字母（M / N、K / P）放在一起对比：区别正是要学的内容。", "pt": "Dica de prática. Aprenda primeiro o seu próprio nome — é a palavra que mais vai soletrar em datilologia. Depois as letras que se parecem (M / N, K / P) lado a lado: a diferença é a lição.", "de": "Übungstipp. Lernen Sie zuerst Ihren eigenen Namen — es ist das Wort, das Sie am häufigsten mit dem Fingeralphabet buchstabieren werden. Dann die Buchstaben, die sich ähneln (M / N, K / P), nebeneinander: Der Unterschied ist die Lektion."}, "diagramFor": {"en": "Sign diagram for", "ja": "サインの模式図：", "ko": "수화 도해:", "es": "Diagrama de la seña de", "fr": "Schéma du signe pour", "zh": "手语示意图：", "pt": "Diagrama do sinal para", "de": "Gebärdendiagramm für"}, "videoSearchPh": {"en": "Search videos — try “news”, 「ニュース」…", "ja": "動画を検索 — 「ニュース」など", "ko": "동영상 검색 — “news”를 입력해 보세요…", "es": "Busca vídeos — prueba con “news”…", "fr": "Rechercher des vidéos — essayez « news »…", "zh": "搜索视频 — 试试“news”…", "pt": "Pesquise vídeos — tente “news”…", "de": "Videos suchen — z. B. „news“…"}, "videoSearchAria": {"en": "Search videos", "ja": "動画を検索", "ko": "동영상 검색", "es": "Buscar vídeos", "fr": "Rechercher des vidéos", "zh": "搜索视频", "pt": "Pesquisar vídeos", "de": "Videos suchen"}, "title": {"en": "HANDS — Sign Language Dictionary · Christopher Studio", "ja": "HANDS — Sign Language Dictionary · Christopher Studio", "ko": "HANDS — Sign Language Dictionary · Christopher Studio", "es": "HANDS — Sign Language Dictionary · Christopher Studio", "fr": "HANDS — Sign Language Dictionary · Christopher Studio", "zh": "HANDS — Sign Language Dictionary · Christopher Studio", "pt": "HANDS — Sign Language Dictionary · Christopher Studio", "de": "HANDS — Sign Language Dictionary · Christopher Studio"}};
+window.__STUDIO_DICT__ = {"tabDict":{"en":"DICTIONARY","ja":"辞典","ko":"사전","es":"DICCIONARIO","fr":"DICTIONNAIRE","zh":"词典","pt":"DICIONÁRIO","de":"WÖRTERBUCH"},"tabVideos":{"en":"VIDEOS","ja":"動画","ko":"동영상","es":"VIDEOS","fr":"VIDÉOS","zh":"视频","pt":"VÍDEOS","de":"VIDEOS"},"tabFinger":{"en":"FINGERSPELLING","ja":"指文字","ko":"지문자","es":"DELETREO DACTILOLÓGICO","fr":"DACTYLOLOGIE","zh":"手指字母","pt":"DATILOLOGIA","de":"FINGERALPHABET"},"tabMyList":{"en":"MY LIST","ja":"マイリスト","ko":"내 목록","es":"MI LISTA","fr":"MA LISTE","zh":"我的清单","pt":"MINHA LISTA","de":"MEINE LISTE"},"kickerRoom":{"en":"The Sign Language Room","ja":"手話の部屋","ko":"수화의 방","es":"La sala de la lengua de señas","fr":"La salle des langues des signes","zh":"手语小屋","pt":"A Sala da Língua de Sinais","de":"Der Raum der Gebärdensprache"},"lede":{"en":"Fifty famous ASL signs, each with a diagram and a breakdown — the handshape, where it happens (location), and how it moves (movement). Each sign also carries its ASL gloss, the written form signers use. Plus three guests: the same “thank you” in JSL, BSL and LSF — because sign language is not one language.","ja":"有名なASL（アメリカ手話）のサイン50個に、模式図と「手の形・位置・動き」の分解説明を付けました。各サインにはASLのグロス（手話の表記法）と日本語の意味つき。あとから追加していける作りになっています。加えて、日本手話（JSL）・イギリス手話（BSL）・フランス手話（LSF）の「ありがとう」3件も収録——手話は世界共通ではありません。","ko":"유명한 ASL 수화 50개에 각각 도해와 해설 — 손 모양, 수화를 하는 위치(위치), 움직이는 방식(동작) — 을 붙였습니다. 각 수화에는 수화자가 사용하는 표기법인 ASL 글로스도 함께 실려 있습니다. 여기에 게스트 3개가 더해집니다: JSL, BSL, LSF로 각각 표현하는 “고마워요” — 수화는 하나의 언어가 아니기 때문입니다.","es":"Cincuenta señas famosas de ASL, cada una con un diagrama y un desglose — la forma de la mano, dónde ocurre (ubicación) y cómo se mueve (movimiento). Cada seña lleva también su glosa de ASL, la forma escrita que usan las personas signantes. Más tres invitadas: el mismo «gracias» en JSL, BSL y LSF — porque la lengua de señas no es una sola lengua.","fr":"Cinquante signes célèbres de l'ASL, chacun avec un schéma et une explication détaillée — la configuration de la main, l'endroit où il se fait (emplacement) et la façon dont il bouge (mouvement). Chaque signe comporte aussi sa glose en ASL, la forme écrite utilisée par les signeurs. Plus trois invités : le même « merci » en JSL, BSL et LSF — parce que la langue des signes n'est pas une seule langue.","zh":"五十个著名的 ASL 手语，每个都配有示意图和分解说明——手形、做手势的位置（部位）以及移动方式（动作）。每个手语还附有 ASL 书面记号（gloss），即手语使用者使用的书写形式。另外还有三位嘉宾：分别用 JSL、BSL 和 LSF 表示的同一个“谢谢”——因为手语并不是一种统一的语言。","pt":"Cinquenta sinais famosos da ASL, cada um com um diagrama e uma explicação detalhada — a configuração da mão, onde acontece (localização) e como se move (movimento). Cada sinal traz também a sua glosa em ASL, a forma escrita que os sinalizantes usam. Mais três convidados: o mesmo “obrigado” em JSL, BSL e LSF — porque a língua de sinais não é uma só língua.","de":"Fünfzig berühmte ASL-Zeichen, jedes mit einem Diagramm und einer Aufschlüsselung — die Handform, wo es stattfindet (Ausführungsort) und wie es sich bewegt (Bewegung). Jedes Zeichen trägt auch seine ASL-Glosse, die Schriftform, die Gebärdende verwenden. Dazu drei Gäste: dasselbe „Danke“ in JSL, BSL und LSF — weil Gebärdensprache nicht eine einzige Sprache ist."},"howto":{"en":"HOW TO READ — in each diagram the solid amber hand is the start, the outlined hand is the finish, and the arrow is the movement. Descriptions are written for a right-handed signer; mirror everything if your left hand leads. A sign is never just hands: eyebrows and mouth are grammar too (wh-questions like WHAT and WHERE are signed with furrowed brows and a slight head tilt). The diagrams move — watch the solid hand travel the arrow’s path.","ja":"模式図の読み方：塗りの手＝スタート、輪郭の手＝終わりの位置、矢印＝動き。説明は右利き基準です（左利きの人は左右反転）。手話は手だけではなく眉や口の動きも文法の一部です（WHAT や WHERE のような疑問詞は、眉を寄せて少し首を傾げます）。模式図は動きます——塗りの手が矢印の向きに動くところを見てください。","ko":"읽는 법 — 각 도해에서 진한 호박색 손은 시작, 윤곽만 그려진 손은 마무리, 화살표는 움직임입니다. 설명은 오른손잡이 수화자를 기준으로 쓰였습니다; 왼손이 주도적이라면 모든 것을 좌우로 뒤집으세요. 수화는 손만으로 이루어지지 않습니다: 눈썹과 입도 문법의 일부입니다(WHAT, WHERE 같은 의문사는 눈썹을 찌푸리고 머리를 살짝 기울이며 표현합니다).도해는 움직입니다 — 진한 손이 화살표 방향으로 이동하는 것을 보세요.","es":"CÓMO LEERLO — en cada diagrama, la mano ámbar sólida es el inicio, la mano con solo el contorno es el final y la flecha es el movimiento. Las descripciones están escritas para una persona signante diestra; invierte todo si tu mano izquierda es la dominante. Una seña nunca son solo las manos: las cejas y la boca también son gramática (las preguntas con palabras interrogativas como WHAT y WHERE se signan con las cejas fruncidas y una ligera inclinación de la cabeza).Los diagramas se mueven — mira cómo la mano sólida recorre el camino de la flecha.","fr":"COMMENT LIRE — dans chaque schéma, la main ambrée pleine est le départ, la main en contour est l'arrivée, et la flèche est le mouvement. Les descriptions sont écrites pour un signeur droitier ; inversez tout si votre main gauche domine. Un signe ne se fait jamais qu'avec les mains : les sourcils et la bouche font aussi partie de la grammaire (les questions en wh- comme WHAT et WHERE se signent avec les sourcils froncés et une légère inclinaison de la tête).Les schémas bougent — regardez la main pleine suivre le trajet de la flèche.","zh":"如何看图——在每幅示意图中，实心的琥珀色手是起始位置，轮廓手是结束位置，箭头表示动作。说明以右手为主导手的手语者为准；如果您以左手为主导，请将左右全部镜像。手语从来不只是手的动作：眉毛和嘴巴也是语法的一部分（WHAT、WHERE 等 wh- 疑问词在打手势时要皱眉，并微微歪头）。示意图会动——请看实心的手沿着箭头的路径移动。","pt":"COMO LER — em cada diagrama, a mão âmbar preenchida é o início, a mão apenas contornada é o fim, e a seta é o movimento. As descrições foram escritas para um sinalizante destro; inverta tudo se a sua mão esquerda for a dominante. Um sinal nunca é só mãos: as sobrancelhas e a boca também são gramática (perguntas com palavras interrogativas como WHAT e WHERE são sinalizadas com as sobrancelhas franzidas e uma ligeira inclinação da cabeça).Os diagramas movem-se — veja a mão preenchida a percorrer o caminho da seta.","de":"SO LIEST DU ES — in jedem Diagramm ist die gefüllte bernsteinfarbene Hand der Anfang, die nur umrissene Hand das Ende und der Pfeil die Bewegung. Die Beschreibungen sind für einen rechtshändigen Gebärdenden geschrieben; spiegeln Sie alles, wenn Ihre linke Hand führt. Ein Zeichen ist nie nur Hände: Augenbrauen und Mund sind auch Grammatik (W-Fragen wie WHAT und WHERE werden mit zusammengezogenen Brauen und leicht geneigtem Kopf gebärdet).Die Diagramme bewegen sich — sieh zu, wie die gefüllte Hand dem Weg des Pfeils folgt."},"searchPh":{"en":"Search a sign — try “thank”…","ja":"サインを検索 — 「ありがとう」など","ko":"수화를 검색해 보세요 — “thank”를 입력해 보세요…","es":"Busca una seña — prueba con «thank»…","fr":"Rechercher un signe — essayez « merci »…","zh":"搜索手语——试试“谢谢”…","pt":"Pesquisar um sinal — experimente “obrigado”…","de":"Ein Zeichen suchen — versuchen Sie „danke“…"},"searchAria":{"en":"Search signs","ja":"サインを検索","ko":"수화 검색","es":"Buscar señas","fr":"Rechercher des signes","zh":"搜索手语","pt":"Pesquisar sinais","de":"Zeichen suchen"},"emptySigns":{"en":"No sign matches that search yet.","ja":"該当するサインはまだありません。","ko":"그 검색어와 일치하는 수화가 아직 없습니다.","es":"Todavía ninguna seña coincide con esa búsqueda.","fr":"Aucun signe ne correspond encore à cette recherche.","zh":"目前还没有符合该搜索的手语。","pt":"Ainda nenhum sinal corresponde a essa pesquisa.","de":"Noch kein Zeichen entspricht dieser Suche."},"showingFmt":{"en":"SHOWING {0} / {1} SIGNS","ja":"{0} / {1} 件のサインを表示中","ko":"{0} / {1}개의 수화 표시 중","es":"MOSTRANDO {0} / {1} SEÑAS","fr":"AFFICHAGE DE {0} / {1} SIGNES","zh":"正在显示 {0} / {1} 个手语","pt":"MOSTRANDO {0} / {1} SINAIS","de":"ES WERDEN {0} / {1} ZEICHEN ANGEZEIGT"},"handshape":{"en":"HANDSHAPE","ja":"手の形","ko":"손 모양","es":"FORMA DE LA MANO","fr":"CONFIGURATION DE LA MAIN","zh":"手形","pt":"CONFIGURAÇÃO DA MÃO","de":"HANDFORM"},"location":{"en":"LOCATION","ja":"位置","ko":"위치","es":"UBICACIÓN","fr":"EMPLACEMENT","zh":"位置","pt":"LOCALIZAÇÃO","de":"AUSFÜHRUNGSORT"},"movement":{"en":"MOVEMENT","ja":"動き","ko":"동작","es":"MOVIMIENTO","fr":"MOUVEMENT","zh":"动作","pt":"MOVIMENTO","de":"BEWEGUNG"},"noteLab":{"en":"NOTE","ja":"メモ","ko":"메모","es":"NOTA","fr":"NOTE","zh":"备注","pt":"NOTA","de":"HINWEIS"},"studyAid":{"en":"A study aid, honestly labelled. The diagrams are schematics — they show where a sign happens and which way it travels, not the exact look of a real hand. ASL has regional variation, and a Deaf signer's hands on video are always the gold standard. Signs marked as pairs (GOOD / BAD, MOTHER / FATHER) share a starting point on purpose — the difference is the lesson.","ja":"模式図は「どこで・どちらへ動くか」を示す概略図で、本物の手の見た目そのものではありません。このページは学習の入口としての説明です。ASLにも地域差があり、最終的にはろうのサイナーの動画が一番確かな手本です。","ko":"솔직하게 밝힌 학습 보조 자료입니다. 도해는 개략도입니다 — 수화가 어디에서 이루어지고 어느 방향으로 이동하는지를 보여줄 뿐, 실제 손의 정확한 모습은 아닙니다. ASL에도 지역차가 있으며, 농인 수화자의 손을 영상으로 보는 것이 언제나 가장 확실한 기준입니다. 쌍으로 표시된 수화(GOOD / BAD, MOTHER / FATHER)는 의도적으로 같은 출발점을 공유합니다 — 그 차이가 바로 배울 점입니다.","es":"Una ayuda de estudio, etiquetada con honestidad. Los diagramas son esquemas — muestran dónde ocurre una seña y en qué dirección se desplaza, no el aspecto exacto de una mano real. La ASL tiene variación regional, y las manos de una persona signante sorda en video son siempre el patrón de referencia. Las señas marcadas como pares (GOOD / BAD, MOTHER / FATHER) comparten un punto de partida a propósito — la diferencia es la lección.","fr":"Un outil d'étude, honnêtement présenté. Les schémas sont des représentations simplifiées — ils montrent où un signe se fait et dans quelle direction il se déplace, pas l'apparence exacte d'une vraie main. L'ASL connaît des variations régionales, et les mains d'un signeur Sourd en vidéo restent toujours la référence absolue. Les signes marqués comme paires (GOOD / BAD, MOTHER / FATHER) partagent volontairement un point de départ — la différence est la leçon.","zh":"一份诚实标注的学习辅助材料。示意图是简图——它们展示手语在什么位置做、朝哪个方向移动，而不是真实手部的确切外观。ASL 存在地区差异，视频中聋人手语者的双手永远是黄金标准。标为成对的手语（GOOD / BAD、MOTHER / FATHER）有意共用同一个起始点——区别正是要学的内容。","pt":"Um recurso de estudo, honestamente identificado. Os diagramas são esquemáticos — mostram onde um sinal acontece e para onde ele se desloca, não o aspeto exato de uma mão real. A ASL tem variações regionais, e as mãos de um sinalizante Surdo em vídeo são sempre o padrão de ouro. Os sinais marcados como pares (GOOD / BAD, MOTHER / FATHER) partilham propositadamente um ponto de partida — a diferença é a lição.","de":"Eine Lernhilfe, ehrlich gekennzeichnet. Die Diagramme sind Schemata — sie zeigen, wo ein Zeichen stattfindet und wohin es sich bewegt, nicht das genaue Aussehen einer echten Hand. ASL hat regionale Unterschiede, und die Hände eines gehörlosen Gebärdenden im Video sind immer der Goldstandard. Zeichen, die als Paare markiert sind (GOOD / BAD, MOTHER / FATHER), teilen sich absichtlich einen Ausgangspunkt — der Unterschied ist die Lektion."},"dictFooter":{"en":"Christopher Studio · Studio E — HANDS. More signs are added to the list over time.","ja":"Christopher Studio · Studio E — HANDS。リストには随時サインが追加されます。","ko":"Christopher Studio · Studio E — HANDS. 목록에는 시간이 지나며 수화가 더 추가됩니다.","es":"Christopher Studio · Studio E — HANDS. Con el tiempo se añaden más señas a la lista.","fr":"Christopher Studio · Studio E — HANDS. D'autres signes sont ajoutés à la liste au fil du temps.","zh":"Christopher Studio · Studio E — HANDS。列表会随时间不断添加更多手语。","pt":"Christopher Studio · Studio E — HANDS. Mais sinais são adicionados à lista ao longo do tempo.","de":"Christopher Studio · Studio E — HANDS. Die Liste wird mit der Zeit um weitere Zeichen ergänzt."},"videoHeading":{"en":"Watching in sign language, first.","ja":"まず、手話で観る。","ko":"먼저, 수화로 시청하기.","es":"Ver en lengua de señas, primero.","fr":"Regarder en langue des signes, d'abord.","zh":"先用手语观看。","pt":"Ver em língua de sinais, primeiro.","de":"Zuerst in Gebärdensprache schauen."},"videoLede":{"en":"Every video here is signed — news, lessons, stories, music and comedy made by Deaf creators and sign-language channels, embedded from YouTube. The videos belong to their creators; HANDS is a doorway, not a copy.","ja":"ここにある動画はすべて手話の動画です。ニュース、レッスン、物語、音楽、コメディ——ろうのクリエイターと手話チャンネルの作品を、YouTube の埋め込みで届けています。動画の権利は各クリエイターにあります。HANDS はコピーではなく、入口です。","ko":"이곳의 모든 영상은 수화로 되어 있습니다 — 농인 창작자와 수화 채널이 만든 뉴스, 수업, 이야기, 음악, 코미디를 YouTube에서 임베드했습니다. 영상은 각 창작자의 것입니다; HANDS는 복사가 아니라 문입니다.","es":"Todos los videos aquí están signados — noticias, lecciones, historias, música y comedia creados por creadores sordos y canales de lengua de señas, incrustados desde YouTube. Los videos pertenecen a sus creadores; HANDS es una puerta, no una copia.","fr":"Chaque vidéo ici est signée — actualités, leçons, histoires, musique et humour créés par des créateurs Sourds et des chaînes de langue des signes, intégrées depuis YouTube. Les vidéos appartiennent à leurs créateurs ; HANDS est une porte d'entrée, pas une copie.","zh":"这里的每个视频都是手语视频——由聋人创作者和手语频道制作的新闻、课程、故事、音乐和喜剧，从 YouTube 嵌入。视频归其创作者所有；HANDS 是一扇门，而不是复制品。","pt":"Todos os vídeos aqui são sinalizados — notícias, aulas, histórias, música e comédia feitos por criadores Surdos e canais de língua de sinais, incorporados do YouTube. Os vídeos pertencem aos seus criadores; o HANDS é uma porta de entrada, não uma cópia.","de":"Jedes Video hier ist gebärdet — Nachrichten, Unterricht, Geschichten, Musik und Comedy von gehörlosen Creatorn und Gebärdensprachkanälen, eingebettet von YouTube. Die Videos gehören ihren Creatorn; HANDS ist eine Tür, keine Kopie."},"videoFooter":{"en":"Christopher Studio · Studio E — HANDS. New videos are added to the shelves over time.","ja":"Christopher Studio · Studio E — HANDS。動画は随時追加されます。","ko":"Christopher Studio · Studio E — HANDS. 선반에는 시간이 지나며 새 영상이 추가됩니다.","es":"Christopher Studio · Studio E — HANDS. Con el tiempo se añaden nuevos videos a las estanterías.","fr":"Christopher Studio · Studio E — HANDS. De nouvelles vidéos sont ajoutées aux étagères au fil du temps.","zh":"Christopher Studio · Studio E — HANDS。书架会随时间不断添加新视频。","pt":"Christopher Studio · Studio E — HANDS. Novos vídeos são adicionados às prateleiras ao longo do tempo.","de":"Christopher Studio · Studio E — HANDS. Neue Videos kommen mit der Zeit in die Regale."},"searchResults":{"en":"SEARCH RESULTS","ja":"検索結果","ko":"검색 결과","es":"RESULTADOS DE LA BÚSQUEDA","fr":"RÉSULTATS DE RECHERCHE","zh":"搜索结果","pt":"RESULTADOS DA PESQUISA","de":"SUCHERGEBNISSE"},"noVideo":{"en":"No video matches that search yet.","ja":"該当する動画はまだありません。","ko":"그 검색어와 일치하는 영상이 아직 없습니다.","es":"Todavía ningún video coincide con esa búsqueda.","fr":"Aucune vidéo ne correspond encore à cette recherche.","zh":"目前还没有符合该搜索的视频。","pt":"Ainda nenhum vídeo corresponde a essa pesquisa.","de":"Noch kein Video entspricht dieser Suche."},"addToList":{"en":"ADD TO MY LIST","ja":"マイリストに追加","ko":"내 목록에 추가","es":"AÑADIR A MI LISTA","fr":"AJOUTER À MA LISTE","zh":"添加到我的清单","pt":"ADICIONAR À MINHA LISTA","de":"ZU MEINER LISTE HINZUFÜGEN"},"inMyList":{"en":"IN MY LIST","ja":"追加済み","ko":"내 목록에 있음","es":"EN MI LISTA","fr":"DANS MA LISTE","zh":"已在我的清单中","pt":"NA MINHA LISTA","de":"IN MEINER LISTE"},"watchYt":{"en":"WATCH ON YOUTUBE","ja":"YouTubeで観る","ko":"YouTube에서 보기","es":"VER EN YOUTUBE","fr":"REGARDER SUR YOUTUBE","zh":"在 YOUTUBE 上观看","pt":"VER NO YOUTUBE","de":"AUF YOUTUBE ANSEHEN"},"videosSuffix":{"en":"VIDEOS","ja":"本の動画","ko":"개의 영상","es":"VIDEOS","fr":"VIDÉOS","zh":"个视频","pt":"VÍDEOS","de":"VIDEOS"},"fingerTitle":{"en":"The ASL Alphabet","ja":"ASLの指文字","ko":"ASL 알파벳","es":"El alfabeto de ASL","fr":"L'alphabet de l'ASL","zh":"ASL 字母表","pt":"O Alfabeto da ASL","de":"Das ASL-Alphabet"},"fingerIntro":{"en":"One hand, twenty-six letters. Fingerspelling spells out names and words letter by letter — it is how new words enter the conversation.","ja":"片手で26文字。指文字は名前や単語を1文字ずつ綴る方法で、新しい言葉が会話に入ってくる入口です。","ko":"한 손으로 스물여섯 글자. 지문자는 이름과 단어를 글자 하나씩 철자하는 방식입니다 — 새 단어가 대화에 들어오는 방법입니다.","es":"Una mano, veintiséis letras. El deletreo dactilológico deletrea nombres y palabras letra por letra — es la forma en que las palabras nuevas entran en la conversación.","fr":"Une main, vingt-six lettres. La dactylologie épelle les noms et les mots lettre par lettre — c'est ainsi que de nouveaux mots entrent dans la conversation.","zh":"一只手，二十六个字母。手指字母逐个字母拼出名字和单词——新词就是这样进入对话的。","pt":"Uma mão, vinte e seis letras. A datilologia soletra nomes e palavras letra a letra — é assim que palavras novas entram na conversa.","de":"Eine Hand, sechsundzwanzig Buchstaben. Das Fingeralphabet buchstabiert Namen und Wörter Buchstabe für Buchstabe — so kommen neue Wörter ins Gespräch."},"schematicNote":{"en":"SCHEMATICS, HONESTLY — these drawings show the shape idea of each letter — which fingers are up, bent or folded — not the exact look of a real hand. Letters marked with an arrow move: J traces its own curve and Z draws a Z in the air. Japanese Sign Language has its own, different fingerspelling — this chart is ASL only.","ja":"模式図の正直な注記：この図は「どの指が立って、曲がって、折れているか」という形の考え方を示すもので、本物の手の見た目そのものではありません。矢印つきの文字は動きます（J は曲線を描き、Z は空中に Z を書きます）。日本手話の指文字は別の体系で、この表は ASL 専用です。","ko":"솔직한 개략도 — 이 그림들은 각 글자의 모양 개념 — 어떤 손가락이 서 있고, 구부러져 있고, 접혀 있는지 — 을 보여줄 뿐, 실제 손의 정확한 모습은 아닙니다. 화살표가 표시된 글자는 움직입니다: J는 자기 곡선을 따라 그리고 Z는 공중에 Z를 그립니다. 일본 수화에는 그 자체의 다른 지문자가 있습니다 — 이 표는 ASL 전용입니다.","es":"ESQUEMAS, CON HONESTIDAD — estos dibujos muestran la idea de la forma de cada letra — qué dedos están levantados, doblados o plegados — no el aspecto exacto de una mano real. Las letras marcadas con una flecha se mueven: la J traza su propia curva y la Z dibuja una Z en el aire. La lengua de señas japonesa tiene su propio deletreo dactilológico, diferente — esta tabla es solo de ASL.","fr":"SCHÉMAS, EN TOUTE HONNÊTETÉ — ces dessins montrent l'idée de la forme de chaque lettre — quels doigts sont levés, pliés ou repliés — pas l'apparence exacte d'une vraie main. Les lettres marquées d'une flèche bougent : J trace sa propre courbe et Z dessine un Z dans l'air. La langue des signes japonaise a sa propre dactylologie, différente — ce tableau concerne uniquement l'ASL.","zh":"关于示意图的诚实说明——这些图展示每个字母的形状概念——哪些手指竖起、弯曲或折叠——而不是真实手部的确切外观。标有箭头的字母会动：J 画出自己的曲线，Z 在空中画出一个 Z。日本手语有自己不同的手指字母——本表仅适用于 ASL。","pt":"ESQUEMAS, COM HONESTIDADE — estes desenhos mostram a ideia da forma de cada letra — quais dedos estão levantados, dobrados ou recolhidos — não o aspeto exato de uma mão real. As letras marcadas com uma seta movem-se: o J traça a sua própria curva e o Z desenha um Z no ar. A Língua de Sinais Japonesa tem a sua própria datilologia, diferente — esta tabela é só da ASL.","de":"SCHEMATA, EHRLICH GESAGT — diese Zeichnungen zeigen die Formidee jedes Buchstabens — welche Finger oben, gebeugt oder gefaltet sind — nicht das genaue Aussehen einer echten Hand. Buchstaben mit einem Pfeil bewegen sich: J zeichnet seine eigene Kurve nach und Z malt ein Z in die Luft. Die Japanische Gebärdensprache hat ihr eigenes, anderes Fingeralphabet — diese Tabelle gilt nur für ASL."},"azLabel":{"en":"Alphabet","ja":"アルファベット","ko":"알파벳","es":"Alfabeto","fr":"Alphabet","zh":"字母表","pt":"Alfabeto","de":"Alphabet"},"numbersLabel":{"en":"Numbers","ja":"数字","ko":"숫자","es":"Números","fr":"Nombres","zh":"数字","pt":"Números","de":"Zahlen"},"numbersNote":{"en":"Numbers 6–9 touch the thumb to one fingertip — pinky for 6, then ring, middle, index.","ja":"6〜9 は親指を指先に触れます（6＝小指、次に薬指、中指、人差し指の順）。","ko":"숫자 6–9는 엄지를 손가락 끝에 닿게 합니다 — 6은 새끼손가락, 그다음 약지, 중지, 검지 순입니다.","es":"Los números 6–9 tocan la yema de un dedo con el pulgar — el meñique para el 6, luego el anular, el medio y el índice.","fr":"Les nombres de 6 à 9 touchent le pouce du bout d'un doigt — l'auriculaire pour 6, puis l'annulaire, le majeur, l'index.","zh":"数字 6–9 是用拇指触碰一根手指的指尖——6 是小指，然后依次是无名指、中指、食指。","pt":"Os números 6–9 tocam com o polegar na ponta de um dedo — mindinho para o 6, depois anelar, médio, indicador.","de":"Die Zahlen 6–9 berühren mit dem Daumen eine Fingerspitze — kleiner Finger für 6, dann Ring-, Mittel-, Zeigefinger."},"practiceTip":{"en":"Practice tip. Learn your own name first — it is the word you will fingerspell most. Then the letters that look alike (M / N, K / P) side by side: the difference is the lesson.","ja":"練習のコツ：まず自分の名前を覚えること。一番よく使う言葉だからです。次に、似ている文字（M と N、K と P）を並べて比べること——違いこそがレッスンです。","ko":"연습 팁. 먼저 자기 이름을 배우세요 — 가장 자주 지문자로 표현하게 될 단어입니다. 그다음 비슷하게 생긴 글자들(M / N, K / P)을 나란히 비교하세요: 그 차이가 바로 배울 점입니다.","es":"Consejo de práctica. Aprende primero tu propio nombre — es la palabra que más deletrearás. Luego las letras que se parecen (M / N, K / P) una al lado de la otra: la diferencia es la lección.","fr":"Conseil d'entraînement. Apprenez d'abord votre propre nom — c'est le mot que vous épellerez le plus souvent. Ensuite, les lettres qui se ressemblent (M / N, K / P) côte à côte : la différence est la leçon.","zh":"练习小贴士。先学自己的名字——这是您最常拼写的词。然后把长得相似的字母（M / N、K / P）放在一起对比：区别正是要学的内容。","pt":"Dica de prática. Aprenda primeiro o seu próprio nome — é a palavra que mais vai soletrar em datilologia. Depois as letras que se parecem (M / N, K / P) lado a lado: a diferença é a lição.","de":"Übungstipp. Lernen Sie zuerst Ihren eigenen Namen — es ist das Wort, das Sie am häufigsten mit dem Fingeralphabet buchstabieren werden. Dann die Buchstaben, die sich ähneln (M / N, K / P), nebeneinander: Der Unterschied ist die Lektion."},"diagramFor":{"en":"Sign diagram for","ja":"サインの模式図：","ko":"수화 도해:","es":"Diagrama de la seña de","fr":"Schéma du signe pour","zh":"手语示意图：","pt":"Diagrama do sinal para","de":"Gebärdendiagramm für"},"videoSearchPh":{"en":"Search videos — try “news”, 「ニュース」…","ja":"動画を検索 — 「ニュース」など","ko":"동영상 검색 — “news”를 입력해 보세요…","es":"Busca vídeos — prueba con “news”…","fr":"Rechercher des vidéos — essayez « news »…","zh":"搜索视频 — 试试“news”…","pt":"Pesquise vídeos — tente “news”…","de":"Videos suchen — z. B. „news“…"},"videoSearchAria":{"en":"Search videos","ja":"動画を検索","ko":"동영상 검색","es":"Buscar vídeos","fr":"Rechercher des vidéos","zh":"搜索视频","pt":"Pesquisar vídeos","de":"Videos suchen"},"title":{"en":"HANDS — Sign Language Dictionary · Christopher Studio","ja":"HANDS — Sign Language Dictionary · Christopher Studio","ko":"HANDS — Sign Language Dictionary · Christopher Studio","es":"HANDS — Sign Language Dictionary · Christopher Studio","fr":"HANDS — Sign Language Dictionary · Christopher Studio","zh":"HANDS — Sign Language Dictionary · Christopher Studio","pt":"HANDS — Sign Language Dictionary · Christopher Studio","de":"HANDS — Sign Language Dictionary · Christopher Studio"}};
 </script>
 <script>
 /* HANDS hook for LANG-SNIPPET v1: data-level translation of SIGNS / CATS / VCATS / VIDEOS. */
@@ -1471,7 +1884,8 @@ window.__SIGNS_I18N__ = {"ko": {"ui": {"tabDict": "사전", "tabVideos": "동영
        [data-ja2] element) are shown only in ja / en modes — the site's
        designed bilingual presentation — and hidden in the other languages,
        where the primary line carries the translation.
-     - The back-to-STUDIO pill is fixed at the BOTTOM-LEFT, visible in all
+     - The back-to-STUDIO pill is fixed at the TOP-LEFT, in the same row
+       as the language pill (its right-hand neighbour), visible in all
        states, and is omitted only on the portal entrance itself.
      - If a page's own header starts at the top-left, give it left clearance
        for the pill (see STUDIO-CHROME.md) so nothing is ever covered. -->
@@ -1487,9 +1901,10 @@ window.__SIGNS_I18N__ = {"ko": {"ui": {"tabDict": "사전", "tabVideos": "동영
 #studio-lang-menu button:hover{background:rgba(237,232,220,.1)}
 #studio-lang-menu button .sl-dot{width:7px;height:7px;border-radius:50%;background:#FFB340;flex:none;visibility:hidden}
 #studio-lang-menu button.on .sl-dot{visibility:visible}
-#studio-back-btn{position:fixed;left:calc(env(safe-area-inset-left,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-back-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 136px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #studio-back-btn:active{transform:scale(.96)}
 #studio-back-btn svg{flex:none}
+@media (max-width:559px){#studio-back-btn{left:calc(env(safe-area-inset-left,0px) + 90px);padding:8px 12px}#studio-back-btn .sl-back-name{display:none}}
 </style>
 <button type="button" id="studio-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 言語">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -1498,7 +1913,7 @@ window.__SIGNS_I18N__ = {"ko": {"ui": {"tabDict": "사전", "tabVideos": "동영
 <div id="studio-lang-menu" role="listbox" aria-label="Language / 言語"></div>
 <a id="studio-back-btn" href="../" aria-label="Back to Studio">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
-  <span>STUDIO</span>
+  <span class="sl-back-name">STUDIO</span>
 </a>
 <script>
 (function(){
