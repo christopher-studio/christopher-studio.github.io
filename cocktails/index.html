@@ -339,5 +339,51 @@ document.querySelectorAll(".bottles").forEach(function(row){
 });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeCard(); });
 </script>
+<!-- PTR-SNIPPET v1 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. -->
+<style>
+#ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
+</style>
+<div id="ptr-ind" aria-hidden="true">引っぱって更新</div>
+<script>
+(function(){
+  var TH=80,startY=null,startX=0,dy=0,tracking=false;
+  var ind=document.getElementById('ptr-ind');
+  var EXCLUDE='canvas,[data-ptr-off]';
+  if(window.__ptrExclude)EXCLUDE+=','+window.__ptrExclude;
+  function atTop(){var d=document.scrollingElement||document.documentElement;return (window.scrollY||0)<=0&&d.scrollTop<=0;}
+  function hardReload(){
+    try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+    var u=new URL(location.href);u.searchParams.set('_ptr',Date.now().toString());
+    location.replace(u.toString());
+  }
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){tracking=false;return;}
+    var t=e.target;
+    if(t&&t.closest&&t.closest(EXCLUDE)){tracking=false;return;}
+    if(!atTop()){tracking=false;return;}
+    startY=e.touches[0].clientY;startX=e.touches[0].clientX;dy=0;tracking=true;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!tracking||startY===null)return;
+    var dx=e.touches[0].clientX-startX;dy=e.touches[0].clientY-startY;
+    if(Math.abs(dx)>Math.abs(dy)){ind.style.transform='translate(-50%,-160%)';return;}
+    if(dy>8){
+      ind.style.transition='none';
+      ind.style.transform='translate(-50%,'+Math.min(dy*0.55,76)+'px)';
+      ind.textContent=dy>=TH?'はなすと更新':'引っぱって更新';
+    }
+  },{passive:true});
+  function end(){
+    if(!tracking)return;tracking=false;
+    ind.style.transition='transform .18s ease-out';
+    ind.style.transform='translate(-50%,-160%)';
+    if(dy>=TH)hardReload();
+    dy=0;startY=null;
+  }
+  document.addEventListener('touchend',end);
+  document.addEventListener('touchcancel',end);
+})();
+</script>
+<!-- /PTR-SNIPPET v1 -->
 </body>
 </html>
