@@ -89,6 +89,35 @@ button.chip:active{background:#2A2114}
 .pchip{display:inline-flex;align-items:center;gap:7px;border:1px solid #5A4A28;border-radius:999px;padding:5px 12px 5px 6px;font-size:12px;font-weight:700;color:var(--gold2);background:#171310}
 .pchip:active{background:#2A2114}
 .foot{margin-top:44px;text-align:center;color:var(--faint);font-size:12px;line-height:1.7}
+.makebtn{display:block;width:100%;margin-top:18px;border:1.5px solid var(--gold);border-radius:999px;padding:13px 18px;font-size:15px;font-weight:700;letter-spacing:.14em;color:#171310;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 8px 22px rgba(201,164,76,.25)}
+.makebtn:active{transform:scale(.98)}
+.makebtn .en{font-size:10.5px;letter-spacing:.3em;font-weight:700;opacity:.65;margin-left:8px}
+/* ---- MAKE IT mode ---- */
+.mk{position:fixed;inset:0;z-index:90;background:rgba(10,8,6,.9);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px 10px 30px}
+.mkpanel{width:min(430px,100%);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px 14px 14px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.mkhead{display:flex;align-items:flex-start;gap:10px}
+.mkkick{font-size:10px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+.mkhead h3{font-family:var(--serif);font-size:24px;letter-spacing:.04em;font-weight:600;margin-top:2px}
+.mkx{margin-left:auto;flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);color:var(--dim);font-size:18px;line-height:1}
+.mkstage{margin-top:8px;border-radius:14px;background:radial-gradient(120% 90% at 50% 0%,#2A2115 0%,#171310 70%);border:1px solid #2A2115;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.mkstage svg{display:block;width:100%;height:auto}
+.mkmeter{height:7px;border-radius:99px;background:#0E0C09;border:1px solid #2A2115;margin-top:12px;overflow:hidden}
+.mkmeter-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .12s linear}
+.mkmeter-fill.over{background:linear-gradient(90deg,#C96A2B,#E2701E)}
+.mkstep{margin-top:10px;font-size:15.5px;font-weight:700;letter-spacing:.03em}
+.mkhint{color:var(--dim);font-size:13px;line-height:1.55;margin-top:3px;min-height:20px}
+.mkbtns{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.mkbtn{flex:1;border-radius:999px;padding:12px 14px;font-size:14px;font-weight:700;letter-spacing:.08em;border:1.5px solid var(--gold);color:#171310;background:linear-gradient(180deg,var(--gold2),var(--gold));white-space:nowrap}
+.mkbtn[disabled]{opacity:.35;border-color:var(--line);background:var(--panel);color:var(--dim)}
+.mkbtn.ghost{flex:0 0 auto;background:none;color:var(--faint);border:1px solid var(--line);font-weight:600}
+.mkdots{display:flex;gap:5px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.mkdots i{width:7px;height:7px;border-radius:50%;background:#3A2E1E;display:block}
+.mkdots i.done{background:var(--gold)}
+.mkdots i.now{background:var(--gold2);transform:scale(1.35)}
+.mkrecap{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.mkrecap .verdict{font-family:var(--serif);font-style:italic;color:var(--gold2);font-size:15.5px;line-height:1.5}
+.mkrecap .spec{color:var(--dim);font-size:12.5px;line-height:1.7;margin-top:7px}
+body.mk-lock{overflow:hidden}
 .hidden{display:none!important}
 @media (max-width:420px){ .drink{width:92px} .iitem{width:80px} }
 </style>
@@ -161,14 +190,24 @@ function glassStroke(){return 'stroke="#D8CDB4" stroke-width="2.1" fill="rgba(21
 function stemFoot(stemY){
   return `<path d="M50 ${stemY} L50 131" stroke="#D8CDB4" stroke-width="2.4"/><path d="M35 137 Q50 131.5 65 137" ${glassStroke()}/>`;
 }
-function iceCubes(list){
-  return list.map(c=>`<rect x="${c[0]}" y="${c[1]}" width="${c[2]}" height="${c[2]}" rx="3" transform="rotate(${c[3]} ${c[0]+c[2]/2} ${c[1]+c[2]/2})" fill="rgba(234,244,248,.88)" stroke="rgba(160,195,210,.7)" stroke-width="1"/>`).join('');
+function defsSVG(){
+  return `<defs><linearGradient id="iceG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#DFEFF6"/><stop offset="1" stop-color="#B2D0DF"/></linearGradient><radialGradient id="sphG" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E2F0F6"/><stop offset="1" stop-color="#A9CBDC"/></radialGradient><radialGradient id="chrG" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#EE97A3"/><stop offset=".45" stop-color="#B02E42"/><stop offset="1" stop-color="#671426"/></radialGradient><radialGradient id="frG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".8"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>`;
+}
+function iceCubes(list,col){
+  return list.map(c=>{
+    const x=c[0],y=c[1],s=c[2],r=c[3],cx=x+s/2,cy=y+s/2,rx=(s*.27).toFixed(1);
+    return `<g transform="rotate(${r} ${cx} ${cy})"><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${rx}" fill="url(#iceG)" stroke="rgba(165,200,214,.65)" stroke-width="1"/>${col?`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${rx}" fill="${col}" opacity=".20"/>`:''}<path d="M${(x+s*.14).toFixed(1)} ${(y+s*.74).toFixed(1)} L${(x+s*.4).toFixed(1)} ${(y+s*.34).toFixed(1)} L${(x+s*.54).toFixed(1)} ${(y+s*.62).toFixed(1)} M${(x+s*.6).toFixed(1)} ${(y+s*.18).toFixed(1)} L${(x+s*.5).toFixed(1)} ${(y+s*.48).toFixed(1)} L${(x+s*.76).toFixed(1)} ${(y+s*.68).toFixed(1)}" stroke="rgba(255,255,255,.55)" stroke-width=".8" fill="none"/><path d="M${x+2} ${(y+s*.32).toFixed(1)} L${(x+s*.34).toFixed(1)} ${y+2} L${x+s-2} ${y+2}" stroke="rgba(255,255,255,.8)" stroke-width="1.1" fill="none"/><ellipse cx="${(x+s*.36).toFixed(1)}" cy="${(y+s*.3).toFixed(1)}" rx="${(s*.27).toFixed(1)}" ry="${(s*.16).toFixed(1)}" fill="url(#frG)"/></g>`;
+  }).join('');
 }
 function crushed(cx,cy,w,n,above){
   let s='',seed=7;
   const rnd=()=>{seed=(seed*37+11)%97;return seed/97};
+  if(above) s+=`<path d="M${cx-w/2} ${cy+3.4} Q${cx} ${cy-8.5} ${cx+w/2} ${cy+3.4} Z" fill="rgba(224,239,246,.5)"/>`;
   for(let i=0;i<n;i++){const x=cx-w/2+rnd()*w, y=cy+(above?-rnd()*9:rnd()*16), r=2+rnd()*1.8;
-    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="rgba(238,246,249,.92)" stroke="rgba(170,200,214,.55)" stroke-width=".6"/>`;}
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="rgba(238,246,249,.92)" stroke="rgba(170,200,214,.55)" stroke-width=".6"/>`;
+    if(i%4===1){const sr=r*1.7, q=sr*.26;
+      s+=`<path d="M${x.toFixed(1)} ${(y-sr).toFixed(1)} L${(x+q).toFixed(1)} ${(y-q).toFixed(1)} L${(x+sr).toFixed(1)} ${y.toFixed(1)} L${(x+q).toFixed(1)} ${(y+q).toFixed(1)} L${x.toFixed(1)} ${(y+sr).toFixed(1)} L${(x-q).toFixed(1)} ${(y+q).toFixed(1)} L${(x-sr).toFixed(1)} ${y.toFixed(1)} L${(x-q).toFixed(1)} ${(y-q).toFixed(1)} Z" fill="#FFFFFF" opacity=".9"/>`;}
+  }
   return s;
 }
 function rimSVG(d,g){
@@ -183,23 +222,25 @@ function strawSVG(g,lt){
 }
 function garnishSVG(d,g){
   const [gx,gy]=g.gar, lt=g.lt, out=[];
-  const peel=(c)=>`<path d="M${gx-3} ${gy+9} c-5-2-6-9-2-13 c3-3 9-2 10 2 c1 3-2 6-5 5" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`;
-  const wheel=(rind,flesh)=>`<g><path d="M${gx-11} ${gy+2} A11 11 0 0 1 ${gx+11} ${gy+2} Z" fill="${flesh}" stroke="${rind}" stroke-width="2.6"/><path d="M${gx} ${gy+2} L${gx-7} ${gy-6} M${gx} ${gy+2} L${gx+7} ${gy-6} M${gx} ${gy+2} L${gx} ${gy-8}" stroke="${rind}" stroke-width="1.1" opacity=".7"/></g>`;
-  const wedge=(rind,flesh)=>`<g><path d="M${gx-2} ${gy-10} L${gx+11} ${gy+7} L${gx-9} ${gy+8} Z" fill="${flesh}" stroke="${rind}" stroke-width="2.4" stroke-linejoin="round"/></g>`;
-  const cherry=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#A82A3C" stroke="#6E1626" stroke-width="1"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.28}" fill="#E88A96"/>`;
-  const leaf=(x,y,r,rot,c)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.55}" transform="rotate(${rot} ${x} ${y})" fill="${c}" stroke="#2C5E26" stroke-width=".7"/>`;
+  const peel=(c,pith)=>`<path d="M${gx-3} ${gy+9} c-5-2-6-9-2-13 c3-3 9-2 10 2 c1 3-2 6-5 5" fill="none" stroke="${pith}" stroke-width="5.6" stroke-linecap="round" opacity=".95"/><path d="M${gx-3.8} ${gy+8.2} c-5-2-6-9-2-13 c3-3 9-2 10 2 c1 3-2 6-5 5" fill="none" stroke="${c}" stroke-width="3.1" stroke-linecap="round"/>`;
+  const wheel=(rind,flesh)=>{const cx=gx,cy=gy+2,r=11;let seg='';
+    [-72,-36,0,36,72].forEach(a=>{const rad=a*Math.PI/180;seg+=`<line x1="${cx}" y1="${cy}" x2="${(cx+Math.sin(rad)*(r-3)).toFixed(1)}" y2="${(cy-Math.cos(rad)*(r-3)).toFixed(1)}"/>`;});
+    return `<g><path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy} Z" fill="#F7F1DC" stroke="${rind}" stroke-width="2.6"/><path d="M${cx-r+2.8} ${cy} A${r-2.8} ${r-2.8} 0 0 1 ${cx+r-2.8} ${cy} Z" fill="${flesh}"/><g stroke="#F7F1DC" stroke-width="1.1" opacity=".9">${seg}</g><circle cx="${cx}" cy="${cy}" r="1.3" fill="#F7F1DC"/><g fill="${rind}" opacity=".5"><circle cx="${cx-6}" cy="${cy-8.6}" r=".85"/><circle cx="${cx}" cy="${cy-10.5}" r=".85"/><circle cx="${cx+6}" cy="${cy-8.6}" r=".85"/></g></g>`;};
+  const wedge=(rind,flesh)=>`<g><path d="M${gx-2} ${gy-10} L${gx+11} ${gy+7} L${gx-9} ${gy+8} Z" fill="${flesh}" stroke="${rind}" stroke-width="2.4" stroke-linejoin="round"/><path d="M${gx-1} ${gy-5} L${gx+7} ${gy+5} L${gx-5} ${gy+5.4} Z" fill="none" stroke="#F7F1DC" stroke-width="1" opacity=".85"/><g fill="#FFFFFF" opacity=".5"><ellipse cx="${gx+1}" cy="${gy}" rx="1.3" ry="2"/><ellipse cx="${gx+4}" cy="${gy+2.6}" rx="1.1" ry="1.7"/><ellipse cx="${gx-2.4}" cy="${gy+2.4}" rx="1" ry="1.5"/></g></g>`;
+  const cherry=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#chrG)"/><ellipse cx="${(x-r*.36).toFixed(1)}" cy="${(y-r*.38).toFixed(1)}" rx="${(r*.3).toFixed(1)}" ry="${(r*.18).toFixed(1)}" fill="#FFFFFF" opacity=".85" transform="rotate(-28 ${(x-r*.36).toFixed(1)} ${(y-r*.38).toFixed(1)})"/>`;
+  const leaf=(x,y,r,rot,c)=>`<g transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r*.55).toFixed(1)}" fill="${c}" stroke="#2C5E26" stroke-width=".7"/><path d="M${x-r*.8} ${y} L${x+r*.8} ${y} M${(x-r*.3).toFixed(1)} ${y} L${(x-r*.05).toFixed(1)} ${(y-r*.34).toFixed(1)} M${(x+r*.15).toFixed(1)} ${y} L${(x+r*.4).toFixed(1)} ${(y-r*.34).toFixed(1)} M${(x-r*.3).toFixed(1)} ${y} L${(x-r*.05).toFixed(1)} ${(y+r*.34).toFixed(1)} M${(x+r*.15).toFixed(1)} ${y} L${(x+r*.4).toFixed(1)} ${(y+r*.34).toFixed(1)}" stroke="#2C5E26" stroke-width=".55" fill="none" opacity=".75"/></g>`;
   (d.gar||[]).forEach(code=>{
-    if(code==='ot') out.push(peel('#E07F1F'));
-    else if(code==='lt') out.push(peel('#E8C832'));
+    if(code==='ot') out.push(peel('#E07F1F','#F3E3C2'));
+    else if(code==='lt') out.push(peel('#E8C832','#F7EFD2'));
     else if(code==='os') out.push(wheel('#E07F1F','#F6A83E'));
     else if(code==='ow') out.push(wedge('#E07F1F','#F6A83E'));
-    else if(code==='lw') out.push(wedge('#9CC24A','#CFE08A'));
-    else if(code==='ls') out.push(wheel('#9CC24A','#CFE08A'));
-    else if(code==='lms') out.push(wheel('#E8C832','#F5E356'));
-    else if(code==='lmw') out.push(wedge('#E8C832','#F5E356'));
-    else if(code==='lsp') out.push(`<path d="M60 ${lt+3} c4 5-4 8 0 13 c4 5-4 8 0 13" fill="none" stroke="#E8C832" stroke-width="2.6" stroke-linecap="round"/>`);
+    else if(code==='lw') out.push(wedge('#E8C832','#F5E356'));
+    else if(code==='ls') out.push(wheel('#E8C832','#F5E356'));
+    else if(code==='lms') out.push(wheel('#9CC24A','#CFE08A'));
+    else if(code==='lmw') out.push(wedge('#9CC24A','#CFE08A'));
+    else if(code==='lsp') out.push(`<path d="M60 ${lt+3} c4 5-4 8 0 13 c4 5-4 8 0 13" fill="none" stroke="#F7EFD2" stroke-width="4.6" stroke-linecap="round"/><path d="M59.2 ${lt+2.3} c4 5-4 8 0 13 c4 5-4 8 0 13" fill="none" stroke="#E8C832" stroke-width="2.5" stroke-linecap="round"/>`);
     else if(code==='ch') out.push(`<path d="M${gx+2} ${gy-12} c5 3 5 8 3 12" fill="none" stroke="#5E7A3A" stroke-width="1.8"/>`+cherry(gx+3,gy+3,5.4));
-    else if(code==='ch3') out.push(cherry(gx-4,gy+2,4.6)+cherry(gx+5,gy+4,4.6)+cherry(gx+1,gy-4,4.6));
+    else if(code==='ch3') out.push(`<path d="M${gx-4} ${gy-2} c1-3 4-4 6-4 M${gx+5} ${gy} c0-3 2-5 4-6 M${gx+1} ${gy-8} c1-2 3-3 4-3" fill="none" stroke="#5E7A3A" stroke-width="1.3"/>`+cherry(gx-4,gy+2,4.6)+cherry(gx+5,gy+4,4.6)+cherry(gx+1,gy-4,4.6));
     else if(code==='mt') out.push(leaf(gx-4,gy-2,6.4,-32,'#3FA34D')+leaf(gx+4,gy-4,6.8,24,'#4CAF57')+leaf(gx,gy-8,6.2,-4,'#359544'));
     else if(code==='cel') out.push(`<rect x="${gx-3}" y="${gy-34}" width="6.5" height="42" rx="3" fill="#A8C686" stroke="#7FA35C" stroke-width="1"/>`+leaf(gx-5,gy-36,6,-30,'#7FA35C')+leaf(gx+5,gy-38,6.4,26,'#8FBF6E'));
     else if(code==='paw') out.push(`<g><path d="M${gx-10} ${gy+6} L${gx+9} ${gy-9} L${gx+11} ${gy+5} Z" fill="#F5D76A" stroke="#C98F2D" stroke-width="2" stroke-linejoin="round"/><path d="M${gx-4} ${gy+3} L${gx+5} ${gy-4} M${gx+1} ${gy+5} L${gx+8} ${gy-1}" stroke="#C98F2D" stroke-width="1" opacity=".7"/></g>`);
@@ -221,26 +262,28 @@ function drinkSVG(d){
   if(d.glass==='tiki'||d.glass==='mug'||d.glass==='julep'){
     const bodyC=d.glass==='tiki'?'#8A5A30':(d.glass==='mug'?'#B87333':'#C9CED4'), lineC=d.glass==='julep'?'#8E959E':'#5E3A1A';
     let s=`<svg viewBox="0 0 100 150" width="76" height="114" role="img" aria-label="${d.name}">`;
+    s+=defsSVG();
     if(d.glass==='mug') s+=`<path d="M65 62 C79 62 79 98 64 100" fill="none" stroke="${bodyC}" stroke-width="6"/>`;
     s+=`<path d="M31 44 L69 44 L65 134 Q64.5 139 59 139 L41 139 Q35.5 139 35 134 Z" fill="${bodyC}" stroke="${lineC}" stroke-width="1.6"/>`;
     if(d.glass==='tiki') s+=`<g stroke="${lineC}" stroke-width="2" fill="none"><path d="M38 78 h24 M40 96 h20"/><circle cx="43" cy="66" r="2.6" fill="${lineC}"/><circle cx="57" cy="66" r="2.6" fill="${lineC}"/><path d="M44 112 q6 4 12 0"/></g>`;
     if(d.glass==='julep') s+=`<path d="M33 44 h34" stroke="${lineC}" stroke-width="2"/>`;
     s+=`<ellipse cx="50" cy="44" rx="17" ry="4.6" fill="${d.col}"/>`;
     if(d.ice==='crushed') s+=crushed(50,42,30,13,true);
-    if(d.ice==='cubes') s+=`<rect x="40" y="34" width="11" height="11" rx="2.6" transform="rotate(14 45 39)" fill="rgba(234,244,248,.9)"/><rect x="51" y="36" width="10" height="10" rx="2.4" transform="rotate(-16 56 41)" fill="rgba(234,244,248,.85)"/>`;
+    if(d.ice==='cubes') s+=iceCubes([[40,33,11,14],[51,35,10,-16]], d.col);
     if(d.straw) s+=strawSVG(g,40);
     s+=garnishSVG(d,{gar:GEO[d.glass==='tiki'?'hurricane':(d.glass==='mug'?'rocks':'rocks')].gar,lt:40});
     return s+'</svg>';
   }
   let s=`<svg viewBox="0 0 100 150" width="76" height="114" role="img" aria-label="${d.name}">`;
+  s+=defsSVG();
   s+=`<clipPath id="${id}"><path d="${g.clip}"/></clipPath>`;
   s+=`<g clip-path="url(#${id})"><rect x="0" y="${g.lt}" width="100" height="${150-g.lt}" fill="${d.col}"/>`;
   if(d.float&&d.id!=='tequila-sunrise') s+=`<rect x="0" y="${g.lt}" width="100" height="10" fill="${d.float}"/>`;
   if(d.float&&d.id==='tequila-sunrise') s+=`<rect x="0" y="118" width="100" height="24" fill="${d.float}"/>`;
-  if(d.ice==='cubes') s+=iceCubes(g.ice);
+  if(d.ice==='cubes') s+=iceCubes(g.ice, d.col);
   if(d.ice==='crushed') s+=crushed(50,g.lt+2,Math.min(44,(g.rim[1]-g.rim[0])-6),14,false);
-  if(d.ice==='sphere') s+=`<circle cx="50" cy="${g.lt+22}" r="15" fill="rgba(234,244,248,.9)" stroke="rgba(160,195,210,.7)"/>`;
-  if(d.foam) s+=`<rect x="0" y="${g.lt-3.4}" width="100" height="7.5" fill="${d.foam}"/>`;
+  if(d.ice==='sphere') s+=`<circle cx="50" cy="${g.lt+22}" r="15" fill="url(#sphG)" stroke="rgba(160,195,210,.6)"/><path d="M40 ${g.lt+15} A13.5 13.5 0 0 1 57 ${g.lt+11}" stroke="rgba(255,255,255,.6)" stroke-width="1" fill="none"/><ellipse cx="44.5" cy="${g.lt+13.5}" rx="4.6" ry="2.7" fill="#FFFFFF" opacity=".85" transform="rotate(-24 44.5 ${g.lt+13.5})"/>`;
+  if(d.foam) s+=`<rect x="0" y="${g.lt-3-Math.max(0,d.foam-1)*2}" width="100" height="${6+d.foam*1.8}" fill="#F8F3E3" opacity=".96"/>`;
   s+='</g>';
   if(d.ice==='crushed'&&(d.glass==='coupe'||d.glass==='martini')) s+=crushed(50,g.lt-2,30,6,true);
   s+=`<path d="${g.body}" ${glassStroke()}/>`;
@@ -272,7 +315,7 @@ function bottleIcon(hue,wine){
 function produceSVG(pid,sz){
   sz=sz||40; const P=PRODUCE[pid]; if(!P) return '';
   const c=P.col; let inner='';
-  const citrus=(flesh)=>`<circle cx="24" cy="26" r="14" fill="${flesh}" stroke="${c}" stroke-width="4"/><path d="M24 26 L24 14 M24 26 L34 20 M24 26 L14 20 M24 26 L17 35 M24 26 L31 35" stroke="#F5EFE2" stroke-width="1.6" opacity=".8"/>`;
+  const citrus=(flesh)=>`<circle cx="24" cy="26" r="14" fill="${flesh}" stroke="${c}" stroke-width="4"/><circle cx="24" cy="26" r="11.2" fill="none" stroke="#F7F1DC" stroke-width="1.6" opacity=".95"/><path d="M24 26 L24 15.4 M24 26 L33.6 20.4 M24 26 L14.4 20.4 M24 26 L17.4 34.6 M24 26 L30.6 34.6" stroke="#F7F1DC" stroke-width="1.5" opacity=".9"/>`;
   if(pid==='orange') inner=citrus('#F6A83E');
   else if(pid==='lemon') inner=citrus('#F5E356');
   else if(pid==='lime') inner=citrus('#B9D169');
@@ -437,6 +480,7 @@ function openCard(d,wrap){
     <div class="rsec">GLASS &amp; GARNISH</div>
     <p class="rtext"><span class="lab">Served in a</span> ${GLASSES[d.glass].label.toLowerCase()}.<br><span class="lab">Garnish:</span> ${d.garnish||'—'}</p>
     ${pchips?`<div class="pchips">${pchips}</div>`:''}
+    <button type="button" class="makebtn" data-make="${d.id}">作ってみる<span class="en">MAKE IT</span></button>
   </article>`;
   wrap.querySelector('.x').addEventListener('click',()=>{ wrap.innerHTML=''; });
   wrap.querySelectorAll('[data-ing]').forEach(b=>b.addEventListener('click',()=>openCollection('ing', b.dataset.ing)));
@@ -476,7 +520,495 @@ function armRow(row){
 buildBar(); buildIndex();
 document.querySelectorAll('.row').forEach(armRow);
 </script>
-<script>window.__ptrExclude='.row';</script>
+<script>
+/* ============ MAKE IT — hands-on making mode ============
+   Generic engine driven by each drink's IBA ingredients + method text.
+   Animation is JS-driven attribute writes only (no CSS transforms in SVG). */
+const MK_REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const MK_FLOAT = {'penicillin':'Islay Single Malt','new-york-sour':'Red Wine','dark-n-stormy':'Dark Rum','tequila-sunrise':'Grenadine Syrup','irish-coffee':'Fresh Cream'};
+function mkFrac(a){ const s=String(a); const m=s.match(/(\d+)\s*\/\s*(\d+)/); if(m) return (+m[1])/(+m[2]); const n=s.match(/[\d.]+/); return n?parseFloat(n[0]):1; }
+function mkParse(ing){
+  const a=(ing.a||'').trim(), k=ing.k;
+  if(/^top/i.test(a)) return {kind:'topup',ml:0,n:0};
+  let m;
+  if(m=a.match(/([\d.]+)\s*ml/i)) return {kind:'liquid',ml:+m[1],n:0};
+  if(m=a.match(/([\d.]+)\s*cl/i)) return {kind:'liquid',ml:+m[1]*10,n:0};
+  if(/dash/i.test(a)) return {kind:'dash',ml:1,n:/few/i.test(a)?3:Math.max(1,parseInt(a)||1)};
+  if(/drop/i.test(a)) return {kind:'dash',ml:1,n:3};
+  if(/bar spoon/i.test(a)) return {kind:'liquid',ml:5*mkFrac(a),n:0};
+  if(/tablespoon/i.test(a)) return {kind:'liquid',ml:15*mkFrac(a),n:0};
+  if(/teaspoon|\btsp\b/i.test(a)) return {kind:'liquid',ml:5*mkFrac(a),n:0};
+  if(/splash/i.test(a)) return {kind:'liquid',ml:6,n:0};
+  if(/pinch/i.test(a)) return {kind:'dash',ml:0,n:1};
+  if(k==='Soda Water'&&!a) return {kind:'topup',ml:0,n:0};
+  if(k==='Seasonings') return {kind:'dash',ml:0,n:2};
+  if(k==='Egg White') return {kind:'liquid',ml:15,n:0};
+  if(k==='Espresso'||k==='Coffee') return {kind:'liquid',ml:30,n:0};
+  if(/Juice/.test(k)&&/^[\d.]+$/.test(a)) return {kind:'liquid',ml:+a,n:0};
+  return {kind:'solid',ml:0,n:0};
+}
+function mkClassify(d){
+  const m=(d.method||'').toLowerCase();
+  if(/blend/.test(m)) return 'blend';
+  if(/swizzle/.test(m)) return 'swizzle';
+  if(/shaker|shake/.test(m)) return 'shake';
+  if(/mixing glass/.test(m)) return 'stir';
+  if(/stir/.test(m)&&/strain/.test(m)) return 'stir';
+  return 'build';
+}
+function mkSteps(d){
+  const tech=mkClassify(d), m=(d.method||'').toLowerCase();
+  const vessel= tech==='shake'?'shaker':tech==='stir'?'mixing':tech==='blend'?'blender':'glass';
+  if(!d.ing.length){
+    const sents=(d.method||'').split(/(?<=[.!])\s+/).filter(x=>x&&!/^NOTE/.test(x)).slice(0,4);
+    return {tech,vessel:'shaker',story:true,totalMl:0,floatIng:null,
+      steps:sents.map((s,i)=>({t:'story',text:s}))};
+  }
+  const ings=d.ing.map(i=>({n:i.n,a:i.a,k:i.k,p:mkParse(i)}));
+  const fk=MK_FLOAT[d.id];
+  const floatIng=fk?ings.find(i=>i.k===fk)||null:null;
+  const isTop=i=>i.p.kind==='topup'||(i.k==='Soda Water'&&vessel!=='glass')||(tech==='shake'&&['Champagne','Sparkling Wine','Prosecco'].includes(i.k));
+  const topups=ings.filter(isTop), mains=ings.filter(i=>!isTop(i)&&i!==floatIng);
+  const totalMl=mains.reduce((s,i)=>s+i.p.ml,0);
+  const onIce=d.ice==='cubes'||d.ice==='crushed';
+  const steps=[];
+  if(vessel!=='glass'&&(/chilled/.test(m)||!onIce)) steps.push({t:'chill'});
+  if(/muddle/.test(m)) steps.push({t:'muddle'});
+  if(vessel==='glass'&&onIce) steps.push({t:'ice',where:'glass'});
+  mains.forEach(i=>steps.push({t:i.p.kind,ing:i}));
+  if(vessel!=='glass') steps.push({t:'ice',where:'vessel'});
+  if(tech==='stir') steps.push({t:'stir'});
+  else if(tech==='shake') steps.push({t:'shake'});
+  else if(tech==='blend') steps.push({t:'blend'});
+  else if(tech==='swizzle') steps.push({t:'swizzle'});
+  else if(/stir/.test(m)) steps.push({t:'stir-lite'});
+  if(vessel!=='glass') steps.push({t:tech==='blend'?'pour-out':'strain',label:/strain/.test(m)?'濾して注ぐ':'グラスへ注ぐ'});
+  topups.forEach(i=>steps.push({t:'topup',ing:i}));
+  if(floatIng) steps.push({t:'float',ing:floatIng,sink:d.id==='tequila-sunrise'});
+  if(d.gar&&d.gar.length) steps.push({t:'garnish'});
+  else if(d.garnish&&!/n\/a/i.test(d.garnish)) steps.push({t:'touch'});
+  return {tech,vessel,story:false,totalMl,floatIng,steps};
+}
+/* ---- colour helpers ---- */
+function mkHx(c){ const n=parseInt(String(c).slice(1),16); return [n>>16&255,n>>8&255,n&255]; }
+function mkCss(a){ return `rgb(${a[0]|0},${a[1]|0},${a[2]|0})`; }
+function mkLerp(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+/* ---- overlay DOM ---- */
+const mkEl=document.createElement('div');
+mkEl.className='mk hidden'; mkEl.id='mk';
+mkEl.innerHTML=`<div class="mkpanel">
+  <div class="mkhead"><div><div class="mkkick">作ってみる · MAKE IT</div><h3 id="mk-name"></h3></div><button type="button" class="mkx" id="mk-close" aria-label="Close">×</button></div>
+  <div class="mkstage" id="mk-stage"></div>
+  <div class="mkmeter"><div class="mkmeter-fill" id="mk-fill"></div></div>
+  <div class="mkstep" id="mk-steplabel"></div>
+  <p class="mkhint" id="mk-hint"></p>
+  <div class="mkbtns" id="mk-btns"></div>
+  <div class="mkdots" id="mk-dots"></div>
+  <div class="mkrecap hidden" id="mk-recap"></div>
+</div>`;
+document.body.appendChild(mkEl);
+const MK={open:false};
+function mkGlassSVG(d,prefix,x,y,s){
+  const g=GEO[d.glass];
+  if(g.mug){
+    const bodyC=d.glass==='tiki'?'#8A5A30':(d.glass==='mug'?'#B87333':'#C9CED4'), lineC=d.glass==='julep'?'#8E959E':'#5E3A1A';
+    return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse id="${prefix}-surf" cx="50" cy="44" rx="17" ry="4.6" fill="#3A2A18"/><path d="M31 44 L69 44 L65 134 Q64.5 139 59 139 L41 139 Q35.5 139 35 134 Z" fill="${bodyC}" fill-opacity=".55" stroke="${lineC}" stroke-width="1.6"/><g id="${prefix}-ice"></g><g id="${prefix}-gar"></g></g>`;
+  }
+  return `<g transform="translate(${x} ${y}) scale(${s})"><clipPath id="${prefix}clip"><path d="${g.clip}"/></clipPath><g clip-path="url(#${prefix}clip)"><rect id="${prefix}-liq" x="0" y="150" width="100" height="0" fill="#888"/><g id="${prefix}-ice"></g><rect id="${prefix}-float" x="0" y="150" width="100" height="0" fill="#888"/><rect id="${prefix}-foam" x="0" y="150" width="100" height="0" fill="#F8F3E3"/></g><path d="${g.body}" ${glassStroke()}/>${g.stem?stemFoot(g.stem):''}${rimSVG(d,g)}<path id="${prefix}-frost" d="${g.body}" fill="#EAF2F6" opacity="0"/><g id="${prefix}-gar"></g></g>`;
+}
+function mkVesselSVG(kind){
+  if(kind==='shaker') return `<g id="mk-vessel"><clipPath id="mkvclip"><path d="M61 132 L123 132 L118.5 318 L65.5 318 Z"/></clipPath><g clip-path="url(#mkvclip)"><polygon id="mk-vliq" points="65,318 119,318 119,318 65,318" fill="#888"/></g><path d="M58 128 L126 128 L121 322 Q120.5 332 111 332 L73 332 Q64 332 63 322 Z" fill="rgba(201,206,212,.30)" stroke="#9AA1A8" stroke-width="1.8"/><path id="mk-vfrost" d="M58 128 L126 128 L121 322 Q120.5 332 111 332 L73 332 Q64 332 63 322 Z" fill="#EDF3F6" opacity="0"/><path d="M64 84 L120 84 L126 128 L58 128 Z" fill="#C9CED4" stroke="#8E959E" stroke-width="1.6"/><rect x="76" y="66" width="32" height="20" rx="4" fill="#B9BFC6" stroke="#8E959E" stroke-width="1.4"/><g id="mk-vice"></g></g>`;
+  if(kind==='blender') return `<g id="mk-vessel"><clipPath id="mkvclip"><path d="M63 120 L121 120 L115 294 L69 294 Z"/></clipPath><g clip-path="url(#mkvclip)"><polygon id="mk-vliq" points="69,294 115,294 115,294 69,294" fill="#888"/><g id="mk-vspin" opacity="0"><path d="M72 196 q20 -16 40 0 M72 234 q20 -16 40 0" stroke="#FFFFFF" stroke-width="3.4" fill="none" stroke-linecap="round"/></g></g><path d="M58 108 L126 108 L118 300 L66 300 Z" fill="rgba(216,205,180,.08)" stroke="#D8CDB4" stroke-width="2"/><rect x="56" y="104" width="72" height="10" rx="4" fill="#3A2E1E"/><rect x="58" y="300" width="68" height="36" rx="6" fill="#241C12" stroke="#4A3A24" stroke-width="1.6"/><circle id="mk-vlamp" cx="92" cy="318" r="4.5" fill="#5A4A28"/><g id="mk-vice"></g></g>`;
+  return `<g id="mk-vessel"><clipPath id="mkvclip"><path d="M59 102 L125 102 L119.5 320 L64.5 320 Z"/></clipPath><g clip-path="url(#mkvclip)"><polygon id="mk-vliq" points="64,320 120,320 120,320 64,320" fill="#888"/></g><path d="M54 92 L130 92 L122 326 Q121 336 111 336 L73 336 Q63 336 62 326 Z" fill="rgba(216,205,180,.07)" stroke="#D8CDB4" stroke-width="2"/><path d="M118 130 h7 M117 180 h8 M118 230 h7" stroke="#D8CDB4" stroke-width="1.4" opacity=".6"/><g id="mk-vice"></g><g id="mk-spoon" opacity="0"><line x1="92" y1="96" x2="92" y2="306" stroke="#C9CED4" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="92" cy="312" rx="6" ry="9" fill="#C9CED4"/></g></g>`;
+}
+function mkBottleSVG(hue,small){
+  const w=small?9:13;
+  return `<g id="mk-bottle" opacity="0"><rect x="${-w}" y="-112" width="${w*2}" height="78" rx="8" fill="${hue}" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/><path d="M${-w} -40 L-4.5 -22 L4.5 -22 L${w} -40 Z" fill="${hue}"/><rect x="-4.5" y="-22" width="9" height="22" fill="${hue}"/><rect x="-8" y="-92" width="16" height="24" rx="2" fill="#F5EFE2" opacity=".94"/><rect x="${-w+2}" y="-104" width="4" height="60" rx="2" fill="#FFFFFF" opacity=".35"/></g>`;
+}
+/* ---- engine state & scenes ---- */
+const mkStage=()=>document.getElementById('mk-stage');
+function mkSetText(id,t){ const e=document.getElementById(id); if(e) e.textContent=t; }
+function paintGlass(p){
+  const d=MK.d,g=GEO[d.glass];
+  if(g.mug){ const s=document.getElementById(p+'-surf'); if(s&&MK.glassFrac>0) s.setAttribute('fill',mkCss(MK.dispCol)); return; }
+  const liq=document.getElementById(p+'-liq'); if(!liq) return;
+  const bottom=139, top=g.lt+3, y=bottom-MK.glassFrac*(bottom-top);
+  liq.setAttribute('y',y.toFixed(1)); liq.setAttribute('height',(bottom-y).toFixed(1)); liq.setAttribute('fill',mkCss(MK.dispCol));
+  const fl=document.getElementById(p+'-float');
+  if(fl){ if(MK.floatH>0){ const fh=MK.floatH*(MK.sinkFloat?17:9); fl.setAttribute('y',(MK.sinkFloat?bottom-fh:y).toFixed(1)); fl.setAttribute('height',fh.toFixed(1)); fl.setAttribute('fill',d.float||'#888'); } }
+  const fo=document.getElementById(p+'-foam');
+  if(fo){ if(MK.foamH>0){ fo.setAttribute('y',(y-MK.foamH*7).toFixed(1)); fo.setAttribute('height',(MK.foamH*7).toFixed(1)); } }
+  const fr=document.getElementById(p+'-frost');
+  if(fr) fr.setAttribute('opacity', MK.step&&MK.step.t==='chill' ? (MK.prog*.5).toFixed(2) : (MK.chilledDone? .16:0));
+}
+function paintVessel(){
+  const el=document.getElementById('mk-vliq'); if(!el) return;
+  const kind=MK.plan.vessel, bot={mixing:320,shaker:318,blender:294}[kind], H={mixing:198,shaker:166,blender:156}[kind];
+  const bw={mixing:27,shaker:25.5,blender:22}[kind], tw={mixing:32,shaker:30,blender:28}[kind];
+  const y=bot-MK.vesselFrac*H, ht=bw+(tw-bw)*MK.vesselFrac, sl=MK.slosh||0;
+  el.setAttribute('points',`${92-bw},${bot} ${92+bw},${bot} ${(92+ht).toFixed(1)},${(y+sl).toFixed(1)} ${(92-ht).toFixed(1)},${(y-sl).toFixed(1)}`);
+  el.setAttribute('fill',mkCss(MK.dispCol));
+}
+function glassIceMarkup(){
+  const d=MK.d,g=GEO[d.glass]; if(g.mug) return '';
+  if(d.ice==='cubes') return iceCubes(g.ice.length?g.ice:[[38,80,16,12],[52,96,15,-16]], d.col);
+  if(d.ice==='crushed') return crushed(50,g.lt+2,Math.min(44,(g.rim[1]-g.rim[0])-6),13,false);
+  if(d.ice==='sphere') return `<circle cx="50" cy="${g.lt+22}" r="15" fill="url(#sphG)" stroke="rgba(160,195,210,.6)"/>`;
+  return '';
+}
+function sceneSolo(hue){
+  const d=MK.d;
+  mkStage().innerHTML=`<svg viewBox="0 0 340 400" id="mk-svg">${defsSVG()}<ellipse cx="170" cy="356" rx="108" ry="10" fill="rgba(0,0,0,.4)"/>${mkGlassSVG(d,'g1',75,48,1.9)}<g id="mk-fx"></g><path id="mk-stream" d="" stroke="#DDD" stroke-width="3.4" fill="none" stroke-linecap="round" opacity="0"/>${mkBottleSVG(hue||'#C9A44C')}<g id="mk-extra"></g></svg>`;
+  const ice=document.getElementById('g1-ice'); if(ice&&MK.glassIce) ice.innerHTML=glassIceMarkup();
+  const gar=document.getElementById('g1-gar'); if(gar&&MK.garnished) gar.innerHTML=garnishSVG(d,GEO[d.glass].gar?GEO[d.glass]:GEO.rocks);
+  paintGlass('g1');
+}
+function scenePrep(hue){
+  const d=MK.d;
+  mkStage().innerHTML=`<svg viewBox="0 0 340 400" id="mk-svg">${defsSVG()}<ellipse cx="92" cy="352" rx="72" ry="8" fill="rgba(0,0,0,.4)"/><ellipse cx="254" cy="352" rx="80" ry="8" fill="rgba(0,0,0,.4)"/>${mkVesselSVG(MK.plan.vessel)}${mkGlassSVG(d,'g2',189,158,1.28)}<g id="mk-fx"></g><path id="mk-stream" d="" stroke="#DDD" stroke-width="3.4" fill="none" stroke-linecap="round" opacity="0"/>${mkBottleSVG(hue||'#C9A44C')}<g id="mk-extra"></g></svg>`;
+  const ice=document.getElementById('g2-ice'); if(ice&&MK.glassIce) ice.innerHTML=glassIceMarkup();
+  paintVessel(); paintGlass('g2');
+}
+function bottleAt(x,y){
+  const b=document.getElementById('mk-bottle'); if(!b) return;
+  b.setAttribute('transform',`translate(${x} ${y}) rotate(${(MK.tilt||0).toFixed(1)})`);
+  b.setAttribute('opacity', MK.bottleOn?1:0);
+  const st=document.getElementById('mk-stream');
+  if(st){ const on=MK.bottleOn&&MK.holding&&MK.tilt>52;
+    st.setAttribute('opacity', on?.9:0);
+    if(on){ const sy=MK.streamY||300; st.setAttribute('d',`M${x} ${y} q${3+Math.sin(MK.time*22)*1.6} ${(sy-y)/2} 0 ${sy-y}`); st.setAttribute('stroke',MK.streamCol||'#DDD'); } }
+}
+/* ---- steps ---- */
+const MK_TITLES={chill:'グラスを冷やす',muddle:'マドルする',liquid:'注ぐ',dash:'振り出す',solid:'入れる',ice:'氷を入れる',stir:'ステアする',shake:'シェイクする',blend:'ブレンドする',swizzle:'スウィズルする','stir-lite':'軽くステアする',strain:'注ぐ','pour-out':'グラスへ注ぐ',topup:'満たす',float:'フロートさせる',garnish:'ガーニッシュをのせる',touch:'仕上げ',story:'作り方の伝説'};
+const MK_HINTS={chill:'指でグラスの周りをこするようにドラッグ — 霜が降りるまで冷やす。',muddle:'マドラーを押しつけるように、押して離してを繰り返す。',liquid:'ボトルを長押し — 傾いて注がれる。離すと止まる。',dash:'タップするたびに1 dash 振り出される。',solid:'タップでグラス（容器）へ落とす。',ice:'タップで氷を1個ずつ落とす。',stir:'バースプーンを円を描くように回す。回し加減が希釈を決める。',shake:'押さえたまま速くドラッグ — シェイカーを振る。',blend:'長押しでブレンド。',swizzle:'速く小さい円を描いてスウィズルする。',strain:'長押し — 容器が傾いてグラスへ注がれる。','pour-out':'長押し — グラスへ注ぐ。',topup:'長押しで満たす。',float:'長押し — ゆっくり注いで層を作る。',garnish:'ガーニッシュをドラッグしてグラスの上へ。',touch:'タップで仕上げる。',story:'タップで読み進める。'};
+function mkDots(){
+  const host=document.getElementById('mk-dots');
+  host.innerHTML=MK.plan.steps.map((s,i)=>`<i class="${i<MK.i?'done':(i===MK.i?'now':'')}"></i>`).join('');
+}
+function mkMeter(){
+  const f=document.getElementById('mk-fill'); if(!f) return;
+  f.style.width=Math.min(MK.prog,1)*100+'%';
+  f.classList.toggle('over', MK.prog>1.08&&(MK.step&&(MK.step.t==='stir'||MK.step.t==='shake'||MK.step.t==='swizzle')));
+}
+function mkBtns(list){
+  const host=document.getElementById('mk-btns'); host.innerHTML='';
+  list.forEach(cfg=>{
+    const b=document.createElement('button'); b.type='button'; b.className='mkbtn'+(cfg.ghost?' ghost':'');
+    b.textContent=cfg.label; if(cfg.disabled) b.disabled=true; if(cfg.id) b.id=cfg.id;
+    b.addEventListener('click',cfg.fn); host.appendChild(b);
+  });
+}
+function hueOf(ing){ return (ING[ing.k]&&ING[ing.k].hue)||'#C9A44C'; }
+function runStep(){
+  const plan=MK.plan, step=plan.steps[MK.i]; MK.step=step; MK.prog=0; MK.stepPoured=0; MK.holding=false; MK.tilt=0; MK.count=0;
+  document.getElementById('mk-recap').classList.add('hidden');
+  const solo = plan.vessel==='glass' || ['chill','topup','float','garnish','touch','story'].includes(step.t);
+  const hue = step.ing? hueOf(step.ing) : '#C9A44C';
+  if(solo) sceneSolo(hue); else scenePrep(hue);
+  MK.bottleOn = ['liquid','topup','float','dash'].includes(step.t);
+  if(step.t==='liquid'){
+    const c=mkHx(hueOf(step.ing));
+    if(MK.mixW>0){ MK.mixStart=MK.mix; MK.mixTarget=mkLerp(MK.mix,c,step.ing.p.ml/(MK.mixW+step.ing.p.ml)); }
+    else { MK.mixStart=c; MK.mixTarget=c; }
+  }
+  if(step.t==='topup'){ MK.topStart=MK.glassFrac; MK.stepPoured=0; }
+  if(step.t==='float'){ MK.sinkFloat=!!step.sink; MK.floatH=0; }
+  if(step.t==='shake'){ MK.shakeDist=0; MK.shakeTarget=[0,0]; MK.shakeCur=[0,0]; }
+  MK.mouth = solo? [170,92] : [92,64];
+  MK.streamY = solo? 150 : 300;
+  MK.streamCol = hue;
+  /* step-specific scene dressing */
+  const fx=document.getElementById('mk-extra');
+  if(step.t==='chill'){ const ice=document.getElementById('g1-ice'); if(ice) ice.innerHTML=iceCubes(GEO[MK.d.glass].ice&&GEO[MK.d.glass].ice.length?GEO[MK.d.glass].ice:[[36,50,13,18],[52,54,12,-14],[45,44,10,30]], null); }
+  if(step.t==='muddle'){
+    const cx = plan.vessel==='glass'?170:92, by = plan.vessel==='glass'?300:296;
+    fx.innerHTML=`<g id="mk-chunks"><path d="M${cx-22} ${by} l10 -8 l8 8 Z" fill="#9CC24A"/><path d="M${cx+2} ${by} l10 -8 l8 8 Z" fill="#86AC38"/><path d="M${cx-10} ${by+2} l9 -7 l7 7 Z" fill="#B9D169"/></g><g id="mk-muddler" transform="translate(${cx} ${by-118})"><rect x="-5.5" y="0" width="11" height="104" rx="5" fill="#8A6A42"/><rect x="-9" y="100" width="18" height="20" rx="5" fill="#6E5230"/></g>`;
+    MK.mudY=0;
+  }
+  if(step.t==='stir'){ const sp=document.getElementById('mk-spoon'); if(sp) sp.setAttribute('opacity',1); MK.ang=null; MK.deg=0; }
+  if(step.t==='swizzle'||step.t==='stir-lite'){ fx.innerHTML=`<g id="mk-gspoon"><line x1="170" y1="66" x2="170" y2="296" stroke="#C9CED4" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="170" cy="302" rx="6" ry="9" fill="#C9CED4"/></g>`; MK.ang=null; MK.deg=0; }
+  if(step.t==='garnish'){
+    const code=MK.d.gar[0];
+    MK.garPos=[118,116];
+    fx.innerHTML=`<g id="mk-garitem" transform="translate(${MK.garPos[0]-85} ${MK.garPos[1]-85}) scale(1.7)">${garnishSVG({gar:[code]}, {gar:[50,50], lt:84})}</g>`;
+    MK.garDrag=false;
+  }
+  if(step.t==='strain'||step.t==='pour-out'){
+    if((MK.d.ice==='cubes'||MK.d.ice==='crushed')&&!MK.glassIce){ MK.glassIce=true; const ice=document.getElementById('g2-ice'); if(ice) ice.innerHTML=glassIceMarkup(); }
+    MK.baseGlassFrac=MK.glassFrac; MK.baseVesselFrac=MK.vesselFrac;
+    MK.targetGlassFrac= MK.d.ice==='cubes'||MK.d.ice==='crushed' ? .86 : .8;
+  }
+  if(step.t==='story'){ MK.glassFrac=(MK.i+1)/plan.steps.length*.78; MK.dispCol=mkHx(MK.d.col); paintGlass('g1'); }
+  /* labels & buttons */
+  let title=MK_TITLES[step.t]||step.t;
+  if(step.ing) title=`${step.ing.n} — ${title}`;
+  if(step.t==='strain'||step.t==='pour-out') title=step.label||title;
+  mkSetText('mk-steplabel', title);
+  mkSetText('mk-hint', step.t==='story'? step.text : (MK_HINTS[step.t]||''));
+  const btns=[];
+  const gesture=['chill','stir','shake','swizzle','stir-lite','muddle','blend'].includes(step.t);
+  if(MK_REDUCED||step.t==='story'){ btns.push({label: step.t==='story'?'次へ':'タップで実行する', fn:()=>completeStep(true)}); }
+  else if(gesture){ btns.push({label:'この加減で次へ', id:'mk-next', disabled:true, fn:()=>completeStep(false)}); btns.push({label:'スキップ', ghost:true, fn:()=>completeStep(true)}); }
+  else if(step.t!=='garnish'){ btns.push({label:'スキップ', ghost:true, fn:()=>completeStep(true)}); }
+  else { btns.push({label:'ガーニッシュなしで仕上げる', ghost:true, fn:()=>completeStep(true)}); }
+  mkBtns(btns); mkDots(); mkMeter();
+}
+function refreshNext(){
+  const b=document.getElementById('mk-next'); if(!b) return;
+  const min={chill:.8,stir:.35,shake:.35,swizzle:.35,'stir-lite':.3,muddle:.75,blend:.85}[MK.step.t]||0;
+  b.disabled = MK.prog<min;
+}
+function applyPour(ing,fracDone){
+  /* colour: mix ingredient hue into the running mix by its full ml, scaled by fracDone */
+  const target=MK.mixTarget; if(!target) return;
+  MK.dispCol=mkLerp(MK.mixStart,target,fracDone);
+}
+function completeStep(ideal){
+  const step=MK.step, plan=MK.plan; if(!step||MK.advancing) return; MK.advancing=true;
+  const vessel=plan.vessel;
+  switch(step.t){
+    case 'chill': MK.chilledDone=true; MK.chillF=Math.max(MK.prog,.85); { const ice=document.getElementById('g1-ice'); if(ice) ice.innerHTML=''; } break;
+    case 'liquid': case 'topup': {
+      if(step.t==='liquid'){ MK.pouredMl+=step.ing.p.ml; MK.mix=MK.mixTarget; MK.mixW+=step.ing.p.ml; MK.dispCol=MK.mixTarget;
+        if(vessel==='glass'){ MK.glassFrac=Math.min(.84,(MK.pouredMl/Math.max(plan.totalMl,1))*.8+(MK.glassIce?.08:0)); }
+        else MK.vesselFrac=Math.min(.85,(MK.pouredMl/Math.max(plan.totalMl,1))*.82);
+      } else { MK.glassFrac=.93; }
+      break; }
+    case 'dash': case 'solid': if(step.ing&&step.ing.p.ml){ MK.pouredMl+=step.ing.p.ml; } break;
+    case 'ice': if(step.where==='glass'){ MK.glassIce=true; } break;
+    case 'stir': case 'shake': case 'swizzle': case 'stir-lite': MK.dilution=Math.round((ideal?1:MK.prog)*100); MK.dispCol=mkLerp(MK.mix, mkHx(MK.d.col), .55); if(MK.d.foam) MK.foamH=1; break;
+    case 'blend': MK.dispCol=mkLerp(MK.mix, mkHx(MK.d.col), .55); if(MK.d.foam) MK.foamH=1; break;
+    case 'strain': case 'pour-out': MK.glassFrac=MK.targetGlassFrac||.8; MK.vesselFrac=0; MK.dispCol=mkLerp(MK.mix, mkHx(MK.d.col), .55); if(MK.d.foam) MK.foamH=Math.max(MK.foamH,.9); break;
+    case 'float': MK.floatH=1; MK.sinkFloat=!!step.sink; break;
+    case 'garnish': MK.garnished=true; break;
+  }
+  paintGlass('g1'); paintGlass('g2'); paintVessel();
+  setTimeout(()=>{ MK.advancing=false; MK.i++; if(MK.i>=plan.steps.length) mkFinish(); else runStep(); }, MK_REDUCED?60:280);
+}
+function nextStepReady(){ refreshNext(); }
+/* ---- pointer & loop ---- */
+function mkSvgPt(e){
+  const svg=document.getElementById('mk-svg'); if(!svg) return [0,0];
+  const r=svg.getBoundingClientRect();
+  return [(e.clientX-r.left)/r.width*340,(e.clientY-r.top)/r.height*400];
+}
+function mkAngDiff(a,b){ let d=a-b; while(d>Math.PI)d-=2*Math.PI; while(d<-Math.PI)d+=2*Math.PI; return d; }
+function mkSpawnDrop(x,y,target,col,r){
+  const fx=document.getElementById('mk-fx'); if(!fx) return;
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',r||3); c.setAttribute('fill',col);
+  fx.appendChild(c); (MK.drops=MK.drops||[]).push({el:c,y,vy:0,target});
+}
+function mkRipple(x,y){
+  const fx=document.getElementById('mk-fx'); if(!fx) return;
+  const c=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('rx',4); c.setAttribute('ry',1.8);
+  c.setAttribute('fill','none'); c.setAttribute('stroke','#F5EFE2'); c.setAttribute('stroke-width','1.4'); c.setAttribute('opacity','.8');
+  fx.appendChild(c); (MK.ripples=MK.ripples||[]).push({el:c,r:4,o:.8});
+}
+const mkStageEl=mkStage();
+mkStageEl.addEventListener('pointerdown',e=>{
+  if(!MK.open||MK.finished||MK_REDUCED||MK.advancing) return;
+  const step=MK.step; if(!step) return;
+  e.preventDefault(); try{ mkStageEl.setPointerCapture(e.pointerId); }catch(_){}
+  MK.holding=true; const pt=mkSvgPt(e); MK.lastPt=pt; MK.downPt=pt;
+  const cx=MK.plan.vessel==='glass'?170:92;
+  if(step.t==='dash'){
+    MK.count++; MK.dashT=0; MK.dashSpawned=false;
+    MK.prog=Math.min(1,MK.count/Math.min(Math.max(step.ing.p.n||1,1),3)); mkMeter();
+    if(MK.prog>=1) setTimeout(()=>completeStep(false),420);
+  }
+  else if(step.t==='solid'){
+    mkSpawnDrop(cx,54,MK.plan.vessel==='glass'?208:288,hueOf(step.ing),5);
+    setTimeout(()=>completeStep(false),430);
+  }
+  else if(step.t==='ice'){
+    mkSpawnDrop(cx+(MK.count-1)*16-14,54,MK.plan.vessel==='glass'?200:284,'#DFEFF6',7);
+    MK.count++; mkMeter(); MK.prog=MK.count/3; mkMeter();
+    if(MK.count>=3) setTimeout(()=>{
+      if(step.where==='glass'){ MK.glassIce=true; const gi=document.getElementById('g1-ice'); if(gi) gi.innerHTML=glassIceMarkup(); }
+      else { const vi=document.getElementById('mk-vice'); if(vi) vi.innerHTML= MK.plan.vessel==='blender'? crushed(92,282,46,10,false) : iceCubes([[68,282,21,12],[93,288,20,-14],[79,260,18,22]], null); }
+      completeStep(false);
+    },430);
+  }
+  else if(step.t==='touch'){
+    const fx=document.getElementById('mk-fx'); let seed=5; const rnd=()=>{seed=(seed*31+3)%83;return seed/83;};
+    let dots=''; for(let i=0;i<12;i++) dots+=`<circle cx="${150+rnd()*40}" cy="${196+rnd()*14}" r="${1+rnd()*1.4}" fill="#E8CD85" opacity=".85"/>`;
+    if(fx) fx.innerHTML=dots;
+    MK.prog=1; mkMeter(); setTimeout(()=>completeStep(false),380);
+  }
+  else if(step.t==='muddle'){ MK.prog=Math.min(1,MK.prog+.25); mkMeter(); refreshNext(); }
+  else if(step.t==='garnish'){ if(Math.hypot(pt[0]-MK.garPos[0],pt[1]-MK.garPos[1])<54) MK.garDrag=true; }
+});
+mkStageEl.addEventListener('pointermove',e=>{
+  if(!MK.open||MK.finished||MK_REDUCED) return;
+  const step=MK.step; if(!step) return;
+  const pt=mkSvgPt(e);
+  if(step.t==='garnish'&&MK.garDrag){ MK.garPos=pt; const gi=document.getElementById('mk-garitem'); if(gi) gi.setAttribute('transform',`translate(${pt[0]-85} ${pt[1]-85}) scale(1.7)`); return; }
+  if(!MK.holding) return;
+  const lp=MK.lastPt||pt, dist=Math.hypot(pt[0]-lp[0],pt[1]-lp[1]); MK.lastPt=pt;
+  if(step.t==='chill'){ MK.prog=Math.min(1.15,MK.prog+dist/780); paintGlass('g1'); mkMeter(); refreshNext(); }
+  else if(step.t==='stir'||step.t==='swizzle'||step.t==='stir-lite'){
+    const c= step.t==='stir'? [92,205]:[170,212];
+    const a=Math.atan2(pt[1]-c[1],pt[0]-c[0]);
+    if(MK.ang!=null){ const dd=mkAngDiff(a,MK.ang); MK.degS=(MK.degS||0)+dd*180/Math.PI; MK.deg=(MK.deg||0)+Math.abs(dd)*180/Math.PI; }
+    MK.ang=a;
+    const target= step.t==='stir'?1080:(step.t==='swizzle'?900:480);
+    MK.prog=MK.deg/target; MK.slosh=Math.max(-7,Math.min(7,(MK.degS||0)*.02)); MK.degS=(MK.degS||0)*.9;
+    const sp=document.getElementById(step.t==='stir'?'mk-spoon':'mk-gspoon');
+    if(sp) sp.setAttribute('transform',`rotate(${(MK.degS||0).toFixed(1)} ${c[0]} ${c[1]})`);
+    mkMeter(); refreshNext();
+  }
+  else if(step.t==='shake'){
+    MK.shakeDist=(MK.shakeDist||0)+dist; MK.prog=MK.shakeDist/1700;
+    MK.shakeTarget=[Math.max(-30,Math.min(30,pt[0]-MK.downPt[0])),Math.max(-18,Math.min(18,pt[1]-MK.downPt[1]))];
+    const vf=document.getElementById('mk-vfrost'); if(vf) vf.setAttribute('opacity',(Math.min(MK.prog,1)*.55).toFixed(2));
+    mkMeter(); refreshNext();
+  }
+});
+function mkPointerUp(e){
+  if(!MK.open) return;
+  const step=MK.step; MK.holding=false;
+  if(step&&step.t==='garnish'&&MK.garDrag){
+    MK.garDrag=false; const pt=mkSvgPt(e);
+    if(pt[0]>100&&pt[0]<240&&pt[1]>84&&pt[1]<216){
+      const gi=document.getElementById('g1-gar'); if(gi) gi.innerHTML=garnishSVG(MK.d,GEO[MK.d.glass].gar?GEO[MK.d.glass]:GEO.rocks);
+      const it=document.getElementById('mk-garitem'); if(it) it.remove();
+      const g=GEO[MK.d.glass], top=(g.lt||40)+3, y=48+(139-MK.glassFrac*(139-top))*1.9;
+      mkRipple(170,y); MK.garnished=true;
+      setTimeout(()=>completeStep(false),320);
+    } else MK.garSpring=true;
+  }
+  MK.shakeTarget=[0,0];
+}
+mkStageEl.addEventListener('pointerup',mkPointerUp);
+mkStageEl.addEventListener('pointercancel',mkPointerUp);
+function mkLoop(t){
+  if(!MK.open) return;
+  const dt=Math.min(.05,MK.lastT?(t-MK.lastT)/1000:0); MK.lastT=t; MK.time=t/1000;
+  const step=MK.step, plan=MK.plan;
+  /* bottle tilt spring (stiffness 150 / damping 15 — tactile standard family) */
+  const pourLike=step&&['liquid','topup','float'].includes(step.t);
+  const want=(pourLike&&MK.holding)?112:0;
+  MK.tiltV=(MK.tiltV||0)+(((want-(MK.tilt||0))*150)-(MK.tiltV||0)*15)*dt;
+  MK.tilt=(MK.tilt||0)+MK.tiltV*dt;
+  if(step&&step.t==='dash'&&MK.dashT!=null&&MK.dashT<1){
+    MK.dashT=Math.min(1,MK.dashT+dt*2.6);
+    MK.tilt=Math.sin(MK.dashT*Math.PI)*124;
+    if(MK.dashT>.32&&!MK.dashSpawned){ MK.dashSpawned=true; mkSpawnDrop(MK.mouth[0],MK.mouth[1]+6,MK.streamY,hueOf(step.ing),2.6); }
+    if(MK.dashT>=1){ MK.tilt=0; MK.dashT=null; }
+  }
+  if(MK.bottleOn||MK.tilt>2) bottleAt(MK.mouth[0],MK.mouth[1]);
+  const pouring=pourLike&&MK.holding&&MK.tilt>52&&!MK.advancing;
+  if(pouring&&step.t==='liquid'){
+    MK.stepPoured=Math.min(step.ing.p.ml, MK.stepPoured+dt*step.ing.p.ml/1.25);
+    const f=step.ing.p.ml? MK.stepPoured/step.ing.p.ml : 1;
+    applyPour(step.ing,f);
+    if(plan.vessel==='glass'){ MK.glassFrac=Math.min(.84,(MK.pouredMl+MK.stepPoured)/Math.max(plan.totalMl,1)*.8+(MK.glassIce?.08:0)); paintGlass('g1'); }
+    else { MK.vesselFrac=Math.min(.85,(MK.pouredMl+MK.stepPoured)/Math.max(plan.totalMl,1)*.82); paintVessel(); }
+    if(f>=1) completeStep(false);
+  }
+  else if(pouring&&step.t==='topup'){
+    MK.stepPoured=Math.min(1,MK.stepPoured+dt/1.4); MK.prog=MK.stepPoured;
+    MK.glassFrac=(MK.topStart||0)+(0.93-(MK.topStart||0))*MK.stepPoured;
+    MK.dispCol=mkLerp(MK.mix, mkHx(hueOf(step.ing)), .18*MK.stepPoured+.1);
+    if(Math.random()<.5) mkSpawnDrop(150+Math.random()*40,120+MK.glassFrac*120,196+Math.random()*30,'rgba(255,255,255,.5)',1.6);
+    paintGlass('g1'); mkMeter();
+    if(MK.stepPoured>=1) completeStep(false);
+  }
+  else if(pouring&&step.t==='float'){
+    MK.prog=Math.min(1,MK.prog+dt/1.6); MK.floatH=MK.prog; paintGlass('g1'); mkMeter();
+    if(MK.prog>=1) completeStep(false);
+  }
+  if(step&&step.t==='blend'){
+    const spin=document.getElementById('mk-vspin'), lamp=document.getElementById('mk-vlamp');
+    if(MK.holding&&!MK.advancing){ MK.prog=Math.min(1,MK.prog+dt/2.4); if(lamp) lamp.setAttribute('fill','#7FA83A'); if(spin){ spin.setAttribute('opacity',.85); spin.setAttribute('transform',`rotate(${(t*.36)%360} 92 215)`); } MK.slosh=Math.sin(t*.02)*3; paintVessel(); mkMeter(); refreshNext(); if(MK.prog>=1) completeStep(false); }
+    else { if(lamp) lamp.setAttribute('fill','#5A4A28'); if(spin) spin.setAttribute('opacity',0); }
+  }
+  if(step&&(step.t==='strain'||step.t==='pour-out')&&MK.holding&&!MK.advancing){
+    MK.prog=Math.min(1,MK.prog+dt/1.9);
+    const v=document.getElementById('mk-vessel');
+    if(v) v.setAttribute('transform',`translate(${(MK.prog*108).toFixed(1)} ${(-MK.prog*40).toFixed(1)}) rotate(${(-MK.prog*100).toFixed(1)} 126 100)`);
+    const st=document.getElementById('mk-stream');
+    if(st){ st.setAttribute('opacity',MK.prog>0&&MK.prog<1?.9:0); st.setAttribute('stroke',mkCss(MK.dispCol)); st.setAttribute('d',`M226 158 q4 18 2 40`); }
+    MK.vesselFrac=(MK.baseVesselFrac||0)*(1-MK.prog);
+    MK.glassFrac=(MK.baseGlassFrac||0)+((MK.targetGlassFrac||.8)-(MK.baseGlassFrac||0))*MK.prog;
+    MK.dispCol=mkLerp(MK.mix, mkHx(MK.d.col), .55*MK.prog);
+    paintVessel(); paintGlass('g2'); mkMeter();
+    if(MK.prog>=1) completeStep(false);
+  }
+  if(step&&step.t==='shake'){
+    MK.shakeCur=MK.shakeCur||[0,0]; const tg=MK.shakeTarget||[0,0];
+    MK.shakeCur[0]+=(tg[0]-MK.shakeCur[0])*Math.min(1,dt*16); MK.shakeCur[1]+=(tg[1]-MK.shakeCur[1])*Math.min(1,dt*16);
+    const v=document.getElementById('mk-vessel');
+    if(v) v.setAttribute('transform',`translate(${MK.shakeCur[0].toFixed(1)} ${MK.shakeCur[1].toFixed(1)}) rotate(${(MK.shakeCur[0]*.35).toFixed(1)} 92 210)`);
+    MK.slosh=MK.shakeCur[0]*.12;
+    if(MK.vesselFrac>0) paintVessel();
+  }
+  if(step&&step.t==='muddle'){
+    MK.mudY=((MK.mudY||0)+(((MK.holding?13:0)-(MK.mudY||0))*Math.min(1,dt*14)));
+    const md=document.getElementById('mk-muddler');
+    if(md){ const cx=MK.plan.vessel==='glass'?170:92, by=MK.plan.vessel==='glass'?300:296; md.setAttribute('transform',`translate(${cx} ${by-118+MK.mudY})`); }
+    const ch=document.getElementById('mk-chunks');
+    if(ch){ const cx=MK.plan.vessel==='glass'?170:92, by=MK.plan.vessel==='glass'?300:296; ch.setAttribute('transform',`translate(${cx} ${by}) scale(1 ${(1-MK.prog*.28).toFixed(2)}) translate(${-cx} ${-by})`); }
+  }
+  if(MK.garSpring){
+    MK.garPos[0]+=(118-MK.garPos[0])*Math.min(1,dt*10); MK.garPos[1]+=(116-MK.garPos[1])*Math.min(1,dt*10);
+    const gi=document.getElementById('mk-garitem'); if(gi) gi.setAttribute('transform',`translate(${MK.garPos[0]-85} ${MK.garPos[1]-85}) scale(1.7)`);
+    if(Math.hypot(118-MK.garPos[0],116-MK.garPos[1])<1.5) MK.garSpring=false;
+  }
+  (MK.drops||[]).forEach(dp=>{ dp.vy+=980*dt; dp.y+=dp.vy*dt; dp.el.setAttribute('cy',dp.y.toFixed(1)); if(dp.y>=dp.target){ dp.el.remove(); dp.dead=true; } });
+  MK.drops=(MK.drops||[]).filter(d=>!d.dead);
+  (MK.ripples||[]).forEach(rp=>{ rp.r+=dt*30; rp.o-=dt*1.5; rp.el.setAttribute('rx',rp.r.toFixed(1)); rp.el.setAttribute('ry',(rp.r*.45).toFixed(1)); rp.el.setAttribute('opacity',Math.max(0,rp.o).toFixed(2)); if(rp.o<=0){ rp.el.remove(); rp.dead=true; } });
+  MK.ripples=(MK.ripples||[]).filter(r=>!r.dead);
+  MK.slosh=(MK.slosh||0)*Math.exp(-2.6*dt);
+  if(step&&(step.t==='stir'||step.t==='swizzle')&&MK.vesselFrac>0) paintVessel();
+  requestAnimationFrame(mkLoop);
+}
+/* ---- open / close / finish ---- */
+function mkOpen(d){
+  const plan=mkSteps(d);
+  Object.assign(MK,{d,plan,i:0,pouredMl:0,mixW:0,mix:[210,190,150],dispCol:[210,190,150],glassFrac:0,vesselFrac:0,floatH:0,foamH:0,glassIce:false,garnished:false,chilledDone:false,chillF:.55,dilution:null,finished:false,slosh:0,tilt:0,tiltV:0,advancing:false,drops:[],ripples:[],shakeDist:0,shakeTarget:[0,0],shakeCur:[0,0],deg:0,degS:0,ang:null,sinkFloat:false,step:null});
+  const firstLiq=(plan.steps.find(s=>s.t==='liquid')||{}).ing;
+  if(firstLiq) MK.mix=mkHx(hueOf(firstLiq));
+  MK.dispCol=MK.mix;
+  mkEl.classList.remove('hidden'); document.body.classList.add('mk-lock');
+  mkSetText('mk-name',d.name);
+  MK.open=true; MK.lastT=0;
+  runStep(); requestAnimationFrame(mkLoop);
+}
+function mkClose(){ MK.open=false; mkEl.classList.add('hidden'); document.body.classList.remove('mk-lock'); }
+function mkFinish(){
+  MK.finished=true; MK.step=null; const d=MK.d, plan=MK.plan;
+  let svg=drinkSVG(d).replace('width="76" height="114"','width="190" height="285"');
+  const g=GEO[d.glass]; let seed=13; const rnd=()=>{seed=(seed*41+7)%89;return seed/89;};
+  const lt=g.mug?46:(g.lt||40), n=Math.round(6+(MK.chillF||.6)*20); let drops='';
+  for(let i=0;i<n;i++){ const x=31+rnd()*38, y=lt-7+rnd()*24; drops+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.7+rnd()*1.5).toFixed(1)}" fill="#FFFFFF" opacity="${(.22+rnd()*.35).toFixed(2)}"/>`; }
+  for(let i=0;i<3;i++){ const x=36+rnd()*28, y=lt+16+rnd()*8; drops+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} q1.5 7 0 13" stroke="#FFFFFF" stroke-width="1.1" fill="none" opacity=".3"/>`; }
+  svg=svg.replace('</svg>',`<g>${drops}</g></svg>`);
+  mkStage().innerHTML=`<div style="display:flex;justify-content:center;padding:8px 0 4px">${svg}</div>`;
+  mkSetText('mk-steplabel','完成 — '+d.name);
+  mkSetText('mk-hint','');
+  const techJP={stir:'ステア',shake:'シェイク',blend:'ブレンド',swizzle:'スウィズル',build:'ビルド'}[plan.tech]||'ビルド';
+  let verdict;
+  if(plan.story) verdict='ラモス式 — 2分シェイクして、1分ドライシェイク。伝説どおりの手間が、そのまま味になる。';
+  else{
+    verdict=`技法は${techJP}。`;
+    if(MK.dilution!=null) verdict+= MK.dilution<55?'混ぜ加減は軽め — しっかり濃く、キレのある仕上がり。':(MK.dilution<=135?'混ぜ加減はちょうどいい — 冷却と希釈のバランスが取れた一杯。':'混ぜ加減は強め — かなり薄まり、まろやかな仕上がり。');
+    else verdict+= plan.tech==='blend' ? 'なめらかにブレンドされた一杯。' : '静かに仕上げた一杯。';
+  }
+  const recap=document.getElementById('mk-recap');
+  recap.innerHTML=`<p class="verdict">${verdict}</p><p class="spec">${d.ing.length? d.ing.map(i=>`${i.n} ${i.a}`.trim()).join(' · ') : '材料リストは IBA ページに掲載なし — 作り方は本文のまま再現。'}</p>`;
+  recap.classList.remove('hidden');
+  mkBtns([{label:'もう一度作る',fn:()=>mkOpen(d)},{label:'閉じる',ghost:true,fn:mkClose}]);
+  MK.i=plan.steps.length; mkDots();
+  const f=document.getElementById('mk-fill'); if(f){ f.style.width='100%'; f.classList.remove('over'); }
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-make]'); if(b&&byId[b.dataset.make]) mkOpen(byId[b.dataset.make]); });
+document.getElementById('mk-close').addEventListener('click',mkClose);
+mkEl.addEventListener('click',e=>{ if(e.target===mkEl) mkClose(); });
+</script>
+<script>window.__ptrExclude='.row,.mkstage';</script>
 <!-- PTR-SNIPPET v1 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. -->
 <style>
 #ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
