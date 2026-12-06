@@ -3695,10 +3695,17 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   }
 
   /* ---------- HANDS: fingerspelling morph ----------
-     Poses are the canonical HANDS recipes (ALPHA table), f = curl per
-     finger in [index, middle, ring, pinky] order:
-       S {f:[1,1,1,1], thumb frontdiag}   I {f:[1,1,1,0], thumb frontmid}
-       G {f:[0,1,1,1], thumb up, rot:-90} N {f:[.5,.5,1,1], thumb tucktip}
+     Poses are the canonical HANDS recipes (the signs page's ALPHA
+     table, ported to all 26 letters 2026-12-06, Ryuichi order),
+     f = curl per finger in [index, middle, ring, pinky] order. The
+     port is mechanical: the ALPHA finger states (2 straight /
+     1 half / 0 folded) become this model's ext / half / curl
+     triples, the ALPHA rotation is carried over, and each ALPHA
+     thumb style is drawn with the same base-to-tip geometry the
+     signs page's handSVG uses, as this model's 3-point thumb:
+       frontdiag S / frontmid I,J,R,X,Z / up A,G,Q / tucktip M,N /
+       across B / diag C / pinch D,F / fronte E / tuck H,U,V /
+       out L,Y / peekV K,P / peekT T / front W.
      The drawing is one anatomical silhouette (see HFING below): the
      recipes fix WHICH fingers are open/folded; the shape itself is a
      real-proportioned hand. Every scalar is spring-driven, so the hand
@@ -3752,12 +3759,62 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     arr.push(rot);
     return arr;
   }
+  /* hPoseX: hPose plus per-point outline shifts — how the ALPHA
+     spread (K / P / V / W) and cross (R) flags are carried in this
+     silhouette model: the named outline points move, nothing else
+     about the hand changes. Point indices follow hOutlinePts:
+     3-5 index, 6 valley, 7-9 middle, 10 valley, 11-13 ring,
+     14 valley, 15-17 pinky. The shifts mirror the signs renderer:
+     spread fans the raised fingers apart by the same total gap,
+     cross rotates the index and middle tips toward and past each
+     other (about their bases) and lifts the valley between them,
+     so the two fingers overlap instead of standing side by side. */
+  function hPoseX(modes, thumb, rot, adj){
+    var arr = hPose(modes, thumb, rot);
+    for(var k in adj){ var p = +k; arr[p*2] += adj[k][0]; arr[p*2+1] += adj[k][1]; }
+    return arr;
+  }
+  var HSPREAD2 = {3:[-2.5,0],4:[-2.5,0],5:[-2.5,0],7:[2.5,0],8:[2.5,0],9:[2.5,0]};
+  var HSPREAD3 = {3:[-3,0],4:[-3,0],5:[-3,0],6:[-1.5,0],10:[1.5,0],11:[3,0],12:[3,0],13:[3,0]};
+  var HCROSS = {4:[5,0.4],8:[-5.8,0.5],6:[0,-7]};
   var HSEQ = [
     {L:"S", f:[1,1,1,1],     pts:hPose(["curl","curl","curl","curl"], [[36,74],[50,64.5],[64,55.5]], 0)},
     {L:"I", f:[1,1,1,0],     pts:hPose(["curl","curl","curl","ext"],  [[36,76],[49,70.5],[62,66]], 0)},
     {L:"G", f:[0,1,1,1],     pts:hPose(["ext","curl","curl","curl"],  [[37,72],[33.5,58],[34.5,45]], -90)},
     {L:"N", f:[0.5,0.5,1,1], pts:hPose(["half","half","curl","curl"], [[38,76],[47,67],[53.5,57.5]], 0)},
-    {L:"S", f:[1,1,1,1],     pts:hPose(["curl","curl","curl","curl"], [[36,74],[50,64.5],[64,55.5]], 0)}
+    {L:"S", f:[1,1,1,1],     pts:hPose(["curl","curl","curl","curl"], [[36,74],[50,64.5],[64,55.5]], 0)},
+    /* A-Z port (2026-12-06): the remaining 22 letters, appended so
+       the audited S / I / G / N entries above keep their indices.
+       Thumb triples follow the signs page's handSVG geometry for
+       each letter's ALPHA thumb style (see the header comment).
+       Flags this silhouette cannot draw literally: pinch (D, F)
+       rests on the finger states plus the thumb tip meeting the
+       folded fingertips; oval (O) is all four fingers half-bent in
+       an arc with the thumb rising to meet them; hook (X) is the
+       index half-bent; J is I's pose (its ALPHA arrow is motion,
+       and the spring morph is this card's motion). */
+    {L:"A", f:[1,1,1,1],     pts:hPose(["curl","curl","curl","curl"], [[37,72],[33.5,58],[34.5,45]], 0)},
+    {L:"B", f:[0,0,0,0],     pts:hPose(["ext","ext","ext","ext"], [[36,88],[49,80],[61,72]], 0)},
+    {L:"C", f:[.5,.5,.5,.5], pts:hPose(["half","half","half","half"], [[35,86],[39,72],[44,59]], 0)},
+    {L:"D", f:[0,1,1,1],     pts:hPose(["ext","curl","curl","curl"], [[36,85],[41,67],[47,53]], 0)},
+    {L:"E", f:[1,1,1,1],     pts:hPose(["curl","curl","curl","curl"], [[36,75],[50,68],[63,62]], 0)},
+    {L:"F", f:[1,0,0,0],     pts:hPose(["curl","ext","ext","ext"], [[37,84],[30,63],[26.5,48]], 0)},
+    {L:"H", f:[0,0,1,1],     pts:hPose(["ext","ext","curl","curl"], [[38,87],[51,81],[63,75]], -90)},
+    {L:"J", f:[1,1,1,0],     pts:hPose(["curl","curl","curl","ext"], [[36,76],[49,70.5],[62,66]], 0)},
+    {L:"K", f:[0,0,1,1],     pts:hPoseX(["ext","ext","curl","curl"], [[41,78],[43,60],[44.5,43]], 0, HSPREAD2)},
+    {L:"L", f:[0,1,1,1],     pts:hPose(["ext","curl","curl","curl"], [[36,70],[23,62],[11,56]], 0)},
+    {L:"M", f:[.5,.5,.5,1],  pts:hPose(["half","half","half","curl"], [[38,76],[47,67],[53.5,57.5]], 0)},
+    {L:"O", f:[.5,.5,.5,.5], pts:hPose(["half","half","half","half"], [[36,78],[43,68],[52,63]], 0)},
+    {L:"P", f:[0,0,1,1],     pts:hPoseX(["ext","ext","curl","curl"], [[41,78],[43,60],[44.5,43]], 140, HSPREAD2)},
+    {L:"Q", f:[0,1,1,1],     pts:hPose(["ext","curl","curl","curl"], [[37,72],[33.5,58],[34.5,45]], 168)},
+    {L:"R", f:[0,0,1,1],     pts:hPoseX(["ext","ext","curl","curl"], [[36,76],[49,70.5],[62,66]], 0, HCROSS)},
+    {L:"T", f:[1,1,1,1],     pts:hPose(["curl","curl","curl","curl"], [[43,60],[43,52],[43,45]], 0)},
+    {L:"U", f:[0,0,1,1],     pts:hPose(["ext","ext","curl","curl"], [[38,87],[51,81],[63,75]], 0)},
+    {L:"V", f:[0,0,1,1],     pts:hPoseX(["ext","ext","curl","curl"], [[38,87],[51,81],[63,75]], 0, HSPREAD2)},
+    {L:"W", f:[0,0,0,1],     pts:hPoseX(["ext","ext","ext","curl"], [[36,90],[49,86],[62,81]], 0, HSPREAD3)},
+    {L:"X", f:[.5,1,1,1],    pts:hPose(["half","curl","curl","curl"], [[36,76],[49,70.5],[62,66]], 0)},
+    {L:"Y", f:[1,1,1,0],     pts:hPose(["curl","curl","curl","ext"], [[36,70],[23,62],[11,56]], 0)},
+    {L:"Z", f:[0,1,1,1],     pts:hPose(["ext","curl","curl","curl"], [[36,76],[49,70.5],[62,66]], 0)}
   ];
   var hCur = HSEQ[0].pts.slice();
   var hVel = hCur.map(function(){ return 0; });
@@ -4231,17 +4288,19 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     }
   }
   /* the player: one item at a time, drawn uniformly at random from
-     a single combined pool — the fingerspelling letters this card
-     can pose (S / I / G / N, the audited HSEQ recipes) plus all 53
-     dictionary word signs — never the same item twice in a row.
-     (2026-12-06, Ryuichi order: 「指文字と辞典で完全ランダムにして」.
-     This replaces the old slot machine — fingerspell S-I-G-N-S,
-     then insert one word sign — whose cycle kept letters on stage
-     for 12s of every ~17.6s, so a viewer mostly ever saw S, I, G, N
+     a single combined pool — all 26 fingerspelling letters (the
+     audited HSEQ recipes ported from the signs page's ALPHA table)
+     plus all 53 dictionary word signs — never the same item twice
+     in a row. (2026-12-06, Ryuichi orders: 「指文字と辞典で完全
+     ランダムにして」, then 「カードもA-Z全文字に広げて」. This
+     replaces the old slot machine — fingerspell S-I-G-N-S, then
+     insert one word sign — whose cycle kept letters on stage for
+     12s of every ~17.6s, so a viewer mostly ever saw S, I, G, N
      even though the sign draw itself was a fair Math.random pick.) */
   var hMode = "spell", hSignState = null, hSignDur = 5.6;
-  var HLETTERS = ["S", "I", "G", "N"];
-  var HLET = { "S": HSEQ[0], "I": HSEQ[1], "G": HSEQ[2], "N": HSEQ[3] };
+  var HLETTERS = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
+  var HLET = {};
+  HSEQ.forEach(function(e){ if(!HLET[e.L]) HLET[e.L] = e; });
   var HPOOL = HLETTERS.length + HSIGNS.length;
   var hItem = { kind: "letter", key: "S" };
   var hItemTime = 0, hItemDur = 2.4;
