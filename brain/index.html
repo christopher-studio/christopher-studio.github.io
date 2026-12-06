@@ -4251,8 +4251,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 })();
 
 </script>
-<script>window.__ptrExclude='.bv-stagewrap,.bv-panel,.bv-full,.bv-list,.bv-rail,button,a,input,select,textarea,[role="button"]';</script>
-<!-- PTR-SNIPPET v1.1 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). -->
+<script>window.__ptrExclude='.bv-stagewrap,.bv-panel,.bv-full,.bv-list,.bv-rail,button,a,input,select,textarea,[role="button"]';window.__ptrZone='.signbar,.bv-head';</script>
+<!-- PTR-SNIPPET v1.2 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. -->
 <style>
 #ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
 </style>
@@ -4263,6 +4263,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   var ind=document.getElementById('ptr-ind');
   var EXCLUDE='canvas,[data-ptr-off]';
   if(window.__ptrExclude)EXCLUDE+=','+window.__ptrExclude;
+  var ZONE=window.__ptrZone||'';
+  var HARDBLOCK='canvas,input,select,textarea';
   var STR={ja:['引っぱって更新','はなすと更新'],en:['Pull to refresh','Release to refresh'],ko:['당겨서 새로고침','놓으면 새로고침'],es:['Tira para actualizar','Suelta para actualizar'],fr:['Tirez pour actualiser','Relâchez pour actualiser'],zh:['下拉刷新','松开刷新'],zht:['下拉刷新','放開刷新'],pt:['Puxe para atualizar','Solte para atualizar'],de:['Ziehen zum Aktualisieren','Loslassen zum Aktualisieren'],it:['Tira per aggiornare','Rilascia per aggiornare']};
   function ptrStr(){try{var l=localStorage.getItem('studio-lang');if(l&&STR[l])return STR[l];}catch(e){}return STR.ja;}
   ind.textContent=ptrStr()[0];
@@ -4275,7 +4277,10 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   document.addEventListener('touchstart',function(e){
     if(e.touches.length!==1){tracking=false;return;}
     var t=e.target;
-    if(t&&t.closest&&t.closest(EXCLUDE)){tracking=false;return;}
+    if(t&&t.closest){
+      if(t.closest(HARDBLOCK)){tracking=false;return;}
+      if(t.closest(EXCLUDE)&&!(ZONE&&t.closest(ZONE))){tracking=false;return;}
+    }
     if(!atTop()){tracking=false;return;}
     startY=e.touches[0].clientY;startX=e.touches[0].clientX;dy=0;tracking=true;
   },{passive:true});
@@ -4300,7 +4305,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   document.addEventListener('touchcancel',end);
 })();
 </script>
-<!-- /PTR-SNIPPET v1.1 -->
+<!-- /PTR-SNIPPET v1.2 -->
 <script>
 /* STUDIO page dictionary for the global language switcher (LANG-SNIPPET v1) */
 window.__STUDIO_DICT__ = {"brainSignSub": {"en": "STUDIO C — KNOWLEDGE LIBRARY BRAIN VIEW", "ja": "STUDIO C — 知識ライブラリ ブレイン・ビュー", "de": "STUDIO C — WISSENSBIBLIOTHEK BRAIN VIEW", "es": "STUDIO C — BIBLIOTECA DEL CONOCIMIENTO BRAIN VIEW", "fr": "STUDIO C — BIBLIOTHÈQUE DU SAVOIR BRAIN VIEW", "ko": "STUDIO C — 지식 도서관 BRAIN VIEW", "pt": "STUDIO C — BIBLIOTECA DO CONHECIMENTO BRAIN VIEW", "zh": "STUDIO C — 知识图书馆 BRAIN VIEW"}, "title": {"en": "Brain — Studio C, Knowledge Library Brain View · Christopher Studio", "ja": "Brain — Studio C、知識ライブラリ ブレイン・ビュー · Christopher Studio", "de": "Brain — Studio C, Brain View der Wissensbibliothek · Christopher Studio", "es": "Brain — Studio C, vista Brain de la biblioteca del conocimiento · Christopher Studio", "fr": "Brain — Studio C, vue Brain de la bibliothèque du savoir · Christopher Studio", "ko": "Brain — Studio C, 지식 도서관 Brain View · Christopher Studio", "pt": "Brain — Studio C, vista Brain da biblioteca do conhecimento · Christopher Studio", "zh": "Brain — Studio C，知识图书馆 Brain View · Christopher Studio"}};
