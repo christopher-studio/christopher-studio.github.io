@@ -4581,7 +4581,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
       try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
     }
     var S = load();
-    var cur = (typeof S.track === "number" && S.track >= 0 && S.track < TRACKS.length) ? S.track : 0;
+    var cur = (typeof S.track === "number" && S.track >= 0 && S.track < TRACKS.length) ? S.track : 2;  /* fresh default: WONDER AMBIENT (2026-12-06, T1 manual-pick only) */
     var vol = (typeof S.vol === "number") ? Math.min(1, Math.max(0, S.vol)) : 0.85;
     var mood = S.mood || "";
     var sleepEndsAt = S.sleepEndsAt || 0;
