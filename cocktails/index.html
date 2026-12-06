@@ -687,6 +687,25 @@ document.querySelectorAll('.row').forEach(armRow);
    Animation is JS-driven attribute writes only (no CSS transforms in SVG). */
 const MK_REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const MK_FLOAT = {'penicillin':'Islay Single Malt','new-york-sour':'Red Wine','dark-n-stormy':'Dark Rum','tequila-sunrise':'Grenadine Syrup','irish-coffee':'Fresh Cream'};
+/* Canonical pour order for the make-it flow. The IBA ingredient listing is
+   a shopping list, not a build order: where the sequence itself is the
+   recipe (a liqueur or base goes in first, the long pour last), the flow
+   follows the drink's method text. Card display keeps the IBA order. */
+const MK_ORDER = {'kir':['Crème de Cassis','Dry White Wine'],
+ 'bellini':['White Peach Puree','Prosecco'],
+ 'champagne-cocktail':['Sugar Cube','Angostura Bitters','Grand Marnier','Cognac','Champagne'],
+ 'irish-coffee':['Coffee','Irish Whiskey','Sugar'],
+ 'canchanchara':['Honey Syrup','Water','Lime Juice','Cuban Aguardiente'],
+ 'michelada':['Lime Juice','Clamato','Worcestershire Sauce','Hot Sauce','Seasonings','Lager Beer'],
+ 'shirley-temple':['Grenadine Syrup','Ginger Ale'],
+ 'old-fashioned':['Sugar Cube','Angostura Bitters','Water','Bourbon or Rye Whiskey'],
+ 'bellini--rossini':['Strawberry Puree','Prosecco'],
+ 'bellini--puccini':['Fresh Mandarin Juice','Prosecco'],
+ 'bellini--tintoretto':['Pomegranate Juice','Prosecco'],
+ 'mimosa--grand-mimosa':['Orange Juice','Grand Marnier','Prosecco']};
+/* A measured pour the method holds back until after the shake
+   (pisco-punch: 'add the wine on top') — poured as a top-up instead. */
+const MK_TOPLAST = {'pisco-punch':'Dry White Wine'};
 function mkFrac(a){ const s=String(a); const m=s.match(/(\d+)\s*\/\s*(\d+)/); if(m) return (+m[1])/(+m[2]); const n=s.match(/[\d.]+/); return n?parseFloat(n[0]):1; }
 function mkParse(ing){
   const a=(ing._aEn||ing.a||'').trim(), k=ing.k;
@@ -732,8 +751,10 @@ function mkSteps(d){
   /* absinthe rinse (Sazerac / Remember the Maine): the absinthe coats the
      serving glass and is discarded — it never joins the mix */
   const rinseIng=/rinse/.test(m)? (ings.find(i=>i.k==='Absinthe')||null) : null;
-  const isTop=i=>i.p.kind==='topup'||(i.k==='Soda Water'&&vessel!=='glass')||(tech==='shake'&&['Champagne','Sparkling Wine','Prosecco'].includes(i.k));
+  const isTop=i=>i.p.kind==='topup'||(i.k==='Soda Water'&&vessel!=='glass')||(tech==='shake'&&['Champagne','Sparkling Wine','Prosecco'].includes(i.k))||i.k===MK_TOPLAST[d.id];
   const topups=ings.filter(isTop), mains=ings.filter(i=>!isTop(i)&&i!==floatIng&&i!==rinseIng);
+  const ord=MK_ORDER[d.id];
+  if(ord) mains.sort((a,b)=>{ const ia=ord.indexOf(a.k), ib=ord.indexOf(b.k); return (ia<0?99:ia)-(ib<0?99:ib); });
   const totalMl=mains.reduce((s,i)=>s+i.p.ml,0);
   const onIce=d.ice==='cubes'||d.ice==='crushed';
   const crackIce=/cracked ice/.test(m);
