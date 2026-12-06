@@ -903,6 +903,10 @@
     .fan-now .t.swap{animation:none;}
   }
 </style>
+<style id="studio-chrome-fix">
+@media (min-width:560px){nav{padding-left:264px}}
+@media (max-width:559px){nav{padding-left:148px}}
+</style>
 </head>
 <body>
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
@@ -922,7 +926,6 @@
 <nav>
   <div class="brand">CHRISTOPHER <em>studio</em></div>
   <div class="nav-actions">
-    <a class="studio-btn" id="studioBtn" href="../" aria-label="Back to Studio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><circle cx="14" cy="12" r=".6" fill="currentColor"/></svg><span>Studio</span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="chapterMenu"><i></i><i></i><i></i></button>
   </div>
 </nav>
@@ -4017,7 +4020,6 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
        on touch devices too (user: 「studioに戻るボタンとタグもできる部分は
        全部透明度が高いリキッドガラスにして」). Small surfaces, small scales:
        the displacement stays bounded and cheap. */
-    build(document.getElementById("studioBtn"), "lgStudio", 20, 10, {blur:14, sat:1.25}, true);
     build(document.getElementById("menuBtn"), "lgMenuBtn", 20, 10, {blur:14, sat:1.25}, true);
     build(document.getElementById("chapterMenu"), "lgMenu", 30, 14, {blur:18, sat:1.25}, true);
     document.querySelectorAll(".chip").forEach(function(cp, ci){
@@ -4281,7 +4283,8 @@ window.__STUDIO_APPLY_LANG__ = function(lang){
        [data-ja2] element) are shown only in ja / en modes — the site's
        designed bilingual presentation — and hidden in the other languages,
        where the primary line carries the translation.
-     - The back-to-STUDIO pill is fixed at the BOTTOM-LEFT, visible in all
+     - The back-to-STUDIO pill is fixed at the TOP-LEFT, in the same row
+       as the language pill (its right-hand neighbour), visible in all
        states, and is omitted only on the portal entrance itself.
      - If a page's own header starts at the top-left, give it left clearance
        for the pill (see STUDIO-CHROME.md) so nothing is ever covered. -->
@@ -4297,9 +4300,10 @@ window.__STUDIO_APPLY_LANG__ = function(lang){
 #studio-lang-menu button:hover{background:rgba(237,232,220,.1)}
 #studio-lang-menu button .sl-dot{width:7px;height:7px;border-radius:50%;background:#FFB340;flex:none;visibility:hidden}
 #studio-lang-menu button.on .sl-dot{visibility:visible}
-#studio-back-btn{position:fixed;left:calc(env(safe-area-inset-left,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-back-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 136px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #studio-back-btn:active{transform:scale(.96)}
 #studio-back-btn svg{flex:none}
+@media (max-width:559px){#studio-back-btn{left:calc(env(safe-area-inset-left,0px) + 90px);padding:8px 12px}#studio-back-btn .sl-back-name{display:none}}
 </style>
 <button type="button" id="studio-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 言語">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -4308,7 +4312,7 @@ window.__STUDIO_APPLY_LANG__ = function(lang){
 <div id="studio-lang-menu" role="listbox" aria-label="Language / 言語"></div>
 <a id="studio-back-btn" href="../" aria-label="Back to Studio">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
-  <span>STUDIO</span>
+  <span class="sl-back-name">STUDIO</span>
 </a>
 <script>
 (function(){
