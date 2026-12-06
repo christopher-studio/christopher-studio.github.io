@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COCKTAILS — The Back Bar · Christopher Studio</title>
+<meta name="description" content="Studio C — COCKTAILS, the Christopher Studio back bar: eighteen classic bottles on the shelf, each with its recipe card.">
+<style>
+  :root{
+    --wall:#141A17; --wall2:#0D100E; --wood:#5A3A22; --wood-hi:#7A4E2C; --wood-lo:#33200F;
+    --brass:#C9A44C; --cream:#F3EAD3; --cream-dim:rgba(243,234,211,.62);
+    --ink:#1C1710; --card:#F7EFDB; --accent:#FF7C80;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --spring:cubic-bezier(.3,1.35,.45,1); --spring-soft:cubic-bezier(.3,1.22,.5,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:radial-gradient(120% 90% at 50% 0%, #1D2620 0%, var(--wall) 46%, var(--wall2) 100%);
+    color:var(--cream); font-family:"Avenir Next","Segoe UI",system-ui,sans-serif; min-height:100svh;
+    -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:16px clamp(16px,4vw,40px) 4px;}
+  .backlink{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:11px;
+    font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--cream-dim);
+    border:1px solid rgba(243,234,211,.25); border-radius:999px; padding:9px 15px; min-height:44px;}
+  .backlink:hover{color:var(--cream); border-color:rgba(243,234,211,.55);}
+  .plate{font-size:11px; letter-spacing:.22em; color:var(--cream-dim); text-transform:uppercase; white-space:nowrap;}
+  .plate em{font-style:normal; color:var(--brass); font-family:Georgia,serif; font-size:15px; letter-spacing:.05em;}
+  header.masthead{text-align:center; padding:clamp(20px,5vh,52px) 20px 6px;}
+  .masthead .kick{font-size:11px; letter-spacing:.34em; color:var(--brass); text-transform:uppercase;}
+  .masthead h1{font-family:Georgia,'Times New Roman',serif; font-weight:700; letter-spacing:.045em;
+    font-size:clamp(40px,9vw,84px); line-height:1.02; margin-top:10px;}
+  .masthead h1 .thin{color:var(--brass);}
+  .masthead p{margin:14px auto 0; max-width:520px; color:var(--cream-dim); font-size:14px; line-height:1.7;}
+  .masthead p b{color:var(--cream); font-weight:650;}
+  main{padding:10px clamp(10px,3vw,44px) 30px; max-width:1180px; margin:0 auto;}
+  /* ---------- shelves ---------- */
+  .shelf{margin-top:clamp(26px,5vh,46px);}
+  .shelf-head{display:flex; align-items:baseline; gap:14px; padding:0 6px 2px;}
+  .shelf-head h2{font-family:Georgia,serif; font-size:15px; letter-spacing:.26em; font-weight:700; color:var(--cream);}
+  .shelf-head .rule{flex:1; height:1px; background:linear-gradient(90deg, rgba(201,164,76,.55), rgba(201,164,76,0));}
+  .shelf-head .count{font-size:10.5px; letter-spacing:.2em; color:var(--cream-dim);}
+  .bottles{display:flex; align-items:flex-end; justify-content:flex-start; gap:clamp(6px,2.2vw,26px);
+    padding:18px 14px 0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;
+    cursor:grab; touch-action:pan-y; -webkit-overflow-scrolling:touch;}
+  .bottles::-webkit-scrollbar{display:none;}
+  .bottles.dragging{cursor:grabbing;}
+  .bottles.rubber{transition:transform .6s var(--spring);}
+  .plank{height:16px; margin-top:-2px; border-radius:3px;
+    background:linear-gradient(180deg, var(--wood-hi) 0%, var(--wood) 34%, var(--wood-lo) 100%);
+    box-shadow:0 14px 22px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,160,.35);}
+  .plank-shadow{height:26px; background:radial-gradient(60% 100% at 50% 0%, rgba(0,0,0,.5), rgba(0,0,0,0) 70%);}
+  /* ---------- bottles ---------- */
+  .bottle{appearance:none; background:none; border:0; cursor:pointer; color:var(--cream);
+    display:flex; flex-direction:column; align-items:center; gap:0; padding:6px 2px 0;
+    width:82px; flex:0 0 auto; -webkit-tap-highlight-color:transparent; border-radius:10px 10px 0 0;}
+  .bottle svg{display:block; filter:drop-shadow(0 6px 8px rgba(0,0,0,.45)); transition:transform .38s var(--spring);}
+  .bottle .bname{margin-top:7px; font-size:10px; font-weight:700; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--cream-dim); text-align:center; line-height:1.45; width:100%; overflow-wrap:break-word; transition:color .25s;}
+  .bottle:hover svg, .bottle:focus-visible svg{transform:translateY(-6px);}
+  .bottle:active svg{transform:translateY(-2px) scale(.93); transition-duration:.1s;}
+  .bottle:hover .bname, .bottle:focus-visible .bname{color:var(--cream);}
+  .bottle:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .bottle[aria-expanded="true"] svg{transform:translateY(-6px);}
+  .bottle[aria-expanded="true"] .bname{color:var(--brass);}
+  /* ---------- recipe card ---------- */
+  .cardwrap{overflow:hidden; max-height:0; transition:max-height .55s var(--spring-soft);}
+  .cardwrap.open{max-height:640px;}
+  .rcard{margin:22px auto 4px; max-width:560px; background:var(--card); color:var(--ink);
+    border-radius:14px; box-shadow:0 30px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(60,40,10,.15);
+    padding:26px 26px 22px; position:relative;
+    transform:translateY(10px) scale(.98); opacity:.35;
+    transition:transform .55s var(--spring), opacity .3s ease;}
+  .cardwrap.open .rcard{transform:none; opacity:1;}
+  .rcard::before{content:""; position:absolute; inset:9px; border:1px solid rgba(122,78,44,.35); border-radius:9px; pointer-events:none;}
+  .rcard .rkick{font-size:10px; letter-spacing:.3em; color:#96762C; text-transform:uppercase; text-align:center;}
+  .rcard h3{font-family:Georgia,serif; font-size:clamp(26px,5.4vw,34px); text-align:center; margin-top:6px; letter-spacing:.02em;}
+  .rcard .rnote{text-align:center; font-style:italic; font-family:Georgia,serif; color:rgba(28,23,16,.72);
+    font-size:13.5px; margin-top:7px; line-height:1.55;}
+  .rcard .cols{display:flex; gap:22px; margin-top:18px; flex-wrap:wrap;}
+  .rcard .col{flex:1 1 200px;}
+  .rcard h4{font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:#96762C; margin-bottom:8px;}
+  .rcard ul{list-style:none;}
+  .rcard li{font-size:14px; line-height:1.5; padding:3px 0; border-bottom:1px dotted rgba(60,40,10,.25); display:flex; justify-content:space-between; gap:10px;}
+  .rcard li span:last-child{font-variant-numeric:tabular-nums; color:rgba(28,23,16,.75); white-space:nowrap;}
+  .rcard p.method{font-size:14px; line-height:1.65;}
+  .rcard .garnish{margin-top:14px; font-size:13px; color:rgba(28,23,16,.8);}
+  .rcard .garnish b{color:var(--ink);}
+  .rcard .close{position:absolute; top:10px; right:12px; width:44px; height:44px; border:0; background:none;
+    font-size:19px; cursor:pointer; color:rgba(28,23,16,.55); border-radius:50%;}
+  .rcard .close:hover{color:var(--ink);}
+  footer{padding:26px 20px 44px; text-align:center; color:var(--cream-dim); font-size:11.5px; line-height:1.8; letter-spacing:.06em;}
+  footer .fine{max-width:560px; margin:0 auto;}
+  @media (max-width:560px){
+    .bottles{gap:2px; padding-left:2px; padding-right:2px;}
+    .bottle .bname{font-size:8.5px; max-width:64px;}
+    .rcard{padding:22px 18px 18px;}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="backlink" href="../" aria-label="Back to the Christopher Studio entrance">← Studio</a>
+    <span class="plate">Studio <em>C</em> · The Back Bar</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kick">Christopher Studio · Room C</div>
+    <h1>COCKTAILS<br><span class="thin">the back bar</span></h1>
+    <p>Eighteen classics, kept the way a working bartender keeps them — <b>by the bottle you reach for</b>.
+       Drag along a shelf to dig through it; tap a bottle and its recipe card comes down.</p>
+  </header>
+
+  <main id="bar"></main>
+
+  <footer>
+    <p class="fine">Specs follow the IBA canon as kept in the studio's bartending library —
+    every measure, method verb and garnish checked against it. Where the library keeps two
+    readings (the Espresso Martini's coffee liqueur), the current official spec is the one poured here.<br>
+    Christopher Studio — Vancouver, B.C. · Please enjoy responsibly.</p>
+  </footer>
+
+<script>
+"use strict";
+/* Bottle silhouettes (viewBox 0 0 60 170): each spirit family keeps its own
+   shape and glass tint; every bottle's label carries its drink. */
+var SHAPES = {
+  gin:    { body:"M24 8 h12 v26 c10 6 14 14 14 30 v92 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 v-92 c0 -16 4 -24 14 -30 z", glass:"#7FA88F", cap:"#C9A44C" },
+  whisky: { body:"M23 14 h14 v20 c9 7 13 15 13 28 v94 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 v-94 c0 -13 4 -21 13 -28 z", glass:"#8A5A24", cap:"#2A2320" },
+  rum:    { body:"M25 6 h10 v24 c11 7 15 16 15 32 v94 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 v-94 c0 -16 4 -25 15 -32 z", glass:"#D8CFA8", cap:"#7A4E2C" },
+  agave:  { body:"M24 10 h12 v22 c-8 10 -12 20 -12 36 v88 a10 10 0 0 1 -10 10 h12 a10 10 0 0 0 10 -10 v-88 c0 -16 -4 -26 -12 -36 z", glass:"#A8BFA5", cap:"#5A4632" },
+  vodka:  { body:"M25 4 h10 v30 c8 5 12 13 12 26 v96 a10 10 0 0 1 -10 10 h-14 a10 10 0 0 1 -10 -10 v-96 c0 -13 4 -21 12 -26 z", glass:"#C9D4D8", cap:"#8A9296" },
+  amaro:  { body:"M22 18 h16 v16 c8 6 12 14 12 27 v95 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 v-95 c0 -13 4 -21 12 -27 z", glass:"#5E1F1F", cap:"#C9A44C" },
+  brandy: { body:"M24 12 h12 v18 c12 8 16 18 16 34 v92 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 v-92 c0 -16 4 -26 16 -34 z", glass:"#7A3E14", cap:"#2A2320" },
+  fizz:   { body:"M26 2 h8 v34 c7 5 10 12 10 24 v96 a10 10 0 0 1 -10 10 h-8 a10 10 0 0 1 -10 -10 v-96 c0 -12 3 -19 10 -24 z", glass:"#B9C48A", cap:"#C9A44C" }
+};
+/* Recipes — IBA canon via the studio bartending library (see footer note). */
+var SHELVES = [
+  { name:"GIN", bottles:[
+    { drink:"Negroni", shape:"gin", label:"#B03A2E", note:"The elder equal-parts template — bitter, sweet and strong in one breath.",
+      ing:[["Gin","30 ml"],["Campari","30 ml"],["Sweet red vermouth","30 ml"]],
+      method:"Build over ice in a chilled old fashioned glass and stir gently.", garnish:"Half an orange slice." },
+    { drink:"Dry Martini", shape:"gin", label:"#EDE8DC", note:"Six to one, stirred ice-cold. The ratio is the house's signature — state it, don't hide it.",
+      ing:[["Gin","60 ml"],["Dry vermouth","10 ml"]],
+      method:"Stir well with ice in a mixing glass; strain into a chilled cocktail glass.", garnish:"Lemon peel expressed over the top — or a green olive, if requested." },
+    { drink:"Last Word", shape:"gin", label:"#4E7A3A", note:"Equal parts, Detroit-born: gin, green Chartreuse, maraschino and lime in perfect tension.",
+      ing:[["Gin","22.5 ml"],["Green Chartreuse","22.5 ml"],["Maraschino Luxardo","22.5 ml"],["Fresh lime juice","22.5 ml"]],
+      method:"Shake with ice and strain into a chilled cocktail glass.", garnish:"None — N/A in the official spec." }
+  ]},
+  { name:"WHISKY", bottles:[
+    { drink:"Old Fashioned", shape:"whisky", label:"#D8CFA8", note:"The template itself: spirit, sugar, bitters, water — nothing to hide behind.",
+      ing:[["Bourbon or rye whiskey","45 ml"],["Sugar cube","1"],["Angostura bitters","a few dashes"],["Plain water","a few dashes"]],
+      method:"Saturate the sugar cube with bitters, muddle to dissolve, add ice and whiskey, stir gently.", garnish:"Orange slice or zest, plus a cocktail cherry." },
+    { drink:"Manhattan", shape:"whisky", label:"#7A1F1F", note:"The French-Italian family at 2:1 — swap the spirit and the whole family tree moves with it.",
+      ing:[["Rye whiskey","50 ml"],["Sweet red vermouth","20 ml"],["Angostura bitters","1 dash"]],
+      method:"Stir well with ice and strain into a chilled cocktail glass.", garnish:"A cocktail cherry." },
+    { drink:"Whiskey Sour", shape:"whisky", label:"#E8B84B", note:"The sour frame — 2 : 1 : ¾ spirit, citrus, sweet — adjusted to the fruit, never poured by habit.",
+      ing:[["Bourbon","45 ml"],["Fresh lemon juice","25 ml"],["Sugar syrup","20 ml"],["Egg white","a few drops, optional"]],
+      method:"Shake hard with ice (dry-shake first if using egg white) and strain; serve in a cobbler glass, or over ice in an old fashioned glass when asked.", garnish:"None specified in the base spec." },
+    { drink:"Sazerac", shape:"whisky", label:"#3A5A8C", note:"New Orleans' own: an absinthe-rinsed glass, cognac by the original spec, Peychaud's doing the talking.",
+      ing:[["Cognac","50 ml"],["Absinthe","10 ml, to rinse"],["Sugar cube","1"],["Peychaud's bitters","2 dashes"]],
+      method:"Rinse a chilled old fashioned glass with absinthe and discard the excess. Stir the rest with ice and strain into the prepared glass.", garnish:"Lemon peel, expressed and discarded." },
+    { drink:"Penicillin", shape:"whisky", label:"#C46A1B", note:"Sam Ross's modern classic — the Islay float is the point: the smoke arrives on the nose before the first sip.",
+      ing:[["Blended Scotch","60 ml"],["Fresh lemon juice","22.5 ml"],["Honey syrup","22.5 ml"],["Fresh ginger","muddled"],["Islay single malt (Lagavulin 16)","7.5 ml, floated"]],
+      method:"Muddle the ginger, shake everything but the Islay with ice, fine-strain over fresh ice, then float the Islay on top.", garnish:"Candied ginger." }
+  ]},
+  { name:"RUM & CANE", bottles:[
+    { drink:"Daiquiri", shape:"rum", label:"#F3EAD3", note:"Rum, lime, sugar — dissolved before the ice goes in, per the official method.",
+      ing:[["White rum","60 ml"],["Fresh lime juice","20 ml"],["Superfine sugar","2 bar spoons"]],
+      method:"Stir the sugar into the liquids until dissolved, then shake with ice and strain into a chilled cocktail glass.", garnish:"None — N/A in the official spec." },
+    { drink:"Mai Tai", shape:"rum", label:"#D96C33", note:"Trader Vic's build splits the rum 30/30 — Jamaican amber and Martinique molasses rhum together.",
+      ing:[["Amber Jamaican rum","30 ml"],["Martinique molasses rhum","30 ml"],["Orange curaçao","15 ml"],["Orgeat syrup","15 ml"],["Fresh lime juice","30 ml"],["Simple syrup","7.5 ml"]],
+      method:"Shake with ice and pour into a double rocks or highball glass.", garnish:"Pineapple spear, mint leaves and lime peel." },
+    { drink:"Caipirinha", shape:"rum", label:"#4E7A3A", note:"Brazil's national drink — the lime is muddled gently, never crushed bitter.",
+      ing:[["Cachaça","60 ml"],["Lime","1, in small wedges"],["White cane sugar","4 tsp"]],
+      method:"Muddle lime and sugar gently in a double old fashioned glass, fill with cracked ice, add the cachaça and stir gently.", garnish:"None — N/A in the official spec." }
+  ]},
+  { name:"AGAVE & VODKA", bottles:[
+    { drink:"Margarita", shape:"agave", label:"#7FA88F", note:"The New Orleans Sour skeleton in agave — the salt rim is the guest's call, and only ever half.",
+      ing:[["Tequila","50 ml"],["Triple sec","20 ml"],["Fresh lime juice","15 ml"]],
+      method:"Shake with ice and strain into a chilled cocktail glass.", garnish:"Half salt rim — optional, and only when wanted." },
+    { drink:"Naked and Famous", shape:"agave", label:"#C98A2D", note:"The Last Word's logic, re-voiced: mezcal smoke for gin, Aperol softening the Chartreuse.",
+      ing:[["Mezcal","22.5 ml"],["Yellow Chartreuse","22.5 ml"],["Aperol","22.5 ml"],["Fresh lime juice","22.5 ml"]],
+      method:"Shake with ice and strain into a chilled cocktail glass.", garnish:"None — N/A in the official spec." },
+    { drink:"Espresso Martini", shape:"vodka", label:"#2A2320", note:"Poured to the current official spec — 30 ml of coffee liqueur, the reading the library keeps as canon.",
+      ing:[["Vodka","50 ml"],["Kahlúa","30 ml"],["Sugar syrup","10 ml"],["Strong espresso","1 shot"]],
+      method:"Shake hard with ice — wake the espresso up, don't bruise it — and strain into a chilled cocktail glass.", garnish:"Three coffee beans." }
+  ]},
+  { name:"BITTER, BRANDY & CO.", bottles:[
+    { drink:"Americano", shape:"amaro", label:"#B03A2E", note:"Campari and vermouth with a splash of soda — the Negroni's gentler elder, built in the glass.",
+      ing:[["Campari","30 ml"],["Sweet red vermouth","30 ml"],["Soda water","a splash"]],
+      method:"Build over ice in an old fashioned glass and stir gently.", garnish:"Half an orange slice and lemon zest." },
+    { drink:"Boulevardier", shape:"amaro", label:"#5E1F1F", note:"Not a Manhattan with a swap — its own 1.5 : 1 : 1 build, the Negroni's shape in bourbon.",
+      ing:[["Bourbon or rye","45 ml"],["Campari","30 ml"],["Sweet red vermouth","30 ml"]],
+      method:"Stir with ice and strain over fresh ice in an old fashioned glass.", garnish:"Orange zest." },
+    { drink:"Paper Plane", shape:"amaro", label:"#D96C33", note:"Equal parts at 30 ml in the current official spec — bourbon, Nonino, Aperol, lemon.",
+      ing:[["Bourbon","30 ml"],["Amaro Nonino","30 ml"],["Aperol","30 ml"],["Fresh lemon juice","30 ml"]],
+      method:"Shake with ice and strain into a chilled cocktail glass.", garnish:"None — N/A in the official spec." },
+    { drink:"Sidecar", shape:"brandy", label:"#C9A44C", note:"The skeleton of a whole family — cognac, orange liqueur, lemon — that the Margarita inherited.",
+      ing:[["Cognac","50 ml"],["Triple sec","20 ml"],["Fresh lemon juice","20 ml"]],
+      method:"Shake with ice and strain into a chilled cocktail glass.", garnish:"None — N/A in the official spec." }
+  ]}
+];
+
+var bar = document.getElementById("bar");
+var openCard = null, openBtn = null;
+
+/* Neck tags: the base spirit, the way a real back bar reads at a glance. */
+var TAGS = { "Negroni":"GIN", "Dry Martini":"GIN", "Last Word":"GIN",
+  "Old Fashioned":"WHISKEY", "Manhattan":"RYE", "Whiskey Sour":"BOURBON",
+  "Sazerac":"COGNAC", "Penicillin":"SCOTCH", "Daiquiri":"RUM", "Mai Tai":"RUM",
+  "Caipirinha":"CANE", "Margarita":"TEQUILA", "Naked and Famous":"MEZCAL",
+  "Espresso Martini":"VODKA", "Americano":"BITTER", "Boulevardier":"BOURBON",
+  "Paper Plane":"BOURBON", "Sidecar":"COGNAC" };
+/* Closures per family: cork for whisky, a stopper for brandy, a long
+   capsule for amaro — the details a bartender reads before the label. */
+var CAPS = {
+  gin:    '<rect x="23" y="1" width="14" height="13" rx="2" fill="#C9A44C"/><rect x="23" y="11" width="14" height="3" fill="rgba(0,0,0,.25)"/>',
+  whisky: '<rect x="24" y="4" width="12" height="12" rx="2" fill="#B08954"/><ellipse cx="30" cy="4" rx="8.5" ry="3.4" fill="#C49A63"/>',
+  rum:    '<rect x="23" y="1" width="14" height="12" rx="2" fill="#7A4E2C"/><rect x="23" y="10" width="14" height="3" fill="rgba(0,0,0,.3)"/>',
+  agave:  '<path d="M23 14 L25 2 h10 L37 14 Z" fill="#5A4632"/><ellipse cx="30" cy="2.5" rx="5.5" ry="2.2" fill="#6E5940"/>',
+  vodka:  '<rect x="23" y="1" width="14" height="13" rx="1.5" fill="#8A9296"/><path d="M25 3 v9 M28 3 v9 M31 3 v9 M34 3 v9" stroke="rgba(0,0,0,.28)" stroke-width="1"/>',
+  amaro:  '<rect x="21" y="1" width="18" height="24" rx="3" fill="#C9A44C"/><rect x="21" y="21" width="18" height="3.4" fill="rgba(0,0,0,.28)"/>',
+  brandy: '<circle cx="30" cy="6" r="5.6" fill="#D8CFA8" fill-opacity="0.85" stroke="rgba(0,0,0,.3)"/><rect x="26" y="10" width="8" height="7" fill="#B08954"/>',
+  fizz:   '<path d="M24 16 L26 3 h8 L36 16 Z" fill="#C9A44C"/><path d="M22 17 h16" stroke="#8A6D2F" stroke-width="1.6"/>'
+};
+function bottleSVG(b){
+  var s = SHAPES[b.shape];
+  /* label ink follows the label ground — cream on dark labels, dark
+     ink on pale ones, so the name reads at a glance either way */
+  var hex = b.label.replace("#", "");
+  var lum = (0.299 * parseInt(hex.substr(0, 2), 16) + 0.587 * parseInt(hex.substr(2, 2), 16) + 0.114 * parseInt(hex.substr(4, 2), 16)) / 255;
+  var ink = lum > 0.62 ? "#2A2118" : "#F7EFDB";
+  var words = b.drink.toUpperCase().split(" ");
+  var line1 = words[0], line2 = words.slice(1).join(" ");
+  var fs = line1.length > 8 || line2.length > 9 ? 5.6 : 6.8;
+  var labelText = '<text x="30" y="' + (line2 ? 103 : 108) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" letter-spacing="0.4" fill="' + ink + '">' + line1 + '</text>' +
+    (line2 ? '<text x="30" y="113" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" letter-spacing="0.4" fill="' + ink + '">' + line2 + '</text>' : '') +
+    '<path d="M23 121 h14" stroke="' + ink + '" stroke-width="0.8" opacity="0.7"/>' +
+    '<text x="30" y="129" text-anchor="middle" font-family="Georgia,serif" font-size="4.4" letter-spacing="1" fill="' + ink + '" opacity="0.85">STUDIO C</text>';
+  return '<svg viewBox="0 0 60 170" width="44" height="124" aria-hidden="true">' +
+    '<path d="' + s.body + '" fill="' + s.glass + '" fill-opacity="0.9" stroke="rgba(0,0,0,.35)" stroke-width="1"/>' +
+    (CAPS[b.shape] || CAPS.gin) +
+    '<rect x="16.5" y="60" width="27" height="11.5" rx="1.6" fill="' + b.label + '"/>' +
+    '<text x="30" y="68.4" text-anchor="middle" font-family="Georgia,serif" font-size="6" font-weight="700" letter-spacing="0.8" fill="' + ink + '">' + (TAGS[b.drink] || "") + '</text>' +
+    '<rect x="17" y="86" width="26" height="46" rx="2.5" fill="' + b.label + '"/>' +
+    labelText +
+    '<path d="M14 44 v104" stroke="rgba(255,255,255,.35)" stroke-width="2.4" stroke-linecap="round"/>' +
+    '</svg>';
+}
+
+function closeCard(){
+  if(openCard){ openCard.classList.remove("open"); openCard.innerHTML = ""; }
+  if(openBtn){ openBtn.setAttribute("aria-expanded", "false"); }
+  openCard = null; openBtn = null;
+}
+
+function showCard(wrap, b, btn){
+  closeCard();
+  var ing = b.ing.map(function(i){ return "<li><span>" + i[0] + "</span><span>" + i[1] + "</span></li>"; }).join("");
+  wrap.innerHTML = '<article class="rcard" role="region" aria-label="Recipe — ' + b.drink + '">' +
+    '<button class="close" type="button" aria-label="Close recipe card">✕</button>' +
+    '<div class="rkick">From the back bar</div><h3>' + b.drink + '</h3>' +
+    '<p class="rnote">' + b.note + '</p>' +
+    '<div class="cols"><div class="col"><h4>Ingredients</h4><ul>' + ing + '</ul></div>' +
+    '<div class="col"><h4>Method</h4><p class="method">' + b.method + '</p>' +
+    '<p class="garnish"><b>Garnish —</b> ' + b.garnish + '</p></div></div></article>';
+  wrap.classList.add("open");
+  wrap.querySelector(".close").addEventListener("click", closeCard);
+  openCard = wrap; openBtn = btn; btn.setAttribute("aria-expanded", "true");
+  setTimeout(function(){ wrap.scrollIntoView({ behavior:"smooth", block:"nearest" }); }, 60);
+}
+
+SHELVES.forEach(function(shelf){
+  var sec = document.createElement("section"); sec.className = "shelf";
+  var n = shelf.bottles.length;
+  sec.innerHTML = '<div class="shelf-head"><h2>' + shelf.name + '</h2><span class="rule"></span><span class="count">' + n + (n === 1 ? " BOTTLE" : " BOTTLES") + '</span></div>';
+  var row = document.createElement("div"); row.className = "bottles";
+  var wrap = document.createElement("div"); wrap.className = "cardwrap";
+  shelf.bottles.forEach(function(b){
+    var btn = document.createElement("button");
+    btn.className = "bottle"; btn.type = "button"; btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", b.drink + " — show the recipe card");
+    btn.innerHTML = bottleSVG(b) + '<span class="bname">' + b.drink + '</span>';
+    btn.addEventListener("click", function(){
+      if(openBtn === btn) closeCard(); else showCard(wrap, b, btn);
+    });
+    row.appendChild(btn);
+  });
+  sec.appendChild(row);
+  var plank = document.createElement("div"); plank.className = "plank"; sec.appendChild(plank);
+  var sh = document.createElement("div"); sh.className = "plank-shadow"; sec.appendChild(sh);
+  sec.appendChild(wrap);
+  bar.appendChild(sec);
+});
+/* Drag the shelf: grab a row and throw it — momentum carries the dig,
+   and a row that already fits springs back like it was on a rail.
+   Horizontal drags are claimed by the row (touch-action: pan-y keeps
+   vertical page scroll native). A real drag never fires a bottle tap. */
+document.querySelectorAll(".bottles").forEach(function(row){
+  var down = null, moved = 0, vx = 0, lastX = 0, lastT = 0, startScroll = 0, raf = null;
+  function stopMomentum(){ if(raf) cancelAnimationFrame(raf); raf = null; }
+  row.addEventListener("pointerdown", function(e){
+    stopMomentum(); row.classList.remove("rubber"); row.style.transform = "";
+    down = { x: e.clientX }; moved = 0; vx = 0;
+    lastX = e.clientX; lastT = performance.now(); startScroll = row.scrollLeft;
+    row.classList.add("dragging");
+  });
+  window.addEventListener("pointermove", function(e){
+    if(!down) return;
+    var dx = e.clientX - down.x;
+    moved = Math.max(moved, Math.abs(dx));
+    if(row.scrollWidth > row.clientWidth + 2){
+      row.scrollLeft = startScroll - dx;
+    } else {
+      row.style.transform = "translateX(" + (dx * 0.42) + "px)";
+    }
+    var now = performance.now(), dt = now - lastT;
+    if(dt > 0){ vx = Math.max(-55, Math.min(55, (e.clientX - lastX) / dt * 16)); lastX = e.clientX; lastT = now; }
+  });
+  function endDrag(){
+    if(!down) return; down = null; row.classList.remove("dragging");
+    if(row.scrollWidth > row.clientWidth + 2){
+      var v = -vx;
+      (function step(){
+        if(Math.abs(v) < 0.35){ raf = null; return; }
+        row.scrollLeft += v; v *= 0.94; raf = requestAnimationFrame(step);
+      })();
+    } else if(row.style.transform){
+      row.classList.add("rubber"); row.style.transform = "";
+    }
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  row.addEventListener("click", function(e){
+    if(moved > 6){ e.stopPropagation(); e.preventDefault(); moved = 0; }
+  }, true);
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeCard(); });
+</script>
+</body>
+</html>
