@@ -349,6 +349,20 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 .vu .seg.on-b{background:var(--bone)}
 .vu .seg.on-a{background:var(--amber);box-shadow:0 0 6px rgba(255,179,64,.5)}
 .vu .seg.on-r{background:var(--rec);box-shadow:0 0 6px rgba(255,59,48,.55)}
+.faders{cursor:pointer;touch-action:none}
+.faders:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.deck-ctl{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.dctl{border:1px solid rgba(237,232,220,.28);background:transparent;color:var(--dim);font:700 8.5px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.14em;padding:5px 7px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.dctl:active{background:rgba(237,232,220,.14)}
+.dctl.on{border-color:var(--amber);color:var(--amber)}
+.deck-air{font-size:9px;font-weight:700;letter-spacing:.2em;color:var(--amber);white-space:nowrap}
+.d-item.clock{white-space:nowrap;color:var(--dim)}
+#moodTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease,background-color .8s ease}
+body.mood-focus #moodTint{background:#7FB2FF;opacity:.07}
+body.mood-relax #moodTint{background:#FF9E57;opacity:.085}
+body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
+.pwr.resume-ready{animation:pwrPulse 1.6s ease-in-out infinite}
+@keyframes pwrPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}50%{box-shadow:0 0 0 6px rgba(255,59,48,.30)}}
 
 /* ---------- doors grid ---------- */
 .doors{
@@ -1476,6 +1490,13 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
           <div class="deck-meta">
             <span class="deck-title" id="deckTitle">TRACK 1 — CHIPTUNE PLAYFUL</span>
             <span class="deck-state" id="deckState">NEEDLE UP · SIDE A</span>
+            <div class="deck-ctl">
+              <button class="dctl" id="sleepBtn" type="button" aria-label="Sleep timer — tap to set">SLEEP OFF</button>
+              <button class="dctl mood" data-mood="focus" type="button" aria-label="Mood: focus">FOCUS</button>
+              <button class="dctl mood" data-mood="relax" type="button" aria-label="Mood: relax">RELAX</button>
+              <button class="dctl mood" data-mood="work" type="button" aria-label="Mood: work">WORK</button>
+            </div>
+            <span class="deck-air" id="deckAir">ON AIR</span>
           </div>
         </div>
       </div>
@@ -1504,21 +1525,22 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         <span class="d-item d-open" data-i18n="onAirFooter">ON AIR — ON THE WEB, ALWAYS</span>
       </div>
       <div class="con-row gear" aria-hidden="true">
-        <svg class="faders" viewBox="0 0 96 36">
+        <svg class="faders" id="fadersSvg" viewBox="0 0 96 36" tabindex="0" role="slider" aria-label="Studio BGM volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
           <g stroke="#33353D" stroke-width="3" stroke-linecap="round">
             <line x1="10" y1="5" x2="10" y2="31"></line><line x1="34" y1="5" x2="34" y2="31"></line><line x1="58" y1="5" x2="58" y2="31"></line><line x1="82" y1="5" x2="82" y2="31"></line>
           </g>
           <line x1="30" y1="5" x2="38" y2="5" stroke="#FF3B30" stroke-width="2.4"></line>
           <g fill="#EDE8DC">
-            <rect x="2" y="19" width="16" height="8" rx="2"></rect><rect x="26" y="9" width="16" height="8" rx="2"></rect><rect x="50" y="23" width="16" height="8" rx="2"></rect><rect x="74" y="13" width="16" height="8" rx="2"></rect>
+            <rect x="2" y="19" width="16" height="8" rx="2"></rect><rect x="26" y="9" width="16" height="8" rx="2"></rect><rect x="50" y="23" width="16" height="8" rx="2"></rect><rect id="volKnob" x="74" y="13" width="16" height="8" rx="2"></rect>
           </g>
           <g stroke="#0B0C0E" stroke-width="1.6">
             <line x1="4" y1="23" x2="16" y2="23"></line><line x1="28" y1="13" x2="40" y2="13"></line><line x1="52" y1="27" x2="64" y2="27"></line><line x1="76" y1="17" x2="88" y2="17"></line>
           </g>
         </svg>
         <svg class="wave" viewBox="0 0 160 30" preserveAspectRatio="none">
-          <path d="M0 15 L10 15 L14 6 L18 24 L22 15 L38 15 L42 3 L47 27 L52 15 L70 15 L74 9 L78 21 L82 15 L104 15 L108 5 L113 25 L118 15 L160 15" fill="none" stroke="#A79F8E" stroke-width="1.6" opacity=".65"></path>
-          <circle cx="42" cy="3" r="2.2" fill="#FF3B30"></circle><circle cx="108" cy="5" r="2.2" fill="#FF3B30"></circle>
+          <path id="waveFill" d="M0 15 L160 15 L160 30 L0 30 Z" fill="rgba(255,59,48,.13)" stroke="none"></path>
+          <path id="wavePath" d="M0 15 L10 15 L14 6 L18 24 L22 15 L38 15 L42 3 L47 27 L52 15 L70 15 L74 9 L78 21 L82 15 L104 15 L108 5 L113 25 L118 15 L160 15" fill="none" stroke="#A79F8E" stroke-width="1.6" opacity=".65"></path>
+          <circle id="wavePk1" cx="42" cy="3" r="2.2" fill="#FF3B30"></circle><circle id="wavePk2" cx="108" cy="5" r="2.2" fill="#FF3B30"></circle>
         </svg>
         <div class="vu">
           <span class="vu-lab">VU</span>
@@ -1526,6 +1548,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
           <div class="lad" id="ladR"><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
         </div>
         <span class="d-item credit" data-i18n="bgmLine">STUDIO BGM — GENERATED IN-HOUSE · 5 TRACKS</span>
+        <span class="d-item clock" id="studioClock">VANCOUVER --:--</span>
       </div>
     </div>
   </div>
@@ -1643,6 +1666,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   <span class="f-pill" id="footPill"><span class="f-dot" aria-hidden="true"></span>CHRISTOPHER-STUDIO.GITHUB.IO</span>
 </footer>
 
+<div id="moodTint" aria-hidden="true"></div>
 <script>
 /* ============================================================
    The desk turntable — an album that really plays.
@@ -1654,13 +1678,25 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
    platter spins up to 33 1/3, and the current track plays with
    its playbackRate glued to the platter speed — drag the record
    and the pitch bends; let it wind down and the music dies away.
-   Picking a sleeve lifts the needle, swaps the record (label
-   colour + title change) and drops the needle again. A track
+   Picking a sleeve crossfades: the tonearm stays down, the old
+   track sinks and the new one rises (no hard cuts). A track
    that fails to load is skipped silently to the next; if every
    track fails, the deck keeps spinning in silent mode. Audio
-   loads lazily per selection, never autoplays. The VU ladders
-   ride a WebAudio analyser when available, a cheap amplitude
-   fake otherwise.
+   loads lazily per selection, never cold-autoplays — but a
+   session the listener already started is resumed across
+   rooms: track, position, volume, mood and the sleep deadline
+   ride localStorage "studio-bgm-v1", shared with the room
+   pages' mini deck (BGM-SNIPPET.html). The waveform and the VU
+   ladders are driven by a WebAudio analyser fed AFTER the
+   master volume, so what you see is the signal you hear; in
+   silent mode the VU keeps its cheap amplitude fake and the
+   waveform honestly rests. The rightmost console fader is the
+   master volume — drag it. Extras on the desk: a sleep timer
+   that fades the music out, mood buttons (focus / relax /
+   work) that lean the selection and tint the room, a
+   time-of-day lean for the first pick of the day, a whisper of
+   wow & flutter on the rate, and a Vancouver clock + weather
+   line on the console.
    ============================================================ */
 (function(){
   try{
@@ -1678,6 +1714,16 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     var sleeveEls = sleevesEl ? sleevesEl.querySelectorAll(".sleeve") : [];
     var yr = document.getElementById("yr");
     if(yr) yr.textContent = new Date().getFullYear();
+    var wavePath = document.getElementById("wavePath");
+    var waveFill = document.getElementById("waveFill");
+    var wavePk1 = document.getElementById("wavePk1");
+    var wavePk2 = document.getElementById("wavePk2");
+    var fadersSvg = document.getElementById("fadersSvg");
+    var volKnob = document.getElementById("volKnob");
+    var sleepBtn = document.getElementById("sleepBtn");
+    var airEl = document.getElementById("deckAir");
+    var clockEl = document.getElementById("studioClock");
+    var moodBtns = document.querySelectorAll(".dctl.mood");
 
     /* the album: five generated studio-BGM tracks */
     var TRACKS = [
@@ -1687,9 +1733,35 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       { file: "portal-bgm/track4-bossa.mp3",      title: "CAFE BOSSA",          short: "BOSSA",      tone: "tone-4" },
       { file: "portal-bgm/track5-orchestral.mp3", title: "ORCHESTRAL ADVENTURE", short: "ORCHESTRAL", tone: "tone-5" }
     ];
-    var current = 0;
+    var KEY = "studio-bgm-v1";
+    function loadState(){
+      try{ var s = JSON.parse(localStorage.getItem(KEY) || "null"); if(s && typeof s === "object") return s; }catch(e){}
+      return null;
+    }
+    var S = loadState();
+    var hasSave = !!S;
+    S = S || {};
+    function vanHour(){
+      try{
+        var p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Vancouver", hour: "numeric", hour12: false }).formatToParts(new Date());
+        for(var i = 0; i < p.length; i++) if(p[i].type === "hour") return parseInt(p[i].value, 10) % 24;
+      }catch(e){}
+      return new Date().getHours();
+    }
+    function dayBand(){
+      var h = vanHour();
+      if(h >= 5 && h < 11) return { name: "MORNING", lean: 0 };
+      if(h >= 11 && h < 17) return { name: "DAYTIME", lean: 1 };
+      if(h >= 17 && h < 22) return { name: "EVENING", lean: 3 };
+      return { name: "LATE NIGHT", lean: 2 };
+    }
+    var current = (typeof S.track === "number" && S.track >= 0 && S.track < TRACKS.length) ? S.track : dayBand().lean;
+    var vol = (typeof S.vol === "number") ? Math.min(1, Math.max(0, S.vol)) : 0.85;
+    var mood = S.mood || "";
+    var sleepEndsAt = S.sleepEndsAt || 0;
+    var resumePos = (S.playing && typeof S.pos === "number" && S.pos > 1) ? S.pos : 0;
+    var needResume = !!S.playing;
     var failed = [false, false, false, false, false];
-    var reseatTimer = null, reseatUntil = 0;
 
     var TARGET = 200;                 /* deg/sec at 33 1/3 rpm */
     var angle = 0, vel = 0;           /* platter angle / angular velocity */
@@ -1697,12 +1769,98 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     var dragging = false, dragId = null;
     var lastPtrA = 0, lastPtrT = 0, downT = 0, movedTotal = 0;
     var raf = null, lastFrame = 0;
-    var audio = null, audioFailed = false, actx = null, analyser = null, freq = null;
+    var audioFailed = false, actx = null, analyser = null, freq = null, tdom = null;
+    var volGain = null, sleepGain = null, sleepMul = 1;
     var phase = "";
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var ladL = document.querySelectorAll("#ladL .seg");
     var ladR = document.querySelectorAll("#ladR .seg");
-    var litL = -1, litR = -1, vuClock = 0;
+    var litL = -1, litR = -1, vuL = 0, vuR = 0;
+    var wowT = 0, levelNow = 0, meterPeak = 0, meterDev = 0;
+    var WAVE_N = 56, wavePts = [];
+    for(var wi = 0; wi < WAVE_N; wi++) wavePts.push(0);
+
+    /* two slots crossfade into one chain:
+       slot gain -> sleep gain -> master volume -> analyser -> out.
+       The analyser sits after the volume, so the VU and the
+       waveform show the level the room actually hears. */
+    function makeSlot(){
+      var el = new Audio();
+      el.loop = true; el.preload = "auto";
+      try{ el.preservesPitch = false; }catch(e){}
+      try{ el.mozPreservesPitch = false; }catch(e){}
+      try{ el.webkitPreservesPitch = false; }catch(e){}
+      var slot = { el: el, g: null, gain: 0, gainT: 0, track: -1, fading: false };
+      el.addEventListener("error", function(){ onSlotError(slot); });
+      return slot;
+    }
+    var slots = [makeSlot(), makeSlot()];
+    var act = 0;
+    function slotAudio(){ return slots[act].el; }
+    function hasAudio(){ return slots[0].track !== -1 || slots[1].track !== -1; }
+    function loadSlot(slot, i){
+      slot.track = i;
+      try{ slot.el.src = TRACKS[i].file; }catch(e){}
+    }
+    function applySlotGain(slot){
+      var v = slot.gain * sleepMul;
+      if(slot.g){ try{ slot.g.gain.value = v; }catch(e){} }
+      else { try{ slot.el.volume = Math.min(1, Math.max(0, v * vol)); }catch(e){} }
+    }
+    function onSlotError(slot){
+      if(slot.track === -1) return;
+      if(slot.track !== current) return;      /* a fading stranger's error is not ours */
+      if(slot.el.src.indexOf(TRACKS[slot.track].file) === -1) return;
+      failed[slot.track] = true;
+      if(sleeveEls[slot.track]) sleeveEls[slot.track].classList.add("is-dead");
+      var nxt = nextAlive(current);
+      if(nxt === -1){
+        audioFailed = true;
+        refreshPhase();
+        return;
+      }
+      selectTrack(nxt);
+    }
+    function ensureAudio(){
+      if(hasAudio() || audioFailed) return;
+      try{
+        try{
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if(AC){
+            actx = new AC();
+            analyser = actx.createAnalyser();
+            analyser.fftSize = 2048;
+            analyser.smoothingTimeConstant = 0.55;
+            freq = new Uint8Array(analyser.frequencyBinCount);
+            tdom = new Uint8Array(analyser.fftSize);
+            volGain = actx.createGain(); volGain.gain.value = vol;
+            sleepGain = actx.createGain(); sleepGain.gain.value = 1;
+            sleepGain.connect(volGain); volGain.connect(analyser); analyser.connect(actx.destination);
+          }
+        }catch(e){ actx = null; analyser = null; }
+        for(var i = 0; i < 2; i++){
+          var slot = slots[i];
+          if(actx){
+            try{
+              var srcNode = actx.createMediaElementSource(slot.el);
+              slot.g = actx.createGain(); slot.g.gain.value = 0;
+              srcNode.connect(slot.g); slot.g.connect(sleepGain);
+            }catch(e){ slot.g = null; }
+          }
+        }
+        for(var vi = 0; vi < 2; vi++){ try{ slots[vi].el.volume = 1; }catch(e){} }
+        slots[act].gain = 1; slots[act].gainT = 1;
+        loadSlot(slots[act], current);
+        if(resumePos > 1){
+          var rp = resumePos;
+          var el0 = slots[act].el;
+          var doSeek = function(){ try{ el0.currentTime = rp; }catch(e){} };
+          if(el0.readyState >= 1) doSeek();
+          else el0.addEventListener("loadedmetadata", doSeek, { once: true });
+        }
+        applySlotGain(slots[0]); applySlotGain(slots[1]);
+      }catch(e){ audioFailed = true; }
+    }
 
     function setPhase(p){
       if(p === phase) return;
@@ -1710,7 +1868,8 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       if(stateEl) stateEl.textContent = p;
     }
     function refreshPhase(){
-      if(audioFailed && playing) setPhase("NOW PLAYING · SILENT — NO AUDIO FILE");
+      if(needResume && playing) setPhase("TAP TO RESUME · " + TRACKS[current].short);
+      else if(audioFailed && playing) setPhase("NOW PLAYING · SILENT — NO AUDIO FILE");
       else if(audioFailed && vel > 2) setPhase("SILENT SPIN · SIDE A");
       else if(playing && vel < TARGET * 0.82) setPhase("SPINNING UP · SIDE A");
       else if(playing) setPhase("NOW PLAYING · " + TRACKS[current].short);
@@ -1725,68 +1884,35 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       }
       return -1;
     }
-    function onTrackError(){
-      if(!audio) return;
-      if(audio.src.indexOf(TRACKS[current].file) === -1) return;  /* stale error, old src */
-      failed[current] = true;
-      if(sleeveEls[current]) sleeveEls[current].classList.add("is-dead");
-      var nxt = nextAlive(current);
-      if(nxt === -1){
-        audioFailed = true; audio = null; analyser = null;
-        refreshPhase();
-        return;
-      }
-      selectTrack(nxt);
-    }
 
-    function selectTrack(i){
-      current = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    function setTrackUI(){
       var t = TRACKS[current];
       for(var s = 0; s < sleeveEls.length; s++)
         sleeveEls[s].classList.toggle("is-active", s === current);
       if(labelEl) labelEl.className = "label " + t.tone;
       if(labelName) labelName.textContent = t.short;
       if(titleEl) titleEl.textContent = "TRACK " + (current + 1) + " — " + t.title;
-      if(audio && !audioFailed){ try{ audio.src = t.file; }catch(e){} }
-      if(playing){
-        /* lift the needle, swap the record, drop the needle again */
-        deck.classList.remove("playing");
-        reseatUntil = performance.now() + 480;
-        if(reseatTimer) clearTimeout(reseatTimer);
-        reseatTimer = setTimeout(function(){
-          if(!playing) return;
-          deck.classList.add("playing");
-          if(audio){ var p = audio.play(); if(p && p.catch) p.catch(function(){}); }
-        }, 450);
+    }
+    function selectTrack(i){
+      current = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+      setTrackUI();
+      if(hasAudio() && !audioFailed){
+        if(playing){
+          /* crossfade: the needle stays down, the old track sinks away */
+          var old = slots[act], neo = slots[1 - act];
+          loadSlot(neo, current);
+          try{ neo.el.currentTime = 0; }catch(e){}
+          neo.gain = 0; neo.gainT = 1; neo.fading = false;
+          var pr = neo.el.play(); if(pr && pr.catch) pr.catch(function(){});
+          old.gainT = 0; old.fading = true;
+          act = 1 - act;
+        } else {
+          loadSlot(slots[act], current);
+        }
       }
       refreshPhase();
+      saveState();
       kick();
-    }
-
-    function ensureAudio(){
-      if(audio || audioFailed) return;
-      try{
-        audio = new Audio();
-        audio.src = TRACKS[current].file;
-        audio.loop = true;
-        audio.preload = "auto";
-        try{ audio.preservesPitch = false; }catch(e){}
-        try{ audio.mozPreservesPitch = false; }catch(e){}
-        try{ audio.webkitPreservesPitch = false; }catch(e){}
-        audio.addEventListener("error", onTrackError);
-        try{
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if(AC){
-            actx = new AC();
-            var src = actx.createMediaElementSource(audio);
-            analyser = actx.createAnalyser();
-            analyser.fftSize = 64;
-            freq = new Uint8Array(analyser.frequencyBinCount);
-            src.connect(analyser);
-            analyser.connect(actx.destination);
-          }
-        }catch(e){ analyser = null; }
-      }catch(e){ audioFailed = true; audio = null; }
     }
 
     function setLit(lad, count, cache){
@@ -1798,30 +1924,85 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       }
       return count;
     }
-    function updateVU(t){
-      var l = 0, r = 0;
-      if(analyser && audio && !audio.paused){
+    function updateMeters(dt){
+      var l = 0, r = 0, live = false;
+      var a = slotAudio();
+      if(analyser && a && !a.paused && hasAudio()){
         analyser.getByteFrequencyData(freq);
-        var a = 0, b = 0, i;
-        for(i = 2; i < 8; i++) a += freq[i];
-        for(i = 8; i < 15; i++) b += freq[i];
-        l = Math.round(Math.min(1, a / (6 * 255)) * 9);
-        r = Math.round(Math.min(1, b / (7 * 255)) * 9);
-      } else if(playing && vel > 4){
-        var s = Math.min(1, vel / TARGET);
-        l = Math.round((0.5 + 0.28 * Math.sin(t * 2.3) + 0.14 * Math.sin(t * 6.1)) * s * 7);
-        r = Math.round((0.5 + 0.28 * Math.sin(t * 2.9 + 1.3) + 0.14 * Math.sin(t * 5.3)) * s * 7);
+        var s1 = 0, s2 = 0, i;
+        for(i = 2; i < 26; i++) s1 += freq[i];
+        for(i = 26; i < 220; i++) s2 += freq[i];
+        l = Math.min(1, (s1 / 24) / 165);
+        r = Math.min(1, (s2 / 194) / 150);
+        live = true;
+        /* waveform from the same post-volume signal */
+        analyser.getByteTimeDomainData(tdom);
+        var per = Math.floor(tdom.length / WAVE_N);
+        for(var c = 0; c < WAVE_N; c++){
+          var best = 0, base = c * per;
+          for(var j = 0; j < per; j++){
+            var d = (tdom[base + j] - 128) / 128;
+            if(Math.abs(d) > Math.abs(best)) best = d;
+          }
+          var atk = Math.abs(best) > Math.abs(wavePts[c]) ? 0.55 : 0.14;
+          wavePts[c] += (best - wavePts[c]) * atk;
+        }
+        levelNow = Math.max(l, r);
+        meterPeak = 0; meterDev = 0;
+        for(var q = 0; q < freq.length; q += 7) if(freq[q] > meterPeak) meterPeak = freq[q];
+        for(var q2 = 0; q2 < WAVE_N; q2++) if(Math.abs(wavePts[q2]) > meterDev) meterDev = Math.abs(wavePts[q2]);
+      } else if(playing && vel > 4 && !analyser){
+        var s = Math.min(1, vel / TARGET), t = performance.now() / 1000;
+        l = (0.5 + 0.28 * Math.sin(t * 2.3) + 0.14 * Math.sin(t * 6.1)) * s;
+        r = (0.5 + 0.28 * Math.sin(t * 2.9 + 1.3) + 0.14 * Math.sin(t * 5.3)) * s;
+        levelNow = Math.max(l, r);
+        meterPeak = 0; meterDev = 0;
+        for(var q = 0; q < freq.length; q += 7) if(freq[q] > meterPeak) meterPeak = freq[q];
+        for(var q2 = 0; q2 < WAVE_N; q2++) if(Math.abs(wavePts[q2]) > meterDev) meterDev = Math.abs(wavePts[q2]);
+      } else {
+        levelNow = 0;
       }
-      litL = setLit(ladL, Math.max(0, Math.min(7, l)), litL);
-      litR = setLit(ladR, Math.max(0, Math.min(7, r)), litR);
+      if(!live){
+        for(var c2 = 0; c2 < WAVE_N; c2++) wavePts[c2] += (0 - wavePts[c2]) * 0.12;
+      }
+      /* ballistics: instant attack, lazy fall */
+      vuL = Math.max(l, vuL - dt * 1.7);
+      vuR = Math.max(r, vuR - dt * 1.7);
+      litL = setLit(ladL, Math.max(0, Math.min(7, Math.round(vuL * 7.4))), litL);
+      litR = setLit(ladR, Math.max(0, Math.min(7, Math.round(vuR * 7.4))), litR);
+      if(wavePath){
+        var dstr = "", peakI = 0, peak2I = -1, peakV = 0;
+        for(var w = 0; w < WAVE_N; w++){
+          var x = (w * (160 / (WAVE_N - 1))).toFixed(1);
+          var y = (15 - wavePts[w] * 13.5).toFixed(1);
+          dstr += (w === 0 ? "M" : "L") + x + " " + y + " ";
+          if(Math.abs(wavePts[w]) > peakV){ peakV = Math.abs(wavePts[w]); peakI = w; }
+        }
+        wavePath.setAttribute("d", dstr);
+        wavePath.setAttribute("stroke", peakV > 0.62 ? "#FF3B30" : (peakV > 0.3 ? "#EDE8DC" : "#A79F8E"));
+        wavePath.setAttribute("opacity", peakV > 0.04 ? "1" : ".65");
+        if(waveFill) waveFill.setAttribute("d", dstr + "L160 30 L0 30 Z");
+        var pv2 = 0;
+        for(var w2 = 0; w2 < WAVE_N; w2++){
+          if(Math.abs(w2 - peakI) > 11 && Math.abs(wavePts[w2]) > pv2){ pv2 = Math.abs(wavePts[w2]); peak2I = w2; }
+        }
+        if(wavePk1){
+          wavePk1.setAttribute("cx", (peakI * (160 / (WAVE_N - 1))).toFixed(1));
+          wavePk1.setAttribute("cy", (15 - wavePts[peakI] * 13.5).toFixed(1));
+          wavePk1.setAttribute("opacity", peakV > 0.12 ? "1" : "0");
+        }
+        if(wavePk2 && peak2I >= 0){
+          wavePk2.setAttribute("cx", (peak2I * (160 / (WAVE_N - 1))).toFixed(1));
+          wavePk2.setAttribute("cy", (15 - wavePts[peak2I] * 13.5).toFixed(1));
+          wavePk2.setAttribute("opacity", pv2 > 0.12 ? "1" : "0");
+        }
+      }
     }
 
     function frame(now){
       var dt = Math.min(0.1, (now - lastFrame) / 1000 || 0.016);
       lastFrame = now;
       if(dragging){
-        /* holding the record still kills its speed — but only once the
-           pointer has actually stopped producing movement */
         if(now - lastPtrT > 90) vel *= Math.exp(-dt / 0.25);
       } else {
         var target = playing ? TARGET : 0;
@@ -1832,40 +2013,66 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       }
       disc.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
 
-      if(audio && !audioFailed){
+      /* sleep fade: the last twelve seconds sink away on the sleep gain */
+      if(sleepEndsAt){
+        var rem = sleepEndsAt - Date.now();
+        sleepMul = rem < 12000 ? Math.max(0, rem / 12000) : 1;
+      } else sleepMul = 1;
+      if(sleepGain){ try{ sleepGain.gain.value = sleepMul; }catch(e){} }
+
+      wowT += dt;
+      var wowMul = 1 + (0.0016 * Math.sin(wowT * 3.77) + 0.0011 * Math.sin(wowT * 9.9 + 1.7)) * (0.5 + levelNow);
+      if(hasAudio() && !audioFailed){
         var ratio = vel / TARGET;
-        if(playing && ratio > 0.14 && performance.now() >= reseatUntil){
-          if(audio.paused){
-            var pr = audio.play();
-            if(pr && pr.catch) pr.catch(function(){});
+        var rate = Math.min(3, Math.max(0.18, ratio)) * wowMul;
+        for(var si = 0; si < 2; si++){
+          var slot = slots[si], el = slot.el;
+          /* crossfade ramps */
+          if(Math.abs(slot.gainT - slot.gain) > 0.001){
+            slot.gain += (slot.gainT - slot.gain) * Math.min(1, dt / 0.38);
+          } else slot.gain = slot.gainT;
+          if(slot.fading && slot.gain < 0.02 && slot.gainT === 0){
+            if(!el.paused) el.pause();
+            slot.fading = false;
           }
-          var rate = Math.min(3, Math.max(0.18, ratio));
-          if(Math.abs(audio.playbackRate - rate) > 0.01) audio.playbackRate = rate;
-        } else if(!audio.paused){
-          audio.pause();
+          applySlotGain(slot);
+          if(slot.track === -1) continue;
+          var isAct = (si === act);
+          if(isAct && playing && ratio > 0.14){
+            if(el.paused){
+              var pr = el.play();
+              if(pr && pr.catch) pr.catch(function(){});
+              else if(needResume){ needResume = false; if(btn) btn.classList.remove("resume-ready"); }
+            } else if(needResume){ needResume = false; if(btn) btn.classList.remove("resume-ready"); }
+            if(Math.abs(el.playbackRate - rate) > 0.005) el.playbackRate = rate;
+          } else if(isAct && !playing && !el.paused && ratio <= 0.14){
+            el.pause();
+          } else if(isAct && playing && !el.paused){
+            if(Math.abs(el.playbackRate - rate) > 0.005) el.playbackRate = rate;
+          }
         }
-        if(armTrack && audio.duration > 0){
-          var drift = Math.min(1, audio.currentTime / audio.duration) * 10;
+        var aa = slotAudio();
+        if(armTrack && aa && aa.duration > 0){
+          var drift = Math.min(1, aa.currentTime / aa.duration) * 10;
           armTrack.style.transform = "rotate(" + drift.toFixed(2) + "deg)";
         }
       }
-      vuClock += dt;
-      if(vuClock > 0.05){ updateVU(now / 1000); vuClock = 0; }
+      updateMeters(dt);
       refreshPhase();
 
       if(playing || dragging || vel > 0.05){ raf = requestAnimationFrame(frame); }
       else{
         raf = null;
-        if(audio && !audio.paused) audio.pause();
-        updateVU(0);
+        var ae = slotAudio();
+        if(ae && !ae.paused) ae.pause();
+        updateMeters(0.016);
       }
     }
     function kick(){
       if(!raf){ lastFrame = performance.now(); raf = requestAnimationFrame(frame); }
     }
 
-    function togglePlay(){
-      playing = !playing;
+    function reflectPlayUI(){
       deck.classList.toggle("playing", playing);
       if(btn){
         btn.setAttribute("aria-pressed", playing ? "true" : "false");
@@ -1873,16 +2080,29 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       }
       disc.setAttribute("aria-pressed", playing ? "true" : "false");
       if(lamp) lamp.classList.toggle("lit", playing);
+    }
+    function togglePlay(){
+      if(playing && needResume && !hasAudio()){ /* a resume that never landed counts as a stop */
+        playing = false; needResume = false;
+        if(btn) btn.classList.remove("resume-ready");
+        reflectPlayUI(); refreshPhase(); kick(); saveState();
+        return;
+      }
+      playing = !playing;
+      if(!playing) needResume = false;
+      reflectPlayUI();
       if(playing){
         ensureAudio();
         if(actx && actx.state === "suspended"){ var rp = actx.resume(); if(rp && rp.catch) rp.catch(function(){}); }
-        if(audio && audio.paused){           /* unlock within the gesture; the loop takes over */
-          var bp = audio.play();
+        var a = slotAudio();
+        if(a && a.paused){           /* unlock within the gesture; the loop takes over */
+          var bp = a.play();
           if(bp && bp.catch) bp.catch(function(){});
-          audio.pause();
+          a.pause();
         }
       }
       refreshPhase();
+      saveState();
       kick();
     }
     if(btn) btn.addEventListener("click", togglePlay);
@@ -1953,21 +2173,203 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       if(e.key === " " || e.key === "Enter"){ e.preventDefault(); togglePlay(); }
     });
 
+    /* ---- master volume: the rightmost console fader is real ---- */
+    function reflectVol(){
+      if(volKnob) volKnob.setAttribute("y", (1 + (1 - vol) * 24).toFixed(1));
+      if(fadersSvg){
+        fadersSvg.setAttribute("aria-valuenow", String(Math.round(vol * 100)));
+        fadersSvg.setAttribute("aria-valuetext", Math.round(vol * 100) + " percent");
+      }
+      if(volGain){ try{ volGain.gain.value = vol; }catch(e){} }
+    }
+    function setVol(v){
+      vol = Math.min(1, Math.max(0, v));
+      reflectVol();
+      saveState();
+    }
+    if(fadersSvg){
+      var volDrag = null;
+      var svgY = function(e){
+        var r = fadersSvg.getBoundingClientRect();
+        return (e.clientY - r.top) / r.height * 36;
+      };
+      var svgX = function(e){
+        var r = fadersSvg.getBoundingClientRect();
+        return (e.clientX - r.left) / r.width * 96;
+      };
+      fadersSvg.addEventListener("pointerdown", function(e){
+        if(svgX(e) < 64) return;                       /* only the master fader's lane */
+        volDrag = e.pointerId;
+        try{ fadersSvg.setPointerCapture(volDrag); }catch(err){}
+        setVol(1 - (svgY(e) - 5) / 26);
+        e.preventDefault();
+      });
+      fadersSvg.addEventListener("pointermove", function(e){
+        if(volDrag !== e.pointerId) return;
+        setVol(1 - (svgY(e) - 5) / 26);
+      });
+      var volEnd = function(e){ if(volDrag === e.pointerId) volDrag = null; };
+      fadersSvg.addEventListener("pointerup", volEnd);
+      fadersSvg.addEventListener("pointercancel", volEnd);
+      fadersSvg.addEventListener("keydown", function(e){
+        if(e.key === "ArrowUp" || e.key === "ArrowRight"){ setVol(vol + 0.05); e.preventDefault(); }
+        else if(e.key === "ArrowDown" || e.key === "ArrowLeft"){ setVol(vol - 0.05); e.preventDefault(); }
+      });
+    }
+
+    /* ---- sleep timer ---- */
+    var SLEEP_STEPS = [0, 15, 30, 45, 60];
+    function fmtClock(ms){
+      var s = Math.max(0, Math.round(ms / 1000));
+      return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+    }
+    function reflectSleep(){
+      if(!sleepBtn) return;
+      if(sleepEndsAt > Date.now()){
+        sleepBtn.textContent = "SLEEP " + fmtClock(sleepEndsAt - Date.now());
+        sleepBtn.classList.add("on");
+      } else {
+        sleepBtn.textContent = "SLEEP OFF";
+        sleepBtn.classList.remove("on");
+      }
+    }
+    if(sleepBtn){
+      sleepBtn.addEventListener("click", function(){
+        var remain = sleepEndsAt > Date.now() ? Math.round((sleepEndsAt - Date.now()) / 60000) : 0;
+        var idx = 0;
+        for(var i = 0; i < SLEEP_STEPS.length; i++) if(Math.abs(SLEEP_STEPS[i] - remain) <= 7) idx = i;
+        idx = (idx + 1) % SLEEP_STEPS.length;
+        sleepEndsAt = SLEEP_STEPS[idx] ? Date.now() + SLEEP_STEPS[idx] * 60000 : 0;
+        reflectSleep();
+        saveState();
+      });
+    }
+    setInterval(function(){
+      if(sleepEndsAt && Date.now() >= sleepEndsAt){
+        sleepEndsAt = 0;
+        if(playing){ playing = false; needResume = false; reflectPlayUI(); refreshPhase(); kick(); }
+        saveState();
+      }
+      reflectSleep();
+    }, 500);
+
+    /* ---- mood: one tap leans the selection and tints the room ---- */
+    var MOODS = { focus: 2, relax: 3, work: 1 };
+    function applyMood(){
+      document.body.classList.remove("mood-focus", "mood-relax", "mood-work");
+      if(mood) document.body.classList.add("mood-" + mood);
+      for(var i = 0; i < moodBtns.length; i++)
+        moodBtns[i].classList.toggle("on", moodBtns[i].getAttribute("data-mood") === mood);
+    }
+    for(var mi = 0; mi < moodBtns.length; mi++){
+      moodBtns[mi].addEventListener("click", function(){
+        var m = this.getAttribute("data-mood");
+        mood = (mood === m) ? "" : m;
+        applyMood();
+        if(mood && MOODS[mood] !== undefined && MOODS[mood] !== current) selectTrack(MOODS[mood]);
+        saveState();
+      });
+    }
+
+    /* ---- time of day: the session note + the clock on the console ---- */
+    function reflectAir(){
+      if(airEl) airEl.textContent = "ON AIR · " + dayBand().name + " SESSION";
+    }
+    var weatherStr = "";
+    function reflectClock(){
+      if(!clockEl) return;
+      var time = "";
+      try{
+        time = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Vancouver", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+      }catch(e){ time = ""; }
+      clockEl.textContent = "VANCOUVER " + time + weatherStr;
+    }
+    function fetchWeather(){
+      try{
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=49.2827&longitude=-123.1207&current=temperature_2m,weather_code&timezone=America%2FVancouver")
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if(!j || !j.current) return;
+            var code = j.current.weather_code, label = "FAIR";
+            if(code === 0) label = "CLEAR";
+            else if(code <= 2) label = "PARTLY CLOUDY";
+            else if(code === 3) label = "OVERCAST";
+            else if(code === 45 || code === 48) label = "FOG";
+            else if(code >= 51 && code <= 57) label = "DRIZZLE";
+            else if((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) label = "RAIN";
+            else if((code >= 71 && code <= 77) || code === 85 || code === 86) label = "SNOW";
+            else if(code >= 95) label = "THUNDER";
+            weatherStr = " · " + label + " " + Math.round(j.current.temperature_2m) + "°C";
+            reflectClock();
+          })
+          .catch(function(){ /* weather is garnish — the clock stands alone */ });
+      }catch(e){}
+    }
+
+    /* ---- shared state: the rooms pick up where the desk left off ---- */
+    function saveState(){
+      var a = slotAudio();
+      var st = {
+        track: current,
+        pos: a ? (a.currentTime || 0) : (resumePos || 0),
+        vol: vol, playing: playing, mood: mood,
+        sleepEndsAt: sleepEndsAt, ts: Date.now()
+      };
+      try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+    }
+    setInterval(function(){ if(playing) saveState(); }, 1000);
+    window.addEventListener("pagehide", saveState);
+    document.addEventListener("visibilitychange", function(){ if(document.hidden) saveState(); });
+    document.addEventListener("pointerdown", function(){
+      if(actx && actx.state === "suspended"){ var rp = actx.resume(); if(rp && rp.catch) rp.catch(function(){}); }
+    });
+
+    /* ---- init ---- */
+    setTrackUI();
+    reflectVol();
+    applyMood();
+    reflectAir();
+    reflectClock();
+    fetchWeather();
+    setInterval(reflectClock, 20000);
+    setInterval(function(){ reflectAir(); fetchWeather(); }, 1800000);
+    if(needResume){
+      /* a session was live when the listener left: spin up and try
+         to resume at the saved position; the first tap anywhere
+         unlocks the audio if the browser insists on a gesture */
+      playing = true;
+      reflectPlayUI();
+      if(btn) btn.classList.add("resume-ready");
+      ensureAudio();
+      if(actx && actx.state === "suspended"){ var rp2 = actx.resume(); if(rp2 && rp2.catch) rp2.catch(function(){}); }
+      refreshPhase();
+      kick();
+    }
+
     /* probe handle (house pattern, cf. the photo wall's __render) */
     window.__deck = { state: function(){
+      var a = slotAudio();
       return { playing: playing, dragging: dragging, vel: Math.round(vel * 10) / 10, angle: Math.round(angle),
                track: current, file: TRACKS[current].file,
                label: titleEl ? titleEl.textContent : "",
                labelTone: labelEl ? labelEl.className : "",
                failedTracks: failed.slice(),
-               hasAudio: !!audio, audioPaused: audio ? audio.paused : null,
-               audioSrc: audio ? audio.src : null,
-               audioTime: audio ? Math.round(audio.currentTime * 10) / 10 : null,
-               audioReady: audio ? audio.readyState : null,
+               hasAudio: hasAudio(), audioPaused: a ? a.paused : null,
+               audioSrc: a ? a.src : null,
+               audioTime: a ? Math.round(a.currentTime * 10) / 10 : null,
+               audioReady: a ? a.readyState : null,
                actxState: actx ? actx.state : null,
-               audioRate: audio ? Math.round(audio.playbackRate * 100) / 100 : null,
-               failed: audioFailed };
-    }, toggle: togglePlay };
+               audioRate: a ? Math.round(a.playbackRate * 100) / 100 : null,
+               failed: audioFailed,
+               vol: vol, mood: mood, sleepEndsAt: sleepEndsAt, needResume: needResume,
+               vuL: litL, vuR: litR,
+               waveAmp: Math.round(Math.max.apply(null, wavePts.map(Math.abs)) * 100) / 100, freqPeak: meterPeak, tdDev: Math.round(meterDev * 100) / 100,
+               gains: [Math.round(slots[0].gain * 100) / 100, Math.round(slots[1].gain * 100) / 100],
+               gainNodes: [slots[0].g ? slots[0].g.gain.value : null, slots[1].g ? slots[1].g.gain.value : null],
+               volGainVal: volGain ? volGain.gain.value : null, sleepGainVal: sleepGain ? sleepGain.gain.value : null, sleepMul: sleepMul,
+               air: airEl ? airEl.textContent : "",
+               clock: clockEl ? clockEl.textContent : "" };
+    }, toggle: togglePlay, select: selectTrack, setVol: setVol };
   }catch(e){ /* the deck is a toy — never break the door */ }
 })();
 </script>
