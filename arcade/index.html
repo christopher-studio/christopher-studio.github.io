@@ -38,6 +38,67 @@
           try { document.documentElement.classList.add("gh-host"); } catch (e) {}
         }
       })();
+      /* ===== BN-572: STUDIO language inbound bridge (runs first) =====
+         Owner report 2026-12-05 23:06: he set Korean in STUDIO and
+         ARCADE still opened in English. The portal stores its choice
+         in localStorage "studio-lang"; ARCADE stores its own in
+         "arcade-lang". On the published site both live on the same
+         origin, so the portal's key is readable here; in preview /
+         cross-origin cases the portal passes ?lang= instead. This
+         boot segment runs before every other module, so resolving
+         the inbound language here (and writing "arcade-lang")
+         makes the whole app — including modules that read the key
+         directly — start in the STUDIO language on first paint.
+         Precedence: URL parameter > studio-lang key > existing
+         arcade-lang (module 31's own resolution). The outbound
+         half (keeping studio-lang and the Studio button's href in
+         step with in-ARCADE language changes) is module 307.
+         Normalisation accepts BCP-47-ish values: zh-Hant / zh-TW
+         map to "zht", other zh to "zh", jp to "ja". Unknown values
+         are ignored, never stored. Public face: __bn572Inbound. */
+      (function () {
+        function norm(raw) {
+          if (!raw) return null;
+          var s = String(raw).trim().toLowerCase().replace(/_/g, "-");
+          if (!s) return null;
+          var head = s.split("-")[0];
+          if (head === "jp") head = "ja";
+          if (head === "zh") {
+            if (s.indexOf("hant") >= 0 || s.indexOf("-tw") >= 0 || s.indexOf("-hk") >= 0 || s.indexOf("-mo") >= 0 || s === "zht") return "zht";
+            return "zh";
+          }
+          if (s === "zht") return "zht";
+          var ok = { ja: 1, en: 1, ko: 1, es: 1, fr: 1, de: 1, pt: 1, it: 1 };
+          return ok[head] ? head : null;
+        }
+        var info = { source: "none", raw: null, code: null };
+        try {
+          var raw = null, source = "none";
+          var q = new URLSearchParams(location.search || "");
+          raw = q.get("lang") || q.get("studio-lang") || q.get("sl");
+          if (raw) source = "param";
+          if (!raw && location.hash && location.hash.length > 1) {
+            var h = new URLSearchParams(location.hash.slice(1));
+            raw = h.get("lang") || h.get("studio-lang");
+            if (raw) source = "hash";
+          }
+          if (!raw) {
+            raw = window.localStorage.getItem("studio-lang");
+            if (raw) source = "studio-key";
+          }
+          var code = norm(raw);
+          if (code) {
+            info = { source: source, raw: String(raw), code: code };
+            var cur = null;
+            try { cur = window.localStorage.getItem("arcade-lang"); } catch (e) {}
+            if (cur !== code) {
+              try { window.localStorage.setItem("arcade-lang", code); } catch (e) {}
+            }
+          }
+        } catch (e) {}
+        window.__bn572Inbound = info;
+        window.__bn572NormLang = norm;
+      })();
     </script>
     <style>
       html.gh-host .tile-retro { display: none !important; }
@@ -5679,8 +5740,20 @@
          crossword, wordle, shanghai, jigsaw, Nobel lab — 67..403px
          below the fold at 390x844) was unreachable by any swipe.
          The root now scrolls itself; each board keeps its own play
-         claim, so drags on the board play and drags elsewhere scroll. */
-      #qrmRoot, #cwRoot, #wdRoot, #shRoot, #jgRoot, #nlRoot {
+         claim, so drags on the board play and drags elsewhere scroll.
+         BN-571 (2026-12-05): the first list named only six roots and
+         the same class survived in the other eleven static *-wrap
+         roots (nonogram / sokoban / tangram / pinball / rhythm /
+         typing / hanafuda / backgammon / domino / map quiz / history)
+         — the owner hit it on Sokoban (iPad, public build): content
+         past the fold with no scroller anywhere in the chain. The
+         list below now covers every static wrap root in the markup,
+         and module 304 promotes any future overflowing static stage
+         root to a scroller at runtime, so the class cannot return
+         by enumeration. */
+      #qrmRoot, #cwRoot, #wdRoot, #shRoot, #jgRoot, #nlRoot,
+      #nonoRoot, #sokoRoot, #tangRoot, #pinRoot, #rhythmRoot, #typingRoot,
+      #hanaRoot, #bgRoot, #domRoot, #mqRoot, #hsRoot {
         position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto;
         touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
       }
@@ -42472,6 +42545,17 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     { id: "chess-marble", cat: "chess", name: "大理石", price: 700 },
     { id: "chess-neon", cat: "chess", name: "ネオン", price: 1000 },
     { id: "chess-obsidian", cat: "chess", name: "黒曜石", price: 2600, desc: "黒曜石のマスに金の亀裂模様が走るチェス盤になる" },
+    /* BN-570 (2026-12-05): the vegetable chess piece skin. Same
+       chess category as the board themes, so purchase / ownership
+       / equip all ride the existing shop machinery (idempotent
+       buy, persisted in arcade-points-v1). chess-main does not
+       know this id as a board theme, so the board keeps the
+       default squares; module 306 swaps the piece art to real
+       vegetable models while this is equipped. Price 1800 sits
+       between ネオン (1000, board recolour) and 黒曜石 (2600,
+       premium board) — a full 12-piece art set, above a board
+       recolour, below the flagship board. */
+    { id: "chess-veggie", cat: "chess", name: "野菜チェス", price: 1800, desc: "駒が本物の野菜になるチェスの駒スキン。王は大根、女王はキャベツ、ルークはとうもろこし、ビショップは唐辛子、ナイトは茄子の馬、ポーンはミニトマト" },
     { id: "frame-bronze", cat: "frame", name: "ブロンズ", price: 200 },
     { id: "frame-silver", cat: "frame", name: "シルバー", price: 600 },
     { id: "frame-gold", cat: "frame", name: "ゴールド", price: 1500 },
@@ -47642,7 +47726,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     sc.onerror = function () { var cbs = __i18nWaiting[code] || []; delete __i18nWaiting[code]; for (var i = 0; i < cbs.length; i++) cbs[i](false); };
     document.head.appendChild(sc);
   }
-  window.__i18nDebug = function () { return { loaded: Object.keys(__i18nCH), ids: 5776 }; };
+  window.__i18nDebug = function () { return { loaded: Object.keys(__i18nCH), ids: 5816 }; };
   function __i9(id) {
     var o = [];
     o.length = 9;
@@ -49431,8 +49515,8 @@ PATTERNS.push(
     { re: /^([+-]?[\d,]+) チップ$/, fn: function (m) { return m[1] + " " + (CHIPU[cur] || "chips"); } },
     { re: /^セット(\d+)（空）$/, t: __i9(1515) },
     { re: /^第(\d+)レース$/, t: __i9(1516) },
-    { re: /^(\d+)枠$/, fn: function (m) { var f = { en: "Post {1}", ko: "{1}번枠", zh: "{1}号枠", zht: "{1}號枠", es: "Cajón {1}", fr: "Stalle {1}", de: "Startplatz {1}", pt: "Box {1}", it: "Steccato {1}" }[cur]; return f ? f.replace("{1}", m[1]) : null; } },
-    { re: /^(\d+)ライン・(先頭|番手)$/, fn: function (m) { var pos = { "先頭": { en: "leader", ko: "선두", zh: "领队", zht: "領隊", es: "líder", fr: "meneur", de: "Spitze", pt: "líder", it: "capofila" }, "番手": { en: "second", ko: "2번手", zh: "二号位", zht: "二號位", es: "segundo", fr: "second", de: "Zweiter", pt: "segundo", it: "secondo" } }[m[2]]; var f = { en: "Line {1} · {p}", ko: "{1}라인·{p}", zh: "{1}线·{p}", zht: "{1}線·{p}", es: "Línea {1} · {p}", fr: "Ligne {1} · {p}", de: "Linie {1} · {p}", pt: "Linha {1} · {p}", it: "Linea {1} · {p}" }[cur]; return f && pos ? f.replace("{1}", m[1]).replace("{p}", pos[cur] || pos.en) : null; } },
+    { re: /^(\d+)枠$/, fn: function (m) { var f = { en: "Post {1}", ko: "{1}번 틀", zh: "{1}号框", zht: "{1}號框", es: "Cajón {1}", fr: "Stalle {1}", de: "Startplatz {1}", pt: "Box {1}", it: "Steccato {1}" }[cur]; return f ? f.replace("{1}", m[1]) : null; } },
+    { re: /^(\d+)ライン・(先頭|番手)$/, fn: function (m) { var pos = { "先頭": { en: "leader", ko: "선두", zh: "领队", zht: "領隊", es: "líder", fr: "meneur", de: "Spitze", pt: "líder", it: "capofila" }, "番手": { en: "second", ko: "2번 선수", zh: "二号位", zht: "二號位", es: "segundo", fr: "second", de: "Zweiter", pt: "segundo", it: "secondo" } }[m[2]]; var f = { en: "Line {1} · {p}", ko: "{1}라인·{p}", zh: "{1}线·{p}", zht: "{1}線·{p}", es: "Línea {1} · {p}", fr: "Ligne {1} · {p}", de: "Linie {1} · {p}", pt: "Linha {1} · {p}", it: "Linea {1} · {p}" }[cur]; return f && pos ? f.replace("{1}", m[1]).replace("{p}", pos[cur] || pos.en) : null; } },
     { re: /^([\d]+(?:-[\d]+)+)着$/, fn: function (m) { return m[1]; } },
     { re: /^速度 ×(\d+)$/, t: __i9(1517) },
     { re: /^券 ([\d,]+) 枚（(.+?)）／ 最大 ([\d,]+) 枚$/, fn: function (m) { var f = { en: "Tickets: {1} ({2}) / max {3}", ko: "복권 {1}장({2}) / 최대 {3}장", zh: "彩票 {1} 张（{2}）／ 最多 {3} 张", zht: "彩票 {1} 張（{2}）／ 最多 {3} 張", es: "Boletos: {1} ({2}) / máx. {3}", fr: "Tickets : {1} ({2}) / max {3}", de: "Scheine: {1} ({2}) / max. {3}", pt: "Bilhetes: {1} ({2}) / máx. {3}", it: "Biglietti: {1} ({2}) / max {3}" }[cur]; return f ? f.replace("{1}", m[1]).replace("{2}", m[2]).replace("{3}", m[3]) : null; } },
@@ -55278,7 +55362,7 @@ PATTERNS.push(
   { re: /^フリーチップ ([\d,]+)$/, t: __i9(4332) },
   { re: /^ハンド(\d+)： ポット ([\d,]+)／あなたは ([\d,]+) 獲得（(.+)）$/, fn: function (m) { var hn = D[m[4]] ? D[m[4]][idx()] : m[4]; var f = { en: "Hand {1}: pot {2} — you won {3} ({4})", ko: "핸드{1}: 팟 {2} / 당신 {3} 획득({4})", zh: "第{1}局：底池 {2}／你赢得 {3}（{4}）", zht: "第{1}局：底池 {2}／你贏得 {3}（{4}）", es: "Mano {1}: bote {2} — ganaste {3} ({4})", fr: "Main {1} : pot {2} — vous avez gagné {3} ({4})", de: "Hand {1}: Pot {2} — du hast {3} gewonnen ({4})", pt: "Mão {1}: pote {2} — você ganhou {3} ({4})", it: "Mano {1}: piatto {2} — hai vinto {3} ({4})" }[cur]; return f.replace("{1}", m[1]).replace("{2}", m[2]).replace("{3}", m[3]).replace("{4}", hn); } },
   { re: /^(.+) が ([\d,]+) を獲得$/, fn: function (m) { var nm = D[m[1]] ? D[m[1]][idx()] : m[1]; var f = { en: "{n} wins {1}", ko: "{n} 님이 {1} 획득", zh: "{n} 赢得 {1}", zht: "{n} 贏得 {1}", es: "{n} gana {1}", fr: "{n} gagne {1}", de: "{n} gewinnt {1}", pt: "{n} ganha {1}", it: "{n} vince {1}" }[cur]; return f.replace("{n}", nm).replace("{1}", m[2]); } },
-  { re: /^今夜の卓： ブラインド (\d+)\/(\d+)、ルースな客 (\d+)人・タイトな客 (\d+)人。いちばんの強敵は(.+)（(.+)）。$/, fn: function (m) { var sty = D[m[6]] ? D[m[6]][idx()] : m[6]; var f = { en: "Tonight's table: blinds {1}/{2}, {3} loose and {4} tight players. The toughest opponent is {5} ({6}).", ko: "오늘 밤의 테이블: 블라인드 {1}/{2}, 루즈한 손님 {3}명·타이트한 손님 {4}명. 가장 강한 상대는 {5}({6}).", zh: "今晚的牌桌：盲注 {1}/{2}，松的玩家 {3} 人、紧的玩家 {4} 人。最强的对手是 {5}（{6}）。", zht: "今晚的牌桌：盲注 {1}/{2}，鬆的玩家 {3} 人、緊的玩家 {4} 人。最強的對手是 {5}（{6}）。", es: "La mesa de esta noche: ciegas {1}/{2}, {3} jugadores loose y {4} tight. El rival más fuerte es {5} ({6}).", fr: "La table de ce soir : blinds {1}/{2}, {3} joueurs larges et {4} serrés. L'adversaire le plus fort est {5} ({6}).", de: "Der Tisch heute Abend: Blinds {1}/{2}, {3} loose und {4} tighte Spieler. Der stärkste Gegner ist {5} ({6}).", pt: "A mesa desta noite: blinds {1}/{2}, {3} jogadores loose e {4} tight. O oponente mais forte é {5} ({6}).", it: "Il tavolo di stasera: bui {1}/{2}, {3} giocatori loose e {4} tight. L'avversario più forte è {5} ({6})." }[cur]; return f.replace("{1}", m[1]).replace("{2}", m[2]).replace("{3}", m[3]).replace("{4}", m[4]).replace("{5}", m[5]).replace("{6}", sty); } }
+  { re: /^今夜の卓： ブラインド (\d+)\/(\d+)、ルースな客 (\d+)人・タイトな客 (\d+)人。いちばんの強敵は(.+)（(.+)）。$/, fn: function (m) { var sty = D[m[6]] ? D[m[6]][idx()] : m[6]; var f = { en: "Tonight's table: blinds {1}/{2}, {3} loose and {4} tight players. The toughest opponent is {5} ({6}).", ko: "오늘 밤의 테이블: 블라인드 {1}/{2}, 루즈한 손님 {3}명·타이트한 손님 {4}명. 가장 강한 상대는 {5}({6}).", zh: "今晚的牌桌：盲注 {1}/{2}，松的玩家 {3} 人、紧的玩家 {4} 人。最强的对手是 {5}（{6}）。", zht: "今晚的牌桌：盲注 {1}/{2}，鬆的玩家 {3} 人、緊的玩家 {4} 人。最強的對手是 {5}（{6}）。", es: "La mesa de esta noche: ciegas {1}/{2}, {3} jugadores loose y {4} tight. El rival más fuerte es {5} ({6}).", fr: "La table de ce soir : blinds {1}/{2}, {3} joueurs larges et {4} serrés. L'adversaire le plus fort est {5} ({6}).", de: "Der Tisch heute Abend: Blinds {1}/{2}, {3} loose und {4} tighte Spieler. Der stärkste Gegner ist {5} ({6}).", pt: "A mesa desta noite: blinds {1}/{2}, {3} jogadores loose e {4} tight. O oponente mais forte é {5} ({6}).", it: "Il tavolo di stasera: bui {1}/{2}, {3} giocatori loose e {4} tight. L'avversario più forte è {5} ({6})." }[cur]; return f.replace("{1}", m[1]).replace("{2}", m[2]).replace("{3}", m[3]).replace("{4}", m[4]).replace("{5}", nameTr(m[5])).replace("{6}", sty); } }
 );
 
 /* ---------- supplement 33: rules screens (2026-11-14) ---------- */
@@ -56192,6 +56276,48 @@ Object.assign(D, {
   "パタピンのルール": __i9(4922),
   "野球のルール": __i9(4923),
   "バーを動かしてボールを上へ！": __i9(4924),
+  /* ---------- BN-564: Fourier Theater / Synapse Forge tile, rules and label entries (ids 5776-5801) ---------- */
+  "フーリエ劇場": __i9(5776),
+  "フーリエ劇場で遊ぶ": __i9(5777),
+  "円の連鎖が一筆で絵を描く！": __i9(5778),
+  "円の連鎖が一筆で絵を描く": __i9(5779),
+  "フーリエ劇場画面": __i9(5780),
+  "知識合成工房": __i9(5781),
+  "知識合成工房で遊ぶ": __i9(5782),
+  "知識カードを合成して発明を作る！": __i9(5783),
+  "知識カードを合成して発明を作る": __i9(5784),
+  "知識合成工房画面": __i9(5785),
+  "フーリエ劇場のルール": __i9(5786),
+  "輪郭をたくさんの回る円（エピサイクル）の連鎖に分解し、最後のペンが一筆で絵を描き直す描画タイトルです。円はフーリエ変換で得た係数どおりに回り、隠れた確率で絵を変えることはありません。": __i9(5787),
+  "遊び方: プリセット（タヌキ／横顔／バンクーバーの空）を選ぶと描画が始まります。円の数スライダで使う円を増減でき、多いほど元の輪郭に近づきます（近似の誤差を表示）。速さスライダで描画速度を変えます。": __i9(5788),
+  "自分で描く: 「自分で描く」を選んでステージをなぞると、その形がその場で分解され描き直されます。PNGで書き出すと完成絵を壁紙やリール素材として保存できます。": __i9(5789),
+  "最初の1周を描き切ると、そのプリセットではその日1回だけ15コインが入ります（同じプリセットの同日再描画では入りません）。": __i9(5790),
+  "知識合成工房のルール": __i9(5791),
+  "知識ライブラリの実在の知識カードを素材に、2〜3枚を組み合わせて新しい発明を作る工房です。素材は日替わりシードで12枚引かれ、その日は全員同じ12枚です（別の素材を引くボタンで引き直せます）。": __i9(5792),
+  "判定は公開式のみで、隠れた確率は一切ありません。合成スコア = ジャンルの相性×0.6（切り上げ）＋共通の言葉（題名に共通する2文字の組1つにつき+5、上限+20）＋ジャンルの広がり（異なるジャンル1つにつき+5）＋3枚ボーナス+5。58点以上で発明として図鑑に登録されます。": __i9(5793),
+  "相性の目安: 同じジャンル=65、相性の良いペア（数学×コンピュータ、ゲーム×数学、食×ホスピタリティなど）=85〜90、その他の異なるジャンル=40。失敗した時は、なぜ合わなかったか（ジャンルが遠い／共通の言葉がない／あと少し）を必ず表示します。その理由が学びです。": __i9(5794),
+  "新しい発明の初登録で20コイン入ります。同じ組み合わせの再合成では入りません（冪等）。図鑑は端末に保存されます。": __i9(5795),
+  "フーリエ劇場 一筆描き完了": __i9(5796),
+  "知識合成工房 新しい発明": __i9(5797),
+  "コンピュータ": __i9(5798),
+  "食": __i9(5799),
+  "ゲーム": __i9(5800),
+  "言葉": __i9(5801),
+  /* ---------- BN-572: STUDIO-sync sweep entries (ids 5802-5821) ---------- */
+  "対局の記録": __i9(5802),
+  "ゴースト記録": __i9(5803),
+  "収支・復習": __i9(5804),
+  "セット": __i9(5805),
+  "自動メモ": __i9(5806),
+  "全て外す": __i9(5807),
+  "隠れ家ルーム": __i9(5808),
+  "入口ラボ": __i9(5809),
+  "遊ぶ（1タップ）": __i9(5810),
+  "チップを選ぶ（タップで選択、スポットをタップで配置／配置済みチップはドラッグで移動でき、チップ置き場へ戻すと返却）": __i9(5811),
+  "1試合ベット／組み合わせ": __i9(5812),
+  "ゴースト記録とパズル生成": __i9(5813),
+  "収支・復習・記録": __i9(5814),
+  "次のゲーム": __i9(5815),
   "落とすな、跳ね返し続けろ": __i9(4925),
   "図鑑72種・1釣行3キャスト": __i9(4926),
   "渓流": __i9(4927),
@@ -57431,6 +57557,65 @@ Object.assign(D, {
     { re: /^勝利 (\d+) コイン／引き分け (\d+) コイン／敗北 (\d+) コイン（難易度倍率あり）。$/, t: __i9(5774) }
   );
   PATTERNS.push({ re: /^シーズンハント：フィナーレまで あと(\d+)日$/, t: __i9(5775) });
+
+  /* ===== BN-572 supplement: composed-string patterns the Korean
+     all-views sweep found still rendering Japanese (the owners
+     render ja/en only; the walker translates the composed node
+     here, for every language). Persona names on the spectate
+     plate are the module 103 characters: English names are that
+     system's own non-Japanese forms; Korean uses transliterations
+     of those same names. ===== */
+  PATTERNS.push(
+    { re: /^教育モード（(.+)） (ON|OFF)$/, fn: function (m) {
+        var T = {
+          "残像": { en: "afterimage", ko: "잔상", zh: "残影", zht: "殘影", es: "estela", fr: "rémanence", de: "Nachbild", pt: "rasto", it: "scia" },
+          "強制セル": { en: "forced cell", ko: "강제 셀", zh: "强制格", zht: "強制格", es: "celda forzada", fr: "case forcée", de: "Zwangszelle", pt: "célula forçada", it: "cella forzata" },
+          "あと1本": { en: "one more to go", ko: "1개 남음", zh: "还差1个", zht: "還差1個", es: "falta uno", fr: "plus qu'un", de: "noch eins", pt: "falta um", it: "ne manca uno" },
+          "次の一歩": { en: "next step", ko: "다음 한 걸음", zh: "下一步", zht: "下一步", es: "siguiente paso", fr: "prochain pas", de: "nächster Schritt", pt: "próximo passo", it: "prossimo passo" },
+          "狙い線": { en: "aim line", ko: "조준선", zh: "瞄准线", zht: "瞄準線", es: "línea de mira", fr: "ligne de visée", de: "Ziellinie", pt: "linha de mira", it: "linea di mira" },
+          "反応時間": { en: "reaction time", ko: "반응 시간", zh: "反应时间", zht: "反應時間", es: "tiempo de reacción", fr: "temps de réaction", de: "Reaktionszeit", pt: "tempo de reação", it: "tempo di reazione" },
+          "音名": { en: "note names", ko: "음 이름", zh: "音名", zht: "音名", es: "nombres de notas", fr: "noms des notes", de: "Notennamen", pt: "nomes das notas", it: "nomi delle note" },
+          "通過余裕": { en: "passing margin", ko: "통과 여유", zh: "通过余量", zht: "通過餘量", es: "margen de paso", fr: "marge de passage", de: "Durchlassreserve", pt: "margem de passagem", it: "margine di passaggio" },
+          "到達余裕": { en: "reach margin", ko: "도달 여유", zh: "到达余量", zht: "到達餘量", es: "margen de llegada", fr: "marge d'arrivée", de: "Reichweitenreserve", pt: "margem de alcance", it: "margine di arrivo" },
+          "今釣れる種": { en: "species biting now", ko: "지금 잡히는 종", zh: "现在能钓到的种类", zht: "現在能釣到的種類", es: "especies que pican ahora", fr: "espèces qui mordent", de: "Arten, die jetzt beißen", pt: "espécies que picam agora", it: "specie che abboccano ora" },
+          "不足部品の強調": { en: "shortage highlight", ko: "부족 부품 강조", zh: "缺件高亮", zht: "缺件高亮", es: "resaltado de piezas faltantes", fr: "surbrillance des pièces manquantes", de: "Hervorhebung fehlender Teile", pt: "destaque de peças em falta", it: "evidenziazione dei pezzi mancanti" },
+          "帯": { en: "band", ko: "밴드", zh: "频带", zht: "頻帶", es: "banda", fr: "bande", de: "Band", pt: "banda", it: "banda" },
+          "エイムガイド": { en: "aim guide", ko: "에임 가이드", zh: "瞄准指南", zht: "瞄準指南", es: "guía de puntería", fr: "guide de visée", de: "Zielhilfe", pt: "guia de mira", it: "guida alla mira" },
+          "ゲート結果": { en: "gate results", ko: "게이트 결과", zh: "门的结果", zht: "門的結果", es: "resultados de puertas", fr: "résultats des portes", de: "Torergebnisse", pt: "resultados dos portões", it: "risultati dei cancelli" },
+          "次クラス": { en: "next class", ko: "다음 클래스", zh: "下一等级", zht: "下一等級", es: "siguiente clase", fr: "classe suivante", de: "nächste Klasse", pt: "próxima classe", it: "classe successiva" },
+          "通り道の余裕": { en: "path margin", ko: "경로 여유", zh: "路径余量", zht: "路徑餘量", es: "margen del camino", fr: "marge du chemin", de: "Wegreserve", pt: "margem do caminho", it: "margine del percorso" }
+        }[m[1]];
+        if (!T) return null;
+        var term = T[cur] || T.en;
+        var f = { en: "Education mode ({t}) {s}", ko: "교육 모드({t}) {s}", zh: "教育模式（{t}）{s}", zht: "教育模式（{t}）{s}", es: "Modo educativo ({t}) {s}", fr: "Mode éducation ({t}) {s}", de: "Lernmodus ({t}) {s}", pt: "Modo educativo ({t}) {s}", it: "Modalità educativa ({t}) {s}" }[cur];
+        return f ? f.replace("{t}", term).replace("{s}", m[2]) : null;
+      } },
+    { re: /^教育モード (ON|OFF)$/, fn: function (m) { var f = { en: "Education mode {s}", ko: "교육 모드 {s}", zh: "教育模式 {s}", zht: "教育模式 {s}", es: "Modo educativo {s}", fr: "Mode éducation {s}", de: "Lernmodus {s}", pt: "Modo educativo {s}", it: "Modalità educativa {s}" }[cur]; return f ? f.replace("{s}", m[1]) : null; } },
+    { re: /^今日のヒーロー: (.+)$/, fn: function (m) { var t = (D[m[1]] && D[m[1]][idx()]) || nameTr(m[1]); var f = { en: "Today's hero: {t}", ko: "오늘의 히어로: {t}", zh: "今日主角：{t}", zht: "今日主角：{t}", es: "Héroe de hoy: {t}", fr: "Héros du jour : {t}", de: "Held des Tages: {t}", pt: "Herói de hoje: {t}", it: "Eroe di oggi: {t}" }[cur]; return f ? f.replace("{t}", t) : null; } },
+    { re: /^デイリーチャレンジ: (.+)で ([\d,]+) 点以上$/, fn: function (m) { var t = (D[m[1]] && D[m[1]][idx()]) || nameTr(m[1]); var f = { en: "Daily challenge: score {n}+ in {t}", ko: "데일리 챌린지: {t}에서 {n}점 이상", zh: "每日挑战：在{t}中得到{n}分以上", zht: "每日挑戰：在{t}中得到{n}分以上", es: "Desafío diario: {n}+ puntos en {t}", fr: "Défi du jour : {n}+ points dans {t}", de: "Tägliche Herausforderung: {n}+ Punkte in {t}", pt: "Desafio diário: {n}+ pontos em {t}", it: "Sfida del giorno: {n}+ punti in {t}" }[cur]; return f ? f.replace("{t}", t).replace("{n}", m[2]) : null; } },
+    { re: /^次のゲーム: ?$/, fn: function () { return { en: "Next games:", ko: "다음 게임:", zh: "下一局：", zht: "下一局：", es: "Próximos juegos:", fr: "Prochains jeux :", de: "Nächste Spiele:", pt: "Próximos jogos:", it: "Prossimi giochi:" }[cur] || null; } },
+    { re: /^(\d+)番枠$/, fn: function (m) { var f = { en: "Bracket {1}", ko: "{1}번 틀", zh: "{1}号框", zht: "{1}號框", es: "Grupo {1}", fr: "Groupe {1}", de: "Rahmen {1}", pt: "Grupo {1}", it: "Gruppo {1}" }[cur]; return f ? f.replace("{1}", m[1]) : null; } },
+    { re: /^● Open ・ (.+)$/, fn: function (m) { if (cur === "ja") return null; return "● Open · " + m[1]; } },
+    { re: /^観戦中: (.+?)（(.+?)） 対 (.+?)（(.+?)）$/, fn: function (m) {
+        var NAMES = {
+          "攻めのブレイズ": { en: "Attacking Blaze", ko: "공격의 블레이즈", zh: "进攻的布雷兹", zht: "進攻的布雷茲", es: "Blaze atacante", fr: "Blaze attaquant", de: "Angriffs-Blaze", pt: "Blaze atacante", it: "Blaze attaccante" },
+          "堅実なミナ": { en: "Solid Mina", ko: "견실한 미나", zh: "稳健的米娜", zht: "穩健的米娜", es: "Mina sólida", fr: "Mina solide", de: "Solide Mina", pt: "Mina sólida", it: "Mina solida" },
+          "風読みカゼ": { en: "Wind-Reading Kaze", ko: "바람 읽는 카제", zh: "读风的卡泽", zht: "讀風的卡澤", es: "Kaze lector del viento", fr: "Kaze qui lit le vent", de: "Windleser Kaze", pt: "Kaze leitor do vento", it: "Kaze che legge il vento" },
+          "勝負師ルーク": { en: "Gambler Rook", ko: "승부사 루크", zh: "赌徒鲁克", zht: "賭徒魯克", es: "Rook apostador", fr: "Rook parieur", de: "Zocker Rook", pt: "Rook apostador", it: "Rook scommettitore" },
+          "鉄壁テツ": { en: "Iron-Wall Tetsu", ko: "철벽 테츠", zh: "铁壁哲", zht: "鐵壁哲", es: "Tetsu muro de hierro", fr: "Tetsu mur de fer", de: "Eisenwand Tetsu", pt: "Tetsu muralha de ferro", it: "Tetsu muro di ferro" },
+          "直感ヒカリ": { en: "Intuitive Hikari", ko: "직감 히카리", zh: "直觉光", zht: "直覺光", es: "Hikari intuitiva", fr: "Hikari intuitive", de: "Intuitive Hikari", pt: "Hikari intuitiva", it: "Hikari intuitiva" }
+        };
+        var TRAITS = {
+          "攻撃的": { en: "aggressive", ko: "공격적", zh: "进攻型", zht: "進攻型", es: "agresivo", fr: "agressif", de: "aggressiv", pt: "agressivo", it: "aggressivo" },
+          "堅実": { en: "solid", ko: "견실", zh: "稳健", zht: "穩健", es: "sólido", fr: "solide", de: "solide", pt: "sólido", it: "solido" },
+          "勝負手好き": { en: "gambling", ko: "승부수 좋아함", zh: "爱赌一把", zht: "愛賭一把", es: "arriesgado", fr: "audacieux", de: "risikofreudig", pt: "arrojado", it: "audace" }
+        };
+        function nm(s) { var N = NAMES[s]; return N ? (N[cur] || N.en) : nameTr(s); }
+        function tr(s) { return s.split("・").map(function (a) { if (a === "バランス型") return (D["バランス型"] && D["バランス型"][idx()]) || a; var A = TRAITS[a]; return A ? (A[cur] || A.en) : a; }).join(" · "); }
+        var f = { en: "Spectating: {a} ({ta}) vs {b} ({tb})", ko: "관전 중: {a}({ta}) vs {b}({tb})", zh: "观战中：{a}（{ta}）对{b}（{tb}）", zht: "觀戰中：{a}（{ta}）對{b}（{tb}）", es: "Espectando: {a} ({ta}) contra {b} ({tb})", fr: "Spectateur : {a} ({ta}) contre {b} ({tb})", de: "Zuschauen: {a} ({ta}) gegen {b} ({tb})", pt: "A assistir: {a} ({ta}) contra {b} ({tb})", it: "Spettatore: {a} ({ta}) contro {b} ({tb})" }[cur];
+        return f ? f.replace("{a}", nm(m[1])).replace("{ta}", tr(m[2])).replace("{b}", nm(m[3])).replace("{tb}", tr(m[4])) : null;
+      } }
+  );
 
   window.arcadeSetLang = setLang;
   window.arcadeLang = function () { return cur; };
@@ -59308,7 +59493,20 @@ window.__gqData.BANK.push(
    lab itself is unlimited creative play; the single earn is a
    one-time exploration payment (bytebeatExplore, key-guarded in
    module 26, BN-279 idempotency) for hearing every preset once —
-   no faucet. Records ride arcade-bytebeat-v1. */
+   no faucet. Records ride arcade-bytebeat-v1.
+   BN-565: the pure logic now lives in BytebeatCoreV2
+   (delayed bundle assets/bytebeat/bytebeat-core-v2.js,
+   connected by module 300). evalPart / evalMix /
+   formulaText delegate to the core when it is loaded
+   and fall back to the legacy functions below verbatim
+   when it is not. Mutation is seed-deterministic
+   through the core: the save carries one extra optional
+   field, mutateSeed (the seed of the next mutation;
+   absent = seeded from the clock, exactly the legacy
+   behaviour), and each core mutation advances it to the
+   rng's end state. Playback stays on ScriptProcessor
+   (the core is playback-agnostic; the deprecation debt
+   is recorded in STATUS-BN565). */
 (function () {
   "use strict";
   var root = document.getElementById("bbRoot");
@@ -59392,7 +59590,10 @@ window.__gqData.BANK.push(
     var k = BASS_MULTS[(t >> 11) & 7];
     return fdiv((((t * k) & 255) - 128) * 3, 4);
   }
+  function coreEng() { return window.BytebeatCoreV2 || null; }
   function evalPart(id, t, p) {
+    var C = coreEng();
+    if (C) return C.partValue(id, t, p);
     if (id === "saw") return partSaw(t);
     if (id === "fractal") return partFractal(t, p);
     if (id === "lead") return partLead(t, p);
@@ -59406,8 +59607,9 @@ window.__gqData.BANK.push(
   /* --- state --- */
   function defaults() {
     return { presetId: "classic", params: { leadK: 42, leadShift: 10, fracShift: 8, volume: 80 },
-      parts: { lead: 1 }, solo: null, heard: [], paid: 0 };
+      parts: { lead: 1 }, solo: null, heard: [], paid: 0, mutateSeed: null };
   }
+  var lastMutate = null, mutateCount = 0;
   function load() {
     var d = defaults();
     try {
@@ -59418,6 +59620,7 @@ window.__gqData.BANK.push(
         if (s.parts) d.parts = s.parts;
         if (Array.isArray(s.heard)) d.heard = s.heard;
         if (typeof s.paid === "number") d.paid = s.paid;
+        if (typeof s.mutateSeed === "number" && isFinite(s.mutateSeed)) d.mutateSeed = s.mutateSeed >>> 0;
       }
     } catch (e) {}
     return d;
@@ -59429,11 +59632,15 @@ window.__gqData.BANK.push(
     return st.parts;
   }
   function evalMix(t) {
+    var C = coreEng();
+    if (C) return C.mixAt(t, st.params, st.parts, st.solo);
     var act = activeParts(), sum = 0;
     for (var id in act) if (act[id]) sum += evalPart(id, t, st.params);
     return softClip(sum);
   }
   function formulaText() {
+    var C = coreEng();
+    if (C) return C.formulaText(st.params, st.parts, st.solo);
     var act = activeParts(), terms = [];
     PART_DEFS.forEach(function (pd) {
       if (!act[pd.id]) return;
@@ -59592,6 +59799,24 @@ window.__gqData.BANK.push(
     save(); renderPresets(); renderParts(); renderSliders(); renderFormula();
   }
   function mutate(amount) {
+    var C = coreEng();
+    if (C) {
+      if (typeof st.mutateSeed !== "number") st.mutateSeed = (Date.now() ^ 0x9e3779b9) >>> 0;
+      var rng = C.createRng(st.mutateSeed);
+      var beforeParams = JSON.parse(JSON.stringify(st.params));
+      var beforeParts = JSON.parse(JSON.stringify(st.parts));
+      var res = C.mutate({ params: st.params, parts: st.parts }, rng, amount);
+      st.params.leadK = res.params.leadK; st.params.leadShift = res.params.leadShift; st.params.fracShift = res.params.fracShift;
+      st.parts = res.parts;
+      st.mutateSeed = rng.state();
+      mutateCount++;
+      lastMutate = { count: mutateCount, amount: amount >= 1 ? 1 : 0, seedBefore: null, changes: res.changes, flipped: res.flipped,
+        paramsBefore: beforeParams, paramsAfter: JSON.parse(JSON.stringify(st.params)),
+        partsBefore: beforeParts, partsAfter: JSON.parse(JSON.stringify(st.parts)) };
+      st.presetId = "custom"; st.solo = null;
+      save(); renderSliders(); renderParts(); renderPresets(); renderFormula();
+      return;
+    }
     var keys = ["leadK", "leadShift", "fracShift"];
     var n = amount >= 1 ? 2 : 1;
     for (var i = 0; i < n; i++) {
@@ -59707,6 +59932,20 @@ window.__gqData.BANK.push(
     stop: stopAudio,
     play: startAudio,
     applyPreset: applyPreset,
+    /* BN-565: module 300 calls this once BytebeatCoreV2
+       has loaded; evaluation already delegates lazily, so
+       this only re-renders the formula from the core. */
+    attachCore: function () {
+      if (!coreEng()) return false;
+      renderFormula();
+      return true;
+    },
+    setMutateSeed: function (seed) {
+      if (typeof seed !== "number" || !isFinite(seed)) return false;
+      st.mutateSeed = seed >>> 0; save();
+      return true;
+    },
+    mutate: mutate,
     evalPart: evalPart,
     evalMix: function (t) { return evalMix(t); },
     debug: function () {
@@ -59726,7 +59965,12 @@ window.__gqData.BANK.push(
         parts: JSON.parse(JSON.stringify(st.parts)), solo: st.solo,
         formula: formulaText(), heard: st.heard.slice(), paid: st.paid,
         presetRms: presetRms,
-        mixRms: Math.round(rmsOf(function (t) { return evalMix(t); }, 16384) * 10) / 10
+        mixRms: Math.round(rmsOf(function (t) { return evalMix(t); }, 16384) * 10) / 10,
+        core: !!coreEng(),
+        coreMarker: coreEng() ? coreEng().marker : null,
+        mutateSeed: typeof st.mutateSeed === "number" ? st.mutateSeed : null,
+        mutateCount: mutateCount,
+        lastMutate: lastMutate ? JSON.parse(JSON.stringify(lastMutate)) : null
       };
     }
   };
@@ -59820,7 +60064,14 @@ window.__gqData.BANK.push(
   var BYID = {}; EXPERIMENTS.forEach(function (e) { BYID[e.id] = e; });
   function complement(ch) { return { A: "T", T: "A", C: "G", G: "C" }[ch]; }
   /* --- pure logic core: no DOM below this line in evaluate --- */
+  /* BN-567: the canonical core is NobelLabCoreV2 (delayed
+     bundle assets/nobellab/nobellab-core-v2.js, loaded by
+     module 302). When it is ready, evaluation and the
+     canonical record lookup delegate to it; the legacy
+     functions below stay verbatim as the fallback. */
+  function core101() { return window.NobelLabCoreV2 || null; }
   function evaluateExperiment(exp, s) {
+    var C = core101(); if (C && C.evaluate) return C.evaluate(exp, s);
     var score = 0, success = false;
     if (exp.id === "gravwave") { var amp = s.a * s.a / (s.b * s.b) * 10; score = Math.min(1, amp / 25); success = amp >= 25; }
     else if (exp.id === "blueled") { var inB = s.a >= 180, inP = s.b >= 140 && s.b <= 220; score = (Math.min(1, s.a / 180) + (inP ? 1 : Math.max(0, 1 - Math.abs(s.b - 180) / 180))) / 2; success = inB && inP; }
@@ -59863,7 +60114,7 @@ window.__gqData.BANK.push(
     loadingData = true;
     loadScript("assets/nobel-data.js").then(function () { loadingData = false; DATA = window.__NOBEL__ || null; cb(DATA); }, function () { loadingData = false; cb(null); });
   }
-  function recordFor(exp) { if (!DATA) return null; for (var i = 0; i < DATA.records.length; i++) { var r = DATA.records[i]; if (r.y === exp.y && r.c === exp.c) return r; } return null; }
+  function recordFor(exp) { if (!DATA) return null; var C = core101(); if (C && C.recordFor) return C.recordFor(DATA.records, exp); for (var i = 0; i < DATA.records.length; i++) { var r = DATA.records[i]; if (r.y === exp.y && r.c === exp.c) return r; } return null; }
   /* --- rendering --- */
   var els = {};
   function cacheEls() { ["nlViewTitle", "nlViewTag", "nlDesc", "nlList", "nlProgress", "nlGoal", "nlName", "nlPrize", "nlCanvas", "nlCtlA", "nlCtlB", "nlSeqRow", "nlRun", "nlMsg", "nlExplain"].forEach(function (id) { els[id] = $(id); }); }
@@ -61875,8 +62126,11 @@ window.__gqData.BANK.push(
     function boardSolvedIds() { return solvedFor("board"); }
     function partById(id) { for (var i = 0; i < cur.parts.length; i++) if (cur.parts[i].id === id) return cur.parts[i]; return null; }
     function q1Solved(B, p) { return solvedFor(B.key).indexOf(p.id) >= 0; }
-    function boardDone(B) { return B.parts.every(function (p) { return q1Solved(B, p); }); }
-    function boardProg(B) { var n = 0; B.parts.forEach(function (p) { if (q1Solved(B, p)) n++; }); return n; }
+    /* BN-566: progress judgement delegates to BoardCoreV2
+       when the core is loaded (legacy logic is the fallback). */
+    function boardCore() { return window.BoardCoreV2 || null; }
+    function boardDone(B) { var C = boardCore(); if (C) return C.boardDone(B.parts.map(function (p) { return p.id; }), solvedFor(B.key)); return B.parts.every(function (p) { return q1Solved(B, p); }); }
+    function boardProg(B) { var C = boardCore(); if (C) return C.boardProg(B.parts.map(function (p) { return p.id; }), solvedFor(B.key)); var n = 0; B.parts.forEach(function (p) { if (q1Solved(B, p)) n++; }); return n; }
     /* Payment settles in ONE earn call per burst (the shared earn()
        throttles repeat calls inside 1200 ms): first-solve coins are
        marked in the record immediately (crash-safe, never double),
@@ -62118,7 +62372,24 @@ window.__gqData.BANK.push(
     /* ---------- rendering ---------- */
     var stageLive = false, observerSet = false, revFlash = "";
     function revSolvedCount(B) { var n = 0, s = solvedFor(B.key); B.parts.forEach(function (p) { if (s.indexOf(p.id + "~r") >= 0) n++; }); return n; }
+    /* BN-566: the reverse target seed lives in one new
+       optional key (arcade-board-revseed-v1, a bare number).
+       A save without it behaves exactly as before: the
+       first core pick seeds from the clock, then each pick
+       advances the stored seed to the rng end state. */
+    var REVSEED_KEY = "arcade-board-revseed-v1", revSeed = null;
+    try { var rs0 = localStorage.getItem(REVSEED_KEY); if (rs0 !== null && rs0 !== "" && isFinite(Number(rs0))) revSeed = Number(rs0) >>> 0; } catch (e) {}
+    function saveRevSeed() { try { if (typeof revSeed === "number") localStorage.setItem(REVSEED_KEY, String(revSeed >>> 0)); } catch (e) {} }
     function pickRevTarget() {
+      var C = boardCore();
+      if (C) {
+        if (typeof revSeed !== "number") revSeed = (Date.now() ^ 0x9e3779b9) >>> 0;
+        var rng = C.createRng(revSeed);
+        revTarget = C.pickTarget(cur.parts.map(function (p) { return p.id; }), solvedFor(cur.key), rng);
+        revSeed = rng.state(); saveRevSeed();
+        revWrong = {};
+        return;
+      }
       var s = solvedFor(cur.key);
       var unpaid = cur.parts.filter(function (p) { return s.indexOf(p.id + "~r") < 0; });
       var pool = unpaid.length ? unpaid : cur.parts;
@@ -62126,6 +62397,8 @@ window.__gqData.BANK.push(
       revWrong = {};
     }
     function revChoices() {
+      var C = boardCore();
+      if (C) return C.revChoices(revTarget, cur.parts.map(function (p) { return p.id; })).map(function (id) { return partById(id); });
       var others = cur.parts.filter(function (p) { return p.id !== revTarget; });
       var h = 0; for (var i = 0; i < revTarget.length; i++) h = (h * 31 + revTarget.charCodeAt(i)) >>> 0;
       var picks = [];
@@ -62361,6 +62634,15 @@ window.__gqData.BANK.push(
         }
         if (pendingNew > 0) queueSettle(false);
         });
+      },
+      /* BN-566 probe/connector surface: reverse-mode seed
+         and core state. setSeed pins the NEXT target pick. */
+      rev: {
+        target: function () { return revTarget; },
+        seed: function () { return typeof revSeed === "number" ? revSeed : null; },
+        setSeed: function (s) { revSeed = (typeof s === "number" && isFinite(s)) ? (s >>> 0) : null; saveRevSeed(); if (mode === "reverse") { pickRevTarget(); render(); } },
+        choices: function () { return revTarget ? revChoices().map(function (p) { return p.id; }) : []; },
+        core: function () { return !!boardCore(); }
       },
       /* WAVE 3 probe surface: time-attack driving. */
       attack: {
@@ -154716,7 +154998,15 @@ var h = 0x811c9dc5;
 for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
 return h >>> 0;
 }
-function expOf(id) { for (var i = 0; i < EXPS.length; i++) if (EXPS[i].id === id) return EXPS[i]; return null; }
+/* BN-567: the ledger is canonical in NobelLabCoreV2
+   (module 302 loads it). expOf / prizeLinkOf / failCaseOf
+   consult the core when it is ready; the tables above
+   stay as the fallback, and the public face is unchanged. */
+function core212() { return window.NobelLabCoreV2 || null; }
+function expOf(id) {
+var C = core212();
+if (C && C.expOf) { var ce = C.expOf(id); if (ce) return { id: ce.id, y: ce.y, c: ce.c, ja: ce.name.ja, en: ce.name.en }; }
+for (var i = 0; i < EXPS.length; i++) if (EXPS[i].id === id) return EXPS[i]; return null; }
 function labSpec() {
 return { ok: true, experiments: EXPS.map(function (e) { return e.id; }), expCount: EXPS.length,
 wallView: "nobelwall", labView: "nobellab", bodyEdited: false };
@@ -154761,14 +155051,13 @@ lab: { view: "nobellab", exp: id } };
 try {
 var D = window.__NOBEL__;
 if (D && D.records) {
-for (var i = 0; i < D.records.length; i++) {
-var r = D.records[i];
-if (r.y === e.y && r.c === e.c) {
+var C2 = core212();
+var r = C2 && C2.recordFor ? C2.recordFor(D.records, e) : null;
+if (!C2) { for (var i = 0; i < D.records.length; i++) { if (D.records[i].y === e.y && D.records[i].c === e.c) { r = D.records[i]; break; } } }
+if (r) {
 out.loaded = true;
 out.laureates = (r.l || []).slice();
 out.hasSummary = !!(r.s && (r.s.ja || r.s.en));
-break;
-}
 }
 }
 } catch (err) {}
@@ -154857,7 +155146,7 @@ return out;
 
 /* ---------- 3. failure-condition runs ---------- */
 function failCaseOf(id) {
-var e = expOf(id), f = FAILS[id];
+var e = expOf(id), C3 = core212(), f = (C3 && C3.FAILS && C3.FAILS[id]) || FAILS[id];
 if (!e || !f) return { ok: false, reason: "bad-exp" };
 var v = normVals(id, f.vals);
 var res = bodyEval(id, v);
@@ -155036,7 +155325,14 @@ return out;
 }
 
 /* ---------- 1. fault simulation ---------- */
+/* BN-566: the dependency graph is shared with BoardCoreV2
+   (the core is the canonical graph). When the core is
+   loaded, faultOf / reassemblyOf delegate to it; the
+   lab's own tables stay as the exact fallback. */
+function boardCore213() { return window.BoardCoreV2 || null; }
 function faultOf(id) {
+var C = boardCore213();
+if (C) return C.faultOf(id);
 var p = partOf(id);
 if (!p) return { ok: false, reason: "bad-part" };
 var direct = PARTS.filter(function (q) { return q.needs.indexOf(id) >= 0; }).map(function (q) { return q.id; });
@@ -155115,6 +155411,8 @@ return { ok: true, count: PARTS.length, links: PARTS.map(function (p) { return l
 
 /* ---------- 3. reassembly mode ---------- */
 function reassemblyOf() {
+var C = boardCore213();
+if (C) return C.reassemblyOf();
 return { ok: true, removal: REMOVAL.slice(), assembly: REMOVAL.slice().reverse() };
 }
 function checkSequence(seq) {
@@ -171758,6 +172056,1402 @@ window.__bn563 = {
 };
 ensureCore(function () { registerGate(); });
 try { injectEdu(); setInterval(pollVisuals, 350); } catch (e) {}
+})();
+/* ===== BN-565: Bytebeat Lab rebuild connection (BytebeatCoreV2) =====
+   The bytebeat lab's pure logic is rebuilt in the delayed
+   bundle assets/bytebeat/bytebeat-core-v2.js:
+   BytebeatCoreV2 (pure sample evaluation canonicalised,
+   seed-deterministic mutation through mulberry32 --
+   ARCADE_RNG lineage).
+   This module connects it:
+   - module 100 evaluates parts / mixes / formula text
+     through the core when it is ready (legacy functions
+     stay as fallback) and mutates through the core with
+     a persistent mutateSeed carried in the existing
+     arcade-bytebeat-v1 save (one optional field; a save
+     without it behaves exactly as before);
+   - the lab module 211 is NOT edited and NOT fed: it
+     reads only __bytebeat.debug(). The connection form
+     is the invariance guarantee -- the debug surface
+     (version / presetId / params / parts / solo /
+     formula / heard / paid / presetRms / mixRms) is
+     unchanged, presetRms / mixRms are reproducible from
+     the core, and window.__bn565.labSurface() exposes
+     exactly that surface for the probe to assert;
+   - the shell-side visuals from spec section 6 (two
+     points only): (i) in education mode (toggle below,
+     default OFF, stored in arcade-bytebeat-edu-v1), the
+     per-part contribution (part RMS bars) is shown
+     quietly under the formula, refreshed when the
+     formula changes; (ii) in education mode, when a
+     mutation is applied, what changed (parameter
+     before -> after, flipped part) is shown once.
+   Playback (ScriptProcessor zero-order hold), rules,
+   constants, tables, settlement (one-time
+   bytebeatExplore 10, module 26 canonical) and every
+   legacy save key are unchanged. Public face:
+   window.__bn565. Marker: bn565-1. */
+(function () {
+"use strict";
+var loaded = false, loading = false, waiters = [];
+function eng() { return window.BytebeatCoreV2 || null; }
+function loadScript(src, done) {
+  try {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  } catch (e) { done(false); }
+}
+function ensureCore(cb) {
+  if (window.BytebeatCoreV2) { loaded = true; if (cb) cb(true); return; }
+  if (cb) waiters.push(cb);
+  if (loading) return;
+  loading = true;
+  loadScript("assets/bytebeat/bytebeat-core-v2.js", function () {
+    loaded = !!window.BytebeatCoreV2;
+    var w = waiters; waiters = []; w.forEach(function (f) { try { f(loaded); } catch (e) {} });
+    try { if (loaded && window.__bytebeat && window.__bytebeat.attachCore) window.__bytebeat.attachCore(); } catch (e) {}
+  });
+}
+function eduOn() { try { return localStorage.getItem("arcade-bytebeat-edu-v1") === "1"; } catch (e) { return false; } }
+function isEn() { try { return (localStorage.getItem("arcade-lang") || "").indexOf("en") === 0; } catch (e) { return false; } }
+var PART_JA = { saw: "カウンター", fractal: "フラクタル", lead: "リード", kick: "キック", bass: "ベース", hat: "ハット", snare: "スネア" };
+var eduBtn = null, contribEl = null, mutNoteEl = null, lastFormula = null, lastMutCount = -1;
+function injectEdu() {
+  var formulaEl = document.getElementById("bbFormula");
+  var view = document.getElementById("bytebeatView");
+  if (view && !(eduBtn && eduBtn.parentNode)) {
+    eduBtn = document.createElement("button");
+    eduBtn.type = "button"; eduBtn.id = "bn565Edu";
+    eduBtn.style.cssText = "margin:6px 0 2px;padding:7px 12px;border-radius:999px;border:1px solid #ccd6f2;background:#fff;color:#3d2c5a;cursor:pointer;font-size:12.5px";
+    eduBtn.addEventListener("click", function () {
+      try { localStorage.setItem("arcade-bytebeat-edu-v1", eduOn() ? "0" : "1"); } catch (e) {}
+      syncEduBtn(); lastFormula = null; pollVisuals();
+    });
+    var anchor = formulaEl && formulaEl.parentNode ? formulaEl.parentNode : view;
+    anchor.appendChild(eduBtn);
+    syncEduBtn();
+  }
+  if (formulaEl && formulaEl.parentNode && !(contribEl && contribEl.parentNode)) {
+    contribEl = document.createElement("div");
+    contribEl.id = "bn565Contrib";
+    contribEl.style.cssText = "font-size:12px;color:#5a4a86;margin:6px 0;line-height:1.9";
+    contribEl.hidden = true;
+    formulaEl.parentNode.insertBefore(contribEl, formulaEl.nextSibling);
+  }
+  if (formulaEl && formulaEl.parentNode && !(mutNoteEl && mutNoteEl.parentNode)) {
+    mutNoteEl = document.createElement("div");
+    mutNoteEl.id = "bn565MutNote";
+    mutNoteEl.style.cssText = "font-size:12.5px;color:#7a5b12;margin:6px 0";
+    mutNoteEl.hidden = true;
+    formulaEl.parentNode.insertBefore(mutNoteEl, formulaEl.nextSibling);
+  }
+}
+function syncEduBtn() { if (eduBtn) { var on = eduOn(); eduBtn.textContent = isEn() ? (on ? "Education mode ON" : "Education mode OFF") : (on ? "教育モード ON" : "教育モード OFF"); eduBtn.setAttribute("aria-pressed", on ? "true" : "false"); } }
+function renderContrib(d) {
+  var C = eng(); if (!C || !contribEl) return;
+  var rms = C.partRms(d.params, 16384);
+  var act = d.solo ? (function () { var o = {}; o[d.solo] = 1; return o; })() : d.parts;
+  var max = 0.001;
+  Object.keys(rms).forEach(function (id) { if (act[id] && rms[id] > max) max = rms[id]; });
+  var html = "";
+  C.PART_IDS.forEach(function (id) {
+    if (!act[id]) return;
+    var w = Math.max(4, Math.round((rms[id] / max) * 120));
+    var nm = isEn() ? id : (PART_JA[id] || id);
+    html += '<span style="display:inline-block;min-width:64px">' + nm + '</span>' +
+      '<span style="display:inline-block;vertical-align:middle;width:' + w + 'px;height:8px;border-radius:4px;background:#8f7fe0;margin:0 6px"></span>' +
+      '<span>' + rms[id].toFixed(1) + '</span><br>';
+  });
+  contribEl.innerHTML = html;
+  contribEl.setAttribute("data-bn565-parts", Object.keys(act).filter(function (k) { return act[k]; }).sort().join(","));
+}
+function renderMutNote(d) {
+  if (!mutNoteEl || !d.lastMutate) return;
+  var lm = d.lastMutate, bits = [];
+  (lm.changes || []).forEach(function (c) { bits.push(c.key + " " + c.from + " → " + c.to); });
+  if (lm.flipped) bits.push((isEn() ? "part " : "パート ") + (isEn() ? lm.flipped : (PART_JA[lm.flipped] || lm.flipped)) + (isEn() ? " flipped" : " を反転"));
+  mutNoteEl.textContent = (isEn() ? "Changed: " : "変わったところ: ") + bits.join(" / ");
+  mutNoteEl.setAttribute("data-bn565-mut-count", String(lm.count));
+}
+function pollVisuals() {
+  try {
+    injectEdu();
+    if (!window.__bytebeat || !window.__bytebeat.debug) return;
+    var d = window.__bytebeat.debug();
+    var on = eduOn();
+    if (contribEl) {
+      if (on && d.formula !== lastFormula) { renderContrib(d); lastFormula = d.formula; }
+      contribEl.hidden = !on;
+    }
+    if (mutNoteEl) {
+      if (on && d.lastMutate && d.mutateCount !== lastMutCount) { renderMutNote(d); lastMutCount = d.mutateCount; mutNoteEl.hidden = false; }
+      if (!on) mutNoteEl.hidden = true;
+    }
+  } catch (e) {}
+}
+function labSurface() {
+  try {
+    var d = window.__bytebeat && window.__bytebeat.debug ? window.__bytebeat.debug() : null;
+    var C = eng();
+    var rmsMatch = false;
+    if (d && C) {
+      var coreRms = C.presetRms(16384);
+      rmsMatch = Object.keys(coreRms).every(function (k) { return d.presetRms[k] === coreRms[k]; });
+    }
+    return {
+      debugKeys: d ? Object.keys(d).sort() : [],
+      core: !!(d && d.core),
+      rmsMatch: rmsMatch,
+      lab: !!window.__bytebeatLab448,
+      labSeesFormula: !!(window.__bytebeatLab448 && window.__bytebeatLab448.snapshotOf().ok)
+    };
+  } catch (e) { return { debugKeys: [], core: false, rmsMatch: false, lab: false, labSeesFormula: false }; }
+}
+function registerGate() {
+  try {
+    if (window.__acceptGate && eng()) window.__acceptGate.register("bytebeat", {
+      properties: [
+        { name: "fixed vectors (preset RMS + samples seed-free)", run: function () { var C = eng(); var r = C.presetRms(16384); return r.saw === 61.3 && r.fractal === 88.4 && r.classic === 48.7 && r.rhythm === 43.9 && r.fullband === 64.1 && Math.abs(C.mixAt(12345, C.presetState("classic").params, C.presetState("classic").parts, null) - 40.540) < 0.0015; } },
+        { name: "mutation determinism (seed 410 columns)", run: function () { var C = eng(); function col(amount) { var rng = C.createRng(410); var st = { params: C.normParams(null), parts: { lead: 1 } }; var out = []; for (var i = 0; i < 3; i++) { var r = C.mutate(st, rng, amount); st = { params: r.params, parts: r.parts }; out.push(JSON.stringify(r.params)); } return out.join("|"); } return col(0) === col(0) && col(1) === col(1); } },
+        { name: "range + guard (mutation never leaves ranges, never silences)", run: function () { var C = eng(); for (var s = 0; s < 200; s++) { var r = C.mutate({ params: C.normParams(null), parts: { lead: 1 } }, C.createRng(s + 1), s % 2); if (r.params.leadK < 1 || r.params.leadK > 63 || r.params.leadShift < 6 || r.params.leadShift > 14 || r.params.fracShift < 4 || r.params.fracShift > 12) return false; if (!C.PART_IDS.some(function (p) { return r.parts[p]; })) return false; } return true; } },
+        { name: "solo + silence + clip range", run: function () { var C = eng(); if (C.mixAt(123, C.normParams(null), {}, null) !== 0) return false; for (var i = 0; i < 2048; i++) { var v = C.mixAt(i, C.presetState("fullband").params, C.presetState("fullband").parts, null); if (Math.abs(v) >= 127) return false; } return C.mixAt(1000, C.normParams(null), { lead: 1, kick: 1 }, "kick") === C.softClip(C.partValue("kick", 1000, C.normParams(null))); } },
+        { name: "settlement idempotent (core never pays; explore key pays once)", run: function (ctx) { var L = ctx.ledger; var first = L.earn("bytebeatExplore", 10), second = L.earn("bytebeatExplore", 10); return first === 10 && second === 0 && L.balance() === 10; } },
+        { name: "save shape (v1 keys + optional mutateSeed only)", run: function () { try { var s = JSON.parse(localStorage.getItem("arcade-bytebeat-v1") || "null"); if (!s) return true; var allowed = { presetId: 1, params: 1, parts: 1, solo: 1, heard: 1, paid: 1, mutateSeed: 1 }; return Object.keys(s).every(function (k) { return allowed[k]; }); } catch (e) { return false; } } }
+      ],
+      determinism: { run: function (seed) { var C = eng(); var rng = C.createRng(seed | 0); var st = { params: C.normParams(null), parts: { lead: 1 } }; var out = []; for (var i = 0; i < 3; i++) { var r = C.mutate(st, rng, 1); st = { params: r.params, parts: r.parts }; out.push(JSON.stringify(r.params) + JSON.stringify(r.parts)); } return { column: out }; } }
+    });
+  } catch (e) {}
+}
+window.__bn565 = {
+  marker: "bn565-1",
+  ensure: ensureCore,
+  ready: function () { return !!eng(); },
+  core: function () { return eng(); },
+  edu: function () { return eduOn(); },
+  setEdu: function (on) { try { localStorage.setItem("arcade-bytebeat-edu-v1", on ? "1" : "0"); } catch (e) {} syncEduBtn(); lastFormula = null; pollVisuals(); },
+  labSurface: labSurface
+};
+ensureCore(function () { registerGate(); });
+try { injectEdu(); setInterval(pollVisuals, 350); } catch (e) {}
+})();
+/* ===== BN-566: Meet the Board rebuild connection (BoardCoreV2) =====
+   The board's pure logic is rebuilt in the delayed bundle
+   assets/board/board-core-v2.js: BoardCoreV2 (canonical
+   board table of ids/order, seed-deterministic reverse
+   target through mulberry32 -- ARCADE_RNG lineage, the
+   hash-based reverse choices, the progress judgement,
+   and the DevKit dependency graph shared with the lab).
+   This module connects it:
+   - module 35 delegates boardDone / boardProg /
+     pickRevTarget / revChoices to the core when it is
+     ready (legacy functions stay as fallback) and the
+     reverse seed is carried in one new optional key
+     (arcade-board-revseed-v1; a save without it behaves
+     exactly as before);
+   - the lab module 213 delegates faultOf /
+     reassemblyOf to the core when it is ready and keeps
+     its own tables as fallback -- its public face
+     (__boardLab450: fault / library / assembly /
+     record functions and their save key) is unchanged;
+   - the shell-side visuals from spec section 6 (two
+     points only): (i) in education mode (toggle below,
+     default OFF, stored in arcade-board-edu-v1), the
+     selected part's card gains one line naming the
+     board functions that stop if that part breaks
+     (core faultOf, DevKit graph parts only); (ii) in
+     education mode, when the exploded slider is at its
+     maximum, the disassembly order numbers are shown
+     once on the part labels (core REMOVAL order,
+     DevKit only).
+   The 187 KB expansion data stays lazy in
+   assets/board-data.js, all facts/questions/text, the
+   3 modes, settlement (completion base 10 + 1 per
+   question, arcade-quiz-paid-v1 board namespaces) and
+   every legacy save key are unchanged. Public face:
+   window.__bn566. Marker: bn566-1. */
+(function () {
+"use strict";
+var loaded = false, loading = false, waiters = [];
+function eng() { return window.BoardCoreV2 || null; }
+function loadScript(src, done) {
+  try {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  } catch (e) { done(false); }
+}
+function ensureCore(cb) {
+  if (window.BoardCoreV2) { loaded = true; if (cb) cb(true); return; }
+  if (cb) waiters.push(cb);
+  if (loading) return;
+  loading = true;
+  loadScript("assets/board/board-core-v2.js", function () {
+    loaded = !!window.BoardCoreV2;
+    var w = waiters; waiters = []; w.forEach(function (f) { try { f(loaded); } catch (e) {} });
+  });
+}
+function eduOn() { try { return localStorage.getItem("arcade-board-edu-v1") === "1"; } catch (e) { return false; } }
+function isEn() { try { return (localStorage.getItem("arcade-lang") || "").indexOf("en") === 0; } catch (e) { return false; } }
+var eduBtn = null;
+function injectEdu() {
+  var view = document.getElementById("boardView");
+  if (view && !(eduBtn && eduBtn.parentNode)) {
+    eduBtn = document.createElement("button");
+    eduBtn.type = "button"; eduBtn.id = "bn566Edu";
+    eduBtn.style.cssText = "margin:6px 0 2px;padding:7px 12px;border-radius:999px;border:1px solid #ccd6f2;background:#fff;color:#173a2e;cursor:pointer;font-size:12.5px";
+    eduBtn.addEventListener("click", function () {
+      try { localStorage.setItem("arcade-board-edu-v1", eduOn() ? "0" : "1"); } catch (e) {}
+      syncEduBtn(); pollVisuals();
+    });
+    var root = document.getElementById("boardRoot");
+    if (root && root.parentNode) root.parentNode.insertBefore(eduBtn, root);
+    else view.appendChild(eduBtn);
+    syncEduBtn();
+  }
+}
+function syncEduBtn() { if (eduBtn) { var on = eduOn(); eduBtn.textContent = isEn() ? (on ? "Education mode ON" : "Education mode OFF") : (on ? "教育モード ON" : "教育モード OFF"); eduBtn.setAttribute("aria-pressed", on ? "true" : "false"); } }
+function fnName(id) {
+  var C = eng(); if (!C) return id;
+  var f = null;
+  C.FUNCTIONS.forEach(function (x) { if (x.id === id) f = x; });
+  if (!f) return id;
+  return isEn() ? f.en : f.ja;
+}
+function pollVisuals() {
+  try {
+    injectEdu();
+    var C = eng(); if (!C) return;
+    var root = document.getElementById("boardRoot");
+    if (!root) return;
+    var on = eduOn();
+    /* (i) fault line on the selected part's card */
+    var line = document.getElementById("bn566FaultLine");
+    var selG = root.querySelector(".bd-part.sel");
+    var selId = selG ? selG.getAttribute("data-part") : null;
+    var card = root.querySelector(".bd-card");
+    if (on && selId && card) {
+      var f = C.faultOf(selId);
+      if (f.ok) {
+        if (!line || !line.parentNode) {
+          line = document.createElement("p");
+          line.id = "bn566FaultLine";
+          line.style.cssText = "font-size:12.5px;color:#7a3b12;margin:6px 0 0;text-align:left";
+          card.appendChild(line);
+        }
+        var txt = f.stoppedFunctions.length
+          ? (isEn() ? "If this part breaks, these stop: " : "この部品が壊れると止まる機能: ") + f.stoppedFunctions.map(fnName).join(" / ")
+          : (isEn() ? "If this part breaks, no board function stops." : "この部品が壊れても、止まる機能はありません。");
+        if (line.textContent !== txt) line.textContent = txt;
+        line.setAttribute("data-bn566-part", selId);
+        line.setAttribute("data-bn566-stopped", f.stoppedFunctions.join(","));
+        line.hidden = false;
+      } else if (line) line.hidden = true;
+    } else if (line) line.hidden = true;
+    /* (ii) disassembly order numbers at full explode */
+    var range = document.getElementById("bdExRange");
+    var full = !!(range && Number(range.value) >= 100);
+    root.querySelectorAll(".bd-part").forEach(function (g) {
+      var id = g.getAttribute("data-part");
+      var idx = C.REMOVAL.indexOf(id);
+      var label = g.querySelector(".bd-exlabel");
+      if (!label) return;
+      var marked = g.getAttribute("data-bn566-order");
+      if (on && full && idx >= 0) {
+        if (marked !== String(idx + 1)) {
+          if (!label.getAttribute("data-bn566-base")) label.setAttribute("data-bn566-base", label.textContent);
+          label.textContent = (idx + 1) + ". " + label.getAttribute("data-bn566-base");
+          g.setAttribute("data-bn566-order", String(idx + 1));
+        }
+      } else if (marked) {
+        var base = label.getAttribute("data-bn566-base");
+        if (base) label.textContent = base;
+        g.removeAttribute("data-bn566-order");
+      }
+    });
+  } catch (e) {}
+}
+function labSurface() {
+  try {
+    var C = eng();
+    var L = window.__boardLab450;
+    if (!C || !L) return { core: !!C, lab: !!L, faultMatch: false, removalMatch: false };
+    var faultMatch = ["ant", "soc", "usb", "reg", "headers", "led", "flash", "xtal"].every(function (id) {
+      return JSON.stringify(L.faultOf(id)) === JSON.stringify(C.faultOf(id));
+    });
+    var r = L.reassemblyOf();
+    return {
+      core: true, lab: true, faultMatch: faultMatch,
+      removalMatch: JSON.stringify(r.removal) === JSON.stringify(C.REMOVAL) && JSON.stringify(r.assembly) === JSON.stringify(C.REMOVAL.slice().reverse()),
+      labKeys: Object.keys(L).sort()
+    };
+  } catch (e) { return { core: false, lab: false, faultMatch: false, removalMatch: false }; }
+}
+function registerGate() {
+  try {
+    if (window.__acceptGate && eng()) window.__acceptGate.register("board", {
+      properties: [
+        { name: "fixed vectors (fault cascades + hashes + assembly order)", run: function () { var C = eng(); var f = C.faultOf("usb"); return f.cascade.join(",") === "ant,soc,reg,headers,led,flash" && f.stoppedFunctions.length === 6 && C.hashId("headers") === 795307910 && C.hashId("flash") === 97513456 && C.reassemblyOf().assembly.join(",") === "soc,reg,xtal,flash,usb,headers,led,ant"; } },
+        { name: "board table (3 boards, 32 parts, canonical order)", run: function () { var C = eng(); var t = C.boardTable(); return t.length === 3 && C.totalParts() === 32 && t[0].partIds.join(",") === "ant,soc,usb,reg,headers,led,flash,xtal,uart,btn,caps" && t[1].count === 12 && t[2].count === 9; } },
+        { name: "reverse determinism (seed 410 column)", run: function () { var C = eng(); var rng = C.createRng(410), s = [], out = []; for (var i = 0; i < 5; i++) { var x = C.pickTarget(t0ids(C), s, rng); out.push(x); s.push(x + "~r"); } return out.join(",") === "uart,usb,ant,led,soc"; function t0ids(CC) { return CC.BOARDS[0].partIds; } } },
+        { name: "cascade monotonic closure (faulting a cascade member stays dead)", run: function () { var C = eng(); return C.GRAPH_PARTS.every(function (p) { var f = C.faultOf(p.id), dead = {}; dead[p.id] = 1; f.cascade.forEach(function (c) { dead[c] = 1; }); return f.cascade.every(function (c) { var g = C.faultOf(c); return [c].concat(g.cascade).every(function (x) { return dead[x]; }); }); }); } },
+        { name: "quiz data shape (every loaded part has exactly one correct index)", run: function () { var C = eng(); var BD = window.__boardData; if (!BD) return true; var all = []; (BD.DEVKIT_EXTRA || []).forEach(function (p) { all.push(p); }); (BD.FZ_PARTS || []).forEach(function (p) { all.push(p); }); (BD.PICO_PARTS || []).forEach(function (p) { all.push(p); }); return all.length === 24 && all.every(function (p) { return C.validatePart(p); }); } },
+        { name: "settlement idempotent (core never pays; board namespaces pay once via shell scheme)", run: function (ctx) { var L = ctx.ledger; var first = L.earn("boardComplete", 10), second = L.earn("boardComplete", 10); return first === 10 && second === 0 && L.balance() === 10; } }
+      ],
+      determinism: { run: function (seed) { var C = eng(); var rng = C.createRng(seed | 0), s = [], out = []; for (var i = 0; i < 4; i++) { var x = C.pickTarget(C.BOARDS[0].partIds, s, rng); out.push(x); s.push(x + "~r"); } return { column: out }; } }
+    });
+  } catch (e) {}
+}
+window.__bn566 = {
+  marker: "bn566-1",
+  ensure: ensureCore,
+  ready: function () { return !!eng(); },
+  core: function () { return eng(); },
+  edu: function () { return eduOn(); },
+  setEdu: function (on) { try { localStorage.setItem("arcade-board-edu-v1", on ? "1" : "0"); } catch (e) {} syncEduBtn(); pollVisuals(); },
+  setRevSeed: function (s) { try { if (window.__board && window.__board.rev) window.__board.rev.setSeed(s); } catch (e) {} },
+  revSeed: function () { try { return window.__board && window.__board.rev ? window.__board.rev.seed() : null; } catch (e) { return null; } },
+  labSurface: labSurface
+};
+ensureCore(function () { registerGate(); });
+try { injectEdu(); setInterval(pollVisuals, 350); } catch (e) {}
+})();
+/* ===== BN-567: Nobel Lab rebuild connection (NobelLabCoreV2) =====
+   The lab's pure logic is rebuilt in the delayed bundle
+   assets/nobellab/nobellab-core-v2.js: NobelLabCoreV2
+   (canonical experiment ledger, the pure evaluator, the
+   CRISPR complement rule, the canonical record lookup as
+   a pure function, and the failure-condition table).
+   This module connects it:
+   - module 101 delegates evaluateExperiment and its
+     recordFor lookup to the core when it is ready
+     (legacy functions stay as fallback);
+   - the lab module 212 consults the core ledger for
+     expOf, the core recordFor for prizeLinkOf, and the
+     core FAILS table for failCaseOf when ready (its own
+     tables stay as fallback; its public face
+     __nobelLab449 and save key are unchanged);
+   - the shell-side visuals from spec section 6 (two
+     points only): (i) the laureate line on a succeeded
+     experiment's explanation card ALREADY exists in the
+     shell (module 101 renderExplain prints the record's
+     laureate names in .nl-ex-names before the summary),
+     so per the spec's duplication clause this point is
+     closed as fulfilled by the existing display -- no
+     second line is added; (ii) in education mode (toggle
+     below, default OFF, stored in arcade-nobellab-edu-v1),
+     each experiment chip gains its field mark
+     (physics / chemistry, from the core ledger) once.
+   No seed is introduced: the title is fully
+   deterministic (legacy Math.random count 0). Every
+   save key, the settlement (first success 5 coins x8,
+   key nobellab:<id>:v1, shell side) and the public
+   faces __nobellab / __nobelLab449 are unchanged.
+   assets/nobel-data.js is untouched. Public face:
+   window.__bn567. Marker: bn567-1. */
+(function () {
+"use strict";
+var loaded = false, loading = false, waiters = [];
+function eng() { return window.NobelLabCoreV2 || null; }
+function loadScript(src, done) {
+  try {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  } catch (e) { done(false); }
+}
+function ensureCore(cb) {
+  if (window.NobelLabCoreV2) { loaded = true; if (cb) cb(true); return; }
+  if (cb) waiters.push(cb);
+  if (loading) return;
+  loading = true;
+  loadScript("assets/nobellab/nobellab-core-v2.js", function () {
+    loaded = !!window.NobelLabCoreV2;
+    var w = waiters; waiters = []; w.forEach(function (f) { try { f(loaded); } catch (e) {} });
+  });
+}
+function eduOn() { try { return localStorage.getItem("arcade-nobellab-edu-v1") === "1"; } catch (e) { return false; } }
+function isEn() { try { return (localStorage.getItem("arcade-lang") || "").indexOf("en") === 0; } catch (e) { return false; } }
+var eduBtn = null;
+function injectEdu() {
+  var view = document.getElementById("nobellabView");
+  if (view && !(eduBtn && eduBtn.parentNode)) {
+    eduBtn = document.createElement("button");
+    eduBtn.type = "button"; eduBtn.id = "bn567Edu";
+    eduBtn.style.cssText = "margin:6px 0 2px;padding:7px 12px;border-radius:999px;border:1px solid #2c4a7c;background:#101b30;color:#e8effc;cursor:pointer;font-size:12.5px";
+    eduBtn.addEventListener("click", function () {
+      try { localStorage.setItem("arcade-nobellab-edu-v1", eduOn() ? "0" : "1"); } catch (e) {}
+      syncEduBtn(); pollVisuals();
+    });
+    var root = document.getElementById("nlRoot");
+    if (root && root.parentNode) root.parentNode.insertBefore(eduBtn, root);
+    else view.appendChild(eduBtn);
+    syncEduBtn();
+  }
+}
+function syncEduBtn() { if (eduBtn) { var on = eduOn(); eduBtn.textContent = isEn() ? (on ? "Education mode ON" : "Education mode OFF") : (on ? "教育モード ON" : "教育モード OFF"); eduBtn.setAttribute("aria-pressed", on ? "true" : "false"); } }
+function pollVisuals() {
+  try {
+    injectEdu();
+    var C = eng(); if (!C) return;
+    var on = eduOn();
+    /* (ii) field mark on each experiment chip, once */
+    document.querySelectorAll("#nlList .nl-chip").forEach(function (chip) {
+      var id = chip.getAttribute("data-exp");
+      var exp = id ? C.expOf(id) : null;
+      if (!exp) return;
+      var marked = chip.getAttribute("data-bn567-field");
+      if (on) {
+        if (marked !== exp.c) {
+          if (!chip.getAttribute("data-bn567-base")) chip.setAttribute("data-bn567-base", chip.textContent);
+          chip.textContent = chip.getAttribute("data-bn567-base") + " · " + exp.c;
+          chip.setAttribute("data-bn567-field", exp.c);
+        }
+      } else if (marked) {
+        var base = chip.getAttribute("data-bn567-base");
+        if (base) chip.textContent = base;
+        chip.removeAttribute("data-bn567-field");
+      }
+    });
+  } catch (e) {}
+}
+function laureateLine() {
+  try {
+    var ex = document.getElementById("nlExplain");
+    if (!ex || ex.style.display === "none") return { present: false, visible: false };
+    var names = ex.querySelector(".nl-ex-names");
+    return { present: !!names, visible: !!names && names.textContent.trim().length > 0, text: names ? names.textContent.trim() : "" };
+  } catch (e) { return { present: false, visible: false }; }
+}
+function labSurface() {
+  try {
+    var C = eng();
+    var L = window.__nobelLab449;
+    if (!C || !L) return { core: !!C, lab: !!L, ledgerMatch: false, failsMatch: false };
+    var links = L.linksList();
+    var ledgerMatch = links.count === 8 && links.links.every(function (lk) {
+      var e = C.expOf(lk.exp);
+      return !!e && lk.year === e.y && lk.category === e.c;
+    });
+    var failsMatch = C.ledger().every(function (e) {
+      var fc = L.failCaseOf(e.id);
+      if (!fc.ok) return false;
+      var f = C.FAILS[e.id];
+      var v = { a: typeof f.vals.a === "number" ? f.vals.a : 0, b: typeof f.vals.b === "number" ? f.vals.b : 0, seq: f.vals.seq || [] };
+      var r = C.evaluate(e, v);
+      return fc.score === r.score && fc.success === false;
+    });
+    return { core: true, lab: true, ledgerMatch: ledgerMatch, failsMatch: failsMatch, labKeys: Object.keys(L).sort() };
+  } catch (e) { return { core: false, lab: false, ledgerMatch: false, failsMatch: false }; }
+}
+function registerGate() {
+  try {
+    if (window.__acceptGate && eng()) window.__acceptGate.register("nobellab", {
+      properties: [
+        { name: "fixed vectors (ledger + default scores + success samples + CRISPR)", run: function () { var C = eng(); var s = C.selfTest(); return s.ok; } },
+        { name: "ledger table (8 experiments, physics 5 / chemistry 3)", run: function () { var C = eng(); var l = C.ledger(); return l.length === 8 && l.filter(function (e) { return e.c === "physics"; }).length === 5 && l.filter(function (e) { return e.c === "chemistry"; }).length === 3; } },
+        { name: "canonical record pairing (exactly one record per experiment when data is loaded)", run: function () { var C = eng(); var D = window.__NOBEL__; if (!D || !D.records) return true; return C.ledger().every(function (e) { return C.matchesFor(D.records, e) === 1; }); } },
+        { name: "failure cases all fail under the core evaluator", run: function () { var C = eng(); return Object.keys(C.FAILS).length === 8 && Object.keys(C.FAILS).every(function (id) { var f = C.FAILS[id]; var v = { a: typeof f.vals.a === "number" ? f.vals.a : 0, b: typeof f.vals.b === "number" ? f.vals.b : 0, seq: f.vals.seq || [] }; return !C.evaluate(C.expOf(id), v).success; }); } },
+        { name: "success reachable and defaults fail for every experiment", run: function () { var C = eng(); return C.ledger().every(function (e) { return !C.evaluate(e, C.defaultsFor(e)).success; }); } },
+        { name: "settlement idempotent (core never pays; shell key-guard pays once)", run: function (ctx) { var L = ctx.ledger; var first = L.earn("nobellabExp", 5), second = L.earn("nobellabExp", 5); return first === 5 && second === 0 && L.balance() === 5; } }
+      ],
+      determinism: { run: function () { var C = eng(); var col = {}; C.ledger().forEach(function (e) { col[e.id] = C.evaluate(e, C.defaultsFor(e)).score; }); return { column: col }; } }
+    });
+  } catch (e) {}
+}
+window.__bn567 = {
+  marker: "bn567-1",
+  ensure: ensureCore,
+  ready: function () { return !!eng(); },
+  core: function () { return eng(); },
+  edu: function () { return eduOn(); },
+  setEdu: function (on) { try { localStorage.setItem("arcade-nobellab-edu-v1", on ? "1" : "0"); } catch (e) {} syncEduBtn(); pollVisuals(); },
+  laureateLine: laureateLine,
+  labSurface: labSurface
+};
+ensureCore(function () { registerGate(); });
+try { injectEdu(); setInterval(pollVisuals, 350); } catch (e) {}
+})();
+/* ===== BN-568: fullscreen play mode (all titles) =====
+   Owner request 2026-12-05: play screens should use the
+   whole screen. When a title's view is open, the shell
+   chrome (the view's game bar / sub bar with Back, Report,
+   theme and rules buttons) is folded away and the open
+   view is pinned to the full viewport (100dvh), so the
+   stage takes the entire screen. Exactly ONE minimal
+   floating route remains: a 44px round button at the
+   top-left (safe-area aware) that taps the view's own
+   [data-back] button, so exiting runs the shell's normal
+   goHome path (exit refunds, bundle release, view restore
+   clearing) and the normal layout returns completely.
+   Scope: every .gameview (all 83 carry a .gamebar) plus
+   #retroView (a .subview with a .subbar). Browse-style
+   subviews (profile / ranking / shop-like screens) are
+   not play screens and stay untouched. In-stage content
+   (assist rows, difficulty bars, HUDs) is title-owned
+   and is NOT hidden here -- BN-498's one-screen rules
+   own that layer. Entering/leaving dispatches a window
+   resize so canvas titles refit to the new stage size.
+   The button claims only its own taps
+   (touch-action: manipulation); no page-wide gesture
+   lock is added, and stage scrolling is untouched, so
+   scroll-reachability is preserved. Result overlays live
+   inside the stage and keep working; the floating button
+   is a plain exit route, not an overlay layer.
+   Public face: window.__bn568. Marker: bn568-1. */
+(function () {
+"use strict";
+var STYLE_ID = "bn568-style";
+var css = [
+  "body.bn568-fs .gameview.open,body.bn568-fs #retroView.open{position:fixed !important;inset:0 !important;width:100% !important;height:100dvh !important;max-height:100dvh !important;z-index:6000 !important}",
+  ".bn568-fs-view>.gamebar,.bn568-fs-view>.subbar{display:none !important}",
+  ".bn568-fold{display:none !important}",
+  ".bn568-fs-view>.stage{flex:1 1 auto !important;min-height:0 !important}",
+  ".bn568-fs-view>.subscroll{flex:1 1 auto !important;min-height:0 !important}",
+  "#bn568Exit{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:7500;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,22,.55);color:#e8ecf3;font-size:19px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(6px) saturate(1.3);-webkit-backdrop-filter:blur(6px) saturate(1.3)}",
+  "body.bn568-fs #bn568Exit{display:flex}"
+].join("\n");
+function ensureStyle() {
+  if (document.getElementById(STYLE_ID)) return;
+  var st = document.createElement("style");
+  st.id = STYLE_ID;
+  st.textContent = css;
+  document.head.appendChild(st);
+}
+var exitBtn = null;
+function ensureBtn() {
+  if (exitBtn && exitBtn.parentNode) return exitBtn;
+  exitBtn = document.createElement("button");
+  exitBtn.type = "button";
+  exitBtn.id = "bn568Exit";
+  exitBtn.textContent = "←";
+  exitBtn.setAttribute("aria-label", "ARCADEへ戻る");
+  exitBtn.addEventListener("click", function () { exitFullscreen(); });
+  document.body.appendChild(exitBtn);
+  return exitBtn;
+}
+function openView() {
+  return document.querySelector(".gameview.open") || document.querySelector("#retroView.open");
+}
+var activeView = null;
+var folded = [];
+function unfold() {
+  folded.forEach(function (el) { el.classList.remove("bn568-fold"); });
+  folded = [];
+}
+function foldSiblings(v) {
+  /* Fold the in-flow siblings the spec names -- guide
+     banners and related/next-game sections that modules
+     park as direct children of the view, between the bar
+     and the stage or below it (mahjong: the wave-2 guide
+     panel 70px + a next-game block 113px + a 24px chip
+     row squeezed its stage to 595px of 844). Only in-flow
+     (static/relative) elements fold: absolutely/fixed
+     positioned children are overlays (result layers and
+     their kin) and are never touched. */
+  Array.prototype.forEach.call(v.children, function (el) {
+    if (el.classList.contains("stage") || el.classList.contains("subscroll") ||
+        el.classList.contains("gamebar") || el.classList.contains("subbar")) return;
+    var pos = "";
+    try { pos = getComputedStyle(el).position; } catch (e) {}
+    if (pos === "absolute" || pos === "fixed") return;
+    if (el.classList.contains("bn568-fold")) return;
+    el.classList.add("bn568-fold");
+    folded.push(el);
+  });
+}
+function refit() {
+  try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+}
+function sync() {
+  try {
+    var v = openView();
+    if (v === activeView) { if (v) { ensureBtn(); foldSiblings(v); } return; }
+    if (activeView) activeView.classList.remove("bn568-fs-view");
+    unfold();
+    activeView = v;
+    if (v) {
+      ensureStyle(); ensureBtn();
+      foldSiblings(v);
+      v.classList.add("bn568-fs-view");
+      document.body.classList.add("bn568-fs");
+      if (window.requestAnimationFrame) requestAnimationFrame(refit);
+      setTimeout(refit, 120);
+    } else {
+      document.body.classList.remove("bn568-fs");
+      if (window.requestAnimationFrame) requestAnimationFrame(refit);
+      setTimeout(refit, 120);
+    }
+  } catch (e) {}
+}
+function exitFullscreen() {
+  var v = activeView || openView();
+  if (!v) { sync(); return false; }
+  var back = v.querySelector("[data-back]");
+  if (back) { back.click(); }
+  setTimeout(sync, 60);
+  setTimeout(sync, 300);
+  return !!back;
+}
+function measure() {
+  var v = activeView || openView();
+  if (!v) return { open: false, fs: false };
+  var r = v.getBoundingClientRect();
+  var stage = v.querySelector(":scope > .stage") || v.querySelector(":scope > .subscroll");
+  var sr = stage ? stage.getBoundingClientRect() : null;
+  var bar = v.querySelector(".gamebar") || v.querySelector(".subbar");
+  var barVisible = !!bar && bar.getBoundingClientRect().height > 0 && getComputedStyle(bar).display !== "none";
+  return {
+    open: true, id: v.id, fs: document.body.classList.contains("bn568-fs"),
+    view: { w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), left: Math.round(r.left) },
+    vw: window.innerWidth, vh: window.innerHeight,
+    cover: Math.round((r.width * r.height) / (window.innerWidth * window.innerHeight) * 1000) / 10,
+    stage: sr ? { w: Math.round(sr.width), h: Math.round(sr.height), top: Math.round(sr.top) } : null,
+    barVisible: barVisible,
+    exitBtn: !!document.getElementById("bn568Exit")
+  };
+}
+window.__bn568 = {
+  marker: "bn568-1",
+  active: function () { return document.body.classList.contains("bn568-fs"); },
+  current: function () { var v = activeView || openView(); return v ? v.id : null; },
+  exit: exitFullscreen,
+  measure: measure,
+  sync: sync
+};
+try {
+  ensureStyle();
+  if (document.body) ensureBtn(); else document.addEventListener("DOMContentLoaded", ensureBtn);
+  sync();
+  setInterval(sync, 350);
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () { sync(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"], subtree: true });
+  }
+} catch (e) {}
+})();
+/* ===== BN-571: scroll-reachability guarantee (all titles) =====
+   Owner report 2026-12-05 20:36: while playing Sokoban on the
+   public build (iPad) he could not scroll to the buttons below
+   the fold. Root cause, established by audit: the document is
+   locked (html, body overflow:hidden) and .stage itself never
+   scrolls, so every screen must own an internal scroller sized
+   to its stage (the seg-001 rule). An earlier scroll-trap fix
+   gave that scroller to six in-stage roots by name (#qrmRoot,
+   #cwRoot, #wdRoot, #shRoot, #jgRoot, #nlRoot) but the same
+   class survived in the other eleven static *-wrap roots —
+   Sokoban's #sokoRoot among them: a plain static block whose
+   content, once taller than the stage (smaller effective
+   viewport, the clear panel opening, injected strips), is
+   unreachable by any swipe because no element in its chain
+   can scroll. BN-571 completes the CSS list in seg-001 and
+   adds this runtime half so the class cannot return by
+   enumeration: when a .gameview is open, any in-flow direct
+   child of its .stage that (a) is not itself a scroller,
+   (b) has no scroller between it and the view (the stage
+   included), and (c) actually overflows the stage, is
+   promoted to the standard stage scroller (class
+   bn571-scroller: absolute inset 0, overflow-y auto,
+   touch-action pan-y — the .w1-root / seg-001 pattern).
+   Play surfaces keep their own claims (a board with
+   touch-action:none still owns its drags; promotion only
+   gives the root a scroll box). Absolutely/fixed positioned
+   children are play surfaces or overlays and are never
+   touched, and nothing is promoted while content fits.
+   Public face: window.__bn571 (audit() returns, per open
+   view, whether every visible interactive element can be
+   scrolled into the viewport). Marker: bn571-1. */
+(function () {
+"use strict";
+var STYLE_ID = "bn571-style";
+var css = [
+  ".bn571-scroller{position:absolute !important;inset:0 !important;overflow-x:hidden !important;overflow-y:auto !important;touch-action:pan-y !important;overscroll-behavior:contain !important;-webkit-overflow-scrolling:touch !important}"
+].join("\n");
+function ensureStyle() {
+  if (document.getElementById(STYLE_ID)) return;
+  var st = document.createElement("style");
+  st.id = STYLE_ID;
+  st.textContent = css;
+  document.head.appendChild(st);
+}
+function isScroller(el) {
+  if (!el) return false;
+  try {
+    var oy = getComputedStyle(el).overflowY;
+    return oy === "auto" || oy === "scroll";
+  } catch (e) { return false; }
+}
+function openView() {
+  return document.querySelector(".gameview.open");
+}
+var promoted = [];
+function sync() {
+  try {
+    var v = openView();
+    if (!v) return;
+    var stage = v.querySelector(":scope > .stage");
+    if (!stage) return;
+    if (isScroller(stage)) return;
+    Array.prototype.forEach.call(stage.children, function (el) {
+      if (el.classList.contains("stage-msg")) return;
+      if (el.classList.contains("bn571-scroller")) return;
+      var pos = "";
+      try { pos = getComputedStyle(el).position; } catch (e) {}
+      if (pos === "absolute" || pos === "fixed") return;
+      if (isScroller(el)) return;
+      var sh = el.scrollHeight, ch = stage.clientHeight;
+      if (sh > ch + 8) {
+        ensureStyle();
+        el.classList.add("bn571-scroller");
+        promoted.push(el.id || el.className);
+      }
+    });
+  } catch (e) {}
+}
+function audit() {
+  var v = openView();
+  if (!v) return { open: false };
+  var stage = v.querySelector(":scope > .stage") || v.querySelector(":scope > .subscroll") || v;
+  var vh = window.innerHeight;
+  function visible(el) {
+    if (!el.getClientRects || el.getClientRects().length === 0) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    if (el.closest("[hidden]")) return false;
+    if (el.closest(".stage-msg") && !el.closest(".stage-msg").classList.contains("show")) return false;
+    return true;
+  }
+  var inter = Array.prototype.filter.call(
+    stage.querySelectorAll("button,input,select,textarea,a[href]"), visible);
+  var last = inter.length ? inter[inter.length - 1] : null;
+  var chain = [];
+  if (last) {
+    var el = last;
+    while (el && el !== document.body) {
+      if (el.scrollHeight > el.clientHeight + 8 && isScroller(el)) chain.push(el);
+      el = el.parentElement;
+    }
+  }
+  return {
+    open: true, id: v.id, promoted: promoted.slice(),
+    stageScroller: isScroller(stage),
+    lastTarget: last ? (last.id || last.className || last.tagName) : null,
+    scrollChain: chain.map(function (e) { return e.id || e.className; }),
+    vh: vh
+  };
+}
+window.__bn571 = {
+  marker: "bn571-1",
+  sync: sync,
+  audit: audit,
+  promoted: function () { return promoted.slice(); }
+};
+try {
+  ensureStyle();
+  sync();
+  setInterval(sync, 350);
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () { sync(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"], subtree: true });
+  }
+} catch (e) {}
+})();
+/* ===== BN-569: game shelf view (a lobby display mode) =====
+   Owner adoption 2026-12-05: add a "game shelf" as one of the
+   lobby's display modes — every title stands on wooden shelves
+   as a game-case spine generated from the tile's own design
+   (its glyph motif, its genre accent, its title), switchable
+   with the existing tile lobby. Follow-up direction the same
+   day: the shelf inherits the collection-shelf demo's tuned
+   tactile parameters verbatim (the tactile standard):
+     PRESS spring  stiffness 340, damping 19 (snappy press)
+     PANEL spring  stiffness 170, damping 21 (weighted settle)
+     SNAP spring   stiffness 260, damping 20 (rubber-band return)
+     MORPH spring  stiffness 150, damping 22 (panel travel)
+     MOMENTUM      velocity *= 0.945 per 60fps frame
+     RUBBER-BAND   overshoot offset * 0.38 resistance
+     LEAN          angle = clamp(vel * 0.85, -24, 24) deg with
+                   distance falloff, eased by a lean spring
+                   (k 120, d 14); idle micro-motion while still.
+   Interaction: horizontal drag digs through the spines (the
+   shelf crate claims horizontal drags only — touch-action:
+   pan-y keeps vertical page scroll alive everywhere else, and
+   the crate itself never traps the page scroll). A tap pulls
+   the spine out (same object moves — no cut) and opens the
+   info panel below the shelf; the panel ALWAYS carries its
+   Play button (lobby panel play-button rule), which fires the
+   tile's own play button. Mode persists in
+   localStorage arcade-lobby-view-v1 and is applied at init
+   (first-paint completeness). All chrome strings resolve
+   through window.__lang so an English UI shows zero Japanese
+   here (language completeness); spine titles/subtitles are
+   read live from the tiles, which the i18n system has already
+   translated. Public face: window.__bn569. Marker: bn569-1. */
+(function () {
+"use strict";
+var MARKER = "bn569-1";
+var STORE_KEY = "arcade-lobby-view-v1";
+var REDUCED = false;
+try { REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+var STR = {
+  view: { ja: "表示", en: "View", ko: "보기", "zh-Hans": "视图", "zh-Hant": "視圖", es: "Vista", fr: "Affichage", de: "Ansicht", pt: "Vista", it: "Vista" },
+  tiles: { ja: "タイル", en: "Tiles", ko: "타일", "zh-Hans": "图块", "zh-Hant": "圖塊", es: "Mosaicos", fr: "Tuiles", de: "Kacheln", pt: "Blocos", it: "Riquadri" },
+  shelf: { ja: "ゲーム棚", en: "Game shelf", ko: "게임 선반", "zh-Hans": "游戏架", "zh-Hant": "遊戲架", es: "Estantería", fr: "Étagère", de: "Spieleregal", pt: "Estante", it: "Scaffale" },
+  hint: { ja: "横にドラッグで掘って、タップで引き出す", en: "Drag sideways to dig, tap to pull one out", ko: "옆으로 드래그해 찾고, 탭해서 꺼내기", "zh-Hans": "横向拖动翻找，点按抽出", "zh-Hant": "橫向拖動翻找，點按抽出", es: "Arrastra de lado para buscar, toca para sacar", fr: "Glissez pour fouiller, touchez pour sortir", de: "Seitwärts ziehen zum Stöbern, tippen zum Herausziehen", pt: "Arraste para o lado para procurar, toque para retirar", it: "Trascina di lato per cercare, tocca per estrarre" },
+  close: { ja: "とじる", en: "Close", ko: "닫기", "zh-Hans": "关闭", "zh-Hant": "關閉", es: "Cerrar", fr: "Fermer", de: "Schließen", pt: "Fechar", it: "Chiudi" }
+};
+function lang() { try { return window.__lang ? window.__lang() : "ja"; } catch (e) { return "ja"; } }
+function L(k) { var e = STR[k]; if (!e) return k; return e[lang()] || e.en || e.ja || k; }
+
+/* ---------- spring engine (demo parameters, verbatim) ---------- */
+function Spring(k, d, x) { this.k = k; this.d = d; this.x = x || 0; this.v = 0; this.target = x || 0; }
+Spring.prototype.step = function (dt) {
+  var f = -this.k * (this.x - this.target) - this.d * this.v;
+  this.v += f * dt; this.x += this.v * dt;
+  if (Math.abs(this.v) < 0.001 && Math.abs(this.x - this.target) < 0.001) { this.x = this.target; this.v = 0; return false; }
+  return true;
+};
+var live = new Set(), rafOn = false, lastT = 0;
+function wake() { if (!rafOn) { rafOn = true; lastT = performance.now(); requestAnimationFrame(tick); } }
+function tick(now) {
+  var dt = Math.min(0.032, ((now - lastT) / 1000) || 0.016); lastT = now;
+  var any = false;
+  live.forEach(function (s) { if (s.step(dt)) any = true; if (s.onUpdate) s.onUpdate(s.x); });
+  crates.forEach(function (c) { if (c.momentumOn) { c.stepMomentum(dt); any = true; } c.renderLean(); });
+  if (idleActive()) { crates.forEach(function (c) { c.renderIdle(now); }); any = true; }
+  if (any) requestAnimationFrame(tick); else rafOn = false;
+}
+function animate(s) { live.add(s); wake(); return s; }
+function idleActive() {
+  if (REDUCED || !built || mode !== "shelf") return false;
+  try { if (document.hidden) return false; } catch (e) {}
+  var hv = document.getElementById("homeView");
+  return !!(hv && hv.style.display !== "none" && getComputedStyle(hv).display !== "none");
+}
+function lobbyAnchor(inner) {
+  var a = inner.querySelector("#tileGrid");
+  if (a) return a;
+  var fg = inner.querySelector(".genre-group");
+  a = fg;
+  while (a && a.parentElement !== inner) a = a.parentElement;
+  return a || null;
+}
+
+/* ---------- styles ---------- */
+var STYLE_ID = "bn569-style";
+var css = [
+  ".bn569-bar{display:flex;align-items:center;gap:8px;margin:14px 2px 0}",
+  ".bn569-bar .bn569-lab{font-size:12px;font-weight:800;letter-spacing:.08em;color:#655091}",
+  ".bn569-seg{display:flex;background:rgba(255,255,255,.65);border:1px solid #d9ccf5;border-radius:999px;padding:3px;gap:3px}",
+  ".bn569-seg button{border:0;background:transparent;min-height:44px;padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:800;color:#655091;cursor:pointer;font-family:var(--font-display)}",
+  ".bn569-seg button[aria-pressed=\"true\"]{background:#3d2c5a;color:#fff;box-shadow:0 4px 10px rgba(61,44,90,.35)}",
+  ".bn569-hint{font-size:11.5px;color:#8a7ca8;font-weight:700}",
+  "#homeView.bn569-shelf-on .genre-group{display:none !important}",
+  ".bn569-shelf{display:none;margin-top:6px}",
+  "#homeView.bn569-shelf-on .bn569-shelf{display:block}",
+  ".bn569-crate{margin-top:18px}",
+  ".bn569-crate-head{display:flex;align-items:center;gap:9px;margin:0 2px 8px;font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:.04em;color:#3d2c5a}",
+  ".bn569-crate-head::before{content:\"\";width:11px;height:11px;border-radius:4px;background:var(--ga,#8b5cf6);box-shadow:0 3px 7px rgba(61,44,90,.3)}",
+  ".bn569-crate-head::after{content:\"\";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ga,#8b5cf6),rgba(147,112,219,0))}",
+  ".bn569-viewport{overflow:hidden;border-radius:12px 12px 0 0;perspective:700px;touch-action:pan-y;cursor:grab;padding:16px 6px 0;background:linear-gradient(180deg,rgba(61,44,90,.10),rgba(61,44,90,.03) 70%,rgba(120,72,20,.14))}",
+  ".bn569-viewport:active{cursor:grabbing}",
+  ".bn569-track{display:flex;align-items:flex-end;gap:7px;width:max-content;will-change:transform;padding:0 8px}",
+  ".bn569-spine{position:relative;flex:0 0 auto;width:58px;border-radius:5px 7px 3px 3px;border:0;padding:0;cursor:pointer;color:#fff;text-align:center;transform-origin:50% 100%;box-shadow:inset -5px 0 8px rgba(0,0,0,.28),inset 3px 0 5px rgba(255,255,255,.18),0 4px 8px rgba(40,25,70,.28);overflow:hidden}",
+  ".bn569-spine .bn569-motif{display:flex;align-items:center;justify-content:center;height:52px;margin:7px 6px 0;border-radius:4px;overflow:hidden;font-size:26px;line-height:1}",
+  ".bn569-spine .bn569-motif .glyph{width:44px;height:44px;border-radius:9px;font-size:26px}",
+  ".bn569-spine .bn569-motif svg{max-width:40px;max-height:40px}",
+  ".bn569-spine .bn569-name{display:block;writing-mode:vertical-rl;font-family:var(--font-display);font-weight:800;font-size:13.5px;letter-spacing:.06em;line-height:1.25;padding:8px 0 10px;margin:0 auto;max-height:150px;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.45)}",
+  ".bn569-spine::after{content:\"\";position:absolute;left:6px;right:6px;bottom:5px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}",
+  ".bn569-board{height:14px;border-radius:3px;background:linear-gradient(180deg,#a4713a,#7c4f22 55%,#5f3a16);box-shadow:0 8px 14px rgba(60,35,10,.35),inset 0 2px 2px rgba(255,220,170,.5);margin:0 2px}",
+  ".bn569-panel{overflow:hidden;margin:12px 2px 0;border:1px solid #d9ccf5;border-radius:16px;background:rgba(255,255,255,.88);padding:0 16px;opacity:0}",
+  ".bn569-panel-in{padding:14px 0 16px}",
+  ".bn569-panel .bn569-p-head{display:flex;gap:12px;align-items:center}",
+  ".bn569-panel .bn569-p-motif{flex:0 0 auto}",
+  ".bn569-panel .bn569-p-motif .glyph{width:52px;height:52px;border-radius:11px;font-size:30px}",
+  ".bn569-panel h3{margin:0;font-size:17px;font-family:var(--font-display);color:#3d2c5a}",
+  ".bn569-panel p{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:#655091}",
+  ".bn569-panel .bn569-play{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:#3d2c5a;color:#fff;font-family:var(--font-display);font-size:15.5px;font-weight:800;letter-spacing:.03em;cursor:pointer;padding:13px}",
+  ".bn569-panel .bn569-close{margin-top:8px;width:100%;min-height:44px;border:1px solid #d9ccf5;border-radius:12px;background:#fff;color:#655091;font-size:13px;font-weight:800;cursor:pointer}"
+].join("\n");
+function ensureStyle() {
+  if (document.getElementById(STYLE_ID)) return;
+  var st = document.createElement("style"); st.id = STYLE_ID; st.textContent = css;
+  document.head.appendChild(st);
+}
+
+/* ---------- data: read the tiles as the catalogue of record ---------- */
+var GENRE_FALLBACK = { board: "#2e6b4f", puzzle: "#db2777", action: "#ea580c", table: "#059669", gambling: "#ca8a04", learn: "#2563eb", retro: "#e0503c", expansion: "#8b5cf6" };
+function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; } return h; }
+function shade(hex, f) {
+  var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  r = Math.max(0, Math.min(255, Math.round(r * f))); g = Math.max(0, Math.min(255, Math.round(g * f))); b = Math.max(0, Math.min(255, Math.round(b * f)));
+  return "rgb(" + r + "," + g + "," + b + ")";
+}
+function collectTiles() {
+  var out = [];
+  var tiles = document.querySelectorAll("#homeView .game-tile");
+  Array.prototype.forEach.call(tiles, function (tile) {
+    var btn = tile.querySelector(".play-btn");
+    var h2 = tile.querySelector("h2");
+    if (!btn || !h2) return;
+    /* Two lobby tiles are external portals (GX.games /
+       Ported2Browser): their play control is an <a href> with no
+       id. They are titles on the shelf too — keyed by href, and
+       the panel Play fires the anchor itself. */
+    var key = btn.id || (btn.getAttribute("href") ? "ext:" + btn.getAttribute("href") : "");
+    if (!key) return;
+    var group = tile.closest(".genre-group");
+    var genre = group ? (group.getAttribute("data-genre") || "") : "";
+    var head = group ? group.querySelector(".genre-head") : null;
+    var glyph = tile.querySelector(".glyph");
+    out.push({
+      key: key, el: btn, title: h2.textContent.trim(),
+      sub: (tile.querySelector(".sub") ? tile.querySelector(".sub").textContent.trim() : ""),
+      genre: genre, genreTitle: head ? head.textContent.trim() : genre,
+      glyphHTML: glyph ? glyph.innerHTML : "", glyphClass: glyph ? glyph.className : "",
+      playText: btn.textContent.trim()
+    });
+  });
+  return out;
+}
+
+/* ---------- crates (one shelf per genre) ---------- */
+var crates = [], built = false, mode = "tiles", selected = null;
+function Crate(el, track, spines, maxX) {
+  this.el = el; this.track = track; this.spines = spines; this.maxX = maxX;
+  this.x = 0; this.v = 0; this.momentumOn = false; this.dragging = false;
+  this.snapSpring = new Spring(260, 20, 0); this.snapSpring.onUpdate = null;
+  this.lean = new Spring(120, 14, 0); this.leanCur = 0;
+}
+Crate.prototype.bounds = function () { return { min: Math.min(0, -this.maxX), max: 0 }; };
+Crate.prototype.rubber = function (raw) {
+  var b = this.bounds();
+  if (raw > b.max) return b.max + (raw - b.max) * 0.38;
+  if (raw < b.min) return b.min + (raw - b.min) * 0.38;
+  return raw;
+};
+Crate.prototype.apply = function () {
+  this.track.style.transform = "translate3d(" + this.x.toFixed(2) + "px,0,0)";
+};
+Crate.prototype.stepMomentum = function (dt) {
+  var frames = dt * 60;
+  this.v *= Math.pow(0.945, frames);
+  this.x += this.v * frames;
+  var b = this.bounds();
+  if (this.x > b.max || this.x < b.min) {
+    var self = this;
+    this.momentumOn = false;
+    this.snapSpring.x = this.x; this.snapSpring.v = this.v;
+    this.snapSpring.target = this.x > b.max ? b.max : b.min;
+    this.snapSpring.onUpdate = function (x) { self.x = x; self.apply(); };
+    animate(this.snapSpring);
+    return;
+  }
+  if (Math.abs(this.v) < 0.02) { this.momentumOn = false; this.v = 0; }
+  this.apply();
+};
+Crate.prototype.renderLean = function () {
+  if (REDUCED) return;
+  var target = 0;
+  if (this.dragging || this.momentumOn) target = Math.max(-24, Math.min(24, this.v * 0.85));
+  this.lean.target = target;
+  if (!live.has(this.lean)) { var self = this; this.lean.onUpdate = function (x) { self.leanCur = x; }; animate(this.lean); }
+  var n = this.spines.length;
+  for (var i = 0; i < n; i++) {
+    var sp = this.spines[i];
+    if (sp._sel) continue;
+    var front = this.dragFront == null ? n / 2 : this.dragFront;
+    var fall = Math.max(0, 1 - Math.abs(i - front) / 7);
+    var a = this.leanCur * fall;
+    sp.el.style.transform = "rotateY(" + (-a).toFixed(2) + "deg) rotateZ(" + (a * 0.22).toFixed(2) + "deg)";
+  }
+};
+Crate.prototype.renderIdle = function (now) {
+  if (REDUCED || this.dragging || this.momentumOn) return;
+  for (var i = 0; i < this.spines.length; i++) {
+    var sp = this.spines[i];
+    if (sp._sel) continue;
+    var y = Math.sin(now / 1400 + i * 0.9) * 1.1;
+    sp.el.style.transform = "translateY(" + y.toFixed(2) + "px)";
+  }
+};
+
+function pressBind(el, base) {
+  var s = new Spring(340, 19, 1);
+  s.onUpdate = function (x) { el.style.transform = (base ? base() + " " : "") + "scale(" + x.toFixed(4) + ")"; };
+  el.addEventListener("pointerdown", function () { if (!REDUCED) { s.target = 0.93; animate(s); } });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+    el.addEventListener(ev, function () { if (!REDUCED) { s.target = 1; animate(s); } });
+  });
+  return s;
+}
+
+/* ---------- selection + panel (PANEL 170/21 pull-out, MORPH 150/22 panel) ---------- */
+var panelEl = null, panelSpring = null, panelOpenFor = null;
+function ensurePanel(shelfRoot) {
+  if (panelEl) return panelEl;
+  panelEl = document.createElement("div");
+  panelEl.className = "bn569-panel"; panelEl.id = "bn569Panel"; panelEl.hidden = true;
+  panelEl.innerHTML = "<div class=\"bn569-panel-in\"><div class=\"bn569-p-head\"><div class=\"bn569-p-motif\"></div><div><h3></h3><p></p></div></div>"
+    + "<button type=\"button\" class=\"bn569-play\"></button>"
+    + "<button type=\"button\" class=\"bn569-close\"></button></div>";
+  shelfRoot.appendChild(panelEl);
+  panelEl.querySelector(".bn569-close").addEventListener("click", function () { select(null, null); });
+  panelEl.querySelector(".bn569-play").addEventListener("click", function () {
+    if (!panelOpenFor) return;
+    var btn = panelOpenFor.el || document.getElementById(panelOpenFor.key);
+    if (btn) btn.click();
+  });
+  return panelEl;
+}
+function select(sp, crate) {
+  crates.forEach(function (c) {
+    c.spines.forEach(function (s) {
+      if (s._selSpring) { s._selSpring.target = 0; animate(s._selSpring); }
+      s._sel = false;
+    });
+  });
+  selected = sp ? { key: sp.data.key, title: sp.data.title } : null;
+  if (!sp) {
+    panelOpenFor = null;
+    if (panelEl && !panelEl.hidden) {
+      var from = panelEl.getBoundingClientRect().height;
+      var s0 = new Spring(150, 22, from); s0.target = 0;
+      s0.onUpdate = function (x) { panelEl.style.height = Math.max(0, x).toFixed(1) + "px"; panelEl.style.opacity = Math.max(0, Math.min(1, x / from)).toFixed(3); };
+      animate(s0);
+      setTimeout(function () { panelEl.hidden = true; panelEl.style.height = ""; }, 420);
+    }
+    return;
+  }
+  sp._sel = true;
+  if (!sp._selSpring) {
+    sp._selSpring = new Spring(170, 21, 0);
+    sp._selSpring.onUpdate = function (x) {
+      sp.el.style.transform = "translateY(" + (-16 * x).toFixed(2) + "px) scale(" + (1 + 0.06 * x).toFixed(4) + ")";
+    };
+  }
+  sp._selSpring.target = 1; animate(sp._selSpring);
+  var shelfRoot = document.getElementById("bn569Shelf");
+  ensurePanel(shelfRoot);
+  panelOpenFor = sp.data;
+  panelEl.querySelector(".bn569-p-motif").innerHTML = "<div class=\"" + sp.data.glyphClass + "\" aria-hidden=\"true\" data-i18n-skip>" + sp.data.glyphHTML + "</div>";
+  panelEl.querySelector("h3").textContent = sp.data.title;
+  panelEl.querySelector("p").textContent = sp.data.sub;
+  var play = panelEl.querySelector(".bn569-play");
+  play.textContent = sp.data.playText;
+  play.setAttribute("aria-label", sp.data.playText);
+  panelEl.querySelector(".bn569-close").textContent = L("close");
+  var wasHidden = panelEl.hidden;
+  panelEl.hidden = false;
+  var target = panelEl.scrollHeight || 190;
+  if (wasHidden || REDUCED) {
+    panelEl.style.height = ""; panelEl.style.opacity = "1";
+    if (REDUCED) return;
+  }
+  var s1 = new Spring(150, 22, wasHidden ? 0 : target);
+  s1.target = target;
+  s1.onUpdate = function (x) { panelEl.style.height = x.toFixed(1) + "px"; panelEl.style.opacity = Math.max(0, Math.min(1, x / target)).toFixed(3); };
+  animate(s1);
+  setTimeout(function () { if (!panelEl.hidden) { panelEl.style.height = ""; panelEl.style.opacity = "1"; } }, 650);
+  try { panelEl.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" }); } catch (e) {}
+}
+
+/* ---------- build ---------- */
+function build() {
+  var home = document.getElementById("homeView");
+  if (!home) return false;
+  var inner = home.querySelector(".home-inner");
+  if (!inner) return false;
+  ensureStyle();
+  if (!document.getElementById("bn569Bar")) {
+    var bar = document.createElement("div");
+    bar.className = "bn569-bar"; bar.id = "bn569Bar";
+    bar.innerHTML = "<span class=\"bn569-lab\"></span><div class=\"bn569-seg\" role=\"group\">"
+      + "<button type=\"button\" id=\"bn569ModeTiles\" aria-pressed=\"true\"></button>"
+      + "<button type=\"button\" id=\"bn569ModeShelf\" aria-pressed=\"false\"></button></div>"
+      + "<span class=\"bn569-hint\"></span>";
+    var anchor0 = lobbyAnchor(inner);
+    if (anchor0) inner.insertBefore(bar, anchor0); else inner.appendChild(bar);
+    document.getElementById("bn569ModeTiles").addEventListener("click", function () { setMode("tiles"); });
+    document.getElementById("bn569ModeShelf").addEventListener("click", function () { setMode("shelf"); });
+  }
+  var shelfRoot = document.getElementById("bn569Shelf");
+  if (!shelfRoot) {
+    shelfRoot = document.createElement("div");
+    shelfRoot.className = "bn569-shelf"; shelfRoot.id = "bn569Shelf";
+    var anchor1 = lobbyAnchor(inner);
+    if (anchor1) inner.insertBefore(shelfRoot, anchor1); else inner.appendChild(shelfRoot);
+  }
+  shelfRoot.innerHTML = ""; crates = []; panelEl = null; selected = null;
+  var items = collectTiles();
+  var byGenre = {}, order = [];
+  items.forEach(function (it) {
+    if (!byGenre[it.genre]) { byGenre[it.genre] = { title: it.genreTitle, items: [] }; order.push(it.genre); }
+    byGenre[it.genre].items.push(it);
+  });
+  order.forEach(function (g) {
+    var grp = byGenre[g];
+    var accent = GENRE_FALLBACK[g] || "#8b5cf6";
+    var crateEl = document.createElement("div");
+    crateEl.className = "bn569-crate"; crateEl.setAttribute("data-genre", g);
+    crateEl.style.setProperty("--ga", accent);
+    var head = document.createElement("div");
+    head.className = "bn569-crate-head"; head.textContent = grp.title;
+    var vp = document.createElement("div");
+    vp.className = "bn569-viewport";
+    var track = document.createElement("div");
+    track.className = "bn569-track";
+    vp.appendChild(track);
+    var board = document.createElement("div");
+    board.className = "bn569-board";
+    var spines = [];
+    grp.items.forEach(function (it, idx) {
+      var h = 196 + (hashStr(it.key) % 44);
+      var f = 0.82 + ((hashStr(it.key + "f") % 30) / 100);
+      var el = document.createElement("button");
+      el.type = "button"; el.className = "bn569-spine";
+      el.style.height = h + "px";
+      el.style.background = "linear-gradient(180deg," + shade(accent, Math.min(1.25, f + 0.18)) + "," + shade(accent, f) + " 55%," + shade(accent, f * 0.72) + ")";
+      el.setAttribute("aria-label", it.title);
+      el.setAttribute("data-key", it.key);
+      el.innerHTML = "<span class=\"bn569-motif\"><span class=\"" + it.glyphClass + "\" aria-hidden=\"true\" data-i18n-skip>" + it.glyphHTML + "</span></span>"
+        + "<span class=\"bn569-name\">" + it.title.replace(/</g, "") + "</span>";
+      track.appendChild(el);
+      var sp = { el: el, data: it, _sel: false, _selSpring: null };
+      spines.push(sp);
+      pressBind(el, function () { return sp._sel ? "translateY(-16px)" : ""; });
+      el.addEventListener("click", function () {
+        if (crate._suppressClick) return;
+        select(sp, crate);
+      });
+    });
+    crateEl.appendChild(head); crateEl.appendChild(vp); crateEl.appendChild(board);
+    shelfRoot.appendChild(crateEl);
+    var crate = new Crate(vp, track, spines, 0);
+    crates.push(crate);
+    crate._suppressClick = false;
+    requestAnimationFrame(function () {
+      crate.maxX = Math.max(0, track.scrollWidth - vp.clientWidth + 10);
+    });
+    /* drag: pointer capture on the viewport; horizontal intent
+       claims the gesture, vertical keeps the page scroll. */
+    var drag = null;
+    vp.addEventListener("pointerdown", function (ev) {
+      drag = { id: ev.pointerId, sx: ev.clientX, sy: ev.clientY, lx: ev.clientX, x0: crate.x, t: performance.now(), moved: false, vx: 0 };
+      crate.dragging = true; crate.momentumOn = false; live.delete(crate.snapSpring);
+      try { vp.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    vp.addEventListener("pointermove", function (ev) {
+      if (!drag || ev.pointerId !== drag.id) return;
+      var dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
+      if (!drag.moved && Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy)) { drag.moved = true; crate._suppressClick = true; }
+      if (!drag.moved) return;
+      var now = performance.now(), dtm = Math.max(1, now - drag.t);
+      drag.vx = ((ev.clientX - drag.lx) / dtm) * 16.7;
+      drag.lx = ev.clientX; drag.t = now;
+      crate.x = crate.rubber(drag.x0 + dx);
+      crate.v = drag.vx;
+      crate.dragFront = Math.max(0, Math.min(spines.length - 1, Math.round((-crate.x + vp.clientWidth / 2) / 65)));
+      crate.apply(); wake();
+    });
+    function endDrag(ev) {
+      if (!drag || ev.pointerId !== drag.id) return;
+      var wasMoved = drag.moved;
+      drag = null; crate.dragging = false;
+      if (wasMoved) {
+        crate.v = crate.v || 0;
+        crate.momentumOn = true; wake();
+        setTimeout(function () { crate._suppressClick = false; }, 60);
+      } else {
+        crate._suppressClick = false;
+      }
+    }
+    vp.addEventListener("pointerup", endDrag);
+    vp.addEventListener("pointercancel", endDrag);
+  });
+  built = true;
+  refreshBarText();
+  applyMode();
+  return true;
+}
+function refreshBarText() {
+  var lab = document.querySelector(".bn569-bar .bn569-lab");
+  if (lab) lab.textContent = L("view");
+  var t = document.getElementById("bn569ModeTiles"), s = document.getElementById("bn569ModeShelf");
+  if (t) t.textContent = L("tiles");
+  if (s) s.textContent = L("shelf");
+  var hint = document.querySelector(".bn569-bar .bn569-hint");
+  if (hint) hint.textContent = L("hint");
+}
+function applyMode() {
+  var home = document.getElementById("homeView");
+  if (!home) return;
+  home.classList.toggle("bn569-shelf-on", mode === "shelf");
+  var t = document.getElementById("bn569ModeTiles"), s = document.getElementById("bn569ModeShelf");
+  if (t) t.setAttribute("aria-pressed", mode === "tiles" ? "true" : "false");
+  if (s) s.setAttribute("aria-pressed", mode === "shelf" ? "true" : "false");
+  if (mode === "shelf") {
+    crates.forEach(function (c) {
+      requestAnimationFrame(function () {
+        c.maxX = Math.max(0, c.track.scrollWidth - c.el.clientWidth + 10);
+        c.apply();
+      });
+    });
+    wake();
+  }
+}
+function setMode(m) {
+  mode = (m === "shelf") ? "shelf" : "tiles";
+  try { localStorage.setItem(STORE_KEY, mode); } catch (e) {}
+  if (mode === "shelf" && built) buildSoftRefresh();
+  applyMode();
+}
+function buildSoftRefresh() {
+  /* Re-read tile texts (language may have changed) without
+     losing drag positions: rebuild only when the catalogue
+     signature changed. */
+  var sig = collectTiles().map(function (i) { return i.key + ":" + i.title; }).join("|");
+  if (sig !== buildSoftRefresh._sig) { buildSoftRefresh._sig = sig; var keepX = crates.map(function (c) { return c.x; }); build(); crates.forEach(function (c, i) { c.x = keepX[i] || 0; c.apply(); }); }
+}
+try {
+  mode = localStorage.getItem(STORE_KEY) === "shelf" ? "shelf" : "tiles";
+} catch (e) { mode = "tiles"; }
+
+var lastLang = lang();
+function sync() {
+  var home = document.getElementById("homeView");
+  if (!home) return;
+  if (!built) { if (build()) buildSoftRefresh._sig = collectTiles().map(function (i) { return i.key + ":" + i.title; }).join("|"); return; }
+  var lg = lang();
+  if (lg !== lastLang) { lastLang = lg; refreshBarText(); buildSoftRefresh(); if (panelOpenFor) select(null, null); }
+}
+window.__bn569 = {
+  marker: MARKER,
+  mode: function () { return mode; },
+  setMode: setMode,
+  count: function () { return crates.reduce(function (a, c) { return a + c.spines.length; }, 0); },
+  crates: function () { return crates.map(function (c) { var ce = c.el.closest(".bn569-crate"); return { genre: ce ? ce.getAttribute("data-genre") : null, spines: c.spines.length, maxX: Math.round(c.maxX) }; }); },
+  selected: function () { return selected; },
+  playSelected: function () { var p = panelEl && panelEl.querySelector(".bn569-play"); return p ? p.textContent : null; },
+  panelPlayPresent: function () { var p = panelEl && panelEl.querySelector(".bn569-play"); return !!p && !panelEl.hidden; },
+  params: { press: [340, 19], panel: [170, 21], snap: [260, 20], morph: [150, 22], momentum: 0.945, rubber: 0.38, lean: [120, 14], leanClamp: 24, leanFactor: 0.85 }
+};
+try {
+  sync();
+  setInterval(sync, 600);
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () { sync(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  }
+} catch (e) {}
+})();
+/* ===== BN-572: STUDIO language sync — outbound half =====
+   Owner instruction 2026-12-05 23:06 (+23:07 "all card contents
+   too"): ARCADE's language follows the STUDIO-wide language
+   setting, in both directions. The inbound half lives in module
+   00 (it must run before the i18n system and every direct reader
+   of the "arcade-lang" key): a ?lang= / ?studio-lang= parameter
+   or, on the shared published origin, the portal's own
+   "studio-lang" localStorage key is adopted into "arcade-lang"
+   at boot, so first paint is already in the STUDIO language.
+
+   This module is the outbound half:
+   (1) Whenever the in-ARCADE language changes (the i18n system
+       dispatches "arcade:langchange"; a slow poll covers changes
+       that predate this module), the STUDIO key is rewritten to
+       match, so returning to the portal finds it in the same
+       language. STUDIO offers 8 languages (ja/en/ko/es/fr/zh/pt/
+       de): Traditional Chinese maps to its "zh", and Italian —
+       ARCADE-only — leaves the STUDIO key untouched (named gap,
+       recorded in STATUS-BN572).
+   (2) Portal-bound links — the Studio pill (module 254,
+       #bn500StudioBtn, href "../") and any other "../" anchor —
+       carry ?lang=<studio code>, which is the bridge that works
+       where the two apps do not share an origin (previews).
+       Decoration is idempotent and re-run on an interval because
+       the pill is injected only in the planet view.
+
+   Language coverage itself is NOT new in this round: the i18n
+   dictionary (module 31) already ships all 9 non-Japanese
+   languages x 5,802 entries (chunks verified complete, zero
+   empty entries — STATUS-BN572), and the BN-389 completeness
+   gate is extended to Korean by probe-bn572, which sweeps every
+   view the BN-527 gate sweeps, in Korean, for Japanese residue.
+   Public face: window.__bn572. Marker: bn572-1. */
+(function () {
+  "use strict";
+  var MARKER = "bn572-1";
+  function studioCodeFor(code) {
+    if (!code) return null;
+    if (code === "zht") return "zh";
+    var ok = { ja: 1, en: 1, ko: 1, es: 1, fr: 1, de: 1, pt: 1, zh: 1 };
+    return ok[code] ? code : null;
+  }
+  function current() {
+    try { return window.__lang ? window.__lang() : window.localStorage.getItem("arcade-lang"); }
+    catch (e) { return null; }
+  }
+  function syncStudioKey() {
+    var sc = studioCodeFor(current());
+    if (!sc) return null;
+    try {
+      if (window.localStorage.getItem("studio-lang") !== sc) window.localStorage.setItem("studio-lang", sc);
+    } catch (e) {}
+    return sc;
+  }
+  function decorateOne(a, sc) {
+    if (!a || !sc) return;
+    var raw = a.getAttribute("href");
+    if (!raw) return;
+    /* Only portal-root links: "../", "../index.html", or an
+       absolute URL for the portal root on the published host. */
+    var isRel = raw === "../" || raw === "../index.html" || /^\.\.\/\?/.test(raw) || /^\.\.\/index\.html\?/.test(raw);
+    var isAbs = false;
+    if (!isRel && /^https?:\/\//i.test(raw)) {
+      try {
+        var u = new URL(raw);
+        isAbs = /(^|\.)github\.io$/i.test(u.hostname) && (u.pathname === "/" || u.pathname === "/index.html");
+      } catch (e) {}
+    }
+    if (!isRel && !isAbs) return;
+    var base = raw.split("?")[0].split("#")[0];
+    var want = base + "?lang=" + sc;
+    if (a.getAttribute("href") !== want) a.setAttribute("href", want);
+  }
+  function decorate() {
+    var sc = studioCodeFor(current());
+    if (!sc) return null;
+    var pill = document.getElementById("bn500StudioBtn");
+    if (pill) decorateOne(pill, sc);
+    var as = document.querySelectorAll('a[href^="../"]');
+    for (var i = 0; i < as.length; i++) decorateOne(as[i], sc);
+    return sc;
+  }
+  function tick() { syncStudioKey(); decorate(); }
+  document.addEventListener("arcade:langchange", function () { tick(); });
+  var last = current();
+  window.setInterval(function () {
+    var c = current();
+    if (c !== last) { last = c; tick(); }
+    else decorate();
+  }, 1200);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick);
+  else tick();
+  window.__bn572 = {
+    marker: MARKER,
+    inbound: function () { return window.__bn572Inbound || null; },
+    current: current,
+    studioCode: function () { return studioCodeFor(current()); },
+    studioKey: function () { try { return window.localStorage.getItem("studio-lang"); } catch (e) { return null; } },
+    studioHref: function () { var el = document.getElementById("bn500StudioBtn"); return el ? el.getAttribute("href") : null; },
+    syncNow: tick
+  };
 })();
 </script>
 </body>
