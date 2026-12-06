@@ -3888,10 +3888,11 @@ window.__STUDIO_APPLY_LANG__=function(lang){
      shape crossfades) — so what the card shows can never drift from
      the dictionary. Presentation is adapted to this cream stage
      only: the figure's taupe lines go one shade deeper, and the
-     solid hand takes the portal hand's own dark edge. Between
-     fingerspelling cycles the card plays one random dictionary
-     sign (never the same one twice in a row) and the readout at
-     the left carries the whole word while it plays. */
+     solid hand takes the portal hand's own dark edge. The player
+     below draws every item uniformly at random from one combined
+     pool — these 53 signs plus the fingerspelling letters — and
+     the readout at the left carries the whole word while a sign
+     plays. */
   var HSIGNS = [{"en":"HELLO","fig":{"h":[["palm",106,46,0.62,0,0],["palm",56,66,0.62,-32,1]],"a":["M92 28 Q60 26 52 44"]}},{"en":"GOODBYE","fig":{"h":[["palm",104,54,0.62,0,0]],"k":[[128,30]],"t":[[146,36,"×2"]]}},{"en":"THANK YOU","fig":{"h":[["palm",150,110,0.62,0,0],["palm",216,152,0.78,18,1]],"a":["M170 122 Q198 134 206 144"],"t":[[192,104,"OUT"]]}},{"en":"PLEASE","fig":{"h":[["palm",150,142,0.66,90,0]],"a":["M174 140 A12 12 0 1 1 186 128"]}},{"en":"SORRY","fig":{"h":[["fist",150,140,0.95,0,0]],"a":["M174 140 A12 12 0 1 1 186 128"]}},{"en":"WELCOME","fig":{"h":[["palm",80,148,0.6,-18,0],["palm",128,158,0.6,8,1]],"a":["M94 132 Q114 124 126 136"]}},{"en":"GOOD","fig":{"h":[["palm",150,164,0.6,90,2],["palm",150,110,0.6,0,0],["palm",150,148,0.6,90,1]],"a":["M172 118 L172 138"]}},{"en":"BAD","fig":{"h":[["palm",150,110,0.6,0,0],["palm",204,138,0.6,165,1]],"a":["M168 114 Q192 118 198 128"]}},{"en":"NICE","fig":{"h":[["palm",152,156,0.6,90,2],["palm",126,142,0.6,90,0],["palm",184,142,0.6,90,1]],"a":["M142 128 L172 128"]}},{"en":"FINE","fig":{"h":[["palm",150,140,0.64,0,0]],"t":[[188,124,"×2"]]}},{"en":"HAPPY","fig":{"h":[["palm",150,146,0.66,0,0],["palm",150,106,0.66,0,1]],"a":["M126 132 Q118 114 126 100"],"t":[[188,96,"×2"]]}},{"en":"SAD","fig":{"h":[["palm",112,56,0.6,0,0],["palm",188,56,0.6,0,0],["palm",112,96,0.6,0,1],["palm",188,96,0.6,0,1]],"a":["M84 66 L84 88","M216 66 L216 88"]}},{"en":"LOVE","fig":{"h":[["fist",130,140,0.95,-18,0],["fist",170,140,0.95,18,0]]}},{"en":"LIKE","fig":{"h":[["palm",150,140,0.62,0,0],["pinch",202,116,0.95,0,1]],"a":["M168 128 Q186 120 194 114"]}},{"en":"ANGRY","fig":{"h":[["claw",150,84,0.72,0,0],["claw",150,52,0.8,0,1]],"a":["M178 76 Q186 60 178 48"]}},{"en":"TIRED","fig":{"h":[["palm",112,128,0.58,0,0],["palm",188,128,0.58,0,0],["palm",112,156,0.58,-28,1],["palm",188,156,0.58,28,1]],"a":["M84 136 L84 148","M216 136 L216 148"]}},{"en":"HUNGRY","fig":{"h":[["chand",150,104,0.85,0,0],["chand",150,164,0.85,0,1]],"a":["M176 112 L176 152"]}},{"en":"EXCITED","fig":{"h":[["palm",126,142,0.5,0,0],["palm",174,142,0.5,0,0],["palm",126,112,0.5,0,1],["palm",174,120,0.5,0,1]],"a":["M104 128 Q98 116 104 106","M196 128 Q202 118 196 110"]}},{"en":"FRIEND","fig":{"h":[["hook",136,132,0.85,90,0],["hook",164,132,0.85,-90,0]],"t":[[196,120,"×2"]]}},{"en":"FAMILY","fig":{"h":[["fhand",100,134,0.62,0,0],["fhand",200,134,0.62,0,0],["fhand",136,142,0.62,0,1],["fhand",164,142,0.62,0,1]],"a":["M112 116 Q126 122 132 132","M188 116 Q174 122 168 132"]}},{"en":"MOTHER","fig":{"h":[["palm",150,110,0.62,0,0]],"t":[[188,98,"×2"]]}},{"en":"FATHER","fig":{"h":[["palm",150,58,0.62,0,0]],"t":[[188,44,"×2"]]}},{"en":"TEACHER","fig":{"h":[["pinch",108,46,0.7,0,0],["pinch",192,46,0.7,0,0],["pinch",90,88,0.7,0,1],["pinch",210,88,0.7,0,1]],"a":["M100 62 Q88 72 88 80","M200 62 Q212 72 212 80"]}},{"en":"DEAF","fig":{"h":[["index",110,62,0.6,0,0],["index",130,80,0.6,0,1]],"a":["M116 70 Q124 76 128 78"]}},{"en":"EAT","fig":{"h":[["pinch",150,98,0.85,0,0]],"k":[[150,84]],"t":[[184,100,"×2"]]}},{"en":"DRINK","fig":{"h":[["chand",150,86,0.85,-14,0]],"a":["M176 62 Q190 74 182 90"]}},{"en":"GO","fig":{"h":[["index",112,124,0.62,90,0],["index",112,150,0.62,90,0],["index",180,124,0.62,90,1],["index",180,150,0.62,90,1]],"a":["M140 108 L168 108","M140 168 L168 168"]}},{"en":"COME","fig":{"h":[["index",184,124,0.62,90,0],["index",184,150,0.62,90,0],["index",120,124,0.62,90,1],["index",120,150,0.62,90,1]],"a":["M166 108 L138 108","M166 168 L138 168"]}},{"en":"HELP","fig":{"h":[["palm",150,158,0.6,90,2],["fist",150,132,0.95,0,0],["fist",150,98,0.95,0,1]],"a":["M190 124 L190 92"]}},{"en":"WANT","fig":{"h":[["claw",100,138,0.62,0,0],["claw",200,138,0.62,0,0],["claw",128,150,0.62,0,1],["claw",172,150,0.62,0,1]],"a":["M110 120 Q124 130 128 140","M190 120 Q176 130 172 140"]}},{"en":"NEED","fig":{"h":[["hook",150,124,0.9,0,0],["hook",150,152,0.9,0,1]],"a":["M178 130 L178 144"],"t":[[198,116,"×2"]]}},{"en":"KNOW","fig":{"h":[["palm",116,44,0.58,0,0]],"t":[[64,28,"×2"]]}},{"en":"UNDERSTAND","fig":{"h":[["hook",138,42,0.65,0,0],["index",148,20,0.6,0,1]],"a":["M160 32 Q166 24 162 14"]}},{"en":"LEARN","fig":{"h":[["palm",150,160,0.6,90,2],["pinch",150,132,0.75,0,0],["pinch",150,56,0.75,0,1]],"a":["M172 124 Q182 84 170 62"]}},{"en":"WHAT","fig":{"brows":1,"h":[["palm",102,148,0.58,-14,0],["palm",198,148,0.58,14,0]],"k":[[82,126],[218,126]]}},{"en":"WHERE","fig":{"brows":1,"h":[["index",114,88,0.66,0,0]],"k":[[114,52]]}},{"en":"WHEN","fig":{"brows":1,"h":[["index",164,100,0.66,0,0],["index",126,88,0.66,-38,1]],"a":["M118 64 Q136 42 158 54"]}},{"en":"WHO","fig":{"brows":1,"h":[["hook",150,108,0.85,0,0]],"t":[[188,96,"×2"]]}},{"en":"WHY","fig":{"brows":1,"h":[["palm",150,58,0.6,0,0],["palm",204,88,0.6,24,1]],"a":["M170 52 Q192 60 198 74"]}},{"en":"HOW","fig":{"brows":1,"h":[["fist",134,132,0.9,0,2],["fist",164,132,0.9,0,0],["palm",206,142,0.6,90,1]],"a":["M174 114 Q196 116 202 128"]}},{"en":"HOME","fig":{"h":[["pinch",132,76,0.78,0,0],["pinch",116,54,0.78,0,1]],"a":["M124 62 Q115 57 114 54"]}},{"en":"SCHOOL","fig":{"h":[["palm",150,160,0.6,90,2],["palm",150,132,0.6,90,0],["palm",150,147,0.6,90,1]],"a":["M188 126 L188 138"],"t":[[208,116,"×2"]]}},{"en":"WORK","fig":{"h":[["fist",136,150,0.95,0,2],["fist",136,124,0.95,0,0]],"a":["M172 116 L172 130"],"t":[[194,108,"×2"]]}},{"en":"TIME","fig":{"c":[[128,152,11]],"h":[["hook",128,124,0.85,180,0]],"t":[[162,114,"×2"]]}},{"en":"TODAY","fig":{"h":[["yhand",88,138,0.68,0,0],["yhand",212,138,0.68,0,0],["yhand",88,162,0.68,0,1],["yhand",212,162,0.68,0,1]],"a":["M56 144 L56 156","M244 144 L244 156"],"t":[[186,182,"×2"]]}},{"en":"NAME","fig":{"h":[["hhand",150,148,0.72,0,2],["hhand",150,128,0.72,0,0]],"a":["M190 120 L190 132"],"t":[[212,110,"×2"]]}},{"en":"SIGN","fig":{"h":[["index",120,144,0.66,0,0],["index",180,144,0.66,0,0]],"a":["M94 124 Q116 110 140 120","M160 172 Q182 182 206 168"]}},{"en":"BEAUTIFUL","fig":{"h":[["palm",150,58,0.68,0,0],["pinch",150,108,0.82,0,1]],"a":["M110 28 A46 46 0 1 1 190 28"]}},{"en":"MORE","fig":{"h":[["pinch",132,136,0.75,0,0],["pinch",168,136,0.75,0,0]],"a":["M114 120 Q126 126 130 132","M186 120 Q174 126 170 132"],"t":[[204,112,"×2"]]}},{"en":"AGAIN","fig":{"h":[["palm",150,160,0.6,90,2],["claw",114,114,0.62,0,0],["claw",150,142,0.62,0,1]],"a":["M124 98 Q146 106 149 124"]}},{"en":"ARIGATOU (JSL)","fig":{"h":[["palm",146,162,0.62,90,2],["palm",148,130,0.58,0,0],["palm",198,102,0.58,0,1]],"a":["M222 122 L222 82"]}},{"en":"THANK YOU (BSL)","fig":{"h":[["palm",150,110,0.62,0,0],["palm",202,166,0.7,34,1]],"a":["M170 122 Q196 142 200 154"]}},{"en":"MERCI (LSF)","fig":{"h":[["palm",150,110,0.62,0,0],["palm",212,142,0.76,14,1]],"a":["M170 122 Q196 130 204 138"]}}];
   var HSOV = {"GOODBYE":{"type":"wave"},"FINE":{"type":"press"},"WHO":{"type":"nod"},"WHAT":{"type":"shake"},"WHERE":{"type":"shake","mag":5},"FRIEND":{"type":"swap"},"LOVE":{"type":"squeeze"},"DRINK":{"type":"tip"},"SIGN":{"type":"circles"},"MORE":{"type":"arrow"},"PLEASE":{"type":"orbit"},"SORRY":{"type":"orbit"},"BEAUTIFUL":{"type":"facecircle"},"EXCITED":{"type":"travel","alt":1},"SAD":{"type":"travel","slow":1},"TIME":{"type":"tap","dir":[0,1]},"UNDERSTAND":{"type":"travel","morphAt":0.45}};
   function hsgGlyph(name, mode){
@@ -4229,8 +4230,23 @@ window.__STUDIO_APPLY_LANG__=function(lang){
       if (st.tick) st.tick.style.opacity = (0.35 + 0.65 * ta).toFixed(2);
     }
   }
-  /* the slot machine: fingerspelling S-I-G-N-S, then one word sign */
-  var hMode = "spell", hSignState = null, hSignTime = 0, hSignDur = 5.6, hLastSign = -1;
+  /* the player: one item at a time, drawn uniformly at random from
+     a single combined pool — the fingerspelling letters this card
+     can pose (S / I / G / N, the audited HSEQ recipes) plus all 53
+     dictionary word signs — never the same item twice in a row.
+     (2026-12-06, Ryuichi order: 「指文字と辞典で完全ランダムにして」.
+     This replaces the old slot machine — fingerspell S-I-G-N-S,
+     then insert one word sign — whose cycle kept letters on stage
+     for 12s of every ~17.6s, so a viewer mostly ever saw S, I, G, N
+     even though the sign draw itself was a fair Math.random pick.) */
+  var hMode = "spell", hSignState = null, hSignDur = 5.6;
+  var HLETTERS = ["S", "I", "G", "N"];
+  var HLET = { "S": HSEQ[0], "I": HSEQ[1], "G": HSEQ[2], "N": HSEQ[3] };
+  var HPOOL = HLETTERS.length + HSIGNS.length;
+  var hItem = { kind: "letter", key: "S" };
+  var hItemTime = 0, hItemDur = 2.4;
+  dbg.hands.item = "letter:S";
+  dbg.hands.draws = 0;
   function hWordSize(lines){
     var L = 0;
     for (var i = 0; i < lines.length; i++) L = Math.max(L, lines[i].length);
@@ -4244,18 +4260,28 @@ window.__STUDIO_APPLY_LANG__=function(lang){
       hLetter.classList.remove("swap");
     }, 200);
   }
-  function hEnterSign(){
-    if (!hStage || HSIGNS.length < 2) return false;
-    var idx = hLastSign;
-    while (idx === hLastSign) idx = Math.floor(Math.random() * HSIGNS.length);
-    hLastSign = idx;
+  function hDrawItem(){
+    /* uniform over the whole pool; an immediate repeat is re-drawn,
+       which keeps every item's long-run share at 1/HPOOL */
+    for (;;){
+      var n = Math.floor(Math.random() * HPOOL);
+      if (n < HLETTERS.length){
+        if (hItem.kind === "letter" && hItem.key === HLETTERS[n]) continue;
+        return { kind: "letter", key: HLETTERS[n] };
+      }
+      var s = HSIGNS[n - HLETTERS.length];
+      if (hItem.kind === "sign" && hItem.key === s.en) continue;
+      return { kind: "sign", key: s.en, idx: n - HLETTERS.length };
+    }
+  }
+  function hEnterSign(idx){
+    if (!hStage) return false;
     var s = HSIGNS[idx];
     hStage.innerHTML = hsgFigure(s);
     var svg = hStage.querySelector("svg");
     if (!svg) return false;
     hSignState = hsgBuildState(svg);
     hSignDur = hSignState.T / 1000 + 1.3;
-    hSignTime = 0;
     hMode = "sign";
     var lines = s.en.split(" ");
     if (hLetter){
@@ -4268,37 +4294,50 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     dbg.hands.sign = s.en;
     return true;
   }
-  function hExitSign(){
+  function hShowLetter(L){
     hMode = "spell";
     hSignState = null;
-    if (hStage) hStage.innerHTML = "";
     if (hLetter){
       hLetter.classList.remove("word");
       hLetter.style.removeProperty("--wfs");
     }
     if (hSide) hSide.classList.remove("word");
-    hLetterCur = "S"; hLetterCand = "S"; hLetterCandSince = 0;
-    hSwapText("S");
-    hSetStep(0);
-    hStepTime = 0;
+    var e = HLET[L];
+    hTgt = e.pts;
+    hStep = HSEQ.indexOf(e);
+    hLetterCur = L; hLetterCand = L; hLetterCandSince = 0;
+    hSwapText(L);
     dbg.hands.mode = "spell";
     dbg.hands.sign = "";
+    dbg.hands.letter = L;
+    dbg.hands.step = hStep;
+    dbg.hands.curl = e.f;
+  }
+  /* returns true when a word sign took the stage (caller stops there) */
+  function hShowItem(it){
+    hItem = it;
+    hItemTime = 0;
+    dbg.hands.draws++;
+    dbg.hands.item = it.kind + ":" + it.key;
+    if (it.kind === "sign"){
+      if (hEnterSign(it.idx)){ hItemDur = hSignDur; return true; }
+      it = { kind: "letter", key: "S" };   /* figure failed: fall back */
+      hItem = it;
+      dbg.hands.item = "letter:S";
+    }
+    hItemDur = 2.4;
+    hShowLetter(it.key);
+    return false;
   }
 
   function driveHands(now, dt){
     if(!hStage || !inView(hBox)) return;
-    if(hMode === "sign"){
-      if(hSignState) hsgStep(hSignState, dt);
-      hSignTime += dt;
-      if(hSignTime >= hSignDur) hExitSign();
-      return;
+    if(hMode === "sign" && hSignState) hsgStep(hSignState, dt);
+    hItemTime += dt;
+    if(hItemTime >= hItemDur){
+      if(hShowItem(hDrawItem())) return;   /* a word sign took the stage */
     }
-    hStepTime += dt;
-    if(hStepTime >= 2.4){
-      hStepTime = 0;
-      if(hStep >= HSEQ.length - 1){ if(hEnterSign()) return; hSetStep(0); }
-      else hSetStep(hStep + 1);
-    }
+    if(hMode === "sign") return;
     var K=52, D=11.5;
     var remain = dt;
     while(remain > 0){
@@ -4310,9 +4349,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
       remain -= stepDt;
     }
     hRender(now);
-    hUpdateLetter(now);
   }
-
 
   /* ---------- SIGNS wordmark: the wave ----------
      Each letter of the SIGNS logo morphs into its OWN audited
