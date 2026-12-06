@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>世界のフィラー・ライブカウンター壁 · Christopher Studio</title>
+<meta name="description" content="『残らない言葉たち』のカウンター・モデルで、世界のフィラー（なんか・like・那个…）と手話の「ありがとう」が今日何回使われたかをライブ集計する常設の壁。">
+<style>
+:root{
+  --bg:#0A0A0E; --panel:#13131A; --panel2:#181822; --line:rgba(237,232,220,.13);
+  --ink:#EDE8DC; --mut:#9C978C; --acc:#FFB340;
+  --font:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;
+  padding:calc(env(safe-area-inset-top,0px) + 66px) 18px calc(env(safe-area-inset-bottom,0px) + 44px);
+  max-width:1060px;margin:0 auto}
+::selection{background:var(--acc);color:#14100a}
+
+/* ---------- masthead ---------- */
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
+h1{font-size:clamp(27px,5.6vw,44px);font-weight:800;letter-spacing:.01em;line-height:1.22;margin-top:10px}
+.sub{margin-top:12px;color:var(--mut);font-size:15px;max-width:640px}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 13px;border:1px solid var(--line);
+  border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ink);background:var(--panel)}
+.live .dot{width:8px;height:8px;border-radius:50%;background:#FF5A5A;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- hero ---------- */
+.hero{margin-top:26px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:22px;padding:clamp(20px,4.5vw,38px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--acc)}
+.hero-lang{font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--mut)}
+.hero-lead{font-size:clamp(58px,15vw,124px);font-weight:800;line-height:1.08;letter-spacing:.01em;color:var(--acc);
+  margin-top:6px;word-break:keep-all}
+.hero-lead-sub{font-size:clamp(14px,3.4vw,20px);font-weight:700;color:var(--ink);margin-top:2px;letter-spacing:.06em}
+.hero-cast{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink);background:rgba(237,232,220,.05)}
+.chip.lead{border-color:var(--acc);color:var(--acc)}
+.hero-count-label{margin-top:26px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--mut)}
+.hero-count{font-size:clamp(36px,9.4vw,86px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.12;letter-spacing:.005em}
+.hero-rate{font-size:15px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;margin-top:24px}
+.stat{background:var(--panel);padding:13px 16px}
+.stat .v{font-size:clamp(17px,4.4vw,23px);font-weight:800;font-variant-numeric:tabular-nums}
+.stat .l{font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.06em;margin-top:2px}
+.badge{display:inline-block;vertical-align:2px;margin-left:7px;padding:1px 8px;border-radius:999px;font-size:10.5px;
+  font-weight:700;letter-spacing:.08em;border:1px solid var(--acc);color:var(--acc)}
+.hero-note{margin-top:20px;font-size:14px;color:var(--ink);background:rgba(237,232,220,.05);
+  border-left:3px solid var(--acc);padding:12px 16px;border-radius:0 12px 12px 0}
+.hero.swap .hero-anim{animation:rise .45s cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (min-width:720px){.hero-stats{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- wall ---------- */
+.hint{margin:30px 2px 12px;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--mut)}
+.wall{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:720px){.wall{grid-template-columns:repeat(3,1fr)}}
+.tile{appearance:none;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:15px 17px 13px;color:var(--ink);font-family:var(--font);width:100%;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),border-color .18s}
+.tile:active{transform:scale(.97)}
+.tile.on{border-color:var(--tc,#FFB340);box-shadow:0 0 0 1px var(--tc,#FFB340) inset}
+.tile .t-name{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--mut)}
+.tile .t-lead{font-size:27px;font-weight:800;color:var(--tc,#FFB340);line-height:1.25;margin-top:2px;word-break:keep-all}
+.tile .t-count{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:5px}
+.tile .t-daily{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;margin-top:1px}
+.tile .bar{height:5px;border-radius:99px;background:rgba(237,232,220,.09);margin-top:10px;overflow:hidden}
+.tile .bar i{display:block;height:100%;border-radius:99px;background:var(--tc,#FFB340)}
+.tile.sign{border-style:dashed}
+@media (min-width:720px){.tile.sign{grid-column:1/-1}}
+.scale-note{margin-top:12px;font-size:12px;color:var(--mut)}
+
+/* ---------- remembered ---------- */
+.remembered{margin-top:38px;text-align:center;padding:30px 16px;border:1px dashed var(--line);border-radius:22px}
+.rem-num{font-size:clamp(44px,10vw,72px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--mut)}
+.rem-label{font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--mut);margin-top:2px}
+
+/* ---------- model ---------- */
+.model{margin-top:38px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4.5vw,34px)}
+.model h2{font-size:19px;font-weight:800;letter-spacing:.02em}
+.model p{margin-top:12px;font-size:14.5px;color:#CFC9BC}
+.model h3{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--mut);margin-top:24px}
+.sources{list-style:none;margin-top:10px}
+.sources li{font-size:13.5px;color:#CFC9BC;padding:8px 0;border-top:1px solid var(--line)}
+.sources li:first-child{border-top:0}
+.sources b{color:var(--ink)}
+
+/* ---------- footer ---------- */
+footer{margin-top:40px;text-align:center;color:var(--mut)}
+footer .brand{font-size:12px;font-weight:800;letter-spacing:.34em;color:var(--ink)}
+footer .foot-note{font-size:12.5px;margin-top:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker" data-i18n="kicker">『残らない言葉たち』— 常設展示</div>
+  <h1 data-i18n="title">世界のフィラー・ライブカウンター壁</h1>
+  <p class="sub" data-i18n="sub">誰も覚えていない言葉たちが、今日も何十億回と使われている。その数を、出典のある推計モデルでライブ集計する。</p>
+  <div class="live"><span class="dot" aria-hidden="true"></span><span data-i18n="live">ライブ集計中</span></div>
+</header>
+
+<section class="hero" id="hero" aria-label="Featured counter">
+  <div class="hero-anim">
+    <div class="hero-lang" id="heroLang">日本語</div>
+    <div class="hero-lead" id="heroLead">なんか</div>
+    <div class="hero-lead-sub" id="heroLeadSub" hidden></div>
+    <div class="hero-cast" id="heroCast"></div>
+    <div class="hero-count-label" data-i18n="today">今日これまでの使用回数（UTC 0:00から）</div>
+    <div class="hero-count" id="heroCount">0</div>
+    <div class="hero-rate"><span id="heroRate">+0</span><span> </span><span data-i18n="perSec">/ 秒</span></div>
+    <div class="hero-stats" id="heroStats"></div>
+    <p class="hero-note" id="heroNote" hidden></p>
+  </div>
+</section>
+
+<div class="hint" data-i18n="hint">言語をタップすると主役が入れ替わります</div>
+<section class="wall" id="wall" aria-label="All counters"></section>
+<div class="scale-note" data-i18n="scale">バーの長さは対数スケール（10倍ごとに同じ幅）</div>
+
+<section class="remembered">
+  <div class="rem-num">0</div>
+  <div class="rem-label" data-i18n="remembered">覚えられている数</div>
+</section>
+
+<section class="model">
+  <h2 data-i18n="modelH">数え方 — モデルと出典</h2>
+  <p data-i18n="modelBody">1日の使用回数 = 話者数 × 16,000語/日 × 登場する言葉の割合。16,000語は Mehl ら（2007, Science）が実測した「1人が1日に話す語数」、話者数は Ethnologue（2025）の L1+L2 人口です。割合はコーパス実測がある言語はそれを使い、無い言語は最も近い実測値からの推計で、「推計」の印を付けています。カウンターは UTC の今日0時からの経過時間で1日分を按分し、毎フレーム滑らかに増えます。手話だけは別モデル：4言語の使用者数 × 1人1日の「ありがとう」6回（OnePoll, 2023）。</p>
+  <h3 data-i18n="sourcesH">出典</h3>
+  <ul class="sources">
+    <li data-i18n-rich data-i18n="src1"><b>Mehl, Vazire, Ramirez-Esparza, Slatcher &amp; Pennebaker (2007)</b>, “Are Women Really More Talkative Than Men?”, <i>Science</i> 317:82 — 1人1日 約16,000語の実測</li>
+    <li data-i18n-rich data-i18n="src2"><b>Ethnologue (2025)</b> — 話者人口（L1+L2）</li>
+    <li data-i18n-rich data-i18n="src3"><b>Spoken BNC2014 / Love et al. (2017)</b> — 英語 like は全語の1.38%</li>
+    <li data-i18n-rich data-i18n="src4"><b>NIKL（国立国語院）日常会話コーパス研究</b> — 韓国語フィラーは発話の約5%</li>
+    <li data-i18n-rich data-i18n="src5"><b>OnePoll for Josh Cellars (2023)</b> — 「ありがとう」は1人1日 約6回</li>
+    <li data-i18n-rich data-i18n="src6"><b>WFD / 国連</b> — 世界のろう者は7,000万人超、手話は300以上</li>
+  </ul>
+</section>
+
+<footer>
+  <div class="brand">CHRISTOPHER STUDIO</div>
+  <div class="foot-note" data-i18n="foot">『残らない言葉たち』第1話のカウンター・モデルから</div>
+</footer>
+
+<!-- PTR-SNIPPET v1.2 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. -->
+<style>
+#ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
+</style>
+<div id="ptr-ind" aria-hidden="true">引っぱって更新</div>
+<script>
+(function(){
+  var TH=80,startY=null,startX=0,dy=0,tracking=false;
+  var ind=document.getElementById('ptr-ind');
+  var EXCLUDE='canvas,[data-ptr-off]';
+  if(window.__ptrExclude)EXCLUDE+=','+window.__ptrExclude;
+  var ZONE=window.__ptrZone||'';
+  var HARDBLOCK='canvas,input,select,textarea';
+  var STR={ja:['引っぱって更新','はなすと更新'],en:['Pull to refresh','Release to refresh'],ko:['당겨서 새로고침','놓으면 새로고침'],es:['Tira para actualizar','Suelta para actualizar'],fr:['Tirez pour actualiser','Relâchez pour actualiser'],zh:['下拉刷新','松开刷新'],zht:['下拉刷新','放開刷新'],pt:['Puxe para atualizar','Solte para atualizar'],de:['Ziehen zum Aktualisieren','Loslassen zum Aktualisieren'],it:['Tira per aggiornare','Rilascia per aggiornare']};
+  function ptrStr(){try{var l=localStorage.getItem('studio-lang');if(l&&STR[l])return STR[l];}catch(e){}return STR.ja;}
+  ind.textContent=ptrStr()[0];
+  function atTop(){var d=document.scrollingElement||document.documentElement;return (window.scrollY||0)<=0&&d.scrollTop<=0;}
+  function hardReload(){
+    try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+    var u=new URL(location.href);u.searchParams.set('_ptr',Date.now().toString());
+    location.replace(u.toString());
+  }
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){tracking=false;return;}
+    var t=e.target;
+    if(t&&t.closest){
+      if(t.closest(HARDBLOCK)){tracking=false;return;}
+      if(t.closest(EXCLUDE)&&!(ZONE&&t.closest(ZONE))){tracking=false;return;}
+    }
+    if(!atTop()){tracking=false;return;}
+    startY=e.touches[0].clientY;startX=e.touches[0].clientX;dy=0;tracking=true;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!tracking||startY===null)return;
+    var dx=e.touches[0].clientX-startX;dy=e.touches[0].clientY-startY;
+    if(Math.abs(dx)>Math.abs(dy)){ind.style.transform='translate(-50%,-160%)';return;}
+    if(dy>8){
+      ind.style.transition='none';
+      ind.style.transform='translate(-50%,'+Math.min(dy*0.55,76)+'px)';
+      ind.textContent=dy>=TH?ptrStr()[1]:ptrStr()[0];
+    }
+  },{passive:true});
+  function end(){
+    if(!tracking)return;tracking=false;
+    ind.style.transition='transform .18s ease-out';
+    ind.style.transform='translate(-50%,-160%)';
+    if(dy>=TH)hardReload();
+    dy=0;startY=null;
+  }
+  document.addEventListener('touchend',end);
+  document.addEventListener('touchcancel',end);
+})();
+</script>
+<!-- /PTR-SNIPPET v1.2 -->
+
+<!-- LANG-SNIPPET v1 (2026-12-05, Ryuichi order): the global STUDIO language
+     switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
+     pages (portal, BRAIN, PHOTOS, HANDS, NOBEL, COCKTAILS, and every future
+     room). Do not remove. New STUDIO pages include this block before </body>,
+     after the PTR-SNIPPET block.
+     - The language pill is fixed at the TOP-LEFT and never moves on scroll
+       or swipe (position:fixed + safe-area inset, same pattern as the
+       portal's install pill).
+     - Languages: ja / en / ko / es / fr / zh / pt / de. The choice persists
+       in localStorage "studio-lang" (shared across the whole origin, so it
+       follows the reader from room to room). First visit defaults to ja.
+       zht / it values written by the BRAIN/NOBEL in-page selectors are
+       honoured as-is (their tables cover them).
+     - Pages translate themselves: BRAIN/NOBEL through their own
+       __studioSetLang tables; other pages register window.__STUDIO_DICT__
+       ({key: {lang: text}}) + data-i18n attributes, or a page hook
+       window.__STUDIO_APPLY_LANG__(lang). Elements carrying a Japanese
+       secondary line ([lang="ja"] inside a [data-i18n] element, or any
+       [data-ja2] element) are shown only in ja / en modes — the site's
+       designed bilingual presentation — and hidden in the other languages,
+       where the primary line carries the translation.
+     - The back-to-STUDIO pill is fixed at the TOP-LEFT, in the same row
+       as the language pill (its right-hand neighbour), visible in all
+       states, and is omitted only on the portal entrance itself.
+     - If a page's own header starts at the top-left, give it left clearance
+       for the pill (see STUDIO-CHROME.md) so nothing is ever covered. -->
+<style>
+#studio-lang-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-lang-btn:active{transform:scale(.96)}
+#studio-lang-btn svg{flex:none}
+#studio-lang-btn .sl-code{display:none}
+@media (max-width:559px){#studio-lang-btn .sl-name{display:none}#studio-lang-btn .sl-code{display:inline}}
+#studio-lang-menu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:none;flex-direction:column;min-width:176px;padding:6px;border-radius:14px;border:1px solid rgba(237,232,220,.3);background:rgba(14,14,18,.95);box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#studio-lang-menu.open{display:flex}
+#studio-lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#EDE8DC;font:600 13.5px/1.25 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;text-align:left;cursor:pointer;min-height:42px}
+#studio-lang-menu button:hover{background:rgba(237,232,220,.1)}
+#studio-lang-menu button .sl-dot{width:7px;height:7px;border-radius:50%;background:#FFB340;flex:none;visibility:hidden}
+#studio-lang-menu button.on .sl-dot{visibility:visible}
+#studio-back-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 136px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-back-btn:active{transform:scale(.96)}
+#studio-back-btn svg{flex:none}
+@media (max-width:559px){#studio-back-btn{left:calc(env(safe-area-inset-left,0px) + 90px);padding:8px 12px}#studio-back-btn .sl-back-name{display:none}}
+</style>
+<button type="button" id="studio-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 言語">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+  <span class="sl-name">日本語</span><span class="sl-code">JA</span>
+</button>
+<div id="studio-lang-menu" role="listbox" aria-label="Language / 言語"></div>
+<a id="studio-back-btn" href="../" aria-label="Back to Studio">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+  <span class="sl-back-name">STUDIO</span>
+</a>
+<script>
+(function(){
+  var KEY="studio-lang";
+  var LANGS=[
+    {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
+    {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
+    {c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"}
+  ];
+  var EXTRA={zht:"繁體中文",it:"Italiano"};
+  var HTMLLANG={zh:"zh-CN",zht:"zh-TW"};
+  var BACKLABEL={ja:"スタジオに戻る",en:"Back to Studio",ko:"스튜디오로 돌아가기",es:"Volver al Studio",fr:"Retour au Studio",zh:"返回 Studio",zht:"返回 Studio",pt:"Voltar ao Studio",de:"Zurück zum Studio",it:"Torna allo Studio"};
+  function stored(){
+    try{var v=localStorage.getItem(KEY);if(v)return v;}catch(e){}
+    return null;
+  }
+  function getLang(){
+    var v=stored();
+    if(v&&(isMenu(v)||EXTRA[v]))return v;
+    try{localStorage.setItem(KEY,"ja");}catch(e){}
+    return "ja";
+  }
+  function isMenu(c){for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return true;return false;}
+  function nameOf(c){
+    for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return LANGS[i];
+    if(EXTRA[c])return{c:c,n:EXTRA[c],s:c.toUpperCase()};
+    return LANGS[0];
+  }
+  var btn=document.getElementById("studio-lang-btn");
+  var menu=document.getElementById("studio-lang-menu");
+  var back=document.getElementById("studio-back-btn");
+  /* the back pill is omitted on the portal entrance itself */
+  (function(){
+    var seg=location.pathname.split("/").filter(function(x){return x.length>0;});
+    var isRoot=seg.length===0||(seg.length===1&&seg[0]==="index.html");
+    if(isRoot){if(back)back.style.display="none";return;}
+    if(back){
+      var depth=seg.length-(seg[seg.length-1]==="index.html"?1:0);
+      var href="";for(var i=0;i<depth;i++)href+="../";
+      back.setAttribute("href",href||"../");
+    }
+  })();
+  function buildMenu(){
+    if(!menu)return;
+    var cur=getLang(),h="";
+    LANGS.forEach(function(L){
+      h+='<button type="button" role="option" data-lang="'+L.c+'" aria-selected="'+(L.c===cur)+'" class="'+(L.c===cur?"on":"")+'"><span>'+L.n+'</span><span class="sl-dot" aria-hidden="true"></span></button>';
+    });
+    menu.innerHTML=h;
+    Array.prototype.forEach.call(menu.querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));closeMenu();});
+    });
+  }
+  function openMenu(){buildMenu();menu.classList.add("open");btn.setAttribute("aria-expanded","true");}
+  function closeMenu(){if(menu)menu.classList.remove("open");btn.setAttribute("aria-expanded","false");}
+  if(btn)btn.addEventListener("click",function(e){e.stopPropagation();if(menu.classList.contains("open"))closeMenu();else openMenu();});
+  document.addEventListener("click",function(e){if(menu&&menu.classList.contains("open")&&!menu.contains(e.target))closeMenu();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+
+  /* ---- generic dictionary application (pages register __STUDIO_DICT__) ---- */
+  function primaryNodes(el){
+    var out=[];
+    Array.prototype.forEach.call(el.childNodes,function(n){
+      if(n.nodeType===3)out.push(n);
+      else if(n.nodeType===1&&!n.hasAttribute("lang")&&!n.hasAttribute("data-i18n")&&!n.hasAttribute("data-ja2"))out.push.apply(out,primaryNodes(n));
+    });
+    return out;
+  }
+  function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function applyDict(lang){
+    var D=window.__STUDIO_DICT__;if(!D)return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n],[data-i18n-ph],[data-i18n-aria]"),function(el){
+      var key=el.getAttribute("data-i18n"),entry=key?D[key]:null;
+      if(entry&&el.hasAttribute("data-i18n-rich")){
+        /* rich elements (inline <b>/<span> ornaments): the designed
+           bilingual HTML is restored verbatim in ja/en; other languages
+           get the plain translated text. */
+        if(el.__slOrigHTML===undefined)el.__slOrigHTML=el.innerHTML;
+        if(lang==="ja"||lang==="en")el.innerHTML=el.__slOrigHTML;
+        else if(entry[lang])el.innerHTML=escHtml(entry[lang]);
+        entry=null;
+      }
+      if(entry){
+      if(el.__slOrig===undefined){
+        el.__slOrig=primaryNodes(el).map(function(n){return n.nodeValue;});
+      }
+      var nodes=primaryNodes(el);
+      var ja2=el.querySelectorAll('[lang="ja"],[data-ja2]');
+      if(el.hasAttribute("data-i18n-full")&&(lang==="ja"||lang==="en")&&entry[lang]){
+        /* element whose original text exists in only one of ja/en
+           (e.g. a Japanese-only label): use the dictionary value. */
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(lang==="ja"||lang==="en"){
+        nodes.forEach(function(n,i){if(el.__slOrig[i]!==undefined)n.nodeValue=el.__slOrig[i];});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(entry[lang]){
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.display="none";});
+      }
+      }
+      var ph=el.getAttribute("data-i18n-ph");
+      if(ph&&D[ph]){
+        if(el.__slPhOrig===undefined)el.__slPhOrig=el.getAttribute("placeholder")||"";
+        if(D[ph][lang])el.setAttribute("placeholder",D[ph][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("placeholder",el.__slPhOrig);
+      }
+      var ar=el.getAttribute("data-i18n-aria");
+      if(ar&&D[ar]){
+        if(el.__slAriaOrig===undefined)el.__slAriaOrig=el.getAttribute("aria-label")||"";
+        if(D[ar][lang])el.setAttribute("aria-label",D[ar][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("aria-label",el.__slAriaOrig);
+      }
+    });
+    if(D.title&&D.title[lang])document.title=D.title[lang];
+  }
+  var lastApplied=null;
+  function apply(lang){
+    lastApplied=lang;
+    var info=nameOf(lang);
+    if(btn){
+      btn.querySelector(".sl-name").textContent=info.n;
+      btn.querySelector(".sl-code").textContent=info.s;
+    }
+    if(back)back.setAttribute("aria-label",BACKLABEL[lang]||BACKLABEL.en);
+    document.documentElement.lang=HTMLLANG[lang]||lang;
+    window.__studioApplyDict=applyDict;
+    if(typeof window.__studioSetLang==="function"){
+      try{window.__studioSetLang(lang);}catch(e){}
+    }
+    if(typeof window.__STUDIO_APPLY_LANG__==="function"){
+      try{window.__STUDIO_APPLY_LANG__(lang);}catch(e){}
+    }else{
+      applyDict(lang);
+    }
+    try{document.dispatchEvent(new CustomEvent("studio-lang-change",{detail:{lang:lang}}));}catch(e){}
+  }
+  function setLang(l){
+    if(!isMenu(l))l="ja";
+    try{localStorage.setItem(KEY,l);}catch(e){}
+    apply(l);
+  }
+  window.__studioLang=function(){return getLang();};
+  window.__studioSetLangGlobal=setLang;
+  /* sync with in-page selectors (BRAIN / NOBEL) that change <html lang> */
+  if("MutationObserver" in window){
+    new MutationObserver(function(){
+      var l=stored();
+      if(l&&l!==lastApplied&&(isMenu(l)||EXTRA[l]))apply(l);
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  }
+  window.addEventListener("storage",function(e){
+    if(e.key===KEY&&e.newValue&&(isMenu(e.newValue)||EXTRA[e.newValue]))apply(e.newValue);
+  });
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){apply(getLang());});
+  else apply(getLang());
+})();
+</script>
+<!-- /LANG-SNIPPET v1 -->
+
+<script>
+(function(){
+"use strict";
+/* ============ DATA — COUNTER-MODEL.md (forgettable-words) ============
+   daily = speakers x 16,000 words/day x cast share (spoken languages).
+   Sign: users of ASL/JSL/BSL/LSF x 6 thank-yous per person per day.
+   rate = daily / 86400. Counter = daily x (elapsed since 00:00 UTC)/86400. */
+var DATA=[
+ {id:"zh", name:"中文", lead:"那个", cast:["那个","就是","然后","这个","嗯","就是说"],
+  speakers:1138000000, share:2.5, est:true, daily:455200000000, c:"#E5484D"},
+ {id:"en", name:"English", lead:"like", cast:["like","actually","basically","literally","stuff","whatever"],
+  speakers:1528000000, share:1.6, est:false, daily:391168000000, c:"#7FB2E5"},
+ {id:"es", name:"Español", lead:"este", cast:["este","o sea","bueno","tipo","en plan","¿sabes?"],
+  speakers:558000000, share:1.5, est:true, daily:133920000000, c:"#FF7C5C"},
+ {id:"fr", name:"Français", lead:"euh", cast:["euh","en fait","ben","genre","tu vois","quoi"],
+  speakers:310000000, share:2.0, est:true, daily:99200000000, c:"#A78BFA"},
+ {id:"pt", name:"Português", lead:"tipo", cast:["tipo","sabe","então","cara","aí","né"],
+  speakers:264000000, share:1.8, est:true, daily:76032000000, c:"#4CC38A"},
+ {id:"ja", name:"日本語", lead:"なんか", cast:["なんか","とりあえず","すごい","やばい","まじで","エモい"],
+  speakers:126000000, share:2.5, est:true, daily:50400000000, c:"#FFB340"},
+ {id:"de", name:"Deutsch", lead:"halt", cast:["halt","eben","also","quasi","irgendwie","ne"],
+  speakers:134000000, share:2.0, est:true, daily:42880000000, c:"#E8C547"},
+ {id:"ko", name:"한국어", lead:"어", cast:["어","그","뭐","약간","진짜","대박"],
+  speakers:82000000, share:2.5, est:false, daily:32800000000, c:"#F27D9D"},
+ {id:"sign", name:null, lead:"ありがとう", leadSub:"THANK YOU · THANK-YOU · MERCI",
+  cast:["THANK YOU (ASL)","ありがとう (JSL)","THANK-YOU (BSL)","MERCI (LSF)"],
+  speakers:836850, thanks:6, daily:5021100, c:"#8CE8D8"}
+];
+var LOCALE={ja:"ja-JP",en:"en-US",ko:"ko-KR",es:"es-ES",fr:"fr-FR",zh:"zh-CN",pt:"pt-BR",de:"de-DE"};
+var DICT={
+title:{ja:"世界のフィラー・ライブカウンター壁",en:"The Live Filler Counter Wall",ko:"세계의 필러 라이브 카운터 월",es:"El muro de muletillas en vivo",fr:"Le mur des mots de remplissage en direct",zh:"世界填充词实时计数墙",pt:"A parede de vícios de linguagem ao vivo",de:"Die Füllwort-Wand — Live-Zähler"},
+kicker:{ja:"『残らない言葉たち』— 常設展示",en:"From “The Forgettable Words” — a permanent exhibit",ko:"『남지 않는 말들』 상설 전시",es:"De «Las palabras que no quedan» — exposición permanente",fr:"Tiré de « Les mots qui ne restent pas » — exposition permanente",zh:"出自《不会被记住的话》——常设展览",pt:"De “As palavras que não ficam” — exposição permanente",de:"Aus „Die Worte, die nicht bleiben“ — Dauerausstellung"},
+sub:{ja:"誰も覚えていない言葉たちが、今日も何十億回と使われている。その数を、出典のある推計モデルでライブ集計する。",en:"The words nobody remembers are being used billions of times again today. This wall counts them live, with a sourced estimate model.",ko:"아무도 기억하지 않는 말들이 오늘도 수십억 번 쓰이고 있다. 그 수를 출처 있는 추정 모델로 실시간 집계한다.",es:"Las palabras que nadie recuerda se están usando miles de millones de veces hoy también. Este muro las cuenta en vivo con un modelo de estimación documentado.",fr:"Les mots dont personne ne se souvient sont encore prononcés des milliards de fois aujourd'hui. Ce mur les compte en direct, avec un modèle d'estimation sourcé.",zh:"没人记得的词，今天又被使用了数十亿次。这面墙用有出处的估算模型实时计数。",pt:"As palavras de que ninguém se lembra estão sendo usadas bilhões de vezes hoje de novo. Esta parede as conta ao vivo, com um modelo de estimativa documentado.",de:"Die Worte, an die sich niemand erinnert, werden auch heute milliardenfach benutzt. Diese Wand zählt sie live — mit einem belegten Schätzmodell."},
+live:{ja:"ライブ集計中",en:"Counting live",ko:"실시간 집계 중",es:"Contando en vivo",fr:"Comptage en direct",zh:"实时计数中",pt:"Contando ao vivo",de:"Live-Zählung"},
+today:{ja:"今日これまでの使用回数（UTC 0:00から）",en:"Used so far today (since 00:00 UTC)",ko:"오늘 지금까지 사용된 횟수 (UTC 0:00부터)",es:"Usos de hoy hasta ahora (desde las 00:00 UTC)",fr:"Utilisations aujourd'hui (depuis 00:00 UTC)",zh:"今天至今的使用次数（自 UTC 0:00 起）",pt:"Usos de hoje até agora (desde 00:00 UTC)",de:"Heute bisher benutzt (seit 00:00 UTC)"},
+perSec:{ja:"/ 秒",en:"/ sec",ko:"/ 초",es:"/ s",fr:"/ s",zh:"/ 秒",pt:"/ s",de:"/ s"},
+hint:{ja:"言語をタップすると主役が入れ替わります",en:"Tap a language to bring it to the main stage",ko:"언어를 탭하면 주인공이 바뀝니다",es:"Toca un idioma para llevarlo al escenario principal",fr:"Touchez une langue pour la mettre à l'affiche",zh:"点按一种语言，即可将其切换到主舞台",pt:"Toque em um idioma para levá-lo ao palco principal",de:"Tippe auf eine Sprache, um sie auf die Hauptbühne zu holen"},
+scale:{ja:"バーの長さは対数スケール（10倍ごとに同じ幅）",en:"Bars use a log scale (each equal step = ×10)",ko:"막대 길이는 로그 스케일 (한 칸 = 10배)",es:"Las barras usan escala logarítmica (cada paso igual = ×10)",fr:"Barres en échelle logarithmique (chaque pas égal = ×10)",zh:"柱条为对数刻度（每等距一步 = ×10）",pt:"As barras usam escala logarítmica (cada passo igual = ×10)",de:"Balken in logarithmischer Skala (jeder gleiche Schritt = ×10)"},
+remembered:{ja:"覚えられている数",en:"Times remembered",ko:"기억된 횟수",es:"Veces recordadas",fr:"Fois retenues",zh:"被记住的次数",pt:"Vezes lembradas",de:"Mal erinnert"},
+dailyL:{ja:"1日の合計（推計）",en:"Total per day (estimate)",ko:"하루 총합 (추정)",es:"Total por día (estimación)",fr:"Total par jour (estimation)",zh:"每日总计（估算）",pt:"Total por dia (estimativa)",de:"Gesamt pro Tag (Schätzung)"},
+rateL:{ja:"毎秒の増加",en:"Rising per second",ko:"초당 증가",es:"Aumento por segundo",fr:"Hausse par seconde",zh:"每秒增加",pt:"Aumento por segundo",de:"Zuwachs pro Sekunde"},
+speakersL:{ja:"話者数",en:"Speakers",ko:"화자 수",es:"Hablantes",fr:"Locuteurs",zh:"使用者人数",pt:"Falantes",de:"Sprecher"},
+shareL:{ja:"全ての言葉に占める割合",en:"Share of all words spoken",ko:"전체 말에서 차지하는 비율",es:"Parte de todas las palabras",fr:"Part de tous les mots prononcés",zh:"占全部话语的比例",pt:"Parcela de todas as palavras",de:"Anteil an allen gesprochenen Wörtern"},
+est:{ja:"推計",en:"estimate",ko:"추정",es:"estimación",fr:"estimation",zh:"估算",pt:"estimativa",de:"Schätzung"},
+usersL:{ja:"使用者数（4つの手話）",en:"Users (four sign languages)",ko:"사용자 수 (수어 4개)",es:"Usuarios (cuatro lenguas de señas)",fr:"Utilisateurs (quatre langues des signes)",zh:"使用者人数（四种手语）",pt:"Usuários (quatro línguas de sinais)",de:"Nutzer (vier Gebärdensprachen)"},
+thanksL:{ja:"1人1日の「ありがとう」",en:"“Thank you”s per person per day",ko:"1인 1일 “고마워” 횟수",es:"«Gracias» por persona y día",fr:"« Merci » par personne et par jour",zh:"每人每天的“谢谢”",pt:"“Obrigados” por pessoa por dia",de:"„Danke“ pro Person und Tag"},
+signName:{ja:"手話（4言語）",en:"Sign languages (4)",ko:"수어 (4개)",es:"Lenguas de señas (4)",fr:"Langues des signes (4)",zh:"手语（四种）",pt:"Línguas de sinais (4)",de:"Gebärdensprachen (4)"},
+signNote:{ja:"手話は「言葉の数」では数えません。このカウンターは4つの手話の「ありがとう」そのものを数えています。話し言葉のカウンターが毎秒数十万〜数百万なのに対し、こちらは毎秒58回。その落差は計算ミスではなく、この展示の要点です。",en:"Sign is not counted in words. This counter counts “thank you” itself, in four sign languages. The spoken counters run at hundreds of thousands to millions per second; this one runs at 58 per second. That gap is not a modelling error — it is the point of this exhibit.",ko:"수어는 '말의 수'로 세지 않습니다. 이 카운터는 네 가지 수어의 '고마워' 그 자체를 셉니다. 말 카운터가 초당 수십만~수백만인 데 비해 이쪽은 초당 58회. 그 차이는 계산 실수가 아니라 이 전시의 요점입니다.",es:"La lengua de señas no se cuenta en palabras. Este contador cuenta el «gracias» en sí, en cuatro lenguas de señas. Los contadores hablados van de cientos de miles a millones por segundo; este va a 58 por segundo. Esa diferencia no es un error del modelo: es el sentido de esta exposición.",fr:"La langue des signes ne se compte pas en mots. Ce compteur compte le « merci » lui-même, dans quatre langues des signes. Les compteurs parlés tournent à des centaines de milliers, voire des millions par seconde ; celui-ci tourne à 58 par seconde. Cet écart n'est pas une erreur de modèle — c'est le propos de cette exposition.",zh:"手语不按“词数”计。这个计数器数的是四种手语中“谢谢”本身。口语计数器每秒数十万到数百万，而这个每秒58次。这个落差不是模型错误——正是本展览的要点。",pt:"A língua de sinais não se conta em palavras. Este contador conta o próprio “obrigado”, em quatro línguas de sinais. Os contadores falados rodam de centenas de milhares a milhões por segundo; este roda a 58 por segundo. Essa diferença não é um erro do modelo — é o ponto desta exposição.",de:"Gebärdensprache wird nicht in Wörtern gezählt. Dieser Zähler zählt das „Danke“ selbst — in vier Gebärdensprachen. Die gesprochenen Zähler laufen mit Hunderttausenden bis Millionen pro Sekunde; dieser mit 58 pro Sekunde. Dieser Abstand ist kein Modellfehler — er ist der Punkt dieser Ausstellung."},
+modelH:{ja:"数え方 — モデルと出典",en:"How this is counted — model & sources",ko:"세는 법 — 모델과 출처",es:"Cómo se cuenta — modelo y fuentes",fr:"Comment c'est compté — modèle et sources",zh:"计数方法——模型与出处",pt:"Como se conta — modelo e fontes",de:"Wie gezählt wird — Modell & Quellen"},
+modelBody:{ja:"1日の使用回数 = 話者数 × 16,000語/日 × 登場する言葉の割合。16,000語は Mehl ら（2007, Science）が実測した「1人が1日に話す語数」、話者数は Ethnologue（2025）の L1+L2 人口です。割合はコーパス実測がある言語はそれを使い、無い言語は最も近い実測値からの推計で、「推計」の印を付けています。カウンターは UTC の今日0時からの経過時間で1日分を按分し、毎フレーム滑らかに増えます。手話だけは別モデル：4言語の使用者数 × 1人1日の「ありがとう」6回（OnePoll, 2023）。",en:"Daily uses = speakers × 16,000 words/day × the cast words' share of speech. The 16,000 comes from Mehl et al. (2007, Science), who measured how many words a person speaks per day; speaker counts are Ethnologue (2025) L1+L2 populations. Where a corpus measurement exists for the share, it is used; where it does not, the share is an estimate from the closest measured analogue and is flagged “estimate”. Each counter prorates the daily total by the time elapsed since 00:00 UTC and rises smoothly, frame by frame. Sign uses a different model: users of the four languages × 6 thank-yous per person per day (OnePoll, 2023).",ko:"하루 사용 횟수 = 화자 수 × 하루 16,000단어 × 등장하는 말들의 비율. 16,000단어는 Mehl 등(2007, Science)이 실측한 '한 사람이 하루에 말하는 단어 수', 화자 수는 Ethnologue(2025)의 L1+L2 인구입니다. 비율은 코퍼스 실측이 있는 언어는 그것을 쓰고, 없는 언어는 가장 가까운 실측값에서 추정한 값에 '추정' 표시를 붙였습니다. 카운터는 UTC 오늘 0시부터의 경과 시간으로 하루 분량을 나누어 매 프레임 부드럽게 오릅니다. 수어만 다른 모델: 네 언어의 사용자 수 × 1인 1일 '고마워' 6회(OnePoll, 2023).",es:"Usos por día = hablantes × 16.000 palabras/día × la parte de las palabras protagonistas. Las 16.000 vienen de Mehl et al. (2007, Science), que midieron cuántas palabras dice una persona al día; los hablantes son poblaciones L1+L2 de Ethnologue (2025). Cuando existe una medición de corpus para la parte, se usa; cuando no, es una estimación desde el análogo medido más cercano y lleva la marca «estimación». Cada contador prorratea el total diario según el tiempo pasado desde las 00:00 UTC y sube suavemente, fotograma a fotograma. Las señas usan otro modelo: usuarios de las cuatro lenguas × 6 «gracias» por persona y día (OnePoll, 2023).",fr:"Utilisations par jour = locuteurs × 16 000 mots/jour × la part des mots comptés. Les 16 000 viennent de Mehl et al. (2007, Science), qui ont mesuré le nombre de mots prononcés par jour ; les effectifs sont les populations L1+L2 d'Ethnologue (2025). Quand une mesure de corpus existe pour la part, elle est utilisée ; sinon, c'est une estimation d'après l'analogue mesuré le plus proche, signalée « estimation ». Chaque compteur répartit le total du jour selon le temps écoulé depuis 00:00 UTC et monte en douceur, image par image. Les langues des signes suivent un autre modèle : utilisateurs des quatre langues × 6 « merci » par personne et par jour (OnePoll, 2023).",zh:"每日使用次数 = 使用者人数 × 每天16,000词 × 所数词语的占比。16,000词来自 Mehl 等人（2007, Science）实测的“每人每天说出的词数”；人数为 Ethnologue（2025）的 L1+L2 人口。占比有语料库实测的语言采用实测值；没有的语言则由最接近的实测值推算，并标注“估算”。每个计数器按 UTC 今日0点以来经过的时间对每日总量进行按分，并逐帧平滑增长。手语采用不同模型：四种语言的使用者人数 × 每人每天6次“谢谢”（OnePoll, 2023）。",pt:"Usos por dia = falantes × 16.000 palavras/dia × a parcela das palavras contadas. As 16.000 vêm de Mehl et al. (2007, Science), que mediram quantas palavras uma pessoa fala por dia; os falantes são populações L1+L2 do Ethnologue (2025). Quando há medição de corpus para a parcela, ela é usada; quando não há, é uma estimativa a partir do análogo medido mais próximo, marcada como «estimativa». Cada contador rateia o total diário pelo tempo decorrido desde 00:00 UTC e sobe suavemente, quadro a quadro. As línguas de sinais usam outro modelo: usuários das quatro línguas × 6 “obrigados” por pessoa por dia (OnePoll, 2023).",de:"Nutzung pro Tag = Sprecher × 16.000 Wörter/Tag × Anteil der gezählten Worte. Die 16.000 stammen von Mehl et al. (2007, Science), die gemessen haben, wie viele Wörter ein Mensch pro Tag spricht; die Sprecherzahlen sind L1+L2-Bevölkerungen aus Ethnologue (2025). Wo es eine Korpusmessung für den Anteil gibt, wird sie verwendet; wo nicht, ist er eine Schätzung aus dem nächsten gemessenen Analogon und als „Schätzung“ markiert. Jeder Zähler teilt die Tagesmenge nach der seit 00:00 UTC verstrichenen Zeit und steigt gleichmäßig, Bild für Bild. Gebärdensprache nutzt ein anderes Modell: Nutzer der vier Sprachen × 6 „Danke“ pro Person und Tag (OnePoll, 2023)."},
+sourcesH:{ja:"出典",en:"Sources",ko:"출처",es:"Fuentes",fr:"Sources",zh:"出处",pt:"Fontes",de:"Quellen"},
+foot:{ja:"『残らない言葉たち』第1話のカウンター・モデルから",en:"From the counter model of “The Forgettable Words”, episode 1",ko:"『남지 않는 말들』 1화의 카운터 모델에서",es:"Del modelo de contador de «Las palabras que no quedan», episodio 1",fr:"D'après le modèle de compteur des « Mots qui ne restent pas », épisode 1",zh:"出自《不会被记住的话》第1集的计数模型",pt:"Do modelo de contador de “As palavras que não ficam”, episódio 1",de:"Aus dem Zählermodell von „Die Worte, die nicht bleiben“, Folge 1"}
+};
+/* source lines keep their designed markup (names/citations); only the
+   trailing descriptor is translated, via the snippet's rich mechanism —
+   handled here by storing full HTML per language. */
+var SRCHTML={
+src1:{ja:"<b>Mehl, Vazire, Ramirez-Esparza, Slatcher &amp; Pennebaker (2007)</b>, “Are Women Really More Talkative Than Men?”, <i>Science</i> 317:82 — 1人1日 約16,000語の実測",en:"<b>Mehl, Vazire, Ramirez-Esparza, Slatcher &amp; Pennebaker (2007)</b>, “Are Women Really More Talkative Than Men?”, <i>Science</i> 317:82 — measured ≈16,000 words spoken per person per day",ko:"<b>Mehl, Vazire, Ramirez-Esparza, Slatcher &amp; Pennebaker (2007)</b>, “Are Women Really More Talkative Than Men?”, <i>Science</i> 317:82 — 1인 1일 약 16,000단어 실측",es:"<b>Mehl, Vazire, Ramirez-Esparza, Slatcher &amp; Pennebaker (2007)</b>, “Are Women Really More Talkative Than Men?”, <i>Science</i> 317:82 — medición de ≈16.000 palabras por persona y día",fr:"<b>Mehl, Vazire, Ramirez-Esparza, Slatcher &amp; Pennebaker (2007)</b>, “Are Women Really More Talkative Than Men?”, <i>Science</i> 317:82 — mesure d'environ 16 000 mots par personne et par jour",zh:"<b>Mehl, Vazire, Ramirez-Esparza, Slatcher &amp; Pennebaker (2007)</b>, “Are Women Really More Talkative Than Men?”, <i>Science</i> 317:82 — 实测每人每天约16,000词",pt:"<b>Mehl, Vazire, Ramirez-Esparza, Slatcher &amp; Pennebaker (2007)</b>, “Are Women Really More Talkative Than Men?”, <i>Science</i> 317:82 — medição de ≈16.000 palavras por pessoa por dia",de:"<b>Mehl, Vazire, Ramirez-Esparza, Slatcher &amp; Pennebaker (2007)</b>, “Are Women Really More Talkative Than Men?”, <i>Science</i> 317:82 — gemessene ≈16.000 Wörter pro Person und Tag"},
+src2:{ja:"<b>Ethnologue (2025)</b> — 話者人口（L1+L2）",en:"<b>Ethnologue (2025)</b> — speaker populations (L1+L2)",ko:"<b>Ethnologue (2025)</b> — 화자 인구 (L1+L2)",es:"<b>Ethnologue (2025)</b> — poblaciones de hablantes (L1+L2)",fr:"<b>Ethnologue (2025)</b> — populations de locuteurs (L1+L2)",zh:"<b>Ethnologue (2025)</b> — 使用者人口（L1+L2）",pt:"<b>Ethnologue (2025)</b> — populações de falantes (L1+L2)",de:"<b>Ethnologue (2025)</b> — Sprecherbevölkerungen (L1+L2)"},
+src3:{ja:"<b>Spoken BNC2014 / Love et al. (2017)</b> — 英語 like は全語の1.38%",en:"<b>Spoken BNC2014 / Love et al. (2017)</b> — English “like” = 1.38% of all words",ko:"<b>Spoken BNC2014 / Love et al. (2017)</b> — 영어 like는 전체 단어의 1.38%",es:"<b>Spoken BNC2014 / Love et al. (2017)</b> — el «like» inglés = 1,38 % de todas las palabras",fr:"<b>Spoken BNC2014 / Love et al. (2017)</b> — le « like » anglais = 1,38 % de tous les mots",zh:"<b>Spoken BNC2014 / Love et al. (2017)</b> — 英语“like”占全部词语的1.38%",pt:"<b>Spoken BNC2014 / Love et al. (2017)</b> — o “like” inglês = 1,38% de todas as palavras",de:"<b>Spoken BNC2014 / Love et al. (2017)</b> — englisches „like“ = 1,38 % aller Wörter"},
+src4:{ja:"<b>NIKL（国立国語院）日常会話コーパス研究</b> — 韓国語フィラーは発話の約5%",en:"<b>NIKL daily-conversation corpus study</b> — Korean fillers ≈5% of discourse",ko:"<b>국립국어원 일상 대화 말뭉치 연구</b> — 한국어 필러는 담화의 약 5%",es:"<b>Estudio del corpus de conversación diaria del NIKL</b> — las muletillas coreanas ≈5 % del discurso",fr:"<b>Étude du corpus de conversation quotidienne du NIKL</b> — les hésitations coréennes ≈5 % du discours",zh:"<b>NIKL 日常会话语料库研究</b> — 韩语填充词约占话语的5%",pt:"<b>Estudo do corpus de conversação diária do NIKL</b> — os preenchimentos coreanos ≈5% do discurso",de:"<b>NIKL-Korpusstudie zur Alltagskonversation</b> — koreanische Füllwörter ≈5 % des Diskurses"},
+src5:{ja:"<b>OnePoll for Josh Cellars (2023)</b> — 「ありがとう」は1人1日 約6回",en:"<b>OnePoll for Josh Cellars (2023)</b> — “thank you” ≈6 times per person per day",ko:"<b>OnePoll for Josh Cellars (2023)</b> — '고마워'는 1인 1일 약 6회",es:"<b>OnePoll para Josh Cellars (2023)</b> — «gracias» ≈6 veces por persona y día",fr:"<b>OnePoll pour Josh Cellars (2023)</b> — « merci » ≈6 fois par personne et par jour",zh:"<b>OnePoll for Josh Cellars (2023)</b> — “谢谢”每人每天约6次",pt:"<b>OnePoll para Josh Cellars (2023)</b> — “obrigado” ≈6 vezes por pessoa por dia",de:"<b>OnePoll für Josh Cellars (2023)</b> — „Danke“ ≈6-mal pro Person und Tag"},
+src6:{ja:"<b>WFD / 国連</b> — 世界のろう者は7,000万人超、手話は300以上",en:"<b>WFD / United Nations</b> — 70M+ deaf people worldwide, 300+ sign languages",ko:"<b>WFD / 유엔</b> — 전 세계 농인은 7,000만 명 이상, 수어는 300개 이상",es:"<b>WFD / Naciones Unidas</b> — más de 70 millones de personas sordas, más de 300 lenguas de señas",fr:"<b>WFD / Nations unies</b> — plus de 70 millions de personnes sourdes, plus de 300 langues des signes",zh:"<b>WFD / 联合国</b> — 全球聋人超过7,000万，手语超过300种",pt:"<b>WFD / Nações Unidas</b> — mais de 70 milhões de pessoas surdas, mais de 300 línguas de sinais",de:"<b>WFD / Vereinte Nationen</b> — über 70 Mio. gehörlose Menschen weltweit, über 300 Gebärdensprachen"}
+};
+
+var lang="ja";
+var fmt=null, fmtRate=null;
+function setFormatters(){
+  fmt=new Intl.NumberFormat(LOCALE[lang]||"ja-JP",{maximumFractionDigits:0});
+  fmtRate=new Intl.NumberFormat(LOCALE[lang]||"ja-JP",{maximumFractionDigits:1});
+}
+function T(key){var e=DICT[key];return (e&&(e[lang]||e.ja))||"";}
+function nameOf(d){return d.id==="sign"?T("signName"):d.name;}
+function rateOf(d){return d.daily/86400;}
+function elapsedUTC(){var n=new Date();
+  return n.getUTCHours()*3600+n.getUTCMinutes()*60+n.getUTCSeconds()+n.getMilliseconds()/1000;}
+function valueNow(d){return d.daily*elapsedUTC()/86400;}
+
+/* ---------- hero ---------- */
+var heroId=null;
+var heroEl=document.getElementById("hero"),
+    hLang=document.getElementById("heroLang"), hLead=document.getElementById("heroLead"),
+    hLeadSub=document.getElementById("heroLeadSub"), hCast=document.getElementById("heroCast"),
+    hCount=document.getElementById("heroCount"), hRate=document.getElementById("heroRate"),
+    hStats=document.getElementById("heroStats"), hNote=document.getElementById("heroNote");
+function statHTML(v,l){return '<div class="stat"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>';}
+function renderHero(){
+  var d=null,i; for(i=0;i<DATA.length;i++)if(DATA[i].id===heroId)d=DATA[i];
+  if(!d)return;
+  heroEl.style.setProperty("--acc",d.c);
+  hLang.textContent=nameOf(d);
+  hLead.textContent=d.lead;
+  if(d.leadSub){hLeadSub.textContent=d.leadSub;hLeadSub.hidden=false;}else hLeadSub.hidden=true;
+  hCast.innerHTML=d.cast.map(function(w,i){
+    return '<span class="chip'+(i===0?" lead":"")+'">'+w+'</span>';}).join("");
+  var rate=rateOf(d);
+  hRate.textContent="+"+(d.id==="sign"?fmtRate.format(rate):fmt.format(Math.round(rate)));
+  var s="";
+  if(d.id==="sign"){
+    s+=statHTML(fmt.format(d.speakers),T("usersL"));
+    s+=statHTML(fmt.format(d.thanks),T("thanksL"));
+  }else{
+    s+=statHTML(fmt.format(d.speakers),T("speakersL"));
+    s+=statHTML(fmtRate.format(d.share)+" %"+(d.est?'<span class="badge">'+T("est")+'</span>':""),T("shareL"));
+  }
+  s+=statHTML(fmt.format(d.daily),T("dailyL"));
+  s+=statHTML(fmt.format(Math.round(rate)),T("rateL"));
+  hStats.innerHTML=s;
+  if(d.id==="sign"){hNote.textContent=T("signNote");hNote.hidden=false;}
+  else hNote.hidden=true;
+  Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(t){
+    t.classList.toggle("on",t.getAttribute("data-id")===heroId);});
+}
+function setHero(id,anim){
+  heroId=id; renderHero();
+  if(anim){heroEl.classList.remove("swap");void heroEl.offsetWidth;heroEl.classList.add("swap");}
+}
+
+/* ---------- wall ---------- */
+setFormatters();
+var wall=document.getElementById("wall"), tileCounts={};
+(function buildWall(){
+  var LOGMIN=6, LOGMAX=12;
+  DATA.forEach(function(d){
+    var b=document.createElement("button");
+    b.type="button"; b.className="tile"+(d.id==="sign"?" sign":"");
+    b.setAttribute("data-id",d.id); b.style.setProperty("--tc",d.c);
+    var w=Math.max(4,Math.min(100,(Math.log10(d.daily)-LOGMIN)/(LOGMAX-LOGMIN)*100));
+    b.innerHTML='<div class="t-name"></div><div class="t-lead"></div>'+
+      '<div class="t-count">0</div><div class="t-daily"></div>'+
+      '<div class="bar"><i style="width:'+w.toFixed(1)+'%"></i></div>';
+    b.querySelector(".t-name").textContent=nameOf(d);
+    b.querySelector(".t-lead").textContent=d.lead;
+    b.querySelector(".t-daily").textContent=fmt.format(d.daily)+" "+T("dailyL");
+    b.addEventListener("click",function(){setHero(d.id,true);
+      heroEl.scrollIntoView({behavior:"smooth",block:"start"});});
+    wall.appendChild(b);
+    tileCounts[d.id]=b.querySelector(".t-count");
+  });
+})();
+/* tile daily line is re-rendered on language change (label differs) */
+function renderTileDaily(){
+  Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(t){
+    var id=t.getAttribute("data-id"),d=null,i;
+    for(i=0;i<DATA.length;i++)if(DATA[i].id===id)d=DATA[i];
+    t.querySelector(".t-name").textContent=nameOf(d);
+    t.querySelector(".t-daily").textContent=fmt.format(d.daily)+" "+T("dailyL");
+  });
+}
+
+/* ---------- counters ---------- */
+var lastHeroStr="", lastTileStr={};
+function tick(){
+  var e=elapsedUTC();
+  DATA.forEach(function(d){
+    var s=fmt.format(Math.floor(d.daily*e/86400));
+    if(lastTileStr[d.id]!==s){lastTileStr[d.id]=s;tileCounts[d.id].textContent=s;}
+    if(d.id===heroId&&lastHeroStr!==s){lastHeroStr=s;hCount.textContent=s;}
+  });
+  requestAnimationFrame(tick);
+}
+
+/* ---------- language ---------- */
+function applyLang(l){
+  lang=LOCALE[l]?l:"ja";
+  setFormatters();
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");
+    if(SRCHTML[k]){el.innerHTML=SRCHTML[k][lang]||SRCHTML[k].ja;return;}
+    var v=T(k); if(v)el.textContent=v;
+  });
+  document.title=T("title")+" · Christopher Studio";
+  lastHeroStr=""; lastTileStr={};
+  renderTileDaily(); renderHero();
+}
+window.__STUDIO_APPLY_LANG__=applyLang;
+
+/* init: hero follows the UI language when it is one of the eight */
+setFormatters();
+var initLang="ja";
+try{var sl=localStorage.getItem("studio-lang");if(sl&&LOCALE[sl])initLang=sl;}catch(e){}
+lang=initLang; setFormatters(); renderTileDaily();
+setHero(DATA.some(function(d){return d.id===initLang;})?initLang:"ja",false);
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
