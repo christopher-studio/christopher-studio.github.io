@@ -802,8 +802,12 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 @keyframes libArmGrow { from { stroke-dashoffset: 32; opacity: 0.3; } to { stroke-dashoffset: 0; opacity: 1; } }
 </style>
 <style id="studio-chrome-fix">
-@media (min-width:560px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 240px)}}
-@media (max-width:559px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 128px)}}
+/* BN-625 (2026-12-07): reserve the top-right corner for the fixed BGM disc
+   (top:10-56 / right:12-58) — the signbar's right end (language select) pads
+   clear of it, and at phone width the wordmark tightens so its last letters
+   never run under the disc. */
+@media (min-width:560px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 240px);padding-right:calc(clamp(20px,4.5vw,54px) + 48px)}}
+@media (max-width:559px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 128px)}.sign-name{font-size:12px;letter-spacing:.02em}}
 </style>
 <!-- STUDIO MOTION v1 (2026-12-06): shared transition vocabulary — source of
      record: studio-portal-src/MOTION-SNIPPET.html -->
