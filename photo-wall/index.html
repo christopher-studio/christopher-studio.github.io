@@ -52,8 +52,10 @@
   /* ---------- fixed chrome ---------- */
   .progress{position:fixed; top:0; left:0; height:3px; width:100%; z-index:120;
     transform-origin:0 50%; transform:scaleX(0); background:var(--accent);}
+  /* BN-625: right padding 80px reserves the top-right corner for the fixed
+     BGM disc (top:10-56 / right:12-58) so the menu button never slides under it. */
   nav{position:fixed; top:0; left:0; right:0; z-index:110; display:flex;
-    justify-content:space-between; align-items:center; padding:18px 22px;
+    justify-content:space-between; align-items:center; padding:18px 80px 18px 22px;
     mix-blend-mode:difference; color:#fff; pointer-events:none;}
   /* the nav veil: a frosted paper strip under the fixed chrome. Text
      scrolling beneath the brand line fades and blurs out before it can
@@ -797,7 +799,7 @@
   .lb-btn:hover{background:rgba(255,255,255,.24);}
   .lb-btn:active{transform:translateY(-50%) scale(.94);}
   .lb-prev{left:16px;} .lb-next{right:16px;}
-  .lb-close{top:20px; right:20px; transform:none;}
+  .lb-close{top:20px; right:84px; transform:none;}
   .lb-close:active{transform:scale(.94);}
 
   @media (prefers-reduced-motion: reduce){

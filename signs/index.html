@@ -270,8 +270,11 @@ body{padding-top:0}
 }
 </style>
 <style id="studio-chrome-fix">
-@media (min-width:560px){.topbar{padding-left:264px}}
-@media (max-width:559px){.topbar{padding-left:148px}}
+/* BN-625 (2026-12-07): padding-right reserves the top-right corner for the
+   fixed BGM disc (top:10-56 / right:12-58). The topbar row is exactly full,
+   so the search field gives back width instead of the row wrapping. */
+@media (min-width:560px){.topbar{padding-left:264px;padding-right:56px}.navsearch{flex-basis:120px}}
+@media (max-width:559px){.topbar{padding-left:148px;padding-right:70px}.brand{font-size:17px;letter-spacing:0;flex:none;white-space:nowrap}.brand .e{font-size:9.5px;letter-spacing:.08em}}
 </style>
 <!-- STUDIO MOTION v1 (2026-12-06): shared transition vocabulary — source of
      record: studio-portal-src/MOTION-SNIPPET.html -->
