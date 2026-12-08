@@ -199,6 +199,37 @@ body.mk-lock{overflow:hidden}
 .varreq-row button{flex:0 0 auto;border:1px solid var(--gold);border-radius:999px;padding:9px 16px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--gold2);background:transparent;cursor:pointer;font-family:inherit}
 .varreq-row button:active{background:#2A2114}
 .varreq-msg{font-size:12.5px;color:var(--gold2);margin-top:8px;line-height:1.5}
+/* ---- free-form cocktail request (copy-to-chat delivery, 2026-12-08) ---- */
+.ckfree{margin:18px auto 0;max-width:560px;padding:0 4px}
+.ckfree-box{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px 15px;text-align:left}
+.ckfree-title{font-size:11px;letter-spacing:.26em;color:var(--gold);font-weight:700}
+.ckfree-lead{font-size:12.5px;color:var(--faint);line-height:1.6;margin-top:8px}
+.ckfree-form{display:flex;flex-direction:column;margin-top:4px}
+.ckfree-lab{font-size:10.5px;letter-spacing:.2em;color:var(--gold2);font-weight:700;margin:10px 0 5px}
+.ckfree-form input{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;background:#171310;color:var(--cream);font-family:inherit;width:100%;box-sizing:border-box}
+.ckfree-form input::placeholder{color:var(--faint)}
+.ckfree-add{margin-top:14px;border:1px solid var(--gold);border-radius:999px;padding:11px 20px;font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#171310;background:var(--gold);cursor:pointer;font-family:inherit}
+.ckfree-add:active{transform:scale(.97)}
+.ckfree-msg{font-size:13px;line-height:1.55;color:var(--gold2);margin-top:11px}
+.ckfree-openbtn{margin-top:9px;font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 13px;border:1px solid #5A4A28;color:var(--gold2);background:#171310;cursor:pointer;font-family:inherit}
+.ckfree-openbtn:active{background:#2A2114}
+.ckfree-list{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+.ckfrow{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:#171310;padding:9px 11px;margin-top:8px}
+.ckfrow-main{flex:1;min-width:0}
+.ckfrow-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ckfrow-name{font-size:13.5px;font-weight:700;color:var(--cream)}
+.ckfrow-badge{font-size:10px;letter-spacing:.1em;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid #5A4A28;color:var(--gold2);white-space:nowrap}
+.ckfrow-badge.added{border-color:var(--gold);background:var(--gold);color:#171310}
+.ckfrow-sub{font-size:12px;color:var(--faint);line-height:1.55;margin-top:3px}
+.ckfrow-open{flex:0 0 auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:6px 12px;border:1px solid var(--gold);color:var(--gold2);background:transparent;cursor:pointer;font-family:inherit}
+.ckfrow-open:active{background:#2A2114}
+.ckfrow-del{flex:0 0 auto;border:1px solid var(--line);background:none;color:var(--dim);border-radius:999px;width:26px;height:26px;font-size:13px;line-height:1;cursor:pointer;font-family:inherit;padding:0}
+.ckfree-copy{display:inline-flex;align-items:center;border:1px solid var(--gold);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold2);background:none;cursor:pointer;font-family:inherit}
+.ckfree-copy:active{background:#2A2114}
+.ckfree-copy.off{opacity:.45;pointer-events:none}
+.ckfree-copied{font-size:12.5px;color:var(--gold2);margin-top:9px;line-height:1.55}
+.ckfree-text{width:100%;box-sizing:border-box;margin-top:9px;border:1px solid var(--line);border-radius:10px;background:#171310;color:var(--cream);font-family:inherit;font-size:12.5px;line-height:1.6;padding:10px 12px}
+.ckfree-empty{font-size:12.5px;color:var(--faint);line-height:1.55;margin-top:8px}
 .hidden{display:none!important}
 @media (max-width:420px){ .drink{width:92px} .iitem{width:80px} }
 </style>
@@ -239,6 +270,31 @@ body.mk-lock{overflow:hidden}
       <div class="ckreq-actions"><a class="ckreq-send" id="ckreq-send" href="#" target="_blank" rel="noopener"></a><button class="ckreq-clear" id="ckreq-clear" type="button"></button></div>
     </div>
   </section>
+<section class="ckfree" id="ckfree">
+<div class="ckfree-box">
+<div class="ckfree-title" id="ckfree-title"></div>
+<p class="ckfree-lead" id="ckfree-lead"></p>
+<form class="ckfree-form" id="ckfree-form" autocomplete="off">
+<label class="ckfree-lab" id="ckfree-lab-name" for="ckfree-name"></label>
+<input id="ckfree-name" type="text" enterkeyhint="next">
+<label class="ckfree-lab" id="ckfree-lab-ing" for="ckfree-ing"></label>
+<input id="ckfree-ing" type="text" enterkeyhint="next">
+<label class="ckfree-lab" id="ckfree-lab-mood" for="ckfree-mood"></label>
+<input id="ckfree-mood" type="text" enterkeyhint="done">
+<button class="ckfree-add" id="ckfree-add" type="submit"></button>
+</form>
+<p class="ckfree-msg" id="ckfree-msg" hidden></p>
+<button class="ckfree-openbtn" id="ckfree-open" type="button" hidden></button>
+<div class="ckfree-list" id="ckfree-list">
+<div class="ckreq-head"><span class="ckreq-title" id="ckfree-listtitle"></span><span class="ckreq-count" id="ckfree-count"></span></div>
+<div id="ckfree-items"></div>
+<p class="ckreq-note" id="ckfree-note"></p>
+<div class="ckreq-actions"><button class="ckfree-copy" id="ckfree-copy" type="button"></button><button class="ckreq-clear" id="ckfree-clear" type="button"></button></div>
+<p class="ckfree-copied" id="ckfree-copied" hidden></p>
+<textarea class="ckfree-text" id="ckfree-text" readonly hidden rows="7"></textarea>
+</div>
+</div>
+</section>
   <nav class="nav">
     <button id="nav-bar" class="on" type="button" data-i18n="theBar">THE BAR</button>
     <button id="nav-index" type="button" data-i18n="theIndex">THE INDEX</button>
@@ -2530,6 +2586,159 @@ if(window.MutationObserver){
   mo.observe(document.body, {childList:true, subtree:true});
 }
 renderReq();
+})();
+</script>
+<script>
+/* COCKTAILS free-form request (2026-12-08): name a drink the shelf does
+not have, with optional ingredients / mood. Kept on this device only
+(localStorage). A static page cannot send anything by itself, so the
+delivery is honest: the copy button composes the request text and
+copies it; the reader pastes it into their chat with Muse.
+Arrived requests enter the priority queue of the auto-add pipeline.
+Every entry's status is re-checked against DRINKS on render, so a
+request flips to "on the shelf" (with an open button) once its
+drink has been added. */
+(function(){
+"use strict";
+var STR={
+en:{freeTitle:"REQUEST A COCKTAIL",freeLead:"Ask the bar for a drink that isn't on the shelf yet — just a name, or add ingredients you have in mind and the mood you're after. Requests collect on this device.",labName:"COCKTAIL NAME",labIng:"INGREDIENTS (OPTIONAL)",labMood:"MOOD (OPTIONAL)",phName:"Type a cocktail name…",phIng:"e.g. ginger, honey",phMood:"e.g. smoky, slow, after dinner",addBtn:"ADD TO REQUESTS",nameRequired:"Please enter a cocktail name.",foundMsg:"“{0}” is already on the shelf.",openFoundBtn:"Open the card",addedMsg:"“{0}” has been added to your requests.",dupMsg:"“{0}” is already in your requests.",listTitle:"YOUR REQUESTS",listEmpty:"No requests yet — use the form above.",stPending:"REQUESTED",stAdded:"ON THE SHELF",openBtn:"Open",removeBtn:"Remove",noteText:"This page can't send anything by itself. When you're ready, tap “Copy the request text” and paste it into your chat with Muse. Requests that arrive go into the priority queue of the auto-add pipeline and join the shelf once verified against references (the IBA official list, Difford's Guide, Liquor.com).",copyBtn:"Copy the request text",copiedMsg:"Copied — now paste it into your chat with Muse to send.",copyFailMsg:"Automatic copy didn't work. Select the request text shown below and copy it manually.",clearBtn:"Clear all",subIng:"Ingredients: {0}",subMood:"Mood: {0}"},
+ja:{freeTitle:"カクテルをリクエスト",freeLead:"棚に無い一杯は、ここからリクエストできます。名前だけでも、使いたい材料や飲みたい雰囲気と一緒でもOK。リクエストはこの端末に溜まります。",labName:"カクテルの名前",labIng:"材料（任意）",labMood:"雰囲気（任意）",phName:"カクテル名を入力…",phIng:"例：ジンジャー、はちみつ",phMood:"例：スモーキー、食後にゆっくり",addBtn:"リクエストに追加",nameRequired:"カクテルの名前を入力してください。",foundMsg:"「{0}」は既に棚にあります。",openFoundBtn:"カードを開く",addedMsg:"「{0}」をリクエスト中に追加しました。",dupMsg:"「{0}」は既にリクエスト中です。",listTitle:"リクエスト中",listEmpty:"まだリクエストはありません — 上のフォームからどうぞ。",stPending:"リクエスト中",stAdded:"追加済み",openBtn:"開く",removeBtn:"削除",noteText:"このページからは自動で送信できません。溜まったら「リクエスト文をコピー」を押し、Claude とのチャットに貼って送ってください。届いたリクエストは自動追加の優先キューに入り、出典（IBA公式リスト／Difford's Guide／Liquor.com）で検証できたものから棚に追加されます。",copyBtn:"リクエスト文をコピー",copiedMsg:"コピーしました — Claude とのチャットに貼って送ってください。",copyFailMsg:"自動コピーできませんでした。下に表示したリクエスト文を選んでコピーしてください。",clearBtn:"すべて消去",subIng:"材料：{0}",subMood:"雰囲気：{0}"},
+ko:{freeTitle:"칵테일 요청",freeLead:"선반에 없는 한 잔을 요청할 수 있습니다. 이름만으로도, 넣고 싶은 재료나 원하는 분위기와 함께해도 됩니다. 요청은 이 기기에 모입니다.",labName:"칵테일 이름",labIng:"재료 (선택)",labMood:"분위기 (선택)",phName:"칵테일 이름을 입력…",phIng:"예: 생강, 꿀",phMood:"예: 스모키하게, 식후에 천천히",addBtn:"요청에 추가",nameRequired:"칵테일 이름을 입력해 주세요.",foundMsg:"“{0}”은(는) 이미 선반에 있습니다.",openFoundBtn:"카드 열기",addedMsg:"“{0}”을(를) 요청 목록에 추가했습니다.",dupMsg:"“{0}”은(는) 이미 요청 중입니다.",listTitle:"요청 중",listEmpty:"아직 요청이 없습니다 — 위 폼에서 추가해 보세요.",stPending:"요청 중",stAdded:"선반에 있음",openBtn:"열기",removeBtn:"삭제",noteText:"이 페이지에서는 자동으로 보낼 수 없습니다. 준비되면 “요청 문장 복사”를 눌러 Claude와의 채팅에 붙여 넣어 보내 주세요. 도착한 요청은 자동 추가의 우선 대기열에 들어가고, 출처(IBA 공식 리스트, Difford's Guide, Liquor.com)로 확인된 것부터 선반에 추가됩니다.",copyBtn:"요청 문장 복사",copiedMsg:"복사했습니다 — Claude와의 채팅에 붙여 넣어 보내 주세요.",copyFailMsg:"자동 복사가 되지 않았습니다. 아래에 표시된 요청 문장을 선택해 복사해 주세요.",clearBtn:"모두 지우기",subIng:"재료: {0}",subMood:"분위기: {0}"},
+es:{freeTitle:"PEDIR UN CÓCTEL",freeLead:"Pide a la barra una copa que aún no esté en la estantería: solo el nombre, o añade ingredientes que te apetezcan y el ambiente que buscas. Las solicitudes se guardan en este dispositivo.",labName:"NOMBRE DEL CÓCTEL",labIng:"INGREDIENTES (OPCIONAL)",labMood:"AMBIENTE (OPCIONAL)",phName:"Escribe el nombre del cóctel…",phIng:"p. ej., jengibre, miel",phMood:"p. ej., ahumado, tranquilo, para después de cenar",addBtn:"AÑADIR A SOLICITUDES",nameRequired:"Escribe el nombre del cóctel.",foundMsg:"«{0}» ya está en la estantería.",openFoundBtn:"Abrir la ficha",addedMsg:"«{0}» se ha añadido a tus solicitudes.",dupMsg:"«{0}» ya está en tus solicitudes.",listTitle:"TUS SOLICITUDES",listEmpty:"Aún no hay solicitudes — usa el formulario de arriba.",stPending:"SOLICITADO",stAdded:"EN LA ESTANTERÍA",openBtn:"Abrir",removeBtn:"Quitar",noteText:"Esta página no puede enviar nada por sí sola. Cuando quieras, toca «Copiar el texto de la solicitud» y pégalo en tu chat con Muse. Las solicitudes que llegan entran en la cola prioritaria del sistema de altas automáticas y se añaden a la estantería una vez verificadas en las referencias (la lista oficial de la IBA, Difford's Guide, Liquor.com).",copyBtn:"Copiar el texto de la solicitud",copiedMsg:"Copiado — ahora pégalo en tu chat con Muse para enviarlo.",copyFailMsg:"La copia automática no funcionó. Selecciona el texto de la solicitud que aparece abajo y cópialo manualmente.",clearBtn:"Borrar todo",subIng:"Ingredientes: {0}",subMood:"Ambiente: {0}"},
+fr:{freeTitle:"DEMANDER UN COCKTAIL",freeLead:"Demandez au bar un verre qui n'est pas encore sur l'étagère — juste un nom, ou ajoutez les ingrédients que vous avez en tête et l'ambiance recherchée. Les demandes s'accumulent sur cet appareil.",labName:"NOM DU COCKTAIL",labIng:"INGRÉDIENTS (FACULTATIF)",labMood:"AMBIANCE (FACULTATIF)",phName:"Saisissez un nom de cocktail…",phIng:"ex.: gingembre, miel",phMood:"ex.: fumé, tranquille, après le dîner",addBtn:"AJOUTER AUX DEMANDES",nameRequired:"Veuillez saisir le nom du cocktail.",foundMsg:"« {0} » est déjà sur l'étagère.",openFoundBtn:"Ouvrir la fiche",addedMsg:"« {0} » a été ajouté à vos demandes.",dupMsg:"« {0} » est déjà dans vos demandes.",listTitle:"VOS DEMANDES",listEmpty:"Aucune demande pour l'instant — utilisez le formulaire ci-dessus.",stPending:"DEMANDÉ",stAdded:"SUR L'ÉTAGÈRE",openBtn:"Ouvrir",removeBtn:"Retirer",noteText:"Cette page ne peut rien envoyer par elle-même. Quand vous êtes prêt, touchez « Copier le texte de la demande » et collez-le dans votre conversation avec Muse. Les demandes reçues entrent dans la file prioritaire du système d'ajout automatique et rejoignent l'étagère une fois vérifiées dans les références (la liste officielle de l'IBA, Difford's Guide, Liquor.com).",copyBtn:"Copier le texte de la demande",copiedMsg:"Copié — collez-le maintenant dans votre conversation avec Muse pour l'envoyer.",copyFailMsg:"La copie automatique n'a pas fonctionné. Sélectionnez le texte de la demande ci-dessous et copiez-le manuellement.",clearBtn:"Tout effacer",subIng:"Ingrédients: {0}",subMood:"Ambiance: {0}"},
+zh:{freeTitle:"请求一款鸡尾酒",freeLead:"架上还没有的酒可以在这里请求——只写名字也可以，也可以加上想用的原料和想要的氛围。请求会保存在这台设备上。",labName:"鸡尾酒名称",labIng:"原料（可选）",labMood:"氛围（可选）",phName:"输入鸡尾酒名称…",phIng:"例如：生姜、蜂蜜",phMood:"例如：带烟熏感，餐后慢慢喝",addBtn:"加入请求",nameRequired:"请输入鸡尾酒名称。",foundMsg:"“{0}”已经在架上了。",openFoundBtn:"打开卡片",addedMsg:"“{0}”已加入请求列表。",dupMsg:"“{0}”已在请求列表中。",listTitle:"请求中",listEmpty:"暂时还没有请求——请用上面的表单添加。",stPending:"请求中",stAdded:"已上架",openBtn:"打开",removeBtn:"删除",noteText:"此页面无法自动发送。准备好后，点“复制请求文本”，粘贴到与 Muse 的聊天中发送。收到的请求会进入自动添加的优先队列，经参考资料（IBA 官方列表、Difford's Guide、Liquor.com）核实后加入酒架。",copyBtn:"复制请求文本",copiedMsg:"已复制——请粘贴到与 Muse 的聊天中发送。",copyFailMsg:"自动复制失败。请选定下方显示的请求文本并手动复制。",clearBtn:"全部清除",subIng:"原料：{0}",subMood:"氛围：{0}"},
+pt:{freeTitle:"PEDIR UM COQUETEL",freeLead:"Peça ao bar uma bebida que ainda não esteja na prateleira — só o nome, ou junte os ingredientes que tem em mente e o ambiente que procura. Os pedidos ficam guardados neste dispositivo.",labName:"NOME DO COQUETEL",labIng:"INGREDIENTES (OPCIONAL)",labMood:"AMBIENTE (OPCIONAL)",phName:"Escreva o nome do coquetel…",phIng:"ex.: gengibre, mel",phMood:"ex.: fumado, devagar, depois do jantar",addBtn:"ADICIONAR AOS PEDIDOS",nameRequired:"Indique o nome do coquetel.",foundMsg:"«{0}» já está na prateleira.",openFoundBtn:"Abrir a ficha",addedMsg:"«{0}» foi adicionado aos seus pedidos.",dupMsg:"«{0}» já está nos seus pedidos.",listTitle:"OS SEUS PEDIDOS",listEmpty:"Ainda não há pedidos — use o formulário acima.",stPending:"PEDIDO",stAdded:"NA PRATELEIRA",openBtn:"Abrir",removeBtn:"Remover",noteText:"Esta página não consegue enviar nada sozinha. Quando estiver pronto, toque em «Copiar o texto do pedido» e cole-o na sua conversa com o Muse. Os pedidos que chegam entram na fila prioritária do sistema de adição automática e são adicionados à prateleira depois de verificados nas referências (a lista oficial da IBA, Difford's Guide, Liquor.com).",copyBtn:"Copiar o texto do pedido",copiedMsg:"Copiado — agora cole-o na sua conversa com o Muse para enviar.",copyFailMsg:"A cópia automática não funcionou. Selecione o texto do pedido abaixo e copie-o manualmente.",clearBtn:"Limpar tudo",subIng:"Ingredientes: {0}",subMood:"Ambiente: {0}"},
+de:{freeTitle:"COCKTAIL WÜNSCHEN",freeLead:"Wünschen Sie sich einen Drink, der noch nicht im Regal steht — nur der Name, oder mit Zutaten, die Sie im Sinn haben, und der Stimmung dazu. Wünsche sammeln sich auf diesem Gerät.",labName:"COCKTAILNAME",labIng:"ZUTATEN (OPTIONAL)",labMood:"STIMMUNG (OPTIONAL)",phName:"Cocktailnamen eingeben…",phIng:"z. B. Ingwer, Honig",phMood:"z. B. rauchig, langsam, nach dem Essen",addBtn:"ZUM WUNSCHZETTEL",nameRequired:"Bitte einen Cocktailnamen eingeben.",foundMsg:"„{0}“ steht bereits im Regal.",openFoundBtn:"Karte öffnen",addedMsg:"„{0}“ wurde auf den Wunschzettel gesetzt.",dupMsg:"„{0}“ steht bereits auf dem Wunschzettel.",listTitle:"IHRE WÜNSCHE",listEmpty:"Noch keine Wünsche — nutzen Sie das Formular oben.",stPending:"GEWÜNSCHT",stAdded:"IM REGAL",openBtn:"Öffnen",removeBtn:"Entfernen",noteText:"Diese Seite kann nichts von selbst senden. Wenn es so weit ist, tippen Sie auf „Wunschtext kopieren“ und fügen Sie ihn in Ihren Chat mit Muse ein. Eingehende Wünsche kommen in die Prioritätswarteschlange der automatischen Ergänzung und werden nach Abgleich mit den Referenzen (offizielle IBA-Liste, Difford's Guide, Liquor.com) ins Regal aufgenommen.",copyBtn:"Wunschtext kopieren",copiedMsg:"Kopiert — jetzt in Ihren Chat mit Muse einfügen, um ihn zu senden.",copyFailMsg:"Automatisches Kopieren hat nicht geklappt. Wählen Sie den unten gezeigten Wunschtext aus und kopieren Sie ihn manuell.",clearBtn:"Alle löschen",subIng:"Zutaten: {0}",subMood:"Stimmung: {0}"}
+};
+var lang='ja'; try{ lang=localStorage.getItem('studio-lang')||'ja';}catch(e){}
+var S=STR[lang]||STR.en;
+function T(k,a){ var s=S[k]||STR.en[k]||k; return a!=null? s.replace('{0}',a): s;}
+var KEY='cocktails-free-requests-v1';
+function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)? a.filter(function(e){ return e&&typeof e.n==='string'&&e.n;}):[];}catch(e){ return [];}}
+function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a.slice(0,100)));}catch(e){}}
+function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s\-_'’]+/g,' ').trim(); }
+function matchDrink(q){
+var nq=norm(q); if(!nq) return null; var loose=null;
+for(var i=0;i<DRINKS.length;i++){ var d=DRINKS[i];
+var nn=norm(d.name), ni=norm(d.id.replace(/-/g,' '));
+if(nn===nq||ni===nq) return d;
+if(!loose&&(nn.indexOf(nq)>=0||ni.indexOf(nq)>=0||(nn.length>=4&&nq.indexOf(nn)>=0))) loose=d;
+if(!loose){ var vs=d.vars||[]; for(var j=0;j<vs.length;j++){ if(norm(vs[j].name)===nq){ loose=d; break;}}}
+}
+return loose;
+}
+function openDrink(d){
+var bar=document.getElementById('view-bar');
+if(bar&&bar.classList.contains('hidden')){ var nb=document.getElementById('nav-bar'); if(nb) nb.click();}
+var wrap=document.getElementById('cardwrap-'+d.sec)||document.getElementById('coll-card');
+if(!wrap) return;
+openCard(d, wrap);
+setTimeout(function(){ var card=wrap.querySelector('.card'); if(card) card.scrollIntoView({behavior:'smooth',block:'start'});},40);
+}
+var itemsEl=document.getElementById('ckfree-items'), countEl=document.getElementById('ckfree-count'),
+copyBtn=document.getElementById('ckfree-copy'), copiedEl=document.getElementById('ckfree-copied'),
+textEl=document.getElementById('ckfree-text');
+function pendingList(){ return load().filter(function(e){ return!matchDrink(e.n);});}
+function render(){
+var list=load();
+countEl.textContent=list.length? '('+list.length+')':'';
+itemsEl.innerHTML='';
+if(!list.length){
+var p=document.createElement('p'); p.className='ckfree-empty'; p.textContent=T('listEmpty');
+itemsEl.appendChild(p);
+} else {
+list.forEach(function(e, idx){
+var d=matchDrink(e.n);
+var row=document.createElement('div'); row.className='ckfrow';
+var main=document.createElement('div'); main.className='ckfrow-main';
+var top=document.createElement('div'); top.className='ckfrow-top';
+var nm=document.createElement('span'); nm.className='ckfrow-name'; nm.textContent=e.n;
+var bd=document.createElement('span'); bd.className='ckfrow-badge'+(d?' added':''); bd.textContent=d? T('stAdded'):T('stPending');
+top.appendChild(nm); top.appendChild(bd); main.appendChild(top);
+var subs=[];
+if(e.i) subs.push(T('subIng', e.i));
+if(e.m) subs.push(T('subMood', e.m));
+if(subs.length){ var sb=document.createElement('div'); sb.className='ckfrow-sub'; sb.textContent=subs.join(' · '); main.appendChild(sb);}
+row.appendChild(main);
+if(d){ var ob=document.createElement('button'); ob.type='button'; ob.className='ckfrow-open'; ob.textContent=T('openBtn');
+ob.addEventListener('click', function(){ openDrink(d);}); row.appendChild(ob);}
+var del=document.createElement('button'); del.type='button'; del.className='ckfrow-del'; del.textContent='×'; del.setAttribute('aria-label', T('removeBtn'));
+del.addEventListener('click', function(){ var a=load(); a.splice(idx,1); save(a); render();});
+row.appendChild(del);
+itemsEl.appendChild(row);
+});
+}
+if(pendingList().length) copyBtn.classList.remove('off'); else copyBtn.classList.add('off');
+}
+function composeText(){
+var pend=pendingList(); if(!pend.length) return '';
+var lines=pend.map(function(e,i){
+var s=(i+1)+'. 名前：'+e.n;
+if(e.i) s+='\n 材料：'+e.i;
+if(e.m) s+='\n 雰囲気：'+e.m;
+return s;
+});
+return '\u3010COCKTAILS \u30EA\u30AF\u30A8\u30B9\u30C8\u3011\nSTUDIO「THE BACK BAR」に追加してほしいカクテルです。出典（IBA公式リスト／Difford’s Guide／Liquor.com 等）で検証のうえ、自動追加パイプラインの優先キューで追加をお願いします。\n\n'+lines.join('\n')+'\n\n— COCKTAILS（THE BACK BAR）のリクエストフォームから';
+}
+function showCopied(ok, text){
+copiedEl.hidden=false;
+if(ok){ copiedEl.textContent=T('copiedMsg'); textEl.hidden=true;}
+else { copiedEl.textContent=T('copyFailMsg'); textEl.value=text; textEl.hidden=false;}
+}
+copyBtn.addEventListener('click', function(){
+var text=composeText(); if(!text) return;
+function fb(){
+try{
+textEl.value=text; textEl.hidden=false; textEl.select();
+var ok=document.execCommand('copy');
+if(ok){ textEl.hidden=true; showCopied(true, text);} else showCopied(false, text);
+}catch(e){ showCopied(false, text);}
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ showCopied(true, text);}, fb);
+} else fb();
+});
+var form=document.getElementById('ckfree-form'),
+nameIn=document.getElementById('ckfree-name'), ingIn=document.getElementById('ckfree-ing'), moodIn=document.getElementById('ckfree-mood'),
+msgEl=document.getElementById('ckfree-msg'), openBtn=document.getElementById('ckfree-open');
+var foundDrink=null;
+function showMsg(t){ if(t){ msgEl.textContent=t; msgEl.hidden=false;} else { msgEl.hidden=true; msgEl.textContent='';}}
+form.addEventListener('submit', function(ev){
+ev.preventDefault();
+copiedEl.hidden=true; textEl.hidden=true;
+var name=nameIn.value.replace(/\s+/g,' ').trim().slice(0,80),
+ing=ingIn.value.replace(/\s+/g,' ').trim().slice(0,120),
+mood=moodIn.value.replace(/\s+/g,' ').trim().slice(0,120);
+foundDrink=null; openBtn.hidden=true;
+if(!name){ showMsg(T('nameRequired')); return;}
+var d=matchDrink(name);
+if(d){ foundDrink=d; showMsg(T('foundMsg', d.name)); openBtn.textContent=T('openFoundBtn'); openBtn.hidden=false; return;}
+var a=load(), nn=norm(name), dup=false;
+for(var i=0;i<a.length;i++) if(norm(a[i].n)===nn){ dup=true; break;}
+if(dup){ showMsg(T('dupMsg', name)); return;}
+a.unshift({n:name, i:ing, m:mood, t:Date.now()});
+save(a); render();
+showMsg(T('addedMsg', name));
+nameIn.value=''; ingIn.value=''; moodIn.value='';
+});
+openBtn.addEventListener('click', function(){ if(foundDrink) openDrink(foundDrink);});
+document.getElementById('ckfree-clear').addEventListener('click', function(){
+try{ localStorage.removeItem(KEY);}catch(e){}
+copiedEl.hidden=true; textEl.hidden=true; render();
+});
+document.getElementById('ckfree-title').textContent=T('freeTitle');
+document.getElementById('ckfree-lead').textContent=T('freeLead');
+document.getElementById('ckfree-lab-name').textContent=T('labName');
+document.getElementById('ckfree-lab-ing').textContent=T('labIng');
+document.getElementById('ckfree-lab-mood').textContent=T('labMood');
+nameIn.placeholder=T('phName'); ingIn.placeholder=T('phIng'); moodIn.placeholder=T('phMood');
+nameIn.setAttribute('aria-label', T('labName')); ingIn.setAttribute('aria-label', T('labIng')); moodIn.setAttribute('aria-label', T('labMood'));
+document.getElementById('ckfree-add').textContent=T('addBtn');
+document.getElementById('ckfree-listtitle').textContent=T('listTitle');
+document.getElementById('ckfree-note').textContent=T('noteText');
+copyBtn.textContent=T('copyBtn');
+document.getElementById('ckfree-clear').textContent=T('clearBtn');
+render();
 })();
 </script>
 </body>
