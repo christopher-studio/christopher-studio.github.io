@@ -510,6 +510,23 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 12px 6px; }
 
+      /* 今日の知識 (2026-12-08): a permanent featured card at the face
+         of the view, between the mode head and the main area. One
+         library entry per day, chosen deterministically from the
+         local date. flex 0 0 auto like the head, so it never gives
+         up its height to the stage or the list. */
+      .bv-today { flex: 0 0 auto; margin: 2px 12px 8px; padding: 10px 14px 12px; border: 1px solid #22335c; border-radius: 14px; background: linear-gradient(180deg, rgba(23,34,61,.88), rgba(13,21,38,.88)); }
+      .bv-today[hidden] { display: none; }
+      .bv-today-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+      .bv-today-label { font-family: var(--mono, monospace); font-size: 10.5px; font-weight: 700; letter-spacing: .22em; color: #9fb0cc; }
+      .bv-today-date { font-size: 11px; color: #7286a8; }
+      .bv-today-genre { margin-left: auto; font-size: 11px; font-weight: 700; color: #a9c2e8; background: #131c30; border: 1px solid #26355a; border-radius: 999px; padding: 3px 10px 4px; }
+      .bv-today-title { margin: 7px 0 5px; font-size: 17px; font-weight: 800; line-height: 1.45; color: #e8ecf4; }
+      .bv-today-body { margin: 0; font-size: 13.5px; line-height: 1.7; color: #b9c6de; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .bv-today-open { margin-top: 10px; min-height: 40px; border: 0; border-radius: 999px; background: #e8ecf4; color: #0a1122; font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 8px 16px; cursor: pointer; }
+      .bv-today-open:active { transform: scale(.97); }
+      @media (max-width: 640px) { .bv-today { margin: 2px 8px 6px; padding: 9px 12px 11px; } .bv-today-title { font-size: 15.5px; } .bv-today-body { -webkit-line-clamp: 2; } }
+
       .bv-title { font-family: var(--font-display); font-size: 16.5px; font-weight: 900; letter-spacing: 0.02em; }
 
       .bv-views { margin-left: auto; display: flex; background: #0d1526; border: 1px solid #22335c; border-radius: 999px; padding: 3px; gap: 2px; }
@@ -5202,7 +5219,7 @@ function geoClassify(title, body, genreCode, idx) {
 <!-- /PTR-SNIPPET v1.2 -->
 <script>
 /* STUDIO page dictionary for the global language switcher (LANG-SNIPPET v1) */
-window.__STUDIO_DICT__ = {"brainSignSub": {"en": "STUDIO C — KNOWLEDGE LIBRARY BRAIN VIEW", "ja": "STUDIO C — 知識ライブラリ ブレイン・ビュー", "de": "STUDIO C — WISSENSBIBLIOTHEK BRAIN VIEW", "es": "STUDIO C — BIBLIOTECA DEL CONOCIMIENTO BRAIN VIEW", "fr": "STUDIO C — BIBLIOTHÈQUE DU SAVOIR BRAIN VIEW", "ko": "STUDIO C — 지식 도서관 BRAIN VIEW", "pt": "STUDIO C — BIBLIOTECA DO CONHECIMENTO BRAIN VIEW", "zh": "STUDIO C — 知识图书馆 BRAIN VIEW"}, "title": {"en": "Brain — Studio C, Knowledge Library Brain View · Christopher Studio", "ja": "Brain — Studio C、知識ライブラリ ブレイン・ビュー · Christopher Studio", "de": "Brain — Studio C, Brain View der Wissensbibliothek · Christopher Studio", "es": "Brain — Studio C, vista Brain de la biblioteca del conocimiento · Christopher Studio", "fr": "Brain — Studio C, vue Brain de la bibliothèque du savoir · Christopher Studio", "ko": "Brain — Studio C, 지식 도서관 Brain View · Christopher Studio", "pt": "Brain — Studio C, vista Brain da biblioteca do conhecimento · Christopher Studio", "zh": "Brain — Studio C，知识图书馆 Brain View · Christopher Studio"}};
+window.__STUDIO_DICT__ = {"brainSignSub": {"en": "STUDIO C — KNOWLEDGE LIBRARY BRAIN VIEW", "ja": "STUDIO C — 知識ライブラリ ブレイン・ビュー", "de": "STUDIO C — WISSENSBIBLIOTHEK BRAIN VIEW", "es": "STUDIO C — BIBLIOTECA DEL CONOCIMIENTO BRAIN VIEW", "fr": "STUDIO C — BIBLIOTHÈQUE DU SAVOIR BRAIN VIEW", "ko": "STUDIO C — 지식 도서관 BRAIN VIEW", "pt": "STUDIO C — BIBLIOTECA DO CONHECIMENTO BRAIN VIEW", "zh": "STUDIO C — 知识图书馆 BRAIN VIEW"}, "title": {"en": "Brain — Studio C, Knowledge Library Brain View · Christopher Studio", "ja": "Brain — Studio C、知識ライブラリ ブレイン・ビュー · Christopher Studio", "de": "Brain — Studio C, Brain View der Wissensbibliothek · Christopher Studio", "es": "Brain — Studio C, vista Brain de la biblioteca del conocimiento · Christopher Studio", "fr": "Brain — Studio C, vue Brain de la bibliothèque du savoir · Christopher Studio", "ko": "Brain — Studio C, 지식 도서관 Brain View · Christopher Studio", "pt": "Brain — Studio C, vista Brain da biblioteca do conhecimento · Christopher Studio", "zh": "Brain — Studio C，知识图书馆 Brain View · Christopher Studio"}, "todayLabel": {"en": "TODAY'S KNOWLEDGE", "ja": "今日の知識", "ko": "오늘의 지식", "zh": "今日知识", "zht": "今日知識", "es": "CONOCIMIENTO DE HOY", "fr": "SAVOIR DU JOUR", "de": "WISSEN DES TAGES", "pt": "CONHECIMENTO DE HOJE", "it": "CONOSCENZA DI OGGI"}, "todayOpen": {"en": "Open this entry", "ja": "この知識を開く", "ko": "이 지식 열기", "zh": "打开这条知识", "zht": "打開這條知識", "es": "Abrir esta entrada", "fr": "Ouvrir cette entrée", "de": "Diesen Eintrag öffnen", "pt": "Abrir esta entrada", "it": "Apri questa voce"}};
 </script>
 <!-- LANG-SNIPPET v1 (2026-12-05, Ryuichi order): the global STUDIO language
      switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
@@ -5642,6 +5659,129 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
                vol: vol, mood: mood, sleepEndsAt: sleepEndsAt, src: el.src, paused: el.paused };
     }, play: play, pause: pausePlayback, select: select };
   }catch(e){ /* the mini deck is a guest — never break the room */ }
+})();
+</script>
+
+<script>
+/* ============ 今日の知識 — Today's Knowledge (2026-12-08) ============
+   A permanent featured slot at the face of the BRAIN view: one
+   library entry per day, read as a short piece. The pick is a pure
+   function of the local date (FNV-1a hash of the date string,
+   modulo the library size) — the same entry all day, a new one
+   tomorrow, no storage involved. The card is inserted into
+   .bv-root between the mode head and the main area once the view's
+   skeleton exists, and is rebuilt in place (never re-inserted).
+   Texts: the label and button strings are registered in
+   window.__STUDIO_DICT__ above (todayLabel / todayOpen) and driven
+   here from the same table; the entry's title/body come through
+   the library engine's own localiser (__libTopicText), and the
+   shelf chip carries the Japanese shelf name, which the view's
+   genre-name swapper localises like every other shelf label.
+   The button opens the very entry in the reader through the
+   view's public surface (__BRAIN_VIEW__.selectNode + openFull),
+   so the card always lands on the entry's real place. */
+(function () {
+  "use strict";
+  var GENRE_JA_BY_CODE = { mech: "仕組み・機械", math: "数学", digital: "コンピュータ・デジタル", science: "科学", nature: "自然と宇宙", body: "体と脳", music: "音楽", food: "食・ドリンク", hosp: "ホスピタリティ", sports: "スポーツ", games: "チェス・ゲーム", history: "歴史と文化", city: "街と交通", money: "お金と社会", marketing: "マーケティング", words: "言葉・言語", visual: "写真・映像", other: "その他" };
+  var LABEL = { en: "TODAY'S KNOWLEDGE", ja: "今日の知識", ko: "오늘의 지식", zh: "今日知识", zht: "今日知識", es: "CONOCIMIENTO DE HOY", fr: "SAVOIR DU JOUR", de: "WISSEN DES TAGES", pt: "CONHECIMENTO DE HOJE", it: "CONOSCENZA DI OGGI" };
+  var OPEN = { en: "Open this entry", ja: "この知識を開く", ko: "이 지식 열기", zh: "打开这条知识", zht: "打開這條知識", es: "Abrir esta entrada", fr: "Ouvrir cette entrée", de: "Diesen Eintrag öffnen", pt: "Abrir esta entrada", it: "Apri questa voce" };
+  var LOCALE = { en: "en-US", ja: "ja-JP", ko: "ko-KR", zh: "zh-CN", zht: "zh-TW", es: "es-ES", fr: "fr-FR", de: "de-DE", pt: "pt-PT", it: "it-IT" };
+  function lang() {
+    try { if (window.arcadeLang) return window.arcadeLang(); } catch (e) {}
+    return "en";
+  }
+  function dayKey(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function excerpt(text) {
+    var t = String(text || "").split("\n").filter(function (p) { return p.trim(); })[0] || "";
+    if (t.length <= 170) return t;
+    var cut = t.slice(0, 170);
+    var p = Math.max(cut.lastIndexOf("。"), cut.lastIndexOf("、"), cut.lastIndexOf(" "));
+    if (p > 90) cut = cut.slice(0, p + 1);
+    return cut + "…";
+  }
+  var card = null, curIdx = -1, curDay = "", topicsRef = null;
+  function render() {
+    if (!card || !topicsRef || !topicsRef.length) return;
+    var now = new Date();
+    curDay = dayKey(now);
+    curIdx = hashStr("brain-today-" + curDay) % topicsRef.length;
+    var t = topicsRef[curIdx];
+    var L = lang();
+    card.querySelector(".bv-today-label").textContent = LABEL[L] || LABEL.en;
+    try {
+      card.querySelector(".bv-today-date").textContent = new Intl.DateTimeFormat(LOCALE[L] || "en-US", { year: "numeric", month: "long", day: "numeric", weekday: "short" }).format(now);
+    } catch (e) { card.querySelector(".bv-today-date").textContent = curDay; }
+    card.querySelector(".bv-today-genre").textContent = GENRE_JA_BY_CODE[t.g] || "";
+    var title = "", body = "";
+    if (window.__libTopicText) {
+      try { title = window.__libTopicText(t, false); body = window.__libTopicText(t, true); } catch (e) {}
+    }
+    if (!title) title = t.t || "";
+    if (!body) body = t.b || "";
+    card.querySelector(".bv-today-title").textContent = title;
+    card.querySelector(".bv-today-body").textContent = excerpt(body);
+    card.querySelector(".bv-today-open").textContent = OPEN[L] || OPEN.en;
+    card.hidden = false;
+  }
+  function insert() {
+    var root = document.getElementById("brainRoot");
+    if (!root) return false;
+    var main = root.querySelector(".bv-main");
+    if (!main) return false;
+    if (card) return true;
+    card = document.createElement("section");
+    card.className = "bv-today";
+    card.setAttribute("aria-label", "Today's Knowledge");
+    card.hidden = true;
+    card.innerHTML =
+      '<div class="bv-today-head"><span class="bv-today-label"></span><span class="bv-today-date"></span><span class="bv-today-genre"></span></div>' +
+      '<h3 class="bv-today-title"></h3>' +
+      '<p class="bv-today-body"></p>' +
+      '<button type="button" class="bv-today-open"></button>';
+    card.querySelector(".bv-today-open").addEventListener("click", function () {
+      if (curIdx < 0 || !window.__BRAIN_VIEW__) return;
+      try {
+        window.__BRAIN_VIEW__.selectNode(curIdx);
+        window.__BRAIN_VIEW__.openFull();
+      } catch (e) {}
+    });
+    root.insertBefore(card, main);
+    return true;
+  }
+  function boot() {
+    if (!insert()) return false;
+    if (window.__libEnsure) {
+      window.__libEnsure(function (ok) {
+        if (!ok) { card.hidden = true; return; }
+        topicsRef = window.__libTopics ? window.__libTopics() : [];
+        render();
+      });
+    }
+    return true;
+  }
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    if (boot() || tries > 160) clearInterval(iv); // ~24 s worst case
+  }, 150);
+  /* Follow the UI language like the library engine does: the
+     language layer stamps the choice onto <html lang>. */
+  var lastLang = lang();
+  if ("MutationObserver" in window) {
+    new MutationObserver(function () {
+      var now = lang();
+      if (now === lastLang) return;
+      lastLang = now;
+      render();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+  /* A page left open across midnight rolls to the new day's entry. */
+  setInterval(function () { if (card && !card.hidden && dayKey(new Date()) !== curDay) render(); }, 60000);
 })();
 </script>
 
