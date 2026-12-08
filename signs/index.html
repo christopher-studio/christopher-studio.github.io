@@ -3485,5 +3485,40 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
 })();
 </script>
 
+<!-- STUDIO-CHROME-HIDE v1 -->
+<style>
+#studio-lang-btn,#studio-lang-menu,#bgmBtn{transition:transform .34s ease,opacity .34s ease}
+html.studio-chrome-hidden #studio-lang-btn,html.studio-chrome-hidden #studio-lang-menu{transform:translateY(-72px);opacity:0;pointer-events:none}
+html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-events:none}
+</style>
+<script>
+(function(){
+  if(window.__studioChromeHide) return; window.__studioChromeHide=true;
+  var lastY=0, hidden=false;
+  function setH(h){
+    if(h===hidden) return; hidden=h;
+    document.documentElement.classList.toggle('studio-chrome-hidden',h);
+  }
+  function bgmBusy(){
+    var p=document.getElementById('bgmPanel');
+    return !!(p && !p.hidden);
+  }
+  function onScroll(e){
+    var t=e.target, y;
+    if(!t || t===document || t===window || t===document.documentElement || t===document.body){
+      y=window.scrollY||document.documentElement.scrollTop||0;
+    } else {
+      y=t.scrollTop||0;
+    }
+    if(y<48) setH(false);
+    else if(y>lastY+6 && y>140){ if(!bgmBusy()) setH(true); }
+    else if(y<lastY-6) setH(false);
+    lastY=y;
+  }
+  document.addEventListener('scroll',onScroll,{capture:true,passive:true});
+  window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+<!-- /STUDIO-CHROME-HIDE v1 -->
 </body>
 </html>
