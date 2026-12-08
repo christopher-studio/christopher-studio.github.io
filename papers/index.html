@@ -452,7 +452,7 @@ window.__STUDIO_DICT__ = {
       return '<button type="button" class="pcard" data-open="' + esc(p.slug) + '">' +
         '<span class="badges">' + badgesHTML(p) + "</span>" +
         "<h3>" + esc(L.title) + "</h3>" +
-        '<p class="orig-title">' + esc(p.title) + "</p>" +
+        (L.title !== p.title ? '<p class="orig-title">' + esc(p.title) + "</p>" : "") +
         '<p class="meta">' + esc(metaLine(p)) + "</p>" +
         '<p class="one-line"><b>' + esc(T("namely")) + "</b>" + esc(L.conclusion) + "</p>" +
         "</button>";
@@ -475,7 +475,7 @@ window.__STUDIO_DICT__ = {
     d.innerHTML =
       '<div class="badges">' + badgesHTML(p) + "</div>" +
       "<h2>" + esc(L.title) + "</h2>" +
-      '<p class="orig">' + esc(p.title) + "</p>" +
+      (L.title !== p.title ? '<p class="orig">' + esc(p.title) + "</p>" : "") +
       '<p class="meta">' + esc(metaLine(p)) + "</p>" +
       '<div class="conc"><p class="q">' + esc(T("conclusionQ")) + '</p><p class="a">' + esc(L.conclusion) + "</p></div>" +
       (L.fb ? '<p class="fb-note">' + esc(T("fbNote")) + "</p>" : "") +
