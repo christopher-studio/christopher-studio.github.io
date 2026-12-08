@@ -808,6 +808,13 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
    never run under the disc. */
 @media (min-width:560px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 240px);padding-right:calc(clamp(20px,4.5vw,54px) + 48px)}}
 @media (max-width:559px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 128px)}.sign-name{font-size:12px;letter-spacing:.02em}}
+/* Audit transplant 2026-12-07 (fixed-chrome overlap): the article reader
+   overlays (.bv-full, and .bv-panel on phones) are fixed at inset:0, so
+   their headers started at the viewport's top-left, underneath the fixed
+   STUDIO chrome cluster (language pill + back pill, top:10-50). Start
+   both reader headers below the cluster. */
+.bv-full-head{padding-top:calc(60px + env(safe-area-inset-top, 0px))}
+@media (max-width:759px){.bv-rhead{padding-top:calc(60px + env(safe-area-inset-top, 0px))}}
 </style>
 <!-- STUDIO MOTION v1 (2026-12-06): shared transition vocabulary — source of
      record: studio-portal-src/MOTION-SNIPPET.html -->
@@ -1473,7 +1480,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "boot2": {"ja":"キーワードを結ぶ","en":"Linking keywords","ko":"키워드 연결","zh":"连接关键词","zht":"連結關鍵字","es":"Conectar palabras clave","fr":"Relier les mots-clés","de":"Keywords verbinden","pt":"Conectar palavras-chave","it":"Collega parole chiave"},
   "boot3": {"ja":"脳を組み立てる","en":"Assembling the brain","ko":"뇌 구축","zh":"构建大脑","zht":"建構大腦","es":"Construir el cerebro","fr":"Assembler le cerveau","de":"Gehirn aufbauen","pt":"Montar o cérebro","it":"Costruisci il cervello"},
   "boot4": {"ja":"信号を流す","en":"Running the signals","ko":"신호 전송","zh":"传输信号","zht":"傳輸訊號","es":"Transmitir señales","fr":"Envoyer les signaux","de":"Signale fließen lassen","pt":"Transmitir sinais","it":"Trasmetti segnali"},
-  "close": {"ja":"閉じる","en":"Close","ko":"닫기","zh":"关闭","zht":"關閉","es":"Cerrar","fr":"Fermer","de":"Schließen","pt":"Fechar","it":"Chiudi"},
   "connHead": {"ja":"つながり {0}件","en":"{0} connections","ko":"연결 {0}건","zh":"连接 {0} 条","zht":"連結 {0} 件","es":"{0} conexiones","fr":"{0} connexion(s)","de":"{0} Verbindungen","pt":"Conexões: {0}","it":"{0} connessioni"},
   "wordConnHead": {"ja":"言葉つながり {0}件","en":"Word links {0}","ko":"단어 연결 {0}건","zh":"词语连接 {0} 条","zht":"詞語連結 {0} 件","es":"Enlaces de palabras: {0}","fr":"Liens de mots : {0}","de":"Wortverbindungen: {0}","pt":"Ligações de palavras: {0}","it":"Collegamenti di parole: {0}"},
   "deg": {"ja":"つながり {0}","en":"{0} links","ko":"연결 {0}","zh":"连接 {0}","zht":"連結 {0}","es":"{0} conexiones","fr":"Connexions {0}","de":"Verbindungen {0}","pt":"Conexões {0}","it":"Connessioni {0}"},
@@ -1492,7 +1498,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "linksHead": {"ja":"関連リンク","en":"Related links","ko":"관련 링크","zh":"相关链接","zht":"相關連結","es":"Enlaces relacionados","fr":"Liens associés","de":"Verwandte Links","pt":"Links relacionados","it":"Link correlati"},
   "loading": {"ja":"読み込み中…","en":"Loading…","ko":"불러오는 중…","zh":"加载中…","zht":"讀取中…","es":"Cargando...","fr":"Chargement en cours…","de":"Wird geladen…","pt":"Carregando...","it":"Caricamento in corso..."},
   "noConn": {"ja":"この項目に接続はありません（オーファン）。","en":"This entry has no connections (orphan).","ko":"이 항목에는 연결이 없습니다(고아).","zh":"此项目无连接（孤立）。","zht":"此項目無連接（孤立）。","es":"Este elemento no tiene conexión (huérfano).","fr":"Cet élément n'a pas de connexion (orphelin).","de":"Dieses Element hat keine Verbindung (verwaist).","pt":"Este item não tem conexão (órfão).","it":"Questo elemento non ha connessione (orfano)."},
-  "skip": {"ja":"タップでスキップ","en":"Tap to skip","ko":"탭하여 건너뛰기","zh":"点击跳过","zht":"點擊跳過","es":"Tocar para omitir","fr":"Appuyer pour passer","de":"Zum Überspringen tippen","pt":"Toque para pular","it":"Tocca per saltare"},
   "title": {"ja":"知識ライブラリ ブレイン・ビュー","en":"Knowledge Library Brain View","ko":"지식 라이브러리 브레인 뷰","zh":"知识库大脑视图","zht":"知識庫大腦檢視器","es":"Visor del cerebro de la biblioteca de conocimientos","fr":"Vue cérébrale de la bibliothèque de connaissances","de":"Wissensbibliothek Brain-View","pt":"Visualizador de Cérebro da Biblioteca de Conhecimento","it":"Visualizzatore della libreria di conoscenza"},
   "viewBrain": {"ja":"脳","en":"Brain","ko":"뇌","zh":"大脑","zht":"大腦","es":"Cerebro","fr":"Cerveau","de":"Gehirn","pt":"Cérebro","it":"Cervello"},
   "viewGraph": {"ja":"2Dグラフ","en":"2D Graph","ko":"2D 그래프","zh":"2D 视图","zht":"2D 圖表","es":"Gráfico 2D","fr":"Graphique 2D","de":"2D-Graph","pt":"Gráfico 2D","it":"Grafico 2D"},
@@ -1508,12 +1513,10 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "searchPh": {"ja":"タイトル・本文から検索","en":"Search titles & text","ko":"제목·본문에서 검색","zh":"搜索标题和正文","zht":"搜尋標題和正文","es":"Buscar en títulos y texto","fr":"Rechercher dans les titres et le texte","de":"In Titeln & Text suchen","pt":"Pesquisar em títulos e texto","it":"Cerca in titoli e testo"},
   "searchHits": {"ja":"{0}件が見つかりました","en":"{0} found","ko":"{0}건 찾음","zh":"找到 {0} 条","zht":"找到 {0} 件","es":"{0} resultados","fr":"{0} résultat(s)","de":"{0} Treffer","pt":"{0} encontrados","it":"{0} trovati"},
   "searchNone": {"ja":"条件に合うトピックがありません。キーワードを変えてみてください。","en":"No topics match. Try different keywords.","ko":"조건에 맞는 토픽이 없습니다. 키워드를 바꿔 보세요.","zh":"没有符合条件的条目。换个关键词试试。","zht":"沒有符合條件的條目。換個關鍵字試試。","es":"Ningún tema coincide. Prueba con otras palabras.","fr":"Aucun sujet ne correspond. Essayez d'autres mots-clés.","de":"Keine Treffer. Bitte andere Suchbegriffe versuchen.","pt":"Nenhum tópico corresponde. Tente outras palavras.","it":"Nessun argomento corrisponde. Prova altre parole."},
-  "w_from": {"ja":"「{0}」つながり","en":"via “{0}”","ko":"「{0}」 연결","zh":"来自「{0}」的连接","zht":"來自「{0}」的連結","es":"Conexión «{0}»","fr":"Connexion « {0} »","de":"Verknüpft über „{0}“","pt":"Conexão de \"{0}\"","it":"Connessione da \"{0}\""},
   "t_hub": {"ja":"接続ハブ","en":"Hub","ko":"연결 허브","zh":"连接中心","zht":"連接中心","es":"Hub de conexión","fr":"Hub de connexion","de":"Verbindungs-Hub","pt":"Hub de conexão","it":"Hub di connessione"},
   "t_reel": {"ja":"リールあり","en":"Has reel","ko":"릴 있음","zh":"含卷轴","zht":"含捲軸","es":"Con carrete","fr":"Avec bobine","de":"Mit Rolle","pt":"Com carretel","it":"Con bobina"},
   "t_hot": {"ja":"よく開かれる","en":"Often opened","ko":"자주 열림","zh":"热门","zht":"熱門","es":"Más abiertos","fr":"Populaire","de":"Häufig geöffnet","pt":"Mais acessados","it":"Popolare"},
   "readerBack": {"ja":"戻る","en":"Back","ko":"뒤로","zh":"返回","zht":"返回","es":"Atrás","fr":"Retour","de":"Zurück","pt":"Voltar","it":"Indietro"},
-  "readFull": {"ja":"全文を表示","en":"Read in full","ko":"전문 보기","zh":"显示全文","zht":"顯示全文","es":"Leer completo","fr":"Afficher le texte complet","de":"Vollständig anzeigen","pt":"Ler na íntegra","it":"Leggi tutto"},
   "panelRestore": {"ja":"詳細をひらく","en":"Open details","ko":"상세 열기","zh":"打开详情","zht":"開啟詳情","es":"Abrir detalles","fr":"Ouvrir les détails","de":"Details öffnen","pt":"Abrir detalhes","it":"Apri dettagli"},
   "retry": {"ja":"再試行","en":"Retry","ko":"다시 시도","zh":"重试","zht":"重試","es":"Reintentar","fr":"Réessayer","de":"Erneut versuchen","pt":"Tentar novamente","it":"Riprova"},
 };
@@ -3283,7 +3286,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     if (t.d && DIFF_KEY[t.d]) html += '<span class="bv-a-chip">' + esc(L("diffLabel")) + " " + esc(L(DIFF_KEY[t.d])) + "</span>";
     else if (t.d) html += '<span class="bv-a-chip">' + esc(L("diffLabel")) + " " + esc(t.d) + "</span>";
     if (t.fig) html += '<span class="bv-a-chip">' + esc(L("figChip")) + " " + esc(t.fig.type || "") + "</span>";
-    html += '<span class="bv-a-chip">' + esc(fmt("deg", deg[i])) + "</span>";
     tagsFor(i).forEach(function (tk) { html += '<span class="bv-a-chip bv-tag">' + esc(L(tk)) + "</span>"; });
     html += "</div>";
     html += '<div class="bv-a-body" id="bvBody"></div>';
