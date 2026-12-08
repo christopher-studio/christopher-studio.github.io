@@ -518,6 +518,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-view-btn.on { background: #e8ecf4; color: #0a1122; }
 
+      @media (max-width: 640px) { .bv-view-btn { padding: 7px 7px; font-size: 11.5px; min-height: 38px; } .bv-title { font-size: 14px; } .bv-head { gap: 6px 8px; padding: 8px 8px 6px; } }
+
       .bv-main { flex: 1 1 auto; min-height: 0; display: flex; position: relative; }
 
       .bv-rail { flex: 0 0 178px; overflow-y: auto; padding: 8px 8px 14px 12px; }
@@ -877,8 +879,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     return "en";
   }
   window.arcadeLang = function () { return get(); };
-  var GENRE_JA = ["仕組み・機械", "数学", "コンピュータ・デジタル", "科学", "自然と宇宙", "体と脳", "音楽", "食・ドリンク", "ホスピタリティ", "スポーツ", "チェス・ゲーム", "歴史と文化", "街と交通", "お金と社会", "マーケティング", "言葉・言語", "写真・映像", "その他"];
-  var GENRE_I18N = {"仕組み・機械": {"en": "How things work & machines", "ko": "구조·기계", "zh": "机制·机械", "zht": "機制・機械", "es": "Mecanismos y máquinas", "fr": "Mécanismes et machines", "de": "Mechanismen und Maschinen", "pt": "Mecanismos e Máquinas", "it": "Meccanismi e macchine"}, "数学": {"en": "Math", "ko": "수학", "zh": "数学", "zht": "數學", "es": "Matemáticas", "fr": "Mathématiques", "de": "Mathematik", "pt": "Matemática", "it": "Matematica"}, "コンピュータ・デジタル": {"en": "Computers & digital", "ko": "컴퓨터·디지털", "zh": "计算机·数字", "zht": "電腦・數位", "es": "Informática y tecnología digital", "fr": "Informatique et numérique", "de": "Computer und Digitales", "pt": "Computadores e Digital", "it": "Computer e digitale"}, "科学": {"en": "Science", "ko": "과학", "zh": "科学", "zht": "科學", "es": "Ciencia", "fr": "Sciences", "de": "Wissenschaft", "pt": "Ciência", "it": "Scienza"}, "自然と宇宙": {"en": "Nature & the universe", "ko": "자연과 우주", "zh": "自然与宇宙", "zht": "自然與宇宙", "es": "Naturaleza y universo", "fr": "Nature et univers", "de": "Natur und Universum", "pt": "Natureza e Universo", "it": "Natura e universo"}, "体と脳": {"en": "Body & brain", "ko": "몸과 뇌", "zh": "身体与大脑", "zht": "身體與大腦", "es": "Cuerpo y cerebro", "fr": "Corps et cerveau", "de": "Körper und Gehirn", "pt": "Corpo e Cérebro", "it": "Corpo e cervello"}, "音楽": {"en": "Music", "ko": "음악", "zh": "音乐", "zht": "音樂", "es": "Música", "fr": "Musique", "de": "Musik", "pt": "Música", "it": "Musica"}, "食・ドリンク": {"en": "Food & drink", "ko": "음식·음료", "zh": "食物·饮品", "zht": "飲食・飲料", "es": "Comida y bebida", "fr": "Nourriture et boissons", "de": "Essen und Trinken", "pt": "Comida e Bebidas", "it": "Cibo e bevande"}, "ホスピタリティ": {"en": "Hospitality", "ko": "호스피탈리티", "zh": "酒店服务", "zht": "餐旅款待", "es": "Hospitalidad", "fr": "Hospitalité", "de": "Gastgewerbe", "pt": "Hospitalidade", "it": "Ospitalità"}, "スポーツ": {"en": "Sports", "ko": "스포츠", "zh": "体育", "zht": "運動", "es": "Deportes", "fr": "Sports", "de": "Sport", "pt": "Desporto", "it": "Sport"}, "チェス・ゲーム": {"en": "Chess & games", "ko": "체스·게임", "zh": "棋类·游戏", "zht": "西洋棋・遊戲", "es": "Ajedrez y juegos", "fr": "Échecs et jeux", "de": "Schach und Spiele", "pt": "Xadrez e Jogos", "it": "Scacchi e giochi"}, "歴史と文化": {"en": "History & culture", "ko": "역사와 문화", "zh": "历史与文化", "zht": "歷史與文化", "es": "Historia y cultura", "fr": "Histoire et culture", "de": "Geschichte und Kultur", "pt": "História e Cultura", "it": "Storia e cultura"}, "街と交通": {"en": "Cities & transport", "ko": "도시와 교통", "zh": "城市与交通", "zht": "城市與交通", "es": "Ciudad y transporte", "fr": "Villes et transports", "de": "Stadt und Verkehr", "pt": "Cidade e Transportes", "it": "Città e trasporti"}, "お金と社会": {"en": "Money & society", "ko": "돈과 사회", "zh": "金钱与社会", "zht": "金錢與社會", "es": "Dinero y sociedad", "fr": "Argent et société", "de": "Geld und Gesellschaft", "pt": "Dinheiro e Sociedade", "it": "Denaro e società"}, "マーケティング": {"en": "Marketing", "ko": "마케팅", "zh": "营销", "zht": "行銷", "es": "Marketing", "fr": "Marketing", "de": "Marketing", "pt": "Marketing", "it": "Marketing"}, "言葉・言語": {"en": "Words & language", "ko": "말·언어", "zh": "词语·语言", "zht": "詞彙・語言", "es": "Palabras y lenguaje", "fr": "Mots et langues", "de": "Worte und Sprache", "pt": "Palavras e Língua", "it": "Parole e lingue"}, "写真・映像": {"en": "Photo & video", "ko": "사진·영상", "zh": "摄影·影像", "zht": "照片・影像", "es": "Fotografía y vídeo", "fr": "Photo et vidéo", "de": "Foto und Video", "pt": "Fotografia e Vídeo", "it": "Foto e video"}, "その他": {"en": "Other", "ko": "기타", "zh": "其他", "zht": "其他", "es": "Otros", "fr": "Autres", "de": "Sonstiges", "pt": "Outros", "it": "Altro"}};
+  var GENRE_JA = ["仕組み・機械", "数学", "コンピュータ・デジタル", "科学", "自然と宇宙", "体と脳", "音楽", "食・ドリンク", "ホスピタリティ", "スポーツ", "チェス・ゲーム", "歴史と文化", "街と交通", "お金と社会", "マーケティング", "言葉・言語", "写真・映像", "その他", "ノーベル賞"];
+  var GENRE_I18N = {"仕組み・機械": {"en": "How things work & machines", "ko": "구조·기계", "zh": "机制·机械", "zht": "機制・機械", "es": "Mecanismos y máquinas", "fr": "Mécanismes et machines", "de": "Mechanismen und Maschinen", "pt": "Mecanismos e Máquinas", "it": "Meccanismi e macchine"}, "数学": {"en": "Math", "ko": "수학", "zh": "数学", "zht": "數學", "es": "Matemáticas", "fr": "Mathématiques", "de": "Mathematik", "pt": "Matemática", "it": "Matematica"}, "コンピュータ・デジタル": {"en": "Computers & digital", "ko": "컴퓨터·디지털", "zh": "计算机·数字", "zht": "電腦・數位", "es": "Informática y tecnología digital", "fr": "Informatique et numérique", "de": "Computer und Digitales", "pt": "Computadores e Digital", "it": "Computer e digitale"}, "科学": {"en": "Science", "ko": "과학", "zh": "科学", "zht": "科學", "es": "Ciencia", "fr": "Sciences", "de": "Wissenschaft", "pt": "Ciência", "it": "Scienza"}, "自然と宇宙": {"en": "Nature & the universe", "ko": "자연과 우주", "zh": "自然与宇宙", "zht": "自然與宇宙", "es": "Naturaleza y universo", "fr": "Nature et univers", "de": "Natur und Universum", "pt": "Natureza e Universo", "it": "Natura e universo"}, "体と脳": {"en": "Body & brain", "ko": "몸과 뇌", "zh": "身体与大脑", "zht": "身體與大腦", "es": "Cuerpo y cerebro", "fr": "Corps et cerveau", "de": "Körper und Gehirn", "pt": "Corpo e Cérebro", "it": "Corpo e cervello"}, "音楽": {"en": "Music", "ko": "음악", "zh": "音乐", "zht": "音樂", "es": "Música", "fr": "Musique", "de": "Musik", "pt": "Música", "it": "Musica"}, "食・ドリンク": {"en": "Food & drink", "ko": "음식·음료", "zh": "食物·饮品", "zht": "飲食・飲料", "es": "Comida y bebida", "fr": "Nourriture et boissons", "de": "Essen und Trinken", "pt": "Comida e Bebidas", "it": "Cibo e bevande"}, "ホスピタリティ": {"en": "Hospitality", "ko": "호스피탈리티", "zh": "酒店服务", "zht": "餐旅款待", "es": "Hospitalidad", "fr": "Hospitalité", "de": "Gastgewerbe", "pt": "Hospitalidade", "it": "Ospitalità"}, "スポーツ": {"en": "Sports", "ko": "스포츠", "zh": "体育", "zht": "運動", "es": "Deportes", "fr": "Sports", "de": "Sport", "pt": "Desporto", "it": "Sport"}, "チェス・ゲーム": {"en": "Chess & games", "ko": "체스·게임", "zh": "棋类·游戏", "zht": "西洋棋・遊戲", "es": "Ajedrez y juegos", "fr": "Échecs et jeux", "de": "Schach und Spiele", "pt": "Xadrez e Jogos", "it": "Scacchi e giochi"}, "歴史と文化": {"en": "History & culture", "ko": "역사와 문화", "zh": "历史与文化", "zht": "歷史與文化", "es": "Historia y cultura", "fr": "Histoire et culture", "de": "Geschichte und Kultur", "pt": "História e Cultura", "it": "Storia e cultura"}, "街と交通": {"en": "Cities & transport", "ko": "도시와 교통", "zh": "城市与交通", "zht": "城市與交通", "es": "Ciudad y transporte", "fr": "Villes et transports", "de": "Stadt und Verkehr", "pt": "Cidade e Transportes", "it": "Città e trasporti"}, "お金と社会": {"en": "Money & society", "ko": "돈과 사회", "zh": "金钱与社会", "zht": "金錢與社會", "es": "Dinero y sociedad", "fr": "Argent et société", "de": "Geld und Gesellschaft", "pt": "Dinheiro e Sociedade", "it": "Denaro e società"}, "マーケティング": {"en": "Marketing", "ko": "마케팅", "zh": "营销", "zht": "行銷", "es": "Marketing", "fr": "Marketing", "de": "Marketing", "pt": "Marketing", "it": "Marketing"}, "言葉・言語": {"en": "Words & language", "ko": "말·언어", "zh": "词语·语言", "zht": "詞彙・語言", "es": "Palabras y lenguaje", "fr": "Mots et langues", "de": "Worte und Sprache", "pt": "Palavras e Língua", "it": "Parole e lingue"}, "写真・映像": {"en": "Photo & video", "ko": "사진·영상", "zh": "摄影·影像", "zht": "照片・影像", "es": "Fotografía y vídeo", "fr": "Photo et vidéo", "de": "Foto und Video", "pt": "Fotografia e Vídeo", "it": "Foto e video"}, "その他": {"en": "Other", "ko": "기타", "zh": "其他", "zht": "其他", "es": "Otros", "fr": "Autres", "de": "Sonstiges", "pt": "Outros", "it": "Altro"}, "ノーベル賞": {"en": "Nobel Prizes", "ko": "노벨상", "zh": "诺贝尔奖", "zht": "諾貝爾獎", "es": "Premios Nobel", "fr": "Prix Nobel", "de": "Nobelpreise", "pt": "Prémios Nobel", "it": "Premi Nobel"}};
   /* Genre names live in the library data as Japanese strings; a
      small observer swaps them inside the brain root whenever the
      view re-renders, for whichever UI language is active. */
@@ -1493,7 +1495,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "groundFig": {"ja":"同じ図解タイプ「{0}」","en":"Same diagram type “{0}”","ko":"같은 도해 타입 「{0}」","zh":"相同图解类型「{0}」","zht":"相同圖解類型「{0}」","es":"Mismo tipo de diagrama «{0}»","fr":"Même type de diagramme « {0} »","de":"Gleicher Diagrammtyp „{0}“","pt":"Mesmo tipo de diagrama: {0}","it":"Stesso tipo di diagramma «{0}»"},
   "groundKw": {"ja":"共通の言葉「{0}」","en":"Shared word “{0}”","ko":"공통 키워드 「{0}」","zh":"共同词汇「{0}」","zht":"共通關鍵字「{0}」","es":"Palabra clave común «{0}»","fr":"Mot-clé commun « {0} »","de":"Gemeinsames Wort „{0}“","pt":"Palavra comum: {0}","it":"Parola chiave comune «{0}»"},
   "hintBrain": {"ja":"ドラッグで回転 ・ ピンチ／ホイールでズーム ・ タップで開く","en":"Drag to rotate · Pinch / scroll to zoom · Tap to open","ko":"드래그로 회전 ・ 핀치/휠로 줌 ・ 탭으로 열기","zh":"拖动以旋转 ・ 双指缩放/滚轮缩放 ・ 点击以打开","zht":"拖曳以旋轉 ・ 縮放以放大縮小 ・ 點擊以開啟","es":"Arrastra para rotar ・ Pellizca o usa la rueda para hacer zoom ・ Toca para abrir","fr":"Faire glisser pour faire pivoter ・ Pincer/molette pour zoomer ・ Taper pour ouvrir","de":"Ziehen zum Drehen ・ Zoomen mit Pinch/Rad ・ Tippen zum Öffnen","pt":"Arraste para girar ・ Pinça/Roda para zoom ・ Toque para abrir","it":"Trascina per ruotare ・ Pizzica/rotella per zoomare ・ Tocca per aprire"},
-  "hintSphere": {"ja":"ドラッグで回転 ・ ピンチ／ホイールでズーム ・ タップで開く（球体表示：棚が球面の帯、項目が緯度経度の格子）","en":"Drag to rotate · Pinch / scroll to zoom · Tap to open (sphere view: shelves are bands on a globe, items on a lat/long lattice)","ko":"드래그로 회전 ・ 핀치/휠로 줌 ・ 탭으로 열기 (구체 보기: 선반은 구면의 띠, 항목은 위도 경도 격자)","zh":"拖动以旋转 ・ 双指缩放/滚轮缩放 ・ 点击以打开（球体视图：架子是球面上的带，条目是经纬网格）","zht":"拖曳以旋轉 ・ 縮放以放大縮小 ・ 點擊以開啟（球體檢視：書架是球面上的帶，條目是經緯網格）","es":"Arrastra para rotar ・ Pellizca o usa la rueda para hacer zoom ・ Toca para abrir (vista esférica: los estantes son bandas en un globo, los elementos una retícula de latitud/longitud)","fr":"Faire glisser pour faire pivoter ・ Pincer/molette pour zoomer ・ Taper pour ouvrir (vue sphère : les rayons sont des bandes sur un globe, les éléments un treillis latitude/longitude)","de":"Ziehen zum Drehen ・ Zoomen mit Pinch/Rad ・ Tippen zum Öffnen (Kugelansicht: Regale sind Bänder auf einem Globus, Objekte ein Breiten-/Längengitter)","pt":"Arraste para girar ・ Pinça/Roda para zoom ・ Toque para abrir (vista esférica: as estantes são faixas num globo, os itens uma grade de latitude/longitude)","it":"Trascina per ruotare ・ Pizzica/rotella per zoomare ・ Tocca per aprire (vista sfera: gli scaffali sono bande su un globo, gli elementi un reticolo latitudine/longitudine)"},
+  "hintSphere": {"ja":"ドラッグで回転 ・ ピンチ／ホイールでズーム ・ タップで開く（地球表示：知識は関係する場所・海域・地域の実位置に置かれます）","en":"Drag to rotate · Pinch/scroll to zoom · Tap to open (globe view: each item sits at the real place, sea or region it belongs to)","ko":"드래그로 회전 · 핀치/휠로 줌 · 탭으로 열기 (지구본 보기: 지식은 관계하는 장소·해역·지역의 실제 위치에 놓입니다)","zh":"拖动以旋转 · 双指缩放/滚轮缩放 · 点击以打开（地球视图：每条知识位于与其相关的真实地点、海域或地区）","zht":"拖曳以旋轉 · 縮放以放大縮小 · 點擊以開啟（地球檢視：每條知識位於與其相關的真實地點、海域或地區）","es":"Arrastra para rotar · Pellizca o usa la rueda para hacer zoom · Toca para abrir (vista globo: cada tema está en el lugar, mar o región real al que pertenece)","fr":"Faire glisser pour faire pivoter · Pincer/molette pour zoomer · Taper pour ouvrir (vue globe : chaque sujet est placé au lieu, à la mer ou à la région réelle auquel il appartient)","de":"Ziehen zum Drehen · Zoomen mit Pinch/Rad · Tippen zum Öffnen (Globusansicht: jedes Thema sitzt an dem echten Ort, Meer oder der Region, zu der es gehört)","pt":"Arraste para girar · Pinça/Roda para zoom · Toque para abrir (vista globo: cada tema está no lugar, mar ou região real a que pertence)","it":"Trascina per ruotare · Pizzica/rotella per zoomare · Tocca per aprire (vista globo: ogni argomento si trova nel luogo, mare o regione reale a cui appartiene)"},
   "legend": {"ja":"棚 — タップでフォーカス","en":"Shelves — tap to focus","ko":"선반 — 탭하여 포커스","zh":"架子 — 点击以聚焦","zht":"書架 — 點擊以聚焦","es":"Estantes — Toca para enfocar","fr":"Rayons — Taper pour faire le focus","de":"Regal — zum Fokussieren tippen","pt":"Estantes — Toque para focar","it":"Scaffale — Tocca per mettere a fuoco"},
   "linksHead": {"ja":"関連リンク","en":"Related links","ko":"관련 링크","zh":"相关链接","zht":"相關連結","es":"Enlaces relacionados","fr":"Liens associés","de":"Verwandte Links","pt":"Links relacionados","it":"Link correlati"},
   "loading": {"ja":"読み込み中…","en":"Loading…","ko":"불러오는 중…","zh":"加载中…","zht":"讀取中…","es":"Cargando...","fr":"Chargement en cours…","de":"Wird geladen…","pt":"Carregando...","it":"Caricamento in corso..."},
@@ -1501,6 +1503,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "title": {"ja":"知識ライブラリ ブレイン・ビュー","en":"Knowledge Library Brain View","ko":"지식 라이브러리 브레인 뷰","zh":"知识库大脑视图","zht":"知識庫大腦檢視器","es":"Visor del cerebro de la biblioteca de conocimientos","fr":"Vue cérébrale de la bibliothèque de connaissances","de":"Wissensbibliothek Brain-View","pt":"Visualizador de Cérebro da Biblioteca de Conhecimento","it":"Visualizzatore della libreria di conoscenza"},
   "viewBrain": {"ja":"脳","en":"Brain","ko":"뇌","zh":"大脑","zht":"大腦","es":"Cerebro","fr":"Cerveau","de":"Gehirn","pt":"Cérebro","it":"Cervello"},
   "viewGraph": {"ja":"2Dグラフ","en":"2D Graph","ko":"2D 그래프","zh":"2D 视图","zht":"2D 圖表","es":"Gráfico 2D","fr":"Graphique 2D","de":"2D-Graph","pt":"Gráfico 2D","it":"Grafico 2D"},
+  "viewAlign": {"ja":"整列","en":"Aligned","ko":"정렬","zh":"对齐","zht":"對齊","es":"Alineado","fr":"Aligné","de":"Sortiert","pt":"Alinhado","it":"Allineato"},
+  "viewGlobe": {"ja":"地球","en":"Globe","ko":"지구본","zh":"地球仪","zht":"地球儀","es":"Globo","fr":"Globe","de":"Globus","pt":"Globo","it":"Globo"},
+  "viewStars": {"ja":"星座","en":"Stars","ko":"별자리","zh":"星座","zht":"星座","es":"Constelaciones","fr":"Constellations","de":"Sternbilder","pt":"Constelações","it":"Costellazioni"},
+  "hintList": {"ja":"棚を選ぶと、その棚の知識が並びます ・ タップで開く","en":"Pick a shelf to browse its knowledge · Tap to open","ko":"선반을 고르면 그 지식이 나열됩니다 · 탭으로 열기","zh":"选择一个架子浏览其知识 · 点击打开","zht":"選擇一個書架瀏覽其知識 · 點擊開啟","es":"Elige un estante para ver su conocimiento · Toca para abrir","fr":"Choisissez un rayon pour parcourir son savoir · Tapez pour ouvrir","de":"Regal wählen, um sein Wissen zu durchstöbern · Tippen zum Öffnen","pt":"Escolha uma estante para ver o seu conhecimento · Toque para abrir","it":"Scegli uno scaffale per sfogliare il suo sapere · Tocca per aprire"},
+  "hintStars": {"ja":"ドラッグで移動 ・ ピンチ／ホイールでズーム ・ タップで開く（星座表示：棚ごとに実在の星座、明るい星ほどつながりの多い知識）","en":"Drag to move · Pinch/scroll to zoom · Tap to open (stars view: one real constellation per shelf; the brighter the star, the more connected the knowledge)","ko":"드래그로 이동 · 핀치/휠로 줌 · 탭으로 열기 (별자리 보기: 선반마다 실제 별자리, 밝은 별일수록 연결이 많은 지식)","zh":"拖动以移动 · 双指缩放/滚轮缩放 · 点击以打开（星座视图：每个架子一个真实星座，星越亮，知识的连接越多）","zht":"拖曳以移動 · 縮放以放大縮小 · 點擊以開啟（星座檢視：每個書架一個真實星座，星越亮，知識的連結越多）","es":"Arrastra para mover · Pellizca o usa la rueda para hacer zoom · Toca para abrir (vista de estrellas: una constelación real por estante; cuanto más brillante la estrella, más conectado el conocimiento)","fr":"Faire glisser pour déplacer · Pincer/molette pour zoomer · Taper pour ouvrir (vue étoiles : une vraie constellation par rayon ; plus l'étoile brille, plus le savoir est connecté)","de":"Ziehen zum Verschieben · Zoomen mit Pinch/Rad · Tippen zum Öffnen (Sternenansicht: ein echtes Sternbild pro Regal; je heller der Stern, desto vernetzter das Wissen)","pt":"Arraste para mover · Pinça/Roda para zoom · Toque para abrir (vista de estrelas: uma constelação real por estante; quanto mais brilhante a estrela, mais conectado o conhecimento)","it":"Trascina per spostare · Pizzica/rotella per zoomare · Tocca per aprire (vista stelle: una costellazione reale per scaffale; più la stella è luminosa, più il sapere è connesso)"},
   "arrRings": {"ja":"整列（リング）","en":"Aligned (Rings)","ko":"정렬 (링)","zh":"排列（圆环）","zht":"排列（圓環）","es":"Alineado (Anillos)","fr":"Aligné (Anneaux)","de":"Ausrichtung (Ring)","pt":"Alinhado (Anéis)","it":"Allineato (Anelli)"},
   "arrSphere": {"ja":"3D球体","en":"3D Sphere","ko":"3D 구체","zh":"3D球体","zht":"3D球體","es":"Esfera 3D","fr":"Sphère 3D","de":"3D-Kugel","pt":"Esfera 3D","it":"Sfera 3D"},
   "shellLabel": {"ja":"皮質シェル","en":"Cortex shell","ko":"피질 셸","zh":"皮层外壳","zht":"皮層外殼","es":"Corteza","fr":"Cortex","de":"Kortex","pt":"Córtex","it":"Corteccia"},
@@ -1524,10 +1531,10 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   function L(key) { var o = STR[key]; if (!o) return key; var l = lang(); return o[l] || o.en || o.ja || key; }
   function fmt(key) { var s = L(key); for (var i = 1; i < arguments.length; i++) s = s.split("{" + (i - 1) + "}").join(String(arguments[i])); return s; }
 
-  var GENRE_JA = ["仕組み・機械", "数学", "コンピュータ・デジタル", "科学", "自然と宇宙", "体と脳", "音楽", "食・ドリンク", "ホスピタリティ", "スポーツ", "チェス・ゲーム", "歴史と文化", "街と交通", "お金と社会", "マーケティング", "言葉・言語", "写真・映像", "その他"];
-  var GENRE_CODE = ["mech", "math", "digital", "science", "nature", "body", "music", "food", "hosp", "sports", "games", "history", "city", "money", "marketing", "words", "visual", "other"];
-  var HUE = [32, 205, 160, 95, 265, 335, 12, 52, 300, 130, 225, 38, 188, 68, 248, 222, 282, 0];
-  var NS = 18; /* BN-342: marketing shelf added */
+  var GENRE_JA = ["仕組み・機械", "数学", "コンピュータ・デジタル", "科学", "自然と宇宙", "体と脳", "音楽", "食・ドリンク", "ホスピタリティ", "スポーツ", "チェス・ゲーム", "歴史と文化", "街と交通", "お金と社会", "マーケティング", "言葉・言語", "写真・映像", "その他", "ノーベル賞"];
+  var GENRE_CODE = ["mech", "math", "digital", "science", "nature", "body", "music", "food", "hosp", "sports", "games", "history", "city", "money", "marketing", "words", "visual", "other", "nobel"];
+  var HUE = [32, 205, 160, 95, 265, 335, 12, 52, 300, 130, 225, 38, 188, 68, 248, 222, 282, 0, 43];
+  var NS = 19; /* BN-342: marketing shelf; 2026-12-07: Nobel shelf added */
   var DIFF_KEY = { "易": "diffEasy", "中": "diffMid", "難": "diffHard" };
 
   /* ---------- colour helpers (from the approved model) ---------- */
@@ -1581,6 +1588,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
   /* ---------- state ---------- */
   var built = false, dataReady = false, loadFailed = false, bvLoading = false, graphSource = "";
+  var nobelMerged = false;
   var topics = [], BD = null, N = 0, EDGES = [];
   var genreOf = [];
   var adj = [], deg = [], isOrphan = [], nodeRgb = [], nodeCss = [];
@@ -1589,9 +1597,18 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   var stats = { nodes: 0, edges: 0, wordEdges: 0, figs: 0, orphans: 0 };
   /* BN-292: view order + initial view in ONE place: opens on the
      2D graph; switch reads graph | brain | list. */
-  var BV_VIEW_ORDER = ["graph", "brain", "list"];
-  var BV_DEFAULT_MODE = "graph";
-  var mode = BV_DEFAULT_MODE;
+  /* 2026-12-07 mode row (owner's final form): shelf list -> aligned
+     -> brain -> globe -> stars, concrete to cosmic. ONE level of
+     view switching only: the old sub-toggles (graph arrange
+     rings/sphere, brain shell ghost/solid/off) are abolished.
+     Internally a view still maps to (mode, arrange): rings =
+     (graph, rings), globe = (graph, sphere); stars is its own
+     mode. Default view = shelf list. */
+  var BV_VIEW_ORDER = ["list", "rings", "brain", "globe", "stars"];
+  var BV_DEFAULT_MODE = "list";
+  var mode = "list";
+  function viewOf() { return mode === "list" ? "list" : mode === "brain" ? "brain" : mode === "stars" ? "stars" : (arrange === "sphere" ? "globe" : "rings"); }
+  function hintForView(v) { return v === "rings" ? L("hintRings") : v === "globe" ? L("hintSphere") : v === "brain" ? L("hintBrain") : v === "stars" ? L("hintStars") : L("hintList"); }
   /* BN-292: a keyword edge whose only ground is a generic word is
      NOT main — demoted to "word links". Same table in the generator
      (gen-brain-data.mjs BN292_GENERIC, re-emits as kind 2). Concrete
@@ -1634,6 +1651,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   var rx, ry, sectors = [], ringRot = 0, ringAnim = null, ringDotR = 2.6;
   var RING = { rows: 14, rIn: 165, rOut: 300, rOrphan: 332, cx: 500, cy: 360 };
   var FITR = { cx: 500, cy: 360, w: 800, h: 760 };
+  var FITSTARS = { cx: 500, cy: 360, w: 1000, h: 720 };
   /* Sphere arrangement state: sx/sy/sz are design-space positions
      (sphere centre SPH_CX/SPH_CY, radius SPH_R); sphQ is the sphere's
      own trackball orientation (the brain keeps oriQ); sphPatches[s]
@@ -1656,22 +1674,14 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
      ghost (translucent shell, interior visible) / solid (opaque
      shell, exterior only) / off (no shell). Default ghost, exactly
      the pre-BN-545 behaviour; the choice persists per device. */
+  /* 2026-12-07: the brain shell sub-toggle is abolished with the
+     one-level mode row — the brain always renders its ghost shell.
+     Any saved "brain-shell-mode" value (ghost/solid/off) is simply
+     ignored from now on, so old per-device state can never break
+     or alter the view. */
   var shellMode = "ghost";
-  try { var shSaved = localStorage.getItem("brain-shell-mode"); if (shSaved === "solid" || shSaved === "off" || shSaved === "ghost") shellMode = shSaved; } catch (e) {}
-  function setShellMode(m) {
-    if (m !== "ghost" && m !== "solid" && m !== "off") return;
-    shellMode = m;
-    try { localStorage.setItem("brain-shell-mode", m); } catch (e) {}
-    syncShellChrome();
-  }
-  function syncShellChrome() {
-    if (!shellBtns.ghost) return;
-    shellBtns.ghost.textContent = L("shellGhost");
-    shellBtns.solid.textContent = L("shellSolid");
-    shellBtns.off.textContent = L("shellOff");
-    Object.keys(shellBtns).forEach(function (k) { shellBtns[k].classList.toggle("on", k === shellMode); });
-    if (elShell) elShell.setAttribute("aria-label", L("shellLabel"));
-  }
+  function setShellMode(m) { /* retired: the brain is always ghost */ }
+  function syncShellChrome() { /* retired */ }
   var elFull = null, elFArticle = null, elFTitle = null, elFBack = null, elPanelTab = null, elFPBody = null;
 
   /* ---------- skeleton DOM (built once, lazily on first open) ---------- */
@@ -1679,14 +1689,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     root.innerHTML =
       '<div class="bv-head"><span class="bv-title"></span>' +
       '<span class="bv-views">' + BV_VIEW_ORDER.map(function (m) { return '<button type="button" class="bv-view-btn" data-bv-mode="' + m + '"></button>'; }).join("") + '</span></div>' +
-      '<div class="bv-arrange-slot"></div>' +
       '<div class="bv-main">' +
       '<div class="bv-rail"><h5></h5><div class="bv-rail-btns"></div></div>' +
       '<div class="bv-stagewrap"><canvas class="bv-canvas"></canvas>' +
       '<div class="bv-labels"></div><div class="bv-glabels"></div>' +
       '<div class="bv-rlabels"></div><div class="bv-slabels"></div><div class="bv-hub" hidden></div>' +
-      '<div class="bv-arrange" hidden><button type="button" data-arr="rings"></button><button type="button" data-arr="sphere"></button></div>' +
-      '<div class="bv-arrange bv-shell" hidden role="group"><button type="button" data-shell="ghost"></button><button type="button" data-shell="solid"></button><button type="button" data-shell="off"></button></div>' +
       '<div class="bv-hint"></div><div class="bv-tip"></div>' +
       '<div class="bv-loading"></div>' +
       '<div class="bv-boot" hidden><div class="bv-boot-card"><div class="bv-boot-name">BRAIN VIEW</div><div class="bv-boot-phase"></div><div class="bv-boot-phase bv-boot-skip"></div></div></div>' +
@@ -1709,17 +1716,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     elSLabels = root.querySelector(".bv-slabels");
     elRLabels = root.querySelector(".bv-rlabels");
     elHub = root.querySelector(".bv-hub");
-    elArrange = root.querySelector(".bv-arrange");
-    elArrange.querySelectorAll("[data-arr]").forEach(function (b) {
-      arrBtns[b.getAttribute("data-arr")] = b;
-      b.addEventListener("click", function () { setArrange(b.getAttribute("data-arr")); });
-    });
-    elShell = root.querySelector(".bv-shell");
-    elShell.querySelectorAll("[data-shell]").forEach(function (b) {
-      shellBtns[b.getAttribute("data-shell")] = b;
-      b.addEventListener("click", function () { setShellMode(b.getAttribute("data-shell")); });
-    });
-    syncShellChrome();
+    elArrange = null; elShell = null; /* sub-toggles removed 2026-12-07 */
     elTip = root.querySelector(".bv-tip");
     elBoot = root.querySelector(".bv-boot");
     elBootPhase = root.querySelector(".bv-boot-phase");
@@ -1730,7 +1727,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     elHelix = root.querySelector(".bv-helix svg");
     root.querySelectorAll("[data-bv-mode]").forEach(function (b) {
       viewBtns[b.getAttribute("data-bv-mode")] = b;
-      b.addEventListener("click", function () { setMode(b.getAttribute("data-bv-mode")); });
+      b.addEventListener("click", function () { setView(b.getAttribute("data-bv-mode")); });
     });
     elPanel.querySelector(".bv-close").addEventListener("click", clearSelection);
     elRBack = root.querySelector(".bv-rback");
@@ -1805,8 +1802,15 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     window.__libEnsure(function (okLib) {
       if (!okLib) { failLoad(); return; }
       topics = window.__libTopics ? window.__libTopics() : [];
-      if (window.__BRAIN__) { onBrainData(); return; }
-      loadScript("assets/brain-data.js", onBrainData, failLoad);
+      /* 2026-12-07: Nobel cards load alongside the brain asset
+         (lazy, first open only — the page's initial load is
+         unchanged). A failed Nobel load never blocks the library:
+         the view simply opens without the Nobel shelf's cards. */
+      var pending = 0, brainFailed = false;
+      function step() { if (--pending <= 0) { if (brainFailed) failLoad(); else onBrainData(); } }
+      if (!window.__BRAIN__) { pending++; loadScript("assets/brain-data.js", step, function () { brainFailed = true; step(); }); }
+      if (!window.__NOBEL_CARDS__) { pending++; loadScript("assets/nobel-cards.js", step, step); }
+      if (!pending) onBrainData();
     });
   }
   function failLoad() {
@@ -1833,6 +1837,10 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   function onBrainDataInner() {
     BD = window.__BRAIN__;
     if (!BD || !topics.length) { failLoad(); return; }
+    if (window.__NOBEL_CARDS__ && !nobelMerged) {
+      nobelMerged = true;
+      topics = topics.concat(window.__NOBEL_CARDS__);
+    }
     N = topics.length;
     buildGraph();
     /* BN-398: a small pos skew (asset baked before the last few
@@ -1841,7 +1849,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
        never appeared at all. layoutBrain3D now tolerates a short
        pos array and places the missing tail nodes deterministically
        inside their own shelf's volume. Large skews still fall back. */
-    if (BD.pos && BD.pos.length <= N * 3 && BD.pos.length >= (N - 16) * 3) layoutBrain3D(); else layoutBrain();
+    var nBakedPos = BD.nodes ? BD.nodes.length : N;
+    if (BD.pos && BD.pos.length <= N * 3 && BD.pos.length >= (Math.min(N, nBakedPos) - 16) * 3) layoutBrain3D(); else layoutBrain();
     layoutSphere();
     layoutRings();
     stats.nodes = N; stats.edges = EDGES.length; stats.wordEdges = WORD_EDGES.length;
@@ -1849,6 +1858,16 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     buildRail();
     buildGraphLabels();
     refreshChrome();
+    if (mode === "list") {
+      /* first paint is the shelf list (2026-12-07 default view) */
+      elList.hidden = false;
+      elStage.style.display = "none";
+      buildList();
+      try {
+        var sq = new URLSearchParams(location.search).get("shelf");
+        if (sq) { var sqi = GENRE_CODE.indexOf(sq); if (sqi >= 0) scrollListToShelf(sqi); }
+      } catch (e) {}
+    }
     /* The arrange toggle starts hidden in the skeleton and only
        setMode() unhides it — but setMode() no-ops for the initial
        mode, so on first open the rings/sphere buttons never
@@ -1932,8 +1951,28 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     for (i = 0; i < N; i++) {
       genreOf[i] = (BD.nodes && i < BD.nodes.length && BD.nodes[i] >= 0) ? BD.nodes[i] : Math.max(0, GENRE_CODE.indexOf(topics[i].g));
     }
-    var aligned = !!(BD.nodes && BD.nodes.length === N);
-    var allEdges = aligned ? (BD.edges || []) : buildEdgesFromTopics();
+    /* 2026-12-07: Nobel cards are appended after the library topics
+       (each carries .nb; firstNobel is their first index). The baked
+       asset's indices are a PREFIX of the live library (the library
+       only ever appends), so the asset stays aligned while it covers
+       all but a small tail of newer library topics (<=32, the BN-398
+       tolerance); those tail topics simply have no baked edges yet,
+       exactly like the asset's own missing-tail handling. If the
+       asset is ever LONGER than the library (the BN-340 skew), the
+       prefix assumption breaks and the graph rebuilds as before.
+       Nobel links (same-year pairs + same-category neighbours in
+       time — real, countable relations) are merged in BOTH paths,
+       and in the rebuilt path the keyword builder's edges never
+       touch Nobel cards (their links are the designed ones). */
+    var firstNobel = -1;
+    for (var ai = 0; ai < N; ai++) { if (topics[ai] && topics[ai].nb) { firstNobel = ai; break; } }
+    var libN = firstNobel >= 0 ? firstNobel : N;
+    var aligned = !!(BD.nodes && BD.nodes.length <= libN && BD.nodes.length >= libN - 32);
+    var allEdges = aligned ? (BD.edges || []).slice() : buildEdgesFromTopics();
+    if (firstNobel >= 0 && window.__NOBEL_LINKS__) {
+      if (!aligned) allEdges = allEdges.filter(function (ee) { return ee[0] < firstNobel && ee[1] < firstNobel; });
+      window.__NOBEL_LINKS__.forEach(function (lk) { allEdges.push([lk[0] + firstNobel, lk[1] + firstNobel, 0, ""]); });
+    }
     graphSource = aligned ? "asset" : "rebuilt";
     /* BN-292: EDGES = main only; word edges -> WORD_EDGES/wordAdj,
        used nowhere else (counts/lines/pulses/walk excluded). */
@@ -2198,6 +2237,10 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     for (g = 0; g < NS; g++) centroids.push([0, 0, 0]);
     for (i = 0; i < N; i++) { if (missing.indexOf(i) >= 0) continue; g = genreOf[i]; centroids[g][0] += bx[i]; centroids[g][1] += by[i]; centroids[g][2] += bz[i]; cnt[g]++; }
     for (g = 0; g < NS; g++) if (cnt[g]) { centroids[g][0] /= cnt[g]; centroids[g][1] /= cnt[g]; centroids[g][2] /= cnt[g]; }
+    /* 2026-12-07: a shelf with no baked nodes at all (the Nobel
+       shelf) takes the brain's centre as its volume, so its cards
+       form a core cluster instead of collapsing at the origin. */
+    for (g = 0; g < NS; g++) if (!cnt[g]) { centroids[g] = [500 + (shHash(g, 11, 3) - 0.5) * 60, 247 + (shHash(g, 7, 5) - 0.5) * 40, (shHash(g, 3, 8) - 0.5) * 60]; }
     /* BN-398: missing tail nodes land inside their own shelf's
        volume (centroid + deterministic hash jitter) -- layout only,
        never a fabricated connection. */
@@ -2676,53 +2719,287 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
      remainder), items equally spaced in longitude with a per-shelf
      golden-angle phase so meridians do not line up across bands.
      Closed-form only — identical on every open, like the rings. */
+  /* ---------- geographic placement (2026-12-07) ------------------
+     Every item's globe position is decided by a stated reason, in
+     priority order: a real place named in the item -> that place's
+     latitude/longitude; sea/water knowledge -> the sea it concerns
+     (a named sea, else the Pacific, his ocean); a person/event ->
+     where it happened; Japan-related -> Japan; Canada-related ->
+     Canada (weighted to Vancouver's coast); only items with no
+     geographic tie at all go to their genre's thematic anchor
+     (GEO_GENRE below, each with its one-line reason). Nobel cards
+     carry their laureate's place (Nobel Prize API: affiliation at
+     award time, else birth place). Items sharing an anchor spiral
+     out around it so a cluster never collapses into one dot. */
+/* ================================================================
+   BRAIN globe placement — every item sits where it sits for a
+   stated reason (Ryuichi's rule, 2026-12-07). Priority:
+     1 place  — the knowledge is tied to a specific place: that
+                place's real latitude/longitude.
+     2 sea    — sea/water knowledge: over the relevant sea area.
+     3 event  — a person/event: where it happened / belongs.
+     4 japan / canada — Japanese knowledge to Japan, Canadian
+                knowledge to Canada (Vancouver-weighted).
+     5 theme  — no honest geographic tie: the genre's home ground,
+                with the reason recorded in GEO_GENRE below.
+   Matching runs on the Japanese title first, then the body.
+   Tables are ordered most-specific first; first hit wins.
+   ================================================================ */
+var GEO_JAPAN = { lat: 37.6, lon: 138.6, spread: 3.4, label: "日本" };
+var GEO_CANADA = { lat: 53.5, lon: -121.5, spread: 5.5, label: "カナダ（バンクーバー寄り）" };
+/* [keywords, lat, lon, spreadDeg, label] */
+var GEO_PLACES = [
+  [["バンクーバー"], 49.28, -123.12, 0.8, "バンクーバー"],
+  [["ビクトリア"], 48.43, -123.37, 0.8, "ビクトリア"],
+  [["バンフ"], 51.18, -115.57, 0.8, "バンフ"],
+  [["ナイアガラ"], 43.08, -79.07, 0.8, "ナイアガラ"],
+  [["トロント"], 43.65, -79.38, 1.0, "トロント"],
+  [["モントリオール"], 45.50, -73.57, 1.0, "モントリオール"],
+  [["オタワ"], 45.42, -75.70, 1.0, "オタワ"],
+  [["カルガリー"], 51.05, -114.07, 1.0, "カルガリー"],
+  [["ケベック"], 46.81, -71.21, 1.2, "ケベック"],
+  [["プーティン", "ポウティーン"], 46.81, -71.21, 1.5, "ケベック（プーティン）"],
+  [["東京", "新宿", "浅草", "秋葉原", "渋谷", "上野", "池袋"], 35.68, 139.69, 0.9, "東京"],
+  [["横浜"], 35.44, 139.64, 0.9, "横浜"],
+  [["大阪"], 34.69, 135.50, 0.9, "大阪"],
+  [["京都"], 35.01, 135.77, 0.9, "京都"],
+  [["奈良"], 34.69, 135.80, 0.9, "奈良"],
+  [["神戸", "阪神", "淡路"], 34.69, 135.20, 0.9, "神戸"],
+  [["名古屋"], 35.18, 136.91, 0.9, "名古屋"],
+  [["福岡", "博多"], 33.59, 130.40, 0.9, "福岡"],
+  [["札幌"], 43.06, 141.35, 1.0, "札幌"],
+  [["北海道"], 43.45, 142.30, 2.2, "北海道"],
+  [["沖縄", "那覇"], 26.33, 127.80, 1.2, "沖縄"],
+  [["広島"], 34.39, 132.46, 0.9, "広島"],
+  [["長崎"], 32.75, 129.87, 0.9, "長崎"],
+  [["仙台"], 38.27, 140.87, 0.9, "仙台"],
+  [["福島"], 37.38, 140.93, 1.0, "福島"],
+  [["金沢"], 36.56, 136.66, 0.9, "金沢"],
+  [["富士山", "富士五湖"], 35.36, 138.73, 0.7, "富士山"],
+  [["瀬戸内"], 34.20, 133.50, 1.2, "瀬戸内"],
+  [["ニューヨーク"], 40.71, -74.01, 1.2, "ニューヨーク"],
+  [["ハリウッド"], 34.10, -118.33, 1.0, "ハリウッド"],
+  [["ロサンゼルス"], 34.05, -118.24, 1.2, "ロサンゼルス"],
+  [["サンフランシスコ", "シリコンバレー"], 37.55, -122.30, 1.2, "サンフランシスコ／シリコンバレー"],
+  [["シカゴ"], 41.88, -87.63, 1.2, "シカゴ"],
+  [["ヒューストン"], 29.76, -95.37, 1.2, "ヒューストン"],
+  [["ハワイ"], 19.90, -156.80, 1.8, "ハワイ"],
+  [["アラスカ"], 64.00, -152.00, 4.0, "アラスカ"],
+  [["ロンドン"], 51.51, -0.13, 1.0, "ロンドン"],
+  [["パリ"], 48.86, 2.35, 1.0, "パリ"],
+  [["フィレンツェ"], 43.77, 11.25, 0.9, "フィレンツェ"],
+  [["ローマ"], 41.90, 12.50, 1.0, "ローマ"],
+  [["ベルリン"], 52.52, 13.40, 1.0, "ベルリン"],
+  [["ウィーン"], 48.21, 16.37, 1.0, "ウィーン"],
+  [["マドリード"], 40.42, -3.70, 1.0, "マドリード"],
+  [["バルセロナ"], 41.39, 2.17, 1.0, "バルセロナ"],
+  [["アムステルダム"], 52.37, 4.90, 1.0, "アムステルダム"],
+  [["ストックホルム"], 59.33, 18.07, 1.0, "ストックホルム"],
+  [["アテネ", "オリンピア"], 37.98, 23.73, 1.2, "ギリシャ（アテネ／オリンピア）"],
+  [["イスタンブール"], 41.01, 28.98, 1.0, "イスタンブール"],
+  [["カイロ"], 30.04, 31.24, 1.2, "カイロ"],
+  [["ドバイ"], 25.20, 55.27, 1.0, "ドバイ"],
+  [["モスクワ"], 55.76, 37.62, 1.5, "モスクワ"],
+  [["北京"], 39.90, 116.40, 1.2, "北京"],
+  [["上海"], 31.23, 121.47, 1.2, "上海"],
+  [["香港"], 22.32, 114.17, 0.9, "香港"],
+  [["台北"], 25.03, 121.57, 0.9, "台北"],
+  [["ソウル"], 37.57, 126.98, 1.0, "ソウル"],
+  [["バンコク"], 13.76, 100.50, 1.0, "バンコク"],
+  [["シンガポール"], 1.35, 103.82, 0.8, "シンガポール"],
+  [["ジャカルタ"], -6.21, 106.85, 1.2, "ジャカルタ"],
+  [["デリー", "ムンバイ"], 24.00, 78.50, 3.0, "インド"],
+  [["シドニー"], -33.87, 151.21, 1.2, "シドニー"],
+  [["メルボルン"], -37.81, 144.96, 1.2, "メルボルン"],
+  [["オークランド"], -36.85, 174.76, 1.2, "オークランド"],
+  [["サンパウロ"], -23.55, -46.63, 1.5, "サンパウロ"],
+  [["リオデジャネイロ"], -22.91, -43.17, 1.2, "リオデジャネイロ"],
+  [["ブエノスアイレス"], -34.60, -58.38, 1.5, "ブエノスアイレス"],
+  [["メキシコシティ"], 19.43, -99.13, 1.5, "メキシコシティ"],
+  [["レイキャビク"], 64.15, -21.94, 1.2, "レイキャビク"],
+  [["エベレスト", "ヒマラヤ"], 28.20, 85.80, 1.8, "ヒマラヤ／エベレスト"],
+  [["サハラ"], 23.00, 10.00, 5.0, "サハラ砂漠"],
+  [["アルプス"], 46.50, 8.50, 2.5, "アルプス"],
+  [["アンデス"], -15.00, -72.00, 4.0, "アンデス"],
+  [["ロッキー山脈", "ロッキー"], 44.00, -110.50, 3.5, "ロッキー山脈"],
+  [["グランドキャニオン"], 36.10, -112.10, 1.2, "グランドキャニオン"],
+  [["アマゾン"], -4.00, -63.00, 4.0, "アマゾン"],
+  [["麻雀"], 31.23, 121.47, 3.0, "中国（麻雀の発祥）"],
+  [["ホルムズ"], 26.50, 56.30, 1.5, "ホルムズ海峡"],
+  [["スエズ"], 30.00, 32.30, 1.2, "スエズ運河"],
+  [["パナマ運河"], 9.10, -79.70, 1.2, "パナマ運河"],
+  [["マラッカ"], 4.00, 100.00, 1.8, "マラッカ海峡"],
+  [["ジブラルタル"], 36.10, -5.35, 1.2, "ジブラルタル"],
+  [["中東"], 27.00, 45.00, 4.5, "中東"]
+];
+/* Generic country names: TITLE match only (a passing mention in a
+   body is not a geographic tie; city names above may match bodies). */
+var GEO_COUNTRIES = [
+  [["アメリカ合衆国", "アメリカ"], 38.50, -96.00, 5.0, "アメリカ"],
+  [["イギリス", "英国"], 53.50, -2.50, 3.5, "イギリス"],
+  [["フランス"], 46.80, 2.50, 3.5, "フランス"],
+  [["ドイツ"], 51.10, 10.40, 3.5, "ドイツ"],
+  [["イタリア"], 42.80, 12.80, 3.0, "イタリア"],
+  [["スペイン"], 40.20, -3.60, 3.5, "スペイン"],
+  [["中国"], 34.50, 103.00, 5.0, "中国"],
+  [["インド"], 22.00, 79.00, 4.5, "インド"],
+  [["オーストラリア"], -25.50, 134.00, 5.0, "オーストラリア"],
+  [["ブラジル"], -10.80, -52.90, 5.0, "ブラジル"],
+  [["ロシア"], 60.00, 95.00, 7.0, "ロシア"],
+  [["韓国"], 36.50, 127.90, 2.5, "韓国"],
+  [["台湾"], 23.70, 121.00, 1.8, "台湾"],
+  [["タイ王国", "タイ料理", "タイの", "タイ人"], 15.90, 101.00, 3.5, "タイ"],
+  [["ベトナム"], 16.20, 107.80, 3.0, "ベトナム"],
+  [["インドネシア"], -2.20, 118.00, 5.0, "インドネシア"],
+  [["エジプト"], 26.80, 30.80, 3.5, "エジプト"],
+  [["トルコ"], 39.00, 35.20, 3.5, "トルコ"],
+  [["ギリシャ"], 39.00, 22.00, 3.0, "ギリシャ"],
+  [["スイス"], 46.80, 8.20, 2.2, "スイス"],
+  [["オランダ"], 52.20, 5.30, 2.0, "オランダ"],
+  [["メキシコ"], 23.90, -102.00, 4.5, "メキシコ"]
+];
+var GEO_SEAS = [
+  [["日本海"], 38.00, 134.50, 2.8, "日本海"],
+  [["東シナ海"], 28.00, 124.00, 2.8, "東シナ海"],
+  [["南シナ海"], 15.00, 114.00, 3.2, "南シナ海"],
+  [["オホーツク海"], 58.00, 155.00, 3.5, "オホーツク海"],
+  [["ベーリング海"], 60.00, -175.00, 3.5, "ベーリング海"],
+  [["地中海"], 36.00, 17.50, 3.8, "地中海"],
+  [["カリブ海"], 16.00, -76.00, 3.2, "カリブ海"],
+  [["バルト海"], 58.00, 20.00, 2.2, "バルト海"],
+  [["黒海"], 43.50, 34.50, 2.2, "黒海"],
+  [["紅海"], 20.00, 39.00, 2.2, "紅海"],
+  [["ペルシャ湾"], 26.50, 52.00, 2.0, "ペルシャ湾"],
+  [["大西洋"], 16.00, -35.00, 8.0, "大西洋"],
+  [["インド洋"], -18.00, 78.00, 8.0, "インド洋"],
+  [["北極海"], 82.00, 0.00, 5.0, "北極海"],
+  [["南極", "南大洋"], -63.00, 90.00, 7.0, "南極海"],
+  [["太平洋"], 4.00, -156.00, 8.0, "太平洋"]
+];
+var GEO_SEA_WORDS = ["海洋", "深海", "海流", "潮汐", "潮の", "津波", "海底", "海水", "海面", "波力", "サンゴ", "海の", "海水浴", "遠洋", "沿岸", "海峡", "海溝", "大陸棚", "海水温", "プランクトン"];
+var GEO_EVENTS = [
+  [["タイタニック"], 41.70, -49.90, 1.5, "タイタニック沈没地点（北大西洋）"],
+  [["チェルノブイリ"], 51.40, 30.10, 1.2, "チェルノブイリ"],
+  [["ノーベル賞"], 59.33, 18.07, 2.0, "ストックホルム（ノーベル賞授賞式）"],
+  [["アポロ", "月面着陸"], 29.76, -95.37, 2.5, "ヒューストン（アポロ計画の管制）"],
+  [["ベルリンの壁"], 52.52, 13.40, 1.2, "ベルリン（壁のあった街）"]
+];
+var GEO_JAPAN_WORDS = ["日本語", "ひらがな", "カタカナ", "敬語", "漢字の読み", "和風", "和製", "侍", "忍者", "神社", "相撲", "柔道", "空手", "剣道", "将棋", "囲碁", "俳句", "短歌", "歌舞伎", "温泉", "銭湯", "寿司", "刺身", "味噌", "醤油", "日本酒", "抹茶", "ラーメン", "駅弁", "カラオケ", "畳", "障子", "日本人", "日本の", "日本"];
+var GEO_CANADA_WORDS = ["カナダ", "カナディアン", "メープル", "ティムホートンズ", "アイスホッケー", "カナダ式"];
+/* genre code -> [lat, lon, spread, reason] (kind 'theme') */
+var GEO_GENRE = {
+  mech: [53.50, -2.20, 3.5, "産業革命の地・イギリス"],
+  math: [33.30, 44.40, 3.0, "代数学の都バグダッド"],
+  digital: [37.40, -122.00, 2.5, "コンピュータ産業の中心シリコンバレー"],
+  science: [50.50, 10.00, 4.0, "近代科学の大学が集まる中央ヨーロッパ"],
+  body: [45.40, 11.90, 2.5, "解剖学の父ヴェサリウスの地パドヴァ"],
+  music: [48.21, 16.37, 2.2, "音楽の都ウィーン"],
+  food: [42.80, 12.80, 3.2, "食の国イタリア"],
+  hosp: [46.80, 8.20, 2.2, "ホテル学発祥の地スイス"],
+  sports: [37.60, 21.60, 2.2, "オリンピック発祥の地オリンピア"],
+  games: [22.00, 79.00, 4.0, "チェスの起源チャトランガの地インド"],
+  history: [36.00, 19.00, 4.0, "文明の交差点・地中海"],
+  city: [51.51, -0.13, 2.2, "地下鉄発祥の地ロンドン"],
+  money: [40.71, -74.01, 2.8, "金融の中心ニューヨーク"],
+  marketing: [48.86, 2.35, 2.8, "ブランドと広告の都パリ"],
+  words: [41.01, 28.98, 2.8, "東西の言葉が交わるイスタンブール"],
+  visual: [34.10, -118.33, 2.2, "映画の都ハリウッド"],
+  other: [5.00, -150.00, 7.0, "どこにも属さない知識は太平洋へ"]
+};
+var GEO_NATURE_SPACE_WORDS = ["宇宙", "惑星", "恒星", "銀河", "星雲", "ブラックホール", "月", "太陽", "彗星", "流星", "天体", "軌道", "重力波", "ビッグバン", "系外", "火星", "金星", "木星", "土星", "天王星", "海王星", "水星", "冥王星", "小惑星", "隕石", "オーロラ", "皆既", "日食", "月食"];
+var GEO_NATURE_LAND = [
+  [-4.00, -63.00, 5.0, "アマゾンの熱帯雨林"],
+  [1.00, 32.00, 5.0, "東アフリカのサバンナ"],
+  [-25.00, 134.00, 5.0, "オーストラリアの大地"]
+];
+function geoHit(text, table) {
+  for (var k = 0; k < table.length; k++) {
+    var kws = table[k][0];
+    for (var j = 0; j < kws.length; j++) if (text.indexOf(kws[j]) >= 0) return table[k];
+  }
+  return null;
+}
+function geoWordsHit(text, words) {
+  for (var j = 0; j < words.length; j++) if (text.indexOf(words[j]) >= 0) return words[j];
+  return null;
+}
+/* Returns {lat, lon, spread, kind, label} for one topic. */
+function geoClassify(title, body, genreCode, idx) {
+  var t = String(title || ""), b = String(body || "");
+  var hit = geoHit(t, GEO_PLACES) || geoHit(b, GEO_PLACES) || geoHit(t, GEO_COUNTRIES);
+  if (hit) return { lat: hit[1], lon: hit[2], spread: hit[3], kind: "place", label: hit[4] };
+  hit = geoHit(t, GEO_SEAS) || geoHit(b, GEO_SEAS);
+  if (hit) return { lat: hit[1], lon: hit[2], spread: hit[3], kind: "sea", label: hit[4] };
+  if (geoWordsHit(t, GEO_SEA_WORDS) || geoWordsHit(b, GEO_SEA_WORDS)) {
+    return { lat: 8.00, lon: -158.00, spread: 8.0, kind: "sea", label: "太平洋（彼の海）" };
+  }
+  hit = geoHit(t, GEO_EVENTS) || geoHit(b, GEO_EVENTS);
+  if (hit) return { lat: hit[1], lon: hit[2], spread: hit[3], kind: "event", label: hit[4] };
+  if (geoWordsHit(t, GEO_CANADA_WORDS) || geoWordsHit(b, GEO_CANADA_WORDS)) {
+    return { lat: GEO_CANADA.lat, lon: GEO_CANADA.lon, spread: GEO_CANADA.spread, kind: "canada", label: GEO_CANADA.label };
+  }
+  if (geoWordsHit(t, GEO_JAPAN_WORDS) || (b.indexOf("日本") >= 0 && geoWordsHit(t + b, GEO_JAPAN_WORDS))) {
+    return { lat: GEO_JAPAN.lat, lon: GEO_JAPAN.lon, spread: GEO_JAPAN.spread, kind: "japan", label: GEO_JAPAN.label };
+  }
+  if (genreCode === "nature") {
+    if (geoWordsHit(t, GEO_NATURE_SPACE_WORDS) || geoWordsHit(b, GEO_NATURE_SPACE_WORDS)) {
+      return { lat: 0.00, lon: -155.00, spread: 7.0, kind: "theme", label: "太平洋の赤道上（宇宙に国境はない）" };
+    }
+    var alt = GEO_NATURE_LAND[idx % GEO_NATURE_LAND.length];
+    return { lat: alt[0], lon: alt[1], spread: alt[2], kind: "theme", label: alt[3] };
+  }
+  var g = GEO_GENRE[genreCode] || GEO_GENRE.other;
+  return { lat: g[0], lon: g[1], spread: g[2], kind: "theme", label: g[3] };
+}
+
+  var GEO_LON0 = 183; /* calibrated against SPH_HOME in simulation:
+     the home view centres the Pacific — Tokyo front-left (depth
+     ~0.5), Vancouver front-right (~0.75), London on the far side,
+     east to the right (no mirroring) */
+  var geoInfo = [];
+  function latLonToVec(lat, lon) {
+    var ph = lat * Math.PI / 180, th = (lon + GEO_LON0) * Math.PI / 180;
+    return [Math.cos(ph) * Math.sin(th), -Math.sin(ph), Math.cos(ph) * Math.cos(th)];
+  }
   function layoutSphere() {
     sx = new Float32Array(N); sy = new Float32Array(N); sz = new Float32Array(N);
-    sphPatches = [];
-    var byShelf = [], counts = [], i, s;
-    for (s = 0; s < NS; s++) { byShelf.push([]); counts.push(0); }
-    for (i = 0; i < N; i++) { byShelf[genreOf[i]].push(i); counts[genreOf[i]]++; }
-    var cum = 0;
+    sphPatches = []; geoInfo = new Array(N);
+    var clusters = {}, i, s;
+    for (i = 0; i < N; i++) {
+      var t = topics[i], g;
+      if (t.nb) g = { lat: t.nb.lat, lon: t.nb.lon, spread: 2.0, kind: t.nb.gk === "theme" ? "theme" : "place", label: t.nb.gl };
+      else g = geoClassify(t.t, t.b || "", t.g, i);
+      geoInfo[i] = g;
+      var key = g.kind + "|" + g.label;
+      (clusters[key] = clusters[key] || []).push(i);
+    }
+    Object.keys(clusters).forEach(function (key) {
+      var idxs = clusters[key], n = idxs.length;
+      idxs.forEach(function (idx, k) {
+        var g = geoInfo[idx];
+        var rr = n <= 1 ? 0 : g.spread * 1.5 * Math.sqrt((k + 0.5) / n);
+        var aa = k * 2.399963 + idx * 0.7;
+        var lat = g.lat + rr * Math.cos(aa) * 0.7;
+        var lon = g.lon + (rr * Math.sin(aa)) / Math.max(0.35, Math.cos(g.lat * Math.PI / 180));
+        lat = Math.max(-84, Math.min(84, lat));
+        var u = latLonToVec(lat, lon);
+        sx[idx] = SPH_CX + SPH_R * u[0]; sy[idx] = SPH_CY + SPH_R * u[1]; sz[idx] = SPH_R * u[2];
+      });
+    });
+    /* Shelf patches keep the old shape; the centre is now the
+       shelf's geographic centroid, so the shelf labels and the
+       focus swing work as before. */
     for (s = 0; s < NS; s++) {
-      var n = counts[s];
-      if (!n) { sphPatches.push(null); continue; }
-      var f0 = cum / N, f1 = (cum + n) / N; cum += n;
-      var th0 = Math.acos(1 - 2 * f0), th1 = Math.acos(1 - 2 * f1);
-      var bandH = th1 - th0, thMid = (th0 + th1) / 2;
-      var sinMid = Math.max(0.25, Math.sin(thMid));
-      var rows = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * bandH / (2 * Math.PI * sinMid)))));
-      /* per-row counts ∝ sin θ (largest remainder, then lift any
-         empty row from the fullest one) */
-      var rowTh = [], weights = [], wSum = 0, r;
-      for (r = 0; r < rows; r++) { var thR = th0 + (r + 0.5) * bandH / rows; rowTh.push(thR); var wR = Math.sin(thR); weights.push(wR); wSum += wR; }
-      var rowN = weights.map(function (w) { return Math.floor(n * w / wSum); });
-      var placed = 0; rowN.forEach(function (c) { placed += c; });
-      var frac = weights.map(function (w, ri) { return { ri: ri, f: n * w / wSum - rowN[ri] }; }).sort(function (a, b) { return b.f - a.f; });
-      for (var fi = 0; placed < n && fi < frac.length; fi++, placed++) rowN[frac[fi % frac.length].ri]++;
-      for (r = 0; r < rows; r++) {
-        if (rowN[r] > 0) continue;
-        var big = 0; for (var r2 = 0; r2 < rows; r2++) if (rowN[r2] > rowN[big]) big = r2;
-        if (rowN[big] > 1) { rowN[big]--; rowN[r] = 1; }
-      }
-      var phase = s * 2.399963; /* golden angle: decorrelate meridians */
-      var k = 0;
-      for (r = 0; r < rows; r++) {
-        var m = rowN[r]; if (!m) continue;
-        var sinT = Math.sin(rowTh[r]), cosT = Math.cos(rowTh[r]);
-        for (var j = 0; j < m; j++) {
-          var idx = byShelf[s][k++];
-          var phi = phase + (j + 0.5) * Math.PI * 2 / m;
-          sx[idx] = SPH_CX + SPH_R * sinT * Math.sin(phi);
-          sy[idx] = SPH_CY - SPH_R * cosT;
-          sz[idx] = SPH_R * sinT * Math.cos(phi);
-        }
-      }
-      sphPatches.push({ shelf: s, count: n, th0: th0, th1: th1, thMid: thMid, rows: rows,
-        center: [0, -Math.cos(thMid), Math.sin(thMid)] });
+      var cnt = 0, cx = 0, cy = 0, cz = 0;
+      for (i = 0; i < N; i++) if (genreOf[i] === s) { cnt++; cx += sx[i] - SPH_CX; cy += sy[i] - SPH_CY; cz += sz[i]; }
+      if (!cnt) { sphPatches.push(null); continue; }
+      var cl = Math.sqrt(cx * cx + cy * cy + cz * cz) || 1;
+      sphPatches.push({ shelf: s, count: cnt, th0: 0, th1: Math.PI, thMid: Math.PI / 2, rows: 1, center: [cx / cl, cy / cl, cz / cl] });
     }
     sphOrder = new Int32Array(N);
     for (i = 0; i < N; i++) sphOrder[i] = i;
   }
+  function getGlobeGeo() { return geoInfo; }
 
   /* ---------- rings layout (deterministic polar grid) -------------
      Shelf s gets an angular sector proportional to its item count:
@@ -2883,9 +3160,15 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     var roll = Math.atan2(-(2 * (x * y - z * w)), 1 - 2 * (x * x + z * z));
     return { yaw: yaw, pitch: pitch, roll: roll };
   }
-  function curX(i) { return mode === "graph" ? (morph.active ? mx[i] : (arrange === "rings" ? rx[i] : sx[i])) : bx[i]; }
-  function curY(i) { return mode === "graph" ? (morph.active ? my[i] : (arrange === "rings" ? ry[i] : sy[i])) : by[i]; }
+  function curX(i) { if (morph.active) return mx[i]; return mode === "graph" ? (arrange === "rings" ? rx[i] : sx[i]) : mode === "stars" ? (kx ? kx[i] : 500) : bx[i]; }
+  function curY(i) { if (morph.active) return my[i]; return mode === "graph" ? (arrange === "rings" ? ry[i] : sy[i]) : mode === "stars" ? (ky ? ky[i] : 360) : by[i]; }
   function project(x, y, z, now, out) {
+    if (mode === "stars") {
+      out.x = fitCX + cam.x + (x - 500) * baseScale * cam.zoom;
+      out.y = fitCY + cam.y + (y - 360) * baseScale * cam.zoom;
+      out.s = baseScale * cam.zoom; out.depth = 0.5;
+      return out;
+    }
     if (mode === "brain") {
       var dx = x - CX, dy = y - CY, dz = z;
       var M = rotMatrix(now);
@@ -2928,8 +3211,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     dpr = Math.min(2, dprRaw);
     elCanvas.width = Math.round(stageW * dpr); elCanvas.height = Math.round(stageH * dpr);
     var pad = 12;
-    if (mode === "graph") {
-      var F = arrange === "rings" ? FITR : FITSPH;
+    if (mode === "graph" || mode === "stars") {
+      var F = mode === "stars" ? FITSTARS : (arrange === "rings" ? FITR : FITSPH);
       baseScale = Math.max(0.05, Math.min((stageW - pad * 2) / F.w, (stageH - pad * 2) / F.h));
       fitCX = stageW / 2;
       fitCY = pad + (stageH - pad * 2) / 2;
@@ -2967,27 +3250,20 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   /* BN-459: the narrow layout breakpoint is 1100px (seg-001 CSS) —
      sidebar-narrowed tablet widths get the column layout too. */
   var narrowMq = window.matchMedia ? window.matchMedia("(max-width: 1100px)") : { matches: false };
-  function placeArrange() {
-    if (!elArrange || !elStage) return;
-    var slot = root.querySelector(".bv-arrange-slot");
-    var want = narrowMq.matches ? slot : elStage;
-    if (want && elArrange.parentNode !== want) want.appendChild(elArrange);
-    if (elShell && want && elShell.parentNode !== want) want.appendChild(elShell);
-  }
+  function placeArrange() { /* retired 2026-12-07: no sub-toggle left to place */ }
   /* BN-545: shell switch visibility follows the mode exactly like
      the arrange switch — brain mode shows the shell switch, graph
      mode shows arrange; the narrow slot hosts whichever is live. */
   function syncModeControls(m) {
-    if (elArrange) elArrange.hidden = m !== "graph";
-    if (elShell) elShell.hidden = m !== "brain";
+    /* 2026-12-07: no sub-toggles remain; the legacy arrange slot
+       (if an older skeleton left one) never activates. */
     var slot = root.querySelector(".bv-arrange-slot");
-    if (slot) slot.classList.toggle("on", m === "graph" || m === "brain");
-    placeArrange();
+    if (slot) slot.classList.remove("on");
   }
   function refreshProj(now) {
     var P = { x: 0, y: 0, s: 1, depth: 0 };
     for (var i = 0; i < N; i++) {
-      project(curX(i), curY(i), mode === "brain" ? bz[i] : (arrange === "sphere" ? sz[i] : 0.5), now, P);
+      project(curX(i), curY(i), mode === "brain" ? bz[i] : (mode === "graph" && arrange === "sphere" ? sz[i] : 0.5), now, P);
       projCache[i * 2] = P.x; projCache[i * 2 + 1] = P.y;
       if (projDepth) projDepth[i] = P.depth;
     }
@@ -3020,15 +3296,15 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   /* ---------- chrome text (header / hints / rail) ---------- */
   function refreshChrome() {
     root.querySelector(".bv-title").textContent = L("title");
-    viewBtns.brain.textContent = L("viewBrain");
-    viewBtns.graph.textContent = L("viewGraph");
     viewBtns.list.textContent = L("viewList");
+    viewBtns.rings.textContent = L("viewAlign");
+    viewBtns.brain.textContent = L("viewBrain");
+    viewBtns.globe.textContent = L("viewGlobe");
+    viewBtns.stars.textContent = L("viewStars");
     if (elRBack) elRBack.textContent = "‹ " + L("readerBack");
     if (elFBack) elFBack.textContent = "‹ " + L("readerBack");
     root.querySelector(".bv-rail h5").textContent = L("legend");
-    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (mode === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintSphere")) : L("hintBrain"));
-    if (arrBtns.rings) { arrBtns.rings.textContent = L("arrRings"); arrBtns.sphere.textContent = L("arrSphere"); arrBtns.rings.classList.toggle("on", arrange === "rings"); arrBtns.sphere.classList.toggle("on", arrange === "sphere"); }
-    syncShellChrome();
+    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : hintForView(viewOf());
     if (elHub) elHub.innerHTML = "<b>" + esc(L("hubTitle")) + "</b>";
     railBtns.forEach(function (b, i) {
       b.querySelector(".nm").textContent = GENRE_JA[i];
@@ -3164,7 +3440,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     if (mode === "list") { scrollListToShelf(i); return; }
     if (mode === "graph" && arrange === "rings") { startRingFocus(i); return; }
     if (mode === "graph" && arrange === "sphere") { startSphereFocus(i); return; }
-    var target = mode === "brain" ? (centroids ? centroids[i] : anchors[i]) : anchors[i];
+    var target = mode === "brain" ? (centroids ? centroids[i] : anchors[i]) : (mode === "stars" && starCentroids && starCentroids[i] ? starCentroids[i] : anchors[i]);
     var wantZoom = 1.6;
     var from = { x: cam.x, y: cam.y, zoom: cam.zoom };
     var bs = baseScale, tx, ty;
@@ -3212,7 +3488,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   function clearFocus() {
     focusShelf = -1;
     railBtns.forEach(function (b) { b.classList.remove("on"); });
-    elHint.textContent = mode === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintSphere")) : L("hintBrain");
+    elHint.textContent = hintForView(viewOf());
     if (mode === "graph" && arrange === "rings") { startRingFocus(-1); return; }
     if (mode === "graph" && arrange === "sphere") { startSphereFocus(-1); return; }
     if (mode !== "list") camAnim = { t0: performance.now(), dur: reduced ? 0 : 1200, from: { x: cam.x, y: cam.y, zoom: cam.zoom }, to: { x: 0, y: 0, zoom: 1 } };
@@ -3569,36 +3845,53 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   }
 
   /* ---------- view switching --------------------------------------- */
-  function setMode(m) {
-    if (m === mode || !dataReady) return;
+  /* ---------- view switching (2026-12-07 one-level mode row) -----
+     Views: list | rings | brain | globe | stars. The 2D graph and
+     its arrange sub-toggle no longer exist as UI: the aligned rings
+     ARE the "aligned" view, the sphere grew into the globe view,
+     and the brain always shows its ghost shell. setMode/setArrange
+     remain as thin shims for legacy callers and probes. */
+  function setView(v) {
+    if (!dataReady) return;
+    if (v === viewOf()) { if (v === "list") buildList(); return; }
     stopGlide();
-    var prev = mode; mode = m;
+    var prevMode = mode;
+    var snap = prevMode !== "list" ? snapshotPos() : null;
+    if (v === "list") mode = "list";
+    else if (v === "brain") mode = "brain";
+    else if (v === "stars") mode = "stars";
+    else { mode = "graph"; arrange = v === "globe" ? "sphere" : "rings"; }
     resize();
-    Object.keys(viewBtns).forEach(function (k) { viewBtns[k].classList.toggle("on", k === m); });
-    elLabels.style.display = m === "brain" ? "" : "none";
+    Object.keys(viewBtns).forEach(function (k) { viewBtns[k].classList.toggle("on", k === v); });
+    elLabels.style.display = mode === "brain" ? "" : "none";
     elGLabels.style.display = "none"; /* BN-177: per-node titles abolished */
-    elList.hidden = m !== "list";
-    elStage.style.display = m === "list" ? "none" : "";
-    syncModeControls(m);
-    if (!(m === "graph" && arrange === "rings")) hideRingLabels();
-    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (m === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintSphere")) : L("hintBrain"));
-    if (m === "list") { buildList(); return; }
-    if (m === "graph") {
+    elList.hidden = mode !== "list";
+    elStage.style.display = mode === "list" ? "none" : "";
+    syncModeControls(mode);
+    if (v !== "rings" && v !== "globe" && v !== "stars") hideRingLabels();
+    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : hintForView(v);
+    if (mode === "list") { buildList(); return; }
+    if (v === "globe") ensureEarthData();
+    if (v === "stars") {
+      ensureStarsData();
+      if (starsReadyFlag && kx) startMorph(snap ? snap[0] : kx, snap ? snap[1] : ky, kx, ky, 700, "cubic");
+      else morph.active = false;
+      camAnim = { t0: performance.now(), dur: reduced ? 0 : 700, from: { x: cam.x, y: cam.y, zoom: cam.zoom }, to: { x: 0, y: 0, zoom: 1 } };
+      return;
+    }
+    if (mode === "graph") {
       if (arrange === "rings") {
         buildRLabelPool();
-        var fromR = prev === "brain" ? [bx, by] : snapshotPos();
-        startMorph(fromR[0], fromR[1], rx, ry, 500, "cubic");
+        startMorph(snap ? snap[0] : bx, snap ? snap[1] : by, rx, ry, 500, "cubic");
       } else {
-        /* sphere: no positional morph (the globe is 3D) — it grows
-           into place via sphGrow instead. */
         morph.active = false;
         sphIntroT0 = performance.now();
+        if (focusShelf >= 0) startSphereFocus(focusShelf);
       }
       camAnim = { t0: performance.now(), dur: reduced ? 0 : (arrange === "rings" ? 500 : 900), from: { x: cam.x, y: cam.y, zoom: cam.zoom }, to: { x: 0, y: 0, zoom: 1 } };
     }
-    if (m === "brain") {
-      var fromB = prev === "graph" ? snapshotPos() : null;
-      startMorph(fromB ? fromB[0] : bx, fromB ? fromB[1] : by, bx, by, arrange === "rings" && prev === "graph" ? 500 : 1000, arrange === "rings" && prev === "graph" ? "cubic" : "quad");
+    if (mode === "brain") {
+      startMorph(snap ? snap[0] : bx, snap ? snap[1] : by, bx, by, 1000, "quad");
       camAnim = { t0: performance.now(), dur: reduced ? 0 : 900, from: { x: cam.x, y: cam.y, zoom: cam.zoom }, to: { x: 0, y: 0, zoom: 1 } };
     }
   }
@@ -3607,22 +3900,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     rLabelPool.forEach(function (it) { it.el.style.display = "none"; });
     if (elHub) elHub.hidden = true;
   }
-  /* Switch the graph between the aligned rings and the 3D sphere:
-     rings morphs node-to-node in ~0.5 s (the study's layout-switch
-     grammar); entering the sphere grows the globe into place, and
-     leaving it morphs from the globe's flattened positions. */
-  function setArrange(a) {
-    if (a === arrange || !dataReady) return;
-    var snap = snapshotPos();
-    arrange = a;
-    if (arrBtns.rings) { arrBtns.rings.classList.toggle("on", a === "rings"); arrBtns.sphere.classList.toggle("on", a === "sphere"); }
-    elGLabels.style.display = "none"; /* BN-177: per-node titles abolished */
-    if (mode !== "graph") return;
-    resize();
-    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (a === "rings" ? L("hintRings") : L("hintSphere"));
-    if (a === "rings") { buildRLabelPool(); startMorph(snap[0], snap[1], rx, ry, 500, "cubic"); }
-    else { hideRingLabels(); morph.active = false; sphIntroT0 = performance.now(); if (focusShelf >= 0) startSphereFocus(focusShelf); }
-  }
+  function setMode(m) { /* legacy shim */ if (m === "graph") setView(arrange === "sphere" ? "globe" : "rings"); else setView(m); }
+  function setArrange(a) { /* legacy shim */ if (mode === "graph") setView(a === "sphere" ? "globe" : "rings"); else arrange = a; }
   function startMorph(fxA, fyA, txA, tyA, dur, easeKind) {
     if (reduced) { morph.active = false; return; }
     morph.from = { x: new Float32Array(fxA), y: new Float32Array(fyA) };
@@ -3850,9 +4129,9 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     var rPx = SPH_R * C.s * sphGrow;
     if (rPx < 8) return;
     var grd = ctx.createRadialGradient(C.x - rPx * 0.25, C.y - rPx * 0.3, rPx * 0.1, C.x, C.y, rPx);
-    grd.addColorStop(0, "rgba(23,34,60,0.92)");
-    grd.addColorStop(0.72, "rgba(12,18,36,0.94)");
-    grd.addColorStop(1, "rgba(6,9,19,0.96)");
+    grd.addColorStop(0, "rgba(21,52,96,0.95)");
+    grd.addColorStop(0.72, "rgba(11,30,60,0.96)");
+    grd.addColorStop(1, "rgba(5,12,28,0.97)");
     ctx.fillStyle = grd;
     ctx.beginPath(); ctx.arc(C.x, C.y, rPx, 0, 6.2832); ctx.fill();
     var P = { x: 0, y: 0, s: 1, depth: 0 };
@@ -3861,6 +4140,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       project(SPH_CX + SPH_R * st * Math.sin(ph), SPH_CY - SPH_R * Math.cos(th), SPH_R * st * Math.cos(ph), now, out);
       return out;
     }
+    if (window.__EARTH__ && window.__EARTH__.rings) drawContinents(now);
     ctx.lineWidth = 1;
     var steps = 44, k, prev = null, cur = null;
     /* Segments are bucketed into four depth alphas and stroked as
@@ -3947,6 +4227,221 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       el.style.transform = "translate(" + cxp.toFixed(1) + "px," + cyp.toFixed(1) + "px) translate(-50%,-50%)";
       el.style.opacity = focusShelf >= 0 && focusShelf !== it.s ? "0.35" : "0.95";
     });
+  }
+
+  /* ---------- continents (2026-12-07) ------------------------------
+     Real coastlines (Natural Earth 110m land, simplified to ~2.2k
+     points; assets/earth-data.js, lazy). Each ring is walked edge by
+     edge: front-facing runs are filled as land and closed along the
+     limb arc; back-facing runs are stroked faintly through the glass
+     of the ocean. Everything goes through project(), so the coasts
+     can never disagree with the dots. */
+  var earthLoading = false;
+  function ensureEarthData() {
+    if (window.__EARTH__ || earthLoading) return;
+    earthLoading = true;
+    loadScript("assets/earth-data.js", function () {}, function () { earthLoading = false; });
+  }
+  function drawContinents(now) {
+    var C = { x: 0, y: 0, s: 1, depth: 0 };
+    project(SPH_CX, SPH_CY, 0, now, C);
+    var rPx = SPH_R * C.s * sphGrow;
+    if (rPx < 8) return;
+    var M = sphMatrix(now);
+    var rings = window.__EARTH__.rings;
+    function viewVec(lat, lon) {
+      var u = latLonToVec(lat, lon);
+      return [M[0] * u[0] + M[1] * u[1] + M[2] * u[2], M[3] * u[0] + M[4] * u[1] + M[5] * u[2], M[6] * u[0] + M[7] * u[1] + M[8] * u[2]];
+    }
+    /* project a view-space unit vector exactly as project() does */
+    function scr(v) {
+      var persp = 1 + v[2] * 0.18;
+      return [C.x + v[0] * rPx * persp, C.y + v[1] * rPx * persp];
+    }
+    for (var ri = 0; ri < rings.length; ri++) {
+      var ring = rings[ri], m = ring.length / 2; /* flat [lat,lon]*n, quantized x4 */
+      if (m < 3) continue;
+      /* densify edges to <=3 degrees, in view space */
+      var poly = [];
+      for (var k = 0; k < m; k++) {
+        var a = viewVec(ring[k * 2 + 1] / 4, ring[k * 2] / 4); /* asset order is [lon,lat] x4 */
+        var b = viewVec(ring[((k + 1) % m) * 2 + 1] / 4, ring[((k + 1) % m) * 2] / 4);
+        var dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
+        var steps = Math.max(1, Math.ceil(Math.acos(dot) / 0.052));
+        for (var q = 0; q < steps; q++) {
+          var t = q / steps, iv = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+          var il = Math.sqrt(iv[0] * iv[0] + iv[1] * iv[1] + iv[2] * iv[2]) || 1;
+          poly.push([iv[0] / il, iv[1] / il, iv[2] / il]);
+        }
+      }
+      /* far side: faint coastline strokes only */
+      ctx.strokeStyle = "rgba(120,160,120,0.10)"; ctx.lineWidth = 1; ctx.beginPath();
+      var started = false;
+      for (var k2 = 0; k2 <= poly.length; k2++) {
+        var pv = poly[k2 % poly.length];
+        if (pv[2] <= 0) { var sp = scr(pv); if (!started) { ctx.moveTo(sp[0], sp[1]); started = true; } else ctx.lineTo(sp[0], sp[1]); }
+        else started = false;
+      }
+      ctx.stroke();
+      /* clip the polygon to the front hemisphere (z >= 0) and fill:
+         the clipped boundary lies on the limb, so the fill is exact */
+      var clipped = [];
+      for (var k3 = 0; k3 < poly.length; k3++) {
+        var cur3 = poly[k3], nxt = poly[(k3 + 1) % poly.length];
+        if (cur3[2] >= 0) clipped.push(cur3);
+        if ((cur3[2] >= 0) !== (nxt[2] >= 0)) {
+          var tt = cur3[2] / (cur3[2] - nxt[2]);
+          clipped.push([cur3[0] + (nxt[0] - cur3[0]) * tt, cur3[1] + (nxt[1] - cur3[1]) * tt, 0]);
+        }
+      }
+      if (clipped.length < 3) continue;
+      /* Consecutive z=0 vertices in the clipped polygon mark where
+         the ring's back run was cut away: the true boundary there
+         follows the limb, so subdivide that span by slerping the
+         two 3D boundary points (both lie in the z=0 plane, so the
+         slerp stays on the limb circle). */
+      var path = [];
+      for (var k4 = 0; k4 < clipped.length; k4++) {
+        var v0 = clipped[k4], v1 = clipped[(k4 + 1) % clipped.length];
+        path.push(v0);
+        if (v0[2] === 0 && v1[2] === 0) {
+          var dt2 = Math.max(-1, Math.min(1, v0[0] * v1[0] + v0[1] * v1[1] + v0[2] * v1[2]));
+          var ang2 = Math.acos(dt2), nseg = Math.max(1, Math.ceil(ang2 / 0.09));
+          for (var q2 = 1; q2 < nseg; q2++) {
+            var t2 = q2 / nseg, w0 = Math.sin((1 - t2) * ang2) / Math.sin(ang2), w1 = Math.sin(t2 * ang2) / Math.sin(ang2);
+            path.push([v0[0] * w0 + v1[0] * w1, v0[1] * w0 + v1[1] * w1, 0]);
+          }
+        }
+      }
+      ctx.beginPath();
+      path.forEach(function (v, ix) { var sp2 = scr(v); if (ix === 0) ctx.moveTo(sp2[0], sp2[1]); else ctx.lineTo(sp2[0], sp2[1]); });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(86,124,74,0.92)"; ctx.fill();
+      ctx.strokeStyle = "rgba(168,205,150,0.55)"; ctx.lineWidth = 1; ctx.stroke();
+    }
+  }
+
+  /* ---------- constellation mode (2026-12-07) -----------------------
+     One real constellation per shelf (assets/stars-data.js, lazy;
+     star positions + magnitudes are the real catalogue values —
+     d3-celestial line figures over the HYG star catalogue). Inside
+     a shelf, items sort by connection count (deg — the same number
+     the reader shows) descending and take the figure's stars
+     brightest-first: the brightest star IS the most connected
+     knowledge. Overflow continues the same order onto faint scatter
+     stars around the figure, so the outline always reads first. */
+  var kx = null, ky = null, starR = null, starCentroids = [], starLinesCache = null, starVertNode = [];
+  var starsReadyFlag = false, starsLoading = false;
+  function ensureStarsData() {
+    if (window.__STARS__) { if (!starsReadyFlag) layoutStars(); return; }
+    if (starsLoading) return;
+    starsLoading = true;
+    loadScript("assets/stars-data.js", function () {
+      starsLoading = false;
+      layoutStars();
+      if (mode === "stars" && kx) { var sn = snapshotPos(); startMorph(sn[0], sn[1], kx, ky, 700, "cubic"); }
+    }, function () { starsLoading = false; });
+  }
+  function layoutStars() {
+    var SD = window.__STARS__; if (!SD || !N) return;
+    kx = new Float32Array(N); ky = new Float32Array(N); starR = new Float32Array(N);
+    starCentroids = []; starLinesCache = []; starVertNode = [];
+    var cols = 5, rowsG = 4, cellW = 1000 / cols, cellH = 720 / rowsG;
+    for (var s = 0; s < NS; s++) {
+      var fig = SD[GENRE_CODE[s]];
+      var items = [];
+      for (var i = 0; i < N; i++) if (genreOf[i] === s) items.push(i);
+      items.sort(function (a, b) { return deg[b] - deg[a] || a - b; });
+      var cen = [(s % cols) * cellW + cellW / 2, Math.floor(s / cols) * cellH + cellH / 2];
+      starCentroids.push(cen); starVertNode.push([]);
+      if (!fig || !items.length) { starLinesCache.push(null); continue; }
+      var stars = fig.stars, raMean = 0;
+      stars.forEach(function (st) { raMean += st[0]; }); raMean /= stars.length;
+      var pts = stars.map(function (st) {
+        var ra = st[0]; while (ra - raMean > 180) ra -= 360; while (ra - raMean < -180) ra += 360;
+        return [ra, st[1], st[2]];
+      });
+      var minRa = 1e9, maxRa = -1e9, minDec = 1e9, maxDec = -1e9;
+      pts.forEach(function (p) { if (p[0] < minRa) minRa = p[0]; if (p[0] > maxRa) maxRa = p[0]; if (p[1] < minDec) minDec = p[1]; if (p[1] > maxDec) maxDec = p[1]; });
+      var cosMid = Math.cos(((minDec + maxDec) / 2) * Math.PI / 180);
+      var spanRa = Math.max(4, (maxRa - minRa) * cosMid), spanDec = Math.max(4, maxDec - minDec);
+      var sc = Math.min((cellW - 54) / spanRa, (cellH - 50) / spanDec);
+      function projStar(p) { return [cen[0] - (p[0] - (minRa + maxRa) / 2) * cosMid * sc, cen[1] - (p[1] - (minDec + maxDec) / 2) * sc]; }
+      var order = pts.map(function (p, k) { return k; }).sort(function (a, b) { return pts[a][2] - pts[b][2]; });
+      var vertNode = []; for (var vi = 0; vi < pts.length; vi++) vertNode.push(-1);
+      items.forEach(function (idx, rank) {
+        if (rank < order.length) {
+          var vk = order[rank], pp = projStar(pts[vk]);
+          kx[idx] = pp[0]; ky[idx] = pp[1];
+          starR[idx] = Math.max(1.7, 4.8 - pts[vk][2] * 0.62);
+          vertNode[vk] = idx;
+        } else {
+          var kk = rank - order.length, ang = kk * 2.399963 + s * 1.7, rad = Math.min(84, 13 + Math.sqrt(kk) * 7.2);
+          kx[idx] = cen[0] + Math.cos(ang) * rad * 1.3; ky[idx] = cen[1] + Math.sin(ang) * rad * 0.82;
+          starR[idx] = 1.05 + (kk % 3) * 0.25;
+        }
+      });
+      starVertNode[s] = vertNode;
+      starLinesCache.push(fig.lines.map(function (ln) { return [vertNode[ln[0]], vertNode[ln[1]]]; }).filter(function (pr) { return pr[0] >= 0 && pr[1] >= 0; }));
+      var mx2 = 0, my2 = 0, nv = 0;
+      vertNode.forEach(function (nd) { if (nd >= 0) { mx2 += kx[nd]; my2 += ky[nd]; nv++; } });
+      if (nv) starCentroids[s] = [mx2 / nv, my2 / nv];
+    }
+    starsReadyFlag = true;
+  }
+  function drawStarsLines(now) {
+    if (!starLinesCache) return;
+    ctx.fillStyle = "rgba(3,5,14,0.55)"; ctx.fillRect(0, 0, stageW, stageH);
+    ctx.lineWidth = 1;
+    for (var s = 0; s < NS; s++) {
+      var lines = starLinesCache[s]; if (!lines) continue;
+      var a = focusShelf >= 0 && focusShelf !== s ? 0.30 * focusDim + 0.04 : 0.34;
+      ctx.strokeStyle = css(shelfRgb[s], a);
+      ctx.beginPath();
+      lines.forEach(function (pr) {
+        ctx.moveTo(projCache[pr[0] * 2], projCache[pr[0] * 2 + 1]);
+        ctx.lineTo(projCache[pr[1] * 2], projCache[pr[1] * 2 + 1]);
+      });
+      ctx.stroke();
+    }
+  }
+  var starLabelSizes = null;
+  function layoutStarsLabels(now) {
+    if (!starCentroids || !starCentroids.length) { sLabelEls.forEach(function (el) { el.style.display = "none"; }); return; }
+    if (!starLabelSizes || frameCount % 120 === 0) starLabelSizes = sLabelEls.map(function (el) { return [el.offsetWidth || 92, el.offsetHeight || 30]; });
+    var items = [];
+    for (var s = 0; s < NS; s++) {
+      var el = sLabelEls[s]; if (!el) continue;
+      var P = { x: 0, y: 0, s: 1, depth: 0 };
+      project(starCentroids[s][0], starCentroids[s][1] - 54, 0.5, now, P);
+      items.push({ s: s, x: P.x, y: P.y, w: starLabelSizes[s][0], h: starLabelSizes[s][1], show: true });
+    }
+    var shown = [];
+    items.forEach(function (it) {
+      var clash = shown.some(function (o) { return Math.abs(o.x - it.x) < (o.w + it.w) / 2 + 4 && Math.abs(o.y - it.y) < (o.h + it.h) / 2 + 4; });
+      it.show = !clash; if (!clash) shown.push(it);
+    });
+    items.forEach(function (it) {
+      var el = sLabelEls[it.s];
+      if (!it.show) { if (el.style.display !== "none") el.style.display = "none"; return; }
+      el.style.display = "";
+      var cxp = Math.max(it.w / 2 + 4, Math.min(stageW - it.w / 2 - 4, it.x));
+      var cyp = Math.max(it.h / 2 + 4, Math.min(stageH - it.h / 2 - 4, it.y));
+      el.style.transform = "translate(" + cxp.toFixed(1) + "px," + cyp.toFixed(1) + "px) translate(-50%,-50%)";
+      el.style.opacity = focusShelf >= 0 && focusShelf !== it.s ? "0.35" : "0.95";
+    });
+  }
+  function getStarsInfo() {
+    if (!starsReadyFlag) return null;
+    var out = [];
+    for (var s = 0; s < NS; s++) {
+      var fig = window.__STARS__[GENRE_CODE[s]];
+      var items = [];
+      for (var i = 0; i < N; i++) if (genreOf[i] === s) items.push(i);
+      items.sort(function (a, b) { return deg[b] - deg[a] || a - b; });
+      out.push({ shelf: GENRE_CODE[s], constellation: fig ? fig.en : null, figureStars: fig ? fig.stars.length : 0, items: items.length, brightest: items.length ? { title: topics[items[0]].t, deg: deg[items[0]] } : null });
+    }
+    return out;
   }
 
   /* ---------- render loop ------------------------------------------ */
@@ -4105,6 +4600,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
          generic selection block above. */
       drawSphereUnderlay(now);
     }
+    if (mode === "stars") {
+      /* Constellation figures under the nodes: real star positions
+         and real line figures, from the projected cache. */
+      drawStarsLines(now);
+    }
     if (!reduced && bootDone && mode === "brain" && now - lastPulse > 210) {
       lastPulse = now;
       for (var tries2 = 0; tries2 < 8; tries2++) {
@@ -4173,7 +4673,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       var col = nodeRgb[i];
       if (cf > 0) col = mixRgb(col, [255, 214, 228], cf * 0.45);
       var r;
-      if (mode === "graph" && arrange === "rings") { r = ringDotR; }
+      if (mode === "stars") { r = starR ? starR[i] : 2; }
+      else if (mode === "graph" && arrange === "rings") { r = ringDotR; }
       else if (mode === "graph" && arrange === "sphere") { r = sphDotR; }
       else if (mode === "graph") { r = (2 + (deg[i] / 11) * 7); }
       else { r = BRAIN_DOT_R; }
@@ -4191,7 +4692,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
           ctx.drawImage(spr, px - hs, py - hs, hs * 2, hs * 2);
           ctx.globalAlpha = 1;
         }
-      } else if (deg[i] >= 8 || isSel) {
+      } else if (deg[i] >= 8 || isSel || (mode === "stars" && starR && starR[i] >= 3.2)) {
         var gr = pr * 3.4;
         var gg = ctx.createRadialGradient(px, py, 0, px, py, gr);
         gg.addColorStop(0, css(col, 0.5 * bright)); gg.addColorStop(1, css(col, 0));
@@ -4226,6 +4727,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     if (mode === "brain" && shellMesh && shellMode === "solid" && shellAlpha > 0.01) drawShellFaces(now);
     if (mode === "graph" && arrange === "sphere") {
       layoutSphereLabels(now);
+    } else if (mode === "stars") {
+      layoutStarsLabels(now);
     } else if (mode === "brain") {
       for (var li2 = 0; li2 < NS; li2++) {
         var el = labelEls[li2];
@@ -4346,15 +4849,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   }
   function enter() {
     if (!built) { buildSkeleton(); viewBtns[BV_DEFAULT_MODE].classList.add("on"); }
-    /* BN-292: every open starts on the 2D graph. In-session
-       switching is untouched; setMode only at open, when ready. */
-    if (dataReady && mode !== BV_DEFAULT_MODE) setMode(BV_DEFAULT_MODE);
-    else if (!dataReady && mode !== BV_DEFAULT_MODE) {
-      mode = BV_DEFAULT_MODE;
-      Object.keys(viewBtns).forEach(function (k) { viewBtns[k].classList.toggle("on", k === BV_DEFAULT_MODE); });
-      if (elList) elList.hidden = true;
-      if (elStage) elStage.style.display = "";
-    }
+    /* 2026-12-07: every open starts on the shelf list (the mode
+       row's first view). In-session switching is untouched. Before
+       the data lands, the skeleton's stage carries the loading
+       card as before; onBrainDataInner reveals the list. */
+    if (dataReady && viewOf() !== BV_DEFAULT_MODE) setView(BV_DEFAULT_MODE);
     lastGrab = performance.now();
     if (!dataReady && !loadFailed) startLoad();
     if (dataReady && lang() !== builtLang) onLangChanged();
@@ -4387,9 +4886,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   window.__BRAIN_VIEW__ = {
     getState: function () {
       var oe = oriEuler();
-      return { mode: mode, arrange: arrange, yaw: oe.yaw, pitch: oe.pitch, roll: oe.roll, zoom: cam.zoom, camX: cam.x, camY: cam.y, selected: selected, panelOpen: elPanel ? elPanel.classList.contains("open") : false, fullOpen: fullOpen, viewOrder: BV_VIEW_ORDER.slice(), focusShelf: focusShelf, gliding: glide.active, dataReady: dataReady, nodes: N, edges: EDGES.length, wordEdges: WORD_EDGES.length, orphans: stats.orphans, graphSource: graphSource, loadFailed: loadFailed, pulses: pulses.length, search: { q: searchQuery, hits: searchHitsNow } };
+      return { mode: mode, arrange: arrange, view: viewOf(), starsReady: starsReadyFlag, nobelCards: topics.filter(function (t) { return !!t.nb; }).length, yaw: oe.yaw, pitch: oe.pitch, roll: oe.roll, zoom: cam.zoom, camX: cam.x, camY: cam.y, selected: selected, panelOpen: elPanel ? elPanel.classList.contains("open") : false, fullOpen: fullOpen, viewOrder: BV_VIEW_ORDER.slice(), focusShelf: focusShelf, gliding: glide.active, dataReady: dataReady, nodes: N, edges: EDGES.length, wordEdges: WORD_EDGES.length, orphans: stats.orphans, graphSource: graphSource, loadFailed: loadFailed, pulses: pulses.length, search: { q: searchQuery, hits: searchHitsNow } };
     },
-    resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, openFull: expandFull, closeFull: closeFull,
+    resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, setView: setView, openFull: expandFull, closeFull: closeFull,
+    getGlobeGeo: function () { return getGlobeGeo(); },
+    getStarsInfo: function () { return getStarsInfo(); },
     getConnections: function (i) { return { main: (adj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }), word: (wordAdj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }) }; },
     setAngles: function (yaw, pitch, roll) { oriQ = qFromEuler(yaw, pitch, roll || 0); camAnim = null; stopGlide(); },
     getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: shellMode, alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "modelswap-2026-12-06", shapeBase: "mox3d-glb-heightfield", lat: SH_LAT, lon: SH_LON, foldOctaves: 4, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+hemi-ambient+cool-fill+rim+spec-crown+clearcoat-sheen+sss-warm", shading: "gouraud-2x2+fresnel-ghost-alpha", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
