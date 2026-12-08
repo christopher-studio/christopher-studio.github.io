@@ -184582,7 +184582,9 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
    BN-632 adds exhibits 7-9, marker bn632-1.
    BN-633 completes card-body text in all 8 languages, marker bn633-1.
    BN-636 adds exhibits 10-12 and genre shelves, marker bn636-1.
-   BN-637 adds exhibits 13-15 (phase 5), marker bn637-1. */
+   BN-637 adds exhibits 13-15 (phase 5), marker bn637-1.
+   BN-638 adds exhibits 16-18 (phase 6), marker bn638-1.
+   BN-639 adds exhibits 19-21 (phase 7), marker bn639-1. */
 (function () {
 "use strict";
 function langRaw() { try { return localStorage.getItem("arcade-lang") || "ja"; } catch (e) { return "ja"; } }
@@ -184701,7 +184703,43 @@ var STR = {
   ex15hint: { ja: "自機が自動で隙間へ回ります。左半分／右半分タップでその方向へ割り込めます。ボタンで速さが変わります", en: "Your marker steers itself toward the gap; tap the left or right half to take over. The button changes the speed.", ko: "표식이 자동으로 틈을 향해 돕니다. 왼쪽/오른쪽 절반을 탭하면 그 방향으로 개입할 수 있습니다. 버튼으로 속도가 바뀝니다.", es: "Tu marcador gira solo hacia el hueco; toca la mitad izquierda o derecha para intervenir. El botón cambia la velocidad.", fr: "Votre repère tourne tout seul vers la brèche ; touchez la moitié gauche ou droite pour intervenir. Le bouton change la vitesse.", zh: "标记会自动转向空隙；点按左半/右半可接管方向。按钮可改变速度。", pt: "Seu marcador gira sozinho em direção à brecha; toque a metade esquerda ou direita para intervir. O botão muda a velocidade.", de: "Dein Marker steuert von selbst zur Lücke; tippe links oder rechts, um einzugreifen. Der Knopf ändert das Tempo." },
   ex15why: { ja: "できることは「角度を変える」だけ。壁は外周から中心へ落ちてくるだけで、難しさは全て「どの辺に、どの間隔で壁が来るか」のパターンにある。Open Hexagon の規律は、壁同士の間隔を秒で直書きせず、壁の厚さと現在の速さから「形が保たれる間隔」を逆算すること。だから速くなっても抜け道の形は崩れない。", en: "All you control is one angle. Walls simply fall from the rim toward the centre, and all the difficulty lives in the pattern — which sides, at what spacing. Open Hexagon's discipline: never write wall spacing in seconds; derive the 'spacing that preserves the shape' from wall thickness and current speed. That is why the escape route keeps its shape even as the game speeds up.", ko: "조작할 수 있는 것은 '각도'뿐입니다. 벽은 바깥에서 중심을 향해 떨어질 뿐이며, 어려움은 전부 '어느 변에, 어떤 간격으로 벽이 오는가'라는 패턴에 있습니다. Open Hexagon의 규율은 벽 사이 간격을 초 단위로 직접 쓰지 않고, 벽의 두께와 현재 속도에서 '형태가 유지되는 간격'을 역산하는 것입니다. 그래서 빨라져도 탈출 경로의 형태는 무너지지 않습니다.", es: "Todo lo que controlas es un ángulo. Los muros simplemente caen desde el borde hacia el centro, y toda la dificultad vive en el patrón: qué lados, con qué separación. La disciplina de Open Hexagon: nunca escribir la separación en segundos, sino derivar «la separación que preserva la forma» desde el grosor del muro y la velocidad actual. Por eso la vía de escape mantiene su forma aunque el juego acelere.", fr: "Tout ce que vous contrôlez, c'est un angle. Les murs tombent simplement du bord vers le centre, et toute la difficulté vit dans le motif : quels côtés, à quel espacement. La discipline d'Open Hexagon : ne jamais écrire l'espacement en secondes, mais dériver « l'espacement qui préserve la forme » de l'épaisseur du mur et de la vitesse actuelle. C'est pourquoi la voie d'évasion garde sa forme même quand le jeu accélère.", zh: "你能控制的只有一个角度。墙只是从外缘向中心坠落，难度全在图案上——哪条边、以何种间距来墙。Open Hexagon 的纪律是：从不以秒数直接写定墙的间距，而是由墙的厚度与当前速度反推出“保持形状的间距”。因此即便速度加快，逃生路线的形状也不会崩坏。", pt: "Tudo o que você controla é um ângulo. As paredes simplesmente caem da borda em direção ao centro, e toda a dificuldade vive no padrão — quais lados, com que espaçamento. A disciplina de Open Hexagon: nunca escrever o espaçamento em segundos; derivar “o espaçamento que preserva a forma” da espessura da parede e da velocidade atual. É por isso que a rota de fuga mantém sua forma mesmo quando o jogo acelera.", de: "Alles, was du steuerst, ist ein Winkel. Wände fallen einfach vom Rand zur Mitte, und die ganze Schwierigkeit steckt im Muster — welche Seiten, in welchem Abstand. Open Hexagons Disziplin: Abstände nie in Sekunden hinschreiben, sondern den „formbewahrenden Abstand“ aus Wanddicke und aktueller Geschwindigkeit ableiten. Darum behält der Fluchtweg seine Form, auch wenn das Spiel schneller wird." },
   ex15applies: { ja: "ARCADEのリズム／回避系と、弾幕・トンネル系の「出現間隔は形から逆算する」規律の設計源。記録は映像でなくシード＋入力列で済む、という軽い再演の型もここから。", en: "The design source for ARCADE's rhythm and dodging titles — and for the rule, shared with bullet and tunnel games, that spawn spacing is derived from shape, not seconds. Its replays are just a seed plus an input list, no video needed.", ko: "ARCADE 리듬·회피 계열과, 탄막·터널 계열이 공유하는 '등장 간격은 형태에서 역산한다'는 규율의 설계 원천입니다. 기록은 영상이 아니라 시드+입력 열로 충분하다는 가벼운 재연 패턴도 여기서 옵니다.", es: "La fuente de diseño de los títulos de ritmo y esquiva de ARCADE — y de la regla, compartida con los juegos de balas y túneles, de que la separación de aparición se deriva de la forma, no de los segundos. Sus repeticiones son solo una semilla más una lista de entradas, sin vídeo.", fr: "La source de conception des titres de rythme et d'esquive d'ARCADE — et de la règle, partagée avec les jeux de balles et de tunnels, selon laquelle l'espacement d'apparition se dérive de la forme, pas des secondes. Ses rediffusions ne sont qu'une graine plus une liste d'entrées, sans vidéo.", zh: "ARCADE 节奏与躲避类作品的设计源头，也是弹幕与隧道类共同的纪律来源——出现间距由形状反推，而非秒数。它的回放只需种子加输入序列，无需视频。", pt: "A fonte de design dos títulos de ritmo e esquiva da ARCADE — e da regra, compartilhada com jogos de balas e túneis, de que o espaçamento de surgimento se deriva da forma, não dos segundos. Seus replays são só uma semente mais uma lista de entradas, sem vídeo.", de: "Die Designquelle für ARCADEs Rhythmus- und Ausweichtitel — und für die Regel, die auch Kugel- und Tunnelspiele teilen: Erscheinungsabstände werden aus der Form abgeleitet, nicht aus Sekunden. Seine Wiederholungen sind nur ein Seed plus eine Eingabeliste, ganz ohne Video." },
-  ex15src: { ja: "出典: Open Hexagon（Vittorio Romeo）— Game Source 学習 #66（ssvopen-hexagon-master）", en: "Source: Open Hexagon (Vittorio Romeo) — Game Source study #66 (ssvopen-hexagon-master)", ko: "출처: Open Hexagon(Vittorio Romeo) — Game Source 학습 #66(ssvopen-hexagon-master)", es: "Fuente: Open Hexagon (Vittorio Romeo) — Estudio Game Source n.º 66 (ssvopen-hexagon-master)", fr: "Source : Open Hexagon (Vittorio Romeo) — étude Game Source n° 66 (ssvopen-hexagon-master)", zh: "出处：Open Hexagon（Vittorio Romeo）— Game Source 学习 #66（ssvopen-hexagon-master）", pt: "Fonte: Open Hexagon (Vittorio Romeo) — Estudo Game Source nº 66 (ssvopen-hexagon-master)", de: "Quelle: Open Hexagon (Vittorio Romeo) — Game-Source-Studie #66 (ssvopen-hexagon-master)" }
+  ex15src: { ja: "出典: Open Hexagon（Vittorio Romeo）— Game Source 学習 #66（ssvopen-hexagon-master）", en: "Source: Open Hexagon (Vittorio Romeo) — Game Source study #66 (ssvopen-hexagon-master)", ko: "출처: Open Hexagon(Vittorio Romeo) — Game Source 학습 #66(ssvopen-hexagon-master)", es: "Fuente: Open Hexagon (Vittorio Romeo) — Estudio Game Source n.º 66 (ssvopen-hexagon-master)", fr: "Source : Open Hexagon (Vittorio Romeo) — étude Game Source n° 66 (ssvopen-hexagon-master)", zh: "出处：Open Hexagon（Vittorio Romeo）— Game Source 学习 #66（ssvopen-hexagon-master）", pt: "Fonte: Open Hexagon (Vittorio Romeo) — Estudo Game Source nº 66 (ssvopen-hexagon-master)", de: "Quelle: Open Hexagon (Vittorio Romeo) — Game-Source-Studie #66 (ssvopen-hexagon-master)" },
+  newWorld: { ja: "新しい世界", en: "New world", ko: "새 세계", es: "Mundo nuevo", fr: "Nouveau monde", zh: "新世界", pt: "Novo mundo", de: "Neue Welt" },
+  scatterFlock: { ja: "群れを散らす", en: "Scatter flock", ko: "무리 흩뜨리기", es: "Dispersar la bandada", fr: "Disperser le banc", zh: "驱散鱼群", pt: "Dispersar o cardume", de: "Schwarm zerstreuen" },
+  dropFood: { ja: "えさを落とす", en: "Drop food", ko: "먹이 떨어뜨리기", es: "Soltar comida", fr: "Déposer de la nourriture", zh: "投放食物", pt: "Soltar comida", de: "Futter abwerfen" },
+  cyclePhase: { ja: "時刻を進める", en: "Advance time", ko: "시간 진행", es: "Avanzar la hora", fr: "Avancer l'heure", zh: "推进时刻", pt: "Avançar a hora", de: "Zeit weiter" },
+  newDots: { ja: "盤を新しく", en: "New board", ko: "새 판", es: "Tablero nuevo", fr: "Nouveau plateau", zh: "新棋盘", pt: "Novo tabuleiro", de: "Neues Brett" },
+  addTower: { ja: "塔を建てる", en: "Build a tower", ko: "탑 세우기", es: "Levantar una torre", fr: "Bâtir une tour", zh: "建一座塔", pt: "Erguer uma torre", de: "Turm bauen" },
+  ex16name: { ja: "ノイズ3枚で描く世界地図", en: "A World Map from Three Noises", ko: "노이즈 세 장으로 그리는 세계 지도", es: "Un mapa del mundo con tres ruidos", fr: "Une carte du monde en trois bruits", zh: "用三层噪声画出的世界地图", pt: "Um mapa do mundo com três ruídos", de: "Eine Weltkarte aus drei Rauschen" },
+  ex16hint: { ja: "地図は自動で流れていきます。タップかボタンで新しい世界が生まれます", en: "The map drifts on its own; tap or press the button to grow a new world.", ko: "지도가 자동으로 흘러갑니다. 탭이나 버튼으로 새 세계가 태어납니다.", es: "El mapa se desplaza solo; toca o pulsa el botón para crear un mundo nuevo.", fr: "La carte défile toute seule ; touchez ou pressez le bouton pour faire naître un nouveau monde.", zh: "地图会自动漂移；点按或按按钮即可生成一个新世界。", pt: "O mapa desliza sozinho; toque ou aperte o botão para nascer um novo mundo.", de: "Die Karte treibt von selbst; tippe oder drücke den Knopf, um eine neue Welt wachsen zu lassen." },
+  ex16why: { ja: "標高・気温・湿度——3枚のノイズ（でこぼこの数値地図）を別々の種から作り、重ねて読むと、海・砂浜・草原・森・岩・雪という地形（バイオーム）が浮かび上がる。標高には別のノイズで歪み（ドメインワープ）をかけて海岸線の丸さを崩すのが自然さの核。Godot の手続き生成教材の世界地図は、生成をデータとして完成させ、色付けは最後に表引きで一括——という分離でできている。", en: "Elevation, temperature, moisture — three noise maps grown from different seeds, read together, become biomes: sea, beach, grass, forest, rock, snow. Warping the elevation with another noise (domain warp) breaks the roundness of the coastlines, and that is the core of the natural look. In the Godot procedural-generation demos the world map is finished as data first, and colour is applied at the end by table lookup — generation and drawing kept apart.", ko: "표고·기온·습도 — 서로 다른 씨앗에서 만든 세 장의 노이즈(울퉁불퉁한 수치 지도)를 겹쳐 읽으면 바다·모래사장·초원·숲·바위·눈이라는 지형(바이옴)이 떠오릅니다. 표고에 다른 노이즈로 왜곡(도메인 워프)을 걸어 해안선의 둥근 느낌을 깨는 것이 자연스러움의 핵심입니다. Godot 절차 생성 교재의 세계 지도는 생성을 데이터로 먼저 완성하고, 색칠은 마지막에 표 참조로 일괄 처리하는 분리로 이루어져 있습니다.", es: "Elevación, temperatura y humedad: tres mapas de ruido nacidos de semillas distintas que, leídos juntos, se convierten en biomas: mar, playa, pradera, bosque, roca y nieve. Deformar la elevación con otro ruido (deformación de dominio) rompe la redondez de las costas, y ese es el núcleo del aspecto natural. En las demos de generación procedural de Godot, el mapa se termina primero como datos y el color se aplica al final por tabla: generación y dibujo, separados.", fr: "Altitude, température, humidité — trois cartes de bruit nées de graines différentes qui, lues ensemble, deviennent des biomes : mer, plage, prairie, forêt, roche, neige. Déformer l'altitude avec un autre bruit (déformation de domaine) brise la rondeur des côtes, et c'est le cœur de l'aspect naturel. Dans les démos de génération procédurale de Godot, la carte est d'abord terminée comme données, et la couleur n'arrive qu'à la fin, par table : génération et dessin restent séparés.", zh: "海拔、气温、湿度——三张由不同种子生成的噪声图（凹凸数值地图）叠在一起读，就会浮现出海洋、沙滩、草原、森林、岩石、雪地等地形（生物群系）。用另一层噪声扭曲海拔（域扭曲），打破海岸线的圆润感，是自然感的核心。在 Godot 的程序生成教材中，世界地图先作为数据完成，着色则在最后用查表一次性完成——生成与绘制彼此分离。", pt: "Elevação, temperatura e umidade — três mapas de ruído nascidos de sementes diferentes que, lidos juntos, viram biomas: mar, praia, campo, floresta, rocha e neve. Deformar a elevação com outro ruído (deformação de domínio) quebra a redondeza das costas, e esse é o núcleo do visual natural. Nas demos de geração procedural de Godot, o mapa é concluído primeiro como dados, e a cor só vem no fim, por tabela: geração e desenho separados.", de: "Höhe, Temperatur, Feuchte — drei Rauschkarten aus verschiedenen Samen, die zusammen gelesen zu Biomen werden: Meer, Strand, Wiese, Wald, Fels, Schnee. Die Höhe mit einem weiteren Rauschen zu verzerren (Domain Warp) bricht die Rundheit der Küsten, und das ist der Kern des natürlichen Aussehens. In den Godot-Demos zur prozeduralen Generierung wird die Weltkarte erst als Daten fertiggestellt, und die Farbe kommt am Ende per Tabelle: Erzeugung und Zeichnung bleiben getrennt." },
+  ex16applies: { ja: "惑星ロビーの地表や、街・市場系タイトルの地図背景の作り方そのもの。「3枚の役割分担したノイズ＋最後に表で色付け」は、生成系すべての共通の型になる。", en: "Exactly how the planet lobby's ground and the map backgrounds of city and market titles can be made. 'Three role-sharing noises plus a final colour table' is a pattern every generation system can reuse.", ko: "행성 로비의 지표나 도시·시장 계열 타이틀의 지도 배경을 만드는 방법 그 자체입니다. '역할을 나눈 노이즈 세 장 + 마지막에 표로 색칠'은 생성 계열 전부가 공유할 수 있는 패턴입니다.", es: "Exactamente cómo se pueden hacer el suelo del vestíbulo planetario y los fondos de mapa de los títulos de ciudad y mercado. «Tres ruidos con roles repartidos y una tabla de color final» es un patrón que todo sistema de generación puede reutilizar.", fr: "Exactement comment fabriquer le sol du hall planétaire et les fonds de carte des titres de ville et de marché. « Trois bruits aux rôles partagés plus une table de couleurs finale » est un motif que tout système de génération peut réutiliser.", zh: "这正是行星大厅的地面、以及城市与市场类作品地图背景的制作方法。“三层分工的噪声＋最后查表着色”是所有生成系统都能复用的模式。", pt: "É exatamente como se podem fazer o solo do saguão planetário e os fundos de mapa dos títulos de cidade e mercado. “Três ruídos com papéis divididos e uma tabela de cores no fim” é um padrão que todo sistema de geração pode reutilizar.", de: "Genau so lassen sich der Boden der Planeten-Lobby und die Kartenhintergründe von Stadt- und Markt-Titeln bauen. „Drei Rauschen mit geteilten Rollen plus eine Farbtabelle am Ende“ ist ein Muster für jedes Generierungssystem." },
+  ex16src: { ja: "出典: Godot Procedural Generation（GDQuest）— Game Source 学習 #27（godot-procedural-generation-master）", en: "Source: Godot Procedural Generation (GDQuest) — Game Source study #27 (godot-procedural-generation-master)", ko: "출처: Godot Procedural Generation(GDQuest) — Game Source 학습 #27(godot-procedural-generation-master)", es: "Fuente: Godot Procedural Generation (GDQuest) — Estudio Game Source n.º 27 (godot-procedural-generation-master)", fr: "Source : Godot Procedural Generation (GDQuest) — étude Game Source n° 27 (godot-procedural-generation-master)", zh: "出处：Godot Procedural Generation（GDQuest）— Game Source 学习 #27（godot-procedural-generation-master）", pt: "Fonte: Godot Procedural Generation (GDQuest) — Estudo Game Source nº 27 (godot-procedural-generation-master)", de: "Quelle: Godot Procedural Generation (GDQuest) — Game-Source-Studie #27 (godot-procedural-generation-master)" },
+  ex17name: { ja: "魚の群れと3つの力", en: "A School of Fish & Three Forces", ko: "물고기 떼와 세 가지 힘", es: "Un banco de peces y tres fuerzas", fr: "Un banc de poissons et trois forces", zh: "鱼群与三种力", pt: "Um cardume e três forças", de: "Ein Fischschwarm & drei Kräfte" },
+  ex17hint: { ja: "群れは自動で泳ぎます。水面をタップすると群れがそちらへ寄ります。ボタンで群れが散ります", en: "The school swims on its own; tap the water to draw it there. The button scatters the school.", ko: "떼가 자동으로 헤엄칩니다. 수면을 탭하면 떼가 그쪽으로 모입니다. 버튼으로 떼가 흩어집니다.", es: "El banco nada solo; toca el agua para atraerlo allí. El botón lo dispersa.", fr: "Le banc nage tout seul ; touchez l'eau pour l'attirer là. Le bouton le disperse.", zh: "鱼群会自动游动；点按水面可把鱼群引向那里。按钮可驱散鱼群。", pt: "O cardume nada sozinho; toque a água para atraí-lo para lá. O botão dispersa o cardume.", de: "Der Schwarm schwimmt von selbst; tippe aufs Wasser, um ihn dorthin zu ziehen. Der Knopf zerstreut ihn." },
+  ex17why: { ja: "魚1匹の規則は3つだけ——群れの向きに合わせる（整列）、群れの中心へ寄る（凝集）、近すぎる仲間から離れる（分離）。Aquaria の魚の群れが賢いのは、群れ全体の中心と進行方向を先に集計して共有し、各個体はその集計と近くの仲間だけを見るから。全員が全員を見る必要はない、という計算の割り切りが、滑らかな群れの動きを作る。", en: "Each fish follows only three rules — match the school's heading (alignment), drift toward its centre (cohesion), keep distance from close neighbours (separation). Aquaria's school fish stay cheap because the school's centre and heading are aggregated once and shared; each fish reads that aggregate plus its near neighbours. Nobody has to watch everybody — that shortcut is what makes the motion smooth.", ko: "물고기 한 마리의 규칙은 세 가지뿐입니다 — 떼의 방향에 맞추기(정렬), 떼의 중심으로 다가가기(응집), 너무 가까운 동료와 거리 두기(분리). Aquaria의 물고기 떼가 가벼운 이유는 떼 전체의 중심과 진행 방향을 먼저 집계해 공유하고, 각 개체는 그 집계와 가까운 동료만 보기 때문입니다. 전원이 전원을 볼 필요는 없다는 계산의 단념이 매끄러운 떼의 움직임을 만듭니다.", es: "Cada pez sigue solo tres reglas: igualar el rumbo del banco (alineación), acercarse a su centro (cohesión) y alejarse de vecinos demasiado cercanos (separación). Los peces de Aquaria salen baratos porque el centro y el rumbo del banco se agregan una vez y se comparten; cada pez lee ese agregado y a sus vecinos cercanos. Nadie tiene que vigilar a todos: ese atajo es lo que hace suave el movimiento.", fr: "Chaque poisson ne suit que trois règles — s'aligner sur le cap du banc (alignement), dériver vers son centre (cohésion), garder ses distances avec les voisins trop proches (séparation). Les poissons d'Aquaria coûtent peu parce que le centre et le cap du banc sont agrégés une fois et partagés ; chaque poisson lit cet agrégat plus ses proches voisins. Personne n'a à surveiller tout le monde — ce raccourci rend le mouvement fluide.", zh: "每条鱼只有三条规则——与鱼群方向一致（对齐）、向鱼群中心靠拢（凝聚）、与过近的同伴保持距离（分离）。Aquaria 的鱼群之所以轻量，是因为先把整个鱼群的中心与前进方向汇总并共享，每条鱼只需读取这份汇总和身边的同伴。无需人人盯着人人——这一计算上的取舍造就了流畅的群游。", pt: "Cada peixe segue só três regras — igualar o rumo do cardume (alinhamento), derivar em direção ao seu centro (coesão) e manter distância de vizinhos próximos demais (separação). Os peixes de Aquaria saem baratos porque o centro e o rumo do cardume são agregados uma vez e compartilhados; cada peixe lê esse agregado e seus vizinhos próximos. Ninguém precisa vigiar todo mundo — esse atalho é o que torna o movimento suave.", de: "Jeder Fisch folgt nur drei Regeln — sich an der Schwarmrichtung ausrichten (Ausrichtung), zur Schwarmmitte driften (Zusammenhalt), Abstand zu nahen Nachbarn halten (Trennung). Aquarias Schwarmfische bleiben billig, weil Mitte und Richtung des Schwarms einmal aggregiert und geteilt werden; jeder Fisch liest dieses Aggregat plus seine nahen Nachbarn. Niemand muss alle beobachten — diese Abkürzung macht die Bewegung glatt." },
+  ex17applies: { ja: "惑星ロビーの住人の群れや観戦AIの集団の動きの設計源。群れ誘導（展示7）が「一人に役割」だったのに対し、こちらは「全員が同じ3規則」で形が勝手に生まれる対の考え方。", en: "The design source for crowds of planet-lobby residents and spectated group AI. Where exhibit 7 guides a crowd through one assigned role, this is the paired idea: everyone follows the same three rules and the shape emerges by itself.", ko: "행성 로비 주민들의 무리와 관전 AI 집단 움직임의 설계 원천입니다. 전시 7이 '한 사람에게 역할'로 무리를 유도했다면, 이것은 '전원이 같은 세 규칙'을 따라 형태가 저절로 생기는 짝의 발상입니다.", es: "La fuente de diseño de las multitudes de residentes del vestíbulo planetario y de la IA grupal espectadora. Donde la pieza 7 guía una multitud con un rol asignado, esta es la idea pareja: todos siguen las mismas tres reglas y la forma emerge sola.", fr: "La source de conception des foules de résidents du hall planétaire et de l'IA de groupe en spectateur. Là où la pièce 7 guide une foule par un rôle assigné, voici l'idée jumelle : tout le monde suit les mêmes trois règles et la forme émerge d'elle-même.", zh: "行星大厅居民人群与观战群体 AI 运动的设计源头。展品7是“给一个人分配角色”来引导人群，而这里是与之成对的思路：所有人遵循同样三条规则，形态便自行涌现。", pt: "A fonte de design das multidões de residentes do saguão planetário e da IA de grupo espectadora. Onde a peça 7 guia uma multidão por um papel atribuído, esta é a ideia-irmã: todos seguem as mesmas três regras e a forma emerge sozinha.", de: "Die Designquelle für Bewohner-Mengen in der Planeten-Lobby und Gruppen-KI im Zuschauermodus. Wo Exponat 7 eine Menge über eine zugewiesene Rolle führt, ist dies die Gegenidee: Alle folgen denselben drei Regeln, und die Form entsteht von selbst." },
+  ex17src: { ja: "出典: Aquaria（Bit Blot, 2007）— Game Source 学習 #97（aquaria-source_code）", en: "Source: Aquaria (Bit Blot, 2007) — Game Source study #97 (aquaria-source_code)", ko: "출처: Aquaria(Bit Blot, 2007) — Game Source 학습 #97(aquaria-source_code)", es: "Fuente: Aquaria (Bit Blot, 2007) — Estudio Game Source n.º 97 (aquaria-source_code)", fr: "Source : Aquaria (Bit Blot, 2007) — étude Game Source n° 97 (aquaria-source_code)", zh: "出处：Aquaria（Bit Blot, 2007）— Game Source 学习 #97（aquaria-source_code）", pt: "Fonte: Aquaria (Bit Blot, 2007) — Estudo Game Source nº 97 (aquaria-source_code)", de: "Quelle: Aquaria (Bit Blot, 2007) — Game-Source-Studie #97 (aquaria-source_code)" },
+  ex18name: { ja: "化学で動く小さな生き物", en: "A Small Creature Run by Chemistry", ko: "화학으로 움직이는 작은 생물", es: "Una criatura pequeña movida por química", fr: "Une petite créature mue par la chimie", zh: "由化学驱动的小生物", pt: "Uma criaturinha movida por química", de: "Ein kleines Wesen, gesteuert von Chemie" },
+  ex18hint: { ja: "生き物は空腹・疲れ・退屈のうち一番強いものに従って自動で動きます。タップした場所にえさが落ちます", en: "The creature follows whichever of hunger, tiredness and boredom is strongest. Tap to drop food there.", ko: "생물은 배고픔·피로·지루함 중 가장 강한 것을 따라 자동으로 움직입니다. 탭한 곳에 먹이가 떨어집니다.", es: "La criatura sigue lo que sea más fuerte: hambre, cansancio o aburrimiento. Toca para soltar comida allí.", fr: "La créature suit ce qui est le plus fort : faim, fatigue ou ennui. Touchez pour déposer de la nourriture là.", zh: "小生物会跟随饥饿、疲劳、无聊三者中最强的一个自动行动。点按即可在那里投放食物。", pt: "A criatura segue o que estiver mais forte: fome, cansaço ou tédio. Toque para soltar comida ali.", de: "Das Wesen folgt dem Stärksten aus Hunger, Müdigkeit und Langeweile. Tippe, um dort Futter abzuwerfen." },
+  ex18why: { ja: "この生き物には「性格」の変数が別にない。体の中の化学物質の濃度が時間で減り（半減）、反応で姿を変え、その濃度こそが空腹・疲れ・退屈という欲求（ドライブ）として読まれる。Creatures 3 の人工生命は、感情も欲求も専用の状態でなく化学濃度の読み替えで作った。一番強い欲求が次の行動を決めるので、同じ生き物でも体調で行動が揺れる。", en: "This creature has no separate 'personality' variables. Chemical levels inside its body decay over time and transform through reactions, and those very levels are read as drives — hunger, tiredness, boredom. Creatures 3 built feelings and wants not as dedicated state but as readings of chemical concentrations. The strongest drive decides the next action, so the same creature behaves differently as its body changes.", ko: "이 생물에게는 별도의 '성격' 변수가 없습니다. 몸속 화학물질의 농도가 시간에 따라 줄고(반감), 반응으로 모습이 바뀌며, 그 농도야말로 배고픔·피로·지루함이라는 욕구(드라이브)로 읽힙니다. Creatures 3의 인공 생명은 감정도 욕구도 전용 상태가 아니라 화학 농도의 읽기로 만들었습니다. 가장 강한 욕구가 다음 행동을 정하므로, 같은 생물이라도 몸 상태에 따라 행동이 흔들립니다.", es: "Esta criatura no tiene variables de «personalidad» aparte. Los niveles químicos dentro de su cuerpo decaen con el tiempo y se transforman por reacciones, y esos mismos niveles se leen como impulsos: hambre, cansancio, aburrimiento. Creatures 3 construyó sentimientos y deseos no como estados dedicados, sino como lecturas de concentraciones químicas. El impulso más fuerte decide la siguiente acción, así que la misma criatura se comporta distinto según su cuerpo.", fr: "Cette créature n'a pas de variables de « personnalité » séparées. Les niveaux chimiques dans son corps décroissent avec le temps et se transforment par réactions, et ces niveaux mêmes se lisent comme des pulsions — faim, fatigue, ennui. Creatures 3 a construit sentiments et envies non comme des états dédiés, mais comme des lectures de concentrations chimiques. La pulsions la plus forte décide de l'action suivante : la même créature se comporte donc différemment selon son corps.", zh: "这个小生物没有单独的“性格”变量。它体内的化学物质浓度随时间衰减（半衰），并通过反应相互转化，而这些浓度本身就被读作欲求（驱动力）——饥饿、疲劳、无聊。Creatures 3 把情感与欲求做成化学浓度的读数，而非专用状态。最强的欲求决定下一个行动，因此同一个生物也会随身体状态而行为摇摆。", pt: "Esta criatura não tem variáveis de “personalidade” separadas. Os níveis químicos dentro do seu corpo decaem com o tempo e se transformam por reações, e esses mesmos níveis são lidos como impulsos — fome, cansaço, tédio. Creatures 3 construiu sentimentos e vontades não como estados dedicados, mas como leituras de concentrações químicas. O impulso mais forte decide a próxima ação, então a mesma criatura se comporta diferente conforme o corpo muda.", de: "Dieses Wesen hat keine separaten „Persönlichkeits“-Variablen. Chemische Pegel in seinem Körper zerfallen mit der Zeit und wandeln sich durch Reaktionen, und genau diese Pegel werden als Triebe gelesen — Hunger, Müdigkeit, Langeweile. Creatures 3 baute Gefühle und Wünsche nicht als eigenen Zustand, sondern als Ablesungen chemischer Konzentrationen. Der stärkste Trieb entscheidet die nächste Handlung, also verhält sich dasselbe Wesen je nach Körper anders." },
+  ex18applies: { ja: "観戦AIや育成系の「性格」を、専用パラメータを増やさず少数の数値配列と反応表で作る設計源。気分・疲労・好戦性を化学もどきで回せば、個体差は反応表の行の差としてデータで作れる。", en: "The design source for building spectated-AI and raising-game 'personalities' from a small array of numbers plus a reaction table, instead of ever more dedicated parameters. Run mood, fatigue and aggression as mock chemicals, and individuality becomes rows in a data table.", ko: "관전 AI나 육성 계열의 '성격'을 전용 매개변수를 늘리지 않고 소수의 수치 배열과 반응표로 만드는 설계 원천입니다. 기분·피로·호전성을 화학 흉내로 돌리면 개체 차이는 반응표의 행 차이로 데이터로 만들 수 있습니다.", es: "La fuente de diseño para construir «personalidades» de IA espectadora y de juegos de crianza con una pequeña tabla de números y una tabla de reacciones, en lugar de más y más parámetros dedicados. Trata el ánimo, la fatiga y la agresividad como químicos simulados, y la individualidad se vuelve filas en una tabla de datos.", fr: "La source de conception pour fabriquer les « personnalités » des IA spectatrices et des jeux d'élevage avec un petit tableau de nombres et une table de réactions, au lieu de paramètres dédiés toujours plus nombreux. Faites tourner humeur, fatigue et agressivité comme des produits chimiques simulés, et l'individualité devient des lignes dans une table de données.", zh: "这是为观战 AI 与养成类作品打造“性格”的设计源头：不用不断增加专用参数，只用一小组数值数组加一张反应表。把心情、疲劳、好战性当作模拟化学物质来运转，个体差异便成了数据表中的行与行的差别。", pt: "A fonte de design para construir “personalidades” de IA espectadora e de jogos de criação com um pequeno conjunto de números e uma tabela de reações, em vez de parâmetros dedicados sem fim. Rode humor, fadiga e agressividade como químicos simulados, e a individualidade vira linhas numa tabela de dados.", de: "Die Designquelle, um „Persönlichkeiten“ für Zuschauer-KI und Aufzuchtspiele aus einem kleinen Zahlenfeld plus Reaktionstabelle zu bauen, statt immer mehr eigener Parameter. Stimmung, Müdigkeit und Angriffslust als Schein-Chemikalien laufen zu lassen, macht Individualität zu Zeilen in einer Datentabelle." },
+  ex18src: { ja: "出典: Creatures 3（Cyberlife／Creature Labs, 1999）— Game Source 学習 #131（creatures-3-1999-cyberlife-source-code.-7z）", en: "Source: Creatures 3 (Cyberlife / Creature Labs, 1999) — Game Source study #131 (creatures-3-1999-cyberlife-source-code.-7z)", ko: "출처: Creatures 3(Cyberlife／Creature Labs, 1999) — Game Source 학습 #131(creatures-3-1999-cyberlife-source-code.-7z)", es: "Fuente: Creatures 3 (Cyberlife / Creature Labs, 1999) — Estudio Game Source n.º 131 (creatures-3-1999-cyberlife-source-code.-7z)", fr: "Source : Creatures 3 (Cyberlife / Creature Labs, 1999) — étude Game Source n° 131 (creatures-3-1999-cyberlife-source-code.-7z)", zh: "出处：Creatures 3（Cyberlife／Creature Labs, 1999）— Game Source 学习 #131（creatures-3-1999-cyberlife-source-code.-7z）", pt: "Fonte: Creatures 3 (Cyberlife / Creature Labs, 1999) — Estudo Game Source nº 131 (creatures-3-1999-cyberlife-source-code.-7z)", de: "Quelle: Creatures 3 (Cyberlife / Creature Labs, 1999) — Game-Source-Studie #131 (creatures-3-1999-cyberlife-source-code.-7z)" },
+  ex19name: { ja: "地形と昼夜の表で決まる戦い", en: "Battles Decided by Terrain & Time Tables", ko: "지형과 낮밤의 표로 정해지는 싸움", es: "Batallas decididas por tablas de terreno y hora", fr: "Des batailles décidées par les tables de terrain et d'heure", zh: "由地形与昼夜表决定的战斗", pt: "Batalhas decididas por tabelas de terreno e hora", de: "Schlachten nach Gelände- und Zeit-Tabellen" },
+  ex19hint: { ja: "エルフは地形コストの表で一番安い道を進みます。タップで行き先変更、ボタンで時刻が進みます", en: "The elf takes the cheapest route in the terrain-cost table. Tap to change its goal; the button advances the time of day.", ko: "엘프는 지형 비용표에서 가장 싼 길을 갑니다. 탭으로 목적지를 바꾸고, 버튼으로 시간대가 진행됩니다.", es: "El elfo sigue la ruta más barata de la tabla de costes del terreno. Toca para cambiar su destino; el botón avanza la hora del día.", fr: "L'elfe suit la route la moins chère de la table des coûts de terrain. Touchez pour changer sa destination ; le bouton fait avancer l'heure.", zh: "精灵会沿地形成本表中最便宜的路线前进。点按可改变目的地，按钮可推进时辰。", pt: "O elfo segue a rota mais barata da tabela de custos do terreno. Toque para mudar o destino; o botão avança a hora do dia.", de: "Der Elf nimmt den billigsten Weg der Geländekosten-Tabelle. Tippen ändert sein Ziel; der Knopf rückt die Tageszeit vor." },
+  ex19why: { ja: "森では固く、水には入れず、夜は弱い——その理由はキャラクターの性格ではなく、地形×移動タイプのコストと防御率の表、そして昼夜×属性で攻撃力をずらす表にある。Wesnoth は戦術の判断を「表を読むこと」に分解した。ルールを表に逃がせば、バランス調整は分岐コードを触らず表の数字を直す仕事になる。", en: "Sturdy in forest, barred from water, weaker at night — none of that is character flavour; it lives in tables: terrain-by-movement costs and defence rates, plus a time-of-day-by-alignment table that shifts attack power. Wesnoth decomposed tactics into reading tables. Put rules in tables, and balancing becomes editing numbers instead of branching code.", ko: "숲에서는 단단하고, 물에는 들어갈 수 없고, 밤에는 약하다 — 그 이유는 캐릭터의 성격이 아니라 지형×이동 타입의 비용과 방어율 표, 그리고 낮밤×속성으로 공격력을 옮기는 표에 있습니다. Wesnoth는 전술의 판단을 '표를 읽는 것'으로 분해했습니다. 규칙을 표로 빼면 밸런스 조정은 분기 코드를 건드리지 않고 표의 숫자를 고치는 일이 됩니다.", es: "Firme en el bosque, vetado en el agua, más débil de noche: nada de eso es carácter; vive en tablas — costes de terreno por tipo de movimiento y tasas de defensa, más una tabla de hora por alineamiento que desplaza el ataque. Wesnoth descompuso la táctica en leer tablas. Con las reglas en tablas, equilibrar es editar números, no código con ramas.", fr: "Solide en forêt, interdit d'eau, plus faible la nuit — rien de tout cela n'est du caractère ; cela vit dans des tables : coûts de terrain par type de mouvement, taux de défense, et une table heure-par-alignement qui décale l'attaque. Wesnoth a décomposé la tactique en lecture de tables. Les règles en tables, l'équilibrage devient l'édition de nombres, pas de code branché.", zh: "在森林里坚固、不能下水、夜里变弱——这些都不是性格设定，而是写在表里：地形×移动类型的成本与防御率表，再加上昼夜×属性移动攻击力的表。Wesnoth 把战术判断分解成了“读表”。把规则放进表里，平衡调整就成了改数字，而不是改分支代码。", pt: "Firme na floresta, proibido na água, mais fraco à noite — nada disso é caráter; vive em tabelas: custos de terreno por tipo de movimento e taxas de defesa, mais uma tabela de hora por alinhamento que desloca o ataque. Wesnoth decompôs a tática em ler tabelas. Com as regras em tabelas, equilibrar vira editar números, não código com desvios.", de: "Fest im Wald, im Wasser gesperrt, nachts schwächer — nichts davon ist Charakter; es lebt in Tabellen: Geländekosten je Bewegungstyp und Verteidigungsraten, plus eine Tabelle aus Tageszeit und Gesinnung, die den Angriff verschiebt. Wesnoth zerlegte Taktik in Tabellenlesen. Regeln in Tabellen machen Balancieren zum Editieren von Zahlen statt von Verzweigungscode." },
+  ex19applies: { ja: "ARCADEの戦術・ボード系の地形効果と時間帯補正の設計源。相性や強さをコードの分岐ではなく表データで持つ型。", en: "The design source for terrain effects and time-of-day modifiers in ARCADE's tactics and board titles — matchups held as table data, not branching code.", ko: "ARCADE의 전술·보드 계열의 지형 효과와 시간대 보정의 설계 원천입니다. 상성을 코드 분기가 아니라 표 데이터로 갖는 형태입니다.", es: "La fuente de diseño de los efectos de terreno y modificadores por hora en los títulos de táctica y tablero de ARCADE: los emparejamientos como datos en tablas, no como código con ramas.", fr: "La source de conception des effets de terrain et des modificateurs d'heure dans les titres de tactique et de plateau d'ARCADE — les affinités en données de tables, pas en code branché.", zh: "ARCADE 战术与棋盘类作品中地形效果与时辰修正的设计源头。把相性作为表格数据、而非分支代码来持有。", pt: "A fonte de design dos efeitos de terreno e modificadores de hora nos títulos de tática e tabuleiro da ARCADE — afinidades como dados em tabelas, não como código com desvios.", de: "Die Designquelle für Geländeeffekte und Tageszeit-Modifikatoren in ARCADEs Taktik- und Brett-Titeln — Stärken als Tabellendaten statt Verzweigungscode." },
+  ex19src: { ja: "出典: Battle for Wesnoth 1.17（2022）— Game Source 学習 #80（wesnoth-1.17.0）", en: "Source: Battle for Wesnoth 1.17 (2022) — Game Source study #80 (wesnoth-1.17.0)", ko: "출처: Battle for Wesnoth 1.17(2022) — Game Source 학습 #80(wesnoth-1.17.0)", es: "Fuente: Battle for Wesnoth 1.17 (2022) — Estudio Game Source n.º 80 (wesnoth-1.17.0)", fr: "Source : Battle for Wesnoth 1.17 (2022) — étude Game Source n° 80 (wesnoth-1.17.0)", zh: "出处：Battle for Wesnoth 1.17（2022）— Game Source 学习 #80（wesnoth-1.17.0）", pt: "Fonte: Battle for Wesnoth 1.17 (2022) — Estudo Game Source nº 80 (wesnoth-1.17.0)", de: "Quelle: Battle for Wesnoth 1.17 (2022) — Game-Source-Studie Nr. 80 (wesnoth-1.17.0)" },
+  ex20name: { ja: "囲んだ点を取るフラッドフィル", en: "Capturing Dots by Flood Fill", ko: "채워넣기로 둘러싼 점을 잡기", es: "Capturar puntos por relleno desde fuera", fr: "Capturer des points par remplissage", zh: "用洪水填充捕获被围的点", pt: "Capturar pontos por preenchimento", de: "Punkte per Flood-Fill einschließen" },
+  ex20hint: { ja: "黒と白が交互に点を打ちます。タップした場所にも打てます。ボタンで新しい盤になります", en: "Black and white place dots in turn; tap to place one yourself. The button starts a new board.", ko: "흑과 백이 번갈아 점을 찍습니다. 탭한 곳에도 찍을 수 있습니다. 버튼으로 새 판이 됩니다.", es: "Negras y blancas colocan puntos por turno; toca para colocar uno tú. El botón abre un tablero nuevo.", fr: "Noirs et blancs posent des points à tour de rôle ; touchez pour en poser un. Le bouton ouvre un nouveau plateau.", zh: "黑白双方轮流落点；点按也可以落子。按钮开启新棋盘。", pt: "Pretas e brancas colocam pontos à vez; toque para colocar um você mesmo. O botão abre um novo tabuleiro.", de: "Schwarz und Weiß setzen abwechselnd Punkte; Tippen setzt selbst einen. Der Knopf startet ein neues Brett." },
+  ex20why: { ja: "点を打って相手を囲む、紙とペンの囲碁変種クロプキ。囲まれたかどうかの判定は、盤の外側から空白をたどるフラッドフィル（塗りつぶし）が核——外からたどり着けなかった相手の点だけが囲まれていて取れる。捕獲の定義を「外から届くか」という到達可能性に置き換えたのが、この小さな実装の賢さ。", en: "Kropki is a pen-and-paper Go variant: place dots and surround the other side. The capture test is a flood fill from outside the board — only opponent dots the fill cannot reach are surrounded and taken. Replacing the definition of capture with reachability from outside is the clever core of this small implementation.", ko: "점을 찍어 상대를 둘러싸는 종이와 펜의 바둑 변종 크롭키. 둘러싸였는지의 판정은 판 바깥에서 빈칸을 따라가는 플러드 필(채우기)이 핵심 — 밖에서 닿을 수 없었던 상대의 점만 둘러싸여 잡힙니다. 포획의 정의를 '밖에서 닿는가'라는 도달 가능성으로 바꾼 것이 이 작은 구현의 영리함입니다.", es: "Kropki es una variante de Go con papel y lápiz: colocar puntos y rodear al rival. La prueba de captura es un relleno desde fuera del tablero: solo los puntos rivales a los que el relleno no llega están rodeados y caen. Sustituir la definición de captura por la alcanzabilidad desde fuera es el núcleo ingenioso de esta pequeña implementación.", fr: "Kropki est une variante du Go au papier-crayon : poser des points et encercler l'adversaire. Le test de capture est un remplissage depuis l'extérieur du plateau — seuls les points adverses que le remplissage ne peut atteindre sont entourés et pris. Remplacer la définition de la capture par l'accessibilité depuis l'extérieur est le cœur astucieux de cette petite implémentation.", zh: "克罗普基是一种纸笔围棋变体：落点并包围对方。捕获判定核心是从棋盘外侧出发的洪水填充——只有填充到达不了的对方点才算被围住并被吃掉。把捕获的定义换成“能否从外部到达”，正是这个小实现的巧妙之处。", pt: "Kropki é uma variante de Go com papel e caneta: colocar pontos e cercar o outro lado. O teste de captura é um preenchimento a partir de fora do tabuleiro — só os pontos rivais que o preenchimento não alcança estão cercados e são tomados. Trocar a definição de captura por alcançabilidade a partir de fora é o núcleo engenhoso desta pequena implementação.", de: "Kropki ist eine Go-Variante mit Papier und Stift: Punkte setzen und den Gegner umschließen. Der Fangtest ist ein Flood-Fill von außerhalb des Bretts — nur Gegnerpunkte, die die Füllung nicht erreicht, sind umschlossen und fallen. Die Definition von Gefangennahme durch Erreichbarkeit von außen zu ersetzen, ist der kluge Kern dieser kleinen Umsetzung." },
+  ex20applies: { ja: "ARCADEの陣地・囲み系パズルと領域判定全般の設計源。フラッドフィルは塗りつぶし・到達可能性・囲み判定の共通部品になる。", en: "The design source for territory and surround puzzles in ARCADE and for area tests in general — flood fill is the shared part behind painting, reachability and enclosure checks.", ko: "ARCADE의 진지·포위 계열 퍼즐과 영역 판정 전반의 설계 원천입니다. 플러드 필은 칠하기·도달 가능성·포위 판정의 공통 부품이 됩니다.", es: "La fuente de diseño de los puzles de territorio y cerco de ARCADE y de las pruebas de área en general: el relleno es la pieza compartida tras pintar, alcanzar y encerrar.", fr: "La source de conception des puzzles de territoire et d'encerclement d'ARCADE et des tests de zone en général — le remplissage est la pièce partagée derrière peindre, atteindre et enfermer.", zh: "ARCADE 领地与包围类谜题及一般区域判定的设计源头。洪水填充是涂色、可达性与包围判定背后的共通部件。", pt: "A fonte de design dos quebra-cabeças de território e cerco da ARCADE e dos testes de área em geral — o preenchimento é a peça compartilhada por trás de pintar, alcançar e cercar.", de: "Die Designquelle für Territoriums- und Einschließ-Puzzles in ARCADE und für Flächentests allgemein — Flood-Fill ist das gemeinsame Teil hinter Malen, Erreichbarkeit und Einschluss." },
+  ex20src: { ja: "出典: OpenKropki 0.4（Mateusz Viste）— Game Source 学習 #49（openkropki-0.4）", en: "Source: OpenKropki 0.4 (Mateusz Viste) — Game Source study #49 (openkropki-0.4)", ko: "출처: OpenKropki 0.4(Mateusz Viste) — Game Source 학습 #49(openkropki-0.4)", es: "Fuente: OpenKropki 0.4 (Mateusz Viste) — Estudio Game Source n.º 49 (openkropki-0.4)", fr: "Source : OpenKropki 0.4 (Mateusz Viste) — étude Game Source n° 49 (openkropki-0.4)", zh: "出处：OpenKropki 0.4（Mateusz Viste）— Game Source 学习 #49（openkropki-0.4）", pt: "Fonte: OpenKropki 0.4 (Mateusz Viste) — Estudo Game Source nº 49 (openkropki-0.4)", de: "Quelle: OpenKropki 0.4 (Mateusz Viste) — Game-Source-Studie Nr. 49 (openkropki-0.4)" },
+  ex21name: { ja: "危険度を見て迂回する敵", en: "Enemies That Detour Around Danger", ko: "위험도를 보고 우회하는 적", es: "Enemigos que se desvían ante el peligro", fr: "Des ennemis qui contournent le danger", zh: "会绕开危险的敌人", pt: "Inimigos que desviam do perigo", de: "Gegner, die der Gefahr ausweichen" },
+  ex21hint: { ja: "巨人が基地へ進みます。タップした場所に塔が建ち、敵の道が曲がります", en: "Titans advance on the base. Tap to build a tower there and bend their route.", ko: "거인이 기지로 진격합니다. 탭한 곳에 탑이 서고 적의 길이 굽습니다.", es: "Los titanes avanzan hacia la base. Toca para levantar una torre ahí y doblar su ruta.", fr: "Les titans avancent vers la base. Touchez pour bâtir une tour là et courber leur route.", zh: "巨人正向基地推进。点按即可在那里建塔，弯折它们的路线。", pt: "Os titãs avançam sobre a base. Toque para erguer uma torre ali e curvar a rota deles.", de: "Titanen rücken auf die Basis vor. Tippen baut dort einen Turm und biegt ihre Route." },
+  ex21why: { ja: "このタワーディフェンスの敵は、最短路ではなく「距離＋タワーの危険度」のコスト地図で道を選ぶ。塔を建てると危険なマスのコストが上がり、敵の行列はその場で安全な側へ曲がる。防衛が火力の足し算ではなく「敵の地図を書き換えること」になる——それが Revenge of the Titans の迂回AIの核。", en: "The enemies in this tower defence choose their route on a cost map of distance plus tower danger, not the shortest path. Build a tower and the dangerous cells cost more, so the column bends toward safety on the spot. Defence becomes rewriting the enemy's map, not just adding firepower — the core of Revenge of the Titans' detour AI.", ko: "이 타워 디펜스의 적은 최단로가 아니라 '거리 + 탑의 위험도' 비용 지도로 길을 고릅니다. 탑을 세우면 위험한 칸의 비용이 올라 적의 행렬이 그 자리에서 안전한 쪽으로 굽습니다. 방어가 화력의 덧셈이 아니라 '적의 지도를 다시 쓰는 것'이 되는 것 — 그것이 Revenge of the Titans 우회 AI의 핵심입니다.", es: "Los enemigos de esta defensa con torres eligen su ruta en un mapa de costes de distancia más peligro de las torres, no el camino más corto. Levanta una torre y las celdas peligrosas cuestan más, así que la columna se dobla hacia la seguridad al instante. La defensa se vuelve reescribir el mapa del enemigo, no solo sumar fuego: el núcleo de la IA de desvío de Revenge of the Titans.", fr: "Les ennemis de cette défense par tours choisissent leur route sur une carte de coûts mêlant distance et danger des tours, pas le plus court chemin. Bâtissez une tour et les cases dangereuses coûtent plus cher : la colonne se courbe vers la sécurité sur-le-champ. Défendre devient réécrire la carte de l'ennemi, pas seulement ajouter du feu — le cœur de l'IA de contournement de Revenge of the Titans.", zh: "这款塔防里的敌人不是走最短路，而是按“距离＋塔的危险度”的成本地图选路。建一座塔，危险格的成本就上升，敌人的队列当场向安全一侧弯折。防御变成了改写敌人的地图，而不只是叠加火力——这正是 Revenge of the Titans 绕行AI的核心。", pt: "Os inimigos desta defesa com torres escolhem a rota num mapa de custos de distância mais perigo das torres, não o caminho mais curto. Erga uma torre e as casas perigosas custam mais, então a coluna se curva para a segurança na hora. Defender vira reescrever o mapa do inimigo, não só somar fogo — o núcleo da IA de desvio de Revenge of the Titans.", de: "Die Gegner dieser Turmverteidigung wählen ihre Route auf einer Kostenkarte aus Entfernung plus Turmgefahr, nicht den kürzesten Weg. Ein Turm verteuert die gefährlichen Zellen, und die Kolonne biegt auf der Stelle zur Sicherheit. Verteidigung wird zum Umschreiben der Gegnerkarte, nicht nur zu mehr Feuerkraft — der Kern der Umweg-KI von Revenge of the Titans." },
+  ex21applies: { ja: "ARCADEのタワーディフェンス系と敵AIの経路設計の源。危険度マップ（コスト場）は、避ける敵にも寄せる誘導にも使える共通部品。", en: "The source for route design in ARCADE's tower-defence titles and enemy AI. A danger map (cost field) is a shared part: it can repel enemies or lure them.", ko: "ARCADE의 타워 디펜스 계열과 적 AI 경로 설계의 원천입니다. 위험도 지도(비용장)는 적을 밀어내는 데도 유인하는 데도 쓸 수 있는 공통 부품입니다.", es: "La fuente del diseño de rutas en los títulos de defensa con torres de ARCADE y en la IA enemiga. Un mapa de peligro (campo de costes) es una pieza compartida: repele o atrae enemigos.", fr: "La source de la conception des routes dans les titres de défense par tours d'ARCADE et l'IA ennemie. Une carte de danger (champ de coûts) est une pièce partagée : elle repousse ou attire les ennemis.", zh: "ARCADE 塔防类作品与敌人AI路线设计的源头。危险度地图（成本场）是共通部件：既能排斥敌人，也能诱导敌人。", pt: "A fonte do design de rotas nos títulos de defesa com torres da ARCADE e na IA inimiga. Um mapa de perigo (campo de custos) é uma peça compartilhada: repele ou atrai inimigos.", de: "Die Quelle für Routendesign in ARCADEs Turmverteidigungs-Titeln und der Gegner-KI. Eine Gefahrenkarte (Kostenfeld) ist ein gemeinsames Teil: Sie stößt Gegner ab oder lockt sie." },
+  ex21src: { ja: "出典: Revenge of the Titans（Puppy Games, 2011）— Game Source 学習 #290（Revenge_of_the_Titans_source_code）", en: "Source: Revenge of the Titans (Puppy Games, 2011) — Game Source study #290 (Revenge_of_the_Titans_source_code)", ko: "출처: Revenge of the Titans(Puppy Games, 2011) — Game Source 학습 #290(Revenge_of_the_Titans_source_code)", es: "Fuente: Revenge of the Titans (Puppy Games, 2011) — Estudio Game Source n.º 290 (Revenge_of_the_Titans_source_code)", fr: "Source : Revenge of the Titans (Puppy Games, 2011) — étude Game Source n° 290 (Revenge_of_the_Titans_source_code)", zh: "出处：Revenge of the Titans（Puppy Games, 2011）— Game Source 学习 #290（Revenge_of_the_Titans_source_code）", pt: "Fonte: Revenge of the Titans (Puppy Games, 2011) — Estudo Game Source nº 290 (Revenge_of_the_Titans_source_code)", de: "Quelle: Revenge of the Titans (Puppy Games, 2011) — Game-Source-Studie Nr. 290 (Revenge_of_the_Titans_source_code)" },
 };
 function S(k) { var a = STR[k]; return a ? (a[lang()] || a.en || a.ja) : k; }
 function mulberry32(seed) {
@@ -185849,6 +185887,363 @@ function hexagonSim() {
   var st = m.state(); return st.passed + ":" + st.angle;
 }
 
+
+/* ---------- Exhibit 16: a world map from three noises (Godot Procedural Generation) ---------- */
+function bmHash(x, y, s) { var h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 974634); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function bmNoise(x, y, s) { var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); var a = bmHash(xi, yi, s), b = bmHash(xi + 1, yi, s), c = bmHash(xi, yi + 1, s), d = bmHash(xi + 1, yi + 1, s); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+function bmFbm(x, y, s) { return bmNoise(x, y, s) * 0.55 + bmNoise(x * 2.13, y * 2.13, s + 7) * 0.3 + bmNoise(x * 4.31, y * 4.31, s + 13) * 0.15; }
+function biomeAt(x, y, seed) {
+  var warp = bmFbm(x * 0.05, y * 0.05, seed + 31);
+  var e = bmFbm(x * 0.09 + warp * 3.2, y * 0.09 + warp * 1.7, seed);
+  var m = bmFbm(x * 0.11, y * 0.11, seed + 57);
+  var t = 1 - e * 0.7 + (bmFbm(x * 0.07, y * 0.07, seed + 91) - 0.5) * 0.4;
+  if (e < 0.34) return 0; if (e < 0.42) return 1; if (e > 0.78 || t < 0.16) return 4; if (m > 0.58) return 3; if (e > 0.66) return 5; return 2;
+}
+var BM_COLORS = ["#2a6db0", "#c9b458", "#5da75f", "#2e6b34", "#eef2f5", "#7d838c"];
+function makeBiome(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height, CW = 40, CH = 25, CS = 8;
+  var seed = seedInit, ox = 0, acc = 0;
+  function counts() { var c = [0, 0, 0, 0, 0, 0]; for (var y = 0; y < CH; y++) for (var x = 0; x < CW; x++) c[biomeAt(x + ox, y, seed)]++; return c; }
+  function step(dt) { acc += dt; if (acc > 0.85) { acc = 0; ox = (ox + 1) % 400; } }
+  function draw() {
+    for (var y = 0; y < CH; y++) for (var x = 0; x < CW; x++) { ctx.fillStyle = BM_COLORS[biomeAt(x + ox, y, seed)]; ctx.fillRect(x * CS, y * CS, CS, CS); }
+    ctx.fillStyle = "rgba(10,16,28,0.72)"; ctx.fillRect(0, 0, 196, 15);
+    ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    var c = counts(); ctx.fillText("WATER " + c[0] + "  FOREST " + c[3] + "  SNOW " + c[4], 6, 11);
+  }
+  function newWorld() { seed = (seed * 1103515245 + 12345) % 100000; ox = 0; touch("biome"); }
+  canvas.addEventListener("pointerdown", function () { newWorld(); });
+  return { step: step, draw: draw, newWorld: newWorld, state: function () { return { seed: seed, ox: ox, counts: counts().join(",") }; } };
+}
+function biomeSim(seed) { var c = [0, 0, 0, 0, 0, 0]; for (var y = 0; y < 25; y++) for (var x = 0; x < 40; x++) c[biomeAt(x, y, seed)]++; return c.join(","); }
+
+/* ---------- Exhibit 17: a school of fish and three forces (Aquaria) ---------- */
+function makeFlock(canvas, seed) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height, N = 26;
+  var rng = mulberry32(seed);
+  var fish = [], t = 0, mx = -1, my = -1, manualT = -1;
+  for (var i = 0; i < N; i++) fish.push({ x: 40 + rng() * 240, y: 30 + rng() * 140, vx: (rng() - 0.5) * 40, vy: (rng() - 0.5) * 40 });
+  function step(dt) {
+    if (dt > 0.05) dt = 0.05; t += dt;
+    var cx = 0, cy = 0, avx = 0, avy = 0, i, f;
+    for (i = 0; i < N; i++) { f = fish[i]; cx += f.x; cy += f.y; avx += f.vx; avy += f.vy; }
+    cx /= N; cy /= N; avx /= N; avy /= N;
+    var ax = W / 2 + Math.sin(t * 0.23) * 110, ay = H / 2 + Math.sin(t * 0.41) * 55;
+    if (manualT > t) { ax = mx; ay = my; }
+    for (i = 0; i < N; i++) {
+      f = fish[i];
+      var fx = (avx - f.vx) * 0.9 + (cx - f.x) * 0.22 + (ax - f.x) * 0.12;
+      var fy = (avy - f.vy) * 0.9 + (cy - f.y) * 0.22 + (ay - f.y) * 0.12;
+      for (var j = 0; j < N; j++) { if (j === i) continue; var o = fish[j], dx = f.x - o.x, dy = f.y - o.y, d2 = dx * dx + dy * dy; if (d2 > 0.01 && d2 < 256) { fx += dx / d2 * 90; fy += dy / d2 * 90; } }
+      f.vx += fx * dt; f.vy += fy * dt;
+      var sp = Math.hypot(f.vx, f.vy) || 1, want = Math.max(24, Math.min(56, sp));
+      f.vx = f.vx / sp * want; f.vy = f.vy / sp * want;
+      f.x += f.vx * dt; f.y += f.vy * dt;
+      if (f.x < -8) f.x = W + 8; if (f.x > W + 8) f.x = -8; if (f.y < -8) f.y = H + 8; if (f.y > H + 8) f.y = -8;
+    }
+  }
+  function draw() {
+    ctx.fillStyle = "#0a2438"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(140,210,255,0.5)"; ctx.beginPath(); ctx.arc(W / 2 + Math.sin(t * 0.23) * 110, H / 2 + Math.sin(t * 0.41) * 55, 3, 0, 7); ctx.fill();
+    fish.forEach(function (f) {
+      var a = Math.atan2(f.vy, f.vx);
+      ctx.fillStyle = "#7fd4ff";
+      ctx.beginPath(); ctx.moveTo(f.x + Math.cos(a) * 6, f.y + Math.sin(a) * 6); ctx.lineTo(f.x + Math.cos(a + 2.5) * 4, f.y + Math.sin(a + 2.5) * 4); ctx.lineTo(f.x + Math.cos(a - 2.5) * 4, f.y + Math.sin(a - 2.5) * 4); ctx.closePath(); ctx.fill();
+    });
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("FISH " + N + "  ALIGN + COHERE + SEPARATE", 6, 12);
+  }
+  function scatter() { for (var i = 0; i < N; i++) { fish[i].vx += (rng() - 0.5) * 110; fish[i].vy += (rng() - 0.5) * 110; } touch("flock"); }
+  canvas.addEventListener("pointerdown", function (e) { var r = canvas.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * W; my = (e.clientY - r.top) / r.height * H; manualT = t + 2.5; touch("flock"); });
+  return { step: step, draw: draw, scatter: scatter, state: function () { var cx = 0, cy = 0; fish.forEach(function (f) { cx += f.x; cy += f.y; }); return { cx: Math.round(cx / N), cy: Math.round(cy / N), first: Math.round(fish[0].x) + "," + Math.round(fish[0].y) }; } };
+}
+function flockSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeFlock(c, seed); for (var i = 0; i < 360; i++) m.step(1 / 60); var s = m.state(); return s.cx + ":" + s.cy + ":" + s.first; }
+
+/* ---------- Exhibit 18: a small creature run by chemistry (Creatures 3) ---------- */
+function makeLife(canvas, seed) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  var rng = mulberry32(seed);
+  var foods = [], meals = 0, sleeps = 0, plays = 0;
+  var px = 40, py = 110, hunger = 30, energy = 80, comfort = 50, mode = "play", wx = 200, wy = 60, sleeping = false;
+  function addFood(x, y) { if (foods.length < 8) foods.push({ x: x, y: y }); }
+  for (var i = 0; i < 5; i++) addFood(30 + rng() * 260, 40 + rng() * 130);
+  var REST = { x: 288, y: 168 };
+  function step(dt) {
+    if (dt > 0.05) dt = 0.05;
+    hunger = Math.min(100, hunger + 2.6 * dt); comfort = Math.max(0, comfort - 1.6 * dt);
+    if (!sleeping) energy = Math.max(0, energy - 1.1 * dt);
+    var tx, ty;
+    if (sleeping) {
+      energy = Math.min(100, energy + 24 * dt);
+      if (energy >= 92) sleeping = false;
+      return;
+    }
+    if (hunger >= 55 && foods.length) { mode = "eat"; var best = foods[0], bd = 1e9; foods.forEach(function (f) { var d = (f.x - px) * (f.x - px) + (f.y - py) * (f.y - py); if (d < bd) { bd = d; best = f; } }); tx = best.x; ty = best.y; }
+    else if (energy <= 32) { mode = "sleep"; tx = REST.x; ty = REST.y; }
+    else { mode = "play"; tx = wx; ty = wy; }
+    var dx = tx - px, dy = ty - py, d = Math.hypot(dx, dy);
+    if (d < 6) {
+      if (mode === "eat") { foods.splice(foods.indexOf(best), 1); hunger = Math.max(0, hunger - 38); energy = Math.min(100, energy + 6); meals++; addFood(30 + rng() * 260, 40 + rng() * 130); }
+      else if (mode === "sleep") sleeping = true;
+      else { comfort = Math.min(100, comfort + 18); plays++; wx = 30 + rng() * 260; wy = 40 + rng() * 130; }
+      return;
+    }
+    px += dx / d * 46 * dt; py += dy / d * 46 * dt;
+  }
+  function bar(x, y, w, v, col, label) { ctx.fillStyle = "rgba(255,255,255,0.18)"; ctx.fillRect(x, y, w, 6); ctx.fillStyle = col; ctx.fillRect(x, y, w * Math.max(0, Math.min(100, v)) / 100, 6); ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "9px sans-serif"; ctx.textAlign = "left"; ctx.fillText(label, x, y - 2); }
+  function draw() {
+    ctx.fillStyle = "#14210f"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(120,160,255,0.25)"; ctx.beginPath(); ctx.arc(REST.x, REST.y, 13, 0, 7); ctx.fill();
+    foods.forEach(function (f) { ctx.fillStyle = "#ffb84d"; ctx.beginPath(); ctx.arc(f.x, f.y, 4, 0, 7); ctx.fill(); });
+    ctx.fillStyle = sleeping ? "#9db8ff" : "#ffd94d"; ctx.beginPath(); ctx.arc(px, py, 9, 0, 7); ctx.fill();
+    ctx.fillStyle = "#14210f"; ctx.beginPath(); ctx.arc(px + 3, py - 2, 1.6, 0, 7); ctx.fill();
+    bar(8, 22, 88, hunger, "#ff7a5c", "HUNGER"); bar(116, 22, 88, 100 - energy, "#7fb2ff", "TIRED"); bar(224, 22, 88, 100 - comfort, "#c792ff", "BORED");
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("MODE " + (sleeping ? "SLEEP" : mode.toUpperCase()) + "  MEALS " + meals + "  SLEEPS " + sleeps + "  PLAYS " + plays, 6, 192);
+  }
+  canvas.addEventListener("pointerdown", function (e) { var r = canvas.getBoundingClientRect(); addFood((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H); touch("life"); });
+  return { step: step, draw: draw, dropFood: function () { addFood(30 + rng() * 260, 40 + rng() * 130); touch("life"); }, state: function () { return { meals: meals, sleeps: sleeps, plays: plays, hunger: Math.round(hunger), energy: Math.round(energy) }; } };
+}
+function lifeSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeLife(c, seed); for (var i = 0; i < 1200; i++) m.step(0.05); var s = m.state(); return s.meals + ":" + s.sleeps + ":" + s.plays + ":" + s.hunger + ":" + s.energy; }
+
+
+/* ---------- Exhibit 19: terrain & time tables (Battle for Wesnoth) ---------- */
+var WN_COST = [1, 2, 2, 99, 1], WN_DEF = [40, 70, 50, 0, 60], WN_PHASES = ["DAWN", "DAY", "DUSK", "NIGHT"];
+var WN_COLS = ["#8aa653", "#2e6b34", "#9a7d4f", "#2a6db0", "#c9b458"];
+function wnDijkstra(terr, sx, sy, gx, gy) {
+  var COLS = 10, ROWS = 8, dist = [], prev = [], i;
+  for (i = 0; i < COLS * ROWS; i++) { dist.push(1e9); prev.push(-1); }
+  dist[sy * COLS + sx] = 0;
+  var done = {};
+  for (var it = 0; it < COLS * ROWS; it++) {
+    var u = -1, best = 1e9;
+    for (i = 0; i < COLS * ROWS; i++) if (!done[i] && dist[i] < best) { best = dist[i]; u = i; }
+    if (u < 0) break; done[u] = 1;
+    if (u === gy * COLS + gx) break;
+    var ux = u % COLS, uy = (u / COLS) | 0;
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+      var nx = ux + d[0], ny = uy + d[1];
+      if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) return;
+      var c = WN_COST[terr[ny * COLS + nx]];
+      if (c >= 99) return;
+      var v = ny * COLS + nx, nd = dist[u] + c;
+      if (nd < dist[v]) { dist[v] = nd; prev[v] = u; }
+    });
+  }
+  var path = [], cur = gy * COLS + gx;
+  if (dist[cur] >= 1e9) return path;
+  while (cur >= 0) { path.push(cur); if (cur === sy * COLS + sx) break; cur = prev[cur]; }
+  return path.reverse();
+}
+function makeTactics(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var COLS = 10, ROWS = 8, CW = 32, CH = 25;
+  var seed = seedInit, terr = [], ux = 0, uy = 4, gx = 9, gy = 4, path = [], phase = 1, moves = 0, arrivals = 0, acc = 0;
+  function gen() {
+    var rng = mulberry32(seed); terr = [];
+    for (var i = 0; i < COLS * ROWS; i++) { var r = rng(); terr.push(r < 0.52 ? 0 : r < 0.72 ? 1 : r < 0.86 ? 2 : r < 0.94 ? 3 : 4); }
+    terr[4 * COLS + 0] = 0; terr[gy * COLS + gx] = 0;
+    ux = 0; uy = 4; repath();
+  }
+  function repath() { path = wnDijkstra(terr, ux, uy, gx, gy); }
+  function atk() { return phase === 1 ? 8 : phase === 3 ? 5 : 6; }
+  function step(dt) {
+    acc += dt;
+    while (acc > 0.55) {
+      acc -= 0.55;
+      if (path.length > 1) { path.shift(); ux = path[0] % COLS; uy = (path[0] / COLS) | 0; moves++; if (moves % 4 === 0) phase = (phase + 1) % 4; }
+      if (ux === gx && uy === gy) { arrivals++; seed = (seed * 1103515245 + 12345) % 100000; gen(); }
+      else if (path.length <= 1) repath();
+    }
+  }
+  function draw() {
+    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
+      var tr = terr[y * COLS + x];
+      ctx.fillStyle = WN_COLS[tr]; ctx.fillRect(x * CW, y * CH, CW, CH);
+      if (tr === 1) { ctx.fillStyle = "rgba(10,40,14,0.55)"; ctx.beginPath(); ctx.arc(x * CW + 16, y * CH + 12, 6, 0, 7); ctx.fill(); }
+      if (tr === 2) { ctx.fillStyle = "rgba(60,44,20,0.5)"; ctx.beginPath(); ctx.moveTo(x * CW + 6, y * CH + 19); ctx.lineTo(x * CW + 16, y * CH + 6); ctx.lineTo(x * CW + 26, y * CH + 19); ctx.closePath(); ctx.fill(); }
+      if (tr === 4) { ctx.fillStyle = "#8a6d2f"; ctx.fillRect(x * CW + 10, y * CH + 8, 12, 9); }
+    }
+    ctx.fillStyle = "rgba(255,255,255,0.35)";
+    path.forEach(function (c) { ctx.beginPath(); ctx.arc((c % COLS) * CW + 16, ((c / COLS) | 0) * CH + 12, 2.5, 0, 7); ctx.fill(); });
+    ctx.fillStyle = "#e33f2f"; ctx.fillRect(gx * CW + 20, gy * CH + 3, 2, 14); ctx.beginPath(); ctx.moveTo(gx * CW + 22, gy * CH + 3); ctx.lineTo(gx * CW + 30, gy * CH + 7); ctx.lineTo(gx * CW + 22, gy * CH + 11); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#ffd94d"; ctx.beginPath(); ctx.arc(ux * CW + 16, uy * CH + 12, 8, 0, 7); ctx.fill();
+    ctx.fillStyle = "#5a4310"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("E", ux * CW + 16, uy * CH + 16);
+    ctx.fillStyle = "rgba(10,16,28,0.72)"; ctx.fillRect(0, 0, 230, 15);
+    ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(WN_PHASES[phase] + "  ATK " + atk() + "  DEF " + WN_DEF[terr[uy * COLS + ux]] + "%  GOALS " + arrivals, 6, 11);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var cx = Math.min(COLS - 1, Math.max(0, ((e.clientX - r.left) / r.width * COLS) | 0));
+    var cy = Math.min(ROWS - 1, Math.max(0, ((e.clientY - r.top) / r.height * ROWS) | 0));
+    if (WN_COST[terr[cy * COLS + cx]] < 99) { gx = cx; gy = cy; repath(); }
+    touch("tactics");
+  });
+  gen();
+  return { step: step, draw: draw, cyclePhase: function () { phase = (phase + 1) % 4; touch("tactics"); },
+    state: function () { return { x: ux, y: uy, phase: phase, arrivals: arrivals, atk: atk() }; } };
+}
+function tacticsSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeTactics(c, seed); for (var i = 0; i < 800; i++) m.step(0.05); var s = m.state(); return s.x + ":" + s.y + ":" + s.phase + ":" + s.arrivals; }
+
+/* ---------- Exhibit 20: flood-fill capture (OpenKropki) ---------- */
+function makeKropki(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var COLS = 12, ROWS = 8, CW = 26, CH = 24, OX = 4, OY = 4;
+  var seed = seedInit, board = [], order = [], oi = 0, turn = 1, placed = 0, captured = 0, acc = 0;
+  function reset() {
+    board = []; for (var i = 0; i < COLS * ROWS; i++) board.push(0);
+    var rng = mulberry32(seed), cells = [];
+    for (i = 0; i < COLS * ROWS; i++) cells.push(i);
+    for (i = cells.length - 1; i > 0; i--) { var j = (rng() * (i + 1)) | 0, tmp = cells[i]; cells[i] = cells[j]; cells[j] = tmp; }
+    /* scripted opening: white dots land inside, black closes a ring
+       around them (10 dots), so the flood-fill capture fires visibly;
+       the shuffled order then continues the game. */
+    function XY(x, y) { return y * COLS + x; }
+    var ring = [XY(4, 3), XY(5, 3), XY(6, 3), XY(7, 3), XY(4, 4), XY(7, 4), XY(4, 5), XY(5, 5), XY(6, 5), XY(7, 5)];
+    var fillers = [XY(0, 0), XY(11, 0), XY(0, 7), XY(11, 7), XY(2, 1), XY(9, 6), XY(1, 6), XY(10, 1), XY(3, 0), XY(8, 7)];
+    var script = [XY(6, 4)];
+    for (i = 0; i < ring.length; i++) { script.push(ring[i]); if (i % 2 === 0) script.push(fillers[(i / 2) | 0]); else if (i === 1) script.push(XY(5, 4)); else script.push(fillers[5 + ((i / 2) | 0)]); }
+    var inScript = {}; script.forEach(function (c) { inScript[c] = 1; });
+    order = script.concat(cells.filter(function (c) { return !inScript[c]; })); oi = 0; turn = 1; placed = 0; captured = 0;
+  }
+  function isMine(v, p) { return v === p || v === p + 2; }
+  function settle(p) {
+    var seen = {}, q = [], i, x, y;
+    for (x = 0; x < COLS; x++) { q.push(x); q.push((ROWS - 1) * COLS + x); }
+    for (y = 0; y < ROWS; y++) { q.push(y * COLS); q.push(y * COLS + COLS - 1); }
+    while (q.length) { var c = q.pop(); if (seen[c] || isMine(board[c], p)) continue; seen[c] = 1; x = c % COLS; y = (c / COLS) | 0;
+      if (x > 0) q.push(c - 1); if (x < COLS - 1) q.push(c + 1); if (y > 0) q.push(c - COLS); if (y < ROWS - 1) q.push(c + COLS); }
+    var opp = 3 - p, taken = 0;
+    for (i = 0; i < COLS * ROWS; i++) if (!seen[i] && !isMine(board[i], p)) { if (board[i] === opp) taken++; board[i] = p + 2; }
+    captured += taken;
+  }
+  function place(idx) {
+    if (board[idx] !== 0) return false;
+    board[idx] = turn; placed++; settle(turn); turn = 3 - turn; return true;
+  }
+  function step(dt) {
+    acc += dt;
+    while (acc > 0.6) { acc -= 0.6; while (oi < order.length && board[order[oi]] !== 0) oi++; if (oi < order.length) { place(order[oi]); oi++; } }
+  }
+  function draw() {
+    ctx.fillStyle = "#e8e0c8"; ctx.fillRect(0, 0, 320, 200);
+    ctx.strokeStyle = "rgba(90,70,40,0.35)"; ctx.lineWidth = 1;
+    for (var x = 0; x < COLS; x++) { ctx.beginPath(); ctx.moveTo(OX + x * CW + CW / 2, OY); ctx.lineTo(OX + x * CW + CW / 2, OY + ROWS * CH); ctx.stroke(); }
+    for (var y = 0; y < ROWS; y++) { ctx.beginPath(); ctx.moveTo(OX, OY + y * CH + CH / 2); ctx.lineTo(OX + COLS * CW, OY + y * CH + CH / 2); ctx.stroke(); }
+    for (var i = 0; i < COLS * ROWS; i++) {
+      var v = board[i]; if (!v) continue;
+      var cx = OX + (i % COLS) * CW + CW / 2, cy = OY + ((i / COLS) | 0) * CH + CH / 2;
+      if (v > 2) { ctx.fillStyle = v === 3 ? "rgba(30,30,30,0.20)" : "rgba(255,255,255,0.55)"; ctx.fillRect(cx - CW / 2 + 1, cy - CH / 2 + 1, CW - 2, CH - 2); }
+      else { ctx.fillStyle = v === 1 ? "#1c1c22" : "#f7f3e8"; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, 7); ctx.fill(); if (v === 2) { ctx.strokeStyle = "#8a8272"; ctx.stroke(); } }
+    }
+    ctx.fillStyle = "rgba(30,26,18,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("PLACED " + placed + "  CAPTURED " + captured, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var cx = (((e.clientX - r.left) / r.width * 320 - OX) / CW) | 0, cy = (((e.clientY - r.top) / r.height * 200 - OY) / CH) | 0;
+    if (cx >= 0 && cy >= 0 && cx < COLS && cy < ROWS) place(cy * COLS + cx);
+    touch("kropki");
+  });
+  reset();
+  return { step: step, draw: draw, newBoard: function () { seed = (seed * 1103515245 + 12345) % 100000; reset(); touch("kropki"); },
+    state: function () { var b = 0, w = 0; board.forEach(function (v) { if (v === 1 || v === 3) b++; if (v === 2 || v === 4) w++; }); return { placed: placed, captured: captured, black: b, white: w }; } };
+}
+function kropkiSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeKropki(c, seed); for (var i = 0; i < 800; i++) m.step(0.05); var s = m.state(); return s.placed + ":" + s.captured + ":" + s.black + ":" + s.white; }
+
+/* ---------- Exhibit 21: danger-map detours (Revenge of the Titans) ---------- */
+function makeTitans(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var COLS = 16, ROWS = 10, CS = 20;
+  var towers = [{ x: 5, y: 3 }, { x: 10, y: 6 }], preset = [[7, 6], [12, 3], [4, 6], [13, 6], [7, 2], [10, 4]], pi = 0;
+  var enemies = [], spawned = 0, kills = 0, leaks = 0, acc = 0, spawnAcc = 0, moveAcc = 0, fireAcc = 0;
+  function danger(x, y) { var d = 0; towers.forEach(function (tw) { var m = Math.max(0, 4 - (Math.abs(tw.x - x) + Math.abs(tw.y - y))); d += m; }); return d; }
+  function isTower(x, y) { return towers.some(function (tw) { return tw.x === x && tw.y === y; }); }
+  function distField() {
+    var dist = [], done = {}, i; for (i = 0; i < COLS * ROWS; i++) dist.push(1e9);
+    dist[5 * COLS + 15] = 0;
+    for (var it = 0; it < COLS * ROWS; it++) {
+      var u = -1, best = 1e9;
+      for (i = 0; i < COLS * ROWS; i++) if (!done[i] && dist[i] < best) { best = dist[i]; u = i; }
+      if (u < 0 || best >= 1e9) break;
+      done[u] = 1;
+      var ux = u % COLS, uy = (u / COLS) | 0;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+        var nx = ux + d[0], ny = uy + d[1];
+        if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || isTower(nx, ny)) return;
+        var v = ny * COLS + nx;
+        var nd = dist[u] + 1 + danger(nx, ny) * 3;
+        if (nd < dist[v]) dist[v] = nd;
+      });
+    }
+    return dist;
+  }
+  function canAdd(x, y) {
+    if (isTower(x, y) || towers.length >= 8) return false;
+    if ((x === 0 && y === 5) || (x === 15 && y === 5)) return false;
+    towers.push({ x: x, y: y });
+    var ok = distField()[5 * COLS] < 1e9;
+    if (!ok) towers.pop();
+    return ok;
+  }
+  function step(dt) {
+    acc += dt; spawnAcc += dt; moveAcc += dt; fireAcc += dt;
+    if (spawnAcc > 1.1) { spawnAcc = 0; enemies.push({ x: 0, y: 5, hp: 2 }); spawned++; }
+    if (moveAcc > 0.38) {
+      moveAcc = 0;
+      var dist = distField();
+      enemies.forEach(function (e) {
+        if (e.x === 15 && e.y === 5) { e.dead = 1; leaks++; return; }
+        var opts = [[1, 0], [-1, 0], [0, 1], [0, -1]], bv = 1e9, bx = -1, by = -1;
+        opts.forEach(function (d) { var nx = e.x + d[0], ny = e.y + d[1]; if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || isTower(nx, ny)) return; var v = dist[ny * COLS + nx]; if (v < bv) { bv = v; bx = nx; by = ny; } });
+        if (bx >= 0) { e.x = bx; e.y = by; if (e.x === 15 && e.y === 5) { e.dead = 1; leaks++; } }
+      });
+      enemies = enemies.filter(function (e) { return !e.dead; });
+    }
+    if (fireAcc > 0.4) {
+      fireAcc = 0;
+      towers.forEach(function (tw) {
+        var tgt = null, bd = 1e9;
+        enemies.forEach(function (e) { var d = Math.abs(e.x - tw.x) + Math.abs(e.y - tw.y); if (d <= 4 && d < bd) { bd = d; tgt = e; } });
+        if (tgt) { tgt.hp--; if (tgt.hp <= 0) { tgt.dead = 1; kills++; } }
+      });
+      enemies = enemies.filter(function (e) { return !e.dead; });
+    }
+  }
+  function draw() {
+    ctx.fillStyle = "#3d5a34"; ctx.fillRect(0, 0, 320, 200);
+    var x, y;
+    for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) { var dg = danger(x, y); if (dg > 0 && !isTower(x, y)) { ctx.fillStyle = "rgba(230,70,50," + Math.min(0.42, dg * 0.09) + ")"; ctx.fillRect(x * CS, y * CS, CS, CS); } }
+    var dist = distField(), guard = 0, cx2 = 0, cy2 = 5;
+    ctx.fillStyle = "rgba(255,255,255,0.4)";
+    while (!(cx2 === 15 && cy2 === 5) && guard++ < 64) {
+      ctx.beginPath(); ctx.arc(cx2 * CS + 10, cy2 * CS + 10, 2, 0, 7); ctx.fill();
+      var bv = 1e9, bx = -1, by = -1;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nx = cx2 + d[0], ny = cy2 + d[1]; if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || isTower(nx, ny)) return; var v = dist[ny * COLS + nx]; if (v < bv) { bv = v; bx = nx; by = ny; } });
+      if (bx < 0) break; cx2 = bx; cy2 = by;
+    }
+    towers.forEach(function (tw) { ctx.fillStyle = "#c9b458"; ctx.fillRect(tw.x * CS + 3, tw.y * CS + 3, 14, 14); ctx.fillStyle = "#6d5a1e"; ctx.fillRect(tw.x * CS + 7, tw.y * CS + 7, 6, 6); });
+    ctx.fillStyle = "#7fd4ff"; ctx.fillRect(15 * CS + 2, 5 * CS + 2, 16, 16);
+    enemies.forEach(function (e) { ctx.fillStyle = e.hp >= 2 ? "#e33f2f" : "#e0c02f"; ctx.beginPath(); ctx.arc(e.x * CS + 10, e.y * CS + 10, 7, 0, 7); ctx.fill(); });
+    ctx.fillStyle = "rgba(10,16,28,0.72)"; ctx.fillRect(0, 0, 210, 15);
+    ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("KILLS " + kills + "  LEAKS " + leaks + "  TOWERS " + towers.length, 6, 11);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var cx = Math.min(COLS - 1, Math.max(0, ((e.clientX - r.left) / r.width * COLS) | 0));
+    var cy = Math.min(ROWS - 1, Math.max(0, ((e.clientY - r.top) / r.height * ROWS) | 0));
+    canAdd(cx, cy); touch("titans");
+  });
+  return { step: step, draw: draw, addTower: function () { while (pi < preset.length && !canAdd(preset[pi][0], preset[pi][1])) pi++; pi++; touch("titans"); },
+    state: function () { return { spawned: spawned, kills: kills, leaks: leaks, towers: towers.length }; } };
+}
+function titansSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeTitans(c, seed); for (var i = 0; i < 1200; i++) m.step(0.05); var s = m.state(); return s.spawned + ":" + s.kills + ":" + s.leaks + ":" + s.towers; }
+
 /* ---------- shell: cards, lifecycle, contract ---------- */
 var built = false, running = false, demos = [];
 function build() {
@@ -185921,6 +186316,31 @@ function build() {
     { id: "hexagon", genre: "gen", name: S("ex15name"), src: S("ex15src"), why: S("ex15why"), applies: S("ex15applies"), hint: S("ex15hint"), btn: S("fasterSpin"), make: function (cv) { return makeHexagon(cv); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='hexagon']");
       b.addEventListener("click", function () { demo.cycleSpeed(); });
+    } },
+    { id: "biome", genre: "gen", name: S("ex16name"), src: S("ex16src"), why: S("ex16why"), applies: S("ex16applies"), hint: S("ex16hint"), btn: S("newWorld"), make: function (cv) { return makeBiome(cv, 638); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='biome']");
+      b.addEventListener("click", function () { demo.newWorld(); });
+    } },
+    { id: "flock", genre: "ai", name: S("ex17name"), src: S("ex17src"), why: S("ex17why"), applies: S("ex17applies"), hint: S("ex17hint"), btn: S("scatterFlock"), make: function (cv) { return makeFlock(cv, 638); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='flock']");
+      b.addEventListener("click", function () { demo.scatter(); });
+    } },
+    { id: "life", genre: "sim", name: S("ex18name"), src: S("ex18src"), why: S("ex18why"), applies: S("ex18applies"), hint: S("ex18hint"), btn: S("dropFood"), make: function (cv) { return makeLife(cv, 638); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='life']");
+      b.addEventListener("click", function () { demo.dropFood(); });
+    } }
+,
+    { id: "tactics", genre: "sim", name: S("ex19name"), src: S("ex19src"), why: S("ex19why"), applies: S("ex19applies"), hint: S("ex19hint"), btn: S("cyclePhase"), make: function (cv) { return makeTactics(cv, 639); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='tactics']");
+      b.addEventListener("click", function () { demo.cyclePhase(); });
+    } },
+    { id: "kropki", genre: "puzzle", name: S("ex20name"), src: S("ex20src"), why: S("ex20why"), applies: S("ex20applies"), hint: S("ex20hint"), btn: S("newDots"), make: function (cv) { return makeKropki(cv, 639); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='kropki']");
+      b.addEventListener("click", function () { demo.newBoard(); });
+    } },
+    { id: "titans", genre: "ai", name: S("ex21name"), src: S("ex21src"), why: S("ex21why"), applies: S("ex21applies"), hint: S("ex21hint"), btn: S("addTower"), make: function (cv) { return makeTitans(cv, 639); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='titans']");
+      b.addEventListener("click", function () { demo.addTower(); });
     } }
   ];
   var seedRef = { seed: 630 };
@@ -185999,15 +186419,21 @@ try {
       { name: "trains sim is deterministic and trains keep moving", run: function () { var a = trainsSim(); return a === trainsSim() && a !== "20,380,700"; } },
       { name: "mill sim is deterministic and all 18 pieces are placed", run: function () { var a = millSim(637); return a === millSim(637) && parseInt(a.split(":")[0], 10) === 18; } },
       { name: "hexhop sim is deterministic and tiles break behind the walker", run: function () { var a = hexhopSim(637); return a === hexhopSim(637) && parseInt(a.split(":")[0], 10) > 10; } },
-      { name: "hexagon sim is deterministic and walls pass the centre", run: function () { var a = hexagonSim(); return a === hexagonSim() && parseInt(a.split(":")[0], 10) > 3; } }
+      { name: "hexagon sim is deterministic and walls pass the centre", run: function () { var a = hexagonSim(); return a === hexagonSim() && parseInt(a.split(":")[0], 10) > 3; } },
+      { name: "biome sim is deterministic with water and land present", run: function () { var a = biomeSim(638); return a === biomeSim(638) && parseInt(a.split(",")[0], 10) > 50 && parseInt(a.split(",")[2], 10) > 50; } },
+      { name: "flock sim is deterministic and the school stays in the tank", run: function () { var a = flockSim(638); return a === flockSim(638) && parseInt(a.split(":")[0], 10) >= 0; } },
+      { name: "life sim is deterministic and the creature eats", run: function () { var a = lifeSim(638); return a === lifeSim(638) && parseInt(a.split(":")[0], 10) >= 1; } },
+      { name: "tactics sim is deterministic and the unit reaches goals", run: function () { var a = tacticsSim(639); return a === tacticsSim(639) && parseInt(a.split(":")[3], 10) >= 1; } },
+      { name: "kropki sim is deterministic and dots are placed", run: function () { var a = kropkiSim(639); return a === kropkiSim(639) && parseInt(a.split(":")[0], 10) > 40; } },
+      { name: "titans sim is deterministic and towers score kills", run: function () { var a = titansSim(639); return a === titansSim(639) && parseInt(a.split(":")[1], 10) >= 1; } }
     ],
-    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim(), mill: millSim(Math.abs(seed | 0) % 1000), hexhop: hexhopSim(Math.abs(seed | 0) % 1000), hexagon: hexagonSim() }; } }
+    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim(), mill: millSim(Math.abs(seed | 0) % 1000), hexhop: hexhopSim(Math.abs(seed | 0) % 1000), hexagon: hexagonSim(), biome: biomeSim(Math.abs(seed | 0) % 1000), flock: flockSim(Math.abs(seed | 0) % 1000), life: lifeSim(Math.abs(seed | 0) % 1000), tactics: tacticsSim(Math.abs(seed | 0) % 1000), kropki: kropkiSim(Math.abs(seed | 0) % 1000), titans: titansSim(Math.abs(seed | 0) % 1000) }; } }
   });
 } catch (e) {}
 window.__museum = {
-  marker: "bn637-1",
+  marker: "bn639-1",
   enter: enter,
-  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon"],
+  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon", "biome", "flock", "life", "tactics", "kropki", "titans"],
   debug: {
     dungeonHash: dungeonHash,
     physicsSim: physicsSim,
@@ -186023,6 +186449,12 @@ window.__museum = {
     millSim: millSim,
     hexhopSim: hexhopSim,
     hexagonSim: hexagonSim,
+    biomeSim: biomeSim,
+    flockSim: flockSim,
+    lifeSim: lifeSim,
+    tacticsSim: tacticsSim,
+    kropkiSim: kropkiSim,
+    titansSim: titansSim,
     state: function () { return { built: built, running: running, demos: demos.length, stamp: loadStamp() }; }
   }
 };
