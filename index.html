@@ -849,6 +849,15 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .pp-sticker{transform-box:fill-box;transform-origin:50% 50%}
 .inview .pp-sticker{animation:ppwig 6s ease-in-out infinite}
 @keyframes ppwig{0%,100%{transform:rotate(6deg)}50%{transform:rotate(13deg)}}
+/* PAPERS logo stage: the hard sheet (dense symbols) and the plain sheet
+   (one big friendly あ) trade places in a slow crossfade — a paper being
+   re-told in plain words. The sheets carry no positioning transform of
+   their own (geometry is absolute), so the keyframes cannot clobber it. */
+.pp-hard,.pp-plain{transform-box:fill-box;transform-origin:50% 50%}
+.inview .pp-hard{animation:ppHard 9s ease-in-out infinite}
+.inview .pp-plain{animation:ppPlain 9s ease-in-out infinite}
+@keyframes ppHard{0%,36%{opacity:1;transform:translateX(0) rotate(0deg)}48%,86%{opacity:0;transform:translateX(-14px) rotate(-2deg)}98%,100%{opacity:1;transform:translateX(0) rotate(0deg)}}
+@keyframes ppPlain{0%,36%{opacity:0;transform:translateX(14px) rotate(2deg)}48%,86%{opacity:1;transform:translateX(0) rotate(0deg)}98%,100%{opacity:0;transform:translateX(14px) rotate(2deg)}}
 /* ---------- cross-room search + today's digest (2026-12-08) ---------- */
 .xsearch{margin-top:clamp(22px,3.5vh,36px)}
 .xs-kick{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--rec)}
@@ -1489,7 +1498,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
          "やさしい論文" space). Full width, closing the grid below
          the COCKTAILS + HANDS row (no orphan rows). Links out to
          the space's public share URL. -->
-    <a class="card rv tilt-r full" style="--d:.54s" href="https://muse.ai/s/yasasiilun-wen-2-xuxs6xaxd3xdxdxbj8/737h8Lzmr0FTQGFXqvYhUeFf01W6Ba8SieiyEc-cJng" aria-label="Enter Studio R, PAPERS, the world's papers in plain words">
+    <a class="card rv tilt-r full" style="--d:.54s" href="papers/" aria-label="Enter Studio R, PAPERS, the world's papers in plain words">
       <span class="plate back" aria-hidden="true"></span>
       <span class="plate mid" aria-hidden="true"></span>
       <div class="card-in" id="cardInR">
@@ -1504,7 +1513,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         </div>
 
         <div class="logo-stage st-r">
-          <div class="logo-box" data-logo="papers"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-papers" role="img" aria-label="PAPERS"><g transform="rotate(-3 280 62)"><rect x="170" y="18" width="220" height="88" rx="7" fill="#F1EBDB" stroke="#8A94A6" stroke-width="2"/></g><g><rect x="178" y="13" width="224" height="92" rx="7" fill="#FFFDF6" stroke="#22304A" stroke-width="2.4"/><line x1="200" y1="15" x2="200" y2="103" stroke="#D8543E" stroke-width="1.6" opacity=".65"/><circle cx="189" cy="33" r="2.6" fill="#FDFBF2" stroke="#8A94A6" stroke-width="1.2"/><circle cx="189" cy="59" r="2.6" fill="#FDFBF2" stroke="#8A94A6" stroke-width="1.2"/><circle cx="189" cy="85" r="2.6" fill="#FDFBF2" stroke="#8A94A6" stroke-width="1.2"/><path d="M380 13 L402 35 L380 35 Z" fill="#F1EBDB" stroke="#22304A" stroke-width="2" stroke-linejoin="round"/><text x="300" y="66" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="41" font-weight="700" letter-spacing="5" fill="#22304A">PAPERS</text><line x1="228" y1="80" x2="372" y2="80" stroke="#2E5FA3" stroke-width="1.5" opacity=".45"/><line x1="244" y1="91" x2="356" y2="91" stroke="#2E5FA3" stroke-width="1.5" opacity=".3"/></g><g transform="translate(408 24)"><g class="pp-sticker"><circle r="17" fill="#D8543E" stroke="#FFFDF6" stroke-width="3"/><circle r="12.2" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.3" stroke-dasharray="3 3"/><polygon points="0,-7 2.1,-2.8 6.7,-2.2 3.4,1.2 4.1,5.7 0,3.4 -4.1,5.7 -3.4,1.2 -6.7,-2.2 -2.1,-2.8" fill="#FFFDF6"/></g></g></svg></div>
+          <div class="logo-box" data-logo="papers"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-papers" role="img" aria-label="PAPERS"><g transform="rotate(-3 316 62)"><rect x="204" y="18" width="228" height="88" rx="7" fill="#F1EBDB" stroke="#8A94A6" stroke-width="2"/></g><rect x="42" y="21" width="128" height="86" rx="7" fill="#E7E0CC" stroke="#8A94A6" stroke-width="1.6"/><g class="pp-hard"><rect x="36" y="14" width="128" height="86" rx="7" fill="#FFFDF6" stroke="#22304A" stroke-width="2.2"/><line x1="54" y1="16" x2="54" y2="98" stroke="#D8543E" stroke-width="1.4" opacity=".6"/><text x="106" y="47" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#5A6472">∑ √ π ∫</text><line x1="62" y1="58" x2="156" y2="58" stroke="#8A94A6" stroke-width="2" opacity=".55"/><line x1="62" y1="67" x2="150" y2="67" stroke="#8A94A6" stroke-width="2" opacity=".45"/><line x1="62" y1="76" x2="156" y2="76" stroke="#8A94A6" stroke-width="2" opacity=".55"/><line x1="62" y1="85" x2="146" y2="85" stroke="#8A94A6" stroke-width="2" opacity=".4"/><line x1="62" y1="94" x2="152" y2="94" stroke="#8A94A6" stroke-width="2" opacity=".45"/></g><g class="pp-plain"><rect x="36" y="14" width="128" height="86" rx="7" fill="#FFF6DC" stroke="#22304A" stroke-width="2.2"/><line x1="54" y1="16" x2="54" y2="98" stroke="#D8543E" stroke-width="1.4" opacity=".6"/><text x="104" y="64" text-anchor="middle" font-family="'Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif" font-size="44" font-weight="700" fill="#2E5FA3">あ</text><line x1="66" y1="78" x2="150" y2="78" stroke="#2E5FA3" stroke-width="2.4" opacity=".5" stroke-linecap="round"/><line x1="78" y1="89" x2="138" y2="89" stroke="#2E5FA3" stroke-width="2.4" opacity=".35" stroke-linecap="round"/><circle cx="148" cy="30" r="7" fill="#D8543E"/><path d="M144.5 30 l2.4 2.4 4.4-4.6" stroke="#FFFDF6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g><rect x="196" y="13" width="240" height="92" rx="7" fill="#FFFDF6" stroke="#22304A" stroke-width="2.4"/><line x1="218" y1="15" x2="218" y2="103" stroke="#D8543E" stroke-width="1.6" opacity=".65"/><circle cx="207" cy="33" r="2.6" fill="#FDFBF2" stroke="#8A94A6" stroke-width="1.2"/><circle cx="207" cy="59" r="2.6" fill="#FDFBF2" stroke="#8A94A6" stroke-width="1.2"/><circle cx="207" cy="85" r="2.6" fill="#FDFBF2" stroke="#8A94A6" stroke-width="1.2"/><path d="M414 13 L436 35 L414 35 Z" fill="#F1EBDB" stroke="#22304A" stroke-width="2" stroke-linejoin="round"/><text x="322" y="66" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="41" font-weight="700" letter-spacing="5" fill="#22304A">PAPERS</text><line x1="250" y1="80" x2="394" y2="80" stroke="#2E5FA3" stroke-width="1.5" opacity=".45"/><line x1="266" y1="91" x2="378" y2="91" stroke="#2E5FA3" stroke-width="1.5" opacity=".3"/></g><g transform="translate(462 24)"><g class="pp-sticker"><circle r="17" fill="#D8543E" stroke="#FFFDF6" stroke-width="3"/><circle r="12.2" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.3" stroke-dasharray="3 3"/><polygon points="0,-7 2.1,-2.8 6.7,-2.2 3.4,1.2 4.1,5.7 0,3.4 -4.1,5.7 -3.4,1.2 -6.7,-2.2 -2.1,-2.8" fill="#FFFDF6"/></g></g></svg></div>
         </div>
 
         <div class="tile-main">
@@ -1765,7 +1774,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       <span class="td-t" id="tdDrinkT">—</span>
       <span class="td-s" id="tdDrinkS"></span>
     </a>
-    <a class="td-card" href="https://muse.ai/s/yasasiilun-wen-2-xuxs6xaxd3xdxdxbj8/737h8Lzmr0FTQGFXqvYhUeFf01W6Ba8SieiyEc-cJng">
+    <a class="td-card" id="tdPaperCard" href="papers/">
       <span class="td-lab" data-i18n="todayPaper" data-i18n-full>TODAY'S PAPER</span>
       <span class="td-t" id="tdPaperT">—</span>
       <span class="td-s" id="tdPaperS"></span>
@@ -4604,7 +4613,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     var c=pick(d.cocktails);
     if(c){ setT('tdDrinkT', c[0]); setT('tdDrinkS', c[1]); }
     var p=pick(d.digest.paper);
-    if(p){ setT('tdPaperT', p[0]); setT('tdPaperS', p[1]); }
+    if(p){ setT('tdPaperT', p[0]); setT('tdPaperS', p[1]); var pc=document.getElementById('tdPaperCard'); if(pc&&p[2]) pc.href=p[2]; }
   }
   var td=document.querySelector('.today');
   if(td){
