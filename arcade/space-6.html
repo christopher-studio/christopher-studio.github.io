@@ -184587,7 +184587,8 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
    BN-639 adds exhibits 19-21 (phase 7), marker bn639-1.
    BN-640 adds exhibits 22-24 (phase 8), marker bn640-1.
    BN-641 adds exhibits 25-27 (phase 9), marker bn641-1.
-   BN-642 adds exhibits 28-30 (phase 10), marker bn642-1. */
+   BN-642 adds exhibits 28-30 (phase 10), marker bn642-1.
+   BN-643 adds exhibits 31-33 (phase 11), marker bn643-1. */
 (function () {
 "use strict";
 function langRaw() { try { return localStorage.getItem("arcade-lang") || "ja"; } catch (e) { return "ja"; } }
@@ -184797,6 +184798,25 @@ var STR = {
   ex30why: { ja: "Pentobi の盤は、占有だけでなく色ごとに「辺で接して置けないマス」と「角で接して置けるマス」を増分で持ち続ける。ピースを1つ置くたびに、その近傍だけを更新する。角で触れよ・辺で触れるなという2行のルールが、判定コードでなく盤の状態そのものになる。", en: "Pentobi's board keeps, per colour, not only occupancy but also the cells forbidden by edge contact and the cells allowed by corner contact, updated incrementally. Each placement updates only its own neighbourhood. The two-line rule — touch at corners, never at edges — becomes the board's state itself, not test code.", ko: "Pentobi의 보드는 색마다 점유뿐 아니라 변 접촉으로 놓을 수 없는 칸과 모서리 접촉으로 놓을 수 있는 칸을 증분으로 계속 유지합니다. 피스를 하나 놓을 때마다 그 주변만 업데이트합니다. 모서리로 닿고 변으로는 닿지 말라는 두 줄의 규칙이 판정 코드가 아니라 보드의 상태 자체가 됩니다.", es: "El tablero de Pentobi mantiene, por color, no solo la ocupación, sino también las casillas prohibidas por contacto lateral y las permitidas por contacto en esquina, actualizadas de forma incremental. Cada colocación actualiza solo su vecindad. La regla de dos líneas — toca en las esquinas, nunca en los lados — se convierte en el propio estado del tablero, no en código de prueba.", fr: "Le plateau de Pentobi conserve, par couleur, non seulement l'occupation, mais aussi les cases interdites par contact latéral et celles permises par contact en coin, mises à jour de façon incrémentale. Chaque pose ne met à jour que son voisinage. La règle en deux lignes — toucher par les coins, jamais par les côtés — devient l'état même du plateau, pas du code de test.", zh: "Pentobi 的棋盘按颜色维护的不仅是占用，还有因边接触而禁放的格子与因角接触而可放的格子，并以增量方式更新。每次放置只更新其邻域。“角相连、边不连”这两行规则，成为了棋盘状态本身，而不是判定代码。", pt: "O tabuleiro de Pentobi mantém, por cor, não só a ocupação, mas também as casas proibidas por contato lateral e as permitidas por contato de canto, atualizadas de forma incremental. Cada colocação atualiza apenas sua vizinhança. A regra de duas linhas — encoste nos cantos, nunca nas bordas — se torna o próprio estado do tabuleiro, não código de teste.", de: "Pentobis Brett hält pro Farbe nicht nur die Belegung, sondern auch die durch Kantenkontakt verbotenen und die durch Eckenberührung erlaubten Felder, inkrementell aktualisiert. Jede Platzierung aktualisiert nur ihre eigene Nachbarschaft. Die Zwei-Zeilen-Regel — an Ecken berühren, nie an Kanten — wird zum Zustand des Bretts selbst, nicht zu Prüfcode." },
   ex30applies: { ja: "ボード系タイトルの合法手表示とAIの着手生成を、同じ2枚の地図から賄う設計。置ける場所の予告そのもの。", en: "A design where board titles' legal-move display and AI move generation are both served from the same two maps — a preview of where pieces can go.", ko: "보드 타이틀의 합법수 표시와 AI 착수 생성을 같은 두 장의 지도에서 공급하는 설계입니다. 놓을 수 있는 장소의 예고 그 자체입니다.", es: "Un diseño donde la visualización de jugadas legales y la generación de movimientos de la IA se sirven de los mismos dos mapas: una vista previa de dónde pueden ir las piezas.", fr: "Un design où l'affichage des coups légaux et la génération de coups de l'IA sont servis par les mêmes deux cartes — un aperçu de là où les pièces peuvent aller.", zh: "让棋盘类作品的合法着法显示与 AI 着法生成都来自同样两张地图的设计——也就是可放置位置的预告本身。", pt: "Um design em que a exibição de jogadas legais e a geração de lances da IA vêm dos mesmos dois mapas — uma prévia de onde as peças podem ir.", de: "Ein Design, bei dem die Anzeige legaler Züge und die Zugerzeugung der KI aus denselben zwei Karten gespeist werden — eine Vorschau darauf, wo Teile hingehen können." },
   ex30src: { ja: "出典: Pentobi 19.1（Markus Enzenberger）— Game Source 学習 #270（pentobi-19.1）", en: "Source: Pentobi 19.1 (Markus Enzenberger) — Game Source study #270 (pentobi-19.1)", ko: "출처: Pentobi 19.1(Markus Enzenberger) — Game Source 학습 #270(pentobi-19.1)", es: "Fuente: Pentobi 19.1 (Markus Enzenberger) — Estudio Game Source n.º 270 (pentobi-19.1)", fr: "Source : Pentobi 19.1 (Markus Enzenberger) — étude Game Source n° 270 (pentobi-19.1)", zh: "出处：Pentobi 19.1（Markus Enzenberger）— Game Source 学习 #270（pentobi-19.1）", pt: "Fonte: Pentobi 19.1 (Markus Enzenberger) — Estudo Game Source nº 270 (pentobi-19.1)", de: "Quelle: Pentobi 19.1 (Markus Enzenberger) — Game-Source-Studie Nr. 270 (pentobi-19.1)" },
+  cycleBlobMode: { ja: "次の状態", en: "Next state", ko: "다음 상태", es: "Siguiente estado", fr: "État suivant", zh: "下一个状态", pt: "Próximo estado", de: "Nächster Zustand" },
+  newTrainRoute: { ja: "別の線路", en: "New route", ko: "다른 선로", es: "Nueva ruta", fr: "Nouvel itinéraire", zh: "换一条线路", pt: "Nova rota", de: "Neue Strecke" },
+  newDiscBoard: { ja: "新しい盤面", en: "New board", ko: "새 보드", es: "Nuevo tablero", fr: "Nouveau plateau", zh: "新棋盘", pt: "Novo tabuleiro", de: "Neues Brett" },
+  ex31name: { ja: "バネで結ばれた粒子の玉", en: "A Ball of Particles Tied by Springs", ko: "용수철로 묶인 입자의 공", es: "Una bola de partículas unidas por resortes", fr: "Une balle de particules liées par des ressorts", zh: "由弹簧相连的粒子球", pt: "Uma bola de partículas ligadas por molas", de: "Ein Ball aus Teilchen, verbunden durch Federn" },
+  ex31hint: { ja: "玉をタップすると粘る／滑る／重いの状態が切り替わります。ボタンでも切り替わります", en: "Tap the ball to switch between sticky, slippery and heavy. The button switches too.", ko: "공을 탭하면 끈적임/미끄러움/무거움 상태가 바뀝니다. 버튼으로도 바뀝니다.", es: "Toca la bola para cambiar entre pegajoso, resbaladizo y pesado. El botón también cambia.", fr: "Touchez la balle pour passer entre collant, glissant et lourd. Le bouton change aussi.", zh: "点按小球可在粘着/光滑/沉重之间切换。按钮也可切换。", pt: "Toque a bola para alternar entre pegajoso, escorregadio e pesado. O botão também alterna.", de: "Tippe den Ball, um zwischen klebrig, glatt und schwer zu wechseln. Der Knopf wechselt auch." },
+  ex31why: { ja: "Freegish の主人公は剛体の絵ではない。粒子と、それを結ぶバネ結合（bond）の塊として定義され、潰れる・伸びる・隙間に染み込む動きは物理の副産物として出る。能力の切替も新しい移動コードではなく、接触する粒子の摩擦と質量を書き換えるだけ——粘るは摩擦を上げ、滑るは下げ、重いは質量を増やす。地面側の摩擦との小さい方が効くため、氷の上では粘っても滑ることが規則から生まれる。", en: "Freegish's hero is not a rigid picture. It is defined as a mass of particles tied by spring bonds, so squashing, stretching and seeping into gaps emerge as by-products of the physics. Switching abilities is not new movement code either: it only rewrites the friction and mass of the touching particles — sticky raises friction, slide lowers it, heavy adds mass. Because the smaller of the body's and the ground's friction wins, even sticky slides on ice, emerging from the rule itself.", ko: "Freegish의 주인공은 단단한 그림이 아닙니다. 입자와 그것을 잇는 용수철 결합(bond)의 덩어리로 정의되어, 찌그러지고 늘어나고 틈으로 스며드는 움직임이 물리의 부산물로 나옵니다. 능력 전환도 새 이동 코드가 아니라 닿은 입자의 마찰과 질량을 다시 쓰는 것뿐입니다 — 끈적임은 마찰을 올리고, 미끄러움은 내리고, 무거움은 질량을 늘립니다. 몸과 바닥 중 더 작은 마찰이 이기므로 얼음 위에서는 끈적여도 미끄러지는 일이 규칙에서 생겨납니다.", es: "El héroe de Freegish no es una imagen rígida. Se define como una masa de partículas unidas por resortes, así que aplastarse, estirarse y colarse por huecos surge como subproducto de la física. Cambiar de habilidad tampoco es código de movimiento nuevo: solo reescribe la fricción y la masa de las partículas en contacto — pegajoso sube la fricción, resbaladizo la baja, pesado añade masa. Como gana la fricción menor entre el cuerpo y el suelo, incluso lo pegajoso resbala sobre el hielo, emergiendo de la propia regla.", fr: "Le héros de Freegish n'est pas une image rigide. Il est défini comme une masse de particules liées par des ressorts, si bien que s'écraser, s'étirer et s'infiltrer dans les brèches émergent comme des sous-produits de la physique. Changer de capacité n'est pas non plus un nouveau code de mouvement : cela réécrit seulement la friction et la masse des particules en contact — collant augmente la friction, glissant la baisse, lourd ajoute de la masse. Comme la plus petite friction entre le corps et le sol gagne, même le collant glisse sur la glace, ce qui émerge de la règle elle-même.", zh: "Freegish 的主角不是一幅刚性的图画。它被定义为一团由弹簧键（bond）相连的粒子，因此压扁、拉长、渗入缝隙的动作都是物理的副产品。切换能力也不是新的移动代码，只是改写接触粒子的摩擦与质量——粘着提高摩擦，光滑降低摩擦，沉重增加质量。由于身体与地面两者中较小的摩擦说了算，所以即使粘着，在冰面上也会打滑，这一点是从规则本身涌现出来的。", pt: "O herói de Freegish não é uma imagem rígida. Ele é definido como uma massa de partículas ligadas por molas, então achatar, esticar e infiltrar-se em frestas surge como subproduto da física. Trocar de habilidade também não é um código de movimento novo: só reescreve o atrito e a massa das partículas em contato — pegajoso aumenta o atrito, escorregadio o reduz, pesado adiciona massa. Como vence o menor atrito entre o corpo e o chão, até o pegajoso escorrega no gelo, emergindo da própria regra.", de: "Freegishs Held ist kein starres Bild. Er ist als Masse von Teilchen definiert, die durch Federbindungen verbunden sind, sodass Quetschen, Dehnen und Einsickern in Lücken als Nebenprodukte der Physik entstehen. Fähigkeiten zu wechseln ist auch kein neuer Bewegungscode: Es schreibt nur Reibung und Masse der berührenden Teilchen um — klebrig erhöht die Reibung, glatt senkt sie, schwer fügt Masse hinzu. Weil die kleinere Reibung von Körper und Boden gewinnt, rutscht selbst Klebriges auf Eis — aus der Regel selbst entstehend." },
+  ex31applies: { ja: "ゼリー系・玉転がし系の物理アクションの核。能力追加がパラメータ表の1行で済み、地面との相互作用も規則から生まれる設計。", en: "The core for jelly and rolling-ball physics action: adding an ability is one row of a parameter table, and interactions with the ground emerge from the rules.", ko: "젤리계와 공 굴리기계 물리 액션의 핵입니다. 능력 추가가 파라미터 표의 한 줄로 끝나고, 바닥과의 상호작용도 규칙에서 생겨나는 설계입니다.", es: "El núcleo para la acción física de gelatinas y bolas rodantes: añadir una habilidad es una fila de una tabla de parámetros, y las interacciones con el suelo emergen de las reglas.", fr: "Le cœur pour l'action physique des gelées et des balles roulantes : ajouter une capacité, c'est une ligne d'une table de paramètres, et les interactions avec le sol émergent des règles.", zh: "果冻类与滚球类物理动作的核心：增加一种能力只是参数表里的一行，与地面的相互作用也从规则中涌现。", pt: "O núcleo para a ação física de geleias e bolas rolantes: adicionar uma habilidade é uma linha de uma tabela de parâmetros, e as interações com o chão emergem das regras.", de: "Der Kern für Gelee- und Rollball-Physik-Action: Eine Fähigkeit hinzuzufügen ist eine Zeile einer Parametertabelle, und Wechselwirkungen mit dem Boden entstehen aus den Regeln." },
+  ex31src: { ja: "出典: Freegish 1.53（Cryptic Sea／Gish のオープンソース版）— Game Source 学習 #159（Freegish_1.53git20140221dfsg）", en: "Source: Freegish 1.53 (Cryptic Sea / open-source Gish) — Game Source study #159 (Freegish_1.53git20140221dfsg)", ko: "출처: Freegish 1.53(Cryptic Sea／오픈소스 Gish) — Game Source 학습 #159(Freegish_1.53git20140221dfsg)", es: "Fuente: Freegish 1.53 (Cryptic Sea / Gish de código abierto) — Estudio Game Source n.º 159 (Freegish_1.53git20140221dfsg)", fr: "Source : Freegish 1.53 (Cryptic Sea / Gish open source) — étude Game Source n° 159 (Freegish_1.53git20140221dfsg)", zh: "出处：Freegish 1.53（Cryptic Sea／开源版 Gish）— Game Source 学习 #159（Freegish_1.53git20140221dfsg）", pt: "Fonte: Freegish 1.53 (Cryptic Sea / Gish de código aberto) — Estudo Game Source nº 159 (Freegish_1.53git20140221dfsg)", de: "Quelle: Freegish 1.53 (Cryptic Sea / Open-Source-Gish) — Game-Source-Studie Nr. 159 (Freegish_1.53git20140221dfsg)" },
+  ex32name: { ja: "列車は通った道の記録", en: "A Train Made of Its Own Path History", ko: "지나온 길의 기록으로 된 열차", es: "Un tren hecho del registro de su camino", fr: "Un train fait de l'historique de son chemin", zh: "由走过的路构成的列车", pt: "Um trem feito do registro do seu caminho", de: "Ein Zug aus der Aufzeichnung seines Weges" },
+  ex32hint: { ja: "盤をタップすると次の分岐で中央の線路へ入る予約が入ります。客車に触れると連結します", en: "Tap the board to reserve the centre track at the next junction. Touch a coach to couple it.", ko: "보드를 탭하면 다음 분기에서 중앙 선로로 들어가는 예약이 들어갑니다. 객차에 닿으면 연결됩니다.", es: "Toca el tablero para reservar la vía central en el próximo cruce. Toca un vagón para acoplarlo.", fr: "Touchez le plateau pour réserver la voie centrale au prochain aiguillage. Touchez un wagon pour l'atteler.", zh: "点按棋盘可预约在下一个道岔进入中央线路。碰到客车即可连挂。", pt: "Toque o tabuleiro para reservar a via central no próximo entroncamento. Toque um vagão para acoplá-lo.", de: "Tippe aufs Feld, um am nächsten Abzweig das Mittelgleis zu reservieren. Berühre einen Wagen, um ihn anzukuppeln." },
+  ex32why: { ja: "Ri-li の列車は、車両ごとに位置を計算していない。機関車が通過したマスの履歴（入口・出口・累積距離）だけを持ち、各車両は「先頭から車体長ぶん後ろの距離地点」を履歴から引いて姿勢まで決める。だからカーブでも列車らしく連なる。操作も即時の方向転換ではなく、次の分岐への予約——希望方向の優先順位列が、分岐に着いた瞬間に最初に合法なものを消費する。", en: "Ri-li's train never computes each coach's position. It keeps only the history of cells the locomotive passed through (entry, exit, cumulative distance), and each coach looks up the point one coach-length behind the head in that history, deriving even its angle from it. That is why the train strings along curves like a real one. Input is not an instant turn either, but a reservation for the next junction — a priority list of desired directions, of which the first legal one is consumed the moment a junction is reached.", ko: "Ri-li의 열차는 객차마다 위치를 계산하지 않습니다. 기관차가 통과한 칸의 기록(입구·출구·누적 거리)만 유지하고, 각 객차는 '선두에서 차체 길이만큼 뒤의 거리 지점'을 기록에서 찾아 자세까지 정합니다. 그래서 곡선에서도 열차답게 이어집니다. 조작도 즉각적인 방향 전환이 아니라 다음 분기로의 예약입니다 — 희망 방향의 우선순위 목록이 분기에 닿은 순간 처음 합법인 것을 소비합니다.", es: "El tren de Ri-li nunca calcula la posición de cada vagón. Solo guarda el historial de casillas que atravesó la locomotora (entrada, salida, distancia acumulada), y cada vagón busca el punto situado un largo de vagón detrás de la cabeza en ese historial, derivando incluso su ángulo. Por eso el tren se enlaza en las curvas como uno real. La entrada tampoco es un giro instantáneo, sino una reserva para el próximo cruce: una lista de prioridad de direcciones deseadas, de la que se consume la primera legal al llegar a un cruce.", fr: "Le train de Ri-li ne calcule jamais la position de chaque wagon. Il ne garde que l'historique des cases traversées par la locomotive (entrée, sortie, distance cumulée), et chaque wagon cherche le point situé une longueur de wagon derrière la tête dans cet historique, en dérivant même son angle. C'est pourquoi le train s'enchaîne dans les courbes comme un vrai. L'entrée n'est pas non plus un virage instantané, mais une réservation pour le prochain aiguillage — une liste de priorités de directions souhaitées, dont la première légale est consommée dès l'arrivée à un aiguillage.", zh: "Ri-li 的列车从不逐辆计算客车的位置。它只保存机车通过的格子的历史（入口、出口、累计距离），每辆客车都在历史中查找“距车头一节车厢长度的那个距离点”，连姿态也由此导出。因此列车在弯道上也能像真列车一样串联。操作也不是即时转向，而是对下一个道岔的预约——一份希望方向的优先顺序列表，到达道岔的那一刻消费其中第一个合法的方向。", pt: "O trem de Ri-li nunca calcula a posição de cada vagão. Ele guarda apenas o histórico de casas que a locomotiva atravessou (entrada, saída, distância acumulada), e cada vagão busca o ponto a um comprimento de vagão atrás da cabeça nesse histórico, derivando até seu ângulo. É por isso que o trem se encadeia nas curvas como um de verdade. A entrada também não é uma curva instantânea, mas uma reserva para o próximo entroncamento — uma lista de prioridades de direções desejadas, da qual a primeira legal é consumida no momento em que se chega a um entroncamento.", de: "Ri-lis Zug berechnet nie die Position jedes Wagens. Er hält nur die Geschichte der Felder, die die Lok durchfahren hat (Einfahrt, Ausfahrt, kumulative Distanz), und jeder Wagen schlägt den Punkt eine Wagenlänge hinter dem Kopf in dieser Geschichte nach und leitet sogar seinen Winkel daraus ab. Darum reiht sich der Zug in Kurven wie ein echter. Eingabe ist auch keine sofortige Wende, sondern eine Reservierung für den nächsten Abzweig — eine Prioritätsliste gewünschter Richtungen, von der die erste legale im Moment des Erreichens eines Abzweigs verbraucht wird." },
+  ex32applies: { ja: "列車・蛇・追随ドローンなど長い体の表現の型。物理エンジンなしで曲線に沿う連結が作れ、ゴースト再生にも使える。", en: "The pattern for long bodies — trains, snakes, follower drones: coupling that follows curves with no physics engine, reusable for ghost playback.", ko: "열차·뱀·추종 드론 등 긴 몸의 표현 패턴입니다. 물리 엔진 없이 곡선을 따르는 연결을 만들 수 있고, 고스트 재생에도 쓸 수 있습니다.", es: "El patrón para cuerpos largos — trenes, serpientes, drones seguidores: un acoplamiento que sigue las curvas sin motor físico, reutilizable para la reproducción fantasma.", fr: "Le modèle pour les corps longs — trains, serpents, drones suiveurs : un attelage qui suit les courbes sans moteur physique, réutilisable pour la lecture fantôme.", zh: "长身体的表现模式——列车、蛇、跟随无人机：无需物理引擎就能做出沿弯道连挂的效果，也可用于幽灵回放。", pt: "O padrão para corpos longos — trens, cobras, drones seguidores: um acoplamento que segue curvas sem motor físico, reutilizável para reprodução fantasma.", de: "Das Muster für lange Körper — Züge, Schlangen, Folge-Drohnen: eine Kupplung, die Kurven ohne Physik-Engine folgt, wiederverwendbar für Ghost-Wiedergabe." },
+  ex32src: { ja: "出典: Ri-li 2.0.1（Dominique Roux-Serret）— Game Source 学習 #292（Ri-li_2.0.1ds）", en: "Source: Ri-li 2.0.1 (Dominique Roux-Serret) — Game Source study #292 (Ri-li_2.0.1ds)", ko: "출처: Ri-li 2.0.1(Dominique Roux-Serret) — Game Source 학습 #292(Ri-li_2.0.1ds)", es: "Fuente: Ri-li 2.0.1 (Dominique Roux-Serret) — Estudio Game Source n.º 292 (Ri-li_2.0.1ds)", fr: "Source : Ri-li 2.0.1 (Dominique Roux-Serret) — étude Game Source n° 292 (Ri-li_2.0.1ds)", zh: "出处：Ri-li 2.0.1（Dominique Roux-Serret）— Game Source 学习 #292（Ri-li_2.0.1ds）", pt: "Fonte: Ri-li 2.0.1 (Dominique Roux-Serret) — Estudo Game Source nº 292 (Ri-li_2.0.1ds)", de: "Quelle: Ri-li 2.0.1 (Dominique Roux-Serret) — Game-Source-Studie Nr. 292 (Ri-li_2.0.1ds)" },
+  ex33name: { ja: "共通部分から選ぶ色合わせ", en: "Colour Matching Chosen from the Intersection", ko: "공통 부분에서 고르는 색 맞추기", es: "Colores elegidos desde la intersección", fr: "Des couleurs choisies dans l'intersection", zh: "从交集里选的颜色配对", pt: "Cores escolhidas da interseção", de: "Farbabgleich aus der Schnittmenge" },
+  ex33hint: { ja: "円盤をタップすると60度回ります。接する12本の線の色を全部合わせます", en: "Tap a disc to rotate it 60 degrees. Match the colours on all 12 touching lines.", ko: "원반을 탭하면 60도 돕니다. 닿는 12개 선의 색을 전부 맞춥니다.", es: "Toca un disco para girarlo 60 grados. Haz coincidir los colores en las 12 líneas que se tocan.", fr: "Touchez un disque pour le tourner de 60 degrés. Faites correspondre les couleurs sur les 12 lignes qui se touchent.", zh: "点按圆盘可将其旋转60度。让相接的12条线上的颜色全部配对。", pt: "Toque um disco para girá-lo 60 graus. Combine as cores em todas as 12 linhas que se tocam.", de: "Tippe eine Scheibe, um sie um 60 Grad zu drehen. Gleiche die Farben auf allen 12 Berührungslinien ab." },
+  ex33why: { ja: "Hexalate の盤面は、完成状態を組み立ててから崩すことで解の存在を保証する。ただし隣り合う辺の色は、両方の円盤がまだ使っていない色の共通部分からしか選ばない。片方だけが持つ色を選ぶと、その辺は原理的に永遠に合わせられない——共通部分から選ぶこと自体が「合わせられる」ことの保証になる。判定は盤全体の辺でなく、接している12本だけを数える。", en: "Hexalate's board guarantees a solution by building the finished state and then scrambling it. But the colour of each shared edge is chosen only from the intersection of colours both discs have not used yet. Picking a colour only one disc holds would make that edge impossible to match forever — choosing from the intersection is itself the guarantee that it can be matched. Judgement counts only the 12 touching edges, not every edge on the board.", ko: "Hexalate의 보드는 완성 상태를 조립한 뒤 흐트러뜨리는 방식으로 해의 존재를 보장합니다. 단, 맞닿은 변의 색은 양쪽 원반이 아직 쓰지 않은 색의 공통 부분에서만 고릅니다. 한쪽만 가진 색을 고르면 그 변은 원리적으로 영원히 맞출 수 없게 됩니다 — 공통 부분에서 고르는 것 자체가 '맞출 수 있다'는 보증이 됩니다. 판정은 보드 전체의 변이 아니라 닿아 있는 12개만 셉니다.", es: "El tablero de Hexalate garantiza una solución construyendo el estado terminado y luego desordenándolo. Pero el color de cada lado compartido se elige solo de la intersección de colores que ambos discos aún no han usado. Elegir un color que solo tiene un disco haría ese lado imposible de emparejar para siempre — elegir desde la intersección es en sí la garantía de que puede emparejarse. El juicio cuenta solo las 12 líneas que se tocan, no todos los lados del tablero.", fr: "Le plateau de Hexalate garantit une solution en construisant l'état terminé puis en le brouillant. Mais la couleur de chaque côté partagé n'est choisie que dans l'intersection des couleurs que les deux disques n'ont pas encore utilisées. Choisir une couleur qu'un seul disque détient rendrait ce côté à jamais impossible à assortir — choisir dans l'intersection est en soi la garantie qu'il peut l'être. Le jugement ne compte que les 12 lignes qui se touchent, pas tous les côtés du plateau.", zh: "Hexalate 的棋盘通过先组装完成状态再打乱，来保证解的存在。但每条相接边的颜色，只能从两只圆盘都尚未用过的颜色的交集中选。若选了只有一只圆盘持有的颜色，那条边在原理上就永远无法配对——从交集中选，本身就是“能够配对”的保证。判定只数相接的12条线，而不是棋盘上的所有边。", pt: "O tabuleiro de Hexalate garante uma solução construindo o estado terminado e depois embaralhando-o. Mas a cor de cada lado compartilhado é escolhida apenas da interseção das cores que ambos os discos ainda não usaram. Escolher uma cor que só um disco tem tornaria aquele lado impossível de combinar para sempre — escolher da interseção é em si a garantia de que ele pode ser combinado. O julgamento conta apenas as 12 linhas que se tocam, não todos os lados do tabuleiro.", de: "Hexalates Brett garantiert eine Lösung, indem es den fertigen Zustand baut und ihn dann verwürfelt. Aber die Farbe jeder gemeinsamen Kante wird nur aus der Schnittmenge der Farben gewählt, die beide Scheiben noch nicht benutzt haben. Eine Farbe zu wählen, die nur eine Scheibe hat, würde diese Kante für immer unabgleichbar machen — aus der Schnittmenge zu wählen ist selbst die Garantie, dass sie abgeglichen werden kann. Gezählt werden nur die 12 Berührungskanten, nicht jede Kante des Bretts." },
+  ex33applies: { ja: "色合わせ・回転パズルの生成の正本。解ける問題だけを出す保証が作り方に埋め込まれ、検証用の解探索が要らない。", en: "The canonical generation for colour-matching and rotation puzzles: the guarantee that only solvable problems are dealt is built into the making, with no solver needed for verification.", ko: "색 맞추기와 회전 퍼즐 생성의 정본입니다. 풀 수 있는 문제만 나온다는 보증이 만드는 법에 내장되어, 검증용 해 탐색이 필요 없습니다.", es: "La generación canónica para puzles de colores y rotación: la garantía de que solo se reparten problemas resolubles está integrada en la fabricación, sin necesidad de un solucionador para verificar.", fr: "La génération canonique pour les puzzles de couleurs et de rotation : la garantie que seuls des problèmes solubles sont distribués est intégrée à la fabrication, sans solveur nécessaire pour vérifier.", zh: "颜色配对与旋转谜题生成的正本：只发可解题目的保证被内置在做法之中，无需用求解器来验证。", pt: "A geração canônica para quebra-cabeças de cores e rotação: a garantia de que só problemas solucionáveis são distribuídos está embutida na fabricação, sem precisar de um solucionador para verificar.", de: "Die kanonische Erzeugung für Farb- und Rotationspuzzles: Die Garantie, dass nur lösbare Aufgaben verteilt werden, ist in die Herstellung eingebaut, ohne dass ein Löser zur Prüfung nötig wäre." },
+  ex33src: { ja: "出典: Hexalate 1.1.5（Graeme Gott）— Game Source 学習 #188（hexalate-1.1.5-src）", en: "Source: Hexalate 1.1.5 (Graeme Gott) — Game Source study #188 (hexalate-1.1.5-src)", ko: "출처: Hexalate 1.1.5(Graeme Gott) — Game Source 학습 #188(hexalate-1.1.5-src)", es: "Fuente: Hexalate 1.1.5 (Graeme Gott) — Estudio Game Source n.º 188 (hexalate-1.1.5-src)", fr: "Source : Hexalate 1.1.5 (Graeme Gott) — étude Game Source n° 188 (hexalate-1.1.5-src)", zh: "出处：Hexalate 1.1.5（Graeme Gott）— Game Source 学习 #188（hexalate-1.1.5-src）", pt: "Fonte: Hexalate 1.1.5 (Graeme Gott) — Estudo Game Source nº 188 (hexalate-1.1.5-src)", de: "Quelle: Hexalate 1.1.5 (Graeme Gott) — Game-Source-Studie Nr. 188 (hexalate-1.1.5-src)" }
+
 };
 function S(k) { var a = STR[k]; return a ? (a[lang()] || a.en || a.ja) : k; }
 function mulberry32(seed) {
@@ -186913,6 +186933,262 @@ function polySim(seed) { var c = document.createElement("canvas"); c.width = 320
 function solverSim(seed) { var g = svGenerate(seed); var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeSolver(c, seed); for (var i = 0; i < 400; i++) m.step(0.05); var s = m.state(); return g.clues + ":" + g.solutions + ":" + s.rounds + ":" + g.solution.join(""); }
 
 
+/* ---------- BN-643 phase 11: soft / rtrain / discs ---------- */
+function makeSoft(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var MODES = [
+    { name: "STICK", fric: 0.5, grav: 1.0, drive: 300 },
+    { name: "SLIDE", fric: 0.04, grav: 1.0, drive: 380 },
+    { name: "HEAVY", fric: 0.25, grav: 1.7, drive: 300 }
+  ];
+  var mi = 0, modeT = 0, resets = 0, maxSquash = 0, manual = 0;
+  var N = 10, R = 26, pts = [], bonds = [];
+  var WALLS = [{ x: 196, y: 0, w: 10, h: 124 }, { x: 196, y: 156, w: 10, h: 20 }];
+  var FLOOR = 176;
+  function spawn() {
+    pts = [];
+    for (var i = 0; i < N; i++) { var a = i / N * Math.PI * 2; pts.push({ x: 56 + Math.cos(a) * R, y: 90 + Math.sin(a) * R, ox: 56 + Math.cos(a) * R, oy: 90 + Math.sin(a) * R }); }
+    pts.push({ x: 56, y: 90, ox: 56, oy: 90 });
+    bonds = [];
+    function rest(i, j) { var dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y; return Math.hypot(dx, dy); }
+    for (var k = 0; k < N; k++) { bonds.push([k, (k + 1) % N, rest(k, (k + 1) % N)]); bonds.push([k, (k + 2) % N, rest(k, (k + 2) % N)]); bonds.push([k, N, rest(k, N)]); }
+  }
+  spawn();
+  function center() { var x = 0, y = 0; pts.forEach(function (q) { x += q.x; y += q.y; }); return [x / pts.length, y / pts.length]; }
+  function step(dt) {
+    modeT += dt; if (modeT > 6) { modeT = 0; mi = (mi + 1) % 3; }
+    var M = MODES[mi];
+    var sub = 2, h = Math.min(dt, 0.05) / sub;
+    for (var s = 0; s < sub; s++) {
+      pts.forEach(function (q) {
+        var vx = (q.x - q.ox) * 0.99, vy = (q.y - q.oy) * 0.99;
+        q.ox = q.x; q.oy = q.y;
+        q.x += vx + M.drive * h * h * 60; q.y += vy + 760 * M.grav * h * h * 60;
+      });
+      for (var it = 0; it < 4; it++) {
+        bonds.forEach(function (b) {
+          var a = pts[b[0]], c = pts[b[1]];
+          var dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy) || 0.001, diff = (d - b[2]) / d * 0.5;
+          a.x += dx * diff; a.y += dy * diff; c.x -= dx * diff; c.y -= dy * diff;
+        });
+        pts.forEach(function (q) {
+          if (q.y > FLOOR) { q.y = FLOOR; q.ox += (q.x - q.ox) * M.fric; }
+          if (q.x < 6) q.x = 6; if (q.x > 314) q.x = 314; if (q.y < 6) q.y = 6;
+          WALLS.forEach(function (w) {
+            if (q.x > w.x && q.x < w.x + w.w && q.y > w.y && q.y < w.y + w.h) {
+              var pl = q.x - w.x, pr = w.x + w.w - q.x, pt = q.y - w.y, pb = w.y + w.h - q.y, mn = Math.min(pl, pr, pt, pb);
+              if (mn === pl) q.x = w.x; else if (mn === pr) q.x = w.x + w.w; else if (mn === pt) q.y = w.y; else q.y = w.y + w.h;
+            }
+          });
+        });
+      }
+    }
+    var xs = pts.map(function (q) { return q.x; }), ys = pts.map(function (q) { return q.y; });
+    var wdt = Math.max.apply(null, xs) - Math.min.apply(null, xs), hgt = Math.max.apply(null, ys) - Math.min.apply(null, ys);
+    var sq = Math.round(wdt / Math.max(10, hgt) * 100); if (sq > maxSquash) maxSquash = sq;
+    var c = center(); if (c[0] > 292) { resets++; spawn(); }
+  }
+  function draw() {
+    ctx.fillStyle = "#181410"; ctx.fillRect(0, 0, 320, 200);
+    ctx.fillStyle = "#2b2118"; ctx.fillRect(0, FLOOR, 320, 24);
+    ctx.fillStyle = "#5a4a36"; WALLS.forEach(function (w) { ctx.fillRect(w.x, w.y, w.w, w.h); });
+    ctx.fillStyle = "rgba(232,200,50,0.8)"; ctx.font = "9px sans-serif"; ctx.textAlign = "center"; ctx.fillText("GAP", 201, 146);
+    ctx.beginPath();
+    for (var i = 0; i < N; i++) { var q = pts[i]; if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); }
+    ctx.closePath(); ctx.fillStyle = "#3a3630"; ctx.fill(); ctx.strokeStyle = "#8a7f6a"; ctx.stroke();
+    var c = center();
+    ctx.fillStyle = "#e8eef4"; ctx.beginPath(); ctx.arc(c[0] + 5, c[1] - 3, 2.4, 0, 7); ctx.arc(c[0] + 13, c[1] - 3, 2.4, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(240,235,220,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("MODE " + MODES[mi].name + "  SQUASH " + maxSquash + "%  TRIPS " + resets, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function () { mi = (mi + 1) % 3; modeT = 0; manual++; touch("soft"); });
+  return { step: step, draw: draw, cycleMode: function () { mi = (mi + 1) % 3; modeT = 0; touch("soft"); },
+    state: function () { var c = center(); return { cx: Math.round(c[0]), resets: resets, squash: maxSquash, mode: MODES[mi].name, manual: manual }; } };
+}
+function softSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeSoft(c, seed); for (var i = 0; i < 1600; i++) m.step(0.05); var s = m.state(); return s.resets + ":" + s.squash + ":" + s.cx; }
+
+var RT_NODES = { TL: [40, 40], J1: [160, 40], TR: [280, 40], BR: [280, 160], J2: [160, 160], BL: [40, 160] };
+var RT_NEXT = {
+  "TL>J1": "BL", "TL>BL": "J1",
+  "J1>TL": null, "J1>TR": "TL", "J1>J2": "TR",
+  "TR>J1": "BR", "TR>BR": "J1",
+  "BR>TR": "J2", "BR>J2": "TR",
+  "J2>BR": "BL", "J2>BL": "BR", "J2>J1": "BL",
+  "BL>J2": "TL", "BL>TL": "J2"
+};
+function makeTrain(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var variant = Math.abs(seedInit) % 2;
+  var SPEED = variant ? 68 : 55;
+  var from = "TL", to = "J1", prog = 0, hist = [], collected = 0, rounds = 0, reserve = false, totalDist = 0;
+  var spots = variant ? [[220, 40], [280, 100], [100, 160], [40, 100], [160, 100]] : [[100, 40], [280, 70], [220, 160], [40, 130], [160, 90]];
+  var got = spots.map(function () { return false; });
+  function pos() { var a = RT_NODES[from], b = RT_NODES[to]; return [a[0] + (b[0] - a[0]) * prog, a[1] + (b[1] - a[1]) * prog]; }
+  function edgeLen() { var a = RT_NODES[from], b = RT_NODES[to]; return Math.hypot(b[0] - a[0], b[1] - a[1]); }
+  function histAt(back) {
+    var acc = 0;
+    for (var i = 1; i < hist.length; i++) {
+      var d = Math.hypot(hist[i][0] - hist[i - 1][0], hist[i][1] - hist[i - 1][1]);
+      if (acc + d >= back) { var r = d ? (back - acc) / d : 0; return [hist[i - 1][0] + (hist[i][0] - hist[i - 1][0]) * r, hist[i - 1][1] + (hist[i][1] - hist[i - 1][1]) * r]; }
+      acc += d;
+    }
+    return hist[hist.length - 1];
+  }
+  function step(dt) {
+    if (!got[4]) reserve = true;
+    var move = SPEED * dt; totalDist += move;
+    while (move > 0) {
+      var remain = edgeLen() * (1 - prog);
+      if (move < remain) { prog += move / edgeLen(); move = 0; }
+      else {
+        move -= remain;
+        var arrived = to, prev = from;
+        var nxt;
+        if (arrived === "J1" && prev === "TL" && reserve) { nxt = "J2"; reserve = false; }
+        else nxt = RT_NEXT[arrived + ">" + prev];
+        if (!nxt) nxt = prev === "TL" ? "TR" : "TL";
+        from = arrived; to = nxt; prog = 0;
+      }
+    }
+    var p = pos(); hist.unshift(p); if (hist.length > 500) hist.length = 500;
+    spots.forEach(function (sp, i) { if (!got[i] && Math.hypot(p[0] - sp[0], p[1] - sp[1]) < 13) { got[i] = true; collected++; } });
+    if (got.every(function (g) { return g; })) { rounds++; got = spots.map(function () { return false; }); }
+  }
+  function draw() {
+    ctx.fillStyle = "#121a14"; ctx.fillRect(0, 0, 320, 200);
+    ctx.strokeStyle = "#6a7a5a"; ctx.lineWidth = 4;
+    ctx.strokeRect(40, 40, 240, 120);
+    ctx.beginPath(); ctx.moveTo(160, 40); ctx.lineTo(160, 160); ctx.stroke(); ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(232,200,50,0.9)"; ctx.setLineDash([4, 5]);
+    ctx.beginPath(); ctx.moveTo(40, 40); ctx.lineTo(280, 40); ctx.lineTo(280, 160); ctx.lineTo(40, 160); ctx.closePath(); ctx.moveTo(160, 40); ctx.lineTo(160, 160); ctx.stroke(); ctx.setLineDash([]);
+    spots.forEach(function (sp, i) { if (got[i]) return; ctx.fillStyle = "#c96a2e"; ctx.fillRect(sp[0] - 8, sp[1] - 5, 16, 10); ctx.fillStyle = "#2b2118"; ctx.fillRect(sp[0] - 8, sp[1] - 1, 16, 2); });
+    var attached = Math.min(collected % 5 === 0 && collected > 0 ? 5 : collected % 5, 5);
+    var drawn = 0;
+    for (var i = spots.length - 1; i >= 0; i--) if (got[i]) drawn++;
+    for (var w = drawn; w >= 1; w--) {
+      var wp = histAt(24 * w);
+      if (!wp) continue;
+      var wp2 = histAt(24 * w + 8), ang = Math.atan2(wp[1] - wp2[1], wp[0] - wp2[0]);
+      ctx.save(); ctx.translate(wp[0], wp[1]); ctx.rotate(ang);
+      ctx.fillStyle = "#c96a2e"; ctx.fillRect(-9, -6, 18, 12); ctx.fillStyle = "#e8c832"; ctx.fillRect(-9, -6, 18, 3);
+      ctx.restore();
+    }
+    var p = pos(), p2 = histAt(8) || p, la = Math.atan2(p[1] - p2[1], p[0] - p2[0]);
+    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(la);
+    ctx.fillStyle = "#2a6db0"; ctx.fillRect(-11, -7, 22, 14); ctx.fillStyle = "#e8eef4"; ctx.fillRect(4, -7, 7, 14);
+    ctx.restore();
+    if (reserve) { ctx.fillStyle = "#e8c832"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("RESERVED: CENTRE TRACK", 160, 24); }
+    ctx.fillStyle = "rgba(230,238,250,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("COUPLED " + collected + "  ROUNDS " + rounds + "  DIST " + Math.round(totalDist), 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function () { reserve = true; touch("rtrain"); });
+  return { step: step, draw: draw, newRoute: function () { variant = (variant + 1) % 2; SPEED = variant ? 68 : 55; spots = variant ? [[220, 40], [280, 100], [100, 160], [40, 100], [160, 100]] : [[100, 40], [280, 70], [220, 160], [40, 130], [160, 90]]; got = spots.map(function () { return false; }); rounds++; touch("rtrain"); },
+    state: function () { var p = pos(); return { collected: collected, rounds: rounds, dist: Math.round(totalDist), x: Math.round(p[0]), y: Math.round(p[1]) }; } };
+}
+function trainSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeTrain(c, seed); for (var i = 0; i < 2400; i++) m.step(0.05); var s = m.state(); return s.collected + ":" + s.rounds + ":" + s.dist; }
+
+var DISC_COL = ["#c23b2e", "#e07b24", "#e8c832", "#3f9e4d", "#2a6db0", "#7a4fa3"];
+function discSector(dirDeg) { var k = Math.round(((((dirDeg - 30) % 360) + 360) % 360) / 60) % 6; return k; }
+function makeDiscs(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var CX = 160, CY = 98, RAD = 54;
+  var slots = [{ x: CX, y: CY }];
+  for (var i = 0; i < 6; i++) { var a = (-90 + i * 60) * Math.PI / 180; slots.push({ x: CX + Math.cos(a) * RAD, y: CY + Math.sin(a) * RAD }); }
+  var seed = seedInit, rounds = 0, cumSolved = 0, actT = 0, holdT = 0, manual = 0;
+  var discs = [], at = [], rot = [];
+  function shuffle(arr, rnd) { for (var i = arr.length - 1; i > 0; i--) { var j = (rnd() * (i + 1)) | 0, tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp; } return arr; }
+  function gen() {
+    var rnd = mulberry32(seed * 7919 + rounds * 131 + 17);
+    var solved = [];
+    solved[0] = shuffle([0, 1, 2, 3, 4, 5], rnd);
+    for (var i = 1; i < 7; i++) solved[i] = [-1, -1, -1, -1, -1, -1];
+    function dirBetween(A, B) { return Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI; }
+    for (var r = 1; r < 7; r++) {
+      var dIn = dirBetween(slots[r], slots[0]);
+      solved[r][discSector(dIn)] = solved[0][discSector(dirBetween(slots[0], slots[r]))];
+    }
+    for (var q = 1; q < 7; q++) {
+      var q2 = q % 6 + 1;
+      var unusedA = [0, 1, 2, 3, 4, 5].filter(function (c) { return solved[q].indexOf(c) < 0; });
+      var unusedB = [0, 1, 2, 3, 4, 5].filter(function (c) { return solved[q2].indexOf(c) < 0; });
+      var common = unusedA.filter(function (c) { return unusedB.indexOf(c) >= 0; });
+      var pick = common[(rnd() * common.length) | 0];
+      solved[q][discSector(dirBetween(slots[q], slots[q2]))] = pick;
+      solved[q2][discSector(dirBetween(slots[q2], slots[q]))] = pick;
+    }
+    for (var s2 = 1; s2 < 7; s2++) {
+      var rest = shuffle([0, 1, 2, 3, 4, 5].filter(function (c) { return solved[s2].indexOf(c) < 0; }), rnd);
+      for (var k = 0; k < 6; k++) if (solved[s2][k] < 0) solved[s2][k] = rest.shift();
+    }
+    discs = solved.map(function (cols, id) { return { id: id, cols: cols }; });
+    at = shuffle([0, 1, 2, 3, 4, 5, 6], rnd);
+    rot = at.map(function () { return (rnd() * 6) | 0; });
+    if (matched() === 12) rot[1] = (rot[1] + 1) % 6;
+  }
+  function effColor(slot, dirDeg) { var d = discs[at[slot]]; return d.cols[(discSector(dirDeg) - rot[slot] + 12) % 6]; }
+  function pairs() {
+    var ps = [];
+    for (var r = 1; r < 7; r++) ps.push([0, r]);
+    for (var q = 1; q < 7; q++) ps.push([q, q % 6 + 1]);
+    return ps;
+  }
+  function matched() {
+    var n = 0;
+    pairs().forEach(function (pr) {
+      var A = slots[pr[0]], B = slots[pr[1]];
+      var dAB = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, dBA = dAB + 180;
+      if (effColor(pr[0], dAB) === effColor(pr[1], dBA)) n++;
+    });
+    return n;
+  }
+  function autoAct() {
+    for (var s = 0; s < 7; s++) {
+      if (at[s] !== s) {
+        var j = at.indexOf(s); var tmp = at[s]; at[s] = at[j]; at[j] = tmp;
+        var tr = rot[s]; rot[s] = rot[j]; rot[j] = tr;
+        return;
+      }
+    }
+    for (var s2 = 0; s2 < 7; s2++) if (rot[s2] !== 0) { rot[s2] = (rot[s2] + 1) % 6; return; }
+  }
+  gen();
+  function step(dt) {
+    if (matched() === 12) { holdT += dt; if (holdT > 1.2) { cumSolved++; rounds++; holdT = 0; gen(); } return; }
+    holdT = 0; actT += dt; if (actT > 0.45) { actT = 0; autoAct(); }
+  }
+  function draw() {
+    ctx.fillStyle = "#141824"; ctx.fillRect(0, 0, 320, 200);
+    pairs().forEach(function (pr) {
+      var A = slots[pr[0]], B = slots[pr[1]];
+      var dAB = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI;
+      var ok = effColor(pr[0], dAB) === effColor(pr[1], dAB + 180);
+      ctx.strokeStyle = ok ? "#7fd08a" : "rgba(120,130,150,0.5)"; ctx.lineWidth = ok ? 3 : 1;
+      ctx.beginPath(); ctx.moveTo((A.x + B.x) / 2 - 5, (A.y + B.y) / 2 - 5); ctx.lineTo((A.x + B.x) / 2 + 5, (A.y + B.y) / 2 + 5); ctx.stroke(); ctx.lineWidth = 1;
+    });
+    for (var s = 0; s < 7; s++) {
+      var C = slots[s];
+      for (var k = 0; k < 6; k++) {
+        var a0 = (k * 60) * Math.PI / 180, a1 = (k * 60 + 60) * Math.PI / 180;
+        ctx.beginPath(); ctx.moveTo(C.x, C.y); ctx.arc(C.x, C.y, 25, a0, a1); ctx.closePath();
+        ctx.fillStyle = DISC_COL[effColor(s, 30 + k * 60)]; ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(C.x, C.y, 25, 0, 7); ctx.strokeStyle = "rgba(240,240,240,0.75)"; ctx.stroke();
+      ctx.fillStyle = "#141824"; ctx.beginPath(); ctx.arc(C.x, C.y, 5, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = "rgba(230,238,250,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("MATCHED " + matched() + "/12  SOLVED " + cumSolved, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width * 320, y = (e.clientY - r.top) / r.height * 200;
+    for (var s = 0; s < 7; s++) if (Math.hypot(x - slots[s].x, y - slots[s].y) < 28) { rot[s] = (rot[s] + 1) % 6; manual++; break; }
+    touch("discs");
+  });
+  return { step: step, draw: draw, newBoard: function () { rounds++; gen(); touch("discs"); },
+    state: function () { return { matched: matched(), solved: cumSolved, rounds: rounds, manual: manual }; } };
+}
+function discsSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeDiscs(c, seed); for (var i = 0; i < 1600; i++) m.step(0.05); var s = m.state(); return s.solved + ":" + s.matched + ":" + s.rounds; }
+
 /* ---------- shell: cards, lifecycle, contract ---------- */
 var built = false, running = false, demos = [];
 function build() {
@@ -187048,6 +187324,19 @@ function build() {
       var b = root.querySelector("[data-mus-btn='poly']");
       b.addEventListener("click", function () { demo.newBoard(); });
     } }
+,
+    { id: "soft", genre: "phys", name: S("ex31name"), src: S("ex31src"), why: S("ex31why"), applies: S("ex31applies"), hint: S("ex31hint"), btn: S("cycleBlobMode"), make: function (cv) { return makeSoft(cv, 643); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='soft']");
+      b.addEventListener("click", function () { demo.cycleMode(); });
+    } },
+    { id: "rtrain", genre: "puzzle", name: S("ex32name"), src: S("ex32src"), why: S("ex32why"), applies: S("ex32applies"), hint: S("ex32hint"), btn: S("newTrainRoute"), make: function (cv) { return makeTrain(cv, 643); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='rtrain']");
+      b.addEventListener("click", function () { demo.newRoute(); });
+    } },
+    { id: "discs", genre: "puzzle", name: S("ex33name"), src: S("ex33src"), why: S("ex33why"), applies: S("ex33applies"), hint: S("ex33hint"), btn: S("newDiscBoard"), make: function (cv) { return makeDiscs(cv, 643); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='discs']");
+      b.addEventListener("click", function () { demo.newBoard(); });
+    } }
   ];
   var seedRef = { seed: 630 };
   var h = '<p style="font-size:13.5px;line-height:1.65;opacity:.92;margin:2px 0 12px">' + S("lead") + '</p>';
@@ -187141,14 +187430,18 @@ try {
       { name: "crates sim is deterministic and crates are solved", run: function () { var a = cratesSim(642); return a === cratesSim(642) && parseInt(a.split(":")[0], 10) >= 1; } },
       { name: "tilt sim is deterministic and the ball collects coins", run: function () { var a = tiltSim(642); return a === tiltSim(642) && parseInt(a.split(":")[0], 10) >= 4; } },
       { name: "poly sim is deterministic and pieces are placed", run: function () { var a = polySim(642); return a === polySim(642) && parseInt(a.split(":")[0], 10) >= 5; } }
+,
+      { name: "soft sim is deterministic and the blob completes trips", run: function () { var a = softSim(643); return a === softSim(643) && parseInt(a.split(":")[0], 10) >= 1; } },
+      { name: "rtrain sim is deterministic and coaches are coupled", run: function () { var a = trainSim(643); return a === trainSim(643) && parseInt(a.split(":")[0], 10) >= 5; } },
+      { name: "discs sim is deterministic and boards are solved", run: function () { var a = discsSim(643); return a === discsSim(643) && parseInt(a.split(":")[0], 10) >= 1; } }
     ],
-    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim(), mill: millSim(Math.abs(seed | 0) % 1000), hexhop: hexhopSim(Math.abs(seed | 0) % 1000), hexagon: hexagonSim(), biome: biomeSim(Math.abs(seed | 0) % 1000), flock: flockSim(Math.abs(seed | 0) % 1000), life: lifeSim(Math.abs(seed | 0) % 1000), tactics: tacticsSim(Math.abs(seed | 0) % 1000), kropki: kropkiSim(Math.abs(seed | 0) % 1000), titans: titansSim(Math.abs(seed | 0) % 1000), rocks: rocksSim(Math.abs(seed | 0) % 1000), search: searchSim(Math.abs(seed | 0) % 1000), solver: solverSim(Math.abs(seed | 0) % 1000), tetra: tetraSim(Math.abs(seed | 0) % 1000), bot: botSim(Math.abs(seed | 0) % 1000), rhythm: rhythmSim(Math.abs(seed | 0) % 1000), crates: cratesSim(Math.abs(seed | 0) % 1000), tilt: tiltSim(Math.abs(seed | 0) % 1000), poly: polySim(Math.abs(seed | 0) % 1000) }; } }
+    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim(), mill: millSim(Math.abs(seed | 0) % 1000), hexhop: hexhopSim(Math.abs(seed | 0) % 1000), hexagon: hexagonSim(), biome: biomeSim(Math.abs(seed | 0) % 1000), flock: flockSim(Math.abs(seed | 0) % 1000), life: lifeSim(Math.abs(seed | 0) % 1000), tactics: tacticsSim(Math.abs(seed | 0) % 1000), kropki: kropkiSim(Math.abs(seed | 0) % 1000), titans: titansSim(Math.abs(seed | 0) % 1000), rocks: rocksSim(Math.abs(seed | 0) % 1000), search: searchSim(Math.abs(seed | 0) % 1000), solver: solverSim(Math.abs(seed | 0) % 1000), tetra: tetraSim(Math.abs(seed | 0) % 1000), bot: botSim(Math.abs(seed | 0) % 1000), rhythm: rhythmSim(Math.abs(seed | 0) % 1000), crates: cratesSim(Math.abs(seed | 0) % 1000), tilt: tiltSim(Math.abs(seed | 0) % 1000), poly: polySim(Math.abs(seed | 0) % 1000), soft: softSim(Math.abs(seed | 0) % 1000), rtrain: trainSim(Math.abs(seed | 0) % 1000), discs: discsSim(Math.abs(seed | 0) % 1000) }; } }
   });
 } catch (e) {}
 window.__museum = {
-  marker: "bn642-1",
+  marker: "bn643-1",
   enter: enter,
-  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon", "biome", "flock", "life", "tactics", "kropki", "titans", "rocks", "search", "solver", "tetra", "bot", "rhythm", "crates", "tilt", "poly"],
+  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon", "biome", "flock", "life", "tactics", "kropki", "titans", "rocks", "search", "solver", "tetra", "bot", "rhythm", "crates", "tilt", "poly", "soft", "rtrain", "discs"],
   debug: {
     dungeonHash: dungeonHash,
     physicsSim: physicsSim,
@@ -187179,6 +187472,9 @@ window.__museum = {
     cratesSim: cratesSim,
     tiltSim: tiltSim,
     polySim: polySim,
+    softSim: softSim,
+    trainSim: trainSim,
+    discsSim: discsSim,
     state: function () { return { built: built, running: running, demos: demos.length, stamp: loadStamp() }; }
   }
 };
