@@ -184584,7 +184584,10 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
    BN-636 adds exhibits 10-12 and genre shelves, marker bn636-1.
    BN-637 adds exhibits 13-15 (phase 5), marker bn637-1.
    BN-638 adds exhibits 16-18 (phase 6), marker bn638-1.
-   BN-639 adds exhibits 19-21 (phase 7), marker bn639-1. */
+   BN-639 adds exhibits 19-21 (phase 7), marker bn639-1.
+   BN-640 adds exhibits 22-24 (phase 8), marker bn640-1.
+   BN-641 adds exhibits 25-27 (phase 9), marker bn641-1.
+   BN-642 adds exhibits 28-30 (phase 10), marker bn642-1. */
 (function () {
 "use strict";
 function langRaw() { try { return localStorage.getItem("arcade-lang") || "ja"; } catch (e) { return "ja"; } }
@@ -184710,6 +184713,12 @@ var STR = {
   cyclePhase: { ja: "時刻を進める", en: "Advance time", ko: "시간 진행", es: "Avanzar la hora", fr: "Avancer l'heure", zh: "推进时刻", pt: "Avançar a hora", de: "Zeit weiter" },
   newDots: { ja: "盤を新しく", en: "New board", ko: "새 판", es: "Tablero nuevo", fr: "Nouveau plateau", zh: "新棋盘", pt: "Novo tabuleiro", de: "Neues Brett" },
   addTower: { ja: "塔を建てる", en: "Build a tower", ko: "탑 세우기", es: "Levantar una torre", fr: "Bâtir une tour", zh: "建一座塔", pt: "Erguer uma torre", de: "Turm bauen" },
+  newCave: { ja: "新しい洞窟", en: "New cave", ko: "새 동굴", es: "Nueva cueva", fr: "Nouvelle grotte", zh: "新洞穴", pt: "Nova caverna", de: "Neue Höhle" },
+  searchMove: { ja: "一手読む", en: "Search one move", ko: "한 수 읽기", es: "Buscar una jugada", fr: "Chercher un coup", zh: "搜索一步", pt: "Buscar um lance", de: "Einen Zug suchen" },
+  newPuzzle: { ja: "新しい問題", en: "New puzzle", ko: "새 문제", es: "Nuevo problema", fr: "Nouveau problème", zh: "新题目", pt: "Novo problema", de: "Neues Rätsel" },
+  newTiles: { ja: "新しいタイル", en: "New tiles", ko: "새 타일", es: "Nuevas fichas", fr: "Nouvelles tuiles", zh: "新牌", pt: "Novas peças", de: "Neue Karten" },
+  runProgram: { ja: "プログラム再開", en: "Restart program", ko: "프로그램 재시작", es: "Reiniciar programa", fr: "Redémarrer le programme", zh: "重启程序", pt: "Reiniciar programa", de: "Programm neu starten" },
+  changeTempo: { ja: "テンポ変更", en: "Change tempo", ko: "템포 변경", es: "Cambiar tempo", fr: "Changer le tempo", zh: "改变速度", pt: "Mudar o andamento", de: "Tempo wechseln" },
   ex16name: { ja: "ノイズ3枚で描く世界地図", en: "A World Map from Three Noises", ko: "노이즈 세 장으로 그리는 세계 지도", es: "Un mapa del mundo con tres ruidos", fr: "Une carte du monde en trois bruits", zh: "用三层噪声画出的世界地图", pt: "Um mapa do mundo com três ruídos", de: "Eine Weltkarte aus drei Rauschen" },
   ex16hint: { ja: "地図は自動で流れていきます。タップかボタンで新しい世界が生まれます", en: "The map drifts on its own; tap or press the button to grow a new world.", ko: "지도가 자동으로 흘러갑니다. 탭이나 버튼으로 새 세계가 태어납니다.", es: "El mapa se desplaza solo; toca o pulsa el botón para crear un mundo nuevo.", fr: "La carte défile toute seule ; touchez ou pressez le bouton pour faire naître un nouveau monde.", zh: "地图会自动漂移；点按或按按钮即可生成一个新世界。", pt: "O mapa desliza sozinho; toque ou aperte o botão para nascer um novo mundo.", de: "Die Karte treibt von selbst; tippe oder drücke den Knopf, um eine neue Welt wachsen zu lassen." },
   ex16why: { ja: "標高・気温・湿度——3枚のノイズ（でこぼこの数値地図）を別々の種から作り、重ねて読むと、海・砂浜・草原・森・岩・雪という地形（バイオーム）が浮かび上がる。標高には別のノイズで歪み（ドメインワープ）をかけて海岸線の丸さを崩すのが自然さの核。Godot の手続き生成教材の世界地図は、生成をデータとして完成させ、色付けは最後に表引きで一括——という分離でできている。", en: "Elevation, temperature, moisture — three noise maps grown from different seeds, read together, become biomes: sea, beach, grass, forest, rock, snow. Warping the elevation with another noise (domain warp) breaks the roundness of the coastlines, and that is the core of the natural look. In the Godot procedural-generation demos the world map is finished as data first, and colour is applied at the end by table lookup — generation and drawing kept apart.", ko: "표고·기온·습도 — 서로 다른 씨앗에서 만든 세 장의 노이즈(울퉁불퉁한 수치 지도)를 겹쳐 읽으면 바다·모래사장·초원·숲·바위·눈이라는 지형(바이옴)이 떠오릅니다. 표고에 다른 노이즈로 왜곡(도메인 워프)을 걸어 해안선의 둥근 느낌을 깨는 것이 자연스러움의 핵심입니다. Godot 절차 생성 교재의 세계 지도는 생성을 데이터로 먼저 완성하고, 색칠은 마지막에 표 참조로 일괄 처리하는 분리로 이루어져 있습니다.", es: "Elevación, temperatura y humedad: tres mapas de ruido nacidos de semillas distintas que, leídos juntos, se convierten en biomas: mar, playa, pradera, bosque, roca y nieve. Deformar la elevación con otro ruido (deformación de dominio) rompe la redondez de las costas, y ese es el núcleo del aspecto natural. En las demos de generación procedural de Godot, el mapa se termina primero como datos y el color se aplica al final por tabla: generación y dibujo, separados.", fr: "Altitude, température, humidité — trois cartes de bruit nées de graines différentes qui, lues ensemble, deviennent des biomes : mer, plage, prairie, forêt, roche, neige. Déformer l'altitude avec un autre bruit (déformation de domaine) brise la rondeur des côtes, et c'est le cœur de l'aspect naturel. Dans les démos de génération procédurale de Godot, la carte est d'abord terminée comme données, et la couleur n'arrive qu'à la fin, par table : génération et dessin restent séparés.", zh: "海拔、气温、湿度——三张由不同种子生成的噪声图（凹凸数值地图）叠在一起读，就会浮现出海洋、沙滩、草原、森林、岩石、雪地等地形（生物群系）。用另一层噪声扭曲海拔（域扭曲），打破海岸线的圆润感，是自然感的核心。在 Godot 的程序生成教材中，世界地图先作为数据完成，着色则在最后用查表一次性完成——生成与绘制彼此分离。", pt: "Elevação, temperatura e umidade — três mapas de ruído nascidos de sementes diferentes que, lidos juntos, viram biomas: mar, praia, campo, floresta, rocha e neve. Deformar a elevação com outro ruído (deformação de domínio) quebra a redondeza das costas, e esse é o núcleo do visual natural. Nas demos de geração procedural de Godot, o mapa é concluído primeiro como dados, e a cor só vem no fim, por tabela: geração e desenho separados.", de: "Höhe, Temperatur, Feuchte — drei Rauschkarten aus verschiedenen Samen, die zusammen gelesen zu Biomen werden: Meer, Strand, Wiese, Wald, Fels, Schnee. Die Höhe mit einem weiteren Rauschen zu verzerren (Domain Warp) bricht die Rundheit der Küsten, und das ist der Kern des natürlichen Aussehens. In den Godot-Demos zur prozeduralen Generierung wird die Weltkarte erst als Daten fertiggestellt, und die Farbe kommt am Ende per Tabelle: Erzeugung und Zeichnung bleiben getrennt." },
@@ -184740,6 +184749,54 @@ var STR = {
   ex21why: { ja: "このタワーディフェンスの敵は、最短路ではなく「距離＋タワーの危険度」のコスト地図で道を選ぶ。塔を建てると危険なマスのコストが上がり、敵の行列はその場で安全な側へ曲がる。防衛が火力の足し算ではなく「敵の地図を書き換えること」になる——それが Revenge of the Titans の迂回AIの核。", en: "The enemies in this tower defence choose their route on a cost map of distance plus tower danger, not the shortest path. Build a tower and the dangerous cells cost more, so the column bends toward safety on the spot. Defence becomes rewriting the enemy's map, not just adding firepower — the core of Revenge of the Titans' detour AI.", ko: "이 타워 디펜스의 적은 최단로가 아니라 '거리 + 탑의 위험도' 비용 지도로 길을 고릅니다. 탑을 세우면 위험한 칸의 비용이 올라 적의 행렬이 그 자리에서 안전한 쪽으로 굽습니다. 방어가 화력의 덧셈이 아니라 '적의 지도를 다시 쓰는 것'이 되는 것 — 그것이 Revenge of the Titans 우회 AI의 핵심입니다.", es: "Los enemigos de esta defensa con torres eligen su ruta en un mapa de costes de distancia más peligro de las torres, no el camino más corto. Levanta una torre y las celdas peligrosas cuestan más, así que la columna se dobla hacia la seguridad al instante. La defensa se vuelve reescribir el mapa del enemigo, no solo sumar fuego: el núcleo de la IA de desvío de Revenge of the Titans.", fr: "Les ennemis de cette défense par tours choisissent leur route sur une carte de coûts mêlant distance et danger des tours, pas le plus court chemin. Bâtissez une tour et les cases dangereuses coûtent plus cher : la colonne se courbe vers la sécurité sur-le-champ. Défendre devient réécrire la carte de l'ennemi, pas seulement ajouter du feu — le cœur de l'IA de contournement de Revenge of the Titans.", zh: "这款塔防里的敌人不是走最短路，而是按“距离＋塔的危险度”的成本地图选路。建一座塔，危险格的成本就上升，敌人的队列当场向安全一侧弯折。防御变成了改写敌人的地图，而不只是叠加火力——这正是 Revenge of the Titans 绕行AI的核心。", pt: "Os inimigos desta defesa com torres escolhem a rota num mapa de custos de distância mais perigo das torres, não o caminho mais curto. Erga uma torre e as casas perigosas custam mais, então a coluna se curva para a segurança na hora. Defender vira reescrever o mapa do inimigo, não só somar fogo — o núcleo da IA de desvio de Revenge of the Titans.", de: "Die Gegner dieser Turmverteidigung wählen ihre Route auf einer Kostenkarte aus Entfernung plus Turmgefahr, nicht den kürzesten Weg. Ein Turm verteuert die gefährlichen Zellen, und die Kolonne biegt auf der Stelle zur Sicherheit. Verteidigung wird zum Umschreiben der Gegnerkarte, nicht nur zu mehr Feuerkraft — der Kern der Umweg-KI von Revenge of the Titans." },
   ex21applies: { ja: "ARCADEのタワーディフェンス系と敵AIの経路設計の源。危険度マップ（コスト場）は、避ける敵にも寄せる誘導にも使える共通部品。", en: "The source for route design in ARCADE's tower-defence titles and enemy AI. A danger map (cost field) is a shared part: it can repel enemies or lure them.", ko: "ARCADE의 타워 디펜스 계열과 적 AI 경로 설계의 원천입니다. 위험도 지도(비용장)는 적을 밀어내는 데도 유인하는 데도 쓸 수 있는 공통 부품입니다.", es: "La fuente del diseño de rutas en los títulos de defensa con torres de ARCADE y en la IA enemiga. Un mapa de peligro (campo de costes) es una pieza compartida: repele o atrae enemigos.", fr: "La source de la conception des routes dans les titres de défense par tours d'ARCADE et l'IA ennemie. Une carte de danger (champ de coûts) est une pièce partagée : elle repousse ou attire les ennemis.", zh: "ARCADE 塔防类作品与敌人AI路线设计的源头。危险度地图（成本场）是共通部件：既能排斥敌人，也能诱导敌人。", pt: "A fonte do design de rotas nos títulos de defesa com torres da ARCADE e na IA inimiga. Um mapa de perigo (campo de custos) é uma peça compartilhada: repele ou atrai inimigos.", de: "Die Quelle für Routendesign in ARCADEs Turmverteidigungs-Titeln und der Gegner-KI. Eine Gefahrenkarte (Kostenfeld) ist ein gemeinsames Teil: Sie stößt Gegner ab oder lockt sie." },
   ex21src: { ja: "出典: Revenge of the Titans（Puppy Games, 2011）— Game Source 学習 #290（Revenge_of_the_Titans_source_code）", en: "Source: Revenge of the Titans (Puppy Games, 2011) — Game Source study #290 (Revenge_of_the_Titans_source_code)", ko: "출처: Revenge of the Titans(Puppy Games, 2011) — Game Source 학습 #290(Revenge_of_the_Titans_source_code)", es: "Fuente: Revenge of the Titans (Puppy Games, 2011) — Estudio Game Source n.º 290 (Revenge_of_the_Titans_source_code)", fr: "Source : Revenge of the Titans (Puppy Games, 2011) — étude Game Source n° 290 (Revenge_of_the_Titans_source_code)", zh: "出处：Revenge of the Titans（Puppy Games, 2011）— Game Source 学习 #290（Revenge_of_the_Titans_source_code）", pt: "Fonte: Revenge of the Titans (Puppy Games, 2011) — Estudo Game Source nº 290 (Revenge_of_the_Titans_source_code)", de: "Quelle: Revenge of the Titans (Puppy Games, 2011) — Game-Source-Studie Nr. 290 (Revenge_of_the_Titans_source_code)" },
+  ex22name: { ja: "落ちて転がる岩と宝石", en: "Rocks That Fall, Roll and Crush", ko: "떨어지고 구르는 바위와 보석", es: "Rocas que caen, ruedan y aplastan", fr: "Des rochers qui tombent, roulent et écrasent", zh: "会落下、滚动与砸落的岩石与宝石", pt: "Rochas que caem, rolam e esmagam", de: "Felsen, die fallen, rollen und zermalmen" },
+  ex22hint: { ja: "掘り手が自動で宝石を集めます。盤をタップすると行き先が変わり、岩は下が空けば落ち、丸い物の上では横へ転がります", en: "The digger collects gems by itself. Tap the board to change its goal; rocks fall into empty space and roll sideways off round things.", ko: "채굴자가 자동으로 보석을 모읍니다. 보드를 탭하면 목적지가 바뀌고, 바위는 아래가 비면 떨어지며 둥근 것 위에서는 옆으로 구릅니다.", es: "El excavador recoge gemas solo. Toca el tablero para cambiar su destino; las rocas caen si hay hueco y ruedan de lado sobre cosas redondas.", fr: "Le creuseur ramasse les gemmes tout seul. Touchez le plateau pour changer sa destination ; les rochers tombent dans le vide et roulent de côté sur les choses rondes.", zh: "挖掘者会自动收集宝石。点按棋盘可改变其目的地；岩石下方为空就会落下，在圆物上会向侧面滚动。", pt: "O escavador coleta gemas sozinho. Toque o tabuleiro para mudar o destino; rochas caem no vazio e rolam de lado sobre coisas redondas.", de: "Der Gräber sammelt Edelsteine von selbst. Tippe aufs Feld, um sein Ziel zu ändern; Felsen fallen in leere Räume und rollen seitlich von runden Dingen." },
+  ex22why: { ja: "岩の山が崩れる挙動は物理エンジンではなく局所規則の3点セット——真下が空けば落ちる、下の物が滑れば横へ転がる、そして「さっき落ちていた」岩だけが下の者を潰す。Rocks'n'Diamonds は走査順そのものを物理として扱い、落下中かどうかをセルごとのカウンタで持つ。静止した岩に触れても死なず、落ちてきた岩にだけ当たる、その納得感はこの区別から生まれる。", en: "A collapsing pile of rocks is not a physics engine but three local rules: fall if the cell below is empty, roll sideways if what is below is slippery, and only a rock that was just falling crushes what is underneath. Rocks'n'Diamonds treats the scan order itself as physics and keeps a per-cell counter for 'was falling'. That distinction is why touching a resting rock is safe and only a falling one kills.", ko: "무너지는 바위 더미는 물리 엔진이 아니라 세 가지 국소 규칙입니다 — 아래 칸이 비면 떨어지고, 아래 것이 미끄러우면 옆으로 구르며, '방금 떨어지고 있던' 바위만 아래 것을 으깹니다. Rocks'n'Diamonds는 주사 순서 자체를 물리로 취급하고 셀마다 '떨어지는 중' 카운터를 둡니다. 멈춘 바위에 닿아도 안전하고 떨어지는 바위만 위험한 납득감은 이 구분에서 생깁니다.", es: "Una pila de rocas que se derrumba no es un motor de física, sino tres reglas locales: caer si la celda de abajo está vacía, rodar de lado si lo de abajo resbala, y solo una roca que acababa de caer aplasta lo que tiene debajo. Rocks'n'Diamonds trata el propio orden de barrido como física y guarda en cada celda un contador de «estaba cayendo». Esa distinción hace seguro tocar una roca en reposo y letal solo la que cae.", fr: "Un tas de rochers qui s'effondre n'est pas un moteur physique, mais trois règles locales : tomber si la case du dessous est vide, rouler de côté si le dessous est glissant, et seul un rocher qui vient de tomber écrase ce qui est dessous. Rocks'n'Diamonds traite l'ordre de balayage lui-même comme la physique et garde dans chaque cellule un compteur « était en train de tomber ». C'est cette distinction qui rend un rocher au repos inoffensif et seul celui qui tombe mortel.", zh: "崩塌的岩堆不是物理引擎，而是三条局部规则：下方为空就落下，下方光滑就向侧面滚动，只有“刚刚正在下落”的岩石才会砸碎下面的东西。Rocks'n'Diamonds 把扫描顺序本身当作物理，并在每个格子里保存“刚才在下落”的计数器。静止的岩石碰到没事、只有落下的才致命，这种信服感正来自这一区分。", pt: "Uma pilha de rochas desabando não é um motor de física, mas três regras locais: cair se a casa abaixo está vazia, rolar de lado se o que está abaixo escorrega, e só uma rocha que acabava de cair esmaga o que está embaixo. Rocks'n'Diamonds trata a própria ordem de varredura como física e mantém em cada célula um contador de “estava caindo”. É essa distinção que torna seguro tocar uma rocha parada e mortal apenas a que cai.", de: "Ein einstürzender Felshaufen ist keine Physik-Engine, sondern drei lokale Regeln: fallen, wenn die Zelle darunter leer ist, seitlich rollen, wenn darunter etwas Rundes liegt, und nur ein Fels, der gerade fiel, zermalmt, was darunter ist. Rocks'n'Diamonds behandelt die Scan-Reihenfolge selbst als Physik und führt pro Zelle einen Zähler für „war am Fallen“. Diese Unterscheidung macht einen ruhenden Fels harmlos und nur den fallenden tödlich." },
+  ex22applies: { ja: "ARCADEの落ちもの・掘削系パズルと、岩山が崩れる新規タイトルの設計源。落下は局所規則、致死は落下中にだけ付ける、という型。", en: "The design source for falling-object and digging puzzles in ARCADE and any new title with collapsing rock piles — falling as local rules, lethality only while falling.", ko: "ARCADE의 낙하·채굴 계열 퍼즐과 바위 더미가 무너지는 신규 타이틀의 설계 원천입니다. 낙하는 국소 규칙으로, 치명성은 떨어지는 동안에만 붙이는 형태입니다.", es: "La fuente de diseño de los puzles de caída y excavación de ARCADE y de cualquier título nuevo con pilas de rocas que se derrumban: la caída como reglas locales y la letalidad solo mientras se cae.", fr: "La source de conception des puzzles de chute et de creusement d'ARCADE et de tout nouveau titre aux tas de rochers qui s'effondrent — la chute en règles locales, la létalité seulement pendant la chute.", zh: "ARCADE 下落与挖掘类谜题、以及任何带崩塌岩堆的新作的设计源头——下落用局部规则，致命性只在下落时附加。", pt: "A fonte de design dos quebra-cabeças de queda e escavação da ARCADE e de qualquer título novo com pilhas de rochas que desabam — queda como regras locais, letalidade só durante a queda.", de: "Die Designquelle für Fall- und Grab-Puzzles in ARCADE und jeden neuen Titel mit einstürzenden Felshaufen — Fallen als lokale Regeln, Tödlichkeit nur im Fall." },
+  ex22src: { ja: "出典: Rocks'n'Diamonds 4.3.2.0（Artsoft, 2022）— Game Source 学習 #296（rocksndiamonds-4.3.2.0）", en: "Source: Rocks'n'Diamonds 4.3.2.0 (Artsoft, 2022) — Game Source study #296 (rocksndiamonds-4.3.2.0)", ko: "출처: Rocks'n'Diamonds 4.3.2.0(Artsoft, 2022) — Game Source 학습 #296(rocksndiamonds-4.3.2.0)", es: "Fuente: Rocks'n'Diamonds 4.3.2.0 (Artsoft, 2022) — Estudio Game Source n.º 296 (rocksndiamonds-4.3.2.0)", fr: "Source : Rocks'n'Diamonds 4.3.2.0 (Artsoft, 2022) — étude Game Source n° 296 (rocksndiamonds-4.3.2.0)", zh: "出处：Rocks'n'Diamonds 4.3.2.0（Artsoft, 2022）— Game Source 学习 #296（rocksndiamonds-4.3.2.0）", pt: "Fonte: Rocks'n'Diamonds 4.3.2.0 (Artsoft, 2022) — Estudo Game Source nº 296 (rocksndiamonds-4.3.2.0)", de: "Quelle: Rocks'n'Diamonds 4.3.2.0 (Artsoft, 2022) — Game-Source-Studie Nr. 296 (rocksndiamonds-4.3.2.0)" },
+  ex23name: { ja: "読まない手を決める探索", en: "Search That Decides What Not to Read", ko: "읽지 않을 수를 정하는 탐색", es: "La búsqueda que decide qué no leer", fr: "La recherche qui décide quoi ne pas lire", zh: "决定不读哪些着法的搜索", pt: "A busca que decide o que não ler", de: "Suche, die entscheidet, was sie nicht liest" },
+  ex23hint: { ja: "エンジンが両軍を自動で指します。取る手を先に並べ、浅く読んでから深く読みます。盤タップで一手進みます", en: "The engine plays both sides. Captures are ordered first, read shallow, then deep. Tap the board to advance one move.", ko: "엔진이 양쪽을 자동으로 둡니다. 잡는 수를 먼저 정렬하고 얕게 읽은 뒤 깊게 읽습니다. 보드를 탭하면 한 수 진행됩니다.", es: "El motor juega con ambos bandos. Las capturas se ordenan primero, se leen en shallow y luego en profundidad. Toca el tablero para avanzar una jugada.", fr: "Le moteur joue les deux camps. Les captures sont triées d'abord, lues en surface puis en profondeur. Touchez le plateau pour avancer d'un coup.", zh: "引擎会自动为双方落子。吃子着法优先排序，先浅读再深读。点按棋盘可推进一步。", pt: "O motor joga dos dois lados. As capturas são ordenadas primeiro, lidas raso e depois fundo. Toque o tabuleiro para avançar um lance.", de: "Die Engine spielt beide Seiten. Schlagzüge werden zuerst sortiert, flach und dann tief gelesen. Tippe aufs Brett für einen Zug." },
+  ex23why: { ja: "チェスエンジンの強さは、全部の手を読む速さではなく、読む価値のない手を早く捨てる判断にある。GNU Chess は取る手を価値順に先読みし（手番順序付け）、現最善を超えない枝を狭い窓で安く棄却し、駒の価値と配置表で局面を採点する。良い手を先に読むほど後の手は安く捨てられる——探索の効率は順序で決まる。この展示のエンジンも2手先まで同じ型で読み、読んだ局面数を数えている。", en: "A chess engine's strength is not reading every move fast, but deciding quickly which moves are not worth reading. GNU Chess orders captures by value first (move ordering), rejects branches that cannot beat the current best through a narrow window, and scores positions by piece values and placement tables. The better the moves you read first, the cheaper the rest are to discard — search efficiency is decided by ordering. This exhibit's engine reads two plies ahead in the same style and counts the positions it evaluated.", ko: "체스 엔진의 강함은 모든 수를 빠르게 읽는 것이 아니라 읽을 가치가 없는 수를 빨리 버리는 판단에 있습니다. GNU Chess는 잡는 수를 가치 순으로 먼저 읽고(수 순서 정하기), 현재 최선에 닿지 못하는 가지를 좁은 창으로 싸게 버리며, 기물 가치와 배치표로 국면을 채점합니다. 좋은 수를 먼저 읽을수록 나머지는 싸게 버려집니다 — 탐색의 효율은 순서로 정해집니다. 이 전시의 엔진도 같은 형태로 두 수 앞을 읽고 읽은 국면 수를 셉니다.", es: "La fuerza de un motor de ajedrez no es leer todas las jugadas rápido, sino decidir pronto cuáles no merecen lectura. GNU Chess ordena primero las capturas por valor (ordenación de jugadas), rechaza por una ventana estrecha las ramas que no superan el mejor valor actual y puntúa las posiciones con valores de pieza y tablas de colocación. Cuanto mejores sean las jugadas que lees primero, más barato es descartar el resto: la eficiencia de la búsqueda la decide el orden. El motor de esta exhibición también lee dos semijugadas por delante con el mismo estilo y cuenta las posiciones evaluadas.", fr: "La force d'un moteur d'échecs n'est pas de lire tous les coups vite, mais de décider tôt lesquels ne méritent pas d'être lus. GNU Chess trie d'abord les captures par valeur (ordonnancement des coups), rejette par une fenêtre étroite les branches qui ne battent pas le meilleur actuel, et note les positions par valeurs de pièces et tables de placement. Plus les coups lus d'abord sont bons, moins les autres coûtent à écarter — l'efficacité de la recherche se décide par l'ordre. Le moteur de cette pièce lit aussi deux demi-coups dans le même style et compte les positions évaluées.", zh: "国际象棋引擎的强，不在于快速读完所有着法，而在于迅速决定哪些着法不值得读。GNU Chess 先按价值排序吃子着法（着法排序），用窄窗口廉价地剪掉无法超过当前最佳的分支，并用棋子价值与位置表为局面评分。先读的着法越好，其余的就越便宜地被丢弃——搜索效率由顺序决定。本展品的引擎也以同样的方式向前读两层，并统计它评估过的局面数。", pt: "A força de um motor de xadrez não é ler todos os lances rápido, mas decidir cedo quais não merecem leitura. O GNU Chess ordena primeiro as capturas por valor (ordenação de lances), rejeita por uma janela estreita os ramos que não batem o melhor atual e pontua posições com valores de peça e tabelas de colocação. Quanto melhores os lances lidos primeiro, mais barato descartar o resto — a eficiência da busca é decidida pela ordem. O motor desta exibição também lê dois meios-lances à frente no mesmo estilo e conta as posições avaliadas.", de: "Die Stärke einer Schach-Engine ist nicht, alle Züge schnell zu lesen, sondern früh zu entscheiden, welche Züge es nicht wert sind. GNU Chess sortiert Schlagzüge zuerst nach Wert (Zugsortierung), verwirft Äste, die das aktuelle Best nicht schlagen, durch ein schmales Fenster, und bewertet Stellungen mit Figurenwerten und Platzierungstabellen. Je besser die zuerst gelesenen Züge, desto billiger der Rest — die Effizienz der Suche entscheidet die Reihenfolge. Auch die Engine dieses Exponats liest zwei Halbzüge in diesem Stil und zählt die bewerteten Stellungen." },
+  ex23applies: { ja: "ARCADEのチェスAIと、リバーシ・将棋系など全ての読み合いタイトルの設計源。順序付け＋浅い棄却＋評価表の3点セット。", en: "The design source for ARCADE's chess AI and every lookahead title — reversi, shogi-likes and more: ordering, cheap rejection and evaluation tables as a set of three.", ko: "ARCADE의 체스 AI와 리버시·쇼기 계열 등 모든 수읽기 타이틀의 설계 원천입니다. 순서 정하기 + 싸게 버리기 + 평가표의 세트입니다.", es: "La fuente de diseño de la IA de ajedrez de ARCADE y de todos los títulos con lectura por delante — reversi, variantes de shogi y más: ordenación, rechazo barato y tablas de evaluación como trío.", fr: "La source de conception de l'IA d'échecs d'ARCADE et de tous les titres à lecture anticipée — reversi, variantes de shogi et plus : ordonnancement, rejet bon marché et tables d'évaluation en trio.", zh: "ARCADE 国际象棋AI以及黑白棋、将棋类等所有预读类作品的设计源头：排序、廉价剪枝与评估表三件套。", pt: "A fonte de design da IA de xadrez da ARCADE e de todos os títulos com leitura à frente — reversi, variantes de shogi e mais: ordenação, rejeição barata e tabelas de avaliação como trio.", de: "Die Designquelle für ARCADEs Schach-KI und alle Titel mit Vorauslesen — Reversi, Shogi-artige und mehr: Sortierung, billiges Verwerfen und Bewertungstabellen als Dreiersatz." },
+  ex23src: { ja: "出典: GNU Chess 6.2.5（GNU Project）— Game Source 学習 #25（gnuchess-6.2.5.tar）", en: "Source: GNU Chess 6.2.5 (GNU Project) — Game Source study #25 (gnuchess-6.2.5.tar)", ko: "출처: GNU Chess 6.2.5(GNU Project) — Game Source 학습 #25(gnuchess-6.2.5.tar)", es: "Fuente: GNU Chess 6.2.5 (GNU Project) — Estudio Game Source n.º 25 (gnuchess-6.2.5.tar)", fr: "Source : GNU Chess 6.2.5 (GNU Project) — étude Game Source n° 25 (gnuchess-6.2.5.tar)", zh: "出处：GNU Chess 6.2.5（GNU Project）— Game Source 学习 #25（gnuchess-6.2.5.tar）", pt: "Fonte: GNU Chess 6.2.5 (GNU Project) — Estudo Game Source nº 25 (gnuchess-6.2.5.tar)", de: "Quelle: GNU Chess 6.2.5 (GNU Project) — Game-Source-Studie Nr. 25 (gnuchess-6.2.5.tar)" },
+  ex24name: { ja: "解いてから出す問題生成", en: "Puzzles Shipped Only After Solving", ko: "풀고 나서 내는 문제 생성", es: "Problemas que solo salen tras resolverlos", fr: "Des problèmes publiés seulement après résolution", zh: "先解出来才出的问题生成", pt: "Problemas só publicados depois de resolvidos", de: "Rätsel, die erst nach dem Lösen erscheinen" },
+  ex24hint: { ja: "4×4数独が自動で解けていきます。空きマスをタップすると数字の予想が入ります。ボタンで新しい問題", en: "A 4x4 sudoku solves itself step by step. Tap an empty cell to place a guess; the button makes a new puzzle.", ko: "4×4 스도쿠가 자동으로 풀려 갑니다. 빈 칸을 탭하면 예상 숫자가 들어갑니다. 버튼으로 새 문제.", es: "Un sudoku 4×4 se resuelve paso a paso. Toca una celda vacía para poner una conjetura; el botón crea un problema nuevo.", fr: "Un sudoku 4×4 se résout pas à pas. Touchez une case vide pour y mettre un essai ; le bouton crée un nouveau problème.", zh: "4×4数独会自动一步步解开。点按空格可填入猜测数字；按钮生成新题目。", pt: "Um sudoku 4×4 se resolve passo a passo. Toque uma casa vazia para colocar um palpite; o botão cria um novo problema.", de: "Ein 4×4-Sudoku löst sich Schritt für Schritt. Tippe auf ein leeres Feld für eine Vermutung; der Knopf erzeugt ein neues Rätsel." },
+  ex24why: { ja: "良いパズル集の問題が必ず解けるのは偶然ではない。Simon Tatham のコレクションの生成器は、完成盤面から手がかりを抜くたびにソルバ（解くプログラム）で解の数を数え、答えが1つに定まる範囲でだけ抜く。解けない問題や答えが2つある問題は、生成の段階で構造的に出荷されない。難易度も盤面の大きさではなく、ソルバが使った技の深さで定義される。この展示も同じ型で、抜くたびに解を数えている。", en: "It is no accident that a good puzzle collection's problems are always solvable. Simon Tatham's generators, each time they remove a clue from a completed board, count the solutions with a solver and only remove clues while the answer stays unique. Unsolvable or ambiguous problems are structurally never shipped. Difficulty, too, is defined by the depth of techniques the solver needed, not board size. This exhibit uses the same pattern, counting solutions after every removal.", ko: "좋은 퍼즐집의 문제가 항상 풀리는 것은 우연이 아닙니다. Simon Tatham 컬렉션의 생성기는 완성된 판에서 단서를 뺄 때마다 솔버(푸는 프로그램)로 해의 수를 세고, 답이 하나로 정해지는 범위에서만 뺍니다. 풀 수 없거나 답이 둘인 문제는 생성 단계에서 구조적으로 출하되지 않습니다. 난이도도 판의 크기가 아니라 솔버가 쓴 기술의 깊이로 정의됩니다. 이 전시도 같은 형태로, 뺄 때마다 해를 셉니다.", es: "No es casualidad que los problemas de una buena colección siempre se puedan resolver. Los generadores de Simon Tatham, cada vez que quitan una pista de un tablero completo, cuentan las soluciones con un resolvedor y solo quitan pistas mientras la respuesta siga siendo única. Los problemas sin solución o ambiguos nunca salen, por estructura. La dificultad también se define por la profundidad de las técnicas que el resolvedor necesitó, no por el tamaño. Esta exhibición usa el mismo patrón y cuenta soluciones tras cada retirada.", fr: "Ce n'est pas un hasard si les problèmes d'une bonne collection sont toujours solubles. Les générateurs de Simon Tatham, à chaque indice retiré d'un plateau complet, comptent les solutions avec un solveur et ne retirent que tant que la réponse reste unique. Les problèmes insolubles ou ambigus ne sont structurellement jamais publiés. La difficulté aussi se définit par la profondeur des techniques du solveur, pas par la taille. Cette pièce suit le même schéma et compte les solutions après chaque retrait.", zh: "好的谜题集题目总能解开并非偶然。Simon Tatham 收藏集的生成器每从完成棋盘上挖掉一个提示，都会用求解器数一遍解的数量，只在答案保持唯一时才继续挖。无解或多解的问题在生成阶段就被结构性地挡住。难度同样由求解器所用技巧的深度定义，而非棋盘大小。本展品采用同样的模式，每挖一次都数一遍解。", pt: "Não é por acaso que os problemas de uma boa coleção sempre têm solução. Os geradores de Simon Tatham, a cada pista removida de um tabuleiro completo, contam as soluções com um resolvedor e só removem enquanto a resposta continua única. Problemas sem solução ou ambíguos nunca são publicados, por estrutura. A dificuldade também é definida pela profundidade das técnicas do resolvedor, não pelo tamanho. Esta exibição usa o mesmo padrão, contando soluções após cada remoção.", de: "Es ist kein Zufall, dass die Rätsel einer guten Sammlung immer lösbar sind. Simon Tathams Generatoren zählen bei jedem entfernten Hinweis mit einem Löser die Lösungen und entfernen nur, solange die Antwort eindeutig bleibt. Unlösbare oder mehrdeutige Rätsel werden strukturell nie ausgeliefert. Auch die Schwierigkeit definiert die Tiefe der Löser-Techniken, nicht die Brettgröße. Dieses Exponat nutzt dasselbe Muster und zählt nach jeder Entfernung." },
+  ex24applies: { ja: "ARCADEの数独・マインスイーパ系と全ての自動生成パズルの設計源。作る→解く→合格だけ出す、という検証付き生成の型。", en: "The design source for ARCADE's sudoku and minesweeper titles and every auto-generated puzzle — verified generation: make it, solve it, ship only what passes.", ko: "ARCADE의 스도쿠·지뢰찾기 계열과 모든 자동 생성 퍼즐의 설계 원천입니다. 만들기→풀기→합격한 것만 내기, 라는 검증 생성의 형태입니다.", es: "La fuente de diseño de los títulos de sudoku y buscaminas de ARCADE y de todo puzle autogenerado: generación verificada — crear, resolver y publicar solo lo que pasa.", fr: "La source de conception des titres de sudoku et de démineur d'ARCADE et de tout puzzle autogéré — génération vérifiée : créer, résoudre, ne publier que ce qui passe.", zh: "ARCADE 数独与扫雷类作品及所有自动生成谜题的设计源头——带验证的生成：先做、再解、只发布通过的。", pt: "A fonte de design dos títulos de sudoku e campo minado da ARCADE e de todo quebra-cabeça autogenerado — geração verificada: criar, resolver e publicar só o que passa.", de: "Die Designquelle für ARCADEs Sudoku- und Minen-Titel und jedes automatisch erzeugte Rätsel — verifizierte Erzeugung: machen, lösen, nur Ausliefern, was besteht." },
+  ex24src: { ja: "出典: Simon Tatham's Portable Puzzle Collection（2017）— Game Source 学習 #64（SimonTatham20170314）", en: "Source: Simon Tatham's Portable Puzzle Collection (2017) — Game Source study #64 (SimonTatham20170314)", ko: "출처: Simon Tatham's Portable Puzzle Collection(2017) — Game Source 학습 #64(SimonTatham20170314)", es: "Fuente: Simon Tatham's Portable Puzzle Collection (2017) — Estudio Game Source n.º 64 (SimonTatham20170314)", fr: "Source : Simon Tatham's Portable Puzzle Collection (2017) — étude Game Source n° 64 (SimonTatham20170314)", zh: "出处：Simon Tatham's Portable Puzzle Collection（2017）— Game Source 学习 #64（SimonTatham20170314）", pt: "Fonte: Simon Tatham's Portable Puzzle Collection (2017) — Estudo Game Source nº 64 (SimonTatham20170314)", de: "Quelle: Simon Tatham's Portable Puzzle Collection (2017) — Game-Source-Studie Nr. 64 (SimonTatham20170314)" },
+  ex25name: { ja: "辺の数字を合わせるタイル", en: "Edge-Matching Tiles", ko: "변의 숫자를 맞추는 타일", es: "Fichas que casan por los bordes", fr: "Tuiles aux bords qui correspondent", zh: "边数字相配的牌", pt: "Peças que casam pelas bordas", de: "Karten mit passenden Kanten" },
+  ex25hint: { ja: "タイルが自動で置かれていきます。盤をタップすると次の1枚が置かれ、ボタンで新しい盤面になります", en: "Tiles are placed automatically. Tap the board to place the next tile; the button deals a new board.", ko: "타일이 자동으로 놓입니다. 보드를 탭하면 다음 타일이 놓이고, 버튼으로 새 판이 됩니다.", es: "Las fichas se colocan solas. Toca el tablero para colocar la siguiente; el botón reparte un tablero nuevo.", fr: "Les tuiles se placent toutes seules. Touchez le plateau pour placer la suivante ; le bouton distribue un nouveau plateau.", zh: "牌会自动放好。点按棋盘可放下一张牌；按钮可发一副新牌。", pt: "As peças são colocadas sozinhas. Toque o tabuleiro para colocar a próxima; o botão distribui um novo tabuleiro.", de: "Karten legen sich von selbst. Tippe aufs Feld für die nächste Karte; der Knopf teilt ein neues Feld aus." },
+  ex25why: { ja: "Tetravex の盤面は、解を探して作るのではない。まず完成した盤面を組み立て、接する辺ごとに数字を1回だけ決めて両側のタイルへ同じ数字を書き込み、それからタイルを崩して配る。だからシャッフルしても解の存在は作り方で保証される。置く側にも規則があり、隣と辺の数字が合わないタイルはそもそも置けない。完成の判定は「全部埋まったか」だけで済む——合わない状態が作れないからである。", en: "A Tetravex board is not made by searching for a solution. First the finished board is assembled; for each shared edge one number is chosen once and written onto both tiles; then the tiles are shuffled and dealt. So a solution exists by construction, not by luck. Placement has a rule too: a tile whose edge numbers do not match its neighbours simply cannot be placed. Finishing is judged only by whether the board is full — because a wrong state can never be built.", ko: "Tetravex의 판은 해를 찾아서 만드는 것이 아닙니다. 먼저 완성된 판을 조립하고, 맞닿은 변마다 숫자를 한 번만 정해 양쪽 타일에 같은 숫자를 쓴 뒤, 타일을 섞어 나눕니다. 그래서 해의 존재는 운이 아니라 만드는 법으로 보장됩니다. 놓는 쪽에도 규칙이 있어, 이웃과 변의 숫자가 맞지 않는 타일은 애초에 놓을 수 없습니다. 완성 판정은 판이 다 찼는지만 보면 됩니다 — 틀린 상태를 만들 수 없기 때문입니다.", es: "Un tablero de Tetravex no se hace buscando una solución. Primero se monta el tablero terminado; en cada borde compartido se elige un número una sola vez y se escribe en ambas fichas; luego se barajan y se reparten. Así la solución existe por construcción, no por suerte. Al colocar también hay regla: una ficha cuyos bordes no casan con los vecinos simplemente no se puede poner. Terminar se juzga solo por si el tablero está lleno, porque un estado erróneo nunca se puede construir.", fr: "Un plateau de Tetravex ne se fabrique pas en cherchant une solution. On assemble d’abord le plateau terminé ; pour chaque bord partagé, on choisit un nombre une seule fois et on l’écrit sur les deux tuiles ; puis on mélange et on distribue. La solution existe donc par construction, pas par chance. La pose a aussi sa règle : une tuile dont les bords ne correspondent pas aux voisins ne peut tout simplement pas être posée. La fin se juge au seul fait que le plateau est plein — car un état faux ne peut jamais se construire.", zh: "Tetravex 的棋盘不是靠搜索解来制作的。先拼好完成的棋盘，在每条共享边上只选一次数字并写到两张牌上，然后打乱发牌。因此解的存在由构造保证，而非运气。放置也有规则：边数字与邻居不符的牌根本放不上去。完成判定只需看棋盘是否填满——因为错误的状态根本造不出来。", pt: "Um tabuleiro de Tetravex não se faz procurando uma solução. Primeiro monta-se o tabuleiro pronto; em cada borda partilhada escolhe-se um número uma só vez e escreve-se nas duas peças; depois baralha-se e distribui-se. Assim a solução existe por construção, não por sorte. Ao colocar também há regra: uma peça cujas bordas não casam com os vizinhos simplesmente não pode ser colocada. Terminar julga-se só por o tabuleiro estar cheio — porque um estado errado nunca se pode construir.", de: "Ein Tetravex-Brett entsteht nicht durch Lösungssuche. Zuerst wird das fertige Brett gebaut; für jede gemeinsame Kante wird eine Zahl einmal gewählt und auf beide Karten geschrieben; dann wird gemischt und ausgeteilt. So existiert die Lösung durch Konstruktion, nicht durch Glück. Auch das Legen hat eine Regel: Eine Karte, deren Kanten nicht zu den Nachbarn passen, lässt sich gar nicht erst legen. Fertig ist, wenn das Brett voll ist — ein falscher Zustand kann nie entstehen." },
+  ex25applies: { ja: "ARCADEのパズル生成全般の設計源。完成状態から崩す生成と、合わない手を入力側で塞ぐ不変条件の型。", en: "The design source for puzzle generation across ARCADE — generation by building the solved state first, and the invariant pattern of refusing mismatched moves at input time.", ko: "ARCADE 퍼즐 생성 전반의 설계 원천입니다. 완성 상태부터 무너뜨리는 생성과, 맞지 않는 수를 입력 단계에서 막는 불변 조건의 형태입니다.", es: "La fuente de diseño de la generación de puzles en ARCADE: generar construyendo primero el estado resuelto, y el patrón de invariante que rechaza jugadas que no casan al introducirlas.", fr: "La source de conception de la génération de puzzles dans ARCADE — générer en construisant d’abord l’état résolu, et le schéma d’invariant qui refuse les coups incompatibles dès la saisie.", zh: "ARCADE 谜题生成的设计源头——先构造已解状态再打乱的生成方式，以及在输入端拒绝不匹配着法的不变式模式。", pt: "A fonte de design da geração de quebra-cabeças da ARCADE — gerar construindo primeiro o estado resolvido, e o padrão de invariante que recusa lances incompatíveis na entrada.", de: "Die Designquelle für Rätselerzeugung in ganz ARCADE — Erzeugen durch Bauen des gelösten Zustands zuerst, und das Invarianten-Muster, unpassende Züge schon bei der Eingabe zu verweigern." },
+  ex25src: { ja: "出典: GNOME Tetravex 3.32.0（GNOME）— Game Source 学習 #173（gnome-tetravex）", en: "Source: GNOME Tetravex 3.32.0 (GNOME) — Game Source study #173 (gnome-tetravex)", ko: "출처: GNOME Tetravex 3.32.0(GNOME) — Game Source 학습 #173(gnome-tetravex)", es: "Fuente: GNOME Tetravex 3.32.0 (GNOME) — Estudio Game Source n.º 173 (gnome-tetravex)", fr: "Source : GNOME Tetravex 3.32.0 (GNOME) — étude Game Source n° 173 (gnome-tetravex)", zh: "出处：GNOME Tetravex 3.32.0（GNOME）— Game Source 学习 #173（gnome-tetravex）", pt: "Fonte: GNOME Tetravex 3.32.0 (GNOME) — Estudo Game Source nº 173 (gnome-tetravex)", de: "Quelle: GNOME Tetravex 3.32.0 (GNOME) — Game-Source-Studie Nr. 173 (gnome-tetravex)" },
+  ex26name: { ja: "再開できるプログラムで動くロボット", en: "A Robot Driven by a Resumable Program", ko: "재개할 수 있는 프로그램으로 움직이는 로봇", es: "Un robot movido por un programa reanudable", fr: "Un robot piloté par un programme reprenable", zh: "由可续行程序驱动的机器人", pt: "Um robô movido por um programa retomável", de: "Ein Roboter mit fortsetzbarem Programm" },
+  ex26hint: { ja: "ロボットが命令列を1つずつ実行して鉱石を運びます。盤をタップすると鉱石の場所が変わり、ボタンでプログラムを最初から実行します", en: "The robot executes its instruction list one by one and hauls ore. Tap the board to move the ore; the button restarts the program.", ko: "로봇이 명령 목록을 하나씩 실행해 광석을 나릅니다. 보드를 탭하면 광석 위치가 바뀌고, 버튼으로 프로그램을 처음부터 실행합니다.", es: "El robot ejecuta su lista de instrucciones una a una y transporta mineral. Toca el tablero para mover el mineral; el botón reinicia el programa.", fr: "Le robot exécute sa liste d’instructions une à une et transporte du minerai. Touchez le plateau pour déplacer le minerai ; le bouton redémarre le programme.", zh: "机器人会逐条执行指令列表并搬运矿石。点按棋盘可移动矿石位置；按钮可从头重启程序。", pt: "O robô executa sua lista de instruções uma a uma e transporta minério. Toque o tabuleiro para mover o minério; o botão reinicia o programa.", de: "Der Roboter führt seine Befehlsliste Schritt für Schritt aus und transportiert Erz. Tippe aufs Feld, um das Erz zu versetzen; der Knopf startet das Programm neu." },
+  ex26why: { ja: "Colobot のロボットは、書かれたプログラムをそのまま実行して動く。そのインタプリタは「少し進めては止まれる」スタック機械で、1フレームに実行する命令数には予算があるため、長いプログラムでもゲームは止まらない。move や grab のような時間のかかる命令は、開始したら完了を待ち、終わってから次の行へ進む。プログラムの実行状態そのものがセーブできるので、「途中で止めて、続きから再開する」が当たり前にできる。この展示も命令列と実行ポインタを持ち、1命令ずつ同じ型で進む。", en: "The robots in Colobot move by executing written programs as they are. Its interpreter is a stack machine that can advance a little and pause; each frame has a budget of instructions, so even a long program never freezes the game. Time-taking orders like move or grab start, wait for completion, and only then advance to the next line. The execution state itself can be saved, so stopping midway and resuming later is ordinary. This exhibit also holds an instruction list and an execution pointer, advancing in the same pattern, one order at a time.", ko: "Colobot의 로봇은 쓰인 프로그램을 그대로 실행해 움직입니다. 그 인터프리터는 조금씩 진행하다 멈출 수 있는 스택 기계로, 프레임마다 실행 명령 수에 예산이 있어 긴 프로그램이라도 게임이 멈추지 않습니다. move나 grab 같은 시간이 걸리는 명령은 시작하면 완료를 기다리고, 끝나고 나서 다음 줄로 진행합니다. 실행 상태 자체를 저장할 수 있어 중간에 멈췄다가 이어서 재개하는 것이 당연히 됩니다. 이 전시도 명령 목록과 실행 포인터를 가지고 같은 형태로 한 명령씩 진행합니다.", es: "Los robots de Colobot se mueven ejecutando programas escritos tal cual. Su intérprete es una máquina de pila que puede avanzar un poco y pausar; cada fotograma tiene un presupuesto de instrucciones, así que ni un programa largo congela el juego. Órdenes que llevan tiempo, como move o grab, empiezan, esperan a terminar y solo entonces pasan a la línea siguiente. El propio estado de ejecución se puede guardar, así que parar a mitad y reanudar después es algo ordinario. Esta exhibición también guarda una lista de instrucciones y un puntero de ejecución, avanzando con el mismo patrón, orden a orden.", fr: "Les robots de Colobot bougent en exécutant des programmes écrits tels quels. Son interpréteur est une machine à pile qui peut avancer un peu puis pauser ; chaque image a un budget d’instructions, donc même un long programme ne fige jamais le jeu. Les ordres qui prennent du temps, comme move ou grab, démarrent, attendent la fin, puis seulement passent à la ligne suivante. L’état d’exécution lui-même peut être sauvegardé : s’arrêter au milieu et reprendre plus tard est ordinaire. Cette pièce garde aussi une liste d’instructions et un pointeur d’exécution, avançant selon le même schéma, ordre par ordre.", zh: "Colobot 中的机器人靠原样执行写好的程序来移动。其解释器是一台可以走一点就停的栈机器；每一帧都有指令预算，所以再长的程序也不会让游戏卡住。move、grab 这类耗时指令会先启动、等待完成，然后才进入下一行。执行状态本身可以保存，因此中途停下、之后续行是理所当然的。本展品同样保存指令列表与执行指针，以同样的模式逐条推进。", pt: "Os robôs de Colobot movem-se executando programas escritos tal como estão. Seu interpretador é uma máquina de pilha que pode avançar um pouco e pausar; cada quadro tem um orçamento de instruções, então nem um programa longo congela o jogo. Ordens demoradas como move ou grab começam, esperam terminar e só então avançam para a linha seguinte. O próprio estado de execução pode ser salvo, então parar no meio e retomar depois é algo comum. Esta exibição também guarda uma lista de instruções e um ponteiro de execução, avançando no mesmo padrão, ordem a ordem.", de: "Die Roboter in Colobot bewegen sich, indem sie geschriebene Programme unverändert ausführen. Sein Interpreter ist eine Stapelmaschine, die ein Stück vorrücken und pausieren kann; jedes Bild hat ein Befehlsbudget, sodass selbst ein langes Programm das Spiel nie einfriert. Zeitraubende Befehle wie move oder grab starten, warten auf Abschluss und rücken erst dann zur nächsten Zeile vor. Der Ausführungszustand selbst lässt sich speichern — mitten drin anhalten und später fortsetzen ist normal. Auch dieses Exponat hält eine Befehlsliste und einen Ausführungszeiger und rückt im selben Muster Befehl für Befehl vor." },
+  ex26applies: { ja: "ARCADEの観戦AI・自動デモ・リプレイの設計源。命令予算つきの協調実行と、実行状態ごと保存する型。", en: "The design source for ARCADE spectate AI, auto demos and replays — cooperative execution with an instruction budget, and saving the execution state itself.", ko: "ARCADE 관전 AI·자동 데모·리플레이의 설계 원천입니다. 명령 예산이 있는 협조 실행과 실행 상태째로 저장하는 형태입니다.", es: "La fuente de diseño de la IA espectadora, las demos automáticas y las repeticiones de ARCADE: ejecución cooperativa con presupuesto de instrucciones y guardado del propio estado de ejecución.", fr: "La source de conception de l’IA spectatrice, des démos automatiques et des replays d’ARCADE — exécution coopérative avec budget d’instructions, et sauvegarde de l’état d’exécution lui-même.", zh: "ARCADE 观战AI、自动演示与回放的设计源头——带指令预算的协作式执行，以及连执行状态一并保存的模式。", pt: "A fonte de design da IA espectadora, das demos automáticas e dos replays da ARCADE — execução cooperativa com orçamento de instruções e salvamento do próprio estado de execução.", de: "Die Designquelle für ARCADEs Zuschauer-KI, Auto-Demos und Replays — kooperative Ausführung mit Befehlsbudget und Speichern des Ausführungszustands selbst." },
+  ex26src: { ja: "出典: Colobot（Epsitec, 2001）— Game Source 学習 #126（colobot-source）", en: "Source: Colobot (Epsitec, 2001) — Game Source study #126 (colobot-source)", ko: "출처: Colobot(Epsitec, 2001) — Game Source 학습 #126(colobot-source)", es: "Fuente: Colobot (Epsitec, 2001) — Estudio Game Source n.º 126 (colobot-source)", fr: "Source : Colobot (Epsitec, 2001) — étude Game Source n° 126 (colobot-source)", zh: "出处：Colobot（Epsitec, 2001）— Game Source 学习 #126（colobot-source）", pt: "Fonte: Colobot (Epsitec, 2001) — Estudo Game Source nº 126 (colobot-source)", de: "Quelle: Colobot (Epsitec, 2001) — Game-Source-Studie Nr. 126 (colobot-source)" },
+  ex27name: { ja: "判定は拍の分数で決まる", en: "Judgement Decided by Fractions of a Beat", ko: "판정은 박의 분수로 정해진다", es: "El juicio se decide por fracciones de compás", fr: "Le jugement se décide en fractions de temps", zh: "判定由拍的分数决定", pt: "O julgamento decide-se por frações de batida", de: "Wertung als Bruchteil eines Schlags" },
+  ex27hint: { ja: "ノートが自動で演奏されます。レーンをタップすると自分でも叩けます。ボタンでテンポが変わり、判定の窓も一緒に変わります", en: "Notes are played automatically. Tap a lane to hit notes yourself; the button changes the tempo, and the judgement window changes with it.", ko: "노트가 자동으로 연주됩니다. 레인을 탭하면 직접 칠 수도 있습니다. 버튼으로 템포가 바뀌고 판정 창도 함께 바뀝니다.", es: "Las notas se tocan solas. Toca un carril para golpearlas tú; el botón cambia el tempo y la ventana de juicio cambia con él.", fr: "Les notes se jouent toutes seules. Touchez une voie pour les frapper vous-même ; le bouton change le tempo, et la fenêtre de jugement change avec lui.", zh: "音符会自动演奏。点按轨道可亲自敲击；按钮改变速度，判定窗口也会随之变化。", pt: "As notas tocam sozinhas. Toque uma pista para batê-las você mesmo; o botão muda o andamento e a janela de julgamento muda junto.", de: "Noten spielen sich von selbst. Tippe auf eine Spur, um sie selbst zu treffen; der Knopf ändert das Tempo, und das Wertungsfenster ändert sich mit." },
+  ex27why: { ja: "Frets on Fire の判定窓は、ミリ秒の固定値ではない。早い側も遅い側も「1拍の約2/7」と拍の分数で定義され、BPM が変われば窓も比例して変わる。速い曲では厳しく、遅い曲では広く——厳しさは時間ではなく音楽的な距離で決まる。時刻の正本もゲーム側の時計ではなく音楽の再生位置で、処理落ちしても譜面と音楽は原理的にずれない。採点は1ノート50点に連続成功の段倍率を掛け、ミスでは自分のパートの音だけが消える。この展示も拍から窓を逆算し、再生位置を時刻の正本にしている。", en: "In Frets on Fire the judgement window is not a fixed number of milliseconds. Both the early and late sides are defined as a fraction of a beat — about 2/7 of one beat — so when the BPM changes, the window scales with it. Fast songs are stricter, slow songs wider: strictness is defined by musical distance, not time. The source of truth for time is also the music playback position, not a game-side clock, so even if rendering drops frames, chart and music cannot drift apart in principle. Scoring is 50 points per note times a streak multiplier tier, and a miss silences only your own part. This exhibit also derives its window from the beat and treats the playback position as the clock.", ko: "Frets on Fire의 판정 창은 밀리초 고정값이 아닙니다. 빠른 쪽도 늦은 쪽도 1박의 약 2/7이라는 박의 분수로 정의되어, BPM이 바뀌면 창도 비례해 바뀝니다. 빠른 곡에서는 엄격하고 느린 곡에서는 넓게 — 엄격함은 시간이 아니라 음악적 거리로 정해집니다. 시간의 정본도 게임 쪽 시계가 아니라 음악 재생 위치라서, 처리가 떨어져도 악보와 음악은 원리적으로 어긋나지 않습니다. 채점은 노트당 50점에 연속 성공의 단 배율을 곱하고, 실수하면 자기 파트의 소리만 사라집니다. 이 전시도 박에서 창을 역산하고 재생 위치를 시간의 정본으로 삼습니다.", es: "En Frets on Fire la ventana de juicio no es un número fijo de milisegundos. Tanto el lado temprano como el tardío se definen como fracción de un compás —cerca de 2/7 de un tiempo—, así que si cambia el BPM, la ventana escala con él. Las canciones rápidas son más estrictas y las lentas más amplias: la exigencia se define por distancia musical, no por tiempo. La fuente de verdad del tiempo también es la posición de reproducción de la música, no un reloj del juego, así que aunque caigan fotogramas,la partitura y la música no pueden desincronizarse en principio. La puntuación es 50 puntos por nota por un multiplicador por racha, y un fallo silencia solo tu parte. Esta exhibición también deriva su ventana del compás y trata la posición de reproducción como el reloj.", fr: "Dans Frets on Fire, la fenêtre de jugement n’est pas un nombre fixe de millisecondes. Le côté tôt comme le côté tard se définissent comme une fraction d’un temps — environ 2/7 d’un temps — donc si le BPM change, la fenêtre change d’échelle avec lui. Les morceaux rapides sont plus stricts, les lents plus larges : la rigueur se définit par la distance musicale, pas par le temps. La source de vérité du temps est aussi la position de lecture de la musique, pas une horloge côté jeu, donc même si des images sautent, la partition et la musique ne peuvent en principe pas se désynchroniser. Le score vaut 50 points par note fois un palier de multiplicateur de série, et un raté ne coupe que votre propre partie. Cette pièce dérive aussi sa fenêtre du temps et traite la position de lecture comme l’horloge.", zh: "在 Frets on Fire 中，判定窗口不是固定的毫秒数。偏早与偏晚两侧都定义为一拍的分数——约为一拍的 2/7——因此 BPM 变化时窗口也随之缩放。快歌更严、慢歌更宽：严格程度由音乐距离而非时间定义。时间的正本也是音乐的播放位置，而非游戏侧时钟，所以即使掉帧，谱面与音乐原则上也不会错位。计分是每音符 50 分乘以连击倍率档位，失误时只有自己的声部会静音。本展品同样从拍推导窗口，并把播放位置当作时钟。", pt: "Em Frets on Fire, a janela de julgamento não é um número fixo de milissegundos. Tanto o lado cedo quanto o tardio são definidos como fração de uma batida — cerca de 2/7 de uma batida — então, quando o BPM muda, a janela escala junto. Músicas rápidas são mais rígidas, lentas mais largas: o rigor define-se por distância musical, não por tempo. A fonte da verdade do tempo também é a posição de reprodução da música, não um relógio do jogo, então mesmo caindo quadros, a partitura e a música não podem dessincronizar em princípio. A pontuação é 50 pontos por nota vezes um multiplicador de sequência, e um erro silencia só a sua parte. Esta exibição também deriva sua janela da batida e trata a posição de reprodução como o relógio.", de: "In Frets on Fire ist das Wertungsfenster keine feste Millisekundenzahl. Sowohl die frühe als auch die späte Seite sind als Bruchteil eines Schlags definiert — etwa 2/7 eines Schlags —, sodass das Fenster mit der BPM mitskaliert. Schnelle Songs sind strenger, langsame großzügiger: Strenge wird durch musikalische Distanz definiert, nicht durch Zeit. Die Zeitwahrheit ist auch die Abspielposition der Musik, nicht eine spielseitige Uhr, sodass selbst bei Bildaussetzern Chart und Musik prinzipiell nicht auseinanderlaufen. Punkte gibt es 50 pro Note mal Streak-Stufe, und ein Fehler stummschaltet nur die eigene Stimme. Auch dieses Exponat leitet sein Fenster vom Schlag ab und behandelt die Abspielposition als Uhr." },
+  ex27applies: { ja: "ARCADEのリズム系タイトルとタイピングレースの設計源。判定窓は拍の分数＋ミリ秒の上下限、時刻の正本は再生位置、という型。", en: "The design source for ARCADE rhythm titles and Typing Race — judgement windows as a fraction of a beat with millisecond clamps, and the playback position as the clock.", ko: "ARCADE 리듬 계열 타이틀과 타이핑 레이스의 설계 원천입니다. 판정 창은 박의 분수 + 밀리초 상하한, 시간의 정본은 재생 위치라는 형태입니다.", es: "La fuente de diseño de los títulos de ritmo de ARCADE y de Typing Race: ventanas de juicio como fracción de compás con límites en milisegundos, y la posición de reproducción como reloj.", fr: "La source de conception des titres de rythme d’ARCADE et de Typing Race — fenêtres de jugement en fraction de temps avec bornes en millisecondes, et la position de lecture comme horloge.", zh: "ARCADE 节奏类作品与打字竞速的设计源头——判定窗口用拍的分数加毫秒上下限，播放位置作为时钟。", pt: "A fonte de design dos títulos de ritmo da ARCADE e da Corrida de Digitação — janelas de julgamento como fração de batida com limites em milissegundos, e a posição de reprodução como relógio.", de: "Die Designquelle für ARCADEs Rhythmus-Titel und Typing Race — Wertungsfenster als Bruchteil eines Schlags mit Millisekunden-Grenzen, und die Abspielposition als Uhr." },
+  ex27src: { ja: "出典: Frets on Fire（Unreal Voodoo, 2006）— Game Source 学習 #162（fretsonfire-code-r186）", en: "Source: Frets on Fire (Unreal Voodoo, 2006) — Game Source study #162 (fretsonfire-code-r186)", ko: "출처: Frets on Fire(Unreal Voodoo, 2006) — Game Source 학습 #162(fretsonfire-code-r186)", es: "Fuente: Frets on Fire (Unreal Voodoo, 2006) — Estudio Game Source n.º 162 (fretsonfire-code-r186)", fr: "Source : Frets on Fire (Unreal Voodoo, 2006) — étude Game Source n° 162 (fretsonfire-code-r186)", zh: "出处：Frets on Fire（Unreal Voodoo, 2006）— Game Source 学习 #162（fretsonfire-code-r186）", pt: "Fonte: Frets on Fire (Unreal Voodoo, 2006) — Estudo Game Source nº 162 (fretsonfire-code-r186)", de: "Quelle: Frets on Fire (Unreal Voodoo, 2006) — Game-Source-Studie Nr. 162 (fretsonfire-code-r186)" },
+  newCrateLevel: { ja: "別の部屋", en: "New room", ko: "다른 방", es: "Nueva sala", fr: "Nouvelle salle", zh: "换一间房", pt: "Nova sala", de: "Neuer Raum" },
+  newTiltCourse: { ja: "別のコース", en: "New course", ko: "다른 코스", es: "Nuevo recorrido", fr: "Nouveau parcours", zh: "换一条路线", pt: "Novo percurso", de: "Neuer Kurs" },
+  newPolyBoard: { ja: "別の盤面", en: "New board", ko: "다른 보드", es: "Nuevo tablero", fr: "Nouveau plateau", zh: "换一盘", pt: "Novo tabuleiro", de: "Neues Brett" },
+  ex28name: { ja: "箱を押す先読みと色の算術", en: "Push Lookahead & Colour Arithmetic", ko: "상자 밀기 선읽기와 색 산술", es: "Empuje con anticipación y aritmética de colores", fr: "Poussée anticipée et arithmétique des couleurs", zh: "推箱预读与颜色算术", pt: "Antecipação de empurrão e aritmética de cores", de: "Schiebe-Vorausblick & Farb-Arithmetik" },
+  ex28hint: { ja: "盤をタップすると1手進みます。虫が箱を押してゴールへ運びます", en: "Tap the board to advance one move. The bug pushes crates onto the goals.", ko: "보드를 탭하면 한 수 진행됩니다. 벌레가 상자를 밀어 목표에 올려놓습니다.", es: "Toca el tablero para avanzar un movimiento. El insecto empuja las cajas hasta las metas.", fr: "Touchez le plateau pour avancer d'un coup. L'insecte pousse les caisses sur les buts.", zh: "点按棋盘可前进一步。小虫会把箱子推到目标上。", pt: "Toque o tabuleiro para avançar um movimento. O inseto empurra as caixas até os alvos.", de: "Tippe aufs Feld für einen Zug. Der Käfer schiebt Kisten auf die Ziele." },
+  ex28why: { ja: "Berusky の移動判定は、進む方向の3マス先まで全部読んでから、行先の種類で分岐する。先読みの深さがそのまま「何個まで押せるか」になる。鍵と扉と虫の色合わせは対応表でなく番号の引き算1回で決まる。ルールを足すことは、分岐を1つ足すことと同義になる。", en: "Berusky reads all three cells ahead in the direction of movement before branching on what lies at the destination. The lookahead depth itself becomes how many crates can be pushed. Colour matching between keys, doors and bugs is not a lookup table but a single subtraction of numbers. Adding a rule means adding one branch.", ko: "Berusky의 이동 판정은 이동 방향으로 3칸 앞까지 모두 읽은 뒤 목적지의 종류로 분기합니다. 선읽기 깊이 자체가 몇 개까지 밀 수 있는지가 됩니다. 열쇠와 문과 벌레의 색 맞춤은 대응표가 아니라 숫자의 뺄셈 한 번으로 결정됩니다. 규칙을 더하는 것은 분기를 하나 더하는 것과 같습니다.", es: "Berusky lee las tres casillas por delante en la dirección del movimiento antes de ramificar según lo que haya en el destino. La profundidad de anticipación se convierte en cuántas cajas se pueden empujar. La coincidencia de colores entre llaves, puertas e insectos no es una tabla, sino una sola resta de números. Añadir una regla significa añadir una rama.", fr: "Berusky lit les trois cases devant lui dans la direction du mouvement avant de brancher selon ce qui se trouve à destination. La profondeur d'anticipation devient elle-même le nombre de caisses que l'on peut pousser. L'accord des couleurs entre clés, portes et insectes n'est pas une table, mais une seule soustraction de nombres. Ajouter une règle, c'est ajouter une branche.", zh: "Berusky 会先读完移动方向前方三格的全部内容，再按目的地类型分支。预读深度本身就决定了能推几个箱子。钥匙、门与小虫的颜色匹配不是查表，而是数字的一次减法。增加一条规则，就等于增加一个分支。", pt: "Berusky lê todas as três casas à frente na direção do movimento antes de ramificar conforme o que há no destino. A profundidade da antecipação se torna quantas caixas podem ser empurradas. A combinação de cores entre chaves, portas e insetos não é uma tabela, mas uma única subtração de números. Adicionar uma regra significa adicionar um ramo.", de: "Berusky liest alle drei Felder in Bewegungsrichtung voraus, bevor es nach dem Ziel verzweigt. Die Vorausblick-Tiefe selbst wird dazu, wie viele Kisten geschoben werden können. Der Farbabgleich zwischen Schlüsseln, Türen und Käfern ist keine Tabelle, sondern eine einzige Subtraktion von Zahlen. Eine Regel hinzuzufügen heißt, einen Zweig hinzuzufügen." },
+  ex28applies: { ja: "倉庫番とグリッド系パズル全般の移動判定の型。押せる個数や色の対応を、物理エンジンでなく先読みと算術で表す設計。", en: "The movement-test pattern for Sokoban and grid puzzles in general: how many can be pushed, and colour matching, expressed by lookahead and arithmetic rather than a physics engine.", ko: "소코반과 그리드 퍼즐 전반의 이동 판정 패턴입니다. 밀 수 있는 개수와 색 대응을 물리 엔진이 아니라 선읽기와 산술로 표현하는 설계입니다.", es: "El patrón de prueba de movimiento para Sokoban y los puzles de cuadrícula en general: cuántos se pueden empujar y la coincidencia de colores, expresados con anticipación y aritmética en lugar de un motor físico.", fr: "Le modèle de test de mouvement pour Sokoban et les puzzles de grille en général : combien on peut pousser, et l'accord des couleurs, exprimés par anticipation et arithmétique plutôt que par un moteur physique.", zh: "推箱子与网格类谜题通用的移动判定模式：能推几个、颜色如何匹配，都用预读与算术表达，而不是物理引擎。", pt: "O padrão de teste de movimento para Sokoban e quebra-cabeças de grade em geral: quantos podem ser empurrados e a combinação de cores, expressos por antecipação e aritmética, não por um motor físico.", de: "Das Bewegungsprüf-Muster für Sokoban und Gitterpuzzles allgemein: Wie viele geschoben werden können und der Farbabgleich werden durch Vorausblick und Arithmetik ausgedrückt, nicht durch eine Physik-Engine." },
+  ex28src: { ja: "出典: Berusky 1.7（AnakreoN／Martin Stransky）— Game Source 学習 #105（berusky-1.7）", en: "Source: Berusky 1.7 (AnakreoN / Martin Stransky) — Game Source study #105 (berusky-1.7)", ko: "출처: Berusky 1.7(AnakreoN／Martin Stransky) — Game Source 학습 #105(berusky-1.7)", es: "Fuente: Berusky 1.7 (AnakreoN / Martin Stransky) — Estudio Game Source n.º 105 (berusky-1.7)", fr: "Source : Berusky 1.7 (AnakreoN / Martin Stransky) — étude Game Source n° 105 (berusky-1.7)", zh: "出处：Berusky 1.7（AnakreoN／Martin Stransky）— Game Source 学习 #105（berusky-1.7）", pt: "Fonte: Berusky 1.7 (AnakreoN / Martin Stransky) — Estudo Game Source nº 105 (berusky-1.7)", de: "Quelle: Berusky 1.7 (AnakreoN / Martin Stransky) — Game-Source-Studie Nr. 105 (berusky-1.7)" },
+  ex29name: { ja: "床を傾けて重力を回す", en: "Tilting the Floor, Rotating Gravity", ko: "바닥을 기울여 중력을 돌리기", es: "Inclinar el suelo y girar la gravedad", fr: "Incliner le sol, faire tourner la gravité", zh: "倾斜地板，旋转重力", pt: "Inclinar o chão e girar a gravidade", de: "Den Boden kippen, die Schwerkraft drehen" },
+  ex29hint: { ja: "盤をタップするとその方向へ床が傾きます。コインを集めるとゴールが開きます", en: "Tap the board to tilt the floor that way. Collect the coins and the goal opens.", ko: "보드를 탭하면 그쪽으로 바닥이 기울어집니다. 코인을 모으면 목표가 열립니다.", es: "Toca el tablero para inclinar el suelo hacia ahí. Recoge las monedas y la meta se abre.", fr: "Touchez le plateau pour incliner le sol dans cette direction. Ramassez les pièces et le but s'ouvre.", zh: "点按棋盘可让地板朝那个方向倾斜。集齐金币后目标就会打开。", pt: "Toque o tabuleiro para inclinar o chão naquela direção. Colete as moedas e o alvo se abre.", de: "Tippe aufs Feld, um den Boden dorthin zu kippen. Sammle die Münzen, und das Ziel öffnet sich." },
+  ex29why: { ja: "Neverball ではプレイヤーはボールを触らない。操作するのは床の傾きだけで、重力ベクトルを回してボールへ渡す。床そのものは動かさず力だけを回すから、見た目の傾きと物理が一致する。ゴールは最初は閉じていて、決められた数のコインを集めた瞬間に開く。", en: "In Neverball the player never touches the ball. You control only the floor's tilt, rotating the gravity vector and handing it to the ball. The floor itself never moves — only the force rotates — so the visible tilt and the physics agree. The goal starts closed and opens the moment the required number of coins is collected.", ko: "Neverball에서는 플레이어가 공을 만지지 않습니다. 조작하는 것은 바닥의 기울기뿐이며, 중력 벡터를 돌려 공에 전달합니다. 바닥 자체는 움직이지 않고 힘만 회전하므로 보이는 기울기와 물리가 일치합니다. 목표는 처음에는 닫혀 있다가 정해진 수의 코인을 모은 순간 열립니다.", es: "En Neverball el jugador nunca toca la bola. Solo controlas la inclinación del suelo, girando el vector de gravedad y entregándoselo a la bola. El suelo en sí nunca se mueve — solo gira la fuerza — así que la inclinación visible y la física coinciden. La meta empieza cerrada y se abre en el momento en que se recoge el número requerido de monedas.", fr: "Dans Neverball, le joueur ne touche jamais la balle. Vous ne contrôlez que l'inclinaison du sol, en faisant tourner le vecteur de gravité pour le transmettre à la balle. Le sol lui-même ne bouge jamais — seule la force tourne — donc l'inclinaison visible et la physique concordent. Le but commence fermé et s'ouvre au moment où le nombre requis de pièces est ramassé.", zh: "在 Neverball 中，玩家从不触碰球。你只控制地板的倾斜，旋转重力向量并把它交给球。地板本身不动——只有力在旋转——所以看得见的倾斜与物理是一致的。目标起初是关闭的，在集齐规定数量金币的那一刻打开。", pt: "Em Neverball, o jogador nunca toca a bola. Você controla apenas a inclinação do chão, girando o vetor da gravidade e entregando-o à bola. O chão em si nunca se move — só a força gira — então a inclinação visível e a física concordam. O alvo começa fechado e abre no momento em que o número necessário de moedas é coletado.", de: "In Neverball berührt der Spieler den Ball nie. Du steuerst nur die Neigung des Bodens, drehst den Schwerkraftvektor und übergibst ihn dem Ball. Der Boden selbst bewegt sich nie — nur die Kraft dreht sich — also stimmen sichtbare Neigung und Physik überein. Das Ziel beginnt geschlossen und öffnet sich in dem Moment, in dem die nötige Zahl Münzen gesammelt ist." },
+  ex29applies: { ja: "Patapin と Holes の傾き・転がりの物理、コインで開くゴールの会計。入力を物体でなく力へ効かせる設計。", en: "The tilt-and-roll physics of Patapin and Holes, and goal accounting that opens with coins: input acting on a force, not on the object.", ko: "Patapin과 Holes의 기울기와 구르기 물리, 코인으로 열리는 목표의 회계입니다. 입력이 물체가 아니라 힘에 작용하는 설계입니다.", es: "La física de inclinación y rodadura de Patapin y Holes, y la contabilidad de metas que se abren con monedas: la entrada actúa sobre una fuerza, no sobre el objeto.", fr: "La physique d'inclinaison et de roulement de Patapin et Holes, et la comptabilité des buts qui s'ouvrent avec des pièces : l'entrée agit sur une force, pas sur l'objet.", zh: "Patapin 与 Holes 的倾斜与滚动物理，以及用金币打开目标的计数方式：让输入作用于力，而不是物体。", pt: "A física de inclinação e rolamento de Patapin e Holes, e a contagem de alvos que se abrem com moedas: a entrada age sobre uma força, não sobre o objeto.", de: "Die Kipp- und Rollphysik von Patapin und Holes und die Zielbuchhaltung, die sich mit Münzen öffnet: Eingabe wirkt auf eine Kraft, nicht auf das Objekt." },
+  ex29src: { ja: "出典: Neverball 1.6.0（Robert Kooimaほか）— Game Source 学習 #245（neverball-1.6.0）", en: "Source: Neverball 1.6.0 (Robert Kooima et al.) — Game Source study #245 (neverball-1.6.0)", ko: "출처: Neverball 1.6.0(Robert Kooima 외) — Game Source 학습 #245(neverball-1.6.0)", es: "Fuente: Neverball 1.6.0 (Robert Kooima y otros) — Estudio Game Source n.º 245 (neverball-1.6.0)", fr: "Source : Neverball 1.6.0 (Robert Kooima et al.) — étude Game Source n° 245 (neverball-1.6.0)", zh: "出处：Neverball 1.6.0（Robert Kooima 等）— Game Source 学习 #245（neverball-1.6.0）", pt: "Fonte: Neverball 1.6.0 (Robert Kooima e outros) — Estudo Game Source nº 245 (neverball-1.6.0)", de: "Quelle: Neverball 1.6.0 (Robert Kooima u. a.) — Game-Source-Studie Nr. 245 (neverball-1.6.0)" },
+  ex30name: { ja: "角で触れ、辺で触れるな", en: "Touch at Corners, Never at Edges", ko: "모서리로 닿고, 변으로는 닿지 마라", es: "Toca en las esquinas, nunca en los lados", fr: "Toucher par les coins, jamais par les côtés", zh: "角相连，边不连", pt: "Encoste nos cantos, nunca nas bordas", de: "An Ecken berühren, nie an Kanten" },
+  ex30hint: { ja: "盤をタップすると次のピースが置かれます。自分の色とは角でだけつながります", en: "Tap the board to place the next piece. It may join its own colour only at corners.", ko: "보드를 탭하면 다음 피스가 놓입니다. 자기 색과는 모서리로만 이어집니다.", es: "Toca el tablero para colocar la siguiente pieza. Solo puede unirse a su propio color por las esquinas.", fr: "Touchez le plateau pour placer la pièce suivante. Elle ne peut rejoindre sa propre couleur que par les coins.", zh: "点按棋盘可放置下一块。它只能在角上与自己的颜色相连。", pt: "Toque o tabuleiro para colocar a próxima peça. Ela só pode se juntar à sua própria cor pelos cantos.", de: "Tippe aufs Feld, um das nächste Teil zu legen. Es darf seine eigene Farbe nur an Ecken berühren." },
+  ex30why: { ja: "Pentobi の盤は、占有だけでなく色ごとに「辺で接して置けないマス」と「角で接して置けるマス」を増分で持ち続ける。ピースを1つ置くたびに、その近傍だけを更新する。角で触れよ・辺で触れるなという2行のルールが、判定コードでなく盤の状態そのものになる。", en: "Pentobi's board keeps, per colour, not only occupancy but also the cells forbidden by edge contact and the cells allowed by corner contact, updated incrementally. Each placement updates only its own neighbourhood. The two-line rule — touch at corners, never at edges — becomes the board's state itself, not test code.", ko: "Pentobi의 보드는 색마다 점유뿐 아니라 변 접촉으로 놓을 수 없는 칸과 모서리 접촉으로 놓을 수 있는 칸을 증분으로 계속 유지합니다. 피스를 하나 놓을 때마다 그 주변만 업데이트합니다. 모서리로 닿고 변으로는 닿지 말라는 두 줄의 규칙이 판정 코드가 아니라 보드의 상태 자체가 됩니다.", es: "El tablero de Pentobi mantiene, por color, no solo la ocupación, sino también las casillas prohibidas por contacto lateral y las permitidas por contacto en esquina, actualizadas de forma incremental. Cada colocación actualiza solo su vecindad. La regla de dos líneas — toca en las esquinas, nunca en los lados — se convierte en el propio estado del tablero, no en código de prueba.", fr: "Le plateau de Pentobi conserve, par couleur, non seulement l'occupation, mais aussi les cases interdites par contact latéral et celles permises par contact en coin, mises à jour de façon incrémentale. Chaque pose ne met à jour que son voisinage. La règle en deux lignes — toucher par les coins, jamais par les côtés — devient l'état même du plateau, pas du code de test.", zh: "Pentobi 的棋盘按颜色维护的不仅是占用，还有因边接触而禁放的格子与因角接触而可放的格子，并以增量方式更新。每次放置只更新其邻域。“角相连、边不连”这两行规则，成为了棋盘状态本身，而不是判定代码。", pt: "O tabuleiro de Pentobi mantém, por cor, não só a ocupação, mas também as casas proibidas por contato lateral e as permitidas por contato de canto, atualizadas de forma incremental. Cada colocação atualiza apenas sua vizinhança. A regra de duas linhas — encoste nos cantos, nunca nas bordas — se torna o próprio estado do tabuleiro, não código de teste.", de: "Pentobis Brett hält pro Farbe nicht nur die Belegung, sondern auch die durch Kantenkontakt verbotenen und die durch Eckenberührung erlaubten Felder, inkrementell aktualisiert. Jede Platzierung aktualisiert nur ihre eigene Nachbarschaft. Die Zwei-Zeilen-Regel — an Ecken berühren, nie an Kanten — wird zum Zustand des Bretts selbst, nicht zu Prüfcode." },
+  ex30applies: { ja: "ボード系タイトルの合法手表示とAIの着手生成を、同じ2枚の地図から賄う設計。置ける場所の予告そのもの。", en: "A design where board titles' legal-move display and AI move generation are both served from the same two maps — a preview of where pieces can go.", ko: "보드 타이틀의 합법수 표시와 AI 착수 생성을 같은 두 장의 지도에서 공급하는 설계입니다. 놓을 수 있는 장소의 예고 그 자체입니다.", es: "Un diseño donde la visualización de jugadas legales y la generación de movimientos de la IA se sirven de los mismos dos mapas: una vista previa de dónde pueden ir las piezas.", fr: "Un design où l'affichage des coups légaux et la génération de coups de l'IA sont servis par les mêmes deux cartes — un aperçu de là où les pièces peuvent aller.", zh: "让棋盘类作品的合法着法显示与 AI 着法生成都来自同样两张地图的设计——也就是可放置位置的预告本身。", pt: "Um design em que a exibição de jogadas legais e a geração de lances da IA vêm dos mesmos dois mapas — uma prévia de onde as peças podem ir.", de: "Ein Design, bei dem die Anzeige legaler Züge und die Zugerzeugung der KI aus denselben zwei Karten gespeist werden — eine Vorschau darauf, wo Teile hingehen können." },
+  ex30src: { ja: "出典: Pentobi 19.1（Markus Enzenberger）— Game Source 学習 #270（pentobi-19.1）", en: "Source: Pentobi 19.1 (Markus Enzenberger) — Game Source study #270 (pentobi-19.1)", ko: "출처: Pentobi 19.1(Markus Enzenberger) — Game Source 학습 #270(pentobi-19.1)", es: "Fuente: Pentobi 19.1 (Markus Enzenberger) — Estudio Game Source n.º 270 (pentobi-19.1)", fr: "Source : Pentobi 19.1 (Markus Enzenberger) — étude Game Source n° 270 (pentobi-19.1)", zh: "出处：Pentobi 19.1（Markus Enzenberger）— Game Source 学习 #270（pentobi-19.1）", pt: "Fonte: Pentobi 19.1 (Markus Enzenberger) — Estudo Game Source nº 270 (pentobi-19.1)", de: "Quelle: Pentobi 19.1 (Markus Enzenberger) — Game-Source-Studie Nr. 270 (pentobi-19.1)" },
 };
 function S(k) { var a = STR[k]; return a ? (a[lang()] || a.en || a.ja) : k; }
 function mulberry32(seed) {
@@ -186244,6 +186301,618 @@ function makeTitans(canvas, seedInit) {
 }
 function titansSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeTitans(c, seed); for (var i = 0; i < 1200; i++) m.step(0.05); var s = m.state(); return s.spawned + ":" + s.kills + ":" + s.leaks + ":" + s.towers; }
 
+/* ---------- Exhibit 22: falling & rolling rocks (Rocks'n'Diamonds) ---------- */
+function makeRocks(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var COLS = 16, ROWS = 10, CS = 20;
+  var seed = seedInit, grid = [], px = 1, py = 1, gemsLeft = 0, collected = 0, caves = 0, falls = 0, acc = 0, target = null;
+  function gen() {
+    var rng = mulberry32(seed), x, y; grid = [];
+    for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
+      var v = (x === 0 || y === 0 || x === COLS - 1 || y === ROWS - 1) ? 4 : (rng() < 0.62 ? 1 : 0);
+      grid.push(v);
+    }
+    var spots = [];
+    for (y = 2; y < ROWS - 1; y++) for (x = 2; x < COLS - 1; x++) spots.push(y * COLS + x);
+    for (var i = spots.length - 1; i > 0; i--) { var j = (rng() * (i + 1)) | 0, tmp = spots[i]; spots[i] = spots[j]; spots[j] = tmp; }
+    for (i = 0; i < 7; i++) grid[spots[i]] = 3;
+    for (i = 7; i < 13; i++) grid[spots[i]] = 2;
+    grid[1 * COLS + 1] = 0; px = 1; py = 1; gemsLeft = 7; target = null;
+  }
+  function physics() {
+    var moved = true, guard = 0;
+    while (moved && guard++ < 4) {
+      moved = false;
+      for (var y = ROWS - 2; y >= 0; y--) for (var x = 0; x < COLS; x++) {
+        var i = y * COLS + x, v = grid[i];
+        if (v !== 2 && v !== 3) continue;
+        var below = grid[i + COLS];
+        if (below === 0 && !(x === px && y + 1 === py)) { grid[i + COLS] = v; grid[i] = 0; falls++; moved = true; continue; }
+        if (below === 2 || below === 3 || below === 4) {
+          var dirs = (x + y) % 2 ? [-1, 1] : [1, -1];
+          for (var d = 0; d < 2; d++) { var nx = x + dirs[d]; if (nx > 0 && nx < COLS - 1 && grid[y * COLS + nx] === 0 && grid[(y + 1) * COLS + nx] === 0 && !(nx === px && y === py)) { grid[y * COLS + nx] = v; grid[i] = 0; moved = true; break; } }
+        }
+      }
+    }
+  }
+  function bfs(tx, ty) {
+    var prev = {}, seen = {}, q = [[px, py]]; seen[py * COLS + px] = 1;
+    while (q.length) {
+      var cur = q.shift(), cx = cur[0], cy = cur[1];
+      if (cx === tx && cy === ty) { var path = [], k = ty * COLS + tx; while (k !== py * COLS + px) { path.push(k); k = prev[k]; } return path.reverse(); }
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (d) { var nx = cx + d[0], ny = cy + d[1]; if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) return; var kk = ny * COLS + nx; if (seen[kk]) return; var v = grid[kk]; if (v === 2 || v === 4) return; seen[kk] = 1; prev[kk] = cy * COLS + cx; q.push([nx, ny]); });
+    }
+    return null;
+  }
+  function nearestGem() {
+    var bd = 1e9, bg = null;
+    for (var i = 0; i < COLS * ROWS; i++) if (grid[i] === 3) { var d = Math.abs((i % COLS) - px) + Math.abs(((i / COLS) | 0) - py); if (d < bd) { bd = d; bg = i; } }
+    return bg;
+  }
+  function step(dt) {
+    acc += dt;
+    while (acc > 0.34) {
+      acc -= 0.34; physics();
+      var goal = target;
+      if (!goal) { var g = nearestGem(); goal = g === null ? null : [g % COLS, (g / COLS) | 0]; }
+      if (goal) {
+        var path = bfs(goal[0], goal[1]);
+        if (path && path.length) { var n = path[0], nx = n % COLS, ny = (n / COLS) | 0; if (grid[n] === 3) { collected++; gemsLeft--; } grid[n] = 0; px = nx; py = ny; if (target && nx === target[0] && ny === target[1]) target = null; }
+      }
+      physics();
+      if (gemsLeft <= 0) { caves++; seed = (seed * 1103515245 + 12345) % 100000; gen(); }
+    }
+  }
+  function draw() {
+    ctx.fillStyle = "#241a12"; ctx.fillRect(0, 0, 320, 200);
+    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
+      var v = grid[y * COLS + x], X = x * CS, Y = y * CS;
+      if (v === 4) { ctx.fillStyle = "#6b6f78"; ctx.fillRect(X, Y, CS, CS); }
+      else if (v === 1) { ctx.fillStyle = "#8a6844"; ctx.fillRect(X, Y, CS, CS); ctx.fillStyle = "rgba(0,0,0,0.18)"; ctx.fillRect(X + 3, Y + 5, 4, 3); ctx.fillRect(X + 12, Y + 12, 4, 3); }
+      else if (v === 2) { ctx.fillStyle = "#9aa0a8"; ctx.beginPath(); ctx.arc(X + 10, Y + 10, 8, 0, 7); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,0.35)"; ctx.beginPath(); ctx.arc(X + 7, Y + 7, 3, 0, 7); ctx.fill(); }
+      else if (v === 3) { ctx.fillStyle = "#39d0c4"; ctx.beginPath(); ctx.moveTo(X + 10, Y + 3); ctx.lineTo(X + 17, Y + 10); ctx.lineTo(X + 10, Y + 17); ctx.lineTo(X + 3, Y + 10); ctx.closePath(); ctx.fill(); }
+    }
+    ctx.fillStyle = "#ffd94d"; ctx.fillRect(px * CS + 4, py * CS + 4, 12, 12);
+    ctx.fillStyle = "#5a4310"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("D", px * CS + 10, py * CS + 14);
+    ctx.fillStyle = "rgba(10,16,28,0.72)"; ctx.fillRect(0, 0, 250, 15);
+    ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("GEMS " + collected + "  LEFT " + gemsLeft + "  FALLS " + falls + "  CAVES " + caves, 6, 11);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var cx = Math.min(COLS - 1, Math.max(0, ((e.clientX - r.left) / r.width * COLS) | 0));
+    var cy = Math.min(ROWS - 1, Math.max(0, ((e.clientY - r.top) / r.height * ROWS) | 0));
+    if (grid[cy * COLS + cx] !== 4 && grid[cy * COLS + cx] !== 2) target = [cx, cy];
+    touch("rocks");
+  });
+  gen();
+  return { step: step, draw: draw, newCave: function () { seed = (seed * 1103515245 + 12345) % 100000; gen(); touch("rocks"); },
+    state: function () { return { collected: collected, caves: caves, falls: falls, gemsLeft: gemsLeft, x: px, y: py }; } };
+}
+function rocksSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeRocks(c, seed); for (var i = 0; i < 1200; i++) m.step(0.05); var s = m.state(); return s.collected + ":" + s.caves + ":" + s.falls + ":" + s.gemsLeft; }
+
+/* ---------- Exhibit 23: alpha-beta search with ordering (GNU Chess) ---------- */
+var CH_VAL = { K: 0, Q: 900, R: 500, B: 320, N: 300, P: 100 };
+var CH_GLYPH = { K: "K", Q: "Q", R: "R", B: "B", N: "N", P: "P" };
+function chMoves(board, side) {
+  var moves = [];
+  function at(x, y) { return (x < 0 || y < 0 || x > 7 || y > 7) ? "X" : board[y * 8 + x]; }
+  function own(p) { return p && p !== "X" && ((side === "w" && p === p.toUpperCase()) || (side === "b" && p === p.toLowerCase())); }
+  function foe(p) { return p && p !== "X" && p !== "." && !own(p); }
+  for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) {
+    var p = board[y * 8 + x]; if (!own(p)) continue;
+    var up = p.toUpperCase(), i, nx, ny;
+    function add(tx, ty) { var q = at(tx, ty); if (q !== "X" && !own(q) && (q === "." || q.toUpperCase() !== "K")) moves.push({ fx: x, fy: y, tx: tx, ty: ty, cap: q === "." ? 0 : CH_VAL[q.toUpperCase()] }); }
+    if (up === "N") { [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(function (d) { add(x + d[0], y + d[1]); }); }
+    else if (up === "K") { for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) if (a || b) add(x + a, y + b); }
+    else if (up === "P") { var dir = side === "w" ? -1 : 1; if (at(x, y + dir) === ".") add(x, y + dir); [-1, 1].forEach(function (d) { var q = at(x + d, y + dir); if (foe(q) && q.toUpperCase() !== "K") add(x + d, y + dir); }); }
+    else {
+      var dirs = up === "R" ? [[1,0],[-1,0],[0,1],[0,-1]] : up === "B" ? [[1,1],[1,-1],[-1,1],[-1,-1]] : [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+      dirs.forEach(function (d) { nx = x; ny = y; for (i = 0; i < 7; i++) { nx += d[0]; ny += d[1]; var q = at(nx, ny); if (q === "X" || own(q)) break; add(nx, ny); if (q !== ".") break; } });
+    }
+  }
+  moves.sort(function (a, b2) { return b2.cap - a.cap; });
+  return moves;
+}
+function chEval(board) {
+  var s = 0;
+  for (var i = 0; i < 64; i++) { var p = board[i]; if (!p || p === ".") continue; var up = p.toUpperCase(), v = CH_VAL[up]; var cx = i % 8, cy = (i / 8) | 0; var centre = (3.5 - Math.abs(cx - 3.5)) + (3.5 - Math.abs(cy - 3.5)); v += Math.round(centre * 3); s += p === up ? v : -v; }
+  return s;
+}
+function chApply(board, m) { var nb = board.slice(); var p = nb[m.fy * 8 + m.fx]; if ((p === "P" && m.ty === 0) || (p === "p" && m.ty === 7)) p = p === "P" ? "Q" : "q"; nb[m.ty * 8 + m.tx] = p; nb[m.fy * 8 + m.fx] = "."; return nb; }
+function chSearch(board, side, depth, alpha, beta, ctr) {
+  ctr.n++;
+  if (depth === 0) return chEval(board) * (side === "w" ? 1 : -1);
+  var moves = chMoves(board, side);
+  if (!moves.length) return -10000 + (2 - depth);
+  var best = -1e9;
+  for (var i = 0; i < moves.length; i++) {
+    var sc = -chSearch(chApply(board, moves[i]), side === "w" ? "b" : "w", depth - 1, -beta, -alpha, ctr);
+    if (sc > best) best = sc;
+    if (best > alpha) alpha = best;
+    if (alpha >= beta) break;
+  }
+  return best;
+}
+function chBest(board, side, ctr) {
+  var moves = chMoves(board, side), best = null, bs = -1e9;
+  for (var i = 0; i < moves.length; i++) { var sc = -chSearch(chApply(board, moves[i]), side === "w" ? "b" : "w", 1, -1e9, 1e9, ctr); if (sc > bs) { bs = sc; best = moves[i]; } }
+  return { move: best, score: bs };
+}
+function makeSearch(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var START = "rn..k..r" + "p..q..p." + "........" + "........" + "........" + "........" + ".P..Q.P." + "RN..K..R";
+  var board = START.split(""), side = "w", movesMade = 0, captures = 0, nodes = 0, lastScore = 0, games = 0, acc = 0;
+  function playOne() {
+    var ctr = { n: 0 };
+    var r = chBest(board, side, ctr);
+    nodes = ctr.n;
+    if (!r.move) { games++; board = START.split(""); side = "w"; return; }
+    if (board[r.move.ty * 8 + r.move.tx] !== ".") captures++;
+    board = chApply(board, r.move); lastScore = r.score; side = side === "w" ? "b" : "w"; movesMade++;
+    if (movesMade >= 48) { games++; movesMade = 0; board = START.split(""); side = "w"; }
+  }
+  function step(dt) { acc += dt; while (acc > 0.7) { acc -= 0.7; playOne(); } }
+  function draw() {
+    for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) {
+      ctx.fillStyle = (x + y) % 2 ? "#7a9a5b" : "#ececd0"; ctx.fillRect(x * 32 + 32, y * 21 + 16, 32, 21);
+      var p = board[y * 8 + x];
+      if (p && p !== ".") { ctx.fillStyle = p === p.toUpperCase() ? "#ffffff" : "#1c1c22"; ctx.strokeStyle = "rgba(0,0,0,0.5)"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center"; ctx.fillText(CH_GLYPH[p.toUpperCase()], x * 32 + 48, y * 21 + 32); }
+    }
+    ctx.fillStyle = "#20242c"; ctx.fillRect(0, 0, 32, 200); ctx.fillRect(288, 0, 32, 200); ctx.fillRect(0, 0, 320, 16); ctx.fillRect(0, 184, 320, 16);
+    ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText((side === "w" ? "WHITE" : "BLACK") + "  SCORE " + lastScore + "  NODES " + nodes, 6, 11);
+    ctx.fillText("MOVES " + movesMade + "  CAPTURES " + captures + "  GAMES " + games, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function () { playOne(); touch("search"); });
+  return { step: step, draw: draw, searchMove: function () { playOne(); touch("search"); },
+    state: function () { return { moves: movesMade, captures: captures, nodes: nodes, games: games, score: lastScore }; } };
+}
+function searchSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeSearch(c, seed); for (var i = 0; i < 400; i++) m.step(0.05); var s = m.state(); return s.moves + ":" + s.captures + ":" + s.nodes + ":" + s.games; }
+
+/* ---------- Exhibit 24: solver-verified generation (Simon Tatham puzzles) ---------- */
+function svCount(grid, limit) {
+  function ok(idx, v) { var x = idx % 4, y = (idx / 4) | 0, i; for (i = 0; i < 4; i++) { if (grid[y * 4 + i] === v || grid[i * 4 + x] === v) return false; } var bx = (x / 2 | 0) * 2, by = (y / 2 | 0) * 2; for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) if (grid[(by + a) * 4 + bx + b] === v) return false; return true; }
+  var idx = grid.indexOf(0); if (idx < 0) return 1;
+  var total = 0;
+  for (var v = 1; v <= 4; v++) if (ok(idx, v)) { grid[idx] = v; total += svCount(grid, limit); grid[idx] = 0; if (total >= limit) return total; }
+  return total;
+}
+function svGenerate(seed) {
+  var rng = mulberry32(seed);
+  var full = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  function ok(idx, v) { var x = idx % 4, y = (idx / 4) | 0, i; for (i = 0; i < 4; i++) { if (full[y * 4 + i] === v || full[i * 4 + x] === v) return false; } var bx = (x / 2 | 0) * 2, by = (y / 2 | 0) * 2; for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) if (full[(by + a) * 4 + bx + b] === v) return false; return true; }
+  function fill(idx) { if (idx >= 16) return true; var cand = [1,2,3,4]; for (var i = 3; i > 0; i--) { var j = (rng() * (i + 1)) | 0, tmp = cand[i]; cand[i] = cand[j]; cand[j] = tmp; } for (var k = 0; k < 4; k++) if (ok(idx, cand[k])) { full[idx] = cand[k]; if (fill(idx + 1)) return true; full[idx] = 0; } return false; }
+  fill(0);
+  var puzzle = full.slice(), order = [];
+  for (var i = 0; i < 16; i++) order.push(i);
+  for (i = 15; i > 0; i--) { var j2 = (rng() * (i + 1)) | 0, t2 = order[i]; order[i] = order[j2]; order[j2] = t2; }
+  order.forEach(function (idx) { var keep = puzzle[idx]; puzzle[idx] = 0; if (svCount(puzzle.slice(), 2) !== 1) puzzle[idx] = keep; });
+  var clues = puzzle.filter(function (v) { return v > 0; }).length;
+  return { puzzle: puzzle, solution: full, clues: clues, solutions: svCount(puzzle.slice(), 2) };
+}
+function makeSolver(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var seed = seedInit, gen = svGenerate(seed), filled = 0, acc = 0, rounds = 0;
+  var empties = []; gen.puzzle.forEach(function (v, i) { if (!v) empties.push(i); });
+  function newPuzzle() { seed = (seed * 1103515245 + 12345) % 100000; gen = svGenerate(seed); filled = 0; empties = []; gen.puzzle.forEach(function (v, i) { if (!v) empties.push(i); }); }
+  function step(dt) { acc += dt; while (acc > 0.45) { acc -= 0.45; if (filled < empties.length) filled++; else { rounds++; newPuzzle(); } } }
+  function draw() {
+    ctx.fillStyle = "#f2ecd8"; ctx.fillRect(0, 0, 320, 200);
+    var CS = 40, OX = 80, OY = 14;
+    for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++) {
+      var i = y * 4 + x, X = OX + x * CS, Y = OY + y * CS;
+      ctx.fillStyle = ((x / 2 | 0) + (y / 2 | 0)) % 2 ? "#e4dcc2" : "#faf6e8"; ctx.fillRect(X, Y, CS, CS);
+      ctx.strokeStyle = "rgba(70,60,30,0.45)"; ctx.strokeRect(X + 0.5, Y + 0.5, CS - 1, CS - 1);
+      var given = gen.puzzle[i] > 0, shown = given ? gen.puzzle[i] : (empties.indexOf(i) < filled ? gen.solution[i] : 0);
+      if (shown) { ctx.fillStyle = given ? "#20242c" : "#2a6db0"; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(shown), X + 20, Y + 28); }
+    }
+    ctx.fillStyle = "rgba(20,24,32,0.88)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("CLUES " + gen.clues + "  SOLUTIONS " + gen.solutions + "  SOLVED " + filled + "/" + empties.length + "  ROUNDS " + rounds, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var cx = (((e.clientX - r.left) / r.width * 320) - 80) / 40 | 0, cy = (((e.clientY - r.top) / r.height * 200) - 14) / 40 | 0;
+    if (cx >= 0 && cy >= 0 && cx < 4 && cy < 4) { var idx = cy * 4 + cx, pos = empties.indexOf(idx); if (pos >= 0 && pos >= filled) filled = pos + 1; }
+    touch("solver");
+  });
+  return { step: step, draw: draw, newPuzzle: function () { newPuzzle(); touch("solver"); },
+    state: function () { return { clues: gen.clues, solutions: gen.solutions, filled: filled, rounds: rounds }; } };
+}
+
+/* ---------- BN-641 phase 9: tetra / bot / rhythm ---------- */
+var TETRA_COL = ["#20242c", "#7a4a21", "#c23b2e", "#e07b24", "#e8c832", "#3f9e4d", "#2a6db0", "#7a4fa3", "#8a8f98", "#f2f2f2"];
+function tetraGen(seed) {
+  var rnd = mulberry32(seed * 7919 + 25);
+  var tiles = [], y, x, i;
+  for (y = 0; y < 3; y++) for (x = 0; x < 3; x++) tiles.push({ e: [(rnd() * 10) | 0, (rnd() * 10) | 0, (rnd() * 10) | 0, (rnd() * 10) | 0], sol: y * 3 + x });
+  for (y = 0; y < 3; y++) for (x = 0; x < 2; x++) { var v = (rnd() * 10) | 0; tiles[y * 3 + x].e[1] = v; tiles[y * 3 + x + 1].e[3] = v; }
+  for (y = 0; y < 2; y++) for (x = 0; x < 3; x++) { var w = (rnd() * 10) | 0; tiles[y * 3 + x].e[2] = w; tiles[(y + 1) * 3 + x].e[0] = w; }
+  var order = tiles.map(function (t, i2) { return i2; });
+  for (i = order.length - 1; i > 0; i--) { var j = (rnd() * (i + 1)) | 0, tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+  var placed = new Array(9).fill(-1), used = new Array(9).fill(false), plan = [];
+  function fits(ti, cell) {
+    var cx = cell % 3, cy = (cell / 3) | 0, t = tiles[ti];
+    if (cx > 0 && placed[cell - 1] >= 0 && tiles[placed[cell - 1]].e[1] !== t.e[3]) return false;
+    if (cx < 2 && placed[cell + 1] >= 0 && tiles[placed[cell + 1]].e[3] !== t.e[1]) return false;
+    if (cy > 0 && placed[cell - 3] >= 0 && tiles[placed[cell - 3]].e[2] !== t.e[0]) return false;
+    if (cy < 2 && placed[cell + 3] >= 0 && tiles[placed[cell + 3]].e[0] !== t.e[2]) return false;
+    return true;
+  }
+  function bt(cell) {
+    if (cell >= 9) return true;
+    for (var k = 0; k < order.length; k++) { var ti = order[k]; if (used[ti]) continue; if (!fits(ti, cell)) continue; used[ti] = true; placed[cell] = ti; plan.push([cell, ti]); if (bt(cell + 1)) return true; plan.pop(); placed[cell] = -1; used[ti] = false; }
+    return false;
+  }
+  bt(0);
+  return { tiles: tiles, plan: plan };
+}
+function makeTetra(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var seed = seedInit, G = tetraGen(seed), shown = 0, acc = 0, rounds = 0;
+  function rebuild() { seed = (seed * 1103515245 + 12345) % 100000; G = tetraGen(seed); shown = 0; }
+  function step(dt) { acc += dt; while (acc > 0.5) { acc -= 0.5; if (shown < G.plan.length) shown++; else { rounds++; rebuild(); } } }
+  function draw() {
+    ctx.fillStyle = "#f2ecd8"; ctx.fillRect(0, 0, 320, 200);
+    var CS = 52, OX = 82, OY = 16;
+    var board = new Array(9).fill(-1);
+    for (var k = 0; k < shown && k < G.plan.length; k++) board[G.plan[k][0]] = G.plan[k][1];
+    for (var y = 0; y < 3; y++) for (var x = 0; x < 3; x++) {
+      var cell = y * 3 + x, X = OX + x * CS, Y = OY + y * CS, ti = board[cell];
+      ctx.fillStyle = "#e7dfc8"; ctx.fillRect(X, Y, CS, CS);
+      ctx.strokeStyle = "rgba(70,60,30,0.5)"; ctx.strokeRect(X + 0.5, Y + 0.5, CS - 1, CS - 1);
+      if (ti < 0) continue;
+      var t = G.tiles[ti], cx = X + CS / 2, cy = Y + CS / 2;
+      var tris = [[cx, cy, X, Y, X + CS, Y, t.e[0], cx, Y + 13], [cx, cy, X + CS, Y, X + CS, Y + CS, t.e[1], X + CS - 13, cy], [cx, cy, X + CS, Y + CS, X, Y + CS, t.e[2], cx, Y + CS - 13], [cx, cy, X, Y + CS, X, Y, t.e[3], X + 13, cy]];
+      tris.forEach(function (tr) {
+        ctx.fillStyle = TETRA_COL[tr[6]]; ctx.beginPath(); ctx.moveTo(tr[0], tr[1]); ctx.lineTo(tr[2], tr[3]); ctx.lineTo(tr[4], tr[5]); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = (tr[6] === 4 || tr[6] === 9) ? "#20242c" : "#ffffff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(tr[6]), tr[7], tr[8] + 4);
+      });
+    }
+    ctx.fillStyle = "rgba(20,24,32,0.88)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("PLACED " + shown + "/9  BOARDS " + rounds, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function () { if (shown < G.plan.length) shown++; touch("tetra"); });
+  return { step: step, draw: draw, newTiles: function () { rounds++; rebuild(); touch("tetra"); },
+    state: function () { return { placed: shown, rounds: rounds, plan: G.plan.length }; } };
+}
+function tetraSim(seed) { var G = tetraGen(seed); var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeTetra(c, seed); for (var i = 0; i < 400; i++) m.step(0.05); var s = m.state(); return G.plan.length + ":" + s.rounds + ":" + G.tiles.map(function (t) { return t.e.join(""); }).join(","); }
+
+function botBuild(seed, ores) {
+  var rnd = mulberry32(seed * 104729 + 7);
+  var list = ores || [];
+  if (!list.length) { var seen = {}; while (list.length < 3) { var ox = 3 + ((rnd() * 5) | 0), oy = (rnd() * 5) | 0, kk = ox + "," + oy; if (!seen[kk]) { seen[kk] = 1; list.push([ox, oy]); } } }
+  var prog = [], hx = 0, hy = 2, hd = 0;
+  var DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  function turnTo(d) { var diff = (d - hd + 4) % 4; if (diff === 1) prog.push("R"); else if (diff === 3) prog.push("L"); else if (diff === 2) { prog.push("R"); prog.push("R"); } hd = d; }
+  function goTo(tx, ty) {
+    while (hx !== tx || hy !== ty) {
+      if (hx !== tx) { turnTo(tx > hx ? 0 : 2); prog.push("F"); hx += DIRS[hd][0]; }
+      else { turnTo(ty > hy ? 1 : 3); prog.push("F"); hy += DIRS[hd][1]; }
+    }
+  }
+  list.forEach(function (o) { goTo(o[0], o[1]); prog.push("G"); goTo(0, 2); prog.push("D"); });
+  return { prog: prog, ores: list };
+}
+function makeBot(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var seed = seedInit, B = botBuild(seed, null), pc = 0, acc = 0, rounds = 0;
+  var rx = 0, ry = 2, hd = 0, carry = false, delivered = 0, executed = 0;
+  var DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  function reset() { B = botBuild(seed, null); pc = 0; rx = 0; ry = 2; hd = 0; carry = false; }
+  function execOne() {
+    if (pc >= B.prog.length) { rounds++; seed = (seed * 1103515245 + 12345) % 100000; reset(); return; }
+    var op = B.prog[pc]; pc++; executed++;
+    if (op === "F") { var nx = rx + DIRS[hd][0], ny = ry + DIRS[hd][1]; if (nx >= 0 && nx < 8 && ny >= 0 && ny < 5) { rx = nx; ry = ny; } }
+    else if (op === "L") hd = (hd + 3) % 4;
+    else if (op === "R") hd = (hd + 1) % 4;
+    else if (op === "G") { if (B.ores.some(function (o) { return o[0] === rx && o[1] === ry; })) carry = true; }
+    else if (op === "D") { if (carry && rx === 0 && ry === 2) { delivered++; carry = false; } }
+  }
+  function step(dt) { acc += dt; while (acc > 0.32) { acc -= 0.32; execOne(); } }
+  function draw() {
+    ctx.fillStyle = "#141a24"; ctx.fillRect(0, 0, 320, 200);
+    var CS = 34, OX = 24, OY = 12;
+    for (var y = 0; y < 5; y++) for (var x = 0; x < 8; x++) {
+      ctx.fillStyle = (x + y) % 2 ? "#1b2432" : "#202b3c"; ctx.fillRect(OX + x * CS, OY + y * CS, CS, CS);
+      ctx.strokeStyle = "rgba(140,170,220,0.18)"; ctx.strokeRect(OX + x * CS + 0.5, OY + y * CS + 0.5, CS - 1, CS - 1);
+    }
+    ctx.fillStyle = "#2a6db0"; ctx.fillRect(OX, OY + 2 * CS, CS, CS);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("BASE", OX + CS / 2, OY + 2 * CS + 21);
+    B.ores.forEach(function (o) { ctx.fillStyle = "#e8c832"; ctx.beginPath(); ctx.arc(OX + o[0] * CS + CS / 2, OY + o[1] * CS + CS / 2, 8, 0, 7); ctx.fill(); });
+    var cx = OX + rx * CS + CS / 2, cy = OY + ry * CS + CS / 2;
+    ctx.fillStyle = carry ? "#e07b24" : "#7fd08a";
+    ctx.beginPath();
+    var pts = [[0, -11], [8, 9], [-8, 9]];
+    pts.forEach(function (p, i) { var a = hd * Math.PI / 2 - Math.PI / 2, c = Math.cos(a), sn = Math.sin(a); var X = cx + p[0] * c - p[1] * sn, Y = cy + p[0] * sn + p[1] * c; if (i) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); });
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(230,238,250,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    var cur = pc < B.prog.length ? B.prog[pc] : "-";
+    ctx.fillText("OP " + cur + "  PC " + pc + "/" + B.prog.length + "  IPF 100  DELIVERED " + delivered + "  TRIPS " + rounds, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var gx = (((e.clientX - r.left) / r.width * 320) - 24) / 34 | 0, gy = (((e.clientY - r.top) / r.height * 200) - 12) / 34 | 0;
+    if (gx >= 1 && gx < 8 && gy >= 0 && gy < 5) { B = botBuild(seed, [[gx, gy], B.ores[1] || [6, 0], B.ores[2] || [7, 4]]); pc = 0; rx = 0; ry = 2; hd = 0; carry = false; }
+    touch("bot");
+  });
+  return { step: step, draw: draw, runProgram: function () { pc = 0; rx = 0; ry = 2; hd = 0; carry = false; touch("bot"); },
+    state: function () { return { delivered: delivered, executed: executed, pc: pc, rounds: rounds, prog: B.prog.length }; } };
+}
+function botSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeBot(c, seed); for (var i = 0; i < 1200; i++) m.step(0.05); var s = m.state(); return s.delivered + ":" + s.executed + ":" + s.rounds; }
+
+function makeRhythm(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var rnd = mulberry32(seedInit * 31 + 7);
+  var BPMS = [120, 150, 96], bi = 0;
+  var pos = 0, nextT = 1.0, notes = [], score = 0, streak = 0, best = 0, hits = 0, missed = 0, lastJudge = "", manual = 0;
+  function beat() { return 60 / BPMS[bi]; }
+  function win() { return Math.max(0.08, Math.min(0.22, beat() / 3.5)); }
+  function spawn() { while (nextT < pos + 3.2) { notes.push({ t: nextT, lane: (rnd() * 3) | 0, done: 0 }); nextT += beat() * (rnd() < 0.4 ? 0.5 : 1); } }
+  function hitNote(n, auto) {
+    var d = Math.abs(pos - n.t); n.done = 1; hits++; streak++; if (streak > best) best = streak;
+    var mult = Math.min(4, 1 + ((streak / 10) | 0)); score += 50 * mult;
+    lastJudge = d <= win() / 2 ? "PERFECT" : "GOOD";
+    if (!auto) manual++;
+  }
+  function step(dt) {
+    pos += dt; spawn();
+    notes.forEach(function (n) {
+      if (n.done) return;
+      if (Math.abs(pos - n.t) <= win() / 4) hitNote(n, true);
+      else if (pos - n.t > win()) { n.done = 2; missed++; streak = 0; lastJudge = "MISS"; }
+    });
+    if (notes.length > 60) notes = notes.filter(function (n) { return pos - n.t < 1; });
+  }
+  function draw() {
+    ctx.fillStyle = "#0d0a18"; ctx.fillRect(0, 0, 320, 200);
+    var LW = 64, OX = 64, LINE = 158;
+    for (var l = 0; l < 3; l++) { ctx.fillStyle = l % 2 ? "#171230" : "#120e26"; ctx.fillRect(OX + l * LW, 0, LW, 200); }
+    ctx.strokeStyle = "#e8c832"; ctx.beginPath(); ctx.moveTo(OX, LINE); ctx.lineTo(OX + LW * 3, LINE); ctx.stroke();
+    notes.forEach(function (n) {
+      if (n.done === 2) return;
+      var y = LINE - (n.t - pos) * 110;
+      if (y < -16 || y > 216) return;
+      ctx.fillStyle = n.done ? "#7fd08a" : ["#c23b2e", "#2a6db0", "#3f9e4d"][n.lane];
+      ctx.beginPath(); ctx.arc(OX + n.lane * LW + LW / 2, y, 13, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(n.lane + 1), OX + n.lane * LW + LW / 2, y + 3);
+    });
+    ctx.fillStyle = "rgba(230,238,250,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("BPM " + BPMS[bi] + "  WIN " + Math.round(win() * 1000) + "ms  SCORE " + score + "  STREAK " + streak + "  " + lastJudge, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var lane = (((e.clientX - r.left) / r.width * 320) - 64) / 64 | 0;
+    if (lane >= 0 && lane < 3) {
+      var cand = null, bd = 1e9;
+      notes.forEach(function (n) { if (!n.done && n.lane === lane) { var d = Math.abs(pos - n.t); if (d < bd) { bd = d; cand = n; } } });
+      if (cand && bd <= win() * 1.5) hitNote(cand, false);
+    }
+    touch("rhythm");
+  });
+  return { step: step, draw: draw, changeTempo: function () { bi = (bi + 1) % BPMS.length; touch("rhythm"); },
+    state: function () { return { score: score, hits: hits, missed: missed, streak: streak, best: best, bpm: BPMS[bi], manual: manual }; } };
+}
+function rhythmSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeRhythm(c, seed); for (var i = 0; i < 1200; i++) m.step(0.05); var s = m.state(); return s.score + ":" + s.hits + ":" + s.missed + ":" + s.best; }
+
+
+/* ---------- BN-642 phase 10: crates / tilt / poly ---------- */
+var CRATE_LEVELS = [
+  { w: 8, h: 5, walls: [], player: [1, 2], crates: [[3, 1], [3, 3]], goals: [[6, 1], [6, 3]] },
+  { w: 8, h: 5, walls: [[4, 2]], player: [1, 1], crates: [[2, 2], [5, 3]], goals: [[6, 1], [1, 3]] },
+  { w: 9, h: 5, walls: [[4, 1], [4, 3]], player: [1, 2], crates: [[3, 2], [6, 1]], goals: [[7, 2], [7, 4]] }
+];
+function crateSolve(L) {
+  function key(px, py, cs) { return px + "," + py + "|" + cs.map(function (c) { return c[0] + "," + c[1]; }).sort().join(";"); }
+  function isWall(x, y) { if (x < 0 || y < 0 || x >= L.w || y >= L.h) return true; return L.walls.some(function (w) { return w[0] === x && w[1] === y; }); }
+  function solved(cs) { return L.goals.every(function (g) { return cs.some(function (c) { return c[0] === g[0] && c[1] === g[1]; }); }); }
+  var start = { px: L.player[0], py: L.player[1], cs: L.crates.map(function (c) { return c.slice(); }), path: [] };
+  var seen = {}, q = [start]; seen[key(start.px, start.py, start.cs)] = 1;
+  var DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  while (q.length) {
+    var cur = q.shift();
+    if (solved(cur.cs)) return cur.path;
+    if (cur.path.length > 60) continue;
+    for (var d = 0; d < 4; d++) {
+      var nx = cur.px + DIRS[d][0], ny = cur.py + DIRS[d][1];
+      if (isWall(nx, ny)) continue;
+      var ci = -1; cur.cs.forEach(function (c, i) { if (c[0] === nx && c[1] === ny) ci = i; });
+      var ncs = cur.cs.map(function (c) { return c.slice(); }), push = false;
+      if (ci >= 0) {
+        var bx = nx + DIRS[d][0], by = ny + DIRS[d][1];
+        if (isWall(bx, by)) continue;
+        if (ncs.some(function (c) { return c[0] === bx && c[1] === by; })) continue;
+        ncs[ci] = [bx, by]; push = true;
+      }
+      var k = key(nx, ny, ncs); if (seen[k]) continue; seen[k] = 1;
+      q.push({ px: nx, py: ny, cs: ncs, path: cur.path.concat([[nx, ny, push]]) });
+    }
+  }
+  return null;
+}
+function makeCrates(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var li = Math.abs(seedInit) % CRATE_LEVELS.length, L = CRATE_LEVELS[li], sol = crateSolve(L) || [];
+  var stepIdx = 0, acc = 0, solvedCount = 0, pushes = 0, rounds = 0;
+  var px = L.player[0], py = L.player[1], cs = L.crates.map(function (c) { return c.slice(); });
+  function load(nli) { li = nli % CRATE_LEVELS.length; L = CRATE_LEVELS[li]; sol = crateSolve(L) || []; stepIdx = 0; px = L.player[0]; py = L.player[1]; cs = L.crates.map(function (c) { return c.slice(); }); }
+  function advance() {
+    if (stepIdx >= sol.length) { rounds++; load(li + 1); return; }
+    var m = sol[stepIdx]; stepIdx++;
+    if (m[2]) { pushes++; cs.forEach(function (c) { if (c[0] === px + Math.sign(m[0] - px) && c[1] === py + Math.sign(m[1] - py)) { c[0] = m[0] + Math.sign(m[0] - px); c[1] = m[1] + Math.sign(m[1] - py); } }); }
+    px = m[0]; py = m[1];
+    if (stepIdx >= sol.length) { solvedCount++; }
+  }
+  function step(dt) { acc += dt; while (acc > 0.3) { acc -= 0.3; advance(); } }
+  function draw() {
+    ctx.fillStyle = "#191410"; ctx.fillRect(0, 0, 320, 200);
+    var CS = 28, OX = (320 - L.w * CS) / 2, OY = 18;
+    for (var y = 0; y < L.h; y++) for (var x = 0; x < L.w; x++) {
+      ctx.fillStyle = (x + y) % 2 ? "#241c14" : "#2b2118"; ctx.fillRect(OX + x * CS, OY + y * CS, CS, CS);
+      if (L.walls.some(function (w) { return w[0] === x && w[1] === y; })) { ctx.fillStyle = "#5a4a36"; ctx.fillRect(OX + x * CS + 2, OY + y * CS + 2, CS - 4, CS - 4); }
+    }
+    L.goals.forEach(function (g) { ctx.strokeStyle = "#e8c832"; ctx.lineWidth = 2; ctx.strokeRect(OX + g[0] * CS + 5, OY + g[1] * CS + 5, CS - 10, CS - 10); ctx.lineWidth = 1; });
+    cs.forEach(function (c) { var on = L.goals.some(function (g) { return g[0] === c[0] && g[1] === c[1]; }); ctx.fillStyle = on ? "#3f9e4d" : "#b5762e"; ctx.fillRect(OX + c[0] * CS + 4, OY + c[1] * CS + 4, CS - 8, CS - 8); ctx.strokeStyle = "rgba(0,0,0,0.4)"; ctx.strokeRect(OX + c[0] * CS + 4.5, OY + c[1] * CS + 4.5, CS - 9, CS - 9); });
+    ctx.fillStyle = "#7fd08a"; ctx.beginPath(); ctx.arc(OX + px * CS + CS / 2, OY + py * CS + CS / 2, 9, 0, 7); ctx.fill();
+    ctx.fillStyle = "#141a10"; ctx.beginPath(); ctx.arc(OX + px * CS + CS / 2 - 3, OY + py * CS + CS / 2 - 2, 1.6, 0, 7); ctx.arc(OX + px * CS + CS / 2 + 3, OY + py * CS + CS / 2 - 2, 1.6, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(240,235,220,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("MOVES " + stepIdx + "/" + sol.length + "  PUSHES " + pushes + "  SOLVED " + solvedCount, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function () { advance(); touch("crates"); });
+  return { step: step, draw: draw, newLevel: function () { rounds++; load(li + 1); touch("crates"); },
+    state: function () { return { solved: solvedCount, pushes: pushes, moves: stepIdx, rounds: rounds, solLen: sol.length }; } };
+}
+function cratesSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeCrates(c, seed); for (var i = 0; i < 900; i++) m.step(0.05); var s = m.state(); return s.solved + ":" + s.pushes + ":" + s.rounds; }
+
+function makeTilt(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var variant = Math.abs(seedInit) % 2;
+  var OBST = variant ? [{ x: 140, y: 30, w: 16, h: 70 }, { x: 140, y: 120, w: 16, h: 60 }] : [{ x: 70, y: 80, w: 90, h: 14 }, { x: 180, y: 80, w: 90, h: 14 }];
+  var COINS = [[50, 45], [270, 45], [270, 155], [50, 155]];
+  var bx = 160, by = 160, vx = 0, vy = 0, got = [0, 0, 0, 0], coinsTotal = 0, goals = 0, rounds = 0, manualTx = -1, manualTy = -1;
+  function target() {
+    if (manualTx >= 0) return [manualTx, manualTy];
+    for (var i = 0; i < 4; i++) if (!got[i]) return COINS[i];
+    return [160, 100];
+  }
+  function step(dt) {
+    var sub = 3, h = dt / sub;
+    for (var s = 0; s < sub; s++) {
+      var tg = target(), dx = tg[0] - bx, dy = tg[1] - by, dist = Math.hypot(dx, dy) || 1;
+      var ax = dx / dist * 300, ay = dy / dist * 300;
+      vx = (vx + ax * h) * 0.995; vy = (vy + ay * h) * 0.995;
+      bx += vx * h; by += vy * h;
+      if (bx < 22) { bx = 22; vx = Math.abs(vx) * 0.6; } if (bx > 298) { bx = 298; vx = -Math.abs(vx) * 0.6; }
+      if (by < 22) { by = 22; vy = Math.abs(vy) * 0.6; } if (by > 168) { by = 168; vy = -Math.abs(vy) * 0.6; }
+      OBST.forEach(function (o) {
+        if (bx > o.x - 10 && bx < o.x + o.w + 10 && by > o.y - 10 && by < o.y + o.h + 10) {
+          var pl = Math.abs(bx - (o.x - 10)), pr = Math.abs(bx - (o.x + o.w + 10)), pt = Math.abs(by - (o.y - 10)), pb = Math.abs(by - (o.y + o.h + 10));
+          var mn = Math.min(pl, pr, pt, pb);
+          if (mn === pl) { bx = o.x - 10; vx = -Math.abs(vx) * 0.6; } else if (mn === pr) { bx = o.x + o.w + 10; vx = Math.abs(vx) * 0.6; }
+          else if (mn === pt) { by = o.y - 10; vy = -Math.abs(vy) * 0.6; } else { by = o.y + o.h + 10; vy = Math.abs(vy) * 0.6; }
+        }
+      });
+      COINS.forEach(function (c, i) { if (!got[i] && Math.hypot(bx - c[0], by - c[1]) < 16) { got[i] = 1; coinsTotal++; } });
+      if (manualTx >= 0 && Math.hypot(bx - manualTx, by - manualTy) < 14) { manualTx = -1; }
+      if (got.every(function (g) { return g; }) && Math.hypot(bx - 160, by - 100) < 17) { goals++; rounds++; got = [0, 0, 0, 0]; bx = 160; by = 160; vx = 0; vy = 0; }
+    }
+  }
+  function draw() {
+    ctx.fillStyle = "#10202c"; ctx.fillRect(0, 0, 320, 200);
+    ctx.strokeStyle = "#7fb6d8"; ctx.lineWidth = 3; ctx.strokeRect(12, 12, 296, 168); ctx.lineWidth = 1;
+    OBST.forEach(function (o) { ctx.fillStyle = "#33566e"; ctx.fillRect(o.x, o.y, o.w, o.h); });
+    var open = got.every(function (g) { return g; });
+    ctx.strokeStyle = open ? "#7fd08a" : "#5a6a72"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(160, 100, 15, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
+    ctx.fillStyle = open ? "#7fd08a" : "#5a6a72"; ctx.font = "bold 9px sans-serif"; ctx.textAlign = "center"; ctx.fillText("GOAL", 160, 103);
+    COINS.forEach(function (c, i) { if (got[i]) return; ctx.fillStyle = "#e8c832"; ctx.beginPath(); ctx.arc(c[0], c[1], 7, 0, 7); ctx.fill(); });
+    var tg = target();
+    ctx.strokeStyle = "rgba(232,200,50,0.55)"; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(tg[0], tg[1]); ctx.stroke();
+    ctx.fillStyle = "#e8eef4"; ctx.beginPath(); ctx.arc(bx, by, 10, 0, 7); ctx.fill();
+    ctx.fillStyle = "#7fb6d8"; ctx.beginPath(); ctx.arc(bx - 3, by - 3, 3, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(230,238,250,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("COINS " + coinsTotal + "  GOALS " + goals + (open ? "  GOAL OPEN" : "  GOAL CLOSED"), 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    manualTx = (e.clientX - r.left) / r.width * 320; manualTy = (e.clientY - r.top) / r.height * 200;
+    touch("tilt");
+  });
+  return { step: step, draw: draw, newCourse: function () { variant = (variant + 1) % 2; OBST = variant ? [{ x: 140, y: 30, w: 16, h: 70 }, { x: 140, y: 120, w: 16, h: 60 }] : [{ x: 70, y: 80, w: 90, h: 14 }, { x: 180, y: 80, w: 90, h: 14 }]; got = [0, 0, 0, 0]; bx = 160; by = 160; vx = 0; vy = 0; rounds++; touch("tilt"); },
+    state: function () { return { coins: coinsTotal, goals: goals, rounds: rounds, bx: Math.round(bx), by: Math.round(by) }; } };
+}
+function tiltSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeTilt(c, seed); for (var i = 0; i < 2400; i++) m.step(0.05); var s = m.state(); return s.coins + ":" + s.goals + ":" + s.rounds; }
+
+var POLY_PIECES = [
+  [[0, 0], [1, 0], [2, 0]],
+  [[0, 0], [0, 1], [1, 1]],
+  [[0, 0], [1, 0], [2, 0], [1, 1]],
+  [[0, 0], [1, 0], [0, 1], [1, 1]],
+  [[0, 0], [1, 0], [2, 0], [3, 0]],
+  [[0, 0], [0, 1], [0, 2], [1, 2]],
+  [[0, 0], [1, 0], [1, 1], [2, 1]],
+  [[0, 0], [1, 0], [2, 0], [0, 1]],
+  [[0, 0], [0, 1], [0, 2], [0, 3], [1, 3]],
+  [[0, 0], [1, 0], [2, 0], [1, 1], [1, 2]]
+];
+var POLY_COL = ["#c23b2e", "#e07b24", "#e8c832", "#3f9e4d", "#2a6db0", "#7a4fa3", "#d86a9e", "#4fb0a5", "#8a6d3b", "#5a7fd0"];
+function polyTransforms(cells) {
+  var seen = {}, out = [];
+  function norm(cs) { var mx = Math.min.apply(null, cs.map(function (c) { return c[0]; })), my = Math.min.apply(null, cs.map(function (c) { return c[1]; })); return cs.map(function (c) { return [c[0] - mx, c[1] - my]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }); }
+  var cur = cells.map(function (c) { return c.slice(); });
+  for (var flip = 0; flip < 2; flip++) {
+    var c2 = cur.map(function (c) { return c.slice(); });
+    for (var rot = 0; rot < 4; rot++) {
+      var n = norm(c2), k = n.map(function (c) { return c.join(","); }).join(";");
+      if (!seen[k]) { seen[k] = 1; out.push(n); }
+      c2 = c2.map(function (c) { return [-c[1], c[0]]; });
+    }
+    cur = cur.map(function (c) { return [-c[0], c[1]]; });
+  }
+  return out;
+}
+function makePoly(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var N = 9, seed = seedInit, acc = 0, rounds = 0, cumPlaced = 0, cumCells = 0;
+  var grid, used, placedCount;
+  function reset() {
+    grid = new Array(N * N).fill(-1); used = new Array(POLY_PIECES.length).fill(false); placedCount = 0;
+  }
+  reset();
+  function maps() {
+    var forb = new Array(N * N).fill(false), att = new Array(N * N).fill(false);
+    att[4 * N + 4] = grid[4 * N + 4] < 0;
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      if (grid[y * N + x] < 0) continue;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nx = x + d[0], ny = y + d[1]; if (nx >= 0 && ny >= 0 && nx < N && ny < N && grid[ny * N + nx] < 0) forb[ny * N + nx] = true; });
+      [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (d) { var nx = x + d[0], ny = y + d[1]; if (nx >= 0 && ny >= 0 && nx < N && ny < N && grid[ny * N + nx] < 0) att[ny * N + nx] = true; });
+    }
+    return { forb: forb, att: att };
+  }
+  function placeOne() {
+    var M = maps();
+    for (var pi = 0; pi < POLY_PIECES.length; pi++) {
+      if (used[pi]) continue;
+      var trs = polyTransforms(POLY_PIECES[pi]);
+      for (var ti = 0; ti < trs.length; ti++) {
+        var cells = trs[ti];
+        for (var oy = 0; oy < N; oy++) for (var ox = 0; ox < N; ox++) {
+          var ok = true, onAtt = false;
+          for (var ci = 0; ci < cells.length; ci++) {
+            var x = ox + cells[ci][0], y = oy + cells[ci][1];
+            if (x >= N || y >= N || grid[y * N + x] >= 0 || M.forb[y * N + x]) { ok = false; break; }
+            if (M.att[y * N + x]) onAtt = true;
+          }
+          if (ok && onAtt) {
+            cells.forEach(function (c) { grid[(oy + c[1]) * N + ox + c[0]] = pi; });
+            used[pi] = true; placedCount++; cumPlaced++; cumCells += cells.length; return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+  function step(dt) { acc += dt; while (acc > 0.4) { acc -= 0.4; if (!placeOne()) { rounds++; reset(); } } }
+  function draw() {
+    ctx.fillStyle = "#141824"; ctx.fillRect(0, 0, 320, 200);
+    var CS = 19, OX = 74, OY = 8, M = maps();
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var v = grid[y * N + x];
+      ctx.fillStyle = v >= 0 ? POLY_COL[v] : (M.forb[y * N + x] ? "#232838" : "#1b2130");
+      ctx.fillRect(OX + x * CS, OY + y * CS, CS - 1, CS - 1);
+      if (v < 0 && M.att[y * N + x] && !M.forb[y * N + x]) { ctx.fillStyle = "#e8c832"; ctx.beginPath(); ctx.arc(OX + x * CS + CS / 2, OY + y * CS + CS / 2, 2.5, 0, 7); ctx.fill(); }
+    }
+    ctx.fillStyle = "rgba(230,238,250,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("PIECES " + placedCount + "  CELLS " + grid.filter(function (v) { return v >= 0; }).length + "  BOARDS " + rounds, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function () { placeOne(); touch("poly"); });
+  return { step: step, draw: draw, newBoard: function () { rounds++; reset(); touch("poly"); },
+    state: function () { return { placed: placedCount, cumPlaced: cumPlaced, cumCells: cumCells, rounds: rounds }; } };
+}
+function polySim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makePoly(c, seed); for (var i = 0; i < 600; i++) m.step(0.05); var s = m.state(); return s.cumPlaced + ":" + s.cumCells + ":" + s.rounds; }
+
+function solverSim(seed) { var g = svGenerate(seed); var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeSolver(c, seed); for (var i = 0; i < 400; i++) m.step(0.05); var s = m.state(); return g.clues + ":" + g.solutions + ":" + s.rounds + ":" + g.solution.join(""); }
+
+
 /* ---------- shell: cards, lifecycle, contract ---------- */
 var built = false, running = false, demos = [];
 function build() {
@@ -186342,6 +187011,43 @@ function build() {
       var b = root.querySelector("[data-mus-btn='titans']");
       b.addEventListener("click", function () { demo.addTower(); });
     } }
+,
+    { id: "rocks", genre: "phys", name: S("ex22name"), src: S("ex22src"), why: S("ex22why"), applies: S("ex22applies"), hint: S("ex22hint"), btn: S("newCave"), make: function (cv) { return makeRocks(cv, 640); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='rocks']");
+      b.addEventListener("click", function () { demo.newCave(); });
+    } },
+    { id: "search", genre: "ai", name: S("ex23name"), src: S("ex23src"), why: S("ex23why"), applies: S("ex23applies"), hint: S("ex23hint"), btn: S("searchMove"), make: function (cv) { return makeSearch(cv, 640); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='search']");
+      b.addEventListener("click", function () { demo.searchMove(); });
+    } },
+    { id: "solver", genre: "puzzle", name: S("ex24name"), src: S("ex24src"), why: S("ex24why"), applies: S("ex24applies"), hint: S("ex24hint"), btn: S("newPuzzle"), make: function (cv) { return makeSolver(cv, 640); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='solver']");
+      b.addEventListener("click", function () { demo.newPuzzle(); });
+    } },
+    { id: "tetra", genre: "puzzle", name: S("ex25name"), src: S("ex25src"), why: S("ex25why"), applies: S("ex25applies"), hint: S("ex25hint"), btn: S("newTiles"), make: function (cv) { return makeTetra(cv, 641); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='tetra']");
+      b.addEventListener("click", function () { demo.newTiles(); });
+    } },
+    { id: "bot", genre: "ai", name: S("ex26name"), src: S("ex26src"), why: S("ex26why"), applies: S("ex26applies"), hint: S("ex26hint"), btn: S("runProgram"), make: function (cv) { return makeBot(cv, 641); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='bot']");
+      b.addEventListener("click", function () { demo.runProgram(); });
+    } },
+    { id: "rhythm", genre: "gen", name: S("ex27name"), src: S("ex27src"), why: S("ex27why"), applies: S("ex27applies"), hint: S("ex27hint"), btn: S("changeTempo"), make: function (cv) { return makeRhythm(cv, 641); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='rhythm']");
+      b.addEventListener("click", function () { demo.changeTempo(); });
+    } },
+    { id: "crates", genre: "puzzle", name: S("ex28name"), src: S("ex28src"), why: S("ex28why"), applies: S("ex28applies"), hint: S("ex28hint"), btn: S("newCrateLevel"), make: function (cv) { return makeCrates(cv, 642); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='crates']");
+      b.addEventListener("click", function () { demo.newLevel(); });
+    } },
+    { id: "tilt", genre: "phys", name: S("ex29name"), src: S("ex29src"), why: S("ex29why"), applies: S("ex29applies"), hint: S("ex29hint"), btn: S("newTiltCourse"), make: function (cv) { return makeTilt(cv, 642); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='tilt']");
+      b.addEventListener("click", function () { demo.newCourse(); });
+    } },
+    { id: "poly", genre: "puzzle", name: S("ex30name"), src: S("ex30src"), why: S("ex30why"), applies: S("ex30applies"), hint: S("ex30hint"), btn: S("newPolyBoard"), make: function (cv) { return makePoly(cv, 642); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='poly']");
+      b.addEventListener("click", function () { demo.newBoard(); });
+    } }
   ];
   var seedRef = { seed: 630 };
   var h = '<p style="font-size:13.5px;line-height:1.65;opacity:.92;margin:2px 0 12px">' + S("lead") + '</p>';
@@ -186425,15 +187131,24 @@ try {
       { name: "life sim is deterministic and the creature eats", run: function () { var a = lifeSim(638); return a === lifeSim(638) && parseInt(a.split(":")[0], 10) >= 1; } },
       { name: "tactics sim is deterministic and the unit reaches goals", run: function () { var a = tacticsSim(639); return a === tacticsSim(639) && parseInt(a.split(":")[3], 10) >= 1; } },
       { name: "kropki sim is deterministic and dots are placed", run: function () { var a = kropkiSim(639); return a === kropkiSim(639) && parseInt(a.split(":")[0], 10) > 40; } },
-      { name: "titans sim is deterministic and towers score kills", run: function () { var a = titansSim(639); return a === titansSim(639) && parseInt(a.split(":")[1], 10) >= 1; } }
+      { name: "titans sim is deterministic and towers score kills", run: function () { var a = titansSim(639); return a === titansSim(639) && parseInt(a.split(":")[1], 10) >= 1; } },
+      { name: "rocks sim is deterministic and gems are collected", run: function () { var a = rocksSim(640); return a === rocksSim(640) && parseInt(a.split(":")[0], 10) >= 1; } },
+      { name: "search sim is deterministic and the engine searches", run: function () { var a = searchSim(640); return a === searchSim(640) && parseInt(a.split(":")[2], 10) > 0; } },
+      { name: "solver sim is deterministic with a unique solution", run: function () { var a = solverSim(640); return a === solverSim(640) && parseInt(a.split(":")[1], 10) === 1; } },
+      { name: "tetra sim is deterministic and the plan solves the board", run: function () { var a = tetraSim(641); return a === tetraSim(641) && parseInt(a.split(":")[0], 10) === 9; } },
+      { name: "bot sim is deterministic and the robot delivers ore", run: function () { var a = botSim(641); return a === botSim(641) && parseInt(a.split(":")[0], 10) >= 1; } },
+      { name: "rhythm sim is deterministic and notes are hit", run: function () { var a = rhythmSim(641); return a === rhythmSim(641) && parseInt(a.split(":")[1], 10) > 5; } },
+      { name: "crates sim is deterministic and crates are solved", run: function () { var a = cratesSim(642); return a === cratesSim(642) && parseInt(a.split(":")[0], 10) >= 1; } },
+      { name: "tilt sim is deterministic and the ball collects coins", run: function () { var a = tiltSim(642); return a === tiltSim(642) && parseInt(a.split(":")[0], 10) >= 4; } },
+      { name: "poly sim is deterministic and pieces are placed", run: function () { var a = polySim(642); return a === polySim(642) && parseInt(a.split(":")[0], 10) >= 5; } }
     ],
-    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim(), mill: millSim(Math.abs(seed | 0) % 1000), hexhop: hexhopSim(Math.abs(seed | 0) % 1000), hexagon: hexagonSim(), biome: biomeSim(Math.abs(seed | 0) % 1000), flock: flockSim(Math.abs(seed | 0) % 1000), life: lifeSim(Math.abs(seed | 0) % 1000), tactics: tacticsSim(Math.abs(seed | 0) % 1000), kropki: kropkiSim(Math.abs(seed | 0) % 1000), titans: titansSim(Math.abs(seed | 0) % 1000) }; } }
+    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim(), mill: millSim(Math.abs(seed | 0) % 1000), hexhop: hexhopSim(Math.abs(seed | 0) % 1000), hexagon: hexagonSim(), biome: biomeSim(Math.abs(seed | 0) % 1000), flock: flockSim(Math.abs(seed | 0) % 1000), life: lifeSim(Math.abs(seed | 0) % 1000), tactics: tacticsSim(Math.abs(seed | 0) % 1000), kropki: kropkiSim(Math.abs(seed | 0) % 1000), titans: titansSim(Math.abs(seed | 0) % 1000), rocks: rocksSim(Math.abs(seed | 0) % 1000), search: searchSim(Math.abs(seed | 0) % 1000), solver: solverSim(Math.abs(seed | 0) % 1000), tetra: tetraSim(Math.abs(seed | 0) % 1000), bot: botSim(Math.abs(seed | 0) % 1000), rhythm: rhythmSim(Math.abs(seed | 0) % 1000), crates: cratesSim(Math.abs(seed | 0) % 1000), tilt: tiltSim(Math.abs(seed | 0) % 1000), poly: polySim(Math.abs(seed | 0) % 1000) }; } }
   });
 } catch (e) {}
 window.__museum = {
-  marker: "bn639-1",
+  marker: "bn642-1",
   enter: enter,
-  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon", "biome", "flock", "life", "tactics", "kropki", "titans"],
+  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon", "biome", "flock", "life", "tactics", "kropki", "titans", "rocks", "search", "solver", "tetra", "bot", "rhythm", "crates", "tilt", "poly"],
   debug: {
     dungeonHash: dungeonHash,
     physicsSim: physicsSim,
@@ -186455,6 +187170,15 @@ window.__museum = {
     tacticsSim: tacticsSim,
     kropkiSim: kropkiSim,
     titansSim: titansSim,
+    rocksSim: rocksSim,
+    searchSim: searchSim,
+    solverSim: solverSim,
+    tetraSim: tetraSim,
+    botSim: botSim,
+    rhythmSim: rhythmSim,
+    cratesSim: cratesSim,
+    tiltSim: tiltSim,
+    polySim: polySim,
     state: function () { return { built: built, running: running, demos: demos.length, stamp: loadStamp() }; }
   }
 };
