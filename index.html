@@ -4610,6 +4610,17 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     if(m){ var t=m[curLang()]; if(t) return t; }
     return r[0]||'';
   }
+  /* Row snippets follow the UI language the same way: element [5] of a
+     portal-index row is a {lang: snippet} map built from each room's own
+     i18n data (see gen-portal-index.cjs). The base snippet sits at [1] —
+     except digest sign rows, whose base snippet (the EN move text) sits
+     at [2]. */
+  function snippetOf(r, baseIdx){
+    if(!r) return '';
+    var m=r[5];
+    if(m){ var t=m[curLang()]; if(t) return t; }
+    return r[baseIdx||1]||'';
+  }
   function pick(pool){
     if(!pool||!pool.length) return null;
     var days=Math.floor(Date.now()/86400000);
@@ -4617,13 +4628,13 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   }
   function fillDigest(d){
     var s=pick(d.digest.sign);
-    if(s){ setT('tdSignT', titleOf(s)); setT('tdSignS', s[2]); }
+    if(s){ setT('tdSignT', titleOf(s)); setT('tdSignS', snippetOf(s, 2)); }
     var k=pick(d.brain);
-    if(k){ setT('tdKnowT', titleOf(k)); setT('tdKnowS', k[1]); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
+    if(k){ setT('tdKnowT', titleOf(k)); setT('tdKnowS', snippetOf(k)); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
     var c=pick(d.cocktails);
-    if(c){ setT('tdDrinkT', titleOf(c)); setT('tdDrinkS', c[1]); }
+    if(c){ setT('tdDrinkT', titleOf(c)); setT('tdDrinkS', snippetOf(c)); }
     var p=pick(d.digest.paper);
-    if(p){ setT('tdPaperT', titleOf(p)); setT('tdPaperS', p[1]); var pc=document.getElementById('tdPaperCard'); if(pc&&p[2]) pc.href=p[2]; }
+    if(p){ setT('tdPaperT', titleOf(p)); setT('tdPaperS', snippetOf(p)); var pc=document.getElementById('tdPaperCard'); if(pc&&p[2]) pc.href=p[2]; }
   }
   var td=document.querySelector('.today');
   if(td){
@@ -4656,13 +4667,15 @@ window.__STUDIO_APPLY_LANG__=function(lang){
           var r=pool[i];
           var hay=r[0]+' '+(r[1]||'')+' '+(r[3]||'');
           if(r[4]) for(var lk in r[4]) hay+=' '+r[4][lk];
+          if(r[5]) for(var sk in r[5]) hay+=' '+r[5][sk];
           if(hay.toLowerCase().indexOf(q)>=0) hits.push(r);
         }
         if(!hits.length) return;
         any=true;
         html+='<div class="xs-group"><h3>'+esc(dictVal(g[1])||g[0])+'<span class="n">'+hits.length+'</span></h3>';
         hits.forEach(function(r){
-          html+='<a class="xs-item" href="'+esc(r[2])+'"><span class="t">'+esc(titleOf(r))+'</span>'+(r[1]?'<span class="s">'+esc(r[1])+'</span>':'')+'</a>';
+          var sn=snippetOf(r);
+          html+='<a class="xs-item" href="'+esc(r[2])+'"><span class="t">'+esc(titleOf(r))+'</span>'+(sn?'<span class="s">'+esc(sn)+'</span>':'')+'</a>';
         });
         html+='</div>';
       });
