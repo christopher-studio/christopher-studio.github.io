@@ -184581,7 +184581,8 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
    Marker: bn630-1. BN-631 adds exhibits 4-6, marker bn631-1.
    BN-632 adds exhibits 7-9, marker bn632-1.
    BN-633 completes card-body text in all 8 languages, marker bn633-1.
-   BN-636 adds exhibits 10-12 and genre shelves, marker bn636-1. */
+   BN-636 adds exhibits 10-12 and genre shelves, marker bn636-1.
+   BN-637 adds exhibits 13-15 (phase 5), marker bn637-1. */
 (function () {
 "use strict";
 function langRaw() { try { return localStorage.getItem("arcade-lang") || "ja"; } catch (e) { return "ja"; } }
@@ -184682,7 +184683,25 @@ var STR = {
   ex12hint: { ja: "列車が環状線を回ります。盤タップかボタンで信号を赤にすると、その手前で列車が並んで待ちます", en: "Trains circle the loop. Tap the board or the button to turn the signal red — trains queue up in front of it.", ko: "열차가 순환선을 돕니다. 보드 탭이나 버튼으로 신호를 빨강으로 바꾸면 그 앞에서 열차가 줄 서서 기다립니다.", es: "Los trenes recorren el circuito. Toca el tablero o el botón para poner la señal en rojo: los trenes harán cola delante de ella.", fr: "Les trains tournent sur la boucle. Touchez le plateau ou le bouton pour passer le signal au rouge — les trains feront la queue devant.", zh: "列车在环线上运行。点按棋盘或按钮把信号变红，列车会在它前面排队等候。", pt: "Os trens circulam pelo anel. Toque o tabuleiro ou o botão para deixar o sinal vermelho — os trens farão fila diante dele.", de: "Züge kreisen auf der Ringstrecke. Tippe aufs Feld oder den Knopf, um das Signal rot zu stellen — die Züge stauen sich davor." },
   ex12why: { ja: "線路を区間（閉塞）に分け、1区間に列車は1本だけ——この単純な規則と信号の組み合わせで、速い列車も遅い列車も衝突せずに詰まっていく。OpenTTD のような輸送シムの面白さは、車両の速さではなく、信号と経路が作る「流れの詰まりと解消」にある。", en: "Split the track into blocks, one train per block — that simple rule plus signals lets fast and slow trains bunch up without ever colliding. Transport sims like OpenTTD are fun not for vehicle speed but for the jams and releases that signals and routes create in the flow.", ko: "선로를 구간(폐색)으로 나누고, 한 구간에는 열차 한 대뿐 — 이 단순한 규칙과 신호의 조합으로 빠른 열차도 느린 열차도 충돌 없이 몰려갑니다. OpenTTD 같은 수송 시뮬레이션의 재미는 차량의 속도가 아니라 신호와 경로가 만드는 '흐름의 막힘과 해소'에 있습니다.", es: "Divide la vía en bloques, un tren por bloque: esa regla simple, más las señales, hace que trenes rápidos y lentos se apelotonen sin chocar jamás. Los simuladores de transporte como OpenTTD no son divertidos por la velocidad de los vehículos, sino por los atascos y liberaciones que crean las señales y las rutas en el flujo.", fr: "Diviser la voie en cantons, un train par canton — cette règle simple, plus les signaux, fait que trains rapides et lents se regroupent sans jamais se percuter. Les simulations de transport comme OpenTTD ne sont pas amusantes pour la vitesse des véhicules, mais pour les embouteillages et les dégagements que les signaux et les itinéraires créent dans le flux.", zh: "把线路分成区段（闭塞），一个区段只容一列车——这条简单规则加上信号，就能让快车慢车挤在一起却永不相撞。像 OpenTTD 这样的运输模拟，其乐趣不在车辆的速度，而在信号与路径造成的“流动的堵塞与疏通”。", pt: "Divida a via em blocos, um trem por bloco — essa regra simples, mais os sinais, faz trens rápidos e lentos se agruparem sem nunca colidir. Simuladores de transporte como OpenTTD não são divertidos pela velocidade dos veículos, mas pelos congestionamentos e liberações que sinais e rotas criam no fluxo.", de: "Die Strecke in Blöcke teilen, ein Zug pro Block — diese einfache Regel plus Signale lässt schnelle und langsame Züge sich stauen, ohne je zu kollidieren. Transportsimulationen wie OpenTTD machen nicht durch Fahrzeuggeschwindigkeit Spaß, sondern durch die Staus und Auflösungen, die Signale und Routen im Fluss erzeugen." },
   ex12applies: { ja: "ARCADEの輸送・交通系と、待ち行列が出るシム全般の設計源。詰まりを「失敗」ではなく見て楽しい現象に変える信号の置き方。", en: "The design source for ARCADE's transport titles and any sim with queues — how signal placement turns a jam from a failure into something fun to watch.", ko: "ARCADE의 수송·교통 계열과 대기열이 생기는 시뮬레이션 전반의 설계 원천입니다. 막힘을 '실패'가 아니라 지켜보기 즐거운 현상으로 바꾸는 신호 배치법입니다.", es: "La fuente de diseño de los títulos de transporte de ARCADE y de toda simulación con colas: cómo la colocación de señales convierte un atasco de un fracaso en algo divertido de observar.", fr: "La source de conception des titres de transport d'ARCADE et de toute simulation avec des files — comment le placement des signaux transforme un embouteillage, d'échec, en spectacle amusant.", zh: "ARCADE 运输交通类、以及一切带排队现象的模拟的设计源头。如何用信号的布置，把堵塞从“失败”变成值得看的现象。", pt: "A fonte de design dos títulos de transporte da ARCADE e de qualquer simulação com filas — como a colocação de sinais transforma um congestionamento de fracasso em algo divertido de assistir.", de: "Die Designquelle für ARCADEs Transporttitel und jede Simulation mit Warteschlangen — wie Signalplatzierung einen Stau vom Misserfolg in ein sehenswertes Schauspiel verwandelt." },
-  ex12src: { ja: "出典: OpenTTD 1.9.1（輸送シミュレーション）— Game Source 学習 #260（openttd-1.9.1-source）", en: "Source: OpenTTD 1.9.1 (transport simulation) — Game Source study #260 (openttd-1.9.1-source)", ko: "출처: OpenTTD 1.9.1(수송 시뮬레이션) — Game Source 학습 #260(openttd-1.9.1-source)", es: "Fuente: OpenTTD 1.9.1 (simulación de transporte) — Estudio Game Source n.º 260 (openttd-1.9.1-source)", fr: "Source : OpenTTD 1.9.1 (simulation de transport) — étude Game Source n° 260 (openttd-1.9.1-source)", zh: "出处：OpenTTD 1.9.1（运输模拟）— Game Source 学习 #260（openttd-1.9.1-source）", pt: "Fonte: OpenTTD 1.9.1 (simulação de transporte) — Estudo Game Source nº 260 (openttd-1.9.1-source)", de: "Quelle: OpenTTD 1.9.1 (Transportsimulation) — Game-Source-Studie #260 (openttd-1.9.1-source)" }
+  ex12src: { ja: "出典: OpenTTD 1.9.1（輸送シミュレーション）— Game Source 学習 #260（openttd-1.9.1-source）", en: "Source: OpenTTD 1.9.1 (transport simulation) — Game Source study #260 (openttd-1.9.1-source)", ko: "출처: OpenTTD 1.9.1(수송 시뮬레이션) — Game Source 학습 #260(openttd-1.9.1-source)", es: "Fuente: OpenTTD 1.9.1 (simulación de transporte) — Estudio Game Source n.º 260 (openttd-1.9.1-source)", fr: "Source : OpenTTD 1.9.1 (simulation de transport) — étude Game Source n° 260 (openttd-1.9.1-source)", zh: "出处：OpenTTD 1.9.1（运输模拟）— Game Source 学习 #260（openttd-1.9.1-source）", pt: "Fonte: OpenTTD 1.9.1 (simulação de transporte) — Estudo Game Source nº 260 (openttd-1.9.1-source)", de: "Quelle: OpenTTD 1.9.1 (Transportsimulation) — Game-Source-Studie #260 (openttd-1.9.1-source)" },
+  placePiece: { ja: "1手置く", en: "Place one", ko: "한 수 놓기", es: "Colocar una", fr: "Placer un pion", zh: "落一子", pt: "Colocar uma", de: "Einen setzen" },
+  newHexBoard: { ja: "盤を組み直す", en: "Rebuild board", ko: "보드 재구성", es: "Reconstruir tablero", fr: "Reconstruire le plateau", zh: "重组棋盘", pt: "Remontar tabuleiro", de: "Feld neu aufbauen" },
+  fasterSpin: { ja: "速さを変える", en: "Change speed", ko: "속도 변경", es: "Cambiar velocidad", fr: "Changer la vitesse", zh: "改变速度", pt: "Mudar velocidade", de: "Tempo wechseln" },
+  ex13name: { ja: "ミルと3つの段階", en: "Mills & Three Phases", ko: "밀과 세 단계", es: "Molinos y tres fases", fr: "Moulins et trois phases", zh: "磨坊与三个阶段", pt: "Moinhos e três fases", de: "Mühlen & drei Phasen" },
+  ex13hint: { ja: "自動で交互に置いていきます。盤タップかボタンで次の1手。3つ並ぶと相手を1つ取ります", en: "Pieces are placed in turns automatically; tap the board or the button for the next move. Three in a row takes one opponent piece.", ko: "자동으로 번갈아 놓습니다. 보드 탭이나 버튼으로 다음 한 수. 세 개가 나란히 놓이면 상대 돌 하나를 가져갑니다.", es: "Las fichas se colocan por turnos automáticamente; toca el tablero o el botón para el siguiente movimiento. Tres en fila quitan una ficha rival.", fr: "Les pions se placent à tour de rôle automatiquement ; touchez le plateau ou le bouton pour le coup suivant. Trois alignés retirent un pion adverse.", zh: "棋子会自动轮流落下；点按棋盘或按钮进行下一手。三子连成一线可吃掉对方一子。", pt: "As peças são colocadas em turnos automaticamente; toque o tabuleiro ou o botão para o próximo lance. Três em fila removem uma peça rival.", de: "Die Steine werden abwechselnd automatisch gesetzt; tippe aufs Feld oder den Knopf für den nächsten Zug. Drei in einer Reihe nehmen einen gegnerischen Stein." },
+  ex13why: { ja: "24の点に交互に駒を置き、3つ並ぶ（ミル）と相手の駒を1つ取れる。Sanmill のようなモリス系の核は2つ——ミルの判定は「その点を含む並び」を事前に表にしておき、着手時は関係する並びだけを見ること。そして置く・滑らせる・飛ぶという段階（フェーズ）を局面の状態として持つこと。段階が状態なら、合法手の生成は段階ごとに分けられる。", en: "Place pieces in turns on 24 points; three in a row (a mill) takes an opponent piece. Morris engines like Sanmill rest on two ideas: mill tests use a precomputed table of 'the lines through this point', so a move only checks its own lines; and the phases — placing, sliding, flying — live in the position as state, so legal-move generation splits cleanly by phase.", ko: "24개 점에 번갈아 돌을 놓고, 세 개가 나란히 놓이면(밀) 상대 돌 하나를 가져갑니다. Sanmill 같은 모리스 엔진의 핵심은 두 가지입니다. 밀 판정은 '그 점을 포함하는 줄'을 미리 표로 만들어 두고, 한 수를 둘 때는 관계된 줄만 봅니다. 그리고 놓기·미끄러지기·날기라는 단계(페이즈)를 국면의 상태로 유지하므로 합법수 생성이 단계별로 나뉩니다.", es: "Coloca fichas por turnos en 24 puntos; tres en fila (un molino) quitan una ficha rival. Los motores de molino como Sanmill descansan en dos ideas: la detección usa una tabla precalculada de «las líneas que pasan por este punto», así que cada jugada solo revisa sus propias líneas; y las fases —colocar, deslizar, volar— viven en la posición como estado, por lo que la generación de jugadas legales se divide limpiamente por fase.", fr: "On place des pions à tour de rôle sur 24 points ; trois alignés (un moulin) retirent un pion adverse. Les moteurs de type moulin comme Sanmill reposent sur deux idées : la détection utilise une table précalculée des « lignes passant par ce point », donc chaque coup ne vérifie que ses propres lignes ; et les phases — poser, glisser, voler — vivent dans la position comme un état, ce qui divise proprement la génération des coups légaux par phase.", zh: "在24个点上轮流落子；三子连成一线（磨坊）即可吃掉对方一子。像 Sanmill 这样的莫里斯引擎核心有两点：磨坊判定使用预先算好的“经过该点的线”表，落子时只检查相关的线；而落子、滑动、飞行三个阶段作为局面的状态存在，合法着法的生成便可按阶段清晰拆分。", pt: "Coloque peças em turnos em 24 pontos; três em fila (um moinho) removem uma peça rival. Motores de moinho como Sanmill se apoiam em duas ideias: a detecção usa uma tabela pré-calculada das “linhas que passam por este ponto”, então cada lance só verifica as suas próprias linhas; e as fases —colocar, deslizar, voar— vivem na posição como estado, dividindo com clareza a geração de lances legais por fase.", de: "Setze abwechselnd Steine auf 24 Punkte; drei in einer Reihe (eine Mühle) nehmen einen gegnerischen Stein. Mühlen-Engines wie Sanmill ruhen auf zwei Ideen: Die Prüfung nutzt eine vorberechnete Tabelle der „Linien durch diesen Punkt“, sodass ein Zug nur seine eigenen Linien prüft; und die Phasen — Setzen, Schieben, Fliegen — leben als Zustand in der Stellung, sodass sich die Zugerzeugung sauber nach Phase teilt." },
+  ex13applies: { ja: "ARCADEのボード系AIの共通部品（探索＋置換表＋評価）の考え方と、「並び判定は事前計算テーブル」という、リバーシや五目にも効く軽量化の型。", en: "The shared-parts thinking behind ARCADE's board AIs (search + transposition table + evaluation) — and the precomputed-line-table trick that also lightens Reversi and Gomoku.", ko: "ARCADE 보드 AI의 공통 부품(탐색+치환표+평가)이라는 사고방식과, 리버시나 오목에도 통하는 '나열 판정은 사전 계산 테이블'이라는 경량화 패턴입니다.", es: "La idea de piezas compartidas detrás de las IA de tablero de ARCADE (búsqueda + tabla de transposición + evaluación) — y el truco de la tabla de líneas precalculada, que también aligera Reversi y Gomoku.", fr: "L'idée de pièces partagées derrière les IA de plateau d'ARCADE (recherche + table de transposition + évaluation) — et l'astuce de la table de lignes précalculée, qui allège aussi Reversi et Gomoku.", zh: "ARCADE 棋盘类 AI 背后的共享部件思路（搜索＋置换表＋评估），以及“连线判定用预计算表”这一同样能让黑白棋与五子棋变轻的模式。", pt: "A ideia de peças compartilhadas por trás das IAs de tabuleiro da ARCADE (busca + tabela de transposição + avaliação) — e o truque da tabela de linhas pré-calculada, que também deixa Reversi e Gomoku mais leves.", de: "Die Baukasten-Idee hinter ARCADEs Brett-KIs (Suche + Transpositionstabelle + Bewertung) — und der Trick der vorberechneten Linientabelle, der auch Reversi und Gomoku leichter macht." },
+  ex13src: { ja: "出典: Sanmill（ナイン・メンズ・モリス）— Game Source 学習 #14（com.calcitem.sanmill_1994）", en: "Source: Sanmill (Nine Men's Morris) — Game Source study #14 (com.calcitem.sanmill_1994)", ko: "출처: Sanmill(나인 멘즈 모리스) — Game Source 학습 #14(com.calcitem.sanmill_1994)", es: "Fuente: Sanmill (el molino) — Estudio Game Source n.º 14 (com.calcitem.sanmill_1994)", fr: "Source : Sanmill (moulin / mérelles) — étude Game Source n° 14 (com.calcitem.sanmill_1994)", zh: "出处：Sanmill（九子棋）— Game Source 学习 #14（com.calcitem.sanmill_1994）", pt: "Fonte: Sanmill (trilha) — Estudo Game Source nº 14 (com.calcitem.sanmill_1994)", de: "Quelle: Sanmill (Mühle) — Game-Source-Studie #14 (com.calcitem.sanmill_1994)" },
+  ex14name: { ja: "離れたら壊れる六角タイル", en: "Hex Tiles That Break Behind You", ko: "떠나면 부서지는 육각 타일", es: "Hexágonos que se rompen al dejarlos", fr: "Hexagones qui se brisent derrière vous", zh: "离开就碎裂的六角格", pt: "Hexágonos que quebram ao sair", de: "Sechsecke, die hinter dir zerbrechen" },
+  ex14hint: { ja: "歩行者が自動で進みます。隣の無事なタイルをタップするとそちらへ進みます。通ったタイルは壊れます", en: "The walker moves on its own; tap an intact neighbouring tile to step there. Every tile you leave breaks.", ko: "걷는 사람이 자동으로 나아갑니다. 이웃한 온전한 타일을 탭하면 그쪽으로 이동합니다. 지나온 타일은 부서집니다.", es: "El caminante avanza solo; toca una casilla vecina intacta para ir allí. Cada casilla que dejas se rompe.", fr: "Le marcheur avance tout seul ; touchez une case voisine intacte pour y aller. Chaque case quittée se brise.", zh: "行走者会自动前进；点按相邻的完好格子即可走过去。走过的格子都会碎裂。", pt: "O caminhante avança sozinho; toque um hexágono vizinho intacto para ir até lá. Cada hexágono que você deixa se quebra.", de: "Der Läufer geht von selbst; tippe ein intaktes Nachbarfeld an, um dorthin zu gehen. Jedes verlassene Feld zerbricht." },
+  ex14why: { ja: "六角タイルは、乗っている間は無事で、離れた瞬間に壊れる。だからこのパズルは「全てのタイルをちょうど訪れる順路探し」になる。Hex-a-Hop の面白さはこの一方向性——戻れないから、順序そのものが答えになる。多段の耐久（何度か踏めるタイル）や、壁だと思ったタイルが後半で目標に変わる二段構えも、この1規則から広がる。", en: "A hex tile holds while you stand on it and breaks the moment you leave. So the puzzle becomes 'find a route that visits every tile exactly once'. Hex-a-Hop's charm is that one-way nature — you cannot go back, so the order itself is the answer. Multi-hit tiles and walls that later turn into targets all grow from this single rule.", ko: "육각 타일은 서 있는 동안은 온전하고, 떠나는 순간 부서집니다. 그래서 이 퍼즐은 '모든 타일을 정확히 한 번씩 방문하는 순서를 찾는 것'이 됩니다. Hex-a-Hop의 매력은 이 일방향성 — 되돌아갈 수 없으므로 순서 그 자체가 답이 됩니다. 여러 번 밟을 수 있는 타일이나, 나중에 목표로 바뀌는 벽도 이 하나의 규칙에서 자라납니다.", es: "Un hexágono aguanta mientras estás encima y se rompe en el momento en que lo dejas. Así que el puzle se convierte en «encontrar una ruta que visite cada casilla exactamente una vez». El encanto de Hex-a-Hop es esa naturaleza de sentido único: no puedes volver, así que el orden mismo es la respuesta. Las casillas de varios golpes y los muros que luego se vuelven objetivos nacen de esta única regla.", fr: "Un hexagone tient tant que vous êtes dessus et se brise à l'instant où vous le quittez. Le puzzle devient donc « trouver un itinéraire qui visite chaque case exactement une fois ». Le charme de Hex-a-Hop est ce sens unique — impossible de revenir, donc l'ordre lui-même est la réponse. Les cases à plusieurs passages et les murs qui deviennent ensuite des cibles naissent de cette règle unique.", zh: "六角格在你站着时完好无损，离开的瞬间便会碎裂。于是这道谜题变成了“找出恰好走遍每一格的路线”。Hex-a-Hop 的魅力正在于这种单向性——无法回头，顺序本身就是答案。多次耐久的格子、以及后期变成目标的墙，都源于这一条规则。", pt: "Um hexágono aguenta enquanto você está sobre ele e quebra no instante em que você sai. Assim, o quebra-cabeça vira “encontrar uma rota que visite cada hexágono exatamente uma vez”. O charme de Hex-a-Hop é essa natureza de mão única — não dá para voltar, então a própria ordem é a resposta. Hexágonos de vários usos e paredes que depois viram alvos nascem dessa única regra.", de: "Ein Sechseck hält, solange du darauf stehst, und zerbricht in dem Moment, in dem du es verlässt. So wird das Rätsel zu „finde eine Route, die jedes Feld genau einmal besucht“. Der Charme von Hex-a-Hop ist diese Einbahnstraße — kein Zurück, also ist die Reihenfolge selbst die Antwort. Mehrfach begehbare Felder und Wände, die später zu Zielen werden, wachsen alle aus dieser einen Regel." },
+  ex14applies: { ja: "ARCADEのパズル系のアンドゥ（変更したマスだけを差分で記録する方式）と、順路を考えるパズル全般の設計源。解法は「方向の入力列」として保存できる、という再演の型もここから。", en: "The design source for ARCADE's difference-list undo in puzzle titles (record only the cells that changed) and for route-planning puzzles in general — including the trick of storing a solution as a plain list of directions.", ko: "ARCADE 퍼즐 타이틀의 차분 목록 실행 취소(바뀐 칸만 기록하는 방식)와 순로 퍼즐 전반의 설계 원천입니다. 해법을 '방향 입력 열'로 저장할 수 있다는 재연 패턴도 여기서 옵니다.", es: "La fuente de diseño del deshacer por lista de diferencias en los puzles de ARCADE (registrar solo las casillas que cambiaron) y de los puzles de rutas en general — incluido el truco de guardar una solución como una simple lista de direcciones.", fr: "La source de conception de l'annulation par liste de différences dans les puzzles d'ARCADE (n'enregistrer que les cases modifiées) et des puzzles d'itinéraire en général — y compris l'astuce de stocker une solution comme une simple liste de directions.", zh: "ARCADE 谜题类作品中差分列表撤销（只记录发生变化的格子）与路线规划类谜题的设计源头。把解法保存为“方向输入序列”的复现模式也来自这里。", pt: "A fonte de design do desfazer por lista de diferenças nos quebra-cabeças da ARCADE (registrar só as células que mudaram) e dos quebra-cabeças de rota em geral — incluindo o truque de guardar uma solução como uma simples lista de direções.", de: "Die Designquelle für ARCADEs Differenzlisten-Rückgängig in Puzzle-Titeln (nur geänderte Felder aufzeichnen) und für Routenrätsel allgemein — einschließlich des Tricks, eine Lösung als schlichte Richtungsliste zu speichern." },
+  ex14src: { ja: "出典: Hex-a-Hop（Tom Beaumont）— Game Source 学習 #31（hexahop-code）", en: "Source: Hex-a-Hop (Tom Beaumont) — Game Source study #31 (hexahop-code)", ko: "출처: Hex-a-Hop(Tom Beaumont) — Game Source 학습 #31(hexahop-code)", es: "Fuente: Hex-a-Hop (Tom Beaumont) — Estudio Game Source n.º 31 (hexahop-code)", fr: "Source : Hex-a-Hop (Tom Beaumont) — étude Game Source n° 31 (hexahop-code)", zh: "出处：Hex-a-Hop（Tom Beaumont）— Game Source 学习 #31（hexahop-code）", pt: "Fonte: Hex-a-Hop (Tom Beaumont) — Estudo Game Source nº 31 (hexahop-code)", de: "Quelle: Hex-a-Hop (Tom Beaumont) — Game-Source-Studie #31 (hexahop-code)" },
+  ex15name: { ja: "中心へ落ちる壁と角度ひとつ", en: "Walls Fall Inward, One Angle to Steer", ko: "중심으로 떨어지는 벽과 각도 하나", es: "Muros que caen al centro, un solo ángulo", fr: "Des murs qui tombent au centre, un seul angle", zh: "向中心坠落的墙与单一角度", pt: "Paredes que caem ao centro, um só ângulo", de: "Wände fallen zur Mitte, ein Winkel steuert" },
+  ex15hint: { ja: "自機が自動で隙間へ回ります。左半分／右半分タップでその方向へ割り込めます。ボタンで速さが変わります", en: "Your marker steers itself toward the gap; tap the left or right half to take over. The button changes the speed.", ko: "표식이 자동으로 틈을 향해 돕니다. 왼쪽/오른쪽 절반을 탭하면 그 방향으로 개입할 수 있습니다. 버튼으로 속도가 바뀝니다.", es: "Tu marcador gira solo hacia el hueco; toca la mitad izquierda o derecha para intervenir. El botón cambia la velocidad.", fr: "Votre repère tourne tout seul vers la brèche ; touchez la moitié gauche ou droite pour intervenir. Le bouton change la vitesse.", zh: "标记会自动转向空隙；点按左半/右半可接管方向。按钮可改变速度。", pt: "Seu marcador gira sozinho em direção à brecha; toque a metade esquerda ou direita para intervir. O botão muda a velocidade.", de: "Dein Marker steuert von selbst zur Lücke; tippe links oder rechts, um einzugreifen. Der Knopf ändert das Tempo." },
+  ex15why: { ja: "できることは「角度を変える」だけ。壁は外周から中心へ落ちてくるだけで、難しさは全て「どの辺に、どの間隔で壁が来るか」のパターンにある。Open Hexagon の規律は、壁同士の間隔を秒で直書きせず、壁の厚さと現在の速さから「形が保たれる間隔」を逆算すること。だから速くなっても抜け道の形は崩れない。", en: "All you control is one angle. Walls simply fall from the rim toward the centre, and all the difficulty lives in the pattern — which sides, at what spacing. Open Hexagon's discipline: never write wall spacing in seconds; derive the 'spacing that preserves the shape' from wall thickness and current speed. That is why the escape route keeps its shape even as the game speeds up.", ko: "조작할 수 있는 것은 '각도'뿐입니다. 벽은 바깥에서 중심을 향해 떨어질 뿐이며, 어려움은 전부 '어느 변에, 어떤 간격으로 벽이 오는가'라는 패턴에 있습니다. Open Hexagon의 규율은 벽 사이 간격을 초 단위로 직접 쓰지 않고, 벽의 두께와 현재 속도에서 '형태가 유지되는 간격'을 역산하는 것입니다. 그래서 빨라져도 탈출 경로의 형태는 무너지지 않습니다.", es: "Todo lo que controlas es un ángulo. Los muros simplemente caen desde el borde hacia el centro, y toda la dificultad vive en el patrón: qué lados, con qué separación. La disciplina de Open Hexagon: nunca escribir la separación en segundos, sino derivar «la separación que preserva la forma» desde el grosor del muro y la velocidad actual. Por eso la vía de escape mantiene su forma aunque el juego acelere.", fr: "Tout ce que vous contrôlez, c'est un angle. Les murs tombent simplement du bord vers le centre, et toute la difficulté vit dans le motif : quels côtés, à quel espacement. La discipline d'Open Hexagon : ne jamais écrire l'espacement en secondes, mais dériver « l'espacement qui préserve la forme » de l'épaisseur du mur et de la vitesse actuelle. C'est pourquoi la voie d'évasion garde sa forme même quand le jeu accélère.", zh: "你能控制的只有一个角度。墙只是从外缘向中心坠落，难度全在图案上——哪条边、以何种间距来墙。Open Hexagon 的纪律是：从不以秒数直接写定墙的间距，而是由墙的厚度与当前速度反推出“保持形状的间距”。因此即便速度加快，逃生路线的形状也不会崩坏。", pt: "Tudo o que você controla é um ângulo. As paredes simplesmente caem da borda em direção ao centro, e toda a dificuldade vive no padrão — quais lados, com que espaçamento. A disciplina de Open Hexagon: nunca escrever o espaçamento em segundos; derivar “o espaçamento que preserva a forma” da espessura da parede e da velocidade atual. É por isso que a rota de fuga mantém sua forma mesmo quando o jogo acelera.", de: "Alles, was du steuerst, ist ein Winkel. Wände fallen einfach vom Rand zur Mitte, und die ganze Schwierigkeit steckt im Muster — welche Seiten, in welchem Abstand. Open Hexagons Disziplin: Abstände nie in Sekunden hinschreiben, sondern den „formbewahrenden Abstand“ aus Wanddicke und aktueller Geschwindigkeit ableiten. Darum behält der Fluchtweg seine Form, auch wenn das Spiel schneller wird." },
+  ex15applies: { ja: "ARCADEのリズム／回避系と、弾幕・トンネル系の「出現間隔は形から逆算する」規律の設計源。記録は映像でなくシード＋入力列で済む、という軽い再演の型もここから。", en: "The design source for ARCADE's rhythm and dodging titles — and for the rule, shared with bullet and tunnel games, that spawn spacing is derived from shape, not seconds. Its replays are just a seed plus an input list, no video needed.", ko: "ARCADE 리듬·회피 계열과, 탄막·터널 계열이 공유하는 '등장 간격은 형태에서 역산한다'는 규율의 설계 원천입니다. 기록은 영상이 아니라 시드+입력 열로 충분하다는 가벼운 재연 패턴도 여기서 옵니다.", es: "La fuente de diseño de los títulos de ritmo y esquiva de ARCADE — y de la regla, compartida con los juegos de balas y túneles, de que la separación de aparición se deriva de la forma, no de los segundos. Sus repeticiones son solo una semilla más una lista de entradas, sin vídeo.", fr: "La source de conception des titres de rythme et d'esquive d'ARCADE — et de la règle, partagée avec les jeux de balles et de tunnels, selon laquelle l'espacement d'apparition se dérive de la forme, pas des secondes. Ses rediffusions ne sont qu'une graine plus une liste d'entrées, sans vidéo.", zh: "ARCADE 节奏与躲避类作品的设计源头，也是弹幕与隧道类共同的纪律来源——出现间距由形状反推，而非秒数。它的回放只需种子加输入序列，无需视频。", pt: "A fonte de design dos títulos de ritmo e esquiva da ARCADE — e da regra, compartilhada com jogos de balas e túneis, de que o espaçamento de surgimento se deriva da forma, não dos segundos. Seus replays são só uma semente mais uma lista de entradas, sem vídeo.", de: "Die Designquelle für ARCADEs Rhythmus- und Ausweichtitel — und für die Regel, die auch Kugel- und Tunnelspiele teilen: Erscheinungsabstände werden aus der Form abgeleitet, nicht aus Sekunden. Seine Wiederholungen sind nur ein Seed plus eine Eingabeliste, ganz ohne Video." },
+  ex15src: { ja: "出典: Open Hexagon（Vittorio Romeo）— Game Source 学習 #66（ssvopen-hexagon-master）", en: "Source: Open Hexagon (Vittorio Romeo) — Game Source study #66 (ssvopen-hexagon-master)", ko: "출처: Open Hexagon(Vittorio Romeo) — Game Source 학습 #66(ssvopen-hexagon-master)", es: "Fuente: Open Hexagon (Vittorio Romeo) — Estudio Game Source n.º 66 (ssvopen-hexagon-master)", fr: "Source : Open Hexagon (Vittorio Romeo) — étude Game Source n° 66 (ssvopen-hexagon-master)", zh: "出处：Open Hexagon（Vittorio Romeo）— Game Source 学习 #66（ssvopen-hexagon-master）", pt: "Fonte: Open Hexagon (Vittorio Romeo) — Estudo Game Source nº 66 (ssvopen-hexagon-master)", de: "Quelle: Open Hexagon (Vittorio Romeo) — Game-Source-Studie #66 (ssvopen-hexagon-master)" }
 };
 function S(k) { var a = STR[k]; return a ? (a[lang()] || a.en || a.ja) : k; }
 function mulberry32(seed) {
@@ -185600,6 +185619,236 @@ function trainsSim() {
   return m.state().pos;
 }
 
+
+/* ---------- Exhibit 13: mills & three phases (Sanmill) ---------- */
+var MILL_LINES = (function () {
+  var L = [], o, k;
+  for (o = 0; o <= 16; o += 8) { L.push([o, o + 1, o + 2], [o + 2, o + 3, o + 4], [o + 4, o + 5, o + 6], [o + 6, o + 7, o]); }
+  L.push([1, 9, 17], [3, 11, 19], [5, 13, 21], [7, 15, 23]);
+  return L;
+})();
+function millLinesThrough(pt) { return MILL_LINES.filter(function (L) { return L.indexOf(pt) >= 0; }); }
+function makeMill(canvas, seed) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height, CX = W / 2, CY = H / 2 + 4;
+  var HW = [118, 78, 40], HH = [84, 58, 30];
+  var FR = [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]];
+  function ptXY(i) { var sq = Math.floor(i / 8), f = FR[i % 8]; return [CX + f[0] * HW[sq], CY + f[1] * HH[sq]]; }
+  var rng = mulberry32(seed);
+  var order = []; for (var i = 0; i < 24; i++) order.push(i);
+  for (i = order.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+  var board, turn, placed, mills, lastMill, acc, holdT;
+  function reset() { board = []; for (var k = 0; k < 24; k++) board.push(0); turn = 1; placed = 0; mills = 0; lastMill = null; holdT = 0; }
+  function completes(pt, pl) {
+    return millLinesThrough(pt).some(function (L) { return L.every(function (q) { return q === pt || board[q] === pl; }); });
+  }
+  function formsMill(pt, pl) {
+    return millLinesThrough(pt).some(function (L) { return L.every(function (q) { return board[q] === pl; }); });
+  }
+  function choose(pl) {
+    var k, pt;
+    for (k = 0; k < 24; k++) { pt = order[k]; if (!board[pt] && completes(pt, pl)) return pt; }
+    for (k = 0; k < 24; k++) { pt = order[k]; if (!board[pt] && completes(pt, 3 - pl)) return pt; }
+    var best = -1, bestScore = -1;
+    for (k = 0; k < 24; k++) { pt = order[k]; if (board[pt]) continue; var sc = 0; millLinesThrough(pt).forEach(function (L) { L.forEach(function (q) { if (board[q] === pl) sc += 2; else if (board[q] === 0) sc += 1; }); }); if (sc > bestScore) { bestScore = sc; best = pt; } }
+    return best;
+  }
+  function placeNext() {
+    if (placed >= 18) { reset(); return; }
+    var pl = turn, pt = choose(pl);
+    if (pt < 0) { reset(); return; }
+    board[pt] = pl; placed++;
+    lastMill = null;
+    if (formsMill(pt, pl)) {
+      mills++; lastMill = pt;
+      /* capture: prefer an opponent piece that is not itself in a mill */
+      var caps = [];
+      for (var k = 0; k < 24; k++) if (board[k] === 3 - pl) caps.push(k);
+      var free = caps.filter(function (q) { return !formsMill(q, 3 - pl); });
+      var pool = free.length ? free : caps;
+      if (pool.length) board[pool[pool.length - 1]] = 0;
+    }
+    turn = 3 - turn;
+  }
+  function step(dt) {
+    if (placed >= 18) { holdT += dt; if (holdT > 2.2) reset(); return; }
+    acc += dt; if (acc > 0.7) { acc = 0; placeNext(); }
+  }
+  function draw() {
+    ctx.fillStyle = "#10131c"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#5a6c8a"; ctx.lineWidth = 1.6;
+    var sq, f;
+    for (sq = 0; sq < 3; sq++) { ctx.strokeRect(CX - HW[sq], CY - HH[sq], HW[sq] * 2, HH[sq] * 2); }
+    ctx.beginPath();
+    [[1, 17], [3, 19], [5, 21], [7, 23]].forEach(function (pr) { var a = ptXY(pr[0]), b = ptXY(pr[1]); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); });
+    ctx.stroke();
+    for (var k = 0; k < 24; k++) {
+      var xy = ptXY(k);
+      ctx.fillStyle = "#26334a"; ctx.beginPath(); ctx.arc(xy[0], xy[1], 3, 0, 7); ctx.fill();
+      if (board[k]) {
+        ctx.fillStyle = board[k] === 1 ? "#ffd94d" : "#4dd7ff";
+        ctx.beginPath(); ctx.arc(xy[0], xy[1], 8, 0, 7); ctx.fill();
+        if (k === lastMill) { ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(xy[0], xy[1], 11, 0, 7); ctx.stroke(); }
+      }
+    }
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("PHASE 1 PLACING  " + placed + " / 18   MILLS " + mills, 6, 12);
+  }
+  canvas.addEventListener("pointerdown", function () { placeNext(); acc = 0; touch("mill"); });
+  reset(); acc = 0;
+  return { step: step, draw: draw, placeNext: function () { placeNext(); acc = 0; touch("mill"); },
+    state: function () { return { placed: placed, mills: mills, board: board.join("") }; } };
+}
+function millSim(seed) {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var m = makeMill(c, seed);
+  for (var i = 0; i < 18; i++) m.placeNext();
+  var st = m.state(); return st.placed + ":" + st.mills + ":" + st.board;
+}
+
+/* ---------- Exhibit 14: hex tiles that break behind you (Hex-a-Hop) ---------- */
+var HX_COLS = 9, HX_ROWS = 6;
+function makeHexhop(canvas, seed) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  var SIZE = 15, HW2 = Math.sqrt(3) * SIZE, OX = 26, OY = 30;
+  var intact, broken, wx, wy, acc, totalBroken, resets, dirIdx;
+  function exists(x, y) { return x >= 0 && y >= 0 && x < HX_COLS && y < HX_ROWS && !((x === 0 || x === HX_COLS - 1) && (y === 0 || y === HX_ROWS - 1)); }
+  function key(x, y) { return y * HX_COLS + x; }
+  function reset() {
+    intact = {}; broken = {}; totalBroken = 0; resets = 0;
+    for (var y = 0; y < HX_ROWS; y++) for (var x = 0; x < HX_COLS; x++) if (exists(x, y)) intact[key(x, y)] = 1;
+    wx = 0; wy = 2; dirIdx = 0;
+    delete intact[key(wx, wy)]; intact[key(wx, wy)] = 1;
+  }
+  function neighbours(x, y) {
+    var even = (y % 2 === 0);
+    var d = even ? [[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]] : [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]];
+    return d.map(function (v) { return [x + v[0], y + v[1]]; });
+  }
+  function moveTo(nx, ny) {
+    broken[key(wx, wy)] = 1; delete intact[key(wx, wy)]; totalBroken++;
+    wx = nx; wy = ny;
+  }
+  function autoMove() {
+    var ns = neighbours(wx, wy);
+    for (var k = 0; k < 6; k++) {
+      var n = ns[(dirIdx + k) % 6];
+      if (exists(n[0], n[1]) && intact[key(n[0], n[1])] && !(n[0] === wx && n[1] === wy)) { dirIdx = (dirIdx + k) % 6; moveTo(n[0], n[1]); return true; }
+    }
+    return false;
+  }
+  function step(dt) {
+    acc += dt;
+    if (acc > 0.45) { acc = 0; if (!autoMove()) { resets++; var keep = totalBroken; reset(); totalBroken = keep; } }
+  }
+  function cellXY(x, y) { return [OX + x * HW2 + (y % 2 ? HW2 / 2 : 0), OY + y * SIZE * 1.5]; }
+  function hexPath(cx, cy, r) { ctx.beginPath(); for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i + Math.PI / 6; var px = cx + r * Math.cos(a), py = cy + r * Math.sin(a); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); } ctx.closePath(); }
+  function draw() {
+    ctx.fillStyle = "#0a1410"; ctx.fillRect(0, 0, W, H);
+    for (var y = 0; y < HX_ROWS; y++) for (var x = 0; x < HX_COLS; x++) {
+      if (!exists(x, y)) continue;
+      var c = cellXY(x, y), k = key(x, y);
+      if (broken[k]) { ctx.fillStyle = "rgba(70,50,30,0.55)"; hexPath(c[0], c[1], SIZE - 3); ctx.fill(); }
+      else { ctx.fillStyle = (x === wx && y === wy) ? "#8be26b" : "#39d98a"; hexPath(c[0], c[1], SIZE - 1.5); ctx.fill(); ctx.strokeStyle = "rgba(10,30,16,0.6)"; ctx.lineWidth = 1; ctx.stroke(); }
+    }
+    var w = cellXY(wx, wy);
+    ctx.fillStyle = "#ffd94d"; ctx.beginPath(); ctx.arc(w[0], w[1], 6, 0, 7); ctx.fill();
+    ctx.fillStyle = "#10131c"; ctx.font = "bold 8px sans-serif"; ctx.textAlign = "center"; ctx.fillText("@", w[0], w[1] + 3);
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    var left = 0; for (var kk in intact) left++;
+    ctx.fillText("BROKEN " + totalBroken + "   TILES LEFT " + left, 6, 12);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var mx = (e.clientX - r.left) / r.width * W, my = (e.clientY - r.top) / r.height * H;
+    var ns = neighbours(wx, wy);
+    for (var k = 0; k < 6; k++) { var n = ns[k], c = cellXY(n[0], n[1]); if (Math.hypot(mx - c[0], my - c[1]) < SIZE + 3 && exists(n[0], n[1]) && intact[key(n[0], n[1])]) { moveTo(n[0], n[1]); acc = 0; touch("hexhop"); return; } }
+  });
+  reset(); acc = 0;
+  return { step: step, draw: draw, rebuild: function () { reset(); touch("hexhop"); },
+    state: function () { var left = 0; for (var kk in intact) left++; return { broken: totalBroken, left: left, pos: wx + "," + wy, resets: resets }; } };
+}
+function hexhopSim(seed) {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var m = makeHexhop(c, seed);
+  for (var i = 0; i < 120; i++) m.step(0.5);
+  var st = m.state(); return st.broken + ":" + st.left + ":" + st.pos;
+}
+
+/* ---------- Exhibit 15: walls fall inward, one angle (Open Hexagon) ---------- */
+function makeHexagon(canvas) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height, CX = W / 2, CY = H / 2 + 6;
+  var GAPS = [0, 3, 1, 4, 2, 5, 3, 0, 4, 1, 5, 2];
+  var rot, playerA, walls, spawnIdx, passed, acc, speedMul, manualDir, manualUntil;
+  function reset() { rot = 0; playerA = 0; walls = []; spawnIdx = 0; passed = 0; speedMul = 1; manualDir = 0; manualUntil = 0; spawnWall(150); }
+  function spawnWall(d) { walls.push({ d: d, gap: GAPS[spawnIdx % GAPS.length] }); spawnIdx++; }
+  var THICK = 11, SPACING = 48;
+  function step(dt) {
+    acc += dt;
+    while (acc >= 1 / 60) {
+      acc -= 1 / 60;
+      var h = 1 / 60;
+      rot += 0.12 * h * speedMul;
+      var speed = 52 * speedMul;
+      var last = walls[walls.length - 1];
+      if (!last || last.d < 150 - SPACING) spawnWall(150);
+      for (var i = walls.length - 1; i >= 0; i--) { walls[i].d -= speed * h; if (walls[i].d < 20) { walls.splice(i, 1); passed++; } }
+      /* auto-steer: head for the gap of the nearest wall still outside the player orbit */
+      var target = null;
+      for (i = 0; i < walls.length; i++) if (walls[i].d > 34) { target = walls[i]; break; }
+      if (target) {
+        var want = rot + (target.gap + 0.5) * Math.PI / 3;
+        var diff = want - playerA;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        var nowMs = performance.now();
+        if (manualDir && nowMs < manualUntil) playerA += manualDir * 2.6 * h;
+        else playerA += Math.max(-2.6 * h, Math.min(2.6 * h, diff));
+      }
+    }
+  }
+  function vert(a, r) { return [CX + Math.cos(a) * r, CY + Math.sin(a) * r]; }
+  function draw() {
+    ctx.fillStyle = "#120d20"; ctx.fillRect(0, 0, W, H);
+    walls.forEach(function (wl) {
+      for (var side = 0; side < 6; side++) {
+        if (side === wl.gap) continue;
+        var a0 = rot + side * Math.PI / 3, a1 = rot + (side + 1) * Math.PI / 3;
+        var p1 = vert(a0, wl.d), p2 = vert(a1, wl.d), p3 = vert(a1, wl.d + THICK), p4 = vert(a0, wl.d + THICK);
+        ctx.fillStyle = "hsl(" + ((side * 47 + 200) % 360) + ",70%,55%)";
+        ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.lineTo(p4[0], p4[1]); ctx.closePath(); ctx.fill();
+      }
+    });
+    ctx.fillStyle = "#26334a";
+    ctx.beginPath();
+    for (var i = 0; i < 6; i++) { var v = vert(rot + i * Math.PI / 3, 21); if (i === 0) ctx.moveTo(v[0], v[1]); else ctx.lineTo(v[0], v[1]); }
+    ctx.closePath(); ctx.fill();
+    var pa = vert(playerA, 31);
+    ctx.fillStyle = "#ffd94d";
+    ctx.beginPath();
+    var tip = vert(playerA, 38), l = vert(playerA + 2.5, 27), r2 = vert(playerA - 2.5, 27);
+    ctx.moveTo(tip[0], tip[1]); ctx.lineTo(l[0], l[1]); ctx.lineTo(r2[0], r2[1]); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("WALLS PASSED " + passed + "   SPEED x" + speedMul.toFixed(1), 6, 12);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    manualDir = ((e.clientX - r.left) / r.width) < 0.5 ? -1 : 1;
+    manualUntil = performance.now() + 2500; touch("hexagon");
+  });
+  reset(); acc = 0;
+  return { step: step, draw: draw, cycleSpeed: function () { speedMul = speedMul >= 2 ? 1 : speedMul + 0.5; touch("hexagon"); },
+    state: function () { return { passed: passed, angle: Math.round(((playerA % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) * 100), walls: walls.length }; } };
+}
+function hexagonSim() {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var m = makeHexagon(c);
+  for (var i = 0; i < 600; i++) m.step(1 / 60);
+  var st = m.state(); return st.passed + ":" + st.angle;
+}
+
 /* ---------- shell: cards, lifecycle, contract ---------- */
 var built = false, running = false, demos = [];
 function build() {
@@ -185660,6 +185909,18 @@ function build() {
     { id: "trains", genre: "sim", name: S("ex12name"), src: S("ex12src"), why: S("ex12why"), applies: S("ex12applies"), hint: S("ex12hint"), btn: S("toggleSignal"), make: function (cv) { return makeTrains(cv); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='trains']");
       b.addEventListener("click", function () { demo.toggleSignal(); });
+    } },
+    { id: "mill", genre: "puzzle", name: S("ex13name"), src: S("ex13src"), why: S("ex13why"), applies: S("ex13applies"), hint: S("ex13hint"), btn: S("placePiece"), make: function (cv) { return makeMill(cv, 637); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='mill']");
+      b.addEventListener("click", function () { demo.placeNext(); });
+    } },
+    { id: "hexhop", genre: "puzzle", name: S("ex14name"), src: S("ex14src"), why: S("ex14why"), applies: S("ex14applies"), hint: S("ex14hint"), btn: S("newHexBoard"), make: function (cv) { return makeHexhop(cv, 637); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='hexhop']");
+      b.addEventListener("click", function () { demo.rebuild(); });
+    } },
+    { id: "hexagon", genre: "gen", name: S("ex15name"), src: S("ex15src"), why: S("ex15why"), applies: S("ex15applies"), hint: S("ex15hint"), btn: S("fasterSpin"), make: function (cv) { return makeHexagon(cv); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='hexagon']");
+      b.addEventListener("click", function () { demo.cycleSpeed(); });
     } }
   ];
   var seedRef = { seed: 630 };
@@ -185735,15 +185996,18 @@ try {
       { name: "city sim is deterministic and the city grows", run: function () { var a = citySim(632); return a === citySim(632) && parseInt(a.split(":")[2], 10) > 0; } },
       { name: "deduce sim is deterministic and solves the code", run: function () { var a = deduceSim(636); return a === deduceSim(636) && a.split(":")[1] === "true"; } },
       { name: "sweeper sim is deterministic and opens safe cells", run: function () { var a = sweeperSim(636); return a === sweeperSim(636) && parseInt(a.split(":")[0], 10) > 20; } },
-      { name: "trains sim is deterministic and trains keep moving", run: function () { var a = trainsSim(); return a === trainsSim() && a !== "20,380,700"; } }
+      { name: "trains sim is deterministic and trains keep moving", run: function () { var a = trainsSim(); return a === trainsSim() && a !== "20,380,700"; } },
+      { name: "mill sim is deterministic and all 18 pieces are placed", run: function () { var a = millSim(637); return a === millSim(637) && parseInt(a.split(":")[0], 10) === 18; } },
+      { name: "hexhop sim is deterministic and tiles break behind the walker", run: function () { var a = hexhopSim(637); return a === hexhopSim(637) && parseInt(a.split(":")[0], 10) > 10; } },
+      { name: "hexagon sim is deterministic and walls pass the centre", run: function () { var a = hexagonSim(); return a === hexagonSim() && parseInt(a.split(":")[0], 10) > 3; } }
     ],
-    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim() }; } }
+    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim(), mill: millSim(Math.abs(seed | 0) % 1000), hexhop: hexhopSim(Math.abs(seed | 0) % 1000), hexagon: hexagonSim() }; } }
   });
 } catch (e) {}
 window.__museum = {
-  marker: "bn636-1",
+  marker: "bn637-1",
   enter: enter,
-  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains"],
+  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon"],
   debug: {
     dungeonHash: dungeonHash,
     physicsSim: physicsSim,
@@ -185756,6 +186020,9 @@ window.__museum = {
     deduceSim: deduceSim,
     sweeperSim: sweeperSim,
     trainsSim: trainsSim,
+    millSim: millSim,
+    hexhopSim: hexhopSim,
+    hexagonSim: hexagonSim,
     state: function () { return { built: built, running: running, demos: demos.length, stamp: loadStamp() }; }
   }
 };
