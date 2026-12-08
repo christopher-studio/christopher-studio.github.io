@@ -284,6 +284,19 @@ window.__STUDIO_DICT__ = {
 "cl_nobel": {"ja":"ノーベル賞につながる研究","en":"Nobel-linked research","ko":"노벨상과 이어지는 연구","es":"Investigación ligada al Nobel","fr":"Recherches liées au Nobel","zh":"与诺贝尔奖相关的研究","pt":"Pesquisa ligada ao Nobel","de":"Nobel-nahe Forschung"},
 "cl_money": {"ja":"お金と心","en":"Money & Mind","ko":"돈과 마음","es":"Dinero y mente","fr":"Argent et esprit","zh":"金钱与心理","pt":"Dinheiro e mente","de":"Geld & Geist"},
 "cl_music": {"ja":"音楽","en":"Music","ko":"음악","es":"Música","fr":"Musique","zh":"音乐","pt":"Música","de":"Musik"},
+"cl_mech": {"ja":"仕組み・機械","en":"Machines & Mechanisms","ko":"기계·원리","es":"Máquinas y mecanismos","fr":"Machines et mécanismes","zh":"机械与原理","pt":"Máquinas e mecanismos","de":"Maschinen & Mechanik"},
+"cl_words": {"ja":"言葉・言語","en":"Words & Language","ko":"말·언어","es":"Palabras y lenguaje","fr":"Mots et langage","zh":"词语与语言","pt":"Palavras e linguagem","de":"Worte & Sprache"},
+"cl_visual": {"ja":"写真・映像","en":"Photo & Film","ko":"사진·영상","es":"Foto y cine","fr":"Photo et film","zh":"照片与影像","pt":"Foto e filme","de":"Foto & Film"},
+"cl_history": {"ja":"歴史・文化","en":"History & Culture","ko":"역사·문화","es":"Historia y cultura","fr":"Histoire et culture","zh":"历史与文化","pt":"História e cultura","de":"Geschichte & Kultur"},
+"cl_city": {"ja":"街・交通","en":"Cities & Transit","ko":"도시·교통","es":"Ciudades y transporte","fr":"Villes et transports","zh":"城市与交通","pt":"Cidades e transporte","de":"Städte & Verkehr"},
+"cl_sports": {"ja":"スポーツ","en":"Sports","ko":"스포츠","es":"Deportes","fr":"Sports","zh":"体育","pt":"Esportes","de":"Sport"},
+"cl_marketing": {"ja":"マーケティング","en":"Marketing","ko":"마케팅","es":"Marketing","fr":"Marketing","zh":"营销","pt":"Marketing","de":"Marketing"},
+"cl_hosp": {"ja":"おもてなし","en":"Hospitality","ko":"환대","es":"Hospitalidad","fr":"Hospitalité","zh":"待客之道","pt":"Hospitalidade","de":"Gastfreundschaft"},
+"cl_other": {"ja":"その他","en":"And More","ko":"기타","es":"Y más","fr":"Et plus encore","zh":"其他","pt":"E mais","de":"Und mehr"},
+"cl_expansion:biology": {"ja":"生物","en":"Biology","ko":"생물","es":"Biología","fr":"Biologie","zh":"生物","pt":"Biologia","de":"Biologie"},
+"cl_expansion:physics": {"ja":"物理","en":"Physics","ko":"물리","es":"Física","fr":"Physique","zh":"物理","pt":"Física","de":"Physik"},
+"cl_expansion:chemistry": {"ja":"化学","en":"Chemistry","ko":"화학","es":"Química","fr":"Chimie","zh":"化学","pt":"Química","de":"Chemie"},
+"cl_expansion:astronomy": {"ja":"天文","en":"Astronomy","ko":"천문","es":"Astronomía","fr":"Astronomie","zh":"天文","pt":"Astronomia","de":"Astronomie"},
 "readyBadge": {"ja":"やさしい要約つき","en":"Plain summary inside","ko":"쉬운 요약 포함","es":"Con resumen sencillo","fr":"Résumé simple inclus","zh":"附易懂摘要","pt":"Com resumo simples","de":"Mit einfacher Zusammenfassung"},
 "nobelBadge": {"ja":"ノーベル賞につながる","en":"Nobel-linked","ko":"노벨상과 연결","es":"Ligado al Nobel","fr":"Lié au Nobel","zh":"与诺贝尔奖相关","pt":"Ligado ao Nobel","de":"Nobel-nah"},
 "namely": {"ja":"つまり：","en":"In short: ","ko":"즉: ","es":"En resumen: ","fr":"En résumé : ","zh":"也就是说：","pt":"Em resumo: ","de":"Kurz gesagt: "},
@@ -334,7 +347,7 @@ window.__STUDIO_DICT__ = {
   var PAPERS = window.__PAPERS__ || [];
   var bySlug = {};
   PAPERS.forEach(function (p) { bySlug[p.slug] = p; });
-  var CLUSTER_ORDER = ["science", "nature", "body", "math", "digital", "food", "games", "nobel", "money", "music"];
+  var CLUSTER_ORDER = ["science", "nature", "body", "math", "digital", "mech", "food", "games", "nobel", "sports", "visual", "history", "city", "money", "marketing", "words", "hosp", "music", "expansion:biology", "expansion:physics", "expansion:chemistry", "expansion:astronomy", "other"];
   var state = { q: "", cluster: "all", lang: "ja", level: "elem", current: null };
   try { state.lang = localStorage.getItem("studio-lang") || "ja"; } catch (e) {}
 
