@@ -142,6 +142,14 @@ body{
 }
 .gloss-panel.open{display:block}
 .gloss-panel b{color:var(--red);margin-right:8px}
+/* furigana (ruby) — JA elementary texts carry 漢字《よみ》 notation, rendered
+   as <ruby>; ruby-on containers get extra line room so rt never collides */
+ruby rt{font-size:.52em;letter-spacing:.01em}
+.one-line.ruby-on{line-height:2.1}
+.conc .a.ruby-on{line-height:2.25}
+.level-body.ruby-on{line-height:2.3}
+.gchip{line-height:1.7}
+.gloss-panel.ruby-on{line-height:2.05}
 .abs-text{
   background:rgba(34,48,74,.045);border:1.4px solid rgba(34,48,74,.25);border-radius:10px;
   padding:16px;font-size:13.5px;line-height:1.85;color:#33415C;max-height:300px;overflow:auto;white-space:pre-wrap;
@@ -397,6 +405,12 @@ window.__STUDIO_DICT__ = {
   function esc(t) {
     return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+  function rich(t) {
+    /* JA texts store furigana as 漢字《よみ》 (canonical notation in
+       yasashii-ronbun-preload/papers.json); render those runs as <ruby>. */
+    return esc(t).replace(/([一-龯々][一-龯々ぁ-んァ-ヶー]*?)《([^》]+)》/g, "<ruby>$1<rt>$2</rt></ruby>");
+  }
+  function jaRich(t) { return state.lang === "ja" ? rich(t) : esc(t); }
   function T(key) {
     var D = window.__STUDIO_DICT__, e = D && D[key];
     return e ? (e[state.lang] || e.ja || key) : key;
@@ -454,7 +468,7 @@ window.__STUDIO_DICT__ = {
         "<h3>" + esc(L.title) + "</h3>" +
         (L.title !== p.title ? '<p class="orig-title">' + esc(p.title) + "</p>" : "") +
         '<p class="meta">' + esc(metaLine(p)) + "</p>" +
-        '<p class="one-line"><b>' + esc(T("namely")) + "</b>" + esc(L.conclusion) + "</p>" +
+        '<p class="one-line' + (state.lang === "ja" ? " ruby-on" : "") + '"><b>' + esc(T("namely")) + "</b>" + jaRich(L.conclusion) + "</p>" +
         "</button>";
     }).join("");
     Array.prototype.forEach.call($("list").querySelectorAll("[data-open]"), function (b) {
@@ -477,7 +491,7 @@ window.__STUDIO_DICT__ = {
       "<h2>" + esc(L.title) + "</h2>" +
       (L.title !== p.title ? '<p class="orig">' + esc(p.title) + "</p>" : "") +
       '<p class="meta">' + esc(metaLine(p)) + "</p>" +
-      '<div class="conc"><p class="q">' + esc(T("conclusionQ")) + '</p><p class="a">' + esc(L.conclusion) + "</p></div>" +
+      '<div class="conc"><p class="q">' + esc(T("conclusionQ")) + '</p><p class="a' + (state.lang === "ja" ? " ruby-on" : "") + '">' + jaRich(L.conclusion) + "</p></div>" +
       (L.fb ? '<p class="fb-note">' + esc(T("fbNote")) + "</p>" : "") +
       '<div class="level-tabs" role="tablist" aria-label="Reading level">' +
         '<button type="button" class="ltab" role="tab" data-level="elem" aria-selected="true">' + esc(T("lvElem")) + "<small>" + esc(T("lvElemSub")) + "</small></button>" +
@@ -487,7 +501,7 @@ window.__STUDIO_DICT__ = {
       '<div class="level-body" id="level-body"></div>' +
       (glossKeys.length ?
         '<h3 class="sec-h">' + esc(T("glossTitle")) + '</h3><div class="gloss-chips">' +
-        glossKeys.map(function (k) { return '<button type="button" class="gchip" data-term="' + esc(k) + '" aria-expanded="false">' + esc(k) + "</button>"; }).join("") +
+        glossKeys.map(function (k) { return '<button type="button" class="gchip" data-term="' + esc(k) + '" aria-expanded="false">' + jaRich(k) + "</button>"; }).join("") +
         '</div><div class="gloss-panel" id="gloss-panel"></div>' : "") +
       '<h3 class="sec-h">' + esc(T("srcTitle")) + "</h3>" +
       (p.abstract
@@ -502,7 +516,8 @@ window.__STUDIO_DICT__ = {
       Array.prototype.forEach.call(d.querySelectorAll(".ltab"), function (t) {
         t.setAttribute("aria-selected", t.getAttribute("data-level") === lv ? "true" : "false");
       });
-      body.innerHTML = (L.levels[lv] || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+      body.classList.toggle("ruby-on", state.lang === "ja" && lv === "elem");
+      body.innerHTML = (L.levels[lv] || []).map(function (t) { return "<p>" + jaRich(t) + "</p>"; }).join("");
     }
     Array.prototype.forEach.call(d.querySelectorAll(".ltab"), function (t) {
       t.addEventListener("click", function () { setLevel(t.getAttribute("data-level")); });
@@ -510,6 +525,7 @@ window.__STUDIO_DICT__ = {
     setLevel("elem");
     var panel = $("gloss-panel");
     if (panel) {
+      panel.classList.toggle("ruby-on", state.lang === "ja");
       Array.prototype.forEach.call(d.querySelectorAll(".gchip"), function (c) {
         c.addEventListener("click", function () {
           var term = c.getAttribute("data-term");
@@ -517,7 +533,7 @@ window.__STUDIO_DICT__ = {
           Array.prototype.forEach.call(d.querySelectorAll(".gchip"), function (x) { x.setAttribute("aria-expanded", "false"); });
           if (open) { panel.classList.remove("open"); panel.innerHTML = ""; return; }
           c.setAttribute("aria-expanded", "true");
-          panel.innerHTML = "<b>" + esc(term) + "</b>" + esc(L.gloss[term] || "");
+          panel.innerHTML = "<b>" + jaRich(term) + "</b>" + jaRich(L.gloss[term] || "");
           panel.classList.add("open");
         });
       });
@@ -1146,5 +1162,40 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
   }catch(e){ /* the mini deck is a guest — never break the room */ }
 })();
 </script>
+<!-- STUDIO-CHROME-HIDE v1 -->
+<style>
+#studio-lang-btn,#studio-lang-menu,#bgmBtn{transition:transform .34s ease,opacity .34s ease}
+html.studio-chrome-hidden #studio-lang-btn,html.studio-chrome-hidden #studio-lang-menu{transform:translateY(-72px);opacity:0;pointer-events:none}
+html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-events:none}
+</style>
+<script>
+(function(){
+  if(window.__studioChromeHide) return; window.__studioChromeHide=true;
+  var lastY=0, hidden=false;
+  function setH(h){
+    if(h===hidden) return; hidden=h;
+    document.documentElement.classList.toggle('studio-chrome-hidden',h);
+  }
+  function bgmBusy(){
+    var p=document.getElementById('bgmPanel');
+    return !!(p && !p.hidden);
+  }
+  function onScroll(e){
+    var t=e.target, y;
+    if(!t || t===document || t===window || t===document.documentElement || t===document.body){
+      y=window.scrollY||document.documentElement.scrollTop||0;
+    } else {
+      y=t.scrollTop||0;
+    }
+    if(y<48) setH(false);
+    else if(y>lastY+6 && y>140){ if(!bgmBusy()) setH(true); }
+    else if(y<lastY-6) setH(false);
+    lastY=y;
+  }
+  document.addEventListener('scroll',onScroll,{capture:true,passive:true});
+  window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+<!-- /STUDIO-CHROME-HIDE v1 -->
 </body>
 </html>
