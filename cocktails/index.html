@@ -311,6 +311,7 @@ document.addEventListener('DOMContentLoaded',function(){
   KIND_SHELVES.forEach(function(k){ var v=T.ui['kind_'+k[0]]; if(v) k[1]=v; });
   var kick=document.querySelector('.mkkick'); if(kick&&T.ui.mkKick) kick.textContent=T.ui.mkKick;
   buildBar(); buildIndex();
+  document.querySelectorAll('.row').forEach(armRow);
 });
 
 /* variations i18n: canonical backups first, then display swaps from the
