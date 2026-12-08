@@ -1145,6 +1145,31 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
   }
   function sm(p){ return p.file.replace("assets/","assets-sm/"); }
   function xs(p){ return p.file.replace("assets/","assets-xs/"); }
+  /* v7.31 (perf, user-caught 2026-12-07: 「開いた時重すぎて起動が遅
+     すぎる」): chapter images below the fold no longer fetch at
+     startup. Measured before: 190 image requests / 4.3 MB within 10 s
+     of idle at phone size, zero scrolling — every builder set src
+     immediately (the loading="lazy" set after src never got a chance
+     to defer). Builders now hand their URL to deferImg; a shared
+     IntersectionObserver assigns the real src when the frame comes
+     within ~1.8 viewports. Layout never depends on the fetch (every
+     frame is sized from the manifest first), and step mode keeps the
+     old immediate src so recordings stay exact. */
+  var __io = (!STEP && "IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var t = e.target; __io.unobserve(t);
+      var flush = function(im){ var u = im.getAttribute("data-dsrc"); if(u){ im.removeAttribute("data-dsrc"); im.src = u; } };
+      flush(t);
+      if(t.__dsrcImgs){ t.__dsrcImgs.forEach(flush); t.__dsrcImgs = null; }
+    });
+  }, { rootMargin: "1800px 0px" }) : null;
+  function deferImg(im, url, target){
+    if(!__io){ im.src = url; return; }
+    im.setAttribute("data-dsrc", url);
+    if(target && target !== im){ target.__dsrcImgs = target.__dsrcImgs || []; target.__dsrcImgs.push(im); __io.observe(target); }
+    else __io.observe(im);
+  }
   /* title guard (2026-11-30, user: 「画像の名前はこんなファイル名感にはしないで」):
      a photo's displayed name must never look like a raw file name. Every
      caption and alt below goes through dispTag(); if a filename-like tag
@@ -1182,6 +1207,24 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
      from it, so a photo can only ever render in its own chapter. */
   var byChapter = {};
   photos.forEach(function(p){ (byChapter[p.chapter] = byChapter[p.chapter] || []).push(p); });
+  /* v7.31 (user, 2026-12-07: 「全てのチャプターそれぞれでランダムに」
+     + 「seaとかメイン写真ずっと一緒だからそれも」): in live mode
+     every chapter's cast is re-shuffled on each load. The partition
+     itself — which photos belong to a chapter, their captions and
+     quotes — never changes; only the order inside the chapter, and
+     each chapter's lead / main frame is simply the first of the
+     shuffle (see chapterCast). Step mode keeps the seeded cast, so
+     recordings stay reproducible. */
+  if(!STEP){
+    Object.keys(byChapter).forEach(function(k){
+      var a = byChapter[k];
+      for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    });
+  }
+  /* chapterCast: the order a chapter's frames are dealt in. Live =
+     this load's shuffle; step = the scenic rank the site shipped
+     with, so step captures stay identical to before. */
+  function chapterCast(list){ return STEP ? gRank(list) : (list || []).slice(); }
   /* v7.24: EVERY photo carries its own verified famous quote, keyed by
      file (authors & thinkers, film / novel / anime / game / stage lines,
      lyrics, documented proverbs — attribution checked per entry; the
@@ -1416,8 +1459,8 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
   };
   function quoteFor(p){ if(!p) return null; var o = PHOTO_QUOTES[p.file] || null; var t = window.__PW_I18N__ && window.__PW_I18N__.quotes[p.file]; return t ? { q: t, a: o ? o.a : "" } : o; }
   function prettyTag(p){ var T = window.__PW_I18N__ && window.__PW_I18N__.tags; if (T && p && T[p.file]) return T[p.file]; var t = dispTag(p); if (T && t.indexOf("untitled-") === 0) return T["__untitled__"] || "untitled"; return t.replace(/-/g, " "); }
-  var divePhoto = gRank(byChapter.sea)[0] || ranked[0];
-  var featured = gRank(byChapter.fullsize)[0] || ranked[1] || divePhoto;
+  var divePhoto = chapterCast(byChapter.sea)[0] || ranked[0];
+  var featured = chapterCast(byChapter.fullsize)[0] || ranked[1] || divePhoto;
 
   /* ---------- marquees ---------- */
   var mqHTML = "";
@@ -1453,7 +1496,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
      (its layout, and every seeded layout after it, is unchanged); the
      finale field deals from where the wall's first deal stopped, off
      its own generator, so the two fields never show the same deal. */
-  function buildField(stage, cols, rows, offset, rng, pool){
+  function buildField(stage, cols, rows, offset, rng, pool, defer){
     var tiles = [];
     var deal = pool || wallPool;
     var W = stage.clientWidth || window.innerWidth, H = stage.clientHeight || window.innerHeight;
@@ -1483,7 +1526,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
       fig.style.left = lx.toFixed(0)+"px"; fig.style.top = ty.toFixed(0)+"px";
       fig.style.width = pw.toFixed(0)+"px"; fig.style.zIndex = 1+row;
       var pim = el("div","pimg"); pim.style.aspectRatio = p.w+" / "+p.h;
-      var im = el("img"); im.src = xs(p); im.alt = dispTag(p); im.decoding="async";
+      var im = el("img"); if(defer) deferImg(im, xs(p)); else im.src = xs(p); im.alt = dispTag(p); im.decoding="async";
       pim.appendChild(im);
       fig.appendChild(pim);
       if(i % 3 === 1){ // washi tape — scrapbook punctuation, muted only
@@ -1541,7 +1584,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
      groveRnd(71313) layout — recordings stay reproducible. */
   var finRng = groveRnd(71313), finDealPool = wallPool;
   if(!STEP){ finDealPool = wallDealPool; finRng = function(){ return Math.random(); }; }
-  var finField = { tiles: buildField(document.getElementById("finStage"), WCOLS, WROWS, wallCursor, finRng, finDealPool),
+  var finField = { tiles: buildField(document.getElementById("finStage"), WCOLS, WROWS, wallCursor, finRng, finDealPool, true),
                    cursor: 0, gen: 0, timer: null, seen: false };
   finField.cursor = wallCursor + finField.tiles.length;
   function fieldPreload(F, ahead){
@@ -1550,7 +1593,8 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
   var wallField = { tiles: wallTiles, pool: wallDealPool, cursor: wallCursor, gen: 0, timer: null };
   finField.pool = finDealPool;
   fieldPreload(wallField, 12);
-  fieldPreload(finField, 6);
+  // v7.31: the finale's warm-up preload moved into ioFin's first-seen
+  // hook below — at startup it fetched six finale frames for nothing.
   function fieldSwapTick(F){
     if(reduced) return;
     var gen = F.gen, picks = [], tries = 0;
@@ -1595,7 +1639,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
   diveBg.style.gridTemplateColumns = "repeat("+diveCols+",1fr)";
   diveBg.style.gridTemplateRows = "repeat("+Math.ceil(diveBgPool.length/diveCols)+",1fr)";
   diveBgPool.forEach(function(p){
-    var d = el("div","wtile"); var im = el("img"); im.src = xs(p); im.alt=dispTag(p); im.loading="lazy"; im.decoding="async";
+    var d = el("div","wtile"); var im = el("img"); deferImg(im, xs(p)); im.alt=dispTag(p); im.loading="lazy"; im.decoding="async";
     im.style.objectFit = "contain";
     d.appendChild(im); diveBg.appendChild(d);
     // v7.25: the dive's background frames open the lightbox too (user ask —
@@ -1616,7 +1660,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
   var STILL_QUOTES = stillPool.map(function(p){ return quoteFor(p) || { q: "", a: "" }; });
   var stillImgs = [], stillIdx = -1, stillKey = "";
   stillPool.forEach(function(p){
-    var im = el("img", "still-img"); im.src = sm(p); im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
+    var im = el("img", "still-img"); deferImg(im, sm(p)); im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
     stillStack.appendChild(im); stillImgs.push(im);
   });
   var stillFig = document.getElementById("stillFig");
@@ -1649,20 +1693,20 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
      screening stage; scrolling advances the strip (applyScroll). Frame
      sizes are set explicitly from the manifest, so the strip's travel
      is known before any image loads and step mode sees the same strip.
-     The featured frame (top ranked) leads the reel. */
+     The featured frame (first of the chapter cast) leads the reel. */
   var featSec = document.getElementById("featured");
   var filmWrap = document.getElementById("filmWrap"),
       filmStage = document.getElementById("filmStage"),
       filmTrack = document.getElementById("filmTrack"),
       filmFlicker = document.getElementById("filmFlicker");
-  var filmPool = gRank(byChapter.fullsize);
+  var filmPool = chapterCast(byChapter.fullsize);
   var filmFH = Math.round(Math.min(window.innerHeight * (window.innerWidth < 760 ? 0.44 : 0.58), 560));
   filmPool.forEach(function(p){
     var fr = el("div", "fframe");
     var fph = el("div", "fph");
     var fw = Math.round(filmFH * (p.w / Math.max(1, p.h)));
     fph.style.width = fw + "px"; fph.style.height = filmFH + "px";
-    var fim = el("img"); fim.src = window.innerWidth < 760 ? sm(p) : p.file; fim.alt = dispTag(p); fim.loading = "lazy"; fim.decoding = "async";
+    var fim = el("img"); deferImg(fim, window.innerWidth < 760 ? sm(p) : p.file, filmStage); fim.alt = dispTag(p); fim.loading = "lazy"; fim.decoding = "async";
     fim.style.width = fw + "px"; fim.style.height = filmFH + "px";
     fph.appendChild(fim); fr.appendChild(fph);
     var ft = el("div", "ft"); ft.textContent = prettyTag(p); fr.appendChild(ft);
@@ -1678,7 +1722,8 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
      are set explicitly from the manifest, so the chapter's height is
      fixed before any image loads and step mode sees the same ring.
      Frames keep their natural aspect at one shared height — never
-     cropped. Order is gRank, the strongest frame leading at the top. */
+     cropped. Order is the chapter cast (v7.31: shuffled per load,
+     the lead frame at the top). */
   var sunWrap = document.getElementById("sunWrap"),
       sunStage = document.getElementById("sunStage"),
       sunRing = document.getElementById("sunRing"),
@@ -1688,7 +1733,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
       sunSkyGold = document.getElementById("sunSkyGold"),
       sunSkyAmber = document.getElementById("sunSkyAmber"),
       sunGround = document.getElementById("sunGround");
-  var sunPool = gRank(byChapter.sunset);
+  var sunPool = chapterCast(byChapter.sunset);
   var sunFH = Math.round(Math.min(window.innerWidth, window.innerHeight) * (window.innerWidth < 760 ? 0.316 : 0.34));
   var sunFrames = [];
   sunPool.forEach(function(p, i){
@@ -1702,7 +1747,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
     halo.style.transform = "translate(-50%,-50%)";
     var ph = el("div", "sun-ph");
     ph.style.width = fw + "px"; ph.style.height = sunFH + "px";
-    var im = el("img"); im.src = window.innerWidth < 760 ? sm(p) : p.file; im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
+    var im = el("img"); deferImg(im, window.innerWidth < 760 ? sm(p) : p.file); im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
     im.style.width = fw + "px"; im.style.height = sunFH + "px";
     ph.appendChild(im);
     var shade = el("i", "sun-shade"); ph.appendChild(shade);
@@ -1741,13 +1786,14 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
      so the wall's width and the chapter's height are fixed before any
      image loads and step mode sees the same wall. Every frame keeps
      its photo's natural aspect — the mat and moulding adapt to the
-     photo, never the other way round. Order is gRank; sizes follow a
+     photo, never the other way round. Order is the chapter cast
+     (v7.31: shuffled per load); sizes follow a
      fixed tier pattern (a few heroes among mediums and smalls), hung
      on one centre line with a whisper of salon offset per frame. */
   var roomWrap = document.getElementById("roomWrap"),
       roomStage = document.getElementById("roomStage"),
       roomWall = document.getElementById("roomWall");
-  var roomPool = gRank(byChapter.indoors);
+  var roomPool = chapterCast(byChapter.indoors);
   var roomPhone = window.innerWidth < 760;
   var roomU = Math.min(window.innerWidth, window.innerHeight);
   var roomTierH = roomPhone ? [0.52, 0.42, 0.32] : [0.50, 0.38, 0.29]; // hero / medium / small photo heights, in roomU units
@@ -1766,7 +1812,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
     var mo = el("div", "rm-mould"); mo.style.padding = mould + "px";
     var ma = el("div", "rm-mat"); ma.style.padding = mat + "px";
     var ph = el("div", "rm-ph"); ph.style.width = phW + "px"; ph.style.height = phH + "px";
-    var im = el("img"); im.src = roomPhone ? sm(p) : p.file; im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
+    var im = el("img"); deferImg(im, roomPhone ? sm(p) : p.file, roomStage); im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
     im.style.width = phW + "px"; im.style.height = phH + "px";
     ph.appendChild(im); ma.appendChild(ph); mo.appendChild(ma); fr.appendChild(mo);
     var lab = el("div", "rm-label"); lab.textContent = prettyTag(p);
@@ -1802,7 +1848,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
       var ratio = p.h/Math.max(1,p.w);
       var th = Math.round((stage.clientWidth/NCOL) * ratio);
       tile.style.height = th+"px";
-      var img = el("img"); img.src = xs(p); img.alt = dispTag(p); img.loading = eager?"eager":"lazy"; img.decoding="async";
+      var img = el("img"); img.alt = dispTag(p); img.loading = "lazy"; img.decoding="async"; deferImg(img, xs(p), stage); // v7.31: was eager for every column — the whole river fetched at startup
       tile.appendChild(img);
       (function(pp){ tile.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
       col.appendChild(tile); h += th + 12;
@@ -1827,7 +1873,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
      release click is suppressed after a real drag. The stage claims
      horizontal drags only (touch-action:pan-y) — vertical page scroll
      is never taken. Taps open the site lightbox (PHOTO_QUOTES). ---- */
-  var nightPool = gRank(byChapter.night); // v7.5: every night frame, not a top six
+  var nightPool = chapterCast(byChapter.night); // v7.5: every night frame, not a top six
   (function(){
     var stage = document.querySelector("#noirWrap .noir-stage");
     var ring = document.getElementById("ringEl");
@@ -1841,8 +1887,8 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
       e.setAttribute("aria-label", "Open photo: " + prettyTag(p));
       var face = el("div", "face");
       var img = el("img");
-      img.src = sm(p); img.alt = dispTag(p); img.draggable = false;
-      img.loading = "lazy"; img.decoding = "async";
+      img.alt = dispTag(p); img.draggable = false;
+      img.loading = "lazy"; img.decoding = "async"; deferImg(img, sm(p), stage); // ring prints ride 3D transforms — flush the chapter when its stage arrives
       face.appendChild(img);
       var back = el("div", "back");
       e.appendChild(face); e.appendChild(back);
@@ -2010,10 +2056,10 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
       var card = el("figure", "fan-card");
       var ph = el("div", "fan-ph");
       var plate = el("img"); plate.className = "fan-plate";
-      plate.src = sm(p); plate.alt = ""; plate.draggable = false; plate.decoding = "async";
+      plate.alt = ""; plate.draggable = false; plate.decoding = "async"; deferImg(plate, sm(p), wrap); // plate is display:none until developed — observe the wrap, not the plate
       plate.style.display = "none";
       var img = el("img"); img.className = "fan-colour";
-      img.src = sm(p); img.alt = dispTag(p); img.draggable = false; img.decoding = "async";
+      img.alt = dispTag(p); img.draggable = false; img.decoding = "async"; deferImg(img, sm(p), wrap);
       var cvs = document.createElement("canvas");
       cvs.style.display = "none"; cvs.setAttribute("aria-hidden", "true");
       ph.appendChild(plate); ph.appendChild(img); ph.appendChild(cvs);
@@ -2282,7 +2328,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
     var idx = photos.indexOf(p);
     var tile = el("div","tile rv");
     var ph = el("div","ph"); ph.style.aspectRatio = p.w+" / "+p.h;
-    var img = el("img"); img.src = xs(p); img.alt = dispTag(p); img.loading="lazy"; img.decoding="async";
+    var img = el("img"); deferImg(img, xs(p)); img.alt = dispTag(p); img.loading="lazy"; img.decoding="async";
     ph.appendChild(img);
     var cap = el("div","cap");
     cap.innerHTML = "<span></span>";
@@ -3144,6 +3190,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
       if(en.isIntersecting){
         if(!finField.seen){
           finField.seen = true;
+          fieldPreload(finField, 6);
           finField.tiles.forEach(function(t, i){
             t.box.style.transition = "opacity .7s var(--ease) " + Math.min(i*70, 280) + "ms";
             t.box.style.opacity = "1";
@@ -3913,7 +3960,7 @@ window.__PW_STATICS__ = window.__PW_STATICS_ALL__[window.__PW_BOOT__] || null;
       fig.setAttribute("aria-label", (window.__PW_I18N__ && window.__PW_I18N__.titles[g.f] || g.t) + " \u2014 entered in " + (window.__PW_I18N__ && window.__PW_I18N__.contests[g.c] || g.c) + ". Its words: " + quote.q + " Tap to pull out, tap again for full size.");
       var face = el("div", "sp-face");
       var sliver = el("div", "sp-sliver");
-      var img = el("img"); img.src = sm(p); img.alt = ""; img.loading = "lazy";
+      var img = el("img"); deferImg(img, sm(p)); img.alt = ""; img.loading = "lazy";
       sliver.appendChild(img); face.appendChild(sliver);
       var q = el("div", "sp-quote");
       q.textContent = quote.q;
@@ -4601,7 +4648,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
     if(!btn || !panel) return;
 
     var el = new Audio();
-    el.loop = true; el.preload = "auto"; el.src = BASE + TRACKS[cur].file;
+    el.loop = true; el.preload = "none"; // v7.31: no src at startup — play() assigns it on first use, so opening the page never downloads a track
     el.volume = vol;
     try{ el.preservesPitch = false; }catch(e){}
     if(typeof S.pos === "number" && S.pos > 1){
@@ -4647,6 +4694,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
       }, 30);
     }
     function play(){
+      if(!el.getAttribute("src")) el.src = BASE + TRACKS[cur].file;
       var p = el.play();
       if(p && p.catch) p.catch(function(){ needTap = true; playing = false; refresh(); save(); });
       playing = true; needTap = false;
