@@ -4600,6 +4600,16 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     return loading;
   }
   function setT(id, txt){ var el=document.getElementById(id); if(el) el.textContent=txt||''; }
+  /* Row titles follow the UI language: element [4] of a portal-index row
+     is a {lang: title} map built from each room's own i18n data (see
+     gen-portal-index.cjs). Fall back to the base title at [0]. */
+  function curLang(){ return (window.__studioLang&&window.__studioLang())||'ja'; }
+  function titleOf(r){
+    if(!r) return '';
+    var m=r[4];
+    if(m){ var t=m[curLang()]; if(t) return t; }
+    return r[0]||'';
+  }
   function pick(pool){
     if(!pool||!pool.length) return null;
     var days=Math.floor(Date.now()/86400000);
@@ -4607,13 +4617,13 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   }
   function fillDigest(d){
     var s=pick(d.digest.sign);
-    if(s){ setT('tdSignT', s[0]+(s[1]?' — '+s[1]:'')); setT('tdSignS', s[2]); }
+    if(s){ setT('tdSignT', titleOf(s)); setT('tdSignS', s[2]); }
     var k=pick(d.brain);
-    if(k){ setT('tdKnowT', k[0]); setT('tdKnowS', k[1]); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
+    if(k){ setT('tdKnowT', titleOf(k)); setT('tdKnowS', k[1]); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
     var c=pick(d.cocktails);
-    if(c){ setT('tdDrinkT', c[0]); setT('tdDrinkS', c[1]); }
+    if(c){ setT('tdDrinkT', titleOf(c)); setT('tdDrinkS', c[1]); }
     var p=pick(d.digest.paper);
-    if(p){ setT('tdPaperT', p[0]); setT('tdPaperS', p[1]); var pc=document.getElementById('tdPaperCard'); if(pc&&p[2]) pc.href=p[2]; }
+    if(p){ setT('tdPaperT', titleOf(p)); setT('tdPaperS', p[1]); var pc=document.getElementById('tdPaperCard'); if(pc&&p[2]) pc.href=p[2]; }
   }
   var td=document.querySelector('.today');
   if(td){
@@ -4644,13 +4654,15 @@ window.__STUDIO_APPLY_LANG__=function(lang){
         var pool=d[g[0]]||[], hits=[];
         for(var i=0;i<pool.length&&hits.length<6;i++){
           var r=pool[i];
-          if((r[0]+' '+(r[1]||'')+' '+(r[3]||'')).toLowerCase().indexOf(q)>=0) hits.push(r);
+          var hay=r[0]+' '+(r[1]||'')+' '+(r[3]||'');
+          if(r[4]) for(var lk in r[4]) hay+=' '+r[4][lk];
+          if(hay.toLowerCase().indexOf(q)>=0) hits.push(r);
         }
         if(!hits.length) return;
         any=true;
         html+='<div class="xs-group"><h3>'+esc(dictVal(g[1])||g[0])+'<span class="n">'+hits.length+'</span></h3>';
         hits.forEach(function(r){
-          html+='<a class="xs-item" href="'+esc(r[2])+'"><span class="t">'+esc(r[0])+'</span>'+(r[1]?'<span class="s">'+esc(r[1])+'</span>':'')+'</a>';
+          html+='<a class="xs-item" href="'+esc(r[2])+'"><span class="t">'+esc(titleOf(r))+'</span>'+(r[1]?'<span class="s">'+esc(r[1])+'</span>':'')+'</a>';
         });
         html+='</div>';
       });
@@ -4660,7 +4672,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   }
   input.addEventListener('input', function(){ clearTimeout(timer); timer=setTimeout(run, 130); });
   input.addEventListener('focus', function(){ load().catch(function(){}); if(input.value.trim()) run(); });
-  document.addEventListener('studio-lang-change', function(){ if(!box.hidden) run(); });
+  document.addEventListener('studio-lang-change', function(){ if(data) fillDigest(data); if(!box.hidden) run(); });
 })();
 </script>
 </body>
