@@ -717,14 +717,14 @@ window.__PHOTOS__ = [
   "file": "assets/116_city-skyline-aerial-sunset_FullSizeRender.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "116_city-skyline-aerial-sunset_FullSizeRender",
+  "tag": "city-skyline-aerial-sunset",
   "chapter": "sunset"
  },
  {
   "file": "assets/117_bw-aerial-road-parking_FullSizeRender.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "117_bw-aerial-road-parking_FullSizeRender",
+  "tag": "bw-aerial-road-parking",
   "chapter": "still"
  },
  {
@@ -1550,7 +1550,7 @@ window.__PHOTOS__ = [
   "file": "assets/od_photo-5291_singular_display_fullPicture.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "",
+  "tag": "snowy-street-cherry-blossoms",
   "chapter": "city"
  },
  {
