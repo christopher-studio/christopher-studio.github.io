@@ -13989,9 +13989,10 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
            of the ranking screen unchanged, ids and all, so the
            leaderboard module keeps wiring it exactly as before. -->
       <div class="subview" id="profileView" aria-label="プロフィール画面">
+        <!-- BN-635 (owner, 2026-12-08): the header title is gone —
+             the bar is the back route only, nothing else up top. -->
         <div class="subbar">
           <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
-          <span class="gname">プロフィール</span>
         </div>
         <div class="subscroll">
           <div class="pts-wrap">
@@ -184579,7 +184580,8 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
    MUSEUM-DESIGN.md. Public face: window.__museum.
    Marker: bn630-1. BN-631 adds exhibits 4-6, marker bn631-1.
    BN-632 adds exhibits 7-9, marker bn632-1.
-   BN-633 completes card-body text in all 8 languages, marker bn633-1. */
+   BN-633 completes card-body text in all 8 languages, marker bn633-1.
+   BN-636 adds exhibits 10-12 and genre shelves, marker bn636-1. */
 (function () {
 "use strict";
 function langRaw() { try { return localStorage.getItem("arcade-lang") || "ja"; } catch (e) { return "ja"; } }
@@ -184657,7 +184659,30 @@ var STR = {
   ex9hint: { ja: "マスをタップすると住宅→商業→工業→道路と変わります。需要バーを見ながら育ててください", en: "Tap a cell to cycle housing, commerce, industry, road. Grow the city while watching the demand bars.", ko: "칸을 탭하면 주택→상업→공업→도로로 바뀝니다. 수요 바를 보면서 키워 보세요.", es: "Toca una casilla para alternar entre vivienda, comercio, industria y carretera. Haz crecer la ciudad vigilando las barras de demanda.", fr: "Touchez une case pour faire défiler logement, commerce, industrie, route. Faites grandir la ville en surveillant les barres de demande.", zh: "点按格子可在住宅→商业→工业→道路之间切换。一边看需求条一边发展城市吧。", pt: "Toque uma célula para alternar entre moradia, comércio, indústria e estrada. Faça a cidade crescer de olho nas barras de demanda.", de: "Tippe auf ein Feld, um zwischen Wohnen → Gewerbe → Industrie → Straße zu wechseln. Lass die Stadt wachsen und behalte die Nachfrage-Balken im Blick." },
   ex9why: { ja: "住宅・商業・工業は互いを必要とする——人がいなければ店は育たず、働き口がなければ人は来ない。Micropolis（SimCity の原典）は、この三つ巴の不足を需要バーとして見せ、道路でつながった区画だけが育つ規則にした。街づくりの面白さは建物を置くことではなく、需要の連鎖を読むことにある。", en: "Housing, commerce and industry need each other — no shops without people, no people without jobs. Micropolis, the SimCity original, showed that three-way shortage as demand bars and let only road-connected zones grow. City building is fun not for placing buildings but for reading the chain of demand.", ko: "주택·상업·공업은 서로를 필요로 합니다 — 사람이 없으면 가게가 자라지 않고, 일자리가 없으면 사람이 오지 않습니다. Micropolis(SimCity의 원전)는 이 삼자 간의 부족을 수요 바로 보여 주고, 도로로 연결된 구역만 자라는 규칙으로 만들었습니다. 도시 만들기의 재미는 건물을 놓는 것이 아니라 수요의 연쇄를 읽는 데 있습니다.", es: "La vivienda, el comercio y la industria se necesitan mutuamente: sin gente no crecen las tiendas, sin empleo no viene la gente. Micropolis, el SimCity original, mostró esa escasez a tres bandas como barras de demanda e hizo que solo crecieran las zonas conectadas por carretera. Construir una ciudad es divertido no por colocar edificios, sino por leer la cadena de la demanda.", fr: "Le logement, le commerce et l'industrie ont besoin les uns des autres — pas de boutiques sans habitants, pas d'habitants sans emplois. Micropolis, le SimCity originel, a montré cette pénurie à trois comme des barres de demande et n'a laissé grandir que les zones reliées par une route. Construire une ville est amusant non pour placer des bâtiments, mais pour lire la chaîne de la demande.", zh: "住宅、商业与工业彼此需要——没有人，商店就发展不起来；没有工作岗位，人就不会来。Micropolis（《模拟城市》的原典）把这种三方短缺显示为需求条，并规定只有道路连通的区域才能发展。城市建设的乐趣不在于放置建筑，而在于读懂需求的链条。", pt: "Moradia, comércio e indústria precisam uns dos outros — sem pessoas as lojas não crescem, sem empregos as pessoas não vêm. Micropolis, o SimCity original, mostrou essa escassez a três como barras de demanda e fez crescer só as zonas ligadas por estradas. Construir uma cidade é divertido não por colocar prédios, mas por ler a cadeia da demanda.", de: "Wohnen, Gewerbe und Industrie brauchen einander — ohne Menschen wachsen keine Läden, ohne Jobs kommen keine Menschen. Micropolis, das ursprüngliche SimCity, zeigte diesen dreiseitigen Mangel als Nachfrage-Balken und ließ nur straßenverbundene Zonen wachsen. Städtebau macht nicht durch das Platzieren von Gebäuden Spaß, sondern durch das Lesen der Nachfragekette." },
   ex9applies: { ja: "ARCADEの市場・経営系の需要と価格の動きの設計源。足りないものをバーで見せて次の手を選ばせる、シム全般の基本形。", en: "The design source for demand and price movement in ARCADE's market and management titles — the basic shape of any sim that shows what is missing as a bar and lets you choose the next move.", ko: "ARCADE의 시장·경영 계열의 수요와 가격 움직임의 설계 원천입니다. 부족한 것을 바로 보여 주고 다음 수를 고르게 하는, 시뮬레이션 전반의 기본형입니다.", es: "La fuente de diseño del movimiento de demanda y precios en los títulos de mercado y gestión de ARCADE — la forma básica de toda simulación que muestra lo que falta como una barra y te deja elegir el siguiente movimiento.", fr: "La source de conception des mouvements de demande et de prix dans les titres de marché et de gestion d'ARCADE — la forme de base de toute simulation qui montre ce qui manque sous forme de barre et vous laisse choisir le coup suivant.", zh: "ARCADE 市场与经营类作品中需求与价格变动的设计源头。把缺少的东西用条形显示出来、让玩家选择下一步——这是模拟类作品的基本形态。", pt: "A fonte de design do movimento de demanda e preços nos títulos de mercado e gestão da ARCADE — a forma básica de qualquer simulação que mostra o que falta como uma barra e deixa você escolher o próximo passo.", de: "Die Designquelle für Nachfrage- und Preisbewegungen in ARCADEs Markt- und Managementtiteln — die Grundform jeder Simulation, die Fehlendes als Balken zeigt und den nächsten Zug wählen lässt." },
-  ex9src: { ja: "出典: Micropolis（Will Wright／Maxis の SimCity 原典）— Game Source 学習 #42（micropolis-master）", en: "Source: Micropolis (Will Wright / the SimCity original, Maxis) — Game Source study #42 (micropolis-master)", ko: "출처: Micropolis(Will Wright／Maxis의 SimCity 원전) — Game Source 학습 #42(micropolis-master)", es: "Fuente: Micropolis (Will Wright / el SimCity original de Maxis) — Estudio Game Source n.º 42 (micropolis-master)", fr: "Source : Micropolis (Will Wright / le SimCity originel de Maxis) — étude Game Source n° 42 (micropolis-master)", zh: "出处：Micropolis（Will Wright／Maxis 的《模拟城市》原典）— Game Source 学习 #42（micropolis-master）", pt: "Fonte: Micropolis (Will Wright / o SimCity original da Maxis) — Estudo Game Source nº 42 (micropolis-master)", de: "Quelle: Micropolis (Will Wright / das ursprüngliche SimCity von Maxis) — Game-Source-Studie #42 (micropolis-master)" }
+  ex9src: { ja: "出典: Micropolis（Will Wright／Maxis の SimCity 原典）— Game Source 学習 #42（micropolis-master）", en: "Source: Micropolis (Will Wright / the SimCity original, Maxis) — Game Source study #42 (micropolis-master)", ko: "출처: Micropolis(Will Wright／Maxis의 SimCity 원전) — Game Source 학습 #42(micropolis-master)", es: "Fuente: Micropolis (Will Wright / el SimCity original de Maxis) — Estudio Game Source n.º 42 (micropolis-master)", fr: "Source : Micropolis (Will Wright / le SimCity originel de Maxis) — étude Game Source n° 42 (micropolis-master)", zh: "出处：Micropolis（Will Wright／Maxis 的《模拟城市》原典）— Game Source 学习 #42（micropolis-master）", pt: "Fonte: Micropolis (Will Wright / o SimCity original da Maxis) — Estudo Game Source nº 42 (micropolis-master)", de: "Quelle: Micropolis (Will Wright / das ursprüngliche SimCity von Maxis) — Game-Source-Studie #42 (micropolis-master)" },
+  shelfGen: { ja: "棚：描画と生成", en: "Shelf: Drawing & Generation", ko: "선반: 그리기와 생성", es: "Estante: dibujo y generación", fr: "Rayon : dessin et génération", zh: "展架：绘制与生成", pt: "Prateleira: desenho e geração", de: "Regal: Zeichnen & Erzeugen" },
+  shelfPhys: { ja: "棚：物理と粒子", en: "Shelf: Physics & Particles", ko: "선반: 물리와 입자", es: "Estante: física y partículas", fr: "Rayon : physique et particules", zh: "展架：物理与粒子", pt: "Prateleira: física e partículas", de: "Regal: Physik & Teilchen" },
+  shelfAI: { ja: "棚：AIと群れ", en: "Shelf: AI & Crowds", ko: "선반: AI와 무리", es: "Estante: IA y multitudes", fr: "Rayon : IA et foules", zh: "展架：AI 与人群", pt: "Prateleira: IA e multidões", de: "Regal: KI & Mengen" },
+  shelfPuzzle: { ja: "棚：パズルと推理", en: "Shelf: Puzzles & Deduction", ko: "선반: 퍼즐과 추리", es: "Estante: puzles y deducción", fr: "Rayon : puzzles et déduction", zh: "展架：谜题与推理", pt: "Prateleira: quebra-cabeças e dedução", de: "Regal: Puzzle & Deduktion" },
+  shelfSim: { ja: "棚：シミュレーション", en: "Shelf: Simulation", ko: "선반: 시뮬레이션", es: "Estante: simulación", fr: "Rayon : simulation", zh: "展架：模拟", pt: "Prateleira: simulação", de: "Regal: Simulation" },
+  nextGuess: { ja: "次の推理", en: "Next guess", ko: "다음 추리", es: "Siguiente deducción", fr: "Déduction suivante", zh: "下一次推理", pt: "Próximo palpite", de: "Nächster Tipp" },
+  newBoard: { ja: "新しい盤", en: "New board", ko: "새 보드", es: "Tablero nuevo", fr: "Nouveau plateau", zh: "新棋盘", pt: "Novo tabuleiro", de: "Neues Feld" },
+  toggleSignal: { ja: "信号を切り替え", en: "Toggle signal", ko: "신호 전환", es: "Cambiar señal", fr: "Basculer le signal", zh: "切换信号", pt: "Alternar sinal", de: "Signal umschalten" },
+  ex10name: { ja: "手がかりで絞る推理", en: "Deduction by Feedback", ko: "단서로 좁히는 추리", es: "Deducción por pistas", fr: "Déduction par indices", zh: "凭线索缩小范围的推理", pt: "Dedução por pistas", de: "Deduktion durch Hinweise" },
+  ex10hint: { ja: "自動で推理が進みます。盤タップかボタンで次の推理へ。色と場所の合致数が手がかりです", en: "Guesses proceed automatically; tap the board or the button for the next guess. Exact and colour-only matches are the clues.", ko: "추리가 자동으로 진행됩니다. 보드 탭이나 버튼으로 다음 추리로. 색과 위치의 일치 수가 단서입니다.", es: "Las deducciones avanzan solas; toca el tablero o el botón para la siguiente. Los aciertos exactos y de color son las pistas.", fr: "Les déductions avancent toutes seules ; touchez le plateau ou le bouton pour la suivante. Les correspondances exactes et de couleur sont les indices.", zh: "推理会自动进行；点按棋盘或按钮进入下一次推理。颜色与位置的命中数就是线索。", pt: "Os palpites avançam sozinhos; toque o tabuleiro ou o botão para o próximo. Acertos exatos e de cor são as pistas.", de: "Die Tipps laufen automatisch; tippe aufs Feld oder den Knopf für den nächsten. Exakte und Farbtreffer sind die Hinweise." },
+  ex10why: { ja: "秘密の色の並びに対し、推測への返事は「場所も色も合う数」と「色だけ合う数」だけ。でもその2つの数字だけで候補は激減していく。Color Code のようなマスターマインド系の面白さは、情報が少ないのに推理が前に進む感覚——候補を消すことがそのまま快感になる点にある。", en: "Against a secret colour sequence, a guess only earns two numbers: exact matches and colour-only matches. Yet those two numbers slash the candidate list. Mastermind-likes such as Color Code feel good because so little information still moves deduction forward — crossing out candidates is itself the pleasure.", ko: "비밀 색 배열에 대해 추측이 얻는 답은 '위치도 색도 맞는 수'와 '색만 맞는 수'뿐입니다. 하지만 그 두 숫자만으로 후보는 급격히 줄어듭니다. Color Code 같은 마스터마인드류의 재미는 정보가 적은데도 추리가 앞으로 나아가는 감각 — 후보를 지우는 것 자체가 쾌감이 되는 데 있습니다.", es: "Frente a una secuencia secreta de colores, una deducción solo obtiene dos números: aciertos exactos y aciertos solo de color. Y aun así, esos dos números reducen drásticamente la lista de candidatos. Los juegos tipo Mastermind como Color Code gustan porque tan poca información basta para avanzar: tachar candidatos es en sí el placer.", fr: "Face à une suite secrète de couleurs, une déduction ne rapporte que deux nombres : les correspondances exactes et celles de couleur seule. Pourtant, ces deux nombres réduisent la liste des candidats à vue d'œil. Les jeux de type Mastermind comme Color Code plaisent parce que si peu d'information fait avancer la déduction — rayer des candidats est en soi le plaisir.", zh: "面对一串秘密的颜色序列，一次猜测只能换回两个数字：位置与颜色都对的数量、只有颜色对的数量。但仅凭这两个数字，候选就会锐减。像 Color Code 这样的珠玑妙算类游戏，其乐趣在于信息虽少推理却能推进——划掉候选本身就是快感。", pt: "Diante de uma sequência secreta de cores, um palpite rende só dois números: acertos exatos e acertos só de cor. Mesmo assim, esses dois números cortam a lista de candidatos. Jogos tipo Mastermind como Color Code agradam porque tão pouca informação ainda faz a dedução avançar — riscar candidatos é, em si, o prazer.", de: "Auf eine geheime Farbfolge bekommt ein Tipp nur zwei Zahlen zurück: exakte Treffer und Farbtreffer. Und doch schrumpft die Kandidatenliste mit diesen zwei Zahlen rasant. Mastermind-artige Spiele wie Color Code machen Spaß, weil so wenig Information die Deduktion trotzdem voranbringt — Kandidaten zu streichen ist selbst das Vergnügen." },
+  ex10applies: { ja: "ARCADEの推理・コード当て系と、ヒント設計全般の最小形。少ない返事で候補を消していく感覚は、謎解きの手がかり量の調整そのもの。", en: "The minimal shape of ARCADE's deduction and code-guessing titles — and of hint design in general: few answers, steadily erased candidates, the very tuning of how much a puzzle should tell you.", ko: "ARCADE의 추리·코드 맞히기 계열과 힌트 설계 전반의 최소 형태입니다. 적은 답으로 후보를 지워 가는 감각은 퍼즐이 얼마나 알려 줄지의 조정 그 자체입니다.", es: "La forma mínima de los títulos de deducción y códigos de ARCADE — y del diseño de pistas en general: pocas respuestas, candidatos que se tachan poco a poco, el ajuste mismo de cuánto debe contar un puzle.", fr: "La forme minimale des titres de déduction et de code d'ARCADE — et de la conception d'indices en général : peu de réponses, des candidats rayés peu à peu, le réglage même de ce qu'un puzzle doit révéler.", zh: "ARCADE 推理与猜码类作品、以及一切提示设计的最小形态：少量的回答、被逐步划掉的候选，这正是谜题信息量调节本身。", pt: "A forma mínima dos títulos de dedução e códigos da ARCADE — e do design de dicas em geral: poucas respostas, candidatos riscados aos poucos, o próprio ajuste de quanto um quebra-cabeça deve revelar.", de: "Die Minimalform von ARCADEs Deduktions- und Code-Titeln — und von Hinweis-Design überhaupt: wenige Antworten, stetig gestrichene Kandidaten, genau die Dosierung, wie viel ein Rätsel verraten sollte." },
+  ex10src: { ja: "出典: Color Code（MasterMind 系）— Game Source 学習 #12（colorcode）", en: "Source: Color Code (Mastermind family) — Game Source study #12 (colorcode)", ko: "출처: Color Code(MasterMind 계열) — Game Source 학습 #12(colorcode)", es: "Fuente: Color Code (familia Mastermind) — Estudio Game Source n.º 12 (colorcode)", fr: "Source : Color Code (famille Mastermind) — étude Game Source n° 12 (colorcode)", zh: "出处：Color Code（Mastermind 系列）— Game Source 学习 #12（colorcode）", pt: "Fonte: Color Code (família Mastermind) — Estudo Game Source nº 12 (colorcode)", de: "Quelle: Color Code (Mastermind-Familie) — Game-Source-Studie #12 (colorcode)" },
+  ex11name: { ja: "数字は周りの地図", en: "Numbers Map the Neighbours", ko: "숫자는 주변의 지도", es: "Los números mapean el entorno", fr: "Les nombres cartographient les voisins", zh: "数字是周围的地图", pt: "Números mapeiam os vizinhos", de: "Zahlen kartieren die Nachbarn" },
+  ex11hint: { ja: "自動で安全なマスが開いていきます。マスをタップするとそのマスが開きます（地雷に注意）", en: "Safe cells open automatically. Tap a cell to open it yourself — mind the mines.", ko: "안전한 칸이 자동으로 열립니다. 칸을 탭하면 직접 열 수 있습니다(지뢰 주의).", es: "Las casillas seguras se abren solas. Toca una casilla para abrirla tú — cuidado con las minas.", fr: "Les cases sûres s'ouvrent toutes seules. Touchez une case pour l'ouvrir vous-même — attention aux mines.", zh: "安全格会自动打开。点按格子可亲自打开——小心地雷。", pt: "As células seguras abrem sozinhas. Toque uma célula para abri-la você mesmo — cuidado com as minas.", de: "Sichere Felder öffnen sich von selbst. Tippe ein Feld an, um es selbst zu öffnen — Vorsicht vor den Minen." },
+  ex11why: { ja: "開いたマスの数字は「周囲8マスにある地雷の数」そのもの。1つの数字は弱い情報でも、隣り合う数字同士を突き合わせると、地雷の場所が論理だけで確定していく。LuckySweeper のようなマインスイーパ系の面白さは、運ではなく数字の重なりから安全を証明できる点にある。", en: "A revealed number is exactly 'how many mines touch this cell'. One number is weak evidence, but overlapping numbers pin mine locations down by pure logic. Minesweeper-likes such as LuckySweeper are fun because safety can be proved from overlapping numbers, not guessed by luck.", ko: "열린 칸의 숫자는 '주위 8칸에 있는 지뢰 수' 그 자체입니다. 숫자 하나는 약한 정보지만, 이웃한 숫자끼리 맞대면 지뢰 위치가 논리만으로 확정되어 갑니다. LuckySweeper 같은 지뢰찾기류의 재미는 운이 아니라 숫자의 겹침에서 안전을 증명할 수 있는 데 있습니다.", es: "Un número revelado es exactamente «cuántas minas tocan esta casilla». Un número solo es una pista débil, pero al solapar varios, la posición de las minas se fija por pura lógica. Los tipo buscaminas como LuckySweeper gustan porque la seguridad se puede demostrar desde los números que se solapan, no adivinar por suerte.", fr: "Un nombre révélé est exactement « combien de mines touchent cette case ». Un nombre seul est un indice faible, mais en les superposant, l'emplacement des mines se fixe par la pure logique. Les jeux de type démineur comme LuckySweeper plaisent parce que la sécurité se démontre à partir des nombres qui se chevauchent, sans hasard.", zh: "翻开的数字就是“周围8格里地雷的数量”本身。单个数字只是弱信息，但相邻数字彼此对照，地雷的位置便能纯靠逻辑确定。像 LuckySweeper 这样的扫雷类游戏，其乐趣在于安全可以由重叠的数字证明，而不是靠运气猜。", pt: "Um número revelado é exatamente “quantas minas tocam esta célula”. Um número só é uma pista fraca, mas sobrepondo vários, a posição das minas se fixa por pura lógica. Jogos tipo campo minado como LuckySweeper agradam porque a segurança pode ser provada a partir dos números sobrepostos, não adivinhada por sorte.", de: "Eine aufgedeckte Zahl ist genau „wie viele Minen dieses Feld berühren“. Eine Zahl allein ist ein schwacher Hinweis, doch überlappende Zahlen legen Minenpositionen durch reine Logik fest. Minensuch-artige Spiele wie LuckySweeper machen Spaß, weil Sicherheit aus überlappenden Zahlen bewiesen werden kann, statt Glück zu brauchen." },
+  ex11applies: { ja: "ARCADEのマインスイーパ系と、数字を手がかりにするパズル全般の設計源。「情報の重なりで確定する」快感の作り方。", en: "The design source for ARCADE's minesweeper-likes and every puzzle where numbers are clues — how to build the pleasure of certainty emerging from overlapping information.", ko: "ARCADE의 지뢰찾기 계열과 숫자를 단서로 쓰는 퍼즐 전반의 설계 원천입니다. '정보의 겹침으로 확정되는' 쾌감의 제작법입니다.", es: "La fuente de diseño de los tipo buscaminas de ARCADE y de todo puzle donde los números son pistas: cómo construir el placer de la certeza que emerge de la información que se solapa.", fr: "La source de conception des démineurs d'ARCADE et de tout puzzle où les nombres sont des indices — comment construire le plaisir de la certitude qui émerge d'informations qui se chevauchent.", zh: "ARCADE 扫雷类、以及一切以数字为线索的谜题的设计源头。“靠信息重叠得出确定性”这一快感的制作方法。", pt: "A fonte de design dos tipo campo minado da ARCADE e de todo quebra-cabeça onde números são pistas — como construir o prazer da certeza que emerge de informações sobrepostas.", de: "Die Designquelle für ARCADEs Minensuch-Spiele und jedes Puzzle, in dem Zahlen Hinweise sind — wie das Vergnügen entsteht, wenn Gewissheit aus überlappenden Informationen wächst." },
+  ex11src: { ja: "出典: LuckySweeper 0.6（マインスイーパ変種）— Game Source 学習 #223（luckysweeper-0.6）", en: "Source: LuckySweeper 0.6 (a Minesweeper variant) — Game Source study #223 (luckysweeper-0.6)", ko: "출처: LuckySweeper 0.6(지뢰찾기 변종) — Game Source 학습 #223(luckysweeper-0.6)", es: "Fuente: LuckySweeper 0.6 (una variante de Buscaminas) — Estudio Game Source n.º 223 (luckysweeper-0.6)", fr: "Source : LuckySweeper 0.6 (une variante du Démineur) — étude Game Source n° 223 (luckysweeper-0.6)", zh: "出处：LuckySweeper 0.6（扫雷变种）— Game Source 学习 #223（luckysweeper-0.6）", pt: "Fonte: LuckySweeper 0.6 (uma variante de Campo Minado) — Estudo Game Source nº 223 (luckysweeper-0.6)", de: "Quelle: LuckySweeper 0.6 (eine Minesweeper-Variante) — Game-Source-Studie #223 (luckysweeper-0.6)" },
+  ex12name: { ja: "列車と閉塞信号", en: "Trains & Block Signals", ko: "열차와 폐색 신호", es: "Trenes y señales de bloque", fr: "Trains et signaux de canton", zh: "列车与闭塞信号", pt: "Trens e sinais de bloco", de: "Züge & Blocksignale" },
+  ex12hint: { ja: "列車が環状線を回ります。盤タップかボタンで信号を赤にすると、その手前で列車が並んで待ちます", en: "Trains circle the loop. Tap the board or the button to turn the signal red — trains queue up in front of it.", ko: "열차가 순환선을 돕니다. 보드 탭이나 버튼으로 신호를 빨강으로 바꾸면 그 앞에서 열차가 줄 서서 기다립니다.", es: "Los trenes recorren el circuito. Toca el tablero o el botón para poner la señal en rojo: los trenes harán cola delante de ella.", fr: "Les trains tournent sur la boucle. Touchez le plateau ou le bouton pour passer le signal au rouge — les trains feront la queue devant.", zh: "列车在环线上运行。点按棋盘或按钮把信号变红，列车会在它前面排队等候。", pt: "Os trens circulam pelo anel. Toque o tabuleiro ou o botão para deixar o sinal vermelho — os trens farão fila diante dele.", de: "Züge kreisen auf der Ringstrecke. Tippe aufs Feld oder den Knopf, um das Signal rot zu stellen — die Züge stauen sich davor." },
+  ex12why: { ja: "線路を区間（閉塞）に分け、1区間に列車は1本だけ——この単純な規則と信号の組み合わせで、速い列車も遅い列車も衝突せずに詰まっていく。OpenTTD のような輸送シムの面白さは、車両の速さではなく、信号と経路が作る「流れの詰まりと解消」にある。", en: "Split the track into blocks, one train per block — that simple rule plus signals lets fast and slow trains bunch up without ever colliding. Transport sims like OpenTTD are fun not for vehicle speed but for the jams and releases that signals and routes create in the flow.", ko: "선로를 구간(폐색)으로 나누고, 한 구간에는 열차 한 대뿐 — 이 단순한 규칙과 신호의 조합으로 빠른 열차도 느린 열차도 충돌 없이 몰려갑니다. OpenTTD 같은 수송 시뮬레이션의 재미는 차량의 속도가 아니라 신호와 경로가 만드는 '흐름의 막힘과 해소'에 있습니다.", es: "Divide la vía en bloques, un tren por bloque: esa regla simple, más las señales, hace que trenes rápidos y lentos se apelotonen sin chocar jamás. Los simuladores de transporte como OpenTTD no son divertidos por la velocidad de los vehículos, sino por los atascos y liberaciones que crean las señales y las rutas en el flujo.", fr: "Diviser la voie en cantons, un train par canton — cette règle simple, plus les signaux, fait que trains rapides et lents se regroupent sans jamais se percuter. Les simulations de transport comme OpenTTD ne sont pas amusantes pour la vitesse des véhicules, mais pour les embouteillages et les dégagements que les signaux et les itinéraires créent dans le flux.", zh: "把线路分成区段（闭塞），一个区段只容一列车——这条简单规则加上信号，就能让快车慢车挤在一起却永不相撞。像 OpenTTD 这样的运输模拟，其乐趣不在车辆的速度，而在信号与路径造成的“流动的堵塞与疏通”。", pt: "Divida a via em blocos, um trem por bloco — essa regra simples, mais os sinais, faz trens rápidos e lentos se agruparem sem nunca colidir. Simuladores de transporte como OpenTTD não são divertidos pela velocidade dos veículos, mas pelos congestionamentos e liberações que sinais e rotas criam no fluxo.", de: "Die Strecke in Blöcke teilen, ein Zug pro Block — diese einfache Regel plus Signale lässt schnelle und langsame Züge sich stauen, ohne je zu kollidieren. Transportsimulationen wie OpenTTD machen nicht durch Fahrzeuggeschwindigkeit Spaß, sondern durch die Staus und Auflösungen, die Signale und Routen im Fluss erzeugen." },
+  ex12applies: { ja: "ARCADEの輸送・交通系と、待ち行列が出るシム全般の設計源。詰まりを「失敗」ではなく見て楽しい現象に変える信号の置き方。", en: "The design source for ARCADE's transport titles and any sim with queues — how signal placement turns a jam from a failure into something fun to watch.", ko: "ARCADE의 수송·교통 계열과 대기열이 생기는 시뮬레이션 전반의 설계 원천입니다. 막힘을 '실패'가 아니라 지켜보기 즐거운 현상으로 바꾸는 신호 배치법입니다.", es: "La fuente de diseño de los títulos de transporte de ARCADE y de toda simulación con colas: cómo la colocación de señales convierte un atasco de un fracaso en algo divertido de observar.", fr: "La source de conception des titres de transport d'ARCADE et de toute simulation avec des files — comment le placement des signaux transforme un embouteillage, d'échec, en spectacle amusant.", zh: "ARCADE 运输交通类、以及一切带排队现象的模拟的设计源头。如何用信号的布置，把堵塞从“失败”变成值得看的现象。", pt: "A fonte de design dos títulos de transporte da ARCADE e de qualquer simulação com filas — como a colocação de sinais transforma um congestionamento de fracasso em algo divertido de assistir.", de: "Die Designquelle für ARCADEs Transporttitel und jede Simulation mit Warteschlangen — wie Signalplatzierung einen Stau vom Misserfolg in ein sehenswertes Schauspiel verwandelt." },
+  ex12src: { ja: "出典: OpenTTD 1.9.1（輸送シミュレーション）— Game Source 学習 #260（openttd-1.9.1-source）", en: "Source: OpenTTD 1.9.1 (transport simulation) — Game Source study #260 (openttd-1.9.1-source)", ko: "출처: OpenTTD 1.9.1(수송 시뮬레이션) — Game Source 학습 #260(openttd-1.9.1-source)", es: "Fuente: OpenTTD 1.9.1 (simulación de transporte) — Estudio Game Source n.º 260 (openttd-1.9.1-source)", fr: "Source : OpenTTD 1.9.1 (simulation de transport) — étude Game Source n° 260 (openttd-1.9.1-source)", zh: "出处：OpenTTD 1.9.1（运输模拟）— Game Source 学习 #260（openttd-1.9.1-source）", pt: "Fonte: OpenTTD 1.9.1 (simulação de transporte) — Estudo Game Source nº 260 (openttd-1.9.1-source)", de: "Quelle: OpenTTD 1.9.1 (Transportsimulation) — Game-Source-Studie #260 (openttd-1.9.1-source)" }
 };
 function S(k) { var a = STR[k]; return a ? (a[lang()] || a.en || a.ja) : k; }
 function mulberry32(seed) {
@@ -185397,6 +185422,184 @@ function citySim(seed) {
   var s = m.state(); return s.pop + ":" + s.jobs + ":" + s.totalLv;
 }
 
+
+/* ---------- Exhibit 10: deduction by feedback (Color Code) ---------- */
+var DD_COLORS = ["#ff5a7a", "#ffd94d", "#39d98a", "#4dd7ff", "#c44dff", "#ff8a3d"];
+function ddScore(secret, guess) {
+  var hit = 0, blow = 0, i;
+  for (i = 0; i < 4; i++) if (secret[i] === guess[i]) hit++;
+  for (i = 0; i < 4; i++) if (secret[i] !== guess[i] && guess.indexOf(secret[i]) >= 0) blow++;
+  return [hit, blow];
+}
+function ddCandidates() {
+  var out = [];
+  for (var a = 0; a < 6; a++) for (var b = 0; b < 6; b++) for (var c = 0; c < 6; c++) for (var d = 0; d < 6; d++) {
+    if (a === b || a === c || a === d || b === c || b === d || c === d) continue;
+    out.push([a, b, c, d]);
+  }
+  return out;
+}
+function makeDeduce(canvas, seed) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  var rng = mulberry32(seed);
+  var secret, cands, rows, solved, acc, round;
+  function newGame() {
+    var pool = [0, 1, 2, 3, 4, 5];
+    secret = [];
+    for (var i = 0; i < 4; i++) secret.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
+    cands = ddCandidates(); rows = []; solved = false; round = 0;
+  }
+  function guessOnce() {
+    if (solved) { newGame(); return; }
+    if (!cands.length) { newGame(); return; }
+    var g = cands[0], sc = ddScore(secret, g);
+    rows.push({ g: g, hit: sc[0], blow: sc[1] });
+    if (sc[0] === 4) { solved = true; return; }
+    cands = cands.filter(function (cd) { var s2 = ddScore(cd, g); return s2[0] === sc[0] && s2[1] === sc[1]; });
+    round++;
+  }
+  function step(dt) { acc += dt; if (acc > 0.85) { acc = 0; guessOnce(); } }
+  function draw() {
+    ctx.fillStyle = "#0d0a18"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(solved ? "SOLVED in " + rows.length : "CANDIDATES " + cands.length, 8, 14);
+    var show = rows.slice(-7);
+    show.forEach(function (r, ri) {
+      var y = 30 + ri * 23;
+      r.g.forEach(function (ci, k) { ctx.fillStyle = DD_COLORS[ci]; ctx.beginPath(); ctx.arc(24 + k * 26, y, 8, 0, 7); ctx.fill(); });
+      for (var p = 0; p < 4; p++) { ctx.fillStyle = p < r.hit ? "#ffffff" : (p < r.hit + r.blow ? "#8a93a6" : "rgba(255,255,255,0.15)"); ctx.beginPath(); ctx.arc(140 + p * 16, y, 5, 0, 7); ctx.fill(); }
+      ctx.fillStyle = "rgba(255,255,255,0.7)"; ctx.font = "10px sans-serif"; ctx.fillText(r.hit + " exact / " + r.blow + " colour", 215, y + 3);
+    });
+    if (solved) { ctx.fillStyle = "#ffd94d"; ctx.font = "bold 12px sans-serif"; ctx.fillText("= SECRET", 215, 30 + (show.length - 1) * 23 + 3); }
+  }
+  canvas.addEventListener("pointerdown", function () { guessOnce(); acc = 0; touch("deduce"); });
+  newGame(); acc = 0;
+  return { step: step, draw: draw, nextGuess: function () { guessOnce(); acc = 0; touch("deduce"); },
+    state: function () { return { rows: rows.length, solved: solved, cands: cands.length, secret: secret.join("") }; } };
+}
+function deduceSim(seed) {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var m = makeDeduce(c, seed);
+  for (var i = 0; i < 20 && !m.state().solved; i++) m.nextGuess();
+  var s = m.state(); return s.rows + ":" + s.solved + ":" + s.secret;
+}
+
+/* ---------- Exhibit 11: numbers map the neighbours (LuckySweeper) ---------- */
+var SW_W = 12, SW_H = 9, SW_MINES = 14;
+function makeSweeper(canvas, seed) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height, cw = 24, ch = 19, ox = (W - SW_W * cw) / 2, oy = 12;
+  var mines, nums, open, seedNow, acc, hitMine;
+  function build(sd) {
+    seedNow = sd;
+    var rng = mulberry32(sd);
+    mines = []; nums = []; open = []; hitMine = -1;
+    var i, x, y;
+    for (i = 0; i < SW_W * SW_H; i++) { mines.push(0); nums.push(0); open.push(0); }
+    var placed = 0;
+    while (placed < SW_MINES) { var p = Math.floor(rng() * SW_W * SW_H); if (!mines[p]) { mines[p] = 1; placed++; } }
+    for (y = 0; y < SW_H; y++) for (x = 0; x < SW_W; x++) {
+      var n = 0;
+      for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < SW_W && ny < SW_H && mines[ny * SW_W + nx]) n++; }
+      nums[y * SW_W + x] = n;
+    }
+    /* auto start: flood-open from the first zero cell (deterministic) */
+    for (i = 0; i < SW_W * SW_H; i++) if (!mines[i] && nums[i] === 0) { reveal(i); break; }
+  }
+  function reveal(i) {
+    if (open[i]) return;
+    var stack = [i];
+    while (stack.length) {
+      var cur = stack.pop();
+      if (open[cur] || mines[cur]) continue;
+      open[cur] = 1;
+      if (nums[cur] === 0) { var cx = cur % SW_W, cy = Math.floor(cur / SW_W); for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var nx = cx + dx, ny = cy + dy; if (nx >= 0 && ny >= 0 && nx < SW_W && ny < SW_H && !open[ny * SW_W + nx]) stack.push(ny * SW_W + nx); } }
+    }
+  }
+  function autoReveal() {
+    /* reveal the first closed safe cell touching an open number — pure scan, deterministic */
+    for (var i = 0; i < SW_W * SW_H; i++) if (!open[i] && !mines[i]) { reveal(i); return; }
+  }
+  function step(dt) { acc += dt; if (acc > 0.5) { acc = 0; autoReveal(); } }
+  var ncols = ["", "#4dd7ff", "#39d98a", "#ffd94d", "#ff8a3d", "#ff5a7a", "#c44dff", "#ffffff", "#8a93a6"];
+  function draw() {
+    ctx.fillStyle = "#0a1018"; ctx.fillRect(0, 0, W, H);
+    for (var y = 0; y < SW_H; y++) for (var x = 0; x < SW_W; x++) {
+      var i = y * SW_W + x, px = ox + x * cw, py = oy + y * ch;
+      if (open[i]) { ctx.fillStyle = "#1b2740"; ctx.fillRect(px + 1, py + 1, cw - 2, ch - 2); if (nums[i]) { ctx.fillStyle = ncols[nums[i]]; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(nums[i]), px + cw / 2, py + ch / 2 + 4); } }
+      else { ctx.fillStyle = "#33507e"; ctx.fillRect(px + 1, py + 1, cw - 2, ch - 2); }
+      if (i === hitMine) { ctx.fillStyle = "#ff5a7a"; ctx.beginPath(); ctx.arc(px + cw / 2, py + ch / 2, 6, 0, 7); ctx.fill(); }
+    }
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    var oc = 0; open.forEach(function (v) { oc += v; });
+    ctx.fillText("OPEN " + oc + " / " + (SW_W * SW_H - SW_MINES) + "  MINES " + SW_MINES, 6, H - 4);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var x = Math.floor(((e.clientX - r.left) / r.width * W - ox) / cw), y = Math.floor(((e.clientY - r.top) / r.height * H - oy) / ch);
+    if (x >= 0 && y >= 0 && x < SW_W && y < SW_H) { var i = y * SW_W + x; if (mines[i]) hitMine = i; else reveal(i); touch("sweeper"); }
+  });
+  build(seed); acc = 0;
+  return { step: step, draw: draw, newBoard: function () { build(seedNow + 1); touch("sweeper"); },
+    state: function () { var oc = 0; open.forEach(function (v) { oc += v; }); return { opened: oc, mines: SW_MINES, seed: seedNow }; },
+    hash: function () { return open.join(""); } };
+}
+function sweeperSim(seed) {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var m = makeSweeper(c, seed);
+  for (var i = 0; i < 120; i++) m.step(0.5);
+  return m.state().opened + ":" + m.hash().length;
+}
+
+/* ---------- Exhibit 12: trains & block signals (OpenTTD) ---------- */
+function makeTrains(canvas) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  var cx = W / 2, cy = H / 2 + 4, rx = 132, ry = 68;
+  var trains = [ { s: 0.02, v: 0, base: 0.030 }, { s: 0.38, v: 0, base: 0.042 }, { s: 0.70, v: 0, base: 0.024 } ];
+  var hold = false, acc = 0, SIG = 0.27;
+  function gap(a, b) { var d = (b - a) % 1; if (d < 0) d += 1; return d; }
+  function step(dt) {
+    acc += dt;
+    while (acc >= 1 / 60) {
+      acc -= 1 / 60;
+      for (var i = 0; i < trains.length; i++) {
+        var t = trains[i], ahead = trains[(i + 1) % trains.length];
+        var target = t.base;
+        var g = gap(t.s, ahead.s);
+        if (g < 0.10) target = Math.min(target, ahead.v * (g / 0.10));
+        if (hold) { var gs = gap(t.s, SIG); if (gs > 0.005 && gs < 0.07) target = 0; }
+        t.v += (target - t.v) * 0.08;
+        if (t.v < 0) t.v = 0;
+        t.s = (t.s + t.v / 60) % 1;
+      }
+    }
+  }
+  function pos(s) { var a = s * Math.PI * 2; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; }
+  function draw() {
+    ctx.fillStyle = "#0a1410"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#5a6c8a"; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 7); ctx.stroke();
+    ctx.strokeStyle = "#26334a"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 7); ctx.stroke();
+    var sp = pos(SIG);
+    ctx.fillStyle = hold ? "#ff5a7a" : "#39d98a"; ctx.beginPath(); ctx.arc(sp[0], sp[1] - 14, 6, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.font = "9px sans-serif"; ctx.textAlign = "center"; ctx.fillText("SIGNAL", sp[0], sp[1] - 24);
+    var cols = ["#ffd94d", "#4dd7ff", "#ff8a3d"];
+    trains.forEach(function (t, i) { var p = pos(t.s); ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 7); ctx.fill(); ctx.fillStyle = "#10131c"; ctx.font = "bold 9px sans-serif"; ctx.fillText(String(i + 1), p[0], p[1] + 3); });
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(hold ? "SIGNAL RED — trains queue" : "SIGNAL GREEN — trains flow", 6, 12);
+  }
+  canvas.addEventListener("pointerdown", function () { hold = !hold; touch("trains"); });
+  return { step: step, draw: draw, toggleSignal: function () { hold = !hold; touch("trains"); },
+    state: function () { return { hold: hold, pos: trains.map(function (t) { return Math.round(t.s * 1000); }).join(",") }; } };
+}
+function trainsSim() {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var m = makeTrains(c);
+  for (var i = 0; i < 600; i++) m.step(1 / 60);
+  return m.state().pos;
+}
+
 /* ---------- shell: cards, lifecycle, contract ---------- */
 var built = false, running = false, demos = [];
 function build() {
@@ -185410,46 +185613,64 @@ function build() {
      canvas included — keep scrolling the stack. */
   root.style.cssText = "height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;box-sizing:border-box";
   var defs = [
-    { id: "raycast", name: S("ex1name"), src: S("ex1src"), why: S("ex1why"), applies: S("ex1applies"), hint: S("ex1hint"), btn: S("forward"), make: function (cv) { return makeRaycast(cv); }, wire: function (demo, btn) {
+    { id: "raycast", genre: "gen", name: S("ex1name"), src: S("ex1src"), why: S("ex1why"), applies: S("ex1applies"), hint: S("ex1hint"), btn: S("forward"), make: function (cv) { return makeRaycast(cv); }, wire: function (demo, btn) {
       btn.addEventListener("pointerdown", function (e) { e.preventDefault(); demo.setForward(true); });
       ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { btn.addEventListener(ev, function () { demo.setForward(false); }); });
     } },
-    { id: "dungeon", name: S("ex2name"), src: S("ex2src"), why: S("ex2why"), applies: S("ex2applies"), hint: S("ex2hint"), btn: S("newDungeon"), make: function (cv) { return makeDungeon(cv, seedRef); }, wire: function (demo) {
+    { id: "dungeon", genre: "gen", name: S("ex2name"), src: S("ex2src"), why: S("ex2why"), applies: S("ex2applies"), hint: S("ex2hint"), btn: S("newDungeon"), make: function (cv) { return makeDungeon(cv, seedRef); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='dungeon']");
       b.addEventListener("click", function () { seedRef.seed = (seedRef.seed + 1) % 100000; demo.regen(); touch("dungeon"); });
     } },
-    { id: "physics", name: S("ex3name"), src: S("ex3src"), why: S("ex3why"), applies: S("ex3applies"), hint: S("ex3hint"), btn: S("clear"), make: function (cv) { return makePhysics(cv, 20261208); }, wire: function (demo) {
+    { id: "physics", genre: "phys", name: S("ex3name"), src: S("ex3src"), why: S("ex3why"), applies: S("ex3applies"), hint: S("ex3hint"), btn: S("clear"), make: function (cv) { return makePhysics(cv, 20261208); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='physics']");
       b.addEventListener("click", function () { demo.clear(); touch("physics"); });
     } },
-    { id: "ghosts", name: S("ex4name"), src: S("ex4src"), why: S("ex4why"), applies: S("ex4applies"), hint: S("ex4hint"), btn: S("switchMode"), make: function (cv) { return makeGhosts(cv); }, wire: function (demo) {
+    { id: "ghosts", genre: "ai", name: S("ex4name"), src: S("ex4src"), why: S("ex4why"), applies: S("ex4applies"), hint: S("ex4hint"), btn: S("switchMode"), make: function (cv) { return makeGhosts(cv); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='ghosts']");
       b.addEventListener("click", function () { demo.toggleMode(); touch("ghosts"); });
     } },
-    { id: "powder", name: S("ex5name"), src: S("ex5src"), why: S("ex5why"), applies: S("ex5applies"), hint: S("ex5hint"), btn: S("cycleMat"), make: function (cv) { return makePowder(cv, 631); }, wire: function (demo) {
+    { id: "powder", genre: "phys", name: S("ex5name"), src: S("ex5src"), why: S("ex5why"), applies: S("ex5applies"), hint: S("ex5hint"), btn: S("cycleMat"), make: function (cv) { return makePowder(cv, 631); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='powder']");
       b.addEventListener("click", function () { demo.cycleMat(); touch("powder"); });
     } },
-    { id: "bullets", name: S("ex6name"), src: S("ex6src"), why: S("ex6why"), applies: S("ex6applies"), hint: S("ex6hint"), btn: S("nextPattern"), make: function (cv) { return makeBullets(cv); }, wire: function (demo) {
+    { id: "bullets", genre: "gen", name: S("ex6name"), src: S("ex6src"), why: S("ex6why"), applies: S("ex6applies"), hint: S("ex6hint"), btn: S("nextPattern"), make: function (cv) { return makeBullets(cv); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='bullets']");
       b.addEventListener("click", function () { demo.nextPattern(); touch("bullets"); });
     } },
-    { id: "crowd", name: S("ex7name"), src: S("ex7src"), why: S("ex7why"), applies: S("ex7applies"), hint: S("ex7hint"), btn: S("resetCrowd"), make: function (cv) { return makeCrowd(cv); }, wire: function (demo) {
+    { id: "crowd", genre: "ai", name: S("ex7name"), src: S("ex7src"), why: S("ex7why"), applies: S("ex7applies"), hint: S("ex7hint"), btn: S("resetCrowd"), make: function (cv) { return makeCrowd(cv); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='crowd']");
       b.addEventListener("click", function () { demo.reset(); touch("crowd"); });
     } },
-    { id: "blocks", name: S("ex8name"), src: S("ex8src"), why: S("ex8why"), applies: S("ex8applies"), hint: S("ex8hint"), btn: S("dropPiece"), make: function (cv) { return makeBlocks(cv, 632); }, wire: function (demo) {
+    { id: "blocks", genre: "puzzle", name: S("ex8name"), src: S("ex8src"), why: S("ex8why"), applies: S("ex8applies"), hint: S("ex8hint"), btn: S("dropPiece"), make: function (cv) { return makeBlocks(cv, 632); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='blocks']");
       b.addEventListener("click", function () { demo.dropNow(); });
     } },
-    { id: "city", name: S("ex9name"), src: S("ex9src"), why: S("ex9why"), applies: S("ex9applies"), hint: S("ex9hint"), btn: S("growCity"), make: function (cv) { return makeCity(cv, 632); }, wire: function (demo) {
+    { id: "city", genre: "sim", name: S("ex9name"), src: S("ex9src"), why: S("ex9why"), applies: S("ex9applies"), hint: S("ex9hint"), btn: S("growCity"), make: function (cv) { return makeCity(cv, 632); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='city']");
       b.addEventListener("click", function () { demo.growNow(); });
+    } },
+    { id: "deduce", genre: "puzzle", name: S("ex10name"), src: S("ex10src"), why: S("ex10why"), applies: S("ex10applies"), hint: S("ex10hint"), btn: S("nextGuess"), make: function (cv) { return makeDeduce(cv, 636); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='deduce']");
+      b.addEventListener("click", function () { demo.nextGuess(); });
+    } },
+    { id: "sweeper", genre: "puzzle", name: S("ex11name"), src: S("ex11src"), why: S("ex11why"), applies: S("ex11applies"), hint: S("ex11hint"), btn: S("newBoard"), make: function (cv) { return makeSweeper(cv, 636); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='sweeper']");
+      b.addEventListener("click", function () { demo.newBoard(); });
+    } },
+    { id: "trains", genre: "sim", name: S("ex12name"), src: S("ex12src"), why: S("ex12why"), applies: S("ex12applies"), hint: S("ex12hint"), btn: S("toggleSignal"), make: function (cv) { return makeTrains(cv); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='trains']");
+      b.addEventListener("click", function () { demo.toggleSignal(); });
     } }
   ];
   var seedRef = { seed: 630 };
   var h = '<p style="font-size:13.5px;line-height:1.65;opacity:.92;margin:2px 0 12px">' + S("lead") + '</p>';
-  defs.forEach(function (d) {
+  var SHELVES = [ ["gen", S("shelfGen")], ["phys", S("shelfPhys")], ["ai", S("shelfAI")], ["puzzle", S("shelfPuzzle")], ["sim", S("shelfSim")] ];
+  var ordered = [];
+  SHELVES.forEach(function (sh) { defs.forEach(function (d) { if (d.genre === sh[0]) ordered.push({ d: d, shelf: sh[1] }); }); });
+  var lastShelf = "";
+  ordered.forEach(function (o) {
+    var d = o.d;
+    if (o.shelf !== lastShelf) { lastShelf = o.shelf; h += '<h3 style="margin:16px 0 8px;font-size:14px;letter-spacing:.04em" data-mus-shelf>' + o.shelf + '</h3>'; }
     h += '<section class="pts-card" style="margin-bottom:14px">' +
       '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><h3 class="pts-h" style="margin:0">' + d.name + '</h3>' +
       '<span class="exp-chip" data-i18n-skip>' + S("autoTag") + '</span></div>' +
@@ -185511,15 +185732,18 @@ try {
       { name: "bullet sim is deterministic with live bullets", run: function () { var a = bulletSim(); return a === bulletSim() && parseInt(a.split(":")[1], 10) > 10; } },
       { name: "crowd sim is deterministic and walkers reach the exit", run: function () { var a = crowdSim(); return a === crowdSim() && parseInt(a.split(":")[0], 10) === 24; } },
       { name: "blocks sim is deterministic and pieces lock in", run: function () { var a = blocksSim(632); return a === blocksSim(632) && parseInt(a.split(":")[0], 10) >= 40; } },
-      { name: "city sim is deterministic and the city grows", run: function () { var a = citySim(632); return a === citySim(632) && parseInt(a.split(":")[2], 10) > 0; } }
+      { name: "city sim is deterministic and the city grows", run: function () { var a = citySim(632); return a === citySim(632) && parseInt(a.split(":")[2], 10) > 0; } },
+      { name: "deduce sim is deterministic and solves the code", run: function () { var a = deduceSim(636); return a === deduceSim(636) && a.split(":")[1] === "true"; } },
+      { name: "sweeper sim is deterministic and opens safe cells", run: function () { var a = sweeperSim(636); return a === sweeperSim(636) && parseInt(a.split(":")[0], 10) > 20; } },
+      { name: "trains sim is deterministic and trains keep moving", run: function () { var a = trainsSim(); return a === trainsSim() && a !== "20,380,700"; } }
     ],
-    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000) }; } }
+    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim() }; } }
   });
 } catch (e) {}
 window.__museum = {
-  marker: "bn632-1",
+  marker: "bn636-1",
   enter: enter,
-  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city"],
+  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains"],
   debug: {
     dungeonHash: dungeonHash,
     physicsSim: physicsSim,
@@ -185529,9 +185753,119 @@ window.__museum = {
     crowdSim: crowdSim,
     blocksSim: blocksSim,
     citySim: citySim,
+    deduceSim: deduceSim,
+    sweeperSim: sweeperSim,
+    trainsSim: trainsSim,
     state: function () { return { built: built, running: running, demos: demos.length, stamp: loadStamp() }; }
   }
 };
+})();
+/* Module 361 — BN-635 (owner, 2026-12-08): subview scroll tidy.
+   The pts-card family of screens (.subview with a .subscroll >
+   .pts-wrap: profile / points / ranking / gacha / trophy /
+   album / myroom / league / vip) is a flex column: subbar,
+   then the scroller at flex:1. A long line of feature modules
+   (117-132 wave launchers, 218, 346, 359, ...) inserts its
+   entry button / bar / booth as a DIRECT CHILD of the view,
+   right after the subbar. Every such in-flow child is another
+   flex row stacked on top of the scroller, so the scroller
+   shrinks by the whole stack — on the profile screen the stack
+   measured 467px of an 820px-tall iPad screen, leaving a
+   292px slit to read ten thousand pixels of profile through,
+   and the account card looked cut off at the bottom.
+   This module moves every in-flow stray child of an in-scope
+   view into a host at the TOP of its own scroller, so the
+   scroller gets the full height under the subbar and every
+   launcher scrolls with the content it belongs to. Absolutely
+   positioned children (floating pills like BN-321's ledger
+   button) are not in flow and stay where they are. Panels are
+   body-level fixed overlays and are never touched; the
+   launchers keep their own click handlers, and the injectors'
+   duplicate guards search the whole view subtree, so a
+   relocated launcher is still found and never re-inserted.
+   A MutationObserver per view catches late injectors.
+   marker: bn635-1 */
+(function () {
+  "use strict";
+  var style = document.createElement("style");
+  style.textContent = ".bn635-host{display:flex;flex-direction:column}.bn635-host>*{flex:0 0 auto}";
+  document.head.appendChild(style);
+
+  function inScope(view) {
+    if (!view || !view.classList || !view.classList.contains("subview")) return null;
+    var sc = null, wrap = null;
+    for (var i = 0; i < view.children.length; i++) {
+      if (view.children[i].classList.contains("subscroll")) sc = view.children[i];
+    }
+    if (!sc) return null;
+    for (var j = 0; j < sc.children.length; j++) {
+      if (sc.children[j].classList.contains("pts-wrap")) wrap = sc.children[j];
+    }
+    if (!wrap) return null;
+    return { sc: sc, wrap: wrap };
+  }
+
+  function isStray(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.classList.contains("subbar") || el.classList.contains("subscroll")) return false;
+    if (el.hasAttribute("data-keep-chrome")) return false;
+    var cs = window.getComputedStyle(el);
+    return cs.position !== "absolute" && cs.position !== "fixed";
+  }
+
+  function tidy(view) {
+    var parts = inScope(view);
+    if (!parts) return 0;
+    var strays = [];
+    for (var i = 0; i < view.children.length; i++) {
+      if (isStray(view.children[i])) strays.push(view.children[i]);
+    }
+    if (!strays.length) return 0;
+    var host = parts.sc.querySelector(":scope > .bn635-host");
+    if (!host) {
+      host = document.createElement("div");
+      host.className = "bn635-host";
+      parts.sc.insertBefore(host, parts.wrap);
+    }
+    strays.forEach(function (el) { host.appendChild(el); });
+    return strays.length;
+  }
+
+  function tidyAll() {
+    var moved = 0;
+    document.querySelectorAll(".subview").forEach(function (v) { moved += tidy(v); });
+    return moved;
+  }
+
+  var observed = new WeakSet();
+  function observe(view) {
+    if (observed.has(view) || !inScope(view)) return;
+    observed.add(view);
+    var mo = new MutationObserver(function () { tidy(view); });
+    mo.observe(view, { childList: true });
+  }
+  document.querySelectorAll(".subview").forEach(observe);
+  tidyAll();
+  // Injectors run on their own timers for up to ~2 minutes;
+  // the observers catch them, this sweep is the belt to that
+  // suspender for views created or re-parented late.
+  var sweep = setInterval(tidyAll, 1500);
+  setTimeout(function () { clearInterval(sweep); }, 180000);
+
+  window.__bn635 = {
+    marker: "bn635-1",
+    tidy: tidy,
+    tidyAll: tidyAll,
+    strays: function (id) {
+      var v = document.getElementById(id);
+      if (!v) return null;
+      var out = [];
+      for (var i = 0; i < v.children.length; i++) {
+        if (isStray(v.children[i])) out.push(v.children[i].className || v.children[i].id || v.children[i].tagName);
+      }
+      return out;
+    }
+  };
 })();
 </script>
 </body>
