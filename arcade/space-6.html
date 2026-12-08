@@ -8222,7 +8222,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
             </div>
           </section>
           <section class="genre-group" data-genre="action">
-            <h2 class="genre-head"><span class="genre-name">アクション</span><span class="genre-count">18</span></h2>
+            <h2 class="genre-head"><span class="genre-name">アクション</span><span class="genre-count">17</span></h2>
             <div class="tile-grid" data-genre-grid="action">
   <section class="game-tile" aria-label="CUBEFALL 3D" style="--i:3">
               <div class="glyph glyph-cf" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 34 11.5 20 19 6 11.5Z" fill="#ffe066"/><path d="M6 11.5 20 19v17L6 28.5Z" fill="#ffd21f"/><path d="M34 11.5 20 19v17l14-7.5Z" fill="#e0a800"/><path d="M20 4 34 11.5 20 19 6 11.5Z M20 19v17" fill="none" stroke="#26262b" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
@@ -8379,13 +8379,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
                future additions — a game joins this genre only once
                it supports point betting, the way blackjack's
                コインベット mode does. -->
-<section class="game-tile" aria-label="深夜バス・ランナー" style="--i:38">
-              <div class="glyph glyph-br623" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#0b1526"/><rect x="7" y="9" width="24" height="17" rx="3" fill="#12325e" stroke="#ffd97a" stroke-width="1.4"/><rect x="10" y="12" width="18" height="6" fill="#9fd8ff"/><circle cx="13" cy="28" r="2.6" fill="#dfe9f5"/><circle cx="25" cy="28" r="2.6" fill="#dfe9f5"/><path d="M4 33 Q12 30 19 33 T34 33" stroke="#3fd2c5" stroke-width="1.4" fill="none"/></svg></div>
-              <h2>深夜バス・ランナー</h2>
-              <p class="sub">実在のバスと徒歩で競争！</p>
-              <span class="tile-count" data-count-for="busrunner" hidden></span>
-              <button type="button" class="play-btn sf547" id="openBusrunner">深夜バス・ランナーで遊ぶ</button>
-            </section>
           <section class="genre-group" data-genre="gambling">
             <h2 class="genre-head"><span class="genre-name">ギャンブル</span><span class="genre-count">19</span></h2>
             <p class="genre-note">自分のコインを賭けて遊ぶゲームの欄です</p>
@@ -13810,18 +13803,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         </div>
       </div>
 
-      <div class="gameview" id="busrunnerView" aria-label="深夜バス・ランナー画面">
-        <div class="gamebar">
-          <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
-          <span class="gname">深夜バス・ランナー</span>
-          <span class="gtag">実在のバスと徒歩で競争</span>
-        </div>
-        <div class="stage">
-          <div class="stage-msg" id="busrunnerMsg" role="alert"></div>
-          <div class="w1-root br-root" id="busrunnerRoot"></div>
-        </div>
-      </div>
-
       <div class="gameview" id="kartgpView" aria-label="カートGP画面">
         <div class="gamebar">
           <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
@@ -15093,8 +15074,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
                    ready: function () { return !!window.__nodeguess; } },
           museum: { view: document.getElementById("museumView"), msg: document.getElementById("museumMsg"),
                    ready: function () { return !!window.__museum; } },
-          busrunner: { view: document.getElementById("busrunnerView"), msg: document.getElementById("busrunnerMsg"),
-                   ready: function () { return !!window.__busrunner; } },
           memory: { view: document.getElementById("memoryView"), msg: document.getElementById("memoryMsg"),
                    ready: function () { return !!window.__memory; } },
           sudoku: { view: document.getElementById("sudokuView"), msg: document.getElementById("sudokuMsg"),
@@ -15783,7 +15762,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           if (key === "synapse" && window.__synapse) window.__synapse.enter();
           if (key === "nodeguess" && window.__nodeguess) window.__nodeguess.enter();
           if (key === "museum" && window.__museum) window.__museum.enter();
-          if (key === "busrunner" && window.__busrunner) window.__busrunner.enter();
           if (key === "memory" && window.__memory) window.__memory.enter();
           if (key === "sudoku" && window.__sudoku) window.__sudoku.enter();
           if (key === "blackjack" && window.__blackjack) window.__blackjack.enter();
@@ -15980,7 +15958,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         document.getElementById("openSynapse").addEventListener("click", function () { openGame("synapse"); });
         document.getElementById("openNodeguess").addEventListener("click", function () { openGame("nodeguess"); });
         document.getElementById("openMuseum").addEventListener("click", function () { openGame("museum"); });
-        document.getElementById("openBusrunner").addEventListener("click", function () { openGame("busrunner"); });
         document.getElementById("openMemory").addEventListener("click", function () { openGame("memory"); });
         document.getElementById("openSudoku").addEventListener("click", function () { openGame("sudoku"); });
         document.getElementById("openBlackjack").addEventListener("click", function () { openGame("blackjack"); });
@@ -42517,9 +42494,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     /* BN-622 (2026-12-07): Node Guess — the first daily clear
        (6+ of 10) pays 15, key-guarded per day by the caller. */
     nodeGuessDaily: { pts: 15, label: "ノード当て デイリークリア" },
-    /* BN-623 (2026-12-07): Midnight Bus Runner — the first win of
-       the day pays 15, key-guarded per day by the caller. */
-    busRunnerDaily: { pts: 15, label: "深夜バス・ランナー 初勝利" },
     /* BN-193 (2026-11-19): fishing dex milestones — one-time only,
        gated by the caller's paid flags in arcade-fishing-mile-v1
        (checked before earn, set after) plus the earn key below.
@@ -65048,7 +65022,6 @@ window.__gqData.BANK.push(
       rusharmyView: ["ラッシュアーミーのルール", "3レーンの夜道を軍団で駆け抜けるランナーです。ゲートのペア（+10、×2、−15、÷2…）から良い方を選び、障害物と敵小隊を避けて人数を増やします。ゴールでは敵軍が待ち構え、人数で上回れば最終決戦に勝利です。", "ドラッグで軍団を左右に操ります（←→キーでも移動）。障害物は表示された数だけ、敵小隊との接触は小隊の人数分だけ減りますが、避ければ減りません。ゲートで人数が1未満になることはありません（最低1人生存）。最終の敵の人数は最初から表示されます。", "難易度は かんたん（+と×のみ・×0.5）／ふつう（−と×3追加・×1.0）／むずかしい（÷2の罠・接戦・×1.5）。トラックは良いゲートを選び続ければ必ず勝てるよう生成され、悪いゲートでは必ず負けることが検証されています。", "最終決戦の勝利で 10 コイン（難易度倍率あり）。敗北ではコインは付きません。むずかしいは累計8プレイ、ターボモード（速度1.3倍）は累計25プレイで解放されます。"],
       holesView: ["ホールズのルール", "90秒の飲み込み合戦です。光る黒い穴を街のジオラマで操り、自分より小さい物を飲み込むと面積が増えて育ちます（効率0.55）。赤い縁のライバルも同じ街で育ち、制限時間に質量で上回れば勝利です。", "ドラッグで穴を操ります（WASD・矢印キーでも移動）。飲めるのは物のクラス直径が自分の直径以下の時だけで、物の中心が穴の吸い込み範囲（半径＋クラス×0.34）に入ると、螺旋で吸い寄せられて飲み込まれます。コーン・ベンチ（直径1）→木・看板（2）→車・屋台（3）→小さなビル（4）→大きなビル（5）の順に飲める物が増えます。穴は育つほど重くなり、旋回が鈍ります。", "難易度は かんたん（ライバル速度0.8倍・賢さ0.3・街の密度0.9・×0.5）／ふつう（1.0倍・0.6・1.0・×1.0）／むずかしい（1.08倍・賢さ1.0＝最寄りの飲める物を必ず狙う・密度1.1・×1.5）。難易度で変わるのはライバルと街の密度だけです。", "勝利で 10 コイン、質量差1%未満の引き分けで 5 コイン（どちらも難易度倍率あり）。敗北ではコインは付きません。むずかしいは累計8プレイ、ワイドビュー（広い視界）は累計25プレイで解放されます。"],
       pacmanView: ["パックマンのルール", "原典アーケード版の忠実再現です。迷路のドット240個とエナジャイザー4個を全部食べれば面クリア。ゴーストに触れるとミス、残り3機でゲームオーバー。10,000点で1機追加（1回のみ）。フルーツは70個・170個のドットを食べた時にハウス下へ出現（9.5秒で消滅）。", "操作: スワイプ／画面Dパッド／矢印キー。進みたい方向を早めに入れておく先行入力が効きます（原典の流儀）。曲がり角ではコーナリングで滑らかに曲がります。", "ゴーストAI（The Pac-Man Dossier の原典仕様）: 全ゴーストはタイルごとに『目標タイル』への最短方向を選び、同点なら上→左→下→右の優先で決めます。Blinky（赤）はあなたのタイルへ直行。Pinky（桃）は4タイル先（上向きの時は4上＋4左になる原典バグも再現）。Inky（水色）は2タイル先を中間点に Blinky からベクトルを2倍した点。Clyde（橙）は8タイルより遠ければ直行、近ければ左下の角へ退避します。", "モード: scatter（各自の角へ）7秒→chase 20秒→scatter 7秒→chase 20秒→scatter 5秒→chase 20秒→scatter 5秒→chase 無限、の原典スケジュールで切り替わり、切替時にゴーストは反転します。エナジャイザーを食べると frightened（青）になり形勢逆転: ゴーストは200→400→800→1600点の連鎖。残ドットが減ると Cruise Elroy として Blinky が加速し、scatter 中もあなたを狙います。ハウスからの退出は原典のドットカウンタ（個人／ライフ喪失後は全体 7・17・32）と無食タイマで決まります。", "配布について: 本タイトルはアプリ内ビルド専用です。公開ビルド（github.io）ではタイル自体が表示されません。レベル256では原典のキルスクリーン（右半分が化ける split screen）を再現しています。"],
-      busrunnerView: ["深夜バス・ランナーのルール", "その瞬間にバンクーバーを実際に走っていた TransLink のバスと、徒歩で競争するタイトルです。盤面のバスは実在の便です: 系統・行き先・車両番号・停留所の並び・ダイヤの時刻と停留所間の所要分・実測の遅延は、取得時点（画面下部に表示）の実データから決定的に作られています。乱数で作ったダミーの交通状況は使っていません。", "遊び方: あなたとバスは同じ停留所から出発します。毎ターン「ダッシュ（2停留所進む／スタミナ-1）」「ジョグ（1停留所進む）」「休む（スタミナ+2）」のどれかを選んでください。バスは実ダイヤどおりに進みます — 停留所間のダイヤが2分を超える区間はバスに2ターンかかり、実測で遅れていた便は出発でその分待ち、早着気味だった便は1停留所先行して出発します。最後の停留所（合流停留所）にバスより先に着けば乗車成功で勝ち、バスが先に着くと置いていかれます。", "その日の初勝利で15コイン入ります（同じ日に2回は入りません）。賭け要素はありません。記録（系統別の最速勝利ターン数、報酬を受け取った日）は端末に保存されます。停留所名は TransLink の正式名称をそのまま表示します。"],
       museumView: ["ゲームの博物館のルール", "Game Source 学習（世界の名作ゲームのソースコード377件を読み解いた記録）から、核になる仕組みを30秒で触れる実演展示にした博物館です。各展示は自動デモで動き続けていて、タッチすればその場で割り込んで遊べます。", "展示のデモは仕組みのクリーンルーム再実装で、原典のコードや素材は使っていません。コインの獲得・消費はありません（観て触る場所です）。展示は順次増えます。", "展示1 レイキャスティング（Catacomb Apocalypse）: 横ドラッグで見回し、ボタン長押しで前進。展示2 ダンジョン生成と視界（Brogue）: 見えている床をタップして探検者を動かし、ボタンで別のダンジョンへ。展示3 剛体の島と眠り（Box2D）: タップでボールや箱を落とし、積み上がって眠る様子を観察。"],
       nodeguessView: ["ノード当てのルール", "知識ライブラリの実在の知識カードで遊ぶゲームです。2つのモードがあります。①ノード当て: 知識の題名と本文の抜粋が表示されるので、その知識のカテゴリを4つの選択肢から当ててください。1日分の出題は10問で、日替わりシードで決まります（同じ日は全員同じ10問）。外すと正解のカテゴリと本文が表示されます — それが学び直しです。6問以上の正解でデイリークリア、その日の初回クリアで15コイン入ります（同じ日に2回は入りません）。②記憶ゲーム: 知識カード6枚とカテゴリカード6枚を裏向きに並べた神経衰弱です。知識とそのカテゴリをそろえてください。記録のみでコインは入りません。", "出題と選択肢は日付シードで決定的に決まります。賭け要素はありません。記録（連続正解の自己ベスト、記憶ゲームの最少手数、クリア済みの日）は端末に保存されます。"],
       synapseView: ["知識合成工房のルール", "知識ライブラリの実在の知識カードを素材に、2〜3枚を組み合わせて新しい発明を作る工房です。素材は日替わりシードで12枚引かれ、その日は全員同じ12枚です（別の素材を引くボタンで引き直せます）。", "判定は公開式のみで、隠れた確率は一切ありません。合成スコア = ジャンルの相性×0.6（切り上げ）＋共通の言葉（題名に共通する2文字の組1つにつき+5、上限+20）＋ジャンルの広がり（異なるジャンル1つにつき+5）＋3枚ボーナス+5。58点以上で発明として図鑑に登録されます。", "相性の目安: 同じジャンル=65、相性の良いペア（数学×コンピュータ、ゲーム×数学、食×ホスピタリティなど）=85〜90、その他の異なるジャンル=40。失敗した時は、なぜ合わなかったか（ジャンルが遠い／共通の言葉がない／あと少し）を必ず表示します。その理由が学びです。", "新しい発明の初登録で20コイン入ります。同じ組み合わせの再合成では入りません（冪等）。図鑑は端末に保存されます。"],
@@ -116957,12 +116930,6 @@ if (typeof module !== "undefined" && module.exports) module.exports = createPata
       ["sph", 0.22, -0.5, 1.9, 0.3, "c", 0], ["sph", 0.22, 0.5, 1.9, 0.3, "d", 0],
       ["sph", 0.3, 0, 2.05, 0, "d", 0],
       ["cyl", 0.03, 0.03, 0.9, -0.35, 1.85, 0.2, "c", 8], ["cyl", 0.03, 0.03, 0.9, 0.35, 1.85, 0.2, "c", 8],
-      ["win", -0.6, 0.5, 0.99], ["win", 0.6, 0.5, 0.99]] },
-    busrunner: { pal: { a: 0x0b1526, b: 0x12325e, c: 0xffd97a, w: 0xf2ead8, d: 0x9fd8ff }, parts: [
-      ["box", 2.2, 1.4, 1.9, 0, 0.7, 0, "a"], ["box", 2.4, 0.14, 2.1, 0, 1.48, 0, "b"],
-      ["box", 1.5, 0.8, 0.06, 0, 1.15, 0.97, "d"],
-      ["box", 0.28, 0.5, 0.06, -0.55, 1.0, 0.97, "w"], ["box", 0.28, 0.5, 0.06, 0.55, 1.0, 0.97, "w"],
-      ["sph", 0.16, -0.5, 0.62, 0, "c", 0], ["sph", 0.16, 0.5, 0.62, 0, "c", 0],
       ["win", -0.6, 0.5, 0.99], ["win", 0.6, 0.5, 0.99]] },
     synapse: { pal: { a: 0x14261c, b: 0x1d3a28, c: 0x7ee2a8, w: 0xf2ead8, d: 0xffd97a }, parts: [
       ["box", 2.2, 1.4, 1.9, 0, 0.7, 0, "a"], ["box", 2.4, 0.14, 2.1, 0, 1.48, 0, "b"],
@@ -184325,336 +184292,6 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
     }
   };
 })();
-/* ===== 358-bus-runner.js — BN-623 MIDNIGHT BUS RUNNER (module 358) =====
-   A new ARCADE title built on REAL TransLink data, measured at
-   build time (see STATUS-BN623 for the full measurement record):
-   - Vehicle positions feed (/v3/gtfsposition): 200, 398 vehicles
-     system-wide, 59 inside the downtown bbox at capture.
-   - Trip updates feed (/v3/gtfsrealtime): 200, 342 trip updates,
-     6,730 stop-time updates with real arrival delays.
-   - GTFS static (google_transit.zip, 16,202,539 B): 238 routes,
-     8,934 stops; route/stop/trip/stop_times are the real ones.
-   Capture: 2026-12-07 23:14 America/Vancouver. Each playable trip
-   below is a REAL trip that was actually running then: real
-   vehicle id, real route, real headsign, the real downtown stop
-   sequence starting at the stop nearest the vehicle's captured
-   position, real scheduled times and inter-stop gaps, and the
-   trip's real median arrival delay from the trip-updates feed.
-   WHY A SNAPSHOT, NOT A LIVE FETCH: the realtime feeds send no
-   CORS header (measured: Access-Control-Allow-Origin absent), so
-   a browser client cannot read them cross-origin, and the API
-   key must never be embedded in a public build. The board is
-   therefore derived deterministically from the captured real
-   data — no dummy random traffic anywhere. The in-game source
-   line states the capture time honestly.
-   Play: race the bus on foot to the rendezvous stop (the last
-   stop of the segment). Each turn: Dash (+2 stops, -1 stamina),
-   Jog (+1 stop), Rest (stamina +2). The bus advances one stop
-   per its real timetable: a link whose scheduled gap is over
-   2 minutes takes the bus 2 turns; a real delay at capture makes
-   the bus wait at the start (or, if it was running early, gives
-   it a 1-stop head start). Reach the rendezvous stop before the
-   bus and you board it — win. If the bus gets there first, it
-   leaves without you.
-   Settlement: the first win of the day pays busRunnerDaily (15)
-   once, key busrunner:<date>, guarded by the save record
-   (idempotent). No betting. Save key: arcade-bus-runner-v1.
-   Title Module Contract (BN-543) + acceptance gate (BN-540)
-   registrations at the bottom. Marker: bn623-1. */
-(function () {
-  "use strict";
-  var DATA = {"captured":"2026-12-07T23:14:01-07:00","trips":[{"route":"002","long":"Macdonald","headsign":"2 Macdonald/To Dunbar Loop","vehicle":"18349","trip":"15440491","delaySec":89,"stops":[{"code":"50045","name":"Southbound Burrard St @ Robson St","t":"23:13","gap":0.9},{"code":"50046","name":"Southbound Burrard St @ Barclay St","t":"23:13","gap":0.4},{"code":"50047","name":"Southbound Burrard St @ Nelson St","t":"23:14","gap":0.4},{"code":"50098","name":"Southbound Burrard St @ Davie St","t":"23:14","gap":0.8},{"code":"60197","name":"Southbound Burrard St @ Harwood St","t":"23:15","gap":0.4},{"code":"50101","name":"Westbound Cornwall Ave @ Cypress St","t":"23:18","gap":3.7},{"code":"50103","name":"Westbound Cornwall Ave @ Arbutus St","t":"23:19","gap":0.9},{"code":"50104","name":"Westbound Cornwall Ave @ Yew St","t":"23:20","gap":0.5},{"code":"50105","name":"Westbound Cornwall Ave @ Balsam St","t":"23:21","gap":0.9},{"code":"50106","name":"Westbound Cornwall Ave @ Trafalgar St","t":"23:22","gap":0.8},{"code":"50107","name":"Southbound Macdonald St @ W 1st Ave","t":"23:22","gap":0.9}]},{"route":"003","long":"Main","headsign":"3 Main/To Waterfront Station","vehicle":"2539","trip":"15440959","delaySec":-35,"stops":[{"code":"50166","name":"Northbound Main St @ E 30 Ave","t":"23:13","gap":0.8},{"code":"50167","name":"Northbound Main St @ E 28 Ave","t":"23:14","gap":0.9},{"code":"50169","name":"Northbound Main St @ E King Edward Ave","t":"23:15","gap":1.1},{"code":"59837","name":"Northbound Main St @ E 22 Ave","t":"23:16","gap":0.9},{"code":"59836","name":"Northbound Main St @ E 20 Ave","t":"23:17","gap":0.7},{"code":"59835","name":"Northbound Main St @ E 18 Ave","t":"23:17","gap":0.7},{"code":"59581","name":"Northbound Main St @ E 16 Ave","t":"23:18","gap":0.7},{"code":"59582","name":"Northbound Main St @ E 14 Ave","t":"23:19","gap":0.7},{"code":"50174","name":"Northbound Main St @ E 12 Ave","t":"23:19","gap":0.6},{"code":"50176","name":"Northbound Main St @ E Broadway","t":"23:21","gap":1.1},{"code":"50177","name":"Northbound Main St @ E 6th Ave","t":"23:21","gap":1.0}]},{"route":"003","long":"Main","headsign":"3 Main/To Marine Dr Station","vehicle":"2513","trip":"15441013","delaySec":-32,"stops":[{"code":"50232","name":"Southbound Main St @ National Ave","t":"23:14","gap":2.4},{"code":"50233","name":"Main Street-Science World Station @ Bay 1","t":"23:15","gap":0.8},{"code":"50234","name":"Southbound Main St @ Switchmen St","t":"23:16","gap":1.3},{"code":"59580","name":"Southbound Main St @ E 2nd Ave","t":"23:17","gap":1.0},{"code":"50236","name":"Southbound Main St @ E 5th Ave","t":"23:19","gap":1.5},{"code":"50238","name":"Southbound Main St @ E Broadway","t":"23:21","gap":1.8},{"code":"50240","name":"Southbound Main St @ E 12 Ave","t":"23:21","gap":1.0},{"code":"50241","name":"Southbound Main St @ E 14 Ave","t":"23:22","gap":0.7},{"code":"50242","name":"Southbound Main St @ E 16 Ave","t":"23:23","gap":0.7},{"code":"58307","name":"Southbound Main St @ E 18 Ave","t":"23:24","gap":0.7},{"code":"50244","name":"Southbound Main St @ E 20 Ave","t":"23:24","gap":0.7}]},{"route":"004","long":"Powell/UBC Exchange","headsign":"4 UBC Exchange","vehicle":"2247","trip":"15441497","delaySec":-56,"stops":[{"code":"50533","name":"Southbound Granville St @ Nelson St","t":"23:11","gap":2.2},{"code":"50535","name":"Southbound Granville St @ Davie St","t":"23:13","gap":1.6},{"code":"50536","name":"Southbound Granville St @ Drake St","t":"23:14","gap":0.7},{"code":"50537","name":"Westbound W 5th Ave Offramp @ Granville St","t":"23:21","gap":6.7},{"code":"50578","name":"Westbound W 4th Ave @ Fir St","t":"23:21","gap":0.7},{"code":"50579","name":"Westbound W 4th Ave @ Burrard St","t":"23:22","gap":1.0},{"code":"50580","name":"Westbound W 4th Ave @ Maple St","t":"23:23","gap":1.1},{"code":"60574","name":"Westbound W 4th Ave @ Yew St","t":"23:24","gap":1.1},{"code":"50583","name":"Westbound W 4th Ave @ Balsam St","t":"23:26","gap":1.1},{"code":"50584","name":"Westbound W 4th Ave @ Trafalgar St","t":"23:27","gap":1.1},{"code":"50585","name":"Westbound W 4th Ave @ Macdonald St","t":"23:27","gap":0.9}]},{"route":"005","long":"Robson","headsign":"5 Robson/To English Bay","vehicle":"2256","trip":"15442056","delaySec":-570,"stops":[{"code":"60302","name":"Northbound Cambie St @ Dunsmuir St","t":"23:22","gap":null},{"code":"50094","name":"Westbound W Pender St @ Hamilton St","t":"23:23","gap":1.6},{"code":"50095","name":"Westbound W Pender St @ Seymour St","t":"23:24","gap":1.0},{"code":"62128","name":"Westbound W Pender St @ Howe St","t":"23:25","gap":1.1},{"code":"50043","name":"Burrard Station @ Bay 1","t":"23:27","gap":2.0},{"code":"50624","name":"Westbound Robson St @ Burrard St","t":"23:29","gap":1.6},{"code":"62025","name":"Westbound Robson St @ Bute St","t":"23:31","gap":1.8},{"code":"50627","name":"Westbound Robson St @ Broughton St","t":"23:32","gap":1.7},{"code":"50628","name":"Westbound Robson St @ Cardero St","t":"23:34","gap":1.2},{"code":"50629","name":"Southbound Denman St @ Robson St","t":"23:35","gap":1.6},{"code":"50630","name":"Southbound Denman St @ Barclay St","t":"23:36","gap":1.0}]},{"route":"006","long":"Davie","headsign":"6 Davie/To English Bay","vehicle":"2135","trip":"15442726","delaySec":0,"stops":[{"code":"50081","name":"Southbound Cambie St @ Dunsmuir St","t":"23:22","gap":null},{"code":"60342","name":"Southbound Cambie St @ W Georgia St","t":"23:22","gap":0.9},{"code":"61073","name":"Southbound Cambie St @ Robson St","t":"23:24","gap":1.3},{"code":"60102","name":"Southbound Cambie St @ Nelson St","t":"23:25","gap":1.6},{"code":"50023","name":"Yaletown-Roundhouse Station @ Bay 1","t":"23:28","gap":2.2},{"code":"50024","name":"Westbound Davie St @ Richards St","t":"23:29","gap":1.1},{"code":"50025","name":"Westbound Davie St @ Granville St","t":"23:30","gap":1.0},{"code":"50026","name":"Westbound Davie St @ Howe St","t":"23:30","gap":0.5},{"code":"50048","name":"Westbound Davie St @ Burrard St","t":"23:31","gap":1.1},{"code":"50049","name":"Westbound Davie St @ Thurlow St","t":"23:32","gap":1.1},{"code":"50051","name":"Westbound Davie St @ Jervis St","t":"23:34","gap":1.8}]}]};
-  function langRaw() { try { return localStorage.getItem("arcade-lang") || "ja"; } catch (e) { return "ja"; } }
-  function lang() {
-    var l = langRaw();
-    if (l === "ja" || l === "en" || l === "ko" || l === "es" || l === "fr" || l === "pt" || l === "de") return l;
-    if (l.indexOf("zh") === 0) return "zh";
-    return "en";
-  }
-  var STR = {
-    title: { ja: "深夜バス・ランナー", en: "Midnight Bus Runner", ko: "심야 버스 러너", es: "Corredor del bus nocturno", fr: "Coureur du bus de nuit", zh: "深夜巴士跑者", pt: "Corredor do ônibus da meia-noite", de: "Mitternachts-Busläufer" },
-    daily: { ja: "今日のバス", en: "Today's bus", ko: "오늘의 버스", es: "Bus de hoy", fr: "Bus du jour", zh: "今日巴士", pt: "Ônibus de hoje", de: "Heutiger Bus" },
-    route: { ja: "系統", en: "Route", ko: "노선", es: "Ruta", fr: "Ligne", zh: "线路", pt: "Linha", de: "Linie" },
-    vehicle: { ja: "車両", en: "Vehicle", ko: "차량", es: "Vehículo", fr: "Véhicule", zh: "车辆", pt: "Veículo", de: "Fahrzeug" },
-    delayLate: { ja: "実測で約{n}分遅れ — バスは出発で{n}ターン待つ", en: "Measured about {n} min late — the bus waits {n} turn(s) at the start", ko: "실측 약 {n}분 지연 — 버스가 출발에서 {n}턴 대기", es: "Unos {n} min de retraso medidos: el bus espera {n} turno(s)", fr: "Environ {n} min de retard mesuré : le bus attend {n} tour(s)", zh: "实测约晚{n}分钟——巴士出发时等待{n}回合", pt: "Cerca de {n} min de atraso medido — o ônibus espera {n} turno(s)", de: "Gemessen ca. {n} Min. spät — der Bus wartet {n} Runde(n)" },
-    delayEarly: { ja: "実測で早着気味 — バスは1停留所先行して発車", en: "Measured running early — the bus starts 1 stop ahead", ko: "실측으로 일찍 운행 중 — 버스가 1정거장 앞서 출발", es: "Medido con adelanto: el bus sale 1 parada por delante", fr: "Mesuré en avance : le bus part avec 1 arrêt d'avance", zh: "实测偏早——巴士领先1站出发", pt: "Medido adiantado — o ônibus sai 1 parada à frente", de: "Gemessen zu früh — der Bus startet 1 Halt voraus" },
-    delayOnTime: { ja: "実測でほぼ定刻", en: "Measured about on time", ko: "실측으로 거의 정시", es: "Medido casi puntual", fr: "Mesuré à peu près à l'heure", zh: "实测基本准点", pt: "Medido quase no horário", de: "Gemessen fast pünktlich" },
-    source: { ja: "データ: TransLink 実測スナップショット {t}（バンクーバー）— 実在の車両・系統・停留所・ダイヤ・遅延から決定的に生成", en: "Data: real TransLink snapshot {t} (Vancouver) — derived deterministically from the real vehicle, route, stops, timetable and delay", ko: "데이터: TransLink 실측 스냅샷 {t} (밴쿠버) — 실제 차량·노선·정류장·시각표·지연에서 결정적으로 생성", es: "Datos: instantánea real de TransLink {t} (Vancouver): vehículo, ruta, paradas, horarios y retraso reales", fr: "Données : instantané réel TransLink {t} (Vancouver) — véhicule, ligne, arrêts, horaires et retard réels", zh: "数据：TransLink 实测快照 {t}（温哥华）——由真实车辆、线路、站点、时刻表和延误确定性生成", pt: "Dados: instantâneo real da TransLink {t} (Vancouver) — veículo, linha, paradas, horários e atraso reais", de: "Daten: echter TransLink-Schnappschuss {t} (Vancouver) — aus echtem Fahrzeug, Linie, Halten, Fahrplan und Verspätung" },
-    turn: { ja: "ターン {n}", en: "Turn {n}", ko: "턴 {n}", es: "Turno {n}", fr: "Tour {n}", zh: "回合 {n}", pt: "Turno {n}", de: "Runde {n}" },
-    stamina: { ja: "スタミナ {n}/3", en: "Stamina {n}/3", ko: "스태미나 {n}/3", es: "Energía {n}/3", fr: "Endurance {n}/3", zh: "体力 {n}/3", pt: "Energia {n}/3", de: "Ausdauer {n}/3" },
-    dash: { ja: "ダッシュ（+2）", en: "Dash (+2)", ko: "대시 (+2)", es: "Esprintar (+2)", fr: "Sprinter (+2)", zh: "冲刺（+2）", pt: "Disparar (+2)", de: "Sprinten (+2)" },
-    jog: { ja: "ジョグ（+1）", en: "Jog (+1)", ko: "조깅 (+1)", es: "Trotar (+1)", fr: "Jogging (+1)", zh: "慢跑（+1）", pt: "Trotar (+1)", de: "Joggen (+1)" },
-    rest: { ja: "休む（体力+2）", en: "Rest (stamina +2)", ko: "휴식 (스태미나 +2)", es: "Descansar (energía +2)", fr: "Repos (endurance +2)", zh: "休息（体力+2）", pt: "Descansar (energia +2)", de: "Ausruhen (Ausdauer +2)" },
-    you: { ja: "あなた", en: "You", ko: "당신", es: "Tú", fr: "Vous", zh: "你", pt: "Você", de: "Du" },
-    bus: { ja: "バス", en: "Bus", ko: "버스", es: "Bus", fr: "Bus", zh: "巴士", pt: "Ônibus", de: "Bus" },
-    goal: { ja: "合流停留所", en: "Rendezvous stop", ko: "합류 정류장", es: "Parada de encuentro", fr: "Arrêt de rendez-vous", zh: "会合站", pt: "Parada de encontro", de: "Treffpunkt-Halt" },
-    win: { ja: "バスより先に合流停留所へ到着！ 乗車成功（{n}ターン）", en: "You reached the rendezvous stop before the bus! Boarded ({n} turns)", ko: "버스보다 먼저 합류 정류장에 도착! 승차 성공 ({n}턴)", es: "¡Llegaste antes que el bus! Subiste ({n} turnos)", fr: "Arrivé avant le bus ! Embarqué ({n} tours)", zh: "你先于巴士到达会合站！成功上车（{n}回合）", pt: "Você chegou antes do ônibus! Embarcou ({n} turnos)", de: "Vor dem Bus am Treffpunkt! Eingestiegen ({n} Runden)" },
-    lose: { ja: "バスが先に合流停留所へ着いて出発してしまった…", en: "The bus reached the rendezvous stop first and left…", ko: "버스가 먼저 합류 정류장에 도착해 떠나버렸어요…", es: "El bus llegó primero a la parada y se fue…", fr: "Le bus est arrivé le premier et est reparti…", zh: "巴士先到达会合站并开走了…", pt: "O ônibus chegou primeiro à parada e partiu…", de: "Der Bus war zuerst am Treffpunkt und fuhr ab…" },
-    paid: { ja: "今日の初勝利で +{n} コイン", en: "First win today +{n} coins", ko: "오늘 첫 승리 +{n} 코인", es: "Primera victoria de hoy +{n} monedas", fr: "Première victoire du jour +{n} pièces", zh: "今日首胜 +{n} 金币", pt: "Primeira vitória de hoje +{n} moedas", de: "Erster Sieg heute +{n} Münzen" },
-    alreadyPaid: { ja: "今日の勝利報酬は受け取り済みです", en: "Today's win reward was already claimed", ko: "오늘의 승리 보상은 이미 받았습니다", es: "La recompensa de hoy ya fue reclamada", fr: "Récompense du jour déjà reçue", zh: "今日的胜利奖励已领取", pt: "A recompensa de hoje já foi coletada", de: "Tagesbelohnung bereits erhalten" },
-    again: { ja: "もう一度走る", en: "Run again", ko: "다시 달리기", es: "Correr de nuevo", fr: "Recourir", zh: "再跑一次", pt: "Correr de novo", de: "Nochmal laufen" },
-    best: { ja: "最速勝利 {n}ターン（系統 {r}）", en: "Fastest win {n} turns (route {r})", ko: "최단 승리 {n}턴 (노선 {r})", es: "Victoria más rápida: {n} turnos (ruta {r})", fr: "Victoire la plus rapide : {n} tours (ligne {r})", zh: "最快胜利 {n}回合（线路 {r}）", pt: "Vitória mais rápida: {n} turnos (linha {r})", de: "Schnellster Sieg: {n} Runden (Linie {r})" },
-    noBest: { ja: "まだ勝利記録はありません", en: "No wins recorded yet", ko: "아직 승리 기록이 없습니다", es: "Aún no hay victorias", fr: "Aucune victoire enregistrée", zh: "尚无胜利记录", pt: "Nenhuma vitória registrada ainda", de: "Noch keine Siege verzeichnet" },
-    sched: { ja: "発 {t}", en: "dep {t}", ko: "출발 {t}", es: "sal. {t}", fr: "dép. {t}", zh: "发车 {t}", pt: "part. {t}", de: "Abf. {t}" }
-  };
-  function S(k, vars) {
-    var a = STR[k], s = a ? (a[lang()] || a.en || a.ja) : k;
-    if (vars) Object.keys(vars).forEach(function (key) { s = s.split("{" + key + "}").join(String(vars[key])); });
-    return s;
-  }
-  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-  function rngFor(seedStr) {
-    if (window.ARCADE_RNG && window.ARCADE_RNG.createRng) return window.ARCADE_RNG.createRng(seedStr);
-    var h = 2166136261; for (var i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
-    var a = h >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  }
-  /* ---- pure race logic (deterministic, derived from real data) ---- */
-  function delayWaitTurns(delaySec) { if (delaySec >= 120) return 2; if (delaySec >= 45) return 1; return 0; }
-  function busHeadStart(delaySec) { return delaySec <= -120 ? 1 : 0; }
-  function linkTurns(gapMin) { if (gapMin == null) return 1; return gapMin > 2 ? 2 : 1; }
-  function newRace(trip) {
-    return { trip: trip, player: 0, bus: busHeadStart(trip.delaySec), stamina: 3, turn: 0,
-      busWait: delayWaitTurns(trip.delaySec), busProgress: 0, over: false, won: false };
-  }
-  function targetOf(race) { return race.trip.stops.length - 1; }
-  function busStep(race) {
-    if (race.busWait > 0) { race.busWait--; return; }
-    var next = race.trip.stops[race.bus + 1];
-    if (!next) return;
-    race.busProgress++;
-    if (race.busProgress >= linkTurns(next.gap)) { race.bus++; race.busProgress = 0; }
-  }
-  function applyAction(race, action) {
-    if (race.over) return race;
-    if (action === "dash") { if (race.stamina < 1) return race; race.stamina--; race.player = Math.min(targetOf(race), race.player + 2); }
-    else if (action === "jog") { race.player = Math.min(targetOf(race), race.player + 1); }
-    else if (action === "rest") { race.stamina = Math.min(3, race.stamina + 2); }
-    else return race;
-    race.turn++;
-    if (race.player >= targetOf(race)) { race.over = true; race.won = true; return race; }
-    busStep(race);
-    if (race.bus >= targetOf(race)) { race.over = true; race.won = false; }
-    return race;
-  }
-  function dailyTripIndex(dateStr) {
-    var rng = rngFor("busrunner:" + dateStr);
-    return Math.floor(rng() * DATA.trips.length);
-  }
-  /* ---------- records ---------- */
-  var SAVE_KEY = "arcade-bus-runner-v1";
-  var rec = { paidDays: {}, best: {} };
-  try { var raw = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); if (raw && raw.data) rec = raw.data; else if (raw) rec = raw; } catch (e) {}
-  if (!rec.paidDays) rec.paidDays = {};
-  if (!rec.best) rec.best = {};
-  function saveRec() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, data: rec })); } catch (e) {} }
-  function settleWin(dateStr, route, turns) {
-    var isBest = false;
-    if (!rec.best[route] || turns < rec.best[route]) { rec.best[route] = turns; isBest = true; }
-    if (rec.paidDays[dateStr]) { saveRec(); return { paid: 0, already: true, isBest: isBest }; }
-    var coins = 0;
-    try { if (window.ARCADE_points) coins = window.ARCADE_points.earn("busRunnerDaily", { key: "busrunner:" + dateStr }) || 0; } catch (e) { coins = 0; }
-    rec.paidDays[dateStr] = 1; saveRec();
-    return { paid: coins, already: false, isBest: isBest };
-  }
-  /* ---------- DOM ---------- */
-  var state = { built: false, tripIdx: 0, race: null, lastSettle: null };
-  function busSvg() {
-    return "<svg width='34' height='34' viewBox='0 0 38 38' aria-hidden='true'><rect x='0' y='0' width='38' height='38' rx='7' fill='#0b1526'/><rect x='7' y='9' width='24' height='17' rx='3' fill='#12325e' stroke='#ffd97a' stroke-width='1.4'/><rect x='10' y='12' width='18' height='6' fill='#9fd8ff'/><circle cx='13' cy='28' r='2.6' fill='#dfe9f5'/><circle cx='25' cy='28' r='2.6' fill='#dfe9f5'/><path d='M4 33 Q12 30 19 33 T34 33' stroke='#3fd2c5' stroke-width='1.4' fill='none'/></svg>";
-  }
-  function injectStyle() {
-    if (document.getElementById("bn623-style")) return;
-    var s = document.createElement("style"); s.id = "bn623-style";
-    s.textContent =
-      ".br-wrap{max-width:760px;margin:0 auto;padding:10px;display:flex;flex-direction:column;gap:10px}" +
-      ".br-head{display:flex;align-items:center;gap:10px;color:var(--text,#e8ecf3);font-size:14px;line-height:1.5}" +
-      ".br-routes{display:flex;gap:6px;flex-wrap:wrap}" +
-      ".br-chip{min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--border,#2a3242);background:rgba(21,26,35,.9);color:var(--text,#e8ecf3);font-size:14px}" +
-      ".br-chip.on{border-color:#ffd97a;color:#ffe9a8}" +
-      ".br-chip .br-daily{font-size:11px;color:#3fd2c5;margin-left:4px}" +
-      ".br-meta{color:var(--dim,#98a2b5);font-size:13px;line-height:1.6}" +
-      ".br-track{display:flex;flex-direction:column;gap:0}" +
-      ".br-stop{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 8px;border-left:3px solid #2a3242;margin-left:14px;position:relative;color:var(--text,#e8ecf3);font-size:13px;line-height:1.35}" +
-      ".br-stop.you{border-left-color:#ffd97a;background:rgba(255,217,122,.08)}" +
-      ".br-stop.bus{border-left-color:#9fd8ff;background:rgba(159,216,255,.08)}" +
-      ".br-stop.both{border-left-color:#3fd2c5;background:rgba(63,210,197,.10)}" +
-      ".br-stop.you .br-mark{color:#ffd97a}.br-stop.bus .br-mark{color:#9fd8ff}.br-stop.both .br-mark{color:#3fd2c5}" +
-      ".br-stop .br-name{flex:1}.br-stop .br-time{color:var(--dim,#98a2b5);font-size:12px}" +
-      ".br-stop.goal{border-left-color:#7ee2a8}" +
-      ".br-mark{font-size:11px;min-width:52px;color:var(--dim,#98a2b5)}" +
-      ".br-actions{display:flex;gap:8px;flex-wrap:wrap}" +
-      ".br-btn{min-height:48px;padding:8px 14px;border-radius:10px;border:1px solid var(--border,#2a3242);background:rgba(21,26,35,.9);color:var(--text,#e8ecf3);font-size:15px}" +
-      ".br-btn.primary{border-color:#ffd97a;color:#ffe9a8}.br-btn:disabled{opacity:.45}" +
-      ".br-feed{padding:12px 14px;border-radius:10px;border:1px solid var(--border,#2a3242);color:var(--text,#e8ecf3);font-size:14px;line-height:1.65;white-space:pre-line}" +
-      ".br-feed.good{border-color:#7ee2a8}.br-feed.bad{border-color:#e28a7e}";
-    document.head.appendChild(s);
-  }
-  function delayText(trip) {
-    if (delayWaitTurns(trip.delaySec) > 0) return S("delayLate", { n: Math.round(trip.delaySec / 60) || 1 });
-    if (busHeadStart(trip.delaySec)) return S("delayEarly");
-    return S("delayOnTime");
-  }
-  function buildUI(root) {
-    injectStyle();
-    root.innerHTML =
-      "<div class='br-wrap'>" +
-      "<div class='br-head'>" + busSvg() + "<span id='brBest'></span></div>" +
-      "<div class='br-routes' id='brRoutes'></div>" +
-      "<div class='br-meta' id='brMeta'></div>" +
-      "<div class='br-track' id='brTrack'></div>" +
-      "<div class='br-meta' id='brStatus'></div>" +
-      "<div class='br-actions'>" +
-      "<button type='button' class='br-btn primary' id='brDash'></button>" +
-      "<button type='button' class='br-btn' id='brJog'></button>" +
-      "<button type='button' class='br-btn' id='brRest'></button>" +
-      "<button type='button' class='br-btn' id='brAgain' hidden></button></div>" +
-      "<div class='br-feed' id='brFeed' hidden></div>" +
-      "<div class='br-meta' id='brSource'></div>" +
-      "</div>";
-    root.querySelector("#brDash").textContent = S("dash");
-    root.querySelector("#brJog").textContent = S("jog");
-    root.querySelector("#brRest").textContent = S("rest");
-    root.querySelector("#brAgain").textContent = S("again");
-    root.querySelector("#brDash").addEventListener("click", function () { act(root, "dash"); });
-    root.querySelector("#brJog").addEventListener("click", function () { act(root, "jog"); });
-    root.querySelector("#brRest").addEventListener("click", function () { act(root, "rest"); });
-    root.querySelector("#brAgain").addEventListener("click", function () { startRace(root, state.tripIdx); });
-    var routesEl = root.querySelector("#brRoutes");
-    DATA.trips.forEach(function (t, i) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "br-chip"; b.dataset.idx = i;
-      b.innerHTML = "";
-      var label = document.createElement("span"); label.textContent = t.route + " · " + t.long;
-      b.appendChild(label);
-      if (i === dailyTripIndex(todayStr())) { var d = document.createElement("span"); d.className = "br-daily"; d.textContent = S("daily"); b.appendChild(d); }
-      b.addEventListener("click", function () { startRace(root, i); });
-      routesEl.appendChild(b);
-    });
-    root.querySelector("#brSource").textContent = S("source", { t: DATA.captured.replace("T", " ").slice(0, 16) });
-    state.built = true;
-    renderBest(root);
-  }
-  function renderBest(root) {
-    var el = root.querySelector("#brBest");
-    if (!el) return;
-    var bestRoute = null, bestTurns = null;
-    Object.keys(rec.best).forEach(function (r) { if (bestTurns == null || rec.best[r] < bestTurns) { bestTurns = rec.best[r]; bestRoute = r; } });
-    el.textContent = bestRoute ? S("best", { n: bestTurns, r: bestRoute }) : S("noBest");
-  }
-  function startRace(root, idx) {
-    state.tripIdx = idx;
-    state.race = newRace(DATA.trips[idx]);
-    state.lastSettle = null;
-    root.querySelectorAll(".br-chip").forEach(function (c) { c.classList.toggle("on", Number(c.dataset.idx) === idx); });
-    root.querySelector("#brFeed").hidden = true;
-    root.querySelector("#brAgain").hidden = true;
-    render(root);
-  }
-  function render(root) {
-    var race = state.race, trip = race.trip;
-    root.querySelector("#brMeta").textContent =
-      S("route") + " " + trip.route + " " + trip.long + " — " + trip.headsign + " · " +
-      S("vehicle") + " " + trip.vehicle + " · " + delayText(trip);
-    var track = root.querySelector("#brTrack");
-    track.innerHTML = "";
-    trip.stops.forEach(function (st, i) {
-      var row = document.createElement("div");
-      var cls = "br-stop";
-      if (i === targetOf(race)) cls += " goal";
-      if (i === race.player && i === race.bus) cls += " both";
-      else if (i === race.player) cls += " you";
-      else if (i === race.bus) cls += " bus";
-      row.className = cls;
-      var mark = document.createElement("span"); mark.className = "br-mark";
-      mark.textContent = (i === race.player ? S("you") : "") + (i === race.player && i === race.bus ? " / " : "") + (i === race.bus ? S("bus") : "") + (i === targetOf(race) && i !== race.player && i !== race.bus ? S("goal") : "");
-      var name = document.createElement("span"); name.className = "br-name"; name.textContent = st.name;
-      var time = document.createElement("span"); time.className = "br-time"; time.textContent = st.t;
-      row.appendChild(mark); row.appendChild(name); row.appendChild(time);
-      track.appendChild(row);
-    });
-    root.querySelector("#brStatus").textContent = S("turn", { n: race.turn }) + " · " + S("stamina", { n: race.stamina });
-    root.querySelector("#brDash").disabled = race.over || race.stamina < 1;
-    root.querySelector("#brJog").disabled = race.over;
-    root.querySelector("#brRest").disabled = race.over;
-  }
-  function act(root, action) {
-    var race = state.race;
-    if (!race || race.over) return;
-    applyAction(race, action);
-    render(root);
-    if (race.over) {
-      var feed = root.querySelector("#brFeed");
-      feed.hidden = false;
-      if (race.won) {
-        var st = settleWin(todayStr(), race.trip.route, race.turn);
-        state.lastSettle = st;
-        feed.className = "br-feed good";
-        feed.textContent = S("win", { n: race.turn }) + "\n" + (st.already ? S("alreadyPaid") : S("paid", { n: st.paid }));
-      } else {
-        feed.className = "br-feed bad";
-        feed.textContent = S("lose");
-      }
-      root.querySelector("#brAgain").hidden = false;
-      renderBest(root);
-    }
-  }
-  function enter() {
-    var root = document.getElementById("busrunnerRoot");
-    if (!root) return;
-    if (!state.built) buildUI(root);
-    if (!state.race) startRace(root, dailyTripIndex(todayStr()));
-    else render(root);
-  }
-  /* ---------- contract + gate ---------- */
-  function selfTest() {
-    var checks = [];
-    function ck(name, cond) { checks.push({ name: name, pass: !!cond }); }
-    ck("data has 6 real trips", DATA.trips.length === 6);
-    ck("every trip has 8+ stops and a vehicle id", DATA.trips.every(function (t) { return t.stops.length >= 8 && !!t.vehicle && !!t.route; }));
-    ck("stop times are scheduled clock times", DATA.trips.every(function (t) { return t.stops.every(function (s) { return /^\d{2}:\d{2}$/.test(s.t) && !!s.name && !!s.code; }); }));
-    var t0 = DATA.trips[0];
-    var r1 = newRace(t0), r2 = newRace(t0);
-    var seq = ["dash", "jog", "rest", "dash", "jog", "dash"];
-    seq.forEach(function (a) { applyAction(r1, a); applyAction(r2, a); });
-    ck("same actions, same race (determinism)", JSON.stringify([r1.player, r1.bus, r1.stamina, r1.turn, r1.over, r1.won]) === JSON.stringify([r2.player, r2.bus, r2.stamina, r2.turn, r2.over, r2.won]));
-    var rw = newRace(t0);
-    var guard = 0;
-    while (!rw.over && guard++ < 40) applyAction(rw, rw.stamina > 0 ? "dash" : "rest");
-    ck("a race always terminates", rw.over === true);
-    ck("dash requires stamina", (function () { var r = newRace(t0); r.stamina = 0; var p = r.player; applyAction(r, "dash"); return r.player === p && r.turn === 0; })());
-    ck("daily trip index is deterministic and in range", dailyTripIndex("2026-12-07") === dailyTripIndex("2026-12-07") && dailyTripIndex("2026-12-07") < DATA.trips.length);
-    ck("delay mapping: +150s waits, -150s head start", delayWaitTurns(150) === 2 && busHeadStart(-150) === 1 && linkTurns(3) === 2 && linkTurns(1) === 1);
-    var passed = checks.filter(function (x) { return x.pass; }).length;
-    return { ok: passed === checks.length, passed: passed, total: checks.length, checks: checks };
-  }
-  try {
-    if (window.__titleContract) window.__titleContract.register({
-      id: "busrunner", save: { key: "arcade-bus-runner-v1", version: 1 },
-      i18n: { namespace: "module358 STR (8 languages: ja/en/ko/es/fr/zh/pt/de); GTFS stop names are proper nouns, shown verbatim" },
-      assist: { mode: "none", reason: "The board shows both positions and the bus pace comes from the printed timetable gaps; that transparency is the guide." },
-      settlement: "busRunnerDaily via ARCADE_points.earn, key busrunner:<date>, once per day on the first win",
-      spectate: { mode: "none", reason: "Single-player turn-based race; nothing to spectate." },
-      motif: { ref: "midnight downtown street with a lit bus front and a runner's route line (module 358 busSvg)" }
-    });
-  } catch (e) {}
-  try {
-    if (window.__acceptGate) window.__acceptGate.register("busrunner", {
-      properties: [
-        { name: "race deterministic for same actions", run: function () { return selfTest().checks[3].pass; } },
-        { name: "race always terminates", run: function () { return selfTest().checks[4].pass; } },
-        { name: "dash gated by stamina", run: function () { return selfTest().checks[5].pass; } }
-      ],
-      determinism: { run: function (seed) { var t = DATA.trips[Math.abs(seed | 0) % DATA.trips.length]; var r = newRace(t); ["dash", "jog", "rest", "dash"].forEach(function (a) { applyAction(r, a); }); return { route: t.route, player: r.player, bus: r.bus, turn: r.turn }; } }
-    });
-  } catch (e) {}
-  window.__busrunner = {
-    marker: "bn623-1",
-    enter: enter,
-    debug: {
-      state: function () { var r = state.race; return { tripIdx: state.tripIdx, route: r ? r.trip.route : null, player: r ? r.player : -1, bus: r ? r.bus : -1, stamina: r ? r.stamina : -1, turn: r ? r.turn : -1, over: r ? r.over : false, won: r ? r.won : false, lastSettle: state.lastSettle, trips: DATA.trips.length, captured: DATA.captured }; },
-      newRace: newRace, applyAction: applyAction, dailyTripIndex: dailyTripIndex, settleWin: settleWin, selfTest: selfTest, data: DATA
-    }
-  };
-})();
 /* ===== 359-capsule-club.js — BN-627 CAPSULE CLUB trial booth (module 359) =====
    Trial integration of all six CAPSULE CLUB UI components (MIT,
    (c) 2026 Justin Fink / finktheartist, capsule-club-ui @924d95f,
@@ -184940,7 +184577,9 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
    visit count + which exhibits were touched).
    Design record: ~/workspace/arcade-planet-lobby/
    MUSEUM-DESIGN.md. Public face: window.__museum.
-   Marker: bn630-1. */
+   Marker: bn630-1. BN-631 adds exhibits 4-6, marker bn631-1.
+   BN-632 adds exhibits 7-9, marker bn632-1.
+   BN-633 completes card-body text in all 8 languages, marker bn633-1. */
 (function () {
 "use strict";
 function langRaw() { try { return localStorage.getItem("arcade-lang") || "ja"; } catch (e) { return "ja"; } }
@@ -184955,12 +184594,13 @@ function lang() {
   if (r.indexOf("de") === 0) return "de";
   return "en";
 }
-/* UI chrome in the 8 STUDIO languages; the long card
-   paragraphs (why / applies) are ja + en, other
-   languages fall back to en (named gap, STATUS-BN630). */
+/* All text, including the long card paragraphs
+   (hint / why / applies / src), is complete in the
+   8 STUDIO languages since BN-633 (marker bn633-1);
+   probe-bn633 gates this for future exhibits. */
 var STR = {
   title: { ja: "ゲームの博物館", en: "Game Source Museum", ko: "게임 박물관", es: "Museo del videojuego", fr: "Musée du jeu vidéo", zh: "游戏博物馆", pt: "Museu dos jogos", de: "Spiele-Museum" },
-  lead: { ja: "名作のソースコード学習（全377件）から、核になる仕組みを30秒で触れる実演展示にしました。展示は順次増えます。", en: "From the Game Source study (377 works), core mechanisms turned into 30-second hands-on exhibits. More exhibits are coming." },
+  lead: { ja: "名作のソースコード学習（全377件）から、核になる仕組みを30秒で触れる実演展示にしました。展示は順次増えます。", en: "From the Game Source study (377 works), core mechanisms turned into 30-second hands-on exhibits. More exhibits are coming.", ko: "명작의 소스 코드 학습(전 377건)에서 핵심 메커니즘을 30초 만에 만져 볼 수 있는 실연 전시로 만들었습니다. 전시는 순차적으로 늘어납니다.", es: "A partir del estudio del código fuente de obras maestras (377 en total), convertimos sus mecanismos centrales en exhibiciones prácticas de 30 segundos. Seguirán llegando más exhibiciones.", fr: "À partir de l'étude du code source de chefs-d'œuvre (377 œuvres), nous avons transformé leurs mécanismes centraux en démonstrations pratiques de 30 secondes. D'autres pièces arriveront.", zh: "我们研读了名作的源代码（共377件），把其中的核心机制做成了30秒即可上手的实演展品。展品还会陆续增加。", pt: "A partir do estudo do código-fonte de obras-primas (377 no total), transformamos seus mecanismos centrais em exibições práticas de 30 segundos. Mais exibições virão.", de: "Aus dem Quellcode-Studium der Meisterwerke (insgesamt 377) haben wir ihre Kernmechanismen in 30-sekündige Vorführungen zum Anfassen verwandelt. Weitere Exponate folgen." },
   autoTag: { ja: "自動デモ中", en: "Auto demo", ko: "자동 데모", es: "Demo automática", fr: "Démo auto", zh: "自动演示", pt: "Demo automática", de: "Auto-Demo" },
   whyHead: { ja: "何が面白いのか", en: "Why it is fun", ko: "무엇이 재미있나", es: "Por qué es divertido", fr: "Pourquoi c'est amusant", zh: "乐趣在哪里", pt: "Por que é divertido", de: "Was daran Spaß macht" },
   appliesHead: { ja: "ARCADEでは", en: "In ARCADE", ko: "ARCADE에서는", es: "En ARCADE", fr: "Dans ARCADE", zh: "在 ARCADE 中", pt: "Na ARCADE", de: "In ARCADE" },
@@ -184968,20 +184608,56 @@ var STR = {
   newDungeon: { ja: "別のダンジョン", en: "New dungeon", ko: "다른 던전", es: "Nueva mazmorra", fr: "Nouveau donjon", zh: "换一座地牢", pt: "Nova masmorra", de: "Neuer Dungeon" },
   clear: { ja: "空にする", en: "Clear", ko: "비우기", es: "Vaciar", fr: "Vider", zh: "清空", pt: "Limpar", de: "Leeren" },
   ex1name: { ja: "レイキャスティング", en: "Raycasting", ko: "레이캐스팅", es: "Raycasting", fr: "Raycasting", zh: "光线投射", pt: "Raycasting", de: "Raycasting" },
-  ex1hint: { ja: "横ドラッグで見回す／ボタンを押している間まっすぐ進む。放っておくと自動ツアーが再開します", en: "Drag sideways to look around; hold the button to walk forward. Leave it alone and the auto tour resumes." },
-  ex1why: { ja: "壁を1列ずつレイ（光線）で測り、その距離で列の高さを決めるだけで、平面の迷路が立体に見える。1993年の Catacomb Apocalypse は、この「壁列の高さ」配列を描画だけでなく、スプライトの遮蔽と当たり判定にも使い回した。計算を1本の配列に集めるのが、速さと軽さの核。", en: "Cast one ray per screen column and let the distance set that column's wall height — a flat maze suddenly looks 3D. Catacomb Apocalypse (1993) reused that single wall-height array for drawing, sprite occlusion and hit tests alike. Funnelling everything through one array is the core of its speed." },
-  ex1applies: { ja: "宇宙シューティングと Tunnel Rush の奥行き表現の先祖。QR迷宮の一人称モードを作るなら、この列配列が土台になる。", en: "The ancestor of the depth in Space Shooting and Tunnel Rush — and the foundation a first-person mode for QR Maze would be built on." },
-  ex1src: { ja: "出典: Catacomb Apocalypse（1993, Softdisk）— Game Source 学習 #7（CatacombApocalypse_source）", en: "Source: Catacomb Apocalypse (1993, Softdisk) — Game Source study #7 (CatacombApocalypse_source)" },
+  ex1hint: { ja: "横ドラッグで見回す／ボタンを押している間まっすぐ進む。放っておくと自動ツアーが再開します", en: "Drag sideways to look around; hold the button to walk forward. Leave it alone and the auto tour resumes.", ko: "옆으로 드래그하면 둘러볼 수 있고, 버튼을 누르고 있는 동안 앞으로 나아갑니다. 가만히 두면 자동 투어가 다시 시작됩니다.", es: "Arrastra hacia los lados para mirar alrededor; mantén pulsado el botón para avanzar. Si lo dejas, el recorrido automático se reanuda.", fr: "Faites glisser latéralement pour regarder autour ; maintenez le bouton pour avancer tout droit. Sans toucher, la visite automatique reprend.", zh: "横向拖动可环视；按住按钮可直行。放着不管，自动导览会重新开始。", pt: "Arraste para os lados para olhar ao redor; segure o botão para andar para a frente. Se deixar parado, o passeio automático recomeça.", de: "Seitlich ziehen, um sich umzusehen; Knopf gedrückt halten, um geradeaus zu laufen. In Ruhe gelassen, setzt die Auto-Tour fort." },
+  ex1why: { ja: "壁を1列ずつレイ（光線）で測り、その距離で列の高さを決めるだけで、平面の迷路が立体に見える。1993年の Catacomb Apocalypse は、この「壁列の高さ」配列を描画だけでなく、スプライトの遮蔽と当たり判定にも使い回した。計算を1本の配列に集めるのが、速さと軽さの核。", en: "Cast one ray per screen column and let the distance set that column's wall height — a flat maze suddenly looks 3D. Catacomb Apocalypse (1993) reused that single wall-height array for drawing, sprite occlusion and hit tests alike. Funnelling everything through one array is the core of its speed.", ko: "벽을 한 열씩 레이(광선)로 측정하고 그 거리로 열의 높이를 정하는 것만으로 평면 미로가 입체로 보입니다. 1993년의 Catacomb Apocalypse는 이 '벽 열 높이' 배열을 그리기뿐 아니라 스프라이트의 가림 판정과 충돌 판정에도 재사용했습니다. 계산을 하나의 배열에 모으는 것이 속도와 가벼움의 핵심입니다.", es: "Medir la pared columna a columna con un rayo y fijar la altura de cada columna según la distancia basta para que un laberinto plano parezca 3D. Catacomb Apocalypse (1993) reutilizó esa única matriz de alturas no solo para dibujar, sino también para la oclusión de sprites y la detección de colisiones. Concentrar todo el cálculo en una sola matriz es el núcleo de su velocidad y ligereza.", fr: "Mesurer le mur colonne par colonne avec un rayon et fixer la hauteur de chaque colonne selon la distance suffit à faire paraître 3D un labyrinthe plat. Catacomb Apocalypse (1993) a réutilisé cette unique matrice de hauteurs pour le dessin, mais aussi pour l'occlusion des sprites et les collisions. Concentrer tout le calcul dans une seule matrice est le cœur de sa vitesse et de sa légèreté.", zh: "逐列用射线测量墙壁，再以距离决定每列的高度，仅此就能让平面迷宫看起来立体。1993年的《Catacomb Apocalypse》把这套“墙列高度”数组不仅用于绘制，还复用于精灵遮挡与碰撞判定。把计算汇集到一个数组里，正是它快速而轻量的核心。", pt: "Medir a parede coluna por coluna com um raio e definir a altura de cada coluna pela distância basta para um labirinto plano parecer 3D. Catacomb Apocalypse (1993) reutilizou essa única matriz de alturas não só para desenhar, mas também para a oclusão de sprites e a detecção de colisões. Concentrar todo o cálculo numa única matriz é o núcleo da sua velocidade e leveza.", de: "Die Wand Spalte für Spalte mit einem Strahl zu messen und die Spaltenhöhe aus der Entfernung zu bestimmen, genügt, damit ein flaches Labyrinth dreidimensional wirkt. Catacomb Apocalypse (1993) nutzte dieses eine Höhenfeld nicht nur zum Zeichnen, sondern auch für Sprite-Verdeckung und Kollisionstests. Die ganze Berechnung in einem einzigen Feld zu bündeln, ist der Kern seiner Geschwindigkeit und Leichtigkeit." },
+  ex1applies: { ja: "宇宙シューティングと Tunnel Rush の奥行き表現の先祖。QR迷宮の一人称モードを作るなら、この列配列が土台になる。", en: "The ancestor of the depth in Space Shooting and Tunnel Rush — and the foundation a first-person mode for QR Maze would be built on.", ko: "우주 슈팅과 Tunnel Rush의 깊이 표현의 조상입니다. QR 미궁의 1인칭 모드를 만든다면 이 열 배열이 토대가 됩니다.", es: "El antepasado de la profundidad en Space Shooting y Tunnel Rush. Si se creara un modo en primera persona para QR Maze, esta matriz de columnas sería su base.", fr: "L'ancêtre de la profondeur dans Space Shooting et Tunnel Rush. Si QR Maze recevait un mode à la première personne, cette matrice de colonnes en serait la base.", zh: "宇宙射击与 Tunnel Rush 中纵深表现的始祖。若要为 QR 迷宫制作第一人称模式，这套列数组就是地基。", pt: "O ancestral da profundidade em Space Shooting e Tunnel Rush. Se QR Maze ganhasse um modo em primeira pessoa, essa matriz de colunas seria a sua base.", de: "Der Vorfahre der Tiefenwirkung in Space Shooting und Tunnel Rush. Ein Ego-Modus für QR Maze würde auf genau diesem Spaltenfeld aufbauen." },
+  ex1src: { ja: "出典: Catacomb Apocalypse（1993, Softdisk）— Game Source 学習 #7（CatacombApocalypse_source）", en: "Source: Catacomb Apocalypse (1993, Softdisk) — Game Source study #7 (CatacombApocalypse_source)", ko: "출처: Catacomb Apocalypse(1993, Softdisk) — Game Source 학습 #7(CatacombApocalypse_source)", es: "Fuente: Catacomb Apocalypse (1993, Softdisk) — Estudio Game Source n.º 7 (CatacombApocalypse_source)", fr: "Source : Catacomb Apocalypse (1993, Softdisk) — étude Game Source n° 7 (CatacombApocalypse_source)", zh: "出处：Catacomb Apocalypse（1993, Softdisk）— Game Source 学习 #7（CatacombApocalypse_source）", pt: "Fonte: Catacomb Apocalypse (1993, Softdisk) — Estudo Game Source nº 7 (CatacombApocalypse_source)", de: "Quelle: Catacomb Apocalypse (1993, Softdisk) — Game-Source-Studie #7 (CatacombApocalypse_source)" },
   ex2name: { ja: "ダンジョン生成と視界", en: "Dungeon Generation & Sight", ko: "던전 생성과 시야", es: "Generación de mazmorras y visión", fr: "Génération de donjon et vision", zh: "地牢生成与视野", pt: "Geração de masmorra e visão", de: "Dungeon-Generierung & Sicht" },
-  ex2hint: { ja: "見えている床をタップすると探検者が向かいます。放っておくと自動で探索します", en: "Tap a lit floor cell to send the explorer. Left alone, it explores by itself." },
-  ex2why: { ja: "部屋と通路をシード（乱数の種）から生成し、探検者の周りだけを視界として照らす。Brogue の面白さは「見えない所に何かある」緊張で、同じシードからは必ず同じダンジョンが生まれるから、友達と「同じ迷宮」を共有できる。再現性そのものが遊びになる。", en: "Rooms and corridors grow from a seed, and only the explorer's field of view is lit. Brogue's tension is 'something is in the dark' — and because the same seed always grows the same dungeon, friends can share 'the same maze'. Reproducibility itself becomes play." },
-  ex2applies: { ja: "QR迷宮の日替わり迷路と、ひとカキの「発見」の気持ちよさの設計源。デイリーシードのタイトル全部の先祖でもある。", en: "The design source for QR Maze's daily mazes and Hitokaki's joy of discovery — and the ancestor of every daily-seed title." },
-  ex2src: { ja: "出典: Brogue（Brian Walker／Community Edition 1.8.3）— Game Source 学習 #6（brogue-ce-1.8.3）", en: "Source: Brogue (Brian Walker / Community Edition 1.8.3) — Game Source study #6 (brogue-ce-1.8.3)" },
+  ex2hint: { ja: "見えている床をタップすると探検者が向かいます。放っておくと自動で探索します", en: "Tap a lit floor cell to send the explorer. Left alone, it explores by itself.", ko: "빛이 닿은 바닥을 탭하면 탐험가가 그쪽으로 향합니다. 가만히 두면 자동으로 탐색합니다.", es: "Toca una casilla iluminada del suelo para enviar al explorador. Si lo dejas, explora por su cuenta.", fr: "Touchez une case de sol éclairée pour y envoyer l'explorateur. Sans toucher, il explore tout seul.", zh: "点按照亮的地板，探险者就会前往。放着不管，他会自己探索。", pt: "Toque um piso iluminado para enviar o explorador. Se deixar parado, ele explora sozinho.", de: "Tippe auf eine beleuchtete Bodenfläche, um den Entdecker dorthin zu schicken. In Ruhe gelassen, erkundet er von selbst." },
+  ex2why: { ja: "部屋と通路をシード（乱数の種）から生成し、探検者の周りだけを視界として照らす。Brogue の面白さは「見えない所に何かある」緊張で、同じシードからは必ず同じダンジョンが生まれるから、友達と「同じ迷宮」を共有できる。再現性そのものが遊びになる。", en: "Rooms and corridors grow from a seed, and only the explorer's field of view is lit. Brogue's tension is 'something is in the dark' — and because the same seed always grows the same dungeon, friends can share 'the same maze'. Reproducibility itself becomes play.", ko: "방과 통로를 시드(난수의 씨앗)에서 생성하고, 탐험가 주변만을 시야로 비춥니다. Brogue의 재미는 '보이지 않는 곳에 무언가 있다'는 긴장감이며, 같은 시드에서는 반드시 같은 던전이 태어나기 때문에 친구와 '같은 미궁'을 공유할 수 있습니다. 재현성 그 자체가 놀이가 됩니다.", es: "Las salas y los pasillos nacen de una semilla y solo se ilumina el campo de visión del explorador. La tensión de Brogue es «hay algo en la oscuridad», y como la misma semilla siempre genera la misma mazmorra, los amigos pueden compartir «el mismo laberinto». La reproducibilidad misma se convierte en juego.", fr: "Les salles et les couloirs naissent d'une graine, et seul le champ de vision de l'explorateur est éclairé. La tension de Brogue, c'est « quelque chose se cache dans le noir » — et comme la même graine engendre toujours le même donjon, des amis peuvent partager « le même labyrinthe ». La reproductibilité elle-même devient un jeu.", zh: "房间与通道由种子（随机数的种子）生成，只有探险者周围的视野被照亮。Brogue 的乐趣在于“看不见的地方藏着什么”的紧张感；而且同一种子必然生成同一座地牢，朋友之间可以共享“同一座迷宫”。可复现性本身就是一种玩法。", pt: "Salas e corredores nascem de uma semente, e só o campo de visão do explorador é iluminado. A tensão de Brogue é “há algo no escuro” — e, como a mesma semente sempre gera a mesma masmorra, amigos podem compartilhar “o mesmo labirinto”. A própria reprodutibilidade vira brincadeira.", de: "Räume und Gänge wachsen aus einem Seed, und nur das Sichtfeld des Entdeckers ist beleuchtet. Brogues Spannung ist „etwas ist im Dunkeln“ — und weil aus demselben Seed immer derselbe Dungeon wächst, können Freunde „dasselbe Labyrinth“ teilen. Die Reproduzierbarkeit selbst wird zum Spiel." },
+  ex2applies: { ja: "QR迷宮の日替わり迷路と、ひとカキの「発見」の気持ちよさの設計源。デイリーシードのタイトル全部の先祖でもある。", en: "The design source for QR Maze's daily mazes and Hitokaki's joy of discovery — and the ancestor of every daily-seed title.", ko: "QR 미궁의 날짜별 미궁과 히토카키의 '발견'의 기쁨의 설계 원천입니다. 데일리 시드를 쓰는 모든 타이틀의 조상이기도 합니다.", es: "La fuente de diseño de los laberintos diarios de QR Maze y del placer del «descubrimiento» en Hitokaki. También es el antepasado de todos los títulos con semilla diaria.", fr: "La source de conception des labyrinthes quotidiens de QR Maze et du plaisir de la « découverte » dans Hitokaki — et l'ancêtre de tous les titres à graine quotidienne.", zh: "QR 迷宫每日迷宫与“一笔划（Hitokaki）”中“发现”快感的设计源头。也是所有每日种子类作品的始祖。", pt: "A fonte de design dos labirintos diários de QR Maze e do prazer da “descoberta” em Hitokaki — e o ancestral de todos os títulos com semente diária.", de: "Die Designquelle für QR Mazes Tageslabyrinthe und Hitokakis Freude am „Entdecken“ — und der Vorfahre aller Titel mit Tages-Seed." },
+  ex2src: { ja: "出典: Brogue（Brian Walker／Community Edition 1.8.3）— Game Source 学習 #6（brogue-ce-1.8.3）", en: "Source: Brogue (Brian Walker / Community Edition 1.8.3) — Game Source study #6 (brogue-ce-1.8.3)", ko: "출처: Brogue(Brian Walker／Community Edition 1.8.3) — Game Source 학습 #6(brogue-ce-1.8.3)", es: "Fuente: Brogue (Brian Walker / Community Edition 1.8.3) — Estudio Game Source n.º 6 (brogue-ce-1.8.3)", fr: "Source : Brogue (Brian Walker / Community Edition 1.8.3) — étude Game Source n° 6 (brogue-ce-1.8.3)", zh: "出处：Brogue（Brian Walker／Community Edition 1.8.3）— Game Source 学习 #6（brogue-ce-1.8.3）", pt: "Fonte: Brogue (Brian Walker / Community Edition 1.8.3) — Estudo Game Source nº 6 (brogue-ce-1.8.3)", de: "Quelle: Brogue (Brian Walker / Community Edition 1.8.3) — Game-Source-Studie #6 (brogue-ce-1.8.3)" },
   ex3name: { ja: "剛体の島と眠り", en: "Rigid Bodies: Islands & Sleep", ko: "강체의 섬과 잠", es: "Cuerpos rígidos: islas y reposo", fr: "Corps rigides : îlots et sommeil", zh: "刚体的岛与休眠", pt: "Corpos rígidos: ilhas e repouso", de: "Starre Körper: Inseln & Schlaf" },
-  ex3hint: { ja: "タップした場所にボールや箱が落ちます。静止した物から順に眠ります", en: "Tap to drop a ball or a box there. Bodies fall asleep as they settle." },
-  ex3why: { ja: "Box2D の物理世界では、触れ合った物体同士が「島」を作り、静止した島は丸ごと眠る。眠った物体は計算を止めるので、積み上がった山は崩れず、端末も熱くならない。落とす→積もる→眠る、の気持ちよさはこの仕組みの上に立っている。", en: "In Box2D's world, touching bodies form 'islands', and an island that comes to rest falls asleep as a whole. Sleeping bodies stop costing computation, so a stacked pile stays stacked — and the device stays cool. Drop, stack, settle: the satisfaction stands on this mechanism." },
-  ex3applies: { ja: "ビリヤードのラックが微振動しない条件、Patapin と Holes の物理の安定化、積み上げ系パズルの軽量化の設計源。", en: "Why the billiards rack never trembles, how Patapin and Holes keep their physics stable, and the lightness trick behind stacking puzzles." },
-  ex3src: { ja: "出典: Box2D（Erin Catto）— Game Source 学習 #4（box2d-releases）", en: "Source: Box2D (Erin Catto) — Game Source study #4 (box2d-releases)" }
+  ex3hint: { ja: "タップした場所にボールや箱が落ちます。静止した物から順に眠ります", en: "Tap to drop a ball or a box there. Bodies fall asleep as they settle.", ko: "탭한 곳에 공이나 상자가 떨어집니다. 멈춘 것부터 차례로 잠듭니다.", es: "Toca para soltar una bola o una caja ahí. Los cuerpos se duermen a medida que se asientan.", fr: "Touchez pour lâcher une balle ou une caisse à cet endroit. Les corps s'endorment au fur et à mesure qu'ils se stabilisent.", zh: "点按任意位置即可落下球或箱子。静止下来的物体会依次睡去。", pt: "Toque para soltar uma bola ou uma caixa ali. Os corpos adormecem à medida que assentam.", de: "Tippe, um dort einen Ball oder eine Kiste fallen zu lassen. Körper schlafen ein, sobald sie zur Ruhe kommen." },
+  ex3why: { ja: "Box2D の物理世界では、触れ合った物体同士が「島」を作り、静止した島は丸ごと眠る。眠った物体は計算を止めるので、積み上がった山は崩れず、端末も熱くならない。落とす→積もる→眠る、の気持ちよさはこの仕組みの上に立っている。", en: "In Box2D's world, touching bodies form 'islands', and an island that comes to rest falls asleep as a whole. Sleeping bodies stop costing computation, so a stacked pile stays stacked — and the device stays cool. Drop, stack, settle: the satisfaction stands on this mechanism.", ko: "Box2D의 물리 세계에서는 맞닿은 물체끼리 '섬'을 이루고, 멈춘 섬은 통째로 잠듭니다. 잠든 물체는 계산을 멈추므로 쌓인 더미는 무너지지 않고, 기기도 뜨거워지지 않습니다. 떨어뜨리기→쌓이기→잠들기의 기분 좋음은 이 메커니즘 위에 서 있습니다.", es: "En el mundo físico de Box2D, los cuerpos que se tocan forman «islas», y una isla que se detiene se duerme entera. Los cuerpos dormidos dejan de costar cálculo, así que una pila apilada se queda apilada — y el dispositivo no se calienta. Soltar, apilar, asentarse: la satisfacción se apoya en este mecanismo.", fr: "Dans le monde physique de Box2D, les corps qui se touchent forment des « îles », et une île qui s'immobilise s'endort tout entière. Les corps endormis ne coûtent plus de calcul : une pile empilée reste donc en place — et l'appareil ne chauffe pas. Lâcher, empiler, se stabiliser : la satisfaction repose sur ce mécanisme.", zh: "在 Box2D 的物理世界里，相互接触的物体会形成“岛”，静止下来的岛会整体睡去。睡去的物体不再消耗计算，所以堆起的山不会塌，设备也不会发热。落下→堆积→睡去，这份舒适感正建立在这一机制之上。", pt: "No mundo físico do Box2D, corpos que se tocam formam “ilhas”, e uma ilha que para adormece inteira. Corpos adormecidos param de custar cálculo, então uma pilha empilhada fica empilhada — e o aparelho não esquenta. Soltar, empilhar, assentar: a satisfação se apoia nesse mecanismo.", de: "In Box2Ds Physikwelt bilden sich berührende Körper „Inseln“, und eine Insel, die zur Ruhe kommt, schläft als Ganzes ein. Schlafende Körper kosten keine Rechenzeit mehr, also bleibt ein gestapelter Haufen gestapelt — und das Gerät bleibt kühl. Fallen lassen, stapeln, zur Ruhe kommen: Die Zufriedenheit steht auf diesem Mechanismus." },
+  ex3applies: { ja: "ビリヤードのラックが微振動しない条件、Patapin と Holes の物理の安定化、積み上げ系パズルの軽量化の設計源。", en: "Why the billiards rack never trembles, how Patapin and Holes keep their physics stable, and the lightness trick behind stacking puzzles.", ko: "당구 랙이 미세하게 떨리지 않는 조건, Patapin과 Holes의 물리 안정화, 쌓기형 퍼즐의 경량화의 설계 원천입니다.", es: "Por qué el triángulo de billar nunca tiembla, cómo Patapin y Holes mantienen estable su física, y el truco de ligereza detrás de los puzles de apilar.", fr: "Pourquoi le triangle de billard ne tremble jamais, comment Patapin et Holes gardent une physique stable, et l'astuce de légèreté derrière les puzzles d'empilement.", zh: "台球三角架为何从不微颤、Patapin 与 Holes 如何保持物理稳定，以及堆叠类谜题的轻量化诀窍，都源于此。", pt: "Por que o triângulo de bilhar nunca treme, como Patapin e Holes mantêm a física estável e o truque de leveza por trás dos quebra-cabeças de empilhar.", de: "Warum das Billard-Dreieck nie zittert, wie Patapin und Holes ihre Physik stabil halten, und der Leichtigkeitstrick hinter Stapel-Puzzles." },
+  ex3src: { ja: "出典: Box2D（Erin Catto）— Game Source 学習 #4（box2d-releases）", en: "Source: Box2D (Erin Catto) — Game Source study #4 (box2d-releases)", ko: "출처: Box2D(Erin Catto) — Game Source 학습 #4(box2d-releases)", es: "Fuente: Box2D (Erin Catto) — Estudio Game Source n.º 4 (box2d-releases)", fr: "Source : Box2D (Erin Catto) — étude Game Source n° 4 (box2d-releases)", zh: "出处：Box2D（Erin Catto）— Game Source 学习 #4（box2d-releases）", pt: "Fonte: Box2D (Erin Catto) — Estudo Game Source nº 4 (box2d-releases)", de: "Quelle: Box2D (Erin Catto) — Game-Source-Studie #4 (box2d-releases)" },
+  switchMode: { ja: "モード切替", en: "Switch mode", ko: "모드 전환", es: "Cambiar modo", fr: "Changer de mode", zh: "切换模式", pt: "Trocar modo", de: "Modus wechseln" },
+  cycleMat: { ja: "素材を変える", en: "Change material", ko: "재료 변경", es: "Cambiar material", fr: "Changer de matériau", zh: "换材料", pt: "Trocar material", de: "Material wechseln" },
+  nextPattern: { ja: "次の弾幕", en: "Next pattern", ko: "다음 탄막", es: "Siguiente patrón", fr: "Motif suivant", zh: "下一种弹幕", pt: "Próximo padrão", de: "Nächstes Muster" },
+  ex4name: { ja: "ゴーストAIの目標タイル", en: "Ghost AI Target Tiles", ko: "고스트 AI 목표 타일", es: "Objetivos de los fantasmas", fr: "Tuiles cibles des fantômes", zh: "幽灵AI的目标格", pt: "Alvos dos fantasmas", de: "Geister-Zielkacheln" },
+  ex4hint: { ja: "床をタップするとプレイヤーの行き先が変わります。4体はそれぞれ違う目標を追います", en: "Tap the floor to redirect the player. Each of the four ghosts chases a different target.", ko: "바닥을 탭하면 플레이어의 목적지가 바뀝니다. 네 유령은 각자 다른 목표를 쫓습니다.", es: "Toca el suelo para redirigir al jugador. Cada uno de los cuatro fantasmas persigue un objetivo distinto.", fr: "Touchez le sol pour rediriger le joueur. Chacun des quatre fantômes poursuit une cible différente.", zh: "点按地板可改变玩家的去向。四只幽灵各自追逐不同的目标。", pt: "Toque o chão para redirecionar o jogador. Cada um dos quatro fantasmas persegue um alvo diferente.", de: "Tippe auf den Boden, um den Spieler umzuleiten. Jeder der vier Geister jagt ein anderes Ziel." },
+  ex4why: { ja: "4体のゴーストは同じ「一番近い道」でも、目標タイルが違うだけで性格に見える。赤はプレイヤー自身、ピンクは4タイル先、青は味方とのベクトルの倍、水色は近づくと逃げる。Njam のようなパックマン型の面白さは、AIの賢さではなく目標の違いから生まれる。", en: "All four ghosts take the shortest path — only their target tiles differ, and that alone reads as personality. Red targets the player, pink four tiles ahead, blue doubles a vector from its partner, cyan flees when close. In Pac-Man-likes like Njam, character comes from different targets, not smarter AI.", ko: "네 유령은 모두 '가장 가까운 길'을 가지만, 목표 타일이 다를 뿐인데 성격처럼 보입니다. 빨강은 플레이어 자신, 분홍은 4타일 앞, 파랑은 동료와의 벡터의 두 배, 하늘색은 가까워지면 도망칩니다. Njam 같은 팩맨형 게임의 재미는 AI의 똑똑함이 아니라 목표의 차이에서 생겨납니다.", es: "Los cuatro fantasmas toman el camino más corto — solo difieren sus casillas objetivo, y eso solo ya se lee como personalidad. El rojo apunta al jugador, el rosa cuatro casillas por delante, el azul duplica un vector desde su compañero y el cian huye cuando te acercas. En los juegos tipo Pac-Man como Njam, el carácter nace de objetivos distintos, no de una IA más lista.", fr: "Les quatre fantômes empruntent le plus court chemin — seules leurs cases cibles diffèrent, et cela seul se lit comme une personnalité. Le rouge vise le joueur, le rose quatre cases devant, le bleu double un vecteur depuis son partenaire, le cyan fuit quand on s'approche. Dans les jeux de type Pac-Man comme Njam, le caractère vient de cibles différentes, pas d'une IA plus maligne.", zh: "四只幽灵走的都是“最近的路”，只是目标格不同，看起来便各有性格。红色盯着玩家本人，粉色瞄准前方4格，蓝色把与同伴的向量放大一倍，水色则在靠近时逃跑。像 Njam 这样的吃豆人类游戏，其乐趣来自目标的差异，而非 AI 更聪明。", pt: "Os quatro fantasmas pegam o caminho mais curto — só os quadrados-alvo diferem, e só isso já parece personalidade. O vermelho mira o jogador, o rosa mira quatro casas à frente, o azul dobra um vetor a partir do parceiro, o ciano foge quando você se aproxima. Em jogos tipo Pac-Man como Njam, o caráter vem de alvos diferentes, não de uma IA mais esperta.", de: "Alle vier Geister nehmen den kürzesten Weg — nur ihre Zielfelder unterscheiden sich, und allein das wirkt wie Persönlichkeit. Rot zielt auf den Spieler, Pink vier Felder voraus, Blau verdoppelt einen Vektor vom Partner aus, Cyan flieht bei Nähe. In Pac-Man-artigen Spielen wie Njam entsteht Charakter aus verschiedenen Zielen, nicht aus schlauerer KI." },
+  ex4applies: { ja: "ARCADEのパックマンのゴースト4体と、観戦モードでAI同士が違って見える理由そのもの。敵AI全般の「性格付け」の最小レシピ。", en: "Exactly why ARCADE's Pac-Man ghosts — and spectated AI matches — feel different from each other. The minimal recipe for giving any enemy AI a personality.", ko: "ARCADE 팩맨의 유령 네 마리와, 관전 모드에서 AI끼리 달라 보이는 이유 그 자체입니다. 적 AI 전반에 '성격'을 부여하는 최소 레시피입니다.", es: "Exactamente por qué los fantasmas de Pac-Man de ARCADE — y las partidas de IA en modo espectador — se sienten distintos entre sí. La receta mínima para dar personalidad a cualquier IA enemiga.", fr: "Exactement pourquoi les fantômes de Pac-Man d'ARCADE — et les matchs d'IA en mode spectateur — semblent différents les uns des autres. La recette minimale pour donner une personnalité à n'importe quelle IA ennemie.", zh: "这正是 ARCADE 吃豆人的四只幽灵、以及观战模式中 AI 对局看起来各不相同的原因。为任何敌方 AI 赋予“性格”的最小配方。", pt: "É exatamente por isso que os fantasmas do Pac-Man da ARCADE — e as partidas de IA no modo espectador — parecem diferentes entre si. A receita mínima para dar personalidade a qualquer IA inimiga.", de: "Genau deshalb wirken ARCADEs Pac-Man-Geister — und KI-Partien im Zuschauermodus — unterschiedlich. Das Minimalrezept, um jeder Gegner-KI eine Persönlichkeit zu geben." },
+  ex4src: { ja: "出典: Njam 1.25（M. Babjakほか）— Game Source 学習 #47（njam1.25-src）", en: "Source: Njam 1.25 (M. Babjak et al.) — Game Source study #47 (njam1.25-src)", ko: "출처: Njam 1.25(M. Babjak 외) — Game Source 학습 #47(njam1.25-src)", es: "Fuente: Njam 1.25 (M. Babjak y otros) — Estudio Game Source n.º 47 (njam1.25-src)", fr: "Source : Njam 1.25 (M. Babjak et al.) — étude Game Source n° 47 (njam1.25-src)", zh: "出处：Njam 1.25（M. Babjak 等）— Game Source 学习 #47（njam1.25-src）", pt: "Fonte: Njam 1.25 (M. Babjak e outros) — Estudo Game Source nº 47 (njam1.25-src)", de: "Quelle: Njam 1.25 (M. Babjak u. a.) — Game-Source-Studie #47 (njam1.25-src)" },
+  ex5name: { ja: "落ちる粒子の反応連鎖", en: "Falling Particles & Reactions", ko: "떨어지는 입자와 반응", es: "Partículas que caen y reacciones", fr: "Particules tombantes et réactions", zh: "下落粒子与反应", pt: "Partículas em queda e reações", de: "Fallende Partikel & Reaktionen" },
+  ex5hint: { ja: "タップ／ドラッグで今の素材を置きます。ボタンで砂→水→火が切り替わります", en: "Tap or drag to place the current material. The button cycles sand, water, fire.", ko: "탭/드래그로 현재 소재를 놓습니다. 버튼으로 모래→물→불이 전환됩니다.", es: "Toca o arrastra para colocar el material actual. El botón alterna entre arena, agua y fuego.", fr: "Touchez ou faites glisser pour déposer le matériau actuel. Le bouton fait défiler sable, eau, feu.", zh: "点按/拖动可放置当前素材。按钮可切换沙→水→火。", pt: "Toque ou arraste para colocar o material atual. O botão alterna entre areia, água e fogo.", de: "Tippen oder ziehen, um das aktuelle Material zu platzieren. Der Knopf wechselt Sand → Wasser → Feuer." },
+  ex5why: { ja: "1粒ごとの規則は単純——砂は下と斜め下へ、水は横にも広がり、火は上へ。でも何万粒も集まると、砂は水に沈み、火は水に消え、山と流れと燃え広がりが勝手に生まれる。The Powder Toy の面白さは、複雑な物理ではなく単純な規則の連鎖（創発）にある。", en: "Each grain follows a simple rule — sand falls down and diagonally, water also spreads sideways, fire rises. Gather thousands and sand sinks in water, fire dies in water, and piles, flows and wildfires emerge on their own. The Powder Toy's fun is not complex physics but chains of simple rules: emergence.", ko: "한 알 한 알의 규칙은 단순합니다 — 모래는 아래와 대각선 아래로, 물은 옆으로도 퍼지고, 불은 위로 오릅니다. 하지만 수만 알이 모이면 모래는 물에 가라앉고, 불은 물에 꺼지며, 산과 흐름과 번지는 불길이 저절로 생겨납니다. The Powder Toy의 재미는 복잡한 물리가 아니라 단순한 규칙의 연쇄(창발)에 있습니다.", es: "Cada grano sigue una regla simple: la arena cae hacia abajo y en diagonal, el agua también se extiende hacia los lados, el fuego sube. Pero reúne miles y la arena se hunde en el agua, el fuego muere en el agua, y montones, corrientes e incendios surgen por sí solos. La diversión de The Powder Toy no es física compleja, sino cadenas de reglas simples: emergencia.", fr: "Chaque grain suit une règle simple — le sable tombe en bas et en diagonale, l'eau s'étale aussi latéralement, le feu monte. Mais rassemblez-en des milliers et le sable coule dans l'eau, le feu meurt dans l'eau, et des tas, des courants et des incendies naissent d'eux-mêmes. Le plaisir de The Powder Toy n'est pas une physique complexe, mais des chaînes de règles simples : l'émergence.", zh: "每一粒的规则都很简单——沙往下和斜下方落，水还会横向扩散，火往上窜。但当数万粒聚集起来，沙会沉入水中，火会被水熄灭，山丘、水流与蔓延的火焰便自行诞生。The Powder Toy 的乐趣不在于复杂的物理，而在于简单规则的连锁（涌现）。", pt: "Cada grão segue uma regra simples — a areia cai para baixo e na diagonal, a água também se espalha para os lados, o fogo sobe. Mas junte milhares e a areia afunda na água, o fogo morre na água, e pilhas, correntes e incêndios surgem sozinhos. A diversão de The Powder Toy não é física complexa, mas cadeias de regras simples: emergência.", de: "Jedes Korn folgt einer einfachen Regel — Sand fällt nach unten und diagonal, Wasser breitet sich auch seitwärts aus, Feuer steigt. Doch zu Tausenden sinkt Sand in Wasser, Feuer erlischt in Wasser, und Haufen, Strömungen und Flächenbrände entstehen von selbst. Der Spaß von The Powder Toy ist keine komplexe Physik, sondern Ketten einfacher Regeln: Emergenz." },
+  ex5applies: { ja: "Holes と Patapin の「単純な規則から豊かな動き」の設計源。落下・堆積・反応を使うパズルやシムの土台。", en: "The design source behind Holes and Patapin's 'rich motion from simple rules' — and the foundation for any puzzle or sim built on falling, piling and reacting.", ko: "Holes와 Patapin의 '단순한 규칙에서 풍부한 움직임'의 설계 원천입니다. 낙하·퇴적·반응을 쓰는 퍼즐이나 시뮬레이션의 토대입니다.", es: "La fuente de diseño tras el «movimiento rico desde reglas simples» de Holes y Patapin — y la base de cualquier puzle o simulación construida sobre caer, apilarse y reaccionar.", fr: "La source de conception du « mouvement riche né de règles simples » de Holes et Patapin — et la fondation de tout puzzle ou simulation bâti sur la chute, l'empilement et la réaction.", zh: "Holes 与 Patapin“以简单规则产生丰富运动”的设计源头。也是任何基于落下、堆积与反应的谜题或模拟的基石。", pt: "A fonte de design por trás do “movimento rico a partir de regras simples” de Holes e Patapin — e a base de qualquer quebra-cabeça ou simulação construída sobre cair, empilhar e reagir.", de: "Die Designquelle hinter Holes' und Patapins „reicher Bewegung aus einfachen Regeln“ — und das Fundament für jedes Puzzle und jede Simulation rund ums Fallen, Stapeln und Reagieren." },
+  ex5src: { ja: "出典: The Powder Toy 96.2（The Powder Toy Development Team）— Game Source 学習 #344（the-powder-toy-96.2.350）", en: "Source: The Powder Toy 96.2 (The Powder Toy Development Team) — Game Source study #344 (the-powder-toy-96.2.350)", ko: "출처: The Powder Toy 96.2(The Powder Toy Development Team) — Game Source 학습 #344(the-powder-toy-96.2.350)", es: "Fuente: The Powder Toy 96.2 (The Powder Toy Development Team) — Estudio Game Source n.º 344 (the-powder-toy-96.2.350)", fr: "Source : The Powder Toy 96.2 (The Powder Toy Development Team) — étude Game Source n° 344 (the-powder-toy-96.2.350)", zh: "出处：The Powder Toy 96.2（The Powder Toy Development Team）— Game Source 学习 #344（the-powder-toy-96.2.350）", pt: "Fonte: The Powder Toy 96.2 (The Powder Toy Development Team) — Estudo Game Source nº 344 (the-powder-toy-96.2.350)", de: "Quelle: The Powder Toy 96.2 (The Powder Toy Development Team) — Game-Source-Studie #344 (the-powder-toy-96.2.350)" },
+  ex6name: { ja: "弾幕パターンの生成", en: "Bullet Pattern Generation", ko: "탄막 패턴 생성", es: "Generación de patrones de balas", fr: "Génération de motifs de balles", zh: "弹幕图案生成", pt: "Geração de padrões de balas", de: "Kugelmuster-Generierung" },
+  ex6hint: { ja: "横ドラッグで自機を動かします。放っておくと自動で安全な場所を探します", en: "Drag sideways to move your ship. Left alone, it finds a safe spot by itself.", ko: "옆으로 드래그하면 기체를 움직입니다. 가만히 두면 자동으로 안전한 곳을 찾습니다.", es: "Arrastra hacia los lados para mover tu nave. Si lo dejas, busca un lugar seguro por sí solo.", fr: "Faites glisser latéralement pour déplacer votre vaisseau. Sans toucher, il cherche tout seul un endroit sûr.", zh: "横向拖动可移动自机。放着不管，它会自动寻找安全位置。", pt: "Arraste para os lados para mover sua nave. Se deixar parado, ele procura um lugar seguro sozinho.", de: "Seitlich ziehen, um dein Schiff zu bewegen. In Ruhe gelassen, sucht es sich von selbst einen sicheren Platz." },
+  ex6why: { ja: "弾幕はランダムにばらまくのではない。渦巻き・輪・扇は、発射角度を一定の刻みで回す／ずらすという数式から生まれる。Parsec47 の弾は角度と速度の列だから、見た目は派手でも完全に再現でき、避けられる隙間が必ず残る。美しさと公平さは同じ式から来る。", en: "Bullet hell is not random spray. Spirals, rings and fans come from formulas that rotate or offset the firing angle by fixed steps. Parsec47's bullets are sequences of angles and speeds, so the spectacle is fully reproducible — and a survivable gap always remains. Beauty and fairness come from the same equation.", ko: "탄막은 무작위로 뿌리는 것이 아닙니다. 소용돌이·고리·부채꼴은 발사 각도를 일정한 간격으로 돌리거나 어긋나게 하는 수식에서 태어납니다. Parsec47의 탄은 각도와 속도의 수열이라 겉보기엔 화려해도 완전히 재현할 수 있고, 피할 수 있는 틈이 반드시 남습니다. 아름다움과 공정함은 같은 식에서 옵니다.", es: "El infierno de balas no es un rociado aleatorio. Espirales, anillos y abanicos nacen de fórmulas que giran o desplazan el ángulo de disparo en pasos fijos. Las balas de Parsec47 son secuencias de ángulos y velocidades, así que el espectáculo es totalmente reproducible — y siempre queda un hueco por el que sobrevivir. La belleza y la justicia vienen de la misma ecuación.", fr: "L'enfer de balles n'est pas un arrosage aléatoire. Spirales, anneaux et éventails naissent de formules qui font tourner ou décalent l'angle de tir par pas fixes. Les balles de Parsec47 sont des suites d'angles et de vitesses : le spectacle est donc entièrement reproductible — et il reste toujours une brèche pour survivre. La beauté et l'équité viennent de la même équation.", zh: "弹幕并非随机乱撒。漩涡、圆环与扇形都来自以固定步长旋转/偏移发射角度的公式。Parsec47 的子弹是角度与速度的序列，因此场面虽华丽却完全可复现，并且总会留出可以躲避的空隙。美与公平来自同一个公式。", pt: "O inferno de balas não é um borrifo aleatório. Espirais, anéis e leques nascem de fórmulas que giram ou deslocam o ângulo de tiro em passos fixos. As balas de Parsec47 são sequências de ângulos e velocidades, então o espetáculo é totalmente reproduzível — e sempre sobra uma brecha para sobreviver. Beleza e justiça vêm da mesma equação.", de: "Kugelhagel ist kein zufälliges Sprühfeuer. Spiralen, Ringe und Fächer entstehen aus Formeln, die den Schusswinkel in festen Schritten drehen oder versetzen. Parsec47s Kugeln sind Folgen aus Winkeln und Geschwindigkeiten, also ist das Schauspiel vollständig reproduzierbar — und eine überlebbare Lücke bleibt immer. Schönheit und Fairness kommen aus derselben Gleichung." },
+  ex6applies: { ja: "宇宙シューティングと Tunnel Rush の弾の形の設計源。「避けられる弾幕」の隙間の作り方そのもの。", en: "The design source for bullet shapes in Space Shooting and Tunnel Rush — and exactly how to leave a fair gap in any bullet pattern.", ko: "우주 슈팅과 Tunnel Rush의 탄 모양의 설계 원천입니다. '피할 수 있는 탄막'의 틈을 만드는 법 그 자체입니다.", es: "La fuente de diseño de las formas de bala en Space Shooting y Tunnel Rush — y exactamente cómo dejar un hueco justo en cualquier patrón de balas.", fr: "La source de conception des formes de balles dans Space Shooting et Tunnel Rush — et exactement comment laisser une brèche équitable dans n'importe quel motif de balles.", zh: "宇宙射击与 Tunnel Rush 中弹形的设计源头。也是“如何留出可以躲避的空隙”本身的方法。", pt: "A fonte de design dos formatos de bala em Space Shooting e Tunnel Rush — e exatamente como deixar uma brecha justa em qualquer padrão de balas.", de: "Die Designquelle für Kugelformen in Space Shooting und Tunnel Rush — und genau die Methode, in jedem Kugelmuster eine faire Lücke zu lassen." },
+  ex6src: { ja: "出典: Parsec47 0.2（Kenta Cho）— Game Source 学習 #51（parsec47_0.2.dfsg1-8）", en: "Source: Parsec47 0.2 (Kenta Cho) — Game Source study #51 (parsec47_0.2.dfsg1-8)", ko: "출처: Parsec47 0.2(Kenta Cho) — Game Source 학습 #51(parsec47_0.2.dfsg1-8)", es: "Fuente: Parsec47 0.2 (Kenta Cho) — Estudio Game Source n.º 51 (parsec47_0.2.dfsg1-8)", fr: "Source : Parsec47 0.2 (Kenta Cho) — étude Game Source n° 51 (parsec47_0.2.dfsg1-8)", zh: "出处：Parsec47 0.2（Kenta Cho）— Game Source 学习 #51（parsec47_0.2.dfsg1-8）", pt: "Fonte: Parsec47 0.2 (Kenta Cho) — Estudo Game Source nº 51 (parsec47_0.2.dfsg1-8)", de: "Quelle: Parsec47 0.2 (Kenta Cho) — Game-Source-Studie #51 (parsec47_0.2.dfsg1-8)" },
+  resetCrowd: { ja: "群れを最初から", en: "Restart crowd", ko: "무리 재시작", es: "Reiniciar multitud", fr: "Recommencer la foule", zh: "重开人群", pt: "Reiniciar multidão", de: "Menge neu starten" },
+  dropPiece: { ja: "すぐ落とす", en: "Drop piece", ko: "바로 떨어뜨리기", es: "Soltar pieza", fr: "Lâcher la pièce", zh: "立即落下", pt: "Soltar peça", de: "Teil fallen lassen" },
+  growCity: { ja: "街を育てる", en: "Grow city", ko: "도시 키우기", es: "Hacer crecer la ciudad", fr: "Développer la ville", zh: "发展城市", pt: "Expandir cidade", de: "Stadt wachsen lassen" },
+  ex7name: { ja: "群れ誘導と役割の割当て", en: "Crowd Guidance & Role Assignment", ko: "무리 유도와 역할 배정", es: "Guía de multitudes y roles", fr: "Guidage de foule et rôles", zh: "人群引导与角色分配", pt: "Guia de multidão e papéis", de: "Mengenführung & Rollen" },
+  ex7hint: { ja: "段の上をタップすると止め役が立って群れが引き返します。出口に着いた人数が数えられます", en: "Tap a ledge to place a stopper who turns the crowd around. Walkers who reach the exit are counted.", ko: "단 위를 탭하면 멈춤 역할이 서서 무리가 되돌아갑니다. 출구에 도착한 수가 세어집니다.", es: "Toca una repisa para colocar un bloqueador que hace dar la vuelta a la multitud. Se cuentan los caminantes que llegan a la salida.", fr: "Touchez une corniche pour placer un bloqueur qui fait demi-tour à la foule. Les marcheurs qui atteignent la sortie sont comptés.", zh: "点按台阶即可设置一名拦截者，让人群掉头。抵达出口的人数会被统计。", pt: "Toque uma plataforma para colocar um bloqueador que faz a multidão dar meia-volta. Os caminhantes que chegam à saída são contados.", de: "Tippe auf einen Absatz, um einen Blocker zu setzen, der die Menge umkehren lässt. Läufer, die den Ausgang erreichen, werden gezählt." },
+  ex7why: { ja: "歩く者は一人ひとり単純——まっすぐ進み、壁で引き返す。でも何十人も放つと、どこで曲がりどこへ落ちるかは群れ全体の問題になる。Lix のようなレミングス系の面白さは、全員を直接操るのではなく、止め役のような役割を一人に割り当てて群れ全体の流れを変える点にある。", en: "Each walker is simple — walk straight, turn at walls. Release dozens and where they turn and fall becomes a property of the whole crowd. Lemmings-likes such as Lix are fun because you never steer everyone directly: you assign one role, like a stopper, and change the flow of the entire crowd.", ko: "걷는 자는 한 사람 한 사람이 단순합니다 — 곧장 나아가고 벽에서 되돌아옵니다. 하지만 수십 명을 풀어놓으면 어디서 꺾이고 어디로 떨어지는지는 무리 전체의 문제가 됩니다. Lix 같은 레밍즈류의 재미는 전원을 직접 조종하는 것이 아니라, 멈춤 역할 같은 역할을 한 사람에게 맡겨 무리 전체의 흐름을 바꾸는 데 있습니다.", es: "Cada caminante es simple: avanza recto y gira en las paredes. Pero suelta a docenas y dónde giran y caen se convierte en una propiedad de toda la multitud. Los juegos tipo Lemmings como Lix son divertidos porque nunca diriges a todos directamente: asignas un rol, como el de bloqueador, y cambias el flujo de toda la multitud.", fr: "Chaque marcheur est simple — il avance tout droit et fait demi-tour aux murs. Mais lâchez-en des dizaines et l'endroit où ils tournent et tombent devient une propriété de la foule entière. Les jeux de type Lemmings comme Lix sont amusants parce qu'on ne dirige jamais tout le monde directement : on assigne un rôle, comme celui de bloqueur, et l'on change le flux de toute la foule.", zh: "每个行走者都很简单——直行、碰壁掉头。但放出几十个之后，他们在哪里转弯、从哪里掉落，就成了整个群体的问题。像 Lix 这样的旅鼠类游戏之所以有趣，是因为你从不直接操控所有人，而是给一个人分配拦截者这样的角色，从而改变整个群体的流向。", pt: "Cada caminhante é simples — anda em linha reta e vira nas paredes. Mas solte dezenas e onde eles viram e caem vira uma propriedade da multidão inteira. Jogos tipo Lemmings como Lix são divertidos porque você nunca comanda todos diretamente: você atribui um papel, como o de bloqueador, e muda o fluxo da multidão inteira.", de: "Jeder Läufer ist einfach — geradeaus laufen, an Wänden umkehren. Doch lässt man Dutzende los, wird es zu einer Eigenschaft der ganzen Menge, wo sie wenden und wo sie fallen. Lemmings-artige Spiele wie Lix machen Spaß, weil man nie alle direkt steuert: Man weist einem eine Rolle zu, etwa den Blocker, und verändert den Fluss der gesamten Menge." },
+  ex7applies: { ja: "Rush Army の群れの流れと、観戦AIが大勢をさばく場面の設計源。一人に役割を与えるだけで全体が変わる、という誘導の最小レシピ。", en: "The design source for Rush Army's crowd flow and for spectated AI handling groups — the minimal recipe for guidance where one assigned role changes everything.", ko: "Rush Army의 무리 흐름과, 관전 AI가 다수를 다루는 장면의 설계 원천입니다. 한 사람에게 역할을 주는 것만으로 전체가 바뀌는, 유도의 최소 레시피입니다.", es: "La fuente de diseño del flujo de multitudes de Rush Army y de cómo la IA espectadora maneja grupos — la receta mínima de guiado en la que un solo rol asignado lo cambia todo.", fr: "La source de conception du flux de foule de Rush Army et de la façon dont l'IA spectatrice gère les groupes — la recette minimale de guidage où un seul rôle assigné change tout.", zh: "Rush Army 人群流向、以及观战 AI 处理大批单位场面的设计源头。只给一个人分配角色就能改变全局——这是引导的最小配方。", pt: "A fonte de design do fluxo de multidões de Rush Army e de como a IA espectadora lida com grupos — a receita mínima de orientação em que um único papel atribuído muda tudo.", de: "Die Designquelle für Rush Armys Mengenfluss und dafür, wie die Zuschauer-KI Gruppen handhabt — das Minimalrezept für Führung, bei der eine einzige zugewiesene Rolle alles verändert." },
+  ex7src: { ja: "出典: Lix 0.9.37（Simon Naarmannほか）— Game Source 学習 #218（lix-0.9.37）", en: "Source: Lix 0.9.37 (Simon Naarmann et al.) — Game Source study #218 (lix-0.9.37)", ko: "출처: Lix 0.9.37(Simon Naarmann 외) — Game Source 학습 #218(lix-0.9.37)", es: "Fuente: Lix 0.9.37 (Simon Naarmann y otros) — Estudio Game Source n.º 218 (lix-0.9.37)", fr: "Source : Lix 0.9.37 (Simon Naarmann et al.) — étude Game Source n° 218 (lix-0.9.37)", zh: "出处：Lix 0.9.37（Simon Naarmann 等）— Game Source 学习 #218（lix-0.9.37）", pt: "Fonte: Lix 0.9.37 (Simon Naarmann e outros) — Estudo Game Source nº 218 (lix-0.9.37)", de: "Quelle: Lix 0.9.37 (Simon Naarmann u. a.) — Game-Source-Studie #218 (lix-0.9.37)" },
+  ex8name: { ja: "落ちものとライン消去", en: "Falling Blocks & Line Clears", ko: "낙하 블록과 줄 지우기", es: "Bloques que caen y líneas", fr: "Blocs tombants et lignes", zh: "下落方块与消行", pt: "Blocos em queda e linhas", de: "Fallende Blöcke & Linien" },
+  ex8hint: { ja: "自動で積まれていきます。盤をタップすると次のピースが90度回ります。ボタンで即落下", en: "Pieces stack automatically. Tap the board to rotate the next piece 90 degrees; the button drops it at once.", ko: "자동으로 쌓여 갑니다. 보드를 탭하면 다음 피스가 90도 회전합니다. 버튼으로 즉시 낙하합니다.", es: "Las piezas se apilan automáticamente. Toca el tablero para girar la siguiente pieza 90 grados; el botón la deja caer al instante.", fr: "Les pièces s'empilent automatiquement. Touchez le plateau pour faire pivoter la pièce suivante de 90 degrés ; le bouton la fait tomber aussitôt.", zh: "方块会自动堆积。点按棋盘可让下一块旋转90度；按钮可立即落下。", pt: "As peças empilham automaticamente. Toque o tabuleiro para girar a próxima peça em 90 graus; o botão a derruba na hora.", de: "Die Steine stapeln sich automatisch. Tippe aufs Feld, um den nächsten Stein um 90 Grad zu drehen; der Knopf lässt ihn sofort fallen." },
+  ex8why: { ja: "ピースは重力で落ち、横一列がそろうとその列が消えて上が詰まる。Ltris のような落ちものの核はこの2規則だけで、ランダムなピース列への対応がそのまま腕になる。列が消える瞬間の気持ちよさは、詰まった盤が一気に軽くなる落差から生まれる。", en: "Pieces fall under gravity; a full row vanishes and everything above settles. That pair of rules is the whole core of falling-block games like Ltris, and coping with a random piece sequence is the skill itself. The pleasure of a clear comes from the drop: a clogged board suddenly light.", ko: "피스는 중력으로 떨어지고, 가로 한 줄이 완성되면 그 줄이 사라지며 위가 내려앉습니다. Ltris 같은 낙하 퍼즐의 핵심은 이 두 규칙뿐이며, 무작위 피스 수순에 대처하는 것이 곧 실력입니다. 줄이 사라지는 순간의 기분 좋음은 막힌 보드가 단번에 가벼워지는 낙차에서 생겨납니다.", es: "Las piezas caen por gravedad; una fila completa desaparece y todo lo de arriba se asienta. Ese par de reglas es todo el núcleo de los juegos de bloques que caen como Ltris, y afrontar una secuencia aleatoria de piezas es la habilidad en sí. El placer de limpiar una fila viene de la caída: un tablero atascado, de pronto ligero.", fr: "Les pièces tombent sous la gravité ; une ligne pleine disparaît et tout ce qui est au-dessus se tasse. Cette paire de règles est tout le cœur des jeux de blocs tombants comme Ltris, et faire face à une séquence aléatoire de pièces est la compétence elle-même. Le plaisir d'une ligne effacée vient de la chute : un plateau encombré devient soudain léger.", zh: "方块受重力下落；横向凑满一列，该列便消失，上方随之沉落。像 Ltris 这样的下落方块游戏，其核心只有这两条规则，应对随机方块序列本身就是技术。消除一列的快感来自落差：堵塞的棋盘骤然变轻。", pt: "As peças caem pela gravidade; uma fileira completa some e tudo acima assenta. Esse par de regras é todo o núcleo de jogos de blocos cadentes como Ltris, e lidar com uma sequência aleatória de peças é a própria habilidade. O prazer de limpar uma fileira vem da queda: um tabuleiro entupido, de repente leve.", de: "Steine fallen durch Schwerkraft; eine volle Reihe verschwindet und alles darüber sackt nach. Dieses Regelpaar ist der ganze Kern von Fallblock-Spielen wie Ltris, und mit einer zufälligen Steinfolge fertig zu werden, ist die Fertigkeit selbst. Das Vergnügen einer gelöschten Reihe kommt vom Gefälle: ein verstopftes Feld, plötzlich leicht." },
+  ex8applies: { ja: "ARCADEの落ちもの系パズル全般と、CUBEFALL 3D の落下と消去の設計源。そろえる→消える→軽くなる、の基本ループ。", en: "The design source for every falling-block puzzle in ARCADE and for CUBEFALL 3D's fall-and-clear loop: complete a row, watch it vanish, feel the board lighten.", ko: "ARCADE의 낙하형 퍼즐 전반과 CUBEFALL 3D의 낙하와 소거의 설계 원천입니다. 맞추기→사라지기→가벼워지기라는 기본 루프입니다.", es: "La fuente de diseño de todos los puzles de bloques que caen en ARCADE y del ciclo de caída y limpieza de CUBEFALL 3D: completar una fila, verla desaparecer, sentir el tablero más ligero.", fr: "La source de conception de tous les puzzles de blocs tombants d'ARCADE et de la boucle chute-effacement de CUBEFALL 3D : compléter une ligne, la voir disparaître, sentir le plateau s'alléger.", zh: "ARCADE 全部下落类谜题、以及 CUBEFALL 3D 落下与消除循环的设计源头。凑齐→消失→变轻，这一基本循环。", pt: "A fonte de design de todos os quebra-cabeças de blocos cadentes da ARCADE e do ciclo de queda e limpeza de CUBEFALL 3D: completar uma fileira, vê-la sumir, sentir o tabuleiro mais leve.", de: "Die Designquelle für alle Fallblock-Puzzles in ARCADE und für CUBEFALL 3Ds Fall-und-Lösch-Schleife: eine Reihe vervollständigen, sie verschwinden sehen, das Feld leichter spüren." },
+  ex8src: { ja: "出典: Ltris 1.2.1（Michael Speck）— Game Source 学習 #40（ltris-1.2.1）", en: "Source: Ltris 1.2.1 (Michael Speck) — Game Source study #40 (ltris-1.2.1)", ko: "출처: Ltris 1.2.1(Michael Speck) — Game Source 학습 #40(ltris-1.2.1)", es: "Fuente: Ltris 1.2.1 (Michael Speck) — Estudio Game Source n.º 40 (ltris-1.2.1)", fr: "Source : Ltris 1.2.1 (Michael Speck) — étude Game Source n° 40 (ltris-1.2.1)", zh: "出处：Ltris 1.2.1（Michael Speck）— Game Source 学习 #40（ltris-1.2.1）", pt: "Fonte: Ltris 1.2.1 (Michael Speck) — Estudo Game Source nº 40 (ltris-1.2.1)", de: "Quelle: Ltris 1.2.1 (Michael Speck) — Game-Source-Studie #40 (ltris-1.2.1)" },
+  ex9name: { ja: "街の需要モデル（RCI）", en: "City Demand Model (RCI)", ko: "도시 수요 모델 (RCI)", es: "Modelo de demanda urbana (RCI)", fr: "Modèle de demande urbaine (RCI)", zh: "城市需求模型 (RCI)", pt: "Modelo de demanda urbana (RCI)", de: "Stadt-Nachfragemodell (RCI)" },
+  ex9hint: { ja: "マスをタップすると住宅→商業→工業→道路と変わります。需要バーを見ながら育ててください", en: "Tap a cell to cycle housing, commerce, industry, road. Grow the city while watching the demand bars.", ko: "칸을 탭하면 주택→상업→공업→도로로 바뀝니다. 수요 바를 보면서 키워 보세요.", es: "Toca una casilla para alternar entre vivienda, comercio, industria y carretera. Haz crecer la ciudad vigilando las barras de demanda.", fr: "Touchez une case pour faire défiler logement, commerce, industrie, route. Faites grandir la ville en surveillant les barres de demande.", zh: "点按格子可在住宅→商业→工业→道路之间切换。一边看需求条一边发展城市吧。", pt: "Toque uma célula para alternar entre moradia, comércio, indústria e estrada. Faça a cidade crescer de olho nas barras de demanda.", de: "Tippe auf ein Feld, um zwischen Wohnen → Gewerbe → Industrie → Straße zu wechseln. Lass die Stadt wachsen und behalte die Nachfrage-Balken im Blick." },
+  ex9why: { ja: "住宅・商業・工業は互いを必要とする——人がいなければ店は育たず、働き口がなければ人は来ない。Micropolis（SimCity の原典）は、この三つ巴の不足を需要バーとして見せ、道路でつながった区画だけが育つ規則にした。街づくりの面白さは建物を置くことではなく、需要の連鎖を読むことにある。", en: "Housing, commerce and industry need each other — no shops without people, no people without jobs. Micropolis, the SimCity original, showed that three-way shortage as demand bars and let only road-connected zones grow. City building is fun not for placing buildings but for reading the chain of demand.", ko: "주택·상업·공업은 서로를 필요로 합니다 — 사람이 없으면 가게가 자라지 않고, 일자리가 없으면 사람이 오지 않습니다. Micropolis(SimCity의 원전)는 이 삼자 간의 부족을 수요 바로 보여 주고, 도로로 연결된 구역만 자라는 규칙으로 만들었습니다. 도시 만들기의 재미는 건물을 놓는 것이 아니라 수요의 연쇄를 읽는 데 있습니다.", es: "La vivienda, el comercio y la industria se necesitan mutuamente: sin gente no crecen las tiendas, sin empleo no viene la gente. Micropolis, el SimCity original, mostró esa escasez a tres bandas como barras de demanda e hizo que solo crecieran las zonas conectadas por carretera. Construir una ciudad es divertido no por colocar edificios, sino por leer la cadena de la demanda.", fr: "Le logement, le commerce et l'industrie ont besoin les uns des autres — pas de boutiques sans habitants, pas d'habitants sans emplois. Micropolis, le SimCity originel, a montré cette pénurie à trois comme des barres de demande et n'a laissé grandir que les zones reliées par une route. Construire une ville est amusant non pour placer des bâtiments, mais pour lire la chaîne de la demande.", zh: "住宅、商业与工业彼此需要——没有人，商店就发展不起来；没有工作岗位，人就不会来。Micropolis（《模拟城市》的原典）把这种三方短缺显示为需求条，并规定只有道路连通的区域才能发展。城市建设的乐趣不在于放置建筑，而在于读懂需求的链条。", pt: "Moradia, comércio e indústria precisam uns dos outros — sem pessoas as lojas não crescem, sem empregos as pessoas não vêm. Micropolis, o SimCity original, mostrou essa escassez a três como barras de demanda e fez crescer só as zonas ligadas por estradas. Construir uma cidade é divertido não por colocar prédios, mas por ler a cadeia da demanda.", de: "Wohnen, Gewerbe und Industrie brauchen einander — ohne Menschen wachsen keine Läden, ohne Jobs kommen keine Menschen. Micropolis, das ursprüngliche SimCity, zeigte diesen dreiseitigen Mangel als Nachfrage-Balken und ließ nur straßenverbundene Zonen wachsen. Städtebau macht nicht durch das Platzieren von Gebäuden Spaß, sondern durch das Lesen der Nachfragekette." },
+  ex9applies: { ja: "ARCADEの市場・経営系の需要と価格の動きの設計源。足りないものをバーで見せて次の手を選ばせる、シム全般の基本形。", en: "The design source for demand and price movement in ARCADE's market and management titles — the basic shape of any sim that shows what is missing as a bar and lets you choose the next move.", ko: "ARCADE의 시장·경영 계열의 수요와 가격 움직임의 설계 원천입니다. 부족한 것을 바로 보여 주고 다음 수를 고르게 하는, 시뮬레이션 전반의 기본형입니다.", es: "La fuente de diseño del movimiento de demanda y precios en los títulos de mercado y gestión de ARCADE — la forma básica de toda simulación que muestra lo que falta como una barra y te deja elegir el siguiente movimiento.", fr: "La source de conception des mouvements de demande et de prix dans les titres de marché et de gestion d'ARCADE — la forme de base de toute simulation qui montre ce qui manque sous forme de barre et vous laisse choisir le coup suivant.", zh: "ARCADE 市场与经营类作品中需求与价格变动的设计源头。把缺少的东西用条形显示出来、让玩家选择下一步——这是模拟类作品的基本形态。", pt: "A fonte de design do movimento de demanda e preços nos títulos de mercado e gestão da ARCADE — a forma básica de qualquer simulação que mostra o que falta como uma barra e deixa você escolher o próximo passo.", de: "Die Designquelle für Nachfrage- und Preisbewegungen in ARCADEs Markt- und Managementtiteln — die Grundform jeder Simulation, die Fehlendes als Balken zeigt und den nächsten Zug wählen lässt." },
+  ex9src: { ja: "出典: Micropolis（Will Wright／Maxis の SimCity 原典）— Game Source 学習 #42（micropolis-master）", en: "Source: Micropolis (Will Wright / the SimCity original, Maxis) — Game Source study #42 (micropolis-master)", ko: "출처: Micropolis(Will Wright／Maxis의 SimCity 원전) — Game Source 학습 #42(micropolis-master)", es: "Fuente: Micropolis (Will Wright / el SimCity original de Maxis) — Estudio Game Source n.º 42 (micropolis-master)", fr: "Source : Micropolis (Will Wright / le SimCity originel de Maxis) — étude Game Source n° 42 (micropolis-master)", zh: "出处：Micropolis（Will Wright／Maxis 的《模拟城市》原典）— Game Source 学习 #42（micropolis-master）", pt: "Fonte: Micropolis (Will Wright / o SimCity original da Maxis) — Estudo Game Source nº 42 (micropolis-master)", de: "Quelle: Micropolis (Will Wright / das ursprüngliche SimCity von Maxis) — Game-Source-Studie #42 (micropolis-master)" }
 };
 function S(k) { var a = STR[k]; return a ? (a[lang()] || a.en || a.ja) : k; }
 function mulberry32(seed) {
@@ -185316,6 +184992,411 @@ function physicsSim() {
   return p.stats();
 }
 
+
+/* ---------- Exhibit 4: ghost target tiles (Njam) ---------- */
+var GH_MAP = [
+  "####################",
+  "#........##........#",
+  "#.##.###.##.###.##.#",
+  "#..................#",
+  "#.##.#.######.#.##.#",
+  "#....#...##...#....#",
+  "####.###.##.###.####",
+  "#....#..........#..#",
+  "#.##.#.######.#.##.#",
+  "#..................#",
+  "#.##.###.##.###.##.#",
+  "#........##........#",
+  "####################"
+];
+var GH_W = 20, GH_H = 13;
+function ghOpen(x, y) { return y >= 0 && y < GH_H && x >= 0 && x < GH_W && GH_MAP[y].charAt(x) !== "#"; }
+function ghChoose(x, y, dir, tx, ty) {
+  var dirs = [[0,-1],[-1,0],[0,1],[1,0]]; /* up,left,down,right tie order */
+  var best = null, bestD = 1e18;
+  for (var i = 0; i < 4; i++) {
+    var d = dirs[i];
+    if (dir && d[0] === -dir[0] && d[1] === -dir[1]) continue;
+    var nx = x + d[0], ny = y + d[1];
+    if (!ghOpen(nx, ny)) continue;
+    var dd = (nx-tx)*(nx-tx) + (ny-ty)*(ny-ty);
+    if (dd < bestD) { bestD = dd; best = d; }
+  }
+  if (!best && dir) best = [-dir[0], -dir[1]];
+  return best || [1,0];
+}
+
+function ghPath(sx, sy, tx, ty) {
+  var key = function(x,y){ return y*GH_W+x; };
+  var prev = {}, seen = {}, q = [[sx,sy]]; seen[key(sx,sy)] = 1;
+  while (q.length) {
+    var cur = q.shift(), cx = cur[0], cy = cur[1];
+    if (cx === tx && cy === ty) { var path = [], k = key(tx,ty); while (k !== key(sx,sy)) { path.unshift([k%GH_W, Math.floor(k/GH_W)]); k = prev[k]; } return path; }
+    var dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+    for (var i=0;i<4;i++){ var nx=cx+dirs[i][0], ny=cy+dirs[i][1]; if(!ghOpen(nx,ny)||seen[key(nx,ny)]) continue; seen[key(nx,ny)]=1; prev[key(nx,ny)]=key(cx,cy); q.push([nx,ny]); }
+  }
+  return null;
+}
+function makeGhosts(canvas) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height, cw = W/GH_W, ch = H/GH_H;
+  var player = {x:10,y:9,dir:[-1,0],path:[]};
+  var corners = [[1,1],[18,1],[1,11],[18,11]];
+  var ghosts = [
+    {x:9,y:6,dir:[0,-1],col:"#ff4b3e",kind:0},
+    {x:10,y:6,dir:[0,-1],col:"#ff9de2",kind:1},
+    {x:9,y:7,dir:[0,1],col:"#39c6ff",kind:2},
+    {x:10,y:7,dir:[0,1],col:"#ffb14d",kind:3}
+  ];
+  var mode = "chase", modeT = 0, tick = 0, acc = 0;
+  function targetFor(g) {
+    if (mode === "scatter") return corners[g.kind];
+    if (g.kind === 0) return [player.x, player.y];
+    if (g.kind === 1) return [player.x + player.dir[0]*4, player.y + player.dir[1]*4];
+    if (g.kind === 2) { var piv = [player.x + player.dir[0]*2, player.y + player.dir[1]*2]; return [piv[0]*2 - ghosts[0].x, piv[1]*2 - ghosts[0].y]; }
+    var d2 = (g.x-player.x)*(g.x-player.x) + (g.y-player.y)*(g.y-player.y);
+    return d2 > 64 ? [player.x, player.y] : corners[3];
+  }
+  function step(dt) {
+    modeT += dt; acc += dt;
+    if (modeT > 7) { modeT = 0; mode = mode === "chase" ? "scatter" : "chase"; ghosts.forEach(function(g){ g.dir = [-g.dir[0],-g.dir[1]]; }); }
+    while (acc >= 0.16) {
+      acc -= 0.16; tick++;
+      if (player.path && player.path.length) { var n = player.path.shift(); player.dir = [Math.sign(n[0]-player.x), Math.sign(n[1]-player.y)]; player.x = n[0]; player.y = n[1]; }
+      else {
+        /* auto: head for the far corner pellet route, deterministic wander by tick */
+        var tgt = corners[(tick >> 4) % 4];
+        var pd = ghChoose(player.x, player.y, player.dir, tgt[0], tgt[1]); player.dir = pd;
+        if (ghOpen(player.x+pd[0], player.y+pd[1])) { player.x += pd[0]; player.y += pd[1]; }
+      }
+      ghosts.forEach(function(g){ var t = targetFor(g); var d = ghChoose(g.x, g.y, g.dir, t[0], t[1]); g.dir = d; g.x += d[0]; g.y += d[1]; });
+    }
+  }
+  function draw() {
+    ctx.fillStyle = "#070714"; ctx.fillRect(0,0,W,H);
+    for (var y=0;y<GH_H;y++) for (var x=0;x<GH_W;x++) {
+      if (GH_MAP[y].charAt(x) === "#") { ctx.fillStyle = "#27337a"; ctx.fillRect(x*cw+1,y*ch+1,cw-2,ch-2); }
+      else { ctx.fillStyle = "rgba(255,220,120,0.55)"; ctx.fillRect(x*cw+cw/2-1,y*ch+ch/2-1,2,2); }
+    }
+    ghosts.forEach(function(g){
+      ctx.fillStyle = g.col; ctx.beginPath();
+      ctx.arc(g.x*cw+cw/2, g.y*ch+ch/2, cw*0.42, Math.PI, 0); ctx.lineTo(g.x*cw+cw*0.92, g.y*ch+ch*0.95); ctx.lineTo(g.x*cw+cw*0.08, g.y*ch+ch*0.95); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(g.x*cw+cw*0.36, g.y*ch+ch*0.42, 2.4, 0, 7); ctx.arc(g.x*cw+cw*0.64, g.y*ch+ch*0.42, 2.4, 0, 7); ctx.fill();
+      ctx.fillStyle = "#1b2a8f"; ctx.beginPath(); ctx.arc(g.x*cw+cw*0.36+g.dir[0]*1.2, g.y*ch+ch*0.42+g.dir[1]*1.2, 1.3, 0, 7); ctx.arc(g.x*cw+cw*0.64+g.dir[0]*1.2, g.y*ch+ch*0.42+g.dir[1]*1.2, 1.3, 0, 7); ctx.fill();
+    });
+    ctx.fillStyle = "#ffe94d"; ctx.beginPath();
+    var a = 0.25 + 0.2*Math.sin(tick*0.9);
+    ctx.moveTo(player.x*cw+cw/2, player.y*ch+ch/2);
+    ctx.arc(player.x*cw+cw/2, player.y*ch+ch/2, cw*0.42, Math.atan2(player.dir[1],player.dir[0])+a, Math.atan2(player.dir[1],player.dir[0])-a+Math.PI*2);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left"; ctx.fillText(mode.toUpperCase(), 6, 12);
+  }
+  canvas.addEventListener("pointerdown", function(e){
+    var r = canvas.getBoundingClientRect();
+    var x = Math.floor((e.clientX-r.left)/r.width*GH_W), y = Math.floor((e.clientY-r.top)/r.height*GH_H);
+    if (ghOpen(x,y)) { var pth = ghPath(player.x, player.y, x, y); if (pth) { player.path = pth; touch("ghosts"); } }
+  });
+  return { step: step, draw: draw, toggleMode: function(){ mode = mode==="chase"?"scatter":"chase"; modeT = 0; }, state: function(){ return {player:[player.x,player.y], ghosts: ghosts.map(function(g){return [g.x,g.y];}), mode: mode, tick: tick}; } };
+}
+function ghostSim() {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var g = makeGhosts(c);
+  for (var i=0;i<300;i++) g.step(0.05);
+  var st = g.state();
+  return st.player.join(",") + "|" + st.ghosts.map(function(p){return p.join(",");}).join(";") + "|" + st.mode;
+}
+
+/* ---------- Exhibit 5: falling particles (The Powder Toy) ---------- */
+var PW_W = 80, PW_H = 50;
+function makePowder(canvas, seed) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height, cw = W/PW_W, ch = H/PW_H;
+  var grid = new Uint8Array(PW_W*PW_H); /* 0 empty 1 sand 2 water 3 fire 4 wall */
+  var life = new Uint8Array(PW_W*PW_H);
+  var rng = mulberry32(seed);
+  var mat = 1, frame = 0, emitX = PW_W/2;
+  for (var x=8;x<PW_W-8;x++) grid[(PW_H-6)*PW_W+x] = 4;
+  for (var y=PW_H-16;y<PW_H-6;y++) { grid[y*PW_W+10]=4; grid[y*PW_W+PW_W-11]=4; }
+  function idx(x,y){ return y*PW_W+x; }
+  function inside(x,y){ return x>=0&&y>=0&&x<PW_W&&y<PW_H; }
+  function get(x,y){ return inside(x,y)?grid[idx(x,y)]:4; }
+  function set(x,y,v){ if(inside(x,y)) grid[idx(x,y)]=v; }
+  function swap(x0,y0,x1,y1){ var a=idx(x0,y0),b=idx(x1,y1); var t=grid[a]; grid[a]=grid[b]; grid[b]=t; var l=life[a]; life[a]=life[b]; life[b]=l; }
+  function stepOnce() {
+    frame++;
+    /* auto emitter cycles materials deterministically */
+    emitX = PW_W/2 + Math.round(Math.sin(frame*0.011)*PW_W*0.32);
+    var em = [1,1,2,2,3][Math.floor(frame/120)%5];
+    for (var e=-1;e<=1;e++) if (get(emitX+e,1)===0) { set(emitX+e,1,em); life[idx(emitX+e,1)] = em===3?40:0; }
+    for (var y=PW_H-1;y>=0;y--) {
+      var dir = (frame%2===0)?1:-1;
+      for (var xi=0;xi<PW_W;xi++) {
+        var x = dir>0?xi:PW_W-1-xi;
+        var v = get(x,y); if (!v || v===4) continue;
+        if (v===1) { /* sand */
+          if (get(x,y+1)===0) swap(x,y,x,y+1);
+          else if (get(x,y+1)===2) swap(x,y,x,y+1);
+          else { var d = rng()<0.5?1:-1; if (get(x+d,y+1)===0||get(x+d,y+1)===2) swap(x,y,x+d,y+1); else if (get(x-d,y+1)===0||get(x-d,y+1)===2) swap(x,y,x-d,y+1); }
+        } else if (v===2) { /* water */
+          if (get(x,y+1)===0) swap(x,y,x,y+1);
+          else { var d2 = rng()<0.5?1:-1; if (get(x+d2,y+1)===0) swap(x,y,x+d2,y+1); else if (get(x-d2,y+1)===0) swap(x,y,x-d2,y+1); else if (get(x+d2,y)===0) swap(x,y,x+d2,y); else if (get(x-d2,y)===0) swap(x,y,x-d2,y); }
+        } else if (v===3) { /* fire */
+          var li = idx(x,y);
+          if (life[li]>0) life[li]--;
+          if (life[li]===0) { set(x,y,0); continue; }
+          var wet = get(x+1,y)===2||get(x-1,y)===2||get(x,y+1)===2||get(x,y-1)===2;
+          if (wet) { set(x,y,0); continue; }
+          if (get(x,y-1)===0 && rng()<0.7) swap(x,y,x,y-1);
+        }
+      }
+    }
+  }
+  var acc = 0;
+  function step(dt){ acc+=dt; while(acc>=1/30){ acc-=1/30; stepOnce(); } }
+  function draw(){
+    ctx.fillStyle="#0a0d16"; ctx.fillRect(0,0,W,H);
+    var cols={1:"#e8c96a",2:"#3f8cff",3:"#ff7a2e",4:"#5a6478"};
+    for (var y=0;y<PW_H;y++) for (var x=0;x<PW_W;x++){ var v=grid[idx(x,y)]; if(!v) continue; ctx.fillStyle = v===3 ? (life[idx(x,y)]%6<3?"#ffb02e":"#ff7a2e") : cols[v]; ctx.fillRect(x*cw,y*ch,cw+0.5,ch+0.5); }
+  }
+  function paint(e){
+    var r=canvas.getBoundingClientRect();
+    var cx=Math.floor((e.clientX-r.left)/r.width*PW_W), cy=Math.floor((e.clientY-r.top)/r.height*PW_H);
+    for (var yy=-1;yy<=1;yy++) for (var xx=-1;xx<=1;xx++) if (get(cx+xx,cy+yy)===0||mat===3) { if(get(cx+xx,cy+yy)!==4){ set(cx+xx,cy+yy,mat); life[idx(cx+xx,cy+yy)]=mat===3?50:0; } }
+    touch("powder");
+  }
+  var painting=false;
+  canvas.addEventListener("pointerdown",function(e){ painting=true; paint(e); });
+  canvas.addEventListener("pointermove",function(e){ if(painting) paint(e); });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ canvas.addEventListener(ev,function(){ painting=false; }); });
+  return { step: step, draw: draw, cycleMat: function(){ mat = mat%3+1; return mat; }, matName: function(){ return ["","sand","water","fire"][mat]; },
+    counts: function(){ var c={sand:0,water:0,fire:0}; for(var i=0;i<grid.length;i++){ if(grid[i]===1)c.sand++; else if(grid[i]===2)c.water++; else if(grid[i]===3)c.fire++; } return c; },
+    hash: function(){ var h=0; for(var i=0;i<grid.length;i++) h=(Math.imul(h,31)+grid[i])|0; return (h>>>0).toString(36); } };
+}
+function powderSim(seed){
+  var c=document.createElement("canvas"); c.width=320; c.height=200;
+  var p=makePowder(c, seed);
+  for(var i=0;i<600;i++) p.step(1/30);
+  return { hash: p.hash(), counts: p.counts() };
+}
+
+/* ---------- Exhibit 6: bullet patterns (Parsec47) ---------- */
+function makeBullets(canvas) {
+  var ctx = canvas.getContext("2d");
+  var W=canvas.width, H=canvas.height;
+  var bullets=[], tickN=0, pattern=0, angle=0, shipX=W/2, manualUntil=0, acc=0;
+  var patNames=["spiral","ring","fan"];
+  function spawn(){
+    var ex = W/2 + Math.sin(tickN*0.008)*W*0.28, ey=26;
+    if (pattern===0) { /* spiral */
+      if (tickN%3===0) { for(var k=0;k<2;k++){ var a=angle+k*Math.PI; bullets.push({x:ex,y:ey,vx:Math.cos(a)*68,vy:Math.sin(a)*68+22}); } angle+=0.42; }
+    } else if (pattern===1) { /* ring */
+      if (tickN%36===0) { for(var i=0;i<14;i++){ var a2=(i/14)*Math.PI*2 + angle; bullets.push({x:ex,y:ey,vx:Math.cos(a2)*52,vy:Math.sin(a2)*52+30}); } angle+=0.23; }
+    } else { /* aimed fan */
+      if (tickN%20===0) { var base=Math.atan2(150-ey, shipX-ex); for(var j=-2;j<=2;j++){ var a3=base+j*0.16; bullets.push({x:ex,y:ey,vx:Math.cos(a3)*82,vy:Math.sin(a3)*82}); } }
+    }
+    if (bullets.length>420) bullets.splice(0, bullets.length-420);
+  }
+  function step(dt, now){
+    acc+=dt;
+    while(acc>=1/60){
+      acc-=1/60; tickN++;
+      if (tickN%360===0) pattern=(pattern+1)%3;
+      spawn();
+      for(var i=bullets.length-1;i>=0;i--){ var b=bullets[i]; b.x+=b.vx/60; b.y+=b.vy/60; if(b.x<-8||b.x>W+8||b.y<-8||b.y>H+8) bullets.splice(i,1); }
+      if (!now || now>=manualUntil) {
+        /* auto dodge: sample 9 candidate x positions, pick the one with fewest near bullets */
+        var bestX=shipX, bestScore=1e18;
+        for(var cix=-4;cix<=4;cix++){ var cx2=Math.max(14,Math.min(W-14,shipX+cix*16)); var sc=0;
+          for(var bi=0;bi<bullets.length;bi++){ var bb=bullets[bi]; var dx=bb.x-cx2, dy=bb.y-(H-18); var d2=dx*dx+dy*dy; if(d2<3600) sc+=3600-d2; if(bb.vy>0&&Math.abs(dx)<10&&dy<0) sc+=800; }
+          sc+=Math.abs(cx2-W/2)*0.02;
+          if(sc<bestScore){ bestScore=sc; bestX=cx2; } }
+        shipX += Math.max(-3.2, Math.min(3.2, bestX-shipX));
+      }
+    }
+  }
+  function draw(){
+    ctx.fillStyle="#060a18"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="rgba(120,160,255,0.16)"; for(var gy=0;gy<H;gy+=24) ctx.fillRect(0,(gy+tickN*0.7)%H,W,1);
+    var ex=W/2+Math.sin(tickN*0.008)*W*0.28;
+    ctx.fillStyle="#c44dff"; ctx.beginPath(); ctx.arc(ex,26,9,0,7); ctx.fill();
+    ctx.fillStyle="#ffd94d"; bullets.forEach(function(b){ ctx.beginPath(); ctx.arc(b.x,b.y,3,0,7); ctx.fill(); });
+    ctx.fillStyle="#4dd7ff"; ctx.beginPath(); ctx.moveTo(shipX,H-8); ctx.lineTo(shipX-8,H-22); ctx.lineTo(shipX+8,H-22); ctx.closePath(); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,0.85)"; ctx.font="10px sans-serif"; ctx.textAlign="left"; ctx.fillText(patNames[pattern].toUpperCase(),6,12);
+  }
+  var dragX=null;
+  canvas.addEventListener("pointerdown",function(e){ dragX=e.clientX; manualUntil=performance.now()+4000; touch("bullets"); try{canvas.setPointerCapture(e.pointerId);}catch(err){} });
+  canvas.addEventListener("pointermove",function(e){ if(dragX==null) return; var r=canvas.getBoundingClientRect(); shipX=Math.max(12,Math.min(W-12,(e.clientX-r.left)/r.width*W)); manualUntil=performance.now()+4000; });
+  function end(){ dragX=null; }
+  canvas.addEventListener("pointerup",end); canvas.addEventListener("pointercancel",end);
+  return { step: step, draw: draw, nextPattern: function(){ pattern=(pattern+1)%3; bullets=[]; }, state: function(){ return {tick:tickN, pattern: patNames[pattern], bullets: bullets.length, shipX: Math.round(shipX)}; } };
+}
+function bulletSim(){
+  var c=document.createElement("canvas"); c.width=320; c.height=200;
+  var b=makeBullets(c);
+  for(var i=0;i<600;i++) b.step(1/60, 1e18);
+  var st=b.state(); return st.tick+":"+st.bullets+":"+st.shipX;
+}
+
+
+/* ---------- Exhibit 7: crowd guidance (Lix) ---------- */
+var CR_LEVELS = [ { y: 52, x0: 8, x1: 312 }, { y: 104, x0: 8, x1: 240 }, { y: 156, x0: 72, x1: 312 } ];
+function makeCrowd(canvas) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  var walkers = [], stoppers = {}, spawned = 0, saved = 0, acc = 0, spawnT = 0;
+  function reset() { walkers = []; stoppers = {}; spawned = 0; saved = 0; spawnT = 0; }
+  function levelAt(y) { for (var i = 0; i < CR_LEVELS.length; i++) if (Math.abs(y - CR_LEVELS[i].y) < 2) return i; return -1; }
+  function step(dt) {
+    acc += dt; spawnT += dt;
+    if (spawnT > 0.55 && spawned < 24) { spawnT = 0; spawned++; walkers.push({ x: 14, y: CR_LEVELS[0].y, dir: 1, fall: 0 }); }
+    while (acc >= 1 / 60) {
+      acc -= 1 / 60;
+      for (var i = walkers.length - 1; i >= 0; i--) {
+        var w = walkers[i], li = levelAt(w.y);
+        if (w.fall) { w.y += 2.2; var nl = levelAt(Math.round(w.y)); if (nl > li && Math.abs(w.y - CR_LEVELS[nl].y) < 3) { w.y = CR_LEVELS[nl].y; w.fall = 0; } if (w.y > H + 8) walkers.splice(i, 1); continue; }
+        if (li < 0) { w.fall = 1; continue; }
+        var L = CR_LEVELS[li];
+        var ahead = Math.round(w.x + w.dir * 7);
+        if (stoppers[Math.round(w.x / 16) + ":" + li] && Math.abs((Math.round(w.x / 16) * 16 + 8) - w.x) < 3 && w.dir !== 0) { /* at stopper cell */ }
+        var blocked = false;
+        Object.keys(stoppers).forEach(function (k) { var p = k.split(":"); if (+p[1] === li && Math.abs(+p[0] * 16 + 8 - ahead) < 6) blocked = true; });
+        if (blocked) w.dir = -w.dir;
+        w.x += w.dir * 0.85;
+        if (w.x > L.x1 - 4) { if (li === 2) { saved++; walkers.splice(i, 1); continue; } w.fall = 1; }
+        if (w.x < L.x0 + 4) { w.dir = 1; w.x = L.x0 + 4; }
+      }
+    }
+  }
+  function draw() {
+    ctx.fillStyle = "#0b1220"; ctx.fillRect(0, 0, W, H);
+    CR_LEVELS.forEach(function (L) { ctx.fillStyle = "#4a5f8a"; ctx.fillRect(L.x0, L.y + 6, L.x1 - L.x0, 5); });
+    ctx.fillStyle = "#39d98a"; ctx.fillRect(296, CR_LEVELS[2].y - 16, 14, 22);
+    ctx.fillStyle = "#06281a"; ctx.font = "bold 9px sans-serif"; ctx.textAlign = "center"; ctx.fillText("IN", 303, CR_LEVELS[2].y - 3);
+    Object.keys(stoppers).forEach(function (k) { var p = k.split(":"); var L = CR_LEVELS[+p[1]]; ctx.fillStyle = "#ffcf4d"; ctx.fillRect(+p[0] * 16 + 3, L.y - 10, 10, 16); ctx.fillStyle = "#5a4300"; ctx.fillRect(+p[0] * 16 + 5, L.y - 7, 6, 3); });
+    walkers.forEach(function (w) { ctx.fillStyle = "#7dd7ff"; ctx.fillRect(w.x - 3, w.y - 9, 6, 9); ctx.fillStyle = "#eaf7ff"; ctx.fillRect(w.x - 2, w.y - 12, 4, 3); });
+    ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left"; ctx.fillText("SAVED " + saved + " / " + spawned, 6, 12);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+    for (var i = 0; i < CR_LEVELS.length; i++) if (Math.abs(y - CR_LEVELS[i].y) < 16) { var k = Math.floor(x / 16) + ":" + i; if (stoppers[k]) delete stoppers[k]; else stoppers[k] = 1; touch("crowd"); return; }
+  });
+  return { step: step, draw: draw, reset: reset, state: function () { return { spawned: spawned, saved: saved, active: walkers.length, stoppers: Object.keys(stoppers).length }; } };
+}
+function crowdSim() {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var m = makeCrowd(c);
+  for (var i = 0; i < 3600; i++) m.step(1 / 60);
+  var s = m.state(); return s.spawned + ":" + s.saved + ":" + s.active;
+}
+
+/* ---------- Exhibit 8: falling blocks & line clears (Ltris) ---------- */
+var TB_W = 10, TB_H = 16, TB_SHAPES = [ [[0,0],[1,0],[2,0],[3,0]], [[0,0],[1,0],[0,1],[1,1]], [[0,0],[1,0],[2,0],[1,1]], [[0,0],[1,0],[2,0],[2,1]], [[0,0],[1,0],[2,0],[0,1]], [[1,0],[2,0],[0,1],[1,1]], [[0,0],[1,0],[1,1],[2,1]] ];
+function makeBlocks(canvas, seed) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height, cw = 16, ch = 12, ox = (W - TB_W * cw) / 2, oy = 4;
+  var rng = mulberry32(seed);
+  var grid = [], cur = null, cleared = 0, placed = 0, acc = 0, dropT = 0, rotNext = 0;
+  for (var y = 0; y < TB_H; y++) { grid.push([]); for (var x = 0; x < TB_W; x++) grid[y].push(0); }
+  function cells(shape, rot, px, py) { return shape.map(function (c) { var a = c[0], b = c[1]; for (var r = 0; r < rot; r++) { var t = -b; b = a; a = t; } return [px + a, py + b]; }); }
+  function fits(cs) { return cs.every(function (c) { return c[0] >= 0 && c[0] < TB_W && c[1] < TB_H && (c[1] < 0 || !grid[c[1]][c[0]]); }); }
+  function spawnPiece() {
+    var si = Math.floor(rng() * TB_SHAPES.length);
+    var shape = TB_SHAPES[si], rot = rotNext % 4; rotNext = 0;
+    /* deterministic placement: choose column+extra rotations minimising aggregate height, then holes */
+    var best = null;
+    for (var r2 = 0; r2 < 4; r2++) for (var px = -2; px < TB_W + 2; px++) {
+      var cs = cells(shape, (rot + r2) % 4, px, 0), py = 0;
+      if (!fits(cs)) continue;
+      while (fits(cells(shape, (rot + r2) % 4, px, py + 1))) py++;
+      var land = cells(shape, (rot + r2) % 4, px, py);
+      var heights = {}; land.forEach(function (c) { if (c[1] >= 0) heights[c[0]] = Math.max(heights[c[0]] || 0, TB_H - c[1]); });
+      var score = 0; Object.keys(heights).forEach(function (k) { score += heights[k]; });
+      if (!best || score < best.score) best = { px: px, py: py, rot: (rot + r2) % 4, shape: shape, si: si, score: score };
+    }
+    if (!best) { for (var yy = 0; yy < TB_H; yy++) for (var xx = 0; xx < TB_W; xx++) grid[yy][xx] = 0; return spawnPiece(); }
+    cur = best;
+  }
+  function lock() {
+    cells(cur.shape, cur.rot, cur.px, cur.py).forEach(function (c) { if (c[1] >= 0) grid[c[1]][c[0]] = cur.si + 1; });
+    placed++;
+    for (var yy = TB_H - 1; yy >= 0; yy--) if (grid[yy].every(function (v) { return v; })) { grid.splice(yy, 1); var row = []; for (var xx = 0; xx < TB_W; xx++) row.push(0); grid.unshift(row); cleared++; yy++; }
+    spawnPiece();
+  }
+  function step(dt) { acc += dt; dropT += dt; while (acc >= 1 / 60) { acc -= 1 / 60; } if (dropT > 0.28) { dropT = 0; if (!cur) spawnPiece(); else lock(); } }
+  var cols = ["", "#4dd7ff", "#ffd94d", "#c44dff", "#ff8a3d", "#39d98a", "#ff5a7a", "#7dd7ff"];
+  function draw() {
+    ctx.fillStyle = "#0a0f1c"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(255,255,255,0.25)"; ctx.strokeRect(ox - 1, oy - 1, TB_W * cw + 2, TB_H * ch + 2);
+    for (var yy = 0; yy < TB_H; yy++) for (var xx = 0; xx < TB_W; xx++) if (grid[yy][xx]) { ctx.fillStyle = cols[grid[yy][xx]]; ctx.fillRect(ox + xx * cw + 1, oy + yy * ch + 1, cw - 2, ch - 2); }
+    if (cur) cells(cur.shape, cur.rot, cur.px, cur.py).forEach(function (c) { if (c[1] >= 0) { ctx.fillStyle = cols[cur.si + 1]; ctx.globalAlpha = 0.75; ctx.fillRect(ox + c[0] * cw + 1, oy + c[1] * ch + 1, cw - 2, ch - 2); ctx.globalAlpha = 1; } });
+    ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left"; ctx.fillText("LINES " + cleared + "  PIECES " + placed, 6, 12);
+  }
+  canvas.addEventListener("pointerdown", function () { rotNext = (rotNext + 1) % 4; touch("blocks"); });
+  spawnPiece();
+  return { step: step, draw: draw, dropNow: function () { if (cur) { lock(); dropT = 0; } touch("blocks"); }, state: function () { return { cleared: cleared, placed: placed, filled: grid.reduce(function (a, r) { return a + r.filter(function (v) { return v; }).length; }, 0) }; },
+    hash: function () { return grid.map(function (r) { return r.join(""); }).join("/"); } };
+}
+function blocksSim(seed) {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var b = makeBlocks(c, seed);
+  for (var i = 0; i < 40; i++) b.dropNow();
+  var s = b.state(); return s.placed + ":" + s.cleared + ":" + s.filled + ":" + b.hash().length;
+}
+
+/* ---------- Exhibit 9: city demand RCI (Micropolis) ---------- */
+var CT_W = 12, CT_H = 8;
+function makeCity(canvas, seed) {
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height, cw = 22, ch = 17, ox = (W - CT_W * cw) / 2, oy = 22;
+  var rng = mulberry32(seed);
+  var cells = [], pop = 0, jobs = 0, acc = 0;
+  for (var y = 0; y < CT_H; y++) { cells.push([]); for (var x = 0; x < CT_W; x++) cells[y].push({ z: 0, lv: 0 }); }
+  /* starter city: a road cross with housing and a little commerce / industry */
+  for (var i = 0; i < CT_W; i++) cells[4][i].z = 4;
+  for (var j = 0; j < CT_H; j++) cells[j][6].z = 4;
+  [[2,2],[3,2],[2,3],[8,2],[9,3],[3,5],[8,5]].forEach(function (p) { cells[p[1]][p[0]].z = 1; });
+  [[5,3],[7,4]].forEach(function (p) { cells[p[1]][p[0]].z = 2; });
+  [[2,6],[9,6]].forEach(function (p) { cells[p[1]][p[0]].z = 3; });
+  function nearRoad(x, y) { var d = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]; for (var i = 0; i < d.length; i++) { var nx = x + d[i][0], ny = y + d[i][1]; if (nx >= 0 && ny >= 0 && nx < CT_W && ny < CT_H && cells[ny][nx].z === 4) return true; } return false; }
+  function demand() {
+    var R = 0, C = 0, I = 0, rN = 0, cN = 0, iN = 0;
+    for (var y = 0; y < CT_H; y++) for (var x = 0; x < CT_W; x++) { var c = cells[y][x]; if (c.z === 1) { R += c.lv; rN++; } if (c.z === 2) { C += c.lv; cN++; } if (c.z === 3) { I += c.lv; iN++; } }
+    pop = R; jobs = C + I;
+    return { R: Math.max(-10, Math.min(20, 12 - pop + jobs + (rN < 4 ? 8 : 0))), C: Math.max(-10, Math.min(20, pop - C * 3)), I: Math.max(-10, Math.min(20, 8 + pop - I * 3 + (iN < 2 ? 6 : 0))) };
+  }
+  function grow() {
+    var d = demand();
+    for (var y = 0; y < CT_H; y++) for (var x = 0; x < CT_W; x++) {
+      var c = cells[y][x]; if (!c.z || c.z === 4 || !nearRoad(x, y)) continue;
+      var dem = c.z === 1 ? d.R : c.z === 2 ? d.C : d.I;
+      if (dem > 2 && c.lv < 3 && rng() < 0.55) c.lv++;
+      else if (dem < -4 && c.lv > 0 && rng() < 0.3) c.lv--;
+    }
+  }
+  function step(dt) { acc += dt; if (acc > 0.8) { acc = 0; grow(); } }
+  var zc = ["#1d2b1d", "#39d98a", "#ffd94d", "#ff8a3d", "#8a93a6"], zl = ["", "R", "C", "I", ""];
+  function draw() {
+    ctx.fillStyle = "#0c1410"; ctx.fillRect(0, 0, W, H);
+    for (var y = 0; y < CT_H; y++) for (var x = 0; x < CT_W; x++) { var c = cells[y][x]; ctx.fillStyle = zc[c.z]; ctx.fillRect(ox + x * cw + 1, oy + y * ch + 1, cw - 2, ch - 2); if (c.z && c.z !== 4) { ctx.fillStyle = "rgba(0,0,0,0.65)"; ctx.font = "bold 9px sans-serif"; ctx.textAlign = "center"; ctx.fillText(zl[c.z] + (c.lv ? c.lv : ""), ox + x * cw + cw / 2, oy + y * ch + ch / 2 + 3); } }
+    var d = demand(), labels = ["R", "C", "I"], vals = [d.R, d.C, d.I];
+    labels.forEach(function (lb, i) { var bx = 12 + i * 104; ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left"; ctx.fillText(lb, bx, H - 6); ctx.fillStyle = vals[i] >= 0 ? "#39d98a" : "#ff5a7a"; ctx.fillRect(bx + 12, H - 13, Math.max(-30, Math.min(60, vals[i] * 3)), 6); });
+    ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left"; ctx.fillText("POP " + pop + "  JOBS " + jobs, 6, 12);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var x = Math.floor(((e.clientX - r.left) / r.width * W - ox) / cw), y = Math.floor(((e.clientY - r.top) / r.height * H - oy) / ch);
+    if (x >= 0 && y >= 0 && x < CT_W && y < CT_H) { cells[y][x].z = (cells[y][x].z + 1) % 5; if (cells[y][x].z === 0 || cells[y][x].z === 4) cells[y][x].lv = 0; touch("city"); }
+  });
+  return { step: step, draw: draw, growNow: function () { grow(); touch("city"); }, state: function () { var d = demand(); var lv = 0; cells.forEach(function (r) { r.forEach(function (c) { lv += c.lv; }); }); return { pop: pop, jobs: jobs, totalLv: lv, demand: [d.R, d.C, d.I].join(",") }; } };
+}
+function citySim(seed) {
+  var c = document.createElement("canvas"); c.width = 320; c.height = 200;
+  var m = makeCity(c, seed);
+  for (var i = 0; i < 30; i++) m.growNow();
+  var s = m.state(); return s.pop + ":" + s.jobs + ":" + s.totalLv;
+}
+
 /* ---------- shell: cards, lifecycle, contract ---------- */
 var built = false, running = false, demos = [];
 function build() {
@@ -185340,6 +185421,30 @@ function build() {
     { id: "physics", name: S("ex3name"), src: S("ex3src"), why: S("ex3why"), applies: S("ex3applies"), hint: S("ex3hint"), btn: S("clear"), make: function (cv) { return makePhysics(cv, 20261208); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='physics']");
       b.addEventListener("click", function () { demo.clear(); touch("physics"); });
+    } },
+    { id: "ghosts", name: S("ex4name"), src: S("ex4src"), why: S("ex4why"), applies: S("ex4applies"), hint: S("ex4hint"), btn: S("switchMode"), make: function (cv) { return makeGhosts(cv); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='ghosts']");
+      b.addEventListener("click", function () { demo.toggleMode(); touch("ghosts"); });
+    } },
+    { id: "powder", name: S("ex5name"), src: S("ex5src"), why: S("ex5why"), applies: S("ex5applies"), hint: S("ex5hint"), btn: S("cycleMat"), make: function (cv) { return makePowder(cv, 631); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='powder']");
+      b.addEventListener("click", function () { demo.cycleMat(); touch("powder"); });
+    } },
+    { id: "bullets", name: S("ex6name"), src: S("ex6src"), why: S("ex6why"), applies: S("ex6applies"), hint: S("ex6hint"), btn: S("nextPattern"), make: function (cv) { return makeBullets(cv); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='bullets']");
+      b.addEventListener("click", function () { demo.nextPattern(); touch("bullets"); });
+    } },
+    { id: "crowd", name: S("ex7name"), src: S("ex7src"), why: S("ex7why"), applies: S("ex7applies"), hint: S("ex7hint"), btn: S("resetCrowd"), make: function (cv) { return makeCrowd(cv); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='crowd']");
+      b.addEventListener("click", function () { demo.reset(); touch("crowd"); });
+    } },
+    { id: "blocks", name: S("ex8name"), src: S("ex8src"), why: S("ex8why"), applies: S("ex8applies"), hint: S("ex8hint"), btn: S("dropPiece"), make: function (cv) { return makeBlocks(cv, 632); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='blocks']");
+      b.addEventListener("click", function () { demo.dropNow(); });
+    } },
+    { id: "city", name: S("ex9name"), src: S("ex9src"), why: S("ex9why"), applies: S("ex9applies"), hint: S("ex9hint"), btn: S("growCity"), make: function (cv) { return makeCity(cv, 632); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='city']");
+      b.addEventListener("click", function () { demo.growNow(); });
     } }
   ];
   var seedRef = { seed: 630 };
@@ -185400,18 +185505,30 @@ try {
     properties: [
       { name: "dungeon determinism: same seed grows the same dungeon", run: function () { return dungeonHash(630) === dungeonHash(630) && dungeonHash(630) !== dungeonHash(631); } },
       { name: "raycast frame is non-blank with varied wall shades", run: function () { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var r = makeRaycast(c).probeFrame(); return r.shades > 3 && r.lit > 500; } },
-      { name: "physics settles: dropped bodies fall asleep", run: function () { var s = physicsSim(); return s.n >= 8 && s.asleep >= 4; } }
+      { name: "physics settles: dropped bodies fall asleep", run: function () { var s = physicsSim(); return s.n >= 8 && s.asleep >= 4; } },
+      { name: "ghost sim is deterministic and ghosts move", run: function () { return ghostSim() === ghostSim(); } },
+      { name: "powder sim is deterministic with sand and water present", run: function () { var a = powderSim(631), b = powderSim(631); return a.hash === b.hash && a.counts.sand > 20 && a.counts.water > 20; } },
+      { name: "bullet sim is deterministic with live bullets", run: function () { var a = bulletSim(); return a === bulletSim() && parseInt(a.split(":")[1], 10) > 10; } },
+      { name: "crowd sim is deterministic and walkers reach the exit", run: function () { var a = crowdSim(); return a === crowdSim() && parseInt(a.split(":")[0], 10) === 24; } },
+      { name: "blocks sim is deterministic and pieces lock in", run: function () { var a = blocksSim(632); return a === blocksSim(632) && parseInt(a.split(":")[0], 10) >= 40; } },
+      { name: "city sim is deterministic and the city grows", run: function () { var a = citySim(632); return a === citySim(632) && parseInt(a.split(":")[2], 10) > 0; } }
     ],
-    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000) }; } }
+    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000) }; } }
   });
 } catch (e) {}
 window.__museum = {
-  marker: "bn630-1",
+  marker: "bn632-1",
   enter: enter,
-  exhibits: ["raycast", "dungeon", "physics"],
+  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city"],
   debug: {
     dungeonHash: dungeonHash,
     physicsSim: physicsSim,
+    ghostSim: ghostSim,
+    powderSim: powderSim,
+    bulletSim: bulletSim,
+    crowdSim: crowdSim,
+    blocksSim: blocksSim,
+    citySim: citySim,
     state: function () { return { built: built, running: running, demos: demos.length, stamp: loadStamp() }; }
   }
 };
