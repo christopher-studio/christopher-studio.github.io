@@ -184588,7 +184588,8 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
    BN-640 adds exhibits 22-24 (phase 8), marker bn640-1.
    BN-641 adds exhibits 25-27 (phase 9), marker bn641-1.
    BN-642 adds exhibits 28-30 (phase 10), marker bn642-1.
-   BN-643 adds exhibits 31-33 (phase 11), marker bn643-1. */
+   BN-643 adds exhibits 31-33 (phase 11), marker bn643-1.
+   BN-644 adds exhibits 34-36 (phase 12), marker bn644-1. */
 (function () {
 "use strict";
 function langRaw() { try { return localStorage.getItem("arcade-lang") || "ja"; } catch (e) { return "ja"; } }
@@ -184815,7 +184816,26 @@ var STR = {
   ex33hint: { ja: "円盤をタップすると60度回ります。接する12本の線の色を全部合わせます", en: "Tap a disc to rotate it 60 degrees. Match the colours on all 12 touching lines.", ko: "원반을 탭하면 60도 돕니다. 닿는 12개 선의 색을 전부 맞춥니다.", es: "Toca un disco para girarlo 60 grados. Haz coincidir los colores en las 12 líneas que se tocan.", fr: "Touchez un disque pour le tourner de 60 degrés. Faites correspondre les couleurs sur les 12 lignes qui se touchent.", zh: "点按圆盘可将其旋转60度。让相接的12条线上的颜色全部配对。", pt: "Toque um disco para girá-lo 60 graus. Combine as cores em todas as 12 linhas que se tocam.", de: "Tippe eine Scheibe, um sie um 60 Grad zu drehen. Gleiche die Farben auf allen 12 Berührungslinien ab." },
   ex33why: { ja: "Hexalate の盤面は、完成状態を組み立ててから崩すことで解の存在を保証する。ただし隣り合う辺の色は、両方の円盤がまだ使っていない色の共通部分からしか選ばない。片方だけが持つ色を選ぶと、その辺は原理的に永遠に合わせられない——共通部分から選ぶこと自体が「合わせられる」ことの保証になる。判定は盤全体の辺でなく、接している12本だけを数える。", en: "Hexalate's board guarantees a solution by building the finished state and then scrambling it. But the colour of each shared edge is chosen only from the intersection of colours both discs have not used yet. Picking a colour only one disc holds would make that edge impossible to match forever — choosing from the intersection is itself the guarantee that it can be matched. Judgement counts only the 12 touching edges, not every edge on the board.", ko: "Hexalate의 보드는 완성 상태를 조립한 뒤 흐트러뜨리는 방식으로 해의 존재를 보장합니다. 단, 맞닿은 변의 색은 양쪽 원반이 아직 쓰지 않은 색의 공통 부분에서만 고릅니다. 한쪽만 가진 색을 고르면 그 변은 원리적으로 영원히 맞출 수 없게 됩니다 — 공통 부분에서 고르는 것 자체가 '맞출 수 있다'는 보증이 됩니다. 판정은 보드 전체의 변이 아니라 닿아 있는 12개만 셉니다.", es: "El tablero de Hexalate garantiza una solución construyendo el estado terminado y luego desordenándolo. Pero el color de cada lado compartido se elige solo de la intersección de colores que ambos discos aún no han usado. Elegir un color que solo tiene un disco haría ese lado imposible de emparejar para siempre — elegir desde la intersección es en sí la garantía de que puede emparejarse. El juicio cuenta solo las 12 líneas que se tocan, no todos los lados del tablero.", fr: "Le plateau de Hexalate garantit une solution en construisant l'état terminé puis en le brouillant. Mais la couleur de chaque côté partagé n'est choisie que dans l'intersection des couleurs que les deux disques n'ont pas encore utilisées. Choisir une couleur qu'un seul disque détient rendrait ce côté à jamais impossible à assortir — choisir dans l'intersection est en soi la garantie qu'il peut l'être. Le jugement ne compte que les 12 lignes qui se touchent, pas tous les côtés du plateau.", zh: "Hexalate 的棋盘通过先组装完成状态再打乱，来保证解的存在。但每条相接边的颜色，只能从两只圆盘都尚未用过的颜色的交集中选。若选了只有一只圆盘持有的颜色，那条边在原理上就永远无法配对——从交集中选，本身就是“能够配对”的保证。判定只数相接的12条线，而不是棋盘上的所有边。", pt: "O tabuleiro de Hexalate garante uma solução construindo o estado terminado e depois embaralhando-o. Mas a cor de cada lado compartilhado é escolhida apenas da interseção das cores que ambos os discos ainda não usaram. Escolher uma cor que só um disco tem tornaria aquele lado impossível de combinar para sempre — escolher da interseção é em si a garantia de que ele pode ser combinado. O julgamento conta apenas as 12 linhas que se tocam, não todos os lados do tabuleiro.", de: "Hexalates Brett garantiert eine Lösung, indem es den fertigen Zustand baut und ihn dann verwürfelt. Aber die Farbe jeder gemeinsamen Kante wird nur aus der Schnittmenge der Farben gewählt, die beide Scheiben noch nicht benutzt haben. Eine Farbe zu wählen, die nur eine Scheibe hat, würde diese Kante für immer unabgleichbar machen — aus der Schnittmenge zu wählen ist selbst die Garantie, dass sie abgeglichen werden kann. Gezählt werden nur die 12 Berührungskanten, nicht jede Kante des Bretts." },
   ex33applies: { ja: "色合わせ・回転パズルの生成の正本。解ける問題だけを出す保証が作り方に埋め込まれ、検証用の解探索が要らない。", en: "The canonical generation for colour-matching and rotation puzzles: the guarantee that only solvable problems are dealt is built into the making, with no solver needed for verification.", ko: "색 맞추기와 회전 퍼즐 생성의 정본입니다. 풀 수 있는 문제만 나온다는 보증이 만드는 법에 내장되어, 검증용 해 탐색이 필요 없습니다.", es: "La generación canónica para puzles de colores y rotación: la garantía de que solo se reparten problemas resolubles está integrada en la fabricación, sin necesidad de un solucionador para verificar.", fr: "La génération canonique pour les puzzles de couleurs et de rotation : la garantie que seuls des problèmes solubles sont distribués est intégrée à la fabrication, sans solveur nécessaire pour vérifier.", zh: "颜色配对与旋转谜题生成的正本：只发可解题目的保证被内置在做法之中，无需用求解器来验证。", pt: "A geração canônica para quebra-cabeças de cores e rotação: a garantia de que só problemas solucionáveis são distribuídos está embutida na fabricação, sem precisar de um solucionador para verificar.", de: "Die kanonische Erzeugung für Farb- und Rotationspuzzles: Die Garantie, dass nur lösbare Aufgaben verteilt werden, ist in die Herstellung eingebaut, ohne dass ein Löser zur Prüfung nötig wäre." },
-  ex33src: { ja: "出典: Hexalate 1.1.5（Graeme Gott）— Game Source 学習 #188（hexalate-1.1.5-src）", en: "Source: Hexalate 1.1.5 (Graeme Gott) — Game Source study #188 (hexalate-1.1.5-src)", ko: "출처: Hexalate 1.1.5(Graeme Gott) — Game Source 학습 #188(hexalate-1.1.5-src)", es: "Fuente: Hexalate 1.1.5 (Graeme Gott) — Estudio Game Source n.º 188 (hexalate-1.1.5-src)", fr: "Source : Hexalate 1.1.5 (Graeme Gott) — étude Game Source n° 188 (hexalate-1.1.5-src)", zh: "出处：Hexalate 1.1.5（Graeme Gott）— Game Source 学习 #188（hexalate-1.1.5-src）", pt: "Fonte: Hexalate 1.1.5 (Graeme Gott) — Estudo Game Source nº 188 (hexalate-1.1.5-src)", de: "Quelle: Hexalate 1.1.5 (Graeme Gott) — Game-Source-Studie Nr. 188 (hexalate-1.1.5-src)" }
+  ex33src: { ja: "出典: Hexalate 1.1.5（Graeme Gott）— Game Source 学習 #188（hexalate-1.1.5-src）", en: "Source: Hexalate 1.1.5 (Graeme Gott) — Game Source study #188 (hexalate-1.1.5-src)", ko: "출처: Hexalate 1.1.5(Graeme Gott) — Game Source 학습 #188(hexalate-1.1.5-src)", es: "Fuente: Hexalate 1.1.5 (Graeme Gott) — Estudio Game Source n.º 188 (hexalate-1.1.5-src)", fr: "Source : Hexalate 1.1.5 (Graeme Gott) — étude Game Source n° 188 (hexalate-1.1.5-src)", zh: "出处：Hexalate 1.1.5（Graeme Gott）— Game Source 学习 #188（hexalate-1.1.5-src）", pt: "Fonte: Hexalate 1.1.5 (Graeme Gott) — Estudo Game Source nº 188 (hexalate-1.1.5-src)", de: "Quelle: Hexalate 1.1.5 (Graeme Gott) — Game-Source-Studie Nr. 188 (hexalate-1.1.5-src)" },
+  ex34name: { ja: "取るたびに自分の色が変わる", en: "Taking a Pair Changes Your Own Colour", ko: "가져갈 때마다 내 색이 바뀐다", es: "Al tomar una pareja, tu propio color cambia", fr: "Prendre une paire change votre propre couleur", zh: "每拿一对，自己的颜色就改变", pt: "Ao pegar um par, sua própria cor muda", de: "Ein Paar zu nehmen ändert deine eigene Farbe" },
+  ex34hint: { ja: "隣のペアをタップすると取れます。盤は下へ流れ続けます。ボタンで新しい盤面", en: "Tap a neighbouring pair to take it. The board keeps scrolling down. The button makes a new board.", ko: "옆의 쌍을 탭하면 가져갈 수 있습니다. 보드는 계속 아래로 흐릅니다. 버튼으로 새 보드.", es: "Toca una pareja vecina para tomarla. El tablero sigue bajando. El botón crea un tablero nuevo.", fr: "Touchez une paire voisine pour la prendre. Le plateau défile vers le bas. Le bouton crée un nouveau plateau.", zh: "点按相邻的一对即可拿取。棋盘持续向下滚动。按钮可生成新棋盘。", pt: "Toque um par vizinho para pegá-lo. O tabuleiro continua rolando para baixo. O botão cria um novo tabuleiro.", de: "Tippe ein Nachbarpaar, um es zu nehmen. Das Brett scrollt weiter nach unten. Der Knopf macht ein neues Brett." },
+  ex34why: { ja: "Biniax-2 の盤面は2色のペアで埋まり、自分の色と片方が合うペアだけに入れる。入った瞬間にペアは消え、自分の色はもう一方の色に置き換わる——取る行為が次の自分を決めるため、移動は経路探索であると同時に色の連鎖の設計になる。新しい行は必ず1マス空きで流れ込むので、詰みは運でなく連鎖の失敗としてだけ起こる。押し潰される判定も専用処理でなく、通常の取る処理の成否に帰着する。", en: "Biniax-2 fills its board with two-colour pairs, and you may enter only a pair where one colour matches yours. The moment you enter, the pair vanishes and your colour becomes the other one — taking decides what you become next, so moving is both pathfinding and designing a chain of colours. Every new row scrolls in with one guaranteed empty cell, so being stuck happens only as a failed chain, never as luck. Even being crushed is decided by the ordinary take rule, with no special death code.", ko: "Biniax-2의 보드는 두 색의 쌍으로 차 있고, 한쪽이 내 색과 맞는 쌍에만 들어갈 수 있습니다. 들어간 순간 쌍은 사라지고 내 색은 다른 쪽 색이 됩니다 — 가져가는 행위가 다음의 나를 정하므로, 이동은 경로 탐색이자 색 연쇄의 설계가 됩니다. 새 행은 반드시 빈칸 하나를 갖고 흘러 들어오므로, 막히는 일은 운이 아니라 연쇄의 실패로만 일어납니다. 깔리는 판정도 전용 처리가 아니라 보통의 가져가기 규칙으로 귀결됩니다.", es: "Biniax-2 llena su tablero de parejas de dos colores, y solo puedes entrar en una pareja donde un color coincida con el tuyo. Al entrar, la pareja desaparece y tu color se convierte en el otro: tomar decide lo que serás después, así que moverse es buscar caminos y diseñar una cadena de colores a la vez. Cada fila nueva llega con una casilla vacía garantizada, así que atascarse solo ocurre como una cadena fallida, nunca por suerte. Incluso ser aplastado lo decide la regla ordinaria de tomar, sin código especial de muerte.", fr: "Biniax-2 remplit son plateau de paires de deux couleurs, et vous ne pouvez entrer que dans une paire dont une couleur correspond à la vôtre. Dès que vous entrez, la paire disparaît et votre couleur devient l'autre : prendre décide ce que vous deviendrez, donc se déplacer est à la fois chercher un chemin et concevoir une chaîne de couleurs. Chaque nouvelle rangée arrive avec une case vide garantie, si bien qu'être bloqué n'arrive que comme une chaîne ratée, jamais par chance. Même être écrasé se décide par la règle ordinaire de prise, sans code de mort spécial.", zh: "Biniax-2 的棋盘布满双色对子，你只能进入其中一色与你相同的对子。进入的瞬间对子消失，你的颜色变成另一色——拿取决定了你接下来成为什么，因此移动既是寻路，也是设计一条颜色链。每行新格子滚入时必定带一个空格，所以卡死只会源于链条失败，绝非运气。就连被压扁也由普通的拿取规则决定，没有专门的死亡代码。", pt: "Biniax-2 enche seu tabuleiro de pares de duas cores, e você só pode entrar em um par em que uma cor combine com a sua. No momento em que entra, o par some e sua cor se torna a outra — pegar decide o que você será em seguida, então mover-se é ao mesmo tempo buscar caminhos e desenhar uma cadeia de cores. Cada nova fileira chega com uma casa vazia garantida, então travar só acontece como uma cadeia falhada, nunca por sorte. Até ser esmagado é decidido pela regra comum de pegar, sem código especial de morte.", de: "Biniax-2 füllt sein Brett mit Zweifarbpaaren, und du darfst nur in ein Paar, bei dem eine Farbe mit deiner übereinstimmt. Im Moment des Betretens verschwindet das Paar und deine Farbe wird die andere — Nehmen entscheidet, was du als Nächstes wirst, also ist Bewegen zugleich Wegsuche und Entwurf einer Farbkette. Jede neue Reihe scrollt mit einer garantiert leeren Zelle herein, sodass Feststecken nur als gescheiterte Kette geschieht, nie als Glück. Selbst das Zerquetschtwerden entscheidet die gewöhnliche Nehmregel, ohne speziellen Todescode." },
+  ex34applies: { ja: "取るたびに属性が変わる落ちもの・色合わせパズルの核。生成に保証（必ず空き・異色のみ）を埋め込む型は、解ける問題だけを出す生成全般に使える。", en: "The core for falling and colour-matching puzzles where taking changes your attribute. Baking guarantees into generation (always an empty cell, never a same-colour pair) serves every generator that must only serve solvable problems.", ko: "가져갈 때마다 속성이 바뀌는 낙하·색 맞추기 퍼즐의 핵입니다. 생성에 보장(항상 빈칸, 동색 쌍 없음)을 심는 방식은 풀 수 있는 문제만 내는 모든 생성기에 쓸 수 있습니다.", es: "El núcleo para puzles de caída y de colores donde tomar cambia tu atributo. Incrustar garantías en la generación (siempre una casilla vacía, nunca una pareja del mismo color) sirve a todo generador que solo debe servir problemas resolubles.", fr: "Le cœur des puzzles de chute et de couleurs où prendre change votre attribut. Intégrer des garanties dans la génération (toujours une case vide, jamais une paire de même couleur) sert tout générateur qui ne doit servir que des problèmes résolubles.", zh: "适用于拿取会改变自身属性的下落与配色谜题的核心。把保证嵌入生成（必有空格、绝无同色对）适用于一切只能出可解题目的生成器。", pt: "O núcleo para puzzles de queda e de cores em que pegar muda seu atributo. Embutir garantias na geração (sempre uma casa vazia, nunca um par da mesma cor) serve a todo gerador que só deve servir problemas solucionáveis.", de: "Der Kern für Fall- und Farb-Puzzles, bei denen Nehmen dein Attribut ändert. Garantien in die Erzeugung einzubetten (immer eine leere Zelle, nie ein gleichfarbiges Paar) dient jedem Generator, der nur lösbare Probleme ausgeben darf." },
+  ex34src: { ja: "出典: Biniax-2 1.30（Jordan Tuzsuzov）— Game Source 学習 #109（biniax2_1.30）", en: "Source: Biniax-2 1.30 (Jordan Tuzsuzov) — Game Source study #109 (biniax2_1.30)", ko: "출처: Biniax-2 1.30(Jordan Tuzsuzov) — Game Source 학습 #109(biniax2_1.30)", es: "Fuente: Biniax-2 1.30 (Jordan Tuzsuzov) — Estudio Game Source n.º 109 (biniax2_1.30)", fr: "Source : Biniax-2 1.30 (Jordan Tuzsuzov) — étude Game Source n° 109 (biniax2_1.30)", zh: "出处：Biniax-2 1.30（Jordan Tuzsuzov）— Game Source 学习 #109（biniax2_1.30）", pt: "Fonte: Biniax-2 1.30 (Jordan Tuzsuzov) — Estudo Game Source nº 109 (biniax2_1.30)", de: "Quelle: Biniax-2 1.30 (Jordan Tuzsuzov) — Game-Source-Studie Nr. 109 (biniax2_1.30)" },
+  ex35name: { ja: "排気が壁を掘る", en: "Exhaust That Digs Through Walls", ko: "벽을 파는 배기", es: "Un escape que excava paredes", fr: "Un échappement qui creuse les murs", zh: "能挖穿墙壁的尾气", pt: "Um escapamento que escava paredes", de: "Abgas, das sich durch Wände gräbt" },
+  ex35hint: { ja: "機体は自動で洞窟を登ります。盤をタップするとその方向へ寄ります。ボタンで新しい洞窟", en: "The ship climbs the cave on its own. Tap the board to lean that way. The button makes a new cave.", ko: "기체는 자동으로 동굴을 오릅니다. 보드를 탭하면 그 방향으로 기울어집니다. 버튼으로 새 동굴.", es: "La nave sube la cueva sola. Toca el tablero para inclinarte hacia allí. El botón crea una cueva nueva.", fr: "Le vaisseau grimpe la grotte tout seul. Touchez le plateau pour pencher dans cette direction. Le bouton crée une nouvelle grotte.", zh: "飞船会自动爬升洞窟。点按棋盘可向那个方向倾斜。按钮可生成新洞窟。", pt: "A nave sobe a caverna sozinha. Toque o tabuleiro para inclinar para lá. O botão cria uma nova caverna.", de: "Das Schiff steigt allein durch die Höhle. Tippe aufs Feld, um dich dorthin zu neigen. Der Knopf macht eine neue Höhle." },
+  ex35why: { ja: "Spout の噴射は進む力であると同時に掘る道具である。排気粒子が壁に当たると、壁の耐久と粒子自身の残量が同じ単位ずつ減る対称な消耗で、噴射し続ければいつか抜けるが、1粒の掘れる量は有限——掘削の予算が粒子の寿命そのものになっている。世界は表示・占有・耐久を1セルに同居させたグリッド1枚で、描画も衝突も掘削も同じデータを読み書きする。登るほど最初から空いている道は細くなり、難しさは掘る仕事の量で上がる。", en: "In Spout, thrust is both the force that moves you and the tool that digs. When an exhaust grain hits a wall, the wall's durability and the grain's own remaining life drop by the same unit — a symmetric wear, so sustained thrust eventually breaks through, but one grain can only dig so much: the digging budget is the grain's lifespan itself. The world is a single grid whose cells hold display, occupancy and durability together, so drawing, collision and digging all read and write the same data. The higher you climb, the narrower the pre-opened path, and difficulty rises as an amount of digging work.", ko: "Spout에서 분사는 나아가는 힘이자 파는 도구입니다. 배기 입자가 벽에 닿으면 벽의 내구와 입자 자신의 남은 양이 같은 단위로 줄어드는 대칭 소모로, 계속 분사하면 언젠가 뚫리지만 한 알이 팔 수 있는 양은 유한합니다 — 굴착 예산이 입자의 수명 그 자체입니다. 세계는 표시·점유·내구를 한 셀에 함께 담은 격자 하나로, 그리기·충돌·굴착이 모두 같은 데이터를 읽고 씁니다. 높이 오를수록 처음부터 열려 있는 길은 좁아지고, 난이도는 파야 할 일의 양으로 오릅니다.", es: "En Spout, el empuje es la fuerza que te mueve y la herramienta que excava a la vez. Cuando un grano de escape golpea una pared, la durabilidad de la pared y la vida restante del grano bajan en la misma unidad — un desgaste simétrico: el empuje sostenido acaba abriendo paso, pero un grano solo puede excavar tanto: el presupuesto de excavación es la vida del grano misma. El mundo es una sola rejilla cuyas celdas guardan imagen, ocupación y durabilidad juntas, así que dibujar, chocar y excavar leen y escriben los mismos datos. Cuanto más subes, más estrecho es el camino preabierto, y la dificultad sube como cantidad de trabajo de excavación.", fr: "Dans Spout, la poussée est à la fois la force qui vous déplace et l'outil qui creuse. Quand un grain d'échappement frappe un mur, la durabilité du mur et la vie restante du grain baissent de la même unité — une usure symétrique : une poussée soutenue finit par percer, mais un grain ne peut creuser qu'une quantité finie : le budget de creusement est la vie du grain elle-même. Le monde est une seule grille dont les cellules portent affichage, occupation et durabilité ensemble, si bien que dessin, collision et creusement lisent et écrivent les mêmes données. Plus vous montez, plus le chemin pré-ouvert est étroit, et la difficulté monte comme une quantité de travail de creusement.", zh: "在 Spout 中，喷射既是前进的力，也是挖掘的工具。尾气粒子撞墙时，墙的耐久与粒子自身的余量按相同单位下降——一种对称消耗：持续喷射终能打通，但一粒能挖的量有限，挖掘预算就是粒子寿命本身。世界是一张网格，每个格子同时存放显示、占用与耐久，因此绘制、碰撞与挖掘都读写同一份数据。爬得越高，预先开好的路越窄，难度以挖掘工作量的形式上升。", pt: "Em Spout, o impulso é a força que move você e a ferramenta que escava ao mesmo tempo. Quando um grão de escapamento bate numa parede, a durabilidade da parede e a vida restante do grão caem na mesma unidade — um desgaste simétrico: o impulso contínuo acaba abrindo caminho, mas um grão só escava uma quantidade finita: o orçamento de escavação é a vida do grão em si. O mundo é uma única grade cujas células guardam imagem, ocupação e durabilidade juntas, então desenhar, colidir e escavar leem e escrevem os mesmos dados. Quanto mais alto, mais estreito o caminho pré-aberto, e a dificuldade sobe como quantidade de trabalho de escavação.", de: "In Spout ist der Schub zugleich die Kraft, die dich bewegt, und das Werkzeug, das gräbt. Trifft ein Abgaskorn eine Wand, sinken die Haltbarkeit der Wand und das Restleben des Korns um dieselbe Einheit — symmetrischer Verschleiß: Dauerhafter Schub bricht irgendwann durch, aber ein Korn kann nur begrenzt graben: Das Grabbudget ist die Lebensdauer des Korns selbst. Die Welt ist ein einziges Gitter, dessen Zellen Anzeige, Belegung und Haltbarkeit zusammen tragen, sodass Zeichnen, Kollision und Graben dieselben Daten lesen und schreiben. Je höher du steigst, desto schmaler der vorgeöffnete Weg, und die Schwierigkeit steigt als Menge an Grabarbeit." },
+  ex35applies: { ja: "進む力で道を作る caveflier 系アクションの核。壊せる壁は壁と弾の対称消耗で、掘削バランスが1単位で調整できる。", en: "The core for caveflier action where your thrust carves the path. Breakable walls use symmetric wear between wall and shot, so digging balance tunes in a single unit.", ko: "나아가는 힘으로 길을 만드는 caveflier계 액션의 핵입니다. 부술 수 있는 벽은 벽과 탄의 대칭 소모로, 굴착 균형이 한 단위로 조정됩니다.", es: "El núcleo para la acción caveflier donde tu empuje abre el camino. Las paredes rompibles usan desgaste simétrico entre pared y disparo, así que el equilibrio de excavación se ajusta en una sola unidad.", fr: "Le cœur de l'action caveflier où votre poussée creuse le chemin. Les murs cassables utilisent l'usure symétrique entre mur et tir, si bien que l'équilibre de creusement se règle en une seule unité.", zh: "适用于以推进力开路的洞窟飞行类动作核心。可破坏的墙采用墙与子弹的对称消耗，挖掘平衡可用单一单位调整。", pt: "O núcleo para a ação caveflier em que seu impulso abre o caminho. Paredes quebráveis usam desgaste simétrico entre parede e tiro, então o equilíbrio de escavação se ajusta numa única unidade.", de: "Der Kern für Caveflier-Action, bei der dein Schub den Weg freilegt. Zerbrechliche Wände nutzen symmetrischen Verschleiß zwischen Wand und Schuss, sodass die Grabbalance in einer Einheit abgestimmt wird." },
+  ex35src: { ja: "出典: Spout 1.4（Kuni）— Game Source 学習 #322（spout_1.4）", en: "Source: Spout 1.4 (Kuni) — Game Source study #322 (spout_1.4)", ko: "출처: Spout 1.4(Kuni) — Game Source 학습 #322(spout_1.4)", es: "Fuente: Spout 1.4 (Kuni) — Estudio Game Source n.º 322 (spout_1.4)", fr: "Source : Spout 1.4 (Kuni) — étude Game Source n° 322 (spout_1.4)", zh: "出处：Spout 1.4（Kuni）— Game Source 学习 #322（spout_1.4）", pt: "Fonte: Spout 1.4 (Kuni) — Estudo Game Source nº 322 (spout_1.4)", de: "Quelle: Spout 1.4 (Kuni) — Game-Source-Studie Nr. 322 (spout_1.4)" },
+  ex36name: { ja: "四辺の番人と文字画の面", en: "Guards on Four Sides, Levels as Letter Pictures", ko: "네 변의 파수꾼과 글자 그림 스테이지", es: "Guardianes en cuatro lados, niveles como dibujos de letras", fr: "Des gardes aux quatre côtés, des niveaux en dessins de lettres", zh: "四边的守卫与字母画关卡", pt: "Guardas nos quatro lados, fases como desenhos de letras", de: "Wächter an vier Seiten, Level als Buchstabenbilder" },
+  ex36hint: { ja: "箱のあるマスをタップすると船が取りに行きます。ボタンで反転した次の面へ", en: "Tap a cell with a box and the ship goes to collect it. The button moves to the next, mirrored level.", ko: "상자가 있는 칸을 탭하면 배가 가지러 갑니다. 버튼으로 반전된 다음 스테이지로.", es: "Toca una casilla con una caja y la nave irá a recogerla. El botón pasa al siguiente nivel, reflejado.", fr: "Touchez une case avec une boîte et le vaisseau ira la chercher. Le bouton passe au niveau suivant, en miroir.", zh: "点按有箱子的格子，飞船就会去取。按钮可进入镜像的下一关。", pt: "Toque uma casa com uma caixa e a nave irá buscá-la. O botão avança para a próxima fase, espelhada.", de: "Tippe ein Feld mit einer Kiste, und das Schiff holt sie. Der Knopf geht zum nächsten, gespiegelten Level." },
+  ex36why: { ja: "SolarWolf の面は9×7の文字画で書かれ、箱・多段箱・開始位置が記号で置かれる。2周目は新しい面を作らず、文字画を左右反転し箱の必要接触回数を増やして作る。敵は四辺を往復する番人4体だけで、発射は予約→砲身が開く予告→実射の2段申告のため目で予読できる。難易度で上げるのは発射の頻度だけで、速度は全程不変——読みやすさと難しさが両立する。", en: "SolarWolf writes its levels as 9x7 letter pictures, with boxes, multi-hit boxes and the start placed as characters. The second lap makes no new levels: it mirrors the letter picture and raises how many touches each box needs. The enemies are only four guards patrolling the four sides, and firing is a two-stage declaration — reserve, then a visible barrel-opening warning, then the actual shot — so shots can be read by eye. Difficulty raises only the firing frequency; speeds stay constant throughout, keeping readability and difficulty together.", ko: "SolarWolf의 스테이지는 9×7 글자 그림으로 쓰이며 상자·다단 상자·시작 위치가 기호로 놓입니다. 2주째는 새 스테이지를 만들지 않고 글자 그림을 좌우 반전하고 상자의 필요 접촉 횟수를 늘려 만듭니다. 적은 네 변을 왕복하는 파수꾼 4체뿐이고, 발사는 예약→포신이 열리는 예고→실제의 2단 신고라 눈으로 읽을 수 있습니다. 난이도로 올리는 것은 발사 빈도뿐이고 속도는 전 구간 불변——읽기 쉬움과 어려움이 함께 섭니다.", es: "SolarWolf escribe sus niveles como dibujos de letras de 9x7, con cajas, cajas de varios toques y la salida colocados como caracteres. La segunda vuelta no crea niveles nuevos: refleja el dibujo y sube cuántos toques necesita cada caja. Los enemigos son solo cuatro guardianes que patrullan los cuatro lados, y disparar es una declaración en dos etapas — reserva, luego el aviso visible de la boca que se abre, luego el disparo — así que los disparos se leen a simple vista. La dificultad solo sube la frecuencia de disparo; las velocidades quedan constantes, manteniendo legibilidad y dificultad juntas.", fr: "SolarWolf écrit ses niveaux comme des dessins de lettres de 9x7, avec les boîtes, les boîtes à touches multiples et le départ placés comme caractères. Le second tour ne crée aucun niveau : il reflète le dessin et augmente le nombre de touches que chaque boîte exige. Les ennemis ne sont que quatre gardes patrouillant les quatre côtés, et le tir est une déclaration en deux temps — réserve, puis l'avertissement visible du canon qui s'ouvre, puis le tir réel — si bien que les tirs se lisent à l'œil. La difficulté ne monte que la fréquence de tir ; les vitesses restent constantes, gardant lisibilité et difficulté ensemble.", zh: "SolarWolf 的关卡写成 9×7 的字母画，箱子、多段箱与起点都以字符摆放。第二圈不做新关卡：把字母画左右镜像，并提高每个箱子所需的接触次数。敌人只有在四边巡逻的四名守卫，开火是两段式申告——预约、然后是可见的炮口张开预警、最后才是实射，因此射击可以用眼睛预读。难度只提高开火频率，速度全程不变，让可读性与难度并存。", pt: "SolarWolf escreve suas fases como desenhos de letras de 9x7, com caixas, caixas de vários toques e a largada colocados como caracteres. A segunda volta não cria fases novas: espelha o desenho e aumenta quantos toques cada caixa exige. Os inimigos são apenas quatro guardas patrulhando os quatro lados, e atirar é uma declaração em dois estágios — reserva, depois o aviso visível do cano se abrindo, depois o tiro de verdade — então os tiros podem ser lidos a olho. A dificuldade só aumenta a frequência de tiro; as velocidades ficam constantes, mantendo legibilidade e dificuldade juntas.", de: "SolarWolf schreibt seine Level als 9x7-Buchstabenbilder, mit Kisten, Mehrfach-Kisten und Start als Zeichen. Die zweite Runde macht keine neuen Level: Sie spiegelt das Buchstabenbild und erhöht, wie viele Berührungen jede Kiste braucht. Die Gegner sind nur vier Wächter, die an den vier Seiten patrouillieren, und Feuern ist eine zweistufige Ansage — Reservierung, dann die sichtbare Warnung des sich öffnenden Laufs, dann der eigentliche Schuss — sodass Schüsse mit dem Auge gelesen werden können. Die Schwierigkeit erhöht nur die Schussfrequenz; Geschwindigkeiten bleiben konstant, was Lesbarkeit und Schwierigkeit zusammenhält." },
+  ex36applies: { ja: "面制の収集・回避アクションの型。面は文字画で量産でき、後半は反転＋耐久の変換で作れる。砲台の発射は予告を挟む2段申告が読みやすさの正本。", en: "The pattern for level-based collect-and-dodge action: levels mass-produced as letter pictures, later laps built by mirroring plus durability. Turret fire uses the two-stage declaration with a warning as the readability standard.", ko: "스테이지형 수집·회피 액션의 패턴입니다. 스테이지는 글자 그림으로 양산할 수 있고 후반은 반전+내구 변환으로 만들 수 있습니다. 포대의 발사는 예고를 끼우는 2단 신고가 읽기 쉬움의 정본입니다.", es: "El patrón para la acción de recoger y esquivar por niveles: niveles producidos en masa como dibujos de letras, vueltas posteriores hechas por reflejo más durabilidad. El fuego de torreta usa la declaración en dos etapas con aviso como estándar de legibilidad.", fr: "Le modèle pour l'action de collecte et d'évitement par niveaux : des niveaux produits en masse comme dessins de lettres, des tours ultérieurs faits par miroir plus durabilité. Le tir de tourelle utilise la déclaration en deux temps avec avertissement comme standard de lisibilité.", zh: "关卡制收集躲避动作的模式：关卡以字母画量产，后续圈数用镜像加耐久变换生成。炮塔开火采用带预警的两段申告作为可读性标准。", pt: "O padrão para a ação de coleta e desvio por fases: fases produzidas em massa como desenhos de letras, voltas posteriores feitas por espelho mais durabilidade. O fogo de torre usa a declaração em dois estágios com aviso como padrão de legibilidade.", de: "Das Muster für levelbasierte Sammel- und Ausweich-Action: Level als Buchstabenbilder in Serie, spätere Runden per Spiegelung plus Haltbarkeit. Turmfeuer nutzt die zweistufige Ansage mit Warnung als Lesbarkeitsstandard." },
+  ex36src: { ja: "出典: SolarWolf 1.5（Pete Shinners）— Game Source 学習 #313（solarwolf-releases）", en: "Source: SolarWolf 1.5 (Pete Shinners) — Game Source study #313 (solarwolf-releases)", ko: "출처: SolarWolf 1.5(Pete Shinners) — Game Source 학습 #313(solarwolf-releases)", es: "Fuente: SolarWolf 1.5 (Pete Shinners) — Estudio Game Source n.º 313 (solarwolf-releases)", fr: "Source : SolarWolf 1.5 (Pete Shinners) — étude Game Source n° 313 (solarwolf-releases)", zh: "出处：SolarWolf 1.5（Pete Shinners）— Game Source 学习 #313（solarwolf-releases）", pt: "Fonte: SolarWolf 1.5 (Pete Shinners) — Estudo Game Source nº 313 (solarwolf-releases)", de: "Quelle: SolarWolf 1.5 (Pete Shinners) — Game-Source-Studie Nr. 313 (solarwolf-releases)" },
+  newPairBoard: { ja: "新しい盤面", en: "New board", ko: "새 보드", es: "Tablero nuevo", fr: "Nouveau plateau", zh: "新棋盘", pt: "Novo tabuleiro", de: "Neues Brett" },
+  newJetCave: { ja: "新しい洞窟", en: "New cave", ko: "새 동굴", es: "Cueva nueva", fr: "Nouvelle grotte", zh: "新洞窟", pt: "Nova caverna", de: "Neue Höhle" },
+  mirrorLevel: { ja: "反転した次の面", en: "Next mirrored level", ko: "반전된 다음 스테이지", es: "Siguiente nivel reflejado", fr: "Niveau suivant en miroir", zh: "下一关（镜像）", pt: "Próxima fase espelhada", de: "Nächstes gespiegeltes Level" }
+
 
 };
 function S(k) { var a = STR[k]; return a ? (a[lang()] || a.en || a.ja) : k; }
@@ -187189,6 +187209,257 @@ function makeDiscs(canvas, seedInit) {
 }
 function discsSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeDiscs(c, seed); for (var i = 0; i < 1600; i++) m.step(0.05); var s = m.state(); return s.solved + ":" + s.matched + ":" + s.rounds; }
 
+
+/* ---------- Exhibit 34: taking changes your colour (Biniax-2) ---------- */
+var PAIR_COL = ["#e35d6a", "#f2c14e", "#5dbb63", "#4e9be3"];
+function makePair(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var COLS = 5, ROWS = 6, seed = seedInit, rounds = 0;
+  var grid = [], px = 2, py = 5, col = 0, taken = 0, scrolls = 0, moves = 0, actT = 0, manual = 0;
+  var rnd = mulberry32(seed * 331 + 7);
+  function genRow() {
+    var emptyAt = (rnd() * COLS) | 0, row = [];
+    for (var x = 0; x < COLS; x++) {
+      if (x === emptyAt) { row.push(null); continue; }
+      var a = (rnd() * 4) | 0, b = (rnd() * 4) | 0; if (b === a) b = (b + 1) % 4;
+      row.push([a, b]);
+    }
+    return row;
+  }
+  function gen() {
+    rnd = mulberry32(seed * 331 + rounds * 97 + 7);
+    grid = []; for (var y = 0; y < ROWS; y++) grid.push(genRow());
+    px = 2; py = ROWS - 1;
+    var first = null;
+    for (var x2 = 0; x2 < COLS && !first; x2++) if (grid[py][x2]) first = grid[py][x2];
+    col = first ? first[0] : 0;
+  }
+  function takeAt(x, y) {
+    var cell = grid[y] && grid[y][x]; if (!cell) return false;
+    if (cell[0] !== col && cell[1] !== col) return false;
+    col = (cell[0] === col) ? cell[1] : cell[0];
+    grid[y][x] = null; px = x; py = y; taken++; return true;
+  }
+  function autoAct() {
+    // BFS over empty + takeable cells toward the nearest takeable pair.
+    var key = function (x, y) { return x + "," + y; };
+    var seen = {}, prev = {}, q = [[px, py]]; seen[key(px, py)] = 1;
+    var goal = null;
+    while (q.length && !goal) {
+      var cur = q.shift(), cx = cur[0], cy = cur[1];
+      var dirs = [[0, -1], [-1, 0], [1, 0], [0, 1]];
+      for (var i = 0; i < 4; i++) {
+        var nx = cx + dirs[i][0], ny = cy + dirs[i][1];
+        if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || seen[key(nx, ny)]) continue;
+        var cell = grid[ny][nx];
+        var takeable = cell && (cell[0] === col || cell[1] === col);
+        if (!cell || takeable) { seen[key(nx, ny)] = 1; prev[key(nx, ny)] = cur; q.push([nx, ny]); if (takeable) { goal = [nx, ny]; q = []; break; } }
+      }
+    }
+    if (goal) {
+      var path = [goal], c = goal;
+      while (!(c[0] === px && c[1] === py)) { c = prev[key(c[0], c[1])]; if (!c) break; path.unshift(c); }
+      var nxt = path.length > 1 ? path[1] : path[0];
+      if (grid[nxt[1]][nxt[0]]) takeAt(nxt[0], nxt[1]); else { px = nxt[0]; py = nxt[1]; }
+      moves++; return;
+    }
+    scroll();
+  }
+  function scroll() {
+    grid.pop(); grid.unshift(genRow()); scrolls++;
+    if (py < ROWS - 1) py++; // player rides the scroll down one row
+  }
+  gen();
+  function step(dt) {
+    actT += dt;
+    if (actT > 0.38) { actT = 0; autoAct(); if (moves > 0 && moves % 14 === 0) scroll(); }
+  }
+  function draw() {
+    ctx.fillStyle = "#131722"; ctx.fillRect(0, 0, 320, 200);
+    var cw = 52, ch = 26, ox = 30, oy = 12;
+    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
+      var cell = grid[y][x], X = ox + x * cw, Y = oy + y * ch;
+      if (!cell) { ctx.fillStyle = "rgba(255,255,255,0.05)"; ctx.fillRect(X + 2, Y + 2, cw - 4, ch - 4); continue; }
+      ctx.fillStyle = PAIR_COL[cell[0]]; ctx.fillRect(X + 2, Y + 2, (cw - 4) / 2, ch - 4);
+      ctx.fillStyle = PAIR_COL[cell[1]]; ctx.fillRect(X + cw / 2, Y + 2, (cw - 4) / 2, ch - 4);
+    }
+    var CXp = ox + px * cw + cw / 2, CYp = oy + py * ch + ch / 2;
+    ctx.beginPath(); ctx.arc(CXp, CYp, 10, 0, 7); ctx.fillStyle = PAIR_COL[col]; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = "#ffffff"; ctx.stroke(); ctx.lineWidth = 1;
+    ctx.fillStyle = "rgba(230,238,250,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("TAKEN " + taken + "  SCROLLS " + scrolls, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var x = ((e.clientX - r.left) / r.width * 320 - 30) / 52, y = ((e.clientY - r.top) / r.height * 200 - 12) / 26;
+    var gx = Math.floor(x), gy = Math.floor(y);
+    if (Math.abs(gx - px) + Math.abs(gy - py) === 1 && takeAt(gx, gy)) manual++;
+    touch("pairflow");
+  });
+  return { step: step, draw: draw, newBoard: function () { rounds++; gen(); touch("pairflow"); },
+    state: function () { return { taken: taken, scrolls: scrolls, col: col, rounds: rounds, manual: manual }; } };
+}
+function pairSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makePair(c, seed); for (var i = 0; i < 1600; i++) m.step(0.05); var s = m.state(); return s.taken + ":" + s.scrolls + ":" + s.col; }
+
+/* ---------- Exhibit 35: exhaust digs walls (Spout) ---------- */
+function makeJet(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var GC = 40, GR = 25, CS = 8, seed = seedInit, rounds = 0;
+  var cells = [], pathX = [], ship = { x: 160, y: 184 }, parts = [], climbed = 0, dug = 0, actT = 0, manual = 0, lean = 0;
+  var rnd = mulberry32(seed * 613 + rounds * 71 + 3);
+  function gen() {
+    rnd = mulberry32(seed * 613 + rounds * 71 + 3);
+    cells = []; pathX = [];
+    var cx = 20;
+    for (var y = 0; y < GR; y++) {
+      cx += ((rnd() * 3) | 0) - 1; if (cx < 8) cx = 8; if (cx > 31) cx = 31;
+      pathX.push(cx);
+      var row = [];
+      for (var x = 0; x < GC; x++) row.push(x < 3 || x >= GC - 3 ? 9 : 3);
+      cells.push(row);
+    }
+    for (var y2 = 0; y2 < GR; y2++) { var w = y2 > 18 ? 3 : 2; for (var dx = -w; dx <= w; dx++) { var xx = pathX[y2] + dx; if (xx > 2 && xx < GC - 3) cells[y2][xx] = 0; } }
+    ship = { x: (pathX[GR - 1] + 0.5) * CS, y: (GR - 1.5) * CS }; parts = [];
+  }
+  gen();
+  function step(dt) {
+    actT += dt;
+    // climb toward the path point a few rows above
+    var rowIdx = Math.max(0, Math.min(GR - 1, Math.floor(ship.y / CS)));
+    var targetRow = Math.max(0, rowIdx - 4);
+    var tx = (pathX[targetRow] + 0.5) * CS + lean, ty = ship.y - 26;
+    var dx = tx - ship.x, dy = ty - ship.y, d = Math.hypot(dx, dy) || 1;
+    var sp = 34;
+    ship.x += dx / d * sp * dt; ship.y += dy / d * sp * dt;
+    climbed += sp * dt;
+    // exhaust grains behind the ship (downward, wide spread)
+    for (var n = 0; n < 2; n++) {
+      if (parts.length < 140) parts.push({ x: ship.x, y: ship.y + 6, vx: (rnd() - 0.5) * 90, vy: 55 + rnd() * 45, life: 3 });
+    }
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var q = parts[i];
+      q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 30 * dt;
+      var gx = Math.floor(q.x / CS), gy = Math.floor(q.y / CS);
+      if (gx < 0 || gy < 0 || gx >= GC || gy >= GR) { parts.splice(i, 1); continue; }
+      var cell = cells[gy][gx];
+      if (cell > 0 && cell < 9) {
+        cells[gy][gx]--; if (cells[gy][gx] === 0) dug++;
+        q.life--; q.vx = -q.vx * 0.5; q.vy = -q.vy * 0.4; q.x += q.vx * dt * 2; q.y += q.vy * dt * 2;
+        if (q.life <= 0) { parts.splice(i, 1); continue; }
+      } else if (cell === 9) { q.vx = -q.vx * 0.5; q.x += q.vx * dt * 2; }
+      if (q.y > 200) parts.splice(i, 1);
+    }
+    if (ship.y < 22) { rounds++; var keep = climbed; gen(); climbed = keep; }
+    if (lean !== 0) lean *= Math.pow(0.4, dt);
+  }
+  function draw() {
+    ctx.fillStyle = "#0f1420"; ctx.fillRect(0, 0, 320, 200);
+    for (var y = 0; y < GR; y++) for (var x = 0; x < GC; x++) {
+      var cell = cells[y][x]; if (!cell) continue;
+      ctx.fillStyle = cell === 9 ? "#3a4358" : ["#6b543a", "#83684a", "#9c7d57"][cell - 1] || "#9c7d57";
+      ctx.fillRect(x * CS, y * CS, CS, CS);
+    }
+    ctx.fillStyle = "#ffd76a";
+    parts.forEach(function (q) { ctx.fillRect(q.x - 1, q.y - 1, 2, 2); });
+    ctx.fillStyle = "#e8f2ff";
+    ctx.beginPath(); ctx.moveTo(ship.x, ship.y - 7); ctx.lineTo(ship.x - 5, ship.y + 6); ctx.lineTo(ship.x + 5, ship.y + 6); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(230,238,250,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("CLIMBED " + Math.round(climbed) + "  DUG " + dug + "  CAVES " + rounds, 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width * 320;
+    lean = Math.max(-36, Math.min(36, x - ship.x)); manual++;
+    touch("jetdig");
+  });
+  return { step: step, draw: draw, newCave: function () { rounds++; gen(); touch("jetdig"); },
+    state: function () { return { climbed: Math.round(climbed), dug: dug, rounds: rounds, manual: manual }; } };
+}
+function jetSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeJet(c, seed); for (var i = 0; i < 1600; i++) m.step(0.05); var s = m.state(); return s.climbed + ":" + s.dug + ":" + s.rounds; }
+
+/* ---------- Exhibit 36: four-side guards, letter levels (SolarWolf) ---------- */
+var GUARD_LEVELS = [
+  [".........", ".#..*..#.", "..#...#..", ".*..s..*.", "..#...#..", ".#..*..#.", "........."],
+  [".........", ".##...##.", "..*...*..", ".#..s..#.", "..*...*..", ".##...##.", "........."]
+];
+function makeGuard(canvas, seedInit) {
+  var ctx = canvas.getContext("2d");
+  var seed = seedInit, lap = 0, grid = [], ship = { x: 4, y: 3 }, collected = 0, totalCollected = 0, clears = 0, actT = 0, manual = 0, target = null, shots = [], shotT = 0;
+  function gen() {
+    var src = GUARD_LEVELS[lap % GUARD_LEVELS.length];
+    grid = src.map(function (row, y) {
+      var cells = row.split("");
+      if (lap > 0) cells.reverse();
+      return cells.map(function (ch) { return ch === "#" ? 1 + (lap > 0 ? 1 : 0) : ch === "*" ? 2 + (lap > 0 ? 1 : 0) : ch === "s" ? "s" : 0; });
+    });
+    for (var y = 0; y < 7; y++) for (var x = 0; x < 9; x++) if (grid[y][x] === "s") { ship = { x: x, y: y }; grid[y][x] = 0; }
+    collected = 0; shots = []; target = null;
+  }
+  function boxesLeft() { var n = 0; for (var y = 0; y < 7; y++) for (var x = 0; x < 9; x++) if (grid[y][x] > 0) n++; return n; }
+  function autoAct() {
+    // BFS to nearest box (or manual target)
+    var key = function (x, y) { return x + "," + y; };
+    var seen = {}, prev = {}, q = [[ship.x, ship.y]]; seen[key(ship.x, ship.y)] = 1; var goal = null;
+    while (q.length && !goal) {
+      var cur = q.shift();
+      if (target && cur[0] === target[0] && cur[1] === target[1]) { goal = cur; break; }
+      if (!target && grid[cur[1]][cur[0]] > 0 && !(cur[0] === ship.x && cur[1] === ship.y)) { goal = cur; break; }
+      var dirs = [[0, -1], [-1, 0], [1, 0], [0, 1]];
+      for (var i = 0; i < 4; i++) { var nx = cur[0] + dirs[i][0], ny = cur[1] + dirs[i][1]; if (nx < 0 || ny < 0 || nx >= 9 || ny >= 7 || seen[key(nx, ny)]) continue; seen[key(nx, ny)] = 1; prev[key(nx, ny)] = cur; q.push([nx, ny]); }
+    }
+    if (!goal) return;
+    var path = [goal], c = goal;
+    while (!(c[0] === ship.x && c[1] === ship.y)) { c = prev[key(c[0], c[1])]; if (!c) return; path.unshift(c); }
+    if (path.length > 1) { var nxt = path[1]; ship.x = nxt[0]; ship.y = nxt[1]; }
+    if (target && ship.x === target[0] && ship.y === target[1]) target = null;
+    if (grid[ship.y][ship.x] > 0) { grid[ship.y][ship.x]--; if (grid[ship.y][ship.x] === 0) { collected++; totalCollected++; } }
+    if (boxesLeft() === 0) { clears++; lap++; gen(); }
+  }
+  gen();
+  function guardPos(t) {
+    // four guards patrol the four sides deterministically
+    var per = 26, ph = (t % per) / per, tri = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+    return [
+      { x: 20 + tri * 280, y: 8 }, { x: 20 + tri * 280, y: 192 },
+      { x: 8, y: 20 + tri * 160 }, { x: 312, y: 20 + tri * 160 }
+    ];
+  }
+  var gt = 0;
+  function step(dt) {
+    gt += dt; actT += dt;
+    if (actT > 0.3) { actT = 0; autoAct(); }
+    shotT += dt;
+    if (shotT > 1.4) { shotT = 0; var gs = guardPos(gt); var g = gs[(totalCollected + clears) % 4]; shots.push({ x: g.x, y: g.y, vx: (160 - g.x) * 0.35, vy: (100 - g.y) * 0.35, warn: 0.5 }); }
+    shots.forEach(function (s) { if (s.warn > 0) s.warn -= dt; else { s.x += s.vx * dt; s.y += s.vy * dt; } });
+    shots = shots.filter(function (s) { return s.x > 0 && s.x < 320 && s.y > 0 && s.y < 200; });
+  }
+  function draw() {
+    ctx.fillStyle = "#101827"; ctx.fillRect(0, 0, 320, 200);
+    var cw = 32, ch = 24, ox = 16, oy = 14;
+    for (var y = 0; y < 7; y++) for (var x = 0; x < 9; x++) {
+      var v = grid[y][x], X = ox + x * cw, Y = oy + y * ch;
+      ctx.strokeStyle = "rgba(255,255,255,0.07)"; ctx.strokeRect(X, Y, cw, ch);
+      if (v > 0) { ctx.fillStyle = v >= 3 ? "#e35d6a" : v === 2 ? "#f2c14e" : "#5dbb63"; ctx.fillRect(X + 6, Y + 5, cw - 12, ch - 10); }
+    }
+    var gs = guardPos(gt);
+    gs.forEach(function (g) { ctx.fillStyle = "#c9d4e8"; ctx.fillRect(g.x - 6, g.y - 6, 12, 12); ctx.fillStyle = "#e35d6a"; ctx.fillRect(g.x - 2, g.y - 2, 4, 4); });
+    shots.forEach(function (s) { ctx.fillStyle = s.warn > 0 ? "rgba(255,120,120,0.45)" : "#ffd76a"; ctx.beginPath(); ctx.arc(s.x, s.y, s.warn > 0 ? 6 : 3, 0, 7); ctx.fill(); });
+    var SX = ox + ship.x * cw + cw / 2, SY = oy + ship.y * ch + ch / 2;
+    ctx.fillStyle = "#e8f2ff"; ctx.beginPath(); ctx.moveTo(SX, SY - 8); ctx.lineTo(SX - 6, SY + 7); ctx.lineTo(SX + 6, SY + 7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(230,238,250,0.92)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("BOXES " + totalCollected + "  CLEARS " + clears + "  LAP " + (lap + 1), 6, 196);
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var gx = Math.floor(((e.clientX - r.left) / r.width * 320 - 16) / 32), gy = Math.floor(((e.clientY - r.top) / r.height * 200 - 14) / 24);
+    if (gx >= 0 && gy >= 0 && gx < 9 && gy < 7 && grid[gy][gx] > 0) { target = [gx, gy]; manual++; }
+    touch("guardbox");
+  });
+  return { step: step, draw: draw, mirrorNext: function () { lap++; gen(); touch("guardbox"); },
+    state: function () { return { collected: totalCollected, clears: clears, lap: lap, left: boxesLeft(), manual: manual }; } };
+}
+function guardSim(seed) { var c = document.createElement("canvas"); c.width = 320; c.height = 200; var m = makeGuard(c, seed); for (var i = 0; i < 1600; i++) m.step(0.05); var s = m.state(); return s.collected + ":" + s.clears + ":" + s.lap; }
+
 /* ---------- shell: cards, lifecycle, contract ---------- */
 var built = false, running = false, demos = [];
 function build() {
@@ -187336,6 +187607,18 @@ function build() {
     { id: "discs", genre: "puzzle", name: S("ex33name"), src: S("ex33src"), why: S("ex33why"), applies: S("ex33applies"), hint: S("ex33hint"), btn: S("newDiscBoard"), make: function (cv) { return makeDiscs(cv, 643); }, wire: function (demo) {
       var b = root.querySelector("[data-mus-btn='discs']");
       b.addEventListener("click", function () { demo.newBoard(); });
+    } },
+    { id: "pairflow", genre: "puzzle", name: S("ex34name"), src: S("ex34src"), why: S("ex34why"), applies: S("ex34applies"), hint: S("ex34hint"), btn: S("newPairBoard"), make: function (cv) { return makePair(cv, 644); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='pairflow']");
+      b.addEventListener("click", function () { demo.newBoard(); });
+    } },
+    { id: "jetdig", genre: "phys", name: S("ex35name"), src: S("ex35src"), why: S("ex35why"), applies: S("ex35applies"), hint: S("ex35hint"), btn: S("newJetCave"), make: function (cv) { return makeJet(cv, 644); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='jetdig']");
+      b.addEventListener("click", function () { demo.newCave(); });
+    } },
+    { id: "guardbox", genre: "ai", name: S("ex36name"), src: S("ex36src"), why: S("ex36why"), applies: S("ex36applies"), hint: S("ex36hint"), btn: S("mirrorLevel"), make: function (cv) { return makeGuard(cv, 644); }, wire: function (demo) {
+      var b = root.querySelector("[data-mus-btn='guardbox']");
+      b.addEventListener("click", function () { demo.mirrorNext(); });
     } }
   ];
   var seedRef = { seed: 630 };
@@ -187433,15 +187716,18 @@ try {
 ,
       { name: "soft sim is deterministic and the blob completes trips", run: function () { var a = softSim(643); return a === softSim(643) && parseInt(a.split(":")[0], 10) >= 1; } },
       { name: "rtrain sim is deterministic and coaches are coupled", run: function () { var a = trainSim(643); return a === trainSim(643) && parseInt(a.split(":")[0], 10) >= 5; } },
-      { name: "discs sim is deterministic and boards are solved", run: function () { var a = discsSim(643); return a === discsSim(643) && parseInt(a.split(":")[0], 10) >= 1; } }
+      { name: "discs sim is deterministic and boards are solved", run: function () { var a = discsSim(643); return a === discsSim(643) && parseInt(a.split(":")[0], 10) >= 1; } },
+      { name: "pair sim is deterministic and pairs are taken", run: function () { var a = pairSim(644); return a === pairSim(644) && parseInt(a.split(":")[0], 10) >= 5; } },
+      { name: "jet sim is deterministic and the ship climbs", run: function () { var a = jetSim(644); return a === jetSim(644) && parseInt(a.split(":")[0], 10) > 100; } },
+      { name: "guard sim is deterministic and boxes are collected", run: function () { var a = guardSim(644); return a === guardSim(644) && parseInt(a.split(":")[0], 10) >= 5; } }
     ],
-    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim(), mill: millSim(Math.abs(seed | 0) % 1000), hexhop: hexhopSim(Math.abs(seed | 0) % 1000), hexagon: hexagonSim(), biome: biomeSim(Math.abs(seed | 0) % 1000), flock: flockSim(Math.abs(seed | 0) % 1000), life: lifeSim(Math.abs(seed | 0) % 1000), tactics: tacticsSim(Math.abs(seed | 0) % 1000), kropki: kropkiSim(Math.abs(seed | 0) % 1000), titans: titansSim(Math.abs(seed | 0) % 1000), rocks: rocksSim(Math.abs(seed | 0) % 1000), search: searchSim(Math.abs(seed | 0) % 1000), solver: solverSim(Math.abs(seed | 0) % 1000), tetra: tetraSim(Math.abs(seed | 0) % 1000), bot: botSim(Math.abs(seed | 0) % 1000), rhythm: rhythmSim(Math.abs(seed | 0) % 1000), crates: cratesSim(Math.abs(seed | 0) % 1000), tilt: tiltSim(Math.abs(seed | 0) % 1000), poly: polySim(Math.abs(seed | 0) % 1000), soft: softSim(Math.abs(seed | 0) % 1000), rtrain: trainSim(Math.abs(seed | 0) % 1000), discs: discsSim(Math.abs(seed | 0) % 1000) }; } }
+    determinism: { run: function (seed) { return { dungeon: dungeonHash(Math.abs(seed | 0) % 1000), powder: powderSim(Math.abs(seed | 0) % 1000).hash, bullets: bulletSim(), crowd: crowdSim(), blocks: blocksSim(Math.abs(seed | 0) % 1000), city: citySim(Math.abs(seed | 0) % 1000), deduce: deduceSim(Math.abs(seed | 0) % 1000), sweeper: sweeperSim(Math.abs(seed | 0) % 1000), trains: trainsSim(), mill: millSim(Math.abs(seed | 0) % 1000), hexhop: hexhopSim(Math.abs(seed | 0) % 1000), hexagon: hexagonSim(), biome: biomeSim(Math.abs(seed | 0) % 1000), flock: flockSim(Math.abs(seed | 0) % 1000), life: lifeSim(Math.abs(seed | 0) % 1000), tactics: tacticsSim(Math.abs(seed | 0) % 1000), kropki: kropkiSim(Math.abs(seed | 0) % 1000), titans: titansSim(Math.abs(seed | 0) % 1000), rocks: rocksSim(Math.abs(seed | 0) % 1000), search: searchSim(Math.abs(seed | 0) % 1000), solver: solverSim(Math.abs(seed | 0) % 1000), tetra: tetraSim(Math.abs(seed | 0) % 1000), bot: botSim(Math.abs(seed | 0) % 1000), rhythm: rhythmSim(Math.abs(seed | 0) % 1000), crates: cratesSim(Math.abs(seed | 0) % 1000), tilt: tiltSim(Math.abs(seed | 0) % 1000), poly: polySim(Math.abs(seed | 0) % 1000), soft: softSim(Math.abs(seed | 0) % 1000), rtrain: trainSim(Math.abs(seed | 0) % 1000), discs: discsSim(Math.abs(seed | 0) % 1000), pairflow: pairSim(Math.abs(seed | 0) % 1000), jetdig: jetSim(Math.abs(seed | 0) % 1000), guardbox: guardSim(Math.abs(seed | 0) % 1000) }; } }
   });
 } catch (e) {}
 window.__museum = {
-  marker: "bn643-1",
+  marker: "bn644-1",
   enter: enter,
-  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon", "biome", "flock", "life", "tactics", "kropki", "titans", "rocks", "search", "solver", "tetra", "bot", "rhythm", "crates", "tilt", "poly", "soft", "rtrain", "discs"],
+  exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon", "biome", "flock", "life", "tactics", "kropki", "titans", "rocks", "search", "solver", "tetra", "bot", "rhythm", "crates", "tilt", "poly", "soft", "rtrain", "discs", "pairflow", "jetdig", "guardbox"],
   debug: {
     dungeonHash: dungeonHash,
     physicsSim: physicsSim,
@@ -187475,6 +187761,9 @@ window.__museum = {
     softSim: softSim,
     trainSim: trainSim,
     discsSim: discsSim,
+    pairSim: pairSim,
+    jetSim: jetSim,
+    guardSim: guardSim,
     state: function () { return { built: built, running: running, demos: demos.length, stamp: loadStamp() }; }
   }
 };
