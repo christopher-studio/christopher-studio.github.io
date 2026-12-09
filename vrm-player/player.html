@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VRM バーテンダー プレイヤー</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #101014; color: #eee;
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif; }
+  #stage { position: fixed; inset: 0; touch-action: none; }
+  #stage canvas { display: block; }
+  #panel { position: fixed; top: 0; right: 0; width: min(300px, 86vw); height: 100%;
+    overflow-y: auto; padding: 14px 14px 28px; background: rgba(18,18,24,.82);
+    backdrop-filter: blur(14px); border-left: 1px solid rgba(255,255,255,.08); }
+  #panel h1 { font-size: 15px; font-weight: 700; letter-spacing: .04em; margin-bottom: 2px; }
+  #panel .sub { font-size: 11px; color: #9a9aa5; margin-bottom: 12px; }
+  .sec { margin-bottom: 16px; }
+  .sec h2 { font-size: 11px; color: #c9a86a; letter-spacing: .12em; margin-bottom: 8px; font-weight: 700; }
+  .row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .row label { flex: 0 0 64px; font-size: 12px; color: #d8d8de; }
+  .row input[type=range] { flex: 1; accent-color: #c9a86a; height: 28px; touch-action: none; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { background: #23232c; color: #eee; border: 1px solid rgba(255,255,255,.14);
+    border-radius: 999px; padding: 7px 12px; font-size: 12px; cursor: pointer; }
+  button.on { background: #c9a86a; color: #17171c; border-color: #c9a86a; font-weight: 700; }
+  button:active { transform: scale(.97); }
+  #status { font-size: 11px; color: #9a9aa5; margin-top: 4px; min-height: 14px; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: #101014; color: #c9a86a; font-size: 14px; letter-spacing: .1em; z-index: 5; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="loading">読み込み中…</div>
+<aside id="panel">
+  <h1>VRM バーテンダー</h1>
+  <div class="sub">指まで動く 3D プレイヤー（試作 v1）</div>
+
+  <div class="sec">
+    <h2>頭</h2>
+    <div class="row"><label>左右</label><input id="headYaw" type="range" min="-40" max="40" value="0"></div>
+    <div class="row"><label>上下</label><input id="headPitch" type="range" min="-25" max="25" value="0"></div>
+  </div>
+
+  <div class="sec">
+    <h2>表情</h2>
+    <div class="btns">
+      <button data-expr="neutral" class="on">通常</button>
+      <button data-expr="happy">笑顔</button>
+      <button data-expr="surprised">驚き</button>
+      <button data-expr="relaxed">リラックス</button>
+    </div>
+    <div class="row" style="margin-top:8px"><label>口の開き</label><input id="mouth" type="range" min="0" max="100" value="0"></div>
+    <div class="btns"><button id="talkBtn">話す（口パク）</button></div>
+  </div>
+
+  <div class="sec">
+    <h2>腕のポーズ</h2>
+    <div class="btns">
+      <button data-arm="rest" class="on">自然</button>
+      <button data-arm="guide">案内</button>
+      <button data-arm="shake">シェイカー</button>
+    </div>
+    <div class="btns" style="margin-top:6px"><button id="shakeAnimBtn">シェイクする</button></div>
+  </div>
+
+  <div class="sec">
+    <h2>手の形</h2>
+    <div class="btns" style="margin-bottom:8px">
+      <button data-hand="both" class="on">両手</button>
+      <button data-hand="right">右手</button>
+      <button data-hand="left">左手</button>
+    </div>
+    <div class="btns">
+      <button data-shape="open">ひらく</button>
+      <button data-shape="fist">にぎる</button>
+      <button data-shape="point">ゆびさし</button>
+      <button data-shape="peace">ピース</button>
+      <button data-shape="thumbsup">サムズアップ</button>
+      <button data-shape="ok">OK</button>
+    </div>
+    <div style="margin-top:10px">
+      <div class="row"><label>親指</label><input data-finger="Thumb" type="range" min="0" max="100" value="0"></div>
+      <div class="row"><label>人差し指</label><input data-finger="Index" type="range" min="0" max="100" value="0"></div>
+      <div class="row"><label>中指</label><input data-finger="Middle" type="range" min="0" max="100" value="0"></div>
+      <div class="row"><label>薬指</label><input data-finger="Ring" type="range" min="0" max="100" value="0"></div>
+      <div class="row"><label>小指</label><input data-finger="Little" type="range" min="0" max="100" value="0"></div>
+    </div>
+  </div>
+  <div id="status"></div>
+</aside>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/": "./vendor/addons/",
+  "@pixiv/three-vrm": "./vendor/three-vrm.module.js"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { VRMLoaderPlugin } from '@pixiv/three-vrm';
+
+const MODEL_URL = './model.vrm';
+const stage = document.getElementById('stage');
+const statusEl = document.getElementById('status');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x181820);
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 60);
+camera.position.set(0.0, 1.28, 3.1);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.02, 0);
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x333344, 1.15));
+const key = new THREE.DirectionalLight(0xfff2dd, 2.2);
+key.position.set(1.6, 2.6, 2.2);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x88aaff, 1.1);
+rim.position.set(-2.0, 1.8, -1.6);
+scene.add(rim);
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(2.6, 48),
+  new THREE.MeshStandardMaterial({ color: 0x22222c, roughness: 0.95 })
+);
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+
+let vrm = null;
+const loader = new GLTFLoader();
+loader.register((parser) => new VRMLoaderPlugin(parser));
+loader.load(MODEL_URL, (gltf) => {
+  vrm = gltf.userData.vrm;
+  scene.add(vrm.scene);
+  applyArmPose('rest', 1);
+  document.getElementById('loading').style.display = 'none';
+  statusEl.textContent = 'モデル読み込み完了';
+}, undefined, (e) => {
+  document.getElementById('loading').textContent = '読み込みに失敗しました';
+  console.error(e);
+});
+
+const B = (name) => vrm ? vrm.humanoid.getNormalizedBoneNode(name) : null;
+const D2R = Math.PI / 180;
+
+// ---- pose state (targets, lerped every frame) ----
+const target = { bones: new Map() };
+function setBone(name, x, y, z) {
+  target.bones.set(name, new THREE.Euler(x, y, z));
+}
+function boneTarget(name) {
+  if (!target.bones.has(name)) target.bones.set(name, new THREE.Euler());
+  return target.bones.get(name);
+}
+
+// ---- arms ----
+let shakeAnim = false;
+function applyArmPose(pose, k = 1) {
+  const R = 'right', L = 'left';
+  if (pose === 'rest') {
+    setBone(`${R}UpperArm`, 0, 0, 1.08 * k); setBone(`${R}LowerArm`, 0, 0, 0.14 * k); setBone(`${R}Hand`, 0, 0, 0.05);
+    setBone(`${L}UpperArm`, 0, 0, -1.08 * k);  setBone(`${L}LowerArm`, 0, 0, -0.14 * k);  setBone(`${L}Hand`, 0, 0, -0.05);
+  } else if (pose === 'guide') {
+    setBone(`${R}UpperArm`, -0.85, 0, 0.3); setBone(`${R}LowerArm`, -0.25, 0, 0.05); setBone(`${R}Hand`, -0.2, 0, 0);
+    setBone(`${L}UpperArm`, 0, 0, -1.08); setBone(`${L}LowerArm`, 0, 0, -0.14); setBone(`${L}Hand`, 0, 0, -0.05);
+  } else if (pose === 'shake') {
+    setBone(`${R}UpperArm`, -0.35, 0, -0.55); setBone(`${R}LowerArm`, -1.6, 0, 0.1); setBone(`${R}Hand`, 0, 0, 0);
+    setBone(`${L}UpperArm`, 0, 0, -1.08); setBone(`${L}LowerArm`, 0, 0, -0.14); setBone(`${L}Hand`, 0, 0, -0.05);
+  }
+}
+
+// ---- fingers ----
+const FINGERS = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'];
+const JOINTS = [
+  ['Metacarpal', 0.55], ['Proximal', 0.9], ['Intermediate', 0.75], ['Distal', 0.55]
+];
+let handSide = 'both';
+const curl = { right: {}, left: {} };
+FINGERS.forEach(f => { curl.right[f] = 0; curl.left[f] = 0; });
+
+function applyFingers() {
+  for (const side of ['right', 'left']) {
+    const sgn = side === 'left' ? 1 : -1;
+    for (const f of FINGERS) {
+      const c = curl[side][f];
+      const joints = f === 'Thumb' ? JOINTS : JOINTS.slice(1);
+      for (const [joint, w] of joints) {
+        const node = `${side}${f}${joint}`;
+        if (f === 'Thumb') {
+          // thumb curls across the palm: mix of y (opposition) and z (flexion)
+          setBone(node, 0, sgn * -0.35 * c * w, sgn * 0.95 * c * w);
+        } else {
+          setBone(node, 0, 0, sgn * -1.0 * c * w * 1.45);
+        }
+      }
+    }
+  }
+}
+const SHAPES = {
+  open:     { Thumb: 0, Index: 0, Middle: 0, Ring: 0, Little: 0 },
+  fist:     { Thumb: 0.85, Index: 1, Middle: 1, Ring: 1, Little: 1 },
+  point:    { Thumb: 0.55, Index: 0, Middle: 1, Ring: 1, Little: 1 },
+  peace:    { Thumb: 0.35, Index: 0, Middle: 0, Ring: 1, Little: 1 },
+  thumbsup: { Thumb: 0, Index: 1, Middle: 1, Ring: 1, Little: 1 },
+  ok:       { Thumb: 0.72, Index: 0.72, Middle: 0, Ring: 0, Little: 0 },
+};
+function setShape(name) {
+  const s = SHAPES[name];
+  const sides = handSide === 'both' ? ['right', 'left'] : [handSide];
+  for (const side of sides) FINGERS.forEach(f => { curl[side][f] = s[f]; });
+  document.querySelectorAll('[data-finger]').forEach(el => {
+    el.value = Math.round((s[el.dataset.finger] || 0) * 100);
+  });
+  applyFingers();
+}
+
+// ---- face ----
+let exprName = 'neutral';
+let talking = false;
+function setExpr(name) {
+  exprName = name;
+  if (!vrm) return;
+  for (const e of ['happy', 'surprised', 'relaxed', 'angry', 'sad']) {
+    vrm.expressionManager.setValue(e, e === name ? 1 : 0);
+  }
+}
+
+// ---- UI wiring ----
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll('[data-expr]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-expr]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); setExpr(b.dataset.expr);
+}));
+document.querySelectorAll('[data-arm]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-arm]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); applyArmPose(b.dataset.arm);
+}));
+document.querySelectorAll('[data-hand]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-hand]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); handSide = b.dataset.hand;
+}));
+document.querySelectorAll('[data-shape]').forEach(b => b.addEventListener('click', () => setShape(b.dataset.shape)));
+document.querySelectorAll('[data-finger]').forEach(el => el.addEventListener('input', () => {
+  const sides = handSide === 'both' ? ['right', 'left'] : [handSide];
+  for (const side of sides) curl[side][el.dataset.finger] = el.value / 100;
+  applyFingers();
+}));
+$('#talkBtn').addEventListener('click', () => {
+  talking = !talking;
+  $('#talkBtn').classList.toggle('on', talking);
+});
+$('#shakeAnimBtn').addEventListener('click', () => {
+  shakeAnim = !shakeAnim;
+  $('#shakeAnimBtn').classList.toggle('on', shakeAnim);
+  if (shakeAnim) applyArmPose('shake');
+});
+
+// ---- animation loop ----
+const clock = new THREE.Clock();
+let nextBlink = 1.6, blinkPhase = -1;
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+  if (vrm) {
+    // head from sliders
+    const yaw = parseFloat($('#headYaw').value) * D2R;
+    const pitch = parseFloat($('#headPitch').value) * D2R;
+    setBone('neck', pitch * 0.35, yaw * 0.3, 0);
+    setBone('head', pitch * 0.75, yaw * 0.85, yaw * 0.06);
+    // breathing
+    const br = Math.sin(t * 1.5) * 0.012;
+    setBone('spine', br, 0, 0);
+    setBone('chest', br * 1.4, 0, 0);
+    // shake animation: oscillate right forearm
+    if (shakeAnim) {
+      const e = boneTarget('rightLowerArm');
+      e.x = -1.15 + Math.sin(t * 13) * 0.38;
+      const u = boneTarget('rightUpperArm');
+      u.x = -0.35 + Math.sin(t * 13) * 0.1;
+    }
+    // apply bone targets with smoothing
+    for (const [name, e] of target.bones) {
+      const node = B(name);
+      if (!node) continue;
+      const s = 1 - Math.exp(-dt * 10);
+      node.rotation.x += (e.x - node.rotation.x) * s;
+      node.rotation.y += (e.y - node.rotation.y) * s;
+      node.rotation.z += (e.z - node.rotation.z) * s;
+    }
+    // blink
+    if (blinkPhase < 0 && t > nextBlink) blinkPhase = 0;
+    if (blinkPhase >= 0) {
+      blinkPhase += dt / 0.16;
+      const v = Math.sin(Math.min(blinkPhase, 1) * Math.PI);
+      vrm.expressionManager.setValue('blink', v);
+      if (blinkPhase >= 1) { blinkPhase = -1; nextBlink = t + 1.8 + Math.random() * 2.6; vrm.expressionManager.setValue('blink', 0); }
+    }
+    // mouth: slider or talking pattern
+    let mouthV = parseFloat($('#mouth').value) / 100;
+    if (talking) {
+      mouthV = Math.max(0, Math.sin(t * 11) * 0.5 + Math.sin(t * 5.3) * 0.35) * 0.9;
+    }
+    vrm.expressionManager.setValue('aa', mouthV);
+    vrm.update(dt);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
