@@ -1575,6 +1575,7 @@ function cardHTML(s, idx){
   h += rowHTML(window.__sgT?window.__sgT("movement"):"MOVEMENT","動き", s.move);
   h += '</div>';
   if (s.note) h += '<p class="note">'+esc(s.note[0])+(s.note[1]?'<span class="ja" lang="ja">'+esc(s.note[1])+'</span>':'')+'</p>';
+  if (s.today) h += '<p class="note">TODAY AROUND THE WORLD — this word is used about '+Number(s.today.perDay).toLocaleString("en-US")+' times a day (estimate: '+esc(s.today.basis)+').<span class="ja" lang="ja">今日も世界で、この言葉は1日に約'+Number(s.today.perDay).toLocaleString("en-US")+'回使われています（推定）。</span></p>';
   h += '</article>';
   return h;
 }
