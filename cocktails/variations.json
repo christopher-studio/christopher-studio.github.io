@@ -1,0 +1,2159 @@
+{
+ "oaxaca-old-fashioned": [
+  {
+   "diff": "Swaps the Angostura for cocoa bitters, the form now favoured by many bartenders and used in Difford's current recipe.",
+   "garnish": "Flamed orange zest twist.",
+   "id": "oaxaca-old-fashioned-cocoa-bitters",
+   "ingredients": [
+    "45 ml Reposado Tequila",
+    "15 ml Mezcal",
+    "7.5 ml Agave Syrup",
+    "4 Drops Cocoa Bitters"
+   ],
+   "method": "Stir all ingredients with ice. Strain into an ice-filled glass, preferably over a large cube.",
+   "name": "Oaxaca Old-Fashioned (Cocoa Bitters)",
+   "source": "Difford's Guide — Oaxaca Old-Fashioned (current recipe; cocoa bitters now favoured in place of Phil Ward's original Angostura, Death & Co. 2007)"
+  }
+ ],
+ "gold-rush": [
+  {
+   "diff": "Sam Ross's Scotch, honey-ginger and Islay-float riff on the Gold Rush — already a card in this deck.",
+   "id": "penicillin",
+   "name": "Penicillin",
+   "seeAlso": "penicillin",
+   "source": "Difford's Guide — Penicillin: 'The Penicillin cocktail originated as a riff on a Gold Rush' (Sam Ross, Milk & Honey, 2005)"
+  }
+ ],
+ "breakfast-martini": [
+  {
+   "diff": "Drops the triple sec, quadruples the marmalade and adds Campari, rich syrup and orange bitters for a bittersweet Hawksmoor take.",
+   "garnish": "Orange zest twist.",
+   "glass": "coupe",
+   "id": "english-marmalade",
+   "ingredients": [
+    "60 ml Gin",
+    "5 ml Campari",
+    "15 ml Lemon Juice",
+    "7.5 ml Rich Simple Syrup",
+    "4 Bar Spoons Orange Marmalade",
+    "1 Dash Orange Bitters"
+   ],
+   "method": "Stir the marmalade with the other ingredients in the base of a shaker until it dissolves. Shake with ice and fine strain into a chilled glass.",
+   "name": "English Marmalade",
+   "source": "Difford's Guide — English Marmalade (a.k.a. Hawksmoor Marmalade Martini), adapted from Hawksmoor, Spitalfields, London, 2013; listed under Breakfast Martini variations"
+  }
+ ],
+ "red-hook": [
+  {
+   "diff": "Replaces the Punt e Mes and maraschino with sweet vermouth and Yellow Chartreuse, plus both bitters — the next of Milk & Honey's Brooklyn-neighbourhood Manhattans after the Red Hook.",
+   "garnish": "Lemon zest twist.",
+   "id": "greenpoint",
+   "ingredients": [
+    "60 ml Rye Whiskey",
+    "15 ml Yellow Chartreuse",
+    "15 ml Sweet Vermouth",
+    "1 Dash Angostura Bitters",
+    "1 Dash Orange Bitters"
+   ],
+   "method": "Stir all ingredients with ice until well chilled. Strain into a chilled coupe.",
+   "name": "Greenpoint",
+   "source": "Difford's Guide — Greenpoint, created 2006 by Michael McIlroy at Milk & Honey, New York; part of the neighbourhood series spawned by the Red Hook (2003)"
+  },
+  {
+   "diff": "A summertime Brooklyn-family Manhattan: dry vermouth and Amaro Montenegro replace the Punt e Mes and maraschino, with muddled cucumber for freshness.",
+   "garnish": "A cucumber slice and a discarded lemon twist.",
+   "id": "cobble-hill",
+   "ingredients": [
+    "60 ml Rye Whiskey",
+    "15 ml Dry Vermouth",
+    "15 ml Amaro Montenegro",
+    "3 Slices Cucumber"
+   ],
+   "method": "Muddle the cucumber in a mixing glass. Add the remaining ingredients, stir with ice and fine strain into a chilled coupe.",
+   "name": "Cobble Hill",
+   "source": "Sam Ross, Milk & Honey, New York, 2009 — via Summit Sips / Difford's Guide Brooklyn neighbourhood family"
+  }
+ ],
+ "amaretto-sour": [
+  {
+   "diff": "The pre-Morgenthaler classic: no bourbon backbone and no syrup, just amaretto, lemon, egg white and a dash of Angostura.",
+   "garnish": "A lemon wheel and a maraschino cherry.",
+   "id": "classic-amaretto-sour",
+   "ingredients": [
+    "50 ml Amaretto",
+    "25 ml Lemon Juice",
+    "15 ml Egg White",
+    "1 Dash Angostura Bitters"
+   ],
+   "method": "Shake all ingredients with ice, strain back into the shaker and dry shake to emulsify. Fine strain into an ice-filled glass.",
+   "name": "Classic Amaretto Sour",
+   "source": "Difford's Guide — Amaretto Sour (classic recipe, thought to date to 1974)"
+  }
+ ],
+ "bijou": [
+  {
+   "diff": "DeGroff's drier rebalance: gin rises to three parts against one part each of vermouth and Chartreuse, taming the original's sweetness.",
+   "garnish": "A maraschino cherry.",
+   "id": "degroff-bijou",
+   "ingredients": [
+    "45 ml Gin",
+    "15 ml Sweet Vermouth",
+    "15 ml Green Chartreuse",
+    "1 Dash Orange Bitters"
+   ],
+   "method": "Stir all ingredients with ice. Strain into a chilled glass.",
+   "name": "Bijou (Dale DeGroff)",
+   "source": "Dale DeGroff's modern version, Rainbow Room, New York — via Cocktail Society / Australian Bartender's rundown of the Bijou's forms"
+  },
+  {
+   "diff": "The original equal-parts build from Harry Johnson's Bartenders Manual — far richer and more Chartreuse-forward than the parent spec.",
+   "garnish": "A maraschino cherry.",
+   "id": "equal-parts-bijou",
+   "ingredients": [
+    "30 ml Gin",
+    "30 ml Sweet Vermouth",
+    "30 ml Green Chartreuse",
+    "1 Dash Orange Bitters"
+   ],
+   "method": "Stir all ingredients with ice. Strain into a chilled glass.",
+   "name": "Bijou (Harry Johnson, 1900)",
+   "source": "Harry Johnson, New and Improved Bartender's Manual (1900) — via Difford's Guide, Bijou history"
+  }
+ ],
+ "rob-roy": [
+  {
+   "diff": "Splits the vermouth equally between sweet and dry, giving a drier, more nuanced Rob Roy.",
+   "garnish": "Lemon zest twist.",
+   "id": "perfect-rob-roy",
+   "ingredients": [
+    "60 ml Scotch Whisky",
+    "15 ml Sweet Vermouth",
+    "15 ml Dry Vermouth",
+    "2 Dashes Angostura Bitters"
+   ],
+   "method": "Stir all ingredients with ice. Strain into a chilled coupe.",
+   "name": "Perfect Rob Roy",
+   "source": "Difford's Guide — Rob Roy variations (Dry / Perfect / Smoky), classic Manhattan-family vermouth split"
+  },
+  {
+   "diff": "Replaces the sweet vermouth entirely with dry vermouth for a leaner, crisper Rob Roy.",
+   "garnish": "Lemon zest twist.",
+   "id": "dry-rob-roy",
+   "ingredients": [
+    "60 ml Scotch Whisky",
+    "30 ml Dry Vermouth",
+    "2 Dashes Orange Bitters"
+   ],
+   "method": "Stir all ingredients with ice. Strain into a chilled coupe.",
+   "name": "Dry Rob Roy",
+   "source": "Difford's Guide — Rob Roy variations (Dry Rob Roy: Scotch + Dry Vermouth + Bitters)"
+  },
+  {
+   "diff": "The Rob Roy with a measure of Bénédictine added — already a card in this deck.",
+   "id": "bobby-burns",
+   "name": "Bobby Burns",
+   "seeAlso": "bobby-burns",
+   "source": "Difford's Guide — Bobby Burns Cocktail History: Embury describes it as a variation of the Rob Roy; Harry Craddock, The Savoy Cocktail Book (1930)"
+  }
+ ],
+ "bobby-burns": [
+  {
+   "diff": "Embury's take swaps the Bénédictine for Scotch-based Drambuie and the bitters for Peychaud's, at a drier 2:1 ratio.",
+   "garnish": "Lemon zest twist.",
+   "id": "embury-bobby-burns",
+   "ingredients": [
+    "60 ml Blended Scotch Whisky",
+    "30 ml Sweet Vermouth",
+    "7.5 ml Drambuie",
+    "2 Dashes Peychaud's Bitters"
+   ],
+   "method": "Stir all ingredients with ice. Strain into a chilled coupe.",
+   "name": "Bobby Burns (Embury's Recipe)",
+   "source": "Difford's Guide — Bobby Burns (Embury's Recipe), adapted from David A. Embury, The Fine Art of Mixing Drinks (1948; Peychaud's note added 1953)"
+  }
+ ],
+ "bamboo": [
+  {
+   "diff": "Splits the vermouth three ways — dry, bianco and sweet at 15 ml each — against the fino, for a rounder 'perfect' build.",
+   "garnish": "Orange zest twist.",
+   "id": "diffords-perfect-bamboo",
+   "ingredients": [
+    "45 ml Fino Sherry",
+    "15 ml Dry Vermouth",
+    "15 ml Bianco Vermouth",
+    "15 ml Sweet Vermouth",
+    "1 Dash Orange Bitters"
+   ],
+   "method": "Stir all ingredients with ice. Fine strain into a chilled coupe.",
+   "name": "Bamboo (Difford's 'Perfect' Recipe)",
+   "source": "Difford's Guide — Bamboo (Difford's 'Perfect' recipe)"
+  },
+  {
+   "diff": "Craddock's printed original: half sherry, a quarter French vermouth and a quarter Italian vermouth, with no bitters at all.",
+   "garnish": "Toasted almonds served alongside.",
+   "id": "savoy-1930-bamboo",
+   "ingredients": [
+    "45 ml Fino Sherry",
+    "22.5 ml Dry Vermouth",
+    "22.5 ml Sweet Vermouth"
+   ],
+   "method": "Stir all ingredients with ice. Fine strain into a chilled coupe.",
+   "name": "Bamboo (Savoy, 1930)",
+   "source": "Difford's Guide — Bamboo (Savoy's 1930 Recipe), adapted from Harry Craddock, The Savoy Cocktail Book (1930)"
+  }
+ ],
+ "adonis": [
+  {
+   "diff": "Builds the sherry up with a manzanilla top-up and swaps the sweet vermouth for amber ambrato vermouth, equal parts with the fino.",
+   "garnish": "Lemon zest twist.",
+   "glass": "martini",
+   "id": "bronze-adonis",
+   "ingredients": [
+    "45 ml Fino Sherry",
+    "15 ml Manzanilla Sherry",
+    "45 ml Ambrato Vermouth",
+    "2 Dashes Orange Bitters"
+   ],
+   "method": "Stir all ingredients with ice. Strain into a chilled glass.",
+   "name": "Bronze Adonis",
+   "source": "Difford's Guide — Bronze Adonis (2016)"
+  }
+ ],
+ "painkiller": [
+  {
+   "diff": "The official numbered strength scale: the juices and coconut stay at the No. 2 ratio while the Pusser's rises to 3 ounces.",
+   "garnish": "Freshly grated nutmeg, an orange slice and a cherry.",
+   "id": "painkiller-no-3",
+   "ingredients": [
+    "90 ml Pusser's Rum",
+    "120 ml Pineapple Juice",
+    "30 ml Orange Juice",
+    "30 ml Cream of Coconut"
+   ],
+   "method": "Shake all ingredients vigorously with ice. Pour into a large glass filled with crushed ice and grate fresh nutmeg over the top.",
+   "name": "Painkiller No. 3",
+   "source": "Pusser's Rum — official Painkiller numbering (2, 3 or 4 = ounces of rum), Soggy Dollar Bar, Jost Van Dyke"
+  },
+  {
+   "diff": "The strongest official serve: 4 ounces of Pusser's against the same 4:1:1 juice, coconut and orange base.",
+   "garnish": "Freshly grated nutmeg, an orange slice and a cherry.",
+   "id": "painkiller-no-4",
+   "ingredients": [
+    "120 ml Pusser's Rum",
+    "120 ml Pineapple Juice",
+    "30 ml Orange Juice",
+    "30 ml Cream of Coconut"
+   ],
+   "method": "Shake all ingredients vigorously with ice. Pour into a large glass filled with crushed ice and grate fresh nutmeg over the top.",
+   "name": "Painkiller No. 4",
+   "source": "Pusser's Rum — official Painkiller numbering (2, 3 or 4 = ounces of rum), Soggy Dollar Bar, Jost Van Dyke"
+  }
+ ],
+ "navy-grog": [
+  {
+   "diff": "Vic's rival version drops the honey mix and soda, sweetening instead with demerara syrup and pimento dram for a spicier grog.",
+   "garnish": "A mint sprig, a squeezed lime half and a rock candy stick.",
+   "ice": "crushed",
+   "id": "trader-vics-navy-grog",
+   "ingredients": [
+    "30 ml Light White Rum",
+    "30 ml Dark Jamaican Rum",
+    "30 ml Demerara Rum",
+    "22.5 ml Lime Juice",
+    "22.5 ml White Grapefruit Juice",
+    "7.5 ml Demerara Syrup",
+    "7.5 ml Pimento Dram"
+   ],
+   "method": "Shake all ingredients with ice. Strain over crushed ice and serve with a rock candy stick to stir.",
+   "name": "Navy Grog (Trader Vic's)",
+   "source": "Trader Vic's Navy Grog, as adapted in Smuggler's Cove (Martin Cate, 2016)"
+  },
+  {
+   "diff": "Beachbum Berry's own recreation of Trader Vic's Navy Grog, cut down to two rums with simple syrup and pimento dram.",
+   "garnish": "A lime wedge and a mint sprig.",
+   "glass": "rocks",
+   "ice": "crushed",
+   "id": "ancient-mariner",
+   "ingredients": [
+    "30 ml Demerara Rum",
+    "30 ml Dark Jamaican Rum",
+    "22.5 ml Lime Juice",
+    "15 ml White Grapefruit Juice",
+    "15 ml Simple Syrup",
+    "7.5 ml Pimento Dram"
+   ],
+   "method": "Shake all ingredients with ice. Strain over crushed ice in a double Old Fashioned glass.",
+   "name": "Ancient Mariner",
+   "source": "Jeff 'Beachbum' Berry & Annene Kaye, Beachbum Berry's Grog Log (1998) — created while trying to recreate Trader Vic's Navy Grog"
+  }
+ ],
+ "blue-hawaiian": [
+  {
+   "diff": "Harry Yee's 1957 original that the Blue Hawaiian descends from: rum and vodka with sour mix, and no cream of coconut at all.",
+   "garnish": "A pineapple wedge and a maraschino cherry.",
+   "ice": "cubes",
+   "id": "blue-hawaii",
+   "ingredients": [
+    "20 ml Light White Rum",
+    "20 ml Vodka",
+    "15 ml Blue Curaçao",
+    "90 ml Pineapple Juice",
+    "30 ml Sweet and Sour Mix"
+   ],
+   "method": "Shake all ingredients with ice. Pour into a hurricane glass with the ice.",
+   "name": "Blue Hawaii",
+   "source": "Harry Yee, Hilton Hawaiian Village, Waikiki, 1957 — created for Bols blue curaçao; spec via the Blue Hawaii (cocktail) reference entry"
+  }
+ ],
+ "caesar": [
+  {
+   "diff": "Mott's Mexican-flavoured Caesar: tequila replaces the vodka and orange juice joins the Clamato for a bright sangrita-style build.",
+   "garnish": "A lime wedge.",
+   "id": "caesar-sangrita",
+   "ingredients": [
+    "30 ml Tequila",
+    "45 ml Orange Juice",
+    "90 ml Clamato",
+    "2 Dashes Hot Sauce",
+    "3 Dashes Salt and Pepper"
+   ],
+   "method": "Rim a glass with a Caesar rimmer, fill it with ice, and add all the ingredients. Stir well to mix.",
+   "name": "Caesar Sangrita",
+   "source": "Mott's Clamato recipe, published by Canadian Living (National Caesar Day series)"
+  }
+ ],
+ "carajillo": [
+  {
+   "diff": "The original Spanish serve the Mexican iced version descends from: hot espresso corrected with brandy, drunk straight from a small glass.",
+   "garnish": "A strip of lemon peel (optional).",
+   "glass": "irish",
+   "ice": "none",
+   "id": "spanish-carajillo",
+   "ingredients": [
+    "45 ml Hot Espresso",
+    "30 ml Brandy de Jerez",
+    "5 ml Sugar"
+   ],
+   "method": "Brew the espresso into a warmed small glass and stir in the sugar until it dissolves. Add the brandy and serve at once, while hot.",
+   "name": "Spanish Carajillo",
+   "source": "Amigo Foods — Carajillo: Spanish original (brandy de Jerez, served hot) vs. Mexican Licor 43 version"
+  },
+  {
+   "diff": "Valencia's flamed carajillo: the rum is burned with sugar, cinnamon, lemon peel and coffee beans before the coffee goes in.",
+   "garnish": "The cinnamon stick and lemon peel from the flaming.",
+   "glass": "irish",
+   "ice": "none",
+   "id": "cremaet",
+   "ingredients": [
+    "45 ml Aged Rum",
+    "60 ml Hot Espresso",
+    "5 ml Sugar",
+    "1 Cinnamon Stick",
+    "1 Strip Lemon Peel",
+    "3 Coffee Beans"
+   ],
+   "method": "Warm the rum in a small heatproof glass with the sugar, cinnamon, lemon peel and coffee beans, then set it alight and let the flame burn briefly. Pour in the hot espresso to extinguish and serve at once.",
+   "name": "Cremaet (Carajillo Quemado)",
+   "source": "Amigo Foods / Valencian tradition — cremaet, the flamed carajillo that finishes the esmorzaret"
+  }
+ ],
+ "michelada": [
+  {
+   "diff": "The plain original the michelada builds on: lager, lime and salt only — no Clamato, no sauces, no heat.",
+   "garnish": "A lime wedge.",
+   "ice": "none",
+   "id": "chelada",
+   "ingredients": [
+    "355 ml Mexican Lager",
+    "30 ml Lime Juice",
+    "1 Pinch Salt"
+   ],
+   "method": "Rim a frosted glass with salt and add the lime juice and salt. Pour the cold beer in slowly down the side and serve at once.",
+   "name": "Chelada",
+   "source": "Amigo Foods — Michelada vs. Chelada comparison (chelada = lager + lime + salt); Craft Beering, authentic chelada preparation"
+  },
+  {
+   "diff": "The dark, savoury style with no tomato or Clamato at all: the sauces alone — Worcestershire, Maggi, soy and hot sauce — season the beer.",
+   "garnish": "A lime wedge.",
+   "id": "michelada-cubana",
+   "ingredients": [
+    "355 ml Dark Mexican Lager",
+    "30 ml Lime Juice",
+    "2.5 ml Worcestershire Sauce",
+    "2.5 ml Maggi Seasoning",
+    "2.5 ml Soy Sauce",
+    "1 Bar Spoon Hot Sauce"
+   ],
+   "method": "Rim a frosted glass with salt, fill it halfway with ice, and add the lime juice and sauces. Stir to combine, then pour the beer in slowly down the side.",
+   "name": "Michelada Cubana",
+   "source": "LCBO recipe, via Silent H's michelada guide — Michelada Cubana (Worcestershire, Maggi and soy; no Clamato or tomato); Rick Bayless's similar published recipe"
+  }
+ ],
+ "pimms-cup": [
+  {
+   "diff": "The ginger version: ginger ale takes over the whole top, replacing the lemonade for a darker, spicier cup.",
+   "garnish": "A mint sprig bouquet, with orange, lemon and cucumber slices and strawberries in the glass.",
+   "id": "pimms-rangoon",
+   "ingredients": [
+    "45 ml Pimm's No. 1",
+    "135 ml Ginger Ale"
+   ],
+   "method": "Pour the Pimm's into a glass half filled with ice, add sliced fruit and cucumber, and fill the glass with more ice. Top with the ginger ale and stir briefly.",
+   "name": "Pimm's Rangoon",
+   "source": "Classic Pimm's Cup variation (Pimm's Rangoon: substitute ginger ale) — via Tom Macy, Social Hour (PDT alumnus), and standard Pimm's references"
+  },
+  {
+   "diff": "The celebratory build: Champagne replaces both soft drinks as the top, keeping the fruit and cucumber garnish.",
+   "garnish": "A mint sprig bouquet, with orange, lemon and cucumber slices and strawberries in the glass.",
+   "id": "pimms-royal-cup",
+   "ingredients": [
+    "45 ml Pimm's No. 1",
+    "135 ml Champagne"
+   ],
+   "method": "Pour the Pimm's into a glass half filled with ice, add sliced fruit and cucumber, and fill the glass with more ice. Top with the Champagne and stir briefly.",
+   "name": "Pimm's Royal Cup",
+   "source": "Classic Pimm's Cup variation (Pimm's Royal: substitute Champagne for the soda) — via Tom Macy, Social Hour"
+  }
+ ],
+ "tinto-de-verano": [
+  {
+   "diff": "The white-wine version (also called pitlingorri): a crisp Spanish white such as Verdejo or Albariño in place of the red, at the same equal-parts ratio.",
+   "garnish": "Lemon wedge.",
+   "id": "blanco-de-verano",
+   "ingredients": [
+    "180 ml White Wine",
+    "180 ml Lemon-Lime Soda"
+   ],
+   "method": "Add the white wine and soda to a glass filled halfway with ice. Stir gently and serve.",
+   "name": "Blanco de Verano",
+   "source": "Wine Spectator — 'You can also make a blanco version of the cocktail with white wine' (Albariño or Verdejo recommended)"
+  }
+ ],
+ "chilcano": [
+  {
+   "diff": "Peru's most popular fruit chilcano: passion fruit pulp joins the pisco and the lime is cut back to let its sharp tropical tang lead.",
+   "garnish": "Lime wheel.",
+   "id": "chilcano-de-maracuya",
+   "ingredients": [
+    "60 ml Pisco",
+    "30 ml Passion Fruit Pulp",
+    "7.5 ml Lime Juice",
+    "2 Dashes Angostura Bitters",
+    "Top up Ginger Ale"
+   ],
+   "method": "Add the pisco, passion fruit pulp, lime juice and bitters to a highball glass, fill with ice, and top with ginger ale. Stir briefly to combine.",
+   "name": "Chilcano de Maracuyá",
+   "source": "Amigo Foods — Chilcano guide: 'Chilcano de maracuyá — the most popular variation in Peru' (2 oz pisco, 1 oz passion fruit pulp, 1/4 oz lime, ginger ale, bitters)"
+  }
+ ],
+ "saketini": [
+  {
+   "diff": "Nobu Berkeley's numbered variant: umeshu plum sake deepens the sake and a measure of cranberry juice turns it salmon-pink.",
+   "garnish": "Orange zest twist.",
+   "id": "saketini-no-3",
+   "ingredients": [
+    "45 ml Vodka",
+    "20 ml Sake",
+    "10 ml Umeshu Plum Sake",
+    "15 ml Cranberry Juice"
+   ],
+   "method": "Stir all ingredients with ice. Strain into a chilled martini glass.",
+   "name": "Saketini No. 3",
+   "source": "Difford's Guide — Saketini No. 3, adapted from a recipe discovered in 2007 at Nobu Berkeley, London"
+  }
+ ],
+ "shirley-temple": [
+  {
+   "diff": "The grown-up version: vodka and cherry liqueur are shaken with the grenadine and a touch of lemon before the ginger ale goes in.",
+   "garnish": "A lemon slice and a maraschino cherry.",
+   "glass": "collins",
+   "id": "dirty-shirley",
+   "ingredients": [
+    "30 ml Vodka",
+    "10 ml Cherry Liqueur",
+    "5 ml Grenadine",
+    "7.5 ml Lemon Juice",
+    "120 ml Ginger Ale"
+   ],
+   "method": "Shake the vodka, cherry liqueur, grenadine and lemon juice with ice. Pour into an ice-filled glass, top with the ginger ale and stir briefly.",
+   "name": "Dirty Shirley",
+   "source": "Difford's Guide — Dirty Shirley (spec via Difford's Guide recipe)"
+  },
+  {
+   "diff": "The Shirley Temple's cola counterpart, named for the singing cowboy: cola replaces the ginger ale over the same grenadine.",
+   "garnish": "Maraschino cherries.",
+   "id": "roy-rogers",
+   "ingredients": [
+    "180 ml Cola",
+    "15 ml Grenadine"
+   ],
+   "method": "Fill a tall glass with ice and add the grenadine. Pour in the cola, stir gently once and serve immediately.",
+   "name": "Roy Rogers",
+   "source": "A Couple Cooks — Roy Rogers: 'similar to a Shirley Temple, but uses cola instead of ginger ale'; Difford's Guide lists both among its non-alcoholic classics"
+  }
+ ],
+ "bellini": [
+  {
+   "diff": "Strawberry purée replaces the white peach — the Bellini in red.",
+   "garnish": "None.",
+   "id": "rossini",
+   "ingredients": [
+    "100 ml Prosecco",
+    "50 ml Strawberry Puree"
+   ],
+   "method": "Pour the strawberry puree into a mixing glass with ice, add the Prosecco, stir gently and pour into a chilled flute glass.",
+   "name": "Rossini",
+   "source": "IBA — Bellini family variations (Rossini)"
+  },
+  {
+   "diff": "Fresh mandarin juice replaces the peach purée.",
+   "garnish": "None.",
+   "id": "puccini",
+   "ingredients": [
+    "100 ml Prosecco",
+    "50 ml Fresh Mandarin Juice"
+   ],
+   "method": "Pour the mandarin juice into a mixing glass with ice, add the Prosecco, stir gently and pour into a chilled flute glass.",
+   "name": "Puccini",
+   "source": "IBA — Bellini family variations (Puccini)"
+  },
+  {
+   "diff": "Pomegranate juice replaces the peach purée — drier and jewel-red.",
+   "garnish": "None.",
+   "id": "tintoretto",
+   "ingredients": [
+    "100 ml Prosecco",
+    "50 ml Pomegranate Juice"
+   ],
+   "method": "Pour the pomegranate juice into a mixing glass with ice, add the Prosecco, stir gently and pour into a chilled flute glass.",
+   "name": "Tintoretto",
+   "source": "IBA — Bellini family variations (Tintoretto)"
+  }
+ ],
+ "black-russian": [
+  {
+   "diff": "Fresh cream floated on top — the Black Russian, softened.",
+   "float": "Fresh Cream",
+   "garnish": "None.",
+   "glass": "rocks",
+   "ice": "cubes",
+   "id": "white-russian",
+   "ingredients": [
+    "50 ml Vodka",
+    "20 ml Coffee Liqueur",
+    "30 ml Fresh Cream"
+   ],
+   "method": "Pour vodka and coffee liqueur over ice in a rocks glass and stir gently. Float the fresh cream on top.",
+   "name": "White Russian",
+   "source": "Difford's Guide — White Russian"
+  },
+  {
+   "diff": "Irish cream joins the vodka and coffee liqueur, shaken into a dessert drink.",
+   "garnish": "Garnish with grated chocolate.",
+   "id": "mudslide",
+   "ingredients": [
+    "30 ml Vodka",
+    "30 ml Coffee Liqueur",
+    "30 ml Irish Cream Liqueur"
+   ],
+   "method": "Shake all ingredients with ice and strain into a rocks glass filled with fresh ice.",
+   "name": "Mudslide",
+   "source": "Difford's Guide — Mudslide"
+  },
+  {
+   "diff": "A White Russian lengthened and fizzed with a cola top.",
+   "garnish": "None.",
+   "id": "colorado-bulldog",
+   "ingredients": [
+    "45 ml Vodka",
+    "22.5 ml Coffee Liqueur",
+    "22.5 ml Fresh Cream",
+    "60 ml Cola"
+   ],
+   "method": "Shake the vodka, coffee liqueur and cream with ice and strain into an ice-filled glass. Top with cola.",
+   "name": "Colorado Bulldog",
+   "source": "Difford's Guide — Colorado Bulldog"
+  }
+ ],
+ "bloody-mary": [
+  {
+   "diff": "Gin replaces vodka — the Bloody Mary with botanicals.",
+   "garnish": "Garnish with a celery stick.",
+   "glass": "collins",
+   "id": "red-snapper",
+   "ingredients": [
+    "60 ml Gin",
+    "120 ml Tomato Juice",
+    "15 ml Fresh Lemon Juice",
+    "7.5 ml Sugar Syrup",
+    "4 dashes Worcestershire Sauce",
+    "Tabasco, Celery Salt, Pepper (Up to taste)"
+   ],
+   "method": "Roll all ingredients with ice in a shaker to mix without frothing, then strain into an ice-filled glass.",
+   "name": "Red Snapper",
+   "source": "Difford's Guide — Red Snapper"
+  },
+  {
+   "diff": "Tequila replaces vodka — the Bloody Mary, Mexican style.",
+   "garnish": "Garnish with a celery stick and a lime wedge.",
+   "glass": "collins",
+   "id": "bloody-maria",
+   "ingredients": [
+    "45 ml Tequila",
+    "90 ml Tomato Juice",
+    "15 ml Fresh Lemon Juice",
+    "2 dashes Worcestershire Sauce",
+    "Tabasco, Celery Salt, Pepper (Up to taste)"
+   ],
+   "method": "Roll all ingredients with ice in a shaker, then strain into an ice-filled glass.",
+   "name": "Bloody Maria",
+   "source": "Difford's Guide — Bloody Maria"
+  },
+  {
+   "id": "caesar",
+   "name": "Caesar",
+   "seeAlso": "caesar",
+   "diff": "Clamato — tomato with clam broth — replaces the plain tomato juice: Canada's answer to the Bloody Mary.",
+   "source": "Difford's Guide — Caesar (Walter Chell, Calgary Inn, 1969)"
+  }
+ ],
+ "caipirinha": [
+  {
+   "diff": "Vodka replaces cachaça — cleaner and less rustic.",
+   "garnish": "None.",
+   "id": "caipiroska",
+   "ingredients": [
+    "60 ml Vodka",
+    "1 Lime cut into small wedges",
+    "4 Teaspoons White Cane Sugar"
+   ],
+   "method": "Muddle the lime wedges and sugar gently in a double old fashioned glass. Fill with cracked ice, add the vodka and stir gently.",
+   "name": "Caipiroska",
+   "source": "IBA — Caipirinha variations; Difford's Guide — Caipirovska"
+  },
+  {
+   "diff": "Rum replaces cachaça — a Caipirinha built like a rustic Daiquiri.",
+   "garnish": "None.",
+   "id": "caipirissima",
+   "ingredients": [
+    "60 ml White Rum",
+    "1 Lime cut into small wedges",
+    "4 Teaspoons White Cane Sugar"
+   ],
+   "method": "Muddle the lime wedges and sugar gently in a double old fashioned glass. Fill with cracked ice, add the rum and stir gently.",
+   "name": "Caipirissima",
+   "source": "IBA — Caipirinha variations; Difford's Guide — Caipirissima"
+  }
+ ],
+ "corpse-reviver-2": [
+  {
+   "diff": "The Savoy's other reviver — a stirred, spirit-forward cognac and apple brandy drink instead of the shaken gin sour.",
+   "garnish": "None.",
+   "id": "corpse-reviver-1",
+   "ingredients": [
+    "45 ml Cognac",
+    "22.5 ml Calvados",
+    "22.5 ml Sweet Vermouth"
+   ],
+   "method": "Stir all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Corpse Reviver #1",
+   "source": "The Savoy Cocktail Book, Harry Craddock, 1930 — Corpse Reviver No. 1"
+  },
+  {
+   "diff": "Blue curaçao swaps in for Cointreau — the No. 2, turned vivid blue as a deliberate joke.",
+   "garnish": "Garnish with a lemon twist.",
+   "id": "corpse-reviver-blue",
+   "ingredients": [
+    "22.5 ml Gin",
+    "22.5 ml Blue Curacao",
+    "22.5 ml Lillet Blanc",
+    "22.5 ml Fresh Lemon Juice",
+    "1 dash Absinthe"
+   ],
+   "method": "Shake all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Corpse Reviver No. Blue",
+   "source": "Jacob Briars, 2007 — Corpse Reviver No. Blue (via Difford's Guide)"
+  }
+ ],
+ "cosmopolitan": [
+  {
+   "diff": "White cranberry juice and elderflower liqueur replace the red cranberry and Cointreau — pale and floral.",
+   "garnish": "Garnish with an edible orchid flower.",
+   "id": "white-cosmopolitan",
+   "ingredients": [
+    "60 ml Vodka",
+    "30 ml Elderflower Liqueur",
+    "30 ml White Cranberry Juice",
+    "15 ml Fresh Lime Juice"
+   ],
+   "method": "Shake all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "White Cosmopolitan",
+   "source": "Xavier Herit, Daniel, New York — White Cosmopolitan"
+  },
+  {
+   "diff": "Blackcurrant vodka replaces the citron vodka — the Cosmo's berry-dark sibling of the 1990s.",
+   "garnish": "Garnish with a flamed orange zest twist.",
+   "id": "metropolitan",
+   "ingredients": [
+    "40 ml Blackcurrant Vodka",
+    "20 ml Triple Sec",
+    "30 ml Cranberry Juice",
+    "15 ml Fresh Lime Juice"
+   ],
+   "method": "Shake all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Metropolitan",
+   "source": "Chuck Coggins, Marion's Continental, New York, 1993 (via Difford's Guide — Metropolitan)"
+  }
+ ],
+ "french-75": [
+  {
+   "diff": "Vodka replaces gin in the Champagne-topped sour.",
+   "garnish": "None.",
+   "id": "french-76",
+   "ingredients": [
+    "30 ml Vodka",
+    "15 ml Fresh Lemon Juice",
+    "7.5 ml Sugar Syrup",
+    "1 dash Angostura Bitters",
+    "60 ml Champagne"
+   ],
+   "method": "Shake the vodka, lemon juice, syrup and bitters with ice and strain into a Champagne flute. Top with Champagne and stir gently.",
+   "name": "French 76",
+   "source": "Difford's Guide — French 76"
+  },
+  {
+   "diff": "Elderflower liqueur replaces both the gin and the syrup — a floral, gin-free French 75.",
+   "garnish": "Garnish with a lemon zest twist.",
+   "id": "french-77",
+   "ingredients": [
+    "30 ml Elderflower Liqueur",
+    "10 ml Fresh Lemon Juice",
+    "90 ml Champagne"
+   ],
+   "method": "Pour the elderflower liqueur and lemon juice into a chilled flute and top with Champagne.",
+   "name": "French 77",
+   "source": "Difford's Guide — French 77 (Simon Difford, 2006)"
+  },
+  {
+   "diff": "Bourbon replaces gin, served long over ice — the heaviest of the French artillery family.",
+   "garnish": "Garnish with a lemon zest twist.",
+   "glass": "collins",
+   "ice": "cubes",
+   "id": "french-95",
+   "ingredients": [
+    "45 ml Bourbon Whiskey",
+    "30 ml Fresh Lemon Juice",
+    "15 ml Sugar Syrup",
+    "75 ml Champagne"
+   ],
+   "method": "Shake the bourbon, lemon juice and syrup with ice and strain into an ice-filled Collins glass. Top with Champagne and stir gently.",
+   "name": "French 95",
+   "source": "Difford's Guide — French 95 (Stanley M. Jones, Jones Complete Barguide, 1977)"
+  }
+ ],
+ "grasshopper": [
+  {
+   "diff": "Vodka replaces the cream — a clear, stronger, emerald version of the Grasshopper.",
+   "garnish": "None.",
+   "id": "flying-grasshopper",
+   "ingredients": [
+    "30 ml Vodka",
+    "22.5 ml Creme de Menthe (Green)",
+    "22.5 ml Creme de Cacao (White)"
+   ],
+   "method": "Stir all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Flying Grasshopper",
+   "source": "Difford's Guide — Flying Grasshopper (Stanley M. Jones, Jones Complete Barguide, 1977)"
+  }
+ ],
+ "hemingway-special": [
+  {
+   "diff": "El Floridita's own serve — a double measure of rum, barely a whisper of maraschino, blended frozen as Hemingway drank it.",
+   "garnish": "None.",
+   "glass": "hurricane",
+   "ice": "crushed",
+   "id": "papa-doble",
+   "ingredients": [
+    "90 ml White Rum",
+    "30 ml Grapefruit Juice",
+    "15 ml Fresh Lime Juice",
+    "5 ml Maraschino Luxardo"
+   ],
+   "method": "Blend all ingredients with crushed ice for a few seconds and pour unstrained into the glass.",
+   "name": "Papa Doble",
+   "source": "Difford's Guide — Daiquiri Hemingway (El Floridita's recipe)"
+  }
+ ],
+ "irish-coffee": [
+  {
+   "diff": "The 1952 San Francisco serve — two sugar cubes, a lighter hand with the whiskey, and lightly whipped cream floated to a collar.",
+   "garnish": "None.",
+   "id": "buena-vista-irish-coffee",
+   "ingredients": [
+    "40 ml Irish Whiskey",
+    "120 ml Hot Coffee",
+    "2 Sugar Cubes",
+    "45 ml Fresh Cream (lightly whipped)"
+   ],
+   "method": "Dissolve the sugar cubes in the hot coffee in a preheated Irish coffee glass, add the whiskey and stir. Float the lightly whipped cream over the back of a spoon so it sits as a collar on top.",
+   "name": "Buena Vista Irish Coffee",
+   "source": "The Buena Vista Cafe, San Francisco, 1952"
+  }
+ ],
+ "kir": [
+  {
+   "diff": "Champagne replaces the still white wine — the Kir in evening dress.",
+   "garnish": "None.",
+   "glass": "flute",
+   "id": "kir-royale",
+   "ingredients": [
+    "10 ml Creme de Cassis",
+    "90 ml Champagne"
+   ],
+   "method": "Pour the crème de cassis into a flute and top up gently with chilled Champagne.",
+   "name": "Kir Royale",
+   "source": "Difford's Guide — Kir Royale"
+  },
+  {
+   "diff": "Raspberry liqueur replaces the cassis over Champagne — brighter and redder than the Royale.",
+   "garnish": "Garnish with fresh raspberries.",
+   "glass": "flute",
+   "id": "kir-imperial",
+   "ingredients": [
+    "10 ml Raspberry Liqueur",
+    "90 ml Champagne"
+   ],
+   "method": "Pour the raspberry liqueur into a flute and top up gently with chilled Champagne.",
+   "name": "Kir Impérial",
+   "source": "Difford's Guide — Kir Impérial"
+  }
+ ],
+ "long-island-iced-tea": [
+  {
+   "diff": "Cranberry juice replaces the cola top — pinker and tarter than the Long Island.",
+   "garnish": "Garnish with a lemon slice.",
+   "id": "long-beach-iced-tea",
+   "ingredients": [
+    "15 ml Vodka",
+    "15 ml Tequila",
+    "15 ml White Rum",
+    "15 ml Gin",
+    "15 ml Cointreau",
+    "25 ml Lemon Juice",
+    "30 ml Simple Syrup",
+    "60 ml Cranberry Juice"
+   ],
+   "method": "Add all ingredients into a highball glass filled with ice and stir gently.",
+   "name": "Long Beach Iced Tea",
+   "source": "Difford's Guide — Long Beach Iced Tea"
+  },
+  {
+   "diff": "Melon liqueur replaces the Cointreau and lemon-lime soda replaces the cola — the green Long Island.",
+   "garnish": "Garnish with a lemon slice.",
+   "id": "tokyo-tea",
+   "ingredients": [
+    "15 ml Vodka",
+    "15 ml Tequila",
+    "15 ml White Rum",
+    "15 ml Gin",
+    "15 ml Melon Liqueur",
+    "25 ml Lemon Juice",
+    "30 ml Simple Syrup",
+    "Top with Lemon-Lime Soda"
+   ],
+   "method": "Add all ingredients except the soda into a highball glass filled with ice, stir gently and top with lemon-lime soda.",
+   "name": "Tokyo Tea",
+   "source": "Difford's Guide — Tokyo Iced Tea"
+  },
+  {
+   "diff": "Blue curaçao replaces the Cointreau and lemon-lime soda replaces the cola — the electric-blue Long Island.",
+   "garnish": "Garnish with a lemon slice and a cherry.",
+   "id": "adios-motherfucker",
+   "ingredients": [
+    "15 ml Vodka",
+    "15 ml Tequila",
+    "15 ml White Rum",
+    "15 ml Gin",
+    "15 ml Blue Curacao",
+    "25 ml Lemon Juice",
+    "30 ml Simple Syrup",
+    "Top with Lemon-Lime Soda"
+   ],
+   "method": "Add all ingredients except the soda into a highball glass filled with ice, stir gently and top with lemon-lime soda.",
+   "name": "Adios Motherfucker",
+   "source": "Difford's Guide — Adios Motherfucker (AMF)"
+  }
+ ],
+ "mai-tai": [
+  {
+   "diff": "Bourbon replaces the rums in Trader Vic's own Mai Tai template — 'kiss kiss' in Hawaiian.",
+   "garnish": "Garnish with a pineapple wedge, a maraschino cherry and mint sprigs.",
+   "ice": "crushed",
+   "id": "honi-honi",
+   "ingredients": [
+    "50 ml Bourbon Whiskey",
+    "15 ml Fresh Lime Juice",
+    "10 ml Orange Curacao",
+    "10 ml Orgeat Syrup (Almond)",
+    "5 ml Sugar Syrup"
+   ],
+   "method": "Shake all ingredients with ice and fine strain into a chilled double rocks glass filled with crushed ice.",
+   "name": "Honi Honi",
+   "source": "Trader Vic's Bartender's Guide, Victor Bergeron, 1972 (via Difford's Guide — Honi Honi)"
+  }
+ ],
+ "margarita": [
+  {
+   "id": "tommys-margarita",
+   "name": "Tommy's Margarita",
+   "seeAlso": "tommys-margarita",
+   "diff": "Agave syrup replaces the orange liqueur and the salt rim goes — a leaner, agave-forward build.",
+   "source": "IBA / Difford's Guide — Tommy's Margarita (Julio Bermejo, Tommy's Mexican Restaurant, San Francisco)"
+  },
+  {
+   "id": "grand-margarita",
+   "name": "Grand Margarita",
+   "seeAlso": "grand-margarita",
+   "diff": "Grand Marnier takes the triple sec's place — the same skeleton in a richer, cognac-based orange register.",
+   "source": "IBA official recipe — Grand Margarita"
+  },
+  {
+   "diff": "Reposado tequila and Grand Marnier upgrade both halves of the Margarita — the 1980s top-shelf serve.",
+   "garnish": "Half salt rim (Optional) and a lime wedge.",
+   "id": "cadillac-margarita",
+   "ingredients": [
+    "45 ml Reposado Tequila",
+    "30 ml Grand Marnier",
+    "22.5 ml Fresh Lime Juice"
+   ],
+   "method": "Shake all ingredients with ice and fine strain into a chilled cocktail glass.",
+   "name": "Cadillac Margarita",
+   "source": "Difford's Guide — Cadillac Margarita (AKA Grand Margarita)"
+  }
+ ],
+ "mimosa": [
+  {
+   "diff": "Two parts Champagne to one part orange juice — the drier London original of 1921 that predates the Mimosa.",
+   "garnish": "Garnish with an orange zest twist.",
+   "id": "bucks-fizz",
+   "ingredients": [
+    "100 ml Champagne",
+    "50 ml Freshly Squeezed Orange Juice"
+   ],
+   "method": "Pour half the Champagne into a chilled flute, add the orange juice, then top with the rest of the Champagne.",
+   "name": "Buck's Fizz",
+   "source": "Difford's Guide — Buck's Fizz (Buck's Club, London, 1921)"
+  },
+  {
+   "diff": "A measure of Grand Marnier enriches the equal-parts Mimosa.",
+   "garnish": "Garnish with an orange twist.",
+   "id": "grand-mimosa",
+   "ingredients": [
+    "75 ml Freshly Squeezed Orange Juice",
+    "75 ml Prosecco",
+    "10 ml Grand Marnier"
+   ],
+   "method": "Pour the orange juice and Grand Marnier into a flute and top gently with the sparkling wine. Stir gently.",
+   "name": "Grand Mimosa",
+   "source": "Difford's Guide — Grand Mimosa"
+  }
+ ],
+ "mint-julep": [
+  {
+   "diff": "The pre-bourbon original — equal parts cognac and peach brandy over the mint, from Jerry Thomas's 1887 guide.",
+   "garnish": "Garnish with mint sprigs.",
+   "id": "georgia-mint-julep",
+   "ingredients": [
+    "45 ml Cognac",
+    "45 ml Peach Brandy",
+    "1 tsp Powdered Sugar",
+    "2 tsp Water",
+    "12 fresh Mint sprigs"
+   ],
+   "method": "Dissolve the sugar in the water in a julep cup, add the mint without crushing it, then the cognac and peach brandy. Fill with shaved ice and stir until the cup frosts.",
+   "name": "Georgia Mint Julep",
+   "source": "Jerry Thomas, The Bar-Tender's Guide, 1887 — The Real Georgia Mint Julep"
+  }
+ ],
+ "mojito": [
+  {
+   "diff": "Gold rum and demerara sugar replace the white rum and white sugar — darker, richer, dirtier.",
+   "garnish": "Garnish with a sprig of mint.",
+   "ice": "crushed",
+   "id": "dirty-mojito",
+   "ingredients": [
+    "50 ml Gold Rum",
+    "20 ml Fresh Lime Juice",
+    "6 pcs Mint Sprigs",
+    "2 tsp Demerara Sugar",
+    "Soda Water"
+   ],
+   "method": "Muddle the mint gently with the demerara sugar and lime juice, add the rum and fill the glass with crushed ice. Churn with a bar spoon, top with soda water and stir gently.",
+   "name": "Dirty Mojito",
+   "source": "Difford's Guide — Dirty Mojito"
+  },
+  {
+   "diff": "Champagne replaces the soda water — the Mojito topped with fizz instead.",
+   "garnish": "Garnish with a bouquet of mint sprigs.",
+   "glass": "collins",
+   "ice": "crushed",
+   "id": "royal-mojito",
+   "ingredients": [
+    "60 ml Light Gold Rum",
+    "15 ml Fresh Lime Juice",
+    "10 ml Sugar Syrup",
+    "14 fresh Mint Leaves",
+    "Top with Champagne"
+   ],
+   "method": "Add the rum, lime juice, syrup and mint to a Collins glass two-thirds filled with crushed ice and churn with a bar spoon. Fill with more crushed ice and top with Champagne.",
+   "name": "Royal Mojito",
+   "source": "Difford's Guide — Royal Mojito"
+  }
+ ],
+ "moscow-mule": [
+  {
+   "diff": "Bourbon replaces vodka — vanilla and oak against the ginger heat.",
+   "garnish": "Garnish with a lime slice.",
+   "id": "kentucky-mule",
+   "ingredients": [
+    "45 ml Bourbon Whiskey",
+    "120 ml Ginger Beer",
+    "10 ml Fresh Lime Juice"
+   ],
+   "method": "Combine the bourbon and ginger beer in a mule cup filled with ice, add the lime juice and stir gently.",
+   "name": "Kentucky Mule",
+   "source": "Difford's Guide — Kentucky Mule"
+  },
+  {
+   "diff": "Tequila replaces vodka — agave earthiness under the ginger beer.",
+   "garnish": "Garnish with a lime slice.",
+   "id": "mexican-mule",
+   "ingredients": [
+    "45 ml Tequila",
+    "120 ml Ginger Beer",
+    "10 ml Fresh Lime Juice"
+   ],
+   "method": "Combine the tequila and ginger beer in a mule cup filled with ice, add the lime juice and stir gently.",
+   "name": "Mexican Mule",
+   "source": "Difford's Guide — Mexican Mule"
+  },
+  {
+   "diff": "Gin replaces vodka — juniper and botanicals in the copper mug, also called a Gin-Gin Mule.",
+   "garnish": "Garnish with a lime slice.",
+   "id": "london-mule",
+   "ingredients": [
+    "45 ml Gin",
+    "120 ml Ginger Beer",
+    "10 ml Fresh Lime Juice"
+   ],
+   "method": "Combine the gin and ginger beer in a mule cup filled with ice, add the lime juice and stir gently.",
+   "name": "London Mule",
+   "source": "Difford's Guide — London Mule"
+  }
+ ],
+ "pina-colada": [
+  {
+   "diff": "Vodka replaces the rum — the Piña Colada with a cleaner finish, from the tiki-era Hawaiian resorts.",
+   "garnish": "Garnish with a slice of pineapple and a cocktail cherry.",
+   "glass": "hurricane",
+   "id": "chi-chi",
+   "ingredients": [
+    "45 ml Vodka",
+    "30 ml Coconut Cream",
+    "90 ml Fresh Pineapple Juice"
+   ],
+   "method": "Blend all the ingredients with ice in an electric blender, pour into a hurricane glass and serve with straws.",
+   "name": "Chi Chi",
+   "source": "Difford's Guide — Chi Chi"
+  },
+  {
+   "id": "blue-hawaiian",
+   "name": "Blue Hawaiian",
+   "seeAlso": "blue-hawaiian",
+   "diff": "Blue curaçao colours the pour and vodka joins the rum — the Piña Colada turned electric blue.",
+   "source": "Difford's Guide — Blue Hawaiian (Harry Yee, Hilton Hawaiian Village, Waikiki, 1957)"
+  }
+ ],
+ "pisco-sour": [
+  {
+   "diff": "Passion fruit joins the sour — Peru's most popular Pisco Sour variation, tropical and tart under the same foam.",
+   "garnish": "Few drops of Angostura bitters on the foam.",
+   "glass": "coupe",
+   "id": "maracuya-sour",
+   "ingredients": [
+    "60 ml Pisco",
+    "30 ml Passion Fruit Puree",
+    "15 ml Fresh Lime Juice",
+    "15 ml Simple Syrup",
+    "1 Raw Egg White"
+   ],
+   "method": "Shake all ingredients first without ice, then with ice, and strain into a chilled coupe glass.",
+   "name": "Maracuyá Sour",
+   "source": "Eat Peru — Maracuyá Sour (Peruvian standard variation)"
+  }
+ ],
+ "sea-breeze": [
+  {
+   "diff": "Pineapple juice replaces the grapefruit — the Sea Breeze gone tropical, also called a Hawaiian Sea Breeze.",
+   "garnish": "Garnish with a lime wedge.",
+   "id": "bay-breeze",
+   "ingredients": [
+    "40 ml Vodka",
+    "90 ml Cranberry Juice",
+    "30 ml Pineapple Juice"
+   ],
+   "method": "Build all ingredients in a highball glass filled with ice.",
+   "name": "Bay Breeze",
+   "source": "Difford's Guide — Bay Breeze"
+  },
+  {
+   "diff": "Orange juice replaces the grapefruit — the third sister of the vodka-cranberry family.",
+   "garnish": "Garnish with an orange slice.",
+   "id": "madras",
+   "ingredients": [
+    "40 ml Vodka",
+    "90 ml Cranberry Juice",
+    "45 ml Fresh Orange Juice"
+   ],
+   "method": "Build all ingredients in a highball glass filled with ice.",
+   "name": "Madras",
+   "source": "Difford's Guide — Madras"
+  }
+ ],
+ "sex-on-the-beach": [
+  {
+   "diff": "The Sex on the Beach with the orange juice dropped — just vodka, peach schnapps and cranberry.",
+   "garnish": "Garnish with a lime wedge.",
+   "id": "woo-woo",
+   "ingredients": [
+    "30 ml Vodka",
+    "15 ml Peach Schnapps",
+    "70 ml Cranberry Juice"
+   ],
+   "method": "Build all ingredients in a highball glass filled with ice and stir gently.",
+   "name": "Woo Woo",
+   "source": "Difford's Guide — Woo Woo"
+  }
+ ],
+ "singapore-sling": [
+  {
+   "diff": "The dry ancestor of the Singapore Sling — kirsch and lemon lengthened with soda, no pineapple, no grenadine.",
+   "garnish": "Garnish with an orange slice and a maraschino cherry.",
+   "glass": "collins",
+   "id": "straits-sling",
+   "ingredients": [
+    "60 ml Gin",
+    "15 ml DOM Benedictine",
+    "15 ml Kirschwasser",
+    "30 ml Fresh Lemon Juice",
+    "2 dashes Orange Bitters",
+    "2 dashes Angostura Bitters",
+    "Top with Soda Water"
+   ],
+   "method": "Shake all ingredients except the soda with ice and strain into an ice-filled Collins glass while pouring in the soda.",
+   "name": "Straits Sling",
+   "source": "Difford's Guide — Straits Sling (Robert Vermeire, Cocktails and How to Mix Them, 1922)"
+  }
+ ],
+ "tequila-sunrise": [
+  {
+   "diff": "The 1930s Arizona Biltmore original — crème de cassis sunk through tequila, lime and soda, decades before orange juice and grenadine.",
+   "garnish": "Garnish with a lime wheel.",
+   "id": "original-tequila-sunrise",
+   "ingredients": [
+    "60 ml Tequila",
+    "22.5 ml Creme de Cassis",
+    "22.5 ml Fresh Lime Juice",
+    "90 ml Soda Water"
+   ],
+   "method": "Build the tequila and lime juice in a highball glass filled with ice, top with soda, then pour the crème de cassis in slowly so it sinks to the bottom. Do not stir.",
+   "name": "Original Tequila Sunrise",
+   "source": "Gene Sulit, Arizona Biltmore Hotel, late 1930s (via Difford's Guide — Tequila Sunrise history)"
+  }
+ ],
+ "vesper": [
+  {
+   "diff": "Absinthe replaces the Lillet Blanc — Bond's serve turned herbal and faintly green.",
+   "garnish": "Garnish with a lemon zest twist.",
+   "id": "green-vesper",
+   "ingredients": [
+    "60 ml Gin",
+    "20 ml Vodka",
+    "10 ml Absinthe"
+   ],
+   "method": "Shake all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Green Vesper",
+   "source": "Difford's Guide — Green Vesper"
+  }
+ ],
+ "zombie": [
+  {
+   "id": "jet-pilot",
+   "name": "Jet Pilot",
+   "seeAlso": "jet-pilot",
+   "diff": "The Zombie's rum-and-spice frame, tightened — falernum and Angostura in, a darker test flight.",
+   "source": "Beachbum Berry, Sippin' Safari — Jet Pilot (The Luau, Beverly Hills, 1958); Difford's Guide"
+  }
+ ],
+ "bees-knees": [
+  {
+   "id": "gold-rush",
+   "name": "Gold Rush",
+   "seeAlso": "gold-rush",
+   "diff": "Bourbon takes the gin's place, honey and lemon unchanged — the Bee's Knees re-voiced in whiskey.",
+   "source": "Difford's Guide — Gold Rush (T.J. Siegel, Milk & Honey, New York, 2001)"
+  }
+ ],
+ "dark-n-stormy": [
+  {
+   "diff": "Adds fresh lime juice, rich sugar syrup and Angostura bitters to the two-ingredient IBA build, and shakes before topping with ginger beer.",
+   "garnish": "Garnish with a lime wedge.",
+   "id": "dark-n-stormy-diffords-recipe",
+   "ingredients": [
+    "50 ml Goslings Black Seal Rum",
+    "20 ml Fresh Lime Juice",
+    "10 ml Sugar Syrup",
+    "2 Dashes Angostura Bitters",
+    "Top up with Ginger Beer"
+   ],
+   "method": "Shake the first four ingredients with ice and strain into an ice-filled highball glass. Top with ginger beer and stir briefly.",
+   "name": "Dark 'N' Stormy (Difford's Recipe)",
+   "source": "Difford's Guide, Dark 'N' Stormy (Difford's recipe)"
+  }
+ ],
+ "espresso-martini": [
+  {
+   "diff": "Replaces the coffee liqueur and sugar syrup with salted caramel syrup, vanilla bitters and a pinch of saline solution.",
+   "garnish": "Garnish with a salted caramel candy pegged to the rim.",
+   "id": "salted-caramel-espresso-martini",
+   "ingredients": [
+    "50 ml Vodka",
+    "30 ml Espresso Coffee (hot)",
+    "15 ml Salted Caramel Syrup",
+    "8 Drops Vanilla Bitters",
+    "3 Drops Saline Solution"
+   ],
+   "method": "Shake all ingredients hard with ice. Fine strain into a chilled martini glass and express an orange zest twist over the drink, then discard.",
+   "name": "Salted Caramel Espresso Martini",
+   "source": "Difford's Guide, Salted Caramel Espresso Martini, created by Simon Difford, October 2025"
+  }
+ ],
+ "french-martini": [
+  {
+   "diff": "Swaps the vodka base for VSOP cognac, giving a deeper, caramelised pineapple character.",
+   "garnish": "Garnish with a raspberry.",
+   "id": "very-french-martini",
+   "ingredients": [
+    "45 ml Cognac VSOP",
+    "15 ml Black Raspberry Liqueur",
+    "45 ml Fresh Pineapple Juice"
+   ],
+   "method": "Shake all ingredients with ice. Fine strain into a chilled martini glass.",
+   "name": "Very French Martini",
+   "source": "Difford's Guide, Very French Martini, created by Simon Difford (recipe also printed in Good Food magazine, March 2018)"
+  }
+ ],
+ "gin-basil-smash": [
+  {
+   "diff": "Muddles fresh cucumber in with the basil and serves the drink over ice in a rocks glass.",
+   "garnish": "Garnish with a cucumber slice and a basil leaf.",
+   "glass": "rocks",
+   "ice": "cubes",
+   "id": "cucumber-basil-smash",
+   "ingredients": [
+    "45 ml Gin",
+    "22.5 ml Fresh Lemon Juice",
+    "22.5 ml Sugar Syrup",
+    "3 pcs Cucumber Slices",
+    "5 pcs Basil Leaves"
+   ],
+   "method": "Muddle the cucumber and basil with the syrup in a shaker, add the gin and lemon juice and shake with ice. Strain into a rocks glass filled with ice.",
+   "name": "Cucumber Basil Smash",
+   "source": "Hendrick's Gin official recipe, The Hendrick's Cucumber Basil Smash (DuJour / Hendrick's Gin)"
+  }
+ ],
+ "jungle-bird": [
+  {
+   "diff": "The original Kuala Lumpur Hilton serve: far more pineapple juice and no lime juice or sugar syrup.",
+   "garnish": "Garnish with a cherry, orange and lemon slices and an orchid.",
+   "glass": "hurricane",
+   "id": "jungle-bird-original-1978",
+   "ingredients": [
+    "45 ml Dark Rum",
+    "22.5 ml Campari",
+    "120 ml Pineapple Juice"
+   ],
+   "method": "Mix all ingredients with cracked ice in a shaker or blender and pour into a chilled hurricane glass. Serve with a straw.",
+   "name": "Jungle Bird (Original 1978)",
+   "source": "John J. Poister, The New American Bartender's Guide (1989), documenting Jeffrey Ong's 1978 original; as summarised by Difford's Guide, Jungle Bird"
+  }
+ ],
+ "naked-and-famous": [
+  {
+   "diff": "Swaps the yellow Chartreuse for green Chartreuse and the Aperol for maraschino liqueur, keeping mezcal and lime in equal parts.",
+   "garnish": "Serve without garnish.",
+   "id": "ultima-palabra",
+   "ingredients": [
+    "22.5 ml Mezcal",
+    "22.5 ml Green Chartreuse",
+    "22.5 ml Maraschino Liqueur",
+    "22.5 ml Fresh Lime Juice"
+   ],
+   "method": "Shake all ingredients with ice. Fine strain into a chilled coupe glass.",
+   "name": "La Última Palabra",
+   "source": "Phil Ward, Death & Co, New York, c.2008; Difford's Guide, La Última Palabra"
+  }
+ ],
+ "new-york-sour": [
+  {
+   "diff": "Uses rye whiskey and always includes egg white, dry-shaken for foam, with the red wine drizzled over the top.",
+   "float": "Red Wine",
+   "garnish": "Garnish with an orange zest twist.",
+   "id": "greenwich-sour",
+   "ingredients": [
+    "45 ml Rye Whiskey",
+    "22.5 ml Fresh Lemon Juice",
+    "10 ml Sugar Syrup",
+    "1 Dash Angostura Bitters",
+    "15 ml Egg White"
+   ],
+   "method": "Shake all ingredients except the wine with ice, strain back into the shaker and dry shake without ice. Strain into an ice-filled rocks glass and drizzle the red wine around the surface.",
+   "name": "Greenwich Sour",
+   "source": "Difford's Guide, Greenwich Sour, associated with Employees Only, Manhattan (opened 2004); Speakeasy by Jason Kosmas and Dushan Zaric (2010)"
+  }
+ ],
+ "paper-plane": [
+  {
+   "diff": "Sam Ross's original 2007 formula used Campari instead of Aperol, before he switched to the less bitter aperitivo.",
+   "garnish": "Garnish with a miniature paper plane pegged to the rim.",
+   "id": "paper-plane-original-campari",
+   "ingredients": [
+    "22.5 ml Bourbon Whiskey",
+    "22.5 ml Campari",
+    "22.5 ml Amaro Nonino",
+    "22.5 ml Fresh Lemon Juice"
+   ],
+   "method": "Shake all ingredients with ice. Fine strain into a chilled coupe glass.",
+   "name": "Paper Plane (Original Campari Version)",
+   "source": "Difford's Guide, Paper Plane (history: created 2007 by Sam Ross for The Violet Hour, Chicago, originally with Campari)"
+  }
+ ],
+ "penicillin": [
+  {
+   "diff": "Shakes the peated whisky into the drink instead of floating it, and adds ginger liqueur and a touch of Amaro Montenegro.",
+   "garnish": "Mist with peated whisky and garnish with skewered crystallised ginger.",
+   "id": "phenoxy-penicillin",
+   "ingredients": [
+    "30 ml Blended Scotch Whisky",
+    "20 ml Peated Single Malt Whisky",
+    "20 ml Fresh Lemon Juice",
+    "15 ml Ginger Liqueur",
+    "15 ml Honey Syrup",
+    "5 ml Amaro Montenegro"
+   ],
+   "method": "Shake all ingredients with ice. Strain into a chilled rocks glass filled with ice, preferably over a large cube.",
+   "name": "Phenoxy Penicillin",
+   "source": "Difford's Guide, Phenoxy Penicillin, created by Simon Difford at the Clocktower, Rye, May 2023"
+  }
+ ],
+ "porn-star-martini": [
+  {
+   "diff": "Replaces the vanilla vodka with a smoky pineapple vodka, keeping the passion fruit and the champagne shot on the side.",
+   "garnish": "Float half a passion fruit on the drink.",
+   "id": "smoky-pina-porn-star-martini",
+   "ingredients": [
+    "45 ml Smoky Pineapple Vodka",
+    "15 ml Passion Fruit Liqueur",
+    "15 ml Fresh Lime Juice",
+    "10 ml Vanilla Syrup",
+    "1.5 pcs Passion Fruit",
+    "60 ml Brut Champagne (to serve on the side)"
+   ],
+   "method": "Scoop the flesh and seeds of the passion fruit into a shaker, add the other ingredients except the champagne and shake with ice. Fine strain into a chilled coupe and serve the champagne separately in a chilled shot glass.",
+   "name": "Smoky Piña Porn Star Martini",
+   "source": "Difford's Guide, Smoky Piña Porn Star Martini, created by Simon Difford, December 2024"
+  }
+ ],
+ "south-side": [
+  {
+   "diff": "The original long form of the drink: split lemon and lime juice, served tall and topped with soda water.",
+   "garnish": "Garnish with a mint sprig bouquet.",
+   "glass": "highball",
+   "id": "south-side-fizz",
+   "ingredients": [
+    "60 ml Gin",
+    "12.5 ml Fresh Lemon Juice",
+    "10 ml Fresh Lime Juice",
+    "15 ml Sugar Syrup",
+    "7 pcs Mint Leaves",
+    "75 ml Soda Water"
+   ],
+   "method": "Shake the first five ingredients with ice and fine strain into a chilled highball glass. Top with soda water and stir briefly.",
+   "name": "South Side Fizz",
+   "source": "Difford's Guide, South Side Fizz; Hugo Ensslin, Recipes for Mixed Drinks (1916)"
+  },
+  {
+   "diff": "Tops the straight-up South Side with champagne instead of soda water.",
+   "garnish": "Garnish with a mint sprig.",
+   "id": "southside-royale",
+   "ingredients": [
+    "60 ml Gin",
+    "30 ml Fresh Lime Juice",
+    "15 ml Sugar Syrup",
+    "6 pcs Mint Leaves",
+    "Top up with Champagne"
+   ],
+   "method": "Shake all ingredients except the champagne with ice and double strain into a chilled coupe glass. Top with champagne.",
+   "name": "Southside Royale",
+   "source": "Difford's Guide Cocktails, The Bartender's Bible, 10th edition (Southside Royale), via Gin Foundry"
+  }
+ ],
+ "spritz": [
+  {
+   "diff": "Replaces the Aperol with elderflower liqueur and adds fresh mint leaves.",
+   "garnish": "Garnish with a lime wheel and a mint sprig.",
+   "id": "hugo-spritz",
+   "ingredients": [
+    "40 ml Elderflower Liqueur",
+    "60 ml Prosecco",
+    "60 ml Soda Water",
+    "8 pcs Mint Leaves"
+   ],
+   "method": "Build all ingredients into a wine glass filled with ice. Stir gently.",
+   "name": "Hugo Spritz",
+   "source": "Difford's Guide, Hugo Spritz, created by Roland Gruber in Naturno, South Tyrol, June 2005"
+  },
+  {
+   "diff": "Replaces the Aperol with the more bitter, higher-strength Campari, as noted in the IBA Spritz recipe itself.",
+   "garnish": "Garnish with a slice of orange.",
+   "id": "campari-spritz",
+   "ingredients": [
+    "90 ml Prosecco",
+    "60 ml Campari",
+    "Splash of Soda Water"
+   ],
+   "method": "Build all ingredients into a wine glass filled with ice. Stir gently.",
+   "name": "Campari Spritz",
+   "source": "IBA Official Cocktails, Spritz (note: versions use Campari, Cynar or Select instead of Aperol); Difford's Guide, Spritz recipes"
+  },
+  {
+   "diff": "The original Venetian serve, replacing Aperol with Select aperitivo and garnishing with a green olive.",
+   "garnish": "Garnish with a green olive.",
+   "id": "select-spritz",
+   "ingredients": [
+    "90 ml Prosecco",
+    "60 ml Select Aperitivo",
+    "Splash of Soda Water"
+   ],
+   "method": "Build all ingredients into a wine glass filled with ice. Stir gently.",
+   "name": "Select Spritz (Spritz Veneziano)",
+   "source": "IBA Official Cocktails, Spritz (note on Select version); Difford's Guide, Spritz Recipes: Venice 3:2:1 and Variations"
+  }
+ ],
+ "suffering-bastard": [
+  {
+   "diff": "Joe Scialom's stronger second version, adding rum to the gin and brandy base.",
+   "garnish": "Garnish with a mint sprig and an orange slice.",
+   "id": "dying-bastard",
+   "ingredients": [
+    "30 ml Brandy",
+    "30 ml Gin",
+    "30 ml Rum",
+    "15 ml Fresh Lime Juice",
+    "1 Dash Angostura Bitters",
+    "30 ml Ginger Ale"
+   ],
+   "method": "Shake all ingredients except the ginger ale with ice and pour unstrained into a collins glass. Top with the ginger ale and stir gently.",
+   "name": "Dying Bastard",
+   "source": "Joe Scialom, Shepheard's Hotel, Cairo; from Scialom's private papers in Beachbum Berry Remixed by Jeff Berry (2010)"
+  },
+  {
+   "diff": "Scialom's strongest version, splitting the base four ways between cognac, gin, white rum and bourbon.",
+   "garnish": "Garnish with a lime wedge.",
+   "id": "dead-bastard",
+   "ingredients": [
+    "15 ml Cognac",
+    "15 ml Gin",
+    "15 ml White Rum",
+    "15 ml Bourbon Whiskey",
+    "15 ml Fresh Lime Juice",
+    "2 Dashes Angostura Bitters",
+    "90 ml Ginger Beer"
+   ],
+   "method": "Shake all ingredients except the ginger beer with ice. Strain into a collins glass filled with ice and top with the ginger beer.",
+   "name": "Dead Bastard",
+   "source": "Joe Scialom, Shepheard's Hotel, Cairo; Beachbum Berry Remixed by Jeff Berry (2010), recipe as published by Cocktail Society, Dead Bastard"
+  }
+ ],
+ "tommys-margarita": [
+  {
+   "diff": "Replaces the tequila with mezcal for a smoky Tommy's, keeping the lime and agave syrup and no orange liqueur.",
+   "garnish": "Garnish with a lime wheel.",
+   "id": "tommys-mezcal-margarita",
+   "ingredients": [
+    "60 ml Mezcal",
+    "30 ml Fresh Lime Juice",
+    "15 ml Agave Syrup"
+   ],
+   "method": "Shake all ingredients with ice. Strain into a chilled rocks glass filled with ice.",
+   "name": "Tommy's Mezcal Margarita",
+   "source": "Difford's Guide, Tommy's Mezcal Margarita (20 Best Mezcal Cocktails)"
+  },
+  {
+   "diff": "Splits the base between blanco tequila and a splash of mezcal rather than swapping the base outright.",
+   "garnish": "Garnish with a lime wedge.",
+   "id": "smoky-tommys-margarita",
+   "ingredients": [
+    "40 ml Blanco Tequila",
+    "10 ml Mezcal",
+    "30 ml Fresh Lime Juice",
+    "15 ml Agave Syrup"
+   ],
+   "method": "Shake all ingredients with ice. Strain into a chilled rocks glass filled with ice.",
+   "name": "Smoky Tommy's Margarita",
+   "source": "Difford's Guide, Smoky Tommy's Margarita, creator Stelios Papadopoulos, Barro Negro, Athens, 2011 (creator's original recipe as quoted by Difford's Guide)"
+  }
+ ],
+ "trinidad-sour": [
+  {
+   "diff": "Takes the Trinidad Sour's Angostura-as-base idea into a Piña Colada frame with pineapple, coconut and overproof rum.",
+   "garnish": "Garnish with freshly grated nutmeg and pineapple fronds.",
+   "glass": "goblet",
+   "ice": "crushed",
+   "id": "angostura-colada",
+   "ingredients": [
+    "45 ml Angostura Bitters",
+    "15 ml Overproof Rum",
+    "60 ml Pineapple Juice",
+    "30 ml Fresh Lime Juice",
+    "45 ml Cream of Coconut"
+   ],
+   "method": "Shake all ingredients with ice until well chilled. Strain into a goblet filled with crushed ice.",
+   "name": "Angostura Colada",
+   "source": "Zac Overman, created 2013 for tiki night at Fort Defiance, Brooklyn, inspired by Giuseppe González's Trinidad Sour; recipe via Liquor.com"
+  }
+ ],
+ "alexander": [
+  {
+   "diff": "Gin replaces the cognac — the original Alexander before brandy took over.",
+   "garnish": "Sprinkle fresh ground nutmeg on top.",
+   "id": "gin-alexander",
+   "ingredients": [
+    "30 ml Gin",
+    "30 ml Crème de Cacao (Brown)",
+    "30 ml Fresh Cream"
+   ],
+   "method": "Shake all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Gin Alexander",
+   "source": "Savoy Cocktail Book (Harry Craddock, 1930) — Alexander Cocktail; Difford's Guide — Gin Alexander"
+  },
+  {
+   "diff": "Coffee liqueur replaces the crème de cacao for a drier coffee finish.",
+   "garnish": "Sprinkle fresh ground nutmeg on top.",
+   "id": "coffee-alexander",
+   "ingredients": [
+    "30 ml Cognac",
+    "30 ml Coffee Liqueur",
+    "30 ml Fresh Cream"
+   ],
+   "method": "Shake all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Coffee Alexander",
+   "source": "Difford's Guide — Coffee Alexander"
+  }
+ ],
+ "americano": [
+  {
+   "diff": "Gin replaces the soda water — Count Negroni's stronger Americano.",
+   "id": "negroni",
+   "name": "Negroni",
+   "seeAlso": "negroni",
+   "source": "IBA lineage; Difford's Guide — Negroni history (Florence, 1919)"
+  },
+  {
+   "diff": "No soda at all — just Campari from Milan and sweet vermouth from Turin, the Americano's own parent.",
+   "garnish": "Orange slice.",
+   "id": "milano-torino",
+   "ingredients": [
+    "30 ml Bitter Campari",
+    "30 ml Sweet Red Vermouth"
+   ],
+   "method": "Stir both ingredients with ice in a rocks glass until chilled.",
+   "name": "Milano-Torino",
+   "source": "Difford's Guide — Milano-Torino (Mi-To)"
+  }
+ ],
+ "aviation": [
+  {
+   "diff": "Drops the maraschino and lets crème de violette carry the drink — violet-forward and paler.",
+   "garnish": "Lemon twist.",
+   "id": "blue-moon",
+   "ingredients": [
+    "45 ml Gin",
+    "22.5 ml Crème de Violette",
+    "22.5 ml Fresh Lemon Juice",
+    "5 ml Simple Syrup"
+   ],
+   "method": "Shake all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Blue Moon",
+   "source": "Difford's Guide — Blue Moon (Joel's Restaurant, New York, c.1910s)"
+  }
+ ],
+ "between-the-sheets": [
+  {
+   "diff": "Drops the rum and doubles down on cognac — the parent template of Between the Sheets.",
+   "id": "sidecar",
+   "name": "Sidecar",
+   "seeAlso": "sidecar",
+   "source": "Difford's Guide — Sidecar / Between the Sheets family (Harry MacElhone, Harry's New York Bar, 1920s)"
+  }
+ ],
+ "boulevardier": [
+  {
+   "diff": "Gin replaces the whiskey and the ratio evens out to equal parts.",
+   "id": "negroni",
+   "name": "Negroni",
+   "seeAlso": "negroni",
+   "source": "IBA lineage; Difford's Guide — Boulevardier as a whiskey Negroni (Erskine Gwynne, Paris, 1920s)"
+  },
+  {
+   "diff": "Rye and dry vermouth replace bourbon and sweet vermouth — the Boulevardier's drier sibling.",
+   "garnish": "Lemon twist.",
+   "id": "old-pal",
+   "ingredients": [
+    "45 ml Rye Whiskey",
+    "22.5 ml Dry Vermouth",
+    "22.5 ml Bitter Campari"
+   ],
+   "method": "Stir all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Old Pal",
+   "source": "Harry MacElhone, Barflies and Cocktails (1927), credited to William 'Sparrow' Robertson; Difford's Guide — Old Pal"
+  }
+ ],
+ "brandy-crusta": [
+  {
+   "diff": "Gin replaces the brandy in Jerry Thomas's crusta template, keeping the sugared rim and long peel.",
+   "garnish": "Sugar rim and a long lemon peel curled inside the glass.",
+   "id": "gin-crusta",
+   "ingredients": [
+    "52.5 ml Gin",
+    "7.5 ml Maraschino Luxardo",
+    "1 Bar Spoon Curaçao",
+    "15 ml Fresh Lemon Juice",
+    "1 Bar Spoon Simple Syrup",
+    "2 Dashes Aromatic Bitters"
+   ],
+   "method": "Stir all ingredients with ice and strain into a prepared sugar-rimmed slim cocktail glass lined with lemon peel.",
+   "name": "Gin Crusta",
+   "source": "Jerry Thomas, Bar-Tender's Guide (1862) — Crusta family (Brandy, Gin and Whiskey Crustas)"
+  }
+ ],
+ "clover-club": [
+  {
+   "diff": "Fresh mint is shaken in and used as garnish — the Clover Club with a green lift.",
+   "garnish": "Fresh mint leaf and raspberries.",
+   "id": "clover-leaf",
+   "ingredients": [
+    "45 ml Gin",
+    "15 ml Raspberry Syrup",
+    "15 ml Fresh Lemon Juice",
+    "Few Drops of Egg White",
+    "6 Fresh Mint Leaves"
+   ],
+   "method": "Shake all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Clover Leaf",
+   "source": "Difford's Guide — Clover Leaf Cocktail"
+  }
+ ],
+ "daiquiri": [
+  {
+   "diff": "No sugar; grapefruit juice and a maraschino lift replace it — Hemingway's Daiquiri at El Floridita.",
+   "id": "hemingway-special",
+   "name": "Hemingway Special",
+   "seeAlso": "hemingway-special",
+   "source": "IBA Contemporary Classics — Hemingway Special"
+  },
+  {
+   "diff": "Honey syrup and passion fruit join gold Jamaican rum in Don the Beachcomber's take.",
+   "id": "dons-special-daiquiri",
+   "name": "Don's Special Daiquiri",
+   "seeAlso": "dons-special-daiquiri",
+   "source": "IBA New Era — Don's Special Daiquiri (Don the Beachcomber)"
+  },
+  {
+   "diff": "Banana liqueur and fresh banana fruit round out the rum and lime.",
+   "garnish": "Banana slice.",
+   "ice": "crushed",
+   "id": "banana-daiquiri",
+   "ingredients": [
+    "60 ml White Rum",
+    "15 ml Banana Liqueur",
+    "15 ml Fresh Lime Juice",
+    "7.5 ml Simple Syrup",
+    "0.5 Fresh Banana"
+   ],
+   "method": "Blend all ingredients with crushed ice until smooth and pour into a chilled cocktail glass.",
+   "name": "Banana Daiquiri",
+   "source": "Difford's Guide — Banana Daiquiri"
+  }
+ ],
+ "dry-martini": [
+  {
+   "diff": "Olive brine clouds the drink and adds salt — the Martini gone savoury.",
+   "garnish": "Green olives.",
+   "id": "dirty-martini",
+   "ingredients": [
+    "60 ml Gin",
+    "10 ml Dry Vermouth",
+    "10 ml Olive Brine"
+   ],
+   "method": "Stir all ingredients with ice and strain into a chilled martini glass.",
+   "name": "Dirty Martini",
+   "source": "Difford's Guide — Dirty Martini"
+  },
+  {
+   "diff": "Identical build, defined only by its garnish — a pickled cocktail onion instead of olive or twist.",
+   "garnish": "Pickled cocktail onion.",
+   "id": "gibson",
+   "ingredients": [
+    "60 ml Gin",
+    "10 ml Dry Vermouth"
+   ],
+   "method": "Stir both ingredients with ice and strain into a chilled martini glass.",
+   "name": "Gibson",
+   "source": "Difford's Guide — Gibson (named for illustrator Charles Dana Gibson)"
+  },
+  {
+   "diff": "Vodka joins the gin and Lillet replaces the vermouth — Ian Fleming's Casino Royale Martini.",
+   "id": "vesper",
+   "name": "Vesper",
+   "seeAlso": "vesper",
+   "source": "IBA Contemporary Classics — Vesper (Ian Fleming, Casino Royale, 1953)"
+  }
+ ],
+ "gin-fizz": [
+  {
+   "diff": "Cream, egg white and orange flower water join, with a famously long shake.",
+   "id": "ramos-fizz",
+   "name": "Ramos Fizz",
+   "seeAlso": "ramos-fizz",
+   "source": "IBA Unforgettables — Ramos Fizz (Henry Ramos, New Orleans, 1888)"
+  },
+  {
+   "diff": "Egg white is shaken in for a silky foam cap — one of the classic fizz colour variants.",
+   "garnish": "Lemon zest.",
+   "glass": "highball",
+   "ice": "none",
+   "id": "silver-fizz",
+   "ingredients": [
+    "45 ml Gin",
+    "30 ml Fresh Lemon Juice",
+    "10 ml Simple Syrup",
+    "15 ml Egg White",
+    "Splash of Soda Water"
+   ],
+   "method": "Dry shake all ingredients except soda, then shake with ice. Strain into a highball glass and top with a splash of soda.",
+   "name": "Silver Fizz",
+   "source": "Jerry Thomas / Savoy Cocktail Book fizz family; Difford's Guide — Silver Fizz"
+  },
+  {
+   "diff": "Sloe gin replaces dry gin — berry-rich, lower in strength and ruby coloured.",
+   "garnish": "Lemon slice and a cherry.",
+   "glass": "highball",
+   "id": "sloe-gin-fizz",
+   "ingredients": [
+    "45 ml Sloe Gin",
+    "30 ml Fresh Lemon Juice",
+    "10 ml Simple Syrup",
+    "Splash of Soda Water"
+   ],
+   "method": "Shake all ingredients except soda with ice, strain into a highball glass over ice and top with soda.",
+   "name": "Sloe Gin Fizz",
+   "source": "Difford's Guide — Sloe Gin Fizz"
+  }
+ ],
+ "john-collins": [
+  {
+   "diff": "Old Tom gin replaces London dry — softer and lightly sweetened, the most famous Collins of all.",
+   "garnish": "Lemon slice and a maraschino cherry.",
+   "id": "tom-collins",
+   "ingredients": [
+    "45 ml Old Tom Gin",
+    "30 ml Fresh Lemon Juice",
+    "15 ml Simple Syrup",
+    "60 ml Soda Water"
+   ],
+   "method": "Build all ingredients in a highball glass filled with ice and stir gently.",
+   "name": "Tom Collins",
+   "source": "IBA John Collins note ('Use Old Tom Gin for Tom Collins'); Jerry Thomas, Bar-Tender's Guide (1876)"
+  },
+  {
+   "diff": "Bourbon replaces the gin for a longer, rounder Collins (also ordered as a Colonel Collins).",
+   "garnish": "Lemon slice and a maraschino cherry.",
+   "id": "whiskey-collins",
+   "ingredients": [
+    "45 ml Bourbon Whiskey",
+    "30 ml Fresh Lemon Juice",
+    "15 ml Simple Syrup",
+    "60 ml Soda Water"
+   ],
+   "method": "Build all ingredients in a highball glass filled with ice and stir gently.",
+   "name": "Whiskey Collins",
+   "source": "Difford's Guide — Whiskey Collins / Colonel Collins (Collins family)"
+  }
+ ],
+ "last-word": [
+  {
+   "diff": "Rye replaces gin and lemon replaces lime, keeping the equal-parts structure.",
+   "garnish": "N/A",
+   "id": "final-ward",
+   "ingredients": [
+    "22.5 ml Rye Whiskey",
+    "22.5 ml Green Chartreuse",
+    "22.5 ml Maraschino Luxardo",
+    "22.5 ml Fresh Lemon Juice"
+   ],
+   "method": "Shake all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Final Ward",
+   "source": "Death & Co — Final Ward (Phil Ward, 2007)"
+  },
+  {
+   "diff": "Mezcal and Aperol take over two of the four equal parts — the Last Word's smoky modern descendant.",
+   "id": "naked-and-famous",
+   "name": "Naked and Famous",
+   "seeAlso": "naked-and-famous",
+   "source": "IBA New Era — Naked and Famous (Joaquín Simó, Death & Co)"
+  },
+  {
+   "diff": "Mezcal replaces gin and an equal part of pineapple juice joins the four — 'Last Word' in Spanish.",
+   "garnish": "Thyme sprig.",
+   "glass": "coupe",
+   "id": "ultima-palabra",
+   "ingredients": [
+    "22.5 ml Mezcal",
+    "22.5 ml Green Chartreuse",
+    "22.5 ml Maraschino Luxardo",
+    "22.5 ml Fresh Pineapple Juice",
+    "22.5 ml Fresh Lime Juice"
+   ],
+   "method": "Shake all ingredients with ice and fine strain into a chilled coupe glass.",
+   "name": "Ultima Palabra",
+   "source": "Difford's Guide — Ultima Palabra (Simone De Luca, High Road House, London)"
+  }
+ ],
+ "manhattan": [
+  {
+   "diff": "Scotch whisky replaces the rye — the Manhattan in Scottish dress.",
+   "id": "rob-roy",
+   "name": "Rob Roy",
+   "seeAlso": "rob-roy",
+   "source": "IBA-era classic; Difford's Guide — Rob Roy (Waldorf Hotel, New York, 1894)"
+  },
+  {
+   "diff": "Averna amaro replaces the sweet vermouth entirely — darker and more bitter.",
+   "garnish": "Cocktail cherry.",
+   "id": "black-manhattan",
+   "ingredients": [
+    "60 ml Rye Whiskey",
+    "30 ml Averna",
+    "1 Dash Angostura Bitters",
+    "1 Dash Orange Bitters"
+   ],
+   "method": "Stir all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Black Manhattan",
+   "source": "Black Manhattan (Todd Smith, Bourbon & Branch, San Francisco, 2005); Difford's Guide Hall of Fame"
+  },
+  {
+   "diff": "Dry vermouth replaces sweet, with maraschino and Amer Picon in place of the bitters.",
+   "garnish": "Cocktail cherry.",
+   "id": "brooklyn",
+   "ingredients": [
+    "60 ml Rye Whiskey",
+    "22.5 ml Dry Vermouth",
+    "7.5 ml Maraschino Luxardo",
+    "7.5 ml Amer Picon"
+   ],
+   "method": "Stir all ingredients with ice and strain into a chilled cocktail glass.",
+   "name": "Brooklyn",
+   "source": "Jack Grohusko, Jack's Manual (1908); Savoy Cocktail Book (1930) — Brooklyn"
+  }
+ ],
+ "martinez": [
+  {
+   "diff": "Rye replaces the gin — the Martinez is widely read as the Manhattan's direct ancestor.",
+   "id": "manhattan",
+   "name": "Manhattan",
+   "seeAlso": "manhattan",
+   "source": "Difford's Guide — Martinez / Manhattan lineage"
+  },
+  {
+   "diff": "Green Chartreuse replaces the maraschino accent — the Martinez template jewelled up.",
+   "id": "bijou",
+   "name": "Bijou",
+   "seeAlso": "bijou",
+   "source": "IBA-era classic; Harry Johnson, Bartender's Manual (1900) — Bijou"
+  }
+ ],
+ "negroni": [
+  {
+   "diff": "Bourbon or rye replaces the gin — the Negroni's shape in whiskey.",
+   "id": "boulevardier",
+   "name": "Boulevardier",
+   "seeAlso": "boulevardier",
+   "source": "IBA Unforgettables — Boulevardier (Erskine Gwynne, Paris, 1920s)"
+  },
+  {
+   "diff": "Suze and Lillet Blanc replace Campari and sweet vermouth — paler and gentler.",
+   "garnish": "Grapefruit zest.",
+   "id": "white-negroni",
+   "ingredients": [
+    "30 ml Gin",
+    "30 ml Suze",
+    "30 ml Lillet Blanc"
+   ],
+   "method": "Stir all ingredients with ice and strain into a rocks glass over fresh ice.",
+   "name": "White Negroni",
+   "source": "Difford's Guide — White Negroni (Wayne Collins, 2001, VinExpo Bordeaux)"
+  },
+  {
+   "diff": "Prosecco replaces the gin — the 'mistaken' Negroni, lighter and sparkling.",
+   "garnish": "Orange slice.",
+   "id": "negroni-sbagliato",
+   "ingredients": [
+    "30 ml Bitter Campari",
+    "30 ml Sweet Red Vermouth",
+    "30 ml Prosecco"
+   ],
+   "method": "Build all ingredients in a rocks glass filled with ice and stir gently to keep the sparkle.",
+   "name": "Negroni Sbagliato",
+   "source": "Negroni Sbagliato (Mirko Stocchetto, Bar Basso, Milan, 1972); Campari Little Red Book"
+  }
+ ],
+ "old-fashioned": [
+  {
+   "diff": "Reposado tequila and mezcal replace the whiskey, agave syrup the sugar.",
+   "id": "oaxaca-old-fashioned",
+   "name": "Oaxaca Old Fashioned",
+   "seeAlso": "oaxaca-old-fashioned",
+   "source": "IBA New Era — Oaxaca Old Fashioned (Phil Ward, Death & Co, 2007)"
+  },
+  {
+   "diff": "Dashes of maraschino and absinthe 'improve' the whiskey cocktail — Jerry Thomas's 19th-century upgrade.",
+   "garnish": "Lemon zest twist.",
+   "id": "improved-whiskey-cocktail",
+   "ingredients": [
+    "30 ml Rye Whiskey",
+    "30 ml Bourbon Whiskey",
+    "5 ml Maraschino Luxardo",
+    "2.5 ml Absinthe",
+    "7.5 ml Gomme Syrup",
+    "1 Dash Boker's Bitters"
+   ],
+   "method": "Stir all ingredients with ice and strain into a rocks glass over a large ice cube.",
+   "name": "Improved Whiskey Cocktail",
+   "source": "Jerry Thomas, The Bar-Tender's Guide (1876) — Improved Whiskey Cocktail; Difford's Guide adaptation"
+  },
+  {
+   "diff": "Brandy replaces whiskey with muddled orange and cherry and a soda top — the Wisconsin supper-club standard.",
+   "garnish": "Orange slice and a maraschino cherry.",
+   "id": "brandy-old-fashioned",
+   "ingredients": [
+    "60 ml Brandy",
+    "1 Sugar Cube",
+    "2 Dashes Angostura Bitters",
+    "Splash of Soda Water",
+    "30 ml Lemon-Lime Soda"
+   ],
+   "method": "Muddle the sugar, bitters, soda splash, orange slice and cherry in a rocks glass. Add brandy and ice, stir, and top with lemon-lime soda.",
+   "name": "Brandy Old Fashioned",
+   "source": "Difford's Guide — Brandy Old Fashioned (Wisconsin style)"
+  }
+ ],
+ "rusty-nail": [
+  {
+   "diff": "Amaretto replaces Drambuie beside the Scotch — the other great two-ingredient Scotch after-dinner drink.",
+   "garnish": "N/A",
+   "id": "godfather",
+   "ingredients": [
+    "45 ml Scotch Whisky",
+    "25 ml Amaretto"
+   ],
+   "method": "Build both ingredients in a rocks glass filled with ice and stir gently.",
+   "name": "Godfather",
+   "source": "Difford's Guide — Godfather (1970s)"
+  },
+  {
+   "diff": "Bourbon replaces the Scotch — the Rusty Nail with an American accent.",
+   "garnish": "Lemon zest.",
+   "id": "rusty-bob",
+   "ingredients": [
+    "45 ml Bourbon Whiskey",
+    "25 ml Drambuie"
+   ],
+   "method": "Build both ingredients in a rocks glass filled with ice and stir gently.",
+   "name": "Rusty Bob",
+   "source": "Difford's Guide — Rusty Bob"
+  }
+ ],
+ "sazerac": [
+  {
+   "diff": "Rye whiskey replaces the cognac — the post-Civil War New Orleans standard noted in the IBA recipe itself.",
+   "garnish": "Lemon zest.",
+   "id": "rye-sazerac",
+   "ingredients": [
+    "50 ml Rye Whiskey",
+    "10 ml Absinthe",
+    "1 Sugar Cube",
+    "2 Dashes Peychaud's Bitters"
+   ],
+   "method": "Rinse a chilled rocks glass with absinthe and discard the excess. Stir the rye, sugar and bitters with ice, then strain into the prepared glass.",
+   "name": "Rye Sazerac",
+   "source": "IBA Unforgettables — Sazerac note (rye substituted cognac after the American Civil War)"
+  },
+  {
+   "diff": "Sweet vermouth and Bénédictine join the rye, Peychaud's and absinthe — a Sazerac crossed with a Manhattan, served up.",
+   "garnish": "Brandied cherries.",
+   "glass": "coupe",
+   "ice": "none",
+   "id": "la-louisiane",
+   "ingredients": [
+    "60 ml Rye Whiskey",
+    "22.5 ml Sweet Red Vermouth",
+    "22.5 ml Bénédictine",
+    "3 Dashes Absinthe",
+    "3 Dashes Peychaud's Bitters"
+   ],
+   "method": "Stir all ingredients with ice and strain into a chilled coupe glass.",
+   "name": "La Louisiane",
+   "source": "Stanley Clisby Arthur, Famous New Orleans Drinks and How to Mix 'Em (1937); The PDT Cocktail Book (Jim Meehan, 2011)"
+  }
+ ],
+ "sidecar": [
+  {
+   "diff": "Gin replaces the cognac — Harry MacElhone's own gin Sidecar.",
+   "id": "white-lady",
+   "name": "White Lady",
+   "seeAlso": "white-lady",
+   "source": "IBA Unforgettables — White Lady (Harry MacElhone, 1919)"
+  },
+  {
+   "diff": "White rum joins the cognac in the same Sidecar frame.",
+   "id": "between-the-sheets",
+   "name": "Between the Sheets",
+   "seeAlso": "between-the-sheets",
+   "source": "IBA Unforgettables — Between the Sheets (Harry's New York Bar, 1930s)"
+  },
+  {
+   "diff": "Maraschino and bitters join, with a sugared rim and long peel — the Sidecar's ornate ancestor.",
+   "id": "brandy-crusta",
+   "name": "Brandy Crusta",
+   "seeAlso": "brandy-crusta",
+   "source": "IBA Unforgettables — Brandy Crusta (Jerry Thomas lineage, 1850s New Orleans)"
+  }
+ ],
+ "stinger": [
+  {
+   "diff": "Vodka replaces the cognac — cleaner and colder, the Stinger's 1970s disco-era form.",
+   "garnish": "Optional mint leaf.",
+   "id": "vodka-stinger",
+   "ingredients": [
+    "50 ml Vodka",
+    "20 ml White Crème de Menthe"
+   ],
+   "method": "Stir both ingredients with ice and strain into a chilled martini glass.",
+   "name": "Vodka Stinger",
+   "source": "Difford's Guide — Vodka Stinger"
+  }
+ ],
+ "tuxedo": [
+  {
+   "diff": "An absinthe rinse and a leaner vermouth measure sharpen the Tuxedo — the version most modern bars serve.",
+   "garnish": "Cherry and lemon zest.",
+   "id": "tuxedo-no-2",
+   "ingredients": [
+    "60 ml Gin",
+    "15 ml Dry Vermouth",
+    "5 ml Maraschino Luxardo",
+    "2 Dashes Orange Bitters",
+    "1 Bar Spoon Absinthe"
+   ],
+   "method": "Rinse a chilled cocktail glass with absinthe and discard the excess. Stir the remaining ingredients with ice and strain into the prepared glass.",
+   "name": "Tuxedo No. 2",
+   "source": "Difford's Guide — Tuxedo No. 2 (after David Embury, The Fine Art of Mixing Drinks, 1948)"
+  }
+ ],
+ "vieux-carre": [
+  {
+   "diff": "Drops the cognac and Peychaud's-only build of the Vieux Carré for a rye-forward, up serve — New Orleans' other house classic.",
+   "garnish": "Brandied cherries.",
+   "glass": "coupe",
+   "ice": "none",
+   "id": "la-louisiane-vc",
+   "ingredients": [
+    "60 ml Rye Whiskey",
+    "22.5 ml Sweet Red Vermouth",
+    "22.5 ml Bénédictine",
+    "3 Dashes Absinthe",
+    "3 Dashes Peychaud's Bitters"
+   ],
+   "method": "Stir all ingredients with ice and strain into a chilled coupe glass.",
+   "name": "La Louisiane",
+   "source": "Stanley Clisby Arthur, Famous New Orleans Drinks and How to Mix 'Em (1937); The PDT Cocktail Book (Jim Meehan, 2011)"
+  }
+ ],
+ "whiskey-sour": [
+  {
+   "diff": "A red wine float crowns the sour — the Whiskey Sour's most famous variation.",
+   "id": "new-york-sour",
+   "name": "New York Sour",
+   "seeAlso": "new-york-sour",
+   "source": "IBA New Era — New York Sour"
+  },
+  {
+   "diff": "Egg white is shaken in for foam — a Whiskey Sour with a silky cap.",
+   "garnish": "Half orange slice and a maraschino cherry.",
+   "id": "boston-sour",
+   "ingredients": [
+    "45 ml Bourbon Whiskey",
+    "25 ml Fresh Lemon Juice",
+    "20 ml Sugar Syrup",
+    "15 ml Egg White"
+   ],
+   "method": "Dry shake all ingredients, then shake with ice and strain into a rocks glass over fresh ice.",
+   "name": "Boston Sour",
+   "source": "Difford's Guide — Boston Sour"
+  },
+  {
+   "diff": "Honey syrup replaces plain sugar syrup — the modern Whiskey Sour from Milk & Honey.",
+   "id": "gold-rush",
+   "name": "Gold Rush",
+   "seeAlso": "gold-rush",
+   "source": "IBA-era modern classic — Gold Rush (T.J. Siegel, Milk & Honey, 2000)"
+  }
+ ],
+ "white-lady": [
+  {
+   "diff": "Triple sec leaves; applejack, grenadine and egg white enter — the White Lady blushing pink.",
+   "garnish": "Maraschino cherry.",
+   "glass": "coupe",
+   "id": "pink-lady",
+   "ingredients": [
+    "45 ml Gin",
+    "15 ml Applejack",
+    "22.5 ml Fresh Lemon Juice",
+    "5 ml Grenadine Syrup",
+    "12.5 ml Simple Syrup",
+    "15 ml Egg White"
+   ],
+   "method": "Dry shake all ingredients, then shake with ice and fine strain into a chilled coupe glass.",
+   "name": "Pink Lady",
+   "source": "Difford's Guide — Pink Lady; Savoy Cocktail Book lineage (1930)"
+  },
+  {
+   "diff": "Cognac replaces the gin — the White Lady is MacElhone's gin take on his own Sidecar.",
+   "id": "sidecar",
+   "name": "Sidecar",
+   "seeAlso": "sidecar",
+   "source": "IBA Unforgettables — Sidecar / White Lady (Harry MacElhone)"
+  }
+ ]
+}

@@ -1,0 +1,407 @@
+[
+ {
+  "slug": "bellini",
+  "name": "Bellini",
+  "ingredients_raw": [
+   "100 ml Prosecco",
+   "50 ml White Peach Puree"
+  ],
+  "method": "Pour peach puree into the mixing glass with ice, add the Prosecco wine. Stir gently and pour in a chilled flute glass.",
+  "garnish": "N/A."
+ },
+ {
+  "slug": "black-russian",
+  "name": "Black Russian",
+  "ingredients_raw": [
+   "50 ml Vodka",
+   "20 ml Coffee Liqueur"
+  ],
+  "method": "Pour the ingredients into the old fashioned glass filled with ice cubes. Stir gently. strain ingredients into old fashioned glass filled with ice.",
+  "garnish": "N/A"
+ },
+ {
+  "slug": "bloody-mary",
+  "name": "Bloody Mary",
+  "ingredients_raw": [
+   "45 ml Vodka",
+   "90 ml Tomato Juice",
+   "15 ml Fresh Lemon Juice",
+   "2 dashes Worcestershire Sauce",
+   "Tabasco, Celery Salt, Pepper (Up to taste)"
+  ],
+  "method": "Stir gently all the ingredients in a mixing glass with ice, pour into rocks glass.",
+  "garnish": "Celery, lemon wedge (Optional)."
+ },
+ {
+  "slug": "caipirinha",
+  "name": "Caipirinha",
+  "ingredients_raw": [
+   "60 ml Cachaça",
+   "1 Lime cut into small wedges",
+   "4 Teaspoons White Cane Sugar"
+  ],
+  "method": "Place lime and sugar into a double old fashioned glass and muddle gently. Fill the glass with cracked ice and add Cachaça. Stir gently to involve ingredients.",
+  "garnish": "N/A"
+ },
+ {
+  "slug": "cardinale",
+  "name": "Cardinale",
+  "ingredients_raw": [
+   "40 ml Gin",
+   "20 ml Dry Vermouth",
+   "10 ml Bitter Campari"
+  ],
+  "method": "Pour all ingredients into mixing glass with ice cubes. Stir well. Strain into chilled cocktail glass.",
+  "garnish": "Garnish with a lemon zest."
+ },
+ {
+  "slug": "champagne-cocktail",
+  "name": "Champagne Cocktail",
+  "ingredients_raw": [
+   "90 ml Chilled Champagne",
+   "10 ml Cognac",
+   "2 dashes Angostura bitters",
+   "Few drops of Grand Marnier (optional)",
+   "1 sugar cube"
+  ],
+  "method": "Place the sugar cube with 2 dashes of bitters in a large Champagne glass, add the cognac. Pour gently chilled Champagne.",
+  "garnish": "Garnish with orange zest and maraschino cherry."
+ },
+ {
+  "slug": "corpse-reviver-2",
+  "name": "Corpse Reviver #2",
+  "ingredients_raw": [
+   "30 ml Gin",
+   "30 ml Cointreau",
+   "30 ml Lillet Blanc",
+   "30 ml Fresh Lemon Juice",
+   "1 dash Absinthe"
+  ],
+  "method": "Pour all ingredients into shaker with ice. Shake well and strain in chilled cocktail glass.",
+  "garnish": "Garnish with an orange zest."
+ },
+ {
+  "slug": "cosmopolitan",
+  "name": "Cosmopolitan",
+  "ingredients_raw": [
+   "40 ml Vodka Citron",
+   "15 ml Cointreau",
+   "15 ml Fresh Lime Juice",
+   "30 ml Cranberry Juice"
+  ],
+  "method": "Add all ingredients into cocktail shaker filled with ice. Shake well and strain into large cocktail glass.",
+  "garnish": "Garnish with lemon twist."
+ },
+ {
+  "slug": "cuba-libre",
+  "name": "Cuba Libre",
+  "ingredients_raw": [
+   "50 ml White Rum",
+   "120 ml Cola",
+   "10 ml Fresh Lime Juice"
+  ],
+  "method": "Build all ingredients in a highball glass filled with ice.",
+  "garnish": "Garnish with lime wedge."
+ },
+ {
+  "slug": "french-75",
+  "name": "French 75",
+  "ingredients_raw": [
+   "30 ml Gin",
+   "15 ml Fresh Lemon Juice",
+   "15 ml Sugar Syrup",
+   "60 ml Champagne"
+  ],
+  "method": "Pour all the ingredients, except Champagne, into a shaker. Shake well and strain into a Champagne flute. Top up with Champagne. Stir gently.",
+  "garnish": "N/A"
+ },
+ {
+  "slug": "french-connection",
+  "name": "French Connection",
+  "ingredients_raw": [
+   "35 ml Cognac",
+   "35 ml Amaretto"
+  ],
+  "method": "Pour all ingredients directly into old fashioned glass filled with ice cubes. Stir gently.",
+  "garnish": "N/A"
+ },
+ {
+  "slug": "garibaldi",
+  "name": "Garibaldi",
+  "ingredients_raw": [
+   "45 ml Bitter Campari",
+   "120 ml Freshly Squeezed Orange Juice"
+  ],
+  "method": "Build all ingredients in a highball glass filled with ice.",
+  "garnish": "Garnish with an orange wedge."
+ },
+ {
+  "slug": "grasshopper",
+  "name": "Grasshopper",
+  "ingredients_raw": [
+   "20 ml Crème de Cacao (White)",
+   "20 ml Crème de Menthe (Green)",
+   "20 ml Fresh Cream"
+  ],
+  "method": "Pour all ingredients into shaker filled with ice. Shake briskly for few seconds. Strain into chilled cocktail glass.",
+  "garnish": "N/A, optional mint leave."
+ },
+ {
+  "slug": "hemingway-special",
+  "name": "Hemingway Special",
+  "ingredients_raw": [
+   "60 ml Rum",
+   "40 ml Grapefruit Juice",
+   "15 ml Maraschino Luxardo",
+   "15 ml Fresh Lime"
+  ],
+  "method": "Pour all ingredients into a shaker with ice. Shake well and strain into a large cocktail glass.",
+  "garnish": "N/A"
+ },
+ {
+  "slug": "horses-neck",
+  "name": "Horse’s Neck",
+  "ingredients_raw": [
+   "40 ml Cognac",
+   "120 ml Ginger Ale",
+   "Dash of Angostura Bitters (optional)"
+  ],
+  "method": "Pour Cognac and ginger ale directly into highball glass with ice cubes. Stir gently. If preferred, add dashes of Angostura Bitter.",
+  "garnish": "Garnish with rind of one lemon spiral."
+ },
+ {
+  "slug": "irish-coffee",
+  "name": "Irish Coffee",
+  "ingredients_raw": [
+   "50 ml Irish Whiskey",
+   "120 ml Hot coffee",
+   "50 ml Fresh cream (Chilled)",
+   "1 teaspoon Sugar"
+  ],
+  "method": "Warm black coffee is poured into a preheated Irish coffee glass. Whiskey and at least one teaspoon of sugar is added and stirred until dissolved. Fresh thick chilled cream is carefully poured over the back of a spoon held just above the surface of the coffee. The layer of cream will float on the coffee without mixing. Plain sugar can be replaced with sugar syrup",
+  "garnish": "N/A"
+ },
+ {
+  "slug": "kir",
+  "name": "Kir",
+  "ingredients_raw": [
+   "90 ml Dry White Wine",
+   "10 ml Crème de Cassis"
+  ],
+  "method": "Pour Crème de Cassis into glass, top up with white wine.",
+  "garnish": "N/A"
+ },
+ {
+  "slug": "lemon-drop-martini",
+  "name": "Lemon Drop Martini",
+  "ingredients_raw": [
+   "30 ml Vodka",
+   "20 ml Triple Sec",
+   "15 ml Fresh Squeezed Lemon Juice"
+  ],
+  "method": "Pour all ingredients into a shaker with ice. Shake well and strain into a chilled cocktail glass.",
+  "garnish": "N/A"
+ },
+ {
+  "slug": "long-island-iced-tea",
+  "name": "Long Island Iced Tea",
+  "ingredients_raw": [
+   "15 ml Vodka",
+   "15 ml Tequila",
+   "15 ml White rum",
+   "15 ml Gin",
+   "15 ml Cointreau",
+   "25 ml Lemon juice",
+   "30 ml Simple syrup",
+   "Top with Cola"
+  ],
+  "method": "Add all ingredients into highball glass filled with ice. Stir gently.",
+  "garnish": "Garnish with lemon slice (Optional)."
+ },
+ {
+  "slug": "mai-tai",
+  "name": "Mai-Tai",
+  "ingredients_raw": [
+   "30 ml Amber Jamaican Rum",
+   "30 ml Martinique Molasses Rhum*",
+   "15 ml Orange Curacao",
+   "15 ml Orgeat Syrup (Almond)",
+   "30 ml Fresh Squeezed Lime Juice",
+   "7.5 ml Simple Syrup"
+  ],
+  "method": "Add all ingredients into a shaker with ice. Shake and pour into a double rocks glass or an highball glass.",
+  "garnish": "Garnish with pineapple spear, mint leaves and lime peel."
+ },
+ {
+  "slug": "margarita",
+  "name": "Margarita",
+  "ingredients_raw": [
+   "50 ml Tequila 100% Agave",
+   "20 ml Triple Sec",
+   "15 ml Freshly Squeezed Lime Juice"
+  ],
+  "method": "Add all ingredients into a shaker with ice. Shake and strain into a chilled cocktail glass.",
+  "garnish": "Half salt rim (Optional)."
+ },
+ {
+  "slug": "mimosa",
+  "name": "Mimosa",
+  "ingredients_raw": [
+   "75 ml Freshly Squeezed Orange Juice",
+   "75 ml Prosecco"
+  ],
+  "method": "Pour orange juice into flute glass and gently pour the sparkling wine. Stir gently.",
+  "garnish": "Garnish with orange twist (optional)."
+ },
+ {
+  "slug": "mint-julep",
+  "name": "Mint Julep",
+  "ingredients_raw": [
+   "60 ml Bourbon Whiskey",
+   "4 fresh Mint sprigs",
+   "1 tsp Powdered Sugar",
+   "2 tsp Water"
+  ],
+  "method": "In Julep Stainless Steel Cup gently muddle the mint with sugar and water. Fill the glass with cracked ice, add the Bourbon and stir well until the cup frosts.",
+  "garnish": "Garnish with a mint sprig."
+ },
+ {
+  "slug": "mojito",
+  "name": "Mojito",
+  "ingredients_raw": [
+   "45 ml White Cuban Ron",
+   "20 ml Fresh Lime Juice",
+   "6 pcs Mint Sprigs",
+   "2 tsp White Cane Sugar",
+   "Soda Water"
+  ],
+  "method": "Muddle the mint sprigs gently with the sugar and lime juice in a shaker. Add the rum, fill the shaker with ice and shake well. Strain into a highball glass filled with fresh ice. Top with soda water and stir gently.",
+  "garnish": "Garnish with sprigs of mint and slice of lime.",
+  "method_iba": "Mix mint springs with sugar and lime juice. Add splash of soda water and fill the glass with ice. Pour the rum and top with soda water. Light stir to involve all ingredients.",
+  "src_note": "STUDIO ハウスレシピとしてシェイク式に変更（本人指示 2026-12-06）。IBA 原文は method_iba フィールドに保持。"
+ },
+ {
+  "slug": "moscow-mule",
+  "name": "Moscow Mule",
+  "ingredients_raw": [
+   "45 ml Smirnoff Vodka",
+   "120 ml Ginger Beer",
+   "10 ml Fresh lime juice"
+  ],
+  "method": "In an Mule Cup or rocks glass, combine the vodka and ginger beer. Add lime juice and gently stir to involve all ingredients.",
+  "garnish": "Garnish with a lime slice."
+ },
+ {
+  "slug": "pina-colada",
+  "name": "Pina Colada",
+  "ingredients_raw": [
+   "50 ml White Rum",
+   "30 ml Coconut Cream",
+   "50 ml Fresh Pineapple Juice"
+  ],
+  "method": "Blend all the ingredients with ice in a electric blender, pour into a large glass and serve with straws.",
+  "garnish": "Garnish with a slice of pineapple with a cocktail cherry."
+ },
+ {
+  "slug": "pisco-sour",
+  "name": "Pisco Sour",
+  "ingredients_raw": [
+   "60 ml Pisco",
+   "30 ml Fresh Lemon Juice",
+   "20 ml Simple Syrup",
+   "1 Raw whole Egg White"
+  ],
+  "method": "Add all ingredients into a shaker with ice. Shake and strain into a chilled goblet glass.",
+  "garnish": "Few dashes of Amargo bitters on top as an aromatic garnish."
+ },
+ {
+  "slug": "rabo-de-galo",
+  "name": "Rabo de Galo",
+  "ingredients_raw": [
+   "60 ml Cachaca",
+   "20 ml Sweet Vermouth Cinzano Rosso",
+   "15 ml Cynar",
+   "2 Drops Angostura (Optional)"
+  ],
+  "method": "Combine all the ingredients into a rocks glass, add ice and stir briefly.",
+  "garnish": "Garnish with a orange twist."
+ },
+ {
+  "slug": "sea-breeze",
+  "name": "Sea Breeze",
+  "ingredients_raw": [
+   "40 ml Vodka",
+   "120 ml Cranberry Juice",
+   "30 ml Grapefruit Juice"
+  ],
+  "method": "Build all ingredients in a highball glass filled with ice.",
+  "garnish": "Garnish with an orange zest and cherry."
+ },
+ {
+  "slug": "sex-on-the-beach",
+  "name": "Sex on the Beach",
+  "ingredients_raw": [
+   "40 ml Vodka",
+   "20 ml Peach Schnapps",
+   "40 ml Fresh Orange Juice",
+   "40 ml Cranberry Juice"
+  ],
+  "method": "Build all ingredients in a highball glass filled with ice.",
+  "garnish": "Garnish with half orange slice."
+ },
+ {
+  "slug": "singapore-sling",
+  "name": "Singapore Sling",
+  "ingredients_raw": [
+   "30 ml Gin",
+   "15 ml Cherry Sangue Morlacco",
+   "7.5 ml Cointreau",
+   "7.5 ml DOM Bénédictine",
+   "120 ml Fresh Pineapple Juice",
+   "15 ml Fresh Lime Juice",
+   "10 ml Grenadine Syrup",
+   "A dash of Angostura bitters"
+  ],
+  "method": "Pour all ingredients into cocktail shaker filled with ice cubes. Shake well. Strain into Hurricane glass.",
+  "garnish": "Garnish with pineapple and maraschino cherry."
+ },
+ {
+  "slug": "tequila-sunrise",
+  "name": "Tequila Sunrise",
+  "ingredients_raw": [
+   "45 ml Tequila",
+   "90 ml Fresh Orange Juice",
+   "15 ml Grenadine Syrup"
+  ],
+  "method": "Pour tequila and orange juice directly into highball glass filled with ice cubes. Add the grenadine syrup to create chromatic effect (sunrise), do not stir.",
+  "garnish": "Garnish with half orange slice or an orange zest."
+ },
+ {
+  "slug": "vesper",
+  "name": "Vesper",
+  "ingredients_raw": [
+   "45 ml Gin",
+   "15 ml Vodka",
+   "7.5 ml Lillet Blanc"
+  ],
+  "method": "Pour all ingredients into cocktail shaker filled with ice cubes. Shake and strain into a chilled cocktail glass.",
+  "garnish": "Garnish with lemon zest."
+ },
+ {
+  "slug": "zombie",
+  "name": "Zombie",
+  "ingredients_raw": [
+   "45 ml Jamaican dark rum",
+   "45 ml Gold Puerto Rican rum",
+   "30 ml Demerara Rum",
+   "20 ml Fresh lime juice",
+   "15 ml Falernum",
+   "15 ml Donn's Mix*",
+   "1 tsp Grenadine syrup",
+   "1 dash Angostura bitters",
+   "6 drops Pernod"
+  ],
+  "method": "Add all ingredients into an electric blender with 170 grams of cracked ice. With pulse bottom blend for a few seconds. Serve in a tall tumbler glass. Note: *Donn's Mix: 2 parts of fresh yellow grapefruit and 1 part of cinnamon syrup",
+  "garnish": "Garnish with mint leaves."
+ }
+]
