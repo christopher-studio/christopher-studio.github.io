@@ -1,0 +1,2018 @@
+[
+ {
+  "index": 0,
+  "file": "assets/002_white-sand-dunes_IMG_2383.jpg",
+  "tag": "white-sand-dunes",
+  "chapter": "still",
+  "quote": "What makes the desert beautiful is that somewhere it hides a well.",
+  "attribution": "Antoine de Saint-Exupéry",
+  "category": "author"
+ },
+ {
+  "index": 1,
+  "file": "assets/004_messy-desk-room_IMG_4011.jpg",
+  "tag": "messy-desk-room",
+  "chapter": "indoors",
+  "quote": "A place for everything, and everything in its place.",
+  "attribution": "English proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 2,
+  "file": "assets/005_concert-stage-crowd_IMG_4619.jpg",
+  "tag": "concert-stage-crowd",
+  "chapter": "street",
+  "quote": "Music is the universal language of mankind.",
+  "attribution": "Henry Wadsworth Longfellow",
+  "category": "author"
+ },
+ {
+  "index": 3,
+  "file": "assets/006_colorful-lights-pattern_IMG_6403.jpg",
+  "tag": "colorful-lights-pattern",
+  "chapter": "night",
+  "quote": "There are two ways of spreading light: to be the candle or the mirror that reflects it.",
+  "attribution": "Edith Wharton",
+  "category": "author"
+ },
+ {
+  "index": 4,
+  "file": "assets/007_starbucks-iced-coffee_IMG_2030.jpg",
+  "tag": "starbucks-iced-coffee",
+  "chapter": "indoors",
+  "quote": "I have measured out my life with coffee spoons.",
+  "attribution": "T. S. Eliot",
+  "category": "author"
+ },
+ {
+  "index": 5,
+  "file": "assets/009_tea-packets-wall_IMG_2119.jpg",
+  "tag": "tea-packets-wall",
+  "chapter": "indoors",
+  "quote": "Where there's tea there's hope.",
+  "attribution": "Arthur Wing Pinero",
+  "category": "author"
+ },
+ {
+  "index": 6,
+  "file": "assets/010_green-tea-fields_IMG_2813.jpg",
+  "tag": "green-tea-fields",
+  "chapter": "green",
+  "quote": "Green is the prime color of the world, and that from which its loveliness arises.",
+  "attribution": "Pedro Calderón de la Barca",
+  "category": "author"
+ },
+ {
+  "index": 7,
+  "file": "assets/011_four-leaf-clover-hand_IMG_3615.jpg",
+  "tag": "four-leaf-clover-hand",
+  "chapter": "still",
+  "quote": "May your pockets be heavy and your heart be light; may good luck pursue you each morning and night.",
+  "attribution": "Irish blessing",
+  "category": "proverb"
+ },
+ {
+  "index": 8,
+  "file": "assets/012_guitar-closeup_IMG_3675.jpg",
+  "tag": "guitar-closeup",
+  "chapter": "indoors",
+  "quote": "Music can change the world because it can change people.",
+  "attribution": "Bono",
+  "category": "author"
+ },
+ {
+  "index": 9,
+  "file": "assets/013_aerial-city-view_IMG_3792.jpg",
+  "tag": "aerial-city-view",
+  "chapter": "city",
+  "quote": "The city is not a concrete jungle, it is a human zoo.",
+  "attribution": "Desmond Morris",
+  "category": "author"
+ },
+ {
+  "index": 10,
+  "file": "assets/015_riverbank-trees_IMG_3903.jpg",
+  "tag": "riverbank-trees",
+  "chapter": "sea",
+  "quote": "Eventually, all things merge into one, and a river runs through it.",
+  "attribution": "Norman Maclean",
+  "category": "novel"
+ },
+ {
+  "index": 11,
+  "file": "assets/017_niagara-falls-from-rocks_IMG_3940.jpg",
+  "tag": "niagara-falls-from-rocks",
+  "chapter": "sea",
+  "quote": "Every American bride is taken there, and the sight of the stupendous waterfall must be one of the earliest, if not the keenest, disappointments in American married life.",
+  "attribution": "Oscar Wilde",
+  "category": "author"
+ },
+ {
+  "index": 12,
+  "file": "assets/018_niagara-waterfall-rainbow_4A6B7A1C-E527-40FC-8548-285E195B9F50.jpg",
+  "tag": "niagara-waterfall-rainbow",
+  "chapter": "sea",
+  "quote": "Somewhere over the rainbow, skies are blue.",
+  "attribution": "Judy Garland — ‘Over the Rainbow’",
+  "category": "lyric"
+ },
+ {
+  "index": 13,
+  "file": "assets/020_campfire-sparks_IMG_4109.jpg",
+  "tag": "campfire-sparks",
+  "chapter": "night",
+  "quote": "It is not light that we need, but fire; it is not the gentle shower, but thunder.",
+  "attribution": "Frederick Douglass",
+  "category": "author"
+ },
+ {
+  "index": 14,
+  "file": "assets/022_white-kitten_IMG_4218.jpg",
+  "tag": "white-kitten",
+  "chapter": "animals",
+  "quote": "What greater gift than the love of a cat?",
+  "attribution": "Charles Dickens",
+  "category": "author"
+ },
+ {
+  "index": 15,
+  "file": "assets/023_pool-canada-flag_IMG_4400.jpg",
+  "tag": "pool-canada-flag",
+  "chapter": "sea",
+  "quote": "Just keep swimming.",
+  "attribution": "Dory — ‘Finding Nemo’",
+  "category": "film"
+ },
+ {
+  "index": 16,
+  "file": "assets/024_tree-canopy-sky_IMG_0086.jpg",
+  "tag": "tree-canopy-sky",
+  "chapter": "green",
+  "quote": "The sky is the daily bread of the eyes.",
+  "attribution": "Ralph Waldo Emerson",
+  "category": "author"
+ },
+ {
+  "index": 17,
+  "file": "assets/025_book-and-apple_IMG_0142.jpg",
+  "tag": "book-and-apple",
+  "chapter": "indoors",
+  "quote": "Books are a uniquely portable magic.",
+  "attribution": "Stephen King",
+  "category": "author"
+ },
+ {
+  "index": 18,
+  "file": "assets/026_waterfall-rocks_IMG_1032.jpg",
+  "tag": "waterfall-rocks",
+  "chapter": "sea",
+  "quote": "Water is the most perfect traveller, because when it travels it becomes the path itself.",
+  "attribution": "Mehmet Murat ildan",
+  "category": "author"
+ },
+ {
+  "index": 19,
+  "file": "assets/027_duck-on-rock-pond_IMG_1035.jpg",
+  "tag": "duck-on-rock-pond",
+  "chapter": "animals",
+  "quote": "Be like a duck. Calm on the surface, but always paddling like the dickens underneath.",
+  "attribution": "Michael Caine",
+  "category": "author"
+ },
+ {
+  "index": 20,
+  "file": "assets/028_beach-foam-on-sand_IMG_2115.jpg",
+  "tag": "beach-foam-on-sand",
+  "chapter": "still",
+  "quote": "Time and tide wait for no man.",
+  "attribution": "English proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 21,
+  "file": "assets/029_wave-foam-closeup_IMG_2333.jpg",
+  "tag": "wave-foam-closeup",
+  "chapter": "sea",
+  "quote": "The cure for anything is salt water — sweat, tears, or the sea.",
+  "attribution": "Isak Dinesen",
+  "category": "author"
+ },
+ {
+  "index": 22,
+  "file": "assets/031_tropical-beach-palms_IMG_2455.jpg",
+  "tag": "tropical-beach-palms",
+  "chapter": "sea",
+  "quote": "The ocean stirs the heart, inspires the imagination and brings eternal joy to the soul.",
+  "attribution": "Robert Wyland",
+  "category": "author"
+ },
+ {
+  "index": 23,
+  "file": "assets/032_sunset-pier-silhouette_IMG_6069.jpg",
+  "tag": "sunset-pier-silhouette",
+  "chapter": "sunset",
+  "quote": "There's a sunrise and a sunset every single day, and they're absolutely free. Don't miss so many of them.",
+  "attribution": "Jo Walton",
+  "category": "author"
+ },
+ {
+  "index": 24,
+  "file": "assets/033_night-streetlamp-flare_IMG_2565.jpg",
+  "tag": "night-streetlamp-flare",
+  "chapter": "night",
+  "quote": "I often think that the night is more alive and more richly colored than the day.",
+  "attribution": "Vincent van Gogh",
+  "category": "author"
+ },
+ {
+  "index": 25,
+  "file": "assets/034_open-sign-shopwindow_IMG_7512.jpg",
+  "tag": "open-sign-shopwindow",
+  "chapter": "street",
+  "quote": "When one door closes, another opens.",
+  "attribution": "Alexander Graham Bell",
+  "category": "author"
+ },
+ {
+  "index": 26,
+  "file": "assets/035_rocky-shore-people_IMG_7710.jpg",
+  "tag": "rocky-shore-people",
+  "chapter": "sea",
+  "quote": "We are tied to the ocean. When we go back to the sea, we are going back to whence we came.",
+  "attribution": "John F. Kennedy",
+  "category": "author"
+ },
+ {
+  "index": 27,
+  "file": "assets/036_rocky-coast-cloudy_IMG_7711.jpg",
+  "tag": "rocky-coast-cloudy",
+  "chapter": "sea",
+  "quote": "For whatever we lose (like a you or a me), it's always ourselves we find in the sea.",
+  "attribution": "e. e. cummings",
+  "category": "author"
+ },
+ {
+  "index": 28,
+  "file": "assets/037_waterfront-boardwalk_IMG_8073.jpg",
+  "tag": "waterfront-boardwalk",
+  "chapter": "fullsize",
+  "quote": "Under the boardwalk, down by the sea.",
+  "attribution": "The Drifters — ‘Under the Boardwalk’",
+  "category": "lyric"
+ },
+ {
+  "index": 29,
+  "file": "assets/038_beach-signpost-people_IMG_9385.jpg",
+  "tag": "beach-signpost-people",
+  "chapter": "sea",
+  "quote": "Not all those who wander are lost.",
+  "attribution": "J. R. R. Tolkien",
+  "category": "novel"
+ },
+ {
+  "index": 30,
+  "file": "assets/039_aquarium-crowd-silhouette_IMG_9516.jpg",
+  "tag": "aquarium-crowd-silhouette",
+  "chapter": "fullsize",
+  "quote": "The sea, once it casts its spell, holds one in its net of wonder forever.",
+  "attribution": "Jacques Cousteau",
+  "category": "author"
+ },
+ {
+  "index": 31,
+  "file": "assets/040_city-buildings-mirror-sunset_IMG_0099.jpg",
+  "tag": "city-buildings-mirror-sunset",
+  "chapter": "sunset",
+  "quote": "Cities, like dreams, are made of desires and fears.",
+  "attribution": "Italo Calvino",
+  "category": "novel"
+ },
+ {
+  "index": 32,
+  "file": "assets/041_night-street-lowangle_IMG_0345.jpg",
+  "tag": "night-street-lowangle",
+  "chapter": "night",
+  "quote": "The night is darkest just before the dawn.",
+  "attribution": "Harvey Dent — ‘The Dark Knight’",
+  "category": "film"
+ },
+ {
+  "index": 33,
+  "file": "assets/042_jungle-path-person_IMG_0470.jpg",
+  "tag": "jungle-path-person",
+  "chapter": "green",
+  "quote": "The jungle is dark but full of diamonds.",
+  "attribution": "Arthur Miller — ‘Death of a Salesman’",
+  "category": "drama"
+ },
+ {
+  "index": 34,
+  "file": "assets/043_forest-person-backview_IMG_0472.jpg",
+  "tag": "forest-person-backview",
+  "chapter": "green",
+  "quote": "I went to the woods because I wished to live deliberately.",
+  "attribution": "Henry David Thoreau",
+  "category": "author"
+ },
+ {
+  "index": 35,
+  "file": "assets/044_gray-animal-closeup-uncertain_IMG_0497.jpg",
+  "tag": "gray-animal-closeup-uncertain",
+  "chapter": "animals",
+  "quote": "To see a World in a Grain of Sand, and a Heaven in a Wild Flower.",
+  "attribution": "William Blake",
+  "category": "author"
+ },
+ {
+  "index": 36,
+  "file": "assets/045_seascape-gradient-vertical_IMG_0549.jpg",
+  "tag": "seascape-gradient-vertical",
+  "chapter": "still",
+  "quote": "The voice of the sea speaks to the soul.",
+  "attribution": "Kate Chopin",
+  "category": "author"
+ },
+ {
+  "index": 37,
+  "file": "assets/046_wet-road-windshield_IMG_0557.jpg",
+  "tag": "wet-road-windshield",
+  "chapter": "sunset",
+  "quote": "Life is a highway, I wanna ride it all night long.",
+  "attribution": "Tom Cochrane — ‘Life Is a Highway’",
+  "category": "lyric"
+ },
+ {
+  "index": 38,
+  "file": "assets/047_cumulonimbus-powerlines_IMG_0561.jpg",
+  "tag": "cumulonimbus-powerlines",
+  "chapter": "sunset",
+  "quote": "Clouds come floating into my life, no longer to carry rain or usher storm, but to add color to my sunset sky.",
+  "attribution": "Rabindranath Tagore",
+  "category": "author"
+ },
+ {
+  "index": 39,
+  "file": "assets/048_night-road-streetlights_IMG_0746.jpg",
+  "tag": "night-road-streetlights",
+  "chapter": "night",
+  "quote": "The Road goes ever on and on, down from the door where it began.",
+  "attribution": "J. R. R. Tolkien",
+  "category": "novel"
+ },
+ {
+  "index": 40,
+  "file": "assets/049_night-fountain-plaza_IMG_0992.jpg",
+  "tag": "night-fountain-plaza",
+  "chapter": "night",
+  "quote": "A thing of beauty is a joy forever.",
+  "attribution": "John Keats",
+  "category": "author"
+ },
+ {
+  "index": 41,
+  "file": "assets/050_mt-fuji-over-bay_IMG_1397.jpg",
+  "tag": "mt-fuji-over-bay",
+  "chapter": "fullsize",
+  "quote": "O snail, climb Mount Fuji, but slowly, slowly!",
+  "attribution": "Kobayashi Issa",
+  "category": "author"
+ },
+ {
+  "index": 42,
+  "file": "assets/051_summit-signpost-nokogiriyama_IMG_1757.jpg",
+  "tag": "summit-signpost-nokogiriyama",
+  "chapter": "still",
+  "quote": "Because it's there.",
+  "attribution": "George Mallory",
+  "category": "author"
+ },
+ {
+  "index": 43,
+  "file": "assets/052_dead-tree-forest_IMG_1765.jpg",
+  "tag": "dead-tree-forest",
+  "chapter": "green",
+  "quote": "Come forth into the light of things, let Nature be your teacher.",
+  "attribution": "William Wordsworth",
+  "category": "author"
+ },
+ {
+  "index": 44,
+  "file": "assets/054_whisky-barrels_IMG_2424.jpg",
+  "tag": "whisky-barrels",
+  "chapter": "indoors",
+  "quote": "Too much of anything is bad, but too much good whiskey is barely enough.",
+  "attribution": "Mark Twain",
+  "category": "author"
+ },
+ {
+  "index": 45,
+  "file": "assets/055_blue-wall-lamp_IMG_2533.jpg",
+  "tag": "blue-wall-lamp",
+  "chapter": "indoors",
+  "quote": "Color is the keyboard, the eyes are the harmony, the soul is the piano with many strings.",
+  "attribution": "Wassily Kandinsky",
+  "category": "author"
+ },
+ {
+  "index": 46,
+  "file": "assets/056_mt-fuji-lakeside_IMG_2747.jpg",
+  "tag": "mt-fuji-lakeside",
+  "chapter": "green",
+  "quote": "He who climbs Mount Fuji once is a wise man; he who climbs it twice is a fool.",
+  "attribution": "Japanese proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 47,
+  "file": "assets/058_tv-tower-reflecting-pool_IMG_3471.jpg",
+  "tag": "tv-tower-reflecting-pool",
+  "chapter": "city",
+  "quote": "We don't see things as they are, we see them as we are.",
+  "attribution": "Anaïs Nin",
+  "category": "author"
+ },
+ {
+  "index": 48,
+  "file": "assets/059_aquarium-coral-reef_IMG_3777.jpg",
+  "tag": "aquarium-coral-reef",
+  "chapter": "sea",
+  "quote": "No water, no life. No blue, no green.",
+  "attribution": "Sylvia Earle",
+  "category": "author"
+ },
+ {
+  "index": 49,
+  "file": "assets/060_rock-cave-shrine_IMG_3825.jpg",
+  "tag": "rock-cave-shrine",
+  "chapter": "still",
+  "quote": "Within you, there is a stillness and a sanctuary to which you can retreat at any time and be yourself.",
+  "attribution": "Hermann Hesse",
+  "category": "author"
+ },
+ {
+  "index": 50,
+  "file": "assets/061_red-patterned-street-pillars_IMG_4307.jpg",
+  "tag": "red-patterned-street-pillars",
+  "chapter": "street",
+  "quote": "Red is the ultimate cure for sadness.",
+  "attribution": "Bill Blass",
+  "category": "author"
+ },
+ {
+  "index": 51,
+  "file": "assets/062_orange-cloud-city-sunset_IMG_4481.jpg",
+  "tag": "orange-cloud-city-sunset",
+  "chapter": "sunset",
+  "quote": "When the sun has set, no candle can replace it.",
+  "attribution": "George R. R. Martin",
+  "category": "novel"
+ },
+ {
+  "index": 52,
+  "file": "assets/063_park-lawn-river-bridge_IMG_4678.jpg",
+  "tag": "park-lawn-river-bridge",
+  "chapter": "green",
+  "quote": "A river cuts through rock, not because of its power, but because of its persistence.",
+  "attribution": "Jim Watkins",
+  "category": "author"
+ },
+ {
+  "index": 53,
+  "file": "assets/064_climbing-glass-wall_9FAD810B-7858-4DAC-AB51-DC5BEAF6FF15.jpg",
+  "tag": "climbing-glass-wall",
+  "chapter": "fullsize",
+  "quote": "It is not the mountain we conquer, but ourselves.",
+  "attribution": "Edmund Hillary",
+  "category": "author"
+ },
+ {
+  "index": 54,
+  "file": "assets/065_coins-texture_IMG_5072.jpg",
+  "tag": "coins-texture",
+  "chapter": "indoors",
+  "quote": "Money is a terrible master but an excellent servant.",
+  "attribution": "P. T. Barnum",
+  "category": "author"
+ },
+ {
+  "index": 55,
+  "file": "assets/066_sea-and-cable-mountains_IMG_5179.jpg",
+  "tag": "sea-and-cable-mountains",
+  "chapter": "sea",
+  "quote": "The mountains are calling and I must go.",
+  "attribution": "John Muir",
+  "category": "author"
+ },
+ {
+  "index": 56,
+  "file": "assets/067_two-silhouettes-sunset-bay_IMG_5210.jpg",
+  "tag": "two-silhouettes-sunset-bay",
+  "chapter": "sunset",
+  "quote": "Whatever our souls are made of, his and mine are the same.",
+  "attribution": "Emily Brontë",
+  "category": "novel"
+ },
+ {
+  "index": 57,
+  "file": "assets/068_sunset-afterglow-water_IMG_5223.jpg",
+  "tag": "sunset-afterglow-water",
+  "chapter": "sunset",
+  "quote": "The sky broke like an egg into full sunset and the water caught fire.",
+  "attribution": "Pamela Hansford Johnson",
+  "category": "author"
+ },
+ {
+  "index": 58,
+  "file": "assets/069_red-skeleton-halloween_IMG_5419.jpg",
+  "tag": "red-skeleton-halloween",
+  "chapter": "indoors",
+  "quote": "Double, double toil and trouble; fire burn and cauldron bubble.",
+  "attribution": "The Witches — ‘Macbeth’",
+  "category": "drama"
+ },
+ {
+  "index": 59,
+  "file": "assets/070_cabin-window-garden-view_IMG_5713.jpg",
+  "tag": "cabin-window-garden-view",
+  "chapter": "green",
+  "quote": "The ache for home lives in all of us.",
+  "attribution": "Maya Angelou",
+  "category": "author"
+ },
+ {
+  "index": 60,
+  "file": "assets/071_moss-wall-art_IMG_5731.jpg",
+  "tag": "moss-wall-art",
+  "chapter": "still",
+  "quote": "Adopt the pace of nature: her secret is patience.",
+  "attribution": "Ralph Waldo Emerson",
+  "category": "author"
+ },
+ {
+  "index": 61,
+  "file": "assets/072_rainbow-green-slope_IMG_5804.jpg",
+  "tag": "rainbow-green-slope",
+  "chapter": "green",
+  "quote": "Try to be a rainbow in someone's cloud.",
+  "attribution": "Maya Angelou",
+  "category": "author"
+ },
+ {
+  "index": 62,
+  "file": "assets/073_jellyfish_IMG_6288.jpg",
+  "tag": "jellyfish",
+  "chapter": "animals",
+  "quote": "Float like a butterfly, sting like a bee.",
+  "attribution": "Muhammad Ali",
+  "category": "author"
+ },
+ {
+  "index": 63,
+  "file": "assets/074_pink-coral-closeup_IMG_6300.jpg",
+  "tag": "pink-coral-closeup",
+  "chapter": "still",
+  "quote": "Colors are the smiles of nature.",
+  "attribution": "Leigh Hunt",
+  "category": "author"
+ },
+ {
+  "index": 64,
+  "file": "assets/075_suspension-bridge-forest_IMG_6411.jpg",
+  "tag": "suspension-bridge-forest",
+  "chapter": "green",
+  "quote": "Between every two pines is a doorway to a new world.",
+  "attribution": "John Muir",
+  "category": "author"
+ },
+ {
+  "index": 65,
+  "file": "assets/076_turquoise-mountain-lake_IMG_7419.jpg",
+  "tag": "turquoise-mountain-lake",
+  "chapter": "sea",
+  "quote": "A lake is the landscape's most beautiful and expressive feature. It is Earth's eye.",
+  "attribution": "Henry David Thoreau",
+  "category": "author"
+ },
+ {
+  "index": 66,
+  "file": "assets/077_milky-way-night-sky_IMG_7712.jpg",
+  "tag": "milky-way-night-sky",
+  "chapter": "night",
+  "quote": "For my part I know nothing with any certainty, but the sight of the stars makes me dream.",
+  "attribution": "Vincent van Gogh",
+  "category": "author"
+ },
+ {
+  "index": 67,
+  "file": "assets/078_hollywood-sign_IMG_8325.jpg",
+  "tag": "hollywood-sign",
+  "chapter": "city",
+  "quote": "All right, Mr. DeMille, I'm ready for my close-up.",
+  "attribution": "Norma Desmond — ‘Sunset Boulevard’",
+  "category": "film"
+ },
+ {
+  "index": 68,
+  "file": "assets/079_topiary-sculpture_IMG_8484.jpg",
+  "tag": "topiary-sculpture",
+  "chapter": "fullsize",
+  "quote": "Gardens are not made by singing ‘Oh, how beautiful!’ and sitting in the shade.",
+  "attribution": "Rudyard Kipling",
+  "category": "author"
+ },
+ {
+  "index": 69,
+  "file": "assets/080_red-cross-artwork-shop_IMG_8544.jpg",
+  "tag": "red-cross-artwork-shop",
+  "chapter": "indoors",
+  "quote": "The art of medicine consists of amusing the patient while nature cures the disease.",
+  "attribution": "Voltaire",
+  "category": "author"
+ },
+ {
+  "index": 70,
+  "file": "assets/081_earth-dome-night_IMG_8674.jpg",
+  "tag": "earth-dome-night",
+  "chapter": "night",
+  "quote": "That's one small step for man, one giant leap for mankind.",
+  "attribution": "Neil Armstrong",
+  "category": "author"
+ },
+ {
+  "index": 71,
+  "file": "assets/082_caesars-palace-sign_IMG_8715.jpg",
+  "tag": "caesars-palace-sign",
+  "chapter": "night",
+  "quote": "Buy the ticket, take the ride.",
+  "attribution": "Hunter S. Thompson",
+  "category": "author"
+ },
+ {
+  "index": 72,
+  "file": "assets/083_friends-tv-set-room_IMG_8769.jpg",
+  "tag": "friends-tv-set-room",
+  "chapter": "indoors",
+  "quote": "I'll be there for you.",
+  "attribution": "The Rembrandts — ‘I'll Be There for You’",
+  "category": "lyric"
+ },
+ {
+  "index": 73,
+  "file": "assets/084_fremont-street-las-vegas_IMG_8790.jpg",
+  "tag": "fremont-street-las-vegas",
+  "chapter": "night",
+  "quote": "Las Vegas is the only place I know where money really talks — it says, ‘Goodbye.’",
+  "attribution": "Frank Sinatra",
+  "category": "author"
+ },
+ {
+  "index": 74,
+  "file": "assets/085_viva-las-vegas-graffiti_IMG_8810.jpg",
+  "tag": "viva-las-vegas-graffiti",
+  "chapter": "street",
+  "quote": "Bright light city gonna set my soul, gonna set my soul on fire.",
+  "attribution": "Elvis Presley — ‘Viva Las Vegas’",
+  "category": "lyric"
+ },
+ {
+  "index": 75,
+  "file": "assets/086_winner-chicken-dinner-neon_IMG_8833.jpg",
+  "tag": "winner-chicken-dinner-neon",
+  "chapter": "night",
+  "quote": "Winner, winner, chicken dinner!",
+  "attribution": "PlayerUnknown's Battlegrounds",
+  "category": "game"
+ },
+ {
+  "index": 76,
+  "file": "assets/087_cat-on-bathroom-sink_IMG_9746.jpg",
+  "tag": "cat-on-bathroom-sink",
+  "chapter": "animals",
+  "quote": "There are no ordinary cats.",
+  "attribution": "Colette",
+  "category": "author"
+ },
+ {
+  "index": 77,
+  "file": "assets/088_graffiti-bar-interior_IMG_0030.jpg",
+  "tag": "graffiti-bar-interior",
+  "chapter": "indoors",
+  "quote": "Work is the curse of the drinking classes.",
+  "attribution": "Oscar Wilde",
+  "category": "author"
+ },
+ {
+  "index": 78,
+  "file": "assets/089_lake-reflection-dusk_IMG_0117.jpg",
+  "tag": "lake-reflection-dusk",
+  "chapter": "sunset",
+  "quote": "As water reflects the face, so one's life reflects the heart.",
+  "attribution": "Proverbs 27:19",
+  "category": "proverb"
+ },
+ {
+  "index": 79,
+  "file": "assets/090_hornby-street-courthouse-vancouver_IMG_1125.jpg",
+  "tag": "hornby-street-courthouse-vancouver",
+  "chapter": "city",
+  "quote": "Justice is truth in action.",
+  "attribution": "Benjamin Disraeli",
+  "category": "author"
+ },
+ {
+  "index": 80,
+  "file": "assets/091_goose-night-silhouette_IMG_1304.jpg",
+  "tag": "goose-night-silhouette",
+  "chapter": "fullsize",
+  "quote": "The world offers itself to your imagination, calls to you like the wild geese, harsh and exciting.",
+  "attribution": "Mary Oliver",
+  "category": "author"
+ },
+ {
+  "index": 81,
+  "file": "assets/092_concert-red-lights-crowd_IMG_1927.jpg",
+  "tag": "concert-red-lights-crowd",
+  "chapter": "night",
+  "quote": "Music is the strongest form of magic.",
+  "attribution": "Marilyn Manson",
+  "category": "author"
+ },
+ {
+  "index": 82,
+  "file": "assets/093_white-cat-on-lap_IMG_3012.jpg",
+  "tag": "white-cat-on-lap",
+  "chapter": "animals",
+  "quote": "A cat has absolute emotional honesty: human beings, for one reason or another, may hide their feelings, but a cat does not.",
+  "attribution": "Ernest Hemingway",
+  "category": "author"
+ },
+ {
+  "index": 83,
+  "file": "assets/094_bc-parliament-victoria_IMG_3201.jpg",
+  "tag": "bc-parliament-victoria",
+  "chapter": "city",
+  "quote": "Democracy is the worst form of government, except for all the others that have been tried.",
+  "attribution": "Winston Churchill",
+  "category": "author"
+ },
+ {
+  "index": 84,
+  "file": "assets/095_coneflowers-closeup_IMG_3301.jpg",
+  "tag": "coneflowers-closeup",
+  "chapter": "still",
+  "quote": "Where flowers bloom, so does hope.",
+  "attribution": "Lady Bird Johnson",
+  "category": "author"
+ },
+ {
+  "index": 85,
+  "file": "assets/096_burrard-bridge-walkway-dusk_IMG_3891.jpg",
+  "tag": "burrard-bridge-walkway-dusk",
+  "chapter": "sunset",
+  "quote": "Even the darkest night will end and the sun will rise.",
+  "attribution": "Victor Hugo",
+  "category": "novel"
+ },
+ {
+  "index": 86,
+  "file": "assets/097_birds-flock-over-skyline_IMG_3960.jpg",
+  "tag": "birds-flock-over-skyline",
+  "chapter": "sunset",
+  "quote": "Birds of a feather flock together.",
+  "attribution": "English proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 87,
+  "file": "assets/099_bay-mountains-from-ferry_IMG_4230.jpg",
+  "tag": "bay-mountains-from-ferry",
+  "chapter": "sunset",
+  "quote": "A ship in harbor is safe, but that is not what ships are built for.",
+  "attribution": "John A. Shedd",
+  "category": "author"
+ },
+ {
+  "index": 88,
+  "file": "assets/100_snow-covered-trees_IMG_4563.jpg",
+  "tag": "snow-covered-trees",
+  "chapter": "green",
+  "quote": "The first fall of snow is not only an event, it is a magical event.",
+  "attribution": "J. B. Priestley",
+  "category": "author"
+ },
+ {
+  "index": 89,
+  "file": "assets/101_oculus-interior-nyc_IMG_4568.jpg",
+  "tag": "oculus-interior-nyc",
+  "chapter": "fullsize",
+  "quote": "Architecture should speak of its time and place, but yearn for timelessness.",
+  "attribution": "Frank Gehry",
+  "category": "author"
+ },
+ {
+  "index": 90,
+  "file": "assets/102_manhattan-bridge-dumbo_IMG_4661.jpg",
+  "tag": "manhattan-bridge-dumbo",
+  "chapter": "city",
+  "quote": "One belongs to New York instantly, one belongs to it as much in five minutes as in five years.",
+  "attribution": "Thomas Wolfe",
+  "category": "author"
+ },
+ {
+  "index": 91,
+  "file": "assets/103_brooklyn-bridge-skyline_IMG_4683.jpg",
+  "tag": "brooklyn-bridge-skyline",
+  "chapter": "still",
+  "quote": "The city seen from the Queensboro Bridge is always the city seen for the first time, in its first wild promise of all the mystery and the beauty in the world.",
+  "attribution": "F. Scott Fitzgerald",
+  "category": "novel"
+ },
+ {
+  "index": 92,
+  "file": "assets/104_snowy-park-or-sticker-wall_IMG_5337.jpg",
+  "tag": "snowy-park-or-sticker-wall",
+  "chapter": "fullsize",
+  "quote": "Graffiti is one of the few tools you have if you have almost nothing.",
+  "attribution": "Banksy",
+  "category": "author"
+ },
+ {
+  "index": 93,
+  "file": "assets/105_skyline-towers-or-sticker-wall_IMG_5395.jpg",
+  "tag": "skyline-towers-or-sticker-wall",
+  "chapter": "city",
+  "quote": "Cities have the capability of providing something for everybody, only because, and only when, they are created by everybody.",
+  "attribution": "Jane Jacobs",
+  "category": "author"
+ },
+ {
+  "index": 94,
+  "file": "assets/106_brick-building-bare-tree_IMG_5485.jpg",
+  "tag": "brick-building-bare-tree",
+  "chapter": "still",
+  "quote": "In the middle of winter I at last discovered that there was in me an invincible summer.",
+  "attribution": "Albert Camus",
+  "category": "author"
+ },
+ {
+  "index": 95,
+  "file": "assets/107_turtle-on-grass_IMG_6059.jpg",
+  "tag": "turtle-on-grass",
+  "chapter": "green",
+  "quote": "Slow and steady wins the race.",
+  "attribution": "Aesop — ‘The Tortoise and the Hare’",
+  "category": "proverb"
+ },
+ {
+  "index": 96,
+  "file": "assets/108_deer-in-field_IMG_6235.jpg",
+  "tag": "deer-in-field",
+  "chapter": "green",
+  "quote": "When it's over, I want to say: all my life I was a bride married to amazement.",
+  "attribution": "Mary Oliver",
+  "category": "author"
+ },
+ {
+  "index": 97,
+  "file": "assets/109_horse-at-fence_IMG_6307.jpg",
+  "tag": "horse-at-fence",
+  "chapter": "animals",
+  "quote": "A horse is the projection of people's dreams about themselves — strong, powerful, beautiful.",
+  "attribution": "Pam Brown",
+  "category": "author"
+ },
+ {
+  "index": 98,
+  "file": "assets/110_tokyo-street-wires_IMG_6457.jpg",
+  "tag": "tokyo-street-wires",
+  "chapter": "street",
+  "quote": "Wherever you live, it becomes your capital.",
+  "attribution": "Japanese proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 99,
+  "file": "assets/112_hard-rock-surfboard-sign_IMG_6963.jpg",
+  "tag": "hard-rock-surfboard-sign",
+  "chapter": "street",
+  "quote": "It's better to burn out than to fade away.",
+  "attribution": "Neil Young — ‘Hey Hey, My My (Into the Black)’",
+  "category": "lyric"
+ },
+ {
+  "index": 100,
+  "file": "assets/113_colorful-signs-on-ground_IMG_7018.jpg",
+  "tag": "colorful-signs-on-ground",
+  "chapter": "street",
+  "quote": "Sign, sign, everywhere a sign.",
+  "attribution": "Five Man Electrical Band — ‘Signs’",
+  "category": "lyric"
+ },
+ {
+  "index": 101,
+  "file": "assets/115_aerial-downtown-view_IMG_7442.jpg",
+  "tag": "aerial-downtown-view",
+  "chapter": "city",
+  "quote": "When you look at a city, it's like reading the hopes, aspirations and pride of everyone who built it.",
+  "attribution": "Hugh Newell Jacobsen",
+  "category": "author"
+ },
+ {
+  "index": 102,
+  "file": "assets/116_city-skyline-aerial-sunset_FullSizeRender.jpg",
+  "tag": "116_city-skyline-aerial-sunset_FullSizeRender",
+  "chapter": "sunset",
+  "quote": "It is almost impossible to watch a sunset and not dream.",
+  "attribution": "Bernard Williams",
+  "category": "author"
+ },
+ {
+  "index": 103,
+  "file": "assets/117_bw-aerial-road-parking_FullSizeRender.jpg",
+  "tag": "117_bw-aerial-road-parking_FullSizeRender",
+  "chapter": "still",
+  "quote": "Black and white are the colors of photography. To me they symbolize the alternatives of hope and despair to which mankind is forever subjected.",
+  "attribution": "Robert Frank",
+  "category": "author"
+ },
+ {
+  "index": 104,
+  "file": "assets/118_autumn-leaves-pink-tree-NEW_IMG_7497.jpg",
+  "tag": "autumn-leaves-pink-tree-NEW",
+  "chapter": "green",
+  "quote": "Autumn is a second spring when every leaf is a flower.",
+  "attribution": "Albert Camus",
+  "category": "author"
+ },
+ {
+  "index": 105,
+  "file": "assets/IMG_8059.jpg",
+  "tag": "vintage-poster-wall",
+  "chapter": "indoors",
+  "quote": "Advertising is the greatest art form of the twentieth century.",
+  "attribution": "Marshall McLuhan",
+  "category": "author"
+ },
+ {
+  "index": 106,
+  "file": "assets/IMG_8057.jpg",
+  "tag": "sunset-park-skyline",
+  "chapter": "sunset",
+  "quote": "The sun does not forget a village just because it is small.",
+  "attribution": "African proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 107,
+  "file": "assets/IMG_8058.jpg",
+  "tag": "sticker-covered-sign",
+  "chapter": "street",
+  "quote": "Words fly; writing stays.",
+  "attribution": "Latin proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 108,
+  "file": "assets/2A1AAB73-231C-4D36-A139-74F630F410CE.jpg",
+  "tag": "autumn-maple-road",
+  "chapter": "fullsize",
+  "quote": "How beautiful the leaves grow old. How full of light and color are their last days.",
+  "attribution": "John Burroughs",
+  "category": "author"
+ },
+ {
+  "index": 109,
+  "file": "assets/BB44A64D-85CF-4FFB-B090-FC2032DD2AA6.jpg",
+  "tag": "vintage-gitanes-poster",
+  "chapter": "indoors",
+  "quote": "Paris is always a good idea.",
+  "attribution": "Sabrina — ‘Sabrina’",
+  "category": "film"
+ },
+ {
+  "index": 110,
+  "file": "assets/IMG_0023.jpg",
+  "tag": "sticker-covered-wall",
+  "chapter": "street",
+  "quote": "The city is the locus of the collective memory.",
+  "attribution": "Aldo Rossi",
+  "category": "author"
+ },
+ {
+  "index": 111,
+  "file": "assets/IMG_0027.jpg",
+  "tag": "neon-sign-sticker-wall",
+  "chapter": "street",
+  "quote": "Electricity is really just organized lightning.",
+  "attribution": "George Carlin",
+  "category": "author"
+ },
+ {
+  "index": 112,
+  "file": "assets/IMG_0100.jpg",
+  "tag": "grand-library-hall",
+  "chapter": "fullsize",
+  "quote": "I have always imagined that Paradise will be a kind of library.",
+  "attribution": "Jorge Luis Borges",
+  "category": "author"
+ },
+ {
+  "index": 113,
+  "file": "assets/IMG_0101.jpg",
+  "tag": "pigeon-by-the-pond",
+  "chapter": "animals",
+  "quote": "It is not only fine feathers that make fine birds.",
+  "attribution": "Aesop — ‘The Jay and the Peacocks’",
+  "category": "proverb"
+ },
+ {
+  "index": 114,
+  "file": "assets/IMG_0554.jpg",
+  "tag": "two-orange-jellyfish",
+  "chapter": "animals",
+  "quote": "The sea is a continual miracle.",
+  "attribution": "Walt Whitman",
+  "category": "author"
+ },
+ {
+  "index": 115,
+  "file": "assets/IMG_0559.jpg",
+  "tag": "country-road-to-sea",
+  "chapter": "green",
+  "quote": "It is good to have an end to journey toward; but it is the journey that matters, in the end.",
+  "attribution": "Ursula K. Le Guin",
+  "category": "novel"
+ },
+ {
+  "index": 116,
+  "file": "assets/IMG_0564.jpg",
+  "tag": "sea-lions-on-platform",
+  "chapter": "animals",
+  "quote": "Rest is not idleness.",
+  "attribution": "John Lubbock",
+  "category": "author"
+ },
+ {
+  "index": 117,
+  "file": "assets/IMG_0627.jpg",
+  "tag": "axolotl-in-the-dark",
+  "chapter": "animals",
+  "quote": "All children, except one, grow up.",
+  "attribution": "J. M. Barrie — ‘Peter Pan’",
+  "category": "novel"
+ },
+ {
+  "index": 118,
+  "file": "assets/IMG_0636.jpg",
+  "tag": "sea-lions-on-dock",
+  "chapter": "animals",
+  "quote": "A smooth sea never made a skilled sailor.",
+  "attribution": "English proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 119,
+  "file": "assets/IMG_0661.jpg",
+  "tag": "paper-sunflowers-window",
+  "chapter": "indoors",
+  "quote": "The sunflower is mine, in a way.",
+  "attribution": "Vincent van Gogh",
+  "category": "author"
+ },
+ {
+  "index": 120,
+  "file": "assets/IMG_0787.jpg",
+  "tag": "school-crossing-sign-night",
+  "chapter": "night",
+  "quote": "Education is the most powerful weapon which you can use to change the world.",
+  "attribution": "Nelson Mandela",
+  "category": "author"
+ },
+ {
+  "index": 121,
+  "file": "assets/IMG_0796.jpg",
+  "tag": "wrapped-goods-street-stall",
+  "chapter": "street",
+  "quote": "The market is a place set apart for men to deceive each other.",
+  "attribution": "Anacharsis",
+  "category": "author"
+ },
+ {
+  "index": 122,
+  "file": "assets/IMG_0945.jpg",
+  "tag": "sunset-clouds-over-street",
+  "chapter": "sunset",
+  "quote": "Sunset is the opening music of the night.",
+  "attribution": "Mehmet Murat ildan",
+  "category": "author"
+ },
+ {
+  "index": 123,
+  "file": "assets/IMG_1123.jpg",
+  "tag": "empty-station-corridor",
+  "chapter": "still",
+  "quote": "Architecture is the masterly, correct and magnificent play of masses brought together in light.",
+  "attribution": "Le Corbusier",
+  "category": "author"
+ },
+ {
+  "index": 124,
+  "file": "assets/IMG_1633.jpg",
+  "tag": "cat-silhouette-wall-light",
+  "chapter": "fullsize",
+  "quote": "A cat is a lion in a jungle of small bushes.",
+  "attribution": "Indian proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 125,
+  "file": "assets/IMG_1660.jpg",
+  "tag": "words-on-a-rock",
+  "chapter": "still",
+  "quote": "Words are, of course, the most powerful drug used by mankind.",
+  "attribution": "Rudyard Kipling",
+  "category": "author"
+ },
+ {
+  "index": 126,
+  "file": "assets/IMG_1737.jpg",
+  "tag": "goslings-at-night",
+  "chapter": "fullsize",
+  "quote": "Mother is the name for God in the lips and hearts of little children.",
+  "attribution": "William Makepeace Thackeray",
+  "category": "author"
+ },
+ {
+  "index": 127,
+  "file": "assets/IMG_1741.jpg",
+  "tag": "rock-tunnel-road",
+  "chapter": "green",
+  "quote": "It's a dangerous business, Frodo, going out your door. You step onto the road, and if you don't keep your feet, there's no knowing where you might be swept off to.",
+  "attribution": "Bilbo Baggins — ‘The Lord of the Rings: The Fellowship of the Ring’",
+  "category": "film"
+ },
+ {
+  "index": 128,
+  "file": "assets/IMG_1764.jpg",
+  "tag": "stairs-through-trees",
+  "chapter": "still",
+  "quote": "The clearest way into the Universe is through a forest wilderness.",
+  "attribution": "John Muir",
+  "category": "author"
+ },
+ {
+  "index": 129,
+  "file": "assets/IMG_1872.jpg",
+  "tag": "playground-at-night",
+  "chapter": "night",
+  "quote": "It is a happy talent to know how to play.",
+  "attribution": "Ralph Waldo Emerson",
+  "category": "author"
+ },
+ {
+  "index": 130,
+  "file": "assets/IMG_2009.jpg",
+  "tag": "spilled-ice-cream-pavement",
+  "chapter": "still",
+  "quote": "I scream, you scream, we all scream for ice cream!",
+  "attribution": "Howard Johnson — ‘I Scream, You Scream, We All Scream for Ice Cream’",
+  "category": "lyric"
+ },
+ {
+  "index": 131,
+  "file": "assets/IMG_2031.jpg",
+  "tag": "monster-graffiti-wall",
+  "chapter": "fullsize",
+  "quote": "Monsters are real, and ghosts are real too. They live inside us, and sometimes, they win.",
+  "attribution": "Stephen King",
+  "category": "author"
+ },
+ {
+  "index": 132,
+  "file": "assets/IMG_2039.jpg",
+  "tag": "giant-sunglasses-sign",
+  "chapter": "city",
+  "quote": "With my sunglasses on, I'm Jack Nicholson. Without them, I'm fat and 60.",
+  "attribution": "Jack Nicholson",
+  "category": "author"
+ },
+ {
+  "index": 133,
+  "file": "assets/IMG_2117.jpg",
+  "tag": "white-mugs-grid",
+  "chapter": "indoors",
+  "quote": "Coffee should be black as hell, strong as death and sweet as love.",
+  "attribution": "Turkish proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 134,
+  "file": "assets/IMG_2232.jpg",
+  "tag": "green-mountain-valley",
+  "chapter": "green",
+  "quote": "Nature is not a place to visit. It is home.",
+  "attribution": "Gary Snyder",
+  "category": "author"
+ },
+ {
+  "index": 135,
+  "file": "assets/IMG_2285.jpg",
+  "tag": "cliff-canyon-vista",
+  "chapter": "fullsize",
+  "quote": "Leave it as it is. The ages have been at work on it, and man can only mar it.",
+  "attribution": "Theodore Roosevelt",
+  "category": "author"
+ },
+ {
+  "index": 136,
+  "file": "assets/IMG_2296.jpg",
+  "tag": "grey-rabbit-on-grass",
+  "chapter": "green",
+  "quote": "What's up, Doc?",
+  "attribution": "Bugs Bunny — ‘Looney Tunes’",
+  "category": "anime"
+ },
+ {
+  "index": 137,
+  "file": "assets/IMG_2337.jpg",
+  "tag": "crashing-wave-foam",
+  "chapter": "sea",
+  "quote": "You can't stop the waves, but you can learn to surf.",
+  "attribution": "Jon Kabat-Zinn",
+  "category": "author"
+ },
+ {
+  "index": 138,
+  "file": "assets/IMG_2634.jpg",
+  "tag": "two-raccoons-huddled",
+  "chapter": "animals",
+  "quote": "Alone we can do so little; together we can do so much.",
+  "attribution": "Helen Keller",
+  "category": "author"
+ },
+ {
+  "index": 139,
+  "file": "assets/IMG_2681.jpg",
+  "tag": "railway-through-dark-forest",
+  "chapter": "green",
+  "quote": "Railway termini are our gates to the glorious and the unknown.",
+  "attribution": "E. M. Forster",
+  "category": "novel"
+ },
+ {
+  "index": 140,
+  "file": "assets/IMG_2682.jpg",
+  "tag": "trail-signs-at-night",
+  "chapter": "night",
+  "quote": "The woods are lovely, dark and deep, but I have promises to keep, and miles to go before I sleep.",
+  "attribution": "Robert Frost",
+  "category": "author"
+ },
+ {
+  "index": 141,
+  "file": "assets/IMG_2814.jpg",
+  "tag": "tower-above-busy-street",
+  "chapter": "city",
+  "quote": "The city is a state of mind, a body of customs and traditions.",
+  "attribution": "Robert E. Park",
+  "category": "author"
+ },
+ {
+  "index": 142,
+  "file": "assets/IMG_2871.jpg",
+  "tag": "small-aquarium-tank",
+  "chapter": "fullsize",
+  "quote": "We forget that the water cycle and the life cycle are one.",
+  "attribution": "Jacques Cousteau",
+  "category": "author"
+ },
+ {
+  "index": 143,
+  "file": "assets/IMG_2962.jpg",
+  "tag": "piglet-close-up",
+  "chapter": "animals",
+  "quote": "I am fond of pigs. Dogs look up to us. Cats look down on us. Pigs treat us as equals.",
+  "attribution": "Winston Churchill",
+  "category": "author"
+ },
+ {
+  "index": 144,
+  "file": "assets/IMG_3066.jpg",
+  "tag": "giant-christmas-tree",
+  "chapter": "city",
+  "quote": "Christmas is not a time nor a season, but a state of mind.",
+  "attribution": "Calvin Coolidge",
+  "category": "author"
+ },
+ {
+  "index": 145,
+  "file": "assets/IMG_3073.jpg",
+  "tag": "star-dome-ceiling",
+  "chapter": "fullsize",
+  "quote": "We are all in the gutter, but some of us are looking at the stars.",
+  "attribution": "Oscar Wilde",
+  "category": "drama"
+ },
+ {
+  "index": 146,
+  "file": "assets/IMG_3137.jpg",
+  "tag": "seagull-in-the-plaza",
+  "chapter": "city",
+  "quote": "Don't believe what your eyes are telling you. All they show is limitation.",
+  "attribution": "Richard Bach",
+  "category": "novel"
+ },
+ {
+  "index": 147,
+  "file": "assets/IMG_3206.jpg",
+  "tag": "ornate-domed-ceiling",
+  "chapter": "fullsize",
+  "quote": "I saw the angel in the marble and carved until I set him free.",
+  "attribution": "Michelangelo",
+  "category": "author"
+ },
+ {
+  "index": 148,
+  "file": "assets/IMG_3225.jpg",
+  "tag": "clock-on-purple-wall",
+  "chapter": "indoors",
+  "quote": "Time you enjoy wasting is not wasted time.",
+  "attribution": "Marthe Troly-Curtin — ‘Phrynette Married’",
+  "category": "novel"
+ },
+ {
+  "index": 149,
+  "file": "assets/IMG_3267.jpg",
+  "tag": "peacock-on-grass",
+  "chapter": "animals",
+  "quote": "Pride makes us artificial and humility makes us real.",
+  "attribution": "Thomas Merton",
+  "category": "author"
+ },
+ {
+  "index": 150,
+  "file": "assets/IMG_3391.jpg",
+  "tag": "sunset-over-the-water",
+  "chapter": "sunset",
+  "quote": "If I can put one touch of rosy sunset into the life of any man or woman, I shall feel that I have worked with God.",
+  "attribution": "G. K. Chesterton",
+  "category": "author"
+ },
+ {
+  "index": 151,
+  "file": "assets/IMG_3409.jpg",
+  "tag": "japanese-castle-view",
+  "chapter": "city",
+  "quote": "Fall seven times, stand up eight.",
+  "attribution": "Japanese proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 152,
+  "file": "assets/IMG_3439.jpg",
+  "tag": "night-street-crossing-sign",
+  "chapter": "night",
+  "quote": "Stand at the crossroads and look; ask for the ancient paths.",
+  "attribution": "Jeremiah 6:16",
+  "category": "proverb"
+ },
+ {
+  "index": 153,
+  "file": "assets/IMG_3452.jpg",
+  "tag": "raccoon-on-the-grass",
+  "chapter": "animals",
+  "quote": "Ain't no thing like me, except me.",
+  "attribution": "Rocket — ‘Guardians of the Galaxy’",
+  "category": "film"
+ },
+ {
+  "index": 154,
+  "file": "assets/IMG_3476.jpg",
+  "tag": "zombie-graffiti-wall",
+  "chapter": "fullsize",
+  "quote": "They're coming to get you, Barbara.",
+  "attribution": "Johnny — ‘Night of the Living Dead’",
+  "category": "film"
+ },
+ {
+  "index": 155,
+  "file": "assets/IMG_3679.jpg",
+  "tag": "monkey-on-the-sand",
+  "chapter": "animals",
+  "quote": "Monkey see, monkey do.",
+  "attribution": "Proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 156,
+  "file": "assets/IMG_3715__2A47BB9E.jpg",
+  "tag": "bamboo-forest-looking-up",
+  "chapter": "green",
+  "quote": "The bamboo that bends is stronger than the oak that resists.",
+  "attribution": "Japanese proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 157,
+  "file": "assets/IMG_3715__736C8F52.jpg",
+  "tag": "north-vancouver-bike-sign",
+  "chapter": "night",
+  "quote": "Life is like riding a bicycle. To keep your balance, you must keep moving.",
+  "attribution": "Albert Einstein",
+  "category": "author"
+ },
+ {
+  "index": 158,
+  "file": "assets/IMG_3716.jpg",
+  "tag": "poster-covered-pole-night",
+  "chapter": "night",
+  "quote": "A picture is a poem without words.",
+  "attribution": "Horace",
+  "category": "author"
+ },
+ {
+  "index": 159,
+  "file": "assets/IMG_3775.jpg",
+  "tag": "skunk-by-the-patio",
+  "chapter": "animals",
+  "quote": "A skunk is better company than a person who prides himself on being ‘frank’.",
+  "attribution": "Robert A. Heinlein",
+  "category": "author"
+ },
+ {
+  "index": 160,
+  "file": "assets/IMG_3815.jpg",
+  "tag": "coral-reef-aquarium",
+  "chapter": "sea",
+  "quote": "The sea is everything. It covers seven-tenths of the terrestrial globe.",
+  "attribution": "Jules Verne",
+  "category": "novel"
+ },
+ {
+  "index": 161,
+  "file": "assets/IMG_3824.jpg",
+  "tag": "maple-leaf-in-hand",
+  "chapter": "still",
+  "quote": "Every leaf speaks bliss to me, fluttering from the autumn tree.",
+  "attribution": "Emily Brontë",
+  "category": "author"
+ },
+ {
+  "index": 162,
+  "file": "assets/IMG_3876.jpg",
+  "tag": "turquoise-shallow-sea",
+  "chapter": "sea",
+  "quote": "The sea! The sea! The open sea! The blue, the fresh, the ever free!",
+  "attribution": "Bryan Waller Procter",
+  "category": "author"
+ },
+ {
+  "index": 163,
+  "file": "assets/IMG_3897.jpg",
+  "tag": "pile-of-pumpkins",
+  "chapter": "indoors",
+  "quote": "I would rather sit on a pumpkin and have it all to myself, than be crowded on a velvet cushion.",
+  "attribution": "Henry David Thoreau",
+  "category": "author"
+ },
+ {
+  "index": 164,
+  "file": "assets/IMG_3904.jpg",
+  "tag": "spiral-cloud-over-river",
+  "chapter": "sunset",
+  "quote": "The most beautiful experience we can have is the mysterious.",
+  "attribution": "Albert Einstein",
+  "category": "author"
+ },
+ {
+  "index": 165,
+  "file": "assets/IMG_3912.jpg",
+  "tag": "empty-country-road",
+  "chapter": "still",
+  "quote": "I took the one less traveled by, and that has made all the difference.",
+  "attribution": "Robert Frost",
+  "category": "author"
+ },
+ {
+  "index": 166,
+  "file": "assets/IMG_3987.jpg",
+  "tag": "sunset-harbour-promenade",
+  "chapter": "sunset",
+  "quote": "Walking is man's best medicine.",
+  "attribution": "Hippocrates",
+  "category": "author"
+ },
+ {
+  "index": 167,
+  "file": "assets/IMG_4013.jpg",
+  "tag": "burger-king-haunted-house",
+  "chapter": "city",
+  "quote": "Beware; for I am fearless, and therefore powerful.",
+  "attribution": "The Creature — ‘Frankenstein’",
+  "category": "novel"
+ },
+ {
+  "index": 168,
+  "file": "assets/IMG_4073.jpg",
+  "tag": "snoopy-graffiti-wall",
+  "chapter": "street",
+  "quote": "Happiness is a warm puppy.",
+  "attribution": "Charles M. Schulz — ‘Peanuts’",
+  "category": "anime"
+ },
+ {
+  "index": 169,
+  "file": "assets/IMG_4179.jpg",
+  "tag": "wading-in-the-lake",
+  "chapter": "sea",
+  "quote": "Water is the driving force of all nature.",
+  "attribution": "Leonardo da Vinci",
+  "category": "author"
+ },
+ {
+  "index": 170,
+  "file": "assets/IMG_4219.jpg",
+  "tag": "black-kitten-closeup",
+  "chapter": "animals",
+  "quote": "A black cat crossing your path signifies that the animal is going somewhere.",
+  "attribution": "Groucho Marx",
+  "category": "author"
+ },
+ {
+  "index": 171,
+  "file": "assets/IMG_4269.jpg",
+  "tag": "narrow-city-alley",
+  "chapter": "street",
+  "quote": "Forget it, Jake. It's Chinatown.",
+  "attribution": "Walsh — ‘Chinatown’",
+  "category": "film"
+ },
+ {
+  "index": 172,
+  "file": "assets/IMG_4455.jpg",
+  "tag": "pink-flowers-projection",
+  "chapter": "green",
+  "quote": "The earth laughs in flowers.",
+  "attribution": "Ralph Waldo Emerson",
+  "category": "author"
+ },
+ {
+  "index": 173,
+  "file": "assets/IMG_4691.jpg",
+  "tag": "bridge-through-the-arch",
+  "chapter": "fullsize",
+  "quote": "The arch never sleeps.",
+  "attribution": "Arabic proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 174,
+  "file": "assets/IMG_5027.jpg",
+  "tag": "duck-diving-in-pond",
+  "chapter": "sea",
+  "quote": "If it looks like a duck, swims like a duck, and quacks like a duck, then it probably is a duck.",
+  "attribution": "Walter Winchell",
+  "category": "proverb"
+ },
+ {
+  "index": 175,
+  "file": "assets/IMG_5081.jpg",
+  "tag": "rooftop-pool-at-night",
+  "chapter": "night",
+  "quote": "Night swimming deserves a quiet night.",
+  "attribution": "R.E.M. — ‘Nightswimming’",
+  "category": "lyric"
+ },
+ {
+  "index": 176,
+  "file": "assets/IMG_5269.jpg",
+  "tag": "sun-glare-over-harbour",
+  "chapter": "sunset",
+  "quote": "Keep your face to the sun and you will never see the shadows.",
+  "attribution": "Helen Keller",
+  "category": "author"
+ },
+ {
+  "index": 177,
+  "file": "assets/IMG_5316.jpg",
+  "tag": "neon-sign-collection-room",
+  "chapter": "indoors",
+  "quote": "Color does not add a pleasant quality to design — it reinforces it.",
+  "attribution": "Pierre Bonnard",
+  "category": "author"
+ },
+ {
+  "index": 178,
+  "file": "assets/IMG_5348.jpg",
+  "tag": "gum-covered-wall",
+  "chapter": "street",
+  "quote": "Art is what you can get away with.",
+  "attribution": "Andy Warhol",
+  "category": "author"
+ },
+ {
+  "index": 179,
+  "file": "assets/IMG_5366.jpg",
+  "tag": "brick-building-outdoor-stairs",
+  "chapter": "city",
+  "quote": "There is no elevator to success — you have to take the stairs.",
+  "attribution": "Zig Ziglar",
+  "category": "author"
+ },
+ {
+  "index": 180,
+  "file": "assets/IMG_5384.jpg",
+  "tag": "seagull-with-a-snack",
+  "chapter": "city",
+  "quote": "Mine! Mine! Mine!",
+  "attribution": "The Seagulls — ‘Finding Nemo’",
+  "category": "film"
+ },
+ {
+  "index": 181,
+  "file": "assets/IMG_5389.jpg",
+  "tag": "padlocks-on-chainlink-fence",
+  "chapter": "street",
+  "quote": "Love conquers all.",
+  "attribution": "Virgil",
+  "category": "author"
+ },
+ {
+  "index": 182,
+  "file": "assets/IMG_5395.jpg",
+  "tag": "wall-of-guitars",
+  "chapter": "indoors",
+  "quote": "One good thing about music, when it hits you, you feel no pain.",
+  "attribution": "Bob Marley",
+  "category": "author"
+ },
+ {
+  "index": 183,
+  "file": "assets/IMG_5400.jpg",
+  "tag": "aerial-city-intersection",
+  "chapter": "city",
+  "quote": "A city is a large community where people are lonesome together.",
+  "attribution": "Herbert Prochnow",
+  "category": "author"
+ },
+ {
+  "index": 184,
+  "file": "assets/IMG_5422.jpg",
+  "tag": "skeleton-wall-art",
+  "chapter": "indoors",
+  "quote": "Alas, poor Yorick! I knew him, Horatio.",
+  "attribution": "Hamlet — ‘Hamlet’",
+  "category": "drama"
+ },
+ {
+  "index": 185,
+  "file": "assets/IMG_5486.jpg",
+  "tag": "graffiti-alley",
+  "chapter": "street",
+  "quote": "Speak softly, but carry a big can of paint.",
+  "attribution": "Banksy",
+  "category": "author"
+ },
+ {
+  "index": 186,
+  "file": "assets/IMG_5534.jpg",
+  "tag": "sunlit-railway-tracks",
+  "chapter": "street",
+  "quote": "It is not down in any map; true places never are.",
+  "attribution": "Herman Melville",
+  "category": "novel"
+ },
+ {
+  "index": 187,
+  "file": "assets/IMG_5750.jpg",
+  "tag": "lake-through-the-trees",
+  "chapter": "sea",
+  "quote": "Heaven is under our feet as well as over our heads.",
+  "attribution": "Henry David Thoreau",
+  "category": "author"
+ },
+ {
+  "index": 188,
+  "file": "assets/IMG_5758.jpg",
+  "tag": "light-on-tree-trunk",
+  "chapter": "still",
+  "quote": "There is a crack in everything. That's how the light gets in.",
+  "attribution": "Leonard Cohen",
+  "category": "lyric"
+ },
+ {
+  "index": 189,
+  "file": "assets/IMG_5780.jpg",
+  "tag": "domed-parliament-building",
+  "chapter": "city",
+  "quote": "Government of the people, by the people, for the people.",
+  "attribution": "Abraham Lincoln",
+  "category": "author"
+ },
+ {
+  "index": 190,
+  "file": "assets/IMG_5795.jpg",
+  "tag": "overflowing-ashtray",
+  "chapter": "indoors",
+  "quote": "A custom loathsome to the eye, hateful to the nose, harmful to the brain, dangerous to the lungs.",
+  "attribution": "King James I — ‘A Counterblaste to Tobacco’",
+  "category": "author"
+ },
+ {
+  "index": 191,
+  "file": "assets/IMG_6178.jpg",
+  "tag": "frost-crystal-on-black",
+  "chapter": "green",
+  "quote": "No snowflake ever falls in the wrong place.",
+  "attribution": "Zen proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 192,
+  "file": "assets/IMG_6307.jpg",
+  "tag": "red-coral-closeup",
+  "chapter": "still",
+  "quote": "Art does not reproduce the visible; rather, it makes visible.",
+  "attribution": "Paul Klee",
+  "category": "author"
+ },
+ {
+  "index": 193,
+  "file": "assets/IMG_6312.jpg",
+  "tag": "blue-jellyfish-swarm",
+  "chapter": "animals",
+  "quote": "The sea is a desert of waves, a wilderness of water.",
+  "attribution": "Langston Hughes",
+  "category": "author"
+ },
+ {
+  "index": 194,
+  "file": "assets/IMG_6349.jpg",
+  "tag": "seal-resting-on-rock",
+  "chapter": "animals",
+  "quote": "Still waters run deep.",
+  "attribution": "English proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 195,
+  "file": "assets/IMG_6365.jpg",
+  "tag": "gondola-on-canal",
+  "chapter": "fullsize",
+  "quote": "Venice is like eating an entire box of chocolate liqueurs in one go.",
+  "attribution": "Truman Capote",
+  "category": "author"
+ },
+ {
+  "index": 196,
+  "file": "assets/IMG_6760.jpg",
+  "tag": "arms-wide-on-dune",
+  "chapter": "sunset",
+  "quote": "I'm the king of the world!",
+  "attribution": "Jack Dawson — ‘Titanic’",
+  "category": "film"
+ },
+ {
+  "index": 197,
+  "file": "assets/IMG_6778.jpg",
+  "tag": "black-squirrel-on-grass",
+  "chapter": "animals",
+  "quote": "The creation of a thousand forests is in one acorn.",
+  "attribution": "Ralph Waldo Emerson",
+  "category": "author"
+ },
+ {
+  "index": 198,
+  "file": "assets/IMG_6863.jpg",
+  "tag": "glowing-clock-at-night",
+  "chapter": "night",
+  "quote": "Time flies over us, but leaves its shadow behind.",
+  "attribution": "Nathaniel Hawthorne",
+  "category": "author"
+ },
+ {
+  "index": 199,
+  "file": "assets/IMG_6991.jpg",
+  "tag": "waterfall-in-green-gorge",
+  "chapter": "fullsize",
+  "quote": "As long as I live, I'll hear waterfalls and birds and winds sing.",
+  "attribution": "John Muir",
+  "category": "author"
+ },
+ {
+  "index": 200,
+  "file": "assets/IMG_7080.jpg",
+  "tag": "cannabis-plant-closeup",
+  "chapter": "green",
+  "quote": "The illegality of cannabis is outrageous.",
+  "attribution": "Carl Sagan (writing as Mr. X)",
+  "category": "author"
+ },
+ {
+  "index": 201,
+  "file": "assets/IMG_7130.jpg",
+  "tag": "autumn-tree-and-tower",
+  "chapter": "city",
+  "quote": "Autumn carries more gold in its pocket than all the other seasons.",
+  "attribution": "Jim Bishop",
+  "category": "author"
+ },
+ {
+  "index": 202,
+  "file": "assets/IMG_7186.jpg",
+  "tag": "birds-on-power-lines",
+  "chapter": "still",
+  "quote": "‘Hope’ is the thing with feathers that perches in the soul, and sings the tune without the words, and never stops at all.",
+  "attribution": "Emily Dickinson",
+  "category": "author"
+ },
+ {
+  "index": 203,
+  "file": "assets/IMG_7323.jpg",
+  "tag": "narrow-alley-with-cones",
+  "chapter": "street",
+  "quote": "The road to success is always under construction.",
+  "attribution": "Lily Tomlin",
+  "category": "author"
+ },
+ {
+  "index": 204,
+  "file": "assets/IMG_7446.jpg",
+  "tag": "downtown-from-above",
+  "chapter": "city",
+  "quote": "God made the country, and man made the town.",
+  "attribution": "William Cowper",
+  "category": "author"
+ },
+ {
+  "index": 205,
+  "file": "assets/IMG_7462.jpg",
+  "tag": "turquoise-lake-through-pines",
+  "chapter": "sea",
+  "quote": "In the pines, in the pines, where the sun never shines.",
+  "attribution": "Traditional — ‘In the Pines’",
+  "category": "lyric"
+ },
+ {
+  "index": 206,
+  "file": "assets/IMG_7986.jpg",
+  "tag": "glowing-star-lamp",
+  "chapter": "night",
+  "quote": "Twinkle, twinkle, little star, how I wonder what you are.",
+  "attribution": "Jane Taylor",
+  "category": "author"
+ },
+ {
+  "index": 207,
+  "file": "assets/IMG_8083.jpg",
+  "tag": "coastal-village-sea-view",
+  "chapter": "sea",
+  "quote": "The fishermen know that the sea is dangerous and the storm terrible, but they have never found these dangers sufficient reason for remaining ashore.",
+  "attribution": "Vincent van Gogh",
+  "category": "author"
+ },
+ {
+  "index": 208,
+  "file": "assets/IMG_8510.jpg",
+  "tag": "ferris-wheel-at-dusk",
+  "chapter": "sunset",
+  "quote": "The wheel in the sky keeps on turnin'.",
+  "attribution": "Journey — ‘Wheel in the Sky’",
+  "category": "lyric"
+ },
+ {
+  "index": 209,
+  "file": "assets/IMG_8548.jpg",
+  "tag": "dog-in-car-window",
+  "chapter": "street",
+  "quote": "A dog is the only thing on earth that loves you more than he loves himself.",
+  "attribution": "Josh Billings",
+  "category": "author"
+ },
+ {
+  "index": 210,
+  "file": "assets/IMG_8670.jpg",
+  "tag": "giant-moon-over-street",
+  "chapter": "night",
+  "quote": "Shoot for the moon. Even if you miss, you'll land among the stars.",
+  "attribution": "Norman Vincent Peale",
+  "category": "author"
+ },
+ {
+  "index": 211,
+  "file": "assets/IMG_8753.jpg",
+  "tag": "rainbow-candy-wall",
+  "chapter": "fullsize",
+  "quote": "We are the music makers, and we are the dreamers of the dreams.",
+  "attribution": "Willy Wonka — ‘Willy Wonka & the Chocolate Factory’",
+  "category": "film"
+ },
+ {
+  "index": 212,
+  "file": "assets/IMG_9224.jpg",
+  "tag": "aurora-over-trees",
+  "chapter": "night",
+  "quote": "The heavens declare the glory of God; the skies proclaim the work of his hands.",
+  "attribution": "Psalm 19:1",
+  "category": "proverb"
+ },
+ {
+  "index": 213,
+  "file": "assets/IMG_9228.jpg",
+  "tag": "moonrise-through-trees",
+  "chapter": "sunset",
+  "quote": "The moon is a friend for the lonesome to talk with.",
+  "attribution": "Carl Sandburg",
+  "category": "author"
+ },
+ {
+  "index": 214,
+  "file": "assets/IMG_9327.jpg",
+  "tag": "fiery-sunset-over-sea",
+  "chapter": "sunset",
+  "quote": "Red sky at night, shepherd's delight.",
+  "attribution": "English proverb",
+  "category": "proverb"
+ },
+ {
+  "index": 215,
+  "file": "assets/IMG_9421.jpg",
+  "tag": "autumn-trees-street",
+  "chapter": "street",
+  "quote": "The leaves fall, the wind blows, and the farm country slowly changes from the summer cottons into its winter wools.",
+  "attribution": "Henry Beston",
+  "category": "author"
+ },
+ {
+  "index": 216,
+  "file": "assets/IMG_9457.jpg",
+  "tag": "customer-parking-mural",
+  "chapter": "street",
+  "quote": "Creativity takes courage.",
+  "attribution": "Henri Matisse",
+  "category": "author"
+ },
+ {
+  "index": 217,
+  "file": "assets/IMG_9507.jpg",
+  "tag": "garden-eels-aquarium",
+  "chapter": "animals",
+  "quote": "A garden is a grand teacher. It teaches patience and careful watchfulness.",
+  "attribution": "Gertrude Jekyll",
+  "category": "author"
+ },
+ {
+  "index": 218,
+  "file": "assets/IMG_9588.jpg",
+  "tag": "shoes-in-bare-tree",
+  "chapter": "street",
+  "quote": "Before you judge a man, walk a mile in his shoes.",
+  "attribution": "Proverb, after Mary T. Lathrap",
+  "category": "proverb"
+ },
+ {
+  "index": 219,
+  "file": "assets/IMG_9951.jpg",
+  "tag": "gum-covered-pole",
+  "chapter": "street",
+  "quote": "Nothing in the world can take the place of persistence.",
+  "attribution": "Calvin Coolidge",
+  "category": "author"
+ },
+ {
+  "index": 220,
+  "file": "assets/IMG_9974.jpg",
+  "tag": "gum-wall-closeup",
+  "chapter": "street",
+  "quote": "Details are not details. They make the design.",
+  "attribution": "Charles Eames",
+  "category": "author"
+ },
+ {
+  "index": 221,
+  "file": "assets/od_photo-5291_singular_display_fullPicture.jpg",
+  "tag": "",
+  "chapter": "city",
+  "quote": "In seed time learn, in harvest teach, in winter enjoy.",
+  "attribution": "William Blake",
+  "category": "author"
+ },
+ {
+  "index": 222,
+  "file": "assets/photo-15827_singular_display_fullPicture.jpg",
+  "tag": "walking-down-city-sidewalk",
+  "chapter": "city",
+  "quote": "Walking is the best possible exercise.",
+  "attribution": "Thomas Jefferson",
+  "category": "author"
+ },
+ {
+  "index": 223,
+  "file": "assets/photo-643_singular_display_fullPicture.jpg",
+  "tag": "heron-on-calm-lake",
+  "chapter": "still",
+  "quote": "Attention is the beginning of devotion.",
+  "attribution": "Mary Oliver",
+  "category": "author"
+ }
+]
