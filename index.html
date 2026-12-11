@@ -4586,8 +4586,8 @@ window.__STUDIO_APPLY_LANG__=function(lang){
      idx    = serial % pool.length
      pool   = the room's own canonical ordered array (HANDS: the
               SIGNS dictionary; BRAIN: the library topics alone —
-              carried here as digest.know; papers: the papers list;
-              cocktails: the cocktail list)
+              the first digest.knowCount rows of the brain array;
+              papers: the papers list; cocktails: the cocktail list)
    Same day, same pick, on the portal card and in the room
    itself; no storage, no randomness. HANDS' sign of the day has
    always used exactly this rule (serial mod dictionary size, so
@@ -4631,16 +4631,16 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     if(m){ var t=m[curLang()]; if(t) return t; }
     return r[baseIdx||1]||'';
   }
-  function pick(pool){
+  function pick(pool, limit){
     if(!pool||!pool.length) return null;
     var n=new Date();
     var serial=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);
-    return pool[serial%pool.length];
+    return pool[serial%(limit||pool.length)];
   }
   function fillDigest(d){
     var s=pick(d.digest.sign);
     if(s){ setT('tdSignT', titleOf(s)); setT('tdSignS', snippetOf(s, 2)); }
-    var k=pick(d.digest.know);
+    var k=pick(d.brain, d.digest.knowCount);
     if(k){ setT('tdKnowT', titleOf(k)); setT('tdKnowS', snippetOf(k)); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
     var c=pick(d.cocktails);
     if(c){ setT('tdDrinkT', titleOf(c)); setT('tdDrinkS', snippetOf(c)); }
