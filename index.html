@@ -4576,14 +4576,24 @@ window.__STUDIO_APPLY_LANG__=function(lang){
    box's first focus/input, or when the digest section nears
    the viewport — so first paint never pays for it.
 
-   DAILY-PICK SEED (shared convention): a pick is a pure
-   function of the calendar day —
-     days = Math.floor(Date.now() / 86400000)     (UTC days since epoch)
-     idx  = (days * 2654435761 >>> 0) % pool.length   (Knuth hash)
-   Same day, same pick, for every visitor; no storage, no
-   randomness. The HANDS / BRAIN daily features built alongside
-   this use the same date-seed family (days since epoch); each
-   page renders its own pick independently.
+   DAILY-PICK SEED (shared STUDIO convention — the ONE rule every
+   "today's …" feature in the studio follows; unified 2026-12-11
+   after the portal and the rooms were found showing different
+   picks for the same day):
+     serial = the visitor's LOCAL calendar date as a day serial,
+              Math.round(Date.UTC(y, m, d) / 86400000) taken from
+              the local date parts of `new Date()`
+     idx    = serial % pool.length
+     pool   = the room's own canonical ordered array (HANDS: the
+              SIGNS dictionary; BRAIN: the library topics alone —
+              carried here as digest.know; papers: the papers list;
+              cocktails: the cocktail list)
+   Same day, same pick, on the portal card and in the room
+   itself; no storage, no randomness. HANDS' sign of the day has
+   always used exactly this rule (serial mod dictionary size, so
+   the signs take their turns in order); BRAIN's 今日の知識 was
+   switched to it on 2026-12-11 — do not reintroduce a second
+   formula (hash variants, UTC-day seeds) on either side.
    ============================================================ */
 (function(){
   var data=null, loading=null;
@@ -4623,13 +4633,14 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   }
   function pick(pool){
     if(!pool||!pool.length) return null;
-    var days=Math.floor(Date.now()/86400000);
-    return pool[((days*2654435761)>>>0)%pool.length];
+    var n=new Date();
+    var serial=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);
+    return pool[serial%pool.length];
   }
   function fillDigest(d){
     var s=pick(d.digest.sign);
     if(s){ setT('tdSignT', titleOf(s)); setT('tdSignS', snippetOf(s, 2)); }
-    var k=pick(d.brain);
+    var k=pick(d.digest.know);
     if(k){ setT('tdKnowT', titleOf(k)); setT('tdKnowS', snippetOf(k)); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
     var c=pick(d.cocktails);
     if(c){ setT('tdDrinkT', titleOf(c)); setT('tdDrinkS', snippetOf(c)); }
