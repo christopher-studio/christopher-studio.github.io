@@ -1,271 +1,667 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>やさしい論文 — 開く本 · Christopher Studio</title>
-<meta name="description" content="やさしい論文 — 「開く本」の読書室。本文は総ルビ、8言語で本文まで切り替わります。">
+<title data-i18n="title" data-i18n-full>やさしい論文 — STUDIO R · PAPERS | Christopher Studio</title>
+<meta name="description" content="世界中の論文を、小学生でもわかる言葉で読む部屋。STUDIO R — PAPERS, MADE PLAIN.">
 <style>
-  :root{
-    --ink:#2b2620; --dim:#7a7264; --bg:#efe7d6; --paper:#fdfaf1;
-    --amber:#b97f26; --line:rgba(43,38,32,.16); --cover:#5a4632;
-  }
-  *{ box-sizing:border-box; }
-  body{
-    margin:0; color:var(--ink); background:linear-gradient(180deg,#f4eddc,var(--bg) 40%,#e7dcc2);
-    font-family:"Hiragino Mincho ProN","Hiragino Mincho","Noto Serif JP",serif;
-    min-height:100vh;
-  }
-  .head{ padding:calc(64px + env(safe-area-inset-top)) 18px 6px; max-width:940px; margin:0 auto; }
-  .kick{ font-size:11px; letter-spacing:.3em; color:var(--amber); margin:0 0 6px; font-family:"Hiragino Kaku Gothic ProN",system-ui,sans-serif; }
-  h1{ font-size:clamp(24px,5.6vw,36px); margin:0 0 8px; letter-spacing:.05em; }
-  .lede{ margin:0; line-height:1.95; font-size:14.5px; color:var(--dim); max-width:42em; }
-  .shelf{ max-width:940px; margin:20px auto 0; padding:0 18px calc(48px + env(safe-area-inset-bottom));
-    display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; }
-  .book-cover{
-    appearance:none; text-align:left; cursor:pointer; border:0; border-radius:4px 10px 10px 4px;
-    background:linear-gradient(135deg, var(--cover), #41321f); color:#f2e8d2;
-    padding:14px 14px 12px 18px; min-height:128px; position:relative;
-    box-shadow:inset 4px 0 0 rgba(0,0,0,.35), 0 6px 16px rgba(60,45,20,.25);
-    font-family:inherit; display:flex; flex-direction:column; gap:8px;
-  }
-  .book-cover .bc-title{ font-size:14.5px; line-height:1.65; }
-  .book-cover .bc-meta{ margin-top:auto; font-size:11px; color:#cbbd97; letter-spacing:.08em; }
-  .book-cover .bc-nobel{
-    position:absolute; top:8px; right:8px; font-size:9.5px; letter-spacing:.18em;
-    border:1px solid #d9a441; color:#eec27a; border-radius:999px; padding:2px 8px;
-    font-family:"Hiragino Kaku Gothic ProN",system-ui,sans-serif;
-  }
-  /* ---- the opening book ---- */
-  .book-overlay{
-    position:fixed; inset:0; z-index:8000; display:none; overflow:auto;
-    background:rgba(24,19,12,.9); padding:calc(70px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));
-  }
-  .book-overlay.on{ display:block; }
-  .book{
-    max-width:880px; margin:0 auto; perspective:1400px;
-  }
-  .book-inner{
-    display:grid; grid-template-columns:1fr 1fr; gap:0; position:relative;
-    transform-origin:left center;
-  }
-  @media (max-width:680px){ .book-inner{ grid-template-columns:1fr; } }
-  .page{
-    background:var(--paper); padding:26px 28px; min-height:420px;
-    box-shadow:0 24px 60px rgba(0,0,0,.5);
-  }
-  .page.left{ border-radius:6px 0 0 6px; border-right:1px solid rgba(43,38,32,.14); }
-  .page.right{ border-radius:0 6px 6px 0; }
-  @media (max-width:680px){
-    .page.left{ border-radius:6px 6px 0 0; border-right:0; border-bottom:1px solid rgba(43,38,32,.14); }
-    .page.right{ border-radius:0 0 6px 6px; }
-  }
-  .book-overlay.on .page.left{ animation:openLeft 0.9s cubic-bezier(.3,.7,.3,1) both; transform-origin:left center; }
-  @keyframes openLeft{ from{ transform:rotateY(24deg); opacity:.4; } to{ transform:rotateY(0); opacity:1; } }
-  .page .pg-kick{ font-size:10.5px; letter-spacing:.28em; color:var(--amber); margin:0 0 8px; font-family:"Hiragino Kaku Gothic ProN",system-ui,sans-serif; }
-  .page h2{ font-size:20px; line-height:1.6; margin:0 0 10px; }
-  .page .meta{ font-size:12px; color:var(--dim); letter-spacing:.06em; margin:0 0 14px; }
-  .page p.body{ font-size:15px; line-height:2.05; margin:0; }
-  .page p.body ruby rt{ font-size:.52em; color:#8a6d1f; }
-  .level-tabs{ display:flex; gap:6px; margin:0 0 12px; font-family:"Hiragino Kaku Gothic ProN",system-ui,sans-serif; }
-  .level-tabs button{
-    appearance:none; border:1px solid rgba(43,38,32,.3); background:transparent; color:var(--ink);
-    border-radius:999px; padding:6px 14px; font-size:12.5px; cursor:pointer;
-  }
-  .level-tabs button[aria-pressed="true"]{ background:var(--ink); color:var(--paper); }
-  .gloss{ margin-top:18px; border-top:1px dashed rgba(43,38,32,.25); padding-top:12px; }
-  .gloss h3{ font-size:11px; letter-spacing:.24em; color:var(--amber); margin:0 0 8px; font-family:"Hiragino Kaku Gothic ProN",system-ui,sans-serif; }
-  .gloss dl{ margin:0; font-size:13px; line-height:1.9; }
-  .gloss dt{ font-weight:700; }
-  .gloss dd{ margin:0 0 8px; color:#4c463c; }
-  .book-close{
-    position:fixed; top:calc(66px + env(safe-area-inset-top)); right:16px; z-index:8001;
-    width:44px; height:44px; border-radius:50%; border:1px solid rgba(242,236,220,.45);
-    background:rgba(24,19,12,.6); color:#f2ecdc; font-size:18px; cursor:pointer; display:none;
-  }
-  .book-overlay.on ~ .book-close, .book-close.on{ display:block; }
-  .doi-link{ display:inline-block; margin-top:16px; font-size:12.5px; color:var(--amber); letter-spacing:.05em; }
+:root{
+  --ink:#22304A; --blue:#2E5FA3; --red:#D8543E; --paper:#FFFDF6; --cream:#FDFBF2;
+  --dim:#5A6B84; --edge:#22304A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  background-color:var(--cream);
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,0) 0 26px, rgba(216,84,62,.35) 26px 27.5px, rgba(0,0,0,0) 27.5px),
+    repeating-linear-gradient(180deg, rgba(46,95,163,0) 0 27px, rgba(46,95,163,.13) 27px 28px);
+  background-attachment:fixed;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 96px}
+/* masthead — first content clears the fixed top-left cluster band
+   (top:10-50) and keeps the top-right disc reserve (top:10-56 /
+   right:12-58) free: the kick row never reaches the right corner. */
+.mast{padding-top:calc(74px + env(safe-area-inset-top,0px))}
+.kick{font:700 11px/1.4 Georgia,'Times New Roman',serif;letter-spacing:.34em;color:var(--blue)}
+.mast h1{
+  font-family:Georgia,'Hiragino Mincho ProN','Yu Mincho',serif;font-weight:700;
+  font-size:clamp(36px,8vw,56px);line-height:1.15;margin:10px 0 6px;letter-spacing:.02em;
+}
+.mast .en-name{font-family:Georgia,'Times New Roman',serif;font-size:clamp(13px,2.6vw,17px);letter-spacing:.28em;color:var(--dim);margin:0 0 14px}
+.lede{font-size:15.5px;line-height:1.9;margin:0;max-width:34em}
+.countline{margin:16px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.count-chip{
+  display:inline-block;background:var(--ink);color:var(--cream);border-radius:999px;
+  padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.06em;
+}
+.sticker{
+  display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#FFFDF6;
+  border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;letter-spacing:.08em;
+  transform:rotate(-4deg);box-shadow:0 3px 8px rgba(34,48,74,.25);
+}
+.sticker::before{content:"";width:8px;height:8px;border-radius:50%;background:#FFFDF6;opacity:.85}
+/* search + filters */
+.search-card{
+  margin-top:30px;background:var(--paper);border:2px solid var(--edge);border-radius:14px;
+  box-shadow:6px 7px 0 rgba(34,48,74,.14);padding:16px;
+}
+.search-card label{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--blue);display:block;margin-bottom:8px}
+.search-row{display:flex;gap:10px}
+.search-row input{
+  flex:1;min-width:0;min-height:52px;border:1.6px solid rgba(34,48,74,.4);border-radius:10px;
+  padding:10px 14px;font-size:17px;font-family:inherit;color:var(--ink);background:#fff;
+}
+.search-row input:focus{outline:3px solid rgba(46,95,163,.35);border-color:var(--blue)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{
+  border:1.6px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;
+  padding:8px 14px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;min-height:40px;
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.chip:active{transform:scale(.96)}
+.hits{font-size:13px;color:var(--dim);margin:14px 2px 0}
+/* paper cards */
+.shelf{margin-top:8px}
+.pcard{
+  display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);
+  background:var(--paper);border:2px solid var(--edge);border-radius:12px;
+  box-shadow:5px 6px 0 rgba(34,48,74,.13);padding:18px 18px 16px;margin:16px 0;
+}
+.pcard:nth-child(odd){transform:rotate(-.35deg)}
+.pcard:nth-child(even){transform:rotate(.3deg)}
+.pcard:active{transform:scale(.99)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.badge{
+  font-size:11.5px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 11px;
+  border:1.5px solid var(--blue);color:var(--blue);background:rgba(46,95,163,.07);
+}
+.badge.ready{border-color:var(--ink);color:var(--cream);background:var(--ink)}
+.badge.nobel{border-color:var(--red);color:#fff;background:var(--red);transform:rotate(-3deg)}
+.badge.fb{border-style:dashed;border-color:var(--blue);color:var(--blue);background:transparent}
+.pcard h3{font-family:Georgia,'Hiragino Mincho ProN','Yu Mincho',serif;font-size:20px;line-height:1.5;margin:0 0 6px}
+.orig-title{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:13.5px;color:var(--dim);margin:0 0 6px;line-height:1.55}
+.meta{font-size:12.5px;color:var(--dim);margin:0;line-height:1.7}
+.one-line{font-size:14.5px;line-height:1.8;margin:10px 0 0}
+.one-line b{color:var(--red)}
+.nohits{
+  background:var(--paper);border:2px dashed rgba(34,48,74,.45);border-radius:12px;
+  padding:22px 18px;margin:18px 0;text-align:center;font-size:14.5px;line-height:1.8;
+}
+.nohits button{
+  margin-top:12px;background:var(--red);color:#fff;border:0;border-radius:999px;cursor:pointer;
+  padding:12px 22px;font-size:15px;font-weight:800;font-family:inherit;min-height:48px;
+}
+/* detail */
+#view-detail{padding-top:calc(70px + env(safe-area-inset-top,0px))}
+.back-btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;cursor:pointer;
+  border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);
+  font:700 14px/1.2 inherit;font-family:inherit;box-shadow:3px 4px 0 rgba(34,48,74,.15);
+}
+.back-btn:active{transform:scale(.97)}
+.detail{margin-top:20px}
+.detail h2{font-family:Georgia,'Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(24px,5.4vw,32px);line-height:1.45;margin:12px 0 8px}
+.detail .orig{font-family:Georgia,'Times New Roman',serif;font-style:italic;color:var(--dim);font-size:15px;line-height:1.6;margin:0 0 6px}
+.conc{
+  background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;
+  box-shadow:6px 7px 0 rgba(34,48,74,.14);padding:20px 20px 18px;margin:20px 0 22px;position:relative;overflow:hidden;
+}
+.conc::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1.6px;background:rgba(216,84,62,.5)}
+.conc .q{font-size:12.5px;font-weight:800;letter-spacing:.22em;color:var(--red);margin:0 0 8px;padding-left:22px}
+.conc .a{font-size:19.5px;line-height:1.75;font-weight:600;margin:0;padding-left:22px}
+.level-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:0 0 14px}
+.ltab{
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:12px;cursor:pointer;
+  padding:11px 6px 9px;font-family:inherit;font-size:16px;font-weight:800;min-height:58px;line-height:1.3;
+}
+.ltab small{display:block;font-size:11px;font-weight:600;color:var(--dim);margin-top:2px}
+.ltab[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+.ltab[aria-selected="true"] small{color:rgba(253,251,242,.75)}
+.ltab:active{transform:scale(.98)}
+.level-body{
+  background:var(--paper);border:2px solid var(--edge);border-radius:12px;
+  box-shadow:5px 6px 0 rgba(34,48,74,.12);padding:20px;font-size:16.5px;line-height:1.95;
+}
+.level-body p{margin:0 0 1em}
+.level-body p:last-child{margin-bottom:0}
+.sec-h{font-family:Georgia,'Hiragino Mincho ProN',serif;font-size:18px;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+.sec-h::after{content:"";flex:1;height:1.6px;background:rgba(34,48,74,.3)}
+.gloss-chips{display:flex;gap:8px;flex-wrap:wrap}
+.gchip{
+  border:1.6px solid var(--blue);color:var(--blue);background:rgba(46,95,163,.06);border-radius:999px;
+  padding:8px 14px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;min-height:40px;
+}
+.gchip[aria-expanded="true"]{background:var(--blue);color:#fff}
+.gloss-panel{
+  display:none;margin-top:12px;background:#FFF8E6;border:1.6px dashed rgba(34,48,74,.5);border-radius:10px;
+  padding:14px 16px;font-size:14.5px;line-height:1.8;
+}
+.gloss-panel.open{display:block}
+.gloss-panel b{color:var(--red);margin-right:8px}
+/* furigana (ruby) — JA elementary texts carry 漢字《よみ》 notation, rendered
+   as <ruby>; ruby-on containers get extra line room so rt never collides */
+ruby rt{font-size:.52em;letter-spacing:.01em}
+.one-line.ruby-on{line-height:2.1}
+.conc .a.ruby-on{line-height:2.25}
+.level-body.ruby-on{line-height:2.3}
+.gchip{line-height:1.7}
+.gloss-panel.ruby-on{line-height:2.05}
+.abs-text{
+  background:rgba(34,48,74,.045);border:1.4px solid rgba(34,48,74,.25);border-radius:10px;
+  padding:16px;font-size:13.5px;line-height:1.85;color:#33415C;max-height:300px;overflow:auto;white-space:pre-wrap;
+}
+.src-link{
+  display:inline-flex;align-items:center;min-height:48px;padding:11px 22px;margin-top:14px;
+  background:var(--blue);color:#fff;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;
+}
+.src-link:active{transform:scale(.97)}
+.limited-note{font-size:13px;color:var(--red);line-height:1.8;margin-top:10px;font-weight:600}
+.fb-note{font-size:13px;color:var(--blue);line-height:1.8;margin-top:10px;font-weight:600}
+/* request */
+.req-card{
+  margin-top:44px;background:var(--paper);border:2px solid var(--edge);border-radius:14px;
+  box-shadow:6px 7px 0 rgba(34,48,74,.14);padding:22px 20px;
+}
+.req-card h2{font-family:Georgia,'Hiragino Mincho ProN','Yu Mincho',serif;font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.req-note{font-size:14px;line-height:1.85;color:#33415C;margin:8px 0 16px}
+.req-card label{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--blue);display:block;margin:14px 0 7px}
+.req-card input[type="text"], .req-card textarea{
+  width:100%;border:1.6px solid rgba(34,48,74,.4);border-radius:10px;background:#fff;color:var(--ink);
+  padding:11px 14px;font-size:16px;font-family:inherit;
+}
+.req-card input[type="text"]{min-height:50px}
+.req-card textarea{min-height:110px;font-size:13.5px;line-height:1.7;resize:vertical}
+.req-card input:focus,.req-card textarea:focus{outline:3px solid rgba(46,95,163,.35);border-color:var(--blue)}
+.btn{
+  display:inline-flex;align-items:center;min-height:50px;padding:12px 24px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--ink);color:var(--cream);font:800 15px/1.2 inherit;font-family:inherit;margin-top:16px;
+}
+.btn.red{background:var(--red);color:#fff}
+.btn:active{transform:scale(.97)}
+.status-line{font-size:13.5px;color:var(--blue);font-weight:700;margin-top:10px;min-height:1.4em}
+.req-item{
+  border:1.6px solid rgba(34,48,74,.35);border-radius:10px;padding:12px 14px;margin-top:10px;background:#fff;
+  display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+}
+.req-item .rt{font-size:14.5px;font-weight:700;line-height:1.6}
+.req-item .ri{font-size:12.5px;color:var(--dim);line-height:1.6;word-break:break-all}
+.req-item .st{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:4px 11px;border:1.5px solid var(--blue);color:var(--blue)}
+.req-item .st.ready{border-color:var(--red);background:var(--red);color:#fff;cursor:pointer;font-family:inherit}
+.foot-note{margin-top:52px;font-size:12.5px;line-height:1.9;color:var(--dim)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:559px){
+  .mast{padding-top:calc(66px + env(safe-area-inset-top,0px))}
+  #view-detail{padding-top:calc(62px + env(safe-area-inset-top,0px))}
+  .conc .a{font-size:18px}
+  .level-body{font-size:16px;padding:17px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<header class="head">
-  <p class="kick">B2 — READING</p>
-  <h1 data-i18n-full data-i18n="pp_title">やさしい論文 — 開く本</h1>
-  <p class="lede" data-i18n-full data-i18n="pp_lede">地下2階の読書室。本を選ぶと、表紙が開いて見開きになります。本文は総ルビ（漢字＋ふりがな）で、8言語すべてで本文まで切り替わります。</p>
-</header>
+  <!-- ================= HOME ================= -->
+  <div id="view-home">
+    <header class="mast">
+      <p class="kick">STUDIO R · PAPERS, MADE PLAIN</p>
+      <h1 data-i18n="roomName" data-i18n-full>やさしい論文</h1>
+      <p class="en-name">THE WORLD'S PAPERS, IN PLAIN WORDS</p>
+      <p class="lede" data-i18n="lede" data-i18n-full>世界中の論文を、小学生でもわかる言葉に置き換えて読める部屋です。むずかしい言葉はぜんぶ身近な言葉とたとえ話に変えて、「つまり何が分かったの？」から先に伝えます。</p>
+      <div class="countline">
+        <span class="count-chip" id="countChip"></span>
+        <span class="sticker" data-i18n="stickerNew" data-i18n-full>新着は順次追加中</span>
+      </div>
+    </header>
 
-<main class="shelf" id="shelf"></main>
+    <section class="search-card" aria-label="Search the shelf">
+      <label for="q" data-i18n="searchLabel" data-i18n-full>論文をさがす</label>
+      <div class="search-row">
+        <input id="q" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="タイトル・著者・キーワード（例：DNA、重力波）">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Fields"></div>
+      <p class="hits" id="hits"></p>
+    </section>
 
-<div class="book-overlay" id="bookOverlay">
-  <div class="book">
-    <div class="book-inner">
-      <section class="page left">
-        <p class="pg-kick" data-i18n-full data-i18n="pp_conclusion">結論</p>
-        <h2 id="bkTitle"></h2>
-        <p class="meta" id="bkMeta"></p>
-        <p class="body" id="bkConclusion"></p>
-        <a class="doi-link" id="bkDoi" href="#" target="_blank" rel="noopener">DOI</a>
-      </section>
-      <section class="page right">
-        <p class="pg-kick" data-i18n-full data-i18n="pp_read">やさしく読む</p>
-        <div class="level-tabs" id="levelTabs">
-          <button type="button" data-level="elem" data-i18n-full data-i18n="pp_elem">小学生</button>
-          <button type="button" data-level="junior" data-i18n-full data-i18n="pp_junior">中学生</button>
-          <button type="button" data-level="adult" data-i18n-full data-i18n="pp_adult">大人</button>
-        </div>
-        <p class="body" id="bkLevel"></p>
-        <div class="gloss">
-          <h3 data-i18n-full data-i18n="pp_gloss">用語</h3>
-          <dl id="bkGloss"></dl>
-        </div>
-      </section>
+    <main class="shelf" id="list" aria-live="polite"></main>
+    <div class="nohits" id="nohits" hidden>
+      <p data-i18n="noHits" data-i18n-full>その言葉では、棚に見つかりませんでした。その論文も、やさしい言葉で読みたいですか？</p>
+      <button type="button" id="btn-nohit-req" data-i18n="reqThis" data-i18n-full>この論文をリクエスト</button>
     </div>
+
+    <section class="req-card" id="request">
+      <h2><span data-i18n="reqTitle" data-i18n-full>読みたい論文をリクエスト</span><span class="sticker" data-i18n="reqSticker" data-i18n-full>リクエスト</span></h2>
+      <p class="req-note" data-i18n="reqNote" data-i18n-full>「この論文も、やさしい言葉で読みたい」と思ったら、ここからリクエストできます。タイトルだけでも、番号（DOI）やURLだけでも大丈夫です。</p>
+      <label for="req-title" data-i18n="reqTitleLabel" data-i18n-full>論文のタイトル（分かる範囲で）</label>
+      <input id="req-title" type="text" data-i18n-ph="reqTitlePh" placeholder="例：ブラックホールの写真を撮った論文" autocomplete="off">
+      <label for="req-id" data-i18n="reqIdLabel" data-i18n-full>論文の番号（DOI）やURL（あれば）</label>
+      <input id="req-id" type="text" data-i18n-ph="reqIdPh" placeholder="例：10.1038/… や https://arxiv.org/abs/…" autocomplete="off">
+      <button class="btn" id="btn-req-add" type="button" data-i18n="reqAdd" data-i18n-full>リクエスト中リストに入れる</button>
+      <p class="status-line" id="req-form-note" role="status"></p>
+
+      <div id="req-list-wrap" hidden>
+        <h3 class="sec-h" data-i18n="reqListTitle" data-i18n-full>リクエスト中</h3>
+        <div id="req-list"></div>
+        <div id="req-send">
+          <p class="req-note" data-i18n="reqSendText" data-i18n-full>このページからは自動で送信できません。代わりに、下のリクエスト文をコピーして、Claudeとのチャットに貼って送ってください。届いたリクエストは、やさしい要約を作る順番の先頭に入ります。要約が追加されると、次にこのページが更新されたときに「読めるようになりました」と表示されます。</p>
+          <label for="req-msg" data-i18n="reqMsgLabel" data-i18n-full>Claudeへのリクエスト文</label>
+          <textarea id="req-msg" readonly></textarea>
+          <button class="btn red" id="btn-req-copy" type="button" data-i18n="reqCopy" data-i18n-full>リクエスト文をコピーする</button>
+          <p class="status-line" id="req-copy-note" role="status"></p>
+        </div>
+        <p class="req-note" data-i18n="reqSessionNote" data-i18n-full>リクエスト中リストは、このページを開いている間のものです。ページを閉じると消えるので、コピーしたリクエスト文は先に送っておいてください。</p>
+      </div>
+    </section>
+
+    <p class="foot-note" data-i18n="footNote" data-i18n-full>やさしい要約は、元の論文の要旨（研究のまとめ）と内容をもとに作っています。要旨の文章が公開データベースに収録されている論文では、各論文ページに原文の要旨も一緒に表示します。くわしく確かめたいときは、「元の論文を読む」リンクからどうぞ。要旨が公開されていない論文の要約は、タイトルと書誌情報をもとにした「限定版」であることを、その論文ページに明記します。</p>
   </div>
+
+  <!-- ================= DETAIL ================= -->
+  <div id="view-detail" hidden>
+    <button class="back-btn" id="btn-back" type="button">← <span data-i18n="backList" data-i18n-full>一覧へもどる</span></button>
+    <article class="detail" id="detail"></article>
+  </div>
+
 </div>
-<button class="book-close" id="bookClose" type="button" aria-label="close">×</button>
-
 <script src="papers-data.js"></script>
-<script src="papers-data-en.js"></script>
-<script src="papers-data-ko.js"></script>
-<script src="papers-data-es.js"></script>
-<script src="papers-data-fr.js"></script>
-<script src="papers-data-zh.js"></script>
-<script src="papers-data-pt.js"></script>
-<script src="papers-data-de.js"></script>
 <script>
-(function(){
+/* STUDIO R — page dictionary for the global language switcher (LANG-SNIPPET v1).
+   The room's UI chrome follows the studio language, and so do the paper
+   bodies: translations live in papers-data-<lang>.js (lazy-loaded per
+   language, generated by build-data.cjs from the canonical i18n store).
+   A paper not yet translated into the current language falls back to its
+   Japanese body with a visible badge/note. */
+window.__STUDIO_DICT__ = {
+"title": {"ja":"やさしい論文 — STUDIO R · PAPERS | Christopher Studio","en":"Papers in Plain Words — STUDIO R · PAPERS | Christopher Studio","ko":"쉬운 논문 — STUDIO R · PAPERS | Christopher Studio","es":"Artículos en palabras simples — STUDIO R · PAPERS | Christopher Studio","fr":"Les articles en mots simples — STUDIO R · PAPERS | Christopher Studio","zh":"易懂论文 — STUDIO R · PAPERS | Christopher Studio","pt":"Artigos em palavras simples — STUDIO R · PAPERS | Christopher Studio","de":"Arbeiten in einfachen Worten — STUDIO R · PAPERS | Christopher Studio"},
+"roomName": {"ja":"やさしい論文","en":"Papers, Made Plain","ko":"쉬운 논문","es":"Artículos en palabras simples","fr":"Les articles en mots simples","zh":"易懂论文","pt":"Artigos em palavras simples","de":"Arbeiten in einfachen Worten"},
+"lede": {"ja":"世界中の論文を、小学生でもわかる言葉に置き換えて読める部屋です。むずかしい言葉はぜんぶ身近な言葉とたとえ話に変えて、「つまり何が分かったの？」から先に伝えます。","en":"A room where papers from all over the world are retold in words an elementary-school student can follow. Every hard word becomes a familiar word or an everyday example — and every paper starts with what it actually found.","ko":"전 세계의 논문을 초등학생도 이해할 수 있는 말로 바꿔 읽는 방입니다. 어려운 말은 모두 익숙한 말과 비유로 바꾸고, '결국 무엇이 밝혀졌는지'부터 전합니다.","es":"Una sala donde los artículos científicos de todo el mundo se cuentan con palabras que hasta un niño de primaria puede seguir. Cada palabra difícil se cambia por una palabra cercana o un ejemplo cotidiano, y cada artículo empieza por lo que realmente descubrió.","fr":"Une pièce où les articles scientifiques du monde entier sont racontés avec des mots qu'un écolier peut suivre. Chaque mot difficile devient un mot familier ou un exemple du quotidien, et chaque article commence par ce qu'il a vraiment découvert.","zh":"把世界各国的论文用小学生也能懂的话重新讲述的房间。难懂的词全都换成身边的词和比喻，而且每篇都先讲清『到底弄明白了什么』。","pt":"Uma sala onde os artigos científicos de todo o mundo são contados com palavras que até uma criança do ensino fundamental entende. Cada palavra difícil vira uma palavra familiar ou um exemplo do dia a dia, e cada artigo começa pelo que ele realmente descobriu.","de":"Ein Raum, in dem wissenschaftliche Arbeiten aus aller Welt in Worten nacherzählt werden, denen schon ein Grundschulkind folgen kann. Jedes schwere Wort wird zu einem vertrauten Wort oder einem Alltagsbeispiel — und jede Arbeit beginnt mit dem, was sie wirklich herausgefunden hat."},
+"stickerNew": {"ja":"新着は順次追加中","en":"New papers added as they are retold","ko":"새 논문이 차례로 추가됩니다","es":"Se añaden artículos nuevos poco a poco","fr":"De nouveaux articles arrivent peu à peu","zh":"新论文陆续添加中","pt":"Novos artigos são adicionados aos poucos","de":"Neue Arbeiten kommen nach und nach dazu"},
+"countFmt": {"ja":"全{n}本の論文","en":"{n} papers on the shelf","ko":"논문 {n}편","es":"{n} artículos en la estantería","fr":"{n} articles sur l'étagère","zh":"共 {n} 篇论文","pt":"{n} artigos na prateleira","de":"{n} Arbeiten im Regal"},
+"hitsFmt": {"ja":"{n}本が見つかりました","en":"{n} found","ko":"{n}편을 찾았습니다","es":"{n} encontrados","fr":"{n} trouvés","zh":"找到 {n} 篇","pt":"{n} encontrados","de":"{n} gefunden"},
+"searchLabel": {"ja":"論文をさがす","en":"Search the shelf","ko":"논문 찾기","es":"Buscar artículos","fr":"Chercher un article","zh":"找论文","pt":"Procurar artigos","de":"Arbeiten suchen"},
+"searchPh": {"ja":"タイトル・著者・キーワード（例：DNA、重力波）","en":"Title, author or keyword (e.g. DNA, gravity)","ko":"제목·저자·키워드 (예: DNA, 중력파)","es":"Título, autor o palabra clave (ej.: ADN, gravedad)","fr":"Titre, auteur ou mot-clé (ex. : ADN, gravité)","zh":"标题·作者·关键词（例：DNA、引力波）","pt":"Título, autor ou palavra-chave (ex.: DNA, gravidade)","de":"Titel, Autor oder Stichwort (z. B. DNA, Gravitation)"},
+"allLabel": {"ja":"すべて","en":"All","ko":"전부","es":"Todo","fr":"Tout","zh":"全部","pt":"Tudo","de":"Alle"},
+"cl_science": {"ja":"うちゅう・物理","en":"Space & Physics","ko":"우주·물리","es":"Espacio y física","fr":"Espace et physique","zh":"宇宙·物理","pt":"Espaço e física","de":"Weltall & Physik"},
+"cl_nature": {"ja":"自然・地球","en":"Nature & Earth","ko":"자연·지구","es":"Naturaleza y Tierra","fr":"Nature et Terre","zh":"自然·地球","pt":"Natureza e Terra","de":"Natur & Erde"},
+"cl_body": {"ja":"からだ・生命","en":"Body & Life","ko":"몸·생명","es":"Cuerpo y vida","fr":"Corps et vie","zh":"身体·生命","pt":"Corpo e vida","de":"Körper & Leben"},
+"cl_math": {"ja":"数学","en":"Mathematics","ko":"수학","es":"Matemáticas","fr":"Mathématiques","zh":"数学","pt":"Matemática","de":"Mathematik"},
+"cl_digital": {"ja":"コンピュータ・AI","en":"Computers & AI","ko":"컴퓨터·AI","es":"Computación e IA","fr":"Informatique et IA","zh":"计算机·AI","pt":"Computação e IA","de":"Computer & KI"},
+"cl_food": {"ja":"食べもの","en":"Food","ko":"음식","es":"Comida","fr":"Alimentation","zh":"食物","pt":"Comida","de":"Essen"},
+"cl_games": {"ja":"ゲーム","en":"Games","ko":"게임","es":"Juegos","fr":"Jeux","zh":"游戏","pt":"Jogos","de":"Spiele"},
+"cl_nobel": {"ja":"ノーベル賞につながる研究","en":"Nobel-linked research","ko":"노벨상과 이어지는 연구","es":"Investigación ligada al Nobel","fr":"Recherches liées au Nobel","zh":"与诺贝尔奖相关的研究","pt":"Pesquisa ligada ao Nobel","de":"Nobel-nahe Forschung"},
+"cl_money": {"ja":"お金と心","en":"Money & Mind","ko":"돈과 마음","es":"Dinero y mente","fr":"Argent et esprit","zh":"金钱与心理","pt":"Dinheiro e mente","de":"Geld & Geist"},
+"cl_music": {"ja":"音楽","en":"Music","ko":"음악","es":"Música","fr":"Musique","zh":"音乐","pt":"Música","de":"Musik"},
+"cl_mech": {"ja":"仕組み・機械","en":"Machines & Mechanisms","ko":"기계·원리","es":"Máquinas y mecanismos","fr":"Machines et mécanismes","zh":"机械与原理","pt":"Máquinas e mecanismos","de":"Maschinen & Mechanik"},
+"cl_words": {"ja":"言葉・言語","en":"Words & Language","ko":"말·언어","es":"Palabras y lenguaje","fr":"Mots et langage","zh":"词语与语言","pt":"Palavras e linguagem","de":"Worte & Sprache"},
+"cl_visual": {"ja":"写真・映像","en":"Photo & Film","ko":"사진·영상","es":"Foto y cine","fr":"Photo et film","zh":"照片与影像","pt":"Foto e filme","de":"Foto & Film"},
+"cl_history": {"ja":"歴史・文化","en":"History & Culture","ko":"역사·문화","es":"Historia y cultura","fr":"Histoire et culture","zh":"历史与文化","pt":"História e cultura","de":"Geschichte & Kultur"},
+"cl_city": {"ja":"街・交通","en":"Cities & Transit","ko":"도시·교통","es":"Ciudades y transporte","fr":"Villes et transports","zh":"城市与交通","pt":"Cidades e transporte","de":"Städte & Verkehr"},
+"cl_sports": {"ja":"スポーツ","en":"Sports","ko":"스포츠","es":"Deportes","fr":"Sports","zh":"体育","pt":"Esportes","de":"Sport"},
+"cl_marketing": {"ja":"マーケティング","en":"Marketing","ko":"마케팅","es":"Marketing","fr":"Marketing","zh":"营销","pt":"Marketing","de":"Marketing"},
+"cl_hosp": {"ja":"おもてなし","en":"Hospitality","ko":"환대","es":"Hospitalidad","fr":"Hospitalité","zh":"待客之道","pt":"Hospitalidade","de":"Gastfreundschaft"},
+"cl_other": {"ja":"その他","en":"And More","ko":"기타","es":"Y más","fr":"Et plus encore","zh":"其他","pt":"E mais","de":"Und mehr"},
+"cl_expansion:biology": {"ja":"生物","en":"Biology","ko":"생물","es":"Biología","fr":"Biologie","zh":"生物","pt":"Biologia","de":"Biologie"},
+"cl_expansion:physics": {"ja":"物理","en":"Physics","ko":"물리","es":"Física","fr":"Physique","zh":"物理","pt":"Física","de":"Physik"},
+"cl_expansion:chemistry": {"ja":"化学","en":"Chemistry","ko":"화학","es":"Química","fr":"Chimie","zh":"化学","pt":"Química","de":"Chemie"},
+"cl_expansion:astronomy": {"ja":"天文","en":"Astronomy","ko":"천문","es":"Astronomía","fr":"Astronomie","zh":"天文","pt":"Astronomia","de":"Astronomie"},
+"readyBadge": {"ja":"やさしい要約つき","en":"Plain summary inside","ko":"쉬운 요약 포함","es":"Con resumen sencillo","fr":"Résumé simple inclus","zh":"附易懂摘要","pt":"Com resumo simples","de":"Mit einfacher Zusammenfassung"},
+"fbBadge": {"ja":"日本語で表示中","en":"Shown in Japanese","ko":"일본어로 표시 중","es":"Mostrado en japonés","fr":"Affiché en japonais","zh":"以日语显示","pt":"Exibido em japonês","de":"Auf Japanisch angezeigt"},
+"fbNote": {"ja":"※ この論文は、まだ選んだ言語に翻訳されていません。日本語で表示しています。","en":"This paper has not been translated into the selected language yet, so it is shown in Japanese.","ko":"이 논문은 아직 선택한 언어로 번역되지 않아 일본어로 표시합니다.","es":"Este artículo aún no se ha traducido al idioma elegido, así que se muestra en japonés.","fr":"Cet article n'a pas encore été traduit dans la langue choisie ; il est donc affiché en japonais.","zh":"这篇论文还没有翻译成所选语言，因此以日语显示。","pt":"Este artigo ainda não foi traduzido para o idioma escolhido, por isso é exibido em japonês.","de":"Diese Arbeit wurde noch nicht in die gewählte Sprache übersetzt und wird daher auf Japanisch angezeigt."},
+"nobelBadge": {"ja":"ノーベル賞につながる","en":"Nobel-linked","ko":"노벨상과 연결","es":"Ligado al Nobel","fr":"Lié au Nobel","zh":"与诺贝尔奖相关","pt":"Ligado ao Nobel","de":"Nobel-nah"},
+"namely": {"ja":"つまり：","en":"In short: ","ko":"즉: ","es":"En resumen: ","fr":"En résumé : ","zh":"也就是说：","pt":"Em resumo: ","de":"Kurz gesagt: "},
+"citedFmt": {"ja":"引用 {n} 件","en":"cited {n} times","ko":"{n}회 인용","es":"citado {n} veces","fr":"cité {n} fois","zh":"被引 {n} 次","pt":"citado {n} vezes","de":"{n}-mal zitiert"},
+"conclusionQ": {"ja":"つまり何が分かったの？","en":"So what did they find?","ko":"결국 무엇이 밝혀졌나요?","es":"¿Y qué descubrieron al final?","fr":"Alors, qu'ont-ils découvert ?","zh":"到底弄明白了什么？","pt":"E o que eles descobriram, afinal?","de":"Was haben sie also herausgefunden?"},
+"lvElem": {"ja":"小学生","en":"Kids","ko":"초등학생","es":"Primaria","fr":"École primaire","zh":"小学生","pt":"Ensino fundamental","de":"Grundschule"},
+"lvElemSub": {"ja":"やさしい言葉で","en":"in plain words","ko":"쉬운 말로","es":"con palabras simples","fr":"en mots simples","zh":"用易懂的话","pt":"em palavras simples","de":"in einfachen Worten"},
+"lvJunior": {"ja":"中学生","en":"Middle school","ko":"중학생","es":"Secundaria","fr":"Collège","zh":"中学生","pt":"Ensino médio","de":"Mittelschule"},
+"lvJuniorSub": {"ja":"もう少し深く","en":"a little deeper","ko":"조금 더 깊이","es":"un poco más a fondo","fr":"un peu plus loin","zh":"再深入一点","pt":"um pouco mais fundo","de":"etwas tiefer"},
+"lvAdult": {"ja":"大人","en":"Grown-ups","ko":"어른","es":"Adultos","fr":"Adultes","zh":"大人","pt":"Adultos","de":"Erwachsene"},
+"lvAdultSub": {"ja":"原典に近く","en":"closer to the original","ko":"원문에 가깝게","es":"más cerca del original","fr":"plus près de l'original","zh":"更接近原文","pt":"mais perto do original","de":"näher am Original"},
+"glossTitle": {"ja":"むずかしい言葉をタップ","en":"Tap a hard word","ko":"어려운 말을 눌러보세요","es":"Toca una palabra difícil","fr":"Touche un mot difficile","zh":"点一点难懂的词","pt":"Toque numa palavra difícil","de":"Tippe ein schweres Wort an"},
+"srcTitle": {"ja":"元の論文と、原文の要旨","en":"The original paper and its abstract","ko":"원래 논문과 원문 초록","es":"El artículo original y su resumen","fr":"L'article original et son résumé","zh":"原始论文与原文摘要","pt":"O artigo original e seu resumo","de":"Die Originalarbeit und ihre Zusammenfassung"},
+"noAbstract": {"ja":"この論文の要旨（研究のまとめ文）は、公開データベースに文章として収録されていなかったため、ここには表示できません。やさしい要約は論文の内容に基づいて作っていますが、正確なところは元の論文で確かめてください。","en":"The abstract of this paper is not stored as text in the public databases, so it cannot be shown here. The plain summary is based on the paper itself — for exact details, please check the original.","ko":"이 논문의 초록(연구 요약문)은 공개 데이터베이스에 텍스트로 수록되어 있지 않아 여기에 표시할 수 없습니다. 쉬운 요약은 논문의 내용을 바탕으로 만들었지만, 정확한 내용은 원문에서 확인해 주세요.","es":"El resumen de este artículo no está guardado como texto en las bases de datos públicas, así que no puede mostrarse aquí. El resumen sencillo se basa en el artículo mismo; para los detalles exactos, consulta el original.","fr":"Le résumé de cet article n'est pas conservé sous forme de texte dans les bases publiques, il ne peut donc pas être affiché ici. Le résumé simple est fondé sur l'article lui-même ; pour les détails exacts, consultez l'original.","zh":"这篇论文的摘要没有以文字形式收录在公开数据库中，因此无法在此显示。易懂摘要是根据论文内容编写的，准确细节请查阅原文。","pt":"O resumo deste artigo não está guardado como texto nas bases públicas, por isso não pode ser mostrado aqui. O resumo simples é baseado no próprio artigo; para detalhes exatos, consulte o original.","de":"Die Zusammenfassung dieser Arbeit ist in den öffentlichen Datenbanken nicht als Text gespeichert und kann hier nicht gezeigt werden. Die einfache Zusammenfassung beruht auf der Arbeit selbst — genaue Details bitte im Original prüfen."},
+"limitedNote": {"ja":"※ この論文は要旨が公開されていないため、やさしい要約はタイトルと書誌情報をもとにした「限定版」です。","en":"Note: this paper has no published abstract, so the plain summary is a limited edition based on the title and bibliographic record.","ko":"※ 이 논문은 초록이 공개되어 있지 않아, 쉬운 요약은 제목과 서지 정보를 바탕으로 한 '한정판'입니다.","es":"Nota: este artículo no tiene resumen publicado, así que el resumen sencillo es una edición limitada basada en el título y los datos bibliográficos.","fr":"Note : cet article n'a pas de résumé publié ; le résumé simple est donc une édition limitée fondée sur le titre et la notice bibliographique.","zh":"※ 这篇论文没有公开摘要，因此易懂摘要是根据标题和书目信息编写的「限定版」。","pt":"Nota: este artigo não tem resumo publicado, então o resumo simples é uma edição limitada baseada no título e nos dados bibliográficos.","de":"Hinweis: Zu dieser Arbeit ist keine Zusammenfassung veröffentlicht; die einfache Fassung ist daher eine begrenzte Ausgabe auf Grundlage von Titel und bibliografischen Daten."},
+"readOrig": {"ja":"元の論文を読む ↗","en":"Read the original ↗","ko":"원래 논문 읽기 ↗","es":"Leer el original ↗","fr":"Lire l'original ↗","zh":"阅读原文 ↗","pt":"Ler o original ↗","de":"Original lesen ↗"},
+"doiPrefix": {"ja":"論文の番号（DOI / arXiv ID）：","en":"Paper ID (DOI / arXiv): ","ko":"논문 번호(DOI / arXiv ID): ","es":"Número del artículo (DOI / arXiv): ","fr":"Numéro de l'article (DOI / arXiv) : ","zh":"论文编号（DOI / arXiv ID）：","pt":"Número do artigo (DOI / arXiv): ","de":"Nummer der Arbeit (DOI / arXiv): "},
+"backList": {"ja":"一覧へもどる","en":"Back to the shelf","ko":"목록으로 돌아가기","es":"Volver a la lista","fr":"Retour à la liste","zh":"回到列表","pt":"Voltar à lista","de":"Zurück zur Liste"},
+"noHits": {"ja":"その言葉では、棚に見つかりませんでした。その論文も、やさしい言葉で読みたいですか？","en":"Nothing on the shelf matches that word. Would you like to read that paper in plain words too?","ko":"그 말로는 책장에서 찾지 못했습니다. 그 논문도 쉬운 말로 읽고 싶으신가요?","es":"Con esa palabra no hay nada en la estantería. ¿Quieres leer también ese artículo en palabras simples?","fr":"Aucun article de l'étagère ne correspond à ce mot. Veux-tu lire cet article en mots simples, toi aussi ?","zh":"用这个词在书架上没找到。想把那篇论文也用易懂的话来读吗？","pt":"Com essa palavra não há nada na prateleira. Quer ler esse artigo em palavras simples também?","de":"Zu diesem Wort steht nichts im Regal. Möchtest du auch diese Arbeit in einfachen Worten lesen?"},
+"reqThis": {"ja":"この論文をリクエスト","en":"Request this paper","ko":"이 논문 요청하기","es":"Pedir este artículo","fr":"Demander cet article","zh":"请求这篇论文","pt":"Pedir este artigo","de":"Diese Arbeit wünschen"},
+"reqTitle": {"ja":"読みたい論文をリクエスト","en":"Request a paper","ko":"읽고 싶은 논문 요청하기","es":"Pide un artículo","fr":"Demander un article","zh":"请求想读的论文","pt":"Peça um artigo","de":"Eine Arbeit wünschen"},
+"reqSticker": {"ja":"リクエスト","en":"REQUEST","ko":"요청","es":"PEDIDO","fr":"DEMANDE","zh":"请求","pt":"PEDIDO","de":"WUNSCH"},
+"reqNote": {"ja":"「この論文も、やさしい言葉で読みたい」と思ったら、ここからリクエストできます。タイトルだけでも、番号（DOI）やURLだけでも大丈夫です。","en":"If there is a paper you would like to read in plain words, request it here. A title alone is fine — a number (DOI) or a URL alone is fine too.","ko":"쉬운 말로 읽고 싶은 논문이 있으면 여기서 요청하세요. 제목만으로도, 번호(DOI)나 URL만으로도 괜찮습니다.","es":"Si hay un artículo que quieres leer en palabras simples, pídelo aquí. Solo el título está bien; solo el número (DOI) o la URL también.","fr":"Si un article te donne envie de le lire en mots simples, demande-le ici. Le titre seul suffit — le numéro (DOI) ou le lien seul aussi.","zh":"如果有想用易懂的话来读的论文，可以在这里请求。只写标题也可以，只写编号（DOI）或链接也可以。","pt":"Se há um artigo que você quer ler em palavras simples, peça aqui. Só o título serve; só o número (DOI) ou o link também.","de":"Wenn es eine Arbeit gibt, die du in einfachen Worten lesen möchtest, wünsche sie dir hier. Nur der Titel genügt — nur die Nummer (DOI) oder nur ein Link auch."},
+"reqTitleLabel": {"ja":"論文のタイトル（分かる範囲で）","en":"Title of the paper (as much as you know)","ko":"논문 제목 (아는 만큼)","es":"Título del artículo (lo que sepas)","fr":"Titre de l'article (ce que tu en sais)","zh":"论文标题（知道多少写多少）","pt":"Título do artigo (o que você souber)","de":"Titel der Arbeit (soweit bekannt)"},
+"reqTitlePh": {"ja":"例：ブラックホールの写真を撮った論文","en":"e.g. the paper that photographed a black hole","ko":"예: 블랙홀 사진을 찍은 논문","es":"ej.: el artículo que fotografió un agujero negro","fr":"ex. : l'article qui a photographié un trou noir","zh":"例：拍下黑洞照片的论文","pt":"ex.: o artigo que fotografou um buraco negro","de":"z. B. die Arbeit, die ein Schwarzes Loch fotografierte"},
+"reqIdLabel": {"ja":"論文の番号（DOI）やURL（あれば）","en":"Paper number (DOI) or URL (if you have it)","ko":"논문 번호(DOI)나 URL (있으면)","es":"Número del artículo (DOI) o URL (si lo tienes)","fr":"Numéro de l'article (DOI) ou lien (si tu l'as)","zh":"论文编号（DOI）或链接（如果有）","pt":"Número do artigo (DOI) ou link (se tiver)","de":"Nummer der Arbeit (DOI) oder Link (falls vorhanden)"},
+"reqIdPh": {"ja":"例：10.1038/… や https://arxiv.org/abs/…","en":"e.g. 10.1038/… or https://arxiv.org/abs/…","ko":"예: 10.1038/… 또는 https://arxiv.org/abs/…","es":"ej.: 10.1038/… o https://arxiv.org/abs/…","fr":"ex. : 10.1038/… ou https://arxiv.org/abs/…","zh":"例：10.1038/… 或 https://arxiv.org/abs/…","pt":"ex.: 10.1038/… ou https://arxiv.org/abs/…","de":"z. B. 10.1038/… oder https://arxiv.org/abs/…"},
+"reqAdd": {"ja":"リクエスト中リストに入れる","en":"Add to my requests","ko":"요청 목록에 넣기","es":"Añadir a mis pedidos","fr":"Ajouter à mes demandes","zh":"加入请求列表","pt":"Adicionar aos meus pedidos","de":"Auf meine Wunschliste"},
+"reqListTitle": {"ja":"リクエスト中","en":"Your requests","ko":"요청 중","es":"Tus pedidos","fr":"Tes demandes","zh":"请求中","pt":"Seus pedidos","de":"Deine Wünsche"},
+"reqSendText": {"ja":"このページからは自動で送信できません。代わりに、下のリクエスト文をコピーして、Claudeとのチャットに貼って送ってください。届いたリクエストは、やさしい要約を作る順番の先頭に入ります。要約が追加されると、次にこのページが更新されたときに「読めるようになりました」と表示されます。","en":"This page cannot send anything by itself. Instead, copy the request text below and paste it into your chat with Claude. Requests that arrive go to the front of the queue for new plain summaries. When a summary is added, this page will show “Ready to read” for it the next time it is updated.","ko":"이 페이지에서는 자동으로 보낼 수 없습니다. 대신 아래 요청 문장을 복사해서 Claude와의 채팅에 붙여 넣어 보내 주세요. 도착한 요청은 쉬운 요약을 만드는 순서의 맨 앞에 들어갑니다. 요약이 추가되면, 이 페이지가 다음에 업데이트될 때 '읽을 수 있게 되었습니다'라고 표시됩니다.","es":"Esta página no puede enviar nada por sí sola. En su lugar, copia el texto de pedido de abajo y pégalo en tu chat con Claude. Los pedidos que llegan pasan al frente de la fila de nuevos resúmenes sencillos. Cuando se añada un resumen, esta página mostrará «Ya puedes leerlo» la próxima vez que se actualice.","fr":"Cette page ne peut rien envoyer toute seule. À la place, copie le texte de demande ci-dessous et colle-le dans ta conversation avec Claude. Les demandes reçues passent en tête de la file des nouveaux résumés simples. Quand un résumé est ajouté, cette page affichera « Prêt à lire » à sa prochaine mise à jour.","zh":"这个页面无法自动发送。请把下面的请求文字复制下来，粘贴到与 Claude 的聊天中发送。收到的请求会排到新易懂摘要制作顺序的最前面。摘要添加后，这个页面下次更新时就会显示「可以读了」。","pt":"Esta página não consegue enviar nada sozinha. Em vez disso, copie o texto do pedido abaixo e cole na sua conversa com o Claude. Os pedidos que chegam vão para a frente da fila de novos resumos simples. Quando um resumo for adicionado, esta página mostrará «Pronto para ler» na próxima atualização.","de":"Diese Seite kann nichts von selbst senden. Kopiere stattdessen den Wunschtext unten und füge ihn in deinen Chat mit Claude ein. Eingehende Wünsche kommen an den Anfang der Warteschlange für neue einfache Zusammenfassungen. Sobald eine Zusammenfassung da ist, zeigt diese Seite bei der nächsten Aktualisierung „Bereit zum Lesen“."},
+"reqMsgLabel": {"ja":"Claudeへのリクエスト文","en":"Request text for Claude","ko":"Claude에게 보낼 요청 문장","es":"Texto del pedido para Claude","fr":"Texte de la demande pour Claude","zh":"给 Claude 的请求文字","pt":"Texto do pedido para o Claude","de":"Wunschtext für Claude"},
+"reqCopy": {"ja":"リクエスト文をコピーする","en":"Copy the request text","ko":"요청 문장 복사하기","es":"Copiar el texto del pedido","fr":"Copier le texte de la demande","zh":"复制请求文字","pt":"Copiar o texto do pedido","de":"Wunschtext kopieren"},
+"reqSessionNote": {"ja":"リクエスト中リストは、このページを開いている間のものです。ページを閉じると消えるので、コピーしたリクエスト文は先に送っておいてください。","en":"Your request list lives only while this page is open. It disappears when you close the page, so send the copied request text first.","ko":"요청 목록은 이 페이지를 여는 동안만 있습니다. 페이지를 닫으면 사라지니, 복사한 요청 문장을 먼저 보내 주세요.","es":"Tu lista de pedidos vive solo mientras esta página está abierta. Desaparece al cerrarla, así que envía primero el texto copiado.","fr":"Ta liste de demandes ne vit que tant que cette page est ouverte. Elle disparaît quand tu la fermes, alors envoie d'abord le texte copié.","zh":"请求列表只在这个页面打开期间存在。关闭页面就会消失，所以请先把复制的请求文字发出去。","pt":"Sua lista de pedidos vive só enquanto esta página está aberta. Ela some ao fechar a página, então envie primeiro o texto copiado.","de":"Deine Wunschliste lebt nur, solange diese Seite offen ist. Sie verschwindet beim Schließen — sende den kopierten Wunschtext also zuerst."},
+"reqReady": {"ja":"読めるようになりました","en":"Ready to read","ko":"읽을 수 있게 되었습니다","es":"Ya puedes leerlo","fr":"Prêt à lire","zh":"可以读了","pt":"Pronto para ler","de":"Bereit zum Lesen"},
+"reqPending": {"ja":"リクエスト中","en":"Requested","ko":"요청 중","es":"Pedido","fr":"Demandé","zh":"请求中","pt":"Pedido","de":"Gewünscht"},
+"reqAdded": {"ja":"リクエスト中リストに入りました","en":"Added to your requests","ko":"요청 목록에 넣었습니다","es":"Añadido a tus pedidos","fr":"Ajouté à tes demandes","zh":"已加入请求列表","pt":"Adicionado aos seus pedidos","de":"Auf die Wunschliste gesetzt"},
+"reqDup": {"ja":"その論文は、もうリクエスト中リストにあります","en":"That paper is already in your requests","ko":"그 논문은 이미 요청 목록에 있습니다","es":"Ese artículo ya está en tus pedidos","fr":"Cet article est déjà dans tes demandes","zh":"这篇论文已经在请求列表里了","pt":"Esse artigo já está nos seus pedidos","de":"Diese Arbeit steht schon auf deiner Wunschliste"},
+"reqEmpty": {"ja":"タイトルか番号のどちらかを入れてください","en":"Please enter a title or a number","ko":"제목이나 번호 중 하나를 입력해 주세요","es":"Escribe un título o un número","fr":"Entre un titre ou un numéro","zh":"请填写标题或编号中的一个","pt":"Digite um título ou um número","de":"Bitte einen Titel oder eine Nummer eingeben"},
+"copied": {"ja":"コピーしました。Claudeとのチャットに貼って送ってください","en":"Copied. Paste it into your chat with Claude and send it.","ko":"복사했습니다. Claude와의 채팅에 붙여 넣어 보내 주세요.","es":"Copiado. Pégalo en tu chat con Claude y envíalo.","fr":"Copié. Colle-le dans ta conversation avec Claude et envoie-le.","zh":"已复制。请粘贴到与 Claude 的聊天中发送。","pt":"Copiado. Cole na sua conversa com o Claude e envie.","de":"Kopiert. Füge ihn in deinen Chat mit Claude ein und sende ihn."},
+"copyFail": {"ja":"コピーできませんでした。上の文を選んでコピーしてください","en":"Copying failed. Please select the text above and copy it.","ko":"복사에 실패했습니다. 위 문장을 선택해서 복사해 주세요.","es":"No se pudo copiar. Selecciona el texto de arriba y cópialo.","fr":"La copie a échoué. Sélectionne le texte ci-dessus et copie-le.","zh":"复制失败。请选中上面的文字进行复制。","pt":"A cópia falhou. Selecione o texto acima e copie.","de":"Kopieren fehlgeschlagen. Bitte den Text oben auswählen und kopieren."},
+"footNote": {"ja":"やさしい要約は、元の論文の要旨（研究のまとめ）と内容をもとに作っています。要旨の文章が公開データベースに収録されている論文では、各論文ページに原文の要旨も一緒に表示します。くわしく確かめたいときは、「元の論文を読む」リンクからどうぞ。要旨が公開されていない論文の要約は、タイトルと書誌情報をもとにした「限定版」であることを、その論文ページに明記します。","en":"The plain summaries are written from each paper's abstract and contents. When a paper's abstract is stored in the public databases, the original abstract is shown on the paper's page too. For exact details, follow the “Read the original” link. When a paper has no published abstract, its summary is a limited edition based on the title and bibliographic record — and the paper's page says so.","ko":"쉬운 요약은 원래 논문의 초록(연구 요약)과 내용을 바탕으로 만들었습니다. 초록이 공개 데이터베이스에 수록된 논문은 각 논문 페이지에 원문 초록도 함께 표시합니다. 자세히 확인하고 싶을 때는 '원래 논문 읽기' 링크를 이용해 주세요. 초록이 공개되지 않은 논문의 요약은 제목과 서지 정보를 바탕으로 한 '한정판'이며, 그 논문 페이지에 명기합니다.","es":"Los resúmenes sencillos se escriben a partir del resumen y el contenido de cada artículo. Cuando el resumen de un artículo está guardado en las bases de datos públicas, el resumen original también se muestra en su página. Para los detalles exactos, sigue el enlace «Leer el original». Cuando un artículo no tiene resumen publicado, su resumen es una edición limitada basada en el título y los datos bibliográficos, y su página lo dice.","fr":"Les résumés simples sont écrits à partir du résumé et du contenu de chaque article. Quand le résumé d'un article est conservé dans les bases publiques, le résumé original est aussi affiché sur sa page. Pour les détails exacts, suis le lien « Lire l'original ». Quand un article n'a pas de résumé publié, son résumé est une édition limitée fondée sur le titre et la notice bibliographique — et sa page le dit.","zh":"易懂摘要是根据每篇论文的摘要和内容编写的。摘要收录在公开数据库中的论文，其页面上也会同时显示原文摘要。想仔细核对时，请使用「阅读原文」链接。没有公开摘要的论文，其摘要是根据标题和书目信息编写的「限定版」，论文页面上会注明。","pt":"Os resumos simples são escritos a partir do resumo e do conteúdo de cada artigo. Quando o resumo de um artigo está guardado nas bases públicas, o resumo original também aparece na página dele. Para detalhes exatos, use o link «Ler o original». Quando um artigo não tem resumo publicado, seu resumo é uma edição limitada baseada no título e nos dados bibliográficos — e a página dele diz isso.","de":"Die einfachen Zusammenfassungen entstehen aus Zusammenfassung und Inhalt jeder Arbeit. Ist die Zusammenfassung einer Arbeit in den öffentlichen Datenbanken gespeichert, steht das Original ebenfalls auf ihrer Seite. Für genaue Details folge dem Link „Original lesen“. Hat eine Arbeit keine veröffentlichte Zusammenfassung, ist ihre Fassung eine begrenzte Ausgabe auf Grundlage von Titel und bibliografischen Daten — und ihre Seite sagt das auch."},
+"backList": {"ja":"一覧へもどる","en":"Back to the shelf","ko":"목록으로 돌아가기","es":"Volver a la lista","fr":"Retour à la liste","zh":"回到列表","pt":"Voltar à lista","de":"Zurück zur Liste"}
+};
+</script>
+<script>
+(function () {
   "use strict";
-  var LANG = 'ja';
-  try { LANG = localStorage.getItem('studio-lang') || 'ja'; } catch(e){}
   var PAPERS = window.__PAPERS__ || [];
-  var I18N = window.__PAPERS_I18N__ || {};
-  var current = -1;
-  var level = 'elem';
+  var bySlug = {};
+  PAPERS.forEach(function (p) { bySlug[p.slug] = p; });
 
-  /* ruby: 言葉《よみ》 → <ruby>言葉<rt>よみ</rt></ruby> (総ルビの正本表記) */
-  function rubyHtml(text){
-    var esc = String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return esc.replace(/([^\s《》、。，．！？「」（）・]+)《([^》]+)》/g, '<ruby>$1<rt>$2</rt></ruby>');
+  /* ---------- paper-body translations (lazy per-language data files) ----------
+     papers-data-<lang>.js fills window.__PAPERS_I18N__[lang] with
+     { slug: {title, conclusion, levels:{elem,junior,adult}, gloss} }.
+     A paper without an entry in the current language falls back to the
+     Japanese body, visibly badged (fb) once loading has settled. */
+  var i18nState = {};   // lang -> "loading" | "ready" | "missing"
+  var i18nWaiters = [];
+  function ensureI18n(lang, done) {
+    if (lang === "ja") { if (done) done(); return; }
+    if (i18nState[lang] === "ready" || i18nState[lang] === "missing") { if (done) done(); return; }
+    if (done) i18nWaiters.push(done);
+    if (i18nState[lang] === "loading") return;
+    i18nState[lang] = "loading";
+    var s = document.createElement("script");
+    s.src = "papers-data-" + lang + ".js";
+    s.onload = function () {
+      i18nState[lang] = (window.__PAPERS_I18N__ && window.__PAPERS_I18N__[lang]) ? "ready" : "missing";
+      var w = i18nWaiters; i18nWaiters = [];
+      w.forEach(function (f) { f(); });
+    };
+    s.onerror = function () {
+      i18nState[lang] = "missing";
+      var w = i18nWaiters; i18nWaiters = [];
+      w.forEach(function (f) { f(); });
+    };
+    document.head.appendChild(s);
   }
-  function plainText(text){
-    return String(text || '').replace(/([^\s《》、。，．！？「」（）・]+)《([^》]+)》/g, '$1');
+  function loc(p) {
+    if (state.lang === "ja") return { title: p.jaTitle, conclusion: p.conclusion, levels: p.levels, gloss: p.gloss, fb: false };
+    var pack = window.__PAPERS_I18N__ && window.__PAPERS_I18N__[state.lang];
+    var e = pack && pack[p.slug];
+    if (e) return { title: e.title, conclusion: e.conclusion, levels: e.levels, gloss: e.gloss, fb: false };
+    return { title: p.jaTitle, conclusion: p.conclusion, levels: p.levels, gloss: p.gloss, fb: i18nState[state.lang] !== "loading" };
   }
-  function entryOf(p){
-    if (LANG === 'ja') return { title: p.jaTitle, conclusion: p.conclusion, levels: p.levels, gloss: p.gloss };
-    var e = I18N[LANG] && I18N[LANG][p.slug];
-    if (e) return { title: e.title, conclusion: e.conclusion, levels: e.levels, gloss: e.gloss };
-    var en = I18N.en && I18N.en[p.slug];
-    if (en) return { title: en.title, conclusion: en.conclusion, levels: en.levels, gloss: en.gloss };
-    return { title: p.title, conclusion: p.conclusion, levels: p.levels, gloss: p.gloss };
+  var CLUSTER_ORDER = ["science", "nature", "body", "math", "digital", "mech", "food", "games", "nobel", "sports", "visual", "history", "city", "money", "marketing", "words", "hosp", "music", "expansion:biology", "expansion:physics", "expansion:chemistry", "expansion:astronomy", "other"];
+  var state = { q: "", cluster: "all", lang: "ja", level: "elem", current: null };
+  try { state.lang = localStorage.getItem("studio-lang") || "ja"; } catch (e) {}
+
+  function $(id) { return document.getElementById(id); }
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function rich(t) {
+    /* JA texts store furigana as 漢字《よみ》 (canonical notation in
+       yasashii-ronbun-preload/papers.json); render those runs as <ruby>. */
+    return esc(t).replace(/([一-龯々][一-龯々ぁ-んァ-ヶー]*?)《([^》]+)》/g, "<ruby>$1<rt>$2</rt></ruby>");
+  }
+  function jaRich(t) { return state.lang === "ja" ? rich(t) : esc(t); }
+  function T(key) {
+    var D = window.__STUDIO_DICT__, e = D && D[key];
+    return e ? (e[state.lang] || e.ja || key) : key;
+  }
+  function clusterLabel(k) { return T("cl_" + k); }
+  function metaLine(p) {
+    var parts = [];
+    if (p.authors) parts.push(p.authors);
+    if (p.year) parts.push(String(p.year));
+    if (p.journal) parts.push(p.journal);
+    var s = parts.join(" · ");
+    if (p.cited) s += (s ? " · " : "") + T("citedFmt").replace("{n}", Number(p.cited).toLocaleString("en-US"));
+    return s;
   }
 
-  /* ---------- shelf of covers ---------- */
-  var shelf = document.getElementById('shelf');
-  function renderShelf(){
-    shelf.innerHTML = '';
-    PAPERS.forEach(function(p, i){
-      var e = entryOf(p);
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'book-cover';
-      var t = document.createElement('span');
-      t.className = 'bc-title';
-      t.textContent = plainText(e.title || p.title);
-      b.appendChild(t);
-      if (p.nobel){
-        var nb = document.createElement('span');
-        nb.className = 'bc-nobel';
-        nb.textContent = 'NOBEL';
-        b.appendChild(nb);
-      }
-      var m = document.createElement('span');
-      m.className = 'bc-meta';
-      m.textContent = (p.authors || '') + ' · ' + (p.year || '');
-      b.appendChild(m);
-      b.addEventListener('click', function(){ openBook(i); });
-      shelf.appendChild(b);
+  /* ---------- list ---------- */
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return PAPERS.filter(function (p) {
+      if (state.cluster !== "all" && p.cluster !== state.cluster) return false;
+      if (!q) return true;
+      var L = loc(p);
+      var hay = (p.jaTitle + " " + L.title + " " + p.title + " " + p.authors + " " + p.conclusion + " " + L.conclusion + " " + clusterLabel(p.cluster) + " " + p.cluster + " " + p.id).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+  function renderChips() {
+    var present = {};
+    PAPERS.forEach(function (p) { present[p.cluster] = true; });
+    var keys = ["all"].concat(CLUSTER_ORDER.filter(function (k) { return present[k]; }));
+    $("chips").innerHTML = keys.map(function (k) {
+      var label = k === "all" ? T("allLabel") : clusterLabel(k);
+      return '<button type="button" class="chip" data-cluster="' + esc(k) + '" aria-pressed="' + (state.cluster === k ? "true" : "false") + '">' + esc(label) + "</button>";
+    }).join("");
+    Array.prototype.forEach.call($("chips").querySelectorAll("[data-cluster]"), function (b) {
+      b.addEventListener("click", function () { state.cluster = b.getAttribute("data-cluster"); renderChips(); renderList(); });
+    });
+  }
+  function badgesHTML(p, extra) {
+    var h = '<span class="badge">' + esc(clusterLabel(p.cluster)) + "</span>";
+    if (p.nobel) h += '<span class="badge nobel">' + esc(T("nobelBadge")) + "</span>";
+    h += '<span class="badge ready">' + esc(T("readyBadge")) + "</span>";
+    if (loc(p).fb) h += '<span class="badge fb">' + esc(T("fbBadge")) + "</span>";
+    return h + (extra || "");
+  }
+  function renderList() {
+    var list = filtered();
+    $("countChip").textContent = T("countFmt").replace("{n}", PAPERS.length);
+    $("hits").textContent = (state.q.trim() || state.cluster !== "all") ? T("hitsFmt").replace("{n}", list.length) : "";
+    $("nohits").hidden = list.length > 0;
+    $("list").innerHTML = list.map(function (p) {
+      var L = loc(p);
+      return '<button type="button" class="pcard" data-open="' + esc(p.slug) + '">' +
+        '<span class="badges">' + badgesHTML(p) + "</span>" +
+        "<h3>" + esc(L.title) + "</h3>" +
+        (L.title !== p.title ? '<p class="orig-title">' + esc(p.title) + "</p>" : "") +
+        '<p class="meta">' + esc(metaLine(p)) + "</p>" +
+        '<p class="one-line' + (state.lang === "ja" ? " ruby-on" : "") + '"><b>' + esc(T("namely")) + "</b>" + jaRich(L.conclusion) + "</p>" +
+        "</button>";
+    }).join("");
+    Array.prototype.forEach.call($("list").querySelectorAll("[data-open]"), function (b) {
+      b.addEventListener("click", function () { openPaper(b.getAttribute("data-open"), true); });
     });
   }
 
-  /* ---------- the book ---------- */
-  var overlay = document.getElementById('bookOverlay');
-  var closeBtn = document.getElementById('bookClose');
-  function renderBook(){
-    if (current < 0) return;
-    var p = PAPERS[current];
-    var e = entryOf(p);
-    document.getElementById('bkTitle').textContent = plainText(e.title || p.title);
-    document.getElementById('bkMeta').textContent = (p.authors || '') + ' · ' + (p.year || '') + ' · ' + (p.journal || '');
-    document.getElementById('bkConclusion').innerHTML = LANG === 'ja' ? rubyHtml(e.conclusion) : rubyHtml(e.conclusion);
-    var doi = document.getElementById('bkDoi');
-    doi.href = p.url || '#';
-    doi.textContent = p.id || '';
-    renderLevel();
+  /* ---------- detail ---------- */
+  function showView(name) {
+    $("view-home").hidden = name !== "home";
+    $("view-detail").hidden = name !== "detail";
+    window.scrollTo(0, 0);
   }
-  function renderLevel(){
-    if (current < 0) return;
-    var p = PAPERS[current];
-    var e = entryOf(p);
-    var txt = (e.levels && e.levels[level]) || '';
-    document.getElementById('bkLevel').innerHTML = rubyHtml(txt);
-    Array.prototype.forEach.call(document.querySelectorAll('#levelTabs button'), function(b){
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-level') === level));
+  function renderDetail(p) {
+    var d = $("detail");
+    var L = loc(p);
+    var glossKeys = Object.keys(L.gloss || {});
+    d.innerHTML =
+      '<div class="badges">' + badgesHTML(p) + "</div>" +
+      "<h2>" + esc(L.title) + "</h2>" +
+      (L.title !== p.title ? '<p class="orig">' + esc(p.title) + "</p>" : "") +
+      '<p class="meta">' + esc(metaLine(p)) + "</p>" +
+      '<div class="conc"><p class="q">' + esc(T("conclusionQ")) + '</p><p class="a' + (state.lang === "ja" ? " ruby-on" : "") + '">' + jaRich(L.conclusion) + "</p></div>" +
+      (L.fb ? '<p class="fb-note">' + esc(T("fbNote")) + "</p>" : "") +
+      '<div class="level-tabs" role="tablist" aria-label="Reading level">' +
+        '<button type="button" class="ltab" role="tab" data-level="elem" aria-selected="true">' + esc(T("lvElem")) + "<small>" + esc(T("lvElemSub")) + "</small></button>" +
+        '<button type="button" class="ltab" role="tab" data-level="junior" aria-selected="false">' + esc(T("lvJunior")) + "<small>" + esc(T("lvJuniorSub")) + "</small></button>" +
+        '<button type="button" class="ltab" role="tab" data-level="adult" aria-selected="false">' + esc(T("lvAdult")) + "<small>" + esc(T("lvAdultSub")) + "</small></button>" +
+      "</div>" +
+      '<div class="level-body" id="level-body"></div>' +
+      (glossKeys.length ?
+        '<h3 class="sec-h">' + esc(T("glossTitle")) + '</h3><div class="gloss-chips">' +
+        glossKeys.map(function (k) { return '<button type="button" class="gchip" data-term="' + esc(k) + '" aria-expanded="false">' + jaRich(k) + "</button>"; }).join("") +
+        '</div><div class="gloss-panel" id="gloss-panel"></div>' : "") +
+      '<h3 class="sec-h">' + esc(T("srcTitle")) + "</h3>" +
+      (p.abstract
+        ? '<div class="abs-text" lang="en">' + esc(p.abstract) + "</div>"
+        : '<div class="abs-text">' + esc(T("noAbstract")) + "</div>") +
+      (p.limited ? '<p class="limited-note">' + esc(T("limitedNote")) + "</p>" : "") +
+      '<a class="src-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(T("readOrig")) + "</a>" +
+      '<p class="meta" style="margin-top:12px;">' + esc(T("doiPrefix")) + esc(p.id) + "</p>";
+    var body = $("level-body");
+    function setLevel(lv) {
+      state.level = lv;
+      Array.prototype.forEach.call(d.querySelectorAll(".ltab"), function (t) {
+        t.setAttribute("aria-selected", t.getAttribute("data-level") === lv ? "true" : "false");
+      });
+      body.classList.toggle("ruby-on", state.lang === "ja" && lv === "elem");
+      body.innerHTML = (L.levels[lv] || []).map(function (t) { return "<p>" + jaRich(t) + "</p>"; }).join("");
+    }
+    Array.prototype.forEach.call(d.querySelectorAll(".ltab"), function (t) {
+      t.addEventListener("click", function () { setLevel(t.getAttribute("data-level")); });
     });
-    var dl = document.getElementById('bkGloss');
-    dl.innerHTML = '';
-    var gloss = e.gloss || {};
-    Object.keys(gloss).slice(0, 6).forEach(function(k){
-      var dt = document.createElement('dt');
-      dt.innerHTML = rubyHtml(k);
-      var dd = document.createElement('dd');
-      dd.innerHTML = rubyHtml(gloss[k]);
-      dl.appendChild(dt);
-      dl.appendChild(dd);
-    });
+    setLevel("elem");
+    var panel = $("gloss-panel");
+    if (panel) {
+      panel.classList.toggle("ruby-on", state.lang === "ja");
+      Array.prototype.forEach.call(d.querySelectorAll(".gchip"), function (c) {
+        c.addEventListener("click", function () {
+          var term = c.getAttribute("data-term");
+          var open = c.getAttribute("aria-expanded") === "true";
+          Array.prototype.forEach.call(d.querySelectorAll(".gchip"), function (x) { x.setAttribute("aria-expanded", "false"); });
+          if (open) { panel.classList.remove("open"); panel.innerHTML = ""; return; }
+          c.setAttribute("aria-expanded", "true");
+          panel.innerHTML = "<b>" + jaRich(term) + "</b>" + jaRich(L.gloss[term] || "");
+          panel.classList.add("open");
+        });
+      });
+    }
   }
-  Array.prototype.forEach.call(document.querySelectorAll('#levelTabs button'), function(b){
-    b.addEventListener('click', function(){ level = b.getAttribute('data-level'); renderLevel(); });
+  function openPaper(slug, push) {
+    var p = bySlug[slug];
+    if (!p) return;
+    state.current = p;
+    renderDetail(p);
+    showView("detail");
+    if (push) {
+      try { history.pushState(null, "", "#p=" + slug); } catch (e) { location.hash = "p=" + slug; }
+    }
+  }
+  function route() {
+    var m = location.hash.match(/#p=([\w-]+)/);
+    if (m && bySlug[m[1]]) { openPaper(m[1], false); }
+    else if (state.current || !$("view-detail").hidden) { state.current = null; showView("home"); }
+  }
+  window.addEventListener("hashchange", route);
+  $("btn-back").addEventListener("click", function () {
+    if (location.hash) { try { history.pushState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; } }
+    state.current = null;
+    showView("home");
   });
-  function openBook(i){
-    current = i;
-    renderBook();
-    overlay.classList.add('on');
-    closeBtn.classList.add('on');
-    overlay.scrollTop = 0;
+
+  /* ---------- search ---------- */
+  $("q").addEventListener("input", function () { state.q = this.value; renderList(); });
+  $("btn-nohit-req").addEventListener("click", function () {
+    $("req-title").value = state.q.trim();
+    document.getElementById("request").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { $("req-title").focus({ preventScroll: true }); }, 350);
+  });
+
+  /* ---------- requests (same honest pattern as the space version) ---------- */
+  var requests = [];
+  function extractKey(idv, title) {
+    var s = (idv || "").trim();
+    var m = s.match(/10\.\d{4,9}\/[^\s"']+/);
+    if (m) return "doi:" + m[0].replace(/[.,;]+$/, "").toLowerCase();
+    m = s.match(/(?:arxiv[:\s]*)?(\d{4}\.\d{4,5}(?:v\d+)?)/i) || s.match(/([a-z][a-z-]+\/\d{7})/i);
+    if (m) return "arxiv:" + m[1].toLowerCase();
+    if (/^https?:\/\//i.test(s)) return "url:" + s.replace(/\/$/, "").toLowerCase();
+    if (s) return "id:" + s.toLowerCase();
+    return "title:" + (title || "").trim().toLowerCase().replace(/\s+/g, " ");
   }
-  function closeBook(){
-    overlay.classList.remove('on');
-    closeBtn.classList.remove('on');
+  function matchBundled(r) {
+    for (var i = 0; i < PAPERS.length; i++) {
+      var p = PAPERS[i], pid = p.id.toLowerCase();
+      if (r.key === "doi:" + pid || r.key === "arxiv:" + pid || r.key === "url:" + p.url.toLowerCase().replace(/\/$/, "")) return p;
+      if (r.key.indexOf("title:") === 0) {
+        var t = r.key.slice(6);
+        if (t && (p.title.toLowerCase() === t || p.jaTitle === (r.title || "").trim())) return p;
+      }
+    }
+    return null;
   }
-  closeBtn.addEventListener('click', closeBook);
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBook(); });
+  function buildMessage() {
+    var lines = ["【やさしい論文 リクエスト】", "STUDIO R（やさしい論文）に、次の論文のやさしい要約を追加してください。"];
+    requests.forEach(function (r, i) {
+      lines.push("");
+      lines.push((i + 1) + "件目");
+      if (r.title) lines.push("・タイトル：" + r.title);
+      if (r.idv) lines.push("・番号（DOI）やURL：" + r.idv);
+    });
+    return lines.join("\n");
+  }
+  function renderReqList() {
+    var wrap = $("req-list-wrap");
+    wrap.hidden = requests.length === 0;
+    if (!requests.length) return;
+    $("req-list").innerHTML = requests.map(function (r) {
+      var hit = matchBundled(r);
+      var st = hit
+        ? '<button type="button" class="st ready" data-open="' + esc(hit.slug) + '">' + esc(T("reqReady")) + "</button>"
+        : '<span class="st">' + esc(T("reqPending")) + "</span>";
+      return '<div class="req-item"><div><div class="rt">' + esc(r.title || r.idv) + "</div>" +
+        (r.title && r.idv ? '<div class="ri">' + esc(r.idv) + "</div>" : "") + "</div>" + st + "</div>";
+    }).join("");
+    Array.prototype.forEach.call($("req-list").querySelectorAll("[data-open]"), function (b) {
+      b.addEventListener("click", function () { openPaper(b.getAttribute("data-open"), true); });
+    });
+    $("req-msg").value = buildMessage();
+  }
+  $("btn-req-add").addEventListener("click", function () {
+    var title = $("req-title").value.trim(), idv = $("req-id").value.trim();
+    var note = $("req-form-note");
+    if (!title && !idv) { note.textContent = T("reqEmpty"); return; }
+    var key = extractKey(idv, title);
+    if (requests.some(function (r) { return r.key === key; })) { note.textContent = T("reqDup"); return; }
+    requests.push({ title: title, idv: idv, key: key });
+    note.textContent = T("reqAdded");
+    $("req-title").value = ""; $("req-id").value = "";
+    renderReqList();
+  });
+  $("btn-req-copy").addEventListener("click", function () {
+    var ta = $("req-msg"), note = $("req-copy-note");
+    function done() { note.textContent = T("copied"); }
+    function fail() { note.textContent = T("copyFail"); ta.focus(); ta.select(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(done, fail);
+    } else {
+      ta.focus(); ta.select();
+      try { document.execCommand("copy") ? done() : fail(); } catch (e) { fail(); }
+    }
+  });
 
   /* ---------- language ---------- */
-  window.__STUDIO_APPLY_LANG__ = function(lang){
-    if (typeof window.__studioApplyDict === 'function') window.__studioApplyDict(lang);
-    LANG = lang;
-    renderShelf();
-    if (current >= 0) renderBook();
+  window.__STUDIO_APPLY_LANG__ = function (lang) {
+    state.lang = lang || "ja";
+    if (window.__studioApplyDict) window.__studioApplyDict(lang);
+    var rerender = function () {
+      renderChips(); renderList();
+      if (state.current) renderDetail(state.current);
+      renderReqList();
+    };
+    rerender();
+    if (state.lang !== "ja" && i18nState[state.lang] !== "ready" && i18nState[state.lang] !== "missing") {
+      ensureI18n(state.lang, rerender);
+    }
   };
 
-  renderShelf();
+  renderChips();
+  renderList();
+  route();
 })();
 </script>
-<script>
-window.__STUDIO_DICT__ = {
-pp_title:{ja:"やさしい論文 — 開く本",en:"Gentle Papers — Opening Books",ko:"쉬운 논문 — 열리는 책",es:"Artículos amables — Libros que se abren",fr:"Articles en douceur — Des livres qui s'ouvrent",zh:"温和论文 — 打开的书",pt:"Artigos gentis — Livros que se abrem",de:"Sanfte Aufsätze — Bücher, die sich öffnen"},
-pp_lede:{ja:"地下2階の読書室。本を選ぶと、表紙が開いて見開きになります。本文は総ルビ（漢字＋ふりがな）で、8言語すべてで本文まで切り替わります。",en:"The reading room on B2. Choose a book and its cover opens into a spread. The text carries full ruby glosses (kanji with furigana) and switches completely — body text included — in all eight languages.",ko:"지하 2층의 열람실. 책을 고르면 표지가 열려 펼침면이 됩니다. 본문은 총루비(한자+후리가나)로, 8개 언어 모두에서 본문까지 완전히 전환됩니다.",es:"La sala de lectura del sótano 2. Elige un libro y su cubierta se abre en un pliego. El texto lleva glosas ruby completas (kanji con furigana) y cambia por completo, cuerpo incluido, en los ocho idiomas.",fr:"La salle de lecture du sous-sol 2. Choisissez un livre et sa couverture s'ouvre en double page. Le texte porte les gloses ruby complètes (kanji avec furigana) et change entièrement, corps compris, dans les huit langues.",zh:"地下2层的阅览室。选择一本书，封面就会打开成跨页。正文带完整注音（汉字＋振假名），并在全部八种语言中完整切换，包括正文。",pt:"A sala de leitura do subsolo 2. Escolha um livro e sua capa se abre em página dupla. O texto traz glosas ruby completas (kanji com furigana) e muda por completo, corpo incluído, nos oito idiomas.",de:"Der Lesesaal im UG 2. Wählen Sie ein Buch, und sein Einband öffnet sich zur Doppelseite. Der Text trägt vollständige Ruby-Glossen (Kanji mit Furigana) und wechselt in allen acht Sprachen vollständig — Fließtext eingeschlossen."},
-pp_conclusion:{ja:"結論",en:"CONCLUSION",ko:"결론",es:"CONCLUSIÓN",fr:"CONCLUSION",zh:"结论",pt:"CONCLUSÃO",de:"FAZIT"},
-pp_read:{ja:"やさしく読む",en:"READ IT GENTLY",ko:"쉽게 읽기",es:"LEERLO CON CALMA",fr:"LIRE EN DOUCEUR",zh:"轻松阅读",pt:"LER COM CALMA",de:"SANFT LESEN"},
-pp_elem:{ja:"小学生",en:"Elementary",ko:"초등",es:"Primaria",fr:"Élémentaire",zh:"小学",pt:"Fundamental",de:"Grundschule"},
-pp_junior:{ja:"中学生",en:"Junior high",ko:"중등",es:"Secundaria",fr:"Collège",zh:"中学",pt:"Ensino médio",de:"Mittelschule"},
-pp_adult:{ja:"大人",en:"Adult",ko:"성인",es:"Adulto",fr:"Adulte",zh:"成人",pt:"Adulto",de:"Erwachsene"},
-pp_gloss:{ja:"用語",en:"GLOSSARY",ko:"용어",es:"GLOSARIO",fr:"GLOSSAIRE",zh:"术语",pt:"GLOSSÁRIO",de:"GLOSSAR"}
-};
-window.__DREAM_DICT__ = window.__STUDIO_DICT__;
-</script>
-
 <!-- PTR-SNIPPET v1.2 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. -->
 <style>
 #ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
@@ -320,7 +716,6 @@ window.__DREAM_DICT__ = window.__STUDIO_DICT__;
 })();
 </script>
 <!-- /PTR-SNIPPET v1.2 -->
-
 <!-- LANG-SNIPPET v1 (2026-12-05, Ryuichi order): the global STUDIO language
      switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
      pages (portal, BRAIN, PHOTOS, HANDS, NOBEL, COCKTAILS, and every future
@@ -531,7 +926,6 @@ window.__DREAM_DICT__ = window.__STUDIO_DICT__;
 })();
 </script>
 <!-- /LANG-SNIPPET v1 -->
-
 <!-- BGM-SNIPPET v1.1 (2026-12-06): fresh-visit default track is now
      WONDER AMBIENT (index 2), not CHIPTUNE — T1 is a manual pick only,
      matching the portal deck's time-of-day lean (MORNING -> ambient).
@@ -768,26 +1162,6 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
   }catch(e){ /* the mini deck is a guest — never break the room */ }
 })();
 </script>
-
-<!-- ============================================================
-  STUDIO chrome auto-hide snippet v1 (2026-12-08, Ryuichi directive:
-  「ここスワイプして下に表示されている情報が全画面で見れるようにして」)
-
-  Include in every STUDIO room page, right before </body> (after the
-  LANG-SNIPPET and BGM-SNIPPET blocks). Behaviour:
-  - Scrolling / swiping DOWN through a room view slides the language
-    pill (#studio-lang-btn, + its menu) and the BGM disc (#bgmBtn)
-    off-screen, so the room content owns the full viewport.
-  - The back-to-STUDIO pill (#studio-back-btn) NEVER hides — the way
-    back to the portal stays visible and tappable in every state.
-  - Scrolling back UP, or returning near the top, restores the chrome.
-  - If the BGM panel is open, the disc stays (the panel is in use).
-  - Passive listeners only: the room's own scrolling and gestures are
-    never intercepted, and fixed chrome takes no layout space, so
-    bottom reachability is unchanged in both states.
-  Source of record: this file. Pages carry an embedded copy between
-  the STUDIO-CHROME-HIDE markers; keep them in sync.
-  ============================================================ -->
 <!-- STUDIO-CHROME-HIDE v1 -->
 <style>
 #studio-lang-btn,#studio-lang-menu,#bgmBtn{transition:transform .34s ease,opacity .34s ease}
@@ -823,7 +1197,5 @@ html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-
 })();
 </script>
 <!-- /STUDIO-CHROME-HIDE v1 -->
-
-<script src="../glass.js"></script>
 </body>
 </html>
