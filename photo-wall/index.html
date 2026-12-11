@@ -4813,5 +4813,38 @@ html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-
 })();
 </script>
 <!-- /STUDIO-CHROME-HIDE v1 -->
+<style id="wglass">
+/* liquid glass (WebGL) takes over the material of the three plates that
+   sit over photographs — dive caption, river label, noir label. Only the
+   material changes: the plates keep their layout, type, tint and shape;
+   their flat CSS background/backdrop is stood down so the refracted
+   backdrop drawn by glass.js shows through. Under reduced transparency
+   nothing is stood down and the settled fallback renders as before. */
+@media (prefers-reduced-transparency: no-preference){
+  #diveCap[data-wglass],.river-label[data-wglass],.noir-label[data-wglass]{
+    background:transparent !important;
+    backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  }
+}
+</style>
+<script src="glass.js"></script>
+<script>
+/* wglass integration — Ryuichi, 2026-12-11: the glass quote-plate material
+   he approved on the redress staging, adopted on the plates that sit over
+   photographs. Falls back silently (existing glass treatment) when WebGL
+   is unavailable or reduced transparency is requested. */
+(function(){
+  try{
+    if(!window.StudioGlass || !window.StudioGlass.available()) return;
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return;
+    StudioGlass.attachBehind(document.getElementById('diveCap'),
+      { base:'#211511', tint:[33/255,21/255,17/255,0.45], tone:[0.82,0.85], sources:['.dive-bg .wtile img','#diveImg'] });
+    StudioGlass.attachBehind(document.querySelector('.river-label'),
+      { base:'#FFF8EB', tint:[1,248/255,235/255,0.55], tone:[1.0,1.25], sources:['.river-stage .tile img'] });
+    StudioGlass.attachBehind(document.querySelector('.noir-label'),
+      { base:'#4D2B21', tint:[33/255,21/255,17/255,0.55], tone:[1.0,1.0], sources:['.rng-ring img','.noir-stage img'] });
+  }catch(e){ /* glass is seasoning — never break the wall */ }
+})();
+</script>
 </body>
 </html>
