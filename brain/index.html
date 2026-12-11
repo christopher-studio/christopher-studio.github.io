@@ -5665,10 +5665,19 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
 <script>
 /* ============ 今日の知識 — Today's Knowledge (2026-12-08) ============
    A permanent featured slot at the face of the BRAIN view: one
-   library entry per day, read as a short piece. The pick is a pure
-   function of the local date (FNV-1a hash of the date string,
-   modulo the library size) — the same entry all day, a new one
-   tomorrow, no storage involved. The card is inserted into
+   library entry per day, read as a short piece. The pick follows
+   the shared STUDIO daily-pick convention (unified 2026-12-11):
+   the local calendar date becomes a day serial,
+   Math.round(Date.UTC(y, m, d) / 86400000) from the local date
+   parts, and serial modulo the library size picks the entry —
+   the same rule the portal's digest card and HANDS' sign of the
+   day use, over the same pool (the library topics, in order), so
+   the portal card and this card always show the same entry. The
+   same entry all day, a new one tomorrow, no storage involved.
+   (Before 2026-12-11 this card used an FNV-1a hash of the date
+   string while the portal used a different seed over a different
+   pool, and the two showed different entries — do not
+   reintroduce a second formula.) The card is inserted into
    .bv-root between the mode head and the main area once the view's
    skeleton exists, and is rebuilt in place (never re-inserted).
    Texts: the label and button strings are registered in
@@ -5691,11 +5700,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
     return "en";
   }
   function dayKey(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-  function hashStr(s) {
-    var h = 2166136261;
-    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h >>> 0;
-  }
+  function daySerial(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
   function excerpt(text) {
     var t = String(text || "").split("\n").filter(function (p) { return p.trim(); })[0] || "";
     if (t.length <= 170) return t;
@@ -5709,7 +5714,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
     if (!card || !topicsRef || !topicsRef.length) return;
     var now = new Date();
     curDay = dayKey(now);
-    curIdx = hashStr("brain-today-" + curDay) % topicsRef.length;
+    curIdx = daySerial(now) % topicsRef.length;
     var t = topicsRef[curIdx];
     var L = lang();
     card.querySelector(".bv-today-label").textContent = LABEL[L] || LABEL.en;
