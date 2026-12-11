@@ -658,6 +658,16 @@ function figureSVG(s){
   return out;
 }
 
+/* TODAY-USE COUNTS (added 2026-12-11) — derived ONLY from the sourced
+   counter model in forgettable-words/COUNTER-MODEL.md (sign special):
+   signer populations (Ethnologue / BDA) x 6 thank-yous per person per
+   day (OnePoll survey for Josh Cellars, Oct 2023). The model gives a
+   per-sign daily frequency for THANK YOU and nothing else, so ONLY the
+   four thank-you entries below carry a `today` field:
+     ASL 459,850 x 6 = 2,759,100/day · JSL 126,000 x 6 = 756,000/day
+     BSL 151,000 x 6 = 906,000/day  · LSF 100,000 x 6 = 600,000/day
+   The other 134 signs have NO per-sign frequency in the model, so they
+   carry no `today` field — no number is invented for them. */
 var SIGNS = [
   {en:"HELLO", gloss:"HELLO", ja:"こんにちは", cat:"greetings",
    hand:["An open flat hand, like the letter B, thumb resting near your temple","平手（Bの形）、親指をこめかみの近くに"],
@@ -671,7 +681,7 @@ var SIGNS = [
    move:["Bend the fingers down and up twice — waving with the fingers","指を下・上と2回曲げる（指でバイバイする動き）"],
    cap:["BESIDE THE FACE — FINGERS WAVE TWICE","顔の横で指を2回曲げる"],
    fig:{h:[["palm",104,54,0.62,0,0]], k:[[128,30]], t:[[146,36,"×2"]]}},
-  {en:"THANK YOU", gloss:"THANK-YOU", ja:"ありがとう", cat:"greetings",
+  {en:"THANK YOU", gloss:"THANK-YOU", ja:"ありがとう", cat:"greetings", today:{perDay:2759100, basis:"ASL users 459,850 (Ethnologue) x 6 thank-yous/day (OnePoll) — COUNTER-MODEL sign special"},
    hand:["A flat hand, fingers together","平手、指をそろえる"],
    place:["Fingertips touch your chin","指先をあごに当てる"],
    move:["Move the hand forward and slightly down, toward the person you are thanking","感謝する相手に向けて、前へ・少し下へ出す"],
@@ -1481,21 +1491,21 @@ var SIGNS = [
    note:["Lifeprint also shows modified-O and X handshapes for the peeling hand; the F version is shown here.","Lifeprint では、むく手に変形OやXの形も示されています。ここではFの形で示します。"],
    cap:["PEEL DOWN THE UPRIGHT INDEX","立てた人差し指をむき下ろす"],
    fig:{h:[["index",148,130,0.64,0,2],["fhand",160,106,0.6,0,0],["fhand",184,140,0.6,28,1]],a:["M172 94 Q192 110 186 126"],t:[[208,88,"×2"]]}},
-  {en:"ARIGATOU (JSL)", gloss:"ARIGATOU", ja:"ありがとう（日本手話）", cat:"greetings", lang:"JSL · 日本手話",
+  {en:"ARIGATOU (JSL)", gloss:"ARIGATOU", ja:"ありがとう（日本手話）", cat:"greetings", lang:"JSL · 日本手話", today:{perDay:756000, basis:"JSL users 126,000 (Ethnologue 2019) x 6 thank-yous/day (OnePoll) — COUNTER-MODEL sign special"},
    hand:["The right hand held vertically like a hand-sword (tegatana, little-finger edge down); the left hand waits flat below","右手は手刀（小指側を下にした縦の平手）。左手は下で平らに待つ"],
    place:["The edge of the right hand rests on the back of the left hand, in front of the chest","右手の手刀を、胸の前で左手の甲の上に置く"],
    move:["Raise the right hand straight up, with a small bow of the head","右手を真上に上げ、軽く頭を下げる"],
    note:["From sumo: the winner's tegatana gesture over the prize money. Added for The Forgettable Words sign special.","由来は相撲。勝者が懸賞金の上で手刀を切る所作から。『残らない言葉たち』手話特別編のために追加。"],
    cap:["HAND-SWORD ON THE LEFT HAND → RISES STRAIGHT UP","左手の甲に手刀 → 真上に上げる"],
    fig:{h:[["palm",146,162,0.62,90,2],["palm",148,130,0.58,0,0],["palm",198,102,0.58,0,1]], a:["M222 122 L222 82"]}},
-  {en:"THANK YOU (BSL)", gloss:"THANK-YOU / PLEASE", ja:"ありがとう（イギリス手話）", cat:"greetings", lang:"BSL · BRITISH SIGN LANGUAGE",
+  {en:"THANK YOU (BSL)", gloss:"THANK-YOU / PLEASE", ja:"ありがとう（イギリス手話）", cat:"greetings", lang:"BSL · BRITISH SIGN LANGUAGE", today:{perDay:906000, basis:"BSL users 151,000 (British Deaf Association) x 6 thank-yous/day (OnePoll) — COUNTER-MODEL sign special"},
    hand:["A flat hand, fingers together","平手、指をそろえる"],
    place:["Fingertips touch your chin","指先をあごに当てる"],
    move:["Move the hand DOWN and away from you — not forward. The palm ends facing the person","手は前ではなく、下・外へ出す。手のひらは相手を向いて終わる"],
    note:["The same sign often serves as PLEASE — the mouth pattern tells them apart. ASL's thank-you goes forward; BSL's goes down. Added for The Forgettable Words sign special.","PLEASE と同じサインの場合が多く、口の形で区別します。ASL が「前へ」なら BSL は「下へ」。『残らない言葉たち』手話特別編のために追加。"],
    cap:["CHIN → DOWN AND AWAY","あご → 下・外へ"],
    fig:{h:[["palm",150,110,0.62,0,0],["palm",202,166,0.7,34,1]], a:["M170 122 Q196 142 200 154"]}},
-  {en:"MERCI (LSF)", gloss:"MERCI", ja:"ありがとう（フランス手話）", cat:"greetings", lang:"LSF · LANGUE DES SIGNES FRANÇAISE",
+  {en:"MERCI (LSF)", gloss:"MERCI", ja:"ありがとう（フランス手話）", cat:"greetings", lang:"LSF · LANGUE DES SIGNES FRANÇAISE", today:{perDay:600000, basis:"LSF users 100,000 (Ethnologue 2019) x 6 thank-yous/day (OnePoll) — COUNTER-MODEL sign special"},
    hand:["A flat hand, fingers together, palm toward you","平手、指をそろえ、手のひらは自分向き"],
    place:["Fingertips touch your chin","指先をあごに当てる"],
    move:["Move the hand forward, toward the person you are thanking — with a smile; in LSF the face is part of the sign","感謝する相手に向けて前へ出す。笑顔つきで（LSF では表情もサインの一部）"],
