@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>エンジンルーム — 制作の機械 · Christopher Studio</title>
+<meta name="description" content="STUDIO の最深部 — 制作のエンジンルーム。作る → 増える → 見える、の循環が機械式カウンタで刻まれます。">
+<style>
+  :root{
+    --ink:#e9e2cf; --dim:#a3977d; --bg:#131109; --panel:#1d1912;
+    --amber:#e8a34c; --brass:#c9a227; --line:rgba(233,226,207,.16);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; color:var(--ink); min-height:100vh;
+    background:linear-gradient(180deg,#0d0b07, var(--bg) 36%, #0a0805);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  }
+  .head{ padding:calc(64px + env(safe-area-inset-top)) 18px 6px; max-width:940px; margin:0 auto; }
+  .kick{ font-size:11px; letter-spacing:.3em; color:var(--amber); margin:0 0 6px; }
+  h1{ font-size:clamp(24px,5.6vw,36px); margin:0 0 8px; letter-spacing:.05em; }
+  .lede{ margin:0; line-height:1.9; font-size:14px; color:var(--dim); max-width:42em; }
+  .gears{ display:flex; justify-content:center; padding:18px 0 2px; }
+  .gear{ animation:spin 14s linear infinite; transform-origin:center; transform-box:fill-box; }
+  .gear.rev{ animation:spinRev 9.3s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @keyframes spinRev{ to{ transform:rotate(-360deg); } }
+  .counters{
+    max-width:940px; margin:14px auto 0; padding:0 18px;
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;
+  }
+  .counter{
+    background:linear-gradient(180deg,#262014,var(--panel));
+    border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  }
+  .counter .c-tag{ font-size:10.5px; letter-spacing:.26em; color:var(--amber); margin:0 0 8px; }
+  .counter .c-num{
+    font-family:"IBM Plex Mono", ui-monospace, Menlo, monospace; font-weight:700;
+    font-size:34px; letter-spacing:.06em; color:#f5edd6;
+    text-shadow:0 0 18px rgba(232,163,76,.25);
+  }
+  .counter .c-label{ font-size:12.5px; color:var(--dim); margin-top:6px; line-height:1.7; }
+  .lines{ max-width:940px; margin:26px auto 0; padding:0 18px; }
+  .lines h2{ font-size:13px; letter-spacing:.3em; color:var(--amber); margin:0 0 12px; }
+  .line-row{
+    display:grid; grid-template-columns:170px 1fr; gap:14px; padding:14px 0; border-top:1px solid var(--line);
+  }
+  @media (max-width:560px){ .line-row{ grid-template-columns:1fr; gap:6px; } }
+  .line-row .l-name{ font-size:15px; letter-spacing:.05em; }
+  .line-row .l-name small{ display:block; color:var(--dim); font-size:11px; letter-spacing:.2em; margin-top:3px; }
+  .line-row p{ margin:0; font-size:14px; line-height:1.95; color:#d8d0ba; }
+  .cycle{
+    max-width:940px; margin:26px auto 0; padding:0 18px calc(48px + env(safe-area-inset-bottom));
+  }
+  .cycle .flow{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  }
+  .cycle .step{ font-size:16px; letter-spacing:.08em; }
+  .cycle .arrow{ color:var(--amber); font-size:18px; }
+  .cycle p.note{ color:var(--dim); font-size:13px; line-height:1.9; margin:12px 0 0; }
+  .built-at{ font-family:ui-monospace,Menlo,monospace; font-size:11.5px; color:var(--dim); letter-spacing:.08em; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <p class="kick">CORE — ENGINE ROOM</p>
+  <h1 data-i18n-full data-i18n="e_title">最深部 — 制作のエンジンルーム</h1>
+  <p class="lede" data-i18n-full data-i18n="e_lede">STUDIO の裏側です。リールの制作ライン、知識の取り込み、写真の現像 — この建物を生かし続けている機械が、層になって開いて見えます。カウンタの数字はすべて、実データから生成した現在の値です。</p>
+</header>
+
+<div class="gears" aria-hidden="true">
+  <svg width="300" height="110" viewBox="0 0 300 110">
+    <g class="gear" fill="none" stroke="#c9a227" stroke-width="3">
+      <circle cx="70" cy="55" r="30"/>
+      <circle cx="70" cy="55" r="7" fill="#c9a227"/>
+      <path d="M70 18 v14 M70 78 v14 M33 55 h14 M93 55 h14 M44 29 l10 10 M86 71 l10 10 M96 29 L86 39 M54 71 L44 81"/>
+    </g>
+    <g class="gear rev" fill="none" stroke="#8a6d1f" stroke-width="3">
+      <circle cx="128" cy="55" r="21"/>
+      <circle cx="128" cy="55" r="5" fill="#8a6d1f"/>
+      <path d="M128 28 v10 M128 72 v10 M101 55 h10 M145 55 h10"/>
+    </g>
+    <g class="gear" fill="none" stroke="#c9a227" stroke-width="3" style="animation-duration:20s">
+      <circle cx="215" cy="55" r="38"/>
+      <circle cx="215" cy="55" r="9" fill="#c9a227"/>
+      <path d="M215 10 v16 M215 84 v16 M170 55 h16 M244 55 h16 M183 23 l11 11 M236 76 l11 11 M247 23 L236 34 M194 76 L183 87"/>
+    </g>
+  </svg>
+</div>
+
+<section class="counters" id="counters"></section>
+
+<section class="lines">
+  <h2 data-i18n-full data-i18n="e_lines_t">制作ライン</h2>
+  <div class="line-row">
+    <div class="l-name"><span data-i18n-full data-i18n="e_line1">現像機</span><small>PHOTO LINE</small></div>
+    <p data-i18n-full data-i18n="e_line1_b">新しい写真が届くと、ここで現像されて地表のギャラリーに掛かります。名言キャプションは写真の正本からそのまま付きます。</p>
+  </div>
+  <div class="line-row">
+    <div class="l-name"><span data-i18n-full data-i18n="e_line2">知識の取り込み</span><small>KNOWLEDGE INTAKE</small></div>
+    <p data-i18n-full data-i18n="e_line2_b">調べたことは地下1階の星図へ送られます。項目が1つ増えると、星が1つ灯ります。</p>
+  </div>
+  <div class="line-row">
+    <div class="l-name"><span data-i18n-full data-i18n="e_line3">手話の同期機</span><small>SIGN SYNC</small></div>
+    <p data-i18n-full data-i18n="e_line3_b">手話ライブラリの更新は、地表のバーテンダーへ送られます。彼の実演はライブラリのデータから生成されるので、覚えた手話がそのまま増えます。</p>
+  </div>
+  <div class="line-row">
+    <div class="l-name"><span data-i18n-full data-i18n="e_line4">製本機</span><small>BOOKBINDING</small></div>
+    <p data-i18n-full data-i18n="e_line4_b">論文は地下2階で「開く本」に製本されます。本文の総ルビは製本の工程で守られます。</p>
+  </div>
+</section>
+
+<section class="cycle">
+  <div class="flow">
+    <span class="step" data-i18n-full data-i18n="e_make">作る</span><span class="arrow">→</span>
+    <span class="step" data-i18n-full data-i18n="e_grow">増える</span><span class="arrow">→</span>
+    <span class="step" data-i18n-full data-i18n="e_see">見える</span>
+  </div>
+  <p class="note" data-i18n-full data-i18n="e_cycle_b">この循環が4層を貫通しています。数字は正本データから生成され、古い数字を手で残すことはありません。</p>
+  <p class="built-at" id="builtAt"></p>
+</section>
+
+<script src="../dream-counts.js"></script>
+<script>
+(function(){
+  "use strict";
+  var LANG = 'ja';
+  try { LANG = localStorage.getItem('studio-lang') || 'ja'; } catch(e){}
+  var C = window.__DREAM_COUNTS__ || {};
+  var SPECS = [
+    ['photos', 'e_c_photos_tag', 'e_c_photos'],
+    ['brainTopics', 'e_c_brain_tag', 'e_c_brain'],
+    ['nobelRecords', 'e_c_nobel_tag', 'e_c_nobel'],
+    ['cocktails', 'e_c_cocktails_tag', 'e_c_cocktails'],
+    ['signs', 'e_c_signs_tag', 'e_c_signs'],
+    ['papers', 'e_c_papers_tag', 'e_c_papers']
+  ];
+  function render(){
+    var D = window.__STUDIO_DICT__ || {};
+    function t(k){ var e = D[k]; return e ? (e[LANG] || e.ja || '') : ''; }
+    var host = document.getElementById('counters');
+    host.innerHTML = '';
+    SPECS.forEach(function(sp){
+      var v = C[sp[0]];
+      if (typeof v !== 'number') return;
+      var div = document.createElement('div');
+      div.className = 'counter';
+      var tag = document.createElement('p');
+      tag.className = 'c-tag';
+      tag.textContent = t(sp[1]);
+      var num = document.createElement('div');
+      num.className = 'c-num';
+      num.textContent = v.toLocaleString('en-US');
+      var lab = document.createElement('p');
+      lab.className = 'c-label';
+      lab.textContent = t(sp[2]);
+      div.appendChild(tag); div.appendChild(num); div.appendChild(lab);
+      host.appendChild(div);
+    });
+    var ba = document.getElementById('builtAt');
+    if (C.builtAt){
+      var e = D.e_built;
+      ba.textContent = (e ? (e[LANG] || e.ja || '') : '') + ' ' + C.builtAt.slice(0, 10);
+    }
+    /* 再描画のたびにガラス面を付け直す (UI 標準: 素材は再描画に追随する) */
+    if (typeof window.__onCountersRendered__ === 'function') window.__onCountersRendered__();
+  }
+  window.__STUDIO_APPLY_LANG__ = function(lang){
+    if (typeof window.__studioApplyDict === 'function') window.__studioApplyDict(lang);
+    LANG = lang;
+    render();
+  };
+  render();
+})();
+</script>
+<script>
+window.__STUDIO_DICT__ = {
+e_title:{ja:"最深部 — 制作のエンジンルーム",en:"Core — The Engine Room",ko:"최심부 — 제작 엔진룸",es:"Núcleo — La sala de máquinas",fr:"Noyau — La salle des machines",zh:"核心 — 制作引擎室",pt:"Núcleo — A sala de máquinas",de:"Kern — Der Maschinenraum"},
+e_lede:{ja:"STUDIO の裏側です。リールの制作ライン、知識の取り込み、写真の現像 — この建物を生かし続けている機械が、層になって開いて見えます。カウンタの数字はすべて、実データから生成した現在の値です。",en:"The back of the house of STUDIO. The reel production line, the knowledge intake, the photo developing — the machines that keep this building alive, laid open in layers. Every counter here shows a current value generated from the real data.",ko:"STUDIO의 뒷편입니다. 릴 제작 라인, 지식 수집, 사진 현상 — 이 건물을 살리는 기계가 층을 이뤄 열려 보입니다. 카운터의 숫자는 모두 실제 데이터에서 생성한 현재 값입니다.",es:"La trastienda de STUDIO. La línea de producción de reels, la entrada de conocimiento, el revelado de fotos: las máquinas que mantienen vivo este edificio, abiertas por capas. Cada contador muestra un valor actual generado desde los datos reales.",fr:"L'arrière-boutique de STUDIO. La chaîne de production des reels, l'arrivée du savoir, le développement des photos : les machines qui font vivre ce bâtiment, ouvertes par couches. Chaque compteur affiche une valeur actuelle, générée à partir des données réelles.",zh:"STUDIO 的幕后。短片生产线、知识录入、照片显影——让这座建筑运转的机器，层层展开。每个计数器显示的都是由真实数据生成的当前值。",pt:"Os bastidores do STUDIO. A linha de produção de reels, a entrada de conhecimento, a revelação de fotos — as máquinas que mantêm este edifício vivo, abertas em camadas. Cada contador mostra um valor atual gerado a partir dos dados reais.",de:"Die Rückseite von STUDIO. Die Reel-Produktionslinie, der Wissenszulauf, die Fotoentwicklung — die Maschinen, die dieses Gebäude am Leben halten, in Schichten geöffnet. Jeder Zähler zeigt einen aktuellen, aus den echten Daten erzeugten Wert."},
+e_lines_t:{ja:"制作ライン",en:"PRODUCTION LINES",ko:"제작 라인",es:"LÍNEAS DE PRODUCCIÓN",fr:"CHAÎNES DE PRODUCTION",zh:"生产线",pt:"LINHAS DE PRODUÇÃO",de:"PRODUKTIONSLINIEN"},
+e_line1:{ja:"現像機",en:"The developing machine",ko:"현상기",es:"La máquina de revelado",fr:"La machine de développement",zh:"显影机",pt:"A máquina de revelação",de:"Die Entwicklungsmaschine"},
+e_line1_b:{ja:"新しい写真が届くと、ここで現像されて地表のギャラリーに掛かります。名言キャプションは写真の正本からそのまま付きます。",en:"When a new photograph arrives, it is developed here and hung in the surface gallery. Its quote caption comes straight from the photo records of record.",ko:"새 사진이 도착하면 여기서 현상되어 지상의 갤러리에 걸립니다. 명언 캡션은 사진 정본에서 그대로 붙습니다.",es:"Cuando llega una fotografía nueva, se revela aquí y se cuelga en la galería de la superficie. Su cita viene directamente de los registros fotográficos de referencia.",fr:"Quand une photographie nouvelle arrive, elle est développée ici et accrochée dans la galerie de surface. Sa citation vient directement des registres photographiques de référence.",zh:"新照片到达后，会在这里显影并挂到地面的画廊。它的引言说明直接来自照片正本记录。",pt:"Quando uma fotografia nova chega, ela é revelada aqui e pendurada na galeria da superfície. Sua citação vem direto dos registros fotográficos de referência.",de:"Kommt ein neues Foto an, wird es hier entwickelt und in der Oberflächen-Galerie aufgehängt. Sein Zitat stammt direkt aus den Foto-Stammdaten."},
+e_line2:{ja:"知識の取り込み",en:"The knowledge intake",ko:"지식 수집",es:"La entrada de conocimiento",fr:"L'arrivée du savoir",zh:"知识录入",pt:"A entrada de conhecimento",de:"Der Wissenszulauf"},
+e_line2_b:{ja:"調べたことは地下1階の星図へ送られます。項目が1つ増えると、星が1つ灯ります。",en:"What is researched is sent down to the star map on B1. Each new item lights one new star.",ko:"조사한 것은 지하 1층의 별지도로 보내집니다. 항목이 하나 늘면 별이 하나 켜집니다.",es:"Lo investigado se envía al mapa estelar del sótano 1. Cada elemento nuevo enciende una estrella nueva.",fr:"Ce qui est recherché descend vers la carte stellaire du sous-sol 1. Chaque élément nouveau allume une étoile nouvelle.",zh:"研究所得会被送到地下1层的星图。每新增一个条目，就会亮起一颗新星。",pt:"O que é pesquisado desce para o mapa estelar do subsolo 1. Cada item novo acende uma estrela nova.",de:"Recherchiertes geht hinab zur Sternkarte im UG 1. Jeder neue Eintrag lässt einen neuen Stern aufleuchten."},
+e_line3:{ja:"手話の同期機",en:"The sign sync machine",ko:"수화 동기 기계",es:"La máquina de sincronía de señas",fr:"La machine de synchronisation des signes",zh:"手语同步机",pt:"A máquina de sincronia de sinais",de:"Die Gebärden-Synchronmaschine"},
+e_line3_b:{ja:"手話ライブラリの更新は、地表のバーテンダーへ送られます。彼の実演はライブラリのデータから生成されるので、覚えた手話がそのまま増えます。",en:"Updates to the sign library are sent up to the bartender on the surface. His performances are generated from the library data, so his repertoire grows exactly as the library does.",ko:"수화 라이브러리의 업데이트는 지상의 바텐더에게 보내집니다. 그의 시연은 라이브러리 데이터에서 생성되므로, 아는 수화가 그대로 늘어납니다.",es:"Las actualizaciones de la biblioteca de señas suben al bartender de la superficie. Sus interpretaciones se generan desde los datos de la biblioteca, así que su repertorio crece exactamente como la biblioteca.",fr:"Les mises à jour de la bibliothèque de signes montent au barman de la surface. Ses interprétations sont générées à partir des données de la bibliothèque : son répertoire grandit exactement comme elle.",zh:"手语库的更新会被送到地面的调酒师那里。他的演示由库数据生成，因此他会的手语与库的增长完全一致。",pt:"As atualizações da biblioteca de sinais sobem ao bartender da superfície. Suas interpretações são geradas a partir dos dados da biblioteca, então seu repertório cresce exatamente como ela.",de:"Aktualisierungen der Gebärdenbibliothek gehen hinauf zum Barkeeper an der Oberfläche. Seine Vorführungen werden aus den Bibliotheksdaten erzeugt, also wächst sein Repertoire genau wie die Bibliothek."},
+e_line4:{ja:"製本機",en:"The bookbinding machine",ko:"제본기",es:"La máquina de encuadernación",fr:"La machine de reliure",zh:"装订机",pt:"A máquina de encadernação",de:"Die Buchbindemaschine"},
+e_line4_b:{ja:"論文は地下2階で「開く本」に製本されます。本文の総ルビは製本の工程で守られます。",en:"Papers are bound into “opening books” on B2. The full ruby glosses of the text are protected through the binding process.",ko:"논문은 지하 2층에서 '열리는 책'으로 제본됩니다. 본문의 총루비는 제본 공정에서 지켜집니다.",es:"Los artículos se encuadernan como «libros que se abren» en el sótano 2. Las glosas ruby completas del texto se protegen durante todo el proceso.",fr:"Les articles sont reliés en « livres qui s'ouvrent » au sous-sol 2. Les gloses ruby complètes du texte sont protégées tout au long de la reliure.",zh:"论文在地下2层被装订成“打开的书”。正文的完整注音在装订过程中得到保护。",pt:"Os artigos são encadernados como “livros que se abrem” no subsolo 2. As glosas ruby completas do texto são protegidas durante todo o processo.",de:"Aufsätze werden im UG 2 zu „sich öffnenden Büchern“ gebunden. Die vollständigen Ruby-Glossen des Textes bleiben im gesamten Bindevorgang geschützt."},
+e_make:{ja:"作る",en:"Make",ko:"만들기",es:"Crear",fr:"Créer",zh:"制作",pt:"Criar",de:"Machen"},
+e_grow:{ja:"増える",en:"Grow",ko:"늘어나기",es:"Crecer",fr:"Grandir",zh:"增长",pt:"Crescer",de:"Wachsen"},
+e_see:{ja:"見える",en:"See",ko:"보이기",es:"Ver",fr:"Voir",zh:"呈现",pt:"Ver",de:"Sehen"},
+e_cycle_b:{ja:"この循環が4層を貫通しています。数字は正本データから生成され、古い数字を手で残すことはありません。",en:"This cycle runs through all four floors. The numbers are generated from the data of record — no stale figure is ever left in place by hand.",ko:"이 순환은 네 개 층을 관통합니다. 숫자는 정본 데이터에서 생성되며, 오래된 숫자를 손으로 남기는 일은 없습니다.",es:"Este ciclo atraviesa los cuatro pisos. Las cifras se generan desde los datos de referencia: ninguna cifra vieja queda colocada a mano.",fr:"Ce cycle traverse les quatre étages. Les chiffres sont générés à partir des données de référence : aucun chiffre périmé n'est jamais laissé en place à la main.",zh:"这个循环贯穿四个楼层。数字由正本数据生成——从不手工保留过时的数字。",pt:"Este ciclo atravessa os quatro andares. Os números são gerados a partir dos dados de referência — nenhum número antigo é deixado no lugar à mão.",de:"Dieser Kreislauf durchzieht alle vier Etagen. Die Zahlen werden aus den Stammdaten erzeugt — keine veraltete Zahl bleibt je von Hand stehen."},
+e_built:{ja:"データ生成日",en:"Data generated",ko:"데이터 생성일",es:"Datos generados",fr:"Données générées",zh:"数据生成于",pt:"Dados gerados",de:"Daten erzeugt"},
+e_c_photos_tag:{ja:"地表 — 写真",en:"SURFACE — PHOTOS",ko:"지상 — 사진",es:"SUPERFICIE — FOTOS",fr:"SURFACE — PHOTOS",zh:"地面 — 照片",pt:"SUPERFÍCIE — FOTOS",de:"OBERFLÄCHE — FOTOS"},
+e_c_photos:{ja:"枚の写真がギャラリーに掛かっています",en:"photographs hanging in the gallery",ko:"장의 사진이 갤러리에 걸려 있습니다",es:"fotografías colgadas en la galería",fr:"photographies accrochées dans la galerie",zh:"张照片挂在画廊中",pt:"fotografias penduradas na galeria",de:"Fotografien hängen in der Galerie"},
+e_c_brain_tag:{ja:"地下1階 — BRAIN",en:"B1 — BRAIN",ko:"지하 1층 — BRAIN",es:"SÓTANO 1 — BRAIN",fr:"SOUS-SOL 1 — BRAIN",zh:"地下1层 — BRAIN",pt:"SUBSOLO 1 — BRAIN",de:"UG 1 — BRAIN"},
+e_c_brain:{ja:"項目の星が星図に灯っています",en:"stars of knowledge lit in the star map",ko:"개의 별이 별지도에 켜져 있습니다",es:"estrellas de conocimiento encendidas en el mapa",fr:"étoiles de savoir allumées dans la carte",zh:"颗知识之星在星图中亮着",pt:"estrelas de conhecimento acesas no mapa",de:"Wissenssterne leuchten in der Sternkarte"},
+e_c_nobel_tag:{ja:"地下1階 — NOBEL",en:"B1 — NOBEL",ko:"지하 1층 — NOBEL",es:"SÓTANO 1 — NOBEL",fr:"SOUS-SOL 1 — NOBEL",zh:"地下1层 — NOBEL",pt:"SUBSOLO 1 — NOBEL",de:"UG 1 — NOBEL"},
+e_c_nobel:{ja:"件の碑がホールに立っています",en:"monuments standing in the hall",ko:"건의 비석이 홀에 서 있습니다",es:"monumentos en pie en la sala",fr:"monuments dressés dans la salle",zh:"座纪念碑立在大厅中",pt:"monumentos de pé na sala",de:"Denkmäler stehen in der Halle"},
+e_c_cocktails_tag:{ja:"地表 — COCKTAILS",en:"SURFACE — COCKTAILS",ko:"지상 — COCKTAILS",es:"SUPERFICIE — COCKTAILS",fr:"SURFACE — COCKTAILS",zh:"地面 — COCKTAILS",pt:"SUPERFÍCIE — COCKTAILS",de:"OBERFLÄCHE — COCKTAILS"},
+e_c_cocktails:{ja:"杯のレシピがカウンターにあります",en:"recipes on the counter",ko:"잔의 레시피가 카운터에 있습니다",es:"recetas en la barra",fr:"recettes au comptoir",zh:"款配方在吧台上",pt:"receitas no balcão",de:"Rezepte auf dem Tresen"},
+e_c_signs_tag:{ja:"地表 — HANDS",en:"SURFACE — HANDS",ko:"지상 — HANDS",es:"SUPERFICIE — HANDS",fr:"SURFACE — HANDS",zh:"地面 — HANDS",pt:"SUPERFÍCIE — HANDS",de:"OBERFLÄCHE — HANDS"},
+e_c_signs:{ja:"件の手話をバーテンダーが実演できます",en:"signs the bartender can perform",ko:"건의 수화를 바텐더가 시연할 수 있습니다",es:"señas que el bartender puede interpretar",fr:"signes que le barman peut interpréter",zh:"个手语调酒师可以演示",pt:"sinais que o bartender pode interpretar",de:"Gebärden kann der Barkeeper vorführen"},
+e_c_papers_tag:{ja:"地下2階 — 論文",en:"B2 — PAPERS",ko:"지하 2층 — 논문",es:"SÓTANO 2 — ARTÍCULOS",fr:"SOUS-SOL 2 — ARTICLES",zh:"地下2层 — 论文",pt:"SUBSOLO 2 — ARTIGOS",de:"UG 2 — AUFSÄTZE"},
+e_c_papers:{ja:"本の本が読書室に並んでいます",en:"books on the reading-room shelves",ko:"편의 책이 열람실에 놓여 있습니다",es:"libros en las estanterías de la sala",fr:"livres sur les étagères de la salle",zh:"本书在阅览室的书架上",pt:"livros nas prateleiras da sala",de:"Bücher in den Regalen des Lesesaals"}
+};
+window.__DREAM_DICT__ = window.__STUDIO_DICT__;
+</script>
+
+<!-- PTR-SNIPPET v1.2 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. -->
+<style>
+#ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
+</style>
+<div id="ptr-ind" aria-hidden="true">引っぱって更新</div>
+<script>
+(function(){
+  var TH=80,startY=null,startX=0,dy=0,tracking=false;
+  var ind=document.getElementById('ptr-ind');
+  var EXCLUDE='canvas,[data-ptr-off]';
+  if(window.__ptrExclude)EXCLUDE+=','+window.__ptrExclude;
+  var ZONE=window.__ptrZone||'';
+  var HARDBLOCK='canvas,input,select,textarea';
+  var STR={ja:['引っぱって更新','はなすと更新'],en:['Pull to refresh','Release to refresh'],ko:['당겨서 새로고침','놓으면 새로고침'],es:['Tira para actualizar','Suelta para actualizar'],fr:['Tirez pour actualiser','Relâchez pour actualiser'],zh:['下拉刷新','松开刷新'],zht:['下拉刷新','放開刷新'],pt:['Puxe para atualizar','Solte para atualizar'],de:['Ziehen zum Aktualisieren','Loslassen zum Aktualisieren'],it:['Tira per aggiornare','Rilascia per aggiornare']};
+  function ptrStr(){try{var l=localStorage.getItem('studio-lang');if(l&&STR[l])return STR[l];}catch(e){}return STR.ja;}
+  ind.textContent=ptrStr()[0];
+  function atTop(){var d=document.scrollingElement||document.documentElement;return (window.scrollY||0)<=0&&d.scrollTop<=0;}
+  function hardReload(){
+    try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+    var u=new URL(location.href);u.searchParams.set('_ptr',Date.now().toString());
+    location.replace(u.toString());
+  }
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){tracking=false;return;}
+    var t=e.target;
+    if(t&&t.closest){
+      if(t.closest(HARDBLOCK)){tracking=false;return;}
+      if(t.closest(EXCLUDE)&&!(ZONE&&t.closest(ZONE))){tracking=false;return;}
+    }
+    if(!atTop()){tracking=false;return;}
+    startY=e.touches[0].clientY;startX=e.touches[0].clientX;dy=0;tracking=true;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!tracking||startY===null)return;
+    var dx=e.touches[0].clientX-startX;dy=e.touches[0].clientY-startY;
+    if(Math.abs(dx)>Math.abs(dy)){ind.style.transform='translate(-50%,-160%)';return;}
+    if(dy>8){
+      ind.style.transition='none';
+      ind.style.transform='translate(-50%,'+Math.min(dy*0.55,76)+'px)';
+      ind.textContent=dy>=TH?ptrStr()[1]:ptrStr()[0];
+    }
+  },{passive:true});
+  function end(){
+    if(!tracking)return;tracking=false;
+    ind.style.transition='transform .18s ease-out';
+    ind.style.transform='translate(-50%,-160%)';
+    if(dy>=TH)hardReload();
+    dy=0;startY=null;
+  }
+  document.addEventListener('touchend',end);
+  document.addEventListener('touchcancel',end);
+})();
+</script>
+<!-- /PTR-SNIPPET v1.2 -->
+
+<!-- LANG-SNIPPET v1 (2026-12-05, Ryuichi order): the global STUDIO language
+     switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
+     pages (portal, BRAIN, PHOTOS, HANDS, NOBEL, COCKTAILS, and every future
+     room). Do not remove. New STUDIO pages include this block before </body>,
+     after the PTR-SNIPPET block.
+     - The language pill is fixed at the TOP-LEFT and never moves on scroll
+       or swipe (position:fixed + safe-area inset, same pattern as the
+       portal's install pill).
+     - Languages: ja / en / ko / es / fr / zh / pt / de. The choice persists
+       in localStorage "studio-lang" (shared across the whole origin, so it
+       follows the reader from room to room). First visit defaults to ja.
+       zht / it values written by the BRAIN/NOBEL in-page selectors are
+       honoured as-is (their tables cover them).
+     - Pages translate themselves: BRAIN/NOBEL through their own
+       __studioSetLang tables; other pages register window.__STUDIO_DICT__
+       ({key: {lang: text}}) + data-i18n attributes, or a page hook
+       window.__STUDIO_APPLY_LANG__(lang). Elements carrying a Japanese
+       secondary line ([lang="ja"] inside a [data-i18n] element, or any
+       [data-ja2] element) are shown only in ja / en modes — the site's
+       designed bilingual presentation — and hidden in the other languages,
+       where the primary line carries the translation.
+     - The back-to-STUDIO pill is fixed at the TOP-LEFT, in the same row
+       as the language pill (its right-hand neighbour), visible in all
+       states, and is omitted only on the portal entrance itself.
+     - If a page's own header starts at the top-left, give it left clearance
+       for the pill (see STUDIO-CHROME.md) so nothing is ever covered. -->
+<style>
+#studio-lang-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-lang-btn:active{transform:scale(.96)}
+#studio-lang-btn svg{flex:none}
+#studio-lang-btn .sl-code{display:none}
+@media (max-width:559px){#studio-lang-btn .sl-name{display:none}#studio-lang-btn .sl-code{display:inline}}
+#studio-lang-menu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:none;flex-direction:column;min-width:176px;padding:6px;border-radius:14px;border:1px solid rgba(237,232,220,.3);background:rgba(14,14,18,.95);box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#studio-lang-menu.open{display:flex}
+#studio-lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#EDE8DC;font:600 13.5px/1.25 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;text-align:left;cursor:pointer;min-height:42px}
+#studio-lang-menu button:hover{background:rgba(237,232,220,.1)}
+#studio-lang-menu button .sl-dot{width:7px;height:7px;border-radius:50%;background:#FFB340;flex:none;visibility:hidden}
+#studio-lang-menu button.on .sl-dot{visibility:visible}
+#studio-back-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 136px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-back-btn:active{transform:scale(.96)}
+#studio-back-btn svg{flex:none}
+@media (max-width:559px){#studio-back-btn{left:calc(env(safe-area-inset-left,0px) + 90px);padding:8px 12px}#studio-back-btn .sl-back-name{display:none}}
+</style>
+<button type="button" id="studio-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 言語">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+  <span class="sl-name">日本語</span><span class="sl-code">JA</span>
+</button>
+<div id="studio-lang-menu" role="listbox" aria-label="Language / 言語"></div>
+<a id="studio-back-btn" href="../" aria-label="Back to Studio">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+  <span class="sl-back-name">STUDIO</span>
+</a>
+<script>
+(function(){
+  var KEY="studio-lang";
+  var LANGS=[
+    {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
+    {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
+    {c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"}
+  ];
+  var EXTRA={zht:"繁體中文",it:"Italiano"};
+  var HTMLLANG={zh:"zh-CN",zht:"zh-TW"};
+  var BACKLABEL={ja:"スタジオに戻る",en:"Back to Studio",ko:"스튜디오로 돌아가기",es:"Volver al Studio",fr:"Retour au Studio",zh:"返回 Studio",zht:"返回 Studio",pt:"Voltar ao Studio",de:"Zurück zum Studio",it:"Torna allo Studio"};
+  function stored(){
+    try{var v=localStorage.getItem(KEY);if(v)return v;}catch(e){}
+    return null;
+  }
+  function getLang(){
+    var v=stored();
+    if(v&&(isMenu(v)||EXTRA[v]))return v;
+    try{localStorage.setItem(KEY,"ja");}catch(e){}
+    return "ja";
+  }
+  function isMenu(c){for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return true;return false;}
+  function nameOf(c){
+    for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return LANGS[i];
+    if(EXTRA[c])return{c:c,n:EXTRA[c],s:c.toUpperCase()};
+    return LANGS[0];
+  }
+  var btn=document.getElementById("studio-lang-btn");
+  var menu=document.getElementById("studio-lang-menu");
+  var back=document.getElementById("studio-back-btn");
+  /* the back pill is omitted on the portal entrance itself */
+  (function(){
+    var seg=location.pathname.split("/").filter(function(x){return x.length>0;});
+    var isRoot=seg.length===0||(seg.length===1&&seg[0]==="index.html");
+    if(isRoot){if(back)back.style.display="none";return;}
+    if(back){
+      var depth=seg.length-(seg[seg.length-1]==="index.html"?1:0);
+      var href="";for(var i=0;i<depth;i++)href+="../";
+      back.setAttribute("href",href||"../");
+    }
+  })();
+  function buildMenu(){
+    if(!menu)return;
+    var cur=getLang(),h="";
+    LANGS.forEach(function(L){
+      h+='<button type="button" role="option" data-lang="'+L.c+'" aria-selected="'+(L.c===cur)+'" class="'+(L.c===cur?"on":"")+'"><span>'+L.n+'</span><span class="sl-dot" aria-hidden="true"></span></button>';
+    });
+    menu.innerHTML=h;
+    Array.prototype.forEach.call(menu.querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));closeMenu();});
+    });
+  }
+  function openMenu(){buildMenu();menu.classList.add("open");btn.setAttribute("aria-expanded","true");}
+  function closeMenu(){if(menu)menu.classList.remove("open");btn.setAttribute("aria-expanded","false");}
+  if(btn)btn.addEventListener("click",function(e){e.stopPropagation();if(menu.classList.contains("open"))closeMenu();else openMenu();});
+  document.addEventListener("click",function(e){if(menu&&menu.classList.contains("open")&&!menu.contains(e.target))closeMenu();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+
+  /* ---- generic dictionary application (pages register __STUDIO_DICT__) ---- */
+  function primaryNodes(el){
+    var out=[];
+    Array.prototype.forEach.call(el.childNodes,function(n){
+      if(n.nodeType===3)out.push(n);
+      else if(n.nodeType===1&&!n.hasAttribute("lang")&&!n.hasAttribute("data-i18n")&&!n.hasAttribute("data-ja2"))out.push.apply(out,primaryNodes(n));
+    });
+    return out;
+  }
+  function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function applyDict(lang){
+    var D=window.__STUDIO_DICT__;if(!D)return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n],[data-i18n-ph],[data-i18n-aria]"),function(el){
+      var key=el.getAttribute("data-i18n"),entry=key?D[key]:null;
+      if(entry&&el.hasAttribute("data-i18n-rich")){
+        /* rich elements (inline <b>/<span> ornaments): the designed
+           bilingual HTML is restored verbatim in ja/en; other languages
+           get the plain translated text. */
+        if(el.__slOrigHTML===undefined)el.__slOrigHTML=el.innerHTML;
+        if(lang==="ja"||lang==="en")el.innerHTML=el.__slOrigHTML;
+        else if(entry[lang])el.innerHTML=escHtml(entry[lang]);
+        entry=null;
+      }
+      if(entry){
+      if(el.__slOrig===undefined){
+        el.__slOrig=primaryNodes(el).map(function(n){return n.nodeValue;});
+      }
+      var nodes=primaryNodes(el);
+      var ja2=el.querySelectorAll('[lang="ja"],[data-ja2]');
+      if(el.hasAttribute("data-i18n-full")&&(lang==="ja"||lang==="en")&&entry[lang]){
+        /* element whose original text exists in only one of ja/en
+           (e.g. a Japanese-only label): use the dictionary value. */
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(lang==="ja"||lang==="en"){
+        nodes.forEach(function(n,i){if(el.__slOrig[i]!==undefined)n.nodeValue=el.__slOrig[i];});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(entry[lang]){
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.display="none";});
+      }
+      }
+      var ph=el.getAttribute("data-i18n-ph");
+      if(ph&&D[ph]){
+        if(el.__slPhOrig===undefined)el.__slPhOrig=el.getAttribute("placeholder")||"";
+        if(D[ph][lang])el.setAttribute("placeholder",D[ph][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("placeholder",el.__slPhOrig);
+      }
+      var ar=el.getAttribute("data-i18n-aria");
+      if(ar&&D[ar]){
+        if(el.__slAriaOrig===undefined)el.__slAriaOrig=el.getAttribute("aria-label")||"";
+        if(D[ar][lang])el.setAttribute("aria-label",D[ar][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("aria-label",el.__slAriaOrig);
+      }
+    });
+    if(D.title&&D.title[lang])document.title=D.title[lang];
+  }
+  var lastApplied=null;
+  function apply(lang){
+    lastApplied=lang;
+    var info=nameOf(lang);
+    if(btn){
+      btn.querySelector(".sl-name").textContent=info.n;
+      btn.querySelector(".sl-code").textContent=info.s;
+    }
+    if(back)back.setAttribute("aria-label",BACKLABEL[lang]||BACKLABEL.en);
+    document.documentElement.lang=HTMLLANG[lang]||lang;
+    window.__studioApplyDict=applyDict;
+    if(typeof window.__studioSetLang==="function"){
+      try{window.__studioSetLang(lang);}catch(e){}
+    }
+    if(typeof window.__STUDIO_APPLY_LANG__==="function"){
+      try{window.__STUDIO_APPLY_LANG__(lang);}catch(e){}
+    }else{
+      applyDict(lang);
+    }
+    try{document.dispatchEvent(new CustomEvent("studio-lang-change",{detail:{lang:lang}}));}catch(e){}
+  }
+  function setLang(l){
+    if(!isMenu(l))l="ja";
+    try{localStorage.setItem(KEY,l);}catch(e){}
+    apply(l);
+  }
+  window.__studioLang=function(){return getLang();};
+  window.__studioSetLangGlobal=setLang;
+  /* sync with in-page selectors (BRAIN / NOBEL) that change <html lang> */
+  if("MutationObserver" in window){
+    new MutationObserver(function(){
+      var l=stored();
+      if(l&&l!==lastApplied&&(isMenu(l)||EXTRA[l]))apply(l);
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  }
+  window.addEventListener("storage",function(e){
+    if(e.key===KEY&&e.newValue&&(isMenu(e.newValue)||EXTRA[e.newValue]))apply(e.newValue);
+  });
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){apply(getLang());});
+  else apply(getLang());
+})();
+</script>
+<!-- /LANG-SNIPPET v1 -->
+
+<!-- BGM-SNIPPET v1.1 (2026-12-06): fresh-visit default track is now
+     WONDER AMBIENT (index 2), not CHIPTUNE — T1 is a manual pick only,
+     matching the portal deck's time-of-day lean (MORNING -> ambient).
+     BGM-SNIPPET v1 (2026-12-05, Ryuichi order): the STUDIO BGM mini deck
+     for room pages. A small vinyl-record button fixed at the TOP-RIGHT of
+     every room page (opposite the language / back pills at the top-left);
+     it spins only while the BGM is really playing. Tapping it opens a
+     control panel: play / pause, stop, prev / next, volume, sleep timer.
+     Playback state (track, position, volume, mood, sleep deadline) is
+     shared with the portal deck through localStorage "studio-bgm-v1",
+     so the music picks up where it left off across rooms. Autoplay
+     limits mean a page load may need one tap to resume — the button
+     pulses in that case rather than faking playback.
+     Include right before </body>, after the LANG-SNIPPET block.
+     Track files resolve against window.__BGM_BASE__ (default
+     "../portal-bgm/", right for pages one directory deep).
+     RESERVE (BN-625, 2026-12-07): the disc occupies top:10-56 /
+     right:12-58 on every page. Pages must keep that rectangle free of
+     their own elements (header padding, modal offsets) — contract in
+     STUDIO-CHROME.md section 3, gated by probe-bgm-overlap.cjs. -->
+<style>
+#bgmBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);z-index:100003;width:46px;height:46px;border-radius:50%;border:1px solid rgba(237,232,220,.35);padding:0;cursor:pointer;background:repeating-radial-gradient(circle at 50% 50%,#101116 0 1.6px,#1B1C22 1.6px 3.2px);box-shadow:0 4px 16px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+#bgmBtn .bgm-disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 6px,rgba(237,232,220,.05) 6px 6.8px,rgba(0,0,0,0) 6.8px 11px)}
+#bgmBtn.spinning .bgm-disc{animation:bgmspin 1.8s linear infinite}
+#bgmBtn .bgm-label{position:relative;width:19px;height:19px;border-radius:50%;background:#FF3B30;color:#14100C;font:800 6.4px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;text-align:center}
+#bgmBtn .bgm-label::after{content:"";position:absolute;left:50%;top:50%;width:3.6px;height:3.6px;margin:-1.8px 0 0 -1.8px;border-radius:50%;background:#0B0C0E}
+#bgmBtn.tone-2 .bgm-label{background:#FFB340}#bgmBtn.tone-3 .bgm-label{background:#8FD0C5}#bgmBtn.tone-4 .bgm-label{background:#E8C476}#bgmBtn.tone-5 .bgm-label{background:#B9A7E6}
+#bgmBtn.resume-ready{animation:bgmpulse 1.6s ease-in-out infinite}
+@keyframes bgmspin{to{transform:rotate(360deg)}}
+@keyframes bgmpulse{0%,100%{box-shadow:0 4px 16px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 5px rgba(255,59,48,.35),0 4px 16px rgba(0,0,0,.45)}}
+#bgmPanel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);right:calc(env(safe-area-inset-right,0px) + 12px);z-index:100003;width:248px;max-width:calc(100vw - 24px);border-radius:14px;border:1px solid rgba(237,232,220,.28);background:rgba(13,13,17,.92);color:#EDE8DC;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 38px rgba(0,0,0,.5);padding:12px 13px 11px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+#bgmPanel[hidden]{display:none}
+#bgmPanel .bp-title{font-size:11.5px;font-weight:800;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bgmPanel .bp-state{font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#A79F8E;margin-top:3px}
+#bgmPanel .bp-row{display:flex;align-items:center;gap:6px;margin-top:10px}
+#bgmPanel .bp-btn{flex:1;min-height:36px;border-radius:9px;border:1px solid rgba(237,232,220,.3);background:rgba(237,232,220,.06);color:#EDE8DC;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#bgmPanel .bp-btn:active{background:rgba(237,232,220,.16)}
+#bgmPanel .bp-btn.main{border-color:rgba(255,59,48,.65);color:#FF6B62;font-size:15px}
+#bgmPanel .bp-vol{display:flex;align-items:center;gap:8px;margin-top:11px}
+#bgmPanel .bp-vol span{font-size:9px;font-weight:700;letter-spacing:.2em;color:#A79F8E}
+#bgmPanel .bp-vol input{flex:1;accent-color:#FF3B30;height:22px}
+#bgmPanel .bp-sleep{display:flex;align-items:center;gap:8px;margin-top:9px}
+#bgmPanel .bp-sleep button{border-radius:999px;border:1px solid rgba(237,232,220,.3);background:transparent;color:#EDE8DC;font:700 9.5px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.14em;padding:7px 10px;cursor:pointer}
+#bgmPanel .bp-sleep button.on{border-color:#FFB340;color:#FFB340}
+#bgmPanel .bp-sleep span{font-size:9.5px;letter-spacing:.12em;color:#A79F8E}
+#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease,background-color .8s ease}
+body.mood-focus #bgmTint{background:#7FB2FF;opacity:.07}
+body.mood-relax #bgmTint{background:#FF9E57;opacity:.085}
+body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
+@media (prefers-reduced-motion: reduce){#bgmBtn.spinning .bgm-disc{animation-duration:6s}}
+</style>
+<button id="bgmBtn" type="button" aria-label="Studio BGM — open the player" aria-haspopup="true" aria-expanded="false">
+  <span class="bgm-disc" aria-hidden="true"></span>
+  <span class="bgm-label" id="bgmBtnLabel" aria-hidden="true">BGM</span>
+</button>
+<div id="bgmPanel" hidden role="dialog" aria-label="Studio BGM player">
+  <div class="bp-title" id="bgmTitle">TRACK 1 — CHIPTUNE PLAYFUL</div>
+  <div class="bp-state" id="bgmState">STOPPED</div>
+  <div class="bp-row">
+    <button class="bp-btn" id="bgmPrev" type="button" aria-label="Previous track">&#9198;</button>
+    <button class="bp-btn main" id="bgmPlay" type="button" aria-label="Play or pause">&#9654;</button>
+    <button class="bp-btn" id="bgmStop" type="button" aria-label="Stop">&#9632;</button>
+    <button class="bp-btn" id="bgmNext" type="button" aria-label="Next track">&#9197;</button>
+  </div>
+  <div class="bp-vol"><span>VOL</span><input id="bgmVol" type="range" min="0" max="100" step="1" value="85" aria-label="Volume"></div>
+  <div class="bp-sleep"><button id="bgmSleep" type="button">SLEEP OFF</button><span id="bgmSleepNote"></span></div>
+</div>
+<div id="bgmTint" aria-hidden="true"></div>
+<script>
+(function(){
+  try{
+    var KEY = "studio-bgm-v1";
+    var BASE = window.__BGM_BASE__ || "../portal-bgm/";
+    var TRACKS = [
+      { file: "track1-chiptune.mp3",   title: "CHIPTUNE PLAYFUL",    short: "CHIPTUNE",   tone: "tone-1" },
+      { file: "track2-funk.mp3",       title: "FUNK UPBEAT",         short: "FUNK",       tone: "tone-2" },
+      { file: "track3-ambient.mp3",    title: "WONDER AMBIENT",      short: "AMBIENT",    tone: "tone-3" },
+      { file: "track4-bossa.mp3",      title: "CAFE BOSSA",          short: "BOSSA",      tone: "tone-4" },
+      { file: "track5-orchestral.mp3", title: "ORCHESTRAL ADVENTURE", short: "ORCHESTRAL", tone: "tone-5" }
+    ];
+    function load(){
+      try{ var s = JSON.parse(localStorage.getItem(KEY) || "null"); if(s && typeof s === "object") return s; }catch(e){}
+      return {};
+    }
+    function save(){
+      S.pos = el ? el.currentTime || 0 : (S.pos || 0);
+      S.track = cur; S.vol = vol; S.playing = playing; S.mood = mood; S.sleepEndsAt = sleepEndsAt; S.ts = Date.now();
+      try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+    }
+    var S = load();
+    var cur = (typeof S.track === "number" && S.track >= 0 && S.track < TRACKS.length) ? S.track : 2;  /* fresh default: WONDER AMBIENT (2026-12-06 — T1 chiptune is manual-pick only, matching the portal deck's morning lean) */
+    var vol = (typeof S.vol === "number") ? Math.min(1, Math.max(0, S.vol)) : 0.85;
+    var mood = S.mood || "";
+    var sleepEndsAt = S.sleepEndsAt || 0;
+    var playing = false, needTap = false, fadeTimer = null;
+
+    var btn = document.getElementById("bgmBtn");
+    var btnLabel = document.getElementById("bgmBtnLabel");
+    var panel = document.getElementById("bgmPanel");
+    var titleEl = document.getElementById("bgmTitle");
+    var stateEl = document.getElementById("bgmState");
+    var playBtn = document.getElementById("bgmPlay");
+    var volEl = document.getElementById("bgmVol");
+    var sleepBtn = document.getElementById("bgmSleep");
+    var sleepNote = document.getElementById("bgmSleepNote");
+    if(!btn || !panel) return;
+
+    var el = new Audio();
+    el.loop = true; el.preload = "auto"; el.src = BASE + TRACKS[cur].file;
+    el.volume = vol;
+    try{ el.preservesPitch = false; }catch(e){}
+    if(typeof S.pos === "number" && S.pos > 1){
+      var seekPos = S.pos;
+      el.addEventListener("loadedmetadata", function(){ try{ el.currentTime = seekPos; }catch(e){} }, { once: true });
+    }
+
+    function applyMood(){
+      document.body.classList.remove("mood-focus", "mood-relax", "mood-work");
+      if(mood) document.body.classList.add("mood-" + mood);
+    }
+    function fmtClock(ms){
+      var s = Math.max(0, Math.round(ms / 1000));
+      return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+    }
+    function refresh(){
+      var t = TRACKS[cur];
+      btn.className = t.tone + (playing ? " spinning" : "") + (needTap ? " resume-ready" : "");
+      btn.id = "bgmBtn";
+      btnLabel.textContent = t.short.slice(0, 3);
+      titleEl.textContent = "TRACK " + (cur + 1) + " — " + t.title;
+      stateEl.textContent = needTap ? "TAP TO RESUME" : (playing ? "NOW PLAYING · " + t.short : (el.currentTime > 0.5 ? "PAUSED" : "STOPPED"));
+      playBtn.innerHTML = playing ? "&#10073;&#10073;" : "&#9654;";
+      if(document.activeElement !== volEl) volEl.value = Math.round(vol * 100);
+      if(sleepEndsAt > Date.now()){
+        sleepBtn.textContent = "SLEEP " + fmtClock(sleepEndsAt - Date.now());
+        sleepBtn.classList.add("on");
+        sleepNote.textContent = "then the music fades out";
+      } else {
+        sleepBtn.textContent = "SLEEP OFF";
+        sleepBtn.classList.remove("on");
+        sleepNote.textContent = "";
+      }
+    }
+    function rampTo(target, done){
+      if(fadeTimer) clearInterval(fadeTimer);
+      var step = (target - el.volume) / 14;
+      if(Math.abs(step) < 0.004){ el.volume = target; if(done) done(); return; }
+      fadeTimer = setInterval(function(){
+        var v = el.volume + step;
+        if((step > 0 && v >= target) || (step < 0 && v <= target)){ v = target; clearInterval(fadeTimer); fadeTimer = null; if(done) done(); }
+        el.volume = Math.min(1, Math.max(0, v));
+      }, 30);
+    }
+    function play(){
+      var p = el.play();
+      if(p && p.catch) p.catch(function(){ needTap = true; playing = false; refresh(); save(); });
+      playing = true; needTap = false;
+      el.volume = vol;
+      refresh(); save();
+    }
+    function pausePlayback(){
+      rampTo(0, function(){ el.pause(); el.volume = vol; });
+      playing = false; refresh(); save();
+    }
+    function stopPlayback(){
+      rampTo(0, function(){ el.pause(); try{ el.currentTime = 0; }catch(e){} el.volume = vol; refresh(); });
+      playing = false; refresh(); save();
+    }
+    function select(n, keepPos){
+      cur = ((n % TRACKS.length) + TRACKS.length) % TRACKS.length;
+      el.src = BASE + TRACKS[cur].file;
+      if(!keepPos){ try{ el.currentTime = 0; }catch(e){} }
+      if(playing) play(); else refresh();
+      save();
+    }
+    btn.addEventListener("click", function(){
+      if(panel.hidden){ panel.hidden = false; btn.setAttribute("aria-expanded", "true"); if(needTap) play(); }
+      else { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+      refresh();
+    });
+    document.addEventListener("pointerdown", function(e){
+      if(!panel.hidden && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)){
+        panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && !panel.hidden){ panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    });
+    playBtn.addEventListener("click", function(){ if(playing) pausePlayback(); else play(); });
+    document.getElementById("bgmStop").addEventListener("click", stopPlayback);
+    document.getElementById("bgmPrev").addEventListener("click", function(){ select(cur - 1); });
+    document.getElementById("bgmNext").addEventListener("click", function(){ select(cur + 1); });
+    volEl.addEventListener("input", function(){
+      vol = volEl.value / 100;
+      if(!fadeTimer) el.volume = vol;
+      save();
+    });
+    var SLEEP_STEPS = [0, 15, 30, 45, 60];
+    sleepBtn.addEventListener("click", function(){
+      var remain = sleepEndsAt > Date.now() ? Math.round((sleepEndsAt - Date.now()) / 60000) : 0;
+      var idx = 0;
+      for(var i = 0; i < SLEEP_STEPS.length; i++) if(Math.abs(SLEEP_STEPS[i] - remain) <= 7) idx = i;
+      idx = (idx + 1) % SLEEP_STEPS.length;
+      sleepEndsAt = SLEEP_STEPS[idx] ? Date.now() + SLEEP_STEPS[idx] * 60000 : 0;
+      refresh(); save();
+    });
+    el.addEventListener("error", function(){
+      /* a missing file must not spin forever: advance once, then rest */
+      if(playing){ select(cur + 1); }
+    });
+    setInterval(function(){
+      if(sleepEndsAt){
+        if(Date.now() >= sleepEndsAt){
+          sleepEndsAt = 0;
+          if(playing) stopPlayback(); else refresh();
+          save();
+        } else if(playing && sleepEndsAt - Date.now() < 12000){
+          el.volume = vol * Math.max(0, (sleepEndsAt - Date.now()) / 12000);
+        }
+      }
+      if(playing) save();
+      refresh();
+    }, 1000);
+    window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", function(){ if(document.hidden) save(); });
+
+    applyMood();
+    refresh();
+    if(S.playing){ play(); }   /* resumes if the browser allows it; otherwise the button pulses for one tap */
+    window.__bgm = { state: function(){
+      return { track: cur, playing: playing, needTap: needTap, pos: Math.round((el.currentTime || 0) * 10) / 10,
+               vol: vol, mood: mood, sleepEndsAt: sleepEndsAt, src: el.src, paused: el.paused };
+    }, play: play, pause: pausePlayback, select: select };
+  }catch(e){ /* the mini deck is a guest — never break the room */ }
+})();
+</script>
+
+<!-- ============================================================
+  STUDIO chrome auto-hide snippet v1 (2026-12-08, Ryuichi directive:
+  「ここスワイプして下に表示されている情報が全画面で見れるようにして」)
+
+  Include in every STUDIO room page, right before </body> (after the
+  LANG-SNIPPET and BGM-SNIPPET blocks). Behaviour:
+  - Scrolling / swiping DOWN through a room view slides the language
+    pill (#studio-lang-btn, + its menu) and the BGM disc (#bgmBtn)
+    off-screen, so the room content owns the full viewport.
+  - The back-to-STUDIO pill (#studio-back-btn) NEVER hides — the way
+    back to the portal stays visible and tappable in every state.
+  - Scrolling back UP, or returning near the top, restores the chrome.
+  - If the BGM panel is open, the disc stays (the panel is in use).
+  - Passive listeners only: the room's own scrolling and gestures are
+    never intercepted, and fixed chrome takes no layout space, so
+    bottom reachability is unchanged in both states.
+  Source of record: this file. Pages carry an embedded copy between
+  the STUDIO-CHROME-HIDE markers; keep them in sync.
+  ============================================================ -->
+<!-- STUDIO-CHROME-HIDE v1 -->
+<style>
+#studio-lang-btn,#studio-lang-menu,#bgmBtn{transition:transform .34s ease,opacity .34s ease}
+html.studio-chrome-hidden #studio-lang-btn,html.studio-chrome-hidden #studio-lang-menu{transform:translateY(-72px);opacity:0;pointer-events:none}
+html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-events:none}
+</style>
+<script>
+(function(){
+  if(window.__studioChromeHide) return; window.__studioChromeHide=true;
+  var lastY=0, hidden=false;
+  function setH(h){
+    if(h===hidden) return; hidden=h;
+    document.documentElement.classList.toggle('studio-chrome-hidden',h);
+  }
+  function bgmBusy(){
+    var p=document.getElementById('bgmPanel');
+    return !!(p && !p.hidden);
+  }
+  function onScroll(e){
+    var t=e.target, y;
+    if(!t || t===document || t===window || t===document.documentElement || t===document.body){
+      y=window.scrollY||document.documentElement.scrollTop||0;
+    } else {
+      y=t.scrollTop||0;
+    }
+    if(y<48) setH(false);
+    else if(y>lastY+6 && y>140){ if(!bgmBusy()) setH(true); }
+    else if(y<lastY-6) setH(false);
+    lastY=y;
+  }
+  document.addEventListener('scroll',onScroll,{capture:true,passive:true});
+  window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+<!-- /STUDIO-CHROME-HIDE v1 -->
+
+<script src="../glass.js"></script>
+<script>
+/* UI 標準: カウンタ面に暗いガラス */
+window.__GLASS_STOPS__ = [[0, '#2b2314'], [0.5, '#1d1912'], [1, '#100d07']];
+(function(){
+  if (!window.StudioGlass) return;
+  window.__onCountersRendered__ = function(){ StudioGlass.attachAll('.counter'); };
+  window.__onCountersRendered__();
+})();
+</script>
+</body>
+</html>
