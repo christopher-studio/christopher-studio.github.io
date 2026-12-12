@@ -317,6 +317,7 @@ window.__STUDIO_DICT__ = {
 "namely": {"ja":"つまり：","en":"In short: ","ko":"즉: ","es":"En resumen: ","fr":"En résumé : ","zh":"也就是说：","pt":"Em resumo: ","de":"Kurz gesagt: "},
 "citedFmt": {"ja":"引用 {n} 件","en":"cited {n} times","ko":"{n}회 인용","es":"citado {n} veces","fr":"cité {n} fois","zh":"被引 {n} 次","pt":"citado {n} vezes","de":"{n}-mal zitiert"},
 "conclusionQ": {"ja":"つまり何が分かったの？","en":"So what did they find?","ko":"결국 무엇이 밝혀졌나요?","es":"¿Y qué descubrieron al final?","fr":"Alors, qu'ont-ils découvert ?","zh":"到底弄明白了什么？","pt":"E o que eles descobriram, afinal?","de":"Was haben sie also herausgefunden?"},
+"unknownQ": {"ja":"まだ何が分かっていないの？","en":"What is still unknown?","ko":"아직 무엇이 밝혀지지 않았나요?","es":"¿Qué es lo que aún no se sabe?","fr":"Qu'est-ce qu'on ne sait pas encore ?","zh":"还有什么是不知道的？","pt":"O que ainda não se sabe?","de":"Was weiß man noch nicht?"},
 "lvElem": {"ja":"小学生","en":"Kids","ko":"초등학생","es":"Primaria","fr":"École primaire","zh":"小学生","pt":"Ensino fundamental","de":"Grundschule"},
 "lvElemSub": {"ja":"やさしい言葉で","en":"in plain words","ko":"쉬운 말로","es":"con palabras simples","fr":"en mots simples","zh":"用易懂的话","pt":"em palavras simples","de":"in einfachen Worten"},
 "lvJunior": {"ja":"中学生","en":"Middle school","ko":"중학생","es":"Secundaria","fr":"Collège","zh":"中学生","pt":"Ensino médio","de":"Mittelschule"},
@@ -492,6 +493,7 @@ window.__STUDIO_DICT__ = {
       (L.title !== p.title ? '<p class="orig">' + esc(p.title) + "</p>" : "") +
       '<p class="meta">' + esc(metaLine(p)) + "</p>" +
       '<div class="conc"><p class="q">' + esc(T("conclusionQ")) + '</p><p class="a' + (state.lang === "ja" ? " ruby-on" : "") + '">' + jaRich(L.conclusion) + "</p></div>" +
+      (p.unknown ? '<div class="conc"><p class="q">' + esc(T("unknownQ")) + '</p><p class="a ruby-on">' + rich(p.unknown) + "</p></div>" : "") +
       (L.fb ? '<p class="fb-note">' + esc(T("fbNote")) + "</p>" : "") +
       '<div class="level-tabs" role="tablist" aria-label="Reading level">' +
         '<button type="button" class="ltab" role="tab" data-level="elem" aria-selected="true">' + esc(T("lvElem")) + "<small>" + esc(T("lvElemSub")) + "</small></button>" +
