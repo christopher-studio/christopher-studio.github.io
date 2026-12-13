@@ -7,7 +7,7 @@
    activate. This file is a standalone repo file (never baked
    into the single-file build); module 77 registers it only on
    *.github.io hosts. */
-var CACHE = "arcade-pwa-v1";
+var CACHE = "arcade-pwa-v2";
 var CORE = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (ev) {
