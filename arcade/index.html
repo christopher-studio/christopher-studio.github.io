@@ -2854,9 +2854,10 @@
       .tile-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
       @media (min-width: 768px) { .tile-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
       /* Genre groups: the lobby tiles are grouped under seven fixed
-         genre headings (board / puzzle / action / gambling /
+         genre headings (gambling / board / puzzle / action /
          learn / expansion / retro, in that order — retro moved to
-         the very bottom on 2026-11-17). Each heading wears its own
+         the very bottom on 2026-11-17, and the gambling (casino)
+         group moved above board on 2026-12-17). Each heading wears its own
          accent colour; the play-count sort runs inside each group
          only. The gambling group (gold) holds the games played by
          betting your own ARCADE points — a game joins it only once
@@ -8030,9 +8031,10 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
 
           <!-- Lobby tiles: one compact tile per game (icon + name +
                one line), grouped under the seven genre headings in
-               fixed order (board / puzzle / action / gambling /
+               fixed order (gambling / board / puzzle / action /
                learn / expansion / retro — retro moved to the very
-               bottom on 2026-11-17; billiards moved from the old
+               bottom on 2026-11-17, and the gambling (casino) group
+               moved above board on 2026-12-17; billiards moved from the old
                table group into action on 2026-11-14, and the empty
                table heading was removed); the play-count sort runs
                inside each group.
@@ -8050,6 +8052,161 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           </div>
 
           <div id="tileGrid">
+          <!-- Gambling genre (2026-11-14): the shelf of games played
+               by betting your own ARCADE points. Design rule for
+               future additions — a game joins this genre only once
+               it supports point betting, the way blackjack's
+               コインベット mode does. -->
+          <section class="genre-group" data-genre="gambling">
+            <h2 class="genre-head"><span class="genre-name">カジノ</span><span class="genre-count">21</span></h2>
+            <p class="genre-note">自分のコインを賭けて遊ぶゲームの欄です</p>
+            <div class="tile-grid" data-genre-grid="gambling">
+  <section class="game-tile" aria-label="ブラックジャック" style="--i:16">
+              <div class="glyph glyph-bj" aria-hidden="true" data-i18n-skip><span class="bj-a">A</span><span class="bj-s">♠</span></div>
+              <h2>ブラックジャック</h2>
+              <p class="sub">ディーラーと21勝負だ！</p>
+              <span class="tile-count" data-count-for="blackjack" hidden></span>
+              <button type="button" class="play-btn bj" id="openBlackjack">ブラックジャックで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="ルーレット" style="--i:17">
+              <div class="glyph glyph-rou" aria-hidden="true" data-i18n-skip><span class="rou-disc">37</span></div>
+              <h2>ルーレット</h2>
+              <p class="sub">数字と色を当てろ、ヨーロピアン式！</p>
+              <span class="tile-count" data-count-for="roulette" hidden></span>
+              <button type="button" class="play-btn rou" id="openRoulette">ルーレットで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="スロット" style="--i:18">
+              <div class="glyph glyph-bzslot" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#2b0a10"/><rect x="6" y="5" width="23" height="28" rx="3" fill="#8a1a28" stroke="#e8b93c" stroke-width="1.2"/><circle class="bz-lamp" cx="17.5" cy="8.6" r="1.7" fill="#ffd166"/><rect x="9" y="11.5" width="17" height="10" rx="1.5" fill="#fdf6e0"/><clipPath id="bzrw"><rect x="9" y="11.5" width="17" height="10" rx="1.5"/></clipPath><g clip-path="url(#bzrw)" font-size="7.5" font-weight="800" text-anchor="middle"><g class="bz-reel bz-r1"><text x="12.2" y="19" fill="#c0272d">7</text><text x="12.2" y="27" fill="#26262e">★</text><text x="12.2" y="35" fill="#c0272d">7</text><text x="12.2" y="43" fill="#26262e">★</text></g><g class="bz-reel bz-r2"><text x="17.5" y="19" fill="#26262e">★</text><text x="17.5" y="27" fill="#c0272d">7</text><text x="17.5" y="35" fill="#26262e">★</text><text x="17.5" y="43" fill="#c0272d">7</text></g><g class="bz-reel bz-r3"><text x="22.8" y="19" fill="#b97e14">◆</text><text x="22.8" y="27" fill="#c0272d">7</text><text x="22.8" y="35" fill="#b97e14">◆</text><text x="22.8" y="43" fill="#c0272d">7</text></g></g><g class="bz-lever"><line x1="30.5" y1="13" x2="34" y2="6.5" stroke="#e8b93c" stroke-width="1.8" stroke-linecap="round"/><circle cx="34.2" cy="6" r="2.1" fill="#d63d45" stroke="#8a1a28" stroke-width="0.8"/></g><rect x="9" y="23.5" width="17" height="2.6" rx="1.3" fill="#e8b93c"/><circle cx="12" cy="29.5" r="1.6" fill="#3fae5a"/><circle cx="17.5" cy="29.5" r="1.6" fill="#d63d45"/><circle cx="23" cy="29.5" r="1.6" fill="#2563eb"/></svg></div>
+              <h2>スロット <span class="ext-mark" aria-hidden="true">↗</span></h2>
+              <p class="sub">ホールで本格スロット！クラシック台もあるよ</p>
+              <a class="play-btn bz-slot buzan-card" data-buzan="slot" href="https://christopher-studio.github.io/arcade/buzan-slot/?tab=slot" target="_blank" rel="noopener noreferrer" aria-label="スロットを新しいタブで開く">スロットで遊ぶ</a>
+            </section>
+  <section class="game-tile" aria-label="バカラ" style="--i:19">
+              <div class="glyph glyph-bac" aria-hidden="true" data-i18n-skip>B</div>
+              <h2>バカラ</h2>
+              <p class="sub">プレイヤーかバンカー、勝つ方に賭けろ！</p>
+              <span class="tile-count" data-count-for="baccarat" hidden></span>
+              <button type="button" class="play-btn bac" id="openBaccarat">バカラで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="ビデオポーカー" style="--i:20">
+              <div class="glyph glyph-vp" aria-hidden="true" data-i18n-skip>J+</div>
+              <h2>ビデオポーカー</h2>
+              <p class="sub">5枚で役を作れ、Jacks or Better！</p>
+              <span class="tile-count" data-count-for="videopoker" hidden></span>
+              <button type="button" class="play-btn vp" id="openVideopoker">ビデオポーカーで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="テキサスホールデム" style="--i:22">
+              <div class="glyph glyph-holdem" aria-hidden="true" data-i18n-skip><span style="display:inline-block;background:#f7f3e8;color:#26262e;border-radius:4px;padding:1px 5px;font-weight:800;transform:rotate(-8deg)">A♠</span><span style="display:inline-block;background:#f7f3e8;color:#c0272d;border-radius:4px;padding:1px 5px;font-weight:800;transform:rotate(7deg);margin-left:-7px">K♥</span></div>
+              <h2>テキサスホールデム</h2>
+              <p class="sub">6人卓ノーリミットの読み合い！</p>
+              <span class="tile-count" data-count-for="holdem" hidden></span>
+              <button type="button" class="play-btn vp" id="openHoldem">ホールデムで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="クラップス" style="--i:23">
+              <div class="glyph glyph-craps" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 13 20)"><rect x="4" y="11" width="18" height="18" rx="4" fill="#ffffff"/><circle cx="9" cy="16" r="1.9" fill="#26262e"/><circle cx="17" cy="16" r="1.9" fill="#26262e"/><circle cx="13" cy="20" r="1.9" fill="#26262e"/><circle cx="9" cy="24" r="1.9" fill="#26262e"/><circle cx="17" cy="24" r="1.9" fill="#26262e"/></g><g transform="rotate(7 27 20)"><rect x="18" y="11" width="18" height="18" rx="4" fill="#d63d45"/><circle cx="23" cy="16" r="1.9" fill="#ffffff"/><circle cx="27" cy="20" r="1.9" fill="#ffffff"/><circle cx="31" cy="24" r="1.9" fill="#ffffff"/></g></svg></div>
+              <h2>クラップス</h2>
+              <p class="sub">2つのダイスの本格カジノテーブル！</p>
+              <span class="tile-count" data-count-for="craps" hidden></span>
+              <button type="button" class="play-btn rou" id="openCraps">クラップスで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="カジノウォー" style="--i:24">
+              <div class="glyph glyph-war" aria-hidden="true" data-i18n-skip><span style="display:inline-block;background:#f7f3e8;color:#26262e;border-radius:4px;padding:1px 5px;font-weight:800;transform:rotate(-8deg)">A♠</span><span class="war-vs">VS</span><span style="display:inline-block;background:#f7f3e8;color:#c0272d;border-radius:4px;padding:1px 5px;font-weight:800;transform:rotate(7deg)">K♥</span></div>
+              <h2>カジノウォー</h2>
+              <p class="sub">1枚勝負、タイなら戦争か降伏か！</p>
+              <span class="tile-count" data-count-for="casinowar" hidden></span>
+              <button type="button" class="play-btn bac" id="openCasinowar">カジノウォーで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="シックポー" style="--i:25">
+              <div class="glyph glyph-sicbo" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="12" width="11.5" height="11.5" rx="2.8" fill="#ffffff"/><circle cx="8.2" cy="17.7" r="1.8" fill="#c0272d"/><rect x="14.2" y="12" width="11.5" height="11.5" rx="2.8" fill="#ffffff"/><circle cx="17.2" cy="15" r="1.3" fill="#26262e"/><circle cx="22.7" cy="15" r="1.3" fill="#26262e"/><circle cx="17.2" cy="20.5" r="1.3" fill="#26262e"/><circle cx="22.7" cy="20.5" r="1.3" fill="#26262e"/><rect x="26" y="12" width="11.5" height="11.5" rx="2.8" fill="#ffffff"/><circle cx="29" cy="15" r="1.3" fill="#26262e"/><circle cx="34.5" cy="15" r="1.3" fill="#26262e"/><circle cx="31.7" cy="17.7" r="1.3" fill="#26262e"/><circle cx="29" cy="20.5" r="1.3" fill="#26262e"/><circle cx="34.5" cy="20.5" r="1.3" fill="#26262e"/><path d="M6 29.5c4.5 2.2 9.5 3.2 14 3.2s9.5-1 14-3.2" stroke="#ffd166" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+              <h2>シックポー</h2>
+              <p class="sub">3つのダイスの出目に賭けろ！</p>
+              <span class="tile-count" data-count-for="sicbo" hidden></span>
+              <button type="button" class="play-btn slo" id="openSicbo">シックポーで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="ビッグシックス" style="--i:26">
+              <div class="glyph glyph-bigsix" aria-hidden="true" data-i18n-skip><span style="display:inline-flex;width:44px;height:44px;border-radius:50%;background:conic-gradient(#c0272d 0 40deg,#e8b93c 40deg 110deg,#2563eb 110deg 200deg,#3fae5a 200deg 290deg,#c0272d 290deg 360deg);align-items:center;justify-content:center;color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)">$</span></div>
+              <h2>ビッグシックス</h2>
+              <p class="sub">54マスの大車輪を回せ！</p>
+              <span class="tile-count" data-count-for="bigsix" hidden></span>
+              <button type="button" class="play-btn bj" id="openBigsix">ビッグシックスで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="数字くじ" style="--i:27">
+              <div class="glyph glyph-lottery" aria-hidden="true" data-i18n-skip><span class="lot-ticket"></span><span class="lot-disc" style="display:inline-flex;width:44px;height:44px;border-radius:50%;background:#b3382e;color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:20px">当</span></div>
+              <h2>数字くじ</h2>
+              <p class="sub">6桁の番号で一攫千金、1枚10コイン！</p>
+              <span class="tile-count" data-count-for="lottery" hidden></span>
+              <button type="button" class="play-btn bac" id="openLottery">数字くじで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="パチンコ" style="--i:28">
+              <div class="glyph glyph-bzpachi" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#20050b"/><rect x="7" y="4" width="24" height="30" rx="4" fill="#57101d" stroke="#d8b25a" stroke-width="1.2"/><rect class="bz-glow" x="14" y="7.5" width="10" height="8" rx="1.5" fill="#5cc8ff"/><text x="19" y="13.8" font-size="5.5" font-weight="800" text-anchor="middle" fill="#ffffff">若桜</text><g fill="#e8ecf4"><circle cx="11.5" cy="18" r="0.7"/><circle cx="15" cy="19.5" r="0.7"/><circle cx="19" cy="18" r="0.7"/><circle cx="23" cy="19.5" r="0.7"/><circle cx="26.5" cy="18" r="0.7"/><circle cx="13" cy="23" r="0.7"/><circle cx="25" cy="23" r="0.7"/><circle cx="11.5" cy="26.5" r="0.7"/><circle cx="26.5" cy="26.5" r="0.7"/></g><circle cx="19" cy="22.5" r="2.6" fill="none" stroke="#ffd166" stroke-width="1.3"/><circle cx="19" cy="22.5" r="1.1" fill="#ffd166"/><circle class="bz-ball" cx="24.5" cy="9" r="1.3" fill="#f2f5f9" stroke="#aeb9cc" stroke-width="0.5"/><circle class="bz-ball bz-ball2" cx="12" cy="9" r="1.3" fill="#f2f5f9" stroke="#aeb9cc" stroke-width="0.5"/><rect x="11" y="29" width="16" height="3" rx="1" fill="#3d0a14" stroke="#d8b25a" stroke-width="0.7"/><circle cx="29.5" cy="30.5" r="2" fill="#e8b93c" stroke="#8a5f14" stroke-width="0.7"/></svg></div>
+              <h2>パチンコ <span class="ext-mark" aria-hidden="true">↗</span></h2>
+              <p class="sub">P若桜、液晶演出つき本格パチンコ！</p>
+              <a class="play-btn bz-pachi buzan-card" data-buzan="pachinko" href="https://christopher-studio.github.io/arcade/buzan-slot/?machine=8301" target="_blank" rel="noopener noreferrer" aria-label="パチンコを新しいタブで開く">パチンコで遊ぶ</a>
+            </section>
+  <section class="game-tile" aria-label="プッシャー" style="--i:43">
+              <div class="glyph glyph-bzpush" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#241a08"/><rect x="5" y="6" width="28" height="25" rx="3" fill="#7c4a12" stroke="#e8b93c" stroke-width="1.2"/><rect class="bz-push" x="10" y="9.5" width="20" height="3.4" rx="1" fill="#c8cfda"/><g fill="#ffd166" stroke="#b97e14" stroke-width="0.6"><ellipse cx="12" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="17" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="22" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="27" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="14.5" cy="19" rx="2.2" ry="1.5"/><ellipse cx="19.5" cy="19" rx="2.2" ry="1.5"/><ellipse cx="24.5" cy="19" rx="2.2" ry="1.5"/></g><rect x="7" y="20.8" width="24" height="2.2" fill="#8a94a3"/><rect x="7" y="23" width="24" height="1.6" fill="#5a4632"/><ellipse class="bz-fall" cx="13" cy="26" rx="2" ry="1.4" fill="#ffd166" stroke="#b97e14" stroke-width="0.6"/><ellipse class="bz-fall bz-fall2" cx="25" cy="26" rx="2" ry="1.4" fill="#ffd166" stroke="#b97e14" stroke-width="0.6"/><rect x="14" y="28.6" width="10" height="2.2" rx="1" fill="#241a08" stroke="#e8b93c" stroke-width="0.7"/></svg></div>
+              <h2>プッシャー <span class="ext-mark" aria-hidden="true">↗</span></h2>
+              <p class="sub">メダルを落として押し出すコインゲーム！</p>
+              <a class="play-btn bz-push buzan-card" data-buzan="pusher" href="https://christopher-studio.github.io/arcade/buzan-slot/?tab=pusher" target="_blank" rel="noopener noreferrer" aria-label="プッシャーを新しいタブで開く">プッシャーで遊ぶ</a>
+            </section>
+  <section class="game-tile" aria-label="売店" style="--i:44">
+              <div class="glyph glyph-bzshop" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#0e2a24"/><rect x="13" y="4.5" width="12" height="5" rx="1" fill="#ffd166"/><text x="19" y="8.6" font-size="4.6" font-weight="800" text-anchor="middle" fill="#7a5410">売店</text><rect x="8" y="12" width="22" height="20" fill="#f7f3e8" stroke="#b9c4d8" stroke-width="0.8"/><g class="bz-awning"><path d="M6 12h26l-2.4 4.8H8.4Z" fill="#d63d45"/><path d="M11.2 12h4.4l-0.9 4.8H10.9Z" fill="#f7f3e8"/><path d="M19.8 12h4.4l0.9 4.8h-3.8Z" fill="#f7f3e8"/><path d="M28.4 12h3.6l-2.4 4.8h-2.1Z" fill="#f7f3e8" opacity="0"/></g><rect x="10.2" y="19" width="4.6" height="6" fill="#bfe6ff" stroke="#8aa5b8" stroke-width="0.6"/><rect x="23.2" y="19" width="4.6" height="6" fill="#bfe6ff" stroke="#8aa5b8" stroke-width="0.6"/><rect x="16.5" y="21" width="5" height="11" fill="#7c4a12"/><circle cx="20.4" cy="26.5" r="0.7" fill="#ffd166"/><circle cx="29" cy="28" r="2.1" fill="#ffd166" stroke="#b97e14" stroke-width="0.7"/><path d="M28.2 28h1.6M29 27.2v1.6" stroke="#b97e14" stroke-width="0.6"/></svg></div>
+              <h2>売店 <span class="ext-mark" aria-hidden="true">↗</span></h2>
+              <p class="sub">売店を育てる放置ゲーム。コインはARCADEと共通！</p>
+              <a class="play-btn bz-shop buzan-card" data-buzan="shop" href="https://christopher-studio.github.io/arcade/buzan-slot/?tab=shop" target="_blank" rel="noopener noreferrer" aria-label="売店を新しいタブで開く">売店へ行く</a>
+            </section>
+  <section class="game-tile" aria-label="競馬" style="--i:29">
+              <div class="glyph glyph-keiba" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13.5 21.5L10.5 34l5-2.8L18.5 34l-1-12.5Z" fill="#2b6cb0"/><path d="M26.5 21.5L29.5 34l-5-2.8L21.5 34l1-12.5Z" fill="#2563eb"/><circle cx="12.9" cy="9.4" r="3.1" fill="#e7547c"/><circle cx="20" cy="6.8" r="3.1" fill="#e7547c"/><circle cx="27.1" cy="9.4" r="3.1" fill="#e7547c"/><circle cx="29.4" cy="15.5" r="3.1" fill="#e7547c"/><circle cx="10.6" cy="15.5" r="3.1" fill="#e7547c"/><circle cx="20" cy="14.5" r="8.6" fill="#d63d45"/><circle cx="20" cy="14.5" r="5.2" fill="#ffd166"/><circle cx="20" cy="14.5" r="1.9" fill="#d99a1f"/></svg></div>
+              <h2>競馬</h2>
+              <p class="sub">12頭立て、馬券は8種！</p>
+              <span class="tile-count" data-count-for="keiba" hidden></span>
+              <button type="button" class="play-btn rou" id="openKeiba">競馬で遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="競輪" style="--i:30">
+              <div class="glyph glyph-keirin" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="none" stroke="#26262e" stroke-width="3.2"/><circle cx="20" cy="20" r="12.4" fill="none" stroke="#ffd9a0" stroke-width="1" opacity="0.7"/><path d="M20 8v24M8 20h24M11.5 11.5l17 17M28.5 11.5l-17 17" stroke="#f2f5f9" stroke-width="1.5"/><circle cx="20" cy="20" r="3.4" fill="#ffd166" stroke="#b97e14" stroke-width="1.2"/></svg></div>
+              <h2>競輪</h2>
+              <p class="sub">9車のライン勝負、車券は7種！</p>
+              <span class="tile-count" data-count-for="keirin" hidden></span>
+              <button type="button" class="play-btn bj" id="openKeirin">競輪で遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="ボートレース" style="--i:31">
+              <div class="glyph glyph-kyotei" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M28 19.8h5.2" stroke="#f2f5f9" stroke-width="2" stroke-linecap="round"/><rect x="15" y="18.4" width="10" height="5.6" rx="2" fill="#1d5a8a"/><circle cx="20" cy="15.2" r="3" fill="#ffd166"/><path d="M6 24h28l-3.4 6.4a3 3 0 0 1-2.6 1.6H13a3 3 0 0 1-2.7-1.7Z" fill="#f2f5f9"/><path d="M6 24h28l-1.1 2.2H7.3Z" fill="#e2703a"/><path d="M3.5 35.5c3-1.6 6-1.6 9 0s6 1.6 9 0 6-1.6 9 0 3.5-1.1 4.5-.5" stroke="#bfe6ff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+              <h2>ボートレース</h2>
+              <p class="sub">6艇のフライングスタート、舟券は7種！</p>
+              <span class="tile-count" data-count-for="kyotei" hidden></span>
+              <button type="button" class="play-btn bac" id="openKyotei">ボートレースで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="オートレース" style="--i:32">
+              <div class="glyph glyph-auto" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25.5A13 13 0 0 1 33 25.5Z" fill="#eef1f6"/><path d="M8.2 21.5A13 13 0 0 1 31.8 21.5L20 18.8Z" fill="#e8503a"/><path d="M19.5 19.5h10.8a3 3 0 0 1 3 3v.6a3 3 0 0 1-3 3H19.5Z" fill="#2b3444"/><path d="M21.5 21.2h6" stroke="#7fc8bc" stroke-width="1.6" stroke-linecap="round"/><rect x="6.2" y="28.6" width="27.6" height="3.6" rx="1.8" fill="#c8cfda"/><circle cx="12" cy="30.4" r="0.9" fill="#8a94a3"/><circle cx="16.5" cy="30.4" r="0.9" fill="#8a94a3"/></svg></div>
+              <h2>オートレース</h2>
+              <p class="sub">ハンデ戦の8車、車券は7種！</p>
+              <span class="tile-count" data-count-for="autorace" hidden></span>
+              <button type="button" class="play-btn vp" id="openAutorace">オートレースで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="架空リーグベット" style="--i:33">
+              <div class="glyph glyph-sports" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><clipPath id="gi-bclip"><circle cx="20" cy="20" r="15"/></clipPath><circle cx="20" cy="20" r="15" fill="#ffffff"/><g clip-path="url(#gi-bclip)"><path d="M20 13.5l5.2 3.8-2 6.1h-6.4l-2-6.1Z" fill="#26262e"/><path d="M20 5.2v8.3M33.4 12.6l-8.2 4.7M29.3 31.2l-6.1-7.8M10.7 31.2l6.1-7.8M6.6 12.6l8.2 4.7" stroke="#9aa3ad" stroke-width="1.3"/><path d="M13 2.5h14l-2.5 5.5h-9Z" fill="#26262e" opacity="0.92"/><path d="M1.5 24l6.5-1.5 2 5.5-5 3.5Z" fill="#26262e" opacity="0.92"/><path d="M38.5 24L32 22.5l-2 5.5 5 3.5Z" fill="#26262e" opacity="0.92"/></g><circle cx="20" cy="20" r="15" fill="none" stroke="#c8cfda" stroke-width="1.2"/></svg></div>
+              <h2>架空リーグベット</h2>
+              <p class="sub">架空リーグ13試合のtoto式予想！</p>
+              <span class="tile-count" data-count-for="sportsbet" hidden></span>
+              <button type="button" class="play-btn rou" id="openSportsbet">架空リーグベットで遊ぶ</button>
+            </section>
+  <!-- bn286: マーケット (stocks) はギャンブルジャンル所属 -->
+  <section class="game-tile" aria-label="マーケット" style="--i:24">
+              <div class="glyph glyph-stocks" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#0d2b1d"/><rect x="7.5" y="23" width="5" height="8" rx="1" fill="#2ca44c"/><rect x="14.5" y="19" width="5" height="12" rx="1" fill="#e5484d"/><rect x="21.5" y="14" width="5" height="17" rx="1" fill="#2ca44c"/><path d="M6.5 26.5 L22.5 10.5 L18.8 9.8 L29.5 6.5 L30.2 17.2 L26.8 13.5 L11 29.5 Z" fill="#3ddc84"/></svg></div>
+              <h2>マーケット</h2>
+              <p class="sub">株・FX・暗号資産まで売買できる総合ターミナル！</p>
+              <span class="tile-count" data-count-for="stocks" hidden></span>
+              <button type="button" class="play-btn stk" id="openStocks">マーケットで遊ぶ</button>
+            </section>
+  <section class="game-tile" aria-label="AI対局 勝敗予想" style="--i:41">
+              <div class="glyph glyph-ap" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#123524"/><circle cx="19" cy="19" r="12.5" fill="none" stroke="#e8b93a" stroke-width="1.6" stroke-dasharray="3.5 3"/><g class="ap-clash"><circle cx="13" cy="19" r="5" fill="#ff9d5c"/><circle cx="25" cy="19" r="5" fill="#7db4ff"/></g><path d="M19 12.2l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z" fill="#ffd34d"/></svg></div>
+              <h2>AI対局 勝敗予想</h2>
+              <p class="sub">AI同士の本物対局、勝つのはどっち？</p>
+              <span class="tile-count" data-count-for="aipredict" hidden></span>
+              <button type="button" class="play-btn ap" id="openAipredict">AI対局 勝敗予想で遊ぶ</button>
+            </section>
+            </div>
+          </section>
           <section class="genre-group" data-genre="board">
             <h2 class="genre-head"><span class="genre-name">ボード・対戦</span><span class="genre-count">12</span></h2>
             <div class="tile-grid" data-genre-grid="board">
@@ -8407,161 +8564,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
               <p class="sub">ノーツに合わせて4レーンを叩け！</p>
               <span class="tile-count" data-count-for="rhythm" hidden></span>
               <button type="button" class="play-btn rhy" id="openRhythm">リズムタップで遊ぶ</button>
-            </section>
-            </div>
-          </section>
-          <!-- Gambling genre (2026-11-14): the shelf of games played
-               by betting your own ARCADE points. Design rule for
-               future additions — a game joins this genre only once
-               it supports point betting, the way blackjack's
-               コインベット mode does. -->
-          <section class="genre-group" data-genre="gambling">
-            <h2 class="genre-head"><span class="genre-name">ギャンブル</span><span class="genre-count">21</span></h2>
-            <p class="genre-note">自分のコインを賭けて遊ぶゲームの欄です</p>
-            <div class="tile-grid" data-genre-grid="gambling">
-  <section class="game-tile" aria-label="ブラックジャック" style="--i:16">
-              <div class="glyph glyph-bj" aria-hidden="true" data-i18n-skip><span class="bj-a">A</span><span class="bj-s">♠</span></div>
-              <h2>ブラックジャック</h2>
-              <p class="sub">ディーラーと21勝負だ！</p>
-              <span class="tile-count" data-count-for="blackjack" hidden></span>
-              <button type="button" class="play-btn bj" id="openBlackjack">ブラックジャックで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="ルーレット" style="--i:17">
-              <div class="glyph glyph-rou" aria-hidden="true" data-i18n-skip><span class="rou-disc">37</span></div>
-              <h2>ルーレット</h2>
-              <p class="sub">数字と色を当てろ、ヨーロピアン式！</p>
-              <span class="tile-count" data-count-for="roulette" hidden></span>
-              <button type="button" class="play-btn rou" id="openRoulette">ルーレットで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="スロット" style="--i:18">
-              <div class="glyph glyph-bzslot" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#2b0a10"/><rect x="6" y="5" width="23" height="28" rx="3" fill="#8a1a28" stroke="#e8b93c" stroke-width="1.2"/><circle class="bz-lamp" cx="17.5" cy="8.6" r="1.7" fill="#ffd166"/><rect x="9" y="11.5" width="17" height="10" rx="1.5" fill="#fdf6e0"/><clipPath id="bzrw"><rect x="9" y="11.5" width="17" height="10" rx="1.5"/></clipPath><g clip-path="url(#bzrw)" font-size="7.5" font-weight="800" text-anchor="middle"><g class="bz-reel bz-r1"><text x="12.2" y="19" fill="#c0272d">7</text><text x="12.2" y="27" fill="#26262e">★</text><text x="12.2" y="35" fill="#c0272d">7</text><text x="12.2" y="43" fill="#26262e">★</text></g><g class="bz-reel bz-r2"><text x="17.5" y="19" fill="#26262e">★</text><text x="17.5" y="27" fill="#c0272d">7</text><text x="17.5" y="35" fill="#26262e">★</text><text x="17.5" y="43" fill="#c0272d">7</text></g><g class="bz-reel bz-r3"><text x="22.8" y="19" fill="#b97e14">◆</text><text x="22.8" y="27" fill="#c0272d">7</text><text x="22.8" y="35" fill="#b97e14">◆</text><text x="22.8" y="43" fill="#c0272d">7</text></g></g><g class="bz-lever"><line x1="30.5" y1="13" x2="34" y2="6.5" stroke="#e8b93c" stroke-width="1.8" stroke-linecap="round"/><circle cx="34.2" cy="6" r="2.1" fill="#d63d45" stroke="#8a1a28" stroke-width="0.8"/></g><rect x="9" y="23.5" width="17" height="2.6" rx="1.3" fill="#e8b93c"/><circle cx="12" cy="29.5" r="1.6" fill="#3fae5a"/><circle cx="17.5" cy="29.5" r="1.6" fill="#d63d45"/><circle cx="23" cy="29.5" r="1.6" fill="#2563eb"/></svg></div>
-              <h2>スロット <span class="ext-mark" aria-hidden="true">↗</span></h2>
-              <p class="sub">ホールで本格スロット！クラシック台もあるよ</p>
-              <a class="play-btn bz-slot buzan-card" data-buzan="slot" href="https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/?tab=slot" target="_blank" rel="noopener noreferrer" aria-label="スロットを新しいタブで開く">スロットで遊ぶ</a>
-            </section>
-  <section class="game-tile" aria-label="バカラ" style="--i:19">
-              <div class="glyph glyph-bac" aria-hidden="true" data-i18n-skip>B</div>
-              <h2>バカラ</h2>
-              <p class="sub">プレイヤーかバンカー、勝つ方に賭けろ！</p>
-              <span class="tile-count" data-count-for="baccarat" hidden></span>
-              <button type="button" class="play-btn bac" id="openBaccarat">バカラで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="ビデオポーカー" style="--i:20">
-              <div class="glyph glyph-vp" aria-hidden="true" data-i18n-skip>J+</div>
-              <h2>ビデオポーカー</h2>
-              <p class="sub">5枚で役を作れ、Jacks or Better！</p>
-              <span class="tile-count" data-count-for="videopoker" hidden></span>
-              <button type="button" class="play-btn vp" id="openVideopoker">ビデオポーカーで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="テキサスホールデム" style="--i:22">
-              <div class="glyph glyph-holdem" aria-hidden="true" data-i18n-skip><span style="display:inline-block;background:#f7f3e8;color:#26262e;border-radius:4px;padding:1px 5px;font-weight:800;transform:rotate(-8deg)">A♠</span><span style="display:inline-block;background:#f7f3e8;color:#c0272d;border-radius:4px;padding:1px 5px;font-weight:800;transform:rotate(7deg);margin-left:-7px">K♥</span></div>
-              <h2>テキサスホールデム</h2>
-              <p class="sub">6人卓ノーリミットの読み合い！</p>
-              <span class="tile-count" data-count-for="holdem" hidden></span>
-              <button type="button" class="play-btn vp" id="openHoldem">ホールデムで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="クラップス" style="--i:23">
-              <div class="glyph glyph-craps" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 13 20)"><rect x="4" y="11" width="18" height="18" rx="4" fill="#ffffff"/><circle cx="9" cy="16" r="1.9" fill="#26262e"/><circle cx="17" cy="16" r="1.9" fill="#26262e"/><circle cx="13" cy="20" r="1.9" fill="#26262e"/><circle cx="9" cy="24" r="1.9" fill="#26262e"/><circle cx="17" cy="24" r="1.9" fill="#26262e"/></g><g transform="rotate(7 27 20)"><rect x="18" y="11" width="18" height="18" rx="4" fill="#d63d45"/><circle cx="23" cy="16" r="1.9" fill="#ffffff"/><circle cx="27" cy="20" r="1.9" fill="#ffffff"/><circle cx="31" cy="24" r="1.9" fill="#ffffff"/></g></svg></div>
-              <h2>クラップス</h2>
-              <p class="sub">2つのダイスの本格カジノテーブル！</p>
-              <span class="tile-count" data-count-for="craps" hidden></span>
-              <button type="button" class="play-btn rou" id="openCraps">クラップスで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="カジノウォー" style="--i:24">
-              <div class="glyph glyph-war" aria-hidden="true" data-i18n-skip><span style="display:inline-block;background:#f7f3e8;color:#26262e;border-radius:4px;padding:1px 5px;font-weight:800;transform:rotate(-8deg)">A♠</span><span class="war-vs">VS</span><span style="display:inline-block;background:#f7f3e8;color:#c0272d;border-radius:4px;padding:1px 5px;font-weight:800;transform:rotate(7deg)">K♥</span></div>
-              <h2>カジノウォー</h2>
-              <p class="sub">1枚勝負、タイなら戦争か降伏か！</p>
-              <span class="tile-count" data-count-for="casinowar" hidden></span>
-              <button type="button" class="play-btn bac" id="openCasinowar">カジノウォーで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="シックポー" style="--i:25">
-              <div class="glyph glyph-sicbo" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="12" width="11.5" height="11.5" rx="2.8" fill="#ffffff"/><circle cx="8.2" cy="17.7" r="1.8" fill="#c0272d"/><rect x="14.2" y="12" width="11.5" height="11.5" rx="2.8" fill="#ffffff"/><circle cx="17.2" cy="15" r="1.3" fill="#26262e"/><circle cx="22.7" cy="15" r="1.3" fill="#26262e"/><circle cx="17.2" cy="20.5" r="1.3" fill="#26262e"/><circle cx="22.7" cy="20.5" r="1.3" fill="#26262e"/><rect x="26" y="12" width="11.5" height="11.5" rx="2.8" fill="#ffffff"/><circle cx="29" cy="15" r="1.3" fill="#26262e"/><circle cx="34.5" cy="15" r="1.3" fill="#26262e"/><circle cx="31.7" cy="17.7" r="1.3" fill="#26262e"/><circle cx="29" cy="20.5" r="1.3" fill="#26262e"/><circle cx="34.5" cy="20.5" r="1.3" fill="#26262e"/><path d="M6 29.5c4.5 2.2 9.5 3.2 14 3.2s9.5-1 14-3.2" stroke="#ffd166" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
-              <h2>シックポー</h2>
-              <p class="sub">3つのダイスの出目に賭けろ！</p>
-              <span class="tile-count" data-count-for="sicbo" hidden></span>
-              <button type="button" class="play-btn slo" id="openSicbo">シックポーで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="ビッグシックス" style="--i:26">
-              <div class="glyph glyph-bigsix" aria-hidden="true" data-i18n-skip><span style="display:inline-flex;width:44px;height:44px;border-radius:50%;background:conic-gradient(#c0272d 0 40deg,#e8b93c 40deg 110deg,#2563eb 110deg 200deg,#3fae5a 200deg 290deg,#c0272d 290deg 360deg);align-items:center;justify-content:center;color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)">$</span></div>
-              <h2>ビッグシックス</h2>
-              <p class="sub">54マスの大車輪を回せ！</p>
-              <span class="tile-count" data-count-for="bigsix" hidden></span>
-              <button type="button" class="play-btn bj" id="openBigsix">ビッグシックスで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="数字くじ" style="--i:27">
-              <div class="glyph glyph-lottery" aria-hidden="true" data-i18n-skip><span class="lot-ticket"></span><span class="lot-disc" style="display:inline-flex;width:44px;height:44px;border-radius:50%;background:#b3382e;color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:20px">当</span></div>
-              <h2>数字くじ</h2>
-              <p class="sub">6桁の番号で一攫千金、1枚10コイン！</p>
-              <span class="tile-count" data-count-for="lottery" hidden></span>
-              <button type="button" class="play-btn bac" id="openLottery">数字くじで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="パチンコ" style="--i:28">
-              <div class="glyph glyph-bzpachi" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#20050b"/><rect x="7" y="4" width="24" height="30" rx="4" fill="#57101d" stroke="#d8b25a" stroke-width="1.2"/><rect class="bz-glow" x="14" y="7.5" width="10" height="8" rx="1.5" fill="#5cc8ff"/><text x="19" y="13.8" font-size="5.5" font-weight="800" text-anchor="middle" fill="#ffffff">若桜</text><g fill="#e8ecf4"><circle cx="11.5" cy="18" r="0.7"/><circle cx="15" cy="19.5" r="0.7"/><circle cx="19" cy="18" r="0.7"/><circle cx="23" cy="19.5" r="0.7"/><circle cx="26.5" cy="18" r="0.7"/><circle cx="13" cy="23" r="0.7"/><circle cx="25" cy="23" r="0.7"/><circle cx="11.5" cy="26.5" r="0.7"/><circle cx="26.5" cy="26.5" r="0.7"/></g><circle cx="19" cy="22.5" r="2.6" fill="none" stroke="#ffd166" stroke-width="1.3"/><circle cx="19" cy="22.5" r="1.1" fill="#ffd166"/><circle class="bz-ball" cx="24.5" cy="9" r="1.3" fill="#f2f5f9" stroke="#aeb9cc" stroke-width="0.5"/><circle class="bz-ball bz-ball2" cx="12" cy="9" r="1.3" fill="#f2f5f9" stroke="#aeb9cc" stroke-width="0.5"/><rect x="11" y="29" width="16" height="3" rx="1" fill="#3d0a14" stroke="#d8b25a" stroke-width="0.7"/><circle cx="29.5" cy="30.5" r="2" fill="#e8b93c" stroke="#8a5f14" stroke-width="0.7"/></svg></div>
-              <h2>パチンコ <span class="ext-mark" aria-hidden="true">↗</span></h2>
-              <p class="sub">P若桜、液晶演出つき本格パチンコ！</p>
-              <a class="play-btn bz-pachi buzan-card" data-buzan="pachinko" href="https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/?machine=8301" target="_blank" rel="noopener noreferrer" aria-label="パチンコを新しいタブで開く">パチンコで遊ぶ</a>
-            </section>
-  <section class="game-tile" aria-label="プッシャー" style="--i:43">
-              <div class="glyph glyph-bzpush" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#241a08"/><rect x="5" y="6" width="28" height="25" rx="3" fill="#7c4a12" stroke="#e8b93c" stroke-width="1.2"/><rect class="bz-push" x="10" y="9.5" width="20" height="3.4" rx="1" fill="#c8cfda"/><g fill="#ffd166" stroke="#b97e14" stroke-width="0.6"><ellipse cx="12" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="17" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="22" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="27" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="14.5" cy="19" rx="2.2" ry="1.5"/><ellipse cx="19.5" cy="19" rx="2.2" ry="1.5"/><ellipse cx="24.5" cy="19" rx="2.2" ry="1.5"/></g><rect x="7" y="20.8" width="24" height="2.2" fill="#8a94a3"/><rect x="7" y="23" width="24" height="1.6" fill="#5a4632"/><ellipse class="bz-fall" cx="13" cy="26" rx="2" ry="1.4" fill="#ffd166" stroke="#b97e14" stroke-width="0.6"/><ellipse class="bz-fall bz-fall2" cx="25" cy="26" rx="2" ry="1.4" fill="#ffd166" stroke="#b97e14" stroke-width="0.6"/><rect x="14" y="28.6" width="10" height="2.2" rx="1" fill="#241a08" stroke="#e8b93c" stroke-width="0.7"/></svg></div>
-              <h2>プッシャー <span class="ext-mark" aria-hidden="true">↗</span></h2>
-              <p class="sub">メダルを落として押し出すコインゲーム！</p>
-              <a class="play-btn bz-push buzan-card" data-buzan="pusher" href="https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/?tab=pusher" target="_blank" rel="noopener noreferrer" aria-label="プッシャーを新しいタブで開く">プッシャーで遊ぶ</a>
-            </section>
-  <section class="game-tile" aria-label="売店" style="--i:44">
-              <div class="glyph glyph-bzshop" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#0e2a24"/><rect x="13" y="4.5" width="12" height="5" rx="1" fill="#ffd166"/><text x="19" y="8.6" font-size="4.6" font-weight="800" text-anchor="middle" fill="#7a5410">売店</text><rect x="8" y="12" width="22" height="20" fill="#f7f3e8" stroke="#b9c4d8" stroke-width="0.8"/><g class="bz-awning"><path d="M6 12h26l-2.4 4.8H8.4Z" fill="#d63d45"/><path d="M11.2 12h4.4l-0.9 4.8H10.9Z" fill="#f7f3e8"/><path d="M19.8 12h4.4l0.9 4.8h-3.8Z" fill="#f7f3e8"/><path d="M28.4 12h3.6l-2.4 4.8h-2.1Z" fill="#f7f3e8" opacity="0"/></g><rect x="10.2" y="19" width="4.6" height="6" fill="#bfe6ff" stroke="#8aa5b8" stroke-width="0.6"/><rect x="23.2" y="19" width="4.6" height="6" fill="#bfe6ff" stroke="#8aa5b8" stroke-width="0.6"/><rect x="16.5" y="21" width="5" height="11" fill="#7c4a12"/><circle cx="20.4" cy="26.5" r="0.7" fill="#ffd166"/><circle cx="29" cy="28" r="2.1" fill="#ffd166" stroke="#b97e14" stroke-width="0.7"/><path d="M28.2 28h1.6M29 27.2v1.6" stroke="#b97e14" stroke-width="0.6"/></svg></div>
-              <h2>売店 <span class="ext-mark" aria-hidden="true">↗</span></h2>
-              <p class="sub">売店を育てる放置ゲーム。コインはARCADEと共通！</p>
-              <a class="play-btn bz-shop buzan-card" data-buzan="shop" href="https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/?tab=shop" target="_blank" rel="noopener noreferrer" aria-label="売店を新しいタブで開く">売店へ行く</a>
-            </section>
-  <section class="game-tile" aria-label="競馬" style="--i:29">
-              <div class="glyph glyph-keiba" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13.5 21.5L10.5 34l5-2.8L18.5 34l-1-12.5Z" fill="#2b6cb0"/><path d="M26.5 21.5L29.5 34l-5-2.8L21.5 34l1-12.5Z" fill="#2563eb"/><circle cx="12.9" cy="9.4" r="3.1" fill="#e7547c"/><circle cx="20" cy="6.8" r="3.1" fill="#e7547c"/><circle cx="27.1" cy="9.4" r="3.1" fill="#e7547c"/><circle cx="29.4" cy="15.5" r="3.1" fill="#e7547c"/><circle cx="10.6" cy="15.5" r="3.1" fill="#e7547c"/><circle cx="20" cy="14.5" r="8.6" fill="#d63d45"/><circle cx="20" cy="14.5" r="5.2" fill="#ffd166"/><circle cx="20" cy="14.5" r="1.9" fill="#d99a1f"/></svg></div>
-              <h2>競馬</h2>
-              <p class="sub">12頭立て、馬券は8種！</p>
-              <span class="tile-count" data-count-for="keiba" hidden></span>
-              <button type="button" class="play-btn rou" id="openKeiba">競馬で遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="競輪" style="--i:30">
-              <div class="glyph glyph-keirin" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" fill="none" stroke="#26262e" stroke-width="3.2"/><circle cx="20" cy="20" r="12.4" fill="none" stroke="#ffd9a0" stroke-width="1" opacity="0.7"/><path d="M20 8v24M8 20h24M11.5 11.5l17 17M28.5 11.5l-17 17" stroke="#f2f5f9" stroke-width="1.5"/><circle cx="20" cy="20" r="3.4" fill="#ffd166" stroke="#b97e14" stroke-width="1.2"/></svg></div>
-              <h2>競輪</h2>
-              <p class="sub">9車のライン勝負、車券は7種！</p>
-              <span class="tile-count" data-count-for="keirin" hidden></span>
-              <button type="button" class="play-btn bj" id="openKeirin">競輪で遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="ボートレース" style="--i:31">
-              <div class="glyph glyph-kyotei" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M28 19.8h5.2" stroke="#f2f5f9" stroke-width="2" stroke-linecap="round"/><rect x="15" y="18.4" width="10" height="5.6" rx="2" fill="#1d5a8a"/><circle cx="20" cy="15.2" r="3" fill="#ffd166"/><path d="M6 24h28l-3.4 6.4a3 3 0 0 1-2.6 1.6H13a3 3 0 0 1-2.7-1.7Z" fill="#f2f5f9"/><path d="M6 24h28l-1.1 2.2H7.3Z" fill="#e2703a"/><path d="M3.5 35.5c3-1.6 6-1.6 9 0s6 1.6 9 0 6-1.6 9 0 3.5-1.1 4.5-.5" stroke="#bfe6ff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
-              <h2>ボートレース</h2>
-              <p class="sub">6艇のフライングスタート、舟券は7種！</p>
-              <span class="tile-count" data-count-for="kyotei" hidden></span>
-              <button type="button" class="play-btn bac" id="openKyotei">ボートレースで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="オートレース" style="--i:32">
-              <div class="glyph glyph-auto" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25.5A13 13 0 0 1 33 25.5Z" fill="#eef1f6"/><path d="M8.2 21.5A13 13 0 0 1 31.8 21.5L20 18.8Z" fill="#e8503a"/><path d="M19.5 19.5h10.8a3 3 0 0 1 3 3v.6a3 3 0 0 1-3 3H19.5Z" fill="#2b3444"/><path d="M21.5 21.2h6" stroke="#7fc8bc" stroke-width="1.6" stroke-linecap="round"/><rect x="6.2" y="28.6" width="27.6" height="3.6" rx="1.8" fill="#c8cfda"/><circle cx="12" cy="30.4" r="0.9" fill="#8a94a3"/><circle cx="16.5" cy="30.4" r="0.9" fill="#8a94a3"/></svg></div>
-              <h2>オートレース</h2>
-              <p class="sub">ハンデ戦の8車、車券は7種！</p>
-              <span class="tile-count" data-count-for="autorace" hidden></span>
-              <button type="button" class="play-btn vp" id="openAutorace">オートレースで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="架空リーグベット" style="--i:33">
-              <div class="glyph glyph-sports" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><clipPath id="gi-bclip"><circle cx="20" cy="20" r="15"/></clipPath><circle cx="20" cy="20" r="15" fill="#ffffff"/><g clip-path="url(#gi-bclip)"><path d="M20 13.5l5.2 3.8-2 6.1h-6.4l-2-6.1Z" fill="#26262e"/><path d="M20 5.2v8.3M33.4 12.6l-8.2 4.7M29.3 31.2l-6.1-7.8M10.7 31.2l6.1-7.8M6.6 12.6l8.2 4.7" stroke="#9aa3ad" stroke-width="1.3"/><path d="M13 2.5h14l-2.5 5.5h-9Z" fill="#26262e" opacity="0.92"/><path d="M1.5 24l6.5-1.5 2 5.5-5 3.5Z" fill="#26262e" opacity="0.92"/><path d="M38.5 24L32 22.5l-2 5.5 5 3.5Z" fill="#26262e" opacity="0.92"/></g><circle cx="20" cy="20" r="15" fill="none" stroke="#c8cfda" stroke-width="1.2"/></svg></div>
-              <h2>架空リーグベット</h2>
-              <p class="sub">架空リーグ13試合のtoto式予想！</p>
-              <span class="tile-count" data-count-for="sportsbet" hidden></span>
-              <button type="button" class="play-btn rou" id="openSportsbet">架空リーグベットで遊ぶ</button>
-            </section>
-  <!-- bn286: マーケット (stocks) はギャンブルジャンル所属 -->
-  <section class="game-tile" aria-label="マーケット" style="--i:24">
-              <div class="glyph glyph-stocks" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#0d2b1d"/><rect x="7.5" y="23" width="5" height="8" rx="1" fill="#2ca44c"/><rect x="14.5" y="19" width="5" height="12" rx="1" fill="#e5484d"/><rect x="21.5" y="14" width="5" height="17" rx="1" fill="#2ca44c"/><path d="M6.5 26.5 L22.5 10.5 L18.8 9.8 L29.5 6.5 L30.2 17.2 L26.8 13.5 L11 29.5 Z" fill="#3ddc84"/></svg></div>
-              <h2>マーケット</h2>
-              <p class="sub">株・FX・暗号資産まで売買できる総合ターミナル！</p>
-              <span class="tile-count" data-count-for="stocks" hidden></span>
-              <button type="button" class="play-btn stk" id="openStocks">マーケットで遊ぶ</button>
-            </section>
-  <section class="game-tile" aria-label="AI対局 勝敗予想" style="--i:41">
-              <div class="glyph glyph-ap" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#123524"/><circle cx="19" cy="19" r="12.5" fill="none" stroke="#e8b93a" stroke-width="1.6" stroke-dasharray="3.5 3"/><g class="ap-clash"><circle cx="13" cy="19" r="5" fill="#ff9d5c"/><circle cx="25" cy="19" r="5" fill="#7db4ff"/></g><path d="M19 12.2l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z" fill="#ffd34d"/></svg></div>
-              <h2>AI対局 勝敗予想</h2>
-              <p class="sub">AI同士の本物対局、勝つのはどっち？</p>
-              <span class="tile-count" data-count-for="aipredict" hidden></span>
-              <button type="button" class="play-btn ap" id="openAipredict">AI対局 勝敗予想で遊ぶ</button>
             </section>
             </div>
           </section>
@@ -14900,7 +14902,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         // base URL lives ONLY here so the address can be changed in
         // one spot; the click hook below builds the full URL at
         // click time (COIN-SYNC.md §3).
-        var BUZAN_SLOT_URL = "https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/";
+        var BUZAN_SLOT_URL = "https://christopher-studio.github.io/arcade/buzan-slot/";
         // Item screens between the lobby and the games: the lobby shows
         // one card per game / item, and each card opens its screen
         // directly (chess and mahjong open their game views instead).
@@ -34291,7 +34293,9 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
        only — the points balance and the lifetime total are never
        touched and no points are earned; wins and losses move the
        chip stack, which is kept per game and refills to 1,000
-       when it runs out. Mode and chips persist per game
+       when it runs out (bn789-1: the refill button also tops the
+       stack up to 1,000 at any time — chips are unlimited).
+       Mode and chips persist per game
        (arcade-cz-free-v1) across reloads, and each game locks
        the switch while a bet is unsettled. */
     var CZ_FREE_KEY = "arcade-cz-free-v1";
@@ -34398,12 +34402,15 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       var info = document.createElement("span"); info.className = "cz-mode-info";
       var infoLabel = document.createElement("span"); infoLabel.textContent = "フリーチップ";
       var infoNum = document.createElement("b");
-      info.appendChild(infoLabel); info.appendChild(document.createTextNode(" ")); info.appendChild(infoNum);
+      /* bn789-1: the one chip face (module 380 CSS) on the stack readout. */
+      var infoIco = document.createElement("span"); infoIco.className = "chip-ico"; infoIco.setAttribute("aria-hidden", "true");
+      info.appendChild(infoIco); info.appendChild(infoLabel); info.appendChild(document.createTextNode(" ")); info.appendChild(infoNum);
       var refill = document.createElement("button");
       refill.type = "button"; refill.className = "cz-mode-refill"; refill.textContent = "チップを補充";
       refill.addEventListener("click", function () {
         var st = czFreeStore[g];
-        if (st.free && st.chips <= 0) { st.chips = 1000; czFreeSave(); sfx("chip"); refresh(); if (onChange) onChange(); }
+        /* bn789-1: refill at ANY time (top up to 1,000), not only at zero. */
+        if (st.free && st.chips < 1000) { st.chips = 1000; czFreeSave(); sfx("chip"); refresh(); if (onChange) onChange(); }
       });
       function setMode(free) {
         if (czFreeStore[g].free === free) return;
@@ -34436,7 +34443,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         bPts.disabled = !st.free; bFree.disabled = st.free;
         info.hidden = !st.free;
         infoNum.textContent = st.chips;
-        refill.hidden = !(st.free && st.chips <= 0);
+        refill.hidden = !st.free;
       }
       refresh();
       return { refresh: refresh };
@@ -52943,7 +52950,7 @@ PATTERNS.push(
      front of the amount. Recorded with the genre itself: a game
      joins ギャンブル only once it supports point betting. */
   Object.assign(D, {
-  "ギャンブル": __i9(3232),
+  "カジノ": __i9(3232),
   "自分のコインを賭けて遊ぶゲームの欄です": __i9(3233),
   "保有コイン": __i9(3235),
   "コインが足りません": __i9(3236),
@@ -66439,7 +66446,7 @@ window.__gqData.BANK.push(
     { id: "genre_board", x: 1, ic: ACH_IC_GRID, ja: ["ボード・対戦コンプリート", "ボード・対戦の9タイトルを全て遊ぶ", "盤上の制覇者"], en: ["Board & Versus Complete", "Play all 9 Board & Versus titles", "Board Conqueror"], get: function (d) { return [Math.min(9, (d.genrePlayed || {}).board || 0), 9]; } },
     { id: "genre_puzzle", x: 1, ic: ACH_IC_GRID, ja: ["パズルコンプリート", "パズルの7タイトルを遊ぶ", "謎解きの制覇者"], en: ["Puzzle Complete", "Play 7 Puzzle titles", "Puzzle Conqueror"], get: function (d) { return [Math.min(7, (d.genrePlayed || {}).puzzle || 0), 7]; } },
     { id: "genre_action", x: 1, ic: ACH_IC_GRID, ja: ["アクションコンプリート", "アクションの16タイトルを全て遊ぶ", "反射神経の制覇者"], en: ["Action Complete", "Play all 16 Action titles", "Reflex Conqueror"], get: function (d) { return [Math.min(16, (d.genrePlayed || {}).action || 0), 16]; } },
-    { id: "genre_gambling", x: 1, ic: ACH_IC_GRID, ja: ["ギャンブルコンプリート", "ギャンブルの17タイトルを遊ぶ", "勝負勘の制覇者"], en: ["Gambling Complete", "Play 17 Gambling titles", "Wager Conqueror"], get: function (d) { return [Math.min(17, (d.genrePlayed || {}).gambling || 0), 17]; } },
+    { id: "genre_gambling", x: 1, ic: ACH_IC_GRID, ja: ["カジノコンプリート", "カジノの17タイトルを遊ぶ", "勝負勘の制覇者"], en: ["Casino Complete", "Play 17 Casino titles", "Wager Conqueror"], get: function (d) { return [Math.min(17, (d.genrePlayed || {}).gambling || 0), 17]; } },
     { id: "genre_learn", x: 1, ic: ACH_IC_GRID, ja: ["まなぶコンプリート", "まなぶの5タイトルを遊ぶ", "知の制覇者"], en: ["Learn Complete", "Play 5 Learn titles", "Scholar Conqueror"], get: function (d) { return [Math.min(5, (d.genrePlayed || {}).learn || 0), 5]; } },
     { id: "dex72", x: 1, ic: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12c2.6-3.6 5.6-5.3 9.2-5.3 2.6 0 5 1 7.3 3.1L21 12l-1.5 1.9c-2.3 2.1-4.7 3.1-7.3 3.1C8.6 17 5.6 15.3 3 12z"/><circle cx="8.2" cy="10.9" r="1" fill="currentColor" stroke="none"/></svg>', ja: ["釣り図鑑フルコンプリート", "昼と夜の釣り図鑑72種を全て埋める", "大海の記録者"], en: ["Fishing Dex Fully Complete", "Fill all 72 day and night species", "Recorder of the Seas"], get: function (d) { return [Math.min(72, d.dexAll), 72]; } },
     { id: "mascot8", x: 1, ic: ACH_IC_PAW, ja: ["マスコット全員集合", "マスコット8体を全て集める", "キャストの支配人"], en: ["Full Mascot Cast", "Collect all 8 mascots", "Cast Manager"], get: function (d) { return [Math.min(8, d.mascots), 8]; } },
@@ -67961,6 +67968,16 @@ window.__gqData.BANK.push(
         if (e.free && e.chips <= 0) { e.chips = 1000; writeFreeStore(store); return true; }
         return false;
       },
+      /* bn789-1: refill ANY time (owner directive 2026-12-16 —
+         the chip stack is unlimited). Tops a free-mode stack up
+         to the full 1,000 whenever it sits below, at any moment:
+         no cost, no cooldown, no count limit. Returns true when
+         chips were actually added. Coin mode is never touched. */
+      refill: function (game) {
+        var store = readFreeStore(), e = freeEntry(store, game);
+        if (e.free && e.chips < 1000) { e.chips = 1000; writeFreeStore(store); return true; }
+        return false;
+      },
       balance: function () { var s = pointsState(); return s ? Math.max(0, s.balance | 0) : 0; },
       /* Stake out: free → virtual chips; real → spendPoints
          (balance only, never lifetime). */
@@ -68870,12 +68887,13 @@ window.__gqData.BANK.push(
           var free = GB.isFree(GAME);
           bPts.classList.toggle("on", !free); bFree.classList.toggle("on", free);
           bPts.disabled = G.seated || !free; bFree.disabled = G.seated || free;
-          info.textContent = free ? "フリーチップ " + GB.freeChips(GAME) : "";
-          refill.hidden = !(free && GB.freeChips(GAME) <= 0 && !G.seated);
+          info.innerHTML = free ? '<span class="chip-ico" aria-hidden="true"></span>フリーチップ ' + GB.freeChips(GAME) : "";
+          /* bn789-1: refill visible at any stack size (not only at zero). */
+          refill.hidden = !(free && !G.seated);
         }
         bPts.addEventListener("click", function () { if (GB.setFree(GAME, false, function () { return G.seated; })) { sfx("chip"); refreshMode(); syncSessionUI(); render(); } });
         bFree.addEventListener("click", function () { if (GB.setFree(GAME, true, function () { return G.seated; })) { sfx("chip"); refreshMode(); syncSessionUI(); render(); } });
-        refill.addEventListener("click", function () { if (GB.refillIfBroke(GAME)) { sfx("chip"); refreshMode(); syncSessionUI(); } });
+        refill.addEventListener("click", function () { if ((GB.refill ? GB.refill(GAME) : GB.refillIfBroke(GAME))) { sfx("chip"); refreshMode(); syncSessionUI(); } });
         modeBar.appendChild(bPts); modeBar.appendChild(bFree); modeBar.appendChild(info); modeBar.appendChild(refill);
         var note = document.createElement("p"); note.className = "cz-mode-note";
         note.textContent = "フリーベットは仮想チップ専用です。コインは増減せず、チップが0になったら補充できます。";
@@ -73860,7 +73878,7 @@ window.__gqData.BANK.push(
       function walletText() {
         var g = G(); if (!g) return "";
         return g.isFree(game)
-          ? "フリーチップ <b>" + fmt(g.freeChips(game)) + "</b>"
+          ? '<span class="chip-ico" aria-hidden="true"></span>フリーチップ <b>' + fmt(g.freeChips(game)) + "</b>"
           : "残高 <b>" + fmt(g.balance()) + "</b> コイン";
       }
       function refresh() {
@@ -73870,7 +73888,10 @@ window.__gqData.BANK.push(
           '<span class="cz2-mode-lab">モード</span>' +
           '<button type="button" data-m="0" class="' + (!free ? "sel" : "") + '">コインベット</button>' +
           '<button type="button" data-m="1" class="' + (free ? "sel" : "") + '">フリーベット（チップ）</button>' +
-          '<span class="cz2-wallet">' + walletText() + "</span>";
+          '<span class="cz2-wallet">' + walletText() + "</span>" +
+          /* bn789-1: refill is available at ANY time in chip mode
+             (unlimited chips), not only at zero. */
+          (free ? '<button type="button" data-refill="1" class="cz2-refill">チップ補充</button>' : "");
         Array.prototype.forEach.call(el.querySelectorAll("button[data-m]"), function (b) {
           b.addEventListener("click", function () {
             var want = b.getAttribute("data-m") === "1";
@@ -73886,6 +73907,14 @@ window.__gqData.BANK.push(
             try { if (bn348Key && gg.exitRefund) gg.exitRefund(bn348Key); } catch (e) {}
             if (onChange) onChange();
             if (gg.setFree(game, want, isUnsettled)) { gg.refillIfBroke(game); if (onChange) onChange(); }
+            refresh();
+          });
+        });
+        /* bn789-1: anytime refill (top the chip stack up to 1,000). */
+        Array.prototype.forEach.call(el.querySelectorAll("button[data-refill]"), function (b) {
+          b.addEventListener("click", function () {
+            var gg = G(); if (!gg) return;
+            if (gg.refill ? gg.refill(game) : gg.refillIfBroke(game)) { if (onChange) onChange(); }
             refresh();
           });
         });
@@ -136226,7 +136255,9 @@ window.__bn355 = {
       '<div class="ap350-row"><span class="ap350-mode" role="group" aria-label="' + S("モード切替", "Mode switch") + '">' +
       '<button type="button" id="ap350ModeCoin" class="' + (!free ? "sel" : "") + '">' + S("コインベット", "Coin bet") + "</button>" +
       '<button type="button" id="ap350ModeFree" class="' + (free ? "sel" : "") + '">' + S("フリーベット", "Free bet") + "</button></span>" +
-      '<span class="ap350-wallet" id="ap350Wallet">' + esc(wallet) + "</span></div>" +
+      '<span class="ap350-wallet' + (free ? " is-free" : "") + '" id="ap350Wallet">' + esc(wallet) + "</span>" +
+      /* bn789-1: anytime refill in chip mode (unlimited chips). */
+      (free ? '<button type="button" class="sub" id="ap350Refill">' + S("チップ補充", "Refill chips") + "</button>" : "") + "</div>" +
       '<div class="ap350-stats" id="ap350Stats">' + (en ? "Predictions " + store.stats.bets + " · Hits " + store.stats.hits : "予想 " + store.stats.bets + "回 ／ 的中 " + store.stats.hits + "回") +
       (hitRate() != null ? (en ? " · Hit rate " + hitRate() + "%" : " ／ 的中率 " + hitRate() + "%") : "") +
       (en ? " · Streak " + store.stats.streak + " (best " + store.stats.bestStreak + ") · Draw refunds " + store.stats.pushes : " ／ 連続的中 " + store.stats.streak + "（最高 " + store.stats.bestStreak + "）／ 引き分け返金 " + store.stats.pushes + "回") + "</div></div>";
@@ -136286,6 +136317,8 @@ window.__bn355 = {
     if (mc) mc.addEventListener("click", function () { setMode(false); });
     var mf = document.getElementById("ap350ModeFree");
     if (mf) mf.addEventListener("click", function () { setMode(true); });
+    var rf789 = document.getElementById("ap350Refill");
+    if (rf789) rf789.addEventListener("click", function () { var g = gamble(); if (g) { if (g.refill) g.refill(GAME); else if (g.refillIfBroke) g.refillIfBroke(GAME); } render(); });
     var t = document.getElementById("ap350Title");
     if (t) t.addEventListener("change", function () { sel.title = t.value; render(); });
     Array.prototype.forEach.call(root.querySelectorAll("[data-side]"), function (b) {
@@ -186466,6 +186499,73 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
 })();
+
+  /* ===== Casino chip unification (bn789-1, 2026-12-16) =====
+     Owner directive: every Casino-genre game can be played with a
+     SEPARATE fictional casino chip, unlimited, without ever
+     worrying about the ARCADE coin balance.
+
+     What already existed (2026-11-14 / Phase 8) and is NOT changed
+     here: the free-bet (chip) mode itself — one persisted store
+     (arcade-cz-free-v1) with a per-game stack of 1,000 chips,
+     mode-aware spend / refund / settle in ARCADE_gamble (module
+     40) and module 16, the coin/free toggle bars, the economy
+     firewall (chip play never touches the points balance or the
+     lifetime total, never calls earn(), and is excluded from the
+     coin bet ledgers — modules 60 / 116), and each game's
+     remembered mode.
+
+     What this round adds, on top of that base:
+       1) REFILL ANY TIME. The old rule refilled only a stack that
+          had hit exactly 0. ARCADE_gamble.refill(game) now tops a
+          free-mode stack up to the full 1,000 at any moment (no
+          cost, no cooldown, no count limit), and every casino
+          game's mode bar shows its refill control whenever chip
+          mode is active — CZ2 games (module 47 bar), module 16
+          games, Hold'em (module 41) and AI Predict (module 146).
+          Blackjack already had an always-available チップ補充
+          button (module 15, between hands) and the Market's
+          practice account already topped up any time (module 79);
+          both are unchanged.
+       2) ONE CHIP FACE. The chip currency gets a single visual
+          identity everywhere its balance is shown: .chip-ico, a
+          crimson casino chip with a dashed white edge — the same
+          design language as the CZ2 placed chips (.cz2-stack) and
+          deliberately NOTHING like the antique-brass ARCADE coin
+          (Round 3 FINAL), so the two currencies can never be
+          mistaken for each other at a glance.
+
+     Scope: the 17 Casino titles implemented inside ARCADE. The
+     four Buzan anchor cards link out to the slot space, whose
+     persistent economy is built on the shared coin wallet — out
+     of scope by design. */
+  (function () {
+    "use strict";
+    var CSS = [
+      ".chip-ico{display:inline-block;width:15px;height:15px;border-radius:50%;background:#b3202c;border:2.5px dashed rgba(255,255,255,.92);box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(0,0,0,.18);vertical-align:-2.5px;margin-right:4px;flex:0 0 auto}",
+      "#ap350Root .ap350-wallet.is-free::before{content:'';display:inline-block;width:13px;height:13px;border-radius:50%;background:#b3202c;border:2.5px dashed rgba(255,255,255,.92);box-shadow:0 1px 2px rgba(0,0,0,.25);vertical-align:-2px;margin-right:4px}"
+    ].join("\n");
+    try {
+      var st = document.createElement("style");
+      st.id = "bn789Styles";
+      st.textContent = CSS;
+      document.head.appendChild(st);
+    } catch (e) {}
+    /* Verification surface for probes: the round marker plus the
+       shared refill entry point, so a probe can assert the whole
+       chain (bar button -> ARCADE_gamble.refill -> store) exists. */
+    window.__bn789 = {
+      v: "bn789-1",
+      stack: 1000,
+      refill: function (game) {
+        var g = window.ARCADE_gamble;
+        if (!g) return false;
+        if (g.refill) return g.refill(game);
+        if (g.refillIfBroke) return g.refillIfBroke(game);
+        return false;
+      }
+    };
+  })();
 </script>
 </body>
 </html>
