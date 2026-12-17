@@ -1774,7 +1774,7 @@
          .playing lifecycle onto #retroView as .play-mode (and a
          body class), so the catalogue / how-to / status chrome
          above and below the console leaves the screen entirely —
-         the user's 「ゲーム選択が見えなくなるくらい大きく」.
+         the author's direction.
          Portrait: the view becomes one locked column — slim top
          strip (the existing actions row: 別のゲームを選ぶ /
          終了する, plus the pad bar) -> stage -> deck — with the
@@ -1807,7 +1807,7 @@
            console always fits 100dvh. On the real in-app webview
            (~610–650px tall) the DS split layout did not fit, the SUB
            pane was clipped at the bezel's edge and NO swipe could
-           reach it — the user's 「スワイプできない」. The layout
+           reach it — the author's direction. The layout
            below is now sized to fit, and this scroller is the safety
            net: swipes starting on the chrome / shell margins scroll
            again, while the deck and the DS stage keep claiming their
@@ -1871,7 +1871,7 @@
         /* DS in play mode (2026-11-01 fix): the old 486px reserve
            was honest arithmetic for the OLD chrome+deck, but it
            starved the split stage to ~130px wide on a ~640px-tall
-           webview (the user's 「dsなにこれサイズ」 screenshot:
+           webview (the author's screenshot:
            MAIN ~127px, SUB clipped off the bezel). The DS deck and
            the rows above the shell are compacted below (deck ~253px
            -> ~204px, pad bar ~66px -> ~32px, frame tightened), so
@@ -5531,6 +5531,35 @@
       #tileGrid .glyph-ap .ap-clash { transform-origin: 19px 19px; animation: hovAp 2.4s ease-in-out infinite; animation-play-state: var(--tileplay, paused); }
       @keyframes hovAp { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
       .play-btn.ap { background: #123524; }
+
+      /* Buzan hall anchor cards (2026-12-16): crafted glyphs for the
+         four cards that leave ARCADE for the Buzan slot space. */
+      .glyph-bzslot, .glyph-bzpachi, .glyph-bzpush, .glyph-bzshop { overflow: hidden; }
+      .play-btn.bz-slot { background: linear-gradient(160deg, #a41220, #5c0a12); color: #ffffff; }
+      .play-btn.bz-pachi { background: linear-gradient(160deg, #8a1a28, #42060f); color: #ffffff; }
+      .play-btn.bz-push { background: linear-gradient(160deg, #b97e14, #7c4a12); color: #ffffff; }
+      .play-btn.bz-shop { background: linear-gradient(160deg, #2f7d54, #173f2a); color: #ffffff; }
+      #tileGrid .glyph-bzslot .bz-reel { animation: bzReel 1.7s linear infinite; animation-play-state: var(--tileplay, paused); }
+      #tileGrid .glyph-bzslot .bz-r2 { animation-duration: 2.2s; animation-delay: -0.7s; }
+      #tileGrid .glyph-bzslot .bz-r3 { animation-duration: 2.7s; animation-delay: -1.3s; }
+      @keyframes bzReel { from { transform: translateY(0); } to { transform: translateY(-16px); } }
+      #tileGrid .glyph-bzslot .bz-lever { transform-origin: 30.5px 13px; animation: bzLever 2.8s ease-in-out infinite; animation-play-state: var(--tileplay, paused); }
+      @keyframes bzLever { 0%, 55%, 100% { transform: rotate(0deg); } 12%, 30% { transform: rotate(24deg); } }
+      #tileGrid .glyph-bzslot .bz-lamp { animation: bzLamp 1.1s ease-in-out infinite; animation-play-state: var(--tileplay, paused); }
+      @keyframes bzLamp { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      #tileGrid .glyph-bzpachi .bz-glow { animation: bzGlow 1.6s ease-in-out infinite; animation-play-state: var(--tileplay, paused); }
+      @keyframes bzGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+      #tileGrid .glyph-bzpachi .bz-ball { animation: bzBall 2.4s ease-in infinite; animation-play-state: var(--tileplay, paused); }
+      #tileGrid .glyph-bzpachi .bz-ball2 { animation-delay: -1.2s; }
+      @keyframes bzBall { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translateY(15px); opacity: 0; } }
+      #tileGrid .glyph-bzpush .bz-push { animation: bzPush 2.2s ease-in-out infinite; animation-play-state: var(--tileplay, paused); }
+      @keyframes bzPush { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
+      #tileGrid .glyph-bzpush .bz-fall { animation: bzFall 2.2s ease-in infinite; animation-play-state: var(--tileplay, paused); }
+      #tileGrid .glyph-bzpush .bz-fall2 { animation-delay: -1.1s; }
+      @keyframes bzFall { 0%, 55% { transform: translateY(0); opacity: 0; } 62% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateY(6px); opacity: 0; } }
+      #tileGrid .glyph-bzshop .bz-awning { transform-origin: 19px 12px; animation: bzSway 3.2s ease-in-out infinite; animation-play-state: var(--tileplay, paused); }
+      @keyframes bzSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.6deg); } }
+      @media (prefers-reduced-motion: reduce) { #tileGrid .glyph-bzslot .bz-reel, #tileGrid .glyph-bzslot .bz-lever, #tileGrid .glyph-bzslot .bz-lamp, #tileGrid .glyph-bzpachi .bz-glow, #tileGrid .glyph-bzpachi .bz-ball, #tileGrid .glyph-bzpush .bz-push, #tileGrid .glyph-bzpush .bz-fall, #tileGrid .glyph-bzshop .bz-awning { animation: none; } }
       @keyframes hovJg { 0%, 22% { transform: translate(0, 0); } 55%, 82% { transform: translate(3px, 3px); } 100% { transform: translate(0, 0); } }
       .mq-wrap, .hs-wrap, .jg-wrap { max-width: 560px; margin: 0 auto; padding: 6px 2px 18px; }
       .mq-card, .hs-card-panel, .jg-card { background: #fffdf8; border: 1px solid #e0d2b8; border-radius: 14px; padding: 14px 16px; box-shadow: 0 8px 20px rgba(60, 45, 20, 0.12); color: #3a2a14; }
@@ -8387,7 +8416,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
                it supports point betting, the way blackjack's
                コインベット mode does. -->
           <section class="genre-group" data-genre="gambling">
-            <h2 class="genre-head"><span class="genre-name">ギャンブル</span><span class="genre-count">19</span></h2>
+            <h2 class="genre-head"><span class="genre-name">ギャンブル</span><span class="genre-count">21</span></h2>
             <p class="genre-note">自分のコインを賭けて遊ぶゲームの欄です</p>
             <div class="tile-grid" data-genre-grid="gambling">
   <section class="game-tile" aria-label="ブラックジャック" style="--i:16">
@@ -8405,11 +8434,10 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
               <button type="button" class="play-btn rou" id="openRoulette">ルーレットで遊ぶ</button>
             </section>
   <section class="game-tile" aria-label="スロット" style="--i:18">
-              <div class="glyph glyph-slo" aria-hidden="true" data-i18n-skip>777</div>
-              <h2>スロット</h2>
-              <p class="sub">3リールを揃えて大当たり！</p>
-              <span class="tile-count" data-count-for="slots" hidden></span>
-              <button type="button" class="play-btn slo" id="openSlots">スロットで遊ぶ</button>
+              <div class="glyph glyph-bzslot" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#2b0a10"/><rect x="6" y="5" width="23" height="28" rx="3" fill="#8a1a28" stroke="#e8b93c" stroke-width="1.2"/><circle class="bz-lamp" cx="17.5" cy="8.6" r="1.7" fill="#ffd166"/><rect x="9" y="11.5" width="17" height="10" rx="1.5" fill="#fdf6e0"/><clipPath id="bzrw"><rect x="9" y="11.5" width="17" height="10" rx="1.5"/></clipPath><g clip-path="url(#bzrw)" font-size="7.5" font-weight="800" text-anchor="middle"><g class="bz-reel bz-r1"><text x="12.2" y="19" fill="#c0272d">7</text><text x="12.2" y="27" fill="#26262e">★</text><text x="12.2" y="35" fill="#c0272d">7</text><text x="12.2" y="43" fill="#26262e">★</text></g><g class="bz-reel bz-r2"><text x="17.5" y="19" fill="#26262e">★</text><text x="17.5" y="27" fill="#c0272d">7</text><text x="17.5" y="35" fill="#26262e">★</text><text x="17.5" y="43" fill="#c0272d">7</text></g><g class="bz-reel bz-r3"><text x="22.8" y="19" fill="#b97e14">◆</text><text x="22.8" y="27" fill="#c0272d">7</text><text x="22.8" y="35" fill="#b97e14">◆</text><text x="22.8" y="43" fill="#c0272d">7</text></g></g><g class="bz-lever"><line x1="30.5" y1="13" x2="34" y2="6.5" stroke="#e8b93c" stroke-width="1.8" stroke-linecap="round"/><circle cx="34.2" cy="6" r="2.1" fill="#d63d45" stroke="#8a1a28" stroke-width="0.8"/></g><rect x="9" y="23.5" width="17" height="2.6" rx="1.3" fill="#e8b93c"/><circle cx="12" cy="29.5" r="1.6" fill="#3fae5a"/><circle cx="17.5" cy="29.5" r="1.6" fill="#d63d45"/><circle cx="23" cy="29.5" r="1.6" fill="#2563eb"/></svg></div>
+              <h2>スロット <span class="ext-mark" aria-hidden="true">↗</span></h2>
+              <p class="sub">ホールで本格スロット！クラシック台もあるよ</p>
+              <a class="play-btn bz-slot buzan-card" data-buzan="slot" href="https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/?tab=slot" target="_blank" rel="noopener noreferrer" aria-label="スロットを新しいタブで開く">スロットで遊ぶ</a>
             </section>
   <section class="game-tile" aria-label="バカラ" style="--i:19">
               <div class="glyph glyph-bac" aria-hidden="true" data-i18n-skip>B</div>
@@ -8468,18 +8496,22 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
               <button type="button" class="play-btn bac" id="openLottery">数字くじで遊ぶ</button>
             </section>
   <section class="game-tile" aria-label="パチンコ" style="--i:28">
-              <div class="glyph glyph-pachi" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pgS" cx="0.38" cy="0.34" r="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#e8ecf4"/><stop offset="1" stop-color="#aeb9cc"/></radialGradient><radialGradient id="pgC" cx="0.38" cy="0.34" r="0.85"><stop offset="0" stop-color="#fff6da"/><stop offset="0.7" stop-color="#efdfae"/><stop offset="1" stop-color="#c9ab6d"/></radialGradient><radialGradient id="pgG" cx="0.38" cy="0.34" r="0.85"><stop offset="0" stop-color="#ffefa8"/><stop offset="0.7" stop-color="#eec95e"/><stop offset="1" stop-color="#b9822a"/></radialGradient><linearGradient id="pgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a1a28"/><stop offset="1" stop-color="#42060f"/></linearGradient></defs><rect x="4" y="3" width="32" height="34" rx="6" fill="url(#pgB)"/><path d="M8 33q3-2.4 6 0t6 0 6 0 6 0" stroke="#e8be5a" stroke-width="1.1" fill="none" opacity="0.65"/><path d="M13 36h14" stroke="#241a4a" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="11" r="5.2" fill="url(#pgS)" stroke="#8a94a8" stroke-width="0.8"/><circle cx="22.9" cy="9.4" r="1.5" fill="#d81326"/><circle cx="17.4" cy="13" r="1.1" fill="#232833"/><path d="M20 8.4l1.1 1.6-1.1 1.6-1.1-1.6z" fill="#2f6fd0"/><circle cx="20" cy="20" r="4.8" fill="url(#pgC)" stroke="#a8894e" stroke-width="0.8"/><circle cx="17.3" cy="21.9" r="1.4" fill="#d81326"/><circle cx="22.4" cy="18.4" r="1" fill="#232833"/><path d="M20 17.6l1 1.5-1 1.5-1-1.5z" fill="#17a374"/><circle cx="20" cy="29" r="5.6" fill="#a41220"/><circle cx="20" cy="29" r="4.9" fill="url(#pgG)" stroke="#8a5f14" stroke-width="0.8"/><circle cx="23" cy="27.2" r="1.5" fill="#d81326"/><circle cx="17.2" cy="30.6" r="1.1" fill="#232833"/><path d="M20 26.4l1.1 1.7-1.1 1.7-1.1-1.7z" fill="#d81326"/></svg></div>
-              <h2>パチンコ</h2>
-              <p class="sub">三段クルーンと羽根で勝負！</p>
-              <span class="tile-count" data-count-for="pachinko" hidden></span>
-              <button type="button" class="play-btn vp" id="openPachinko">パチンコで遊ぶ</button>
+              <div class="glyph glyph-bzpachi" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#20050b"/><rect x="7" y="4" width="24" height="30" rx="4" fill="#57101d" stroke="#d8b25a" stroke-width="1.2"/><rect class="bz-glow" x="14" y="7.5" width="10" height="8" rx="1.5" fill="#5cc8ff"/><text x="19" y="13.8" font-size="5.5" font-weight="800" text-anchor="middle" fill="#ffffff">若桜</text><g fill="#e8ecf4"><circle cx="11.5" cy="18" r="0.7"/><circle cx="15" cy="19.5" r="0.7"/><circle cx="19" cy="18" r="0.7"/><circle cx="23" cy="19.5" r="0.7"/><circle cx="26.5" cy="18" r="0.7"/><circle cx="13" cy="23" r="0.7"/><circle cx="25" cy="23" r="0.7"/><circle cx="11.5" cy="26.5" r="0.7"/><circle cx="26.5" cy="26.5" r="0.7"/></g><circle cx="19" cy="22.5" r="2.6" fill="none" stroke="#ffd166" stroke-width="1.3"/><circle cx="19" cy="22.5" r="1.1" fill="#ffd166"/><circle class="bz-ball" cx="24.5" cy="9" r="1.3" fill="#f2f5f9" stroke="#aeb9cc" stroke-width="0.5"/><circle class="bz-ball bz-ball2" cx="12" cy="9" r="1.3" fill="#f2f5f9" stroke="#aeb9cc" stroke-width="0.5"/><rect x="11" y="29" width="16" height="3" rx="1" fill="#3d0a14" stroke="#d8b25a" stroke-width="0.7"/><circle cx="29.5" cy="30.5" r="2" fill="#e8b93c" stroke="#8a5f14" stroke-width="0.7"/></svg></div>
+              <h2>パチンコ <span class="ext-mark" aria-hidden="true">↗</span></h2>
+              <p class="sub">P若桜、液晶演出つき本格パチンコ！</p>
+              <a class="play-btn bz-pachi buzan-card" data-buzan="pachinko" href="https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/?machine=8301" target="_blank" rel="noopener noreferrer" aria-label="パチンコを新しいタブで開く">パチンコで遊ぶ</a>
             </section>
-  <section class="game-tile" aria-label="熱血ドリル部！油田ダービー" style="--i:28">
-              <div class="glyph glyph-drill" aria-hidden="true" data-i18n-skip><svg class="gi dd-tile-art" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ddtsteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7cc4ff"/><stop offset="55%" stop-color="#2f7fe0"/><stop offset="100%" stop-color="#1856a8"/></linearGradient><radialGradient id="ddtdrop" cx="34%" cy="26%" r="85%"><stop offset="0%" stop-color="#6b543a"/><stop offset="35%" stop-color="#2c1e12"/><stop offset="100%" stop-color="#050403"/></radialGradient><radialGradient id="ddtskin" cx="42%" cy="34%" r="75%"><stop offset="0%" stop-color="#ffe3c2"/><stop offset="100%" stop-color="#e8a869"/></radialGradient></defs><path d="M2 42.5h44" stroke="#8a6b42" stroke-width="3" stroke-linecap="round"/><g class="dd-tile-drill"><path d="M13 41L19.5 8h4L30 41M16.2 30h10.6M17.8 21h7.4M19 14h5" stroke="url(#ddtsteel)" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M15 36l11-6M28 36L17 30M16.8 25.5L27 21M27 25.5L17 21" stroke="#2f7fe0" stroke-width="1.4" fill="none" opacity=".85"/><rect x="17.8" y="3.6" width="7.4" height="4.6" rx="1.2" fill="#1856a8"/><circle cx="21.5" cy="5.9" r="1.5" fill="#ffd968"/><path d="M21.5 8.2v24" stroke="#3d454e" stroke-width="2.2" stroke-linecap="round"/><path d="M19.6 32.2h3.8l-1 3.4h-1.8zM20.2 35.6h2.6l-1.3 3.8z" fill="#9aa6b1" stroke="#4a545e" stroke-width=".6" stroke-linejoin="round"/></g><g class="dd-tile-drop"><path d="M38.5 19c1 2.6 2.5 4.9 3.9 7.3 1.3 2.3 2.2 4.7 1.7 7.2-.6 3.2-3.2 5.6-6.4 5.6-3.4 0-6.1-2.6-6.5-5.9-.3-2.4.7-4.7 1.9-6.8 1.4-2.5 3.1-4.9 4.4-7.4.3-.6.6-1.3 1-2z" fill="url(#ddtdrop)" stroke="#000" stroke-width=".8"/><ellipse cx="35.8" cy="30" rx="1.3" ry="3" fill="#fff" opacity=".35" transform="rotate(14 35.8 30)"/><path d="M43.8 13.4l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#ffe9a3"/></g><g class="dd-tile-char"><circle cx="9.5" cy="34.5" r="6.8" fill="url(#ddtskin)"/><path d="M2.9 33.2C3.6 27.6 6 24.6 9.5 24.6s5.9 3 6.6 8.6l.7 1.2H2.2z" fill="url(#ddtsteel)"/><path d="M2.2 34.4h14.6" stroke="#1856a8" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="28.6" r="1.7" fill="#fff6da" stroke="#c98f16" stroke-width=".7"/><circle cx="7.2" cy="36" r=".95" fill="#26303a"/><circle cx="11.8" cy="36" r=".95" fill="#26303a"/><path d="M7.4 39.2c1.3.9 2.9.9 4.2 0" stroke="#8a3b22" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M4.6 41.8c1.4-1.2 3.1-1.8 4.9-1.8s3.5.6 4.9 1.8l.8 2.7H3.8z" fill="#16294a"/></g></svg></div>
-              <h2>熱血ドリル部！油田ダービー</h2>
-              <p class="sub">掘削レースでライバル校と勝負するパチスロ！</p>
-              <span class="tile-count" data-count-for="drillderby" hidden></span>
-              <button type="button" class="play-btn vp" id="openDrillderby">油田ダービーで遊ぶ</button>
+  <section class="game-tile" aria-label="プッシャー" style="--i:43">
+              <div class="glyph glyph-bzpush" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#241a08"/><rect x="5" y="6" width="28" height="25" rx="3" fill="#7c4a12" stroke="#e8b93c" stroke-width="1.2"/><rect class="bz-push" x="10" y="9.5" width="20" height="3.4" rx="1" fill="#c8cfda"/><g fill="#ffd166" stroke="#b97e14" stroke-width="0.6"><ellipse cx="12" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="17" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="22" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="27" cy="16.6" rx="2.2" ry="1.5"/><ellipse cx="14.5" cy="19" rx="2.2" ry="1.5"/><ellipse cx="19.5" cy="19" rx="2.2" ry="1.5"/><ellipse cx="24.5" cy="19" rx="2.2" ry="1.5"/></g><rect x="7" y="20.8" width="24" height="2.2" fill="#8a94a3"/><rect x="7" y="23" width="24" height="1.6" fill="#5a4632"/><ellipse class="bz-fall" cx="13" cy="26" rx="2" ry="1.4" fill="#ffd166" stroke="#b97e14" stroke-width="0.6"/><ellipse class="bz-fall bz-fall2" cx="25" cy="26" rx="2" ry="1.4" fill="#ffd166" stroke="#b97e14" stroke-width="0.6"/><rect x="14" y="28.6" width="10" height="2.2" rx="1" fill="#241a08" stroke="#e8b93c" stroke-width="0.7"/></svg></div>
+              <h2>プッシャー <span class="ext-mark" aria-hidden="true">↗</span></h2>
+              <p class="sub">メダルを落として押し出すコインゲーム！</p>
+              <a class="play-btn bz-push buzan-card" data-buzan="pusher" href="https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/?tab=pusher" target="_blank" rel="noopener noreferrer" aria-label="プッシャーを新しいタブで開く">プッシャーで遊ぶ</a>
+            </section>
+  <section class="game-tile" aria-label="売店" style="--i:44">
+              <div class="glyph glyph-bzshop" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#0e2a24"/><rect x="13" y="4.5" width="12" height="5" rx="1" fill="#ffd166"/><text x="19" y="8.6" font-size="4.6" font-weight="800" text-anchor="middle" fill="#7a5410">売店</text><rect x="8" y="12" width="22" height="20" fill="#f7f3e8" stroke="#b9c4d8" stroke-width="0.8"/><g class="bz-awning"><path d="M6 12h26l-2.4 4.8H8.4Z" fill="#d63d45"/><path d="M11.2 12h4.4l-0.9 4.8H10.9Z" fill="#f7f3e8"/><path d="M19.8 12h4.4l0.9 4.8h-3.8Z" fill="#f7f3e8"/><path d="M28.4 12h3.6l-2.4 4.8h-2.1Z" fill="#f7f3e8" opacity="0"/></g><rect x="10.2" y="19" width="4.6" height="6" fill="#bfe6ff" stroke="#8aa5b8" stroke-width="0.6"/><rect x="23.2" y="19" width="4.6" height="6" fill="#bfe6ff" stroke="#8aa5b8" stroke-width="0.6"/><rect x="16.5" y="21" width="5" height="11" fill="#7c4a12"/><circle cx="20.4" cy="26.5" r="0.7" fill="#ffd166"/><circle cx="29" cy="28" r="2.1" fill="#ffd166" stroke="#b97e14" stroke-width="0.7"/><path d="M28.2 28h1.6M29 27.2v1.6" stroke="#b97e14" stroke-width="0.6"/></svg></div>
+              <h2>売店 <span class="ext-mark" aria-hidden="true">↗</span></h2>
+              <p class="sub">売店を育てる放置ゲーム。コインはARCADEと共通！</p>
+              <a class="play-btn bz-shop buzan-card" data-buzan="shop" href="https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/?tab=shop" target="_blank" rel="noopener noreferrer" aria-label="売店を新しいタブで開く">売店へ行く</a>
             </section>
   <section class="game-tile" aria-label="競馬" style="--i:29">
               <div class="glyph glyph-keiba" aria-hidden="true" data-i18n-skip><svg class="gi" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13.5 21.5L10.5 34l5-2.8L18.5 34l-1-12.5Z" fill="#2b6cb0"/><path d="M26.5 21.5L29.5 34l-5-2.8L21.5 34l1-12.5Z" fill="#2563eb"/><circle cx="12.9" cy="9.4" r="3.1" fill="#e7547c"/><circle cx="20" cy="6.8" r="3.1" fill="#e7547c"/><circle cx="27.1" cy="9.4" r="3.1" fill="#e7547c"/><circle cx="29.4" cy="15.5" r="3.1" fill="#e7547c"/><circle cx="10.6" cy="15.5" r="3.1" fill="#e7547c"/><circle cx="20" cy="14.5" r="8.6" fill="#d63d45"/><circle cx="20" cy="14.5" r="5.2" fill="#ffd166"/><circle cx="20" cy="14.5" r="1.9" fill="#d99a1f"/></svg></div>
@@ -11841,107 +11873,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         </div>
       </div>
 
-      <!-- Slots game view (casino games) -->
-      <div class="gameview" id="slotsView" aria-label="スロット画面">
-        <div class="gamebar">
-          <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
-          <span class="gname">スロット</span>
-          <span class="gtag">3リール・5ライン</span>
-        </div>
-        <div class="stage">
-          <div class="w1-root cz-root slo-root" id="slotsRoot">
-            <div class="w1-hud">
-              <span class="w1-chip"><span id="sloBalLab">保有コイン</span> <b id="sloBal">0</b> <span id="sloBalUnit">pt</span></span>
-              <span class="w1-chip">ベット <b id="sloBet">0</b></span>
-              <span class="w1-flex"></span>
-              <button type="button" class="w1-hbtn" data-sound-cz aria-pressed="false">音 OFF</button>
-            </div>
-            <div class="cz-wrap">
-              <div class="slo-machine">
-                <div class="slo-marquee" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="slo-pillar l" aria-hidden="true"></div>
-                <div class="slo-pillar r" aria-hidden="true"></div>
-                <div class="slo-lamp" id="sloLamp"><span class="slo-lamp-txt">PEKA!</span></div>
-                <div class="slo-window" id="sloWindow">
-                  <div class="slo-reel"><div class="slo-strip" id="sloStrip0"></div></div>
-                  <div class="slo-reel"><div class="slo-strip" id="sloStrip1"></div></div>
-                  <div class="slo-reel"><div class="slo-strip" id="sloStrip2"></div></div>
-                  <svg class="slo-lines" id="sloLineSvg" aria-hidden="true"></svg>
-                  <div class="slo-badges left" id="sloBadgesL" aria-hidden="true"></div>
-                  <div class="slo-badges right" id="sloBadgesR" aria-hidden="true"></div>
-                </div>
-                <div class="slo-deck">
-                  <div class="slo-lever" id="sloLever" role="button" tabindex="0" aria-label="レバーを引いてスピン"><span class="slo-lever-arm"></span><span class="slo-lever-knob"></span></div>
-                  <div class="slo-stops">
-                    <button type="button" class="slo-stopbtn" id="sloStop0">STOP</button>
-                    <button type="button" class="slo-stopbtn" id="sloStop1">STOP</button>
-                    <button type="button" class="slo-stopbtn" id="sloStop2">STOP</button>
-                  </div>
-                </div>
-              </div>
-              <p class="cz-msg" id="sloMsg">ライン数と額を選んで「スピン」を押してください</p>
-              <p class="cz-h">ライン数を選ぶ</p>
-              <div class="cz-betgrid" id="sloLineBtns" role="group" aria-label="ライン数を選ぶ">
-                <button type="button" class="cz-betbtn" data-lines="1">1ライン</button>
-                <button type="button" class="cz-betbtn" data-lines="3">3ライン</button>
-                <button type="button" class="cz-betbtn sel" data-lines="5">5ライン</button>
-              </div>
-              <div class="cz-modebar" id="sloModeBar"></div>
-<div class="bj-betrow" id="sloBetRow">
-                <span class="bj-betlabel">ベット額を選ぶ</span>
-                <button type="button" class="bj-chipbtn c1" data-bet="1"><span class="bj-chipnum">1</span><span class="bj-chipunit">コイン</span></button>
-                <button type="button" class="bj-chipbtn c5" data-bet="5"><span class="bj-chipnum">5</span><span class="bj-chipunit">コイン</span></button>
-                <button type="button" class="bj-chipbtn c10" data-bet="10"><span class="bj-chipnum">10</span><span class="bj-chipunit">コイン</span></button>
-                <button type="button" class="bj-chipbtn c25 sel" data-bet="25"><span class="bj-chipnum">25</span><span class="bj-chipunit">コイン</span></button>
-                <button type="button" class="bj-chipbtn c50" data-bet="50"><span class="bj-chipnum">50</span><span class="bj-chipunit">コイン</span></button>
-                <button type="button" class="bj-chipbtn c100" data-bet="100"><span class="bj-chipnum">100</span><span class="bj-chipunit">コイン</span></button>
-                <button type="button" class="bj-chipbtn c250" data-bet="250"><span class="bj-chipnum">250</span><span class="bj-chipunit">コイン</span></button>
-                <button type="button" class="bj-chipbtn c500" data-bet="500"><span class="bj-chipnum">500</span><span class="bj-chipunit">コイン</span></button>
-                <button type="button" class="bj-chipbtn c1000" data-bet="1000"><span class="bj-chipnum">1000</span><span class="bj-chipunit">コイン</span></button>
-                <span class="bn288-custom"><input class="bn288-cin" type="number" min="1" step="1" inputmode="numeric" placeholder="カスタム" aria-label="カスタム金額"><button type="button" class="bn288-cbtn">セット</button><span class="bn288-cval"></span></span>
-              </div>
-              <p class="bj-ptnote" id="sloPtNote" hidden>コインが足りないため、この額は選べません</p>
-              <p class="cz-betinfo" id="sloBetInfo"></p>
-              <div class="cz-controls">
-                <button type="button" class="bj-act" id="sloSpin">スピン</button>
-              </div>
-              <div class="slo-gamble" id="sloGamble" hidden>
-                <div class="slo-winbanner">
-                  <span class="coin coin--lg" data-coin data-face="0" aria-hidden="true"><span class="coin-face"></span><span class="coin-spin"></span></span>
-                  <span class="slo-winbanner-txt">当選金 <b id="sloWinAmt">0</b> <span id="sloWinUnit">pt</span></span>
-                </div>
-                <p class="slo-gamble-note">当選金を賭けて2倍に挑戦できます</p>
-                <div class="slo-gcard-slot" id="sloGambleCard" aria-hidden="true"></div>
-                <div class="cz-controls" id="sloGambleChoice">
-                  <button type="button" class="bj-act" id="sloGambleBtn">ギャンブル</button>
-                  <button type="button" class="bj-act ghost" id="sloCollectBtn">回収する</button>
-                </div>
-                <div class="cz-controls" id="sloGamblePick" hidden>
-                  <button type="button" class="cz-betbtn slo-pick-red" id="sloPickRed">赤</button>
-                  <button type="button" class="cz-betbtn slo-pick-black" id="sloPickBlack">黒</button>
-                </div>
-                <div class="cz-controls" id="sloGambleDone" hidden>
-                  <button type="button" class="bj-act" id="sloGambleDoneBtn">ベットに戻る</button>
-                </div>
-              </div>
-              <p class="cz-h">配当表</p>
-              <p class="cz-betinfo">配当は1ラインあたりのベット額への倍率です</p>
-              <div class="cz-pay" id="sloPay">
-                <div class="cz-payrow"><span class="syms"><span class="slo-seven">7</span><span class="slo-seven">7</span><span class="slo-seven">7</span></span><b>×200</b></div>
-                <div class="cz-payrow"><span class="syms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 3.4 14.7 9.2 21 9.9 16.3 14.2 17.6 20.5 12 17.3 6.4 20.5 7.7 14.2 3 9.9 9.3 9.2"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 3.4 14.7 9.2 21 9.9 16.3 14.2 17.6 20.5 12 17.3 6.4 20.5 7.7 14.2 3 9.9 9.3 9.2"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 3.4 14.7 9.2 21 9.9 16.3 14.2 17.6 20.5 12 17.3 6.4 20.5 7.7 14.2 3 9.9 9.3 9.2"/></svg></span><b>×50</b></div>
-                <div class="cz-payrow"><span class="syms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16.2V11a6 6 0 0 1 12 0v5.2l1.3 2.8H4.7L6 16.2z"/><path d="M10.2 21a1.9 1.9 0 0 0 3.6 0"/><line x1="12" y1="5" x2="12" y2="3.2"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16.2V11a6 6 0 0 1 12 0v5.2l1.3 2.8H4.7L6 16.2z"/><path d="M10.2 21a1.9 1.9 0 0 0 3.6 0"/><line x1="12" y1="5" x2="12" y2="3.2"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16.2V11a6 6 0 0 1 12 0v5.2l1.3 2.8H4.7L6 16.2z"/><path d="M10.2 21a1.9 1.9 0 0 0 3.6 0"/><line x1="12" y1="5" x2="12" y2="3.2"/></svg></span><b>×20</b></div>
-                <div class="cz-payrow"><span class="syms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6 15.2C6.2 9.6 11 5.4 16.6 4.9c1-.1 2.7.3 2.7.3s-.1 1.7-.6 3.2c-1.6 5.6-6.4 9.8-12 10.3-1 .1-2.7-.3-2.7-.3s.1-1.7.6-3.2z"/><path d="M6.8 17.2C9.6 12 13 8.8 17.2 6.8"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6 15.2C6.2 9.6 11 5.4 16.6 4.9c1-.1 2.7.3 2.7.3s-.1 1.7-.6 3.2c-1.6 5.6-6.4 9.8-12 10.3-1 .1-2.7-.3-2.7-.3s.1-1.7.6-3.2z"/><path d="M6.8 17.2C9.6 12 13 8.8 17.2 6.8"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6 15.2C6.2 9.6 11 5.4 16.6 4.9c1-.1 2.7.3 2.7.3s-.1 1.7-.6 3.2c-1.6 5.6-6.4 9.8-12 10.3-1 .1-2.7-.3-2.7-.3s.1-1.7.6-3.2z"/><path d="M6.8 17.2C9.6 12 13 8.8 17.2 6.8"/></svg></span><b>×12</b></div>
-                <div class="cz-payrow"><span class="syms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="16.8" r="3.3"/><circle cx="16.6" cy="14.8" r="3.6"/><path d="M8.2 13.6C9.6 8.2 12.8 5.2 17.6 4.4M16.4 11.4c-.4-2.6.1-5 1.2-7"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="16.8" r="3.3"/><circle cx="16.6" cy="14.8" r="3.6"/><path d="M8.2 13.6C9.6 8.2 12.8 5.2 17.6 4.4M16.4 11.4c-.4-2.6.1-5 1.2-7"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="16.8" r="3.3"/><circle cx="16.6" cy="14.8" r="3.6"/><path d="M8.2 13.6C9.6 8.2 12.8 5.2 17.6 4.4M16.4 11.4c-.4-2.6.1-5 1.2-7"/></svg></span><b>×7</b></div>
-              </div>
-            </div>
-            <p class="w1-note">ペイラインは5本（中段・上段・下段と斜め2本）。ベット額は1ラインあたりで、合計ベットは「1ラインの額×ライン数」です。配当もラインごとにつき、還元率は全ライン約91%です。当選金はギャンブルで赤/黒当てに賭けて2倍に挑戦できます（外すと当選金は没収）。</p>
-          </div>
-          <div class="stage-msg" id="slotsMsg" role="alert">
-            <span>スロットを読み込めませんでした。通信状態を確認して、再読み込みしてください。</span>
-            <button type="button" class="reload-btn" data-reload>再読み込み</button>
-          </div>
-        </div>
-      </div>
 
       <!-- Baccarat game view (casino games) -->
       <div class="gameview" id="baccaratView" aria-label="バカラ画面">
@@ -13129,257 +13060,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         </div>
       </div>
 
-      <!-- Pachinko game view (casino wave 2, 2026-11-15) -->
-      <div class="gameview" id="pachinkoView" aria-label="パチンコ画面">
-        <div class="gamebar">
-          <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
-          <span class="gname">パチンコ</span>
-          <span class="gtag">玉を打って、三段クルーンと羽根で勝負</span>
-        </div>
-        <div class="stage">
-          <div class="cz2-root pac-root" id="pachinkoRoot">
-            <style>
-              #pachinkoView .pac-root { padding: 12px; background: radial-gradient(120% 90% at 50% 0%, #57101d 0%, #3d0a14 55%, #20050b 100%); border-radius: 14px; color: #f7ecd2; }
-              #pachinkoView #pachiCanvas { background: #38060d; box-shadow: 0 0 24px rgba(255,190,80,.16); }
-              #pachinkoView .pac-stage-lamp { font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,217,104,.45); color: #f3d98b; background: rgba(255,217,104,.06); }
-              #pachinkoView .pac-stage-lamp.lit { background: #e02334; border-color: #ff8a94; color: #fff; box-shadow: 0 0 10px rgba(224,35,52,.65); }
-              #pachinkoView .pac-stage-lamp.wing.lit { background: #c9932b; border-color: #ffe98a; color: #fff8e0; box-shadow: 0 0 12px rgba(255,217,104,.8); }
-              #pachinkoView .pac-data { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: #f3d98b; margin: 2px 0 4px; }
-              #pachinkoView .pac-data b { color: #fff; }
-              #pachinkoView .pac-power { margin: 8px 0 2px; color: #f3d98b; font-size: 12px; }
-              #pachinkoView .pac-power label { display: flex; justify-content: space-between; }
-              #pachinkoView .pac-gauge { position: relative; height: 8px; border-radius: 99px; margin: 6px 0 2px; background: #3a0d15; }
-              #pachinkoView .pac-gauge .gz { position: absolute; top: 0; height: 8px; }
-              #pachinkoView .pac-gauge .gz-g { left: 0; width: 45%; background: #39c26d; border-radius: 99px 0 0 99px; }
-              #pachinkoView .pac-gauge .gz-y { left: 45%; width: 30%; background: #e8c33a; }
-              #pachinkoView .pac-gauge .gz-r { left: 75%; width: 25%; background: #e02334; border-radius: 0 99px 99px 0; }
-              #pachinkoView .pac-gauge-mark { position: absolute; top: -3px; width: 3px; height: 14px; background: #fff; border-radius: 2px; transform: translateX(-50%); box-shadow: 0 0 4px rgba(0,0,0,.6); }
-              #pachinkoView .pac-power input[type=range] { width: 100%; }
-              #pachinkoView .cz2-act.on { background: #e02334; color: #fff; border-color: #ff8a94; }
-              #pachinkoView .pac-board-wrap { display: flex; justify-content: center; margin-top: 8px; }
-              #pachinkoView #pachiCanvas { width: min(340px, 88vw); height: auto; border-radius: 14px; border: 2px solid rgba(216,178,90,.45); background: #0a1420; box-shadow: 0 0 24px rgba(92,200,255,.18); touch-action: pan-y; }
-              #pachinkoView .pac-figs { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 2px; }
-              #pachinkoView .pac-fig { width: 52px; height: 52px; border-radius: 10px; background: #131c2c; border: 2px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
-              #pachinkoView .pac-fig.blue { border-color: #5cc8ff; color: #5cc8ff; }
-              #pachinkoView .pac-fig.green { border-color: #6dff8a; color: #6dff8a; }
-              #pachinkoView .pac-fig.red { border-color: #ff5f6d; color: #ff5f6d; }
-              #pachinkoView .pac-fig.gold { border-color: #ffd968; color: #ffd968; box-shadow: 0 0 14px rgba(255,217,104,.6); }
-              #pachinkoView .pac-lamp { width: 20px; height: 20px; border-radius: 50%; background: #2a2f3a; border: 2px solid rgba(255,255,255,.3); }
-              #pachinkoView .pac-lamp.on { background: #ffd968; box-shadow: 0 0 16px #ffd968; border-color: #fff2b0; }
-              #pachinkoView .pac-lamp-lab { font-size: 11.5px; opacity: .8; text-align: center; }
-              #pachinkoView .num { font-variant-numeric: tabular-nums; }
-            </style>
-            <div class="w1-hud">
-              <span class="w1-chip"><span id="pacBalLab">保有コイン</span> <b id="pacBal">0</b> <span id="pacBalUnit">pt</span></span>
-              <span class="w1-chip">持ち玉 <b id="pacBalls">0</b></span>
-              <span class="w1-chip">戻り累計 <b id="pacPend">0</b> 玉</span>
-              <span class="w1-flex"></span>
-              <button type="button" class="w1-hbtn" data-sound-cz2 aria-pressed="false">音 OFF</button>
-            </div>
-            <div class="pac-board-wrap"><canvas id="pachiCanvas" width="340" height="470"></canvas></div>
-            <div class="pac-figs">
-              <span class="pac-stage-lamp" id="pacLamp0">一段目</span>
-              <span class="pac-stage-lamp" id="pacLamp1">二段目</span>
-              <span class="pac-stage-lamp" id="pacLamp2">三段目</span>
-              <span class="pac-stage-lamp wing" id="pacLampWing">羽根開放</span>
-            </div>
-            <div class="pac-data">
-              <span>発射 <b id="pacFired">0</b></span>
-              <span>払出 <b id="pacPaid">0</b></span>
-              <span>差玉 <b id="pacDiff">0</b></span>
-            </div>
-            <p class="cz2-msg" id="pacMsg">「玉を買う」で100玉（20コイン）を用意して、POWER を決めて「発射」を長押ししてください。中央上の受け口に入った玉は三段クルーンへ進みます</p>
-            <div class="pac-power">
-              <label for="pacPower">ハンドル POWER <b id="pacPowVal">74</b></label>
-              <div class="pac-gauge" aria-hidden="true"><span class="gz gz-g"></span><span class="gz gz-y"></span><span class="gz gz-r"></span><span class="pac-gauge-mark" id="pacPowMark"></span></div>
-              <input type="range" id="pacPower" min="30" max="100" step="1" value="74">
-            </div>
-            <div class="cz2-controls">
-              <button type="button" class="cz2-act" id="pacSet3">設定3（標準）</button>
-              <button type="button" class="cz2-act ghost" id="pacSet5" disabled>設定5（500発で解放）</button>
-              <button type="button" class="cz2-act" id="pacAssist">アシスト ON</button>
-            </div>
-            <div class="cz2-controls">
-              <button type="button" class="cz2-act" id="pacBuy">玉を買う（100玉 / 20）</button>
-              <button type="button" class="cz2-act" id="pacLaunch" disabled>発射（長押し）</button>
-              <button type="button" class="cz2-act ghost" id="pacCash" disabled>精算する</button>
-            </div>
-            <div id="pacHeat"></div>
-            <div class="cz2-modebar" id="pacModeBar"></div>
-            <div class="cz2-winbanner" id="pacWin" hidden><span>精算 <b id="pacWinAmt">0</b> <span id="pacWinUnit">pt</span></span></div>
-            <div class="cz2-break" id="pacBreak" hidden></div>
-            <p class="w1-note">玉は1発0.2コイン（100玉で20コイン）。玉の行方は物理そのものが決めます（内部抽選はありません）。右の通路を上がった玉は釘の森を落ち、中央上の受け口に入ると三段クルーンへ：回転円盤の赤い穴に入れば次の段へ、黒い穴は落下。三段目の赤穴で羽根が開き、大入賞口（1回15玉）のチャンスです。左右の入賞口は IN 3玉／「1」2玉／「2」5玉。設計上の戻り率は設定3で約85%・設定5で約96%（物理シミュレーションの実測は制作ノートに記録）。なお、本物のパチンコに公式の還元率は存在しません（公表されていないため永遠に未検証です）——この台は仕組みを全部公開しているのが自慢です。</p>
-          </div>
-          <div class="stage-msg" id="pachinkoMsg" role="alert">
-            <span>パチンコを読み込めませんでした。通信状態を確認して、再読み込みしてください。</span>
-            <button type="button" class="reload-btn" data-reload>再読み込み</button>
-          </div>
-        </div>
-      </div>
-      <!-- Drill Derby (original slot title): the whole game lives in
-           the delayed bundle assets/drillderby/drill-derby.js and is
-           built into #drillRoot on first open only. -->
-      <div class="gameview" id="drillderbyView" aria-label="熱血ドリル部！油田ダービー画面">
-        <div class="gamebar">
-          <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
-          <span class="gname">熱血ドリル部！油田ダービー</span>
-          <span class="gtag">3リール・掘削レースパチスロ</span>
-        </div>
-        <div class="stage">
-          <div class="dd-root" id="drillRoot"><p class="dd-loading">読み込み中…</p></div>
-          <div class="stage-msg" id="drillderbyMsg" role="alert">
-            <span>熱血ドリル部！油田ダービーを読み込めませんでした。通信状態を確認して、再読み込みしてください。</span>
-            <button type="button" class="reload-btn" data-reload>再読み込み</button>
-          </div>
-        </div>
-      </div>
-      <style>
-        .glyph-drill { background: #241407; border: 1px solid #7c4a12; overflow: hidden; }
-        .dd-tile-drill { transform-box: fill-box; transform-origin: 50% 20%; }
-        .dd-tile-drop { transform-box: fill-box; transform-origin: 50% 90%; }
-        .game-tile:hover .dd-tile-drill, .game-tile:focus-within .dd-tile-drill { animation: ddDrillSpin .8s linear infinite; }
-        .game-tile:hover .dd-tile-drop, .game-tile:focus-within .dd-tile-drop { animation: ddDropBounce .8s cubic-bezier(0.33,1,0.68,1) infinite; }
-        @keyframes ddDrillSpin { 0%,100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(1.8px) rotate(1.6deg); } 62% { transform: translateY(-.7px) rotate(-1.3deg); } }
-        .dd-tile-char { transform-box: fill-box; transform-origin: 50% 90%; }
-        .game-tile:hover .dd-tile-char, .game-tile:focus-within .dd-tile-char { animation: ddCharBob .8s cubic-bezier(0.33,1,0.68,1) infinite; }
-        @keyframes ddCharBob { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-2.6px) rotate(-2deg); } 75% { transform: translateY(.8px); } }
-        @keyframes ddDropBounce { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-4px) scale(1.06,.94); } 70% { transform: translateY(1px) scale(.96,1.05); } }
-        @media (prefers-reduced-motion: reduce) { .game-tile:hover .dd-tile-drill, .game-tile:hover .dd-tile-drop { animation: none; } }
-        #drillderbyView .stage { background: #17100a; }
-        .dd-root { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 10px 10px calc(20px + env(safe-area-inset-bottom, 0px)); background: radial-gradient(130% 80% at 50% 0%, #3a2410 0%, #211407 55%, #120b04 100%); color: #f5ead2; font-variant-numeric: tabular-nums; }
-        .dd-loading { text-align: center; color: #cbb488; padding: 32px 0; }
-        .dd-data { border: 1px solid rgba(216,178,90,.5); border-radius: 12px; background: rgba(12,8,4,.72); padding: 8px 10px; }
-        .dd-data-head { display: flex; align-items: center; gap: 8px; }
-        .dd-data-title { font-weight: 900; font-size: 13px; letter-spacing: .06em; color: #ffd968; }
-        .dd-data-sum { font-size: 12px; color: #d8c9a3; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .dd-mini-btn { flex: 0 0 auto; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(216,178,90,.6); background: #2b1c0b; color: #ffd968; font-weight: 800; cursor: pointer; }
-        .dd-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .dd-stat { background: rgba(255,217,104,.08); border: 1px solid rgba(216,178,90,.25); border-radius: 8px; padding: 4px 8px; font-size: 12px; }
-        .dd-stat i { font-style: normal; color: #b8a67e; margin-right: 5px; }
-        .dd-stat b { color: #fff3d6; }
-        .dd-hist { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-        .dd-hist-chip { font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 3px 9px; background: #374151; color: #e5e7eb; }
-        .dd-hist-chip.big { background: #b91c1c; color: #fff; }
-        .dd-hist-chip.reg { background: #1d4ed8; color: #fff; }
-        .dd-hist-none { font-size: 12px; color: #9c8c66; }
-        .dd-lcd { margin-top: 10px; border: 2px solid rgba(92,200,255,.45); border-radius: 14px; background: linear-gradient(180deg, #7db8d9 0%, #a8d4ec 34%, #8a6b42 35%, #6d5230 62%, #4a3520 100%); padding: 8px 10px 10px; color: #14202b; position: relative; overflow: hidden; }
-        .dd-ladder { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-        .dd-rung { font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.55); color: #44586a; }
-        .dd-rung.now { background: #e0231c; color: #fff; box-shadow: 0 0 10px rgba(224,35,28,.55); }
-        .dd-rung.done { background: #2f7d3a; color: #fff; }
-        .dd-rung-arrow { color: #5b4632; font-weight: 900; }
-        .dd-scene { position: relative; height: 92px; margin-top: 6px; }
-        .dd-strata { position: absolute; inset: 34px 0 0; display: flex; flex-direction: column; gap: 7px; }
-        .dd-strata i { display: block; height: 8px; border-radius: 4px; background: rgba(60,40,18,.35); }
-        .dd-strata i:nth-child(2) { background: rgba(40,26,10,.45); margin: 0 14px; }
-        .dd-strata i:nth-child(3) { background: rgba(24,16,6,.55); margin: 0 6px; }
-        .dd-strata i:nth-child(4) { background: rgba(10,8,4,.7); margin: 0 22px; }
-        .dd-rig { position: absolute; top: 0; width: 118px; text-align: center; transition: transform .5s ease; }
-        .dd-rig-me { left: 4%; } .dd-rig-rival { right: 4%; }
-        .dd-rig-drill { width: 0; height: 0; margin: 0 auto; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 26px solid #374151; }
-        .dd-rig-me .dd-rig-drill { border-top-color: #2563eb; }
-        .dd-rig-rival .dd-rig-drill { border-top-color: #111827; }
-        .dd-rig-body { margin-top: 3px; font-size: 11px; font-weight: 900; background: rgba(255,255,255,.85); border-radius: 999px; padding: 2px 6px; display: inline-block; }
-        .dd-geyser { position: absolute; left: 50%; bottom: 0; width: 90px; margin-left: -45px; height: 92px; pointer-events: none; }
-        .dd-geyser i { position: absolute; bottom: 0; width: 10px; border-radius: 999px; background: #17181c; animation: ddGeyser 1s ease-out infinite; }
-        .dd-geyser i:nth-child(1) { left: 8px; height: 60px; } .dd-geyser i:nth-child(2) { left: 26px; height: 88px; animation-delay: .15s; }
-        .dd-geyser i:nth-child(3) { left: 40px; height: 96px; animation-delay: .3s; } .dd-geyser i:nth-child(4) { left: 56px; height: 80px; animation-delay: .45s; }
-        .dd-geyser i:nth-child(5) { left: 72px; height: 56px; animation-delay: .6s; }
-        @keyframes ddGeyser { 0% { transform: scaleY(.3); opacity: .4; } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(.55); opacity: .55; } }
-        .dd-count-banner { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); background: #e0231c; color: #fff; font-weight: 900; font-size: 13px; padding: 4px 14px; border-radius: 999px; box-shadow: 0 4px 14px rgba(224,35,28,.5); white-space: nowrap; }
-        .dd-race { display: grid; gap: 4px; margin-top: 2px; }
-        .dd-race-row { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; }
-        .dd-race-name { flex: 0 0 34px; } .dd-race-name.me { color: #1d4ed8; } .dd-race-name.rival { color: #111827; }
-        .dd-bar { flex: 1; height: 12px; border-radius: 999px; background: rgba(20,16,8,.45); overflow: hidden; }
-        .dd-bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width .45s cubic-bezier(0.33,1,0.68,1); }
-        .dd-bar-fill.me { background: linear-gradient(90deg, #38bdf8, #2563eb); }
-        .dd-bar-fill.rival { background: linear-gradient(90deg, #6b7280, #111827); }
-        .dd-depth { flex: 0 0 52px; text-align: right; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-        .dd-lcd-msg { margin: 6px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.55; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.65); min-height: 1.55em; }
-        .dd-machine { margin-top: 10px; border: 2px solid rgba(216,178,90,.55); border-radius: 16px; background: linear-gradient(180deg, #40260d, #2a1808 60%, #1c0f04); padding: 10px; }
-        .dd-lamps { display: flex; align-items: center; gap: 8px; }
-        .dd-lamp { font-size: 12px; font-weight: 900; letter-spacing: .08em; padding: 4px 12px; border-radius: 999px; background: #3a2c17; color: #8a7648; border: 1px solid rgba(216,178,90,.35); }
-        .dd-lamp.on { background: #e0231c; color: #fff; box-shadow: 0 0 16px rgba(224,35,28,.8); }
-        .dd-lamp.reg.on { background: #2563eb; box-shadow: 0 0 16px rgba(37,99,235,.8); }
-        .dd-bonus-left { font-size: 12.5px; font-weight: 800; color: #ffd968; }
-        .dd-window { margin-top: 8px; background: #0d0a06; border-radius: 12px; padding: 8px; display: flex; gap: 8px; box-shadow: inset 0 3px 14px rgba(0,0,0,.85); }
-        .dd-lines { display: flex; flex-direction: column; justify-content: space-around; font-size: 10px; color: #8a7648; font-weight: 900; padding: 2px 0; }
-        .dd-reels { flex: 1; display: flex; gap: 6px; }
-        .dd-reel { flex: 1; border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, #d8d2c2, #f7f2e2 22%, #f7f2e2 78%, #cfc8b4); }
-        .dd-cell { height: 54px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(90,70,30,.18); }
-        .dd-cell svg { width: 42px; height: 42px; }
-        .dd-cell.mid { background: rgba(255,214,64,.20); }
-        .dd-displays { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .dd-disp { background: #0d0a06; border: 1px solid rgba(216,178,90,.4); border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 800; color: #ffd968; display: inline-flex; align-items: center; gap: 5px; }
-        .dd-disp b { color: #fff; font-size: 14px; }
-        .dd-disp .coin { width: 20px; height: 20px; }
-        .dd-controls { display: flex; gap: 8px; margin-top: 10px; align-items: stretch; }
-        .dd-btn { min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(216,178,90,.55); background: linear-gradient(180deg, #b45309, #92400e); color: #fff7e0; font-weight: 900; font-size: 14px; cursor: pointer; }
-        .dd-btn.sub { flex: 1; background: #2b1c0b; color: #ffd968; }
-        .dd-btn.lever { flex: 1.3; background: linear-gradient(180deg, #dc2626, #991b1b); color: #fff; font-size: 15px; box-shadow: 0 6px 16px rgba(220,38,38,.4); }
-        .dd-btn.ghost { background: transparent; color: #d8c9a3; min-height: 40px; padding: 7px 12px; }
-        .dd-btn:disabled, .dd-stop:disabled { opacity: .45; cursor: default; box-shadow: none; }
-        .dd-btn:active:not(:disabled), .dd-stop:active:not(:disabled) { transform: scale(.96); }
-        .dd-stops { display: flex; gap: 8px; margin-top: 8px; }
-        .dd-stop { flex: 1; min-height: 52px; border-radius: 999px; border: 2px solid #fbbf24; background: radial-gradient(circle at 50% 32%, #fde68a, #d97706 70%); color: #451a03; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 5px 12px rgba(217,119,6,.45); }
-        .dd-modebar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-        .dd-mode { font-size: 12px; color: #d8c9a3; font-weight: 700; }
-        .dd-setting { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #d8c9a3; font-weight: 700; }
-        .dd-set-btn { min-width: 38px; min-height: 36px; border-radius: 9px; border: 1px solid rgba(216,178,90,.5); background: #2b1c0b; color: #d8c9a3; font-weight: 900; cursor: pointer; }
-        .dd-set-btn.sel { background: #ffd968; color: #451a03; }
-        .dd-guide { font-size: 12.5px; line-height: 1.6; color: #cdbd97; margin: 8px 0 0; }
-        .dd-msg { font-size: 13.5px; font-weight: 700; line-height: 1.6; color: #fff3d6; margin: 8px 0 0; min-height: 1.6em; }
-        .dd-paytable { margin-top: 10px; border-top: 1px dashed rgba(216,178,90,.35); padding-top: 8px; display: grid; gap: 5px; }
-        .dd-pt-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #e8dcc0; }
-        .dd-pt-syms { display: inline-flex; gap: 2px; }
-        .dd-pt-syms svg { width: 24px; height: 24px; }
-        .dd-sheet { position: absolute; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgba(10,6,2,.42); padding: 12px; }
-        .dd-sheet[hidden] { display: none !important; }
-        .dd-sheet-card { width: min(560px, 100%); max-height: 82%; overflow-y: auto; overscroll-behavior: contain; background: rgba(24,16,8,.92); border: 1px solid rgba(216,178,90,.6); border-radius: 16px; padding: 16px; color: #f5ead2; backdrop-filter: blur(3px); }
-        .dd-sheet-card h3 { margin: 0 0 8px; font-size: 16px; color: #ffd968; }
-        .dd-sheet-card h4 { margin: 12px 0 4px; font-size: 13.5px; color: #ffd968; }
-        .dd-sheet-card p { margin: 0; font-size: 13px; line-height: 1.7; color: #e8dcc0; }
-        .dd-sheet-card .dd-btn { margin-top: 12px; }
-        @media (prefers-reduced-motion: reduce) { .dd-geyser i { animation: none; } .dd-bar-fill { transition: none; } }
-      </style>
-      <script>
-      /* Drill Derby lazy loader: defines the shell face only.
-         The game bundle loads on first open, so the lobby's
-         first paint never carries it. */
-      (function () {
-        "use strict";
-        var loading = false;
-        function load(cb) {
-          if (window.__drillderbyGame) { cb(true); return; }
-          if (loading) {
-            var iv = setInterval(function () { if (window.__drillderbyGame) { clearInterval(iv); cb(true); } }, 120);
-            setTimeout(function () { clearInterval(iv); if (!window.__drillderbyGame) cb(false); }, 9000);
-            return;
-          }
-          loading = true;
-          try {
-            var s = document.createElement("script");
-            s.src = "assets/drillderby/drill-derby.js";
-            s.onload = function () { cb(!!window.__drillderbyGame); };
-            s.onerror = function () { cb(false); };
-            document.head.appendChild(s);
-          } catch (e) { cb(false); }
-        }
-        window.__drillderby = {
-          enter: function () {
-            load(function (ok) {
-              var root = document.getElementById("drillRoot");
-              if (ok && root) { window.__drillderbyGame.init(root); window.__drillderbyGame.enter(); }
-              else if (root) {
-                var l = root.querySelector(".dd-loading");
-                if (l) l.textContent = "読み込めませんでした。通信状態を確認して、もう一度開いてください。";
-              }
-            });
-          },
-          ready: function () { return !!window.__drillderbyGame; }
-        };
-      })();
-      </script>
 <div class="gameview" id="keibaView" aria-label="競馬画面">
         <div class="gamebar">
           <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
@@ -15215,6 +14895,12 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     <script>
       (function () {
         var homeView = document.getElementById("homeView");
+        // Buzan hall (separate space): the four anchor cards in the
+        // gambling genre leave ARCADE for the Buzan slot space. The
+        // base URL lives ONLY here so the address can be changed in
+        // one spot; the click hook below builds the full URL at
+        // click time (COIN-SYNC.md §3).
+        var BUZAN_SLOT_URL = "https://muse.ai/s/qiang-ku-zheng-siku-da-rakani/";
         // Item screens between the lobby and the games: the lobby shows
         // one card per game / item, and each card opens its screen
         // directly (chess and mahjong open their game views instead).
@@ -15306,8 +14992,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
                    ready: function () { return !!window.__blackjack; } },
           roulette: { view: document.getElementById("rouletteView"), msg: document.getElementById("rouletteMsg"),
                    ready: function () { return !!window.__roulette; } },
-          slots: { view: document.getElementById("slotsView"), msg: document.getElementById("slotsMsg"),
-                   ready: function () { return !!window.__slots; } },
           baccarat: { view: document.getElementById("baccaratView"), msg: document.getElementById("baccaratMsg"),
                    ready: function () { return !!window.__baccarat; } },
           videopoker: { view: document.getElementById("videopokerView"), msg: document.getElementById("videopokerMsg"),
@@ -15340,10 +15024,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
                    ready: function () { return !!window.__bigsix; } },
           lottery: { view: document.getElementById("lotteryView"), msg: document.getElementById("lotteryMsg"),
                    ready: function () { return !!window.__lottery; } },
-          pachinko: { view: document.getElementById("pachinkoView"), msg: document.getElementById("pachinkoMsg"),
-                   ready: function () { return !!window.__pachinko; } },
-          drillderby: { view: document.getElementById("drillderbyView"), msg: document.getElementById("drillderbyMsg"),
-                   ready: function () { return !!window.__drillderby; } },
           keiba: { view: document.getElementById("keibaView"), msg: document.getElementById("keibaMsg"),
                    ready: function () { return !!window.__keiba; } },
           keirin: { view: document.getElementById("keirinView"), msg: document.getElementById("keirinMsg"),
@@ -15806,8 +15486,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
            enough to pick the game up again.
            (2026-11-14: view restore alone was NOT enough for the
            other titles — a restored view still showed a fresh game,
-           which is what the user kept reporting as 「勝手に
-           リスタート」 across games. The mini games (sudoku, snake,
+           which is what the user kept reporting across games. The mini games (sudoku, snake,
            breakout, minesweeper, 2048, reversi, connect four,
            memory, blackjack, mole, simon, flappy, shooter and the
            language quiz) now each mirror their in-progress run to
@@ -16026,7 +15705,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           if (key === "sudoku" && window.__sudoku) window.__sudoku.enter();
           if (key === "blackjack" && window.__blackjack) window.__blackjack.enter();
           if (key === "roulette" && window.__roulette) window.__roulette.enter();
-          if (key === "slots" && window.__slots) window.__slots.enter();
           if (key === "baccarat" && window.__baccarat) window.__baccarat.enter();
           if (key === "videopoker" && window.__videopoker) window.__videopoker.enter();
           if (key === "holdem" && window.__holdem) window.__holdem.enter();
@@ -16035,8 +15713,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           if (key === "sicbo" && window.__sicbo) window.__sicbo.enter();
           if (key === "bigsix" && window.__bigsix) window.__bigsix.enter();
           if (key === "lottery" && window.__lottery) window.__lottery.enter();
-          if (key === "pachinko" && window.__pachinko) window.__pachinko.enter();
-          if (key === "drillderby" && window.__drillderby) window.__drillderby.enter();
           if (key === "keiba" && window.__keiba) window.__keiba.enter();
           if (key === "keirin" && window.__keirin) window.__keirin.enter();
           if (key === "kyotei" && window.__kyotei) window.__kyotei.enter();
@@ -16187,6 +15863,25 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           try { last = sessionStorage.getItem("arcade-open-view"); } catch (e) {}
           if (last && (views[last] || genreViews[last])) window.__openArcadeView(last);
         };
+        // Buzan anchor cards: rewrite the href at CLICK time with
+        // the current coin balance (COIN-SYNC.md §3/§4). If the
+        // balance or its balTs stamp is unusable, navigate without
+        // the sync params — the static href (base + tab/machine
+        // only) stands.
+        Array.prototype.forEach.call(document.querySelectorAll("a.buzan-card"), function (a) {
+          a.addEventListener("click", function () {
+            var kind = a.getAttribute("data-buzan") || "slot";
+            var url = BUZAN_SLOT_URL + (kind === "pachinko" ? "?machine=8301" : "?tab=" + kind);
+            try {
+              var s = JSON.parse(localStorage.getItem("arcade-points-v1") || "null");
+              if (s && typeof s.balance === "number" && isFinite(s.balance) && Math.floor(s.balance) === s.balance && s.balance >= 0 &&
+                  typeof s.balTs === "number" && isFinite(s.balTs) && s.balTs > 0) {
+                url += "&coinsync=" + String(Math.floor(s.balance)) + "&cst=" + String(Math.floor(s.balTs));
+              }
+            } catch (e) {}
+            a.setAttribute("href", url);
+          });
+        });
         document.getElementById("openChess").addEventListener("click", function () { openGame("chess"); });
         document.getElementById("openMahjong").addEventListener("click", function () { openGame("mahjong"); });
         document.getElementById("openCubefall").addEventListener("click", function () { openGame("cubefall"); });
@@ -16225,7 +15920,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         document.getElementById("openSudoku").addEventListener("click", function () { openGame("sudoku"); });
         document.getElementById("openBlackjack").addEventListener("click", function () { openGame("blackjack"); });
         document.getElementById("openRoulette").addEventListener("click", function () { openGame("roulette"); });
-        document.getElementById("openSlots").addEventListener("click", function () { openGame("slots"); });
         document.getElementById("openBaccarat").addEventListener("click", function () { openGame("baccarat"); });
         document.getElementById("openVideopoker").addEventListener("click", function () { openGame("videopoker"); });
         document.getElementById("openHoldem").addEventListener("click", function () { openGame("holdem"); });
@@ -16234,8 +15928,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         document.getElementById("openSicbo").addEventListener("click", function () { openGame("sicbo"); });
         document.getElementById("openBigsix").addEventListener("click", function () { openGame("bigsix"); });
         document.getElementById("openLottery").addEventListener("click", function () { openGame("lottery"); });
-        document.getElementById("openPachinko").addEventListener("click", function () { openGame("pachinko"); });
-        document.getElementById("openDrillderby").addEventListener("click", function () { openGame("drillderby"); });
         document.getElementById("openKeiba").addEventListener("click", function () { openGame("keiba"); });
         document.getElementById("openKeirin").addEventListener("click", function () { openGame("keirin"); });
         document.getElementById("openKyotei").addEventListener("click", function () { openGame("kyotei"); });
@@ -16313,7 +16005,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         if (!lobbyLayout.order || typeof lobbyLayout.order !== "object") lobbyLayout.order = {};
         /* BN-245: "grid" (portrait card grid, 2 columns on phones) is
            a first-class mode and the DEFAULT. Diagnosis for the
-           owner's 「なんで一枚みたいになった？」: BN-197 turned the
+           owner's report: BN-197 turned the
            "standard" mode into full-width list rows, and "standard"
            was both the hard-coded fallback here and the value his
            saved arcade-lobby-layout-v1 carried — so every landing
@@ -35743,491 +35435,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         ret += sloEval([a, b, c], SLO_LINES.length, 1).total;
       return ret / (1000 * SLO_LINES.length);
     }
-    (function () {
-      var view = document.getElementById("slotsView");
-      if (!view) return;
-      var balEl = document.getElementById("sloBal"), betEl = document.getElementById("sloBet");
-      var msgEl = document.getElementById("sloMsg");
-      var row = document.getElementById("sloBetRow"), note = document.getElementById("sloPtNote");
-      var spinBtn = document.getElementById("sloSpin");
-      var linesEl = document.getElementById("sloLineBtns");
-      var betInfoEl = document.getElementById("sloBetInfo");
-      var windowEl = document.getElementById("sloWindow");
-      var svgEl = document.getElementById("sloLineSvg");
-      var badgesL = document.getElementById("sloBadgesL"), badgesR = document.getElementById("sloBadgesR");
-      var gambleEl = document.getElementById("sloGamble");
-      var winAmtEl = document.getElementById("sloWinAmt");
-      var winCoinEl = gambleEl ? gambleEl.querySelector("[data-coin]") : null;
-      var gCardEl = document.getElementById("sloGambleCard");
-      var gChoiceEl = document.getElementById("sloGambleChoice"), gPickEl = document.getElementById("sloGamblePick");
-      var gBtn = document.getElementById("sloGambleBtn"), collectBtn = document.getElementById("sloCollectBtn");
-      var redBtn = document.getElementById("sloPickRed"), blackBtn = document.getElementById("sloPickBlack");
-      var gDoneEl = document.getElementById("sloGambleDone"), gDoneBtn = document.getElementById("sloGambleDoneBtn");
-      var KEY = "arcade-slots-run-v1";
-      var prefs = loadPrefs(KEY) || {};
-      var betSel = (typeof prefs.betSel === "number" && prefs.betSel > 0 && Math.floor(prefs.betSel) === prefs.betSel) ? prefs.betSel : 25;
-      var lineSel = [1, 3, 5].indexOf(prefs.lines) >= 0 ? prefs.lines : 5;
-      var phase = "bet", stake = 0, perLine = betSel; // bet | spin | gamble
-      var pendingWin = 0, winInfo = null;
-      var modeBar = mountCzModeBar(document.getElementById("sloModeBar"), "slo",
-        function () { return phase !== "bet"; },
-        function () { render(); });
-      var gambleArm = false, gambleBusy = false, gambleCard = null;
-      /* gResult: a lost gamble call holds its final state — the
-         drawn card, the player's pick and a 0 コイン win — on screen
-         until the player returns to betting (same rule as video
-         poker's double-up result). */
-      var gResult = null;
-      var gResultPick = null; // the last red/black call, for the result highlight
-      var riggedStops = null, riggedCard = null; // probe hooks (roulette's pattern)
-      /* BN-497: the current spin's spinId (issued by the core's
-         draw, persisted in the run save so a restored spin /
-         restored gamble keeps the same id and its settlement
-         claim stays idempotent). */
-      var curSpinId497 = null;
-      var CELL = 64, LOOPS = 3;
-      var stripEls = [document.getElementById("sloStrip0"), document.getElementById("sloStrip1"), document.getElementById("sloStrip2")];
-      var posIdx = [0, 0, 0], posOff = [0, 0, 0]; // current stop index + cumulative cell offset
-      /* Restore (no re-charge, ever): a saved gamble resumes with
-         its pending win untouched; a saved mid-spin settles from
-         its recorded final stops. Both only restate what the
-         original spin already paid for. */
-      var restored = null;
-      if ((prefs.phase === "gamble" || prefs.phase === "spin") && Array.isArray(prefs.stops) && prefs.stops.length === 3 &&
-          prefs.stops.every(function (n) { return typeof n === "number" && n >= 0 && n < 10; }) &&
-          typeof prefs.stake === "number" && prefs.stake > 0 &&
-          (prefs.phase !== "gamble" || (typeof prefs.pendingWin === "number" && prefs.pendingWin > 0))) {
-        restored = prefs;
-        curSpinId497 = (typeof prefs.spinId === "string" && prefs.spinId) ? prefs.spinId : null; /* BN-497: restored spin keeps its id */
-        posIdx = prefs.stops.slice(0, 3);
-        if ([1, 3, 5].indexOf(prefs.lines) >= 0) lineSel = prefs.lines;
-        if (typeof prefs.perLine === "number" && prefs.perLine > 0 && Math.floor(prefs.perLine) === prefs.perLine) betSel = prefs.perLine;
-      }
-      /* Reel skins (points shop): the equipped theme restyles the
-         cabinet in CSS (data-slotheme on the view) and, for the
-         sakura festival set, swaps the DISPLAY glyphs on the reels
-         and the paytable — the strips, probabilities and payouts
-         underneath never change, only the artwork the player
-         sees. render() rebuilds the strips when the theme changes. */
-      var SLO_SYM_SAKURA = { "cherry": "sakura", "bell": "chime", "lemon": "orange", "star": "glow" };
-      /* BN-229: slot symbols are flat line icons, keyed by name. */
-      var SLO_ICONS = { cherry: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="16.8" r="3.3"/><circle cx="16.6" cy="14.8" r="3.6"/><path d="M8.2 13.6C9.6 8.2 12.8 5.2 17.6 4.4M16.4 11.4c-.4-2.6.1-5 1.2-7"/></svg>', bell: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16.2V11a6 6 0 0 1 12 0v5.2l1.3 2.8H4.7L6 16.2z"/><path d="M10.2 21a1.9 1.9 0 0 0 3.6 0"/><line x1="12" y1="5" x2="12" y2="3.2"/></svg>', lemon: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6 15.2C6.2 9.6 11 5.4 16.6 4.9c1-.1 2.7.3 2.7.3s-.1 1.7-.6 3.2c-1.6 5.6-6.4 9.8-12 10.3-1 .1-2.7-.3-2.7-.3s.1-1.7.6-3.2z"/><path d="M6.8 17.2C9.6 12 13 8.8 17.2 6.8"/></svg>', star: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 3.4 14.7 9.2 21 9.9 16.3 14.2 17.6 20.5 12 17.3 6.4 20.5 7.7 14.2 3 9.9 9.3 9.2"/></svg>', sakura: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="2.9"/><circle cx="16.8" cy="10.5" r="2.9"/><circle cx="14.9" cy="16" r="2.9"/><circle cx="9.1" cy="16" r="2.9"/><circle cx="7.2" cy="10.5" r="2.9"/><circle cx="12" cy="11.8" r="1.4" fill="currentColor" stroke="none"/></svg>', chime: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="2.8" x2="12" y2="5.8"/><path d="M7 5.8h10l-.9 5.7a4.1 4.1 0 0 1-8.2 0L7 5.8z"/><line x1="12" y1="15.8" x2="12" y2="17.8"/><rect x="10.1" y="17.8" width="3.8" height="3.4" rx="0.7"/></svg>', orange: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.6" r="6.9"/><path d="M12 6.7c-.2-1.9.9-3.2 2.9-3.5.1 1.9-1 3.3-2.9 3.5z"/></svg>', glow: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 3.4 14.7 9.2 21 9.9 16.3 14.2 17.6 20.5 12 17.3 6.4 20.5 7.7 14.2 3 9.9 9.3 9.2" fill="currentColor" stroke="none"/></svg>' };
-      function sloThemeId() {
-        try {
-          var s = JSON.parse(localStorage.getItem("arcade-points-v1") || "null");
-          var id = s && s.equipped && s.equipped.slots;
-          return (id === "slo-neon" || id === "slo-sakura") ? id : null;
-        } catch (e) { return null; }
-      }
-      function sloDisp(sym) { var k = sloThemeId() === "slo-sakura" ? (SLO_SYM_SAKURA[sym] || sym) : sym; return SLO_ICONS[k] || k; }
-      function cellHTML(sym) { return '<div class="slo-cell">' + (sym === "7" ? '<span class="slo-seven">7</span>' : sloDisp(sym)) + "</div>"; }
-      var builtSloTheme = "__none";
-      function buildStrips() {
-        stripEls.forEach(function (el, r) {
-          var html = "";
-          for (var k = 0; k < 10; k++) SLO_STRIPS[r].forEach(function (s) { html += cellHTML(s); });
-          el.innerHTML = html;
-          el.style.transition = "none";
-          el.style.transform = "translateY(" + (CELL - posOff[r] * CELL) + "px)";
-        });
-        var pay = document.getElementById("sloPay");
-        if (pay) {
-          var order = ["7", "star", "bell", "lemon", "cherry"];
-          Array.prototype.forEach.call(pay.querySelectorAll(".cz-payrow .syms"), function (rowEl, i) {
-            var s = order[i]; if (!s) return;
-            rowEl.innerHTML = s === "7"
-              ? '<span class="slo-seven">7</span><span class="slo-seven">7</span><span class="slo-seven">7</span>'
-              : sloDisp(s) + sloDisp(s) + sloDisp(s);
-          });
-        }
-        builtSloTheme = sloThemeId();
-      }
-      function saveRun() {
-        var s = { betSel: betSel, lines: lineSel, phase: phase === "bet" ? "bet" : phase };
-        if (phase === "spin" || phase === "gamble") {
-          s.stake = stake; s.perLine = perLine;
-          /* Mid-spin, the stops on record must be the PAID spin's
-             drawn targets — posIdx still holds the previous spin's
-             stops until each reel lands (2026-11-16 fix: a reload
-             right after spin start used to settle on those). */
-          s.stops = (phase === "spin" && spinFx && spinFx.targets) ? spinFx.targets.slice(0, 3) : posIdx.slice(0, 3);
-          if (curSpinId497) s.spinId = curSpinId497; /* BN-497 */
-          if (phase === "gamble") s.pendingWin = pendingWin;
-        }
-        savePrefs(KEY, s);
-      }
-      /* ---- win presentation: payline overlay, line-number
-         indicators on both edges of the window (the real-machine
-         convention) and a pulse on the winning symbols. Geometry
-         is measured from the laid-out reels, so it tracks any
-         window width. ---- */
-      function rowCenterY(rowIdx) { return 8 + rowIdx * CELL + CELL / 2; }
-      function reelCenterX(r) {
-        var wr = windowEl.getBoundingClientRect();
-        var rr = stripEls[r].parentElement.getBoundingClientRect();
-        return rr.left - wr.left + rr.width / 2;
-      }
-      function paintWinLayer() {
-        /* BN-291: thin payline guides for every active line, always
-           visible (bet / spin / stopped), coloured per line and
-           matching the edge badges; a winning line is drawn on top
-           of its guide, thicker and pulsing. */
-        [badgesL, badgesR].forEach(function (box, side) {
-          box.innerHTML = "";
-          var seen = {}; // lines sharing an edge row fan out side by side
-          SLO_LINES.forEach(function (rows, li) {
-            if (li + 1 > lineSel) return;
-            var edgeRow = side === 0 ? rows[0] : rows[2];
-            var n = seen[edgeRow] || 0; seen[edgeRow] = n + 1;
-            var b = document.createElement("span");
-            b.className = "slo-badge l" + (li + 1) + (winInfo && winInfo.wins.some(function (w) { return w.line === li + 1; }) ? " win" : "");
-            b.textContent = li + 1;
-            b.style.top = rowCenterY(edgeRow) + "px";
-            b.style.left = (side === 0 ? n * 20 : -n * 20) + "px";
-            box.appendChild(b);
-          });
-        });
-        svgEl.innerHTML = "";
-        stripEls.forEach(function (el) {
-          Array.prototype.forEach.call(el.querySelectorAll(".slo-cell.win"), function (c) { c.classList.remove("win"); });
-        });
-        var NS = "http://www.w3.org/2000/svg";
-        var winLines = {};
-        if (winInfo && winInfo.wins) winInfo.wins.forEach(function (w) { winLines[w.line] = true; });
-        SLO_LINES.forEach(function (rows, li) {
-          if (li + 1 > lineSel) return;
-          var pl = document.createElementNS(NS, "polyline");
-          pl.setAttribute("points", rows.map(function (rw, r) { return reelCenterX(r) + "," + rowCenterY(rw); }).join(" "));
-          pl.setAttribute("class", "slo-line-path l" + (li + 1) + (winLines[li + 1] ? " win" : " guide"));
-          pl.setAttribute("data-line", String(li + 1));
-          if (winLines[li + 1]) pl.setAttribute("data-win", "1");
-          svgEl.appendChild(pl);
-        });
-        if (!winInfo || !winInfo.wins.length) return;
-        winInfo.wins.forEach(function (w) {
-          var rows = SLO_LINES[w.line - 1];
-          rows.forEach(function (rw, r) {
-            var cell = stripEls[r].children[posOff[r] + rw - 1];
-            if (cell) cell.classList.add("win");
-          });
-        });
-      }
-      /* ---- win amount count-up + coin flip celebration ---- */
-      var countRAF = null, displayedWin = 0;
-      var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      function showWinAmount(to, animate) {
-        if (countRAF) cancelAnimationFrame(countRAF);
-        if (!animate || reducedMotion) { displayedWin = to; winAmtEl.textContent = to; return; }
-        var from = displayedWin, t0 = Date.now(), dur = Math.min(950, 320 + to * 2);
-        var step = function () {
-          var k = Math.min(1, (Date.now() - t0) / dur);
-          displayedWin = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
-          winAmtEl.textContent = displayedWin;
-          if (k < 1) countRAF = requestAnimationFrame(step);
-          else countRAF = null;
-        };
-        step();
-      }
-      function flipWinCoin() { if (winCoinEl) winCoinEl.click(); }
-      function render() {
-        if (sloThemeId() !== builtSloTheme) buildStrips();
-        paintBet({ row: row, note: note, balEl: balEl, betEl: betEl, sel: betSel, bal: czBal("slo"), free: czIsFree("slo"), stake: phase === "bet" ? betSel * lineSel : stake, open: phase === "bet" });
-        modeBar.refresh();
-        paintCzModeText("slo", [["sloBalLab", "lab"], ["sloBalUnit", "unit"], ["sloWinUnit", "unit"]]);
-        note.textContent = czIsFree("slo") ? "チップが足りないため、この額は選べません" : "コインが足りないため、この額は選べません";
-        note.hidden = !(phase === "bet" && czBal("slo") < betSel * lineSel);
-        Array.prototype.forEach.call(linesEl.querySelectorAll(".cz-betbtn"), function (btn) {
-          btn.classList.toggle("sel", +btn.getAttribute("data-lines") === lineSel);
-          btn.disabled = phase !== "bet";
-        });
-        betInfoEl.textContent = "合計ベット " + (betSel * lineSel) + czUnit("slo") + "（1ライン " + betSel + czUnit("slo") + " × " + lineSel + "ライン）";
-        spinBtn.hidden = phase === "gamble";
-        spinBtn.disabled = phase !== "bet" || czBal("slo") < betSel * lineSel;
-        gambleEl.hidden = !(phase === "gamble" || gResult);
-        if (gDoneEl) gDoneEl.hidden = !gResult;
-        if (phase === "gamble") {
-          if (!countRAF) { displayedWin = pendingWin; winAmtEl.textContent = pendingWin; }
-          gChoiceEl.hidden = gambleArm || gambleBusy;
-          gPickEl.hidden = !gambleArm && !gambleBusy;
-          gBtn.disabled = gambleBusy; collectBtn.disabled = gambleBusy;
-          redBtn.disabled = gambleBusy; blackBtn.disabled = gambleBusy;
-          redBtn.classList.toggle("picked", !!gambleCard && gResultPick === "red");
-          blackBtn.classList.toggle("picked", !!gambleCard && gResultPick === "black");
-          gCardEl.innerHTML = "";
-          if (gambleArm || gambleCard) gCardEl.appendChild(gambleCard ? cardEl(gambleCard) : cardBackEl());
-        } else if (gResult) {
-          winAmtEl.textContent = 0;
-          gChoiceEl.hidden = true;
-          gPickEl.hidden = false;
-          redBtn.disabled = true; blackBtn.disabled = true;
-          redBtn.classList.toggle("picked", gResult.pick === "red");
-          blackBtn.classList.toggle("picked", gResult.pick === "black");
-          gCardEl.innerHTML = "";
-          gCardEl.appendChild(cardEl(gResult.card));
-        }
-        paintWinLayer();
-        setLamp(phase === "gamble" || !!(spinFx && spinFx.win));
-        saveRun();
-      }
-      function msg(t) { msgEl.textContent = t; }
-      spinBtn.addEventListener("click", function () {
-        if (phase !== "bet") return;
-        var totalBet = betSel * lineSel;
-        if (totalBet > czBal("slo")) { msg(czDeny("slo", true)); return; }
-        if (!czSpend("slo", totalBet)) { msg(czDeny("slo", true)); return; }
-        stake = totalBet; perLine = betSel; phase = "spin";
-        if (machineEl) machineEl.classList.remove("jackpot");
-        winInfo = null; pendingWin = 0; gambleArm = false; gambleCard = null;
-        gResult = null; gResultPick = null;
-        render();
-        sfx("spin");
-        startReels();
-      });
-      /* ---- Pachislot conversion (2026-11-14 reimplementation).
-         The internal lottery runs FIRST: the final stops are drawn
-         uniformly — exactly the distribution the 91.0% full
-         enumeration verified — and the win flag is whatever those
-         stops pay. The player then stops each reel with its own
-         STOP button (the lever starts the spin; auto-stop is the
-         fallback): each reel decelerates onto its drawn stop, so
-         on a winning spin the winning symbol is genuinely pulled
-         in, and the PEKA lamp lights only when the lottery flag
-         is a win. Bet and lines persist across spins (continuous
-         play); the spin button disables with the reason shown
-         when the balance cannot cover the bet. ---- */
-      var lampEl = document.getElementById("sloLamp");
-      var leverEl = document.getElementById("sloLever");
-      var stopBtns = [document.getElementById("sloStop0"), document.getElementById("sloStop1"), document.getElementById("sloStop2")];
-      var machineEl = view.querySelector(".slo-machine");
-      var spinFx = null, sloSpinId = 0;
-      function setLamp(on) { if (lampEl) lampEl.classList.toggle("on", !!on); if (machineEl) machineEl.classList.toggle("heat-gold", !!on); }
-      function startReels() {
-        /* BN-497: the draw goes through SlotCoreV2.drawStops with
-           this tile's own ARCADE_RNG slots stream passed in (the
-           core issues the spinId and applies reachRemap); the
-           legacy drawStops is the fallback while the core is
-           absent, and rigged stops (probe hooks) bypass both. */
-        var drawn497 = null;
-        if (!riggedStops && window.__bn497) { try { drawn497 = window.__bn497.drawWith(sloRng, lineSel); } catch (e) {} }
-        var targets = riggedStops ? riggedStops.slice(0, 3) : (drawn497 ? drawn497.stops.slice(0, 3) : drawStops(lineSel, perLine));
-        curSpinId497 = drawn497 ? drawn497.spinId : null;
-        riggedStops = null;
-        var evPre = sloEval(targets, lineSel, perLine);
-        spinFx = { id: ++sloSpinId, targets: targets, win: evPre.total > 0, off: posOff.slice(0, 3), speed: [0, 0, 0], stopping: [false, false, false], finalOff: [0, 0, 0], decelT: [0, 0, 0], done: [false, false, false], last: performance.now() };
-        saveRun();   /* record the drawn targets NOW (spin start) — a reload anywhere in the spin settles this spin, not the last one */
-        setLamp(spinFx.win);
-        stripEls.forEach(function (el) { el.classList.add("spinning"); el.style.transition = "none"; });
-        stopBtns.forEach(function (b) { if (b) b.disabled = false; });
-        var myId = spinFx.id;
-        [2800, 3600, 4400].forEach(function (ms, r) { setTimeout(function () { if (spinFx && spinFx.id === myId) requestStop(r); }, ms); });
-        requestAnimationFrame(spinTick);
-      }
-      function requestStop(r) {
-        if (!spinFx || spinFx.done[r] || spinFx.stopping[r]) return;
-        spinFx.stopping[r] = true;
-        var F = Math.ceil(spinFx.off[r] + 5);
-        while (F % 10 !== spinFx.targets[r]) F++;
-        spinFx.finalOff[r] = F;
-        spinFx.decelT[r] = 0;
-        if (stopBtns[r]) stopBtns[r].disabled = true;
-      }
-      function spinTick(now) {
-        if (!spinFx) return;
-        var dt = Math.min(0.05, (now - spinFx.last) / 1000); spinFx.last = now;
-        var allDone = true;
-        stripEls.forEach(function (el, r) {
-          if (spinFx.done[r]) return;
-          if (!spinFx.stopping[r]) {
-            allDone = false;
-            spinFx.speed[r] = Math.min(16, spinFx.speed[r] + dt * 26);
-            spinFx.off[r] += spinFx.speed[r] * dt;
-            if (spinFx.off[r] > 80) spinFx.off[r] -= 70;
-          } else {
-            spinFx.decelT[r] += dt;
-            var F = spinFx.finalOff[r], k = Math.min(1, spinFx.decelT[r] / 0.38);
-            var startOff = spinFx["start" + r];
-            if (startOff === undefined) { startOff = spinFx["start" + r] = spinFx.off[r]; }
-            spinFx.off[r] = sloDecelPos(startOff, F, k);
-            if (k >= 1) {
-              spinFx.off[r] = F;
-              spinFx.done[r] = true;
-              posOff[r] = 10 + spinFx.targets[r];
-              posIdx[r] = spinFx.targets[r];
-              el.classList.remove("spinning");
-              el.parentElement.classList.add("bounce");
-              setTimeout(function () { el.parentElement.classList.remove("bounce"); }, 240);
-              sfx("stop");
-            } else allDone = false;
-          }
-          el.style.transform = "translateY(" + (CELL - spinFx.off[r] * CELL) + "px)";
-        });
-        if (allDone) { finishSpin(); return; }
-        requestAnimationFrame(spinTick);
-      }
-      function finishSpin() {
-        spinFx = null;
-        stopBtns.forEach(function (b) { if (b) b.disabled = true; });
-        stripEls.forEach(function (el, r) {
-          el.style.transition = "none";
-          posOff[r] = SLO_STRIPS[r].length + posIdx[r];
-          el.style.transform = "translateY(" + (CELL - posOff[r] * CELL) + "px)";
-        });
-        var ev = sloEval(posIdx, lineSel, perLine);
-        if (ev.total > 0) {
-          phase = "gamble"; pendingWin = ev.total; winInfo = ev;
-          gambleArm = false; gambleCard = null; displayedWin = 0;
-          /* lavish win presentation (2026-11-15): the celebration
-             size maps the REAL payout ratio onto the shared colour
-             ladder (honest bands only — presentation never changes
-             the draw). 777-class hits get the rainbow tier and the
-             cabinet's jackpot trim. */
-          var has7 = ev.wins.some(function (w) { return w.sym === "7"; });
-          var ratio = stake > 0 ? ev.total / stake : 0;
-          var cLevel = (has7 && ratio >= 10) ? 6 : (has7 || ratio >= 10) ? 5 : ratio >= 5 ? 4 : ratio >= 2.5 ? 3 : ratio >= 1.5 ? 2 : 1;
-          if (has7) { sfx("bigwin"); celebrate(); }
-          else sfx("win");
-          if (machineEl) {
-            machineEl.classList.toggle("jackpot", cLevel >= 5);
-            try { if (window.ARCADE_celebrate) window.ARCADE_celebrate(machineEl, cLevel, "+" + ev.total); } catch (e) {}
-          }
-          showWinAmount(ev.total, true);
-          render();
-          flipWinCoin();
-          msg(ev.wins.length + "ライン的中！ +" + (ev.total - stake) + czUnit("slo"));
-        } else {
-          setLamp(false);
-          sfx("lose"); phase = "bet"; stake = 0;
-          render();
-          msg("はずれ");
-        }
-      }
-      stopBtns.forEach(function (b, r) {
-        if (b) { b.disabled = true; b.addEventListener("click", function () { requestStop(r); }); }
-      });
-      if (leverEl) {
-        var pullLever = function () {
-          if (phase !== "bet") return;
-          leverEl.classList.add("pulled");
-          setTimeout(function () { leverEl.classList.remove("pulled"); }, 340);
-          spinBtn.click();
-        };
-        leverEl.addEventListener("click", pullLever);
-        leverEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pullLever(); } });
-      }
-      /* ---- gamble feature: stake the pending win on red/black.
-         The win is settled exactly once — here at collect, via
-         the shared creditBet path with the round's total stake —
-         or forfeited on a lost call. Nothing is credited or
-         charged while the gamble is open. ---- */
-      gBtn.addEventListener("click", function () {
-        if (phase !== "gamble" || gambleBusy) return;
-        gambleArm = true; gambleCard = null; gResultPick = null; sfx("chip");
-        render();
-        msg("赤か黒を選んでください");
-      });
-      if (gDoneBtn) gDoneBtn.addEventListener("click", function () {
-        gResult = null; gResultPick = null; gambleCard = null;
-        sfx("chip");
-        render();
-        msg("額を選んで「スピン」を押してください");
-      });
-      collectBtn.addEventListener("click", function () {
-        if (phase !== "gamble" || gambleBusy) return;
-        var amt = pendingWin, st = stake;
-        phase = "bet"; pendingWin = 0; winInfo = null; stake = 0;
-        gambleArm = false; gambleCard = null; displayedWin = 0; gResultPick = null;
-        /* BN-497: settlement-key claim — one credit per spinId;
-           a repeated collect for the same spin (restored gamble)
-           claims 0 and credits nothing twice. The message below
-           still reports the spin's own win amount. */
-        var paid497 = amt;
-        if (curSpinId497 && window.__bn497) { try { paid497 = window.__bn497.claimSettle(curSpinId497, amt, st, czIsFree("slo")); } catch (e) {} }
-        curSpinId497 = null;
-        czCreditBet("slo", paid497, st);
-        if (amt >= st * 10) { sfx("bigwin"); celebrate(); } else sfx("win");
-        render();
-        msg("当たり！ +" + (amt - st) + czUnit("slo"));
-      });
-      function gamblePick(pick) {
-        if (phase !== "gamble" || !gambleArm || gambleBusy) return;
-        gambleBusy = true; gambleCard = null; gResultPick = pick;
-        render();
-        sfx("flip");
-        /* BN-497: the gamble card is drawn by SlotCoreV2 from the
-           casino-cards stream; the legacy shuffled deck's [0]
-           stays as the fallback while the core is absent. */
-        var coreCard497 = null;
-        if (!riggedCard && window.__bn497) { try { coreCard497 = window.__bn497.drawGambleWith(czRngCards); } catch (e) {} }
-        var drawn = riggedCard || coreCard497 || newDeck()[0];
-        riggedCard = null;
-        setTimeout(function () {
-          gambleCard = drawn;
-          var col = sloGambleColor(drawn);
-          gambleArm = false; gambleBusy = false;
-          if (sloGambleResolve(pendingWin, pick, col) > 0) {
-            var from = pendingWin;
-            pendingWin = pendingWin * 2;
-            sfx("win");
-            displayedWin = from;
-            showWinAmount(pendingWin, true);
-            render();
-            flipWinCoin();
-            msg("ダブルアップ成功！");
-          } else {
-            /* Hold the result (drawn card + pick + 0 コイン) on screen
-               until the player returns to betting, instead of
-               wiping the card the moment the call resolves. */
-            /* BN-497: a lost gamble records its spinId in the
-               BN-484 ledger with ret 0 (the same key a collect
-               would have claimed), so the loss is on the ledger
-               exactly once and the spin can never settle again. */
-            if (curSpinId497 && window.__bn497) { try { window.__bn497.recordGambleLoss(curSpinId497, stake, czIsFree("slo")); } catch (e) {} }
-            curSpinId497 = null;
-            pendingWin = 0; winInfo = null; phase = "bet"; stake = 0;
-            displayedWin = 0;
-            gResult = { pick: pick, card: drawn };
-            sfx("lose");
-            render();
-            msg("はずれて当選金を失いました");
-          }
-        }, 430);
-      }
-      redBtn.addEventListener("click", function () { gamblePick("red"); });
-      blackBtn.addEventListener("click", function () { gamblePick("black"); });
-      Array.prototype.forEach.call(linesEl.querySelectorAll(".cz-betbtn"), function (btn) {
-        btn.addEventListener("click", function () {
-          if (phase !== "bet") return;
-          lineSel = +btn.getAttribute("data-lines"); sfx("chip"); render();
-        });
-      });
-      wireBet({ row: row, isOpen: function () { return phase === "bet"; }, setSel: function (v) { betSel = v; }, render: render, getBal: function () { return czBal("slo"); } });
-      window.addEventListener("resize", function () { paintWinLayer(); });
-      stripEls.forEach(function (el, r) { posOff[r] = SLO_STRIPS[r].length + posIdx[r]; });
-      buildStrips();
-      /* Apply a restored round: reels already sit on the saved
-         stops (posIdx was set before buildStrips). A restored
-         gamble keeps its exact pending win; a restored mid-spin
-         resolves from its stops into the gamble phase on a win. */
-      if (restored) {
-        stake = restored.stake; perLine = restored.perLine || betSel;
-        var ev0 = sloEval(posIdx, lineSel, perLine);
-        if (restored.phase === "gamble") {
-          phase = "gamble"; pendingWin = restored.pendingWin; winInfo = ev0.total > 0 ? ev0 : null;
-          displayedWin = pendingWin;
-          msg("つづきから再開しました。当選金はそのまま残っています");
-        } else if (ev0.total > 0) {
-          phase = "gamble"; pendingWin = ev0.total; winInfo = ev0;
-          displayedWin = pendingWin;
-          msg("つづきから再開しました。当選金はそのまま残っています");
-        } else { phase = "bet"; stake = 0; }
-      }
-      render();
-      if (restored && phase === "gamble") msg("つづきから再開しました。当選金はそのまま残っています");
-      window.__slots = { enter: function () { render(); } };
-      bootGuard(view, render);
-      window.__czRigSlots = function (stops) { if (window.__arcadeRig !== true) return; riggedStops = stops; };
-      window.__czRigSlotsCard = function (card) { if (window.__arcadeRig !== true) return; riggedCard = card; };
-    })();
 
     /* ================= BACCARAT (punto banco) =================
        Formal third-card rules. Card values: A=1, 2–9 face, 10/J/Q/K=0;
@@ -39403,7 +38610,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
        registry, so a title played on another device counts here
        even when this build shows no tile for it. Utility views
        (points shop / ranking) are not titles and are excluded. */
-    var CANONICAL_TITLES = ["chess", "mahjong", "reversi", "connect4", "gomoku", "checkers", "shogi", "rubik", "mines", "g2048", "memory", "sudoku", "cubefall", "snake", "breakout", "mole", "simon", "flappy", "shooter", "billiards", "blackjack", "roulette", "slots", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "pachinko", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "retro", "hairline", "langquiz", "gquiz", "pitchquiz", "library", "fishing", "board", "pcbfarm", "kartgp"];
+    var CANONICAL_TITLES = ["chess", "mahjong", "reversi", "connect4", "gomoku", "checkers", "shogi", "rubik", "mines", "g2048", "memory", "sudoku", "cubefall", "snake", "breakout", "mole", "simon", "flappy", "shooter", "billiards", "blackjack", "roulette", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "retro", "hairline", "langquiz", "gquiz", "pitchquiz", "library", "fishing", "board", "pcbfarm", "kartgp"];
     // Self-healing (builder #6, 12.11a): any tile actually present in this
     // build's grid joins the registry, so the denominator can never again
     // silently lag the grid the way it did when the Phase-8 titles shipped
@@ -42964,7 +42171,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     billiards: { min: 5, basis: "estimate", earn: "fixed" },
     blackjack: { min: 1, basis: "estimate", earn: "stake" },
     roulette: { min: 1, basis: "estimate", earn: "stake" },
-    slots: { min: 0.5, basis: "estimate", earn: "stake" },
     baccarat: { min: 1, basis: "estimate", earn: "stake" },
     videopoker: { min: 1, basis: "estimate", earn: "stake" },
     holdem: { min: 3, basis: "estimate", earn: "stake" },
@@ -42973,7 +42179,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     sicbo: { min: 1, basis: "estimate", earn: "stake" },
     bigsix: { min: 1, basis: "estimate", earn: "stake" },
     lottery: { min: 0.5, basis: "estimate", earn: "stake" },
-    pachinko: { min: 5, basis: "estimate", earn: "stake" },
     keiba: { min: 3, basis: "estimate", earn: "stake" },
     keirin: { min: 3, basis: "estimate", earn: "stake" },
     kyotei: { min: 3, basis: "estimate", earn: "stake" },
@@ -43010,7 +42215,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     { id: "frame", name: "ランク名札フレーム" },
     { id: "cardback", name: "トランプ（カード）デザイン" },
     { id: "roulette", name: "ルーレットテーマ" },
-    { id: "slots", name: "スロットテーマ" },
     { id: "avatar", name: "プロフィール画像（アバター）" },
     { id: "cover", name: "プロフィール背景" },
     { id: "pframe", name: "プロフィールフレーム" },
@@ -43071,8 +42275,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     { id: "card-penrose", cat: "cardback", name: "ペンローズ", price: 1800, desc: "ペンローズ・タイリングを銅と金で描いたカードの背面" },
     { id: "rou-royal", cat: "roulette", name: "ロイヤルクリムゾン", price: 2000, desc: "ルーレットのホイールが深紅と金の王室仕様になる" },
     { id: "rou-noir", cat: "roulette", name: "ノワール", price: 2800, desc: "ルーレットのホイールが黒と銀のモノクロ仕様になる" },
-    { id: "slo-neon", cat: "slots", name: "ネオンカジノ", price: 2000, desc: "スロットの筐体とリールが暗闇でネオンに光る" },
-    { id: "slo-sakura", cat: "slots", name: "桜まつり", price: 3200, desc: "スロットの筐体が桜色になり絵柄が祭りの装いになる" },
     { id: "av-mj-ton", cat: "avatar", name: "麻雀牌・東", price: 300 },
     { id: "av-mj-haku", cat: "avatar", name: "麻雀牌・白", price: 400 },
     { id: "av-mj-hatsu", cat: "avatar", name: "麻雀牌・発", price: 500 },
@@ -43127,7 +42329,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     { id: "gom-egg", cat: "gomoku", name: "目玉焼き石", price: 350, desc: "ネタ枠。五目ならべの白石が目玉焼きになります" },
     { id: "gom-glass", cat: "gomoku", name: "ガラス石", price: 500, desc: "五目ならべの石が半透明のガラスになります" },
     { id: "card-onigiri", cat: "cardback", name: "おにぎり", price: 450, desc: "ネタ枠。海苔を巻いたおにぎりのカード背面" },
-    { id: "slo-pudding", cat: "slots", name: "プリンプリン", price: 600, desc: "ネタ枠。パチスロの筐体がプリン色になります" },
     { id: "av-ot-sushi", cat: "avatar", name: "寿司の相棒", price: 400, desc: "ネタ枠。まぐろの寿司のアバター" },
     { id: "av-pool-8ball", cat: "avatar", name: "8ボールの相棒", price: 500, desc: "ネタ枠。ビリヤードの8番ボールが相棒になりました" },
     { id: "av-joke-pawnking", cat: "avatar", name: "王冠ポーン", price: 650, desc: "ネタ枠。王冠とサングラスで成り上がったチェスのポーン" },
@@ -43627,7 +42828,13 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
          markSynced only clears the dirty guards when the counter
          still matches, so a buy/stake/equip made while that push
          was in flight keeps its protection (audit P2, 2026-11-14). */
-      rev: typeof s.rev === "number" && isFinite(s.rev) ? s.rev | 0 : 0
+      rev: typeof s.rev === "number" && isFinite(s.rev) ? s.rev | 0 : 0,
+      /* COIN-SYNC (2026-12-16): balTs stamps the last balance change
+         (epoch ms); coinSyncSeen latches after the first cross-space
+         handoff merge. Additive fields for the Buzan hall coin sync
+         (COIN-SYNC.md §3/§4); other store readers ignore them. */
+      balTs: typeof s.balTs === "number" && isFinite(s.balTs) && s.balTs > 0 ? Math.floor(s.balTs) : 0,
+      coinSyncSeen: s.coinSyncSeen === true
     };
   }
   var store = load();
@@ -43646,7 +42853,51 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     lastNewMirror = m;
     try { localStorage.setItem(SHOP_NEW_KEY, m); } catch (e) {}
   }
-  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} mirrorNew(); }
+  /* COIN-SYNC (2026-12-16): balTs is re-stamped whenever save()
+     sees a balance different from the last saved one, so the stamp
+     always names the moment the balance last changed. */
+  var lastSavedBalance = store.balance;
+  function save() {
+    if (store.balance !== lastSavedBalance) { store.balTs = Date.now(); lastSavedBalance = store.balance; }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} mirrorNew();
+  }
+  /* COIN-SYNC intake (COIN-SYNC.md §4/§5): merge a ?coinsync=&cst=
+     handoff arriving from the Buzan hall space. Runs at store load,
+     inside this module, before any later module reads the store.
+     First handoff ever: keep the larger balance (MAX, once only).
+     After that: last-writer-wins by cst. Missing / malformed /
+     too-far-future stamps skip silently; the balance is never
+     zeroed or reset on any path. The params are scrubbed from the
+     URL afterwards (other params, e.g. ?game=, stay intact). */
+  (function coinSyncIntake() {
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { return; }
+    if (!params || (params.get("coinsync") === null && params.get("cst") === null)) return;
+    var csRaw = params.get("coinsync"), cstRaw = params.get("cst");
+    var bal = null, ts = null;
+    if (csRaw !== null && /^\d+$/.test(csRaw)) bal = parseInt(csRaw, 10);
+    if (cstRaw !== null && /^\d+$/.test(cstRaw)) ts = parseInt(cstRaw, 10);
+    var applied = false;
+    if (bal !== null && ts !== null && isFinite(bal) && isFinite(ts) && ts <= Date.now() + 86400000) {
+      if (!store.coinSyncSeen) {
+        if (bal > store.balance) store.balance = bal;
+        store.coinSyncSeen = true;
+        if (ts > (store.balTs || 0)) store.balTs = ts;
+        applied = true;
+      } else if (ts > (store.balTs || 0)) {
+        store.balance = bal;
+        store.balTs = ts;
+        applied = true;
+      }
+    }
+    try {
+      params.delete("coinsync");
+      params.delete("cst");
+      var qs = params.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    } catch (e) {}
+    if (applied) { lastSavedBalance = store.balance; save(); }
+  })();
   /* NEW-badge helpers: flagNew on acquisition (shop buy, gacha —
      which grants through buy — and the egg-hunt grant path);
      clearNew on any equip or unequip of the item. The badge
@@ -44223,11 +43474,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     if (rou) {
       if (store.equipped.roulette) rou.setAttribute("data-routheme", store.equipped.roulette);
       else rou.removeAttribute("data-routheme");
-    }
-    var slo = document.getElementById("slotsView");
-    if (slo) {
-      if (store.equipped.slots) slo.setAttribute("data-slotheme", store.equipped.slots);
-      else slo.removeAttribute("data-slotheme");
     }
     try { if (typeof window.__paintCardBacks === "function") window.__paintCardBacks(); } catch (e) {}
     /* Profile cosmetics (avatar / cover / pframe) ride the same
@@ -45031,7 +44277,6 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     { view: "holdemView", cats: ["cardback"] },
     { view: "casinowarView", cats: ["cardback"] },
     { view: "rouletteView", cats: ["roulette"] },
-    { view: "slotsView", cats: ["slots"] },
     { view: "gomokuView", cats: ["gomoku"] }
   ];
   var COIN_HTML = '<span class="coin" data-coin data-face="0" aria-hidden="true"><span class="coin-face"></span><span class="coin-spin"></span></span>';
@@ -48317,7 +47562,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
   "報告バグ修正：カートGP開始ボタンと麻雀ゴースト音声": __i9(3),
   "2026年11月18日の実機報告2件への修正です。まずカートGP。タイトル画面のカードが盤面（16:9）の高さに収まらず、内部スクロールの中に隠れて「レーススタート」ボタンの下端が画面外に出ていました。タイトルカードだけ高さ上限と内部スクロールを外し、余白を詰めて自然な高さ（227px）に収めました。あわせて、レース開始前は順位・ラップなどのレースHUDを一切表示しないようにしました（半透明のタイトル画面に透けて、文字が重なって読めなくなっていました）。レース中と結果表示の流れは変えていません。": __i9(4),
   "次に麻雀のゴースト音声です。麻雀アプリは画面を閉じてもCPUの手番タイマー（自動処理）が回り続け、鳴き声（チー・ポンなどの音声ファイル再生）に表示状態の確認が無く、効果音も再生のたびに音の仕組み自体を再開していたのが原因でした。そこで全タイトル共通の音声ガードを新設しました。ページが隠れる・閉じる時は全AudioContextを停止し、登録済みのメディアをすべて一時停止します。隠れている間の再生と再開は受け付けません。麻雀は画面が開いていない間は鳴き声を一切再生できず、画面を離れた時点で鳴き声と効果音を止めます。ターンテーブルのBGMも、ページが隠れている間はこのガードで止まります（ページを閉じる時の停止は従来どおりです）。": __i9(5),
-  "最後に詰将棋の手数ラベルです。BN-180のエンジン修正で早く詰むようになった3題を、問題の差し替えではなくラベル修正で実手数に合わせました（本人の決定）。ソルバーで再検証した結果、#5は2手→1手、#7は3手→1手（2手以内とだけ分かっていましたが、実際は1手で詰みました）、#8は3手→2手です。他の5題も含め、全8題が表示どおりの手数で正確に詰むことを確認しました。検証の数字です。専用プローブ15/15（スマホ幅390px・高さ844pxと660pxの両方でボタン全体が画面内に収まり、開始前はHUDが非表示、開始で表示に戻ること。音声ガードは隠し状態の再現・麻雀画面の開閉ゲート・実対局を途中で離れて12秒間ゴースト音声ゼロ、まで）。カートGP専用19/19、ボット検証26/26、ブロック検査71件失敗0。": __i9(6),
+  "最後に詰将棋の手数ラベルです。BN-180のエンジン修正で早く詰むようになった3題を、問題の差し替えではなくラベル修正で実手数に合わせました（開発者の決定）。ソルバーで再検証した結果、#5は2手→1手、#7は3手→1手（2手以内とだけ分かっていましたが、実際は1手で詰みました）、#8は3手→2手です。他の5題も含め、全8題が表示どおりの手数で正確に詰むことを確認しました。検証の数字です。専用プローブ15/15（スマホ幅390px・高さ844pxと660pxの両方でボタン全体が画面内に収まり、開始前はHUDが非表示、開始で表示に戻ること。音声ガードは隠し状態の再現・麻雀画面の開閉ゲート・実対局を途中で離れて12秒間ゴースト音声ゼロ、まで）。カートGP専用19/19、ボット検証26/26、ブロック検査71件失敗0。": __i9(6),
   /* ---------- Bot verification build note BN-180 (2026-11-17) ---------- */
   "ボット検証と潜在バグ修正": __i9(7),
   "拡張プログラムの最終段階は、ボットによる実プレイ検証と、そこで見つかった潜在バグの修理です。最初はカジノ系の共有チップ台の「リベット（前回と同じ賭けを繰り返す）」です。この機能は台の側に実装そのものがなく、呼ぶ側の3ゲーム（シックボー、カジノウォー、ビッグシックス）のボタンも常時無効のまま置かれていて、二重に死んでいました。台が直近の賭け配置を覚えるようにし、残高と置ける場所をすべて事前に点検してから一括で置き直す方式で実装しました。置けない場合は何も置かず、途中で失敗したら全部戻します。3ゲームとも実プレイで、精算後にリベットを押して同じ配置が戻ることを確認しました。": __i9(8),
@@ -48425,7 +47670,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
   /* ---------- Brain-view display repair (BN-177, 2026-11-17) ---------- */
   "脳ビューの表示修理：3Dは上へ、2Dは文字なしに": __i9(104),
   "実機の報告から直した表示修理です。脳ビューでは、見出し・切替ボタン・今日のシナプスウォークの札・データの注記が、キャンバスの上に全部積み上がっていて、スマホでは脳が画面の一番下の細い帯に押し込まれていました。札と注記はキャンバスの下へ移し、スマホでは殻の切替（半透明／不透明／なし）とシナプスウォークのボタンを同じ行にまとめました。脳は画面の上の方から大きく見えるようになり、キャンバスの中のドラッグは今まで通り脳を回します（回転の作法はルービックキューブと共通）。キャンバスの外のスワイプでは画面がスクロールするのも従来どおりです。": __i9(105),
-  "2Dグラフでは、つながりの多い項目のタイトルを点の上に文字で重ねて描いていましたが、1,551件では文字同士が重なって読めませんでした。本人の「要らない」の一言で、項目ごとのタイトル文字は全廃しました。残るのは点とつながりの線、棚ごとの名前（扇形の区切りラベル）だけです。項目のタイトルは、選んだときに開く記事パネルと、ホバーの吹き出し（1件だけ）で見られます。": __i9(106),
+  "2Dグラフでは、つながりの多い項目のタイトルを点の上に文字で重ねて描いていましたが、1,551件では文字同士が重なって読めませんでした。開発者の指示で、項目ごとのタイトル文字は全廃しました。残るのは点とつながりの線、棚ごとの名前（扇形の区切りラベル）だけです。項目のタイトルは、選んだときに開く記事パネルと、ホバーの吹き出し（1件だけ）で見られます。": __i9(106),
   "検証：390×844で実測しました。ステージ（キャンバス）は画面の265px目から始まり（高さ447px）、ドラッグで脳の向き（ヨー）が0.550→1.364と指に追随しました。2Dグラフはリング配置・力学配置とも項目タイトル表示が0件（ズーム2.30倍でも0件）で、棚ラベル16件は維持。専用プローブ15/15、脳プローブ28/28、言語ゲート17/17、スクリプト検査は70件すべて通過。棚リスト（1,551行）の表示も壊れていません。": __i9(107),
   /* ---------- Wave 3 extras (BN-176, 2026-11-17) ---------- */
   "スリープタイマー＆聴取記録": __i9(108),
@@ -54104,7 +53349,7 @@ PATTERNS.push(
        is only for the impossible case that module 19 did not run. */
     var TITLES = (window.__canonicalTitles && window.__canonicalTitles.length)
       ? window.__canonicalTitles.slice()
-      : ["chess", "mahjong", "reversi", "connect4", "gomoku", "checkers", "shogi", "rubik", "mines", "g2048", "memory", "sudoku", "cubefall", "snake", "breakout", "mole", "simon", "flappy", "shooter", "billiards", "blackjack", "roulette", "slots", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "pachinko", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "retro", "hairline", "langquiz", "gquiz", "pitchquiz", "library", "fishing", "board", "turntable", "pcbfarm", "kartgp"];
+      : ["chess", "mahjong", "reversi", "connect4", "gomoku", "checkers", "shogi", "rubik", "mines", "g2048", "memory", "sudoku", "cubefall", "snake", "breakout", "mole", "simon", "flappy", "shooter", "billiards", "blackjack", "roulette", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "retro", "hairline", "langquiz", "gquiz", "pitchquiz", "library", "fishing", "board", "turntable", "pcbfarm", "kartgp"];
     var titlesPlayed = 0, titlesTotal = TITLES.length;
     function titlesNow() {
       var c = {};
@@ -54684,7 +53929,7 @@ PATTERNS.push(
     function notesAdd(shelfName, item) { for (var ni = 0; ni < NOTES.length; ni++) if (NOTES[ni].shelf === shelfName) { NOTES[ni].items.push(item); return; } NOTES.push({ shelf: shelfName, items: [item] }); }
     notesAdd("仕組みと同期", { t: "コイン経済の不変条件", b: ["コインには「残高」と「累計」の2つの帳簿があります。残高はショップで使えば減りますが、累計は増える一方で絶対に減りません。ランクとランキングは累計で決まるので、買い物をしても順位が下がることはありません。", "稼ぎ方には上限の設計があります（1回の換算上限など）。ギャンブルで増えるのはコインベットの配当だけで、教育モードを使った対局はコインが増えも減りもしません（合法手表示のような軽いガイドは対象外です）。この「不変条件」を先に決めてから各ゲームを作っているので、どのタイトルで遊んでも経済が壊れないのです。"] });
     notesAdd("仕組みと同期", { t: "教育モードのラッチ設計", b: ["教育モード（おすすめ手・評価・相手の狙いといった教材機能）を使った対局は、コインが増えも減りもしません。この判定は「ラッチ」という仕組みで、対局中に一度でも教育モードを使ったら、その対局が終わるまで旗が立ったままになります。旗は進行中の保存データ（ラン保存）に一緒に記録されるので、途中で閉じて再開しても判定はそのままです。", "新しい対局を始めると旗は下ります。チェスで生まれたこの設計は、リバーシ・四目並べ・五目並べ・ビリヤード・麻雀まで、全ての対戦タイトルで共通です。人同士のマルチプレイでは、そもそも教育モード自体が使えません。", "逆に、合法手表示のような軽いガイドは旗を立てません。リバーシや四目並べの合法手は常時表示になっていて、見て勝ってもコインは通常どおり入ります。ビリヤードのエイムガイドは、あのゲームでは教育モードそのものなので旗が立ちます。"] });
-    notesAdd("仕組みと同期", { t: "GitHub版のホストゲーティング", b: ["ARCADEには、アプリ内版とGitHub Pages版の2つの顔があります。開かれた場所（ホスト）をプログラムが判定して、GitHub版ではレトロゲームの棚そのものが表示されません。", "理由は権利への配慮です。レトロゲームのデータは、所有者本人のライブラリから読み込む前提のもので、公開版に含めて配ることはしません。Googleドライブの鍵も公開版には一切含まれず、ドライブを使う機能は公開版では無効になります。"] });
+    notesAdd("仕組みと同期", { t: "GitHub版のホストゲーティング", b: ["ARCADEには、アプリ内版とGitHub Pages版の2つの顔があります。開かれた場所（ホスト）をプログラムが判定して、GitHub版ではレトロゲームの棚そのものが表示されません。", "理由は権利への配慮です。レトロゲームのデータは、所有者のライブラリから読み込む前提のもので、公開版に含めて配ることはしません。Googleドライブの鍵も公開版には一切含まれず、ドライブを使う機能は公開版では無効になります。"] });
     notesAdd("カジノの数学", { t: "パチスロの内部抽選とリール制御", b: ["パチスロは、まず内部抽選で当たり・はずれを決め、その結果に合うようにリールを止める「先に抽選、後で制御」の本物方式です。リールは固定の図柄の帯（ストリップ）で、毎回同じ並びで回るため、狙った図柄の位置を覚える目押しが本当に効きます。", "当たりが決まっているスピンでは、当たり図柄が少し引き込まれて止まります。はずれのスピンでは、どんなに上手く押しても揃わないよう制御が避けます。ペカッと光る告知ランプは当たりのスピンでだけ点くので、光ったら本物です。還元率91.0%は、この制御込みで全通りを列挙して検証した値です。"] });
     notesAdd("仕組みと同期", { t: "Phase 8の仕上げ：乱数・検証・全言語化", b: ["ギャンブルの抽選は、シード付き乱数（mulberry32＋FNVハッシュ）に置き換えました。ゲームごとに名前付きの乱数列を持ち、同じシードでは同じ結果列が再現できます。検証用の細工フック（リグ）は、専用フラグが立っていない限り何もしないよう封印しました。フラグなしでは仕込んだシャッフルが無視され、フラグありでは仕込んだ通りの手が配られることまで、実際に配って確かめています。", "フリーベットは全17ギャンブルタイトルで、実際にお金を賭ける操作をしてもポイントの保存データが1バイトも変わらないことを自動検証しました（27項目すべて合格）。言語面では、英語表示で日本語が漏れる箇所を全画面で洗い出し、検出243件から「固有名詞とロゴだけ」の29件まで減らしました。制作ノートの本文も、棚ごとに辞書登録して翻訳が届くようにし始めています。"] });
     notesAdd("演出とアニメーション", { t: "ホバー演出はJavaScriptで駆動する", b: ["ロビーのタイルの動きは、CSSのホバー判定ではなく、ポインターの出入りをJavaScriptで直接拾って駆動しています。iPadのトラックパッドのような細いポインターではCSSのホバーが拾えないことがあり、「カーソルを合わせたのに動かない」という問題が起きるためです。", "動きの中身はタイルごとに全部違います。モグラは穴から出入りし、チェスは駒が切り替わり、麻雀の牌は裏返ります。汎用の「跳ねる・大きくなる」で済ませず、そのゲームの遊びそのものを小さく再演するのがARCADEの決まりです。"] });
@@ -54723,7 +53968,7 @@ PATTERNS.push(
     notesAdd("拡張と暮らし", { t: "ゲーム内テーマパネル", b: ["各ゲームの画面から、そのゲームの見た目をその場で変えられるようになりました。麻雀なら牌の背・牌の体・リーチ棒・フェルト、チェスなら盤、トランプを使うゲームならカードの背、ルーレットとスロットと五目ならべも、それぞれのテーマです。各ゲームの上部にある「テーマ」ボタンから開きます。", "中身はコインショップとまったく同じカタログ・同じ所持品・同じ残高です。買えばその場で残高から引かれ、装備すればゲームは再起動なしで即座に描き替わります。ガチャ限定と卵ハント限定は、ここでも買えず、ロック表示のままです。ロビーやプロフィールの見た目は、これまで通りショップとプロフィールで扱います。"] });
     notesAdd("拡張と暮らし", { t: "麻雀の戦績は、対局画面の中でも見られる", b: ["プロフィールにあった麻雀のグラフ（順位分布・和了の種別・直近の結果・プレイスタイルのレーダー）を、麻雀の画面の上の「戦績」ボタンからも開けるようにしました。対局の合間に、プロフィールへ戻らずに自分の数字を眺められます。", "中身はプロフィールとまったく同じ計算・同じ記録を使っているので、数字は両方で一致します。記録がない項目は、ここでも「記録なし（記録は今回から始まります）」と正直に出ます。新しい保存データは作っていません。"] });
     notesAdd("拡張と暮らし", { t: "ロビーのコイン落下", b: ["ロビーを開いていると、ときどき真鍮のEXTRA LIFEコインが背景をゆっくり落ちてきます。タップすると+1コイン。獲得は通常の稼ぎと同じ経路を通るので、残高と累計が一緒に増え、同期にも載ります。", "落ちるのは45〜90秒に1枚ほど、同時に3枚まで。タップできるのはコインだけで、後ろのタイルはそのまま押せます。「動きを減らす」設定では、コイン自体が出ません。連打ボーナスのような仕掛けは付けていない、ただの空気です。", "（2026-11-20 BN-225で作り替え：雨のテーマを外し、落下イベントと統合しました。下の「コイン落下」ノートが現在の仕様です。当時の頻度の記述は現行と異なります。）"] });
-    notesAdd("拡張と暮らし", { t: "コイン落下", b: ["ロビーの落下コインを、ランダムイベントとして作り替えました。本人の言葉どおり、雨という感じは全部外してあります。雲も天気も季節の見た目も予報も虹もなし。名前も全言語で中立な「コイン落下」に変え、雨を連想させる旧名は辞書・獲得ラベル・ノートの題から残らず消しました。残したのは、ただただコインが降ってくる感じだけです。", "遊びは3つの顔を持ちます。(1)イベント：ロビーを開いていると、予測できない間隔（75〜210秒の抽選）で30秒間の落下が始まります。タップでも、押さえたままなぞるドラッグでもキャッチでき、1枚ごとに通常の獲得経路で+1。1回のイベントで稼げる上限は30枚で、上限に達すると残りのコインは観賞用に変わり、それ以上は増えません。(2)ロビーの環境落下：イベントの合間に、ときどき1枚だけ落ちてきて同じように拾えます（14〜26秒間隔・同時1枚まで）。(3)アイドル／ローディング：起動演出の間と、45秒間操作がないとき、コインがゆっくり降り続けますが、こちらは観賞専用で触っても何も増えません。", "ドーパミン設計として入れたもの：イベントがいつ始まるか分からない待ち時間（間隔は毎回抽選で、予告なしに始まります）、触れた瞬間に即キャッチ・即獲得という低摩擦の報酬、上限までの残りが見えるカウント表示。オッズや支払いの数字は一切いじっていません（1枚=+1、上限30は従来の「1セッション30」の家の線と同じ）。リアル感として追加したもの：重力で加速する落下と終端速度、小さく跳ねて床に落ち着く着地バウンド、落下中のコインの回転（表裏が入れ替わる3Dっぽい回転）、キャッチ時のポップと金色のきらめき、そして澄んだコイン音——連続キャッチで半音ずつ音程が上がります（上がるのは音だけで、支払いは変わりません）。", "検証の数字です。新規プローブ probe-bn225 で、イベント発生→落下→タップ／ドラッグの両方でキャッチ→残高と累計が正確に増えること、上限到達後に追加獲得が止まること、英語表示でバナーが「Coin Fall」になり日本語0件・雨の呼称0件であること、ロビーの単発落下が拾えること、アイドル落下が観賞専用（タップしても増えない）ことを確認し、ページエラー0でした。既存の probe89 のコイン数えチェック（9a）は、自然落下と強制発生が重なると数え違いを起こす位相依存の揺れが知られていましたが、強制発生フックが既存の環境コインを先に片付ける契約に変えたことで根本から解消し、9a〜9d は安定して合格するようになりました。"] });
+    notesAdd("拡張と暮らし", { t: "コイン落下", b: ["ロビーの落下コインを、ランダムイベントとして作り替えました。開発者の指示どおり、雨という感じは全部外してあります。雲も天気も季節の見た目も予報も虹もなし。名前も全言語で中立な「コイン落下」に変え、雨を連想させる旧名は辞書・獲得ラベル・ノートの題から残らず消しました。残したのは、ただただコインが降ってくる感じだけです。", "遊びは3つの顔を持ちます。(1)イベント：ロビーを開いていると、予測できない間隔（75〜210秒の抽選）で30秒間の落下が始まります。タップでも、押さえたままなぞるドラッグでもキャッチでき、1枚ごとに通常の獲得経路で+1。1回のイベントで稼げる上限は30枚で、上限に達すると残りのコインは観賞用に変わり、それ以上は増えません。(2)ロビーの環境落下：イベントの合間に、ときどき1枚だけ落ちてきて同じように拾えます（14〜26秒間隔・同時1枚まで）。(3)アイドル／ローディング：起動演出の間と、45秒間操作がないとき、コインがゆっくり降り続けますが、こちらは観賞専用で触っても何も増えません。", "ドーパミン設計として入れたもの：イベントがいつ始まるか分からない待ち時間（間隔は毎回抽選で、予告なしに始まります）、触れた瞬間に即キャッチ・即獲得という低摩擦の報酬、上限までの残りが見えるカウント表示。オッズや支払いの数字は一切いじっていません（1枚=+1、上限30は従来の「1セッション30」の家の線と同じ）。リアル感として追加したもの：重力で加速する落下と終端速度、小さく跳ねて床に落ち着く着地バウンド、落下中のコインの回転（表裏が入れ替わる3Dっぽい回転）、キャッチ時のポップと金色のきらめき、そして澄んだコイン音——連続キャッチで半音ずつ音程が上がります（上がるのは音だけで、支払いは変わりません）。", "検証の数字です。新規プローブ probe-bn225 で、イベント発生→落下→タップ／ドラッグの両方でキャッチ→残高と累計が正確に増えること、上限到達後に追加獲得が止まること、英語表示でバナーが「Coin Fall」になり日本語0件・雨の呼称0件であること、ロビーの単発落下が拾えること、アイドル落下が観賞専用（タップしても増えない）ことを確認し、ページエラー0でした。既存の probe89 のコイン数えチェック（9a）は、自然落下と強制発生が重なると数え違いを起こす位相依存の揺れが知られていましたが、強制発生フックが既存の環境コインを先に片付ける契約に変えたことで根本から解消し、9a〜9d は安定して合格するようになりました。"] });
     notesAdd("拡張と暮らし", { t: "並べ替えドラッグの修理", b: [
     "ロビーの並べ替えで、ドラッグ中のタイルが指についてこない問題を直しました。原因は、編集モードの「ゆれ」アニメーションが変形（transform）を上書きしていて、ドラッグ側の移動指定が画面に出ていなかったことです。つかんでいる間は、ゆれと移動のなめらかさ補正を止め、タイルを影と金の枠で持ち上げ、まわりのタイルは少し暗くして、空いた場所（＝落とす位置）がひと目で分かるようにしました。",
     "終わり方も増えました。並べ替え中は、タイル以外の場所（背景や見出し、案内バーの「完了」以外の部分）をタップしても、「完了」を押したのと同じように並べ替えを終えられます。順番は落とすたびに保存されているので、外タップで終わっても並びはそのまま残ります。"
@@ -54834,11 +54079,11 @@ PATTERNS.push(
     notesAdd("ゲームごとの制作メモ", { t: "基盤ファーム拡張：13の新システム", b: ["基盤ファームに、拡張プログラム第1波として13の新システムを一括で入れました。顔が変わる順に並べると——はんだ品質、オーバークロック、静電気イベント、リフロー炉ウェーブ、不良品と修理、多層基板、部品の合成、注文ラッシュ、電源が不安定な日、全区画同時完成チャレンジ、ライバル工場、基板スキン、真空管です。既存の芯（完成の瞬間の窓、変異、BOM納品、1日30コイン上限）は一切変えていません。", "腕試しの層を2段にしました。完成品を押し続けるとはんだゲージの針が進み、緑の帯（72〜92%）で離せば「はんだ完璧」で収穫スコア1.5倍、外側の帯は良好で1.25倍。ただのタップは従来どおり通常収穫なので、今までの遊び方は壊れていません。パーフェクトを5回連続で決めると電圧メーターが満ち、10秒間オーバークロック（成長2倍）がかかります。静電気は帯電から8秒以内にタップでアース（成功で+1）、失敗すると部品が不良品になります。不良品（完成時の5%でも発生）は修理ミニゲームで救済でき、リングが緑の帯にあるうちの再タップで成功、外すとスクラップです。", "1日の中にも波を作りました。リフロー炉の波（35〜55秒ごと）が育成中の部品を列ごとに一斉完成させ、残り30秒には報酬1.5倍の駆け込み注文が滑り込みます。約3割の日は「電源が不安定な日」で、電圧低下（成長0.45倍・5秒）とサージ（成長1.6倍・4秒）が交互に来ます。ライバル工場とは目標60への到達競争で、先に届けば+15。全区画を同時に完成させるチャレンジは+10です。リワークコーナーではコモン2つをレア1つに合成でき、真空管（価値6・温かい光と専用の音）は1日の途中に25秒だけ入荷する期間限定部品として図鑑の19種目に加わりました。", "検証の数字です。Wave 1専用プローブ31/31（はんだ倍率の正確な金額、オーバークロックの発動と消費、静電気のアースと放電、修理の成功とスクラップ、リフロー波の一斉完成、駆け込み注文、電源倍率、ライバル勝利の+15、全区画同時完成の+10、合成の消費と生成、レイヤー拡張とリロード存続、スキン解放と適用、真空管の窓と注文除外、英語残留ゼロ）。既存の基盤ファームプローブも29/29のまま（タイトル分母47を維持）、言語ゲート17/17、ブロック検査70件失敗0。全体スモークは既知の位相依存1件（ロビーのコイン雨——強制スポーンと自然発生が重なると落ちる既知のフレークで、本ラウンドではロビー側に触れていない）を除き全スイート期待どおり。基板（オーバークロック表示）・英語の図鑑・黒基板のスキン選択・真空管・レイヤー上昇の結果画面、計5点のスクリーンショットを目視確認しました。"], rel: ["基盤ファーム：部品を育てる小さな工場"] });
     notesAdd("ゲームごとの制作メモ", { t: "対戦・パズル拡張 第2波：14のバリアント", b: ["拡張プログラム第2波として、対戦7タイトルとパズル7タイトルに、計14のバリアント（ルールの違いや新しいモード）を入れました。新タイトルは増やしていません（全47タイトルのまま）で、各ゲームの中に選択肢として溶け込ませています。対戦側は、チェスのパズルラッシュと駒落ち、将棋の日替わり詰将棋と駒落ち、チェッカーの国際式10×10盤、五目並べの連珠ルール、リバーシのコーナーレースと盤面サイズ変更、四目並べのポップアウト、麻雀の三麻（三人打ち）の遊び方ガイドと日替わり配牌チャレンジ。パズル側は、キラー数独、推理だけで解けるノーギスのマインスイーパー、メモリーのラダー制、2048の特殊タイル、ルービックキューブの日替わりスクランブル、一般クイズの連勝リーグです。", "対戦側の芯は「本物のルール」です。連珠ルールは先手（黒）だけに禁手（長連・四四・三三）を課し、勝ちはちょうど5つだけ。チェッカー国際式は駒20個ずつ、後ろ方向の取りも可、キングは斜めに何マスでも飛び、取れる数が一番多い取り方が義務——という国際ルールを、盤のエンジンごと差し替えて実装しました。詰将棋は、プログラムで「規定の手数で詰み、それより短くは詰まない」ことまで確かめた8題を日替わりで出題します。チェスのパズルラッシュは、ドリル用の詰め問題397題を3分・ミス3回までの形式にしたもので、登録手順と違う手でも即詰めなら正解です。駒落ちはチェスが5段階（ナイトからクイーン＋ルークまで）、将棋が二枚落ち（飛車＋角）・四枚落ち・六枚落ちです。", "パズル側の芯は「生成した瞬間に正しさを保証する」ことです。キラー数独のケージ（太線の囲み）は、合計・ケージ内の数字の重複なし・解が1つだけ、を生成時にすべて検証しています。ノーギスのマインスイーパーは、初手のマスから「1マスの手がかりだけの規則」と「部分集合の規則」だけで最後まで解き切れる盤だけを採用し、解けない盤は作り直します。2048の特殊タイルは、合体で数が倍になる×2タイルと、3手のあいだ動かせないロックタイル。メモリーのラダーは4→6→8→10→12ペアと段が上がり、1ラウンドでミス3回までです。日替わり系（詰将棋・配牌・スクランブル）と連勝ボーナスは、すべて1日1回か一度きりの上限つきで、コイン経済の枠からはみ出さないようにしています。", "検証の数字です。Wave 2専用プローブ25/25（禁手の判定、駒落ちの駒数、詰将棋の解の検証、国際式の最大取得、ポップアウトの落下、ラダーの配布枚数、ノーギス盤の解検証、特殊タイルの出現とロックの減算、ケージの合計と一意性、連勝の表示、日替わりスクランブルの決定性、ページエラー0）。アルゴリズム単体では、チェッカー国際式13/13、詰将棋8題すべてが規定手数ちょうどで詰み、パズルラッシュの抽出80題すべてで登録手順が合法手のまま詰みに到達、シャンテン数計算14/14、キラー数独の生成（通常はヒント6個まで到達・解は一意）、ノーギス盤の受入テスト（通常40/40、高難度15/15）。言語ゲート17/17、ブロック検査70件失敗0。全体スモークは、既知の位相依存1件（ロビーのコイン雨——強制スポーンと自然発生が重なると落ちる既知のフレークで、本ラウンドではロビー側に触れていない）を除き全スイート期待どおり。スクリーンショット8点（国際式チェッカー、キラー数独、将棋の対戦画面と詰将棋、チェスのラッシュ、メモリーのラダー、2048の特殊タイル、コーナーレースの10×10盤）を目視確認しました。"], rel: ["五目並べ：脅威を読むAI", "麻雀・プライベート対局とベット精算"] });
     notesAdd("ゲームごとの制作メモ", { t: "第3波：音量4分割と12の追加要素", b: ["拡張プログラム第3波です。まず音量を4分割しました。これまで全体の音量しかなかった設定に、マスターの下にBGM／効果音／ボイス／環境音の4つのバス（音の通り道）を追加し、バスごとにスライダーで調整できるようにしました。効き方は「バスの音量×マスターの音量」で、設定はこの端末にだけ保存されます。既存の音はすべてバスを通ります。BGMエンジンとターンテーブルはBGMバスへ、ゲームの効果音は効果音バスへ（従来の接続先そのものが効果音バスになる互換方式なので、呼び出し側の変更は不要でした）。スライダーを動かすとリロードなしでその場で効きます。ボイスと環境音は、受け口となるゲイン段とスライダーとAPIを用意した段階で、対応する音が出る場面で効きます。", "アクション系の追加は6つです。釣りに夜モード（光る夜の魚12種・昼とは別の夜図鑑・コイン計算は昼と全く同じ・昼の魚影は実際の時刻で色が変化）。ビリヤードにトリックショット（決められた配置の課題5つ、練習用でコインなし）。スネークにワープポータル（対になった2つの輪を行き来）。ブロック崩しに5レベルごとのボス面（体力つき・命中+15点・撃破+250点）。シューターに面クリアごとのウェポン強化3択（連射／拡散／貫通／シールド、上限つき、その対局の間だけ）。CUBEFALLに「今日のシード」（日付から決まる固定シードで、その日は全員が同じ並び）。どれも新タイトルではなく既存タイトルの中の要素で、カタログは47タイトルのままです。", "学習系とターンテーブルの追加も6つです。基板ボードに組立タイムアタック（部品を標準順にタップ、ミスで+3秒、その日の初クリアでボードごとに+15コイン）。脳ビューに「今日のシナプスウォーク」（日替わりで決まる開始点から本物のつながりをたどる散歩、その日の初完了で+20コイン）。制作メモに確認クイズ（本文の一部からタイトルを当てる、その日の初正解で+15コイン）。ターンテーブルには、スリープタイマー（10／20／30／60分、内蔵BGMとSpotify連携の両対応）、曲の切り替えをなめらかにするクロスフェード、聴取記録（再生回数と聴いた時間の集計、この端末のみ）を入れました。新しいコインの入り口は、すべて「1日1回」か「その対局だけ」の上限つきで、経済の枠からはみ出さないようにしています。", "検証の数字です。Wave 3専用プローブ36/36（音量バスの独立性はゲイン値レベルで確認：BGMバスを0にするとBGMのゲインだけが0になり効果音は残る、効果音バス25%で約0.25、設定の保存も確認。クロスフェード切替と聴取記録の計数、スリープタイマーのセットと解除、シューターの強化3択とレベル上昇、ポータルのオンと保存、ボスの体力20から19、トリックモードの開始、夜の釣果が夜図鑑に入り昼図鑑は不変、タイムアタックの+3秒ペナルティと初クリア+15、今日のシードの決定性、シナプスウォークの開始点とゴール、確認クイズの初正解+15と同日2回目の0、英語表示での新規パネルの残留0）。言語ゲート17/17、ブロック検査70件失敗0。全体スモークは、既知のフレーク2件（ロビーのコイン雨9a——単体実行でも再現する従来からの位相依存のもの、基盤ファームのタイミング依存1件——単体では29/29を2回確認）を除き、全スイートが期待どおりでした。途中で見つけた不具合1件（設定パネルに追加したバス説明文が既存の説明文と同じクラス名で、他の注入処理と衝突していた）は、その場で直して再検証済みです。スクリーンショット9点（ターンテーブルの新パネル、シューターの強化選択、ボス面、トリックショット、夜釣り、タイムアタック、今日のシナプスウォーク、確認クイズ、英語の設定パネル）を目視確認しました。"], rel: ["対戦・パズル拡張 第2波：14のバリアント", "基盤ファーム拡張：13の新システム"] });
-    notesAdd("ゲームごとの制作メモ", { t: "脳ビューの表示修理：3Dは上へ、2Dは文字なしに", b: ["実機の報告から直した表示修理です。脳ビューでは、見出し・切替ボタン・今日のシナプスウォークの札・データの注記が、キャンバスの上に全部積み上がっていて、スマホでは脳が画面の一番下の細い帯に押し込まれていました。札と注記はキャンバスの下へ移し、スマホでは殻の切替（半透明／不透明／なし）とシナプスウォークのボタンを同じ行にまとめました。脳は画面の上の方から大きく見えるようになり、キャンバスの中のドラッグは今まで通り脳を回します（回転の作法はルービックキューブと共通）。キャンバスの外のスワイプでは画面がスクロールするのも従来どおりです。", "2Dグラフでは、つながりの多い項目のタイトルを点の上に文字で重ねて描いていましたが、1,551件では文字同士が重なって読めませんでした。本人の「要らない」の一言で、項目ごとのタイトル文字は全廃しました。残るのは点とつながりの線、棚ごとの名前（扇形の区切りラベル）だけです。項目のタイトルは、選んだときに開く記事パネルと、ホバーの吹き出し（1件だけ）で見られます。", "検証：390×844で実測しました。ステージ（キャンバス）は画面の265px目から始まり（高さ447px）、ドラッグで脳の向き（ヨー）が0.550→1.364と指に追随しました。2Dグラフはリング配置・力学配置とも項目タイトル表示が0件（ズーム2.30倍でも0件）で、棚ラベル16件は維持。専用プローブ15/15、脳プローブ28/28、言語ゲート17/17、スクリプト検査は70件すべて通過。棚リスト（1,551行）の表示も壊れていません。"], rel: ["第3波：音量4分割と12の追加要素", "脳ビュー（知識の脳）の仕組み"] });
+    notesAdd("ゲームごとの制作メモ", { t: "脳ビューの表示修理：3Dは上へ、2Dは文字なしに", b: ["実機の報告から直した表示修理です。脳ビューでは、見出し・切替ボタン・今日のシナプスウォークの札・データの注記が、キャンバスの上に全部積み上がっていて、スマホでは脳が画面の一番下の細い帯に押し込まれていました。札と注記はキャンバスの下へ移し、スマホでは殻の切替（半透明／不透明／なし）とシナプスウォークのボタンを同じ行にまとめました。脳は画面の上の方から大きく見えるようになり、キャンバスの中のドラッグは今まで通り脳を回します（回転の作法はルービックキューブと共通）。キャンバスの外のスワイプでは画面がスクロールするのも従来どおりです。", "2Dグラフでは、つながりの多い項目のタイトルを点の上に文字で重ねて描いていましたが、1,551件では文字同士が重なって読めませんでした。開発者の指示で、項目ごとのタイトル文字は全廃しました。残るのは点とつながりの線、棚ごとの名前（扇形の区切りラベル）だけです。項目のタイトルは、選んだときに開く記事パネルと、ホバーの吹き出し（1件だけ）で見られます。", "検証：390×844で実測しました。ステージ（キャンバス）は画面の265px目から始まり（高さ447px）、ドラッグで脳の向き（ヨー）が0.550→1.364と指に追随しました。2Dグラフはリング配置・力学配置とも項目タイトル表示が0件（ズーム2.30倍でも0件）で、棚ラベル16件は維持。専用プローブ15/15、脳プローブ28/28、言語ゲート17/17、スクリプト検査は70件すべて通過。棚リスト（1,551行）の表示も壊れていません。"], rel: ["第3波：音量4分割と12の追加要素", "脳ビュー（知識の脳）の仕組み"] });
     notesAdd("ゲームごとの制作メモ", { t: "ゲーム横断の仕掛け 第4波：3本勝負・ゴースト大会・エッグハント第2シーズン", b: ["拡張プログラム第4波は、タイトルを横断する仕掛け3つです。まず「今日の3本勝負」。ロビーに毎日、日付のシード（乱数の種）で決まる3タイトルが、ジャンル（ボード／パズル／アクション／学び／拡張）バラバラに選ばれて並びます。各タイトルでコインを稼ぐか、20秒以上遊ぶとクリアで、3つ全部そろうと+30コイン（1日1回だけ、支払い済みの印で二重払いを防止）。「どのタイトルで稼いだか」の判定は、開いている画面を見る既存の仕組み（ウィークリークエストと同じ方式）に相乗りしています。教育モードの対局は元々コインを生まないので、稼ぐ経路では絶対にクリアになりません。", "次に「ゴーストトーナメント」。自分のベスト記録との競争（ゴースト対決）のある7タイトルから、週のシードで記録のある3つが選ばれ、準々決勝→準決勝→決勝の順に自分のゴーストを破ると勝ち上がります。対決そのものは既存のゴースト対決をそのまま使い（大会のボタンが、ゴースト一覧の対決ボタンを押す形です）、結果の判定だけを大会側で行います。3連勝で優勝、+50コイン（週1回）。記録が3タイトルに満たない週は、大会の代わりに「あと何タイトル記録が必要か」の案内が出ます。ゴーストの記録は今まで通り、対局の稼ぎには一切影響しません。", "最後に「エッグハント第2シーズン：真のゴールデンエッグ編」。シーズン1のゴールデンエッグを持つ人だけに開く、鍵3つと門3つの新しい連鎖です。星の鍵（カートGPで8台中1位）、第四の門（ブロック崩しのボス撃破）、月の鍵（釣りの夜モードで夜の魚を釣る）、第五の門（チェスのパズルラッシュで1回に5問以上正解）、太陽の鍵（基盤ファームで期間限定の真空管を収穫）、第六の門（国際式チェッカー10×10盤でCPUに勝利）。状態はシーズン1と同じ保存場所の中に小部屋を作って入れてあるので、端末間同期の合体（union）がそのまま運び、シーズン1の進捗には一切触れません。卵を持つ前に達成した実績も、シーズン1と同じく「保留」として記録され、順番が来たら自動で適用されます。報酬は称号「真エッグハンター」と見た目2種（星の卵のアバター、星屑フレーム）だけです。", "検証の数字です。Wave 4専用プローブ28/28（3本勝負：ジャンル3種の選出と再読込での決定性、稼ぐ経路と20秒セッション経路のクリア、制覇+30を残高差分で厳密に確認。大会：記録不足時の案内、シード選出、既存の対決ボタンを経由したレース開始とチップ表示、ベスト超えでの勝ち上がり、敗北の記録、優勝+50の厳密な確認。ハント第2シーズン：卵なしでの保留記録、卵ありでの起動時適用、順番外の実績の段階適用、全連鎖の完走と報酬2種の付与、称号の昇格、卵なし画面の予告表示、シーズン1の仕組みの存続。英語表示での新規3面の残留0）。言語ゲート17/17、ブロック検査70件失敗0。全体スモークは、探査側の既知2件（ターンテーブル検証の古い1項目、カートGPの集計行の書式）を除き全スイート期待どおりでした。タイル並べ替え探査の3項目は、新規の3本勝負カードが盤面グリッドを探査の表示領域より下へ押し下げたため（探査はスクロールしない）失敗しましたが、タイルを表示領域内へスクロールして直接検証したところ、ドラッグはポインタに誤差0pxで追随し、落下も目標スロットに正しく着地しました。製品側の動作は正常で、探査側の前提の問題であり、回帰ではありません。スクリーンショット6点（ロビーの3本勝負カード広幅とスマホ幅、大会表と優勝後、ハントの予告と第2シーズンの段階一覧）を目視確認しました。"], rel: ["脳ビューの表示修理：3Dは上へ、2Dは文字なしに", "卵ハントの設計"] });
     notesAdd("仕組みと同期", { t: "プラットフォーム拡張 第5波：PWA・設定同期・片手モード・学習言語モード", b: ["拡張プログラム第5波は土台まわりです。まずGitHub版のPWA化。GitHub Pagesで開いたときだけ、ホーム画面に追加してアプリとして入れられるようになりました。本体は相変わらず単一ファイルですが、PWAに必要な部品（マニフェスト、サービスワーカー、アイコン2点）はページの隣に置く別ファイルで、同期のときに一緒に運ばれます。アプリ内版では一切動きません。サービスワーカーは「まず通信、失敗したら前回の控え」で、更新はすぐ届き、オフラインでも最後の状態で開けます。設定画面にはGitHub版だけインストール用の行が出ます。なお検証環境はhttpのテスト用ホストで、ブラウザが安全でない接続としてService Worker自体を無効化するため、登録の最終確認は本番（https）側の確認待ちです。ファイルと配線は検証済みです。", "次に設定の自動クラウド同期と、文字・色の快適さです。全体設定の記録とWave 5自身の記録が、端末間同期の「値」置き場に加わりました。運ばれるのは引き継ぎコードの持ち主だけが見られる非公開の置き場（/sync）の中だけで、公開のランキング記録には一切入りません。設定を変えると自動で送信が予約され、別の端末で新しい記録が届くと、再読み込みなしでその場で反映されます。アカウントがない端末では今まで通り端末内だけです。文字の大きさは標準／大きい／特大の3段になり、古い「大きい」だけの設定は「大きい」に引き継がれます。色覚への配慮は、押された状態を色だけでなく太字と下線でも示すよう強めました。", "最後に片手モードと学習言語モードです。片手モード（スマホ幅だけ）では、ロビーの下部にプロフィール／ランキング／設定／トップへのバーが出て、ゲームなどの画面を開いている間は右下に戻るボタンが浮きます。戻るボタンは開いている画面自身の戻る操作を押す仕組みなので、ゲーム側の作りは変えていません。学習言語モードでは、知識ライブラリの記事を開くと、選んだ言語の訳が段落ごとに下に併記されます。訳はライブラリ自身が持っている各言語の本文そのもので、機械翻訳の作り物は混ぜていません。記事の最後には、その言語のことばクイズへ進むボタンも付きます。", "検証の数字です。Wave 5専用プローブ17/17（PWA：通常ホストで無効なこと、GitHubホストでマニフェストとテーマ色が入り、4ファイルが正しく配信されること。同期：収集側に両方の設定記録が入り、合体で届いた新しい設定が再読み込みなしで反映されること。文字：3段の切り替えと再読み込みでの保持、旧形式からの引き継ぎ。色覚：アクセント色が岡部・伊藤パレットの橙に替わること。片手：ロビーの下部バー、画面内の浮き戻るボタン、ロビーへの帰還。学習言語：併記がライブラリ自身の英語本文と一致すること、オフでは何も付かないこと。英語表示での設定セクションの残留0）。言語ゲート17/17、ブロック検査71件失敗0、セキュリティ45/45。全体スモークは、既知の探査側の項目（ターンテーブルの古い1項目、カートGPの集計行の書式、タイル並べ替え探査の表示領域の前提。製品側は前波で直接検証済み）を除き期待どおりで、ポインター探査の1項目だけが一括実行時に落ちましたが単体では21/21でした（実行タイミング依存の揺れで、回帰ではありません）。Wave 3探査の1項目は、設定パネル内に言語名そのもの（日本語・Englishなど自称表記）が入ったため一度失敗しましたが、これは残留ではなく言語ピッカーの標準的な表記なので、探査側でピッカーだけを除外するよう直して36/36に戻しています。スクリーンショット7点（設定パネルとプラットフォーム節の和英、片手モードのロビーとランキング、学習併記の記事、特大文字の広幅ロビー）を目視確認しました。"], rel: ["ゲーム横断の仕掛け 第4波：3本勝負・ゴースト大会・エッグハント第2シーズン", "GitHub版のホストゲーティング"] });
     notesAdd("仕組みと同期", { t: "ボット検証と潜在バグ修正", b: ["拡張プログラムの最終段階は、ボットによる実プレイ検証と、そこで見つかった潜在バグの修理です。最初はカジノ系の共有チップ台の「リベット（前回と同じ賭けを繰り返す）」です。この機能は台の側に実装そのものがなく、呼ぶ側の3ゲーム（シックボー、カジノウォー、ビッグシックス）のボタンも常時無効のまま置かれていて、二重に死んでいました。台が直近の賭け配置を覚えるようにし、残高と置ける場所をすべて事前に点検してから一括で置き直す方式で実装しました。置けない場合は何も置かず、途中で失敗したら全部戻します。3ゲームとも実プレイで、精算後にリベットを押して同じ配置が戻ることを確認しました。", "次は将棋の竜馬と竜王です。成った角（竜馬）と成った飛車（竜王）に、盤を滑る動きが入っていませんでした。竜馬は角の滑走に縦横1マス、竜王は飛車の滑走に斜め1マスを加えた正規の動きを実装し、攻撃判定にも同じ表を使うため詰み判定ごと直っています。検証済みの詰将棋8題を解き直したところ、全題が公称の手数以内に詰むことは変わりませんでした。ただし竜馬・竜王を含む3題（#5、#7、#8）は、正しい動きでは公称より1手早く詰むようになりました。この3題はバグ側の動きで検証されていたためで、問題自体は正しく解けます。表記を直すか問題を差し替えるかは、記録に残して判断待ちにしています。", "エッグハントの銅の鍵では、端末間同期の不整合を見つけて直しました。同期データが上限を超えたとき、記録全体を落とす処理が、数百バイトしかないハントの進行記録まで巻き込んで捨てていました。プロフィールが育った端末では、銅の鍵が他の端末に永遠に届かない状態です。落とすのは大きな再開用記録だけにし、ハントの記録は常に運ぶよう直しました。ブラックジャックのスプリットは現行ルールを監査し、ルール文に明記済みであることを確認しました（ペアは10・J・Q・Kの混在でも可、再スプリットは最大4ハンドまで、エースは各1枚のみで再スプリット不可、スプリット後の21は通常の勝ちで1対1、ダブルは可）。麻雀のリーチ棒は会計も表示も正常で、アプリ内蔵の卓レイアウト自己診断でも合格でした。スペースシューターは起動から面クリア、強化の選択、次の面、記録の保存まで通しで確認しました。", "検証の数字です。専用プローブ26/26（将棋の滑走と詰み手数、3ゲームのリベット実プレイ、ブラックジャックの仕組んだ配牌でのスプリット検証、シューターの通しプレイ、ハントの鍵の取得・収集・合体の全方向と肥大プロフィールでの保持、麻雀の自己診断と実対局の捨て牌まで）。全タイトル走査は54/54で、47タイトルすべてと対戦ルーム7画面が開いて描画され、操作を受け付け、エラーなく戻ってこられました。2台の実機での対戦だけは従来どおり未実施で、これは隠さず残します。言語ゲート17/17、ブロック検査71件失敗0、セキュリティ45/45。"], rel: ["プラットフォーム拡張 第5波：PWA・設定同期・片手モード・学習言語モード", "ゲーム横断の仕掛け 第4波：3本勝負・ゴースト大会・エッグハント第2シーズン"] });
-    notesAdd("仕組みと同期", { t: "報告バグ修正：カートGP開始ボタンと麻雀ゴースト音声", b: ["2026年11月18日の実機報告2件への修正です。まずカートGP。タイトル画面のカードが盤面（16:9）の高さに収まらず、内部スクロールの中に隠れて「レーススタート」ボタンの下端が画面外に出ていました。タイトルカードだけ高さ上限と内部スクロールを外し、余白を詰めて自然な高さ（227px）に収めました。あわせて、レース開始前は順位・ラップなどのレースHUDを一切表示しないようにしました（半透明のタイトル画面に透けて、文字が重なって読めなくなっていました）。レース中と結果表示の流れは変えていません。", "次に麻雀のゴースト音声です。麻雀アプリは画面を閉じてもCPUの手番タイマー（自動処理）が回り続け、鳴き声（チー・ポンなどの音声ファイル再生）に表示状態の確認が無く、効果音も再生のたびに音の仕組み自体を再開していたのが原因でした。そこで全タイトル共通の音声ガードを新設しました。ページが隠れる・閉じる時は全AudioContextを停止し、登録済みのメディアをすべて一時停止します。隠れている間の再生と再開は受け付けません。麻雀は画面が開いていない間は鳴き声を一切再生できず、画面を離れた時点で鳴き声と効果音を止めます。ターンテーブルのBGMも、ページが隠れている間はこのガードで止まります（ページを閉じる時の停止は従来どおりです）。", "最後に詰将棋の手数ラベルです。BN-180のエンジン修正で早く詰むようになった3題を、問題の差し替えではなくラベル修正で実手数に合わせました（本人の決定）。ソルバーで再検証した結果、#5は2手→1手、#7は3手→1手（2手以内とだけ分かっていましたが、実際は1手で詰みました）、#8は3手→2手です。他の5題も含め、全8題が表示どおりの手数で正確に詰むことを確認しました。検証の数字です。専用プローブ15/15（スマホ幅390px・高さ844pxと660pxの両方でボタン全体が画面内に収まり、開始前はHUDが非表示、開始で表示に戻ること。音声ガードは隠し状態の再現・麻雀画面の開閉ゲート・実対局を途中で離れて12秒間ゴースト音声ゼロ、まで）。カートGP専用19/19、ボット検証26/26、ブロック検査71件失敗0。"], rel: ["ボット検証と潜在バグ修正", "カートGP復活：疑似3Dで作り直した47番目"] });
+    notesAdd("仕組みと同期", { t: "報告バグ修正：カートGP開始ボタンと麻雀ゴースト音声", b: ["2026年11月18日の実機報告2件への修正です。まずカートGP。タイトル画面のカードが盤面（16:9）の高さに収まらず、内部スクロールの中に隠れて「レーススタート」ボタンの下端が画面外に出ていました。タイトルカードだけ高さ上限と内部スクロールを外し、余白を詰めて自然な高さ（227px）に収めました。あわせて、レース開始前は順位・ラップなどのレースHUDを一切表示しないようにしました（半透明のタイトル画面に透けて、文字が重なって読めなくなっていました）。レース中と結果表示の流れは変えていません。", "次に麻雀のゴースト音声です。麻雀アプリは画面を閉じてもCPUの手番タイマー（自動処理）が回り続け、鳴き声（チー・ポンなどの音声ファイル再生）に表示状態の確認が無く、効果音も再生のたびに音の仕組み自体を再開していたのが原因でした。そこで全タイトル共通の音声ガードを新設しました。ページが隠れる・閉じる時は全AudioContextを停止し、登録済みのメディアをすべて一時停止します。隠れている間の再生と再開は受け付けません。麻雀は画面が開いていない間は鳴き声を一切再生できず、画面を離れた時点で鳴き声と効果音を止めます。ターンテーブルのBGMも、ページが隠れている間はこのガードで止まります（ページを閉じる時の停止は従来どおりです）。", "最後に詰将棋の手数ラベルです。BN-180のエンジン修正で早く詰むようになった3題を、問題の差し替えではなくラベル修正で実手数に合わせました（開発者の決定）。ソルバーで再検証した結果、#5は2手→1手、#7は3手→1手（2手以内とだけ分かっていましたが、実際は1手で詰みました）、#8は3手→2手です。他の5題も含め、全8題が表示どおりの手数で正確に詰むことを確認しました。検証の数字です。専用プローブ15/15（スマホ幅390px・高さ844pxと660pxの両方でボタン全体が画面内に収まり、開始前はHUDが非表示、開始で表示に戻ること。音声ガードは隠し状態の再現・麻雀画面の開閉ゲート・実対局を途中で離れて12秒間ゴースト音声ゼロ、まで）。カートGP専用19/19、ボット検証26/26、ブロック検査71件失敗0。"], rel: ["ボット検証と潜在バグ修正", "カートGP復活：疑似3Dで作り直した47番目"] });
 
     function showShelves() {
       var box = nEl("notesShelves"); if (!box) return;
@@ -55244,7 +54489,7 @@ Object.assign(D, {
   "新しい対局を始めると旗は下ります。チェスで生まれたこの設計は、リバーシ・四目並べ・五目並べ・ビリヤード・麻雀まで、全ての対戦タイトルで共通です。人同士のマルチプレイでは、そもそも教育モード自体が使えません。": __i9(3732),
   "GitHub版のホストゲーティング": __i9(3733),
   "ARCADEには、アプリ内版とGitHub Pages版の2つの顔があります。開かれた場所（ホスト）をプログラムが判定して、GitHub版ではレトロゲームの棚そのものが表示されません。": __i9(3734),
-  "理由は権利への配慮です。レトロゲームのデータは、所有者本人のライブラリから読み込む前提のもので、公開版に含めて配ることはしません。Googleドライブの鍵も公開版には一切含まれず、ドライブを使う機能は公開版では無効になります。": __i9(3735),
+  "理由は権利への配慮です。レトロゲームのデータは、所有者のライブラリから読み込む前提のもので、公開版に含めて配ることはしません。Googleドライブの鍵も公開版には一切含まれず、ドライブを使う機能は公開版では無効になります。": __i9(3735),
   "パチスロの内部抽選とリール制御": __i9(3736),
   "ホバー演出はJavaScriptで駆動する": __i9(3739),
   "ロビーのタイルの動きは、CSSのホバー判定ではなく、ポインターの出入りをJavaScriptで直接拾って駆動しています。iPadのトラックパッドのような細いポインターではCSSのホバーが拾えないことがあり、「カーソルを合わせたのに動かない」という問題が起きるためです。": __i9(3740),
@@ -65426,7 +64671,6 @@ window.__gqData.BANK.push(
       pitchquizView: ["音感クイズのルール", "絶対音感トレーニングです。「れんしゅう」と「テスト」の2モードがあります。絶対音感は、基準音（ド＝C4）を繰り返し聞いて体に覚えさせる訓練で育てる、という考え方で作られています（効果を保証するものではありません）。", "テスト: 鳴った単音の音名を、2つの選択肢から当てます。1回5問、ハートは3つです。丸いボタンをタップすると音が鳴ります（何度でも聞き直せます）。", "れんしゅう: まず基準音ド（C4）を聞くドリルから始まり、問題は本物の鍵盤をタップして答えます（全8問、ハートなし）。初級は白鍵のみ・基準音いつでも可、中級は白鍵のみ・基準音は1回3回まで、上級は黒鍵を含む全12音・基準音なしです。中級は初級のれんしゅう2回、上級は中級のれんしゅう2回で解放されます。音ごとの正答率が記録され、苦手な音はれんしゅうで多めに出ます。", "おとりの音は最初は全音差で、だんだん近づき、最後の問題は半音差です（テスト）。回答後は正解の音がもう一度鳴り、音名・鍵盤の位置・正確な周波数（A4＝440.0Hz）が表示されます。外したときは選んだ音と半音のズレも分かります。間違えるとハートが1つ減り、なくなるとその場で終了です（テスト）。", "コインはテストだけ: ラウンド終了 10 コイン（初めてラウンドを終えたときだけ）＋ 初めて正解した音1つにつき 1 コイン入ります。同じ音の解き直しでは入りません（難易度倍率の対象外）。れんしゅうではコインは入りません。"],
       boardView: ["分解ボードのルール", "ボードは3種類（開発ボード／Flipper Zero／Raspberry Pi Pico）。ボードを選んで、全部品をタップし、それぞれのクイズに正解します。", "部品をタップすると光って、解説カードとクイズが開きます。一部の部品には第2問もあります。「分解」スライダーで部品を引き離して眺めることもできます。", "逆クイズモードでは、光っている部品の名前を当てます。間違えても、解説をヒントに何度でも挑戦できます。正解した部品は光ったまま残ります。", "ボードごとに、全問正解 10 コイン（初めてそのボードを全問正解したときだけ）＋ 初めて正解した問題1問につき 1 コイン入ります。同じ問題の解き直しでは入りません（難易度倍率の対象外）。"],
       rouletteView: ["ルーレットのルール", "玉が止まるポケットを当てます。", "テーブルにチップ（10／25／50／100 コイン）を置いて賭け、スピンします。コインを使わないフリーベットでも遊べます。", "配当は賭け種により 1:1〜35:1（数字1点は35:1、赤黒・偶奇は1:1）。", "「前回と同じ賭け」ボタン： 前のスピンとまったく同じ置き方を、残高が足りるときに1タップで置き直せます。自動では置かれません。", "当たれば配当が入り、利益分は累計にも入ります。", "チップは置いた瞬間に残高から引かれます。置いたチップはタップで1枚外せます。"],
-      slotsView: ["パチスロのルール", "3リールの絵柄をそろえます。内部抽選が先にあり、当選したスピンでは当たり図柄が引き込まれて止まります。", "レバーを引く（またはスピン）→ 各リールのSTOPボタンで止めます。押さなければ自動で止まります。ベットとラインは次のスピンにも引き継がれます。", "還元率は全数検証で約91.0%。ペカッランプは当選スピンでだけ光ります（はずれでは光りません）。", "配当はラインごとです。当選金はギャンブルで2倍に挑戦できます。"],
       baccaratView: ["バカラのルール", "プレイヤーとバンカー、合計が9に近い方の手を当てます。", "チップを置いて配ります。自分のカードは上へドラッグして絞って開きます（タップでも開きます）。", "配当： プレイヤー 1:1／バンカー 1:1（手数料5%）／タイ 8:1、サイドベットは 11:1〜40:1。", "「前回と同じ賭け」ボタン： 前のハンドとまったく同じ置き方を、残高が足りるときに1タップで置き直せます。自動では置かれません。", "配当のみです。コインを使わないフリーベットでも遊べます。", "チップは置いた瞬間に残高から引かれます。置いたチップはタップで1枚外せます。サイドベットには本ベット（プレイヤー／バンカー／タイ）が必要です。"],
       videopokerView: ["ビデオポーカーのルール", "5枚のカードでポーカーの役を作ります。", "賭けて配り、残すカードを選んで1回だけ交換します。", "配当は役により最大×250（ロイヤルストレートフラッシュ）。ワンペアはJ以上のペアから配当です。", "配当のみです。コインを使わないフリーベットでも遊べます。"],
       holdemView: ["テキサスホールデムのルール", "手札2枚と共通カード5枚で最強の5枚を作り、ポットを取り合うノーリミット・ポーカーです。6人卓で、相手は性格の違うAI 5人です。", "バイイン（200／500／1000）で席に着き、フォールド／チェック／コール／レイズ／オールインで戦います。ブラインドは 5／10、ディーラーボタンが毎ハンド移ります。", "正式ルール準拠： ミニマムレイズ、短いオールインではベット再開なし、サイドポット自動生成、同役はチョップ（分割）。AIは自分の手札とボードとポットオッズだけで判断し、山札を覗くことはありません。AIの仕草（テル）は実際のブラフ率と連動しています。", "精算は席を立つとき： スタックが残高に戻り、利益分だけ累計にも入ります。固定コインはありません。教育モードを使ったセッションは練習精算で、コインは増減しません。フリーベットでも遊べます。"],
@@ -65442,7 +64686,6 @@ window.__gqData.BANK.push(
       sicboView: ["シコボウ（大小）のルール", "3つのサイコロの出目に賭ける、中国生まれのダイスゲームです。大小（ビッグ／スモール）から、合計・単一の目・ゾロ目まで賭け方が豊富です。配当表はオーストラリア式です。", "チップを選んで賭けたいマスをタップし、振るボタンでサイコロを振ります。フリーベットでも遊べます。", "大小と偶奇は1:1（ゾロ目が出ると負け）。単一の目は出た個数で1つ1倍・2つ2倍・3つ3倍。特定のゾロ目は180:1、どれかのゾロ目は31:1、特定のダブルは11:1、2つの目の組み合わせは6:1。合計の配当は4・17が62:1、5・16が31:1、6・15が18:1、7・14が12:1、8・13が8:1、9・12が7:1、10・11が6:1です。", "当たれば配当が入り、利益分だけ累計にも入ります。固定のクリア報酬はありません。"],
       bigsixView: ["ビッグシックスのルール", "大きなホイールが止まるマスを当てる、縁日のようなホイールゲームです。結果は先に決まり、ホイールはそのマスへ回って止まります。", "チップを選んで賭けたいマス（$1／$2／$5／$10／$20／ジョーカー／ロゴ）をタップし、回すボタンでホイールを回します。フリーベットでも遊べます。", "ホイールは54マス： $1が23マス、$2が15マス、$5が8マス、$10が4マス、$20が2マス、ジョーカーとロゴが1マスずつ。配当はマスの数字どおり（$1は1:1、$2は2:1…）、ジョーカーとロゴは40:1です。マスごとの還元率は75.93〜88.89%です。", "当たれば配当が入り、利益分だけ累計にも入ります。固定のクリア報酬はありません。"],
       lotteryView: ["数字くじのルール", "6桁の数字が書かれた券を買い、抽選番号との一致で当選が決まります。数字は選べます（番号入力でも、おまかせでも買えます）。現実の宝くじと同じく、還元率は低めに設計されています。", "1枚10コインで買い（まとめ買いは最大10枚まで）、抽選ボタンで当選番号を決めます。当選は下の桁から1桁ずつ照合して発表します。フリーベットでも遊べます。", "全桁一致（1等）50,000倍、その前後の番号（前後賞）12,500倍、下5桁5,000倍、下4桁500倍、下3桁50倍、下2桁7倍、下1桁2倍。当選は最も高い等級だけが適用されます。全体の還元率は45.3%です（端の番号000000・999999は前後賞が片側のみのため44.05%です。現実の宝くじは法律で50%未満、実際は約46.5%）。1等の確率は100万分の1で、現実の2000万分の1より当たりやすくしてあります。", "当たれば配当が入り、利益分だけ累計にも入ります。固定のクリア報酬はありません。"],
-      pachinkoView: ["パチンコのルール", "羽根モノ「宝珠三段」：玉を打ち出し、中央上の受け口に入ると三段クルーンが始まります。判定は抽選ではなく物理そのもの——回転する円盤の上で、玉が赤い穴に入るかどうかが全てです。現実のパチンコに公表された還元率は存在しないため、この台は仕組みと設計値を公開しています。", "100玉＝20コインで玉を借り、ハンドルの POWER（緑→黄→赤）を決めて「発射」を長押しで打ちます。玉は右の通路を上がって盤面に放たれ、釘の森を落ちます。受け口に入った玉はクルーン一段目へ。円盤の赤い穴に入れば螺旋シュートで次の段へ、黒い穴は落下です。三段目の赤穴で羽根が開き（約7秒）、大入賞口に入るたび15玉。左右の入賞口は IN 3玉／「1」2玉／「2」5玉です。「精算する」でセッションを精算します。フリーベットでも遊べます。", "設定は2つ：設定3（標準、設計上の戻り率 約85%）と設定5（高設定、約96%。赤穴が広く、円盤はゆっくり、羽根の時間も長め）。設定5は通算500発で解放されます。アシスト ON では推奨POWERに合わせ、発射間隔も落とします。物理が結果を決めるため、個々の玉の行方は保証されません——設計値は大量シミュレーションの実測です。", "精算時に払い出し合計が入り、利益分だけ累計にも入ります。固定のクリア報酬はありません。"],
       keibaView: ["競馬のルール", "12頭立てのレースに馬券を買うゲームです。オッズはNPCの仮想投票プールから計算するパリミュチュエル模擬で、自分の賭けでは動きません。レースは脚質（先行・差し・追込）を持つ馬たちのシミュレーションで、結果は演出で操作されません。", "券種を選び、出走表の行をタップして買い目を作り、金額を選んで「この買い目で買う」と券が発券されます（買った瞬間に残高から引かれます）。発走前に券をタップすると取り消して返金されます。「発走」でレースが始まり、終わるとまとめて精算されます。フリーベットでも遊べます。", "券種はJRA標準の8種： 単勝（1着、還元率80%）、複勝（3着まで、80%）、枠連（1・2着の枠、77.5%）、馬連（1・2着、77.5%）、ワイド（3着までの2頭、77.5%）、馬単（1・2着の順序通り、75%）、三連複（1〜3着、75%）、三連単（順序通り、72.5%）。オッズの下限は1.0倍です。WIN5は扱いません。", "当たれば払戻が入り、利益分だけ累計にも入ります。固定のクリア報酬はありません。"],
       keirinView: ["競輪のルール", "9人の選手がライン（並びの組）を作って走るレースに車券を買うゲームです。オッズはNPCの仮想投票プールから計算するパリミュチュエル模擬で、自分の賭けでは動きません。最終周回の打鐘（ジャン）が勝負どころです。", "券種を選び、出走表の行をタップして買い目を作り、金額を選んで「この買い目で買う」と券が発券されます（買った瞬間に残高から引かれます）。発走前に券をタップすると取り消して返金されます。「発走」でレースが始まり、終わるとまとめて精算されます。フリーベットでも遊べます。", "券種は7種で還元率は全て75%： 二枠単・二枠複（1・2着の枠）、二車単・二車複（1・2着）、ワイド（3着までの2車）、三連複（1〜3着）、三連単（順序通り）。競輪に単勝・複勝はありません。オッズの下限は1.0倍です。", "当たれば払戻が入り、利益分だけ累計にも入ります。固定のクリア報酬はありません。"],
       kyoteiView: ["ボートレースのルール", "6艇がフライングスタートで飛び出すレースに舟券を買うゲームです。オッズはNPCの仮想投票プールから計算するパリミュチュエル模擬で、自分の賭けでは動きません。ターンマークでのまくり・差しが見どころです。", "券種を選び、出走表の行をタップして買い目を作り、金額を選んで「この買い目で買う」と券が発券されます（買った瞬間に残高から引かれます）。発走前に券をタップすると取り消して返金されます。「発走」でレースが始まり、終わるとまとめて精算されます。フリーベットでも遊べます。", "券種は7種で還元率は全て75%： 単勝（1着）、複勝（2着まで）、拡連複（3着までの2艇）、二連単・二連複（1・2着）、三連単・三連複（1〜3着）。信号より早く出た艇はフライング（F）で失格となり、その艇への賭けは返還されます。オッズの下限は1.0倍です。", "当たれば払戻が入り、利益分だけ累計にも入ります。固定のクリア報酬はありません。"],
@@ -65458,7 +64701,7 @@ window.__gqData.BANK.push(
        game, cannot be bought, and have no real-money value. The
        sentence itself is a D entry, so __i18nApply below renders it
        in the player's language. */
-    var GAMBLING_VIEWS = { blackjackView: 1, rouletteView: 1, slotsView: 1, baccaratView: 1, videopokerView: 1, holdemView: 1, holdemMpView: 1, crapsView: 1, casinowarView: 1, sicboView: 1, bigsixView: 1, lotteryView: 1, pachinkoView: 1, keibaView: 1, keirinView: 1, kyoteiView: 1, autoraceView: 1, sportsbetView: 1 };
+    var GAMBLING_VIEWS = { blackjackView: 1, rouletteView: 1, baccaratView: 1, videopokerView: 1, holdemView: 1, holdemMpView: 1, crapsView: 1, casinowarView: 1, sicboView: 1, bigsixView: 1, lotteryView: 1, keibaView: 1, keirinView: 1, kyoteiView: 1, autoraceView: 1, sportsbetView: 1 };
     var FICTION_LINE = "コインはこのゲーム内だけの架空の通貨です。実際のお金とは交換できず、購入もできません。";
     /* Wave 2 (BN-175): one variant paragraph per title that gained
        a variant, inserted just before the coin paragraph so the
@@ -65550,7 +64793,6 @@ window.__gqData.BANK.push(
       pitchquizView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><circle cx="34" cy="32" r="16" fill="#7c5cd6"/><path d="M30 40a4.5 4.5 0 1 1-1.8-3.6V21.4c0-.5.3-1 .8-1.2l10-3.4c.7-.2 1.4.3 1.4 1v10.6a4.5 4.5 0 1 1-1.8-3.6V21l-7.6 2.6Z" fill="#fff"/><g fill="#fdfaff" stroke="#b9c4d8"><rect x="62" y="14" width="44" height="14" rx="7"/><rect x="62" y="36" width="44" height="14" rx="7"/></g><text x="84" y="24.5" font-size="9" text-anchor="middle" fill="#352a5e">A4</text><text x="84" y="46.5" font-size="9" text-anchor="middle" fill="#8a93a5">B4</text><circle cx="69" cy="21" r="2.4" fill="#43a95c"/></svg>' },
       boardView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="20" y="10" width="80" height="44" rx="4" fill="#173a2e"/><rect x="48" y="20" width="24" height="18" fill="#23262b" stroke="#c0c6d0"/><path d="M52 20v-6M60 20v-6M68 20v-6M52 44v-6M60 44v-6M68 44v-6M48 25H42M48 32H42M72 25h6M72 32h6" stroke="#c0c6d0"/><circle cx="32" cy="44" r="3.5" fill="#e0563a"/><circle cx="88" cy="18" r="3" fill="#f0b93e"/><path d="M24 18h14M82 46h14" stroke="#d4af37"/></svg>' },
       rouletteView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><circle cx="60" cy="32" r="23" fill="#7a1f1f"/><circle cx="60" cy="32" r="23" fill="none" stroke="#b8912a" stroke-width="2.5"/><circle cx="60" cy="32" r="15" fill="none" stroke="#d8b25a"/><circle cx="60" cy="32" r="6" fill="#b8912a"/><path d="M60 9v10M60 45v10M37 32h10M73 32h10M44 16l7 7M69 41l7 7M76 16l-7 7M51 41l-7 7" stroke="#d8b25a" stroke-width="1.6"/><circle cx="76" cy="18" r="3.2" fill="#f5f5f5"/></svg>' },
-      slotsView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="28" y="10" width="64" height="38" rx="6" fill="#3b2a10" stroke="#b8912a" stroke-width="2"/><g font-size="15" text-anchor="middle" font-weight="800"><rect x="34" y="17" width="16" height="24" fill="#fdf6e0"/><text x="42" y="35" fill="#c23b2e">7</text><rect x="52" y="17" width="16" height="24" fill="#fdf6e0"/><text x="60" y="35" fill="#c23b2e">7</text><rect x="70" y="17" width="16" height="24" fill="#fdf6e0"/><text x="78" y="35" fill="#c23b2e">7</text></g><circle cx="98" cy="16" r="4" fill="#e0563a"/><path d="M98 20v12" stroke="#b8912a" stroke-width="3"/></svg>' },
       baccaratView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="18" y="14" width="24" height="34" rx="3" fill="#fdfaff" stroke="#b9c4d8"/><rect x="30" y="14" width="24" height="34" rx="3" fill="#fdfaff" stroke="#b9c4d8"/><rect x="66" y="14" width="24" height="34" rx="3" fill="#fdfaff" stroke="#b9c4d8"/><rect x="78" y="14" width="24" height="34" rx="3" fill="#fdfaff" stroke="#b9c4d8"/><text x="30" y="30" font-size="11" fill="#2456c8">P</text><text x="78" y="30" font-size="11" fill="#c23b2e">B</text><text x="36" y="44" font-size="10" fill="#23262b">8</text><text x="84" y="44" font-size="10" fill="#23262b">9</text></svg>' },
       videopokerView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><g font-size="10"><rect x="16" y="16" width="17" height="26" rx="2" fill="#fdfaff" stroke="#b9c4d8"/><rect x="35" y="16" width="17" height="26" rx="2" fill="#fdfaff" stroke="#b9c4d8"/><rect x="54" y="16" width="17" height="26" rx="2" fill="#2b3a67" stroke="#b9c4d8"/><rect x="73" y="16" width="17" height="26" rx="2" fill="#fdfaff" stroke="#b9c4d8"/><rect x="92" y="16" width="17" height="26" rx="2" fill="#fdfaff" stroke="#b9c4d8"/><text x="21" y="29" fill="#c23b2e">J</text><text x="40" y="29" fill="#c23b2e">J</text><text x="78" y="29" fill="#23262b">Q</text><text x="97" y="29" fill="#23262b">K</text></g><path d="M20 50h84" stroke="#43a95c" stroke-width="2"/></svg>' },
       holdemView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="60" cy="34" rx="42" ry="20" fill="#1e6b46"/><ellipse cx="60" cy="34" rx="42" ry="20" fill="none" stroke="#7a4a21" stroke-width="3"/><g fill="#fdfaff" stroke="#b9c4d8"><rect x="42" y="27" width="10" height="14" rx="1.5"/><rect x="54" y="27" width="10" height="14" rx="1.5"/><rect x="66" y="27" width="10" height="14" rx="1.5"/></g><circle cx="34" cy="44" r="4" fill="#e0563a"/><circle cx="86" cy="44" r="4" fill="#2456c8"/><circle cx="88" cy="40" r="4" fill="#f0b93e"/></svg>' },
@@ -65566,7 +64808,6 @@ window.__gqData.BANK.push(
       sicboView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><g fill="#fdfaff" stroke="#b9c4d8"><rect x="24" y="18" width="20" height="20" rx="4"/><rect x="50" y="14" width="20" height="20" rx="4"/><rect x="76" y="18" width="20" height="20" rx="4"/></g><g fill="#23262b"><circle cx="30" cy="24" r="2"/><circle cx="38" cy="32" r="2"/><circle cx="56" cy="20" r="2"/><circle cx="64" cy="28" r="2"/><circle cx="60" cy="24" r="2"/><circle cx="82" cy="24" r="2"/><circle cx="90" cy="32" r="2"/></g><path d="M18 50c14 5 70 5 84 0" fill="none" stroke="#b8912a" stroke-width="2"/></svg>' },
       bigsixView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><circle cx="60" cy="32" r="24" fill="#f5f5f5"/><path d="M60 32L60 8a24 24 0 0 1 21 12z" fill="#e0563a"/><path d="M60 32l21-12a24 24 0 0 1-3 23z" fill="#f0b93e"/><path d="M60 32l18 11a24 24 0 0 1-18 13z" fill="#43a95c"/><path d="M60 32v24a24 24 0 0 1-21-12z" fill="#5b8def"/><path d="M60 32L39 44a24 24 0 0 1-3-23z" fill="#a04fd0"/><path d="M60 32L36 21a24 24 0 0 1 24-13z" fill="#f07f13"/><circle cx="60" cy="32" r="5" fill="#23262b"/><path d="M60 2l-4 7h8z" fill="#b8912a"/></svg>' },
       lotteryView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="26" y="14" width="68" height="34" rx="3" fill="#fdf6e0" stroke="#b8912a"/><path d="M40 14v34" stroke="#b8912a" stroke-dasharray="2 3"/><g font-size="10" text-anchor="middle" fill="#23262b" font-weight="700"><circle cx="52" cy="31" r="8" fill="#fff" stroke="#b9c4d8"/><text x="52" y="35">3</text><circle cx="70" cy="31" r="8" fill="#fff" stroke="#b9c4d8"/><text x="70" y="35">1</text><circle cx="86" cy="31" r="8" fill="#fff" stroke="#b9c4d8"/><text x="86" y="35">4</text></g><text x="33" y="35" font-size="8" text-anchor="middle" fill="#b8912a">券</text></svg>' },
-      pachinkoView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><defs><radialGradient id="rgS" cx="0.38" cy="0.34" r="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#e8ecf4"/><stop offset="1" stop-color="#aeb9cc"/></radialGradient><radialGradient id="rgC" cx="0.38" cy="0.34" r="0.85"><stop offset="0" stop-color="#fff6da"/><stop offset="0.7" stop-color="#efdfae"/><stop offset="1" stop-color="#c9ab6d"/></radialGradient><radialGradient id="rgG" cx="0.38" cy="0.34" r="0.85"><stop offset="0" stop-color="#ffefa8"/><stop offset="0.7" stop-color="#eec95e"/><stop offset="1" stop-color="#b9822a"/></radialGradient><linearGradient id="rgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a1a28"/><stop offset="1" stop-color="#42060f"/></linearGradient></defs><rect x="30" y="4" width="60" height="56" rx="9" fill="url(#rgB)"/><g fill="#f3d98b" opacity="0.8"><circle cx="40" cy="16" r="1.3"/><circle cx="80" cy="16" r="1.3"/><circle cx="38" cy="30" r="1.3"/><circle cx="82" cy="30" r="1.3"/><circle cx="40" cy="44" r="1.3"/><circle cx="80" cy="44" r="1.3"/></g><path d="M47 57h26" stroke="#241a4a" stroke-width="4.6" stroke-linecap="round"/><circle cx="60" cy="16" r="7" fill="url(#rgS)" stroke="#8a94a8"/><circle cx="63.8" cy="13.6" r="2" fill="#d81326"/><circle cx="56.6" cy="18.6" r="1.4" fill="#232833"/><path d="M60 12.6l1.5 2.2-1.5 2.2-1.5-2.2z" fill="#2f6fd0"/><circle cx="60" cy="29" r="6.4" fill="url(#rgC)" stroke="#a8894e"/><circle cx="56.4" cy="31.4" r="1.9" fill="#d81326"/><circle cx="63.4" cy="26.9" r="1.3" fill="#232833"/><path d="M60 25.8l1.4 2-1.4 2-1.4-2z" fill="#17a374"/><circle cx="60" cy="42" r="7.6" fill="#a41220"/><circle cx="60" cy="42" r="6.7" fill="url(#rgG)" stroke="#8a5f14"/><circle cx="64" cy="39.6" r="2" fill="#d81326"/><circle cx="56.4" cy="44.2" r="1.4" fill="#232833"/><path d="M60 38.4l1.5 2.3-1.5 2.3-1.5-2.3z" fill="#d81326"/><path d="M38 57q4-3 8 0t8 0 8 0 8 0 8 0" stroke="#e8be5a" stroke-width="1.2" fill="none" opacity="0.6"/></svg>' },
       keibaView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="60" cy="34" rx="44" ry="20" fill="none" stroke="#2f9e4f" stroke-width="6"/><ellipse cx="60" cy="34" rx="44" ry="20" fill="none" stroke="#8a6844" stroke-width="1.5" stroke-dasharray="4 4"/><text x="88" y="26" font-size="13" fill="#23262b">馬</text><path d="M84 30l6 4M94 30l-2 6" stroke="#23262b" stroke-width="1.6"/><circle cx="30" cy="40" r="3" fill="#e0563a"/></svg>' },
       keirinView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><ellipse cx="60" cy="36" rx="46" ry="19" fill="none" stroke="#54677f" stroke-width="5"/><circle cx="48" cy="38" r="8" fill="none" stroke="#23262b" stroke-width="2"/><circle cx="74" cy="38" r="8" fill="none" stroke="#23262b" stroke-width="2"/><path d="M48 38l10-12h10M58 26l16 12M58 26l-4 12h20" fill="none" stroke="#c23b2e" stroke-width="2"/><circle cx="98" cy="24" r="3" fill="#f0b93e"/></svg>' },
       kyoteiView: { l: 0, d: '<svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 44c10-4 18 3 28 0s18 3 28 0 18 3 32 0" fill="none" stroke="#3a7bd0" stroke-width="2"/><path d="M38 36l34-4-6 8H44z" fill="#e0563a"/><path d="M58 30l4-6h6l-2 7" fill="#2456c8"/><circle cx="66" cy="22" r="2.6" fill="#23262b"/><path d="M38 40c-8 2-14 1-20-2M44 44c-6 3-12 3-18 1" stroke="#9fd0e8" fill="none" stroke-width="1.8"/><circle cx="94" cy="30" r="4" fill="none" stroke="#e0563a" stroke-width="2"/></svg>' },
@@ -67059,7 +66300,7 @@ window.__gqData.BANK.push(
   }
 
   /* ---------- achievements ---------- */
-  var GAME_KEYS = ["chess", "mahjong", "reversi", "connect4", "gomoku", "billiards", "rubik", "cubefall", "snake", "breakout", "mines", "g2048", "memory", "sudoku", "blackjack", "mole", "simon", "flappy", "shooter", "roulette", "slots", "baccarat", "videopoker", "fishing", "langquiz", "gquiz"];
+  var GAME_KEYS = ["chess", "mahjong", "reversi", "connect4", "gomoku", "billiards", "rubik", "cubefall", "snake", "breakout", "mines", "g2048", "memory", "sudoku", "blackjack", "mole", "simon", "flappy", "shooter", "roulette", "baccarat", "videopoker", "fishing", "langquiz", "gquiz"];
   function achData() {
     var st = ptsState(), pc = playCounts();
     var titles = 0, plays = 0;
@@ -67152,17 +66393,17 @@ window.__gqData.BANK.push(
      driven unlocks (play tiers) celebrate only while no game view
      is open; otherwise they wait in achPending and flush when the
      player is back in the lobby — gameplay is never interrupted. */
-  var ACH_TITLES = ["chess", "mahjong", "reversi", "connect4", "gomoku", "checkers", "shogi", "chaosboard", "tictactoe", "rubik", "mines", "g2048", "memory", "sudoku", "hitokaki", "arrowpuzzle", "cubefall", "snake", "breakout", "mole", "simon", "flappy", "shooter", "billiards", "fishing", "pcbfarm", "kartgp", "stocks", "smashdown", "tunnelrush", "rusharmy", "holes", "patapin", "blackjack", "roulette", "slots", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "pachinko", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "hairline", "langquiz", "gquiz", "board", "library", "turntable", "retro"];
+  var ACH_TITLES = ["chess", "mahjong", "reversi", "connect4", "gomoku", "checkers", "shogi", "chaosboard", "tictactoe", "rubik", "mines", "g2048", "memory", "sudoku", "hitokaki", "arrowpuzzle", "cubefall", "snake", "breakout", "mole", "simon", "flappy", "shooter", "billiards", "fishing", "pcbfarm", "kartgp", "stocks", "smashdown", "tunnelrush", "rusharmy", "holes", "patapin", "blackjack", "roulette", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "hairline", "langquiz", "gquiz", "board", "library", "turntable", "retro"];
   var ACH_GENRES = {
     board: ["chess", "mahjong", "reversi", "connect4", "gomoku", "checkers", "shogi", "chaosboard", "tictactoe"],
     puzzle: ["rubik", "mines", "g2048", "memory", "sudoku", "hitokaki", "arrowpuzzle", "qrmaze"],
     action: ["cubefall", "snake", "breakout", "mole", "simon", "flappy", "shooter", "billiards", "fishing", "pcbfarm", "kartgp", "smashdown", "tunnelrush", "rusharmy", "holes", "patapin"],
-    gambling: ["blackjack", "roulette", "slots", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "pachinko", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "stocks"],
+    gambling: ["blackjack", "roulette", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "stocks"],
     learn: ["hairline", "langquiz", "gquiz", "board", "library", "bytebeat", "nobellab"]
   };
   var ACH_GENRE_KEYS = ["board", "puzzle", "action", "gambling", "learn"];
-  var ACH_JA = { chess: "チェス", mahjong: "麻雀（一人用）", reversi: "リバーシ", connect4: "四目ならべ", gomoku: "五目ならべ", checkers: "チェッカー", shogi: "将棋", chaosboard: "合体カオスボード", tictactoe: "○×", rubik: "ルービックキューブ", mines: "マインスイーパー", g2048: "2048", memory: "神経衰弱", sudoku: "数独", hitokaki: "ひとカキ", arrowpuzzle: "アローパズル", qrmaze: "QR迷宮", cubefall: "CUBEFALL 3D", snake: "スネーク", breakout: "ブロック崩し", mole: "モグラたたき", simon: "サイモン", flappy: "フラップ", shooter: "宇宙シューティング", billiards: "ビリヤード", fishing: "釣り図鑑", pcbfarm: "基盤ファーム", kartgp: "カートGP", stocks: "マーケット", smashdown: "スマッシュダウン", tunnelrush: "トンネルラッシュ", rusharmy: "ラッシュアーミー", holes: "ホールズ", patapin: "パタピン", blackjack: "ブラックジャック", roulette: "ルーレット", slots: "スロット", baccarat: "バカラ", videopoker: "ビデオポーカー", holdem: "テキサスホールデム", craps: "クラップス", casinowar: "カジノウォー", sicbo: "シックポー", bigsix: "ビッグシックス", lottery: "数字くじ", pachinko: "パチンコ", keiba: "競馬", keirin: "競輪", kyotei: "ボートレース", autorace: "オートレース", sportsbet: "架空リーグベット", hairline: "線画あそび", langquiz: "語学クイズ", bytebeat: "Bytebeat作曲ラボ", nobellab: "ノーベル実験室", gquiz: "クイズ", board: "分解ボード", library: "知識ライブラリ", turntable: "ターンテーブル", retro: "レトロゲーム" };
-  var ACH_EN = { chess: "Chess", mahjong: "Mahjong (Solo)", reversi: "Reversi", connect4: "Connect Four", gomoku: "Gomoku", checkers: "Checkers", shogi: "Shogi", chaosboard: "Chaos Board", tictactoe: "Tic-Tac-Toe", rubik: "Rubik's Cube", mines: "Minesweeper", g2048: "2048", memory: "Memory", sudoku: "Sudoku", hitokaki: "Hitokaki", arrowpuzzle: "Arrow Puzzle", cubefall: "CUBEFALL 3D", snake: "Snake", breakout: "Breakout", mole: "Whack-a-Mole", simon: "Simon", flappy: "Flappy", shooter: "Space Shooter", billiards: "Billiards", fishing: "Fishing Dex", pcbfarm: "PCB Farm", kartgp: "Kart GP", stocks: "Market", smashdown: "Smash Down", tunnelrush: "Tunnel Rush", rusharmy: "Rush Army", holes: "Holes", patapin: "Patapin", blackjack: "Blackjack", roulette: "Roulette", slots: "Slots", baccarat: "Baccarat", videopoker: "Video Poker", holdem: "Texas Hold'em", craps: "Craps", casinowar: "Casino War", sicbo: "Sic Bo", bigsix: "Big Six", lottery: "Numbers Lottery", pachinko: "Pachinko", keiba: "Horse Racing", keirin: "Keirin", kyotei: "Boat Race", autorace: "Auto Race", sportsbet: "Fictional League Betting", hairline: "Hairline Play", langquiz: "Language Quiz", gquiz: "General Quiz", board: "Teardown Board", library: "Knowledge Library", turntable: "Turntable", retro: "Retro Games" };
+  var ACH_JA = { chess: "チェス", mahjong: "麻雀（一人用）", reversi: "リバーシ", connect4: "四目ならべ", gomoku: "五目ならべ", checkers: "チェッカー", shogi: "将棋", chaosboard: "合体カオスボード", tictactoe: "○×", rubik: "ルービックキューブ", mines: "マインスイーパー", g2048: "2048", memory: "神経衰弱", sudoku: "数独", hitokaki: "ひとカキ", arrowpuzzle: "アローパズル", qrmaze: "QR迷宮", cubefall: "CUBEFALL 3D", snake: "スネーク", breakout: "ブロック崩し", mole: "モグラたたき", simon: "サイモン", flappy: "フラップ", shooter: "宇宙シューティング", billiards: "ビリヤード", fishing: "釣り図鑑", pcbfarm: "基盤ファーム", kartgp: "カートGP", stocks: "マーケット", smashdown: "スマッシュダウン", tunnelrush: "トンネルラッシュ", rusharmy: "ラッシュアーミー", holes: "ホールズ", patapin: "パタピン", blackjack: "ブラックジャック", roulette: "ルーレット", baccarat: "バカラ", videopoker: "ビデオポーカー", holdem: "テキサスホールデム", craps: "クラップス", casinowar: "カジノウォー", sicbo: "シックポー", bigsix: "ビッグシックス", lottery: "数字くじ", keiba: "競馬", keirin: "競輪", kyotei: "ボートレース", autorace: "オートレース", sportsbet: "架空リーグベット", hairline: "線画あそび", langquiz: "語学クイズ", bytebeat: "Bytebeat作曲ラボ", nobellab: "ノーベル実験室", gquiz: "クイズ", board: "分解ボード", library: "知識ライブラリ", turntable: "ターンテーブル", retro: "レトロゲーム" };
+  var ACH_EN = { chess: "Chess", mahjong: "Mahjong (Solo)", reversi: "Reversi", connect4: "Connect Four", gomoku: "Gomoku", checkers: "Checkers", shogi: "Shogi", chaosboard: "Chaos Board", tictactoe: "Tic-Tac-Toe", rubik: "Rubik's Cube", mines: "Minesweeper", g2048: "2048", memory: "Memory", sudoku: "Sudoku", hitokaki: "Hitokaki", arrowpuzzle: "Arrow Puzzle", cubefall: "CUBEFALL 3D", snake: "Snake", breakout: "Breakout", mole: "Whack-a-Mole", simon: "Simon", flappy: "Flappy", shooter: "Space Shooter", billiards: "Billiards", fishing: "Fishing Dex", pcbfarm: "PCB Farm", kartgp: "Kart GP", stocks: "Market", smashdown: "Smash Down", tunnelrush: "Tunnel Rush", rusharmy: "Rush Army", holes: "Holes", patapin: "Patapin", blackjack: "Blackjack", roulette: "Roulette", baccarat: "Baccarat", videopoker: "Video Poker", holdem: "Texas Hold'em", craps: "Craps", casinowar: "Casino War", sicbo: "Sic Bo", bigsix: "Big Six", lottery: "Numbers Lottery", keiba: "Horse Racing", keirin: "Keirin", kyotei: "Boat Race", autorace: "Auto Race", sportsbet: "Fictional League Betting", hairline: "Hairline Play", langquiz: "Language Quiz", gquiz: "General Quiz", board: "Teardown Board", library: "Knowledge Library", turntable: "Turntable", retro: "Retro Games" };
   function achTitleName(key) {
     try {
       var s = document.querySelector('[data-count-for="' + key + '"]');
@@ -67393,21 +66634,6 @@ window.__gqData.BANK.push(
   }
   function hookBigMoments() {
     if (!("MutationObserver" in window)) return;
-    var sloView = document.getElementById("slotsView");
-    if (sloView) {
-      var last777 = 0;
-      new MutationObserver(function () {
-        if (!sloView.classList.contains("open")) return;
-        var amt = document.getElementById("sloWinAmt");
-        var host = amt && amt.closest ? amt.closest("[id]") : null;
-        var txt = host ? (host.textContent || "") : "";
-        if (/777/.test(txt) && Date.now() - last777 > 600000) {
-          last777 = Date.now();
-          addMemory("slots777", "777");
-          mascotSay("seven", 2600);
-        }
-      }).observe(sloView, { childList: true, subtree: true, characterData: true });
-    }
     var mjView = document.getElementById("mahjongView");
     if (mjView) {
       var lastYak = 0;
@@ -67537,7 +66763,6 @@ window.__gqData.BANK.push(
     { id: "av-pool-8ball", cat: "avatar", price: 500, rar: 1, w: 6 },
     { id: "gom-glass", cat: "gomoku", price: 500, rar: 1, w: 6 },
     { id: "av-gacha-raccoon", cat: "avatar", price: 550, rar: 1, w: 6 },
-    { id: "slo-pudding", cat: "slots", price: 600, rar: 1, w: 6 },
     { id: "av-joke-pawnking", cat: "avatar", price: 650, rar: 1, w: 6 },
     { id: "av-gacha-egg", cat: "avatar", price: 700, rar: 2, w: 5 },
     { id: "av-gacha-777", cat: "avatar", price: 700, rar: 2, w: 5 },
@@ -68241,7 +67466,7 @@ window.__gqData.BANK.push(
      restore are gone). The progress bar floors
      its percent (core returns the raw ratio), so
      4,999 no longer paints 100% while locked. */
-  var VIP_GAMES = [["blackjack", "ブラックジャック"], ["roulette", "ルーレット"], ["slots", "スロット"], ["baccarat", "バカラ"], ["videopoker", "ビデオポーカー"]];
+  var VIP_GAMES = [["blackjack", "ブラックジャック"], ["roulette", "ルーレット"], ["baccarat", "バカラ"], ["videopoker", "ビデオポーカー"]];
   var VIP_DENOMS = [50, 125, 250, 500];
   function vipCore619() { return window.VipCoreV2 || null; }
   function vipGames619() { var C = vipCore619(); return C && C.vipGames ? C.vipGames : VIP_GAMES; }
@@ -68344,7 +67569,7 @@ window.__gqData.BANK.push(
       ["VS", ["chess", "mahjong", "reversi", "connect4", "gomoku", "billiards"]],
       ["PZ", ["sudoku", "mines", "memory", "g2048", "rubik", "cubefall"]],
       ["AC", ["snake", "breakout", "flappy", "mole", "simon", "shooter"]],
-      ["CZ", ["blackjack", "roulette", "slots", "baccarat", "videopoker"]],
+      ["CZ", ["blackjack", "roulette", "baccarat", "videopoker"]],
       ["QZ", ["langquiz", "gquiz"]],
       ["FS", ["fishing"]]
     ];
@@ -79017,39 +78242,9 @@ window.__gqData.BANK.push(
     if (sndBtn) { sndBtn.textContent = sndOn ? "音 ON" : "音 OFF"; sndBtn.setAttribute("aria-pressed", sndOn ? "true" : "false"); }
   }
 
-  window.__pachinko = {
-    enter: function () { if (!modeBar) init(); syncSnd(); if (window.__bn761) window.__bn761.ensure(function () { ensureWorld(); drawBoard(); }); kick(); paint(); },
-    ready: function () { return !!C(); },
-    engine: {
-      spec: function () { return C() ? C().spec() : null; },
-      designRtp: function (s) { return C() ? C().SETTINGS[s || setting].rtpDesign : 0; },
-      measure: function (s, n, seed) { return C() ? C().measure(s || setting, n || 3000, seed || 761) : null; }
-    },
-    debugState: function () { return { balls: balls, pendBalls: pendBalls, sessionStake: sessionStake, sessionOpen: sessionOpen, entries: fired, fired: fired, paidOut: paidOut, setting: setting, lifeLaunches: lifeLaunches, power: power, assist: assist, inFlight: world ? world.balls.length : 0, wingOpen: world ? world.wing.open : false, coreReady: !!C(), lastLaunchId: lastLaunchId, lastCashoutId: lastCashoutId, launchSeq: launchSeq, cashSeq: cashSeq }; }
-  };
-
-  if (CZ) CZ.registerSim("pachinko", function (next, plays) {
-    /* plays = balls launched. The chain sampler mirrors the
-       measured physics (core.measure at authoring time,
-       BN-761): funnel ~11%, stage reds ~0.36/0.34/0.31
-       (setting 3), pockets as the design table. Setting 5
-       widens the chain. Returns the session ratio in coins. */
-    var funnelP = 0.49, red = setting === 5 ? [0.339, 0.321, 0.320] : [0.304, 0.321, 0.291];
-    var wingEv = setting === 5 ? 30.4 : 27.0;
-    var stakeCoins = 0, retBalls = 0;
-    for (var i = 0; i < plays; i++) {
-      stakeCoins += 0.2;
-      var r = next();
-      if (r < 0.055) retBalls += 3;                    /* IN */
-      else if (r < 0.135) retBalls += 2;               /* "1" */
-      else if (r < 0.165) retBalls += 5;               /* "2" */
-      if (next() < funnelP) {
-        if (next() < red[0] && next() < red[1] && next() < red[2]) retBalls += wingEv;
-      }
-    }
-    var retCoins = retBalls / 5;
-    return { session: stakeCoins > 0 ? retCoins / stakeCoins : 0 };
-  });
+  /* Retired 2026-12-16: the pachinko title left ARCADE for the
+     Buzan hall space. No public face and no sim registration
+     remain, so this shell is unreachable. */
 })();
 </script>
 <script>/* Module 52 — 数字くじ (6-digit numbers lottery).
@@ -81567,18 +80762,18 @@ window.__gqData.BANK.push(
 
     /* ---------------- GAP #3 bet log + B-10 pass counters ---------------- */
     var GAMBLING_VIEWS = {
-      blackjackView: "blackjack", rouletteView: "roulette", slotsView: "slots",
+      blackjackView: "blackjack", rouletteView: "roulette",
       baccaratView: "baccarat", videopokerView: "videopoker", holdemView: "holdem",
       crapsView: "craps", casinowarView: "casinowar", sicboView: "sicbo",
-      bigsixView: "bigsix", lotteryView: "lottery", pachinkoView: "pachinko",
+      bigsixView: "bigsix", lotteryView: "lottery",
       keibaView: "keiba", keirinView: "keirin", kyoteiView: "kyotei",
       autoraceView: "autorace", sportsbetView: "sportsbet"
     };
     var GAMBLING_KEYS = Object.keys(GAMBLING_VIEWS).map(function (k) { return GAMBLING_VIEWS[k]; });
     var GAME_TITLES = {
-      blackjack: "Blackjack", roulette: "Roulette", slots: "Slots", baccarat: "Baccarat",
+      blackjack: "Blackjack", roulette: "Roulette", baccarat: "Baccarat",
       videopoker: "Video Poker", holdem: "Texas Hold'em", craps: "Craps", casinowar: "Casino War",
-      sicbo: "Sic Bo", bigsix: "Big Six", lottery: "Lottery", pachinko: "Pachinko",
+      sicbo: "Sic Bo", bigsix: "Big Six", lottery: "Lottery",
       keiba: "Keiba", keirin: "Keirin", kyotei: "Kyotei", autorace: "Auto Race", sportsbet: "Sports Bet"
     };
     var pendingStake = {}; /* gameKey -> unsettled real stake total */
@@ -83571,9 +82766,7 @@ window.__BN_VIEW__ = {
 </script>
 <script>/* ============================================================
    Module 64 — Global settings: master volume + settings panel.
-   (2026-11-16, turntable round scope addition, the owner's word:
-   「ゲーム全体の音量などの設定を右上に配置して設定できるように
-   して、始めて開くときは音量0で」)
+   (2026-11-16, turntable round scope addition, the owner's direction)
 
    MASTER VOLUME. One setting (localStorage
    "arcade-settings-v1") governing every sound in ARCADE: all
@@ -95022,7 +94215,7 @@ window.__BN_VIEW__ = {
            .stage never scrolls, so this display root must bring its own
            scroller (the seg-001 scroll-trap treatment, same as .cz2-root).
            Without it the spectate view could not be scrolled from anywhere
-           — the owner's 「盤の上でスワイプできない」 was the visible half. */
+           — the owner's report was the visible half. */
         "#specRoot{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;overflow-anchor:none;-webkit-overflow-scrolling:touch;max-width:1060px;margin:0 auto;padding:6px 10px 22px;color:var(--text,#eef1f6)}" +
         /* BN-527 (tab overlap): the setup rows own their layer
            (position + z-index above the board wrap), chips never
@@ -111819,7 +111012,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = createPata
     sicboView: ".sic-grid", bigsixView: ".big-wheel-wrap", billiardsView: ".pool-wrap",
     rubikView: ".rb-canvas-wrap", chessView: ".board-grid", brainView: ".bv-stagewrap",
     flappyView: "#flpCanvas", snakeView: "#snkCanvas", breakoutView: "#brkCanvas",
-    shooterView: "#shoCanvas", fishingView: "#fishCanvas", pachinkoView: "#pachiCanvas",
+    shooterView: "#shoCanvas", fishingView: "#fishCanvas",
     keibaView: "#kbCanvas", keirinView: "#krCanvas", kyoteiView: "#ktCanvas",
     autoraceView: "#arCanvas", kartgpView: "#kartCanvas", chaosboardView: ".chaos-board",
     holdemView: ".hd-board",
@@ -113425,7 +112618,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = createPata
   }
   function catalogTitles() {
     try { if (window.__achievements && Array.isArray(window.__achievements.titles)) return window.__achievements.titles.slice(); } catch (e) {}
-    return ["chess", "mahjong", "reversi", "connect4", "gomoku", "checkers", "shogi", "chaosboard", "tictactoe", "rubik", "mines", "g2048", "memory", "sudoku", "hitokaki", "arrowpuzzle", "cubefall", "snake", "breakout", "mole", "simon", "flappy", "shooter", "billiards", "fishing", "pcbfarm", "kartgp", "stocks", "smashdown", "tunnelrush", "rusharmy", "holes", "patapin", "blackjack", "roulette", "slots", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "pachinko", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "hairline", "langquiz", "gquiz", "board", "library", "turntable", "retro"];
+    return ["chess", "mahjong", "reversi", "connect4", "gomoku", "checkers", "shogi", "chaosboard", "tictactoe", "rubik", "mines", "g2048", "memory", "sudoku", "hitokaki", "arrowpuzzle", "cubefall", "snake", "breakout", "mole", "simon", "flappy", "shooter", "billiards", "fishing", "pcbfarm", "kartgp", "stocks", "smashdown", "tunnelrush", "rusharmy", "holes", "patapin", "blackjack", "roulette", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "keiba", "keirin", "kyotei", "autorace", "sportsbet", "hairline", "langquiz", "gquiz", "board", "library", "turntable", "retro"];
   }
 
   /* ---------------- foundation store slice (MOT.bn210) ---------------- */
@@ -124060,11 +123253,6 @@ window.__PHOTO_GROUND__ = "data:image/jpeg;base64," +
     "大事な正直話：罫線は過去の記録で、次の1回の確率は罫線の形では変わりません。流れを読む楽しみと、確率の話は分けて考えます。",
     "手数料の分だけ、長い目ではバンカー賭けがプレイヤー賭けよりわずかに不利が小さい、というのが公表されている確率の話です。タイ賭けは配当が高い分、当たる確率が低く不利が大きい賭けです。"
   ] });
-  def("slotsView", "スロット", "honest", { game: "slo", text: [
-    "スロットは1回ごとに独立した抽選で、前に出た目が次の目に影響しません。「もうすぐ当たるはず」という状態は仕組み上ありません。",
-    "還元率はペイラインと配当表から決まります。ライン数を増やすと当たり目は増えますが、1回あたりの賭け金も増えます。",
-    "当たりの演出の強さと確率は別物です。賭け金は1回小さく、回数で楽しむ設計になっています。"
-  ] });
   def("crapsView", "クラップス", "honest", { game: "craps", text: [
     "一番不利が小さいのはパスライン＋オッズベットです。オッズベットは胴元の取り分がゼロの賭けとして知られます（配当が確率どおり）。",
     "反対に、真ん中のワンロール系（エニーセブン等）は配当の見た目より不利が大きい賭けです。置く前にルール画面の配当と確率を見比べるのが読み方です。",
@@ -124089,11 +123277,6 @@ window.__PHOTO_GROUND__ = "data:image/jpeg;base64," +
     "数字くじは当選確率と配当が最初から固定された抽選です。数字の選び方で当たる確率は変わりません（どの組み合わせも同じ確率。ただし端の番号000000・999999だけは前後賞が片側のみで、還元率がわずかに低くなります）。",
     "誕生日などの人気の組み合わせは、当たった時の取り分には影響しませんが、選ぶ楽しみ以上の意味はありません。",
     "買い方のコツは金額を決めておくことだけです。当選確率を上げる買い方は存在しません。"
-  ] });
-  def("pachinkoView", "パチンコ", "honest", { game: "pachinko", text: [
-    "この台の設計還元率は85.02%（公表値）です。玉の打ち方で抽選確率そのものは変わりません。",
-    "釘や風車は玉の入り方の見た目を変えますが、大当たり抽選は入賞ごとに独立です。「ハマっている台がそろそろ当たる」という状態はありません。",
-    "1パックの玉数と交換レートから、1回遊ぶコストを先に計算しておくのが読み方です。"
   ] });
   def("aipredictView", "AI対局 勝敗予想", "odds", { game: "aipredict", text: [
     "倍率は両ペルソナの実際の通算成績から作られています。勝ち数が多い側ほど倍率は低く（当たりやすい代わりに払戻しは小さい）、少ない側ほど高くなります。カードに書かれた推定勝率と倍率を見比べるのが読み方の基本です。",
@@ -126121,9 +125304,9 @@ window.__PHOTO_GROUND__ = "data:image/jpeg;base64," +
   var DECK_KEY = "arcade-review-deck-v1";
   var KART_KEY = "arcade-kartgp-laps-v1";
   var GAME_TITLES = {
-    blackjack: "Blackjack", roulette: "Roulette", slots: "Slots", baccarat: "Baccarat",
+    blackjack: "Blackjack", roulette: "Roulette", baccarat: "Baccarat",
     videopoker: "Video Poker", holdem: "Texas Hold'em", craps: "Craps", casinowar: "Casino War",
-    sicbo: "Sic Bo", bigsix: "Big Six", lottery: "Lottery", pachinko: "Pachinko",
+    sicbo: "Sic Bo", bigsix: "Big Six", lottery: "Lottery",
     keiba: "Keiba", keirin: "Keirin", kyotei: "Kyotei", autorace: "Auto Race", sportsbet: "Sports Bet"
   };
   var GAMBLE_VIEWS = Object.keys(GAME_TITLES).map(function (k) { return k + "View"; });
@@ -150295,21 +149478,9 @@ window.__bn355 = {
     b.addEventListener("click", open);
     v.appendChild(b);
   }
-  try { inject(); setInterval(inject, 3000); } catch (e) {}
-
-  window.__slotsLab423 = {
-    marker: "bn423-1",
-    slotsSpec: slotsSpec,
-    lineTrace: lineTrace,
-    recordSpin: recordSpin,
-    sessionGraph: sessionGraph,
-    recordWin: recordWin,
-    compendium: compendium,
-    saveCompendiumHub: saveCompendiumHub,
-    liveState: liveState,
-    open: open, close: close,
-    view: function () { return { open: !!(panel && !panel.hidden) }; }
-  };
+  /* Retired 2026-12-16: the slots title left ARCADE for the Buzan
+     hall space — the lab no longer injects its button or
+     publishes a public face. */
 })();
 </script>
 <script>
@@ -153237,7 +152408,7 @@ window.__bn355 = {
     action: ["snake", "breakout", "flappy", "shooter", "mole", "tunnelrush", "rusharmy", "smashdown", "holes", "patapin", "kartgp", "billiards"],
     puzzle: ["sudoku", "mines", "g2048", "memory", "simon", "hitokaki", "arrowpuzzle", "tictactoe", "cubefall", "rubik"],
     board: ["chess", "shogi", "checkers", "reversi", "connect4", "gomoku", "mahjong", "chaosboard"],
-    casino: ["blackjack", "roulette", "slots", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery", "pachinko"],
+    casino: ["blackjack", "roulette", "baccarat", "videopoker", "holdem", "craps", "casinowar", "sicbo", "bigsix", "lottery"],
     racebet: ["keiba", "keirin", "kyotei", "autorace", "sportsbet", "aipredict", "stocks"],
     learn: ["fishing", "pcbfarm"]
   };
@@ -153250,10 +152421,10 @@ window.__bn355 = {
     tictactoe: ["三目並べ", "Tic-Tac-Toe"], cubefall: ["CUBEFALL 3D", "CUBEFALL 3D"], rubik: ["ルービックキューブ", "Rubik's Cube"],
     chess: ["チェス", "Chess"], shogi: ["将棋", "Shogi"], checkers: ["チェッカーズ", "Checkers"], reversi: ["リバーシ", "Reversi"],
     connect4: ["四目並べ", "Connect 4"], gomoku: ["五目並べ", "Gomoku"], mahjong: ["麻雀", "Mahjong"], chaosboard: ["合体カオスボード", "Chaos Board"],
-    blackjack: ["ブラックジャック", "Blackjack"], roulette: ["ルーレット", "Roulette"], slots: ["スロット", "Slots"], baccarat: ["バカラ", "Baccarat"],
+    blackjack: ["ブラックジャック", "Blackjack"], roulette: ["ルーレット", "Roulette"], baccarat: ["バカラ", "Baccarat"],
     videopoker: ["ビデオポーカー", "Video Poker"], holdem: ["テキサスホールデム", "Texas Hold'em"], craps: ["クラップス", "Craps"],
     casinowar: ["カジノウォー", "Casino War"], sicbo: ["シックポー", "Sic Bo"], bigsix: ["ビッグシックス", "Big Six"], lottery: ["数字くじ", "Number Lottery"],
-    pachinko: ["パチンコ", "Pachinko"], keiba: ["競馬", "Horse Racing"], keirin: ["競輪", "Keirin"], kyotei: ["ボートレース", "Boat Race"],
+    keiba: ["競馬", "Horse Racing"], keirin: ["競輪", "Keirin"], kyotei: ["ボートレース", "Boat Race"],
     autorace: ["オートレース", "Auto Race"], sportsbet: ["架空リーグベット", "League Betting"], aipredict: ["AI対局 勝敗予想", "AI Match Prediction"],
     stocks: ["マーケット", "Market"], fishing: ["釣り図鑑", "Fishing"], pcbfarm: ["基盤ファーム", "PCB Farm"]
   };
@@ -153991,18 +153162,9 @@ window.__bn355 = {
     b.addEventListener("click", open);
     v.appendChild(b);
   }
-  try { inject(); setInterval(inject, 3000); } catch (e) {}
-
-  window.__pachinkoLab437 = {
-    marker: "bn437-1",
-    pachiSpec: pachiSpec, entryDraw: entryDraw, cashOutFor: cashOutFor,
-    traceStyle: traceStyle, flowOf: flowOf, tracePlan: tracePlan,
-    recordSession: recordSession, sessionList: sessionList, graph: graph, saveGraphHub: saveGraphHub,
-    reachPlan: reachPlan,
-    captureLive: captureLive, liveState: liveState,
-    open: open, close: close,
-    view: function () { return { open: !!(panel && !panel.hidden) }; }
-  };
+  /* Retired 2026-12-16: the pachinko title left ARCADE for the Buzan
+     hall space — the lab no longer injects its button or
+     publishes a public face. */
 })();
 </script>
 <script>
@@ -158528,11 +157690,11 @@ var TARGET_VIEWS = {
 "チェス": "chess", "麻雀": "mahjong",
 "分解ボード": "board", "総合クイズ": "gquiz",
 "ことばクイズ": "langquiz", "ホールデム": "holdem", "リバーシ": "reversi",
-"ルーレット": "roulette", "スロット": "slots", "ビリヤード": "billiards",
+"ルーレット": "roulette", "ビリヤード": "billiards",
 "釣り": "fishing", "五目並べ": "gomoku", "ブラックジャック": "blackjack",
 "ルービックキューブ": "rubik", "競馬": "keiba", "競輪": "keirin",
 "競艇": "kyotei", "オートレース": "autorace", "宝くじ": "lottery",
-"パチンコ": "pachinko", "バカラ": "baccarat", "ビデオポーカー": "videopoker",
+"バカラ": "baccarat", "ビデオポーカー": "videopoker",
 "カジノウォー": "casinowar", "クラップス": "craps", "シックポー": "sicbo",
 "数独": "sudoku", "サイモン": "simon", "スネーク": "snake",
 "マインスイーパー": "mines", "フラッピー": "flappy", "シューティング": "shooter",
@@ -160012,7 +159174,6 @@ rankup: { view: "trophy", via: "exp" },
 gachaSuper: { view: "gacha", via: "exp" },
 legend: { view: "trophy", via: "exp" },
 league: { view: "league", via: "exp" },
-slots777: { view: "slots", via: "game" },
 yakuman: { view: "mahjong", via: "game" },
 hunt: { view: "hunt", via: "genre" },
 highlight: { view: "album", via: "exp" }
@@ -160023,7 +159184,6 @@ nobellab: { view: "nobellab", via: "game" },
 hairline: { view: "hairline", via: "genre" },
 hunt: { view: "hunt", via: "genre" },
 gacha: { view: "gacha", via: "exp" },
-slots: { view: "slots", via: "game" },
 chess: { view: "chess", via: "game" },
 retro: { view: "retro", via: "genre" }
 };
@@ -160960,7 +160120,6 @@ var COUNTS_KEY = "arcade-play-counts";
 var TABLES = [
 { key: "blackjack", ja: "ブラックジャック", vip: true },
 { key: "roulette", ja: "ルーレット", vip: true },
-{ key: "slots", ja: "スロット", vip: true },
 { key: "baccarat", ja: "バカラ", vip: true },
 { key: "videopoker", ja: "ビデオポーカー", vip: true },
 { key: "holdem", ja: "テキサスホールデム", vip: false },
@@ -160969,7 +160128,6 @@ var TABLES = [
 { key: "sicbo", ja: "シックポー", vip: false },
 { key: "bigsix", ja: "ビッグシックス", vip: false },
 { key: "lottery", ja: "数字くじ", vip: false },
-{ key: "pachinko", ja: "パチンコ", vip: false },
 { key: "keiba", ja: "競馬", vip: false },
 { key: "keirin", ja: "競輪", vip: false },
 { key: "kyotei", ja: "ボートレース", vip: false },
@@ -168263,7 +167421,7 @@ body.csheet-off .csheet-wand{display:none !important}
     return null;
   }
 
-  var GAMBLE_KEYS = { roulette: 1, slots: 1, baccarat: 1, videopoker: 1, holdem: 1, craps: 1, casinowar: 1, sicbo: 1, bigsix: 1, lottery: 1, pachinko: 1, keiba: 1, keirin: 1, kyotei: 1, autorace: 1, sportsbet: 1 };
+  var GAMBLE_KEYS = { roulette: 1, baccarat: 1, videopoker: 1, holdem: 1, craps: 1, casinowar: 1, sicbo: 1, bigsix: 1, lottery: 1, keiba: 1, keirin: 1, kyotei: 1, autorace: 1, sportsbet: 1 };
   var BUILDERS = {
     chess: buildChess,
     rubik: buildRubik,
@@ -183835,7 +182993,7 @@ function ensureCore(cb) {
 }
 var EKEY = "arcade-vip-edu-v1";
 function eduOn() { try { return localStorage.getItem(EKEY) === "1"; } catch (e) { return false; } }
-var VIP_KEYS = ["blackjack", "roulette", "slots", "baccarat", "videopoker"];
+var VIP_KEYS = ["blackjack", "roulette", "baccarat", "videopoker"];
 function settleOnOpen(key) {
   try {
     if (VIP_KEYS.indexOf(key) < 0) return "not-vip";
@@ -187307,78 +186465,6 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
-})();
-/* ===== BN-761: Pachinko hanamono rebuild connection (PachinkoHaneCore) =====
-   Owner instruction 2026-12-14: "ARCADEにあるパチンコを
-   それにして" — rebuild the existing pachinko title as the
-   three-stage kurūn hanamono studied from the VCR STORY
-   machine "三段天舞". The play structure (handle POWER ->
-   launch lane -> pin field -> three rotating discs with a
-   red-hole gate per stage -> wings + grand prize pocket)
-   and the crimson-and-gold world are reproduced; the name,
-   logo lettering and the hatted-figure tower motif are NOT
-   copied (they are the other work's original IP) — the
-   tower here is an original ARCADE motif, three jewel
-   discs ("宝珠三段") on a cloud pedestal.
-   The game's pure logic lives in the delayed bundle
-   assets/pachinko/pachinko-hane-core.js: PachinkoHaneCore
-   owns the board geometry, the physics step (shared
-   verbatim by the shell and the headless harness), the
-   kurūn state machine, the two setting presets (3 / 5)
-   and the published payout table. Physics decides every
-   outcome now — the BN-584 digital draw and its frozen
-   table are retired by this round, on the owner's direct
-   order (the BN-584 freeze yields to it). What stays
-   frozen from BN-584: the economy (100 balls = 20 coins,
-   cash-out 5 balls = 1 coin rounded down), the settle-once
-   cash-out through the BN-484 settlement-key path, the
-   run-record save shape, the lab session recording, and
-   the public faces __pachinko / __pachinkoLab437.
-   Public face: window.__bn761. Marker: bn761-1. */
-(function () {
-"use strict";
-var loaded = false, loading = false, waiters = [];
-function eng() { return window.PachinkoHaneCore || null; }
-function loadScript(src, done) {
-  try {
-    var s = document.createElement("script");
-    s.src = src;
-    s.onload = function () { done(true); };
-    s.onerror = function () { done(false); };
-    document.head.appendChild(s);
-  } catch (e) { done(false); }
-}
-function ensureCore(cb) {
-  if (window.PachinkoHaneCore) { loaded = true; if (cb) cb(true); return; }
-  if (cb) waiters.push(cb);
-  if (loading) return;
-  loading = true;
-  loadScript("assets/pachinko/pachinko-hane-core.js", function () {
-    loaded = !!window.PachinkoHaneCore;
-    var w = waiters; waiters = []; w.forEach(function (f) { try { f(loaded); } catch (e) {} });
-    registerGate();
-  });
-}
-function registerGate() {
-  try {
-    if (window.__acceptGate && eng()) window.__acceptGate.register("pachinko-hane", {
-      properties: [
-        { name: "conservation: cash-out round trip — ret x 5 + remainder = balls, remainder in 0..4, ret never negative", run: function () { var C = eng(); var samples = [0, 1, 4, 5, 9, 103, 255, 1000, 12345]; return samples.every(function (n) { var r = C.cashOutFor(n); return r && r.ret >= 0 && r.remainder >= 0 && r.remainder <= 4 && r.ret * 5 + r.remainder === n; }); } },
-        { name: "termination: every simulated launched ball resolves — the measure harness launches N balls and all N leave the board (out, pocket, grand or stage exits are all terminal)", run: function () { var C = eng(); var m = C.measure(3, 400, 99); return m.launched === 400 && m.out + m.stageBlack[0] + m.stageBlack[1] + m.stageBlack[2] + m.stageRed[2] >= 0 && m.rtp > 0; } },
-        { name: "settings order (structural): setting 5 widens every stage's red zone, slows every disc and lengthens the wing window vs setting 3 — the measured ordering is verified in the production harness", run: function () { var C = eng(); var a = C.SETTINGS[3], b = C.SETTINGS[5]; for (var i = 0; i < 3; i++) { if (!(b.redHW[i] > a.redHW[i] && b.omega[i] < a.omega[i])) return false; } return b.wingTicks > a.wingTicks && b.rtpDesign > a.rtpDesign; } },
-        { name: "board finiteness: every pin/disc/pocket coordinate is finite and inside the 340x470 board", run: function () { var C = eng(); var b = C.buildBoard(); var fin = function (o) { return isFinite(o.x !== undefined ? o.x : o.cx) && isFinite(o.y !== undefined ? o.y : o.cy); }; return b.pins.every(fin) && b.discs.every(fin) && b.pockets.every(fin) && fin(b.grand); } }
-      ],
-      determinism: { run: function (seed) { var C = eng(); var m = C.measure(3, 500, seed); return { rtp: m.rtp, funnel: m.funnelRate, red: m.stageRed.join("/") }; } }
-    });
-  } catch (e) {}
-}
-window.__bn761 = {
-  marker: "bn761-1",
-  ensure: ensureCore,
-  ready: function () { return !!eng(); },
-  core: function () { return eng(); }
-};
-ensureCore(function () { registerGate(); });
 })();
 </script>
 </body>
