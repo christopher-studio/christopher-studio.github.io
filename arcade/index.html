@@ -33707,6 +33707,10 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         if (window.__bn485) { try { paid485 = window.__bn485.claimSettle("bjv2-h" + handGen + "-main", totalRet, totalStake, handPts); } catch (e) {} }
         if (handPts) creditBet(paid485, totalStake);
         else chips += paid485;
+        /* bn790-1: win-amount readout — paid485 is the amount this
+           settlement actually paid (post-claim), in whichever mode
+           the hand was played. */
+        if (window.ARCADE_winshow) window.ARCADE_winshow.showOnce("bj", paid485, !handPts);
         paintBreak(sections, totalRet, totalStake);
         if (totalRet > totalStake) {
           sfx("win");
@@ -33872,6 +33876,9 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         if (window.__bn485) { try { paid485s = window.__bn485.claimSettle("bjv2-h" + handGen + "-split", totalRet, totalStake, handPts); } catch (e) {} }
         if (handPts) creditBet(paid485s, totalStake);
         else chips += paid485s;
+        /* bn790-1: win-amount readout (split settlement's own
+           claimed paid amount). */
+        if (window.ARCADE_winshow) window.ARCADE_winshow.showOnce("bj", paid485s, !handPts);
         paintBreak(sections, totalRet, totalStake);
         var text = "スプリット結果：" + words.join("、");
         if (totalRet > totalStake) { sfx("win"); showWinBanner(totalRet); msg(text + " +" + totalRet + (handPts ? " コイン" : " チップ")); }
@@ -34054,6 +34061,17 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         var bjHud = bjView ? bjView.querySelector(".w1-hud") : null;
         var bjSnd = bjHud ? bjHud.querySelector("button[data-sound2],button[data-sound]") : null;
         if (bjPtRow && bjHud && bjSnd) { bjHud.insertBefore(bjPtRow, bjSnd); bjPtRow.classList.add("bn348-topmode"); }
+      } catch (e) {}
+      /* bn790-1: the win-amount readout slot in this same mode row,
+         beside the balance readout (module 381 fills it at settle
+         time with the hand's actual paid amount). */
+      try {
+        var bjRow790 = ptToggle.closest ? ptToggle.closest(".bj-ptrow") : null;
+        if (bjRow790 && !bjRow790.querySelector('[data-winshow="bj"]')) {
+          var wsSlotBj = document.createElement("span");
+          wsSlotBj.className = "winshow"; wsSlotBj.setAttribute("data-winshow", "bj");
+          bjRow790.appendChild(wsSlotBj);
+        }
       } catch (e) {}
       function setPaused(p) {
         if (p === paused) return;
@@ -34320,20 +34338,31 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     function czFreeSave() { try { localStorage.setItem(CZ_FREE_KEY, JSON.stringify(czFreeStore)); } catch (e) {} }
     function czIsFree(g) { return !!czFreeStore[g].free; }
     function czBal(g) { return czFreeStore[g].free ? czFreeStore[g].chips : bal(); }
+    /* bn790-1: win-amount readout hooks (module 381) — the amount
+       passed is this settle path's own credit (ret), never a
+       recomputed figure. Guarded: module 381 loads later, and
+       these run at play time. */
+    function wsSpend16(g, amt) { var W = window.ARCADE_winshow; if (W) W.spend(g, amt); }
+    function wsRefund16(g, amt) { var W = window.ARCADE_winshow; if (W) W.refund(g, amt); }
+    function wsSettle16(g, ret, stake, free) { var W = window.ARCADE_winshow; if (W) W.settle(g, ret, stake, free); }
     function czSpend(g, amt) {
       var st = czFreeStore[g];
-      if (st.free) { if (st.chips < amt) return false; st.chips -= amt; czFreeSave(); return true; }
-      var P = pts(); return !!(P && P.spendPoints && P.spendPoints(amt));
+      if (st.free) { if (st.chips < amt) return false; st.chips -= amt; czFreeSave(); wsSpend16(g, amt); return true; }
+      var P = pts(); var okCz = !!(P && P.spendPoints && P.spendPoints(amt));
+      if (okCz) wsSpend16(g, amt);
+      return okCz;
     }
     function czRefund(g, amt) {
       var st = czFreeStore[g];
-      if (st.free) { st.chips += amt; czFreeSave(); return; }
+      if (st.free) { st.chips += amt; czFreeSave(); wsRefund16(g, amt); return; }
       var P = pts(); if (P && P.creditPoints) P.creditPoints(amt);
+      wsRefund16(g, amt);
     }
     function czCreditBet(g, ret, stake) {
       var st = czFreeStore[g];
-      if (st.free) { st.chips += ret; czFreeSave(); return; }
+      if (st.free) { st.chips += ret; czFreeSave(); wsSettle16(g, ret, stake, true); return; }
       creditBet(ret, stake);
+      wsSettle16(g, ret, stake, false);
     }
     function czUnit(g) { return czIsFree(g) ? " チップ" : " コイン"; }
     function czDeny(g, amt) {
@@ -34427,6 +34456,13 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       bPts.addEventListener("click", function () { setMode(false); });
       bFree.addEventListener("click", function () { setMode(true); });
       el.appendChild(bPts); el.appendChild(bFree); el.appendChild(info); el.appendChild(refill);
+      /* bn790-1: the win-amount readout slot for this game, beside
+         the wallet readout in the same bar. Module 381 finds it by
+         attribute at settle time; this bar never rebuilds its DOM,
+         so one append at mount is enough. */
+      var wsSlot16 = document.createElement("span");
+      wsSlot16.className = "winshow"; wsSlot16.setAttribute("data-winshow", g);
+      el.appendChild(wsSlot16);
       var note = document.createElement("p"); note.className = "cz-mode-note";
       note.textContent = "フリーベットは仮想チップ専用です。コインは増減せず、チップが0になったら補充できます。";
       /* BN-348: the note stays at the bar's old spot (not an empty
@@ -67951,6 +67987,15 @@ window.__gqData.BANK.push(
       return e;
     }
     function writeFreeStore(store) { try { localStorage.setItem(FREE_KEY, JSON.stringify(store)); } catch (e) {} }
+    /* bn790-1: win-amount readout hooks (module 381). The settle
+       RESULT's own credited amount is what gets displayed — the
+       readout never recomputes a number. All hooks are guarded:
+       module 381 loads after this core, and every call site here
+       runs at play time, long after boot. */
+    function wsSpend(game, amt) { var W = window.ARCADE_winshow; if (W) W.spend(game, amt); }
+    function wsRefund(game, amt) { var W = window.ARCADE_winshow; if (W) W.refund(game, amt); }
+    function wsSettle(game, credited, stake, free) { var W = window.ARCADE_winshow; if (W) W.settle(game, credited, stake, free); }
+    function wsSettleSession(game, credited, free) { var W = window.ARCADE_winshow; if (W) W.settleSession(game, credited, free); }
     var gamble = {
       isFree: function (game) { return freeEntry(readFreeStore(), game).free; },
       freeChips: function (game) { return freeEntry(readFreeStore(), game).chips; },
@@ -67986,24 +68031,27 @@ window.__gqData.BANK.push(
         var store = readFreeStore(), e = freeEntry(store, game);
         if (e.free) {
           if (e.chips < amt) return false;
-          e.chips -= amt; writeFreeStore(store); return true;
+          e.chips -= amt; writeFreeStore(store); wsSpend(game, amt); return true;
         }
-        var P = pts(); return !!(P && P.spendPoints && P.spendPoints(amt));
+        var P = pts(); var okSpend = !!(P && P.spendPoints && P.spendPoints(amt));
+        if (okSpend) wsSpend(game, amt);
+        return okSpend;
       },
       /* Stake back (aborted hand / practice buy-in return):
          balance-only credit, lifetime untouched. */
       refund: function (game, amt) {
         amt = Math.floor(+amt || 0); if (amt <= 0) return;
         var store = readFreeStore(), e = freeEntry(store, game);
-        if (e.free) { e.chips += amt; writeFreeStore(store); return; }
+        if (e.free) { e.chips += amt; writeFreeStore(store); wsRefund(game, amt); return; }
         var P = pts(); if (P && P.creditPoints) P.creditPoints(amt);
+        wsRefund(game, amt);
       },
       /* Single-bet settlement: balance receives the full return,
          lifetime gains only the profit (creditBetReturn). */
       settleBet: function (game, ret, stake) {
         ret = Math.floor(+ret || 0); stake = Math.floor(+stake || 0);
         var store = readFreeStore(), e = freeEntry(store, game);
-        if (e.free) { e.chips += ret; writeFreeStore(store); return { free: true, credited: ret, profit: ret - stake }; }
+        if (e.free) { e.chips += ret; writeFreeStore(store); wsSettle(game, ret, stake, true); return { free: true, credited: ret, profit: ret - stake }; }
         var P = pts();
         if (P && P.creditBetReturn) P.creditBetReturn(ret, stake);
         else if (P && P.creditPoints && ret > 0) P.creditPoints(ret);
@@ -68011,6 +68059,7 @@ window.__gqData.BANK.push(
            settlement display: a losing session must show its minus.
            The lifetime total is clamped separately inside
            creditBetReturn, which only ever adds max(0, ret − stake). */
+        wsSettle(game, ret, stake, false);
         return { free: false, credited: ret, profit: ret - stake };
       },
       /* Table-session settlement (Hold'em cash-out):
@@ -68023,11 +68072,15 @@ window.__gqData.BANK.push(
         finalStack = Math.max(0, Math.floor(+finalStack || 0));
         totalIn = Math.max(0, Math.floor(+totalIn || 0));
         var store = readFreeStore(), e = freeEntry(store, game);
-        if (e.free) { e.chips += finalStack; writeFreeStore(store); return { free: true, practice: false, credited: finalStack, profit: finalStack - totalIn }; }
+        if (e.free) { e.chips += finalStack; writeFreeStore(store); wsSettleSession(game, finalStack, true); return { free: true, practice: false, credited: finalStack, profit: finalStack - totalIn }; }
         if (practice) {
           var P = pts(); if (P && P.creditPoints && totalIn > 0) P.creditPoints(totalIn);
+          wsSettleSession(game, totalIn, false);
           return { free: false, practice: true, credited: totalIn, profit: 0 };
         }
+        /* The real-mode branch delegates to settleBet, whose own
+           bn790-1 hook fires with the same credited amount — no
+           second hook here, or the readout would double-count. */
         return gamble.settleBet(game, finalStack, totalIn);
       },
       /* BN-347: exit-refund registry. Every title that holds an
@@ -68895,6 +68948,12 @@ window.__gqData.BANK.push(
         bFree.addEventListener("click", function () { if (GB.setFree(GAME, true, function () { return G.seated; })) { sfx("chip"); refreshMode(); syncSessionUI(); render(); } });
         refill.addEventListener("click", function () { if ((GB.refill ? GB.refill(GAME) : GB.refillIfBroke(GAME))) { sfx("chip"); refreshMode(); syncSessionUI(); } });
         modeBar.appendChild(bPts); modeBar.appendChild(bFree); modeBar.appendChild(info); modeBar.appendChild(refill);
+        /* bn790-1: the win-amount readout slot, beside the wallet
+           readout in the same bar (module 381 fills it from the
+           settleSession result at cash-out). */
+        var wsSlot41 = document.createElement("span");
+        wsSlot41.className = "winshow"; wsSlot41.setAttribute("data-winshow", GAME);
+        modeBar.appendChild(wsSlot41);
         var note = document.createElement("p"); note.className = "cz-mode-note";
         note.textContent = "フリーベットは仮想チップ専用です。コインは増減せず、チップが0になったら補充できます。";
         if (bn348Home && modeBar.classList.contains("bn348-topmode")) { note.classList.add("bn348-note"); bn348Home.appendChild(note); }
@@ -69339,6 +69398,7 @@ window.__gqData.BANK.push(
     var root = document.getElementById("holdemMpRoot");
     if (!PK || !GB || !MP || !root) return;
     var GAME = "holdem";
+    var wsBound43 = false; /* bn790-1: win-readout slot inserted once */
     var SB = 5, BB = 10, AI_STACK = 1000;
     var BUYINS = [200, 500, 1000];
     var LEDGER_KEY = "arcade-holdemmp-pending-v1";
@@ -70305,6 +70365,22 @@ window.__gqData.BANK.push(
       var myPub = byIdx[mySeat];
       el("hmpMyStack").textContent = myPub ? fmt(myPub.stack) : "0";
       el("hmpBal").textContent = fmt(GB.isFree(GAME) ? GB.freeChips(GAME) : GB.balance());
+      /* bn790-1: the win-amount readout slot, inserted once beside
+         the balance chip (this view has no mode bar of its own;
+         the slot rides next to 残高 and module 381 fills it from
+         the settleSession result at cash-out). */
+      if (!wsBound43) {
+        wsBound43 = true;
+        try {
+          var balEl43 = el("hmpBal");
+          var chip43 = balEl43 && balEl43.closest ? balEl43.closest(".w1-chip") : null;
+          if (chip43 && chip43.parentNode) {
+            var wsSlot43 = document.createElement("span");
+            wsSlot43.className = "winshow"; wsSlot43.setAttribute("data-winshow", GAME);
+            chip43.parentNode.insertBefore(wsSlot43, chip43.nextSibling);
+          }
+        } catch (e) {}
+      }
       /* Dealer greets each new hand (presentation only). */
       if (mpDealer && pub.phase === "playing" && pub.handNo && pub.handNo !== mpLastHandNo) {
         mpLastHandNo = pub.handNo;
@@ -73889,6 +73965,12 @@ window.__gqData.BANK.push(
           '<button type="button" data-m="0" class="' + (!free ? "sel" : "") + '">コインベット</button>' +
           '<button type="button" data-m="1" class="' + (free ? "sel" : "") + '">フリーベット（チップ）</button>' +
           '<span class="cz2-wallet">' + walletText() + "</span>" +
+          /* bn790-1: the win-amount readout slot, beside the wallet
+             in the same bar. This refresh rebuilds the bar's
+             innerHTML, so the slot is part of the template and
+             ARCADE_winshow.paint(game) below restores any live
+             running total after the rebuild. */
+          '<span class="winshow" data-winshow="' + game + '"></span>' +
           /* bn789-1: refill is available at ANY time in chip mode
              (unlimited chips), not only at zero. */
           (free ? '<button type="button" data-refill="1" class="cz2-refill">チップ補充</button>' : "");
@@ -73918,6 +74000,9 @@ window.__gqData.BANK.push(
             refresh();
           });
         });
+        /* bn790-1: restore the win readout's live total into the
+           freshly rebuilt slot (exact value, no re-animation). */
+        if (window.ARCADE_winshow) window.ARCADE_winshow.paint(game);
       }
       refresh();
       return { refresh: refresh };
@@ -102508,11 +102593,19 @@ var SEED_REAL = null; /* BN-586: the seed data (about 180 KB) ships as the delay
         '<span>' + esc(L("netWorth")) + ' <b>' + fmt(nw) + '</b></span>' +
         '<span style="color:#8f86b8">' + esc(L("practiceNote")) + '</span>';
     }
-    h += expBar208 + '</div><div class="stk-msg" id="stkMsg"></div>';
+    h += expBar208 +
+      /* bn790-1: the win-amount readout slot in the balance bar —
+         a sale/close shows the amount that was just credited.
+         render() rebuilds this HTML, so paint() runs below. */
+      '<span class="winshow" data-winshow="stocks"></span>' +
+      '</div><div class="stk-msg" id="stkMsg"></div>';
     if (uiTab === "real") h += renderReal();
     else h += renderFic();
     root.innerHTML = h;
     msgEl = root.querySelector("#stkMsg");
+    /* bn790-1: restore the win readout's live amount into the
+       freshly rebuilt balance bar. */
+    if (window.ARCADE_winshow) window.ARCADE_winshow.paint("stocks");
     wire();
     drawAllCharts();
   }
@@ -103017,6 +103110,10 @@ var SEED_REAL = null; /* BN-586: the seed data (about 180 KB) ships as the delay
     var r = eng.sell(uiAcct, selTk, qty);
     if (!r.ok) { say(reasonText(r.reason)); tone(160, 0.15, "sawtooth", 0.03); return r; }
     if (uiAcct === "acct") window.ARCADE_points.creditPoints(r.net);
+    /* bn790-1: win-amount readout — r.net is the exact amount
+       this sale credited (creditPoints floors it for the real
+       account; the practice account's cash took the same net). */
+    if (window.ARCADE_winshow) window.ARCADE_winshow.showOnce("stocks", Math.floor(r.net), uiAcct === "practice");
     tone(520, 0.09, "sine", 0.05); tone(390, 0.12, "sine", 0.05, 0.07);
     checkUnlocks();
     say((ja ? "売りました" : "Sold") + " " + selTk + " " + fmt(r.shares) + (ja ? "株 ・ 損益 " : " sh · P&L ") + fmtS(r.realised) + (r.clamped ? " ・ " + L("clampedNote") : ""));
@@ -103065,6 +103162,9 @@ var SEED_REAL = null; /* BN-586: the seed data (about 180 KB) ships as the delay
     var r = eng.closeExpert(uiAcct, id);
     if (!r.ok) { say(reasonText(r.reason)); tone(160, 0.15, "sawtooth", 0.03); return r; }
     if (uiAcct === "acct") window.ARCADE_points.creditPoints(r.credit);
+    /* bn790-1: win-amount readout — r.credit is the exact amount
+       this close credited back. */
+    if (window.ARCADE_winshow) window.ARCADE_winshow.showOnce("stocks", Math.floor(r.credit), uiAcct === "practice");
     tone(520, 0.09, "sine", 0.05); tone(390, 0.12, "sine", 0.05, 0.07);
     checkUnlocks();
     say((ja ? "決済しました " : "Closed ") + r.tk + " - " + (ja ? "損益 " : "P&L ") + fmtS(r.realised) + (r.borrow > 0.005 ? " - " + L("expBorrow") + " " + r.borrow.toFixed(2) : ""));
@@ -136260,6 +136360,10 @@ window.__bn355 = {
       '<button type="button" id="ap350ModeCoin" class="' + (!free ? "sel" : "") + '">' + S("コインベット", "Coin bet") + "</button>" +
       '<button type="button" id="ap350ModeFree" class="' + (free ? "sel" : "") + '">' + S("フリーベット", "Free bet") + "</button></span>" +
       '<span class="ap350-wallet' + (free ? " is-free" : "") + '" id="ap350Wallet">' + esc(wallet) + "</span>" +
+      /* bn790-1: the win-amount readout slot, beside the wallet in
+         the same row; render() rebuilds this HTML, so paint() is
+         called after the rebuild to restore a live total. */
+      '<span class="winshow" data-winshow="' + GAME + '"></span>' +
       /* bn789-1: anytime refill in chip mode (unlimited chips). */
       (free ? '<button type="button" class="sub" id="ap350Refill">' + S("チップ補充", "Refill chips") + "</button>" : "") + "</div>" +
       '<div class="ap350-stats" id="ap350Stats">' + (en ? "Predictions " + store.stats.bets + " · Hits " + store.stats.hits : "予想 " + store.stats.bets + "回 ／ 的中 " + store.stats.hits + "回") +
@@ -136308,6 +136412,9 @@ window.__bn355 = {
     }
     root.innerHTML = html;
     bind(root);
+    /* bn790-1: restore the win readout's live total into the
+       freshly rebuilt slot. */
+    if (window.ARCADE_winshow) window.ARCADE_winshow.paint(GAME);
   }
   function sideHtml(card, side) {
     var s = card[side];
@@ -186567,6 +186674,175 @@ setTimeout(function () { clearInterval(gateTimer); }, 120000);
         if (g.refill) return g.refill(game);
         if (g.refillIfBroke) return g.refillIfBroke(game);
         return false;
+      }
+    };
+  })();
+
+  /* ===== Win-amount readout (bn790-1, 2026-12-16) =====
+     Owner directive: in every Casino game, a win must be visible
+     AS A NUMBER — 「ちゃんと当たっているという実感が数字でも
+     わかるように」. This module is the shared readout: whenever a
+     settlement actually credits money, a "+N コイン" (coin mode)
+     or chip-icon "+N チップ" (chip mode) readout appears inside
+     the game's own mode bar / HUD area, next to the wallet, and
+     counts up to the running total for the current round.
+
+     The number is NEVER computed here. The economy layer passes
+     the exact credited amount out of its own settle result:
+       - ARCADE_gamble.spend / refund / settleBet / settleSession
+         (module 40) call spend/refund/settle/settleSession below
+         with res.credited from the settlement itself;
+       - module 16's czSpend / czRefund / czCreditBet do the same
+         for roulette / baccarat / video poker;
+       - blackjack (module 15) and the market (module 79), whose
+         settlements are bespoke, call showOnce with the amount
+         their own settle path actually paid (paid485 / r.net /
+         r.credit at the credit site).
+     A repeated settlement key (BN-484) returns the stored result
+     without re-running the settle, so it can never double-display.
+
+     Round semantics: the readout accumulates every credit until
+     the round closes. spend() starts a new round (resetting the
+     total) only when no stake is outstanding — chip-by-chip
+     placement, war re-stakes, rebuys and craps' continuous
+     betting all keep the running total alive; the first fresh
+     stake after everything has settled starts a new count.
+     settleSession() treats the cash-out as the round's whole
+     return and sets the total to the credited stack.
+
+     The readout is transient per round and lives in a
+     [data-winshow="<game>"] slot that each game's bar provides;
+     it is not a balance (the wallet stays the wallet) and not a
+     global overlay. */
+  (function () {
+    "use strict";
+    var CSS = [
+      ".winshow{display:none;align-items:center;gap:4px;font-size:13.5px;font-weight:800;color:#ffd968;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}",
+      ".winshow.on{display:inline-flex}",
+      ".winshow .ws-unit{font-size:11px;font-weight:700;opacity:.85}",
+      ".winshow.is-free{color:#ff9d9d}",
+      ".winshow.pop{animation:wsPop .45s cubic-bezier(.33,1,.68,1)}",
+      "@keyframes wsPop{0%{transform:scale(1.28)}100%{transform:scale(1)}}",
+      "@media (prefers-reduced-motion: reduce){.winshow.pop{animation:none}}"
+    ].join("\n");
+    try {
+      var st = document.createElement("style");
+      st.id = "bn790Styles"; st.textContent = CSS;
+      document.head.appendChild(st);
+    } catch (e) {}
+
+    var games = {};
+    function S(game) {
+      return games[game] || (games[game] = { total: 0, disp: 0, shown: false, free: false, out: 0, raf: 0 });
+    }
+    function fmt(n) { return Math.floor(n).toLocaleString("en-US"); }
+    function els(game) {
+      try { return Array.prototype.slice.call(document.querySelectorAll('[data-winshow="' + game + '"]')); }
+      catch (e) { return []; }
+    }
+    function render(game) {
+      var s = S(game);
+      els(game).forEach(function (el) {
+        el.classList.toggle("is-free", !!s.free);
+        el.classList.toggle("on", !!(s.shown && s.total > 0));
+        el.innerHTML = (s.free ? '<span class="chip-ico" aria-hidden="true"></span>' : "") +
+          "<b>+<span class=\"ws-num\">" + fmt(s.disp) + "</span></b>" +
+          '<span class="ws-unit">' + (s.free ? "チップ" : "コイン") + "</span>";
+      });
+    }
+    function setNum(game) {
+      var s = S(game);
+      els(game).forEach(function (el) {
+        var n = el.querySelector(".ws-num");
+        if (n) n.textContent = fmt(s.disp);
+      });
+    }
+    function animate(game) {
+      var s = S(game);
+      if (s.raf) { try { cancelAnimationFrame(s.raf); } catch (e) {} s.raf = 0; }
+      var from = s.disp, to = s.total;
+      var reduced = false;
+      try { reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+      if (reduced || from === to) { s.disp = to; setNum(game); return; }
+      var t0 = null, dur = 650;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur);
+        var e = 1 - Math.pow(1 - k, 3);
+        s.disp = Math.round(from + (to - from) * e);
+        setNum(game);
+        if (k < 1) s.raf = requestAnimationFrame(step);
+        else { s.disp = to; setNum(game); s.raf = 0; }
+      }
+      s.raf = requestAnimationFrame(step);
+    }
+    function show(game) {
+      render(game);
+      animate(game);
+      els(game).forEach(function (el) {
+        el.classList.remove("pop");
+        try { void el.offsetWidth; } catch (e) {}
+        el.classList.add("pop");
+      });
+    }
+    var api = {
+      /* A stake left the wallet. A fresh stake with nothing
+         outstanding closes the previous round's readout. */
+      spend: function (game, amt) {
+        amt = Math.floor(+amt || 0); if (amt <= 0) return;
+        var s = S(game);
+        if (s.out <= 0 && s.shown) { s.total = 0; s.disp = 0; s.shown = false; if (s.raf) { try { cancelAnimationFrame(s.raf); } catch (e) {} s.raf = 0; } render(game); }
+        s.out += amt;
+      },
+      refund: function (game, amt) {
+        var s = S(game);
+        s.out = Math.max(0, s.out - Math.floor(+amt || 0));
+      },
+      /* Single-bet settlement: credited is the settle result's
+         own paid amount; the running total grows by exactly it. */
+      settle: function (game, credited, stake, free) {
+        var s = S(game);
+        s.out = Math.max(0, s.out - Math.floor(+stake || 0));
+        credited = Math.floor(+credited || 0);
+        if (credited > 0) { s.total += credited; s.free = !!free; s.shown = true; show(game); }
+      },
+      /* Table-session cash-out: the credited stack IS the round's
+         return, so the total becomes it (never accumulates). */
+      settleSession: function (game, credited, free) {
+        var s = S(game);
+        s.out = 0;
+        credited = Math.floor(+credited || 0);
+        if (credited > 0) { s.total = credited; s.free = !!free; s.shown = true; show(game); }
+      },
+      /* Bespoke one-shot settlements (blackjack hand, market
+         sale/close): the amount paid by that settle, shown as
+         its own round. */
+      showOnce: function (game, amount, free) {
+        amount = Math.floor(+amount || 0);
+        if (amount <= 0) return;
+        var s = S(game);
+        s.total = amount; s.disp = 0; s.free = !!free; s.shown = true;
+        show(game);
+      },
+      /* Bars that rebuild their innerHTML (CZ2, AI Predict,
+         Market) call this after a refresh so a live total is
+         restored exactly, without re-animating. */
+      paint: function (game) {
+        var s = S(game);
+        if (s.shown) s.disp = s.total;
+        render(game);
+      },
+      _games: games
+    };
+    window.ARCADE_winshow = api;
+    /* Verification surface for probes (same pattern as __bn789):
+       lets a probe assert the readout state per game and that the
+       settle hooks are wired. */
+    window.__bn790 = {
+      v: "bn790-1",
+      state: function (game) {
+        var s = games[game];
+        return s ? { total: s.total, disp: s.disp, shown: s.shown, free: s.free, out: s.out } : null;
       }
     };
   })();
