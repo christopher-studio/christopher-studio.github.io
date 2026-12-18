@@ -525,6 +525,19 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       .bv-today-body { margin: 0; font-size: 13.5px; line-height: 1.7; color: #b9c6de; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
       .bv-today-open { margin-top: 10px; min-height: 40px; border: 0; border-radius: 999px; background: #e8ecf4; color: #0a1122; font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 8px 16px; cursor: pointer; }
       .bv-today-open:active { transform: scale(.97); }
+      /* Collapsible (2026-12-18, Ryuichi directive): the card rests
+         in a compact strip — head row + one title line + the toggle —
+         so the view below gets the height; tapping the toggle opens
+         the full card (excerpt + open button) in place. The card is
+         flex 0 0 auto in the column root, so every pixel it gives
+         up goes straight to .bv-main. Display-only state: nothing
+         is stored and the day's pick is untouched. */
+      .bv-today-toggle { flex: 0 0 auto; min-height: 36px; border: 1px solid #26355a; border-radius: 999px; background: #131c30; color: #a9c2e8; font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 6px 13px; cursor: pointer; }
+      .bv-today-toggle:active { transform: scale(.97); }
+      .bv-today.is-mini { padding: 8px 14px 9px; }
+      .bv-today.is-mini .bv-today-title { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin: 5px 0 0; }
+      .bv-today.is-mini .bv-today-body, .bv-today.is-mini .bv-today-open { display: none; }
+      @media (max-width: 640px) { .bv-today.is-mini { padding: 8px 12px 9px; } }
       @media (max-width: 640px) { .bv-today { margin: 2px 8px 6px; padding: 9px 12px 11px; } .bv-today-title { font-size: 15.5px; } .bv-today-body { -webkit-line-clamp: 2; } }
 
       .bv-title { font-family: var(--font-display); font-size: 16.5px; font-weight: 900; letter-spacing: 0.02em; }
@@ -5219,7 +5232,7 @@ function geoClassify(title, body, genreCode, idx) {
 <!-- /PTR-SNIPPET v1.2 -->
 <script>
 /* STUDIO page dictionary for the global language switcher (LANG-SNIPPET v1) */
-window.__STUDIO_DICT__ = {"brainSignSub": {"en": "STUDIO C — KNOWLEDGE LIBRARY BRAIN VIEW", "ja": "STUDIO C — 知識ライブラリ ブレイン・ビュー", "de": "STUDIO C — WISSENSBIBLIOTHEK BRAIN VIEW", "es": "STUDIO C — BIBLIOTECA DEL CONOCIMIENTO BRAIN VIEW", "fr": "STUDIO C — BIBLIOTHÈQUE DU SAVOIR BRAIN VIEW", "ko": "STUDIO C — 지식 도서관 BRAIN VIEW", "pt": "STUDIO C — BIBLIOTECA DO CONHECIMENTO BRAIN VIEW", "zh": "STUDIO C — 知识图书馆 BRAIN VIEW"}, "title": {"en": "Brain — Studio C, Knowledge Library Brain View · Christopher Studio", "ja": "Brain — Studio C、知識ライブラリ ブレイン・ビュー · Christopher Studio", "de": "Brain — Studio C, Brain View der Wissensbibliothek · Christopher Studio", "es": "Brain — Studio C, vista Brain de la biblioteca del conocimiento · Christopher Studio", "fr": "Brain — Studio C, vue Brain de la bibliothèque du savoir · Christopher Studio", "ko": "Brain — Studio C, 지식 도서관 Brain View · Christopher Studio", "pt": "Brain — Studio C, vista Brain da biblioteca do conhecimento · Christopher Studio", "zh": "Brain — Studio C，知识图书馆 Brain View · Christopher Studio"}, "todayLabel": {"en": "TODAY'S KNOWLEDGE", "ja": "今日の知識", "ko": "오늘의 지식", "zh": "今日知识", "zht": "今日知識", "es": "CONOCIMIENTO DE HOY", "fr": "SAVOIR DU JOUR", "de": "WISSEN DES TAGES", "pt": "CONHECIMENTO DE HOJE", "it": "CONOSCENZA DI OGGI"}, "todayOpen": {"en": "Open this entry", "ja": "この知識を開く", "ko": "이 지식 열기", "zh": "打开这条知识", "zht": "打開這條知識", "es": "Abrir esta entrada", "fr": "Ouvrir cette entrée", "de": "Diesen Eintrag öffnen", "pt": "Abrir esta entrada", "it": "Apri questa voce"}};
+window.__STUDIO_DICT__ = {"brainSignSub": {"en": "STUDIO C — KNOWLEDGE LIBRARY BRAIN VIEW", "ja": "STUDIO C — 知識ライブラリ ブレイン・ビュー", "de": "STUDIO C — WISSENSBIBLIOTHEK BRAIN VIEW", "es": "STUDIO C — BIBLIOTECA DEL CONOCIMIENTO BRAIN VIEW", "fr": "STUDIO C — BIBLIOTHÈQUE DU SAVOIR BRAIN VIEW", "ko": "STUDIO C — 지식 도서관 BRAIN VIEW", "pt": "STUDIO C — BIBLIOTECA DO CONHECIMENTO BRAIN VIEW", "zh": "STUDIO C — 知识图书馆 BRAIN VIEW"}, "title": {"en": "Brain — Studio C, Knowledge Library Brain View · Christopher Studio", "ja": "Brain — Studio C、知識ライブラリ ブレイン・ビュー · Christopher Studio", "de": "Brain — Studio C, Brain View der Wissensbibliothek · Christopher Studio", "es": "Brain — Studio C, vista Brain de la biblioteca del conocimiento · Christopher Studio", "fr": "Brain — Studio C, vue Brain de la bibliothèque du savoir · Christopher Studio", "ko": "Brain — Studio C, 지식 도서관 Brain View · Christopher Studio", "pt": "Brain — Studio C, vista Brain da biblioteca do conhecimento · Christopher Studio", "zh": "Brain — Studio C，知识图书馆 Brain View · Christopher Studio"}, "todayLabel": {"en": "TODAY'S KNOWLEDGE", "ja": "今日の知識", "ko": "오늘의 지식", "zh": "今日知识", "zht": "今日知識", "es": "CONOCIMIENTO DE HOY", "fr": "SAVOIR DU JOUR", "de": "WISSEN DES TAGES", "pt": "CONHECIMENTO DE HOJE", "it": "CONOSCENZA DI OGGI"}, "todayOpen": {"en": "Open this entry", "ja": "この知識を開く", "ko": "이 지식 열기", "zh": "打开这条知识", "zht": "打開這條知識", "es": "Abrir esta entrada", "fr": "Ouvrir cette entrée", "de": "Diesen Eintrag öffnen", "pt": "Abrir esta entrada", "it": "Apri questa voce"}, "todayMore": {"en": "Expand", "ja": "ひらく", "ko": "펼치기", "zh": "展开", "zht": "展開", "es": "Expandir", "fr": "Déplier", "de": "Aufklappen", "pt": "Expandir", "it": "Espandi"}, "todayLess": {"en": "Collapse", "ja": "たたむ", "ko": "접기", "zh": "收起", "zht": "收起", "es": "Contraer", "fr": "Replier", "de": "Zuklappen", "pt": "Recolher", "it": "Comprimi"}};
 </script>
 <!-- LANG-SNIPPET v1 (2026-12-05, Ryuichi order): the global STUDIO language
      switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
@@ -5694,6 +5707,8 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
   var GENRE_JA_BY_CODE = { mech: "仕組み・機械", math: "数学", digital: "コンピュータ・デジタル", science: "科学", nature: "自然と宇宙", body: "体と脳", music: "音楽", food: "食・ドリンク", hosp: "ホスピタリティ", sports: "スポーツ", games: "チェス・ゲーム", history: "歴史と文化", city: "街と交通", money: "お金と社会", marketing: "マーケティング", words: "言葉・言語", visual: "写真・映像", other: "その他", psych: "心理学" };
   var LABEL = { en: "TODAY'S KNOWLEDGE", ja: "今日の知識", ko: "오늘의 지식", zh: "今日知识", zht: "今日知識", es: "CONOCIMIENTO DE HOY", fr: "SAVOIR DU JOUR", de: "WISSEN DES TAGES", pt: "CONHECIMENTO DE HOJE", it: "CONOSCENZA DI OGGI" };
   var OPEN = { en: "Open this entry", ja: "この知識を開く", ko: "이 지식 열기", zh: "打开这条知识", zht: "打開這條知識", es: "Abrir esta entrada", fr: "Ouvrir cette entrée", de: "Diesen Eintrag öffnen", pt: "Abrir esta entrada", it: "Apri questa voce" };
+  var MORE = { en: "Expand", ja: "ひらく", ko: "펼치기", zh: "展开", zht: "展開", es: "Expandir", fr: "Déplier", de: "Aufklappen", pt: "Expandir", it: "Espandi" };
+  var LESS = { en: "Collapse", ja: "たたむ", ko: "접기", zh: "收起", zht: "收起", es: "Contraer", fr: "Replier", de: "Zuklappen", pt: "Recolher", it: "Comprimi" };
   var LOCALE = { en: "en-US", ja: "ja-JP", ko: "ko-KR", zh: "zh-CN", zht: "zh-TW", es: "es-ES", fr: "fr-FR", de: "de-DE", pt: "pt-PT", it: "it-IT" };
   function lang() {
     try { if (window.arcadeLang) return window.arcadeLang(); } catch (e) {}
@@ -5710,6 +5725,20 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
     return cut + "…";
   }
   var card = null, curIdx = -1, curDay = "", topicsRef = null;
+  /* Collapse state (2026-12-18): compact by default, per Ryuichi's
+     request — the strip shows the date, the genre and one title
+     line; the toggle opens the full card. In-memory only. */
+  var expanded = false;
+  function applyState() {
+    if (!card) return;
+    var L = lang();
+    card.classList.toggle("is-mini", !expanded);
+    var tg = card.querySelector(".bv-today-toggle");
+    if (tg) {
+      tg.textContent = expanded ? (LESS[L] || LESS.en) : (MORE[L] || MORE.en);
+      tg.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }
+  }
   function render() {
     if (!card || !topicsRef || !topicsRef.length) return;
     var now = new Date();
@@ -5731,6 +5760,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
     card.querySelector(".bv-today-title").textContent = title;
     card.querySelector(".bv-today-body").textContent = excerpt(body);
     card.querySelector(".bv-today-open").textContent = OPEN[L] || OPEN.en;
+    applyState();
     card.hidden = false;
   }
   function insert() {
@@ -5744,10 +5774,15 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
     card.setAttribute("aria-label", "Today's Knowledge");
     card.hidden = true;
     card.innerHTML =
-      '<div class="bv-today-head"><span class="bv-today-label"></span><span class="bv-today-date"></span><span class="bv-today-genre"></span></div>' +
+      '<div class="bv-today-head"><span class="bv-today-label"></span><span class="bv-today-date"></span><span class="bv-today-genre"></span><button type="button" class="bv-today-toggle" aria-expanded="false"></button></div>' +
       '<h3 class="bv-today-title"></h3>' +
       '<p class="bv-today-body"></p>' +
       '<button type="button" class="bv-today-open"></button>';
+    card.querySelector(".bv-today-toggle").addEventListener("click", function () {
+      expanded = !expanded;
+      applyState();
+    });
+    applyState();
     card.querySelector(".bv-today-open").addEventListener("click", function () {
       if (curIdx < 0 || !window.__BRAIN_VIEW__) return;
       try {
