@@ -509,6 +509,33 @@ a.sgx-btn{text-decoration:none;display:inline-block;line-height:1.35}
   </div>
 </section>
 
+<style>
+/* Collapsible category groups (Ryuichi's order, 2026-12-19): the
+   dictionary renders one section per category, closed by default —
+   a header row (category name + count + chevron) is all that shows
+   until the reader opens it. The card layout inside .catcards is
+   the original .grid layout, unchanged. */
+#grid{display:block}
+.catgroup{margin-top:20px}
+.catgroup:first-child{margin-top:14px}
+.cathead{
+  display:flex;align-items:center;gap:12px;width:100%;
+  background:var(--rack);border:2px solid var(--edge);border-radius:var(--r-md);
+  padding:14px 16px;cursor:pointer;color:var(--bone);
+  font-family:var(--mono);text-align:left;
+  transition:transform .18s var(--spring), border-color .15s var(--ease-ui);
+}
+.cathead:active{transform:scale(.99)}
+.cathead .catname{font-size:14px;font-weight:700;letter-spacing:.14em}
+.cathead .catcount{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--dim)}
+.cathead .catchev{margin-left:auto;color:var(--amber);flex:none;transition:transform .25s var(--ease-ui)}
+.catgroup.open .cathead{border-color:var(--amber)}
+.catgroup.open .catchev{transform:rotate(180deg)}
+.catbody{display:none}
+.catgroup.open .catbody{display:block}
+.catcards{margin-top:14px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+@media (max-width:560px){.catcards{grid-template-columns:1fr}}
+</style>
 <main class="grid" id="grid"></main>
 <p class="empty" id="empty" data-i18n="emptySigns">No sign matches that search yet.<br><span lang="ja">該当するサインはまだありません。</span></p>
 
@@ -1580,21 +1607,77 @@ function cardHTML(s, idx){
   return h;
 }
 
+/* Collapsible category groups (Ryuichi's order, 2026-12-19): render()
+   emits one <section class="catgroup"> per category that has matching
+   signs, in CATS order, signs in SIGNS order inside each group. Groups
+   are CLOSED by default. A group renders open when the reader opened
+   it by hand (openState), while a search gives it matches, or when its
+   category chip is the active filter. openState is reset when the
+   filter context changes (chip switch, or the search box crossing the
+   empty / non-empty boundary), so a stale manual choice never hides
+   fresh search results. */
+var openState = {};
+function groupOpen(cat, q){
+  if (Object.prototype.hasOwnProperty.call(openState, cat)) return openState[cat];
+  if (q) return true;
+  return activeCat === cat;
+}
 function render(){
   var q = (searchEl.value || "").trim().toLowerCase();
   var shown = 0, html = "";
+  var buckets = {}, counts = {}, order = [];
   SIGNS.forEach(function(s, i){
     if (activeCat !== "all" && s.cat !== activeCat) return;
     if (q){
       var hay = (s.en+" "+s.gloss+" "+s.ja+" "+(s.lang||"ASL")+" "+s.hand[0]+" "+s.hand[1]).toLowerCase();
       if (hay.indexOf(q) === -1) return;
     }
-    html += cardHTML(s, i); shown++;
+    if (!buckets[s.cat]){ buckets[s.cat] = ""; counts[s.cat] = 0; order.push(s.cat); }
+    buckets[s.cat] += cardHTML(s, i); counts[s.cat]++; shown++;
+  });
+  var catOrder = CATS.map(function(c){ return c[0]; });
+  order.sort(function(a, b){ return catOrder.indexOf(a) - catOrder.indexOf(b); });
+  order.forEach(function(cat){
+    var open = groupOpen(cat, q);
+    html += '<section class="catgroup' + (open ? ' open' : '') + '" data-cat="' + cat + '">'
+      + '<button type="button" class="cathead" data-cat="' + cat + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
+      + '<span class="catname">' + esc(catLabel(cat)) + '</span>'
+      + '<span class="catcount">' + counts[cat] + '</span>'
+      + '<svg class="catchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9 L12 16 L19 9"/></svg>'
+      + '</button>'
+      + '<div class="catbody"><div class="catcards">' + buckets[cat] + '</div></div>'
+      + '</section>';
   });
   grid.innerHTML = html;
   emptyEl.style.display = shown ? "none" : "block";
   popNum(countEl, window.__sgFmt ? window.__sgFmt("showingFmt", shown, SIGNS.length) : "SHOWING " + shown + " / " + SIGNS.length + " SIGNS");
 }
+
+/* Header taps toggle a group in place (no re-render, so the animated
+   diagrams keep their state); the choice is remembered in openState
+   so later re-renders (language switch, further typing) respect it
+   until the filter context changes. */
+grid.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest(".cathead") : null;
+  if (!b || !grid.contains(b)) return;
+  var cat = b.getAttribute("data-cat");
+  var sec = b.parentNode;
+  var open = !sec.classList.contains("open");
+  openState[cat] = open;
+  sec.classList.toggle("open", open);
+  b.setAttribute("aria-expanded", open ? "true" : "false");
+});
+/* Reveal hook for jump-to-sign flows (the sign-of-the-day button):
+   force a group open after a render, in the DOM and in openState. */
+window.__dictOpenCat = function(cat){
+  openState[cat] = true;
+  var sec = grid.querySelector('.catgroup[data-cat="' + cat + '"]');
+  if (sec){
+    sec.classList.add("open");
+    var b = sec.querySelector(".cathead");
+    if (b) b.setAttribute("aria-expanded", "true");
+  }
+};
 
 CATS.forEach(function(c){
   var b = document.createElement("button");
@@ -1604,13 +1687,20 @@ CATS.forEach(function(c){
   b.setAttribute("aria-label", c[1] + " (" + c[2] + ")");
   b.addEventListener("click", function(){
     activeCat = c[0];
+    openState = {};
     chipsEl.querySelectorAll(".chip").forEach(function(x){ x.classList.remove("on"); });
     b.classList.add("on");
     render();
   });
   chipsEl.appendChild(b);
 });
-searchEl.addEventListener("input", render);
+var prevQ = "";
+searchEl.addEventListener("input", function(){
+  var q = (searchEl.value || "").trim();
+  if ((q === "") !== (prevQ === "")) openState = {};
+  prevQ = q;
+  render();
+});
 render();
 </script>
 <script>
@@ -3072,6 +3162,7 @@ refreshTexts();
     } else {
       render();
     }
+    if (window.__dictOpenCat) window.__dictOpenCat(s.cat);
     var svg = document.querySelector('#grid svg.sg-fig[data-en="' + s.en + '"]');
     var card = svg ? svg.closest('.sign') : null;
     if (card){
