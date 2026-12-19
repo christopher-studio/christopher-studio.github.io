@@ -261,6 +261,40 @@
       details.d-sec summary::-webkit-details-marker{ display:none; }
       details.d-sec summary::after{ content:"＋"; margin-left:auto; font-weight:900; color:var(--accent); }
       details.d-sec[open ] summary::after{ content:"－"; }
+      details.d-sec > summary > h3{ margin:0; flex:1; min-width:0; }
+      details.d-sec[open ] > summary{ margin-bottom:10px; }
+
+      /* ---------- collapse-by-default folds ---------- */
+      .xfold > summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; min-height:48px; }
+      .xfold > summary::-webkit-details-marker{ display:none; }
+      .xfold > summary::after{ content:"＋"; margin-left:8px; font-weight:900; color:var(--accent); flex:0 0 auto; }
+      .xfold[open ] > summary::after{ content:"－"; }
+      .xfold > summary .ftitle{ flex:1; min-width:0; }
+      .xfold > summary .n{
+        flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-ink);
+        display:inline-flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800;
+        font-family:"Archivo",sans-serif;
+      }
+      .foldplain{ margin-top:20px; }
+      .foldplain > summary{ font-size:1.05rem; font-weight:900; padding:4px 0; }
+      .foldplain .foldbody{ padding-bottom:4px; }
+      .bodyhero .foldplain{ margin-top:14px; }
+      .bodyhero .foldplain > summary{ font-size:.95rem; min-height:44px; }
+      .selsum{ font-weight:500; color:var(--ink2); font-size:.84rem; text-align:right; }
+      details.position > summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; min-height:30px; }
+      details.position > summary::-webkit-details-marker{ display:none; }
+      details.position > summary::after{ content:"＋"; margin-left:auto; font-weight:900; color:var(--accent); flex:0 0 auto; }
+      details.position[open ] > summary::after{ content:"－"; }
+      details.position > summary b{ margin:0; }
+      .srcfold{ margin-top:10px; }
+      .srcfold > summary{ cursor:pointer; list-style:none; font-size:.8rem; font-weight:800; color:var(--ink2); min-height:32px; display:flex; align-items:center; gap:6px; }
+      .srcfold > summary::-webkit-details-marker{ display:none; }
+      .srcfold > summary::after{ content:"＋"; font-weight:900; color:var(--accent); }
+      .srcfold[open ] > summary::after{ content:"－"; }
+      .srcfold .src{ margin-top:2px; }
+      details.mixgraph > summary{ font-size:1.05rem; font-weight:900; min-height:44px; }
+      details.foldcard > summary{ min-height:30px; }
+      details.foot > summary{ font-size:.92rem; min-height:40px; }
       .ing-card{ padding:0; overflow:hidden; }
       .growbtn{ flex:1; display:flex; align-items:center; gap:12px; text-align:left; background:none; border:0; font:inherit; color:inherit; padding:14px 16px; cursor:pointer; min-height:56px; }
       .cmpbtn{ flex:0 0 auto; align-self:stretch; border:0; border-left:1px solid var(--line); background:var(--surface2); color:var(--ink2); font:inherit; font-size:.78rem; font-weight:800; padding:8px 10px; cursor:pointer; min-width:64px; }
@@ -380,11 +414,11 @@
         </div>
       </div>
 
-      <div class="position">
-        <b data-i18n="posT">このガイドの位置づけ</b>
+      <details class="position">
+        <summary><b data-i18n="posT">このガイドの位置づけ</b></summary>
         <span data-i18n="posB">民間の情報ページであり、政府機関・公的機関の公式サイトではありません。内容は各国の公式医薬品ラベルと公的機関の一般向け情報を出典として作成していますが、診断・治療の代わりにはなりません。迷ったら薬剤師・医師に相談してください。</span>
         <div class="src" style="margin-top:6px"><span data-i18n="updated">最終更新</span>：2026-12-19</div>
-      </div>
+      </details>
 
       <div id="countryNotice" class="alert info hidden" role="status"></div>
       <div class="tabs" role="tablist">
@@ -407,33 +441,56 @@
           </div>
           <div id="bodyConfirm"></div>
           <div id="bodyZoom"></div>
-          <h3 class="bh-sub" data-i18n="bodyListT">部位リスト（文字から選ぶ）</h3>
-          <div id="bodyList"></div>
-          <h3 class="bh-sub" data-i18n="bodyGenT">場所では選べない症状</h3>
-          <p class="hint" data-i18n="bodyGenH">熱やだるさのように、場所が決まらない症状はこちらから選んでください。</p>
-          <div class="chips symgrid mini" id="bodyGeneral"></div>
+          <details class="xfold foldplain">
+            <summary><span class="ftitle" data-i18n="bodyListT">部位リスト（文字から選ぶ）</span></summary>
+            <div class="foldbody"><div id="bodyList"></div></div>
+          </details>
+          <details class="xfold foldplain">
+            <summary><span class="ftitle" data-i18n="bodyGenT">場所では選べない症状</span></summary>
+            <div class="foldbody">
+              <p class="hint" data-i18n="bodyGenH">熱やだるさのように、場所が決まらない症状はこちらから選んでください。</p>
+              <div class="chips symgrid mini" id="bodyGeneral"></div>
+            </div>
+          </details>
         </div>
         <h2 class="sec"><span class="n">!</span><span data-i18n="d0t">先に確認：危険なサイン</span></h2>
         <p class="hint" data-i18n="d0h">次のサインが1つでもあれば、市販薬で様子を見ず、すぐ受診するか救急に連絡してください。</p>
         <div class="chips" id="dangerChips"></div>
-        <p class="src" data-i18n="srcDanger">出典：NHS（英国）の救急案内、厚生労働省の救急相談案内（#7119／#8000）</p>
+        <details class="srcfold">
+          <summary data-i18n="srcT">出典</summary>
+          <p class="src" data-i18n="srcDanger">出典：NHS（英国）の救急案内、厚生労働省の救急相談案内（#7119／#8000）</p>
+        </details>
 
         <h2 class="sec"><span class="n">1</span><span data-i18n="s1t">症状を選ぶ（複数OK）</span></h2>
         <p class="hint" data-i18n="s1h">いま一番つらい症状をタップしてください。</p>
         <div class="chips symgrid" id="symChips"></div>
 
-        <h2 class="sec"><span class="n">2</span><span data-i18n="s2t">あなたの状態</span></h2>
-        <p class="hint" data-i18n="s2h">年齢層を1つ選び、当てはまる状態があればタップしてください。安全性の判定に使います。</p>
-        <div class="seg" id="ageSeg" style="margin-bottom:10px"></div>
-        <div class="chips" id="condChips"></div>
-        <p class="hint" style="font-weight:800;color:var(--ink);margin-top:14px" data-i18n="algT">薬・成分のアレルギー（過去に発疹・発作・腫れが出たもの）</p>
-        <div class="chips" id="allergyChips"></div>
-        <p class="src" data-i18n="srcCond">判定の出典：各成分の公式ラベル（PMDA添付文書／FDA DailyMed／NHS／Health Canada）の禁忌・警告欄</p>
+        <details class="xfold foldplain" id="step2Fold">
+          <summary><span class="n">2</span><span class="ftitle" data-i18n="s2t">あなたの状態</span><span class="selsum" id="step2Sum"></span></summary>
+          <div class="foldbody">
+            <p class="hint" data-i18n="s2h">年齢層を1つ選び、当てはまる状態があればタップしてください。安全性の判定に使います。</p>
+            <div class="seg" id="ageSeg" style="margin-bottom:10px"></div>
+            <div class="chips" id="condChips"></div>
+            <p class="hint" style="font-weight:800;color:var(--ink);margin-top:14px" data-i18n="algT">薬・成分のアレルギー（過去に発疹・発作・腫れが出たもの）</p>
+            <div class="chips" id="allergyChips"></div>
+            <details class="srcfold">
+              <summary data-i18n="srcT">出典</summary>
+              <p class="src" data-i18n="srcCond">判定の出典：各成分の公式ラベル（PMDA添付文書／FDA DailyMed／NHS／Health Canada）の禁忌・警告欄</p>
+            </details>
+          </div>
+        </details>
 
-        <h2 class="sec"><span class="n">3</span><span data-i18n="s3t">いま飲んでいる薬・習慣</span></h2>
-        <p class="hint" data-i18n="s3h">飲み合わせのチェックに使います。当てはまるものをすべて選んでください。</p>
-        <div class="chips" id="medChips"></div>
-        <p class="src" data-i18n="srcMed">判定の出典：FDA DailyMed 相互作用欄、NHS 相互作用案内、AGS Beers Criteria（高齢者）</p>
+        <details class="xfold foldplain" id="step3Fold">
+          <summary><span class="n">3</span><span class="ftitle" data-i18n="s3t">いま飲んでいる薬・習慣</span><span class="selsum" id="step3Sum"></span></summary>
+          <div class="foldbody">
+            <p class="hint" data-i18n="s3h">飲み合わせのチェックに使います。当てはまるものをすべて選んでください。</p>
+            <div class="chips" id="medChips"></div>
+            <details class="srcfold">
+              <summary data-i18n="srcT">出典</summary>
+              <p class="src" data-i18n="srcMed">判定の出典：FDA DailyMed 相互作用欄、NHS 相互作用案内、AGS Beers Criteria（高齢者）</p>
+            </details>
+          </div>
+        </details>
 
         <button class="cta" id="runCheck" type="button" data-i18n="runBtn">候補を表示する</button>
         <div id="results" style="margin-top:18px"></div>
@@ -443,8 +500,13 @@
       <!-- ============ 成分ライブラリ ============ -->
       <section class="view" id="view-lib">
         <input class="search" id="libSearch" type="search" data-i18n-ph="libPh" placeholder="成分名・症状で検索（例：頭痛、イブプロフェン）" />
-        <div class="catfilter" id="catFilter"></div>
-        <div class="libfilters" id="libFilters"></div>
+        <details class="xfold foldplain" style="margin-top:2px">
+          <summary><span class="ftitle" data-i18n="filterT">絞り込み</span></summary>
+          <div class="foldbody">
+            <div class="catfilter" id="catFilter"></div>
+            <div class="libfilters" id="libFilters"></div>
+          </div>
+        </details>
         <div id="cmpBar" class="hidden" style="margin-bottom:12px"></div>
         <div id="libList"></div>
         <div class="trustslot"></div>
@@ -452,11 +514,11 @@
 
       <!-- ============ 飲み合わせ ============ -->
       <section class="view" id="view-mix">
-        <div class="mixgraph" id="mixGraphBox">
-          <h2 class="sec" style="margin-top:0" data-i18n="graphT">組み合わせの関係図</h2>
+        <details class="mixgraph xfold" id="mixGraphBox">
+          <summary><span class="ftitle" data-i18n="graphT">組み合わせの関係図</span></summary>
           <div id="mixGraph"></div>
           <div class="glegend"><span><span class="sw"></span><span data-i18n="legendNg">一緒に飲まない／原則避ける</span></span><span><span class="sw w"></span><span data-i18n="legendWarn">注意して使う</span></span><span><span class="sw n"></span><span data-i18n="legendNone">知られた問題なし</span></span></div>
-        </div>
+        </details>
         <h2 class="sec" data-i18n="mixT">一緒に飲むものを選ぶ</h2>
         <p class="hint" data-i18n="mixH">市販薬の成分と、処方薬のグループを混ぜて選べます。組み合わせの問題をすべて洗い出します。</p>
         <p class="hint" style="font-weight:800;color:var(--ink)" data-i18n="mixIng">市販薬の成分</p>
@@ -475,16 +537,23 @@
         <input class="search" id="mineSearch" type="search" data-i18n-ph="minePh" placeholder="商品名・成分名（例：タイレノール、Advil、イブプロフェン）" />
         <div class="libfilters" id="mineForms"></div>
         <div id="mineResults"></div>
-        <h2 class="sec" data-i18n="regListT">飲んでいる薬リスト</h2>
-        <p class="hint" data-i18n="regH">登録した成分は、症状チェックと飲み合わせチェックの両方に自動で反映されます（この画面を開いている間だけ保持されます）。</p>
-        <div id="regList"></div>
+        <details class="xfold foldplain">
+          <summary><span class="ftitle" data-i18n="regListT">飲んでいる薬リスト</span><span class="selsum" id="regSum"></span></summary>
+          <div class="foldbody">
+            <p class="hint" data-i18n="regH">登録した成分は、症状チェックと飲み合わせチェックの両方に自動で反映されます（この画面を開いている間だけ保持されます）。</p>
+            <div id="regList"></div>
+          </div>
+        </details>
         <div class="trustslot"></div>
       </section>
 
-      <div class="foot">
-        <p data-i18n="foot1">このガイドは一般的な情報提供のためのもので、診断や治療の代わりにはなりません。症状が重い・長引く場合や、判断に迷う場合は、医師または薬剤師に相談してください。</p>
-        <p data-i18n="foot2">用量・用法は一般的な目安です。必ず購入した製品の添付文書（箱の表示）に従ってください。市販薬の扱いは国によって異なります。</p>
-      </div>
+      <details class="foot xfold foldplain">
+        <summary><span class="ftitle" data-i18n="footT">利用上の注意</span></summary>
+        <div class="foldbody">
+          <p data-i18n="foot1">このガイドは一般的な情報提供のためのもので、診断や治療の代わりにはなりません。症状が重い・長引く場合や、判断に迷う場合は、医師または薬剤師に相談してください。</p>
+          <p data-i18n="foot2">用量・用法は一般的な目安です。必ず購入した製品の添付文書（箱の表示）に従ってください。市販薬の扱いは国によって異なります。</p>
+        </div>
+      </details>
     </div>
 
     <!-- ============ 成分比較 ============ -->
@@ -624,6 +693,9 @@
       s3t:{ja:"いま飲んでいる薬・習慣", en:"Medicines you take now / habits", ko:"복용 중인 약·습관"},
       s3h:{ja:"飲み合わせのチェックに使います。当てはまるものをすべて選んでください。", en:"Used for the interaction check. Select all that apply.", ko:"병용 주의 체크에 사용됩니다. 해당되는 것을 모두 선택하세요."},
       runBtn:{ja:"候補を表示する", en:"Show options", ko:"후보 보기"},
+      selNone:{ja:"未選択", en:"Nothing selected", ko:"선택 없음"},
+      filterT:{ja:"絞り込み", en:"Filters", ko:"필터"},
+      footT:{ja:"利用上の注意", en:"Notes on using this guide", ko:"이용 시 주의사항"},
       mixT:{ja:"一緒に飲むものを選ぶ", en:"Select everything you would take together", ko:"함께 복용할 것 선택"},
       mixH:{ja:"市販薬の成分と、処方薬のグループを混ぜて選べます。総合感冒薬などの配合剤は、箱に書かれた全成分に分解して、含まれている成分をすべて選んでください（判定は成分単位で行い、最も厳しい注意に合わせます）。", en:"You can mix OTC ingredients and prescription-medicine groups. All problem combinations are listed.", ko:"일반의약품 성분과 처방약 그룹을 섞어 선택할 수 있습니다. 문제가 되는 조합을 모두 표시합니다."},
       mixIng:{ja:"市販薬の成分", en:"OTC ingredients", ko:"일반의약품 성분"},
@@ -2147,7 +2219,50 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
       return LANG==="en" ? "Caution" : (LANG==="ko" ? "주의" : "注意が必要です");
     }
     function trustHtml(){
-      return '<div class="d-sec"><h3>'+esc(t("trustT"))+'</h3><p style="margin:0">'+esc(t("trustB"))+'</p></div>';
+      return '<details class="d-sec"><summary><h3>'+esc(t("trustT"))+'</h3></summary><p style="margin:0">'+esc(t("trustB"))+'</p></details>';
+    }
+    /* Convert every static div.d-sec inside a container into a collapsed
+       <details> section (heading becomes the summary). Already-collapsed
+       <details> sections (e.g. chemistry) are left untouched. */
+    function foldSections(root){
+      if(!root) return;
+      root.querySelectorAll("div.d-sec").forEach(function(sec){
+        var d = document.createElement("details");
+        d.className = sec.className;
+        if(sec.id) d.id = sec.id;
+        var sum = document.createElement("summary");
+        var h3 = sec.querySelector(":scope > h3");
+        if(h3) sum.appendChild(h3);
+        d.appendChild(sum);
+        while(sec.firstChild) d.appendChild(sec.firstChild);
+        sec.parentNode.replaceChild(d, sec);
+      });
+    }
+    /* One-line summaries shown on the collapsed Step 2 / Step 3 headings */
+    function updateStepSums(){
+      var s2 = $("step2Sum");
+      if(s2){
+        var ageName = "";
+        AGES.forEach(function(a){ if(a.id===state.age) ageName = L(a); });
+        var extra = state.cond.size + state.allergy.size;
+        s2.textContent = ageName + (extra ? " +"+extra : "");
+      }
+      var s3 = $("step3Sum");
+      if(s3){
+        if(!state.med.size){ s3.textContent = t("selNone"); }
+        else {
+          var names = [];
+          state.med.forEach(function(id){
+            if(names.length < 2){
+              var n = medName(id).split("（")[0].split("(")[0];
+              names.push(n.length > 12 ? n.slice(0,12) : n);
+            }
+          });
+          s3.textContent = names.join("、") + (state.med.size > 2 ? " +"+(state.med.size-2) : "");
+        }
+      }
+      var rs = $("regSum");
+      if(rs) rs.textContent = state.myMeds.size ? state.myMeds.size + (LANG==="en" ? " selected" : LANG==="ko" ? "개 등록" : "件登録") : t("selNone");
     }
     /* ================= APP LOGIC ================= */
     var state = { sym:new Set(), age:"adult", cond:new Set(), med:new Set(),
@@ -2258,6 +2373,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
       all.forEach(function(c){
         cf.appendChild(chip(L(c), state.libCat===c.id, function(){ state.libCat = c.id; buildChips(); renderLib(); }, true));
       });
+      updateStepSums();
     }
 
     /* ================= BODY MODEL ================= */
@@ -2794,9 +2910,9 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         html += '</div>';
       });
       if(hasApap){
-        html += '<div class="card"><b>'+esc(t("apapT"))+'</b>'
+        html += '<details class="card xfold foldcard"><summary><b class="ftitle">'+esc(t("apapT"))+'</b></summary>'
           + '<div class="apapbar"><div class="seg1"></div><div class="seg2"></div><span class="capmark" style="left:75%">3,000</span><span class="capmark end">4,000 mg</span></div>'
-          + '<p class="hint" style="margin:6px 0 0">'+esc(t("apapB"))+'</p></div>';
+          + '<p class="hint" style="margin:6px 0 0">'+esc(t("apapB"))+'</p></details>';
       }
       html += '<div class="alert plain"><b>'+esc(t("safeNetT"))+'</b>'+esc(t("safeNetB"))+'</div>';
       box.innerHTML = html;
@@ -3178,10 +3294,11 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
       h += '<div class="d-sec"><h3>'+esc(t("srcT"))+'</h3><p>'+esc(L(g.src))+'</p><p class="src" style="margin:0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
       $("detailBody").innerHTML = h;
+      foldSections($("detailBody"));
       $("detailBody").querySelectorAll("[data-jump]").forEach(function(b){
         b.addEventListener("click", function(){
           var el = document.getElementById(b.getAttribute("data-jump"));
-          if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+          if(el){ if(el.tagName==="DETAILS") el.open = true; el.scrollIntoView({behavior:"smooth", block:"start"}); }
         });
       });
       $("detailBody").querySelectorAll("[data-gomix]").forEach(function(b){
@@ -3361,10 +3478,11 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         + '<p class="src" style="margin:6px 0 0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
       $("detailBody").innerHTML = h;
+      foldSections($("detailBody"));
       $("detailBody").querySelectorAll("[data-jump]").forEach(function(b){
         b.addEventListener("click", function(){
           var el = document.getElementById(b.getAttribute("data-jump"));
-          if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+          if(el){ if(el.tagName==="DETAILS") el.open = true; el.scrollIntoView({behavior:"smooth", block:"start"}); }
         });
       });
       $("detailOverlay").classList.add("open");
@@ -3573,6 +3691,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
     /* ---------- 手元の薬（逆引き） ---------- */
     function renderReg(){
       var box = $("regList"); if(!box) return;
+      updateStepSums();
       if(!state.myMeds.size){ box.innerHTML = '<div class="alert plain"><b>'+esc(t("regEmpty"))+'</b></div>'; return; }
       var h = "";
       state.myMeds.forEach(function(id){
