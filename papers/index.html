@@ -391,12 +391,30 @@ window.__STUDIO_DICT__ = {
     };
     document.head.appendChild(s);
   }
+  function detOf(p) { return (window.__PAPERS_DETAILS__ || {})[p.slug] || {}; }
+  var detailsState = "idle";
+  function ensureDetails(cb) {
+    if (window.__PAPERS_DETAILS__ || detailsState === "failed") { cb(); return; }
+    if (detailsState === "loading") { setTimeout(function () { ensureDetails(cb); }, 60); return; }
+    detailsState = "loading";
+    var s = document.createElement("script");
+    s.src = "papers-details.js";
+    s.onload = function () {
+      var s2 = document.createElement("script");
+      s2.src = "papers-details-2.js";
+      s2.onload = function () { detailsState = "ready"; cb(); };
+      s2.onerror = function () { detailsState = "failed"; cb(); };
+      document.head.appendChild(s2);
+    };
+    s.onerror = function () { detailsState = "failed"; cb(); };
+    document.head.appendChild(s);
+  }
   function loc(p) {
-    if (state.lang === "ja") return { title: p.jaTitle, conclusion: p.conclusion, levels: p.levels, gloss: p.gloss, fb: false };
+    if (state.lang === "ja") { var dj = detOf(p); return { title: p.jaTitle, conclusion: p.conclusion, levels: dj.levels || {}, gloss: dj.gloss || {}, fb: false }; }
     var pack = window.__PAPERS_I18N__ && window.__PAPERS_I18N__[state.lang];
     var e = pack && pack[p.slug];
     if (e) return { title: e.title, conclusion: e.conclusion, levels: e.levels, gloss: e.gloss, fb: false };
-    return { title: p.jaTitle, conclusion: p.conclusion, levels: p.levels, gloss: p.gloss, fb: i18nState[state.lang] !== "loading" };
+    var df = detOf(p); return { title: p.jaTitle, conclusion: p.conclusion, levels: df.levels || {}, gloss: df.gloss || {}, fb: i18nState[state.lang] !== "loading" };
   }
   var CLUSTER_ORDER = ["science", "nature", "body", "math", "digital", "mech", "food", "games", "nobel", "sports", "visual", "history", "city", "money", "marketing", "words", "hosp", "music", "expansion:biology", "expansion:physics", "expansion:chemistry", "expansion:astronomy", "other"];
   var state = { q: "", cluster: "all", lang: "ja", level: "elem", current: null };
@@ -493,7 +511,7 @@ window.__STUDIO_DICT__ = {
       (L.title !== p.title ? '<p class="orig">' + esc(p.title) + "</p>" : "") +
       '<p class="meta">' + esc(metaLine(p)) + "</p>" +
       '<div class="conc"><p class="q">' + esc(T("conclusionQ")) + '</p><p class="a' + (state.lang === "ja" ? " ruby-on" : "") + '">' + jaRich(L.conclusion) + "</p></div>" +
-      (p.unknown ? '<div class="conc"><p class="q">' + esc(T("unknownQ")) + '</p><p class="a ruby-on">' + rich(p.unknown) + "</p></div>" : "") +
+      (detOf(p).unknown ? '<div class="conc"><p class="q">' + esc(T("unknownQ")) + '</p><p class="a ruby-on">' + rich(detOf(p).unknown) + "</p></div>" : "") +
       (L.fb ? '<p class="fb-note">' + esc(T("fbNote")) + "</p>" : "") +
       '<div class="level-tabs" role="tablist" aria-label="Reading level">' +
         '<button type="button" class="ltab" role="tab" data-level="elem" aria-selected="true">' + esc(T("lvElem")) + "<small>" + esc(T("lvElemSub")) + "</small></button>" +
@@ -506,8 +524,8 @@ window.__STUDIO_DICT__ = {
         glossKeys.map(function (k) { return '<button type="button" class="gchip" data-term="' + esc(k) + '" aria-expanded="false">' + jaRich(k) + "</button>"; }).join("") +
         '</div><div class="gloss-panel" id="gloss-panel"></div>' : "") +
       '<h3 class="sec-h">' + esc(T("srcTitle")) + "</h3>" +
-      (p.abstract
-        ? '<div class="abs-text" lang="en">' + esc(p.abstract) + "</div>"
+      (detOf(p).abstract
+        ? '<div class="abs-text" lang="en">' + esc(detOf(p).abstract) + "</div>"
         : '<div class="abs-text">' + esc(T("noAbstract")) + "</div>") +
       (p.limited ? '<p class="limited-note">' + esc(T("limitedNote")) + "</p>" : "") +
       '<a class="src-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(T("readOrig")) + "</a>" +
@@ -544,6 +562,10 @@ window.__STUDIO_DICT__ = {
   function openPaper(slug, push) {
     var p = bySlug[slug];
     if (!p) return;
+    if (!window.__PAPERS_DETAILS__ && detailsState !== "failed") {
+      ensureDetails(function () { openPaper(slug, push); });
+      return;
+    }
     state.current = p;
     renderDetail(p);
     showView("detail");

@@ -964,14 +964,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   });
 })();
 </script>
-<script src="assets/library-data.js"></script>
-<!-- Translations for all 10 languages, split into three parts for
-     transport size; together they are window.__LIBRARY_I18N__,
-     index-aligned with the topics (generated from the canonical
-     library-i18n.js). The library engine merges them on load. -->
-<script src="assets/library-i18n-1.js"></script>
-<script src="assets/library-i18n-2.js"></script>
-<script src="assets/library-i18n-3.js"></script>
+<!-- PERF 2026-12-19: library-data.js is loaded on demand by the library
+     engine below (ensure()), and translations ship as per-language
+     chunks (assets/library-i18n-<lang>.js) — only the active language
+     loads up front; the rest are backfilled in the background after
+     first open so all-language search keeps working. -->
 <script src="assets/brain-shell-data.js"></script>
 <script>
 /* ================= ARCADE module 23 — library engine (verbatim) ================= */
@@ -1007,6 +1004,48 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     if (lang !== "ja" && t.x && t.x[lang]) return String(body ? t.x[lang][1] : t.x[lang][0] || "");
     return String(body ? (t.b || "") : (t.t || ""));
   }
+  /* PERF 2026-12-19: per-language i18n chunk loading. Each chunk file
+     merges its language into window.__LIBRARY_I18N__ (index-aligned
+     with the topics) and marks window.__LIBRARY_I18N_LANGS__[lang]. */
+  function i18nHas(l) {
+    return l === "ja" || !!(window.__LIBRARY_I18N_LANGS__ && window.__LIBRARY_I18N_LANGS__[l]);
+  }
+  function loadI18nLang(l, cb) {
+    if (i18nHas(l)) { cb && cb(); return; }
+    loadScript("assets/library-i18n-" + l + ".js", function () { loadScript("assets/library-i18n-" + l + "-2.js", function () { cb && cb(); }, function () { cb && cb(); }); }, function () { cb && cb(); });
+  }
+  function mergeI18n() {
+    var tr = window.__LIBRARY_I18N__;
+    if (tr && tr.length && data) {
+      data.topics.forEach(function (t, i) { if (tr[i]) t.x = tr[i]; });
+    }
+  }
+  function buildSearch() {
+    if (!data) return;
+    searchText = data.topics.map(function (t) {
+      var parts = [t.t || "", t.b || ""];
+      if (t.x) LANG_ORDER.forEach(function (L) { if (t.x[L]) { parts.push(t.x[L][0] || ""); parts.push(t.x[L][1] || ""); } });
+      return parts.join("\n").toLowerCase();
+    });
+  }
+  var backfillStarted = false;
+  function scheduleBackfill() {
+    if (backfillStarted) return;
+    backfillStarted = true;
+    var langs = ["en", "ko", "zh", "zht", "es", "fr", "de", "pt", "it"];
+    var i = 0;
+    var next = function () {
+      while (i < langs.length && i18nHas(langs[i])) i++;
+      if (i >= langs.length) return;
+      var l = langs[i++];
+      loadI18nLang(l, function () { mergeI18n(); buildSearch(); setTimeout(next, 300); });
+    };
+    setTimeout(next, 6000);
+  }
+  window.__libEnsureLang = function (l, cb) {
+    if (i18nHas(l)) { cb && cb(); return; }
+    loadI18nLang(l, function () { mergeI18n(); buildSearch(); cb && cb(); });
+  };
   function loadScript(src, ok, ng) {
     var s = document.createElement("script");
     s.src = src;
@@ -1021,9 +1060,9 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       if (window.__LIBRARY__) {
         // Translations are best-effort: if the file is missing the
         // library still opens with the Japanese originals.
-        if (window.__LIBRARY_I18N__ || state._i18nTried) { onData(window.__LIBRARY__); return; }
+        if (i18nHas(curLang()) || state._i18nTried) { onData(window.__LIBRARY__); return; }
         state._i18nTried = true;
-        loadScript("assets/library-i18n.js", step, step);
+        loadI18nLang(curLang(), step);
         return;
       }
       onError();
@@ -1045,12 +1084,9 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     data = d;
     state.loaded = true;
     state.loading = false;
-    // Build the all-language search haystacks once.
-    searchText = d.topics.map(function (t) {
-      var parts = [t.t || "", t.b || ""];
-      if (t.x) LANG_ORDER.forEach(function (L) { if (t.x[L]) { parts.push(t.x[L][0] || ""); parts.push(t.x[L][1] || ""); } });
-      return parts.join("\n").toLowerCase();
-    });
+    // Build the search haystacks (rebuilt as more languages backfill).
+    buildSearch();
+    scheduleBackfill();
     var l = el("libLoading"); if (l) l.hidden = true;
     var meta = el("libMeta");
     if (meta && d.imported) {
@@ -1426,8 +1462,12 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     if (now === lastLang) return;
     lastLang = now;
     if (!data) return;
-    if (state.detail >= 0) { var i = state.detail; closeDetail(); render(); openDetail(i); }
-    else render();
+    var rerender = function () {
+      if (state.detail >= 0) { var i = state.detail; closeDetail(); render(); openDetail(i); }
+      else render();
+    };
+    if (i18nHas(now)) rerender();
+    else loadI18nLang(now, function () { mergeI18n(); buildSearch(); rerender(); });
   }
   if ("MutationObserver" in window) {
     new MutationObserver(onLangMaybeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -5070,7 +5110,7 @@ function geoClassify(title, body, genreCode, idx) {
     if (selected >= 0) { var s = selected; selected = -1; selectNode(s); }
   }
   if ("MutationObserver" in window) {
-    new MutationObserver(function () { if (dataReady && lang() !== builtLang) onLangChanged(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { if (dataReady && lang() !== builtLang) { var L0 = lang(); if (window.__libEnsureLang) window.__libEnsureLang(L0, function () { if (lang() === L0 && builtLang !== L0) onLangChanged(); }); else onLangChanged(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
   /* The shell only toggles this view's class — every route that
      opens it (the lobby tile's direct entry, a session restore, a
@@ -5089,7 +5129,7 @@ function geoClassify(title, body, genreCode, idx) {
     if (dataReady && viewOf() !== BV_DEFAULT_MODE) setView(BV_DEFAULT_MODE);
     lastGrab = performance.now();
     if (!dataReady && !loadFailed) startLoad();
-    if (dataReady && lang() !== builtLang) onLangChanged();
+    if (dataReady && lang() !== builtLang) { var L1 = lang(); if (window.__libEnsureLang) window.__libEnsureLang(L1, function () { if (lang() === L1 && builtLang !== L1) onLangChanged(); }); else onLangChanged(); }
     resize();
     if (!rafId) rafId = requestAnimationFrame(frame);
   }
