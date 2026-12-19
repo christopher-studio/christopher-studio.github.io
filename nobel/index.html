@@ -305,9 +305,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   });
 })();
 </script>
-<script src="nobel-data.js"></script>
-<script src="nobel-names-ja.js"></script>
-<script src="nobel-names.js"></script>
+<!-- PERF 2026-12-19: nobel data/names are split per language and loaded dynamically by the table script below (base + current language first, other name forms backfilled in the background for cross-language search). -->
 <script>
 (function () {
   "use strict";
@@ -377,19 +375,20 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
      the owner's 真鍋淑郎 over the Wikidata label's variant glyph
      眞鍋淑郎). */
   var JA_NAMES = {};
-  (function () {
+  function fillJaNames() {
     var src = window.__NOBEL_JA_NAMES__ || {};
     for (var k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) JA_NAMES[k] = src[k]; }
     JA_NAMES["Shimon Sakaguchi"] = { full: "坂口志文", sur: "坂口" };
     JA_NAMES["Syukuro Manabe"] = { full: "真鍋淑郎", sur: "真鍋" };
     JA_NAMES["Tasuku Honjo"] = { full: "本庶佑", sur: "本庶" };
-  })();
+  }
   /* Per-language name forms for the other eight languages live in
      nobel-names.js (window.__NOBEL_NAMES__), built from Wikidata
      labels through the same Nobel-API linkage as the JA file;
      where a language has no established form, the entry falls back
      to the canonical Latin-script name. */
-  var NAMES_I18N = window.__NOBEL_NAMES__ || {};
+  window.__NOBEL_NAMES__ = window.__NOBEL_NAMES__ || {};
+  var NAMES_I18N = window.__NOBEL_NAMES__;
   function cellName(n) {
     var lg = lang();
     if (lg === "ja" && JA_NAMES[n]) return JA_NAMES[n].sur;
@@ -515,13 +514,80 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     });
   }
 
+  /* PERF 2026-12-19: per-language data loading. Base records ship in
+     nobel-data.js; each language's texts (s/p/t/w) in nobel-lang-<lg>.js
+     and its name forms in nobel-names-<lg>.js (ja: nobel-names-ja.js).
+     Only the active language is loaded up front; switching loads that
+     language on demand, and the remaining name forms are backfilled in
+     the background so cross-language name search keeps working. */
+  var APPLIED = {}, loadingLang = null;
+  function loadScript(src, cb) {
+    var sc = document.createElement("script");
+    sc.src = src;
+    sc.onload = function () { cb && cb(); };
+    sc.onerror = function () { cb && cb(); };
+    document.head.appendChild(sc);
+  }
+  function applyLang(lg) {
+    var arr = window.__NOBEL_LANGS__ && window.__NOBEL_LANGS__[lg];
+    if (!arr || APPLIED[lg] || !DATA) return;
+    APPLIED[lg] = 1;
+    DATA.records.forEach(function (r, i) {
+      var e = arr[i]; if (!e) return;
+      if (e[0]) (r.s = r.s || {})[lg] = e[0];
+      if (e[1]) (r.p = r.p || {})[lg] = e[1];
+      if (e[2]) (r.t = r.t || {})[lg] = e[2];
+      if (e[3]) (r.w = r.w || {})[lg] = e[3];
+    });
+  }
+  function ensureLang(lg, cb) {
+    if (APPLIED[lg]) { cb && cb(); return; }
+    if (loadingLang === lg) { setTimeout(function () { ensureLang(lg, cb); }, 60); return; }
+    loadingLang = lg;
+    var files = ["nobel-lang-" + lg + ".js"];
+    if (lg === "ja") files.push("nobel-names-ja.js");
+    else if (lg !== "en") files.push("nobel-names-" + lg + ".js");
+    var i = 0;
+    (function next() {
+      if (i >= files.length) {
+        loadingLang = null;
+        if (lg === "ja") fillJaNames();
+        applyLang(lg);
+        cb && cb();
+        return;
+      }
+      loadScript(files[i++], next);
+    })();
+  }
+  var namesBackfilled = false;
+  function backfillNames() {
+    if (namesBackfilled) return;
+    namesBackfilled = true;
+    var files = ["nobel-names-ja.js", "nobel-names-ko.js", "nobel-names-zh.js", "nobel-names-zht.js", "nobel-names-es.js", "nobel-names-fr.js", "nobel-names-de.js", "nobel-names-pt.js", "nobel-names-it.js"];
+    var i = 0;
+    (function next() {
+      if (i >= files.length) { fillJaNames(); return; }
+      var f = files[i++];
+      if ((f === "nobel-names-ja.js" && window.__NOBEL_JA_NAMES__) || (f !== "nobel-names-ja.js" && NAMES_I18N[f.slice(13, -3)])) { next(); return; }
+      loadScript(f, next);
+    })();
+  }
   function boot() {
-    if (window.__NOBEL__) { DATA = window.__NOBEL__; render(); return; }
+    if (window.__NOBEL__) { DATA = window.__NOBEL__; ensureLang(lang(), function () { render(); setTimeout(backfillNames, 5000); }); return; }
     if (root) root.innerHTML = '<p class="nb-loading">Loading…</p>';
+    loadScript("nobel-data.js", function () {
+      if (window.__NOBEL__) { DATA = window.__NOBEL__; ensureLang(lang(), function () { render(); setTimeout(backfillNames, 5000); }); }
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   if ("MutationObserver" in window) {
-    new MutationObserver(function () { if (DATA && builtLang !== lang()) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () {
+      if (DATA && builtLang !== lang()) {
+        var lg = lang();
+        if (APPLIED[lg]) render();
+        else ensureLang(lg, function () { if (lang() === lg) render(); });
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
   window.__nobelTable = { getState: function () { return { lang: lang(), builtLang: builtLang, records: DATA ? DATA.records.length : 0, cells: root ? root.querySelectorAll(".cell").length : 0, absent: root ? root.querySelectorAll("td.absent").length : 0, sel: state.sel ? state.sel.y + ":" + state.sel.c : null, q: state.q }; } };
 })();
