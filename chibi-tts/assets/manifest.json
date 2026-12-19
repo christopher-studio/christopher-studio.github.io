@@ -1,0 +1,59 @@
+{
+ "files": {
+  "ttsWasm_simd": {
+   "parts": [
+    "chibi_tts_bg.wasm.00.b64"
+   ],
+   "size": 163860,
+   "sha256": "6885f8ce7b49b3ef7bc4deeb151e1236d5716e651c6649f1edeed78f4b6b1423"
+  },
+  "ttsWasm_relaxed": {
+   "parts": [
+    "chibi_tts_bg.wasm.00.b64"
+   ],
+   "size": 163909,
+   "sha256": "cc78c70201eca107c08b7777234573c1a3b166c70c1a7e4de8f4145a062108b0"
+  },
+  "yomiWasm_simd": {
+   "parts": [
+    "chibi_yomi_bg.wasm.00.b64"
+   ],
+   "size": 215577,
+   "sha256": "89f69d1da4933cd78ae90f09e779fadcc85377ccf09b071a72e0d18a04897728"
+  },
+  "yomiWasm_relaxed": {
+   "parts": [
+    "chibi_yomi_bg.wasm.00.b64"
+   ],
+   "size": 215499,
+   "sha256": "dad0230f64f20463286acbf12f5b0a4c133a29f73a8fb2861f2a96a615bf5737"
+  },
+  "ttsModel": {
+   "parts": [
+    "chibi-tts-int4.gguf.00.b64",
+    "chibi-tts-int4.gguf.01.b64",
+    "chibi-tts-int4.gguf.02.b64",
+    "chibi-tts-int4.gguf.03.b64"
+   ],
+   "size": 3100096,
+   "sha256": "1679d028b8a70e3fe5838b1b96be94ec3f97dd375dfd7122b038b9cdd1004fe2"
+  },
+  "yomiModel": {
+   "parts": [
+    "chibi-yomi-int4.gguf.00.b64",
+    "chibi-yomi-int4.gguf.01.b64",
+    "chibi-yomi-int4.gguf.02.b64",
+    "chibi-yomi-int4.gguf.03.b64",
+    "chibi-yomi-int4.gguf.04.b64",
+    "chibi-yomi-int4.gguf.05.b64",
+    "chibi-yomi-int4.gguf.06.b64",
+    "chibi-yomi-int4.gguf.07.b64"
+   ],
+   "size": 6764960,
+   "sha256": "a3257c28c7c8666c9918bcd59e9865098d94382af58bb515198816bade85a873"
+  }
+ },
+ "words": "models/words.tsv",
+ "modelDir": "models",
+ "wasmDir": "dist"
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>chibi-tts デモ — ブラウザ内日本語音声合成</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; margin: 0; padding: 24px 16px 48px; line-height: 1.6; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { opacity: .75; font-size: 13px; margin-bottom: 20px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 6px; }
+  textarea { width: 100%; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid #8886; min-height: 84px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  select, button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid #8886; }
+  button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  #status { font-size: 13px; margin-top: 16px; white-space: pre-wrap; }
+  #reading { font-size: 12px; opacity: .8; margin-top: 8px; word-break: break-all; }
+  audio { width: 100%; margin-top: 12px; }
+  a#dl { font-size: 13px; }
+  footer { margin-top: 32px; font-size: 12px; opacity: .65; }
+</style>
+</head>
+<body>
+<main>
+  <h1>chibi-tts デモ</h1>
+  <p class="sub">ブラウザの中だけで動く日本語音声合成。モデル約10MB（声 3.1MB＋読み 6.8MB）はこのサイト内に同梱してあり、テキストがサーバーへ送られることはありません。</p>
+
+  <label for="text">読み上げるテキスト</label>
+  <textarea id="text">こんにちは。今日はいい天気ですね。バンクーバーの港では、夕方になるとカモメがたくさん集まってきます。</textarea>
+
+  <div class="row">
+    <select id="voice" aria-label="声">
+      <option value="yamato">yamato</option>
+      <option value="mio" selected>mio</option>
+    </select>
+    <button id="speak" disabled>モデル読み込み中…</button>
+    <a id="dl" download="chibi-tts.wav" hidden>WAVを保存</a>
+  </div>
+
+  <div id="status">モデルを読み込んでいます。</div>
+  <audio id="player" controls hidden></audio>
+  <div id="reading"></div>
+
+  <footer>chibi-tts / chibi-yomi / chibi-runtime © Simulacra Inc. — Apache License 2.0（<a href="./assets/LICENSE.chibi-runtime.txt">LICENSE</a>）。声は yamato / mio の2種、落ち着いた読み上げ調のみ。</footer>
+</main>
+
+<script type="module">
+import { loadChibi, wavUrl } from "./assets/chibi-boot.mjs";
+
+const $ = (id) => document.getElementById(id);
+const status = $("status");
+
+const t0 = performance.now();
+let speaker;
+try {
+  speaker = await loadChibi({ base: "./assets/", onProgress: (p) => {
+    status.textContent = `モデルを読み込んでいます… ${Math.round(p * 100)}%`;
+  } });
+  const loadSec = ((performance.now() - t0) / 1000).toFixed(2);
+  status.textContent = `モデル読み込み完了: ${loadSec} 秒`;
+  $("speak").disabled = false;
+  $("speak").textContent = "読み上げる";
+  window.__chibi = { ready: true, loadSec: Number(loadSec), voices: speaker.voices };
+} catch (e) {
+  status.textContent = "読み込みに失敗しました: " + e.message;
+  window.__chibi = { ready: false, error: String(e) };
+}
+
+async function run() {
+  const text = $("text").value.trim();
+  if (!text || !speaker) return;
+  $("speak").disabled = true;
+  const t1 = performance.now();
+  try {
+    const { audio, sampleRate, phonemes } = speaker.speak(text, { voice: $("voice").value });
+    const genMs = Math.round(performance.now() - t1);
+    const dur = audio.length / sampleRate;
+    const url = wavUrl(audio, sampleRate);
+    const player = $("player");
+    player.src = url; player.hidden = false;
+    $("dl").href = url; $("dl").hidden = false;
+    status.textContent = `生成: ${genMs} ミリ秒 / 音声: ${dur.toFixed(2)} 秒（実時間の ${(dur / (genMs / 1000)).toFixed(1)} 倍速）`;
+    $("reading").textContent = "読み: " + phonemes.map(p => p.text).join(" / ");
+    window.__chibiResult = { genMs, audioSec: Number(dur.toFixed(2)), samples: audio.length, sampleRate };
+    await player.play().catch(() => {});
+  } catch (e) {
+    status.textContent = "生成に失敗しました: " + e.message;
+  } finally {
+    $("speak").disabled = false;
+  }
+}
+$("speak").addEventListener("click", run);
+
+// 検証用: ?autotest=1 で自動実行し、結果を DOM と window.__chibiResult に残す
+if (new URLSearchParams(location.search).has("autotest") && speaker) run();
+</script>
+</body>
+</html>
