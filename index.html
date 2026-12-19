@@ -236,25 +236,66 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
    An album deck now: five sleeves in a rail beside the platter. */
 .deck{display:flex;flex-direction:row;align-items:flex-start;gap:14px;padding:2px}
 .deck-main{display:flex;flex-direction:column;align-items:center;gap:10px}
-.platter-wrap{position:relative;width:188px;height:188px;flex:none}
+.platter-wrap{position:relative;width:188px;height:188px;flex:none;isolation:isolate}
+.platter-wrap::before{ /* the chassis: a brushed-silver SL-1200-style plate
+   under the platter, corner screws and all (vinyl round, 2026-12-19) */
+  content:"";position:absolute;inset:-10px;border-radius:18px;z-index:-1;
+  background:
+    radial-gradient(circle at 13px 13px, #5D5E61 2.1px, #E3E4E6 2.9px, rgba(0,0,0,.28) 3.6px, transparent 4.4px),
+    radial-gradient(circle at calc(100% - 13px) 13px, #5D5E61 2.1px, #E3E4E6 2.9px, rgba(0,0,0,.28) 3.6px, transparent 4.4px),
+    radial-gradient(circle at 13px calc(100% - 13px), #5D5E61 2.1px, #E3E4E6 2.9px, rgba(0,0,0,.28) 3.6px, transparent 4.4px),
+    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), #5D5E61 2.1px, #E3E4E6 2.9px, rgba(0,0,0,.28) 3.6px, transparent 4.4px),
+    repeating-linear-gradient(93deg, rgba(255,255,255,.035) 0 2px, rgba(0,0,0,.035) 2px 4px),
+    linear-gradient(148deg, #CFD0D3, #A2A3A7 38%, #BCBDBF 62%, #8F9094);
+  border:1px solid #66676B;
+  box-shadow:0 18px 34px rgba(11,12,14,.5), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 5px rgba(0,0,0,.3);
+}
 .platter{
   position:absolute;inset:0;border-radius:50%;
   background:radial-gradient(circle at 50% 42%, #26272E, var(--coal) 72%);
   border:2px solid var(--edge);
   box-shadow:0 14px 28px rgba(11,12,14,.55), inset 0 1px 0 rgba(237,232,220,.09);
 }
+.platter .strobe{position:absolute;inset:0;width:100%;height:100%}
 .disc{
   position:absolute;inset:8px;border-radius:50%;
   cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;
-  background:repeating-radial-gradient(circle, var(--void) 0 2px, #17181C 2px 4px);
-  border:1px solid rgba(237,232,220,.13);
-  box-shadow:inset 0 0 0 1px rgba(11,12,14,.8), inset 0 0 34px rgba(11,12,14,.6);
+  background:
+    radial-gradient(circle, rgba(0,0,0,.45) 0 25%, transparent 28%),
+    radial-gradient(circle, transparent 0 40%, rgba(237,232,220,.045) 41.5%, transparent 43%, transparent 52%, rgba(237,232,220,.04) 53.5%, transparent 55%, transparent 63%, rgba(237,232,220,.035) 64.5%, transparent 66%),
+    repeating-radial-gradient(circle, var(--void) 0 1px, #17181C 1px 2px);
+  border:1px solid rgba(237,232,220,.16);
+  box-shadow:inset 0 0 0 1px rgba(11,12,14,.8), inset 0 0 34px rgba(11,12,14,.55), inset 0 2px 6px rgba(237,232,220,.06);
   will-change:transform;
 }
 .disc:active{cursor:grabbing}
-.disc::after{ /* the sheen that rides the grooves as it turns */
+.disc::after{ /* a whisper of sheen that turns with the record itself */
   content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:conic-gradient(from 210deg, transparent 0deg, rgba(237,232,220,.08) 18deg, transparent 42deg, transparent 178deg, rgba(237,232,220,.05) 202deg, transparent 226deg);
+  background:conic-gradient(from 210deg, transparent 0deg, rgba(237,232,220,.05) 18deg, transparent 42deg, transparent 178deg, rgba(237,232,220,.032) 202deg, transparent 226deg);
+}
+.sheen{ /* the room light: fixed in space while the grooves turn under it,
+   so the reflection streams across the record as it spins */
+  position:absolute;inset:8px;border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(circle at 33% 26%, rgba(255,255,255,.09), transparent 52%),
+    conic-gradient(from 208deg, transparent 0deg, rgba(237,232,220,.13) 22deg, transparent 48deg, transparent 168deg, rgba(237,232,220,.08) 192deg, transparent 220deg);
+}
+.spindle{
+  position:absolute;top:50%;left:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%, #F2F3F5, #A9AAAE 55%, #626367);
+  box-shadow:0 0 0 1px rgba(11,12,14,.45), 0 1px 2px rgba(11,12,14,.5);
+}
+.used-tag{ /* the second-hand sticker on the chassis corner */
+  position:absolute;left:-6px;bottom:-3px;transform:rotate(-9deg);pointer-events:none;
+  font-family:var(--mono);font-size:7px;font-weight:700;letter-spacing:.14em;color:#3A2A05;
+  background:linear-gradient(180deg, #F2C14E, #DFA62B);
+  padding:2.5px 6px 3px;border-radius:2px;border:1px solid rgba(58,42,5,.35);
+  box-shadow:0 2px 5px rgba(11,12,14,.45);
+}
+.disc .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.disc .ring-text{
+  font-family:var(--mono);font-size:6.2px;font-weight:700;letter-spacing:.14em;
+  fill:rgba(237,232,220,.62);
 }
 .disc .cue-dot{
   position:absolute;top:9%;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
@@ -264,11 +305,16 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
   position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;
   border-radius:50%;pointer-events:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  box-shadow:inset 0 0 0 2px rgba(11,12,14,.22);
+  background-image:radial-gradient(circle at 34% 27%, rgba(255,255,255,.22), rgba(255,255,255,0) 56%);
+  box-shadow:inset 0 0 0 2px rgba(11,12,14,.22), inset 0 2px 3px rgba(255,255,255,.25), inset 0 -3px 6px rgba(0,0,0,.25);
   font-family:var(--mono);text-align:center;
 }
 .disc .label .l-name{font-size:6.8px;font-weight:700;letter-spacing:.1em;line-height:1.5}
 .disc .label .l-rpm{font-size:9.5px;font-weight:700;letter-spacing:.08em}
+.disc .label .l-side{
+  position:absolute;bottom:4px;left:0;right:0;
+  font-size:4.4px;font-weight:700;letter-spacing:.22em;opacity:.8;
+}
 .disc .label .hole{
   position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
   background:var(--void);box-shadow:inset 0 0 0 1.5px rgba(237,232,220,.5);
@@ -295,6 +341,29 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 .deck-state{font-size:9.5px;font-weight:600;letter-spacing:.16em;color:var(--dim);white-space:nowrap}
 .deck.playing .deck-state{color:var(--rec)}
 
+/* the deck's green LCD: backlit dot-matrix readout of the loaded track */
+.lcd{
+  position:relative;width:188px;max-width:100%;box-sizing:border-box;
+  display:flex;align-items:center;gap:7px;overflow:hidden;
+  padding:4px 9px 5px;border-radius:5px;border:1px solid #14532D;
+  background:linear-gradient(180deg, #0E3319, #081F0F);
+  box-shadow:inset 0 0 14px rgba(0,0,0,.6), inset 0 1px 0 rgba(120,255,170,.14), 0 2px 6px rgba(11,12,14,.35);
+  font-family:"Courier New", ui-monospace, monospace;color:#57FF8A;
+}
+.lcd::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+}
+.lcd .lcd-led{
+  flex:none;width:5px;height:5px;border-radius:50%;
+  background:#2ECC71;box-shadow:0 0 6px rgba(46,204,113,.9);
+}
+.deck.playing .lcd .lcd-led{background:#57FF8A;box-shadow:0 0 8px rgba(87,255,138,1)}
+.lcd #lcdText{
+  font-size:10.5px;font-weight:700;letter-spacing:.13em;white-space:nowrap;
+  text-shadow:0 0 7px rgba(87,255,138,.55);
+}
+
 /* record label / sleeve tones — one per track (artwork colours) */
 .tone-1{background:var(--rec);color:var(--void)}
 .tone-2{background:var(--amber);color:var(--void)}
@@ -313,18 +382,41 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 .rnav:hover{color:var(--bone);border-color:var(--dim)}
 .rnav:active{transform:scale(.92)}
 .rnav svg{width:12px;height:12px}
-.sleeves{display:flex;flex-direction:column;gap:6px;touch-action:pan-x}
+.sleeves{
+  display:flex;flex-direction:column;gap:0;touch-action:pan-x;position:relative;
+  padding:11px 0 12px;border-radius:10px;
+  background:linear-gradient(180deg, #15161A, #0D0E11);
+  box-shadow:inset 0 12px 20px rgba(0,0,0,.55), 0 8px 18px rgba(11,12,14,.35);
+}
+.sleeves::after{ /* the crate's front lip */
+  content:"";position:absolute;left:0;right:0;bottom:-8px;height:9px;border-radius:4px;
+  background:linear-gradient(180deg, #3B3C42, #222328);border:1.5px solid var(--edge);
+}
 .sleeve{
-  position:relative;width:40px;height:40px;border-radius:8px;padding:0;cursor:pointer;
-  border:2px solid var(--edge);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;width:40px;height:57px;margin-top:-19px;border-radius:5px;padding:0;cursor:pointer;
+  border:2px solid rgba(11,12,14,.55);
+  display:flex;flex-direction:row;align-items:stretch;overflow:hidden;text-align:left;
   font-family:var(--mono);
   transition:transform .18s var(--spring),border-color .15s ease,box-shadow .18s ease,opacity .2s ease;
 }
-.sleeve .s-no{font-size:14px;font-weight:700;line-height:1.1}
-.sleeve .s-tag{font-size:6.5px;font-weight:700;letter-spacing:.12em;line-height:1.3}
-.sleeve:hover{transform:translateX(-3px)}
-.sleeve.is-active{transform:translateX(-5px);border-color:var(--bone);box-shadow:0 6px 14px rgba(11,12,14,.5)}
+.sleeve:first-child{margin-top:0}
+.sleeve .s-spine{
+  flex:none;width:12px;display:flex;align-items:center;justify-content:center;
+  background:rgba(11,12,14,.34);border-right:1px solid rgba(11,12,14,.4);
+}
+.sleeve .s-spine i{
+  font-style:normal;writing-mode:vertical-rl;
+  font-size:5.8px;font-weight:700;letter-spacing:.16em;line-height:1;
+}
+.sleeve .s-art{
+  flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;
+  padding:4px 5px;
+  background-image:radial-gradient(circle at 78% 12%, rgba(255,255,255,.20), rgba(255,255,255,0) 55%), linear-gradient(180deg, rgba(255,255,255,.07), rgba(0,0,0,.16));
+}
+.sleeve .s-no{font-size:15px;font-weight:700;line-height:1.05}
+.sleeve .s-tag{font-size:4.6px;font-weight:700;letter-spacing:.08em;line-height:1;opacity:.7}
+.sleeve:hover{transform:translateX(-4px);z-index:4}
+.sleeve.is-active{transform:translateX(-8px) rotate(-2.5deg);border-color:var(--bone);box-shadow:0 8px 16px rgba(11,12,14,.55);z-index:5}
 .sleeve.is-dead{opacity:.35}
 .desk .credit{letter-spacing:.14em}
 
@@ -704,9 +796,15 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   .disc .label{width:38px;height:38px;margin:-19px 0 0 -19px}
   .disc .label .l-name{font-size:4.4px}
   .disc .label .l-rpm{font-size:6.2px}
+  .disc .label .l-side{display:none}
+  .lcd{display:none}
+  .used-tag{display:none}
   .rail{flex-direction:row;gap:5px;padding-top:0}
-  .sleeves{flex-direction:row;gap:4px}
-  .sleeve{width:27px;height:27px;border-radius:6px;border-width:1.5px}
+  .sleeves{flex-direction:row;gap:4px;padding:0;background:none;border:none;box-shadow:none}
+  .sleeves::after{display:none}
+  .sleeve{width:27px;height:27px;margin-top:0;border-radius:6px;border-width:1.5px}
+  .sleeve .s-spine{display:none}
+  .sleeve .s-art{padding:2px;align-items:center;justify-content:center}
   .sleeve .s-no{font-size:10px}
   .sleeve .s-tag{display:none}
   .sleeve:hover{transform:translateY(-2px)}
@@ -761,7 +859,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   .subhead .r{display:none}
   .desk{grid-template-columns:1fr}
   .deck{margin:0 auto}
-  .sleeve{width:38px;height:38px}
+
   .desk .d-item{white-space:normal}
   .desk .d-open{margin-left:0}
   .roomplate{margin-bottom:10px}
@@ -1633,25 +1731,46 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     <div class="deck" id="deck">
       <div class="deck-main">
         <div class="platter-wrap">
-        <div class="platter" aria-hidden="true"></div>
+        <div class="platter" aria-hidden="true"><svg class="strobe" viewBox="0 0 188 188"><circle cx="94" cy="94" r="90" fill="none" stroke="rgba(237,232,220,.55)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7.34"/></svg></div>
         <div class="disc" id="disc" role="button" tabindex="0" aria-pressed="false" aria-label="Demo record — tap to play or pause, drag to spin the record">
           <span class="cue-dot" aria-hidden="true"></span>
-          <span class="label tone-1" id="discLabel" aria-hidden="true"><span class="l-name" id="labelName">CHIPTUNE</span><span class="l-rpm">33&#8532;</span><span class="hole"></span></span>
+          <svg class="ring" viewBox="0 0 172 172" aria-hidden="true">
+            <defs>
+              <path id="ringTop" d="M43,86 A43,43 0 0 1 129,86"/>
+              <path id="ringBot" d="M43,86 A43,43 0 0 0 129,86"/>
+            </defs>
+            <text class="ring-text" id="ringText"><textPath href="#ringTop" startOffset="50%" text-anchor="middle">CHIPTUNE · FUNK · AMBIENT ·</textPath></text>
+            <text class="ring-text"><textPath href="#ringBot" startOffset="50%" text-anchor="middle">BOSSA · ORCHESTRAL · SIDE A ·</textPath></text>
+          </svg>
+          <span class="label tone-1" id="discLabel" aria-hidden="true"><span class="l-name" id="labelName">CHIPTUNE</span><span class="l-rpm">33&#8532;</span><span class="l-side">SIDE A</span><span class="hole"></span></span>
         </div>
+        <span class="sheen" aria-hidden="true"></span>
+        <span class="spindle" aria-hidden="true"></span>
         <svg class="arm" viewBox="0 0 190 190" aria-hidden="true">
-          <rect x="197" y="90" width="5" height="14" rx="2" fill="#33353D"></rect>
-          <circle cx="176" cy="14" r="9" fill="#1C1D23" stroke="#33353D" stroke-width="2"></circle>
+          <defs>
+            <linearGradient id="armMetal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F4F4F6"></stop>
+              <stop offset=".45" stop-color="#A7A8AD"></stop>
+              <stop offset=".75" stop-color="#DBDCDF"></stop>
+              <stop offset="1" stop-color="#7E7F84"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="197" y="90" width="5" height="14" rx="2" fill="#3F4045"></rect>
+          <circle cx="176" cy="14" r="9" fill="url(#armMetal)" stroke="#5A5B60" stroke-width="1.5"></circle>
           <g id="armTrack">
             <g id="armSwing">
-              <line x1="176" y1="14" x2="169" y2="-9" stroke="#33353D" stroke-width="10" stroke-linecap="round"></line>
-              <line x1="176" y1="14" x2="196" y2="84" stroke="#EDE8DC" stroke-width="4.5" stroke-linecap="round"></line>
-              <line x1="191" y1="74" x2="199" y2="90" stroke="#A79F8E" stroke-width="7" stroke-linecap="round"></line>
+              <line x1="176" y1="14" x2="170" y2="-7" stroke="#26272B" stroke-width="7" stroke-linecap="round"></line>
+              <circle cx="168" cy="-10" r="7" fill="url(#armMetal)" stroke="rgba(0,0,0,.35)" stroke-width="1"></circle>
+              <line x1="176" y1="14" x2="196" y2="84" stroke="url(#armMetal)" stroke-width="5" stroke-linecap="round"></line>
+              <line x1="191" y1="74" x2="199" y2="90" stroke="#2A2B30" stroke-width="7.5" stroke-linecap="round"></line>
               <circle cx="196" cy="86" r="2.2" fill="#FF3B30"></circle>
-              <circle cx="176" cy="14" r="3.5" fill="#EDE8DC"></circle>
+              <circle cx="176" cy="14" r="3.5" fill="#26272B"></circle>
             </g>
           </g>
         </svg>
+        <span class="used-tag" aria-hidden="true">USED</span>
       </div>
+        <div class="lcd" aria-hidden="true"><span class="lcd-led"></span><span id="lcdText">TRK 1 · CHIPTUNE PLAYFUL</span></div>
         <div class="deck-ui">
           <button class="pwr" id="pwrBtn" type="button" aria-label="Play the demo record" aria-pressed="false">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path class="ic-play" d="M4 2.5 L13 8 L4 13.5 Z" fill="currentColor"></path><path class="ic-pause" d="M3.5 2.5 h3.4 v11 h-3.4 Z M9.1 2.5 h3.4 v11 h-3.4 Z" fill="currentColor"></path></svg>
@@ -1672,11 +1791,11 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       <div class="rail">
         <button class="rnav" id="prevTrk" type="button" aria-label="Previous track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.5 L8 5.5 L13 10.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="sleeves" id="sleeves" aria-label="Record sleeves — pick a track">
-          <button class="sleeve tone-1 is-active" type="button" data-track="0" aria-label="Track 1 — Chiptune Playful"><span class="s-no">1</span><span class="s-tag">CHI</span></button>
-          <button class="sleeve tone-2" type="button" data-track="1" aria-label="Track 2 — Funk Upbeat"><span class="s-no">2</span><span class="s-tag">FNK</span></button>
-          <button class="sleeve tone-3" type="button" data-track="2" aria-label="Track 3 — Wonder Ambient"><span class="s-no">3</span><span class="s-tag">AMB</span></button>
-          <button class="sleeve tone-4" type="button" data-track="3" aria-label="Track 4 — Cafe Bossa"><span class="s-no">4</span><span class="s-tag">BOS</span></button>
-          <button class="sleeve tone-5" type="button" data-track="4" aria-label="Track 5 — Orchestral Adventure"><span class="s-no">5</span><span class="s-tag">ORC</span></button>
+          <button class="sleeve tone-1 is-active" type="button" data-track="0" aria-label="Track 1 — Chiptune Playful"><span class="s-spine"><i>CHI</i></span><span class="s-art"><span class="s-no">1</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-2" type="button" data-track="1" aria-label="Track 2 — Funk Upbeat"><span class="s-spine"><i>FNK</i></span><span class="s-art"><span class="s-no">2</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-3" type="button" data-track="2" aria-label="Track 3 — Wonder Ambient"><span class="s-spine"><i>AMB</i></span><span class="s-art"><span class="s-no">3</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-4" type="button" data-track="3" aria-label="Track 4 — Cafe Bossa"><span class="s-spine"><i>BOS</i></span><span class="s-art"><span class="s-no">4</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-5" type="button" data-track="4" aria-label="Track 5 — Orchestral Adventure"><span class="s-spine"><i>ORC</i></span><span class="s-art"><span class="s-no">5</span><span class="s-tag">33&#8532;</span></span></button>
         </div>
         <button class="rnav" id="nextTrk" type="button" aria-label="Next track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5 L8 10.5 L13 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
@@ -1913,6 +2032,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     var labelEl = document.getElementById("discLabel");
     var labelName = document.getElementById("labelName");
     var titleEl = document.getElementById("deckTitle");
+    var lcdEl = document.getElementById("lcdText");
     var sleevesEl = document.getElementById("sleeves");
     var sleeveEls = sleevesEl ? sleevesEl.querySelectorAll(".sleeve") : [];
     var yr = document.getElementById("yr");
@@ -2095,6 +2215,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       if(labelEl) labelEl.className = "label " + t.tone;
       if(labelName) labelName.textContent = t.short;
       if(titleEl) titleEl.textContent = "TRACK " + (current + 1) + " — " + t.title;
+      if(lcdEl) lcdEl.textContent = "TRK " + (current + 1) + " · " + t.title;
     }
     function selectTrack(i){
       current = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
