@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>写真スキャン — 撮影コーチ</title>
+<style>
+:root{--bg:#0e1420;--panel:#16202f;--panel2:#1b2839;--line:#2a3a4f;--txt:#e8eef5;--mut:#93a5ba;--acc:#6fd8e7;--warn:#ffb454;--bad:#ff7a7a;--good:#7ae2a8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;line-height:1.55}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:18px;font-weight:700}
+header .sub{color:var(--mut);font-size:12px}
+header select{margin-left:auto;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+main{max-width:860px;margin:0 auto;padding:12px 12px 40px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:15px}
+.tabs button.on{background:var(--acc);color:#06222a;font-weight:700;border-color:var(--acc)}
+.stage{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.stage video,.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);text-align:center;padding:20px}
+.ctl{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.ctl button{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-size:14px}
+.ctl button.primary{background:var(--acc);color:#06222a;font-weight:700;border-color:var(--acc)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.metric .k{color:var(--mut);font-size:12px}
+.metric .v{font-size:19px;font-weight:700;margin-top:2px}
+.metric .v small{font-size:12px;color:var(--mut);font-weight:400}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);vertical-align:middle}
+.tag.meas{color:var(--good);border-color:var(--good)}
+.tag.est{color:var(--warn);border-color:var(--warn)}
+h2{font-size:15px;margin:18px 0 8px}
+.cands{display:flex;flex-direction:column;gap:6px}
+.cand{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:100%;text-align:left;color:var(--txt);font-size:14px}
+.cand .bar{flex:1;height:6px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.cand .bar i{display:block;height:100%;background:var(--acc)}
+.cand .pct{color:var(--mut);font-size:12px;min-width:38px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:13px}
+.chips button.on{background:var(--acc);color:#06222a;font-weight:700;border-color:var(--acc)}
+.advice{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.card .h{font-weight:700;font-size:14px;margin-bottom:4px}
+.card ul{margin-left:18px}
+.card li{margin:2px 0}
+.card.live{border-color:var(--good)}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+.hidden{display:none}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="t-title">写真スキャン</h1>
+    <div class="sub" id="t-sub">撮影コーチ — 写っているものから、プロの撮り方をその場で</div>
+  </div>
+  <select id="lang"></select>
+</header>
+<main>
+  <div class="tabs">
+    <button id="tab-live" class="on"></button>
+    <button id="tab-still"></button>
+  </div>
+
+  <section id="pane-live">
+    <div class="stage">
+      <video id="vid" playsinline muted></video>
+      <canvas id="ovl-live"></canvas>
+      <div class="empty" id="live-empty"></div>
+    </div>
+    <div class="ctl">
+      <button id="btn-cam" class="primary"></button>
+    </div>
+  </section>
+
+  <section id="pane-still" class="hidden">
+    <div class="stage">
+      <img id="still-img" alt="">
+      <canvas id="ovl-still"></canvas>
+      <div class="empty" id="still-empty"></div>
+    </div>
+    <div class="ctl">
+      <button id="btn-up" class="primary"></button>
+      <input type="file" id="file" accept="image/*">
+    </div>
+  </section>
+
+  <div class="metrics" id="metrics"></div>
+
+  <h2><span id="t-cand"></span> <span class="tag est" id="t-est"></span></h2>
+  <div class="cands" id="cands"></div>
+
+  <h2 id="t-sit"></h2>
+  <div class="chips" id="chips"></div>
+
+  <h2 id="t-advice"></h2>
+  <div class="advice" id="advice"></div>
+  <p class="note" id="t-note"></p>
+</main>
+<script>
+"use strict";
+/* ============ i18n (UI chrome + situation names; advice bodies ja/en, others fall back to en) ============ */
+const LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
+const UI={
+title:{ja:"写真スキャン",en:"Photo Scan",ko:"사진 스캔",es:"Escaneo fotográfico",fr:"Scan photo",zh:"照片扫描",zht:"照片掃描",pt:"Escaneamento de fotos",de:"Foto-Scan",it:"Scansione foto"},
+sub:{ja:"撮影コーチ — 写っているものから、プロの撮り方をその場で",en:"Shooting coach — pro technique for what is in frame, right now",ko:"촬영 코치 — 지금 화면 속 피사체에 맞는 프로 촬영법",es:"Coach de fotografía: técnica profesional para lo que se ve, al instante",fr:"Coach photo — la technique pro pour ce qui est dans le cadre, en direct",zh:"拍摄教练——根据画面内容即时给出专业拍法",zht:"拍攝教練——根據畫面內容即時給出專業拍法",pt:"Coach de fotografia — técnica profissional para o que está no quadro, na hora",de:"Foto-Coach — Profi-Technik für das, was im Bild ist, sofort",it:"Coach fotografico — tecnica pro per ciò che è inquadrato, subito"},
+live:{ja:"カメラで撮る",en:"Live camera",ko:"카메라로 찍기",es:"Cámara en vivo",fr:"Caméra en direct",zh:"用相机拍",zht:"用相機拍",pt:"Câmera ao vivo",de:"Live-Kamera",it:"Fotocamera live"},
+still:{ja:"写真で振り返る",en:"Review a photo",ko:"사진으로 돌아보기",es:"Revisar una foto",fr:"Analyser une photo",zh:"用照片复盘",zht:"用照片覆盤",pt:"Revisar uma foto",de:"Foto analysieren",it:"Analizza una foto"},
+start:{ja:"カメラを開始",en:"Start camera",ko:"카메라 시작",es:"Iniciar cámara",fr:"Démarrer la caméra",zh:"开启相机",zht:"開啟相機",pt:"Iniciar câmera",de:"Kamera starten",it:"Avvia fotocamera"},
+stop:{ja:"カメラを止める",en:"Stop camera",ko:"카메라 중지",es:"Detener cámara",fr:"Arrêter la caméra",zh:"停止相机",zht:"停止相機",pt:"Parar câmera",de:"Kamera stoppen",it:"Ferma fotocamera"},
+upload:{ja:"写真を選ぶ",en:"Choose a photo",ko:"사진 선택",es:"Elegir una foto",fr:"Choisir une photo",zh:"选择照片",zht:"選擇照片",pt:"Escolher uma foto",de:"Foto wählen",it:"Scegli una foto"},
+emptyLive:{ja:"カメラを開始すると、写っているものを解析して助言します",en:"Start the camera and the coach analyses what is in frame",ko:"카메라를 시작하면 화면 속 내용을 분석해 조언합니다",es:"Inicia la cámara y el coach analiza lo que se ve",fr:"Démarrez la caméra : le coach analyse ce qui est dans le cadre",zh:"开启相机后，教练会分析画面内容并给出建议",zht:"開啟相機後，教練會分析畫面內容並給出建議",pt:"Inicie a câmera e o coach analisa o que está no quadro",de:"Starten Sie die Kamera – der Coach analysiert das Bild",it:"Avvia la fotocamera: il coach analizza l'inquadratura"},
+emptyStill:{ja:"撮った写真を選ぶと、構図と光を診断して「次はこう撮る」を出します",en:"Pick a photo to diagnose composition and light, with next-time advice",ko:"사진을 선택하면 구도와 빛을 진단하고 다음 촬영 조언을 드립니다",es:"Elige una foto para diagnosticar composición y luz",fr:"Choisissez une photo pour diagnostiquer cadrage et lumière",zh:"选择照片后诊断构图与光线，并给出下次拍法",zht:"選擇照片後診斷構圖與光線，並給出下次拍法",pt:"Escolha uma foto para diagnosticar composição e luz",de:"Wählen Sie ein Foto für eine Analyse von Bildaufbau und Licht",it:"Scegli una foto per diagnosticare composizione e luce"},
+cand:{ja:"いまの状況の候補",en:"Likely situation",ko:"현재 상황 후보",es:"Situación probable",fr:"Situation probable",zh:"当前场景候选",zht:"目前場景候選",pt:"Situação provável",de:"Wahrscheinliche Situation",it:"Situazione probabile"},
+est:{ja:"推定",en:"estimate",ko:"추정",es:"estimación",fr:"estimation",zh:"推测",zht:"推測",pt:"estimativa",de:"Schätzung",it:"stima"},
+meas:{ja:"実測",en:"measured",ko:"실측",es:"medido",fr:"mesuré",zh:"实测",zht:"實測",pt:"medido",de:"gemessen",it:"misurato"},
+sit:{ja:"状況を選ぶ（候補か手動で）",en:"Situation (auto candidate or manual)",ko:"상황 선택(후보 또는 수동)",es:"Situación (candidata o manual)",fr:"Situation (candidate ou manuelle)",zh:"选择场景（候选或手动）",zht:"選擇場景（候選或手動）",pt:"Situação (candidata ou manual)",de:"Situation (Vorschlag oder manuell)",it:"Situazione (candidata o manuale)"},
+advice:{ja:"助言",en:"Advice",ko:"조언",es:"Consejos",fr:"Conseils",zh:"建议",zht:"建議",pt:"Conselhos",de:"Tipps",it:"Consigli"},
+liveAdvice:{ja:"ライブ実測の助言",en:"From live measurement",ko:"실측 기반 조언",es:"Según la medición en vivo",fr:"D'après la mesure en direct",zh:"来自实时测量的建议",zht:"來自即時測量的建議",pt:"Da medição ao vivo",de:"Aus der Live-Messung",it:"Dalla misurazione live"},
+typeSet:{ja:"この状況のプロの型",en:"Pro patterns for this situation",ko:"이 상황의 프로 패턴",es:"Patrones profesionales para esta situación",fr:"Motifs pro pour cette situation",zh:"这个场景的专业拍法",zht:"這個場景的專業拍法",pt:"Padrões profissionais para esta situação",de:"Profi-Muster für diese Situation",it:"Schemi pro per questa situazione"},
+tilt:{ja:"傾き",en:"Tilt",ko:"기울기",es:"Inclinación",fr:"Inclinaison",zh:"倾斜",zht:"傾斜",pt:"Inclinação",de:"Neigung",it:"Inclinazione"},
+clipH:{ja:"白飛ばし",en:"Blown highlights",ko:"하이라이트 날림",es:"Altas luces quemadas",fr:"Hautes lumières cramées",zh:"高光溢出",zht:"高光溢出",pt:"Altas luzes estouradas",de:"Ausgefressene Lichter",it:"Alte luci bruciate"},
+clipS:{ja:"黒つぶれ",en:"Crushed shadows",ko:"그림자 뭉개짐",es:"Sombras empastadas",fr:"Ombres bouchées",zh:"暗部死黑",zht:"暗部死黑",pt:"Sombras esmagadas",de:"Abgesoffene Schatten",it:"Ombre chiuse"},
+light:{ja:"光の向き",en:"Light direction",ko:"빛의 방향",es:"Dirección de la luz",fr:"Direction de la lumière",zh:"光线方向",zht:"光線方向",pt:"Direção da luz",de:"Lichtrichtung",it:"Direzione della luce"},
+subj:{ja:"被写体の位置",en:"Subject position",ko:"피사체 위치",es:"Posición del sujeto",fr:"Position du sujet",zh:"主体位置",zht:"主體位置",pt:"Posição do assunto",de:"Motivposition",it:"Posizione del soggetto"},
+note:{ja:"「実測」は画面の画素から測った値、「推定」は色と明暗の偏りからの候補です。型の助言は photography_craft ライブラリの状況別型セットに基づきます。助言本文は日本語と英語のみで、他の言語では英語を表示します。",en:"“Measured” values come from the pixels on screen; “estimate” candidates come from colour and brightness patterns. Pattern advice follows the photography_craft library's per-situation sets. Advice text is Japanese and English only; other languages show English.",ko:"'실측'은 화면 픽셀에서 잰 값, '추정'은 색과 명암 패턴의 후보입니다. 조언 본문은 일본어와 영어만 제공됩니다.",es:"«Medido» viene de los píxeles; «estimación», de patrones de color y brillo. Los consejos están solo en japonés e inglés.",fr:"« Mesuré » vient des pixels ; « estimation », des motifs de couleur et de luminosité. Conseils en japonais et anglais uniquement.",zh:"“实测”来自画面像素；“推测”来自颜色与明暗模式。建议正文仅有日语和英语。",zht:"「實測」來自畫面像素；「推測」來自顏色與明暗模式。建議正文僅有日語和英語。",pt:"“Medido” vem dos pixels; “estimativa”, de padrões de cor e brilho. Conselhos apenas em japonês e inglês.",de:"„Gemessen“ stammt aus den Bildpixeln, „Schätzung“ aus Farb- und Helligkeitsmustern. Tipps nur auf Japanisch und Englisch.",it:"“Misurato” deriva dai pixel; “stima” da motivi di colore e luminosità. Consigli solo in giapponese e inglese."}
+};
+const CATS={comp:{ja:"構図の型",en:"Composition"},angle:{ja:"角度・高さ",en:"Angle & height"},light:{ja:"光の使い方",en:"Light"},lens:{ja:"レンズ・画角",en:"Lens & framing"},set:{ja:"露出・設定",en:"Exposure & settings"},avoid:{ja:"よくある失敗と回避",en:"Common failures & fixes"}};
+</script>
+<script>
+"use strict";
+/* ============ Situation type-sets (source: photography_craft library, 2026-12-19 situation sets) ============ */
+const SITUATIONS=[
+{id:"portrait",names:{ja:"人物",en:"Portrait",ko:"인물",es:"Retrato",fr:"Portrait",zh:"人像",zht:"人像",pt:"Retrato",de:"Porträt",it:"Ritratto"},advice:{
+comp:[["被写体は三分割の交点付近に置き、視線の先に余白を残す","Place the subject near a thirds intersection, with space in front of the gaze"],["頭の真後ろの柱や枝など「生え物」を半歩動いて外す","Shift half a step so poles or branches do not grow out of the head"]],
+angle:[["目線の高さが基準。やや上からで顎が締まり、やや下からで威厳が出る","Eye level is the baseline: slightly above firms the chin, slightly below adds presence"]],
+light:[["窓光45°のループ／レンブラントが既定。屋外は開けた日陰か、逆光＋顔への露出","Window light at 45° (loop/Rembrandt) is the default; outdoors use open shade, or backlight with exposure on the face"]],
+lens:[["85–135mm相当の距離感で。広角で近寄ると鼻が誇張される","Keep an 85–135mm-equivalent distance; a wide lens up close exaggerates the nose"]],
+set:[["瞳AF、開放寄り（f/1.8–f/4）","Eye AF, wide aperture (f/1.8–f/4)"]],
+avoid:[["背景が顔より明るいと顔が沈む → 背景が暗くなる位置へ半歩動く","If the background is brighter than the face, the face sinks — move half a step to a darker background"]]}},
+{id:"group",names:{ja:"集合写真",en:"Group",ko:"단체 사진",es:"Grupo",fr:"Groupe",zh:"合影",zht:"合影",pt:"Grupo",de:"Gruppe",it:"Gruppo"},advice:{
+comp:[["頭の高さをずらし、後列の顔は前列の頭の「隙間」に置く。全体で緩い三角形に","Stagger head heights; back-row faces sit in the gaps between front heads. Build a loose triangle"],["両端の人は少し前へ出して、中央との距離を揃える","Bring the people at both ends slightly forward to equalise distance"]],
+angle:[["カメラは目線より少し上。大人数は台や階段からやや見下ろす","Camera slightly above eye level; for large groups, shoot down a little from a step or stairs"]],
+light:[["全員の顔に均一な光を。開けた日陰・曇天・大きな窓が安全","Even light on every face: open shade, overcast sky, or a large window"]],
+lens:[["35–70mm相当。広角で近寄ると端の顔が伸びるので、まず下がる","35–70mm equivalent. Step back instead of going wide and close, which stretches edge faces"]],
+set:[["1列はf/4–f/5.6、複数列はf/8–f/11。ピントは列の約1/3の深さの顔に","f/4–f/5.6 for one row, f/8–f/11 for several rows; focus on a face about one-third into the group"],["1ポーズで複数枚撮り、全員の目が開いた1枚を選ぶ（瞬き対策）","Take several frames per pose and pick the one where every eye is open"]],
+avoid:[["全員の頭が一直線だと証明写真になる → 高さをずらす","Heads in one straight line reads like an ID photo — stagger the heights"]]}},
+{id:"children",names:{ja:"子ども",en:"Children",ko:"아이",es:"Niños",fr:"Enfants",zh:"儿童",zht:"兒童",pt:"Crianças",de:"Kinder",it:"Bambini"},advice:{
+comp:[["ポーズの指示ではなく遊びの提案（ジャンプ、秘密の囁き）で本物の表情を作る","Do not direct poses — propose a game (jump, whisper a secret) and shoot the real expression"]],
+angle:[["子どもの目線までしゃがむ・座る。見下ろすと子が小さく写る","Crouch or sit to the child's eye level; shooting down shrinks them"]],
+light:[["柔らかい自然光：開けた日陰、窓光、夕方の光。ポップアップフラッシュは使わない","Soft natural light: open shade, window light, golden hour. Never the pop-up flash"]],
+lens:[["標準〜中望遠で距離を取り、遊びを邪魔しない","Standard to short telephoto, so you can keep distance and not interrupt play"]],
+set:[["静かめ1/250、歩行1/500、走る・跳ぶは1/1000以上。AF-C＋瞳検出＋バースト","1/250 for calm moments, 1/500 walking, 1/1000+ for running and jumping. AF-C, eye detection, burst"]],
+avoid:[["ブレの第1原因はシャッター不足。作り笑いは遊びに変える","Blur is usually a too-slow shutter; forced smiles turn into real ones when you switch to play"]]}},
+{id:"landscape",names:{ja:"風景",en:"Landscape",ko:"풍경",es:"Paisaje",fr:"Paysage",zh:"风景",zht:"風景",pt:"Paisagem",de:"Landschaft",it:"Paesaggio"},advice:{
+comp:[["前景・中景・遠景の層を作る。地平線は三分割の上か下に","Build foreground, midground and background layers. Horizon on the upper or lower third"]],
+angle:[["前景を入れたい時は低く構える。パターンを見せたい時は高い位置","Go low to bring in a near foreground; go high to show patterns and spread"]],
+light:[["ゴールデンアワーとブルーアワーが本番。真昼は最も平たい光","Golden and blue hour are the main event; midday is the flattest light"]],
+lens:[["16–35mmが既定。望遠で層を圧縮する切り取りも型の一つ","16–35mm is the default; a telephoto that compresses layers is also a classic pattern"]],
+set:[["f/8–f/11、三脚ではISO最低。ハイライトを守って露出する","f/8–f/11, lowest ISO on a tripod, expose to protect the highlights"]],
+avoid:[["前景なしの「空だけ」は写真にならない → 足元に前景アンカーを探す","Sky alone is not a photo — find a foreground anchor at your feet"]]}},
+{id:"architecture",names:{ja:"建築",en:"Architecture",ko:"건축",es:"Arquitectura",fr:"Architecture",zh:"建筑",zht:"建築",pt:"Arquitetura",de:"Architektur",it:"Architettura"},advice:{
+comp:[["垂直線を平行に保つ。カメラを水平にすると建物は倒れない","Keep verticals parallel; a level camera stops the building leaning"]],
+angle:[["正面で整えるか、斜めで奥行きを見せるか、先に決める。中途半端な煽りが一番悪い","Decide first: square-on and formal, or oblique for depth. A half-hearted tilt looks like a mistake"]],
+light:[["サイド光で凹凸と質感が出る。ブルーアワーに灯りが入ると建物が立つ","Side light reveals relief and texture; at blue hour the lit building stands out"]],
+lens:[["寄れない現場では広角、直線が歪むなら下がって標準域で","Wide when you cannot step back; standard range from further away when lines must stay straight"]],
+set:[["f/8前後。グリッドで水平・垂直を必ず確認","Around f/8. Always check level and verticals on the grid"]],
+avoid:[["煽るなら大胆に・近くで「意図」に見せる","If you tilt up, do it boldly and close, so it reads as intention"]]}},
+{id:"street",names:{ja:"街並み・スナップ",en:"Street",ko:"거리 스냅",es:"Calle",fr:"Rue",zh:"街景",zht:"街景",pt:"Rua",de:"Straße",it:"Strada"},advice:{
+comp:[["前景・中景・背景のレイヤーを、身体を動かして分離する","Separate foreground, midground and background layers by moving your body"]],
+angle:[["目線が既定。低くすると歩道のライン、高くすると人の流れのパターンが出る","Eye level is the default; low shows pavement lines, high shows crowd patterns"]],
+light:[["硬い真昼の光もグラフィックな街には使える。看板や窓の二次光源を読む","Hard midday light can work for graphic street frames; read signs and windows as second sources"]],
+lens:[["28–50mm。被写体が点になる前に近づく","28–50mm. Get closer before the subject becomes a speck"]],
+set:[["ゾーンフォーカス／ハイパーフォーカルで即応。動きものはシャッター先行","Zone focus or hyperfocal for instant response; shutter priority for movers"]],
+avoid:[["無人の街はポストカードになる → 人が入る瞬間を待つ","An empty street reads as a postcard — wait for people to enter the frame"]]}},
+{id:"night",names:{ja:"夜景・低照度",en:"Night",ko:"야경",es:"Noche",fr:"Nuit",zh:"夜景",zht:"夜景",pt:"Noite",de:"Nacht",it:"Notte"},advice:{
+comp:[["ブルーアワー（日没後20–40分）は空の青と街の灯りが釣り合う唯一の時間","Blue hour (20–40 min after sunset) is the only time sky blue and city lights balance"]],
+angle:[["光跡は橋や歩道橋など、車線を見下ろす位置から","Light trails need a vantage over the lanes: a bridge or footbridge"]],
+light:[["夜景モードは夜を昼にしがち → 空をタップして少し暗めに落とすと青が締まる","Night mode brightens night into day — tap the sky and pull exposure down to keep the blue rich"]],
+lens:[["スマホは1xメインレンズ一択。望遠・超広角は夜にノイズが跳ねる","On a phone, use the 1x main lens only; tele and ultra-wide are far noisier at night"]],
+set:[["三脚：ISO100–200、f/8–f/11、2–30秒、2秒タイマー。光跡は10–30秒","Tripod: ISO 100–200, f/8–f/11, 2–30 s, 2 s timer. Light trails: 10–30 s"],["手持ち：開放、1/60–1/250、ISO1600–6400。壁に体を預ける","Handheld: wide open, 1/60–1/250, ISO 1600–6400, braced against a wall"]],
+avoid:[["デジタルズームは光を滲ませる。明るい看板はタップして少し暗く","Digital zoom smears lights. Tap bright signs and lower exposure a little"]]}},
+{id:"food",names:{ja:"食べ物",en:"Food",ko:"음식",es:"Comida",fr:"Cuisine",zh:"食物",zht:"食物",pt:"Comida",de:"Essen",it:"Cibo"},advice:{
+comp:[["主役の皿を三分割に置き、一辺に約1/3の余白を残す","Place the hero dish on a third and leave about a third of the frame empty on one side"]],
+angle:[["平たい料理は真上（90°）、高い料理はテーブル面の高さ（0–15°）、盛り付け料理は約45°","Flat dishes from directly above (90°), tall dishes at table level (0–15°), most plated dishes at about 45°"]],
+light:[["窓からのサイド光か、やや後ろからの光だけが質感を出す。フラッシュと天井光は使わない","Only side or slightly-back window light shows texture. No flash, no ceiling light"],["湯気は暗い背景＋後方からの光でのみ写り、1–2分で消える → 段取りを先に済ませる","Steam shows only against a dark background with backlight, and fades in a minute or two — set up first, serve last"]],
+lens:[["45°は2xで40–60cmから。真上はスマホをテーブルと平行に保つ","45° at 2x from 40–60 cm. Overhead, keep the phone parallel to the table"]],
+set:[["45°でf/2.8–f/4、真上でf/5.6–f/8。部屋の照明は消して色の混ざりを断つ","f/2.8–f/4 at 45°, f/5.6–f/8 overhead. Turn room lights off to stop colour mixing"]],
+avoid:[["白いカードや紙ナプキンを窓の反対側に立てると影が起きる","Stand a white card or napkin opposite the window to lift the shadows"]]}},
+{id:"product",names:{ja:"商品・モノ",en:"Product & objects",ko:"상품·사물",es:"Producto",fr:"Produit",zh:"商品",zht:"商品",pt:"Produto",de:"Produkt",it:"Prodotto"},advice:{
+comp:[["背景は無地に整理し、被写体だけを主役にする","Clear the background to a plain field and let the object be the only subject"]],
+angle:[["ラベルと形が読める正面〜45°。反射物は映り込みの位置を動いて調整","Front to 45° so label and shape read. For reflective objects, move to place the reflections"]],
+light:[["大きな面光源を近くに置く（近いほど柔らかい）。反射のグラデーションがプロの型","A large light source placed close (closer is softer). A gradient across reflections is the pro pattern"]],
+lens:[["歪みの少ない標準〜中望遠で、下がって撮る","Standard to short telephoto from a step back, for low distortion"]],
+set:[["三脚＋タイマー、f/8–f/11で全体にピント。ホワイトバランスは固定して色を正確に","Tripod and timer, f/8–f/11 for full sharpness, fixed white balance for true colour"]],
+avoid:[["自分の姿や部屋の映り込みを画角で外す","Angle the shot so your own reflection and the room stay out of the surface"]]}},
+{id:"macro",names:{ja:"マクロ",en:"Macro",ko:"접사",es:"Macro",fr:"Macro",zh:"微距",zht:"微距",pt:"Macro",de:"Makro",it:"Macro"},advice:{
+comp:[["センサー面を被写体の面と平行に — 角度の一致が絞りより深度を稼ぐ","Align the sensor plane with the subject's plane — alignment buys more depth than stopping down"]],
+angle:[["昆虫は近い側の目にピント。作業距離は焦点距離で決まる（90–105mmが万能）","Focus on the nearer eye of an insect. Working distance follows focal length (90–105mm is the versatile range)"]],
+light:[["拡散した光を。水滴の跳ねはフラッシュの発光時間（低出力ほど短い）で止める","Diffuse the light. Splashes freeze by flash duration, not shutter speed — lower power is shorter"]],
+lens:[["1:1では実効絞りが約2段落ちる。まず少し下がると深度は約3倍稼げる","At 1:1 the effective aperture loses about two stops. Stepping back a little triples depth of field"]],
+set:[["ピントはリングでなく体ごと前後に揺らしてバースト3–5枚","Focus by rocking your whole body back and forth, firing bursts of 3–5 frames"]],
+avoid:[["風で茎が数mm揺れる → 被写体を固定してから撮る","Stems sway millimetres in a breeze — steady the subject first"]]}},
+{id:"sports",names:{ja:"スポーツ・動きもの",en:"Sports & action",ko:"스포츠",es:"Deporte",fr:"Sport",zh:"运动",zht:"運動",pt:"Esporte",de:"Sport",it:"Sport"},advice:{
+comp:[["被写体が進む先に余白を残す","Leave space in front of the direction of movement"]],
+angle:[["低い位置はスピード感と前景を、高さは展開の読みやすさを買う","Low buys speed and foreground; height buys a readable field of play"]],
+light:[["シャッター速度が全てに優先。光が足りなければ先にISOを上げる","Shutter speed outranks everything; raise ISO first when light runs short"]],
+lens:[["200–600mmが届く距離の既定。近づけるなら前景を大きく入れる","200–600mm is the working range; if you can get close, include a large foreground element"]],
+set:[["予測AFで先回りし、ピークの前後を含めて連続撮影する","Predictive AF, and shoot sequences that include frames before and after the peak"]],
+avoid:[["決定的瞬間は一瞬でなく前後の流れ → 1枚狙いでなく連写で持つ","The decisive moment is a sequence, not one frame — shoot runs, not singles"]]}},
+{id:"event",names:{ja:"イベント",en:"Events",ko:"행사",es:"Eventos",fr:"Événements",zh:"活动",zht:"活動",pt:"Eventos",de:"Events",it:"Eventi"},advice:{
+comp:[["進行の節目（入場、乾杯、表彰）を先に押さえ、間の表情を拾う","Cover the scheduled beats first (entrances, toasts, awards), then catch expressions between them"]],
+angle:[["ステージは正面だけでなく斜めからも。客席の反応も絵になる","Shoot the stage obliquely as well as front-on; audience reactions are pictures too"]],
+light:[["天井バウンスが使える会場か先に判定する。ステージはスポット測光寄り","Decide early whether ceiling bounce works in the venue. Meter the stage toward spot"]],
+lens:[["広角で全体、望遠で表情 — 2台分かズームで両方を切らさない","Wide for the whole room, telephoto for faces — cover both without gaps"]],
+set:[["フェーズごとの設定を事前に決めておく（暗い本番と明るい受付は別物）","Preset your settings per phase in advance; the dark main event and bright reception are different worlds"]],
+avoid:[["時間に追われて確認を飛ばす → 撮った直後に背面で1枚確認する癖を","Under time pressure, keep the habit of one quick rear-screen check after each burst"]]}},
+{id:"backlight",names:{ja:"逆光・夕景",en:"Backlight & sunset",ko:"역광·노을",es:"Contraluz",fr:"Contre-jour",zh:"逆光·夕阳",zht:"逆光·夕陽",pt:"Contraluz",de:"Gegenlicht",it:"Controluce"},advice:{
+comp:[["シルエット／リム／グロー／顔を起こす — どれを狙うか先に決める","Decide first: silhouette, rim, glow, or a lifted face — each needs a different exposure"]],
+angle:[["光源を被写体の少し上・後ろに置くと髪と肩にリムが乗る","Light slightly above and behind the subject rims the hair and shoulders"]],
+light:[["シルエットは明るい空をタップ、顔を起こすなら顔をタップして露出する","For a silhouette, tap the bright sky; to keep the face, tap the face to expose for it"]],
+lens:[["太陽を手・帽子の縁・建物で少し隠すとフレアが収まる","Hide the sun just behind a hand, hat brim or building edge to tame flare"]],
+set:[["顔を起こしたい時は+0.5〜+1の補正が目安","To lift a backlit face, +0.5 to +1 exposure compensation is the starting point"]],
+avoid:[["意図しないシルエット（顔だけ真っ黒）→ 白い面で起こすか露出を顔へ移す","An unintended black face means: bounce light in with a white surface, or move exposure to the face"]]}},
+{id:"water",names:{ja:"水辺・反射",en:"Water & reflections",ko:"물가·반영",es:"Agua y reflejos",fr:"Eau et reflets",zh:"水边·倒影",zht:"水邊·倒影",pt:"Água e reflexos",de:"Wasser & Spiegelung",it:"Acqua e riflessi"},advice:{
+comp:[["水際のラインは地平線と同じ扱い。反射が完璧なら中央で対称、波立つならラインを下げる","Treat the waterline like a horizon: centre it for symmetry when the mirror is perfect, lower it when rippled"]],
+angle:[["低く構えるほど反射は大きく・明るくなる（水面をかすめる角度が反射を強める）","The lower the camera, the larger and brighter the reflection — grazing angles reflect far more"]],
+light:[["鏡面は風の弱い朝が本番。反射させる対象が照らされ、水面が陰だと最も強く出る","Calm mornings are mirror time. Reflections are strongest when the subject is lit and the water is in shade"]],
+lens:[["偏光フィルターは反射を消す道具でも強める道具でもある — 回して最も強まる位置で止める","A polariser can erase or maximise a reflection — rotate it and stop where the reflection is strongest"]],
+set:[["f/11・ISO100・三脚、実景に露出を合わせ反射は少し暗く残すのが単写の既定","f/11, ISO 100, tripod; expose for the real scene and let the reflection sit a little darker"]],
+avoid:[["ピントは水面でなく、反射している被写体自体に合わせる","Focus on the reflected subject itself, not on the water surface"]]}},
+{id:"indoor",names:{ja:"室内",en:"Indoors",ko:"실내",es:"Interior",fr:"Intérieur",zh:"室内",zht:"室內",pt:"Interior",de:"Innenraum",it:"Interni"},advice:{
+comp:[["部屋の線（壁の角、家具の縁）を水平・垂直に揃えると整って見える","Align the room's lines — wall corners, furniture edges — level and vertical"]],
+angle:[["部屋は隅から対角に撮ると広く写る。高さは腰〜胸が既定","Shoot diagonally from a corner to maximise space; waist-to-chest height is the default"]],
+light:[["主光源を1つ決め、色の違う照明は消す（混ざった光は後で直せない）","Choose one main light source and switch off lights of a different colour — mixed light cannot be fixed later"]],
+lens:[["広角が既定だが、端の歪みで家具が伸びるので余白を残す","Wide is the default, but leave margin at the edges where stretching distorts furniture"]],
+set:[["三脚＋タイマーで低ISO長秒が使える場面。白い天井へのバウンスも選択肢","Tripod and timer allow low ISO and long exposures; ceiling bounce is an option"]],
+avoid:[["夕方は窓の青と室内の橙が釣り合う時間 — その均衡を狙う","At dusk, window blue and room warmth balance — aim for that equilibrium"]]}},
+{id:"window",names:{ja:"窓光",en:"Window light",ko:"창빛",es:"Luz de ventana",fr:"Lumière de fenêtre",zh:"窗光",zht:"窗光",pt:"Luz da janela",de:"Fensterlicht",it:"Luce da finestra"},advice:{
+comp:[["被写体は窓から1–2m、窓に対して約45°が既定形","Place the subject 1–2 m from the window, turned about 45° to it — the default setup"]],
+angle:[["窓に向ける＝平たい／45°＝自然な立体／90°＝半分影のドラマ／背に＝リムとシルエット","Facing the window is flat; 45° is natural shape; 90° is dramatic half-shadow; back-to-window is rim and silhouette"]],
+light:[["直射の窓は薄い白カーテンで大型の柔光源に変える","A sheer white curtain turns direct sun through the window into a large soft source"]],
+lens:[["開放寄りで背景をぼかす前に、背景の生活物を片付ける","Tidy background clutter first; a wide aperture is the second step, not the first"]],
+set:[["f/2.8–f/4、1/125、ISO400–3200で調整。天井灯は消す","f/2.8–f/4, 1/125, ISO 400–3200 as needed. Ceiling lights off"]],
+avoid:[["目に光がない時は、顔を窓へ少し向けてキャッチライトを入れる","If the eyes have no sparkle, turn the face a little toward the window for a catchlight"],["影が強すぎる時は、窓の反対側に白いカードを置いて起こす","If shadows run too deep, stand a white card opposite the window to fill them"]]}}
+];
+</script>
+<script>
+"use strict";
+/* ============ Analysis engine: pure functions over RGBA pixels ============ */
+function analyzeFrame(px,w,h){
+  const n=w*h, lum=new Float32Array(n), gx=new Float32Array(n), gy=new Float32Array(n);
+  let sum=0,clipH=0,clipS=0,warm=0,green=0,blue=0,skin=0;
+  for(let i=0;i<n;i++){
+    const r=px[i*4],g=px[i*4+1],b=px[i*4+2];
+    const L=0.2126*r+0.7152*g+0.0722*b; lum[i]=L; sum+=L;
+    if(L>=250)clipH++; if(L<=5)clipS++;
+    if(r>b+20&&r>=g)warm++; if(g>r+15&&g>b+15)green++; if(b>r+15)blue++;
+    if(r>g&&g>b&&(r-b)>20&&(r-b)<120&&r>60&&r<250)skin++;
+  }
+  const mean=sum/n;
+  // Sobel gradients + dominant near-horizontal orientation (double-angle accumulation)
+  let C=0,S=0,magSum=0,cx=0,cy=0,vertW=0,horizW=0;
+  const cell=new Float32Array(9);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const i=y*w+x;
+    const sx=(lum[i-w+1]+2*lum[i+1]+lum[i+w+1])-(lum[i-w-1]+2*lum[i-1]+lum[i+w-1]);
+    const sy=(lum[i+w-1]+2*lum[i+w]+lum[i+w+1])-(lum[i-w-1]+2*lum[i-w]+lum[i-w+1]);
+    gx[i]=sx; gy[i]=sy;
+    const m=Math.sqrt(sx*sx+sy*sy);
+    if(m>40){
+      magSum+=m; cx+=x*m; cy+=y*m;
+      const edgeAng=Math.atan2(sy,sx)+Math.PI/2; // orientation of the edge line
+      let a=edgeAng%(Math.PI); if(a<0)a+=Math.PI;
+      const fromHoriz=Math.min(a,Math.PI-a);
+      if(fromHoriz<0.35){ C+=m*Math.cos(2*a); S+=m*Math.sin(2*a); horizW+=m; }
+      const fromVert=Math.abs(a-Math.PI/2);
+      if(fromVert<0.5)vertW+=m;
+      cell[(Math.floor(y/(h/3)))*3+Math.floor(x/(w/3))]+=m;
+    }
+  }
+  let tiltDeg=0;
+  if(horizW>0){ let a=0.5*Math.atan2(S,C); if(a>Math.PI/4)a-=Math.PI/2; if(a<-Math.PI/4)a+=Math.PI/2; tiltDeg=a*180/Math.PI; }
+  const hasSubj=magSum>0;
+  const scx=hasSubj?cx/magSum/w:0.5, scy=hasSubj?cy/magSum/h:0.5;
+  // nearest thirds intersection + distance (in % of width)
+  const tx=scx<0.5?1/3:2/3, ty=scy<0.5?1/3:2/3;
+  const distThird=Math.sqrt((scx-tx)*(scx-tx)+(scy-ty)*(scy-ty))*100;
+  // light: quadrant means
+  function regionMean(x0,x1,y0,y1){let s=0,c=0;for(let y=Math.floor(y0*h);y<Math.floor(y1*h);y++)for(let x=Math.floor(x0*w);x<Math.floor(x1*w);x++){s+=lum[y*w+x];c++;}return c?s/c:0;}
+  const mL=regionMean(0,0.33,0,1),mR=regionMean(0.67,1,0,1),mT=regionMean(0,1,0,0.33),mB=regionMean(0,1,0.67,1),mC=regionMean(0.33,0.67,0.33,0.67);
+  const lr=Math.abs(mL-mR)/Math.max(1,mean), tb=(mT-mB)/Math.max(1,mean);
+  let lightDir="front",lightConf=Math.max(lr,Math.abs(tb));
+  if(mT>mC*1.45&&tb>0.35)lightDir="back";
+  else if(lr>0.28)lightDir=mL>mR?"sideL":"sideR";
+  else if(tb>0.3)lightDir="top";
+  let subjCell=4,best=-1; for(let i=0;i<9;i++)if(cell[i]>best){best=cell[i];subjCell=i;}
+  return {mean,clipH:clipH/n*100,clipS:clipS/n*100,tiltDeg,scx,scy,tx,ty,distThird,
+    lightDir,lightConf:Math.min(1,lightConf),vertRatio:magSum?vertW/(vertW+horizW+1e-6):0,
+    warm:warm/n,green:green/n,blue:blue/n,skin:skin/n,subjCell};
+}
+function scoreSituations(a){
+  const s={};
+  const add=(id,v)=>{s[id]=Math.max(s[id]||0,v);};
+  if(a.mean<55)add("night",0.9); else if(a.mean<85)add("night",0.55);
+  if(a.lightDir==="back"&&a.warm>0.08)add("backlight",0.78);
+  if(a.warm>0.25)add("backlight",0.6);
+  if(a.skin>0.03&&a.skin<=0.30)add("portrait",0.66);
+  if(a.skin>0.30)add("group",0.62);
+  if(a.skin>0.03)add("children",0.34);
+  if(a.skin>0.03&&a.mean<85)add("event",0.4);
+  if((a.green+a.blue)>0.35&&a.mean>=85)add("landscape",0.62);
+  if(a.blue>0.18)add("water",0.55);
+  if(a.vertRatio>0.62&&a.mean>=70)add("architecture",0.56);
+  if(a.vertRatio>0.55&&a.mean>=70)add("street",0.4);
+  if(a.mean>=55&&a.mean<150&&a.warm>0.1)add("indoor",0.5);
+  if(a.lightConf>0.45&&a.mean>=55&&a.mean<170)add("window",0.55);
+  add("food",0.16); add("product",0.15); add("macro",0.14); add("sports",0.15);
+  return Object.entries(s).filter(([,v])=>v>=0.18).sort((x,y)=>y[1]-x[1]).slice(0,3)
+    .map(([id,v])=>({id,score:Math.min(0.95,v)}));
+}
+/* ============ UI ============ */
+const $=id=>document.getElementById(id);
+let lang="ja", curSit=null, lastA=null, stream=null, timer=null, smoothTilt=0;
+const LA={
+ tiltFix:{ja:d=>`水平が ${d>0?"右下がり":"右上がり"} に ${Math.abs(d).toFixed(1)}° 傾いています。反対へ ${Math.abs(d).toFixed(1)}° 回して水平に`,en:d=>`The frame tilts ${Math.abs(d).toFixed(1)}° (${d>0?"down to the right":"up to the right"}). Rotate ${Math.abs(d).toFixed(1)}° the other way to level it`},
+ tiltOk:{ja:"水平は取れています",en:"The frame is level"},
+ clipH:{ja:p=>`白飛ばしが ${p.toFixed(1)}% あります。最も明るい重要部をタップして少し暗く`,en:p=>`${p.toFixed(1)}% of the frame is blown out. Tap the brightest important area and lower exposure`},
+ clipS:{ja:p=>`黒つぶれが ${p.toFixed(1)}% あります。被写体を起こすか露出を上げる`,en:p=>`${p.toFixed(1)}% of the frame is crushed black. Lift the subject or raise exposure`},
+ center:{ja:"被写体が中央に寄っています。三分割の交点へ動かすと締まります（画面の点線が目安）",en:"The subject sits near the centre. Moving it to a thirds intersection tightens the frame (see the dashed guide)"},
+ offThird:{ja:(dx,dy)=>`被写体の重心が交点からずれています。${dx}${dy}へ寄せると型にはまります`,en:(dx,dy)=>`The subject's weight is off the intersection — nudge it ${dx} ${dy} to meet the pattern`},
+ back:{ja:"逆光気味です。シルエットなら空に、顔を残すなら顔に露出を合わせる",en:"This reads as backlight. Expose for the sky for a silhouette, or for the face to keep it"},
+ dark:{ja:"低照度です。スマホは夜景モード＋壁や台に固定、カメラは三脚が効きます",en:"Low light. On a phone use night mode braced on something solid; on a camera, a tripod"},
+ lightSide:{ja:d=>`光は${d}から来ています。質感を出すならそのまま、顔なら45°に回す`,en:d=>`Light is coming from the ${d}. Keep it for texture, or turn the subject to 45° for a portrait pattern`},
+ left:{ja:"左",en:"left"},right:{ja:"右",en:"right"},up:{ja:"上",en:"up"},down:{ja:"下",en:"down"}
+};
+const LDIR={front:{ja:"正面から（平たい光）",en:"front (flat)"},sideL:{ja:"左から",en:"from the left"},sideR:{ja:"右から",en:"from the right"},top:{ja:"上から",en:"from above"},back:{ja:"後ろから（逆光）",en:"from behind (backlight)"}};
+function T(k){const o=UI[k];return o? (o[lang]||o.en):k;}
+function adviceText(pair){return lang==="ja"?pair[0]:pair[1];}
+function sitName(s){return s.names[lang]||s.names.en;}
+function renderStatic(){
+  document.documentElement.lang=lang;
+  $("t-title").textContent=T("title"); $("t-sub").textContent=T("sub");
+  $("tab-live").textContent=T("live"); $("tab-still").textContent=T("still");
+  $("btn-cam").textContent=stream?T("stop"):T("start");
+  $("btn-up").textContent=T("upload");
+  $("live-empty").textContent=T("emptyLive"); $("still-empty").textContent=T("emptyStill");
+  $("t-cand").textContent=T("cand"); $("t-est").textContent=T("est");
+  $("t-sit").textContent=T("sit"); $("t-advice").textContent=T("advice"); $("t-note").textContent=T("note");
+  const sel=$("lang"); sel.innerHTML=""; LANGS.forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=l;if(l===lang)o.selected=true;sel.appendChild(o);});
+  renderChips(); if(lastA)renderResults(lastA); else if(curSit)renderAdvice();
+}
+function renderChips(){
+  const c=$("chips"); c.innerHTML="";
+  SITUATIONS.forEach(s=>{const b=document.createElement("button");b.textContent=sitName(s);if(s.id===curSit)b.className="on";b.onclick=()=>{curSit=s.id;renderChips();renderAdvice();};c.appendChild(b);});
+}
+function metric(k,v,tag){return `<div class="metric"><div class="k">${k} <span class="tag ${tag==="m"?"meas":"est"}">${tag==="m"?T("meas"):T("est")}</span></div><div class="v">${v}</div></div>`;}
+function renderResults(a){
+  lastA=a;
+  const dirWord=a.scx<a.tx?LA.right[lang==="ja"?"ja":"en"]:LA.left[lang==="ja"?"ja":"en"];
+  const dirWordY=a.scy<a.ty?LA.down[lang==="ja"?"ja":"en"]:LA.up[lang==="ja"?"ja":"en"];
+  $("metrics").innerHTML=
+    metric(T("tilt"),`${a.tiltDeg>=0?"+":""}${a.tiltDeg.toFixed(1)}°`,"m")+
+    metric(T("clipH"),`${a.clipH.toFixed(1)}<small>%</small>`,"m")+
+    metric(T("clipS"),`${a.clipS.toFixed(1)}<small>%</small>`,"m")+
+    metric(T("light"),(LDIR[a.lightDir][lang==="ja"?"ja":"en"]),"e")+
+    metric(T("subj"),`${Math.round(a.scx*100)}<small>% / </small>${Math.round(a.scy*100)}<small>%</small>`,"m");
+  // live advice
+  const items=[];
+  const L=lang==="ja"?"ja":"en";
+  if(Math.abs(a.tiltDeg)>=0.7)items.push(LA.tiltFix[L](a.tiltDeg)); else items.push(LA.tiltOk[L]);
+  if(a.clipH>2)items.push(LA.clipH[L](a.clipH));
+  if(a.clipS>8&&a.mean>=55)items.push(LA.clipS[L](a.clipS));
+  if(a.distThird>13)items.push(Math.abs(a.scx-0.5)<0.08&&Math.abs(a.scy-0.5)<0.08?LA.center[L]:LA.offThird[L](dirWord,dirWordY));
+  if(a.lightDir==="back")items.push(LA.back[L]);
+  if(a.mean<55)items.push(LA.dark[L]);
+  if(a.lightDir==="sideL"||a.lightDir==="sideR")items.push(LA.lightSide[L](a.lightDir==="sideL"?(L==="ja"?"左":"left"):(L==="ja"?"右":"right")));
+  window._liveItems=items;
+  // candidates
+  const cands=scoreSituations(a); const cc=$("cands"); cc.innerHTML="";
+  cands.forEach(c=>{
+    const s=SITUATIONS.find(x=>x.id===c.id); if(!s)return;
+    const b=document.createElement("button"); b.className="cand";
+    b.innerHTML=`<span>${sitName(s)}</span><span class="bar"><i style="width:${Math.round(c.score*100)}%"></i></span><span class="pct">${Math.round(c.score*100)}%</span>`;
+    b.onclick=()=>{curSit=c.id;renderChips();renderAdvice();};
+    cc.appendChild(b);
+  });
+  if(!curSit&&cands.length){curSit=cands[0].id;renderChips();}
+  renderAdvice();
+  drawOverlay(a);
+}
+function renderAdvice(){
+  const box=$("advice"); box.innerHTML="";
+  const items=window._liveItems||[];
+  if(items.length){
+    const d=document.createElement("div"); d.className="card live";
+    d.innerHTML=`<div class="h">${T("liveAdvice")} <span class="tag meas">${T("meas")}</span></div><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+    box.appendChild(d);
+  }
+  const s=SITUATIONS.find(x=>x.id===curSit); if(!s)return;
+  const d=document.createElement("div"); d.className="card";
+  let h=`<div class="h">${T("typeSet")} — ${sitName(s)}</div>`;
+  ["comp","angle","light","lens","set","avoid"].forEach(cat=>{
+    const arr=s.advice[cat]; if(!arr||!arr.length)return;
+    h+=`<div class="h" style="margin-top:8px">${CATS[cat][lang==="ja"?"ja":"en"]}</div><ul>${arr.map(p=>`<li>${adviceText(p)}</li>`).join("")}</ul>`;
+  });
+  d.innerHTML=h; box.appendChild(d);
+}
+function drawOverlay(a){
+  const liveMode=!$("pane-live").classList.contains("hidden");
+  const cv=liveMode?$("ovl-live"):$("ovl-still");
+  const stage=cv.parentElement, W=stage.clientWidth,H=stage.clientHeight;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const g=cv.getContext("2d"); g.clearRect(0,0,W,H);
+  g.strokeStyle="rgba(255,255,255,0.35)"; g.lineWidth=1;
+  [1/3,2/3].forEach(f=>{g.beginPath();g.moveTo(W*f,0);g.lineTo(W*f,H);g.stroke();g.beginPath();g.moveTo(0,H*f);g.lineTo(W,H*f);g.stroke();});
+  // level line corrected by tilt
+  g.save(); g.translate(W/2,H/2); g.rotate(-a.tiltDeg*Math.PI/180);
+  g.strokeStyle="rgba(111,216,231,0.9)"; g.beginPath(); g.moveTo(-W*0.32,0); g.lineTo(W*0.32,0); g.stroke(); g.restore();
+  // subject centroid + ghost target at nearest thirds point
+  g.fillStyle="#6fd8e7"; g.beginPath(); g.arc(a.scx*W,a.scy*H,5,0,7); g.fill();
+  g.strokeStyle="#ffb454"; g.setLineDash([6,5]); g.beginPath(); g.arc(a.tx*W,a.ty*H,16,0,7); g.stroke();
+  g.beginPath(); g.moveTo(a.scx*W,a.scy*H); g.lineTo(a.tx*W,a.ty*H); g.stroke(); g.setLineDash([]);
+}
+/* analysis plumbing */
+const acv=document.createElement("canvas"); acv.width=320; acv.height=240;
+function grabPixels(source,sw,sh){
+  const g=acv.getContext("2d",{willReadFrequently:true});
+  const scale=Math.min(320/sw,240/sh); const w=Math.max(2,Math.round(sw*scale)),h=Math.max(2,Math.round(sh*scale));
+  g.drawImage(source,0,0,w,h);
+  return {px:g.getImageData(0,0,w,h).data,w,h};
+}
+function runAnalysis(source,sw,sh,instant){
+  const {px,w,h}=grabPixels(source,sw,sh);
+  const a=analyzeFrame(px,w,h);
+  smoothTilt=instant?a.tiltDeg:smoothTilt*0.6+a.tiltDeg*0.4; a.tiltDeg=smoothTilt;
+  renderResults(a);
+}
+$("btn-cam").onclick=async()=>{
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;clearInterval(timer);$("btn-cam").textContent=T("start");$("live-empty").style.display="flex";return;}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
+    const v=$("vid"); v.srcObject=stream; await v.play();
+    $("live-empty").style.display="none"; $("btn-cam").textContent=T("stop");
+    timer=setInterval(()=>{if(v.videoWidth)runAnalysis(v,v.videoWidth,v.videoHeight);},300);
+  }catch(e){ $("live-empty").textContent="Camera unavailable: "+e.message; }
+};
+$("btn-up").onclick=()=>$("file").click();
+$("file").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const img=$("still-img"); img.src=URL.createObjectURL(f);
+  img.onload=()=>{ $("still-empty").style.display="none"; smoothTilt=0; runAnalysis(img,img.naturalWidth,img.naturalHeight,true); };
+};
+function setMode(live){
+  $("pane-live").classList.toggle("hidden",!live);
+  $("pane-still").classList.toggle("hidden",live);
+  $("tab-live").classList.toggle("on",live);
+  $("tab-still").classList.toggle("on",!live);
+  if(lastA)drawOverlay(lastA);
+}
+$("tab-live").onclick=()=>setMode(true);
+$("tab-still").onclick=()=>setMode(false);
+$("lang").onchange=e=>{lang=e.target.value;renderStatic();};
+renderStatic();
+</script>
+</body>
+</html>
