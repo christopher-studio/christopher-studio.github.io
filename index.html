@@ -1054,6 +1054,13 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .td-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .td-photo-txt{flex:1 1 240px;display:flex;flex-direction:column}
 @media (max-width:560px){.td-photo{flex:1 1 100%;min-height:0;aspect-ratio:4/3}}
+/* Today's sign: the dictionary's own animated hand figure, on the
+   same cream as the studio's sign plates — the ground this artwork
+   was drawn for (amber hand, dark edge), inset like the photo
+   card's media block. Empty (a sign with no verified fig) = hidden. */
+.td-signfig{display:block;margin-top:10px;background:#FFF8EB;border-radius:calc(var(--r-md) - 6px);overflow:hidden}
+.td-signfig svg{display:block;width:100%;height:auto}
+.td-signfig:empty{display:none}
 
 /* Studio H — the hand is the ASL fingerspelling "I" (2026-12-05
    phase 1, replacing the generic open palm): a closed fist with only
@@ -2092,6 +2099,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   <div class="td-grid">
     <a class="td-card" href="signs/">
       <span class="td-lab" data-i18n="todaySign" data-i18n-full>TODAY'S SIGN</span>
+      <span class="td-signfig" id="tdSignFig" aria-hidden="true"></span>
       <span class="td-t" id="tdSignT">—</span>
       <span class="td-s" id="tdSignS"></span>
     </a>
@@ -4965,6 +4973,16 @@ window.__STUDIO_APPLY_LANG__=function(lang){
       return { kind: "sign", key: s.en, idx: n - HLETTERS.length };
     }
   }
+  /* Digest bridge (2026-12-19): the Today's-sign card in the digest
+     renders the day's sign with this same figure builder + motion
+     engine. The fig recipe arrives via portal-index.js (generated
+     from the canonical SIGNS dictionary); byEn is the embedded copy
+     above, kept as a fallback so the card works even before a
+     regenerated index lands. Same artwork, same motion — the
+     digest can never drift from the dictionary. */
+  var HS_BY_EN = {};
+  HSIGNS.forEach(function(s){ HS_BY_EN[s.en] = s; });
+  window.__hsgDigest = { figure: hsgFigure, build: hsgBuildState, step: hsgStep, byEn: HS_BY_EN };
   function hEnterSign(idx){
     if (!hStage) return false;
     var s = HSIGNS[idx];
@@ -5230,8 +5248,11 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     return pool[serial%(limit||pool.length)];
   }
   function fillDigest(d){
-    var s=pick(d.digest.sign);
-    if(s){ setT('tdSignT', titleOf(s)); setT('tdSignS', snippetOf(s, 2)); }
+    var sPool=d.digest.sign||[];
+    var sNow=new Date();
+    var sSer=Math.round(Date.UTC(sNow.getFullYear(),sNow.getMonth(),sNow.getDate())/86400000);
+    var s=sPool.length?sPool[sSer%sPool.length]:null;
+    if(s){ setT('tdSignT', titleOf(s)); setT('tdSignS', snippetOf(s, 2)); fillSignFig(s); }
     var k=pick(d.brain, d.digest.knowCount);
     if(k){ setT('tdKnowT', titleOf(k)); setT('tdKnowS', snippetOf(k)); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
     var c=pick(d.cocktails);
@@ -5247,6 +5268,40 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     }
     var pq=pick(d.digest.photoQuote);
     if(pq){ var qm=pq[2]||{}; setT('tdPhotoQ', '\u201C'+(qm[curLang()]||pq[0])+'\u201D \u2014 '+pq[1]); }
+  }
+  /* Today's sign, drawn and moving: the day's fig recipe (row [6],
+     generated from the canonical SIGNS dictionary; the portal's
+     embedded HSIGNS copy is the fallback) rendered by the HANDS
+     card's own figure builder + motion engine, bridged through
+     window.__hsgDigest — so the motion is the dictionary's motion,
+     never a second invention. The loop runs only while the card is
+     near the viewport; prefers-reduced-motion keeps the still
+     diagram (the builder's rest pose), exactly as in the room. */
+  var sgState=null, sgRunning=false, sgLast=0;
+  function sgLoop(now){
+    if(!sgRunning||!sgState) return;
+    var dt=Math.min(0.25,(now-sgLast)/1000); sgLast=now;
+    if(window.__hsgDigest) window.__hsgDigest.step(sgState, dt);
+    requestAnimationFrame(sgLoop);
+  }
+  function fillSignFig(s){
+    var api=window.__hsgDigest, host=document.getElementById('tdSignFig');
+    if(!api||!host||!s) return;
+    var fig=s[6]||null;
+    if(!fig){ var emb=api.byEn[s[0]]; if(emb) fig=emb.fig; }
+    if(!fig) return;
+    host.innerHTML=api.figure({en:s[0], fig:fig});
+    var svg=host.querySelector('svg');
+    if(!svg) return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sgState=api.build(svg);
+    if(!sgState||!('IntersectionObserver' in window)) return;
+    var io=new IntersectionObserver(function(es){
+      var vis=es.some(function(e){return e.isIntersecting;});
+      if(vis&&!sgRunning){ sgRunning=true; sgLast=performance.now(); requestAnimationFrame(sgLoop); }
+      else if(!vis){ sgRunning=false; }
+    },{rootMargin:'200px'});
+    io.observe(host);
   }
   fillLine();
   var td=document.querySelector('.today');
