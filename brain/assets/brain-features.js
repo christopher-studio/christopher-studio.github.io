@@ -193,6 +193,22 @@
     setTimeout(wait, 250);
   })();
 
+  /* ---------- speech lifecycle guard (2026-12-19 audio audit) ----------
+   * A reading voice is scene-bound: it may only sound for the entry the
+   * user is currently looking at, on this page, in the foreground.
+   * speakSelected() already cancels before each new utterance, but three
+   * exits used to leave the voice running: clearing the selection,
+   * hiding the tab, and leaving the page (speechSynthesis is a
+   * browser-level queue — an utterance can outlive the document on
+   * some browsers). All three now cancel. */
+  function cancelSpeech() {
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  window.addEventListener("pagehide", function () { if (S.speech) cancelSpeech(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && S.speech) cancelSpeech();
+  });
+
   function init() {
     if (S.built) return;
     S.built = true;
@@ -755,6 +771,8 @@
 
     /* speech follows selection */
     if (S.speech && st.selected >= 0 && st.selected !== S.lastSpoken) { S.lastSpoken = st.selected; speakSelected(st.selected); }
+    /* selection cleared: the entry being read is gone — stop the voice */
+    if (S.speech && st.selected < 0 && S.lastSpoken >= 0) { cancelSpeech(); S.lastSpoken = -1; }
     if (!S.speech && S.lastSpoken !== -2) { S.lastSpoken = -2; }
 
     /* growth playback */
