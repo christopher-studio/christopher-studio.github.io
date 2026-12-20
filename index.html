@@ -420,6 +420,51 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 .sleeve.is-dead{opacity:.35}
 .desk .credit{letter-spacing:.14em}
 
+/* jacket faces on the crate sleeves (jacket round, 2026-12-19):
+   each sleeve carries its track's album art; the tone colour stays
+   underneath as the fallback if an image ever fails to load */
+.sleeve .s-art{position:relative}
+.sleeve .s-art img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+}
+.sleeve .s-art::after{ /* a soft scrim so the number stays readable over art */
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg, rgba(11,12,14,.42), rgba(11,12,14,0) 58%);
+}
+.sleeve .s-art .s-no,.sleeve .s-art .s-tag{
+  position:relative;z-index:2;color:#F4EFE3;
+  text-shadow:0 1px 4px rgba(11,12,14,.75), 0 0 2px rgba(11,12,14,.6);
+}
+
+/* the pick (jacket round, 2026-12-19): choosing a track pulls its
+   jacket out of the crate, the record slides out of the sleeve and
+   settles onto the platter — a fixed, pointer-transparent stage
+   above the desk; the deck underneath never moves */
+.pick-layer{position:fixed;inset:0;pointer-events:none;z-index:60}
+.pick-jacket{
+  position:fixed;border-radius:5px;overflow:hidden;will-change:left,top,width,height,transform,opacity;
+  background:#1B1C22;border:1px solid rgba(237,232,220,.25);
+  box-shadow:0 20px 42px rgba(11,12,14,.6), 0 3px 9px rgba(11,12,14,.45);
+}
+.pick-jacket img{width:100%;height:100%;object-fit:cover;display:block}
+.pick-disc{
+  position:fixed;border-radius:50%;will-change:transform,opacity;
+  background:
+    radial-gradient(circle, rgba(0,0,0,.45) 0 25%, transparent 28%),
+    radial-gradient(circle, transparent 0 40%, rgba(237,232,220,.045) 41.5%, transparent 43%, transparent 52%, rgba(237,232,220,.04) 53.5%, transparent 55%, transparent 63%, rgba(237,232,220,.035) 64.5%, transparent 66%),
+    repeating-radial-gradient(circle, var(--void) 0 1px, #17181C 1px 2px);
+  border:1px solid rgba(237,232,220,.16);
+  box-shadow:0 16px 32px rgba(11,12,14,.55), inset 0 0 34px rgba(11,12,14,.55);
+}
+.pick-disc .p-label{
+  position:absolute;top:50%;left:50%;width:37%;height:37%;transform:translate(-50%,-50%);
+  border-radius:50%;box-shadow:inset 0 0 0 2px rgba(11,12,14,.22), inset 0 2px 3px rgba(255,255,255,.25);
+}
+.pick-disc .p-hole{
+  position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+  background:var(--void);box-shadow:inset 0 0 0 1.5px rgba(237,232,220,.5);
+}
+
 /* the console half of the desk */
 .console{display:flex;flex-direction:column;gap:12px;min-width:0}
 .con-row{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
@@ -1847,11 +1892,11 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       <div class="rail">
         <button class="rnav" id="prevTrk" type="button" aria-label="Previous track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.5 L8 5.5 L13 10.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="sleeves" id="sleeves" aria-label="Record sleeves — pick a track">
-          <button class="sleeve tone-1 is-active" type="button" data-track="0" aria-label="Track 1 — Chiptune Playful"><span class="s-spine"><i>CHI</i></span><span class="s-art"><span class="s-no">1</span><span class="s-tag">33&#8532;</span></span></button>
-          <button class="sleeve tone-2" type="button" data-track="1" aria-label="Track 2 — Funk Upbeat"><span class="s-spine"><i>FNK</i></span><span class="s-art"><span class="s-no">2</span><span class="s-tag">33&#8532;</span></span></button>
-          <button class="sleeve tone-3" type="button" data-track="2" aria-label="Track 3 — Wonder Ambient"><span class="s-spine"><i>AMB</i></span><span class="s-art"><span class="s-no">3</span><span class="s-tag">33&#8532;</span></span></button>
-          <button class="sleeve tone-4" type="button" data-track="3" aria-label="Track 4 — Cafe Bossa"><span class="s-spine"><i>BOS</i></span><span class="s-art"><span class="s-no">4</span><span class="s-tag">33&#8532;</span></span></button>
-          <button class="sleeve tone-5" type="button" data-track="4" aria-label="Track 5 — Orchestral Adventure"><span class="s-spine"><i>ORC</i></span><span class="s-art"><span class="s-no">5</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-1 is-active" type="button" data-track="0" aria-label="Track 1 — Chiptune Playful"><span class="s-spine"><i>CHI</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-1-chiptune.webp" alt="" loading="lazy" decoding="async"><span class="s-no">1</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-2" type="button" data-track="1" aria-label="Track 2 — Funk Upbeat"><span class="s-spine"><i>FNK</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-2-funk.webp" alt="" loading="lazy" decoding="async"><span class="s-no">2</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-3" type="button" data-track="2" aria-label="Track 3 — Wonder Ambient"><span class="s-spine"><i>AMB</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-3-ambient.webp" alt="" loading="lazy" decoding="async"><span class="s-no">3</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-4" type="button" data-track="3" aria-label="Track 4 — Cafe Bossa"><span class="s-spine"><i>BOS</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-4-bossa.webp" alt="" loading="lazy" decoding="async"><span class="s-no">4</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-5" type="button" data-track="4" aria-label="Track 5 — Orchestral Adventure"><span class="s-spine"><i>ORC</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-5-orchestral.webp" alt="" loading="lazy" decoding="async"><span class="s-no">5</span><span class="s-tag">33&#8532;</span></span></button>
         </div>
         <button class="rnav" id="nextTrk" type="button" aria-label="Next track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5 L8 10.5 L13 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
@@ -2106,11 +2151,11 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 
     /* the album: five generated studio-BGM tracks */
     var TRACKS = [
-      { file: "portal-bgm/track1-chiptune.mp3",   title: "CHIPTUNE PLAYFUL",    short: "CHIPTUNE",   tone: "tone-1" },
-      { file: "portal-bgm/track2-funk.mp3",       title: "FUNK UPBEAT",         short: "FUNK",       tone: "tone-2" },
-      { file: "portal-bgm/track3-ambient.mp3",    title: "WONDER AMBIENT",      short: "AMBIENT",    tone: "tone-3" },
-      { file: "portal-bgm/track4-bossa.mp3",      title: "CAFE BOSSA",          short: "BOSSA",      tone: "tone-4" },
-      { file: "portal-bgm/track5-orchestral.mp3", title: "ORCHESTRAL ADVENTURE", short: "ORCHESTRAL", tone: "tone-5" }
+      { file: "portal-bgm/track1-chiptune.mp3",   title: "CHIPTUNE PLAYFUL",    short: "CHIPTUNE",   tone: "tone-1", art: "portal-bgm/jackets/jacket-1-chiptune.webp" },
+      { file: "portal-bgm/track2-funk.mp3",       title: "FUNK UPBEAT",         short: "FUNK",       tone: "tone-2", art: "portal-bgm/jackets/jacket-2-funk.webp" },
+      { file: "portal-bgm/track3-ambient.mp3",    title: "WONDER AMBIENT",      short: "AMBIENT",    tone: "tone-3", art: "portal-bgm/jackets/jacket-3-ambient.webp" },
+      { file: "portal-bgm/track4-bossa.mp3",      title: "CAFE BOSSA",          short: "BOSSA",      tone: "tone-4", art: "portal-bgm/jackets/jacket-4-bossa.webp" },
+      { file: "portal-bgm/track5-orchestral.mp3", title: "ORCHESTRAL ADVENTURE", short: "ORCHESTRAL", tone: "tone-5", art: "portal-bgm/jackets/jacket-5-orchestral.webp" }
     ];
     var KEY = "studio-bgm-v1";
     function loadState(){
@@ -2273,9 +2318,101 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       if(titleEl) titleEl.textContent = "TRACK " + (current + 1) + " — " + t.title;
       if(lcdEl) lcdEl.textContent = "TRK " + (current + 1) + " · " + t.title;
     }
+    /* ---- the pick (jacket round, 2026-12-19) ----
+       Choosing a track is staged like handling a real record:
+       the jacket is pulled out of the crate toward the listener,
+       the record slides up out of the sleeve, glides over the
+       platter and settles onto it. Pure stagecraft — the audio
+       switch underneath keeps its own timing (instant crossfade
+       while playing), and the whole show is ~1.1s, a touch faster
+       than the real thing. Reduced-motion listeners skip it. */
+    var pickLayer = null, pickBusy = false;
+    for(var pxi = 0; pxi < sleeveEls.length; pxi++){
+      var pimg = sleeveEls[pxi].querySelector(".s-art img");
+      if(pimg){
+        if(pimg.complete && pimg.naturalWidth === 0) pimg.style.opacity = "0";
+        else pimg.addEventListener("error", function(){ this.style.opacity = "0"; });
+      }
+    }
+    function runPick(i, fromEl){
+      if(calm || pickBusy || !fromEl || !disc) return;
+      var t = TRACKS[i];
+      if(!t || !t.art) return;
+      var srcR = fromEl.getBoundingClientRect();
+      var discR = disc.getBoundingClientRect();
+      if(!srcR.width || !discR.width) return;
+      pickBusy = true;
+      if(!pickLayer){
+        pickLayer = document.createElement("div");
+        pickLayer.className = "pick-layer";
+        pickLayer.setAttribute("aria-hidden", "true");
+        document.body.appendChild(pickLayer);
+      }
+      var J = Math.round(Math.min(172, Math.max(118, discR.width * 0.94)));  /* jacket edge, px */
+      var jx = discR.left + discR.width / 2 - J / 2;
+      var jy = discR.top + discR.height / 2 - J / 2 - 4;
+      var jk = document.createElement("div");
+      jk.className = "pick-jacket";
+      jk.style.left = srcR.left + "px"; jk.style.top = srcR.top + "px";
+      jk.style.width = srcR.width + "px"; jk.style.height = srcR.height + "px";
+      var im = document.createElement("img");
+      im.src = t.art; im.alt = "";
+      jk.appendChild(im);
+      var D = Math.round(J * 0.94);
+      var pd = document.createElement("div");
+      pd.className = "pick-disc";
+      pd.style.width = D + "px"; pd.style.height = D + "px";
+      pd.style.left = (jx + (J - D) / 2) + "px"; pd.style.top = (jy + (J - D) / 2) + "px";
+      pd.style.opacity = "0";
+      var lb = document.createElement("span"); lb.className = "p-label " + t.tone; pd.appendChild(lb);
+      var hole = document.createElement("span"); hole.className = "p-hole"; pd.appendChild(hole);
+      pickLayer.appendChild(pd);
+      pickLayer.appendChild(jk);
+      var done = false;
+      function cleanup(){
+        if(done) return; done = true;
+        try{ jk.remove(); }catch(e){}
+        try{ pd.remove(); }catch(e){}
+        pickBusy = false;
+      }
+      try{
+        /* 1 — the jacket leaves the crate and comes toward you */
+        jk.animate([
+          { left: srcR.left + "px", top: srcR.top + "px", width: srcR.width + "px", height: srcR.height + "px", transform: "rotate(0deg)", opacity: 1 },
+          { left: (srcR.left + (jx - srcR.left) * 0.55) + "px", top: (srcR.top + (jy - srcR.top) * 0.55 - 16) + "px", width: (srcR.width + (J - srcR.width) * 0.55) + "px", height: (srcR.height + (J - srcR.height) * 0.55) + "px", transform: "rotate(-2.4deg)", opacity: 1, offset: 0.5 },
+          { left: jx + "px", top: jy + "px", width: J + "px", height: J + "px", transform: "rotate(0deg)", opacity: 1 }
+        ], { duration: 470, easing: "cubic-bezier(.22,.9,.26,1)", fill: "forwards" });
+        /* 2 — the record slides up out of the sleeve */
+        var rise = Math.round(J * 0.52);
+        pd.animate([
+          { transform: "translateY(6px) scale(.82)", opacity: 0 },
+          { transform: "translateY(" + (-rise * 0.35) + "px) scale(.9)", opacity: 1, offset: 0.45 },
+          { transform: "translateY(" + (-rise) + "px) scale(.94)", opacity: 1 }
+        ], { duration: 330, delay: 300, easing: "cubic-bezier(.3,.7,.3,1)", fill: "forwards" });
+        /* 3 — it glides over the platter and settles on */
+        var startCX = jx + J / 2, startCY = jy + (J - D) / 2 + D / 2 - rise;
+        var endCX = discR.left + discR.width / 2, endCY = discR.top + discR.height / 2;
+        var mvx = endCX - startCX, mvy = endCY - startCY;
+        var grow = discR.width / D;
+        pd.animate([
+          { transform: "translateY(" + (-rise) + "px) scale(.94)", opacity: 1 },
+          { transform: "translate(" + (mvx * 0.5) + "px," + (-rise + mvy * 0.5 - 12) + "px) scale(" + (0.94 + (grow - 0.94) * 0.5) + ")", opacity: 1, offset: 0.55 },
+          { transform: "translate(" + mvx + "px," + (-rise + mvy) + "px) scale(" + grow + ")", opacity: 1, offset: 0.88 },
+          { transform: "translate(" + mvx + "px," + (-rise + mvy) + "px) scale(" + grow + ")", opacity: 0 }
+        ], { duration: 430, delay: 640, easing: "cubic-bezier(.35,.6,.3,1)", fill: "forwards" });
+        /* the empty sleeve slips back toward the crate as the record lands */
+        jk.animate([
+          { transform: "rotate(0deg) translate(0,0)", opacity: 1 },
+          { transform: "rotate(2deg) translate(14px,10px)", opacity: 0 }
+        ], { duration: 300, delay: 800, easing: "ease-in", fill: "forwards" });
+      }catch(e){ cleanup(); return; }
+      setTimeout(cleanup, 1250);
+    }
+
     function selectTrack(i){
       current = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
       setTrackUI();
+      runPick(current, sleeveEls && sleeveEls[current]);
       if(hasAudio() && !audioFailed){
         if(playing){
           /* crossfade: the needle stays down, the old track sinks away */
@@ -2742,6 +2879,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
                audioRate: a ? Math.round(a.playbackRate * 100) / 100 : null,
                failed: audioFailed,
                vol: vol, mood: mood, sleepEndsAt: sleepEndsAt, needResume: needResume,
+               picking: !!pickBusy, art: TRACKS[current].art,
                vuL: litL, vuR: litR,
                waveAmp: Math.round(Math.max.apply(null, wavePts.map(Math.abs)) * 100) / 100, freqPeak: meterPeak, tdDev: Math.round(meterDev * 100) / 100,
                gains: [Math.round(slots[0].gain * 100) / 100, Math.round(slots[1].gain * 100) / 100],
