@@ -711,12 +711,51 @@
       </div>
     </div>
 
+    <script src="xtr.js"></script>
     <script>
     "use strict";
     /* ================= DATA ================= */
     var LANG = "ja";
     function L(o){ return o[LANG] || o.en || o.ja; }
     function LA(o){ return o[LANG] || o.en || o.ja; }
+    /* i18n leak fix 2026-12-19: XING (extended library) content strings are
+       Japanese-only in the data; xtr.js carries their translations keyed by
+       the Japanese string. XS() resolves a content string for the UI
+       language; Japanese (and unlisted strings) pass through unchanged. */
+    function XS(s){ if(typeof s !== "string" || LANG === "ja") return s; var d = window.__XSTR__; var e = d && d[s]; return (e && e[LANG]) || s; }
+    function XSA(a){ return Array.isArray(a) ? a.map(XS) : a; }
+    function JSEP(){ return LANG === "ja" ? "、" : ", "; }
+    /* The dose-frequency strip shows fragments regex-extracted from the
+       Japanese dose text (e.g. 4時間ごと). Localize those fragments. */
+    function XFREQ(v){
+      if(!v || LANG === "ja") return v;
+      var s = String(v).replace(/[〜～]/g, "–"), m;
+      var T = {
+        timesMax: {en:"Up to {n} times a day", ko:"하루 최대 {n}회", es:"Hasta {n} veces al día", fr:"Jusqu'à {n} fois par jour", zh:"每日最多{n}次", zht:"每日最多{n}次", pt:"Até {n} vezes ao dia", de:"Bis zu {n}-mal täglich", it:"Fino a {n} volte al giorno"},
+        times: {en:"{n} times a day", ko:"하루 {n}회", es:"{n} veces al día", fr:"{n} fois par jour", zh:"每日{n}次", zht:"每日{n}次", pt:"{n} vezes ao dia", de:"{n}-mal täglich", it:"{n} volte al giorno"},
+        interval: {en:"Every {n} hours", ko:"{n}시간마다", es:"Cada {n} horas", fr:"Toutes les {n} heures", zh:"每{n}小时", zht:"每{n}小時", pt:"A cada {n} horas", de:"Alle {n} Stunden", it:"Ogni {n} ore"},
+        days: {en:"{n} days", ko:"{n}일", es:"{n} días", fr:"{n} jours", zh:"{n}天", zht:"{n}天", pt:"{n} dias", de:"{n} Tage", it:"{n} giorni"},
+        weeks: {en:"{n} weeks", ko:"{n}주", es:"{n} semanas", fr:"{n} semaines", zh:"{n}周", zht:"{n}週", pt:"{n} semanas", de:"{n} Wochen", it:"{n} settimane"},
+        months: {en:"{n} months", ko:"{n}개월", es:"{n} meses", fr:"{n} mois", zh:"{n}个月", zht:"{n}個月", pt:"{n} meses", de:"{n} Monate", it:"{n} mesi"}
+      };
+      function tpl(k, n){ var o = T[k]; var f = o && (o[LANG] || o.en); return f ? f.split("{n}").join(n) : v; }
+      if(m = s.match(/^1日最大([\d–-]+)回$/)) return tpl("timesMax", m[1]);
+      if(m = s.match(/^1日([\d–-]+)回$/)) return tpl("times", m[1]);
+      if(m = s.match(/^([\d–-]+)時間(?:ごと|おき)$/)) return tpl("interval", m[1]);
+      if(m = s.match(/^(\d+)日$/)) return tpl("days", m[1]);
+      if(m = s.match(/^(\d+)週間$/)) return tpl("weeks", m[1]);
+      if(m = s.match(/^(\d+)(?:か月|ヶ月)$/)) return tpl("months", m[1]);
+      var TIMING = {
+        "食前": {en:"Before meals", ko:"식전", es:"Antes de las comidas", fr:"Avant les repas", zh:"饭前", zht:"飯前", pt:"Antes das refeições", de:"Vor den Mahlzeiten", it:"Prima dei pasti"},
+        "食後": {en:"After meals", ko:"식후", es:"Después de las comidas", fr:"Après les repas", zh:"饭后", zht:"飯後", pt:"Depois das refeições", de:"Nach den Mahlzeiten", it:"Dopo i pasti"},
+        "食間": {en:"Between meals", ko:"식간", es:"Entre comidas", fr:"Entre les repas", zh:"两餐之间", zht:"兩餐之間", pt:"Entre as refeições", de:"Zwischen den Mahlzeiten", it:"Tra i pasti"},
+        "就寝前": {en:"At bedtime", ko:"취침 전", es:"Al acostarse", fr:"Au coucher", zh:"睡前", zht:"睡前", pt:"Ao deitar", de:"Vor dem Schlafengehen", it:"Prima di coricarsi"},
+        "空腹時": {en:"On an empty stomach", ko:"공복 시", es:"En ayunas", fr:"À jeun", zh:"空腹时", zht:"空腹時", pt:"Em jejum", de:"Auf nüchternen Magen", it:"A stomaco vuoto"},
+        "頓用": {en:"As needed", ko:"필요 시", es:"Según necesidad", fr:"Au besoin", zh:"需要时", zht:"需要時", pt:"Conforme necessário", de:"Bei Bedarf", it:"Al bisogno"}
+      };
+      if(TIMING[s]) return TIMING[s][LANG] || TIMING[s].en;
+      return v;
+    }
 
     var AGES = [
       {id:"neonate", rule:"infant", ja:"新生児（0〜27日）", en:"Newborn (0–27 days)", ko:"신생아 (0–27일)", es:"Recién nacido (0–27 días)", fr:"Nouveau-né (0–27 jours)", zh:"新生儿（0〜27天）", zht:"新生兒（0〜27天）", pt:"Recém-nascido (0–27 dias)", de:"Neugeborenes (0–27 Tage)", it:"Neonato (0–27 giorni)"},
@@ -795,6 +834,13 @@
       BR:{ja:"ブラジル", en:"Brazil", ko:"브라질", es:"Brasil", fr:"Brésil", zh:"巴西", zht:"巴西", pt:"Brasil", de:"Brasilien", it:"Brasile"},
       OTHER:{ja:"その他の国", en:"Other countries", ko:"기타 국가", es:"Otros países", fr:"Autres pays", zh:"其他国家", zht:"其他國家", pt:"Outros países", de:"Andere Länder", it:"Altri paesi"}
     };
+    /* i18n leak fix 2026-12-19: a language the reader picked manually on
+       any STUDIO page (localStorage "studio-lang") wins over the geo
+       default below — the LANG-SNIPPET v2 rule. */
+    var _manualLang = null;
+    try{ _manualLang = localStorage.getItem("studio-lang"); }catch(e){}
+    if(!(_manualLang && ["ja","en","ko","es","fr","zh","zht","pt","de","it"].indexOf(_manualLang) >= 0)) _manualLang = null;
+    if(_manualLang) LANG = _manualLang;
     /* GEO boot (2026-12-19, STUDIO geo lane): location-derived defaults.
        The portal stores {cc, lang} under localStorage "studio-geo" when the
        reader shares their location. It only sets the INITIAL language and
@@ -805,12 +851,13 @@
       try{ _geo = JSON.parse(localStorage.getItem("studio-geo") || "null"); }catch(e){}
       if(_geo){
         var _gl = _geo.lang || ({JP:"ja",KR:"ko",CN:"zh",TW:"zht",HK:"zht",MO:"zht",FR:"fr",BE:"fr",LU:"fr",DE:"de",AT:"de",IT:"it",ES:"es",PT:"pt",BR:"pt",US:"en",GB:"en",CA:"en",AU:"en",NZ:"en",IE:"en"})[_geo.cc];
-        if(_gl && ["ja","en","ko","es","fr","zh","zht","pt","de","it"].indexOf(_gl) >= 0) LANG = _gl;
+        if(!_manualLang && _gl && ["ja","en","ko","es","fr","zh","zht","pt","de","it"].indexOf(_gl) >= 0) LANG = _gl;
         if(_geo.cc) COUNTRY = COUNTRIES[_geo.cc] ? _geo.cc : "OTHER";
         var _ls = document.getElementById("langSel"); if(_ls) _ls.value = LANG;
         var _cs = document.getElementById("countrySel"); if(_cs) _cs.value = COUNTRY;
       }
     }catch(e){}
+    try{ var _ls0 = document.getElementById("langSel"); if(_ls0) _ls0.value = LANG; }catch(e){}
     var AVAIL = {
       otc:  {ja:"自由に買える（一般販売）", en:"Sold on the shelf — no prescription", ko:"자유롭게 구매 가능 (일반 판매)", es:"Venta libre en el estante, sin receta", fr:"En vente libre en rayon, sans ordonnance", zh:"可自由购买（普通销售）", zht:"可自由購買（一般販售）", pt:"Venda livre na prateleira, sem receita", de:"Frei im Regal erhältlich, ohne Rezept", it:"In vendita libera sullo scaffale, senza ricetta"},
       pharm:{ja:"薬剤師の関与が必要（カウンター越し）", en:"Pharmacist involvement required (behind the counter)", ko:"약사 개입 필요 (카운터 판매)", es:"Requiere intervención del farmacéutico (detrás del mostrador)", fr:"Intervention du pharmacien requise (derrière le comptoir)", zh:"需要药剂师参与（柜台后销售）", zht:"需要藥師參與（櫃檯後販售）", pt:"Requer participação do farmacêutico (atrás do balcão)", de:"Nur über den Apotheker (hinter der Theke)", it:"Richiede l'intervento del farmacista (dietro il banco)"},
@@ -2265,9 +2312,9 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
           if(hay.indexOf(q) < 0) return;
         }
         count++;
-        var eff = (x.eff||[]).slice(0,3).join("、");
+        var eff = XSA((x.eff||[]).slice(0,3)).join(JSEP());
         html += '<div class="ing-card"><button class="growbtn" type="button" data-detail="'+x.id+'"><span class="grow">'
-          + '<span class="nm">'+esc(xName(x))+'</span> <span class="tag'+(x.reg==="サプリ・食品" ? " supp" : "")+'">'+esc(x.reg==="サプリ・食品" ? x.reg : x.xcat)+'</span><br>'
+          + '<span class="nm">'+esc(xName(x))+'</span> <span class="tag'+(x.reg==="サプリ・食品" ? " supp" : "")+'">'+esc(XS(x.reg==="サプリ・食品" ? x.reg : x.xcat))+'</span><br>'
           + '<span class="sub">'+esc(x.en)+'</span>'
           + (eff ? '<span class="treats" style="display:block">'+esc(eff)+((x.eff||[]).length>3 ? " …" : "")+'</span>' : '')
           + '<span style="display:block;margin-top:6px">'+availBadge(xcode)+(x.ver==="未検証混在" ? ' '+xVerBadge(x.ver) : '')+'</span>'
@@ -2427,7 +2474,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
     function freqStripHtml(times, interval, timing, maxd, method){
       function cell(lbl, val){ return '<div class="fcell"><b>'+esc(t(lbl))+'</b><span>'+esc(val || t("labelCheck"))+'</span></div>'; }
       var h = '<h3 style="margin-top:14px">'+esc(t("freqT"))+'</h3><div class="freqstrip">'
-        + cell("fTimes", times) + cell("fInterval", interval) + cell("fTiming", timing) + cell("fMax", maxd) + '</div>';
+        + cell("fTimes", XFREQ(times)) + cell("fInterval", XFREQ(interval)) + cell("fTiming", XFREQ(timing)) + cell("fMax", XFREQ(maxd)) + '</div>';
       if(method) h += '<p style="margin:0 0 4px"><b>'+esc(t("methodT"))+'</b>：'+esc(method)+'</p>';
       return h;
     }
@@ -2688,15 +2735,15 @@ return out;
       if(st){
         thumb = '<div class="structthumb" aria-label="'+esc(t("structCap"))+'">'+st+(x.f ? '<div class="f">'+formulaHtml(x.f)+'</div>' : '')+'<div class="cap">'+esc(t("structCap"))+' / '+esc(t("formulaLbl"))+'</div></div>';
       } else if(x.crude){
-        thumb = '<div class="structthumb"><div class="cap" style="margin:0 0 3px;font-weight:800;color:var(--ink);text-align:left">'+esc(t("herbsLbl"))+'</div><div class="herbs">'+esc(x.crude.join("、"))+'</div>'+(x.fnote ? '<div class="cap" style="text-align:left;margin-top:5px">'+esc(x.fnote)+'</div>' : '')+'</div>';
+        thumb = '<div class="structthumb"><div class="cap" style="margin:0 0 3px;font-weight:800;color:var(--ink);text-align:left">'+esc(t("herbsLbl"))+'</div><div class="herbs">'+esc(XSA(x.crude).join(JSEP()))+'</div>'+(x.fnote ? '<div class="cap" style="text-align:left;margin-top:5px">'+esc(XS(x.fnote))+'</div>' : '')+'</div>';
       } else {
         thumb = '<div class="structthumb">'
           + (x.f ? '<div class="f" style="font-size:1.04rem;margin:3px 0">'+formulaHtml(x.f)+'</div><div class="cap">'+esc(t("formulaLbl"))+'</div>' : '')
-          + '<div class="cap" style="text-align:left;margin-top:4px">'+esc(x.fnote || t("noStruct"))+'</div></div>';
+          + '<div class="cap" style="text-align:left;margin-top:4px">'+esc(x.fnote ? XS(x.fnote) : t("noStruct"))+'</div></div>';
       }
       h += '<div class="d-head"><div class="grow"><div class="d-name">'+esc(xName(x))+'</div><div class="d-en">'+esc(x.en)+'</div>'
-        + '<div class="d-cat"><span class="tag">'+esc(x.xcat)+'</span>'
-        + (x.reg && x.reg!=="医薬品" ? ' <span class="tag'+(x.reg==="サプリ・食品" ? " supp" : "")+'">'+esc(x.reg)+'</span>' : '')
+        + '<div class="d-cat"><span class="tag">'+esc(XS(x.xcat))+'</span>'
+        + (x.reg && x.reg!=="医薬品" ? ' <span class="tag'+(x.reg==="サプリ・食品" ? " supp" : "")+'">'+esc(XS(x.reg))+'</span>' : '')
         + ' '+xVerBadge(x.ver)+'</div></div>' + thumb + '</div>';
       h += '<div class="toc"><button type="button" class="chip small" data-jump="dx-mech">'+esc(t("mechFigT"))+'</button>'
          + '<button type="button" class="chip small" data-jump="dx-dose">'+esc(t("doseT"))+'</button>'
@@ -2707,18 +2754,18 @@ return out;
       /* 対象範囲 */
       h += '<div class="d-sec"><h3>'+esc(t("scopeT"))+'</h3>'
         + '<div class="availrow" style="margin-top:0"><span style="font-weight:800;font-size:.88rem">'+esc(L(COUNTRIES[COUNTRY]))+'</span>'+availBadge(xcode)+'</div>'
-        + (xav && xav.s ? '<p style="margin-top:8px">'+esc(xav.s)+'</p>' : '')
-        + (x.cls ? '<p style="margin:6px 0 0"><b>'+esc(t("kindLbl"))+'</b>：'+esc(x.cls)+'</p>' : '')
-        + (x.sites ? '<p style="margin:6px 0 0"><b>'+esc(t("siteLbl"))+'</b>：'+esc(x.sites.join("、"))+'</p>' : '')
-        + (x.aka && x.aka.length ? '<p style="margin:6px 0 0"><b>'+esc(t("akaLbl"))+'</b>：'+esc(x.aka.join("、"))+'</p>' : '')
+        + (xav && xav.s ? '<p style="margin-top:8px">'+esc(XS(xav.s))+'</p>' : '')
+        + (x.cls ? '<p style="margin:6px 0 0"><b>'+esc(t("kindLbl"))+'</b>：'+esc(XS(x.cls))+'</p>' : '')
+        + (x.sites ? '<p style="margin:6px 0 0"><b>'+esc(t("siteLbl"))+'</b>：'+esc(XSA(x.sites).join(JSEP()))+'</p>' : '')
+        + (x.aka && x.aka.length ? '<p style="margin:6px 0 0"><b>'+esc(t("akaLbl"))+'</b>：'+esc(XSA(x.aka).join(JSEP()))+'</p>' : '')
         + '</div>';
-      if(x.ev) h += '<div class="alert info" style="margin:0 0 14px"><b>'+esc(x.reg || "")+'</b><br>'+esc(x.ev)+'</div>';
+      if(x.ev) h += '<div class="alert info" style="margin:0 0 14px"><b>'+esc(XS(x.reg || ""))+'</b><br>'+esc(XS(x.ev))+'</div>';
 
       /* 効く症状 */
       if(x.eff && x.eff.length){
         h += '<div class="d-sec"><h3>'+esc(t("treatsT"))+'</h3><ul class="symlist">'
-          + x.eff.map(function(s){ return "<li>"+esc(s)+"</li>"; }).join("") + "</ul>"
-          + (x.ineff && x.ineff.length ? '<h3 style="margin-top:14px">'+esc(t("notTreatsT"))+'</h3>'+li(x.ineff) : '')
+          + x.eff.map(function(s){ return "<li>"+esc(XS(s))+"</li>"; }).join("") + "</ul>"
+          + (x.ineff && x.ineff.length ? '<h3 style="margin-top:14px">'+esc(t("notTreatsT"))+'</h3>'+li(XSA(x.ineff)) : '')
           + '</div>';
       }
 
@@ -2732,33 +2779,33 @@ return out;
       }
       h += '<div class="d-sec" id="dx-mech"><h3>'+esc(t("mechFigT"))+'</h3>'
         + '<div class="mechfig">'+mechSvg(x)+'</div>'
-        + (x.mech ? '<p style="margin:8px 0 0">'+esc(x.mech)+'</p>' : '')
+        + (x.mech ? '<p style="margin:8px 0 0">'+esc(XS(x.mech))+'</p>' : '')
         + '<p class="src" style="margin-bottom:0">'+esc(routeText(x))+'</p></div>';
 
       /* 用量＋頻度と方法 */
       var fqx = freqExtract(x.dose || "");
       h += '<div class="d-sec" id="dx-dose"><h3>'+esc(t("doseT"))+'</h3>'
-        + (x.dose ? '<p>'+esc(x.dose)+'</p>' : '<p>'+esc(t("labelCheck"))+'</p>')
+        + (x.dose ? '<p>'+esc(XS(x.dose))+'</p>' : '<p>'+esc(t("labelCheck"))+'</p>')
         + freqStripHtml(fqx.times, fqx.interval, fqx.timing, maxDays(x.limit || ""), L(FORMHOW[xFormOf(x)]))
-        + (x.doseVer ? '<p style="margin:8px 0 0"><b>'+esc(t("doseVerLbl"))+'</b>：'+xDoseVerBadge(x.doseVer)+(x.doseSrc ? ' <span class="src">'+esc(x.doseSrc)+'</span>' : '')+'</p>' : '')
-        + (x.onset ? '<div class="kv"><div class="cell"><b>'+esc(t("onsetL"))+'</b><span>'+esc(x.onset)+'</span></div></div>' : '')
+        + (x.doseVer ? '<p style="margin:8px 0 0"><b>'+esc(t("doseVerLbl"))+'</b>：'+xDoseVerBadge(x.doseVer)+(x.doseSrc ? ' <span class="src">'+esc(XS(x.doseSrc))+'</span>' : '')+'</p>' : '')
+        + (x.onset ? '<div class="kv"><div class="cell"><b>'+esc(t("onsetL"))+'</b><span>'+esc(XS(x.onset))+'</span></div></div>' : '')
         + '</div>';
-      if(x.limit) h += '<div class="d-sec"><h3>'+esc(t("limitT"))+'</h3><p style="margin:0">'+esc(x.limit)+'</p></div>';
+      if(x.limit) h += '<div class="d-sec"><h3>'+esc(t("limitT"))+'</h3><p style="margin:0">'+esc(XS(x.limit))+'</p></div>';
 
       /* 副作用・禁忌・注意 */
-      h += '<div class="d-sec" id="dx-side"><h3>'+esc(t("sideT"))+'</h3>'+(x.side && x.side.length ? li(x.side) : '<p style="margin:0">'+esc(t("labelCheck"))+'</p>')+'</div>';
+      h += '<div class="d-sec" id="dx-side"><h3>'+esc(t("sideT"))+'</h3>'+(x.side && x.side.length ? li(XSA(x.side)) : '<p style="margin:0">'+esc(t("labelCheck"))+'</p>')+'</div>';
       if((x.contra && x.contra.length) || (x.caut && x.caut.length)){
         h += '<div class="d-sec"><h3>'+esc(t("avoidT"))+'</h3>'
-          + (x.contra && x.contra.length ? li(x.contra) : '')
-          + (x.caut && x.caut.length ? '<h3 style="margin-top:12px">'+esc(t("cautT"))+'</h3>'+li(x.caut) : '')
+          + (x.contra && x.contra.length ? li(XSA(x.contra)) : '')
+          + (x.caut && x.caut.length ? '<h3 style="margin-top:12px">'+esc(t("cautT"))+'</h3>'+li(XSA(x.caut)) : '')
           + '</div>';
       }
 
       /* 漢方：証と生薬 */
       if(x.crude || x.sho){
         h += '<div class="d-sec"><h3>'+esc(t("herbsLbl"))+'</h3>'
-          + (x.crude ? '<ul class="symlist">'+x.crude.map(function(s){ return "<li>"+esc(s)+"</li>"; }).join("")+"</ul>" : '')
-          + (x.sho ? '<p style="margin:10px 0 0"><b>'+esc(t("kampoSho"))+'</b>：'+esc(x.sho)+'</p>' : '')
+          + (x.crude ? '<ul class="symlist">'+x.crude.map(function(s){ return "<li>"+esc(XS(s))+"</li>"; }).join("")+"</ul>" : '')
+          + (x.sho ? '<p style="margin:10px 0 0"><b>'+esc(t("kampoSho"))+'</b>：'+esc(XS(x.sho))+'</p>' : '')
           + '</div>';
       }
 
@@ -2766,24 +2813,24 @@ return out;
       if(x.pop){
         var rows = [["pregnancy","popPregL"],["lactation","popLactL"],["child","popChildL"],["elderly","popEldL"]];
         h += '<div class="d-sec"><h3>'+esc(t("xPopT"))+'</h3><table class="brands">'
-          + rows.map(function(rw){ return x.pop[rw[0]] ? '<tr><th>'+esc(t(rw[1]))+'</th><td>'+esc(x.pop[rw[0]])+'</td></tr>' : ''; }).join("")
+          + rows.map(function(rw){ return x.pop[rw[0]] ? '<tr><th>'+esc(t(rw[1]))+'</th><td>'+esc(XS(x.pop[rw[0]]))+'</td></tr>' : ''; }).join("")
           + '</table><p class="src">'+esc(t("ageXNote"))+'</p></div>';
       }
 
       /* 飲み合わせ */
       h += '<div class="d-sec" id="dx-inter"><h3>'+esc(t("interT"))+'</h3>'
-        + (x.inter ? '<p style="margin:0">'+esc(x.inter)+'</p>' : '<p style="margin:0">'+esc(t("labelCheck"))+'</p>')
+        + (x.inter ? '<p style="margin:0">'+esc(XS(x.inter))+'</p>' : '<p style="margin:0">'+esc(t("labelCheck"))+'</p>')
         + '<p class="src">'+esc(t("xInterNote"))+'</p></div>';
 
       /* 化学（詳しく） */
       h += '<details class="d-sec chem"><summary><h3 style="display:inline">'+esc(t("chemT"))+'</h3></summary><div style="margin-top:10px"></div>';
       if(st){
         h += (x.f ? '<p class="formula"><b>'+esc(t("formulaLbl"))+'</b> '+formulaHtml(x.f)+'</p>' : '')+'<div class="structbox">'+st+'</div>';
-        if(x.fnote) h += '<p class="hint">'+esc(x.fnote)+'</p>';
+        if(x.fnote) h += '<p class="hint">'+esc(XS(x.fnote))+'</p>';
       } else {
         h += '<div class="structbox nostruct">'
           + (x.f ? '<div class="f">'+formulaHtml(x.f)+'</div><div class="cap">'+esc(t("formulaLbl"))+'</div>' : '')
-          + '<div class="note">'+esc(x.fnote || t("noStruct"))+'</div></div>';
+          + '<div class="note">'+esc(x.fnote ? XS(x.fnote) : t("noStruct"))+'</div></div>';
       }
       h += '<p class="src" style="margin-bottom:0">'+esc(t("chemSrc"))+'</p></details>';
 
@@ -2793,18 +2840,18 @@ return out;
         var a = xAv(x, cc); if(!a) return;
         var code = xAvailCode(a.s);
         h += '<tr><th>'+esc(L(COUNTRIES[cc]))+'</th><td>'+availBadge(code)
-          + '<div style="margin-top:4px">'+esc(a.s)+'</div>'
-          + (a.p && a.p.length ? '<div style="margin-top:4px">'+esc(a.p.join("、"))+'</div>' : '')
+          + '<div style="margin-top:4px">'+esc(XS(a.s))+'</div>'
+          + (a.p && a.p.length ? '<div style="margin-top:4px">'+esc(XSA(a.p).join(JSEP()))+'</div>' : '')
           + '</td></tr>';
       });
       h += '</table>'
         + (xav && (!xav.p || !xav.p.length) ? '<p class="hint">'+esc(t("xNoProd"))+'</p>' : '')
-        + (x.ocn ? '<p style="margin-top:8px">'+esc(x.ocn)+'</p>' : '')
+        + (x.ocn ? '<p style="margin-top:8px">'+esc(XS(x.ocn))+'</p>' : '')
         + '<div class="alert plain" style="margin-top:10px">'+esc(t("prodCaution"))+'</div></div>';
 
       /* 出典 */
       h += '<div class="d-sec"><h3>'+esc(t("srcT"))+'</h3>'
-        + (x.srcs && x.srcs.length ? li(x.srcs) : '')
+        + (x.srcs && x.srcs.length ? li(XSA(x.srcs)) : '')
         + '<p style="margin:8px 0 0"><b>'+esc(t("doseVerLbl"))+'</b>：'+xVerBadge(x.ver)+'</p>'
         + '<p class="src" style="margin:6px 0 0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
@@ -3116,11 +3163,11 @@ return out;
       });
       xhits.forEach(function(hit){
         var x = hit.x, xav = xAv(x, COUNTRY);
-        h += '<div class="rescard"><div class="reshead"><div><div class="nm">'+esc(xName(x))+'</div><div class="en">'+esc(x.en)+'</div></div><span class="tag'+(x.reg==="サプリ・食品" ? " supp" : "")+'">'+esc(x.reg==="サプリ・食品" ? x.reg : x.xcat)+'</span></div>'
+        h += '<div class="rescard"><div class="reshead"><div><div class="nm">'+esc(xName(x))+'</div><div class="en">'+esc(x.en)+'</div></div><span class="tag'+(x.reg==="サプリ・食品" ? " supp" : "")+'">'+esc(XS(x.reg==="サプリ・食品" ? x.reg : x.xcat))+'</span></div>'
           + (hit.prod ? '<p class="hint" style="margin:8px 0 0">'+esc(t("hitProd"))+'：<b style="color:var(--ink)">'+esc(hit.prod)+'</b></p>' : '')
-          + (x.mech ? '<p class="why"><span class="lbl">'+esc(t("worksLbl"))+'</span>'+esc(x.mech)+'</p>' : '')
-          + (x.sites ? '<p class="why"><span class="lbl">'+esc(t("siteLbl"))+'</span>'+esc(x.sites.join("、"))+'</p>' : '')
-          + (x.eff ? '<div style="margin-top:8px"><ul class="symlist">'+x.eff.slice(0,6).map(function(s){ return "<li>"+esc(s)+"</li>"; }).join("")+'</ul></div>' : '')
+          + (x.mech ? '<p class="why"><span class="lbl">'+esc(t("worksLbl"))+'</span>'+esc(XS(x.mech))+'</p>' : '')
+          + (x.sites ? '<p class="why"><span class="lbl">'+esc(t("siteLbl"))+'</span>'+esc(XSA(x.sites).join(JSEP()))+'</p>' : '')
+          + (x.eff ? '<div style="margin-top:8px"><ul class="symlist">'+x.eff.slice(0,6).map(function(s){ return "<li>"+esc(XS(s))+"</li>"; }).join("")+'</ul></div>' : '')
           + '<div class="availrow">'+availBadge(xav ? xAvailCode(xav.s) : "unknown")+'</div>'
           + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="ghostbtn" type="button" data-detail="'+x.id+'">'+esc(t("detailBtn"))+'</button></div></div>';
       });
@@ -3175,6 +3222,7 @@ return out;
     });
     $("langSel").addEventListener("change", function(e){
       LANG = e.target.value;
+      try{ localStorage.setItem("studio-lang", LANG); }catch(err){}
       var r = $("results").innerHTML, m = $("mixResults").innerHTML;
       refresh();
       if(r && state.sym.size) runCheck();
