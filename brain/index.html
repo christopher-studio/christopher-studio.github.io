@@ -688,6 +688,14 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-a-title { font-family: var(--font-display); font-size: 18.5px; font-weight: 900; line-height: 1.5; margin: 9px 34px 0 0; overflow-wrap: break-word; }
 
+      .bv-addr { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 20px; padding-top: 12px; border-top: 1px solid #101a30; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.1em; color: #7286a8; }
+
+      .bv-addr-code { color: #FFB340; }
+
+      .bv-addr-btn { background: transparent; border: 1px solid #26355a; color: #cdd8ee; font: inherit; font-size: 10.5px; letter-spacing: 0.1em; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+
+      .bv-addr-btn:active { transform: scale(0.985); }
+
       .bv-a-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
       .bv-a-chip { font-size: 10.5px; font-weight: 800; color: #9fb0cc; border: 1px solid #26355a; border-radius: 999px; padding: 3px 9px; }
@@ -1597,6 +1605,9 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "readerBack": {"ja":"戻る","en":"Back","ko":"뒤로","zh":"返回","zht":"返回","es":"Atrás","fr":"Retour","de":"Zurück","pt":"Voltar","it":"Indietro"},
   "panelRestore": {"ja":"詳細をひらく","en":"Open details","ko":"상세 열기","zh":"打开详情","zht":"開啟詳情","es":"Abrir detalles","fr":"Ouvrir les détails","de":"Details öffnen","pt":"Abrir detalhes","it":"Apri dettagli"},
   "retry": {"ja":"再試行","en":"Retry","ko":"다시 시도","zh":"重试","zht":"重試","es":"Reintentar","fr":"Réessayer","de":"Erneut versuchen","pt":"Tentar novamente","it":"Riprova"},
+  "addrHead": {"ja":"住所","en":"Address","ko":"주소","zh":"地址","zht":"地址","es":"Dirección","fr":"Adresse","de":"Adresse","pt":"Endereço","it":"Indirizzo"},
+  "addrCopy": {"ja":"住所をコピー","en":"Copy address","ko":"주소 복사","zh":"复制地址","zht":"複製地址","es":"Copiar dirección","fr":"Copier l'adresse","de":"Adresse kopieren","pt":"Copiar endereço","it":"Copia indirizzo"},
+  "addrCopied": {"ja":"コピーしました","en":"Copied","ko":"복사했습니다","zh":"已复制","zht":"已複製","es":"Copiado","fr":"Copié","de":"Kopiert","pt":"Copiado","it":"Copiato"},
 };
   function lang() { try { return window.arcadeLang ? window.arcadeLang() : "ja"; } catch (e) { return "ja"; } }
   function L(key) { var o = STR[key]; if (!o) return key; var l = lang(); return o[l] || o.en || o.ja || key; }
@@ -1951,6 +1962,12 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     builtLang = lang();
     resize();
     runBoot();
+    /* Address-code deep link: #t=<base36 library index> opens that
+       topic's full article directly. */
+    try {
+      var hm = /^#t=([0-9a-z]+)$/.exec(location.hash || "");
+      if (hm) { var ti = parseInt(hm[1], 36); if (ti >= 0 && ti < bvLibCount()) { selectNode(ti); expandFull(); } }
+    } catch (e) {}
   }
   /* BN-340: client-side edge rebuild — a faithful port of the
      generator (arcade-brain-integration/gen-brain-data.mjs): title
@@ -3663,6 +3680,23 @@ function geoClassify(title, body, genreCode, idx) {
     }
     if (last < text.length) p.appendChild(document.createTextNode(text.slice(last)));
   }
+  /* ---- address codes (the-library style): #t=<base36 library index>.
+     Library topics are the prefix of the merged topics array (Nobel
+     cards are appended after them), so the library index is stable. ---- */
+  function bvAddrCode(i) { return i.toString(36); }
+  function bvLibCount() { try { return window.__libTopics ? window.__libTopics().length : 0; } catch (e) { return 0; } }
+  function bvSetHash(i) {
+    try {
+      if (i >= 0 && i < bvLibCount()) history.replaceState(null, "", "#t=" + bvAddrCode(i));
+      else history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {}
+  }
+  function bvFallbackCopy(txt) { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta); }
+  function bvCopyText(txt, btn) {
+    var done = function () { if (btn) { var o = btn.getAttribute("data-label") || btn.textContent; btn.setAttribute("data-label", o); btn.textContent = L("addrCopied"); setTimeout(function () { btn.textContent = o; }, 1600); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { bvFallbackCopy(txt); done(); });
+    else { bvFallbackCopy(txt); done(); }
+  }
   function selectNode(i, nav) {
     if (!dataReady || i < 0 || i >= N) return;
     /* Reader history (Brain round): a connection-button hop inside
@@ -3676,6 +3710,7 @@ function geoClassify(title, body, genreCode, idx) {
     if (nav === "conn" && wasOpen && selected >= 0 && selected !== i) readerHist.push(selected);
     else if (!wasOpen) { readerHist = []; panelMin = true; if (mode === "list" && elList) savedListScroll = elList.scrollTop; }
     selected = i;
+    bvSetHash(i);
     countOpen(i);
     if (fullOpen) renderFull(i);
     elPanel.classList.add("open");
@@ -3727,6 +3762,9 @@ function geoClassify(title, body, genreCode, idx) {
       });
       html += "</div>";
     }
+    if (i < bvLibCount()) {
+      html += '<div class="bv-addr"><span>' + esc(L("addrHead")) + '</span><span class="bv-addr-code">#t=' + bvAddrCode(i) + '</span><button type="button" class="bv-addr-btn" id="bvAddrCopy">' + esc(L("addrCopy")) + '</button></div>';
+    }
     elFArticle.innerHTML = html;
     var bodyEl = elFArticle.querySelector("#bvBody");
     topicBody(i).split("\n").forEach(function (para) {
@@ -3744,6 +3782,8 @@ function geoClassify(title, body, genreCode, idx) {
     elFArticle.querySelectorAll(".bv-conn").forEach(function (btn) {
       btn.addEventListener("click", function () { selectNode(parseInt(btn.getAttribute("data-to"), 10), "conn"); });
     });
+    var addrBtn = elFArticle.querySelector("#bvAddrCopy");
+    if (addrBtn) addrBtn.addEventListener("click", function () { bvCopyText(location.href.split("#")[0] + "#t=" + bvAddrCode(i), addrBtn); });
     buildHelix(HUE[g]);
     /* Wave 5 (BN-179): the learning-language mode (module 77)
        listens for this to add companion-language paragraphs to
@@ -3792,6 +3832,7 @@ function geoClassify(title, body, genreCode, idx) {
   }
   function clearSelection() {
     selected = -1;
+    bvSetHash(-1);
     readerHist = [];
     panelMin = false;
     closeFull();
