@@ -48,6 +48,8 @@
   var unlocked = false;
   var suspended = false;       // game sound toggle is OFF
   var manualId = null;         // filming-panel manual choice (wins over scenes)
+  var manualFromPanel = false; // manual choice came from a filming panel (vs ?kouka= / API)
+  var shotScene = null;        // scene where the playing one-shot started
   var lastScene = null;
   var jpPrev = null;           // previous pusher JP pool value
   var jpWinPrev = false;       // previous pusher data-jp-win flag
@@ -69,7 +71,7 @@
     au.setAttribute("data-kouka-audio", "1");
     if (document.body) document.body.appendChild(au);
     au.addEventListener("ended", function () {
-      if (cur && cur.mode === "shot") { cur = null; evaluate(true); }
+      if (cur && cur.mode === "shot") { cur = null; shotScene = null; evaluate(true); }
     });
     return au;
   }
@@ -98,6 +100,10 @@
     var tr = TRACKS[id];
     if (!tr) return;
     ensureAudio();
+    if (mode === "shot") {
+      // Remember where this one-shot belongs: leaving that scene stops it.
+      try { shotScene = readState().scene; } catch (e) { shotScene = null; }
+    }
     var key = id + "|" + mode;
     if (switching === key) return;               // switch already in flight
     if (cur && cur.id === id && cur.mode === mode && !au.paused) {
@@ -124,6 +130,7 @@
 
   function stopAll(fadeMs) {
     switching = null;
+    shotScene = null;
     if (!au || !cur) { cur = null; return; }
     var a = au;
     cur = null;
@@ -252,13 +259,29 @@
 
     // --- manual (filming panel) wins over scene loops ---
     if (manualId) {
-      if (!cur || cur.id !== manualId) startTrack(manualId, "manual");
-      return;
+      // A panel-chosen track belongs to the filming machine: once both
+      // filming panels are gone from the DOM, the player has left the
+      // machine screens, so the track stops instead of following them.
+      var panelGone = manualFromPanel &&
+        !document.querySelector('[data-testid="filming-triggers"], [data-testid="filming-triggers-pachi"]');
+      if (panelGone) {
+        manualId = null;
+        manualFromPanel = false;
+        stopAll(400);
+      } else {
+        if (!cur || cur.id !== manualId) startTrack(manualId, "manual");
+        return;
+      }
     }
     if (cur && cur.mode === "manual") { stopAll(400); }
 
-    // --- one-shot still playing: loops wait ---
-    if (cur && cur.mode === "shot") return;
+    // --- one-shot still playing: loops wait (same scene only) ---
+    if (cur && cur.mode === "shot") {
+      // Leaving the scene the one-shot started in stops it; the new
+      // scene's own loop logic below then takes over.
+      if (!shotScene || st.scene === shotScene) return;
+      stopAll(400);
+    }
 
     // --- scene loops ---
     var want = desiredLoop(st);
@@ -293,6 +316,7 @@
       b.addEventListener("click", function () {
         unlock();
         manualId = id;
+        manualFromPanel = true;
         startTrack(id, "manual");
       });
       row.appendChild(b);
@@ -304,6 +328,7 @@
     stop.setAttribute("aria-label", "校歌アレンジを停止");
     stop.addEventListener("click", function () {
       manualId = null;
+      manualFromPanel = false;
       stopAll(300);
     });
     row.appendChild(stop);
@@ -378,8 +403,8 @@
 
   // Exposed for verification tooling (and curious players).
   window.KoukaLayer = {
-    play: function (id) { unlock(); manualId = id; startTrack(id, "manual"); },
-    stop: function () { manualId = null; stopAll(200); },
+    play: function (id) { unlock(); manualId = id; manualFromPanel = false; startTrack(id, "manual"); },
+    stop: function () { manualId = null; manualFromPanel = false; stopAll(200); },
     state: function () {
       return { current: cur, manualId: manualId, unlocked: unlocked, suspended: suspended };
     }
