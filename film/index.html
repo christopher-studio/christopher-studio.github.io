@@ -192,6 +192,70 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);displ
 .d-close{background:rgba(19,20,24,.55);border-color:rgba(237,232,220,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .tag{background:rgba(237,232,220,.06);border-color:rgba(237,232,220,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style>
+<style id="film-card-align">
+/* ---------- card style & motion alignment (2026-12-19) ----------
+   FILM cards aligned to the STUDIO card standard (STUDIO-CHROME.md:
+   「カードのデザイン様式も他カードと同じが標準」「カードの動きは
+   他カードと同じ頻度が標準」). Baseline measured from the portal
+   room cards / BGM deck, COCKTAILS and PAPERS: smoked-glass surfaces,
+   rounded card corners, hover lift on the shared spring curve, press
+   feedback, modal + panel motion from the studio-motion vocabulary.
+   Style and motion only — no content, data or behaviour changes. */
+:root{--spring:cubic-bezier(.3,1.35,.45,1);--press:cubic-bezier(.25,.9,.3,1)}
+.card .poster,.wcard .poster{border-radius:10px;
+  transition:transform .22s var(--spring),box-shadow .2s var(--ease-ui),border-color .18s var(--ease-ui)}
+.card .poster img,.wcard .poster img{transition:transform .45s var(--mv-panel)}
+.card .poster:hover,.wcard .poster:hover{transform:translateY(-4px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 20px 36px rgba(0,0,0,.5)}
+.card .poster:hover img,.wcard .poster:hover img{transform:scale(1.045)}
+.card .poster:focus-visible,.wcard .poster:focus-visible{transform:translateY(-4px)}
+.card .poster:active,.wcard .poster:active{transform:translateY(-1px) scale(.985);transition-duration:.12s}
+.card .poster:hover{border-color:var(--amber)}
+.d-poster{border-radius:10px;overflow:hidden}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card,.wcard{animation:cardIn .5s var(--mv-panel) both;animation-delay:var(--d,0s)}
+.chip,.tag,.rec-btn,.viewbtn,.cond button,.d-close,.sortsel,.facetsel,.search,.recbox textarea{
+  transition:border-color .18s var(--ease-ui),background-color .18s var(--ease-ui),color .18s var(--ease-ui),transform .13s var(--press)}
+.chip:active,.tag:active,.rec-btn:active,.viewbtn:active{transform:scale(.96)}
+.starbtn{transition:transform .18s var(--spring),color .18s var(--ease-ui)}
+.starbtn:active{transform:scale(1.3)}
+.card .cm button,.castline button{transition:color .15s var(--ease-ui)}
+.fg-head .fg-chev{transition:transform .25s var(--mv-panel)}
+@keyframes fgIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.fgroup.open .fg-body{animation:fgIn .3s var(--mv-panel) both}
+@keyframes detailBgIn{from{background-color:rgba(7,8,10,0)}to{background-color:rgba(7,8,10,.86)}}
+.detail.on{animation:detailBgIn .25s var(--ease-ui) both}
+.detail.on .detail-inner{animation:mvModalIn .3s var(--mv-panel) both}
+.detail .detail-inner.mv-modal-out{animation:mvModalOut .18s var(--mv-out) both}
+@media (prefers-reduced-motion:reduce){
+  .card,.wcard,.fgroup.open .fg-body,.detail.on,.detail.on .detail-inner{animation:none}
+  .card .poster,.wcard .poster,.card .poster img,.wcard .poster img,
+  .chip,.tag,.rec-btn,.viewbtn,.cond button,.d-close,.sortsel,.facetsel,.search,.recbox textarea,.starbtn{transition:none}
+  .card .poster:hover,.wcard .poster:hover,.card .poster:focus-visible,.wcard .poster:focus-visible,
+  .card .poster:active,.wcard .poster:active,.card .poster:hover img,.wcard .poster:hover img,
+  .chip:active,.tag:active,.rec-btn:active,.viewbtn:active,.starbtn:active{transform:none}
+}
+</style>
+<style id="studio-motion">
+:root{
+  --mv-text:cubic-bezier(.22,1,.36,1);
+  --mv-panel:cubic-bezier(.22,1,.36,1);
+  --mv-out:cubic-bezier(.5,0,.75,0);
+  --ease-ui:cubic-bezier(.25,1,.5,1);
+  --ease-fade:cubic-bezier(.65,0,.35,1);
+}
+.mv-text{transition:opacity .2s var(--mv-text),transform .2s var(--mv-text),filter .2s var(--mv-text)}
+.mv-text.mv-off{opacity:0;transform:translateY(6px);filter:blur(2px)}
+.mv-panel{transition:transform .3s var(--mv-panel),width .3s var(--mv-panel),height .3s var(--mv-panel),max-width .3s var(--mv-panel)}
+@keyframes mvModalIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes mvModalOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.98)}}
+.mv-modal-in{animation:mvModalIn .3s var(--mv-panel) both}
+.mv-modal-out{animation:mvModalOut .18s var(--mv-out) both}
+@media (prefers-reduced-motion:reduce){
+  .mv-text,.mv-panel{transition:none}
+  .mv-modal-in,.mv-modal-out{animation:none}
+}
+</style>
 <style id="studio-chrome-fix">
 @media (min-width:560px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 240px)}}
 @media (max-width:559px){.signbar{padding-left:calc(clamp(20px,4.5vw,54px) + 128px)}.sign-name{font-size:12.5px;letter-spacing:.08em}.sign-sub{display:none}}
@@ -620,14 +684,14 @@ function renderActive(){
     render();
   });
 }
-function cardHTML(f){
+function cardHTML(f, i){
   var r = recOf(f.tmdb);
   var badge = "";
   if (r && r.status==="watched") badge = '<span class="badge">'+esc(t("watched"))+'</span>';
   else if (r && r.status==="want") badge = '<span class="badge want">'+esc(t("want"))+'</span>';
   var stars = r && r.stars ? '<div class="stars">'+"★".repeat(r.stars)+'</div>' : "";
   var dirBtn = f.directors.length ? '<button type="button" data-act="director" data-v="'+esc(f.directors.join(" / "))+'" data-d1="'+esc(f.directors[0])+'">'+esc(f.directors.join(" / "))+'</button>' : "";
-  return '<article class="card" data-id="'+f.tmdb+'">'
+  return '<article class="card" data-id="'+f.tmdb+'" style="--d:'+(Math.min(i||0,10)*45)+'ms">'
     + '<button type="button" class="poster" data-act="open" aria-label="'+esc(dispTitle(f))+'"><img src="'+esc(f.poster)+'" alt="'+esc(dispTitle(f))+'" loading="lazy">'+badge+'</button>'
     + '<div class="ct">'+esc(dispTitle(f))+'</div>'
     + (subTitle(f) ? '<div class="ct2">'+esc(subTitle(f))+'</div>' : '')
@@ -638,8 +702,8 @@ function cardHTML(f){
 }
 var VIEW = "wall";
 try { localStorage.removeItem("cinema-view"); } catch(e){}
-function wallCardHTML(f){
-  return '<article class="wcard" data-id="'+f.tmdb+'">'
+function wallCardHTML(f, i){
+  return '<article class="wcard" data-id="'+f.tmdb+'" style="--d:'+(Math.min(i||0,10)*45)+'ms">'
     + '<button type="button" class="poster" data-act="open" aria-label="'+esc(dispTitle(f))+'"><img src="'+esc(f.poster)+'" alt="'+esc(dispTitle(f))+'" loading="lazy"></button>'
     + '</article>';
 }
@@ -714,6 +778,7 @@ function memoFor(f){ var mi = f.memo_i18n || {}; return mi[LANG] || f.memo || ""
 function nemaFor(f){ var ni = f.nema_i18n || {}; return ni[LANG] || f.nema || ""; }
 function lensFor(f){ var li = f.lens_i18n || {}; return li[LANG] || f.lens || ""; }
 function openDetail(f){
+  detailClosing = false;
   currentDetail = f;
   var r = recOf(f.tmdb) || {};
   var syn = synopsisFor(f);
@@ -793,11 +858,22 @@ function openDetail(f){
     records[f.tmdb] = rec; saveRecords();
   });
 }
-function closeDetail(){
+var detailClosing = false;
+function finishCloseDetail(){
   detailEl.classList.remove("on");
   detailEl.innerHTML = "";
   document.body.style.overflow = "";
   currentDetail = null;
+  detailClosing = false;
+}
+function closeDetail(){
+  if (!detailEl.classList.contains("on") || detailClosing){ finishCloseDetail(); return; }
+  var inner = detailEl.querySelector(".detail-inner");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!inner || reduce){ finishCloseDetail(); return; }
+  detailClosing = true;
+  inner.classList.add("mv-modal-out");
+  setTimeout(function(){ if (detailClosing) finishCloseDetail(); }, 180);
 }
 detailEl.addEventListener("click", function(e){ if (e.target === detailEl) closeDetail(); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDetail(); });
