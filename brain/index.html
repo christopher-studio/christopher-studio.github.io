@@ -919,6 +919,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   window.arcadeLang = function () { return get(); };
   var GENRE_JA = ["仕組み・機械", "数学", "コンピュータ・デジタル", "科学", "自然と宇宙", "体と脳", "音楽", "食・ドリンク", "ホスピタリティ", "スポーツ", "チェス・ゲーム", "歴史と文化", "街と交通", "お金と社会", "マーケティング", "言葉・言語", "写真・映像", "その他", "ノーベル賞", "心理学"];
   var GENRE_I18N = {"仕組み・機械": {"en": "How things work & machines", "ko": "구조·기계", "zh": "机制·机械", "zht": "機制・機械", "es": "Mecanismos y máquinas", "fr": "Mécanismes et machines", "de": "Mechanismen und Maschinen", "pt": "Mecanismos e Máquinas", "it": "Meccanismi e macchine"}, "数学": {"en": "Math", "ko": "수학", "zh": "数学", "zht": "數學", "es": "Matemáticas", "fr": "Mathématiques", "de": "Mathematik", "pt": "Matemática", "it": "Matematica"}, "コンピュータ・デジタル": {"en": "Computers & digital", "ko": "컴퓨터·디지털", "zh": "计算机·数字", "zht": "電腦・數位", "es": "Informática y tecnología digital", "fr": "Informatique et numérique", "de": "Computer und Digitales", "pt": "Computadores e Digital", "it": "Computer e digitale"}, "科学": {"en": "Science", "ko": "과학", "zh": "科学", "zht": "科學", "es": "Ciencia", "fr": "Sciences", "de": "Wissenschaft", "pt": "Ciência", "it": "Scienza"}, "自然と宇宙": {"en": "Nature & the universe", "ko": "자연과 우주", "zh": "自然与宇宙", "zht": "自然與宇宙", "es": "Naturaleza y universo", "fr": "Nature et univers", "de": "Natur und Universum", "pt": "Natureza e Universo", "it": "Natura e universo"}, "体と脳": {"en": "Body & brain", "ko": "몸과 뇌", "zh": "身体与大脑", "zht": "身體與大腦", "es": "Cuerpo y cerebro", "fr": "Corps et cerveau", "de": "Körper und Gehirn", "pt": "Corpo e Cérebro", "it": "Corpo e cervello"}, "音楽": {"en": "Music", "ko": "음악", "zh": "音乐", "zht": "音樂", "es": "Música", "fr": "Musique", "de": "Musik", "pt": "Música", "it": "Musica"}, "食・ドリンク": {"en": "Food & drink", "ko": "음식·음료", "zh": "食物·饮品", "zht": "飲食・飲料", "es": "Comida y bebida", "fr": "Nourriture et boissons", "de": "Essen und Trinken", "pt": "Comida e Bebidas", "it": "Cibo e bevande"}, "ホスピタリティ": {"en": "Hospitality", "ko": "호스피탈리티", "zh": "酒店服务", "zht": "餐旅款待", "es": "Hospitalidad", "fr": "Hospitalité", "de": "Gastgewerbe", "pt": "Hospitalidade", "it": "Ospitalità"}, "スポーツ": {"en": "Sports", "ko": "스포츠", "zh": "体育", "zht": "運動", "es": "Deportes", "fr": "Sports", "de": "Sport", "pt": "Desporto", "it": "Sport"}, "チェス・ゲーム": {"en": "Chess & games", "ko": "체스·게임", "zh": "棋类·游戏", "zht": "西洋棋・遊戲", "es": "Ajedrez y juegos", "fr": "Échecs et jeux", "de": "Schach und Spiele", "pt": "Xadrez e Jogos", "it": "Scacchi e giochi"}, "歴史と文化": {"en": "History & culture", "ko": "역사와 문화", "zh": "历史与文化", "zht": "歷史與文化", "es": "Historia y cultura", "fr": "Histoire et culture", "de": "Geschichte und Kultur", "pt": "História e Cultura", "it": "Storia e cultura"}, "街と交通": {"en": "Cities & transport", "ko": "도시와 교통", "zh": "城市与交通", "zht": "城市與交通", "es": "Ciudad y transporte", "fr": "Villes et transports", "de": "Stadt und Verkehr", "pt": "Cidade e Transportes", "it": "Città e trasporti"}, "お金と社会": {"en": "Money & society", "ko": "돈과 사회", "zh": "金钱与社会", "zht": "金錢與社會", "es": "Dinero y sociedad", "fr": "Argent et société", "de": "Geld und Gesellschaft", "pt": "Dinheiro e Sociedade", "it": "Denaro e società"}, "マーケティング": {"en": "Marketing", "ko": "마케팅", "zh": "营销", "zht": "行銷", "es": "Marketing", "fr": "Marketing", "de": "Marketing", "pt": "Marketing", "it": "Marketing"}, "言葉・言語": {"en": "Words & language", "ko": "말·언어", "zh": "词语·语言", "zht": "詞彙・語言", "es": "Palabras y lenguaje", "fr": "Mots et langues", "de": "Worte und Sprache", "pt": "Palavras e Língua", "it": "Parole e lingue"}, "写真・映像": {"en": "Photo & video", "ko": "사진·영상", "zh": "摄影·影像", "zht": "照片・影像", "es": "Fotografía y vídeo", "fr": "Photo et vidéo", "de": "Foto und Video", "pt": "Fotografia e Vídeo", "it": "Foto e video"}, "その他": {"en": "Other", "ko": "기타", "zh": "其他", "zht": "其他", "es": "Otros", "fr": "Autres", "de": "Sonstiges", "pt": "Outros", "it": "Altro"}, "ノーベル賞": {"en": "Nobel Prizes", "ko": "노벨상", "zh": "诺贝尔奖", "zht": "諾貝爾獎", "es": "Premios Nobel", "fr": "Prix Nobel", "de": "Nobelpreise", "pt": "Prémios Nobel", "it": "Premi Nobel"}, "心理学": {"en": "Psychology", "ko": "심리학", "zh": "心理学", "zht": "心理學", "es": "Psicología", "fr": "Psychologie", "de": "Psychologie", "pt": "Psicologia", "it": "Psicologia"}};
+  window.__genreI18n = GENRE_I18N;
   /* Genre names live in the library data as Japanese strings; a
      small observer swaps them inside the brain root whenever the
      view re-renders, for whichever UI language is active. */
@@ -993,6 +994,16 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   ];
   var GENRE_NAME = {};
   GENRES.forEach(function (g) { GENRE_NAME[g[0]] = g[1]; });
+  /* i18n leak fix 2026-12-19: genre labels, the search header and the
+     library meta line were hardcoded Japanese. Localize them. */
+  function genreLabel(id) {
+    var ja = GENRE_NAME[id]; if (!ja) return "";
+    var l = curLang(); if (l === "ja") return ja;
+    var m = window.__genreI18n;
+    return (m && m[ja] && m[ja][l]) || ja;
+  }
+  var LIB_SEARCH_LABEL = { en: "Search results", ko: "검색 결과", es: "Resultados de búsqueda", fr: "Résultats de recherche", zh: "搜索结果", zht: "搜尋結果", pt: "Resultados da pesquisa", de: "Suchergebnisse", it: "Risultati della ricerca" };
+  var LIB_META_FMT = { en: "Added {d} · {n} topics in total", ko: "{d} 추가 · 전체 {n}건", es: "Añadido el {d} · {n} temas en total", fr: "Ajouté le {d} · {n} sujets au total", zh: "{d} 收录 · 共 {n} 条", zht: "{d} 收錄 · 共 {n} 條", pt: "Adicionado em {d} · {n} tópicos no total", de: "Hinzugefügt am {d} · {n} Themen insgesamt", it: "Aggiunto il {d} · {n} argomenti in totale" };
   var LANG_ORDER = ["en", "ko", "zh", "zht", "es", "fr", "de", "pt", "it"];
   var state = { loaded: false, loading: false, genre: null, query: "", detail: -1 };
   var data = null;
@@ -1099,7 +1110,12 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     var meta = el("libMeta");
     if (meta && d.imported) {
       var p = String(d.imported).split("-");
-      meta.textContent = Number(p[0]) + "年" + Number(p[1]) + "月" + Number(p[2]) + "日取り込み・全" + d.topics.length.toLocaleString("ja-JP") + "件";
+      var mlang = curLang();
+      if (mlang === "ja" || !LIB_META_FMT[mlang]) {
+        meta.textContent = Number(p[0]) + "年" + Number(p[1]) + "月" + Number(p[2]) + "日取り込み・全" + d.topics.length.toLocaleString("ja-JP") + "件";
+      } else {
+        meta.textContent = LIB_META_FMT[mlang].split("{d}").join(String(d.imported)).split("{n}").join(d.topics.length.toLocaleString("en-US"));
+      }
     }
     render();
   }
@@ -1126,7 +1142,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       var nameEl = el("libTopicsName"), cntEl = el("libTopicsCount"), rowsEl = el("libTopicRows");
       var backBtn = el("libGenreBack");
       if (backBtn) backBtn.hidden = searching;
-      nameEl.textContent = searching ? "検索結果" : (GENRE_NAME[state.genre] || "");
+      nameEl.textContent = searching ? (LIB_SEARCH_LABEL[curLang()] || "検索結果") : genreLabel(state.genre);
       rowsEl.textContent = "";
       var frag = document.createDocumentFragment();
       var shown = 0;
@@ -1145,7 +1161,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         if (searching && GENRE_NAME[t.g]) {
           var gl = document.createElement("span");
           gl.className = "lib-row-genre";
-          gl.textContent = GENRE_NAME[t.g];
+          gl.textContent = genreLabel(t.g);
           b.appendChild(gl);
         }
         var ch = document.createElement("span");
@@ -1186,7 +1202,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         b.setAttribute("data-genre", g[0]);
         var nm = document.createElement("span");
         nm.className = "lib-genre-name";
-        nm.textContent = g[1];
+        nm.textContent = genreLabel(g[0]);
         var ct = document.createElement("span");
         ct.className = "lib-genre-count";
         ct.setAttribute("data-i18n-skip", "");
@@ -1373,7 +1389,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     var t = data.topics[i];
     state.detail = i;
     var gEl = el("libDetailGenre");
-    if (gEl) gEl.textContent = GENRE_NAME[t.g] || "";
+    if (gEl) gEl.textContent = genreLabel(t.g);
     el("libDetailTitle").textContent = topicText(t, false);
     var body = el("libDetailBody");
     body.textContent = "";
@@ -1491,6 +1507,15 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   // article panel shows exactly what this screen shows — same
   // localised title/body (topicText) and the same diagram renderer.
   window.__libTopicText = function (t, body) { return topicText(t, body); };
+  /* i18n leak fix 2026-12-19: the takeaway was always shown in Japanese.
+     Return the baked translation for the UI language, or "" (the block is
+     then hidden) instead of falling back to Japanese. */
+  window.__libTakeaway = function (t) {
+    var l = curLang();
+    if (l === "ja") return t.takeaway || "";
+    var e = t.x && t.x[l];
+    return (e && e[2]) || "";
+  };
   window.__libDiagram = function (fig, tx) { return libDiagram(fig, tx); };
   window.__libTopics = function () { return (data && data.topics) || []; };
   window.__libEnsure = function (cb) {
@@ -1614,6 +1639,13 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   function fmt(key) { var s = L(key); for (var i = 1; i < arguments.length; i++) s = s.split("{" + (i - 1) + "}").join(String(arguments[i])); return s; }
 
   var GENRE_JA = ["仕組み・機械", "数学", "コンピュータ・デジタル", "科学", "自然と宇宙", "体と脳", "音楽", "食・ドリンク", "ホスピタリティ", "スポーツ", "チェス・ゲーム", "歴史と文化", "街と交通", "お金と社会", "マーケティング", "言葉・言語", "写真・映像", "その他", "ノーベル賞", "心理学"];
+  /* i18n leak fix 2026-12-19: display genre names in the UI language. */
+  function genreName(g) {
+    var ja = GENRE_JA[g]; if (ja == null) return "";
+    var l = lang(); if (l === "ja") return ja;
+    var m = window.__genreI18n;
+    return (m && m[ja] && m[ja][l]) || ja;
+  }
   var GENRE_CODE = ["mech", "math", "digital", "science", "nature", "body", "music", "food", "hosp", "sports", "games", "history", "city", "money", "marketing", "words", "visual", "other", "nobel", "psych"];
   var HUE = [32, 205, 160, 95, 265, 335, 12, 52, 300, 130, 225, 38, 188, 68, 248, 222, 282, 0, 43, 310];
   var NS = 20; /* BN-342: marketing shelf; 2026-12-07: Nobel shelf added; 2026-12-11: psychology shelf added */
@@ -3458,16 +3490,16 @@ function geoClassify(title, body, genreCode, idx) {
     if (elRBack) elRBack.textContent = "‹ " + L("readerBack");
     if (elFBack) elFBack.textContent = "‹ " + L("readerBack");
     root.querySelector(".bv-rail h5").textContent = L("legend");
-    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : hintForView(viewOf());
+    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", genreName(focusShelf)) : hintForView(viewOf());
     if (elHub) elHub.innerHTML = "<b>" + esc(L("hubTitle")) + "</b>";
     railBtns.forEach(function (b, i) {
-      b.querySelector(".nm").textContent = GENRE_JA[i];
+      b.querySelector(".nm").textContent = genreName(i);
     });
     labelEls.forEach(function (el, i) {
-      el.firstChild.textContent = GENRE_JA[i];
+      el.firstChild.textContent = genreName(i);
     });
     sLabelEls.forEach(function (el, i) {
-      el.firstChild.textContent = GENRE_JA[i];
+      el.firstChild.textContent = genreName(i);
       el.style.color = shelfCss[i];
     });
   }
@@ -3482,7 +3514,7 @@ function geoClassify(title, body, genreCode, idx) {
     GENRE_JA.forEach(function (name, i) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "bv-shelf";
-      b.innerHTML = '<span class="dot" style="background:' + shelfCss[i] + '"></span><span class="nm">' + esc(name) + '</span>';
+      b.innerHTML = '<span class="dot" style="background:' + shelfCss[i] + '"></span><span class="nm">' + esc(genreName(i)) + '</span>';
       b.addEventListener("click", function () { toggleFocus(i); });
       elRail.appendChild(b); railBtns.push(b);
     });
@@ -3728,7 +3760,7 @@ function geoClassify(title, body, genreCode, idx) {
   function renderFull(i) {
     var t = topics[i], g = genreOf[i];
     var html = "";
-    html += '<span class="bv-a-genre" style="background:' + shelfCss[g] + '">' + esc(GENRE_JA[g]) + "</span>";
+    html += '<span class="bv-a-genre" style="background:' + shelfCss[g] + '">' + esc(genreName(g)) + "</span>";
     html += '<h3 class="bv-a-title">' + esc(topicTitle(i)) + "</h3>";
     html += '<div class="bv-a-chips">';
     if (t.d && DIFF_KEY[t.d]) html += '<span class="bv-a-chip">' + esc(L("diffLabel")) + " " + esc(L(DIFF_KEY[t.d])) + "</span>";
@@ -3737,7 +3769,8 @@ function geoClassify(title, body, genreCode, idx) {
     tagsFor(i).forEach(function (tk) { html += '<span class="bv-a-chip bv-tag">' + esc(L(tk)) + "</span>"; });
     html += "</div>";
     html += '<div class="bv-a-body" id="bvBody"></div>';
-    if (t.takeaway) html += '<h4 class="bv-conn-h">' + esc(L("takeawayHead")) + '</h4><p class="bv-a-body">' + esc(t.takeaway) + '</p>';
+    var tw = (window.__libTakeaway ? window.__libTakeaway(t) : (t.takeaway || ""));
+    if (tw) html += '<h4 class="bv-conn-h">' + esc(L("takeawayHead")) + '</h4><p class="bv-a-body">' + esc(tw) + '</p>';
     html += '<h4 class="bv-conn-h">' + esc(fmt("connHead", adj[i].length)) + "</h4>";
     if (adj[i].length) {
       adj[i].slice().sort(function (a, b) { return deg[b.to] - deg[a.to]; }).forEach(function (nb) {
