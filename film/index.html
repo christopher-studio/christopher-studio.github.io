@@ -225,7 +225,6 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);displ
         <input id="q" type="search" data-u-ph="searchPh" placeholder="タイトル・監督・あらすじで検索" autocomplete="off">
       </label>
       <select id="sortSel" class="sortsel" aria-label="Sort"></select>
-      <button type="button" id="viewBtn" class="viewbtn" aria-pressed="false"></button>
     </div>
     <div class="activebar" id="activeBar"></div>
     <div class="facets" id="facets"></div>
@@ -637,8 +636,8 @@ function cardHTML(f){
     + stars
     + '</article>';
 }
-var VIEW = "list";
-try { if (localStorage.getItem("cinema-view") === "wall") VIEW = "wall"; } catch(e){}
+var VIEW = "wall";
+try { localStorage.removeItem("cinema-view"); } catch(e){}
 function wallCardHTML(f){
   return '<article class="wcard" data-id="'+f.tmdb+'">'
     + '<button type="button" class="poster" data-act="open" aria-label="'+esc(dispTitle(f))+'"><img src="'+esc(f.poster)+'" alt="'+esc(dispTitle(f))+'" loading="lazy"></button>'
@@ -810,12 +809,6 @@ function renderSort(){
   sortSel.innerHTML = opts.map(function(o){ return '<option value="'+o[0]+'"'+(F.sort===o[0]?" selected":"")+'>'+esc(t(o[1]))+'</option>'; }).join("");
 }
 sortSel.addEventListener("change", function(){ F.sort = sortSel.value; render(); });
-var viewBtn = document.getElementById("viewBtn");
-viewBtn.addEventListener("click", function(){
-  VIEW = (VIEW === "wall") ? "list" : "wall";
-  try { localStorage.setItem("cinema-view", VIEW); } catch(e){}
-  render();
-});
 var qInput = document.getElementById("q");
 var qTimer = null;
 qInput.addEventListener("input", function(){
