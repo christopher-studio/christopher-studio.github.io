@@ -8,13 +8,18 @@
  *
  * Canonical BGM stays untouched: normal play = Kimigayo, BIG = the
  * original school song (both synthesized by the game itself). The
- * arrangements live only where the canonical BGM is absent (hall /
- * shop / pusher / pachinko) or in the determination window before a
+ * arrangements live only where the canonical BGM is absent (shop /
+ * pusher / pachinko) or in the determination window before a
  * bonus starts (FesRush -> "BONUS 中"), and fade out the moment the
  * bonus begins. Slot normal screens and the classic (Juggler) machines
  * stay arrangement-free by design.
  *
  * No game state, save data or engine value is read or written.
+ *
+ * §76: the hall (台選び) is a silent scene by the player's direct
+ * instruction — no arrangement loop, one-shot or manual track sounds
+ * there. evaluate() stops everything on hall entry and startTrack()
+ * refuses to start while the hall is the visible scene.
  */
 (function () {
   "use strict";
@@ -99,6 +104,8 @@
   function startTrack(id, mode) {
     var tr = TRACKS[id];
     if (!tr) return;
+    // §76: never start while the hall is the visible scene.
+    try { if (readState().scene === "hall") return; } catch (e) { /* noop */ }
     ensureAudio();
     if (mode === "shot") {
       // Remember where this one-shot belongs: leaving that scene stops it.
@@ -181,7 +188,7 @@
 
   function desiredLoop(st) {
     switch (st.scene) {
-      case "hall":   return "citypop-inst";
+      case "hall":   return null; // §76: hall is silent
       case "shop":   return "lofi-inst";
       case "pusher": return "poprock-inst";
       case "pachi":
@@ -200,6 +207,16 @@
   function evaluate(immediate) {
     if (!unlocked || suspended) return;
     var st = readState();
+
+    // §76: the hall is silent — stop everything, accept nothing.
+    if (st.scene === "hall") {
+      if (cur) stopAll(150);
+      manualId = null;
+      manualFromPanel = false;
+      shotScene = null;
+      lastScene = st.scene;
+      return;
+    }
 
     // --- one-shot events (edge triggered) ---
     // Slot FesRush BIG / REG (determination window; canonical kouka
