@@ -6858,5 +6858,129 @@ else init();
 </script>
 <!-- /STUDIO-ACCOUNT-SNIPPET v1.1 -->
 
+
+<!-- PAGE-REPORT v1.5 (2026-12-19 placement spec: in addition to the
+     per-card chips, a page-level Report / Request entry sits next to
+     the STUDIO back button in the top-left cluster). The pill reuses
+     the shared snippet chip (.studio-rpt-btn), so the shared click
+     handler and the 10-language label sync apply as-is. Placement is
+     measured at runtime: 8px right of the rightmost visible left-
+     cluster pill (language / STUDIO back / account when it sits in
+     the top band), re-measured continuously. Collisions are judged on
+     content atoms: if a text-bearing, media or interactive element
+     inside any fixed chrome would be covered, the pill drops to row 2
+     under the back button, and below any open overlay (language menu
+     / account panel) while one is open — so it never overlaps
+     information elements in any state, at any width. When the page
+     auto-hides its chrome, the pill hides with the cluster. -->
+<style>
+#studio-rpt-page{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100002;transition:transform .34s ease,opacity .34s ease}
+html.studio-chrome-hidden #studio-rpt-page{transform:translateY(-72px);opacity:0;pointer-events:none}
+#studio-rpt-page .studio-rpt-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+#studio-rpt-page .studio-rpt-btn:hover{background:rgba(40,40,48,.9)}
+#studio-rpt-page .studio-rpt-btn:active{transform:scale(.96)}
+@media (max-width:559px){#studio-rpt-page .studio-rpt-btn{min-height:38px;padding:7px 11px;font-size:11px}}
+</style>
+<script>
+(function(){
+  var SURFACE='PORTAL', TITLE='STUDIO Portal';
+  var CLUSTER=['studio-lang-btn','studio-back-btn','studio-acct-btn'];
+  var fixedCache=null, cacheAt=0;
+  function rectOf(el){ if(!el) return null; var r=el.getBoundingClientRect(); return (r.width>0&&r.height>0)?r:null; }
+  function inter(a,b){ return a && b && a.left<b.right-1 && b.left<a.right-1 && a.top<b.bottom-1 && b.top<a.bottom-1; }
+  function clusterRight(){
+    var maxR=0, vw=window.innerWidth||0;
+    for(var i=0;i<CLUSTER.length;i++){
+      var c=document.getElementById(CLUSTER[i]); if(!c) continue;
+      var r=c.getBoundingClientRect();
+      if(r.width>0 && r.top<56 && r.left<vw*0.5 && r.right>maxR) maxR=r.right;
+    }
+    return maxR;
+  }
+  function atomsOf(el){
+    var atoms=[];
+    var tag=el.tagName;
+    if(tag==='BUTTON'||tag==='A'||tag==='INPUT'||tag==='IMG'||tag==='SVG'||tag==='CANVAS'||tag==='SELECT'||tag==='TEXTAREA') atoms.push(el);
+    var subs=el.querySelectorAll('button,a,input,img,svg,canvas,select,textarea,[role="button"]');
+    for(var i=0;i<subs.length;i++) atoms.push(subs[i]);
+    try{
+      var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return n.nodeValue && n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+      var n; while(n=tw.nextNode()){ if(n.parentElement && atoms.indexOf(n.parentElement)<0) atoms.push(n.parentElement); }
+    }catch(e){}
+    return atoms;
+  }
+  function collectFixed(){
+    var now=Date.now();
+    if(fixedCache && now-cacheAt<5000) return fixedCache;
+    var out=[], els=document.querySelectorAll('body *');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.id==='studio-rpt-page') continue;
+      if(el.closest && el.closest('#studio-rpt-page')) continue;
+      if(CLUSTER.indexOf(el.id)>=0) continue;
+      if(getComputedStyle(el).position==='fixed') out.push({el:el, atoms:atomsOf(el)});
+    }
+    fixedCache=out; cacheAt=now;
+    return out;
+  }
+  function hits(rect){
+    var out=[], list=collectFixed();
+    for(var i=0;i<list.length;i++){
+      var item=list[i];
+      if(item.el.isConnected===false) continue;
+      var r=rectOf(item.el); if(!r) continue;
+      if(r.width>=window.innerWidth*0.92 && r.height>=window.innerHeight*0.92) continue;
+      if(!inter(r,rect)) continue;
+      var cs=getComputedStyle(item.el);
+      if(cs.visibility==='hidden' || cs.opacity==='0') continue;
+      for(var j=0;j<item.atoms.length;j++){
+        var ar=rectOf(item.atoms[j]);
+        if(ar && inter(ar,rect)){ out.push({el:item.el, rect:r}); break; }
+      }
+    }
+    return out;
+  }
+  function place(){
+    var w=document.getElementById('studio-rpt-page'); if(!w) return;
+    var btn=w.querySelector('.studio-rpt-btn'); if(!btn) return;
+    var m=clusterRight();
+    w.style.top='calc(env(safe-area-inset-top, 0px) + 10px)';
+    if(m) w.style.left='calc(env(safe-area-inset-left, 0px) + '+Math.round(m+8)+'px)';
+    var r=rectOf(btn);
+    if(r && (r.right>window.innerWidth-4 || hits(r).length)){
+      var anchor=document.getElementById('studio-back-btn')||document.getElementById('studio-lang-btn');
+      var ar=rectOf(anchor);
+      var left=ar?Math.round(ar.left):10;
+      w.style.left=left+'px';
+      w.style.top='calc(env(safe-area-inset-top, 0px) + 58px)';
+      for(var k=0;k<5;k++){
+        r=rectOf(btn); if(!r) break;
+        var hs=hits(r); if(!hs.length) break;
+        var push=0;
+        for(var i=0;i<hs.length;i++){ if(hs[i].rect.bottom>push) push=hs[i].rect.bottom; }
+        if(!push) break;
+        w.style.top=(Math.round(push)+8)+'px';
+      }
+    }
+  }
+  function build(){
+    if(!window.__STUDIO_REPORT_BTN__) return false;
+    if(!document.getElementById('studio-rpt-page')){
+      var d=document.createElement('div');
+      d.id='studio-rpt-page';
+      d.innerHTML=window.__STUDIO_REPORT_BTN__(SURFACE,'page',TITLE);
+      document.body.appendChild(d);
+    }
+    place();
+    return true;
+  }
+  var n=0, iv=setInterval(function(){ if(build()||++n>60){ clearInterval(iv); } },150);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ build(); });
+  setInterval(place,250);
+  window.addEventListener('resize',place);
+  document.addEventListener('click',function(){ cacheAt=0; setTimeout(place,50); },true);
+})();
+</script>
+
 </body>
 </html>
