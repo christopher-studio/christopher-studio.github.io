@@ -570,6 +570,19 @@ function scoreSituations(a){
 /* ============ UI ============ */
 const $=id=>document.getElementById(id);
 let lang="ja", curSit=null, lastA=null, stream=null, timer=null, smoothTilt=0;
+/* GEO (2026-12-19, STUDIO geo lane): start in the reader's language — the
+   shared studio-lang when one is set, else the location-derived language
+   the portal stored under studio-geo. Picking a language in the select
+   below writes studio-lang and marks the choice manual (clears
+   studio-lang-auto), exactly like every other STUDIO room. */
+try{
+  var _pcGeo=null; try{ _pcGeo=JSON.parse(localStorage.getItem("studio-geo")||"null"); }catch(e){}
+  var _pcLang=null; try{ _pcLang=localStorage.getItem("studio-lang"); }catch(e){}
+  if(!_pcLang && _pcGeo){
+    _pcLang=_pcGeo.lang || ({JP:"ja",KR:"ko",CN:"zh",TW:"zht",HK:"zht",MO:"zht",FR:"fr",BE:"fr",LU:"fr",DE:"de",AT:"de",IT:"it",ES:"es",PT:"pt",BR:"pt",US:"en",GB:"en",CA:"en",AU:"en",NZ:"en",IE:"en"})[_pcGeo.cc] || null;
+  }
+  if(_pcLang && LANGS.indexOf(_pcLang)>=0) lang=_pcLang;
+}catch(e){}
 function ldirName(d){return T({front:"ldFront",sideL:"ldSideL",sideR:"ldSideR",top:"ldTop",back:"ldBack"}[d]||"ldFront");}
 function buildLiveItems(a){
   const items=[];
@@ -748,7 +761,7 @@ function setMode(m){
 $("tab-live").onclick=()=>setMode("live");
 $("tab-still").onclick=()=>setMode("still");
 $("tab-challenge").onclick=()=>setMode("challenge");
-$("lang").onchange=e=>{lang=e.target.value;renderStatic();};
+$("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("studio-lang",lang);localStorage.removeItem("studio-lang-auto");}catch(err){}renderStatic();};
 renderStatic();
 initFeatures();
 </script>
