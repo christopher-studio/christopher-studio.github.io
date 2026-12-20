@@ -375,7 +375,7 @@ window.__STUDIO_DICT__ = {
 })();
 </script>
 <!-- /PTR-SNIPPET v1.1 -->
-<!-- LANG-SNIPPET v1 (2026-12-05, Ryuichi order): the global STUDIO language
+<!-- LANG-SNIPPET v2 (v1 2026-12-05, Ryuichi order; geo v2 2026-12-19): the global STUDIO language
      switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
      pages (portal, BRAIN, PHOTOS, HANDS, NOBEL, COCKTAILS, and every future
      room). Do not remove. New STUDIO pages include this block before </body>,
@@ -400,7 +400,19 @@ window.__STUDIO_DICT__ = {
        as the language pill (its right-hand neighbour), visible in all
        states, and is omitted only on the portal entrance itself.
      - If a page's own header starts at the top-left, give it left clearance
-       for the pill (see STUDIO-CHROME.md) so nothing is ever covered. -->
+       for the pill (see STUDIO-CHROME.md) so nothing is ever covered.
+     - GEO v2 (2026-12-19, Ryuichi order): the portal's clock asks the
+       browser for a location (with permission) and reverse-geocodes it;
+       window.__studioApplyGeo then stores {cc, lang, city, tz, ts} under
+       localStorage "studio-geo" — on this device only. The coordinates
+       themselves are never stored, and nothing is sent anywhere new.
+       While localStorage "studio-lang-auto" is present, the current
+       studio-lang value is location-derived (or the untouched default)
+       and follows the reader when they move. Picking a language by hand
+       — this pill, or a room's own selector — clears the flag and the
+       choice is never overridden. Rooms read "studio-geo" for their own
+       location-derived defaults (medicine country, film availability
+       country, photo-coach language). -->
 <style>
 #studio-lang-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #studio-lang-btn:active{transform:scale(.96)}
@@ -430,6 +442,29 @@ window.__STUDIO_DICT__ = {
 <script>
 (function(){
   var KEY="studio-lang";
+  var GEOKEY="studio-geo", AUTOKEY="studio-lang-auto";
+  var CCLANG={JP:"ja",KR:"ko",CN:"zh",TW:"zht",HK:"zht",MO:"zht",FR:"fr",BE:"fr",LU:"fr",MC:"fr",DE:"de",AT:"de",LI:"de",CH:"de",IT:"it",SM:"it",VA:"it",ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es",VE:"es",UY:"es",PY:"es",BO:"es",EC:"es",GT:"es",CU:"es",DO:"es",HN:"es",SV:"es",NI:"es",CR:"es",PA:"es",PT:"pt",BR:"pt",AO:"pt",MZ:"pt",CV:"pt",US:"en",GB:"en",CA:"en",AU:"en",NZ:"en",IE:"en"};
+  function ccToLang(cc){
+    if(cc&&CCLANG[cc])return CCLANG[cc];
+    try{
+      var full=navigator.language||"", p=full.split("-")[0];
+      if(p==="zh")return (/-(TW|HK|MO)/i.test(full)||/Hant/i.test(full))?"zht":"zh";
+      if(p&&(isMenu(p)||EXTRA[p]))return p;
+    }catch(e){}
+    return "en";
+  }
+  function readGeo(){
+    try{var g=JSON.parse(localStorage.getItem(GEOKEY)||"null");if(g&&typeof g==="object"&&g.cc)return g;}catch(e){}
+    return null;
+  }
+  function geoLang(){
+    var g=readGeo();if(!g)return null;
+    if(g.lang&&(isMenu(g.lang)||EXTRA[g.lang]))return g.lang;
+    if(g.cc)return ccToLang(g.cc);
+    return null;
+  }
+  function clearAuto(){try{localStorage.removeItem(AUTOKEY);}catch(e){}}
+  function isAuto(){try{return !!localStorage.getItem(AUTOKEY);}catch(e){return false;}}
   var LANGS=[
     {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
     {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
@@ -445,7 +480,12 @@ window.__STUDIO_DICT__ = {
   function getLang(){
     var v=stored();
     if(v&&(isMenu(v)||EXTRA[v]))return v;
-    try{localStorage.setItem(KEY,"ja");}catch(e){}
+    var gl=geoLang();
+    if(gl){
+      try{localStorage.setItem(KEY,gl);localStorage.setItem(AUTOKEY,"1");}catch(e){}
+      return gl;
+    }
+    try{localStorage.setItem(KEY,"ja");localStorage.setItem(AUTOKEY,"1");}catch(e){}
     return "ja";
   }
   function isMenu(c){for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return true;return false;}
@@ -566,6 +606,7 @@ window.__STUDIO_DICT__ = {
   function setLang(l){
     if(!isMenu(l))l="ja";
     try{localStorage.setItem(KEY,l);}catch(e){}
+    clearAuto();
     apply(l);
   }
   window.__studioLang=function(){return getLang();};
@@ -574,17 +615,43 @@ window.__STUDIO_DICT__ = {
   if("MutationObserver" in window){
     new MutationObserver(function(){
       var l=stored();
-      if(l&&l!==lastApplied&&(isMenu(l)||EXTRA[l]))apply(l);
+      if(l&&l!==lastApplied&&(isMenu(l)||EXTRA[l])){
+        if(l!==geoLang())clearAuto();
+        apply(l);
+      }
     }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   }
   window.addEventListener("storage",function(e){
-    if(e.key===KEY&&e.newValue&&(isMenu(e.newValue)||EXTRA[e.newValue]))apply(e.newValue);
+    if(e.key===KEY&&e.newValue&&(isMenu(e.newValue)||EXTRA[e.newValue])){
+      if(e.newValue!==geoLang())clearAuto();
+      apply(e.newValue);
+    }
+    if(e.key===GEOKEY&&e.newValue&&isAuto()){
+      var gl=geoLang();
+      if(gl&&gl!==stored()){
+        try{localStorage.setItem(KEY,gl);}catch(err){}
+        apply(gl);
+      }
+    }
   });
+  window.__studioGeo=readGeo;
+  window.__studioApplyGeo=function(g){
+    if(!g||!g.cc)return readGeo();
+    var cc=String(g.cc).toUpperCase();
+    var rec={cc:cc,lang:ccToLang(cc),city:g.city||"",tz:g.tz||"",ts:Date.now()};
+    try{localStorage.setItem(GEOKEY,JSON.stringify(rec));}catch(e){}
+    if(isAuto()||!stored()){
+      try{localStorage.setItem(KEY,rec.lang);localStorage.setItem(AUTOKEY,"1");}catch(e){}
+      if(rec.lang!==lastApplied)apply(rec.lang);
+    }
+    return rec;
+  };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){apply(getLang());});
   else apply(getLang());
 })();
 </script>
-<!-- /LANG-SNIPPET v1 -->
+<!-- /LANG-SNIPPET v2 -->
+
 <!-- BGM-SNIPPET v1 (2026-12-05, Ryuichi order): the STUDIO BGM mini deck
      for room pages. A small vinyl-record button fixed at the TOP-RIGHT of
      every room page (opposite the language / back pills at the top-left);
