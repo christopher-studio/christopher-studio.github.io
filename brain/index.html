@@ -5925,6 +5925,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
      request — the strip shows the date, the genre and one title
      line; the toggle opens the full card. In-memory only. */
   var expanded = false;
+  var l10nRetryKey = "";
   function applyState() {
     if (!card) return;
     var L = lang();
@@ -5958,6 +5959,20 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
     card.querySelector(".bv-today-open").textContent = OPEN[L] || OPEN.en;
     applyState();
     card.hidden = false;
+    /* i18n race fix (2026-12-19): on a language switch this render can
+       run before the library engine has loaded/merged the new
+       language's chunk, so __libTopicText falls back to the Japanese
+       original and nothing re-renders the card after the merge. If the
+       picked entry has no translation for the current language yet,
+       ask the engine to load+merge it, then render once more. The
+       retry key keeps a genuine data hole from looping forever. */
+    if (L !== "ja" && window.__libEnsureLang && !(t.x && t.x[L])) {
+      var rk = L + ":" + curIdx;
+      if (l10nRetryKey !== rk) {
+        l10nRetryKey = rk;
+        try { window.__libEnsureLang(L, function () { render(); }); } catch (e) {}
+      }
+    }
   }
   function insert() {
     var root = document.getElementById("brainRoot");
