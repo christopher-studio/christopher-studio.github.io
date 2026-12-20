@@ -5246,7 +5246,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
       setT('tdPhotoT', ptt);
     }
     var pq=pick(d.digest.photoQuote);
-    if(pq){ setT('tdPhotoQ', '\u201C'+pq[0]+'\u201D \u2014 '+pq[1]); }
+    if(pq){ var qm=pq[2]||{}; setT('tdPhotoQ', '\u201C'+(qm[curLang()]||pq[0])+'\u201D \u2014 '+pq[1]); }
   }
   fillLine();
   var td=document.querySelector('.today');
