@@ -1892,11 +1892,11 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       <div class="rail">
         <button class="rnav" id="prevTrk" type="button" aria-label="Previous track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.5 L8 5.5 L13 10.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="sleeves" id="sleeves" aria-label="Record sleeves — pick a track">
-          <button class="sleeve tone-1 is-active" type="button" data-track="0" aria-label="Track 1 — Chiptune Playful"><span class="s-spine"><i>CHI</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-1-chiptune.webp" alt="" loading="lazy" decoding="async"><span class="s-no">1</span><span class="s-tag">33&#8532;</span></span></button>
-          <button class="sleeve tone-2" type="button" data-track="1" aria-label="Track 2 — Funk Upbeat"><span class="s-spine"><i>FNK</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-2-funk.webp" alt="" loading="lazy" decoding="async"><span class="s-no">2</span><span class="s-tag">33&#8532;</span></span></button>
-          <button class="sleeve tone-3" type="button" data-track="2" aria-label="Track 3 — Wonder Ambient"><span class="s-spine"><i>AMB</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-3-ambient.webp" alt="" loading="lazy" decoding="async"><span class="s-no">3</span><span class="s-tag">33&#8532;</span></span></button>
-          <button class="sleeve tone-4" type="button" data-track="3" aria-label="Track 4 — Cafe Bossa"><span class="s-spine"><i>BOS</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-4-bossa.webp" alt="" loading="lazy" decoding="async"><span class="s-no">4</span><span class="s-tag">33&#8532;</span></span></button>
-          <button class="sleeve tone-5" type="button" data-track="4" aria-label="Track 5 — Orchestral Adventure"><span class="s-spine"><i>ORC</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-5-orchestral.webp" alt="" loading="lazy" decoding="async"><span class="s-no">5</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-1 is-active" type="button" data-track="0" aria-label="Track 1 — Chiptune Playful"><span class="s-spine"><i>CHI</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-1-chiptune.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="s-no">1</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-2" type="button" data-track="1" aria-label="Track 2 — Funk Upbeat"><span class="s-spine"><i>FNK</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-2-funk.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="s-no">2</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-3" type="button" data-track="2" aria-label="Track 3 — Wonder Ambient"><span class="s-spine"><i>AMB</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-3-ambient.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="s-no">3</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-4" type="button" data-track="3" aria-label="Track 4 — Cafe Bossa"><span class="s-spine"><i>BOS</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-4-bossa.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="s-no">4</span><span class="s-tag">33&#8532;</span></span></button>
+          <button class="sleeve tone-5" type="button" data-track="4" aria-label="Track 5 — Orchestral Adventure"><span class="s-spine"><i>ORC</i></span><span class="s-art"><img src="portal-bgm/jackets/jacket-5-orchestral.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="s-no">5</span><span class="s-tag">33&#8532;</span></span></button>
         </div>
         <button class="rnav" id="nextTrk" type="button" aria-label="Next track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5 L8 10.5 L13 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
@@ -2330,8 +2330,8 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     for(var pxi = 0; pxi < sleeveEls.length; pxi++){
       var pimg = sleeveEls[pxi].querySelector(".s-art img");
       if(pimg){
-        if(pimg.complete && pimg.naturalWidth === 0) pimg.style.opacity = "0";
-        else pimg.addEventListener("error", function(){ this.style.opacity = "0"; });
+        if(pimg.complete && pimg.naturalWidth === 0) pimg.style.display = "none";
+        else pimg.addEventListener("error", function(){ this.style.display = "none"; });
       }
     }
     function runPick(i, fromEl){
@@ -2352,11 +2352,18 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       var jx = discR.left + discR.width / 2 - J / 2;
       var jy = discR.top + discR.height / 2 - J / 2 - 4;
       var jk = document.createElement("div");
-      jk.className = "pick-jacket";
+      jk.className = "pick-jacket " + t.tone;
       jk.style.left = srcR.left + "px"; jk.style.top = srcR.top + "px";
       jk.style.width = srcR.width + "px"; jk.style.height = srcR.height + "px";
       var im = document.createElement("img");
-      im.src = t.art; im.alt = "";
+      im.alt = "";
+      /* the art only appears once it has actually loaded; on failure the
+         img removes itself and the tone face underneath is the jacket —
+         a broken-image glyph can never show */
+      im.style.opacity = "0";
+      im.addEventListener("load", function(){ im.style.opacity = "1"; });
+      im.addEventListener("error", function(){ if(im.parentNode) im.parentNode.removeChild(im); });
+      im.src = t.art;
       jk.appendChild(im);
       var D = Math.round(J * 0.94);
       var pd = document.createElement("div");
