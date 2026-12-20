@@ -1417,6 +1417,13 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     } else {
       links.hidden = true;
     }
+    var rptHost = el("libDetailBody");
+    if (rptHost && window.__STUDIO_REPORT_BTN__) {
+      var rw = document.createElement("div");
+      rw.className = "studio-rpt-wrap";
+      rw.innerHTML = window.__STUDIO_REPORT_BTN__("BRAIN", "topic-" + i, t.t || topicText(t, false));
+      rptHost.appendChild(rw);
+    }
     el("libList").hidden = true;
     el("libDetail").hidden = false;
     var sc = el("libScroll");
@@ -3797,6 +3804,10 @@ function geoClassify(title, body, genreCode, idx) {
     }
     if (i < bvLibCount()) {
       html += '<div class="bv-addr"><span>' + esc(L("addrHead")) + '</span><span class="bv-addr-code">#t=' + bvAddrCode(i) + '</span><button type="button" class="bv-addr-btn" id="bvAddrCopy">' + esc(L("addrCopy")) + '</button></div>';
+    }
+    if (window.__STUDIO_REPORT_BTN__) {
+      var rptId = t.nb ? ("nobel-" + t.nb.y + "-" + t.nb.c) : ("topic-" + i);
+      html += '<div class="studio-rpt-wrap">' + window.__STUDIO_REPORT_BTN__("BRAIN", rptId, t.t || topicTitle(i)) + "</div>";
     }
     elFArticle.innerHTML = html;
     var bodyEl = elFArticle.querySelector("#bvBody");
@@ -7323,6 +7334,215 @@ else init();
 })();
 </script>
 <!-- /STUDIO-ACCOUNT-SNIPPET v1.1 -->
+
+<!-- REPORT-SNIPPET v1 (2026-12-19, Ryuichi directive — standing rule in
+     STUDIO-CHROME.md: "全カードに報告・リクエストフォーム"): the per-card
+     Report / Request entry shared across ALL STUDIO pages (portal, BRAIN,
+     PHOTOS / photo-wall, HANDS / signs, NOBEL, COCKTAILS, PAPERS, FILM,
+     medicine-guide, photo-coach, and every future room). Do not remove.
+     New STUDIO pages include this block before </body>, after the
+     LANG-SNIPPET block. New cards are built with the entry from the start.
+
+     Behaviour:
+     - Each card renders one small chip via
+         window.__STUDIO_REPORT_BTN__(surface, cardId, cardTitle)
+       (typically inside the card's detail view / panel, bound to the card
+       being shown). The chip is inline in the card's own flow — never
+       fixed-position — so it cannot overlap other information, and it
+       stays clear of the §3 / §3b reserved chrome bands by construction.
+     - Clicking opens ONE shared Google Form in a new tab with the Card
+       field prefilled as "surface | cardId | cardTitle", so the sender
+       only picks a type (入れてほしい情報 / バグ報告 / アップデート希望 /
+       修正依頼 / その他) and writes the message. Responses land in the
+       form's response inbox, which Ronly reads via the Forms connector.
+     - Form: "STUDIO カード 報告・リクエスト | STUDIO Card Report & Request"
+       formId 14FBjvKMNT4MGUu4bcuGBOZJ_ktzlThkZbmzivccHTDs
+       Card question entry.1596403552 (questionId 5f272f60, verified by a
+       live test submission 2026-12-19).
+     - The chip label follows localStorage "studio-lang" in all 10
+       languages (ja/en/ko/es/fr/zh/zht/pt/de/it) from the snippet's own
+       dictionary, so it works on pages with any of the STUDIO i18n
+       wirings. The Google Form body itself is bilingual ja/en (platform
+       constraint: question text is fixed at authoring time).
+-->
+<style>
+.studio-rpt-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;
+  font-size:11px;line-height:1.3;letter-spacing:.02em;padding:5px 11px;
+  border-radius:999px;border:1px solid rgba(140,140,140,.45);
+  background:rgba(127,127,127,.10);color:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;white-space:nowrap}
+.studio-rpt-btn:hover{background:rgba(127,127,127,.20)}
+.studio-rpt-btn svg{flex:none;display:block}
+.studio-rpt-wrap{margin-top:10px}
+</style>
+<script>
+(function(){
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform';
+  var LBL={ja:'報告・リクエスト',en:'Report / Request',ko:'신고·요청',
+    es:'Reportar / Solicitar',fr:'Signaler / Demander',zh:'报告·请求',
+    zht:'報告·請求',pt:'Reportar / Pedir',de:'Melden / Wünschen',
+    it:'Segnala / Richiedi'};
+  var ICON='<svg width="11" height="12" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 13V1.5M2 2h8l-2.5 3L10 8.5H2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function lang(){try{return localStorage.getItem('studio-lang')||'ja';}catch(e){return 'ja';}}
+  function label(){return LBL[lang()]||LBL.en;}
+  window.__STUDIO_REPORT_URL__=function(surface,id,title){
+    var v=String(surface||'')+' | '+String(id||'')+' | '+String(title||'');
+    return FORM+'?entry.1596403552='+encodeURIComponent(v);};
+  window.__STUDIO_REPORT_BTN__=function(surface,id,title){
+    var v=String(surface||'')+' | '+String(id||'')+' | '+String(title||'');
+    return '<button type="button" class="studio-rpt-btn" data-rpt="'
+      +encodeURIComponent(v)+'" aria-label="'+label()+'">'+ICON
+      +'<span class="rpt-t">'+label()+'</span></button>';};
+  function applyLabels(){
+    var t=label(),bs=document.querySelectorAll('.studio-rpt-btn');
+    for(var i=0;i<bs.length;i++){
+      var s=bs[i].querySelector('.rpt-t'); if(s&&s.textContent!==t)s.textContent=t;
+      if(bs[i].getAttribute('aria-label')!==t)bs[i].setAttribute('aria-label',t);}}
+  window.__STUDIO_REPORT_APPLY__=applyLabels;
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('.studio-rpt-btn'):null;
+    if(!b)return;
+    var v=''; try{v=decodeURIComponent(b.getAttribute('data-rpt')||'');}catch(_){}
+    var parts=v.split(' | ');
+    window.open(window.__STUDIO_REPORT_URL__(parts[0]||'',parts[1]||'',parts.slice(2).join(' | ')),'_blank');});
+  var last=lang();
+  function tick(){var l=lang(); if(l!==last){last=l; applyLabels();}}
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',applyLabels);
+  else applyLabels();
+  window.addEventListener('storage',tick);
+  setInterval(tick,1000);
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){applyLabels();});
+    function watch(){if(document.body)mo.observe(document.body,{childList:true,subtree:true});}
+    if(document.readyState==='loading')
+      document.addEventListener('DOMContentLoaded',watch); else watch();}
+})();
+</script>
+
+
+<!-- PAGE-REPORT v1.5 (2026-12-19 placement spec: in addition to the
+     per-card chips, a page-level Report / Request entry sits next to
+     the STUDIO back button in the top-left cluster). The pill reuses
+     the shared snippet chip (.studio-rpt-btn), so the shared click
+     handler and the 10-language label sync apply as-is. Placement is
+     measured at runtime: 8px right of the rightmost visible left-
+     cluster pill (language / STUDIO back / account when it sits in
+     the top band), re-measured continuously. Collisions are judged on
+     content atoms: if a text-bearing, media or interactive element
+     inside any fixed chrome would be covered, the pill drops to row 2
+     under the back button, and below any open overlay (language menu
+     / account panel) while one is open — so it never overlaps
+     information elements in any state, at any width. When the page
+     auto-hides its chrome, the pill hides with the cluster. -->
+<style>
+#studio-rpt-page{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100002;transition:transform .34s ease,opacity .34s ease}
+html.studio-chrome-hidden #studio-rpt-page{transform:translateY(-72px);opacity:0;pointer-events:none}
+#studio-rpt-page .studio-rpt-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+#studio-rpt-page .studio-rpt-btn:hover{background:rgba(40,40,48,.9)}
+#studio-rpt-page .studio-rpt-btn:active{transform:scale(.96)}
+@media (max-width:559px){#studio-rpt-page .studio-rpt-btn{min-height:38px;padding:7px 11px;font-size:11px}}
+</style>
+<script>
+(function(){
+  var SURFACE='BRAIN', TITLE='BRAIN';
+  var CLUSTER=['studio-lang-btn','studio-back-btn','studio-acct-btn'];
+  var fixedCache=null, cacheAt=0;
+  function rectOf(el){ if(!el) return null; var r=el.getBoundingClientRect(); return (r.width>0&&r.height>0)?r:null; }
+  function inter(a,b){ return a && b && a.left<b.right-1 && b.left<a.right-1 && a.top<b.bottom-1 && b.top<a.bottom-1; }
+  function clusterRight(){
+    var maxR=0, vw=window.innerWidth||0;
+    for(var i=0;i<CLUSTER.length;i++){
+      var c=document.getElementById(CLUSTER[i]); if(!c) continue;
+      var r=c.getBoundingClientRect();
+      if(r.width>0 && r.top<56 && r.left<vw*0.5 && r.right>maxR) maxR=r.right;
+    }
+    return maxR;
+  }
+  function atomsOf(el){
+    var atoms=[];
+    var tag=el.tagName;
+    if(tag==='BUTTON'||tag==='A'||tag==='INPUT'||tag==='IMG'||tag==='SVG'||tag==='CANVAS'||tag==='SELECT'||tag==='TEXTAREA') atoms.push(el);
+    var subs=el.querySelectorAll('button,a,input,img,svg,canvas,select,textarea,[role="button"]');
+    for(var i=0;i<subs.length;i++) atoms.push(subs[i]);
+    try{
+      var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return n.nodeValue && n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+      var n; while(n=tw.nextNode()){ if(n.parentElement && atoms.indexOf(n.parentElement)<0) atoms.push(n.parentElement); }
+    }catch(e){}
+    return atoms;
+  }
+  function collectFixed(){
+    var now=Date.now();
+    if(fixedCache && now-cacheAt<5000) return fixedCache;
+    var out=[], els=document.querySelectorAll('body *');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.id==='studio-rpt-page') continue;
+      if(el.closest && el.closest('#studio-rpt-page')) continue;
+      if(CLUSTER.indexOf(el.id)>=0) continue;
+      if(getComputedStyle(el).position==='fixed') out.push({el:el, atoms:atomsOf(el)});
+    }
+    fixedCache=out; cacheAt=now;
+    return out;
+  }
+  function hits(rect){
+    var out=[], list=collectFixed();
+    for(var i=0;i<list.length;i++){
+      var item=list[i];
+      if(item.el.isConnected===false) continue;
+      var r=rectOf(item.el); if(!r) continue;
+      if(r.width>=window.innerWidth*0.92 && r.height>=window.innerHeight*0.92) continue;
+      if(!inter(r,rect)) continue;
+      var cs=getComputedStyle(item.el);
+      if(cs.visibility==='hidden' || cs.opacity==='0') continue;
+      for(var j=0;j<item.atoms.length;j++){
+        var ar=rectOf(item.atoms[j]);
+        if(ar && inter(ar,rect)){ out.push({el:item.el, rect:r}); break; }
+      }
+    }
+    return out;
+  }
+  function place(){
+    var w=document.getElementById('studio-rpt-page'); if(!w) return;
+    var btn=w.querySelector('.studio-rpt-btn'); if(!btn) return;
+    var m=clusterRight();
+    w.style.top='calc(env(safe-area-inset-top, 0px) + 10px)';
+    if(m) w.style.left='calc(env(safe-area-inset-left, 0px) + '+Math.round(m+8)+'px)';
+    var r=rectOf(btn);
+    if(r && (r.right>window.innerWidth-4 || hits(r).length)){
+      var anchor=document.getElementById('studio-back-btn')||document.getElementById('studio-lang-btn');
+      var ar=rectOf(anchor);
+      var left=ar?Math.round(ar.left):10;
+      w.style.left=left+'px';
+      w.style.top='calc(env(safe-area-inset-top, 0px) + 58px)';
+      for(var k=0;k<5;k++){
+        r=rectOf(btn); if(!r) break;
+        var hs=hits(r); if(!hs.length) break;
+        var push=0;
+        for(var i=0;i<hs.length;i++){ if(hs[i].rect.bottom>push) push=hs[i].rect.bottom; }
+        if(!push) break;
+        w.style.top=(Math.round(push)+8)+'px';
+      }
+    }
+  }
+  function build(){
+    if(!window.__STUDIO_REPORT_BTN__) return false;
+    if(!document.getElementById('studio-rpt-page')){
+      var d=document.createElement('div');
+      d.id='studio-rpt-page';
+      d.innerHTML=window.__STUDIO_REPORT_BTN__(SURFACE,'page',TITLE);
+      document.body.appendChild(d);
+    }
+    place();
+    return true;
+  }
+  var n=0, iv=setInterval(function(){ if(build()||++n>60){ clearInterval(iv); } },150);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ build(); });
+  setInterval(place,250);
+  window.addEventListener('resize',place);
+  document.addEventListener('click',function(){ cacheAt=0; setTimeout(place,50); },true);
+})();
+</script>
 
 </body>
 </html>
