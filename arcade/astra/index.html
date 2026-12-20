@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Astra — 星灯台の見習い</title>
+<style>
+  :root{
+    --ink:#eef1ff; --gold:#ffd94d; --panel:rgba(9,13,32,.86);
+    --panel-line:rgba(150,165,230,.35); --accent:#8fa3ff;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; height:100%; overflow:hidden; background:#070b26;
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif; color:var(--ink); }
+  #app{ position:fixed; inset:0; }
+  canvas.layer{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #cvBlur{ filter:blur(3px) saturate(1.06);
+    -webkit-mask-image:linear-gradient(to bottom,#000 0 19%,transparent 37%,transparent 69%,#000 87% 100%);
+            mask-image:linear-gradient(to bottom,#000 0 19%,transparent 37%,transparent 69%,#000 87% 100%); }
+  #cvSharp{
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0 17%,#000 35%,#000 71%,transparent 89% 100%);
+            mask-image:linear-gradient(to bottom,transparent 0 17%,#000 35%,#000 71%,transparent 89% 100%); }
+  #cvGlow{ mix-blend-mode:screen; pointer-events:none; }
+  #app.flat #cvBlur{ display:none; }
+  #app.flat #cvSharp{ -webkit-mask-image:none; mask-image:none; }
+  #app.flat #cvGlow{ display:none; }
+  #vignette{ position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(2,3,12,.42) 100%); }
+  /* ---------- HUD ---------- */
+  #hud{ position:absolute; top:0; left:0; right:0; padding:10px 10px 0; pointer-events:none;
+    display:flex; flex-direction:column; gap:6px; }
+  #hudTop{ display:flex; align-items:flex-start; gap:8px; }
+  #objective{ flex:1; min-width:0; background:var(--panel); border:1px solid var(--panel-line);
+    border-radius:12px; padding:7px 10px; pointer-events:auto; }
+  #phaseName{ font-size:11px; letter-spacing:.08em; color:var(--gold); }
+  #objectiveText{ font-size:13px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chip{ background:var(--panel); border:1px solid var(--panel-line); border-radius:999px;
+    padding:6px 11px; font-size:13px; color:var(--ink); pointer-events:auto; white-space:nowrap; }
+  button.chip{ cursor:pointer; font-family:inherit; }
+  #coinChip b{ color:var(--gold); font-weight:700; }
+  #seedChip{ align-self:flex-start; display:none; }
+  #simpleChip{ align-self:flex-start; display:none; border-color:#c9a227; color:var(--gold); }
+  /* ---------- Touch controls ---------- */
+  #controls{ position:absolute; left:0; right:0; bottom:0; height:172px; pointer-events:none; }
+  #joy{ position:absolute; left:18px; bottom:26px; width:118px; height:118px; border-radius:50%;
+    border:1.5px solid rgba(160,175,240,.4); background:rgba(10,14,36,.30); pointer-events:auto; }
+  #joyKnob{ position:absolute; left:50%; top:50%; width:52px; height:52px; border-radius:50%;
+    background:rgba(160,175,240,.35); border:1.5px solid rgba(200,210,255,.55);
+    transform:translate(-50%,-50%); }
+  #btns{ position:absolute; right:16px; bottom:30px; display:flex; flex-direction:column; gap:10px; align-items:flex-end; }
+  .abtn{ pointer-events:auto; cursor:pointer; font-family:inherit; color:var(--ink);
+    border:1.5px solid rgba(200,210,255,.5); background:rgba(10,14,36,.55);
+    border-radius:999px; padding:13px 18px; font-size:14px; min-width:104px; }
+  .abtn:active{ background:rgba(70,84,160,.6); }
+  .abtn:disabled{ opacity:.38; }
+  #btnLantern{ min-width:104px; }
+  /* ---------- Panels & modals ---------- */
+  .veil{ position:absolute; inset:0; background:rgba(3,5,16,.45); display:none; }
+  .veil.open{ display:block; }
+  .panel{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:min(92vw,430px); max-height:82vh; overflow:auto; background:var(--panel);
+    border:1px solid var(--panel-line); border-radius:18px; padding:20px 18px; display:none;
+    backdrop-filter:blur(6px); }
+  .panel.open{ display:block; }
+  .panel h2{ margin:0 0 8px; font-size:19px; }
+  .panel h3{ margin:14px 0 6px; font-size:14px; color:var(--gold); }
+  .panel p{ font-size:14px; line-height:1.55; margin:6px 0; }
+  .big{ display:block; width:100%; margin-top:12px; padding:13px; font-size:16px; font-family:inherit;
+    color:#131a38; background:var(--gold); border:none; border-radius:12px; cursor:pointer; font-weight:700; }
+  .ghost{ display:block; width:100%; margin-top:9px; padding:11px; font-size:14px; font-family:inherit;
+    color:var(--ink); background:transparent; border:1px solid var(--panel-line); border-radius:12px; cursor:pointer; }
+  .row{ display:flex; gap:8px; } .row>*{ flex:1; }
+  select,input[type=text]{ width:100%; padding:11px; font-size:15px; font-family:inherit;
+    background:rgba(16,22,52,.9); color:var(--ink); border:1px solid var(--panel-line); border-radius:10px; }
+  details{ border:1px solid var(--panel-line); border-radius:12px; padding:9px 12px; margin-top:10px; }
+  summary{ cursor:pointer; font-size:14px; }
+  /* title */
+  #titlePanel{ text-align:center; background:transparent; border:none; backdrop-filter:none; top:44%; }
+  #titlePanel h1{ font-family:Georgia,"Hiragino Mincho ProN",serif; font-size:56px; margin:0;
+    letter-spacing:.14em; color:#fff; text-shadow:0 0 24px rgba(140,160,255,.8),0 2px 0 #2c3866; }
+  #titlePanel .tag{ font-family:Georgia,"Hiragino Mincho ProN",serif; font-size:14.5px; line-height:1.6;
+    color:#dfe6ff; text-shadow:0 1px 8px rgba(0,0,0,.8); margin:10px 6px 20px; }
+  #titlePanel .big,#titlePanel .ghost{ max-width:280px; margin-left:auto; margin-right:auto; }
+  #titlePanel .ghost{ background:rgba(9,13,32,.6); }
+  /* dialog */
+  #dialogPanel{ top:auto; bottom:196px; transform:translate(-50%,0); }
+  #dialogFrom{ color:var(--gold); font-size:12.5px; letter-spacing:.06em; }
+  /* scope */
+  #scopePanel{ top:auto; bottom:20px; transform:translate(-50%,0); padding:14px 16px; }
+  #hud{ display:none; } #app.playing #hud{ display:flex; }
+  #controls{ display:none; } #app.playing #controls{ display:block; }
+  #scopePanel label{ font-size:12.5px; color:#c6cfF5; display:flex; justify-content:space-between; }
+  #scopePanel input[type=range]{ width:100%; margin:4px 0 10px; accent-color:var(--gold); }
+  #meterWrap{ height:10px; background:rgba(255,255,255,.12); border-radius:99px; overflow:hidden; margin:4px 0 10px; }
+  #meterBar{ height:100%; width:0%; background:linear-gradient(90deg,#5f74c9,var(--gold)); transition:width .12s; }
+  /* naming */
+  .candRow{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .cand{ padding:9px 13px; border-radius:999px; border:1px solid var(--panel-line);
+    background:rgba(24,32,72,.8); color:var(--ink); font-size:14px; cursor:pointer; font-family:inherit; }
+  .cand.sel{ background:var(--gold); color:#131a38; font-weight:700; border-color:var(--gold); }
+  /* result */
+  #resultPanel .kv{ display:flex; justify-content:space-between; font-size:14.5px; padding:5px 0;
+    border-bottom:1px dashed rgba(150,165,230,.25); }
+  #resultPanel .kv b{ color:var(--gold); }
+  #resultStar{ font-family:Georgia,"Hiragino Mincho ProN",serif; font-size:21px; text-align:center; margin:8px 0 2px; }
+  /* chart */
+  .chartItem{ border-bottom:1px dashed rgba(150,165,230,.25); padding:8px 0; }
+  .chartItem .nm{ font-size:16px; }
+  .chartItem .meta{ font-size:12px; color:#b9c3ea; margin-top:2px; }
+  /* toast */
+  #toast{ position:absolute; left:50%; bottom:196px; transform:translateX(-50%);
+    background:rgba(9,13,32,.92); border:1px solid var(--panel-line); color:var(--ink);
+    padding:9px 16px; border-radius:999px; font-size:13.5px; display:none; white-space:nowrap; }
+  #toast.show{ display:block; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas class="layer" id="cvBlur"></canvas>
+  <canvas class="layer" id="cvSharp"></canvas>
+  <canvas class="layer" id="cvGlow"></canvas>
+  <div id="vignette"></div>
+
+  <div id="hud">
+    <div id="hudTop">
+      <div id="objective"><div id="phaseName"></div><div id="objectiveText"></div></div>
+      <div class="chip" id="coinChip"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe98a,#d9a92c);vertical-align:-1px"></span> <b id="coinVal">0</b></div>
+      <button class="chip" id="btnChart" data-i18n="chart">星図帖</button>
+      <button class="chip" id="btnMenu" data-i18n="menu">メニュー</button>
+    </div>
+    <div class="chip" id="seedChip"><span data-i18n="seeds">星の種</span> <b id="seedVal">0 / 3</b></div>
+    <div class="chip" id="simpleChip" data-i18n="simpleView">簡易表示中</div>
+  </div>
+
+  <div id="controls">
+    <div id="joy"><div id="joyKnob"></div></div>
+    <div id="btns">
+      <button class="abtn" id="btnLantern" data-i18n="lantern">ランタン</button>
+      <button class="abtn" id="btnAction" data-i18n="examine">調べる</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div class="veil" id="veil"></div>
+
+  <div class="panel" id="titlePanel">
+    <h1>Astra</h1>
+    <p class="tag" id="tagline"></p>
+    <button class="big" id="btnStart" data-i18n="start">はじめる</button>
+    <button class="ghost" id="btnRules1" data-i18n="rules">あそびかた</button>
+  </div>
+
+  <div class="panel" id="rulesPanel">
+    <h2 data-i18n="rules">あそびかた</h2>
+    <p id="rulesBody" style="white-space:pre-line"></p>
+    <button class="big" id="btnRulesClose" data-i18n="close">閉じる</button>
+  </div>
+
+  <div class="panel" id="dialogPanel">
+    <div id="dialogFrom"></div>
+    <p id="dialogText"></p>
+    <button class="big" id="btnAccept" data-i18n="accept">依頼を受ける</button>
+  </div>
+
+  <div class="panel" id="scopePanel">
+    <h2 style="font-size:16px" data-i18n="scopeTitle">望遠鏡</h2>
+    <label><span data-i18n="azimuth">方角</span><span id="azVal">0°</span></label>
+    <input type="range" id="azSlider" min="0" max="359" value="140">
+    <label><span data-i18n="elevation">高さ</span><span id="altVal">0°</span></label>
+    <input type="range" id="altSlider" min="2" max="88" value="25">
+    <label><span data-i18n="starlight">星の光の近さ</span><span id="meterVal">0%</span></label>
+    <div id="meterWrap"><div id="meterBar"></div></div>
+    <p id="scopeHint" style="font-size:12.5px;color:#b9c3ea;margin:2px 0 6px"></p>
+    <div class="row">
+      <button class="ghost" id="btnScopeClose" data-i18n="close">閉じる</button>
+      <button class="big" id="btnLight" style="margin-top:9px" data-i18n="lightBtn" disabled>灯す</button>
+    </div>
+  </div>
+
+  <div class="panel" id="namingPanel">
+    <h2 data-i18n="namingTitle">この星に名前をつける</h2>
+    <p><span data-i18n="catalog">実在の名前</span>：<b id="namingCatalog"></b>（<span id="namingCon"></span>）</p>
+    <h3 data-i18n="candidates">候補から選ぶ</h3>
+    <div class="candRow" id="candRow"></div>
+    <h3 data-i18n="freeName">自由に名前をつける</h3>
+    <input type="text" id="nameInput" maxlength="24">
+    <button class="big" id="btnNameConfirm" data-i18n="confirm" disabled>この名前にする</button>
+  </div>
+
+  <div class="panel" id="resultPanel">
+    <h2 data-i18n="resultTitle">朝 — 今夜の記録</h2>
+    <div id="resultStar"></div>
+    <p id="resultLit" style="text-align:center;color:#b9c3ea;font-size:12.5px;margin-top:0"></p>
+    <div class="kv"><span data-i18n="coinsEarned">獲得コイン</span><b id="resCoins">0</b></div>
+    <div class="kv"><span data-i18n="balance">所持コイン</span><b id="resBalance">0</b></div>
+    <div class="kv"><span data-i18n="score">スコア</span><b id="resScore">0</b></div>
+    <p id="resScoreNote" style="font-size:12.5px;color:#b9c3ea"></p>
+    <div class="kv"><span data-i18n="progress">星図の進み</span><b id="resProgress">0 / 12</b></div>
+    <button class="big" id="btnNextNight" data-i18n="nextNight">次の夜へ</button>
+  </div>
+
+  <div class="panel" id="chartPanel">
+    <h2 data-i18n="chart">星図帖</h2>
+    <p><span data-i18n="progress">星図の進み</span>：<b id="chartProgress">0 / 12</b></p>
+    <div id="chartList"></div>
+    <button class="big" id="btnChartClose" data-i18n="close">閉じる</button>
+  </div>
+
+  <div class="panel" id="menuPanel">
+    <h2 data-i18n="menu">メニュー</h2>
+    <details open>
+      <summary data-i18n="language">言語</summary>
+      <p><select id="langSel"></select></p>
+    </details>
+    <details>
+      <summary>表示 / Display</summary>
+      <p><select id="renderSel">
+        <option value="auto">Auto</option>
+        <option value="diorama">Diorama (HD2D)</option>
+        <option value="flat">Flat / 簡易</option>
+      </select></p>
+    </details>
+    <button class="ghost" id="btnRules2" data-i18n="rules">あそびかた</button>
+    <button class="big" id="btnMenuClose" data-i18n="close">閉じる</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
