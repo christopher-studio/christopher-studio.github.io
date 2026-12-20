@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宵祓い YOIBARAI</title>
+<style>
+  :root{
+    --ink:#2b2118; --paper:rgba(255,251,244,.82); --paper2:rgba(255,251,244,.62);
+    --vermillion:#c73e2c; --gold:#c9a227; --cyan:#39d5e8;
+    --glass-brd:rgba(255,255,255,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100%;overflow:hidden;background:#1a1210;
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--ink)}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .hidden{display:none !important}
+
+  /* ---------- 共通ガラスパネル ---------- */
+  .glass{background:var(--paper);backdrop-filter:blur(14px) saturate(1.3);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3);
+    border:1px solid var(--glass-brd);border-radius:18px;
+    box-shadow:0 18px 50px rgba(20,8,4,.35), inset 0 1px 0 rgba(255,255,255,.7)}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ---------- タイトル画面 ---------- */
+  #titleScreen{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;z-index:20;pointer-events:none}
+  #titleScreen .panel{pointer-events:auto;text-align:center;padding:34px 64px 30px}
+  #gameTitle{font-size:min(17vw,120px);line-height:1.02;letter-spacing:.12em;
+    color:#fff8ec;font-weight:600;
+    text-shadow:0 2px 0 rgba(120,40,20,.35),0 10px 44px rgba(60,10,0,.55),0 0 90px rgba(255,170,60,.35)}
+  #titleScreen .panel{background:linear-gradient(180deg,rgba(30,16,10,.30),rgba(30,16,10,.12));
+    border:1px solid rgba(255,240,210,.35);border-radius:22px;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    box-shadow:0 24px 60px rgba(20,6,0,.35)}
+  #gameSub{color:#ffe9c4;letter-spacing:.62em;font-size:15px;margin:10px 0 26px;text-indent:.62em}
+  .menuBtn{display:block;width:280px;margin:9px auto;padding:12px 0;font-size:19px;letter-spacing:.28em;
+    color:#fff3da;background:rgba(255,246,228,.10);border:1px solid rgba(255,240,210,.45);
+    border-radius:999px;transition:all .18s ease;text-indent:.28em}
+  .menuBtn:hover,.menuBtn.sel{background:var(--vermillion);color:#fff;border-color:#ffb59d;
+    transform:translateY(-1px);box-shadow:0 10px 26px rgba(160,30,10,.45)}
+  .menuBtn .diffVal{color:var(--gold);font-size:15px;letter-spacing:.1em}
+  .menuBtn:hover .diffVal{color:#ffe9a8}
+  #titleFoot{margin-top:22px;color:rgba(255,240,214,.85);font-size:13px;letter-spacing:.18em}
+  #titleHint{margin-top:6px;color:rgba(255,240,214,.55);font-size:12px;letter-spacing:.14em}
+
+  /* ---------- サブパネル（指南/設定/クレジット/ポーズ） ---------- */
+  .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:40;
+    background:rgba(24,10,6,.38)}
+  .overlay .glass{max-width:min(92vw,560px);max-height:86vh;overflow:auto;padding:30px 38px}
+  .overlay h2{font-size:24px;letter-spacing:.3em;text-align:center;margin-bottom:18px;color:#7c2415}
+  .overlay table{width:100%;border-collapse:collapse;font-size:15px}
+  .overlay td{padding:7px 6px;border-bottom:1px dashed rgba(90,50,20,.25)}
+  .overlay td.k{width:42%;font-weight:600;color:#8a3b1c;white-space:nowrap}
+  .overlay p{font-size:14.5px;line-height:1.9;margin-bottom:10px}
+  .overlay .backBtn{display:block;margin:20px auto 0;padding:10px 42px;font-size:16px;letter-spacing:.24em;
+    background:var(--vermillion);color:#fff;border:none;border-radius:999px;text-indent:.24em}
+  .overlay label.row{display:flex;justify-content:space-between;align-items:center;
+    padding:10px 2px;border-bottom:1px dashed rgba(90,50,20,.25);font-size:15.5px}
+  .overlay select,.overlay input[type=range]{accent-color:var(--vermillion);font-family:inherit;font-size:15px}
+
+  /* ---------- HUD ---------- */
+  #hud{position:absolute;inset:0;z-index:10;pointer-events:none;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+  #bossWrap{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:min(72vw,760px);text-align:center}
+  #bossName{color:#fff6e6;font-size:17px;letter-spacing:.34em;text-indent:.34em;
+    text-shadow:0 2px 10px rgba(40,0,0,.8);margin-bottom:6px}
+  #bossName .sub{font-size:11.5px;letter-spacing:.22em;color:#ffd9a0}
+  #bossBarOuter{height:13px;border-radius:999px;background:rgba(20,6,4,.55);
+    border:1px solid rgba(255,220,170,.55);overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+  #bossBar{height:100%;width:100%;border-radius:999px;
+    background:linear-gradient(90deg,#8e1408,#d63c22 55%,#f0764a);
+    transition:width .18s ease}
+  #bossBarGhost{height:100%;width:100%;margin-top:-13px;border-radius:999px;
+    background:rgba(255,214,150,.5);transition:width .8s ease .25s}
+  #playerWrap{position:absolute;left:30px;bottom:28px;width:min(34vw,320px)}
+  #playerLabel{color:#eafcff;font-size:12.5px;letter-spacing:.26em;margin-bottom:5px;
+    text-shadow:0 1px 8px rgba(0,20,30,.9)}
+  #playerBarOuter{height:11px;border-radius:999px;background:rgba(6,18,24,.55);
+    border:1px solid rgba(180,240,255,.5);overflow:hidden}
+  #playerBar{height:100%;width:100%;border-radius:999px;
+    background:linear-gradient(90deg,#0f7d99,#39d5e8 60%,#a5f2ff);transition:width .15s ease}
+  #playerHpNum{color:#eafcff;font-size:12.5px;margin-top:4px;letter-spacing:.12em;
+    text-shadow:0 1px 8px rgba(0,20,30,.9)}
+  #comboWrap{position:absolute;left:34px;top:34%;text-align:left;opacity:0;transition:opacity .25s}
+  #comboNum{font-size:56px;font-weight:800;color:#fff;
+    text-shadow:0 0 22px rgba(57,213,232,.85),0 3px 0 rgba(10,60,80,.6);line-height:1}
+  #comboLabel{color:#dff8ff;font-size:16px;letter-spacing:.4em;margin-top:2px;
+    text-shadow:0 1px 8px rgba(0,30,40,.8)}
+  #skillsWrap{position:absolute;right:30px;bottom:28px;display:flex;gap:14px;align-items:flex-end}
+  .skill{width:64px;text-align:center}
+  .skill .dia{width:52px;height:52px;margin:0 auto;transform:rotate(45deg);border-radius:12px;
+    background:rgba(16,20,28,.62);border:1.5px solid rgba(255,255,255,.65);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .skill .dia .key{transform:rotate(-45deg);color:#fff;font-size:19px;font-weight:700;z-index:2}
+  .skill .dia .cd{position:absolute;left:0;bottom:0;width:100%;background:rgba(6,8,12,.78);z-index:1}
+  .skill .dia.ready{border-color:var(--cyan);box-shadow:0 0 16px rgba(57,213,232,.55)}
+  .skill .cap{color:#eef6ff;font-size:11px;letter-spacing:.08em;margin-top:7px;
+    text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .skill .charge{color:#ffd76a;font-size:11.5px;font-weight:700;height:14px;
+    text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  #hintBar{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
+    color:#fdf6e3;font-size:13.5px;letter-spacing:.14em;text-align:center;white-space:nowrap;
+    text-shadow:0 1px 10px rgba(20,10,0,.9)}
+  #hintBar b{color:#8feaff}
+  #escHint{position:absolute;right:26px;top:22px;color:rgba(255,246,230,.85);
+    font-size:12px;letter-spacing:.18em;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  #gaugeWrap{position:absolute;right:30px;bottom:140px;width:196px;text-align:right}
+  #gaugeLabel{color:#ffe9ad;font-size:11px;letter-spacing:.3em;margin-bottom:4px;
+    text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  #gaugeOuter{height:8px;border-radius:999px;background:rgba(30,20,4,.55);
+    border:1px solid rgba(255,220,140,.5);overflow:hidden}
+  #gaugeBar{height:100%;width:0%;background:linear-gradient(90deg,#a87b12,#ffd76a,#fff0b8)}
+  #centerMsg{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:44px;letter-spacing:.4em;
+    text-indent:.4em;color:#fff8ea;text-shadow:0 0 30px rgba(255,120,40,.7),0 3px 14px rgba(0,0,0,.6);
+    opacity:0;transition:opacity .3s;white-space:nowrap}
+  #dmgVignette{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .12s;
+    background:radial-gradient(ellipse at center,transparent 52%,rgba(190,10,0,.5) 100%)}
+  #fadeBlack{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s;z-index:30}
+
+  /* ---------- リザルト ---------- */
+  #resultScreen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:25}
+  #resultScreen .glass{padding:38px 58px;text-align:center;min-width:min(90vw,430px)}
+  #resultTitle{font-size:44px;letter-spacing:.34em;text-indent:.34em;color:#7c2415;margin-bottom:6px}
+  #resultSub{font-size:13px;letter-spacing:.3em;color:#9a6a3a;margin-bottom:22px}
+  #resultScreen table{width:100%;border-collapse:collapse;font-size:17px;margin-bottom:24px}
+  #resultScreen td{padding:9px 4px;border-bottom:1px dashed rgba(90,50,20,.25)}
+  #resultScreen td.k{text-align:left;color:#8a3b1c;letter-spacing:.14em}
+  #resultScreen td.v{text-align:right;font-weight:700;font-size:19px}
+  .resultBtns{display:flex;gap:14px;justify-content:center}
+  .resultBtns button{padding:11px 30px;font-size:16px;letter-spacing:.2em;border-radius:999px;
+    border:1px solid #b98a4a;background:#fff8ea;color:#7c4a15}
+  .resultBtns button.primary{background:var(--vermillion);color:#fff;border-color:#e08a76}
+
+  /* ---------- タッチ操作 ---------- */
+  #touchUI{position:absolute;inset:0;z-index:12;pointer-events:none}
+  #stick{position:absolute;left:20px;bottom:20px;width:128px;height:128px;border-radius:50%;
+    background:rgba(14,20,28,.38);border:1.5px solid rgba(255,255,255,.45);pointer-events:auto;touch-action:none}
+  #stickKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;
+    background:rgba(255,250,238,.75);border:1px solid rgba(255,255,255,.8);
+    transform:translate(-50%,-50%);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  #touchBtns{position:absolute;right:0;bottom:0;width:300px;height:230px;pointer-events:none}
+  .tbtn{position:absolute;border-radius:50%;background:rgba(14,20,28,.5);
+    border:1.5px solid rgba(255,255,255,.55);color:#fff;pointer-events:auto;touch-action:none;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;user-select:none;-webkit-user-select:none}
+  .tbtn span{font-size:21px;font-weight:700;z-index:2;line-height:1}
+  .tbtn em{font-style:normal;font-size:9.5px;letter-spacing:.06em;z-index:2;margin-top:2px;color:#cfeeff}
+  .tbtn .tcd{position:absolute;left:0;bottom:0;width:100%;height:0;background:rgba(4,6,10,.72);z-index:1}
+  .tbtn:active{background:rgba(199,62,44,.65)}
+  #btnAtk{right:18px;bottom:18px;width:88px;height:88px}
+  #btnAtk span{font-size:27px}
+  #btnDodge{right:120px;bottom:24px;width:68px;height:68px}
+  #btnDodge span{font-size:15px}
+  #btnQ{right:196px;bottom:128px;width:60px;height:60px}
+  #btnE{right:124px;bottom:138px;width:60px;height:60px}
+  #btnR{right:52px;bottom:128px;width:60px;height:60px}
+  /* タッチ時：HUD をスティック/ボタンと重ならない配置へ */
+  body.touch #skillsWrap,body.touch #hintBar{display:none}
+  body.touch #playerWrap{left:18px;bottom:auto;top:52px;width:180px}
+  body.touch #gaugeWrap{right:22px;bottom:auto;top:52px;width:170px}
+  body.touch #comboWrap{top:44%}
+  /* 横画面の短い縦幅に収める */
+  @media (max-height:500px){
+    #bossWrap{top:10px;width:min(48vw,560px)}
+    #bossName{font-size:14px;margin-bottom:4px}
+    #escHint{top:10px;right:14px}
+    #comboNum{font-size:40px}
+    #titleScreen .panel{padding:16px 40px 14px}
+    #gameTitle{font-size:56px}
+    #gameSub{margin:4px 0 12px;font-size:12px}
+    .menuBtn{width:240px;margin:5px auto;padding:8px 0;font-size:16px}
+    #titleFoot{margin-top:10px}
+    #resultScreen .glass{padding:20px 40px}
+    #resultTitle{font-size:32px}
+    #resultScreen table{font-size:15px;margin-bottom:14px}
+    #toast{bottom:auto;top:64px}
+  }
+  /* 縦持ち案内 */
+  #rotateNotice{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#2a1a2e,#4a2438);color:#ffeedd;text-align:center}
+  #rotateNotice .rotIcon{width:44px;height:70px;margin:0 auto 18px;border:3px solid #ffeedd;border-radius:9px;
+    animation:rotHint 1.8s ease-in-out infinite}
+  @keyframes rotHint{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+  #rotateNotice p{font-size:22px;letter-spacing:.2em}
+  #rotateNotice .rotSub{font-size:13px;opacity:.75;margin-top:8px;letter-spacing:.14em}
+  @media (orientation:portrait){ body.touch #rotateNotice{display:flex} }
+
+  #toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);z-index:15;
+    color:#fff;font-size:15px;letter-spacing:.2em;padding:9px 26px;border-radius:999px;
+    background:rgba(20,14,8,.55);border:1px solid rgba(255,235,200,.4);opacity:0;transition:opacity .3s;
+    pointer-events:none;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="bossWrap">
+    <div id="bossName">日輪の神獣 ハクエイ <span class="sub">SUN-WHEEL GUARDIAN</span></div>
+    <div id="bossBarOuter"><div id="bossBar"></div><div id="bossBarGhost"></div></div>
+  </div>
+  <div id="playerWrap">
+    <div id="playerLabel">祓い手</div>
+    <div id="playerBarOuter"><div id="playerBar"></div></div>
+    <div id="playerHpNum">100 / 100</div>
+  </div>
+  <div id="comboWrap"><div id="comboNum">0</div><div id="comboLabel">連 斬</div></div>
+  <div id="gaugeWrap"><div id="gaugeLabel">霊 力</div>
+    <div id="gaugeOuter"><div id="gaugeBar"></div></div></div>
+  <div id="skillsWrap">
+    <div class="skill" id="skQ"><div class="charge"></div><div class="dia"><div class="cd"></div><div class="key">Q</div></div><div class="cap">見切り</div></div>
+    <div class="skill" id="skE"><div class="charge"></div><div class="dia"><div class="cd"></div><div class="key">E</div></div><div class="cap">疾風斬</div></div>
+    <div class="skill" id="skR"><div class="charge"></div><div class="dia"><div class="cd"></div><div class="key">R</div></div><div class="cap">天祓い</div></div>
+  </div>
+  <div id="hintBar"><b>Q</b> 見切りカウンター　<b>Space</b> 回避　<b>J / クリック</b> 斬撃</div>
+  <div id="escHint">Esc 操作・設定</div>
+  <div id="centerMsg"></div>
+  <div id="dmgVignette"></div>
+</div>
+<div id="toast"></div>
+
+<!-- タイトル -->
+<div id="titleScreen">
+  <div class="panel">
+    <div id="gameTitle">宵祓い</div>
+    <div id="gameSub">Y O I B A R A I</div>
+    <button class="menuBtn sel" id="btnStart">討伐開始</button>
+    <button class="menuBtn" id="btnDiff">難易度　<span class="diffVal" id="diffVal">標準</span></button>
+    <button class="menuBtn" id="btnHelp">操作指南</button>
+    <button class="menuBtn" id="btnSettings">設　定</button>
+    <button class="menuBtn" id="btnCredits">クレジット</button>
+    <div id="titleFoot">Enter 決定　／　↑↓ 選択　／　←→ 難易度変更</div>
+    <div id="titleHint">夕凪の社の水庭に、日輪の神獣が降り立つ。</div>
+  </div>
+</div>
+
+<!-- 操作指南 -->
+<div id="helpPanel" class="overlay hidden"><div class="glass">
+  <h2>操作指南</h2>
+  <table>
+    <tr><td class="k">W A S D</td><td>移動（カメラ基準）</td></tr>
+    <tr><td class="k">J ／ 左クリック</td><td>斬撃（3段コンボ）</td></tr>
+    <tr><td class="k">Space ／ Shift</td><td>回避（無敵時間あり・残像）</td></tr>
+    <tr><td class="k">Q</td><td>見切りカウンター ― 構え中に敵の攻撃を受けると反撃し、ボスを怯ませる。金の輪は構えで打ち返せる</td></tr>
+    <tr><td class="k">E</td><td>疾風斬 ― 高速で斬り抜ける（クールダウン 6秒）</td></tr>
+    <tr><td class="k">R</td><td>天祓い ― 霊力が半分以上で発動する大技</td></tr>
+    <tr><td class="k">マウスドラッグ</td><td>カメラ回転</td></tr>
+    <tr><td class="k">Esc</td><td>ポーズ（操作・設定）</td></tr>
+  </table>
+  <p style="margin-top:14px">神獣の攻撃は光の予兆のあとに来る。赤い円は炎の爆発範囲、金の輪は飛来する戒め。怯んだ神獣は大きな隙を見せる。</p>
+  <button class="backBtn" data-close="helpPanel">戻 る</button>
+</div></div>
+
+<!-- 設定 -->
+<div id="settingsPanel" class="overlay hidden"><div class="glass">
+  <h2>設 定</h2>
+  <label class="row">難易度
+    <select id="setDiff"><option value="easy">易しい</option><option value="normal" selected>標準</option><option value="hard">難しい</option></select></label>
+  <label class="row">効果音量 <input type="range" id="setVol" min="0" max="100" value="60"></label>
+  <label class="row">画質
+    <select id="setQuality"><option value="high" selected>高</option><option value="low">低（軽量）</option></select></label>
+  <label class="row">カメラ感度 <input type="range" id="setCam" min="30" max="160" value="100"></label>
+  <button class="backBtn" data-close="settingsPanel">戻 る</button>
+</div></div>
+
+<!-- クレジット -->
+<div id="creditsPanel" class="overlay hidden"><div class="glass">
+  <h2>クレジット</h2>
+  <p>『宵祓い YOIBARAI』― 夕凪の社に降り立つ日輪の神獣との、一対一の討伐戦。</p>
+  <p>企画・制作： Ronly Studio（プロトタイプ第1スライス）<br>
+     描画： Three.js（MIT License）<br>
+     神獣・祓い手・社はすべてプリミティブ造形によるオリジナルデザイン。</p>
+  <p>本作はインスピレーション元の作品とは別の、独立したオリジナル作品です。</p>
+  <button class="backBtn" data-close="creditsPanel">戻 る</button>
+</div></div>
+
+<!-- ポーズ -->
+<div id="pausePanel" class="overlay hidden"><div class="glass">
+  <h2>操作・設定</h2>
+  <label class="row">効果音量 <input type="range" id="pauseVol" min="0" max="100" value="60"></label>
+  <label class="row">カメラ感度 <input type="range" id="pauseCam" min="30" max="160" value="100"></label>
+  <button class="backBtn" id="btnResume">戦闘に戻る</button>
+  <button class="backBtn" id="btnQuitTitle" style="background:#6b5136">タイトルへ</button>
+</div></div>
+
+<!-- リザルト -->
+<div id="resultScreen" class="hidden"><div class="glass">
+  <div id="resultTitle">討伐達成</div>
+  <div id="resultSub">SUBJUGATION COMPLETE</div>
+  <table>
+    <tr><td class="k">クリアタイム</td><td class="v" id="resTime">0:00.00</td></tr>
+    <tr><td class="k">見切り</td><td class="v" id="resMikiri">0</td></tr>
+    <tr><td class="k">被弾</td><td class="v" id="resHits">0</td></tr>
+    <tr><td class="k">最大連斬</td><td class="v" id="resCombo">0</td></tr>
+  </table>
+  <div class="resultBtns">
+    <button class="primary" id="btnRetry">再挑戦</button>
+    <button id="btnToTitle">タイトルへ</button>
+    <button id="btnExitMap" class="hidden">惑星へ戻る</button>
+  </div>
+</div></div>
+
+<!-- タッチ操作（スマホ横画面・two-thumb） -->
+<div id="touchUI" class="hidden">
+  <div id="stick"><div id="stickKnob"></div></div>
+  <div id="touchBtns">
+    <div class="tbtn" id="btnAtk"><div class="tcd"></div><span>斬</span></div>
+    <div class="tbtn mid" id="btnDodge"><div class="tcd"></div><span>回避</span></div>
+    <div class="tbtn sml" id="btnQ"><div class="tcd"></div><span>Q</span><em>見切り</em></div>
+    <div class="tbtn sml" id="btnE"><div class="tcd"></div><span>E</span><em>疾風</em></div>
+    <div class="tbtn sml" id="btnR"><div class="tcd"></div><span>R</span><em>天祓</em></div>
+  </div>
+</div>
+<div id="rotateNotice"><div class="rotBox">
+  <div class="rotIcon"></div>
+  <p>横にして遊んでね</p><p class="rotSub">この討伐戦は横画面専用です</p>
+</div></div>
+
+<div id="fadeBlack"></div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
