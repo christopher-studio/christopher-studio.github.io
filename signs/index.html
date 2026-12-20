@@ -1742,6 +1742,7 @@ function cardHTML(s, idx){
   h += '</div>';
   if (s.note) h += '<p class="note">'+esc(s.note[0])+(s.note[1]?'<span class="ja" lang="ja">'+esc(s.note[1])+'</span>':'')+'</p>';
   if (s.today) h += '<p class="note">TODAY AROUND THE WORLD — this word is used about '+Number(s.today.perDay).toLocaleString("en-US")+' times a day (estimate: '+esc(s.today.basis)+').<span class="ja" lang="ja">今日も世界で、この言葉は1日に約'+Number(s.today.perDay).toLocaleString("en-US")+'回使われています（推定）。</span></p>';
+  if (window.__STUDIO_REPORT_BTN__) h += '<div class="studio-rpt-wrap">' + window.__STUDIO_REPORT_BTN__('HANDS', s.gloss, s.en) + '</div>';
   h += '</article>';
   return h;
 }
@@ -3797,5 +3798,112 @@ html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-
 })();
 </script>
 <!-- /STUDIO-CHROME-HIDE v1 -->
+<!-- REPORT-SNIPPET v1 (2026-12-19, Ryuichi directive — standing rule in
+     STUDIO-CHROME.md: "全カードに報告・リクエストフォーム"): the per-card
+     Report / Request entry shared across ALL STUDIO pages (portal, BRAIN,
+     PHOTOS / photo-wall, HANDS / signs, NOBEL, COCKTAILS, PAPERS, FILM,
+     medicine-guide, photo-coach, and every future room). Do not remove.
+     New STUDIO pages include this block before </body>, after the
+     LANG-SNIPPET block. New cards are built with the entry from the start.
+
+     Behaviour:
+     - Each card renders one small chip via
+         window.__STUDIO_REPORT_BTN__(surface, cardId, cardTitle)
+       (typically inside the card's detail view / panel, bound to the card
+       being shown). The chip is inline in the card's own flow — never
+       fixed-position — so it cannot overlap other information, and it
+       stays clear of the §3 / §3b reserved chrome bands by construction.
+     - Clicking opens ONE shared Google Form in a new tab with the Card
+       field prefilled as "surface | cardId | cardTitle", so the sender
+       only picks a type (入れてほしい情報 / バグ報告 / アップデート希望 /
+       修正依頼 / その他) and writes the message. Responses land in the
+       form's response inbox, which Ronly reads via the Forms connector.
+     - Form: "STUDIO カード 報告・リクエスト | STUDIO Card Report & Request"
+       formId 14FBjvKMNT4MGUu4bcuGBOZJ_ktzlThkZbmzivccHTDs
+       Card question entry.1596403552 (questionId 5f272f60, verified by a
+       live test submission 2026-12-19).
+     - The chip label follows localStorage "studio-lang" in all 10
+       languages (ja/en/ko/es/fr/zh/zht/pt/de/it) from the snippet's own
+       dictionary, so it works on pages with any of the STUDIO i18n
+       wirings. The Google Form body itself is bilingual ja/en (platform
+       constraint: question text is fixed at authoring time).
+-->
+<style>
+.studio-rpt-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;
+  font-size:11px;line-height:1.3;letter-spacing:.02em;padding:5px 11px;
+  border-radius:999px;border:1px solid rgba(140,140,140,.45);
+  background:rgba(127,127,127,.10);color:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;white-space:nowrap}
+.studio-rpt-btn:hover{background:rgba(127,127,127,.20)}
+.studio-rpt-btn svg{flex:none;display:block}
+.studio-rpt-wrap{margin-top:10px}
+</style>
+<script>
+(function(){
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform';
+  var LBL={ja:'報告・リクエスト',en:'Report / Request',ko:'신고·요청',
+    es:'Reportar / Solicitar',fr:'Signaler / Demander',zh:'报告·请求',
+    zht:'報告·請求',pt:'Reportar / Pedir',de:'Melden / Wünschen',
+    it:'Segnala / Richiedi'};
+  var ICON='<svg width="11" height="12" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 13V1.5M2 2h8l-2.5 3L10 8.5H2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function lang(){try{return localStorage.getItem('studio-lang')||'ja';}catch(e){return 'ja';}}
+  function label(){return LBL[lang()]||LBL.en;}
+  window.__STUDIO_REPORT_URL__=function(surface,id,title){
+    var v=String(surface||'')+' | '+String(id||'')+' | '+String(title||'');
+    return FORM+'?entry.1596403552='+encodeURIComponent(v);};
+  window.__STUDIO_REPORT_BTN__=function(surface,id,title){
+    var v=String(surface||'')+' | '+String(id||'')+' | '+String(title||'');
+    return '<button type="button" class="studio-rpt-btn" data-rpt="'
+      +encodeURIComponent(v)+'" aria-label="'+label()+'">'+ICON
+      +'<span class="rpt-t">'+label()+'</span></button>';};
+  function applyLabels(){
+    var t=label(),bs=document.querySelectorAll('.studio-rpt-btn');
+    for(var i=0;i<bs.length;i++){
+      var s=bs[i].querySelector('.rpt-t'); if(s&&s.textContent!==t)s.textContent=t;
+      if(bs[i].getAttribute('aria-label')!==t)bs[i].setAttribute('aria-label',t);}}
+  window.__STUDIO_REPORT_APPLY__=applyLabels;
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('.studio-rpt-btn'):null;
+    if(!b)return;
+    var v=''; try{v=decodeURIComponent(b.getAttribute('data-rpt')||'');}catch(_){}
+    var parts=v.split(' | ');
+    window.open(window.__STUDIO_REPORT_URL__(parts[0]||'',parts[1]||'',parts.slice(2).join(' | ')),'_blank');});
+  var last=lang();
+  function tick(){var l=lang(); if(l!==last){last=l; applyLabels();}}
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',applyLabels);
+  else applyLabels();
+  window.addEventListener('storage',tick);
+  setInterval(tick,1000);
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){applyLabels();});
+    function watch(){if(document.body)mo.observe(document.body,{childList:true,subtree:true});}
+    if(document.readyState==='loading')
+      document.addEventListener('DOMContentLoaded',watch); else watch();}
+})();
+</script>
+<!-- REPORT-FORM glue (HANDS): the dictionary's first render() runs before
+     the REPORT-SNIPPET below has loaded, so re-render once here - now that
+     __STUDIO_REPORT_BTN__ exists - and patch the sign-of-the-day card,
+     whose refresh function is scoped inside its own block. -->
+<script>
+(function(){
+  try{
+    if(!window.__STUDIO_REPORT_BTN__) return;
+    if(typeof render==='function') render();
+    var tc=document.querySelector('#tsCard .sign');
+    if(tc && !tc.querySelector('.studio-rpt-btn') && typeof SIGNS!=='undefined'){
+      var h2=tc.querySelector('h2'), en=h2?h2.textContent:'', s=null;
+      for(var i=0;i<SIGNS.length;i++){ if(SIGNS[i].en===en){ s=SIGNS[i]; break; } }
+      if(s){
+        var w=document.createElement('div');
+        w.className='studio-rpt-wrap';
+        w.innerHTML=window.__STUDIO_REPORT_BTN__('HANDS', s.gloss, s.en);
+        tc.appendChild(w);
+      }
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
