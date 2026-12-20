@@ -326,6 +326,7 @@ window.__STUDIO_DICT__ = {
 "citedFmt": {"ja":"引用 {n} 件","en":"cited {n} times","ko":"{n}회 인용","es":"citado {n} veces","fr":"cité {n} fois","zh":"被引 {n} 次","zht":"被引 {n} 次","it":"citato {n} volte","pt":"citado {n} vezes","de":"{n}-mal zitiert"},
 "conclusionQ": {"ja":"つまり何が分かったの？","en":"So what did they find?","ko":"결국 무엇이 밝혀졌나요?","es":"¿Y qué descubrieron al final?","fr":"Alors, qu'ont-ils découvert ?","zh":"到底弄明白了什么？","zht":"到底弄明白了什麼？","it":"Insomma, che cosa hanno scoperto?","pt":"E o que eles descobriram, afinal?","de":"Was haben sie also herausgefunden?"},
 "unknownQ": {"ja":"まだ何が分かっていないの？","en":"What is still unknown?","ko":"아직 무엇이 밝혀지지 않았나요?","es":"¿Qué es lo que aún no se sabe?","fr":"Qu'est-ce qu'on ne sait pas encore ?","zh":"还有什么是不知道的？","zht":"還有什麼是不知道的？","it":"Che cosa non si sa ancora?","pt":"O que ainda não se sabe?","de":"Was weiß man noch nicht?"},
+"lensTitle": {"ja":"視点ノート","en":"A lens for reading","ko":"관점 노트","es":"Una lente para leer","fr":"Un angle de lecture","zh":"阅读视角","zht":"閱讀視角","it":"Una lente di lettura","pt":"Uma lente de leitura","de":"Eine Lesebrille"},
 "lvElem": {"ja":"小学生","en":"Kids","ko":"초등학생","es":"Primaria","fr":"École primaire","zh":"小学生","zht":"小學生","it":"Bambini","pt":"Ensino fundamental","de":"Grundschule"},
 "lvElemSub": {"ja":"やさしい言葉で","en":"in plain words","ko":"쉬운 말로","es":"con palabras simples","fr":"en mots simples","zh":"用易懂的话","zht":"用易懂的話","it":"con parole semplici","pt":"em palavras simples","de":"in einfachen Worten"},
 "lvJunior": {"ja":"中学生","en":"Middle school","ko":"중학생","es":"Secundaria","fr":"Collège","zh":"中学生","zht":"中學生","it":"Scuola media","pt":"Ensino médio","de":"Mittelschule"},
@@ -400,6 +401,7 @@ window.__STUDIO_DICT__ = {
     document.head.appendChild(s);
   }
   function detOf(p) { return (window.__PAPERS_DETAILS__ || {})[p.slug] || {}; }
+  function lensOf(p) { var e = (window.__PAPERS_LENS__ || {})[p.slug]; if (!e) return ""; return state.lang === "ja" ? (e.ja || e.en || "") : (e.en || e.ja || ""); }
   var detailsState = "idle";
   function ensureDetails(cb) {
     if (window.__PAPERS_DETAILS__ || detailsState === "failed") { cb(); return; }
@@ -410,7 +412,7 @@ window.__STUDIO_DICT__ = {
     s.onload = function () {
       var s2 = document.createElement("script");
       s2.src = "papers-details-2.js";
-      s2.onload = function () { detailsState = "ready"; cb(); };
+      s2.onload = function () { detailsState = "ready"; if (window.__PAPERS_LENS__) { cb(); return; } var s3 = document.createElement("script"); s3.src = "papers-lens.js"; s3.onload = function () { cb(); }; s3.onerror = function () { cb(); }; document.head.appendChild(s3); };
       s2.onerror = function () { detailsState = "failed"; cb(); };
       document.head.appendChild(s2);
     };
@@ -535,6 +537,7 @@ window.__STUDIO_DICT__ = {
       '<div class="conc"><p class="q">' + esc(T("conclusionQ")) + '</p><p class="a' + (state.lang === "ja" ? " ruby-on" : "") + '">' + jaRich(L.conclusion) + "</p></div>" +
       (L.unknown ? '<div class="conc"><p class="q">' + esc(T("unknownQ")) + '</p><p class="a' + (L.unknownIsJa ? " ruby-on" : "") + '">' + (L.unknownIsJa ? rich(L.unknown) : esc(L.unknown)) + "</p></div>" : "") +
       (L.fb ? '<p class="fb-note">' + esc(T("fbNote")) + "</p>" : "") +
+      (lensOf(p) ? '<h3 class="sec-h">' + esc(T("lensTitle")) + '</h3><div class="abs-text">' + esc(lensOf(p)) + "</div>" : "") +
       '<div class="level-tabs" role="tablist" aria-label="Reading level">' +
         '<button type="button" class="ltab" role="tab" data-level="elem" aria-selected="true">' + esc(T("lvElem")) + "<small>" + esc(T("lvElemSub")) + "</small></button>" +
         '<button type="button" class="ltab" role="tab" data-level="junior" aria-selected="false">' + esc(T("lvJunior")) + "<small>" + esc(T("lvJuniorSub")) + "</small></button>" +
