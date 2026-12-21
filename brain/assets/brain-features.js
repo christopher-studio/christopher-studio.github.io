@@ -123,7 +123,7 @@
   /* ---------------- styles (injected; keeps the index.html diff to two hunks) ---------------- */
   var CSS = [
     ".bf-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 12px 2px;}",
-    ".bf-btn{appearance:none;border:1px solid #26355a;background:#131c30;color:#cdd8ee;font:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer;letter-spacing:.02em}",
+    ".bf-btn{flex:1 1 auto;text-align:center;white-space:nowrap;appearance:none;border:1px solid #26355a;background:#131c30;color:#cdd8ee;font:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer;letter-spacing:.02em}",
     ".bf-btn.on{background:#FFB340;border-color:#FFB340;color:#131313}",
     ".bf-btn:active{transform:scale(.97)}",
     ".bf-overlay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:4}",

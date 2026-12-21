@@ -4138,7 +4138,7 @@ function geoClassify(title, body, genreCode, idx) {
     syncModeControls(mode);
     if (v !== "rings" && v !== "globe" && v !== "stars") hideRingLabels();
     elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : hintForView(v);
-    if (fsOn && !fsIs3D()) exitFS();
+    if (fsOn && !fsEligible()) exitFS();
     refreshFsHint();
     if (mode === "list") { buildList(); return; }
     if (v === "globe") ensureEarthData();
@@ -4231,7 +4231,7 @@ function geoClassify(title, body, genreCode, idx) {
     cam.zoom = nz; camAnim = null;
   }
   /* ---------- swipe fullscreen (2026-12-21, Ryuichi) ----------
-     A fast, vertical-dominant flick on the 3D stage toggles a
+     A fast, vertical-dominant flick on the stage toggles a
      fixed-position fullscreen stage: flick up enters, flick down
      (or the exit button) leaves. Flick vs orbit-drag separation:
      single touch/pen pointer, total duration <= 400 ms, vertical
@@ -4245,12 +4245,16 @@ function geoClassify(title, body, genreCode, idx) {
      (orientation, zoom, selection) lives in module variables and
      the canvas element is never re-created, so entering/leaving
      preserves it exactly; the page scroll position is saved and
-     restored. */
+     restored. Eligible views: brain / globe / stars, plus the
+     rings arrangement (added later the same day at the owner's
+     word; in rings a drag pans, so the same flick signature is
+     what separates a fullscreen flick from a pan). The shelf
+     list stays out. */
   var fsOn = false, fsSavedScroll = 0, fsSavedOverflow = "";
-  function fsIs3D() { var v = viewOf(); return v === "brain" || v === "globe" || v === "stars"; }
+  function fsEligible() { var v = viewOf(); return v === "brain" || v === "globe" || v === "stars" || v === "rings"; }
   function refreshFsHint() {
     if (!elFsHint) return;
-    if (!fsIs3D()) { elFsHint.textContent = ""; elFsHint.style.display = "none"; return; }
+    if (!fsEligible()) { elFsHint.textContent = ""; elFsHint.style.display = "none"; return; }
     elFsHint.style.display = "";
     elFsHint.textContent = fsOn ? L("hintFsExit") : L("hintFs");
   }
@@ -4281,7 +4285,7 @@ function geoClassify(title, body, genreCode, idx) {
     var tr = null;
     elStage.addEventListener("pointerdown", function (ev) {
       if (ev.pointerType !== "touch" && ev.pointerType !== "pen") { tr = null; return; }
-      if (!dataReady || !fsIs3D()) { tr = null; return; }
+      if (!dataReady || !fsEligible()) { tr = null; return; }
       if (elPanel.contains(ev.target)) { tr = null; return; }
       if (elFsExit && elFsExit.contains(ev.target)) { tr = null; return; }
       if (ev.target.closest && ev.target.closest(".bv-label")) { tr = null; return; }
