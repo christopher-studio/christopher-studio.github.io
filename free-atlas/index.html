@@ -12,21 +12,33 @@
 <style>
 :root{
   --bg:#101216; --panel:#15171C; --panel2:#191B21; --line:#2A2D34; --line2:#3A3E47;
-  --bone:#E8E2D4; --dim:#A39C8D; --faint:#6E6A5E; --acc:#7E93A8; --acc-dim:#54687C;
-  --paper:#EDE8DC; --paper-ink:#1B1D21; --paper-dim:#5C594F;
+  --bone:#E8E2D4; --dim:#A39C8D; --faint:#6E6A5E; --acc:#8FA5BA; --acc-dim:#54687C;
+  --paper:#EDE8DC; --paper-ink:#1B1D21; --paper-dim:#5C594F; --paper-line:#C6BFA9;
+  --paper-acc:#3E5A78;
   --serif:Georgia,'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;
   --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   --sans:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  /* paper grain — SVG feTurbulence, baked strength per surface (memo: 3–8%) */
+  --noise-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  --noise-p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--bone);font-family:var(--sans);
-  background-image:radial-gradient(1200px 500px at 50% -80px, rgba(126,147,168,.07), rgba(0,0,0,0) 60%);}
+  background-image:radial-gradient(1200px 500px at 50% -80px, rgba(126,147,168,.07), rgba(0,0,0,0) 60%),
+                   radial-gradient(900px 420px at 85% 108%, rgba(126,147,168,.035), rgba(0,0,0,0) 60%);
+  background-attachment:fixed;}
 .wrap{max-width:880px;margin:0 auto;padding:0 18px 110px}
+::selection{background:rgba(126,147,168,.35)}
+.wrap :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* masthead — clears the fixed top-left cluster band (top:10-50) and keeps
    the top-right BGM disc reserve (top:10-56 / right:12-58) free. */
 .mast{padding-top:calc(78px + env(safe-area-inset-top,0px));max-width:40em}
-.kick{font:600 11px/1.4 var(--mono);letter-spacing:.34em;color:var(--acc)}
+.kick{font:600 11px/1.4 var(--mono);letter-spacing:.34em;color:var(--acc);
+  display:flex;align-items:center;gap:14px}
+.kick::after{content:"";flex:1 1 auto;height:1px;
+  background:linear-gradient(90deg,var(--line2),rgba(58,62,71,0))}
 .mast h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,8.4vw,58px);
   line-height:1.18;margin:12px 0 8px;letter-spacing:.03em}
 .mast .sub{font-family:var(--serif);font-size:clamp(15px,3vw,19px);line-height:1.7;color:var(--bone);margin:0}
@@ -34,8 +46,25 @@ body{margin:0;background:var(--bg);color:var(--bone);font-family:var(--sans);
 .countline{margin:20px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .count-chip{display:inline-block;border:1px solid var(--line2);color:var(--bone);border-radius:999px;
   padding:6px 14px;font:500 12.5px var(--mono);letter-spacing:.08em;background:var(--panel)}
-/* filters — folded by default; the summary carries the current state */
-.filters{margin-top:26px;border:1px solid var(--line);background:var(--panel);border-radius:10px}
+/* the day's receipt — a quiet daily entrance; jumps, never duplicates content */
+.today-link{font:600 11px var(--mono);letter-spacing:.18em;color:var(--acc);background:transparent;
+  border:1px solid var(--line2);border-radius:999px;padding:7px 15px;min-height:36px;cursor:pointer;
+  appearance:none;-webkit-appearance:none;transition:color .18s ease,border-color .18s ease}
+.today-link:hover{color:var(--bone);border-color:var(--acc-dim)}
+/* filters — the reception window: the ONE glass surface (Obsidian gradient +
+   smoked tint). Sticky so the ledger blurs behind it; content never sits on
+   glass. Folded by default; the summary carries the current state. */
+.filters{margin-top:26px;position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:40;
+  border:1px solid rgba(5,6,8,.62);border-radius:12px;
+  background:linear-gradient(180deg,rgba(26,29,36,.76),rgba(14,16,20,.94));
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(232,226,212,.13),inset 0 -1px 0 rgba(0,0,0,.4),0 16px 36px rgba(0,0,0,.4)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .filters{background:linear-gradient(180deg,#1C1F26,#121419)}
+}
+@media (prefers-reduced-transparency: reduce){
+  .filters{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 .filters>summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .filters>summary::-webkit-details-marker{display:none}
 .filters .f-title{font:600 11px var(--mono);letter-spacing:.26em;color:var(--acc)}
@@ -46,15 +75,17 @@ body{margin:0;background:var(--bg);color:var(--bone);font-family:var(--sans);
 .f-row select{min-height:48px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);
   color:var(--bone);font-size:15.5px;font-family:inherit;padding:8px 12px;width:100%}
 /* shelves */
-.shelf{margin-top:52px}
+.shelf{margin-top:60px}
 .shelf-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
-.shelf-head h2{font-family:var(--serif);font-size:clamp(23px,5vw,30px);font-weight:700;margin:0;letter-spacing:.02em}
+.shelf-head h2{font-family:var(--serif);font-size:clamp(23px,5vw,30px);font-weight:700;margin:0;letter-spacing:.01em}
 .shelf-head .cdesc{color:var(--dim);font-size:13.5px;line-height:1.9;margin:8px 0 0;max-width:38em}
 .shelf-head .ccount{font:500 11px var(--mono);letter-spacing:.2em;color:var(--faint);margin-top:8px}
 /* record card */
 .rec{border:1px solid var(--line);background:var(--panel);border-radius:10px;margin-top:16px;
-  padding:18px 18px 14px;animation:fadein .7s ease both}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
+  padding:20px 20px 16px;animation:rise .55s var(--ease-out) both;
+  transition:border-color .3s ease,box-shadow .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.rec.today-hit{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc-dim),0 16px 34px rgba(0,0,0,.35)}
 .rec .r-name{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.4;margin:0}
 .rec .r-prov{color:var(--faint);font-size:12.5px;margin-top:3px;letter-spacing:.04em}
 .price-rows{margin-top:14px;display:grid;gap:8px}
@@ -65,9 +96,12 @@ body{margin:0;background:var(--bg);color:var(--bone);font-family:var(--sans);
 .prow.real{border-left:2px solid var(--acc-dim);padding-left:12px;margin-left:-14px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .tag{font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--acc);border:1px solid var(--line2);
-  border-radius:999px;padding:3px 9px}
+  border-radius:999px;padding:3px 9px;background:transparent;cursor:pointer;
+  appearance:none;-webkit-appearance:none;transition:color .16s ease,border-color .16s ease}
 .region{font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--faint);border:1px solid var(--line);
-  border-radius:999px;padding:3px 9px}
+  border-radius:999px;padding:3px 9px;background:transparent;cursor:pointer;
+  appearance:none;-webkit-appearance:none;transition:color .16s ease,border-color .16s ease}
+.tag:hover,.region:hover{color:var(--bone);border-color:var(--acc-dim)}
 /* folded detail */
 details.fold{margin-top:14px;border-top:1px dashed var(--line)}
 details.fold>summary{cursor:pointer;list-style:none;padding:11px 2px 3px;font:600 11px var(--mono);
@@ -75,19 +109,44 @@ details.fold>summary{cursor:pointer;list-style:none;padding:11px 2px 3px;font:60
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::after{content:"+";float:right;color:var(--faint)}
 details.fold[open ]>summary::after{content:"–"}
-.receipt{margin-top:10px;border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:14px 16px}
+/* the receipt — opaque paper in the dark ledger, grain in the background
+   layer only, torn lower edge. Rows print quietly when the fold opens. */
+.receipt{margin-top:12px;position:relative;background-color:var(--paper);background-image:var(--noise-p);
+  color:var(--paper-ink);border-radius:3px 3px 0 0;padding:16px 18px 13px;
+  box-shadow:0 14px 28px rgba(0,0,0,.42)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;
+  background:conic-gradient(from -45deg at 50% 100%,var(--paper) 90deg,rgba(0,0,0,0) 90deg) 0 0/14px 8px repeat-x}
+.receipt.printing{animation:feed .5s var(--ease-out) both}
+@keyframes feed{from{transform:translateY(-5px)}to{transform:none}}
+.receipt.printing .rrow{animation:printin .4s var(--ease-out) both}
+@keyframes printin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .rrow{display:flex;gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px dashed #2E3138}
+.receipt .rrow{border-bottom:1px dashed var(--paper-line)}
 .rrow .ri{flex:1 1 auto;font-size:13.5px;line-height:1.7;color:var(--dim)}
 .rrow .ra{flex:0 1 auto;font-family:var(--mono);font-size:13px;color:var(--bone);text-align:right}
+.receipt .rrow .ri{color:var(--paper-dim)}
+.receipt .rrow .ra{color:var(--paper-ink)}
 .rrow.total{border-bottom:none;border-top:1px solid var(--line2);margin-top:4px;padding-top:11px}
+.receipt .rrow.total{border-top:1px solid #A79F8B}
 .rrow.total .ri{color:var(--bone);font:600 11px var(--mono);letter-spacing:.22em}
 .rrow.total .ra{color:var(--acc)}
+.receipt .rrow.total .ri{color:var(--paper-ink)}
+.receipt .rrow.total .ra{color:var(--paper-acc)}
 .sect{margin-top:16px}
 .sect .sl{font:600 10.5px var(--mono);letter-spacing:.22em;color:var(--faint);margin-bottom:5px}
 .sect .sb{font-size:14px;line-height:1.95;color:var(--bone)}
 .ai7{display:grid;gap:0}
 .ai7 .rrow .ri{color:var(--faint);font-size:12.5px}
+/* viewpoint seats — switch the seat, read a different receipt. All seats
+   stay in the DOM; switching only hides, never removes. */
+.lens-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+.lens-tab{font:600 10.5px var(--mono);letter-spacing:.1em;color:var(--dim);background:transparent;
+  border:1px solid var(--line2);border-radius:999px;padding:6px 12px;min-height:32px;cursor:pointer;
+  appearance:none;-webkit-appearance:none;transition:color .16s ease,border-color .16s ease,background .16s ease}
+.lens-tab:hover{color:var(--bone)}
+.lens-tab[aria-pressed="true"]{color:var(--bone);border-color:var(--acc-dim);background:var(--panel2)}
 .lens-item{padding:9px 0;border-bottom:1px dashed #2E3138}
+.lens-item[hidden]{display:none}
 .lens-item:last-child{border-bottom:none}
 .lens-item .ls{font:600 11px var(--mono);letter-spacing:.16em;color:var(--acc);margin-bottom:3px}
 .lens-item .lb{font-size:13.5px;line-height:1.9;color:var(--dim)}
@@ -98,8 +157,9 @@ details.fold[open ]>summary::after{content:"–"}
 /* discovery — a pale window in the dark ledger */
 .disc-block{margin-top:26px}
 .disc-head{font:600 11px var(--mono);letter-spacing:.26em;color:var(--acc);margin-bottom:4px}
-.disc-card{background:var(--paper);color:var(--paper-ink);border-radius:6px;margin-top:12px;
-  padding:17px 18px 13px;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:fadein .7s ease both}
+.disc-card{background-color:var(--paper);background-image:var(--noise-p);color:var(--paper-ink);
+  border-radius:6px;margin-top:12px;
+  padding:17px 18px 13px;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:rise .55s var(--ease-out) both}
 .disc-card .d-name{font-family:var(--serif);font-size:18.5px;font-weight:700;margin:0;line-height:1.4}
 .disc-card .d-prov{color:var(--paper-dim);font-size:12px;margin-top:2px}
 .disc-card .d-row{margin-top:11px}
@@ -113,6 +173,12 @@ details.fold[open ]>summary::after{content:"–"}
 .foot{margin-top:64px;border-top:1px solid var(--line);padding-top:18px}
 .foot p{font-size:12.5px;line-height:2;color:var(--faint);max-width:42em;margin:0}
 @media (min-width:760px){ .f-body{grid-template-columns:1fr 1fr 1fr} }
+/* reduced motion — scoped to this page's own surface; STUDIO chrome
+   snippets live outside .wrap and keep their own behaviour. */
+@media (prefers-reduced-motion: reduce){
+  .wrap *,.wrap *::before,.wrap *::after{animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
@@ -122,7 +188,7 @@ details.fold[open ]>summary::after{content:"–"}
     <h1 data-i18n="atlasName">無料図鑑</h1>
     <p class="sub" data-i18n="subtitle">無料の正体は、値段が通貨じゃないだけ。</p>
     <p class="intro" data-i18n="intro">0円の領収書は、別の通貨で発行される。ここには、無料と呼ばれるものの領収書が並ぶ。</p>
-    <div class="countline"><span class="count-chip" id="countChip"></span></div>
+    <div class="countline"><span class="count-chip" id="countChip"></span><button type="button" class="today-link" id="todayLink"></button></div>
   </header>
 
   <details class="filters" id="filtersBox">
@@ -151,6 +217,12 @@ window.__ATLAS_DATA__ = {"ja":{"cats":[{"desc":"試食、チラシ、街頭の�
 var LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
 var state={lang:"ja",cat:"all",region:"all",tag:"all"};
 var extra={}; /* lang -> dataset for non-ja/en, lazy-loaded */
+var RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* the only new visible string of this redesign — the daily entrance label,
+   kept in the template so the content datasets stay untouched. */
+var TODAY_LABEL={ja:"今日の領収書",en:"Today's receipt",ko:"오늘의 영수증",es:"El recibo de hoy",
+  fr:"Le reçu du jour",zh:"今日小票",zht:"今日的收據",pt:"O recibo de hoje",
+  de:"Heutiger Beleg",it:"Lo scontrino di oggi"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function ds(lang){
   if(lang==="ja"||lang==="en") return window.__ATLAS_DATA__[lang];
@@ -169,8 +241,8 @@ function recordHTML(rec,D){
   h+='<div class="prow"><span class="pl">'+esc(ui.priceLabel)+'</span><span class="pv">'+esc(rec.price)+'</span></div>';
   h+='<div class="prow real"><span class="pl">'+esc(ui.realLabel)+'</span><span class="pv">'+esc(rec.real1)+'</span></div>';
   h+='</div>';
-  h+='<div class="tags"><span class="region">'+esc(D.regions[rec.region]||rec.region)+'</span>'+
-     rec.tags.map(function(t){return '<span class="tag">'+esc(D.tags[t]||t)+'</span>';}).join("")+'</div>';
+  h+='<div class="tags"><button type="button" class="region" data-region="'+esc(rec.region)+'">'+esc(D.regions[rec.region]||rec.region)+'</button>'+
+     rec.tags.map(function(t){return '<button type="button" class="tag" data-tag="'+esc(t)+'">'+esc(D.tags[t]||t)+'</button>';}).join("")+'</div>';
   /* receipt fold */
   h+='<details class="fold"><summary>'+esc(ui.receiptTitle)+'</summary>';
   h+='<div class="receipt">';
@@ -191,10 +263,16 @@ function recordHTML(rec,D){
   if(rec.hooks) h+='<div class="sect"><div class="sl">'+esc(ui.hooksLabel)+'</div><div class="sb">'+esc(rec.hooks)+'</div></div>';
   if(rec.reg) h+='<div class="sect"><div class="sl">'+esc(ui.regLabel)+'</div><div class="sb">'+esc(rec.reg)+'</div></div>';
   h+='</details>';
-  /* viewpoints + sources fold */
+  /* viewpoints + sources fold — seats switch in place; nothing is removed */
   h+='<details class="fold"><summary>'+esc(ui.lensLabel)+' / '+esc(ui.sourcesLabel)+'</summary>';
-  Object.keys(rec.lens||{}).forEach(function(seat){
-    h+='<div class="lens-item"><div class="ls">'+esc(D.seats[seat]||seat)+'</div><div class="lb">'+esc(rec.lens[seat])+'</div></div>';
+  var seats=Object.keys(rec.lens||{});
+  if(seats.length>1){
+    h+='<div class="lens-tabs">'+seats.map(function(s){
+      return '<button type="button" class="lens-tab" data-seat="'+esc(s)+'" aria-pressed="false">'+esc(D.seats[s]||s)+'</button>';
+    }).join("")+'</div>';
+  }
+  seats.forEach(function(seat){
+    h+='<div class="lens-item" data-seat="'+esc(seat)+'"><div class="ls">'+esc(D.seats[seat]||seat)+'</div><div class="lb">'+esc(rec.lens[seat])+'</div></div>';
   });
   h+='<div class="sect"><div class="sl">'+esc(ui.sourcesLabel)+'</div>'+srcList(rec.sources)+
      '<div class="checked">'+esc(ui.checkedLabel)+': '+esc(rec.checked)+'</div></div>';
@@ -218,6 +296,7 @@ function discHTML(d,D){
 function render(){
   var D=cur(), ui=D.ui;
   document.documentElement.lang=state.lang==="zht"?"zh-Hant":state.lang;
+  document.getElementById("todayLink").textContent=TODAY_LABEL[state.lang]||TODAY_LABEL.en;
   /* filter chrome */
   document.getElementById("fTitle").textContent=ui.filterTitle;
   document.getElementById("lCat").textContent=ui.filterCat;
@@ -281,6 +360,75 @@ function injectReports(D){
     state.tag=document.getElementById("fTag").value;
     render();
   });
+});
+/* signature motion — when a receipt fold opens, the receipt prints:
+   rows settle one by one (45ms stagger, strong ease-out), total last. */
+document.addEventListener("toggle",function(ev){
+  var d=ev.target;
+  if(!d||!d.classList||!d.classList.contains("fold")) return;
+  var rc=d.querySelector(".receipt");
+  if(!rc) return;
+  if(d.open&&!RM){
+    rc.classList.remove("printing");
+    void rc.offsetWidth;
+    rc.querySelectorAll(".rrow").forEach(function(r,i){ r.style.animationDelay=(i*45)+"ms"; });
+    rc.classList.add("printing");
+  } else if(!d.open){
+    rc.classList.remove("printing");
+  }
+},true);
+/* wandering: currency tags and regions jump the shelf; seats switch views */
+function jumpToShelves(){
+  var el=document.getElementById("filtersBox");
+  var y=el.getBoundingClientRect().top+window.scrollY-70;
+  window.scrollTo({top:y,behavior:RM?"auto":"smooth"});
+}
+document.getElementById("shelves").addEventListener("click",function(ev){
+  var t=ev.target;
+  if(!t||!t.closest) return;
+  var lt=t.closest(".lens-tab");
+  if(lt){
+    var fold=lt.closest("details.fold");
+    var was=lt.getAttribute("aria-pressed")==="true";
+    fold.querySelectorAll(".lens-tab").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    fold.querySelectorAll(".lens-item").forEach(function(it){
+      it.hidden=!was&&it.getAttribute("data-seat")!==lt.getAttribute("data-seat");
+    });
+    if(!was) lt.setAttribute("aria-pressed","true");
+    return;
+  }
+  var tg=t.closest("button.tag");
+  if(tg){
+    var tag=tg.getAttribute("data-tag");
+    state.tag=state.tag===tag?"all":tag;
+    render(); jumpToShelves();
+    return;
+  }
+  var rg=t.closest("button.region");
+  if(rg){
+    var region=rg.getAttribute("data-region");
+    state.region=state.region===region?"all":region;
+    render(); jumpToShelves();
+  }
+});
+/* the day's receipt — one record per date, reached by a jump, never copied */
+document.getElementById("todayLink").addEventListener("click",function(){
+  var recs=window.__ATLAS_DATA__.en.records;
+  var now=new Date();
+  var seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+  var rec=recs[seed%recs.length];
+  state.cat="all"; state.region="all"; state.tag="all";
+  render();
+  var el=document.getElementById("rec-"+rec.id);
+  if(!el) return;
+  el.classList.add("today-hit");
+  var y=el.getBoundingClientRect().top+window.scrollY-76;
+  window.scrollTo({top:y,behavior:RM?"auto":"smooth"});
+  var fold=el.querySelector("details.fold");
+  if(fold&&!fold.open){
+    var sum=fold.querySelector("summary");
+    if(sum) sum.click();
+  }
 });
 function loadLang(lang,cb){
   if(lang==="ja"||lang==="en"||extra[lang]){ cb(); return; }
