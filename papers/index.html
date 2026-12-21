@@ -165,6 +165,10 @@ ruby rt{font-size:.52em;letter-spacing:.01em}
   display:inline-flex;align-items:center;min-height:48px;padding:11px 22px;margin-top:14px;
   background:var(--blue);color:#fff;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;
 }
+.src-link:active{transform:scale(.97)}
+.limited-note{font-size:13px;color:var(--red);line-height:1.8;margin-top:10px;font-weight:600}
+.fb-note{font-size:13px;color:var(--blue);line-height:1.8;margin-top:10px;font-weight:600}
+
 /* lens round 2 (2026-12-21): rebuttal / author lenses — folded by default */
 .lens2{margin-top:14px;border:1.4px solid rgba(34,48,74,.25);border-radius:10px;background:rgba(34,48,74,.045)}
 .lens2>summary{
@@ -178,9 +182,41 @@ ruby rt{font-size:.52em;letter-spacing:.01em}
 .lens2 .lens2-body.ruby-on{line-height:2.3}
 .lens2 .lens2-src{margin-top:10px;font-size:12.5px;line-height:1.7;color:#5A6B8C}
 .lens2 .lens2-src a{color:var(--blue);font-weight:700}
-.src-link:active{transform:scale(.97)}
-.limited-note{font-size:13px;color:var(--red);line-height:1.8;margin-top:10px;font-weight:600}
-.fb-note{font-size:13px;color:var(--blue);line-height:1.8;margin-top:10px;font-weight:600}
+/* review apply 2026-12-21 (R-01..R-10): 10-second version, evidence, compare, listen, paths, weekly, unknowns */
+.tensec{margin:0 0 14px;border:1.6px solid var(--blue);border-radius:10px;background:rgba(34,48,74,.06);padding:14px 16px}
+.tensec .ts-h{font-family:Georgia,'Hiragino Mincho ProN',serif;font-weight:700;font-size:16.5px;color:var(--ink);margin:0 0 8px}
+.tensec p{margin:0 0 6px;font-size:14.5px;line-height:1.9;color:#33415C}
+.tensec p:last-child{margin-bottom:0}
+.tensec b{color:var(--ink)}
+.tensec.ruby-on p{line-height:2.3}
+.evbox{margin:0 0 14px;border:1.4px solid rgba(34,48,74,.25);border-radius:10px;padding:12px 16px;background:rgba(34,48,74,.03)}
+.evbox .ev-h{font-weight:700;font-size:14px;color:var(--ink);margin:0 0 8px}
+.evrow{display:flex;gap:10px;font-size:13.5px;line-height:1.7;color:#33415C;padding:3px 0;border-top:1px dashed rgba(34,48,74,.18)}
+.evrow:first-of-type{border-top:none}
+.evrow .ev-k{flex:none;width:38%;font-weight:600}
+.evrow .ev-v{flex:1}
+.ev-dots{letter-spacing:2px;color:var(--blue)}
+.noreb{margin-top:10px;font-size:13.5px;line-height:1.8;color:#5A6B8C}
+.listen-row{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.listen-note{font-size:12.5px;line-height:1.7;color:#5A6B8C;margin:0 0 14px}
+.cmp-wrap{margin:0 0 14px}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cmp-col{border:1.4px solid rgba(34,48,74,.25);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.9;color:#33415C}
+.cmp-col h4{margin:0 0 8px;font-size:13px;color:var(--ink)}
+.cmp-col.ruby-on{line-height:2.3}
+@media (max-width:560px){.cmp-grid{grid-template-columns:1fr}}
+.r2-sec{margin:26px 0 0;border:1.4px solid rgba(34,48,74,.25);border-radius:12px;background:rgba(34,48,74,.03)}
+.r2-sec>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:10px;padding:12px 16px;font-family:Georgia,'Hiragino Mincho ProN',serif;font-size:17px;font-weight:700;color:var(--ink)}
+.r2-sec>summary::-webkit-details-marker{display:none}
+.r2-sec>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);flex:none}
+.r2-sec[open]>summary::after{transform:rotate(225deg)}
+.r2-sec .r2-body{padding:2px 16px 16px}
+.r2-sub{font-size:13.5px;line-height:1.8;color:#5A6B8C;margin:0 0 12px}
+.r2-item{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px dashed rgba(34,48,74,.18);padding:10px 2px;cursor:pointer;font-size:14.5px;line-height:1.85;color:#33415C}
+.r2-item .r2-t{display:block;font-weight:700;color:var(--ink);font-size:15px}
+.r2-locked{font-size:14px;line-height:1.8;color:#5A6B8C;padding:10px 2px;border-top:1px dashed rgba(34,48,74,.18)}
+.r2-prog{font-size:12.5px;color:var(--blue);font-weight:700}
+.r2-weekly-card{border:1.6px solid var(--blue);border-radius:10px;padding:14px 16px;background:rgba(34,48,74,.05)}
 /* request */
 .req-card{
   margin-top:44px;background:var(--paper);border:2px solid var(--edge);border-radius:14px;
@@ -289,6 +325,19 @@ ruby rt{font-size:.52em;letter-spacing:.01em}
       </div>
     </section>
 
+
+    <details class="r2-sec" id="r2-weekly-sec">
+      <summary><span data-i18n="r2WeeklyTitle" data-i18n-full>今週の1本</span></summary>
+      <div class="r2-body" id="r2-weekly"></div>
+    </details>
+    <details class="r2-sec" id="r2-paths-sec">
+      <summary><span data-i18n="r2PathsTitle" data-i18n-full>テーマの道筋 — 5本セットの読み順</span></summary>
+      <div class="r2-body"><p class="r2-sub" data-i18n="r2PathsSub" data-i18n-full>1つの道筋の5本を読み終えると、次の道筋が開きます。読んだ記録はこの端末にだけ残ります。</p><div id="r2-paths"></div></div>
+    </details>
+    <details class="r2-sec" id="r2-unknowns-sec">
+      <summary><span data-i18n="r2UnknownTitle" data-i18n-full>まだ誰も知らないこと</span></summary>
+      <div class="r2-body"><p class="r2-sub" data-i18n="r2UnknownSub" data-i18n-full>各論文の「まだ分からないこと」を、分野ごとに集めました。答えより先に、問いを読んでみてください。</p><div id="r2-unknowns"></div></div>
+    </details>
     <p class="foot-note" data-i18n="footNote" data-i18n-full>やさしい要約は、元の論文の要旨（研究のまとめ）と内容をもとに作っています。要旨の文章が公開データベースに収録されている論文では、各論文ページに原文の要旨も一緒に表示します。くわしく確かめたいときは、「元の論文を読む」リンクからどうぞ。要旨が公開されていない論文の要約は、タイトルと書誌情報をもとにした「限定版」であることを、その論文ページに明記します。</p>
   </div>
 
@@ -300,6 +349,7 @@ ruby rt{font-size:.52em;letter-spacing:.01em}
 
 </div>
 <script src="papers-data.js"></script>
+<script src="papers-review.js"></script>
 <script>
 /* STUDIO R — page dictionary for the global language switcher (LANG-SNIPPET v1).
    The room's UI chrome follows the studio language, and so do the paper
@@ -349,9 +399,6 @@ window.__STUDIO_DICT__ = {
 "conclusionQ": {"ja":"つまり何が分かったの？","en":"So what did they find?","ko":"결국 무엇이 밝혀졌나요?","es":"¿Y qué descubrieron al final?","fr":"Alors, qu'ont-ils découvert ?","zh":"到底弄明白了什么？","zht":"到底弄明白了什麼？","it":"Insomma, che cosa hanno scoperto?","pt":"E o que eles descobriram, afinal?","de":"Was haben sie also herausgefunden?"},
 "unknownQ": {"ja":"まだ何が分かっていないの？","en":"What is still unknown?","ko":"아직 무엇이 밝혀지지 않았나요?","es":"¿Qué es lo que aún no se sabe?","fr":"Qu'est-ce qu'on ne sait pas encore ?","zh":"还有什么是不知道的？","zht":"還有什麼是不知道的？","it":"Che cosa non si sa ancora?","pt":"O que ainda não se sabe?","de":"Was weiß man noch nicht?"},
 "lensTitle": {"ja":"視点ノート","en":"A lens for reading","ko":"관점 노트","es":"Una lente para leer","fr":"Un angle de lecture","zh":"阅读视角","zht":"閱讀視角","it":"Una lente di lettura","pt":"Uma lente de leitura","de":"Eine Lesebrille"},
-"rebuttalTitle": {"ja":"反論の視点 — 後から何と言われたか","en":"The rebuttal lens — what later critics said","ko":"반론의 관점 — 후대 연구는 뭐라고 했나","es":"La lente de la réplica — qué dijeron los críticos después","fr":"L'angle de la réfutation — ce que les critiques ont dit ensuite","zh":"反驳视角——后来的研究怎么说","zht":"反駁視角——後來的研究怎麼說","it":"La lente della confutazione — cosa dissero i critici dopo","pt":"A lente da refutação — o que os críticos disseram depois","de":"Die Widerlegungs-Linse — was spätere Kritiker sagten"},
-"authorTitle": {"ja":"著者の本音の視点 — 論文に書けない話","en":"The author's real story — what the paper can't say","ko":"저자의 속마음 — 논문에 쓸 수 없는 이야기","es":"La historia real del autor — lo que el artículo no puede contar","fr":"La vraie histoire de l'auteur — ce que l'article ne peut pas dire","zh":"作者的心里话——论文里写不出的故事","zht":"作者的心裡話——論文裡寫不出的故事","it":"La storia vera dell'autore — ciò che l'articolo non può dire","pt":"A história real do autor — o que o artigo não pode contar","de":"Die wahre Geschichte des Autors — was in der Arbeit nicht stehen kann"},
-"lensSrcLabel": {"ja":"出典","en":"Source","ko":"출처","es":"Fuente","fr":"Source","zh":"来源","zht":"來源","it":"Fonte","pt":"Fonte","de":"Quelle"},
 "lvElem": {"ja":"小学生","en":"Kids","ko":"초등학생","es":"Primaria","fr":"École primaire","zh":"小学生","zht":"小學生","it":"Bambini","pt":"Ensino fundamental","de":"Grundschule"},
 "lvElemSub": {"ja":"やさしい言葉で","en":"in plain words","ko":"쉬운 말로","es":"con palabras simples","fr":"en mots simples","zh":"用易懂的话","zht":"用易懂的話","it":"con parole semplici","pt":"em palavras simples","de":"in einfachen Worten"},
 "lvJunior": {"ja":"中学生","en":"Middle school","ko":"중학생","es":"Secundaria","fr":"Collège","zh":"中学生","zht":"中學生","it":"Scuola media","pt":"Ensino médio","de":"Mittelschule"},
@@ -376,10 +423,10 @@ window.__STUDIO_DICT__ = {
 "reqIdPh": {"ja":"例：10.1038/… や https://arxiv.org/abs/…","en":"e.g. 10.1038/… or https://arxiv.org/abs/…","ko":"예: 10.1038/… 또는 https://arxiv.org/abs/…","es":"ej.: 10.1038/… o https://arxiv.org/abs/…","fr":"ex. : 10.1038/… ou https://arxiv.org/abs/…","zh":"例：10.1038/… 或 https://arxiv.org/abs/…","zht":"例：10.1038/… 或 https://arxiv.org/abs/…","it":"es.: 10.1038/… o https://arxiv.org/abs/…","pt":"ex.: 10.1038/… ou https://arxiv.org/abs/…","de":"z. B. 10.1038/… oder https://arxiv.org/abs/…"},
 "reqAdd": {"ja":"リクエスト中リストに入れる","en":"Add to my requests","ko":"요청 목록에 넣기","es":"Añadir a mis pedidos","fr":"Ajouter à mes demandes","zh":"加入请求列表","zht":"加入請求列表","it":"Aggiungi alle mie richieste","pt":"Adicionar aos meus pedidos","de":"Auf meine Wunschliste"},
 "reqListTitle": {"ja":"リクエスト中","en":"Your requests","ko":"요청 중","es":"Tus pedidos","fr":"Tes demandes","zh":"请求中","zht":"請求中","it":"Le tue richieste","pt":"Seus pedidos","de":"Deine Wünsche"},
-"reqSendText": {"ja":"このページからは自動で送信できません。代わりに、下のリクエスト文をコピーして、Claudeとのチャットに貼って送ってください。届いたリクエストは、やさしい要約を作る順番の先頭に入ります。要約が追加されると、次にこのページが更新されたときに「読めるようになりました」と表示されます。","en":"This page cannot send anything by itself. Instead, copy the request text below and paste it into your chat with Claude. Requests that arrive go to the front of the queue for new plain summaries. When a summary is added, this page will show “Ready to read” for it the next time it is updated.","ko":"이 페이지에서는 자동으로 보낼 수 없습니다. 대신 아래 요청 문장을 복사해서 Claude와의 채팅에 붙여 넣어 보내 주세요. 도착한 요청은 쉬운 요약을 만드는 순서의 맨 앞에 들어갑니다. 요약이 추가되면, 이 페이지가 다음에 업데이트될 때 '읽을 수 있게 되었습니다'라고 표시됩니다.","es":"Esta página no puede enviar nada por sí sola. En su lugar, copia el texto de pedido de abajo y pégalo en tu chat con Claude. Los pedidos que llegan pasan al frente de la fila de nuevos resúmenes sencillos. Cuando se añada un resumen, esta página mostrará «Ya puedes leerlo» la próxima vez que se actualice.","fr":"Cette page ne peut rien envoyer toute seule. À la place, copie le texte de demande ci-dessous et colle-le dans ta conversation avec Claude. Les demandes reçues passent en tête de la file des nouveaux résumés simples. Quand un résumé est ajouté, cette page affichera « Prêt à lire » à sa prochaine mise à jour.","zh":"这个页面无法自动发送。请把下面的请求文字复制下来，粘贴到与 Claude 的聊天中发送。收到的请求会排到新易懂摘要制作顺序的最前面。摘要添加后，这个页面下次更新时就会显示「可以读了」。","zht":"這個頁面無法自動傳送。請把下面的請求文字複製下來，貼上到與 Claude 的聊天中傳送。收到的請求會排到新易懂摘要製作順序的最前面。摘要新增後，這個頁面下次更新時就會顯示「可以讀了」。","it":"Questa pagina non può inviare nulla da sola. Copia invece il testo di richiesta qui sotto e incollalo nella tua chat con Claude. Le richieste che arrivano passano in testa alla fila dei nuovi riassunti semplici. Quando un riassunto viene aggiunto, questa pagina mostrerà «Pronto da leggere» per quell'articolo la prossima volta che verrà aggiornata.","pt":"Esta página não consegue enviar nada sozinha. Em vez disso, copie o texto do pedido abaixo e cole na sua conversa com o Claude. Os pedidos que chegam vão para a frente da fila de novos resumos simples. Quando um resumo for adicionado, esta página mostrará «Pronto para ler» na próxima atualização.","de":"Diese Seite kann nichts von selbst senden. Kopiere stattdessen den Wunschtext unten und füge ihn in deinen Chat mit Claude ein. Eingehende Wünsche kommen an den Anfang der Warteschlange für neue einfache Zusammenfassungen. Sobald eine Zusammenfassung da ist, zeigt diese Seite bei der nächsten Aktualisierung „Bereit zum Lesen“."},
+"reqSendText": {"ja":"送り方：下の文をコピーして、Claudeとのチャットに貼るだけです。状態（受付・作成中・読めるようになった）はこのリストで追えます。","en":"How to send: just copy the text below and paste it into your chat with Claude. You can follow the status (received, being written, ready to read) in this list.","ko":"보내는 법: 아래 문장을 복사해서 Claude와의 채팅에 붙여 넣기만 하면 됩니다. 상태(접수·작성 중·읽을 수 있게 됨)는 이 목록에서 확인할 수 있습니다.","es":"Cómo enviarlo: copia el texto de abajo y pégalo en tu chat con Claude. Puedes seguir el estado (recibido, en preparación, listo para leer) en esta lista.","fr":"Pour envoyer : copie le texte ci-dessous et colle-le dans ta conversation avec Claude. Tu peux suivre l'état (reçu, en cours d'écriture, prêt à lire) dans cette liste.","zh":"发送方法：把下面的文字复制下来，粘贴到与 Claude 的聊天里即可。状态（已受理、制作中、可以读了）可以在这个列表里查看。","zht":"傳送方法：把下面的文字複製下來，貼上到與 Claude 的聊天裡即可。狀態（已受理、製作中、可以讀了）可以在這個列表裡查看。","it":"Come inviare: copia il testo qui sotto e incollalo nella tua chat con Claude. Puoi seguire lo stato (ricevuto, in preparazione, pronto da leggere) in questa lista.","pt":"Como enviar: copie o texto abaixo e cole na sua conversa com o Claude. Você pode acompanhar o estado (recebido, sendo escrito, pronto para ler) nesta lista.","de":"So geht's: Kopiere den Text unten und füge ihn in deinen Chat mit Claude ein. Den Stand (eingegangen, wird geschrieben, bereit zum Lesen) siehst du in dieser Liste."},
 "reqMsgLabel": {"ja":"Claudeへのリクエスト文","en":"Request text for Claude","ko":"Claude에게 보낼 요청 문장","es":"Texto del pedido para Claude","fr":"Texte de la demande pour Claude","zh":"给 Claude 的请求文字","zht":"給 Claude 的請求文字","it":"Testo della richiesta per Claude","pt":"Texto do pedido para o Claude","de":"Wunschtext für Claude"},
 "reqCopy": {"ja":"リクエスト文をコピーする","en":"Copy the request text","ko":"요청 문장 복사하기","es":"Copiar el texto del pedido","fr":"Copier le texte de la demande","zh":"复制请求文字","zht":"複製請求文字","it":"Copia il testo della richiesta","pt":"Copiar o texto do pedido","de":"Wunschtext kopieren"},
-"reqSessionNote": {"ja":"リクエスト中リストは、このページを開いている間のものです。ページを閉じると消えるので、コピーしたリクエスト文は先に送っておいてください。","en":"Your request list lives only while this page is open. It disappears when you close the page, so send the copied request text first.","ko":"요청 목록은 이 페이지를 여는 동안만 있습니다. 페이지를 닫으면 사라지니, 복사한 요청 문장을 먼저 보내 주세요.","es":"Tu lista de pedidos vive solo mientras esta página está abierta. Desaparece al cerrarla, así que envía primero el texto copiado.","fr":"Ta liste de demandes ne vit que tant que cette page est ouverte. Elle disparaît quand tu la fermes, alors envoie d'abord le texte copié.","zh":"请求列表只在这个页面打开期间存在。关闭页面就会消失，所以请先把复制的请求文字发出去。","zht":"請求列表只在這個頁面開啟期間存在。關閉頁面就會消失，所以請先把複製的請求文字發出去。","it":"La tua lista di richieste esiste solo mentre questa pagina è aperta. Sparisce quando chiudi la pagina, quindi invia prima il testo della richiesta copiato.","pt":"Sua lista de pedidos vive só enquanto esta página está aberta. Ela some ao fechar a página, então envie primeiro o texto copiado.","de":"Deine Wunschliste lebt nur, solange diese Seite offen ist. Sie verschwindet beim Schließen — sende den kopierten Wunschtext also zuerst."},
+"reqSessionNote": {"ja":"リクエスト中リストはこの端末に保存されます。ページを閉じても残り、状態は上のリストで追えます。","en":"Your request list is saved on this device. It stays even after you close the page, and you can follow each status in the list above.","ko":"요청 목록은 이 기기에 저장됩니다. 페이지를 닫아도 남고, 상태는 위 목록에서 확인할 수 있습니다.","es":"Tu lista de pedidos se guarda en este dispositivo. Queda aunque cierres la página, y puedes seguir cada estado en la lista de arriba.","fr":"Ta liste de demandes est enregistrée sur cet appareil. Elle reste même si tu fermes la page, et tu peux suivre chaque état dans la liste ci-dessus.","zh":"请求列表保存在这台设备上。关闭页面也不会消失，状态可以在上面的列表里查看。","zht":"請求列表保存在這台裝置上。關閉頁面也不會消失，狀態可以在上面的列表裡查看。","it":"La tua lista di richieste è salvata su questo dispositivo. Resta anche se chiudi la pagina, e puoi seguire ogni stato nella lista sopra.","pt":"Sua lista de pedidos fica salva neste aparelho. Ela permanece mesmo ao fechar a página, e você pode acompanhar cada estado na lista acima.","de":"Deine Wunschliste wird auf diesem Gerät gespeichert. Sie bleibt auch nach dem Schließen der Seite, und den Stand siehst du in der Liste oben."},
 "reqReady": {"ja":"読めるようになりました","en":"Ready to read","ko":"읽을 수 있게 되었습니다","es":"Ya puedes leerlo","fr":"Prêt à lire","zh":"可以读了","zht":"可以讀了","it":"Pronto da leggere","pt":"Pronto para ler","de":"Bereit zum Lesen"},
 "reqPending": {"ja":"リクエスト中","en":"Requested","ko":"요청 중","es":"Pedido","fr":"Demandé","zh":"请求中","zht":"請求中","it":"Richiesto","pt":"Pedido","de":"Gewünscht"},
 "reqAdded": {"ja":"リクエスト中リストに入りました","en":"Added to your requests","ko":"요청 목록에 넣었습니다","es":"Añadido a tus pedidos","fr":"Ajouté à tes demandes","zh":"已加入请求列表","zht":"已加入請求列表","it":"Aggiunto alle tue richieste","pt":"Adicionado aos seus pedidos","de":"Auf die Wunschliste gesetzt"},
@@ -388,7 +435,40 @@ window.__STUDIO_DICT__ = {
 "copied": {"ja":"コピーしました。Claudeとのチャットに貼って送ってください","en":"Copied. Paste it into your chat with Claude and send it.","ko":"복사했습니다. Claude와의 채팅에 붙여 넣어 보내 주세요.","es":"Copiado. Pégalo en tu chat con Claude y envíalo.","fr":"Copié. Colle-le dans ta conversation avec Claude et envoie-le.","zh":"已复制。请粘贴到与 Claude 的聊天中发送。","zht":"已複製。請貼上到與 Claude 的聊天中傳送。","it":"Copiato. Incollalo nella tua chat con Claude e invialo.","pt":"Copiado. Cole na sua conversa com o Claude e envie.","de":"Kopiert. Füge ihn in deinen Chat mit Claude ein und sende ihn."},
 "copyFail": {"ja":"コピーできませんでした。上の文を選んでコピーしてください","en":"Copying failed. Please select the text above and copy it.","ko":"복사에 실패했습니다. 위 문장을 선택해서 복사해 주세요.","es":"No se pudo copiar. Selecciona el texto de arriba y cópialo.","fr":"La copie a échoué. Sélectionne le texte ci-dessus et copie-le.","zh":"复制失败。请选中上面的文字进行复制。","zht":"複製失敗。請選中上面的文字進行復制。","it":"Copia non riuscita. Seleziona il testo qui sopra e copialo.","pt":"A cópia falhou. Selecione o texto acima e copie.","de":"Kopieren fehlgeschlagen. Bitte den Text oben auswählen und kopieren."},
 "footNote": {"ja":"やさしい要約は、元の論文の要旨（研究のまとめ）と内容をもとに作っています。要旨の文章が公開データベースに収録されている論文では、各論文ページに原文の要旨も一緒に表示します。くわしく確かめたいときは、「元の論文を読む」リンクからどうぞ。要旨が公開されていない論文の要約は、タイトルと書誌情報をもとにした「限定版」であることを、その論文ページに明記します。","en":"The plain summaries are written from each paper's abstract and contents. When a paper's abstract is stored in the public databases, the original abstract is shown on the paper's page too. For exact details, follow the “Read the original” link. When a paper has no published abstract, its summary is a limited edition based on the title and bibliographic record — and the paper's page says so.","ko":"쉬운 요약은 원래 논문의 초록(연구 요약)과 내용을 바탕으로 만들었습니다. 초록이 공개 데이터베이스에 수록된 논문은 각 논문 페이지에 원문 초록도 함께 표시합니다. 자세히 확인하고 싶을 때는 '원래 논문 읽기' 링크를 이용해 주세요. 초록이 공개되지 않은 논문의 요약은 제목과 서지 정보를 바탕으로 한 '한정판'이며, 그 논문 페이지에 명기합니다.","es":"Los resúmenes sencillos se escriben a partir del resumen y el contenido de cada artículo. Cuando el resumen de un artículo está guardado en las bases de datos públicas, el resumen original también se muestra en su página. Para los detalles exactos, sigue el enlace «Leer el original». Cuando un artículo no tiene resumen publicado, su resumen es una edición limitada basada en el título y los datos bibliográficos, y su página lo dice.","fr":"Les résumés simples sont écrits à partir du résumé et du contenu de chaque article. Quand le résumé d'un article est conservé dans les bases publiques, le résumé original est aussi affiché sur sa page. Pour les détails exacts, suis le lien « Lire l'original ». Quand un article n'a pas de résumé publié, son résumé est une édition limitée fondée sur le titre et la notice bibliographique — et sa page le dit.","zh":"易懂摘要是根据每篇论文的摘要和内容编写的。摘要收录在公开数据库中的论文，其页面上也会同时显示原文摘要。想仔细核对时，请使用「阅读原文」链接。没有公开摘要的论文，其摘要是根据标题和书目信息编写的「限定版」，论文页面上会注明。","zht":"易懂摘要是根據每篇論文的摘要和內容編寫的。摘要收錄在公開資料庫中的論文，其頁面上也會同時顯示原文摘要。想仔細核對時，請使用「閱讀原文」連結。沒有公開摘要的論文，其摘要是根據標題和書目資訊編寫的「限定版」，論文頁面上會註明。","it":"I riassunti semplici sono scritti a partire dal riassunto e dal contenuto di ogni articolo. Quando il riassunto di un articolo è conservato nelle banche dati pubbliche, sulla sua pagina viene mostrato anche il riassunto originale. Per i dettagli esatti, segui il link «Leggi l'originale». Quando un articolo non ha un riassunto pubblicato, il suo riassunto semplice è un'edizione limitata basata sul titolo e sui dati bibliografici — e la pagina dell'articolo lo dice.","pt":"Os resumos simples são escritos a partir do resumo e do conteúdo de cada artigo. Quando o resumo de um artigo está guardado nas bases públicas, o resumo original também aparece na página dele. Para detalhes exatos, use o link «Ler o original». Quando um artigo não tem resumo publicado, seu resumo é uma edição limitada baseada no título e nos dados bibliográficos — e a página dele diz isso.","de":"Die einfachen Zusammenfassungen entstehen aus Zusammenfassung und Inhalt jeder Arbeit. Ist die Zusammenfassung einer Arbeit in den öffentlichen Datenbanken gespeichert, steht das Original ebenfalls auf ihrer Seite. Für genaue Details folge dem Link „Original lesen“. Hat eine Arbeit keine veröffentlichte Zusammenfassung, ist ihre Fassung eine begrenzte Ausgabe auf Grundlage von Titel und bibliografischen Daten — und ihre Seite sagt das auch."},
-"backList": {"ja":"一覧へもどる","en":"Back to the shelf","ko":"목록으로 돌아가기","es":"Volver a la lista","fr":"Retour à la liste","zh":"回到列表","zht":"回到列表","it":"Torna allo scaffale","pt":"Voltar à lista","de":"Zurück zur Liste"}
+"backList": {"ja":"一覧へもどる","en":"Back to the shelf","ko":"목록으로 돌아가기","es":"Volver a la lista","fr":"Retour à la liste","zh":"回到列表","zht":"回到列表","it":"Torna allo scaffale","pt":"Voltar à lista","de":"Zurück zur Liste"},
+"rebuttalTitle": {"ja":"反論の視点 — 後から何と言われたか","en":"The rebuttal lens — what later critics said","ko":"반론의 관점 — 후대 연구는 뭐라고 했나","es":"La lente de la réplica — qué dijeron los críticos después","fr":"L'angle de la réfutation — ce que les critiques ont dit ensuite","zh":"反驳视角——后来的研究怎么说","zht":"反駁視角——後來的研究怎麼說","it":"La lente della confutazione — cosa dissero i critici dopo","pt":"A lente da refutação — o que os críticos disseram depois","de":"Die Widerlegungs-Linse — was spätere Kritiker sagten"},
+"authorTitle": {"ja":"著者の本音の視点 — 論文に書けない話","en":"The author's real story — what the paper can't say","ko":"저자의 속마음 — 논문에 쓸 수 없는 이야기","es":"La historia real del autor — lo que el artículo no puede contar","fr":"La vraie histoire de l'auteur — ce que l'article ne peut pas dire","zh":"作者的心里话——论文里写不出的故事","zht":"作者的心裡話——論文裡寫不出的故事","it":"La storia vera dell'autore — ciò che l'articolo non può dire","pt":"A história real do autor — o que o artigo não pode contar","de":"Die wahre Geschichte des Autors — was in der Arbeit nicht stehen kann"},
+"lensSrcLabel": {"ja":"出典","en":"Source","ko":"출처","es":"Fuente","fr":"Source","zh":"来源","zht":"來源","it":"Fonte","pt":"Fonte","de":"Quelle"},
+"r2TenSec": {"ja":"10秒版 — 先に結論","en":"The 10-second version — the answer first","ko":"10초 버전 — 결론 먼저","es":"La versión de 10 segundos — primero la conclusión","fr":"La version 10 secondes — la réponse d'abord","zh":"10秒版——先看结论","zht":"10秒版——先看結論","it":"La versione da 10 secondi — prima la conclusione","pt":"A versão de 10 segundos — primeiro a conclusão","de":"Die 10-Sekunden-Version — erst das Ergebnis"},
+"r2Found": {"ja":"分かったこと","en":"What we learned","ko":"알게 된 것","es":"Lo que se descubrió","fr":"Ce qu'on a appris","zh":"弄明白的事","zht":"弄明白的事","it":"Cosa si è scoperto","pt":"O que se descobriu","de":"Was man herausfand"},
+"r2NotYet": {"ja":"まだ分からないこと","en":"What we don't know yet","ko":"아직 모르는 것","es":"Lo que aún no se sabe","fr":"Ce qu'on ne sait pas encore","zh":"还不知道的事","zht":"還不知道的事","it":"Cosa non si sa ancora","pt":"O que ainda não se sabe","de":"Was man noch nicht weiß"},
+"r2NoUnknown": {"ja":"この論文の「まだ分からないこと」は、まだ書かれていません。","en":"The 'still unknown' part has not been written for this paper yet.","ko":"이 논문의 '아직 모르는 것'은 아직 쓰이지 않았습니다.","es":"La parte de «lo que aún no se sabe» de este artículo aún no está escrita.","fr":"La partie « ce qu'on ne sait pas encore » de cet article n'est pas encore écrite.","zh":"这篇论文的「还不知道的事」还没有写出来。","zht":"這篇論文的「還不知道的事」還沒有寫出來。","it":"La parte «cosa non si sa ancora» di questo articolo non è ancora stata scritta.","pt":"A parte «o que ainda não se sabe» deste artigo ainda não foi escrita.","de":"Der Teil „Was man noch nicht weiß“ ist für diese Arbeit noch nicht geschrieben."},
+"r2EvTitle": {"ja":"証拠の強さ","en":"How strong is the evidence?","ko":"증거의 강함","es":"¿Qué tan fuerte es la evidencia?","fr":"La preuve est-elle solide ?","zh":"证据有多强","zht":"證據有多強","it":"Quanto è forte la prova?","pt":"Quão forte é a evidência?","de":"Wie stark ist der Beleg?"},
+"r2EvField": {"ja":"分野","en":"Field","ko":"분야","es":"Campo","fr":"Domaine","zh":"领域","zht":"領域","it":"Campo","pt":"Área","de":"Gebiet"},
+"r2EvCited": {"ja":"ほかの論文に引用された回数","en":"Times cited by other papers","ko":"다른 논문에 인용된 횟수","es":"Veces citado por otros artículos","fr":"Fois cité par d'autres articles","zh":"被其他论文引用的次数","zht":"被其他論文引用的次數","it":"Volte citato da altri articoli","pt":"Vezes citado por outros artigos","de":"Wie oft von anderen Arbeiten zitiert"},
+"r2EvSample": {"ja":"対象の数","en":"Number of subjects studied","ko":"대상 수","es":"Número de sujetos estudiados","fr":"Nombre de sujets étudiés","zh":"研究对象数量","zht":"研究對象數量","it":"Numero di soggetti studiati","pt":"Número de sujeitos estudados","de":"Zahl der Untersuchten"},
+"r2EvNone": {"ja":"情報なし","en":"No information","ko":"정보 없음","es":"Sin información","fr":"Aucune information","zh":"没有信息","zht":"沒有資訊","it":"Nessuna informazione","pt":"Sem informação","de":"Keine Angabe"},
+"r2EvFollow": {"ja":"追試・反論の記録","en":"Follow-up checks and rebuttals on record","ko":"추시·반론 기록","es":"Comprobaciones posteriores y réplicas registradas","fr":"Vérifications ultérieures et réfutations connues","zh":"后续验证与反驳记录","zht":"後續驗證與反駁記錄","it":"Verifiche successive e confutazioni note","pt":"Verificações posteriores e refutações registradas","de":"Spätere Prüfungen und Widerlegungen aktenkundig"},
+"r2EvFollowYes": {"ja":"あります（下の「反論の視点」へ）","en":"Yes — see the rebuttal lens below","ko":"있습니다 (아래 반론의 관점으로)","es":"Sí — mira la lente de la réplica más abajo","fr":"Oui — voir l'angle de la réfutation plus bas","zh":"有（见下方「反驳视角」）","zht":"有（見下方「反駁視角」）","it":"Sì — vedi la lente della confutazione sotto","pt":"Sim — veja a lente da refutação abaixo","de":"Ja — siehe die Widerlegungs-Linse unten"},
+"r2EvFollowNo": {"ja":"まだありません — まだ検証が少ない論文です","en":"None yet — this paper has had little follow-up checking","ko":"아직 없습니다 — 아직 검증이 적은 논문입니다","es":"Aún no — este artículo ha tenido pocas comprobaciones posteriores","fr":"Pas encore — cet article a eu peu de vérifications ultérieures","zh":"还没有——这是一篇后续验证还很少的论文","zht":"還沒有——這是一篇後續驗證還很少的論文","it":"Non ancora — questo articolo ha avuto poche verifiche successive","pt":"Ainda não — este artigo teve poucas verificações posteriores","de":"Noch keine — diese Arbeit wurde bisher wenig nachgeprüft"},
+"r2EvNobel": {"ja":"ノーベル賞につながる研究です","en":"Research linked to a Nobel Prize","ko":"노벨상과 이어지는 연구입니다","es":"Investigación ligada a un Premio Nobel","fr":"Recherche liée à un prix Nobel","zh":"与诺贝尔奖相关的研究","zht":"與諾貝爾獎相關的研究","it":"Ricerca legata a un Premio Nobel","pt":"Pesquisa ligada a um Prêmio Nobel","de":"Forschung mit Nobelpreis-Bezug"},
+"r2UnknownTitle": {"ja":"まだ誰も知らないこと","en":"Things nobody knows yet","ko":"아직 아무도 모르는 것","es":"Cosas que nadie sabe todavía","fr":"Ce que personne ne sait encore","zh":"还没有人知道的事","zht":"還沒有人知道的事","it":"Cose che nessuno sa ancora","pt":"Coisas que ninguém sabe ainda","de":"Dinge, die noch niemand weiß"},
+"r2UnknownSub": {"ja":"各論文の「まだ分からないこと」を、分野ごとに集めました。答えより先に、問いを読んでみてください。","en":"The 'still unknown' part of every paper, gathered by field. Try reading the questions before the answers.","ko":"각 논문의 '아직 모르는 것'을 분야별로 모았습니다. 답보다 먼저 질문을 읽어 보세요.","es":"La parte de «lo que aún no se sabe» de cada artículo, reunida por campo. Prueba a leer las preguntas antes que las respuestas.","fr":"La partie « ce qu'on ne sait pas encore » de chaque article, réunie par domaine. Essaie de lire les questions avant les réponses.","zh":"把每篇论文的「还不知道的事」按领域收集起来。试着先读问题，再读答案。","zht":"把每篇論文的「還不知道的事」按領域收集起來。試著先讀問題，再讀答案。","it":"La parte «cosa non si sa ancora» di ogni articolo, raccolta per campo. Prova a leggere le domande prima delle risposte.","pt":"A parte «o que ainda não se sabe» de cada artigo, reunida por área. Tente ler as perguntas antes das respostas.","de":"Der Teil „Was man noch nicht weiß“ jeder Arbeit, nach Gebiet gesammelt. Lies ruhig zuerst die Fragen, dann die Antworten."},
+"r2Compare": {"ja":"見比べモード（やさしい版と通常版）","en":"Compare mode (easy vs. standard)","ko":"비교 모드 (쉬운 판과 보통 판)","es":"Modo comparación (versión fácil y normal)","fr":"Mode comparaison (version facile et normale)","zh":"对比模式（易懂版与普通版）","zht":"對比模式（易懂版與普通版）","it":"Modalità confronto (versione facile e normale)","pt":"Modo comparar (versão fácil e normal)","de":"Vergleichsmodus (einfach vs. normal)"},
+"r2Easy": {"ja":"やさしい版","en":"Easy version","ko":"쉬운 판","es":"Versión fácil","fr":"Version facile","zh":"易懂版","zht":"易懂版","it":"Versione facile","pt":"Versão fácil","de":"Einfache Version"},
+"r2Normal": {"ja":"通常版","en":"Standard version","ko":"보통 판","es":"Versión normal","fr":"Version normale","zh":"普通版","zht":"普通版","it":"Versione normale","pt":"Versão normal","de":"Normale Version"},
+"r2PathsTitle": {"ja":"テーマの道筋 — 5本セットの読み順","en":"Reading paths — sets of five, in order","ko":"주제의 길 — 5편 세트 읽는 순서","es":"Rutas de lectura — grupos de cinco, en orden","fr":"Parcours de lecture — séries de cinq, dans l'ordre","zh":"主题之路——五篇一组的阅读顺序","zht":"主題之路——五篇一組的閱讀順序","it":"Percorsi di lettura — gruppi di cinque, in ordine","pt":"Caminhos de leitura — grupos de cinco, em ordem","de":"Lesepfade — Fünfergruppen, der Reihe nach"},
+"r2PathsSub": {"ja":"1つの道筋の5本を読み終えると、次の道筋が開きます。読んだ記録はこの端末にだけ残ります。","en":"Finish all five papers in one path and the next path opens. Your reading record stays on this device only.","ko":"한 길의 5편을 다 읽으면 다음 길이 열립니다. 읽은 기록은 이 기기에만 남습니다.","es":"Termina los cinco artículos de una ruta y se abre la siguiente. Tu registro de lectura queda solo en este dispositivo.","fr":"Termine les cinq articles d'un parcours et le suivant s'ouvre. Ton historique de lecture reste sur cet appareil seulement.","zh":"读完一条路的五篇，下一条路就会打开。阅读记录只留在这台设备上。","zht":"讀完一條路的五篇，下一條路就會打開。閱讀記錄只留在這台裝置上。","it":"Finisci i cinque articoli di un percorso e si apre il successivo. Il registro delle letture resta solo su questo dispositivo.","pt":"Termine os cinco artigos de um caminho e o próximo se abre. Seu registro de leitura fica só neste aparelho.","de":"Beende alle fünf Arbeiten eines Pfades, und der nächste öffnet sich. Deine Leseliste bleibt nur auf diesem Gerät."},
+"r2PathDone": {"ja":"読み終えました","en":"Finished","ko":"다 읽었습니다","es":"Terminado","fr":"Terminé","zh":"已读完","zht":"已讀完","it":"Finito","pt":"Terminado","de":"Fertig gelesen"},
+"r2PathLocked": {"ja":"前の道筋を読み終えると開きます","en":"Opens when you finish the path before it","ko":"앞의 길을 다 읽으면 열립니다","es":"Se abre al terminar la ruta anterior","fr":"S'ouvre quand le parcours précédent est terminé","zh":"读完前一条路后打开","zht":"讀完前一條路後打開","it":"Si apre quando finisci il percorso precedente","pt":"Abre ao terminar o caminho anterior","de":"Öffnet sich, wenn der Pfad davor fertig ist"},
+"r2WeeklyTitle": {"ja":"今週の1本","en":"Paper of the week","ko":"이번 주의 한 편","es":"El artículo de la semana","fr":"L'article de la semaine","zh":"本周的一篇","zht":"本週的一篇","it":"L'articolo della settimana","pt":"O artigo da semana","de":"Die Arbeit der Woche"},
+"r2WeeklyWhy": {"ja":"選んだ理由","en":"Why this one","ko":"고른 이유","es":"Por qué este","fr":"Pourquoi celui-ci","zh":"选择它的理由","zht":"選擇它的理由","it":"Perché proprio questo","pt":"Por que este","de":"Warum gerade diese"},
+"r2Listen": {"ja":"音声で聴く（10秒版＋短い朗読）","en":"Listen (10-second version + a short reading)","ko":"소리로 듣기 (10초 버전 + 짧은 낭독)","es":"Escuchar (versión de 10 segundos + lectura corta)","fr":"Écouter (version 10 secondes + courte lecture)","zh":"用声音听（10秒版＋短朗读）","zht":"用聲音聽（10秒版＋短朗讀）","it":"Ascolta (versione da 10 secondi + lettura breve)","pt":"Ouvir (versão de 10 segundos + leitura curta)","de":"Anhören (10-Sekunden-Version + kurze Lesung)"},
+"r2ListenStop": {"ja":"止める","en":"Stop","ko":"멈추기","es":"Detener","fr":"Arrêter","zh":"停止","zht":"停止","it":"Ferma","pt":"Parar","de":"Stopp"},
+"r2ListenNote": {"ja":"読み上げはこの端末の音声機能を使います。終わると、同じ分野の次の論文の10秒版へ自動で続きます（最大3本）。","en":"Reading uses this device's speech voice. When it ends, it continues automatically to the 10-second version of the next paper in the same field (up to 3 papers).","ko":"낭독은 이 기기의 음성 기능을 사용합니다. 끝나면 같은 분야의 다음 논문 10초 버전으로 자동 이어집니다 (최대 3편).","es":"La lectura usa la voz de este dispositivo. Al terminar, continúa automáticamente con la versión de 10 segundos del siguiente artículo del mismo campo (hasta 3 artículos).","fr":"La lecture utilise la voix de cet appareil. À la fin, elle continue automatiquement avec la version 10 secondes de l'article suivant du même domaine (jusqu'à 3 articles).","zh":"朗读使用这台设备的语音功能。结束后会自动接着播放同一领域下一篇论文的10秒版（最多3篇）。","zht":"朗讀使用這台裝置的語音功能。結束後會自動接著播放同一領域下一篇論文的10秒版（最多3篇）。","it":"La lettura usa la voce di questo dispositivo. Alla fine continua automaticamente con la versione da 10 secondi dell'articolo successivo dello stesso campo (fino a 3 articoli).","pt":"A leitura usa a voz deste aparelho. Ao terminar, continua automaticamente para a versão de 10 segundos do próximo artigo da mesma área (até 3 artigos).","de":"Die Lesung nutzt die Stimme dieses Geräts. Danach geht es automatisch mit der 10-Sekunden-Version der nächsten Arbeit desselben Gebiets weiter (bis zu 3 Arbeiten)."},
+"r2ReqReceived": {"ja":"受付","en":"Received","ko":"접수","es":"Recibido","fr":"Reçu","zh":"已受理","zht":"已受理","it":"Ricevuto","pt":"Recebido","de":"Eingegangen"},
+"r2ReqWorking": {"ja":"作成中","en":"Being written","ko":"작성 중","es":"En preparación","fr":"En cours d'écriture","zh":"制作中","zht":"製作中","it":"In preparazione","pt":"Sendo escrito","de":"Wird geschrieben"},
+"r2ReqHowto": {"ja":"送り方：下の文をコピーして、Claudeとのチャットに貼るだけです。状態（受付・作成中・読めるようになった）はこのリストで追えます。","en":"How to send: just copy the text below and paste it into your chat with Claude. You can follow the status (received, being written, ready to read) in this list.","ko":"보내는 법: 아래 문장을 복사해서 Claude와의 채팅에 붙여 넣기만 하면 됩니다. 상태(접수·작성 중·읽을 수 있게 됨)는 이 목록에서 확인할 수 있습니다.","es":"Cómo enviarlo: copia el texto de abajo y pégalo en tu chat con Claude. Puedes seguir el estado (recibido, en preparación, listo para leer) en esta lista.","fr":"Pour envoyer : copie le texte ci-dessous et colle-le dans ta conversation avec Claude. Tu peux suivre l'état (reçu, en cours d'écriture, prêt à lire) dans cette liste.","zh":"发送方法：把下面的文字复制下来，粘贴到与 Claude 的聊天里即可。状态（已受理、制作中、可以读了）可以在这个列表里查看。","zht":"傳送方法：把下面的文字複製下來，貼上到與 Claude 的聊天裡即可。狀態（已受理、製作中、可以讀了）可以在這個列表裡查看。","it":"Come inviare: copia il testo qui sotto e incollalo nella tua chat con Claude. Puoi seguire lo stato (ricevuto, in preparazione, pronto da leggere) in questa lista.","pt":"Como enviar: copie o texto abaixo e cole na sua conversa com o Claude. Você pode acompanhar o estado (recebido, sendo escrito, pronto para ler) nesta lista.","de":"So geht's: Kopiere den Text unten und füge ihn in deinen Chat mit Claude ein. Den Stand (eingegangen, wird geschrieben, bereit zum Lesen) siehst du in dieser Liste."}
 };
 </script>
 <script>
@@ -442,7 +522,13 @@ window.__STUDIO_DICT__ = {
     });
     return h;
   }
-  var detailsState = "idle";
+  function noRebuttalHTML(p) {
+    var L = lens2Of(p, "rebuttal");
+    if (L && L.text) return "";
+    return '<p class="noreb">' + esc(T("r2EvFollow")) + ": " + esc(T("r2EvFollowNo")) + "</p>";
+  }
+  var _lens2cb = null;
+  function cbLens2() { if (_lens2cb) { var f = _lens2cb; _lens2cb = null; f(); } }
   function loadLens2() {
     if (window.__PAPERS_LENSES2__) { cbLens2(); return; }
     var s4 = document.createElement("script");
@@ -451,8 +537,7 @@ window.__STUDIO_DICT__ = {
     s4.onerror = function () { cbLens2(); };
     document.head.appendChild(s4);
   }
-  var _lens2cb = null;
-  function cbLens2() { if (_lens2cb) { var f = _lens2cb; _lens2cb = null; f(); } }
+  var detailsState = "idle";
   function ensureDetails(cb) { _lens2cb = cb; ensureDetailsInner(cb); }
   function ensureDetailsInner(cb) {
     if (window.__PAPERS_DETAILS__ || detailsState === "failed") { cb(); return; }
@@ -585,17 +670,22 @@ window.__STUDIO_DICT__ = {
       "<h2>" + esc(L.title) + "</h2>" +
       (L.title !== p.title ? '<p class="orig">' + esc(p.title) + "</p>" : "") +
       '<p class="meta">' + esc(metaLine(p)) + "</p>" +
+      tenSecHTML(p, L) +
+      listenHTML() +
+      evHTML(p) +
       '<div class="conc"><p class="q">' + esc(T("conclusionQ")) + '</p><p class="a' + (state.lang === "ja" ? " ruby-on" : "") + '">' + jaRich(L.conclusion) + "</p></div>" +
       (L.unknown ? '<div class="conc"><p class="q">' + esc(T("unknownQ")) + '</p><p class="a' + (L.unknownIsJa ? " ruby-on" : "") + '">' + (L.unknownIsJa ? rich(L.unknown) : esc(L.unknown)) + "</p></div>" : "") +
       (L.fb ? '<p class="fb-note">' + esc(T("fbNote")) + "</p>" : "") +
       (lensOf(p) ? '<h3 class="sec-h">' + esc(T("lensTitle")) + '</h3><div class="abs-text">' + esc(lensOf(p)) + "</div>" : "") +
       lens2HTML(p) +
+      noRebuttalHTML(p) +
       '<div class="level-tabs" role="tablist" aria-label="Reading level">' +
         '<button type="button" class="ltab" role="tab" data-level="elem" aria-selected="true">' + esc(T("lvElem")) + "<small>" + esc(T("lvElemSub")) + "</small></button>" +
         '<button type="button" class="ltab" role="tab" data-level="junior" aria-selected="false">' + esc(T("lvJunior")) + "<small>" + esc(T("lvJuniorSub")) + "</small></button>" +
         '<button type="button" class="ltab" role="tab" data-level="adult" aria-selected="false">' + esc(T("lvAdult")) + "<small>" + esc(T("lvAdultSub")) + "</small></button>" +
       "</div>" +
       '<div class="level-body" id="level-body"></div>' +
+      compareHTML(L) +
       (glossKeys.length ?
         '<h3 class="sec-h">' + esc(T("glossTitle")) + '</h3><div class="gloss-chips">' +
         glossKeys.map(function (k) { return '<button type="button" class="gchip" data-term="' + esc(k) + '" aria-expanded="false">' + jaRich(k) + "</button>"; }).join("") +
@@ -621,6 +711,8 @@ window.__STUDIO_DICT__ = {
       t.addEventListener("click", function () { setLevel(t.getAttribute("data-level")); });
     });
     setLevel("elem");
+    wireCompare(L);
+    wireListen(p, L);
     var panel = $("gloss-panel");
     if (panel) {
       panel.classList.toggle("ruby-on", state.lang === "ja");
@@ -645,6 +737,7 @@ window.__STUDIO_DICT__ = {
       return;
     }
     state.current = p;
+    markRead(p.slug);
     renderDetail(p);
     showView("detail");
     if (push) {
@@ -673,6 +766,8 @@ window.__STUDIO_DICT__ = {
 
   /* ---------- requests (same honest pattern as the space version) ---------- */
   var requests = [];
+  try { var _rq = JSON.parse(localStorage.getItem("papers-requests-v1") || "[]"); if (Array.isArray(_rq)) requests = _rq.filter(function (r) { return r && r.key; }); } catch (e) {}
+  function saveReqs() { try { localStorage.setItem("papers-requests-v1", JSON.stringify(requests)); } catch (e) {} }
   function extractKey(idv, title) {
     var s = (idv || "").trim();
     var m = s.match(/10\.\d{4,9}\/[^\s"']+/);
@@ -712,7 +807,7 @@ window.__STUDIO_DICT__ = {
       var hit = matchBundled(r);
       var st = hit
         ? '<button type="button" class="st ready" data-open="' + esc(hit.slug) + '">' + esc(T("reqReady")) + "</button>"
-        : '<span class="st">' + esc(T("reqPending")) + "</span>";
+        : '<span class="st">' + esc(r.sent ? T("r2ReqWorking") : T("r2ReqReceived")) + "</span>";
       return '<div class="req-item"><div><div class="rt">' + esc(r.title || r.idv) + "</div>" +
         (r.title && r.idv ? '<div class="ri">' + esc(r.idv) + "</div>" : "") + "</div>" + st + "</div>";
     }).join("");
@@ -727,14 +822,15 @@ window.__STUDIO_DICT__ = {
     if (!title && !idv) { note.textContent = T("reqEmpty"); return; }
     var key = extractKey(idv, title);
     if (requests.some(function (r) { return r.key === key; })) { note.textContent = T("reqDup"); return; }
-    requests.push({ title: title, idv: idv, key: key });
+    requests.push({ title: title, idv: idv, key: key, sent: false });
+    saveReqs();
     note.textContent = T("reqAdded");
     $("req-title").value = ""; $("req-id").value = "";
     renderReqList();
   });
   $("btn-req-copy").addEventListener("click", function () {
     var ta = $("req-msg"), note = $("req-copy-note");
-    function done() { note.textContent = T("copied"); }
+    function done() { note.textContent = T("copied"); requests.forEach(function (r) { r.sent = true; }); saveReqs(); renderReqList(); }
     function fail() { note.textContent = T("copyFail"); ta.focus(); ta.select(); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(ta.value).then(done, fail);
@@ -744,6 +840,169 @@ window.__STUDIO_DICT__ = {
     }
   });
 
+  /* ---------- review apply 2026-12-21: R-01..R-10 ---------- */
+  function firstSentence(t) {
+    if (!t) return "";
+    var plain = String(t);
+    var m = plain.match(/^[\s\S]*?[。！？.!?](?=[^0-9]|$)/);
+    return (m ? m[0] : plain).trim();
+  }
+  function stripRuby(t) { return String(t || "").replace(/《[^》]*》/g, ""); }
+  /* R-01: 10-second version — first sentence of the paper's own conclusion
+     and of its own "still unknown" text. Nothing new is written. */
+  function tenSecHTML(p, L) {
+    var found = firstSentence(L.conclusion || "");
+    var unk = L.unknown ? firstSentence(L.unknown) : "";
+    return '<div class="tensec' + (state.lang === "ja" ? " ruby-on" : "") + '">' +
+      '<p class="ts-h">' + esc(T("r2TenSec")) + "</p>" +
+      "<p><b>" + esc(T("r2Found")) + ":</b> " + jaRich(found) + "</p>" +
+      (unk
+        ? "<p><b>" + esc(T("r2NotYet")) + ":</b> " + (L.unknownIsJa ? rich(unk) : esc(unk)) + "</p>"
+        : "<p><b>" + esc(T("r2NotYet")) + ":</b> " + esc(T("r2NoUnknown")) + "</p>") +
+      "</div>";
+  }
+  /* R-03: evidence strength — only metadata that really exists is shown.
+     Citation count and Nobel link come from the paper record; rebuttal /
+     follow-up presence comes from the lens-2 record; subject count has no
+     metadata anywhere in the data, so it honestly says "no information". */
+  function evHTML(p) {
+    var cited = p.cited || 0;
+    var dots = cited >= 10000 ? 5 : cited >= 1000 ? 4 : cited >= 100 ? 3 : cited >= 10 ? 2 : cited > 0 ? 1 : 0;
+    var dotStr = "";
+    for (var i = 0; i < 5; i++) dotStr += i < dots ? "●" : "○";
+    var reb = lens2Of(p, "rebuttal");
+    var rows =
+      '<div class="evrow"><span class="ev-k">' + esc(T("r2EvField")) + '</span><span class="ev-v">' + esc(clusterLabel(p.cluster)) + "</span></div>" +
+      '<div class="evrow"><span class="ev-k">' + esc(T("r2EvCited")) + '</span><span class="ev-v"><span class="ev-dots">' + dotStr + "</span> " + cited.toLocaleString() + "</span></div>" +
+      '<div class="evrow"><span class="ev-k">' + esc(T("r2EvSample")) + '</span><span class="ev-v">' + esc(T("r2EvNone")) + "</span></div>" +
+      '<div class="evrow"><span class="ev-k">' + esc(T("r2EvFollow")) + '</span><span class="ev-v">' + esc(reb && reb.text ? T("r2EvFollowYes") : T("r2EvFollowNo")) + "</span></div>" +
+      (p.nobel ? '<div class="evrow"><span class="ev-k">' + esc(T("r2EvNobel")) + '</span><span class="ev-v">●</span></div>' : "");
+    return '<div class="evbox"><p class="ev-h">' + esc(T("r2EvTitle")) + "</p>" + rows + "</div>";
+  }
+  /* R-06: compare mode — the same first paragraph, easy vs standard. */
+  function compareHTML(L) {
+    var e = (L.levels && L.levels.elem && L.levels.elem[0]) || "";
+    var a = (L.levels && L.levels.adult && L.levels.adult[0]) || "";
+    if (!e || !a) return "";
+    return '<div class="cmp-wrap"><button type="button" class="btn" id="btn-compare" aria-expanded="false">' + esc(T("r2Compare")) + "</button>" +
+      '<div class="cmp-grid" id="cmp-grid" hidden>' +
+      '<div class="cmp-col' + (state.lang === "ja" ? " ruby-on" : "") + '"><h4>' + esc(T("r2Easy")) + "</h4><p>" + jaRich(e) + "</p></div>" +
+      '<div class="cmp-col' + (state.lang === "ja" ? " ruby-on" : "") + '"><h4>' + esc(T("r2Normal")) + "</h4><p>" + jaRich(a) + "</p></div>" +
+      "</div></div>";
+  }
+  function wireCompare(L) {
+    var b = $("btn-compare"), g = $("cmp-grid");
+    if (!b || !g) return;
+    b.addEventListener("click", function () {
+      var open = g.hidden;
+      g.hidden = !open;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  /* R-10: listen — 10-second version + a short reading of the body, using
+     the device speech voice (the same speechSynthesis base BRAIN uses).
+     When one paper ends, the next paper in the same field follows with its
+     10-second version, up to 3 papers. */
+  var speechQueue = [], speechOn = false;
+  function listenHTML() {
+    if (!("speechSynthesis" in window)) return "";
+    return '<div class="listen-row"><button type="button" class="btn" id="btn-listen">' + esc(T("r2Listen")) + '</button>' +
+      '<button type="button" class="btn" id="btn-listen-stop" hidden>' + esc(T("r2ListenStop")) + "</button></div>" +
+      '<p class="listen-note">' + esc(T("r2ListenNote")) + "</p>";
+  }
+  var SPEECH_LANG = { ja: "ja-JP", en: "en-US", ko: "ko-KR", es: "es-ES", fr: "fr-FR", zh: "zh-CN", zht: "zh-TW", pt: "pt-BR", de: "de-DE", it: "it-IT" };
+  function speakNext() {
+    if (!speechOn || !speechQueue.length) { speechOn = false; var s = $("btn-listen-stop"); if (s) s.hidden = true; return; }
+    var text = speechQueue.shift();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = SPEECH_LANG[state.lang] || "ja-JP";
+    u.onend = function () { speakNext(); };
+    u.onerror = function () { speakNext(); };
+    window.speechSynthesis.speak(u);
+  }
+  function wireListen(p, L) {
+    var b = $("btn-listen"), st = $("btn-listen-stop");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      var L0 = loc(p);
+      var texts = [stripRuby(firstSentence(L0.conclusion || "")), stripRuby(firstSentence(L0.unknown || ""))];
+      var lv = (L0.levels && L0.levels[state.level] || []).slice(0, 2).map(stripRuby);
+      speechQueue = texts.concat(lv).filter(function (t) { return t && t.trim(); });
+      var sibs = PAPERS.filter(function (x) { return x.cluster === p.cluster && x.slug !== p.slug; }).slice(0, 2);
+      sibs.forEach(function (x) {
+        var lx = state.lang === "ja" ? { conclusion: x.conclusion } : loc(x);
+        if (lx.conclusion) speechQueue.push(stripRuby(firstSentence(lx.conclusion)));
+      });
+      speechOn = true;
+      if (st) st.hidden = false;
+      window.speechSynthesis.cancel();
+      speakNext();
+    });
+    if (st) st.addEventListener("click", function () {
+      speechOn = false; speechQueue = [];
+      window.speechSynthesis.cancel();
+      st.hidden = true;
+    });
+  }
+  /* R-07: reading paths — progress lives on this device only. */
+  function readSet() {
+    try { var a = JSON.parse(localStorage.getItem("papers-read-v1") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function markRead(slug) {
+    var a = readSet();
+    if (a.indexOf(slug) < 0) { a.push(slug); try { localStorage.setItem("papers-read-v1", JSON.stringify(a)); } catch (e) {} }
+    if (!$("view-home") || $("view-home").hidden === false) renderReview();
+  }
+  /* R-05 + R-07 + R-09 home sections. */
+  function renderReview() {
+    /* R-09 weekly pick (data: papers-review.js, window.__PAPERS_WEEKLY__) */
+    var wk = window.__PAPERS_WEEKLY__, wEl = $("r2-weekly");
+    if (wk && wEl && bySlug[wk.slug]) {
+      var wp = bySlug[wk.slug], wL = loc(wp);
+      var facts = [String(wp.year), clusterLabel(wp.cluster), T("r2EvCited") + " " + (wp.cited || 0).toLocaleString()].join(" · ");
+      if (wp.nobel) facts += " · " + T("r2EvNobel");
+      wEl.innerHTML = '<div class="r2-weekly-card"><p class="r2-sub">' + esc(wk.week) + "</p>" +
+        '<button type="button" class="r2-item" data-open="' + esc(wp.slug) + '" style="border-top:none"><span class="r2-t">' + esc(wL.title) + "</span>" +
+        "<span><b>" + esc(T("r2WeeklyWhy")) + ":</b> " + esc(facts) + "</span></button></div>";
+    }
+    /* R-07 paths */
+    var paths = window.__PAPERS_PATHWAYS__ || [], pEl = $("r2-paths");
+    if (pEl) {
+      var read = readSet();
+      var prevDone = true;
+      pEl.innerHTML = paths.map(function (pw, idx) {
+        var doneCount = pw.slugs.filter(function (sg) { return read.indexOf(sg) >= 0; }).length;
+        var complete = doneCount === pw.slugs.length;
+        var unlocked = prevDone;
+        prevDone = complete;
+        var head = '<div style="margin-top:12px"><b>' + esc(clusterLabel(pw.cluster)) + '</b> <span class="r2-prog">' + doneCount + " / " + pw.slugs.length + (complete ? " · " + esc(T("r2PathDone")) : "") + "</span></div>";
+        if (!unlocked) return head + '<p class="r2-locked">' + esc(T("r2PathLocked")) + "</p>";
+        return head + pw.slugs.map(function (sg) {
+          var pp = bySlug[sg]; if (!pp) return "";
+          var pl = loc(pp);
+          return '<button type="button" class="r2-item" data-open="' + esc(sg) + '"><span class="r2-t">' + (read.indexOf(sg) >= 0 ? "✓ " : "") + esc(pl.title) + "</span><span>" + esc(metaLine(pp)) + "</span></button>";
+        }).join("");
+      }).join("");
+    }
+    /* R-05 unknowns feature, grouped by field */
+    var unks = window.__PAPERS_UNKNOWNS__ || [], uEl = $("r2-unknowns");
+    if (uEl) {
+      var byCl = {};
+      unks.forEach(function (u) { (byCl[u.cluster] = byCl[u.cluster] || []).push(u); });
+      var order = CLUSTER_ORDER.filter(function (k) { return byCl[k]; });
+      uEl.innerHTML = order.map(function (cl) {
+        return '<details class="lens2"><summary>' + esc(clusterLabel(cl)) + " (" + byCl[cl].length + ')</summary><div class="lens2-body' + (state.lang === "ja" ? " ruby-on" : "") + '">' +
+          byCl[cl].map(function (u) {
+            var pp = bySlug[u.slug]; if (!pp) return "";
+            return '<button type="button" class="r2-item" data-open="' + esc(u.slug) + '"><span class="r2-t">' + esc(loc(pp).title) + "</span><span>" + (state.lang === "ja" ? rich(u.text) : esc(u.text)) + "</span></button>";
+          }).join("") + "</div></details>";
+      }).join("");
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("#r2-weekly [data-open], #r2-paths [data-open], #r2-unknowns [data-open]"), function (b) {
+      b.addEventListener("click", function () { openPaper(b.getAttribute("data-open"), true); });
+    });
+  }
+
   /* ---------- language ---------- */
   window.__STUDIO_APPLY_LANG__ = function (lang) {
     state.lang = lang || "ja";
@@ -752,6 +1011,7 @@ window.__STUDIO_DICT__ = {
       renderChips(); renderList();
       if (state.current) renderDetail(state.current);
       renderReqList();
+      renderReview();
     };
     rerender();
     if (state.lang !== "ja" && i18nState[state.lang] !== "ready" && i18nState[state.lang] !== "missing") {
@@ -761,6 +1021,7 @@ window.__STUDIO_DICT__ = {
 
   renderChips();
   renderList();
+  renderReview();
   route();
 })();
 </script>
