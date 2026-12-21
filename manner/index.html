@@ -91,6 +91,23 @@ details.folk .body{padding:0 18px 15px; font-family:sans-serif}
 details.folk .vd{display:inline-block; font-size:11px; border:1px solid var(--wine); color:var(--wine); border-radius:999px; padding:2px 10px; margin-bottom:8px}
 .foot{max-width:1000px; margin:36px auto 0; padding:0 20px 32px; color:var(--ink2); font-size:12px; line-height:1.9; font-family:sans-serif}
 .empty{color:var(--ink2); font-size:13px; padding:14px 0; font-family:sans-serif}
+.fig{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; position:relative}
+.fig::after{content:""; position:absolute; left:50%; top:0; bottom:24px; width:1px; background:var(--gold); opacity:.55}
+.figp{display:block}
+.figp img{width:100%; aspect-ratio:1/1; object-fit:cover; display:block; border-radius:8px; box-sizing:border-box}
+.figp.do img{border:2px solid var(--gold)}
+.figp.dont img{border:2px dashed var(--wine)}
+.figcap{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink2); margin-top:5px; font-family:sans-serif}
+.mk{width:10px; height:10px; border-radius:50%; flex:none; box-sizing:border-box}
+.mk-do{background:var(--gold)}
+.mk-dont{border:2px solid var(--wine)}
+.entgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:2px 0 14px}
+.ent{display:block; width:100%; padding:0; text-align:left; background:var(--paper); border:1px solid var(--shade); border-radius:12px; overflow:hidden; cursor:pointer; font:inherit}
+.ent img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block}
+.ent .en{display:block; padding:8px 10px; font-weight:700; font-size:14px; color:var(--ink)}
+.ent .ec{font-weight:400; color:var(--ink2); font-size:12px}
+.entbanner{width:100%; aspect-ratio:21/9; object-fit:cover; display:block; border-radius:12px; margin-bottom:12px}
+.cimg{width:100%; aspect-ratio:16/7; object-fit:cover; display:block; border-radius:10px; margin-bottom:8px}
 </style>
 </head>
 <body>

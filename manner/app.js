@@ -54,7 +54,8 @@ function ruleCard(r) {
    <summary><span class="ttl">${esc(r.title)}</span>
    <span class="cnc" style="display:block">${esc(r.conclusion || "")}</span>
    <span class="meta"><span class="tag scene">${esc(r.sceneName)}</span>${r.sub ? `<span class="tag sub">${esc(r.sub)}</span>` : ""}
-   ${r.scope ? `<span class="tag">${esc(r.scope)}</span>` : ""}${r.grade ? `<span class="tag">${esc(r.grade)}</span>` : ""}</span></summary>
+   ${r.scope ? `<span class="tag">${esc(r.scope)}</span>` : ""}${r.grade ? `<span class="tag">${esc(r.grade)}</span>` : ""}</span>
+   <span class="fig"><span class="figp do"><img src="img/rules/${esc(r.id)}-do.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-do"></span>${esc(t("how"))}</span></span><span class="figp dont"><img src="img/rules/${esc(r.id)}-dont.jpg" alt="" loading="lazy"><span class="figcap"><span class="mk mk-dont"></span>${esc(t("dont"))}</span></span></span></summary>
    <div class="body">
     ${fld(t("how"), r.how)}${fld(t("why"), r.why)}${fld(t("dont"), r.dont, "dont")}
     ${fld(t("grade"), r.grade)}${fld(t("exception"), r.exception)}${fld(t("scope"), r.scope)}
@@ -79,11 +80,21 @@ function renderScenes() {
     subs = `<div class="chips">${[`""`, ...cats].map(c => `<button class="fchip" data-sub="${esc(c)}" aria-pressed="${subFilter === c}">${esc(c || t("all"))}</button>`).join("")}</div>`;
   }
   const list = D.rules.filter(r => (sceneFilter === 0 || r.scene === sceneFilter) && (!subFilter || r.sub === subFilter) && matchQ(r));
-  return `<div class="chips">${chips}</div>${subs}` +
+  let head = "";
+  if (!query && sceneFilter === 0) {
+    head = `<div class="entgrid">` + scenes.map(n => {
+      const nm = D.rules.find(r => r.scene === n).sceneName;
+      const cnt = D.rules.filter(r => r.scene === n).length;
+      return `<button class="ent" data-scene="${n}"><img src="img/ent/ENT-S${String(n).padStart(2, "0")}.jpg" alt="" loading="lazy"><span class="en">${esc(nm)}<span class="ec"> — ${cnt}</span></span></button>`;
+    }).join("") + `</div>`;
+  } else if (sceneFilter > 0) {
+    head = `<img class="entbanner" src="img/ent/ENT-S${String(sceneFilter).padStart(2, "0")}.jpg" alt="">`;
+  }
+  return `<div class="chips">${chips}</div>${subs}${head}` +
     (list.length ? list.map(ruleCard).join("") : `<p class="empty">—</p>`);
 }
 function renderCountries() {
-  return D.countries.map(c => `<div class="ccard"><h3>${esc(c.name)}</h3>
+  return D.countries.map(c => `<div class="ccard"><img class="cimg" src="img/ent/${encodeURIComponent("ENT-C-" + c.name + ".jpg")}" alt="" loading="lazy"><h3>${esc(c.name)}</h3>
     ${c.items.map(i => `<p class="it"><b>${esc(i.topic)}</b>：${esc(i.text)}</p>`).join("")}</div>`).join("");
 }
 function renderCompare() {
