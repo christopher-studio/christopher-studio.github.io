@@ -140,6 +140,17 @@
         font:inherit; font-weight:900; font-size:1.02rem; padding:14px; cursor:pointer; min-height:52px; margin-top:6px;
       }
       .cta:disabled{ opacity:.45; cursor:not-allowed; }
+      /* ---------- fixed run bar ---------- */
+      #runBar{
+        position:fixed; left:0; right:0; bottom:0; z-index:40;
+        background:var(--surface); border-top:1px solid var(--line);
+        box-shadow:0 -6px 18px rgba(10,40,36,.14);
+        padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      #runBar .runbar-in{ max-width:828px; margin:0 auto; display:flex; gap:10px; }
+      #runBar .cta{ margin-top:0; flex:1 1 auto; }
+      #runBar .runbar-reset{ flex:0 0 auto; min-height:52px; padding:8px 20px; font-size:.95rem; border-radius:14px; }
+      #view-check.active{ padding-bottom:118px; }
       .ghostbtn{
         border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:10px;
         font:inherit; font-size:.88rem; font-weight:700; padding:8px 14px; cursor:pointer; min-height:40px;
@@ -576,8 +587,10 @@
         </details>
 
         <h2 class="sec"><span class="n">1</span><span data-i18n="s1t">症状を選ぶ（複数OK）</span></h2>
+        <input class="search" id="symSearch" type="search" data-i18n-ph="symSearchPh" placeholder="症状名で検索（例：頭痛、かぜ）" autocomplete="off" />
         <p class="hint" data-i18n="s1h">いま一番つらい症状をタップしてください。</p>
         <div class="chips symgrid" id="symChips"></div>
+        <div class="alert warn hidden" id="symNone" style="margin-top:10px"><b data-i18n="symSearchNone">合う症状が見つかりませんでした</b></div>
 
         <details class="xfold foldplain" id="step2Fold">
           <summary><span class="n">2</span><span class="ftitle" data-i18n="s2t">あなたの状態</span><span class="selsum" id="step2Sum"></span></summary>
@@ -606,10 +619,17 @@
           </div>
         </details>
 
-        <button class="cta" id="runCheck" type="button" data-i18n="runBtn">候補を表示する</button>
+        
         <div id="results" style="margin-top:18px"></div>
         <div class="trustslot"></div>
       </section>
+
+<div id="runBar">
+        <div class="runbar-in">
+          <button class="cta" id="runCheck" type="button" data-i18n="runBtn">候補を表示する</button>
+          <button class="ghostbtn runbar-reset" id="resetCheck" type="button" data-i18n="resetBtn">リセット</button>
+        </div>
+      </div>
 
       <!-- ============ 成分ライブラリ ============ -->
       <section class="view" id="view-lib">
@@ -969,6 +989,9 @@
       s3t:{ja:"いま飲んでいる薬・習慣", en:"Medicines you take now / habits", ko:"복용 중인 약·습관", es:"Medicamentos que tomas ahora / hábitos", fr:"Médicaments que vous prenez / habitudes", zh:"你正在服用的药物、习惯", zht:"你正在服用的藥物、習慣", pt:"Medicamentos que você toma agora / hábitos", de:"Medikamente, die Sie aktuell nehmen / Gewohnheiten", it:"Farmaci che assumi ora / abitudini"},
       s3h:{ja:"飲み合わせのチェックに使います。当てはまるものをすべて選んでください。", en:"Used for the interaction check. Select all that apply.", ko:"병용 주의 체크에 사용됩니다. 해당되는 것을 모두 선택하세요.", es:"Se usa para la comprobación de interacciones. Selecciona todo lo que aplique.", fr:"Utilisé pour la vérification des interactions. Sélectionnez tout ce qui s'applique.", zh:"用于相互作用检查。请选择所有符合的项。", zht:"用於交互作用檢查。請選擇所有符合的項目。", pt:"Usado na verificação de interações. Selecione tudo o que se aplica.", de:"Wird für den Wechselwirkungs-Check verwendet. Wählen Sie alles Zutreffende aus.", it:"Serve per il controllo delle interazioni. Seleziona tutto ciò che si applica."},
       runBtn:{ja:"候補を表示する", en:"Show options", ko:"후보 보기", es:"Mostrar opciones", fr:"Afficher les options", zh:"显示候选", zht:"顯示候選", pt:"Mostrar opções", de:"Optionen anzeigen", it:"Mostra le opzioni"},
+      resetBtn:{ja:"リセット", en:"Reset", ko:"초기화", es:"Restablecer", fr:"Réinitialiser", zh:"重置", zht:"重置", pt:"Redefinir", de:"Zurücksetzen", it:"Reimposta"},
+      symSearchPh:{ja:"症状名で検索（例：頭痛、かぜ）", en:"Search by symptom name (e.g. headache, cold)", ko:"증상명으로 검색 (예: 두통, 감기)", es:"Buscar por nombre de síntoma (p. ej., dolor de cabeza)", fr:"Rechercher par nom de symptôme (p. ex. mal de tête)", zh:"按症状名搜索（例：头痛、感冒）", zht:"按症狀名搜尋（例：頭痛、感冒）", pt:"Pesquisar pelo nome do sintoma (p. ex. dor de cabeça)", de:"Nach Symptomnamen suchen (z. B. Kopfschmerzen)", it:"Cerca per nome del sintomo (es. mal di testa)"},
+      symSearchNone:{ja:"合う症状が見つかりませんでした", en:"No matching symptoms found", ko:"맞는 증상을 찾을 수 없습니다", es:"No se encontraron síntomas coincidentes", fr:"Aucun symptôme correspondant trouvé", zh:"未找到匹配的症状", zht:"未找到匹配的症狀", pt:"Nenhum sintoma correspondente encontrado", de:"Keine übereinstimmenden Symptome gefunden", it:"Nessun sintomo corrispondente trovato"},
       selNone:{ja:"未選択", en:"Nothing selected", ko:"선택 없음", es:"Nada seleccionado", fr:"Rien de sélectionné", zh:"未选择", zht:"未選擇", pt:"Nada selecionado", de:"Nichts ausgewählt", it:"Niente selezionato"},
       filterT:{ja:"絞り込み", en:"Filters", ko:"필터", es:"Filtros", fr:"Filtres", zh:"筛选", zht:"篩選", pt:"Filtros", de:"Filter", it:"Filtri"},
       footT:{ja:"利用上の注意", en:"Notes on using this guide", ko:"이용 시 주의사항", es:"Notas sobre el uso de esta guía", fr:"Remarques sur l'utilisation de ce guide", zh:"使用注意事项", zht:"使用注意事項", pt:"Observações sobre o uso deste guia", de:"Hinweise zur Nutzung dieses Leitfadens", it:"Note sull'uso di questa guida"},
@@ -1656,7 +1679,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
     /* ================= APP LOGIC ================= */
     var state = { sym:new Set(), age:"adult", cond:new Set(), med:new Set(),
                   danger:new Set(), allergy:new Set(),
-                  mixIng:new Set(), mixMed:new Set(), libCat:"all", libQ:"", compare:new Set(), myMeds:new Set(), mineQ:"", bodyView:"front", bodyModel:"adult", bodySel:new Set(), bodyZoom:null, bodyZoomSide:"", bodyZoomFrom:"", bodyInside:false, childNote:false, libAvailOnly:false, libPop:"", mineForm:"" };
+                  mixIng:new Set(), mixMed:new Set(), libCat:"all", libQ:"", symQ:"", compare:new Set(), myMeds:new Set(), mineQ:"", bodyView:"front", bodyModel:"adult", bodySel:new Set(), bodyZoom:null, bodyZoomSide:"", bodyZoomFrom:"", bodyInside:false, childNote:false, libAvailOnly:false, libPop:"", mineForm:"" };
     function $(id){ return document.getElementById(id); }
     function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
     function formulaHtml(f){ return esc(f).replace(/(\d+)/g, "<sub>$1</sub>"); }
@@ -1725,6 +1748,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         var b = document.createElement("button");
         b.type = "button"; b.className = "chip tile";
         b.setAttribute("aria-pressed", state.sym.has(s.id) ? "true" : "false");
+        b.setAttribute("data-sid", s.id);
         b.innerHTML = symIcon(s.id)+'<span class="symlabel"></span>';
         b.querySelector(".symlabel").textContent = L(s);
         b.addEventListener("click", function(){
@@ -1732,6 +1756,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         });
         sc.appendChild(b);
       });
+      applySymFilter();
       var ag = $("ageSeg"); ag.innerHTML = "";
       AGES.forEach(function(a){
         ag.appendChild(chip(L(a), state.age===a.id, function(){ state.age = a.id; buildChips(); }));
@@ -2232,6 +2257,36 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
 
     var _bc = buildChips;
     buildChips = function(){ _bc(); renderMixGraph(); };
+
+    /* ---------- symptom search filter + reset ---------- */
+    function symNorm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function applySymFilter(){
+      var q = symNorm((state.symQ || "").trim());
+      var box = $("symChips"); if(!box) return;
+      var shown = 0;
+      box.querySelectorAll(".chip.tile").forEach(function(b){
+        var s = null; SYMPTOMS.forEach(function(x){ if(x.id === b.getAttribute("data-sid")) s = x; });
+        var on = !q || (s && symNorm(L(s) + " " + (s.en || "") + " " + (s.ja || "") + " " + s.id).indexOf(q) >= 0);
+        b.style.display = on ? "" : "none";
+        if(on) shown++;
+      });
+      var nf = $("symNone"); if(nf) nf.classList.toggle("hidden", !(q && shown === 0));
+    }
+    function resetCheck(){
+      state.sym.clear(); state.danger.clear(); state.cond.clear(); state.med.clear(); state.allergy.clear();
+      state.age = "adult";
+      state.bodySel.clear(); state.bodyZoom = null; state.bodyInside = false;
+      state.symQ = ""; var ss = $("symSearch"); if(ss) ss.value = "";
+      $("results").innerHTML = "";
+      ["step2Fold", "step3Fold", "bodyFold"].forEach(function(id){ var f = $(id); if(f) f.removeAttribute("open"); });
+      buildChips(); renderBodyAll();
+      var h = document.querySelector('[data-i18n="s1t"]');
+      if(h) h.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    function syncRunBar(){
+      var bar = $("runBar"); if(!bar) return;
+      bar.style.display = $("view-check").classList.contains("active") ? "" : "none";
+    }
 
     /* ---------- symptom check ---------- */
     function runCheck(){
@@ -3378,6 +3433,10 @@ return out;
       });
     });
     $("runCheck").addEventListener("click", runCheck);
+    $("resetCheck").addEventListener("click", resetCheck);
+    $("symSearch").addEventListener("input", function(e){ state.symQ = e.target.value; applySymFilter(); });
+    syncRunBar();
+    if(window.MutationObserver) new MutationObserver(syncRunBar).observe($("view-check"), { attributes:true, attributeFilter:["class"] });
     $("runMix").addEventListener("click", runMix);
     $("backBtn").addEventListener("click", closeDetail);
     $("cmpBack").addEventListener("click", closeCompare);
