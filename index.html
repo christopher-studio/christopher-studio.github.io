@@ -968,11 +968,11 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .tilt-a .card-in{background-image:linear-gradient(160deg, rgba(19,20,24,.45), rgba(237,232,220,.028) 58%)}
 .tilt-p .card-in{background-image:linear-gradient(160deg, rgba(77,43,33,.20), rgba(237,232,220,.028) 58%)}
 .tilt-c .card-in{background-image:linear-gradient(160deg, rgba(200,162,74,.08), rgba(237,232,220,.028) 58%)}
-.tilt-t{--acc:#C46A1B}
+.tilt-t{--acc:#C9A44C}
 .tilt-t .card-in{background-image:linear-gradient(160deg, rgba(196,106,27,.16), rgba(237,232,220,.028) 58%)}
 .tilt-r{--acc:#2E5FA3}
 .tilt-r .card-in{background-image:linear-gradient(160deg, rgba(46,95,163,.14), rgba(237,232,220,.028) 58%)}
-.tilt-0{--acc:#7E93A8}
+.tilt-0{--acc:#FF4757}
 .tilt-0 .card-in{background-image:linear-gradient(160deg, rgba(126,147,168,.14), rgba(237,232,220,.028) 58%)}
 
 /* card unification (2026-12-21, user): on touch screens :hover sticks
@@ -1583,6 +1583,47 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 #cardInMN .tile-go{color:#31435C}
 .st-sd{background:radial-gradient(ellipse at 50% 120%,rgba(201,138,75,.14),transparent 60%)}
 .st-mn{background:radial-gradient(ellipse at 50% -20%,rgba(169,133,52,.12),transparent 60%)}
+
+/* ---------- card theme grounds (2026-12-21, Ryuichi directive) ----------
+   Every door owns its colour: the ground itself is the room's colour,
+   the way Studio S (deep indigo) and Studio N (ivory) already were.
+   A door still floating on the shared dark glass reads as background,
+   not as a room — so each door's ground, text and accent below are
+   derived from that room's own site theme (measured from the live
+   rooms). The shared skeleton (size, parts, the red signal arrow,
+   the ON AIR lamp) is untouched. Studio T keeps its settled
+   charcoal + brass: the brass now reads across the whole ground
+   instead of an 8% wash, and it is NOT the site's Olive Luxe
+   (the user's standing decision for this door). On the two new
+   light doors (H, R) the ON AIR lamp deepens to #A93226 — the
+   shared #FF6B61 falls under AA on cream. */
+#cardInA{background:linear-gradient(160deg,#151B28,#0B0E14)}
+#cardInA .tile-sub{color:#98A2B5}
+#cardInC{background:linear-gradient(160deg,#182444,#080C18);--acc:#FFB340}
+#cardInT{background:linear-gradient(160deg,#1E2B1A,#0E130C)}
+#cardInF{background:linear-gradient(160deg,#26262E,#121216);--acc:#E8C476}
+#cardInE{background:linear-gradient(160deg,#F8ECD2,#EFDCB2);--acc:#E8A33D;color:#4A3419}
+#cardInE .roomplate .no{color:#4A3419}
+#cardInE .tile-sub{color:#75571F}
+#cardInE .tile-go{color:#4A3419}
+#cardInE .onair{color:#A93226;border-color:rgba(169,50,38,.55)}
+#cardInE .onair i{background:#A93226}
+#cardInM{background:linear-gradient(160deg,#11332B,#081713);--acc:#3BB3C7}
+#cardInM .tile-sub{color:#9DB8B2}
+#cardInP{background:linear-gradient(160deg,#2E1F18,#180F0B)}
+#cardInP .tile-sub{color:#C9BBA6}
+#cardInR{background:linear-gradient(160deg,#FFFDF6,#F4EDD8);--acc:#2E5FA3;color:#22304A}
+#cardInR .roomplate .no{color:#22304A}
+#cardInR .tile-sub{color:#5A6B84}
+#cardInR .tile-go{color:#22304A}
+#cardInR .onair{color:#A93226;border-color:rgba(169,50,38,.55)}
+#cardInR .onair i{background:#A93226}
+#cardInTB{background:linear-gradient(160deg, rgba(200,162,74,.15), rgba(200,162,74,0) 55%),linear-gradient(160deg,#232529,#121316)}
+#cardIn0{background:linear-gradient(160deg,#5A081B,#2B030B);color:#FFE8EB}
+#cardIn0 .roomplate .no{color:#FFE8EB}
+#cardIn0 .tile-sub{color:#D98A94}
+#cardInSD{--acc:#C98A4B}
+#cardInMN{--acc:#A98534;color:#33302A}
 .sd-cone{transform-box:fill-box;transform-origin:center;animation:sdBreath 4.8s ease-in-out infinite}
 @keyframes sdBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .sd-wave rect{animation:sdWave 2.6s ease-in-out infinite}
