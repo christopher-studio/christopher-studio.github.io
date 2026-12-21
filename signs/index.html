@@ -483,11 +483,20 @@ body{padding-top:0}
 #sgx-in:focus{outline:2px solid var(--amber);outline-offset:1px}
 .sgx-btn{background:var(--amber);color:#171207;border:0;border-radius:9px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;padding:10px 16px;cursor:pointer}
 .sgx-btn.ghost{background:transparent;color:var(--dim);border:1px solid var(--edge)}
-#sgx-stage{margin:12px auto 2px;max-width:330px;min-height:110px;display:flex;align-items:center;justify-content:center}
-#sgx-stage svg{width:100%;height:auto;display:block}
-#sgx-stage .sgx-finger svg{width:104px}
+/* Fixed stage (2026-12-21, Ryuichi's word: the illustration is the main
+   element, big; the caption sits in a fixed strip below it; switching
+   crossfades INSIDE the frame — the stage box never changes size, so
+   nothing below it can jump). */
+#sgx-stage{position:relative;margin:12px auto 2px;width:100%;max-width:430px;height:308px}
+.sgx-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .32s ease;pointer-events:none}
+.sgx-layer.on{opacity:1}
+.sgx-layer svg.sg-fig{height:100%;width:auto;max-width:100%;display:block}
+.sgx-layer .sgx-finger{display:flex;align-items:center;justify-content:center;height:100%}
+.sgx-layer .sgx-finger svg{height:min(272px,88%);width:auto;display:block}
 #sgx-stage .sgx-unk{border:1.5px dashed var(--dim);color:var(--dim);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:16px;text-align:center}
-#sgx-cap{min-height:22px;text-align:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--amber)}
+@media (prefers-reduced-motion: reduce){.sgx-layer{transition:none}}
+#sgx-cap{height:24px;line-height:24px;margin-top:6px;text-align:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--amber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s ease}
+#sgx-cap.dim{opacity:0}
 #sgx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .sgx-chip{border:1px solid var(--edge);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--dim);font-family:var(--mono)}
 .sgx-chip.on{border-color:var(--amber);color:var(--bone);background:rgba(232,163,61,.14)}
@@ -3070,22 +3079,48 @@ function animateSign(svg, dur){
   requestAnimationFrame(frame);
 }
 function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+/* Fixed-frame stage (2026-12-21): every step renders into its own layer
+   inside the fixed #sgx-stage box and crossfades with the previous one.
+   The stage box and the caption strip below it never change size or
+   position, so switching signs cannot shift the layout. */
+var sgxLayer=null;
+function sgxSetStage(html){
+  var layer=document.createElement('div');
+  layer.className='sgx-layer'; layer.innerHTML=html;
+  stage.appendChild(layer);
+  var old=sgxLayer; sgxLayer=layer;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ layer.classList.add('on'); }); });
+  if(old){ old.classList.remove('on'); setTimeout(function(){ if(old.parentNode) old.parentNode.removeChild(old); }, RM?60:400); }
+  return layer;
+}
+function sgxClearStage(){
+  if(!sgxLayer) return;
+  var old=sgxLayer; sgxLayer=null;
+  old.classList.remove('on');
+  setTimeout(function(){ if(old.parentNode) old.parentNode.removeChild(old); }, RM?60:400);
+}
+function sgxSetCap(txt){
+  if(capEl.textContent===txt) return;
+  if(RM){ capEl.textContent=txt; return; }
+  capEl.classList.add('dim');
+  setTimeout(function(){ capEl.textContent=txt; capEl.classList.remove('dim'); }, 150);
+}
 function showStep(){
   var tk=tokens[stepIdx]; if(!tk){ stopPlay(); return; }
   markChip();
   if(tk.t==='s'){
-    stage.innerHTML=figureSVG(SIGNS[tk.i]);
-    capEl.textContent=dispName(tk.i)+' \u00B7 '+SIGNS[tk.i].gloss;
-    animateSign(stage.querySelector('svg'), 1500);
+    var layer=sgxSetStage(figureSVG(SIGNS[tk.i]));
+    sgxSetCap(dispName(tk.i)+' \u00B7 '+SIGNS[tk.i].gloss);
+    animateSign(layer.querySelector('svg'), 1500);
     timer=setTimeout(nextStep, RM?1200:1600);
   } else if(tk.t==='f'){
     var cfg=FING[tk.ch];
-    stage.innerHTML=cfg? '<div class="sgx-finger">'+handSVG(cfg)+'</div>' : '';
-    capEl.textContent=tk.ch+' \u00B7 '+T('sgxFinger');
+    sgxSetStage(cfg? '<div class="sgx-finger">'+handSVG(cfg)+'</div>' : '');
+    sgxSetCap(tk.ch+' \u00B7 '+T('sgxFinger'));
     timer=setTimeout(nextStep, 500);
   } else {
-    stage.innerHTML='<div class="sgx-unk">'+escapeHtml(tk.text)+'</div>';
-    capEl.textContent=tk.text+' \u00B7 '+T('sgxUnknown');
+    sgxSetStage('<div class="sgx-unk">'+escapeHtml(tk.text)+'</div>');
+    sgxSetCap(tk.text+' \u00B7 '+T('sgxUnknown'));
     timer=setTimeout(nextStep, 850);
   }
 }
@@ -3103,11 +3138,11 @@ function startPlay(){
   playedText=input.value;
   renderChips();
   tokens.forEach(function(tk){ if(tk.t==='u') missRecord(tk.text); });
-  if(!tokens.length){ stage.innerHTML=''; capEl.textContent=''; return; }
+  if(!tokens.length){ sgxClearStage(); capEl.textContent=''; return; }
   playing=true; goBtn.textContent=T('sgxStop'); stepIdx=0; showStep();
 }
 goBtn.addEventListener('click', startPlay);
-clearBtn.addEventListener('click', function(){ stopPlay(); input.value=''; tokens=[]; renderChips(); stage.innerHTML=''; capEl.textContent=''; input.focus(); });
+clearBtn.addEventListener('click', function(){ stopPlay(); input.value=''; tokens=[]; renderChips(); sgxClearStage(); capEl.textContent=''; input.focus(); });
 input.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); if(!playing) startPlay(); } });
 input.addEventListener('input', function(){ if(playing) stopPlay(); });
 function refreshTexts(){
