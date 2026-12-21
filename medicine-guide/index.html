@@ -757,6 +757,33 @@
     </div>
 
     <script>
+    /* §39 early tab switcher (2026-12-21 incident fix, Ryuichi report
+       「成分ライブラリ開けない」): the tab bar and the views are rendered
+       early in the HTML, but the main script — which attaches the tab
+       handlers — sits behind ~6.5MB of parser-blocking data scripts
+       (ing.js + guide.js + xstr.js). On a slow connection every tab tap
+       in that window was silently lost and the view never switched.
+       This dependency-free switcher is attached here, after the tab/view
+       markup but before those data scripts, and performs exactly the
+       same toggle as the main handler (aria-selected + .view.active +
+       scroll to top). When the main script later attaches its own
+       handler, a click runs the identical toggle twice — same end state.
+       It runs synchronously (no DOMContentLoaded wait) because the tab
+       and view elements above are already parsed at this point. */
+    (function(){
+      document.querySelectorAll(".tab").forEach(function(tab){
+        tab.addEventListener("click", function(){
+          document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected","false"); });
+          tab.setAttribute("aria-selected","true");
+          document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+          var t = document.getElementById(tab.getAttribute("data-view"));
+          if(t) t.classList.add("active");
+          window.scrollTo({top:0});
+        });
+      });
+    })();
+    </script>
+    <script>
     /* lightening 2026-12-19: xtr.js is a 3.7MB translation store for the
        extended library's content strings. XS() consults it only when the UI
        language is not Japanese, so it is loaded on demand instead of
