@@ -6190,7 +6190,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     loading=new Promise(function(res,rej){
       var sc=document.createElement('script');
       sc.src='portal-index.js';
-      sc.onload=function(){ data=window.__PORTAL_INDEX__||null; if(data)res(data); else rej(new Error('no index')); };
+      sc.onload=function(){ var ex=document.createElement('script'); ex.src='portal-index-ext.js'; ex.onload=ex.onerror=function(){ var d=window.__PORTAL_INDEX__||null; var e=window.__PORTAL_INDEX_EXT__; if(d&&e){ for(var k in e){ if(!d[k]) d[k]=e[k]; } } data=d; if(data)res(data); else rej(new Error('no index')); }; document.head.appendChild(ex); };
       sc.onerror=rej;
       document.head.appendChild(sc);
     });
@@ -7995,7 +7995,8 @@ function t(o){ var l=lang(); return (o&&o[l])||(o&&o.en)||''; }
 function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function serial(){ var d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000); }
 var IDX=null;
-function loadIdx(){ return new Promise(function(res){ if(IDX) return res(IDX); if(window.__PORTAL_INDEX__){ IDX=window.__PORTAL_INDEX__; return res(IDX); } var sc=document.createElement('script'); sc.src='portal-index.js'; sc.onload=function(){ IDX=window.__PORTAL_INDEX__||null; res(IDX); }; sc.onerror=function(){ res(null); }; document.head.appendChild(sc); }); }
+function mergeExt(d){ var e=window.__PORTAL_INDEX_EXT__; if(d&&e){ for(var k in e){ if(!d[k]) d[k]=e[k]; } } return d; }
+function loadIdx(){ return new Promise(function(res){ if(IDX) return res(IDX); var done=function(){ res(mergeExt(window.__PORTAL_INDEX__||null)); }; if(window.__PORTAL_INDEX__&&window.__PORTAL_INDEX_EXT__){ IDX=mergeExt(window.__PORTAL_INDEX__); return res(IDX); } var sc=document.createElement('script'); sc.src='portal-index.js'; sc.onload=function(){ var ex=document.createElement('script'); ex.src='portal-index-ext.js'; ex.onload=ex.onerror=function(){ IDX=mergeExt(window.__PORTAL_INDEX__||null); res(IDX); }; document.head.appendChild(ex); }; sc.onerror=function(){ res(null); }; document.head.appendChild(sc); }); }
 function titleOf(r){ if(!r) return ''; var l=lang(); if(r[4]&&r[4][l]) return r[4][l]; return r[0]||''; }
 function geo(){ try{ return JSON.parse(localStorage.getItem('studio-geo')||'null'); }catch(e){ return null; } }
 
