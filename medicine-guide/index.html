@@ -135,6 +135,23 @@
       .qz-tag-you{ background:var(--surface2); color:var(--ink); border:1px solid var(--line); }
       .qz-tag-ng{ background:var(--warn); color:#fff; }
       .chip.qz-ng{ border-color:var(--warn); background:var(--warn-bg); }
+      .study-card{ margin:0 0 10px; }
+      .st-en{ color:var(--muted); font-size:.82rem; font-weight:600; }
+      .st-body{ padding:2px 14px 14px; }
+      .st-sec{ margin-top:10px; }
+      .st-sec p{ margin:4px 0; line-height:1.65; }
+      .st-sec .kv{ margin-top:8px; }
+      .st-lbl{ display:block; font-weight:800; color:var(--accent); font-size:.8rem; margin-bottom:2px; }
+      .st-dose{ background:var(--accent-soft); border:1px solid var(--line); border-radius:12px; padding:10px 12px; line-height:1.7; font-size:1.02rem; }
+      .st-num{ color:var(--accent); }
+      .st-trap{ background:var(--warn-bg); border-radius:12px; padding:10px 12px; }
+      .st-trap .st-lbl{ color:var(--warn); }
+      .st-more{ margin-top:12px; }
+      .st-more > summary{ cursor:pointer; font-weight:700; font-size:.88rem; min-height:40px; display:flex; align-items:center; }
+      .st-actions{ margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+      .st-rev-row{ display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px solid var(--line); }
+      .st-rev-stem{ flex:1; min-width:0; font-size:.9rem; }
+      .st-rev-del{ padding:2px 10px; }
       .chip.small{ font-size:.86rem; padding:6px 12px; min-height:38px; }
 
       .seg{ display:flex; flex-wrap:wrap; gap:8px; }
@@ -558,6 +575,7 @@
         <button class="tab" role="tab" id="tab-mix" aria-selected="false" data-view="view-mix" data-i18n="tabMix">飲み合わせ</button>
         <button class="tab" role="tab" id="tab-mine" aria-selected="false" data-view="view-mine" data-i18n="tabMine">手元の薬</button>
         <button class="tab" role="tab" id="tab-famous" aria-selected="false" data-view="view-famous" data-i18n="tabFamous">有名成分</button>
+        <button class="tab" role="tab" id="tab-study" aria-selected="false" data-view="view-study" data-i18n="tabStudy">学習</button>
       </div>
 <button id="quizBanner" type="button" style="display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;padding:13px 16px;border-radius:16px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);cursor:pointer;text-align:left;font:inherit">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9.2A2.7 2.7 0 1 1 12 12.4c-.8.3-1 .8-1 1.8"/><circle cx="11.2" cy="17.2" r=".4" fill="var(--accent)"/></svg>
@@ -718,6 +736,16 @@
         <input class="search" id="fmSearch" type="search" data-i18n-ph="fmPh" placeholder="成分名で検索（例：カフェイン、ビタミンC）" />
         <div class="catfilter" id="fmCats"></div>
         <div id="fmList"></div>
+        <div class="trustslot"></div>
+      </section>
+
+      <!-- ============ 学習（§40） ============ -->
+      <section class="view" id="view-study">
+        <p class="hint" data-i18n="stIntro">クイズで問われる観点に沿って、成分ごとに「どう効くか・用量の数字・注意・間違えやすいポイント」をまとめた学習カードです。間違えた問題は復習リストに自動で溜まります。</p>
+        <div id="studyReview"></div>
+        <input class="search" id="studySearch" type="search" data-i18n-ph="stSearchPh" placeholder="成分名で検索（例：イブプロフェン）" autocomplete="off" />
+        <div class="catfilter" id="studyCats" style="margin:10px 0"></div>
+        <div id="studyList"></div>
         <div class="trustslot"></div>
       </section>
 
@@ -1011,7 +1039,7 @@
       tabLib:{ja:"成分ライブラリ", en:"Ingredient library", ko:"성분 라이브러리", es:"Biblioteca de ingredientes", fr:"Bibliothèque des ingrédients", zh:"成分库", zht:"成分庫", pt:"Biblioteca de ingredientes", de:"Wirkstoff-Bibliothek", it:"Libreria dei principi attivi"},
       tabMix:{ja:"飲み合わせ", en:"Interactions", ko:"병용 주의", es:"Interacciones", fr:"Interactions", zh:"药物相互作用", zht:"藥物交互作用", pt:"Interações", de:"Wechselwirkungen", it:"Interazioni"},
       tabMine:{ja:"手元の薬", en:"My medicines", ko:"내 약", es:"Mis medicamentos", fr:"Mes médicaments", zh:"我手边的药", zht:"我手邊的藥", pt:"Meus medicamentos", de:"Meine Medikamente", it:"I miei farmaci"},
-      tabFamous:{"ja": "有名成分", "en": "Famous ingredients", "ko": "유명 성분", "es": "Ingredientes famosos", "fr": "Ingrédients célèbres", "zh": "著名的食材", "zht": "著名的食材", "pt": "Ingredientes famosos", "de": "Bekannte Zutaten", "it": "Ingredienti famosi"},
+      tabFamous:{"ja": "有名成分", "en": "Famous ingredients", "ko": "유명 성분", "es": "Ingredientes famosos", "fr": "Ingrédients célèbres", "zh": "著名的食材", "zht": "著名的食材", "pt": "Ingredientes famosos", "de": "Bekannte Zutaten", "it": "Ingredienti famosi"},tabStudy:{ja:"学習", en:"Study", ko:"학습", es:"Estudio", fr:"Étude", zh:"学习", zht:"學習", pt:"Estudo", de:"Lernen", it:"Studio"},stIntro:{ja:"クイズで問われる観点に沿って、成分ごとに「どう効くか・用量の数字・注意・間違えやすいポイント」をまとめた学習カードです。間違えた問題は復習リストに自動で溜まります。", en:"Study cards for every ingredient, organized around what the quiz asks: how it works, the dose numbers, cautions, and easy-to-mix-up points. Questions you miss are collected in the review list automatically.", ko:"퀴즈에서 출제되는 관점에 따라 성분별로 작용 방식, 용량 숫자, 주의점, 헷갈리기 쉬운 포인트를 정리한 학습 카드입니다. 틀린 문제는 복습 목록에 자동으로 쌓입니다.", es:"Tarjetas de estudio por ingrediente, organizadas según lo que pregunta el cuestionario: cómo actúa, las cifras de dosis, precauciones y puntos fáciles de confundir. Las preguntas que falles se guardan automáticamente en la lista de repaso.", fr:"Des fiches d'étude par ingrédient, organisées selon les questions du quiz : mode d'action, chiffres de dose, précautions et points faciles à confondre. Les questions ratées s'ajoutent automatiquement à la liste de révision.", zh:"按测验的出题角度，为每种成分整理的学习卡：作用方式、剂量数字、注意事项和容易混淆的要点。答错的题目会自动存入复习列表。", zht:"按測驗的出題角度，為每種成分整理的學習卡：作用方式、劑量數字、注意事項和容易混淆的要點。答錯的題目會自動存入複習列表。", pt:"Cartões de estudo por ingrediente, organizados pelo que o quiz pergunta: como funciona, os números da dose, cuidados e pontos fáceis de confundir. As questões que você errar são guardadas automaticamente na lista de revisão.", de:"Lernkarten zu jedem Wirkstoff, ausgerichtet an den Quizfragen: Wirkweise, Dosierungszahlen, Vorsichtspunkte und leicht zu verwechselnde Punkte. Falsch beantwortete Fragen landen automatisch in der Wiederholungsliste.", it:"Schede di studio per ogni ingrediente, organizzate in base a ciò che chiede il quiz: come funziona, i numeri della dose, le precauzioni e i punti facili da confondere. Le domande sbagliate finiscono automaticamente nell'elenco di ripasso."},stSearchPh:{ja:"成分名で検索（例：イブプロフェン）", en:"Search ingredients (e.g. ibuprofen)", ko:"성분명으로 검색 (예: 이부프로펜)", es:"Buscar ingredientes (p. ej., ibuprofeno)", fr:"Rechercher un ingrédient (ex. ibuprofène)", zh:"搜索成分（例：布洛芬）", zht:"搜尋成分（例：布洛芬）", pt:"Buscar ingredientes (ex.: ibuprofeno)", de:"Wirkstoffe suchen (z. B. Ibuprofen)", it:"Cerca ingredienti (es. ibuprofene)"},
       fmTitle:{"ja": "薬ではない有名成分", "en": "Famous ingredients (not medicines)", "ko": "유명 성분 (의약품이 아닌 것)", "es": "Ingredientes famosos (no medicamentos)", "fr": "Ingrédients célèbres (et non des médicaments)", "zh": "著名的食材（非药品）", "zht": "著名的食材（非藥材）", "pt": "Ingredientes famosos (não são medicamentos)", "de": "Bekannte Inhaltsstoffe (keine Arzneimittel)", "it": "Ingredienti famosi (non medicinali)"},
       fmIntro:{"ja": "薬ではないのに名前が知られている、体・食べ物・化粧品・日用品の成分を集めた棚です。各成分について、正体・ありか・働きと、検証済みデータ（PubChem）から描いた構造式を載せています。", "en": "A shelf of well-known ingredients that are not medicines — from the body, food, cosmetics and daily life. Each entry shows what it is, where it is found, and what it does, with a structure diagram drawn from verified data (PubChem).", "ko": "의약품이 아닌, 인체, 식품, 화장품 및 일상생활에서 흔히 볼 수 있는 잘 알려진 성분들을 모아놓은 코너입니다. 각 항목에는 해당 성분이 무엇인지, 어디에서 발견되는지, 어떤 효능이 있는지 설명되어 있으며, 검증된 데이터(PubChem)를 바탕으로 작성된 구조도가 함께 제공됩니다.", "es": "Una sección dedicada a ingredientes conocidos que no son medicamentos —procedentes del cuerpo, la alimentación, los cosméticos y la vida cotidiana—. Cada entrada indica qué es, dónde se encuentra y para qué sirve, junto con un diagrama estructural elaborado a partir de datos contrastados (PubChem).", "fr": "Une sélection d'ingrédients bien connus qui ne sont pas des médicaments — issus du corps humain, de l'alimentation, des cosmétiques et de la vie quotidienne. Chaque entrée indique de quoi il s'agit, où on le trouve et à quoi il sert, accompagnée d'un schéma de structure établi à partir de données vérifiées (PubChem).", "zh": "一整排非药用且广为人知的成分——源自人体、食物、化妆品和日常生活。每项条目都说明了该成分是什么、在哪里可以找到以及有何作用，并附有根据经核实的数据（PubChem）绘制的结构图。", "zht": "一整排來自人體、食物、化妝品及日常生活中的知名成分（非藥物）。每項條目皆說明其是什麼、從何處取得，以及具有何種功效，並附有根據經核實資料（PubChem）繪製的結構圖。", "pt": "Uma seção dedicada a ingredientes conhecidos que não são medicamentos — provenientes do corpo, da alimentação, dos cosméticos e da vida cotidiana. Cada entrada mostra o que é, onde é encontrado e qual é a sua função, acompanhada de um diagrama estrutural elaborado a partir de dados verificados (PubChem).", "de": "Ein Regal mit bekannten Inhaltsstoffen, die keine Arzneimittel sind – aus dem Körper, aus Lebensmitteln, aus Kosmetika und aus dem Alltag. Jeder Eintrag zeigt, um was es sich handelt, wo es vorkommt und welche Wirkung es hat, ergänzt durch ein Strukturdiagramm, das auf verifizierten Daten (PubChem) basiert.", "it": "Una raccolta di ingredienti ben noti che non sono medicinali — provenienti dal corpo, dall’alimentazione, dai cosmetici e dalla vita quotidiana. Ogni voce illustra di cosa si tratta, dove si trova e quali sono le sue proprietà, con un diagramma strutturale tratto da dati verificati (PubChem)."},
       fmPh:{"ja": "成分名で検索（例：カフェイン、ビタミンC）", "en": "Search by name (e.g. caffeine, vitamin C)", "ko": "이름으로 검색 (예: 카페인, 비타민 C)", "es": "Buscar por nombre (p. ej., cafeína, vitamina C)", "fr": "Recherche par nom (par exemple : caféine, vitamine C)", "zh": "按名称搜索（例如：咖啡因、维生素C）", "zht": "依名稱搜尋（例如：咖啡因、維生素 C）", "pt": "Pesquisar por nome (por exemplo, cafeína, vitamina C)", "de": "Nach Namen suchen (z. B. Koffein, Vitamin C)", "it": "Ricerca per nome (ad es. caffeina, vitamina C)"},
@@ -3518,6 +3546,7 @@ return out;
       applyI18n(); buildChips(); renderLib(); renderBodyAll(); renderMixGraph();
       document.querySelectorAll(".trustslot").forEach(function(el){ el.innerHTML = trustHtml(); });
       renderReg();
+      if(typeof renderStudy === "function") renderStudy();
     }
 
     /* ---------- tabs ---------- */
@@ -3585,7 +3614,7 @@ return out;
       var lang = (typeof LANG !== "undefined" && b.stem[LANG]) ? LANG : ((typeof LANG !== "undefined" && LANG === "ja") ? "ja" : "en");
       var ord = b.choices.map(function(_, i){ return i; });
       for (var oi = ord.length - 1; oi > 0; oi--){ var oj = Math.floor(Math.random() * (oi + 1)); var ot = ord[oi]; ord[oi] = ord[oj]; ord[oj] = ot; }
-      return { stem: (b.stem[lang] || b.stem.ja), media: null, choices: ord.map(function(i){ return b.choices[i][lang] || b.choices[i].ja; }), answer: ord.indexOf(b.answer), explain: (b.explain[lang] || b.explain.ja), src: b.src || "" };
+      return { stem: (b.stem[lang] || b.stem.ja), media: null, choices: ord.map(function(i){ return b.choices[i][lang] || b.choices[i].ja; }), answer: ord.indexOf(b.answer), key: null, bid: b.id, explain: (b.explain[lang] || b.explain.ja), src: b.src || "" };
     }
     /* ================= QUIZ (auto-generated from guide data) ================= */
     var QUIZ_I18N = {
@@ -3673,27 +3702,27 @@ return out;
         qshuffle(opts);
         return {stem: qt(stemKey).replace("{name}", vars.name||"").replace("{crude}", vars.crude||""),
           media: vars.media || null, choices: opts.map(function(o){ return o.t; }),
-          answer: opts.findIndex(function(o){ return o.ok; }), explain: explain, src: src};
+          answer: opts.findIndex(function(o){ return o.ok; }), key: vars.key || null, explain: explain, src: src};
       }
       if(type==="mech"){
         g = qpick(P.ings); if(!g) return null;
         distract = qsample(P.ings.filter(function(o){ return o.cat===g.cat; }), 3, g);
         if(distract.length<3) distract = distract.concat(qsample(P.ings, 3-distract.length, g)).slice(0,3);
-        return finish("sMech", {name:qNameIng(g)}, [L(g.mech)].concat(distract.map(function(o){ return L(o.mech); })),
+        return finish("sMech", {name:qNameIng(g), key:"i:"+g.id}, [L(g.mech)].concat(distract.map(function(o){ return L(o.mech); })),
           L(g.mech), L(g.src||{}));
       }
       if(type==="avoid"){
         var cand = P.ings.filter(function(o){ var a=L(o.avoid||{}); return a && a.indexOf("特になし")!==0; });
         g = qpick(cand); if(!g) return null;
         distract = qsample(P.ings.filter(function(o){ return o!==g; }), 3);
-        return finish("sAvoid", {name:qNameIng(g)}, [L(g.avoid)].concat(distract.map(function(o){ return L(o.avoid||{}); })),
+        return finish("sAvoid", {name:qNameIng(g), key:"i:"+g.id}, [L(g.avoid)].concat(distract.map(function(o){ return L(o.avoid||{}); })),
           L(g.avoid), L(g.src||{}));
       }
       if(type==="cat"){
         var useIng = Math.random()<0.3 && P.ings.length;
         var vars = {};
-        if(useIng){ g = qpick(P.ings); correct = g.cat; vars={name:qNameIng(g)}; }
-        else { x = qpick(P.xs); if(!x) return null; correct = x.cat; vars={name:qNameX(x)}; }
+        if(useIng){ g = qpick(P.ings); correct = g.cat; vars={name:qNameIng(g), key:"i:"+g.id}; }
+        else { x = qpick(P.xs); if(!x) return null; correct = x.cat; vars={name:qNameX(x), key:"x:"+x.id}; }
         var catIds = CATS.map(function(c){ return c.id; }).filter(function(id){ return id!==correct; });
         distract = qsample(catIds, 3);
         return finish("sCat", vars, [qCatName(correct)].concat(distract.map(qCatName)), qCatName(correct), "");
@@ -3704,7 +3733,7 @@ return out;
         var allC = {}; P.kampo.forEach(function(o){ (o.crude||[]).forEach(function(c){ allC[c]=1; }); });
         var notIn = Object.keys(allC).filter(function(c){ return x.crude.indexOf(c)<0; });
         correct = qpick(x.crude);
-        return finish("sCrude", {name:qNameX(x)}, [correct].concat(qsample(notIn, 3)),
+        return finish("sCrude", {name:qNameX(x), key:"x:"+x.id}, [correct].concat(qsample(notIn, 3)),
           x.crude.join(JSEP()), (x.srcs||[]).join(" / "));
       }
       if(type==="crudeR"){
@@ -3713,14 +3742,14 @@ return out;
         var withC = P.kampo.filter(function(o){ return (o.crude||[]).indexOf(crude)>=0; });
         var withoutC = P.kampo.filter(function(o){ return (o.crude||[]).indexOf(crude)<0; });
         x = qpick(withC); if(!x || withoutC.length<3) return null;
-        return finish("sCrudeR", {crude:crude}, [qNameX(x)].concat(qsample(withoutC,3).map(qNameX)),
+        return finish("sCrudeR", {crude:crude, key:"x:"+x.id}, [qNameX(x)].concat(qsample(withoutC,3).map(qNameX)),
           x.crude.join(JSEP()), (x.srcs||[]).join(" / "));
       }
       if(type==="sho"){
         var ks = P.kampo.filter(function(o){ return o.sho; });
         x = qpick(ks); if(!x) return null;
         distract = qsample(ks.filter(function(o){ return o!==x; }), 3);
-        return finish("sSho", {name:qNameX(x)}, [x.sho].concat(distract.map(function(o){ return o.sho; })),
+        return finish("sSho", {name:qNameX(x), key:"x:"+x.id}, [x.sho].concat(distract.map(function(o){ return o.sho; })),
           x.sho, (x.srcs||[]).join(" / "));
       }
       if(type==="struct" || type==="formula"){
@@ -3733,26 +3762,26 @@ return out;
           var nm = sel.ing ? qNameIng(sel.ing) : qNameX(sel.x);
           var poolN = ids.filter(function(o){ return o!==sel; });
           distract = qsample(poolN, 3).map(function(o){ return o.ing ? qNameIng(o.ing) : qNameX(o.x); });
-          return finish("sStruct", {media:'<div style="max-width:300px;margin:6px auto;color:var(--ink)">'+svg+"</div>"}, [nm].concat(distract), nm, sel.ing ? L(sel.ing.src||{}) : (sel.x.srcs||[]).join(" / "));
+          return finish("sStruct", {key:(sel.ing?"i:":"x:")+sel.id, media:'<div style="max-width:300px;margin:6px auto;color:var(--ink)">'+svg+"</div>"}, [nm].concat(distract), nm, sel.ing ? L(sel.ing.src||{}) : (sel.x.srcs||[]).join(" / "));
         }
         var f = STRUCT[sel.id].f;
         var fs = {}; P.ings.forEach(function(o){ if(STRUCT[o.id] && STRUCT[o.id].f) fs[STRUCT[o.id].f]=1; });
         distract = qsample(Object.keys(fs).filter(function(o){ return o!==f; }), 3);
-        return finish("sFormula", {name:qNameIng(sel.ing)}, [f].concat(distract), f, L(sel.ing.src||{}));
+        return finish("sFormula", {name:qNameIng(sel.ing), key:"i:"+sel.id}, [f].concat(distract), f, L(sel.ing.src||{}));
       }
       if(type==="countryRx" || type==="countryOtc"){
         var want = type==="countryRx" ? "rx" : "otc", other = type==="countryRx" ? "otc" : "rx";
         var tg = P.xs.filter(function(o){ return o.av && o.av.JP && xAvailCode(o.av.JP.s)===want; });
         var dg = P.xs.filter(function(o){ return o.av && o.av.JP && xAvailCode(o.av.JP.s)===other; });
         x = qpick(tg); if(!x || dg.length<3) return null;
-        return finish(type==="countryRx" ? "sCountryRx" : "sCountryOtc", {}, [qNameX(x)].concat(qsample(dg,3).map(qNameX)),
+        return finish(type==="countryRx" ? "sCountryRx" : "sCountryOtc", {key:"x:"+x.id}, [qNameX(x)].concat(qsample(dg,3).map(qNameX)),
           x.av.JP.s, (x.srcs||[]).join(" / "));
       }
       if(type==="preg"){
         var tg2 = P.xs.filter(function(o){ return o.pop && String(o.pop.pregnancy||"").indexOf("使用しない")===0; });
         var dg2 = P.xs.filter(function(o){ return !(o.pop && String(o.pop.pregnancy||"").indexOf("使用しない")===0); });
         x = qpick(tg2); if(!x || dg2.length<3) return null;
-        return finish("sPreg", {}, [qNameX(x)].concat(qsample(dg2,3).map(qNameX)),
+        return finish("sPreg", {key:"x:"+x.id}, [qNameX(x)].concat(qsample(dg2,3).map(qNameX)),
           x.pop.pregnancy, (x.srcs||[]).join(" / "));
       }
       if (type === "treats") {
@@ -3763,7 +3792,7 @@ return out;
         var others = qsample(P.ings.filter(function(o){ return o !== tg && (o.treats || []).indexOf(tsid) < 0; }), 3);
         if (others.length < 3) return null;
         var w = (WHY[tsid] || {})[tg.id];
-        return finish("sTreats", {name: symName(tsid)}, [qNameIng(tg)].concat(others.map(qNameIng)), w ? L(w) : L(tg.mech || {}), L(tg.src || {}));
+        return finish("sTreats", {name: symName(tsid), key:"i:"+tg.id}, [qNameIng(tg)].concat(others.map(qNameIng)), w ? L(w) : L(tg.mech || {}), L(tg.src || {}));
       }
       if (type === "bank:adv" || type === "bank:exam") return qBankMake(type === "bank:adv" ? "adv" : "exam", scope);
       if (type === "fmRole") {
@@ -3795,7 +3824,7 @@ return out;
     var Q_TYPES_BASIC = ["cat","crude","formula","countryOtc","preg","treats"];
     var Q_TYPES_ADV = ["mech","avoid","sho","struct","crudeR","countryRx"];
     var Q_TYPES_EXAM = ["bank:exam","fmRole","fmStruct","fmFormula"];
-    var quizState = {open:false, scope:"all", diff:"all", list:[], idx:0, score:0, answered:false, picked:-1};
+    var quizState = {open:false, scope:"all", diff:"all", list:[], idx:0, score:0, answered:false, picked:-1, focus:null, review:false, notice:""};
 
     function renderQuiz(){
       var box = $("quizBox"); if(!box) return;
@@ -3805,6 +3834,7 @@ return out;
       if(quizState.open){
         h += '<p class="hint" style="margin:2px 0 8px">'+esc(qt("qzSub"))+"</p>";
         h += '<p class="hint" style="margin:0 0 8px">'+esc(qt("qzPool").replace("{n}", qTotal(quizState.scope)))+"</p>";
+        if(quizState.notice){ h += '<div class="alert warn" style="margin:0 0 8px">'+esc(quizState.notice)+"</div>"; quizState.notice = ""; }
         if(!quizState.list.length){
           h += '<div style="margin:6px 0"><span style="font-weight:700;font-size:.85rem">'+esc(qt("qzScope"))+'</span><br>';
           h += '<button type="button" class="chip small" data-qscope="all" aria-pressed="'+(quizState.scope==="all")+'">'+esc(qt("qzAll"))+"</button> ";
@@ -3820,6 +3850,8 @@ return out;
             + '<button type="button" class="chip" id="qzAgain">'+esc(qt("qzAgain"))+"</button>";
         } else {
           var q = quizState.list[quizState.idx];
+          if(quizState.review){ h += '<p style="margin:8px 0 0"><span class="qz-tag qz-tag-you">'+esc(ST("stModeReview"))+"</span></p>"; }
+          else if(quizState.focus){ h += '<p style="margin:8px 0 0"><span class="qz-tag qz-tag-you">'+esc(ST("stModeFocus").replace("{name}", studyNameForKey(quizState.focus)))+"</span></p>"; }
           h += '<p style="font-weight:700;margin:8px 0 2px">'+esc(qt("qzQ").replace("{i}", quizState.idx+1))+" / "+quizState.list.length+"</p>";
           h += '<p style="margin:2px 0 6px;font-weight:600">'+esc(q.stem)+"</p>";
           if(q.media) h += q.media;
@@ -3851,9 +3883,9 @@ return out;
       box.querySelectorAll("[data-qscope]").forEach(function(b){ b.addEventListener("click", function(){ quizState.scope = b.getAttribute("data-qscope"); renderQuiz(); }); });
       box.querySelectorAll("[data-qdiff]").forEach(function(b){ b.addEventListener("click", function(){ quizState.diff = b.getAttribute("data-qdiff"); renderQuiz(); }); });
       var st = $("qzStart"); if(st) st.addEventListener("click", startQuiz);
-      var ag = $("qzAgain"); if(ag) ag.addEventListener("click", function(){ quizState.list = []; quizState.idx = 0; quizState.score = 0; renderQuiz(); });
+      var ag = $("qzAgain"); if(ag) ag.addEventListener("click", function(){ quizState.list = []; quizState.idx = 0; quizState.score = 0; quizState.focus = null; quizState.review = false; quizState.notice = ""; renderQuiz(); });
       var nx = $("qzNext"); if(nx) nx.addEventListener("click", function(){ quizState.idx++; quizState.answered = false; quizState.picked = -1; renderQuiz(); });
-      var qu = $("qzQuit"); if(qu) qu.addEventListener("click", function(){ quizState.list = []; quizState.idx = 0; quizState.score = 0; quizState.answered = false; quizState.picked = -1; renderQuiz(); });
+      var qu = $("qzQuit"); if(qu) qu.addEventListener("click", function(){ quizState.list = []; quizState.idx = 0; quizState.score = 0; quizState.answered = false; quizState.picked = -1; quizState.focus = null; quizState.review = false; quizState.notice = ""; renderQuiz(); });
       box.querySelectorAll("[data-qans]").forEach(function(b){ b.addEventListener("click", function(){
         if(quizState.answered) return;
         var i = parseInt(b.getAttribute("data-qans"), 10);
@@ -3862,10 +3894,34 @@ return out;
         quizState.picked = i;
         quizState.lastOk = i === q.answer;
         if(quizState.lastOk) quizState.score++;
+        if(quizState.review){ if(quizState.lastOk && q.rid) reviewRemove(q.rid); }
+        else if(!quizState.lastOk){ reviewAdd(q); }
+        if(typeof renderStudyReview === "function") renderStudyReview();
         renderQuiz();
       }); });
     }
     function startQuiz(){
+      if(quizState.review){
+        var rvl = reviewLoad().slice();
+        for(var rvi = rvl.length - 1; rvi > 0; rvi--){ var rvj = Math.floor(Math.random() * (rvi + 1)); var rvt = rvl[rvi]; rvl[rvi] = rvl[rvj]; rvl[rvj] = rvt; }
+        quizState.list = rvl.slice(0, 20); quizState.idx = 0; quizState.score = 0; quizState.answered = false; quizState.picked = -1; quizState.notice = "";
+        renderQuiz();
+        return;
+      }
+      if(quizState.focus){
+        var ftps = ["mech", "avoid", "cat", "treats", "struct", "formula", "crude", "crudeR", "sho", "countryRx", "countryOtc", "preg"];
+        var fl = [], fg = 0;
+        while(fl.length < 10 && fg < 900){
+          fg++;
+          var fq2 = null;
+          try { fq2 = qMake(qpick(ftps), "all"); } catch(e) { fq2 = null; }
+          if(fq2 && fq2.key === quizState.focus) fl.push(fq2);
+        }
+        quizState.list = fl; quizState.idx = 0; quizState.score = 0; quizState.answered = false; quizState.picked = -1;
+        if(fl.length){ quizState.notice = ""; } else { quizState.notice = ST("stNoQ"); quizState.focus = null; }
+        renderQuiz();
+        return;
+      }
       var types = quizState.diff==="basic" ? Q_TYPES_BASIC : quizState.diff==="adv" ? Q_TYPES_ADV.concat(["bank:adv","bank:adv","bank:adv"]) : quizState.diff==="exam" ? Q_TYPES_EXAM.concat(["mech","avoid"]) : Q_TYPES_BASIC.concat(Q_TYPES_ADV).concat(Q_TYPES_EXAM).concat(["bank:adv","bank:exam"]);
       var list = [], guard = 0;
       while(list.length < 10 && guard < 300){
@@ -3895,6 +3951,238 @@ return out;
         var qbx = $("quizBox"); if (qbx) qbx.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     })();
+
+    /* ================= §40 学習タブ (2026-12-21, Ryuichi directive
+       「両方で作る（学習ページ＋クイズ連動）」) =================
+       読み物型の学習ページ（成分ごとの学習カード418件：どう効くか／用量の
+       数字／注意／間違えやすいポイント）と、クイズ連動2経路を持つ。
+       (1) 学習カードの「この成分の問題を解く」→ quizState.focus に成分
+       キーをセットし、その成分の問題だけを生成する (qMake が返す key を
+       照合)。(2) クイズで間違えた問題はスナップショットとして
+       localStorage "medReviewV1" に自動保存され、学習タブ先頭の復習
+       リストに出る。復習モードで正解するとリストから外れる。 */
+    var STUDY_I18N = {
+      stReviewT:{ja:"復習（間違えた問題）",en:"Review (questions you missed)",ko:"복습 (틀린 문제)",es:"Repaso (preguntas falladas)",fr:"Révision (questions ratées)",zh:"复习（答错的题目）",zht:"複習（答錯的題目）",pt:"Revisão (questões que você errou)",de:"Wiederholung (falsch beantwortete Fragen)",it:"Ripasso (domande sbagliate)"},
+      stReviewEmpty:{ja:"まだ復習はありません。クイズで間違えた問題が、ここに自動で溜まります。",en:"Nothing to review yet. Questions you miss in the quiz will collect here automatically.",ko:"아직 복습할 것이 없습니다. 퀴즈에서 틀린 문제가 여기에 자동으로 쌓입니다.",es:"Aún no hay nada que repasar. Las preguntas que falles en el quiz se guardarán aquí automáticamente.",fr:"Rien à réviser pour le moment. Les questions ratées du quiz s'ajouteront ici automatiquement.",zh:"目前没有需要复习的题目。测验中答错的题目会自动存到这里。",zht:"目前沒有需要複習的題目。測驗中答錯的題目會自動存到這裡。",pt:"Nada para revisar ainda. As questões que você errar no quiz serão guardadas aqui automaticamente.",de:"Noch nichts zu wiederholen. Falsch beantwortete Quizfragen werden hier automatisch gesammelt.",it:"Ancora nulla da ripassare. Le domande sbagliate nel quiz si raccoglieranno qui automaticamente."},
+      stReviewStart:{ja:"復習クイズを始める",en:"Start review quiz",ko:"복습 퀴즈 시작",es:"Empezar el repaso",fr:"Commencer la révision",zh:"开始复习测验",zht:"開始複習測驗",pt:"Iniciar o quiz de revisão",de:"Wiederholungsquiz starten",it:"Inizia il ripasso"},
+      stReviewCount:{ja:"{n}問たまっています",en:"{n} waiting",ko:"{n}문제 쌓여 있습니다",es:"{n} en espera",fr:"{n} en attente",zh:"已积累 {n} 题",zht:"已累積 {n} 題",pt:"{n} aguardando",de:"{n} warten",it:"{n} in attesa"},
+      stMech:{ja:"どう効くか",en:"How it works",ko:"어떻게 작용하나요",es:"Cómo actúa",fr:"Comment ça agit",zh:"作用方式",zht:"作用方式",pt:"Como funciona",de:"So wirkt es",it:"Come funziona"},
+      stNote:{ja:"注意ポイント",en:"Watch out for",ko:"주의 포인트",es:"Precauciones",fr:"Points de vigilance",zh:"注意事项",zht:"注意事項",pt:"Pontos de atenção",de:"Vorsicht bei",it:"Attenzione a"},
+      stTrap:{ja:"間違えやすいポイント",en:"Easy to mix up",ko:"헷갈리기 쉬운 포인트",es:"Fácil de confundir",fr:"Facile à confondre",zh:"容易混淆的要点",zht:"容易混淆的要點",pt:"Fácil de confundir",de:"Leicht zu verwechseln",it:"Facile da confondere"},
+      stQuizBtn:{ja:"この成分の問題を解く",en:"Quiz me on this one",ko:"이 성분 문제 풀기",es:"Preguntas sobre este ingrediente",fr:"Quiz sur cet ingrédient",zh:"做这个成分的题目",zht:"做這個成分的題目",pt:"Quiz deste ingrediente",de:"Fragen zu diesem Wirkstoff",it:"Quiz su questo ingrediente"},
+      stDetailBtn:{ja:"成分詳細を見る",en:"Full details",ko:"성분 상세 보기",es:"Ver detalles completos",fr:"Voir tous les détails",zh:"查看成分详情",zht:"查看成分詳情",pt:"Ver detalhes completos",de:"Alle Details ansehen",it:"Vedi tutti i dettagli"},
+      stMore:{ja:"対象者・長く使うとき・副作用",en:"Who must be careful, long-term use, side effects",ko:"주의 대상·장기 사용·부작용",es:"Quién debe tener cuidado, uso prolongado, efectos secundarios",fr:"Personnes à risque, usage prolongé, effets secondaires",zh:"适用人群、长期使用、副作用",zht:"適用人群、長期使用、副作用",pt:"Quem deve ter cuidado, uso prolongado, efeitos colaterais",de:"Vorsichtige Gruppen, Langzeitanwendung, Nebenwirkungen",it:"Chi deve fare attenzione, uso prolungato, effetti collaterali"},
+      stTrapCat:{ja:"同じ「{cat}」の成分と機序を取り違えやすい：{names}",en:"Easy to swap mechanisms with other “{cat}” ingredients: {names}",ko:"같은 '{cat}' 성분과 작용 기전을 헷갈리기 쉽습니다: {names}",es:"Es fácil confundir su mecanismo con otros ingredientes de «{cat}»: {names}",fr:"Mécanisme facile à confondre avec d'autres ingrédients « {cat} » : {names}",zh:"容易与同为「{cat}」的其他成分混淆作用机制：{names}",zht:"容易與同為「{cat}」的其他成分混淆作用機制：{names}",pt:"É fácil confundir o mecanismo com outros ingredientes de “{cat}”: {names}",de:"Wirkweise leicht mit anderen Wirkstoffen aus „{cat}“ zu verwechseln: {names}",it:"Meccanismo facile da confondere con altri ingredienti di «{cat}»: {names}"},
+      stTrapNot:{ja:"「効く」と間違えやすい：{x}",en:"Often mistaken as something it treats: {x}",ko:"'효과 있다'고 헷갈리기 쉽습니다: {x}",es:"Se confunde a menudo con algo que sí trata: {x}",fr:"Souvent pris à tort pour efficace sur : {x}",zh:"容易误以为对它有效：{x}",zht:"容易誤以為對它有效：{x}",pt:"Muitas vezes confundido como eficaz para: {x}",de:"Wird oft fälschlich für wirksam gehalten bei: {x}",it:"Spesso scambiato per efficace contro: {x}"},
+      stTrapDose:{ja:"数字の取り違えに注意：{nums}",en:"Watch the numbers: {nums}",ko:"숫자 혼동 주의: {nums}",es:"Ojo con los números: {nums}",fr:"Attention aux chiffres : {nums}",zh:"注意不要记错数字：{nums}",zht:"注意不要記錯數字：{nums}",pt:"Atenção aos números: {nums}",de:"Zahlen nicht verwechseln: {nums}",it:"Attenzione a non confondere i numeri: {nums}"},
+      stTrapCrude:{ja:"生薬が一部重なる処方と混同しやすい：{names}",en:"Easy to confuse with formulas sharing some crude drugs: {names}",ko:"생약이 일부 겹치는 처방과 헷갈리기 쉽습니다: {names}",es:"Fácil de confundir con fórmulas que comparten algunas plantas: {names}",fr:"Facile à confondre avec des formules partageant certaines plantes : {names}",zh:"容易与部分生药重叠的处方混淆：{names}",zht:"容易與部分生藥重疊的處方混淆：{names}",pt:"Fácil de confundir com fórmulas que compartilham algumas plantas: {names}",de:"Leicht mit Formeln zu verwechseln, die einige Rohdrogen teilen: {names}",it:"Facile da confondere con formule che condividono alcune piante: {names}"},
+      stTrapPreg:{ja:"妊娠中は「使わない」成分。用量以前に、まず使えるかどうかが問われやすい",en:"Not to be used in pregnancy at all — the quiz asks about eligibility before dose.",ko:"임신 중에는 '사용하지 않는' 성분입니다. 용량보다 먼저 사용 가능 여부가 출제되기 쉽습니다.",es:"Ingrediente que no debe usarse en el embarazo: el quiz pregunta primero si puede usarse, antes que la dosis.",fr:"Ingrédient à ne pas utiliser pendant la grossesse : le quiz demande d'abord s'il est utilisable, avant la dose.",zh:"怀孕期间“不能使用”的成分。出题时往往先问能不能用，而不是剂量。",zht:"懷孕期間「不能使用」的成分。出題時往往先問能不能用，而不是劑量。",pt:"Ingrediente que não deve ser usado na gravidez: o quiz pergunta primeiro se pode ser usado, antes da dose.",de:"In der Schwangerschaft nicht anzuwenden – im Quiz zählt zuerst die Eignung, nicht die Dosis.",it:"Ingrediente da non usare in gravidanza: il quiz chiede prima se è utilizzabile, prima della dose."},
+      stModeFocus:{ja:"{name} の問題",en:"Questions on {name}",ko:"{name} 문제",es:"Preguntas sobre {name}",fr:"Questions sur {name}",zh:"{name} 的题目",zht:"{name} 的題目",pt:"Questões sobre {name}",de:"Fragen zu {name}",it:"Domande su {name}"},
+      stModeReview:{ja:"復習モード",en:"Review mode",ko:"복습 모드",es:"Modo repaso",fr:"Mode révision",zh:"复习模式",zht:"複習模式",pt:"Modo revisão",de:"Wiederholungsmodus",it:"Modalità ripasso"},
+      stNoQ:{ja:"この成分の問題はまだ作れませんでした。一般のクイズで出題されます。",en:"No questions could be generated for this ingredient yet. It still appears in the general quiz.",ko:"이 성분의 문제를 아직 만들 수 없었습니다. 일반 퀴즈에는 출제됩니다.",es:"Aún no se pudieron generar preguntas para este ingrediente. Sí aparece en el quiz general.",fr:"Aucune question n'a pu être générée pour cet ingrédient pour le moment. Il apparaît dans le quiz général.",zh:"暂时还无法为这个成分生成题目。它仍会出现在普通测验中。",zht:"暫時還無法為這個成分生成題目。它仍會出現在普通測驗中。",pt:"Ainda não foi possível gerar questões para este ingrediente. Ele aparece no quiz geral.",de:"Für diesen Wirkstoff konnten noch keine Fragen erzeugt werden. Er kommt im allgemeinen Quiz vor.",it:"Non è stato ancora possibile generare domande per questo ingrediente. Compare nel quiz generale."}
+    };
+    function ST(key){ var o = STUDY_I18N[key]; return o ? (o[LANG] || o.en || o.ja) : key; }
+
+    /* ---------- 復習リスト (localStorage) ---------- */
+    var REVIEW_KEY = "medReviewV1";
+    function reviewLoad(){ try { var v = JSON.parse(localStorage.getItem(REVIEW_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+    function reviewSave(items){ try { localStorage.setItem(REVIEW_KEY, JSON.stringify(items.slice(-200))); } catch(e){} }
+    function reviewRid(q){ return (q.key || (q.bid ? "bank:" + q.bid : "q")) + "::" + q.stem + "::" + q.choices[q.answer]; }
+    function reviewAdd(q){
+      if(!q || !q.choices) return;
+      var rid = reviewRid(q);
+      var items = reviewLoad();
+      for(var i = 0; i < items.length; i++) if(items[i].rid === rid) return;
+      items.push({ rid: rid, key: q.key || null, bid: q.bid || null,
+        name: q.key ? studyNameForKey(q.key) : "",
+        stem: q.stem, media: q.media || null, choices: q.choices, answer: q.answer,
+        explain: q.explain, src: q.src || "", ts: Date.now() });
+      reviewSave(items);
+    }
+    function reviewRemove(rid){ reviewSave(reviewLoad().filter(function(it){ return it.rid !== rid; })); }
+    function studyNameForKey(key){
+      if(!key) return "";
+      var id = key.slice(2);
+      if(key.slice(0, 2) === "i:"){ var g = ingById(id); return g ? L(g.name) : id; }
+      var x = xById(id); return x ? xName(x) : id;
+    }
+
+    /* ---------- 学習カードの部品 ---------- */
+    function studyNums(s){
+      var out = [], seen = {}, m, re = /[0-9][0-9,]*(\.[0-9]+)?\s?(mg|μg|µg|g|%|mL|ml|錠|滴|回|時間|日|歳|kg|IU)/g;
+      while((m = re.exec(String(s || ""))) !== null){ if(!seen[m[0]]){ seen[m[0]] = 1; out.push(m[0]); } if(out.length >= 4) break; }
+      return out;
+    }
+    function studyDoseHtml(text){
+      return esc(text).replace(/([0-9][0-9,]*(\.[0-9]+)?\s?(mg|μg|µg|g|%|mL|ml|錠|滴|回|時間|日|歳|kg|IU)?)/g, '<b class="st-num">$1</b>');
+    }
+    function studySameCatNames(kind, self){
+      var names = [];
+      ING.forEach(function(o){ if(o.cat === self.cat && !(kind === "i:" && o.id === self.id)) names.push(L(o.name)); });
+      XING.forEach(function(o){ if(o.cat === self.cat && !(kind === "x:" && o.id === self.id)) names.push(xName(o)); });
+      return names.slice(0, 3);
+    }
+    function studyTrapsIng(g){
+      var out = [];
+      var names = studySameCatNames("i:", g);
+      if(names.length) out.push(ST("stTrapCat").replace("{cat}", catName(g.cat)).replace("{names}", names.join(JSEP())));
+      var nt = LA(g.notTreats || {});
+      if(nt && nt.length) out.push(ST("stTrapNot").replace("{x}", nt[0]));
+      var nums = studyNums(L(g.dose));
+      if(nums.length) out.push(ST("stTrapDose").replace("{nums}", nums.join(JSEP())));
+      return out;
+    }
+    function studyTrapsX(x){
+      var out = [];
+      var names = studySameCatNames("x:", x);
+      if(names.length) out.push(ST("stTrapCat").replace("{cat}", catName(x.cat)).replace("{names}", names.join(JSEP())));
+      if(x.crude && x.crude.length){
+        var rel = [];
+        XING.forEach(function(o){
+          if(o.id === x.id || !o.crude) return;
+          for(var i = 0; i < o.crude.length; i++) if(x.crude.indexOf(o.crude[i]) >= 0){ rel.push(xName(o)); break; }
+        });
+        if(rel.length) out.push(ST("stTrapCrude").replace("{names}", rel.slice(0, 2).join(JSEP())));
+      }
+      if(x.pop && String(x.pop.pregnancy || "").indexOf("使用しない") === 0) out.push(ST("stTrapPreg"));
+      var nums = studyNums(XS(x.dose || ""));
+      if(nums.length) out.push(ST("stTrapDose").replace("{nums}", nums.join(JSEP())));
+      return out;
+    }
+    function studyTrapBlock(traps){
+      if(!traps.length) return "";
+      return '<div class="st-sec st-trap"><span class="st-lbl">' + esc(ST("stTrap")) + '</span><ul style="margin:0;padding-left:1.2em">'
+        + traps.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("") + '</ul></div>';
+    }
+    function studyCardHead(name, en, cat){
+      return '<summary><span class="ftitle"><b>' + esc(name) + '</b>' + (en && en !== name ? ' <span class="st-en">' + esc(en) + '</span>' : '')
+        + '</span><span class="tag">' + esc(catName(cat)) + '</span></summary>';
+    }
+    function studyCardIng(g){
+      var key = "i:" + g.id;
+      var h = '<details class="xfold study-card" data-cat="' + g.cat + '" data-q="' + esc((g.name.ja + " " + g.name.en + " " + L(g.name)).toLowerCase()) + '">'
+        + studyCardHead(L(g.name), g.name.en, g.cat)
+        + '<div class="foldbody st-body">'
+        + '<div class="st-sec"><span class="st-lbl">' + esc(ST("stMech")) + '</span><p>' + esc(L(g.mech)) + '</p></div>'
+        + '<div class="st-sec"><span class="st-lbl">' + esc(t("doseT")) + '</span><div class="st-dose">' + studyDoseHtml(L(g.dose)) + '</div>'
+        + '<div class="kv"><div class="cell"><b>' + esc(t("onsetL")) + '</b><span>' + esc(L(g.onset)) + '</span></div>'
+        + '<div class="cell"><b>' + esc(t("durL")) + '</b><span>' + esc(L(g.dur)) + '</span></div></div></div>'
+        + '<div class="st-sec"><span class="st-lbl">' + esc(t("avoidT")) + '</span>' + li(LA(g.avoid)) + '</div>'
+        + studyTrapBlock(studyTrapsIng(g))
+        + '<details class="st-more"><summary>' + esc(ST("stMore")) + '</summary>'
+        + (g.pop ? '<p><b>' + t("popT") + '</b><br>' + esc(L(g.pop)) + '</p>' : '')
+        + (g.long ? '<p><b>' + t("longT") + '</b><br>' + esc(L(g.long)) + '</p>' : '')
+        + '<p style="margin-bottom:2px"><b>' + esc(t("sideT")) + '</b></p>' + li(LA(g.side))
+        + '</details>'
+        + '<div class="st-actions"><button type="button" class="chip" data-study-quiz="' + key + '">' + esc(ST("stQuizBtn")) + '</button>'
+        + ' <button type="button" class="ghostbtn" data-study-detail="' + key + '">' + esc(ST("stDetailBtn")) + '</button></div>'
+        + '</div></details>';
+      return h;
+    }
+    function studyCardX(x){
+      var key = "x:" + x.id;
+      var caut = [].concat(XSA(x.contra || []), XSA(x.caut || []));
+      var colon = LANG === "ja" ? "：" : ": ";
+      var h = '<details class="xfold study-card" data-cat="' + x.cat + '" data-q="' + esc((x.ja + " " + (x.en || "") + " " + xName(x)).toLowerCase()) + '">'
+        + studyCardHead(xName(x), x.en, x.cat)
+        + '<div class="foldbody st-body">'
+        + (x.mech ? '<div class="st-sec"><span class="st-lbl">' + esc(ST("stMech")) + '</span><p>' + esc(XS(x.mech)) + '</p></div>' : '')
+        + '<div class="st-sec"><span class="st-lbl">' + esc(t("doseT")) + '</span><div class="st-dose">' + (x.dose ? studyDoseHtml(XS(x.dose)) : esc(t("labelCheck"))) + '</div></div>'
+        + (caut.length ? '<div class="st-sec"><span class="st-lbl">' + esc(ST("stNote")) + '</span>' + li(caut) + '</div>' : '')
+        + studyTrapBlock(studyTrapsX(x))
+        + '<details class="st-more"><summary>' + esc(ST("stMore")) + '</summary>';
+      if(x.pop){
+        var rows = [["pregnancy", "popPregL"], ["lactation", "popLactL"], ["child", "popChildL"], ["elderly", "popEldL"]];
+        h += rows.map(function(rw){ return x.pop[rw[0]] ? '<p><b>' + esc(t(rw[1])) + '</b>' + colon + esc(XS(x.pop[rw[0]])) + '</p>' : ''; }).join("");
+      }
+      if(x.inter) h += '<p><b>' + esc(t("interT")) + '</b><br>' + esc(XS(x.inter)) + '</p>';
+      if(x.side && x.side.length) h += '<p style="margin-bottom:2px"><b>' + esc(t("sideT")) + '</b></p>' + li(XSA(x.side));
+      if(x.limit) h += '<p><b>' + esc(t("limitT")) + '</b><br>' + esc(XS(x.limit)) + '</p>';
+      h += '</details>'
+        + '<div class="st-actions"><button type="button" class="chip" data-study-quiz="' + key + '">' + esc(ST("stQuizBtn")) + '</button>'
+        + ' <button type="button" class="ghostbtn" data-study-detail="' + key + '">' + esc(ST("stDetailBtn")) + '</button></div>'
+        + '</div></details>';
+      return h;
+    }
+
+    /* ---------- 復習セクション ---------- */
+    function renderStudyReview(){
+      var box = $("studyReview"); if(!box) return;
+      var items = reviewLoad();
+      if(!items.length){
+        box.innerHTML = '<div class="card" style="padding:12px 14px;margin:0 0 12px"><b>' + esc(ST("stReviewT")) + '</b>'
+          + '<p class="hint" style="margin:6px 0 0">' + esc(ST("stReviewEmpty")) + '</p></div>';
+        return;
+      }
+      var h = '<div class="card" style="padding:12px 14px;margin:0 0 12px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>' + esc(ST("stReviewT")) + '</b>'
+        + '<span class="hint" style="margin:0">' + esc(ST("stReviewCount").replace("{n}", items.length)) + '</span>'
+        + '<button type="button" class="chip" id="studyReviewStart" style="margin-left:auto">' + esc(ST("stReviewStart")) + '</button></div><div style="margin-top:4px">';
+      items.slice().reverse().forEach(function(it){
+        h += '<div class="st-rev-row"><span class="st-rev-stem">' + esc(it.stem.length > 64 ? it.stem.slice(0, 64) + "…" : it.stem) + '</span>'
+          + (it.name ? '<span class="tag">' + esc(it.name) + '</span>' : '')
+          + '<button type="button" class="ghostbtn st-rev-del" data-review-del="' + esc(it.rid) + '" aria-label="×">×</button></div>';
+      });
+      h += '</div></div>';
+      box.innerHTML = h;
+      var sb = $("studyReviewStart"); if(sb) sb.addEventListener("click", startReviewQuiz);
+      box.querySelectorAll("[data-review-del]").forEach(function(b){ b.addEventListener("click", function(){ reviewRemove(b.getAttribute("data-review-del")); renderStudyReview(); }); });
+    }
+
+    /* ---------- 学習タブ描画 ---------- */
+    var studyState = { q: "", cat: "all" };
+    function renderStudy(){
+      var list = $("studyList"); if(!list) return;
+      renderStudyReview();
+      var cats = $("studyCats");
+      if(cats){
+        var ch = '<button type="button" class="chip small" data-study-cat="all" aria-pressed="' + (studyState.cat === "all") + '">' + esc(qt("qzAll")) + '</button> ';
+        CATS.forEach(function(c){ ch += '<button type="button" class="chip small" data-study-cat="' + c.id + '" aria-pressed="' + (studyState.cat === c.id) + '">' + esc(L(c)) + '</button> '; });
+        cats.innerHTML = ch;
+        cats.querySelectorAll("[data-study-cat]").forEach(function(b){ b.addEventListener("click", function(){ studyState.cat = b.getAttribute("data-study-cat"); renderStudy(); }); });
+      }
+      var h = "";
+      ING.forEach(function(g){ h += studyCardIng(g); });
+      XING.forEach(function(x){ h += studyCardX(x); });
+      list.innerHTML = h;
+      applyStudyFilter();
+      var s = $("studySearch");
+      if(s && !s.dataset.bound){ s.dataset.bound = "1"; s.addEventListener("input", function(e){ studyState.q = e.target.value; applyStudyFilter(); }); }
+      if(!list.dataset.bound){
+        list.dataset.bound = "1";
+        list.addEventListener("click", function(e){
+          var qb = e.target.closest("[data-study-quiz]");
+          if(qb){ startFocusQuiz(qb.getAttribute("data-study-quiz")); return; }
+          var db = e.target.closest("[data-study-detail]");
+          if(db) openDetail(db.getAttribute("data-study-detail").slice(2));
+        });
+      }
+    }
+    function applyStudyFilter(){
+      var list = $("studyList"); if(!list) return;
+      var q = studyState.q.trim().toLowerCase();
+      list.querySelectorAll(".study-card").forEach(function(card){
+        var okCat = studyState.cat === "all" || card.getAttribute("data-cat") === studyState.cat;
+        var okQ = !q || (card.getAttribute("data-q") || "").indexOf(q) >= 0;
+        card.style.display = (okCat && okQ) ? "" : "none";
+      });
+    }
+
+    /* ---------- クイズ連動の入口 ---------- */
+    function startFocusQuiz(key){
+      quizState.focus = key; quizState.review = false; quizState.notice = "";
+      var tl = $("tab-lib"); if(tl) tl.click();
+      quizState.open = true;
+      startQuiz();
+      var qbx = $("quizBox"); if(qbx) qbx.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function startReviewQuiz(){
+      if(!reviewLoad().length) return;
+      quizState.review = true; quizState.focus = null; quizState.notice = "";
+      var tl = $("tab-lib"); if(tl) tl.click();
+      quizState.open = true;
+      startQuiz();
+      var qbx = $("quizBox"); if(qbx) qbx.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     refresh();
 </script>
@@ -5642,66 +5930,240 @@ function __rptMed(id, title){
 
 
 
-<!-- PAGE-REPORT v3 (2026-12-21 spec change — Ryuichi directive:
-     the floating always-visible pill of v1.5/v2.5 (position:fixed next
-     to the top-left cluster, re-measured continuously) is ABOLISHED.
-     The page-level Report / Request entry is now ONE quiet static
-     element at the very end of the page (footer position, normal
-     document flow): it never follows the scroll, never overlaps
-     content, and does not assert itself on load — it is simply there
-     when looked for. The per-card chips are unchanged. The entry
-     reuses the shared snippet chip (.studio-rpt-btn), so the shared
-     click handler (opens the Google Form with
-     "surface | page | title" prefilled) and the 10-language label
-     sync apply as-is. Standing spec: STUDIO-CHROME.md
-     (全カードに報告・リクエストフォーム, 2026-12-21 revision). -->
+<!-- PAGE-REPORT v2.5 (2026-12-19 placement spec: in addition to the
+     per-card chips, a page-level Report / Request entry sits next to
+     the STUDIO back button in the top-left cluster). The pill reuses
+     the shared snippet chip (.studio-rpt-btn), so the shared click
+     handler and the 10-language label sync apply as-is. Placement is
+     measured at runtime: 8px right of the rightmost visible left-
+     cluster pill (language / STUDIO back / account when it sits in
+     the top band), re-measured continuously. Collisions are judged on
+     content atoms: if a text-bearing, media or interactive element
+     inside any fixed chrome would be covered, the pill drops to row 2
+     under the back button, and below any open overlay (language menu
+     / account panel) while one is open — so it never overlaps
+     information elements in any state, at any width. When the page
+     auto-hides its chrome, the pill hides with the cluster. -->
 <style>
-#studio-rpt-foot{display:flex;justify-content:center;margin:0;padding:22px 12px calc(26px + env(safe-area-inset-bottom,0px))}
-#studio-rpt-foot .studio-rpt-btn{opacity:.72}
-#studio-rpt-foot .studio-rpt-btn:hover{opacity:1}
+#studio-rpt-page{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100002;transition:transform .34s ease,opacity .34s ease}
+html.studio-chrome-hidden #studio-rpt-page{transform:translateY(-72px);opacity:0;pointer-events:none}
+#studio-rpt-page .studio-rpt-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+#studio-rpt-page .studio-rpt-btn:hover{background:rgba(40,40,48,.9)}
+#studio-rpt-page .studio-rpt-btn:active{transform:scale(.96)}
+@media (max-width:559px){#studio-rpt-page .studio-rpt-btn{min-height:38px;padding:7px 11px;font-size:11px}}
 </style>
 <script>
 (function(){
   var SURFACE='MEDICINE', TITLE='MEDICINE';
-  function bottomBarClearance(){
-    var extra=0, els=document.querySelectorAll('body *');
+  var CLUSTER=['studio-lang-btn','studio-back-btn','studio-acct-btn'];
+  var fixedCache=null, cacheAt=0;
+  function rectOf(el){ if(!el) return null; if(el.__range){ var rr=el.__range.getBoundingClientRect(); return (rr.width>0&&rr.height>0)?rr:null; } var r=el.getBoundingClientRect(); return (r.width>0&&r.height>0)?r:null; }
+  function inter(a,b){ return a && b && a.left<b.right-1 && b.left<a.right-1 && a.top<b.bottom-1 && b.top<a.bottom-1; }
+  function clusterRight(){
+    var maxR=0, vw=window.innerWidth||0;
+    for(var i=0;i<CLUSTER.length;i++){
+      var c=document.getElementById(CLUSTER[i]); if(!c) continue;
+      var r=c.getBoundingClientRect();
+      if(r.width>0 && r.top<56 && r.left<vw*0.5 && r.right>maxR) maxR=r.right;
+    }
+    return maxR;
+  }
+  function atomsOf(el){
+    var atoms=[];
+    var tag=el.tagName;
+    if(tag==='BUTTON'||tag==='A'||tag==='INPUT'||tag==='IMG'||tag==='SVG'||tag==='CANVAS'||tag==='SELECT'||tag==='TEXTAREA') atoms.push(el);
+    var subs=el.querySelectorAll('button,a,input,img,svg,canvas,select,textarea,[role="button"]');
+    for(var i=0;i<subs.length;i++) atoms.push(subs[i]);
+    try{
+      var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return n.nodeValue && n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+      var n; while(n=tw.nextNode()){ var rng=document.createRange(); rng.selectNodeContents(n); atoms.push({__range:rng}); }
+    }catch(e){}
+    return atoms;
+  }
+  function isBackdropArt(el){
+    if(!el||el.__range) return false;
+    var t=el.tagName;
+    if(t!=='IMG'&&t!=='VIDEO') return false;
+    if(el.closest&&el.closest('a,button,[role="button"]')) return false;
+    var cs=getComputedStyle(el);
+    if(cs.position==='absolute'||cs.position==='fixed') return true;
+    var p=el.parentElement;
+    if(p && p.children.length===1 && !p.querySelector('a,button,[role="button"],input,select,textarea')){
+      var hasText=false;
+      for(var i=0;i<p.childNodes.length;i++){ if(p.childNodes[i].nodeType===3 && p.childNodes[i].nodeValue.trim()){ hasText=true; break; } }
+      if(!hasText) return true;
+    }
+    return false;
+  }
+
+  var fullFixed=[], fixedSet=null, fullOpen=false;
+  function collectFixed(){
+    var now=Date.now();
+    if(fixedCache && now-cacheAt<5000) return fixedCache;
+    var out=[], full=[], fset=new Set(), fopen=false, els=document.querySelectorAll('body *');
     for(var i=0;i<els.length;i++){
       var el=els[i];
-      if(el.id==='studio-rpt-foot') continue;
-      if(el.closest && el.closest('#studio-rpt-foot')) continue;
-      var cs=getComputedStyle(el);
-      if(cs.position==='fixed' && (cs.bottom==='0px'||cs.bottom==='0')){
-        var r=el.getBoundingClientRect();
-        // a real bottom bar only: short, wide, and actually sitting on
-        // the viewport's bottom edge (full-screen fixed shells/loaders
-        // with inset:0 must NOT count, or the footer gets ~100vh of
-        // padding — measured defect in v3 first build)
-        if(r.height>0 && r.height<=160 && r.width>window.innerWidth*0.5 &&
-           r.bottom>=window.innerHeight-2 && r.top>=window.innerHeight*0.4 &&
-           r.height>extra) extra=r.height;
+      if(el.id==='studio-rpt-page') continue;
+      if(el.closest && el.closest('#studio-rpt-page')) continue;
+      if(CLUSTER.indexOf(el.id)>=0) continue;
+      var pos=getComputedStyle(el).position;
+      if(pos==='fixed'||pos==='sticky'){
+        out.push({el:el, atoms:atomsOf(el)});
+        fset.add(el);
+        var subs=el.querySelectorAll('*');
+        for(var s2=0;s2<subs.length;s2++) fset.add(subs[s2]);
+        if(pos==='fixed'){
+          var csf=getComputedStyle(el);
+          if(csf.top==='0px'&&csf.bottom==='0px'&&csf.left==='0px'&&csf.right==='0px'){
+            full.push(el);
+            var fr2=el.getBoundingClientRect();
+            var covW=Math.min(fr2.right,window.innerWidth)-Math.max(fr2.left,0);
+            var covH=Math.min(fr2.bottom,window.innerHeight)-Math.max(fr2.top,0);
+            if(covW>=window.innerWidth*0.92 && covH>=window.innerHeight*0.92 && csf.visibility!=='hidden' && csf.display!=='none' && csf.pointerEvents!=='none'){
+              var pts=[[0.5,0.5],[0.25,0.3],[0.75,0.7]], topN=0;
+              for(var p2=0;p2<pts.length;p2++){
+                var tp=document.elementFromPoint(window.innerWidth*pts[p2][0], window.innerHeight*pts[p2][1]);
+                if(tp && (tp===el || el.contains(tp))) topN++;
+              }
+              if(topN>=2) fopen=true;
+            }
+          }
+        }
       }
     }
-    return extra;
+    fixedCache=out; fullFixed=full; fixedSet=fset; fullOpen=fopen; cacheAt=now;
+    return out;
+  }
+  var contentCache=null, contentAt=0;
+  function collectContent(){
+    var now=Date.now();
+    if(contentCache && now-contentAt<5000) return contentCache;
+    collectFixed();
+    var out=[], atoms=atomsOf(document.body);
+    for(var i=0;i<atoms.length;i++){
+      var a=atoms[i];
+      var aEl=a.__range ? (a.__range.startContainer ? a.__range.startContainer.parentElement : null) : a;
+      if(aEl && aEl.closest && aEl.closest('#studio-rpt-page')) continue;
+      if(isBackdropArt(a)) continue;
+      if(fullOpen && !(fixedSet && aEl && fixedSet.has(aEl))) continue;
+      out.push(a);
+    }
+    contentCache=out; contentAt=now;
+    return out;
+  }
+  function hits(rect){
+    var out=[], list=collectFixed();
+    for(var i=0;i<list.length;i++){
+      var item=list[i];
+      if(item.el.isConnected===false) continue;
+      var r=rectOf(item.el); if(!r) continue;
+      if(r.width>=window.innerWidth*0.92 && r.height>=window.innerHeight*0.92) continue;
+      if(!inter(r,rect)) continue;
+      var cs=getComputedStyle(item.el);
+      if(cs.visibility==='hidden' || cs.opacity==='0') continue;
+      for(var j=0;j<item.atoms.length;j++){
+        if(isBackdropArt(item.atoms[j])) continue;
+        var ar=rectOf(item.atoms[j]);
+        if(ar && inter(ar,rect)){ out.push({el:item.el, rect:r}); break; }
+      }
+    }
+    var catoms=collectContent();
+    for(var k=0;k<catoms.length;k++){
+      var ca=catoms[k];
+      if(ca.isConnected===false) continue;
+      var cr=rectOf(ca); if(!cr) continue;
+      if(cr.width>=window.innerWidth*0.92 && cr.height>=window.innerHeight*0.92) continue;
+      if(inter(cr,rect)) out.push({el:ca, rect:cr});
+    }
+    return out;
+  }
+  function place(){
+    var w=document.getElementById('studio-rpt-page'); if(!w) return;
+    var btn=w.querySelector('.studio-rpt-btn'); if(!btn) return;
+    var m=clusterRight();
+    w.style.top='calc(env(safe-area-inset-top, 0px) + 10px)';
+    if(m) w.style.left='calc(env(safe-area-inset-left, 0px) + '+Math.round(m+8)+'px)';
+    var r=rectOf(btn);
+    if(r && (r.right>window.innerWidth-4 || hits(r).length)){
+      var anchor=document.getElementById('studio-back-btn')||document.getElementById('studio-lang-btn');
+      var ar=rectOf(anchor);
+      var leftL=ar?Math.round(ar.left):10;
+      var bw=r.width, bh=r.height;
+      var snap=[];
+      (function(){
+        var L=collectFixed();
+        for(var i=0;i<L.length;i++){
+          var item=L[i];
+          if(item.el.isConnected===false) continue;
+          var cr=rectOf(item.el); if(!cr) continue;
+          if(cr.width>=window.innerWidth*0.92 && cr.height>=window.innerHeight*0.92) continue;
+          var cs=getComputedStyle(item.el);
+          if(cs.visibility==='hidden'||cs.opacity==='0') continue;
+          for(var j=0;j<item.atoms.length;j++){
+            if(isBackdropArt(item.atoms[j])) continue;
+            var ar2=rectOf(item.atoms[j]);
+            if(ar2) snap.push({test:ar2, push:cr, bar:(cs.position==='fixed' && cr.bottom>=window.innerHeight-2 && cr.height<window.innerHeight*0.5)});
+          }
+        }
+        var catoms=collectContent();
+        for(var k=0;k<catoms.length;k++){
+          var rr=rectOf(catoms[k]); if(!rr) continue;
+          if(rr.width>=window.innerWidth*0.92 && rr.height>=window.innerHeight*0.92) continue;
+          snap.push({test:rr, push:rr, bar:false});
+        }
+      })();
+      function snapHits(cand){
+        var out=[];
+        for(var i=0;i<snap.length;i++){ if(inter(snap[i].test,cand)) out.push(snap[i]); }
+        return out;
+      }
+      function cascade(left){
+        var top=58;
+        for(var k=0;k<40;k++){
+          var cand={left:left, top:top, right:left+bw, bottom:top+bh, width:bw, height:bh};
+          var hs=snapHits(cand); if(!hs.length) return {top:top, clean:true};
+          var push=0, floor=window.innerHeight-64;
+          for(var i=0;i<hs.length;i++){
+            if(hs[i].bar){ var cap=hs[i].push.top-44; if(cap<floor) floor=cap; }
+            else if(hs[i].push.bottom>push) push=hs[i].push.bottom;
+          }
+          if(!push && floor>=window.innerHeight-64) return {top:top, clean:false};
+          var nt=Math.round(push)+8;
+          if(nt>floor) nt=floor;
+          if(nt>top+2){ top=nt; }
+          else if(nt<top-2){ return {top:nt, clean:false}; }
+          else return {top:top, clean:false};
+        }
+        return {top:top, clean:false};
+      }
+      var res=cascade(leftL), useLeft=leftL;
+      if(!res.clean){
+        var leftR=Math.max(8, window.innerWidth-bw-12);
+        if(leftR!==leftL){ var resR=cascade(leftR); if(resR.clean){ res=resR; useLeft=leftR; } }
+      }
+      w.style.left=useLeft+'px';
+      w.style.top=(res.top===58?'calc(env(safe-area-inset-top, 0px) + 58px)':res.top+'px');
+    }
   }
   function build(){
     if(!window.__STUDIO_REPORT_BTN__) return false;
-    if(document.getElementById('studio-rpt-foot')) return true;
-    var d=document.createElement('div');
-    d.id='studio-rpt-foot';
-    d.innerHTML=window.__STUDIO_REPORT_BTN__(SURFACE,'page',TITLE);
-    document.body.appendChild(d);
-    applyClearance();
-    setTimeout(applyClearance,1200);
-    setTimeout(applyClearance,3000);
+    if(!document.getElementById('studio-rpt-page')){
+      var d=document.createElement('div');
+      d.id='studio-rpt-page';
+      d.innerHTML=window.__STUDIO_REPORT_BTN__(SURFACE,'page',TITLE);
+      document.body.appendChild(d);
+    }
+    place();
     return true;
   }
-  function applyClearance(){
-    var d=document.getElementById('studio-rpt-foot'); if(!d) return;
-    var ex=bottomBarClearance();
-    if(ex>0) d.style.paddingBottom='calc('+(26+ex+10)+'px + env(safe-area-inset-bottom,0px))';
+  if(window.MutationObserver){
+    try{ new MutationObserver(function(){ cacheAt=0; contentAt=0; }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
   }
   var n=0, iv=setInterval(function(){ if(build()||++n>60){ clearInterval(iv); } },150);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ build(); });
+  setInterval(place,250);
+  window.addEventListener('resize',place);
+  document.addEventListener('click',function(){ cacheAt=0; setTimeout(place,50); },true);
 })();
 </script>
 
