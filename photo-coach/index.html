@@ -40,6 +40,15 @@ h2{font-size:15px;margin:18px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:13px}
 .chips button.on{background:var(--acc);color:#06222a;font-weight:700;border-color:var(--acc)}
+/* Situation chips are folded by default (standing rule 2026-12-19:
+   collapsed-by-default, heading + current state only). The #t-sit
+   heading is the toggle; the selected situation stays readable in
+   .sit-cur while the chips are closed. */
+.chips.closed{display:none}
+#t-sit{cursor:pointer;display:flex;align-items:center;gap:7px}
+#t-sit .sit-cur{color:var(--acc);font-weight:700}
+#t-sit .sit-chev{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--acc);transition:transform .2s;flex:none}
+#t-sit[aria-expanded="true"] .sit-chev{transform:rotate(180deg)}
 .advice{display:flex;flex-direction:column;gap:8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
 .card .h{font-weight:700;font-size:14px;margin-bottom:4px}
@@ -227,8 +236,8 @@ input[type=file]{display:none}
   <h2 id="h-cand"><span id="t-cand"></span> <span class="tag est" id="t-est"></span></h2>
   <div class="cands" id="cands"></div>
 
-  <h2 id="t-sit"></h2>
-  <div class="chips" id="chips"></div>
+  <h2 id="t-sit" role="button" tabindex="0" aria-expanded="false" aria-controls="chips"></h2>
+  <div class="chips closed" id="chips"></div>
 
   <h2 id="t-advice"></h2>
   <div class="advice" id="advice"></div>
@@ -734,13 +743,36 @@ function renderStatic(){
   if(typeof renderChallengeHead==="function")renderChallengeHead();
   $("live-empty").textContent=T("emptyLive"); $("still-empty").textContent=T("emptyStill");
   $("t-cand").textContent=T("cand"); $("t-est").textContent=T("est");
-  $("t-sit").textContent=T("sit"); $("t-advice").textContent=T("advice"); $("t-note").textContent=T("note");
+  buildSitHead(); $("t-advice").textContent=T("advice"); $("t-note").textContent=T("note");
   const sel=$("lang"); sel.innerHTML=""; LANGS.forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=l;if(l===lang)o.selected=true;sel.appendChild(o);});
   renderChips(); if(lastA)renderResults(lastA); else if(curSit)renderAdvice();
+}
+function updateSitCur(){
+  const el=$("sitCur"); if(!el) return;
+  const s=SITUATIONS.find(x=>x.id===curSit);
+  el.textContent=s?sitName(s):"";
+}
+function toggleSit(){
+  const c=$("chips"); if(!c) return;
+  const closed=c.classList.toggle("closed");
+  $("t-sit").setAttribute("aria-expanded",String(!closed));
+}
+function buildSitHead(){
+  const h=$("t-sit"); if(!h) return;
+  h.textContent=T("sit");
+  const cur=document.createElement("span"); cur.className="sit-cur"; cur.id="sitCur"; h.appendChild(cur);
+  const ch=document.createElement("span"); ch.className="sit-chev"; ch.setAttribute("aria-hidden","true"); h.appendChild(ch);
+  if(!h.dataset.foldWired){
+    h.dataset.foldWired="1";
+    h.addEventListener("click",toggleSit);
+    h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleSit();}});
+  }
+  updateSitCur();
 }
 function renderChips(){
   const c=$("chips"); c.innerHTML="";
   SITUATIONS.forEach(s=>{const b=document.createElement("button");b.textContent=sitName(s);if(s.id===curSit)b.className="on";b.onclick=()=>{curSit=s.id;renderChips();renderAdvice();};c.appendChild(b);});
+  updateSitCur();
 }
 function metric(k,v,tag){return `<div class="metric"><div class="k">${k} <span class="tag ${tag==="m"?"meas":"est"}">${tag==="m"?T("meas"):T("est")}</span></div><div class="v">${v}</div></div>`;}
 function renderResults(a){
