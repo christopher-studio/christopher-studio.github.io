@@ -6114,7 +6114,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
     if(!btn || !panel) return;
 
     var el = new Audio();
-    el.loop = true; el.preload = "auto"; el.src = BASE + TRACKS[cur].file;
+    el.loop = true; el.preload = "none"; el.src = BASE + TRACKS[cur].file;
     el.volume = vol;
     try{ el.preservesPitch = false; }catch(e){}
     if(typeof S.pos === "number" && S.pos > 1){
