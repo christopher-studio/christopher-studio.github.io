@@ -572,6 +572,31 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 700; color: #5f7296; pointer-events: none; }
 
+      .bv-fshint { position: absolute; top: 25px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 700; color: #5f7296; pointer-events: none; }
+
+      /* Swipe fullscreen (2026-12-21, Ryuichi): in the 3D views a
+         fast vertical flick on the stage expands it over the whole
+         viewport (position:fixed — iPhone Safari has no element
+         fullscreen API); a downward flick or the exit button
+         returns. The stage z-index sits above the page chrome
+         (lang / account / report at 100002-100003) so no fixed
+         chrome overlaps the view, while the article layers (panel,
+         restore tab, full reader) are promoted above the stage so
+         a tap inside fullscreen still opens the reader over it. */
+      .bv-stagewrap.bv-fs { position: fixed; inset: 0; z-index: 100010; background: #05070d; height: 100vh; height: 100dvh; }
+
+      .bv-root.bv-fs-on .bv-stagewrap { margin-right: 0 !important; }
+
+      .bv-root.bv-fs-on .bv-panel { z-index: 100020; }
+
+      .bv-root.bv-fs-on .bv-panel-tab { z-index: 100030; }
+
+      .bv-root.bv-fs-on .bv-full { z-index: 100040; }
+
+      .bv-fs-exit { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #26355a; background: rgba(19, 28, 48, 0.88); color: #cdd8ee; font-size: 16px; cursor: pointer; z-index: 9; }
+
+      .bv-fs-exit[hidden] { display: none !important; }
+
       .bv-label { position: absolute; transform: translate(-50%, -130%); background: none; border: 0; padding: 2px 3px; font-family: inherit; font-size: 11.5px; font-weight: 800; color: #dbe5f7; text-shadow: 0 1px 5px #000, 0 0 2px #000; cursor: pointer; white-space: nowrap; }
 
       .bv-leader { position: absolute; width: 1px; background: rgba(180, 200, 235, 0.4); transform-origin: top left; pointer-events: none; }
@@ -1615,6 +1640,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "groundFig": {"ja":"同じ図解タイプ「{0}」","en":"Same diagram type “{0}”","ko":"같은 도해 타입 「{0}」","zh":"相同图解类型「{0}」","zht":"相同圖解類型「{0}」","es":"Mismo tipo de diagrama «{0}»","fr":"Même type de diagramme « {0} »","de":"Gleicher Diagrammtyp „{0}“","pt":"Mesmo tipo de diagrama: {0}","it":"Stesso tipo di diagramma «{0}»"},
   "groundKw": {"ja":"共通の言葉「{0}」","en":"Shared word “{0}”","ko":"공통 키워드 「{0}」","zh":"共同词汇「{0}」","zht":"共通關鍵字「{0}」","es":"Palabra clave común «{0}»","fr":"Mot-clé commun « {0} »","de":"Gemeinsames Wort „{0}“","pt":"Palavra comum: {0}","it":"Parola chiave comune «{0}»"},
   "hintBrain": {"ja":"ドラッグで回転 ・ ピンチ／ホイールでズーム ・ タップで開く","en":"Drag to rotate · Pinch / scroll to zoom · Tap to open","ko":"드래그로 회전 ・ 핀치/휠로 줌 ・ 탭으로 열기","zh":"拖动以旋转 ・ 双指缩放/滚轮缩放 ・ 点击以打开","zht":"拖曳以旋轉 ・ 縮放以放大縮小 ・ 點擊以開啟","es":"Arrastra para rotar ・ Pellizca o usa la rueda para hacer zoom ・ Toca para abrir","fr":"Faire glisser pour faire pivoter ・ Pincer/molette pour zoomer ・ Taper pour ouvrir","de":"Ziehen zum Drehen ・ Zoomen mit Pinch/Rad ・ Tippen zum Öffnen","pt":"Arraste para girar ・ Pinça/Roda para zoom ・ Toque para abrir","it":"Trascina per ruotare ・ Pizzica/rotella per zoomare ・ Tocca per aprire"},
+  "hintFs": {"ja":"上スワイプで全画面","en":"Swipe up for full screen","ko":"위로 스와이프하면 전체 화면","zh":"上滑进入全屏","zht":"上滑進入全螢幕","es":"Desliza hacia arriba para pantalla completa","fr":"Balayez vers le haut pour le plein écran","de":"Nach oben wischen für Vollbild","pt":"Deslize para cima para tela cheia","it":"Scorri verso l'alto per lo schermo intero"},
+  "hintFsExit": {"ja":"下スワイプか ✕ で戻る","en":"Swipe down or tap ✕ to exit","ko":"아래로 스와이프하거나 ✕를 눌러 종료","zh":"下滑或点 ✕ 退出","zht":"下滑或點 ✕ 退出","es":"Desliza hacia abajo o toca ✕ para salir","fr":"Balayez vers le bas ou touchez ✕ pour quitter","de":"Nach unten wischen oder ✕ tippen zum Beenden","pt":"Deslize para baixo ou toque em ✕ para sair","it":"Scorri verso il basso o tocca ✕ per uscire"},
   "hintSphere": {"ja":"ドラッグで回転 ・ ピンチ／ホイールでズーム ・ タップで開く（地球表示：棚が球面の帯、項目が緯度経度の格子）","en":"Drag to rotate · Pinch / scroll to zoom · Tap to open (globe view: shelves are bands on a globe, items on a lat/long lattice)","ko":"드래그로 회전 ・ 핀치/휠로 줌 ・ 탭으로 열기 (지구본 보기: 선반은 구면의 띠, 항목은 위도 경도 격자)","zh":"拖动以旋转 ・ 双指缩放/滚轮缩放 ・ 点击以打开（地球视图：架子是球面上的带，条目是经纬网格）","zht":"拖曳以旋轉 ・ 縮放以放大縮小 ・ 點擊以開啟（地球檢視：書架是球面上的帶，條目是經緯網格）","es":"Arrastra para rotar ・ Pellizca o usa la rueda para hacer zoom ・ Toca para abrir (vista globo: los estantes son bandas en un globo, los elementos una retícula de latitud/longitud)","fr":"Faire glisser pour faire pivoter ・ Pincer/molette pour zoomer ・ Taper pour ouvrir (vue globe : les rayons sont des bandes sur un globe, les éléments un treillis latitude/longitude)","de":"Ziehen zum Drehen ・ Zoomen mit Pinch/Rad ・ Tippen zum Öffnen (Globusansicht: Regale sind Bänder auf einem Globus, Objekte ein Breiten-/Längengitter)","pt":"Arraste para girar ・ Pinça/Roda para zoom ・ Toque para abrir (vista globo: as estantes são faixas num globo, os itens uma grade de latitude/longitude)","it":"Trascina per ruotare ・ Pizzica/rotella per zoomare ・ Tocca per aprire (vista globo: gli scaffali sono fasce su un globo, gli elementi un reticolo latitudine/longitudine)"},
   "legend": {"ja":"棚 — タップでフォーカス","en":"Shelves — tap to focus","ko":"선반 — 탭하여 포커스","zh":"架子 — 点击以聚焦","zht":"書架 — 點擊以聚焦","es":"Estantes — Toca para enfocar","fr":"Rayons — Taper pour faire le focus","de":"Regal — zum Fokussieren tippen","pt":"Estantes — Toque para focar","it":"Scaffale — Tocca per mettere a fuoco"},
   "linksHead": {"ja":"関連リンク","en":"Related links","ko":"관련 링크","zh":"相关链接","zht":"相關連結","es":"Enlaces relacionados","fr":"Liens associés","de":"Verwandte Links","pt":"Links relacionados","it":"Link correlati"},
@@ -1735,8 +1762,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
      Internally a view still maps to (mode, arrange): rings =
      (graph, rings), globe = (graph, sphere); stars is its own
      mode. Default view = shelf list. */
-  var BV_VIEW_ORDER = ["list", "rings", "brain", "globe", "stars"];
-  var BV_DEFAULT_MODE = "list";
+  var BV_VIEW_ORDER = ["rings", "brain", "globe", "stars", "list"];
+  var BV_DEFAULT_MODE = "rings";
   var mode = "list";
   function viewOf() { return mode === "list" ? "list" : mode === "brain" ? "brain" : mode === "stars" ? "stars" : (arrange === "sphere" ? "globe" : "rings"); }
   function hintForView(v) { return v === "rings" ? L("hintRings") : v === "globe" ? L("hintSphere") : v === "brain" ? L("hintBrain") : v === "stars" ? L("hintStars") : L("hintList"); }
@@ -1814,6 +1841,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   function setShellMode(m) { /* retired: the brain is always ghost */ }
   function syncShellChrome() { /* retired */ }
   var elFull = null, elFArticle = null, elFTitle = null, elFBack = null, elPanelTab = null, elFPBody = null;
+  var elFsExit = null, elFsHint = null;
 
   /* ---------- skeleton DOM (built once, lazily on first open) ---------- */
   function buildSkeleton() {
@@ -1825,7 +1853,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       '<div class="bv-stagewrap"><canvas class="bv-canvas"></canvas>' +
       '<div class="bv-labels"></div><div class="bv-glabels"></div>' +
       '<div class="bv-rlabels"></div><div class="bv-slabels"></div><div class="bv-hub" hidden></div>' +
-      '<div class="bv-hint"></div><div class="bv-tip"></div>' +
+      '<div class="bv-hint"></div><div class="bv-fshint"></div><button type="button" class="bv-fs-exit" hidden aria-label="exit full screen">✕</button><div class="bv-tip"></div>' +
       '<div class="bv-loading"></div>' +
       '<div class="bv-boot" hidden><div class="bv-boot-card"><div class="bv-boot-name">BRAIN VIEW</div><div class="bv-boot-phase"></div><div class="bv-boot-phase bv-boot-skip"></div></div></div>' +
       '</div>' +
@@ -1837,6 +1865,9 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       /* CC-BY attribution for the brain shape (one short line). */
       '<p class="bv-credit433" style="margin:2px 4px 8px;font-size:10px;opacity:.62">Brain shape: "Anatomical Human Brain" by Mox3DModels (Sketchfab, CC-BY)</p>';
     elHint = root.querySelector(".bv-hint");
+    elFsHint = root.querySelector(".bv-fshint");
+    elFsExit = root.querySelector(".bv-fs-exit");
+    elFsExit.addEventListener("click", function () { exitFS(); });
     elRail = root.querySelector(".bv-rail-btns");
     root.querySelector(".bv-rail h5").textContent = "";
     elStage = root.querySelector(".bv-stagewrap");
@@ -1905,6 +1936,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       elSLabels.appendChild(d); sLabelEls.push(d);
     });
     bindPointer();
+    bindSwipeFS();
+    refreshFsHint();
     if (window.ResizeObserver) new ResizeObserver(function () { resize(); }).observe(elStage);
     window.addEventListener("orientationchange", function () { setTimeout(resize, 60); setTimeout(resize, 350); });
     built = true;
@@ -2010,6 +2043,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     dataReady = true;
     builtLang = lang();
     resize();
+    if (viewOf() !== BV_DEFAULT_MODE) setView(BV_DEFAULT_MODE);
     runBoot();
     /* Address-code deep link: #t=<base36 library index> opens that
        topic's full article directly. */
@@ -3508,6 +3542,7 @@ function geoClassify(title, body, genreCode, idx) {
     if (elFBack) elFBack.textContent = "‹ " + L("readerBack");
     root.querySelector(".bv-rail h5").textContent = L("legend");
     elHint.textContent = focusShelf >= 0 ? fmt("focusHint", genreName(focusShelf)) : hintForView(viewOf());
+    refreshFsHint();
     if (elHub) elHub.innerHTML = "<b>" + esc(L("hubTitle")) + "</b>";
     railBtns.forEach(function (b, i) {
       b.querySelector(".nm").textContent = genreName(i);
@@ -4103,6 +4138,8 @@ function geoClassify(title, body, genreCode, idx) {
     syncModeControls(mode);
     if (v !== "rings" && v !== "globe" && v !== "stars") hideRingLabels();
     elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : hintForView(v);
+    if (fsOn && !fsIs3D()) exitFS();
+    refreshFsHint();
     if (mode === "list") { buildList(); return; }
     if (v === "globe") ensureEarthData();
     if (v === "stars") {
@@ -4193,6 +4230,88 @@ function geoClassify(title, body, genreCode, idx) {
     cam.y = py - fitCY - (py - fitCY - cam.y) * f;
     cam.zoom = nz; camAnim = null;
   }
+  /* ---------- swipe fullscreen (2026-12-21, Ryuichi) ----------
+     A fast, vertical-dominant flick on the 3D stage toggles a
+     fixed-position fullscreen stage: flick up enters, flick down
+     (or the exit button) leaves. Flick vs orbit-drag separation:
+     single touch/pen pointer, total duration <= 400 ms, vertical
+     travel >= 64 px, |dy| >= 2x|dx|, and the trailing-window
+     release velocity >= 0.35 px/ms in the flick direction. A slow
+     or diagonal drag therefore only ever orbits/pans, and the
+     toggle fires on release, never mid-gesture. All timing uses
+     ev.timeStamp (event creation time), so main-thread jank that
+     delays handler delivery cannot stretch a flick into a drag.
+     The view state
+     (orientation, zoom, selection) lives in module variables and
+     the canvas element is never re-created, so entering/leaving
+     preserves it exactly; the page scroll position is saved and
+     restored. */
+  var fsOn = false, fsSavedScroll = 0, fsSavedOverflow = "";
+  function fsIs3D() { var v = viewOf(); return v === "brain" || v === "globe" || v === "stars"; }
+  function refreshFsHint() {
+    if (!elFsHint) return;
+    if (!fsIs3D()) { elFsHint.textContent = ""; elFsHint.style.display = "none"; return; }
+    elFsHint.style.display = "";
+    elFsHint.textContent = fsOn ? L("hintFsExit") : L("hintFs");
+  }
+  function enterFS() {
+    if (fsOn || !elStage) return;
+    fsOn = true;
+    fsSavedScroll = window.scrollY || 0;
+    fsSavedOverflow = document.body.style.overflow || "";
+    document.body.style.overflow = "hidden";
+    root.classList.add("bv-fs-on");
+    elStage.classList.add("bv-fs");
+    if (elFsExit) elFsExit.hidden = false;
+    refreshFsHint();
+    requestAnimationFrame(function () { resize(); });
+  }
+  function exitFS() {
+    if (!fsOn) return;
+    fsOn = false;
+    root.classList.remove("bv-fs-on");
+    elStage.classList.remove("bv-fs");
+    if (elFsExit) elFsExit.hidden = true;
+    document.body.style.overflow = fsSavedOverflow;
+    window.scrollTo(0, fsSavedScroll);
+    refreshFsHint();
+    requestAnimationFrame(function () { resize(); });
+  }
+  function bindSwipeFS() {
+    var tr = null;
+    elStage.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType !== "touch" && ev.pointerType !== "pen") { tr = null; return; }
+      if (!dataReady || !fsIs3D()) { tr = null; return; }
+      if (elPanel.contains(ev.target)) { tr = null; return; }
+      if (elFsExit && elFsExit.contains(ev.target)) { tr = null; return; }
+      if (ev.target.closest && ev.target.closest(".bv-label")) { tr = null; return; }
+      if (tr) { tr = null; return; } /* a second finger cancels the flick */
+      tr = { id: ev.pointerId, sx: ev.clientX, sy: ev.clientY, t0: ev.timeStamp, samples: [{ x: ev.clientX, y: ev.clientY, t: ev.timeStamp }] };
+    });
+    elStage.addEventListener("pointermove", function (ev) {
+      if (!tr || ev.pointerId !== tr.id) return;
+      tr.samples.push({ x: ev.clientX, y: ev.clientY, t: ev.timeStamp });
+      if (tr.samples.length > 14) tr.samples.shift();
+    });
+    function fsEnd(ev, cancelled) {
+      if (!tr || ev.pointerId !== tr.id) return;
+      var g = tr; tr = null;
+      if (cancelled) return;
+      var now = ev.timeStamp;
+      var dx = ev.clientX - g.sx, dy = ev.clientY - g.sy;
+      if (now - g.t0 > 400) return;
+      if (Math.abs(dy) < 64) return;
+      if (Math.abs(dy) < 2 * Math.abs(dx)) return;
+      var ref = g.samples[0];
+      for (var i = 0; i < g.samples.length; i++) { if (g.samples[i].t <= now - 50) ref = g.samples[i]; else break; }
+      var vy = (ev.clientY - ref.y) / Math.max(1, now - ref.t);
+      if (dy < 0 && vy <= -0.35 && !fsOn) { enterFS(); stopGlide(); }
+      else if (dy > 0 && vy >= 0.35 && fsOn) { exitFS(); stopGlide(); }
+    }
+    elStage.addEventListener("pointerup", function (ev) { fsEnd(ev, false); });
+    elStage.addEventListener("pointercancel", function (ev) { fsEnd(ev, true); });
+  }
+
   function bindPointer() {
     /* document-level drag tracker (scoped to this view): a drag that
        starts on a shelf label / rail button ends with a synthetic
@@ -4218,6 +4337,7 @@ function geoClassify(title, body, genreCode, idx) {
          own click handlers own these targets. */
       if (elArrange && elArrange.contains(ev.target)) return;
       if (elShell && elShell.contains(ev.target)) return;
+      if (elFsExit && elFsExit.contains(ev.target)) return;
       if (ev.target.closest && ev.target.closest(".bv-label")) return;
       lastGrab = performance.now();
       try { elStage.setPointerCapture(ev.pointerId); } catch (err) {}
@@ -5256,9 +5376,9 @@ function geoClassify(title, body, genreCode, idx) {
   window.__BRAIN_VIEW__ = {
     getState: function () {
       var oe = oriEuler();
-      return { mode: mode, arrange: arrange, view: viewOf(), starsReady: starsReadyFlag, nobelCards: topics.filter(function (t) { return !!t.nb; }).length, yaw: oe.yaw, pitch: oe.pitch, roll: oe.roll, zoom: cam.zoom, camX: cam.x, camY: cam.y, selected: selected, panelOpen: elPanel ? elPanel.classList.contains("open") : false, fullOpen: fullOpen, viewOrder: BV_VIEW_ORDER.slice(), focusShelf: focusShelf, gliding: glide.active, dataReady: dataReady, nodes: N, edges: EDGES.length, wordEdges: WORD_EDGES.length, orphans: stats.orphans, graphSource: graphSource, loadFailed: loadFailed, pulses: pulses.length, search: { q: searchQuery, hits: searchHitsNow } };
+      return { mode: mode, arrange: arrange, view: viewOf(), starsReady: starsReadyFlag, nobelCards: topics.filter(function (t) { return !!t.nb; }).length, yaw: oe.yaw, pitch: oe.pitch, roll: oe.roll, zoom: cam.zoom, camX: cam.x, camY: cam.y, selected: selected, panelOpen: elPanel ? elPanel.classList.contains("open") : false, fullOpen: fullOpen, fsOn: fsOn, viewOrder: BV_VIEW_ORDER.slice(), focusShelf: focusShelf, gliding: glide.active, dataReady: dataReady, nodes: N, edges: EDGES.length, wordEdges: WORD_EDGES.length, orphans: stats.orphans, graphSource: graphSource, loadFailed: loadFailed, pulses: pulses.length, search: { q: searchQuery, hits: searchHitsNow } };
     },
-    resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, setView: setView, openFull: expandFull, closeFull: closeFull,
+    resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, setView: setView, openFull: expandFull, closeFull: closeFull, enterFS: enterFS, exitFS: exitFS,
     getGlobeGeo: function () { return getGlobeGeo(); },
     getStarsInfo: function () { return getStarsInfo(); },
     getConnections: function (i) { return { main: (adj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }), word: (wordAdj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }) }; },
