@@ -541,9 +541,11 @@
       <!-- ============ 症状チェック ============ -->
       <section class="view active" id="view-check">
         <div class="bodyhero">
-          <div class="bh-banner" id="heroBanner" aria-hidden="true"></div>
-          <h2 data-i18n="bodyT">体の部位から探す</h2>
-          <p class="hint" data-i18n="bodyH">体の気になる場所をタップしてください。症状の名前が分からなくても、絵の体を触るだけで候補の成分まで進めます。</p>
+          <details class="xfold foldplain" id="bodyFold">
+            <summary><span class="ftitle" data-i18n="bodyT">体の部位から探す</span><span class="selsum" id="bodySum"></span></summary>
+            <div class="foldbody">
+              <div class="bh-banner" id="heroBanner" aria-hidden="true"></div>
+              <p class="hint" data-i18n="bodyH">体の気になる場所をタップしてください。症状の名前が分からなくても、絵の体を触るだけで候補の成分まで進めます。</p>
           <div class="bh-switch" id="bodySwitch"></div>
           <div class="bh-main">
             <div class="bh-fig" id="bodyFig"></div>
@@ -560,6 +562,8 @@
             <div class="foldbody">
               <p class="hint" data-i18n="bodyGenH">熱やだるさのように、場所が決まらない症状はこちらから選んでください。</p>
               <div class="chips symgrid mini" id="bodyGeneral"></div>
+            </div>
+          </details>
             </div>
           </details>
         </div>
@@ -1631,8 +1635,15 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
               names.push(n.length > 12 ? n.slice(0,12) : n);
             }
           });
-          s3.textContent = names.join("、") + (state.med.size > 2 ? " +"+(state.med.size-2) : "");
+          s3.textContent = names.join(JSEP()) + (state.med.size > 2 ? " +"+(state.med.size-2) : "");
         }
+      }
+      var bs = $("bodySum");
+      if(bs){
+        var mName = t({adult:"modelAdult", male:"modelMale", female:"modelFemale", child:"modelChild"}[state.bodyModel] || "modelAdult");
+        var vName = state.bodyView === "front" ? t("viewFront") : t("viewBack");
+        var bparts = []; state.bodySel.forEach(function(k){ bparts.push(selKeyName(k)); });
+        bs.textContent = mName + " \u00b7 " + vName + (bparts.length ? ": " + bparts.slice(0, 2).join(JSEP()) + (bparts.length > 2 ? " +" + (bparts.length - 2) : "") : ": " + t("selNone"));
       }
       var rs = $("regSum");
       if(rs) rs.textContent = state.myMeds.size ? state.myMeds.size + L({ja:"件登録", en:" selected", ko:"개 등록", es:" seleccionados", fr:" sélectionnés", zh:" 件已登记", zht:" 件已登記", pt:" selecionados", de:" ausgewählt", it:" selezionati"}) : t("selNone");
@@ -2034,7 +2045,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         h += '<p class="hint" style="margin-top:2px">'+esc(t("bodyNone"))+'</p>';
       } else {
         var names = []; state.bodySel.forEach(function(k){ names.push(selKeyName(k)); });
-        h += '<div class="bh-partname">'+esc(names.join("、"))+'</div>';
+        h += '<div class="bh-partname">'+esc(names.join(JSEP()))+'</div>';
         var onotes = []; state.bodySel.forEach(function(k){ var b = k.split(":")[0]; if(ORGNOTE[b] && onotes.indexOf(b) < 0) onotes.push(b); }); if(state.bodyZoomFrom && ORGNOTE[state.bodyZoomFrom] && onotes.indexOf(state.bodyZoomFrom) < 0) onotes.push(state.bodyZoomFrom); onotes.forEach(function(b){ h += '<div class="bh-note">'+esc(L(ORGNOTE[b]))+'</div>'; });
         var symset = [];
         state.bodySel.forEach(function(k){ symsForKey(k).forEach(function(x){ if(symset.indexOf(x)<0) symset.push(x); }); });
@@ -2207,6 +2218,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
     }
     function renderBodyAll(){
       renderBodySwitch(); renderBodyFig(); renderBodyPanel(); renderBodyConfirm(); renderBodyZoom(); renderBodyList(); renderBodyGeneral();
+      updateStepSums();
       var hb = $("heroBanner"); if(hb && !hb.innerHTML) hb.innerHTML = heroBannerSVG();
     }
 
@@ -2380,7 +2392,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
           if(hay.indexOf(q) < 0) return;
         }
         count++;
-        var treats = g.treats.slice(0,4).map(symName).join("、");
+        var treats = g.treats.slice(0,4).map(symName).join(JSEP());
         var inCmp = state.compare.has(g.id);
         html += '<div class="ing-card"><button class="growbtn" type="button" data-detail="'+g.id+'"><span class="grow">'
           + '<span class="nm">'+esc(L(g.name))+'</span> <span class="tag">'+esc(catName(g.cat))+'</span><br>'
@@ -2448,12 +2460,12 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
       }
       var h = '<h2 class="sec" style="margin-top:2px">'+esc(t("cmpT"))+'</h2><div style="overflow-x:auto"><table class="brands cmp">'
         + "<tr><th></th>"+ids.map(function(id){ var g=ingById(id); return "<th style='width:auto'><button class='linkbtn' type='button' data-detail='"+id+"'>"+esc(L(g.name))+"</button></th>"; }).join("")+"</tr>"
-        + row(t("treatsT"), function(g){ return g.treats.map(symName).join("、"); })
+        + row(t("treatsT"), function(g){ return g.treats.map(symName).join(JSEP()); })
         + row(t("onsetL"), function(g){ return esc(L(g.onset)); })
         + row(t("durL"), function(g){ return esc(L(g.dur)); })
         + row(t("doseLbl"), function(g){ return esc(L(g.dose)); })
-        + row(t("sideT"), function(g){ return LA(g.side).join("、"); })
-        + row(t("avoidT"), function(g){ return LA(g.avoid).join("、"); })
+        + row(t("sideT"), function(g){ return LA(g.side).join(JSEP()); })
+        + row(t("avoidT"), function(g){ return LA(g.avoid).join(JSEP()); })
         + row(t("countryNow"), function(g){ return availBadge(availOf(g)); })
         + "</table></div>";
       $("cmpBody").innerHTML = h;
@@ -2754,7 +2766,7 @@ return out;
         if(cc===COUNTRY) return;
         var code = g.avail[cc] || "otc";
         var plist = (PRODUCTS[g.id]||{})[cc] || [];
-        var names = plist.length ? plist.map(function(pr){ return pr[0]; }).join("、") : (g.brands[cc]||[]).join("、");
+        var names = plist.length ? plist.map(function(pr){ return pr[0]; }).join(JSEP()) : (g.brands[cc]||[]).join(JSEP());
         h += '<tr><th>'+esc(L(COUNTRIES[cc]))+'</th><td>'+availBadge(code)+(names ? '<div style="margin-top:4px">'+esc(names)+'</div>' : '')+'</td></tr>';
       });
       h += '</table></div>';
@@ -3366,7 +3378,7 @@ return out;
       if (scope && scope !== "all") pool = pool.filter(function(b){ return b.cat === scope; });
       if (!pool.length) return null;
       var b = pool[Math.floor(Math.random() * pool.length)];
-      var lang = (typeof LANG !== "undefined" && (LANG === "ja" || LANG === "en")) ? LANG : "en";
+      var lang = (typeof LANG !== "undefined" && b.stem[LANG]) ? LANG : ((typeof LANG !== "undefined" && LANG === "ja") ? "ja" : "en");
       return { stem: (b.stem[lang] || b.stem.ja), media: null, choices: b.choices.map(function(c){ return c[lang] || c.ja; }), answer: b.answer, explain: (b.explain[lang] || b.explain.ja), src: b.src || "" };
     }
     /* ================= QUIZ (auto-generated from guide data) ================= */
@@ -3484,7 +3496,7 @@ return out;
         var notIn = Object.keys(allC).filter(function(c){ return x.crude.indexOf(c)<0; });
         correct = qpick(x.crude);
         return finish("sCrude", {name:qNameX(x)}, [correct].concat(qsample(notIn, 3)),
-          x.crude.join("、"), (x.srcs||[]).join(" / "));
+          x.crude.join(JSEP()), (x.srcs||[]).join(" / "));
       }
       if(type==="crudeR"){
         var allC2 = {}; P.kampo.forEach(function(o){ (o.crude||[]).forEach(function(c){ allC2[c]=1; }); });
@@ -3493,7 +3505,7 @@ return out;
         var withoutC = P.kampo.filter(function(o){ return (o.crude||[]).indexOf(crude)<0; });
         x = qpick(withC); if(!x || withoutC.length<3) return null;
         return finish("sCrudeR", {crude:crude}, [qNameX(x)].concat(qsample(withoutC,3).map(qNameX)),
-          x.crude.join("、"), (x.srcs||[]).join(" / "));
+          x.crude.join(JSEP()), (x.srcs||[]).join(" / "));
       }
       if(type==="sho"){
         var ks = P.kampo.filter(function(o){ return o.sho; });
@@ -3669,6 +3681,7 @@ return out;
 
     refresh();
 </script>
+<script src="qbank-i18n.js"></script><script>if(window.__QB18__){try{QBANK.forEach(function(q){var a=window.__QB18__[q.id];if(!a)return;Object.assign(q.stem,a.stem);Object.assign(q.explain,a.explain);q.choices.forEach(function(c,i){if(a.choices&&a.choices[i])Object.assign(c,a.choices[i]);});});}catch(e){}}</script>
   
 <!-- STUDIO-BACK-BTN v1 (2026-12-19, Ryuichi directive — standing rule in
      STUDIO-CHROME.md: "全ページに STUDIO ボタン必須"): the universal
