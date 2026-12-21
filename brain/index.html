@@ -574,15 +574,18 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-fshint { position: absolute; top: 25px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 700; color: #5f7296; pointer-events: none; }
 
-      /* Swipe fullscreen (2026-12-21, Ryuichi): in the 3D views a
-         fast vertical flick on the stage expands it over the whole
-         viewport (position:fixed — iPhone Safari has no element
-         fullscreen API); a downward flick or the exit button
-         returns. The stage z-index sits above the page chrome
-         (lang / account / report at 100002-100003) so no fixed
-         chrome overlaps the view, while the article layers (panel,
-         restore tab, full reader) are promoted above the stage so
-         a tap inside fullscreen still opens the reader over it. */
+      /* Figure-only fullscreen (2026-12-21, Ryuichi): the stage
+         expands over the whole viewport (position:fixed — iPhone
+         Safari has no element fullscreen API). Entry: a fast
+         downward flick on the header stack above the stage, the
+         expand button at the stage's top-right, or an upward
+         flick on the stage itself; exit: the ✕ in the same corner
+         or an upward flick. The stage z-index sits above the page
+         chrome (lang / account / report at 100002-100003) so no
+         fixed chrome overlaps the view, while the article layers
+         (panel, restore tab, full reader) are promoted above the
+         stage so a tap inside fullscreen still opens the reader
+         over it. */
       .bv-stagewrap.bv-fs { position: fixed; inset: 0; z-index: 100010; background: #05070d; height: 100vh; height: 100dvh; }
 
       .bv-root.bv-fs-on .bv-stagewrap { margin-right: 0 !important; }
@@ -596,6 +599,33 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       .bv-fs-exit { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #26355a; background: rgba(19, 28, 48, 0.88); color: #cdd8ee; font-size: 16px; cursor: pointer; z-index: 9; }
 
       .bv-fs-exit[hidden] { display: none !important; }
+
+      /* Figure-only means ONLY the figure: while the stage is
+         fullscreen, both hint lines leave with the rest of the UI.
+         The exit button is the one control that remains. */
+      .bv-stagewrap.bv-fs .bv-hint, .bv-stagewrap.bv-fs .bv-fshint { display: none !important; }
+
+      /* The always-visible expand button: same corner, same dress
+         as the exit button — one button spot on the stage, its
+         meaning flips with the mode. The FS hint line keeps clear
+         of that corner. */
+      .bv-fs-open { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #26355a; background: rgba(19, 28, 48, 0.88); color: #cdd8ee; cursor: pointer; z-index: 9; display: flex; align-items: center; justify-content: center; padding: 0; }
+
+      .bv-fs-open[hidden] { display: none !important; }
+
+      .bv-fs-open:active { transform: scale(0.94); }
+
+      /* When a selection is minimised, its restore tab rides the
+         right edge at mid-height and can reach the button's row
+         on phones — the button steps one tab-width left rather
+         than sit under it. */
+      .bv-root.bv-panel-min .bv-fs-open { right: 58px; }
+
+      .bv-fshint { padding-left: 60px; padding-right: 60px; }
+
+      /* While a header down-flick is arming (or figure mode is
+         on), the pull-to-refresh pill stays out of the way. */
+      html.bvfig #ptr-ind { display: none !important; }
 
       .bv-label { position: absolute; transform: translate(-50%, -130%); background: none; border: 0; padding: 2px 3px; font-family: inherit; font-size: 11.5px; font-weight: 800; color: #dbe5f7; text-shadow: 0 1px 5px #000, 0 0 2px #000; cursor: pointer; white-space: nowrap; }
 
@@ -1694,8 +1724,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "groundFig": {"ja":"同じ図解タイプ「{0}」","en":"Same diagram type “{0}”","ko":"같은 도해 타입 「{0}」","zh":"相同图解类型「{0}」","zht":"相同圖解類型「{0}」","es":"Mismo tipo de diagrama «{0}»","fr":"Même type de diagramme « {0} »","de":"Gleicher Diagrammtyp „{0}“","pt":"Mesmo tipo de diagrama: {0}","it":"Stesso tipo di diagramma «{0}»"},
   "groundKw": {"ja":"共通の言葉「{0}」","en":"Shared word “{0}”","ko":"공통 키워드 「{0}」","zh":"共同词汇「{0}」","zht":"共通關鍵字「{0}」","es":"Palabra clave común «{0}»","fr":"Mot-clé commun « {0} »","de":"Gemeinsames Wort „{0}“","pt":"Palavra comum: {0}","it":"Parola chiave comune «{0}»"},
   "hintBrain": {"ja":"ドラッグで回転 ・ ピンチ／ホイールでズーム ・ タップで開く","en":"Drag to rotate · Pinch / scroll to zoom · Tap to open","ko":"드래그로 회전 ・ 핀치/휠로 줌 ・ 탭으로 열기","zh":"拖动以旋转 ・ 双指缩放/滚轮缩放 ・ 点击以打开","zht":"拖曳以旋轉 ・ 縮放以放大縮小 ・ 點擊以開啟","es":"Arrastra para rotar ・ Pellizca o usa la rueda para hacer zoom ・ Toca para abrir","fr":"Faire glisser pour faire pivoter ・ Pincer/molette pour zoomer ・ Taper pour ouvrir","de":"Ziehen zum Drehen ・ Zoomen mit Pinch/Rad ・ Tippen zum Öffnen","pt":"Arraste para girar ・ Pinça/Roda para zoom ・ Toque para abrir","it":"Trascina per ruotare ・ Pizzica/rotella per zoomare ・ Tocca per aprire"},
-  "hintFs": {"ja":"上スワイプで全画面","en":"Swipe up for full screen","ko":"위로 스와이프하면 전체 화면","zh":"上滑进入全屏","zht":"上滑進入全螢幕","es":"Desliza hacia arriba para pantalla completa","fr":"Balayez vers le haut pour le plein écran","de":"Nach oben wischen für Vollbild","pt":"Deslize para cima para tela cheia","it":"Scorri verso l'alto per lo schermo intero"},
-  "hintFsExit": {"ja":"下スワイプか ✕ で戻る","en":"Swipe down or tap ✕ to exit","ko":"아래로 스와이프하거나 ✕를 눌러 종료","zh":"下滑或点 ✕ 退出","zht":"下滑或點 ✕ 退出","es":"Desliza hacia abajo o toca ✕ para salir","fr":"Balayez vers le bas ou touchez ✕ pour quitter","de":"Nach unten wischen oder ✕ tippen zum Beenden","pt":"Deslize para baixo ou toque em ✕ para sair","it":"Scorri verso il basso o tocca ✕ per uscire"},
+  "hintFs": {"ja":"上部を下スワイプで全画面","en":"Swipe the top area down for full screen","ko":"상단 영역을 아래로 스와이프하면 전체 화면","zh":"下滑顶部区域进入全屏","zht":"下滑頂部區域進入全螢幕","es":"Desliza desde arriba para pantalla completa","fr":"Balayez depuis le haut pour le plein écran","de":"Von oben nach unten wischen für Vollbild","pt":"Deslize de cima para baixo para tela cheia","it":"Scorri dall'alto in basso per lo schermo intero"},
+  "hintFsExit": {"ja":"上スワイプか ✕ で戻る","en":"Swipe up or tap ✕ to exit","ko":"위로 스와이프하거나 ✕를 눌러 종료","zh":"上滑或点 ✕ 退出","zht":"上滑或點 ✕ 退出","es":"Desliza hacia arriba o toca ✕ para salir","fr":"Balayez vers le haut ou touchez ✕ pour quitter","de":"Nach oben wischen oder ✕ tippen zum Beenden","pt":"Deslize para cima ou toque em ✕ para sair","it":"Scorri verso l'alto o tocca ✕ per uscire"},
   "hintSphere": {"ja":"ドラッグで回転 ・ ピンチ／ホイールでズーム ・ タップで開く（地球表示：棚が球面の帯、項目が緯度経度の格子）","en":"Drag to rotate · Pinch / scroll to zoom · Tap to open (globe view: shelves are bands on a globe, items on a lat/long lattice)","ko":"드래그로 회전 ・ 핀치/휠로 줌 ・ 탭으로 열기 (지구본 보기: 선반은 구면의 띠, 항목은 위도 경도 격자)","zh":"拖动以旋转 ・ 双指缩放/滚轮缩放 ・ 点击以打开（地球视图：架子是球面上的带，条目是经纬网格）","zht":"拖曳以旋轉 ・ 縮放以放大縮小 ・ 點擊以開啟（地球檢視：書架是球面上的帶，條目是經緯網格）","es":"Arrastra para rotar ・ Pellizca o usa la rueda para hacer zoom ・ Toca para abrir (vista globo: los estantes son bandas en un globo, los elementos una retícula de latitud/longitud)","fr":"Faire glisser pour faire pivoter ・ Pincer/molette pour zoomer ・ Taper pour ouvrir (vue globe : les rayons sont des bandes sur un globe, les éléments un treillis latitude/longitude)","de":"Ziehen zum Drehen ・ Zoomen mit Pinch/Rad ・ Tippen zum Öffnen (Globusansicht: Regale sind Bänder auf einem Globus, Objekte ein Breiten-/Längengitter)","pt":"Arraste para girar ・ Pinça/Roda para zoom ・ Toque para abrir (vista globo: as estantes são faixas num globo, os itens uma grade de latitude/longitude)","it":"Trascina per ruotare ・ Pizzica/rotella per zoomare ・ Tocca per aprire (vista globo: gli scaffali sono fasce su un globo, gli elementi un reticolo latitudine/longitudine)"},
   "legend": {"ja":"棚 — タップでフォーカス","en":"Shelves — tap to focus","ko":"선반 — 탭하여 포커스","zh":"架子 — 点击以聚焦","zht":"書架 — 點擊以聚焦","es":"Estantes — Toca para enfocar","fr":"Rayons — Taper pour faire le focus","de":"Regal — zum Fokussieren tippen","pt":"Estantes — Toque para focar","it":"Scaffale — Tocca per mettere a fuoco"},
   "linksHead": {"ja":"関連リンク","en":"Related links","ko":"관련 링크","zh":"相关链接","zht":"相關連結","es":"Enlaces relacionados","fr":"Liens associés","de":"Verwandte Links","pt":"Links relacionados","it":"Link correlati"},
@@ -1898,7 +1928,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   function setShellMode(m) { /* retired: the brain is always ghost */ }
   function syncShellChrome() { /* retired */ }
   var elFull = null, elFArticle = null, elFTitle = null, elFBack = null, elPanelTab = null, elFPBody = null;
-  var elFsExit = null, elFsHint = null;
+  var elFsExit = null, elFsHint = null, elFsOpen = null;
 
   /* ---------- skeleton DOM (built once, lazily on first open) ---------- */
   function buildSkeleton() {
@@ -1910,7 +1940,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       '<div class="bv-stagewrap"><canvas class="bv-canvas"></canvas>' +
       '<div class="bv-labels"></div><div class="bv-glabels"></div>' +
       '<div class="bv-rlabels"></div><div class="bv-slabels"></div><div class="bv-hub" hidden></div>' +
-      '<div class="bv-hint"></div><div class="bv-fshint"></div><button type="button" class="bv-fs-exit" hidden aria-label="exit full screen">✕</button><div class="bv-tip"></div>' +
+      '<div class="bv-hint"></div><div class="bv-fshint"></div><button type="button" class="bv-fs-exit" hidden aria-label="exit full screen">✕</button><button type="button" class="bv-fs-open" hidden aria-label="full screen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg></button><div class="bv-tip"></div>' +
       '<div class="bv-loading"></div>' +
       '<div class="bv-boot" hidden><div class="bv-boot-card"><div class="bv-boot-name">BRAIN VIEW</div><div class="bv-boot-phase"></div><div class="bv-boot-phase bv-boot-skip"></div></div></div>' +
       '</div>' +
@@ -1925,6 +1955,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     elFsHint = root.querySelector(".bv-fshint");
     elFsExit = root.querySelector(".bv-fs-exit");
     elFsExit.addEventListener("click", function () { exitFS(); });
+    elFsOpen = root.querySelector(".bv-fs-open");
+    elFsOpen.addEventListener("click", function () { enterFS(); });
     elRail = root.querySelector(".bv-rail-btns");
     root.querySelector(".bv-rail h5").textContent = "";
     elStage = root.querySelector(".bv-stagewrap");
@@ -3504,10 +3536,27 @@ function geoClassify(title, body, genreCode, idx) {
     dprRaw = window.devicePixelRatio || 1;
     dpr = Math.min(2, dprRaw);
     elCanvas.width = Math.round(stageW * dpr); elCanvas.height = Math.round(stageH * dpr);
-    var pad = 12;
+    var pad = 8;
     if (mode === "graph" || mode === "stars") {
-      var F = mode === "stars" ? FITSTARS : (arrange === "rings" ? FITR : FITSPH);
-      baseScale = Math.max(0.05, Math.min((stageW - pad * 2) / F.w, (stageH - pad * 2) / F.h));
+      /* Round 3 (2026-12-21): rings and the globe fit their ACTUAL
+         content, not the old design boxes. FITR reserved label
+         margins the HTML sector labels never use (they clamp and
+         collision-hide inside the stage), and FITSPH padded the
+         sphere by 12%. Rings content = the dot circle out to the
+         orphan radius plus a dot (672 design units across); globe
+         content = the sphere's true projected bound under its
+         gentle perspective (~SPH_R*1.013, fitted at *1.03). Both
+         bounds are rotation-safe — nothing drawn can pass the
+         stage edge at any angle — and the figure now takes the
+         largest size the stage allows. */
+      if (mode === "graph" && arrange === "rings") {
+        baseScale = Math.max(0.05, Math.min((stageW - pad * 2) / 672, (stageH - pad * 2) / 672));
+      } else if (mode === "graph" && arrange === "sphere") {
+        baseScale = Math.max(0.05, Math.min((stageW - pad * 2) / 618, (stageH - pad * 2) / 618));
+      } else {
+        var F = mode === "stars" ? FITSTARS : FITR;
+        baseScale = Math.max(0.05, Math.min((stageW - pad * 2) / F.w, (stageH - pad * 2) / F.h));
+      }
       fitCX = stageW / 2;
       fitCY = pad + (stageH - pad * 2) / 2;
     } else if (fit3) {
@@ -3515,7 +3564,32 @@ function geoClassify(title, body, genreCode, idx) {
          bounds — the whole brain, centred, at every aspect. The
          sphere bound covers every rotation (incl. the idle sway),
          so no node clips at rest from any canonical angle. */
-      baseScale = Math.max(0.05, Math.min(stageW - pad * 2, stageH - pad * 2) / (2 * fit3.r));
+      /* Round 3 (2026-12-21): fit the volume's TRUE outer radius
+         — the larger of the node bound (fit3.R) and the shell
+         mesh bound (measured once per shell). fit3.r turned out
+         to already be that shell bound in disguise (R*1.05+30
+         with R the node radius lands on the shell's 448), so
+         the honest gain here is the slimmer pad (12 -> 8): the
+         sphere fit stays rotation-safe — under the projection's
+         perspective the widest possible projected extent of a
+         radius-R point set is ~R*1.013, which the pad absorbs
+         on the binding axis — and the brain's rendered mass
+         (shell + glow + dust, wider than the node cloud) fills
+         ~86% of the stage width at rest, ~91% fullscreen. */
+      var rB = fit3.R;
+      if (shellMesh && shellMesh.pos) {
+        if (resize._shM !== shellMesh) {
+          var mxS = 0;
+          for (var sv = 0; sv < shellMesh.nv; sv++) {
+            var sdx = shellMesh.pos[sv * 3] - 500, sdy = shellMesh.pos[sv * 3 + 1] - 247, sdz = shellMesh.pos[sv * 3 + 2];
+            var sdd = Math.sqrt(sdx * sdx + sdy * sdy + sdz * sdz);
+            if (sdd > mxS) mxS = sdd;
+          }
+          resize._shM = shellMesh; resize._shR = mxS;
+        }
+        if (resize._shR > rB) rB = resize._shR;
+      }
+      baseScale = Math.max(0.05, Math.min(stageW - pad * 2, stageH - pad * 2) / (2 * rB));
       fitCX = stageW / 2;
       fitCY = pad + (stageH - pad * 2) / 2;
     } else if (stageH > stageW && brainFit) {
@@ -4291,45 +4365,76 @@ function geoClassify(title, body, genreCode, idx) {
     cam.y = py - fitCY - (py - fitCY - cam.y) * f;
     cam.zoom = nz; camAnim = null;
   }
-  /* ---------- swipe fullscreen (2026-12-21, Ryuichi) ----------
-     A fast, vertical-dominant flick on the stage toggles a
-     fixed-position fullscreen stage: flick up enters, flick down
-     (or the exit button) leaves. Flick vs orbit-drag separation:
-     single touch/pen pointer, total duration <= 400 ms, vertical
-     travel >= 64 px, |dy| >= 2x|dx|, and the trailing-window
-     release velocity >= 0.35 px/ms in the flick direction. A slow
-     or diagonal drag therefore only ever orbits/pans, and the
-     toggle fires on release, never mid-gesture. All timing uses
-     ev.timeStamp (event creation time), so main-thread jank that
-     delays handler delivery cannot stretch a flick into a drag.
-     The view state
-     (orientation, zoom, selection) lives in module variables and
-     the canvas element is never re-created, so entering/leaving
-     preserves it exactly; the page scroll position is saved and
-     restored. Eligible views: brain / globe / stars, plus the
-     rings arrangement (added later the same day at the owner's
-     word; in rings a drag pans, so the same flick signature is
-     what separates a fullscreen flick from a pan). The shelf
-     list stays out. */
+  /* ---------- figure-only fullscreen (2026-12-21, Ryuichi) ----------
+     Round 3 rework, from the owner's real-device report: the
+     stage sat small under the header stack and the canvas flick
+     never reached him. Three ways in, one idea — only the
+     figure, as large as the screen allows:
+       (a) a fast DOWNWARD flick starting on the upper region
+           (signbar / view head / today card / feature chips —
+           everything above the stage) enters;
+       (b) the always-visible expand button at the stage's
+           top-right corner enters (the exit ✕ takes the same
+           spot while on);
+       (c) the upward flick on the stage still enters — and now
+           also exits (the reverse of the entry gesture). A
+           downward flick ON the stage is a pan/orbit again,
+           never an exit.
+     While on, the stage is fixed over the whole viewport and
+     both hint lines are hidden with the rest of the UI: the
+     figure and the ✕ are all that remain. The view state
+     (orientation, zoom, selection) lives in module variables
+     and the canvas element is never re-created, so entering /
+     leaving preserves it exactly; the page scroll position is
+     saved and restored. Eligible views: rings / brain / globe /
+     stars; the shelf list stays out.
+     One flick signature everywhere (fsFlickOK): single touch /
+     pen pointer, total duration <= 400 ms, vertical travel
+     >= 64 px, |dy| >= 2x|dx|, trailing-window release velocity
+     >= 0.35 px/ms, judged on release only (the header flick
+     additionally arms mid-gesture to hide the PTR pill). Slow
+     or diagonal drags therefore keep their normal meaning.
+     All timing uses ev.timeStamp (event creation time), so
+     main-thread jank that delays handler delivery cannot
+     stretch a flick into a drag.
+     Pull-to-refresh coexistence: the header flick is tracked
+     on TOUCH events in the CAPTURE phase. When it qualifies,
+     its touchend is swallowed before the PTR snippet's
+     bubble-phase document listener (80 px release threshold)
+     can see it, so a fast flick never reloads the page; a
+     slow pull is not a flick, is never swallowed, and still
+     refreshes exactly as before. From the moment a header
+     flick arms, html.bvfig hides the PTR pill; the class
+     stays on for the whole figure-mode session. */
   var fsOn = false, fsSavedScroll = 0, fsSavedOverflow = "";
   function fsEligible() { var v = viewOf(); return v === "brain" || v === "globe" || v === "stars" || v === "rings"; }
   function refreshFsHint() {
+    if (elFsOpen) elFsOpen.hidden = fsOn || !fsEligible() || !dataReady;
     if (!elFsHint) return;
     if (!fsEligible()) { elFsHint.textContent = ""; elFsHint.style.display = "none"; return; }
     elFsHint.style.display = "";
     elFsHint.textContent = fsOn ? L("hintFsExit") : L("hintFs");
   }
   function enterFS() {
-    if (fsOn || !elStage) return;
+    if (fsOn || !elStage || !fsEligible()) return;
     fsOn = true;
     fsSavedScroll = window.scrollY || 0;
     fsSavedOverflow = document.body.style.overflow || "";
     document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("bvfig");
     root.classList.add("bv-fs-on");
     elStage.classList.add("bv-fs");
     if (elFsExit) elFsExit.hidden = false;
     refreshFsHint();
     requestAnimationFrame(function () { resize(); });
+    /* the one-shot rAF refit can read the stage before the
+       fullscreen layout lands (measured in the round-3 probe:
+       the stage was already full-screen while the framing kept
+       the pre-FS size for hundreds of ms); re-fit on timers as
+       well, so the figure converges to the true stage size
+       within ~300 ms on any device */
+    setTimeout(resize, 60);
+    setTimeout(resize, 300);
   }
   function exitFS() {
     if (!fsOn) return;
@@ -4337,10 +4442,28 @@ function geoClassify(title, body, genreCode, idx) {
     root.classList.remove("bv-fs-on");
     elStage.classList.remove("bv-fs");
     if (elFsExit) elFsExit.hidden = true;
+    document.documentElement.classList.remove("bvfig");
     document.body.style.overflow = fsSavedOverflow;
     window.scrollTo(0, fsSavedScroll);
     refreshFsHint();
     requestAnimationFrame(function () { resize(); });
+    setTimeout(resize, 60);
+    setTimeout(resize, 300);
+  }
+  /* The shared flick signature: returns -1 for an up flick,
+     +1 for a down flick, 0 for anything else. g carries
+     { sx, sy, t0, samples[] } in ev.timeStamp time. */
+  function fsFlickOK(g, x, y, now) {
+    var dx = x - g.sx, dy = y - g.sy;
+    if (now - g.t0 > 400) return 0;
+    if (Math.abs(dy) < 64) return 0;
+    if (Math.abs(dy) < 2 * Math.abs(dx)) return 0;
+    var ref = g.samples[0];
+    for (var i = 0; i < g.samples.length; i++) { if (g.samples[i].t <= now - 50) ref = g.samples[i]; else break; }
+    var vy = (y - ref.y) / Math.max(1, now - ref.t);
+    if (dy < 0 && vy <= -0.35) return -1;
+    if (dy > 0 && vy >= 0.35) return 1;
+    return 0;
   }
   function bindSwipeFS() {
     var tr = null;
@@ -4349,6 +4472,7 @@ function geoClassify(title, body, genreCode, idx) {
       if (!dataReady || !fsEligible()) { tr = null; return; }
       if (elPanel.contains(ev.target)) { tr = null; return; }
       if (elFsExit && elFsExit.contains(ev.target)) { tr = null; return; }
+      if (elFsOpen && elFsOpen.contains(ev.target)) { tr = null; return; }
       if (ev.target.closest && ev.target.closest(".bv-label")) { tr = null; return; }
       if (tr) { tr = null; return; } /* a second finger cancels the flick */
       tr = { id: ev.pointerId, sx: ev.clientX, sy: ev.clientY, t0: ev.timeStamp, samples: [{ x: ev.clientX, y: ev.clientY, t: ev.timeStamp }] };
@@ -4362,19 +4486,69 @@ function geoClassify(title, body, genreCode, idx) {
       if (!tr || ev.pointerId !== tr.id) return;
       var g = tr; tr = null;
       if (cancelled) return;
-      var now = ev.timeStamp;
-      var dx = ev.clientX - g.sx, dy = ev.clientY - g.sy;
-      if (now - g.t0 > 400) return;
-      if (Math.abs(dy) < 64) return;
-      if (Math.abs(dy) < 2 * Math.abs(dx)) return;
-      var ref = g.samples[0];
-      for (var i = 0; i < g.samples.length; i++) { if (g.samples[i].t <= now - 50) ref = g.samples[i]; else break; }
-      var vy = (ev.clientY - ref.y) / Math.max(1, now - ref.t);
-      if (dy < 0 && vy <= -0.35 && !fsOn) { enterFS(); stopGlide(); }
-      else if (dy > 0 && vy >= 0.35 && fsOn) { exitFS(); stopGlide(); }
+      if (fsFlickOK(g, ev.clientX, ev.clientY, ev.timeStamp) === -1) {
+        if (!fsOn) { enterFS(); stopGlide(); }
+        else { exitFS(); stopGlide(); }
+      }
     }
     elStage.addEventListener("pointerup", function (ev) { fsEnd(ev, false); });
     elStage.addEventListener("pointercancel", function (ev) { fsEnd(ev, true); });
+    bindHeadSwipeFS();
+  }
+  /* The header down-flick (entry route a): tracked only for
+     touches that start on the upper region — inside the brain
+     view or the signbar, but never on the stage, the reader
+     layers, the shelf list, form controls, or the fixed
+     overlay panels. See the block comment for the PTR design. */
+  var fsHeadBound = false, fsClickGuardUntil = 0;
+  function bindHeadSwipeFS() {
+    if (fsHeadBound) return;
+    fsHeadBound = true;
+    var tr = null;
+    function inUpper(t) {
+      if (!t || !t.closest) return false;
+      if (t.closest(".bv-stagewrap, .bv-panel, .bv-full, .bv-list")) return false;
+      if (t.closest("select, input, textarea")) return false;
+      if (t.closest("#studio-acct-panel, #bgmPanel, #studio-lang-menu")) return false;
+      return !!t.closest("#brainView, .signbar");
+    }
+    document.addEventListener("touchstart", function (e) {
+      if (fsOn || !dataReady || !fsEligible() || !view.classList.contains("open")) { tr = null; return; }
+      if (e.touches.length !== 1) { tr = null; return; }
+      if (!inUpper(e.target)) { tr = null; return; }
+      var t = e.touches[0];
+      tr = { sx: t.clientX, sy: t.clientY, t0: e.timeStamp, samples: [{ x: t.clientX, y: t.clientY, t: e.timeStamp }] };
+    }, { capture: true, passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (!tr) return;
+      var t = e.touches[0];
+      if (!t) { tr = null; return; }
+      tr.samples.push({ x: t.clientX, y: t.clientY, t: e.timeStamp });
+      if (tr.samples.length > 14) tr.samples.shift();
+      if (fsFlickOK(tr, t.clientX, t.clientY, e.timeStamp) === 1) document.documentElement.classList.add("bvfig");
+    }, { capture: true, passive: true });
+    function end(e) {
+      if (!tr) return;
+      var g = tr; tr = null;
+      if (e.type === "touchcancel") { if (!fsOn) document.documentElement.classList.remove("bvfig"); return; }
+      var t = e.changedTouches && e.changedTouches[0];
+      if (t && fsFlickOK(g, t.clientX, t.clientY, e.timeStamp) === 1) {
+        /* Swallow this touchend (capture phase) so the
+           pull-to-refresh listener never turns the flick into
+           a reload, and guard the click the browser may still
+           synthesise on the element under the release point. */
+        e.stopPropagation();
+        fsClickGuardUntil = performance.now() + 400;
+        enterFS();
+      } else if (!fsOn) {
+        document.documentElement.classList.remove("bvfig");
+      }
+    }
+    document.addEventListener("touchend", end, { capture: true });
+    document.addEventListener("touchcancel", end, { capture: true });
+    document.addEventListener("click", function (e) {
+      if (performance.now() < fsClickGuardUntil) { e.stopPropagation(); e.preventDefault(); }
+    }, { capture: true });
   }
 
   function bindPointer() {
@@ -4403,6 +4577,7 @@ function geoClassify(title, body, genreCode, idx) {
       if (elArrange && elArrange.contains(ev.target)) return;
       if (elShell && elShell.contains(ev.target)) return;
       if (elFsExit && elFsExit.contains(ev.target)) return;
+      if (elFsOpen && elFsOpen.contains(ev.target)) return;
       if (ev.target.closest && ev.target.closest(".bv-label")) return;
       lastGrab = performance.now();
       try { elStage.setPointerCapture(ev.pointerId); } catch (err) {}
@@ -5498,7 +5673,6 @@ function geoClassify(title, body, genreCode, idx) {
 </script>
 <script src="assets/brain-features.js"></script>
 <script src="assets/brain-lenses.js"></script>
-<script src="assets/brain-review.js"></script>
 <script>window.__ptrExclude='.bv-stagewrap,.bv-panel,.bv-full,.bv-list,.bv-rail,button,a,input,select,textarea,[role="button"]';window.__ptrZone='.signbar,.bv-head';</script>
 <!-- PTR-SNIPPET v1.3 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. v1.3 (2026-12-19, panel-close fix): touches starting inside an open overlay panel (#studio-acct-panel, #bgmPanel, #studio-lang-menu) are hard-excluded too, zones included — a pull that begins inside a panel must never reload the page and destroy what is being typed in it. -->
 <style>
