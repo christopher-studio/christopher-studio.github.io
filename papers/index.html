@@ -81,6 +81,10 @@ body{
 .pcard:nth-child(odd){transform:rotate(-.35deg)}
 .pcard:nth-child(even){transform:rotate(.3deg)}
 .pcard:active{transform:scale(.99)}
+.pplate{display:block;margin:-18px -18px 14px;border-radius:10px 10px 0 0;overflow:hidden;background:#1b2440}
+.pplate img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover}
+.dplate{display:block;margin:4px 0 14px;border-radius:10px;overflow:hidden;background:#1b2440}
+.dplate img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover}
 .badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .badge{
   font-size:11.5px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 11px;
@@ -643,6 +647,7 @@ window.__STUDIO_DICT__ = {
     $("list").innerHTML = list.map(function (p) {
       var L = loc(p);
       return '<button type="button" class="pcard" data-open="' + esc(p.slug) + '">' +
+        '<span class="pplate"><img src="img/plates/' + esc(p.slug) + '.webp" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></span>' +
         '<span class="badges">' + badgesHTML(p) + "</span>" +
         "<h3>" + esc(L.title) + "</h3>" +
         (L.title !== p.title ? '<p class="orig-title">' + esc(p.title) + "</p>" : "") +
@@ -667,6 +672,7 @@ window.__STUDIO_DICT__ = {
     var glossKeys = Object.keys(L.gloss || {});
     d.innerHTML =
       '<div class="badges">' + badgesHTML(p) + "</div>" +
+      '<span class="dplate"><img src="img/plates/' + esc(p.slug) + '.webp" alt="" onerror="this.parentNode.style.display=\'none\'"></span>' +
       "<h2>" + esc(L.title) + "</h2>" +
       (L.title !== p.title ? '<p class="orig">' + esc(p.title) + "</p>" : "") +
       '<p class="meta">' + esc(metaLine(p)) + "</p>" +
