@@ -539,6 +539,22 @@ var D=window.TOBACCO||{brands:[],forms:[],countries:[],lens:{},ui:{}};
 var LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
 function lang(){try{return localStorage.getItem("studio-lang")||"ja";}catch(e){return "ja";}}
 function L(){var l=lang();return LANGS.indexOf(l)>=0?l:"ja";}
+/* locale-first (2026-12-21): the reader's own country (studio-geo, else the
+   UI language's country) is listed first wherever countries are enumerated.
+   Display order only — data, filters and counts are unchanged. */
+function myCC(){
+  var known={};(D.countries||[]).forEach(function(c){known[c.cc]=1;});
+  try{var g=JSON.parse(localStorage.getItem("studio-geo")||"null");if(g&&g.cc&&known[g.cc])return g.cc;}catch(e){}
+  var byLang={ja:"JP",en:"US",ko:"KR",es:"ES",fr:"FR",zh:"CN",zht:"TW",pt:"PT",de:"DE",it:"IT"};
+  var c=byLang[L()];return (c&&known[c])?c:null;
+}
+function ccFirst(arr,keyFn){
+  var m=myCC();if(!m)return arr.slice();
+  return arr.map(function(x,i){return{x:x,i:i};}).sort(function(a,b){
+    var am=keyFn(a.x)===m?0:1,bm=keyFn(b.x)===m?0:1;
+    return am-bm||a.i-b.i;
+  }).map(function(w){return w.x;});
+}
 function T(o){if(o==null)return "";if(typeof o==="string")return o;var l=L();return o[l]||o.en||o.ja||"";}
 function U(k){var u=D.ui&&D.ui[k];return u?T(u):"";}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -726,7 +742,7 @@ function renderChips(){
   chipRow(document.getElementById("chipsMaker"),mk,state.maker,function(v){state.maker=v;renderChips();renderWall();});
   var ccs={},corder=[];
   D.brands.forEach(function(b){Object.keys(b.countries||{}).forEach(function(cc){if(b.countries[cc]==="sale"&&!ccs[cc]){ccs[cc]=1;corder.push(cc);}});});
-  var cc=[{v:"all",t:U("all")}].concat(corder.sort().map(function(k){var c=(D.countries||[]).filter(function(x){return x.cc===k;})[0];return{v:k,t:c?T(c.name):k};}));
+  var cc=[{v:"all",t:U("all")}].concat(ccFirst(corder.sort(),function(k){return k;}).map(function(k){var c=(D.countries||[]).filter(function(x){return x.cc===k;})[0];return{v:k,t:c?T(c.name):k};}));
   chipRow(document.getElementById("chipsCountry"),cc,state.country,function(v){state.country=v;renderChips();renderWall();});
   var eras=[{v:"all",t:U("all")},{v:"live",t:U("eraLive")},{v:"end",t:U("eraEnd")}];
   chipRow(document.getElementById("chipsEra"),eras,state.era,function(v){state.era=v;renderChips();renderWall();});
@@ -758,7 +774,7 @@ function renderForms(){
 }
 function renderCountries(){
   var box=document.getElementById("countries");
-  box.innerHTML=(D.countries||[]).map(function(c){
+  box.innerHTML=ccFirst(D.countries||[],function(c){return c.cc;}).map(function(c){
     var brands=D.brands.filter(function(b){return b.countries&&b.countries[c.cc]==="sale"&&!b.family;});
     var ends=D.brands.filter(function(b){return b.countries&&b.countries[c.cc]==="end"&&!b.family;});
     return '<details class="ccard" id="cc-'+esc(c.cc)+'"><summary>'
@@ -831,11 +847,11 @@ function renderCmpTray(){
     +row(U("spec_nicotine"),function(b){return esc(specVal(b,"nicotine")||U("ux_notpub"));})
     +row(U("price"),function(b){
       if(!(b.price&&b.price.length))return esc(U("ux_notpub"));
-      var p=b.price[0];var c=(D.countries||[]).filter(function(x){return x.cc===p.cc;})[0];
+      var p=(b.price.filter(function(x){return x.cc===myCC();})[0])||b.price[0];var c=(D.countries||[]).filter(function(x){return x.cc===p.cc;})[0];
       return esc(p.v)+" — "+esc(c?T(c.name):p.cc);
     })
     +row(U("ux_col_markets"),function(b){
-      var names=Object.keys(b.countries||{}).map(function(cc){
+      var names=ccFirst(Object.keys(b.countries||{}),function(cc){return cc;}).map(function(cc){
         var c=(D.countries||[]).filter(function(x){return x.cc===cc;})[0];return c?T(c.name):cc;
       });
       return names.length?esc(names.join(" · ")):"—";
@@ -887,12 +903,12 @@ function fillDetail(b){
     return '<tr><th>'+esc(U("spec_"+s.k)||s.k)+'</th><td>'+esc(T(s.v))
       +(s.src?'<span class="src">'+esc(s.src)+(s.asof?" · "+esc(s.asof):"")+'</span>':"")+'</td></tr>';
   }).join("");
-  var priceRows=(b.price||[]).map(function(p){
+  var priceRows=ccFirst(b.price||[],function(p){return p.cc;}).map(function(p){
     var c=(D.countries||[]).filter(function(x){return x.cc===p.cc;})[0];
     return '<tr><th>'+esc(U("price"))+'</th><td>'+esc(p.v)+' — '+esc(c?T(c.name):p.cc)
       +(p.src?'<span class="src">'+esc(p.src)+(p.asof?" · "+esc(p.asof):"")+'</span>':"")+'</td></tr>';
   }).join("");
-  var mx=Object.keys(b.countries||{}).map(function(cc){
+  var mx=ccFirst(Object.keys(b.countries||{}),function(cc){return cc;}).map(function(cc){
     var c=(D.countries||[]).filter(function(x){return x.cc===cc;})[0];
     var st=b.countries[cc];
     var lbl=st==="sale"?U("onSale"):st==="end"?U("eraEnd"):U("notSold");
