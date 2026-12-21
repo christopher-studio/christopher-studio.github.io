@@ -584,6 +584,9 @@ body{padding-top:0}
 #sgx-miss-note{font-size:12.5px;line-height:1.65;color:var(--dim);margin:10px 0 0}
 #sgx-miss .sgx-row{margin-top:10px}
 a.sgx-btn{text-decoration:none;display:inline-block;line-height:1.35}
+#sgx.practice #sgx-stage{height:372px;max-width:520px}
+#sgx.practice #sgx-cap{font-size:15px}
+#sgx-practice.on{background:var(--amber);color:#171207;border-color:var(--amber)}
 </style>
 <section id="sgx" aria-label="Sentence to signs">
   <h2 id="sgx-title">Sentence &rarr; signs</h2>
@@ -591,6 +594,10 @@ a.sgx-btn{text-decoration:none;display:inline-block;line-height:1.35}
     <input id="sgx-in" type="text" autocomplete="off" spellcheck="false">
     <button id="sgx-go" class="sgx-btn" type="button">Play</button>
     <button id="sgx-clear" class="sgx-btn ghost" type="button">Clear</button>
+    <button id="sgx-practice" class="sgx-btn ghost" type="button" aria-pressed="false">Practice</button>
+    <button id="sgx-prev" class="sgx-btn ghost" type="button">Prev</button>
+    <button id="sgx-next" class="sgx-btn ghost" type="button">Next</button>
+    <button id="sgx-replay" class="sgx-btn ghost" type="button">Replay</button>
   </div>
   <div id="sgx-stage" aria-live="polite"></div>
   <div id="sgx-cap"></div>
@@ -808,6 +815,8 @@ var SIGNS = [
    move:["Arc the hand outward, away from your head — like a small salute","頭から外側へ小さく弧を描いて離す（小さな敬礼のような動き）"],
    cap:["AT THE TEMPLE → ARC OUTWARD","こめかみ → 外側へ弧を描く"],
    lens:["It starts like a salute at the temple — a greeting with a military wave in its family tree. Watch the hand arc away from the head: that outward arc is what separates HELLO from a hand simply resting at the forehead.","こめかみでの敬礼のような始まりで、軍隊式の挨拶の名残とされる形。手が頭から外へ弧を描くのが要点で、その弧が「額に手を当てただけ」との違いになる。"],
+    origin:["Often taught as a small salute: etiquette and ASL teaching materials describe HELLO as a 'mini salute' at the temple. That is a teaching picture, not a proven birth certificate — the salute is how the sign is explained, not a documented first use.","「小さな敬礼」として教えられることが多い形。礼儀作法・手話教育の資料は HELLO を額でのミニ敬礼と説明します。ただしこれは教え方の絵であって、起源の証明ではありません。"], originLv:"teaching",
+    deaf:["A greeting in a visual language starts before the sign: in Deaf settings you get someone's attention visually — a wave in their line of sight, a gentle tap on the shoulder, flashing the lights for a group. HELLO's little salute only works once the other person's eyes are actually on you.","視覚言語のあいさつは、サインの前から始まります。ろう者の場では、視界の中で手を振る、肩を軽く叩く、大勢なら照明を点滅させる、といった視覚的な方法で注意を引きます。HELLO の小さな敬礼は、相手の目がこちらを向いて初めて届きます。"],
    fig:{h:[["palm",106,46,0.62,0,0],["palm",56,66,0.62,-32,1]], a:["M92 28 Q60 26 52 44"]}},
   {en:"GOODBYE", gloss:"GOOD-BYE", ja:"さようなら", cat:"greetings",
    hand:["An open flat hand, palm facing outward","平手、手のひらを外向きに"],
@@ -823,6 +832,7 @@ var SIGNS = [
    note:["The direction matters — the thanks travels toward the person.","向きが大事。感謝は相手に向かって届けます。"],
    cap:["START AT CHIN → FORWARD, TOWARD THE PERSON","あご → 相手に向けて前へ"],
    lens:["It begins at the chin, where words leave the mouth, and travels toward the other person — gratitude pictured as something handed over. Compare GOOD, which starts at the same spot but lands on your own palm.","言葉が出るあごから始まり、相手へ向かって進む——感謝を「手渡す」絵になっている。同じあごから始まる GOOD は自分の手のひらに着地する点が対照的。"],
+    origin:["Teaching materials compare it to kissing your hand and extending it toward someone — a simile for the motion, offered by etiquette writers, not a documented etymology. Treat the picture as a memory aid.","教育資料では「自分の手にキスして相手へ差し出す身振りに似る」と喩えられます。これは動きの喩えで、語源として証明された話ではありません。覚え方の助けとしてどうぞ。"], originLv:"teaching",
    fig:{h:[["palm",150,110,0.62,0,0],["palm",216,152,0.78,18,1]], a:["M170 122 Q198 134 206 144"], t:[[192,104,"OUT"]]}},
   {en:"PLEASE", gloss:"PLEASE", ja:"お願いします", cat:"greetings",
    hand:["A flat hand, fingers together","平手、指をそろえる"],
@@ -946,6 +956,8 @@ var SIGNS = [
    move:["Circle both hands around until the little-finger sides meet — one circle of people","両手を回して小指側同士を合わせる（人の輪のイメージ）"],
    cap:["CIRCLE AROUND UNTIL THE HANDS MEET","回して両手を合わせる（人の輪）"],
    lens:["Two F-hands — F for 'family' — circle around and meet little-finger to little-finger: the family as one ring of people, with the initial letter built into the shape.","F（family の頭文字）の両手が円を描き、小指側で出会う。頭文字と「人の輪」が重なった形。"],
+    origin:["An initialized sign: two hands trace the old circle for 'a group of people', but the handshape is the letter F — for the English word family. The same circle with C hands is CLASS, with T hands TEAM: one base sign, split into words by borrowing English initials.","イニシャル化したサイン。「人の集まり」を円で描く古い基本形に、英語 family の頭文字 F の手形を載せたもの。同じ円を C の手で描けば CLASS、T の手なら TEAM——基本形1つを、英語の頭文字を借りて単語に分けています。"], originLv:"documented",
+    deaf:["Initialized signs are a live debate inside the Deaf community, not a settled rule: FAMILY, CLASS and TEAM are widely accepted and feel natural to Deaf signers today, while some school-made initialized signs (the classic examples are YELLOW and BLUE) are criticised as unnecessary replacements for older, more visual signs. Which letters belong in ASL is a question the community itself argues about.","イニシャル化は、ろうコミュニティの内側で今も議論が続く話題です。FAMILY・CLASS・TEAM は広く定着し、ろうのサイナーにも自然に感じられています。一方、学校主導で作られた一部のイニシャルサイン（代表例は YELLOW や BLUE）は、より古い視覚的なサインの不要な置き換えと批判されます。どの文字が ASL に属するかは、コミュニティ自身が議論している問いです。"],
    fig:{h:[["fhand",100,134,0.62,0,0],["fhand",200,134,0.62,0,0,1],["fhand",136,142,0.62,0,1],["fhand",164,142,0.62,0,1,1]], a:["M112 116 Q126 122 132 132","M188 116 Q174 122 168 132"]}},
   {en:"MOTHER", gloss:"MOTHER", ja:"母", cat:"people",
    hand:["An open 5 hand","開いた5の手"],
@@ -954,6 +966,8 @@ var SIGNS = [
    note:["Parents live on the face: MOTHER low (chin), FATHER high (forehead).","両親は顔の上が基準。母は下（あご）、父は上（額）です。"],
    cap:["THUMB TAPS THE CHIN TWICE","親指であごを2回タップ"],
    lens:["The thumb at the chin puts MOTHER in the lower half of the face — ASL's family map puts female relatives low (chin) and male relatives high (forehead). Learn the map once and the whole family follows.","親指があご＝顔の下半分。ASL では女性の親族は下（あご）、男性の親族は上（額）という地図があり、この地図を覚えると家族のサインが一気に整理できる。"],
+    origin:["MOTHER sits in the lower half of ASL's family map: forehead = masculine, chin = feminine. Historical research traces this to older French Sign Language kinship signs — a gender sign plus an attribute sign — worn down over 200 years until only the location was left. The popular 'bonnet string' story is the teaching version of the chin side (see GIRL).","MOTHER は ASL の家族の地図の下半分（額＝男性、あご＝女性）にあります。歴史研究では、古いフランス手話の親族語（性別サイン＋属性サインの複合）が200年で摩滅し、位置だけが残ったとされます。「ボンネットの紐」説はあご側についての教育現場の説明です（GIRL 参照）。"], originLv:"documented",
+    deaf:["The face map is being renegotiated by signers themselves: Deaf educator Bill Vicars documents a gender-neutral practice — placing the sign midway, at the cheekbone between forehead and chin — used for a parent without specifying gender. The map in this dictionary is the traditional one; the community is redrawing parts of it.","顔の地図は、サイナー自身の手で描き直されつつあります。ろうの教育者 Bill Vicars は、性別を指定しない親の表現として、額とあごの中間（頬骨あたり）にサインを置く中立な実践を紹介しています。この辞典の地図は伝統形で、コミュニティがその一部を更新中です。"],
    fig:{h:[["palm",150,110,0.62,0,0]], t:[[188,98,"×2"]]}},
   {en:"FATHER", gloss:"FATHER", ja:"父", cat:"people",
    hand:["An open 5 hand","開いた5の手"],
@@ -961,6 +975,8 @@ var SIGNS = [
    move:["Tap twice","2回タップする"],
    cap:["THUMB TAPS THE FOREHEAD TWICE","親指で額を2回タップ"],
    lens:["The mirror of MOTHER, one level up: thumb at the forehead, the male side of the face map. The pair differ only in height.","MOTHER の鏡像で、一段上。親指は額——顔の地図の男性側。2つのサインの違いは高さだけ。"],
+    origin:["The top half of the family map: forehead = masculine. Like MOTHER, the modern sign is the worn-down remainder of an older two-part French Sign Language kinship sign — what survives is not a picture of a father, but a location that means 'male side of the family'.","家族の地図の上半分（額＝男性）。MOTHER と同じく、古いフランス手話の2部構成の親族サインが摩滅して残った形で、残っているのは「父の絵」ではなく「家族の男性側」という位置の意味です。"], originLv:"documented",
+    deaf:["Same renegotiation as MOTHER: a neutral cheekbone placement, documented by Deaf educator Bill Vicars, lets signers refer to a parent without choosing the forehead or the chin. Traditional map on this page; living language in the community.","MOTHER と同じ見直しの動きです。ろうの教育者 Bill Vicars が紹介する頬骨の中立な位置なら、額かあごかを選ばずに親を表せます。このページは伝統の地図、コミュニティの中では生きた言語が動いています。"],
    fig:{h:[["palm",150,58,0.62,0,0]], t:[[188,44,"×2"]]}},
   {en:"TEACHER", gloss:"TEACHER", ja:"先生", cat:"people",
    hand:["Fingertips of both hands pinched together; then two flat hands","両手の指先をつまんだ形。続いて平手2つ"],
@@ -968,6 +984,7 @@ var SIGNS = [
    move:["Pull both hands forward from your head (taking knowledge out), then press flat hands down at your sides — the second part marks a PERSON","両手を頭から前へ引き出す（知識を取り出す）→ 平手を体の横で下へ押さえる（後半は「人」を表す部分）"],
    cap:["FROM THE TEMPLES, PULL KNOWLEDGE OUT","こめかみから知識を引き出す"],
    lens:["Two signs in one: the hands pull knowledge out of the head (TEACH), then flatten at the sides — the PERSON ending that turns an action into the person who does it.","2つのサインの合体。頭から知識を取り出す TEACH のあと、両脇で手を平らにする PERSON（〜する人）の語尾が付く。"],
+    origin:["Built, not born: TEACHER is TEACH plus the agent ending — the flat hands pressed down at the sides that turn an action into the person who does it. The same PERSON ending builds other job words in ASL.","「生まれた」語ではなく「組み立てられた」語。TEACHER は TEACH に、動作を「それをする人」に変える語尾（両脇で平手を下ろす PERSON の形）が付いた複合。他の職業語も同じ作り方をします。"], originLv:"documented",
    fig:{h:[["pinch",108,46,0.7,0,0],["pinch",192,46,0.7,0,0,1],["pinch",90,88,0.7,0,1],["pinch",210,88,0.7,0,1,1]], a:["M100 62 Q88 72 88 80","M200 62 Q212 72 212 80"]}},
   {en:"DEAF", gloss:"DEAF", ja:"ろう（耳が聞こえない）", cat:"people",
    hand:["One index finger","人差し指1本"],
@@ -975,6 +992,7 @@ var SIGNS = [
    move:["Move the finger forward along the cheek to beside your mouth — ear to mouth","頬の上を前へ動かし、口の横に触れる（耳→口）"],
    cap:["EAR → ALONG THE CHEEK → MOUTH","耳 → 頬を伝って → 口へ"],
    lens:["One finger travels from beside the ear along the cheek to beside the mouth — the two endpoints of spoken conversation, joined in a single line.","指が耳の横から頬を進み、口の横へ。話し言葉の会話の両端を、一本の線で結んだ形。"],
+    deaf:["From inside the community, this word is not only about ears. Scholars and writers in Deaf culture — the Deaf Gain work of Bauman and Murray at Gallaudet is the landmark — frame being Deaf as a way of being in the world with its own language and gains, not simply a hearing loss. That is why the community writes it with a capital D.","当事者の内側から見ると、この語は耳だけの話ではありません。ろう文化の研究・著述（Gallaudet の Bauman と Murray による Deaf Gain が代表）は、ろうであることを「聴力の喪失」ではなく、独自の言語と獲得を持つ世界の在り方として捉えます。英語で Deaf と大文字で書くのはそのためです。"],
    fig:{h:[["index",110,62,0.6,0,0],["index",130,80,0.6,0,1]], a:["M116 70 Q124 76 128 78"]}},
   {en:"EAT", gloss:"EAT", ja:"食べる", cat:"actions",
    hand:["Fingertips pinched together — a flattened O","指先を全部つまんだ形（平らなO）"],
@@ -1095,6 +1113,7 @@ var SIGNS = [
    move:["Lift and touch the cheek again beside your ear — where you eat and where you sleep","持ち上げて、耳の横の頬にもう一度触れる（食べる場所と寝る場所）"],
    cap:["MOUTH SIDE → EAR SIDE OF THE CHEEK","口の横 → 耳の横（食べる場所と寝る場所）"],
    lens:["A compound you can read: the first touch is beside the mouth (where you eat), the second beside the ear (where you sleep) — home defined by its two activities.","読める複合語。1回目は口の横（食べる場所）、2回目は耳の横（寝る場所）。家を2つの営みで定義している。"],
+    origin:["A living fossil of a compound: HOME began as EAT + SLEEP (some accounts include HOUSE) — the place where you eat and sleep. Generations of signing wore the parts down into today's two touches on the cheek, a textbook case of Frishberg's 1975 rules for how signs assimilate.","複合語の「生きている化石」。HOME は EAT＋SLEEP（HOUSE を含むとする説も）の複合で始まり、「食べる場所・寝る場所」が原義。世代を経て頬への2回のタッチに摩滅した過程は、Frishberg（1975）の同化の法則の教科書的な例です。"], originLv:"documented",
    fig:{h:[["pinch",132,76,0.78,0,0],["pinch",116,54,0.78,0,1]], a:["M124 62 Q115 57 114 54"]}},
   {en:"SCHOOL", gloss:"SCHOOL", ja:"学校", cat:"everyday",
    hand:["Two flat hands, one above the other","平手2つ、上下に重ねる"],
@@ -1130,6 +1149,7 @@ var SIGNS = [
    move:["Tap the fingers of the top hand down onto the other hand's fingers, twice — like pinning on a name tag","上の手の指を下の手の指に2回タップする（名札を留めるイメージ）"],
    cap:["FINGERS TAP THE OTHER HAND, TWICE","指がもう一方の手に2回タップ"],
    lens:["The H-fingers tap down onto the other hand's H-fingers — like pinning on a name tag, or stamping a name in place.","Hの指がもう一方のHの指を叩く。名札を留める、名前を刻印するような小さなタップ。"],
+    deaf:["In Deaf culture a name sign is not in this dictionary — and you do not invent your own. Name signs are given to a person by members of the Deaf community, usually built from something about the person, and receiving one is a small act of belonging. (Community norm, widely documented in Deaf-culture teaching materials.)","ろう文化では「名前サイン」はこの辞典には載っていませんし、自分で作るものでもありません。名前サインはろうコミュニティの成員から、その人の特徴をもとに授けられるもので、授かること自体が所属の小さな儀式です。（ろう文化の教育資料に広く記されたコミュニティの規範。）"],
    fig:{h:[["hhand",150,148,0.72,0,2,1],["hhand",150,128,0.72,0,0]], a:["M190 120 L190 132"], t:[[212,110,"×2"]]}},
   {en:"SIGN", gloss:"SIGN", ja:"手話（する）", cat:"everyday",
    hand:["Two index fingers pointing up","人差し指2本を上に向ける"],
@@ -1138,6 +1158,7 @@ var SIGNS = [
    note:["This is the sign for signing / sign language.","「手話をする・手話そのもの」を表すサインです。"],
    cap:["HANDS CIRCLE ALTERNATELY — SIGNING ITSELF","両手が交互に円を描く（手話そのもの）"],
    lens:["The two index fingers circle in alternation — two hands mid-conversation: the sign for signing is signing itself, in miniature.","人差し指同士が交互に円を描く。会話の最中の両手そのもので、「手話をする」のサインが手話そのものの縮図になっている。"],
+    deaf:["This sign survived an attempt to erase it. When oral-only education pushed signing out of schools after 1880, Deaf president of the National Association of the Deaf, George Veditz, filmed 'The Preservation of the Sign Language' in 1913 so signing itself would be documented for future generations — and Deaf clubs and dormitories kept it alive in daily use.","このサインは、消されかけた歴史を生き延びました。1880年以降、口話のみの教育が手話を学校から追い出す中、全米ろう協会会長でろう者の George Veditz は1913年、手話そのものを後世に残すため映画『The Preservation of the Sign Language』を撮影。ろうクラブと寄宿学校の寮が日常の中で手話を守りました。"],
    fig:{h:[["index",120,144,0.66,0,0],["index",180,144,0.66,0,0,1]], a:["M94 124 Q116 110 140 120","M160 172 Q182 182 206 168"]}},
   {en:"BEAUTIFUL", gloss:"BEAUTIFUL", ja:"美しい", cat:"everyday",
    hand:["An open 5 hand","開いた5の手"],
@@ -1173,6 +1194,7 @@ var SIGNS = [
    move:["Close the hand as if grabbing the brim of a cap","帽子のつばをつかむように手を閉じる"],
    cap:["GRAB THE CAP BRIM","帽子のつばをつかむ"],
    lens:["The hand closes at the forehead as if grabbing the brim of a cap — boys' caps are the historical picture behind this sign.","額で帽子のつばをつかむように手が閉じる。男の子の帽子が、この形の由来として知られる絵。"],
+    origin:["Taught as grabbing the brim of a cap at the forehead — the masculine side of the face map. Deaf educator Bill Vicars presents the cap/hat story as the traditional teaching account of why male signs live at the forehead; the deeper history is the worn-down French gender sign described under FATHER.","額で帽子のつばをつかむ形、と教えられます（顔の地図の男性側）。ろうの教育者 Bill Vicars は、男性のサインが額にある理由の伝統的な説明として帽子の話を紹介しています。より深い歴史は FATHER の項のフランス手話の性別サインの摩滅です。"], originLv:"teaching",
    fig:{h:[["palm",126,42,0.6,0,0],["pinch",126,40,0.6,0,1]],a:["M100 26 Q122 16 142 26"]}},
   {en:"GIRL", gloss:"GIRL", ja:"女の子", cat:"people",
    hand:["An A hand — the thumb does the tracing","Aの手——親指でなぞる"],
@@ -1180,6 +1202,7 @@ var SIGNS = [
    move:["Slide the thumb down along the cheek — tracing a bonnet string","親指を頬に沿って下へ滑らせる（ボンネットの紐をなぞる）"],
    cap:["THUMB TRACES THE CHEEK","親指が頬をなぞる"],
    lens:["The thumb traces a line down the cheek — the string of a bonnet, tied under the chin, in the sign's history.","親指が頬をなぞって下がる。ボンネットの紐をあごの下で結ぶ、その紐の線が形に残っている。"],
+    origin:["Taught as tracing a bonnet string down the cheek to where it ties under the chin — the feminine side of the face map, in the traditional teaching account given by Deaf educator Bill Vicars. Like BOY's cap, it is a teaching story layered over an older French Sign Language gender marker.","頬をなぞる親指は、あごの下で結ぶボンネットの紐、と教えられます（顔の地図の女性側）。ろうの教育者 Bill Vicars が伝える伝統的な説明で、BOY の帽子と同じく、より古いフランス手話の性別マーカーの上に乗った教え方の物語です。"], originLv:"teaching",
    fig:{h:[["pinch",116,60,0.58,0,0],["pinch",124,84,0.58,0,1]],a:["M112 64 Q118 74 123 82"]}},
   {en:"MAN", gloss:"MAN", ja:"男性", cat:"people",
    hand:["An open 5 hand — the thumb touches","開いた5の手——親指が触れる"],
@@ -1187,6 +1210,7 @@ var SIGNS = [
    move:["Touch the thumb to the forehead, then bring it down to the chest (BOY + FINE combined)","親指を額に当て、次に胸へ下ろす（BOY と FINE の複合）"],
    cap:["FOREHEAD → CHEST","額 → 胸"],
    lens:["A compound: BOY at the forehead, then FINE's thumb at the chest — a grown boy, assembled from two signs you already know.","複合語。額の BOY に、胸の FINE（親指）が続く。知っている2つのサインで「大人の男性」を組み立てる。"],
+    origin:["A compound you can take apart: BOY at the forehead, then FINE's thumb at the chest. Two everyday signs assembled into 'grown male' — ASL builds some of its vocabulary like this, piece by piece.","分解できる複合語。額の BOY に、胸の FINE（親指）が続く。「大人の男性」を既存の2サインで組み立てる作り方で、ASL の語彙の一部はこうして部品でできています。"], originLv:"documented",
    fig:{h:[["palm",140,42,0.62,0,0],["palm",140,116,0.62,0,1]],a:["M152 56 L152 100"]}},
   {en:"WOMAN", gloss:"WOMAN", ja:"女性", cat:"people",
    hand:["An open 5 hand — the thumb touches","開いた5の手——親指が触れる"],
@@ -1194,6 +1218,7 @@ var SIGNS = [
    move:["Touch the thumb to the chin, then bring it down to the chest","親指をあごに当て、次に胸へ下ろす"],
    cap:["CHIN → CHEST","あご → 胸"],
    lens:["The same recipe as MAN, one level lower: GIRL's cheek start, then FINE at the chest — the female line of the face map, grown up.","MAN と同じ作り方で、一段下。頬の GIRL から胸の FINE へ。顔の地図の女性ラインが大人になった形。"],
+    origin:["The mirror compound of MAN, one level lower: the female line of the face map (chin) plus FINE at the chest. Learn MAN and WOMAN together and the compounding system, not just two words, is what you have learned.","MAN の鏡像の複合で、一段下。顔の地図の女性ライン（あご）に胸の FINE が続く。MAN と WOMAN を一緒に覚えると、単語2つではなく複合の仕組みごと覚えられます。"], originLv:"documented",
    fig:{h:[["palm",144,86,0.62,0,0],["palm",144,124,0.62,0,1]],a:["M156 94 L156 110"]}},
   {en:"BABY", gloss:"BABY", ja:"赤ちゃん", cat:"people",
    hand:["Both arms bent, hands resting as if cradling","両腕を曲げ、抱くように手を置く"],
@@ -1208,6 +1233,7 @@ var SIGNS = [
    move:["Bring the index finger down to rest on the pointing index of the other hand","人差し指を下ろし、指している反対の手の人差し指に重ねる"],
    cap:["FOREHEAD → DOWN TO THE OTHER INDEX","額 → もう一方の人差し指へ"],
    lens:["It starts at the forehead — the male marker, as in BOY — then the index comes down to rest level with the other index: a male, standing at your same height.","額（BOY と同じ男性の印）から始まり、人差し指がもう一方の人差し指と同じ高さに降りて重なる。「同じ高さに立つ男のきょうだい」。"],
+    origin:["Brother belongs to the forehead side of the family map (masculine location), the system inherited from French Sign Language kinship signs and reduced over time to location alone. The map is the etymology: height on the face carries the gender.","BROTHER は家族の地図の額側（男性の位置）に属します。フランス手話の親族サインから受け継がれ、時代とともに位置だけに縮んだ仕組みです。この語の語源は「地図そのもの」——顔の高さが性別を担っています。"], originLv:"documented",
    fig:{h:[["palm",180,128,0.6,90,2,1],["index",124,40,0.6,0,0],["index",158,118,0.6,40,1]], a:["M132 54 Q148 82 156 104"]}},
   {en:"SISTER", gloss:"SISTER", ja:"姉・妹", cat:"people",
    hand:["Starts as an A hand at the cheek and changes to an index hand","頬ではAの形から始め、人差し指の形に変わる"],
@@ -1215,6 +1241,7 @@ var SIGNS = [
    move:["Bring the index finger down to rest on the pointing index of the other hand (like BROTHER, but starting at the cheek like GIRL)","人差し指を下ろして反対の手の人差し指に重ねる（BROTHER と同じ形だが、始まりは GIRL の頬）"],
    cap:["CHEEK → DOWN TO THE OTHER INDEX","頬 → もう一方の人差し指へ"],
    lens:["BROTHER's recipe from the female start: cheek first (as in GIRL), then the index settles level with the other — same height, same generation.","BROTHER と同じ作り方で、出発点が女性側（頬、GIRL と同じ）。そして人差し指が同じ高さに収まる——同じ世代。"],
+    origin:["Sister belongs to the chin side of the family map (feminine location) — the same inherited French Sign Language system as BROTHER, at the opposite height. The pair is one etymology with two addresses.","SISTER は家族の地図のあご側（女性の位置）。BROTHER と同じフランス手話由来の仕組みの、反対の高さです。このペアは「住所が2つある1つの語源」と言えます。"], originLv:"documented",
    fig:{h:[["palm",180,128,0.6,90,2,1],["index",114,62,0.6,0,0],["index",158,118,0.6,40,1]], a:["M122 76 Q142 96 154 108"]}},
   {en:"GRANDMOTHER", gloss:"GRANDMOTHER", ja:"祖母", cat:"people",
    hand:["An open 5 hand — the thumb touches the chin","開いた5の手——親指があごに触れる"],
@@ -1222,6 +1249,7 @@ var SIGNS = [
    move:["Bounce the hand forward in two small arcs, away from the chin","あごから前方へ、小さな弧を2回描いて進む"],
    cap:["CHIN → TWO SMALL ARCS FORWARD","あご → 前方へ小さな弧を2回"],
    lens:["MOTHER, then the hand bounces forward in two small arcs — generations measured as distance from the face: one generation out.","MOTHER のあと、手が前方へ2回小さく跳ねる。世代を「顔からの距離」で測る形——一世代分、外へ。"],
+    origin:["Grandmother extends the chin-side (feminine) location of MOTHER — the family map again, one generation further out. The location system, inherited from French Sign Language kinship signs, is the origin story here.","GRANDMOTHER は MOTHER のあご側（女性）の位置をそのままに、世代を1つ先へ伸ばした形。ここでも語源は、フランス手話の親族サインから受け継いだ位置の仕組みそのものです。"], originLv:"documented",
    fig:{h:[["palm",144,88,0.6,0,0],["palm",176,98,0.6,0,1]],a:["M156 94 Q170 84 182 92"],t:[[216,84,"×2"]]}},
   {en:"GRANDFATHER", gloss:"GRANDFATHER", ja:"祖父", cat:"people",
    hand:["An open 5 hand — the thumb touches the forehead","開いた5の手——親指が額に触れる"],
@@ -1229,6 +1257,7 @@ var SIGNS = [
    move:["Bounce the hand forward in two small arcs, away from the forehead","額から前方へ、小さな弧を2回描いて進む"],
    cap:["FOREHEAD → TWO SMALL ARCS FORWARD","額 → 前方へ小さな弧を2回"],
    lens:["FATHER plus the same two forward bounces as GRANDMOTHER — the generation jump is identical; only the starting parent changes.","FATHER に GRANDMOTHER と同じ前方の2バウンド。世代のジャンプは共通で、違うのは出発点の親だけ。"],
+    origin:["Grandfather extends the forehead-side (masculine) location of FATHER — the family map, one generation further out, inherited from French Sign Language kinship signs.","GRANDFATHER は FATHER の額側（男性）の位置をそのままに、世代を1つ先へ伸ばした形。フランス手話の親族サインから受け継いだ位置の仕組みが語源です。"], originLv:"documented",
    fig:{h:[["palm",142,42,0.6,0,0],["palm",172,54,0.6,0,1]],a:["M154 48 Q168 38 180 46"],t:[[214,36,"×2"]]}},
   {en:"AUNT", gloss:"AUNT", ja:"叔母・伯母", cat:"people",
    hand:["An A hand (a fist with the thumb up)","Aの手（親指を立てた拳）"],
@@ -1236,6 +1265,7 @@ var SIGNS = [
    move:["Twist the hand twice, small and quick","手を2回、小さく速くひねる"],
    cap:["TWIST TWICE BY THE CHEEK","頬の横で2回ひねる"],
    lens:["An A-hand — A for 'aunt' — twists beside the cheek, the female zone of the face. UNCLE does the same job with a U beside the temple.","A（aunt の頭文字）の手が頬の横——顔の女性ゾーン——で小さくひねる。UNCLE は U の手でこめかみの横、という対。"],
+    origin:["Aunt sits on the chin side of the family map (feminine location), in the system ASL inherited from French Sign Language kinship signs — location first, picture second.","AUNT は家族の地図のあご側（女性の位置）。ASL がフランス手話の親族サインから受け継いだ仕組みで、絵よりも先に位置が意味を持ちます。"], originLv:"documented",
    fig:{h:[["fist",116,58,0.58,0,0]],t:[[64,44,"×2"]],k:[[116,58]]}},
   {en:"UNCLE", gloss:"UNCLE", ja:"叔父・伯父", cat:"people",
    hand:["A U hand (index and middle fingers up together)","Uの手（人差し指と中指をそろえて立てる）"],
@@ -1243,6 +1273,7 @@ var SIGNS = [
    move:["Twist the hand twice, small and quick","手を2回、小さく速くひねる"],
    cap:["TWIST TWICE BY THE TEMPLE","こめかみの横で2回ひねる"],
    lens:["U for 'uncle', twisted beside the temple — the male zone. The family signs near the face run on two systems at once: initial letters, and the male/female map.","U（uncle の頭文字）がこめかみ——男性ゾーン——の横でひねる。顔の近くの家族サインは、頭文字と男女の地図という2つの仕組みで動いている。"],
+    origin:["Uncle sits on the forehead side of the family map (masculine location) — the inherited French Sign Language location system, not a portrait of an uncle.","UNCLE は家族の地図の額側（男性の位置）。おじさんの肖像ではなく、フランス手話から受け継いだ位置の仕組みがこの語の成り立ちです。"], originLv:"documented",
    fig:{h:[["index",120,36,0.58,0,0]],t:[[66,26,"×2"]],k:[[120,36]]}},
   {en:"COUSIN", gloss:"COUSIN", ja:"いとこ", cat:"people",
    hand:["A C hand","Cの手"],
@@ -1271,6 +1302,7 @@ var SIGNS = [
    move:["Nod the fist up and down, like a head nodding yes","頷く頭のように、拳を上下に振る"],
    cap:["THE FIST NODS","拳が頷く"],
    lens:["The fist nods up and down like a head — the whole body's 'yes' in one small bobbing fist.","こぶしが頭のように上下に頷く。全身の「うん」を小さなこぶし1つに凝縮した形。"],
+    origin:["The S-hand nods like a head nodding yes — teaching materials present the fist as a small head, tipping forward in agreement. One of the signs whose motivation is taught as a direct body metaphor.","Sの手が、うなずく頭のように前へ倒れます。教育資料ではこぶしを小さな頭に見立てた身体の喩えとして教えられるサインです。"], originLv:"teaching",
    fig:{h:[["fist",138,112,0.66,0,0]]}},
   {en:"NO", gloss:"NO", ja:"いいえ", cat:"actions",
    hand:["Index and middle fingers above the thumb","人差し指と中指を親指の上に"],
@@ -1278,6 +1310,7 @@ var SIGNS = [
    move:["Snap the two fingers down onto the thumb — like a mouth saying no (twice for a polite, softer no)","2本の指を親指へパチンと閉じる（「ノー」と言う口のよう。丁寧にするなら2回）"],
    cap:["FINGERS SNAP SHUT ON THE THUMB","指が親指にパチンと閉じる"],
    lens:["Index and middle snap down onto the thumb — a little mouth snapping shut: 'no', said by the fingers.","人差し指と中指が親指へパチンと閉じる。小さな口が閉じるようで、指が「ダメ」と言っている。"],
+    origin:["A fingerspelling loan, worn down: NO began as the letters N and O snapped together quickly, and frequent use fused them into the single flick used today. ASL has several of these contractions of fingerspelled English words.","指文字からの借用が摩滅した形。NO は N と O を素早くつなげた綴りが始まりで、頻繁に使ううちに今日の1回の flick に融合しました。ASL には指文字の英語単語が短縮してサインになった例が他にもあります。"], originLv:"documented",
    fig:{h:[["index",146,114,0.62,90,0],["hook",156,110,0.62,90,1]],a:["M128 104 L148 106"],k:[[168,102]]}},
   {en:"CAN", gloss:"CAN", ja:"できる", cat:"actions",
    hand:["Two S hands (fists), thumbs up","Sの手（拳）2つ、親指を上に"],
@@ -1299,6 +1332,7 @@ var SIGNS = [
    move:["Circle the top fist over the bottom one — cranking an old coffee grinder; only the top hand moves (compare MAKE, where both hands twist)","上の拳を下の拳の上で円く回す（昔のコーヒーミルのハンドル）。動くのは上の手だけ（両手がひねる MAKE と対比）"],
    cap:["TOP FIST CRANKS A CIRCLE","上の拳が円を描く"],
    lens:["The top fist circles over the bottom one — cranking an old hand coffee grinder. In MAKE both fists twist; here only the top one works the mill.","上のこぶしが下のこぶしの上で回る。昔の手挽きコーヒーミルのハンドルそのもの。MAKE は両方の拳がひねるが、こちらは上だけがミルを回す。"],
+    origin:["The form preserves a vanished kitchen tool: the top fist cranks a hand coffee grinder over the bottom fist. The object has mostly left daily life; the sign keeps grinding — a small museum of work inside one word.","形の中に、消えた台所道具が保存されています。上の拳が回すのは手挽きコーヒーミルのハンドル。実物は日常からほぼ消えても、サインは挽き続けます——1語の中の小さな仕事の博物館。"], originLv:"teaching",
    fig:{h:[["fist",150,148,0.64,0,2,1],["fist",126,102,0.64,0,0]], a:["M126 102 A24 14 0 1 1 174 102 A24 14 0 1 1 126 102"]}},
   {en:"SIT", gloss:"SIT", ja:"座る", cat:"actions",
    hand:["A bent V (two bent fingers) on the dominant hand; bent fingers on the other","利き手は曲げたV（曲げた2本指）、反対の手も指を曲げる"],
@@ -1567,6 +1601,7 @@ var SIGNS = [
    move:["Hold the Y at your ear, then move it outward a few inches","Yを耳に当て、次に数センチ外へ離す"],
    cap:["Y AT THE EAR, THEN OUT","耳にY、当ててから外へ"],
    lens:["The Y-hand is the old telephone handset — thumb to ear, pinky to mouth. Phones changed shape; the sign kept the classic one.","Yの手は昔の電話の受話器そのもの。親指が耳、小指が口。電話の形は変わっても、サインは古典の形を守っている。"],
+    origin:["The Y-hand is the shape of the classic telephone handset — thumb to ear, pinky to mouth. Handsets changed; the sign kept the old silhouette, the way the phone emoji still shows a handset most phones no longer have.","Yの手は昔の電話の受話器の形——親指が耳、小指が口。受話器の形は変わってもサインは古典の輪郭を守っています。電話の絵文字が今も受話器の形なのと似ています。"], originLv:"teaching",
    fig:{h:[["yhand",110,50,0.62,-18,0],["yhand",84,56,0.62,-18,1]],a:["M94 36 Q80 40 74 48"]}},
   {en:"DOG", gloss:"DOG", ja:"犬", cat:"everyday",
    hand:["A flat hand (for the snap version, the middle finger snaps against the thumb)","平手（指パッチン版では中指を親指に弾く）"],
@@ -1617,6 +1652,7 @@ var SIGNS = [
    move:["Raise the flat hand up from below the 'horizon' — the sun rising","平手を「地平線」の下から上へ上げる（日の出）"],
    cap:["THE SUN RISES OVER THE HORIZON","太陽が地平線から昇る"],
    lens:["The other arm is the horizon; the flat hand rises up from under it — the sun coming up. NIGHT uses the same horizon and puts the sun back down.","もう一方の腕が地平線で、平手がその下から上がる——日の出。NIGHT は同じ地平線で太陽を沈める。"],
+    origin:["Part of a small solar system in ASL time words: the other arm is the horizon and the flat hand is the sun rising over it. NIGHT sets the same sun back down, and DAY raises the forearm through the whole arc — three signs, one sky.","ASL の時間語にある小さな太陽系の一部。反対の腕が地平線、平手がそこから昇る太陽です。NIGHT は同じ太陽を沈め、DAY は前腕全体で弧を描く。3つのサインで1つの空。"], originLv:"teaching",
    fig:{h:[["palm",188,144,0.6,90,2,1],["palm",126,148,0.62,0,0],["palm",138,110,0.62,0,1]], a:["M114 130 Q122 112 134 102"]}},
   {en:"NIGHT", gloss:"NIGHT", ja:"夜", cat:"everyday",
    hand:["A bent dominant hand; the other arm horizontal","利き手は曲げた手。反対の腕は水平に"],
@@ -1624,6 +1660,7 @@ var SIGNS = [
    move:["Settle the bent hand down over the 'horizon' — the sun gone below it","曲げた手を「地平線」の向こうへ沈める（太陽が沈んだ）"],
    cap:["THE SUN SETS BELOW THE HORIZON","太陽が地平線の下へ沈む"],
    lens:["The bent hand settles down over the horizon-arm — the sun gone below it, fingers hanging into the dark.","曲げた手が地平線の腕の上に沈む。太陽が沈み、指先が暗闇へ垂れる形。"],
+    origin:["The setting half of the sun system: the bent hand settles down over the horizon-arm, the sun gone below it. MORNING runs the same picture in reverse — the pair was built as a pair.","太陽系の沈む側。曲げた手が地平線の腕の向こうへ沈みます。MORNING は同じ絵の逆再生で、このペアはペアとして作られています。"], originLv:"teaching",
    fig:{h:[["palm",188,140,0.6,90,2,1],["claw",138,114,0.6,180,0]]}},
   {en:"TOMORROW", gloss:"TOMORROW", ja:"明日", cat:"everyday",
    hand:["An A hand — the thumb does the work","Aの手——親指が主役"],
@@ -1631,6 +1668,7 @@ var SIGNS = [
    move:["Arc the hand forward, away from the face — into tomorrow (twice would mean 'every day')","顔から前方へ弧を描いて出す——明日へ（2回繰り返すと「毎日」）"],
    cap:["CHEEK → ARC FORWARD","頬 → 前方へ弧を描く"],
    lens:["The thumb leaves the cheek and arcs forward, away from the face — time's arrow points ahead. YESTERDAY goes the other way, back toward the ear: ASL's timeline runs through the body, future in front, past behind.","親指が頬を離れて前方へ弧を描く。時間の矢印は前を指す。YESTERDAY は逆に耳の方へ戻る——ASL の時間軸は体を通り、未来は前、過去は後ろ。"],
+    origin:["ASL draws its timeline through the body: the future is in front of the face, the past behind it. TOMORROW arcs forward off the cheek, YESTERDAY travels back toward the ear — the direction is not decoration, it is the calendar's geometry.","ASL の時間軸は体を通ります。未来は顔の前、過去は後ろ。TOMORROW は頬から前方へ弧を描き、YESTERDAY は耳の方へ戻る。方向は飾りではなく、カレンダーの幾何学そのものです。"], originLv:"teaching",
    fig:{h:[["fist",118,60,0.6,0,0],["fist",162,52,0.6,0,1]],a:["M126 44 Q144 32 164 40"]}},
   {en:"YESTERDAY", gloss:"YESTERDAY", ja:"昨日", cat:"everyday",
    hand:["An A hand — the thumb does the work","Aの手——親指が主役"],
@@ -1638,6 +1676,7 @@ var SIGNS = [
    move:["Move the hand back toward the ear — into yesterday","手を耳の方へ後ろへ動かす——昨日へ"],
    cap:["CHIN → BACK TOWARD THE EAR","あご → 耳の方へ後ろへ"],
    lens:["The thumb travels back from the chin toward the ear — behind you, where yesterday sits on ASL's body timeline.","親指があごから耳へ、後ろへ進む。昨日は背中の側にある——ASL の体の時間軸の上では。"],
+    origin:["The backward half of ASL's body timeline: the thumb travels from the chin back toward the ear — yesterday sits behind you, tomorrow (its pair) arcs out in front. Direction carries the tense.","ASL の体の時間軸の後ろ向きの半分。親指があごから耳へ、後ろへ進みます。昨日は背中の側、ペアの TOMORROW は前へ弧を描く。方向が時制を担っています。"], originLv:"teaching",
    fig:{h:[["fist",144,88,0.6,0,0],["fist",184,62,0.6,0,1]],a:["M156 76 Q170 62 186 56"]}},
   {en:"DAY", gloss:"DAY", ja:"日・一日", cat:"everyday",
    hand:["An index finger (a flat hand works too); the other arm is the horizon","人差し指（平手でもよい）。反対の腕が地平線"],
@@ -1645,6 +1684,7 @@ var SIGNS = [
    move:["Raise the forearm from horizontal to upright — the sun crossing the sky","前腕を水平から直立へ起こす（太陽が空を渡る）"],
    cap:["THE FOREARM RISES LIKE THE SUN","前腕が太陽のように起き上がる"],
    lens:["The forearm rises from the horizon-arm like the sun crossing the sky — one full arc for one full day.","前腕が地平線の腕から立ち上がる。空を渡る太陽の弧1本で、1日を表す。"],
+    origin:["The full arc of the sun system: the forearm rises from the horizon-arm like the sun crossing the sky — one complete journey for one complete day, where MORNING and NIGHT each show only half the trip.","太陽系の弧の全体。前腕が地平線の腕から立ち上がり、空を渡る太陽のように動きます。MORNING と NIGHT が旅の半分ずつなのに対し、DAY は1日の旅を全部描きます。"], originLv:"teaching",
    fig:{h:[["palm",190,142,0.6,90,2,1],["index",116,126,0.58,-90,0],["index",126,94,0.58,0,1]], a:["M104 108 A36 36 0 0 1 130 80"]}},
   {en:"WEEK", gloss:"WEEK", ja:"週", cat:"everyday",
    hand:["An index finger; the other hand flat, palm up","人差し指。反対の手は平らに、手のひらを上"],
@@ -1652,6 +1692,7 @@ var SIGNS = [
    move:["Slide the index finger forward across the palm — one row of a calendar","人差し指を手のひらの上で前へ滑らせる（カレンダーの1行）"],
    cap:["SLIDE ACROSS THE PALM","手のひらを滑る"],
    lens:["An index finger slides forward across the palm — one row of a calendar, seven days in a single stroke.","人差し指が手のひらを横切って前へ滑る。カレンダーの1行分、7日を一筆でなぞる。"],
+    origin:["Taught as one row of a calendar sliding across the palm — seven days in a single stroke. A paper-calendar picture, from the era when the week lived on a printed page.","手のひらを滑る人差し指は、カレンダーの1行分と教えられます。7日を一筆で。週が印刷された紙の上にあった時代の絵です。"], originLv:"teaching",
    fig:{h:[["palm",180,148,0.62,90,2,1],["index",126,126,0.58,90,0],["index",168,122,0.58,90,1]], a:["M134 110 L170 108"]}},
   {en:"YEAR", gloss:"YEAR", ja:"年", cat:"everyday",
    hand:["Two S hands (fists)","Sの手（拳）2つ"],
@@ -1736,6 +1777,7 @@ var SIGNS = [
    move:["Pull the hand down from the chin while it closes — pulling down a long beard (with furrowed brows after YOU, it asks 'how old?')","手を閉じながらあごから下へ引く（長い髭を引き下ろす）。YOU の後に眉を寄せて行うと「何歳？」の問いになる"],
    cap:["CHIN → PULL DOWN, CLOSING","あご → 閉じながら引き下ろす"],
    lens:["The hand closes as it pulls down from the chin — tugging a long, long beard: age measured in beard-length.","手があごから下へ引きながら閉じる。長い長いあごひげを引く動きで、年齢をひげの長さで測る。"],
+    origin:["Handle with care: the famous story — stroking an old man's long beard — is flagged in sign-history teaching as a folk etymology. Historical dictionaries instead trace the form to gripping the top of a cane, with the stooped posture of age. The beard is the story learners repeat; the cane is what the records support.","要注意の有名な話。「老人の長い髭を撫でる」という説明は、手話史の教育資料で民間語源と指摘されています。歴史辞典が辿るのは「杖の頭をつかむ形」と老いのうなだれた姿勢。髭は学習者が語り継ぐ物語で、記録が支えるのは杖の方です。"], originLv:"folk-flagged",
    fig:{h:[["chand",146,82,0.62,0,0],["fist",150,124,0.62,0,1]],a:["M158 90 Q162 104 158 118"]}},
   {en:"SAME", gloss:"SAME", ja:"同じ", cat:"everyday",
    hand:["A Y hand","Yの手"],
@@ -1845,6 +1887,9 @@ function cardHTML(s, idx){
   h += rowHTML(window.__sgT?window.__sgT("location"):"LOCATION","位置", s.place);
   h += rowHTML(window.__sgT?window.__sgT("movement"):"MOVEMENT","動き", s.move);
   if (s.lens) h += rowHTML(window.__sgT?window.__sgT("lens"):"LENS","視点", s.lens);
+  if (s.origin) h += rowHTML(window.__sgT?window.__sgT("origin"):"ORIGIN","\u5f62\u306e\u7531\u6765", s.origin);
+  if (s.deaf) h += rowHTML(window.__sgT?window.__sgT("deafView"):"DEAF VIEW","\u308d\u3046\u8005\u306e\u8996\u70b9", s.deaf);
+  if (s.fig && s.fig.brows) h += rowHTML(window.__sgT?window.__sgT("faceGrammar"):"FACE GRAMMAR","\u8868\u60c5\u306e\u6587\u6cd5", ["The face is grammar here: brows furrowed and a slight head tilt are what make this a wh-question. The hands alone, with a flat face, would say a different sentence.","\u3053\u3053\u3067\u306f\u8868\u60c5\u304c\u6587\u6cd5\u3067\u3059\u3002\u7709\u3092\u5bc4\u305b\u3001\u5c11\u3057\u9996\u3092\u50be\u3051\u308b\u3053\u3068\u3067\u7591\u554f\u6587\u306b\u306a\u308a\u307e\u3059\u3002\u624b\u3060\u3051\u3067\u8868\u60c5\u304c\u7121\u3044\u3068\u3001\u5225\u306e\u6587\u306b\u306a\u308a\u307e\u3059\u3002"]);
   h += '</div>';
   if (s.note) h += '<p class="note">'+esc(s.note[0])+(s.note[1]?'<span class="ja" lang="ja">'+esc(s.note[1])+'</span>':'')+'</p>';
   if (s.today) h += '<p class="note">TODAY AROUND THE WORLD — this word is used about '+Number(s.today.perDay).toLocaleString("en-US")+' times a day (estimate: '+esc(s.today.basis)+').<span class="ja" lang="ja">今日も世界で、この言葉は1日に約'+Number(s.today.perDay).toLocaleString("en-US")+'回使われています（推定）。</span></p>';
@@ -2151,7 +2196,16 @@ render();
     lastT = now;
     states.forEach(function(st){
       if (!st.active || !st.svg.getClientRects().length) return;
-      var lt = (now + st.off) % st.T;
+      if (st.acc === undefined) st.acc = st.off;
+      var hcard = st.svg.closest ? st.svg.closest('.sign') : null;
+      var hspd = hcard ? parseFloat(hcard.getAttribute('data-speed') || '1') : 1;
+      var hhold = hcard ? hcard.getAttribute('data-hold') : null;
+      var hstp = hcard ? hcard.getAttribute('data-step') : null;
+      if (hstp){ st.acc += st.T * parseFloat(hstp); hcard.removeAttribute('data-step'); }
+      if (hhold === 'start') st.acc = 1;
+      else if (hhold === 'end') st.acc = st.T * 0.845;
+      else if (!(hcard && hcard.getAttribute('data-pause') === '1')) st.acc += dt * 1000 * hspd;
+      var lt = st.acc % st.T;
       var type = st.type;
       if (type === "travel" || type === "facecircle"){
         st.movers.forEach(function(mv, j){
@@ -2774,7 +2828,7 @@ window.__STUDIO_DICT__ = {"relayLink":{"en":"THE SIGN RELAY — one “thank you
 /* HANDS hook for LANG-SNIPPET v1: data-level translation of SIGNS / CATS / VCATS / VIDEOS. */
 window.__SIGNS_I18N__ = {};
 (function(){
-  var ORIG_SIGNS = SIGNS.map(function(s){ return {hand:s.hand.slice(), place:s.place.slice(), move:s.move.slice(), cap:s.cap?s.cap.slice():null, note:s.note?s.note.slice():null, lens:s.lens?s.lens.slice():null, ja:s.ja}; });
+  var ORIG_SIGNS = SIGNS.map(function(s){ return {hand:s.hand.slice(), place:s.place.slice(), move:s.move.slice(), cap:s.cap?s.cap.slice():null, note:s.note?s.note.slice():null, lens:s.lens?s.lens.slice():null, origin:s.origin?s.origin.slice():null, deaf:s.deaf?s.deaf.slice():null, ja:s.ja}; });
   var ORIG_CATS = CATS.map(function(c){ return c.slice(); });
   var ORIG_VCATS = VCATS.map(function(c){ return c.slice(); });
   var ORIG_VD = VIDEOS.map(function(v){ return v.d.slice(); });
@@ -2785,7 +2839,10 @@ window.__SIGNS_I18N__ = {};
   if (window.__STUDIO_DICT__){
     if (!window.__STUDIO_DICT__.ccLab) window.__STUDIO_DICT__.ccLab = {en:'CC', ja:'CC · 字幕', ko:'CC · 자막', es:'CC · subtítulos', fr:'CC · sous-titres', zh:'CC · 字幕', pt:'CC · legendas', de:'CC · Untertitel', zht:'CC · 字幕', it:'CC · sottotitoli'};
     if (window.__STUDIO_DICT__.videoSearchPh) window.__STUDIO_DICT__.videoSearchPh.en = 'Search videos — try “news”…';
-    if (!window.__STUDIO_DICT__.lens) window.__STUDIO_DICT__.lens = {en:'LENS', ja:'視点ノート'};
+    if (!window.__STUDIO_DICT__.lens) window.__STUDIO_DICT__.lens = {en:'LENS', ja:'\u8996\u70b9\u30ce\u30fc\u30c8'};
+    if (!window.__STUDIO_DICT__.origin) window.__STUDIO_DICT__.origin = {"en": "ORIGIN", "ja": "形の由来", "ko": "형태의 유래", "es": "ORIGEN", "fr": "ORIGINE", "zh": "形状由来", "pt": "ORIGEM", "de": "URSPRUNG", "zht": "形狀由來", "it": "ORIGINE"};
+    if (!window.__STUDIO_DICT__.deafView) window.__STUDIO_DICT__.deafView = {"en": "DEAF VIEW", "ja": "ろう者の視点", "ko": "농인의 시각", "es": "MIRADA SORDA", "fr": "REGARD SOURD", "zh": "聋人视角", "pt": "OLHAR SURDO", "de": "DEAF-PERSPEKTIVE", "zht": "聾人視角", "it": "SGUARDO SORDO"};
+    if (!window.__STUDIO_DICT__.faceGrammar) window.__STUDIO_DICT__.faceGrammar = {en:'FACE GRAMMAR', ja:'\u8868\u60c5\u306e\u6587\u6cd5', ko:'\uD45C\uC815 \uBB38\uBC95', es:'GRAM\u00c1TICA FACIAL', fr:'GRAMMAIRE DU VISAGE', zh:'\u9762\u90E8\u8BED\u6CD5', pt:'GRAM\u00c1TICA FACIAL', de:'GESICHTSGRAMMATIK', zht:'\u9762\u90E8\u8A9E\u6CD5', it:'GRAMMATICA FACCIALE'};
   }
   function T(){ return window.__SIGNS_I18N__[cur] || null; }
   function ui(k){ var t=T(); if(t && t.ui && t.ui[k]) return t.ui[k]; var d=window.__STUDIO_DICT__; return d && d[k] ? (d[k][cur] || d[k].en) : k; }
@@ -2870,7 +2927,7 @@ window.__SIGNS_I18N__ = {};
         s.hand = [tr.hand, '']; s.place = [tr.place, '']; s.move = [tr.move, ''];
         s.cap = tr.cap ? [tr.cap, ''] : o.cap;
         s.note = tr.note ? [tr.note, ''] : o.note;
-        s.lens = tr.lens ? [tr.lens, ''] : o.lens;
+        s.lens = tr.lens ? [tr.lens, ''] : o.lens; s.origin = o.origin; s.deaf = o.deaf;
         s.ja = tr.ja || o.ja;
       } else if (cur === 'ja') {
         /* ja/en used to restore the bilingual [en, ja] pairs, which left
@@ -2882,13 +2939,13 @@ window.__SIGNS_I18N__ = {};
         s.hand = [o.hand[1], '']; s.place = [o.place[1], '']; s.move = [o.move[1], ''];
         s.cap = o.cap ? [o.cap[1], ''] : null;
         s.note = o.note ? [o.note[1], ''] : null;
-        s.lens = o.lens ? [o.lens[1], ''] : null;
+        s.lens = o.lens ? [o.lens[1], ''] : null; s.origin = o.origin ? [o.origin[1], ''] : null; s.deaf = o.deaf ? [o.deaf[1], ''] : null;
         s.ja = o.ja;
       } else { /* en */
         s.hand = [o.hand[0], '']; s.place = [o.place[0], '']; s.move = [o.move[0], ''];
         s.cap = o.cap ? [o.cap[0], ''] : null;
         s.note = o.note ? [o.note[0], ''] : null;
-        s.lens = o.lens ? [o.lens[0], ''] : null;
+        s.lens = o.lens ? [o.lens[0], ''] : null; s.origin = o.origin ? [o.origin[0], ''] : null; s.deaf = o.deaf ? [o.deaf[0], ''] : null;
         s.ja = '';
       }
     });
@@ -3095,6 +3152,7 @@ function tokenize(text){
   return tokens;
 }
 var tokens=[], playing=false, timer=null, stepIdx=0, chipForStep=[], animGen=0, playedText='';
+var practice=false, manual=false;
 function renderChips(){
   chipsEl.innerHTML=''; chipForStep=[];
   var cur=null, curW=null;
@@ -3185,16 +3243,16 @@ function showStep(){
     var layer=sgxSetStage(figureSVG(SIGNS[tk.i]));
     sgxSetCap(dispName(tk.i)+' \u00B7 '+SIGNS[tk.i].gloss);
     animateSign(layer.querySelector('svg'), 1500);
-    timer=setTimeout(nextStep, RM?1200:1600);
+    if(!practice && !manual) timer=setTimeout(nextStep, RM?1200:1600);
   } else if(tk.t==='f'){
     var cfg=FING[tk.ch];
     sgxSetStage(cfg? '<div class="sgx-finger">'+handSVG(cfg)+'</div>' : '');
     sgxSetCap(tk.ch+' \u00B7 '+T('sgxFinger'));
-    timer=setTimeout(nextStep, 500);
+    if(!practice && !manual) timer=setTimeout(nextStep, 500);
   } else {
     sgxSetStage('<div class="sgx-unk">'+escapeHtml(tk.text)+'</div>');
     sgxSetCap(tk.text+' \u00B7 '+T('sgxUnknown'));
-    timer=setTimeout(nextStep, 850);
+    if(!practice && !manual) timer=setTimeout(nextStep, 850);
   }
 }
 function nextStep(){ stepIdx++; if(stepIdx>=tokens.length){ stopPlay(); return; } showStep(); }
@@ -3214,6 +3272,30 @@ function startPlay(){
   if(!tokens.length){ sgxClearStage(); capEl.textContent=''; return; }
   playing=true; goBtn.textContent=T('sgxStop'); stepIdx=0; showStep();
 }
+/* Practice mode (H-07): each converted sign is shown large and stays
+   until the reader steps on — no auto-advance, so there is time to copy it. */
+var pracBtn=document.getElementById('sgx-practice'), prevBtn=document.getElementById('sgx-prev'),
+    nextBtn=document.getElementById('sgx-next'), replayBtn=document.getElementById('sgx-replay');
+function ensureTokens(){ if(!tokens.length){ tokens=tokenize(input.value); playedText=input.value; renderChips(); } }
+function manualShow(){ manual=true; showStep(); manual=false; }
+function manualStep(d){
+  ensureTokens(); if(!tokens.length) return;
+  if(timer){ clearTimeout(timer); timer=null; }
+  playing=false; goBtn.textContent=T('sgxPlay');
+  stepIdx=Math.max(0, Math.min(tokens.length-1, stepIdx+d));
+  manualShow();
+}
+if(pracBtn) pracBtn.addEventListener('click', function(){
+  practice=!practice;
+  pracBtn.setAttribute('aria-pressed', practice?'true':'false');
+  pracBtn.classList.toggle('on', practice);
+  var sec=document.getElementById('sgx'); if(sec) sec.classList.toggle('practice', practice);
+  if(practice){ if(timer){ clearTimeout(timer); timer=null; } ensureTokens(); if(tokens.length && !playing) manualShow(); }
+  else if(tokens.length){ playing=true; goBtn.textContent=T('sgxStop'); showStep(); }
+});
+if(prevBtn) prevBtn.addEventListener('click', function(){ manualStep(-1); });
+if(nextBtn) nextBtn.addEventListener('click', function(){ manualStep(1); });
+if(replayBtn) replayBtn.addEventListener('click', function(){ ensureTokens(); if(tokens.length) manualShow(); });
 goBtn.addEventListener('click', startPlay);
 clearBtn.addEventListener('click', function(){ stopPlay(); input.value=''; tokens=[]; renderChips(); sgxClearStage(); capEl.textContent=''; input.focus(); });
 input.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); if(!playing) startPlay(); } });
@@ -3278,6 +3360,7 @@ refreshTexts();
     seeBtn.textContent = T('todaySee');
     dateEl.textContent = now.getFullYear() + '.' + pad(now.getMonth() + 1) + '.' + pad(now.getDate());
     cardEl.innerHTML = cardHTML(SIGNS[idx], idx);
+    buildPast(lang);
     /* mirror the language hook's sweep: Japanese secondary lines are
        shown in ja mode only, exactly as on the dictionary cards */
     sec.querySelectorAll('[lang="ja"]').forEach(function(x){
@@ -3285,8 +3368,30 @@ refreshTexts();
       if (lang && lang !== 'ja') x.style.display = 'none'; else x.style.removeProperty('display');
     });
   }
-  seeBtn.addEventListener('click', function(){
-    var s = SIGNS[idx];
+  /* Past days (H-09): the same date rule, run backwards — every past
+     day's sign stays reachable by date, in a folded list. */
+  if (!D.todayPast) D.todayPast = {en:'PAST SIGNS', ja:'\u904e\u53bb\u306e\u624b\u8a71', ko:'\uC9C0\uB09C \uC218\uD654', es:'SE\u00d1AS ANTERIORES', fr:'SIGNES PASS\u00c9S', zh:'\u8fc7\u5f80\u624b\u8bed', pt:'SINAIS ANTERIORES', de:'FR\u00dcHERE GEB\u00c4RDEN', zht:'\u904e\u5f80\u624b\u8a9e', it:'SEGNI PASSATI'};
+  var pastEl = document.createElement('details');
+  pastEl.id = 'tsPast';
+  pastEl.style.cssText = 'margin-top:14px;border-top:1px dashed var(--edge);padding-top:10px';
+  sec.appendChild(pastEl);
+  function buildPast(lang){
+    var rows = '';
+    for (var dOff = 1; dOff <= 14; dOff++){
+      var pd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dOff);
+      var pserial = Math.round(Date.UTC(pd.getFullYear(), pd.getMonth(), pd.getDate()) / 86400000);
+      var pidx = ((pserial % SIGNS.length) + SIGNS.length) % SIGNS.length;
+      var ps = SIGNS[pidx];
+      var nm = (lang === 'ja' || !lang) ? (ps.ja || ps.en) : ps.en;
+      rows += '<button type="button" class="ts-past-row" data-pidx="' + pidx + '" style="display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(237,232,220,.07);color:var(--bone);font:inherit;font-size:13.5px;padding:8px 2px;cursor:pointer"><span style="font-family:var(--mono);font-size:12px;color:var(--dim)">' + pd.getFullYear() + '.' + pad(pd.getMonth() + 1) + '.' + pad(pd.getDate()) + '</span><span>' + nm + '</span><span style="font-family:var(--mono);font-size:11px;color:var(--amber)">' + ps.en + '</span></button>';
+    }
+    pastEl.innerHTML = '<summary style="cursor:pointer;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--amber)">' + T('todayPast') + ' \u00b7 14</summary>' + rows;
+    pastEl.querySelectorAll('.ts-past-row').forEach(function(b){
+      b.addEventListener('click', function(){ jumpToSign(SIGNS[+b.getAttribute('data-pidx')]); });
+    });
+  }
+  function jumpToSign(s){
+
     if (searchEl.value) searchEl.value = '';
     if (activeCat !== 'all'){
       var allChip = chipsEl.querySelector('.chip');
@@ -3302,7 +3407,8 @@ refreshTexts();
       card.classList.add('ts-hit');
       setTimeout(function(){ card.classList.remove('ts-hit'); }, 2600);
     }
-  });
+  }
+  seeBtn.addEventListener('click', function(){ jumpToSign(SIGNS[idx]); });
   var origApply = window.__STUDIO_APPLY_LANG__;
   if (typeof origApply === 'function'){
     window.__STUDIO_APPLY_LANG__ = function(lang){ origApply.apply(this, arguments); refreshToday(lang); };
@@ -5432,5 +5538,321 @@ function renderWorldLabels(){ /* row labels + buttons re-render */
 renderWorld();
 </script>
 <!-- WORLD:SCRIPT:END -->
+
+<!-- HANDS REVIEW APPLY 2026-12-21 (H-01..H-10): additive block. Per-sign motion
+     controls + mirror, your-sign-language entrance, face-grammar panel, travel
+     phrases, printable charts, WORLD Deaf view. No existing artwork is redrawn:
+     every figure below is the dictionary's own figureSVG output. -->
+<style>
+.hr-ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hr-btn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--dim);background:var(--rack);border:1.5px solid var(--edge);border-radius:999px;padding:7px 11px;cursor:pointer;min-height:36px}
+.hr-btn.on{color:var(--void);background:var(--amber);border-color:var(--amber)}
+.sign.mirrored .diagram svg{transform:scaleX(-1)}
+.hr-sec{margin:22px 0 4px;padding:18px;border:1.5px solid var(--edge);border-radius:14px;background:var(--rack)}
+.hr-sec h3{font-family:var(--mono);font-size:14px;letter-spacing:.14em;color:var(--bone);margin:0 0 8px}
+.hr-sec p{font-size:13.5px;line-height:1.65;color:var(--bone)}
+.hr-sec p .ja{display:block;color:var(--dim);font-size:12.5px}
+.hr-sec .hr-go{margin-top:12px;background:var(--amber);color:#171207;border:0;border-radius:9px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;padding:10px 16px;cursor:pointer}
+.hr-big{font-size:22px;font-weight:900;margin-top:4px}
+.hr-big .sub{font-size:13px;color:var(--dim);font-weight:700}
+.facezoom-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.facezoom{flex:1 1 90px;max-width:150px;text-align:center}
+.facezoom .fz-box{border:2px solid var(--amber);border-radius:12px;overflow:hidden;background:#121317}
+.facezoom svg{width:100%;height:auto;display:block}
+.facezoom .fz-cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--amber);margin-top:6px}
+#travelPanel .tp-row{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1.5px dashed var(--edge);flex-wrap:wrap}
+#travelPanel .tp-n{font-family:var(--mono);font-size:11px;color:var(--dim);width:22px}
+#travelPanel .tp-phrase{font-size:17px;font-weight:800;flex:1 1 180px}
+#travelPanel .tp-signs{display:flex;gap:6px;flex-wrap:wrap}
+.tp-chip{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--amber);background:transparent;border:1.5px solid var(--amber);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.wtravel{margin-top:0}
+.wprint{margin-top:12px}
+</style>
+<script>
+(function(){
+"use strict";
+var LBL = {"yourSign": {"en": "YOUR SIGN LANGUAGE", "ja": "あなたの国の手話", "ko": "내 나라의 수화", "es": "TU LENGUA DE SEÑAS", "fr": "TA LANGUE DES SIGNES", "zh": "你国家的手语", "pt": "A TUA LÍNGUA DE SINAIS", "de": "DEINE GEBÄRDENSPRACHE", "zht": "你國家的手語", "it": "LA TUA LINGUA DEI SEGNI"}, "openWorld": {"en": "OPEN IN WORLD SIGNS ↓", "ja": "世界の手話で開く ↓", "ko": "세계 수화에서 열기 ↓", "es": "ABRIR EN SEÑAS DEL MUNDO ↓", "fr": "OUVRIR DANS LES SIGNES DU MONDE ↓", "zh": "在世界手语中打开 ↓", "pt": "ABRIR EM SINAIS DO MUNDO ↓", "de": "IN WELTGEBÄRDEN ÖFFNEN ↓", "zht": "在世界手語中打開 ↓", "it": "APRI IN SEGNI DEL MONDO ↓"}, "faceTitle": {"en": "FACE IS GRAMMAR", "ja": "表情は文法", "ko": "표정이 문법", "es": "LA CARA ES GRAMÁTICA", "fr": "LE VISAGE EST GRAMMAIRE", "zh": "表情即语法", "pt": "O ROSTO É GRAMÁTICA", "de": "DAS GESICHT IST GRAMMATIK", "zht": "表情即語法", "it": "IL VISO È GRAMMATICA"}, "slow": {"en": "SLOW 0.5×", "ja": "ゆっくり 0.5×", "ko": "느리게 0.5×", "es": "LENTO 0.5×", "fr": "LENT 0.5×", "zh": "慢速 0.5×", "pt": "LENTO 0.5×", "de": "LANGSAM 0.5×", "zht": "慢速 0.5×", "it": "LENTO 0.5×"}, "pause": {"en": "PAUSE", "ja": "一時停止", "ko": "일시정지", "es": "PAUSA", "fr": "PAUSE", "zh": "暂停", "pt": "PAUSAR", "de": "PAUSE", "zht": "暫停", "it": "PAUSA"}, "resume": {"en": "PLAY", "ja": "再生", "ko": "재생", "es": "REPRODUCIR", "fr": "LIRE", "zh": "播放", "pt": "REPRODUZIR", "de": "ABSPIELEN", "zht": "播放", "it": "RIPRODUCI"}, "startPose": {"en": "START", "ja": "開始位置", "ko": "시작 위치", "es": "INICIO", "fr": "DÉBUT", "zh": "起始位置", "pt": "INÍCIO", "de": "START", "zht": "起始位置", "it": "INIZIO"}, "endPose": {"en": "END", "ja": "終了位置", "ko": "종료 위치", "es": "FIN", "fr": "FIN", "zh": "结束位置", "pt": "FIM", "de": "ENDE", "zht": "結束位置", "it": "FINE"}, "step": {"en": "STEP", "ja": "コマ送り", "ko": "프레임 이동", "es": "PASO", "fr": "IMAGE PAR IMAGE", "zh": "逐帧", "pt": "QUADRO A QUADRO", "de": "SCHRITT", "zht": "逐格", "it": "PASSO"}, "mirror": {"en": "MIRROR", "ja": "鏡で見る", "ko": "거울로 보기", "es": "ESPEJO", "fr": "MIROIR", "zh": "镜像", "pt": "ESPELHO", "de": "SPIEGEL", "zht": "鏡像", "it": "SPECCHIO"}, "practice": {"en": "PRACTICE", "ja": "練習モード", "ko": "연습 모드", "es": "PRÁCTICA", "fr": "ENTRAÎNEMENT", "zh": "练习模式", "pt": "PRÁTICA", "de": "ÜBEN", "zht": "練習模式", "it": "PRATICA"}, "prev": {"en": "PREV", "ja": "前へ", "ko": "이전", "es": "ANTERIOR", "fr": "PRÉC.", "zh": "上一个", "pt": "ANTERIOR", "de": "ZURÜCK", "zht": "上一個", "it": "PRECEDENTE"}, "next": {"en": "NEXT", "ja": "次へ", "ko": "다음", "es": "SIGUIENTE", "fr": "SUIV.", "zh": "下一个", "pt": "SEGUINTE", "de": "WEITER", "zht": "下一個", "it": "SUCCESSIVO"}, "replay": {"en": "REPLAY", "ja": "もう一度", "ko": "다시 보기", "es": "REPETIR", "fr": "REJOUER", "zh": "重播", "pt": "REPETIR", "de": "WIEDERHOLEN", "zht": "重播", "it": "RIGUARDA"}, "travel": {"en": "TRAVEL PHRASES", "ja": "旅行フレーズ", "ko": "여행 표현", "es": "FRASES DE VIAJE", "fr": "PHRASES DE VOYAGE", "zh": "旅行短语", "pt": "FRASES DE VIAGEM", "de": "REISESÄTZE", "zht": "旅行短語", "it": "FRASI DI VIAGGIO"}, "travelBtn": {"en": "TRAVEL PHRASES (10)", "ja": "旅行フレーズ10", "ko": "여행 표현 10", "es": "FRASES DE VIAJE (10)", "fr": "PHRASES DE VOYAGE (10)", "zh": "旅行短语（10）", "pt": "FRASES DE VIAGEM (10)", "de": "REISESÄTZE (10)", "zht": "旅行短語（10）", "it": "FRASI DI VIAGGIO (10)"}, "printChart": {"en": "PRINT / SAVE CHART", "ja": "表を印刷・保存", "ko": "표 인쇄/저장", "es": "IMPRIMIR / GUARDAR TABLA", "fr": "IMPRIMER / ENREGISTRER LE TABLEAU", "zh": "打印/保存图表", "pt": "IMPRIMIR / SALVAR TABELA", "de": "TABELLE DRUCKEN / SPEICHERN", "zht": "列印/儲存圖表", "it": "STAMPA / SALVA TABELLA"}, "deafWorld": {"en": "THE DEAF VIEW — WORLD", "ja": "ろう者の視点 — 世界編", "ko": "농인의 시각 — 세계", "es": "MIRADA SORDA — MUNDO", "fr": "REGARD SOURD — MONDE", "zh": "聋人视角 — 世界", "pt": "OLHAR SURDO — MUNDO", "de": "DEAF-PERSPEKTIVE — WELT", "zht": "聾人視角 — 世界", "it": "SGUARDO SORDO — MONDO"}};
+var SPOKEN = {"ASL": "en", "BSL": "en", "Auslan": "en", "NZSL": "en", "SASL": "en", "JSL": "ja", "LSF": "fr", "DGS": "de", "ÖGS": "de", "DSGS": "de", "LSE": "es", "Libras": "pt", "LIS": "it", "KSL": "ko", "CSL": "zh", "TSL": "zht", "HKSL": "zh"};
+var THANK_LOCAL = {"JSL": "ARIGATOU (JSL)", "BSL": "THANK YOU (BSL)", "LSF": "MERCI (LSF)", "ASL": "THANK YOU"};
+var PHRASES = [[["HELLO"], {"en": "Hello", "ja": "こんにちは", "fr": "Bonjour", "de": "Hallo", "es": "Hola", "pt": "Olá", "it": "Ciao", "ko": "안녕하세요", "zh": "你好", "zht": "你好"}], [["THANK YOU"], {"en": "Thank you", "ja": "ありがとうございます", "fr": "Merci", "de": "Danke", "es": "Gracias", "pt": "Obrigado / Obrigada", "it": "Grazie", "ko": "감사합니다", "zh": "谢谢", "zht": "謝謝"}], [["PLEASE"], {"en": "Please", "ja": "お願いします", "fr": "S'il vous plaît", "de": "Bitte", "es": "Por favor", "pt": "Por favor", "it": "Per favore", "ko": "부탁합니다", "zh": "请", "zht": "請"}], [["SORRY"], {"en": "Sorry", "ja": "すみません", "fr": "Pardon", "de": "Entschuldigung", "es": "Perdón", "pt": "Desculpe", "it": "Scusi", "ko": "죄송합니다", "zh": "对不起", "zht": "對不起"}], [["HELP"], {"en": "Help!", "ja": "助けてください", "fr": "À l'aide !", "de": "Hilfe!", "es": "¡Ayuda!", "pt": "Socorro!", "it": "Aiuto!", "ko": "도와주세요", "zh": "帮帮我", "zht": "幫幫我"}], [["NOT", "UNDERSTAND"], {"en": "I don't understand", "ja": "わかりません", "fr": "Je ne comprends pas", "de": "Ich verstehe nicht", "es": "No entiendo", "pt": "Não entendo", "it": "Non capisco", "ko": "이해하지 못해요", "zh": "我不明白", "zht": "我不明白"}], [["WHERE", "BATHROOM"], {"en": "Where is the bathroom?", "ja": "トイレはどこですか", "fr": "Où sont les toilettes ?", "de": "Wo ist die Toilette?", "es": "¿Dónde está el baño?", "pt": "Onde fica o banheiro?", "it": "Dov'è il bagno?", "ko": "화장실이 어디예요?", "zh": "洗手间在哪儿？", "zht": "洗手間在哪兒？"}], [["HOW MANY", "MONEY"], {"en": "How much is it?", "ja": "いくらですか", "fr": "C'est combien ?", "de": "Wie viel kostet das?", "es": "¿Cuánto cuesta?", "pt": "Quanto custa?", "it": "Quanto costa?", "ko": "얼마예요?", "zh": "多少钱？", "zht": "多少錢？"}], [["DOCTOR", "HOSPITAL"], {"en": "I need a doctor", "ja": "医者が必要です", "fr": "J'ai besoin d'un médecin", "de": "Ich brauche einen Arzt", "es": "Necesito un médico", "pt": "Preciso de um médico", "it": "Ho bisogno di un medico", "ko": "의사가 필요해요", "zh": "我需要医生", "zht": "我需要醫生"}], [["AGAIN"], {"en": "Once more, please", "ja": "もう一度お願いします", "fr": "Encore une fois, s'il vous plaît", "de": "Noch einmal, bitte", "es": "Otra vez, por favor", "pt": "Mais uma vez, por favor", "it": "Ancora una volta, per favore", "ko": "한 번 더 부탁합니다", "zh": "请再说一遍", "zht": "請再說一遍"}]];
+var WORLD_DEAF = {"en": "Every language on this page was born the same way: not invented by a school, but grown inside a Deaf community — in dormitories, clubs and families — often while official education tried to suppress signing. Deaf writers describe what that produces: a language that can rebuild a seen scene in the air with classifier constructions, and signs for everyday acts (like EAT) that quietly record how a place actually eats. Read each profile as a community's autobiography, not a school subject.", "ja": "このページの言語はどれも同じ生まれ方をしています。学校が発明したのではなく、ろうコミュニティの内側——寮、クラブ、家庭——で育ち、しばしば公式の教育が手話を抑えようとする中で守られてきました。当事者の書き手は、その言語が CL（類別詞）で見た場面を空中に再現できることや、「食べる」のサインにその土地の食べ方（箸か、手か）が静かに記録されている面白さを語ります。各プロファイルは教科ではなく、コミュニティの自伝として読んでください。"};
+function curL(){ return window.__STUDIO_LANG__ || 'ja'; }
+function T(k){ var t = LBL[k]; if(!t) return k; return t[curL()] || t.en || k; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function byId(id){ return document.getElementById(id); }
+
+/* ---------- H-01: your sign language, first in the dictionary ---------- */
+var dictView = byId('view-dict');
+var banner = document.createElement('div');
+banner.className = 'hr-sec'; banner.id = 'dictYours'; banner.style.borderColor = 'var(--amber)';
+if (dictView){
+  var ts = byId('todaySign');
+  dictView.insertBefore(banner, ts || dictView.firstChild);
+}
+function renderBanner(){
+  if (!dictView || typeof yourSignCode !== 'function' || typeof WORLD_BY_CODE === 'undefined') return;
+  var code = yourSignCode();
+  var L = WORLD_BY_CODE[code]; if (!L) { banner.innerHTML=''; return; }
+  var ja = curL() === 'ja';
+  banner.innerHTML = '<h3 data-hr="yourSign"></h3>' +
+    '<div class="hr-big">' + esc(code) + ' <span class="sub">' + esc(ja ? L.nameJa : L.nameEn) + ' · ' + esc(ja ? L.countryJa : L.countryEn) + '</span></div>' +
+    '<button type="button" class="hr-go" id="dyGo" data-hr="openWorld"></button>';
+  refreshLabels(banner);
+  byId('dyGo').addEventListener('click', function(){
+    var tab = document.querySelector('.tab[data-view="world"]');
+    if (tab) tab.click();
+    setTimeout(function(){ if (typeof wJumpTo === 'function') wJumpTo(code); }, 60);
+  });
+}
+
+/* ---------- H-04: face-grammar panel (representative wh-signs, face cropped) ---------- */
+var faceSec = null;
+function buildFace(){
+  if (!dictView || typeof figureSVG !== 'function' || typeof SIGNS === 'undefined') return;
+  faceSec = document.createElement('div');
+  faceSec.className = 'hr-sec'; faceSec.id = 'facePanel';
+  var names = ['WHAT','WHERE','WHY'];
+  var figs = names.map(function(nm){
+    var s = null;
+    SIGNS.forEach(function(x){ if (x.en === nm) s = x; });
+    if (!s) return '';
+    return '<div class="facezoom"><div class="fz-box">' + figureSVG(s) + '</div><div class="fz-cap">' + esc(nm) + '</div></div>';
+  }).join('');
+  faceSec.innerHTML = '<h3 data-hr="faceTitle"></h3>' +
+    '<p><span class="en">Signs are not just hands. In wh-questions the brows furrow and the head tilts — that face is part of the grammar, not decoration. These three diagrams are cropped to the face so you can see it: WHAT, WHERE and WHY are asked with the face as much as with the hands.</span>' +
+    '<span class="ja" lang="ja">手話は手だけではありません。疑問文では眉を寄せ、首を少し傾けます——その表情は飾りではなく文法の一部です。顔が見えるように切り取った3つの図で確認してください。WHAT・WHERE・WHY は、手と同じくらい顔で尋ねるサインです。</span></p>' +
+    '<div class="facezoom-row">' + figs + '</div>';
+  faceSec.querySelectorAll('.fz-box svg').forEach(function(svg){ svg.setAttribute('viewBox','98 6 104 100'); });
+  var howto = dictView.querySelector('.howto');
+  if (howto && howto.parentNode) howto.parentNode.insertBefore(faceSec, howto.nextSibling);
+  refreshLabels(faceSec);
+}
+
+/* ---------- H-02 / H-03: per-sign motion controls + mirror ---------- */
+var MKEY = 'hands-mirror-v1';
+function mirrorOn(){ try { return localStorage.getItem(MKEY) === '1'; } catch(e){ return false; } }
+function setMirror(on){
+  try { localStorage.setItem(MKEY, on ? '1' : '0'); } catch(e){}
+  document.querySelectorAll('#grid .sign, #tsCard .sign').forEach(function(c){ c.classList.toggle('mirrored', on); });
+  document.querySelectorAll('.hr-mirror').forEach(function(b){ b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+}
+function ctlHTML(){
+  return '<div class="hr-ctl">' +
+    '<button type="button" class="hr-btn hr-slow" data-hr="slow"></button>' +
+    '<button type="button" class="hr-btn hr-pause" data-hr="pause"></button>' +
+    '<button type="button" class="hr-btn hr-start" data-hr="startPose"></button>' +
+    '<button type="button" class="hr-btn hr-end" data-hr="endPose"></button>' +
+    '<button type="button" class="hr-btn hr-step" data-hr="step"></button>' +
+    '<button type="button" class="hr-btn hr-mirror" data-hr="mirror" aria-pressed="false"></button>' +
+  '</div>';
+}
+function wireCard(card){
+  if (!card.querySelector('.diagram') || card.querySelector('.hr-ctl')) return;
+  var holder = document.createElement('div');
+  holder.innerHTML = ctlHTML();
+  var ctl = holder.firstChild;
+  var diagram = card.querySelector('.diagram');
+  diagram.parentNode.insertBefore(ctl, diagram.nextSibling);
+  refreshLabels(ctl);
+  if (mirrorOn()) card.classList.add('mirrored');
+  var bSlow = ctl.querySelector('.hr-slow'), bPause = ctl.querySelector('.hr-pause'),
+      bStart = ctl.querySelector('.hr-start'), bEnd = ctl.querySelector('.hr-end'),
+      bStep = ctl.querySelector('.hr-step'), bMir = ctl.querySelector('.hr-mirror');
+  if (mirrorOn()){ bMir.classList.add('on'); bMir.setAttribute('aria-pressed','true'); }
+  bSlow.addEventListener('click', function(){
+    var slow = card.getAttribute('data-speed') === '0.5';
+    card.setAttribute('data-speed', slow ? '1' : '0.5');
+    card.removeAttribute('data-hold'); bStart.classList.remove('on'); bEnd.classList.remove('on');
+    bSlow.classList.toggle('on', !slow);
+  });
+  bPause.addEventListener('click', function(){
+    var p = card.getAttribute('data-pause') === '1';
+    card.setAttribute('data-pause', p ? '0' : '1');
+    if (!p) card.removeAttribute('data-hold');
+    bStart.classList.remove('on'); bEnd.classList.remove('on');
+    bPause.classList.toggle('on', !p);
+    bPause.textContent = T(p ? 'pause' : 'resume');
+  });
+  function hold(which, btn){
+    var on = card.getAttribute('data-hold') === which;
+    if (on) card.removeAttribute('data-hold'); else card.setAttribute('data-hold', which);
+    bStart.classList.toggle('on', !on && which === 'start');
+    bEnd.classList.toggle('on', !on && which === 'end');
+  }
+  bStart.addEventListener('click', function(){ hold('start', bStart); });
+  bEnd.addEventListener('click', function(){ hold('end', bEnd); });
+  bStep.addEventListener('click', function(){
+    card.removeAttribute('data-hold'); bStart.classList.remove('on'); bEnd.classList.remove('on');
+    card.setAttribute('data-pause', '1'); bPause.classList.add('on'); bPause.textContent = T('resume');
+    card.setAttribute('data-step', '0.09');
+  });
+  bMir.addEventListener('click', function(){ setMirror(!mirrorOn()); });
+}
+function wireAllCards(){
+  document.querySelectorAll('#grid .sign, #tsCard .sign').forEach(wireCard);
+}
+
+/* ---------- jump to a dictionary sign (travel chips) ---------- */
+window.__hrJump = function(en){
+  var s = null;
+  if (typeof SIGNS !== 'undefined') SIGNS.forEach(function(x){ if (x.en === en) s = x; });
+  if (!s) return;
+  var tab = document.querySelector('.tab[data-view="dict"]');
+  if (tab) tab.click();
+  var search = byId('search');
+  if (search && search.value){ search.value=''; search.dispatchEvent(new Event('input',{bubbles:true})); }
+  var chips = byId('chips');
+  var allChip = chips ? chips.querySelector('.chip') : null;
+  if (allChip && !allChip.classList.contains('on')) allChip.click();
+  if (window.__dictOpenCat) window.__dictOpenCat(s.cat);
+  setTimeout(function(){
+    var svg = document.querySelector('#grid svg.sg-fig[data-en="' + en + '"]');
+    var card = svg ? svg.closest('.sign') : null;
+    if (card){ card.scrollIntoView({behavior:'smooth', block:'center'}); card.classList.add('ts-hit'); setTimeout(function(){ card.classList.remove('ts-hit'); }, 2600); }
+  }, 80);
+};
+
+/* ---------- H-05: travel phrase bundles, opened from WORLD cards ---------- */
+var worldView = byId('view-world');
+var panel = document.createElement('div');
+panel.className = 'hr-sec'; panel.id = 'travelPanel'; panel.hidden = true;
+if (worldView){
+  var wf = worldView.querySelector('footer');
+  worldView.insertBefore(panel, wf || null);
+}
+var panelCode = null;
+function openTravel(code, keep){
+  var L = (typeof WORLD_BY_CODE !== 'undefined') ? WORLD_BY_CODE[code] : null;
+  var sl = SPOKEN[code]; if (!L || !sl) return;
+  panelCode = code;
+  var ja = curL() === 'ja';
+  var rows = PHRASES.map(function(ph, i){
+    var signs = ph[0].slice();
+    if (i === 1 && THANK_LOCAL[code]) signs = [THANK_LOCAL[code]];
+    var chips = signs.map(function(sn){ return '<button type="button" class="tp-chip" data-en="' + esc(sn) + '">' + esc(sn) + '</button>'; }).join('');
+    return '<div class="tp-row"><span class="tp-n">' + (i+1) + '</span><span class="tp-phrase">' + esc(ph[1][sl] || ph[1].en) + '</span><span class="tp-signs">' + chips + '</span></div>';
+  }).join('');
+  panel.innerHTML = '<h3><span data-hr="travel"></span> · ' + esc(code) + ' · ' + esc(ja ? L.countryJa : L.countryEn) + '</h3>' +
+    '<p><span class="en">Ten phrases for a trip, in the country\u2019s everyday words. The sign buttons open this dictionary\u2019s diagrams \u2014 ASL, plus the local thank-you where HANDS has one. Sign languages differ from country to country, so treat the ASL shape as a starting point, not the local sign.</span>' +
+    '<span class="ja" lang="ja">旅行で使う10フレーズを、その国の日常の言葉で。サインのボタンはこの辞典の図を開きます（ASL。現地の「ありがとう」が収録されている場合はそちら）。手話は国ごとに違うので、ASL の形は出発点として使ってください。</span></p>' + rows +
+    '<div class="hr-ctl"><button type="button" class="hr-btn" id="tpClose">\u00d7</button></div>';
+  panel.hidden = false;
+  refreshLabels(panel);
+  panel.querySelectorAll('.tp-chip').forEach(function(ch){
+    ch.addEventListener('click', function(){ window.__hrJump(ch.getAttribute('data-en')); });
+  });
+  byId('tpClose').addEventListener('click', function(){ panel.hidden = true; });
+  if (!keep) panel.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function wireWorld(){
+  if (!worldView) return;
+  worldView.querySelectorAll('.wcard').forEach(function(card){
+    var code = null;
+    if (card.id && card.id.indexOf('wlang-') === 0) code = card.id.slice(6);
+    else {
+      var h2 = card.querySelector('h2');
+      if (h2) code = h2.childNodes[0].nodeValue.trim();
+    }
+    if (!code || !SPOKEN[code]) return;
+    var btns = card.querySelector('.wbtns'); if (!btns || btns.querySelector('.wtravel')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'wmore wtravel'; b.setAttribute('data-hr','travelBtn');
+    b.textContent = T('travelBtn');
+    b.addEventListener('click', function(){ openTravel(code); });
+    btns.appendChild(b);
+  });
+  /* H-10 print buttons on world charts */
+  worldView.querySelectorAll('.fsec[id^="wchart-"]').forEach(function(sec){
+    if (sec.querySelector('.wprint')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'hr-btn wprint'; b.setAttribute('data-hr','printChart');
+    b.textContent = T('printChart');
+    b.addEventListener('click', function(){ printChart(sec, sec.querySelector('h3') ? sec.querySelector('h3').textContent : 'HANDS'); });
+    sec.appendChild(b);
+  });
+  /* H-06: the Deaf view for the WORLD section (one essay, not 31 stamps) */
+  var charts = byId('worldCharts');
+  if (charts && !byId('worldDeaf')){
+    var d = document.createElement('div');
+    d.className = 'hr-sec'; d.id = 'worldDeaf';
+    d.innerHTML = '<h3 data-hr="deafWorld"></h3><p><span class="en">' + esc(WORLD_DEAF.en) + '</span><span class="ja" lang="ja">' + esc(WORLD_DEAF.ja) + '</span></p>';
+    charts.parentNode.insertBefore(d, charts);
+    refreshLabels(d);
+  }
+}
+
+/* ---------- H-10: printable fingerspelling charts ---------- */
+function printChart(node, title){
+  var w = window.open('', '_blank');
+  if (!w) return;
+  var clone = node.cloneNode(true);
+  clone.querySelectorAll('button').forEach(function(b){ b.remove(); });
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(title) + ' \u2014 HANDS</title>' +
+    '<style>body{font-family:Arial,sans-serif;color:#111;margin:24px}h1{font-size:20px}.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.fcell{border:1.5px solid #999;border-radius:8px;padding:8px 4px;text-align:center}.fcell svg{width:100%;max-width:110px;height:auto}.fcell .L{font-size:18px;font-weight:900}.fnote{font-size:10px;color:#444}.sec-note{font-size:11px;color:#444}.src{margin-top:14px;font-size:11px;color:#444;border-top:1px solid #999;padding-top:8px}</style></head><body>' +
+    '<h1>' + esc(title) + '</h1>' + clone.outerHTML +
+    '<p class="src">HANDS \u2014 Christopher Studio \u00b7 https://christopher-studio.github.io/signs/ \u00b7 ' + new Date().toISOString().slice(0,10) + '</p>' +
+    '</body></html>');
+  w.document.close();
+  w.focus();
+  setTimeout(function(){ try { w.print(); } catch(e){} }, 350);
+}
+function wireFingerPrint(){
+  var ag = byId('alphaGrid'); if (!ag) return;
+  var sec = ag.closest('.fsec'); if (!sec || sec.querySelector('.wprint')) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'hr-btn wprint'; b.setAttribute('data-hr','printChart');
+  b.textContent = T('printChart');
+  b.addEventListener('click', function(){
+    var wrap = document.createElement('div');
+    var h = document.createElement('div');
+    h.innerHTML = '<p class="sec-note">ASL fingerspelling \u2014 schematic hand model (Round-3), same as the HANDS dictionary. Sources and recipes are listed under each chart on the HANDS page.</p>';
+    wrap.appendChild(h);
+    wrap.appendChild(byId('alphaGrid').cloneNode(true));
+    var ng = byId('numGrid'); if (ng) wrap.appendChild(ng.cloneNode(true));
+    printChart(wrap, 'ASL Fingerspelling');
+  });
+  sec.appendChild(b);
+}
+
+/* ---------- H-07 labels for the practice buttons ---------- */
+function wireSgxLabels(){
+  var map = [['sgx-practice','practice'],['sgx-prev','prev'],['sgx-next','next'],['sgx-replay','replay']];
+  map.forEach(function(pair){
+    var b = byId(pair[0]); if (b) b.textContent = T(pair[1]);
+  });
+}
+
+/* ---------- labels + language chain ---------- */
+function refreshLabels(root){
+  (root || document).querySelectorAll('[data-hr]').forEach(function(el){ el.textContent = T(el.getAttribute('data-hr')); });
+}
+function refreshAll(){
+  refreshLabels(document);
+  renderBanner();
+  if (faceSec) refreshLabels(faceSec);
+  wireAllCards();
+  wireWorld();
+  wireFingerPrint();
+  wireSgxLabels();
+  if (panelCode && !panel.hidden) openTravel(panelCode, true);
+  /* dict-view single-language treatment for my sections, mirroring the page */
+  var ja = curL() === 'ja';
+  document.querySelectorAll('#view-dict .hr-sec .en').forEach(function(x){ x.style.display = ja ? 'none' : ''; });
+  document.querySelectorAll('#view-dict .hr-sec .ja').forEach(function(x){ x.style.display = ja ? '' : 'none'; });
+}
+var origApply = window.__STUDIO_APPLY_LANG__;
+if (typeof origApply === 'function'){
+  window.__STUDIO_APPLY_LANG__ = function(lang){ origApply.apply(this, arguments); refreshAll(); };
+}
+buildFace();
+refreshAll();
+if ('MutationObserver' in window){
+  var g = byId('grid'), tc = byId('tsCard');
+  if (g) new MutationObserver(function(){ wireAllCards(); }).observe(g, {childList:true});
+  if (tc) new MutationObserver(function(){ wireAllCards(); }).observe(tc, {childList:true});
+  if (worldView) new MutationObserver(function(){ wireWorld(); }).observe(worldView, {childList:true, subtree:true});
+}
+})();
+</script>
 </body>
 </html>
