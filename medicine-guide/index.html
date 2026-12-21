@@ -818,7 +818,7 @@
        (a sessionStorage flag prevents loops) and cleans the query back
        off once current. Offline / local runs simply skip the check. */
     (function(){
-      var BUILD = "20261221-42";
+      var BUILD = "20261221-43";
       try {
         var u = new URL(window.location.href);
         if (u.searchParams.get("v") === BUILD) {
@@ -897,6 +897,7 @@
     <script src="ing.js"></script>
 <script src="guide.js"></script>
 <script src="xstr.js"></script>
+<script src="lens.js"></script>
 <script>
     "use strict";
     /* ================= DATA ================= */
@@ -3991,6 +3992,8 @@ return out;
       stReviewCount:{ja:"{n}問たまっています",en:"{n} waiting",ko:"{n}문제 쌓여 있습니다",es:"{n} en espera",fr:"{n} en attente",zh:"已积累 {n} 题",zht:"已累積 {n} 題",pt:"{n} aguardando",de:"{n} warten",it:"{n} in attesa"},
       stMech:{ja:"どう効くか",en:"How it works",ko:"어떻게 작용하나요",es:"Cómo actúa",fr:"Comment ça agit",zh:"作用方式",zht:"作用方式",pt:"Como funciona",de:"So wirkt es",it:"Come funziona"},
       stNote:{ja:"注意ポイント",en:"Watch out for",ko:"주의 포인트",es:"Precauciones",fr:"Points de vigilance",zh:"注意事项",zht:"注意事項",pt:"Pontos de atenção",de:"Vorsicht bei",it:"Attenzione a"},
+      stAdme:{ja:"体の中の旅（吸収から排泄まで）",en:"Journey through the body (absorption to excretion)",ko:"몸속 여행 (흡수부터 배설까지)",es:"El viaje por el cuerpo (de la absorción a la excreción)",fr:"Le voyage dans le corps (de l'absorption à l'excrétion)",zh:"体内之旅（从吸收到排泄）",zht:"體內之旅（從吸收到排泄）",pt:"A viagem pelo corpo (da absorção à excreção)",de:"Die Reise durch den Körper (von der Aufnahme bis zur Ausscheidung)",it:"Il viaggio nel corpo (dall'assorbimento all'escrezione)"},
+      stEtym:{ja:"名前の由来",en:"Where the name comes from",ko:"이름의 유래",es:"Origen del nombre",fr:"Origine du nom",zh:"名称的由来",zht:"名稱的由來",pt:"Origem do nome",de:"Woher der Name kommt",it:"Origine del nome"},
       stTrap:{ja:"間違えやすいポイント",en:"Easy to mix up",ko:"헷갈리기 쉬운 포인트",es:"Fácil de confundir",fr:"Facile à confondre",zh:"容易混淆的要点",zht:"容易混淆的要點",pt:"Fácil de confundir",de:"Leicht zu verwechseln",it:"Facile da confondere"},
       stQuizBtn:{ja:"この成分の問題を解く",en:"Quiz me on this one",ko:"이 성분 문제 풀기",es:"Preguntas sobre este ingrediente",fr:"Quiz sur cet ingrédient",zh:"做这个成分的题目",zht:"做這個成分的題目",pt:"Quiz deste ingrediente",de:"Fragen zu diesem Wirkstoff",it:"Quiz su questo ingrediente"},
       stDetailBtn:{ja:"成分詳細を見る",en:"Full details",ko:"성분 상세 보기",es:"Ver detalles completos",fr:"Voir tous les détails",zh:"查看成分详情",zht:"查看成分詳情",pt:"Ver detalhes completos",de:"Alle Details ansehen",it:"Vedi tutti i dettagli"},
@@ -4081,6 +4084,14 @@ return out;
       return '<summary><span class="ftitle"><b>' + esc(name) + '</b>' + (en && en !== name ? ' <span class="st-en">' + esc(en) + '</span>' : '')
         + '</span><span class="tag">' + esc(catName(cat)) + '</span></summary>';
     }
+    /* ---------- §43 レンズ: 体の中の旅（ADME）／名前の由来 ---------- */
+    function studyLensHtml(key){
+      var d = (window.__LENS__ || {})[key]; if(!d) return "";
+      var h = "";
+      if(d.adme) h += '<div class="st-sec st-lens"><span class="st-lbl">' + esc(ST("stAdme")) + '</span><p>' + esc(L(d.adme)) + '</p></div>';
+      if(d.etym) h += '<div class="st-sec st-lens"><span class="st-lbl">' + esc(ST("stEtym")) + '</span><p>' + esc(L(d.etym)) + '</p></div>';
+      return h;
+    }
     function studyCardIng(g){
       var key = "i:" + g.id;
       var h = '<details class="xfold study-card" data-cat="' + g.cat + '" data-q="' + esc((g.name.ja + " " + g.name.en + " " + L(g.name)).toLowerCase()) + '">'
@@ -4092,6 +4103,7 @@ return out;
         + '<div class="cell"><b>' + esc(t("durL")) + '</b><span>' + esc(L(g.dur)) + '</span></div></div></div>'
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("avoidT")) + '</span>' + li(LA(g.avoid)) + '</div>'
         + studyTrapBlock(studyTrapsIng(g))
+        + studyLensHtml(key)
         + '<details class="st-more"><summary>' + esc(ST("stMore")) + '</summary>'
         + (g.pop ? '<p><b>' + t("popT") + '</b><br>' + esc(L(g.pop)) + '</p>' : '')
         + (g.long ? '<p><b>' + t("longT") + '</b><br>' + esc(L(g.long)) + '</p>' : '')
@@ -4113,6 +4125,7 @@ return out;
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("doseT")) + '</span><div class="st-dose">' + (x.dose ? studyDoseHtml(XS(x.dose)) : esc(t("labelCheck"))) + '</div></div>'
         + (caut.length ? '<div class="st-sec"><span class="st-lbl">' + esc(ST("stNote")) + '</span>' + li(caut) + '</div>' : '')
         + studyTrapBlock(studyTrapsX(x))
+        + studyLensHtml(key)
         + '<details class="st-more"><summary>' + esc(ST("stMore")) + '</summary>';
       if(x.pop){
         var rows = [["pregnancy", "popPregL"], ["lactation", "popLactL"], ["child", "popChildL"], ["elderly", "popEldL"]];
