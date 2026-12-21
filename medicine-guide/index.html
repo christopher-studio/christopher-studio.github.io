@@ -577,11 +577,6 @@
         <button class="tab" role="tab" id="tab-famous" aria-selected="false" data-view="view-famous" data-i18n="tabFamous">有名成分</button>
         <button class="tab" role="tab" id="tab-study" aria-selected="false" data-view="view-study" data-i18n="tabStudy">学習</button>
       </div>
-<button id="quizBanner" type="button" style="display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;padding:13px 16px;border-radius:16px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);cursor:pointer;text-align:left;font:inherit">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9.2A2.7 2.7 0 1 1 12 12.4c-.8.3-1 .8-1 1.8"/><circle cx="11.2" cy="17.2" r=".4" fill="var(--accent)"/></svg>
-<span style="flex:1;min-width:0"><span data-i18n="qzBanner" style="display:block;font-weight:700;font-size:15.5px">薬局クイズで腕試し・勉強</span><span data-i18n="qzBannerSub" style="display:block;font-size:12.5px;color:var(--muted);margin-top:2px">症状に合う薬・機序・相互作用・国試レベルまで</span></span>
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-</button>
 
       <!-- ============ 症状チェック ============ -->
       <section class="view active" id="view-check">
@@ -809,6 +804,37 @@
           window.scrollTo({top:0});
         });
       });
+    })();
+    </script>
+    <script>
+    /* §42 stale-build self-heal (2026-12-21, recurrence prevention for
+       「成分ライブラリまた開けなくなった」): GitHub Pages serves this file
+       with Cache-Control max-age=600, and mobile browsers may restore an
+       old in-memory copy of the page, so a reader can stay stuck on a
+       pre-fix build even after the fix is live — the §39 tab fix never
+       reaches that copy. This check fetches the tiny version.json with
+       cache:"no-store"; if the published build id differs from the one
+       baked into this file, it reloads ONCE with a cache-busting query
+       (a sessionStorage flag prevents loops) and cleans the query back
+       off once current. Offline / local runs simply skip the check. */
+    (function(){
+      var BUILD = "20261221-42";
+      try {
+        var u = new URL(window.location.href);
+        if (u.searchParams.get("v") === BUILD) {
+          u.searchParams.delete("v");
+          window.history.replaceState(null, "", u.toString());
+          return;
+        }
+        fetch("version.json", { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(j){
+          if (j && j.build && j.build !== BUILD && sessionStorage.getItem("medBuildReload") !== j.build) {
+            try { sessionStorage.setItem("medBuildReload", j.build); } catch (e) {}
+            var u2 = new URL(window.location.href);
+            u2.searchParams.set("v", j.build);
+            window.location.replace(u2.toString());
+          }
+        }).catch(function(){});
+      } catch (e) {}
     })();
     </script>
     <script>
@@ -3933,23 +3959,20 @@ return out;
       renderQuiz();
     }
     (function mountQuiz(){
-      var lib = $("view-lib");
-      if(!lib) return;
+      /* §41 (2026-12-21, Ryuichi directive): the quiz lives in the STUDY
+         tab now, directly under the review list, so learn -> quiz ->
+         review all happen in one tab. It no longer sits at the top of
+         the ingredient library. */
+      var st = $("view-study");
+      if(!st) return;
       var sec = document.createElement("div");
       sec.id = "quizBox";
       sec.className = "card";
       sec.style.cssText = "padding:12px 14px;margin:0 0 12px";
-      lib.insertBefore(sec, lib.firstChild);
+      var rev = $("studyReview");
+      if(rev && rev.parentNode === st) st.insertBefore(sec, rev.nextSibling);
+      else st.insertBefore(sec, st.firstChild);
       renderQuiz();
-    })();
-
-    (function(){
-      var qbEl = $("quizBanner");
-      if (qbEl) qbEl.addEventListener("click", function(){
-        var tl = $("tab-lib"); if (tl) tl.click();
-        quizState.open = true; renderQuiz();
-        var qbx = $("quizBox"); if (qbx) qbx.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
     })();
 
     /* ================= §40 学習タブ (2026-12-21, Ryuichi directive
@@ -4170,7 +4193,7 @@ return out;
     /* ---------- クイズ連動の入口 ---------- */
     function startFocusQuiz(key){
       quizState.focus = key; quizState.review = false; quizState.notice = "";
-      var tl = $("tab-lib"); if(tl) tl.click();
+      var tl = $("tab-study"); if(tl) tl.click();
       quizState.open = true;
       startQuiz();
       var qbx = $("quizBox"); if(qbx) qbx.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -4178,7 +4201,7 @@ return out;
     function startReviewQuiz(){
       if(!reviewLoad().length) return;
       quizState.review = true; quizState.focus = null; quizState.notice = "";
-      var tl = $("tab-lib"); if(tl) tl.click();
+      var tl = $("tab-study"); if(tl) tl.click();
       quizState.open = true;
       startQuiz();
       var qbx = $("quizBox"); if(qbx) qbx.scrollIntoView({ behavior: "smooth", block: "start" });
