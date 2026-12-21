@@ -4291,240 +4291,66 @@ else init();
 </script>
 
 
-<!-- PAGE-REPORT v2.5 (2026-12-19 placement spec: in addition to the
-     per-card chips, a page-level Report / Request entry sits next to
-     the STUDIO back button in the top-left cluster). The pill reuses
-     the shared snippet chip (.studio-rpt-btn), so the shared click
-     handler and the 10-language label sync apply as-is. Placement is
-     measured at runtime: 8px right of the rightmost visible left-
-     cluster pill (language / STUDIO back / account when it sits in
-     the top band), re-measured continuously. Collisions are judged on
-     content atoms: if a text-bearing, media or interactive element
-     inside any fixed chrome would be covered, the pill drops to row 2
-     under the back button, and below any open overlay (language menu
-     / account panel) while one is open — so it never overlaps
-     information elements in any state, at any width. When the page
-     auto-hides its chrome, the pill hides with the cluster. -->
+<!-- PAGE-REPORT v3 (2026-12-21 spec change — Ryuichi directive:
+     the floating always-visible pill of v1.5/v2.5 (position:fixed next
+     to the top-left cluster, re-measured continuously) is ABOLISHED.
+     The page-level Report / Request entry is now ONE quiet static
+     element at the very end of the page (footer position, normal
+     document flow): it never follows the scroll, never overlaps
+     content, and does not assert itself on load — it is simply there
+     when looked for. The per-card chips are unchanged. The entry
+     reuses the shared snippet chip (.studio-rpt-btn), so the shared
+     click handler (opens the Google Form with
+     "surface | page | title" prefilled) and the 10-language label
+     sync apply as-is. Standing spec: STUDIO-CHROME.md
+     (全カードに報告・リクエストフォーム, 2026-12-21 revision). -->
 <style>
-#studio-rpt-page{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100002;transition:transform .34s ease,opacity .34s ease}
-html.studio-chrome-hidden #studio-rpt-page{transform:translateY(-72px);opacity:0;pointer-events:none}
-#studio-rpt-page .studio-rpt-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
-#studio-rpt-page .studio-rpt-btn:hover{background:rgba(40,40,48,.9)}
-#studio-rpt-page .studio-rpt-btn:active{transform:scale(.96)}
-@media (max-width:559px){#studio-rpt-page .studio-rpt-btn{min-height:38px;padding:7px 11px;font-size:11px}}
+#studio-rpt-foot{display:flex;justify-content:center;margin:0;padding:22px 12px calc(26px + env(safe-area-inset-bottom,0px))}
+#studio-rpt-foot .studio-rpt-btn{opacity:.72}
+#studio-rpt-foot .studio-rpt-btn:hover{opacity:1}
 </style>
 <script>
 (function(){
   var SURFACE='COCKTAILS', TITLE='COCKTAILS';
-  var CLUSTER=['studio-lang-btn','studio-back-btn','studio-acct-btn'];
-  var fixedCache=null, cacheAt=0;
-  function rectOf(el){ if(!el) return null; if(el.__range){ var rr=el.__range.getBoundingClientRect(); return (rr.width>0&&rr.height>0)?rr:null; } var r=el.getBoundingClientRect(); return (r.width>0&&r.height>0)?r:null; }
-  function inter(a,b){ return a && b && a.left<b.right-1 && b.left<a.right-1 && a.top<b.bottom-1 && b.top<a.bottom-1; }
-  function clusterRight(){
-    var maxR=0, vw=window.innerWidth||0;
-    for(var i=0;i<CLUSTER.length;i++){
-      var c=document.getElementById(CLUSTER[i]); if(!c) continue;
-      var r=c.getBoundingClientRect();
-      if(r.width>0 && r.top<56 && r.left<vw*0.5 && r.right>maxR) maxR=r.right;
-    }
-    return maxR;
-  }
-  function atomsOf(el){
-    var atoms=[];
-    var tag=el.tagName;
-    if(tag==='BUTTON'||tag==='A'||tag==='INPUT'||tag==='IMG'||tag==='SVG'||tag==='CANVAS'||tag==='SELECT'||tag==='TEXTAREA') atoms.push(el);
-    var subs=el.querySelectorAll('button,a,input,img,svg,canvas,select,textarea,[role="button"]');
-    for(var i=0;i<subs.length;i++) atoms.push(subs[i]);
-    try{
-      var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return n.nodeValue && n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
-      var n; while(n=tw.nextNode()){ var rng=document.createRange(); rng.selectNodeContents(n); atoms.push({__range:rng}); }
-    }catch(e){}
-    return atoms;
-  }
-  function isBackdropArt(el){
-    if(!el||el.__range) return false;
-    var t=el.tagName;
-    if(t!=='IMG'&&t!=='VIDEO') return false;
-    if(el.closest&&el.closest('a,button,[role="button"]')) return false;
-    var cs=getComputedStyle(el);
-    if(cs.position==='absolute'||cs.position==='fixed') return true;
-    var p=el.parentElement;
-    if(p && p.children.length===1 && !p.querySelector('a,button,[role="button"],input,select,textarea')){
-      var hasText=false;
-      for(var i=0;i<p.childNodes.length;i++){ if(p.childNodes[i].nodeType===3 && p.childNodes[i].nodeValue.trim()){ hasText=true; break; } }
-      if(!hasText) return true;
-    }
-    return false;
-  }
-
-  var fullFixed=[], fixedSet=null, fullOpen=false;
-  function collectFixed(){
-    var now=Date.now();
-    if(fixedCache && now-cacheAt<5000) return fixedCache;
-    var out=[], full=[], fset=new Set(), fopen=false, els=document.querySelectorAll('body *');
+  function bottomBarClearance(){
+    var extra=0, els=document.querySelectorAll('body *');
     for(var i=0;i<els.length;i++){
       var el=els[i];
-      if(el.id==='studio-rpt-page') continue;
-      if(el.closest && el.closest('#studio-rpt-page')) continue;
-      if(CLUSTER.indexOf(el.id)>=0) continue;
-      var pos=getComputedStyle(el).position;
-      if(pos==='fixed'||pos==='sticky'){
-        out.push({el:el, atoms:atomsOf(el)});
-        fset.add(el);
-        var subs=el.querySelectorAll('*');
-        for(var s2=0;s2<subs.length;s2++) fset.add(subs[s2]);
-        if(pos==='fixed'){
-          var csf=getComputedStyle(el);
-          if(csf.top==='0px'&&csf.bottom==='0px'&&csf.left==='0px'&&csf.right==='0px'){
-            full.push(el);
-            var fr2=el.getBoundingClientRect();
-            var covW=Math.min(fr2.right,window.innerWidth)-Math.max(fr2.left,0);
-            var covH=Math.min(fr2.bottom,window.innerHeight)-Math.max(fr2.top,0);
-            if(covW>=window.innerWidth*0.92 && covH>=window.innerHeight*0.92 && csf.visibility!=='hidden' && csf.display!=='none' && csf.pointerEvents!=='none'){
-              var pts=[[0.5,0.5],[0.25,0.3],[0.75,0.7]], topN=0;
-              for(var p2=0;p2<pts.length;p2++){
-                var tp=document.elementFromPoint(window.innerWidth*pts[p2][0], window.innerHeight*pts[p2][1]);
-                if(tp && (tp===el || el.contains(tp))) topN++;
-              }
-              if(topN>=2) fopen=true;
-            }
-          }
-        }
+      if(el.id==='studio-rpt-foot') continue;
+      if(el.closest && el.closest('#studio-rpt-foot')) continue;
+      var cs=getComputedStyle(el);
+      if(cs.position==='fixed' && (cs.bottom==='0px'||cs.bottom==='0')){
+        var r=el.getBoundingClientRect();
+        // a real bottom bar only: short, wide, and actually sitting on
+        // the viewport's bottom edge (full-screen fixed shells/loaders
+        // with inset:0 must NOT count, or the footer gets ~100vh of
+        // padding — measured defect in v3 first build)
+        if(r.height>0 && r.height<=160 && r.width>window.innerWidth*0.5 &&
+           r.bottom>=window.innerHeight-2 && r.top>=window.innerHeight*0.4 &&
+           r.height>extra) extra=r.height;
       }
     }
-    fixedCache=out; fullFixed=full; fixedSet=fset; fullOpen=fopen; cacheAt=now;
-    return out;
-  }
-  var contentCache=null, contentAt=0;
-  function collectContent(){
-    var now=Date.now();
-    if(contentCache && now-contentAt<5000) return contentCache;
-    collectFixed();
-    var out=[], atoms=atomsOf(document.body);
-    for(var i=0;i<atoms.length;i++){
-      var a=atoms[i];
-      var aEl=a.__range ? (a.__range.startContainer ? a.__range.startContainer.parentElement : null) : a;
-      if(aEl && aEl.closest && aEl.closest('#studio-rpt-page')) continue;
-      if(isBackdropArt(a)) continue;
-      if(fullOpen && !(fixedSet && aEl && fixedSet.has(aEl))) continue;
-      out.push(a);
-    }
-    contentCache=out; contentAt=now;
-    return out;
-  }
-  function hits(rect){
-    var out=[], list=collectFixed();
-    for(var i=0;i<list.length;i++){
-      var item=list[i];
-      if(item.el.isConnected===false) continue;
-      var r=rectOf(item.el); if(!r) continue;
-      if(r.width>=window.innerWidth*0.92 && r.height>=window.innerHeight*0.92) continue;
-      if(!inter(r,rect)) continue;
-      var cs=getComputedStyle(item.el);
-      if(cs.visibility==='hidden' || cs.opacity==='0') continue;
-      for(var j=0;j<item.atoms.length;j++){
-        if(isBackdropArt(item.atoms[j])) continue;
-        var ar=rectOf(item.atoms[j]);
-        if(ar && inter(ar,rect)){ out.push({el:item.el, rect:r}); break; }
-      }
-    }
-    var catoms=collectContent();
-    for(var k=0;k<catoms.length;k++){
-      var ca=catoms[k];
-      if(ca.isConnected===false) continue;
-      var cr=rectOf(ca); if(!cr) continue;
-      if(cr.width>=window.innerWidth*0.92 && cr.height>=window.innerHeight*0.92) continue;
-      if(inter(cr,rect)) out.push({el:ca, rect:cr});
-    }
-    return out;
-  }
-  function place(){
-    var w=document.getElementById('studio-rpt-page'); if(!w) return;
-    var btn=w.querySelector('.studio-rpt-btn'); if(!btn) return;
-    var m=clusterRight();
-    w.style.top='calc(env(safe-area-inset-top, 0px) + 10px)';
-    if(m) w.style.left='calc(env(safe-area-inset-left, 0px) + '+Math.round(m+8)+'px)';
-    var r=rectOf(btn);
-    if(r && (r.right>window.innerWidth-4 || hits(r).length)){
-      var anchor=document.getElementById('studio-back-btn')||document.getElementById('studio-lang-btn');
-      var ar=rectOf(anchor);
-      var leftL=ar?Math.round(ar.left):10;
-      var bw=r.width, bh=r.height;
-      var snap=[];
-      (function(){
-        var L=collectFixed();
-        for(var i=0;i<L.length;i++){
-          var item=L[i];
-          if(item.el.isConnected===false) continue;
-          var cr=rectOf(item.el); if(!cr) continue;
-          if(cr.width>=window.innerWidth*0.92 && cr.height>=window.innerHeight*0.92) continue;
-          var cs=getComputedStyle(item.el);
-          if(cs.visibility==='hidden'||cs.opacity==='0') continue;
-          for(var j=0;j<item.atoms.length;j++){
-            if(isBackdropArt(item.atoms[j])) continue;
-            var ar2=rectOf(item.atoms[j]);
-            if(ar2) snap.push({test:ar2, push:cr, bar:(cs.position==='fixed' && cr.bottom>=window.innerHeight-2 && cr.height<window.innerHeight*0.5)});
-          }
-        }
-        var catoms=collectContent();
-        for(var k=0;k<catoms.length;k++){
-          var rr=rectOf(catoms[k]); if(!rr) continue;
-          if(rr.width>=window.innerWidth*0.92 && rr.height>=window.innerHeight*0.92) continue;
-          snap.push({test:rr, push:rr, bar:false});
-        }
-      })();
-      function snapHits(cand){
-        var out=[];
-        for(var i=0;i<snap.length;i++){ if(inter(snap[i].test,cand)) out.push(snap[i]); }
-        return out;
-      }
-      function cascade(left){
-        var top=58;
-        for(var k=0;k<40;k++){
-          var cand={left:left, top:top, right:left+bw, bottom:top+bh, width:bw, height:bh};
-          var hs=snapHits(cand); if(!hs.length) return {top:top, clean:true};
-          var push=0, floor=window.innerHeight-64;
-          for(var i=0;i<hs.length;i++){
-            if(hs[i].bar){ var cap=hs[i].push.top-44; if(cap<floor) floor=cap; }
-            else if(hs[i].push.bottom>push) push=hs[i].push.bottom;
-          }
-          if(!push && floor>=window.innerHeight-64) return {top:top, clean:false};
-          var nt=Math.round(push)+8;
-          if(nt>floor) nt=floor;
-          if(nt>top+2){ top=nt; }
-          else if(nt<top-2){ return {top:nt, clean:false}; }
-          else return {top:top, clean:false};
-        }
-        return {top:top, clean:false};
-      }
-      var res=cascade(leftL), useLeft=leftL;
-      if(!res.clean){
-        var leftR=Math.max(8, window.innerWidth-bw-12);
-        if(leftR!==leftL){ var resR=cascade(leftR); if(resR.clean){ res=resR; useLeft=leftR; } }
-      }
-      w.style.left=useLeft+'px';
-      w.style.top=(res.top===58?'calc(env(safe-area-inset-top, 0px) + 58px)':res.top+'px');
-    }
+    return extra;
   }
   function build(){
     if(!window.__STUDIO_REPORT_BTN__) return false;
-    if(!document.getElementById('studio-rpt-page')){
-      var d=document.createElement('div');
-      d.id='studio-rpt-page';
-      d.innerHTML=window.__STUDIO_REPORT_BTN__(SURFACE,'page',TITLE);
-      document.body.appendChild(d);
-    }
-    place();
+    if(document.getElementById('studio-rpt-foot')) return true;
+    var d=document.createElement('div');
+    d.id='studio-rpt-foot';
+    d.innerHTML=window.__STUDIO_REPORT_BTN__(SURFACE,'page',TITLE);
+    document.body.appendChild(d);
+    applyClearance();
+    setTimeout(applyClearance,1200);
+    setTimeout(applyClearance,3000);
     return true;
   }
-  if(window.MutationObserver){
-    try{ new MutationObserver(function(){ cacheAt=0; contentAt=0; }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  function applyClearance(){
+    var d=document.getElementById('studio-rpt-foot'); if(!d) return;
+    var ex=bottomBarClearance();
+    if(ex>0) d.style.paddingBottom='calc('+(26+ex+10)+'px + env(safe-area-inset-bottom,0px))';
   }
   var n=0, iv=setInterval(function(){ if(build()||++n>60){ clearInterval(iv); } },150);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ build(); });
-  setInterval(place,250);
-  window.addEventListener('resize',place);
-  document.addEventListener('click',function(){ cacheAt=0; setTimeout(place,50); },true);
 })();
 </script>
 
