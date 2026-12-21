@@ -66,6 +66,21 @@ h1 .hand-glyph{display:inline-block;vertical-align:-6px;margin:0 2px}
 }
 .chip:active{transform:scale(.95)}
 .chip.on{color:var(--void);background:var(--amber);border-color:var(--amber)}
+/* Category chips are folded by default (standing rule 2026-12-19:
+   collapsed-by-default, heading + current state only). The toggle sits
+   in the sticky controls bar; the current filter stays readable while
+   the chips are closed. */
+#chipToggle{
+  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;
+  color:var(--bone);background:var(--rack);border:2px solid var(--edge);
+  border-radius:999px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+}
+#chipToggle:active{transform:scale(.97)}
+#chipCur{color:var(--amber)}
+#chipToggle .ct-chev{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--amber);transition:transform .2s var(--ease-ui)}
+#chipToggle[aria-expanded="true"] .ct-chev{transform:rotate(180deg)}
+#chips{flex:1 1 100%}
+#chips.folded{display:none}
 .count{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.12em;margin:4px 2px 0}
 .grid{
   margin-top:14px;display:grid;gap:16px;
@@ -454,7 +469,8 @@ body{padding-top:0}
 
 <div class="controls" role="search">
   <input class="search" id="search" type="search" placeholder="Search a sign — try “thank”, 「ありがとう」…" aria-label="Search signs" data-i18n-ph="searchPh" data-i18n-aria="searchAria">
-  <div id="chips" aria-label="Filter by category" data-i18n-aria="filterAria"></div>
+  <button type="button" id="chipToggle" aria-expanded="false" aria-controls="chips"><span data-i18n="filterAria">Filter by category</span><span id="chipCur"></span><span class="ct-chev" aria-hidden="true"></span></button>
+  <div id="chips" class="folded" aria-label="Filter by category" data-i18n-aria="filterAria"></div>
 </div>
 <p class="count" id="count" aria-live="polite"></p>
 
@@ -5161,6 +5177,35 @@ else init();
 })();
 </script>
 <!-- /STUDIO-ACCOUNT-SNIPPET v1 -->
+
+<script>
+/* Category-chip fold (standing rule 2026-12-19: collapsed by default).
+   The chips start folded; the toggle in the sticky controls bar opens
+   them and always shows the active category. Chip clicks (including the
+   programmatic "all" click from the sign-relay flow) and language
+   sweeps keep the toggle's current-value label in sync. */
+(function(){
+  var tgl = document.getElementById('chipToggle');
+  var chipsEl = document.getElementById('chips');
+  var cur = document.getElementById('chipCur');
+  if(!tgl || !chipsEl || !cur) return;
+  function refresh(){
+    var on = chipsEl.querySelector('.chip.on');
+    cur.textContent = on ? ' — ' + on.textContent : '';
+  }
+  tgl.addEventListener('click', function(){
+    var folded = chipsEl.classList.toggle('folded');
+    tgl.setAttribute('aria-expanded', String(!folded));
+    if(!folded) refresh();
+  });
+  chipsEl.addEventListener('click', function(){ setTimeout(refresh, 0); });
+  if (window.MutationObserver){
+    new MutationObserver(function(){ refresh(); })
+      .observe(chipsEl, {subtree:true, characterData:true, attributes:true, attributeFilter:['class']});
+  }
+  refresh();
+})();
+</script>
 
 </body>
 </html>
