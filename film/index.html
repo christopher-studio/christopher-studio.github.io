@@ -84,6 +84,35 @@ h1 .dot{color:var(--rec)}
 .chip .n{font-family:"IBM Plex Mono",monospace;font-size:10px;opacity:.65;margin-left:5px}
 .fgroup select{flex:1;min-width:180px}
 
+/* ---------- cylinder view (concentric decade rings) ---------- */
+.viewseg{display:inline-flex;border:1.5px solid var(--edge);background:rgba(9,10,13,.46)}
+.viewseg button{background:transparent;border:0;border-right:1.5px solid var(--edge);color:var(--bone);font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:11px 10px;cursor:pointer;white-space:nowrap}
+.viewseg button:last-child{border-right:0}
+.viewseg button[aria-pressed="true"]{background:var(--bone);color:#131418;font-weight:600}
+.cyl-wrap{margin-top:20px;position:relative}
+.cyl-labels{display:flex;gap:2px;height:46px}
+.cyl-lab{flex:1;min-width:0;background:transparent;border:0;color:var(--dim);font-family:"IBM Plex Mono",monospace;cursor:pointer;padding:3px 0 0;display:flex;flex-direction:column;align-items:center;gap:1px}
+.cyl-lab b{font-size:10.5px;font-weight:600;color:var(--bone);letter-spacing:-.03em;white-space:nowrap}
+.cyl-lab span{font-size:9px;white-space:nowrap}
+.cyl-lab[aria-pressed="true"] b{color:var(--amber)}
+.cyl-lab[aria-pressed="true"] span{color:var(--amber)}
+.cyl-stage{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border:1.5px solid var(--edge);background:radial-gradient(circle at 50% 50%,#17181d 0%,#0B0C0E 74%);touch-action:none;cursor:grab}
+.cyl-stage:active{cursor:grabbing}
+.cyl-lines{position:absolute;inset:0;pointer-events:none;z-index:2}
+.cyl-disc{position:absolute;left:50%;top:50%;transform-origin:50% 50%;will-change:transform}
+.cyl-ring{position:absolute;border:1px solid rgba(237,232,220,.13);border-radius:50%;pointer-events:none}
+.cyl-ring.on{border-color:rgba(255,179,64,.6)}
+.cyl-p{position:absolute;left:50%;top:50%;width:40px;height:60px;margin:-30px 0 0 -20px;padding:0;border:1px solid rgba(237,232,220,.25);background:#1a1b20;cursor:pointer;overflow:hidden}
+.cyl-p img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cyl-wrap.focused .cyl-p{opacity:.25}
+.cyl-wrap.focused .cyl-p.on{opacity:1}
+.cyl-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cyl-read{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--dim);margin-right:auto}
+.cyl-read b{color:var(--bone)}
+.cyl-btn{background:var(--void);border:1.5px solid var(--edge);color:var(--bone);font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+.cyl-btn:hover{border-color:var(--amber)}
+.cyl-hint{font-size:11px;color:var(--dim);margin-top:8px;font-family:"IBM Plex Mono",monospace}
+
 /* ---------- shelves & grid ---------- */
 .shelf{margin-top:38px}
 .shelf-head{display:flex;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--edge);padding-bottom:9px;flex-wrap:wrap}
@@ -362,6 +391,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);displ
         <input id="q" type="search" data-u-ph="searchPh" placeholder="タイトル・監督・あらすじで検索" autocomplete="off">
       </label>
       <select id="sortSel" class="sortsel" aria-label="Sort"></select>
+      <div class="viewseg" role="group" aria-label="View"><button type="button" data-viewseg="wall"></button><button type="button" data-viewseg="list"></button><button type="button" data-viewseg="cyl"></button></div>
     </div>
     <div class="activebar" id="activeBar"></div>
     <div class="facets" id="facets"></div>
@@ -429,6 +459,19 @@ de:{tonightH:"Der Film für heute Abend",tonightSub:"Drei Filme nur nach Restzei
 it:{tonightH:"Il film di stasera",tonightSub:"Tre film solo in base a tempo, umore e compagnia. I filtri fini restano negli scaffali sotto.",tMoodL:"Umore",tPeopleL:"Compagnia",timeAny:"Senza limite",md_laugh:"Ridere",md_cry:"Piangere",md_thrill:"Brividi",md_wonder:"Meraviglia",md_warm:"Calore",md_think:"Pensare",mdwhy_laugh:"per una serata di risate",mdwhy_cry:"per un bel pianto",mdwhy_thrill:"tensione dall'inizio alla fine",mdwhy_wonder:"un mondo mai visto",mdwhy_warm:"ti lascia il cuore caldo",mdwhy_think:"resta con te dopo",pp_solo:"Da solo",pp_pair:"In due",pp_family:"In famiglia",pp_friends:"Con amici",reasonFit:"sta nel tuo tempo",noPick:"Nessun film corrisponde. Prova con più tempo o un altro umore.",featH:"In evidenza oggi",todayProp:"L'oggetto del giorno",todayLater:"Rivalutato — un film",quickH:"Per tempo disponibile",shortH:"Capolavori brevi",shortSub:"Sotto i 90 minuti, voto TMDB 7,8+ (sempre visibile)",journeyH:"Viaggi d'autore",journeySub:"Segui un regista: esordio, svolta e opera matura. I film visti sono segnati.",jEntry:"Esordio",jTurn:"Svolta",jMature:"Opera matura",jRule:"Come nasce il percorso: i film del regista sono ordinati per anno; i primi tre sono l'esordio, il più votato degli anni centrali è la svolta, il più votato degli anni tardi è l'opera matura.",jCount:"{n} nell'indice",compareH:"Confronta due film",compareSub:"Remake, o lo stesso regista giovane e maturo: certe cose si vedono solo fianco a fianco.",cmpYear:"Anno",cmpJourney:"Posto nella genealogia",cmpPick:"Scegli un film",cmpJourneyVal:"{i} di {n} di {d} qui (per anno)",diaryH:"Diario di cinema",diarySub:"Esporta i film visti come riepilogo mensile e annuale. Condividere resta sempre una tua scelta.",diaryBtn:"Esporta il diario (vista stampa)",diaryEmpty:"Nessun film visto registrato.",diaryNote:"La data viene registrata dal giorno in cui segni un film come visto; i record precedenti sono raggruppati senza data.",diaryUndated:"Senza data",diaryTotal:"Totale",diaryAvg:"Media",diaryTitle:"Diario di cinema",posterH:"Leggere i poster — colore e composizione",posterSub:"Uno speciale settimanale che legge davvero i colori di ogni poster e li raggruppa per famiglia cromatica, o per composizione chiara o scura.",posterWeek:"Questa settimana",posterLoading:"Lettura dei colori dei poster…",posterFail:"Impossibile leggere i colori su questo dispositivo.",pt_red:"Poster rossi",pt_orange:"Poster arancioni",pt_gold:"Poster dorati e gialli",pt_green:"Poster verdi",pt_blue:"Poster blu",pt_purple:"Poster viola",pt_dark:"Composizioni scure",pt_bright:"Composizioni chiare",pt_pale:"Toni pallidi",deepOpen:"Apri l'approfondimento (dopo la visione)",deepNote:"Interpretazione, rivalutazioni e riassunto completo — spoiler",moreFilters:"Più filtri",lessFilters:"Meno filtri",checkedLabel:"Verificato",daysAgo:"{n} giorni fa",staleTag:"Da riverificare"}
 };
 Object.keys(UI2).forEach(function(l){ if (UI[l]) { for (var k in UI2[l]) UI[l][k] = UI2[l][k]; } });
+var UI3 = {
+ ja:{viewCyl:"円筒ビュー",cylDive:"潜る",cylReset:"全体",cylAll:"全年代",cylZoomIn:"拡大",cylZoomOut:"縮小",cylHint:"ドラッグで回転 · 潜る／ピンチで奥へ · ポスターをタップで詳細"},
+ en:{viewCyl:"Cylinder",cylDive:"Dive in",cylReset:"Overview",cylAll:"All decades",cylZoomIn:"Zoom in",cylZoomOut:"Zoom out",cylHint:"Drag to spin · dive / pinch to go deeper · tap a poster for details"},
+ ko:{viewCyl:"원통 뷰",cylDive:"들어가기",cylReset:"전체",cylAll:"모든 연대",cylZoomIn:"확대",cylZoomOut:"축소",cylHint:"드래그로 회전 · 들어가기/핀치로 확대 · 포스터를 탭하면 상세"},
+ es:{viewCyl:"Cilindro",cylDive:"Sumergirse",cylReset:"Vista general",cylAll:"Todas las décadas",cylZoomIn:"Acercar",cylZoomOut:"Alejar",cylHint:"Arrastra para girar · sumergirse / pellizcar para acercar · toca un póster para ver detalles"},
+ fr:{viewCyl:"Cylindre",cylDive:"Plonger",cylReset:"Vue d'ensemble",cylAll:"Toutes les décennies",cylZoomIn:"Zoomer",cylZoomOut:"Dézoomer",cylHint:"Glisser pour tourner · plonger / pincer pour avancer · touchez une affiche pour le détail"},
+ zh:{viewCyl:"圆筒视图",cylDive:"潜入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"缩小",cylHint:"拖动旋转 · 潜入/双指缩放深入 · 点海报看详情"},
+ zht:{viewCyl:"圓筒視圖",cylDive:"潛入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"縮小",cylHint:"拖動旋轉 · 潛入/雙指縮放深入 · 點海報看詳情"},
+ pt:{viewCyl:"Cilindro",cylDive:"Mergulhar",cylReset:"Visão geral",cylAll:"Todas as décadas",cylZoomIn:"Aproximar",cylZoomOut:"Afastar",cylHint:"Arraste para girar · mergulhar / pinça para avançar · toque num póster para detalhes"},
+ de:{viewCyl:"Zylinder",cylDive:"Eintauchen",cylReset:"Übersicht",cylAll:"Alle Jahrzehnte",cylZoomIn:"Vergrößern",cylZoomOut:"Verkleinern",cylHint:"Ziehen zum Drehen · Eintauchen / Pinch zum Zoomen · Poster antippen für Details"},
+ it:{viewCyl:"Cilindro",cylDive:"Immergiti",cylReset:"Panoramica",cylAll:"Tutti i decenni",cylZoomIn:"Ingrandisci",cylZoomOut:"Rimpicciolisci",cylHint:"Trascina per ruotare · immergiti / pizzica per avanzare · tocca un poster per i dettagli"}
+};
+Object.keys(UI3).forEach(function(l){ if (UI[l]) { for (var k in UI3[l]) UI[l][k] = UI3[l][k]; } });
 
 var LANG = "ja";
 var TLANG = "ja";
@@ -803,9 +846,15 @@ function wallCardHTML(f, i){
 }
 function renderViewBtn(){
   var b = document.getElementById("viewBtn");
-  if (!b) return;
-  b.textContent = t(VIEW === "wall" ? "viewList" : "viewWall");
-  b.setAttribute("aria-pressed", VIEW === "wall" ? "true" : "false");
+  if (b){
+    b.textContent = t(VIEW === "wall" ? "viewList" : "viewWall");
+    b.setAttribute("aria-pressed", VIEW === "wall" ? "true" : "false");
+  }
+  document.querySelectorAll("[data-viewseg]").forEach(function(sb){
+    var v = sb.getAttribute("data-viewseg");
+    sb.textContent = t(v === "wall" ? "viewWall" : v === "list" ? "viewList" : "viewCyl");
+    sb.setAttribute("aria-pressed", VIEW === v ? "true" : "false");
+  });
 }
 function render(){
   renderFacets();
@@ -819,6 +868,10 @@ function render(){
     root.innerHTML = wlist.length ? '<div class="wall">' + wlist.map(wallCardHTML).join("") + '</div>'
       : '<div class="noresults">'+esc(t("noResults"))+'</div>';
     bindCards();
+    return;
+  }
+  if (VIEW === "cyl"){
+    renderCyl();
     return;
   }
   if (!anyFilters()){
@@ -841,6 +894,272 @@ function render(){
   }
   bindCards();
 }
+/* ---------------- cylinder view: concentric decade rings ----------------
+   Posters tile rings by decade (oldest at the centre, newest outside);
+   each ring's radius fits its film count, so the disc reads like the
+   telescope of decades in the reference reel. Drag spins, pinch / dive
+   travels inward, tapping a poster opens its record. */
+var CYL = { built:false, key:"", rings:[], D:0, s:1, sFit:1, tx:0, ty:0, rot:0, focus:-1,
+  anim:null, pointers:{}, suppress:false, lastTap:0, total:0 };
+var CYL_PW = 40, CYL_PH = 60, CYL_SLOT = 46, CYL_GAP = 72, CYL_MINR = 60, CYL_MAXS = 3.6;
+function cylThumb(u){ return u ? u.replace("/w500/", "/w185/") : u; }
+function cylGroups(list){
+  var by = {};
+  list.forEach(function(f){ var d = Math.floor(f.year/10)*10; (by[d] = by[d] || []).push(f); });
+  return Object.keys(by).map(Number).sort(function(a, b){ return a - b; }).map(function(d){ return { decade:d, films:by[d] }; });
+}
+function renderCyl(){
+  var list = sortFilms(anyFilters() ? FILMS.filter(matches) : FILMS.slice());
+  if (!list.length){
+    root.innerHTML = '<div class="noresults">' + esc(t("noResults")) + '</div>';
+    CYL.built = false;
+    return;
+  }
+  var key = list.length + ":" + list[0].tmdb + ":" + list[list.length-1].tmdb + ":" + LANG + ":" + F.sort;
+  if (CYL.built && CYL.key === key && document.getElementById("cylStage")){ cylApply(); return; }
+  var keep = CYL.built ? { s:CYL.s, tx:CYL.tx, ty:CYL.ty, rot:CYL.rot, focus:CYL.focus, D:CYL.D } : null;
+  CYL.key = key;
+  CYL.total = list.length;
+  var r = 0;
+  CYL.rings = cylGroups(list).map(function(g, i){
+    var need = Math.ceil(g.films.length * CYL_SLOT / (2 * Math.PI));
+    r = i === 0 ? Math.max(CYL_MINR, need) : Math.max(need, r + CYL_GAP);
+    return { decade:g.decade, films:g.films, r:r };
+  });
+  CYL.D = (r + CYL_PH/2 + 14) * 2;
+  var h = '<div class="cyl-wrap" id="cylWrap">';
+  h += '<div class="cyl-labels" id="cylLabels">' + CYL.rings.map(function(rg, i){
+    return '<button type="button" class="cyl-lab" data-cylring="' + i + '" aria-pressed="false"><b>' + rg.decade + 's</b><span>' + rg.films.length + '</span></button>';
+  }).join("") + '</div>';
+  h += '<svg class="cyl-lines" id="cylLines" aria-hidden="true"></svg>';
+  h += '<div class="cyl-stage" id="cylStage" data-ptr-off>'
+    + '<div class="cyl-disc" id="cylDisc" style="width:' + CYL.D + 'px;height:' + CYL.D + 'px;margin-left:' + (-CYL.D/2) + 'px;margin-top:' + (-CYL.D/2) + 'px">'
+    + CYL.rings.map(function(rg){
+        return '<div class="cyl-ring" data-ring="' + rg.decade + '" style="width:' + (rg.r*2) + 'px;height:' + (rg.r*2) + 'px;left:50%;top:50%;margin-left:' + (-rg.r) + 'px;margin-top:' + (-rg.r) + 'px"></div>';
+      }).join("")
+    + CYL.rings.map(function(rg){
+        return rg.films.map(function(f, j){
+          var a = (j / rg.films.length) * Math.PI * 2 - Math.PI/2;
+          var x = Math.cos(a) * rg.r, y = Math.sin(a) * rg.r;
+          var deg = a * 180 / Math.PI + 90;
+          return '<button type="button" class="cyl-p" data-cylid="' + f.tmdb + '" data-ring="' + rg.decade + '" aria-label="' + esc(dispTitle(f)) + '" style="transform:translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + deg.toFixed(1) + 'deg)"><img src="' + esc(cylThumb(f.poster)) + '" alt="" loading="lazy" decoding="async"></button>';
+        }).join("");
+      }).join("")
+    + '</div></div>';
+  h += '<div class="cyl-bar"><span class="cyl-read" id="cylRead"></span>'
+    + '<button type="button" class="cyl-btn" id="cylDiveBtn">' + esc(t("cylDive")) + '</button>'
+    + '<button type="button" class="cyl-btn" id="cylOutBtn" aria-label="' + esc(t("cylZoomOut")) + '">−</button>'
+    + '<button type="button" class="cyl-btn" id="cylInBtn" aria-label="' + esc(t("cylZoomIn")) + '">+</button>'
+    + '<button type="button" class="cyl-btn" id="cylResetBtn">' + esc(t("cylReset")) + '</button></div>'
+    + '<p class="cyl-hint">' + esc(t("cylHint")) + '</p></div>';
+  root.innerHTML = h;
+  CYL.built = true;
+  cylBind();
+  if (keep && keep.D === CYL.D){
+    CYL.s = keep.s; CYL.tx = keep.tx; CYL.ty = keep.ty; CYL.rot = keep.rot; CYL.focus = keep.focus;
+    cylMeasure(); cylApply();
+  } else {
+    CYL.focus = -1; cylFit(false);
+  }
+}
+function cylStage(){ return document.getElementById("cylStage"); }
+function cylMeasure(){
+  var st = cylStage(); if (!st) return 0;
+  var w = st.clientWidth || 358;
+  CYL.sFit = w / CYL.D;
+  return w;
+}
+function cylFit(animate){
+  var w = cylMeasure(); if (!w) return;
+  var to = { s:CYL.sFit, tx:0, ty:0, rot:0 };
+  if (animate){ cylAnim(to, 550); } else { CYL.s = to.s; CYL.tx = 0; CYL.ty = 0; CYL.rot = 0; cylApply(); }
+}
+function cylAnim(to, dur){
+  if (CYL.anim) cancelAnimationFrame(CYL.anim);
+  var from = { s:CYL.s, tx:CYL.tx, ty:CYL.ty, rot:CYL.rot };
+  if (to.rot === undefined){ to = { s:to.s, tx:to.tx, ty:to.ty, rot:from.rot }; }
+  else {
+    var d = ((to.rot - from.rot) % 360 + 540) % 360 - 180;
+    to = { s:to.s, tx:to.tx, ty:to.ty, rot:from.rot + d };
+  }
+  var t0 = performance.now(); dur = dur || 600;
+  var step = function(now){
+    var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    CYL.s = from.s + (to.s - from.s) * e;
+    CYL.tx = from.tx + (to.tx - from.tx) * e;
+    CYL.ty = from.ty + (to.ty - from.ty) * e;
+    CYL.rot = from.rot + (to.rot - from.rot) * e;
+    cylApply();
+    CYL.anim = k < 1 ? requestAnimationFrame(step) : null;
+  };
+  CYL.anim = requestAnimationFrame(step);
+}
+function cylApply(){
+  var disc = document.getElementById("cylDisc"); if (!disc) return;
+  disc.style.transform = "translate(" + CYL.tx.toFixed(1) + "px," + CYL.ty.toFixed(1) + "px) scale(" + CYL.s.toFixed(4) + ") rotate(" + CYL.rot.toFixed(2) + "deg)";
+  cylChrome();
+}
+function cylChrome(){
+  var wrap = document.getElementById("cylWrap"), st = cylStage(); if (!wrap || !st) return;
+  var focused = CYL.focus >= 0 && CYL.rings[CYL.focus];
+  wrap.classList.toggle("focused", !!focused);
+  wrap.querySelectorAll(".cyl-p").forEach(function(p){
+    p.classList.toggle("on", !!focused && +p.getAttribute("data-ring") === focused.decade);
+  });
+  wrap.querySelectorAll(".cyl-ring").forEach(function(rg){
+    rg.classList.toggle("on", !!focused && +rg.getAttribute("data-ring") === focused.decade);
+  });
+  var labs = wrap.querySelectorAll(".cyl-lab");
+  labs.forEach(function(l, i){ l.setAttribute("aria-pressed", i === CYL.focus ? "true" : "false"); });
+  var read = document.getElementById("cylRead");
+  if (read){
+    read.innerHTML = focused
+      ? "<b>" + focused.decade + "s</b> · " + focused.films.length + " " + esc(t("films"))
+      : "<b>" + esc(t("cylAll")) + "</b> · " + CYL.total + " " + esc(t("films"));
+  }
+  /* leader lines: label -> the top point of its ring (rings are circles,
+     so the top point is rotation-invariant). Coordinates are wrap-relative;
+     the SVG overlays the whole wrap, behind nothing it would hide. */
+  var svg = document.getElementById("cylLines"); if (!svg) return;
+  var wr = wrap.getBoundingClientRect(), sr = st.getBoundingClientRect();
+  var W = wrap.clientWidth, H = wrap.clientHeight;
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  var cx = (sr.left - wr.left) + sr.width/2 + CYL.tx;
+  var cy = (sr.top - wr.top) + sr.height/2 + CYL.ty;
+  var out = "";
+  CYL.rings.forEach(function(rg, i){
+    var lab = labs[i]; if (!lab) return;
+    var lr = lab.getBoundingClientRect();
+    var x1 = lr.left + lr.width/2 - wr.left, y1 = lr.bottom - wr.top - 1;
+    var y2 = cy - rg.r * CYL.s;
+    if (y2 < y1 + 3 || y2 > H - 2) return;
+    var op = focused ? (i === CYL.focus ? ".9" : ".15") : ".45";
+    var col = focused && i === CYL.focus ? "#FFB340" : "#A79F8E";
+    out += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="1" opacity="' + op + '"/>';
+    out += '<circle cx="' + cx.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="2.2" fill="' + col + '" opacity="' + op + '"/>';
+  });
+  svg.innerHTML = out;
+}
+function cylFocus(i){
+  var st = cylStage(); if (!st) return;
+  if (CYL.focus === i){ CYL.focus = -1; cylFit(true); cylApply(); return; }
+  CYL.focus = i;
+  var w = cylMeasure();
+  var target = Math.min(CYL_MAXS, Math.max(CYL.sFit, (w * 0.94) / (2 * CYL.rings[i].r)));
+  cylAnim({ s:target, tx:0, ty:0 }, 650);
+  cylApply();
+}
+function cylBind(){
+  var st = cylStage(); if (!st || st.__cylBound) return;
+  st.__cylBound = true;
+  var wrap = document.getElementById("cylWrap");
+  wrap.querySelectorAll(".cyl-lab").forEach(function(l){
+    l.addEventListener("click", function(){ cylFocus(+l.getAttribute("data-cylring")); });
+  });
+  document.getElementById("cylDiveBtn").addEventListener("click", function(){
+    CYL.focus = -1;
+    cylAnim({ s:Math.min(CYL_MAXS, CYL.s * 1.8), tx:CYL.tx * 0.45, ty:CYL.ty * 0.45 }, 700);
+  });
+  document.getElementById("cylInBtn").addEventListener("click", function(){
+    cylAnim({ s:Math.min(CYL_MAXS, CYL.s * 1.3), tx:CYL.tx, ty:CYL.ty }, 300);
+  });
+  document.getElementById("cylOutBtn").addEventListener("click", function(){
+    cylAnim({ s:Math.max(CYL.sFit * 0.92, CYL.s / 1.3), tx:CYL.tx * 0.8, ty:CYL.ty * 0.8 }, 300);
+  });
+  document.getElementById("cylResetBtn").addEventListener("click", function(){
+    CYL.focus = -1; cylFit(true); cylApply();
+  });
+  st.addEventListener("click", function(e){
+    if (CYL.suppress){ CYL.suppress = false; return; }
+    var b = e.target.closest ? e.target.closest(".cyl-p") : null;
+    if (b) openById(+b.getAttribute("data-cylid"));
+  });
+  st.addEventListener("wheel", function(e){
+    e.preventDefault();
+    var r = st.getBoundingClientRect();
+    cylZoomAt(e.clientX - r.left - r.width/2, e.clientY - r.top - r.height/2, e.deltaY < 0 ? 1.12 : 0.89);
+  }, { passive:false });
+  st.addEventListener("pointerdown", function(e){
+    if (CYL.anim){ cancelAnimationFrame(CYL.anim); CYL.anim = null; }
+    try { st.setPointerCapture(e.pointerId); } catch (err) {}
+    CYL.pointers[e.pointerId] = { x:e.clientX, y:e.clientY, moved:0 };
+    CYL.downAt = { x:e.clientX, y:e.clientY };
+  });
+  st.addEventListener("pointermove", function(e){
+    var p = CYL.pointers[e.pointerId]; if (!p) return;
+    var dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.moved += Math.abs(dx) + Math.abs(dy);
+    var ids = Object.keys(CYL.pointers);
+    if (ids.length === 2){
+      var other = CYL.pointers[ids[0] === String(e.pointerId) ? ids[1] : ids[0]];
+      var prevD = Math.hypot(p.x - other.x, p.y - other.y);
+      p.x = e.clientX; p.y = e.clientY;
+      var newD = Math.hypot(p.x - other.x, p.y - other.y);
+      if (prevD > 0){
+        var r = st.getBoundingClientRect();
+        cylZoomAt((p.x + other.x)/2 - r.left - r.width/2, (p.y + other.y)/2 - r.top - r.height/2, newD / prevD);
+      }
+      CYL.suppress = true;
+      return;
+    }
+    p.x = e.clientX; p.y = e.clientY;
+    if (p.moved > 7) CYL.suppress = true;
+    var r = st.getBoundingClientRect();
+    var cx = r.left + r.width/2, cy = r.top + r.height/2;
+    if (CYL.s <= CYL.sFit * 1.35){
+      var a0 = Math.atan2(e.clientY - dy - cy, e.clientX - dx - cx);
+      var a1 = Math.atan2(e.clientY - cy, e.clientX - cx);
+      var da = (a1 - a0) * 180 / Math.PI;
+      if (da > 180) da -= 360; if (da < -180) da += 360;
+      CYL.rot += da;
+    } else {
+      CYL.tx += dx; CYL.ty += dy;
+      var lim = CYL.D * CYL.s * 0.5;
+      CYL.tx = Math.max(-lim, Math.min(lim, CYL.tx));
+      CYL.ty = Math.max(-lim, Math.min(lim, CYL.ty));
+    }
+    cylApply();
+  });
+  function cylUp(e){
+    var p = CYL.pointers[e.pointerId];
+    delete CYL.pointers[e.pointerId];
+    if (p && !CYL.suppress && e.type === "pointerup"){
+      var now = performance.now();
+      if (now - CYL.lastTap < 320){
+        CYL.lastTap = 0;
+        if (CYL.s > CYL.sFit * 1.3){ CYL.focus = -1; cylFit(true); }
+        else cylAnim({ s:Math.min(CYL_MAXS, CYL.s * 1.8), tx:CYL.tx * 0.45, ty:CYL.ty * 0.45 }, 600);
+        CYL.suppress = true;
+      } else CYL.lastTap = now;
+    }
+    if (!Object.keys(CYL.pointers).length) setTimeout(function(){ CYL.suppress = false; }, 60);
+  }
+  st.addEventListener("pointerup", cylUp);
+  st.addEventListener("pointercancel", cylUp);
+  if (!window.__cylResize){
+    window.__cylResize = true;
+    var rzT = null;
+    window.addEventListener("resize", function(){
+      if (resizeT) clearTimeout(rzT);
+      rzT = setTimeout(function(){
+        if (VIEW !== "cyl" || !cylStage()) return;
+        var oldFit = CYL.sFit, w = cylMeasure(); if (!w) return;
+        if (Math.abs(CYL.s - oldFit) < 0.002){ CYL.s = CYL.sFit; }
+        cylApply();
+      }, 140);
+    });
+  }
+}
+function cylZoomAt(vx, vy, factor){
+  var ns = Math.max(CYL.sFit * 0.92, Math.min(CYL_MAXS, CYL.s * factor));
+  var k = ns / CYL.s;
+  CYL.tx = vx - (vx - CYL.tx) * k;
+  CYL.ty = vy - (vy - CYL.ty) * k;
+  CYL.s = ns;
+  cylApply();
+}
+
 function bindCards(){
   root.querySelectorAll("[data-act]").forEach(function(el){
     el.addEventListener("click", function(ev){
@@ -1012,6 +1331,12 @@ function renderSort(){
   sortSel.innerHTML = opts.map(function(o){ return '<option value="'+o[0]+'"'+(F.sort===o[0]?" selected":"")+'>'+esc(t(o[1]))+'</option>'; }).join("");
 }
 sortSel.addEventListener("change", function(){ F.sort = sortSel.value; render(); });
+document.querySelectorAll("[data-viewseg]").forEach(function(sb){
+  sb.addEventListener("click", function(){
+    var v = sb.getAttribute("data-viewseg");
+    if (VIEW !== v){ VIEW = v; render(); }
+  });
+});
 var qInput = document.getElementById("q");
 var qTimer = null;
 qInput.addEventListener("input", function(){
