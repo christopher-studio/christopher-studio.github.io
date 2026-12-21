@@ -51,6 +51,59 @@
   .mv-text,.mv-panel{transition:none}
   .mv-modal-in,.mv-modal-out{animation:none}
 }
+/* ===== fresh-review T-01..T-10 additions (2026-12-21) ===== */
+.featcard{margin:14px 0 4px;padding:18px;border:1px solid var(--glass-brd);border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi),0 16px 30px rgba(0,0,0,.35)}
+.featcard .fkick{font:600 11px/1 var(--mono);letter-spacing:.34em;color:var(--brass);text-transform:uppercase}
+.featcard .ftitle{font-family:var(--serif);font-weight:700;font-size:clamp(21px,5.4vw,29px);line-height:1.3;color:var(--bone);margin:9px 0 6px}
+.featcard p{font-size:13.5px;line-height:1.85;color:var(--mut);max-width:62ch}
+.featcard .fbtnrow{margin-top:12px}
+.featlist{display:flex;flex-direction:column;gap:12px;margin:16px 0 20px}
+.featlist .featcard{margin:0}
+.rhead h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,6.4vw,38px);color:var(--bone);margin:6px 0 8px}
+.rlead{font-size:13.5px;line-height:1.9;color:var(--mut);max-width:64ch}
+.rcard{border:1px solid var(--line);border-radius:16px;background:rgba(8,11,2,.35);margin:12px 0;overflow:hidden}
+.rcard>summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;gap:10px}
+.rcard>summary::-webkit-details-marker{display:none}
+.rcard .rtitle{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--bone)}
+.rcard .pl{margin-left:auto;color:var(--brass);font-family:var(--mono);font-size:16px}
+.rcard .rbody{padding:2px 16px 18px}
+.dhist{border-top:1px dashed rgba(180,214,88,.18);padding:6px 0}
+.dhist>summary{list-style:none;cursor:pointer;padding:10px 2px;display:flex;align-items:baseline;gap:12px}
+.dhist>summary::-webkit-details-marker{display:none}
+.dhist .dhn{font:700 15.5px/1.3 var(--sans);color:var(--bone)}
+.dhist .dhm{font-size:12px;color:var(--dim)}
+.dhbody{padding:4px 2px 14px}
+.dhim{width:120px;height:164px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+.dhim img{width:100%;height:100%;object-fit:cover}
+.dhim .plate{width:100%;height:100%}
+.rev{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px dashed rgba(180,214,88,.14)}
+.rev .ry{flex:none;font:700 12.5px/1.4 var(--mono);color:var(--brass);min-width:52px}
+.rev .rs{font-size:13px;line-height:1.75;color:var(--mut)}
+.regtl{max-height:520px;overflow:auto;padding-right:4px}
+.hhub{border-top:1px dashed rgba(180,214,88,.18);padding:12px 0 4px}
+.hhub h5{font-family:var(--serif);font-size:15.5px;color:var(--bone);margin-bottom:6px}
+.hhub p{font-size:13.5px;line-height:1.9;color:var(--mut)}
+.firegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fireitem{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(8,11,2,.45)}
+.fireitem .fy{font:700 12px/1 var(--mono);color:var(--brass);letter-spacing:.14em}
+.fireitem .fn{font-family:var(--serif);font-weight:700;font-size:16.5px;color:var(--bone);margin:7px 0 6px;line-height:1.35}
+.fireitem p{font-size:12.5px;line-height:1.85;color:var(--mut)}
+.tl{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.tl-row{display:flex;align-items:center;gap:10px}
+.tl-name{flex:none;width:118px;font-size:12px;color:var(--bone);font-weight:600}
+.tl-track{flex:1;height:8px;border-radius:4px;background:rgba(180,214,88,.13);overflow:hidden}
+.tl-track i{display:block;height:100%;background:linear-gradient(90deg,#7a9f2a,#b4d658)}
+.tl-dur{flex:none;font:600 11px/1.3 var(--mono);color:var(--mut);min-width:86px}
+.tbar-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.tbar-lbl{flex:none;width:44%;font-size:12px;line-height:1.5;color:var(--mut)}
+.tbar-track{flex:1;height:10px;border-radius:5px;background:rgba(180,214,88,.13);overflow:hidden}
+.tbar-track i{display:block;height:100%;background:linear-gradient(90deg,#7a9f2a,#b4d658)}
+.tbar-val{flex:none;font:600 11.5px/1.3 var(--mono);color:var(--bone)}
+.tsrc{font-size:11.5px;line-height:1.7;color:var(--dim);margin-top:8px}
+.motifchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#motifResults .wall{margin-top:10px}
+@media (max-width:560px){.tl-name{width:92px}.tbar-lbl{width:40%}}
+
 </style>
 
 <!-- card-apps 2026-12-21: per-card home-screen app -->
@@ -476,10 +529,13 @@ details.fold .fin p+p{margin-top:9px}
     <button class="tab on" data-view="wall" role="tab"><span class="tn" data-k="tabWallT">棚</span><span data-k="tabWallS">パッケージの壁</span></button>
     <button class="tab" data-view="forms" role="tab"><span class="tn" data-k="tabFormsT">形態</span><span data-k="tabFormsS">熱の系統樹</span></button>
     <button class="tab" data-view="countries" role="tab"><span class="tn" data-k="tabCountriesT">国</span><span data-k="tabCountriesS">販売と規制</span></button>
+    <button class="tab" data-view="reading" role="tab"><span class="tn" data-k2="tabReadT">読み物</span><span data-k2="tabReadS">特集と年表</span></button>
+    <button class="tab" data-view="guess" role="tab"><span class="tn" data-k-guess="tabT">推理</span><span data-k-guess="tabS">銘柄当てゲーム</span></button>
   </nav>
 
   <section id="view-wall" class="view on">
     <div class="vitrine" id="vitrine"></div>
+    <div id="featCard"></div>
     <div class="filters">
       <div class="searchrow">
         <input id="q" class="search" type="search" data-kph="searchPh" placeholder="銘柄・メーカーで探す">
@@ -510,6 +566,14 @@ details.fold .fin p+p{margin-top:9px}
 
   <section id="view-countries" class="view">
     <div class="countries" id="countries"></div>
+  </section>
+
+  <section id="view-reading" class="view">
+    <div id="readingBody"></div>
+  </section>
+
+  <section id="view-guess" class="view">
+    <div id="guessRoot"></div>
   </section>
 
   <footer class="foot" data-k="foot">数値はすべて公表値の記録で、出典と時点を各レコードに併記しています。画像は出典を明示した実物デザインのみを使い、出典の辿れない転載画像は使いません。たばこと塩の博物館（tabashio.jp）の展示の視点は、lens の A 群として出典を明記して参照しています。</footer>
@@ -766,7 +830,7 @@ function renderForms(){
       +'</summary><div class="formbody">'
       +'<div class="fsec"><h4>'+esc(U("mech"))+'</h4><p>'+esc(T(f.mechanism))+'</p></div>'
       +'<div class="fsec"><h4>'+esc(U("history"))+'</h4><p>'+esc(T(f.history))+'</p></div>'
-      +'<div class="fsec"><h4>'+esc(U("health"))+'</h4><p>'+esc(T(f.health))+'</p></div>'
+      +formTimelineHTML(f)+'<div class="fsec"><h4>'+esc(U("health"))+'</h4><p>'+esc(firstSent(T(f.health)))+'</p><button class="fbrand" data-hjump="'+esc(f.form)+'">'+esc(S2("healthHubLink"))+'</button></div>'
       +(brands.length?'<div class="fsec"><h4>'+esc(U("brandsInForm"))+'</h4><div class="fbrands">'
         +brands.map(function(b){return '<button class="fbrand" data-open="'+esc(b.id)+'">'+esc(brandName(b))+'</button>';}).join("")+'</div></div>':"")
       +'</div></details>';
@@ -944,17 +1008,17 @@ function fillDetail(b){
     +(head?'<div style="margin-top:8px"><button class="fbrand" data-open="'+esc(head.id)+'">'+esc(U("familyIs"))+': '+esc(brandName(head))+'</button></div>':"")
     +(b.maker_note?'<div style="font-size:12px;color:var(--mut);line-height:1.7;margin-top:4px">'+esc(T(b.maker_note))+'</div>':"")
     +'<button class="dform" data-nav="form" data-nk="'+esc(b.form)+'">'+esc(formName(b.form))+'</button>'
-    +(b.img&&b.img.status==="found"&&b.img.src?'<div class="imgsrc">'+esc(U("imgSrc"))+': '+esc(b.img.kind||"")+' — '+esc(b.img.src)+'</div>':"")
+    +imgLineHTML(b)
     +'</div></div>'
-    +((specRows||priceRows)?'<table class="spec">'+specRows+priceRows+'</table>':"")
+    +((specRows||priceRows)?'<table class="spec">'+specRows+priceRows+'</table>':"")+priceBreakdownHTML(b)
     +(mx?'<div class="fsec" style="margin-top:16px"><h4 style="font:600 10.5px/1 var(--mono);letter-spacing:.24em;color:var(--bronze);text-transform:uppercase;margin-bottom:7px">'+esc(U("matrix"))+'</h4><div class="matrix">'+mx+'</div></div>':"")
     +fold(U("history"), b.history?'<p>'+esc(T(b.history))+'</p>':"")
     +fold(U("design"), b.design?'<p>'+esc(T(b.design))+'</p>':"")
     +fold(U("regulation"), b.reg?'<p>'+esc(T(b.reg))+'</p>':"")
     +prodFold
     +fold("lens", lensHTML)
-    +(f?fold(U("health"), '<p>'+esc(T(f.health))+'</p>'):"")
-    +fold(U("sources"), srcHTML?'<div class="srclist">'+srcHTML+'</div>':"")
+    +(f?fold(U("health"), '<p>'+esc(firstSent(T(f.health)))+'</p><button class="fbrand" data-hjump="'+esc(f.form)+'">'+esc(S2("healthHubLink"))+'</button>'):"")
+    +endReasonFold(b)+fold(U("sources"), srcHTML?'<div class="srclist">'+srcHTML+'</div>':"")
     +'<div id="cardReport"></div>';
   var rp=document.getElementById("cardReport");
   if(rp&&window.__STUDIO_REPORT_BTN__){
@@ -996,7 +1060,7 @@ function openDetail(id,srcEl){
 function setView(v){
   state.view=v;
   Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(x){x.classList.toggle("on",x.getAttribute("data-view")===v);});
-  ["wall","forms","countries"].forEach(function(n){
+  ["wall","forms","countries","reading","guess"].forEach(function(n){
     document.getElementById("view-"+n).classList.toggle("on",n===v);
   });
   window.scrollTo(0,0);
@@ -1095,16 +1159,1096 @@ function renderAll(){
   var headPool=D.brands.filter(function(b){return !b.family;});
   renderVitrine(featId?brandById(featId):(headPool.length?headPool[daySeed()%headPool.length]:null),false);
   renderProgress();
-  renderChips();renderWall();renderForms();renderCountries();renderHeat();renderCmpTray();
+  renderChips();renderWall();renderForms();renderCountries();renderHeat();renderCmpTray();renderFeature();renderReading();applyK2();
   var pr=document.getElementById("pageReport");
   if(pr&&window.__STUDIO_REPORT_BTN__&&!pr.innerHTML){
     pr.innerHTML='<div class="studio-rpt-wrap">'+window.__STUDIO_REPORT_BTN__("TOBACCO","page","TOBACCO — The Tobacco Atlas")+'</div>';
   }
 }
+/* ===== STUDIO fresh-review apply lane: TOBACCO T-01..T-10 (2026-12-21) =====
+   Inserted inside the atlas IIFE. All new copy is original; facts come from
+   the atlas's own published records or the lane's sourced research files
+   (research/I-leaf-and-tax-lenses.md, research/G-lighters-and-fire.md). */
+var STR2={
+tabReadT:{ja:"読み物",en:"Reading",ko:"읽을거리",es:"Lecturas",fr:"Lectures",zh:"读物",zht:"讀物",pt:"Leituras",de:"Lesestoff",it:"Letture"},
+tabReadS:{ja:"特集と年表",en:"Features & timelines",ko:"특집과 연표",es:"Especiales y cronologías",fr:"Dossiers et chronologies",zh:"特辑与年表",zht:"特輯與年表",pt:"Especiais e cronologias",de:"Themen & Zeitlinien",it:"Speciali e cronologie"},
+featKick:{ja:"今週の特集",en:"This week's feature",ko:"이번 주 특집",es:"Especial de la semana",fr:"Dossier de la semaine",zh:"本周特辑",zht:"本週特輯",pt:"Especial da semana",de:"Thema der Woche",it:"Speciale della settimana"},
+featAll:{ja:"特集を全部見る",en:"See all features",ko:"특집 모두 보기",es:"Ver todos los especiales",fr:"Tous les dossiers",zh:"查看全部特辑",zht:"查看全部特輯",pt:"Ver todos os especiais",de:"Alle Themen ansehen",it:"Vedi tutti gli speciali"},
+readTitle:{ja:"読み物の棚",en:"The reading shelf",ko:"읽을거리 선반",es:"Estante de lecturas",fr:"L'étagère de lecture",zh:"阅读书架",zht:"閱讀書架",pt:"Prateleira de leitura",de:"Das Leseregal",it:"Lo scaffale di lettura"},
+readLead:{ja:"銘柄を1つずつ見る図鑑の、横切りの読み物。特集、パッケージのデザイン史、規制の年表、健康の公的知見、火の道具——どれも出典のある記録だけを並べています。",en:"Cross-cutting readings for an atlas of single records: features, package design history, a regulation timeline, public health knowledge and fire tools — sourced records only.",ko:"개별 기록의 도감을 가로지르는 읽을거리. 특집, 패키지 디자인사, 규제 연표, 건강 공적 지식, 불 도구 — 출처 있는 기록만 모았습니다.",es:"Lecturas transversales del atlas: especiales, historia del diseño de paquetes, cronología regulatoria, conocimiento sanitario público y herramientas de fuego, solo con fuentes.",fr:"Lectures transversales de l'atlas : dossiers, histoire du design des paquets, chronologie des règles, connaissances publiques de santé et outils du feu — sources à l'appui.",zh:"横贯图鉴的读物：特辑、包装设计史、监管年表、公共健康知识与取火工具——只收录有出处的记录。",zht:"橫貫圖鑑的讀物：特輯、包裝設計史、監管年表、公共健康知識與取火工具——只收錄有出處的記錄。",pt:"Leituras transversais do atlas: especiais, história do design de embalagens, cronologia da regulação, conhecimento público de saúde e ferramentas de fogo — só registos com fonte.",de:"Querschnitts-Lektüre zum Atlas: Themen, Geschichte des Packungsdesigns, Regulierungs-Zeitlinie, öffentliches Gesundheitswissen und Feuerzeuge — nur belegte Einträge.",it:"Letture trasversali dell'atlante: speciali, storia del design dei pacchetti, cronologia delle regole, conoscenze pubbliche sulla salute e strumenti del fuoco — solo record con fonte."},
+secDesign:{ja:"パッケージデザイン史",en:"Package design history",ko:"패키지 디자인사",es:"Historia del diseño de paquetes",fr:"Histoire du design des paquets",zh:"包装设计史",zht:"包裝設計史",pt:"História do design de embalagens",de:"Geschichte des Packungsdesigns",it:"Storia del design dei pacchetti"},
+secDesignLead:{ja:"同じ銘柄のパッケージが、時代とともにどう変わったか。各銘柄のデザインと歴史の記録から、年号のある文だけを抜き出して並べています。変更の理由は、記録の中に書かれている場合だけ表示します。",en:"How the same brand's package changed over time. Only sentences carrying a year are lifted from each record's own design and history texts; a reason for a change is shown only when the record itself states one.",ko:"같은 브랜드의 패키지가 시대와 함께 어떻게 변했는지. 각 기록의 디자인·역사 문장에서 연도가 있는 문장만 뽑아 나열합니다. 변경 이유는 기록에 적힌 경우에만 표시합니다.",es:"Cómo cambió el paquete de una misma marca con el tiempo. Solo se extraen frases con año de los textos de diseño e historia de cada registro; el motivo solo aparece si el registro lo dice.",fr:"Comment le paquet d'une même marque a changé avec le temps. Seules les phrases datées des textes de design et d'histoire sont reprises ; le motif n'apparaît que si le record le dit.",zh:"同一品牌的包装如何随时代变化。只从各记录的设计与历史文本中提取带年份的句子；变更理由仅在记录本身写明时显示。",zht:"同一品牌的包裝如何隨時代變化。只從各記錄的設計與歷史文本中提取帶年份的句子；變更理由僅在記錄本身寫明時顯示。",pt:"Como a embalagem da mesma marca mudou com o tempo. Só frases com ano, dos textos de design e história de cada registo; o motivo só aparece se o registo o disser.",de:"Wie sich die Packung derselben Marke mit der Zeit veränderte. Nur Sätze mit Jahreszahl aus den eigenen Design- und Geschichtstexten; ein Grund wird nur gezeigt, wenn der Eintrag ihn nennt.",it:"Come è cambiato il pacchetto della stessa marca nel tempo. Solo frasi con un anno, dai testi di design e storia di ogni record; il motivo appare solo se il record lo dichiara."},
+secReg:{ja:"国の規制タイムライン",en:"Regulation timeline by country",ko:"국가 규제 연표",es:"Cronología regulatoria por país",fr:"Chronologie des règles par pays",zh:"各国监管年表",zht:"各國監管年表",pt:"Cronologia da regulação por país",de:"Regulierungs-Zeitlinie nach Land",it:"Cronologia delle regole per paese"},
+secRegLead:{ja:"各国カードの規制史から、年号のある出来事を1本の線に並べました。国名を押すと、その国のカードへ移動します。",en:"Events with a year, lifted from each country card's regulatory history, laid on one line. Tap a country name to jump to its card.",ko:"각국 카드의 규제사에서 연도가 있는 사건을 한 줄로 나열했습니다. 국가명을 누르면 해당 카드로 이동합니다.",es:"Sucesos con año, tomados de la historia regulatoria de cada país, en una sola línea. Toca un país para ir a su tarjeta.",fr:"Les événements datés de l'histoire réglementaire de chaque pays, sur une seule ligne. Touchez un pays pour ouvrir sa fiche.",zh:"从各国卡片的监管史中提取带年份的事件，排成一条线。点击国家名可跳转到该国卡片。",zht:"從各國卡片的監管史中提取帶年份的事件，排成一條線。點擊國家名可跳轉到該國卡片。",pt:"Eventos com ano, da história regulatória de cada país, numa só linha. Toque num país para ir ao seu cartão.",de:"Datierte Ereignisse aus der Regulierungsgeschichte jedes Landes auf einer Linie. Tippen Sie auf ein Land, um zu seiner Karte zu springen.",it:"Eventi con anno, dalla storia regolatoria di ogni paese, su un'unica linea. Tocca un paese per aprire la sua scheda."},
+secHealth:{ja:"健康の公的知見（集約）",en:"Public health knowledge (in one place)",ko:"건강 공적 지식 (한곳에)",es:"Conocimiento público de salud (en un solo lugar)",fr:"Connaissances publiques de santé (au même endroit)",zh:"公共健康知识（集中一处）",zht:"公共健康知識（集中一處）",pt:"Conhecimento público de saúde (num só lugar)",de:"Öffentliches Gesundheitswissen (an einem Ort)",it:"Conoscenze pubbliche sulla salute (in un unico luogo)"},
+secHealthLead:{ja:"形態ごとに繰り返し出てきた健康情報は、ここ1か所に集約しました。本文は各形態の記録の文面そのままです。形態ページには、その形態固有の要点だけを残しています。",en:"Health information that used to repeat across forms is gathered here in one place, in each form record's own words. Form pages now keep only the point specific to that form.",ko:"형태마다 반복되던 건강 정보는 이곳 한곳에 모았습니다. 본문은 각 형태 기록의 문장 그대로입니다. 형태 페이지에는 그 형태 고유의 요점만 남겼습니다.",es:"La información de salud que se repetía en cada forma está reunida aquí, con las palabras exactas de cada registro. Las páginas de forma conservan solo el punto propio de esa forma.",fr:"Les informations de santé répétées dans chaque forme sont réunies ici, dans les mots mêmes de chaque fiche. Les pages des formes ne gardent que le point propre à chacune.",zh:"原先在各形态中重复出现的健康信息已集中到这里，正文为各形态记录的原文。形态页面只保留该形态特有的要点。",zht:"原先在各形態中重複出現的健康資訊已集中到這裡，正文為各形態記錄的原文。形態頁面只保留該形態特有的要點。",pt:"A informação de saúde que se repetia em cada forma está reunida aqui, com as palavras exatas de cada registo. As páginas das formas guardam só o ponto próprio de cada uma.",de:"Gesundheitsinformationen, die sich bei jeder Form wiederholten, sind hier an einem Ort gesammelt — im Wortlaut der Einträge. Die Formseiten behalten nur den formspezifischen Punkt.",it:"Le informazioni sulla salute che si ripetevano in ogni forma sono riunite qui, con le parole esatte di ogni record. Le pagine delle forme conservano solo il punto specifico di ciascuna."},
+healthHubLink:{ja:"集約ページで全文を読む",en:"Read the full text in one place",ko:"집약 페이지에서 전문 읽기",es:"Leer el texto completo en un solo lugar",fr:"Lire le texte complet au même endroit",zh:"在一处读全文",zht:"在一處讀全文",pt:"Ler o texto completo num só lugar",de:"Den Volltext an einem Ort lesen",it:"Leggi il testo completo in un unico luogo"},
+secMotif:{ja:"見た目で探す",en:"Search by looks",ko:"모양으로 찾기",es:"Buscar por la imagen",fr:"Chercher par l'apparence",zh:"按外观查找",zht:"按外觀查找",pt:"Procurar pelo aspeto",de:"Nach Aussehen suchen",it:"Cerca dall'aspetto"},
+secMotifLead:{ja:"銘柄名が分からなくても、パッケージの色とモチーフで探せます。タグは各銘柄の名前とデザイン記録に実際に書かれている言葉から作っています。結果は写真のある銘柄から並びます。",en:"Even without a brand name, search by package colour and motif. Tags are built from words actually written in each record's name and design text. Results list photographed brands first.",ko:"브랜드명을 몰라도 패키지의 색과 모티프로 찾을 수 있습니다. 태그는 각 기록의 이름과 디자인 문장에 실제로 적힌 단어로 만들었습니다. 결과는 사진 있는 브랜드부터 나열됩니다.",es:"Sin saber el nombre, busca por el color y el motivo del paquete. Las etiquetas salen de palabras realmente escritas en el nombre y el texto de diseño de cada registro. Primero, las marcas con foto.",fr:"Sans connaître le nom, cherchez par la couleur et le motif du paquet. Les étiquettes viennent des mots réellement écrits dans le nom et le texte de design de chaque fiche. Les marques avec photo d'abord.",zh:"不知道品牌名也能按包装的颜色与图案查找。标签来自各记录名称与设计文本中实际写有的词语。结果优先列出有照片的品牌。",zht:"不知道品牌名也能按包裝的顏色與圖案查找。標籤來自各記錄名稱與設計文本中實際寫有的詞語。結果優先列出有照片的品牌。",pt:"Mesmo sem saber o nome, procure pela cor e pelo motivo da embalagem. As etiquetas vêm de palavras realmente escritas no nome e no texto de design de cada registo. Primeiro as marcas com foto.",de:"Auch ohne Markennamen: Suche nach Packungsfarbe und Motiv. Die Tags stammen aus Wörtern, die wirklich im Namen und Designtext jedes Eintrags stehen. Marken mit Foto zuerst.",it:"Anche senza il nome, cerca per colore e motivo del pacchetto. I tag vengono da parole realmente scritte nel nome e nel testo di design di ogni record. Prima le marche con foto."},
+secFire:{ja:"ライターと火の道具",en:"Lighters & fire tools",ko:"라이터와 불 도구",es:"Encendedores y herramientas de fuego",fr:"Briquets et outils du feu",zh:"打火机与取火工具",zht:"打火機與取火工具",pt:"Isqueiros e ferramentas de fogo",de:"Feuerzeuge & Feuerwerkzeuge",it:"Accendini e strumenti del fuoco"},
+secFireLead:{ja:"タバコの文化は、火を付ける道具と対になっています。ここは道具の仕組みと歴史だけの小さな棚です。購入の案内はありません。",en:"Tobacco culture comes paired with the tools that light it. This is a small shelf of mechanisms and history only — no buying guidance.",ko:"담배 문화는 불을 붙이는 도구와 짝을 이룹니다. 여기는 도구 구조와 역사만의 작은 선반입니다. 구매 안내는 없습니다.",es:"La cultura del tabaco va unida a las herramientas que lo encienden. Es un pequeño estante solo de mecanismos e historia, sin guía de compra.",fr:"La culture du tabac va de pair avec les outils qui l'allument. Petite étagère de mécanismes et d'histoire seulement — aucun guide d'achat.",zh:"烟草文化与点火工具成对出现。这里是只讲工具结构与历史的小书架，没有购买指引。",zht:"菸草文化與點火工具成對出現。這裡是只講工具結構與歷史的小書架，沒有購買指引。",pt:"A cultura do tabaco anda a par das ferramentas que o acendem. Uma pequena prateleira só de mecanismos e história — sem guia de compra.",de:"Tabakkultur gehört zu den Werkzeugen, die sie anzünden. Ein kleines Regal nur mit Mechanik und Geschichte — keine Kaufberatung.",it:"La cultura del tabacco va in coppia con gli strumenti che lo accendono. Un piccolo scaffale di soli meccanismi e storia — nessuna guida all'acquisto."},
+secFireSrc:{ja:"出典：Science Museum Group／Platinum Metals Review／Zippo 公式史ほか（学習記録 research/G-lighters-and-fire.md に出典と検証状態を記録）",en:"Sources: Science Museum Group, Platinum Metals Review, Zippo's official history and others (recorded with verification status in research/G-lighters-and-fire.md).",ko:"출처: Science Museum Group / Platinum Metals Review / Zippo 공식 역사 등 (research/G-lighters-and-fire.md에 검증 상태와 함께 기록)",es:"Fuentes: Science Museum Group, Platinum Metals Review, historia oficial de Zippo y otros (registrados en research/G-lighters-and-fire.md).",fr:"Sources : Science Museum Group, Platinum Metals Review, histoire officielle Zippo et autres (consignées dans research/G-lighters-and-fire.md).",zh:"出处：Science Museum Group、Platinum Metals Review、Zippo 官方历史等（记录于 research/G-lighters-and-fire.md，含核实状态）。",zht:"出處：Science Museum Group、Platinum Metals Review、Zippo 官方歷史等（記錄於 research/G-lighters-and-fire.md，含核實狀態）。",pt:"Fontes: Science Museum Group, Platinum Metals Review, história oficial da Zippo e outros (registados em research/G-lighters-and-fire.md).",de:"Quellen: Science Museum Group, Platinum Metals Review, offizielle Zippo-Geschichte u. a. (mit Prüfstatus in research/G-lighters-and-fire.md).",it:"Fonti: Science Museum Group, Platinum Metals Review, storia ufficiale Zippo e altri (registrati in research/G-lighters-and-fire.md)."},
+secEnd:{ja:"終売銘柄と、消えた理由",en:"Discontinued brands — and why they vanished",ko:"단종 브랜드와 사라진 이유",es:"Marcas desaparecidas — y por qué",fr:"Marques disparues — et pourquoi",zh:"停产品牌与消失的原因",zht:"停產品牌與消失的原因",pt:"Marcas descontinuadas — e por que sumiram",de:"Eingestellte Marken — und warum sie verschwanden",it:"Marche scomparse — e perché"},
+secEndLead:{ja:"販売が終わった銘柄は欠落ではなく、規制・統合・市場の変化の記録です。理由の分類は、その銘柄自身の歴史の記録に根拠がある場合だけ付けています。根拠が無いものは「理由は未記載」と正直に表示します。",en:"A discontinued brand is not a gap but a record of regulation, consolidation and market change. A reason category is attached only when the brand's own history supports it; otherwise it honestly says no reason is recorded.",ko:"단종은 결손이 아니라 규제·통합·시장 변화의 기록입니다. 이유 분류는 그 브랜드 자신의 역사 기록에 근거가 있을 때만 붙이며, 없으면 '이유 미기재'라고 정직하게 표시합니다.",es:"Una marca retirada no es un hueco, sino un registro de regulación, integración y cambio de mercado. La categoría de motivo solo se pone cuando la propia historia de la marca la respalda; si no, dice honestamente que no consta.",fr:"Une marque retirée n'est pas un manque mais une trace de règles, d'intégrations et de marchés. La catégorie de motif n'est ajoutée que si l'histoire de la marque l'appuie ; sinon, elle dit honnêtement qu'aucun motif n'est consigné.",zh:"停产不是缺失，而是监管、整合与市场变化的记录。理由分类仅在该品牌自身历史有依据时标注；没有依据的会如实标注「未记载理由」。",zht:"停產不是缺失，而是監管、整合與市場變化的記錄。理由分類僅在該品牌自身歷史有依據時標註；沒有依據的會如實標註「未記載理由」。",pt:"Uma marca retirada não é uma lacuna, mas um registo de regulação, integração e mudança de mercado. A categoria de motivo só entra quando a própria história da marca a sustenta; caso contrário, diz honestamente que não consta.",de:"Eine eingestellte Marke ist keine Lücke, sondern ein Beleg für Regulierung, Integration und Marktwechsel. Eine Grundkategorie steht nur da, wenn die eigene Geschichte der Marke sie stützt; sonst steht ehrlich: kein Grund verzeichnet.",it:"Una marca ritirata non è una lacuna ma una traccia di regole, integrazioni e mercato. La categoria di motivo si aggiunge solo se la storia della marca la sostiene; altrimenti dice onestamente che non risulta."},
+endYear:{ja:"終売",en:"Ended",ko:"단종",es:"Retirada",fr:"Retrait",zh:"停产",zht:"停產",pt:"Retirada",de:"Eingestellt",it:"Ritiro"},
+endPlanned:{ja:"終売予定の告知あり",en:"Announced as ending",ko:"단종 예고 있음",es:"Retirada anunciada",fr:"Retrait annoncé",zh:"已宣布将停产",zht:"已宣布將停產",pt:"Retirada anunciada",de:"Einstellung angekündigt",it:"Ritiro annunciato"},
+rsnReg:{ja:"規制による",en:"Regulation",ko:"규제로 인해",es:"Por regulación",fr:"Par la réglementation",zh:"因监管",zht:"因監管",pt:"Por regulação",de:"Regulierung",it:"Per regolamentazione"},
+rsnMerge:{ja:"ブランド統合・改名",en:"Brand consolidation / renaming",ko:"브랜드 통합·개명",es:"Integración / cambio de nombre",fr:"Intégration / renommage",zh:"品牌整合／改名",zht:"品牌整合／改名",pt:"Integração / renomeação",de:"Markenintegration / Umbenennung",it:"Integrazione / ridenominazione"},
+rsnMarket:{ja:"市場からの撤退",en:"Market withdrawal",ko:"시장 철수",es:"Retirada del mercado",fr:"Retrait du marché",zh:"退出市场",zht:"退出市場",pt:"Saída do mercado",de:"Marktrückzug",it:"Ritiro dal mercato"},
+rsnUnknown:{ja:"理由は未記載（出典のある記録なし）",en:"No reason recorded (no sourced record)",ko:"이유 미기재 (출처 있는 기록 없음)",es:"Motivo no registrado (sin fuente)",fr:"Motif non consigné (aucune source)",zh:"未记载理由（无有出处的记录）",zht:"未記載理由（無有出處的記錄）",pt:"Motivo não registado (sem fonte)",de:"Kein Grund verzeichnet (kein belegter Eintrag)",it:"Motivo non registrato (nessuna fonte)"},
+secPhoto:{ja:"写真の出典と未収載",en:"Photo sources & missing photos",ko:"사진 출처와 미수록",es:"Fuentes de fotos y fotos ausentes",fr:"Sources des photos et photos manquantes",zh:"照片出处与未收录",zht:"照片出處與未收錄",pt:"Fontes das fotos e fotos em falta",de:"Fotoquellen & fehlende Fotos",it:"Fonti delle foto e foto mancanti"},
+noPhoto:{ja:"写真未収載",en:"No photo on file",ko:"사진 미수록",es:"Sin foto registrada",fr:"Aucune photo consignée",zh:"未收录照片",zht:"未收錄照片",pt:"Sem foto registada",de:"Kein Foto verzeichnet",it:"Nessuna foto registrata"},
+noPhotoReason:{ja:"確認した出典ページに、掲載できる製品画像の直リンクが得られなかったため未収載です。出典の辿れない転載画像は使いません。",en:"Not included: the checked source page offered no directly linkable product image we may show. We never use reposted images whose source cannot be traced.",ko:"확인한 출처 페이지에서 게재 가능한 제품 이미지의 직접 링크를 얻지 못해 미수록입니다. 출처를 추적할 수 없는 전재 이미지는 사용하지 않습니다.",es:"No incluida: la página fuente revisada no ofrecía una imagen de producto enlazable que podamos mostrar. Nunca usamos imágenes republicadas sin fuente trazable.",fr:"Non incluse : la page source vérifiée n'offrait aucune image produit directement liable que nous puissions montrer. Aucune image republiée sans source traçable.",zh:"未收录原因：所核查的出处页面没有可展示的产品图片直链。本图鉴从不使用无法溯源的转载图片。",zht:"未收錄原因：所核查的出處頁面沒有可展示的產品圖片直鏈。本圖鑑從不使用無法溯源的轉載圖片。",pt:"Não incluída: a página-fonte verificada não oferecia uma imagem de produto diretamente ligável que possamos mostrar. Nunca usamos imagens republicadas sem fonte rastreável.",de:"Nicht enthalten: Die geprüfte Quellseite bot kein direkt verlinkbares Produktbild, das wir zeigen dürfen. Weiterverbreitete Bilder ohne nachvollziehbare Quelle nutzen wir nie.",it:"Non inclusa: la pagina fonte verificata non offriva un'immagine di prodotto collegabile che possiamo mostrare. Non usiamo mai immagini ripubblicate senza fonte tracciabile."},
+photoChecked:{ja:"確認した出典",en:"Source checked",ko:"확인한 출처",es:"Fuente revisada",fr:"Source vérifiée",zh:"已核查的出处",zht:"已核查的出處",pt:"Fonte verificada",de:"Geprüfte Quelle",it:"Fonte verificata"},
+secTax:{ja:"価格の中身（税の構成）",en:"Inside the price (tax structure)",ko:"가격의 속내 (세금 구성)",es:"Dentro del precio (estructura fiscal)",fr:"Dans le prix (structure fiscale)",zh:"价格的构成（税的结构）",zht:"價格的構成（稅的結構）",pt:"Dentro do preço (estrutura fiscal)",de:"Im Preis (Steuerstruktur)",it:"Dentro il prezzo (struttura fiscale)"},
+secTaxLead:{ja:"価格そのものより、税・専売・流通の比率が国の制度を映します。主要国の税の組み立ては財務省「主要国におけるたばこ税の概要」（2026年1月時点）による公表値です。安さの推奨はしません。",en:"More than the price itself, the shares of tax, monopoly and distribution mirror a country's system. The structures below are published figures from Japan's Ministry of Finance, 'Overview of tobacco taxes in major countries' (as of January 2026). Nothing here recommends cheapness.",ko:"가격 자체보다 세금·전매·유통의 비율이 국가 제도를 비춥니다. 아래 구조는 일본 재무성 '주요국의 담배세 개요'(2026년 1월 시점) 공표값입니다. 저렴함을 권하지 않습니다.",es:"Más que el precio, las cuotas de impuesto, monopolio y distribución reflejan el sistema de un país. Las estructuras son cifras publicadas del Ministerio de Finanzas de Japón (enero de 2026). Nada recomienda lo barato.",fr:"Plus que le prix, les parts d'impôt, de monopole et de distribution reflètent le système d'un pays. Les structures ci-dessous sont les chiffres publiés du ministère japonais des Finances (janvier 2026). Rien ne recommande le bon marché.",zh:"比价格本身更能反映一国制度的，是税、专卖与流通的比例。下表为日本财务省《主要国家烟草税概要》（2026年1月时点）的公布值。本页不推荐「便宜」。",zht:"比價格本身更能反映一國制度的，是稅、專賣與流通的比例。下表為日本財務省《主要國家菸草稅概要》（2026年1月時點）的公布值。本頁不推薦「便宜」。",pt:"Mais do que o preço, as quotas de imposto, monopólio e distribuição espelham o sistema de um país. As estruturas são valores publicados do Ministério das Finanças do Japão (janeiro de 2026). Nada aqui recomenda o barato.",de:"Mehr als der Preis spiegeln die Anteile von Steuer, Monopol und Vertrieb das System eines Landes. Die Strukturen sind veröffentlichte Werte des japanischen Finanzministeriums (Stand Januar 2026). Nichts empfiehlt Billigkeit.",it:"Più del prezzo, le quote di imposta, monopolio e distribuzione riflettono il sistema di un paese. Le strutture sono valori pubblicati dal Ministero delle Finanze giapponese (gennaio 2026). Nulla raccomanda il risparmio."},
+taxBreakTitle:{ja:"この一箱の価格の内訳（日本の紙巻）",en:"What this pack's price is made of (Japanese cigarettes)",ko:"이 한 갑 가격의 내역 (일본 종이담배)",es:"De qué se compone este paquete (cigarrillos de Japón)",fr:"Composition du prix de ce paquet (cigarettes du Japon)",zh:"这一包的价格构成（日本卷烟）",zht:"這一包的價格構成（日本捲菸）",pt:"Composição do preço deste maço (cigarros do Japão)",de:"Woraus der Preis dieser Schachtel besteht (japanische Zigaretten)",it:"Composizione del prezzo di questo pacchetto (sigarette del Giappone)"},
+taxSpecific:{ja:"たばこ税等（国・地方、1箱20本あたり15,244円/1,000本）",en:"Tobacco taxes (national & local; ¥15,244 per 1,000 sticks = per 20-pack)",ko:"담배세 등 (국세·지방세, 1,000개비당 15,244엔 = 20개비 1갑)",es:"Impuestos al tabaco (nacionales y locales; ¥15.244 por 1.000 = paquete de 20)",fr:"Taxes tabac (nationales et locales ; ¥15 244 / 1 000, soit par paquet de 20)",zh:"烟草税等（国税与地方税，每1000支15,244日元＝每包20支）",zht:"菸草稅等（國稅與地方稅，每1000支15,244日圓＝每包20支）",pt:"Impostos do tabaco (nacionais e locais; ¥15.244 por 1.000 = maço de 20)",de:"Tabaksteuern (Staat & Kommunen; ¥15.244 je 1.000 = Schachtel à 20)",it:"Imposte sul tabacco (nazionali e locali; ¥15.244 per 1.000 = pacchetto da 20)"},
+taxConsumption:{ja:"消費税（価格の1/11）",en:"Consumption tax (1/11 of the price)",ko:"소비세 (가격의 1/11)",es:"Impuesto al consumo (1/11 del precio)",fr:"Taxe sur la consommation (1/11 du prix)",zh:"消费税（价格的1/11）",zht:"消費稅（價格的1/11）",pt:"Imposto sobre o consumo (1/11 do preço)",de:"Verbrauchsteuer (1/11 des Preises)",it:"Imposta sui consumi (1/11 del prezzo)"},
+taxRest:{ja:"残り（製造・流通・小売の取り分）",en:"Remainder (making, distribution, retail)",ko:"나머지 (제조·유통·소매 몫)",es:"Resto (fabricación, distribución, venta)",fr:"Reste (fabrication, distribution, vente)",zh:"其余（制造、流通、零售的份额）",zht:"其餘（製造、流通、零售的份額）",pt:"Restante (fabrico, distribuição, venda)",de:"Rest (Herstellung, Vertrieb, Handel)",it:"Resto (produzione, distribuzione, vendita)"},
+taxBreakSrc:{ja:"出典：財務省「主要国におけるたばこ税の概要」（2026年1月時点）。20本入り1箱として計算。割合は記録であり、安さの推奨ではありません。",en:"Source: Ministry of Finance (Japan), 'Overview of tobacco taxes in major countries' (January 2026). Calculated for a 20-stick pack. Shares are a record, not a recommendation of cheapness.",ko:"출처: 일본 재무성 '주요국의 담배세 개요'(2026년 1월 시점). 20개비 1갑으로 계산. 비율은 기록이며 저렴함의 추천이 아닙니다.",es:"Fuente: Ministerio de Finanzas de Japón (enero de 2026). Calculado para un paquete de 20. Las cuotas son un registro, no una recomendación.",fr:"Source : ministère japonais des Finances (janvier 2026). Calculé pour un paquet de 20. Ces parts sont un relevé, pas une recommandation.",zh:"出处：日本财务省《主要国家烟草税概要》（2026年1月时点）。按每包20支计算。比例只是记录，并非推荐便宜。",zht:"出處：日本財務省《主要國家菸草稅概要》（2026年1月時點）。按每包20支計算。比例只是記錄，並非推薦便宜。",pt:"Fonte: Ministério das Finanças do Japão (janeiro de 2026). Calculado para um maço de 20. As quotas são um registo, não uma recomendação.",de:"Quelle: Japanisches Finanzministerium (Januar 2026). Berechnet für eine Schachtel à 20. Die Anteile sind ein Beleg, keine Empfehlung.",it:"Fonte: Ministero delle Finanze giapponese (gennaio 2026). Calcolato per un pacchetto da 20. Le quote sono un dato, non una raccomandazione."},
+timelineTitle:{ja:"生産の時間軸 — 種から製品まで",en:"Production timeline — from seed to product",ko:"생산 시간축 — 씨앗에서 제품까지",es:"Línea de tiempo de producción — de la semilla al producto",fr:"Chronologie de production — de la graine au produit",zh:"生产时间轴——从种子到产品",zht:"生產時間軸——從種子到產品",pt:"Linha do tempo da produção — da semente ao produto",de:"Produktions-Zeitlinie — vom Samen zum Produkt",it:"Linea del tempo della produzione — dal seme al prodotto"},
+timelineSrc:{ja:"工程と期間の出典：University of Kentucky ほか4大学 Burley and Dark Tobacco Production Guide 2025-2026 (ID-160)、UGA Extension B884、Virginia Tech のキュアリング資料、Yu et al., Bioresources and Bioprocessing 12:43 (2025)。幅は時間の対数スケールです。",en:"Steps and durations: University of Kentucky et al., Burley and Dark Tobacco Production Guide 2025-2026 (ID-160); UGA Extension B884; Virginia Tech curing guides; Yu et al., Bioresources and Bioprocessing 12:43 (2025). Bar widths use a log time scale.",ko:"공정과 기간 출처: University of Kentucky 외 4개 대학 Burley and Dark Tobacco Production Guide 2025-2026 (ID-160), UGA Extension B884, Virginia Tech 건조 자료, Yu et al., Bioresources and Bioprocessing 12:43 (2025). 막대 너비는 로그 시간 척도입니다.",es:"Pasos y duraciones: Burley and Dark Tobacco Production Guide 2025-2026 (ID-160), UGA Extension B884, guías de curado de Virginia Tech, Yu et al., Bioresources and Bioprocessing 12:43 (2025). Escala logarítmica.",fr:"Étapes et durées : Burley and Dark Tobacco Production Guide 2025-2026 (ID-160), UGA Extension B884, guides de séchage de Virginia Tech, Yu et al., Bioresources and Bioprocessing 12:43 (2025). Échelle logarithmique.",zh:"工序与时长出处：肯塔基大学等《Burley and Dark Tobacco Production Guide 2025-2026 (ID-160)》、UGA Extension B884、Virginia Tech 干燥资料、Yu et al., Bioresources and Bioprocessing 12:43 (2025)。条形宽度为对数时间尺度。",zht:"工序與時長出處：肯塔基大學等《Burley and Dark Tobacco Production Guide 2025-2026 (ID-160)》、UGA Extension B884、Virginia Tech 乾燥資料、Yu et al., Bioresources and Bioprocessing 12:43 (2025)。條形寬度為對數時間尺度。",pt:"Passos e durações: Burley and Dark Tobacco Production Guide 2025-2026 (ID-160), UGA Extension B884, guias de cura da Virginia Tech, Yu et al., Bioresources and Bioprocessing 12:43 (2025). Escala logarítmica.",de:"Schritte und Dauern: Burley and Dark Tobacco Production Guide 2025-2026 (ID-160), UGA Extension B884, Virginia-Tech-Trocknungsleitfäden, Yu et al., Bioresources and Bioprocessing 12:43 (2025). Logarithmische Zeitskala.",it:"Fasi e durate: Burley and Dark Tobacco Production Guide 2025-2026 (ID-160), UGA Extension B884, guide di cura Virginia Tech, Yu et al., Bioresources and Bioprocessing 12:43 (2025). Scala logaritmica."},
+noLeaf:{ja:"この形態はタバコ葉の畑の時間軸を持ちません（葉の生育・キュアリング工程を経ないため）。仕組みは上の説明をご覧ください。",en:"This form has no field timeline of tobacco leaf (it does not pass through leaf growing or curing). See the mechanism above.",ko:"이 형태는 담뱃잎의 밭 시간축이 없습니다 (잎의 생육·건조 공정을 거치지 않음). 구조는 위 설명을 보세요.",es:"Esta forma no tiene línea de campo de la hoja (no pasa por cultivo ni curado). Véase el mecanismo arriba.",fr:"Cette forme n'a pas de chronologie de champ de la feuille (ni culture ni séchage). Voir le mécanisme ci-dessus.",zh:"该形态没有烟叶的田间时间轴（不经过烟叶种植与干燥工序）。结构请看上方说明。",zht:"該形態沒有菸葉的田間時間軸（不經過菸葉種植與乾燥工序）。結構請看上方說明。",pt:"Esta forma não tem linha de campo da folha (não passa por cultivo nem cura). Veja o mecanismo acima.",de:"Diese Form hat keine Feld-Zeitlinie des Tabakblatts (kein Anbau, keine Trocknung). Siehe Mechanik oben.",it:"Questa forma non ha una linea di campo della foglia (né coltivazione né cura). Vedi il meccanismo sopra."},
+stepGerm:{ja:"種・発芽",en:"Seed & germination",ko:"씨앗·발아",es:"Semilla y germinación",fr:"Graine et germination",zh:"种子与发芽",zht:"種子與發芽",pt:"Semente e germinação",de:"Samen & Keimung",it:"Seme e germinazione"},
+stepNursery:{ja:"育苗",en:"Seedling nursery",ko:"육묘",es:"Semillero",fr:"Pépinière",zh:"育苗",zht:"育苗",pt:"Viveiro de mudas",de:"Jungpflanzen",it:"Vivaio"},
+stepField:{ja:"畑で育つ",en:"Growing in the field",ko:"밭에서 생육",es:"Crecimiento en el campo",fr:"Croissance au champ",zh:"田间生长",zht:"田間生長",pt:"Crescimento no campo",de:"Wachstum auf dem Feld",it:"Crescita in campo"},
+stepHarvest:{ja:"収穫",en:"Harvest",ko:"수확",es:"Cosecha",fr:"Récolte",zh:"收获",zht:"收穫",pt:"Colheita",de:"Ernte",it:"Raccolta"},
+stepCuring:{ja:"キュアリング（乾燥）",en:"Curing",ko:"큐어링 (건조)",es:"Curado",fr:"Séchage (curing)",zh:"干燥（curing）",zht:"乾燥（curing）",pt:"Cura",de:"Trocknung (Curing)",it:"Cura (essiccazione)"},
+stepFerm:{ja:"発酵",en:"Fermentation",ko:"발효",es:"Fermentación",fr:"Fermentation",zh:"发酵",zht:"發酵",pt:"Fermentação",de:"Fermentation",it:"Fermentazione"},
+stepAging:{ja:"熟成",en:"Aging",ko:"숙성",es:"Añejamiento",fr:"Vieillissement",zh:"醇化（熟成）",zht:"醇化（熟成）",pt:"Envelhecimento",de:"Reifung",it:"Stagionatura"},
+stepMake:{ja:"ブレンド・製造",en:"Blending & making",ko:"블렌딩·제조",es:"Mezcla y fabricación",fr:"Mélange et fabrication",zh:"调配与制造",zht:"調配與製造",pt:"Mistura e fabrico",de:"Mischung & Herstellung",it:"Miscelazione e produzione"},
+unitD:{ja:"日",en:"days",ko:"일",es:"días",fr:"jours",zh:"天",zht:"天",pt:"dias",de:"Tage",it:"giorni"},
+unitW:{ja:"週",en:"weeks",ko:"주",es:"semanas",fr:"semaines",zh:"周",zht:"週",pt:"semanas",de:"Wochen",it:"settimane"},
+unitY:{ja:"年",en:"years",ko:"년",es:"años",fr:"ans",zh:"年",zht:"年",pt:"anos",de:"Jahre",it:"anni"},
+cureFlue:{ja:"熱風（フルー）",en:"flue-cured",ko:"열풍 (플루)",es:"al aire caliente (flue)",fr:"à l'air chaud (flue)",zh:"烤烟（热风）",zht:"烤菸（熱風）",pt:"cura a ar quente (flue)",de:"heißluftgetrocknet (Flue)",it:"a aria calda (flue)"},
+cureAir:{ja:"陰干し（エア）",en:"air-cured",ko:"음건 (에어)",es:"al aire (air)",fr:"à l'air (air)",zh:"晾烟（阴干）",zht:"晾菸（陰乾）",pt:"cura ao ar (air)",de:"luftgetrocknet (Air)",it:"all'aria (air)"},
+cureFire:{ja:"火干し（ファイア）",en:"fire-cured",ko:"화건 (파이어)",es:"al fuego (fire)",fr:"au feu (fire)",zh:"熏烟（火干）",zht:"燻菸（火乾）",pt:"cura a fogo (fire)",de:"feuergetrocknet (Fire)",it:"a fuoco (fire)"},
+cureVaries:{ja:"葉の種類による",en:"varies by leaf",ko:"잎 종류에 따라",es:"según la hoja",fr:"selon la feuille",zh:"依烟叶种类而异",zht:"依菸葉種類而異",pt:"varia com a folha",de:"je nach Blatt",it:"varia per foglia"},
+results:{ja:"件",en:"records",ko:"건",es:"registros",fr:"fiches",zh:"条",zht:"條",pt:"registos",de:"Einträge",it:"record"}
+};
+function S2(k){var o=STR2[k];if(!o)return k;var l=L();return o[l]||o.en||o.ja||k;}
+var KIND2={
+manufacturer:{ja:"メーカー公式",en:"Manufacturer (official)",ko:"제조사 공식",es:"Fabricante (oficial)",fr:"Fabricant (officiel)",zh:"厂商官方",zht:"廠商官方",pt:"Fabricante (oficial)",de:"Hersteller (offiziell)",it:"Produttore (ufficiale)"},
+retailer:{ja:"専門店",en:"Specialist retailer",ko:"전문점",es:"Tienda especializada",fr:"Boutique spécialisée",zh:"专营店",zht:"專營店",pt:"Loja especializada",de:"Fachhandel",it:"Negozio specializzato"},
+museum:{ja:"博物館",en:"Museum",ko:"박물관",es:"Museo",fr:"Musée",zh:"博物馆",zht:"博物館",pt:"Museu",de:"Museum",it:"Museo"},
+"public archive":{ja:"公的アーカイブ",en:"Public archive",ko:"공적 아카이브",es:"Archivo público",fr:"Archives publiques",zh:"公共档案",zht:"公共檔案",pt:"Arquivo público",de:"Öffentliches Archiv",it:"Archivio pubblico"},
+press:{ja:"報道",en:"Press",ko:"보도",es:"Prensa",fr:"Presse",zh:"媒体",zht:"媒體",pt:"Imprensa",de:"Presse",it:"Stampa"},
+government:{ja:"政府公表",en:"Government publication",ko:"정부 공표",es:"Publicación gubernamental",fr:"Publication gouvernementale",zh:"政府公布",zht:"政府公布",pt:"Publicação governamental",de:"Behördliche Veröffentlichung",it:"Pubblicazione governativa"}
+};
+function kindLabel(k){var o=KIND2[k];if(!o)return k||"";var l=L();return o[l]||o.en||o.ja||k;}
+function firstSent(t){
+  if(!t)return "";
+  var m=String(t).match(/^[\s\S]*?[。.!?！？]/);
+  return m?m[0]:String(t).slice(0,120);
+}
+function sentencesWithYears(t){
+  if(!t)return [];
+  var parts=String(t).split(/(?<=[。.])\s*|(?<=\.)\s+/);
+  var out=[];
+  parts.forEach(function(s){
+    var ys=s.match(/(1[5-9]\d\d|20[0-2]\d)/g);
+    if(ys)out.push({y:parseInt(ys[0],10),s:s.trim()});
+  });
+  return out;
+}
+function isEndRec(b){
+  if(b.status==="discontinued"||b.status==="phaseout")return true;
+  var vs=Object.keys(b.countries||{});
+  return vs.length>0&&vs.every(function(k){return b.countries[k]==="end";});
+}
+function endReason(b){
+  var txt=((b.history&&(b.history.ja||""))+" "+(b.history&&(b.history.en||""))+" "+(b.design&&(b.design.en||""))).toLowerCase();
+  if(/規制|禁止|法律|fctc|プレーン|regulat|ban\b|prohibit|plain packaging|directive/.test(txt))return "rsnReg";
+  if(/統合|合併|改名|renam|merg|consolidat|rebrand/.test(txt))return "rsnMerge";
+  if(/撤退|withdraw|ceased|生産終了/.test(txt))return "rsnMarket";
+  return "rsnUnknown";
+}
+function endYear(b){
+  /* Only a year from a sentence that itself speaks of the ending counts as
+     the discontinuation year; other years in the history are not borrowed. */
+  var evs=sentencesWithYears((b.history&&(b.history.ja||""))+" "+(b.history&&(b.history.en||"")));
+  var cand=evs.filter(function(e){return /終売|販売終了|生産終了|終了|discontinu|ceased|withdraw|ended|phaseout/.test(e.s.toLowerCase());});
+  if(!cand.length)return null;
+  return Math.max.apply(null,cand.map(function(x){return x.y;}));
+}
+function imgLineHTML(b){
+  if(b.img&&b.img.status==="found"&&b.img.src){
+    return '<div class="imgsrc">'+esc(U("imgSrc"))+': '+esc(kindLabel(b.img.kind))+' — '+esc(b.img.src)+'</div>';
+  }
+  var h='<div class="imgsrc">'+esc(S2("noPhoto"))+' — '+esc(S2("noPhotoReason"));
+  if(b.img&&(b.img.kind||b.img.src))h+='<br>'+esc(S2("photoChecked"))+': '+esc(kindLabel(b.img.kind))+(b.img.src?' — '+esc(b.img.src):"");
+  return h+'</div>';
+}
+function priceBreakdownHTML(b){
+  if(b.form!=="cigarette")return "";
+  var p=(b.price||[]).filter(function(x){return x.cc==="JP";})[0];
+  if(!p)return "";
+  var m=String(p.v).replace(/,/g,"").match(/[\d.]+/);if(!m)return "";
+  var v=parseFloat(m[0]);if(!v||v<400)return "";
+  var specific=304.88, cons=Math.round(v/11*100)/100, rest=v-specific-cons;
+  if(rest<=0)return "";
+  function row(lbl,val){
+    var pct=(val/v*100);
+    return '<div class="tbar-row"><span class="tbar-lbl">'+esc(lbl)+'</span><span class="tbar-track"><i style="width:'+pct.toFixed(1)+'%"></i></span><span class="tbar-val">¥'+val.toFixed(2)+' · '+pct.toFixed(1)+'%</span></div>';
+  }
+  return '<div class="fsec" style="margin-top:16px"><h4 style="font:600 10.5px/1 var(--mono);letter-spacing:.24em;color:var(--bronze);text-transform:uppercase;margin-bottom:7px">'+esc(S2("taxBreakTitle"))+'</h4>'
+    +row(S2("taxSpecific"),specific)+row(S2("taxConsumption"),cons)+row(S2("taxRest"),rest)
+    +'<p class="tsrc">'+esc(S2("taxBreakSrc"))+'</p></div>';
+}
+function endReasonFold(b){
+  if(!isEndRec(b))return "";
+  var y=endYear(b);
+  var inner='<p>'+(b.status==="phaseout"?esc(S2("endPlanned"))+" · ":"")+(y?esc(S2("endYear"))+": "+y+" · ":"")+esc(S2(endReason(b)))+'</p>';
+  return fold(S2("secEnd"),inner);
+}
+
+/* ---- T-05: production timeline per form ---- */
+var CURE_MAP={
+  cigarette:{k:"cureFlue",label:"5–7",unit:"unitD",days:6},
+  cigar:{k:"cureAir",label:"3–8",unit:"unitW",days:35},
+  pipe:{k:"cureFire",label:"3–4",unit:"unitW",days:25},
+  kiseru:{k:"cureVaries",label:"5–56",unit:"unitD",days:20},
+  shisha:{k:"cureVaries",label:"5–56",unit:"unitD",days:20},
+  snuff:{k:"cureVaries",label:"5–56",unit:"unitD",days:20},
+  chewing:{k:"cureVaries",label:"5–56",unit:"unitD",days:20},
+  snus:{k:"cureVaries",label:"5–56",unit:"unitD",days:20},
+  ryo:{k:"cureVaries",label:"5–56",unit:"unitD",days:20},
+  heated:{k:"cureVaries",label:"5–56",unit:"unitD",days:20}
+};
+function formTimelineHTML(f){
+  if(f.form==="vape"||f.form==="pouch"){
+    return '<div class="fsec"><h4>'+esc(S2("timelineTitle"))+'</h4><p>'+esc(S2("noLeaf"))+'</p></div>';
+  }
+  var c=CURE_MAP[f.form]||{k:"cureVaries",label:"5–56",unit:"unitD",days:20};
+  var steps=[
+    {k:"stepGerm",dur:"7–14 "+S2("unitD"),days:10},
+    {k:"stepNursery",dur:"40–50 "+S2("unitD"),days:45},
+    {k:"stepField",dur:"60–90 "+S2("unitD"),days:75},
+    {k:"stepHarvest",dur:"3–6 "+S2("unitW"),days:30},
+    {k:"stepCuring",dur:c.label+" "+S2(c.unit)+" · "+S2(c.k),days:c.days}
+  ];
+  if(f.form==="cigar")steps.push({k:"stepFerm",dur:"30–365 "+S2("unitD"),days:180});
+  steps.push({k:"stepAging",dur:"2–3 "+S2("unitY"),days:900});
+  steps.push({k:"stepMake",dur:"",days:1});
+  var bars=steps.map(function(s){
+    var w=s.days<=1?6:Math.min(100,Math.round(14+Math.log10(s.days)*30));
+    return '<div class="tl-row"><span class="tl-name">'+esc(S2(s.k))+'</span><span class="tl-track"><i style="width:'+w+'%"></i></span><span class="tl-dur">'+esc(s.dur)+'</span></div>';
+  }).join("");
+  return '<div class="fsec"><h4>'+esc(S2("timelineTitle"))+'</h4><div class="tl">'+bars+'</div><p class="tsrc">'+esc(S2("timelineSrc"))+'</p></div>';
+}
+/* ---- T-01: weekly features ---- */
+var FEATURES=[
+ {id:"plainpack",act:"countries",t:{ja:"プレーンパッケージの国々",en:"The plain-packaging countries",ko:"플레인 패키징의 나라들",es:"Los países del paquete neutro",fr:"Les pays du paquet neutre",zh:"平装包装的国家",zht:"平裝包裝的國家",pt:"Os países da embalagem neutra",de:"Die Länder der Einheitsverpackung",it:"I paesi del pacchetto neutro"},
+  d:{ja:"広告としての箱を法律で消した国々は、規制史の読み物そのものです。各国カードの規制史から辿れます。",en:"Countries that erased the pack as advertising by law are a regulatory history in themselves. Follow them through the country cards.",ko:"광고로서의 상자를 법으로 지운 나라들은 그 자체로 규제사의 읽을거리입니다. 각국 카드의 규제사에서 따라갈 수 있습니다.",es:"Los países que borraron el paquete como publicidad por ley son una historia regulatoria en sí. Síguelos en las tarjetas de país.",fr:"Les pays qui ont effacé le paquet-publicité par la loi sont une histoire réglementaire à eux seuls. Suivez-les dans les fiches pays.",zh:"以法律抹去包装广告功能的国家，其本身就是一部监管史。可从各国卡片的监管史追溯。",zht:"以法律抹去包裝廣告功能的國家，其本身就是一部監管史。可從各國卡片的監管史追溯。",pt:"Os países que apagaram a embalagem-publicidade por lei são uma história regulatória em si. Siga-os nos cartões de país.",de:"Länder, die die Packung als Werbung per Gesetz löschten, sind selbst Regulierungsgeschichte. Folgen Sie ihnen über die Länderkarten.",it:"I paesi che hanno cancellato il pacchetto-pubblicità per legge sono una storia regolatoria a sé. Seguili nelle schede paese."}},
+ {id:"menthol",act:"capsule",t:{ja:"メンソールとカプセルの仕組み",en:"Menthol & the capsule mechanism",ko:"멘톨과 캡슐의 구조",es:"Mentol y el mecanismo de la cápsula",fr:"Menthol et le mécanisme de la capsule",zh:"薄荷醇与胶囊的机制",zht:"薄荷醇與膠囊的機制",pt:"Mentol e o mecanismo da cápsula",de:"Menthol & der Kapselmechanismus",it:"Mentolo e il meccanismo della capsula"},
+  d:{ja:"フィルターの中の小さな粒を潰すと味が変わる——カプセル確定39件を、製品表示で全部並べます。",en:"Crush a tiny bead in the filter and the taste changes — all 39 capsule-confirmed products, in the products view.",ko:"필터 속 작은 알을 깨면 맛이 변합니다 — 캡슐 확정 39건을 제품 표시로 모두 나열합니다.",es:"Aplasta una bolita en el filtro y cambia el sabor: los 39 productos con cápsula confirmada, en la vista de productos.",fr:"Écrasez une bille dans le filtre et le goût change — les 39 produits à capsule confirmée, dans la vue produits.",zh:"捏碎滤嘴里的小珠，味道随之改变——39件已确认的胶囊产品，在产品视图中全部列出。",zht:"捏碎濾嘴裡的小珠，味道隨之改變——39件已確認的膠囊產品，在產品視圖中全部列出。",pt:"Esmague uma bolinha no filtro e o sabor muda — os 39 produtos com cápsula confirmada, na vista de produtos.",de:"Eine kleine Kugel im Filter zerdrücken, und der Geschmack wechselt — alle 39 bestätigten Kapselprodukte in der Produktansicht.",it:"Schiaccia una perlina nel filtro e il gusto cambia — tutti i 39 prodotti con capsula confermata, nella vista prodotti."}},
+ {id:"kiseru",act:"form:kiseru",t:{ja:"キセルの工芸",en:"The craft of the kiseru",ko:"키세루의 공예",es:"El oficio del kiseru",fr:"L'artisanat du kiseru",zh:"旱烟管的工艺",zht:"旱煙管的工藝",pt:"O ofício do kiseru",de:"Die Handwerkskunst des Kiseru",it:"L'artigianato del kiseru"},
+  d:{ja:"羅宇（らう）と雁首と吸口。金属と竹の継ぎ目に、江戸の職人の時間が残っています。形態ページで。",en:"A bamboo stem, a metal bowl and mouthpiece — Edo craftsmen's time remains in the joints. On the forms page.",ko:"대나무 자루와 금속의 이음새에 에도 장인의 시간이 남아 있습니다. 형태 페이지에서.",es:"Caña de bambú, cazoleta y boquilla de metal: el tiempo de los artesanos de Edo vive en las uniones. En la página de formas.",fr:"Tige de bambou, foyer et embout de métal : le temps des artisans d'Edo vit dans les joints. Sur la page des formes.",zh:"竹制烟杆、金属烟锅与烟嘴——江户工匠的时间留在接缝里。见形态页面。",zht:"竹製煙桿、金屬煙鍋與煙嘴——江戶工匠的時間留在接縫裡。見形態頁面。",pt:"Haste de bambu, fornilho e boquilha de metal: o tempo dos artesãos de Edo vive nas juntas. Na página das formas.",de:"Bambusschaft, Metallkopf und Mundstück — die Zeit der Edo-Handwerker lebt in den Fugen. Auf der Formenseite.",it:"Cannuccia di bambù, fornello e bocchino di metallo: il tempo degli artigiani di Edo vive nelle giunzioni. Nella pagina delle forme."}},
+ {id:"designhist",act:"anchor:secDesign",t:{ja:"パッケージデザイン史を読む",en:"Reading package design history",ko:"패키지 디자인사 읽기",es:"Leer la historia del diseño de paquetes",fr:"Lire l'histoire du design des paquets",zh:"读包装设计史",zht:"讀包裝設計史",pt:"Ler a história do design de embalagens",de:"Packungsdesign-Geschichte lesen",it:"Leggere la storia del design dei pacchetti"},
+  d:{ja:"色と文字の変遷は、規制とブランド戦略の鏡です。年代別の記録を読み物として並べました。",en:"Changes of colour and type mirror regulation and brand strategy. Dated records, arranged as a reading.",ko:"색과 문자의 변천은 규제와 브랜드 전략의 거울입니다. 연대별 기록을 읽을거리로 나열했습니다.",es:"Los cambios de color y tipografía reflejan la regulación y la estrategia de marca. Registros por época, como lectura.",fr:"Couleurs et typographies reflètent règles et stratégies de marque. Des fiches datées, en lecture.",zh:"颜色与字体的变迁是监管与品牌战略的镜子。按年代排列的记录，作为读物呈现。",zht:"顏色與字體的變遷是監管與品牌戰略的鏡子。按年代排列的記錄，作為讀物呈現。",pt:"Mudanças de cor e tipografia espelham regulação e estratégia de marca. Registos por época, como leitura.",de:"Farb- und Schriftwechsel spiegeln Regulierung und Markenstrategie. Datierte Einträge als Lektüre.",it:"Cambi di colore e carattere riflettono regole e strategie di marca. Record per epoca, in lettura."}},
+ {id:"leaf",act:"forms",t:{ja:"葉の時間 — 種から製品まで",en:"Leaf time — from seed to product",ko:"잎의 시간 — 씨앗에서 제품까지",es:"El tiempo de la hoja — de la semilla al producto",fr:"Le temps de la feuille — de la graine au produit",zh:"叶的时间——从种子到产品",zht:"葉的時間——從種子到產品",pt:"O tempo da folha — da semente ao produto",de:"Blattzeit — vom Samen zum Produkt",it:"Il tempo della foglia — dal seme al prodotto"},
+  d:{ja:"1箱の背後には、畑の1シーズンと倉庫の2–3年が圧縮されています。形態ごとの生産時間軸で。",en:"Behind one pack: a season in the field and 2–3 years in the storehouse, compressed. In the per-form production timelines.",ko:"한 갑 뒤에는 밭의 한 시즌과 창고의 2–3년이 압축되어 있습니다. 형태별 생산 시간축에서.",es:"Tras un paquete: una temporada en el campo y 2–3 años en el almacén, comprimidos. En las líneas de producción por forma.",fr:"Derrière un paquet : une saison au champ et 2–3 ans en entrepôt, comprimés. Dans les chronologies de production par forme.",zh:"一包烟的背后，压缩着田间的一季与仓库的2–3年。见各形态的生产时间轴。",zht:"一包菸的背後，壓縮著田間的一季與倉庫的2–3年。見各形態的生產時間軸。",pt:"Atrás de um maço: uma estação no campo e 2–3 anos no armazém, comprimidos. Nas linhas de produção por forma.",de:"Hinter einer Schachtel: eine Saison auf dem Feld und 2–3 Jahre im Lager, verdichtet. In den Produktions-Zeitlinien je Form.",it:"Dietro un pacchetto: una stagione in campo e 2–3 anni in magazzino, compressi. Nelle linee di produzione per forma."}},
+ {id:"fire",act:"anchor:secFire",t:{ja:"火の道具の小さな棚",en:"A small shelf of fire tools",ko:"불 도구의 작은 선반",es:"Un pequeño estante de herramientas de fuego",fr:"Une petite étagère d'outils du feu",zh:"取火工具的小书架",zht:"取火工具的小書架",pt:"Uma pequena prateleira de ferramentas de fogo",de:"Ein kleines Regal der Feuerwerkzeuge",it:"Un piccolo scaffale di strumenti del fuoco"},
+  d:{ja:"ライターはマッチより先に生まれました。1823年の触媒の灯から圧電式まで、仕組みと歴史だけの棚です。",en:"The lighter came before the match. From the catalytic lamp of 1823 to the piezo spark — a shelf of mechanisms and history only.",ko:"라이터는 성냥보다 먼저 태어났습니다. 1823년 촉매의 등불부터 압전식까지, 구조와 역사만의 선반입니다.",es:"El encendedor nació antes que la cerilla. De la lámpara catalítica de 1823 a la chispa piezoeléctrica: solo mecanismos e historia.",fr:"Le briquet est né avant l'allumette. De la lampe catalytique de 1823 à l'étincelle piézo — mécanismes et histoire seulement.",zh:"打火机比火柴更早诞生。从1823年的催化灯到压电火花——只讲结构与历史的书架。",zht:"打火機比火柴更早誕生。從1823年的催化燈到壓電火花——只講結構與歷史的書架。",pt:"O isqueiro nasceu antes do fósforo. Da lâmpada catalítica de 1823 à faísca piezo — só mecanismos e história.",de:"Das Feuerzeug kam vor dem Streichholz. Von der Katalysatorlampe von 1823 bis zum Piezofunken — nur Mechanik und Geschichte.",it:"L'accendino nacque prima del fiammifero. Dalla lampada catalitica del 1823 alla scintilla piezo — solo meccanismi e storia."}}
+];
+function weekIndex(){
+  var now=new Date();var start=new Date(now.getFullYear(),0,1);
+  var wk=Math.floor(((now-start)/86400000+start.getDay()+1)/7);
+  return wk%FEATURES.length;
+}
+function featCardHTML(f){
+  return '<div class="featcard"><div class="fkick">'+esc(S2("featKick"))+'</div><div class="ftitle">'+esc(T(f.t))+'</div><p>'+esc(T(f.d))+'</p>'
+    +'<div class="fbtnrow"><button class="fbrand" data-feat="'+esc(f.act)+'">'+esc(S2("featAll"))+'</button></div></div>';
+}
+function renderFeature(){
+  var box=document.getElementById("featCard");if(!box)return;
+  box.innerHTML=featCardHTML(FEATURES[weekIndex()]);
+  var list=document.getElementById("featList");
+  if(list)list.innerHTML=FEATURES.map(function(f){return featCardHTML(f);}).join("");
+}
+/* ---- T-10: fire tools shelf (mechanism & history only) ---- */
+var FIRE_TOOLS=[
+ {n:"Tinder, steel & flint",y:"— 19th c.",d:{ja:"火打ち石で鋼を打つと、削れた金属片が酸化して火花になる。火花の正体は石ではなく鋼の側。火口（ほくち）が受けて燃え移る、鉄器時代以来の三点セット。",en:"Strike steel with flint and the shaved metal itself oxidises into sparks — the spark is the steel, not the stone. Tinder catches it: a three-piece set unchanged since the Iron Age.",ko:"부싯돌로 강철을 치면 깎인 금속 조각이 산화해 불꽃이 됩니다. 불꽃의 정체는 돌이 아닌 강철 쪽. 부싯깃이 받아 옮겨 붙는, 철기 시대 이래의 세 점 세트.",es:"Al golpear el acero con sílex, las virutas de metal se oxidan y hacen chispas: la chispa es el acero, no la piedra. La yesca la recoge: un trío intacto desde la Edad del Hierro.",fr:"En frappant l'acier avec le silex, les éclats de métal s'oxydent en étincelles : l'étincelle est l'acier, pas la pierre. L'amadou la reçoit — un trio inchangé depuis l'âge du fer.",zh:"用燧石敲击钢，削下的金属碎片氧化成火花——火花的本体是钢而非石。火绒接住它：铁器时代以来的三件套。",zht:"用燧石敲擊鋼，削下的金屬碎片氧化成火花——火花的本體是鋼而非石。火絨接住它：鐵器時代以來的三件套。",pt:"Ao bater o aço com a pederneira, as aparas de metal oxidam em faíscas: a faísca é o aço, não a pedra. A isca recebe-a — um trio intacto desde a Idade do Ferro.",de:"Schlägt man Stahl mit Feuerstein, oxidieren die Metallspäne zu Funken — der Funke ist der Stahl, nicht der Stein. Zunder fängt ihn: ein Dreierset seit der Eisenzeit.",it:"Battendo l'acciaio con la selce, i trucioli di metallo si ossidano in scintille: la scintilla è l'acciaio, non la pietra. L'esca la raccoglie — un trio invariato dall'età del ferro."}},
+ {n:"Döbereiner's lamp",y:"1823",d:{ja:"水素を白金スポンジに吹き付けると火花なしで発火する——触媒の発見がそのまま卓上ライターになりました。摩擦マッチ（1826）より3年早く、「ライターが先」という逆転の起点。",en:"Hydrogen blown over a platinum sponge ignites with no spark at all — a catalytic discovery turned straight into a table lighter, three years before the friction match (1826). The lighter came first.",ko:"수소를 백금 스펀지에 불면 불꽃 없이 발화합니다 — 촉매의 발견이 그대로 탁상 라이터가 되었고, 마찰 성냥(1826)보다 3년 앞섰습니다.",es:"El hidrógeno sobre una esponja de platino se enciende sin chispa: un hallazgo catalítico convertido en encendedor de mesa, tres años antes de la cerilla de fricción (1826).",fr:"L'hydrogène sur une éponge de platine s'enflamme sans étincelle : une découverte catalytique devenue briquet de table, trois ans avant l'allumette à friction (1826).",zh:"氢气吹过铂海绵，无需火花即可点燃——催化发现直接变成了台式打火机，比摩擦火柴（1826）早三年。",zht:"氫氣吹過鉑海綿，無需火花即可點燃——催化發現直接變成了台式打火機，比摩擦火柴（1826）早三年。",pt:"O hidrogénio sobre uma esponja de platina inflama sem faísca: uma descoberta catalítica tornada isqueiro de mesa, três anos antes do fósforo de fricção (1826).",de:"Wasserstoff über einem Platinschwamm entzündet sich ganz ohne Funken — eine Katalyse-Entdeckung als Tischfeuerzeug, drei Jahre vor dem Reibholz (1826).",it:"L'idrogeno su una spugna di platino si accende senza scintilla: una scoperta catalitica diventata accendino da tavolo, tre anni prima del fiammifero a frizione (1826)."}},
+ {n:"Safety match",y:"1844 / 1850s",d:{ja:"初期のマッチは白リンの毒で工員に「リン顎」の被害を出しました。赤リンを擦り面の側へ分離した安全マッチ（1844年特許、1850年代に実用化）が、火を「分けて」安全にした転機です。",en:"Early matches poisoned workers with white phosphorus ('phossy jaw'). The safety match (patented 1844, practical in the 1850s) moved red phosphorus onto the striking surface — safety by separation.",ko:"초기 성냥은 백린의 독으로 노동자에게 '인 턱' 피해를 냈습니다. 적린을 긋는 면 쪽으로 분리한 안전 성냥(1844년 특허, 1850년대 실용화)이 전환점입니다.",es:"Las primeras cerillas envenenaban con fósforo blanco. La cerilla de seguridad (patente de 1844, práctica en los años 1850) separó el fósforo rojo a la superficie de frotación.",fr:"Les premières allumettes empoisonnaient au phosphore blanc. L'allumette de sûreté (brevet de 1844, usage dans les années 1850) a séparé le phosphore rouge sur le grattoir.",zh:"早期火柴的白磷毒害工人（「磷颌」）。安全火柴（1844年专利，1850年代实用化）把红磷分离到擦面一侧——以分离换安全。",zht:"早期火柴的白磷毒害工人（「磷頜」）。安全火柴（1844年專利，1850年代實用化）把紅磷分離到擦面一側——以分離換安全。",pt:"Os primeiros fósforos envenenavam com fósforo branco. O fósforo de segurança (patente de 1844, prático nos anos 1850) separou o fósforo vermelho para a superfície de fricção.",de:"Frühe Streichhölzer vergifteten mit weißem Phosphor. Das Sicherheitsholz (Patent 1844, praktisch ab den 1850ern) trennte den roten Phosphor auf die Reibfläche.",it:"I primi fiammiferi avvelenavano col fosforo bianco. Il fiammifero di sicurezza (brevetto 1844, pratico negli anni 1850) separò il fosforo rosso sulla superficie di sfregamento."}},
+ {n:"Ferrocerium",y:"1903",d:{ja:"アウアー・フォン・ヴェルスバッハが特許化した鉄とミッシュメタルの合金。硬い縁で擦ると約3,000℃の火花を散らします。現代ライターの「発火石」は石ではなくこの合金で、ポケットライターの基本形はここで成立しました。",en:"An iron–mischmetal alloy patented by Auer von Welsbach. Scraped by a hard edge it throws sparks near 3,000°C. The modern lighter's 'flint' is this alloy, not a stone — the pocket lighter's basic form starts here.",ko:"아우어 폰 벨스바흐가 특허화한 철과 미시메탈의 합금. 단단한 모서리로 긁으면 약 3,000℃의 불꽃을 흩뿌립니다. 현대 라이터의 '부싯돌'은 돌이 아닌 이 합금입니다.",es:"Aleación de hierro y mischmetal patentada por Auer von Welsbach. Raspada, lanza chispas de unos 3.000 °C. La 'piedra' del encendedor moderno es esta aleación, no una piedra.",fr:"Alliage de fer et de mischmétal breveté par Auer von Welsbach. Gratté, il jette des étincelles vers 3 000 °C. La « pierre » du briquet moderne est cet alliage, pas une pierre.",zh:"奥尔·冯·韦尔斯巴赫专利的铁与混合稀土合金。被硬边刮擦时散出约3,000℃的火花。现代打火机的「火石」并非石頭，而是这种合金。",zht:"奧爾·馮·韋爾斯巴赫專利的鐵與混合稀土合金。被硬邊刮擦時散出約3,000℃的火花。現代打火機的「火石」並非石頭，而是這種合金。",pt:"Liga de ferro e mischmetal patenteada por Auer von Welsbach. Raspada, lança faíscas de cerca de 3.000 °C. A 'pedra' do isqueiro moderno é esta liga, não uma pedra.",de:"Eine Eisen-Mischmetall-Legierung, patentiert von Auer von Welsbach. Geschabt wirft sie Funken von rund 3.000 °C. Der 'Feuerstein' moderner Feuerzeuge ist diese Legierung, kein Stein.",it:"Lega di ferro e mischmetal brevettata da Auer von Welsbach. Raschiata, lancia scintille a circa 3.000 °C. La 'pietrina' dell'accendino moderno è questa lega, non una pietra."}},
+ {n:"Ronson Banjo",y:"1926",d:{ja:"押せば点き、離せば消える。蓋の開閉とホイールの回転を1つの動作に連動させた世界初の完全自動ポケットライターで、「ワンアクション」の元祖です。",en:"Press, it's lit; release, it's out. The first fully automatic pocket lighter, linking lid and wheel into a single motion — the origin of one-action ignition.",ko:"누르면 켜지고 놓으면 꺼집니다. 뚜껑 개폐와 휠 회전을 하나의 동작으로 연동한 세계 최초의 완전 자동 포켓 라이터, '원 액션'의 원조입니다.",es:"Pulsar y arde; soltar y se apaga. El primer encendedor de bolsillo totalmente automático, que unió tapa y rueda en un solo gesto.",fr:"Appuyez, ça s'allume ; relâchez, ça s'éteint. Le premier briquet de poche entièrement automatique, couvrant et molette en un seul geste.",zh:"按下即燃，松开即灭。第一个把盖子开合与滚轮转动连成一个动作的全自动袖珍打火机——「单手点火」的始祖。",zht:"按下即燃，鬆開即滅。第一個把蓋子開合與滾輪轉動連成一個動作的全自動袖珍打火機——「單手點火」的始祖。",pt:"Premir e acende; largar e apaga. O primeiro isqueiro de bolso totalmente automático, unindo tampa e roda num só gesto.",de:"Drücken — es brennt; loslassen — es ist aus. Das erste vollautomatische Taschenfeuerzeug, Deckel und Rad in einer Bewegung.",it:"Premi e si accende; lasci e si spegne. Il primo accendino tascabile totalmente automatico, con coperchio e rotella in un solo gesto."}},
+ {n:"Zippo",y:"1933",d:{ja:"防風の核は、多孔のチムニー（風防）。オーストリア製ライターの仕組みを、姿と操作から作り直した米国製です。創業時からの無条件の生涯保証「直せなければ直す、無料で」が仕組みの一部になっています。",en:"Its windproof heart is a perforated chimney. An American remake of an Austrian mechanism, redesigned in shape and handling — with an unconditional lifetime guarantee, 'it works or we fix it free', built in from the start.",ko:"방풍의 핵심은 다공 침니(바람막이). 오스트리아제 라이터의 구조를 모습과 조작부터 다시 만든 미국제입니다. 창업 때부터의 무조건 평생 보증이 구조의 일부입니다.",es:"Su corazón antiviento es una chimenea perforada. Un rediseño americano de un mecanismo austriaco, con garantía de por vida incondicional desde el inicio.",fr:"Son cœur anti-vent est une cheminée perforée. Un mécanisme autrichien repensé en Amérique, avec garantie à vie inconditionnelle dès le début.",zh:"防风的核心是多孔的防风罩。它把奥地利打火机的机制在外形与操作上重新设计为美国产品，并从创立起就带无条件终身保修。",zht:"防風的核心是多孔的防風罩。它把奧地利打火機的機制在外形與操作上重新設計為美國產品，並從創立起就帶無條件終身保固。",pt:"O seu coração à prova de vento é uma chaminé perfurada. Um mecanismo austríaco redesenhado na América, com garantia vitalícia incondicional desde o início.",de:"Sein winddichtes Herz ist ein gelochter Kamin. Ein österreichischer Mechanismus, in Amerika in Form und Handhabung neu gedacht — mit unbedingter Lebenszeitgarantie von Anfang an.",it:"Il suo cuore antivento è un camino forato. Un meccanismo austriaco ripensato in America, con garanzia a vita incondizionata fin dall'inizio."}},
+ {n:"Gas lighters (S.T. Dupont et al.)",y:"1952 –",d:{ja:"ブタンガス＋フリントで、炎が安定し臭いの少ない方式へ。高級機では蓋と胴体の嵌合精度が生む開閉音まで設計対象になりました（デュポンの「クリン」）。",en:"Butane gas plus flint gave a steadier, cleaner flame. In luxury models even the opening sound — Dupont's 'cling', born of lid-to-body fit precision — became a design target.",ko:"부탄가스+플린트로 불꽃이 안정되고 냄새가 적은 방식으로. 고급기에서는 뚜껑과 몸체의 결합 정밀도가 내는 개폐음까지 설계 대상이 되었습니다.",es:"Gas butano y piedra: llama más estable y limpia. En los modelos de lujo, hasta el sonido de apertura — el 'cling' de Dupont — se volvió objeto de diseño.",fr:"Gaz butane et silex : une flamme plus stable et propre. Dans le luxe, même le son d'ouverture — le « cling » de Dupont — est devenu un objet de design.",zh:"丁烷气体加火石，火焰更稳、气味更少。在高级机型中，连盖子与机身配合精度产生的开合声都成了设计对象（都彭的「cling」声）。",zht:"丁烷氣體加火石，火焰更穩、氣味更少。在高級機型中，連蓋子與機身配合精度產生的開合聲都成了設計對象（都彭的「cling」聲）。",pt:"Gás butano e pedra: chama mais estável e limpa. Nos modelos de luxo, até o som de abertura — o 'cling' da Dupont — virou objeto de design.",de:"Butangas plus Feuerstein: eine ruhigere, sauberere Flamme. Bei Luxusmodellen wurde sogar der Öffnungsklang — Duponts 'Cling' aus der Passgenauigkeit — zum Designziel.",it:"Gas butano e pietrina: fiamma più stabile e pulita. Nei modelli di lusso, persino il suono di apertura — il 'cling' di Dupont — è diventato oggetto di design."}},
+ {n:"Piezo & disposable",y:"1961 / 1973",d:{ja:"圧電素子を叩くと高電圧のスパークが出る圧電式は、フリント交換を不要にしました。使い捨て（Cricket 1961／Bic 1973）の普及は、耐久財だったライターの市場そのものを作り替えました。",en:"The piezo element turns a tap into a high-voltage spark — no flint to replace. Disposables (Cricket 1961, Bic 1973) then remade the lighter from a durable good into a consumable.",ko:"압전 소자를 치면 고전압 스파크가 나오는 압전식은 플린트 교체를 불필요하게 했습니다. 일회용(Cricket 1961 / Bic 1973)의 보급은 내구재였던 라이터 시장 자체를 바꿨습니다.",es:"El elemento piezoeléctrico convierte un golpe en una chispa de alto voltaje, sin piedra que cambiar. Los desechables (Cricket 1961, Bic 1973) rehícieron el mercado.",fr:"L'élément piézo transforme un choc en étincelle haute tension, sans pierre à changer. Les jetables (Cricket 1961, Bic 1973) ont refait le marché.",zh:"压电元件受击产生高压火花，无需更换火石。一次性打火机（Cricket 1961／Bic 1973）的普及，则重塑了原本是耐用品的打火机市场。",zht:"壓電元件受擊產生高壓火花，無需更換火石。一次性打火機（Cricket 1961／Bic 1973）的普及，則重塑了原本是耐用品的打火機市場。",pt:"O elemento piezo transforma um toque numa faísca de alta voltagem, sem pedra para trocar. Os descartáveis (Cricket 1961, Bic 1973) refizeram o mercado.",de:"Das Piezoelement macht aus einem Schlag einen Hochspannungsfunken — kein Steinwechsel mehr. Wegwerfmodelle (Cricket 1961, Bic 1973) formten den Markt um.",it:"L'elemento piezo trasforma un colpo in una scintilla ad alta tensione, senza pietrina da cambiare. Gli usa e getta (Cricket 1961, Bic 1973) hanno rifatto il mercato."}}
+];
+
+/* ---- T-08: motif / colour entrance ---- */
+var MOTIFS=[
+ {id:"camel",w:["camel","ラクダ","駱駝","骆驼"],t:{ja:"ラクダ",en:"Camel",ko:"낙타",es:"Camello",fr:"Chameau",zh:"骆驼",zht:"駱駝",pt:"Camelo",de:"Kamel",it:"Cammello"}},
+ {id:"horse",w:["horse","馬","马"],t:{ja:"馬",en:"Horse",ko:"말",es:"Caballo",fr:"Cheval",zh:"马",zht:"馬",pt:"Cavalo",de:"Pferd",it:"Cavallo"}},
+ {id:"eagle",w:["eagle","鷲","鷹","鹰"],t:{ja:"鷲・鷹",en:"Eagle / hawk",ko:"독수리·매",es:"Águila / halcón",fr:"Aigle / faucon",zh:"鹰",zht:"鷹",pt:"Águia / falcão",de:"Adler / Falke",it:"Aquila / falco"}},
+ {id:"lion",w:["lion","獅子","狮子"],t:{ja:"ライオン",en:"Lion",ko:"사자",es:"León",fr:"Lion",zh:"狮子",zht:"獅子",pt:"Leão",de:"Löwe",it:"Leone"}},
+ {id:"crown",w:["crown","王冠","크라운"],t:{ja:"王冠",en:"Crown",ko:"왕관",es:"Corona",fr:"Couronne",zh:"王冠",zht:"王冠",pt:"Coroa",de:"Krone",it:"Corona"}},
+ {id:"star",w:["star","星","スター"],t:{ja:"星",en:"Star",ko:"별",es:"Estrella",fr:"Étoile",zh:"星",zht:"星",pt:"Estrela",de:"Stern",it:"Stella"}},
+ {id:"ship",w:["ship","船","sail"],t:{ja:"船・帆",en:"Ship / sail",ko:"배·돛",es:"Barco / vela",fr:"Navire / voile",zh:"船／帆",zht:"船／帆",pt:"Navio / vela",de:"Schiff / Segel",it:"Nave / vela"}},
+ {id:"mountain",w:["mountain","山","富士"],t:{ja:"山",en:"Mountain",ko:"산",es:"Montaña",fr:"Montagne",zh:"山",zht:"山",pt:"Montanha",de:"Berg",it:"Montagna"}},
+ {id:"rose",w:["rose","薔薇","バラ","장미"],t:{ja:"バラ",en:"Rose",ko:"장미",es:"Rosa",fr:"Rose",zh:"玫瑰",zht:"玫瑰",pt:"Rosa",de:"Rose",it:"Rosa"}},
+ {id:"red",w:["red pack","赤い箱","赤のパッケージ","red chevron","赤色"],t:{ja:"赤い箱",en:"Red pack",ko:"빨간 상자",es:"Paquete rojo",fr:"Paquet rouge",zh:"红盒",zht:"紅盒",pt:"Maço vermelho",de:"Rote Schachtel",it:"Pacchetto rosso"}},
+ {id:"gold",w:["gold","金色","ゴールド"],t:{ja:"金色",en:"Gold",ko:"금색",es:"Dorado",fr:"Doré",zh:"金色",zht:"金色",pt:"Dourado",de:"Gold",it:"Oro"}},
+ {id:"blue",w:["blue","青い","青色","藍色"],t:{ja:"青",en:"Blue",ko:"파랑",es:"Azul",fr:"Bleu",zh:"蓝色",zht:"藍色",pt:"Azul",de:"Blau",it:"Blu"}},
+ {id:"green",w:["green","緑色","緑の"],t:{ja:"緑",en:"Green",ko:"초록",es:"Verde",fr:"Vert",zh:"绿色",zht:"綠色",pt:"Verde",de:"Grün",it:"Verde"}},
+ {id:"black",w:["black","黒い","黒色"],t:{ja:"黒",en:"Black",ko:"검정",es:"Negro",fr:"Noir",zh:"黑色",zht:"黑色",pt:"Preto",de:"Schwarz",it:"Nero"}},
+ {id:"white",w:["white","白い","白色"],t:{ja:"白",en:"White",ko:"흰색",es:"Blanco",fr:"Blanc",zh:"白色",zht:"白色",pt:"Branco",de:"Weiß",it:"Bianco"}}
+];
+var motifState=null;
+function motifMatch(b,m){
+  var hay=(b.name+" "+(b.name_ja||"")+" "+((b.design&&b.design.ja)||"")+" "+((b.design&&b.design.en)||"")).toLowerCase();
+  return m.w.some(function(w){return hay.indexOf(w.toLowerCase())>=0;});
+}
+function motifCounts(){
+  return MOTIFS.map(function(m){
+    var n=D.brands.filter(function(b){return !b.family&&motifMatch(b,m);}).length;
+    return {m:m,n:n};
+  }).filter(function(x){return x.n>=2;});
+}
+function renderMotifResults(){
+  var box=document.getElementById("motifResults");if(!box)return;
+  if(!motifState){box.innerHTML="";return;}
+  var m=MOTIFS.filter(function(x){return x.id===motifState;})[0];if(!m){box.innerHTML="";return;}
+  var list=D.brands.filter(function(b){return !b.family&&motifMatch(b,m);});
+  list.sort(function(a,b){
+    var fa=a.img&&a.img.status==="found"?0:1, fb=b.img&&b.img.status==="found"?0:1;
+    return fa-fb;
+  });
+  box.innerHTML='<div class="resultline">'+list.length+" / "+D.brands.filter(function(b){return !b.family;}).length+" — "+esc(T(m.t))+'</div>'
+    +'<div class="wall">'+list.map(function(b,i){return packHTML(b,i);}).join("")+'</div>';
+  armReveal();
+}
+/* ---- reading view ---- */
+function rdetails(id,title,lead,inner,open){
+  return '<details class="rcard" id="'+id+'"'+(open?" open":"")+'><summary><span class="rtitle">'+esc(title)+'</span><span class="pl">+</span></summary><div class="rbody">'
+    +(lead?'<p class="rlead">'+esc(lead)+'</p>':"")+inner+'</div></details>';
+}
+function designHistoryHTML(){
+  var cands=D.brands.filter(function(b){
+    if(b.family)return false;
+    if(!b.design||!T(b.design)||T(b.design).length<40)return false;
+    return sentencesWithYears(T(b.history)).length>=1||sentencesWithYears(T(b.design)).length>=1;
+  });
+  cands.sort(function(a,b){
+    var fa=a.img&&a.img.status==="found"?0:1, fb=b.img&&b.img.status==="found"?0:1;
+    if(fa!==fb)return fa-fb;
+    return sentencesWithYears(T(b.history)).length-sentencesWithYears(T(a.history)).length;
+  });
+  cands=cands.slice(0,12);
+  return cands.map(function(b){
+    var ev={};
+    sentencesWithYears(T(b.history)).concat(sentencesWithYears(T(b.design))).forEach(function(e){
+      var key=e.y+"|"+e.s.slice(0,40); if(!ev[key])ev[key]=e;
+    });
+    var evs=Object.keys(ev).map(function(k){return ev[k];}).sort(function(a,b2){return a.y-b2.y;});
+    var tl=evs.map(function(e){
+      return '<div class="rev"><span class="ry">'+e.y+'</span><span class="rs">'+esc(e.s)+'</span></div>';
+    }).join("");
+    return '<details class="dhist"><summary><span class="dhn">'+esc(brandName(b))+'</span><span class="dhm">'+esc(b.maker||"")+'</span></summary><div class="dhbody">'
+      +'<div class="dhim">'+imgHTML(b)+'</div>'
+      +'<div class="dhtl">'+tl+'</div>'
+      +'<p class="dhfull">'+esc(T(b.design))+'</p>'
+      +'<button class="fbrand" data-open="'+esc(b.id)+'">'+esc(brandName(b))+'</button>'
+      +'</div></details>';
+  }).join("");
+}
+function regTimelineHTML(){
+  var evs=[];
+  (D.countries||[]).forEach(function(c){
+    sentencesWithYears(T(c.reg)).forEach(function(e){
+      evs.push({y:e.y,cc:c.cc,cn:T(c.name),s:e.s});
+    });
+  });
+  var seen={}; evs=evs.filter(function(e){var k=e.cc+e.y+e.s.slice(0,30);if(seen[k])return false;seen[k]=1;return true;});
+  evs.sort(function(a,b){return a.y-b.y;});
+  return '<div class="regtl">'+evs.map(function(e){
+    return '<div class="rev"><span class="ry">'+e.y+'</span><button class="fbrand" data-cjump="'+esc(e.cc)+'">'+esc(e.cn)+'</button><span class="rs">'+esc(e.s)+'</span></div>';
+  }).join("")+'</div>';
+}
+function healthHubHTML(){
+  return (D.forms||[]).map(function(f){
+    return '<div class="hhub" id="health-'+esc(f.form)+'"><h5>'+esc(T(f.name))+'</h5><p>'+esc(T(f.health))+'</p></div>';
+  }).join("");
+}
+function photoStatsHTML(){
+  var kinds={};
+  D.brands.forEach(function(b){
+    if(b.img&&b.img.status==="found")kinds[b.img.kind||"-"]=(kinds[b.img.kind||"-"]||0)+1;
+  });
+  var found=D.brands.filter(function(b){return b.img&&b.img.status==="found";}).length;
+  var rows=Object.keys(kinds).map(function(k){
+    return '<div class="rev"><span class="ry">'+kinds[k]+'</span><span class="rs">'+esc(kindLabel(k))+'</span></div>';
+  }).join("");
+  return rows+'<div class="rev"><span class="ry">'+(D.brands.length-found)+'</span><span class="rs">'+esc(S2("noPhoto"))+' — '+esc(S2("noPhotoReason"))+'</span></div>';
+}
+function taxTableHTML(){
+  var rows=[
+    ["JP","¥15,244 / 1,000 sticks (2026-01)"],
+    ["US","$50.33 / 1,000 sticks (federal) + state"],
+    ["GB","16.5% + £353.50 / 1,000 sticks"],
+    ["DE","19.84% + €122.80 / 1,000 sticks"],
+    ["FR","55% + €73.30 / 1,000 sticks"],
+    ["EU","≥ 60% & ≥ €90 / 1,000 sticks (Council Directive 2011/64/EU)"],
+    ["WHO","≥ 75% of retail price (guideline)"]
+  ];
+  return '<div class="regtl">'+rows.map(function(r){
+    var c=(D.countries||[]).filter(function(x){return x.cc===r[0];})[0];
+    var nm=c?T(c.name):r[0];
+    return '<div class="rev"><span class="ry">'+esc(nm)+'</span><span class="rs">'+esc(r[1])+'</span></div>';
+  }).join("")+'</div>';
+}
+function endListHTML(){
+  var ends=D.brands.filter(function(b){return !b.family&&isEndRec(b);});
+  var prods=D.brands.filter(function(b){return !!b.family&&isEndRec(b);});
+  function row(b){
+    var y=endYear(b);
+    return '<div class="rev"><span class="ry">'+(y||"—")+'</span><button class="fbrand" data-open="'+esc(b.id)+'">'+esc(brandName(b))+'</button><span class="rs">'+(b.status==="phaseout"?esc(S2("endPlanned"))+" · ":"")+esc(S2(endReason(b)))+'</span></div>';
+  }
+  return ends.map(row).join("")+prods.map(row).join("");
+}
+function fireShelfHTML(){
+  return '<div class="firegrid">'+FIRE_TOOLS.map(function(x){
+    return '<div class="fireitem"><div class="fy">'+esc(x.y)+'</div><div class="fn">'+esc(x.n)+'</div><p>'+esc(T(x.d))+'</p></div>';
+  }).join("")+'</div><p class="tsrc">'+esc(S2("secFireSrc"))+'</p>';
+}
+function renderReading(){
+  var box=document.getElementById("readingBody");if(!box)return;
+  var motifChips=motifCounts().map(function(x){
+    return '<button class="chip'+(motifState===x.m.id?" on":"")+'" data-motif="'+esc(x.m.id)+'">'+esc(T(x.m.t))+' · '+x.n+'</button>';
+  }).join("");
+  box.innerHTML=
+    '<div class="rhead"><h2>'+esc(S2("readTitle"))+'</h2><p class="rlead">'+esc(S2("readLead"))+'</p></div>'
+    +'<div id="featList" class="featlist"></div>'
+    +rdetails("secDesign",S2("secDesign"),S2("secDesignLead"),designHistoryHTML())
+    +rdetails("secReg",S2("secReg"),S2("secRegLead"),regTimelineHTML())
+    +rdetails("secTax",S2("secTax"),S2("secTaxLead"),taxTableHTML())
+    +rdetails("secMotif",S2("secMotif"),S2("secMotifLead"),'<div class="chips motifchips">'+motifChips+'</div><div id="motifResults"></div>')
+    +rdetails("secHealth",S2("secHealth"),S2("secHealthLead"),healthHubHTML())
+    +rdetails("secEnd",S2("secEnd"),S2("secEndLead"),endListHTML())
+    +rdetails("secPhoto",S2("secPhoto"),"",photoStatsHTML())
+    +rdetails("secFire",S2("secFire"),S2("secFireLead"),fireShelfHTML());
+  renderFeature();
+  renderMotifResults();
+  Array.prototype.forEach.call(box.querySelectorAll("[data-motif]"),function(ch){
+    ch.addEventListener("click",function(){
+      motifState=motifState===ch.getAttribute("data-motif")?null:ch.getAttribute("data-motif");
+      renderReading();
+      var sec=document.getElementById("secMotif");if(sec)sec.open=true;
+      var res=document.getElementById("motifResults");if(res)res.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});
+    });
+  });
+}
+function applyK2(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-k2]"),function(el){
+    el.textContent=S2(el.getAttribute("data-k2"));
+  });
+}
+/* ---- cross-view jumps ---- */
+document.addEventListener("click",function(e){
+  var hj=e.target.closest?e.target.closest("[data-hjump]"):null;
+  if(hj){
+    var form=hj.getAttribute("data-hjump");
+    var dc=document.getElementById("dclose");if(dc&&document.getElementById("detail").classList.contains("open"))dc.click();
+    setView("reading");
+    var sec=document.getElementById("secHealth");if(sec)sec.open=true;
+    var el=document.getElementById("health-"+form);
+    if(el)setTimeout(function(){el.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});},60);
+    return;
+  }
+  var cj=e.target.closest?e.target.closest("[data-cjump]"):null;
+  if(cj){
+    setView("countries");
+    var cc=document.getElementById("cc-"+cj.getAttribute("data-cjump"));
+    if(cc){cc.open=true;setTimeout(function(){cc.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});},60);}
+    return;
+  }
+  var ft=e.target.closest?e.target.closest("[data-feat]"):null;
+  if(ft){
+    var act=ft.getAttribute("data-feat");
+    if(act==="countries"){setView("countries");}
+    else if(act==="forms"){setView("forms");}
+    else if(act.indexOf("form:")===0){setView("forms");jumpToForm(act.slice(5));}
+    else if(act==="capsule"){state.capsule="menthol";state.view2="products";setView("wall");renderChips();renderWall();}
+    else if(act.indexOf("anchor:")===0){
+      setView("reading");
+      var t=document.getElementById(act.slice(7));
+      if(t){t.open=true;setTimeout(function(){t.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});},60);}
+    }
+  }
+});
+
 window.__STUDIO_APPLY_LANG__=function(){renderAll();};
 renderAll();
 })();
 </script>
+<style>
+/* ---------- brand deduction game (added 2026-12-21) ---------- */
+#view-guess .gwrap{max-width:760px;margin:0 auto}
+#view-guess .gkick{font:600 11px/1 var(--mono);letter-spacing:.34em;color:var(--brass);text-transform:uppercase}
+#view-guess .gtitle{font-family:var(--serif);font-weight:700;font-size:clamp(30px,7vw,44px);letter-spacing:.05em;margin:10px 0 8px;color:var(--bone)}
+#view-guess .glead{font-size:14.5px;line-height:1.95;color:#e2edc2;max-width:60ch}
+#view-guess .ghow{margin:18px 0 4px;display:flex;flex-direction:column;gap:8px}
+#view-guess .ghow li{list-style:none;font-size:13.5px;color:var(--mut);padding-left:20px;position:relative;line-height:1.7}
+#view-guess .ghow li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:linear-gradient(180deg,#b4d658,#7a9f2a)}
+#view-guess .gbtn{appearance:none;border:1px solid var(--glass-brd);background:linear-gradient(180deg,#b4d658,#7a9f2a);color:#1a2403;font:700 14.5px/1 var(--sans);letter-spacing:.08em;padding:15px 26px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(180,214,88,.30),inset 0 1px 0 rgba(245,250,230,.6);transition:transform .2s var(--ease-ui),box-shadow .2s var(--ease-ui)}
+#view-guess .gbtn:active{transform:scale(.97)}
+#view-guess .gbtn.ghost{background:transparent;color:var(--mut);box-shadow:none;border-color:var(--line)}
+#view-guess .gbtnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#view-guess details.gdisc{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}
+#view-guess details.gdisc>summary{list-style:none;cursor:pointer;padding:12px 2px;font-family:var(--serif);font-size:14px;color:var(--bone);display:flex;align-items:center}
+#view-guess details.gdisc>summary::-webkit-details-marker{display:none}
+#view-guess details.gdisc>summary .pl{margin-left:auto;color:var(--brass);font-family:var(--mono);font-size:15px}
+#view-guess details.gdisc p{font-size:12.5px;line-height:1.9;color:var(--mut);padding:0 2px 14px}
+#view-guess .gpanel{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--glass-brd);box-shadow:inset 0 1px 0 var(--glass-hi),0 16px 30px rgba(0,0,0,.35);border-radius:18px;padding:20px}
+#view-guess .gqhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#view-guess .gqno{font:700 13px/1 var(--mono);color:var(--brass);letter-spacing:.18em}
+#view-guess .gcat{font:600 11px/1 var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+#view-guess .gcand{margin-left:auto;font:600 11.5px/1 var(--mono);color:var(--mut)}
+#view-guess .gbar{height:4px;border-radius:2px;background:rgba(180,214,88,.14);margin:14px 0 4px;overflow:hidden}
+#view-guess .gbar i{display:block;height:100%;background:linear-gradient(90deg,#7a9f2a,#b4d658);transition:width .4s var(--ease-ui)}
+#view-guess .gq{font-family:var(--serif);font-size:clamp(19px,4.6vw,24px);line-height:1.55;color:var(--bone);margin:14px 0 4px}
+#view-guess .ghint{font-size:12.5px;color:var(--dim);line-height:1.7;margin-bottom:16px}
+#view-guess .gopts{display:flex;flex-direction:column;gap:9px}
+#view-guess .gopt{appearance:none;text-align:left;border:1px solid var(--line);background:rgba(8,11,2,.45);color:var(--bone);font:600 14px/1.5 var(--sans);padding:14px 16px;border-radius:13px;cursor:pointer;transition:border-color .2s var(--ease-ui),background .2s var(--ease-ui),transform .2s var(--ease-ui)}
+#view-guess .gopt:hover{border-color:var(--brass);background:rgba(46,61,14,.5)}
+#view-guess .gopt:active{transform:scale(.985)}
+#view-guess .gtools{display:flex;gap:10px;margin-top:16px}
+#view-guess .gtool{appearance:none;background:transparent;border:1px solid var(--line);color:var(--mut);font:600 12px/1 var(--sans);letter-spacing:.06em;padding:9px 15px;border-radius:999px;cursor:pointer}
+#view-guess .gtool:disabled{opacity:.35;cursor:default}
+#view-guess .ghero{display:flex;gap:16px;align-items:center;margin:16px 0}
+#view-guess .ghero .im{flex:none;width:104px;height:104px;border-radius:12px;overflow:hidden;background:#0c0f04;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+#view-guess .ghero .im img{width:100%;height:100%;object-fit:cover}
+#view-guess .ghero .im .gplate{font:600 10px/1.4 var(--mono);color:var(--dim);text-align:center;padding:6px;letter-spacing:.06em}
+#view-guess .ghero .gnm{font-family:var(--serif);font-weight:700;font-size:clamp(21px,5.4vw,29px);line-height:1.25;color:var(--bone)}
+#view-guess .ghero .gsub{font-size:13px;color:var(--mut);margin-top:3px}
+#view-guess .ghero .gspec{font:600 12px/1 var(--mono);color:var(--brass);margin-top:7px;letter-spacing:.05em}
+#view-guess .gwhy{margin:14px 0}
+#view-guess .gwhy h4,#view-guess .gtop5 h4,#view-guess .gtend h4{font-family:var(--serif);font-size:15px;color:var(--bone);margin-bottom:9px;letter-spacing:.04em}
+#view-guess .gwhy li{list-style:none;font-size:13.5px;line-height:1.8;color:#e2edc2;padding:8px 0 8px 18px;position:relative;border-top:1px dashed rgba(180,214,88,.18)}
+#view-guess .gwhy li::before{content:"";position:absolute;left:2px;top:1.05em;width:7px;height:7px;border-radius:50%;background:var(--brass)}
+#view-guess .gwhy li b{color:var(--brass);font-weight:700}
+#view-guess .gcands{display:flex;flex-direction:column;gap:8px}
+#view-guess .gcand-btn{appearance:none;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:rgba(8,11,2,.45);border-radius:13px;padding:10px 12px;cursor:pointer;color:var(--bone);transition:border-color .2s var(--ease-ui)}
+#view-guess .gcand-btn:hover{border-color:var(--brass)}
+#view-guess .gcand-btn .im{flex:none;width:52px;height:52px;border-radius:9px;overflow:hidden;background:#0c0f04;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+#view-guess .gcand-btn .im img{width:100%;height:100%;object-fit:cover}
+#view-guess .gcand-btn .im .gplate{font:600 8px/1.3 var(--mono);color:var(--dim);text-align:center;padding:3px}
+#view-guess .gcand-btn .cnm{font:700 14.5px/1.35 var(--sans)}
+#view-guess .gcand-btn .csub{font-size:11.5px;color:var(--mut);margin-top:2px}
+#view-guess .gcand-btn .crank{margin-left:auto;font:700 12px/1 var(--mono);color:var(--dim)}
+#view-guess .gtend{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+#view-guess .gtend p{font-size:12px;line-height:1.85;color:var(--dim)}
+#view-guess .gtend li{list-style:none;font-size:13px;line-height:1.8;color:var(--mut);padding-left:16px;position:relative}
+#view-guess .gtend li::before{content:"–";position:absolute;left:2px;color:var(--bronze)}
+#view-guess .gsearch{width:100%;background:rgba(8,11,2,.55);border:1px solid var(--line);border-radius:12px;color:var(--bone);font:600 14px/1 var(--sans);padding:13px 15px;margin-top:12px}
+#view-guess .gsearch:focus{outline:none;border-color:var(--brass)}
+@media (prefers-reduced-motion:reduce){#view-guess .gbar i{transition:none}}
+</style>
+<script>
+/* Brand-deduction game data — all questions and copy written for this atlas.
+   Affinities ("aff") are entertainment hypotheses, labelled as such in-game. */
+window.__GUESS_DATA__ = (function(){
+"use strict";
+var STR = {
+/* ---------- UI chrome ---------- */
+tabT:{ja:"推理",en:"Deduction",ko:"추리",es:"Deducción",fr:"Déduction",zh:"推理",zht:"推理",pt:"Dedução",de:"Deduktion",it:"Deduzione"},
+tabS:{ja:"銘柄当てゲーム",en:"Guess the brand",ko:"브랜드 맞히기",es:"Adivina la marca",fr:"Devinez la marque",zh:"猜品牌游戏",zht:"猜品牌遊戲",pt:"Adivinhe a marca",de:"Marken-Ratespiel",it:"Indovina la marca"},
+gTitle:{ja:"銘柄推理",en:"The Brand Deduction",ko:"브랜드 추리",es:"La deducción de la marca",fr:"La déduction de la marque",zh:"品牌推理",zht:"品牌推理",pt:"A dedução da marca",de:"Die Marken-Deduktion",it:"La deduzione della marca"},
+gLead:{ja:"銘柄名も、タール値も聞きません。一服まわりの習慣と好みから、図鑑の全629件の中からあなたの銘柄を推理します。",en:"We will not ask the brand name, nor the tar value. From the habits and tastes around your smoke, we deduce your brand among all 629 records in this atlas.",ko:"브랜드명도, 타르 수치도 묻지 않습니다. 한 대 피우는 습관과 취향으로 이 도감의 629개 기록 중에서 당신의 브랜드를 추리합니다.",es:"No preguntaremos la marca ni el valor de alquitrán. A partir de los hábitos y gustos en torno a su cigarrillo, deduciremos su marca entre los 629 registros de este atlas.",fr:"Nous ne demanderons ni la marque, ni le taux de goudron. À partir des habitudes et des goûts qui entourent votre cigarette, nous déduirons votre marque parmi les 629 notices de cet atlas.",zh:"我们不问品牌名，也不问焦油值。我们将根据您抽烟时的习惯与口味，在本图鉴的629条记录中推断出您的品牌。",zht:"我們不問品牌名，也不問焦油值。我們將根據您抽菸時的習慣與口味，在本圖鑑的629條記錄中推斷出您的品牌。",pt:"Não perguntaremos a marca nem o valor de alcatrão. A partir dos hábitos e gostos em torno do seu cigarro, deduziremos a sua marca entre os 629 registos deste atlas.",de:"Wir fragen weder nach der Marke noch nach dem Teerwert. Aus den Gewohnheiten und Vorlieben rund um Ihre Zigarette erschließen wir Ihre Marke unter allen 629 Einträgen dieses Atlas.",it:"Non chiederemo la marca né il valore di catrame. Dalle abitudini e dai gusti intorno alla sua sigaretta, dedurremo la sua marca tra le 629 schede di questo atlante."},
+gHow1:{ja:"前半は「一服の流儀」を聞く間接質問です",en:"First, indirect questions about the ritual of your smoke",ko:"전반은 '한 대의 방식'을 묻는 간접 질문입니다",es:"Primero, preguntas indirectas sobre el ritual de su cigarrillo",fr:"D'abord, des questions indirectes sur le rituel de votre cigarette",zh:"前半是询问“抽烟方式”的间接问题",zht:"前半是詢問「抽菸方式」的間接問題",pt:"Primeiro, perguntas indiretas sobre o ritual do seu cigarro",de:"Zuerst indirekte Fragen zum Ritual Ihrer Zigarette",it:"Prima, domande indirette sul rituale della sua sigaretta"},
+gHow2:{ja:"最後に、製品の特徴を少しだけ直接確認します",en:"At the end, a few direct checks on the product itself",ko:"마지막에 제품의 특징을 조금만 직접 확인합니다",es:"Al final, unas pocas comprobaciones directas sobre el producto",fr:"À la fin, quelques vérifications directes sur le produit",zh:"最后，会直接确认少量产品特征",zht:"最後，會直接確認少量產品特徵",pt:"No fim, algumas verificações diretas sobre o produto",de:"Am Ende wenige direkte Fragen zum Produkt selbst",it:"Alla fine, poche verifiche dirette sul prodotto"},
+gHow3:{ja:"全10〜14問。結果から図鑑のレコードへそのまま行けます",en:"10–14 questions in all. From the result you can open the atlas record directly",ko:"총 10~14문항. 결과에서 도감 기록으로 바로 갈 수 있습니다",es:"10–14 preguntas en total. Desde el resultado puede abrir directamente la ficha del atlas",fr:"10 à 14 questions au total. Depuis le résultat, vous pouvez ouvrir directement la notice de l'atlas",zh:"共10–14个问题。从结果可以直接打开图鉴记录",zht:"共10–14個問題。從結果可以直接打開圖鑑記錄",pt:"10–14 perguntas no total. A partir do resultado, pode abrir diretamente o registo do atlas",de:"Insgesamt 10–14 Fragen. Vom Ergebnis aus öffnen Sie direkt den Atlas-Eintrag",it:"10–14 domande in tutto. Dal risultato può aprire direttamente la scheda dell'atlante"},
+gStart:{ja:"推理をはじめる",en:"Start the deduction",ko:"추리 시작",es:"Comenzar la deducción",fr:"Commencer la déduction",zh:"开始推理",zht:"開始推理",pt:"Começar a dedução",de:"Deduktion starten",it:"Inizia la deduzione"},
+gDiscT:{ja:"注意と免責（必ずお読みください）",en:"Notes and disclaimer (please read)",ko:"주의 및 면책 (꼭 읽어 주세요)",es:"Notas y exención de responsabilidad (léalo, por favor)",fr:"Remarques et avis (à lire)",zh:"注意事项与免责声明（请阅读）",zht:"注意事項與免責聲明（請閱讀）",pt:"Notas e aviso (leia, por favor)",de:"Hinweise und Haftungsausschluss (bitte lesen)",it:"Note e avvertenza (da leggere)"},
+gDisc:{ja:"これは各メーカーとは無関係の非公式なエンターテインメント推理です。商品の推奨や購入の案内を目的とするものではありません。喫煙の習慣や好みと銘柄の結びつきは、検証されていない仮説として扱っており、推理の精度は実測していません。似た特徴の派生銘柄どうしは区別できない場合があります。20歳未満の喫煙は法律で禁止されています。",en:"This is an unofficial entertainment deduction, unaffiliated with any manufacturer. It is not a recommendation of any product and does not guide purchases. Links between smoking habits, tastes and brands are treated as unverified hypotheses, and the accuracy of the deduction has not been measured. Closely related variants may not be distinguishable. Smoking under the age of 20 is prohibited by law.",ko:"이것은 각 제조사와 무관한 비공식 엔터테인먼트 추리입니다. 상품의 추천이나 구매 안내를 목적으로 하지 않습니다. 흡연 습관·취향과 브랜드의 연결은 검증되지 않은 가설로 취급하며, 추리의 정확도는 측정하지 않았습니다. 특징이 비슷한 파생 브랜드끼리는 구별하지 못할 수 있습니다. 20세 미만의 흡연은 법률로 금지되어 있습니다.",es:"Es una deducción de entretenimiento no oficial, sin relación con ningún fabricante. No recomienda ningún producto ni orienta compras. La relación entre hábitos, gustos y marcas se trata como una hipótesis no verificada, y la precisión de la deducción no ha sido medida. Las variantes de características parecidas pueden no ser distinguibles. Fumar antes de los 20 años está prohibido por ley.",fr:"C'est une déduction de divertissement non officielle, sans lien avec aucun fabricant. Elle ne recommande aucun produit et ne guide aucun achat. Le lien entre habitudes, goûts et marques est traité comme une hypothèse non vérifiée, et la précision de la déduction n'a pas été mesurée. Des variantes aux caractéristiques proches peuvent ne pas être distinguées. Fumer avant 20 ans est interdit par la loi.",zh:"这是一个与各制造商无关的非官方娱乐推理。不以推荐商品或引导购买为目的。吸烟习惯、口味与品牌之间的关联被视为未经验证的假设，推理的准确度未经实测。特征相近的派生品牌可能无法区分。法律禁止20岁以下者吸烟。",zht:"這是一個與各製造商無關的非官方娛樂推理。不以推薦商品或引導購買為目的。吸菸習慣、口味與品牌之間的關聯被視為未經驗證的假設，推理的準確度未經實測。特徵相近的衍生品牌可能無法區分。法律禁止20歲以下者吸菸。",pt:"É uma dedução de entretenimento não oficial, sem ligação a qualquer fabricante. Não recomenda nenhum produto nem orienta compras. A ligação entre hábitos, gostos e marcas é tratada como hipótese não verificada, e a precisão da dedução não foi medida. Variantes de características parecidas podem não ser distinguíveis. Fumar antes dos 20 anos é proibido por lei.",de:"Dies ist eine inoffizielle Unterhaltungs-Deduktion ohne Verbindung zu einem Hersteller. Sie empfiehlt kein Produkt und leitet keine Käufe an. Zusammenhänge zwischen Rauchgewohnheiten, Geschmack und Marken gelten als ungeprüfte Hypothesen; die Treffergenauigkeit wurde nicht gemessen. Varianten mit ähnlichen Merkmalen sind womöglich nicht zu unterscheiden. Rauchen unter 20 Jahren ist gesetzlich verboten.",it:"È una deduzione di intrattenimento non ufficiale, senza legami con alcun produttore. Non raccomanda alcun prodotto e non guida acquisti. Il legame tra abitudini, gusti e marche è trattato come ipotesi non verificata e la precisione della deduzione non è stata misurata. Varianti con caratteristiche simili potrebbero non essere distinguibili. Fumare prima dei 20 anni è vietato dalla legge."},
+gCand:{ja:"候補は {n} 件です",en:"{n} candidates remain",ko:"후보가 {n}개까지 좁혀졌습니다",es:"Quedan {n} candidatos",fr:"Il reste {n} candidats",zh:"候选已缩小到 {n} 个",zht:"候選已縮小到 {n} 個",pt:"Restam {n} candidatos",de:"Noch {n} Kandidaten",it:"Restano {n} candidati"},
+gUndo:{ja:"1つ戻る",en:"Back one",ko:"하나 뒤로",es:"Retroceder",fr:"Retour",zh:"返回一步",zht:"返回一步",pt:"Voltar um",de:"Einen zurück",it:"Indietro di uno"},
+gRestart:{ja:"最初から",en:"Restart",ko:"처음부터",es:"Reiniciar",fr:"Recommencer",zh:"重新开始",zht:"重新開始",pt:"Recomeçar",de:"Neustart",it:"Ricomincia"},
+gCatHabit:{ja:"流儀の質問",en:"A question of ritual",ko:"방식의 질문",es:"Pregunta de ritual",fr:"Question de rituel",zh:"方式的问题",zht:"方式的問題",pt:"Pergunta de ritual",de:"Frage zum Ritual",it:"Domanda di rituale"},
+gCatConfirm:{ja:"最後の確認",en:"Final check",ko:"마지막 확인",es:"Comprobación final",fr:"Vérification finale",zh:"最后确认",zht:"最後確認",pt:"Verificação final",de:"Letzte Prüfung",it:"Verifica finale"},
+gGuessKick:{ja:"推理結果",en:"The deduction",ko:"추리 결과",es:"La deducción",fr:"La déduction",zh:"推理结果",zht:"推理結果",pt:"A dedução",de:"Das Ergebnis",it:"La deduzione"},
+gGuessTitle:{ja:"あなたの銘柄は、これです",en:"Your brand is this one",ko:"당신의 브랜드는 이것입니다",es:"Su marca es esta",fr:"Votre marque est celle-ci",zh:"您的品牌就是这个",zht:"您的品牌就是這個",pt:"A sua marca é esta",de:"Ihre Marke ist diese",it:"La sua marca è questa"},
+gWhy:{ja:"なぜこの銘柄だと思ったか",en:"Why this brand",ko:"왜 이 브랜드라고 생각했는가",es:"Por qué esta marca",fr:"Pourquoi cette marque",zh:"为什么推断是这个品牌",zht:"為什麼推斷是這個品牌",pt:"Por que esta marca",de:"Warum diese Marke",it:"Perché questa marca"},
+gTop5:{ja:"上位5候補",en:"The top five",ko:"상위 5개 후보",es:"Los cinco primeros",fr:"Les cinq premiers",zh:"前五名候选",zht:"前五名候選",pt:"Os cinco primeiros",de:"Die fünf besten",it:"I primi cinque"},
+gTop5Note:{ja:"この中にあなたの銘柄はありますか。あればタップしてください。",en:"Is your brand among them? Tap it if so.",ko:"이 안에 당신의 브랜드가 있습니까? 있으면 눌러 주세요.",es:"¿Está su marca entre ellos? Tóquela si es así.",fr:"Votre marque est-elle parmi eux ? Touchez-la si oui.",zh:"您的品牌在其中吗？如果在，请点选它。",zht:"您的品牌在其中嗎？如果在，請點選它。",pt:"A sua marca está entre eles? Toque nela se estiver.",de:"Ist Ihre Marke darunter? Tippen Sie sie an, falls ja.",it:"La sua marca è tra questi? La tocchi, se c'è."},
+gNotHere:{ja:"この中にはない",en:"Not among these",ko:"이 안에 없음",es:"No está aquí",fr:"Pas parmi eux",zh:"不在其中",zht:"不在其中",pt:"Não está aqui",de:"Nicht darunter",it:"Non è tra questi"},
+gReguessNote:{ja:"もう少しだけ聞かせてください（最大3問）。",en:"A few more questions, then (at most three).",ko:"조금만 더 여쭙겠습니다 (최대 3문항).",es:"Unas preguntas más (tres como máximo).",fr:"Encore quelques questions (trois au plus).",zh:"再多问几个问题（最多3个）。",zht:"再多問幾個問題（最多3個）。",pt:"Mais algumas perguntas (no máximo três).",de:"Noch ein paar Fragen (höchstens drei).",it:"Ancora qualche domanda (al massimo tre)."},
+gHitTitle:{ja:"見抜きました",en:"Deduced",ko:"맞혔습니다",es:"Deducido",fr:"Déduit",zh:"推理成功",zht:"推理成功",pt:"Deduzido",de:"Erraten",it:"Dedotto"},
+gOpenRecord:{ja:"図鑑のレコードを開く",en:"Open the atlas record",ko:"도감 기록 열기",es:"Abrir la ficha del atlas",fr:"Ouvrir la notice de l'atlas",zh:"打开图鉴记录",zht:"打開圖鑑記錄",pt:"Abrir o registo do atlas",de:"Atlas-Eintrag öffnen",it:"Apri la scheda dell'atlante"},
+gAgain:{ja:"もう一度遊ぶ",en:"Play again",ko:"다시 하기",es:"Jugar otra vez",fr:"Rejouer",zh:"再玩一次",zht:"再玩一次",pt:"Jogar de novo",de:"Noch einmal",it:"Gioca ancora"},
+gTendency:{ja:"あなたの回答傾向（仮説メモ）",en:"Your answer tendency (a hypothesis memo)",ko:"당신의 답변 경향 (가설 메모)",es:"La tendencia de sus respuestas (nota hipotética)",fr:"La tendance de vos réponses (note hypothétique)",zh:"您的回答倾向（假设备忘）",zht:"您的回答傾向（假設備忘）",pt:"A tendência das suas respostas (nota hipotética)",de:"Ihre Antworttendenz (Hypothesen-Notiz)",it:"La tendenza delle sue risposte (nota ipotetica)"},
+gTendencyNote:{ja:"科学的な診断ではなく、回答の傾向から見たエンターテインメントの仮説メモです。",en:"Not a scientific diagnosis — an entertainment memo drawn from the tendency of your answers.",ko:"과학적 진단이 아니라, 답변의 경향에서 본 엔터테인먼트 가설 메모입니다.",es:"No es un diagnóstico científico, sino una nota de entretenimiento según la tendencia de sus respuestas.",fr:"Pas un diagnostic scientifique : une note de divertissement tirée de la tendance de vos réponses.",zh:"这不是科学诊断，而是根据您回答倾向得出的娱乐性假设备忘。",zht:"這不是科學診斷，而是根據您回答傾向得出的娛樂性假設備忘。",pt:"Não é um diagnóstico científico, mas uma nota de entretenimento a partir da tendência das suas respostas.",de:"Keine wissenschaftliche Diagnose, sondern eine Unterhaltungs-Notiz aus der Tendenz Ihrer Antworten.",it:"Non è una diagnosi scientifica, ma una nota di intrattenimento tratta dalla tendenza delle sue risposte."},
+gFallTitle:{ja:"最後まで特定できませんでした",en:"We could not pin it down",ko:"끝까지 특정하지 못했습니다",es:"No pudimos concretarlo",fr:"Nous n'avons pas pu le déterminer",zh:"最终未能确定",zht:"最終未能確定",pt:"Não conseguimos determinar",de:"Es ließ sich nicht festlegen",it:"Non siamo riusciti a determinarlo"},
+gFallText:{ja:"一番近い系統はこちらです。銘柄名が分かれば、下の検索からレコードを直接開けます。",en:"The closest family is this one. If you know the name, open the record directly from the search below.",ko:"가장 가까운 계통은 이것입니다. 이름을 알면 아래 검색에서 기록을 바로 열 수 있습니다.",es:"La familia más cercana es esta. Si conoce el nombre, abra la ficha directamente desde la búsqueda siguiente.",fr:"La famille la plus proche est celle-ci. Si vous connaissez le nom, ouvrez la notice directement depuis la recherche ci-dessous.",zh:"最接近的系列是这个。如果您知道名称，可以从下面的搜索直接打开记录。",zht:"最接近的系列是這個。如果您知道名稱，可以從下面的搜尋直接打開記錄。",pt:"A família mais próxima é esta. Se souber o nome, abra o registo diretamente a partir da pesquisa abaixo.",de:"Die nächste Familie ist diese. Wenn Sie den Namen kennen, öffnen Sie den Eintrag direkt über die Suche unten.",it:"La famiglia più vicina è questa. Se conosce il nome, apra la scheda direttamente dalla ricerca qui sotto."},
+gSearchPh:{ja:"銘柄名で検索",en:"Search by brand name",ko:"브랜드명으로 검색",es:"Buscar por marca",fr:"Rechercher par marque",zh:"按品牌名搜索",zht:"按品牌名搜尋",pt:"Pesquisar por marca",de:"Nach Marke suchen",it:"Cerca per marca"},
+gFamLine:{ja:"系統",en:"Family",ko:"계통",es:"Familia",fr:"Famille",zh:"系列",zht:"系列",pt:"Família",de:"Familie",it:"Famiglia"},
+gBecause:{ja:"あなたの回答",en:"Your answer",ko:"당신의 답변",es:"Su respuesta",fr:"Votre réponse",zh:"您的回答",zht:"您的回答",pt:"A sua resposta",de:"Ihre Antwort",it:"La sua risposta"},
+gEither:{ja:"どちらでもない",en:"Neither / no preference",ko:"어느 쪽도 아님",es:"Ninguna / sin preferencia",fr:"Ni l'un ni l'autre",zh:"都不是／无偏好",zht:"都不是／無偏好",pt:"Nenhum / sem preferência",de:"Weder noch",it:"Nessuna preferenza"},
+gDontKnow:{ja:"分からない",en:"Don't know",ko:"모름",es:"No lo sé",fr:"Je ne sais pas",zh:"不知道",zht:"不知道",pt:"Não sei",de:"Weiß nicht",it:"Non so"}
+};
+var CATS = {
+place:{ja:"場所",en:"Place",ko:"장소",es:"Lugar",fr:"Lieu",zh:"地点",zht:"地點",pt:"Local",de:"Ort",it:"Luogo"},
+tools:{ja:"道具",en:"Tools",ko:"도구",es:"Utensilios",fr:"Outils",zh:"工具",zht:"工具",pt:"Utensílios",de:"Werkzeug",it:"Strumenti"},
+buying:{ja:"買い方",en:"Buying",ko:"사는 법",es:"Compra",fr:"Achat",zh:"买法",zht:"買法",pt:"Compra",de:"Kauf",it:"Acquisto"},
+stock:{ja:"在庫",en:"Stock",ko:"재고",es:"Reserva",fr:"Réserve",zh:"存货",zht:"存貨",pt:"Reserva",de:"Vorrat",it:"Scorta"},
+pace:{ja:"ペース",en:"Pace",ko:"페이스",es:"Ritmo",fr:"Rythme",zh:"节奏",zht:"節奏",pt:"Ritmo",de:"Tempo",it:"Ritmo"},
+taste:{ja:"味の好み",en:"Taste",ko:"맛의 취향",es:"Gusto",fr:"Goût",zh:"口味",zht:"口味",pt:"Gosto",de:"Geschmack",it:"Gusto"},
+history:{ja:"付き合い",en:"History",ko:"인연",es:"Historia",fr:"Histoire",zh:"渊源",zht:"淵源",pt:"História",de:"Geschichte",it:"Storia"},
+criteria:{ja:"選ぶ基準",en:"Criteria",ko:"고르는 기준",es:"Criterios",fr:"Critères",zh:"选择标准",zht:"選擇標準",pt:"Critérios",de:"Kriterien",it:"Criteri"},
+care:{ja:"配慮",en:"Consideration",ko:"배려",es:"Consideración",fr:"Égards",zh:"顾虑",zht:"顧慮",pt:"Consideração",de:"Rücksicht",it:"Riguardo"},
+timing:{ja:"タイミング",en:"Timing",ko:"타이밍",es:"Momento",fr:"Moment",zh:"时机",zht:"時機",pt:"Momento",de:"Moment",it:"Momento"},
+pack:{ja:"パックの扱い",en:"The pack",ko:"팩 취급",es:"El paquete",fr:"Le paquet",zh:"烟盒",zht:"菸盒",pt:"O maço",de:"Die Packung",it:"Il pacchetto"},
+mood:{ja:"気分",en:"Mood",ko:"기분",es:"Ánimo",fr:"Humeur",zh:"心情",zht:"心情",pt:"Ânimo",de:"Stimmung",it:"Umore"}
+};
+/* Habit questions. aff = {axis:{value:multiplier}} — hypotheses, not facts. */
+var HQ = [
+{cat:"place",
+ q:{ja:"いつもの一服、場所はどこが多いですか。",en:"Where do you most often have your usual smoke?",ko:"평소의 한 대, 장소는 어디가 많습니까?",es:"¿Dónde fuma más a menudo su cigarrillo habitual?",fr:"Où fumez-vous le plus souvent votre cigarette habituelle ?",zh:"您平时抽烟的地点通常是哪里？",zht:"您平時抽菸的地點通常是哪裡？",pt:"Onde fuma mais vezes o seu cigarro habitual?",de:"Wo rauchen Sie Ihre übliche Zigarette am häufigsten?",it:"Dove fuma più spesso la sua sigaretta abituale?"},
+ h:{ja:"場所の癖は、道具と形態に表れます。",en:"The habit of place shows in tools and form.",ko:"장소의 습관은 도구와 형태에 나타납니다.",es:"El hábito del lugar se refleja en los utensilios y la forma.",fr:"L'habitude du lieu se lit dans les outils et la forme.",zh:"地点的习惯会体现在工具和形态上。",zht:"地點的習慣會體現在工具和形態上。",pt:"O hábito do local reflete-se nos utensílios e na forma.",de:"Die Gewohnheit des Ortes zeigt sich in Werkzeug und Form.",it:"L'abitudine del luogo si riflette negli strumenti e nella forma."},
+ opts:[
+  {t:{ja:"自宅のベランダや窓際が定位置",en:"At home — the balcony or the window is my spot",ko:"집 베란다나 창가가 정위치",es:"En casa: el balcón o la ventana es mi sitio",fr:"À la maison : le balcon ou la fenêtre est ma place",zh:"在家里，阳台或窗边是固定位置",zht:"在家裡，陽台或窗邊是固定位置",pt:"Em casa: a varanda ou a janela é o meu lugar",de:"Zu Hause — Balkon oder Fenster ist mein Platz",it:"A casa: il balcone o la finestra è il mio posto"},aff:{form3:{heat:1.5,cig:0.8}}},
+  {t:{ja:"職場の喫煙所",en:"The smoking area at work",ko:"직장의 흡연 구역",es:"La zona de fumadores del trabajo",fr:"L'espace fumeurs au travail",zh:"单位的吸烟区",zht:"單位的吸菸區",pt:"A área de fumadores no trabalho",de:"Der Raucherbereich bei der Arbeit",it:"L'area fumatori al lavoro"},aff:{form3:{cig:1.3}}},
+  {t:{ja:"居酒屋やバーの店先",en:"Outside the bar or pub",ko:"술집 앞",es:"Delante del bar",fr:"Devant le bar",zh:"在酒吧门外",zht:"在酒吧門外",pt:"À porta do bar",de:"Vor der Bar",it:"Davanti al bar"},aff:{form3:{cig:1.4},tar:{t3:1.2}}},
+  {t:{ja:"車の中",en:"In the car",ko:"차 안",es:"En el coche",fr:"Dans la voiture",zh:"在车里",zht:"在車裡",pt:"No carro",de:"Im Auto",it:"In auto"},aff:{form3:{heat:1.3}}},
+  {t:"gEither",aff:{}}
+ ]},
+{cat:"tools",
+ q:{ja:"火をつける道具は、どんなものを使いますか。",en:"What do you use to light up?",ko:"불을 붙이는 도구는 어떤 것을 씁니까?",es:"¿Qué usa para encender?",fr:"Avec quoi allumez-vous ?",zh:"您用什么点火？",zht:"您用什麼點火？",pt:"O que usa para acender?",de:"Womit zünden Sie an?",it:"Cosa usa per accendere?"},
+ h:{ja:"道具の扱いに、その人の流儀が出ます。",en:"One's style shows in the tools one keeps.",ko:"도구 취급에 그 사람의 방식이 드러납니다.",es:"El estilo se nota en los utensilios que se guardan.",fr:"Le style se voit aux outils que l'on garde.",zh:"从工具可以看出一个人的风格。",zht:"從工具可以看出一個人的風格。",pt:"O estilo nota-se nos utensílios que se guardam.",de:"Der Stil zeigt sich an den Werkzeugen.",it:"Lo stile si vede dagli strumenti che si tengono."},
+ opts:[
+  {t:{ja:"100円ライターをそのまま",en:"A plain disposable lighter",ko:"평범한 일회용 라이터",es:"Un encendedor desechable común",fr:"Un briquet jetable ordinaire",zh:"普通的打火机",zht:"普通的打火機",pt:"Um isqueiro descartável comum",de:"Ein einfaches Einwegfeuerzeug",it:"Un accendino usa e getta comune"},aff:{price:{p1:1.4}}},
+  {t:{ja:"ガス充填式のお気に入り",en:"A refillable favourite",ko:"가스 충전식 애용품",es:"Uno recargable favorito",fr:"Un briquet rechargeable favori",zh:"可充气的爱用打火机",zht:"可充氣的愛用打火機",pt:"Um recarregável favorito",de:"Ein nachfüllbarer Favorit",it:"Un accendino ricaricabile preferito"},aff:{price:{p2:1.2},era:{live:1.1}}},
+  {t:{ja:"オイルライターやフリント式",en:"An oil lighter, or flint",ko:"오일 라이터나 부싯돌식",es:"Un encendedor de aceite, o de piedra",fr:"Un briquet à essence, ou à silex",zh:"油打火机或火石式",zht:"油打火機或火石式",pt:"Um isqueiro a óleo, ou de pedra",de:"Ein Benzinfeuerzeug oder Feuerstein",it:"Un accendino a benzina, o a pietra"},aff:{tar:{t3:1.3,t4:1.2},form3:{cig:1.3},maker:{other:1.2}}},
+  {t:{ja:"火種はデバイス（加熱式・電子）",en:"No flame — a heated or electronic device",ko:"불꽃 없이 가열식·전자 기기",es:"Sin llama: un dispositivo calentado o electrónico",fr:"Sans flamme : un appareil chauffé ou électronique",zh:"无明火——加热式或电子设备",zht:"無明火——加熱式或電子設備",pt:"Sem chama — um dispositivo aquecido ou eletrónico",de:"Keine Flamme — ein erhitztes oder elektronisches Gerät",it:"Niente fiamma: un dispositivo riscaldato o elettronico"},aff:{form3:{heat:2.2,other:1.2}}},
+  {t:"gEither",aff:{}}
+ ]},
+{cat:"buying",
+ q:{ja:"買い方は、どれに近いですか。",en:"How do you usually buy?",ko:"사는 법은 어느 쪽에 가깝습니까?",es:"¿Cómo suele comprar?",fr:"Comment achetez-vous d'ordinaire ?",zh:"您通常怎么买？",zht:"您通常怎麼買？",pt:"Como costuma comprar?",de:"Wie kaufen Sie gewöhnlich?",it:"Come compra di solito?"},
+ h:{ja:"買い方には、銘柄との距離感が出ます。",en:"Buying habits show one's distance to the brand.",ko:"사는 법에는 브랜드와의 거리감이 드러납니다.",es:"La forma de comprar muestra la distancia con la marca.",fr:"La façon d'acheter montre la distance à la marque.",zh:"买法能看出与品牌的距离感。",zht:"買法能看出與品牌的距離感。",pt:"A forma de comprar mostra a distância à marca.",de:"Die Kaufweise zeigt die Distanz zur Marke.",it:"Il modo di comprare mostra la distanza dalla marca."},
+ opts:[
+  {t:{ja:"1箱ずつ、切らした時に買う",en:"One pack at a time, when I run out",ko:"한 갑씩, 떨어졌을 때 산다",es:"Un paquete cada vez, cuando se acaba",fr:"Un paquet à la fois, quand il n'y en a plus",zh:"一盒一盒买，没了再买",zht:"一盒一盒買，沒了再買",pt:"Um maço de cada vez, quando acaba",de:"Eine Packung nach der anderen, wenn sie leer ist",it:"Un pacchetto alla volta, quando finisce"},aff:{price:{p2:1.1}}},
+  {t:{ja:"カートン買いが基本",en:"By the carton, as a rule",ko:"카톤(보루) 구매가 기본",es:"Por cartón, como regla",fr:"Par cartouche, en règle générale",zh:"基本整条买",zht:"基本整條買",pt:"Por cartão, por regra",de:"Stangenweise, grundsätzlich",it:"A stecca, di regola"},aff:{era:{live:1.2},price:{p2:1.2,p3:1.1}}},
+  {t:{ja:"コンビニで目についたものを",en:"Whatever catches my eye at the store",ko:"편의점에서 눈에 띈 것을",es:"Lo que me llama la atención en la tienda",fr:"Ce qui attire mon œil au magasin",zh:"在便利店看到什么买什么",zht:"在便利店看到什麼買什麼",pt:"O que me chama a atenção na loja",de:"Was mir im Laden ins Auge fällt",it:"Ciò che attira il mio occhio al negozio"},aff:{maker:{pmi:1.15,bat:1.15},flavor:{yes:1.2}}},
+  {t:{ja:"タバコ屋や自販機で、決まったものを",en:"The same one, at the tobacco shop or a vending machine",ko:"담배 가게나 자판기에서 정해진 것을",es:"Siempre el mismo, en el estanco o la máquina",fr:"Toujours le même, au bureau de tabac ou au distributeur",zh:"在烟店或自动售货机买固定的",zht:"在菸店或自動販賣機買固定的",pt:"Sempre o mesmo, na tabacaria ou na máquina",de:"Immer dieselbe, beim Tabakhändler oder Automaten",it:"Sempre lo stesso, dal tabaccaio o al distributore"},aff:{maker:{jt:1.25},era:{live:1.1}}},
+  {t:"gEither",aff:{}}
+ ]},
+{cat:"stock",
+ q:{ja:"手元の在庫は、どうなっていますか。",en:"How does your stock at hand look?",ko:"수중의 재고는 어떻습니까?",es:"¿Cómo está su reserva a mano?",fr:"Comment est votre réserve sous la main ?",zh:"您手头的存货如何？",zht:"您手頭的存貨如何？",pt:"Como está a sua reserva à mão?",de:"Wie sieht Ihr Vorrat aus?",it:"Come sta la sua scorta a portata di mano?"},
+ h:{ja:"在庫の持ち方に、安心感の作り方が出ます。",en:"Stocking shows how one builds peace of mind.",ko:"재고를 두는 법에 안심하는 방식이 드러납니다.",es:"La reserva muestra cómo se busca tranquilidad.",fr:"La réserve montre comment l'on se rassure.",zh:"备货方式能看出求安心的方式。",zht:"備貨方式能看出求安心的方式。",pt:"A reserva mostra como se procura tranquilidade.",de:"Der Vorrat zeigt, wie man sich Sicherheit schafft.",it:"La scorta mostra come ci si rassicura."},
+ opts:[
+  {t:{ja:"常に2箱以上の予備がある",en:"Always at least two packs in reserve",ko:"항상 두 갑 이상 예비가 있다",es:"Siempre al menos dos paquetes de reserva",fr:"Toujours au moins deux paquets de réserve",zh:"总是备有至少两盒",zht:"總是備有至少兩盒",pt:"Sempre pelo menos dois maços de reserva",de:"Immer mindestens zwei Packungen in Reserve",it:"Sempre almeno due pacchetti di riserva"},aff:{price:{p2:1.15,p3:1.1}}},
+  {t:{ja:"残り数本で焦ることが多い",en:"Often down to the last few sticks",ko:"몇 개비 남지 않아 조급할 때가 많다",es:"A menudo me quedan solo unas pocas unidades",fr:"Souvent réduit aux dernières cigarettes",zh:"常常只剩几支才着急",zht:"常常只剩幾支才著急",pt:"Muitas vezes fico com apenas alguns",de:"Oft bis auf die letzten Zigaretten herunter",it:"Spesso ridotto alle ultime sigarette"},aff:{}},
+  {t:{ja:"買い置きが山ほどある",en:"A real stockpile at home",ko:"쟁여 둔 것이 산더미",es:"Una auténtica reserva en casa",fr:"Une vraie réserve à la maison",zh:"家里囤了不少",zht:"家裡囤了不少",pt:"Uma verdadeira reserva em casa",de:"Ein richtiger Vorrat zu Hause",it:"Una vera scorta a casa"},aff:{era:{live:1.15},tar:{t3:1.15}}},
+  {t:{ja:"デバイスとスティックを多めに持つ",en:"Extra devices and sticks, kept ready",ko:"기기와 스틱을 넉넉히",es:"Dispositivos y sticks de sobra",fr:"Appareils et sticks en réserve",zh:"设备和烟弹备得多",zht:"設備和菸彈備得多",pt:"Dispositivos e sticks de sobra",de:"Geräte und Sticks reichlich vorrätig",it:"Dispositivi e stick in abbondanza"},aff:{form3:{heat:2.0}}},
+  {t:"gEither",aff:{}}
+ ]},
+{cat:"pace",
+ q:{ja:"1日の本数は、どれくらいですか。",en:"How many a day, roughly?",ko:"하루에 몇 개비 정도입니까?",es:"¿Cuántos al día, más o menos?",fr:"Combien par jour, à peu près ?",zh:"一天大约抽多少支？",zht:"一天大約抽多少支？",pt:"Quantos por dia, mais ou menos?",de:"Wie viele pro Tag, ungefähr?",it:"Quante al giorno, più o meno?"},
+ h:{ja:"ペースは、強さの好みに直結します。",en:"Pace connects directly to preferred strength.",ko:"페이스는 선호하는 강도와 직결됩니다.",es:"El ritmo se conecta directamente con la fuerza preferida.",fr:"Le rythme est lié directement à la force préférée.",zh:"节奏与偏好的强度直接相关。",zht:"節奏與偏好的強度直接相關。",pt:"O ritmo liga-se diretamente à força preferida.",de:"Das Tempo hängt direkt mit der bevorzugten Stärke zusammen.",it:"Il ritmo è legato direttamente alla forza preferita."},
+ opts:[
+  {t:{ja:"5本まで",en:"Up to five",ko:"다섯 개비까지",es:"Hasta cinco",fr:"Jusqu'à cinq",zh:"5支以内",zht:"5支以內",pt:"Até cinco",de:"Bis zu fünf",it:"Fino a cinque"},aff:{tar:{t1:1.6,t2:1.25,t3:0.7,t4:0.5}}},
+  {t:{ja:"10本前後",en:"Around ten",ko:"열 개비 전후",es:"Alrededor de diez",fr:"Une dizaine",zh:"10支左右",zht:"10支左右",pt:"Cerca de dez",de:"Etwa zehn",it:"Una decina"},aff:{tar:{t2:1.3,t3:1.2}}},
+  {t:{ja:"1箱ちょうど",en:"Exactly one pack",ko:"딱 한 갑",es:"Exactamente un paquete",fr:"Exactement un paquet",zh:"正好一盒",zht:"正好一盒",pt:"Exatamente um maço",de:"Genau eine Packung",it:"Esattamente un pacchetto"},aff:{tar:{t3:1.3,t2:1.1}}},
+  {t:{ja:"1箱を超える",en:"More than a pack",ko:"한 갑을 넘는다",es:"Más de un paquete",fr:"Plus d'un paquet",zh:"超过一盒",zht:"超過一盒",pt:"Mais de um maço",de:"Mehr als eine Packung",it:"Più di un pacchetto"},aff:{tar:{t4:1.6,t3:1.3,t1:0.5}}},
+  {t:{ja:"数えていない／日による",en:"I don't count / it depends on the day",ko:"세지 않는다 / 날마다 다르다",es:"No los cuento / depende del día",fr:"Je ne compte pas / selon le jour",zh:"不数／看日子",zht:"不數／看日子",pt:"Não conto / depende do dia",de:"Ich zähle nicht / je nach Tag",it:"Non le conto / dipende dal giorno"},aff:{}}
+ ]},
+{cat:"taste",
+ q:{ja:"味の好みは、どれに近いですか。",en:"Which is closest to your taste?",ko:"맛의 취향은 어느 쪽에 가깝습니까?",es:"¿Qué se acerca más a su gusto?",fr:"Qu'est-ce qui se rapproche le plus de votre goût ?",zh:"您的口味偏好更接近哪种？",zht:"您的口味偏好更接近哪種？",pt:"O que se aproxima mais do seu gosto?",de:"Was kommt Ihrem Geschmack am nächsten?",it:"Cosa si avvicina di più al suo gusto?"},
+ h:{ja:"味の好みは、銘柄の心臓部です。",en:"Taste is the heart of the brand.",ko:"맛의 취향은 브랜드의 심장입니다.",es:"El gusto es el corazón de la marca.",fr:"Le goût est le cœur de la marque.",zh:"口味是品牌的核心。",zht:"口味是品牌的核心。",pt:"O gosto é o coração da marca.",de:"Der Geschmack ist das Herz der Marke.",it:"Il gusto è il cuore della marca."},
+ opts:[
+  {t:{ja:"すっきり軽い方がいい",en:"Clean and light",ko:"깔끔하고 가벼운 쪽",es:"Limpio y ligero",fr:"Net et léger",zh:"清爽轻盈",zht:"清爽輕盈",pt:"Limpo e leve",de:"Sauber und leicht",it:"Pulito e leggero"},aff:{tar:{t1:1.5,t2:1.3},menthol:{yes:1.2}}},
+  {t:{ja:"コクと重さがほしい",en:"Body and weight",ko:"깊은 맛과 무게감",es:"Cuerpo y peso",fr:"Du corps et du poids",zh:"醇厚有分量",zht:"醇厚有份量",pt:"Corpo e peso",de:"Körper und Gewicht",it:"Corpo e peso"},aff:{tar:{t3:1.3,t4:1.4}}},
+  {t:{ja:"清涼感（メンソール）が決め手",en:"The cool of menthol decides it",ko:"청량감(멘솔)이 결정적",es:"El frescor del mentol lo decide",fr:"La fraîcheur du menthol décide",zh:"清凉感（薄荷）是关键",zht:"清涼感（薄荷）是關鍵",pt:"O frescor do mentol decide",de:"Die Menthol-Kühle entscheidet",it:"La freschezza del mentolo decide"},aff:{menthol:{yes:2.4,no:0.4}}},
+  {t:{ja:"香りのフレーバーが好き",en:"I like flavoured aromas",ko:"향이 있는 플레이버가 좋다",es:"Me gustan los aromas con sabor",fr:"J'aime les arômes parfumés",zh:"喜欢带香味的",zht:"喜歡帶香味的",pt:"Gosto de aromas aromatizados",de:"Ich mag aromatisierte Düfte",it:"Mi piacciono gli aromi aromatizzati"},aff:{flavor:{yes:2.2,no:0.5}}},
+  {t:"gEither",aff:{}}
+ ]}
+];
+var HQ2 = [
+{cat:"history",
+ q:{ja:"今の銘柄との付き合いは、どれくらいですか。",en:"How long have you been with your current brand?",ko:"지금 브랜드와는 얼마나 오래입니까?",es:"¿Cuánto lleva con su marca actual?",fr:"Depuis combien de temps êtes-vous avec votre marque actuelle ?",zh:"您抽现在的品牌多久了？",zht:"您抽現在的品牌多久了？",pt:"Há quanto tempo está com a sua marca atual?",de:"Wie lange sind Sie schon bei Ihrer jetzigen Marke?",it:"Da quanto tempo è con la sua marca attuale?"},
+ h:{ja:"付き合いの長さは、銘柄の素性に表れます。",en:"Length of loyalty shows in the brand's character.",ko:"인연의 길이는 브랜드의 내력에 나타납니다.",es:"La duración de la fidelidad se nota en el carácter de la marca.",fr:"La durée de la fidélité se lit dans le caractère de la marque.",zh:"忠诚的时长能从品牌的气质中看出。",zht:"忠誠的時長能從品牌的氣質中看出。",pt:"A duração da fidelidade nota-se no caráter da marca.",de:"Die Dauer der Treue zeigt sich im Charakter der Marke.",it:"La durata della fedeltà si nota nel carattere della marca."},
+ opts:[
+  {t:{ja:"もう何年も同じ",en:"The same for years",ko:"몇 년째 같은 것",es:"El mismo desde hace años",fr:"Le même depuis des années",zh:"好多年都是同一个",zht:"好多年都是同一個",pt:"O mesmo há anos",de:"Seit Jahren dieselbe",it:"Lo stesso da anni"},aff:{era:{live:1.1},maker:{jt:1.15,pmi:1.1}}},
+  {t:{ja:"時々、別の銘柄に浮気する",en:"I stray to another brand now and then",ko:"가끔 다른 브랜드로 눈을 돌린다",es:"A veces pruebo otra marca",fr:"Je vais parfois voir une autre marque",zh:"偶尔会换别的品牌",zht:"偶爾會換別的品牌",pt:"Às vezes experimento outra marca",de:"Ich wechsele ab und zu die Marke",it:"Ogni tanto provo un'altra marca"},aff:{flavor:{yes:1.15}}},
+  {t:{ja:"新製品が出ると試したくなる",en:"New releases tempt me to try",ko:"신제품이 나오면 써 보고 싶다",es:"Los lanzamientos nuevos me tientan",fr:"Les nouveautés me tentent",zh:"有新品就想试试",zht:"有新品就想試試",pt:"Os lançamentos novos tentam-me",de:"Neuheiten reizen mich zum Probieren",it:"Le novità mi tentano"},aff:{form3:{heat:1.4},flavor:{yes:1.2}}},
+  {t:{ja:"人に勧められて始めた",en:"Someone recommended it to me",ko:"남의 추천으로 시작했다",es:"Alguien me lo recomendó",fr:"On me l'a recommandé",zh:"是别人推荐的",zht:"是別人推薦的",pt:"Alguém me recomendou",de:"Jemand hat sie mir empfohlen",it:"Me l'ha consigliato qualcuno"},aff:{maker:{pmi:1.15}}},
+  {t:"gEither",aff:{}}
+ ]},
+{cat:"criteria",
+ q:{ja:"銘柄を選ぶ時に、一番効くのは何ですか。",en:"What matters most when you choose a brand?",ko:"브랜드를 고를 때 가장 중요한 것은 무엇입니까?",es:"¿Qué pesa más al elegir una marca?",fr:"Qu'est-ce qui compte le plus dans le choix d'une marque ?",zh:"选择品牌时最重要的是什么？",zht:"選擇品牌時最重要的是什麼？",pt:"O que pesa mais ao escolher uma marca?",de:"Was zählt bei der Markenwahl am meisten?",it:"Cosa conta di più nella scelta di una marca?"},
+ h:{ja:"基準が分かれば、候補は一気に絞れます。",en:"Knowing the criterion narrows the field at once.",ko:"기준을 알면 후보가 단번에 좁혀집니다.",es:"Conocer el criterio reduce el campo de inmediato.",fr:"Connaître le critère réduit le champ d'un coup.",zh:"知道了标准，候选会一下子缩小。",zht:"知道了標準，候選會一下子縮小。",pt:"Conhecer o critério reduz o campo de imediato.",de:"Kennt man das Kriterium, engt sich das Feld sofort ein.",it:"Conoscere il criterio restringe subito il campo."},
+ opts:[
+  {t:{ja:"値段",en:"Price",ko:"가격",es:"El precio",fr:"Le prix",zh:"价格",zht:"價格",pt:"O preço",de:"Der Preis",it:"Il prezzo"},aff:{price:{p1:1.7,p2:1.1,p3:0.6}}},
+  {t:{ja:"味の濃さ",en:"Strength of taste",ko:"맛의 진함",es:"La intensidad del sabor",fr:"L'intensité du goût",zh:"味道的浓烈",zht:"味道的濃烈",pt:"A intensidade do sabor",de:"Die Stärke des Geschmacks",it:"L'intensità del gusto"},aff:{tar:{t3:1.25,t4:1.25}}},
+  {t:{ja:"パッケージの見た目",en:"The look of the pack",ko:"패키지의 외관",es:"El aspecto del paquete",fr:"L'apparence du paquet",zh:"烟盒的外观",zht:"菸盒的外觀",pt:"O aspeto do maço",de:"Das Aussehen der Packung",it:"L'aspetto del pacchetto"},aff:{maker:{bat:1.2},flavor:{yes:1.1}}},
+  {t:{ja:"昔からある銘柄という安心感",en:"The reassurance of a long-standing brand",ko:"오래된 브랜드라는 안심감",es:"La tranquilidad de una marca veterana",fr:"La tranquillité d'une marque ancienne",zh:"老牌子带来的安心感",zht:"老牌子帶來的安心感",pt:"A tranquilidade de uma marca antiga",de:"Die Beruhigung einer altbewährten Marke",it:"La tranquillità di una marca storica"},aff:{maker:{jt:1.2},tar:{t3:1.15}}},
+  {t:"gEither",aff:{}}
+ ]},
+{cat:"care",
+ q:{ja:"周囲への配慮で、特に気をつけることは。",en:"What do you take care about, for those around you?",ko:"주변에 대한 배려로 특히 신경 쓰는 것은?",es:"¿Qué cuida en especial por quienes le rodean?",fr:"À quoi faites-vous attention, pour ceux qui vous entourent ?",zh:"为了周围的人，您特别注意什么？",zht:"為了周圍的人，您特別注意什麼？",pt:"Com o que se preocupa, por quem está ao redor?",de:"Worauf achten Sie besonders, der Umgebung zuliebe?",it:"A cosa fa attenzione, per chi le sta intorno?"},
+ h:{ja:"配慮の形は、形態の選択に表れます。",en:"Consideration shows in the choice of form.",ko:"배려의 형태는 형태의 선택에 나타납니다.",es:"La consideración se nota en la elección de la forma.",fr:"Les égards se voient dans le choix de la forme.",zh:"顾虑的方式体现在形态的选择上。",zht:"顧慮的方式體現在形態的選擇上。",pt:"A consideração nota-se na escolha da forma.",de:"Rücksicht zeigt sich in der Wahl der Form.",it:"Il riguardo si vede nella scelta della forma."},
+ opts:[
+  {t:{ja:"においが残らないようにする",en:"Keeping the smell from lingering",ko:"냄새가 남지 않도록 한다",es:"Que el olor no perdure",fr:"Éviter que l'odeur ne reste",zh:"不让气味残留",zht:"不讓氣味殘留",pt:"Evitar que o cheiro fique",de:"Dass der Geruch nicht bleibt",it:"Che l'odore non resti"},aff:{form3:{heat:1.7},tar:{t1:1.2}}},
+  {t:{ja:"灰や吸い殻の処理は完璧に",en:"Ash and butts, handled perfectly",ko:"재와 꽁초 처리는 완벽하게",es:"Ceniza y colillas, tratadas a la perfección",fr:"Cendres et mégots, traités parfaitement",zh:"烟灰和烟头处理得干净利落",zht:"菸灰和菸頭處理得乾淨俐落",pt:"Cinza e pontas, tratadas na perfeição",de:"Asche und Stummel, perfekt entsorgt",it:"Cenere e mozziconi, gestiti alla perfezione"},aff:{form3:{cig:1.2}}},
+  {t:{ja:"副流煙を避けて風下に立つ",en:"Standing downwind to spare others the smoke",ko:"연기가 남에게 가지 않게 바람 아래에 선다",es:"Ponerse a sotavento para no molestar con el humo",fr:"Se mettre sous le vent pour épargner la fumée",zh:"站在下风处不让烟飘向别人",zht:"站在下風處不讓煙飄向別人",pt:"Ficar a sotavento para poupar os outros ao fumo",de:"Sich in den Wind stellen, um andere zu schonen",it:"Mettersi sottovento per risparmiare il fumo agli altri"},aff:{form3:{cig:1.15}}},
+  {t:{ja:"人前では吸わない",en:"I don't smoke in front of people",ko:"사람 앞에서는 피우지 않는다",es:"No fumo delante de la gente",fr:"Je ne fume pas devant les gens",zh:"不在人前抽",zht:"不在人前抽",pt:"Não fumo à frente das pessoas",de:"Ich rauche nicht vor Leuten",it:"Non fumo davanti alle persone"},aff:{form3:{heat:1.3,other:1.2}}},
+  {t:"gEither",aff:{}}
+ ]},
+{cat:"timing",
+ q:{ja:"一番おいしい一服は、いつですか。",en:"When is the best smoke of the day?",ko:"가장 맛있는 한 대는 언제입니까?",es:"¿Cuándo sabe mejor el cigarrillo?",fr:"Quand la cigarette est-elle la meilleure ?",zh:"什么时候抽最过瘾？",zht:"什麼時候抽最過癮？",pt:"Quando sabe melhor o cigarro?",de:"Wann schmeckt die Zigarette am besten?",it:"Quando la sigaretta è più buona?"},
+ h:{ja:"タイミングには、その人の一日が映ります。",en:"Timing reflects the shape of one's day.",ko:"타이밍에는 그 사람의 하루가 비칩니다.",es:"El momento refleja la forma del día.",fr:"Le moment reflète la forme de la journée.",zh:"时机能映出一个人的一天。",zht:"時機能映出一個人的一天。",pt:"O momento reflete a forma do dia.",de:"Der Moment spiegelt den Tagesablauf.",it:"Il momento riflette la forma della giornata."},
+ opts:[
+  {t:{ja:"食後の一服",en:"After a meal",ko:"식후의 한 대",es:"Después de comer",fr:"Après le repas",zh:"饭后一支",zht:"飯後一支",pt:"Depois da refeição",de:"Nach dem Essen",it:"Dopo il pasto"},aff:{tar:{t3:1.2}}},
+  {t:{ja:"コーヒーと一緒に",en:"With coffee",ko:"커피와 함께",es:"Con el café",fr:"Avec le café",zh:"配咖啡",zht:"配咖啡",pt:"Com café",de:"Zum Kaffee",it:"Con il caffè"},aff:{tar:{t2:1.15,t3:1.15}}},
+  {t:{ja:"お酒の席で",en:"With a drink, in company",ko:"술자리에서",es:"Con una copa, en compañía",fr:"Avec un verre, en compagnie",zh:"喝酒时",zht:"喝酒時",pt:"Com uma bebida, em companhia",de:"Zum Drink, in Gesellschaft",it:"Con un drink, in compagnia"},aff:{tar:{t3:1.2,t4:1.15},form3:{cig:1.2}}},
+  {t:{ja:"仕事の区切り",en:"At a break in work",ko:"일의 매듭에서",es:"En una pausa del trabajo",fr:"À une pause du travail",zh:"工作间隙",zht:"工作間隙",pt:"Numa pausa do trabalho",de:"In einer Arbeitspause",it:"In una pausa di lavoro"},aff:{maker:{jt:1.1}}},
+  {t:{ja:"起きてすぐ",en:"First thing in the morning",ko:"일어나자마자",es:"Nada más despertar",fr:"Dès le réveil",zh:"起床第一支",zht:"起床第一支",pt:"Logo ao acordar",de:"Gleich nach dem Aufwachen",it:"Appena sveglio"},aff:{tar:{t4:1.2,t3:1.1}}}
+ ]},
+{cat:"pack",
+ q:{ja:"パック（箱）の扱いは、どれに近いですか。",en:"How do you treat the pack itself?",ko:"팩(갑) 취급은 어느 쪽에 가깝습니까?",es:"¿Cómo trata el paquete en sí?",fr:"Comment traitez-vous le paquet lui-même ?",zh:"您对烟盒的态度更接近哪种？",zht:"您對菸盒的態度更接近哪種？",pt:"Como trata o próprio maço?",de:"Wie behandeln Sie die Packung selbst?",it:"Come tratta il pacchetto stesso?"},
+ h:{ja:"箱の扱いに、持ち主の性格が出ます。",en:"The pack shows its owner's character.",ko:"갑 취급에 주인의 성격이 드러납니다.",es:"El paquete muestra el carácter de su dueño.",fr:"Le paquet montre le caractère de son propriétaire.",zh:"从烟盒能看出主人的性格。",zht:"從菸盒能看出主人的性格。",pt:"O maço mostra o caráter do dono.",de:"Die Packung zeigt den Charakter ihres Besitzers.",it:"Il pacchetto mostra il carattere del proprietario."},
+ opts:[
+  {t:{ja:"開けたら最後まで丁寧に扱う",en:"Kept neat to the very last one",ko:"열면 마지막까지 정성껏",es:"Cuidado con esmero hasta el último",fr:"Soigné jusqu'au dernier",zh:"开盒后一直小心使用",zht:"開盒後一直小心使用",pt:"Cuidado até ao último",de:"Bis zur letzten sorgfältig behandelt",it:"Curato fino all'ultima"},aff:{price:{p3:1.15}}},
+  {t:{ja:"ポケットの中で少し潰れている",en:"Slightly crushed in my pocket",ko:"주머니 속에서 조금 찌그러져 있다",es:"Un poco aplastado en el bolsillo",fr:"Un peu écrasé dans ma poche",zh:"在口袋里有点压扁",zht:"在口袋裡有點壓扁",pt:"Um pouco amassado no bolso",de:"In der Tasche leicht zerdrückt",it:"Un po' schiacciato in tasca"},aff:{price:{p1:1.15}}},
+  {t:{ja:"ケースやカバーに入れている",en:"Kept in a case or cover",ko:"케이스나 커버에 넣어 둔다",es:"Guardado en una funda o estuche",fr:"Rangé dans un étui",zh:"放在烟盒套里",zht:"放在菸盒套裡",pt:"Guardado num estojo",de:"In einem Etui aufbewahrt",it:"Tenuto in un astuccio"},aff:{maker:{bat:1.15},price:{p3:1.1}}},
+  {t:{ja:"デバイスは専用ケースで持ち歩く",en:"The device travels in its own case",ko:"기기는 전용 케이스로 들고 다닌다",es:"El dispositivo viaja en su propio estuche",fr:"L'appareil voyage dans son étui",zh:"设备放在专用盒里携带",zht:"設備放在專用盒裡攜帶",pt:"O dispositivo viaja no seu estojo",de:"Das Gerät reist in seinem eigenen Etui",it:"Il dispositivo viaggia nel suo astuccio"},aff:{form3:{heat:1.8}}},
+  {t:"gEither",aff:{}}
+ ]},
+{cat:"mood",
+ q:{ja:"一服に求めるものは、何ですか。",en:"What do you ask of a smoke?",ko:"한 대에 바라는 것은 무엇입니까?",es:"¿Qué le pide a un cigarrillo?",fr:"Qu'attendez-vous d'une cigarette ?",zh:"您希望从一支烟中得到什么？",zht:"您希望從一支菸中得到什麼？",pt:"O que pede a um cigarro?",de:"Was erwarten Sie von einer Zigarette?",it:"Cosa chiede a una sigaretta?"},
+ h:{ja:"最後に、気分の置きどころを聞きます。",en:"Finally, where the mood settles.",ko:"마지막으로, 기분이 머무는 곳을 묻습니다.",es:"Por último, dónde se asienta el ánimo.",fr:"Enfin, là où l'humeur se pose.",zh:"最后，问问心情的落点。",zht:"最後，問問心情的落點。",pt:"Por fim, onde o ânimo se instala.",de:"Zuletzt: wo die Stimmung landet.",it:"Infine, dove si posa l'umore."},
+ opts:[
+  {t:{ja:"気持ちの切り替え",en:"A switch of mood",ko:"기분 전환",es:"Un cambio de ánimo",fr:"Un changement d'humeur",zh:"转换心情",zht:"轉換心情",pt:"Uma mudança de ânimo",de:"Ein Stimmungswechsel",it:"Un cambio d'umore"},aff:{}},
+  {t:{ja:"考えごとをする時間",en:"Time to think",ko:"생각할 시간",es:"Tiempo para pensar",fr:"Le temps de réfléchir",zh:"思考的时间",zht:"思考的時間",pt:"Tempo para pensar",de:"Zeit zum Nachdenken",it:"Tempo per pensare"},aff:{tar:{t3:1.1}}},
+  {t:{ja:"ほっとする休息",en:"A breath of rest",ko:"한숨 돌리는 휴식",es:"Un respiro de descanso",fr:"Un souffle de repos",zh:"放松的休息",zht:"放鬆的休息",pt:"Um fôlego de descanso",de:"Ein Atemzug Ruhe",it:"Un respiro di riposo"},aff:{tar:{t1:1.15,t2:1.1}}},
+  {t:{ja:"集中のリセット",en:"A reset of focus",ko:"집중의 리셋",es:"Un reinicio de la concentración",fr:"Une remise à zéro de l'attention",zh:"重置专注力",zht:"重置專注力",pt:"Um reinício do foco",de:"Ein Neustart der Konzentration",it:"Un reset della concentrazione"},aff:{menthol:{yes:1.25}}},
+  {t:"gEither",aff:{}}
+ ]}
+];
+HQ = HQ.concat(HQ2);
+/* Confirmation questions — direct checks against real atlas data. */
+var CQ = [
+{axis:"form3",
+ q:{ja:"ここからは確認です。形態はどれですか。",en:"Now the checks. What form is it?",ko:"지금부터 확인입니다. 형태는 무엇입니까?",es:"Ahora, las comprobaciones. ¿Qué forma es?",fr:"Place aux vérifications. Quelle forme est-ce ?",zh:"接下来是确认。形态是哪种？",zht:"接下來是確認。形態是哪種？",pt:"Agora, as verificações. Que forma é?",de:"Nun die Prüfungen. Welche Form ist es?",it:"Ora le verifiche. Che forma è?"},
+ h:{ja:"製品の特徴を、少しだけ直接聞きます。",en:"A few direct questions about the product itself.",ko:"제품의 특징을 조금만 직접 묻습니다.",es:"Algunas preguntas directas sobre el producto.",fr:"Quelques questions directes sur le produit.",zh:"直接询问少量产品特征。",zht:"直接詢問少量產品特徵。",pt:"Algumas perguntas diretas sobre o produto.",de:"Wenige direkte Fragen zum Produkt.",it:"Poche domande dirette sul prodotto."},
+ opts:[
+  {v:"cig",t:{ja:"紙巻",en:"Cigarettes",ko:"종이담배",es:"Cigarrillos",fr:"Cigarettes",zh:"卷烟",zht:"捲菸",pt:"Cigarros",de:"Zigaretten",it:"Sigarette"}},
+  {v:"heat",t:{ja:"加熱式",en:"Heated",ko:"가열식",es:"Calentado",fr:"Chauffé",zh:"加热式",zht:"加熱式",pt:"Aquecido",de:"Erhitzt",it:"Riscaldato"}},
+  {v:"other",t:{ja:"その他（手巻き・葉巻・パイプなど）",en:"Other (roll-your-own, cigars, pipe…)",ko:"기타 (수제·시가·파이프 등)",es:"Otro (de liar, puros, pipa…)",fr:"Autre (à rouler, cigares, pipe…)",zh:"其他（手卷、雪茄、烟斗等）",zht:"其他（手捲、雪茄、菸斗等）",pt:"Outro (de enrolar, charutos, cachimbo…)",de:"Andere (Selbstdrehen, Zigarren, Pfeife …)",it:"Altro (da arrotolare, sigari, pipa…)"}},
+  {v:"dk",t:"gDontKnow"}
+ ]},
+{axis:"tar",
+ q:{ja:"タール値の感覚は、どれに近いですか。",en:"What is the tar level, roughly?",ko:"타르 수치는 대략 어느 정도입니까?",es:"¿Cuál es el nivel de alquitrán, aproximadamente?",fr:"Quel est le taux de goudron, à peu près ?",zh:"焦油值大约是多少？",zht:"焦油值大約是多少？",pt:"Qual é o nível de alcatrão, aproximadamente?",de:"Wie hoch ist der Teerwert, ungefähr?",it:"Qual è il livello di catrame, all'incirca?"},
+ h:{ja:"公表値のある銘柄は、ここで大きく絞れます。",en:"For brands with published values, this narrows things a lot.",ko:"공표값이 있는 브랜드는 여기서 크게 좁혀집니다.",es:"Para las marcas con valores publicados, esto reduce mucho el campo.",fr:"Pour les marques aux valeurs publiées, cela réduit beaucoup le champ.",zh:"对于有公表值的品牌，这一步能大幅缩小范围。",zht:"對於有公表值的品牌，這一步能大幅縮小範圍。",pt:"Para marcas com valores publicados, isto reduz muito o campo.",de:"Bei Marken mit veröffentlichten Werten engt das stark ein.",it:"Per le marche con valori pubblicati, questo restringe molto il campo."},
+ opts:[
+  {v:"t1",t:{ja:"1〜3mg程度",en:"About 1–3 mg",ko:"1~3mg 정도",es:"Unos 1–3 mg",fr:"Environ 1 à 3 mg",zh:"约1–3mg",zht:"約1–3mg",pt:"Cerca de 1–3 mg",de:"Etwa 1–3 mg",it:"Circa 1–3 mg"}},
+  {v:"t2",t:{ja:"4〜7mg程度",en:"About 4–7 mg",ko:"4~7mg 정도",es:"Unos 4–7 mg",fr:"Environ 4 à 7 mg",zh:"约4–7mg",zht:"約4–7mg",pt:"Cerca de 4–7 mg",de:"Etwa 4–7 mg",it:"Circa 4–7 mg"}},
+  {v:"t3",t:{ja:"8〜12mg程度",en:"About 8–12 mg",ko:"8~12mg 정도",es:"Unos 8–12 mg",fr:"Environ 8 à 12 mg",zh:"约8–12mg",zht:"約8–12mg",pt:"Cerca de 8–12 mg",de:"Etwa 8–12 mg",it:"Circa 8–12 mg"}},
+  {v:"t4",t:{ja:"13mg以上",en:"13 mg or more",ko:"13mg 이상",es:"13 mg o más",fr:"13 mg ou plus",zh:"13mg以上",zht:"13mg以上",pt:"13 mg ou mais",de:"13 mg oder mehr",it:"13 mg o più"}},
+  {v:"tn",t:{ja:"公表値なし（加熱式など）",en:"No published value (heated, etc.)",ko:"공표값 없음 (가열식 등)",es:"Sin valor publicado (calentado, etc.)",fr:"Pas de valeur publiée (chauffé, etc.)",zh:"无公表值（加热式等）",zht:"無公表值（加熱式等）",pt:"Sem valor publicado (aquecido, etc.)",de:"Kein veröffentlichter Wert (erhitzt usw.)",it:"Nessun valore pubblicato (riscaldato, ecc.)"}},
+  {v:"dk",t:"gDontKnow"}
+ ]},
+{axis:"menthol",
+ q:{ja:"メンソールは入っていますか。",en:"Does it contain menthol?",ko:"멘솔이 들어 있습니까?",es:"¿Contiene mentol?",fr:"Contient-il du menthol ?",zh:"含有薄荷醇吗？",zht:"含有薄荷醇嗎？",pt:"Contém mentol?",de:"Enthält sie Menthol?",it:"Contiene mentolo?"},
+ h:{ja:"清涼感の有無は、大きな分かれ道です。",en:"With or without the cool — a big fork in the road.",ko:"청량감의 유무는 큰 갈림길입니다.",es:"Con o sin frescor: una gran bifurcación.",fr:"Avec ou sans fraîcheur : un grand carrefour.",zh:"有无清凉感是一个大分岔口。",zht:"有無清涼感是一個大分岔口。",pt:"Com ou sem frescor — uma grande bifurcação.",de:"Mit oder ohne Kühle — eine große Weggabelung.",it:"Con o senza freschezza: un grande bivio."},
+ opts:[
+  {v:"yes",t:{ja:"入っている",en:"Yes, it does",ko:"들어 있다",es:"Sí, contiene",fr:"Oui",zh:"含有",zht:"含有",pt:"Sim, contém",de:"Ja",it:"Sì"}},
+  {v:"no",t:{ja:"入っていない",en:"No, it doesn't",ko:"들어 있지 않다",es:"No contiene",fr:"Non",zh:"不含",zht:"不含",pt:"Não contém",de:"Nein",it:"No"}},
+  {v:"dk",t:"gDontKnow"}
+ ]},
+{axis:"cap",
+ q:{ja:"潰すと香りが変わるカプセルは入っていますか。",en:"Does it have a crushable capsule that changes the flavour?",ko:"으깨면 향이 바뀌는 캡슐이 들어 있습니까?",es:"¿Tiene una cápsula que al romperse cambia el sabor?",fr:"A-t-il une capsule à écraser qui change l'arôme ?",zh:"有捏破后改变香味的胶囊吗？",zht:"有捏破後改變香味的膠囊嗎？",pt:"Tem uma cápsula que, ao partir, muda o aroma?",de:"Hat sie eine zerdrückbare Kapsel, die das Aroma ändert?",it:"Ha una capsula da schiacciare che cambia l'aroma?"},
+ h:{ja:"フィルターの中の小さな仕掛けです。",en:"A small device inside the filter.",ko:"필터 속의 작은 장치입니다.",es:"Un pequeño dispositivo dentro del filtro.",fr:"Un petit dispositif dans le filtre.",zh:"是过滤嘴里的小装置。",zht:"是濾嘴裡的小裝置。",pt:"Um pequeno dispositivo dentro do filtro.",de:"Eine kleine Vorrichtung im Filter.",it:"Un piccolo dispositivo nel filtro."},
+ opts:[
+  {v:"yes",t:{ja:"入っている",en:"Yes",ko:"들어 있다",es:"Sí",fr:"Oui",zh:"有",zht:"有",pt:"Sim",de:"Ja",it:"Sì"}},
+  {v:"no",t:{ja:"入っていない",en:"No",ko:"들어 있지 않다",es:"No",fr:"Non",zh:"没有",zht:"沒有",pt:"Não",de:"Nein",it:"No"}},
+  {v:"dk",t:"gDontKnow"}
+ ]},
+{axis:"price",
+ q:{ja:"日本の店頭価格の感覚は、どれに近いですか。",en:"In Japan, what does a pack cost, roughly?",ko:"일본에서 한 갑 가격은 대략 얼마입니까?",es:"En Japón, ¿cuánto cuesta un paquete, aproximadamente?",fr:"Au Japon, combien coûte un paquet, à peu près ?",zh:"在日本，一盒大约多少钱？",zht:"在日本，一盒大約多少錢？",pt:"No Japão, quanto custa um maço, aproximadamente?",de:"Was kostet eine Packung in Japan, ungefähr?",it:"In Giappone, quanto costa un pacchetto, all'incirca?"},
+ h:{ja:"価格は図鑑に記録された公表値と照合します。",en:"Price is checked against the published values recorded in the atlas.",ko:"가격은 도감에 기록된 공표값과 대조합니다.",es:"El precio se contrasta con los valores publicados registrados en el atlas.",fr:"Le prix est comparé aux valeurs publiées enregistrées dans l'atlas.",zh:"价格将与图鉴中记录的公表值进行对照。",zht:"價格將與圖鑑中記錄的公表值進行對照。",pt:"O preço é conferido com os valores publicados registados no atlas.",de:"Der Preis wird mit den im Atlas verzeichneten veröffentlichten Werten abgeglichen.",it:"Il prezzo è confrontato con i valori pubblicati registrati nell'atlante."},
+ opts:[
+  {v:"p1",t:{ja:"¥560未満",en:"Under ¥560",ko:"¥560 미만",es:"Menos de ¥560",fr:"Moins de ¥560",zh:"不到¥560",zht:"不到¥560",pt:"Menos de ¥560",de:"Unter ¥560",it:"Meno di ¥560"}},
+  {v:"p2",t:{ja:"¥560〜620くらい",en:"About ¥560–620",ko:"¥560~620 정도",es:"Unos ¥560–620",fr:"Environ ¥560–620",zh:"约¥560–620",zht:"約¥560–620",pt:"Cerca de ¥560–620",de:"Etwa ¥560–620",it:"Circa ¥560–620"}},
+  {v:"p3",t:{ja:"¥620より高い",en:"More than ¥620",ko:"¥620보다 비싸다",es:"Más de ¥620",fr:"Plus de ¥620",zh:"高于¥620",zht:"高於¥620",pt:"Mais de ¥620",de:"Mehr als ¥620",it:"Più di ¥620"}},
+  {v:"pn",t:{ja:"日本では買えない／売っていない",en:"Not sold / not bought in Japan",ko:"일본에서는 살 수 없다·팔지 않는다",es:"No se vende / no lo compro en Japón",fr:"Non vendu / pas acheté au Japon",zh:"在日本买不到／没有卖",zht:"在日本買不到／沒有賣",pt:"Não se vende / não compro no Japão",de:"In Japan nicht erhältlich",it:"Non venduto / non acquistato in Giappone"}},
+  {v:"dk",t:"gDontKnow"}
+ ]},
+{axis:"market",
+ q:{ja:"主に買うのは、どこですか。",en:"Where do you mainly buy it?",ko:"주로 어디에서 삽니까?",es:"¿Dónde lo compra principalmente?",fr:"Où l'achetez-vous principalement ?",zh:"您主要在哪里买？",zht:"您主要在哪裡買？",pt:"Onde compra principalmente?",de:"Wo kaufen Sie hauptsächlich?",it:"Dove lo compra principalmente?"},
+ h:{ja:"販売国の記録と照合します。",en:"Checked against the recorded countries of sale.",ko:"판매국 기록과 대조합니다.",es:"Se contrasta con los países de venta registrados.",fr:"Comparé aux pays de vente enregistrés.",zh:"将与销售国家的记录进行对照。",zht:"將與銷售國家的記錄進行對照。",pt:"Conferido com os países de venda registados.",de:"Abgeglichen mit den verzeichneten Verkaufsländern.",it:"Confrontato con i paesi di vendita registrati."},
+ opts:[
+  {v:"jp",t:{ja:"日本のコンビニやタバコ屋",en:"Japanese convenience stores / tobacco shops",ko:"일본의 편의점이나 담배 가게",es:"Tiendas de conveniencia o estancos de Japón",fr:"Supérettes ou bureaux de tabac au Japon",zh:"日本的便利店或烟店",zht:"日本的便利店或菸店",pt:"Lojas de conveniência ou tabacarias no Japão",de:"Japanische Convenience Stores / Tabakläden",it:"Minimarket o tabaccai in Giappone"}},
+  {v:"nonjp",t:{ja:"海外や免税店",en:"Abroad, or duty-free",ko:"해외나 면세점",es:"En el extranjero o en duty-free",fr:"À l'étranger ou en duty-free",zh:"海外或免税店",zht:"海外或免稅店",pt:"No estrangeiro ou em duty-free",de:"Im Ausland oder Duty-free",it:"All'estero o in duty-free"}},
+  {v:"dk",t:"gDontKnow"}
+ ]},
+{axis:"maker",
+ q:{ja:"メーカーの系統は、どれですか。",en:"Which maker family is it?",ko:"제조사의 계통은 어느 쪽입니까?",es:"¿De qué grupo de fabricantes es?",fr:"De quel groupe de fabricants s'agit-il ?",zh:"属于哪个制造商体系？",zht:"屬於哪個製造商體系？",pt:"De que grupo de fabricantes é?",de:"Zu welcher Herstellergruppe gehört sie?",it:"Di quale gruppo di produttori è?"},
+ h:{ja:"分からなければ、分からないで構いません。",en:"If you don't know, 'don't know' is fine.",ko:"모르면 모른다고 해도 괜찮습니다.",es:"Si no lo sabe, no pasa nada.",fr:"Si vous ne savez pas, ce n'est pas grave.",zh:"不知道也没关系。",zht:"不知道也沒關係。",pt:"Se não souber, não há problema.",de:"Wenn Sie es nicht wissen, ist das in Ordnung.",it:"Se non lo sa, va bene così."},
+ opts:[
+  {v:"jt",t:{ja:"JT系",en:"JT group",ko:"JT 계열",es:"Grupo JT",fr:"Groupe JT",zh:"JT 系",zht:"JT 系",pt:"Grupo JT",de:"JT-Gruppe",it:"Gruppo JT"}},
+  {v:"pmi",t:{ja:"フィリップモリス系",en:"Philip Morris group",ko:"필립모리스 계열",es:"Grupo Philip Morris",fr:"Groupe Philip Morris",zh:"菲利普莫里斯系",zht:"菲利普莫里斯系",pt:"Grupo Philip Morris",de:"Philip-Morris-Gruppe",it:"Gruppo Philip Morris"}},
+  {v:"bat",t:{ja:"BAT系",en:"BAT group",ko:"BAT 계열",es:"Grupo BAT",fr:"Groupe BAT",zh:"BAT 系",zht:"BAT 系",pt:"Grupo BAT",de:"BAT-Gruppe",it:"Gruppo BAT"}},
+  {v:"other",t:{ja:"その他のメーカー",en:"Another maker",ko:"기타 제조사",es:"Otro fabricante",fr:"Un autre fabricant",zh:"其他制造商",zht:"其他製造商",pt:"Outro fabricante",de:"Ein anderer Hersteller",it:"Un altro produttore"}},
+  {v:"dk",t:"gDontKnow"}
+ ]}
+];
+return { STR: STR, CATS: CATS, HQ: HQ, CQ: CQ };
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+var GD=window.__GUESS_DATA__||{STR:{},CATS:{},HQ:[],CQ:[]};
+var D=window.TOBACCO||{brands:[]};
+var LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
+function gl(){try{var l=localStorage.getItem("studio-lang")||"ja";return LANGS.indexOf(l)>=0?l:"ja";}catch(e){return "ja";}}
+function T(o){if(o==null)return "";if(typeof o==="string")return GD.STR[o]?T(GD.STR[o]):o;var l=gl();return o[l]||o.en||o.ja||"";}
+function S(k){return T(GD.STR[k]);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+/* ----- record profiles, computed from the atlas's own published data ----- */
+function num(v){var m=String(v==null?"":v).replace(/,/g,"").match(/[\d.]+/);return m?parseFloat(m[0]):null;}
+function prof(b){
+  var form3=b.form==="cigarette"?"cig":(b.form==="heated"?"heat":"other");
+  var tar=null;(b.specs||[]).forEach(function(s){if(s.k==="tar"){var v=num(T(s.v));if(v!=null)tar=v;}});
+  var tarB=tar==null?"tn":(tar<=3?"t1":tar<=7?"t2":tar<=12?"t3":"t4");
+  var cap=b.capsule||{t:"unknown",n:0};
+  var nm=(b.name+" "+(b.name_ja||""));
+  var menthol=(cap.t==="menthol"||cap.t==="menthol+flavor"||/menthol|メンソール/i.test(nm))?"yes":"no";
+  var flavor=(cap.t==="flavor"||cap.t==="menthol+flavor")?"yes":"no";
+  var capY=(cap.n>0&&(cap.t==="menthol"||cap.t==="flavor"||cap.t==="menthol+flavor"))?"yes":"no";
+  var pv=null;(b.price||[]).forEach(function(p){if(p.cc==="JP"&&pv==null)pv=num(p.v);});
+  var priceB=pv==null?"pn":(pv<560?"p1":pv<=620?"p2":"p3");
+  var market=(b.countries&&b.countries.JP==="sale")?"jp":"nonjp";
+  var maker=(["jt","pmi","bat"].indexOf(b.maker_key)>=0)?b.maker_key:"other";
+  var vs=Object.keys(b.countries||{});var end=vs.length>0&&vs.every(function(k){return b.countries[k]==="end";});
+  var era=(b.status==="discontinued"||end)?"end":"live";
+  return {form3:form3,tar:tarB,menthol:menthol,flavor:flavor,cap:capY,price:priceB,market:market,maker:maker,era:era};
+}
+var RECS=D.brands.map(function(b){return {b:b,p:prof(b)};});
+var N=RECS.length;
+var AXVALS={form3:["cig","heat","other"],tar:["t1","t2","t3","t4","tn"],menthol:["yes","no"],flavor:["yes","no"],cap:["yes","no"],price:["p1","p2","p3","pn"],market:["jp","nonjp"],maker:["jt","pmi","bat","other"],era:["live","end"]};
+
+/* ----- likelihoods ----- */
+function habitP(q,oi,r){
+  var raws=[],sum=0,i;
+  for(i=0;i<q.opts.length;i++){
+    var aff=q.opts[i].aff||{},raw=1;
+    for(var ax in aff){var f=aff[ax][r.p[ax]];if(f!=null)raw*=f;}
+    raws.push(raw);sum+=raw;
+  }
+  var tot=0,out=[];
+  for(i=0;i<raws.length;i++){
+    var p=sum>0?raws[i]/sum:1/raws.length;
+    p=Math.max(p,0.02);out.push(p);tot+=p;
+  }
+  return out[oi]/tot;
+}
+function confP(q,oi,r){
+  var o=q.opts[oi];
+  var K=AXVALS[q.axis].length,PDK=0.08;
+  if(o.v==="dk")return PDK;
+  return r.p[q.axis]===o.v?(0.92*0.78):(0.92*0.22/(K-1));
+}
+function qP(q,oi,r){return q.kind==="c"?confP(q,oi,r):habitP(q,oi,r);}
+var ALLQ=[];
+GD.HQ.forEach(function(q,i){ALLQ.push({kind:"h",idx:i,cat:q.cat,q:q.q,h:q.h,opts:q.opts});});
+GD.CQ.forEach(function(q,i){ALLQ.push({kind:"c",idx:i,axis:q.axis,q:q.q,h:q.h,opts:q.opts});});
+
+/* ----- game state ----- */
+var G=null;
+function freshState(){
+  var post=[];for(var i=0;i<N;i++)post.push(1/N);
+  return {post:post,asked:[],hist:[],phase:"intro",reguess:false,cur:null};
+}
+function entropy(post){var h=0;for(var i=0;i<N;i++){if(post[i]>0)h-=post[i]*Math.log(post[i]);}return h;}
+function topList(post,n){
+  var idx=RECS.map(function(_,i){return i;});
+  idx.sort(function(a,b){return post[b]-post[a];});
+  return idx.slice(0,n).map(function(i){return {i:i,w:post[i]};});
+}
+function gainOf(q,post){
+  var H=entropy(post),exp=0,oi,r;
+  for(oi=0;oi<q.opts.length;oi++){
+    var po=0;for(r=0;r<N;r++)po+=post[r]*qP(q,oi,RECS[r]);
+    if(po<=1e-9)continue;
+    var np=[],s=0;for(r=0;r<N;r++){np.push(post[r]*qP(q,oi,RECS[r])/po);s+=np[r];}
+    var h=0;for(r=0;r<N;r++){if(np[r]>0)h-=np[r]*Math.log(np[r]);}
+    exp+=po*h;
+  }
+  return H-exp;
+}
+function pickQuestion(){
+  if(!G)return null;
+  var askedKey={};G.asked.forEach(function(a){askedKey[a.kind+a.idx]=1;});
+  var askedN=G.asked.length;
+  var best=null,bestGain=0.0005,lastCat=G.asked.length?G.asked[G.asked.length-1].cat:null;
+  for(var i=0;i<ALLQ.length;i++){
+    var q=ALLQ[i];
+    if(askedKey[q.kind+q.idx])continue;
+    if(q.kind==="c"&&askedN<8)continue;             /* indirect questions first */
+    var g=gainOf(q,G.post);
+    if(q.cat&&lastCat&&q.cat===lastCat)g*=0.55;    /* avoid same category twice in a row */
+    if(g>bestGain){bestGain=g;best=q;}
+  }
+  return best;
+}
+function shouldStop(){
+  var askedN=G.asked.length;
+  if(G.reguess){
+    if(askedN>=17)return true;
+    if(G.reguessStart!=null&&askedN>=G.reguessStart+3)return true;
+    return false;
+  }
+  if(askedN>=14)return true;
+  if(askedN>=10){
+    var t=topList(G.post,1)[0];
+    if(t&&t.w>=0.45)return true;
+  }
+  return false;
+}
+function answer(oi){
+  var q=G.cur;if(!q)return;
+  G.hist.push({post:G.post.slice(),asked:G.asked.slice(),cur:q,phase:G.phase});
+  var po=0,r;for(r=0;r<N;r++)po+=G.post[r]*qP(q,oi,RECS[r]);
+  po=Math.max(po,1e-12);
+  var np=[],lr=[];
+  for(r=0;r<N;r++){
+    np.push(G.post[r]*qP(q,oi,RECS[r])/po);
+    lr.push(Math.log(Math.max(qP(q,oi,RECS[r]),1e-9))-Math.log(po));
+  }
+  G.asked.push({kind:q.kind,idx:q.idx,cat:q.cat||null,oi:oi,q:q,contrib:lr});
+  G.post=np;
+  advance();
+}
+function advance(){
+  var nxt=shouldStop()?null:pickQuestion();
+  if(!nxt){
+    G.phase=G.reguess?"guess2":"guess1";G.cur=null;
+  }else{
+    G.cur=nxt;G.phase="ask";
+  }
+  render();
+}
+function undo(){
+  var h=G.hist.pop();if(!h)return;
+  G.post=h.post;G.asked=h.asked;G.cur=h.cur;G.phase="ask";
+  render();
+}
+function topContribs(recIdx,k){
+  var rows=[];
+  G.asked.forEach(function(a){rows.push({a:a,v:a.contrib[recIdx]});});
+  rows.sort(function(x,y){return y.v-x.v;});
+  return rows.filter(function(x){return x.v>0.05;}).slice(0,k);
+}
+
+/* ----- small display helpers (mirroring the atlas's own conventions) ----- */
+function brandSub(b){var l=gl();var n=b.names&&b.names[l];if(n&&n!==b.name)return n;if(l==="ja"&&b.name_ja)return b.name_ja;return "";}
+function specLine(b){
+  var parts=[];(b.specs||[]).forEach(function(s){
+    var v=T(s.v);if(!v||v.length>28)return;
+    if(s.k==="tar")parts.push("T"+v);else if(s.k==="nicotine")parts.push("N"+v);else parts.push(v);
+  });
+  return parts.slice(0,2).join(" · ");
+}
+function famName(b){
+  if(!b.family)return "";
+  var head=D.brands.filter(function(x){return x.id===b.family;})[0];
+  return head?head.name:"";
+}
+function imgHTML(b,cls){
+  if(b.img&&b.img.status==="found"&&b.img.file)return '<img src="'+esc(b.img.file)+'" alt="'+esc(b.name||"")+'" loading="lazy">';
+  return '<span class="gplate">'+esc(b.name||"")+'</span>';
+}
+function candBtn(t,rank,mode){
+  var b=t.b||RECS[t.i].b;
+  var sub=brandSub(b),fam=famName(b),sp=specLine(b);
+  var attr=mode==="pick"?('data-gpick="'+esc(b.id)+'"'):('data-open="'+esc(b.id)+'"');
+  return '<button class="gcand-btn" '+attr+'>'
+    +'<span class="im">'+imgHTML(b)+'</span>'
+    +'<span><span class="cnm">'+esc(b.name||"")+'</span>'
+    +(sub?'<span class="csub">'+esc(sub)+'</span>':"")
+    +(fam?'<span class="csub">'+esc(S("gFamLine"))+': '+esc(fam)+'</span>':"")
+    +(sp?'<span class="csub">'+esc(sp)+'</span>':"")
+    +'</span><span class="crank">No.'+(rank+1)+'</span></button>';
+}
+function heroHTML(b){
+  var sub=brandSub(b),fam=famName(b),sp=specLine(b);
+  return '<div class="ghero"><span class="im">'+imgHTML(b)+'</span><span>'
+    +'<span class="gnm">'+esc(b.name||"")+'</span>'
+    +(sub?'<span class="gsub" style="display:block">'+esc(sub)+'</span>':"")
+    +(fam?'<span class="gsub" style="display:block">'+esc(S("gFamLine"))+': '+esc(fam)+'</span>':"")
+    +(sp?'<span class="gspec" style="display:block">'+esc(sp)+'</span>':"")
+    +'</span></div>';
+}
+function whyHTML(recIdx){
+  var rows=topContribs(recIdx,3);
+  if(!rows.length)return "";
+  var lis=rows.map(function(x){
+    var q=x.a.q,opt=q.opts[x.a.oi];
+    return '<li><b>'+esc(S("gBecause"))+'</b>：'+esc(T(opt.t))+'</li>';
+  }).join("");
+  return '<div class="gwhy"><h4>'+esc(S("gWhy"))+'</h4><ul>'+lis+'</ul></div>';
+}
+function tendencyHTML(recIdx){
+  var rows=topContribs(recIdx,3);
+  if(!rows.length)return "";
+  var lis=rows.map(function(x){return '<li>'+esc(T(x.a.q.opts[x.a.oi].t))+'</li>';}).join("");
+  return '<div class="gtend"><h4>'+esc(S("gTendency"))+'</h4><ul>'+lis+'</ul><p>'+esc(S("gTendencyNote"))+'</p></div>';
+}
+
+/* ----- screens ----- */
+var root=null;
+function render(){
+  if(!root)root=document.getElementById("guessRoot");
+  if(!root)return;
+  if(!G)G=freshState();
+  if(G.phase==="intro")renderIntro();
+  else if(G.phase==="ask")renderQ();
+  else if(G.phase==="guess1"||G.phase==="guess2")renderGuess();
+  else if(G.phase==="hit")renderHit();
+  else if(G.phase==="fallback")renderFallback();
+}
+function renderIntro(){
+  root.innerHTML='<div class="gwrap"><div class="gpanel">'
+    +'<div class="gkick">BRAND DEDUCTION</div>'
+    +'<h2 class="gtitle">'+esc(S("gTitle"))+'</h2>'
+    +'<p class="glead">'+esc(S("gLead"))+'</p>'
+    +'<ul class="ghow"><li>'+esc(S("gHow1"))+'</li><li>'+esc(S("gHow2"))+'</li><li>'+esc(S("gHow3"))+'</li></ul>'
+    +'<div class="gbtnrow"><button class="gbtn" id="gStartBtn">'+esc(S("gStart"))+'</button></div>'
+    +'<details class="gdisc"><summary>'+esc(S("gDiscT"))+'<span class="pl">+</span></summary><p>'+esc(S("gDisc"))+'</p></details>'
+    +'</div></div>';
+  document.getElementById("gStartBtn").addEventListener("click",function(){
+    G=freshState();G.phase="ask";G.cur=pickQuestion();render();
+  });
+}
+function renderQ(){
+  var q=G.cur;if(!q){advance();return;}
+  var askedN=G.asked.length;
+  var eff=Math.max(1,Math.round(Math.exp(entropy(G.post))));
+  var catLabel=q.kind==="c"?S("gCatConfirm"):S("gCatHabit")+" · "+T(GD.CATS[q.cat]);
+  var opts=q.opts.map(function(o,i){
+    return '<button class="gopt" data-gopt="'+i+'">'+esc(T(o.t))+'</button>';
+  }).join("");
+  root.innerHTML='<div class="gwrap"><div class="gpanel">'
+    +'<div class="gqhead"><span class="gqno">Q'+(askedN+1)+'</span><span class="gcat">'+esc(catLabel)+'</span>'
+    +'<span class="gcand">'+esc(S("gCand")).replace("{n}",eff)+'</span></div>'
+    +'<div class="gbar"><i style="width:'+Math.min(100,Math.round(askedN/14*100))+'%"></i></div>'
+    +'<div class="gq">'+esc(T(q.q))+'</div>'
+    +'<div class="ghint">'+esc(T(q.h))+'</div>'
+    +'<div class="gopts">'+opts+'</div>'
+    +'<div class="gtools"><button class="gtool" id="gUndoBtn"'+(G.hist.length?"":" disabled")+'>'+esc(S("gUndo"))+'</button>'
+    +'<button class="gtool" id="gRestartBtn">'+esc(S("gRestart"))+'</button></div>'
+    +'</div></div>';
+  Array.prototype.forEach.call(root.querySelectorAll("[data-gopt]"),function(btn){
+    btn.addEventListener("click",function(){answer(parseInt(btn.getAttribute("data-gopt"),10));});
+  });
+  document.getElementById("gUndoBtn").addEventListener("click",undo);
+  document.getElementById("gRestartBtn").addEventListener("click",function(){G=freshState();render();});
+}
+function renderGuess(){
+  var tops=topList(G.post,5);
+  var top=tops[0],b=RECS[top.i].b;
+  var cands=tops.map(function(t,i){return candBtn({i:t.i,b:RECS[t.i].b},i,"pick");}).join("");
+  root.innerHTML='<div class="gwrap"><div class="gpanel">'
+    +'<div class="gkick">'+esc(S("gGuessKick"))+'</div>'
+    +'<h3 class="gtitle" style="font-size:clamp(24px,6vw,34px)">'+esc(S("gGuessTitle"))+'</h3>'
+    +heroHTML(b)
+    +whyHTML(top.i)
+    +'<div class="gtop5"><h4>'+esc(S("gTop5"))+'</h4><p class="ghint">'+esc(S("gTop5Note"))+'</p><div class="gcands">'+cands+'</div></div>'
+    +'<div class="gbtnrow">'
+    +(G.phase==="guess1"
+      ?'<button class="gbtn ghost" id="gNotBtn">'+esc(S("gNotHere"))+'</button>'
+      :'<button class="gbtn ghost" id="gFallBtn">'+esc(S("gNotHere"))+'</button>')
+    +'<button class="gbtn ghost" id="gRestartBtn2">'+esc(S("gRestart"))+'</button></div>'
+    +'</div></div>';
+  Array.prototype.forEach.call(root.querySelectorAll("[data-gpick]"),function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-gpick");
+      for(var r=0;r<N;r++){if(RECS[r].b.id===id){G.hitIdx=r;break;}}
+      G.phase="hit";render();
+    });
+  });
+  var nb=document.getElementById("gNotBtn");
+  if(nb)nb.addEventListener("click",function(){
+    G.reguess=true;G.reguessStart=G.asked.length;G.phase="ask";
+    root.innerHTML='<div class="gwrap"><div class="gpanel"><p class="glead">'+esc(S("gReguessNote"))+'</p></div></div>';
+    setTimeout(function(){G.cur=pickQuestion();if(!G.cur){G.phase="guess2";}render();},RM?60:650);
+  });
+  var fb=document.getElementById("gFallBtn");
+  if(fb)fb.addEventListener("click",function(){G.phase="fallback";render();});
+  document.getElementById("gRestartBtn2").addEventListener("click",function(){G=freshState();render();});
+  /* candidate taps are handled by the atlas's own [data-open] delegation */
+}
+function renderHit(){
+  var idx=G.hitIdx!=null?G.hitIdx:topList(G.post,1)[0].i;
+  var b=RECS[idx].b;
+  root.innerHTML='<div class="gwrap"><div class="gpanel">'
+    +'<div class="gkick">'+esc(S("gGuessKick"))+'</div>'
+    +'<h3 class="gtitle" style="font-size:clamp(24px,6vw,34px)">'+esc(S("gHitTitle"))+'</h3>'
+    +heroHTML(b)
+    +whyHTML(idx)
+    +tendencyHTML(idx)
+    +'<div class="gbtnrow"><button class="gbtn" data-open="'+esc(b.id)+'">'+esc(S("gOpenRecord"))+'</button>'
+    +'<button class="gbtn ghost" id="gAgainBtn">'+esc(S("gAgain"))+'</button></div>'
+    +'</div></div>';
+  document.getElementById("gAgainBtn").addEventListener("click",function(){G=freshState();render();});
+}
+function renderFallback(){
+  var tops=topList(G.post,1);
+  var b=RECS[tops[0].i].b;
+  var fam=b.family?D.brands.filter(function(x){return x.id===b.family;})[0]:b;
+  root.innerHTML='<div class="gwrap"><div class="gpanel">'
+    +'<div class="gkick">'+esc(S("gGuessKick"))+'</div>'
+    +'<h3 class="gtitle" style="font-size:clamp(24px,6vw,34px)">'+esc(S("gFallTitle"))+'</h3>'
+    +'<p class="glead">'+esc(S("gFallText"))+'</p>'
+    +heroHTML(fam||b)
+    +'<div class="gbtnrow"><button class="gbtn" data-open="'+esc((fam||b).id)+'">'+esc(S("gOpenRecord"))+'</button>'
+    +'<button class="gbtn ghost" id="gRestartBtn3">'+esc(S("gRestart"))+'</button></div>'
+    +'<input class="gsearch" id="gSearch" type="search" placeholder="'+esc(S("gSearchPh"))+'">'
+    +'<div class="gcands" id="gSearchRes" style="margin-top:10px"></div>'
+    +'</div></div>';
+  document.getElementById("gRestartBtn3").addEventListener("click",function(){G=freshState();render();});
+  var inp=document.getElementById("gSearch");
+  inp.addEventListener("input",function(){
+    var q=inp.value.trim().toLowerCase(),box=document.getElementById("gSearchRes");
+    if(!q){box.innerHTML="";return;}
+    var hits=D.brands.filter(function(x){
+      return (x.name+" "+(x.name_ja||"")).toLowerCase().indexOf(q)>=0;
+    }).slice(0,8);
+    box.innerHTML=hits.map(function(x,i){return candBtn({b:x},i);}).join("");
+  });
+}
+
+/* ----- wiring ----- */
+function applyTabStatics(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-k-guess]"),function(el){
+    el.textContent=S(el.getAttribute("data-k-guess"));
+  });
+}
+function init(){
+  root=document.getElementById("guessRoot");
+  if(!root)return;
+  applyTabStatics();
+  if(!G)G=freshState();
+  render();
+}
+var prevApply=window.__STUDIO_APPLY_LANG__;
+window.__STUDIO_APPLY_LANG__=function(){
+  if(typeof prevApply==="function"){try{prevApply();}catch(e){}}
+  applyTabStatics();
+  render();
+};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+
 <!-- PTR-SNIPPET v1.3 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. v1.3 (2026-12-19, panel-close fix): touches starting inside an open overlay panel (#studio-acct-panel, #bgmPanel, #studio-lang-menu) are hard-excluded too, zones included — a pull that begins inside a panel must never reload the page and destroy what is being typed in it. -->
 <style>
 #ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
