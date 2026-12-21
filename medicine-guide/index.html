@@ -516,7 +516,23 @@
         .ing-card:active,.chip:active,.tab:active,.backbtn:active,.selbox:active{ transform:none; }
       }
     </style>
-  </head>
+  <style>
+/* §45 (M-01..M-12) */
+.emerg45{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1.5px solid var(--ng);border-radius:12px;padding:10px 12px;margin:10px 0;background:rgba(192,57,43,.07)}
+.emerg45-num{font-weight:800}
+.act45{border:2px solid var(--accent);font-size:1.02rem;line-height:1.6}
+.conf45{margin:6px 0 0}
+.phrase45{font-size:1.05rem;font-weight:700;margin:4px 0;line-height:1.6}
+.sf45{padding:12px 14px;margin-bottom:12px}
+.memo45-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.memo45-row b{min-width:7em;flex-shrink:0}
+.pkggrid45{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.pkgcell45{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.pkgcell45 img{width:88px;height:88px;object-fit:contain}
+.pkgcell45 .pn{font-size:.78rem;line-height:1.3}
+@media print{ body.pm45 > *:not(#memoOverlay45){display:none !important} body.pm45 #memoOverlay45{position:static !important;display:block !important;overflow:visible !important} }
+</style>
+</head>
   <body>
     <div class="wrap">
       <div class="langrow">
@@ -580,6 +596,7 @@
 
       <!-- ============ 症状チェック ============ -->
       <section class="view active" id="view-check">
+        <div id="stateFirst45"></div>
         <div class="bodyhero">
           <details class="xfold foldplain" id="bodyFold">
             <summary><span class="ftitle" data-i18n="bodyT">体の部位から探す</span><span class="selsum" id="bodySum"></span></summary>
@@ -615,6 +632,7 @@
           <p class="src" data-i18n="srcDanger">出典：NHS（英国）の救急案内、厚生労働省の救急相談案内（#7119／#8000）</p>
         </details>
 
+        <div id="emergBar45"></div>
         <h2 class="sec"><span class="n">1</span><span data-i18n="s1t">症状を選ぶ（複数OK）</span></h2>
         <input class="search" id="symSearch" type="search" data-i18n-ph="symSearchPh" placeholder="症状名で検索（例：頭痛、かぜ）" autocomplete="off" />
         <p class="hint" data-i18n="s1h">いま一番つらい症状をタップしてください。</p>
@@ -700,11 +718,13 @@
         <input class="search" id="mineSearch" type="search" data-i18n-ph="minePh" placeholder="商品名・成分名（例：タイレノール、Advil、イブプロフェン）" />
         <div class="libfilters" id="mineForms"></div>
         <div id="mineResults"></div>
+        <div id="pkgHunt45"></div>
         <details class="xfold foldplain">
           <summary><span class="ftitle" data-i18n="regListT">飲んでいる薬リスト</span><span class="selsum" id="regSum"></span></summary>
           <div class="foldbody">
             <p class="hint" data-i18n="regH">登録した成分は、症状チェックと飲み合わせチェックの両方に自動で反映されます（この画面を開いている間だけ保持されます）。</p>
             <div id="regList"></div>
+            <div id="mineSave45"></div>
           </div>
         </details>
         <div class="trustslot"></div>
@@ -737,7 +757,9 @@
       <!-- ============ 学習（§40） ============ -->
       <section class="view" id="view-study">
         <p class="hint" data-i18n="stIntro">クイズで問われる観点に沿って、成分ごとに「どう効くか・用量の数字・注意・間違えやすいポイント」をまとめた学習カードです。間違えた問題は復習リストに自動で溜まります。</p>
+        <div id="examScope45"></div>
         <div id="studyReview"></div>
+        <div id="studyExtra45"></div>
         <input class="search" id="studySearch" type="search" data-i18n-ph="stSearchPh" placeholder="成分名で検索（例：イブプロフェン）" autocomplete="off" />
         <div class="catfilter" id="studyCats" style="margin:10px 0"></div>
         <div id="studyList"></div>
@@ -818,7 +840,7 @@
        (a sessionStorage flag prevents loops) and cleans the query back
        off once current. Offline / local runs simply skip the check. */
     (function(){
-      var BUILD = "20261221-44";
+      var BUILD = "20261221-45";
       try {
         var u = new URL(window.location.href);
         if (u.searchParams.get("v") === BUILD) {
@@ -2442,7 +2464,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         if(s) (Array.isArray(LA(s.red)) ? LA(s.red) : [LA(s.red)]).forEach(function(r){ reds.push({t:r, sid:sid}); });
       });
       if(reds.length){
-        html += '<div class="alert ng"><b>'+esc(t("redT"))+'</b>'+esc(t("redB"))+'<ul>'+redsHtml(reds)+"</ul><p style='margin:6px 0 0;font-size:.8rem'>"+esc(t("redSrc"))+"</p></div>";
+        html += '<div class="alert ng"><b>'+esc(t("redT"))+'</b>'+esc(t("redB"))+'<ul>'+redsHtml(reds)+"</ul><p style='margin:6px 0 0;font-size:.8rem'>"+esc(t("redSrc"))+"</p><p style='margin:8px 0 0'><b>"+esc(L(EMERG[COUNTRY]))+"</b></p></div>";
       }
       var asks = []; state.sym.forEach(function(sid){ if(SYM_ASK[sid]) asks.push(L(SYM_ASK[sid])); }); if(asks.length) html += '<div class="alert plain"><b>'+esc(t("askT"))+'</b><ul style="margin:6px 0 0;padding-left:1.2em">'+asks.map(function(a){ return "<li>"+esc(a)+"</li>"; }).join("")+'</ul></div>';
       var guideSyms = [], drugSyms = [];
@@ -2460,6 +2482,9 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         html += '</div>';
       });
       if(guideSyms.length && !drugSyms.length){
+        html = actionHtml45("guide") + html;
+        captureMemo45([]);
+        html += memoBtnHtml45();
         html += '<div class="alert plain"><b>' + esc(t("safeNetT")) + '</b>' + esc(t("safeNetB")) + '</div>';
         box.innerHTML = html; bindDetailButtons(box); box.scrollIntoView({behavior:"smooth", block:"start"}); return;
       }
@@ -2539,6 +2564,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         if(cpl.length > 2) html += '<p class="hint" style="margin:4px 0 0">+ '+(cpl.length-2)+' '+esc(t("moreProd"))+'</p>';
         }
         html += '<p class="src" style="margin-top:8px">'+esc(t("srcT"))+'：'+esc(L(g.src))+'</p>';
+        html += confBadge45("i", g);
         html += '<button class="detail-link" type="button" data-detail="'+g.id+'">'+esc(t("detailBtn"))+'</button>';
         html += '</div>';
       }
@@ -2574,7 +2600,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
               + (x.dose ? '<div class="dose-line"><b>' + esc(t("doseLbl")) + '</b>' + esc(XS(x.dose)) + '</div>' : '')
               + ((xav && xav.p) || []).slice(0, 2).map(function(p){ return '<div class="prodline"><span class="pn">' + esc(XS(p)) + '</span></div>'; }).join("")
               + ((xav && xav.p && xav.p.length > 2) ? '<p class="hint" style="margin:4px 0 0">+ ' + (xav.p.length - 2) + ' ' + esc(t("moreProd")) + '</p>' : '')
-              + ((x.srcs && x.srcs.length) ? '<p class="src" style="margin-top:8px">' + esc(t("srcT")) + '：' + esc(XSA(x.srcs).join(JSEP())) + '</p>' : '')
+              + ((x.srcs && x.srcs.length) ? '<p class="src" style="margin-top:8px">' + esc(t("srcT")) + '：' + esc(XSA(x.srcs).join(JSEP())) + '</p>' : '') + confBadge45("x", x)
               + '<button class="detail-link" type="button" data-detail="' + x.id + '">' + esc(t("detailBtn")) + '</button></div>';
           });
         }
@@ -2587,6 +2613,9 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
           });
         }
       })();
+      html = actionHtml45(reds.length ? "red" : buyList.length ? "buy" : (rxList.length ? "rx" : "none")) + html;
+      captureMemo45(buyList.map(function(c){ return L(c.ing.name); }));
+      html += memoBtnHtml45();
       html += '<div class="alert plain"><b>'+esc(t("safeNetT"))+'</b>'+esc(t("safeNetB"))+'</div>';
       state.sym = _symBackup;
       box.innerHTML = html;
@@ -3028,6 +3057,8 @@ return out;
       h += '</table></div>';
 
       /* 11 公式文書＋信頼ブロック */
+      h += phraseHtml45(g);
+      h += '<div class="d-sec">' + confBadge45("i", g) + '</div>';
       h += '<div class="d-sec"><h3>'+esc(t("srcT"))+'</h3><p>'+esc(L(g.src))+'</p><p class="src" style="margin:0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
       h += '<p class="src" style="text-align:center;margin-top:14px">'+esc(t("signLine"))+'</p>';
@@ -3215,7 +3246,7 @@ return out;
       /* 出典 */
       h += '<div class="d-sec"><h3>'+esc(t("srcT"))+'</h3>'
         + (x.srcs && x.srcs.length ? li(XSA(x.srcs)) : '')
-        + '<p style="margin:8px 0 0"><b>'+esc(t("doseVerLbl"))+'</b>：'+xVerBadge(x.ver)+'</p>'
+        + '<p style="margin:8px 0 0"><b>'+esc(t("doseVerLbl"))+'</b>：'+xVerBadge(x.ver)+'</p>' + confBadge45("x", x)
         + '<p class="src" style="margin:6px 0 0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
       h += '<p class="src" style="text-align:center;margin-top:14px">'+esc(t("signLine"))+'</p>';
@@ -3974,7 +4005,7 @@ return out;
             h += '<div class="alert plain" style="margin-top:8px"><b>'+esc(quizState.lastOk ? qt("qzCorrect") : qt("qzWrong"))+"</b><br>"
               + '<span style="font-weight:700">' + esc(qt("qzAnsLine").replace("{c}", q.multi ? q.answer.map(function(ai){ return q.choices[ai]; }).join(JSEP()) : q.choices[q.answer])) + "</span><br>"
               + '<span style="font-weight:700;font-size:.85rem">'+esc(qt("qzExplain"))+"</span><br>" + esc(q.explain)
-              + (q.src ? "<br><span class='src'>" + esc(q.src) + "</span>" : "") + "</div>";
+              + (q.src ? "<br><span class='src'>" + esc(q.src) + "</span>" : "") + lensStory45(q) + "</div>";
             h += '<button type="button" class="chip" id="qzNext" style="margin-top:8px">'+esc(qt("qzNext"))+"</button> ";
           }
           h += '<button type="button" class="chip small" id="qzQuit" style="margin-top:8px">'+esc(qt("qzQuit"))+"</button>";
@@ -4036,7 +4067,7 @@ return out;
       if(quizState.review){
         var rvl = reviewLoad().slice();
         for(var rvi = rvl.length - 1; rvi > 0; rvi--){ var rvj = Math.floor(Math.random() * (rvi + 1)); var rvt = rvl[rvi]; rvl[rvi] = rvl[rvj]; rvl[rvj] = rvt; }
-        quizState.list = rvl.slice(0, 20); quizState.idx = 0; quizState.score = 0; quizState.answered = false; quizState.picked = -1; quizState.notice = ""; quizState.sel = []; quizState._selIdx = -1;
+        quizState.list = rvl.slice(0, 5); /* §45 M-09: short 5-question (about 5 min) review sessions */ quizState.idx = 0; quizState.score = 0; quizState.answered = false; quizState.picked = -1; quizState.notice = ""; quizState.sel = []; quizState._selIdx = -1;
         renderQuiz();
         return;
       }
@@ -6146,6 +6177,419 @@ function __rptMed(id, title){
   }
   var n=0, iv=setInterval(function(){ if(build()||++n>60){ clearInterval(iv); } },150);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ build(); });
+})();
+</script>
+
+<div class="overlay" id="memoOverlay45" role="dialog" aria-modal="true">
+  <div class="inner">
+    <div class="backbar">
+      <button class="backbtn" id="memoBack45" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+        <span>閉じる</span>
+      </button>
+    </div>
+    <div id="memoBody45"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="cta" id="memoPrint45">印刷する</button>
+      <button type="button" class="chip" id="memoShare45">共有する</button>
+      <button type="button" class="ghostbtn" id="memoClose45"><span>閉じる</span></button>
+    </div>
+  </div>
+</div>
+<script>
+/* §45 (2026-12-21, STUDIO fresh-review MEDICINE M-01..M-12):
+   M-01 emergency bar wired to the current country + offline card link
+   M-02 one "next step" action at the top of check results (via runCheck anchors)
+   M-03 3-level confidence badge (confBadge45) — tiers derive from real record
+        fields only: ING src names official labels; XING ver/doseVer flags.
+        Confirmation date = 2026-12-19, the date the detail pages already show.
+   M-04 honest exam-scope statement at the top of the study tab (wording
+        aligned with medicine-irritability/AUDIT-EXAM.md conclusions)
+   M-05 pharmacist consultation memo (no diagnosis text), print + share
+   M-06 opt-in on-device saving of "my medicines" (localStorage, never sent)
+   M-07 package-feature finder: real package photos + form filter derived
+        from real product spec strings + box-text search (no image recognition)
+   M-08 situation-first entrance (avoid-lists per situation, neonate gate kept)
+   M-09 review extras: fixed-count, weak categories, 5-question sessions
+   M-10 lens stories reused inside quiz explanations (lensStory45)
+   M-11 "how to ask at the pharmacy" phrase on ingredient details (phraseHtml45)
+   M-12 emergency.html — light static offline card (danger signs, regional
+        emergency numbers, saved consultation memo)
+   Safety gates (neonate hard gate, buy/rx/ng separation, Rx separation)
+   are untouched. */
+(function(){
+"use strict";
+var UI45 = {"actBuy":{"ja":"次にすること：薬局で薬剤師に相談のうえ、下の候補から選んでください。迷う場合や症状が強い場合は、受診も検討してください。","en":"Next step: ask a pharmacist at the pharmacy, then choose from the options below. If you are unsure or symptoms are strong, also consider seeing a doctor.","ko":"다음 단계: 약국에서 약사에게 문의한 후, 아래 옵션 중에서 선택하세요. 확실하지 않거나 증상이 심한 경우에는 의사와 상담하는 것도 고려해 보세요.","es":"Siguiente paso: consulta a un farmacéutico en la farmacia y, a continuación, elige una de las opciones que aparecen a continuación. Si tienes dudas o los síntomas son intensos, plantéate también acudir al médico.","fr":"Prochaine étape : demandez conseil à un pharmacien, puis choisissez l'une des options ci-dessous. Si vous avez des doutes ou si vos symptômes sont sévères, pensez également à consulter un médecin.","zh":"下一步：请向药房的药剂师咨询，然后从以下选项中选择。如果您不确定或症状较重，也请考虑去看医生。","zht":"下一步：請向藥房的藥劑師諮詢，然後從以下選項中選擇。如果您不確定，或症狀較為嚴重，也請考慮就醫。","pt":"Próximo passo: pergunte a um farmacêutico na farmácia e, em seguida, escolha uma das opções abaixo. Se você estiver em dúvida ou se os sintomas forem intensos, considere também consultar um médico.","de":"Nächster Schritt: Fragen Sie einen Apotheker in der Apotheke und wählen Sie dann eine der unten aufgeführten Optionen aus. Wenn Sie sich unsicher sind oder die Symptome stark ausgeprägt sind, sollten Sie auch einen Arzt aufsuchen.","it":"Prossimo passo: chiedi consiglio a un farmacista in farmacia, quindi scegli una delle opzioni riportate di seguito. Se hai dei dubbi o i sintomi sono intensi, valuta anche la possibilità di consultare un medico."},"actGuide":{"ja":"次にすること：下の案内にある相談先へ相談してください。危険サインがある場合は、すぐ受診してください。","en":"Next step: contact one of the services in the guidance below. If there are danger signs, seek care right away.","ko":"다음 단계: 아래 안내에 나와 있는 서비스 중 한 곳에 연락하십시오. 위험 징후가 보이면 즉시 치료를 받으십시오.","es":"Siguiente paso: ponte en contacto con uno de los servicios que se indican a continuación. Si hay signos de peligro, busca atención médica de inmediato.","fr":"Prochaine étape : contactez l'un des services mentionnés ci-dessous. En cas de signes de danger, consultez immédiatement un professionnel de santé.","zh":"下一步：请联系下文指南中列出的相关服务机构之一。如果出现危险征兆，请立即寻求帮助。","zht":"下一步：請聯絡下方指引中列出的其中一項服務。若出現危險徵兆，請立即尋求協助。","pt":"Próximo passo: entre em contato com um dos serviços indicados nas orientações abaixo. Se houver sinais de perigo, procure atendimento médico imediatamente.","de":"Nächster Schritt: Wenden Sie sich an eine der in der folgenden Anleitung genannten Stellen. Bei Anzeichen einer Gefahr suchen Sie bitte sofort Hilfe auf.","it":"Prossimo passo: contatta uno dei servizi indicati nelle indicazioni riportate di seguito. Se si riscontrano segnali di pericolo, rivolgiti immediatamente a un medico."},"actNone":{"ja":"次にすること：候補が見つかりませんでした。症状が続く・強い場合は、受診を検討してください。","en":"Next step: no options were found. If symptoms continue or are strong, consider seeing a doctor.","ko":"다음 단계: 해당 사항이 없습니다. 증상이 지속되거나 심한 경우, 의사와 상담하는 것을 고려해 보십시오.","es":"Siguiente paso: no se han encontrado opciones. Si los síntomas persisten o son intensos, plantéate acudir al médico.","fr":"Étape suivante : aucune option n'a été trouvée. Si les symptômes persistent ou sont sévères, pensez à consulter un médecin.","zh":"下一步：未找到相关选项。如果症状持续或较为严重，请考虑就医。","zht":"下一步：未找到任何選項。若症狀持續或相當嚴重，請考慮就醫。","pt":"Próximo passo: não foram encontradas opções. Se os sintomas persistirem ou forem intensos, considere consultar um médico.","de":"Nächster Schritt: Es wurden keine Optionen gefunden. Sollten die Symptome anhalten oder stark ausgeprägt sein, sollten Sie einen Arzt aufsuchen.","it":"Passo successivo: non sono state trovate soluzioni. Se i sintomi persistono o sono gravi, valuta la possibilità di consultare un medico."},"actRed":{"ja":"まずは受診か救急相談を検討してください。下の危険サインに当てはまる場合は、市販薬で様子を見ないでください。","en":"First, consider seeing a doctor or calling emergency advice. If any danger sign below applies, do not just wait and see with store-bought medicine.","ko":"먼저, 의사를 찾아가거나 응급 상담 전화에 문의해 보시기 바랍니다. 아래의 위험 징후 중 하나라도 해당된다면, 그냥 기다리면서 시중에서 파는 약만 복용하지 마십시오.","es":"En primer lugar, plantéate acudir al médico o llamar al servicio de asesoramiento de urgencias. Si se da alguno de los signos de peligro que se indican a continuación, no te limites a esperar a ver qué pasa tomando medicamentos de venta libre.","fr":"Commencez par envisager de consulter un médecin ou d'appeler le service de conseil d'urgence. Si l'un des signes de danger ci-dessous s'applique, ne vous contentez pas d'attendre en prenant des médicaments en vente libre.","zh":"首先，请考虑就医或拨打急救咨询热线。如果出现以下任何危险征兆，请不要仅靠市售药物观望。","zht":"首先，請考慮就醫或撥打急診諮詢專線。若出現以下任何危險徵兆，請勿僅靠市售藥物觀望。","pt":"Primeiro, considere consultar um médico ou ligar para o serviço de orientação de emergência. Se algum dos sinais de perigo listados abaixo se aplicar ao seu caso, não fique apenas esperando para ver o que acontece e tomando remédios comprados em farmácias.","de":"Ziehen Sie zunächst in Betracht, einen Arzt aufzusuchen oder die Notfallhotline anzurufen. Wenn eines der unten aufgeführten Warnzeichen zutrifft, sollten Sie nicht einfach abwarten und auf rezeptfreie Medikamente setzen.","it":"Innanzitutto, valuta la possibilità di consultare un medico o di chiamare il servizio di consulenza di emergenza. Se si verifica uno dei segnali di pericolo elencati di seguito, non limitarti ad aspettare e a ricorrere a medicinali da banco."},"actRx":{"ja":"次にすること：この条件では市販の候補がありません。受診して相談してください。","en":"Next step: there are no over-the-counter options for these conditions. Please see a doctor for advice.","ko":"다음 단계: 이러한 증상에 대해 일반의약품으로 구입할 수 있는 치료법은 없습니다. 의사와 상담하시기 바랍니다.","es":"Siguiente paso: no existen medicamentos de venta libre para estas afecciones. Acude al médico para que te aconseje.","fr":"Étape suivante : il n'existe aucun traitement en vente libre pour ces affections. Veuillez consulter un médecin pour obtenir des conseils.","zh":"下一步：针对这些症状，目前没有非处方药可供选择。请咨询医生。","zht":"下一步：針對這些病症，目前沒有非處方藥可供選擇。請諮詢醫師以獲取建議。","pt":"Próximo passo: não há opções de medicamentos de venda livre para essas condições. Consulte um médico para obter orientação.","de":"Nächster Schritt: Für diese Beschwerden gibt es keine rezeptfreien Mittel. Bitte lassen Sie sich von einem Arzt beraten.","it":"Prossimo passo: non esistono farmaci da banco per queste patologie. Si prega di consultare un medico per un consiglio."},"conf1":{"ja":"公式ラベル確認済み","en":"Verified against official labels","ko":"공식 라벨과 대조하여 확인됨","es":"Verificado según las etiquetas oficiales","fr":"Vérifié par rapport aux étiquettes officielles","zh":"已与官方标签核对","zht":"已與官方標籤進行比對","pt":"Verificado em relação aos rótulos oficiais","de":"Anhand offizieller Kennzeichnungen überprüft","it":"Conformità verificata rispetto alle etichette ufficiali"},"conf2":{"ja":"公的機関の一般情報","en":"General information from public sources","ko":"공개된 출처의 일반 정보","es":"Información general procedente de fuentes públicas","fr":"Informations générales issues de sources publiques","zh":"来自公开渠道的一般信息","zht":"來自公開來源的一般資訊","pt":"Informações gerais provenientes de fontes públicas","de":"Allgemeine Informationen aus öffentlichen Quellen","it":"Informazioni generali provenienti da fonti pubbliche"},"conf3":{"ja":"未確認","en":"Not yet verified","ko":"아직 확인되지 않음","es":"Aún no verificado","fr":"Pas encore vérifié","zh":"尚未验证","zht":"尚未經核實","pt":"Ainda não verificado","de":"Noch nicht verifiziert","it":"Non ancora verificato"},"confDate":{"ja":"確認日","en":"Checked","ko":"확인됨","es":"Marcado","fr":"Coché","zh":"已核对","zht":"已核對","pt":"Marcado","de":"Angekreuzt","it":"Contrassegnato"},"emergCardBtn":{"ja":"オフライン緊急カード","en":"Offline emergency card","ko":"오프라인 비상 카드","es":"Tarjeta de emergencia sin conexión","fr":"Fiche d'urgence hors ligne","zh":"离线应急卡","zht":"離線緊急聯絡卡","pt":"Cartão de emergência offline","de":"Offline-Notfallkarte","it":"Scheda di emergenza offline"},"emergLine":{"ja":"当てはまるサインがあれば、迷わず救急・受診へ進めます。","en":"If any sign applies, you can go straight to emergency care.","ko":"해당 증상이 하나라도 있다면, 바로 응급진료를 받으실 수 있습니다.","es":"Si se da alguno de estos síntomas, puedes acudir directamente al servicio de urgencias.","fr":"Si l'un de ces symptômes apparaît, vous pouvez vous rendre directement aux urgences.","zh":"如果出现任何相关症状，您可以直接前往急诊就诊。","zht":"若出現任何相關症狀，您可以直接前往急診就醫。","pt":"Se houver algum sinal, você pode ir diretamente ao pronto-socorro.","de":"Wenn eines dieser Anzeichen vorliegt, können Sie sich direkt in die Notaufnahme begeben.","it":"Se si manifesta uno qualsiasi di questi sintomi, puoi recarti direttamente al pronto soccorso."},"lensStoryT":{"ja":"物語で覚える","en":"Remember it as a story","ko":"이것을 하나의 이야기로 기억하세요","es":"Recuérdalo como una historia","fr":"Garde-le en mémoire comme une histoire","zh":"把它当作一个故事来记住","zht":"把它當作一個故事來記住","pt":"Lembre-se disso como uma história","de":"Behalte es als Geschichte im Gedächtnis","it":"Ricordalo come una storia"},"memoAge":{"ja":"年齢層","en":"Age group","ko":"연령대","es":"Grupo de edad","fr":"Tranche d'âge","zh":"年龄组","zht":"年齡組別","pt":"Faixa etária","de":"Altersgruppe","it":"Fascia d'età"},"memoBtn":{"ja":"薬剤師に見せる相談メモ","en":"Consultation memo to show a pharmacist","ko":"약사에게 제시할 상담 메모","es":"Nota informativa para mostrar a un farmacéutico","fr":"Note de consultation à présenter à un pharmacien","zh":"给药剂师的咨询备忘录","zht":"給藥劑師的諮詢備忘錄","pt":"Nota de consulta para ser apresentada a um farmacêutico","de":"Beratungsnotiz zur Vorlage bei einem Apotheker","it":"Nota informativa da mostrare a un farmacista"},"memoCand":{"ja":"候補として表示された成分","en":"Ingredients shown as options","ko":"선택 사항으로 표시된 재료","es":"Ingredientes que se indican como opcionales","fr":"Ingrédients proposés en option","zh":"列出的配料为可选配料","zht":"標示為「可選」的食材","pt":"Ingredientes apresentados como opções","de":"Als Optionen angegebene Zutaten","it":"Ingredienti indicati come opzionali"},"memoClose":{"ja":"閉じる","en":"Close","ko":"닫기","es":"Cerrar","fr":"Fermer","zh":"关闭","zht":"關閉","pt":"Fechar","de":"Schließen","it":"Chiudi"},"memoCond":{"ja":"状態","en":"Conditions","ko":"조건","es":"Condiciones","fr":"Conditions","zh":"条件","zht":"條件","pt":"Condições","de":"Bedingungen","it":"Condizioni"},"memoMeds":{"ja":"飲んでいる薬・登録した薬","en":"Medicines you take / registered medicines","ko":"복용 중인 의약품 / 허가된 의약품","es":"Medicamentos que toma / medicamentos autorizados","fr":"Médicaments que vous prenez / médicaments autorisés","zh":"您服用的药物 / 注册药品","zht":"您正在服用的藥物／已註冊藥物","pt":"Medicamentos que você toma / medicamentos registrados","de":"Medikamente, die Sie einnehmen / zugelassene Arzneimittel","it":"Farmaci che assumi / farmaci autorizzati"},"memoNone":{"ja":"（なし）","en":"(none)","ko":"(없음)","es":"(ninguno)","fr":"(aucun)","zh":"(无)","zht":"(無)","pt":"(nenhum)","de":"(keine)","it":"(nessuno)"},"memoNote":{"ja":"これは相談のためのメモです。診断ではありません。最終判断は薬剤師・医師に確認してください。","en":"This memo is for consultation only. It is not a diagnosis. Please confirm the final decision with a pharmacist or doctor.","ko":"이 메모는 참고용일 뿐입니다. 진단이 아닙니다. 최종 결정은 약사나 의사와 상의하여 확인해 주시기 바랍니다.","es":"Esta nota tiene carácter meramente informativo. No constituye un diagnóstico. Por favor, consulta la decisión final con un farmacéutico o un médico.","fr":"Cette note est fournie à titre indicatif uniquement. Elle ne constitue pas un diagnostic. Veuillez confirmer la décision finale auprès d'un pharmacien ou d'un médecin.","zh":"本备忘录仅供参考，并非诊断。请向药剂师或医生确认最终决定。","zht":"本備忘錄僅供參考，並非診斷。請向藥劑師或醫生確認最終決定。","pt":"Este memorando tem caráter meramente informativo. Não se trata de um diagnóstico. Por favor, confirme a decisão final com um farmacêutico ou médico.","de":"Diese Information dient lediglich zu Informationszwecken. Sie stellt keine Diagnose dar. Bitte lassen Sie die endgültige Entscheidung von einem Apotheker oder Arzt bestätigen.","it":"Il presente promemoria ha solo scopo informativo. Non costituisce una diagnosi. Si prega di confermare la decisione finale con un farmacista o un medico."},"memoPrint":{"ja":"印刷する","en":"Print","ko":"인쇄","es":"Imprimir","fr":"Imprimer","zh":"打印","zht":"列印","pt":"Imprimir","de":"Drucken","it":"Stampa"},"memoShare":{"ja":"共有する","en":"Share","ko":"공유하기","es":"Compartir","fr":"Partager","zh":"分享","zht":"分享","pt":"Compartilhar","de":"Teilen","it":"Condividi"},"memoSym":{"ja":"症状","en":"Symptoms","ko":"증상","es":"Síntomas","fr":"Symptômes","zh":"症状","zht":"症狀","pt":"Sintomas","de":"Symptome","it":"Sintomi"},"memoT":{"ja":"相談メモ（薬剤師・医師に見せてください）","en":"Consultation memo (show this to a pharmacist or doctor)","ko":"상담 메모 (약사나 의사에게 이 내용을 보여주세요)","es":"Nota informativa (muéstrala a un farmacéutico o a un médico)","fr":"Note d'information (à présenter à un pharmacien ou à un médecin)","zh":"咨询备忘录（请将此备忘录出示给药剂师或医生）","zht":"諮詢備忘錄（請將此文件出示給藥劑師或醫生）","pt":"Nota de orientação (mostre-a a um farmacêutico ou médico)","de":"Beratungsnotiz (bitte zeigen Sie diese einem Apotheker oder Arzt)","it":"Nota informativa (da mostrare al farmacista o al medico)"},"memoWhen":{"ja":"作成","en":"Created","ko":"생성됨","es":"Creado","fr":"Créé","zh":"创建于","zht":"建立於","pt":"Criado","de":"Erstellt","it":"Creato"},"phraseNote":{"ja":"症状と成分名を現地の言葉で伝えるための短いフレーズです。医療相談の代わりにはなりません。","en":"A short phrase to say the symptom and ingredient name in the local language. It is not a substitute for medical advice.","ko":"해당 증상과 성분명을 현지 언어로 간략히 표현한 문구입니다. 이는 의학적 조언을 대신할 수 없습니다.","es":"Una breve frase para indicar el nombre del síntoma y del ingrediente en el idioma local. No sustituye al consejo médico.","fr":"Une brève phrase permettant de désigner le symptôme et le nom de l'ingrédient dans la langue locale. Elle ne remplace en aucun cas un avis médical.","zh":"用当地语言简要描述症状和成分名称。这不能替代医疗建议。","zht":"以當地語言簡要說明症狀及成分名稱的短語。此內容不能取代醫療建議。","pt":"Uma breve frase para descrever o sintoma e o nome do ingrediente no idioma local. Isso não substitui o aconselhamento médico.","de":"Ein kurzer Ausdruck, um das Symptom und den Namen des Wirkstoffs in der Landessprache zu bezeichnen. Dies ist kein Ersatz für ärztlichen Rat.","it":"Una breve frase per indicare il sintomo e il nome dell'ingrediente nella lingua locale. Non sostituisce il parere medico."},"phraseT":{"ja":"薬局での聞き方","en":"How to ask at the pharmacy","ko":"약국에서 물어보는 방법","es":"Cómo preguntar en la farmacia","fr":"Comment se renseigner à la pharmacie","zh":"如何在药房询问","zht":"如何在藥房詢問","pt":"Como pedir na farmácia","de":"So fragen Sie in der Apotheke nach","it":"Come chiedere in farmacia"},"pkgCount":{"ja":"写真のある商品：{n}件","en":"Products with photos: {n}","ko":"사진이 있는 상품: {n}","es":"Productos con fotos: {n}","fr":"Produits avec photos : {n}","zh":"带有照片的产品：{n}","zht":"附有照片的產品：{n}","pt":"Produtos com fotos: {n}","de":"Produkte mit Fotos: {n}","it":"Prodotti con foto: {n}"},"pkgFormAll":{"ja":"形：すべて","en":"Form: all","ko":"형식: 모두","es":"Formulario: todos","fr":"Formulaire : tous","zh":"表单：全部","zht":"表單：全部","pt":"Formulário: todos","de":"Formular: alle","it":"Modulo: tutti"},"pkgH":{"ja":"商品名が読めないときの手順：①下の写真一覧を眺めて、色と形が似たものを探す ②形（錠剤・液体など）で絞る ③箱の文字の一部で検索する。写真は実物のパッケージ写真です。色・形の最終確認は写真と実物を見比べてください（自動の画像判定はしていません）。","en":"When you cannot read the product name: 1) look through the photo list below for a similar colour and shape, 2) narrow by form (tablets, liquid, etc.), 3) search by part of the text on the box. Photos show the real packages. Please confirm colour and shape by comparing the photo with the real item (no automatic image recognition is used).","ko":"제품명을 확인할 수 없는 경우: 1) 아래 사진 목록에서 비슷한 색상과 모양을 찾아보세요, 2) 제형(정제, 액상 등)별로 범위를 좁혀보세요, 3) 상자에 적힌 문구의 일부를 검색해 보세요. 사진은 실제 포장 상태를 보여줍니다. 사진과 실제 상품을 비교하여 색상과 모양을 확인해 주세요(자동 이미지 인식 기능은 사용되지 않습니다).","es":"Si no puedes leer el nombre del producto: 1) busca en la lista de fotos que aparece a continuación un color y una forma similares; 2) filtra por presentación (comprimidos, líquido, etc.); 3) busca por una parte del texto que figure en la caja. Las fotos muestran los envases reales. Por favor, confirma el color y la forma comparando la foto con el artículo real (no se utiliza ningún sistema de reconocimiento automático de imágenes).","fr":"Si vous ne parvenez pas à lire le nom du produit : 1) parcourez la liste de photos ci-dessous pour trouver une couleur et une forme similaires, 2) affinez votre recherche par forme (comprimés, liquide, etc.), 3) effectuez une recherche à partir d'une partie du texte figurant sur la boîte. Les photos montrent les emballages réels. Veuillez vérifier la couleur et la forme en comparant la photo avec l'article réel (aucune reconnaissance automatique d'image n'est utilisée).","zh":"如果无法辨认产品名称：1) 请浏览下方的图片列表，寻找颜色和形状相似的产品；2) 按剂型（片剂、液体等）进行筛选；3) 根据包装盒上的部分文字进行搜索。图片展示的是真实包装。请通过对比图片与实物来确认颜色和形状（未使用自动图像识别技术）。","zht":"若無法辨識產品名稱：1) 請參閱下方的照片清單，尋找顏色和形狀相似的產品；2) 依劑型（錠劑、液體等）篩選；3) 根據包裝盒上的部分文字進行搜尋。照片顯示的是實際包裝。請將照片與實物進行比對，以確認顏色和形狀（本服務未使用自動影像辨識技術）。","pt":"Caso não consiga ler o nome do produto: 1) procure na lista de fotos abaixo por uma cor e um formato semelhantes; 2) refine a busca por forma (comprimidos, líquido etc.); 3) pesquise por parte do texto que consta na embalagem. As fotos mostram as embalagens reais. Confirme a cor e o formato comparando a foto com o item real (não é utilizado reconhecimento automático de imagem).","de":"Wenn Sie den Produktnamen nicht lesen können: 1) Suchen Sie in der untenstehenden Fotoliste nach einer ähnlichen Farbe und Form, 2) grenzen Sie die Suche nach Darreichungsform ein (Tabletten, Flüssigkeit usw.), 3) suchen Sie anhand eines Teils des Textes auf der Verpackung. Die Fotos zeigen die tatsächlichen Verpackungen. Bitte überprüfen Sie Farbe und Form, indem Sie das Foto mit dem tatsächlichen Artikel vergleichen (es wird keine automatische Bilderkennung verwendet).","it":"Se non riesci a leggere il nome del prodotto: 1) cerca nella galleria fotografica qui sotto un prodotto con colore e forma simili, 2) restringi la ricerca in base alla forma (compresse, liquido, ecc.), 3) effettua una ricerca in base a una parte del testo riportato sulla confezione. Le foto mostrano le confezioni reali. Ti preghiamo di verificare il colore e la forma confrontando la foto con l'articolo reale (non viene utilizzato alcun sistema di riconoscimento automatico delle immagini)."},"pkgSearchPh":{"ja":"箱の文字で検索（例：EVE、タイレノール）","en":"Search by text on the box (e.g. EVE, Tylenol)","ko":"상자에 있는 텍스트로 검색하기 (예: EVE, Tylenol)","es":"Busca por texto en el recuadro (p. ej., EVE, Tylenol)","fr":"Recherche par mot-clé dans le champ (par ex. EVE, Tylenol)","zh":"在框中输入关键词进行搜索（例如：EVE、泰诺）","zht":"在方框中輸入文字進行搜尋（例如：EVE、泰諾）","pt":"Pesquise pelo texto na caixa (por exemplo, EVE, Tylenol)","de":"Suche nach Text auf der Verpackung (z. B. EVE, Tylenol)","it":"Cerca inserendo il testo nella casella (ad es. EVE, Tylenol)"},"pkgT":{"ja":"パッケージの特徴から探す","en":"Find by package features","ko":"패키지 기능별 검색","es":"Buscar por características del paquete","fr":"Rechercher par fonctionnalités du pack","zh":"按软件包功能查找","zht":"依套件功能搜尋","pt":"Pesquisar por recursos do pacote","de":"Nach Paketfunktionen suchen","it":"Cerca in base alle caratteristiche del pacchetto"},"saveDel":{"ja":"保存データを消す","en":"Delete saved data","ko":"저장된 데이터 삭제","es":"Borrar los datos guardados","fr":"Supprimer les données enregistrées","zh":"删除已保存的数据","zht":"刪除已儲存的資料","pt":"Excluir dados salvos","de":"Gespeicherte Daten löschen","it":"Elimina i dati salvati"},"saveListT":{"ja":"保存中の薬","en":"Saved medicines","ko":"보관 중인 의약품","es":"Medicamentos guardados","fr":"Médicaments conservés","zh":"已保存的药品","zht":"儲存的藥物","pt":"Medicamentos guardados","de":"Aufbewahrte Medikamente","it":"Farmaci conservati"},"saveOff":{"ja":"保存していません。今の登録は、この画面を開いている間だけ保持されます。","en":"Saving is off. The current list is kept only while this page is open.","ko":"저장 기능이 꺼져 있습니다. 현재 목록은 이 페이지가 열려 있는 동안에만 유지됩니다.","es":"La función de guardado está desactivada. La lista actual solo se conserva mientras esta página esté abierta.","fr":"L'enregistrement est désactivé. La liste actuelle n'est conservée que tant que cette page est ouverte.","zh":"保存功能已关闭。当前列表仅在该页面打开时保留。","zht":"儲存功能已關閉。目前的清單僅在該頁面開啟時才會保留。","pt":"O salvamento está desativado. A lista atual é mantida apenas enquanto esta página estiver aberta.","de":"Das Speichern ist deaktiviert. Die aktuelle Liste wird nur so lange gespeichert, wie diese Seite geöffnet ist.","it":"La funzione di salvataggio è disattivata. L'elenco attuale viene conservato solo finché questa pagina rimane aperta."},"saveOn":{"ja":"保存しています。保存先はこの端末の中だけです（外部には送信されません）。","en":"Saving is on. Data is stored only on this device and is never sent anywhere.","ko":"저장 모드가 활성화되었습니다. 데이터는 이 기기에만 저장되며, 외부로 전송되지 않습니다.","es":"El modo de almacenamiento está activado. Los datos se guardan únicamente en este dispositivo y nunca se envían a ningún sitio.","fr":"L'enregistrement est activé. Les données sont stockées uniquement sur cet appareil et ne sont jamais transmises où que ce soit.","zh":"正在保存。数据仅存储在此设备上，绝不会被发送至任何地方。","zht":"儲存功能已啟用。資料僅儲存於此裝置上，絕不會傳送至任何地方。","pt":"O modo de salvamento está ativado. Os dados são armazenados apenas neste dispositivo e nunca são enviados para lugar algum.","de":"Die Speicherung ist aktiviert. Die Daten werden ausschließlich auf diesem Gerät gespeichert und niemals an einen anderen Ort übertragen.","it":"La modalità di salvataggio è attiva. I dati vengono memorizzati esclusivamente su questo dispositivo e non vengono mai inviati altrove."},"saveT":{"ja":"手元の薬をこの端末に保存する","en":"Save my medicines on this device","ko":"이 기기에 내 약 정보를 저장하기","es":"Guardar mis medicamentos en este dispositivo","fr":"Enregistrer mes médicaments sur cet appareil","zh":"将我的药品信息保存到此设备上","zht":"將我的藥物資料儲存至此裝置","pt":"Salvar meus remédios neste dispositivo","de":"Meine Medikamente auf diesem Gerät speichern","it":"Salva i miei farmaci su questo dispositivo"},"scopeB":{"ja":"対象は市販薬（OTC）成分と漢方・生薬が中心です。このページの学習カードとクイズは同じデータから作られているので、ガイド内クイズの対策にはなります。一方、本物の薬剤師国家試験の本体である処方薬の薬理、記述の正誤を選ぶ形式、症例・処方の複合問題、計算問題、物理・化学・生物・衛生・法規の条文は対象外です。そのため「国試レベル」という言葉は、ここでは「国家試験の過去問を参考にした問題（OTC・漢方中心）」という意味で使っています。実態にいちばん近いのは、登録販売者試験とOTC実務の対策です。","en":"Coverage centres on over-the-counter (OTC) ingredients and kampo / herbal medicines. The study cards and the quiz on this page are generated from the same data, so they do prepare you for this guide's own quiz. They do not cover the core of the real national pharmacist exam: prescription-drug pharmacology, true/false statement formats, case-and-prescription combined questions, calculation questions, or the physics, chemistry, biology, hygiene and law articles. Here, “national-exam level” therefore means “questions modelled on past national exam questions, centred on OTC and kampo”. The closest real-world match is preparation for the registered-seller exam and OTC practice.","ko":"이 가이드에서는 일반의약품(OTC) 성분과 한방 의약품에 중점을 둡니다. 이 페이지의 학습 카드와 퀴즈는 동일한 데이터를 바탕으로 생성되었으므로, 본 가이드에 수록된 퀴즈를 준비하는 데 도움이 됩니다. 다만, 실제 국가 약사 시험의 핵심 내용인 처방약 약리학, 진위 판단 문제, 사례와 처방이 결합된 문제, 계산 문제, 또는 물리·화학·생물·위생 및 법률 관련 문항은 다루지 않습니다. 따라서 여기에서 “국가고사 수준”이란 “과거 국가고사 문제를 모델로 한, 일반의약품 및 한방 의약품을 중심으로 한 문제”를 의미합니다. 실제 시험과 가장 유사한 것은 등록 판매자 시험 준비 및 일반의약품 실무입니다.","es":"El contenido se centra en los ingredientes de los medicamentos sin receta (OTC) y en los medicamentos kampo y a base de hierbas. Las fichas de estudio y el cuestionario de esta página se han generado a partir de los mismos datos, por lo que te preparan para el cuestionario de esta guía. No abarcan los contenidos fundamentales del examen nacional real de farmacia: farmacología de los medicamentos con receta, preguntas de tipo verdadero/falso, preguntas combinadas de casos clínicos y prescripciones, preguntas de cálculo, ni los artículos de física, química, biología, higiene y legislación. Por lo tanto, aquí «nivel de examen nacional» significa «preguntas inspiradas en preguntas de exámenes nacionales anteriores, centradas en los medicamentos de venta libre y el kampo». Lo más parecido en la práctica es la preparación para el examen de vendedor autorizado y la práctica con medicamentos de venta libre.","fr":"Le contenu porte principalement sur les principes actifs en vente libre (OTC) et les médicaments kampo / à base de plantes. Les fiches de révision et le quiz présentés sur cette page sont générés à partir des mêmes données ; ils vous préparent donc au quiz proposé dans ce guide. Ils ne couvrent pas les éléments essentiels du véritable examen national de pharmacie : la pharmacologie des médicaments sur ordonnance, les questions de type vrai/faux, les questions combinant des cas cliniques et des ordonnances, les questions de calcul, ni les articles relatifs à la physique, la chimie, la biologie, l’hygiène et le droit. Ici, « niveau de l’examen national » signifie donc « questions calquées sur des sujets d’examens nationaux antérieurs, axées sur les médicaments en vente libre et le kampo ». Dans la réalité, cela correspond le plus à la préparation à l’examen de vendeur agréé et à la pratique des médicaments en vente libre.","zh":"本指南主要涵盖非处方药（OTC）成分以及汉方药/草药。本页的学习卡片和测验均基于同一数据生成，因此确实能帮助您为本指南中的测验做好准备。但它们并未涵盖真实全国药剂师考试的核心内容：处方药药理学、是非题、病例与处方结合题、计算题，以及物理、化学、生物、卫生学和法律相关条文。因此，此处的“全国考试水平”意指“参照历年全国考试试题命题、以非处方药和汉方药为核心的题目”。最接近的实际对应是注册销售员考试的备考及非处方药实务。","zht":"本指南主要涵蓋非處方藥（OTC）成分以及漢方藥／草藥。本頁的學習卡片與測驗均基於同一數據集生成，因此確實能協助您為本指南的專屬測驗做準備。但這些內容並未涵蓋真實全國藥劑師考試的核心內容：處方藥藥理學、是非題、病例與處方結合題、計算題，以及物理、化學、生物、衛生與法律相關條文。因此，此處所指的「全國考試水準」，意指「參照歷屆全國考試題型設計、以非處方藥及漢方藥為核心的題目」。最接近的實際對應情境，是準備「註冊銷售員考試」及非處方藥實務。","pt":"O conteúdo se concentra em ingredientes de medicamentos de venda livre (OTC) e em remédios kampo/fitoterápicos. Os cartões de estudo e o questionário nesta página são gerados a partir dos mesmos dados; portanto, eles realmente preparam você para o questionário deste guia. Eles não abrangem o conteúdo essencial do exame nacional de farmacêutico: farmacologia de medicamentos de prescrição, questões do tipo verdadeiro/falso, questões combinadas de casos clínicos e prescrições, questões de cálculo, nem os artigos de física, química, biologia, higiene e legislação. Aqui, “nível do exame nacional” significa, portanto, “questões modeladas a partir de questões de exames nacionais anteriores, com foco em medicamentos de venda livre e kampo”. A correspondência mais próxima na prática é a preparação para o exame de vendedor registrado e a prática com medicamentos de venda livre.","de":"Der Schwerpunkt liegt auf rezeptfreien Wirkstoffen (OTC) sowie Kampo- und pflanzlichen Arzneimitteln. Die Lernkarten und das Quiz auf dieser Seite basieren auf denselben Daten und bereiten Sie daher auf das Quiz dieses Leitfadens vor. Sie decken jedoch nicht den Kern der tatsächlichen staatlichen Apothekerprüfung ab: Pharmakologie verschreibungspflichtiger Arzneimittel, Richtig-Falsch-Fragen, kombinierte Fall- und Verschreibungsfragen, Rechenaufgaben sowie die Themenbereiche Physik, Chemie, Biologie, Hygiene und Recht. „Niveau der staatlichen Apothekerprüfung“ bedeutet hier daher „Fragen, die sich an früheren Prüfungsfragen orientieren und sich auf rezeptfreie Arzneimittel und Kampo konzentrieren“. Am ehesten entspricht dies in der Praxis der Vorbereitung auf die Prüfung zum registrierten Verkäufer sowie der Praxis im Bereich rezeptfreier Arzneimittel.","it":"Il contenuto verte sugli ingredienti dei farmaci da banco (OTC) e sui medicinali kampo e a base di erbe. Le schede di studio e il quiz presenti in questa pagina sono generati dagli stessi dati, quindi ti preparano al quiz previsto da questa guida. Non coprono però gli argomenti fondamentali del vero esame nazionale per farmacisti: farmacologia dei farmaci soggetti a prescrizione medica, domande a risposta vero/falso, domande combinate su casi clinici e prescrizioni, domande di calcolo, né gli articoli di fisica, chimica, biologia, igiene e diritto. In questo contesto, «livello d’esame nazionale» significa quindi «domande modellate sulle domande degli esami nazionali precedenti, incentrate sui farmaci da banco e sul kampo». L’equivalente più vicino nella realtà è la preparazione all’esame per venditori autorizzati e la pratica relativa ai farmaci da banco."},"scopeT":{"ja":"この学習・クイズの対象範囲（正直な表示）","en":"What this study tab and quiz actually cover (honest scope)","ko":"이 학습 탭과 퀴즈에서 실제로 다루는 내용 (정확한 범위)","es":"Qué abarcan realmente esta pestaña de estudio y este cuestionario (alcance real)","fr":"Ce que couvrent réellement cet onglet « Étude » et ce quiz (portée réelle)","zh":"本学习标签和测验的实际涵盖内容（真实范围）","zht":"這個「學習」分頁和測驗實際涵蓋的內容（真實範圍）","pt":"O que esta aba de estudo e este questionário realmente abrangem (escopo real)","de":"Was diese Lerneinheit und dieses Quiz tatsächlich abdecken (tatsächlicher Umfang)","it":"Cosa trattano effettivamente questa scheda di studio e questo quiz (ambito effettivo)"},"sfAvoidT":{"ja":"この状態で避ける成分","en":"Ingredients to avoid in this situation","ko":"이 상황에서 피해야 할 성분","es":"Ingredientes que hay que evitar en esta situación","fr":"Ingrédients à éviter dans cette situation","zh":"这种情况下应避免的成分","zht":"此情況下應避免的成分","pt":"Ingredientes a evitar nessa situação","de":"In dieser Situation zu vermeidende Inhaltsstoffe","it":"Ingredienti da evitare in questa situazione"},"sfBreast":{"ja":"授乳中","en":"Breastfeeding","ko":"모유 수유","es":"Lactancia materna","fr":"Allaitement maternel","zh":"母乳喂养","zht":"母乳餵養","pt":"Amamentação","de":"Stillen","it":"Allattamento al seno"},"sfChild":{"ja":"小児（6〜11歳）","en":"Child (6–11 years)","ko":"아동 (6~11세)","es":"Niño (de 6 a 11 años)","fr":"Enfant (6 à 11 ans)","zh":"儿童（6–11岁）","zht":"兒童（6–11歲）","pt":"Criança (6 a 11 anos)","de":"Kind (6–11 Jahre)","it":"Bambini (6–11 anni)"},"sfConsult":{"ja":"使う前に、薬剤師または医師に相談してください。この一覧は代表例で、すべてではありません。","en":"Ask a pharmacist or doctor before use. This list shows representative examples, not everything.","ko":"사용 전에 약사나 의사에게 문의하십시오. 이 목록은 대표적인 예시일 뿐, 모든 내용을 포함하는 것은 아닙니다.","es":"Consulta a un farmacéutico o a un médico antes de utilizarlo. Esta lista recoge ejemplos representativos, no es exhaustiva.","fr":"Consultez un pharmacien ou un médecin avant utilisation. Cette liste présente des exemples représentatifs, mais n'est pas exhaustive.","zh":"使用前请咨询药师或医生。此列表仅列举了部分典型例子，并非全部。","zht":"使用前請諮詢藥劑師或醫師。此清單僅列出部分代表性例子，並非全部。","pt":"Consulte um farmacêutico ou médico antes de usar. Esta lista apresenta exemplos representativos, não uma lista completa.","de":"Fragen Sie vor der Anwendung einen Apotheker oder Arzt. Diese Liste enthält repräsentative Beispiele, ist jedoch nicht vollständig.","it":"Prima dell'uso, consultare un farmacista o un medico. Questo elenco riporta esempi rappresentativi, non è esaustivo."},"sfH":{"ja":"妊娠中・授乳中・高齢者・子どもなど、状態によっては先に「避ける成分」を知る方が安全です。状態を選ぶと、避ける成分と相談の目安が先に出ます。","en":"For pregnancy, breastfeeding, older age or childhood, it is safer to first see which ingredients to avoid. Pick a situation to see the ingredients to avoid and where to ask.","ko":"임신, 수유, 고령 또는 아동의 경우, 먼저 피해야 할 성분이 무엇인지 확인하는 것이 더 안전합니다. 해당 상황을 선택하여 피해야 할 성분과 어디에 문의해야 하는지 확인해 보세요.","es":"En caso de embarazo, lactancia, edad avanzada o infancia, es más seguro comprobar primero qué ingredientes hay que evitar. Elige una situación para ver qué ingredientes hay que evitar y a quién preguntar.","fr":"En cas de grossesse, d'allaitement, de personnes âgées ou d'enfants, il est plus prudent de commencer par vérifier quels ingrédients il faut éviter. Choisissez une situation pour connaître les ingrédients à éviter et savoir à qui vous adresser.","zh":"对于孕妇、哺乳期妇女、老年人或儿童，最好先了解应避免哪些成分。选择一种情况，查看应避免的成分以及向谁咨询。","zht":"無論是懷孕、哺乳、年長或兒童時期，先了解應避免哪些成分會比較安全。請選擇一種情況，查看應避免的成分以及該向誰諮詢。","pt":"No caso de gravidez, amamentação, terceira idade ou infância, é mais seguro verificar primeiro quais ingredientes devem ser evitados. Escolha uma situação para saber quais ingredientes devem ser evitados e a quem perguntar.","de":"Bei Schwangerschaft, Stillzeit, im höheren Alter oder im Kindesalter ist es sicherer, zunächst zu prüfen, welche Inhaltsstoffe vermieden werden sollten. Wählen Sie eine Situation aus, um zu erfahren, welche Inhaltsstoffe vermieden werden sollten und wo Sie sich erkundigen können.","it":"In caso di gravidanza, allattamento, età avanzata o infanzia, è più sicuro verificare innanzitutto quali ingredienti evitare. Scegli una situazione per scoprire quali ingredienti evitare e a chi rivolgersi."},"sfMore":{"ja":"ほか{n}件","en":"and {n} more","ko":"그리고 {n}개 더","es":"y {n} más","fr":"et {n} autres","zh":"以及另外 {n} 个","zht":"以及另外 {n} 個","pt":"e mais {n}","de":"und {n} weitere","it":"e {n} altri ancora"},"sfNeo":{"ja":"新生児（0〜27日）は市販薬を使いません。軽く見える症状でも、すぐ小児科・医療機関へ相談してください。","en":"Newborns (0–27 days) do not use over-the-counter medicines. Even mild-looking symptoms need a prompt call to a pediatrician or medical service.","ko":"신생아(생후 0~27일)에게는 일반의약품을 사용해서는 안 됩니다. 증상이 경미해 보일지라도 즉시 소아과 의사나 의료 기관에 연락해야 합니다.","es":"A los recién nacidos (0-27 días) no se les deben administrar medicamentos de venta libre. Incluso los síntomas que parezcan leves requieren llamar inmediatamente al pediatra o al servicio médico.","fr":"Les nouveau-nés (0 à 27 jours) ne doivent pas prendre de médicaments en vente libre. Même en cas de symptômes apparemment bénins, il convient de contacter sans tarder un pédiatre ou un service médical.","zh":"新生儿（0–27天）不应使用非处方药。即使症状看似轻微，也应立即联系儿科医生或医疗服务机构。","zht":"新生兒（0–27 天）請勿使用非處方藥。即使症狀看似輕微，也應立即致電小兒科醫師或醫療服務單位。","pt":"Recém-nascidos (0 a 27 dias) não devem tomar medicamentos de venda livre. Mesmo sintomas que pareçam leves exigem uma ligação imediata para um pediatra ou serviço médico.","de":"Bei Neugeborenen (0–27 Tage) dürfen keine rezeptfreien Arzneimittel angewendet werden. Selbst bei scheinbar harmlosen Symptomen sollte umgehend ein Kinderarzt oder ein medizinischer Dienst kontaktiert werden.","it":"Ai neonati (0–27 giorni) non vanno somministrati farmaci da banco. Anche in presenza di sintomi apparentemente lievi è necessario contattare immediatamente un pediatra o un servizio medico."},"sfNeonate":{"ja":"新生児（0〜27日）","en":"Newborn (0–27 days)","ko":"신생아 (0~27일)","es":"Recién nacido (0-27 días)","fr":"Nouveau-né (0 à 27 jours)","zh":"新生儿（0–27天）","zht":"新生兒（0–27 天）","pt":"Recém-nascido (0 a 27 dias)","de":"Neugeborene (0–27 Tage)","it":"Neonato (0–27 giorni)"},"sfPreg":{"ja":"妊娠中","en":"Pregnant","ko":"임신 중","es":"Embarazada","fr":"Enceinte","zh":"怀孕","zht":"懷孕","pt":"Grávida","de":"Schwanger","it":"Incinta"},"sfSenior":{"ja":"高齢者（65歳以上）","en":"Older adult (65+)","ko":"노인(65세 이상)","es":"Persona mayor (65+)","fr":"Personne âgée (65 ans et plus)","zh":"老年人（65岁及以上）","zht":"年長者（65歲以上）","pt":"Idosos (65 anos ou mais)","de":"Senioren (65+)","it":"Anziani (65+)"},"sfT":{"ja":"まず状態から探す","en":"Start from your situation","ko":"자신의 상황을 출발점으로 삼으세요","es":"Empieza por tu situación","fr":"Partez de votre situation","zh":"从你的实际情况出发","zht":"從你的現況出發","pt":"Comece pela sua situação","de":"Gehen Sie von Ihrer Situation aus","it":"Parti dalla tua situazione"},"sfUse":{"ja":"この状態で症状チェックを始める","en":"Start the symptom check with this situation","ko":"이 상황을 바탕으로 증상 확인을 시작하세요","es":"Empieza la evaluación de síntomas con esta situación","fr":"Commencez l'évaluation des symptômes par cette situation","zh":"请根据以下情况开始症状自查","zht":"請以此情況開始進行症狀檢查","pt":"Comece a verificação de sintomas com esta situação","de":"Beginnen Sie die Symptomprüfung mit dieser Situation","it":"Inizia la verifica dei sintomi con questa situazione"},"stFixed":{"ja":"これまでに直った問題：{n}件","en":"Questions fixed so far: {n}","ko":"지금까지 해결된 질문: {n}","es":"Preguntas resueltas hasta ahora: {n}","fr":"Questions résolues à ce jour : {n}","zh":"迄今已解决的问题：{n}","zht":"迄今為止已修正的問題：{n}","pt":"Questões resolvidas até agora: {n}","de":"Bisher gelöste Fragen: {n}","it":"Domande risolte finora: {n}"},"stSessNote":{"ja":"復習は1回5問（約5分）の短いセッションで出題されます。正解するとリストから外れます。","en":"Review runs in short sessions of 5 questions (about 5 minutes). Answer correctly and the question leaves the list.","ko":"복습은 5문항씩(약 5분) 짧은 세션으로 진행됩니다. 정답을 맞히면 해당 문항은 목록에서 사라집니다.","es":"El repaso se realiza en sesiones cortas de 5 preguntas (unos 5 minutos). Si respondes correctamente, la pregunta desaparece de la lista.","fr":"La révision se déroule par petites sessions de 5 questions (environ 5 minutes). Si vous répondez correctement, la question disparaît de la liste.","zh":"复习以每次5道题（约5分钟）的短时段进行。答对后，该题将从列表中移除。","zht":"複習以每次 5 題（約 5 分鐘）的短時段進行。答對後，該題目便會從清單中移除。","pt":"A revisão é feita em sessões curtas de 5 questões (cerca de 5 minutos). Se você responder corretamente, a questão sai da lista.","de":"Die Wiederholung erfolgt in kurzen Einheiten mit jeweils 5 Fragen (ca. 5 Minuten). Bei richtiger Antwort wird die Frage aus der Liste entfernt.","it":"Il ripasso si svolge in brevi sessioni da 5 domande (circa 5 minuti). Se rispondi correttamente, la domanda viene eliminata dall'elenco."},"stWeakT":{"ja":"間違いが多いカテゴリ","en":"Categories with the most mistakes","ko":"오류가 가장 많은 카테고리","es":"Categorías con más errores","fr":"Catégories comportant le plus d'erreurs","zh":"错误最多的类别","zht":"錯誤最多的類別","pt":"Categorias com mais erros","de":"Kategorien mit den meisten Fehlern","it":"Categorie con il maggior numero di errori"},"ecTitle":{"ja":"緊急カード","en":"Emergency card","ko":"비상용 카드","es":"Tarjeta de emergencia","fr":"Fiche d'urgence","zh":"紧急联系卡","zht":"緊急聯絡卡","pt":"Cartão de emergência","de":"Notfallkarte","it":"Scheda di emergenza"},"ecDangerT":{"ja":"危険サイン（1つでもあれば救急・受診へ）","en":"Danger signs (if any apply, get emergency care)","ko":"위험 징후 (해당 사항이 있으면 즉시 응급 치료를 받으십시오)","es":"Signos de peligro (si se da alguno de ellos, acude a urgencias)","fr":"Signes de danger (le cas échéant, consultez immédiatement un médecin)","zh":"危险征兆（如有以下情况，请立即就医）","zht":"危險徵兆（若出現任何相關徵兆，請立即尋求緊急醫療協助）","pt":"Sinais de perigo (caso se apliquem, procure atendimento de emergência)","de":"Warnzeichen (falls zutreffend, suchen Sie sofort einen Notarzt auf)","it":"Segnali di pericolo (se presenti, rivolgersi al pronto soccorso)"},"ecNoMemo":{"ja":"相談メモはまだ保存されていません。お薬ガイドで症状チェックをすると、ここに表示されます。","en":"No consultation memo saved yet. Run a symptom check in the medicine guide and it will appear here.","ko":"아직 저장된 상담 메모가 없습니다. 의약품 안내서에서 증상 확인을 실행하면 여기에 표시됩니다.","es":"Aún no se ha guardado ningún resumen de consulta. Realiza una búsqueda de síntomas en la guía médica y aparecerá aquí.","fr":"Aucune note de consultation n'a encore été enregistrée. Effectuez une recherche par symptôme dans le guide médical : elle apparaîtra alors ici.","zh":"尚未保存任何咨询备忘录。在用药指南中进行症状自查，结果将显示在此处。","zht":"目前尚未儲存任何諮詢備忘錄。請在藥物指南中執行症狀檢查，結果便會顯示於此處。","pt":"Ainda não há nenhum memorando de consulta salvo. Faça uma verificação de sintomas no guia de medicamentos e ele aparecerá aqui.","de":"Es wurde noch kein Konsultationsprotokoll gespeichert. Führen Sie im Arzneimittelratgeber eine Symptomprüfung durch, dann wird es hier angezeigt.","it":"Non è stato ancora salvato alcun promemoria di consultazione. Esegui una verifica dei sintomi nella guida ai farmaci e apparirà qui."},"ecBack":{"ja":"お薬ガイドを開く","en":"Open the medicine guide","ko":"약물 안내서 열기","es":"Abre la guía de medicamentos","fr":"Ouvrez la notice du médicament","zh":"打开药品说明书","zht":"開啟藥物指南","pt":"Abra o folheto informativo do medicamento","de":"Öffnen Sie die Packungsbeilage","it":"Apri il foglietto illustrativo"},"ecHint":{"ja":"このページは軽く作られています。ブックマークやホーム画面に追加しておくと、通信が悪いときにも開けます。","en":"This page is intentionally light. Bookmark it or add it to your home screen so it opens even with a poor connection.","ko":"이 페이지는 의도적으로 가볍게 제작되었습니다. 인터넷 연결 상태가 좋지 않을 때도 열 수 있도록 즐겨찾기에 추가하거나 홈 화면에 등록해 두세요.","es":"Esta página está diseñada para cargarse rápidamente. Añádela a tus favoritos o a la pantalla de inicio para que se abra incluso con una conexión lenta.","fr":"Cette page est volontairement allégée. Ajoutez-la à vos favoris ou à votre écran d'accueil pour pouvoir y accéder même avec une connexion de mauvaise qualité.","zh":"本页面刻意设计得简洁轻量。请将其添加到书签或主屏幕，这样即使在网络连接不佳的情况下也能正常打开。","zht":"本頁面刻意設計得輕量簡潔。請將其加入書籤或新增至主畫面，這樣即使網路連線不佳時也能順利開啟。","pt":"Esta página foi criada para ser leve. Salve-a nos favoritos ou adicione-a à sua tela inicial para que ela abra mesmo com uma conexão fraca.","de":"Diese Seite ist bewusst schlank gehalten. Setzen Sie ein Lesezeichen oder fügen Sie sie Ihrem Startbildschirm hinzu, damit sie auch bei einer schlechten Verbindung geöffnet wird.","it":"Questa pagina è volutamente leggera. Aggiungila ai preferiti o alla schermata iniziale, così potrai aprirla anche con una connessione lenta."}};
+function m45(k){ var o = UI45[k]; return o ? (o[LANG] || o.en || o.ja || k) : k; }
+var CHECK_DATE = "2026-12-19";
+
+/* ---------- M-03 confidence badge ---------- */
+window.confBadge45 = function(kind, rec){
+  var tier;
+  if(kind === "i"){
+    var src = (rec.src && (rec.src.ja || rec.src.en)) || "";
+    tier = /PMDA|DailyMed|NHS|Health Canada|MFDS|添付文書|公式ラベル/.test(src) ? 1 : (src ? 2 : 3);
+  } else {
+    if(rec.ver === "検証済み" && rec.doseVer !== "未検証") tier = 1;
+    else if(rec.ver === "未検証混在" || rec.doseVer === "未検証") tier = 3;
+    else tier = 2;
+  }
+  var lbl = tier === 1 ? m45("conf1") : tier === 3 ? m45("conf3") : m45("conf2");
+  var cls = tier === 1 ? "ok" : tier === 3 ? "mix" : "std";
+  return '<p class="conf45"><span class="vbadge ' + cls + '">' + esc(lbl) + '</span> <span class="src">' + esc(m45("confDate")) + '：' + CHECK_DATE + '</span></p>';
+};
+
+/* ---------- M-11 pharmacy phrase ---------- */
+var PHRASE_LANG = {JP:"ja", US:"en", GB:"en", CA:"en", KR:"ko", FR:"fr", DE:"de", ES:"es", IT:"it", CN:"zh", TW:"zht", BR:"pt"};
+var PHRASES = {
+  ja: "「{sym}」で、{ing}が入った薬はありますか？",
+  en: "Do you have anything with {ing} for {sym}?",
+  ko: "{sym} 때문에 {ing} 성분이 들어간 약이 있나요?",
+  fr: "Avez-vous un médicament contenant {ing} pour {sym} ?",
+  de: "Haben Sie ein Mittel mit {ing} gegen {sym}?",
+  es: "¿Tiene algún medicamento con {ing} para {sym}?",
+  it: "Avete un farmaco con {ing} per {sym}?",
+  zh: "请问有没有含{ing}、用于{sym}的药？",
+  zht: "請問有沒有含{ing}、用於{sym}的藥？",
+  pt: "Você tem algum remédio com {ing} para {sym}?"
+};
+window.phraseHtml45 = function(g){
+  var pl = PHRASE_LANG[COUNTRY] || "en";
+  var tpl = PHRASES[pl]; if(!tpl) return "";
+  var ingName = (g.name && (g.name[pl] || g.name.en)) || "";
+  var symNameL = "";
+  if(g.treats && g.treats.length){
+    for(var i = 0; i < SYMPTOMS.length; i++) if(SYMPTOMS[i].id === g.treats[0]) { symNameL = SYMPTOMS[i][pl] || SYMPTOMS[i].en || ""; break; }
+  }
+  if(!ingName || !symNameL) return "";
+  var phrase = tpl.split("{ing}").join(ingName).split("{sym}").join(symNameL);
+  return '<div class="d-sec"><h3>' + esc(m45("phraseT")) + '（' + esc(L(COUNTRIES[COUNTRY])) + '）</h3>'
+    + '<p class="phrase45">“' + esc(phrase) + '”</p>'
+    + '<p class="src" style="margin:0">' + esc(m45("phraseNote")) + '</p></div>';
+};
+
+/* ---------- M-10 lens story inside quiz explanations ---------- */
+window.lensStory45 = function(q){
+  if(!q || !q.key) return "";
+  var lens = (window.__LENS__ || {})[q.key]; if(!lens) return "";
+  var parts = [];
+  if(lens.adme) parts.push(L(lens.adme));
+  if(lens.etym) parts.push(L(lens.etym));
+  if(!parts.length) return "";
+  return '<br><span style="font-weight:700;font-size:.85rem">' + esc(m45("lensStoryT")) + '</span><br>' + esc(parts.join(" "));
+};
+
+/* ---------- M-02 next-step action ---------- */
+window.actionHtml45 = function(kind){
+  var key = kind === "red" ? "actRed" : kind === "buy" ? "actBuy" : kind === "rx" ? "actRx" : kind === "guide" ? "actGuide" : "actNone";
+  var h = '<div class="alert act45"><b>' + esc(m45(key)) + '</b>';
+  if(kind === "red") h += '<p style="margin:8px 0 0"><b>' + esc(L(EMERG[COUNTRY] || EMERG.OTHER)) + '</b></p>';
+  return h + '</div>';
+};
+
+/* ---------- M-05 consultation memo ---------- */
+window.__setMemo45 = function(data){
+  window.__memo45data = data;
+  try { localStorage.setItem("medMemoV1", JSON.stringify(data)); } catch(e){}
+};
+function memoData45(){
+  if(window.__memo45data) return window.__memo45data;
+  try { return JSON.parse(localStorage.getItem("medMemoV1") || "null"); } catch(e){ return null; }
+}
+function memoRows45(d){
+  function row(k, v){ return '<div class="memo45-row"><b>' + esc(m45(k)) + '</b><span>' + esc(v || m45("memoNone")) + '</span></div>'; }
+  return row("memoSym", (d.syms || []).join(JSEP()))
+    + row("memoAge", d.age || "")
+    + row("memoCond", (d.conds || []).join(JSEP()))
+    + row("memoMeds", (d.meds || []).join(JSEP()))
+    + row("memoCand", (d.cands || []).join(JSEP()));
+}
+window.__openMemo45 = function(){
+  var d = memoData45(); var body = $("memoBody45"); if(!body) return;
+  if(!d){ body.innerHTML = '<p class="hint">' + esc(m45("memoNone")) + '</p>'; }
+  else {
+    body.innerHTML = '<h2 class="sec" style="margin-top:0">' + esc(m45("memoT")) + '</h2>'
+      + memoRows45(d)
+      + '<p class="src" style="margin-top:10px">' + esc(m45("memoWhen")) + '：' + esc(d.when || "") + ' ／ ' + esc(L(COUNTRIES[d.country || COUNTRY] || {})) + '<br>' + esc(L(EMERG[d.country || COUNTRY] || EMERG.OTHER)) + '</p>'
+      + '<div class="alert plain" style="margin-top:10px">' + esc(m45("memoNote")) + '</div>';
+  }
+  $("memoOverlay45").classList.add("open");
+  $("memoOverlay45").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+};
+function closeMemo45(){
+  $("memoOverlay45").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function memoText45(){
+  var d = memoData45(); if(!d) return "";
+  function line(k, v){ return m45(k) + ": " + (v || m45("memoNone")); }
+  return [ m45("memoT"),
+    line("memoSym", (d.syms || []).join(", ")),
+    line("memoAge", d.age || ""),
+    line("memoCond", (d.conds || []).join(", ")),
+    line("memoMeds", (d.meds || []).join(", ")),
+    line("memoCand", (d.cands || []).join(", ")),
+    L(EMERG[d.country || COUNTRY] || EMERG.OTHER),
+    m45("memoNote") ].join("\n");
+}
+
+/* called from runCheck anchors (§45): capture the memo from live check state */
+window.captureMemo45 = function(candNames){
+  var syms = []; state.sym.forEach(function(sid){ syms.push(symName(sid)); });
+  var age = ""; AGES.forEach(function(a){ if(a.id === state.age) age = L(a); });
+  var conds = []; state.cond.forEach(function(c){ conds.push(condName(c)); });
+  var meds = []; state.med.forEach(function(m){ meds.push(medName(m)); });
+  state.myMeds.forEach(function(id){ var g = ingById(id); if(g) meds.push(L(g.name)); });
+  window.__setMemo45({ syms: syms, age: age, conds: conds, meds: meds, cands: candNames || [], country: COUNTRY, when: new Date().toLocaleString() });
+};
+window.memoBtnHtml45 = function(){
+  return '<p style="margin:12px 0 0"><button type="button" class="cta" onclick="__openMemo45()">' + esc(m45("memoBtn")) + '</button></p>';
+};
+
+/* ---------- M-01 emergency bar ---------- */
+function renderEmerg45(){
+  var box = $("emergBar45"); if(!box) return;
+  box.innerHTML = '<div class="emerg45"><b>' + esc(m45("emergLine")) + '</b>'
+    + '<span class="emerg45-num">' + esc(L(EMERG[COUNTRY] || EMERG.OTHER)) + '</span>'
+    + '<a class="chip small" href="emergency.html" target="_blank" rel="noopener">' + esc(m45("emergCardBtn")) + '</a></div>';
+}
+
+/* ---------- M-08 situation-first entrance ---------- */
+var SF_DEFS = [
+  { id: "pregnant", lbl: "sfPreg", cond: "pregnant" },
+  { id: "breastfeeding", lbl: "sfBreast", cond: "breastfeeding" },
+  { id: "senior", lbl: "sfSenior", age: "senior" },
+  { id: "child", lbl: "sfChild", age: "child" },
+  { id: "neonate", lbl: "sfNeonate", age: "neonate" }
+];
+var sfSel45 = null;
+function sfAvoidList45(def){
+  var conds = new Set(), age = "adult";
+  if(def.cond) conds.add(def.cond);
+  if(def.age) age = ruleAge(def.age);
+  var out = [];
+  ING.forEach(function(g){ if(evalIng(g, conds, new Set(), age).status === "ng") out.push(g); });
+  return out;
+}
+function renderStateFirst45(){
+  var box = $("stateFirst45"); if(!box) return;
+  var h = '<div class="card sf45"><b>' + esc(m45("sfT")) + '</b><p class="hint" style="margin:4px 0 8px">' + esc(m45("sfH")) + '</p><div class="chips">';
+  SF_DEFS.forEach(function(d){ h += '<button type="button" class="chip" data-sf45="' + d.id + '" aria-pressed="' + (sfSel45 === d.id) + '">' + esc(m45(d.lbl)) + '</button>'; });
+  h += '</div><div id="sfPanel45"></div></div>';
+  box.innerHTML = h;
+  box.querySelectorAll("[data-sf45]").forEach(function(b){ b.addEventListener("click", function(){
+    sfSel45 = sfSel45 === b.getAttribute("data-sf45") ? null : b.getAttribute("data-sf45");
+    renderStateFirst45();
+  }); });
+  var panel = $("sfPanel45");
+  if(panel && sfSel45){
+    var def = null; SF_DEFS.forEach(function(d){ if(d.id === sfSel45) def = d; });
+    if(def && def.age === "neonate"){
+      panel.innerHTML = '<div class="alert ng" style="margin-top:10px"><b>' + esc(m45("sfNeo")) + '</b><p style="margin:8px 0 0"><b>' + esc(L(EMERG[COUNTRY] || EMERG.OTHER)) + '</b></p></div>';
+    } else if(def){
+      var list = sfAvoidList45(def);
+      var shown = list.slice(0, 14);
+      var ph = '<div style="margin-top:10px"><b>' + esc(m45("sfAvoidT")) + '（' + list.length + '）</b><div class="chips" style="margin-top:6px">';
+      shown.forEach(function(g){ ph += '<button type="button" class="chip small" data-detail="' + g.id + '">' + esc(L(g.name)) + '</button>'; });
+      ph += '</div>';
+      if(list.length > shown.length) ph += '<p class="hint" style="margin:4px 0 0">' + esc(m45("sfMore").replace("{n}", list.length - shown.length)) + '</p>';
+      ph += '<p class="hint" style="margin:6px 0 0">' + esc(m45("sfConsult")) + '</p>'
+        + '<button type="button" class="cta" id="sfUse45" style="margin-top:8px">' + esc(m45("sfUse")) + '</button></div>';
+      panel.innerHTML = ph;
+      bindDetailButtons(panel);
+      var ub = $("sfUse45");
+      if(ub) ub.addEventListener("click", function(){
+        if(def.cond){ state.cond.add(def.cond); }
+        if(def.age){ state.age = def.age; }
+        if(typeof buildChips === "function") buildChips();
+        if(typeof updateStepSums === "function") updateStepSums();
+        var fold = $("step2Fold"); if(fold) fold.open = true;
+        var sec = $("view-check"); if(sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+}
+
+/* ---------- M-04 exam scope ---------- */
+function renderScope45(){
+  var box = $("examScope45"); if(!box) return;
+  box.innerHTML = '<details class="xfold foldplain"><summary><span class="ftitle">' + esc(m45("scopeT")) + '</span></summary>'
+    + '<div class="foldbody"><p style="margin:0;line-height:1.7">' + esc(m45("scopeB")) + '</p></div></details>';
+}
+
+/* ---------- M-09 review extras (fixed count + weak categories) ---------- */
+function fixedGet45(){ try { return parseInt(localStorage.getItem("medFixedV1") || "0", 10) || 0; } catch(e){ return 0; } }
+function fixedAdd45(n){ try { localStorage.setItem("medFixedV1", String(fixedGet45() + n)); } catch(e){} }
+if(!window.__reviewWrap45){
+  window.__reviewWrap45 = true;
+  var _reviewRemove45 = reviewRemove;
+  reviewRemove = function(rid){
+    var before = reviewLoad().length;
+    _reviewRemove45(rid);
+    var after = reviewLoad().length;
+    if(after < before) fixedAdd45(before - after);
+    renderStudyExtra45();
+  };
+}
+function renderStudyExtra45(){
+  var box = $("studyExtra45"); if(!box) return;
+  var items = [];
+  try { items = reviewLoad(); } catch(e){}
+  var h = '<div class="card" style="padding:10px 14px;margin:0 0 12px"><b>' + esc(m45("stFixed").replace("{n}", fixedGet45())) + '</b>'
+    + '<p class="hint" style="margin:4px 0 0">' + esc(m45("stSessNote")) + '</p>';
+  if(items.length){
+    var byCat = {};
+    items.forEach(function(it){
+      if(!it.key) return;
+      var id = it.key.slice(2), cat = null;
+      if(it.key.slice(0, 2) === "i:"){ var g = ingById(id); if(g) cat = g.cat; }
+      else { var x = xById(id); if(x) cat = x.cat; }
+      if(cat) byCat[cat] = (byCat[cat] || 0) + 1;
+    });
+    var cats = Object.keys(byCat).sort(function(a, b){ return byCat[b] - byCat[a]; }).slice(0, 3);
+    if(cats.length){
+      h += '<p style="margin:8px 0 0"><b>' + esc(m45("stWeakT")) + '</b>：'
+        + cats.map(function(c){ var cn = c; CATS.forEach(function(cc){ if(cc.id === c) cn = L(cc); }); return esc(cn) + '（' + byCat[c] + '）'; }).join(JSEP()) + '</p>';
+    }
+  }
+  box.innerHTML = h + '</div>';
+}
+
+/* ---------- M-06 opt-in saving of my medicines ---------- */
+function mineSaveOn45(){ try { return localStorage.getItem("medMineSaveV1") === "1"; } catch(e){ return false; } }
+function mineSavedIds45(){ try { var v = JSON.parse(localStorage.getItem("medMineV1") || "[]"); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function minePersist45(){
+  if(!mineSaveOn45()) return;
+  try { localStorage.setItem("medMineV1", JSON.stringify(Array.from(state.myMeds))); } catch(e){}
+}
+if(!window.__regWrap45){
+  window.__regWrap45 = true;
+  var _renderReg45 = renderReg;
+  renderReg = function(){ _renderReg45(); minePersist45(); renderMineSave45(); };
+}
+function renderMineSave45(){
+  var box = $("mineSave45"); if(!box) return;
+  var on = mineSaveOn45();
+  var ids = on ? mineSavedIds45() : Array.from(state.myMeds);
+  var names = ids.map(function(id){ var g = ingById(id); return g ? L(g.name) : id; });
+  box.innerHTML = '<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">'
+    + '<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="mineSaveChk45"' + (on ? " checked" : "") + '> ' + esc(m45("saveT")) + '</label>'
+    + '<p class="hint" style="margin:6px 0 0">' + esc(on ? m45("saveOn") : m45("saveOff")) + '</p>'
+    + (on ? '<p style="margin:8px 0 0"><b>' + esc(m45("saveListT")) + '</b>：' + esc(names.length ? names.join(JSEP()) : m45("memoNone")) + '</p>'
+      + '<button type="button" class="ghostbtn" id="mineSaveDel45" style="margin-top:8px">' + esc(m45("saveDel")) + '</button>' : '')
+    + '</div>';
+  var chk = $("mineSaveChk45");
+  if(chk) chk.addEventListener("change", function(){
+    try {
+      if(chk.checked){ localStorage.setItem("medMineSaveV1", "1"); minePersist45(); }
+      else { localStorage.removeItem("medMineSaveV1"); localStorage.removeItem("medMineV1"); }
+    } catch(e){}
+    renderMineSave45();
+  });
+  var del = $("mineSaveDel45");
+  if(del) del.addEventListener("click", function(){
+    try { localStorage.removeItem("medMineV1"); localStorage.removeItem("medMineSaveV1"); } catch(e){}
+    state.myMeds.clear();
+    if(typeof renderReg === "function") renderReg();
+    if(typeof renderMine === "function") renderMine();
+    renderMineSave45();
+  });
+}
+(function restoreMine45(){
+  if(!mineSaveOn45()) return;
+  var ids = mineSavedIds45(), changed = false;
+  ids.forEach(function(id){ if(ingById(id) && !state.myMeds.has(id)){ state.myMeds.add(id); changed = true; } });
+  if(changed){ if(typeof renderReg === "function") renderReg(); if(typeof renderMine === "function") renderMine(); }
+})();
+
+/* ---------- M-07 package-feature finder ---------- */
+var FORM45 = [
+  ["tablet", ["錠", "チュアブル"], {ja:"錠剤", en:"Tablets", ko:"정제", es:"Comprimidos", fr:"Comprimés", zh:"片剂", zht:"片劑", pt:"Comprimidos", de:"Tabletten", it:"Compresse"}],
+  ["capsule", ["カプセル"], {ja:"カプセル", en:"Capsules", ko:"캡슐", es:"Cápsulas", fr:"Gélules", zh:"胶囊", zht:"膠囊", pt:"Cápsulas", de:"Kapseln", it:"Capsule"}],
+  ["liquid", ["液", "シロップ"], {ja:"液体・シロップ", en:"Liquids & syrups", ko:"액체·시럽", es:"Líquidos y jarabes", fr:"Liquides et sirops", zh:"液体和糖浆", zht:"液體和糖漿", pt:"Líquidos e xaropes", de:"Flüssiges & Sirup", it:"Liquidi e sciroppi"}],
+  ["spray", ["スプレー", "点鼻"], {ja:"スプレー", en:"Sprays", ko:"스프레이", es:"Esprays", fr:"Sprays", zh:"喷雾", zht:"噴霧", pt:"Sprays", de:"Sprays", it:"Spray"}],
+  ["cream", ["クリーム", "軟膏", "ゲル"], {ja:"クリーム・軟膏", en:"Creams & ointments", ko:"크림·연고", es:"Cremas y pomadas", fr:"Crèmes et pommades", zh:"乳膏和软膏", zht:"乳膏和軟膏", pt:"Cremes e pomadas", de:"Cremes & Salben", it:"Creme e unguenti"}],
+  ["patch", ["シップ", "貼"], {ja:"貼り薬", en:"Patches", ko:"첩부제", es:"Parches", fr:"Patchs", zh:"贴剂", zht:"貼劑", pt:"Adesivos", de:"Pflaster", it:"Cerotti"}],
+  ["eyedrop", ["点眼", "目薬"], {ja:"目薬", en:"Eye drops", ko:"점안액", es:"Colirios", fr:"Gouttes oculaires", zh:"眼药水", zht:"眼藥水", pt:"Colírios", de:"Augentropfen", it:"Colliri"}],
+  ["granule", ["顆粒", "粉"], {ja:"粉・顆粒", en:"Powders & granules", ko:"분말·과립", es:"Polvos y gránulos", fr:"Poudres et granulés", zh:"粉剂和颗粒", zht:"粉劑和顆粒", pt:"Pós e grânulos", de:"Pulver & Granulat", it:"Polveri e granulati"}],
+  ["drink", ["ドリンク"], {ja:"ドリンク剤", en:"Drink bottles", ko:"드링크제", es:"Bebidas en botella", fr:"Boissons en bouteille", zh:"瓶装饮料", zht:"瓶裝飲料", pt:"Bebidas em frasco", de:"Trinkfläschchen", it:"Bevande in bottiglia"}]
+];
+var pkgIdx45 = null, pkgForm45 = "all", pkgQ45 = "";
+function buildPkgIdx45(){
+  var imgs = window.__PKGIMG__ || {}, seen = {}, out = [];
+  Object.keys(PRODUCTS).forEach(function(ingId){
+    var byC = PRODUCTS[ingId];
+    Object.keys(byC).forEach(function(cc){
+      byC[cc].forEach(function(pr){
+        if(!imgs[pr[0]] || seen[pr[0]]) return;
+        seen[pr[0]] = 1;
+        var form = "other";
+        for(var i = 0; i < FORM45.length; i++){ var hit = false; FORM45[i][1].forEach(function(kw){ if(String(pr[1]).indexOf(kw) >= 0) hit = true; }); if(hit){ form = FORM45[i][0]; break; } }
+        out.push({ name: pr[0], spec: pr[1], ingId: ingId, img: imgs[pr[0]], form: form });
+      });
+    });
+  });
+  return out;
+}
+function formLbl45(id){ for(var i = 0; i < FORM45.length; i++) if(FORM45[i][0] === id) return L(FORM45[i][2]); return id; }
+function renderPkgHunt45(){
+  var box = $("pkgHunt45"); if(!box) return;
+  if(!pkgIdx45) pkgIdx45 = buildPkgIdx45();
+  var q = pkgQ45.trim().toLowerCase();
+  var list = pkgIdx45.filter(function(e){ return (pkgForm45 === "all" || e.form === pkgForm45) && (!q || e.name.toLowerCase().indexOf(q) >= 0); });
+  var h = '<div class="card" style="padding:12px 14px;margin-top:14px"><b>' + esc(m45("pkgT")) + '</b>'
+    + '<p class="hint" style="margin:4px 0 8px">' + esc(m45("pkgH")) + '</p>'
+    + '<p class="hint" style="margin:0 0 8px">' + esc(m45("pkgCount").replace("{n}", pkgIdx45.length)) + '</p>'
+    + '<input class="search" id="pkgQ45" type="search" placeholder="' + esc(m45("pkgSearchPh")) + '" value="' + esc(pkgQ45) + '" autocomplete="off" />'
+    + '<div class="chips" style="margin-top:8px"><button type="button" class="chip small" data-pkgform45="all" aria-pressed="' + (pkgForm45 === "all") + '">' + esc(m45("pkgFormAll")) + '</button>';
+  FORM45.forEach(function(f){ h += '<button type="button" class="chip small" data-pkgform45="' + f[0] + '" aria-pressed="' + (pkgForm45 === f[0]) + '">' + esc(formLbl45(f[0])) + '</button>'; });
+  h += '</div><div class="pkggrid45">';
+  list.slice(0, 60).forEach(function(e){
+    var g = ingById(e.ingId);
+    h += '<div class="pkgcell45"><img src="' + e.img + '" alt="" loading="lazy" /><span class="pn">' + esc(e.name) + '</span>'
+      + (g ? '<button type="button" class="detail-link" data-detail="' + g.id + '">' + esc(L(g.name)) + '</button>' : '') + '</div>';
+  });
+  h += '</div>';
+  if(list.length > 60) h += '<p class="hint" style="margin:6px 0 0">+ ' + (list.length - 60) + '</p>';
+  if(!list.length) h += '<p class="hint" style="margin:6px 0 0">' + esc(m45("memoNone")) + '</p>';
+  box.innerHTML = h + '</div>';
+  var inp = $("pkgQ45");
+  if(inp) inp.addEventListener("input", function(){ pkgQ45 = inp.value; var pos = inp.selectionStart; renderPkgHunt45(); var n = $("pkgQ45"); if(n){ n.focus(); try { n.setSelectionRange(pos, pos); } catch(e){} } });
+  box.querySelectorAll("[data-pkgform45]").forEach(function(b){ b.addEventListener("click", function(){ pkgForm45 = b.getAttribute("data-pkgform45"); renderPkgHunt45(); }); });
+  bindDetailButtons(box);
+}
+
+/* ---------- render orchestration ---------- */
+var lastLang45 = null, lastCountry45 = null;
+function render45(){
+  var bc = $("memoClose45"); if(bc) bc.querySelector("span").textContent = m45("memoClose");
+  var bb = $("memoBack45"); if(bb) bb.querySelector("span").textContent = m45("memoClose");
+  var bp = $("memoPrint45"); if(bp) bp.textContent = m45("memoPrint");
+  var bs = $("memoShare45"); if(bs) bs.textContent = m45("memoShare");
+  renderEmerg45();
+  renderStateFirst45();
+  renderScope45();
+  renderStudyExtra45();
+  renderMineSave45();
+  if(lastLang45 !== LANG){ lastLang45 = LANG; pkgIdx45 = null; renderPkgHunt45(); }
+}
+if(typeof refresh === "function" && !window.__refreshWrap45){
+  window.__refreshWrap45 = true;
+  var _refresh45 = refresh;
+  refresh = function(){ _refresh45(); render45(); };
+}
+var mb = $("memoBack45"); if(mb) mb.addEventListener("click", closeMemo45);
+var mc = $("memoClose45"); if(mc) mc.addEventListener("click", closeMemo45);
+var mp = $("memoPrint45"); if(mp) mp.addEventListener("click", function(){ document.body.classList.add("pm45"); window.print(); setTimeout(function(){ document.body.classList.remove("pm45"); }, 500); });
+var ms = $("memoShare45"); if(ms) ms.addEventListener("click", function(){
+  var txt = memoText45(); if(!txt) return;
+  if(navigator.share){ navigator.share({ text: txt }).catch(function(){}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ ms.textContent = "✓"; setTimeout(function(){ ms.textContent = m45("memoShare"); }, 1500); }).catch(function(){}); }
+});
+var mo = $("memoOverlay45");
+if(mo) mo.addEventListener("click", function(ev){ if(ev.target === mo) closeMemo45(); });
+render45();
 })();
 </script>
 
