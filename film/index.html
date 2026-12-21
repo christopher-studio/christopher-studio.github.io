@@ -278,6 +278,59 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);displ
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="FILM">
 <meta name="theme-color" content="#131418">
+<style id="film-review-apply">
+.xsec{margin-top:22px;background:var(--coal);border:1.5px solid var(--edge);padding:16px}
+.x-head{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.x-head h2{font-size:17px;margin:0}
+.x-sub{color:var(--dim);font-size:12px}
+.x-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.x-lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.2em;color:var(--dim);margin-right:4px}
+.xchip{background:var(--void);border:1.5px solid var(--edge);color:var(--bone);font-size:11.5px;padding:7px 11px;border-radius:999px;cursor:pointer}
+.xchip.on{background:var(--bone);color:var(--void)}
+.x-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media (max-width:620px){.x-picks{grid-template-columns:1fr 1fr}}
+.xpick{min-width:0}
+.x-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--dim);margin-bottom:6px}
+.xmini{display:block;width:100%;text-align:left;background:none;border:none;color:var(--bone);cursor:pointer;padding:0}
+.xmini img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border:1px solid var(--edge)}
+.xm-t{display:block;font-size:13px;margin-top:6px;line-height:1.35}
+.xm-m{display:block;font-size:11px;color:var(--dim);margin-top:2px}
+.x-reason{font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:6px}
+.x-none{color:var(--dim);font-size:12.5px;margin-top:12px}
+.x-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin-top:12px}
+.x-scroll .xmini{flex:0 0 108px}
+.xfold{margin-top:22px;background:var(--coal);border:1.5px solid var(--edge);padding:0 16px}
+.xfold>summary{cursor:pointer;padding:14px 0;font-size:16px;font-weight:600;list-style-position:inside}
+.x-fold-body{padding:0 0 16px}
+.x-note{font-size:11.5px;color:var(--dim);line-height:1.6;margin-top:10px}
+.x-count{font-size:13px;margin-top:10px}
+.x-btn{background:var(--bone);color:var(--void);border:none;font-size:12.5px;padding:10px 16px;cursor:pointer;margin-top:10px}
+.journey{border-top:1px solid #26272e;padding:12px 0}
+.j-head{font-size:14.5px;font-weight:600}
+.j-count{color:var(--dim);font-size:11.5px;font-weight:400}
+.j-steps{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.j-step{display:inline-flex;gap:6px;align-items:center}
+.j-lab{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;color:var(--dim)}
+.j-film{background:var(--void);border:1.5px solid var(--edge);color:var(--bone);font-size:12px;padding:7px 10px;cursor:pointer}
+.j-watched{color:#9fc98f}
+.j-arrow{color:var(--dim)}
+.cmp-sels{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.cmp-sels select{flex:1;min-width:200px}
+.cmp-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px}
+.cmp-table th,.cmp-table td{border-top:1px solid #26272e;padding:8px;vertical-align:top;text-align:left}
+.cmp-table th:first-child{color:var(--dim);font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;white-space:nowrap}
+.x-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+@media (max-width:620px){.x-wall{grid-template-columns:repeat(4,1fr)}}
+.xw{background:none;border:none;padding:0;cursor:pointer}
+.xw img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.more-btn{width:100%;background:none;border:none;border-top:1px solid #26272e;color:var(--bone);font-size:12.5px;padding:12px 4px;cursor:pointer;text-align:left;font-family:"IBM Plex Mono",monospace;letter-spacing:.14em}
+.prov-checked{font-size:11px;color:var(--dim);margin-top:8px}
+.prov-checked.stale{color:#e0a458}
+.deepbox{margin-top:6px}
+.deep-btn{background:var(--void);border:1.5px solid var(--edge);color:var(--bone);font-size:12.5px;padding:10px 14px;cursor:pointer}
+.deep-note{display:block;font-size:11px;color:var(--dim);margin-top:6px}
+</style>
+
 </head>
 <body>
 
@@ -298,6 +351,10 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);displ
   <p class="lede rv" style="--d:.22s" data-u="lede">系譜で辿る映画の棚。監督・ジャンル・年代・時間・国・キャスト——あらゆる角度から探せます。タグは全部タップできて、そのまま絞り込みになります。</p>
   <div class="countline rv" style="--d:.26s" id="countLine"></div>
 
+  <section class="xsec rv" style="--d:.34s" id="xTonight" aria-label="Tonight's pick"></section>
+  <section class="xsec rv" style="--d:.38s" id="xFeat" aria-label="Featured today"></section>
+  <section class="xsec rv" style="--d:.42s" id="xQuick" aria-label="By time"></section>
+
   <section class="tools rv" style="--d:.3s" aria-label="Search and filters">
     <div class="tools-row">
       <label class="search">
@@ -309,6 +366,11 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);displ
     <div class="activebar" id="activeBar"></div>
     <div class="facets" id="facets"></div>
   </section>
+
+  <details class="xfold" id="xJourneys"></details>
+  <details class="xfold" id="xCompare"></details>
+  <details class="xfold" id="xPoster"></details>
+  <details class="xfold" id="xDiary"></details>
 
   <div id="root"></div>
 </main>
@@ -354,6 +416,20 @@ var UI = {
  pt:{signSub:"STUDIO — THE FILM INDEX",reading:"— SCREENING ROOM · OPEN",estLine:"EST. 2026 · DATA: TMDB",eyebrow:"O ÍNDICE DE CINEMA",shelvesW:"prateleiras",films:"filmes",lede:"Prateleiras de filmes traçadas por linhagem. Pesquise e filtre por realizador, género, década, duração, país e elenco — cada etiqueta de um cartão é tocável e torna-se um filtro.",searchPh:"Pesquisar título, realizador, sinopse…",footNote:"Cartazes e dados: TMDB (esta página usa a API do TMDB, mas não é aprovada nem certificada pelo TMDB)",conditions:"FILTROS",clearAll:"Limpar tudo",shelf:"Prateleira",genre:"Género",director:"Realizador",cast:"Elenco",decade:"Década",bucket:"Duração",country:"País",status:"O meu registo",stars:"As minhas estrelas",allDirectors:"Filtrar por realizador (todos)",allCast:"Filtrar por elenco (principais)",sortPop:"Em alta no mundo agora",sortYearDesc:"Mais recentes primeiro",sortYearAsc:"Mais antigos primeiro",sortTitle:"Título A–Z",sortRating:"Nota TMDB",sortRuntimeAsc:"Mais curtos primeiro",sortRuntimeDesc:"Mais longos primeiro",sortStars:"As minhas estrelas",viewWall:"Só pósteres",viewList:"Vista completa",results:"Resultados filtrados",noResults:"Nenhum filme corresponde. Tente remover um filtro.",watched:"Visto",want:"Quero ver",unrecorded:"Sem registo",short:"Curta",min:"min",synopsis:"Sinopse",memoH:"Nota de linhagem / porquê recomendado",nemaH:"O olhar de Nema",lensH:"Um olhar da teoria do cinema",propsH:"Um olhar sobre os objetos de cena",laterH:"Vinte anos depois",summary:"Resumo completo (com spoilers)",noSummary:"Ainda sem resumo",castH:"Elenco",myRecord:"O meu registo",memoPh:"Nota de uma linha (guardada automaticamente)",tmdbScore:"TMDB",close:"Fechar",bucketShort:"até 44 min",starsAny:"Com estrelas",watchH:"Onde ver",watchFlat:"Streaming",watchRent:"Aluguer",watchBuy:"Compra",watchNone:"Sem dados de streaming para este país",watchAuto:"predefinição do idioma",watchGeo:"sua localização",watchSrc:"Dados de disponibilidade: TMDB / JustWatch (obtidos em 2026-12-19)",addrHead:"ENDEREÇO",addrCopy:"Copiar endereço",addrCopyV:"Copiar endereço com o ponto de vista",addrCopied:"Copiado"},
  it:{signSub:"STUDIO — THE FILM INDEX",reading:"— SCREENING ROOM · OPEN",estLine:"EST. 2026 · DATA: TMDB",eyebrow:"L'INDICE DEL CINEMA",shelvesW:"scaffali",films:"film",lede:"Scaffali di film tracciati per discendenza. Cerca e filtra per regista, genere, decennio, durata, paese e cast — ogni etichetta su una scheda è toccabile e diventa un filtro.",searchPh:"Cerca titolo, regista, trama…",footNote:"Poster e dati: TMDB (questa pagina usa l'API di TMDB, ma non è approvata né certificata da TMDB)",conditions:"FILTRI",clearAll:"Cancella tutto",shelf:"Scaffale",genre:"Genere",director:"Regista",cast:"Cast",decade:"Decennio",bucket:"Durata",country:"Paese",status:"Il mio registro",stars:"Le mie stelle",allDirectors:"Filtra per regista (tutti)",allCast:"Filtra per cast (principali)",sortPop:"Di tendenza nel mondo ora",sortYearDesc:"Più recenti prima",sortYearAsc:"Più vecchi prima",sortTitle:"Titolo A–Z",sortRating:"Voto TMDB",sortRuntimeAsc:"Più corti prima",sortRuntimeDesc:"Più lunghi prima",sortStars:"Le mie stelle",viewWall:"Solo poster",viewList:"Vista completa",results:"Risultati filtrati",noResults:"Nessun film corrisponde. Prova a rimuovere un filtro.",watched:"Visto",want:"Da vedere",unrecorded:"Non registrato",short:"Corto",min:"min",synopsis:"Trama",memoH:"Nota di discendenza / perché consigliato",nemaH:"Lo sguardo di Nema",lensH:"Uno sguardo di teoria del cinema",propsH:"Uno sguardo agli oggetti di scena",laterH:"Vent'anni dopo",summary:"Riassunto completo (spoiler)",noSummary:"Nessun riassunto ancora",castH:"Cast",myRecord:"Il mio registro",memoPh:"Nota di una riga (salvata automaticamente)",tmdbScore:"TMDB",close:"Chiudi",bucketShort:"fino a 44 min",starsAny:"Con stelle",watchH:"Dove guardarlo",watchFlat:"Streaming",watchRent:"Noleggio",watchBuy:"Acquisto",watchNone:"Nessun dato di streaming per questo paese",watchAuto:"predefinito della lingua",watchGeo:"la tua posizione",watchSrc:"Dati di disponibilità: TMDB / JustWatch (recuperati il 2026-12-19)",addrHead:"INDIRIZZO",addrCopy:"Copia indirizzo",addrCopyV:"Copia indirizzo con il punto di vista",addrCopied:"Copiato"}
 };
+var UI2 = {
+ja:{tonightH:"今夜の1本",tonightSub:"残り時間・気分・人数だけで選ぶ3本。細かい絞り込みは下の棚で。",tMoodL:"気分",tPeopleL:"人数",timeAny:"制限なし",md_laugh:"笑いたい",md_cry:"泣きたい",md_thrill:"ドキドキ",md_wonder:"驚きたい",md_warm:"ほっとしたい",md_think:"考えたい",mdwhy_laugh:"笑いたい夜に",mdwhy_cry:"思いきり泣ける一本",mdwhy_thrill:"手に汗にぎる展開",mdwhy_wonder:"見たことのない世界へ",mdwhy_warm:"あたたかい気持ちになれる",mdwhy_think:"観た後に考えが残る",pp_solo:"ひとり",pp_pair:"ふたり",pp_family:"家族",pp_friends:"友達と",reasonFit:"残り時間に収まる",noPick:"条件に合う作品がありませんでした。時間を延ばすか、気分を変えてみてください。",featH:"今日の特集",todayProp:"今日の小道具",todayLater:"評価が反転した1本",quickH:"時間で探す",shortH:"短い名作",shortSub:"90分未満・TMDB評価7.8以上の棚（常設）",journeyH:"監督の旅程",journeySub:"代表監督を「入門→転機→円熟」で辿る順路。観た作品には印が付きます。",jEntry:"入門",jTurn:"転機",jMature:"円熟",jRule:"順路の作り方：収録作を年代順に並べ、初期3本を入門、中盤の最高評価作を転機、後半の最高評価作を円熟として機械的に選んでいます。",jCount:"収録{n}本",compareH:"2本比べ",compareSub:"リメイク、同じ監督の若い頃と円熟期——比べると見えるものがあります。",cmpYear:"年代",cmpJourney:"系譜上の位置",cmpPick:"作品を選んでください",cmpJourneyVal:"{d}の収録作 {i}/{n} 番目（年代順）",diaryH:"映画日記",diarySub:"観た記録を、月ごと・年ごとのまとめとして書き出せます。共有は書き出した後に自分で選ぶ時だけ。",diaryBtn:"映画日記を書き出す（印刷向け）",diaryEmpty:"まだ「観た」の記録がありません。",diaryNote:"観賞日は「観た」を付けた日から記録されます。それ以前の記録は「日付なし」にまとまります。",diaryUndated:"日付なし",diaryTotal:"合計",diaryAvg:"平均",diaryTitle:"映画日記",posterH:"ポスターの見方 — 色と構図",posterSub:"ポスターの色を実際に読み取り、色の家族ごとに並べる週替わり特集。暗い／明るいといった明暗の構図でも選べます。",posterWeek:"今週の特集",posterLoading:"ポスターの色を読み取り中…",posterFail:"この端末では色を読み取れませんでした。",pt_red:"赤のポスター",pt_orange:"橙のポスター",pt_gold:"金・黄のポスター",pt_green:"緑のポスター",pt_blue:"青のポスター",pt_purple:"紫のポスター",pt_dark:"暗い構図",pt_bright:"明るい構図",pt_pale:"淡い色合い",deepOpen:"観た後の深掘りを開く",deepNote:"解釈・評価の反転・詳しいあらすじ（ネタバレ）を含みます",moreFilters:"詳しく絞る",lessFilters:"絞り込みを畳む",checkedLabel:"確認日",daysAgo:"{n}日前",staleTag:"要確認"},
+en:{tonightH:"Tonight's Pick",tonightSub:"Three films from just your time left, mood and company. Fine filtering stays in the shelves below.",tMoodL:"Mood",tPeopleL:"Watching",timeAny:"Any length",md_laugh:"Laugh",md_cry:"Cry",md_thrill:"Thrills",md_wonder:"Wonder",md_warm:"Comfort",md_think:"Think",mdwhy_laugh:"for a night of laughs",mdwhy_cry:"a good cry",mdwhy_thrill:"edge-of-your-seat tension",mdwhy_wonder:"a world you have never seen",mdwhy_warm:"leaves you warm",mdwhy_think:"stays with you afterwards",pp_solo:"Solo",pp_pair:"Two of us",pp_family:"Family",pp_friends:"Friends",reasonFit:"fits your time left",noPick:"Nothing matched. Try more time or a different mood.",featH:"Featured Today",todayProp:"Prop of the Day",todayLater:"Reappraised — One Film",quickH:"By Time Available",shortH:"Short Masterpieces",shortSub:"Under 90 minutes, TMDB rating 7.8+ (always on)",journeyH:"Director Journeys",journeySub:"Follow a director: entry points, a turning point, then the mature work. Watched films are marked.",jEntry:"Start here",jTurn:"Turning point",jMature:"Mature work",jRule:"How a route is built: the director's films here are ordered by year — the first three are the entry, the highest-rated of the middle years is the turning point, the highest-rated of the later years is the mature work.",jCount:"{n} in the index",compareH:"Compare Two Films",compareSub:"Remakes, or the same director young and mature — some things only show side by side.",cmpYear:"Year",cmpJourney:"Place in the lineage",cmpPick:"Choose a film",cmpJourneyVal:"{i} of {n} by {d} here (by year)",diaryH:"Film Diary",diarySub:"Export your watched record as a monthly and yearly summary. Sharing is only ever your own choice afterwards.",diaryBtn:"Export film diary (print view)",diaryEmpty:"No watched films recorded yet.",diaryNote:"Watch dates are recorded from the day you mark a film watched; earlier records are grouped as undated.",diaryUndated:"Undated",diaryTotal:"Total",diaryAvg:"Average",diaryTitle:"Film Diary",posterH:"Reading Posters — Colour & Composition",posterSub:"A weekly feature that actually reads each poster's colours and groups them by colour family — or by light and dark composition.",posterWeek:"This week",posterLoading:"Reading poster colours…",posterFail:"Colours could not be read on this device.",pt_red:"Red posters",pt_orange:"Orange posters",pt_gold:"Gold & yellow posters",pt_green:"Green posters",pt_blue:"Blue posters",pt_purple:"Purple posters",pt_dark:"Dark compositions",pt_bright:"Bright compositions",pt_pale:"Pale tones",deepOpen:"Open the deep dive (after watching)",deepNote:"Interpretation, reappraisals and the full summary — spoilers",moreFilters:"More filters",lessFilters:"Fewer filters",checkedLabel:"Checked",daysAgo:"{n} days ago",staleTag:"Needs re-checking"},
+ko:{tonightH:"오늘 밤의 한 편",tonightSub:"남은 시간·기분·인원만으로 고른 3편. 세밀한 필터는 아래 선반에.",tMoodL:"기분",tPeopleL:"인원",timeAny:"제한 없음",md_laugh:"웃고 싶다",md_cry:"울고 싶다",md_thrill:"두근두근",md_wonder:"놀라고 싶다",md_warm:"따뜻하게",md_think:"생각하고 싶다",mdwhy_laugh:"웃고 싶은 밤에",mdwhy_cry:"실컷 울 수 있는 한 편",mdwhy_thrill:"손에 땀을 쥐는 전개",mdwhy_wonder:"본 적 없는 세계로",mdwhy_warm:"따뜻한 기분이 남는",mdwhy_think:"보고 나서도 생각이 남는",pp_solo:"혼자",pp_pair:"둘이",pp_family:"가족",pp_friends:"친구와",reasonFit:"남은 시간에 들어감",noPick:"조건에 맞는 작품이 없습니다. 시간을 늘리거나 기분을 바꿔 보세요.",featH:"오늘의 특집",todayProp:"오늘의 소품",todayLater:"평가가 뒤집힌 한 편",quickH:"시간으로 찾기",shortH:"짧은 명작",shortSub:"90분 미만·TMDB 평점 7.8 이상 (상설)",journeyH:"감독의 여정",journeySub:"대표 감독을 '입문→전환점→원숙'으로 따라가는 순서. 본 작품에는 표시가 붙습니다.",jEntry:"입문",jTurn:"전환점",jMature:"원숙",jRule:"순서 만드는 법: 수록작을 연대순으로 정렬해 초기 3편을 입문, 중반 최고 평점작을 전환점, 후반 최고 평점작을 원숙으로 기계적으로 골랐습니다.",jCount:"수록 {n}편",compareH:"두 편 비교",compareSub:"리메이크, 같은 감독의 젊은 시절과 원숙기 — 비교해야 보이는 것이 있습니다.",cmpYear:"연대",cmpJourney:"계보상의 위치",cmpPick:"작품을 선택하세요",cmpJourneyVal:"{d}의 수록작 {i}/{n}번째 (연대순)",diaryH:"영화 일기",diarySub:"본 기록을 월별·연도별 정리로 내보낼 수 있습니다. 공유는 내보낸 뒤 본인이 선택할 때만.",diaryBtn:"영화 일기 내보내기 (인쇄용)",diaryEmpty:"아직 '봤음' 기록이 없습니다.",diaryNote:"관람일은 '봤음'을 표시한 날부터 기록됩니다. 이전 기록은 '날짜 없음'으로 묶입니다.",diaryUndated:"날짜 없음",diaryTotal:"합계",diaryAvg:"평균",diaryTitle:"영화 일기",posterH:"포스터 보는 법 — 색과 구도",posterSub:"포스터의 색을 실제로 읽어 색 가족별로 정렬하는 주간 특집. 명암 구도로도 고를 수 있습니다.",posterWeek:"이번 주 특집",posterLoading:"포스터 색을 읽는 중…",posterFail:"이 기기에서는 색을 읽을 수 없었습니다.",pt_red:"빨간 포스터",pt_orange:"주황 포스터",pt_gold:"금색·노랑 포스터",pt_green:"초록 포스터",pt_blue:"파란 포스터",pt_purple:"보라 포스터",pt_dark:"어두운 구도",pt_bright:"밝은 구도",pt_pale:"연한 색조",deepOpen:"본 뒤의 심층 보기 열기",deepNote:"해석·평가의 반전·자세한 줄거리(스포일러) 포함",moreFilters:"자세히 좁히기",lessFilters:"필터 접기",checkedLabel:"확인일",daysAgo:"{n}일 전",staleTag:"재확인 필요"},
+es:{tonightH:"La película de esta noche",tonightSub:"Tres películas solo con tu tiempo, ánimo y compañía. El filtrado fino queda en las estanterías.",tMoodL:"Ánimo",tPeopleL:"Quiénes",timeAny:"Sin límite",md_laugh:"Reír",md_cry:"Llorar",md_thrill:"Emoción",md_wonder:"Asombro",md_warm:"Calidez",md_think:"Pensar",mdwhy_laugh:"para una noche de risas",mdwhy_cry:"para llorar a gusto",mdwhy_thrill:"tensión de principio a fin",mdwhy_wonder:"un mundo nunca visto",mdwhy_warm:"te deja un calor agradable",mdwhy_think:"se queda contigo después",pp_solo:"Solo",pp_pair:"En pareja",pp_family:"En familia",pp_friends:"Con amigos",reasonFit:"cabe en tu tiempo",noPick:"Nada coincidió. Prueba con más tiempo u otro ánimo.",featH:"Destacado de hoy",todayProp:"El objeto del día",todayLater:"Revalorada — una película",quickH:"Por tiempo disponible",shortH:"Obras maestras cortas",shortSub:"Menos de 90 minutos y nota TMDB de 7,8+ (siempre visible)",journeyH:"Viajes de director",journeySub:"Sigue a un director: entrada, punto de giro y obra madura. Las vistas llevan marca.",jEntry:"Entrada",jTurn:"Punto de giro",jMature:"Obra madura",jRule:"Cómo se construye la ruta: las películas del director se ordenan por año; las tres primeras son la entrada, la mejor valorada de los años medios es el punto de giro y la mejor valorada de los años tardíos es la obra madura.",jCount:"{n} en el índice",compareH:"Comparar dos películas",compareSub:"Remakes, o el mismo director joven y maduro: hay cosas que solo se ven lado a lado.",cmpYear:"Año",cmpJourney:"Lugar en la genealogía",cmpPick:"Elige una película",cmpJourneyVal:"{i} de {n} de {d} aquí (por año)",diaryH:"Diario de cine",diarySub:"Exporta tu registro como resumen mensual y anual. Compartirlo es siempre tu elección.",diaryBtn:"Exportar el diario (vista de impresión)",diaryEmpty:"Aún no hay películas vistas registradas.",diaryNote:"La fecha se registra desde el día en que marcas la película como vista; los registros anteriores se agrupan sin fecha.",diaryUndated:"Sin fecha",diaryTotal:"Total",diaryAvg:"Media",diaryTitle:"Diario de cine",posterH:"Leer carteles — color y composición",posterSub:"Un especial semanal que lee los colores reales de cada cartel y los agrupa por familia de color, o por composición clara u oscura.",posterWeek:"Esta semana",posterLoading:"Leyendo los colores…",posterFail:"No se pudieron leer los colores en este dispositivo.",pt_red:"Carteles rojos",pt_orange:"Carteles naranjas",pt_gold:"Carteles dorados y amarillos",pt_green:"Carteles verdes",pt_blue:"Carteles azules",pt_purple:"Carteles morados",pt_dark:"Composiciones oscuras",pt_bright:"Composiciones claras",pt_pale:"Tonos pálidos",deepOpen:"Abrir el análisis profundo (tras verla)",deepNote:"Interpretación, revaloraciones y resumen completo: spoilers",moreFilters:"Más filtros",lessFilters:"Menos filtros",checkedLabel:"Comprobado",daysAgo:"hace {n} días",staleTag:"Por reverificar"},
+fr:{tonightH:"Le film de ce soir",tonightSub:"Trois films selon votre temps, votre humeur et votre compagnie. Le filtrage fin reste dans les rayons.",tMoodL:"Humeur",tPeopleL:"Compagnie",timeAny:"Sans limite",md_laugh:"Rire",md_cry:"Pleurer",md_thrill:"Frissons",md_wonder:"Émerveillement",md_warm:"Douceur",md_think:"Réfléchir",mdwhy_laugh:"pour une soirée de rires",mdwhy_cry:"pour pleurer un bon coup",mdwhy_thrill:"une tension constante",mdwhy_wonder:"un monde jamais vu",mdwhy_warm:"vous laisse le cœur chaud",mdwhy_think:"reste en tête après",pp_solo:"Seul",pp_pair:"À deux",pp_family:"En famille",pp_friends:"Entre amis",reasonFit:"tient dans votre temps",noPick:"Aucun film ne correspond. Essayez plus de temps ou une autre humeur.",featH:"À la une aujourd'hui",todayProp:"L'accessoire du jour",todayLater:"Réévalué — un film",quickH:"Par temps disponible",shortH:"Chefs-d'œuvre courts",shortSub:"Moins de 90 minutes, note TMDB 7,8+ (permanent)",journeyH:"Parcours de réalisateurs",journeySub:"Suivez un réalisateur : entrée, tournant, œuvre de maturité. Les films vus sont marqués.",jEntry:"Entrée",jTurn:"Tournant",jMature:"Maturité",jRule:"Construction du parcours : les films du réalisateur sont triés par année ; les trois premiers forment l'entrée, le mieux noté des années médianes est le tournant, le mieux noté des années tardives est l'œuvre de maturité.",jCount:"{n} au catalogue",compareH:"Comparer deux films",compareSub:"Remakes, ou le même réalisateur jeune puis mûr : certaines choses ne se voient que côte à côte.",cmpYear:"Année",cmpJourney:"Place dans la filiation",cmpPick:"Choisissez un film",cmpJourneyVal:"{i} sur {n} de {d} ici (par année)",diaryH:"Journal de cinéma",diarySub:"Exportez vos films vus en résumé mensuel et annuel. Le partage reste toujours votre choix.",diaryBtn:"Exporter le journal (vue impression)",diaryEmpty:"Aucun film vu pour l'instant.",diaryNote:"La date est enregistrée à partir du jour où vous marquez un film comme vu ; les anciens relevés sont regroupés sans date.",diaryUndated:"Sans date",diaryTotal:"Total",diaryAvg:"Moyenne",diaryTitle:"Journal de cinéma",posterH:"Lire les affiches — couleur et composition",posterSub:"Un dossier hebdomadaire qui lit réellement les couleurs de chaque affiche et les groupe par famille, ou par composition claire ou sombre.",posterWeek:"Cette semaine",posterLoading:"Lecture des couleurs…",posterFail:"Impossible de lire les couleurs sur cet appareil.",pt_red:"Affiches rouges",pt_orange:"Affiches orange",pt_gold:"Affiches dorées et jaunes",pt_green:"Affiches vertes",pt_blue:"Affiches bleues",pt_purple:"Affiches violettes",pt_dark:"Compositions sombres",pt_bright:"Compositions claires",pt_pale:"Tons pâles",deepOpen:"Ouvrir l'analyse approfondie (après le visionnage)",deepNote:"Interprétation, réévaluations et résumé complet — spoilers",moreFilters:"Plus de filtres",lessFilters:"Moins de filtres",checkedLabel:"Vérifié le",daysAgo:"il y a {n} jours",staleTag:"À revérifier"},
+zh:{tonightH:"今晚这一部",tonightSub:"只用剩余时间、心情和人数选出3部。精细筛选留在下面的架子上。",tMoodL:"心情",tPeopleL:"人数",timeAny:"不限",md_laugh:"想笑",md_cry:"想哭",md_thrill:"紧张刺激",md_wonder:"想惊奇",md_warm:"想温暖",md_think:"想思考",mdwhy_laugh:"适合想笑的夜晚",mdwhy_cry:"可以尽情哭一场",mdwhy_thrill:"全程手心冒汗",mdwhy_wonder:"走进从未见过的世界",mdwhy_warm:"看完心里暖暖的",mdwhy_think:"看完还会留在脑海里",pp_solo:"一个人",pp_pair:"两个人",pp_family:"家人",pp_friends:"朋友",reasonFit:"能在剩余时间内看完",noPick:"没有符合条件的作品。试着延长时间或换个心情。",featH:"今日特辑",todayProp:"今日道具",todayLater:"评价反转的一部",quickH:"按时间找",shortH:"短篇名作",shortSub:"90分钟以内、TMDB评分7.8以上（常设）",journeyH:"导演之旅",journeySub:"按「入门→转折→成熟」追随代表导演。看过的作品会打上标记。",jEntry:"入门",jTurn:"转折",jMature:"成熟",jRule:"路线生成方式：将该导演的收录作品按年代排序，最初3部为入门，中期评分最高者为转折，后期评分最高者为成熟，均为机械选取。",jCount:"收录{n}部",compareH:"两部对比",compareSub:"重拍片、同一导演的年轻与成熟时期——有些东西只有并排才看得见。",cmpYear:"年代",cmpJourney:"谱系中的位置",cmpPick:"请选择作品",cmpJourneyVal:"{d}收录作中第{i}/{n}部（按年代）",diaryH:"电影日记",diarySub:"把观影记录按月、按年汇总导出。是否分享只由你之后决定。",diaryBtn:"导出电影日记（打印版）",diaryEmpty:"还没有「看过」的记录。",diaryNote:"观影日期从你标记「看过」之日起记录；此前的记录归入「无日期」。",diaryUndated:"无日期",diaryTotal:"总计",diaryAvg:"平均",diaryTitle:"电影日记",posterH:"看海报——色彩与构图",posterSub:"实际读取每张海报的颜色、按色彩家族排列的每周特辑；也可以按明暗构图选择。",posterWeek:"本周特辑",posterLoading:"正在读取海报颜色…",posterFail:"此设备无法读取颜色。",pt_red:"红色海报",pt_orange:"橙色海报",pt_gold:"金色·黄色海报",pt_green:"绿色海报",pt_blue:"蓝色海报",pt_purple:"紫色海报",pt_dark:"暗调构图",pt_bright:"明调构图",pt_pale:"淡色色调",deepOpen:"打开看后深挖",deepNote:"包含解读、评价反转与完整剧情（剧透）",moreFilters:"详细筛选",lessFilters:"收起筛选",checkedLabel:"确认日",daysAgo:"{n}天前",staleTag:"需重新确认"},
+zht:{tonightH:"今晚這一部",tonightSub:"只用剩餘時間、心情和人數選出3部。精細篩選留在下面的架子上。",tMoodL:"心情",tPeopleL:"人數",timeAny:"不限",md_laugh:"想笑",md_cry:"想哭",md_thrill:"緊張刺激",md_wonder:"想驚奇",md_warm:"想溫暖",md_think:"想思考",mdwhy_laugh:"適合想笑的夜晚",mdwhy_cry:"可以盡情哭一場",mdwhy_thrill:"全程手心冒汗",mdwhy_wonder:"走進從未見過的世界",mdwhy_warm:"看完心裡暖暖的",mdwhy_think:"看完還會留在腦海裡",pp_solo:"一個人",pp_pair:"兩個人",pp_family:"家人",pp_friends:"朋友",reasonFit:"能在剩餘時間內看完",noPick:"沒有符合條件的作品。試著延長時間或換個心情。",featH:"今日特輯",todayProp:"今日道具",todayLater:"評價反轉的一部",quickH:"按時間找",shortH:"短篇名作",shortSub:"90分鐘以內、TMDB評分7.8以上（常設）",journeyH:"導演之旅",journeySub:"按「入門→轉折→成熟」追隨代表導演。看過的作品會打上標記。",jEntry:"入門",jTurn:"轉折",jMature:"成熟",jRule:"路線生成方式：將該導演的收錄作品按年代排序，最初3部為入門，中期評分最高者為轉折，後期評分最高者為成熟，均為機械選取。",jCount:"收錄{n}部",compareH:"兩部對比",compareSub:"重拍片、同一導演的年輕與成熟時期——有些東西只有並排才看得見。",cmpYear:"年代",cmpJourney:"譜系中的位置",cmpPick:"請選擇作品",cmpJourneyVal:"{d}收錄作中第{i}/{n}部（按年代）",diaryH:"電影日記",diarySub:"把觀影記錄按月、按年彙總匯出。是否分享只由你之後決定。",diaryBtn:"匯出電影日記（列印版）",diaryEmpty:"還沒有「看過」的記錄。",diaryNote:"觀影日期從你標記「看過」之日起記錄；此前的記錄歸入「無日期」。",diaryUndated:"無日期",diaryTotal:"總計",diaryAvg:"平均",diaryTitle:"電影日記",posterH:"看海報——色彩與構圖",posterSub:"實際讀取每張海報的顏色、按色彩家族排列的每週特輯；也可以按明暗構圖選擇。",posterWeek:"本週特輯",posterLoading:"正在讀取海報顏色…",posterFail:"此裝置無法讀取顏色。",pt_red:"紅色海報",pt_orange:"橙色海報",pt_gold:"金色·黃色海報",pt_green:"綠色海報",pt_blue:"藍色海報",pt_purple:"紫色海報",pt_dark:"暗調構圖",pt_bright:"明調構圖",pt_pale:"淡色色調",deepOpen:"打開看後深挖",deepNote:"包含解讀、評價反轉與完整劇情（劇透）",moreFilters:"詳細篩選",lessFilters:"收起篩選",checkedLabel:"確認日",daysAgo:"{n}天前",staleTag:"需重新確認"},
+pt:{tonightH:"O filme desta noite",tonightSub:"Três filmes só com o seu tempo, humor e companhia. A filtragem fina fica nas prateleiras abaixo.",tMoodL:"Humor",tPeopleL:"Companhia",timeAny:"Sem limite",md_laugh:"Rir",md_cry:"Chorar",md_thrill:"Emoção",md_wonder:"Maravilhar",md_warm:"Conforto",md_think:"Pensar",mdwhy_laugh:"para uma noite de risos",mdwhy_cry:"para chorar à vontade",mdwhy_thrill:"tensão do início ao fim",mdwhy_wonder:"um mundo nunca visto",mdwhy_warm:"deixa o coração quente",mdwhy_think:"fica consigo depois",pp_solo:"Sozinho",pp_pair:"A dois",pp_family:"Família",pp_friends:"Amigos",reasonFit:"cabe no seu tempo",noPick:"Nada correspondeu. Tente mais tempo ou outro humor.",featH:"Destaque de hoje",todayProp:"O objeto do dia",todayLater:"Reavaliado — um filme",quickH:"Por tempo disponível",shortH:"Obras-primas curtas",shortSub:"Menos de 90 minutos, nota TMDB 7,8+ (sempre visível)",journeyH:"Viagens de realizadores",journeySub:"Siga um realizador: entrada, viragem e obra madura. Os vistos têm marca.",jEntry:"Entrada",jTurn:"Viragem",jMature:"Obra madura",jRule:"Como a rota é feita: os filmes do realizador são ordenados por ano; os três primeiros são a entrada, o mais bem avaliado dos anos intermédios é a viragem e o mais bem avaliado dos anos tardios é a obra madura.",jCount:"{n} no índice",compareH:"Comparar dois filmes",compareSub:"Remakes, ou o mesmo realizador jovem e maduro — há coisas que só se veem lado a lado.",cmpYear:"Ano",cmpJourney:"Lugar na genealogia",cmpPick:"Escolha um filme",cmpJourneyVal:"{i} de {n} de {d} aqui (por ano)",diaryH:"Diário de cinema",diarySub:"Exporte o seu registo como resumo mensal e anual. Partilhar é sempre escolha sua.",diaryBtn:"Exportar o diário (vista de impressão)",diaryEmpty:"Ainda não há filmes vistos registados.",diaryNote:"A data é registada a partir do dia em que marca o filme como visto; registos anteriores ficam sem data.",diaryUndated:"Sem data",diaryTotal:"Total",diaryAvg:"Média",diaryTitle:"Diário de cinema",posterH:"Ler cartazes — cor e composição",posterSub:"Um especial semanal que lê as cores reais de cada cartaz e os agrupa por família de cor, ou por composição clara ou escura.",posterWeek:"Esta semana",posterLoading:"A ler as cores dos cartazes…",posterFail:"Não foi possível ler as cores neste dispositivo.",pt_red:"Cartazes vermelhos",pt_orange:"Cartazes laranja",pt_gold:"Cartazes dourados e amarelos",pt_green:"Cartazes verdes",pt_blue:"Cartazes azuis",pt_purple:"Cartazes roxos",pt_dark:"Composições escuras",pt_bright:"Composições claras",pt_pale:"Tons pálidos",deepOpen:"Abrir a análise profunda (depois de ver)",deepNote:"Interpretação, reavaliações e resumo completo — spoilers",moreFilters:"Mais filtros",lessFilters:"Menos filtros",checkedLabel:"Verificado",daysAgo:"há {n} dias",staleTag:"A reverificar"},
+de:{tonightH:"Der Film für heute Abend",tonightSub:"Drei Filme nur nach Restzeit, Stimmung und Gesellschaft. Die Feinfilter bleiben unten in den Regalen.",tMoodL:"Stimmung",tPeopleL:"Gesellschaft",timeAny:"Ohne Limit",md_laugh:"Lachen",md_cry:"Weinen",md_thrill:"Spannung",md_wonder:"Staunen",md_warm:"Wärme",md_think:"Nachdenken",mdwhy_laugh:"für einen lustigen Abend",mdwhy_cry:"zum richtig Ausweinen",mdwhy_thrill:"Spannung von Anfang bis Ende",mdwhy_wonder:"eine Welt, die du nie gesehen hast",mdwhy_warm:"lässt dich warm zurück",mdwhy_think:"bleibt danach im Kopf",pp_solo:"Allein",pp_pair:"Zu zweit",pp_family:"Familie",pp_friends:"Freunde",reasonFit:"passt in deine Restzeit",noPick:"Nichts passte. Versuche mehr Zeit oder eine andere Stimmung.",featH:"Heute im Fokus",todayProp:"Requisit des Tages",todayLater:"Neu bewertet — ein Film",quickH:"Nach verfügbarer Zeit",shortH:"Kurze Meisterwerke",shortSub:"Unter 90 Minuten, TMDB-Wertung 7,8+ (immer da)",journeyH:"Regie-Reisen",journeySub:"Folge einer Regie: Einstieg, Wendepunkt, Spätwerk. Gesehene Filme sind markiert.",jEntry:"Einstieg",jTurn:"Wendepunkt",jMature:"Spätwerk",jRule:"So entsteht die Route: Die Filme der Regie werden nach Jahr sortiert — die ersten drei sind der Einstieg, der bestbewertete der mittleren Jahre der Wendepunkt, der bestbewertete der späten Jahre das Spätwerk.",jCount:"{n} im Index",compareH:"Zwei Filme vergleichen",compareSub:"Remakes oder dieselbe Regie jung und reif — manches sieht man nur nebeneinander.",cmpYear:"Jahr",cmpJourney:"Platz in der Linie",cmpPick:"Film wählen",cmpJourneyVal:"{i} von {n} von {d} hier (nach Jahr)",diaryH:"Filmtagebuch",diarySub:"Exportiere deine gesehenen Filme als Monats- und Jahresübersicht. Teilen bleibt immer deine Entscheidung.",diaryBtn:"Filmtagebuch exportieren (Druckansicht)",diaryEmpty:"Noch keine gesehenen Filme eingetragen.",diaryNote:"Das Datum wird ab dem Tag gespeichert, an dem du einen Film als gesehen markierst; frühere Einträge werden undatiert gruppiert.",diaryUndated:"Undatiert",diaryTotal:"Gesamt",diaryAvg:"Schnitt",diaryTitle:"Filmtagebuch",posterH:"Poster lesen — Farbe & Komposition",posterSub:"Ein wöchentliches Special, das die Farben jedes Posters wirklich ausliest und nach Farbfamilie — oder nach heller und dunkler Komposition — gruppiert.",posterWeek:"Diese Woche",posterLoading:"Posterfarben werden gelesen…",posterFail:"Farben konnten auf diesem Gerät nicht gelesen werden.",pt_red:"Rote Poster",pt_orange:"Orange Poster",pt_gold:"Goldene & gelbe Poster",pt_green:"Grüne Poster",pt_blue:"Blaue Poster",pt_purple:"Lila Poster",pt_dark:"Dunkle Kompositionen",pt_bright:"Helle Kompositionen",pt_pale:"Blasse Töne",deepOpen:"Vertiefung öffnen (nach dem Sehen)",deepNote:"Deutung, Neubewertungen und die volle Zusammenfassung — Spoiler",moreFilters:"Mehr Filter",lessFilters:"Weniger Filter",checkedLabel:"Geprüft",daysAgo:"vor {n} Tagen",staleTag:"Erneut prüfen"},
+it:{tonightH:"Il film di stasera",tonightSub:"Tre film solo in base a tempo, umore e compagnia. I filtri fini restano negli scaffali sotto.",tMoodL:"Umore",tPeopleL:"Compagnia",timeAny:"Senza limite",md_laugh:"Ridere",md_cry:"Piangere",md_thrill:"Brividi",md_wonder:"Meraviglia",md_warm:"Calore",md_think:"Pensare",mdwhy_laugh:"per una serata di risate",mdwhy_cry:"per un bel pianto",mdwhy_thrill:"tensione dall'inizio alla fine",mdwhy_wonder:"un mondo mai visto",mdwhy_warm:"ti lascia il cuore caldo",mdwhy_think:"resta con te dopo",pp_solo:"Da solo",pp_pair:"In due",pp_family:"In famiglia",pp_friends:"Con amici",reasonFit:"sta nel tuo tempo",noPick:"Nessun film corrisponde. Prova con più tempo o un altro umore.",featH:"In evidenza oggi",todayProp:"L'oggetto del giorno",todayLater:"Rivalutato — un film",quickH:"Per tempo disponibile",shortH:"Capolavori brevi",shortSub:"Sotto i 90 minuti, voto TMDB 7,8+ (sempre visibile)",journeyH:"Viaggi d'autore",journeySub:"Segui un regista: esordio, svolta e opera matura. I film visti sono segnati.",jEntry:"Esordio",jTurn:"Svolta",jMature:"Opera matura",jRule:"Come nasce il percorso: i film del regista sono ordinati per anno; i primi tre sono l'esordio, il più votato degli anni centrali è la svolta, il più votato degli anni tardi è l'opera matura.",jCount:"{n} nell'indice",compareH:"Confronta due film",compareSub:"Remake, o lo stesso regista giovane e maturo: certe cose si vedono solo fianco a fianco.",cmpYear:"Anno",cmpJourney:"Posto nella genealogia",cmpPick:"Scegli un film",cmpJourneyVal:"{i} di {n} di {d} qui (per anno)",diaryH:"Diario di cinema",diarySub:"Esporta i film visti come riepilogo mensile e annuale. Condividere resta sempre una tua scelta.",diaryBtn:"Esporta il diario (vista stampa)",diaryEmpty:"Nessun film visto registrato.",diaryNote:"La data viene registrata dal giorno in cui segni un film come visto; i record precedenti sono raggruppati senza data.",diaryUndated:"Senza data",diaryTotal:"Totale",diaryAvg:"Media",diaryTitle:"Diario di cinema",posterH:"Leggere i poster — colore e composizione",posterSub:"Uno speciale settimanale che legge davvero i colori di ogni poster e li raggruppa per famiglia cromatica, o per composizione chiara o scura.",posterWeek:"Questa settimana",posterLoading:"Lettura dei colori dei poster…",posterFail:"Impossibile leggere i colori su questo dispositivo.",pt_red:"Poster rossi",pt_orange:"Poster arancioni",pt_gold:"Poster dorati e gialli",pt_green:"Poster verdi",pt_blue:"Poster blu",pt_purple:"Poster viola",pt_dark:"Composizioni scure",pt_bright:"Composizioni chiare",pt_pale:"Toni pallidi",deepOpen:"Apri l'approfondimento (dopo la visione)",deepNote:"Interpretazione, rivalutazioni e riassunto completo — spoiler",moreFilters:"Più filtri",lessFilters:"Meno filtri",checkedLabel:"Verificato",daysAgo:"{n} giorni fa",staleTag:"Da riverificare"}
+};
+Object.keys(UI2).forEach(function(l){ if (UI[l]) { for (var k in UI2[l]) UI[l][k] = UI2[l][k]; } });
+
 var LANG = "ja";
 var TLANG = "ja";
 var TITLE_LANGS = ["ja","en","ko","es","fr","zh","zht","pt","de","it"];
@@ -562,7 +638,7 @@ function provHTML(f){
     });
   }
   if (!body) body = '<p class="none">' + esc(t("watchNone")) + '</p>';
-  return sel + body;
+  return sel + body + watchCheckedHTML();
 }
 function wireProv(f){
   var s = document.getElementById("provCountry");
@@ -734,6 +810,8 @@ function renderViewBtn(){
 function render(){
   renderFacets();
   renderActive();
+  applyFacetSplit();
+  renderExtras();
   renderViewBtn();
   document.getElementById("countLine").innerHTML = FILMS.length + " " + esc(t("films")) + " · " + SHELVES.filter(function(s){ return shelfCount[s[0]]; }).length + " " + esc(t("shelvesW"));
   if (VIEW === "wall"){
@@ -831,11 +909,13 @@ function openDetail(f){
     + '</div></div>'
     + '<div class="d-sec"><h3>'+esc(t("synopsis"))+'</h3><p>'+esc(syn)+'</p></div>'
     + (f.memo ? '<div class="d-sec"><h3>'+esc(t("memoH"))+'</h3><p class="memo-note">'+esc(memoFor(f))+'</p></div>' : '')
+    + (f.props ? '<div class="d-sec" id="dSecProps"><h3>'+esc(t("propsH"))+'</h3><p class="memo-note">'+esc(propsFor(f))+'</p></div>' : '')
+    + '<div class="deepbox"><button type="button" class="deep-btn" id="deepBtn">'+esc(t("deepOpen"))+'</button><span class="deep-note">'+esc(t("deepNote"))+'</span><div id="deepBody" hidden>'
     + (f.nema ? '<div class="d-sec" id="dSecNema"><h3>'+esc(t("nemaH"))+'</h3><p class="memo-note">'+esc(nemaFor(f))+'</p></div>' : '')
     + (f.lens ? '<div class="d-sec" id="dSecLens"><h3>'+esc(t("lensH"))+'</h3><p class="memo-note">'+esc(lensFor(f))+'</p></div>' : '')
-    + (f.props ? '<div class="d-sec" id="dSecProps"><h3>'+esc(t("propsH"))+'</h3><p class="memo-note">'+esc(propsFor(f))+'</p></div>' : '')
     + (f.later ? '<div class="d-sec" id="dSecLater"><h3>'+esc(t("laterH"))+'</h3><p class="memo-note">'+esc(laterFor(f))+'</p></div>' : '')
     + '<div class="d-sec"><h3>'+esc(t("summary"))+'</h3>' + (summary ? '<p>'+esc(summary)+'</p>' : '<p class="none">'+esc(t("noSummary"))+'</p>') + '</div>'
+    + '</div></div>'
     + '<div class="d-sec"><h3>'+esc(t("watchH"))+'</h3><div id="provBox">'+provHTML(f)+'</div><p class="prov-src">'+esc(t("watchSrc"))+'</p></div>'
     + '<div class="recbox"><h3 style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;letter-spacing:.28em;color:var(--dim);margin-bottom:10px">'+esc(t("myRecord"))+'</h3>'
     + '<div class="rec-row">'
@@ -863,6 +943,8 @@ function openDetail(f){
   var avb = document.getElementById("addrCopyVBtn");
   if (avb) avb.addEventListener("click", function(){ copyText(addrURL(addrCodeOf(f.tmdb), true), avb); });
   wireProv(f);
+  var deepBtn = document.getElementById("deepBtn");
+  if (deepBtn) deepBtn.addEventListener("click", function(){ var db = document.getElementById("deepBody"); if (db) db.hidden = !db.hidden; });
   detailEl.querySelectorAll("[data-df]").forEach(function(el){
     el.addEventListener("click", function(){
       var kind = el.getAttribute("data-df"), v = el.getAttribute("data-v");
@@ -881,6 +963,7 @@ function openDetail(f){
       var v = el.getAttribute("data-rec");
       var rec = records[f.tmdb] || {};
       rec.status = (rec.status === v) ? "" : v;
+      if (rec.status === "watched" && !rec.watchedAt) rec.watchedAt = Date.now();
       records[f.tmdb] = rec; saveRecords();
       openDetail(f); render();
     });
@@ -985,6 +1068,322 @@ window.__CINEMA_TEST__ = { films: FILMS, state: F, matches: matches, setState: f
     amb.appendChild(img);
   });
 })();
+
+/* ===== STUDIO fresh-review apply 2026-12-21 — FILM F-01..F-10 ===== */
+var WATCH_CHECKED = "2026-12-19"; /* the day the provider data in this page was retrieved (see watchSrc) */
+function watchCheckedHTML(){
+  var days = Math.floor((Date.now() - new Date(WATCH_CHECKED + "T00:00:00Z").getTime()) / 86400000);
+  if (!(days >= 0)) days = 0;
+  var stale = days > 30;
+  return '<p class="prov-checked' + (stale ? " stale" : "") + '">' + esc(t("checkedLabel")) + ": " + WATCH_CHECKED + " (" + esc(t("daysAgo").replace("{n}", days)) + ")" + (stale ? " · " + esc(t("staleTag")) : "") + '</p>';
+}
+var TN = { mins: 120, mood: "", people: "solo" };
+var MOODS = { laugh:["Comedy"], cry:["Drama","Romance"], thrill:["Thriller","Horror","Mystery","Crime"], wonder:["Science Fiction","Fantasy","Adventure"], warm:["Family","Animation","Romance"], think:["Documentary","History","Drama"] };
+var MORE_OPEN = false, MORE_MANUAL = false;
+var EXOPEN = {};
+var CMP = { a: "", b: "" };
+var PTYPE = "";
+var PCOLORS = null, PLOADING = false, PFAILED = false;
+function byId(id){ for (var i = 0; i < FILMS.length; i++) if (FILMS[i].tmdb === id) return FILMS[i]; return null; }
+function dayIndex(){ return Math.floor(Date.now() / 86400000); }
+function openById(id){ var f = byId(id); if (f) openDetail(f); }
+function xchip(label, on, attrs){ return '<button type="button" class="xchip' + (on ? " on" : "") + '" ' + attrs + '>' + esc(label) + '</button>'; }
+function miniCard(f, extra){
+  var r = recOf(f.tmdb);
+  return '<button type="button" class="xmini" data-openid="' + f.tmdb + '"><img src="' + esc(f.poster) + '" alt="' + esc(dispTitle(f)) + '" loading="lazy"><span class="xm-t">' + esc(dispTitle(f)) + '</span><span class="xm-m">' + f.year + ' · ' + f.runtime + esc(t("min")) + (f.rating ? ' · ★' + f.rating.toFixed(1) : '') + (r && r.status === "watched" ? ' · ' + esc(t("watched")) : '') + '</span>' + (extra || "") + '</button>';
+}
+function tonightPicks(){
+  var pool = FILMS.filter(function(f){
+    if (TN.mins && f.runtime > TN.mins) return false;
+    var r = recOf(f.tmdb); if (r && r.status === "watched") return false;
+    if (TN.mood && MOODS[TN.mood]){ var gs = MOODS[TN.mood]; if (!f.genres.some(function(g){ return gs.indexOf(g) >= 0; })) return false; }
+    if (TN.people === "family" && f.genres.indexOf("Family") < 0 && f.genres.indexOf("Animation") < 0) return false;
+    return true;
+  });
+  pool.sort(function(a, b){
+    if (TN.people === "friends") return (b.popularity || 0) - (a.popularity || 0) || (b.rating || 0) - (a.rating || 0);
+    return (b.rating || 0) - (a.rating || 0) || (b.popularity || 0) - (a.popularity || 0);
+  });
+  return pool.slice(0, 3);
+}
+function reasonFor(f){
+  var parts = [];
+  if (TN.mood) parts.push(t("mdwhy_" + TN.mood));
+  if (f.genres.length) parts.push(genreName(f.genres[0]));
+  if (f.directors.length) parts.push(f.directors[0]);
+  if (f.rating) parts.push("★" + f.rating.toFixed(1));
+  parts.push(f.runtime + t("min") + " · " + t("reasonFit"));
+  return parts.join(" — ");
+}
+function renderTonight(el){
+  var h = '<div class="x-head"><h2>' + esc(t("tonightH")) + '</h2><span class="x-sub">' + esc(t("tonightSub")) + '</span></div>';
+  h += '<div class="x-row"><span class="x-lab">' + esc(t("bucket")) + '</span>';
+  [45, 60, 90, 120, 180, 0].forEach(function(m){ h += xchip(m ? m + t("min") : t("timeAny"), TN.mins === m, 'data-tn="mins" data-v="' + m + '"'); });
+  h += '</div><div class="x-row"><span class="x-lab">' + esc(t("tMoodL")) + '</span>';
+  ["laugh","cry","thrill","wonder","warm","think"].forEach(function(m){ h += xchip(t("md_" + m), TN.mood === m, 'data-tn="mood" data-v="' + m + '"'); });
+  h += '</div><div class="x-row"><span class="x-lab">' + esc(t("tPeopleL")) + '</span>';
+  ["solo","pair","family","friends"].forEach(function(p){ h += xchip(t("pp_" + p), TN.people === p, 'data-tn="people" data-v="' + p + '"'); });
+  h += '</div>';
+  var picks = tonightPicks();
+  if (!picks.length) h += '<p class="x-none">' + esc(t("noPick")) + '</p>';
+  else h += '<div class="x-picks">' + picks.map(function(f){ return '<div class="xpick">' + miniCard(f) + '<p class="x-reason">' + esc(reasonFor(f)) + '</p></div>'; }).join("") + '</div>';
+  el.innerHTML = h;
+  el.querySelectorAll("[data-tn]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-tn"), v = b.getAttribute("data-v");
+      if (k === "mins") TN.mins = +v;
+      else if (k === "mood") TN.mood = (TN.mood === v) ? "" : v;
+      else TN.people = v;
+      renderExtras();
+    });
+  });
+  bindOpen(el);
+}
+var PROP_IDS = [11, 630, 601, 85, 620, 78, 603, 157336, 105, 165, 155];
+var LATER_IDS = [278, 1585, 78, 694, 62, 426, 1091, 22538, 10386, 115, 9323, 68, 97];
+function renderFeat(el){
+  var d = dayIndex();
+  var pf = byId(PROP_IDS[d % PROP_IDS.length]);
+  var lf = byId(LATER_IDS[(d * 7 + 3) % LATER_IDS.length]);
+  var h = '<div class="x-head"><h2>' + esc(t("featH")) + '</h2></div><div class="x-picks">';
+  if (pf) h += '<div class="xpick"><span class="x-tag">' + esc(t("todayProp")) + '</span>' + miniCard(pf) + '<p class="x-reason">' + esc(propsFor(pf).slice(0, 110)) + '…</p></div>';
+  if (lf) h += '<div class="xpick"><span class="x-tag">' + esc(t("todayLater")) + '</span>' + miniCard(lf) + '<p class="x-reason">' + esc(laterFor(lf).slice(0, 110)) + '…</p></div>';
+  h += '</div>';
+  el.innerHTML = h;
+  bindOpen(el);
+}
+function renderQuick(el){
+  var h = '<div class="x-head"><h2>' + esc(t("quickH")) + '</h2></div><div class="x-row">';
+  BUCKETS.forEach(function(x){ if (bucketCount[x[0]]) h += xchip(bucketLabel(x), !!F.buckets[x[0]], 'data-qb="' + x[0] + '"') + ''; });
+  h += '</div>';
+  var shorts = FILMS.filter(function(f){ return f.runtime && f.runtime < 90 && (f.rating || 0) >= 7.8; }).sort(function(a, b){ return (b.rating || 0) - (a.rating || 0); }).slice(0, 12);
+  h += '<div class="x-head" style="margin-top:14px"><h2>' + esc(t("shortH")) + '</h2><span class="x-sub">' + esc(t("shortSub")) + '</span></div>';
+  h += '<div class="x-scroll">' + shorts.map(function(f){ return miniCard(f); }).join("") + '</div>';
+  el.innerHTML = h;
+  el.querySelectorAll("[data-qb]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-qb");
+      if (F.buckets[v]) delete F.buckets[v]; else { F.buckets = {}; F.buckets[v] = 1; }
+      VIEW = "list"; render();
+      var r = document.getElementById("root"); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  bindOpen(el);
+}
+function bindOpen(scope){
+  scope.querySelectorAll("[data-openid]").forEach(function(b){
+    b.addEventListener("click", function(){ openById(+b.getAttribute("data-openid")); });
+  });
+}
+function journeys(){
+  var byDir = {};
+  FILMS.forEach(function(f){ (f.directors || []).forEach(function(d){ (byDir[d] = byDir[d] || []).push(f); }); });
+  var names = Object.keys(byDir).filter(function(d){ return byDir[d].length >= 6; });
+  names.sort(function(a, b){ return byDir[b].length - byDir[a].length || a.localeCompare(b); });
+  return names.slice(0, 10).map(function(d){
+    var list = byDir[d].slice().sort(function(a, b){ return a.year - b.year || (b.rating || 0) - (a.rating || 0); });
+    var entry = list.slice(0, 3);
+    var rest = list.slice(3);
+    var half = Math.ceil(rest.length / 2);
+    var best = function(arr){ return arr.slice().sort(function(a, b){ return (b.rating || 0) - (a.rating || 0); })[0]; };
+    return { name: d, all: list, entry: entry, turn: best(rest.slice(0, half)), mature: best(rest.slice(half)) };
+  });
+}
+function stepHTML(label, f){
+  if (!f) return "";
+  var r = recOf(f.tmdb);
+  return '<span class="j-step"><span class="j-lab">' + esc(label) + '</span><button type="button" class="j-film" data-openid="' + f.tmdb + '">' + esc(dispTitle(f)) + ' (' + f.year + ')' + (r && r.status === "watched" ? ' <span class="j-watched">✓ ' + esc(t("watched")) + '</span>' : '') + '</button></span>';
+}
+function renderJourneys(el){
+  var h = '<summary>' + esc(t("journeyH")) + '</summary><div class="x-fold-body"><p class="x-sub">' + esc(t("journeySub")) + '</p>';
+  journeys().forEach(function(j){
+    h += '<div class="journey"><div class="j-head">' + esc(j.name) + ' <span class="j-count">' + esc(t("jCount").replace("{n}", j.all.length)) + '</span></div><div class="j-steps">'
+      + j.entry.map(function(f){ return stepHTML(t("jEntry"), f); }).join('<span class="j-arrow">→</span>')
+      + '<span class="j-arrow">→</span>' + stepHTML(t("jTurn"), j.turn)
+      + '<span class="j-arrow">→</span>' + stepHTML(t("jMature"), j.mature)
+      + '</div></div>';
+  });
+  h += '<p class="x-note">' + esc(t("jRule")) + '</p></div>';
+  el.innerHTML = h;
+  bindOpen(el);
+}
+function journeyPos(f){
+  if (!f.directors.length) return "—";
+  var d = f.directors[0];
+  var list = FILMS.filter(function(x){ return (x.directors || []).indexOf(d) >= 0; }).sort(function(a, b){ return a.year - b.year; });
+  var i = list.indexOf(f);
+  return t("cmpJourneyVal").replace("{d}", d).replace("{i}", i + 1).replace("{n}", list.length);
+}
+function renderCompare(el){
+  var sorted = FILMS.slice().sort(function(a, b){ return dispTitle(a).localeCompare(dispTitle(b)); });
+  var opts = function(sel){ return '<option value="">' + esc(t("cmpPick")) + '</option>' + sorted.map(function(f){ return '<option value="' + f.tmdb + '"' + (String(f.tmdb) === String(sel) ? " selected" : "") + '>' + esc(dispTitle(f)) + ' (' + f.year + ')</option>'; }).join(""); };
+  var h = '<summary>' + esc(t("compareH")) + '</summary><div class="x-fold-body"><p class="x-sub">' + esc(t("compareSub")) + '</p>'
+    + '<div class="cmp-sels"><select id="cmpA" class="facetsel">' + opts(CMP.a) + '</select><select id="cmpB" class="facetsel">' + opts(CMP.b) + '</select></div>';
+  var A = CMP.a ? byId(+CMP.a) : null, B = CMP.b ? byId(+CMP.b) : null;
+  if (A && B){
+    var row = function(label, va, vb){ return '<tr><th>' + esc(label) + '</th><td>' + esc(va) + '</td><td>' + esc(vb) + '</td></tr>'; };
+    h += '<table class="cmp-table"><tr><th></th><th>' + esc(dispTitle(A)) + '</th><th>' + esc(dispTitle(B)) + '</th></tr>'
+      + row(t("cmpYear"), A.year, B.year)
+      + row(t("bucket"), A.runtime + t("min"), B.runtime + t("min"))
+      + row(t("country"), (A.countries || []).join(", "), (B.countries || []).join(", "))
+      + row(t("tmdbScore"), A.rating ? A.rating.toFixed(1) : "—", B.rating ? B.rating.toFixed(1) : "—")
+      + row(t("genre"), A.genres.map(genreName).join(", "), B.genres.map(genreName).join(", "))
+      + row(t("director"), (A.directors || []).join(", "), (B.directors || []).join(", "))
+      + row(t("shelf"), A.shelves.map(function(s){ var sh = SHELF_NAME[s]; return sh ? shelfName(sh) : s; }).join(", "), B.shelves.map(function(s){ var sh = SHELF_NAME[s]; return sh ? shelfName(sh) : s; }).join(", "))
+      + row(t("cmpJourney"), journeyPos(A), journeyPos(B))
+      + '</table>';
+  }
+  h += '</div>';
+  el.innerHTML = h;
+  var sa = document.getElementById("cmpA"), sb = document.getElementById("cmpB");
+  if (sa) sa.addEventListener("change", function(){ CMP.a = sa.value; renderExtras(); });
+  if (sb) sb.addEventListener("change", function(){ CMP.b = sb.value; renderExtras(); });
+}
+function watchedList(){
+  return FILMS.filter(function(f){ var r = recOf(f.tmdb); return r && r.status === "watched"; });
+}
+function renderDiary(el){
+  var w = watchedList();
+  var h = '<summary>' + esc(t("diaryH")) + '</summary><div class="x-fold-body"><p class="x-sub">' + esc(t("diarySub")) + '</p>'
+    + '<p class="x-note">' + esc(t("diaryNote")) + '</p>'
+    + '<p class="x-count">' + esc(t("watched")) + ': ' + w.length + ' ' + esc(t("films")) + '</p>'
+    + (w.length ? '<button type="button" class="x-btn" id="diaryBtn">' + esc(t("diaryBtn")) + '</button>' : '<p class="x-none">' + esc(t("diaryEmpty")) + '</p>')
+    + '</div>';
+  el.innerHTML = h;
+  var b = document.getElementById("diaryBtn");
+  if (b) b.addEventListener("click", exportDiary);
+}
+function exportDiary(){
+  var w = watchedList().map(function(f){ return { f: f, r: recOf(f.tmdb) || {} }; });
+  var groups = {}, years = {};
+  w.forEach(function(x){
+    var key = t("diaryUndated");
+    if (x.r.watchedAt){ var d = new Date(x.r.watchedAt); key = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2); var y = String(d.getFullYear()); years[y] = (years[y] || 0) + 1; }
+    (groups[key] = groups[key] || []).push(x);
+  });
+  var keys = Object.keys(groups).sort().reverse();
+  var body = '<h1>' + esc(t("diaryTitle")) + '</h1><p>' + esc(t("diaryTotal")) + ': ' + w.length + '</p>';
+  Object.keys(years).sort().reverse().forEach(function(y){ body += '<p>' + y + ': ' + years[y] + '</p>'; });
+  keys.forEach(function(k){
+    var arr = groups[k];
+    var stars = arr.filter(function(x){ return x.r.stars; });
+    var avg = stars.length ? (stars.reduce(function(s, x){ return s + x.r.stars; }, 0) / stars.length).toFixed(1) : "—";
+    body += '<h2>' + esc(k) + ' (' + arr.length + ') · ' + esc(t("diaryAvg")) + ' ★' + avg + '</h2><ul>'
+      + arr.map(function(x){ return '<li>' + esc(dispTitle(x.f)) + ' (' + x.f.year + ')' + (x.r.stars ? ' ★' + x.r.stars : '') + (x.r.memo ? ' — ' + esc(x.r.memo) : '') + '</li>'; }).join("") + '</ul>';
+  });
+  var html = '<!DOCTYPE html><html lang="' + LANG + '"><head><meta charset="utf-8"><title>' + esc(t("diaryTitle")) + '</title><style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;color:#111}h1{font-size:28px}h2{font-size:18px;margin-top:28px;border-bottom:1px solid #999;padding-bottom:4px}li{margin:4px 0}@media print{body{margin:0}}</style></head><body>' + body + '</body></html>';
+  var win = window.open("", "_blank");
+  if (win){ win.document.open(); win.document.write(html); win.document.close(); }
+  else {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    a.download = "film-diary.html"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+}
+var PTYPES = ["red","orange","gold","green","blue","purple","dark","bright","pale"];
+function weekType(){ var wk = Math.floor(Date.now() / 604800000); return PTYPES[wk % PTYPES.length]; }
+function classifyPoster(img){
+  try {
+    var c = document.createElement("canvas"); c.width = 10; c.height = 15;
+    var ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, 10, 15);
+    var d = ctx.getImageData(0, 0, 10, 15).data;
+    var r = 0, g = 0, b = 0, n = 0;
+    for (var i = 0; i < d.length; i += 4){ r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+    r /= n; g /= n; b /= n;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    var v = mx / 255, s = mx ? (mx - mn) / mx : 0;
+    var hue = 0;
+    if (mx !== mn){ if (mx === r) hue = 60 * (((g - b) / (mx - mn)) % 6); else if (mx === g) hue = 60 * ((b - r) / (mx - mn) + 2); else hue = 60 * ((r - g) / (mx - mn) + 4); }
+    if (hue < 0) hue += 360;
+    if (v < 0.22) return "dark";
+    if (s < 0.16) return v > 0.6 ? "pale" : "dark";
+    if (v > 0.8 && s < 0.5) return "bright";
+    if (hue < 15 || hue >= 345) return "red";
+    if (hue < 45) return "orange";
+    if (hue < 70) return "gold";
+    if (hue < 160) return "green";
+    if (hue < 200) return "blue";
+    if (hue < 290) return "purple";
+    return "red";
+  } catch (e) { return null; }
+}
+function analyzePosters(){
+  if (PLOADING || PCOLORS) return;
+  PLOADING = true;
+  var top = FILMS.slice().sort(function(a, b){ return (b.popularity || 0) - (a.popularity || 0); }).slice(0, 160);
+  var out = {}, started = 0, finished = 0, failed = 0;
+  var finishOne = function(){
+    finished++;
+    if (finished >= top.length){ PCOLORS = out; PLOADING = false; if (failed > top.length * 0.8) PFAILED = true; renderExtras(); return; }
+    next();
+  };
+  var next = function(){
+    if (started >= top.length) return;
+    var f = top[started++];
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function(){ var fam = classifyPoster(img); if (fam) out[f.tmdb] = fam; else failed++; finishOne(); };
+    img.onerror = function(){ failed++; finishOne(); };
+    img.src = f.poster.replace("/w500/", "/w92/");
+  };
+  for (var i = 0; i < 6; i++) next();
+}
+function renderPoster(el){
+  var wt = weekType();
+  var type = PTYPE || wt;
+  var h = '<summary>' + esc(t("posterH")) + '</summary><div class="x-fold-body"><p class="x-sub">' + esc(t("posterSub")) + '</p>'
+    + '<p class="x-note">' + esc(t("posterWeek")) + ': ' + esc(t("pt_" + wt)) + '</p><div class="x-row">'
+    + PTYPES.map(function(p){ return xchip(t("pt_" + p), type === p, 'data-pt="' + p + '"'); }).join("") + '</div>';
+  if (PFAILED) h += '<p class="x-none">' + esc(t("posterFail")) + '</p>';
+  else if (!PCOLORS) h += '<p class="x-note">' + esc(t("posterLoading")) + '</p>';
+  else {
+    var list = FILMS.filter(function(f){ return PCOLORS[f.tmdb] === type; }).sort(function(a, b){ return (b.popularity || 0) - (a.popularity || 0); }).slice(0, 24);
+    h += '<div class="x-wall">' + list.map(function(f){ return '<button type="button" class="xw" data-openid="' + f.tmdb + '"><img src="' + esc(f.poster) + '" alt="' + esc(dispTitle(f)) + '" loading="lazy"></button>'; }).join("") + '</div>';
+  }
+  h += '</div>';
+  el.innerHTML = h;
+  el.querySelectorAll("[data-pt]").forEach(function(b){
+    b.addEventListener("click", function(){ PTYPE = b.getAttribute("data-pt"); renderExtras(); });
+  });
+  bindOpen(el);
+  if (EXOPEN.poster && !PCOLORS && !PFAILED) analyzePosters();
+}
+function foldShell(id, renderer){
+  var el = document.getElementById(id);
+  if (!el) return;
+  var wasOpen = !!EXOPEN[id];
+  renderer(el);
+  var det = el;
+  det.open = wasOpen;
+  if (!det.__wired){ det.__wired = true; det.addEventListener("toggle", function(){ EXOPEN[id] = det.open; if (det.open && id === "xPoster") renderExtras(); }); }
+}
+function renderExtras(){
+  var tn = document.getElementById("xTonight"); if (tn) renderTonight(tn);
+  var ft = document.getElementById("xFeat"); if (ft) renderFeat(ft);
+  var qk = document.getElementById("xQuick"); if (qk) renderQuick(qk);
+  foldShell("xJourneys", renderJourneys);
+  foldShell("xCompare", renderCompare);
+  foldShell("xPoster", renderPoster);
+  foldShell("xDiary", renderDiary);
+}
+function applyFacetSplit(){
+  var groups = facetsEl.querySelectorAll(".fgroup");
+  var MORE = { director: 1, cast: 1, decades: 1, countries: 1, watch: 1, status: 1, stars: 1 };
+  var secondaryActive = F.directorSel || F.castSel || F.provCC || Object.keys(F.decades).length || Object.keys(F.countries).length || Object.keys(F.providers).length || Object.keys(F.status).length || Object.keys(F.stars).length;
+  if (secondaryActive && !MORE_MANUAL) MORE_OPEN = true;
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "more-btn"; btn.setAttribute("aria-expanded", MORE_OPEN ? "true" : "false");
+  btn.textContent = (MORE_OPEN ? t("lessFilters") : t("moreFilters"));
+  btn.addEventListener("click", function(){ MORE_OPEN = !MORE_OPEN; MORE_MANUAL = true; render(); });
+  var box = document.createElement("div");
+  box.className = "more-facets"; box.style.display = MORE_OPEN ? "block" : "none";
+  var moved = [];
+  groups.forEach(function(g){ if (MORE[g.getAttribute("data-fg")]) moved.push(g); });
+  facetsEl.appendChild(btn);
+  moved.forEach(function(g){ box.appendChild(g); });
+  facetsEl.appendChild(box);
+}
+
 applyStaticLang(); renderSort(); render();
 /* ---- address codes (the-library style): #a=<signed base36 TMDB id>[.v]
    .v lands on the viewpoint sections (Nema / film-studies lens). ---- */
@@ -999,6 +1398,7 @@ applyStaticLang(); renderSort(); render();
   openDetail(f);
   if (m[2] && m[2].indexOf("v") >= 0){
     setTimeout(function(){
+      var db = document.getElementById("deepBody"); if (db) db.hidden = false;
       var sec = document.getElementById("dSecLens") || document.getElementById("dSecNema");
       if (sec){ sec.scrollIntoView({ block: "center" }); sec.classList.add("flash"); setTimeout(function(){ sec.classList.remove("flash"); }, 2100); }
     }, 420);
