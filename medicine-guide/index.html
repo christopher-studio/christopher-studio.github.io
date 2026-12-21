@@ -130,6 +130,11 @@
       .chip.tile .picwrap{ width:88px; height:88px; border-radius:50%; background:var(--accent-soft); overflow:hidden; display:block; flex:0 0 auto; }
       .chip.tile .picwrap img{ width:100%; height:100%; display:block; }
       .chip[aria-pressed="true"]{ border-color:var(--accent); background:var(--accent-soft); font-weight:700; }
+      .qz-tag{ display:inline-block; font-size:.72rem; font-weight:800; line-height:1.6; padding:0 8px; border-radius:999px; white-space:nowrap; }
+      .qz-tag-ok{ background:var(--ok); color:#fff; }
+      .qz-tag-you{ background:var(--surface2); color:var(--ink); border:1px solid var(--line); }
+      .qz-tag-ng{ background:var(--warn); color:#fff; }
+      .chip.qz-ng{ border-color:var(--warn); background:var(--warn-bg); }
       .chip.small{ font-size:.86rem; padding:6px 12px; min-height:38px; }
 
       .seg{ display:flex; flex-wrap:wrap; gap:8px; }
@@ -3551,7 +3556,9 @@ return out;
       if (!pool.length) return null;
       var b = pool[Math.floor(Math.random() * pool.length)];
       var lang = (typeof LANG !== "undefined" && b.stem[LANG]) ? LANG : ((typeof LANG !== "undefined" && LANG === "ja") ? "ja" : "en");
-      return { stem: (b.stem[lang] || b.stem.ja), media: null, choices: b.choices.map(function(c){ return c[lang] || c.ja; }), answer: b.answer, explain: (b.explain[lang] || b.explain.ja), src: b.src || "" };
+      var ord = b.choices.map(function(_, i){ return i; });
+      for (var oi = ord.length - 1; oi > 0; oi--){ var oj = Math.floor(Math.random() * (oi + 1)); var ot = ord[oi]; ord[oi] = ord[oj]; ord[oj] = ot; }
+      return { stem: (b.stem[lang] || b.stem.ja), media: null, choices: ord.map(function(i){ return b.choices[i][lang] || b.choices[i].ja; }), answer: ord.indexOf(b.answer), explain: (b.explain[lang] || b.explain.ja), src: b.src || "" };
     }
     /* ================= QUIZ (auto-generated from guide data) ================= */
     var QUIZ_I18N = {
@@ -3568,6 +3575,9 @@ return out;
       qzCorrect:{ja:"正解です",en:"Correct",ko:"정답입니다",es:"Correcto",fr:"Correct",zh:"回答正确",zht:"回答正確",pt:"Correto",de:"Richtig",it:"Corretto"},
       qzWrong:{ja:"不正解です",en:"Not quite",ko:"오답입니다",es:"Incorrecto",fr:"Pas tout à fait",zh:"回答错误",zht:"回答錯誤",pt:"Incorreto",de:"Nicht ganz",it:"Non esatto"},
       qzExplain:{ja:"解説・出典",en:"Explanation & sources",ko:"해설·출처",es:"Explicación y fuentes",fr:"Explication et sources",zh:"解説与出处",zht:"解説與出處",pt:"Explicação e fontes",de:"Erklärung & Quellen",it:"Spiegazione e fonti"},
+      qzTagAns:{ja:"正解",en:"Correct answer",ko:"정답",es:"Respuesta correcta",fr:"Bonne réponse",zh:"正确答案",zht:"正確答案",pt:"Resposta correta",de:"Richtige Antwort",it:"Risposta corretta"},
+      qzTagYou:{ja:"あなたの回答",en:"Your answer",ko:"내 답",es:"Tu respuesta",fr:"Votre réponse",zh:"你的回答",zht:"你的回答",pt:"Sua resposta",de:"Deine Antwort",it:"La tua risposta"},
+      qzAnsLine:{ja:"正解は「{c}」です。",en:"The correct answer is “{c}”.",ko:"정답은 ‘{c}’입니다.",es:"La respuesta correcta es «{c}».",fr:"La bonne réponse est « {c} ».",zh:"正确答案是“{c}”。",zht:"正確答案是「{c}」。",pt:"A resposta correta é “{c}”.",de:"Die richtige Antwort ist „{c}“.",it:"La risposta corretta è «{c}»."},
       qzResult:{ja:"結果",en:"Result",ko:"결과",es:"Resultado",fr:"Résultat",zh:"结果",zht:"結果",pt:"Resultado",de:"Ergebnis",it:"Risultato"},
       qzAgain:{ja:"もう一度",en:"Try again",ko:"다시 하기",es:"Intentar de nuevo",fr:"Réessayer",zh:"再来一次",zht:"再來一次",pt:"Tentar novamente",de:"Noch einmal",it:"Riprova"},
       qzPool:{ja:"現在の問題プール：約{n}問（自動生成）",en:"Current pool: about {n} questions (auto-generated)",ko:"현재 문제 풀: 약 {n}문제 (자동 생성)",es:"Conjunto actual: unas {n} preguntas (generación automática)",fr:"Pool actuel : environ {n} questions (génération automatique)",zh:"当前题池：约{n}道题（自动生成）",zht:"目前題池：約{n}道題（自動生成）",pt:"Conjunto atual: cerca de {n} perguntas (geração automática)",de:"Aktueller Pool: ca. {n} Fragen (automatisch generiert)",it:"Pool attuale: circa {n} domande (generazione automatica)"},
@@ -3758,7 +3768,7 @@ return out;
     var Q_TYPES_BASIC = ["cat","crude","formula","countryOtc","preg","treats"];
     var Q_TYPES_ADV = ["mech","avoid","sho","struct","crudeR","countryRx"];
     var Q_TYPES_EXAM = ["bank:exam","fmRole","fmStruct","fmFormula"];
-    var quizState = {open:false, scope:"all", diff:"all", list:[], idx:0, score:0, answered:false};
+    var quizState = {open:false, scope:"all", diff:"all", list:[], idx:0, score:0, answered:false, picked:-1};
 
     function renderQuiz(){
       var box = $("quizBox"); if(!box) return;
@@ -3787,13 +3797,20 @@ return out;
           h += '<p style="margin:2px 0 6px;font-weight:600">'+esc(q.stem)+"</p>";
           if(q.media) h += q.media;
           q.choices.forEach(function(c, i){
-            var mark = "";
-            if(quizState.answered){ mark = i===q.answer ? " ✓" : ""; }
-            h += '<button type="button" class="chip" data-qans="'+i+'" style="display:block;width:100%;text-align:left;margin:5px 0;white-space:normal;height:auto;padding:9px 12px"'
-              + (quizState.answered && i===q.answer ? ' aria-pressed="true"' : "") + ">" + esc(c) + mark + "</button>";
+            var tags = "", cls = "chip";
+            if(quizState.answered){
+              if(i===q.answer){ tags += ' <span class="qz-tag qz-tag-ok">✓ ' + esc(qt("qzTagAns")) + "</span>"; }
+              if(i===quizState.picked){
+                if(i===q.answer){ tags += ' <span class="qz-tag qz-tag-you">' + esc(qt("qzTagYou")) + "</span>"; }
+                else { cls += " qz-ng"; tags += ' <span class="qz-tag qz-tag-ng">✗ ' + esc(qt("qzTagYou")) + "</span>"; }
+              }
+            }
+            h += '<button type="button" class="'+cls+'" data-qans="'+i+'" style="display:block;width:100%;text-align:left;margin:5px 0;white-space:normal;height:auto;padding:9px 12px"'
+              + (quizState.answered && i===q.answer ? ' aria-pressed="true"' : "") + ">" + esc(c) + tags + "</button>";
           });
           if(quizState.answered){
             h += '<div class="alert plain" style="margin-top:8px"><b>'+esc(quizState.lastOk ? qt("qzCorrect") : qt("qzWrong"))+"</b><br>"
+              + '<span style="font-weight:700">' + esc(qt("qzAnsLine").replace("{c}", q.choices[q.answer])) + "</span><br>"
               + '<span style="font-weight:700;font-size:.85rem">'+esc(qt("qzExplain"))+"</span><br>" + esc(q.explain)
               + (q.src ? "<br><span class='src'>" + esc(q.src) + "</span>" : "") + "</div>";
             h += '<button type="button" class="chip" id="qzNext" style="margin-top:8px">'+esc(qt("qzNext"))+"</button> ";
@@ -3808,13 +3825,14 @@ return out;
       box.querySelectorAll("[data-qdiff]").forEach(function(b){ b.addEventListener("click", function(){ quizState.diff = b.getAttribute("data-qdiff"); renderQuiz(); }); });
       var st = $("qzStart"); if(st) st.addEventListener("click", startQuiz);
       var ag = $("qzAgain"); if(ag) ag.addEventListener("click", function(){ quizState.list = []; quizState.idx = 0; quizState.score = 0; renderQuiz(); });
-      var nx = $("qzNext"); if(nx) nx.addEventListener("click", function(){ quizState.idx++; quizState.answered = false; renderQuiz(); });
-      var qu = $("qzQuit"); if(qu) qu.addEventListener("click", function(){ quizState.list = []; quizState.idx = 0; quizState.score = 0; quizState.answered = false; renderQuiz(); });
+      var nx = $("qzNext"); if(nx) nx.addEventListener("click", function(){ quizState.idx++; quizState.answered = false; quizState.picked = -1; renderQuiz(); });
+      var qu = $("qzQuit"); if(qu) qu.addEventListener("click", function(){ quizState.list = []; quizState.idx = 0; quizState.score = 0; quizState.answered = false; quizState.picked = -1; renderQuiz(); });
       box.querySelectorAll("[data-qans]").forEach(function(b){ b.addEventListener("click", function(){
         if(quizState.answered) return;
         var i = parseInt(b.getAttribute("data-qans"), 10);
         var q = quizState.list[quizState.idx];
         quizState.answered = true;
+        quizState.picked = i;
         quizState.lastOk = i === q.answer;
         if(quizState.lastOk) quizState.score++;
         renderQuiz();
@@ -3828,7 +3846,7 @@ return out;
         var q = qMake(qpick(types), quizState.scope);
         if(q) list.push(q);
       }
-      quizState.list = list; quizState.idx = 0; quizState.score = 0; quizState.answered = false;
+      quizState.list = list; quizState.idx = 0; quizState.score = 0; quizState.answered = false; quizState.picked = -1;
       renderQuiz();
     }
     (function mountQuiz(){
