@@ -165,6 +165,19 @@ ruby rt{font-size:.52em;letter-spacing:.01em}
   display:inline-flex;align-items:center;min-height:48px;padding:11px 22px;margin-top:14px;
   background:var(--blue);color:#fff;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;
 }
+/* lens round 2 (2026-12-21): rebuttal / author lenses — folded by default */
+.lens2{margin-top:14px;border:1.4px solid rgba(34,48,74,.25);border-radius:10px;background:rgba(34,48,74,.045)}
+.lens2>summary{
+  cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:10px;
+  padding:11px 16px;font-family:Georgia,'Hiragino Mincho ProN',serif;font-size:16.5px;font-weight:700;color:var(--ink);
+}
+.lens2>summary::-webkit-details-marker{display:none}
+.lens2>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);flex:none}
+.lens2[open]>summary::after{transform:rotate(225deg)}
+.lens2 .lens2-body{padding:2px 16px 16px;font-size:14.5px;line-height:1.9;color:#33415C}
+.lens2 .lens2-body.ruby-on{line-height:2.3}
+.lens2 .lens2-src{margin-top:10px;font-size:12.5px;line-height:1.7;color:#5A6B8C}
+.lens2 .lens2-src a{color:var(--blue);font-weight:700}
 .src-link:active{transform:scale(.97)}
 .limited-note{font-size:13px;color:var(--red);line-height:1.8;margin-top:10px;font-weight:600}
 .fb-note{font-size:13px;color:var(--blue);line-height:1.8;margin-top:10px;font-weight:600}
@@ -336,6 +349,9 @@ window.__STUDIO_DICT__ = {
 "conclusionQ": {"ja":"つまり何が分かったの？","en":"So what did they find?","ko":"결국 무엇이 밝혀졌나요?","es":"¿Y qué descubrieron al final?","fr":"Alors, qu'ont-ils découvert ?","zh":"到底弄明白了什么？","zht":"到底弄明白了什麼？","it":"Insomma, che cosa hanno scoperto?","pt":"E o que eles descobriram, afinal?","de":"Was haben sie also herausgefunden?"},
 "unknownQ": {"ja":"まだ何が分かっていないの？","en":"What is still unknown?","ko":"아직 무엇이 밝혀지지 않았나요?","es":"¿Qué es lo que aún no se sabe?","fr":"Qu'est-ce qu'on ne sait pas encore ?","zh":"还有什么是不知道的？","zht":"還有什麼是不知道的？","it":"Che cosa non si sa ancora?","pt":"O que ainda não se sabe?","de":"Was weiß man noch nicht?"},
 "lensTitle": {"ja":"視点ノート","en":"A lens for reading","ko":"관점 노트","es":"Una lente para leer","fr":"Un angle de lecture","zh":"阅读视角","zht":"閱讀視角","it":"Una lente di lettura","pt":"Uma lente de leitura","de":"Eine Lesebrille"},
+"rebuttalTitle": {"ja":"反論の視点 — 後から何と言われたか","en":"The rebuttal lens — what later critics said","ko":"반론의 관점 — 후대 연구는 뭐라고 했나","es":"La lente de la réplica — qué dijeron los críticos después","fr":"L'angle de la réfutation — ce que les critiques ont dit ensuite","zh":"反驳视角——后来的研究怎么说","zht":"反駁視角——後來的研究怎麼說","it":"La lente della confutazione — cosa dissero i critici dopo","pt":"A lente da refutação — o que os críticos disseram depois","de":"Die Widerlegungs-Linse — was spätere Kritiker sagten"},
+"authorTitle": {"ja":"著者の本音の視点 — 論文に書けない話","en":"The author's real story — what the paper can't say","ko":"저자의 속마음 — 논문에 쓸 수 없는 이야기","es":"La historia real del autor — lo que el artículo no puede contar","fr":"La vraie histoire de l'auteur — ce que l'article ne peut pas dire","zh":"作者的心里话——论文里写不出的故事","zht":"作者的心裡話——論文裡寫不出的故事","it":"La storia vera dell'autore — ciò che l'articolo non può dire","pt":"A história real do autor — o que o artigo não pode contar","de":"Die wahre Geschichte des Autors — was in der Arbeit nicht stehen kann"},
+"lensSrcLabel": {"ja":"出典","en":"Source","ko":"출처","es":"Fuente","fr":"Source","zh":"来源","zht":"來源","it":"Fonte","pt":"Fonte","de":"Quelle"},
 "lvElem": {"ja":"小学生","en":"Kids","ko":"초등학생","es":"Primaria","fr":"École primaire","zh":"小学生","zht":"小學生","it":"Bambini","pt":"Ensino fundamental","de":"Grundschule"},
 "lvElemSub": {"ja":"やさしい言葉で","en":"in plain words","ko":"쉬운 말로","es":"con palabras simples","fr":"en mots simples","zh":"用易懂的话","zht":"用易懂的話","it":"con parole semplici","pt":"em palavras simples","de":"in einfachen Worten"},
 "lvJunior": {"ja":"中学生","en":"Middle school","ko":"중학생","es":"Secundaria","fr":"Collège","zh":"中学生","zht":"中學生","it":"Scuola media","pt":"Ensino médio","de":"Mittelschule"},
@@ -411,8 +427,34 @@ window.__STUDIO_DICT__ = {
   }
   function detOf(p) { return (window.__PAPERS_DETAILS__ || {})[p.slug] || {}; }
   function lensOf(p) { var e = (window.__PAPERS_LENS__ || {})[p.slug]; if (!e) return ""; return state.lang === "ja" ? (e.ja || e.en || "") : (e.en || e.ja || ""); }
+  /* lens round 2 (2026-12-21): rebuttal + author lenses, papers-lens2.js.
+     ja carries total-ruby text; other languages use en, mirroring lensOf. */
+  function lens2Of(p, kind) { var e = (window.__PAPERS_LENSES2__ || {})[p.slug]; var L = e && e[kind]; if (!L) return null; return { text: state.lang === "ja" ? (L.ja || L.en || "") : (L.en || L.ja || ""), src: L.src || "", url: L.url || "" }; }
+  function lens2HTML(p) {
+    var h = "";
+    [["rebuttal", "rebuttalTitle"], ["author", "authorTitle"]].forEach(function (pair) {
+      var L = lens2Of(p, pair[0]);
+      if (!L || !L.text) return;
+      h += '<details class="lens2" data-lens2="' + pair[0] + '"><summary>' + esc(T(pair[1])) + '</summary>' +
+        '<div class="lens2-body' + (state.lang === "ja" ? " ruby-on" : "") + '">' + jaRich(L.text) +
+        (L.src ? '<p class="lens2-src">' + esc(T("lensSrcLabel")) + ": " + (L.url ? '<a href="' + esc(L.url) + '" target="_blank" rel="noopener">' + esc(L.src) + "</a>" : esc(L.src)) + "</p>" : "") +
+        "</div></details>";
+    });
+    return h;
+  }
   var detailsState = "idle";
-  function ensureDetails(cb) {
+  function loadLens2() {
+    if (window.__PAPERS_LENSES2__) { cbLens2(); return; }
+    var s4 = document.createElement("script");
+    s4.src = "papers-lens2.js";
+    s4.onload = function () { cbLens2(); };
+    s4.onerror = function () { cbLens2(); };
+    document.head.appendChild(s4);
+  }
+  var _lens2cb = null;
+  function cbLens2() { if (_lens2cb) { var f = _lens2cb; _lens2cb = null; f(); } }
+  function ensureDetails(cb) { _lens2cb = cb; ensureDetailsInner(cb); }
+  function ensureDetailsInner(cb) {
     if (window.__PAPERS_DETAILS__ || detailsState === "failed") { cb(); return; }
     if (detailsState === "loading") { setTimeout(function () { ensureDetails(cb); }, 60); return; }
     detailsState = "loading";
@@ -421,7 +463,7 @@ window.__STUDIO_DICT__ = {
     s.onload = function () {
       var s2 = document.createElement("script");
       s2.src = "papers-details-2.js";
-      s2.onload = function () { detailsState = "ready"; if (window.__PAPERS_LENS__) { cb(); return; } var s3 = document.createElement("script"); s3.src = "papers-lens.js"; s3.onload = function () { cb(); }; s3.onerror = function () { cb(); }; document.head.appendChild(s3); };
+      s2.onload = function () { detailsState = "ready"; if (window.__PAPERS_LENS__) { loadLens2(); return; } var s3 = document.createElement("script"); s3.src = "papers-lens.js"; s3.onload = function () { loadLens2(); }; s3.onerror = function () { loadLens2(); }; document.head.appendChild(s3); };
       s2.onerror = function () { detailsState = "failed"; cb(); };
       document.head.appendChild(s2);
     };
@@ -547,6 +589,7 @@ window.__STUDIO_DICT__ = {
       (L.unknown ? '<div class="conc"><p class="q">' + esc(T("unknownQ")) + '</p><p class="a' + (L.unknownIsJa ? " ruby-on" : "") + '">' + (L.unknownIsJa ? rich(L.unknown) : esc(L.unknown)) + "</p></div>" : "") +
       (L.fb ? '<p class="fb-note">' + esc(T("fbNote")) + "</p>" : "") +
       (lensOf(p) ? '<h3 class="sec-h">' + esc(T("lensTitle")) + '</h3><div class="abs-text">' + esc(lensOf(p)) + "</div>" : "") +
+      lens2HTML(p) +
       '<div class="level-tabs" role="tablist" aria-label="Reading level">' +
         '<button type="button" class="ltab" role="tab" data-level="elem" aria-selected="true">' + esc(T("lvElem")) + "<small>" + esc(T("lvElemSub")) + "</small></button>" +
         '<button type="button" class="ltab" role="tab" data-level="junior" aria-selected="false">' + esc(T("lvJunior")) + "<small>" + esc(T("lvJuniorSub")) + "</small></button>" +
