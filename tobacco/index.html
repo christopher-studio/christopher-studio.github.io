@@ -148,11 +148,21 @@ body::after{content:"";position:fixed;inset:-22% -12%;z-index:0;pointer-events:n
   color:var(--bone);font:400 14px/1.4 var(--sans);padding:11px 16px;outline:none}
 .search:focus{border-color:var(--brass)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips[hidden]{display:none}
 .chip{appearance:none;border:1px solid rgba(200,162,74,.20);background:rgba(11,11,14,.5);color:var(--mut);
   font:500 12px/1 var(--sans);letter-spacing:.05em;padding:8px 12px;border-radius:999px;cursor:pointer;transition:all .18s}
 .chip.on{border-color:var(--brass);color:#14100c;background:linear-gradient(180deg,#dcba63,#b98f3e);font-weight:700}
 .chip:active{transform:scale(.96)}
-.frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frow{display:flex;flex-direction:column;gap:8px}
+.fhead{display:flex;align-items:center;gap:10px;width:100%;appearance:none;background:none;border:none;
+  padding:3px 0;cursor:pointer;color:var(--bone);text-align:left;font:inherit}
+.fhead:active{transform:scale(.995)}
+.fcur{font:600 12px/1 var(--sans);letter-spacing:.05em;color:var(--mut);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.fcur.set{color:var(--brass)}
+.fchev{margin-left:auto;width:8px;height:8px;flex:none;border-right:1.6px solid var(--bronze);
+  border-bottom:1.6px solid var(--bronze);transform:rotate(45deg);transition:transform .25s}
+.frow.open .fchev{transform:rotate(225deg)}
 .flabel{font:600 10.5px/1 var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase;min-width:64px}
 .resultline{font:500 11.5px/1 var(--mono);letter-spacing:.1em;color:var(--dim);margin:2px 0 12px}
 /* ---------- the vitrine: tonight's case, one pack under one light ---------- */
@@ -295,12 +305,29 @@ body.cmp .pack .pick{display:block}
   box-shadow:inset 0 1px 0 rgba(237,232,220,.06),0 10px 22px rgba(0,0,0,.28)}
 .formcard[open ] .formbody{animation:fadeSlide .3s cubic-bezier(.16,1,.3,1) both}
 @keyframes fadeSlide{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.formcard>summary{list-style:none;cursor:pointer;padding:16px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.formcard>summary{list-style:none;cursor:pointer;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .formcard>summary::-webkit-details-marker{display:none}
 .formcard .fno{font:700 12px/1 var(--mono);color:var(--bronze);letter-spacing:.1em}
 .formcard .fnm{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.04em}
 .formcard .ftmp{font:600 12.5px/1 var(--mono);color:var(--brass);letter-spacing:.05em}
 .formcard .fcnt{margin-left:auto;font:500 11px/1 var(--mono);color:var(--dim);letter-spacing:.1em}
+.fthumb{width:58px;height:58px;flex:none;border-radius:9px;overflow:hidden;position:relative;
+  background:linear-gradient(180deg,#15151a,#0a0a0d);
+  border:1px solid rgba(200,162,74,.20);border-bottom:2px solid rgba(200,162,74,.45);
+  box-shadow:inset 0 8px 14px rgba(255,240,200,.05),inset 0 -10px 14px rgba(0,0,0,.55)}
+.fthumb img{width:100%;height:100%;object-fit:contain;display:block}
+.fthumb.fplate{display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 1px rgba(230,205,148,.30),inset 0 1px 0 rgba(230,205,148,.35),inset 0 -10px 18px rgba(0,0,0,.42);
+  background:
+  radial-gradient(circle at 8px 8px,rgba(230,205,148,.55) 1.3px,rgba(0,0,0,.35) 2.1px,transparent 2.8px),
+  radial-gradient(circle at calc(100% - 8px) 8px,rgba(230,205,148,.55) 1.3px,rgba(0,0,0,.35) 2.1px,transparent 2.8px),
+  radial-gradient(circle at 8px calc(100% - 8px),rgba(230,205,148,.55) 1.3px,rgba(0,0,0,.35) 2.1px,transparent 2.8px),
+  radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),rgba(230,205,148,.55) 1.3px,rgba(0,0,0,.35) 2.1px,transparent 2.8px),
+  repeating-linear-gradient(93deg,rgba(255,255,255,.030) 0 3px,transparent 3px 7px),
+  linear-gradient(155deg,#77602c 0%,#5d4a22 45%,#453613 78%,#52421f 100%)}
+.fthumb .fglyph{font-family:var(--serif);font-weight:700;font-size:24px;color:#f2e9d0;line-height:1;
+  text-shadow:0 -1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.16)}
+@media (max-width:559px){.fthumb{width:50px;height:50px}.fthumb .fglyph{font-size:21px}}
 .formbody{padding:0 16px 16px;border-top:1px solid var(--line)}
 .fsec{margin-top:13px}
 .fsec h4{font:600 10.5px/1 var(--mono);letter-spacing:.24em;color:var(--bronze);text-transform:uppercase;margin-bottom:6px}
@@ -455,12 +482,12 @@ details.fold .fin p+p{margin-top:9px}
       <div class="searchrow">
         <input id="q" class="search" type="search" data-kph="searchPh" placeholder="銘柄・メーカーで探す">
       </div>
-      <div class="frow"><span class="flabel" data-k="fForm">形態</span><div class="chips" id="chipsForm"></div></div>
-      <div class="frow"><span class="flabel" data-k="fMaker">メーカー</span><div class="chips" id="chipsMaker"></div></div>
-      <div class="frow"><span class="flabel" data-k="fCountry">国</span><div class="chips" id="chipsCountry"></div></div>
-      <div class="frow"><span class="flabel" data-k="fEra">状態</span><div class="chips" id="chipsEra"></div></div>
-      <div class="frow"><span class="flabel" data-k="fView">表示</span><div class="chips" id="chipsView"></div></div>
-      <div class="frow"><span class="flabel" data-k="fCapsule">カプセル</span><div class="chips" id="chipsCapsule"></div></div>
+      <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsForm"><span class="flabel" data-k="fForm">形態</span><span class="fcur" id="fcurForm"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsForm" hidden></div></div>
+      <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsMaker"><span class="flabel" data-k="fMaker">メーカー</span><span class="fcur" id="fcurMaker"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsMaker" hidden></div></div>
+      <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsCountry"><span class="flabel" data-k="fCountry">国</span><span class="fcur" id="fcurCountry"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsCountry" hidden></div></div>
+      <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsEra"><span class="flabel" data-k="fEra">状態</span><span class="fcur" id="fcurEra"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsEra" hidden></div></div>
+      <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsView"><span class="flabel" data-k="fView">表示</span><span class="fcur" id="fcurView"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsView" hidden></div></div>
+      <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsCapsule"><span class="flabel" data-k="fCapsule">カプセル</span><span class="fcur" id="fcurCapsule"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsCapsule" hidden></div></div>
     </div>
     <div class="disco">
       <button class="dbtn" id="cmpToggle"></button>
@@ -680,6 +707,12 @@ function chipRow(el,items,cur,cb){
   Array.prototype.forEach.call(el.querySelectorAll(".chip"),function(c){
     c.addEventListener("click",function(){cb(c.getAttribute("data-v"));});
   });
+  var fc=document.getElementById(el.id.replace(/^chips/,"fcur"));
+  if(fc){
+    var sel=items.filter(function(it){return it.v===cur;})[0];
+    fc.textContent=sel?sel.t:"";
+    fc.classList.toggle("set",cur!=="all");
+  }
 }
 function renderChips(){
   var formsWithBrands=FORM_ORDER.filter(function(f){return D.brands.some(function(b){return b.form===f;});});
@@ -706,6 +739,9 @@ function renderForms(){
     var brands=D.brands.filter(function(b){return b.form===f.form&&!b.family;});
     return '<details class="formcard" id="form-'+esc(f.form)+'" data-form="'+esc(f.form)+'"><summary>'
       +'<span class="fno">'+String(i+1).padStart(2,"0")+'</span>'
+      +(f.img&&f.img.status==="found"&&f.img.file
+        ?'<span class="fthumb"><img src="'+esc(f.img.file)+'" alt="'+esc(T(f.name))+'" loading="lazy"></span>'
+        :'<span class="fthumb fplate"><span class="fglyph">'+esc((T(f.name)||"").charAt(0))+'</span></span>')
       +'<span class="fnm">'+esc(T(f.name))+'</span>'
       +'<span class="ftmp">'+esc(f.temp||"")+'</span>'
       +'<span class="fcnt">'+brands.length+' '+esc(U("records"))+'</span>'
@@ -1001,6 +1037,13 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){
   t.addEventListener("click",function(){setView(t.getAttribute("data-view"));});
 });
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;renderWall();});
+Array.prototype.forEach.call(document.querySelectorAll(".fhead"),function(h){
+  h.addEventListener("click",function(){
+    var row=h.parentNode, chips=row.querySelector(".chips"), open=row.classList.toggle("open");
+    if(chips)chips.hidden=!open;
+    h.setAttribute("aria-expanded",open?"true":"false");
+  });
+});
 function applyStatics(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-k]"),function(el){
     var v=U(el.getAttribute("data-k")); if(v)el.innerHTML=v;
