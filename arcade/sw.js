@@ -16,7 +16,7 @@
    new bytes for the following load. Offline behaviour is unchanged:
    the last good copy still opens, with the shell as the navigation
    fallback. */
-var CACHE = "arcade-pwa-v3-bn813";
+var CACHE = "arcade-pwa-v3-bn808";
 var CORE = ["./space-6.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (ev) {
