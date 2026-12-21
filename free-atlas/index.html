@@ -313,6 +313,29 @@ window.__ATLAS_DATA__ = {"ja":{"cats":[{"desc":"試食、チラシ、街頭の�
 "use strict";
 var LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
 var state={lang:"ja",cat:"all",region:"all",tag:"all"};
+/* locale-first (2026-12-21): records from the reader's own region
+   (studio-geo country, else the UI language's region) are listed first
+   on every shelf; worldwide records follow. Display order only —
+   data, filters and counts are unchanged. */
+function myRegion(){
+  var cc=null;
+  try{var g=JSON.parse(localStorage.getItem("studio-geo")||"null");if(g&&g.cc)cc=String(g.cc).toUpperCase();}catch(e){}
+  if(cc){
+    if(cc==="JP")return "jp";
+    if(cc==="US"||cc==="CA"||cc==="MX")return "na";
+    if("GB IE FR DE AT CH IT ES PT NL BE LU SE NO DK FI PL CZ SK HU GR RO BG HR SI EE LV LT MT CY IS".split(" ").indexOf(cc)>=0)return "eu";
+    if("KR CN TW HK MO IN PK BD TH VN ID MY SG PH MN KH LA MM NP LK".split(" ").indexOf(cc)>=0)return "asia";
+    return null;
+  }
+  return {ja:"jp",ko:"asia",zh:"asia",zht:"asia",en:"na",es:"eu",fr:"eu",pt:"eu",de:"eu",it:"eu"}[state.lang]||null;
+}
+function regionFirst(recs){
+  var m=myRegion();if(!m)return recs;
+  return recs.map(function(r,i){return{r:r,i:i};}).sort(function(a,b){
+    function rank(r){return r.region===m?0:(r.region==="global"?1:2);}
+    return rank(a.r)-rank(b.r)||a.i-b.i;
+  }).map(function(w){return w.r;});
+}
 var extra={}; /* lang -> dataset for non-ja/en, lazy-loaded */
 var RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 /* the only new visible string of this redesign — the daily entrance label,
@@ -476,7 +499,7 @@ function render(){
       html+='<div class="investigating"><span class="iv-t">'+esc(ui.investigating)+'</span><p>'+esc(ui.investigatingNote)+'</p></div>';
     } else {
       html+='<div class="grid">';
-      recs.forEach(function(r){ html+=recordHTML(r,D); });
+      regionFirst(recs).forEach(function(r){ html+=recordHTML(r,D); });
       html+='</div>';
     }
     if(discs.length){
