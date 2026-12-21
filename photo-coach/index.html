@@ -2451,6 +2451,394 @@ else init();
 <!-- /STUDIO-ACCOUNT-SNIPPET v1.1 -->
 
 
+<!-- PC-REVIEW-APPLY 2026-12-21 (PC-01..PC-08): first-fix focus, example-pair notes,
+     gear-translated advice, light lab, editing recipe, 1-minute pre-check,
+     scan/privacy explainer, PHOTOS wall links. Single appended block; no existing code edited. -->
+<style>
+.pcx-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:12px 0}
+.pcx-card .h{font-weight:700;font-size:14px;margin-bottom:4px}
+.pcx-head{display:flex;align-items:center;gap:8px;cursor:pointer;background:none;border:none;color:var(--txt);font-size:14px;font-weight:700;padding:0;width:100%;text-align:left}
+.pcx-head .pcx-prog{margin-left:auto;color:var(--acc);font-size:12.5px;font-weight:700}
+.pcx-head .pcx-chev{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--acc);transition:transform .2s;flex:none}
+.pcx-closed .pcx-body{display:none}
+.pcx-closed .pcx-chev{transform:rotate(-90deg)}
+.pcx-check{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14px}
+.pcx-check:first-of-type{border-top:none}
+.pcx-check input{width:19px;height:19px;margin-top:1px;accent-color:var(--acc);flex:none}
+.pcx-check.done span{color:var(--mut);text-decoration:line-through}
+.pcx-reset{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 10px;font-size:12px;margin-top:8px;cursor:pointer}
+.pcx-priv{border-color:var(--acc)}
+.pcx-priv ul{margin:4px 0 0 18px}
+.pcx-priv li{margin:3px 0;font-size:13.5px}
+.pcx-first{border:1.5px solid var(--warn);background:var(--panel2);border-radius:10px;padding:9px 12px;margin:6px 0 8px}
+.pcx-first .pcx-first-h{color:var(--warn);font-weight:800;font-size:12.5px;letter-spacing:.06em;margin-bottom:3px}
+.pcx-first .pcx-first-b{font-size:15.5px;font-weight:600;line-height:1.5}
+.pcx-fold-btn{display:flex;align-items:center;gap:7px;background:none;border:none;color:var(--acc);font-size:13.5px;font-weight:700;cursor:pointer;padding:6px 0}
+.pcx-fold-btn .pcx-chev{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--acc);transition:transform .2s}
+.pcx-fold-btn.closed .pcx-chev{transform:rotate(-90deg)}
+.pcx-ba{position:relative}
+.pcx-babadge{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--acc);color:#06222a;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none}
+.pcx-exnote{display:flex;gap:8px;align-items:flex-start;margin:5px 0 2px;font-size:12.5px;color:var(--txt)}
+.pcx-exbar{flex:none;width:22px;height:3px;border-radius:2px;background:var(--warn);margin-top:8px}
+.pcx-gear-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.pcx-gear-chips button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:13px;cursor:pointer}
+.pcx-gear-chips button.on{background:var(--acc);color:#06222a;font-weight:700;border-color:var(--acc)}
+.pcx-hint{display:block;margin-top:4px;font-size:12.5px;color:var(--acc);background:rgba(111,216,231,.08);border-left:3px solid var(--acc);padding:5px 8px;border-radius:0 8px 8px 0}
+.pcx-hint b{font-weight:700}
+#pcx-stage{position:relative;height:270px;border-radius:10px;background:linear-gradient(180deg,#1b2839 0%,#141e2c 72%,#0d141f 72.2%,#0d141f 100%);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#pcx-ground{position:absolute;left:0;right:0;top:72%;height:1.5px;background:var(--line)}
+#pcx-light{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle,#ffe9a8 0%,#ffb454 62%,rgba(255,180,84,0) 72%);cursor:grab;z-index:4;display:flex;align-items:center;justify-content:center}
+#pcx-light:active{cursor:grabbing}
+#pcx-face{position:absolute;width:92px;height:110px;margin:-55px 0 0 -46px;border-radius:50%;background:#d9a066;cursor:grab;z-index:3;box-shadow:inset -8px -10px 18px rgba(90,50,20,.35)}
+#pcx-face:active{cursor:grabbing}
+#pcx-face-shade{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.pcx-eye{position:absolute;top:44%;width:9px;height:12px;border-radius:50%;background:#2b1a10}
+.pcx-eye.l{left:29%}.pcx-eye.r{right:29%}
+.pcx-nose{position:absolute;left:50%;top:52%;width:2.5px;height:16px;margin-left:-1px;background:rgba(120,70,35,.55);border-radius:2px}
+.pcx-mouth{position:absolute;left:50%;top:74%;width:26px;height:9px;margin-left:-13px;border-bottom:3px solid rgba(120,60,40,.65);border-radius:0 0 14px 14px}
+#pcx-fshadow{position:absolute;height:14px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(3px);z-index:2;pointer-events:none}
+#pcx-cam{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:11.5px;color:var(--mut);background:rgba(14,20,32,.75);border:1px solid var(--line);border-radius:99px;padding:2px 10px;z-index:4;pointer-events:none}
+.pcx-lab-state{margin-top:9px;font-size:14px}
+.pcx-lab-state b{color:var(--acc);margin-right:8px}
+.pcx-step{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.pcx-step:first-of-type{border-top:none}
+.pcx-step label{display:flex;align-items:flex-start;gap:9px;cursor:pointer;flex:1}
+.pcx-step input{width:19px;height:19px;margin-top:1px;accent-color:var(--acc);flex:none}
+.pcx-step.done .pcx-step-t{color:var(--mut);text-decoration:line-through}
+.pcx-step .pcx-go{flex:none;background:none;border:1px solid var(--line);color:var(--acc);border-radius:8px;padding:3px 9px;font-size:12px;cursor:pointer}
+.pcx-wall{display:flex;gap:11px;align-items:center;margin-top:11px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel2);text-decoration:none;color:var(--txt)}
+.pcx-wall img{width:74px;height:56px;object-fit:cover;border-radius:7px;flex:none;background:var(--panel)}
+.pcx-wall .pcx-wall-t{font-size:13px;font-weight:600;line-height:1.45}
+.pcx-wall .pcx-wall-a{color:var(--acc);font-size:12px;font-weight:700}
+</style>
+<script>
+(function(){
+"use strict";
+/* ---------- PC strings (10 languages) ---------- */
+const PLS={
+preTitle:{ja:"撮る前の1分チェック",en:"The 1-minute pre-shoot check",ko:"촬영 전 1분 체크",es:"Revisión de 1 minuto antes de disparar",fr:"Le contrôle d'1 minute avant la prise",zh:"拍摄前1分钟检查",zht:"拍攝前1分鐘檢查",pt:"Verificação de 1 minuto antes de fotografar",de:"Der 1-Minuten-Check vor dem Foto",it:"Controllo di 1 minuto prima dello scatto"},
+preItems:[
+{ja:"レンズを拭く（指紋と汚れを取る）",en:"Wipe the lens (fingerprints and smudges)",ko:"렌즈를 닦기 (지문과 얼룩 제거)",es:"Limpia el objetivo (huellas y manchas)",fr:"Essuyez l'objectif (traces de doigts)",zh:"擦镜头（指纹和污渍）",zht:"擦鏡頭（指紋和污漬）",pt:"Limpe a lente (digitais e manchas)",de:"Linse abwischen (Fingerabdrücke und Schlieren)",it:"Pulisci l'obiettivo (impronte e aloni)"},
+{ja:"水平を意識する（グリッドを出す）",en:"Mind the level (turn the grid on)",ko:"수평 의식하기 (격자 켜기)",es:"Cuida el nivel (activa la cuadrícula)",fr:"Pensez à l'horizontale (activez la grille)",zh:"注意水平（打开网格线）",zht:"注意水平（開啟格線）",pt:"Cuide do nível (ative a grade)",de:"Auf die Waagerechte achten (Raster einblenden)",it:"Occhio all'orizzonte (attiva la griglia)"},
+{ja:"背景の端を見る（端のゴミ・頭の生え物）",en:"Check the edges of the background (clutter, things growing from heads)",ko:"배경 가장자리 확인 (지저분한 것, 머리에서 솟아나는 것)",es:"Revisa los bordes del fondo (desorden, cosas que salen de la cabeza)",fr:"Vérifiez les bords du fond (désordre, éléments qui sortent de la tête)",zh:"看背景边缘（杂物、头顶长出的东西）",zht:"看背景邊緣（雜物、頭頂長出的東西）",pt:"Confira as bordas do fundo (bagunça, coisas saindo da cabeça)",de:"Bildränder prüfen (Unordnung, was aus Köpfen wächst)",it:"Controlla i bordi dello sfondo (disordine, cose che spuntano dalla testa)"},
+{ja:"光の向きを確認する（順光・逆光・サイド光）",en:"Check the light direction (front, back or side light)",ko:"빛의 방향 확인 (순광·역광·측광)",es:"Comprueba la dirección de la luz (frontal, contraluz o lateral)",fr:"Vérifiez la direction de la lumière (frontale, contre-jour, latérale)",zh:"确认光的方向（顺光、逆光、侧光）",zht:"確認光的方向（順光、逆光、側光）",pt:"Verifique a direção da luz (frontal, contraluz ou lateral)",de:"Lichtrichtung prüfen (Front-, Gegen- oder Seitenlicht)",it:"Controlla la direzione della luce (frontale, controluce o laterale)"},
+{ja:"被写体を三分割の交点へ置く",en:"Put the subject on a thirds intersection",ko:"피사체를 3분할 교차점에 두기",es:"Coloca el sujeto en una intersección de tercios",fr:"Placez le sujet sur un point des tiers",zh:"把主体放在三分法交点上",zht:"把主體放在三分法交點上",pt:"Coloque o assunto numa interseção dos terços",de:"Motiv auf einen Drittel-Schnittpunkt setzen",it:"Metti il soggetto su un punto dei terzi"}],
+privTitle:{ja:"スキャンの仕組みと写真の扱い",en:"How the scan works — and what happens to your photo",ko:"스캔 방식과 사진 처리 안내",es:"Cómo funciona el escaneo y qué pasa con tu foto",fr:"Comment fonctionne le scan — et ce qu'il advient de votre photo",zh:"扫描的原理与照片的处理方式",zht:"掃描的原理與照片的處理方式",pt:"Como funciona a leitura — e o que acontece com a sua foto",de:"So funktioniert der Scan — und was mit Ihrem Foto passiert",it:"Come funziona la scansione — e cosa succede alla tua foto"},
+privItems:[
+{ja:"処理の場所：写真の解析は、この端末のブラウザの中だけで完結します",en:"Where it runs: the photo is analysed entirely inside this device's browser",ko:"처리 장소: 사진 분석은 이 기기의 브라우저 안에서만 완결됩니다",es:"Dónde se procesa: la foto se analiza por completo dentro del navegador de este dispositivo",fr:"Où : l'analyse se fait entièrement dans le navigateur de cet appareil",zh:"处理地点：照片分析完全在本设备浏览器内完成",zht:"處理地點：照片分析完全在本裝置瀏覽器內完成",pt:"Onde: a análise acontece inteiramente no navegador deste aparelho",de:"Wo: Die Analyse läuft vollständig im Browser dieses Geräts",it:"Dove: l'analisi avviene interamente nel browser di questo dispositivo"},
+{ja:"保存：選んだ写真は保存されません。ページを閉じれば消えます",en:"Storage: the photo you pick is never saved — close the page and it is gone",ko:"저장: 선택한 사진은 저장되지 않습니다. 페이지를 닫으면 사라집니다",es:"Almacenamiento: la foto elegida no se guarda nunca; al cerrar la página desaparece",fr:"Stockage : la photo choisie n'est jamais enregistrée — fermez la page et elle disparaît",zh:"保存：所选照片不会被保存，关闭页面即消失",zht:"保存：所選照片不會被保存，關閉頁面即消失",pt:"Armazenamento: a foto escolhida nunca é salva — feche a página e ela some",de:"Speicherung: Das gewählte Foto wird nie gespeichert — Seite schließen, und es ist weg",it:"Archiviazione: la foto scelta non viene mai salvata — chiudi la pagina e sparisce"},
+{ja:"送信：写真が外部に送信されることはありません。位置情報は太陽コンパスの計算だけに使い、送信しません",en:"Sending: your photo is never sent anywhere. Location, if you allow it, is used only for the sun-compass maths on this device and is never sent",ko:"전송: 사진이 외부로 전송되는 일은 없습니다. 위치 정보는 허용해도 태양 나침반 계산에만 쓰이며 전송되지 않습니다",es:"Envío: tu foto no se envía a ningún sitio. La ubicación, si la permites, solo se usa para el cálculo de la brújula solar en este dispositivo y nunca se envía",fr:"Envoi : votre photo n'est envoyée nulle part. La position, si vous l'autorisez, ne sert qu'au calcul de la boussole solaire sur cet appareil et n'est jamais envoyée",zh:"发送：照片绝不会发送到任何地方。位置信息即使允许，也只用于本设备的太阳罗盘计算，绝不发送",zht:"傳送：照片絕不會傳送到任何地方。位置資訊即使允許，也只用於本裝置的太陽羅盤計算，絕不傳送",pt:"Envio: a sua foto nunca é enviada para lado nenhum. A localização, se permitir, só é usada no cálculo da bússola solar neste aparelho e nunca é enviada",de:"Versand: Ihr Foto wird nirgendwohin gesendet. Der Standort wird, falls erlaubt, nur für die Sonnenkompass-Berechnung auf diesem Gerät genutzt und nie gesendet",it:"Invio: la tua foto non viene inviata da nessuna parte. La posizione, se la consenti, serve solo al calcolo della bussola solare su questo dispositivo e non viene mai inviata"}],
+firstFix:{ja:"まずこれだけ直す",en:"Fix just this one first",ko:"먼저 이것만 고치기",es:"Corrige primero solo esto",fr:"Corrigez d'abord juste ceci",zh:"先只改这一处",zht:"先只改這一處",pt:"Corrija primeiro só isto",de:"Zuerst nur das hier korrigieren",it:"Correggi prima solo questo"},
+restToggle:{ja:"その他の助言（優先順）· ⟦n⟧件",en:"Other advice, in priority order · ⟦n⟧",ko:"다른 조언 (우선순위 순) · ⟦n⟧건",es:"Otros consejos, por orden de prioridad · ⟦n⟧",fr:"Autres conseils, par ordre de priorité · ⟦n⟧",zh:"其他建议（按优先级）· ⟦n⟧条",zht:"其他建議（按優先級）· ⟦n⟧條",pt:"Outros conselhos, por ordem de prioridade · ⟦n⟧",de:"Weitere Tipps, nach Priorität · ⟦n⟧",it:"Altri consigli, in ordine di priorità · ⟦n⟧"},
+gearTitle:{ja:"自分の機材で読み替える",en:"Read it in your gear's words",ko:"내 장비의 말로 바꿔 읽기",es:"Léelo en el lenguaje de tu equipo",fr:"Relisez-le dans les mots de votre matériel",zh:"用你的器材语言来读",zht:"用你的器材語言來讀",pt:"Leia nas palavras do seu equipamento",de:"In der Sprache Ihrer Ausrüstung lesen",it:"Leggilo nelle parole della tua attrezzatura"},
+gearIntro:{ja:"持っている機材を1つ選ぶと、助言の下にその機材での操作名で読み替えが付きます。選択はこの端末に保存されます。",en:"Pick one piece of gear you own, and each tip gains a translation into that gear's actual controls. Your pick is saved on this device only.",ko:"가지고 있는 장비를 하나 고르면, 조언 아래에 그 장비의 조작 이름으로 바꾼 설명이 붙습니다. 선택은 이 기기에만 저장됩니다.",es:"Elige un equipo que tengas y cada consejo ganará una traducción a los controles reales de ese equipo. Tu elección se guarda solo en este dispositivo.",fr:"Choisissez un matériel que vous possédez : chaque conseil sera retraduit avec les vraies commandes de ce matériel. Le choix reste sur cet appareil.",zh:"选一件你拥有的器材，每条建议下面会多出用该器材实际操作名写的翻译。选择只保存在本设备。",zht:"選一件你擁有的器材，每條建議下面會多出用該器材實際操作名寫的翻譯。選擇只保存在本裝置。",pt:"Escolha um equipamento que você tem e cada dica ganha uma tradução para os controles reais dele. A escolha fica salva só neste aparelho.",de:"Wählen Sie eine Ausrüstung, die Sie besitzen — jeder Tipp bekommt eine Übersetzung in deren echte Bedienelemente. Die Wahl bleibt nur auf diesem Gerät.",it:"Scegli un'attrezzatura che possiedi: ogni consiglio avrà una traduzione nei comandi reali di quell'attrezzatura. La scelta resta solo su questo dispositivo."},
+gearNone:{ja:"選ばない",en:"No gear",ko:"선택 안 함",es:"Sin equipo",fr:"Aucun",zh:"不选",zht:"不選",pt:"Nenhum",de:"Keine Auswahl",it:"Nessuno"},
+gearWith:{ja:"⟦g⟧ では",en:"On the ⟦g⟧",ko:"⟦g⟧에서는",es:"En el/la ⟦g⟧",fr:"Sur le/la ⟦g⟧",zh:"在⟦g⟧上",zht:"在⟦g⟧上",pt:"No/na ⟦g⟧",de:"An der/dem ⟦g⟧",it:"Sulla/sul ⟦g⟧"},
+labTitle:{ja:"光の向き実験室",en:"Light-direction lab",ko:"빛 방향 실험실",es:"Laboratorio de dirección de la luz",fr:"Labo de direction de la lumière",zh:"光线方向实验室",zht:"光線方向實驗室",pt:"Laboratório de direção da luz",de:"Lichtrichtungs-Labor",it:"Laboratorio della direzione della luce"},
+labIntro:{ja:"太陽（光源）と顔（被写体）を指でドラッグ。光の向きで顔の影がどう変わるか、撮る前に手で覚える小さな実験です。",en:"Drag the sun (light source) and the face (subject) with your finger. A small hands-on experiment: feel how the shadows on a face change with the light's direction, before you shoot.",ko:"태양(광원)과 얼굴(피사체)을 손가락으로 드래그해 보세요. 찍기 전에 빛의 방향에 따라 얼굴의 그림자가 어떻게 바뀌는지 손으로 익히는 작은 실험입니다.",es:"Arrastra el sol (la fuente de luz) y la cara (el sujeto) con el dedo. Un pequeño experimento práctico: siente cómo cambian las sombras de un rostro según la dirección de la luz, antes de disparar.",fr:"Faites glisser le soleil (la source) et le visage (le sujet) du doigt. Un petit exercice pratique : sentir comment les ombres du visage changent selon la direction de la lumière, avant de déclencher.",zh:"用手指拖动太阳（光源）和脸（主体）。一个小小的动手实验：在拍摄前先用手感受光的方向如何改变脸上的影子。",zht:"用手指拖動太陽（光源）和臉（主體）。一個小小的動手實驗：在拍攝前先用手感受光的方向如何改變臉上的影子。",pt:"Arraste o sol (fonte de luz) e o rosto (assunto) com o dedo. Um pequeno experimento prático: sinta como as sombras do rosto mudam com a direção da luz, antes de fotografar.",de:"Ziehen Sie die Sonne (Lichtquelle) und das Gesicht (Motiv) mit dem Finger. Ein kleines Experiment zum Anfassen: Spüren Sie vor dem Foto, wie sich die Schatten im Gesicht mit der Lichtrichtung ändern.",it:"Trascina il sole (fonte di luce) e il volto (soggetto) con il dito. Un piccolo esperimento pratico: senti come cambiano le ombre su un volto con la direzione della luce, prima di scattare."},
+labCam:{ja:"カメラ（ここから撮る）",en:"Camera (you shoot from here)",ko:"카메라 (여기서 찍음)",es:"Cámara (disparas desde aquí)",fr:"Appareil (vous photographiez d'ici)",zh:"相机（从这里拍）",zht:"相機（從這裡拍）",pt:"Câmera (você fotografa daqui)",de:"Kamera (von hier fotografieren Sie)",it:"Fotocamera (scatti da qui)"},
+ltFront:{ja:"順光",en:"Front light",ko:"순광",es:"Luz frontal",fr:"Lumière frontale",zh:"顺光",zht:"順光",pt:"Luz frontal",de:"Frontlicht",it:"Luce frontale"},
+ltBack:{ja:"逆光",en:"Backlight",ko:"역광",es:"Contraluz",fr:"Contre-jour",zh:"逆光",zht:"逆光",pt:"Contraluz",de:"Gegenlicht",it:"Controluce"},
+ltSideL:{ja:"サイド光（左から）",en:"Side light (from the left)",ko:"측광 (왼쪽에서)",es:"Luz lateral (desde la izquierda)",fr:"Lumière latérale (de gauche)",zh:"侧光（从左侧）",zht:"側光（從左側）",pt:"Luz lateral (da esquerda)",de:"Seitenlicht (von links)",it:"Luce laterale (da sinistra)"},
+ltSideR:{ja:"サイド光（右から）",en:"Side light (from the right)",ko:"측광 (오른쪽에서)",es:"Luz lateral (desde la derecha)",fr:"Lumière latérale (de droite)",zh:"侧光（从右侧）",zht:"側光（從右側）",pt:"Luz lateral (da direita)",de:"Seitenlicht (von rechts)",it:"Luce laterale (da destra)"},
+ltDiag:{ja:"斜めの光",en:"Diagonal light",ko:"사선광",es:"Luz diagonal",fr:"Lumière diagonale",zh:"斜射光",zht:"斜射光",pt:"Luz diagonal",de:"Schräges Licht",it:"Luce diagonale"},
+tipFront:{ja:"顔全体が明るく影が少ない。無難だが平たく見えやすい",en:"The whole face is bright with few shadows — safe, but can look flat",ko:"얼굴 전체가 밝고 그림자가 적다. 무난하지만 평면적으로 보이기 쉽다",es:"Toda la cara queda iluminada y con pocas sombras: seguro, pero puede verse plano",fr:"Tout le visage est éclairé, peu d'ombres — sûr, mais peut manquer de relief",zh:"整张脸明亮、影子少——稳妥，但容易显得平",zht:"整張臉明亮、影子少——穩妥，但容易顯得平",pt:"O rosto todo fica claro e com poucas sombras — seguro, mas pode parecer chapado",de:"Das ganze Gesicht ist hell, kaum Schatten — sicher, wirkt aber schnell flach",it:"Tutto il volto è luminoso con poche ombre: sicuro, ma può sembrare piatto"},
+tipBack:{ja:"顔が影に入る。空に露出を合わせればシルエット、顔に合わせれば背景が飛ぶ",en:"The face falls into shadow. Expose for the sky for a silhouette, or for the face and let the background blow out",ko:"얼굴이 그림자에 들어간다. 하늘에 맞추면 실루엣, 얼굴에 맞추면 배경이 날아간다",es:"La cara queda en sombra. Expón para el cielo si buscas silueta, o para la cara dejando que el fondo se queme",fr:"Le visage passe dans l'ombre. Exposez pour le ciel pour une silhouette, ou pour le visage en laissant le fond se brûler",zh:"脸进入阴影。对天空曝光得到剪影，对脸曝光则背景过曝",zht:"臉進入陰影。對天空曝光得到剪影，對臉曝光則背景過曝",pt:"O rosto fica na sombra. Exponha para o céu para silhueta, ou para o rosto deixando o fundo estourar",de:"Das Gesicht liegt im Schatten. Für die Silhouette auf den Himmel belichten, aufs Gesicht belichten lässt den Hintergrund ausbrennen",it:"Il volto va in ombra. Esponi per il cielo per la silhouette, o per il volto lasciando bruciare lo sfondo"},
+tipSide:{ja:"顔の半分に影が落ち、立体感が出る。影側をレフ板や白い壁で少し起こすと上品",en:"Half the face falls into shadow, giving depth. Lift the shadow side a little with a reflector or a white wall for a finer look",ko:"얼굴 절반에 그림자가 떨어져 입체감이 생긴다. 그림자 쪽을 반사판이나 흰 벽으로 살짝 일으키면 고급스럽다",es:"La mitad de la cara cae en sombra y gana relieve. Levanta un poco el lado en sombra con un reflector o una pared blanca",fr:"La moitié du visage passe dans l'ombre : le relief apparaît. Relevez un peu le côté ombré avec un réflecteur ou un mur blanc",zh:"半张脸落入阴影，立体感出现。用反光板或白墙稍稍提亮阴影侧更显高级",zht:"半張臉落入陰影，立體感出現。用反光板或白牆稍稍提亮陰影側更顯高級",pt:"Metade do rosto cai na sombra e ganha relevo. Levante um pouco o lado da sombra com um rebatedor ou uma parede branca",de:"Eine Gesichtshälfte fällt in den Schatten — das gibt Tiefe. Die Schattenseite mit Reflektor oder weißer Wand leicht aufhellen wirkt feiner",it:"Metà volto cade in ombra e nasce il rilievo. Solleva un po' il lato in ombra con un pannello riflettente o una parete bianca"},
+tipDiag:{ja:"斜め上からの光は頬の骨格を出す、ポートレートの定番",en:"Diagonal light from above brings out the cheekbones — the portrait classic",ko:"사선 위에서 오는 빛은 광대뼈를 살리는 인물 사진의 정석",es:"La luz diagonal desde arriba realza los pómulos: el clásico del retrato",fr:"La lumière diagonale d'en haut fait ressortir les pommettes — le classique du portrait",zh:"斜上方来的光突出颧骨——人像的经典",zht:"斜上方來的光突出顴骨——人像的經典",pt:"A luz diagonal de cima realça as maçãs do rosto — o clássico do retrato",de:"Schräges Licht von oben betont die Wangenknochen — der Porträt-Klassiker",it:"La luce diagonale dall'alto fa risaltare gli zigomi: il classico del ritratto"},
+recipeTitle:{ja:"現像のレシピ（標準手順）",en:"The developing recipe (standard order)",ko:"현상 레시피 (표준 순서)",es:"La receta de revelado (orden estándar)",fr:"La recette de développement (ordre standard)",zh:"冲洗食谱（标准顺序）",zht:"沖洗食譜（標準順序）",pt:"A receita de revelação (ordem padrão)",de:"Das Entwicklungs-Rezept (Standard-Reihenfolge)",it:"La ricetta di sviluppo (ordine standard)"},
+recipeIntro:{ja:"編集は順序が命。下流の判断は上流の設定に依存するので、上から順にチェックして進める。チェック状態はこの端末に保存されます。",en:"In editing, order is everything — later decisions depend on earlier settings, so work down the list and tick as you go. Your ticks are saved on this device.",ko:"편집은 순서가 생명. 뒤의 판단은 앞의 설정에 의존하므로 위에서부터 체크하며 진행하세요. 체크 상태는 이 기기에 저장됩니다.",es:"En la edición, el orden lo es todo: las decisiones posteriores dependen de los ajustes anteriores, así que baja por la lista marcando. Tus marcas se guardan en este dispositivo.",fr:"En retouche, l'ordre est tout : les décisions d'après dépendent des réglages d'avant. Descendez la liste en cochant. Vos coches restent sur cet appareil.",zh:"编辑中顺序就是一切——后面的判断依赖前面的设置，所以从上往下勾选推进。勾选状态保存在本设备。",zht:"編輯中順序就是一切——後面的判斷依賴前面的設定，所以從上往下勾選推進。勾選狀態保存在本裝置。",pt:"Na edição, a ordem é tudo — as decisões seguintes dependem dos ajustes anteriores, então desça a lista marcando. Suas marcas ficam salvas neste aparelho.",de:"Beim Bearbeiten ist die Reihenfolge alles — spätere Entscheidungen hängen von früheren Einstellungen ab. Arbeiten Sie die Liste von oben ab und haken Sie ab. Die Häkchen bleiben auf diesem Gerät.",it:"Nello sviluppo l'ordine è tutto: le decisioni successive dipendono dalle impostazioni precedenti, quindi scendi la lista e spunta man mano. Le spunte restano su questo dispositivo."},
+recipeSteps:[
+{ja:"ホワイトバランス — 色の原点を決める",en:"White balance — set the origin of colour",ko:"화이트 밸런스 — 색의 원점 정하기",es:"Balance de blancos — fija el origen del color",fr:"Balance des blancs — fixer l'origine des couleurs",zh:"白平衡——定下颜色的原点",zht:"白平衡——定下顏色的原點",pt:"Balanço de branco — defina a origem da cor",de:"Weißabgleich — den Ursprung der Farben setzen",it:"Bilanciamento del bianco — fissa l'origine dei colori"},
+{ja:"露出とトーン — 明るさの配分",en:"Exposure and tone — place the brightness",ko:"노출과 톤 — 밝기 배분",es:"Exposición y tono — reparte el brillo",fr:"Exposition et tons — placer la luminosité",zh:"曝光与影调——分配明暗",zht:"曝光與影調——分配明暗",pt:"Exposição e tom — distribua o brilho",de:"Belichtung und Ton — die Helligkeit verteilen",it:"Esposizione e toni — distribuisci la luminosità"},
+{ja:"トーンカーブ — コントラストを描く",en:"Tone curve — draw the contrast",ko:"톤 커브 — 콘트라스트 그리기",es:"Curva de tonos — dibuja el contraste",fr:"Courbe des tons — dessiner le contraste",zh:"色调曲线——画出对比",zht:"色調曲線——畫出對比",pt:"Curva de tons — desenhe o contraste",de:"Tonwertkurve — den Kontrast zeichnen",it:"Curva dei toni — disegna il contrasto"},
+{ja:"明瞭度・テクスチャ — 質感の量",en:"Clarity and texture — the amount of bite",ko:"명료도와 텍스처 — 질감의 양",es:"Claridad y textura — la cantidad de mordiente",fr:"Clarté et texture — la dose de matière",zh:"清晰度与纹理——质感的量",zht:"清晰度與紋理——質感的量",pt:"Clareza e textura — a dose de mordida",de:"Klarheit und Textur — die Menge an Biss",it:"Chiarezza e texture — la dose di mordente"},
+{ja:"色の設計 — HSLとグレーディング",en:"Colour design — HSL and grading",ko:"색 설계 — HSL과 그레이딩",es:"Diseño de color — HSL y gradación",fr:"Design des couleurs — HSL et étalonnage",zh:"色彩设计——HSL与调色",zht:"色彩設計——HSL與調色",pt:"Design de cor — HSL e gradação",de:"Farbdesign — HSL und Grading",it:"Design del colore — HSL e gradazione"},
+{ja:"彩度 — 自然な彩度から始める",en:"Saturation — start from vibrance",ko:"채도 — 자연스러운 채도부터",es:"Saturación — empieza por la intensidad natural",fr:"Saturation — commencer par la vibrance",zh:"饱和度——从自然饱和度开始",zht:"飽和度——從自然飽和度開始",pt:"Saturação — comece pela vibração natural",de:"Sättigung — mit natürlicher Dynamik beginnen",it:"Saturazione — parti dalla vividezza naturale"},
+{ja:"レンズ補正・切り抜き・水平 — 形を整える",en:"Lens correction, crop, level — fix the shape",ko:"렌즈 보정·크롭·수평 — 형태 다듬기",es:"Corrección de lente, recorte y nivel — arregla la forma",fr:"Correction d'objectif, recadrage, niveau — fixer la forme",zh:"镜头校正、裁剪、水平——整好形状",zht:"鏡頭校正、裁剪、水平——整好形狀",pt:"Correção de lente, corte e nível — acerte a forma",de:"Objektivkorrektur, Zuschnitt, Ausrichten — die Form fixieren",it:"Correzione lente, ritaglio, livello — sistema la forma"},
+{ja:"部分補正（マスク） — 「どこに」を決める",en:"Local adjustments (masks) — decide where",ko:"부분 보정 (마스크) — '어디에'를 정하기",es:"Ajustes locales (máscaras) — decide dónde",fr:"Réglages locaux (masques) — décider où",zh:"局部调整（蒙版）——决定“在哪里”",zht:"局部調整（遮罩）——決定「在哪裡」",pt:"Ajustes locais (máscaras) — decida onde",de:"Lokale Anpassungen (Masken) — entscheiden, wo",it:"Regolazioni locali (maschere) — decidi dove"},
+{ja:"レタッチ — 消す技術、残す判断",en:"Retouching — the skill of removing, the judgement of keeping",ko:"리터칭 — 지우는 기술, 남기는 판단",es:"Retoque — la técnica de quitar, el criterio de dejar",fr:"Retouche — la technique d'enlever, le jugement de garder",zh:"修图——去掉的技术，留下的判断",zht:"修圖——去掉的技術，留下的判斷",pt:"Retoque — a técnica de remover, o critério de manter",de:"Retusche — die Technik des Entfernens, das Urteil des Behaltens",it:"Ritocco — la tecnica di togliere, il giudizio di tenere"},
+{ja:"ノイズ低減とシャープ — 最後に、対で",en:"Noise reduction and sharpening — last, as a pair",ko:"노이즈 감소와 샤프닝 — 마지막에, 쌍으로",es:"Reducción de ruido y enfoque — al final, en pareja",fr:"Réduction du bruit et netteté — à la fin, en paire",zh:"降噪与锐化——最后，成对处理",zht:"降噪與銳化——最後，成對處理",pt:"Redução de ruído e nitidez — por último, em dupla",de:"Rauschreduktion und Schärfen — zuletzt, als Paar",it:"Riduzione del rumore e nitidezza — alla fine, in coppia"},
+{ja:"書き出し — 届け先に合わせる",en:"Export — match the destination",ko:"내보내기 — 보낼 곳에 맞추기",es:"Exportación — según el destino",fr:"Export — selon la destination",zh:"导出——按目的地来",zht:"匯出——按目的地來",pt:"Exportação — conforme o destino",de:"Export — passend zum Ziel",it:"Esportazione — a seconda della destinazione"}],
+recipeGo:{ja:"カードへ",en:"Open card",ko:"카드 열기",es:"Abrir tarjeta",fr:"Ouvrir la fiche",zh:"打开卡片",zht:"打開卡片",pt:"Abrir cartão",de:"Karte öffnen",it:"Apri scheda"},
+resetLbl:{ja:"リセット",en:"Reset",ko:"초기화",es:"Restablecer",fr:"Réinitialiser",zh:"重置",zht:"重置",pt:"Redefinir",de:"Zurücksetzen",it:"Azzera"},
+wallLbl:{ja:"この助言が効いている写真",en:"A photo where this advice is working",ko:"이 조언이 살아 있는 사진",es:"Una foto donde este consejo funciona",fr:"Une photo où ce conseil fonctionne",zh:"一张这条建议正在生效的照片",zht:"一張這條建議正在生效的照片",pt:"Uma foto em que este conselho está funcionando",de:"Ein Foto, bei dem dieser Tipp wirkt",it:"Una foto in cui questo consiglio funziona"},
+wallOpen:{ja:"ALL THE PHOTOS で開く",en:"Open in ALL THE PHOTOS",ko:"ALL THE PHOTOS에서 열기",es:"Abrir en ALL THE PHOTOS",fr:"Ouvrir dans ALL THE PHOTOS",zh:"在 ALL THE PHOTOS 中打开",zht:"在 ALL THE PHOTOS 中打開",pt:"Abrir em ALL THE PHOTOS",de:"In ALL THE PHOTOS öffnen",it:"Apri in ALL THE PHOTOS"}
+};
+/* example-pair difference notes (PC-02), keyed like EXAMPLES */
+const EXN={
+"portrait:comp:0":{ja:"違いは被写体の位置：中央 → 三分割の交点。視線の先に余白ができ、写真が締まる",en:"The difference is position: centre → a thirds intersection, with space in front of the gaze",ko:"차이는 피사체의 위치: 중앙 → 3분할 교차점. 시선 앞에 여백이 생겨 사진이 단단해진다",es:"La diferencia es la posición: del centro a una intersección de tercios, con espacio ante la mirada",fr:"La différence est la position : du centre vers un point des tiers, avec de l'espace devant le regard",zh:"区别在位置：中央 → 三分法交点，视线前方有了空间",zht:"區別在位置：中央 → 三分法交點，視線前方有了空間",pt:"A diferença é a posição: do centro para uma interseção dos terços, com espaço diante do olhar",de:"Der Unterschied ist die Position: Mitte → Drittel-Schnittpunkt, mit Raum vor dem Blick",it:"La differenza è la posizione: dal centro a un punto dei terzi, con spazio davanti allo sguardo"},
+"landscape:comp:0":{ja:"違いは水平と前景：地平線をまっすぐにし、手前に前景を入れて奥行きを作る",en:"The difference is level + foreground: straighten the horizon and add foreground for depth",ko:"차이는 수평과 전경: 수평선을 바로잡고 앞에 전경을 넣어 깊이를 만든다",es:"La diferencia es nivel + primer plano: endereza el horizonte y añade primer plano para dar profundidad",fr:"La différence : l'horizon droit et un premier plan qui crée la profondeur",zh:"区别在水平与前景：把地平线摆正，加入前景制造纵深",zht:"區別在水平與前景：把地平線擺正，加入前景製造縱深",pt:"A diferença é nível + primeiro plano: endireite o horizonte e adicione primeiro plano para profundidade",de:"Der Unterschied: gerader Horizont plus Vordergrund für Tiefe",it:"La differenza è livello + primo piano: raddrizza l'orizzonte e aggiungi un primo piano per la profondità"},
+"food:light:0":{ja:"違いは光の向き：正面から → 窓の横から。影が料理の形と質感を出す",en:"The difference is light direction: from the front → from a side window, so shadows give the food shape and texture",ko:"차이는 빛의 방향: 정면 → 창문 옆에서. 그림자가 음식의 형태와 질감을 만든다",es:"La diferencia es la dirección de la luz: de frente → desde una ventana lateral, y las sombras dan forma y textura",fr:"La différence est la direction : de face → depuis une fenêtre latérale, les ombres donnent forme et texture",zh:"区别在光的方向：正面 → 窗户侧面，影子塑造出食物的形状与质感",zht:"區別在光的方向：正面 → 窗戶側面，影子塑造出食物的形狀與質感",pt:"A diferença é a direção da luz: de frente → de uma janela lateral, e as sombras dão forma e textura",de:"Der Unterschied ist die Lichtrichtung: frontal → vom Seitenfenster, Schatten geben Form und Textur",it:"La differenza è la direzione della luce: frontale → da una finestra laterale, le ombre danno forma e texture"},
+"backlight:avoid:0":{ja:"違いは露出の合わせ先：空 → 顔。顔を起こすと逆光でも表情が残る",en:"The difference is where exposure sits: the sky → the face, so the expression survives the backlight",ko:"차이는 노출의 기준: 하늘 → 얼굴. 얼굴에 맞추면 역광에서도 표정이 남는다",es:"La diferencia es dónde pones la exposición: del cielo a la cara, y la expresión sobrevive al contraluz",fr:"La différence est le point d'exposition : le ciel → le visage, et l'expression survit au contre-jour",zh:"区别在曝光对准哪里：天空 → 脸，逆光中表情也能留下",zht:"區別在曝光對準哪裡：天空 → 臉，逆光中表情也能留下",pt:"A diferença é onde fica a exposição: do céu para o rosto, e a expressão sobrevive ao contraluz",de:"Der Unterschied ist der Belichtungspunkt: Himmel → Gesicht, so bleibt der Ausdruck im Gegenlicht",it:"La differenza è dove metti l'esposizione: dal cielo al volto, e l'espressione sopravvive al controluce"},
+"water:angle:0":{ja:"違いはカメラの高さ：立ったまま → 低く構える。反射が画面に入り、水面が主役になる",en:"The difference is camera height: standing → low, so the reflection enters the frame and the water takes the lead",ko:"차이는 카메라 높이: 선 채로 → 낮게. 반사가 화면에 들어오고 물이 주인공이 된다",es:"La diferencia es la altura de la cámara: de pie → baja, y el reflejo entra en el encuadre",fr:"La différence est la hauteur : debout → bas, et le reflet entre dans le cadre",zh:"区别在机位高度：站着 → 放低，反射进入画面，水面成为主角",zht:"區別在機位高度：站著 → 放低，反射進入畫面，水面成為主角",pt:"A diferença é a altura da câmera: em pé → baixa, e o reflexo entra no quadro",de:"Der Unterschied ist die Kamerahöhe: stehend → tief, so kommt die Spiegelung ins Bild",it:"La differenza è l'altezza della fotocamera: in piedi → bassa, e il riflesso entra nell'inquadratura"},
+"architecture:comp:0":{ja:"違いは垂直線：斜めに倒れる → 建物と平行にまっすぐ。端の線を画面の縁と揃える",en:"The difference is the verticals: leaning → straight and parallel, lined up with the frame edges",ko:"차이는 수직선: 기울어짐 → 건물과 평행하게 똑바로. 가장자리 선을 화면 테두리에 맞춘다",es:"La diferencia son las verticales: inclinadas → rectas y paralelas, alineadas con los bordes del encuadre",fr:"La différence est dans les verticales : penchées → droites et parallèles, alignées sur les bords du cadre",zh:"区别在垂直线：倾斜 → 与建筑平行笔直，与画框边缘对齐",zht:"區別在垂直線：傾斜 → 與建築平行筆直，與畫框邊緣對齊",pt:"A diferença são as verticais: inclinadas → retas e paralelas, alinhadas às bordas do quadro",de:"Der Unterschied sind die Vertikalen: kippend → gerade und parallel, an den Bildkanten ausgerichtet",it:"La differenza sono le verticali: pendenti → dritte e parallele, allineate ai bordi dell'inquadratura"}
+};
+/* gear-translation hints (PC-03): group -> category -> text */
+const GH={
+phone:{
+aperture:{ja:"iPhoneは絞り固定。背景ぼけはポートレートモードで作る",en:"The iPhone's aperture is fixed — make background blur with Portrait mode",ko:"iPhone은 조리개 고정. 배경 흐림은 인물 사진 모드로 만든다",es:"El iPhone tiene apertura fija: el desenfoque de fondo se hace con el modo Retrato",fr:"L'ouverture de l'iPhone est fixe : le flou d'arrière-plan se fait en mode Portrait",zh:"iPhone 光圈固定，背景虚化用“人像模式”实现",zht:"iPhone 光圈固定，背景散景用人像模式實現",pt:"A abertura do iPhone é fixa — o desfoque de fundo vem do modo Retrato",de:"Die iPhone-Blende ist fix — Hintergrundunschärfe macht der Porträtmodus",it:"L'apertura dell'iPhone è fissa: la sfocatura dello sfondo si fa con la modalità Ritratto"},
+iso:{ja:"ISOは自動。明るさは画面タップ後の太陽マーク（露出スライダー）で調整する",en:"ISO is automatic — set brightness with the sun slider after tapping to focus",ko:"ISO는 자동. 밝기는 초점 탭 후 태양 마크(노출 슬라이더)로 조정한다",es:"El ISO es automático: ajusta el brillo con el deslizador del sol tras tocar para enfocar",fr:"L'ISO est automatique : réglez la luminosité avec le curseur soleil après la mise au point tactile",zh:"ISO 为自动——点按对焦后用太阳滑杆调亮度",zht:"ISO 為自動——點按對焦後用太陽滑桿調亮度",pt:"O ISO é automático — ajuste o brilho com o controle do sol após tocar para focar",de:"ISO ist automatisch — Helligkeit mit dem Sonnen-Schieberegler nach dem Antippen zum Fokussieren",it:"L'ISO è automatico: regola la luminosità con il cursore del sole dopo il tocco di messa a fuoco"},
+shutter:{ja:"手ブレ対策は両手保持＋体を壁や柱に寄せる。暗所はナイトモードが自動で長秒になる",en:"Against shake: hold with both hands and brace against a wall. In the dark, Night mode lengthens the exposure automatically",ko:"흔들림 대책은 양손으로 잡고 몸을 벽에 기대기. 어두우면 나이트 모드가 자동으로 장노출이 된다",es:"Contra la trepidación: sujeta con las dos manos y apóyate en una pared. De noche, el modo Noche alarga la exposición solo",fr:"Contre le flou : tenez à deux mains, adossez-vous à un mur. La nuit, le mode Nuit allonge la pose automatiquement",zh:"防抖：双手持机、身体靠墙。暗处夜景模式会自动延长曝光",zht:"防手震：雙手持機、身體靠牆。暗處夜景模式會自動延長曝光",pt:"Contra tremida: segure com as duas mãos e apoie-se numa parede. No escuro, o modo Noite alonga a exposição sozinho",de:"Gegen Verwackeln: beidhändig halten und an eine Wand lehnen. Im Dunkeln verlängert der Nachtmodus die Zeit automatisch",it:"Contro il mosso: tieni con due mani e appoggiati a un muro. Al buio la modalità Notte allunga i tempi da sola"},
+focal:{ja:"画角は .5 / 1x / 2x / 5x のレンズボタンで切り替える。ピンチのデジタルズームは画質が落ちるので避ける",en:"Change focal length with the .5 / 1x / 2x / 5x lens buttons — avoid pinch digital zoom, it costs quality",ko:"화각은 .5 / 1x / 2x / 5x 렌즈 버튼으로 전환. 핀치 디지털 줌은 화질이 떨어지니 피한다",es:"Cambia la focal con los botones .5 / 1x / 2x / 5x; evita el zoom digital de pellizco, pierde calidad",fr:"Changez de focale avec les boutons .5 / 1x / 2x / 5x — évitez le zoom numérique par pincement, il dégrade l'image",zh:"用 .5 / 1x / 2x / 5x 镜头按钮切换焦段——避免双指数字变焦，画质会下降",zht:"用 .5 / 1x / 2x / 5x 鏡頭按鈕切換焦段——避免雙指數位變焦，畫質會下降",pt:"Mude a focal com os botões .5 / 1x / 2x / 5x — evite o zoom digital de pinça, que perde qualidade",de:"Brennweite über die Tasten .5 / 1x / 2x / 5x wechseln — den digitalen Pinch-Zoom meiden, er kostet Qualität",it:"Cambia focale con i pulsanti .5 / 1x / 2x / 5x — evita lo zoom digitale a pizzico, perde qualità"},
+flash:{ja:"フラッシュは雷マークで「オフ／自動／オン」を切り替える。基本はオフにして光を探す",en:"Flash is the lightning-bolt button (Off / Auto / On) — default to Off and look for real light first",ko:"플래시는 번개 마크로 끄기/자동/켜기를 전환. 기본은 끄고 빛을 먼저 찾는다",es:"El flash es el botón del rayo (apagado / automático / encendido): por defecto apagado, busca primero la luz real",fr:"Le flash est le bouton éclair (arrêt / auto / marche) — par défaut à l'arrêt, cherchez d'abord la vraie lumière",zh:"闪光灯是闪电按钮（关/自动/开）——默认关，先找真实光线",zht:"閃光燈是閃電按鈕（關/自動/開）——預設關，先找真實光線",pt:"O flash é o botão do raio (desligado / automático / ligado) — por padrão desligado, procure primeiro a luz real",de:"Blitz ist die Blitz-Taste (Aus / Auto / An) — Standard ist Aus, erst echtes Licht suchen",it:"Il flash è il pulsante del fulmine (spento / auto / acceso): di norma spento, cerca prima la luce vera"}},
+lens:{
+aperture:{ja:"絞りはレンズの絞りリング、無いレンズはボディ側ダイヤルでF値を変える",en:"Set the aperture with the lens aperture ring — or the body dial on lenses without one",ko:"조리개는 렌즈의 조리개 링으로, 없는 렌즈는 바디 다이얼로 F값을 바꾼다",es:"La apertura se ajusta con el anillo del objetivo, o con el dial del cuerpo si no lo tiene",fr:"L'ouverture se règle à la bague de l'objectif — ou à la molette du boîtier si l'objectif n'en a pas",zh:"光圈用镜头光圈环调节，没有光圈环的镜头用机身拨盘改 F 值",zht:"光圈用鏡頭光圈環調節，沒有光圈環的鏡頭用機身撥盤改 F 值",pt:"A abertura se ajusta no anel da lente — ou no dial do corpo, nas lentes sem anel",de:"Blende am Blendenring des Objektivs einstellen — oder am Kamerarad, wenn kein Ring da ist",it:"L'apertura si regola con la ghiera della lente — o con la rotella del corpo se la lente non ce l'ha"},
+iso:{ja:"ISOはボディのISOボタン＋ダイヤル、またはクイックメニューで変える",en:"ISO lives on the body's ISO button + dial, or in the quick menu",ko:"ISO는 바디의 ISO 버튼＋다이얼, 또는 퀵 메뉴에서 바꾼다",es:"El ISO está en el botón ISO del cuerpo + dial, o en el menú rápido",fr:"L'ISO se règle au bouton ISO du boîtier + molette, ou dans le menu rapide",zh:"ISO 用机身 ISO 按钮＋拨盘，或在快速菜单里改",zht:"ISO 用機身 ISO 按鈕＋撥盤，或在快速選單裡改",pt:"O ISO fica no botão ISO do corpo + dial, ou no menu rápido",de:"ISO am ISO-Knopf der Kamera + Rad, oder im Schnellmenü",it:"L'ISO sta sul pulsante ISO del corpo + rotella, o nel menu rapido"},
+shutter:{ja:"シャッター速度はS（シャッター優先）かMモードでダイヤルを回す。手ブレ限界は「1/焦点距離」秒が目安",en:"Shutter speed is a dial turn in S or M mode. Rule of thumb against shake: 1/focal-length seconds",ko:"셔터 속도는 S(셔터 우선)나 M 모드에서 다이얼로. 흔들림 한계는 '1/초점거리'초가 기준",es:"La velocidad se gira con el dial en modo S o M. Regla contra la trepidación: 1/distancia focal segundos",fr:"La vitesse se tourne à la molette en mode S ou M. Repère anti-flou : 1/focale secondes",zh:"快门速度在 S 或 M 模式下转拨盘。防抖参考：1/焦距 秒",zht:"快門速度在 S 或 M 模式下轉撥盤。防手震參考：1/焦距 秒",pt:"A velocidade gira no dial nos modos S ou M. Referência contra tremida: 1/distância focal segundos",de:"Die Zeit wird im S- oder M-Modus am Rad gedreht. Faustregel gegen Verwackeln: 1/Brennweite Sekunden",it:"Il tempo si gira con la rotella in modo S o M. Riferimento anti-mosso: 1/lunghezza focale secondi"},
+focal:{ja:"このレンズの守備範囲は ⟦r⟧。ズームリングで画角を決めてから一歩動く",en:"This lens covers ⟦r⟧ — set the framing with the zoom ring, then move a step",ko:"이 렌즈의 범위는 ⟦r⟧. 줌 링으로 화각을 정한 뒤 한 걸음 움직인다",es:"Este objetivo cubre ⟦r⟧: fija el encuadre con el anillo de zoom y luego da un paso",fr:"Cet objectif couvre ⟦r⟧ — cadrez à la bague de zoom, puis faites un pas",zh:"这支镜头覆盖 ⟦r⟧——先用变焦环定画角，再走一步",zht:"這支鏡頭覆蓋 ⟦r⟧——先用變焦環定畫角，再走一步",pt:"Esta lente cobre ⟦r⟧ — defina o enquadramento no anel de zoom e depois dê um passo",de:"Dieses Objektiv deckt ⟦r⟧ ab — Bildwinkel am Zoomring wählen, dann einen Schritt bewegen",it:"Questa lente copre ⟦r⟧ — inquadra con la ghiera dello zoom, poi fai un passo"}},
+tripod:{shutter:{ja:"三脚使用中：シャッターはセルフタイマー2秒かリモコンで切り、手ブレと押しブレの両方を消す",en:"On the tripod: fire with the 2-second self-timer or a remote, killing both shake and press-jolt",ko:"삼각대 사용 중: 셔터는 2초 셀프타이머나 리모컨으로 끊어 흔들림과 누름 흔들림을 모두 없앤다",es:"Con trípode: dispara con el temporizador de 2 s o un mando, y eliminas trepidación y golpe del dedo",fr:"Sur trépied : déclenchez au retardateur 2 s ou à la télécommande, contre le bougé et le choc du doigt",zh:"用三脚时：用2秒自拍或遥控释放快门，消除手抖和按压抖动",zht:"用三腳架時：用2秒自拍或遙控釋放快門，消除手震和按壓震動",pt:"No tripé: dispare com o temporizador de 2 s ou controle remoto, eliminando tremida e tranco do dedo",de:"Auf dem Stativ: mit 2-Sekunden-Selbstauslöser oder Fernauslöser auslösen — gegen Verwackeln und Druckruck",it:"Sul treppiede: scatta con l'autoscatto da 2 s o un telecomando, contro mosso e scossa del dito"}},
+reflector:{reflector:{ja:"Profoto レフ板：銀面は強く起こし、白面は柔らかく起こす。被写体から1m前後に立てる",en:"Profoto reflector: the silver side lifts hard, the white side softly. Stand it about a metre from the subject",ko:"Profoto 반사판: 은색 면은 강하게, 흰색 면은 부드럽게 일으킨다. 피사체에서 1m 앞뒤에 세운다",es:"Reflector Profoto: el lado plateado levanta fuerte, el blanco suave. Colócalo a un metro del sujeto",fr:"Réflecteur Profoto : le côté argent relève fort, le blanc en douceur. Placez-le à environ un mètre du sujet",zh:"Profoto 反光板：银面提亮强、白面柔和。立在主体约1米处",zht:"Profoto 反光板：銀面提亮強、白面柔和。立在主體約1米處",pt:"Rebatedor Profoto: o lado prateado levanta forte, o branco suave. Coloque-o a cerca de um metro do assunto",de:"Profoto-Reflektor: Silber hebt stark, Weiß sanft auf. Etwa einen Meter vor dem Motiv aufstellen",it:"Pannello Profoto: il lato argento solleva forte, il bianco morbido. Mettilo a circa un metro dal soggetto"}},
+plfilter:{filter:{ja:"B+W PLフィルター：前リングをゆっくり回し、反射と空の色が一番変わる位置で止める",en:"B+W PL filter: turn the front ring slowly and stop where the reflections and sky change the most",ko:"B+W PL 필터: 앞 링을 천천히 돌려 반사와 하늘 색이 가장 많이 바뀌는 위치에서 멈춘다",es:"Filtro PL B+W: gira el anillo frontal despacio y para donde más cambien reflejos y cielo",fr:"Filtre PL B+W : tournez lentement la bague avant et arrêtez où reflets et ciel changent le plus",zh:"B+W PL 滤镜：慢慢转前环，在反射和天空变化最大的位置停下",zht:"B+W PL 濾鏡：慢慢轉前環，在反射和天空變化最大的位置停下",pt:"Filtro PL B+W: gire o anel frontal devagar e pare onde reflexos e céu mais mudarem",de:"B+W PL-Filter: den vorderen Ring langsam drehen und dort stoppen, wo Reflexe und Himmel sich am stärksten ändern",it:"Filtro PL B+W: ruota lentamente l'anello frontale e fermati dove riflessi e cielo cambiano di più"}},
+strobe:{flash:{ja:"Godox V1：まずTTLで1枚、足りなければMで微調整。天井バウンスで光を柔らかく",en:"Godox V1: one frame in TTL first, then fine-tune in M. Bounce off the ceiling to soften",ko:"Godox V1: 먼저 TTL로 1장, 부족하면 M으로 미세 조정. 천장 바운스로 빛을 부드럽게",es:"Godox V1: primero un disparo en TTL y luego ajusta en M. Rebota en el techo para suavizar",fr:"Godox V1 : un essai en TTL d'abord, puis affinage en M. Rebond au plafond pour adoucir",zh:"Godox V1：先用 TTL 拍一张，不够再用 M 微调。对天花板跳闪让光变柔",zht:"Godox V1：先用 TTL 拍一張，不夠再用 M 微調。對天花板跳閃讓光變柔",pt:"Godox V1: primeiro um disparo em TTL, depois ajuste fino em M. Rebata no teto para suavizar",de:"Godox V1: zuerst ein Bild in TTL, dann in M feinjustieren. Über die Decke bouncen macht das Licht weich",it:"Godox V1: prima uno scatto in TTL, poi rifinisci in M. Rimbalza sul soffitto per ammorbidire"}}
+};
+const GEAR_RANGE={"wide-zoom":"16–35mm","std-zoom":"24–70mm","std-prime":"50mm","tele-prime":"85mm","super-tele":"200–600mm","macro":"90mm"};
+const GEAR_GROUP={"phone":"phone","tripod":"tripod","reflector":"reflector","plfilter":"plfilter","strobe":"strobe"};
+const WALLMAP={portrait:"042_jungle-path-person_IMG_0470",group:"005_concert-stage-crowd_IMG_4619",children:"011_four-leaf-clover-hand_IMG_3615",landscape:"050_mt-fuji-over-bay_IMG_1397",architecture:"094_bc-parliament-victoria_IMG_3201",street:"110_tokyo-street-wires_IMG_6457",night:"077_milky-way-night-sky_IMG_7712",food:"007_starbucks-iced-coffee_IMG_2030",product:"009_tea-packets-wall_IMG_2119",macro:"095_coneflowers-closeup_IMG_3301",sports:"064_climbing-glass-wall_9FAD810B-7858-4DAC-AB51-DC5BEAF6FF15",event:"092_concert-red-lights-crowd_IMG_1927",backlight:"032_sunset-pier-silhouette_IMG_6069",water:"089_lake-reflection-dusk_IMG_0117",indoor:"083_friends-tv-set-room_IMG_8769",window:"IMG_0661"};
+const WALLBASE="https://christopher-studio.github.io/photo-wall/";
+const RECIPE_IDS=["wb","tone","curve","clarity","color","sat","lenscrop","mask","retouch","noise","export"];
+function PL(k){const o=PLS[k];return o?(o[lang]||o.en||o.ja||k):k;}
+function PLF(k,m){let s=PL(k);for(const x in m)s=s.split("⟦"+x+"⟧").join(m[x]);return s;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+let myGear=store("pcx-gear-v1")||"";
+/* ---------- PC-02: example pairs get a difference line + arrow badge ---------- */
+const _exF=exampleFig;
+exampleFig=function(sit,cat,i){
+  const h=_exF(sit,cat,i); if(!h)return h;
+  const n=EXN[sit+":"+cat+":"+i];
+  return '<div class="pcx-ba">'+h+'<div class="pcx-babadge" aria-hidden="true">→</div></div>'
+    +(n?'<div class="pcx-exnote"><span class="pcx-exbar"></span><span>'+esc(n[lang]||n.en||n.ja)+'</span></div>':"");
+};
+/* ---------- PC-01 + PC-03 + PC-08: advice post-processing ---------- */
+const CATKW=[
+["filter",["PL","偏光","polar","偏振","편광","Polarisations","polarizz"]],
+["reflector",["レフ","反射板","reflector","白いカード","white card","반사판","refletor","Reflektor","反光板","réflecteur","reflectante"]],
+["flash",["ストロボ","フラッシュ","flash","strobe","플래시","Blitz","闪光","閃光","destello"]],
+["aperture",["絞","開放","aperture","F値","조리개","apertura","ouverture","光圈","Blende","diaframma","abertura","Apertur"]],
+["iso",["ISO"]],
+["shutter",["シャッター","手ブレ","shutter","blur","흔들","obturador","Verschluss","otturatore","快门","快門","trepidación","bougé","Verwack"]],
+["focal",["画角","焦点距離","ズーム","focal","zoom","화각","焦距","Brennweite","lunghezza focale","distância focal","ángulo de campo","champ"]]];
+function gearHintFor(text){
+  if(!myGear||typeof GEAR_ITEMS==="undefined")return "";
+  const g=GEAR_ITEMS.find(x=>x.id===myGear); if(!g)return "";
+  const grp=GEAR_GROUP[myGear]||"lens";
+  const table=GH[grp]; if(!table)return "";
+  for(const [cat,kws] of CATKW){
+    if(!table[cat])continue;
+    if(kws.some(k=>text.indexOf(k)>=0)){
+      let t=table[cat][lang]||table[cat].en||table[cat].ja;
+      if(cat==="focal"&&GEAR_RANGE[myGear])t=t.split("⟦r⟧").join(GEAR_RANGE[myGear]);
+      const gname=TL(g.cls);
+      return '<span class="pcx-hint"><b>'+esc(PLF("gearWith",{g:gname}))+'：</b>'+esc(t)+'</span>';
+    }
+  }
+  return "";
+}
+function firstFix(ul){
+  const lis=[].slice.call(ul.children);
+  if(!lis.length)return;
+  const first=document.createElement("div"); first.className="pcx-first";
+  first.innerHTML='<div class="pcx-first-h">'+esc(PL("firstFix"))+'</div><div class="pcx-first-b">'+lis[0].innerHTML+'</div>';
+  ul.parentNode.insertBefore(first,ul);
+  lis[0].remove();
+  const rest=[].slice.call(ul.children);
+  if(rest.length){
+    const btn=document.createElement("button"); btn.className="pcx-fold-btn closed"; btn.type="button";
+    btn.innerHTML='<span class="pcx-chev"></span><span>'+esc(PLF("restToggle",{n:rest.length}))+'</span>';
+    ul.style.display="none";
+    btn.addEventListener("click",()=>{const open=ul.style.display==="none";ul.style.display=open?"":"none";btn.classList.toggle("closed",!open);});
+    ul.parentNode.insertBefore(btn,ul);
+  } else { ul.remove(); }
+}
+function pcxAdviceEnhance(){
+  const box=$("advice"); if(!box)return;
+  /* gear hints on every advice line */
+  if(myGear){
+    box.querySelectorAll("li").forEach(li=>{
+      if(li.querySelector(".pcx-hint"))return;
+      const hint=gearHintFor(li.textContent||"");
+      if(hint)li.insertAdjacentHTML("beforeend",hint);
+    });
+  }
+  /* PC-01: live diagnosis card — first fix only, rest folded */
+  const live=box.querySelector(".card.live ul");
+  if(live&&!live.dataset.pcxDone){live.dataset.pcxDone="1";firstFix(live);}
+  /* PC-08: wall link on the type-set card */
+  const cards=box.querySelectorAll(".card");
+  const typeCard=cards[cards.length-1];
+  if(typeCard&&!typeCard.classList.contains("live")&&!typeCard.querySelector(".pcx-wall")){
+    const stem=WALLMAP[curSit];
+    if(stem){
+      const a=document.createElement("a"); a.className="pcx-wall"; a.target="_blank"; a.rel="noopener";
+      a.href=WALLBASE+"#photo="+stem;
+      a.innerHTML='<img loading="lazy" alt="" src="'+WALLBASE+'assets-xs-webp/'+stem+'.webp"><span><span class="pcx-wall-t">'+esc(PL("wallLbl"))+'</span><br><span class="pcx-wall-a">'+esc(PL("wallOpen"))+' →</span></span>';
+      typeCard.appendChild(a);
+    }
+  }
+}
+const _ra=renderAdvice;
+renderAdvice=function(){ _ra(); pcxAdviceEnhance(); };
+const _rcs=(typeof renderChallengeScore==="function")?renderChallengeScore:null;
+if(_rcs){ renderChallengeScore=function(){ _rcs(); const box=$("ch-result"); if(!box)return; const ul=box.querySelector(".card ul"); if(ul&&!ul.dataset.pcxDone){ul.dataset.pcxDone="1";firstFix(ul);} }; }
+/* ---------- static blocks: PC-06 pre-check, PC-07 privacy, PC-03 gear picker, PC-04 lab, PC-05 recipe ---------- */
+function foldCard(id,titleKey,extraCls){
+  const d=document.createElement("div"); d.className="pcx-card "+(extraCls||""); d.id=id;
+  d.innerHTML='<button class="pcx-head" type="button"><span class="pcx-ttl"></span><span class="pcx-prog"></span><span class="pcx-chev"></span></button><div class="pcx-body"></div>';
+  d.querySelector(".pcx-head").addEventListener("click",()=>{d.classList.toggle("pcx-closed");});
+  d.querySelector(".pcx-ttl").textContent=PL(titleKey);
+  return d;
+}
+let preEl,privEl,gearEl,labEl,recipeEl;
+function buildBlocks(){
+  const main=document.querySelector("main"); if(!main)return;
+  const tabs=main.querySelector(".tabs");
+  /* PC-06 */
+  preEl=foldCard("pcx-pre","preTitle");
+  preEl.querySelector(".pcx-body").innerHTML=PLS.preItems.map((it,i)=>'<label class="pcx-check" data-i="'+i+'"><input type="checkbox"><span>'+esc(it[lang]||it.en||it.ja)+'</span></label>').join("")+'<button class="pcx-reset" type="button">'+esc(PL("resetLbl"))+'</button>';
+  main.insertBefore(preEl,tabs);
+  const preState=store("pcx-pre-v1")||[];
+  preEl.querySelectorAll(".pcx-check input").forEach((inp,i)=>{
+    inp.checked=!!preState[i];
+    inp.closest(".pcx-check").classList.toggle("done",inp.checked);
+    inp.addEventListener("change",()=>{
+      const st=[]; preEl.querySelectorAll(".pcx-check input").forEach(x=>st.push(x.checked));
+      store("pcx-pre-v1",st);
+      preEl.querySelectorAll(".pcx-check").forEach((c,j)=>c.classList.toggle("done",st[j]));
+      preProg();
+    });
+  });
+  preEl.querySelector(".pcx-reset").addEventListener("click",()=>{store("pcx-pre-v1",[]);preEl.querySelectorAll(".pcx-check input").forEach(x=>{x.checked=false;});preEl.querySelectorAll(".pcx-check").forEach(c=>c.classList.remove("done"));preProg();});
+  preProg();
+  /* PC-07 */
+  privEl=foldCard("pcx-priv","privTitle","pcx-priv");
+  privEl.querySelector(".pcx-body").innerHTML="<ul>"+PLS.privItems.map(it=>"<li>"+esc(it[lang]||it.en||it.ja)+"</li>").join("")+"</ul>";
+  main.insertBefore(privEl,tabs);
+  /* PC-03 gear picker */
+  gearEl=document.createElement("div"); gearEl.className="pcx-card"; gearEl.id="pcx-gear";
+  gearEl.innerHTML='<div class="h"></div><p class="note" style="margin-top:0"></p><div class="pcx-gear-chips"></div>';
+  const advH=$("t-advice");
+  if(advH)advH.parentNode.insertBefore(gearEl,advH);
+  renderGearChips();
+  /* PC-04 light lab */
+  labEl=document.createElement("section"); labEl.id="pcx-lab-sec";
+  labEl.innerHTML='<h2 style="margin:16px 0 8px"></h2><div class="card"><div id="pcx-stage"><div id="pcx-ground"></div><div id="pcx-fshadow"></div><div id="pcx-face"><div id="pcx-face-shade"></div><div class="pcx-eye l"></div><div class="pcx-eye r"></div><div class="pcx-nose"></div><div class="pcx-mouth"></div></div><div id="pcx-light"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a4a00" stroke-width="2"><circle cx="12" cy="12" r="4.2" fill="#fff3c4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></div><div id="pcx-cam"></div></div><div class="pcx-lab-state"><b id="pcx-lab-name"></b><span id="pcx-lab-tip"></span></div><p class="note" id="pcx-lab-intro"></p></div>';
+  const sun=$("sunsec"); if(sun)sun.after(labEl);
+  labInit();
+  /* PC-05 recipe */
+  const editSec=$("tk-edit-sec");
+  if(editSec){
+    recipeEl=document.createElement("div"); recipeEl.className="pcx-card"; recipeEl.id="pcx-recipe"; recipeEl.style.margin="0 0 14px";
+    recipeEl.innerHTML='<div class="h"></div><p class="note" style="margin-top:0"></p><div class="pcx-steps"></div><button class="pcx-reset" type="button">'+esc(PL("resetLbl"))+'</button>';
+    const grid=$("tk-edit");
+    editSec.insertBefore(recipeEl,grid);
+    renderRecipe();
+    recipeEl.querySelector(".pcx-reset").addEventListener("click",()=>{store("pcx-recipe-v1",[]);renderRecipe();});
+  }
+}
+function preProg(){
+  if(!preEl)return;
+  const n=preEl.querySelectorAll(".pcx-check input:checked").length;
+  preEl.querySelector(".pcx-prog").textContent=n+"/5";
+}
+function renderGearChips(){
+  if(!gearEl)return;
+  gearEl.querySelector(".h").textContent=PL("gearTitle");
+  gearEl.querySelector(".note").textContent=PL("gearIntro");
+  const box=gearEl.querySelector(".pcx-gear-chips"); box.innerHTML="";
+  const mk=(id,label)=>{
+    const b=document.createElement("button"); b.type="button"; b.textContent=label;
+    if(id===myGear)b.className="on";
+    b.addEventListener("click",()=>{myGear=id;store("pcx-gear-v1",id);renderGearChips();renderAdvice();});
+    box.appendChild(b);
+  };
+  mk("",PL("gearNone"));
+  if(typeof GEAR_ITEMS!=="undefined")GEAR_ITEMS.forEach(g=>mk(g.id,TL(g.cls)));
+}
+function renderRecipe(){
+  if(!recipeEl)return;
+  recipeEl.querySelector(".h").textContent=PL("recipeTitle");
+  recipeEl.querySelector(".note").textContent=PL("recipeIntro");
+  const st=store("pcx-recipe-v1")||[];
+  const box=recipeEl.querySelector(".pcx-steps"); box.innerHTML="";
+  PLS.recipeSteps.forEach((step,i)=>{
+    const row=document.createElement("div"); row.className="pcx-step"+(st[i]?" done":"");
+    row.innerHTML='<label><input type="checkbox" '+(st[i]?"checked":"")+'><span class="pcx-step-t">'+(i+1)+". "+esc(step[lang]||step.en||step.ja)+'</span></label><button class="pcx-go" type="button">'+esc(PL("recipeGo"))+'</button>';
+    row.querySelector("input").addEventListener("change",e=>{
+      const cur=store("pcx-recipe-v1")||[]; cur[i]=e.target.checked; store("pcx-recipe-v1",cur);
+      row.classList.toggle("done",e.target.checked);
+    });
+    row.querySelector(".pcx-go").addEventListener("click",()=>{
+      const card=document.querySelector('[data-tk="edit-'+RECIPE_IDS[i]+'"]');
+      if(card){card.classList.add("open");const hd=card.querySelector(".tk-head");if(hd)hd.setAttribute("aria-expanded","true");card.scrollIntoView({behavior:"smooth",block:"center"});}
+    });
+    box.appendChild(row);
+  });
+}
+/* ---------- PC-04 light lab engine ---------- */
+let labPos={face:{x:.5,y:.42},light:{x:.8,y:.18}};
+function labRender(){
+  const stage=$("pcx-stage"); if(!stage)return;
+  const W=stage.clientWidth,H=stage.clientHeight; if(!W)return;
+  const fx=labPos.face.x*W, fy=labPos.face.y*H, lx=labPos.light.x*W, ly=labPos.light.y*H;
+  const face=$("pcx-face"), light=$("pcx-light"), sh=$("pcx-fshadow"), shade=$("pcx-face-shade");
+  face.style.left=fx+"px"; face.style.top=fy+"px";
+  light.style.left=lx+"px"; light.style.top=ly+"px";
+  const dx=lx-fx, dy=ly-fy, dist=Math.hypot(dx,dy)||1, ux=dx/dist, uy=dy/dist;
+  const gx=50+ux*40, gy=50+uy*40;
+  shade.style.background="radial-gradient(circle at "+gx+"% "+gy+"%, rgba(0,0,0,0) 26%, rgba(24,12,2,.28) 58%, rgba(24,12,2,.62) 82%)";
+  const back=uy<0?Math.min(1,-uy):0;
+  face.style.filter="brightness("+(1-0.5*back)+")";
+  sh.style.left=(fx-46-ux*36)+"px"; sh.style.top=(fy+58)+"px"; sh.style.width=(92-Math.abs(ux)*22)+"px";
+  let name,tip;
+  if(uy>0.5){name="ltFront";tip="tipFront";}
+  else if(uy<-0.5){name="ltBack";tip="tipBack";}
+  else if(ux>0.5){name="ltSideR";tip="tipSide";}
+  else if(ux<-0.5){name="ltSideL";tip="tipSide";}
+  else {name="ltDiag";tip="tipDiag";}
+  $("pcx-lab-name").textContent=PL(name);
+  $("pcx-lab-tip").textContent=PL(tip);
+  $("pcx-cam").textContent=PL("labCam");
+}
+function labInit(){
+  const stage=$("pcx-stage"); if(!stage)return;
+  stage.querySelector("h2");
+  const labH=labEl.querySelector("h2"); if(labH)labH.textContent=PL("labTitle");
+  $("pcx-lab-intro").textContent=PL("labIntro");
+  const drag=(el,key)=>{
+    el.addEventListener("pointerdown",e=>{
+      e.preventDefault(); try{el.setPointerCapture(e.pointerId);}catch(_){}
+      const move=ev=>{
+        const r=stage.getBoundingClientRect();
+        labPos[key].x=Math.min(.96,Math.max(.04,(ev.clientX-r.left)/r.width));
+        labPos[key].y=Math.min(.9,Math.max(.08,(ev.clientY-r.top)/r.height));
+        labRender();
+      };
+      const up=()=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);};
+      el.addEventListener("pointermove",move); el.addEventListener("pointerup",up); el.addEventListener("pointercancel",up);
+    });
+  };
+  drag($("pcx-light"),"light"); drag($("pcx-face"),"face");
+  window.addEventListener("resize",labRender);
+  labRender();
+}
+function pcxRenderAll(){
+  if(preEl){preEl.querySelector(".pcx-ttl").textContent=PL("preTitle");
+    preEl.querySelectorAll(".pcx-check span").forEach((sp,i)=>{sp.textContent=PLS.preItems[i][lang]||PLS.preItems[i].en;});
+    preEl.querySelector(".pcx-reset").textContent=PL("resetLbl"); preProg();}
+  if(privEl){privEl.querySelector(".pcx-ttl").textContent=PL("privTitle");
+    privEl.querySelector(".pcx-body").innerHTML="<ul>"+PLS.privItems.map(it=>"<li>"+esc(it[lang]||it.en||it.ja)+"</li>").join("")+"</ul>";}
+  renderGearChips(); renderRecipe();
+  if(labEl){const h=labEl.querySelector("h2"); if(h)h.textContent=PL("labTitle"); const intro=$("pcx-lab-intro"); if(intro)intro.textContent=PL("labIntro"); labRender();}
+}
+buildBlocks();
+const _rs=window.renderStatic;
+if(typeof _rs==="function"){ window.renderStatic=function(){ _rs(); pcxRenderAll(); }; }
+renderAdvice();
+})();
+</script>
+<!-- /PC-REVIEW-APPLY 2026-12-21 -->
+
 <!-- PAGE-REPORT v3 (2026-12-21 spec change — Ryuichi directive:
      the floating always-visible pill of v1.5/v2.5 (position:fixed next
      to the top-left cluster, re-measured continuously) is ABOLISHED.
