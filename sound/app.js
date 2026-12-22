@@ -23,6 +23,9 @@ const I18N = {
   engLens: { ja: "エンジニアの視点（録音の裏側）", en: "Engineer's lens (behind the recording)", ko: "엔지니어의 시점", es: "Lente del ingeniero", fr: "Lentille de l'ingénieur", zh: "工程师视角", zht: "工程師視角", pt: "Lente do engenheiro", de: "Linse des Toningenieurs", it: "Lente dell'ingegnere" },
   eraLens: { ja: "当時の聴き手の視点", en: "Era listener's lens", ko: "당시 청취자의 시점", es: "Lente del oyente de la época", fr: "Lentille de l'auditeur d'époque", zh: "当时听众的视角", zht: "當時聽眾的視角", pt: "Lente do ouvinte da época", de: "Linse des damaligen Hörers", it: "Lente dell'ascoltatore dell'epoca" },
   source: { ja: "出典", en: "Source", ko: "출처", es: "Fuente", fr: "Source", zh: "出处", zht: "出處", pt: "Fonte", de: "Quelle", it: "Fonte" },
+  refChip: { ja: "参考", en: "Reference", ko: "참고", es: "Referencia", fr: "Référence", zh: "参考", zht: "參考", pt: "Referência", de: "Referenz", it: "Riferimento" },
+  octaves: { ja: "オクターブ", en: "octaves", ko: "옥타브", es: "octavas", fr: "octaves", zh: "八度", zht: "八度", pt: "oitavas", de: "Oktaven", it: "ottave" },
+  lensAFh: { ja: "ファン／作り手／批評／時代背景／数字／外からの見方", en: "Fans / Makers / Critics / Era background / Numbers / Outside views", ko: "팬/만든이/비평/시대 배경/숫자/밖의 시선", es: "Fans / Creadores / Crítica / Época / Números / Mirada externa", fr: "Fans / Créateurs / Critique / Époque / Chiffres / Regard extérieur", zh: "粉丝/创作者/批评/时代背景/数字/外部视角", zht: "粉絲/創作者/評論/時代背景/數字/外部視角", pt: "Fãs / Criadores / Crítica / Época / Números / Olhar externo", de: "Fans / Macher / Kritik / Zeit Hintergrund / Zahlen / Blick von außen", it: "Fan / Creatori / Critica / Epoca / Numeri / Sguardo esterno" },
   semitones: { ja: "半音", en: "semitones", ko: "반음", es: "semitonos", fr: "demi-tons", zh: "半音", zht: "半音", pt: "semitons", de: "Halbtöne", it: "semitoni" },
   designer: { ja: "デザイナー／写真家", en: "Designer / Photographer", ko: "디자이너/사진가", es: "Diseñador / Fotógrafo", fr: "Designer / Photographe", zh: "设计师／摄影师", zht: "設計師／攝影師", pt: "Designer / Fotógrafo", de: "Designer / Fotograf", it: "Designer / Fotografo" },
   reading: { ja: "デザインの読み解き", en: "Reading the design", ko: "디자인 읽기", es: "Lectura del diseño", fr: "Lecture du design", zh: "设计解读", zht: "設計解讀", pt: "Leitura do design", de: "Design lesen", it: "Lettura del design" },
@@ -55,9 +58,12 @@ const I18N = {
 window.__STUDIO_DICT__ = I18N;
 let LANG = "ja";
 try { LANG = localStorage.getItem("studio-lang") || "ja"; } catch (e) {}
-const t = k => (I18N[k] && (I18N[k][LANG] || I18N[k].ja)) || k;
+const t = k => (I18N[k] && (I18N[k][LANG] || I18N[k].en || I18N[k].ja)) || k;
+const L = (o, f) => { if (!o) return ""; return LANG === "ja" ? (o[f] || "") : (o[f + "En"] || o[f] || ""); };
+const kp = o => LANG === "ja" ? "（" + L(o, "kind") + "）" : " (" + L(o, "kind") + ")";
 
 /* ---- era air (時代の空気) ---- */
+const ERA_AIR_EN = {"1900s": "Records belonged to the gramophone age. Songs spread through theatres and sheet music; a recording was still a rare event.", "1910s": "1917: the first jazz recording. Records begin to become 'music you can buy'.", "1920s": "Radio broadcasting begins, and electrical recording (1925) gives birth to the whispering croon. The entrance to an age when a voice could travel far.", "1930s": "The golden age of radio. In the Depression, the radio set sat at the centre of the home. Jukeboxes placed songs all over town.", "1940s": "War and records. V-Discs carried songs to the front, and the age of the returning soldier began.", "1950s": "Television, the 45 rpm single and the transistor radio. Rock and roll became 'music you could hear where your parents were not'.", "1960s": "The LP era. On 9 February 1964, an estimated 73 million people watched the Beatles on Ed Sullivan — an age when a whole nation heard the same voice on the same night.", "1970s": "FM radio and hi-fi. The album became a work of art, and the stadium became the largest place a voice could reach.", "1980s": "MTV launches in 1981 and songs become something you 'see'. The Walkman (1979) had already turned music into a personal possession.", "1990s": "The CD's peak years. Music programmes on TV and rentals were the doorway to discovery.", "2000s": "The iPod and downloads. '1,000 songs in your pocket.' Albums began to come apart into single tracks.", "2010s": "Streaming and social media. Play counts became the charts, and discovery became the algorithm's job.", "2020s": "An age when short videos revive old songs. A track from 1985 returns to No. 1 worldwide through a drama series and social media."};
 const ERA_AIR = {
   "1900s": "レコードは蓄音機の時代。歌は劇場と楽譜で広がり、録音はまだ珍しい事件だった。",
   "1910s": "1917年、初のジャズ録音。レコードが「買える音楽」になり始める。",
@@ -74,6 +80,7 @@ const ERA_AIR = {
   "2020s": "短い動画で旧曲が再燃する時代。1985年の曲がドラマと SNS で世界1位に返り咲く。"
 };
 /* ---- 当時の聴き手 (decade listening conditions) ---- */
+const ERA_LISTEN_EN = {"1900s": "Listeners heard music in theatres, or in wealthy homes that had a gramophone. A recorded voice itself was a rarity.", "1910s": "Buying a record was measured in units of a wage. Listening was close to 'owning'.", "1920s": "The age of the family gathered around the radio begins — not your own selection, but waiting for what flows to you.", "1930s": "The radio at the centre of the home. Singers became national figures by voice alone, their faces unknown.", "1940s": "Soldiers at the front heard the voices of home on V-Discs. Songs travelled the way letters did.", "1950s": "With the transistor radio, the young could listen where their parents' ears could not reach. Television made the singer's 'figure' the nation's property.", "1960s": "The whole country gathered for live TV broadcasts. Records were shared objects, passed around and played among friends.", "1970s": "The age of having a stereo in your own room. Listening through an LP while gazing at its jacket was the standard ritual.", "1980s": "The Walkman made music something heard 'on the move, alone'. The first model even had a jack for two listeners — a hesitation about listening alone, left in the design.", "1990s": "Buying CDs, reading the lyric cards, and meeting new voices through rentals.", "2000s": "The iPod's shuffle left 'chance encounters' to the machine. The listener became the DJ of their own library.", "2010s": "Listening became nearly free; in exchange, 'being discovered' became the singer's greatest challenge.", "2020s": "A 15-second video pushes decades-old songs back up the charts. The listener's doorway is neither radio nor a shop counter, but someone's post."};
 const ERA_LISTEN = {
   "1900s": "聴き手は劇場か、蓄音機のある裕福な家庭で聴いた。録音された声そのものが珍しかった。",
   "1910s": "レコードを買うことは給料の単位だった。聴くことは「所有すること」に近かった。",
@@ -90,6 +97,7 @@ const ERA_LISTEN = {
   "2020s": "15秒の動画が数十年前の曲をチャートへ押し戻す。聴き手の入口はラジオでも店頭でもなく、誰かの投稿。"
 };
 /* ---- エンジニア map (出典は lenses-supplement) ---- */
+const ENG_EN = {"Aretha Franklin": "Her Atlantic period was recorded by Tom Dowd (the engineer who brought in the first 8-track at a record company, in 1958). The freedom of the recording held her gospel-born improvisation. [secondary sources agree]", "Billie Holiday": "Her early work is 78 rpm recording for Brunswick / Vocalion — recordings from an age when microphone performance allowed a near-whispering voice to be kept exactly as it was. [secondary sources agree]", "Diana Ross": "Motown's 'Snake Pit' — the studio was a converted residential garage. The small, highly reflective space and the Funk Brothers' playing are the substance of the Motown sound. [secondary sources agree]", "Donna Summer": "'I Feel Love' (1977) was Giorgio Moroder's electronic production in Munich. The voice was designed to float above the synthesiser's repetitions. [secondary sources agree]", "Ella Fitzgerald": "Her Verve period was produced by Norman Granz. The 'Songbook' series is a case of recording designed as an enterprise of 'preservation'. [secondary sources agree]", "Elvis Presley": "Sun Studio (Memphis). The slapback echo Sam Phillips built with two Ampex 350s (60–120 ms) is part of what made that bouncing vocal texture. [secondary sources agree]", "Frank Sinatra": "The underground echo chamber at Capitol Studios (designed by Les Paul and John Palladino). That smooth reverberation is the sound of a room. [secondary sources agree]", "John Lennon": "Abbey Road. Within the constraints of 4-track, Geoff Emerick layered devices such as reversed tape and double-tracking. [practitioner testimony: Tape Op / Pro Sound Web]", "Marvin Gaye": "A voice recorded in Motown's 'Snake Pit'. The closeness to the engineers and the house band became the density of the sound. [secondary sources agree]", "Nat King Cole": "The underground echo chamber at Capitol Studios. The same 'room reverb' as Sinatra's gave the voice its sheen. [secondary sources agree]", "Patti Page": "'Confess' (1947) is said to be the first case of a singer overdubbing her own voice; the engineer was Bill Putnam. The starting point of multitrack recording as a singer's means of expression. *The 'first case' claim is disputed. [summary verified; accounts differ]", "Paul McCartney": "Abbey Road. The division of labour between Emerick and George Martin (structure and sound) created the Beatles' recording grammar. [practitioner testimony]", "Stevie Wonder": "Out of Motown's 'Snake Pit'. In later years he also became a singer on the 'maker' side, working the synthesisers himself. [secondary sources agree]"};
 const ENG = {
   "Elvis Presley": "Sun Studio（メンフィス）。Sam Phillips が Ampex 350 を2台使って作ったスラップバック・エコー（60–120ms）が、あの跳ねる声の質感の正体の一部。[二次一致]",
   "Frank Sinatra": "Capitol Studios の地下エコーチェンバー（Les Paul と John Palladino の設計）。あの滑らかな残響は部屋の音。[二次一致]",
@@ -128,15 +136,15 @@ function singerCard(s) {
     <span class="ph"><img src="img/s${s.id}.jpg" alt="" loading="lazy" onerror="this.remove()">
     <span class="initial">${esc(s.name.charAt(0))}</span></span>
     <span class="bd"><span class="nm">${esc(s.name)}</span>
-    <span class="yr">${esc(s.years)} · ${esc(s.country)}</span>
-    <span class="song">♪ ${esc(s.song)}</span>
-    <span class="pos">${esc(s.position)}</span>
-    <span class="chip" style="border-color:${gcolor(s.genre)};color:${gcolor(s.genre)}">${esc(s.genre)} / ${esc(s.era)}</span></span></button>`;
+    <span class="yr">${esc(L(s, "years"))} · ${esc(L(s, "country"))}</span>
+    <span class="song">♪ ${esc(L(s, "song"))}</span>
+    <span class="pos">${esc(L(s, "position"))}</span>
+    <span class="chip" style="border-color:${gcolor(s.genre)};color:${gcolor(s.genre)}">${esc(L(s, "genre"))} / ${esc(L(s, "era"))}</span></span></button>`;
 }
 function matchQ(s) {
   if (!query) return true;
   const q = query.toLowerCase();
-  return (s.name + " " + s.song + " " + s.genre + " " + s.country + " " + s.position).toLowerCase().includes(q);
+  return (s.name + " " + s.song + " " + s.genre + " " + (s.genreEn || "") + " " + s.country + " " + (s.countryEn || "") + " " + s.position + " " + (s.positionEn || "")).toLowerCase().includes(q);
 }
 function renderRiver() {
   const byDec = {};
@@ -144,24 +152,24 @@ function renderRiver() {
   const decs = Object.keys(byDec).sort();
   return decs.map(d => { const list = byDec[d]; const lead = list[0];
     return `<div class="decade-hero"><button class="leadph" data-sid="${lead.id}" aria-label="${esc(lead.name)}"><img src="img/s${lead.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>
-    <div class="dmeta"><span class="yr">${d}</span><span class="air">${esc(ERA_AIR[d] || "")}</span>
+    <div class="dmeta"><span class="yr">${d}</span><span class="air">${esc((LANG === "ja" ? ERA_AIR : ERA_AIR_EN)[d] || "")}</span>
     <span class="era-faces">${list.slice(0, 8).map(x => `<button data-sid="${x.id}" aria-label="${esc(x.name)}" title="${esc(x.name)}"><img src="img/s${x.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>`).join("")}</span></div></div>
     <div class="riverline"><div class="grid">${list.map(singerCard).join("")}</div></div>`; }).join("") || `<p class="empty">—</p>`;
 }
 function renderSingers() {
   const genres = [...new Set(D.singers.map(s => s.genre))];
   return genres.map(g => { const first = D.singers.find(s => s.genre === g);
-    return `<h2 class="sec">${first ? `<img class="secface" src="img/s${first.id}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="no">${esc(g).toUpperCase()}</span></h2>
+    return `<h2 class="sec">${first ? `<img class="secface" src="img/s${first.id}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="no">${esc(L(first, "genre") || g).toUpperCase()}</span></h2>
     <div class="grid">${D.singers.filter(s => s.genre === g && matchQ(s)).map(singerCard).join("")}</div>`; }).join("");
 }
 function renderLineage() {
   const items = D.lineage.filter(l => !linFilter || l.arrow.includes(linFilter));
   return `<p class="secsub">${esc(t("linHint"))}</p>` +
     (linFilter ? `<p><button class="chip" id="linClear">${esc(t("all"))} ✕ ${esc(linFilter)}</button></p>` : "") +
-    items.map(l => { const seg = l.arrow.split("→"); const fromN = (seg[0] || "").trim(); const toN = ((seg[1] || "").split("（")[0] || "").trim();
+    items.map(l => { const seg = L(l, "arrow").split("→"); const fromN = (seg[0] || "").trim(); const toN = ((seg[1] || "").split("（")[0].split(" (")[0] || "").trim();
       const faces = (fromN || toN) ? `<span class="faces"><span class="fwrap">${faceImg(fromN, "face")}<span class="fname">${esc(fromN)}</span></span><span class="farrow">→</span><span class="fwrap">${faceImg(toN, "face")}<span class="fname">${esc(toN)}</span></span></span>` : "";
-      return `<div class="lin">${faces}<span class="arr">${esc(l.arrow)}</span> <span class="kind">${esc(l.kind)}</span>
-      <p>${esc(l.basis)}</p><span class="vf">${esc(t("source"))}: ${esc(l.verify)}</span></div>`; }).join("");
+      return `<div class="lin">${faces}<span class="arr">${esc(L(l, "arrow"))}</span> <span class="kind">${esc(L(l, "kind"))}</span>
+      <p>${esc(L(l, "basis"))}</p><span class="vf">${esc(t("source"))}: ${esc(L(l, "verify"))}</span></div>`; }).join("");
 }
 const NOTE_BASE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function noteMidi(n) {
@@ -193,12 +201,12 @@ function renderRanges() {
   const rows = Object.entries(D.ranges).filter(([name]) => !RECORD.has(name)).map(([name, r]) => ({ name, ...r, inAtlas: singerNames.has(name) })).sort((a, b) => b.semitones - a.semitones);
   const max = Math.max(...rows.map(r => r.semitones));
   return `<p class="secsub">${esc(t("rangeHint"))}</p><div id="rangeDetail"></div>` +
-    rows.map(r => `<button class="rrow" data-rname="${esc(r.name)}">${faceImg(r.name, "rface")}<span class="rn">${esc(r.name)}${r.inAtlas ? "" : ' <span class="chip" style="margin:0">参考</span>'}</span>
+    rows.map(r => `<button class="rrow" data-rname="${esc(r.name)}">${faceImg(r.name, "rface")}<span class="rn">${esc(r.name)}${r.inAtlas ? "" : ' <span class="chip" style="margin:0">' + esc(t("refChip")) + '</span>'}</span>
       <span class="rt"><i style="width:${Math.round(r.semitones / max * 100)}%"></i></span>
-      <span class="rs">${esc(r.range)} · ${r.semitones} ${esc(t("semitones"))}</span></button>`).join("") +
+      <span class="rs">${esc(L(r, "range"))} · ${r.semitones} ${esc(t("semitones"))}</span></button>`).join("") +
     `<div class="lenscard" style="margin-top:16px"><span class="tag">${esc(t("recordFrame"))}</span>
-     <p>Tim Storms：Guinness 認定「男性で最も広い音域」（2008）。低音側は可聴域以下のサブハーモニック領域を含み、歌の音域とは別枠で扱う。Georgia Brown：G2–G10（96半音＝8オクターブ、Guinness 2004）。最高音は可聴上限を超える測定上の記録で、注記つきでのみ表示する。</p>
-     <p class="src">${esc(t("source"))}: Guinness World Records（vocal-ranges.md §1）</p></div>`;
+     <p>${esc(lensTx("recordP"))}</p>
+     <p class="src">${esc(t("source"))}: ${esc(lensTx("recordSrc"))}</p></div>`;
 }
 let quizState = null;
 function renderJackets() {
@@ -207,7 +215,7 @@ function renderJackets() {
    <div class="jgrid">${withImg.map(j => `<button class="jcard" data-jid="${j.id}">
      <span class="ph" style="display:block;position:relative"><span class="initial">${esc(j.album)}<small>${esc(t("noimg"))}</small></span>
      <img src="img/j${j.id}.jpg" alt="" loading="lazy" style="position:absolute;inset:0" onload="this.closest('.ph').classList.add('hasimg')" onerror="this.remove()"></span>
-     <span class="bd"><span class="al">${esc(j.album)}</span><span class="ar">${esc(j.artist)} · ${esc(j.year)}</span></span></button>`).join("")}</div>`;
+     <span class="bd"><span class="al">${esc(j.album)}</span><span class="ar">${esc(j.artist)} · ${esc(L(j, "year"))}</span></span></button>`).join("")}</div>`;
 }
 function newQuiz() {
   const pool = D.jackets.filter(j => j.id);
@@ -231,19 +239,22 @@ function newQuiz() {
 function renderLenses() {
   const strip = `<div class="lens-strip">${[27, 13, 48, 20, 51, 31].map(jid => { const j = D.jackets.find(x => x.id === jid); return j ? `<button data-jid="${j.id}" aria-label="${esc(j.album)}"><img src="img/j${j.id}.jpg" alt="" loading="lazy" onerror="this.closest('button').remove()"></button>` : ""; }).join("")}</div>`;
   const cards = [
-    { tag: "LENS G — NEW", h: t("engLens"), p: "名唱の半分は、エンジニアが作った「音の置き場所」。Rudy Van Gelder（Blue Note）のクローズマイキングと高レベル録音、Sam Phillips（Sun）のスラップバック、Tom Dowd（Atlantic）の8トラック、Geoff Emerick（Abbey Road）の4トラックの工夫、Motown「Snake Pit」の狭い部屋、Capitol の地下エコーチェンバー——歌手ごとの適用は各歌手カードの詳細に、出典つきで付けています（適用できたのは " + Object.keys(ENG).length + " 名。残りは出典が確保できず付けていません）。", src: "Tape Op（Emerick インタビュー）／Pro Sound Web（Martin）／RVG Legacy／NEA Jazz Masters ほか。詳細は知識ライブラリ lenses-supplement。" },
-    { tag: "LENS H — NEW", h: t("eraLens"), p: "曲の「凄さ」の半分は、当時の聴き手の条件が作っている。ラジオの前で家族で待つ時代、テレビ生放送に7,300万人が集まった夜（Beatles、1964年2月9日）、Walkman が音楽を個人の持ち物に変えた1979年。各歌手の詳細に、その時代の聴き方を出典つきで付けています。有名な「Elvis は腰から上だけ映された」話は、実は3回目の出演（1957年1月6日）だけの話——俗説の訂正もこのレンズの仕事です。", src: "TV Academy／Fast Company（Walkman 45年）／Sound & Vision ほか" },
-    { tag: "LENS A–F", h: "ファン／作り手／批評／時代背景／数字／外からの見方", p: "既存の6レンズは歌手カードの項目そのものに宿しています：歴史の位置（批評・時代背景）、声の正体（数字・作り手）、影響の矢印（系譜）、まずこれを聴け（ファンの入口）。カードを開くと全てが揃います。", src: "設計書 §6" }
+    { tag: "LENS G — NEW", h: t("engLens"), p: lensTx("lensG_p").replace("{N}", Object.keys(ENG).length), src: lensTx("lensG_src") },
+    { tag: "LENS H — NEW", h: t("eraLens"), p: lensTx("lensH_p"), src: lensTx("lensH_src") },
+    { tag: "LENS A–F", h: t("lensAFh"), p: lensTx("lensAF_p"), src: lensTx("lensAF_src") }
   ];
   return strip + cards.map(c => `<div class="lenscard"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p><p class="src">${esc(t("source"))}: ${esc(c.src)}</p></div>`).join("");
 }
+
+const LENS_TX = {"lensAF_h_en": "Fans / Makers / Critics / Era background / Numbers / Outside views", "lensAF_h_ja": "ファン／作り手／批評／時代背景／数字／外からの見方", "lensAF_p_en": "The existing six lenses live inside the singer cards' own items: Place in History (critics, era background), The Voice Itself (numbers, makers), Arrows of Influence (lineage), Start Here (a fan's doorway). Open a card and everything is there.", "lensAF_p_ja": "既存の6レンズは歌手カードの項目そのものに宿しています：歴史の位置（批評・時代背景）、声の正体（数字・作り手）、影響の矢印（系譜）、まずこれを聴け（ファンの入口）。カードを開くと全てが揃います。", "lensAF_src_en": "Design document §6", "lensAF_src_ja": "設計書 §6", "lensG_p_en": "Half of a great performance is the 'placement of sound' built by the engineer. Rudy Van Gelder's (Blue Note) close miking and high-level recording, Sam Phillips' (Sun) slapback, Tom Dowd's (Atlantic) 8-track, Geoff Emerick's (Abbey Road) 4-track devices, the small room of Motown's 'Snake Pit', Capitol's underground echo chamber — each singer's application is attached, with sources, in their detail sheet (applied to {N} singers; the rest were left off because sources could not be secured).", "lensG_p_ja": "名唱の半分は、エンジニアが作った「音の置き場所」。Rudy Van Gelder（Blue Note）のクローズマイキングと高レベル録音、Sam Phillips（Sun）のスラップバック、Tom Dowd（Atlantic）の8トラック、Geoff Emerick（Abbey Road）の4トラックの工夫、Motown「Snake Pit」の狭い部屋、Capitol の地下エコーチェンバー——歌手ごとの適用は各歌手カードの詳細に、出典つきで付けています（適用できたのは {N} 名。残りは出典が確保できず付けていません）。", "lensG_src_en": "Tape Op (Emerick interview) / Pro Sound Web (Martin) / RVG Legacy / NEA Jazz Masters and others. Details in the knowledge library, lenses-supplement.", "lensG_src_ja": "Tape Op（Emerick インタビュー）／Pro Sound Web（Martin）／RVG Legacy／NEA Jazz Masters ほか。詳細は知識ライブラリ lenses-supplement。", "lensH_p_en": "Half of a song's 'greatness' is made by the listening conditions of its time. The age of waiting with the family by the radio; the night 73 million people gathered for a live TV broadcast (the Beatles, 9 February 1964); 1979, when the Walkman turned music into a personal possession. Each singer's detail sheet carries how their era listened, with sources. The famous story that 'Elvis was shown only from the waist up' is true of just one appearance — the third (6 January 1957). Correcting folklore like this is also this lens's job.", "lensH_p_ja": "曲の「凄さ」の半分は、当時の聴き手の条件が作っている。ラジオの前で家族で待つ時代、テレビ生放送に7,300万人が集まった夜（Beatles、1964年2月9日）、Walkman が音楽を個人の持ち物に変えた1979年。各歌手の詳細に、その時代の聴き方を出典つきで付けています。有名な「Elvis は腰から上だけ映された」話は、実は3回目の出演（1957年1月6日）だけの話——俗説の訂正もこのレンズの仕事です。", "lensH_src_en": "TV Academy / Fast Company (45 years of the Walkman) / Sound & Vision and others", "lensH_src_ja": "TV Academy／Fast Company（Walkman 45年）／Sound & Vision ほか", "recordP_en": "Tim Storms: Guinness-certified 'widest vocal range for a man' (2008). The low end includes subharmonic territory below the audible range, so it is kept in a separate frame from singing ranges. Georgia Brown: G2–G10 (96 semitones = 8 octaves, Guinness 2004). The highest notes are measurement records beyond the upper limit of hearing, shown only with this note.", "recordP_ja": "Tim Storms：Guinness 認定「男性で最も広い音域」（2008）。低音側は可聴域以下のサブハーモニック領域を含み、歌の音域とは別枠で扱う。Georgia Brown：G2–G10（96半音＝8オクターブ、Guinness 2004）。最高音は可聴上限を超える測定上の記録で、注記つきでのみ表示する。", "recordSrc_en": "Guinness World Records (vocal-ranges.md §1)", "recordSrc_ja": "Guinness World Records（vocal-ranges.md §1）"};
+const lensTx = (base) => LANG === "ja" ? LENS_TX[base + "_ja"] : LENS_TX[base + "_en"];
 
 /* ---- 今日の音楽学 (Today's Musicology) + 曲レコード (Songs) — 2026-12-21 ---- */
 const MSTUDY = window.__MUSIC_STUDY__ || [];
 const MSTUDY_UI = window.__MUSIC_STUDY_UI__ || {};
 const SONGS = window.__SONGS__ || [];
 const SONG_BY_ID = {}; SONGS.forEach(x => { SONG_BY_ID[x.id] = x; });
-const msUI = k => { const d = MSTUDY_UI[k]; return (d && (d[LANG] || d.ja)) || k; };
+const msUI = k => { const d = MSTUDY_UI[k]; return (d && (d[LANG] || d.en || d.ja)) || k; };
 const msTx = o => (o && (o[LANG] || o.en || o.ja)) || "";
 function dayIndexSnd() { return Math.floor(Date.now() / 86400000); }
 function studyOfSinger(id) { return MSTUDY.find(c => c.singer === id); }
@@ -281,14 +292,14 @@ function songCard(rec) {
     <span class="ph">${songCoverHTML(rec, "")}<span class="initial">${esc(rec.t.charAt(0))}</span></span>
     <span class="bd"><span class="nm">${esc(rec.t)}</span>
     <span class="yr">${esc(artist)} · ${rec.y}</span>
-    <span class="pos">${esc(rec.view)}</span>
+    <span class="pos">${esc(L(rec, "view"))}</span>
     ${rec.study ? `<span class="chip" style="border-color:var(--copper);color:var(--copper)">${esc(msUI("viewH"))}</span>` : ""}</span></button>`;
 }
 function renderSongs() {
   const list = SONGS.filter(rec => {
     if (!query) return true;
     const singer = rec.s ? D.singers.find(s => s.id === rec.s) : null;
-    return (rec.t + " " + (singer ? singer.name : (rec.a || "")) + " " + rec.view).toLowerCase().includes(query.toLowerCase());
+    return (rec.t + " " + (singer ? singer.name : (rec.a || "")) + " " + rec.view + " " + (rec.viewEn || "")).toLowerCase().includes(query.toLowerCase());
   });
   const byDec = {};
   list.forEach(rec => { const d = Math.floor(rec.y / 10) * 10 + "s"; (byDec[d] = byDec[d] || []).push(rec); });
@@ -306,11 +317,11 @@ function openSong(id) {
    <div><h3>${esc(rec.t)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(artist)} · ${rec.y}</div>
    ${singer ? `<div style="margin-top:6px"><button class="chip" data-sid="${singer.id}">${esc(singer.name)}</button></div>` : ""}
    ${rec.j ? `<div style="margin-top:6px"><button class="chip" data-jid="${rec.j}">${esc(t("songCover"))}</button></div>` : ""}</div></div>
-   <div class="blk"><h4>${esc(t("songCover"))}</h4>${rec.cov === "none" ? `<p>${esc(t("noCover"))}</p>` : `<p>${esc(rec.col || "")}</p>`}</div>
-   <div class="blk"><h4>① ${esc(t("songView"))}</h4><p>${esc(rec.view)}</p></div>
-   <div class="blk"><h4>② ${esc(t("songBg"))}</h4><p>${esc(rec.bg)}</p></div>
-   <div class="blk"><h4>③ ${esc(t("songFacts"))}</h4><p>${esc(rec.facts)}</p></div>
-   ${rec.arrows && rec.arrows.length ? `<div class="blk"><h4>④ ${esc(t("songArrows"))}</h4><p>${rec.arrows.map(a => esc(a.arrow) + "（" + esc(a.kind) + "）").join("<br>")}</p></div>` : ""}
+   <div class="blk"><h4>${esc(t("songCover"))}</h4>${rec.cov === "none" ? `<p>${esc(t("noCover"))}</p>` : `<p>${esc(L(rec, "col"))}</p>`}</div>
+   <div class="blk"><h4>① ${esc(t("songView"))}</h4><p>${esc(L(rec, "view"))}</p></div>
+   <div class="blk"><h4>② ${esc(t("songBg"))}</h4><p>${esc(L(rec, "bg"))}</p></div>
+   <div class="blk"><h4>③ ${esc(t("songFacts"))}</h4><p>${esc(L(rec, "facts"))}</p></div>
+   ${rec.arrows && rec.arrows.length ? `<div class="blk"><h4>④ ${esc(t("songArrows"))}</h4><p>${rec.arrows.map(a => esc(L(a, "arrow")) + esc(kp(a))).join("<br>")}</p></div>` : ""}
    ${study ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(study.name))}</h4><p>${esc(msTx(study.text))}</p><p style="margin-top:6px">${esc(msTx(study.note))}</p></div>` : ""}`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
@@ -342,8 +353,8 @@ function showRange(name) {
   const r = D.ranges[name]; if (!r) return;
   const sid = NAME2ID[name];
   $("#rangeDetail").innerHTML = `<div class="blk" style="margin:0 0 14px"><h4>${esc(name)} — ${esc(t("voice"))}</h4>
-    <div class="rdetail-head">${sid ? `<img src="img/s${sid}.jpg" alt="" onerror="this.remove()">` : ""}<p style="margin:0">${esc(r.range)}（${r.semitones} ${esc(t("semitones"))} ≒ ${(r.semitones / 12).toFixed(2)} オクターブ）</p></div>${keyboardHTML(r)}
-    <p class="src">${esc(t("source"))}: ${esc(r.source)}</p></div>`;
+    <div class="rdetail-head">${sid ? `<img src="img/s${sid}.jpg" alt="" onerror="this.remove()">` : ""}<p style="margin:0">${esc(L(r, "range"))}（${r.semitones} ${esc(t("semitones"))} ≒ ${(r.semitones / 12).toFixed(2)} ${esc(t("octaves"))}）</p></div>${keyboardHTML(r)}
+    <p class="src">${esc(t("source"))}: ${esc(L(r, "source"))}</p></div>`;
   $("#rangeDetail").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 function openSinger(id) {
@@ -354,17 +365,17 @@ function openSinger(id) {
   const sheet = $("#sheet");
   sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>
    <div class="head"><span><img src="img/s${s.id}.jpg" alt="" onerror="this.outerHTML='<span class=initial>${esc(s.name.charAt(0))}</span>'"></span>
-   <div><h3>${esc(s.name)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(s.years)} · ${esc(s.country)} · ${esc(s.genre)} / ${esc(s.era)}</div>
-   <div style="color:var(--copper2);margin-top:6px">♪ ${esc(s.song)}</div></div></div>
-   <div class="blk"><h4>① ${esc(t("history"))}</h4><p>${esc(s.position)}</p></div>
-   <div class="blk"><h4>② ${esc(t("voice"))}</h4>${r ? `<p>${esc(r.range)}（${r.semitones} ${esc(t("semitones"))}）</p>${keyboardHTML(r)}<p class="src">${esc(t("source"))}: ${esc(r.source)}</p>` : `<p>${esc(t("noRange"))}</p>`}</div>
-   <div class="blk"><h4>③ ${esc(t("recv"))} / ${esc(t("gave"))}</h4><p>${esc(t("recv"))}: ${esc(s.recv || "—")}<br>${esc(t("gave"))}: ${esc(s.gave || "—")}</p>
-   ${arrows.length ? `<p class="src">${arrows.map(a => esc(a.arrow) + "（" + esc(a.kind) + "）").join("<br>")}</p>` : ""}</div>
-   <div class="blk"><h4>④ ${esc(t("listen"))}</h4><p>「${esc(s.song)}」</p></div>
-   ${ENG[s.name] ? `<div class="blk"><h4>${esc(t("engLens"))}</h4><p>${esc(ENG[s.name])}</p></div>` : ""}
+   <div><h3>${esc(s.name)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(L(s, "years"))} · ${esc(L(s, "country"))} · ${esc(L(s, "genre"))} / ${esc(L(s, "era"))}</div>
+   <div style="color:var(--copper2);margin-top:6px">♪ ${esc(L(s, "song"))}</div></div></div>
+   <div class="blk"><h4>① ${esc(t("history"))}</h4><p>${esc(L(s, "position"))}</p></div>
+   <div class="blk"><h4>② ${esc(t("voice"))}</h4>${r ? `<p>${esc(L(r, "range"))}（${r.semitones} ${esc(t("semitones"))}）</p>${keyboardHTML(r)}<p class="src">${esc(t("source"))}: ${esc(L(r, "source"))}</p>` : `<p>${esc(t("noRange"))}</p>`}</div>
+   <div class="blk"><h4>③ ${esc(t("recv"))} / ${esc(t("gave"))}</h4><p>${esc(t("recv"))}: ${esc(L(s, "recv") || "—")}<br>${esc(t("gave"))}: ${esc(L(s, "gave") || "—")}</p>
+   ${arrows.length ? `<p class="src">${arrows.map(a => esc(L(a, "arrow")) + esc(kp(a))).join("<br>")}</p>` : ""}</div>
+   <div class="blk"><h4>④ ${esc(t("listen"))}</h4><p>「${esc(L(s, "song"))}」</p></div>
+   ${(LANG === "ja" ? ENG : ENG_EN)[s.name] ? `<div class="blk"><h4>${esc(t("engLens"))}</h4><p>${esc((LANG === "ja" ? ENG : ENG_EN)[s.name])}</p></div>` : ""}
    ${(() => { const st = studyOfSinger(s.id); return st ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(st.name))}</h4><p>${esc(msTx(st.text))}</p><p style="margin-top:6px">${esc(msTx(st.note))}</p></div>` : ""; })()}
    ${(() => { const ss = SONGS.filter(x => x.s === s.id); return ss.length ? `<div class="blk"><h4>${esc(t("repSongs"))}</h4><p>${ss.map(x => `<button class="chip" data-songlink="${x.id}">「${esc(x.t)}」 (${x.y})</button>`).join(" ")}</p></div>` : ""; })()}
-   <div class="blk"><h4>${esc(t("eraLens"))}</h4><p>${esc(ERA_LISTEN[dec] || "")}</p></div>`;
+   <div class="blk"><h4>${esc(t("eraLens"))}</h4><p>${esc((LANG === "ja" ? ERA_LISTEN : ERA_LISTEN_EN)[dec] || "")}</p></div>`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
   sheet.querySelectorAll("[data-songlink]").forEach(b => b.addEventListener("click", () => openSong(+b.dataset.songlink)));
@@ -374,11 +385,11 @@ function openJacket(id) {
   const sheet = $("#sheet");
   sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>
    <div class="head"><span><img src="img/j${j.id}.jpg" alt="" onerror="this.outerHTML='<span class=initial>${esc(j.album.charAt(0))}</span>'"></span>
-   <div><h3>${esc(j.album)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(j.artist)} · ${esc(j.year)}</div></div></div>
-   <div class="blk"><h4>${esc(t("designer"))}</h4><p>${esc(j.designer)}</p></div>
-   <div class="blk"><h4>${esc(t("reading"))}</h4><p>${esc(j.reading)}</p></div>
-   <div class="blk"><h4>${esc(t("story"))}</h4><p>${esc(j.story) || "—"}</p></div>
-   <div class="blk"><h4>${esc(t("countrydiff"))}</h4><p>${esc(j.countrydiff) || "—"}</p></div>
+   <div><h3>${esc(j.album)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(j.artist)} · ${esc(L(j, "year"))}</div></div></div>
+   <div class="blk"><h4>${esc(t("designer"))}</h4><p>${esc(L(j, "designer"))}</p></div>
+   <div class="blk"><h4>${esc(t("reading"))}</h4><p>${esc(L(j, "reading"))}</p></div>
+   <div class="blk"><h4>${esc(t("story"))}</h4><p>${esc(L(j, "story")) || "—"}</p></div>
+   <div class="blk"><h4>${esc(t("countrydiff"))}</h4><p>${esc(L(j, "countrydiff")) || "—"}</p></div>
    ${(() => { const st = studyOfJacket(j.id); return st ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(st.name))}</h4><p>${esc(msTx(st.text))}</p><p style="margin-top:6px">${esc(msTx(st.note))}</p></div>` : ""; })()}`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
@@ -391,7 +402,7 @@ function applyStatic(lang) {
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n"), entry = I18N[key]; if (!entry) return;
     if (el.__slOrig === undefined) el.__slOrig = el.textContent;
-    el.textContent = entry[lang] || (lang === "ja" || lang === "en" ? el.__slOrig : entry.ja);
+    el.textContent = entry[lang] || (lang === "ja" || lang === "en" ? el.__slOrig : entry.en || entry.ja);
   });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => {
     const entry = I18N[el.getAttribute("data-i18n-ph")]; if (!entry) return;
