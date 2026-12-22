@@ -112,7 +112,7 @@ const workOverview = w => LT(w.overview);
 const workView = w => LT(w.view);
 
 const ERAS = ["1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"];
-let curTab = "home", workFilter = "all", songFilter = "all", studioFilter = "all", litNode = null;
+let curTab = "today", workFilter = "all", songFilter = "all", studioFilter = "all", litNode = null;
 
 function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return ((s % n) + n) % n; }
 
@@ -132,10 +132,10 @@ function render() {
   $("#tmdb-note").textContent = T("tmdb");
 }
 
-/* Home (first screen): FILM-style poster wall — posters only, no text blocks.
-   Order = "trending now": popularity (refreshed daily) descending. Works
-   without a popularity value go last, newest first; id breaks final ties so
-   the order is stable across renders. */
+/* Poster wall under today's cards (today tab): FILM-style — posters only,
+   no text blocks. Order = "trending now": popularity (refreshed daily)
+   descending. Works without a popularity value go last, newest first; id
+   breaks final ties so the order is stable across renders. */
 function renderHome() {
   const num = id => { const n = parseInt(String(id).replace(/\D/g, ""), 10); return isNaN(n) ? 0 : n; };
   const items = [...W].sort((a, b) => {
