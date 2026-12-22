@@ -96,6 +96,28 @@ body{margin:0;background:var(--bg);color:var(--bone);font-family:var(--sans);
 .f-row select{min-height:48px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);
   color:var(--bone);font-size:15.5px;font-family:inherit;padding:8px 12px;width:100%}
 /* shelves */
+/* entrance — pick a shelf by its picture (MANNER-style picture grid);
+   each tile reuses the representative record's own illustration. */
+#entrance{margin-top:26px}
+.ent-head{font:600 11px var(--mono);letter-spacing:.26em;color:var(--acc);margin-bottom:12px}
+.entgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:700px){.entgrid{grid-template-columns:repeat(3,1fr)}}
+.ent{display:block;width:100%;padding:0;text-align:left;background:var(--panel);color:inherit;
+  border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;font:inherit}
+.ent img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#1C0207}
+.ent .en{display:block;padding:10px 12px 2px;font-family:var(--serif);font-size:15.5px;
+  font-weight:700;line-height:1.45;overflow-wrap:break-word}
+.ent .ec{display:block;padding:0 12px 11px;font:500 11px var(--mono);letter-spacing:.08em;color:var(--faint)}
+.ent:active{border-color:var(--acc-dim)}
+.catbanner{margin-top:26px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.catbanner img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover}
+/* the record's conclusion — the real price in one line, standing first
+   under the name (MANNER-style), ahead of the listed-price row. */
+.face .cnc{display:block;margin-top:11px;border-left:2px solid var(--acc-dim);padding-left:12px}
+.face .cnc-l{display:block;font:600 10.5px var(--mono);letter-spacing:.2em;color:var(--faint);margin-bottom:3px}
+.face .cnc-b{display:block;font-family:var(--serif);font-size:16px;line-height:1.65;color:var(--bone)}
+.dface .cnc-row .d-b{font-family:var(--serif);font-size:15px;line-height:1.7}
+.grid .disc-card .dface .cnc-row .d-b{color:var(--bone)}
 .shelf{margin-top:64px}
 .shelf-head{border-top:1px solid var(--line2);padding-top:24px;padding-bottom:12px;margin-bottom:6px;
   box-shadow:0 -5px 0 -4px var(--line)}
@@ -405,6 +427,8 @@ table.ptable{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13
     </div>
   </header>
 
+  <section id="entrance"></section>
+
   <details class="filters" id="filtersBox">
     <summary><span class="f-title" id="fTitle"></span><span class="f-state" id="fState"></span></summary>
     <div class="f-body">
@@ -477,7 +501,9 @@ lensIntro:{ja:"同じ無料でも、座る席で見える請求が変わる。�
 discIntro:{ja:"分析の棚とは別に、実際に無料で使えるものを集めた実用の棚。",en:"Separate from the analysis shelves: a practical shelf of things you can actually use for free.",ko:"분석 선반과 별도로, 실제로 무료로 쓸 수 있는 것을 모은 실용 선반.",es:"Aparte de los estantes de análisis: un estante práctico con cosas que sí puedes usar gratis.",fr:"À part des rayons d'analyse : un rayon pratique de choses réellement utilisables gratuitement.",zh:"与分析的架子分开，这里是实用的架子，收集真正能免费使用的东西。",zht:"與分析的架子分開，這裡是實用的架子，收集真正能免費使用的東西。",pt:"Separado das prateleiras de análise: uma prateleira prática de coisas que você pode usar de graça de verdade.",de:"Getrennt von den Analyse-Regalen: ein praktisches Regal mit Dingen, die man wirklich kostenlos nutzen kann.",it:"Separato dagli scaffali di analisi: uno scaffale pratico di cose che puoi usare davvero gratis."},
 aiTitle:{ja:"AIの無料 — 確かめる項目",en:"Free AI — what to check",ko:"무료 AI — 확인할 항목",es:"IA gratuita — qué comprobar",fr:"IA gratuite — ce qu'il faut vérifier",zh:"免费 AI — 要确认的事项",zht:"免費 AI — 要確認的事項",pt:"IA gratuita — o que verificar",de:"Kostenlose KI — was zu prüfen ist",it:"IA gratuita — cosa controllare"},
 chipCurrency:{ja:"払う通貨",en:"You pay in",ko:"내는 통화",es:"Pagas en",fr:"Vous payez en",zh:"付出",zht:"付出",pt:"Você paga em",de:"Du zahlst in",it:"Paghi in"},
-readMore:{ja:"詳しく読む",en:"Read more",ko:"자세히 읽기",es:"Leer más",fr:"Lire la suite",zh:"查看详情",zht:"查看詳情",pt:"Ler mais",de:"Mehr lesen",it:"Leggi di più"}};
+readMore:{ja:"詳しく読む",en:"Read more",ko:"자세히 읽기",es:"Leer más",fr:"Lire la suite",zh:"查看详情",zht:"查看詳情",pt:"Ler mais",de:"Mehr lesen",it:"Leggi di più"},
+entTitle:{ja:"カテゴリから探す",en:"Browse by category",ko:"카테고리로 찾기",es:"Buscar por categoría",fr:"Parcourir par catégorie",zh:"按类别浏览",zht:"按類別瀏覽",pt:"Procurar por categoria",de:"Nach Kategorie stöbern",it:"Sfoglia per categoria"},
+entFound:{ja:"発見",en:"discoveries",ko:"발견",es:"descubrimientos",fr:"découvertes",zh:"发现",zht:"發現",pt:"descobertas",de:"Entdeckungen",it:"scoperte"}};
 function G(k){ return GUIDE[k][state.lang]||GUIDE[k].en; }
 
 /* ===== review-apply 2026-12-21: FREE ATLAS A-01..A-10 =====
@@ -522,6 +548,9 @@ function sortDiscs(list){
     return a.i - b.i;
   }).map(function(w){ return w.d; });
 }
+/* entrance tiles: one representative illustration per category,
+   reusing the records' own images (language-neutral ids). */
+var CAT_IMG = {street:"costco-sample",ads:"meta-sns",trial:"prime-trial",freemium:"spotify-free",ai:"chatgpt-free",money:"paypay-campaign",games:"fortnite",laborx:"recaptcha",oss:"d-blender",public:"public-library",medical:"general-health-check",edu:"khan-academy",community:"langar"};
 /* A-09: the day trail — stops are record / discovery ids, in city order */
 var TRAIL = [
   ["bandMorning", "bandMorningSub", ["freepaper", "general-health-check", "public-library"]],
@@ -735,9 +764,9 @@ function recordHTML(rec,D){
   h+='<span class="fbody">';
   h+='<div class="r-name">'+esc(rec.name)+'</div>';
   h+='<div class="r-prov">'+esc(rec.provider)+'</div>';
+  h+='<span class="cnc"><span class="cnc-l">'+esc(ui.realLabel)+'</span><span class="cnc-b">'+esc(rec.real1)+'</span></span>';
   h+='<span class="price-rows">';
   h+='<span class="prow"><span class="pl">'+esc(ui.priceLabel)+'</span><span class="pv">'+esc(rec.price)+'</span></span>';
-  h+='<span class="prow real"><span class="pl">'+esc(ui.realLabel)+'</span><span class="pv">'+esc(rec.real1)+'</span></span>';
   h+='</span>';
   if(rec.lens&&rec.lens.provider){ h+='<span class="prov-line"><span class="prov-l">'+esc(D.seats.provider||"")+'</span><span class="prov-b">'+esc(provLine(rec.lens.provider))+'</span></span>'; }
   h+='<span class="fmore">'+esc(G("readMore"))+'<span class="fm-sign"></span></span>';
@@ -811,7 +840,7 @@ function discHTML(d,D){
   h+=faceImg(d.id,d.name);
   h+='<span class="fbody">';
   h+='<div class="d-name">'+esc(d.name)+'</div><div class="d-prov">'+esc(d.provider)+'</div>';
-  h+='<div class="d-row"><div class="d-l">'+esc(ui.discCan)+'</div><div class="d-b">'+esc(d.can)+'</div></div>';
+  h+='<div class="d-row cnc-row"><div class="d-l">'+esc(ui.discCan)+'</div><div class="d-b">'+esc(d.can)+'</div></div>';
   if(d.lens&&d.lens.provider){ h+='<div class="d-row prov-d"><div class="d-l">'+esc(D.seats.provider||"")+'</div><div class="d-b">'+esc(provLine(d.lens.provider))+'</div></div>'; }
   var fr0=discFresh(d);
   if(fr0.soon||fr0.stale){ h+='<span class="fresh-badges">'; if(fr0.soon) h+='<span class="fbadge">'+esc(F("soonLabel"))+'</span>'; if(fr0.stale) h+='<span class="fbadge stale">'+esc(F("staleLabel"))+'</span>'; h+='</span>'; }
@@ -889,6 +918,31 @@ function render(){
     }
     html+='</section>';
   });
+  /* entrance — a picture grid of the categories (MANNER-style): pick a
+     shelf by its image. Shown only in the unfiltered home state; with a
+     category selected, that shelf is headed by its picture instead. */
+  var ent=document.getElementById("entrance");
+  if(ent){
+    if(state.cat==="all"&&state.region==="all"&&state.tag==="all"){
+      var eh='<div class="ent-head">'+esc(G("entTitle"))+'</div><div class="entgrid">';
+      D.cats.forEach(function(cat){
+        var n=D.records.filter(function(r){return r.cat===cat.id;}).length;
+        var m=D.discovery.filter(function(d){return d.cat===cat.id;}).length;
+        var esrc=(window.__ATLAS_IMG__||{})[CAT_IMG[cat.id]];
+        eh+='<button type="button" class="ent" data-ent="'+esc(cat.id)+'">'+
+          (esrc?'<img src="'+esrc+'" alt="" loading="lazy" decoding="async">':'')+
+          '<span class="en">'+esc(cat.name)+'</span>'+
+          '<span class="ec">'+n+' '+esc(ui.countLabel)+(m?' \u30FB '+esc(G("entFound"))+' '+m:'')+'</span></button>';
+      });
+      eh+='</div>';
+      ent.innerHTML=eh; ent.hidden=false;
+    } else { ent.innerHTML=""; ent.hidden=true; }
+  }
+  if(state.cat!=="all"){
+    var bcat=D.cats.filter(function(c){return c.id===state.cat;})[0];
+    var bsrc=bcat?(window.__ATLAS_IMG__||{})[CAT_IMG[bcat.id]]:null;
+    if(bsrc) html='<div class="catbanner"><img src="'+bsrc+'" alt="" decoding="async"></div>'+html;
+  }
   document.getElementById("shelves").innerHTML=html;
   document.getElementById("countChip").textContent=total+" "+ui.countLabel;
   injectReports(D);
@@ -989,6 +1043,15 @@ document.getElementById("shelves").addEventListener("click",function(ev){
     state.region=state.region===region?"all":region;
     render(); jumpToShelves();
   }
+});
+document.getElementById("entrance").addEventListener("click",function(ev){
+  var t=ev.target;
+  if(!t||!t.closest) return;
+  var b=t.closest("[data-ent]");
+  if(!b) return;
+  state.cat=b.getAttribute("data-ent");
+  render();
+  jumpToShelves();
 });
 /* the day's receipt — one record per date, reached by a jump, never copied */
 document.getElementById("todayLink").addEventListener("click",function(){
