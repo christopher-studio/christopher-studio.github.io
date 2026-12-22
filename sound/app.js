@@ -4,6 +4,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const I18N = {
+  back: { ja: "戻る", en: "Back", ko: "뒤로", es: "Atrás", fr: "Retour", zh: "返回", zht: "返回", pt: "Voltar", de: "Zurück", it: "Indietro" },
   sig: { ja: "声は、受け継がれる楽器である。", en: "The voice is an instrument that is handed down.", ko: "목소리는 이어받는 악기이다.", es: "La voz es un instrumento que se hereda.", fr: "La voix est un instrument qui se transmet.", zh: "声音，是一件被传承的乐器。", zht: "聲音，是一件被傳承的樂器。", pt: "A voz é um instrumento que se transmite.", de: "Die Stimme ist ein Instrument, das weitergegeben wird.", it: "La voce è uno strumento che si tramanda." },
   sub: { ja: "世界的に有名な歌手を、歴史と系譜で辿る図鑑。誰の声を受けて、誰へ渡したか——その線の上に、一人ひとりが立っている。", en: "An atlas of the world's great singers, traced through history and lineage — whose voice each received, and to whom they passed it on.", ko: "세계적인 가수들을 역사와 계보로 따라가는 도감.", es: "Un atlas de grandes cantantes trazados por la historia y el linaje.", fr: "Un atlas des grands chanteurs, retracés par l'histoire et la lignée.", zh: "一部通过历史与谱系追溯世界著名歌手的图鉴。", zht: "一部透過歷史與譜系追溯世界著名歌手的圖鑑。", pt: "Um atlas de grandes cantores traçados pela história e pela linhagem.", de: "Ein Atlas großer Sänger, verfolgt durch Geschichte und Abstammung.", it: "Un atlante di grandi cantanti, tracciati attraverso storia e discendenza." },
   search: { ja: "歌手・曲・ジャンルで探す", en: "Search singers, songs, genres", ko: "가수·곡·장르로 검색", es: "Buscar cantantes, canciones, géneros", fr: "Rechercher chanteurs, chansons, genres", zh: "搜索歌手、歌曲、流派", zht: "搜尋歌手、歌曲、流派", pt: "Pesquisar cantores, músicas, gêneros", de: "Sänger, Songs, Genres suchen", it: "Cerca cantanti, brani, generi" },
@@ -311,13 +312,37 @@ function renderSongs() {
   return `<p class="secsub">${SONGS.length} ${esc(t("songsUnit"))}</p>` + Object.keys(byDec).sort().map(d =>
     `<h2 class="sec"><span class="no">${d}</span></h2><div class="grid">${byDec[d].map(songCard).join("")}</div>`).join("") || `<p class="empty">—</p>`;
 }
+/* detail-to-detail back stack (2026-12-22): hopping between sheets
+   (song <-> singer <-> jacket) pushes the current sheet; the back
+   button next to close pops one step. Closing resets the stack. */
+const sheetNav = { cur: null, stack: [], back: false };
+function navPush(kind, id) {
+  const sheet = $("#sheet");
+  if (!sheetNav.back && sheetNav.cur && sheet.classList.contains("on") &&
+      (sheetNav.cur.kind !== kind || sheetNav.cur.id !== id)) {
+    sheetNav.stack.push({ kind: sheetNav.cur.kind, id: sheetNav.cur.id, scroll: sheet.scrollTop });
+  }
+  sheetNav.cur = { kind: kind, id: id };
+}
+function sheetBack() {
+  const e = sheetNav.stack.pop();
+  if (!e) return;
+  sheetNav.back = true;
+  if (e.kind === "song") openSong(e.id); else if (e.kind === "singer") openSinger(e.id); else openJacket(e.id);
+  sheetNav.back = false;
+  $("#sheet").scrollTop = e.scroll || 0;
+}
+function backBtnHTML() {
+  return sheetNav.stack.length ? `<button class="back" id="shBack" aria-label="${esc(t("back"))}">‹ ${esc(t("back"))}</button>` : "";
+}
 function openSong(id) {
   const rec = SONG_BY_ID[id]; if (!rec) return;
+  navPush("song", id);
   const singer = rec.s ? D.singers.find(s => s.id === rec.s) : null;
   const artist = singer ? singer.name : (rec.a || "");
   const study = rec.study ? MSTUDY.find(c => c.id === rec.study) : null;
   const sheet = $("#sheet");
-  sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>
+  sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>${backBtnHTML()}
    <div class="head"><span>${songCoverHTML(rec, "") || `<span class=initial>${esc(rec.t.charAt(0))}</span>`}</span>
    <div><h3>${esc(rec.t)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(artist)} · ${rec.y}</div>
    ${singer ? `<div style="margin-top:6px"><button class="chip" data-sid="${singer.id}">${esc(singer.name)}</button></div>` : ""}
@@ -330,6 +355,7 @@ function openSong(id) {
    ${study ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(study.name))}</h4><p>${esc(msTx(study.text))}</p><p style="margin-top:6px">${esc(msTx(study.note))}</p></div>` : ""}`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
+  const shBk = $("#shBack"); if (shBk) shBk.addEventListener("click", sheetBack);
   sheet.querySelectorAll("[data-sid]").forEach(b => b.addEventListener("click", () => openSinger(+b.dataset.sid)));
   sheet.querySelectorAll("[data-jid]").forEach(b => b.addEventListener("click", () => openJacket(+b.dataset.jid)));
 }
@@ -364,11 +390,12 @@ function showRange(name) {
 }
 function openSinger(id) {
   const s = D.singers.find(x => x.id === id); if (!s) return;
+  navPush("singer", id);
   const r = D.ranges[s.name];
   const dec = decadeOf(s);
   const arrows = D.lineage.filter(l => l.arrow.includes(s.name));
   const sheet = $("#sheet");
-  sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>
+  sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>${backBtnHTML()}
    <div class="head"><span><img src="img/s${s.id}.jpg" alt="" onerror="this.outerHTML='<span class=initial>${esc(s.name.charAt(0))}</span>'"></span>
    <div><h3>${esc(s.name)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(L(s, "years"))} · ${esc(L(s, "country"))} · ${esc(L(s, "genre"))} / ${esc(L(s, "era"))}</div>
    <div style="color:var(--copper2);margin-top:6px">♪ ${esc(L(s, "song"))}</div></div></div>
@@ -384,12 +411,14 @@ function openSinger(id) {
    <div class="blk"><h4>${esc(t("eraLens"))}</h4><p>${esc(eraPick(ERA_LISTEN, ERA_LISTEN_EN, ERA_LISTEN_X, dec) || "")}</p></div>`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
+  const shBk = $("#shBack"); if (shBk) shBk.addEventListener("click", sheetBack);
   sheet.querySelectorAll("[data-songlink]").forEach(b => b.addEventListener("click", () => openSong(+b.dataset.songlink)));
 }
 function openJacket(id) {
   const j = D.jackets.find(x => x.id === id); if (!j) return;
+  navPush("jacket", id);
   const sheet = $("#sheet");
-  sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>
+  sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>${backBtnHTML()}
    <div class="head"><span><img src="img/j${j.id}.jpg" alt="" onerror="this.outerHTML='<span class=initial>${esc(j.album.charAt(0))}</span>'"></span>
    <div><h3>${esc(j.album)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(j.artist)} · ${esc(L(j, "year"))}</div></div></div>
    <div class="blk"><h4>${esc(t("designer"))}</h4><p>${esc(L(j, "designer"))}</p></div>
@@ -399,8 +428,9 @@ function openJacket(id) {
    ${(() => { const st = studyOfJacket(j.id); return st ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(st.name))}</h4><p>${esc(msTx(st.text))}</p><p style="margin-top:6px">${esc(msTx(st.note))}</p></div>` : ""; })()}`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
+  const shBk = $("#shBack"); if (shBk) shBk.addEventListener("click", sheetBack);
 }
-function closeSheet() { $("#sheet").classList.remove("on"); $("#overlay").classList.remove("on"); }
+function closeSheet() { $("#sheet").classList.remove("on"); $("#overlay").classList.remove("on"); sheetNav.cur = null; sheetNav.stack = []; }
 $("#overlay").addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 $("#q").addEventListener("input", e => { query = e.target.value.trim(); if (curTab !== "river" && curTab !== "singers" && curTab !== "songs") curTab = "songs"; render(); });
