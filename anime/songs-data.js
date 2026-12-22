@@ -2820,7 +2820,7 @@ window.ANIME_SONGS = [
   "img": "img/w80.jpg",
   "note": {
    "ja": "2024年放送のTVアニメ第2クールOP。ヨルシカ歌唱、作曲・n-buna。",
-   "en": "Opening theme of the second cour of the TV anime broadcast in 2024. Sung by Yorushika, music by n-buna.",
+   "en": "Opening theme of the second cour (a roughly three-month broadcast block) of the TV anime broadcast in 2024. Sung by Yorushika, music by n-buna.",
    "ko": "2024년 방영된 TV 애니메이션 제2쿨 오프닝 테마곡. 요루시카가 노래하고, n-buna가 작곡했다.",
    "es": "Sintonía de apertura de la segunda temporada de la serie de anime que se emitirá en 2024. Interpretada por Yorushika; composición de n-buna.",
    "fr": "Générique d'ouverture de la deuxième saison de l'anime télévisé diffusée en 2024. Interprété par Yorushika, composition de n-buna.",

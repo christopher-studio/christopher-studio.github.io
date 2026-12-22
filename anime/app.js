@@ -2,6 +2,9 @@
 const W = window.ANIME_WORKS || [];
 const S = window.ANIME_SONGS || [];
 const ST = window.ANIME_STUDY || { eras: [], lenses: [], lineage: { nodes: [], edges: [] } };
+const SD = window.ANIME_STUDIOS || [];
+const SDBID = {}; SD.forEach(s => { SDBID[s.id] = s; });
+const SDKEY = {}; SD.forEach(s => { SDKEY[s.key] = s; });
 const $ = s => document.querySelector(s);
 const WBID = {}; W.forEach(w => { WBID[w.id] = w; });
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -27,11 +30,28 @@ const I18N = {
   worksH: { ja: "作品の壁", en: "The Works Wall", ko: "작품의 벽", es: "El muro de obras", fr: "Le mur des œuvres", zh: "作品墙", zht: "作品牆", pt: "A parede de obras", de: "Die Werkewand", it: "Il muro delle opere" },
   worksLede: { ja: "ポスターをタップすると詳細が開く。すべての作品に、その作品固有の「アニメ学の視点」が付いている。", en: "Tap a poster for details. Every work carries its own Anime Studies viewpoint.", ko: "포스터를 누르면 상세가 열린다. 모든 작품에는 그 작품 고유의 『애니메이션학의 시점』이 붙어 있다.", es: "Toca un póster para ver el detalle. Cada obra lleva su propio punto de vista de los Estudios de anime.", fr: "Touchez une affiche pour le détail. Chaque œuvre porte son propre point de vue des Études d'animation.", zh: "点击海报查看详情。每部作品都附有其专属的《动画学的视角》。", zht: "點擊海報查看詳情。每部作品都附有其專屬的《動畫學的視角》。", pt: "Toque num pôster para ver os detalhes. Cada obra traz seu próprio ponto de vista dos Estudos de Anime.", de: "Tippen Sie auf ein Poster für Details. Jedes Werk trägt seinen eigenen Blickwinkel der Anime-Studien.", it: "Tocca un poster per i dettagli. Ogni opera porta il suo punto di vista degli Studi sull'animazione." },
   songsH: { ja: "主題歌の棚", en: "The Song Shelf", ko: "주제가 선반", es: "La estantería de canciones", fr: "L'étagère des chansons", zh: "主题曲架", zht: "主題曲架", pt: "A prateleira de canções", de: "Das Song-Regal", it: "Lo scaffale dei brani" },
-  songsLede: { ja: "OP・ED・挿入歌・劇伴。曲をタップすると、楽曲固有の視点（音楽学／アニソン史）が開く。画像は対応する作品のポスター。", en: "Openings, endings, insert songs and scores. Tap a song for its own viewpoint from musicology and anison history. Images are the posters of the corresponding works.", ko: "OP·ED·삽입곡·극반. 곡을 누르면 음악학/애니송사의 시점이 열린다. 이미지는 대응하는 작품의 포스터.", es: "Aperturas, cierres, canciones insertas y bandas sonoras. Toca una canción para ver su punto de vista desde la musicología y la historia del anison. Las imágenes son los pósteres de las obras correspondientes.", fr: "Génériques, chansons insérées et musiques de fond. Touchez un titre pour son point de vue issu de la musicologie et de l'histoire de l'anison. Les images sont les affiches des œuvres correspondantes.", zh: "片头曲、片尾曲、插曲与配乐。点击歌曲可查看其专属的音乐学/动画歌曲史视角。图片为对应作品的海报。", zht: "片頭曲、片尾曲、插曲與配樂。點擊歌曲可查看其專屬的音樂學/動畫歌曲史視角。圖片為對應作品的海報。", pt: "Aberturas, encerramentos, canções inseridas e trilhas. Toque numa canção para ver seu ponto de vista da musicologia e da história do anison. As imagens são os pôsteres das obras correspondentes.", de: "Vorspanne, Abspanne, Insert-Songs und Scores. Tippen Sie auf einen Song für seinen eigenen Blickwinkel aus Musikwissenschaft und Anison-Geschichte. Die Bilder sind die Poster der zugehörigen Werke.", it: "Sigle di apertura e chiusura, canzoni inserite e colonne sonore. Tocca un brano per il suo punto di vista dalla musicologia e dalla storia dell'anison. Le immagini sono i poster delle opere corrispondenti." },
+  songsLede: { ja: "OP・ED・挿入歌・劇伴。曲をタップすると、楽曲固有の視点（音楽学／アニソン史）が開く。画像は対応する作品のポスター。", en: "Openings, endings, insert songs and scores. Tap a song for its own viewpoint from musicology and anison (anime song) history. Images are the posters of the corresponding works.", ko: "OP·ED·삽입곡·극반. 곡을 누르면 음악학/애니송사의 시점이 열린다. 이미지는 대응하는 작품의 포스터.", es: "Aperturas, cierres, canciones insertas y bandas sonoras. Toca una canción para ver su punto de vista desde la musicología y la historia del anison (las canciones de anime). Las imágenes son los pósteres de las obras correspondientes.", fr: "Génériques, chansons insérées et musiques de fond. Touchez un titre pour son point de vue issu de la musicologie et de l'histoire de l'anison (les chansons d'anime). Les images sont les affiches des œuvres correspondantes.", zh: "片头曲、片尾曲、插曲与配乐。点击歌曲可查看其专属的音乐学/动画歌曲史视角。图片为对应作品的海报。", zht: "片頭曲、片尾曲、插曲與配樂。點擊歌曲可查看其專屬的音樂學/動畫歌曲史視角。圖片為對應作品的海報。", pt: "Aberturas, encerramentos, canções inseridas e trilhas. Toque numa canção para ver seu ponto de vista da musicologia e da história do anison (as canções de anime). As imagens são os pôsteres das obras correspondentes.", de: "Vorspanne, Abspanne, Insert-Songs und Scores. Tippen Sie auf einen Song für seinen eigenen Blickwinkel aus Musikwissenschaft und Anison-Geschichte (der Geschichte der Anime-Songs). Die Bilder sind die Poster der zugehörigen Werke.", it: "Sigle di apertura e chiusura, canzoni inserite e colonne sonore. Tocca un brano per il suo punto di vista dalla musicologia e dalla storia dell'anison (le canzoni degli anime). Le immagini sono i poster delle opere corrispondenti." },
   linH: { ja: "スタジオと人の系譜", en: "Lineage of Studios and People", ko: "스튜디오와 사람의 계보", es: "Linaje de estudios y personas", fr: "Lignée des studios et des personnes", zh: "工作室与人的谱系", zht: "工作室與人的譜系", pt: "Linhagem de estúdios e pessoas", de: "Genealogie der Studios und Menschen", it: "Genealogia di studi e persone" },
   linLede: { ja: "名前をタップすると、その家系（影響の上流と下流）だけが光る。線は、師弟・移籍・設立など根拠のある関係だけに引いてある。", en: "Tap a name and only its family — upstream and downstream — lights up. Lines are drawn only where a documented relationship exists: mentorship, a move, a founding.", ko: "이름을 누르면 그 가계(영향의 상류와 하류)만 빛난다. 선은 사제·이적·설립 등 근거 있는 관계에만 그어져 있다.", es: "Toca un nombre y solo su familia — aguas arriba y aguas abajo — se ilumina. Las líneas se trazan solo donde existe una relación documentada: mentoría, traslado, fundación.", fr: "Touchez un nom et seule sa famille — en amont et en aval — s'illumine. Les lignes ne sont tracées que là où une relation documentée existe : mentorat, transfert, fondation.", zh: "点击名字，只有其家族（影响的上游与下游）会亮起。连线只画在有依据的关系上：师徒、转会、创立。", zht: "點擊名字，只有其家族（影響的上游與下游）會亮起。連線只畫在有依據的關係上：師徒、轉投、創立。", pt: "Toque num nome e apenas sua família — a montante e a jusante — se acende. As linhas só são traçadas onde existe uma relação documentada: mentoria, transferência, fundação.", de: "Tippen Sie auf einen Namen, und nur seine Familie — stromauf und stromab — leuchtet auf. Linien werden nur gezogen, wo eine belegte Beziehung besteht: Mentorschaft, Wechsel, Gründung.", it: "Tocca un nome e solo la sua famiglia — a monte e a valle — si illumina. Le linee sono tracciate solo dove esiste una relazione documentata: mentore, trasferimento, fondazione." },
   lensH: { ja: "アニメ学の視点", en: "Anime Studies Viewpoints", ko: "애니메이션학의 시점", es: "Puntos de vista de los Estudios de anime", fr: "Points de vue des Études d'animation", zh: "动画学的视角", zht: "動畫學的視角", pt: "Pontos de vista dos Estudos de Anime", de: "Blickwinkel der Anime-Studien", it: "Punti di vista degli Studi sull'animazione" },
   lensLede: { ja: "作画、演出、音楽、声優、制作体制、技術史——アニメを読み解く切り口の棚。タップで開く。", en: "Drawing, direction, music, voice acting, production systems, technical history — a shelf of lenses for reading anime. Tap to open.", ko: "작화, 연출, 음악, 성우, 제작 체제, 기술사 — 애니메이션을 읽는 관점의 선반. 눌러서 연다.", es: "Dibujo, dirección, música, actuación de voz, sistemas de producción, historia técnica: una estantería de lentes para leer el anime. Toca para abrir.", fr: "Dessin, mise en scène, musique, doublage, systèmes de production, histoire technique : une étagère de lentilles pour lire l'anime. Touchez pour ouvrir.", zh: "作画、演出、音乐、声优、制作体制、技术史——解读动画的视角之架。点击展开。", zht: "作畫、演出、音樂、聲優、製作體制、技術史——解讀動畫的視角之架。點擊展開。", pt: "Desenho, direção, música, dublagem, sistemas de produção, história técnica — uma prateleira de lentes para ler anime. Toque para abrir.", de: "Zeichnung, Regie, Musik, Synchronisation, Produktionssysteme, Technikgeschichte — ein Regal mit Blickwinkeln zum Lesen von Anime. Tippen zum Öffnen.", it: "Disegno, regia, musica, doppiaggio, sistemi di produzione, storia tecnica: uno scaffale di lenti per leggere l'anime. Tocca per aprire." },
+  tabStudios: { ja: "スタジオ", en: "Studios", ko: "스튜디오", es: "Estudios", fr: "Studios", zh: "工作室", zht: "工作室", pt: "Estúdios", de: "Studios", it: "Studi" },
+  studiosH: { ja: "スタジオと会社", en: "Studios & Companies", ko: "스튜디오와 회사", es: "Estudios y compañías", fr: "Studios et sociétés", zh: "工作室与公司", zht: "工作室與公司", pt: "Estúdios e empresas", de: "Studios & Firmen", it: "Studi e società" },
+  studiosLede: { ja: "作品のクレジットに名を連ねる制作会社と関係会社、全社の紹介。会社名をタップすると、その会社のアニメ学の視点と、この図鑑の収録作品が開く。作品の詳細の中の会社名からも辿れる。", en: "Profiles of every production studio and company named in the works' credits. Tap a name for its Anime Studies viewpoint and its works in this atlas; studio names inside any work's details lead here too.", ko: "작품 크레딧에 이름을 올린 제작사와 관계 회사 전체의 소개. 회사명을 누르면 그 회사의 애니메이션학적 시점과 이 도감의 수록 작품이 열린다. 작품 상세 안의 회사명에서도 따라갈 수 있다.", es: "Perfiles de todos los estudios de producción y compañías que aparecen en los créditos de las obras. Toca un nombre para ver su punto de vista de los Estudios de anime y sus obras en este atlas; los nombres de estudio dentro del detalle de cada obra también conducen aquí.", fr: "Profils de tous les studios de production et sociétés cités dans les génériques des œuvres. Touchez un nom pour son point de vue des Études d'animation et ses œuvres dans cet atlas ; les noms de studio dans le détail de chaque œuvre y mènent aussi.", zh: "本图鉴收录了作品演职员表中出现的全部制作公司与相关公司的介绍。点击公司名可查看其动画学视角与本图鉴收录的作品；作品详情中的公司名也可由此进入。", zht: "本圖鑑收錄了作品演職員表中出現的全部製作公司與相關公司的介紹。點擊公司名可查看其動畫學視角與本圖鑑收錄的作品；作品詳情中的公司名也可由此進入。", pt: "Perfis de todos os estúdios de produção e empresas citados nos créditos das obras. Toque num nome para ver seu ponto de vista dos Estudos de Anime e suas obras neste atlas; os nomes de estúdio no detalhe de cada obra também levam aqui.", de: "Profile aller Produktionsstudios und Firmen, die in den Credits der Werke genannt werden. Tippen Sie auf einen Namen, um seinen Blickwinkel der Anime-Studien und seine Werke in diesem Atlas zu sehen; Studionamen in den Details jedes Werks führen ebenfalls hierher.", it: "Profili di tutti gli studi di produzione e delle società citati nei crediti delle opere. Tocca un nome per il suo punto di vista degli Studi sull'animazione e le sue opere in questo atlante; anche i nomi degli studi nel dettaglio di ogni opera conducono qui." },
+  lFounded: { ja: "設立", en: "Founded", ko: "설립", es: "Fundación", fr: "Fondation", zh: "创立", zht: "創立", pt: "Fundação", de: "Gründung", it: "Fondazione" },
+  lHQ: { ja: "本拠地", en: "Base", ko: "본거지", es: "Sede", fr: "Siège", zh: "总部", zht: "總部", pt: "Sede", de: "Sitz", it: "Sede" },
+  lKind: { ja: "分類", en: "Category", ko: "분류", es: "Categoría", fr: "Catégorie", zh: "类别", zht: "類別", pt: "Categoria", de: "Kategorie", it: "Categoria" },
+  lStudioWorks: { ja: "この図鑑の収録作品", en: "Works in this atlas", ko: "이 도감의 수록 작품", es: "Obras en este atlas", fr: "Œuvres dans cet atlas", zh: "本图鉴收录作品", zht: "本圖鑑收錄作品", pt: "Obras neste atlas", de: "Werke in diesem Atlas", it: "Opere in questo atlante" },
+  wkUnit: { ja: "{n}作品", en: "{n} works", ko: "{n}작품", es: "{n} obras", fr: "{n} œuvres", zh: "{n} 部作品", zht: "{n} 部作品", pt: "{n} obras", de: "{n} Werke", it: "{n} opere" },
+  skStudio: { ja: "アニメーション制作", en: "Animation production", ko: "애니메이션 제작", es: "Producción de animación", fr: "Production d'animation", zh: "动画制作", zht: "動畫製作", pt: "Produção de animação", de: "Animationsproduktion", it: "Produzione di animazione" },
+  skProducer: { ja: "製作・配給", en: "Production & distribution", ko: "제작·배급", es: "Producción y distribución", fr: "Production et distribution", zh: "制作·发行", zht: "製作·發行", pt: "Produção e distribuição", de: "Produktion & Vertrieb", it: "Produzione e distribuzione" },
+  skPublisher: { ja: "出版", en: "Publishing", ko: "출판", es: "Editorial", fr: "Édition", zh: "出版", zht: "出版", pt: "Editora", de: "Verlag", it: "Editoria" },
+  skBroadcaster: { ja: "放送", en: "Broadcasting", ko: "방송", es: "Televisión", fr: "Diffusion", zh: "广播电视", zht: "廣播電視", pt: "Televisão", de: "Rundfunk", it: "Televisione" },
+  skAgency: { ja: "広告", en: "Advertising", ko: "광고", es: "Publicidad", fr: "Publicité", zh: "广告", zht: "廣告", pt: "Publicidade", de: "Werbung", it: "Pubblicità" },
+  skMusic: { ja: "音楽", en: "Music", ko: "음악", es: "Música", fr: "Musique", zh: "音乐", zht: "音樂", pt: "Música", de: "Musik", it: "Musica" },
+  skSponsor: { ja: "スポンサー・協賛", en: "Sponsor", ko: "스폰서", es: "Patrocinador", fr: "Sponsor", zh: "赞助", zht: "贊助", pt: "Patrocinador", de: "Sponsor", it: "Sponsor" },
+  skCommittee: { ja: "製作委員会", en: "Production committee", ko: "제작위원회", es: "Comité de producción", fr: "Comité de production", zh: "制作委员会", zht: "製作委員會", pt: "Comitê de produção", de: "Produktionskomitee", it: "Comitato di produzione" },
+  skOther: { ja: "その他", en: "Other", ko: "기타", es: "Otros", fr: "Autres", zh: "其他", zht: "其他", pt: "Outros", de: "Sonstige", it: "Altro" },
   fAll: { ja: "すべて", en: "All", ko: "전체", es: "Todo", fr: "Tout", zh: "全部", zht: "全部", pt: "Tudo", de: "Alle", it: "Tutto" },
   lYear: { ja: "年", en: "Year", ko: "연도", es: "Año", fr: "Année", zh: "年份", zht: "年份", pt: "Ano", de: "Jahr", it: "Anno" },
   lType: { ja: "種別", en: "Type", ko: "종류", es: "Tipo", fr: "Type", zh: "类型", zht: "類型", pt: "Tipo", de: "Typ", it: "Tipo" },
@@ -43,7 +63,7 @@ const I18N = {
   lCast: { ja: "声優", en: "Voices", ko: "성우", es: "Voces", fr: "Voix", zh: "声优", zht: "聲優", pt: "Vozes", de: "Stimmen", it: "Voci" },
   lOverview: { ja: "あらすじ", en: "Overview", ko: "줄거리", es: "Sinopsis", fr: "Synopsis", zh: "剧情简介", zht: "劇情簡介", pt: "Sinopse", de: "Überblick", it: "Trama" },
   lView: { ja: "アニメ学の視点", en: "Anime Studies Viewpoint", ko: "애니메이션학의 시점", es: "Punto de vista de los Estudios de anime", fr: "Point de vue des Études d'animation", zh: "动画学的视角", zht: "動畫學的視角", pt: "Ponto de vista dos Estudos de Anime", de: "Blickwinkel der Anime-Studien", it: "Punto di vista degli Studi sull'animazione" },
-  lSongView: { ja: "楽曲の視点 — 音楽学／アニソン史", en: "Song Viewpoint — Musicology / Anison History", ko: "악곡의 시점 — 음악학/애니송사", es: "Punto de vista del tema — Musicología / Historia del anison", fr: "Point de vue du morceau — Musicologie / Histoire de l'anison", zh: "乐曲的视角 — 音乐学/动画歌曲史", zht: "樂曲的視角 — 音樂學/動畫歌曲史", pt: "Ponto de vista da canção — Musicologia / História do anison", de: "Blickwinkel zum Song — Musikwissenschaft / Anison-Geschichte", it: "Punto di vista del brano — Musicologia / Storia dell'anison" },
+  lSongView: { ja: "楽曲の視点 — 音楽学／アニソン史", en: "Song Viewpoint — Musicology / Anison (Anime Song) History", ko: "악곡의 시점 — 음악학/애니송사", es: "Punto de vista del tema — Musicología / Historia del anison (canciones de anime)", fr: "Point de vue du morceau — Musicologie / Histoire de l'anison (chansons d'anime)", zh: "乐曲的视角 — 音乐学/动画歌曲史", zht: "樂曲的視角 — 音樂學/動畫歌曲史", pt: "Ponto de vista da canção — Musicologia / História do anison (canções de anime)", de: "Blickwinkel zum Song — Musikwissenschaft / Anison-Geschichte (Anime-Songs)", it: "Punto di vista del brano — Musicologia / Storia dell'anison (canzoni degli anime)" },
   lArtist: { ja: "歌手", en: "Artist", ko: "가수", es: "Artista", fr: "Artiste", zh: "歌手", zht: "歌手", pt: "Artista", de: "Künstler", it: "Artista" },
   lWork: { ja: "作品", en: "Work", ko: "작품", es: "Obra", fr: "Œuvre", zh: "作品", zht: "作品", pt: "Obra", de: "Werk", it: "Opera" },
   lComposer: { ja: "作曲", en: "Composer", ko: "작곡", es: "Composición", fr: "Composition", zh: "作曲", zht: "作曲", pt: "Composição", de: "Komposition", it: "Composizione" },
@@ -56,6 +76,15 @@ const I18N = {
   report: { ja: "報告・リクエスト", en: "Report / Request", ko: "보고·요청", es: "Informe / Solicitud", fr: "Signalement / Demande", zh: "报告·请求", zht: "報告·請求", pt: "Relato / Pedido", de: "Meldung / Wunsch", it: "Segnalazione / Richiesta" },
   tmdb: { ja: "この図鑑は TMDB API のデータを使っています。TMDB の公認・認証を受けたものではありません。ポスター画像 © 各権利者", en: "This atlas uses data from the TMDB API; it is not endorsed or certified by TMDB. Poster images © their respective owners.", ko: "이 도감은 TMDB API의 데이터를 사용합니다. TMDB의 공인·인증을 받은 것은 아닙니다. 포스터 이미지 © 각 권리자", es: "Este atlas usa datos de la API de TMDB; no está respaldado ni certificado por TMDB. Imágenes de pósteres © sus respectivos titulares.", fr: "Cet atlas utilise les données de l'API TMDB ; il n'est ni approuvé ni certifié par TMDB. Affiches © leurs ayants droit respectifs.", zh: "本图鉴使用 TMDB API 的数据；未经 TMDB 认可或认证。海报图片 © 各权利方", zht: "本圖鑑使用 TMDB API 的數據；未經 TMDB 認可或認證。海報圖片 © 各權利方", pt: "Este atlas usa dados da API do TMDB; não é endossado nem certificado pelo TMDB. Imagens dos pôsteres © seus respectivos titulares.", de: "Dieser Atlas nutzt Daten der TMDB-API; er wird von TMDB weder unterstützt noch zertifiziert. Poster © die jeweiligen Rechteinhaber.", it: "Questo atlante usa dati dell'API TMDB; non è approvato né certificato da TMDB. Immagini dei poster © i rispettivi titolari." }
 };
+/* Global-readability: credits written in Japanese script are shown in their
+   verified international (romaji / official English) form for Latin-script
+   languages. Names grounded in TMDB person records / official studio names.
+   ja/ko/zh/zht keep the original script (kanji is readable there). */
+const NAME_LATIN = ["en", "es", "fr", "pt", "de", "it"];
+const NAME_R = { "手塚治虫": "Osamu Tezuka", "出﨑統": "Osamu Dezaki", "大隅正秋": "Masaaki Osumi", "勝間田具治": "Tomoharu Katsumata", "松本零士": "Leiji Matsumoto", "高畑勲": "Isao Takahata", "黒田昌郎": "Yoshio Kuroda", "石黒昇": "Noboru Ishiguro", "高橋良輔": "Ryosuke Takahashi", "芦田豊雄": "Toyoo Ashida", "岡崎稔": "Minoru Okazaki", "こだま兼嗣": "Kenji Kodama", "西尾大介": "Daisuke Nishio", "阿部記之": "Noriyuki Abe", "佐藤順一": "Junichi Sato", "西沢信孝": "Nobutaka Nishizawa", "庵野秀明": "Hideaki Anno", "古橋一浩": "Kazuhiro Furuhashi", "日高政光": "Masamitsu Hidaka", "渡辺信一郎": "Shinichiro Watanabe", "中村隆太郎": "Ryutaro Nakamura", "宇田鋼之介": "Konosuke Uda", "角銅博之": "Hiroyuki Kakudou", "大地丙太郎": "Akitaro Daichi", "伊達勇登": "Hayato Date", "神山健治": "Kenji Kamiyama", "水島精二": "Seiji Mizushima", "谷口悟朗": "Goro Taniguchi", "石原立也": "Tatsuya Ishihara", "荒木哲郎": "Tetsuro Araki", "今石洋之": "Hiroyuki Imaishi", "武本康弘": "Yasuhiro Takemoto", "河森正治": "Shoji Kawamori", "長井龍雪": "Tatsuyuki Nagai", "山田尚子": "Naoko Yamada", "新房昭之": "Akiyuki Shinbo", "湯浅政明": "Masaaki Yuasa", "塩谷直義": "Naoyoshi Shiotani", "京極尚彦": "Takahiko Kyougoku", "水島努": "Tsutomu Mizushima", "夏目真悟": "Shingo Natsume", "渡邊政治": "Masaharu Watanabe", "小島正幸": "Masayuki Kojima", "石立太一": "Taichi Ishidate", "外崎春雄": "Haruo Sotozaki", "畠山守": "Mamoru Hatakeyama", "朴性厚": "Sunghoo Park", "岡本学": "Manabu Okamoto", "斎藤圭一郎": "Keiichiro Saito", "中山竜": "Ryu Nakayama", "足立慎吾": "Shingo Adachi", "平牧大輔": "Daisuke Hiramaki", "長沼範裕": "Norihiro Naganuma", "山代風我": "Fuga Yamashiro", "りんたろう": "Rintaro", "佐藤卓哉": "Takuya Sato", "浜崎博嗣": "Hiroshi Hamasaki", "宮崎駿": "Hayao Miyazaki", "手塚プロダクション": "Tezuka Productions", "虫プロダクション": "Mushi Production", "東映アニメーション": "Toei Animation", "東京ムービー新社": "Tokyo Movie Shinsha", "東京ムービー": "Tokyo Movie", "トムス・エンタテインメント": "TMS Entertainment", "タツノコプロ": "Tatsunoko Production", "日本アニメーション": "Nippon Animation", "ぴえろ": "Pierrot", "スタジオディーン": "Studio Deen", "京都アニメーション": "Kyoto Animation", "マッドハウス": "Madhouse", "スタジオジブリ": "Studio Ghibli", "オー・エル・エム": "OLM", "サイエンスSARU": "Science SARU", "キネマシトラス": "Kinema Citrus", "スタジオ地図": "Studio Chizu", "オフィス・アカデミー": "Office Academy" };
+const ARTIST_R = { "いきものがかり": "Ikimonogakari" };
+function nameA(s) { if (!s || LANG === "ja") return s; return ARTIST_R[s] || s; }
+function nameL(s) { if (!s || !NAME_LATIN.includes(LANG)) return s; return s.split(/(、|・)/).map(tok => NAME_R[tok.trim()] || tok).join(""); }
 const GENRES = {
   "Animation": { ja: "アニメーション", en: "Animation", ko: "애니메이션", es: "Animación", fr: "Animation", zh: "动画", zht: "動畫", pt: "Animação", de: "Animation", it: "Animazione" },
   "Action & Adventure": { ja: "アクション・冒険", en: "Action & Adventure", ko: "액션·모험", es: "Acción y aventura", fr: "Action et aventure", zh: "动作冒险", zht: "動作冒險", pt: "Ação e aventura", de: "Action & Abenteuer", it: "Azione e avventura" },
@@ -83,7 +112,7 @@ const workOverview = w => LT(w.overview);
 const workView = w => LT(w.view);
 
 const ERAS = ["1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"];
-let curTab = "today", workFilter = "all", songFilter = "all", litNode = null;
+let curTab = "today", workFilter = "all", songFilter = "all", studioFilter = "all", litNode = null;
 
 function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return ((s % n) + n) % n; }
 
@@ -94,11 +123,11 @@ function render() {
   if (LANG !== "ja") $("#sig").textContent = T("sig");
   $("#sub").textContent = T("sub");
   $("#counts").textContent = T("counts").replace("{w}", W.length).replace("{s}", S.length);
-  const tabs = [["today", "tabToday"], ["river", "tabRiver"], ["works", "tabWorks"], ["songs", "tabSongs"], ["lineage", "tabLineage"], ["lenses", "tabLenses"]];
+  const tabs = [["today", "tabToday"], ["river", "tabRiver"], ["works", "tabWorks"], ["songs", "tabSongs"], ["lineage", "tabLineage"], ["studios", "tabStudios"], ["lenses", "tabLenses"]];
   $("#tabs").innerHTML = tabs.map(([k, lk]) => `<button data-tab="${k}" class="${curTab === k ? "on" : ""}">${esc(T(lk))}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); });
   document.querySelectorAll("section.view").forEach(v => v.classList.toggle("on", v.id === "view-" + curTab));
-  renderToday(); renderRiver(); renderWorks(); renderSongs(); renderLineage(); renderLenses();
+  renderToday(); renderRiver(); renderWorks(); renderSongs(); renderLineage(); renderStudios(); renderLenses();
   $("#studio-rpt-foot").innerHTML = `<a href="https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform?usp=pp_url&entry.1596403552=${encodeURIComponent("anime | page | ANIME — アニメ図鑑")}" target="_blank" rel="noopener">${esc(T("report"))}</a>`;
   $("#tmdb-note").textContent = T("tmdb");
 }
@@ -108,7 +137,7 @@ function renderToday() {
   $("#today-study-hd").textContent = T("todayStudy");
   if (W.length) {
     const w = W[dayIndex(W.length)];
-    $("#today-anime").innerHTML = `<div class="today-flex"><img src="${esc(w.img)}" alt=""><div><div class="tt">${esc(workTitle(w))}</div><div class="meta">${w.year} · ${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}${w.studio ? " · " + esc(w.studio) : ""}</div><p class="vp">${esc(workView(w))}</p></div></div>`;
+    $("#today-anime").innerHTML = `<div class="today-flex"><img src="${esc(w.img)}" alt=""><div><div class="tt">${esc(workTitle(w))}</div><div class="meta">${w.year} · ${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}${w.studio ? " · " + esc(nameL(w.studio)) : ""}</div><p class="vp">${esc(workView(w))}</p></div></div>`;
     $("#today-anime").querySelector("img").onclick = () => openWork(w.id);
     $("#today-anime").querySelector(".tt").style.cursor = "pointer";
     $("#today-anime").querySelector(".tt").onclick = () => openWork(w.id);
@@ -153,7 +182,7 @@ function renderSongs() {
   $("#song-filters").innerHTML = kinds.map(k => `<button data-f="${k}" class="${songFilter === k ? "on" : ""}">${k === "all" ? esc(T("fAll")) : esc(T("k" + k))}</button>`).join("");
   document.querySelectorAll("#song-filters button").forEach(b => b.onclick = () => { songFilter = b.dataset.f; renderSongs(); });
   const items = S.filter(s => songFilter === "all" || s.kind === songFilter);
-  $("#song-list").innerHTML = items.map(s => `<button class="srow" data-sid="${s.id}"><img loading="lazy" src="${esc(s.img)}" alt=""><span><span class="st">${esc(s.title)}</span><br><span class="sa">${esc(s.artist)} — ${esc(s.workId && WBID[s.workId] ? LT(WBID[s.workId].title) : s.workTitle)}（${s.workYear}）</span></span><span class="sk">${esc(T("k" + s.kind))}</span></button>`).join("");
+  $("#song-list").innerHTML = items.map(s => `<button class="srow" data-sid="${s.id}"><img loading="lazy" src="${esc(s.img)}" alt=""><span><span class="st">${esc(s.title)}</span><br><span class="sa">${esc(nameA(s.artist))} — ${esc(s.workId && WBID[s.workId] ? LT(WBID[s.workId].title) : s.workTitle)}（${s.workYear}）</span></span><span class="sk">${esc(T("k" + s.kind))}</span></button>`).join("");
   document.querySelectorAll("#song-list .srow").forEach(b => b.onclick = () => openSong(b.dataset.sid));
 }
 
@@ -171,6 +200,45 @@ function renderLineage() {
   const nm = id => { const n = nodes.find(x => x.id === id); return n ? LT(n.name) : id; };
   $("#lin-edges").innerHTML = edges.map(e => `<div class="lin-edge ${litNode && (e.from === litNode || e.to === litNode) ? "lit" : ""}"><b>${esc(nm(e.from))}</b> → <b>${esc(nm(e.to))}</b> — ${esc(LT(e.label))}</div>`).join("");
 }
+
+const KIND_ORDER = ["studio", "producer", "publisher", "broadcaster", "agency", "music", "sponsor", "committee", "other"];
+const kindLabel = k => T("sk" + k.charAt(0).toUpperCase() + k.slice(1));
+function renderStudios() {
+  $("#studios-h").textContent = T("studiosH");
+  $("#studios-lede").textContent = T("studiosLede");
+  const kinds = KIND_ORDER.filter(k => SD.some(s => s.kind === k));
+  $("#studio-filters").innerHTML = ["all", ...kinds].map(k => `<button data-f="${k}" class="${studioFilter === k ? "on" : ""}">${k === "all" ? esc(T("fAll")) : esc(kindLabel(k))}</button>`).join("");
+  document.querySelectorAll("#studio-filters button").forEach(b => b.onclick = () => { studioFilter = b.dataset.f; renderStudios(); });
+  const items = SD.filter(s => studioFilter === "all" || s.kind === studioFilter);
+  $("#studio-list").innerHTML = items.map(s => {
+    const meta = [s.founded ? String(s.founded) : "", s.hq ? LT(s.hq) : "", T("wkUnit").replace("{n}", s.works.length)].filter(Boolean).join(" · ");
+    return `<button class="scard" data-sid="${s.id}"><span><span class="snm">${esc(LT(s.name))}</span><br><span class="smeta">${esc(meta)}</span></span><span class="skind k-${s.kind}">${esc(kindLabel(s.kind))}</span></button>`;
+  }).join("");
+  document.querySelectorAll("#studio-list .scard").forEach(b => b.onclick = () => openStudio(b.dataset.sid));
+}
+function openStudio(id) {
+  const s = SDBID[id]; if (!s) return;
+  const title = LT(s.name);
+  const sub = s.name.ja !== title ? s.name.ja : (s.name.en !== title ? s.name.en : "");
+  $("#modal-body").innerHTML = `
+    <div class="mt" style="font-size:20px;font-weight:800;line-height:1.35">${esc(title)}</div>
+    ${sub ? `<div class="mo" style="color:var(--mut);font-size:13px;margin-top:2px">${esc(sub)}</div>` : ""}
+    <dl class="m-rows">
+      ${row(T("lKind"), kindLabel(s.kind))}${row(T("lFounded"), s.founded ? String(s.founded) : "")}${row(T("lHQ"), s.hq ? LT(s.hq) : "")}
+    </dl>
+    <div class="m-sec view-sec"><h3>${esc(T("lView"))}</h3><p>${esc(LT(s.view))}</p></div>
+    <div class="m-sec"><h3>${esc(T("lStudioWorks"))}</h3><div class="st-works">${s.works.map(wid => { const w = WBID[wid]; return w ? `<button class="st-work" data-wid="${w.id}"><img loading="lazy" src="${esc(w.img)}" alt=""><span>${esc(workTitle(w))}（${w.year}）</span></button>` : ""; }).join("")}</div></div>`;
+  showModal();
+  document.querySelectorAll("#modal .st-work").forEach(b => b.onclick = () => openWork(b.dataset.wid));
+}
+function studioLinks(str) {
+  if (!str) return "";
+  return str.split(/[、,／\/]/).map(p => p.trim()).filter(Boolean).map(p => {
+    const s = SDKEY[p];
+    return s ? `<a class="studio-link" data-studio="${esc(s.id)}">${esc(nameL(p))}</a>` : esc(nameL(p));
+  }).join("、");
+}
+function rowHtml(k, html) { return html ? `<div><dt>${esc(k)}</dt><dd>${html}</dd></div>` : ""; }
 
 function renderLenses() {
   $("#lens-h").textContent = T("lensH");
@@ -191,20 +259,21 @@ function openWork(id) {
       <div class="mo">${esc(w.originalTitle || "")}</div>
       <dl class="m-rows">
         ${row(T("lYear"), String(w.year))}${row(T("lType"), T(w.mediaType === "movie" ? "movie" : "tv"))}
-        ${row(T("lGenre"), genres)}${row(T("lStudio"), w.studio)}${row(T("lDirector"), w.director)}
+        ${row(T("lGenre"), genres)}${rowHtml(T("lStudio"), studioLinks(w.studio))}${row(T("lDirector"), nameL(w.director))}
         ${row(T("lCast"), (w.cast || []).join("、"))}
       </dl>
     </div></div>
     ${workOverview(w) ? `<div class="m-sec"><h3>${esc(T("lOverview"))}</h3><p>${esc(workOverview(w))}</p></div>` : ""}
     <div class="m-sec view-sec"><h3>${esc(T("lView"))}</h3><p>${esc(workView(w))}</p></div>`;
   showModal();
+  document.querySelectorAll("#modal .studio-link").forEach(a => a.onclick = () => openStudio(a.dataset.studio));
 }
 function openSong(id) {
   const s = S.find(x => x.id === id); if (!s) return;
   $("#modal-body").innerHTML = `
     <div class="m-flex"><img src="${esc(s.img)}" alt=""><div>
       <div class="mt">${esc(s.title)}</div>
-      <div class="mo">${esc(s.artist)}</div>
+      <div class="mo">${esc(nameA(s.artist))}</div>
       <dl class="m-rows">
         ${row(T("lWork"), (s.workId && WBID[s.workId] ? LT(WBID[s.workId].title) : s.workTitle) + "（" + s.workYear + "）")}${row(T("lType"), T("k" + s.kind))}
         ${row(T("lYear"), String(s.year || ""))}${row(T("lComposer"), s.composer)}
