@@ -197,7 +197,7 @@ function renderJackets() {
   return `<div class="quiz" id="quiz"></div><div style="height:14px"></div>
    <div class="jgrid">${withImg.map(j => `<button class="jcard" data-jid="${j.id}">
      <span class="ph" style="display:block;position:relative"><span class="initial">${esc(j.album)}<small>${esc(t("noimg"))}</small></span>
-     <img src="img/j${j.id}.jpg" alt="" loading="lazy" style="position:absolute;inset:0" onerror="this.remove()"></span>
+     <img src="img/j${j.id}.jpg" alt="" loading="lazy" style="position:absolute;inset:0" onload="this.closest('.ph').classList.add('hasimg')" onerror="this.remove()"></span>
      <span class="bd"><span class="al">${esc(j.album)}</span><span class="ar">${esc(j.artist)} · ${esc(j.year)}</span></span></button>`).join("")}</div>`;
 }
 function newQuiz() {
