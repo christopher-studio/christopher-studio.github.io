@@ -2552,6 +2552,11 @@ html[data-pr-season="summer"] #prAmb{filter:saturate(1.15)}
       <span class="td-t" id="tdPaperT">—</span>
       <span class="td-s" id="tdPaperS"></span>
     </a>
+    <a class="td-card" href="brain/" id="tdKnowCard">
+      <span class="td-lab" data-i18n="todayKnow" data-i18n-full>TODAY'S KNOWLEDGE</span>
+      <span class="td-t" id="tdKnowT">—</span>
+      <span class="td-s" id="tdKnowS"></span>
+    </a>
     <a class="td-card td-wide td-photo-card" href="photo-wall/" id="tdPhotoCard">
       <span class="td-photo"><img id="tdPhotoImg" alt="" loading="lazy" decoding="async"></span>
       <span class="td-photo-txt">
@@ -6549,6 +6554,8 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     if(c){ setT('tdDrinkT', titleOf(c)); setT('tdDrinkS', snippetOf(c)); }
     var p=pick(d.digest.paper);
     if(p){ setT('tdPaperT', titleOf(p)); setT('tdPaperS', snippetOf(p)); var pc=document.getElementById('tdPaperCard'); if(pc&&p[2]) pc.href=p[2]; }
+    var k=pick(d.brain, d.digest.knowCount);
+    if(k){ setT('tdKnowT', titleOf(k)); setT('tdKnowS', snippetOf(k)); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
     var ph=pick(d.digest.photo);
     if(ph){
       var tm=ph[3]||{}; var ptt=tm[curLang()]||tm.en||'';
