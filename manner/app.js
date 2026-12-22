@@ -17,6 +17,7 @@ const I18N = {
   t_lenses: { ja: "レンズ", en: "Lenses", ko: "렌즈", es: "Lentes", fr: "Lentilles", zh: "视角", zht: "視角", pt: "Lentes", de: "Linsen", it: "Lenti" },
   how: { ja: "やり方", en: "How", ko: "방법", es: "Cómo", fr: "Comment", zh: "做法", zht: "做法", pt: "Como", de: "Wie", it: "Come" },
   why: { ja: "なぜそうなのか", en: "Why", ko: "왜 그런가", es: "Por qué", fr: "Pourquoi", zh: "为什么", zht: "為什麼", pt: "Por quê", de: "Warum", it: "Perché" },
+  view: { ja: "マナー学の視点", en: "An etiquette-studies view", ko: "예절학의 시점", es: "Punto de vista de los estudios de etiqueta", fr: "Point de vue des études d'étiquette", zh: "礼仪学视角", zht: "禮儀學視角", pt: "Ponto de vista dos estudos de etiqueta", de: "Blick der Etiketteforschung", it: "Punto di vista degli studi di galateo" },
   dont: { ja: "やってはいけない側", en: "What not to do", ko: "하면 안 되는 쪽", es: "Qué no hacer", fr: "À éviter", zh: "不可做的一面", zht: "不可做的一面", pt: "O que não fazer", de: "Was man nicht tut", it: "Cosa non fare" },
   grade: { ja: "場面の格", en: "Formality", ko: "격식", es: "Formalidad", fr: "Formalité", zh: "场合等级", zht: "場合等級", pt: "Formalidade", de: "Formellität", it: "Formalità" },
   exception: { ja: "例外と現代の変化", en: "Exceptions & today", ko: "예외와 현대의 변화", es: "Excepciones y hoy", fr: "Exceptions et aujourd'hui", zh: "例外与现代变化", zht: "例外與現代變化", pt: "Exceções e hoje", de: "Ausnahmen & heute", it: "Eccezioni e oggi" },
@@ -62,6 +63,7 @@ function ruleCard(r) {
    <div class="body">
     ${fld(t("how"), L(r, "how"))}${fld(t("why"), L(r, "why"))}${fld(t("dont"), L(r, "dont"), "dont")}
     ${fld(t("grade"), L(r, "grade"))}${fld(t("exception"), L(r, "exception"))}${fld(t("scope"), L(r, "scope"))}
+    ${fld(t("view"), L(r, "view"))}
     <div class="fld"><h5>${esc(t("source"))} / ${esc(t("verify"))}</h5><p class="src">${esc(L(r, "source"))} ／ ${esc(L(r, "verify"))}</p></div>
    </div></details>`;
 }
