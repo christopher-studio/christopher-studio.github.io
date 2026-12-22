@@ -533,6 +533,12 @@
 .pkgcell45 .pn{font-size:.78rem;line-height:1.3}
 @media print{ body.pm45 > *:not(#memoOverlay45){display:none !important} body.pm45 #memoOverlay45{position:static !important;display:block !important;overflow:visible !important} }
 </style>
+  <link rel="stylesheet" href="map3d.css">
+  <style>
+    .libmode{ display:flex; gap:6px; margin:0 0 12px; }
+    .libmode-btn{ border:1px solid var(--line); background:var(--card); color:var(--ink2); border-radius:999px; padding:8px 18px; font:700 .88rem/1 inherit; cursor:pointer; min-height:2.4rem; }
+    .libmode-btn.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  </style>
 </head>
   <body>
     <div class="wrap">
@@ -590,10 +596,8 @@
         <button class="tab" role="tab" id="tab-check" aria-selected="true" data-view="view-check" data-i18n="tabCheck">症状チェック</button>
         <button class="tab" role="tab" id="tab-lib" aria-selected="false" data-view="view-lib" data-i18n="tabLib">成分ライブラリ</button>
         <button class="tab" role="tab" id="tab-mix" aria-selected="false" data-view="view-mix" data-i18n="tabMix">飲み合わせ</button>
-        <button class="tab" role="tab" id="tab-mine" aria-selected="false" data-view="view-mine" data-i18n="tabMine">手元の薬</button>
-        <button class="tab" role="tab" id="tab-famous" aria-selected="false" data-view="view-famous" data-i18n="tabFamous">有名成分</button>
-        <button class="tab" role="tab" id="tab-study" aria-selected="false" data-view="view-study" data-i18n="tabStudy">学習</button>
         <button class="tab" role="tab" id="tab-supp" aria-selected="false" data-view="view-supp" data-i18n="tabSupp">サプリ</button>
+        <button class="tab" role="tab" id="tab-map3d" aria-selected="false" data-view="view-map3d" data-i18n="tabMap3d">構造式3Dマップ</button>
       </div>
 
       <!-- ============ 症状チェック ============ -->
@@ -682,6 +686,7 @@
 
       <!-- ============ 成分ライブラリ ============ -->
       <section class="view" id="view-lib">
+        <div class="libmode" role="tablist" aria-label="library mode"><button type="button" id="libModeList" class="libmode-btn on" data-i18n="libModeList">一覧</button><button type="button" id="libModeStudy" class="libmode-btn" data-i18n="libModeStudy">学ぶ</button></div>
         <input class="search" id="libSearch" type="search" data-i18n-ph="libPh" placeholder="成分名・症状で検索（例：頭痛、イブプロフェン）" />
         <details class="xfold foldplain" style="margin-top:2px">
           <summary><span class="ftitle" data-i18n="filterT">絞り込み</span></summary>
@@ -692,6 +697,14 @@
         </details>
         <div id="cmpBar" class="hidden" style="margin-bottom:12px"></div>
         <div id="libList"></div>
+        <div id="mineBlock" style="margin-top:30px;border-top:2px solid var(--line);padding-top:18px">
+<h2 class="sec" data-i18n="mineT">手元にある薬を調べる</h2>
+        <p class="hint" data-i18n="mineH">商品名（どの国のものでも）または成分名で検索すると、その薬が何の薬で、どの症状・体のどこに効くかが分かります。選択中の国の商品を優先して表示します。</p>
+        <input class="search" id="mineSearch" type="search" data-i18n-ph="minePh" placeholder="商品名・成分名（例：タイレノール、Advil、イブプロフェン）" />
+        <div class="libfilters" id="mineForms"></div>
+        <div id="mineResults"></div>
+        <div id="pkgHunt45"></div>
+        </div>
         <div class="trustslot"></div>
       </section>
 
@@ -714,23 +727,7 @@
       </section>
 
       <!-- ============ 手元の薬（逆引き） ============ -->
-      <section class="view" id="view-mine">
-        <h2 class="sec" data-i18n="mineT">手元にある薬を調べる</h2>
-        <p class="hint" data-i18n="mineH">商品名（どの国のものでも）または成分名で検索すると、その薬が何の薬で、どの症状・体のどこに効くかが分かります。選択中の国の商品を優先して表示します。</p>
-        <input class="search" id="mineSearch" type="search" data-i18n-ph="minePh" placeholder="商品名・成分名（例：タイレノール、Advil、イブプロフェン）" />
-        <div class="libfilters" id="mineForms"></div>
-        <div id="mineResults"></div>
-        <div id="pkgHunt45"></div>
-        <details class="xfold foldplain">
-          <summary><span class="ftitle" data-i18n="regListT">飲んでいる薬リスト</span><span class="selsum" id="regSum"></span></summary>
-          <div class="foldbody">
-            <p class="hint" data-i18n="regH">登録した成分は、症状チェックと飲み合わせチェックの両方に自動で反映されます（この画面を開いている間だけ保持されます）。</p>
-            <div id="regList"></div>
-            <div id="mineSave45"></div>
-          </div>
-        </details>
-        <div class="trustslot"></div>
-      </section>
+      
 
 <style>
       .fm-card{ display:block; padding:0; cursor:default; }
@@ -758,6 +755,7 @@
 
       <!-- ============ 学習（§40） ============ -->
       <section class="view" id="view-study">
+        <p style="margin:0 0 10px"><button type="button" id="studyBack" class="ghostbtn" data-i18n="studyBack">成分一覧へ戻る</button></p>
         <p class="hint" data-i18n="stIntro">クイズで問われる観点に沿って、成分ごとに「どう効くか・用量の数字・注意・間違えやすいポイント」をまとめた学習カードです。間違えた問題は復習リストに自動で溜まります。</p>
         <div id="examScope45"></div>
         <div id="studyReview"></div>
@@ -777,6 +775,73 @@
         <div id="suppList"></div>
         <div class="trustslot"></div>
       </section>
+
+      <!-- ============ 構造式3Dマップ ============ -->
+      <section class="view" id="view-map3d">
+        <div class="m3-modebar">
+          <div class="m3-modes" role="tablist" aria-label="3D map modes">
+            <button type="button" data-m3mode="wall" aria-selected="true" data-m3t="modeWall">壁</button>
+            <button type="button" data-m3mode="walk" aria-selected="false" data-m3t="modeWalk">星座</button>
+            <button type="button" data-m3mode="list" aria-selected="false" data-m3t="modeList">リスト</button>
+          </div>
+          <span class="m3-wall-count" id="m3-wall-count"></span>
+        </div>
+
+        <div id="m3-panel-wall">
+          <p class="m3-wall-intro" id="m3-wall-intro"></p>
+          <div class="m3-legend" id="m3-legend"></div>
+          <div id="m3-shelves"></div>
+          <p class="m3-wall-stats" id="m3-wall-stats"></p>
+        </div>
+
+        <div id="m3-panel-walk" hidden>
+          <div class="m3-subbar">
+            <div class="m3-modes" role="tablist" aria-label="constellation sub modes">
+              <button type="button" data-m3sub="walk" aria-selected="true" data-m3t="walkModeBtn">歩く</button>
+              <button type="button" data-m3sub="chart" aria-selected="false" data-m3t="overviewBtn">全体図</button>
+            </div>
+            <button type="button" class="ghostbtn" id="m3-back-wall" data-m3t="backToWall">壁へ戻る</button>
+          </div>
+          <div class="m3-walk-viewport" id="m3-walk-viewport">
+            <canvas class="m3-walk-canvas" id="m3-walk-canvas"></canvas>
+            <div class="m3-walk-progress" id="m3-walk-progress"></div>
+            <div class="m3-walk-hint" id="m3-walk-hint" data-m3t="walkHint">スクロールで進む ・ タップで詳細</div>
+            <div class="m3-walk-caption" id="m3-walk-caption">
+              <p class="m3-cap-stop" id="m3-cap-stop"></p>
+              <h3 class="m3-cap-name" id="m3-cap-name"></h3>
+              <p class="m3-cap-sub" id="m3-cap-sub"></p>
+              <p class="m3-cap-view" id="m3-cap-view"></p>
+            </div>
+          </div>
+          <div class="m3-chart-wrap" id="m3-chart-wrap" hidden>
+            <canvas class="m3-chart" id="m3-chart"></canvas>
+          </div>
+          <p class="m3-chart-hint" id="m3-chart-hint"></p>
+          <p class="m3-chart-basis" id="m3-chart-basis"></p>
+        </div>
+
+        <div id="m3-panel-list" hidden>
+          <div class="m3-list-tools">
+            <input class="m3-list-search" id="m3-list-search" type="search" autocomplete="off" />
+            <div class="m3-lchips" id="m3-list-chips"></div>
+            <div class="m3-lchips" id="m3-list-cats"></div>
+            <span class="m3-list-count" id="m3-list-count"></span>
+          </div>
+          <div class="m3-list-rows" id="m3-list-rows"></div>
+        </div>
+
+        <div class="trustslot"></div>
+
+      </section>
+
+<details class="xfold foldplain">
+          <summary><span class="ftitle" data-i18n="regListT">飲んでいる薬リスト</span><span class="selsum" id="regSum"></span></summary>
+          <div class="foldbody">
+            <p class="hint" data-i18n="regH">登録した成分は、症状チェックと飲み合わせチェックの両方に自動で反映されます（この画面を開いている間だけ保持されます）。</p>
+            <div id="regList"></div>
+            <div id="mineSave45"></div>
+          </div>
+        </details>
 
       <details class="foot xfold foldplain">
         <summary><span class="ftitle" data-i18n="footT">利用上の注意</span></summary>
@@ -812,6 +877,41 @@
         <div id="detailBody"></div>
       </div>
     </div>
+
+        <!-- detail overlay (scoped styles in map3d.css) -->
+        <div id="m3-detail" role="dialog" aria-modal="true">
+          <div class="m3-detail-card">
+            <button class="m3-detail-close" id="m3-detail-close" type="button" aria-label="close">×</button>
+            <p class="m3-d-kicker">
+              <span id="m3-detail-shelf"></span>
+              <span class="m3-d-kick-sep" aria-hidden="true"></span>
+              <span id="m3-detail-formula"></span>
+            </p>
+            <h2 class="m3-detail-name" id="m3-detail-name"></h2>
+            <p class="m3-d-aka" id="m3-detail-aka"></p>
+            <div class="m3-detail-view" id="m3-detail-view">
+              <canvas id="m3-detail-canvas"></canvas>
+              <div class="m3-floor-shadow" id="m3-detail-shadow" aria-hidden="true"></div>
+              <div class="m3-detail-flat" id="m3-detail-flat"></div>
+              <div class="m3-detail-none" id="m3-detail-none"></div>
+              <div class="m3-detail-fallback" id="m3-detail-fallback"></div>
+              <span class="m3-detail-hint" id="m3-detail-hint" data-m3t="detailHint">ドラッグで回転</span>
+            </div>
+            <div class="m3-view-toggle" id="m3-view-toggle">
+              <button type="button" id="m3-chip-3d" aria-pressed="true"></button>
+              <button type="button" id="m3-chip-2d" aria-pressed="false"></button>
+            </div>
+            <section class="m3-d-lead">
+              <p class="m3-d-sec-label" data-m3t="viewpointT">薬学の視点</p>
+              <p class="m3-detail-text m3-serif" id="m3-detail-text"></p>
+            </section>
+            <div class="m3-d-grid" id="m3-detail-info"></div>
+            <div class="m3-d-actions">
+              <button type="button" class="m3-d-record" id="m3-detail-record"></button>
+            </div>
+            <p class="m3-detail-src" id="m3-detail-src"></p>
+          </div>
+        </div>
 
     <script>
     /* §39 early tab switcher (2026-12-21 incident fix, Ryuichi report
@@ -932,6 +1032,7 @@
 <script src="guide.js"></script>
 <script src="xstr.js"></script>
 <script src="lens.js"></script>
+<script src="map3d-ids.js"></script>
 <script src="supp.js"></script>
 <script src="suppimg.js"></script>
 <script>
@@ -1359,6 +1460,7 @@
       }
     };
  Object.assign(UI, {"stepsT":{"ja":"仕組み3ステップ","en":"How it works — 3 steps","ko":"사용 방법 — 3단계","es":"Cómo funciona: 3 pasos","fr":"Comment ça marche — 3 étapes","zht":"運作方式 — 3 個步驟","pt":"Como funciona — 3 etapas","de":"So funktioniert es – 3 Schritte","it":"Come funziona — 3 passaggi"},"cautT":{"ja":"注意の3点セット","en":"The 3 cautions","ko":"3가지 주의사항","es":"Las tres advertencias","fr":"Les 3 mises en garde","zht":"三項注意事項","pt":"As 3 advertências","de":"Die 3 Warnhinweise","it":"Le 3 avvertenze"},"cautWhy":{"ja":"なぜ危ない","en":"Why it matters","ko":"그것이 중요한 이유","es":"Por qué es importante","fr":"Pourquoi est-ce important ?","zht":"為何這很重要","pt":"Por que isso é importante","de":"Warum das wichtig ist","it":"Perché è importante"},"cautSigns":{"ja":"どうなる","en":"What can happen","ko":"어떤 일이 일어날 수 있을까요?","es":"¿Qué puede pasar?","fr":"Que peut-il se passer ?","zht":"可能會發生什麼情況","pt":"O que pode acontecer","de":"Was kann passieren?","it":"Cosa può succedere"},"cautAct":{"ja":"どうすれば","en":"What to do","ko":"어떻게 해야 할까요?","es":"Qué hacer","fr":"Que faire ?","zht":"該怎麼做","pt":"O que fazer","de":"Was ist zu tun?","it":"Cosa fare"},"askT":{"ja":"確認したいこと","en":"Questions to check","ko":"확인할 질문들","es":"Preguntas para comprobar","fr":"Points à vérifier","zht":"待確認的問題","pt":"Questões a serem verificadas","de":"Zu prüfende Fragen","it":"Domande da verificare"},"scaleT":{"ja":"量のものさし","en":"The dose scale","ko":"용량 척도","es":"La escala de dosis","fr":"L'échelle de dosage","zht":"劑量刻度","pt":"A escala de dosagem","de":"Die Dosierungsskala","it":"La scala delle dosi"},"pairMechLbl":{"ja":"重なる仕組み","en":"Why they overlap","ko":"왜 겹치는가","es":"¿Por qué se solapan?","fr":"Pourquoi se recoupent-ils ?","zht":"為什麼它們會重疊","pt":"Por que elas se sobrepõem","de":"Warum sie sich überschneiden","it":"Perché si sovrappongono"}});
+ Object.assign(UI, {"tabMap3d":{"ja":"構造式3Dマップ","en":"3D Structure Map","ko":"3D 구조식 맵","es":"Mapa 3D de estructuras","fr":"Carte 3D des structures","zh":"结构式3D地图","zht":"結構式3D地圖","pt":"Mapa 3D de estruturas","de":"3D-Strukturkarte","it":"Mappa 3D delle strutture"},"map3dBtn":{"ja":"構造式3Dマップで見る","en":"View in the 3D Structure Map","ko":"3D 구조식 맵에서 보기","es":"Ver en el mapa 3D de estructuras","fr":"Voir dans la carte 3D des structures","zh":"在结构式3D地图中查看","zht":"在結構式3D地圖中查看","pt":"Ver no mapa 3D de estruturas","de":"In der 3D-Strukturkarte ansehen","it":"Vedi nella mappa 3D delle strutture"},"libModeList":{"ja":"一覧","en":"List","ko":"목록","es":"Lista","fr":"Liste","zh":"列表","zht":"列表","pt":"Lista","de":"Liste","it":"Elenco"},"libModeStudy":{"ja":"学ぶ","en":"Study","ko":"학습","es":"Estudiar","fr":"Étudier","zh":"学习","zht":"學習","pt":"Estudar","de":"Lernen","it":"Studia"},"studyBack":{"ja":"成分一覧へ戻る","en":"Back to the ingredient list","ko":"성분 목록으로 돌아가기","es":"Volver a la lista de ingredientes","fr":"Retour à la liste des ingrédients","zh":"返回成分列表","zht":"返回成分列表","pt":"Voltar à lista de ingredientes","de":"Zurück zur Zutatenliste","it":"Torna all'elenco degli ingredienti"}});
     function t(key){ var o = UI[key]; if(!o) return key; return o[LANG] || o.en || o.ja; }
 
     /* ================= SYMPTOMS ================= */
@@ -1983,6 +2085,11 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
       ING.forEach(function(g){
         mi.appendChild(chip(L(g.name), state.mixIng.has(g.id), function(){
           state.mixIng.has(g.id) ? state.mixIng.delete(g.id) : state.mixIng.add(g.id); buildChips();
+        }, true));
+      });
+      XING.forEach(function(x){
+        mi.appendChild(chip(xName(x), state.mixIng.has(x.id), function(){
+          state.mixIng.has(x.id) ? state.mixIng.delete(x.id) : state.mixIng.add(x.id); buildChips();
         }, true));
       });
       var mm = $("mixMedChips"); mm.innerHTML = "";
@@ -3110,6 +3217,7 @@ return out;
       h += '<div class="d-sec"><h3>'+esc(t("srcT"))+'</h3><p>'+esc(L(g.src))+'</p><p class="src" style="margin:0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
       h += '<p class="src" style="text-align:center;margin-top:14px">'+esc(t("signLine"))+'</p>';
+      if (window.__MAP3D_IDS__ && window.__MAP3D_IDS__[g.id]) h += '<div style="text-align:center;margin-top:14px"><button type="button" class="btn" data-map3d="' + g.id + '">' + esc(t("map3dBtn")) + '</button></div>';
       $("detailBody").innerHTML = h;
       __rptMed(g.id, L(g.name));
       foldSections($("detailBody"));
@@ -3298,6 +3406,7 @@ return out;
         + '<p class="src" style="margin:6px 0 0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
       h += '<p class="src" style="text-align:center;margin-top:14px">'+esc(t("signLine"))+'</p>';
+      if (window.__MAP3D_IDS__ && window.__MAP3D_IDS__[x.id]) h += '<div style="text-align:center;margin-top:14px"><button type="button" class="btn" data-map3d="' + x.id + '">' + esc(t("map3dBtn")) + '</button></div>';
       $("detailBody").innerHTML = h;
       __rptMed(x.id, xName(x));
       foldSections($("detailBody"));
@@ -3322,7 +3431,8 @@ return out;
       var nodes = [];
       var ingSet = new Set(state.mixIng);
       state.myMeds.forEach(function(id){ ingSet.add(id); });
-      ingSet.forEach(function(id){ var g = ingById(id); if(g) nodes.push({key:"ing:"+id, id:id, label:L(g.name), kind:"ing"}); });
+      ingSet.forEach(function(id){ var g = ingById(id); if(g) nodes.push({key:"ing:"+id, id:id, label:L(g.name), kind:"ing"});
+        else { var x = xById(id); if(x) nodes.push({key:"ing:"+id, id:id, label:xName(x), kind:"ing"}); } });
       state.mixMed.forEach(function(id){ nodes.push({key:"med:"+id, id:id, label:shortMed(id), kind:"med"}); });
       return {nodes:nodes, ingSet:ingSet};
     }
@@ -3331,7 +3441,8 @@ return out;
       var findings = [];
       var effMix = expandMeds(state.mixMed);
       sel.ingSet.forEach(function(id){
-        var g = ingById(id); if(!g) return;
+        var g = ingById(id);
+        if(!g){ var xx = xById(id); if(xx && xx.inter) findings.push({lv:"warn", g:"", a:xName(xx), b:"", text:XS(xx.inter), ing:id, aKey:"ing:"+id, bKey:null}); return; }
         (g.rules||[]).forEach(function(r){
           if(r.t==="med" && effMix.has(r.id)){
             var bk = "med:"+r.id;
@@ -6727,5 +6838,97 @@ render45();
 
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+<script>
+/* 構造式3Dマップ: lazy boot + guide integration (tab consolidation) */
+(function(){
+  var booted = false, loading = false, waiters = [];
+  function loadScript(src, cb){
+    var s = document.createElement("script");
+    s.src = src; s.onload = function(){ cb(null); };
+    s.onerror = function(){ cb(new Error("load failed: " + src)); };
+    document.head.appendChild(s);
+  }
+  function bootMap3d(cb){
+    if (window.__MAP3D_APP__){ cb && cb(window.__MAP3D_APP__); return; }
+    waiters.push(cb || function(){});
+    if (loading) return;
+    loading = true;
+    try { if (window.__FAMOUS_BOOT__) window.__FAMOUS_BOOT__(); } catch (e) {}
+    loadScript("three-r128.min.js", function(e1){
+      if (e1){ loading = false; return; }
+      loadScript("map3d-data.js", function(e2){
+        if (e2){ loading = false; return; }
+        loadScript("map3d.js", function(e3){
+          loading = false; booted = true;
+          var app = window.__MAP3D_APP__;
+          var ws = waiters; waiters = [];
+          ws.forEach(function(f){ try { f(app); } catch (e) {} });
+        });
+      });
+    });
+  }
+  var tab = document.getElementById("tab-map3d");
+  if (tab) tab.addEventListener("click", function(){ bootMap3d(); }, true);
+  /* guide detail -> map (data-map3d buttons injected by openDetail/openXDetail) */
+  document.addEventListener("click", function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-map3d]") : null;
+    if (!b) return;
+    var id = b.getAttribute("data-map3d");
+    try { if (typeof closeDetail === "function") closeDetail(); } catch (e) {}
+    if (tab) tab.click();
+    bootMap3d(function(app){ if (app) app.openItem(id); });
+  });
+  /* language follow */
+  var ls = document.getElementById("langSel");
+  if (ls) ls.addEventListener("change", function(){
+    setTimeout(function(){ if (window.__MAP3D_APP__) window.__MAP3D_APP__.refresh(); }, 60);
+  });
+  /* library "study mode" switch (学習タブの統合) */
+  function showView(id){
+    document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === id); });
+    document.querySelectorAll(".tab").forEach(function(x){
+      x.setAttribute("aria-selected", x.getAttribute("data-view") === id ? "true" : "false");
+    });
+    window.scrollTo({ top: 0 });
+    try { if (typeof refresh === "function") refresh(); } catch (e) {}
+  }
+  var toStudy = document.getElementById("libModeStudy");
+  if (toStudy) toStudy.addEventListener("click", function(){
+    try { if (window.__FAMOUS_BOOT__) window.__FAMOUS_BOOT__(); } catch (e) {}
+    showView("view-study");
+    var a = document.getElementById("libModeList"), b2 = document.getElementById("libModeStudy");
+    if (a) a.classList.remove("on"); if (b2) b2.classList.add("on");
+  });
+  var toList = document.getElementById("libModeList");
+  if (toList) toList.addEventListener("click", function(){
+    showView("view-lib");
+    var a = document.getElementById("libModeList"), b2 = document.getElementById("libModeStudy");
+    if (a) a.classList.add("on"); if (b2) b2.classList.remove("on");
+  });
+  var back = document.getElementById("studyBack");
+  if (back) back.addEventListener("click", function(){
+    showView("view-lib");
+    var a = document.getElementById("libModeList"), b2 = document.getElementById("libModeStudy");
+    if (a) a.classList.add("on"); if (b2) b2.classList.remove("on");
+  });
+  /* quiz entry points used to switch via the (removed) study tab:
+     route them through the library's study-mode switch instead */
+  ['startFocusQuiz', 'startReviewQuiz'].forEach(function(name){
+    var orig = window[name];
+    if (typeof orig !== 'function') return;
+    window[name] = function(){
+      var b = document.getElementById('libModeStudy');
+      if (b) b.click();
+      return orig.apply(this, arguments);
+    };
+  });
+  /* keep the mode segment in sync when the library tab itself is clicked */
+  var tabLib = document.getElementById("tab-lib");
+  if (tabLib) tabLib.addEventListener("click", function(){
+    var a = document.getElementById("libModeList"), b2 = document.getElementById("libModeStudy");
+    if (a) a.classList.add("on"); if (b2) b2.classList.remove("on");
+  });
+})();
+</script>
 </body>
 </html>
