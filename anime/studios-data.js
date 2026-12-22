@@ -1,5 +1,5 @@
 // studios-data.js — ANIME 図鑑 スタジオ紹介データ（2026-12-22）
-// 現行110作品の studio 欄に現れる全167社のプロファイル。
+// 全442作品の studio 欄に現れる全545社のプロファイル。
 // name/view/hq は全10言語。founded/hq は裏取りできた範囲のみ（null = 未確認のため非表示）。
 // works は data.js の studio 欄からの機械抽出（作品ID）。key は studio 欄の表記そのもの（照合用）。
 window.ANIME_STUDIOS = [
@@ -58,7 +58,15 @@ window.ANIME_STUDIOS = [
    "w37",
    "w38",
    "w108",
-   "w109"
+   "w109",
+   "w131",
+   "w161",
+   "w252",
+   "w309",
+   "w311",
+   "w342",
+   "w374",
+   "w375"
   ]
  },
  {
@@ -112,7 +120,14 @@ window.ANIME_STUDIOS = [
    "w44",
    "w48",
    "w63",
-   "w78"
+   "w78",
+   "w116",
+   "w132",
+   "w221",
+   "w263",
+   "w310",
+   "w392",
+   "w400"
   ]
  },
  {
@@ -216,7 +231,18 @@ window.ANIME_STUDIOS = [
    "w80",
    "w96",
    "w97",
-   "w100"
+   "w100",
+   "w113",
+   "w118",
+   "w124",
+   "w134",
+   "w146",
+   "w149",
+   "w151",
+   "w162",
+   "w170",
+   "w205",
+   "w323"
   ]
  },
  {
@@ -265,7 +291,10 @@ window.ANIME_STUDIOS = [
    "w50",
    "w51",
    "w54",
-   "w69"
+   "w69",
+   "w133",
+   "w139",
+   "w272"
   ]
  },
  {
@@ -362,7 +391,8 @@ window.ANIME_STUDIOS = [
    "w99",
    "w103",
    "w104",
-   "w107"
+   "w107",
+   "w299"
   ]
  },
  {
@@ -410,7 +440,20 @@ window.ANIME_STUDIOS = [
    "w62",
    "w72",
    "w76",
-   "w102"
+   "w102",
+   "w156",
+   "w158",
+   "w190",
+   "w225",
+   "w233",
+   "w237",
+   "w250",
+   "w262",
+   "w270",
+   "w295",
+   "w366",
+   "w393",
+   "w408"
   ]
  },
  {
@@ -458,7 +501,20 @@ window.ANIME_STUDIOS = [
    "w41",
    "w61",
    "w62",
-   "w93"
+   "w93",
+   "w112",
+   "w153",
+   "w181",
+   "w192",
+   "w217",
+   "w235",
+   "w256",
+   "w261",
+   "w276",
+   "w298",
+   "w314",
+   "w362",
+   "w383"
   ]
  },
  {
@@ -506,7 +562,15 @@ window.ANIME_STUDIOS = [
    "w19",
    "w26",
    "w32",
-   "w39"
+   "w39",
+   "w160",
+   "w174",
+   "w309",
+   "w311",
+   "w355",
+   "w374",
+   "w375",
+   "w425"
   ]
  },
  {
@@ -601,7 +665,17 @@ window.ANIME_STUDIOS = [
   "works": [
    "w59",
    "w71",
-   "w77"
+   "w77",
+   "w129",
+   "w137",
+   "w145",
+   "w159",
+   "w160",
+   "w169",
+   "w171",
+   "w182",
+   "w189",
+   "w220"
   ]
  },
  {
@@ -648,7 +722,8 @@ window.ANIME_STUDIOS = [
   "works": [
    "w31",
    "w49",
-   "w85"
+   "w85",
+   "w112"
   ]
  },
  {
@@ -695,7 +770,18 @@ window.ANIME_STUDIOS = [
   "works": [
    "w34",
    "w53",
-   "w66"
+   "w66",
+   "w117",
+   "w164",
+   "w180",
+   "w194",
+   "w228",
+   "w255",
+   "w285",
+   "w293",
+   "w346",
+   "w394",
+   "w432"
   ]
  },
  {
@@ -789,7 +875,14 @@ window.ANIME_STUDIOS = [
   "works": [
    "w19",
    "w28",
-   "w40"
+   "w40",
+   "w119",
+   "w122",
+   "w157",
+   "w196",
+   "w372",
+   "w388",
+   "w402"
   ]
  },
  {
@@ -836,7 +929,8 @@ window.ANIME_STUDIOS = [
   "works": [
    "w55",
    "w57",
-   "w101"
+   "w101",
+   "w123"
   ]
  },
  {
@@ -929,7 +1023,15 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w42",
-   "w45"
+   "w45",
+   "w127",
+   "w175",
+   "w178",
+   "w219",
+   "w239",
+   "w274",
+   "w305",
+   "w396"
   ]
  },
  {
@@ -975,7 +1077,9 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w74",
-   "w75"
+   "w75",
+   "w232",
+   "w319"
   ]
  },
  {
@@ -1021,7 +1125,10 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w98",
-   "w106"
+   "w106",
+   "w126",
+   "w140",
+   "w383"
   ]
  },
  {
@@ -1113,7 +1220,10 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w33",
-   "w81"
+   "w81",
+   "w193",
+   "w317",
+   "w399"
   ]
  },
  {
@@ -1251,7 +1361,10 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w58",
-   "w67"
+   "w67",
+   "w141",
+   "w152",
+   "w199"
   ]
  },
  {
@@ -1297,7 +1410,17 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w62",
-   "w74"
+   "w74",
+   "w176",
+   "w181",
+   "w208",
+   "w250",
+   "w261",
+   "w276",
+   "w298",
+   "w314",
+   "w339",
+   "w403"
   ]
  },
  {
@@ -1478,7 +1601,12 @@ window.ANIME_STUDIOS = [
    "it": "Studio storico fondato nel 1973. Dopo aver operato a lungo come subappaltatore (occupandosi della fase di disegno) per opere di altre società, negli anni 2000 è passato a ricoprire il ruolo di appaltatore principale, distinguendosi per la maestria nel disegno di scene di vita quotidiana con “Monthly Shōjo Nozaki-kun” e “NEW GAME!”, per poi ottenere un grande successo con “[Oshino Ko]”. Dal punto di vista degli studi sull’animazione, il percorso di questa azienda, che è passata dal ruolo di subappaltatore a quello di committente, costituisce un esempio che illustra la gerarchia del settore e la sua fluidità."
   },
   "works": [
-   "w79"
+   "w79",
+   "w154",
+   "w165",
+   "w209",
+   "w240",
+   "w268"
   ]
  },
  {
@@ -1568,7 +1696,11 @@ window.ANIME_STUDIOS = [
    "it": "Fondato nel 2008 da Munehisa Ogasawara, originario di Bones. Ha ottenuto riconoscimenti internazionali grazie alla minuziosa rappresentazione del mondo di *Made in Abyss*. Pur essendo uno studio di piccole dimensioni, si contraddistingue per uno stile che punta sulla densità delle scenografie e del disegno; nell’ambito degli studi sull’animazione, può essere inserito nella tendenza, emersa a partire dagli anni 2010, che vede gli studi di piccole e medie dimensioni affermarsi non tanto per le dimensioni quanto per la densità."
   },
   "works": [
-   "w68"
+   "w68",
+   "w152",
+   "w236",
+   "w298",
+   "w352"
   ]
  },
  {
@@ -1658,7 +1790,13 @@ window.ANIME_STUDIOS = [
    "it": "Fondato nel 2000 nella prefettura di Toyama, è uno dei principali studi animati regionali. In un settore caratterizzato dalla concentrazione delle attività a Tokyo, ha continuato ad assumere personale locale e a formarlo, incorporando l’atmosfera del territorio nelle proprie opere, come “Hanasaku Iroha” e “SHIROBAKO”. Nel campo degli studi sull’animazione, viene spesso citato insieme alla Kyoto Animation come esempio delle possibilità offerte dalla decentralizzazione delle sedi di produzione."
   },
   "works": [
-   "w65"
+   "w65",
+   "w128",
+   "w166",
+   "w231",
+   "w345",
+   "w376",
+   "w434"
   ]
  },
  {
@@ -1703,7 +1841,8 @@ window.ANIME_STUDIOS = [
    "it": "Studio dalle origini insolite, fondato nel 1995 con capitali provenienti da una società di pachinko dell’Hokkaido. Ha promosso la fusione tra 3DCG e animazione disegnata a mano in opere come “Macross F”, a cui ha collaborato Masaharu Kawamori. Dal punto di vista degli studi sull’animazione, rappresenta un esempio di collaborazione tra capitali regionali e creativi di Tokyo nella fase iniziale dell’introduzione delle tecnologie digitali, a testimonianza della diversificazione degli ambienti di produzione."
   },
   "works": [
-   "w52"
+   "w52",
+   "w213"
   ]
  },
  {
@@ -1748,7 +1887,12 @@ window.ANIME_STUDIOS = [
    "it": "Fondata nel 2013 da Masaaki Yuasa e Choi Eun-young. Nota per lo stile di disegno libero che impiega strumenti digitali come Flash, ha dato vita a opere quali *La notte è breve, cammina, fanciulla*, *Non toccate il Club di Animazione!* e *Dandadan*. Si è dedicata sin dall’inizio a coproduzioni con piattaforme di streaming estere e, nell’ambito degli studi sull’animazione, è considerata un punto di incontro tra la tradizione giapponese del disegno animato e gli stili di produzione internazionali."
   },
   "works": [
-   "w82"
+   "w82",
+   "w207",
+   "w264",
+   "w298",
+   "w324",
+   "w347"
   ]
  },
  {
@@ -1793,7 +1937,9 @@ window.ANIME_STUDIOS = [
    "it": "Nel 2018, WHITE FOX ed EGG FIRM hanno fondato uno studio congiunto esclusivamente per l’adattamento animato di *Reincarnazione da disoccupato*. L’approccio di creare un’intera società per accompagnare a lungo termine un’unica opera originale è insolito e, dal punto di vista degli studi sull’animazione, viene interpretato come un esempio emblematico del cambiamento del settore, che sta passando da un approccio di “uso e getta per ogni singola opera” a uno di “sviluppo a lungo termine” nell’adattamento di opere originali di successo."
   },
   "works": [
-   "w73"
+   "w73",
+   "w353",
+   "w428"
   ]
  },
  {
@@ -1962,7 +2108,8 @@ window.ANIME_STUDIOS = [
    "it": "Studio fondato nel 1975 come società affiliata alla Tokyo Movie, specializzato quasi esclusivamente nell’animazione. Vantava animatori di prim’ordine, tra cui Yasuo Otsuka, formatosi con l’animazione della serie “Lupin III”, e aveva maturato esperienza anche in coproduzioni con l’estero. Nel campo degli studi sull’animazione, viene citato come parte della tradizione di un gruppo di artigiani valutati più per la “maestria nell’animazione” che per la regia."
   },
   "works": [
-   "w6"
+   "w6",
+   "w382"
   ]
  },
  {
@@ -2007,7 +2154,10 @@ window.ANIME_STUDIOS = [
    "it": "Fondata nel 1968 da Osamu Tezuka per la gestione dei diritti d’autore e la produzione delle sue opere. Distinguendosi da Mushi Pro, questa società si è dedicata alla tutela delle opere di Tezuka e si è occupata della produzione e della gestione degli anime di Tezuka, a cominciare da “Astro Boy”. Dal punto di vista degli studi sull’animazione, rappresenta il primo esempio di studio che porta il nome di un singolo autore ed è considerata un esempio concreto, all’interno del settore, del concetto secondo cui “l’opera è patrimonio dell’autore”."
   },
   "works": [
-   "w1"
+   "w1",
+   "w237",
+   "w343",
+   "w398"
   ]
  },
  {
@@ -2052,7 +2202,17 @@ window.ANIME_STUDIOS = [
    "it": "Nome attuale della società di produzione che raccoglie l’eredità della Tokyo Movie (fondata nel 1964). Da oltre mezzo secolo è una colonna portante dell’animazione televisiva giapponese, in particolare con la serie “Lupin III”. Talvolta questo nome attuale viene indicato nei titoli di coda come società di produzione delle opere precedenti, il che ne fa un esempio emblematico della storia stessa dell’industria dell’animazione giapponese, caratterizzata da ripetuti cambiamenti di denominazione e fusioni."
   },
   "works": [
-   "w6"
+   "w6",
+   "w227",
+   "w244",
+   "w290",
+   "w297",
+   "w306",
+   "w361",
+   "w363",
+   "w382",
+   "w413",
+   "w417"
   ]
  },
  {
@@ -2232,7 +2392,12 @@ window.ANIME_STUDIOS = [
    "it": "Fondata nel 2011 da Hiroyuki Imaishi, Masahiko Otsuka e altri dopo aver lasciato Gainax. Lo stile grafico esagerato e il senso di velocità di *Kill la Kill* hanno ereditato l’energia di Gainax, loro scuola di riferimento, elevandoli a simboli distintivi. Dal punto di vista degli studi sull’animazione, questa società segna l’ingresso nella terza generazione della genealogia degli studi nati dai fan, oltre ad aver aperto la strada a metodi che consentono un contatto diretto con i fan, come il crowdfunding."
   },
   "works": [
-   "w64"
+   "w64",
+   "w185",
+   "w258",
+   "w298",
+   "w315",
+   "w384"
   ]
  },
  {
@@ -2291,7 +2456,40 @@ window.ANIME_STUDIOS = [
    "w80",
    "w82",
    "w105",
-   "w107"
+   "w107",
+   "w119",
+   "w122",
+   "w127",
+   "w128",
+   "w129",
+   "w137",
+   "w145",
+   "w151",
+   "w156",
+   "w159",
+   "w161",
+   "w171",
+   "w176",
+   "w177",
+   "w184",
+   "w186",
+   "w189",
+   "w202",
+   "w204",
+   "w207",
+   "w208",
+   "w220",
+   "w225",
+   "w232",
+   "w246",
+   "w273",
+   "w301",
+   "w319",
+   "w329",
+   "w370",
+   "w394",
+   "w428",
+   "w434"
   ]
  },
  {
@@ -2346,7 +2544,24 @@ window.ANIME_STUDIOS = [
    "w103",
    "w104",
    "w105",
-   "w107"
+   "w107",
+   "w153",
+   "w175",
+   "w185",
+   "w202",
+   "w206",
+   "w244",
+   "w253",
+   "w258",
+   "w261",
+   "w262",
+   "w275",
+   "w276",
+   "w324",
+   "w353",
+   "w382",
+   "w383",
+   "w391"
   ]
  },
  {
@@ -2397,7 +2612,9 @@ window.ANIME_STUDIOS = [
    "w48",
    "w63",
    "w66",
-   "w93"
+   "w93",
+   "w132",
+   "w157"
   ]
  },
  {
@@ -2446,7 +2663,12 @@ window.ANIME_STUDIOS = [
    "w27",
    "w38",
    "w108",
-   "w109"
+   "w109",
+   "w112",
+   "w309",
+   "w311",
+   "w374",
+   "w375"
   ]
  },
  {
@@ -2494,7 +2716,41 @@ window.ANIME_STUDIOS = [
    "w51",
    "w55",
    "w64",
-   "w65"
+   "w65",
+   "w112",
+   "w128",
+   "w141",
+   "w151",
+   "w153",
+   "w175",
+   "w195",
+   "w205",
+   "w225",
+   "w246",
+   "w253",
+   "w258",
+   "w262",
+   "w273",
+   "w283",
+   "w300",
+   "w301",
+   "w304",
+   "w319",
+   "w321",
+   "w344",
+   "w346",
+   "w353",
+   "w356",
+   "w367",
+   "w381",
+   "w409",
+   "w425",
+   "w427",
+   "w428",
+   "w431",
+   "w434",
+   "w436",
+   "w439"
   ]
  },
  {
@@ -2542,7 +2798,26 @@ window.ANIME_STUDIOS = [
    "w51",
    "w54",
    "w62",
-   "w69"
+   "w69",
+   "w155",
+   "w167",
+   "w194",
+   "w248",
+   "w251",
+   "w272",
+   "w276",
+   "w288",
+   "w322",
+   "w343",
+   "w351",
+   "w353",
+   "w354",
+   "w380",
+   "w402",
+   "w409",
+   "w424",
+   "w429",
+   "w439"
   ]
  },
  {
@@ -2590,7 +2865,18 @@ window.ANIME_STUDIOS = [
    "w33",
    "w74",
    "w80",
-   "w82"
+   "w82",
+   "w178",
+   "w180",
+   "w255",
+   "w262",
+   "w268",
+   "w313",
+   "w317",
+   "w329",
+   "w369",
+   "w408",
+   "w427"
   ]
  },
  {
@@ -2637,7 +2923,10 @@ window.ANIME_STUDIOS = [
   "works": [
    "w103",
    "w104",
-   "w107"
+   "w107",
+   "w159",
+   "w200",
+   "w339"
   ]
  },
  {
@@ -2683,7 +2972,15 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w69",
-   "w77"
+   "w77",
+   "w186",
+   "w232",
+   "w272",
+   "w356",
+   "w364",
+   "w418",
+   "w429",
+   "w434"
   ]
  },
  {
@@ -2729,7 +3026,12 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w48",
-   "w109"
+   "w109",
+   "w137",
+   "w169",
+   "w196",
+   "w332",
+   "w372"
   ]
  },
  {
@@ -2775,7 +3077,17 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w66",
-   "w78"
+   "w78",
+   "w230",
+   "w325",
+   "w337",
+   "w344",
+   "w386",
+   "w392",
+   "w397",
+   "w399",
+   "w400",
+   "w432"
   ]
  },
  {
@@ -2867,7 +3179,17 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w67",
-   "w73"
+   "w73",
+   "w141",
+   "w152",
+   "w170",
+   "w178",
+   "w232",
+   "w239",
+   "w248",
+   "w283",
+   "w353",
+   "w441"
   ]
  },
  {
@@ -2959,7 +3281,29 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w46",
-   "w50"
+   "w50",
+   "w141",
+   "w169",
+   "w178",
+   "w210",
+   "w248",
+   "w260",
+   "w265",
+   "w268",
+   "w283",
+   "w285",
+   "w297",
+   "w299",
+   "w346",
+   "w349",
+   "w395",
+   "w418",
+   "w424",
+   "w425",
+   "w433",
+   "w435",
+   "w436",
+   "w441"
   ]
  },
  {
@@ -3051,7 +3395,8 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w60",
-   "w61"
+   "w61",
+   "w339"
   ]
  },
  {
@@ -3097,7 +3442,8 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w104",
-   "w107"
+   "w107",
+   "w339"
   ]
  },
  {
@@ -3143,7 +3489,14 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w47",
-   "w100"
+   "w100",
+   "w118",
+   "w134",
+   "w162",
+   "w229",
+   "w291",
+   "w360",
+   "w398"
   ]
  },
  {
@@ -3235,7 +3588,13 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w65",
-   "w100"
+   "w100",
+   "w138",
+   "w169",
+   "w178",
+   "w299",
+   "w339",
+   "w346"
   ]
  },
  {
@@ -3370,7 +3729,15 @@ window.ANIME_STUDIOS = [
    "it": "Società di produzione audiovisiva affiliata ad Avex, fondata nel 2014. Sviluppa in modo integrato la produzione di anime e la musica, partecipando anche a opere di grande successo degli ultimi anni come “Look Back”. Il fatto che una casa discografica sia al centro della produzione audiovisiva riflette l’attuale stato di avanzamento della fusione tra le canzoni degli anime e l’audiovisivo."
   },
   "works": [
-   "w110"
+   "w110",
+   "w196",
+   "w212",
+   "w224",
+   "w233",
+   "w313",
+   "w362",
+   "w364",
+   "w372"
   ]
  },
  {
@@ -3460,7 +3827,10 @@ window.ANIME_STUDIOS = [
    "it": "Azienda specializzata in giochi di carte e intrattenimento, fondata nel 2007. Ha registrato una rapida crescita grazie alla progettazione di strategie multimediali che integrano carte collezionabili, anime e concerti dal vivo. Partecipa inoltre a comitati di produzione di anime. Dal punto di vista degli studi sull’animazione, è un’azienda all’avanguardia in una forma relativamente nuova di strategia multimediale, che pone le immagini al servizio del prodotto “ludico” rappresentato dai giochi di carte."
   },
   "works": [
-   "w63"
+   "w63",
+   "w152",
+   "w283",
+   "w418"
   ]
  },
  {
@@ -3550,7 +3920,9 @@ window.ANIME_STUDIOS = [
    "it": "Azienda di videogiochi fondata nel 2011. Investe attivamente nell’adattamento in anime dei propri giochi, progettando strategie di scambio di pubblico tra videogiochi e anime. Dal punto di vista degli studi sull’animazione, è una delle aziende che meglio rappresentano la struttura emersa a partire dagli anni 2010, in cui gli ingenti profitti generati dai giochi per smartphone sono diventati una fonte di finanziamento per la produzione di anime."
   },
   "works": [
-   "w68"
+   "w68",
+   "w158",
+   "w233"
   ]
  },
  {
@@ -3640,7 +4012,15 @@ window.ANIME_STUDIOS = [
    "it": "Società che gestisce “d Anime Store”, il servizio di streaming di anime affiliato a NTT Docomo. Il fatto che la piattaforma di streaming stessa partecipi al comitato di produzione delle opere rappresenta un grande cambiamento nel settore a partire dagli anni 2010. Negli studi sull’animazione, questo fenomeno è considerato il simbolo della transizione dello streaming da “canale di distribuzione” a “investitore”."
   },
   "works": [
-   "w65"
+   "w65",
+   "w260",
+   "w323",
+   "w360",
+   "w402",
+   "w419",
+   "w424",
+   "w426",
+   "w437"
   ]
  },
  {
@@ -3685,7 +4065,14 @@ window.ANIME_STUDIOS = [
    "it": "Società di progettazione e produzione di anime fondata nel 2015 dal produttore Nobuhiro Osawa. Ha partecipato anche alla fondazione dello Studio Bind, autore di *Reincarnation as an Unemployed*. Dal punto di vista degli studi sull’animazione, rappresenta un esempio delle recenti tendenze nella produzione, in cui un produttore indipendente fonda una società per pianificare lo sviluppo a lungo termine delle opere."
   },
   "works": [
-   "w73"
+   "w73",
+   "w137",
+   "w180",
+   "w198",
+   "w200",
+   "w255",
+   "w353",
+   "w428"
   ]
  },
  {
@@ -3730,7 +4117,12 @@ window.ANIME_STUDIOS = [
    "it": "Società di ideazione, produzione e distribuzione di anime fondata nel 2002. Si occupa di una vasta gamma di produzioni, tra cui CD drammatici e anime. È una delle aziende che ha contribuito ad avvicinare i contenuti audio dei doppiatori alle opere video, e costituisce un punto di riferimento per riflettere sul rapporto tra i media audio e gli anime."
   },
   "works": [
-   "w73"
+   "w73",
+   "w148",
+   "w152",
+   "w154",
+   "w205",
+   "w236"
   ]
  },
  {
@@ -3775,7 +4167,13 @@ window.ANIME_STUDIOS = [
    "it": "Società di ideazione e produzione di anime fondata nel 1997. È nota per il suo approccio alla realizzazione delle opere, guidato dai produttori, e ha partecipato alla produzione di numerose serie anime televisive. Dal punto di vista degli studi sull’animazione, rappresenta un esempio della struttura produttiva degli ultimi anni, in cui una “società di ideazione” – che non è né uno studio né un’emittente televisiva – costituisce il punto di partenza delle opere."
   },
   "works": [
-   "w102"
+   "w102",
+   "w117",
+   "w137",
+   "w168",
+   "w169",
+   "w229",
+   "w340"
   ]
  },
  {
@@ -3865,7 +4263,10 @@ window.ANIME_STUDIOS = [
    "it": "Società del Gruppo GREE specializzata nei contenuti. Rappresenta uno dei modi in cui un gruppo di società di videogiochi si è lanciato nella produzione di anime e nella gestione dei diritti, occupandosi dello sviluppo reciproco di contenuti audiovisivi e videogiochi. È considerata uno dei canali attraverso cui i capitali dell’era dei giochi per dispositivi mobili sono confluiti nel settore degli anime."
   },
   "works": [
-   "w73"
+   "w73",
+   "w407",
+   "w409",
+   "w429"
   ]
  },
  {
@@ -4270,7 +4671,8 @@ window.ANIME_STUDIOS = [
    "it": "Società nata dall’indipendenza della divisione audiovisiva e licenze di Shogakukan, è il predecessore dell’attuale Shogakukan-Shueisha Productions (ShoPro). Ha partecipato allo sviluppo iniziale di “Pokémon”. Il modello in cui una casa editrice possiede una società specializzata nell’adattamento audiovisivo e nella commercializzazione dei prodotti è una delle strutture fondamentali del settore dei personaggi in Giappone."
   },
   "works": [
-   "w33"
+   "w33",
+   "w118"
   ]
  },
  {
@@ -4315,7 +4717,8 @@ window.ANIME_STUDIOS = [
    "it": "Ha operato come società di distribuzione cinematografica del gruppo Hakuhodo DY, per poi cambiare denominazione in Hakuhodo DY Music & Pictures. Sebbene sia nota soprattutto per la distribuzione di film live-action, si è occupata anche della produzione e della distribuzione di opere d’animazione. Le sue origini come divisione di distribuzione di un gruppo pubblicitario evidenziano l’integrazione tra promozione e distribuzione."
   },
   "works": [
-   "w65"
+   "w65",
+   "w169"
   ]
  },
  {
@@ -4495,7 +4898,9 @@ window.ANIME_STUDIOS = [
    "it": "Abbreviazione di Tohoku Shinsha, società cinematografica fondata nel 1961. Nota per la distribuzione di film stranieri e la produzione cinematografica, figura tra i produttori di *La città incantata*. Il fatto che un’azienda storica dell’industria cinematografica sia coinvolta nella realizzazione di un grande film d’animazione dimostra quanto siano labili i confini tra cinema tradizionale e animazione."
   },
   "works": [
-   "w95"
+   "w95",
+   "w132",
+   "w310"
   ]
  },
  {
@@ -4540,7 +4945,10 @@ window.ANIME_STUDIOS = [
    "it": "Società di vendita e gestione dei diritti dei programmi della rete TV Tokyo. Si occupa della gestione dei diritti e della distribuzione di titoli come “Pokémon”. La presenza, all’interno del gruppo televisivo, di una società che svolge la funzione di “vendere e concedere in licenza i programmi” mette in luce il meccanismo che consente alle opere di generare profitti a lungo termine anche dopo la loro messa in onda."
   },
   "works": [
-   "w33"
+   "w33",
+   "w297",
+   "w351",
+   "w425"
   ]
  },
  {
@@ -4585,7 +4993,11 @@ window.ANIME_STUDIOS = [
    "it": "Nel 2011 è nato un consorzio simile a una holding, frutto dell’unione di studi quali Sanjigen, Leiden Film e Ous. Il modello in cui diversi studi di animazione in computer grafica collaborano per creare un sistema di produzione è stato oggetto di attenzione anche negli studi sull’animazione come strategia di sopravvivenza degli studi nell’era del digitale."
   },
   "works": [
-   "w64"
+   "w64",
+   "w258",
+   "w288",
+   "w329",
+   "w384"
   ]
  },
  {
@@ -4643,7 +5055,26 @@ window.ANIME_STUDIOS = [
    "w82",
    "w105",
    "w109",
-   "w110"
+   "w110",
+   "w119",
+   "w134",
+   "w138",
+   "w153",
+   "w175",
+   "w196",
+   "w215",
+   "w244",
+   "w317",
+   "w344",
+   "w363",
+   "w372",
+   "w382",
+   "w383",
+   "w388",
+   "w393",
+   "w417",
+   "w427",
+   "w440"
   ]
  },
  {
@@ -4750,7 +5181,45 @@ window.ANIME_STUDIOS = [
    "w96",
    "w103",
    "w104",
-   "w107"
+   "w107",
+   "w137",
+   "w141",
+   "w151",
+   "w154",
+   "w170",
+   "w174",
+   "w187",
+   "w195",
+   "w205",
+   "w212",
+   "w216",
+   "w232",
+   "w274",
+   "w275",
+   "w296",
+   "w300",
+   "w301",
+   "w304",
+   "w318",
+   "w321",
+   "w323",
+   "w324",
+   "w330",
+   "w346",
+   "w351",
+   "w352",
+   "w361",
+   "w368",
+   "w381",
+   "w384",
+   "w389",
+   "w390",
+   "w393",
+   "w394",
+   "w420",
+   "w422",
+   "w426",
+   "w428"
   ]
  },
  {
@@ -4799,7 +5268,41 @@ window.ANIME_STUDIOS = [
    "w55",
    "w62",
    "w88",
-   "w93"
+   "w93",
+   "w113",
+   "w157",
+   "w159",
+   "w200",
+   "w224",
+   "w230",
+   "w250",
+   "w256",
+   "w260",
+   "w276",
+   "w287",
+   "w288",
+   "w302",
+   "w309",
+   "w311",
+   "w323",
+   "w325",
+   "w337",
+   "w343",
+   "w345",
+   "w354",
+   "w357",
+   "w362",
+   "w364",
+   "w374",
+   "w375",
+   "w386",
+   "w387",
+   "w397",
+   "w398",
+   "w420",
+   "w430",
+   "w435",
+   "w442"
   ]
  },
  {
@@ -4847,7 +5350,8 @@ window.ANIME_STUDIOS = [
    "w46",
    "w50",
    "w96",
-   "w100"
+   "w100",
+   "w112"
   ]
  },
  {
@@ -4893,7 +5397,16 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w80",
-   "w81"
+   "w81",
+   "w178",
+   "w186",
+   "w251",
+   "w262",
+   "w268",
+   "w313",
+   "w329",
+   "w369",
+   "w408"
   ]
  },
  {
@@ -4939,7 +5452,20 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w42",
-   "w81"
+   "w81",
+   "w127",
+   "w129",
+   "w151",
+   "w184",
+   "w229",
+   "w283",
+   "w301",
+   "w319",
+   "w344",
+   "w352",
+   "w356",
+   "w367",
+   "w426"
   ]
  },
  {
@@ -4984,7 +5510,12 @@ window.ANIME_STUDIOS = [
    "it": "Casa editrice del gruppo Kadokawa, nata nel 2008 dalla fusione tra ASCII e MediaWorks. Con la collana di light novel “Dengeki Bunko”, è diventata una delle principali fonti di materiale originale per gli anime. Viene citata anche negli studi sugli anime come esempio di come le fusioni e le riorganizzazioni delle case editrici possano ridisegnare il panorama dell’offerta di materiale originale per gli anime."
   },
   "works": [
-   "w63"
+   "w63",
+   "w128",
+   "w137",
+   "w198",
+   "w260",
+   "w369"
   ]
  },
  {
@@ -5029,7 +5560,10 @@ window.ANIME_STUDIOS = [
    "it": "Casa editrice fondata nel 1950. Nota soprattutto per la rivista di fumetti a quattro vignette “Manga Time Kirara”, ha fornito come materiale originale per gli anime opere popolari del genere “seiyō” (che descrive la vita quotidiana in modo rilassato), quali “Is the Order a Rabbit?” e “Bocchi the Rock!”. È considerata un esempio significativo di come la linea editoriale di una rivista specializzata abbia contribuito a definire un intero genere."
   },
   "works": [
-   "w75"
+   "w75",
+   "w152",
+   "w210",
+   "w265"
   ]
  },
  {
@@ -5219,7 +5753,15 @@ window.ANIME_STUDIOS = [
    "w92",
    "w94",
    "w95",
-   "w100"
+   "w100",
+   "w134",
+   "w162",
+   "w230",
+   "w291",
+   "w337",
+   "w360",
+   "w398",
+   "w408"
   ]
  },
  {
@@ -5273,7 +5815,27 @@ window.ANIME_STUDIOS = [
    "w37",
    "w59",
    "w61",
-   "w109"
+   "w109",
+   "w156",
+   "w159",
+   "w171",
+   "w176",
+   "w177",
+   "w184",
+   "w202",
+   "w208",
+   "w220",
+   "w225",
+   "w239",
+   "w246",
+   "w253",
+   "w258",
+   "w261",
+   "w273",
+   "w275",
+   "w324",
+   "w329",
+   "w361"
   ]
  },
  {
@@ -5327,7 +5889,30 @@ window.ANIME_STUDIOS = [
    "w72",
    "w78",
    "w82",
-   "w88"
+   "w88",
+   "w127",
+   "w128",
+   "w132",
+   "w153",
+   "w224",
+   "w229",
+   "w251",
+   "w288",
+   "w291",
+   "w299",
+   "w302",
+   "w357",
+   "w362",
+   "w363",
+   "w369",
+   "w372",
+   "w388",
+   "w395",
+   "w399",
+   "w423",
+   "w427",
+   "w432",
+   "w440"
   ]
  },
  {
@@ -5377,7 +5962,18 @@ window.ANIME_STUDIOS = [
    "w44",
    "w49",
    "w66",
-   "w74"
+   "w74",
+   "w112",
+   "w119",
+   "w122",
+   "w154",
+   "w196",
+   "w268",
+   "w287",
+   "w372",
+   "w386",
+   "w391",
+   "w417"
   ]
  },
  {
@@ -5423,7 +6019,33 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w67",
-   "w68"
+   "w68",
+   "w152",
+   "w154",
+   "w170",
+   "w187",
+   "w195",
+   "w205",
+   "w210",
+   "w216",
+   "w236",
+   "w265",
+   "w268",
+   "w283",
+   "w288",
+   "w296",
+   "w300",
+   "w304",
+   "w318",
+   "w323",
+   "w330",
+   "w351",
+   "w353",
+   "w381",
+   "w390",
+   "w422",
+   "w426",
+   "w428"
   ]
  },
  {
@@ -5469,7 +6091,36 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w73",
-   "w77"
+   "w77",
+   "w141",
+   "w189",
+   "w210",
+   "w230",
+   "w232",
+   "w262",
+   "w265",
+   "w283",
+   "w319",
+   "w321",
+   "w337",
+   "w343",
+   "w346",
+   "w353",
+   "w354",
+   "w361",
+   "w380",
+   "w381",
+   "w390",
+   "w394",
+   "w395",
+   "w399",
+   "w402",
+   "w424",
+   "w428",
+   "w431",
+   "w432",
+   "w434",
+   "w441"
   ]
  },
  {
@@ -5515,7 +6166,14 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w51",
-   "w54"
+   "w54",
+   "w211",
+   "w343",
+   "w354",
+   "w382",
+   "w387",
+   "w402",
+   "w436"
   ]
  },
  {
@@ -5561,7 +6219,10 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w25",
-   "w100"
+   "w100",
+   "w116",
+   "w129",
+   "w175"
   ]
  },
  {
@@ -5606,7 +6267,11 @@ window.ANIME_STUDIOS = [
    "it": "Emittente di Nagoya, affiliata alla rete TV Asahi, fondata nel 1961. È entrata nella storia dell’animazione come emittente che ha trasmesso *Mobile Suit Gundam* (1979). È raro che un’emittente locale diventi la produttrice di un successo nazionale, e nell’ambito degli studi sull’animazione questo caso è ricordato come un esempio del ruolo svolto dalle emittenti locali all’interno della struttura delle reti televisive."
   },
   "works": [
-   "w18"
+   "w18",
+   "w232",
+   "w313",
+   "w356",
+   "w434"
   ]
  },
  {
@@ -5696,7 +6361,9 @@ window.ANIME_STUDIOS = [
    "it": "L'emittente pubblica giapponese. Essendo finanziata dai canoni di ricezione, non è soggetta alle influenze degli sponsor e vanta una lunga tradizione nella trasmissione di anime a carattere educativo e culturale. Si tratta di un'emittente che seleziona le opere secondo criteri di valutazione distinti da quelli degli anime commerciali, e nell'ambito degli studi sull'animazione il ruolo svolto dall'emittente pubblica nella cultura dell'animazione è oggetto di discussione."
   },
   "works": [
-   "w15"
+   "w15",
+   "w113",
+   "w282"
   ]
  },
  {
@@ -5741,7 +6408,30 @@ window.ANIME_STUDIOS = [
    "it": "Emittente televisiva indipendente di Tokyo, fondata nel 1993. Essendo una delle principali emittenti di anime in seconda serata, ha dato spazio a numerose opere. La programmazione di queste emittenti, di dimensioni più ridotte rispetto alle emittenti principali, che ha trovato una via d’uscita negli anime, è stata uno dei fattori che hanno sostenuto il boom degli anime in seconda serata."
   },
   "works": [
-   "w67"
+   "w67",
+   "w141",
+   "w189",
+   "w215",
+   "w232",
+   "w243",
+   "w248",
+   "w291",
+   "w319",
+   "w346",
+   "w353",
+   "w361",
+   "w390",
+   "w394",
+   "w395",
+   "w399",
+   "w409",
+   "w418",
+   "w428",
+   "w430",
+   "w431",
+   "w434",
+   "w439",
+   "w442"
   ]
  },
  {
@@ -5786,7 +6476,10 @@ window.ANIME_STUDIOS = [
    "it": "Emittente televisiva fondata nel 1957 con il nome di Nippon Educational Television (NET). È nota per aver trasmesso anime di grande popolarità a livello nazionale, quali “Doraemon”, “Crayon Shin-chan” e “Sailor Moon”. La presenza di un’emittente con una fascia oraria dedicata ai bambini di lunga durata ha contribuito a trasformare gli anime in una cultura condivisa da tutte le generazioni."
   },
   "works": [
-   "w29"
+   "w29",
+   "w325",
+   "w420",
+   "w435"
   ]
  },
  {
@@ -5842,7 +6535,34 @@ window.ANIME_STUDIOS = [
    "w82",
    "w94",
    "w95",
-   "w109"
+   "w109",
+   "w119",
+   "w128",
+   "w153",
+   "w156",
+   "w159",
+   "w171",
+   "w175",
+   "w176",
+   "w177",
+   "w184",
+   "w202",
+   "w208",
+   "w220",
+   "w225",
+   "w235",
+   "w246",
+   "w250",
+   "w256",
+   "w273",
+   "w276",
+   "w287",
+   "w324",
+   "w329",
+   "w357",
+   "w397",
+   "w439",
+   "w440"
   ]
  },
  {
@@ -5891,7 +6611,16 @@ window.ANIME_STUDIOS = [
    "w71",
    "w103",
    "w104",
-   "w107"
+   "w107",
+   "w215",
+   "w224",
+   "w274",
+   "w313",
+   "w387",
+   "w388",
+   "w395",
+   "w399",
+   "w427"
   ]
  },
  {
@@ -5939,7 +6668,9 @@ window.ANIME_STUDIOS = [
    "w83",
    "w88",
    "w91",
-   "w92"
+   "w92",
+   "w248",
+   "w351"
   ]
  },
  {
@@ -6031,7 +6762,14 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w46",
-   "w68"
+   "w68",
+   "w195",
+   "w216",
+   "w236",
+   "w304",
+   "w321",
+   "w323",
+   "w367"
   ]
  },
  {
@@ -6077,7 +6815,12 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w18",
-   "w78"
+   "w78",
+   "w141",
+   "w210",
+   "w265",
+   "w346",
+   "w418"
   ]
  },
  {
@@ -6122,7 +6865,11 @@ window.ANIME_STUDIOS = [
    "it": "Agenzia pubblicitaria nata nel 2019 in seguito alla riorganizzazione di ADK. Si occupa di compravendita di spazi pubblicitari e marketing, ed è coinvolta anche nella struttura degli sponsor degli anime. Si tratta di un nuovo nome nella storia del settore, a dimostrazione del fatto che, nonostante la progressiva scissione delle agenzie pubblicitarie, il legame tra anime e pubblicità continua a sussistere."
   },
   "works": [
-   "w66"
+   "w66",
+   "w230",
+   "w337",
+   "w364",
+   "w386"
   ]
  },
  {
@@ -6167,7 +6914,11 @@ window.ANIME_STUDIOS = [
    "it": "Agenzia pubblicitaria nata nel 2003 dall’integrazione delle divisioni media di Hakuhodo, Daiko e Yomiuri Advertising. È coinvolta nella struttura di sponsorizzazione degli anime attraverso la compravendita di spazi pubblicitari televisivi. Rappresenta un esempio della struttura delle emittenti commerciali giapponesi, in cui la riorganizzazione delle agenzie pubblicitarie influisce direttamente sui flussi finanziari degli anime."
   },
   "works": [
-   "w48"
+   "w48",
+   "w239",
+   "w253",
+   "w258",
+   "w261"
   ]
  },
  {
@@ -6212,7 +6963,10 @@ window.ANIME_STUDIOS = [
    "it": "Agenzia pubblicitaria affiliata a TV Asahi, fondata nel 1978. Si occupa da tempo in particolare della progettazione di anime e della gestione dei diritti, ed è nota soprattutto per lo sviluppo della serie “Yu-Gi-Oh!”. Il fatto che un’agenzia pubblicitaria non si limiti a fungere da semplice intermediario, ma assuma il ruolo di titolare dei diritti, costituisce una caratteristica distintiva del settore dei personaggi in Giappone."
   },
   "works": [
-   "w31"
+   "w31",
+   "w243",
+   "w251",
+   "w260"
   ]
  },
  {
@@ -6259,7 +7013,14 @@ window.ANIME_STUDIOS = [
   "works": [
    "w63",
    "w66",
-   "w69"
+   "w69",
+   "w141",
+   "w157",
+   "w195",
+   "w286",
+   "w333",
+   "w337",
+   "w356"
   ]
  },
  {
@@ -6305,7 +7066,10 @@ window.ANIME_STUDIOS = [
   },
   "works": [
    "w40",
-   "w69"
+   "w69",
+   "w122",
+   "w148",
+   "w272"
   ]
  },
  {
@@ -6395,7 +7159,23 @@ window.ANIME_STUDIOS = [
    "it": "È stata fondata nel 2022 in seguito alla fusione delle attività musicali del Gruppo Bandai Namco. Comprende etichette discografiche come Lantis e si occupa della produzione di colonne sonore per anime e dell’organizzazione di concerti dal vivo. Dal punto di vista degli studi sugli anime, essa rappresenta il punto di arrivo che ha visto le canzoni degli anime (anison) evolversi in un enorme business musicale che comprende anche gli spettacoli dal vivo."
   },
   "works": [
-   "w66"
+   "w66",
+   "w141",
+   "w195",
+   "w230",
+   "w300",
+   "w325",
+   "w337",
+   "w344",
+   "w346",
+   "w352",
+   "w356",
+   "w386",
+   "w397",
+   "w418",
+   "w432",
+   "w433",
+   "w437"
   ]
  },
  {
@@ -6440,7 +7220,18 @@ window.ANIME_STUDIOS = [
    "it": "Casa discografica nata nel 1931 come divisione musicale della Kodansha. Si è occupata sin dagli esordi delle sigle degli anime e delle attività musicali dei doppiatori, gettando le basi per l’emergere di etichette specializzate in anime song. Dal punto di vista degli studi sugli anime, il fatto che una casa discografica sia entrata a far parte del settore della produzione degli anime permette di ripercorrere il processo attraverso il quale le sigle sono passate dall’essere un semplice “ornamento del programma” a diventare prodotti autonomi."
   },
   "works": [
-   "w10"
+   "w10",
+   "w260",
+   "w285",
+   "w287",
+   "w309",
+   "w311",
+   "w349",
+   "w367",
+   "w374",
+   "w375",
+   "w393",
+   "w425"
   ]
  },
  {
@@ -6530,7 +7321,8 @@ window.ANIME_STUDIOS = [
    "it": "Azienda di produzione e progettazione di confezioni affiliata a Sony Music. Partecipa alla realizzazione di opere anime dal punto di vista della produzione e del design di CD e supporti video. Il nome di questa azienda, che si occupa delle fasi di produzione del prodotto musicale in quanto “oggetto”, testimonia l’aspetto del settore musicale prima dell’avvento della distribuzione digitale."
   },
   "works": [
-   "w68"
+   "w68",
+   "w154"
   ]
  },
  {
@@ -6575,7 +7367,11 @@ window.ANIME_STUDIOS = [
    "it": "Azienda discografica fondata nel 1968 con il nome di CBS Sony. Grazie alla fornitura di sigle e artisti, ha instaurato un legame profondo con il mondo degli anime, diventando in seguito il fulcro del settore anime, di cui fa parte anche Aniplex. Il fatto che un colosso dell’industria musicale abbia fatto degli anime un pilastro della propria attività simboleggia la riorganizzazione dell’industria dell’intrattenimento giapponese."
   },
   "works": [
-   "w61"
+   "w61",
+   "w153",
+   "w175",
+   "w187",
+   "w202"
   ]
  },
  {
@@ -6620,7 +7416,8 @@ window.ANIME_STUDIOS = [
    "it": "Società discografica e di produzione video della Victor Japan. Da tempo è coinvolta sia nella realizzazione delle sigle degli anime che nella produzione di supporti video. Il fatto che una casa discografica partecipi alla produzione di anime riflette una caratteristica del settore giapponese, in cui i diritti musicali e quelli video vengono gestiti come un unico insieme."
   },
   "works": [
-   "w41"
+   "w41",
+   "w361"
   ]
  },
  {
@@ -6667,7 +7464,13 @@ window.ANIME_STUDIOS = [
   "works": [
    "w45",
    "w88",
-   "w109"
+   "w109",
+   "w253",
+   "w258",
+   "w309",
+   "w311",
+   "w374",
+   "w375"
   ]
  },
  {
@@ -6712,7 +7515,13 @@ window.ANIME_STUDIOS = [
    "it": "Fondata nel 2018, è una società del gruppo Bandai specializzata nel settore dei giocattoli e dei premi per adulti. Si occupa del settore degli hobby, come i Gunpla, e gestisce gli aspetti operativi relativi allo sviluppo dei prodotti legati alle serie anime. Da un punto di vista degli studi sull’animazione, si può osservare che la suddivisione del settore dei giocattoli tra quello “per bambini” e il “mercato dei collezionisti adulti” riflette l’invecchiamento della base di fan."
   },
   "works": [
-   "w66"
+   "w66",
+   "w230",
+   "w253",
+   "w258",
+   "w325",
+   "w337",
+   "w368"
   ]
  },
  {
@@ -6757,7 +7566,8 @@ window.ANIME_STUDIOS = [
    "it": "Azienda produttrice di giocattoli e premi (omaggi delle sale giochi) fondata nel 1977. Attraverso i premi raffiguranti personaggi degli anime, ha creato innumerevoli punti di contatto tra le opere e la vita quotidiana. Attualmente è stata integrata in Bandai Spirits. Dal punto di vista degli studi sugli anime, è degno di nota il fatto che questi prodotti, economici e disponibili in grandi quantità, abbiano ampliato la base della cultura dei fan."
   },
   "works": [
-   "w66"
+   "w66",
+   "w157"
   ]
  },
  {
@@ -6802,7 +7612,11 @@ window.ANIME_STUDIOS = [
    "it": "Produttore di figurine fondato nel 2001. Noto per la serie “Nendoroid”, ha definito lo standard per la rappresentazione tridimensionale dei personaggi degli anime. Partecipa ai comitati di produzione, contribuendo così anche alla realizzazione delle opere stesse. Dal punto di vista degli studi sugli anime, questa azienda incarna l’attuale struttura del settore, in cui i produttori di merchandising non sono semplici destinatari di un utilizzo secondario, ma hanno un ruolo attivo fin dalla fase di progettazione delle opere."
   },
   "works": [
-   "w66"
+   "w66",
+   "w215",
+   "w236",
+   "w384",
+   "w436"
   ]
  },
  {
@@ -6937,7 +7751,9 @@ window.ANIME_STUDIOS = [
    "it": "Una società di investimento che figura tra i membri del comitato di produzione di “Re: Zero – Life in Another World”. La partecipazione di finanziatori alla produzione di anime riflette un aspetto dell’attuale struttura produttiva, in cui le opere vengono trattate come oggetti di investimento."
   },
   "works": [
-   "w68"
+   "w68",
+   "w187",
+   "w220"
   ]
  },
  {
@@ -6982,7 +7798,14 @@ window.ANIME_STUDIOS = [
    "it": "Società holding del gruppo Kyogaku, produttore di pachinko. Attraverso collaborazioni tra modelli di pachinko e opere anime, talvolta figura tra i membri del comitato di produzione degli anime. Dal punto di vista degli studi sull’anime, si tratta di un esempio che difficilmente viene alla luce, ma che evidenzia il legame finanziario tra l’enorme industria dell’intrattenimento del pachinko e quella degli anime."
   },
   "works": [
-   "w61"
+   "w61",
+   "w156",
+   "w159",
+   "w171",
+   "w176",
+   "w177",
+   "w184",
+   "w202"
   ]
  },
  {
@@ -7117,7 +7940,8 @@ window.ANIME_STUDIOS = [
    "it": "Società commerciale generale fondata nel 1919. Attraverso gli investimenti nel settore dei media e dei contenuti, il suo nome compare talvolta nei titoli di coda delle produzioni anime. Il fatto che un grande capitale proveniente da un settore così diverso come quello delle società commerciali entri nel flusso finanziario dell’animazione dimostra l’espansione dei confini di questo settore."
   },
   "works": [
-   "w88"
+   "w88",
+   "w262"
   ]
  },
  {
@@ -7355,7 +8179,8 @@ window.ANIME_STUDIOS = [
    "it": "Azienda che figura nei crediti di produzione di “Re: Zero – Life in Another World”. La composizione del comitato di produzione varia a seconda dell’opera e vede la partecipazione di aziende del settore audiovisivo. L’elenco stesso costituisce un documento che permette di ripercorrere l’organizzazione produttiva di ciascuna epoca."
   },
   "works": [
-   "w68"
+   "w68",
+   "w187"
   ]
  },
  {
@@ -7434,7 +8259,16 @@ window.ANIME_STUDIOS = [
    "it": "Azienda che figura nei crediti di produzione di “PSYCHO-PASS” (2012). Il comitato di produzione degli anime in seconda serata è composto da aziende di diversi settori, e questa società ne fa parte. La diversità stessa dei membri del comitato evidenzia una caratteristica del modello di produzione giapponese, basato sulla diversificazione del rischio."
   },
   "works": [
-   "w61"
+   "w61",
+   "w251",
+   "w313",
+   "w343",
+   "w364",
+   "w380",
+   "w395",
+   "w399",
+   "w402",
+   "w419"
   ]
  },
  {
@@ -7513,7 +8347,9 @@ window.ANIME_STUDIOS = [
    "it": "Azienda che si occupa della post-produzione video (montaggio e rifinitura). I nomi delle aziende tecniche coinvolte nelle fasi finali della realizzazione di un’opera costituiscono un indizio per ripercorrere l’evoluzione del processo di produzione, dal formato cinematografico a quello digitale."
   },
   "works": [
-   "w96"
+   "w96",
+   "w157",
+   "w253"
   ]
  },
  {
@@ -7682,7 +8518,13259 @@ window.ANIME_STUDIOS = [
    "it": "Collettivo di creatori che affonda le sue origini in un circolo doujin (di produzione indipendente) fondato nel 1999 da Kinoko Nasu, Takashi Takeuchi e altri. “Fate/stay night” è nato come gioco doujin per poi diventare un franchise di enorme successo. Nell’ambito degli studi sull’animazione, la sua stessa traiettoria è oggetto di studio come esempio rappresentativo di opera “di origine doujin”, ovvero di un’opera nata al di fuori del circuito commerciale e balzata al centro dell’industria."
   },
   "works": [
-   "w60"
+   "w60",
+   "w189"
+  ]
+ },
+ {
+  "id": "crunchyroll",
+  "key": "Crunchyroll",
+  "kind": "producer",
+  "founded": 2006,
+  "hq": null,
+  "name": {
+   "ja": "Crunchyroll",
+   "en": "Crunchyroll",
+   "ko": "Crunchyroll",
+   "es": "Crunchyroll",
+   "fr": "Crunchyroll",
+   "zh": "Crunchyroll",
+   "zht": "Crunchyroll",
+   "pt": "Crunchyroll",
+   "de": "Crunchyroll",
+   "it": "Crunchyroll"
+  },
+  "view": {
+   "ja": "北米発のアニメ配信サービス。日本アニメの海外流通の中心となり、自社出資のオリジナル作品も手がける。アニメ学では、ファンの字幕文化を公式の流通へ取り込んだ経緯と合わせて、越境受容の制度化の例として論じられる。",
+   "en": "An anime streaming service born in North America, now central to Japanese anime's overseas distribution and a funder of originals. Anime studies discusses it — with its absorption of fan subtitling culture into official distribution — as the institutionalisation of cross-border reception.",
+   "ko": "북미에서 탄생한 애니메이션 스트리밍 서비스로, 현재 일본 애니메이션의 해외 유통의 중심이며 오리지널 작품에도 출자하고 있다. 애니메이션학에서는 팬 자막 문화를 공식 유통에 흡수한 경위와 함께, 국경을 넘는 수용의 제도화 사례로 논의된다.",
+   "es": "Un servicio de streaming de anime nacido en Norteamérica, hoy central en la distribución internacional del anime japonés y financiador de obras originales. Los estudios de anime lo analizan —junto con su absorción de la cultura de subtitulación de los fans en la distribución oficial— como la institucionalización de la recepción transfronteriza.",
+   "fr": "Un service de streaming d'anime né en Amérique du Nord, aujourd'hui central dans la distribution de l'anime japonais à l'étranger et financeur d'œuvres originales. Les études sur l'animation le considèrent — avec son absorption de la culture du sous-titrage par les fans dans la distribution officielle — comme l'institutionnalisation de la réception transfrontalière.",
+   "zh": "一家诞生于北美的动画流媒体服务，如今是日本动画海外发行的核心，也为原创作品提供资金。动画研究将其——连同它把粉丝字幕文化吸纳进官方发行的历程——视为跨境接受制度化的例子加以讨论。",
+   "zht": "一家誕生於北美的動畫串流服務，如今是日本動畫海外發行的核心，也為原創作品提供資金。動畫研究將其——連同它把粉絲字幕文化吸納進官方發行的歷程——視為跨境接受制度化的例子加以討論。",
+   "pt": "Um serviço de streaming de anime nascido na América do Norte, hoje central na distribuição internacional do anime japonês e financiador de obras originais. Os estudos de anime discutem-no — juntamente com a sua absorção da cultura de legendagem dos fãs na distribuição oficial — como a institucionalização da receção transfronteiriça.",
+   "de": "Ein in Nordamerika entstandener Anime-Streamingdienst, der heute im Zentrum des Auslandsvertriebs japanischer Anime steht und Originalwerke mitfinanziert. Die Animeforschung diskutiert ihn — zusammen mit seiner Aufnahme der Fan-Untertitelungskultur in den offiziellen Vertrieb — als Institutionalisierung der grenzüberschreitenden Rezeption.",
+   "it": "Un servizio di streaming di anime nato in Nord America, oggi centrale nella distribuzione estera degli anime giapponesi e finanziatore di opere originali. Gli studi sull'animazione lo discutono — insieme al suo assorbimento della cultura dei sottotitoli dei fan nella distribuzione ufficiale — come l'istituzionalizzazione della ricezione transfrontaliera."
+  },
+  "works": [
+   "w195",
+   "w236",
+   "w260",
+   "w270",
+   "w282",
+   "w284",
+   "w286",
+   "w297",
+   "w304",
+   "w325",
+   "w343",
+   "w345",
+   "w349",
+   "w354",
+   "w364",
+   "w367",
+   "w370",
+   "w380",
+   "w386",
+   "w391",
+   "w397",
+   "w422",
+   "w425",
+   "w430"
+  ]
+ },
+ {
+  "id": "bs-fuji",
+  "key": "BS Fuji",
+  "kind": "broadcaster",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "BS Fuji",
+   "en": "BS Fuji",
+   "ko": "BS Fuji",
+   "es": "BS Fuji",
+   "fr": "BS Fuji",
+   "zh": "BS Fuji",
+   "zht": "BS Fuji",
+   "pt": "BS Fuji",
+   "de": "BS Fuji",
+   "it": "BS Fuji"
+  },
+  "view": {
+   "ja": "本図鑑では『モブサイコ100』『キャロル＆チューズデイ』『7SEEDS』などの作品に放送局としてクレジットされている。",
+   "en": "In this atlas it is credited as a broadcaster on works such as Mob Psycho 100, CAROLE & TUESDAY, 7SEEDS.",
+   "ko": "이 도감에서는 Mob Psycho 100, CAROLE & TUESDAY, 7SEEDS 등의 작품에서 방송사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como emisora en obras como Mob Psycho 100, CAROLE & TUESDAY, 7SEEDS.",
+   "fr": "Dans cet atlas, il figure au générique en tant que diffuseur pour des œuvres telles que Mob Psycho 100, CAROLE & TUESDAY, 7SEEDS.",
+   "zh": "在本图鉴中，它在 Mob Psycho 100, CAROLE & TUESDAY, 7SEEDS 等作品中被列为广播公司。",
+   "zht": "在本圖鑑中，它在 Mob Psycho 100, CAROLE & TUESDAY, 7SEEDS 等作品中被列為廣播公司。",
+   "pt": "Neste atlas, é creditado como emissora em obras como Mob Psycho 100, CAROLE & TUESDAY, 7SEEDS.",
+   "de": "In diesem Atlas wird es als Sender bei Werken wie Mob Psycho 100, CAROLE & TUESDAY, 7SEEDS genannt.",
+   "it": "In questo atlante è accreditato come emittente in opere come Mob Psycho 100, CAROLE & TUESDAY, 7SEEDS."
+  },
+  "works": [
+   "w178",
+   "w239",
+   "w243",
+   "w248",
+   "w253",
+   "w258",
+   "w261",
+   "w275",
+   "w297",
+   "w409",
+   "w419",
+   "w425",
+   "w430",
+   "w437"
+  ]
+ },
+ {
+  "id": "bs-nippon-corporation",
+  "key": "BS Nippon Corporation",
+  "kind": "broadcaster",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "BS Nippon Corporation",
+   "en": "BS Nippon Corporation",
+   "ko": "BS Nippon Corporation",
+   "es": "BS Nippon Corporation",
+   "fr": "BS Nippon Corporation",
+   "zh": "BS Nippon Corporation",
+   "zht": "BS Nippon Corporation",
+   "pt": "BS Nippon Corporation",
+   "de": "BS Nippon Corporation",
+   "it": "BS Nippon Corporation"
+  },
+  "view": {
+   "ja": "本図鑑では『ようこそ実力至上主義の教室へ』『魔王様、リトライ!』『虚構推理』などの作品に放送局としてクレジットされている。",
+   "en": "In this atlas it is credited as a broadcaster on works such as Classroom of the Elite, Demon Lord, Retry!, In/Spectre.",
+   "ko": "이 도감에서는 Classroom of the Elite, Demon Lord, Retry!, In/Spectre 등의 작품에서 방송사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como emisora en obras como Classroom of the Elite, Demon Lord, Retry!, In/Spectre.",
+   "fr": "Dans cet atlas, il figure au générique en tant que diffuseur pour des œuvres telles que Classroom of the Elite, Demon Lord, Retry!, In/Spectre.",
+   "zh": "在本图鉴中，它在 Classroom of the Elite, Demon Lord, Retry!, In/Spectre 等作品中被列为广播公司。",
+   "zht": "在本圖鑑中，它在 Classroom of the Elite, Demon Lord, Retry!, In/Spectre 等作品中被列為廣播公司。",
+   "pt": "Neste atlas, é creditado como emissora em obras como Classroom of the Elite, Demon Lord, Retry!, In/Spectre.",
+   "de": "In diesem Atlas wird es als Sender bei Werken wie Classroom of the Elite, Demon Lord, Retry!, In/Spectre genannt.",
+   "it": "In questo atlante è accreditato come emittente in opere come Classroom of the Elite, Demon Lord, Retry!, In/Spectre."
+  },
+  "works": [
+   "w195",
+   "w248",
+   "w260",
+   "w291",
+   "w296",
+   "w318",
+   "w323",
+   "w360",
+   "w422",
+   "w433",
+   "w439"
+  ]
+ },
+ {
+  "id": "disney-television-animation",
+  "key": "Disney Television Animation",
+  "kind": "producer",
+  "founded": 1984,
+  "hq": null,
+  "name": {
+   "ja": "Disney Television Animation",
+   "en": "Disney Television Animation",
+   "ko": "Disney Television Animation",
+   "es": "Disney Television Animation",
+   "fr": "Disney Television Animation",
+   "zh": "Disney Television Animation",
+   "zht": "Disney Television Animation",
+   "pt": "Disney Television Animation",
+   "de": "Disney Television Animation",
+   "it": "Disney Television Animation"
+  },
+  "view": {
+   "ja": "ディズニーのテレビアニメ部門。1980年代の『ダックテイルズ』から現在まで、家族向けシリーズの文法を作り続けてきた。アニメ学では、アメリカのテレビアニメの産業構造の中心として論じられる。",
+   "en": "Disney's television animation division, shaping family-series grammar from the 1980s DuckTales to today; anime studies treats it as the centre of the American TV animation industry's structure.",
+   "ko": "디즈니의 텔레비전 애니메이션 부문으로, 1980년대의 DuckTales부터 오늘날까지 가족용 시리즈의 문법을 만들어 왔다. 애니메이션학에서는 미국 TV 애니메이션 산업 구조의 중심으로 다뤄진다.",
+   "es": "La división de animación televisiva de Disney, que ha dado forma a la gramática de las series familiares desde el DuckTales de los años 1980 hasta hoy; los estudios de anime la tratan como el centro de la estructura de la industria estadounidense de la animación televisiva.",
+   "fr": "La division d'animation télévisée de Disney, qui façonne la grammaire des séries familiales depuis le DuckTales des années 1980 jusqu'à aujourd'hui ; les études sur l'animation la considèrent comme le centre de la structure de l'industrie américaine de l'animation télévisée.",
+   "zh": "迪士尼的电视动画部门，从1980年代的 DuckTales 至今持续塑造着家庭系列剧的语法。动画研究将其视为美国电视动画产业结构的核心。",
+   "zht": "迪士尼的電視動畫部門，從1980年代的 DuckTales 至今持續塑造著家庭系列劇的語法。動畫研究將其視為美國電視動畫產業結構的核心。",
+   "pt": "A divisão de animação televisiva da Disney, que molda a gramática das séries familiares desde o DuckTales dos anos 1980 até hoje; os estudos de anime tratam-na como o centro da estrutura da indústria americana de animação televisiva.",
+   "de": "Disneys Fernsehanimationssparte, die von den 1980er-Jahren mit DuckTales bis heute die Grammatik von Familienserien prägt; die Animeforschung behandelt sie als Zentrum der Struktur der amerikanischen TV-Animationsindustrie.",
+   "it": "La divisione di animazione televisiva della Disney, che ha plasmato la grammatica delle serie per famiglie dal DuckTales degli anni Ottanta a oggi; gli studi sull'animazione la trattano come il centro della struttura dell'industria americana dell'animazione televisiva."
+  },
+  "works": [
+   "w121",
+   "w135",
+   "w163",
+   "w183",
+   "w191",
+   "w226",
+   "w241",
+   "w259",
+   "w277",
+   "w320",
+   "w341"
+  ]
+ },
+ {
+  "id": "netease-games",
+  "key": "NetEase Games",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "NetEase Games",
+   "en": "NetEase Games",
+   "ko": "NetEase Games",
+   "es": "NetEase Games",
+   "fr": "NetEase Games",
+   "zh": "NetEase Games",
+   "zht": "NetEase Games",
+   "pt": "NetEase Games",
+   "de": "NetEase Games",
+   "it": "NetEase Games"
+  },
+  "view": {
+   "ja": "本図鑑では『月が導く異世界道中』『ブラック★★ロックシューター DAWN FALL』『PLUTO』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as TSUKIMICHI -Moonlit Fantasy-, Black Rock Shooter: Dawn Fall, PLUTO.",
+   "ko": "이 도감에서는 TSUKIMICHI -Moonlit Fantasy-, Black Rock Shooter: Dawn Fall, PLUTO 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como TSUKIMICHI -Moonlit Fantasy-, Black Rock Shooter: Dawn Fall, PLUTO.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que TSUKIMICHI -Moonlit Fantasy-, Black Rock Shooter: Dawn Fall, PLUTO.",
+   "zh": "在本图鉴中，它在 TSUKIMICHI -Moonlit Fantasy-, Black Rock Shooter: Dawn Fall, PLUTO 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 TSUKIMICHI -Moonlit Fantasy-, Black Rock Shooter: Dawn Fall, PLUTO 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como TSUKIMICHI -Moonlit Fantasy-, Black Rock Shooter: Dawn Fall, PLUTO.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie TSUKIMICHI -Moonlit Fantasy-, Black Rock Shooter: Dawn Fall, PLUTO genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come TSUKIMICHI -Moonlit Fantasy-, Black Rock Shooter: Dawn Fall, PLUTO."
+  },
+  "works": [
+   "w291",
+   "w326",
+   "w340",
+   "w345",
+   "w356",
+   "w360",
+   "w362",
+   "w391",
+   "w399",
+   "w418",
+   "w430"
+  ]
+ },
+ {
+  "id": "sammy",
+  "key": "Sammy",
+  "kind": "sponsor",
+  "founded": 1975,
+  "hq": null,
+  "name": {
+   "ja": "Sammy",
+   "en": "Sammy",
+   "ko": "Sammy",
+   "es": "Sammy",
+   "fr": "Sammy",
+   "zh": "Sammy",
+   "zht": "Sammy",
+   "pt": "Sammy",
+   "de": "Sammy",
+   "it": "Sammy"
+  },
+  "view": {
+   "ja": "パチンコ・パチスロメーカーであり、アニメの製作出資にも関わる。遊技機と映像作品の連動は、日本のエンタメ産業の資金循環の一角をなす。",
+   "en": "A pachinko and pachislot maker also involved in anime production financing; the linkage between gaming machines and screen works forms one corner of Japan's entertainment funding cycle.",
+   "ko": "파칭코·파치슬롯 제조사로, 애니메이션 제작 출자에도 관여한다. 놀이 기기와 영상 작품의 연동은 일본 엔터테인먼트 산업의 자금 순환의 한 축을 이룬다.",
+   "es": "Un fabricante de pachinko y pachislot que también participa en la financiación de la producción de anime; el vínculo entre las máquinas de juego y las obras audiovisuales forma una parte del ciclo de financiación del entretenimiento japonés.",
+   "fr": "Un fabricant de pachinko et de pachislot également impliqué dans le financement de la production d'anime ; le lien entre machines de jeu et œuvres audiovisuelles forme un pan du cycle de financement du divertissement japonais.",
+   "zh": "一家 pachinko 和 pachislot 制造商，也参与动画制作投资。游艺机与影像作品的联动构成了日本娱乐产业资金循环的一环。",
+   "zht": "一家 pachinko 和 pachislot 製造商，也參與動畫製作投資。遊藝機與影像作品的聯動構成了日本娛樂產業資金循環的一環。",
+   "pt": "Um fabricante de pachinko e pachislot também envolvido no financiamento da produção de anime; a ligação entre máquinas de jogo e obras audiovisuais forma uma parte do ciclo de financiamento do entretenimento japonês.",
+   "de": "Ein Pachinko- und Pachislot-Hersteller, der auch an der Finanzierung von Anime-Produktionen beteiligt ist; die Verknüpfung von Spielautomaten und Bildschirmwerken bildet einen Teil des Finanzkreislaufs der japanischen Unterhaltungsindustrie.",
+   "it": "Un produttore di pachinko e pachislot coinvolto anche nel finanziamento della produzione di anime; il legame tra macchine da gioco e opere audiovisive forma una parte del ciclo di finanziamento dell'intrattenimento giapponese."
+  },
+  "works": [
+   "w174",
+   "w195",
+   "w215",
+   "w236",
+   "w288",
+   "w299",
+   "w321",
+   "w330",
+   "w357",
+   "w368",
+   "w422"
+  ]
+ },
+ {
+  "id": "netflix",
+  "key": "Netflix",
+  "kind": "producer",
+  "founded": 1997,
+  "hq": null,
+  "name": {
+   "ja": "Netflix",
+   "en": "Netflix",
+   "ko": "Netflix",
+   "es": "Netflix",
+   "fr": "Netflix",
+   "zh": "Netflix",
+   "zht": "Netflix",
+   "pt": "Netflix",
+   "de": "Netflix",
+   "it": "Netflix"
+  },
+  "view": {
+   "ja": "世界最大級の配信サービス。自社アニメの製作・出資にも踏み込み、日本のスタジオと組んだオリジナルアニメを世界同時配信する編成が、アニメの流通の前提を変えた。アニメ学では、テレビ放送の枠から外れた制作・公開の形を切り開いた担い手として論じられる。",
+   "en": "One of the world's largest streaming services, which also moved into producing and financing anime itself. Its pattern of world-simultaneous releases with Japanese studios changed the premises of anime distribution; anime studies discusses it as the agent that opened production and release forms outside the TV broadcast frame.",
+   "ko": "세계 최대급 스트리밍 서비스 중 하나로, 애니메이션 자체의 제작·출자에도 진출했다. 일본 스튜디오와 협력한 오리지널 애니메이션을 전 세계 동시 공개하는 편성이 애니메이션 유통의 전제를 바꿨다. 애니메이션학에서는 TV 방송의 틀을 벗어난 제작·공개 형태를 연 주체로 논의된다.",
+   "es": "Uno de los servicios de streaming más grandes del mundo, que también entró en la producción y financiación del anime en sí. Su patrón de estrenos mundiales simultáneos con estudios japoneses cambió las premisas de la distribución del anime; los estudios de anime lo discuten como el agente que abrió formas de producción y estreno fuera del marco de la emisión televisiva.",
+   "fr": "L'un des plus grands services de streaming au monde, qui s'est aussi lancé dans la production et le financement de l'anime lui-même. Son modèle de sorties mondiales simultanées avec des studios japonais a changé les prémisses de la distribution de l'anime ; les études sur l'animation le considèrent comme l'acteur qui a ouvert des formes de production et de diffusion hors du cadre de la diffusion télévisée.",
+   "zh": "全球最大的流媒体服务之一，也涉足动画本身的制作与投资。它与日本工作室合作、在全球同步发行原创动画的模式改变了动画发行的前提。动画研究将其视为开创了脱离电视播出框架的制作与发行形式的推动者加以讨论。",
+   "zht": "全球最大的串流服務之一，也涉足動畫本身的製作與投資。它與日本工作室合作、在全球同步發行原創動畫的模式改變了動畫發行的前提。動畫研究將其視為開創了脫離電視播出框架的製作與發行形式的推動者加以討論。",
+   "pt": "Um dos maiores serviços de streaming do mundo, que também entrou na produção e no financiamento do próprio anime. O seu padrão de lançamentos mundiais simultâneos com estúdios japoneses mudou as premissas da distribuição de anime; os estudos de anime discutem-no como o agente que abriu formas de produção e lançamento fora do quadro da emissão televisiva.",
+   "de": "Einer der größten Streamingdienste der Welt, der auch in die Produktion und Finanzierung von Anime selbst eingestiegen ist. Sein Muster weltweiter gleichzeitiger Veröffentlichungen mit japanischen Studios veränderte die Voraussetzungen des Anime-Vertriebs; die Animeforschung diskutiert ihn als den Akteur, der Produktions- und Veröffentlichungsformen außerhalb des TV-Senderahmens eröffnete.",
+   "it": "Uno dei più grandi servizi di streaming al mondo, entrato anche nella produzione e nel finanziamento degli anime stessi. Il suo modello di uscite mondiali simultanee con studi giapponesi ha cambiato le premesse della distribuzione degli anime; gli studi sull'animazione lo discutono come l'agente che ha aperto forme di produzione e pubblicazione al di fuori del quadro della trasmissione televisiva."
+  },
+  "works": [
+   "w217",
+   "w305",
+   "w315",
+   "w336",
+   "w347",
+   "w392",
+   "w396",
+   "w403",
+   "w405",
+   "w411"
+  ]
+ },
+ {
+  "id": "bit-grooove-promotion",
+  "key": "Bit grooove promotion",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Bit grooove promotion",
+   "en": "Bit grooove promotion",
+   "ko": "Bit grooove promotion",
+   "es": "Bit grooove promotion",
+   "fr": "Bit grooove promotion",
+   "zh": "Bit grooove promotion",
+   "zht": "Bit grooove promotion",
+   "pt": "Bit grooove promotion",
+   "de": "Bit grooove promotion",
+   "it": "Bit grooove promotion"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王城でおやすみ』『ブルーピリオド』『異世界薬局』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Sleepy Princess in the Demon Castle, Blue Period, Parallel World Pharmacy.",
+   "ko": "이 도감에서는 Sleepy Princess in the Demon Castle, Blue Period, Parallel World Pharmacy 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Sleepy Princess in the Demon Castle, Blue Period, Parallel World Pharmacy.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Sleepy Princess in the Demon Castle, Blue Period, Parallel World Pharmacy.",
+   "zh": "在本图鉴中，它在 Sleepy Princess in the Demon Castle, Blue Period, Parallel World Pharmacy 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Sleepy Princess in the Demon Castle, Blue Period, Parallel World Pharmacy 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Sleepy Princess in the Demon Castle, Blue Period, Parallel World Pharmacy.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Sleepy Princess in the Demon Castle, Blue Period, Parallel World Pharmacy genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Sleepy Princess in the Demon Castle, Blue Period, Parallel World Pharmacy."
+  },
+  "works": [
+   "w268",
+   "w302",
+   "w322",
+   "w351",
+   "w353",
+   "w358",
+   "w428",
+   "w430",
+   "w439"
+  ]
+ },
+ {
+  "id": "aqua-aris",
+  "key": "AQUA ARIS",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "AQUA ARIS",
+   "en": "AQUA ARIS",
+   "ko": "AQUA ARIS",
+   "es": "AQUA ARIS",
+   "fr": "AQUA ARIS",
+   "zh": "AQUA ARIS",
+   "zht": "AQUA ARIS",
+   "pt": "AQUA ARIS",
+   "de": "AQUA ARIS",
+   "it": "AQUA ARIS"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王様、リトライ!』『魔王城でおやすみ』『月が導く異世界道中』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Demon Lord, Retry!, Sleepy Princess in the Demon Castle, TSUKIMICHI -Moonlit Fantasy-.",
+   "ko": "이 도감에서는 Demon Lord, Retry!, Sleepy Princess in the Demon Castle, TSUKIMICHI -Moonlit Fantasy- 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Demon Lord, Retry!, Sleepy Princess in the Demon Castle, TSUKIMICHI -Moonlit Fantasy-.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Demon Lord, Retry!, Sleepy Princess in the Demon Castle, TSUKIMICHI -Moonlit Fantasy-.",
+   "zh": "在本图鉴中，它在 Demon Lord, Retry!, Sleepy Princess in the Demon Castle, TSUKIMICHI -Moonlit Fantasy- 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Demon Lord, Retry!, Sleepy Princess in the Demon Castle, TSUKIMICHI -Moonlit Fantasy- 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Demon Lord, Retry!, Sleepy Princess in the Demon Castle, TSUKIMICHI -Moonlit Fantasy-.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry!, Sleepy Princess in the Demon Castle, TSUKIMICHI -Moonlit Fantasy- genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Demon Lord, Retry!, Sleepy Princess in the Demon Castle, TSUKIMICHI -Moonlit Fantasy-."
+  },
+  "works": [
+   "w248",
+   "w268",
+   "w291",
+   "w395",
+   "w399",
+   "w423",
+   "w427",
+   "w430"
+  ]
+ },
+ {
+  "id": "lerche",
+  "key": "Lerche",
+  "kind": "studio",
+  "founded": 2011,
+  "hq": null,
+  "name": {
+   "ja": "Lerche",
+   "en": "Lerche",
+   "ko": "Lerche",
+   "es": "Lerche",
+   "fr": "Lerche",
+   "zh": "Lerche",
+   "zht": "Lerche",
+   "pt": "Lerche",
+   "de": "Lerche",
+   "it": "Lerche"
+  },
+  "view": {
+   "ja": "2011年設立のスタジオ。『暗殺教室』『彼方のアストラ』など、原作ものの丁寧なアニメ化に定評がある。",
+   "en": "A studio founded in 2011, valued for careful adaptations such as Assassination Classroom and Astra Lost in Space.",
+   "ko": "2011년에 설립된 스튜디오. Assassination Classroom과 Astra Lost in Space 등 원작을 정성껏 애니메이션화하는 것으로 정평이 나 있다.",
+   "es": "Un estudio fundado en 2011, valorado por adaptaciones cuidadosas como Assassination Classroom y Astra Lost in Space.",
+   "fr": "Un studio fondé en 2011, apprécié pour des adaptations soignées telles qu'Assassination Classroom et Astra Lost in Space.",
+   "zh": "一家成立于2011年的工作室，以 Assassination Classroom 和 Astra Lost in Space 等用心的改编作品而受到好评。",
+   "zht": "一家成立於2011年的工作室，以 Assassination Classroom 和 Astra Lost in Space 等用心的改編作品而受到好評。",
+   "pt": "Um estúdio fundado em 2011, valorizado por adaptações cuidadosas como Assassination Classroom e Astra Lost in Space.",
+   "de": "Ein 2011 gegründetes Studio, geschätzt für sorgfältige Adaptionen wie Assassination Classroom und Astra Lost in Space.",
+   "it": "Uno studio fondato nel 2011, apprezzato per adattamenti accurati come Assassination Classroom e Astra Lost in Space."
+  },
+  "works": [
+   "w168",
+   "w179",
+   "w184",
+   "w195",
+   "w198",
+   "w246",
+   "w247",
+   "w273"
+  ]
+ },
+ {
+  "id": "lucasfilm-ltd",
+  "key": "Lucasfilm Ltd.",
+  "kind": "producer",
+  "founded": 1971,
+  "hq": null,
+  "name": {
+   "ja": "Lucasfilm Ltd.",
+   "en": "Lucasfilm Ltd.",
+   "ko": "Lucasfilm Ltd.",
+   "es": "Lucasfilm Ltd.",
+   "fr": "Lucasfilm Ltd.",
+   "zh": "Lucasfilm Ltd.",
+   "zht": "Lucasfilm Ltd.",
+   "pt": "Lucasfilm Ltd.",
+   "de": "Lucasfilm Ltd.",
+   "it": "Lucasfilm Ltd."
+  },
+  "view": {
+   "ja": "ジョージ・ルーカスが創設した製作会社。『スター・ウォーズ』の世界を映画の外へ広げ、アニメーションシリーズもその重要な一部になった。アニメ学では、巨大な物語宇宙を複数メディアで維持する制作体制の原型として論じられる。",
+   "en": "The production company founded by George Lucas. It expanded Star Wars beyond film, with animated series as a major part; anime studies treats it as the prototype of a production system maintaining a vast story universe across media.",
+   "ko": "George Lucas가 설립한 제작사. Star Wars의 세계를 영화 밖으로 확장했으며, 애니메이션 시리즈도 그 중요한 일부가 되었다. 애니메이션학에서는 거대한 이야기 우주를 여러 미디어에 걸쳐 유지하는 제작 체제의 원형으로 논의된다.",
+   "es": "La productora fundada por George Lucas. Expandió el mundo de Star Wars más allá del cine, con las series animadas como parte importante; los estudios de anime la tratan como el prototipo de un sistema de producción que mantiene un vasto universo narrativo a través de varios medios.",
+   "fr": "La société de production fondée par George Lucas. Elle a étendu l'univers de Star Wars au-delà du cinéma, les séries animées en formant une part majeure ; les études sur l'animation la considèrent comme le prototype d'un système de production maintenant un vaste univers narratif à travers les médias.",
+   "zh": "由 George Lucas 创立的制作公司。它将 Star Wars 的世界扩展到电影之外，动画系列成为其中重要的一部分。动画研究将其视为在多种媒介间维持庞大故事宇宙的生产体制原型加以讨论。",
+   "zht": "由 George Lucas 創立的製作公司。它將 Star Wars 的世界擴展到電影之外，動畫系列成為其中重要的一部分。動畫研究將其視為在多種媒介間維持龐大故事宇宙的生產體制原型加以討論。",
+   "pt": "A produtora fundada por George Lucas. Expandiu Star Wars para além do cinema, com as séries animadas como parte importante; os estudos de anime tratam-na como o protótipo de um sistema de produção que mantém um vasto universo narrativo através de vários meios.",
+   "de": "Die von George Lucas gegründete Produktionsfirma. Sie erweiterte Star Wars über den Film hinaus, wobei Animationsserien ein wichtiger Teil wurden; die Animeforschung behandelt sie als Prototyp eines Produktionssystems, das ein riesiges Erzähluniversum über mehrere Medien hinweg aufrechterhält.",
+   "it": "La casa di produzione fondata da George Lucas. Ha espanso Star Wars oltre il cinema, con le serie animate come parte importante; gli studi sull'animazione la trattano come il prototipo di un sistema di produzione che mantiene un vasto universo narrativo attraverso i media."
+  },
+  "works": [
+   "w125",
+   "w147",
+   "w223",
+   "w289",
+   "w298",
+   "w334",
+   "w404",
+   "w438"
+  ]
+ },
+ {
+  "id": "8bit",
+  "key": "8bit",
+  "kind": "studio",
+  "founded": 2008,
+  "hq": null,
+  "name": {
+   "ja": "8bit",
+   "en": "8bit",
+   "ko": "8bit",
+   "es": "8bit",
+   "fr": "8bit",
+   "zh": "8bit",
+   "zht": "8bit",
+   "pt": "8bit",
+   "de": "8bit",
+   "it": "8bit"
+  },
+  "view": {
+   "ja": "『転生したらスライムだった件』『ブルーロック』を担うスタジオ。2008年設立で、人気原作の大作化を任される規模に成長した。",
+   "en": "The studio behind That Time I Got Reincarnated as a Slime and BLUE LOCK; founded in 2008, it grew to be entrusted with large-scale adaptations of popular sources.",
+   "ko": "That Time I Got Reincarnated as a Slime과 BLUE LOCK을 맡은 스튜디오. 2008년에 설립되어, 인기 원작의 대규모 애니메이션화를 맡을 규모로 성장했다.",
+   "es": "El estudio detrás de That Time I Got Reincarnated as a Slime y BLUE LOCK; fundado en 2008, creció hasta que se le confiaron adaptaciones a gran escala de obras populares.",
+   "fr": "Le studio derrière That Time I Got Reincarnated as a Slime et BLUE LOCK ; fondé en 2008, il a grandi jusqu'à se voir confier des adaptations à grande échelle d'œuvres populaires.",
+   "zh": "That Time I Got Reincarnated as a Slime 和 BLUE LOCK 背后的工作室；成立于2008年，已成长到能受托将热门原作进行大规模改编的规模。",
+   "zht": "That Time I Got Reincarnated as a Slime 和 BLUE LOCK 背後的工作室；成立於2008年，已成長到能受託將熱門原作進行大規模改編的規模。",
+   "pt": "O estúdio por trás de That Time I Got Reincarnated as a Slime e BLUE LOCK; fundado em 2008, cresceu até lhe serem confiadas adaptações em grande escala de obras populares.",
+   "de": "Das Studio hinter That Time I Got Reincarnated as a Slime und BLUE LOCK; 2008 gegründet, wuchs es so weit, dass ihm groß angelegte Adaptionen beliebter Vorlagen anvertraut wurden.",
+   "it": "Lo studio dietro That Time I Got Reincarnated as a Slime e BLUE LOCK; fondato nel 2008, è cresciuto fino a vedersi affidare adattamenti su larga scala di opere popolari."
+  },
+  "works": [
+   "w151",
+   "w204",
+   "w210",
+   "w230",
+   "w257",
+   "w325",
+   "w337"
+  ]
+ },
+ {
+  "id": "kansai-television",
+  "key": "Kansai Television",
+  "kind": "broadcaster",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Kansai Television",
+   "en": "Kansai Television",
+   "ko": "Kansai Television",
+   "es": "Kansai Television",
+   "fr": "Kansai Television",
+   "zh": "Kansai Television",
+   "zht": "Kansai Television",
+   "pt": "Kansai Television",
+   "de": "Kansai Television",
+   "it": "Kansai Television"
+  },
+  "view": {
+   "ja": "本図鑑では『すべてがFになる THE PERFECT INSIDER』『甲鉄城のカバネリ』『舟を編む』などの作品に放送局としてクレジットされている。",
+   "en": "In this atlas it is credited as a broadcaster on works such as The Perfect Insider, Kabaneri of the Iron Fortress, The Great Passage.",
+   "ko": "이 도감에서는 The Perfect Insider, Kabaneri of the Iron Fortress, The Great Passage 등의 작품에서 방송사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como emisora en obras como The Perfect Insider, Kabaneri of the Iron Fortress, The Great Passage.",
+   "fr": "Dans cet atlas, il figure au générique en tant que diffuseur pour des œuvres telles que The Perfect Insider, Kabaneri of the Iron Fortress, The Great Passage.",
+   "zh": "在本图鉴中，它在 The Perfect Insider, Kabaneri of the Iron Fortress, The Great Passage 等作品中被列为广播公司。",
+   "zht": "在本圖鑑中，它在 The Perfect Insider, Kabaneri of the Iron Fortress, The Great Passage 等作品中被列為廣播公司。",
+   "pt": "Neste atlas, é creditado como emissora em obras como The Perfect Insider, Kabaneri of the Iron Fortress, The Great Passage.",
+   "de": "In diesem Atlas wird es als Sender bei Werken wie The Perfect Insider, Kabaneri of the Iron Fortress, The Great Passage genannt.",
+   "it": "In questo atlante è accreditato come emittente in opere come The Perfect Insider, Kabaneri of the Iron Fortress, The Great Passage."
+  },
+  "works": [
+   "w171",
+   "w176",
+   "w177",
+   "w184",
+   "w202",
+   "w345",
+   "w426"
+  ]
+ },
+ {
+  "id": "nbcuniversal-entertainment-japan",
+  "key": "NBCUniversal Entertainment Japan",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "NBCUniversal Entertainment Japan",
+   "en": "NBCUniversal Entertainment Japan",
+   "ko": "NBCUniversal Entertainment Japan",
+   "es": "NBCUniversal Entertainment Japan",
+   "fr": "NBCUniversal Entertainment Japan",
+   "zh": "NBCUniversal Entertainment Japan",
+   "zht": "NBCUniversal Entertainment Japan",
+   "pt": "NBCUniversal Entertainment Japan",
+   "de": "NBCUniversal Entertainment Japan",
+   "it": "NBCUniversal Entertainment Japan"
+  },
+  "view": {
+   "ja": "本図鑑では『ご注文はうさぎですか？』『キノの旅 -the Beautiful World- the Animated Series』『ゴールデンカムイ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Is the Order a Rabbit?, Kino's Journey -the Beautiful World- the Animated Series, Golden Kamuy.",
+   "ko": "이 도감에서는 Is the Order a Rabbit?, Kino's Journey -the Beautiful World- the Animated Series, Golden Kamuy 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Is the Order a Rabbit?, Kino's Journey -the Beautiful World- the Animated Series, Golden Kamuy.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Is the Order a Rabbit?, Kino's Journey -the Beautiful World- the Animated Series, Golden Kamuy.",
+   "zh": "在本图鉴中，它在 Is the Order a Rabbit?, Kino's Journey -the Beautiful World- the Animated Series, Golden Kamuy 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Is the Order a Rabbit?, Kino's Journey -the Beautiful World- the Animated Series, Golden Kamuy 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Is the Order a Rabbit?, Kino's Journey -the Beautiful World- the Animated Series, Golden Kamuy.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Is the Order a Rabbit?, Kino's Journey -the Beautiful World- the Animated Series, Golden Kamuy genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Is the Order a Rabbit?, Kino's Journey -the Beautiful World- the Animated Series, Golden Kamuy."
+  },
+  "works": [
+   "w152",
+   "w198",
+   "w215",
+   "w224",
+   "w362",
+   "w388",
+   "w442"
+  ]
+ },
+ {
+  "id": "nippon-columbia",
+  "key": "Nippon Columbia",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Nippon Columbia",
+   "en": "Nippon Columbia",
+   "ko": "Nippon Columbia",
+   "es": "Nippon Columbia",
+   "fr": "Nippon Columbia",
+   "zh": "Nippon Columbia",
+   "zht": "Nippon Columbia",
+   "pt": "Nippon Columbia",
+   "de": "Nippon Columbia",
+   "it": "Nippon Columbia"
+  },
+  "view": {
+   "ja": "本図鑑では『この素晴らしい世界に祝福を！』『ヒナまつり』『盾の勇者の成り上がり』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as KONOSUBA - God's blessing on this wonderful world!, Hinamatsuri, The Rising of the Shield Hero.",
+   "ko": "이 도감에서는 KONOSUBA - God's blessing on this wonderful world!, Hinamatsuri, The Rising of the Shield Hero 등의 작품에서 음악 레이블 / 음악 제작사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como sello musical / empresa de producción musical en obras como KONOSUBA - God's blessing on this wonderful world!, Hinamatsuri, The Rising of the Shield Hero.",
+   "fr": "Dans cet atlas, il figure au générique en tant que label musical / société de production musicale pour des œuvres telles que KONOSUBA - God's blessing on this wonderful world!, Hinamatsuri, The Rising of the Shield Hero.",
+   "zh": "在本图鉴中，它在 KONOSUBA - God's blessing on this wonderful world!, Hinamatsuri, The Rising of the Shield Hero 等作品中被列为音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它在 KONOSUBA - God's blessing on this wonderful world!, Hinamatsuri, The Rising of the Shield Hero 等作品中被列為音樂廠牌/音樂製作公司。",
+   "pt": "Neste atlas, é creditado como selo musical / empresa de produção musical em obras como KONOSUBA - God's blessing on this wonderful world!, Hinamatsuri, The Rising of the Shield Hero.",
+   "de": "In diesem Atlas wird es als Musiklabel / Musikproduktionsunternehmen bei Werken wie KONOSUBA - God's blessing on this wonderful world!, Hinamatsuri, The Rising of the Shield Hero genannt.",
+   "it": "In questo atlante è accreditato come etichetta musicale / società di produzione musicale in opere come KONOSUBA - God's blessing on this wonderful world!, Hinamatsuri, The Rising of the Shield Hero."
+  },
+  "works": [
+   "w174",
+   "w216",
+   "w236",
+   "w283",
+   "w296",
+   "w297",
+   "w350"
+  ]
+ },
+ {
+  "id": "twin-engine",
+  "key": "Twin Engine",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Twin Engine",
+   "en": "Twin Engine",
+   "ko": "Twin Engine",
+   "es": "Twin Engine",
+   "fr": "Twin Engine",
+   "zh": "Twin Engine",
+   "zht": "Twin Engine",
+   "pt": "Twin Engine",
+   "de": "Twin Engine",
+   "it": "Twin Engine"
+  },
+  "view": {
+   "ja": "本図鑑では『刻刻』『ゴールデンカムイ』『どろろ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Kokkoku: Moment by Moment, Golden Kamuy, Dororo.",
+   "ko": "이 도감에서는 Kokkoku: Moment by Moment, Golden Kamuy, Dororo 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Kokkoku: Moment by Moment, Golden Kamuy, Dororo.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Kokkoku: Moment by Moment, Golden Kamuy, Dororo.",
+   "zh": "在本图鉴中，它在 Kokkoku: Moment by Moment, Golden Kamuy, Dororo 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Kokkoku: Moment by Moment, Golden Kamuy, Dororo 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Kokkoku: Moment by Moment, Golden Kamuy, Dororo.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Kokkoku: Moment by Moment, Golden Kamuy, Dororo genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Kokkoku: Moment by Moment, Golden Kamuy, Dororo."
+  },
+  "works": [
+   "w214",
+   "w215",
+   "w237",
+   "w250",
+   "w275",
+   "w338",
+   "w412"
+  ]
+ },
+ {
+  "id": "20th-century-fox-television",
+  "key": "20th Century Fox Television",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "20th Century Fox Television",
+   "en": "20th Century Fox Television",
+   "ko": "20th Century Fox Television",
+   "es": "20th Century Fox Television",
+   "fr": "20th Century Fox Television",
+   "zh": "20th Century Fox Television",
+   "zht": "20th Century Fox Television",
+   "pt": "20th Century Fox Television",
+   "de": "20th Century Fox Television",
+   "it": "20th Century Fox Television"
+  },
+  "view": {
+   "ja": "20th Century Fox Televisionは、本図鑑では『ザ・シンプソンズ』『フューチュラマ』『ファミリー・ガイ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "20th Century Fox Television is credited in this atlas as a production/distribution company on works such as The Simpsons, Futurama, Family Guy.",
+   "ko": "20th Century Fox Television은 본 도감에서 The Simpsons, Futurama, Family Guy 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "20th Century Fox Television figura en este atlas como empresa de producción/distribución en obras como The Simpsons, Futurama, Family Guy.",
+   "fr": "Dans cet atlas, 20th Century Fox Television figure au générique d'œuvres telles que The Simpsons, Futurama, Family Guy en tant que société de production/distribution.",
+   "zh": "在本图鉴中，20th Century Fox Television被列为The Simpsons, Futurama, Family Guy等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，20th Century Fox Television被列為The Simpsons, Futurama, Family Guy等作品的製作/發行公司。",
+   "pt": "20th Century Fox Television figura neste atlas como empresa de produção/distribuição em obras como The Simpsons, Futurama, Family Guy.",
+   "de": "20th Century Fox Television ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Simpsons, Futurama, Family Guy aufgeführt.",
+   "it": "In questo atlante, 20th Century Fox Television figura nei crediti come società di produzione/distribuzione per opere come The Simpsons, Futurama, Family Guy."
+  },
+  "works": [
+   "w111",
+   "w114",
+   "w115",
+   "w120",
+   "w130",
+   "w267"
+  ]
+ },
+ {
+  "id": "20th-television-animation",
+  "key": "20th Television Animation",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "20th Television Animation",
+   "en": "20th Television Animation",
+   "ko": "20th Television Animation",
+   "es": "20th Television Animation",
+   "fr": "20th Television Animation",
+   "zh": "20th Television Animation",
+   "zht": "20th Television Animation",
+   "pt": "20th Television Animation",
+   "de": "20th Television Animation",
+   "it": "20th Television Animation"
+  },
+  "view": {
+   "ja": "20th Television Animationは、本図鑑では『ザ・シンプソンズ』『フューチュラマ』『ファミリー・ガイ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "20th Television Animation is credited in this atlas as a production/distribution company on works such as The Simpsons, Futurama, Family Guy.",
+   "ko": "20th Television Animation은 본 도감에서 The Simpsons, Futurama, Family Guy 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "20th Television Animation figura en este atlas como empresa de producción/distribución en obras como The Simpsons, Futurama, Family Guy.",
+   "fr": "Dans cet atlas, 20th Television Animation figure au générique d'œuvres telles que The Simpsons, Futurama, Family Guy en tant que société de production/distribution.",
+   "zh": "在本图鉴中，20th Television Animation被列为The Simpsons, Futurama, Family Guy等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，20th Television Animation被列為The Simpsons, Futurama, Family Guy等作品的製作/發行公司。",
+   "pt": "20th Television Animation figura neste atlas como empresa de produção/distribuição em obras como The Simpsons, Futurama, Family Guy.",
+   "de": "20th Television Animation ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Simpsons, Futurama, Family Guy aufgeführt.",
+   "it": "In questo atlante, 20th Television Animation figura nei crediti come società di produzione/distribuzione per opere come The Simpsons, Futurama, Family Guy."
+  },
+  "works": [
+   "w111",
+   "w114",
+   "w115",
+   "w120",
+   "w130",
+   "w267"
+  ]
+ },
+ {
+  "id": "dmm-com",
+  "key": "DMM.com",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "DMM.com",
+   "en": "DMM.com",
+   "ko": "DMM.com",
+   "es": "DMM.com",
+   "fr": "DMM.com",
+   "zh": "DMM.com",
+   "zht": "DMM.com",
+   "pt": "DMM.com",
+   "de": "DMM.com",
+   "it": "DMM.com"
+  },
+  "view": {
+   "ja": "本図鑑では『月が導く異世界道中』『スプリガン』『スキップとローファー』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as TSUKIMICHI -Moonlit Fantasy-, SPRIGGAN, Skip and Loafer.",
+   "ko": "이 도감에서는 TSUKIMICHI -Moonlit Fantasy-, SPRIGGAN, Skip and Loafer 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como TSUKIMICHI -Moonlit Fantasy-, SPRIGGAN, Skip and Loafer.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que TSUKIMICHI -Moonlit Fantasy-, SPRIGGAN, Skip and Loafer.",
+   "zh": "在本图鉴中，它在 TSUKIMICHI -Moonlit Fantasy-, SPRIGGAN, Skip and Loafer 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 TSUKIMICHI -Moonlit Fantasy-, SPRIGGAN, Skip and Loafer 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como TSUKIMICHI -Moonlit Fantasy-, SPRIGGAN, Skip and Loafer.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie TSUKIMICHI -Moonlit Fantasy-, SPRIGGAN, Skip and Loafer genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come TSUKIMICHI -Moonlit Fantasy-, SPRIGGAN, Skip and Loafer."
+  },
+  "works": [
+   "w291",
+   "w313",
+   "w345",
+   "w354",
+   "w376",
+   "w430"
+  ]
+ },
+ {
+  "id": "lucasfilm-animation",
+  "key": "Lucasfilm Animation",
+  "kind": "producer",
+  "founded": 2003,
+  "hq": null,
+  "name": {
+   "ja": "Lucasfilm Animation",
+   "en": "Lucasfilm Animation",
+   "ko": "Lucasfilm Animation",
+   "es": "Lucasfilm Animation",
+   "fr": "Lucasfilm Animation",
+   "zh": "Lucasfilm Animation",
+   "zht": "Lucasfilm Animation",
+   "pt": "Lucasfilm Animation",
+   "de": "Lucasfilm Animation",
+   "it": "Lucasfilm Animation"
+  },
+  "view": {
+   "ja": "ルーカスフィルムのアニメーション部門。『クローン・ウォーズ』以来、スター・ウォーズのアニメシリーズを担い、映画の世界の空白を埋める長編の物語を築いてきた。",
+   "en": "Lucasfilm's animation division. Since The Clone Wars it has carried the Star Wars animated series, building long-form stories in the films' gaps.",
+   "ko": "Lucasfilm의 애니메이션 부문. The Clone Wars 이후 Star Wars 애니메이션 시리즈를 맡아, 영화 세계의 빈틈을 메우는 장편 이야기를 쌓아 왔다.",
+   "es": "La división de animación de Lucasfilm. Desde The Clone Wars ha llevado las series animadas de Star Wars, construyendo historias de largo formato en los huecos de las películas.",
+   "fr": "La division d'animation de Lucasfilm. Depuis The Clone Wars, elle porte les séries animées Star Wars, construisant de longues histoires dans les interstices des films.",
+   "zh": "Lucasfilm 的动画部门。自 The Clone Wars 以来，它一直承担 Star Wars 动画系列，在电影的空白处构建长篇故事。",
+   "zht": "Lucasfilm 的動畫部門。自 The Clone Wars 以來，它一直承擔 Star Wars 動畫系列，在電影的空白處構建長篇故事。",
+   "pt": "A divisão de animação da Lucasfilm. Desde The Clone Wars tem levado as séries animadas de Star Wars, construindo histórias longas nas lacunas dos filmes.",
+   "de": "Lucasfilms Animationssparte. Seit The Clone Wars trägt sie die Star-Wars-Animationsserien und baut Langform-Geschichten in den Lücken der Filme auf.",
+   "it": "La divisione di animazione della Lucasfilm. Da The Clone Wars porta avanti le serie animate di Star Wars, costruendo storie di lungo formato negli spazi vuoti dei film."
+  },
+  "works": [
+   "w125",
+   "w147",
+   "w289",
+   "w334",
+   "w404",
+   "w438"
+  ]
+ },
+ {
+  "id": "overlap",
+  "key": "OVERLAP",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "OVERLAP",
+   "en": "OVERLAP",
+   "ko": "OVERLAP",
+   "es": "OVERLAP",
+   "fr": "OVERLAP",
+   "zh": "OVERLAP",
+   "zht": "OVERLAP",
+   "pt": "OVERLAP",
+   "de": "OVERLAP",
+   "it": "OVERLAP"
+  },
+  "view": {
+   "ja": "本図鑑では『現実主義勇者の王国再建記』『ハズレ枠の【状態異常スキル】で最強になった俺がすべてを蹂躙するまで』『最凶の支援職【話術士】である俺は世界最強クランを従える』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as How a Realist Hero Rebuilt the Kingdom, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells, The Most Notorious \"Talker\" Runs the World's Greatest Clan.",
+   "ko": "이 도감에서는 How a Realist Hero Rebuilt the Kingdom, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells, The Most Notorious \"Talker\" Runs the World's Greatest Clan 등의 작품에서 출판사 / 원작 측 회사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como editorial / empresa del lado de la obra original en obras como How a Realist Hero Rebuilt the Kingdom, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells, The Most Notorious \"Talker\" Runs the World's Greatest Clan.",
+   "fr": "Dans cet atlas, il figure au générique en tant que éditeur / société du côté de l'œuvre originale pour des œuvres telles que How a Realist Hero Rebuilt the Kingdom, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells, The Most Notorious \"Talker\" Runs the World's Greatest Clan.",
+   "zh": "在本图鉴中，它在 How a Realist Hero Rebuilt the Kingdom, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells, The Most Notorious \"Talker\" Runs the World's Greatest Clan 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 How a Realist Hero Rebuilt the Kingdom, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells, The Most Notorious \"Talker\" Runs the World's Greatest Clan 等作品中被列為出版社/原作方公司。",
+   "pt": "Neste atlas, é creditado como editora / empresa do lado da obra original em obras como How a Realist Hero Rebuilt the Kingdom, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells, The Most Notorious \"Talker\" Runs the World's Greatest Clan.",
+   "de": "In diesem Atlas wird es als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie How a Realist Hero Rebuilt the Kingdom, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells, The Most Notorious \"Talker\" Runs the World's Greatest Clan genannt.",
+   "it": "In questo atlante è accreditato come editore / società dal lato dell'opera originale in opere come How a Realist Hero Rebuilt the Kingdom, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells, The Most Notorious \"Talker\" Runs the World's Greatest Clan."
+  },
+  "works": [
+   "w285",
+   "w402",
+   "w407",
+   "w409",
+   "w429",
+   "w441"
+  ]
+ },
+ {
+  "id": "silver-link",
+  "key": "SILVER LINK.",
+  "kind": "producer",
+  "founded": 2007,
+  "hq": null,
+  "name": {
+   "ja": "SILVER LINK.",
+   "en": "SILVER LINK.",
+   "ko": "SILVER LINK.",
+   "es": "SILVER LINK.",
+   "fr": "SILVER LINK.",
+   "zh": "SILVER LINK.",
+   "zht": "SILVER LINK.",
+   "pt": "SILVER LINK.",
+   "de": "SILVER LINK.",
+   "it": "SILVER LINK."
+  },
+  "view": {
+   "ja": "2007年設立のスタジオ。ライトノベル原作のアニメ化を多く担い、シャフト出身の演出家・大沼心の作品でも知られる。",
+   "en": "A studio founded in 2007. It carries many light-novel adaptations and is known for works by Shaft-trained director Shin Ōnuma.",
+   "ko": "2007년에 설립된 스튜디오. 라이트노벨 원작의 애니메이션화를 많이 맡으며, Shaft 출신 감독 Shin Ōnuma의 작품으로도 알려져 있다.",
+   "es": "Un estudio fundado en 2007. Lleva muchas adaptaciones de novelas ligeras y es conocido por las obras del director Shin Ōnuma, formado en Shaft.",
+   "fr": "Un studio fondé en 2007. Il réalise de nombreuses adaptations de light novels et est connu pour les œuvres du réalisateur Shin Ōnuma, formé chez Shaft.",
+   "zh": "一家成立于2007年的工作室。它承担了许多轻小说改编作品，也以出身于 Shaft 的导演 Shin Ōnuma 的作品而闻名。",
+   "zht": "一家成立於2007年的工作室。它承擔了許多輕小說改編作品，也以出身於 Shaft 的導演 Shin Ōnuma 的作品而聞名。",
+   "pt": "Um estúdio fundado em 2007. Realiza muitas adaptações de light novels e é conhecido pelas obras do realizador Shin Ōnuma, formado na Shaft.",
+   "de": "Ein 2007 gegründetes Studio. Es realisiert viele Light-Novel-Adaptionen und ist für Werke des bei Shaft ausgebildeten Regisseurs Shin Ōnuma bekannt.",
+   "it": "Uno studio fondato nel 2007. Realizza molti adattamenti di light novel ed è noto per le opere del regista Shin Ōnuma, formatosi alla Shaft."
+  },
+  "works": [
+   "w148",
+   "w193",
+   "w212",
+   "w242",
+   "w304",
+   "w388"
+  ]
+ },
+ {
+  "id": "studio-mausu",
+  "key": "STUDIO MAUSU",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "STUDIO MAUSU",
+   "en": "STUDIO MAUSU",
+   "ko": "STUDIO MAUSU",
+   "es": "STUDIO MAUSU",
+   "fr": "STUDIO MAUSU",
+   "zh": "STUDIO MAUSU",
+   "zht": "STUDIO MAUSU",
+   "pt": "STUDIO MAUSU",
+   "de": "STUDIO MAUSU",
+   "it": "STUDIO MAUSU"
+  },
+  "view": {
+   "ja": "本図鑑では『犬とハサミは使いよう』『六花の勇者』『スライム倒して300年、知らないうちにレベルMAXになってました』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Dog & Scissors, Rokka: Braves of the Six Flowers, I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "ko": "이 도감에서는 Dog & Scissors, Rokka: Braves of the Six Flowers, I've Been Killing Slimes for 300 Years and Maxed Out My Level 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Dog & Scissors, Rokka: Braves of the Six Flowers, I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Dog & Scissors, Rokka: Braves of the Six Flowers, I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "zh": "在本图鉴中，它在 Dog & Scissors, Rokka: Braves of the Six Flowers, I've Been Killing Slimes for 300 Years and Maxed Out My Level 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Dog & Scissors, Rokka: Braves of the Six Flowers, I've Been Killing Slimes for 300 Years and Maxed Out My Level 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Dog & Scissors, Rokka: Braves of the Six Flowers, I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Dog & Scissors, Rokka: Braves of the Six Flowers, I've Been Killing Slimes for 300 Years and Maxed Out My Level genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Dog & Scissors, Rokka: Braves of the Six Flowers, I've Been Killing Slimes for 300 Years and Maxed Out My Level."
+  },
+  "works": [
+   "w142",
+   "w167",
+   "w283",
+   "w286",
+   "w288",
+   "w319"
+  ]
+ },
+ {
+  "id": "david-production",
+  "key": "david production",
+  "kind": "producer",
+  "founded": 2007,
+  "hq": null,
+  "name": {
+   "ja": "david production",
+   "en": "david production",
+   "ko": "david production",
+   "es": "david production",
+   "fr": "david production",
+   "zh": "david production",
+   "zht": "david production",
+   "pt": "david production",
+   "de": "david production",
+   "it": "david production"
+  },
+  "view": {
+   "ja": "『ジョジョの奇妙な冒険』のアニメ化で知られるスタジオ。原作の画風をアニメへ翻訳する力に定評があり、擬音の文字まで画面に取り込む大胆な翻案がトレードマークになった。",
+   "en": "The studio known for JoJo's Bizarre Adventure. Praised for translating source art styles into animation, its bold adaptations — even rendering onomatopoeia as on-screen text — became its trademark.",
+   "ko": "JoJo's Bizarre Adventure로 알려진 스튜디오. 원작의 화풍을 애니메이션으로 옮기는 힘으로 정평이 나 있으며, 의성어까지 화면 속 문자로 표현하는 대담한 각색이 트레이드마크가 되었다.",
+   "es": "El estudio conocido por JoJo's Bizarre Adventure. Elogiado por trasladar los estilos artísticos originales a la animación, sus audaces adaptaciones —incluso representando las onomatopeyas como texto en pantalla— se convirtieron en su sello.",
+   "fr": "Le studio connu pour JoJo's Bizarre Adventure. Loué pour sa capacité à transposer les styles graphiques originaux en animation, ses adaptations audacieuses — allant jusqu'à rendre les onomatopées en texte à l'écran — sont devenues sa marque de fabrique.",
+   "zh": "以 JoJo's Bizarre Adventure 闻名的工作室。它因将原作画风转化为动画的能力而受到赞誉，其大胆的改编——甚至把拟声词呈现为画面上的文字——已成为它的标志。",
+   "zht": "以 JoJo's Bizarre Adventure 聞名的工作室。它因將原作畫風轉化為動畫的能力而受到讚譽，其大膽的改編——甚至把擬聲詞呈現為畫面上的文字——已成為它的標誌。",
+   "pt": "O estúdio conhecido por JoJo's Bizarre Adventure. Elogiado por traduzir os estilos artísticos originais para a animação, as suas adaptações ousadas — chegando a representar onomatopeias como texto no ecrã — tornaram-se a sua marca.",
+   "de": "Das für JoJo's Bizarre Adventure bekannte Studio. Gelobt dafür, die Zeichenstile der Vorlagen in Animation zu übersetzen, wurden seine kühnen Adaptionen — bis hin zur Darstellung von Lautmalereien als Text im Bild — zu seinem Markenzeichen.",
+   "it": "Lo studio noto per JoJo's Bizarre Adventure. Lodato per la capacità di tradurre gli stili artistici originali in animazione, i suoi adattamenti audaci — fino a rendere le onomatopee come testo sullo schermo — sono diventati il suo marchio di fabbrica."
+  },
+  "works": [
+   "w136",
+   "w138",
+   "w201",
+   "w298",
+   "w313",
+   "w363"
+  ]
+ },
+ {
+  "id": "20th-television",
+  "key": "20th Television",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "20th Television",
+   "en": "20th Television",
+   "ko": "20th Television",
+   "es": "20th Television",
+   "fr": "20th Television",
+   "zh": "20th Television",
+   "zht": "20th Television",
+   "pt": "20th Television",
+   "de": "20th Television",
+   "it": "20th Television"
+  },
+  "view": {
+   "ja": "本図鑑では『ザ・シンプソンズ』『ファミリー・ガイ』『アメリカン・ダッド』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Simpsons, Family Guy, American Dad!.",
+   "ko": "이 도감에서는 The Simpsons, Family Guy, American Dad! 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como The Simpsons, Family Guy, American Dad!.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que The Simpsons, Family Guy, American Dad!.",
+   "zh": "在本图鉴中，它在 The Simpsons, Family Guy, American Dad! 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 The Simpsons, Family Guy, American Dad! 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como The Simpsons, Family Guy, American Dad!.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie The Simpsons, Family Guy, American Dad! genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come The Simpsons, Family Guy, American Dad!."
+  },
+  "works": [
+   "w111",
+   "w115",
+   "w120",
+   "w130",
+   "w267"
+  ]
+ },
+ {
+  "id": "bandai-namco-arts",
+  "key": "Bandai Namco Arts",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Bandai Namco Arts",
+   "en": "Bandai Namco Arts",
+   "ko": "Bandai Namco Arts",
+   "es": "Bandai Namco Arts",
+   "fr": "Bandai Namco Arts",
+   "zh": "Bandai Namco Arts",
+   "zht": "Bandai Namco Arts",
+   "pt": "Bandai Namco Arts",
+   "de": "Bandai Namco Arts",
+   "it": "Bandai Namco Arts"
+  },
+  "view": {
+   "ja": "本図鑑では『ULTRAMAN』『攻殻機動隊 SAC_2045』『魔王城でおやすみ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as ULTRAMAN, Ghost in the Shell: SAC_2045, Sleepy Princess in the Demon Castle.",
+   "ko": "이 도감에서는 ULTRAMAN, Ghost in the Shell: SAC_2045, Sleepy Princess in the Demon Castle 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como ULTRAMAN, Ghost in the Shell: SAC_2045, Sleepy Princess in the Demon Castle.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que ULTRAMAN, Ghost in the Shell: SAC_2045, Sleepy Princess in the Demon Castle.",
+   "zh": "在本图鉴中，它在 ULTRAMAN, Ghost in the Shell: SAC_2045, Sleepy Princess in the Demon Castle 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 ULTRAMAN, Ghost in the Shell: SAC_2045, Sleepy Princess in the Demon Castle 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como ULTRAMAN, Ghost in the Shell: SAC_2045, Sleepy Princess in the Demon Castle.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie ULTRAMAN, Ghost in the Shell: SAC_2045, Sleepy Princess in the Demon Castle genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come ULTRAMAN, Ghost in the Shell: SAC_2045, Sleepy Princess in the Demon Castle."
+  },
+  "works": [
+   "w235",
+   "w256",
+   "w268",
+   "w272",
+   "w304"
+  ]
+ },
+ {
+  "id": "bushiroad-move",
+  "key": "Bushiroad Move",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Bushiroad Move",
+   "en": "Bushiroad Move",
+   "ko": "Bushiroad Move",
+   "es": "Bushiroad Move",
+   "fr": "Bushiroad Move",
+   "zh": "Bushiroad Move",
+   "zht": "Bushiroad Move",
+   "pt": "Bushiroad Move",
+   "de": "Bushiroad Move",
+   "it": "Bushiroad Move"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王様、リトライ!』『転生貴族、鑑定スキルで成り上がる』『無職の英雄 別にスキルなんか要らなかったんだが』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Demon Lord, Retry!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Hero Without a Class: Who Even Needs Skills?!.",
+   "ko": "이 도감에서는 Demon Lord, Retry!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Hero Without a Class: Who Even Needs Skills?! 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Demon Lord, Retry!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Hero Without a Class: Who Even Needs Skills?!.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Demon Lord, Retry!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Hero Without a Class: Who Even Needs Skills?!.",
+   "zh": "在本图鉴中，它在 Demon Lord, Retry!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Hero Without a Class: Who Even Needs Skills?! 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Demon Lord, Retry!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Hero Without a Class: Who Even Needs Skills?! 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Demon Lord, Retry!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Hero Without a Class: Who Even Needs Skills?!.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Hero Without a Class: Who Even Needs Skills?! genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Demon Lord, Retry!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, Hero Without a Class: Who Even Needs Skills?!."
+  },
+  "works": [
+   "w248",
+   "w397",
+   "w419",
+   "w429",
+   "w441"
+  ]
+ },
+ {
+  "id": "ctw",
+  "key": "CTW",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "CTW",
+   "en": "CTW",
+   "ko": "CTW",
+   "es": "CTW",
+   "fr": "CTW",
+   "zh": "CTW",
+   "zht": "CTW",
+   "pt": "CTW",
+   "de": "CTW",
+   "it": "CTW"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王様、リトライ!』『月が導く異世界道中』『精霊幻想記』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Demon Lord, Retry!, TSUKIMICHI -Moonlit Fantasy-, Seirei Gensouki: Spirit Chronicles.",
+   "ko": "이 도감에서는 Demon Lord, Retry!, TSUKIMICHI -Moonlit Fantasy-, Seirei Gensouki: Spirit Chronicles 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Demon Lord, Retry!, TSUKIMICHI -Moonlit Fantasy-, Seirei Gensouki: Spirit Chronicles.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Demon Lord, Retry!, TSUKIMICHI -Moonlit Fantasy-, Seirei Gensouki: Spirit Chronicles.",
+   "zh": "在本图鉴中，它在 Demon Lord, Retry!, TSUKIMICHI -Moonlit Fantasy-, Seirei Gensouki: Spirit Chronicles 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Demon Lord, Retry!, TSUKIMICHI -Moonlit Fantasy-, Seirei Gensouki: Spirit Chronicles 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Demon Lord, Retry!, TSUKIMICHI -Moonlit Fantasy-, Seirei Gensouki: Spirit Chronicles.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry!, TSUKIMICHI -Moonlit Fantasy-, Seirei Gensouki: Spirit Chronicles genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Demon Lord, Retry!, TSUKIMICHI -Moonlit Fantasy-, Seirei Gensouki: Spirit Chronicles."
+  },
+  "works": [
+   "w248",
+   "w291",
+   "w297",
+   "w351",
+   "w361"
+  ]
+ },
+ {
+  "id": "flyingdog",
+  "key": "FlyingDog",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "FlyingDog",
+   "en": "FlyingDog",
+   "ko": "FlyingDog",
+   "es": "FlyingDog",
+   "fr": "FlyingDog",
+   "zh": "FlyingDog",
+   "zht": "FlyingDog",
+   "pt": "FlyingDog",
+   "de": "FlyingDog",
+   "it": "FlyingDog"
+  },
+  "view": {
+   "ja": "本図鑑では『魔法使いの嫁 星待つひと』『キャロル＆チューズデイ』『攻殻機動隊 SAC_2045』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as The Ancient Magus' Bride: Those Awaiting a Star, CAROLE & TUESDAY, Ghost in the Shell: SAC_2045.",
+   "ko": "이 도감에서는 The Ancient Magus' Bride: Those Awaiting a Star, CAROLE & TUESDAY, Ghost in the Shell: SAC_2045 등의 작품에서 음악 레이블 / 음악 제작사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como sello musical / empresa de producción musical en obras como The Ancient Magus' Bride: Those Awaiting a Star, CAROLE & TUESDAY, Ghost in the Shell: SAC_2045.",
+   "fr": "Dans cet atlas, il figure au générique en tant que label musical / société de production musicale pour des œuvres telles que The Ancient Magus' Bride: Those Awaiting a Star, CAROLE & TUESDAY, Ghost in the Shell: SAC_2045.",
+   "zh": "在本图鉴中，它在 The Ancient Magus' Bride: Those Awaiting a Star, CAROLE & TUESDAY, Ghost in the Shell: SAC_2045 等作品中被列为音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它在 The Ancient Magus' Bride: Those Awaiting a Star, CAROLE & TUESDAY, Ghost in the Shell: SAC_2045 等作品中被列為音樂廠牌/音樂製作公司。",
+   "pt": "Neste atlas, é creditado como selo musical / empresa de produção musical em obras como The Ancient Magus' Bride: Those Awaiting a Star, CAROLE & TUESDAY, Ghost in the Shell: SAC_2045.",
+   "de": "In diesem Atlas wird es als Musiklabel / Musikproduktionsunternehmen bei Werken wie The Ancient Magus' Bride: Those Awaiting a Star, CAROLE & TUESDAY, Ghost in the Shell: SAC_2045 genannt.",
+   "it": "In questo atlante è accreditato come etichetta musicale / società di produzione musicale in opere come The Ancient Magus' Bride: Those Awaiting a Star, CAROLE & TUESDAY, Ghost in the Shell: SAC_2045."
+  },
+  "works": [
+   "w181",
+   "w239",
+   "w256",
+   "w357",
+   "w441"
+  ]
+ },
+ {
+  "id": "furyu",
+  "key": "FuRyu",
+  "kind": "producer",
+  "founded": 2007,
+  "hq": null,
+  "name": {
+   "ja": "FuRyu",
+   "en": "FuRyu",
+   "ko": "FuRyu",
+   "es": "FuRyu",
+   "fr": "FuRyu",
+   "zh": "FuRyu",
+   "zht": "FuRyu",
+   "pt": "FuRyu",
+   "de": "FuRyu",
+   "it": "FuRyu"
+  },
+  "view": {
+   "ja": "本図鑑では『ゆるキャン△』『へやキャン△』『魔王城でおやすみ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Laid-Back Camp, Room Camp, Sleepy Princess in the Demon Castle.",
+   "ko": "이 도감에서는 Laid-Back Camp, Room Camp, Sleepy Princess in the Demon Castle 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Laid-Back Camp, Room Camp, Sleepy Princess in the Demon Castle.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Laid-Back Camp, Room Camp, Sleepy Princess in the Demon Castle.",
+   "zh": "在本图鉴中，它在 Laid-Back Camp, Room Camp, Sleepy Princess in the Demon Castle 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Laid-Back Camp, Room Camp, Sleepy Princess in the Demon Castle 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Laid-Back Camp, Room Camp, Sleepy Princess in the Demon Castle.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Laid-Back Camp, Room Camp, Sleepy Princess in the Demon Castle genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Laid-Back Camp, Room Camp, Sleepy Princess in the Demon Castle."
+  },
+  "works": [
+   "w210",
+   "w265",
+   "w268",
+   "w423",
+   "w428"
+  ]
+ },
+ {
+  "id": "marvel-studios",
+  "key": "Marvel Studios",
+  "kind": "producer",
+  "founded": 1993,
+  "hq": null,
+  "name": {
+   "ja": "Marvel Studios",
+   "en": "Marvel Studios",
+   "ko": "Marvel Studios",
+   "es": "Marvel Studios",
+   "fr": "Marvel Studios",
+   "zh": "Marvel Studios",
+   "zht": "Marvel Studios",
+   "pt": "Marvel Studios",
+   "de": "Marvel Studios",
+   "it": "Marvel Studios"
+  },
+  "view": {
+   "ja": "マーベルの映画・配信製作会社。実写のMCUの成功の後、アニメーションシリーズにも本格進出し、物語宇宙をアニメへ広げた。",
+   "en": "Marvel's film and streaming production company. After the live-action MCU's success it moved fully into animated series, extending the story universe into animation.",
+   "ko": "Marvel의 영화·스트리밍 제작사. 실사 MCU의 성공 이후 애니메이션 시리즈에도 본격 진출해 이야기 우주를 애니메이션으로 확장했다.",
+   "es": "La productora de cine y streaming de Marvel. Tras el éxito del MCU de acción real, entró de lleno en las series animadas, extendiendo el universo narrativo a la animación.",
+   "fr": "La société de production cinématographique et de streaming de Marvel. Après le succès du MCU en prises de vues réelles, elle s'est lancée pleinement dans les séries animées, étendant l'univers narratif à l'animation.",
+   "zh": "Marvel 的电影与流媒体制作公司。在真人版 MCU 成功之后，它全面进军动画系列，将故事宇宙扩展到动画领域。",
+   "zht": "Marvel 的電影與串流製作公司。在真人版 MCU 成功之後，它全面進軍動畫系列，將故事宇宙擴展到動畫領域。",
+   "pt": "A produtora de cinema e streaming da Marvel. Após o sucesso do MCU em imagem real, entrou em pleno nas séries animadas, estendendo o universo narrativo à animação.",
+   "de": "Marvels Film- und Streaming-Produktionsfirma. Nach dem Erfolg des Live-Action-MCU stieg sie voll in Animationsserien ein und erweiterte das Erzähluniversum in die Animation.",
+   "it": "La casa di produzione cinematografica e streaming della Marvel. Dopo il successo dell'MCU live-action è entrata a pieno titolo nelle serie animate, estendendo l'universo narrativo all'animazione."
+  },
+  "works": [
+   "w278",
+   "w379",
+   "w415",
+   "w416",
+   "w421"
+  ]
+ },
+ {
+  "id": "pia-corporation",
+  "key": "PIA Corporation",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "PIA Corporation",
+   "en": "PIA Corporation",
+   "ko": "PIA Corporation",
+   "es": "PIA Corporation",
+   "fr": "PIA Corporation",
+   "zh": "PIA Corporation",
+   "zht": "PIA Corporation",
+   "pt": "PIA Corporation",
+   "de": "PIA Corporation",
+   "it": "PIA Corporation"
+  },
+  "view": {
+   "ja": "本図鑑では『ドロヘドロ』『お兄ちゃんはおしまい！』『強くてニューサーガ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Dorohedoro, ONIMAI: I'm Now Your Sister!, New Saga.",
+   "ko": "이 도감에서는 Dorohedoro, ONIMAI: I'm Now Your Sister!, New Saga 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Dorohedoro, ONIMAI: I'm Now Your Sister!, New Saga.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Dorohedoro, ONIMAI: I'm Now Your Sister!, New Saga.",
+   "zh": "在本图鉴中，它在 Dorohedoro, ONIMAI: I'm Now Your Sister!, New Saga 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Dorohedoro, ONIMAI: I'm Now Your Sister!, New Saga 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Dorohedoro, ONIMAI: I'm Now Your Sister!, New Saga.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Dorohedoro, ONIMAI: I'm Now Your Sister!, New Saga genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Dorohedoro, ONIMAI: I'm Now Your Sister!, New Saga."
+  },
+  "works": [
+   "w262",
+   "w353",
+   "w418",
+   "w430",
+   "w435"
+  ]
+ },
+ {
+  "id": "shochiku",
+  "key": "Shochiku",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Shochiku",
+   "en": "Shochiku",
+   "ko": "Shochiku",
+   "es": "Shochiku",
+   "fr": "Shochiku",
+   "zh": "Shochiku",
+   "zht": "Shochiku",
+   "pt": "Shochiku",
+   "de": "Shochiku",
+   "it": "Shochiku"
+  },
+  "view": {
+   "ja": "本図鑑では『ジョゼと虎と魚たち』『戦隊大失格』『ウィッチウォッチ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Josee, the Tiger and the Fish, Go! Go! Loser Ranger!, Witch Watch.",
+   "ko": "이 도감에서는 Josee, the Tiger and the Fish, Go! Go! Loser Ranger!, Witch Watch 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Josee, the Tiger and the Fish, Go! Go! Loser Ranger!, Witch Watch.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Josee, the Tiger and the Fish, Go! Go! Loser Ranger!, Witch Watch.",
+   "zh": "在本图鉴中，它在 Josee, the Tiger and the Fish, Go! Go! Loser Ranger!, Witch Watch 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Josee, the Tiger and the Fish, Go! Go! Loser Ranger!, Witch Watch 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Josee, the Tiger and the Fish, Go! Go! Loser Ranger!, Witch Watch.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Josee, the Tiger and the Fish, Go! Go! Loser Ranger!, Witch Watch genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Josee, the Tiger and the Fish, Go! Go! Loser Ranger!, Witch Watch."
+  },
+  "works": [
+   "w274",
+   "w387",
+   "w427",
+   "w431",
+   "w440"
+  ]
+ },
+ {
+  "id": "toy-s-factory",
+  "key": "TOY'S FACTORY",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "TOY'S FACTORY",
+   "en": "TOY'S FACTORY",
+   "ko": "TOY'S FACTORY",
+   "es": "TOY'S FACTORY",
+   "fr": "TOY'S FACTORY",
+   "zh": "TOY'S FACTORY",
+   "zht": "TOY'S FACTORY",
+   "pt": "TOY'S FACTORY",
+   "de": "TOY'S FACTORY",
+   "it": "TOY'S FACTORY"
+  },
+  "view": {
+   "ja": "本図鑑では『ジョゼと虎と魚たち』『ブルーロック』『わたしの幸せな結婚』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as Josee, the Tiger and the Fish, BLUE LOCK, My Happy Marriage.",
+   "ko": "이 도감에서는 Josee, the Tiger and the Fish, BLUE LOCK, My Happy Marriage 등의 작품에서 음악 레이블 / 음악 제작사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como sello musical / empresa de producción musical en obras como Josee, the Tiger and the Fish, BLUE LOCK, My Happy Marriage.",
+   "fr": "Dans cet atlas, il figure au générique en tant que label musical / société de production musicale pour des œuvres telles que Josee, the Tiger and the Fish, BLUE LOCK, My Happy Marriage.",
+   "zh": "在本图鉴中，它在 Josee, the Tiger and the Fish, BLUE LOCK, My Happy Marriage 等作品中被列为音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它在 Josee, the Tiger and the Fish, BLUE LOCK, My Happy Marriage 等作品中被列為音樂廠牌/音樂製作公司。",
+   "pt": "Neste atlas, é creditado como selo musical / empresa de produção musical em obras como Josee, the Tiger and the Fish, BLUE LOCK, My Happy Marriage.",
+   "de": "In diesem Atlas wird es als Musiklabel / Musikproduktionsunternehmen bei Werken wie Josee, the Tiger and the Fish, BLUE LOCK, My Happy Marriage genannt.",
+   "it": "In questo atlante è accreditato come etichetta musicale / società di produzione musicale in opere come Josee, the Tiger and the Fish, BLUE LOCK, My Happy Marriage."
+  },
+  "works": [
+   "w274",
+   "w325",
+   "w352",
+   "w431",
+   "w436"
+  ]
+ },
+ {
+  "id": "tencent-japan",
+  "key": "Tencent Japan",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Tencent Japan",
+   "en": "Tencent Japan",
+   "ko": "Tencent Japan",
+   "es": "Tencent Japan",
+   "fr": "Tencent Japan",
+   "zh": "Tencent Japan",
+   "zht": "Tencent Japan",
+   "pt": "Tencent Japan",
+   "de": "Tencent Japan",
+   "it": "Tencent Japan"
+  },
+  "view": {
+   "ja": "本図鑑では『英雄教室』『シャングリラ・フロンティア』『ダンジョン飯』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as CLASSROOM FOR HEROES, Shangri-La Frontier, Delicious in Dungeon.",
+   "ko": "이 도감에서는 CLASSROOM FOR HEROES, Shangri-La Frontier, Delicious in Dungeon 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como CLASSROOM FOR HEROES, Shangri-La Frontier, Delicious in Dungeon.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que CLASSROOM FOR HEROES, Shangri-La Frontier, Delicious in Dungeon.",
+   "zh": "在本图鉴中，它在 CLASSROOM FOR HEROES, Shangri-La Frontier, Delicious in Dungeon 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 CLASSROOM FOR HEROES, Shangri-La Frontier, Delicious in Dungeon 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como CLASSROOM FOR HEROES, Shangri-La Frontier, Delicious in Dungeon.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie CLASSROOM FOR HEROES, Shangri-La Frontier, Delicious in Dungeon genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come CLASSROOM FOR HEROES, Shangri-La Frontier, Delicious in Dungeon."
+  },
+  "works": [
+   "w344",
+   "w357",
+   "w384",
+   "w389",
+   "w397"
+  ]
+ },
+ {
+  "id": "yte",
+  "key": "YTE",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "YTE",
+   "en": "YTE",
+   "ko": "YTE",
+   "es": "YTE",
+   "fr": "YTE",
+   "zh": "YTE",
+   "zht": "YTE",
+   "pt": "YTE",
+   "de": "YTE",
+   "it": "YTE"
+  },
+  "view": {
+   "ja": "本図鑑では『自動販売機に生まれ変わった俺は迷宮を彷徨う』『異世界でもふもふなでなでするためにがんばってます。』『無職の英雄 別にスキルなんか要らなかったんだが』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Reborn as a Vending Machine, I Now Wander the Dungeon, Fluffy Paradise, Hero Without a Class: Who Even Needs Skills?!.",
+   "ko": "이 도감에서는 Reborn as a Vending Machine, I Now Wander the Dungeon, Fluffy Paradise, Hero Without a Class: Who Even Needs Skills?! 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Reborn as a Vending Machine, I Now Wander the Dungeon, Fluffy Paradise, Hero Without a Class: Who Even Needs Skills?!.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Reborn as a Vending Machine, I Now Wander the Dungeon, Fluffy Paradise, Hero Without a Class: Who Even Needs Skills?!.",
+   "zh": "在本图鉴中，它在 Reborn as a Vending Machine, I Now Wander the Dungeon, Fluffy Paradise, Hero Without a Class: Who Even Needs Skills?! 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Reborn as a Vending Machine, I Now Wander the Dungeon, Fluffy Paradise, Hero Without a Class: Who Even Needs Skills?! 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Reborn as a Vending Machine, I Now Wander the Dungeon, Fluffy Paradise, Hero Without a Class: Who Even Needs Skills?!.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Reborn as a Vending Machine, I Now Wander the Dungeon, Fluffy Paradise, Hero Without a Class: Who Even Needs Skills?! genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Reborn as a Vending Machine, I Now Wander the Dungeon, Fluffy Paradise, Hero Without a Class: Who Even Needs Skills?!."
+  },
+  "works": [
+   "w360",
+   "w380",
+   "w419",
+   "w424",
+   "w437"
+  ]
+ },
+ {
+  "id": "passione",
+  "key": "パッショーネ",
+  "kind": "studio",
+  "founded": 2009,
+  "hq": null,
+  "name": {
+   "ja": "パッショーネ",
+   "en": "Passione",
+   "ko": "Passione",
+   "es": "Passione",
+   "fr": "Passione",
+   "zh": "Passione",
+   "zht": "Passione",
+   "pt": "Passione",
+   "de": "Passione",
+   "it": "Passione"
+  },
+  "view": {
+   "ja": "『異種族レビュアーズ』『ひぐらしのなく頃に卒』などを手がけたスタジオ。2009年設立。",
+   "en": "A studio founded in 2009 behind works such as Interspecies Reviewers and Higurashi: When They Cry – SOTSU.",
+   "ko": "Interspecies Reviewers와 Higurashi: When They Cry – SOTSU 등을 만든, 2009년에 설립된 스튜디오.",
+   "es": "Un estudio fundado en 2009, detrás de obras como Interspecies Reviewers y Higurashi: When They Cry – SOTSU.",
+   "fr": "Un studio fondé en 2009, derrière des œuvres telles qu'Interspecies Reviewers et Higurashi: When They Cry – SOTSU.",
+   "zh": "一家成立于2009年的工作室，作品包括 Interspecies Reviewers 和 Higurashi: When They Cry – SOTSU 等。",
+   "zht": "一家成立於2009年的工作室，作品包括 Interspecies Reviewers 和 Higurashi: When They Cry – SOTSU 等。",
+   "pt": "Um estúdio fundado em 2009, por trás de obras como Interspecies Reviewers e Higurashi: When They Cry – SOTSU.",
+   "de": "Ein 2009 gegründetes Studio hinter Werken wie Interspecies Reviewers und Higurashi: When They Cry – SOTSU.",
+   "it": "Uno studio fondato nel 2009, dietro opere come Interspecies Reviewers e Higurashi: When They Cry – SOTSU."
+  },
+  "works": [
+   "w167",
+   "w249",
+   "w266",
+   "w389",
+   "w409"
+  ]
+ },
+ {
+  "id": "polygon-pictures",
+  "key": "ポリゴン・ピクチュアズ",
+  "kind": "studio",
+  "founded": 1987,
+  "hq": null,
+  "name": {
+   "ja": "ポリゴン・ピクチュアズ",
+   "en": "Polygon Pictures",
+   "ko": "Polygon Pictures",
+   "es": "Polygon Pictures",
+   "fr": "Polygon Pictures",
+   "zh": "Polygon Pictures",
+   "zht": "Polygon Pictures",
+   "pt": "Polygon Pictures",
+   "de": "Polygon Pictures",
+   "it": "Polygon Pictures"
+  },
+  "view": {
+   "ja": "1987年設立のCGアニメーションの老舗。『シドニアの騎士』『BLAME!』で、セル調のCG表現の可能性を切り開いた。アニメ学では、日本のCGアニメの様式化の担い手として論じられる。",
+   "en": "A CG animation house founded in 1987. Knights of Sidonia and BLAME! opened the possibilities of cel-styled CG; anime studies discusses it as the bearer of Japanese CG animation's stylisation.",
+   "ko": "1987년에 설립된 노련한 CG 애니메이션 회사. Knights of Sidonia와 BLAME!으로 셀 스타일 CG 표현의 가능성을 열었다. 애니메이션학에서는 일본 CG 애니메이션의 양식화를 이끈 주체로 논의된다.",
+   "es": "Una casa de animación CG fundada en 1987. Knights of Sidonia y BLAME! abrieron las posibilidades del CG con estilo cel; los estudios de anime la discuten como la portadora de la estilización de la animación CG japonesa.",
+   "fr": "Une maison d'animation CG fondée en 1987. Knights of Sidonia et BLAME! ont ouvert les possibilités du CG au style cel ; les études sur l'animation la considèrent comme celle qui porte la stylisation de l'animation CG japonaise.",
+   "zh": "一家成立于1987年的 CG 动画公司。Knights of Sidonia 和 BLAME! 开拓了赛璐璐风格 CG 表现的可能性。动画研究将其视为日本 CG 动画风格化的承载者加以讨论。",
+   "zht": "一家成立於1987年的 CG 動畫公司。Knights of Sidonia 和 BLAME! 開拓了賽璐璐風格 CG 表現的可能性。動畫研究將其視為日本 CG 動畫風格化的承載者加以討論。",
+   "pt": "Uma casa de animação CG fundada em 1987. Knights of Sidonia e BLAME! abriram as possibilidades do CG em estilo cel; os estudos de anime discutem-na como a portadora da estilização da animação CG japonesa.",
+   "de": "Ein 1987 gegründetes CG-Animationshaus. Knights of Sidonia und BLAME! eröffneten die Möglichkeiten von CG im Cel-Stil; die Animeforschung diskutiert es als Träger der Stilisierung japanischer CG-Animation.",
+   "it": "Una casa di animazione CG fondata nel 1987. Knights of Sidonia e BLAME! hanno aperto le possibilità del CG in stile cel; gli studi sull'animazione la discutono come la portatrice della stilizzazione dell'animazione CG giapponese."
+  },
+  "works": [
+   "w150",
+   "w173",
+   "w203",
+   "w206",
+   "w298"
+  ]
+ },
+ {
+  "id": "lidenfilms",
+  "key": "ライデンフィルム",
+  "kind": "studio",
+  "founded": 2012,
+  "hq": null,
+  "name": {
+   "ja": "ライデンフィルム",
+   "en": "LIDENFILMS",
+   "ko": "LIDENFILMS",
+   "es": "LIDENFILMS",
+   "fr": "LIDENFILMS",
+   "zh": "LIDENFILMS",
+   "zht": "LIDENFILMS",
+   "pt": "LIDENFILMS",
+   "de": "LIDENFILMS",
+   "it": "LIDENFILMS"
+  },
+  "view": {
+   "ja": "2012年設立のスタジオ。『東京リベンジャーズ』などを担い、幅広い原作のアニメ化を手がける。",
+   "en": "A studio founded in 2012, carrying Tokyo Revengers and adaptations across a wide range of sources.",
+   "ko": "2012년에 설립된 스튜디오. Tokyo Revengers 등을 맡으며 폭넓은 원작의 애니메이션화를 담당한다.",
+   "es": "Un estudio fundado en 2012, que lleva Tokyo Revengers y adaptaciones de una amplia variedad de obras originales.",
+   "fr": "Un studio fondé en 2012, qui porte Tokyo Revengers et des adaptations d'un large éventail d'œuvres originales.",
+   "zh": "一家成立于2012年的工作室，承担 Tokyo Revengers 以及各种原作的动画改编。",
+   "zht": "一家成立於2012年的工作室，承擔 Tokyo Revengers 以及各種原作的動畫改編。",
+   "pt": "Um estúdio fundado em 2012, que leva Tokyo Revengers e adaptações de uma ampla variedade de obras originais.",
+   "de": "Ein 2012 gegründetes Studio, das Tokyo Revengers und Adaptionen einer breiten Palette von Vorlagen trägt.",
+   "it": "Uno studio fondato nel 2012, che porta Tokyo Revengers e adattamenti di un'ampia gamma di opere originali."
+  },
+  "works": [
+   "w187",
+   "w254",
+   "w288",
+   "w327",
+   "w329"
+  ]
+ },
+ {
+  "id": "alphapolis",
+  "key": "AlphaPolis",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "AlphaPolis",
+   "en": "AlphaPolis",
+   "ko": "AlphaPolis",
+   "es": "AlphaPolis",
+   "fr": "AlphaPolis",
+   "zh": "AlphaPolis",
+   "zht": "AlphaPolis",
+   "pt": "AlphaPolis",
+   "de": "AlphaPolis",
+   "it": "AlphaPolis"
+  },
+  "view": {
+   "ja": "本図鑑では『GATE 自衛隊 彼の地にて、斯く戦えり』『月が導く異世界道中』『強くてニューサーガ』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Gate, TSUKIMICHI -Moonlit Fantasy-, New Saga.",
+   "ko": "이 도감에서는 Gate, TSUKIMICHI -Moonlit Fantasy-, New Saga 등의 작품에서 출판사 / 원작 측 회사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como editorial / empresa del lado de la obra original en obras como Gate, TSUKIMICHI -Moonlit Fantasy-, New Saga.",
+   "fr": "Dans cet atlas, il figure au générique en tant que éditeur / société du côté de l'œuvre originale pour des œuvres telles que Gate, TSUKIMICHI -Moonlit Fantasy-, New Saga.",
+   "zh": "在本图鉴中，它在 Gate, TSUKIMICHI -Moonlit Fantasy-, New Saga 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 Gate, TSUKIMICHI -Moonlit Fantasy-, New Saga 等作品中被列為出版社/原作方公司。",
+   "pt": "Neste atlas, é creditado como editora / empresa do lado da obra original em obras como Gate, TSUKIMICHI -Moonlit Fantasy-, New Saga.",
+   "de": "In diesem Atlas wird es als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Gate, TSUKIMICHI -Moonlit Fantasy-, New Saga genannt.",
+   "it": "In questo atlante è accreditato come editore / società dal lato dell'opera originale in opere come Gate, TSUKIMICHI -Moonlit Fantasy-, New Saga."
+  },
+  "works": [
+   "w169",
+   "w291",
+   "w418",
+   "w424"
+  ]
+ },
+ {
+  "id": "amazon-mgm-studios",
+  "key": "Amazon MGM Studios",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Amazon MGM Studios",
+   "en": "Amazon MGM Studios",
+   "ko": "Amazon MGM Studios",
+   "es": "Amazon MGM Studios",
+   "fr": "Amazon MGM Studios",
+   "zh": "Amazon MGM Studios",
+   "zht": "Amazon MGM Studios",
+   "pt": "Amazon MGM Studios",
+   "de": "Amazon MGM Studios",
+   "it": "Amazon MGM Studios"
+  },
+  "view": {
+   "ja": "本図鑑では『インビンシブル ～無敵のヒーロー～』『ヴォクス・マキナの伝説』『ソーセージ･パーティー ～理想郷 フードトピア～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as INVINCIBLE, The Legend of Vox Machina, Sausage Party: Foodtopia.",
+   "ko": "이 도감에서는 INVINCIBLE, The Legend of Vox Machina, Sausage Party: Foodtopia 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como INVINCIBLE, The Legend of Vox Machina, Sausage Party: Foodtopia.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que INVINCIBLE, The Legend of Vox Machina, Sausage Party: Foodtopia.",
+   "zh": "在本图鉴中，它在 INVINCIBLE, The Legend of Vox Machina, Sausage Party: Foodtopia 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 INVINCIBLE, The Legend of Vox Machina, Sausage Party: Foodtopia 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como INVINCIBLE, The Legend of Vox Machina, Sausage Party: Foodtopia.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie INVINCIBLE, The Legend of Vox Machina, Sausage Party: Foodtopia genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come INVINCIBLE, The Legend of Vox Machina, Sausage Party: Foodtopia."
+  },
+  "works": [
+   "w280",
+   "w328",
+   "w385",
+   "w410"
+  ]
+ },
+ {
+  "id": "amazon-studios",
+  "key": "Amazon Studios",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Amazon Studios",
+   "en": "Amazon Studios",
+   "ko": "Amazon Studios",
+   "es": "Amazon Studios",
+   "fr": "Amazon Studios",
+   "zh": "Amazon Studios",
+   "zht": "Amazon Studios",
+   "pt": "Amazon Studios",
+   "de": "Amazon Studios",
+   "it": "Amazon Studios"
+  },
+  "view": {
+   "ja": "本図鑑では『アンダン ～時を超える者～』『インビンシブル ～無敵のヒーロー～』『ヴォクス・マキナの伝説』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Undone, INVINCIBLE, The Legend of Vox Machina.",
+   "ko": "이 도감에서는 Undone, INVINCIBLE, The Legend of Vox Machina 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Undone, INVINCIBLE, The Legend of Vox Machina.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Undone, INVINCIBLE, The Legend of Vox Machina.",
+   "zh": "在本图鉴中，它在 Undone, INVINCIBLE, The Legend of Vox Machina 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Undone, INVINCIBLE, The Legend of Vox Machina 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Undone, INVINCIBLE, The Legend of Vox Machina.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Undone, INVINCIBLE, The Legend of Vox Machina genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Undone, INVINCIBLE, The Legend of Vox Machina."
+  },
+  "works": [
+   "w245",
+   "w280",
+   "w328",
+   "w331"
+  ]
+ },
+ {
+  "id": "asmik-ace",
+  "key": "Asmik Ace",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Asmik Ace",
+   "en": "Asmik Ace",
+   "ko": "Asmik Ace",
+   "es": "Asmik Ace",
+   "fr": "Asmik Ace",
+   "zh": "Asmik Ace",
+   "zht": "Asmik Ace",
+   "pt": "Asmik Ace",
+   "de": "Asmik Ace",
+   "it": "Asmik Ace"
+  },
+  "view": {
+   "ja": "本図鑑では『精霊幻想記』『四畳半タイムマシンブルース』『最強陰陽師の異世界転生記』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Seirei Gensouki: Spirit Chronicles, The Tatami Time Machine Blues, The Reincarnation of the Strongest Exorcist in Another World.",
+   "ko": "이 도감에서는 Seirei Gensouki: Spirit Chronicles, The Tatami Time Machine Blues, The Reincarnation of the Strongest Exorcist in Another World 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Seirei Gensouki: Spirit Chronicles, The Tatami Time Machine Blues, The Reincarnation of the Strongest Exorcist in Another World.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Seirei Gensouki: Spirit Chronicles, The Tatami Time Machine Blues, The Reincarnation of the Strongest Exorcist in Another World.",
+   "zh": "在本图鉴中，它在 Seirei Gensouki: Spirit Chronicles, The Tatami Time Machine Blues, The Reincarnation of the Strongest Exorcist in Another World 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Seirei Gensouki: Spirit Chronicles, The Tatami Time Machine Blues, The Reincarnation of the Strongest Exorcist in Another World 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Seirei Gensouki: Spirit Chronicles, The Tatami Time Machine Blues, The Reincarnation of the Strongest Exorcist in Another World.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Seirei Gensouki: Spirit Chronicles, The Tatami Time Machine Blues, The Reincarnation of the Strongest Exorcist in Another World genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Seirei Gensouki: Spirit Chronicles, The Tatami Time Machine Blues, The Reincarnation of the Strongest Exorcist in Another World."
+  },
+  "works": [
+   "w297",
+   "w324",
+   "w349",
+   "w433"
+  ]
+ },
+ {
+  "id": "engi",
+  "key": "ENGI",
+  "kind": "studio",
+  "founded": 2018,
+  "hq": null,
+  "name": {
+   "ja": "ENGI",
+   "en": "ENGI",
+   "ko": "ENGI",
+   "es": "ENGI",
+   "fr": "ENGI",
+   "zh": "ENGI",
+   "zht": "ENGI",
+   "pt": "ENGI",
+   "de": "ENGI",
+   "it": "ENGI"
+  },
+  "view": {
+   "ja": "2018年に設立された、KADOKAWAらが出資するスタジオ。デジタル制作の効率化を掲げる新しい世代の制作会社の一つ。",
+   "en": "A studio established in 2018 with investment from KADOKAWA and others — one of a new generation of production companies built around digital efficiency.",
+   "ko": "2018년에 KADOKAWA 등의 출자로 설립된 스튜디오. 디지털 제작의 효율화를 내세우는 신세대 제작사 중 하나이다.",
+   "es": "Un estudio establecido en 2018 con inversión de KADOKAWA y otros: una de una nueva generación de productoras construidas en torno a la eficiencia digital.",
+   "fr": "Un studio créé en 2018 avec des investissements de KADOKAWA et d'autres — l'une des sociétés de production d'une nouvelle génération construite autour de l'efficacité numérique.",
+   "zh": "一家于2018年在 KADOKAWA 等公司的投资下成立的工作室，是围绕数字效率构建的新一代制作公司之一。",
+   "zht": "一家於2018年在 KADOKAWA 等公司的投資下成立的工作室，是圍繞數位效率構建的新一代製作公司之一。",
+   "pt": "Um estúdio estabelecido em 2018 com investimento da KADOKAWA e de outros — uma de uma nova geração de produtoras construídas em torno da eficiência digital.",
+   "de": "Ein 2018 mit Investitionen von KADOKAWA und anderen gegründetes Studio — eines einer neuen Generation von Produktionsfirmen, die auf digitale Effizienz ausgerichtet sind.",
+   "it": "Uno studio fondato nel 2018 con investimenti di KADOKAWA e altri — una di una nuova generazione di case di produzione costruite attorno all'efficienza digitale."
+  },
+  "works": [
+   "w174",
+   "w330",
+   "w368",
+   "w420"
+  ]
+ },
+ {
+  "id": "futabasha",
+  "key": "Futabasha",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Futabasha",
+   "en": "Futabasha",
+   "ko": "Futabasha",
+   "es": "Futabasha",
+   "fr": "Futabasha",
+   "zh": "Futabasha",
+   "zht": "Futabasha",
+   "pt": "Futabasha",
+   "de": "Futabasha",
+   "it": "Futabasha"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王様、リトライ!』『最強陰陽師の異世界転生記』『異世界でもふもふなでなでするためにがんばってます。』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Demon Lord, Retry!, The Reincarnation of the Strongest Exorcist in Another World, Fluffy Paradise.",
+   "ko": "이 도감에서는 Demon Lord, Retry!, The Reincarnation of the Strongest Exorcist in Another World, Fluffy Paradise 등의 작품에서 출판사 / 원작 측 회사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como editorial / empresa del lado de la obra original en obras como Demon Lord, Retry!, The Reincarnation of the Strongest Exorcist in Another World, Fluffy Paradise.",
+   "fr": "Dans cet atlas, il figure au générique en tant que éditeur / société du côté de l'œuvre originale pour des œuvres telles que Demon Lord, Retry!, The Reincarnation of the Strongest Exorcist in Another World, Fluffy Paradise.",
+   "zh": "在本图鉴中，它在 Demon Lord, Retry!, The Reincarnation of the Strongest Exorcist in Another World, Fluffy Paradise 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 Demon Lord, Retry!, The Reincarnation of the Strongest Exorcist in Another World, Fluffy Paradise 等作品中被列為出版社/原作方公司。",
+   "pt": "Neste atlas, é creditado como editora / empresa do lado da obra original em obras como Demon Lord, Retry!, The Reincarnation of the Strongest Exorcist in Another World, Fluffy Paradise.",
+   "de": "In diesem Atlas wird es als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Demon Lord, Retry!, The Reincarnation of the Strongest Exorcist in Another World, Fluffy Paradise genannt.",
+   "it": "In questo atlante è accreditato come editore / società dal lato dell'opera originale in opere come Demon Lord, Retry!, The Reincarnation of the Strongest Exorcist in Another World, Fluffy Paradise."
+  },
+  "works": [
+   "w248",
+   "w349",
+   "w380",
+   "w437"
+  ]
+ },
+ {
+  "id": "gonzo",
+  "key": "GONZO",
+  "kind": "studio",
+  "founded": 1992,
+  "hq": null,
+  "name": {
+   "ja": "GONZO",
+   "en": "GONZO",
+   "ko": "GONZO",
+   "es": "GONZO",
+   "fr": "GONZO",
+   "zh": "GONZO",
+   "zht": "GONZO",
+   "pt": "GONZO",
+   "de": "GONZO",
+   "it": "GONZO"
+  },
+  "view": {
+   "ja": "1992年設立。デジタル制作への移行を早くから進め、『ラストエグザイル』など意欲的なオリジナル作を生んだ。2000年代の業界の変化を象徴するスタジオの一つ。",
+   "en": "Founded in 1992, an early mover into digital production that made ambitious originals such as Last Exile — one of the studios symbolising the industry's 2000s transformation.",
+   "ko": "1992년 설립. 일찍부터 디지털 제작으로의 이행을 추진해 Last Exile 등 의욕적인 오리지널 작품을 만들었다. 2000년대 업계 변화를 상징하는 스튜디오 중 하나이다.",
+   "es": "Fundado en 1992, fue pionero en el paso a la producción digital y creó originales ambiciosos como Last Exile: uno de los estudios que simbolizan la transformación de la industria en los años 2000.",
+   "fr": "Fondé en 1992, il a été parmi les premiers à passer à la production numérique et a créé des œuvres originales ambitieuses comme Last Exile — l'un des studios qui symbolisent la transformation de l'industrie dans les années 2000.",
+   "zh": "成立于1992年，很早便推进向数字制作的转型，并创作了 Last Exile 等雄心勃勃的原创作品，是象征2000年代行业变革的工作室之一。",
+   "zht": "成立於1992年，很早便推進向數位製作的轉型，並創作了 Last Exile 等雄心勃勃的原創作品，是象徵2000年代行業變革的工作室之一。",
+   "pt": "Fundado em 1992, foi pioneiro na transição para a produção digital e criou originais ambiciosos como Last Exile — um dos estúdios que simbolizam a transformação da indústria nos anos 2000.",
+   "de": "1992 gegründet, ein früher Vorreiter der digitalen Produktion, der ambitionierte Originale wie Last Exile schuf — eines der Studios, die den Wandel der Branche in den 2000er-Jahren symbolisieren.",
+   "it": "Fondato nel 1992, è stato tra i primi a passare alla produzione digitale e ha creato originali ambiziosi come Last Exile — uno degli studi che simboleggiano la trasformazione dell'industria negli anni 2000."
+  },
+  "works": [
+   "w142",
+   "w148",
+   "w162",
+   "w243"
+  ]
+ },
+ {
+  "id": "japan-narration-actor-institute",
+  "key": "Japan Narration Actor Institute",
+  "kind": "agency",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Japan Narration Actor Institute",
+   "en": "Japan Narration Actor Institute",
+   "ko": "Japan Narration Actor Institute",
+   "es": "Japan Narration Actor Institute",
+   "fr": "Japan Narration Actor Institute",
+   "zh": "Japan Narration Actor Institute",
+   "zht": "Japan Narration Actor Institute",
+   "pt": "Japan Narration Actor Institute",
+   "de": "Japan Narration Actor Institute",
+   "it": "Japan Narration Actor Institute"
+  },
+  "view": {
+   "ja": "本図鑑では『さばげぶっ！』『精霊幻想記』『冰剣の魔術師が世界を統べる』などの作品にエージェンシーとしてクレジットされている。",
+   "en": "In this atlas it is credited as an agency on works such as Survival Game Club, Seirei Gensouki: Spirit Chronicles, The Iceblade Sorcerer Shall Rule the World.",
+   "ko": "이 도감에서는 Survival Game Club, Seirei Gensouki: Spirit Chronicles, The Iceblade Sorcerer Shall Rule the World 등의 작품에서 에이전시로 표기되어 있다.",
+   "es": "En este atlas se le acredita como agencia en obras como Survival Game Club, Seirei Gensouki: Spirit Chronicles, The Iceblade Sorcerer Shall Rule the World.",
+   "fr": "Dans cet atlas, il figure au générique en tant que agence pour des œuvres telles que Survival Game Club, Seirei Gensouki: Spirit Chronicles, The Iceblade Sorcerer Shall Rule the World.",
+   "zh": "在本图鉴中，它在 Survival Game Club, Seirei Gensouki: Spirit Chronicles, The Iceblade Sorcerer Shall Rule the World 等作品中被列为经纪机构。",
+   "zht": "在本圖鑑中，它在 Survival Game Club, Seirei Gensouki: Spirit Chronicles, The Iceblade Sorcerer Shall Rule the World 等作品中被列為經紀機構。",
+   "pt": "Neste atlas, é creditado como agência em obras como Survival Game Club, Seirei Gensouki: Spirit Chronicles, The Iceblade Sorcerer Shall Rule the World.",
+   "de": "In diesem Atlas wird es als Agentur bei Werken wie Survival Game Club, Seirei Gensouki: Spirit Chronicles, The Iceblade Sorcerer Shall Rule the World genannt.",
+   "it": "In questo atlante è accreditato come agenzia in opere come Survival Game Club, Seirei Gensouki: Spirit Chronicles, The Iceblade Sorcerer Shall Rule the World."
+  },
+  "works": [
+   "w157",
+   "w297",
+   "w354",
+   "w435"
+  ]
+ },
+ {
+  "id": "mages",
+  "key": "MAGES.",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "MAGES.",
+   "en": "MAGES.",
+   "ko": "MAGES.",
+   "es": "MAGES.",
+   "fr": "MAGES.",
+   "zh": "MAGES.",
+   "zht": "MAGES.",
+   "pt": "MAGES.",
+   "de": "MAGES.",
+   "it": "MAGES."
+  },
+  "view": {
+   "ja": "本図鑑では『ゆるキャン△』『立花館To Lieあんぐる』『へやキャン△』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Laid-Back Camp, Love To-LIE-Angle, Room Camp.",
+   "ko": "이 도감에서는 Laid-Back Camp, Love To-LIE-Angle, Room Camp 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Laid-Back Camp, Love To-LIE-Angle, Room Camp.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Laid-Back Camp, Love To-LIE-Angle, Room Camp.",
+   "zh": "在本图鉴中，它在 Laid-Back Camp, Love To-LIE-Angle, Room Camp 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Laid-Back Camp, Love To-LIE-Angle, Room Camp 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Laid-Back Camp, Love To-LIE-Angle, Room Camp.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Laid-Back Camp, Love To-LIE-Angle, Room Camp genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Laid-Back Camp, Love To-LIE-Angle, Room Camp."
+  },
+  "works": [
+   "w210",
+   "w218",
+   "w265",
+   "w317"
+  ]
+ },
+ {
+  "id": "micro-magazine",
+  "key": "MICRO MAGAZINE",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "MICRO MAGAZINE",
+   "en": "MICRO MAGAZINE",
+   "ko": "MICRO MAGAZINE",
+   "es": "MICRO MAGAZINE",
+   "fr": "MICRO MAGAZINE",
+   "zh": "MICRO MAGAZINE",
+   "zht": "MICRO MAGAZINE",
+   "pt": "MICRO MAGAZINE",
+   "de": "MICRO MAGAZINE",
+   "it": "MICRO MAGAZINE"
+  },
+  "view": {
+   "ja": "本図鑑では『転生したらスライムだった件』『乙女ゲー世界はモブに厳しい世界です』『劇場版 転生したらスライムだった件 紅蓮の絆編』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as That Time I Got Reincarnated as a Slime, Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs, That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond.",
+   "ko": "이 도감에서는 That Time I Got Reincarnated as a Slime, Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs, That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond 등의 작품에서 출판사 / 원작 측 회사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como editorial / empresa del lado de la obra original en obras como That Time I Got Reincarnated as a Slime, Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs, That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond.",
+   "fr": "Dans cet atlas, il figure au générique en tant que éditeur / société du côté de l'œuvre originale pour des œuvres telles que That Time I Got Reincarnated as a Slime, Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs, That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond.",
+   "zh": "在本图鉴中，它在 That Time I Got Reincarnated as a Slime, Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs, That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 That Time I Got Reincarnated as a Slime, Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs, That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond 等作品中被列為出版社/原作方公司。",
+   "pt": "Neste atlas, é creditado como editora / empresa do lado da obra original em obras como That Time I Got Reincarnated as a Slime, Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs, That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond.",
+   "de": "In diesem Atlas wird es als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie That Time I Got Reincarnated as a Slime, Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs, That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond genannt.",
+   "it": "In questo atlante è accreditato come editore / società dal lato dell'opera originale in opere come That Time I Got Reincarnated as a Slime, Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs, That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond."
+  },
+  "works": [
+   "w230",
+   "w330",
+   "w337",
+   "w433"
+  ]
+ },
+ {
+  "id": "naz",
+  "key": "NAZ",
+  "kind": "studio",
+  "founded": 2013,
+  "hq": null,
+  "name": {
+   "ja": "NAZ",
+   "en": "NAZ",
+   "ko": "NAZ",
+   "es": "NAZ",
+   "fr": "NAZ",
+   "zh": "NAZ",
+   "zht": "NAZ",
+   "pt": "NAZ",
+   "de": "NAZ",
+   "it": "NAZ"
+  },
+  "view": {
+   "ja": "2013年設立のスタジオ。少数精鋭の作風で、『ハマトラ』などを手がけた。",
+   "en": "A studio founded in 2013 with a small, distinctive output including Hamatora.",
+   "ko": "2013년에 설립된 스튜디오. 소수 정예의 특색 있는 작품군으로 Hamatora 등을 만들었다.",
+   "es": "Un estudio fundado en 2013, con una producción pequeña y distintiva que incluye Hamatora.",
+   "fr": "Un studio fondé en 2013, à la production réduite et distinctive, qui comprend Hamatora.",
+   "zh": "一家成立于2013年的工作室，产量虽少但风格鲜明，作品包括 Hamatora。",
+   "zht": "一家成立於2013年的工作室，產量雖少但風格鮮明，作品包括 Hamatora。",
+   "pt": "Um estúdio fundado em 2013, com uma produção pequena e distintiva que inclui Hamatora.",
+   "de": "Ein 2013 gegründetes Studio mit kleiner, unverwechselbarer Produktion, darunter Hamatora.",
+   "it": "Uno studio fondato nel 2013, con una produzione piccola e distintiva che include Hamatora."
+  },
+  "works": [
+   "w316",
+   "w371",
+   "w405",
+   "w441"
+  ]
+ },
+ {
+  "id": "rough-draft-korea",
+  "key": "Rough Draft Korea",
+  "kind": "producer",
+  "founded": 1987,
+  "hq": null,
+  "name": {
+   "ja": "Rough Draft Korea",
+   "en": "Rough Draft Korea",
+   "ko": "Rough Draft Korea",
+   "es": "Rough Draft Korea",
+   "fr": "Rough Draft Korea",
+   "zh": "Rough Draft Korea",
+   "zht": "Rough Draft Korea",
+   "pt": "Rough Draft Korea",
+   "de": "Rough Draft Korea",
+   "it": "Rough Draft Korea"
+  },
+  "view": {
+   "ja": "本図鑑では『フィニアスとファーブ』『怪奇ゾーン グラビティフォールズ』『悪魔バスター★スター・バタフライ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Phineas and Ferb, Gravity Falls, Star vs. the Forces of Evil.",
+   "ko": "이 도감에서는 Phineas and Ferb, Gravity Falls, Star vs. the Forces of Evil 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Phineas and Ferb, Gravity Falls, Star vs. the Forces of Evil.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Phineas and Ferb, Gravity Falls, Star vs. the Forces of Evil.",
+   "zh": "在本图鉴中，它在 Phineas and Ferb, Gravity Falls, Star vs. the Forces of Evil 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Phineas and Ferb, Gravity Falls, Star vs. the Forces of Evil 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Phineas and Ferb, Gravity Falls, Star vs. the Forces of Evil.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Phineas and Ferb, Gravity Falls, Star vs. the Forces of Evil genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Phineas and Ferb, Gravity Falls, Star vs. the Forces of Evil."
+  },
+  "works": [
+   "w121",
+   "w135",
+   "w163",
+   "w226"
+  ]
+ },
+ {
+  "id": "sony-music-solutions",
+  "key": "Sony Music Solutions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Sony Music Solutions",
+   "en": "Sony Music Solutions",
+   "ko": "Sony Music Solutions",
+   "es": "Sony Music Solutions",
+   "fr": "Sony Music Solutions",
+   "zh": "Sony Music Solutions",
+   "zht": "Sony Music Solutions",
+   "pt": "Sony Music Solutions",
+   "de": "Sony Music Solutions",
+   "it": "Sony Music Solutions"
+  },
+  "view": {
+   "ja": "本図鑑では『ゆるキャン△』『転生したらスライムだった件』『へやキャン△』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Laid-Back Camp, That Time I Got Reincarnated as a Slime, Room Camp.",
+   "ko": "이 도감에서는 Laid-Back Camp, That Time I Got Reincarnated as a Slime, Room Camp 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Laid-Back Camp, That Time I Got Reincarnated as a Slime, Room Camp.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Laid-Back Camp, That Time I Got Reincarnated as a Slime, Room Camp.",
+   "zh": "在本图鉴中，它在 Laid-Back Camp, That Time I Got Reincarnated as a Slime, Room Camp 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Laid-Back Camp, That Time I Got Reincarnated as a Slime, Room Camp 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Laid-Back Camp, That Time I Got Reincarnated as a Slime, Room Camp.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Laid-Back Camp, That Time I Got Reincarnated as a Slime, Room Camp genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Laid-Back Camp, That Time I Got Reincarnated as a Slime, Room Camp."
+  },
+  "works": [
+   "w210",
+   "w230",
+   "w265",
+   "w337"
+  ]
+ },
+ {
+  "id": "straight-edge",
+  "key": "Straight Edge",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Straight Edge",
+   "en": "Straight Edge",
+   "ko": "Straight Edge",
+   "es": "Straight Edge",
+   "fr": "Straight Edge",
+   "zh": "Straight Edge",
+   "zht": "Straight Edge",
+   "pt": "Straight Edge",
+   "de": "Straight Edge",
+   "it": "Straight Edge"
+  },
+  "view": {
+   "ja": "本図鑑では『ソードアート・オンライン』『魔法科高校の劣等生』『魔法科高校の優等生』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Sword Art Online, The Irregular at Magic High School, The Honor at Magic High School.",
+   "ko": "이 도감에서는 Sword Art Online, The Irregular at Magic High School, The Honor at Magic High School 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Sword Art Online, The Irregular at Magic High School, The Honor at Magic High School.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Sword Art Online, The Irregular at Magic High School, The Honor at Magic High School.",
+   "zh": "在本图鉴中，它在 Sword Art Online, The Irregular at Magic High School, The Honor at Magic High School 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Sword Art Online, The Irregular at Magic High School, The Honor at Magic High School 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Sword Art Online, The Irregular at Magic High School, The Honor at Magic High School.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Sword Art Online, The Irregular at Magic High School, The Honor at Magic High School genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Sword Art Online, The Irregular at Magic High School, The Honor at Magic High School."
+  },
+  "works": [
+   "w137",
+   "w151",
+   "w301",
+   "w339"
+  ]
+ },
+ {
+  "id": "unlimited-produce-by-tms",
+  "key": "UNLIMITED PRODUCE by TMS",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "UNLIMITED PRODUCE by TMS",
+   "en": "UNLIMITED PRODUCE by TMS",
+   "ko": "UNLIMITED PRODUCE by TMS",
+   "es": "UNLIMITED PRODUCE by TMS",
+   "fr": "UNLIMITED PRODUCE by TMS",
+   "zh": "UNLIMITED PRODUCE by TMS",
+   "zht": "UNLIMITED PRODUCE by TMS",
+   "pt": "UNLIMITED PRODUCE by TMS",
+   "de": "UNLIMITED PRODUCE by TMS",
+   "it": "UNLIMITED PRODUCE by TMS"
+  },
+  "view": {
+   "ja": "本図鑑では『ブラック★★ロックシューター DAWN FALL』『異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～』『アンデッドアンラック』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Black Rock Shooter: Dawn Fall, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Undead Unluck.",
+   "ko": "이 도감에서는 Black Rock Shooter: Dawn Fall, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Undead Unluck 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Black Rock Shooter: Dawn Fall, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Undead Unluck.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que Black Rock Shooter: Dawn Fall, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Undead Unluck.",
+   "zh": "在本图鉴中，它在 Black Rock Shooter: Dawn Fall, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Undead Unluck 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Black Rock Shooter: Dawn Fall, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Undead Unluck 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como Black Rock Shooter: Dawn Fall, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Undead Unluck.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie Black Rock Shooter: Dawn Fall, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Undead Unluck genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come Black Rock Shooter: Dawn Fall, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Undead Unluck."
+  },
+  "works": [
+   "w326",
+   "w361",
+   "w363",
+   "w382"
+  ]
+ },
+ {
+  "id": "zero-g",
+  "key": "Zero-G",
+  "kind": "studio",
+  "founded": 2011,
+  "hq": null,
+  "name": {
+   "ja": "Zero-G",
+   "en": "Zero-G",
+   "ko": "Zero-G",
+   "es": "Zero-G",
+   "fr": "Zero-G",
+   "zh": "Zero-G",
+   "zht": "Zero-G",
+   "pt": "Zero-G",
+   "de": "Zero-G",
+   "it": "Zero-G"
+  },
+  "view": {
+   "ja": "2011年設立のスタジオ。『月がきれい』などの丁寧な日常描写と、幅広いジャンルの受注で知られる。",
+   "en": "A studio founded in 2011, known for the careful everyday depiction of Tsuki ga Kirei and commissions across many genres.",
+   "ko": "2011년에 설립된 스튜디오. Tsuki ga Kirei의 정성스러운 일상 묘사와 다양한 장르의 수주 작업으로 알려져 있다.",
+   "es": "Un estudio fundado en 2011, conocido por la cuidadosa representación de lo cotidiano en Tsuki ga Kirei y por encargos en muchos géneros.",
+   "fr": "Un studio fondé en 2011, connu pour la représentation soignée du quotidien dans Tsuki ga Kirei et pour des commandes dans de nombreux genres.",
+   "zh": "一家成立于2011年的工作室，以 Tsuki ga Kirei 中细腻的日常描绘以及跨越多种类型的受托作品而闻名。",
+   "zht": "一家成立於2011年的工作室，以 Tsuki ga Kirei 中細膩的日常描繪以及跨越多種類型的受託作品而聞名。",
+   "pt": "Um estúdio fundado em 2011, conhecido pela cuidadosa representação do quotidiano em Tsuki ga Kirei e por encomendas em muitos géneros.",
+   "de": "Ein 2011 gegründetes Studio, bekannt für die sorgfältige Alltagsdarstellung von Tsuki ga Kirei und Aufträge in vielen Genres.",
+   "it": "Uno studio fondato nel 2011, noto per l'accurata rappresentazione della quotidianità in Tsuki ga Kirei e per commissioni in molti generi."
+  },
+  "works": [
+   "w224",
+   "w294",
+   "w351",
+   "w356"
+  ]
+ },
+ {
+  "id": "geno-studio",
+  "key": "ジェノスタジオ",
+  "kind": "studio",
+  "founded": 2015,
+  "hq": null,
+  "name": {
+   "ja": "ジェノスタジオ",
+   "en": "Geno Studio",
+   "ko": "Geno Studio",
+   "es": "Geno Studio",
+   "fr": "Geno Studio",
+   "zh": "Geno Studio",
+   "zht": "Geno Studio",
+   "pt": "Geno Studio",
+   "de": "Geno Studio",
+   "it": "Geno Studio"
+  },
+  "view": {
+   "ja": "2015年設立。『ゴールデンカムイ』を担い、寡作ながら重厚な作風で知られる。",
+   "en": "Founded in 2015; carrying Golden Kamuy, it is known for a weighty style despite a small output.",
+   "ko": "2015년 설립. Golden Kamuy를 맡으며, 작품 수는 적지만 묵직한 작풍으로 알려져 있다.",
+   "es": "Fundado en 2015; lleva Golden Kamuy y es conocido por un estilo pesado a pesar de su pequeña producción.",
+   "fr": "Fondé en 2015 ; il porte Golden Kamuy et est connu pour un style pesant malgré une production réduite.",
+   "zh": "成立于2015年；承担 Golden Kamuy，尽管产量不大，却以厚重的风格而闻名。",
+   "zht": "成立於2015年；承擔 Golden Kamuy，儘管產量不大，卻以厚重的風格而聞名。",
+   "pt": "Fundado em 2015; leva Golden Kamuy e é conhecido por um estilo pesado apesar da sua pequena produção.",
+   "de": "2015 gegründet; es trägt Golden Kamuy und ist trotz kleiner Produktion für einen gewichtigen Stil bekannt.",
+   "it": "Fondato nel 2015; porta Golden Kamuy ed è noto per uno stile pesante nonostante la piccola produzione."
+  },
+  "works": [
+   "w202",
+   "w214",
+   "w215",
+   "w298"
+  ]
+ },
+ {
+  "id": "81-produce",
+  "key": "81 Produce",
+  "kind": "agency",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "81 Produce",
+   "en": "81 Produce",
+   "ko": "81 Produce",
+   "es": "81 Produce",
+   "fr": "81 Produce",
+   "zh": "81 Produce",
+   "zht": "81 Produce",
+   "pt": "81 Produce",
+   "de": "81 Produce",
+   "it": "81 Produce"
+  },
+  "view": {
+   "ja": "本図鑑では『この素晴らしい世界に祝福を！』『ゆるキャン△』『へやキャン△』などの作品にエージェンシーとしてクレジットされている。",
+   "en": "In this atlas it is credited as an agency on works such as KONOSUBA - God's blessing on this wonderful world!, Laid-Back Camp, Room Camp.",
+   "ko": "이 도감에서는 KONOSUBA - God's blessing on this wonderful world!, Laid-Back Camp, Room Camp 등의 작품에서 에이전시로 표기되어 있다.",
+   "es": "En este atlas se le acredita como agencia en obras como KONOSUBA - God's blessing on this wonderful world!, Laid-Back Camp, Room Camp.",
+   "fr": "Dans cet atlas, il figure au générique en tant que agence pour des œuvres telles que KONOSUBA - God's blessing on this wonderful world!, Laid-Back Camp, Room Camp.",
+   "zh": "在本图鉴中，它在 KONOSUBA - God's blessing on this wonderful world!, Laid-Back Camp, Room Camp 等作品中被列为经纪机构。",
+   "zht": "在本圖鑑中，它在 KONOSUBA - God's blessing on this wonderful world!, Laid-Back Camp, Room Camp 等作品中被列為經紀機構。",
+   "pt": "Neste atlas, é creditado como agência em obras como KONOSUBA - God's blessing on this wonderful world!, Laid-Back Camp, Room Camp.",
+   "de": "In diesem Atlas wird es als Agentur bei Werken wie KONOSUBA - God's blessing on this wonderful world!, Laid-Back Camp, Room Camp genannt.",
+   "it": "In questo atlante è accreditato come agenzia in opere come KONOSUBA - God's blessing on this wonderful world!, Laid-Back Camp, Room Camp."
+  },
+  "works": [
+   "w174",
+   "w210",
+   "w265"
+  ]
+ },
+ {
+  "id": "c2c",
+  "key": "C2C",
+  "kind": "studio",
+  "founded": 2006,
+  "hq": null,
+  "name": {
+   "ja": "C2C",
+   "en": "C2C",
+   "ko": "C2C",
+   "es": "C2C",
+   "fr": "C2C",
+   "zh": "C2C",
+   "zht": "C2C",
+   "pt": "C2C",
+   "de": "C2C",
+   "it": "C2C"
+  },
+  "view": {
+   "ja": "『魔女の旅々』『転生したら剣でした』など、ファンタジー原作のアニメ化で評価を高めたスタジオ。",
+   "en": "A studio whose reputation rose with fantasy adaptations such as Wandering Witch and Reincarnated as a Sword.",
+   "ko": "Wandering Witch와 Reincarnated as a Sword 등 판타지 원작의 애니메이션화로 평가가 높아진 스튜디오.",
+   "es": "Un estudio cuya reputación creció con adaptaciones de fantasía como Wandering Witch y Reincarnated as a Sword.",
+   "fr": "Un studio dont la réputation a grandi avec des adaptations de fantasy telles que Wandering Witch et Reincarnated as a Sword.",
+   "zh": "一家凭借 Wandering Witch 和 Reincarnated as a Sword 等奇幻改编作品而声誉上升的工作室。",
+   "zht": "一家憑藉 Wandering Witch 和 Reincarnated as a Sword 等奇幻改編作品而聲譽上升的工作室。",
+   "pt": "Um estúdio cuja reputação cresceu com adaptações de fantasia como Wandering Witch e Reincarnated as a Sword.",
+   "de": "Ein Studio, dessen Ruf mit Fantasy-Adaptionen wie Wandering Witch und Reincarnated as a Sword wuchs.",
+   "it": "Uno studio la cui reputazione è cresciuta con adattamenti fantasy come Wandering Witch e Reincarnated as a Sword."
+  },
+  "works": [
+   "w291",
+   "w348",
+   "w357"
+  ]
+ },
+ {
+  "id": "cbc",
+  "key": "CBC",
+  "kind": "broadcaster",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "CBC",
+   "en": "CBC",
+   "ko": "CBC",
+   "es": "CBC",
+   "fr": "CBC",
+   "zh": "CBC",
+   "zht": "CBC",
+   "pt": "CBC",
+   "de": "CBC",
+   "it": "CBC"
+  },
+  "view": {
+   "ja": "本図鑑では『Angel Beats!』『戦隊大失格』『転生貴族、鑑定スキルで成り上がる』などの作品に放送局としてクレジットされている。",
+   "en": "In this atlas it is credited as a broadcaster on works such as Angel Beats!, Go! Go! Loser Ranger!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World.",
+   "ko": "이 도감에서는 Angel Beats!, Go! Go! Loser Ranger!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 등의 작품에서 방송사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como emisora en obras como Angel Beats!, Go! Go! Loser Ranger!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World.",
+   "fr": "Dans cet atlas, il figure au générique en tant que diffuseur pour des œuvres telles que Angel Beats!, Go! Go! Loser Ranger!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World.",
+   "zh": "在本图鉴中，它在 Angel Beats!, Go! Go! Loser Ranger!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 等作品中被列为广播公司。",
+   "zht": "在本圖鑑中，它在 Angel Beats!, Go! Go! Loser Ranger!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 等作品中被列為廣播公司。",
+   "pt": "Neste atlas, é creditado como emissora em obras como Angel Beats!, Go! Go! Loser Ranger!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World.",
+   "de": "In diesem Atlas wird es als Sender bei Werken wie Angel Beats!, Go! Go! Loser Ranger!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World genannt.",
+   "it": "In questo atlante è accreditato come emittente in opere come Angel Beats!, Go! Go! Loser Ranger!, As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World."
+  },
+  "works": [
+   "w128",
+   "w387",
+   "w397"
+  ]
+ },
+ {
+  "id": "emt",
+  "key": "EMT²",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "EMT²",
+   "en": "EMT²",
+   "ko": "EMT²",
+   "es": "EMT²",
+   "fr": "EMT²",
+   "zh": "EMT²",
+   "zht": "EMT²",
+   "pt": "EMT²",
+   "de": "EMT²",
+   "it": "EMT²"
+  },
+  "view": {
+   "ja": "本図鑑では『チート薬師のスローライフ～異世界に作ろうドラッグストア～』『勇者パーティーを追放されたビーストテイマー、最強種の猫耳少女と出会う』『異世界でもふもふなでなでするためにがんばってます。』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Drug Store in Another World: The Slow Life of a Cheat Pharmacist, Beast Tamer, Fluffy Paradise.",
+   "ko": "이 도감에서는 Drug Store in Another World: The Slow Life of a Cheat Pharmacist, Beast Tamer, Fluffy Paradise 등의 작품에서 애니메이션 제작사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como estudio de animación en obras como Drug Store in Another World: The Slow Life of a Cheat Pharmacist, Beast Tamer, Fluffy Paradise.",
+   "fr": "Dans cet atlas, il figure au générique en tant que studio d'animation pour des œuvres telles que Drug Store in Another World: The Slow Life of a Cheat Pharmacist, Beast Tamer, Fluffy Paradise.",
+   "zh": "在本图鉴中，它在 Drug Store in Another World: The Slow Life of a Cheat Pharmacist, Beast Tamer, Fluffy Paradise 等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在 Drug Store in Another World: The Slow Life of a Cheat Pharmacist, Beast Tamer, Fluffy Paradise 等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditado como estúdio de animação em obras como Drug Store in Another World: The Slow Life of a Cheat Pharmacist, Beast Tamer, Fluffy Paradise.",
+   "de": "In diesem Atlas wird es als Animationsstudio bei Werken wie Drug Store in Another World: The Slow Life of a Cheat Pharmacist, Beast Tamer, Fluffy Paradise genannt.",
+   "it": "In questo atlante è accreditato come studio di animazione in opere come Drug Store in Another World: The Slow Life of a Cheat Pharmacist, Beast Tamer, Fluffy Paradise."
+  },
+  "works": [
+   "w286",
+   "w335",
+   "w380"
+  ]
+ },
+ {
+  "id": "earth-star-entertainment",
+  "key": "Earth Star Entertainment",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Earth Star Entertainment",
+   "en": "Earth Star Entertainment",
+   "ko": "Earth Star Entertainment",
+   "es": "Earth Star Entertainment",
+   "fr": "Earth Star Entertainment",
+   "zh": "Earth Star Entertainment",
+   "zht": "Earth Star Entertainment",
+   "pt": "Earth Star Entertainment",
+   "de": "Earth Star Entertainment",
+   "it": "Earth Star Entertainment"
+  },
+  "view": {
+   "ja": "本図鑑では『即死チートが最強すぎて、異世界のやつらがまるで相手にならないんですが。』『俺は全てを【パリイ】する〜逆勘違いの世界最強は冒険者になりたい〜』『無職の英雄 別にスキルなんか要らなかったんだが』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as My Instant Death Ability Is Overpowered, I Parry Everything, Hero Without a Class: Who Even Needs Skills?!.",
+   "ko": "이 도감에서는 My Instant Death Ability Is Overpowered, I Parry Everything, Hero Without a Class: Who Even Needs Skills?! 등의 작품에서 출판사 / 원작 측 회사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como editorial / empresa del lado de la obra original en obras como My Instant Death Ability Is Overpowered, I Parry Everything, Hero Without a Class: Who Even Needs Skills?!.",
+   "fr": "Dans cet atlas, il figure au générique en tant que éditeur / société du côté de l'œuvre originale pour des œuvres telles que My Instant Death Ability Is Overpowered, I Parry Everything, Hero Without a Class: Who Even Needs Skills?!.",
+   "zh": "在本图鉴中，它在 My Instant Death Ability Is Overpowered, I Parry Everything, Hero Without a Class: Who Even Needs Skills?! 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 My Instant Death Ability Is Overpowered, I Parry Everything, Hero Without a Class: Who Even Needs Skills?! 等作品中被列為出版社/原作方公司。",
+   "pt": "Neste atlas, é creditado como editora / empresa do lado da obra original em obras como My Instant Death Ability Is Overpowered, I Parry Everything, Hero Without a Class: Who Even Needs Skills?!.",
+   "de": "In diesem Atlas wird es als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie My Instant Death Ability Is Overpowered, I Parry Everything, Hero Without a Class: Who Even Needs Skills?! genannt.",
+   "it": "In questo atlante è accreditato come editore / società dal lato dell'opera originale in opere come My Instant Death Ability Is Overpowered, I Parry Everything, Hero Without a Class: Who Even Needs Skills?!."
+  },
+  "works": [
+   "w395",
+   "w399",
+   "w419"
+  ]
+ },
+ {
+  "id": "felixfilm",
+  "key": "FelixFilm",
+  "kind": "studio",
+  "founded": 2014,
+  "hq": null,
+  "name": {
+   "ja": "FelixFilm",
+   "en": "FelixFilm",
+   "ko": "FelixFilm",
+   "es": "FelixFilm",
+   "fr": "FelixFilm",
+   "zh": "FelixFilm",
+   "zht": "FelixFilm",
+   "pt": "FelixFilm",
+   "de": "FelixFilm",
+   "it": "FelixFilm"
+  },
+  "view": {
+   "ja": "2014年設立のスタジオ。3DCGと2Dの融合を掲げ、『大怪獣のあとしまつ』ならぬ丁寧な小規模作品で知られる。",
+   "en": "A studio founded in 2014 pursuing fusions of 3DCG and 2D, known for careful small-scale works.",
+   "ko": "2014년에 설립된 스튜디오. 3DCG와 2D의 융합을 추구하며, 정성스러운 소규모 작품으로 알려져 있다.",
+   "es": "Un estudio fundado en 2014 que busca fusiones de 3DCG y 2D, conocido por obras cuidadosas de pequeña escala.",
+   "fr": "Un studio fondé en 2014 qui poursuit la fusion de la 3DCG et de la 2D, connu pour des œuvres soignées de petite échelle.",
+   "zh": "一家成立于2014年的工作室，追求 3DCG 与 2D 的融合，以用心的小规模作品而闻名。",
+   "zht": "一家成立於2014年的工作室，追求 3DCG 與 2D 的融合，以用心的小規模作品而聞名。",
+   "pt": "Um estúdio fundado em 2014 que procura fusões de 3DCG e 2D, conhecido por obras cuidadosas de pequena escala.",
+   "de": "Ein 2014 gegründetes Studio, das Fusionen von 3DCG und 2D anstrebt und für sorgfältige Werke in kleinem Maßstab bekannt ist.",
+   "it": "Uno studio fondato nel 2014 che persegue fusioni di 3DCG e 2D, noto per opere accurate di piccola scala."
+  },
+  "works": [
+   "w359",
+   "w407",
+   "w437"
+  ]
+ },
+ {
+  "id": "jinnan-studio",
+  "key": "Jinnan Studio",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Jinnan Studio",
+   "en": "Jinnan Studio",
+   "ko": "Jinnan Studio",
+   "es": "Jinnan Studio",
+   "fr": "Jinnan Studio",
+   "zh": "Jinnan Studio",
+   "zht": "Jinnan Studio",
+   "pt": "Jinnan Studio",
+   "de": "Jinnan Studio",
+   "it": "Jinnan Studio"
+  },
+  "view": {
+   "ja": "本図鑑では『英雄教室』『いずれ最強の錬金術師？』『勇者パーティーを追放された白魔導師、Sランク冒険者に拾われる ～この白魔導師が規格外すぎる～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as CLASSROOM FOR HEROES, Possibly the Greatest Alchemist of All Time, Scooped Up by an S-Rank Adventurer!.",
+   "ko": "이 도감에서는 CLASSROOM FOR HEROES, Possibly the Greatest Alchemist of All Time, Scooped Up by an S-Rank Adventurer! 등의 작품에서 제작·배급사로 표기되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como CLASSROOM FOR HEROES, Possibly the Greatest Alchemist of All Time, Scooped Up by an S-Rank Adventurer!.",
+   "fr": "Dans cet atlas, il figure au générique en tant que société de production/distribution pour des œuvres telles que CLASSROOM FOR HEROES, Possibly the Greatest Alchemist of All Time, Scooped Up by an S-Rank Adventurer!.",
+   "zh": "在本图鉴中，它在 CLASSROOM FOR HEROES, Possibly the Greatest Alchemist of All Time, Scooped Up by an S-Rank Adventurer! 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 CLASSROOM FOR HEROES, Possibly the Greatest Alchemist of All Time, Scooped Up by an S-Rank Adventurer! 等作品中被列為製作/發行公司。",
+   "pt": "Neste atlas, é creditado como empresa de produção/distribuição em obras como CLASSROOM FOR HEROES, Possibly the Greatest Alchemist of All Time, Scooped Up by an S-Rank Adventurer!.",
+   "de": "In diesem Atlas wird es als Produktions-/Vertriebsunternehmen bei Werken wie CLASSROOM FOR HEROES, Possibly the Greatest Alchemist of All Time, Scooped Up by an S-Rank Adventurer! genannt.",
+   "it": "In questo atlante è accreditato come società di produzione/distribuzione in opere come CLASSROOM FOR HEROES, Possibly the Greatest Alchemist of All Time, Scooped Up by an S-Rank Adventurer!."
+  },
+  "works": [
+   "w344",
+   "w424",
+   "w437"
+  ]
+ },
+ {
+  "id": "liber",
+  "key": "Liber",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Liber",
+   "en": "Liber",
+   "ko": "Liber",
+   "es": "Liber",
+   "fr": "Liber",
+   "zh": "Liber",
+   "zht": "Liber",
+   "pt": "Liber",
+   "de": "Liber",
+   "it": "Liber"
+  },
+  "view": {
+   "ja": "本図鑑では『ぐらんぶる』『氷属性男子とクールな同僚女子』『バーテンダー 神のグラス』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Grand Blue Dreaming, The Ice Guy and His Cool Female Colleague, BARTENDER Glass of God.",
+   "ko": "본 도감에서는 Grand Blue Dreaming, The Ice Guy and His Cool Female Colleague, BARTENDER Glass of God 등의 작품에 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas figura como editorial / empresa del lado de la obra original en obras como Grand Blue Dreaming, The Ice Guy and His Cool Female Colleague, BARTENDER Glass of God.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que Grand Blue Dreaming, The Ice Guy and His Cool Female Colleague, BARTENDER Glass of God.",
+   "zh": "在本图鉴中，它在Grand Blue Dreaming, The Ice Guy and His Cool Female Colleague, BARTENDER Glass of God等作品中被列为出版社·原作方公司。",
+   "zht": "在本圖鑑中，它在Grand Blue Dreaming, The Ice Guy and His Cool Female Colleague, BARTENDER Glass of God等作品中被列為出版社·原作方公司。",
+   "pt": "Neste atlas, é creditada como editora / empresa do lado da obra original em obras como Grand Blue Dreaming, The Ice Guy and His Cool Female Colleague, BARTENDER Glass of God.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Grand Blue Dreaming, The Ice Guy and His Cool Female Colleague, BARTENDER Glass of God genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come Grand Blue Dreaming, The Ice Guy and His Cool Female Colleague, BARTENDER Glass of God."
+  },
+  "works": [
+   "w224",
+   "w356",
+   "w391"
+  ]
+ },
+ {
+  "id": "mixi",
+  "key": "MIXI",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "MIXI",
+   "en": "MIXI",
+   "ko": "MIXI",
+   "es": "MIXI",
+   "fr": "MIXI",
+   "zh": "MIXI",
+   "zht": "MIXI",
+   "pt": "MIXI",
+   "de": "MIXI",
+   "it": "MIXI"
+  },
+  "view": {
+   "ja": "本図鑑では『虚構推理』『スプリガン』『一瞬で治療していたのに役立たずと追放された天才治癒師、闇ヒーラーとして楽しく生きる』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as In/Spectre, SPRIGGAN, The Brilliant Healer's New Life in the Shadows.",
+   "ko": "본 도감에서는 In/Spectre, SPRIGGAN, The Brilliant Healer's New Life in the Shadows 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como In/Spectre, SPRIGGAN, The Brilliant Healer's New Life in the Shadows.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que In/Spectre, SPRIGGAN, The Brilliant Healer's New Life in the Shadows.",
+   "zh": "在本图鉴中，它在In/Spectre, SPRIGGAN, The Brilliant Healer's New Life in the Shadows等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在In/Spectre, SPRIGGAN, The Brilliant Healer's New Life in the Shadows等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como In/Spectre, SPRIGGAN, The Brilliant Healer's New Life in the Shadows.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie In/Spectre, SPRIGGAN, The Brilliant Healer's New Life in the Shadows genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come In/Spectre, SPRIGGAN, The Brilliant Healer's New Life in the Shadows."
+  },
+  "works": [
+   "w260",
+   "w313",
+   "w431"
+  ]
+ },
+ {
+  "id": "ntt-plala",
+  "key": "NTT Plala",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "NTT Plala",
+   "en": "NTT Plala",
+   "ko": "NTT Plala",
+   "es": "NTT Plala",
+   "fr": "NTT Plala",
+   "zh": "NTT Plala",
+   "zht": "NTT Plala",
+   "pt": "NTT Plala",
+   "de": "NTT Plala",
+   "it": "NTT Plala"
+  },
+  "view": {
+   "ja": "本図鑑では『オーバーロード』『ヒナまつり』『盾の勇者の成り上がり』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Overlord, Hinamatsuri, The Rising of the Shield Hero.",
+   "ko": "본 도감에서는 Overlord, Hinamatsuri, The Rising of the Shield Hero 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Overlord, Hinamatsuri, The Rising of the Shield Hero.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Overlord, Hinamatsuri, The Rising of the Shield Hero.",
+   "zh": "在本图鉴中，它在Overlord, Hinamatsuri, The Rising of the Shield Hero等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Overlord, Hinamatsuri, The Rising of the Shield Hero等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Overlord, Hinamatsuri, The Rising of the Shield Hero.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Overlord, Hinamatsuri, The Rising of the Shield Hero genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Overlord, Hinamatsuri, The Rising of the Shield Hero."
+  },
+  "works": [
+   "w170",
+   "w216",
+   "w236"
+  ]
+ },
+ {
+  "id": "nichion",
+  "key": "Nichion",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Nichion",
+   "en": "Nichion",
+   "ko": "Nichion",
+   "es": "Nichion",
+   "fr": "Nichion",
+   "zh": "Nichion",
+   "zht": "Nichion",
+   "pt": "Nichion",
+   "de": "Nichion",
+   "it": "Nichion"
+  },
+  "view": {
+   "ja": "本図鑑では『月が導く異世界道中』『冰剣の魔術師が世界を統べる』『ハズレ枠の【状態異常スキル】で最強になった俺がすべてを蹂躙するまで』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as TSUKIMICHI -Moonlit Fantasy-, The Iceblade Sorcerer Shall Rule the World, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "ko": "본 도감에서는 TSUKIMICHI -Moonlit Fantasy-, The Iceblade Sorcerer Shall Rule the World, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells 등의 작품에 음악 레이블·음악 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como sello musical / empresa de producción musical en obras como TSUKIMICHI -Moonlit Fantasy-, The Iceblade Sorcerer Shall Rule the World, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "fr": "Dans cet atlas, elle est créditée comme label musical / société de production musicale sur des œuvres telles que TSUKIMICHI -Moonlit Fantasy-, The Iceblade Sorcerer Shall Rule the World, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "zh": "在本图鉴中，它在TSUKIMICHI -Moonlit Fantasy-, The Iceblade Sorcerer Shall Rule the World, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells等作品中被列为音乐厂牌·音乐制作公司。",
+   "zht": "在本圖鑑中，它在TSUKIMICHI -Moonlit Fantasy-, The Iceblade Sorcerer Shall Rule the World, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells等作品中被列為音樂廠牌·音樂製作公司。",
+   "pt": "Neste atlas, é creditada como selo musical / empresa de produção musical em obras como TSUKIMICHI -Moonlit Fantasy-, The Iceblade Sorcerer Shall Rule the World, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "de": "In diesem Atlas wird sie als Musiklabel / Musikproduktionsunternehmen bei Werken wie TSUKIMICHI -Moonlit Fantasy-, The Iceblade Sorcerer Shall Rule the World, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells genannt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale in opere come TSUKIMICHI -Moonlit Fantasy-, The Iceblade Sorcerer Shall Rule the World, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells."
+  },
+  "works": [
+   "w291",
+   "w354",
+   "w402"
+  ]
+ },
+ {
+  "id": "ray",
+  "key": "Ray",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Ray",
+   "en": "Ray",
+   "ko": "Ray",
+   "es": "Ray",
+   "fr": "Ray",
+   "zh": "Ray",
+   "zht": "Ray",
+   "pt": "Ray",
+   "de": "Ray",
+   "it": "Ray"
+  },
+  "view": {
+   "ja": "本図鑑では『ご注文はうさぎですか？』『ドロヘドロ』『勇者パーティーを追放された白魔導師、Sランク冒険者に拾われる ～この白魔導師が規格外すぎる～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Is the Order a Rabbit?, Dorohedoro, Scooped Up by an S-Rank Adventurer!.",
+   "ko": "본 도감에서는 Is the Order a Rabbit?, Dorohedoro, Scooped Up by an S-Rank Adventurer! 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Is the Order a Rabbit?, Dorohedoro, Scooped Up by an S-Rank Adventurer!.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Is the Order a Rabbit?, Dorohedoro, Scooped Up by an S-Rank Adventurer!.",
+   "zh": "在本图鉴中，它在Is the Order a Rabbit?, Dorohedoro, Scooped Up by an S-Rank Adventurer!等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Is the Order a Rabbit?, Dorohedoro, Scooped Up by an S-Rank Adventurer!等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Is the Order a Rabbit?, Dorohedoro, Scooped Up by an S-Rank Adventurer!.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Is the Order a Rabbit?, Dorohedoro, Scooped Up by an S-Rank Adventurer! genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Is the Order a Rabbit?, Dorohedoro, Scooped Up by an S-Rank Adventurer!."
+  },
+  "works": [
+   "w152",
+   "w262",
+   "w437"
+  ]
+ },
+ {
+  "id": "saber-links",
+  "key": "Saber Links",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Saber Links",
+   "en": "Saber Links",
+   "ko": "Saber Links",
+   "es": "Saber Links",
+   "fr": "Saber Links",
+   "zh": "Saber Links",
+   "zht": "Saber Links",
+   "pt": "Saber Links",
+   "de": "Saber Links",
+   "it": "Saber Links"
+  },
+  "view": {
+   "ja": "本図鑑では『ぐらんぶる』『異世界のんびり農家』『氷属性男子とクールな同僚女子』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Grand Blue Dreaming, Farming Life in Another World, The Ice Guy and His Cool Female Colleague.",
+   "ko": "본 도감에서는 Grand Blue Dreaming, Farming Life in Another World, The Ice Guy and His Cool Female Colleague 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Grand Blue Dreaming, Farming Life in Another World, The Ice Guy and His Cool Female Colleague.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Grand Blue Dreaming, Farming Life in Another World, The Ice Guy and His Cool Female Colleague.",
+   "zh": "在本图鉴中，它在Grand Blue Dreaming, Farming Life in Another World, The Ice Guy and His Cool Female Colleague等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Grand Blue Dreaming, Farming Life in Another World, The Ice Guy and His Cool Female Colleague等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Grand Blue Dreaming, Farming Life in Another World, The Ice Guy and His Cool Female Colleague.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Grand Blue Dreaming, Farming Life in Another World, The Ice Guy and His Cool Female Colleague genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Grand Blue Dreaming, Farming Life in Another World, The Ice Guy and His Cool Female Colleague."
+  },
+  "works": [
+   "w224",
+   "w351",
+   "w356"
+  ]
+ },
+ {
+  "id": "studio-blanc",
+  "key": "Studio Blanc.",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Studio Blanc.",
+   "en": "Studio Blanc.",
+   "ko": "Studio Blanc.",
+   "es": "Studio Blanc.",
+   "fr": "Studio Blanc.",
+   "zh": "Studio Blanc.",
+   "zht": "Studio Blanc.",
+   "pt": "Studio Blanc.",
+   "de": "Studio Blanc.",
+   "it": "Studio Blanc."
+  },
+  "view": {
+   "ja": "本図鑑では『ハッピーシュガーライフ』『うらみちお兄さん』『最強陰陽師の異世界転生記』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Happy Sugar Life, Life Lessons with Uramichi Oniisan, The Reincarnation of the Strongest Exorcist in Another World.",
+   "ko": "본 도감에서는 Happy Sugar Life, Life Lessons with Uramichi Oniisan, The Reincarnation of the Strongest Exorcist in Another World 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Happy Sugar Life, Life Lessons with Uramichi Oniisan, The Reincarnation of the Strongest Exorcist in Another World.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Happy Sugar Life, Life Lessons with Uramichi Oniisan, The Reincarnation of the Strongest Exorcist in Another World.",
+   "zh": "在本图鉴中，它在Happy Sugar Life, Life Lessons with Uramichi Oniisan, The Reincarnation of the Strongest Exorcist in Another World等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Happy Sugar Life, Life Lessons with Uramichi Oniisan, The Reincarnation of the Strongest Exorcist in Another World等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Happy Sugar Life, Life Lessons with Uramichi Oniisan, The Reincarnation of the Strongest Exorcist in Another World.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Happy Sugar Life, Life Lessons with Uramichi Oniisan, The Reincarnation of the Strongest Exorcist in Another World genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Happy Sugar Life, Life Lessons with Uramichi Oniisan, The Reincarnation of the Strongest Exorcist in Another World."
+  },
+  "works": [
+   "w229",
+   "w281",
+   "w349"
+  ]
+ },
+ {
+  "id": "tohan",
+  "key": "Tohan",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Tohan",
+   "en": "Tohan",
+   "ko": "Tohan",
+   "es": "Tohan",
+   "fr": "Tohan",
+   "zh": "Tohan",
+   "zht": "Tohan",
+   "pt": "Tohan",
+   "de": "Tohan",
+   "it": "Tohan"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王様、リトライ!』『四畳半タイムマシンブルース』『よふかしのうた』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Demon Lord, Retry!, The Tatami Time Machine Blues, Call of the Night.",
+   "ko": "본 도감에서는 Demon Lord, Retry!, The Tatami Time Machine Blues, Call of the Night 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Demon Lord, Retry!, The Tatami Time Machine Blues, Call of the Night.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Demon Lord, Retry!, The Tatami Time Machine Blues, Call of the Night.",
+   "zh": "在本图鉴中，它在Demon Lord, Retry!, The Tatami Time Machine Blues, Call of the Night等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Demon Lord, Retry!, The Tatami Time Machine Blues, Call of the Night等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Demon Lord, Retry!, The Tatami Time Machine Blues, Call of the Night.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry!, The Tatami Time Machine Blues, Call of the Night genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Demon Lord, Retry!, The Tatami Time Machine Blues, Call of the Night."
+  },
+  "works": [
+   "w248",
+   "w324",
+   "w329"
+  ]
+ },
+ {
+  "id": "armabianca",
+  "key": "armabianca",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "armabianca",
+   "en": "armabianca",
+   "ko": "armabianca",
+   "es": "armabianca",
+   "fr": "armabianca",
+   "zh": "armabianca",
+   "zht": "armabianca",
+   "pt": "armabianca",
+   "de": "armabianca",
+   "it": "armabianca"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王城でおやすみ』『異世界黙示録マイノグーラ ～破滅の文明で始める世界征服～』『フェルマーの料理』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Sleepy Princess in the Demon Castle, Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Fermat Kitchen.",
+   "ko": "본 도감에서는 Sleepy Princess in the Demon Castle, Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Fermat Kitchen 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Sleepy Princess in the Demon Castle, Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Fermat Kitchen.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Sleepy Princess in the Demon Castle, Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Fermat Kitchen.",
+   "zh": "在本图鉴中，它在Sleepy Princess in the Demon Castle, Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Fermat Kitchen等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Sleepy Princess in the Demon Castle, Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Fermat Kitchen等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Sleepy Princess in the Demon Castle, Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Fermat Kitchen.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Sleepy Princess in the Demon Castle, Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Fermat Kitchen genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Sleepy Princess in the Demon Castle, Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Fermat Kitchen."
+  },
+  "works": [
+   "w268",
+   "w433",
+   "w435"
+  ]
+ },
+ {
+  "id": "encourage-films",
+  "key": "エンカレッジフィルムズ",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "エンカレッジフィルムズ",
+   "en": "Encourage Films",
+   "ko": "Encourage Films",
+   "es": "Encourage Films",
+   "fr": "Encourage Films",
+   "zh": "Encourage Films",
+   "zht": "Encourage Films",
+   "pt": "Encourage Films",
+   "de": "Encourage Films",
+   "it": "Encourage Films"
+  },
+  "view": {
+   "ja": "本図鑑では『ご注文はうさぎですか？』『悪魔くん』『解雇された暗黒兵士（30代）のスローなセカンドライフ』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Is the Order a Rabbit?, Akuma Kun, Chillin' in My 30s After Getting Fired From the Demon King's Army.",
+   "ko": "본 도감에서는 Is the Order a Rabbit?, Akuma Kun, Chillin' in My 30s After Getting Fired From the Demon King's Army 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Is the Order a Rabbit?, Akuma Kun, Chillin' in My 30s After Getting Fired From the Demon King's Army.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Is the Order a Rabbit?, Akuma Kun, Chillin' in My 30s After Getting Fired From the Demon King's Army.",
+   "zh": "在本图鉴中，它在Is the Order a Rabbit?, Akuma Kun, Chillin' in My 30s After Getting Fired From the Demon King's Army等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在Is the Order a Rabbit?, Akuma Kun, Chillin' in My 30s After Getting Fired From the Demon King's Army等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Is the Order a Rabbit?, Akuma Kun, Chillin' in My 30s After Getting Fired From the Demon King's Army.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Is the Order a Rabbit?, Akuma Kun, Chillin' in My 30s After Getting Fired From the Demon King's Army genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Is the Order a Rabbit?, Akuma Kun, Chillin' in My 30s After Getting Fired From the Demon King's Army."
+  },
+  "works": [
+   "w152",
+   "w342",
+   "w358"
+  ]
+ },
+ {
+  "id": "studio-colorido",
+  "key": "スタジオコロリド",
+  "kind": "studio",
+  "founded": 2011,
+  "hq": null,
+  "name": {
+   "ja": "スタジオコロリド",
+   "en": "Studio Colorido",
+   "ko": "Studio Colorido",
+   "es": "Studio Colorido",
+   "fr": "Studio Colorido",
+   "zh": "Studio Colorido",
+   "zht": "Studio Colorido",
+   "pt": "Studio Colorido",
+   "de": "Studio Colorido",
+   "it": "Studio Colorido"
+  },
+  "view": {
+   "ja": "2011年設立。『ペンギン・ハイウェイ』『あめだま』など、色彩の美しい劇場作で知られる新進スタジオ。",
+   "en": "Founded in 2011, a rising studio known for colour-rich features such as Penguin Highway.",
+   "ko": "2011년에 설립되었으며, Penguin Highway와 같은 색채가 풍부한 극장 작품으로 알려진 신진 스튜디오.",
+   "es": "Fundado en 2011, un estudio emergente conocido por largometrajes ricos en color como Penguin Highway.",
+   "fr": "Fondé en 2011, un studio prometteur connu pour des longs métrages riches en couleurs tels que Penguin Highway.",
+   "zh": "成立于2011年，是一家以Penguin Highway等色彩丰富的剧场作品而闻名的新兴工作室。",
+   "zht": "成立於2011年，是一家以Penguin Highway等色彩豐富的劇場作品而聞名的新興工作室。",
+   "pt": "Fundado em 2011, um estúdio em ascensão conhecido por longas-metragens ricos em cores, como Penguin Highway.",
+   "de": "Gegründet 2011, ein aufstrebendes Studio, das für farbenreiche Spielfilme wie Penguin Highway bekannt ist.",
+   "it": "Fondato nel 2011, uno studio emergente noto per lungometraggi ricchi di colore come Penguin Highway."
+  },
+  "works": [
+   "w275",
+   "w298",
+   "w338"
+  ]
+ },
+ {
+  "id": "bibury-animation-studios",
+  "key": "バイブリーアニメーションスタジオ",
+  "kind": "studio",
+  "founded": 2017,
+  "hq": null,
+  "name": {
+   "ja": "バイブリーアニメーションスタジオ",
+   "en": "Bibury Animation Studios",
+   "ko": "Bibury Animation Studios",
+   "es": "Bibury Animation Studios",
+   "fr": "Bibury Animation Studios",
+   "zh": "Bibury Animation Studios",
+   "zht": "Bibury Animation Studios",
+   "pt": "Bibury Animation Studios",
+   "de": "Bibury Animation Studios",
+   "it": "Bibury Animation Studios"
+  },
+  "view": {
+   "ja": "本図鑑では『ブラック★★ロックシューター DAWN FALL』『ウィッチウォッチ』『ヤニねこ』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Black Rock Shooter: Dawn Fall, Witch Watch, Chainsmoker Cat.",
+   "ko": "본 도감에서는 Black Rock Shooter: Dawn Fall, Witch Watch, Chainsmoker Cat 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Black Rock Shooter: Dawn Fall, Witch Watch, Chainsmoker Cat.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Black Rock Shooter: Dawn Fall, Witch Watch, Chainsmoker Cat.",
+   "zh": "在本图鉴中，它在Black Rock Shooter: Dawn Fall, Witch Watch, Chainsmoker Cat等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在Black Rock Shooter: Dawn Fall, Witch Watch, Chainsmoker Cat等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Black Rock Shooter: Dawn Fall, Witch Watch, Chainsmoker Cat.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Black Rock Shooter: Dawn Fall, Witch Watch, Chainsmoker Cat genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Black Rock Shooter: Dawn Fall, Witch Watch, Chainsmoker Cat."
+  },
+  "works": [
+   "w326",
+   "w427",
+   "w442"
+  ]
+ },
+ {
+  "id": "brain-s-base",
+  "key": "ブレインズ・ベース",
+  "kind": "studio",
+  "founded": 1996,
+  "hq": null,
+  "name": {
+   "ja": "ブレインズ・ベース",
+   "en": "Brain's Base",
+   "ko": "Brain's Base",
+   "es": "Brain's Base",
+   "fr": "Brain's Base",
+   "zh": "Brain's Base",
+   "zht": "Brain's Base",
+   "pt": "Brain's Base",
+   "de": "Brain's Base",
+   "it": "Brain's Base"
+  },
+  "view": {
+   "ja": "1996年設立。『夏目友人帳』『デュラララ!!』など、文芸的な原作のアニメ化に定評のあるスタジオ。",
+   "en": "Founded in 1996, a studio valued for literary adaptations such as Natsume's Book of Friends and Durarara!!",
+   "ko": "1996년에 설립되었으며, Natsume's Book of Friends와 Durarara!! 같은 문예적인 원작의 애니메이션화로 정평이 난 스튜디오.",
+   "es": "Fundado en 1996, un estudio valorado por adaptaciones literarias como Natsume's Book of Friends y Durarara!!",
+   "fr": "Fondé en 1996, un studio apprécié pour ses adaptations d'œuvres littéraires telles que Natsume's Book of Friends et Durarara!!",
+   "zh": "成立于1996年，是一家以Natsume's Book of Friends、Durarara!!等文学性原作的动画化而备受好评的工作室。",
+   "zht": "成立於1996年，是一家以Natsume's Book of Friends、Durarara!!等文學性原作的動畫化而備受好評的工作室。",
+   "pt": "Fundado em 1996, um estúdio valorizado por adaptações literárias como Natsume's Book of Friends e Durarara!!",
+   "de": "Gegründet 1996, ein Studio, das für literarische Adaptionen wie Natsume's Book of Friends und Durarara!! geschätzt wird.",
+   "it": "Fondato nel 1996, uno studio apprezzato per adattamenti letterari come Natsume's Book of Friends e Durarara!!"
+  },
+  "works": [
+   "w215",
+   "w260",
+   "w282"
+  ]
+ },
+ {
+  "id": "a-sketch",
+  "key": "A-Sketch",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "A-Sketch",
+   "en": "A-Sketch",
+   "ko": "A-Sketch",
+   "es": "A-Sketch",
+   "fr": "A-Sketch",
+   "zh": "A-Sketch",
+   "zht": "A-Sketch",
+   "pt": "A-Sketch",
+   "de": "A-Sketch",
+   "it": "A-Sketch"
+  },
+  "view": {
+   "ja": "本図鑑では『月が導く異世界道中』『スキップとローファー』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as TSUKIMICHI -Moonlit Fantasy-, Skip and Loafer.",
+   "ko": "본 도감에서는 TSUKIMICHI -Moonlit Fantasy-, Skip and Loafer 등의 작품에 음악 레이블·음악 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como sello musical / empresa de producción musical en obras como TSUKIMICHI -Moonlit Fantasy-, Skip and Loafer.",
+   "fr": "Dans cet atlas, elle est créditée comme label musical / société de production musicale sur des œuvres telles que TSUKIMICHI -Moonlit Fantasy-, Skip and Loafer.",
+   "zh": "在本图鉴中，它在TSUKIMICHI -Moonlit Fantasy-, Skip and Loafer等作品中被列为音乐厂牌·音乐制作公司。",
+   "zht": "在本圖鑑中，它在TSUKIMICHI -Moonlit Fantasy-, Skip and Loafer等作品中被列為音樂廠牌·音樂製作公司。",
+   "pt": "Neste atlas, é creditada como selo musical / empresa de produção musical em obras como TSUKIMICHI -Moonlit Fantasy-, Skip and Loafer.",
+   "de": "In diesem Atlas wird sie als Musiklabel / Musikproduktionsunternehmen bei Werken wie TSUKIMICHI -Moonlit Fantasy-, Skip and Loafer genannt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale in opere come TSUKIMICHI -Moonlit Fantasy-, Skip and Loafer."
+  },
+  "works": [
+   "w291",
+   "w345"
+  ]
+ },
+ {
+  "id": "anima",
+  "key": "ANIMA",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "ANIMA",
+   "en": "ANIMA",
+   "ko": "ANIMA",
+   "es": "ANIMA",
+   "fr": "ANIMA",
+   "zh": "ANIMA",
+   "zht": "ANIMA",
+   "pt": "ANIMA",
+   "de": "ANIMA",
+   "it": "ANIMA"
+  },
+  "view": {
+   "ja": "ANIMAは、本図鑑では『スター・ウォーズ：ビジョンズ』『SAND LAND: THE SERIES』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "ANIMA is credited in this atlas as a production/distribution company on works such as Star Wars: Visions, SAND LAND: THE SERIES.",
+   "ko": "ANIMA는 본 도감에서 Star Wars: Visions, SAND LAND: THE SERIES 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "ANIMA figura en este atlas como empresa de producción/distribución en obras como Star Wars: Visions, SAND LAND: THE SERIES.",
+   "fr": "Dans cet atlas, ANIMA figure au générique d'œuvres telles que Star Wars: Visions, SAND LAND: THE SERIES en tant que société de production/distribution.",
+   "zh": "在本图鉴中，ANIMA被列为Star Wars: Visions, SAND LAND: THE SERIES等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，ANIMA被列為Star Wars: Visions, SAND LAND: THE SERIES等作品的製作/發行公司。",
+   "pt": "ANIMA figura neste atlas como empresa de produção/distribuição em obras como Star Wars: Visions, SAND LAND: THE SERIES.",
+   "de": "ANIMA ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Star Wars: Visions, SAND LAND: THE SERIES aufgeführt.",
+   "it": "In questo atlante, ANIMA figura nei crediti come società di produzione/distribuzione per opere come Star Wars: Visions, SAND LAND: THE SERIES."
+  },
+  "works": [
+   "w298",
+   "w400"
+  ]
+ },
+ {
+  "id": "aiming",
+  "key": "Aiming",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Aiming",
+   "en": "Aiming",
+   "ko": "Aiming",
+   "es": "Aiming",
+   "fr": "Aiming",
+   "zh": "Aiming",
+   "zht": "Aiming",
+   "pt": "Aiming",
+   "de": "Aiming",
+   "it": "Aiming"
+  },
+  "view": {
+   "ja": "本図鑑では『陰の実力者になりたくて！』『異修羅』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Eminence in Shadow, Ishura.",
+   "ko": "본 도감에서는 The Eminence in Shadow, Ishura 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como The Eminence in Shadow, Ishura.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Eminence in Shadow, Ishura.",
+   "zh": "在本图鉴中，它在The Eminence in Shadow, Ishura等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在The Eminence in Shadow, Ishura等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como The Eminence in Shadow, Ishura.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Eminence in Shadow, Ishura genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Eminence in Shadow, Ishura."
+  },
+  "works": [
+   "w318",
+   "w389"
+  ]
+ },
+ {
+  "id": "atelier-pontdarc",
+  "key": "Atelier Pontdarc",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Atelier Pontdarc",
+   "en": "Atelier Pontdarc",
+   "ko": "Atelier Pontdarc",
+   "es": "Atelier Pontdarc",
+   "fr": "Atelier Pontdarc",
+   "zh": "Atelier Pontdarc",
+   "zht": "Atelier Pontdarc",
+   "pt": "Atelier Pontdarc",
+   "de": "Atelier Pontdarc",
+   "it": "Atelier Pontdarc"
+  },
+  "view": {
+   "ja": "本図鑑では『異世界おじさん』『異世界失格』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Uncle from Another World, No Longer Allowed in Another World.",
+   "ko": "본 도감에서는 Uncle from Another World, No Longer Allowed in Another World 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Uncle from Another World, No Longer Allowed in Another World.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Uncle from Another World, No Longer Allowed in Another World.",
+   "zh": "在本图鉴中，它在Uncle from Another World, No Longer Allowed in Another World等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Uncle from Another World, No Longer Allowed in Another World等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Uncle from Another World, No Longer Allowed in Another World.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Uncle from Another World, No Longer Allowed in Another World genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Uncle from Another World, No Longer Allowed in Another World."
+  },
+  "works": [
+   "w321",
+   "w381"
+  ]
+ },
+ {
+  "id": "bs-asahi",
+  "key": "BS Asahi",
+  "kind": "broadcaster",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "BS Asahi",
+   "en": "BS Asahi",
+   "ko": "BS Asahi",
+   "es": "BS Asahi",
+   "fr": "BS Asahi",
+   "zh": "BS Asahi",
+   "zht": "BS Asahi",
+   "pt": "BS Asahi",
+   "de": "BS Asahi",
+   "it": "BS Asahi"
+  },
+  "view": {
+   "ja": "本図鑑では『スキップとローファー』『氷属性男子とクールな同僚女子』などの作品に放送局としてクレジットされている。",
+   "en": "In this atlas it is credited as a broadcaster on works such as Skip and Loafer, The Ice Guy and His Cool Female Colleague.",
+   "ko": "본 도감에서는 Skip and Loafer, The Ice Guy and His Cool Female Colleague 등의 작품에 방송사로 크레딧되어 있다.",
+   "es": "En este atlas figura como cadena de televisión en obras como Skip and Loafer, The Ice Guy and His Cool Female Colleague.",
+   "fr": "Dans cet atlas, elle est créditée comme chaîne de télévision sur des œuvres telles que Skip and Loafer, The Ice Guy and His Cool Female Colleague.",
+   "zh": "在本图鉴中，它在Skip and Loafer, The Ice Guy and His Cool Female Colleague等作品中被列为电视台。",
+   "zht": "在本圖鑑中，它在Skip and Loafer, The Ice Guy and His Cool Female Colleague等作品中被列為電視台。",
+   "pt": "Neste atlas, é creditada como emissora de televisão em obras como Skip and Loafer, The Ice Guy and His Cool Female Colleague.",
+   "de": "In diesem Atlas wird sie als Fernsehsender bei Werken wie Skip and Loafer, The Ice Guy and His Cool Female Colleague genannt.",
+   "it": "In questo atlante è accreditata come emittente televisiva in opere come Skip and Loafer, The Ice Guy and His Cool Female Colleague."
+  },
+  "works": [
+   "w345",
+   "w356"
+  ]
+ },
+ {
+  "id": "bento-box-entertainment",
+  "key": "Bento Box Entertainment",
+  "kind": "producer",
+  "founded": 2009,
+  "hq": null,
+  "name": {
+   "ja": "Bento Box Entertainment",
+   "en": "Bento Box Entertainment",
+   "ko": "Bento Box Entertainment",
+   "es": "Bento Box Entertainment",
+   "fr": "Bento Box Entertainment",
+   "zh": "Bento Box Entertainment",
+   "zht": "Bento Box Entertainment",
+   "pt": "Bento Box Entertainment",
+   "de": "Bento Box Entertainment",
+   "it": "Bento Box Entertainment"
+  },
+  "view": {
+   "ja": "本図鑑では『ボブズ・バーガーズ』『ハズビン・ホテルへようこそ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Bob's Burgers, Hazbin Hotel.",
+   "ko": "본 도감에서는 Bob's Burgers, Hazbin Hotel 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Bob's Burgers, Hazbin Hotel.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Bob's Burgers, Hazbin Hotel.",
+   "zh": "在本图鉴中，它在Bob's Burgers, Hazbin Hotel等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Bob's Burgers, Hazbin Hotel等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Bob's Burgers, Hazbin Hotel.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Bob's Burgers, Hazbin Hotel genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Bob's Burgers, Hazbin Hotel."
+  },
+  "works": [
+   "w130",
+   "w377"
+  ]
+ },
+ {
+  "id": "c-station",
+  "key": "C-Station",
+  "kind": "studio",
+  "founded": 2009,
+  "hq": null,
+  "name": {
+   "ja": "C-Station",
+   "en": "C-Station",
+   "ko": "C-Station",
+   "es": "C-Station",
+   "fr": "C-Station",
+   "zh": "C-Station",
+   "zht": "C-Station",
+   "pt": "C-Station",
+   "de": "C-Station",
+   "it": "C-Station"
+  },
+  "view": {
+   "ja": "本図鑑では『ゆるキャン△』『へやキャン△』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Laid-Back Camp, Room Camp.",
+   "ko": "본 도감에서는 Laid-Back Camp, Room Camp 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Laid-Back Camp, Room Camp.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Laid-Back Camp, Room Camp.",
+   "zh": "在本图鉴中，它在Laid-Back Camp, Room Camp等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在Laid-Back Camp, Room Camp等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Laid-Back Camp, Room Camp.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Laid-Back Camp, Room Camp genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Laid-Back Camp, Room Camp."
+  },
+  "works": [
+   "w210",
+   "w265"
+  ]
+ },
+ {
+  "id": "connect",
+  "key": "CONNECT",
+  "kind": "studio",
+  "founded": 2009,
+  "hq": null,
+  "name": {
+   "ja": "CONNECT",
+   "en": "CONNECT",
+   "ko": "CONNECT",
+   "es": "CONNECT",
+   "fr": "CONNECT",
+   "zh": "CONNECT",
+   "zht": "CONNECT",
+   "pt": "CONNECT",
+   "de": "CONNECT",
+   "it": "CONNECT"
+  },
+  "view": {
+   "ja": "本図鑑では『デスマーチからはじまる異世界狂想曲』『魔法科高校の優等生』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Death March to the Parallel World Rhapsody, The Honor at Magic High School.",
+   "ko": "본 도감에서는 Death March to the Parallel World Rhapsody, The Honor at Magic High School 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Death March to the Parallel World Rhapsody, The Honor at Magic High School.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Death March to the Parallel World Rhapsody, The Honor at Magic High School.",
+   "zh": "在本图鉴中，它在Death March to the Parallel World Rhapsody, The Honor at Magic High School等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在Death March to the Parallel World Rhapsody, The Honor at Magic High School等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Death March to the Parallel World Rhapsody, The Honor at Magic High School.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Death March to the Parallel World Rhapsody, The Honor at Magic High School genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Death March to the Parallel World Rhapsody, The Honor at Magic High School."
+  },
+  "works": [
+   "w212",
+   "w301"
+  ]
+ },
+ {
+  "id": "culture-entertainment",
+  "key": "Culture Entertainment",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Culture Entertainment",
+   "en": "Culture Entertainment",
+   "ko": "Culture Entertainment",
+   "es": "Culture Entertainment",
+   "fr": "Culture Entertainment",
+   "zh": "Culture Entertainment",
+   "zht": "Culture Entertainment",
+   "pt": "Culture Entertainment",
+   "de": "Culture Entertainment",
+   "it": "Culture Entertainment"
+  },
+  "view": {
+   "ja": "本図鑑では『無職の英雄 別にスキルなんか要らなかったんだが』『クレバテス-魔獣の王と赤子と屍の勇者』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Hero Without a Class: Who Even Needs Skills?!, Clevatess.",
+   "ko": "본 도감에서는 Hero Without a Class: Who Even Needs Skills?!, Clevatess 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Hero Without a Class: Who Even Needs Skills?!, Clevatess.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Hero Without a Class: Who Even Needs Skills?!, Clevatess.",
+   "zh": "在本图鉴中，它在Hero Without a Class: Who Even Needs Skills?!, Clevatess等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Hero Without a Class: Who Even Needs Skills?!, Clevatess等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Hero Without a Class: Who Even Needs Skills?!, Clevatess.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Hero Without a Class: Who Even Needs Skills?!, Clevatess genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Hero Without a Class: Who Even Needs Skills?!, Clevatess."
+  },
+  "works": [
+   "w419",
+   "w422"
+  ]
+ },
+ {
+  "id": "dax-production",
+  "key": "DAX Production",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "DAX Production",
+   "en": "DAX Production",
+   "ko": "DAX Production",
+   "es": "DAX Production",
+   "fr": "DAX Production",
+   "zh": "DAX Production",
+   "zht": "DAX Production",
+   "pt": "DAX Production",
+   "de": "DAX Production",
+   "it": "DAX Production"
+  },
+  "view": {
+   "ja": "本図鑑では『デンキ街の本屋さん』『デス・パレード』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Denki-gai, Death Parade.",
+   "ko": "본 도감에서는 Denki-gai, Death Parade 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Denki-gai, Death Parade.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Denki-gai, Death Parade.",
+   "zh": "在本图鉴中，它在Denki-gai, Death Parade等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Denki-gai, Death Parade等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Denki-gai, Death Parade.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Denki-gai, Death Parade genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Denki-gai, Death Parade."
+  },
+  "works": [
+   "w155",
+   "w162"
+  ]
+ },
+ {
+  "id": "dc",
+  "key": "DC",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "DC",
+   "en": "DC",
+   "ko": "DC",
+   "es": "DC",
+   "fr": "DC",
+   "zh": "DC",
+   "zht": "DC",
+   "pt": "DC",
+   "de": "DC",
+   "it": "DC"
+  },
+  "view": {
+   "ja": "本図鑑では『リトル・バットマン クリスマスの大冒険』『バットマン：マントの戦士』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Merry Little Batman, Batman: Caped Crusader.",
+   "ko": "본 도감에서는 Merry Little Batman, Batman: Caped Crusader 등의 작품에 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas figura como editorial / empresa del lado de la obra original en obras como Merry Little Batman, Batman: Caped Crusader.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que Merry Little Batman, Batman: Caped Crusader.",
+   "zh": "在本图鉴中，它在Merry Little Batman, Batman: Caped Crusader等作品中被列为出版社·原作方公司。",
+   "zht": "在本圖鑑中，它在Merry Little Batman, Batman: Caped Crusader等作品中被列為出版社·原作方公司。",
+   "pt": "Neste atlas, é creditada como editora / empresa do lado da obra original em obras como Merry Little Batman, Batman: Caped Crusader.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Merry Little Batman, Batman: Caped Crusader genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come Merry Little Batman, Batman: Caped Crusader."
+  },
+  "works": [
+   "w373",
+   "w378"
+  ]
+ },
+ {
+  "id": "dle",
+  "key": "DLE",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "DLE",
+   "en": "DLE",
+   "ko": "DLE",
+   "es": "DLE",
+   "fr": "DLE",
+   "zh": "DLE",
+   "zht": "DLE",
+   "pt": "DLE",
+   "de": "DLE",
+   "it": "DLE"
+  },
+  "view": {
+   "ja": "本図鑑では『犬とハサミは使いよう』『夜桜さんちの大作戦』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Dog & Scissors, Mission: Yozakura Family.",
+   "ko": "본 도감에서는 Dog & Scissors, Mission: Yozakura Family 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Dog & Scissors, Mission: Yozakura Family.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Dog & Scissors, Mission: Yozakura Family.",
+   "zh": "在本图鉴中，它在Dog & Scissors, Mission: Yozakura Family等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Dog & Scissors, Mission: Yozakura Family等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Dog & Scissors, Mission: Yozakura Family.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Dog & Scissors, Mission: Yozakura Family genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Dog & Scissors, Mission: Yozakura Family."
+  },
+  "works": [
+   "w142",
+   "w388"
+  ]
+ },
+ {
+  "id": "dmm-music",
+  "key": "DMM music",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "DMM music",
+   "en": "DMM music",
+   "ko": "DMM music",
+   "es": "DMM music",
+   "fr": "DMM music",
+   "zh": "DMM music",
+   "zht": "DMM music",
+   "pt": "DMM music",
+   "de": "DMM music",
+   "it": "DMM music"
+  },
+  "view": {
+   "ja": "本図鑑では『ブルーピリオド』『スキップとローファー』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as Blue Period, Skip and Loafer.",
+   "ko": "본 도감에서는 Blue Period, Skip and Loafer 등의 작품에 음악 레이블·음악 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como sello musical / empresa de producción musical en obras como Blue Period, Skip and Loafer.",
+   "fr": "Dans cet atlas, elle est créditée comme label musical / société de production musicale sur des œuvres telles que Blue Period, Skip and Loafer.",
+   "zh": "在本图鉴中，它在Blue Period, Skip and Loafer等作品中被列为音乐厂牌·音乐制作公司。",
+   "zht": "在本圖鑑中，它在Blue Period, Skip and Loafer等作品中被列為音樂廠牌·音樂製作公司。",
+   "pt": "Neste atlas, é creditada como selo musical / empresa de produção musical em obras como Blue Period, Skip and Loafer.",
+   "de": "In diesem Atlas wird sie als Musiklabel / Musikproduktionsunternehmen bei Werken wie Blue Period, Skip and Loafer genannt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale in opere come Blue Period, Skip and Loafer."
+  },
+  "works": [
+   "w302",
+   "w345"
+  ]
+ },
+ {
+  "id": "dmm-pictures",
+  "key": "DMM pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "DMM pictures",
+   "en": "DMM pictures",
+   "ko": "DMM pictures",
+   "es": "DMM pictures",
+   "fr": "DMM pictures",
+   "zh": "DMM pictures",
+   "zht": "DMM pictures",
+   "pt": "DMM pictures",
+   "de": "DMM pictures",
+   "it": "DMM pictures"
+  },
+  "view": {
+   "ja": "本図鑑では『月が導く異世界道中』『ブルーピリオド』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as TSUKIMICHI -Moonlit Fantasy-, Blue Period.",
+   "ko": "본 도감에서는 TSUKIMICHI -Moonlit Fantasy-, Blue Period 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como TSUKIMICHI -Moonlit Fantasy-, Blue Period.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que TSUKIMICHI -Moonlit Fantasy-, Blue Period.",
+   "zh": "在本图鉴中，它在TSUKIMICHI -Moonlit Fantasy-, Blue Period等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在TSUKIMICHI -Moonlit Fantasy-, Blue Period等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como TSUKIMICHI -Moonlit Fantasy-, Blue Period.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie TSUKIMICHI -Moonlit Fantasy-, Blue Period genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come TSUKIMICHI -Moonlit Fantasy-, Blue Period."
+  },
+  "works": [
+   "w291",
+   "w302"
+  ]
+ },
+ {
+  "id": "dena",
+  "key": "DeNA",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "DeNA",
+   "en": "DeNA",
+   "ko": "DeNA",
+   "es": "DeNA",
+   "fr": "DeNA",
+   "zh": "DeNA",
+   "zht": "DeNA",
+   "pt": "DeNA",
+   "de": "DeNA",
+   "it": "DeNA"
+  },
+  "view": {
+   "ja": "本図鑑では『ゆるキャン△』『へやキャン△』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Laid-Back Camp, Room Camp.",
+   "ko": "본 도감에서는 Laid-Back Camp, Room Camp 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Laid-Back Camp, Room Camp.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Laid-Back Camp, Room Camp.",
+   "zh": "在本图鉴中，它在Laid-Back Camp, Room Camp等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Laid-Back Camp, Room Camp等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Laid-Back Camp, Room Camp.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Laid-Back Camp, Room Camp genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Laid-Back Camp, Room Camp."
+  },
+  "works": [
+   "w210",
+   "w265"
+  ]
+ },
+ {
+  "id": "drive",
+  "key": "Drive",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Drive",
+   "en": "Drive",
+   "ko": "Drive",
+   "es": "Drive",
+   "fr": "Drive",
+   "zh": "Drive",
+   "zht": "Drive",
+   "pt": "Drive",
+   "de": "Drive",
+   "it": "Drive"
+  },
+  "view": {
+   "ja": "本図鑑では『この素晴らしい世界に祝福を！』『不滅のあなたへ』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as KONOSUBA - God's blessing on this wonderful world!, To Your Eternity.",
+   "ko": "본 도감에서는 KONOSUBA - God's blessing on this wonderful world!, To Your Eternity 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como KONOSUBA - God's blessing on this wonderful world!, To Your Eternity.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que KONOSUBA - God's blessing on this wonderful world!, To Your Eternity.",
+   "zh": "在本图鉴中，它在KONOSUBA - God's blessing on this wonderful world!, To Your Eternity等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在KONOSUBA - God's blessing on this wonderful world!, To Your Eternity等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como KONOSUBA - God's blessing on this wonderful world!, To Your Eternity.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie KONOSUBA - God's blessing on this wonderful world!, To Your Eternity genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come KONOSUBA - God's blessing on this wonderful world!, To Your Eternity."
+  },
+  "works": [
+   "w174",
+   "w282"
+  ]
+ },
+ {
+  "id": "fuji-creative-corporation",
+  "key": "Fuji Creative Corporation",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Fuji Creative Corporation",
+   "en": "Fuji Creative Corporation",
+   "ko": "Fuji Creative Corporation",
+   "es": "Fuji Creative Corporation",
+   "fr": "Fuji Creative Corporation",
+   "zh": "Fuji Creative Corporation",
+   "zht": "Fuji Creative Corporation",
+   "pt": "Fuji Creative Corporation",
+   "de": "Fuji Creative Corporation",
+   "it": "Fuji Creative Corporation"
+  },
+  "view": {
+   "ja": "本図鑑では『泣きたい私は猫をかぶる』『よふかしのうた』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as A Whisker Away, Call of the Night.",
+   "ko": "본 도감에서는 A Whisker Away, Call of the Night 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como A Whisker Away, Call of the Night.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que A Whisker Away, Call of the Night.",
+   "zh": "在本图鉴中，它在A Whisker Away, Call of the Night等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在A Whisker Away, Call of the Night等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como A Whisker Away, Call of the Night.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie A Whisker Away, Call of the Night genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come A Whisker Away, Call of the Night."
+  },
+  "works": [
+   "w275",
+   "w329"
+  ]
+ },
+ {
+  "id": "fuzzy-door-productions",
+  "key": "Fuzzy Door Productions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Fuzzy Door Productions",
+   "en": "Fuzzy Door Productions",
+   "ko": "Fuzzy Door Productions",
+   "es": "Fuzzy Door Productions",
+   "fr": "Fuzzy Door Productions",
+   "zh": "Fuzzy Door Productions",
+   "zht": "Fuzzy Door Productions",
+   "pt": "Fuzzy Door Productions",
+   "de": "Fuzzy Door Productions",
+   "it": "Fuzzy Door Productions"
+  },
+  "view": {
+   "ja": "本図鑑では『ファミリー・ガイ』『アメリカン・ダッド』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Family Guy, American Dad!.",
+   "ko": "본 도감에서는 Family Guy, American Dad! 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Family Guy, American Dad!.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Family Guy, American Dad!.",
+   "zh": "在本图鉴中，它在Family Guy, American Dad!等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Family Guy, American Dad!等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Family Guy, American Dad!.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Family Guy, American Dad! genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Family Guy, American Dad!."
+  },
+  "works": [
+   "w115",
+   "w120"
+  ]
+ },
+ {
+  "id": "gyao",
+  "key": "GYAO",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "GYAO",
+   "en": "GYAO",
+   "ko": "GYAO",
+   "es": "GYAO",
+   "fr": "GYAO",
+   "zh": "GYAO",
+   "zht": "GYAO",
+   "pt": "GYAO",
+   "de": "GYAO",
+   "it": "GYAO"
+  },
+  "view": {
+   "ja": "本図鑑では『UQ HOLDER!～魔法先生ネギま！2～』『虚構推理』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as UQ Holder!, In/Spectre.",
+   "ko": "본 도감에서는 UQ Holder!, In/Spectre 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como UQ Holder!, In/Spectre.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que UQ Holder!, In/Spectre.",
+   "zh": "在本图鉴中，它在UQ Holder!, In/Spectre等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在UQ Holder!, In/Spectre等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como UQ Holder!, In/Spectre.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie UQ Holder!, In/Spectre genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come UQ Holder!, In/Spectre."
+  },
+  "works": [
+   "w200",
+   "w260"
+  ]
+ },
+ {
+  "id": "glovision",
+  "key": "Glovision",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Glovision",
+   "en": "Glovision",
+   "ko": "Glovision",
+   "es": "Glovision",
+   "fr": "Glovision",
+   "zh": "Glovision",
+   "zht": "Glovision",
+   "pt": "Glovision",
+   "de": "Glovision",
+   "it": "Glovision"
+  },
+  "view": {
+   "ja": "本図鑑では『盾の勇者の成り上がり』『世界最高の暗殺者、異世界貴族に転生する』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Rising of the Shield Hero, The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "ko": "본 도감에서는 The Rising of the Shield Hero, The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como The Rising of the Shield Hero, The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Rising of the Shield Hero, The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "zh": "在本图鉴中，它在The Rising of the Shield Hero, The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在The Rising of the Shield Hero, The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como The Rising of the Shield Hero, The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Rising of the Shield Hero, The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Rising of the Shield Hero, The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat."
+  },
+  "works": [
+   "w236",
+   "w304"
+  ]
+ },
+ {
+  "id": "happinet-media-marketing",
+  "key": "Happinet Media Marketing",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Happinet Media Marketing",
+   "en": "Happinet Media Marketing",
+   "ko": "Happinet Media Marketing",
+   "es": "Happinet Media Marketing",
+   "fr": "Happinet Media Marketing",
+   "zh": "Happinet Media Marketing",
+   "zht": "Happinet Media Marketing",
+   "pt": "Happinet Media Marketing",
+   "de": "Happinet Media Marketing",
+   "it": "Happinet Media Marketing"
+  },
+  "view": {
+   "ja": "本図鑑では『異世界黙示録マイノグーラ ～破滅の文明で始める世界征服～』『勇者パーティーを追放された白魔導師、Sランク冒険者に拾われる ～この白魔導師が規格外すぎる～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Scooped Up by an S-Rank Adventurer!.",
+   "ko": "본 도감에서는 Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Scooped Up by an S-Rank Adventurer! 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Scooped Up by an S-Rank Adventurer!.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Scooped Up by an S-Rank Adventurer!.",
+   "zh": "在本图鉴中，它在Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Scooped Up by an S-Rank Adventurer!等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Scooped Up by an S-Rank Adventurer!等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Scooped Up by an S-Rank Adventurer!.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Scooped Up by an S-Rank Adventurer! genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin, Scooped Up by an S-Rank Adventurer!."
+  },
+  "works": [
+   "w433",
+   "w437"
+  ]
+ },
+ {
+  "id": "happinet-phantom-studios",
+  "key": "Happinet Phantom Studios",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Happinet Phantom Studios",
+   "en": "Happinet Phantom Studios",
+   "ko": "Happinet Phantom Studios",
+   "es": "Happinet Phantom Studios",
+   "fr": "Happinet Phantom Studios",
+   "zh": "Happinet Phantom Studios",
+   "zht": "Happinet Phantom Studios",
+   "pt": "Happinet Phantom Studios",
+   "de": "Happinet Phantom Studios",
+   "it": "Happinet Phantom Studios"
+  },
+  "view": {
+   "ja": "本図鑑では『はたらく魔王さま！』『没落予定の貴族だけど、暇だったから魔法を極めてみた』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Devil Is a Part-Timer!, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "ko": "본 도감에서는 The Devil Is a Part-Timer!, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como The Devil Is a Part-Timer!, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Devil Is a Part-Timer!, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "zh": "在本图鉴中，它在The Devil Is a Part-Timer!, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在The Devil Is a Part-Timer!, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como The Devil Is a Part-Timer!, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Devil Is a Part-Timer!, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Devil Is a Part-Timer!, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic."
+  },
+  "works": [
+   "w141",
+   "w425"
+  ]
+ },
+ {
+  "id": "hobby-japan",
+  "key": "Hobby Japan",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Hobby Japan",
+   "en": "Hobby Japan",
+   "ko": "Hobby Japan",
+   "es": "Hobby Japan",
+   "fr": "Hobby Japan",
+   "zh": "Hobby Japan",
+   "zht": "Hobby Japan",
+   "pt": "Hobby Japan",
+   "de": "Hobby Japan",
+   "it": "Hobby Japan"
+  },
+  "view": {
+   "ja": "本図鑑では『精霊幻想記』『信じていた仲間達にダンジョン奥地で殺されかけたがギフト『無限ガチャ』でレベル9999の仲間達を手に入れて元パーティーメンバーと世界に復讐＆『ざまぁ！』します！』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Seirei Gensouki: Spirit Chronicles, My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "ko": "본 도감에서는 Seirei Gensouki: Spirit Chronicles, My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! 등의 작품에 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas figura como editorial / empresa del lado de la obra original en obras como Seirei Gensouki: Spirit Chronicles, My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que Seirei Gensouki: Spirit Chronicles, My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "zh": "在本图鉴中，它在Seirei Gensouki: Spirit Chronicles, My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!等作品中被列为出版社·原作方公司。",
+   "zht": "在本圖鑑中，它在Seirei Gensouki: Spirit Chronicles, My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!等作品中被列為出版社·原作方公司。",
+   "pt": "Neste atlas, é creditada como editora / empresa do lado da obra original em obras como Seirei Gensouki: Spirit Chronicles, My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Seirei Gensouki: Spirit Chronicles, My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come Seirei Gensouki: Spirit Chronicles, My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!."
+  },
+  "works": [
+   "w297",
+   "w432"
+  ]
+ },
+ {
+  "id": "ichijinsha",
+  "key": "Ichijinsha",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Ichijinsha",
+   "en": "Ichijinsha",
+   "ko": "Ichijinsha",
+   "es": "Ichijinsha",
+   "fr": "Ichijinsha",
+   "zh": "Ichijinsha",
+   "zht": "Ichijinsha",
+   "pt": "Ichijinsha",
+   "de": "Ichijinsha",
+   "it": "Ichijinsha"
+  },
+  "view": {
+   "ja": "本図鑑では『ヲタクに恋は難しい』『お兄ちゃんはおしまい！』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Wotakoi: Love Is Hard for Otaku, ONIMAI: I'm Now Your Sister!.",
+   "ko": "본 도감에서는 Wotakoi: Love Is Hard for Otaku, ONIMAI: I'm Now Your Sister! 등의 작품에 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas figura como editorial / empresa del lado de la obra original en obras como Wotakoi: Love Is Hard for Otaku, ONIMAI: I'm Now Your Sister!.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que Wotakoi: Love Is Hard for Otaku, ONIMAI: I'm Now Your Sister!.",
+   "zh": "在本图鉴中，它在Wotakoi: Love Is Hard for Otaku, ONIMAI: I'm Now Your Sister!等作品中被列为出版社·原作方公司。",
+   "zht": "在本圖鑑中，它在Wotakoi: Love Is Hard for Otaku, ONIMAI: I'm Now Your Sister!等作品中被列為出版社·原作方公司。",
+   "pt": "Neste atlas, é creditada como editora / empresa do lado da obra original em obras como Wotakoi: Love Is Hard for Otaku, ONIMAI: I'm Now Your Sister!.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Wotakoi: Love Is Hard for Otaku, ONIMAI: I'm Now Your Sister! genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come Wotakoi: Love Is Hard for Otaku, ONIMAI: I'm Now Your Sister!."
+  },
+  "works": [
+   "w220",
+   "w353"
+  ]
+ },
+ {
+  "id": "jumondou",
+  "key": "Jumondou",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Jumondou",
+   "en": "Jumondou",
+   "ko": "Jumondou",
+   "es": "Jumondou",
+   "fr": "Jumondou",
+   "zh": "Jumondou",
+   "zht": "Jumondou",
+   "pt": "Jumondou",
+   "de": "Jumondou",
+   "it": "Jumondou"
+  },
+  "view": {
+   "ja": "本図鑑では『月刊少女野崎くん』『悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Monthly Girls' Nozaki-kun, Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord.",
+   "ko": "본 도감에서는 Monthly Girls' Nozaki-kun, Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Monthly Girls' Nozaki-kun, Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Monthly Girls' Nozaki-kun, Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord.",
+   "zh": "在本图鉴中，它在Monthly Girls' Nozaki-kun, Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Monthly Girls' Nozaki-kun, Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Monthly Girls' Nozaki-kun, Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Monthly Girls' Nozaki-kun, Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Monthly Girls' Nozaki-kun, Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord."
+  },
+  "works": [
+   "w154",
+   "w390"
+  ]
+ },
+ {
+  "id": "kddi",
+  "key": "KDDI",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "KDDI",
+   "en": "KDDI",
+   "ko": "KDDI",
+   "es": "KDDI",
+   "fr": "KDDI",
+   "zh": "KDDI",
+   "zht": "KDDI",
+   "pt": "KDDI",
+   "de": "KDDI",
+   "it": "KDDI"
+  },
+  "view": {
+   "ja": "本図鑑では『ジョゼと虎と魚たち』『泣きたい私は猫をかぶる』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Josee, the Tiger and the Fish, A Whisker Away.",
+   "ko": "본 도감에서는 Josee, the Tiger and the Fish, A Whisker Away 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Josee, the Tiger and the Fish, A Whisker Away.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Josee, the Tiger and the Fish, A Whisker Away.",
+   "zh": "在本图鉴中，它在Josee, the Tiger and the Fish, A Whisker Away等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Josee, the Tiger and the Fish, A Whisker Away等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Josee, the Tiger and the Fish, A Whisker Away.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Josee, the Tiger and the Fish, A Whisker Away genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Josee, the Tiger and the Fish, A Whisker Away."
+  },
+  "works": [
+   "w274",
+   "w275"
+  ]
+ },
+ {
+  "id": "klab",
+  "key": "KLab",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "KLab",
+   "en": "KLab",
+   "ko": "KLab",
+   "es": "KLab",
+   "fr": "KLab",
+   "zh": "KLab",
+   "zht": "KLab",
+   "pt": "KLab",
+   "de": "KLab",
+   "it": "KLab"
+  },
+  "view": {
+   "ja": "本図鑑では『デスマーチからはじまる異世界狂想曲』『ケンガンアシュラ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Death March to the Parallel World Rhapsody, KENGAN ASHURA.",
+   "ko": "본 도감에서는 Death March to the Parallel World Rhapsody, KENGAN ASHURA 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Death March to the Parallel World Rhapsody, KENGAN ASHURA.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Death March to the Parallel World Rhapsody, KENGAN ASHURA.",
+   "zh": "在本图鉴中，它在Death March to the Parallel World Rhapsody, KENGAN ASHURA等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Death March to the Parallel World Rhapsody, KENGAN ASHURA等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Death March to the Parallel World Rhapsody, KENGAN ASHURA.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Death March to the Parallel World Rhapsody, KENGAN ASHURA genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Death March to the Parallel World Rhapsody, KENGAN ASHURA."
+  },
+  "works": [
+   "w212",
+   "w251"
+  ]
+ },
+ {
+  "id": "kamikaze-douga",
+  "key": "Kamikaze Douga",
+  "kind": "producer",
+  "founded": 2003,
+  "hq": null,
+  "name": {
+   "ja": "Kamikaze Douga",
+   "en": "Kamikaze Douga",
+   "ko": "Kamikaze Douga",
+   "es": "Kamikaze Douga",
+   "fr": "Kamikaze Douga",
+   "zh": "Kamikaze Douga",
+   "zht": "Kamikaze Douga",
+   "pt": "Kamikaze Douga",
+   "de": "Kamikaze Douga",
+   "it": "Kamikaze Douga"
+  },
+  "view": {
+   "ja": "Kamikaze Dougaは、本図鑑では『スター・ウォーズ：ビジョンズ』『SAND LAND: THE SERIES』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Kamikaze Douga is credited in this atlas as a production/distribution company on works such as Star Wars: Visions, SAND LAND: THE SERIES.",
+   "ko": "Kamikaze Douga는 본 도감에서 Star Wars: Visions, SAND LAND: THE SERIES 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Kamikaze Douga figura en este atlas como empresa de producción/distribución en obras como Star Wars: Visions, SAND LAND: THE SERIES.",
+   "fr": "Dans cet atlas, Kamikaze Douga figure au générique d'œuvres telles que Star Wars: Visions, SAND LAND: THE SERIES en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Kamikaze Douga被列为Star Wars: Visions, SAND LAND: THE SERIES等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Kamikaze Douga被列為Star Wars: Visions, SAND LAND: THE SERIES等作品的製作/發行公司。",
+   "pt": "Kamikaze Douga figura neste atlas como empresa de produção/distribuição em obras como Star Wars: Visions, SAND LAND: THE SERIES.",
+   "de": "Kamikaze Douga ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Star Wars: Visions, SAND LAND: THE SERIES aufgeführt.",
+   "it": "In questo atlante, Kamikaze Douga figura nei crediti come società di produzione/distribuzione per opere come Star Wars: Visions, SAND LAND: THE SERIES."
+  },
+  "works": [
+   "w298",
+   "w400"
+  ]
+ },
+ {
+  "id": "kinoshita-group",
+  "key": "Kinoshita Group",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Kinoshita Group",
+   "en": "Kinoshita Group",
+   "ko": "Kinoshita Group",
+   "es": "Kinoshita Group",
+   "fr": "Kinoshita Group",
+   "zh": "Kinoshita Group",
+   "zht": "Kinoshita Group",
+   "pt": "Kinoshita Group",
+   "de": "Kinoshita Group",
+   "it": "Kinoshita Group"
+  },
+  "view": {
+   "ja": "Kinoshita Groupは、本図鑑では『劇場版 美少女戦士セーラームーンEternal 前編』『劇場版 美少女戦士セーラームーンEternal 後編』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Kinoshita Group is credited in this atlas as a production/distribution company on works such as Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2.",
+   "ko": "Kinoshita Group은 본 도감에서 Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Kinoshita Group figura en este atlas como empresa de producción/distribución en obras como Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2.",
+   "fr": "Dans cet atlas, Kinoshita Group figure au générique d'œuvres telles que Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2 en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Kinoshita Group被列为Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Kinoshita Group被列為Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2等作品的製作/發行公司。",
+   "pt": "Kinoshita Group figura neste atlas como empresa de produção/distribuição em obras como Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2.",
+   "de": "Kinoshita Group ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2 aufgeführt.",
+   "it": "In questo atlante, Kinoshita Group figura nei crediti come società di produzione/distribuzione per opere come Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2."
+  },
+  "works": [
+   "w309",
+   "w311"
+  ]
+ },
+ {
+  "id": "larx-entertainment",
+  "key": "Larx Entertainment",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Larx Entertainment",
+   "en": "Larx Entertainment",
+   "ko": "Larx Entertainment",
+   "es": "Larx Entertainment",
+   "fr": "Larx Entertainment",
+   "zh": "Larx Entertainment",
+   "zht": "Larx Entertainment",
+   "pt": "Larx Entertainment",
+   "de": "Larx Entertainment",
+   "it": "Larx Entertainment"
+  },
+  "view": {
+   "ja": "本図鑑では『ケンガンアシュラ』『Tekken: Bloodline』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as KENGAN ASHURA, Tekken: Bloodline.",
+   "ko": "본 도감에서는 KENGAN ASHURA, Tekken: Bloodline 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como KENGAN ASHURA, Tekken: Bloodline.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que KENGAN ASHURA, Tekken: Bloodline.",
+   "zh": "在本图鉴中，它在KENGAN ASHURA, Tekken: Bloodline等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在KENGAN ASHURA, Tekken: Bloodline等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como KENGAN ASHURA, Tekken: Bloodline.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie KENGAN ASHURA, Tekken: Bloodline genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come KENGAN ASHURA, Tekken: Bloodline."
+  },
+  "works": [
+   "w251",
+   "w332"
+  ]
+ },
+ {
+  "id": "lay-duce",
+  "key": "Lay-duce",
+  "kind": "studio",
+  "founded": 2013,
+  "hq": null,
+  "name": {
+   "ja": "Lay-duce",
+   "en": "Lay-duce",
+   "ko": "Lay-duce",
+   "es": "Lay-duce",
+   "fr": "Lay-duce",
+   "zh": "Lay-duce",
+   "zht": "Lay-duce",
+   "pt": "Lay-duce",
+   "de": "Lay-duce",
+   "it": "Lay-duce"
+  },
+  "view": {
+   "ja": "本図鑑では『ライジングインパクト』『クレバテス-魔獣の王と赤子と屍の勇者』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Rising Impact, Clevatess.",
+   "ko": "본 도감에서는 Rising Impact, Clevatess 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Rising Impact, Clevatess.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Rising Impact, Clevatess.",
+   "zh": "在本图鉴中，它在Rising Impact, Clevatess等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在Rising Impact, Clevatess等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Rising Impact, Clevatess.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Rising Impact, Clevatess genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Rising Impact, Clevatess."
+  },
+  "works": [
+   "w401",
+   "w422"
+  ]
+ },
+ {
+  "id": "marvy-jack",
+  "key": "Marvy Jack",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Marvy Jack",
+   "en": "Marvy Jack",
+   "ko": "Marvy Jack",
+   "es": "Marvy Jack",
+   "fr": "Marvy Jack",
+   "zh": "Marvy Jack",
+   "zht": "Marvy Jack",
+   "pt": "Marvy Jack",
+   "de": "Marvy Jack",
+   "it": "Marvy Jack"
+  },
+  "view": {
+   "ja": "本図鑑では『陰陽師』『没落予定の貴族だけど、暇だったから魔法を極めてみた』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Onmyoji, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "ko": "본 도감에서는 Onmyoji, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Onmyoji, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Onmyoji, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "zh": "在本图鉴中，它在Onmyoji, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Onmyoji, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Onmyoji, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Onmyoji, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Onmyoji, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic."
+  },
+  "works": [
+   "w365",
+   "w425"
+  ]
+ },
+ {
+  "id": "medicos-entertainment",
+  "key": "Medicos Entertainment",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Medicos Entertainment",
+   "en": "Medicos Entertainment",
+   "ko": "Medicos Entertainment",
+   "es": "Medicos Entertainment",
+   "fr": "Medicos Entertainment",
+   "zh": "Medicos Entertainment",
+   "zht": "Medicos Entertainment",
+   "pt": "Medicos Entertainment",
+   "de": "Medicos Entertainment",
+   "it": "Medicos Entertainment"
+  },
+  "view": {
+   "ja": "本図鑑では『スライム倒して300年、知らないうちにレベルMAXになってました』『月が導く異世界道中』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as I've Been Killing Slimes for 300 Years and Maxed Out My Level, TSUKIMICHI -Moonlit Fantasy-.",
+   "ko": "본 도감에서는 I've Been Killing Slimes for 300 Years and Maxed Out My Level, TSUKIMICHI -Moonlit Fantasy- 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como I've Been Killing Slimes for 300 Years and Maxed Out My Level, TSUKIMICHI -Moonlit Fantasy-.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que I've Been Killing Slimes for 300 Years and Maxed Out My Level, TSUKIMICHI -Moonlit Fantasy-.",
+   "zh": "在本图鉴中，它在I've Been Killing Slimes for 300 Years and Maxed Out My Level, TSUKIMICHI -Moonlit Fantasy-等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在I've Been Killing Slimes for 300 Years and Maxed Out My Level, TSUKIMICHI -Moonlit Fantasy-等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como I've Been Killing Slimes for 300 Years and Maxed Out My Level, TSUKIMICHI -Moonlit Fantasy-.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie I've Been Killing Slimes for 300 Years and Maxed Out My Level, TSUKIMICHI -Moonlit Fantasy- genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come I've Been Killing Slimes for 300 Years and Maxed Out My Level, TSUKIMICHI -Moonlit Fantasy-."
+  },
+  "works": [
+   "w283",
+   "w291"
+  ]
+ },
+ {
+  "id": "millepensee",
+  "key": "Millepensee",
+  "kind": "studio",
+  "founded": 2013,
+  "hq": null,
+  "name": {
+   "ja": "Millepensee",
+   "en": "Millepensee",
+   "ko": "Millepensee",
+   "es": "Millepensee",
+   "fr": "Millepensee",
+   "zh": "Millepensee",
+   "zht": "Millepensee",
+   "pt": "Millepensee",
+   "de": "Millepensee",
+   "it": "Millepensee"
+  },
+  "view": {
+   "ja": "本図鑑では『蜘蛛ですが、なにか？』『異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as So I'm a Spider, So What?, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too.",
+   "ko": "본 도감에서는 So I'm a Spider, So What?, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como So I'm a Spider, So What?, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que So I'm a Spider, So What?, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too.",
+   "zh": "在本图鉴中，它在So I'm a Spider, So What?, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在So I'm a Spider, So What?, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como So I'm a Spider, So What?, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie So I'm a Spider, So What?, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come So I'm a Spider, So What?, I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too."
+  },
+  "works": [
+   "w284",
+   "w361"
+  ]
+ },
+ {
+  "id": "nhk-enterprises",
+  "key": "NHK Enterprises",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "NHK Enterprises",
+   "en": "NHK Enterprises",
+   "ko": "NHK Enterprises",
+   "es": "NHK Enterprises",
+   "fr": "NHK Enterprises",
+   "zh": "NHK Enterprises",
+   "zht": "NHK Enterprises",
+   "pt": "NHK Enterprises",
+   "de": "NHK Enterprises",
+   "it": "NHK Enterprises"
+  },
+  "view": {
+   "ja": "本図鑑では『カードキャプターさくら』『不滅のあなたへ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Cardcaptor Sakura, To Your Eternity.",
+   "ko": "본 도감에서는 Cardcaptor Sakura, To Your Eternity 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Cardcaptor Sakura, To Your Eternity.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Cardcaptor Sakura, To Your Eternity.",
+   "zh": "在本图鉴中，它在Cardcaptor Sakura, To Your Eternity等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Cardcaptor Sakura, To Your Eternity等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Cardcaptor Sakura, To Your Eternity.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Cardcaptor Sakura, To Your Eternity genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Cardcaptor Sakura, To Your Eternity."
+  },
+  "works": [
+   "w113",
+   "w282"
+  ]
+ },
+ {
+  "id": "ntt-docomo",
+  "key": "NTT Docomo",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "NTT Docomo",
+   "en": "NTT Docomo",
+   "ko": "NTT Docomo",
+   "es": "NTT Docomo",
+   "fr": "NTT Docomo",
+   "zh": "NTT Docomo",
+   "zht": "NTT Docomo",
+   "pt": "NTT Docomo",
+   "de": "NTT Docomo",
+   "it": "NTT Docomo"
+  },
+  "view": {
+   "ja": "本図鑑では『盾の勇者の成り上がり』『聖女の魔力は万能です』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Rising of the Shield Hero, The Saint's Magic Power Is Omnipotent.",
+   "ko": "본 도감에서는 The Rising of the Shield Hero, The Saint's Magic Power Is Omnipotent 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como The Rising of the Shield Hero, The Saint's Magic Power Is Omnipotent.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Rising of the Shield Hero, The Saint's Magic Power Is Omnipotent.",
+   "zh": "在本图鉴中，它在The Rising of the Shield Hero, The Saint's Magic Power Is Omnipotent等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在The Rising of the Shield Hero, The Saint's Magic Power Is Omnipotent等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como The Rising of the Shield Hero, The Saint's Magic Power Is Omnipotent.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Rising of the Shield Hero, The Saint's Magic Power Is Omnipotent genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Rising of the Shield Hero, The Saint's Magic Power Is Omnipotent."
+  },
+  "works": [
+   "w236",
+   "w300"
+  ]
+ },
+ {
+  "id": "ntv-wands",
+  "key": "NTV Wands",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "NTV Wands",
+   "en": "NTV Wands",
+   "ko": "NTV Wands",
+   "es": "NTV Wands",
+   "fr": "NTV Wands",
+   "zh": "NTV Wands",
+   "zht": "NTV Wands",
+   "pt": "NTV Wands",
+   "de": "NTV Wands",
+   "it": "NTV Wands"
+  },
+  "view": {
+   "ja": "本図鑑では『最強陰陽師の異世界転生記』『自動販売機に生まれ変わった俺は迷宮を彷徨う』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Reincarnation of the Strongest Exorcist in Another World, Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "ko": "본 도감에서는 The Reincarnation of the Strongest Exorcist in Another World, Reborn as a Vending Machine, I Now Wander the Dungeon 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como The Reincarnation of the Strongest Exorcist in Another World, Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Reincarnation of the Strongest Exorcist in Another World, Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "zh": "在本图鉴中，它在The Reincarnation of the Strongest Exorcist in Another World, Reborn as a Vending Machine, I Now Wander the Dungeon等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在The Reincarnation of the Strongest Exorcist in Another World, Reborn as a Vending Machine, I Now Wander the Dungeon等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como The Reincarnation of the Strongest Exorcist in Another World, Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Reincarnation of the Strongest Exorcist in Another World, Reborn as a Vending Machine, I Now Wander the Dungeon genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Reincarnation of the Strongest Exorcist in Another World, Reborn as a Vending Machine, I Now Wander the Dungeon."
+  },
+  "works": [
+   "w349",
+   "w360"
+  ]
+ },
+ {
+  "id": "nikkatsu-corporation",
+  "key": "Nikkatsu Corporation",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Nikkatsu Corporation",
+   "en": "Nikkatsu Corporation",
+   "ko": "Nikkatsu Corporation",
+   "es": "Nikkatsu Corporation",
+   "fr": "Nikkatsu Corporation",
+   "zh": "Nikkatsu Corporation",
+   "zht": "Nikkatsu Corporation",
+   "pt": "Nikkatsu Corporation",
+   "de": "Nikkatsu Corporation",
+   "it": "Nikkatsu Corporation"
+  },
+  "view": {
+   "ja": "本図鑑では『異世界でもふもふなでなでするためにがんばってます。』『悪役令嬢転生おじさん』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Fluffy Paradise, From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "ko": "본 도감에서는 Fluffy Paradise, From Bureaucrat to Villainess: Dad's Been Reincarnated! 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Fluffy Paradise, From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Fluffy Paradise, From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "zh": "在本图鉴中，它在Fluffy Paradise, From Bureaucrat to Villainess: Dad's Been Reincarnated!等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Fluffy Paradise, From Bureaucrat to Villainess: Dad's Been Reincarnated!等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Fluffy Paradise, From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Fluffy Paradise, From Bureaucrat to Villainess: Dad's Been Reincarnated! genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Fluffy Paradise, From Bureaucrat to Villainess: Dad's Been Reincarnated!."
+  },
+  "works": [
+   "w380",
+   "w423"
+  ]
+ },
+ {
+  "id": "pixar",
+  "key": "Pixar",
+  "kind": "studio",
+  "founded": 1986,
+  "hq": null,
+  "name": {
+   "ja": "Pixar",
+   "en": "Pixar",
+   "ko": "Pixar",
+   "es": "Pixar",
+   "fr": "Pixar",
+   "zh": "Pixar",
+   "zht": "Pixar",
+   "pt": "Pixar",
+   "de": "Pixar",
+   "it": "Pixar"
+  },
+  "view": {
+   "ja": "コンピュータアニメーションのパイオニア。『トイ・ストーリー』で長編CGの時代を開き、技術と物語の両面でアニメーション映画の基準を作り続けてきた。アニメ学では、CGの様式美の確立と、家族映画の物語文法の更新の担い手として位置づけられる。",
+   "en": "The pioneer of computer animation: Toy Story opened the feature-CG era, and Pixar kept setting the standards of animated film in both technology and story. Anime studies positions it as the establisher of CG's stylistic beauty and a renewer of family-film narrative grammar.",
+   "ko": "컴퓨터 애니메이션의 선구자. Toy Story로 장편 CG의 시대를 열었으며, Pixar는 기술과 이야기 양면에서 애니메이션 영화의 기준을 계속 만들어 왔다. 애니메이션학에서는 CG의 양식미를 확립한 주체이자 가족 영화의 이야기 문법을 새롭게 한 주체로 자리매김된다.",
+   "es": "El pionero de la animación por computadora: Toy Story abrió la era del largometraje en CG, y Pixar siguió fijando los estándares del cine de animación tanto en tecnología como en narrativa. Los estudios de animación lo sitúan como el artífice de la belleza estilística del CG y un renovador de la gramática narrativa del cine familiar.",
+   "fr": "Le pionnier de l'animation par ordinateur : Toy Story a ouvert l'ère du long métrage en images de synthèse, et Pixar n'a cessé de définir les standards du film d'animation, tant sur le plan technologique que narratif. Les études d'animation le considèrent comme l'artisan de la beauté stylistique de la CG et un rénovateur de la grammaire narrative du film familial.",
+   "zh": "计算机动画的先驱：Toy Story开启了长篇CG的时代，Pixar在技术与故事两方面持续树立动画电影的标准。在动画学中，它被定位为CG样式美学的确立者，以及家庭电影叙事语法的革新者。",
+   "zht": "電腦動畫的先驅：Toy Story開啟了長篇CG的時代，Pixar在技術與故事兩方面持續樹立動畫電影的標準。在動畫學中，它被定位為CG樣式美學的確立者，以及家庭電影敘事語法的革新者。",
+   "pt": "O pioneiro da animação por computador: Toy Story abriu a era do longa-metragem em CG, e a Pixar continuou a definir os padrões do cinema de animação tanto na tecnologia quanto na narrativa. Os estudos de animação posicionam-na como a criadora da beleza estilística do CG e uma renovadora da gramática narrativa do filme familiar.",
+   "de": "Der Pionier der Computeranimation: Toy Story eröffnete die Ära des abendfüllenden CG-Films, und Pixar setzte weiterhin die Maßstäbe des Animationsfilms in Technik und Erzählung. Die Animationswissenschaft sieht in Pixar den Begründer der stilistischen Schönheit der CG und einen Erneuerer der Erzählgrammatik des Familienfilms.",
+   "it": "Il pioniere dell'animazione al computer: Toy Story ha aperto l'era del lungometraggio in CG, e la Pixar ha continuato a definire gli standard del cinema d'animazione sia nella tecnologia sia nella narrazione. Gli studi sull'animazione la considerano l'artefice della bellezza stilistica della CG e una rinnovatrice della grammatica narrativa del film per famiglie."
+  },
+  "works": [
+   "w406",
+   "w414"
+  ]
+ },
+ {
+  "id": "point-grey-pictures",
+  "key": "Point Grey Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Point Grey Pictures",
+   "en": "Point Grey Pictures",
+   "ko": "Point Grey Pictures",
+   "es": "Point Grey Pictures",
+   "fr": "Point Grey Pictures",
+   "zh": "Point Grey Pictures",
+   "zht": "Point Grey Pictures",
+   "pt": "Point Grey Pictures",
+   "de": "Point Grey Pictures",
+   "it": "Point Grey Pictures"
+  },
+  "view": {
+   "ja": "Point Grey Picturesは、本図鑑では『ザ・ボーイズ ダイアボリカル』『ソーセージ･パーティー ～理想郷 フードトピア～』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Point Grey Pictures is credited in this atlas as a production/distribution company on works such as The Boys Presents: Diabolical, Sausage Party: Foodtopia.",
+   "ko": "Point Grey Pictures은 본 도감에서 The Boys Presents: Diabolical, Sausage Party: Foodtopia 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Point Grey Pictures figura en este atlas como empresa de producción/distribución en obras como The Boys Presents: Diabolical, Sausage Party: Foodtopia.",
+   "fr": "Dans cet atlas, Point Grey Pictures figure au générique d'œuvres telles que The Boys Presents: Diabolical, Sausage Party: Foodtopia en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Point Grey Pictures被列为The Boys Presents: Diabolical, Sausage Party: Foodtopia等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Point Grey Pictures被列為The Boys Presents: Diabolical, Sausage Party: Foodtopia等作品的製作/發行公司。",
+   "pt": "Point Grey Pictures figura neste atlas como empresa de produção/distribuição em obras como The Boys Presents: Diabolical, Sausage Party: Foodtopia.",
+   "de": "Point Grey Pictures ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Boys Presents: Diabolical, Sausage Party: Foodtopia aufgeführt.",
+   "it": "In questo atlante, Point Grey Pictures figura nei crediti come società di produzione/distribuzione per opere come The Boys Presents: Diabolical, Sausage Party: Foodtopia."
+  },
+  "works": [
+   "w331",
+   "w385"
+  ]
+ },
+ {
+  "id": "sb-creative",
+  "key": "SB Creative",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "SB Creative",
+   "en": "SB Creative",
+   "ko": "SB Creative",
+   "es": "SB Creative",
+   "fr": "SB Creative",
+   "zh": "SB Creative",
+   "zht": "SB Creative",
+   "pt": "SB Creative",
+   "de": "SB Creative",
+   "it": "SB Creative"
+  },
+  "view": {
+   "ja": "本図鑑では『スライム倒して300年、知らないうちにレベルMAXになってました』『一瞬で治療していたのに役立たずと追放された天才治癒師、闇ヒーラーとして楽しく生きる』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as I've Been Killing Slimes for 300 Years and Maxed Out My Level, The Brilliant Healer's New Life in the Shadows.",
+   "ko": "본 도감에서는 I've Been Killing Slimes for 300 Years and Maxed Out My Level, The Brilliant Healer's New Life in the Shadows 등의 작품에 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas figura como editorial / empresa del lado de la obra original en obras como I've Been Killing Slimes for 300 Years and Maxed Out My Level, The Brilliant Healer's New Life in the Shadows.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que I've Been Killing Slimes for 300 Years and Maxed Out My Level, The Brilliant Healer's New Life in the Shadows.",
+   "zh": "在本图鉴中，它在I've Been Killing Slimes for 300 Years and Maxed Out My Level, The Brilliant Healer's New Life in the Shadows等作品中被列为出版社·原作方公司。",
+   "zht": "在本圖鑑中，它在I've Been Killing Slimes for 300 Years and Maxed Out My Level, The Brilliant Healer's New Life in the Shadows等作品中被列為出版社·原作方公司。",
+   "pt": "Neste atlas, é creditada como editora / empresa do lado da obra original em obras como I've Been Killing Slimes for 300 Years and Maxed Out My Level, The Brilliant Healer's New Life in the Shadows.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie I've Been Killing Slimes for 300 Years and Maxed Out My Level, The Brilliant Healer's New Life in the Shadows genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come I've Been Killing Slimes for 300 Years and Maxed Out My Level, The Brilliant Healer's New Life in the Shadows."
+  },
+  "works": [
+   "w283",
+   "w431"
+  ]
+ },
+ {
+  "id": "shinshokan",
+  "key": "Shinshokan",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Shinshokan",
+   "en": "Shinshokan",
+   "ko": "Shinshokan",
+   "es": "Shinshokan",
+   "fr": "Shinshokan",
+   "zh": "Shinshokan",
+   "zht": "Shinshokan",
+   "pt": "Shinshokan",
+   "de": "Shinshokan",
+   "it": "Shinshokan"
+  },
+  "view": {
+   "ja": "本図鑑では『ギヴン』『映画 ギヴン』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as given, Given.",
+   "ko": "본 도감에서는 given, Given 등의 작품에 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas figura como editorial / empresa del lado de la obra original en obras como given, Given.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que given, Given.",
+   "zh": "在本图鉴中，它在given, Given等作品中被列为出版社·原作方公司。",
+   "zht": "在本圖鑑中，它在given, Given等作品中被列為出版社·原作方公司。",
+   "pt": "Neste atlas, é creditada como editora / empresa do lado da obra original em obras como given, Given.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie given, Given genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come given, Given."
+  },
+  "works": [
+   "w246",
+   "w273"
+  ]
+ },
+ {
+  "id": "sola-digital-arts",
+  "key": "Sola Digital Arts",
+  "kind": "producer",
+  "founded": 2009,
+  "hq": null,
+  "name": {
+   "ja": "Sola Digital Arts",
+   "en": "Sola Digital Arts",
+   "ko": "Sola Digital Arts",
+   "es": "Sola Digital Arts",
+   "fr": "Sola Digital Arts",
+   "zh": "Sola Digital Arts",
+   "zht": "Sola Digital Arts",
+   "pt": "Sola Digital Arts",
+   "de": "Sola Digital Arts",
+   "it": "Sola Digital Arts"
+  },
+  "view": {
+   "ja": "本図鑑では『ULTRAMAN』『攻殻機動隊 SAC_2045』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as ULTRAMAN, Ghost in the Shell: SAC_2045.",
+   "ko": "본 도감에서는 ULTRAMAN, Ghost in the Shell: SAC_2045 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como ULTRAMAN, Ghost in the Shell: SAC_2045.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que ULTRAMAN, Ghost in the Shell: SAC_2045.",
+   "zh": "在本图鉴中，它在ULTRAMAN, Ghost in the Shell: SAC_2045等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在ULTRAMAN, Ghost in the Shell: SAC_2045等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como ULTRAMAN, Ghost in the Shell: SAC_2045.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie ULTRAMAN, Ghost in the Shell: SAC_2045 genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come ULTRAMAN, Ghost in the Shell: SAC_2045."
+  },
+  "works": [
+   "w235",
+   "w256"
+  ]
+ },
+ {
+  "id": "sony-pictures-television",
+  "key": "Sony Pictures Television",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Sony Pictures Television",
+   "en": "Sony Pictures Television",
+   "ko": "Sony Pictures Television",
+   "es": "Sony Pictures Television",
+   "fr": "Sony Pictures Television",
+   "zh": "Sony Pictures Television",
+   "zht": "Sony Pictures Television",
+   "pt": "Sony Pictures Television",
+   "de": "Sony Pictures Television",
+   "it": "Sony Pictures Television"
+  },
+  "view": {
+   "ja": "Sony Pictures Televisionは、本図鑑では『ザ・ボーイズ ダイアボリカル』『ソーセージ･パーティー ～理想郷 フードトピア～』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Sony Pictures Television is credited in this atlas as a production/distribution company on works such as The Boys Presents: Diabolical, Sausage Party: Foodtopia.",
+   "ko": "Sony Pictures Television은 본 도감에서 The Boys Presents: Diabolical, Sausage Party: Foodtopia 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Sony Pictures Television figura en este atlas como empresa de producción/distribución en obras como The Boys Presents: Diabolical, Sausage Party: Foodtopia.",
+   "fr": "Dans cet atlas, Sony Pictures Television figure au générique d'œuvres telles que The Boys Presents: Diabolical, Sausage Party: Foodtopia en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Sony Pictures Television被列为The Boys Presents: Diabolical, Sausage Party: Foodtopia等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Sony Pictures Television被列為The Boys Presents: Diabolical, Sausage Party: Foodtopia等作品的製作/發行公司。",
+   "pt": "Sony Pictures Television figura neste atlas como empresa de produção/distribuição em obras como The Boys Presents: Diabolical, Sausage Party: Foodtopia.",
+   "de": "Sony Pictures Television ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Boys Presents: Diabolical, Sausage Party: Foodtopia aufgeführt.",
+   "it": "In questo atlante, Sony Pictures Television figura nei crediti come società di produzione/distribuzione per opere come The Boys Presents: Diabolical, Sausage Party: Foodtopia."
+  },
+  "works": [
+   "w331",
+   "w385"
+  ]
+ },
+ {
+  "id": "sublimation",
+  "key": "Sublimation",
+  "kind": "studio",
+  "founded": 2011,
+  "hq": null,
+  "name": {
+   "ja": "Sublimation",
+   "en": "Sublimation",
+   "ko": "Sublimation",
+   "es": "Sublimation",
+   "fr": "Sublimation",
+   "zh": "Sublimation",
+   "zht": "Sublimation",
+   "pt": "Sublimation",
+   "de": "Sublimation",
+   "it": "Sublimation"
+  },
+  "view": {
+   "ja": "本図鑑では『ドラゴンズドグマ』『サイダーのように言葉が湧き上がる』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Dragon's Dogma, Words Bubble Up Like Soda Pop.",
+   "ko": "본 도감에서는 Dragon's Dogma, Words Bubble Up Like Soda Pop 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Dragon's Dogma, Words Bubble Up Like Soda Pop.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Dragon's Dogma, Words Bubble Up Like Soda Pop.",
+   "zh": "在本图鉴中，它在Dragon's Dogma, Words Bubble Up Like Soda Pop等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在Dragon's Dogma, Words Bubble Up Like Soda Pop等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Dragon's Dogma, Words Bubble Up Like Soda Pop.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Dragon's Dogma, Words Bubble Up Like Soda Pop genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Dragon's Dogma, Words Bubble Up Like Soda Pop."
+  },
+  "works": [
+   "w269",
+   "w308"
+  ]
+ },
+ {
+  "id": "sugarcube",
+  "key": "Sugarcube",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Sugarcube",
+   "en": "Sugarcube",
+   "ko": "Sugarcube",
+   "es": "Sugarcube",
+   "fr": "Sugarcube",
+   "zh": "Sugarcube",
+   "zht": "Sugarcube",
+   "pt": "Sugarcube",
+   "de": "Sugarcube",
+   "it": "Sugarcube"
+  },
+  "view": {
+   "ja": "本図鑑では『悪魔バスター★スター・バタフライ』『ビッグシティ・グリーン』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Star vs. the Forces of Evil, Big City Greens.",
+   "ko": "본 도감에서는 Star vs. the Forces of Evil, Big City Greens 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Star vs. the Forces of Evil, Big City Greens.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Star vs. the Forces of Evil, Big City Greens.",
+   "zh": "在本图鉴中，它在Star vs. the Forces of Evil, Big City Greens等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Star vs. the Forces of Evil, Big City Greens等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Star vs. the Forces of Evil, Big City Greens.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Star vs. the Forces of Evil, Big City Greens genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Star vs. the Forces of Evil, Big City Greens."
+  },
+  "works": [
+   "w163",
+   "w226"
+  ]
+ },
+ {
+  "id": "the-asahi-shimbun",
+  "key": "The Asahi Shimbun",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "The Asahi Shimbun",
+   "en": "The Asahi Shimbun",
+   "ko": "The Asahi Shimbun",
+   "es": "The Asahi Shimbun",
+   "fr": "The Asahi Shimbun",
+   "zh": "The Asahi Shimbun",
+   "zht": "The Asahi Shimbun",
+   "pt": "The Asahi Shimbun",
+   "de": "The Asahi Shimbun",
+   "it": "The Asahi Shimbun"
+  },
+  "view": {
+   "ja": "The Asahi Shimbunは、本図鑑では『劇場版 美少女戦士セーラームーンEternal 前編』『劇場版 美少女戦士セーラームーンEternal 後編』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "The Asahi Shimbun is credited in this atlas as a production/distribution company on works such as Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2.",
+   "ko": "The Asahi Shimbun은 본 도감에서 Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "The Asahi Shimbun figura en este atlas como empresa de producción/distribución en obras como Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2.",
+   "fr": "Dans cet atlas, The Asahi Shimbun figure au générique d'œuvres telles que Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2 en tant que société de production/distribution.",
+   "zh": "在本图鉴中，The Asahi Shimbun被列为Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，The Asahi Shimbun被列為Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2等作品的製作/發行公司。",
+   "pt": "The Asahi Shimbun figura neste atlas como empresa de produção/distribuição em obras como Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2.",
+   "de": "The Asahi Shimbun ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2 aufgeführt.",
+   "it": "In questo atlante, The Asahi Shimbun figura nei crediti come società di produzione/distribuzione per opere come Pretty Guardian Sailor Moon Eternal the Movie Part 1, Pretty Guardian Sailor Moon Eternal the Movie Part 2."
+  },
+  "works": [
+   "w309",
+   "w311"
+  ]
+ },
+ {
+  "id": "titmouse",
+  "key": "Titmouse",
+  "kind": "studio",
+  "founded": 2000,
+  "hq": null,
+  "name": {
+   "ja": "Titmouse",
+   "en": "Titmouse",
+   "ko": "Titmouse",
+   "es": "Titmouse",
+   "fr": "Titmouse",
+   "zh": "Titmouse",
+   "zht": "Titmouse",
+   "pt": "Titmouse",
+   "de": "Titmouse",
+   "it": "Titmouse"
+  },
+  "view": {
+   "ja": "本図鑑では『ヴォクス・マキナの伝説』『ザ・ボーイズ ダイアボリカル』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as The Legend of Vox Machina, The Boys Presents: Diabolical.",
+   "ko": "본 도감에서는 The Legend of Vox Machina, The Boys Presents: Diabolical 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como The Legend of Vox Machina, The Boys Presents: Diabolical.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que The Legend of Vox Machina, The Boys Presents: Diabolical.",
+   "zh": "在本图鉴中，它在The Legend of Vox Machina, The Boys Presents: Diabolical等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在The Legend of Vox Machina, The Boys Presents: Diabolical等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como The Legend of Vox Machina, The Boys Presents: Diabolical.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie The Legend of Vox Machina, The Boys Presents: Diabolical genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come The Legend of Vox Machina, The Boys Presents: Diabolical."
+  },
+  "works": [
+   "w328",
+   "w331"
+  ]
+ },
+ {
+  "id": "toei-video-company",
+  "key": "Toei Video Company",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Toei Video Company",
+   "en": "Toei Video Company",
+   "ko": "Toei Video Company",
+   "es": "Toei Video Company",
+   "fr": "Toei Video Company",
+   "zh": "Toei Video Company",
+   "zht": "Toei Video Company",
+   "pt": "Toei Video Company",
+   "de": "Toei Video Company",
+   "it": "Toei Video Company"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王様、リトライ!』『強くてニューサーガ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Demon Lord, Retry!, New Saga.",
+   "ko": "본 도감에서는 Demon Lord, Retry!, New Saga 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Demon Lord, Retry!, New Saga.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Demon Lord, Retry!, New Saga.",
+   "zh": "在本图鉴中，它在Demon Lord, Retry!, New Saga等作品中被列为制作·发行公司。",
+   "zht": "在本圖鑑中，它在Demon Lord, Retry!, New Saga等作品中被列為製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Demon Lord, Retry!, New Saga.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry!, New Saga genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Demon Lord, Retry!, New Saga."
+  },
+  "works": [
+   "w248",
+   "w418"
+  ]
+ },
+ {
+  "id": "tsuburaya-productions",
+  "key": "Tsuburaya Productions",
+  "kind": "publisher",
+  "founded": 1963,
+  "hq": null,
+  "name": {
+   "ja": "Tsuburaya Productions",
+   "en": "Tsuburaya Productions",
+   "ko": "Tsuburaya Productions",
+   "es": "Tsuburaya Productions",
+   "fr": "Tsuburaya Productions",
+   "zh": "Tsuburaya Productions",
+   "zht": "Tsuburaya Productions",
+   "pt": "Tsuburaya Productions",
+   "de": "Tsuburaya Productions",
+   "it": "Tsuburaya Productions"
+  },
+  "view": {
+   "ja": "『ウルトラマン』の円谷プロダクション。特撮の会社でありながら、アニメ製作にも進出し、映像文化の両領域を結ぶ。",
+   "en": "The Tsuburaya of Ultraman fame: a tokusatsu company that also moved into anime production, joining the two regions of screen culture.",
+   "ko": "Ultraman으로 유명한 Tsuburaya: 특촬 회사이면서 애니메이션 제작에도 진출하여 영상 문화의 두 영역을 잇는다.",
+   "es": "La Tsuburaya famosa por Ultraman: una empresa de tokusatsu que también se adentró en la producción de anime, uniendo las dos regiones de la cultura audiovisual.",
+   "fr": "La Tsuburaya célèbre pour Ultraman : une société de tokusatsu qui s'est également lancée dans la production d'anime, reliant les deux domaines de la culture de l'écran.",
+   "zh": "以Ultraman闻名的Tsuburaya：一家特摄公司，同时也进军动画制作，连接着影像文化的两个领域。",
+   "zht": "以Ultraman聞名的Tsuburaya：一家特攝公司，同時也進軍動畫製作，連接著影像文化的兩個領域。",
+   "pt": "A Tsuburaya famosa por Ultraman: uma empresa de tokusatsu que também entrou na produção de anime, unindo as duas regiões da cultura audiovisual.",
+   "de": "Die durch Ultraman bekannte Tsuburaya: ein Tokusatsu-Unternehmen, das auch in die Anime-Produktion einstieg und so die beiden Bereiche der Bildschirnkultur verbindet.",
+   "it": "La Tsuburaya famosa per Ultraman: una società di tokusatsu che si è dedicata anche alla produzione di anime, unendo le due regioni della cultura dello schermo."
+  },
+  "works": [
+   "w235",
+   "w411"
+  ]
+ },
+ {
+  "id": "u-next",
+  "key": "U-NEXT",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "U-NEXT",
+   "en": "U-NEXT",
+   "ko": "U-NEXT",
+   "es": "U-NEXT",
+   "fr": "U-NEXT",
+   "zh": "U-NEXT",
+   "zht": "U-NEXT",
+   "pt": "U-NEXT",
+   "de": "U-NEXT",
+   "it": "U-NEXT"
+  },
+  "view": {
+   "ja": "本図鑑では『転生貴族、鑑定スキルで成り上がる』『没落予定の貴族だけど、暇だったから魔法を極めてみた』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "ko": "이 도감에서는 As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "zh": "在本图鉴中，它被列为As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World, I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic."
+  },
+  "works": [
+   "w397",
+   "w425"
+  ]
+ },
+ {
+  "id": "universal-music-japan",
+  "key": "Universal Music Japan",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Universal Music Japan",
+   "en": "Universal Music Japan",
+   "ko": "Universal Music Japan",
+   "es": "Universal Music Japan",
+   "fr": "Universal Music Japan",
+   "zh": "Universal Music Japan",
+   "zht": "Universal Music Japan",
+   "pt": "Universal Music Japan",
+   "de": "Universal Music Japan",
+   "it": "Universal Music Japan"
+  },
+  "view": {
+   "ja": "本図鑑では『7SEEDS』『フェルマーの料理』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as 7SEEDS, Fermat Kitchen.",
+   "ko": "이 도감에서는 7SEEDS, Fermat Kitchen 등의 작품에서 음악 레이블·음악 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como sello musical / empresa de producción musical en obras como 7SEEDS, Fermat Kitchen.",
+   "fr": "Dans cet atlas, elle est créditée comme label musical / société de production musicale sur des œuvres telles que 7SEEDS, Fermat Kitchen.",
+   "zh": "在本图鉴中，它被列为7SEEDS, Fermat Kitchen等作品的音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它被列為7SEEDS, Fermat Kitchen等作品的音樂廠牌/音樂製作公司。",
+   "pt": "Neste atlas, é creditada como selo musical / empresa de produção musical em obras como 7SEEDS, Fermat Kitchen.",
+   "de": "In diesem Atlas wird sie als Musiklabel / Musikproduktionsfirma bei Werken wie 7SEEDS, Fermat Kitchen geführt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale in opere come 7SEEDS, Fermat Kitchen."
+  },
+  "works": [
+   "w243",
+   "w435"
+  ]
+ },
+ {
+  "id": "warner-bros-animation",
+  "key": "Warner Bros. Animation",
+  "kind": "producer",
+  "founded": 1980,
+  "hq": null,
+  "name": {
+   "ja": "Warner Bros. Animation",
+   "en": "Warner Bros. Animation",
+   "ko": "Warner Bros. Animation",
+   "es": "Warner Bros. Animation",
+   "fr": "Warner Bros. Animation",
+   "zh": "Warner Bros. Animation",
+   "zht": "Warner Bros. Animation",
+   "pt": "Warner Bros. Animation",
+   "de": "Warner Bros. Animation",
+   "it": "Warner Bros. Animation"
+  },
+  "view": {
+   "ja": "ワーナー・ブラザースのアニメーション部門。ルーニー・テューンズの伝統を受け継ぎ、DCコミックスのアニメ化の中心でもある。アニメ学では、古典期の短編から現代のシリーズまで、アメリカアニメの連続性を担う会社として位置づけられる。",
+   "en": "Warner Bros.' animation division, heir to the Looney Tunes tradition and the centre of DC Comics animation; anime studies positions it as the bearer of American animation's continuity from classical shorts to modern series.",
+   "ko": "워너 브라더스의 애니메이션 부문. 루니 툰의 전통을 이어받았으며 DC 코믹스 애니메이션의 중심이기도 하다. 애니메이션학에서는 고전 단편부터 현대 시리즈까지 미국 애니메이션의 연속성을 담당하는 회사로 자리매김한다.",
+   "es": "La división de animación de Warner Bros., heredera de la tradición de Looney Tunes y centro de la animación de DC Comics; los estudios de animación la sitúan como la portadora de la continuidad de la animación estadounidense, desde los cortometrajes clásicos hasta las series modernas.",
+   "fr": "La division animation de Warner Bros., héritière de la tradition des Looney Tunes et centre de l'animation DC Comics ; les études d'animation la considèrent comme la garante de la continuité de l'animation américaine, des courts métrages classiques aux séries modernes.",
+   "zh": "华纳兄弟的动画部门，继承了《乐一通》的传统，也是DC漫画动画化的中心；在动画学中，它被定位为承载美国动画从古典短片到现代系列连续性的公司。",
+   "zht": "華納兄弟的動畫部門，繼承了《樂一通》的傳統，也是DC漫畫動畫化的中心；在動畫學中，它被定位為承載美國動畫從古典短片到現代系列連續性的公司。",
+   "pt": "A divisão de animação da Warner Bros., herdeira da tradição de Looney Tunes e centro da animação da DC Comics; os estudos de animação a posicionam como a portadora da continuidade da animação americana, dos curtas clássicos às séries modernas.",
+   "de": "Die Animationsabteilung von Warner Bros., Erbin der Looney-Tunes-Tradition und Zentrum der DC-Comics-Animation; die Animationswissenschaft sieht in ihr die Trägerin der Kontinuität der amerikanischen Animation von den klassischen Kurzfilmen bis zu den modernen Serien.",
+   "it": "La divisione animazione della Warner Bros., erede della tradizione dei Looney Tunes e centro dell'animazione DC Comics; gli studi sull'animazione la considerano la portatrice della continuità dell'animazione americana, dai cortometraggi classici alle serie moderne."
+  },
+  "works": [
+   "w373",
+   "w378"
+  ]
+ },
+ {
+  "id": "yostar",
+  "key": "Yostar",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Yostar",
+   "en": "Yostar",
+   "ko": "Yostar",
+   "es": "Yostar",
+   "fr": "Yostar",
+   "zh": "Yostar",
+   "zht": "Yostar",
+   "pt": "Yostar",
+   "de": "Yostar",
+   "it": "Yostar"
+  },
+  "view": {
+   "ja": "本図鑑では『現実主義勇者の王国再建記』『戦隊大失格』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as How a Realist Hero Rebuilt the Kingdom, Go! Go! Loser Ranger!.",
+   "ko": "이 도감에서는 How a Realist Hero Rebuilt the Kingdom, Go! Go! Loser Ranger! 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como How a Realist Hero Rebuilt the Kingdom, Go! Go! Loser Ranger!.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que How a Realist Hero Rebuilt the Kingdom, Go! Go! Loser Ranger!.",
+   "zh": "在本图鉴中，它被列为How a Realist Hero Rebuilt the Kingdom, Go! Go! Loser Ranger!等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為How a Realist Hero Rebuilt the Kingdom, Go! Go! Loser Ranger!等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como How a Realist Hero Rebuilt the Kingdom, Go! Go! Loser Ranger!.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie How a Realist Hero Rebuilt the Kingdom, Go! Go! Loser Ranger! geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come How a Realist Hero Rebuilt the Kingdom, Go! Go! Loser Ranger!."
+  },
+  "works": [
+   "w285",
+   "w387"
+  ]
+ },
+ {
+  "id": "diomed-a",
+  "key": "diomedéa",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "diomedéa",
+   "en": "diomedéa",
+   "ko": "diomedéa",
+   "es": "diomedéa",
+   "fr": "diomedéa",
+   "zh": "diomedéa",
+   "zht": "diomedéa",
+   "pt": "diomedéa",
+   "de": "diomedéa",
+   "it": "diomedéa"
+  },
+  "view": {
+   "ja": "本図鑑では『聖女の魔力は万能です』『異世界薬局』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Saint's Magic Power Is Omnipotent, Parallel World Pharmacy.",
+   "ko": "이 도감에서는 The Saint's Magic Power Is Omnipotent, Parallel World Pharmacy 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como The Saint's Magic Power Is Omnipotent, Parallel World Pharmacy.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Saint's Magic Power Is Omnipotent, Parallel World Pharmacy.",
+   "zh": "在本图鉴中，它被列为The Saint's Magic Power Is Omnipotent, Parallel World Pharmacy等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為The Saint's Magic Power Is Omnipotent, Parallel World Pharmacy等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como The Saint's Magic Power Is Omnipotent, Parallel World Pharmacy.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Saint's Magic Power Is Omnipotent, Parallel World Pharmacy geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Saint's Magic Power Is Omnipotent, Parallel World Pharmacy."
+  },
+  "works": [
+   "w300",
+   "w322"
+  ]
+ },
+ {
+  "id": "domerica",
+  "key": "domerica",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "domerica",
+   "en": "domerica",
+   "ko": "domerica",
+   "es": "domerica",
+   "fr": "domerica",
+   "zh": "domerica",
+   "zht": "domerica",
+   "pt": "domerica",
+   "de": "domerica",
+   "it": "domerica"
+  },
+  "view": {
+   "ja": "本図鑑では『ロマンティック・キラー』『フェルマーの料理』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Romantic Killer, Fermat Kitchen.",
+   "ko": "이 도감에서는 Romantic Killer, Fermat Kitchen 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Romantic Killer, Fermat Kitchen.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Romantic Killer, Fermat Kitchen.",
+   "zh": "在本图鉴中，它被列为Romantic Killer, Fermat Kitchen等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Romantic Killer, Fermat Kitchen等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Romantic Killer, Fermat Kitchen.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Romantic Killer, Fermat Kitchen geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Romantic Killer, Fermat Kitchen."
+  },
+  "works": [
+   "w336",
+   "w435"
+  ]
+ },
+ {
+  "id": "lapintrack",
+  "key": "lapintrack",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "lapintrack",
+   "en": "lapintrack",
+   "ko": "lapintrack",
+   "es": "lapintrack",
+   "fr": "lapintrack",
+   "zh": "lapintrack",
+   "zht": "lapintrack",
+   "pt": "lapintrack",
+   "de": "lapintrack",
+   "it": "lapintrack"
+  },
+  "view": {
+   "ja": "本図鑑では『ヲタクに恋は難しい』『正反対な君と僕』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Wotakoi: Love Is Hard for Otaku, You and I Are Polar Opposites.",
+   "ko": "이 도감에서는 Wotakoi: Love Is Hard for Otaku, You and I Are Polar Opposites 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Wotakoi: Love Is Hard for Otaku, You and I Are Polar Opposites.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Wotakoi: Love Is Hard for Otaku, You and I Are Polar Opposites.",
+   "zh": "在本图鉴中，它被列为Wotakoi: Love Is Hard for Otaku, You and I Are Polar Opposites等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Wotakoi: Love Is Hard for Otaku, You and I Are Polar Opposites等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Wotakoi: Love Is Hard for Otaku, You and I Are Polar Opposites.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Wotakoi: Love Is Hard for Otaku, You and I Are Polar Opposites geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Wotakoi: Love Is Hard for Otaku, You and I Are Polar Opposites."
+  },
+  "works": [
+   "w220",
+   "w440"
+  ]
+ },
+ {
+  "id": "animation-studio-seven",
+  "key": "アニメーションスタジオ・セブン",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "アニメーションスタジオ・セブン",
+   "en": "Animation Studio Seven",
+   "ko": "Animation Studio Seven",
+   "es": "Animation Studio Seven",
+   "fr": "Animation Studio Seven",
+   "zh": "Animation Studio Seven",
+   "zht": "Animation Studio Seven",
+   "pt": "Animation Studio Seven",
+   "de": "Animation Studio Seven",
+   "it": "Animation Studio Seven"
+  },
+  "view": {
+   "ja": "本図鑑では『あいまいみー』『魔王様、リトライ!』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Ai-Mai-Mi, Demon Lord, Retry!.",
+   "ko": "이 도감에서는 Ai-Mai-Mi, Demon Lord, Retry! 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Ai-Mai-Mi, Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Ai-Mai-Mi, Demon Lord, Retry!.",
+   "zh": "在本图鉴中，它被列为Ai-Mai-Mi, Demon Lord, Retry!等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Ai-Mai-Mi, Demon Lord, Retry!等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Ai-Mai-Mi, Demon Lord, Retry!.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Ai-Mai-Mi, Demon Lord, Retry! geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Ai-Mai-Mi, Demon Lord, Retry!."
+  },
+  "works": [
+   "w143",
+   "w248"
+  ]
+ },
+ {
+  "id": "orange",
+  "key": "オレンジ",
+  "kind": "studio",
+  "founded": 2004,
+  "hq": null,
+  "name": {
+   "ja": "オレンジ",
+   "en": "Orange",
+   "ko": "Orange",
+   "es": "Orange",
+   "fr": "Orange",
+   "zh": "Orange",
+   "zht": "Orange",
+   "pt": "Orange",
+   "de": "Orange",
+   "it": "Orange"
+  },
+  "view": {
+   "ja": "3DCG専門のスタジオ。『宝石の国』で、CGによるキャラクターアニメーションの評価を一変させた。アニメ学では、日本のCGアニメの転換点の担い手として位置づけられる。",
+   "en": "A 3DCG specialist studio. Land of the Lustrous transformed the reputation of CG character animation; anime studies positions Orange as the agent of Japanese CG anime's turning point.",
+   "ko": "3DCG 전문 스튜디오. Land of the Lustrous로 CG 캐릭터 애니메이션에 대한 평가를 완전히 바꿨다. 애니메이션학에서는 일본 CG 애니메이션 전환점의 주역으로 자리매김한다.",
+   "es": "Un estudio especializado en 3DCG. Land of the Lustrous transformó la reputación de la animación de personajes en CG; los estudios de anime sitúan a Orange como el agente del punto de inflexión del anime en CG japonés.",
+   "fr": "Un studio spécialisé dans la 3DCG. Land of the Lustrous a transformé la réputation de l'animation de personnages en images de synthèse ; les études d'anime considèrent Orange comme l'acteur du tournant de l'anime en CG japonais.",
+   "zh": "一家3DCG专业工作室。Land of the Lustrous彻底改变了CG角色动画的评价；动画学将Orange定位为日本CG动画转折点的推动者。",
+   "zht": "一家3DCG專業工作室。Land of the Lustrous徹底改變了CG角色動畫的評價；動畫學將Orange定位為日本CG動畫轉折點的推動者。",
+   "pt": "Um estúdio especializado em 3DCG. Land of the Lustrous transformou a reputação da animação de personagens em CG; os estudos de anime posicionam a Orange como o agente do ponto de virada do anime em CG japonês.",
+   "de": "Ein auf 3DCG spezialisiertes Studio. Land of the Lustrous veränderte den Ruf der CG-Charakteranimation grundlegend; die Animeforschung sieht Orange als den Akteur des Wendepunkts des japanischen CG-Anime.",
+   "it": "Uno studio specializzato in 3DCG. Land of the Lustrous ha trasformato la reputazione dell'animazione dei personaggi in CG; gli studi sull'anime collocano Orange come l'artefice della svolta dell'anime in CG giapponese."
+  },
+  "works": [
+   "w197",
+   "w253"
+  ]
+ },
+ {
+  "id": "graphinica",
+  "key": "グラフィニカ",
+  "kind": "studio",
+  "founded": 2010,
+  "hq": null,
+  "name": {
+   "ja": "グラフィニカ",
+   "en": "Graphinica",
+   "ko": "Graphinica",
+   "es": "Graphinica",
+   "fr": "Graphinica",
+   "zh": "Graphinica",
+   "zht": "Graphinica",
+   "pt": "Graphinica",
+   "de": "Graphinica",
+   "it": "Graphinica"
+  },
+  "view": {
+   "ja": "デジタル作画とCGを担うスタジオ。GONZO系の流れを汲み、多くの作品の映像制作に参加する。",
+   "en": "A studio handling digital animation and CG, in the GONZO lineage, contributing imagery to many works.",
+   "ko": "디지털 작화와 CG를 담당하는 스튜디오. GONZO 계열의 흐름을 이어받아 많은 작품의 영상 제작에 참여한다.",
+   "es": "Un estudio dedicado a la animación digital y el CG, en la línea de GONZO, que contribuye con imágenes a muchas obras.",
+   "fr": "Un studio chargé de l'animation numérique et de la CG, dans la lignée de GONZO, qui participe à la création visuelle de nombreuses œuvres.",
+   "zh": "一家负责数字作画与CG的工作室，承袭GONZO一系的脉络，参与了众多作品的影像制作。",
+   "zht": "一家負責數位作畫與CG的工作室，承襲GONZO一系的脈絡，參與了眾多作品的影像製作。",
+   "pt": "Um estúdio responsável pela animação digital e pelo CG, na linhagem da GONZO, que contribui com imagens para muitas obras.",
+   "de": "Ein Studio für digitale Animation und CG in der Tradition von GONZO, das an den Bildern vieler Werke mitwirkt.",
+   "it": "Uno studio che si occupa di animazione digitale e CG, nella linea di GONZO, e contribuisce alle immagini di molte opere."
+  },
+  "works": [
+   "w161",
+   "w299"
+  ]
+ },
+ {
+  "id": "studio-comet",
+  "key": "スタジオコメット",
+  "kind": "studio",
+  "founded": 1986,
+  "hq": null,
+  "name": {
+   "ja": "スタジオコメット",
+   "en": "Studio Comet",
+   "ko": "Studio Comet",
+   "es": "Studio Comet",
+   "fr": "Studio Comet",
+   "zh": "Studio Comet",
+   "zht": "Studio Comet",
+   "pt": "Studio Comet",
+   "de": "Studio Comet",
+   "it": "Studio Comet"
+  },
+  "view": {
+   "ja": "本図鑑では『英雄王、武を極めるため転生す ～そして、世界最強の見習い騎士♀～』『いずれ最強の錬金術師？』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Reborn to Master the Blade: From Hero-King to Extraordinary Squire ♀, Possibly the Greatest Alchemist of All Time.",
+   "ko": "이 도감에서는 Reborn to Master the Blade: From Hero-King to Extraordinary Squire ♀, Possibly the Greatest Alchemist of All Time 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Reborn to Master the Blade: From Hero-King to Extraordinary Squire ♀, Possibly the Greatest Alchemist of All Time.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Reborn to Master the Blade: From Hero-King to Extraordinary Squire ♀, Possibly the Greatest Alchemist of All Time.",
+   "zh": "在本图鉴中，它被列为Reborn to Master the Blade: From Hero-King to Extraordinary Squire ♀, Possibly the Greatest Alchemist of All Time等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Reborn to Master the Blade: From Hero-King to Extraordinary Squire ♀, Possibly the Greatest Alchemist of All Time等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Reborn to Master the Blade: From Hero-King to Extraordinary Squire ♀, Possibly the Greatest Alchemist of All Time.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Reborn to Master the Blade: From Hero-King to Extraordinary Squire ♀, Possibly the Greatest Alchemist of All Time geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Reborn to Master the Blade: From Hero-King to Extraordinary Squire ♀, Possibly the Greatest Alchemist of All Time."
+  },
+  "works": [
+   "w350",
+   "w424"
+  ]
+ },
+ {
+  "id": "studio-flad",
+  "key": "スタジオフラッド",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "スタジオフラッド",
+   "en": "Studio Flad",
+   "ko": "Studio Flad",
+   "es": "Studio Flad",
+   "fr": "Studio Flad",
+   "zh": "Studio Flad",
+   "zht": "Studio Flad",
+   "pt": "Studio Flad",
+   "de": "Studio Flad",
+   "it": "Studio Flad"
+  },
+  "view": {
+   "ja": "本図鑑では『真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました』『4人はそれぞれウソをつく』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside, The Little Lies We All Tell.",
+   "ko": "이 도감에서는 Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside, The Little Lies We All Tell 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside, The Little Lies We All Tell.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside, The Little Lies We All Tell.",
+   "zh": "在本图鉴中，它被列为Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside, The Little Lies We All Tell等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside, The Little Lies We All Tell等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside, The Little Lies We All Tell.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside, The Little Lies We All Tell geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside, The Little Lies We All Tell."
+  },
+  "works": [
+   "w296",
+   "w333"
+  ]
+ },
+ {
+  "id": "studio-hibari",
+  "key": "スタジオ雲雀",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "スタジオ雲雀",
+   "en": "Studio Hibari",
+   "ko": "Studio Hibari",
+   "es": "Studio Hibari",
+   "fr": "Studio Hibari",
+   "zh": "Studio Hibari",
+   "zht": "Studio Hibari",
+   "pt": "Studio Hibari",
+   "de": "Studio Hibari",
+   "it": "Studio Hibari"
+  },
+  "view": {
+   "ja": "本図鑑では『ようこそ実力至上主義の教室へ』『Tekken: Bloodline』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Classroom of the Elite, Tekken: Bloodline.",
+   "ko": "이 도감에서는 Classroom of the Elite, Tekken: Bloodline 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Classroom of the Elite, Tekken: Bloodline.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Classroom of the Elite, Tekken: Bloodline.",
+   "zh": "在本图鉴中，它被列为Classroom of the Elite, Tekken: Bloodline等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Classroom of the Elite, Tekken: Bloodline等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Classroom of the Elite, Tekken: Bloodline.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Classroom of the Elite, Tekken: Bloodline geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Classroom of the Elite, Tekken: Bloodline."
+  },
+  "works": [
+   "w195",
+   "w332"
+  ]
+ },
+ {
+  "id": "seven-arcs",
+  "key": "セブン・アークス",
+  "kind": "studio",
+  "founded": 1985,
+  "hq": null,
+  "name": {
+   "ja": "セブン・アークス",
+   "en": "Seven Arcs",
+   "ko": "Seven Arcs",
+   "es": "Seven Arcs",
+   "fr": "Seven Arcs",
+   "zh": "Seven Arcs",
+   "zht": "Seven Arcs",
+   "pt": "Seven Arcs",
+   "de": "Seven Arcs",
+   "it": "Seven Arcs"
+  },
+  "view": {
+   "ja": "本図鑑では『ブルーピリオド』『ハズレ枠の【状態異常スキル】で最強になった俺がすべてを蹂躙するまで』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Blue Period, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "ko": "이 도감에서는 Blue Period, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Blue Period, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Blue Period, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "zh": "在本图鉴中，它被列为Blue Period, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Blue Period, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Blue Period, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Blue Period, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Blue Period, Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells."
+  },
+  "works": [
+   "w302",
+   "w402"
+  ]
+ },
+ {
+  "id": "01douga",
+  "key": "01douga",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "01douga",
+   "en": "01douga",
+   "ko": "01douga",
+   "es": "01douga",
+   "fr": "01douga",
+   "zh": "01douga",
+   "zht": "01douga",
+   "pt": "01douga",
+   "de": "01douga",
+   "it": "01douga"
+  },
+  "view": {
+   "ja": "01dougaは、本図鑑では『劇場版モノノ怪 唐傘』などの作品にアニメーション制作会社としてクレジットされている会社である。",
+   "en": "01douga is credited in this atlas as an animation studio on works such as Mononoke the Movie: The Phantom in the Rain.",
+   "ko": "01douga는 본 도감에서 Mononoke the Movie: The Phantom in the Rain 등의 작품에 애니메이션 제작사로 크레딧에 올라 있는 회사이다.",
+   "es": "01douga figura en este atlas como estudio de animación en obras como Mononoke the Movie: The Phantom in the Rain.",
+   "fr": "Dans cet atlas, 01douga figure au générique d'œuvres telles que Mononoke the Movie: The Phantom in the Rain en tant que studio d'animation.",
+   "zh": "在本图鉴中，01douga被列为Mononoke the Movie: The Phantom in the Rain等作品的动画制作公司。",
+   "zht": "在本圖鑑中，01douga被列為Mononoke the Movie: The Phantom in the Rain等作品的動畫製作公司。",
+   "pt": "01douga figura neste atlas como estúdio de animação em obras como Mononoke the Movie: The Phantom in the Rain.",
+   "de": "01douga ist in diesem Atlas als Animationsstudio bei Werken wie Mononoke the Movie: The Phantom in the Rain aufgeführt.",
+   "it": "In questo atlante, 01douga figura nei crediti come studio di animazione per opere come Mononoke the Movie: The Phantom in the Rain."
+  },
+  "works": [
+   "w412"
+  ]
+ },
+ {
+  "id": "1st-place",
+  "key": "1st PLACE",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "1st PLACE",
+   "en": "1st PLACE",
+   "ko": "1st PLACE",
+   "es": "1st PLACE",
+   "fr": "1st PLACE",
+   "zh": "1st PLACE",
+   "zht": "1st PLACE",
+   "pt": "1st PLACE",
+   "de": "1st PLACE",
+   "it": "1st PLACE"
+  },
+  "view": {
+   "ja": "1st PLACEは、本図鑑では『Angel Beats!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "1st PLACE is credited in this atlas as a production/distribution company on works such as Angel Beats!.",
+   "ko": "1st PLACE는 본 도감에서 Angel Beats! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "1st PLACE figura en este atlas como empresa de producción/distribución en obras como Angel Beats!.",
+   "fr": "Dans cet atlas, 1st PLACE figure au générique d'œuvres telles que Angel Beats! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，1st PLACE被列为Angel Beats!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，1st PLACE被列為Angel Beats!等作品的製作/發行公司。",
+   "pt": "1st PLACE figura neste atlas como empresa de produção/distribuição em obras como Angel Beats!.",
+   "de": "1st PLACE ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Angel Beats! aufgeführt.",
+   "it": "In questo atlante, 1st PLACE figura nei crediti come società di produzione/distribuzione per opere come Angel Beats!."
+  },
+  "works": [
+   "w128"
+  ]
+ },
+ {
+  "id": "6th-idaho-motion-picture-company",
+  "key": "6th & Idaho Motion Picture Company",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "6th & Idaho Motion Picture Company",
+   "en": "6th & Idaho Motion Picture Company",
+   "ko": "6th & Idaho Motion Picture Company",
+   "es": "6th & Idaho Motion Picture Company",
+   "fr": "6th & Idaho Motion Picture Company",
+   "zh": "6th & Idaho Motion Picture Company",
+   "zht": "6th & Idaho Motion Picture Company",
+   "pt": "6th & Idaho Motion Picture Company",
+   "de": "6th & Idaho Motion Picture Company",
+   "it": "6th & Idaho Motion Picture Company"
+  },
+  "view": {
+   "ja": "本図鑑では『バットマン：マントの戦士』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Batman: Caped Crusader.",
+   "ko": "이 도감에서는 Batman: Caped Crusader 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Batman: Caped Crusader.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Batman: Caped Crusader.",
+   "zh": "在本图鉴中，它被列为Batman: Caped Crusader等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Batman: Caped Crusader等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Batman: Caped Crusader.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Batman: Caped Crusader geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Batman: Caped Crusader."
+  },
+  "works": [
+   "w378"
+  ]
+ },
+ {
+  "id": "88-pictures",
+  "key": "88 Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "88 Pictures",
+   "en": "88 Pictures",
+   "ko": "88 Pictures",
+   "es": "88 Pictures",
+   "fr": "88 Pictures",
+   "zh": "88 Pictures",
+   "zht": "88 Pictures",
+   "pt": "88 Pictures",
+   "de": "88 Pictures",
+   "it": "88 Pictures"
+  },
+  "view": {
+   "ja": "88 Picturesは、本図鑑では『スター・ウォーズ：ビジョンズ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "88 Pictures is credited in this atlas as a production/distribution company on works such as Star Wars: Visions.",
+   "ko": "88 Pictures은 본 도감에서 Star Wars: Visions 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "88 Pictures figura en este atlas como empresa de producción/distribución en obras como Star Wars: Visions.",
+   "fr": "Dans cet atlas, 88 Pictures figure au générique d'œuvres telles que Star Wars: Visions en tant que société de production/distribution.",
+   "zh": "在本图鉴中，88 Pictures被列为Star Wars: Visions等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，88 Pictures被列為Star Wars: Visions等作品的製作/發行公司。",
+   "pt": "88 Pictures figura neste atlas como empresa de produção/distribuição em obras como Star Wars: Visions.",
+   "de": "88 Pictures ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Star Wars: Visions aufgeführt.",
+   "it": "In questo atlante, 88 Pictures figura nei crediti come società di produzione/distribuzione per opere come Star Wars: Visions."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "a-real",
+  "key": "A-Real",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "A-Real",
+   "en": "A-Real",
+   "ko": "A-Real",
+   "es": "A-Real",
+   "fr": "A-Real",
+   "zh": "A-Real",
+   "zht": "A-Real",
+   "pt": "A-Real",
+   "de": "A-Real",
+   "it": "A-Real"
+  },
+  "view": {
+   "ja": "本図鑑では『喧嘩番長 乙女-Girl Beats Boys-』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Kenka Banchou Otome: Girl Beats Boys.",
+   "ko": "이 도감에서는 Kenka Banchou Otome: Girl Beats Boys 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Kenka Banchou Otome: Girl Beats Boys.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Kenka Banchou Otome: Girl Beats Boys.",
+   "zh": "在本图鉴中，它被列为Kenka Banchou Otome: Girl Beats Boys等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Kenka Banchou Otome: Girl Beats Boys等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Kenka Banchou Otome: Girl Beats Boys.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Kenka Banchou Otome: Girl Beats Boys geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Kenka Banchou Otome: Girl Beats Boys."
+  },
+  "works": [
+   "w188"
+  ]
+ },
+ {
+  "id": "a24",
+  "key": "A24",
+  "kind": "producer",
+  "founded": 2012,
+  "hq": null,
+  "name": {
+   "ja": "A24",
+   "en": "A24",
+   "ko": "A24",
+   "es": "A24",
+   "fr": "A24",
+   "zh": "A24",
+   "zht": "A24",
+   "pt": "A24",
+   "de": "A24",
+   "it": "A24"
+  },
+  "view": {
+   "ja": "アメリカの映画製作・配給会社。作家性の強い作品で知られ、アニメーションにも進出している。",
+   "en": "An American film production and distribution company known for auteur-driven works, also expanding into animation.",
+   "ko": "미국의 영화 제작·배급 회사. 작가주의 성향이 강한 작품으로 알려져 있으며, 애니메이션 분야에도 진출하고 있다.",
+   "es": "Una empresa estadounidense de producción y distribución cinematográfica, conocida por sus obras de autor, que también se está expandiendo a la animación.",
+   "fr": "Une société américaine de production et de distribution de films, connue pour ses œuvres d'auteur, qui s'étend également à l'animation.",
+   "zh": "一家美国电影制作与发行公司，以作者性强的作品著称，也在向动画领域拓展。",
+   "zht": "一家美國電影製作與發行公司，以作者性強的作品著稱，也在向動畫領域拓展。",
+   "pt": "Uma empresa americana de produção e distribuição de filmes, conhecida por obras autorais, que também está se expandindo para a animação.",
+   "de": "Ein amerikanisches Filmproduktions- und Vertriebsunternehmen, bekannt für autorengeprägte Werke, das auch in die Animation expandiert.",
+   "it": "Una società americana di produzione e distribuzione cinematografica, nota per le opere d'autore, attiva anche nel campo dell'animazione."
+  },
+  "works": [
+   "w377"
+  ]
+ },
+ {
+  "id": "a3",
+  "key": "A3",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "A3",
+   "en": "A3",
+   "ko": "A3",
+   "es": "A3",
+   "fr": "A3",
+   "zh": "A3",
+   "zht": "A3",
+   "pt": "A3",
+   "de": "A3",
+   "it": "A3"
+  },
+  "view": {
+   "ja": "本図鑑では『ドロヘドロ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Dorohedoro.",
+   "ko": "이 도감에서는 Dorohedoro 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Dorohedoro.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Dorohedoro.",
+   "zh": "在本图鉴中，它被列为Dorohedoro等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Dorohedoro等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Dorohedoro.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Dorohedoro geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Dorohedoro."
+  },
+  "works": [
+   "w262"
+  ]
+ },
+ {
+  "id": "abema",
+  "key": "ABEMA",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "ABEMA",
+   "en": "ABEMA",
+   "ko": "ABEMA",
+   "es": "ABEMA",
+   "fr": "ABEMA",
+   "zh": "ABEMA",
+   "zht": "ABEMA",
+   "pt": "ABEMA",
+   "de": "ABEMA",
+   "it": "ABEMA"
+  },
+  "view": {
+   "ja": "本図鑑では『正反対な君と僕』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as You and I Are Polar Opposites.",
+   "ko": "이 도감에서는 You and I Are Polar Opposites 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como You and I Are Polar Opposites.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que You and I Are Polar Opposites.",
+   "zh": "在本图鉴中，它被列为You and I Are Polar Opposites等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為You and I Are Polar Opposites等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como You and I Are Polar Opposites.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie You and I Are Polar Opposites geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come You and I Are Polar Opposites."
+  },
+  "works": [
+   "w440"
+  ]
+ },
+ {
+  "id": "acraft",
+  "key": "ACRAFT",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "ACRAFT",
+   "en": "ACRAFT",
+   "ko": "ACRAFT",
+   "es": "ACRAFT",
+   "fr": "ACRAFT",
+   "zh": "ACRAFT",
+   "zht": "ACRAFT",
+   "pt": "ACRAFT",
+   "de": "ACRAFT",
+   "it": "ACRAFT"
+  },
+  "view": {
+   "ja": "ACRAFTは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "ACRAFT is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "ACRAFT은 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "ACRAFT figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, ACRAFT figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，ACRAFT被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，ACRAFT被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "ACRAFT figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "ACRAFT ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, ACRAFT figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "adn",
+  "key": "ADN",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "ADN",
+   "en": "ADN",
+   "ko": "ADN",
+   "es": "ADN",
+   "fr": "ADN",
+   "zh": "ADN",
+   "zht": "ADN",
+   "pt": "ADN",
+   "de": "ADN",
+   "it": "ADN"
+  },
+  "view": {
+   "ja": "ADNは、本図鑑では『フェルマーの料理』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "ADN is credited in this atlas as a production/distribution company on works such as Fermat Kitchen.",
+   "ko": "ADN은 본 도감에서 Fermat Kitchen 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "ADN figura en este atlas como empresa de producción/distribución en obras como Fermat Kitchen.",
+   "fr": "Dans cet atlas, ADN figure au générique d'œuvres telles que Fermat Kitchen en tant que société de production/distribution.",
+   "zh": "在本图鉴中，ADN被列为Fermat Kitchen等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，ADN被列為Fermat Kitchen等作品的製作/發行公司。",
+   "pt": "ADN figura neste atlas como empresa de produção/distribuição em obras como Fermat Kitchen.",
+   "de": "ADN ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Fermat Kitchen aufgeführt.",
+   "it": "In questo atlante, ADN figura nei crediti come società di produzione/distribuzione per opere come Fermat Kitchen."
+  },
+  "works": [
+   "w435"
+  ]
+ },
+ {
+  "id": "aic-classic",
+  "key": "AIC Classic",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "AIC Classic",
+   "en": "AIC Classic",
+   "ko": "AIC Classic",
+   "es": "AIC Classic",
+   "fr": "AIC Classic",
+   "zh": "AIC Classic",
+   "zht": "AIC Classic",
+   "pt": "AIC Classic",
+   "de": "AIC Classic",
+   "it": "AIC Classic"
+  },
+  "view": {
+   "ja": "本図鑑では『琴浦さん』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Troubled Life of Miss Kotoura.",
+   "ko": "이 도감에서는 The Troubled Life of Miss Kotoura 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como The Troubled Life of Miss Kotoura.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Troubled Life of Miss Kotoura.",
+   "zh": "在本图鉴中，它被列为The Troubled Life of Miss Kotoura等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為The Troubled Life of Miss Kotoura等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como The Troubled Life of Miss Kotoura.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Troubled Life of Miss Kotoura geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Troubled Life of Miss Kotoura."
+  },
+  "works": [
+   "w144"
+  ]
+ },
+ {
+  "id": "amg-music",
+  "key": "AMG MUSIC",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "AMG MUSIC",
+   "en": "AMG MUSIC",
+   "ko": "AMG MUSIC",
+   "es": "AMG MUSIC",
+   "fr": "AMG MUSIC",
+   "zh": "AMG MUSIC",
+   "zht": "AMG MUSIC",
+   "pt": "AMG MUSIC",
+   "de": "AMG MUSIC",
+   "it": "AMG MUSIC"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王様、リトライ!』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as Demon Lord, Retry!.",
+   "ko": "이 도감에서는 Demon Lord, Retry! 등의 작품에서 음악 레이블·음악 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como sello musical / empresa de producción musical en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, elle est créditée comme label musical / société de production musicale sur des œuvres telles que Demon Lord, Retry!.",
+   "zh": "在本图鉴中，它被列为Demon Lord, Retry!等作品的音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它被列為Demon Lord, Retry!等作品的音樂廠牌/音樂製作公司。",
+   "pt": "Neste atlas, é creditada como selo musical / empresa de produção musical em obras como Demon Lord, Retry!.",
+   "de": "In diesem Atlas wird sie als Musiklabel / Musikproduktionsfirma bei Werken wie Demon Lord, Retry! geführt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale in opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "apdream",
+  "key": "APDREAM",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "APDREAM",
+   "en": "APDREAM",
+   "ko": "APDREAM",
+   "es": "APDREAM",
+   "fr": "APDREAM",
+   "zh": "APDREAM",
+   "zht": "APDREAM",
+   "pt": "APDREAM",
+   "de": "APDREAM",
+   "it": "APDREAM"
+  },
+  "view": {
+   "ja": "本図鑑では『異世界でもふもふなでなでするためにがんばってます。』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Fluffy Paradise.",
+   "ko": "이 도감에서는 Fluffy Paradise 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Fluffy Paradise.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Fluffy Paradise.",
+   "zh": "在本图鉴中，它被列为Fluffy Paradise等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Fluffy Paradise等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Fluffy Paradise.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Fluffy Paradise geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Fluffy Paradise."
+  },
+  "works": [
+   "w380"
+  ]
+ },
+ {
+  "id": "arect",
+  "key": "ARECT",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "ARECT",
+   "en": "ARECT",
+   "ko": "ARECT",
+   "es": "ARECT",
+   "fr": "ARECT",
+   "zh": "ARECT",
+   "zht": "ARECT",
+   "pt": "ARECT",
+   "de": "ARECT",
+   "it": "ARECT"
+  },
+  "view": {
+   "ja": "本図鑑では『ブライト: サムライソウル』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Bright: Samurai Soul.",
+   "ko": "이 도감에서는 Bright: Samurai Soul 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Bright: Samurai Soul.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Bright: Samurai Soul.",
+   "zh": "在本图鉴中，它被列为Bright: Samurai Soul等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Bright: Samurai Soul等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Bright: Samurai Soul.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Bright: Samurai Soul geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Bright: Samurai Soul."
+  },
+  "works": [
+   "w312"
+  ]
+ },
+ {
+  "id": "arvo-animation",
+  "key": "ARVO ANIMATION",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "ARVO ANIMATION",
+   "en": "ARVO ANIMATION",
+   "ko": "ARVO ANIMATION",
+   "es": "ARVO ANIMATION",
+   "fr": "ARVO ANIMATION",
+   "zh": "ARVO ANIMATION",
+   "zht": "ARVO ANIMATION",
+   "pt": "ARVO ANIMATION",
+   "de": "ARVO ANIMATION",
+   "it": "ARVO ANIMATION"
+  },
+  "view": {
+   "ja": "本図鑑では『帰還者の魔法は特別です』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as A Returner's Magic Should Be Special.",
+   "ko": "이 도감에서는 A Returner's Magic Should Be Special 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como A Returner's Magic Should Be Special.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que A Returner's Magic Should Be Special.",
+   "zh": "在本图鉴中，它被列为A Returner's Magic Should Be Special等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為A Returner's Magic Should Be Special等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como A Returner's Magic Should Be Special.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie A Returner's Magic Should Be Special geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come A Returner's Magic Should Be Special."
+  },
+  "works": [
+   "w370"
+  ]
+ },
+ {
+  "id": "axsiz",
+  "key": "AXsiZ",
+  "kind": "studio",
+  "founded": 2011,
+  "hq": null,
+  "name": {
+   "ja": "AXsiZ",
+   "en": "AXsiZ",
+   "ko": "AXsiZ",
+   "es": "AXsiZ",
+   "fr": "AXsiZ",
+   "zh": "AXsiZ",
+   "zht": "AXsiZ",
+   "pt": "AXsiZ",
+   "de": "AXsiZ",
+   "it": "AXsiZ"
+  },
+  "view": {
+   "ja": "AXsiZは、本図鑑では『自動販売機に生まれ変わった俺は迷宮を彷徨う』などの作品にアニメーション制作会社としてクレジットされている会社である。",
+   "en": "AXsiZ is credited in this atlas as an animation studio on works such as Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "ko": "AXsiZ은 본 도감에서 Reborn as a Vending Machine, I Now Wander the Dungeon 등의 작품에 애니메이션 제작사로 크레딧에 올라 있는 회사이다.",
+   "es": "AXsiZ figura en este atlas como estudio de animación en obras como Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "fr": "Dans cet atlas, AXsiZ figure au générique d'œuvres telles que Reborn as a Vending Machine, I Now Wander the Dungeon en tant que studio d'animation.",
+   "zh": "在本图鉴中，AXsiZ被列为Reborn as a Vending Machine, I Now Wander the Dungeon等作品的动画制作公司。",
+   "zht": "在本圖鑑中，AXsiZ被列為Reborn as a Vending Machine, I Now Wander the Dungeon等作品的動畫製作公司。",
+   "pt": "AXsiZ figura neste atlas como estúdio de animação em obras como Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "de": "AXsiZ ist in diesem Atlas als Animationsstudio bei Werken wie Reborn as a Vending Machine, I Now Wander the Dungeon aufgeführt.",
+   "it": "In questo atlante, AXsiZ figura nei crediti come studio di animazione per opere come Reborn as a Vending Machine, I Now Wander the Dungeon."
+  },
+  "works": [
+   "w360"
+  ]
+ },
+ {
+  "id": "aardman",
+  "key": "Aardman",
+  "kind": "studio",
+  "founded": 1972,
+  "hq": null,
+  "name": {
+   "ja": "Aardman",
+   "en": "Aardman",
+   "ko": "Aardman",
+   "es": "Aardman",
+   "fr": "Aardman",
+   "zh": "Aardman",
+   "zht": "Aardman",
+   "pt": "Aardman",
+   "de": "Aardman",
+   "it": "Aardman"
+  },
+  "view": {
+   "ja": "イギリスのストップモーションの名門。『ウォレスとグルミット』に代表されるクレイアニメの手触りを守り続ける。アニメ学では、デジタル時代における手仕事のアニメーションの価値を示す代表例として論じられる。",
+   "en": "Britain's famed stop-motion studio, preserving the tactile feel of clay animation epitomised by Wallace & Gromit; anime studies discusses it as the representative case of handcrafted animation's value in the digital age.",
+   "ko": "영국의 스톱모션 명문 스튜디오. Wallace & Gromit으로 대표되는 클레이 애니메이션의 질감을 지켜오고 있다. 애니메이션학에서는 디지털 시대에 수작업 애니메이션의 가치를 보여주는 대표적인 사례로 논의된다.",
+   "es": "El célebre estudio británico de stop-motion, que preserva la textura de la animación con plastilina ejemplificada por Wallace & Gromit; los estudios de animación lo debaten como el caso representativo del valor de la animación artesanal en la era digital.",
+   "fr": "Le célèbre studio britannique de stop-motion, qui préserve le toucher de l'animation en pâte à modeler incarnée par Wallace & Gromit ; les études d'animation en font le cas représentatif de la valeur de l'animation artisanale à l'ère numérique.",
+   "zh": "英国著名的定格动画工作室，坚守以Wallace & Gromit为代表的黏土动画的质感；动画学将其作为数字时代手工动画价值的代表案例加以讨论。",
+   "zht": "英國著名的定格動畫工作室，堅守以Wallace & Gromit為代表的黏土動畫的質感；動畫學將其作為數位時代手工動畫價值的代表案例加以討論。",
+   "pt": "O famoso estúdio britânico de stop-motion, que preserva a textura da animação em massa de modelar exemplificada por Wallace & Gromit; os estudos de animação o discutem como o caso representativo do valor da animação artesanal na era digital.",
+   "de": "Großbritanniens berühmtes Stop-Motion-Studio, das die haptische Anmutung der Knetanimation bewahrt, wie sie Wallace & Gromit verkörpern; die Animationswissenschaft diskutiert es als den repräsentativen Fall für den Wert handgemachter Animation im digitalen Zeitalter.",
+   "it": "Il celebre studio britannico di stop-motion, che preserva la matericità dell'animazione in plastilina esemplificata da Wallace & Gromit; gli studi sull'animazione lo discutono come il caso rappresentativo del valore dell'animazione artigianale nell'era digitale."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "adonero",
+  "key": "Adonero",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Adonero",
+   "en": "Adonero",
+   "ko": "Adonero",
+   "es": "Adonero",
+   "fr": "Adonero",
+   "zh": "Adonero",
+   "zht": "Adonero",
+   "pt": "Adonero",
+   "de": "Adonero",
+   "it": "Adonero"
+  },
+  "view": {
+   "ja": "本図鑑では『土下座で頼んでみた』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as I Tried Asking While Kowtowing.",
+   "ko": "이 도감에서는 I Tried Asking While Kowtowing 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como I Tried Asking While Kowtowing.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que I Tried Asking While Kowtowing.",
+   "zh": "在本图鉴中，它被列为I Tried Asking While Kowtowing等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為I Tried Asking While Kowtowing等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como I Tried Asking While Kowtowing.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie I Tried Asking While Kowtowing geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come I Tried Asking While Kowtowing."
+  },
+  "works": [
+   "w271"
+  ]
+ },
+ {
+  "id": "ai-addiction",
+  "key": "Ai Addiction",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Ai Addiction",
+   "en": "Ai Addiction",
+   "ko": "Ai Addiction",
+   "es": "Ai Addiction",
+   "fr": "Ai Addiction",
+   "zh": "Ai Addiction",
+   "zht": "Ai Addiction",
+   "pt": "Ai Addiction",
+   "de": "Ai Addiction",
+   "it": "Ai Addiction"
+  },
+  "view": {
+   "ja": "本図鑑では『⽼後に備えて異世界で8万枚の⾦貨を貯めます』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Saving 80,000 Gold in Another World for My Retirement.",
+   "ko": "이 도감에서는 Saving 80,000 Gold in Another World for My Retirement 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Saving 80,000 Gold in Another World for My Retirement.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Saving 80,000 Gold in Another World for My Retirement.",
+   "zh": "在本图鉴中，它被列为Saving 80,000 Gold in Another World for My Retirement等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Saving 80,000 Gold in Another World for My Retirement等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Saving 80,000 Gold in Another World for My Retirement.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Saving 80,000 Gold in Another World for My Retirement geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Saving 80,000 Gold in Another World for My Retirement."
+  },
+  "works": [
+   "w359"
+  ]
+ },
+ {
+  "id": "ajiado",
+  "key": "Ajiado",
+  "kind": "studio",
+  "founded": 1978,
+  "hq": null,
+  "name": {
+   "ja": "Ajiado",
+   "en": "Ajiado",
+   "ko": "Ajiado",
+   "es": "Ajiado",
+   "fr": "Ajiado",
+   "zh": "Ajiado",
+   "zht": "Ajiado",
+   "pt": "Ajiado",
+   "de": "Ajiado",
+   "it": "Ajiado"
+  },
+  "view": {
+   "ja": "本図鑑では『悪役令嬢転生おじさん』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "ko": "이 도감에서는 From Bureaucrat to Villainess: Dad's Been Reincarnated! 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "zh": "在本图鉴中，它被列为From Bureaucrat to Villainess: Dad's Been Reincarnated!等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為From Bureaucrat to Villainess: Dad's Been Reincarnated!等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie From Bureaucrat to Villainess: Dad's Been Reincarnated! geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come From Bureaucrat to Villainess: Dad's Been Reincarnated!."
+  },
+  "works": [
+   "w423"
+  ]
+ },
+ {
+  "id": "akita-shoten",
+  "key": "Akita Shoten",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Akita Shoten",
+   "en": "Akita Shoten",
+   "ko": "Akita Shoten",
+   "es": "Akita Shoten",
+   "fr": "Akita Shoten",
+   "zh": "Akita Shoten",
+   "zht": "Akita Shoten",
+   "pt": "Akita Shoten",
+   "de": "Akita Shoten",
+   "it": "Akita Shoten"
+  },
+  "view": {
+   "ja": "本図鑑では『BEASTARS』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as BEASTARS.",
+   "ko": "이 도감에서는 BEASTARS 등의 작품에서 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como editorial / empresa del lado de la obra original en obras como BEASTARS.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que BEASTARS.",
+   "zh": "在本图鉴中，它被列为BEASTARS等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，它被列為BEASTARS等作品的出版社/原作方公司。",
+   "pt": "Neste atlas, é creditada como editora / empresa do lado da obra original em obras como BEASTARS.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten der Vorlage bei Werken wie BEASTARS geführt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come BEASTARS."
+  },
+  "works": [
+   "w253"
+  ]
+ },
+ {
+  "id": "anitone",
+  "key": "AniTone",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "AniTone",
+   "en": "AniTone",
+   "ko": "AniTone",
+   "es": "AniTone",
+   "fr": "AniTone",
+   "zh": "AniTone",
+   "zht": "AniTone",
+   "pt": "AniTone",
+   "de": "AniTone",
+   "it": "AniTone"
+  },
+  "view": {
+   "ja": "本図鑑では『アラフォー男の異世界通販』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as The Daily Life of a Middle-Aged Online Shopper in Another World.",
+   "ko": "이 도감에서는 The Daily Life of a Middle-Aged Online Shopper in Another World 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como The Daily Life of a Middle-Aged Online Shopper in Another World.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que The Daily Life of a Middle-Aged Online Shopper in Another World.",
+   "zh": "在本图鉴中，它被列为The Daily Life of a Middle-Aged Online Shopper in Another World等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為The Daily Life of a Middle-Aged Online Shopper in Another World等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como The Daily Life of a Middle-Aged Online Shopper in Another World.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie The Daily Life of a Middle-Aged Online Shopper in Another World geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come The Daily Life of a Middle-Aged Online Shopper in Another World."
+  },
+  "works": [
+   "w426"
+  ]
+ },
+ {
+  "id": "animax-broadcast-japan",
+  "key": "Animax Broadcast Japan",
+  "kind": "broadcaster",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Animax Broadcast Japan",
+   "en": "Animax Broadcast Japan",
+   "ko": "Animax Broadcast Japan",
+   "es": "Animax Broadcast Japan",
+   "fr": "Animax Broadcast Japan",
+   "zh": "Animax Broadcast Japan",
+   "zht": "Animax Broadcast Japan",
+   "pt": "Animax Broadcast Japan",
+   "de": "Animax Broadcast Japan",
+   "it": "Animax Broadcast Japan"
+  },
+  "view": {
+   "ja": "本図鑑では『よふかしのうた』などの作品に放送局としてクレジットされている。",
+   "en": "In this atlas it is credited as a broadcaster on works such as Call of the Night.",
+   "ko": "이 도감에서는 Call of the Night 등의 작품에서 방송국으로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como emisora en obras como Call of the Night.",
+   "fr": "Dans cet atlas, elle est créditée comme chaîne de télévision sur des œuvres telles que Call of the Night.",
+   "zh": "在本图鉴中，它被列为Call of the Night等作品的电视台。",
+   "zht": "在本圖鑑中，它被列為Call of the Night等作品的電視台。",
+   "pt": "Neste atlas, é creditada como emissora de televisão em obras como Call of the Night.",
+   "de": "In diesem Atlas wird sie als Fernsehsender bei Werken wie Call of the Night geführt.",
+   "it": "In questo atlante è accreditata come emittente televisiva in opere come Call of the Night."
+  },
+  "works": [
+   "w329"
+  ]
+ },
+ {
+  "id": "annapurna-television",
+  "key": "Annapurna Television",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Annapurna Television",
+   "en": "Annapurna Television",
+   "ko": "Annapurna Television",
+   "es": "Annapurna Television",
+   "fr": "Annapurna Television",
+   "zh": "Annapurna Television",
+   "zht": "Annapurna Television",
+   "pt": "Annapurna Television",
+   "de": "Annapurna Television",
+   "it": "Annapurna Television"
+  },
+  "view": {
+   "ja": "本図鑑では『ソーセージ･パーティー ～理想郷 フードトピア～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Sausage Party: Foodtopia.",
+   "ko": "이 도감에서는 Sausage Party: Foodtopia 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Sausage Party: Foodtopia.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Sausage Party: Foodtopia.",
+   "zh": "在本图鉴中，它被列为Sausage Party: Foodtopia等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Sausage Party: Foodtopia等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Sausage Party: Foodtopia.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Sausage Party: Foodtopia geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Sausage Party: Foodtopia."
+  },
+  "works": [
+   "w385"
+  ]
+ },
+ {
+  "id": "avex-entertainment",
+  "key": "Avex Entertainment",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Avex Entertainment",
+   "en": "Avex Entertainment",
+   "ko": "Avex Entertainment",
+   "es": "Avex Entertainment",
+   "fr": "Avex Entertainment",
+   "zh": "Avex Entertainment",
+   "zht": "Avex Entertainment",
+   "pt": "Avex Entertainment",
+   "de": "Avex Entertainment",
+   "it": "Avex Entertainment"
+  },
+  "view": {
+   "ja": "Avex Entertainmentは、本図鑑では『犬とハサミは使いよう』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Avex Entertainment is credited in this atlas as a production/distribution company on works such as Dog & Scissors.",
+   "ko": "Avex Entertainment은 본 도감에서 Dog & Scissors 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Avex Entertainment figura en este atlas como empresa de producción/distribución en obras como Dog & Scissors.",
+   "fr": "Dans cet atlas, Avex Entertainment figure au générique d'œuvres telles que Dog & Scissors en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Avex Entertainment被列为Dog & Scissors等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Avex Entertainment被列為Dog & Scissors等作品的製作/發行公司。",
+   "pt": "Avex Entertainment figura neste atlas como empresa de produção/distribuição em obras como Dog & Scissors.",
+   "de": "Avex Entertainment ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Dog & Scissors aufgeführt.",
+   "it": "In questo atlante, Avex Entertainment figura nei crediti come società di produzione/distribuzione per opere come Dog & Scissors."
+  },
+  "works": [
+   "w142"
+  ]
+ },
+ {
+  "id": "axis-studios",
+  "key": "Axis Studios",
+  "kind": "producer",
+  "founded": 2000,
+  "hq": null,
+  "name": {
+   "ja": "Axis Studios",
+   "en": "Axis Studios",
+   "ko": "Axis Studios",
+   "es": "Axis Studios",
+   "fr": "Axis Studios",
+   "zh": "Axis Studios",
+   "zht": "Axis Studios",
+   "pt": "Axis Studios",
+   "de": "Axis Studios",
+   "it": "Axis Studios"
+  },
+  "view": {
+   "ja": "Axis Studiosは、本図鑑では『アイズ・オブ・ワカンダ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Axis Studios is credited in this atlas as a production/distribution company on works such as Eyes of Wakanda.",
+   "ko": "Axis Studios은 본 도감에서 Eyes of Wakanda 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Axis Studios figura en este atlas como empresa de producción/distribución en obras como Eyes of Wakanda.",
+   "fr": "Dans cet atlas, Axis Studios figure au générique d'œuvres telles que Eyes of Wakanda en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Axis Studios被列为Eyes of Wakanda等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Axis Studios被列為Eyes of Wakanda等作品的製作/發行公司。",
+   "pt": "Axis Studios figura neste atlas como empresa de produção/distribuição em obras como Eyes of Wakanda.",
+   "de": "Axis Studios ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Eyes of Wakanda aufgeführt.",
+   "it": "In questo atlante, Axis Studios figura nei crediti come società di produzione/distribuzione per opere come Eyes of Wakanda."
+  },
+  "works": [
+   "w421"
+  ]
+ },
+ {
+  "id": "barnum-studio",
+  "key": "BARNUM STUDIO",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "BARNUM STUDIO",
+   "en": "BARNUM STUDIO",
+   "ko": "BARNUM STUDIO",
+   "es": "BARNUM STUDIO",
+   "fr": "BARNUM STUDIO",
+   "zh": "BARNUM STUDIO",
+   "zht": "BARNUM STUDIO",
+   "pt": "BARNUM STUDIO",
+   "de": "BARNUM STUDIO",
+   "it": "BARNUM STUDIO"
+  },
+  "view": {
+   "ja": "本図鑑では『魔法科高校の優等生』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Honor at Magic High School.",
+   "ko": "이 도감에서는 The Honor at Magic High School 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como The Honor at Magic High School.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Honor at Magic High School.",
+   "zh": "在本图鉴中，它被列为The Honor at Magic High School等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為The Honor at Magic High School等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como The Honor at Magic High School.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Honor at Magic High School geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Honor at Magic High School."
+  },
+  "works": [
+   "w301"
+  ]
+ },
+ {
+  "id": "benten-film",
+  "key": "BENTEN Film",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "BENTEN Film",
+   "en": "BENTEN Film",
+   "ko": "BENTEN Film",
+   "es": "BENTEN Film",
+   "fr": "BENTEN Film",
+   "zh": "BENTEN Film",
+   "zht": "BENTEN Film",
+   "pt": "BENTEN Film",
+   "de": "BENTEN Film",
+   "it": "BENTEN Film"
+  },
+  "view": {
+   "ja": "BENTEN Filmは、本図鑑では『リィンカーネーションの花弁』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "BENTEN Film is credited in this atlas as a production/distribution company on works such as Petals of Reincarnation.",
+   "ko": "BENTEN Film은 본 도감에서 Petals of Reincarnation 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "BENTEN Film figura en este atlas como empresa de producción/distribución en obras como Petals of Reincarnation.",
+   "fr": "Dans cet atlas, BENTEN Film figure au générique d'œuvres telles que Petals of Reincarnation en tant que société de production/distribution.",
+   "zh": "在本图鉴中，BENTEN Film被列为Petals of Reincarnation等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，BENTEN Film被列為Petals of Reincarnation等作品的製作/發行公司。",
+   "pt": "BENTEN Film figura neste atlas como empresa de produção/distribuição em obras como Petals of Reincarnation.",
+   "de": "BENTEN Film ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Petals of Reincarnation aufgeführt.",
+   "it": "In questo atlante, BENTEN Film figura nei crediti come società di produzione/distribuzione per opere come Petals of Reincarnation."
+  },
+  "works": [
+   "w439"
+  ]
+ },
+ {
+  "id": "bn-pictures",
+  "key": "BN Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "BN Pictures",
+   "en": "BN Pictures",
+   "ko": "BN Pictures",
+   "es": "BN Pictures",
+   "fr": "BN Pictures",
+   "zh": "BN Pictures",
+   "zht": "BN Pictures",
+   "pt": "BN Pictures",
+   "de": "BN Pictures",
+   "it": "BN Pictures"
+  },
+  "view": {
+   "ja": "本図鑑では『TIGER & BUNNY』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as TIGER & BUNNY.",
+   "ko": "이 도감에서는 TIGER & BUNNY 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como TIGER & BUNNY.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que TIGER & BUNNY.",
+   "zh": "在本图鉴中，它被列为TIGER & BUNNY等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為TIGER & BUNNY等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como TIGER & BUNNY.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie TIGER & BUNNY geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come TIGER & BUNNY."
+  },
+  "works": [
+   "w132"
+  ]
+ },
+ {
+  "id": "bug-films",
+  "key": "BUG FILMS",
+  "kind": "producer",
+  "founded": 2021,
+  "hq": null,
+  "name": {
+   "ja": "BUG FILMS",
+   "en": "BUG FILMS",
+   "ko": "BUG FILMS",
+   "es": "BUG FILMS",
+   "fr": "BUG FILMS",
+   "zh": "BUG FILMS",
+   "zht": "BUG FILMS",
+   "pt": "BUG FILMS",
+   "de": "BUG FILMS",
+   "it": "BUG FILMS"
+  },
+  "view": {
+   "ja": "2021年設立の新進スタジオ。『ゾン100』で、鮮烈な色彩設計が国際的に注目された。",
+   "en": "A new studio founded in 2021; Zom 100's vivid colour design drew international attention.",
+   "ko": "2021년에 설립된 신진 스튜디오. Zom 100의 강렬한 색채 설계가 국제적으로 주목받았다.",
+   "es": "Un estudio nuevo, fundado en 2021; el vívido diseño de color de Zom 100 atrajo la atención internacional.",
+   "fr": "Un nouveau studio fondé en 2021 ; le design coloré éclatant de Zom 100 a attiré l'attention internationale.",
+   "zh": "一家成立于2021年的新兴工作室。Zom 100鲜明的色彩设计引起了国际关注。",
+   "zht": "一家成立於2021年的新興工作室。Zom 100鮮明的色彩設計引起了國際關注。",
+   "pt": "Um estúdio novo, fundado em 2021; o vívido design de cores de Zom 100 atraiu atenção internacional.",
+   "de": "Ein neues, 2021 gegründetes Studio; das lebhafte Farbdesign von Zom 100 erregte internationale Aufmerksamkeit.",
+   "it": "Uno studio nuovo, fondato nel 2021; il vivace design dei colori di Zom 100 ha attirato l'attenzione internazionale."
+  },
+  "works": [
+   "w369"
+  ]
+ },
+ {
+  "id": "bar-productions",
+  "key": "BaR Productions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "BaR Productions",
+   "en": "BaR Productions",
+   "ko": "BaR Productions",
+   "es": "BaR Productions",
+   "fr": "BaR Productions",
+   "zh": "BaR Productions",
+   "zht": "BaR Productions",
+   "pt": "BaR Productions",
+   "de": "BaR Productions",
+   "it": "BaR Productions"
+  },
+  "view": {
+   "ja": "BaR Productionsは、本図鑑では『全力！プラウドファミリー』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "BaR Productions is credited in this atlas as a production/distribution company on works such as The Proud Family: Louder and Prouder.",
+   "ko": "BaR Productions은 본 도감에서 The Proud Family: Louder and Prouder 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "BaR Productions figura en este atlas como empresa de producción/distribución en obras como The Proud Family: Louder and Prouder.",
+   "fr": "Dans cet atlas, BaR Productions figure au générique d'œuvres telles que The Proud Family: Louder and Prouder en tant que société de production/distribution.",
+   "zh": "在本图鉴中，BaR Productions被列为The Proud Family: Louder and Prouder等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，BaR Productions被列為The Proud Family: Louder and Prouder等作品的製作/發行公司。",
+   "pt": "BaR Productions figura neste atlas como empresa de produção/distribuição em obras como The Proud Family: Louder and Prouder.",
+   "de": "BaR Productions ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Proud Family: Louder and Prouder aufgeführt.",
+   "it": "In questo atlante, BaR Productions figura nei crediti come società di produzione/distribuzione per opere come The Proud Family: Louder and Prouder."
+  },
+  "works": [
+   "w320"
+  ]
+ },
+ {
+  "id": "bad-robot",
+  "key": "Bad Robot",
+  "kind": "producer",
+  "founded": 2001,
+  "hq": null,
+  "name": {
+   "ja": "Bad Robot",
+   "en": "Bad Robot",
+   "ko": "Bad Robot",
+   "es": "Bad Robot",
+   "fr": "Bad Robot",
+   "zh": "Bad Robot",
+   "zht": "Bad Robot",
+   "pt": "Bad Robot",
+   "de": "Bad Robot",
+   "it": "Bad Robot"
+  },
+  "view": {
+   "ja": "J・J・エイブラムスの製作会社。実写の大作で知られ、アニメーション企画にも関わる。",
+   "en": "J.J. Abrams' production company, known for live-action blockbusters and also involved in animation projects.",
+   "ko": "J.J. Abrams의 제작 회사. 실사 대작으로 알려져 있으며 애니메이션 기획에도 관여한다.",
+   "es": "La productora de J.J. Abrams, conocida por los grandes éxitos de imagen real y también implicada en proyectos de animación.",
+   "fr": "La société de production de J.J. Abrams, connue pour ses blockbusters en prise de vues réelles et également impliquée dans des projets d'animation.",
+   "zh": "J.J. Abrams的制作公司，以真人电影大片著称，也参与动画项目。",
+   "zht": "J.J. Abrams的製作公司，以真人電影大片著稱，也參與動畫項目。",
+   "pt": "A produtora de J.J. Abrams, conhecida por grandes sucessos em live-action e também envolvida em projetos de animação.",
+   "de": "J.J. Abrams' Produktionsfirma, bekannt für Live-Action-Blockbuster und auch an Animationsprojekten beteiligt.",
+   "it": "La casa di produzione di J.J. Abrams, nota per i blockbuster live-action e coinvolta anche in progetti di animazione."
+  },
+  "works": [
+   "w378"
+  ]
+ },
+ {
+  "id": "bandai-namco-games",
+  "key": "Bandai Namco Games",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Bandai Namco Games",
+   "en": "Bandai Namco Games",
+   "ko": "Bandai Namco Games",
+   "es": "Bandai Namco Games",
+   "fr": "Bandai Namco Games",
+   "zh": "Bandai Namco Games",
+   "zht": "Bandai Namco Games",
+   "pt": "Bandai Namco Games",
+   "de": "Bandai Namco Games",
+   "it": "Bandai Namco Games"
+  },
+  "view": {
+   "ja": "本図鑑では『ソードアート・オンライン』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Sword Art Online.",
+   "ko": "이 도감에서는 Sword Art Online 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Sword Art Online.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Sword Art Online.",
+   "zh": "在本图鉴中，它被列为Sword Art Online等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Sword Art Online等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Sword Art Online.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Sword Art Online geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Sword Art Online."
+  },
+  "works": [
+   "w137"
+  ]
+ },
+ {
+  "id": "bibury-animation-cg",
+  "key": "Bibury Animation CG",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Bibury Animation CG",
+   "en": "Bibury Animation CG",
+   "ko": "Bibury Animation CG",
+   "es": "Bibury Animation CG",
+   "fr": "Bibury Animation CG",
+   "zh": "Bibury Animation CG",
+   "zht": "Bibury Animation CG",
+   "pt": "Bibury Animation CG",
+   "de": "Bibury Animation CG",
+   "it": "Bibury Animation CG"
+  },
+  "view": {
+   "ja": "本図鑑では『ブラック★★ロックシューター DAWN FALL』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Black Rock Shooter: Dawn Fall.",
+   "ko": "이 도감에서는 Black Rock Shooter: Dawn Fall 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Black Rock Shooter: Dawn Fall.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Black Rock Shooter: Dawn Fall.",
+   "zh": "在本图鉴中，它被列为Black Rock Shooter: Dawn Fall等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Black Rock Shooter: Dawn Fall等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Black Rock Shooter: Dawn Fall.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Black Rock Shooter: Dawn Fall geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Black Rock Shooter: Dawn Fall."
+  },
+  "works": [
+   "w326"
+  ]
+ },
+ {
+  "id": "bit-promotion",
+  "key": "Bit Promotion",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Bit Promotion",
+   "en": "Bit Promotion",
+   "ko": "Bit Promotion",
+   "es": "Bit Promotion",
+   "fr": "Bit Promotion",
+   "zh": "Bit Promotion",
+   "zht": "Bit Promotion",
+   "pt": "Bit Promotion",
+   "de": "Bit Promotion",
+   "it": "Bit Promotion"
+  },
+  "view": {
+   "ja": "本図鑑では『ハッピーシュガーライフ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Happy Sugar Life.",
+   "ko": "이 도감에서는 Happy Sugar Life 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Happy Sugar Life.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Happy Sugar Life.",
+   "zh": "在本图鉴中，它被列为Happy Sugar Life等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Happy Sugar Life等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Happy Sugar Life.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Happy Sugar Life geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Happy Sugar Life."
+  },
+  "works": [
+   "w229"
+  ]
+ },
+ {
+  "id": "black-flag",
+  "key": "Black Flag",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Black Flag",
+   "en": "Black Flag",
+   "ko": "Black Flag",
+   "es": "Black Flag",
+   "fr": "Black Flag",
+   "zh": "Black Flag",
+   "zht": "Black Flag",
+   "pt": "Black Flag",
+   "de": "Black Flag",
+   "it": "Black Flag"
+  },
+  "view": {
+   "ja": "Black Flagは、本図鑑では『黒ギャルになったから親友としてみた。』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Black Flag is credited in this atlas as a production/distribution company on works such as Seduced by My Best Friend.",
+   "ko": "Black Flag은 본 도감에서 Seduced by My Best Friend 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Black Flag figura en este atlas como empresa de producción/distribución en obras como Seduced by My Best Friend.",
+   "fr": "Dans cet atlas, Black Flag figure au générique d'œuvres telles que Seduced by My Best Friend en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Black Flag被列为Seduced by My Best Friend等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Black Flag被列為Seduced by My Best Friend等作品的製作/發行公司。",
+   "pt": "Black Flag figura neste atlas como empresa de produção/distribuição em obras como Seduced by My Best Friend.",
+   "de": "Black Flag ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Seduced by My Best Friend aufgeführt.",
+   "it": "In questo atlante, Black Flag figura nei crediti come società di produzione/distribuzione per opere come Seduced by My Best Friend."
+  },
+  "works": [
+   "w303"
+  ]
+ },
+ {
+  "id": "bloomz",
+  "key": "BloomZ",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "BloomZ",
+   "en": "BloomZ",
+   "ko": "BloomZ",
+   "es": "BloomZ",
+   "fr": "BloomZ",
+   "zh": "BloomZ",
+   "zht": "BloomZ",
+   "pt": "BloomZ",
+   "de": "BloomZ",
+   "it": "BloomZ"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王様、リトライ!』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Demon Lord, Retry!.",
+   "ko": "이 도감에서는 Demon Lord, Retry! 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Demon Lord, Retry!.",
+   "zh": "在本图鉴中，它被列为Demon Lord, Retry!等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Demon Lord, Retry!等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Demon Lord, Retry!.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Demon Lord, Retry! geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "blur-studio",
+  "key": "Blur Studio",
+  "kind": "producer",
+  "founded": 1995,
+  "hq": null,
+  "name": {
+   "ja": "Blur Studio",
+   "en": "Blur Studio",
+   "ko": "Blur Studio",
+   "es": "Blur Studio",
+   "fr": "Blur Studio",
+   "zh": "Blur Studio",
+   "zht": "Blur Studio",
+   "pt": "Blur Studio",
+   "de": "Blur Studio",
+   "it": "Blur Studio"
+  },
+  "view": {
+   "ja": "アメリカのCGスタジオ。ゲームのシネマティクスと『ラブ、デス＆ロボット』などのアンソロジーで知られる。",
+   "en": "An American CG studio known for game cinematics and anthologies such as Love, Death & Robots.",
+   "ko": "미국의 CG 스튜디오. 게임 시네마틱과 Love, Death & Robots 같은 앤솔로지로 알려져 있다.",
+   "es": "Un estudio americano de CG conocido por las cinemáticas de videojuegos y antologías como Love, Death & Robots.",
+   "fr": "Un studio américain de CG connu pour les cinématiques de jeux vidéo et les anthologies comme Love, Death & Robots.",
+   "zh": "一家美国CG工作室，以游戏过场动画和Love, Death & Robots等选集作品著称。",
+   "zht": "一家美國CG工作室，以遊戲過場動畫和Love, Death & Robots等選集作品著稱。",
+   "pt": "Um estúdio americano de CG conhecido por cinemáticas de jogos e antologias como Love, Death & Robots.",
+   "de": "Ein amerikanisches CG-Studio, bekannt für Spiel-Cinematics und Anthologien wie Love, Death & Robots.",
+   "it": "Uno studio americano di CG noto per le cinematiche dei videogiochi e antologie come Love, Death & Robots."
+  },
+  "works": [
+   "w410"
+  ]
+ },
+ {
+  "id": "boxer-vs-raptor",
+  "key": "Boxer vs. Raptor",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Boxer vs. Raptor",
+   "en": "Boxer vs. Raptor",
+   "ko": "Boxer vs. Raptor",
+   "es": "Boxer vs. Raptor",
+   "fr": "Boxer vs. Raptor",
+   "zh": "Boxer vs. Raptor",
+   "zht": "Boxer vs. Raptor",
+   "pt": "Boxer vs. Raptor",
+   "de": "Boxer vs. Raptor",
+   "it": "Boxer vs. Raptor"
+  },
+  "view": {
+   "ja": "Boxer vs. Raptorは、本図鑑では『アンダン ～時を超える者～』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Boxer vs. Raptor is credited in this atlas as a production/distribution company on works such as Undone.",
+   "ko": "Boxer vs. Raptor은 본 도감에서 Undone 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Boxer vs. Raptor figura en este atlas como empresa de producción/distribución en obras como Undone.",
+   "fr": "Dans cet atlas, Boxer vs. Raptor figure au générique d'œuvres telles que Undone en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Boxer vs. Raptor被列为Undone等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Boxer vs. Raptor被列為Undone等作品的製作/發行公司。",
+   "pt": "Boxer vs. Raptor figura neste atlas como empresa de produção/distribuição em obras como Undone.",
+   "de": "Boxer vs. Raptor ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Undone aufgeführt.",
+   "it": "In questo atlante, Boxer vs. Raptor figura nei crediti come società di produzione/distribuzione per opere come Undone."
+  },
+  "works": [
+   "w245"
+  ]
+ },
+ {
+  "id": "buck-millie-productions",
+  "key": "Buck & Millie Productions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Buck & Millie Productions",
+   "en": "Buck & Millie Productions",
+   "ko": "Buck & Millie Productions",
+   "es": "Buck & Millie Productions",
+   "fr": "Buck & Millie Productions",
+   "zh": "Buck & Millie Productions",
+   "zht": "Buck & Millie Productions",
+   "pt": "Buck & Millie Productions",
+   "de": "Buck & Millie Productions",
+   "it": "Buck & Millie Productions"
+  },
+  "view": {
+   "ja": "Buck & Millie Productionsは、本図鑑では『ボブズ・バーガーズ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Buck & Millie Productions is credited in this atlas as a production/distribution company on works such as Bob's Burgers.",
+   "ko": "Buck & Millie Productions은 본 도감에서 Bob's Burgers 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Buck & Millie Productions figura en este atlas como empresa de producción/distribución en obras como Bob's Burgers.",
+   "fr": "Dans cet atlas, Buck & Millie Productions figure au générique d'œuvres telles que Bob's Burgers en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Buck & Millie Productions被列为Bob's Burgers等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Buck & Millie Productions被列為Bob's Burgers等作品的製作/發行公司。",
+   "pt": "Buck & Millie Productions figura neste atlas como empresa de produção/distribuição em obras como Bob's Burgers.",
+   "de": "Buck & Millie Productions ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Bob's Burgers aufgeführt.",
+   "it": "In questo atlante, Buck & Millie Productions figura nei crediti come società di produzione/distribuzione per opere come Bob's Burgers."
+  },
+  "works": [
+   "w130"
+  ]
+ },
+ {
+  "id": "cd-projekt-red",
+  "key": "CD PROJEKT RED",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "CD PROJEKT RED",
+   "en": "CD PROJEKT RED",
+   "ko": "CD PROJEKT RED",
+   "es": "CD PROJEKT RED",
+   "fr": "CD PROJEKT RED",
+   "zh": "CD PROJEKT RED",
+   "zht": "CD PROJEKT RED",
+   "pt": "CD PROJEKT RED",
+   "de": "CD PROJEKT RED",
+   "it": "CD PROJEKT RED"
+  },
+  "view": {
+   "ja": "本図鑑では『Cyberpunk: Edgerunners』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Cyberpunk: Edgerunners.",
+   "ko": "이 도감에서는 Cyberpunk: Edgerunners 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Cyberpunk: Edgerunners.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Cyberpunk: Edgerunners.",
+   "zh": "在本图鉴中，它被列为Cyberpunk: Edgerunners等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Cyberpunk: Edgerunners等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Cyberpunk: Edgerunners.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Cyberpunk: Edgerunners geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Cyberpunk: Edgerunners."
+  },
+  "works": [
+   "w315"
+  ]
+ },
+ {
+  "id": "cgcg",
+  "key": "CGCG",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "CGCG",
+   "en": "CGCG",
+   "ko": "CGCG",
+   "es": "CGCG",
+   "fr": "CGCG",
+   "zh": "CGCG",
+   "zht": "CGCG",
+   "pt": "CGCG",
+   "de": "CGCG",
+   "it": "CGCG"
+  },
+  "view": {
+   "ja": "CGCGは、本図鑑では『エデン』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "CGCG is credited in this atlas as a production/distribution company on works such as Eden.",
+   "ko": "CGCG은 본 도감에서 Eden 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "CGCG figura en este atlas como empresa de producción/distribución en obras como Eden.",
+   "fr": "Dans cet atlas, CGCG figure au générique d'œuvres telles que Eden en tant que société de production/distribution.",
+   "zh": "在本图鉴中，CGCG被列为Eden等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，CGCG被列為Eden等作品的製作/發行公司。",
+   "pt": "CGCG figura neste atlas como empresa de produção/distribuição em obras como Eden.",
+   "de": "CGCG ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Eden aufgeführt.",
+   "it": "In questo atlante, CGCG figura nei crediti come società di produzione/distribuzione per opere come Eden."
+  },
+  "works": [
+   "w279"
+  ]
+ },
+ {
+  "id": "clare-voice",
+  "key": "CLARE VOICE",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "CLARE VOICE",
+   "en": "CLARE VOICE",
+   "ko": "CLARE VOICE",
+   "es": "CLARE VOICE",
+   "fr": "CLARE VOICE",
+   "zh": "CLARE VOICE",
+   "zht": "CLARE VOICE",
+   "pt": "CLARE VOICE",
+   "de": "CLARE VOICE",
+   "it": "CLARE VOICE"
+  },
+  "view": {
+   "ja": "本図鑑では『お気楽領主の楽しい領地防衛 ～生産系魔術で名もなき村を最強の城塞都市に～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Easygoing Territory Defense by the Optimistic Lord.",
+   "ko": "이 도감에서는 Easygoing Territory Defense by the Optimistic Lord 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Easygoing Territory Defense by the Optimistic Lord.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Easygoing Territory Defense by the Optimistic Lord.",
+   "zh": "在本图鉴中，它被列为Easygoing Territory Defense by the Optimistic Lord等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Easygoing Territory Defense by the Optimistic Lord等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Easygoing Territory Defense by the Optimistic Lord.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Easygoing Territory Defense by the Optimistic Lord geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Easygoing Territory Defense by the Optimistic Lord."
+  },
+  "works": [
+   "w441"
+  ]
+ },
+ {
+  "id": "cloudhearts",
+  "key": "CLOUDHEARTS",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "CLOUDHEARTS",
+   "en": "CLOUDHEARTS",
+   "ko": "CLOUDHEARTS",
+   "es": "CLOUDHEARTS",
+   "fr": "CLOUDHEARTS",
+   "zh": "CLOUDHEARTS",
+   "zht": "CLOUDHEARTS",
+   "pt": "CLOUDHEARTS",
+   "de": "CLOUDHEARTS",
+   "it": "CLOUDHEARTS"
+  },
+  "view": {
+   "ja": "本図鑑では『冰剣の魔術師が世界を統べる』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as The Iceblade Sorcerer Shall Rule the World.",
+   "ko": "이 도감에서는 The Iceblade Sorcerer Shall Rule the World 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como The Iceblade Sorcerer Shall Rule the World.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que The Iceblade Sorcerer Shall Rule the World.",
+   "zh": "在本图鉴中，它被列为The Iceblade Sorcerer Shall Rule the World等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為The Iceblade Sorcerer Shall Rule the World等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como The Iceblade Sorcerer Shall Rule the World.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie The Iceblade Sorcerer Shall Rule the World geführt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come The Iceblade Sorcerer Shall Rule the World."
+  },
+  "works": [
+   "w354"
+  ]
+ },
+ {
+  "id": "capcom",
+  "key": "Capcom",
+  "kind": "producer",
+  "founded": 1979,
+  "hq": null,
+  "name": {
+   "ja": "Capcom",
+   "en": "Capcom",
+   "ko": "Capcom",
+   "es": "Capcom",
+   "fr": "Capcom",
+   "zh": "Capcom",
+   "zht": "Capcom",
+   "pt": "Capcom",
+   "de": "Capcom",
+   "it": "Capcom"
+  },
+  "view": {
+   "ja": "『ストリートファイター』『バイオハザード』のゲームメーカー。自社IPのアニメ化にも関わり、ゲームとアニメの相互供給の担い手である。",
+   "en": "The game maker behind Street Fighter and Resident Evil, involved in animating its own IP — a bearer of the game-anime mutual supply.",
+   "ko": "Street Fighter와 Resident Evil의 게임 제작사. 자사 IP의 애니메이션화에도 관여하며, 게임과 애니메이션의 상호 공급을 담당하는 주체이다.",
+   "es": "La creadora de videojuegos detrás de Street Fighter y Resident Evil, implicada en la adaptación al anime de sus propias IP: una portadora del suministro mutuo entre videojuegos y anime.",
+   "fr": "Le créateur de jeux derrière Street Fighter et Resident Evil, impliqué dans l'adaptation en anime de ses propres licences — un acteur de l'alimentation mutuelle entre jeu vidéo et anime.",
+   "zh": "Street Fighter和Resident Evil背后的游戏厂商，参与自家IP的动画化，是游戏与动画相互供给的承担者。",
+   "zht": "Street Fighter和Resident Evil背後的遊戲廠商，參與自家IP的動畫化，是遊戲與動畫相互供給的承擔者。",
+   "pt": "A criadora de jogos por trás de Street Fighter e Resident Evil, envolvida na adaptação de suas próprias IPs para anime — uma portadora do fornecimento mútuo entre jogos e anime.",
+   "de": "Der Spielehersteller hinter Street Fighter und Resident Evil, an der Anime-Adaption seiner eigenen IPs beteiligt — ein Träger der gegenseitigen Versorgung von Spiel und Anime.",
+   "it": "La casa di videogiochi dietro Street Fighter e Resident Evil, coinvolta nell'adattamento anime delle proprie IP: una portatrice dell'alimentazione reciproca tra videogiochi e anime."
+  },
+  "works": [
+   "w290"
+  ]
+ },
+ {
+  "id": "cartoon-saloon",
+  "key": "Cartoon Saloon",
+  "kind": "producer",
+  "founded": 1999,
+  "hq": null,
+  "name": {
+   "ja": "Cartoon Saloon",
+   "en": "Cartoon Saloon",
+   "ko": "Cartoon Saloon",
+   "es": "Cartoon Saloon",
+   "fr": "Cartoon Saloon",
+   "zh": "Cartoon Saloon",
+   "zht": "Cartoon Saloon",
+   "pt": "Cartoon Saloon",
+   "de": "Cartoon Saloon",
+   "it": "Cartoon Saloon"
+  },
+  "view": {
+   "ja": "アイルランドのアニメーションスタジオ。手描きの様式美で知られ、『ブレンダンとケルズの秘密』以来、ヨーロッパのアニメ映画の存在感を高めてきた。",
+   "en": "An Irish animation studio known for hand-drawn stylistic beauty; since The Secret of Kells it has raised European animated film's presence.",
+   "ko": "아일랜드의 애니메이션 스튜디오. 손그림의 양식미로 알려져 있으며, The Secret of Kells 이후 유럽 애니메이션 영화의 존재감을 높여왔다.",
+   "es": "Un estudio de animación irlandés conocido por la belleza estilística de su dibujo a mano; desde The Secret of Kells ha elevado la presencia del cine de animación europeo.",
+   "fr": "Un studio d'animation irlandais connu pour la beauté stylistique du dessin à la main ; depuis The Secret of Kells, il a renforcé la présence du cinéma d'animation européen.",
+   "zh": "一家爱尔兰动画工作室，以手绘的风格美著称；自The Secret of Kells以来，它提升了欧洲动画电影的存在感。",
+   "zht": "一家愛爾蘭動畫工作室，以手繪的風格美著稱；自The Secret of Kells以來，它提升了歐洲動畫電影的存在感。",
+   "pt": "Um estúdio de animação irlandês conhecido pela beleza estilística do desenho à mão; desde The Secret of Kells, elevou a presença do cinema de animação europeu.",
+   "de": "Ein irisches Animationsstudio, bekannt für die stilistische Schönheit seiner Handzeichnungen; seit The Secret of Kells hat es die Präsenz des europäischen Animationsfilms gestärkt.",
+   "it": "Uno studio di animazione irlandese noto per la bellezza stilistica del disegno a mano; da The Secret of Kells ha accresciuto la presenza del cinema d'animazione europeo."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "christmas-holly",
+  "key": "Christmas Holly",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Christmas Holly",
+   "en": "Christmas Holly",
+   "ko": "Christmas Holly",
+   "es": "Christmas Holly",
+   "fr": "Christmas Holly",
+   "zh": "Christmas Holly",
+   "zht": "Christmas Holly",
+   "pt": "Christmas Holly",
+   "de": "Christmas Holly",
+   "it": "Christmas Holly"
+  },
+  "view": {
+   "ja": "本図鑑では『ヲタクに恋は難しい』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Wotakoi: Love Is Hard for Otaku.",
+   "ko": "이 도감에서는 Wotakoi: Love Is Hard for Otaku 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Wotakoi: Love Is Hard for Otaku.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Wotakoi: Love Is Hard for Otaku.",
+   "zh": "在本图鉴中，它被列为Wotakoi: Love Is Hard for Otaku等作品的制作·发行公司。",
+   "zht": "在本圖鑑中，它被列為Wotakoi: Love Is Hard for Otaku等作品的製作·發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Wotakoi: Love Is Hard for Otaku.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Wotakoi: Love Is Hard for Otaku geführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Wotakoi: Love Is Hard for Otaku."
+  },
+  "works": [
+   "w220"
+  ]
+ },
+ {
+  "id": "cinema-gypsy-productions",
+  "key": "Cinema Gypsy Productions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Cinema Gypsy Productions",
+   "en": "Cinema Gypsy Productions",
+   "ko": "Cinema Gypsy Productions",
+   "es": "Cinema Gypsy Productions",
+   "fr": "Cinema Gypsy Productions",
+   "zh": "Cinema Gypsy Productions",
+   "zht": "Cinema Gypsy Productions",
+   "pt": "Cinema Gypsy Productions",
+   "de": "Cinema Gypsy Productions",
+   "it": "Cinema Gypsy Productions"
+  },
+  "view": {
+   "ja": "Cinema Gypsy Productionsは、本図鑑では『ムーンガール ＆ デビル・ダイナソー』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Cinema Gypsy Productions is credited in this atlas as a production/distribution company on works such as Marvel's Moon Girl and Devil Dinosaur.",
+   "ko": "Cinema Gypsy Productions은 본 도감에서 Marvel's Moon Girl and Devil Dinosaur 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Cinema Gypsy Productions figura en este atlas como empresa de producción/distribución en obras como Marvel's Moon Girl and Devil Dinosaur.",
+   "fr": "Dans cet atlas, Cinema Gypsy Productions figure au générique d'œuvres telles que Marvel's Moon Girl and Devil Dinosaur en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Cinema Gypsy Productions被列为Marvel's Moon Girl and Devil Dinosaur等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Cinema Gypsy Productions被列為Marvel's Moon Girl and Devil Dinosaur等作品的製作/發行公司。",
+   "pt": "Cinema Gypsy Productions figura neste atlas como empresa de produção/distribuição em obras como Marvel's Moon Girl and Devil Dinosaur.",
+   "de": "Cinema Gypsy Productions ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Marvel's Moon Girl and Devil Dinosaur aufgeführt.",
+   "it": "In questo atlante, Cinema Gypsy Productions figura nei crediti come società di produzione/distribuzione per opere come Marvel's Moon Girl and Devil Dinosaur."
+  },
+  "works": [
+   "w341"
+  ]
+ },
+ {
+  "id": "cloud22",
+  "key": "Cloud22",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Cloud22",
+   "en": "Cloud22",
+   "ko": "Cloud22",
+   "es": "Cloud22",
+   "fr": "Cloud22",
+   "zh": "Cloud22",
+   "zht": "Cloud22",
+   "pt": "Cloud22",
+   "de": "Cloud22",
+   "it": "Cloud22"
+  },
+  "view": {
+   "ja": "Cloud22は、本図鑑では『立花館To Lieあんぐる』などの作品にアニメーション制作会社としてクレジットされている会社である。",
+   "en": "Cloud22 is credited in this atlas as an animation studio on works such as Love To-LIE-Angle.",
+   "ko": "Cloud22는 본 도감에서 Love To-LIE-Angle 등의 작품에 애니메이션 제작사로 크레딧에 올라 있는 회사이다.",
+   "es": "Cloud22 figura en este atlas como estudio de animación en obras como Love To-LIE-Angle.",
+   "fr": "Dans cet atlas, Cloud22 figure au générique d'œuvres telles que Love To-LIE-Angle en tant que studio d'animation.",
+   "zh": "在本图鉴中，Cloud22被列为Love To-LIE-Angle等作品的动画制作公司。",
+   "zht": "在本圖鑑中，Cloud22被列為Love To-LIE-Angle等作品的動畫製作公司。",
+   "pt": "Cloud22 figura neste atlas como estúdio de animação em obras como Love To-LIE-Angle.",
+   "de": "Cloud22 ist in diesem Atlas als Animationsstudio bei Werken wie Love To-LIE-Angle aufgeführt.",
+   "it": "In questo atlante, Cloud22 figura nei crediti come studio di animazione per opere come Love To-LIE-Angle."
+  },
+  "works": [
+   "w218"
+  ]
+ },
+ {
+  "id": "complete-fiction",
+  "key": "Complete Fiction",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Complete Fiction",
+   "en": "Complete Fiction",
+   "ko": "Complete Fiction",
+   "es": "Complete Fiction",
+   "fr": "Complete Fiction",
+   "zh": "Complete Fiction",
+   "zht": "Complete Fiction",
+   "pt": "Complete Fiction",
+   "de": "Complete Fiction",
+   "it": "Complete Fiction"
+  },
+  "view": {
+   "ja": "Complete Fictionは、本図鑑では『スコット・ピルグリム テイクス・オフ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Complete Fiction is credited in this atlas as a production/distribution company on works such as Scott Pilgrim Takes Off.",
+   "ko": "Complete Fiction은 본 도감에서 Scott Pilgrim Takes Off 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Complete Fiction figura en este atlas como empresa de producción/distribución en obras como Scott Pilgrim Takes Off.",
+   "fr": "Dans cet atlas, Complete Fiction figure au générique d'œuvres telles que Scott Pilgrim Takes Off en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Complete Fiction被列为Scott Pilgrim Takes Off等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Complete Fiction被列為Scott Pilgrim Takes Off等作品的製作/發行公司。",
+   "pt": "Complete Fiction figura neste atlas como empresa de produção/distribuição em obras como Scott Pilgrim Takes Off.",
+   "de": "Complete Fiction ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Scott Pilgrim Takes Off aufgeführt.",
+   "it": "In questo atlante, Complete Fiction figura nei crediti come società di produzione/distribuzione per opere come Scott Pilgrim Takes Off."
+  },
+  "works": [
+   "w347"
+  ]
+ },
+ {
+  "id": "critical-role-productions",
+  "key": "Critical Role Productions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Critical Role Productions",
+   "en": "Critical Role Productions",
+   "ko": "Critical Role Productions",
+   "es": "Critical Role Productions",
+   "fr": "Critical Role Productions",
+   "zh": "Critical Role Productions",
+   "zht": "Critical Role Productions",
+   "pt": "Critical Role Productions",
+   "de": "Critical Role Productions",
+   "it": "Critical Role Productions"
+  },
+  "view": {
+   "ja": "Critical Role Productionsは、本図鑑では『ヴォクス・マキナの伝説』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Critical Role Productions is credited in this atlas as a production/distribution company on works such as The Legend of Vox Machina.",
+   "ko": "Critical Role Productions은 본 도감에서 The Legend of Vox Machina 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Critical Role Productions figura en este atlas como empresa de producción/distribución en obras como The Legend of Vox Machina.",
+   "fr": "Dans cet atlas, Critical Role Productions figure au générique d'œuvres telles que The Legend of Vox Machina en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Critical Role Productions被列为The Legend of Vox Machina等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Critical Role Productions被列為The Legend of Vox Machina等作品的製作/發行公司。",
+   "pt": "Critical Role Productions figura neste atlas como empresa de produção/distribuição em obras como The Legend of Vox Machina.",
+   "de": "Critical Role Productions ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Legend of Vox Machina aufgeführt.",
+   "it": "In questo atlante, Critical Role Productions figura nei crediti come società di produzione/distribuzione per opere come The Legend of Vox Machina."
+  },
+  "works": [
+   "w328"
+  ]
+ },
+ {
+  "id": "d-c-media",
+  "key": "D&C Media",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "D&C Media",
+   "en": "D&C Media",
+   "ko": "D&C Media",
+   "es": "D&C Media",
+   "fr": "D&C Media",
+   "zh": "D&C Media",
+   "zht": "D&C Media",
+   "pt": "D&C Media",
+   "de": "D&C Media",
+   "it": "D&C Media"
+  },
+  "view": {
+   "ja": "D&C Mediaは、本図鑑では『帰還者の魔法は特別です』などの作品に出版社・原作側の会社としてクレジットされている会社である。",
+   "en": "D&C Media is credited in this atlas as a publisher / source-side company on works such as A Returner's Magic Should Be Special.",
+   "ko": "D&C Media는 본 도감에서 A Returner's Magic Should Be Special 등의 작품에 출판사·원작 측 회사로 크레딧에 올라 있는 회사이다.",
+   "es": "D&C Media figura en este atlas como editorial / empresa vinculada a la obra original en obras como A Returner's Magic Should Be Special.",
+   "fr": "Dans cet atlas, D&C Media figure au générique d'œuvres telles que A Returner's Magic Should Be Special en tant qu'éditeur / société du côté de l'œuvre originale.",
+   "zh": "在本图鉴中，D&C Media被列为A Returner's Magic Should Be Special等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，D&C Media被列為A Returner's Magic Should Be Special等作品的出版社/原作方公司。",
+   "pt": "D&C Media figura neste atlas como editora / empresa do lado da obra original em obras como A Returner's Magic Should Be Special.",
+   "de": "D&C Media ist in diesem Atlas als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie A Returner's Magic Should Be Special aufgeführt.",
+   "it": "In questo atlante, D&C Media figura nei crediti come casa editrice / società dal lato dell'opera originale per opere come A Returner's Magic Should Be Special."
+  },
+  "works": [
+   "w370"
+  ]
+ },
+ {
+  "id": "d-c-webtoon-biz",
+  "key": "D&C WEBTOON Biz",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "D&C WEBTOON Biz",
+   "en": "D&C WEBTOON Biz",
+   "ko": "D&C WEBTOON Biz",
+   "es": "D&C WEBTOON Biz",
+   "fr": "D&C WEBTOON Biz",
+   "zh": "D&C WEBTOON Biz",
+   "zht": "D&C WEBTOON Biz",
+   "pt": "D&C WEBTOON Biz",
+   "de": "D&C WEBTOON Biz",
+   "it": "D&C WEBTOON Biz"
+  },
+  "view": {
+   "ja": "D&C WEBTOON Bizは、本図鑑では『帰還者の魔法は特別です』などの作品に出版社・原作側の会社としてクレジットされている会社である。",
+   "en": "D&C WEBTOON Biz is credited in this atlas as a publisher / source-side company on works such as A Returner's Magic Should Be Special.",
+   "ko": "D&C WEBTOON Biz은 본 도감에서 A Returner's Magic Should Be Special 등의 작품에 출판사·원작 측 회사로 크레딧에 올라 있는 회사이다.",
+   "es": "D&C WEBTOON Biz figura en este atlas como editorial / empresa vinculada a la obra original en obras como A Returner's Magic Should Be Special.",
+   "fr": "Dans cet atlas, D&C WEBTOON Biz figure au générique d'œuvres telles que A Returner's Magic Should Be Special en tant qu'éditeur / société du côté de l'œuvre originale.",
+   "zh": "在本图鉴中，D&C WEBTOON Biz被列为A Returner's Magic Should Be Special等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，D&C WEBTOON Biz被列為A Returner's Magic Should Be Special等作品的出版社/原作方公司。",
+   "pt": "D&C WEBTOON Biz figura neste atlas como editora / empresa do lado da obra original em obras como A Returner's Magic Should Be Special.",
+   "de": "D&C WEBTOON Biz ist in diesem Atlas als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie A Returner's Magic Should Be Special aufgeführt.",
+   "it": "In questo atlante, D&C WEBTOON Biz figura nei crediti come casa editrice / società dal lato dell'opera originale per opere come A Returner's Magic Should Be Special."
+  },
+  "works": [
+   "w370"
+  ]
+ },
+ {
+  "id": "d-art-shtajio",
+  "key": "D'ART Shtajio",
+  "kind": "producer",
+  "founded": 2016,
+  "hq": null,
+  "name": {
+   "ja": "D'ART Shtajio",
+   "en": "D'ART Shtajio",
+   "ko": "D'ART Shtajio",
+   "es": "D'ART Shtajio",
+   "fr": "D'ART Shtajio",
+   "zh": "D'ART Shtajio",
+   "zht": "D'ART Shtajio",
+   "pt": "D'ART Shtajio",
+   "de": "D'ART Shtajio",
+   "it": "D'ART Shtajio"
+  },
+  "view": {
+   "ja": "日本初の黒人経営のアニメスタジオとも紹介される会社。東京を拠点に、アニメの作り手の多様化を象徴する存在。",
+   "en": "A Tokyo-based studio introduced as Japan's first Black-owned anime studio, symbolising the diversification of anime's makers.",
+   "ko": "일본 최초의 흑인 경영 애니메이션 스튜디오로 소개되는 도쿄 거점의 스튜디오로, 애니메이션 제작자들의 다양화를 상징하는 존재이다.",
+   "es": "Un estudio con sede en Tokio, presentado como el primer estudio de anime de Japón de propiedad de una persona negra, que simboliza la diversificación de los creadores de anime.",
+   "fr": "Un studio basé à Tokyo, présenté comme le premier studio d'anime japonais appartenant à une personne noire, qui symbolise la diversification des créateurs d'anime.",
+   "zh": "一家位于东京的工作室，被介绍为日本第一家由黑人经营的动画工作室，象征着动画创作者的多元化。",
+   "zht": "一家位於東京的工作室，被介紹為日本第一家由黑人經營的動畫工作室，象徵著動畫創作者的多元化。",
+   "pt": "Um estúdio com sede em Tóquio, apresentado como o primeiro estúdio de anime do Japão de propriedade de uma pessoa negra, que simboliza a diversificação dos criadores de anime.",
+   "de": "Ein in Tokio ansässiges Studio, das als Japans erstes Anime-Studio in schwarzem Besitz vorgestellt wird und die Diversifizierung der Anime-Schaffenden symbolisiert.",
+   "it": "Uno studio con sede a Tokyo, presentato come il primo studio di anime giapponese di proprietà di una persona nera, che simboleggia la diversificazione dei creatori di anime."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "dive-ii-entertainment",
+  "key": "DIVE II ENTERTAINMENT",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "DIVE II ENTERTAINMENT",
+   "en": "DIVE II ENTERTAINMENT",
+   "ko": "DIVE II ENTERTAINMENT",
+   "es": "DIVE II ENTERTAINMENT",
+   "fr": "DIVE II ENTERTAINMENT",
+   "zh": "DIVE II ENTERTAINMENT",
+   "zht": "DIVE II ENTERTAINMENT",
+   "pt": "DIVE II ENTERTAINMENT",
+   "de": "DIVE II ENTERTAINMENT",
+   "it": "DIVE II ENTERTAINMENT"
+  },
+  "view": {
+   "ja": "DIVE II ENTERTAINMENTは、本図鑑では『デスマーチからはじまる異世界狂想曲』などの作品に音楽レーベル・音楽制作会社としてクレジットされている会社である。",
+   "en": "DIVE II ENTERTAINMENT is credited in this atlas as a music label / music production company on works such as Death March to the Parallel World Rhapsody.",
+   "ko": "DIVE II ENTERTAINMENT은 본 도감에서 Death March to the Parallel World Rhapsody 등의 작품에 음악 레이블·음악 제작사로 크레딧에 올라 있는 회사이다.",
+   "es": "DIVE II ENTERTAINMENT figura en este atlas como sello musical / empresa de producción musical en obras como Death March to the Parallel World Rhapsody.",
+   "fr": "Dans cet atlas, DIVE II ENTERTAINMENT figure au générique d'œuvres telles que Death March to the Parallel World Rhapsody en tant que label musical / société de production musicale.",
+   "zh": "在本图鉴中，DIVE II ENTERTAINMENT被列为Death March to the Parallel World Rhapsody等作品的音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，DIVE II ENTERTAINMENT被列為Death March to the Parallel World Rhapsody等作品的音樂廠牌/音樂製作公司。",
+   "pt": "DIVE II ENTERTAINMENT figura neste atlas como selo musical / empresa de produção musical em obras como Death March to the Parallel World Rhapsody.",
+   "de": "DIVE II ENTERTAINMENT ist in diesem Atlas als Musiklabel / Musikproduktionsunternehmen bei Werken wie Death March to the Parallel World Rhapsody aufgeführt.",
+   "it": "In questo atlante, DIVE II ENTERTAINMENT figura nei crediti come etichetta musicale / società di produzione musicale per opere come Death March to the Parallel World Rhapsody."
+  },
+  "works": [
+   "w212"
+  ]
+ },
+ {
+  "id": "dmm-games",
+  "key": "DMM GAMES",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "DMM GAMES",
+   "en": "DMM GAMES",
+   "ko": "DMM GAMES",
+   "es": "DMM GAMES",
+   "fr": "DMM GAMES",
+   "zh": "DMM GAMES",
+   "zht": "DMM GAMES",
+   "pt": "DMM GAMES",
+   "de": "DMM GAMES",
+   "it": "DMM GAMES"
+  },
+  "view": {
+   "ja": "本図鑑では『スライム倒して300年、知らないうちにレベルMAXになってました』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "ko": "이 도감에서는 I've Been Killing Slimes for 300 Years and Maxed Out My Level 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "zh": "在本图鉴中，它在 I've Been Killing Slimes for 300 Years and Maxed Out My Level 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 I've Been Killing Slimes for 300 Years and Maxed Out My Level 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie I've Been Killing Slimes for 300 Years and Maxed Out My Level genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come I've Been Killing Slimes for 300 Years and Maxed Out My Level."
+  },
+  "works": [
+   "w283"
+  ]
+ },
+ {
+  "id": "dr-movie",
+  "key": "DR Movie",
+  "kind": "producer",
+  "founded": 1990,
+  "hq": null,
+  "name": {
+   "ja": "DR Movie",
+   "en": "DR Movie",
+   "ko": "DR Movie",
+   "es": "DR Movie",
+   "fr": "DR Movie",
+   "zh": "DR Movie",
+   "zht": "DR Movie",
+   "pt": "DR Movie",
+   "de": "DR Movie",
+   "it": "DR Movie"
+  },
+  "view": {
+   "ja": "本図鑑では『盾の勇者の成り上がり』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Rising of the Shield Hero.",
+   "ko": "이 도감에서는 The Rising of the Shield Hero 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como The Rising of the Shield Hero.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Rising of the Shield Hero.",
+   "zh": "在本图鉴中，它在 The Rising of the Shield Hero 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 The Rising of the Shield Hero 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como The Rising of the Shield Hero.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Rising of the Shield Hero genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Rising of the Shield Hero."
+  },
+  "works": [
+   "w236"
+  ]
+ },
+ {
+  "id": "daito-giken",
+  "key": "Daito Giken",
+  "kind": "sponsor",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Daito Giken",
+   "en": "Daito Giken",
+   "ko": "Daito Giken",
+   "es": "Daito Giken",
+   "fr": "Daito Giken",
+   "zh": "Daito Giken",
+   "zht": "Daito Giken",
+   "pt": "Daito Giken",
+   "de": "Daito Giken",
+   "it": "Daito Giken"
+  },
+  "view": {
+   "ja": "本図鑑では『信じていた仲間達にダンジョン奥地で殺されかけたがギフト『無限ガチャ』でレベル9999の仲間達を手に入れて元パーティーメンバーと世界に復讐＆『ざまぁ！』します！』などの作品にスポンサー企業としてクレジットされている。",
+   "en": "In this atlas it is credited as a sponsor company on works such as My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "ko": "이 도감에서는 My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! 등의 작품에서 스폰서 기업으로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa patrocinadora en obras como My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "fr": "Dans cet atlas, elle est créditée comme entreprise sponsor sur des œuvres telles que My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "zh": "在本图鉴中，它在 My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! 等作品中被列为赞助企业。",
+   "zht": "在本圖鑑中，它在 My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! 等作品中被列為贊助企業。",
+   "pt": "Neste atlas, ela é creditada como empresa patrocinadora em obras como My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "de": "In diesem Atlas wird sie als Sponsorunternehmen bei Werken wie My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! genannt.",
+   "it": "In questo atlante è accreditata come azienda sponsor in opere come My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!."
+  },
+  "works": [
+   "w432"
+  ]
+ },
+ {
+  "id": "delfi-sound",
+  "key": "Delfi Sound",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Delfi Sound",
+   "en": "Delfi Sound",
+   "ko": "Delfi Sound",
+   "es": "Delfi Sound",
+   "fr": "Delfi Sound",
+   "zh": "Delfi Sound",
+   "zht": "Delfi Sound",
+   "pt": "Delfi Sound",
+   "de": "Delfi Sound",
+   "it": "Delfi Sound"
+  },
+  "view": {
+   "ja": "本図鑑では『月刊少女野崎くん』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as Monthly Girls' Nozaki-kun.",
+   "ko": "이 도감에서는 Monthly Girls' Nozaki-kun 등의 작품에서 음악 레이블·음악 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como sello musical / empresa de producción musical en obras como Monthly Girls' Nozaki-kun.",
+   "fr": "Dans cet atlas, elle est créditée comme label musical / société de production musicale sur des œuvres telles que Monthly Girls' Nozaki-kun.",
+   "zh": "在本图鉴中，它在 Monthly Girls' Nozaki-kun 等作品中被列为音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它在 Monthly Girls' Nozaki-kun 等作品中被列為音樂廠牌／音樂製作公司。",
+   "pt": "Neste atlas, ela é creditada como selo musical / empresa de produção musical em obras como Monthly Girls' Nozaki-kun.",
+   "de": "In diesem Atlas wird sie als Musiklabel / Musikproduktionsunternehmen bei Werken wie Monthly Girls' Nozaki-kun genannt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale in opere come Monthly Girls' Nozaki-kun."
+  },
+  "works": [
+   "w154"
+  ]
+ },
+ {
+  "id": "dentsu-meitetsu-communications",
+  "key": "Dentsu Meitetsu Communications",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Dentsu Meitetsu Communications",
+   "en": "Dentsu Meitetsu Communications",
+   "ko": "Dentsu Meitetsu Communications",
+   "es": "Dentsu Meitetsu Communications",
+   "fr": "Dentsu Meitetsu Communications",
+   "zh": "Dentsu Meitetsu Communications",
+   "zht": "Dentsu Meitetsu Communications",
+   "pt": "Dentsu Meitetsu Communications",
+   "de": "Dentsu Meitetsu Communications",
+   "it": "Dentsu Meitetsu Communications"
+  },
+  "view": {
+   "ja": "本図鑑では『泣きたい私は猫をかぶる』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as A Whisker Away.",
+   "ko": "이 도감에서는 A Whisker Away 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como A Whisker Away.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que A Whisker Away.",
+   "zh": "在本图鉴中，它在 A Whisker Away 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 A Whisker Away 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como A Whisker Away.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie A Whisker Away genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come A Whisker Away."
+  },
+  "works": [
+   "w275"
+  ]
+ },
+ {
+  "id": "disney-enterprises",
+  "key": "Disney Enterprises",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Disney Enterprises",
+   "en": "Disney Enterprises",
+   "ko": "Disney Enterprises",
+   "es": "Disney Enterprises",
+   "fr": "Disney Enterprises",
+   "zh": "Disney Enterprises",
+   "zht": "Disney Enterprises",
+   "pt": "Disney Enterprises",
+   "de": "Disney Enterprises",
+   "it": "Disney Enterprises"
+  },
+  "view": {
+   "ja": "本図鑑では『怪奇ゾーン グラビティフォールズ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Gravity Falls.",
+   "ko": "이 도감에서는 Gravity Falls 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Gravity Falls.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Gravity Falls.",
+   "zh": "在本图鉴中，它在 Gravity Falls 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Gravity Falls 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Gravity Falls.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Gravity Falls genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Gravity Falls."
+  },
+  "works": [
+   "w135"
+  ]
+ },
+ {
+  "id": "dynamic-planning",
+  "key": "Dynamic Planning",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Dynamic Planning",
+   "en": "Dynamic Planning",
+   "ko": "Dynamic Planning",
+   "es": "Dynamic Planning",
+   "fr": "Dynamic Planning",
+   "zh": "Dynamic Planning",
+   "zht": "Dynamic Planning",
+   "pt": "Dynamic Planning",
+   "de": "Dynamic Planning",
+   "it": "Dynamic Planning"
+  },
+  "view": {
+   "ja": "本図鑑では『DEVILMAN crybaby』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Devilman Crybaby.",
+   "ko": "이 도감에서는 Devilman Crybaby 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Devilman Crybaby.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Devilman Crybaby.",
+   "zh": "在本图鉴中，它在 Devilman Crybaby 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Devilman Crybaby 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Devilman Crybaby.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Devilman Crybaby genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Devilman Crybaby."
+  },
+  "works": [
+   "w207"
+  ]
+ },
+ {
+  "id": "dynamo-pictures",
+  "key": "Dynamo Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Dynamo Pictures",
+   "en": "Dynamo Pictures",
+   "ko": "Dynamo Pictures",
+   "es": "Dynamo Pictures",
+   "fr": "Dynamo Pictures",
+   "zh": "Dynamo Pictures",
+   "zht": "Dynamo Pictures",
+   "pt": "Dynamo Pictures",
+   "de": "Dynamo Pictures",
+   "it": "Dynamo Pictures"
+  },
+  "view": {
+   "ja": "本図鑑では『ヱヴァンゲリヲン新劇場版：破』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Evangelion: 2.0 You Can (Not) Advance.",
+   "ko": "이 도감에서는 Evangelion: 2.0 You Can (Not) Advance 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Evangelion: 2.0 You Can (Not) Advance.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Evangelion: 2.0 You Can (Not) Advance.",
+   "zh": "在本图鉴中，它在 Evangelion: 2.0 You Can (Not) Advance 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Evangelion: 2.0 You Can (Not) Advance 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Evangelion: 2.0 You Can (Not) Advance.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Evangelion: 2.0 You Can (Not) Advance genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Evangelion: 2.0 You Can (Not) Advance."
+  },
+  "works": [
+   "w126"
+  ]
+ },
+ {
+  "id": "ekachi-epilka",
+  "key": "EKACHI EPILKA",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "EKACHI EPILKA",
+   "en": "EKACHI EPILKA",
+   "ko": "EKACHI EPILKA",
+   "es": "EKACHI EPILKA",
+   "fr": "EKACHI EPILKA",
+   "zh": "EKACHI EPILKA",
+   "zht": "EKACHI EPILKA",
+   "pt": "EKACHI EPILKA",
+   "de": "EKACHI EPILKA",
+   "it": "EKACHI EPILKA"
+  },
+  "view": {
+   "ja": "EKACHI EPILKAは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "EKACHI EPILKA is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "EKACHI EPILKA는 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "EKACHI EPILKA figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, EKACHI EPILKA figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，EKACHI EPILKA被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，EKACHI EPILKA被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "EKACHI EPILKA figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "EKACHI EPILKA ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, EKACHI EPILKA figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "electric-circus",
+  "key": "ELECTRIC CIRCUS",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "ELECTRIC CIRCUS",
+   "en": "ELECTRIC CIRCUS",
+   "ko": "ELECTRIC CIRCUS",
+   "es": "ELECTRIC CIRCUS",
+   "fr": "ELECTRIC CIRCUS",
+   "zh": "ELECTRIC CIRCUS",
+   "zht": "ELECTRIC CIRCUS",
+   "pt": "ELECTRIC CIRCUS",
+   "de": "ELECTRIC CIRCUS",
+   "it": "ELECTRIC CIRCUS"
+  },
+  "view": {
+   "ja": "本図鑑では『アオのハコ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Blue Box.",
+   "ko": "이 도감에서는 Blue Box 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Blue Box.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Blue Box.",
+   "zh": "在本图鉴中，它在 Blue Box 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Blue Box 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Blue Box.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Blue Box genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Blue Box."
+  },
+  "works": [
+   "w382"
+  ]
+ },
+ {
+  "id": "enishiya",
+  "key": "ENISHIYA",
+  "kind": "studio",
+  "founded": 2016,
+  "hq": null,
+  "name": {
+   "ja": "ENISHIYA",
+   "en": "ENISHIYA",
+   "ko": "ENISHIYA",
+   "es": "ENISHIYA",
+   "fr": "ENISHIYA",
+   "zh": "ENISHIYA",
+   "zht": "ENISHIYA",
+   "pt": "ENISHIYA",
+   "de": "ENISHIYA",
+   "it": "ENISHIYA"
+  },
+  "view": {
+   "ja": "本図鑑では『タコピーの原罪』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Takopi's Original Sin.",
+   "ko": "이 도감에서는 Takopi's Original Sin 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Takopi's Original Sin.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Takopi's Original Sin.",
+   "zh": "在本图鉴中，它在 Takopi's Original Sin 等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在 Takopi's Original Sin 等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como Takopi's Original Sin.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Takopi's Original Sin genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Takopi's Original Sin."
+  },
+  "works": [
+   "w436"
+  ]
+ },
+ {
+  "id": "eota",
+  "key": "EOTA",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "EOTA",
+   "en": "EOTA",
+   "ko": "EOTA",
+   "es": "EOTA",
+   "fr": "EOTA",
+   "zh": "EOTA",
+   "zht": "EOTA",
+   "pt": "EOTA",
+   "de": "EOTA",
+   "it": "EOTA"
+  },
+  "view": {
+   "ja": "EOTAは、本図鑑では『劇場版モノノ怪 唐傘』などの作品にアニメーション制作会社としてクレジットされている会社である。",
+   "en": "EOTA is credited in this atlas as an animation studio on works such as Mononoke the Movie: The Phantom in the Rain.",
+   "ko": "EOTA는 본 도감에서 Mononoke the Movie: The Phantom in the Rain 등의 작품에 애니메이션 제작사로 크레딧에 올라 있는 회사이다.",
+   "es": "EOTA figura en este atlas como estudio de animación en obras como Mononoke the Movie: The Phantom in the Rain.",
+   "fr": "Dans cet atlas, EOTA figure au générique d'œuvres telles que Mononoke the Movie: The Phantom in the Rain en tant que studio d'animation.",
+   "zh": "在本图鉴中，EOTA被列为Mononoke the Movie: The Phantom in the Rain等作品的动画制作公司。",
+   "zht": "在本圖鑑中，EOTA被列為Mononoke the Movie: The Phantom in the Rain等作品的動畫製作公司。",
+   "pt": "EOTA figura neste atlas como estúdio de animação em obras como Mononoke the Movie: The Phantom in the Rain.",
+   "de": "EOTA ist in diesem Atlas als Animationsstudio bei Werken wie Mononoke the Movie: The Phantom in the Rain aufgeführt.",
+   "it": "In questo atlante, EOTA figura nei crediti come studio di animazione per opere come Mononoke the Movie: The Phantom in the Rain."
+  },
+  "works": [
+   "w412"
+  ]
+ },
+ {
+  "id": "exa-international",
+  "key": "EXA INTERNATIONAL",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "EXA INTERNATIONAL",
+   "en": "EXA INTERNATIONAL",
+   "ko": "EXA INTERNATIONAL",
+   "es": "EXA INTERNATIONAL",
+   "fr": "EXA INTERNATIONAL",
+   "zh": "EXA INTERNATIONAL",
+   "zht": "EXA INTERNATIONAL",
+   "pt": "EXA INTERNATIONAL",
+   "de": "EXA INTERNATIONAL",
+   "it": "EXA INTERNATIONAL"
+  },
+  "view": {
+   "ja": "EXA INTERNATIONALは、本図鑑では『強くてニューサーガ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "EXA INTERNATIONAL is credited in this atlas as a production/distribution company on works such as New Saga.",
+   "ko": "EXA INTERNATIONAL은 본 도감에서 New Saga 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "EXA INTERNATIONAL figura en este atlas como empresa de producción/distribución en obras como New Saga.",
+   "fr": "Dans cet atlas, EXA INTERNATIONAL figure au générique d'œuvres telles que New Saga en tant que société de production/distribution.",
+   "zh": "在本图鉴中，EXA INTERNATIONAL被列为New Saga等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，EXA INTERNATIONAL被列為New Saga等作品的製作/發行公司。",
+   "pt": "EXA INTERNATIONAL figura neste atlas como empresa de produção/distribuição em obras como New Saga.",
+   "de": "EXA INTERNATIONAL ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie New Saga aufgeführt.",
+   "it": "In questo atlante, EXA INTERNATIONAL figura nei crediti come società di produzione/distribuzione per opere come New Saga."
+  },
+  "works": [
+   "w418"
+  ]
+ },
+ {
+  "id": "exit-tunes",
+  "key": "EXIT TUNES",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "EXIT TUNES",
+   "en": "EXIT TUNES",
+   "ko": "EXIT TUNES",
+   "es": "EXIT TUNES",
+   "fr": "EXIT TUNES",
+   "zh": "EXIT TUNES",
+   "zht": "EXIT TUNES",
+   "pt": "EXIT TUNES",
+   "de": "EXIT TUNES",
+   "it": "EXIT TUNES"
+  },
+  "view": {
+   "ja": "本図鑑では『異世界はスマートフォンとともに。』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as In Another World with My Smartphone.",
+   "ko": "이 도감에서는 In Another World with My Smartphone 등의 작품에서 음악 레이블·음악 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como sello musical / empresa de producción musical en obras como In Another World with My Smartphone.",
+   "fr": "Dans cet atlas, elle est créditée comme label musical / société de production musicale sur des œuvres telles que In Another World with My Smartphone.",
+   "zh": "在本图鉴中，它在 In Another World with My Smartphone 等作品中被列为音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它在 In Another World with My Smartphone 等作品中被列為音樂廠牌／音樂製作公司。",
+   "pt": "Neste atlas, ela é creditada como selo musical / empresa de produção musical em obras como In Another World with My Smartphone.",
+   "de": "In diesem Atlas wird sie als Musiklabel / Musikproduktionsunternehmen bei Werken wie In Another World with My Smartphone genannt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale in opere come In Another World with My Smartphone."
+  },
+  "works": [
+   "w194"
+  ]
+ },
+ {
+  "id": "east-fish-studio",
+  "key": "East Fish Studio",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "East Fish Studio",
+   "en": "East Fish Studio",
+   "ko": "East Fish Studio",
+   "es": "East Fish Studio",
+   "fr": "East Fish Studio",
+   "zh": "East Fish Studio",
+   "zht": "East Fish Studio",
+   "pt": "East Fish Studio",
+   "de": "East Fish Studio",
+   "it": "East Fish Studio"
+  },
+  "view": {
+   "ja": "本図鑑では『アラフォー男の異世界通販』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Daily Life of a Middle-Aged Online Shopper in Another World.",
+   "ko": "이 도감에서는 The Daily Life of a Middle-Aged Online Shopper in Another World 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como The Daily Life of a Middle-Aged Online Shopper in Another World.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Daily Life of a Middle-Aged Online Shopper in Another World.",
+   "zh": "在本图鉴中，它在 The Daily Life of a Middle-Aged Online Shopper in Another World 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 The Daily Life of a Middle-Aged Online Shopper in Another World 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como The Daily Life of a Middle-Aged Online Shopper in Another World.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Daily Life of a Middle-Aged Online Shopper in Another World genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Daily Life of a Middle-Aged Online Shopper in Another World."
+  },
+  "works": [
+   "w426"
+  ]
+ },
+ {
+  "id": "el-guiri",
+  "key": "El Guiri",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "El Guiri",
+   "en": "El Guiri",
+   "ko": "El Guiri",
+   "es": "El Guiri",
+   "fr": "El Guiri",
+   "zh": "El Guiri",
+   "zht": "El Guiri",
+   "pt": "El Guiri",
+   "de": "El Guiri",
+   "it": "El Guiri"
+  },
+  "view": {
+   "ja": "El Guiriは、本図鑑では『スター・ウォーズ：ビジョンズ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "El Guiri is credited in this atlas as a production/distribution company on works such as Star Wars: Visions.",
+   "ko": "El Guiri는 본 도감에서 Star Wars: Visions 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "El Guiri figura en este atlas como empresa de producción/distribución en obras como Star Wars: Visions.",
+   "fr": "Dans cet atlas, El Guiri figure au générique d'œuvres telles que Star Wars: Visions en tant que société de production/distribution.",
+   "zh": "在本图鉴中，El Guiri被列为Star Wars: Visions等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，El Guiri被列為Star Wars: Visions等作品的製作/發行公司。",
+   "pt": "El Guiri figura neste atlas como empresa de produção/distribuição em obras como Star Wars: Visions.",
+   "de": "El Guiri ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Star Wars: Visions aufgeführt.",
+   "it": "In questo atlante, El Guiri figura nei crediti come società di produzione/distribuzione per opere come Star Wars: Visions."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "elias",
+  "key": "Elias",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Elias",
+   "en": "Elias",
+   "ko": "Elias",
+   "es": "Elias",
+   "fr": "Elias",
+   "zh": "Elias",
+   "zht": "Elias",
+   "pt": "Elias",
+   "de": "Elias",
+   "it": "Elias"
+  },
+  "view": {
+   "ja": "Eliasは、本図鑑では『黒ギャルになったから親友としてみた。』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Elias is credited in this atlas as a production/distribution company on works such as Seduced by My Best Friend.",
+   "ko": "Elias은 본 도감에서 Seduced by My Best Friend 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Elias figura en este atlas como empresa de producción/distribución en obras como Seduced by My Best Friend.",
+   "fr": "Dans cet atlas, Elias figure au générique d'œuvres telles que Seduced by My Best Friend en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Elias被列为Seduced by My Best Friend等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Elias被列為Seduced by My Best Friend等作品的製作/發行公司。",
+   "pt": "Elias figura neste atlas como empresa de produção/distribuição em obras como Seduced by My Best Friend.",
+   "de": "Elias ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Seduced by My Best Friend aufgeführt.",
+   "it": "In questo atlante, Elias figura nei crediti come società di produzione/distribuzione per opere come Seduced by My Best Friend."
+  },
+  "works": [
+   "w303"
+  ]
+ },
+ {
+  "id": "emotional-pictures",
+  "key": "Emotional Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Emotional Pictures",
+   "en": "Emotional Pictures",
+   "ko": "Emotional Pictures",
+   "es": "Emotional Pictures",
+   "fr": "Emotional Pictures",
+   "zh": "Emotional Pictures",
+   "zht": "Emotional Pictures",
+   "pt": "Emotional Pictures",
+   "de": "Emotional Pictures",
+   "it": "Emotional Pictures"
+  },
+  "view": {
+   "ja": "Emotional Picturesは、本図鑑では『シャングリラ・フロンティア』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Emotional Pictures is credited in this atlas as a production/distribution company on works such as Shangri-La Frontier.",
+   "ko": "Emotional Pictures은 본 도감에서 Shangri-La Frontier 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Emotional Pictures figura en este atlas como empresa de producción/distribución en obras como Shangri-La Frontier.",
+   "fr": "Dans cet atlas, Emotional Pictures figure au générique d'œuvres telles que Shangri-La Frontier en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Emotional Pictures被列为Shangri-La Frontier等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Emotional Pictures被列為Shangri-La Frontier等作品的製作/發行公司。",
+   "pt": "Emotional Pictures figura neste atlas como empresa de produção/distribuição em obras como Shangri-La Frontier.",
+   "de": "Emotional Pictures ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Shangri-La Frontier aufgeführt.",
+   "it": "In questo atlante, Emotional Pictures figura nei crediti come società di produzione/distribuzione per opere come Shangri-La Frontier."
+  },
+  "works": [
+   "w357"
+  ]
+ },
+ {
+  "id": "enterbrain",
+  "key": "Enterbrain",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Enterbrain",
+   "en": "Enterbrain",
+   "ko": "Enterbrain",
+   "es": "Enterbrain",
+   "fr": "Enterbrain",
+   "zh": "Enterbrain",
+   "zht": "Enterbrain",
+   "pt": "Enterbrain",
+   "de": "Enterbrain",
+   "it": "Enterbrain"
+  },
+  "view": {
+   "ja": "本図鑑では『犬とハサミは使いよう』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Dog & Scissors.",
+   "ko": "이 도감에서는 Dog & Scissors 등의 작품에서 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como editorial / empresa del lado de la obra original en obras como Dog & Scissors.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que Dog & Scissors.",
+   "zh": "在本图鉴中，它在 Dog & Scissors 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 Dog & Scissors 等作品中被列為出版社／原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como Dog & Scissors.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Dog & Scissors genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come Dog & Scissors."
+  },
+  "works": [
+   "w142"
+  ]
+ },
+ {
+  "id": "ez-la",
+  "key": "Ezóla",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Ezóla",
+   "en": "Ezóla",
+   "ko": "Ezóla",
+   "es": "Ezóla",
+   "fr": "Ezóla",
+   "zh": "Ezóla",
+   "zht": "Ezóla",
+   "pt": "Ezóla",
+   "de": "Ezóla",
+   "it": "Ezóla"
+  },
+  "view": {
+   "ja": "本図鑑では『ハッピーシュガーライフ』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Happy Sugar Life.",
+   "ko": "이 도감에서는 Happy Sugar Life 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Happy Sugar Life.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Happy Sugar Life.",
+   "zh": "在本图鉴中，它在 Happy Sugar Life 等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在 Happy Sugar Life 等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como Happy Sugar Life.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Happy Sugar Life genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Happy Sugar Life."
+  },
+  "works": [
+   "w229"
+  ]
+ },
+ {
+  "id": "fields",
+  "key": "FIELDS",
+  "kind": "sponsor",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "FIELDS",
+   "en": "FIELDS",
+   "ko": "FIELDS",
+   "es": "FIELDS",
+   "fr": "FIELDS",
+   "zh": "FIELDS",
+   "zht": "FIELDS",
+   "pt": "FIELDS",
+   "de": "FIELDS",
+   "it": "FIELDS"
+  },
+  "view": {
+   "ja": "本図鑑では『ULTRAMAN』などの作品にスポンサー企業としてクレジットされている。",
+   "en": "In this atlas it is credited as a sponsor company on works such as ULTRAMAN.",
+   "ko": "이 도감에서는 ULTRAMAN 등의 작품에서 스폰서 기업으로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa patrocinadora en obras como ULTRAMAN.",
+   "fr": "Dans cet atlas, elle est créditée comme entreprise sponsor sur des œuvres telles que ULTRAMAN.",
+   "zh": "在本图鉴中，它在 ULTRAMAN 等作品中被列为赞助企业。",
+   "zht": "在本圖鑑中，它在 ULTRAMAN 等作品中被列為贊助企業。",
+   "pt": "Neste atlas, ela é creditada como empresa patrocinadora em obras como ULTRAMAN.",
+   "de": "In diesem Atlas wird sie als Sponsorunternehmen bei Werken wie ULTRAMAN genannt.",
+   "it": "In questo atlante è accreditata come azienda sponsor in opere come ULTRAMAN."
+  },
+  "works": [
+   "w235"
+  ]
+ },
+ {
+  "id": "future-leap",
+  "key": "FUTURE LEAP",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "FUTURE LEAP",
+   "en": "FUTURE LEAP",
+   "ko": "FUTURE LEAP",
+   "es": "FUTURE LEAP",
+   "fr": "FUTURE LEAP",
+   "zh": "FUTURE LEAP",
+   "zht": "FUTURE LEAP",
+   "pt": "FUTURE LEAP",
+   "de": "FUTURE LEAP",
+   "it": "FUTURE LEAP"
+  },
+  "view": {
+   "ja": "FUTURE LEAPは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "FUTURE LEAP is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "FUTURE LEAP은 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "FUTURE LEAP figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, FUTURE LEAP figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，FUTURE LEAP被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，FUTURE LEAP被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "FUTURE LEAP figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "FUTURE LEAP ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, FUTURE LEAP figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "fanworks",
+  "key": "Fanworks",
+  "kind": "studio",
+  "founded": 2005,
+  "hq": null,
+  "name": {
+   "ja": "Fanworks",
+   "en": "Fanworks",
+   "ko": "Fanworks",
+   "es": "Fanworks",
+   "fr": "Fanworks",
+   "zh": "Fanworks",
+   "zht": "Fanworks",
+   "pt": "Fanworks",
+   "de": "Fanworks",
+   "it": "Fanworks"
+  },
+  "view": {
+   "ja": "本図鑑では『アグレッシブ烈子』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Aggretsuko.",
+   "ko": "이 도감에서는 Aggretsuko 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como Aggretsuko.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Aggretsuko.",
+   "zh": "在本图鉴中，它在 Aggretsuko 等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在 Aggretsuko 等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como Aggretsuko.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Aggretsuko genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Aggretsuko."
+  },
+  "works": [
+   "w222"
+  ]
+ },
+ {
+  "id": "faust-av",
+  "key": "Faust Av",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Faust Av",
+   "en": "Faust Av",
+   "ko": "Faust Av",
+   "es": "Faust Av",
+   "fr": "Faust Av",
+   "zh": "Faust Av",
+   "zht": "Faust Av",
+   "pt": "Faust Av",
+   "de": "Faust Av",
+   "it": "Faust Av"
+  },
+  "view": {
+   "ja": "Faust Avは、本図鑑では『スコット・ピルグリム テイクス・オフ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Faust Av is credited in this atlas as a production/distribution company on works such as Scott Pilgrim Takes Off.",
+   "ko": "Faust Av은 본 도감에서 Scott Pilgrim Takes Off 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Faust Av figura en este atlas como empresa de producción/distribución en obras como Scott Pilgrim Takes Off.",
+   "fr": "Dans cet atlas, Faust Av figure au générique d'œuvres telles que Scott Pilgrim Takes Off en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Faust Av被列为Scott Pilgrim Takes Off等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Faust Av被列為Scott Pilgrim Takes Off等作品的製作/發行公司。",
+   "pt": "Faust Av figura neste atlas como empresa de produção/distribuição em obras como Scott Pilgrim Takes Off.",
+   "de": "Faust Av ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Scott Pilgrim Takes Off aufgeführt.",
+   "it": "In questo atlante, Faust Av figura nei crediti come società di produzione/distribuzione per opere come Scott Pilgrim Takes Off."
+  },
+  "works": [
+   "w347"
+  ]
+ },
+ {
+  "id": "five-eighth",
+  "key": "Five Eighth",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Five Eighth",
+   "en": "Five Eighth",
+   "ko": "Five Eighth",
+   "es": "Five Eighth",
+   "fr": "Five Eighth",
+   "zh": "Five Eighth",
+   "zht": "Five Eighth",
+   "pt": "Five Eighth",
+   "de": "Five Eighth",
+   "it": "Five Eighth"
+  },
+  "view": {
+   "ja": "本図鑑では『GATE 自衛隊 彼の地にて、斯く戦えり』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Gate.",
+   "ko": "이 도감에서는 Gate 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Gate.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Gate.",
+   "zh": "在本图鉴中，它在 Gate 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Gate 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Gate.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Gate genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Gate."
+  },
+  "works": [
+   "w169"
+  ]
+ },
+ {
+  "id": "flying-bark-productions",
+  "key": "Flying Bark Productions",
+  "kind": "producer",
+  "founded": 1967,
+  "hq": null,
+  "name": {
+   "ja": "Flying Bark Productions",
+   "en": "Flying Bark Productions",
+   "ko": "Flying Bark Productions",
+   "es": "Flying Bark Productions",
+   "fr": "Flying Bark Productions",
+   "zh": "Flying Bark Productions",
+   "zht": "Flying Bark Productions",
+   "pt": "Flying Bark Productions",
+   "de": "Flying Bark Productions",
+   "it": "Flying Bark Productions"
+  },
+  "view": {
+   "ja": "Flying Bark Productionsは、本図鑑では『ムーンガール ＆ デビル・ダイナソー』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Flying Bark Productions is credited in this atlas as a production/distribution company on works such as Marvel's Moon Girl and Devil Dinosaur.",
+   "ko": "Flying Bark Productions은 본 도감에서 Marvel's Moon Girl and Devil Dinosaur 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Flying Bark Productions figura en este atlas como empresa de producción/distribución en obras como Marvel's Moon Girl and Devil Dinosaur.",
+   "fr": "Dans cet atlas, Flying Bark Productions figure au générique d'œuvres telles que Marvel's Moon Girl and Devil Dinosaur en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Flying Bark Productions被列为Marvel's Moon Girl and Devil Dinosaur等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Flying Bark Productions被列為Marvel's Moon Girl and Devil Dinosaur等作品的製作/發行公司。",
+   "pt": "Flying Bark Productions figura neste atlas como empresa de produção/distribuição em obras como Marvel's Moon Girl and Devil Dinosaur.",
+   "de": "Flying Bark Productions ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Marvel's Moon Girl and Devil Dinosaur aufgeführt.",
+   "it": "In questo atlante, Flying Bark Productions figura nei crediti come società di produzione/distribuzione per opere come Marvel's Moon Girl and Devil Dinosaur."
+  },
+  "works": [
+   "w341"
+  ]
+ },
+ {
+  "id": "fox-television-animation",
+  "key": "Fox Television Animation",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Fox Television Animation",
+   "en": "Fox Television Animation",
+   "ko": "Fox Television Animation",
+   "es": "Fox Television Animation",
+   "fr": "Fox Television Animation",
+   "zh": "Fox Television Animation",
+   "zht": "Fox Television Animation",
+   "pt": "Fox Television Animation",
+   "de": "Fox Television Animation",
+   "it": "Fox Television Animation"
+  },
+  "view": {
+   "ja": "Fox Television Animationは、本図鑑では『アメリカン・ダッド』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Fox Television Animation is credited in this atlas as a production/distribution company on works such as American Dad!.",
+   "ko": "Fox Television Animation은 본 도감에서 American Dad! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Fox Television Animation figura en este atlas como empresa de producción/distribución en obras como American Dad!.",
+   "fr": "Dans cet atlas, Fox Television Animation figure au générique d'œuvres telles que American Dad! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Fox Television Animation被列为American Dad!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Fox Television Animation被列為American Dad!等作品的製作/發行公司。",
+   "pt": "Fox Television Animation figura neste atlas como empresa de produção/distribuição em obras como American Dad!.",
+   "de": "Fox Television Animation ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie American Dad! aufgeführt.",
+   "it": "In questo atlante, Fox Television Animation figura nei crediti come società di produzione/distribuzione per opere come American Dad!."
+  },
+  "works": [
+   "w120"
+  ]
+ },
+ {
+  "id": "furyu-pictures",
+  "key": "FuRyu Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "FuRyu Pictures",
+   "en": "FuRyu Pictures",
+   "ko": "FuRyu Pictures",
+   "es": "FuRyu Pictures",
+   "fr": "FuRyu Pictures",
+   "zh": "FuRyu Pictures",
+   "zht": "FuRyu Pictures",
+   "pt": "FuRyu Pictures",
+   "de": "FuRyu Pictures",
+   "it": "FuRyu Pictures"
+  },
+  "view": {
+   "ja": "FuRyu Picturesは、本図鑑では『ゆるキャン△』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "FuRyu Pictures is credited in this atlas as a production/distribution company on works such as Laid-Back Camp.",
+   "ko": "FuRyu Pictures은 본 도감에서 Laid-Back Camp 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "FuRyu Pictures figura en este atlas como empresa de producción/distribución en obras como Laid-Back Camp.",
+   "fr": "Dans cet atlas, FuRyu Pictures figure au générique d'œuvres telles que Laid-Back Camp en tant que société de production/distribution.",
+   "zh": "在本图鉴中，FuRyu Pictures被列为Laid-Back Camp等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，FuRyu Pictures被列為Laid-Back Camp等作品的製作/發行公司。",
+   "pt": "FuRyu Pictures figura neste atlas como empresa de produção/distribuição em obras como Laid-Back Camp.",
+   "de": "FuRyu Pictures ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Laid-Back Camp aufgeführt.",
+   "it": "In questo atlante, FuRyu Pictures figura nei crediti come società di produzione/distribuzione per opere come Laid-Back Camp."
+  },
+  "works": [
+   "w210"
+  ]
+ },
+ {
+  "id": "fujiko-productions",
+  "key": "Fujiko Productions",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Fujiko Productions",
+   "en": "Fujiko Productions",
+   "ko": "Fujiko Productions",
+   "es": "Fujiko Productions",
+   "fr": "Fujiko Productions",
+   "zh": "Fujiko Productions",
+   "zht": "Fujiko Productions",
+   "pt": "Fujiko Productions",
+   "de": "Fujiko Productions",
+   "it": "Fujiko Productions"
+  },
+  "view": {
+   "ja": "本図鑑では『T・Pぼん』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as T・P BON.",
+   "ko": "이 도감에서는 T・P BON 등의 작품에서 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como editorial / empresa del lado de la obra original en obras como T・P BON.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que T・P BON.",
+   "zh": "在本图鉴中，它在 T・P BON 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 T・P BON 等作品中被列為出版社／原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como T・P BON.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie T・P BON genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come T・P BON."
+  },
+  "works": [
+   "w396"
+  ]
+ },
+ {
+  "id": "fujipacific-music",
+  "key": "Fujipacific Music",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Fujipacific Music",
+   "en": "Fujipacific Music",
+   "ko": "Fujipacific Music",
+   "es": "Fujipacific Music",
+   "fr": "Fujipacific Music",
+   "zh": "Fujipacific Music",
+   "zht": "Fujipacific Music",
+   "pt": "Fujipacific Music",
+   "de": "Fujipacific Music",
+   "it": "Fujipacific Music"
+  },
+  "view": {
+   "ja": "本図鑑では『刻刻』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as Kokkoku: Moment by Moment.",
+   "ko": "이 도감에서는 Kokkoku: Moment by Moment 등의 작품에서 음악 레이블·음악 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como sello musical / empresa de producción musical en obras como Kokkoku: Moment by Moment.",
+   "fr": "Dans cet atlas, elle est créditée comme label musical / société de production musicale sur des œuvres telles que Kokkoku: Moment by Moment.",
+   "zh": "在本图鉴中，它在 Kokkoku: Moment by Moment 等作品中被列为音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它在 Kokkoku: Moment by Moment 等作品中被列為音樂廠牌／音樂製作公司。",
+   "pt": "Neste atlas, ela é creditada como selo musical / empresa de produção musical em obras como Kokkoku: Moment by Moment.",
+   "de": "In diesem Atlas wird sie als Musiklabel / Musikproduktionsunternehmen bei Werken wie Kokkoku: Moment by Moment genannt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale in opere come Kokkoku: Moment by Moment."
+  },
+  "works": [
+   "w214"
+  ]
+ },
+ {
+  "id": "g-holdings",
+  "key": "G-HOLDINGS",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "G-HOLDINGS",
+   "en": "G-HOLDINGS",
+   "ko": "G-HOLDINGS",
+   "es": "G-HOLDINGS",
+   "fr": "G-HOLDINGS",
+   "zh": "G-HOLDINGS",
+   "zht": "G-HOLDINGS",
+   "pt": "G-HOLDINGS",
+   "de": "G-HOLDINGS",
+   "it": "G-HOLDINGS"
+  },
+  "view": {
+   "ja": "本図鑑では『ULTRAMAN』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as ULTRAMAN.",
+   "ko": "이 도감에서는 ULTRAMAN 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como ULTRAMAN.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que ULTRAMAN.",
+   "zh": "在本图鉴中，它在 ULTRAMAN 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 ULTRAMAN 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como ULTRAMAN.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie ULTRAMAN genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come ULTRAMAN."
+  },
+  "works": [
+   "w235"
+  ]
+ },
+ {
+  "id": "ga-crew",
+  "key": "GA-CREW",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "GA-CREW",
+   "en": "GA-CREW",
+   "ko": "GA-CREW",
+   "es": "GA-CREW",
+   "fr": "GA-CREW",
+   "zh": "GA-CREW",
+   "zht": "GA-CREW",
+   "pt": "GA-CREW",
+   "de": "GA-CREW",
+   "it": "GA-CREW"
+  },
+  "view": {
+   "ja": "本図鑑では『最凶の支援職【話術士】である俺は世界最強クランを従える』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as The Most Notorious \"Talker\" Runs the World's Greatest Clan.",
+   "ko": "이 도감에서는 The Most Notorious \"Talker\" Runs the World's Greatest Clan 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como The Most Notorious \"Talker\" Runs the World's Greatest Clan.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que The Most Notorious \"Talker\" Runs the World's Greatest Clan.",
+   "zh": "在本图鉴中，它在 The Most Notorious \"Talker\" Runs the World's Greatest Clan 等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在 The Most Notorious \"Talker\" Runs the World's Greatest Clan 等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como The Most Notorious \"Talker\" Runs the World's Greatest Clan.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie The Most Notorious \"Talker\" Runs the World's Greatest Clan genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come The Most Notorious \"Talker\" Runs the World's Greatest Clan."
+  },
+  "works": [
+   "w407"
+  ]
+ },
+ {
+  "id": "gaga-corporation",
+  "key": "GAGA Corporation",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "GAGA Corporation",
+   "en": "GAGA Corporation",
+   "ko": "GAGA Corporation",
+   "es": "GAGA Corporation",
+   "fr": "GAGA Corporation",
+   "zh": "GAGA Corporation",
+   "zht": "GAGA Corporation",
+   "pt": "GAGA Corporation",
+   "de": "GAGA Corporation",
+   "it": "GAGA Corporation"
+  },
+  "view": {
+   "ja": "本図鑑では『駒田蒸留所へようこそ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Komada – A Whisky Family.",
+   "ko": "이 도감에서는 Komada – A Whisky Family 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Komada – A Whisky Family.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Komada – A Whisky Family.",
+   "zh": "在本图鉴中，它在 Komada – A Whisky Family 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Komada – A Whisky Family 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Komada – A Whisky Family.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Komada – A Whisky Family genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Komada – A Whisky Family."
+  },
+  "works": [
+   "w376"
+  ]
+ },
+ {
+  "id": "geek-pictures",
+  "key": "GEEK PICTURES",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "GEEK PICTURES",
+   "en": "GEEK PICTURES",
+   "ko": "GEEK PICTURES",
+   "es": "GEEK PICTURES",
+   "fr": "GEEK PICTURES",
+   "zh": "GEEK PICTURES",
+   "zht": "GEEK PICTURES",
+   "pt": "GEEK PICTURES",
+   "de": "GEEK PICTURES",
+   "it": "GEEK PICTURES"
+  },
+  "view": {
+   "ja": "本図鑑では『デッドマウント・デスプレイ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Dead Mount Death Play.",
+   "ko": "이 도감에서는 Dead Mount Death Play 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Dead Mount Death Play.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Dead Mount Death Play.",
+   "zh": "在本图鉴中，它在 Dead Mount Death Play 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Dead Mount Death Play 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Dead Mount Death Play.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Dead Mount Death Play genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Dead Mount Death Play."
+  },
+  "works": [
+   "w367"
+  ]
+ },
+ {
+  "id": "geektoys",
+  "key": "GEEKTOYS",
+  "kind": "studio",
+  "founded": 2017,
+  "hq": null,
+  "name": {
+   "ja": "GEEKTOYS",
+   "en": "GEEKTOYS",
+   "ko": "GEEKTOYS",
+   "es": "GEEKTOYS",
+   "fr": "GEEKTOYS",
+   "zh": "GEEKTOYS",
+   "zht": "GEEKTOYS",
+   "pt": "GEEKTOYS",
+   "de": "GEEKTOYS",
+   "it": "GEEKTOYS"
+  },
+  "view": {
+   "ja": "2017年設立のスタジオ。『デート・ア・ライブ』第4期以降などを担う。",
+   "en": "A studio founded in 2017, carrying Date A Live from its fourth season.",
+   "ko": "2017년에 설립된 스튜디오로, Date A Live의 네 번째 시즌부터 담당하고 있다.",
+   "es": "Un estudio fundado en 2017, a cargo de Date A Live desde su cuarta temporada.",
+   "fr": "Un studio fondé en 2017, en charge de Date A Live depuis sa quatrième saison.",
+   "zh": "一家成立于2017年的工作室，从第四季开始负责 Date A Live。",
+   "zht": "一家成立於2017年的工作室，從第四季開始負責 Date A Live。",
+   "pt": "Um estúdio fundado em 2017, responsável por Date A Live a partir de sua quarta temporada.",
+   "de": "Ein 2017 gegründetes Studio, das Date A Live ab der vierten Staffel betreut.",
+   "it": "Uno studio fondato nel 2017, responsabile di Date A Live dalla sua quarta stagione."
+  },
+  "works": [
+   "w367"
+  ]
+ },
+ {
+  "id": "gekkou-production",
+  "key": "GEKKOU Production",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "GEKKOU Production",
+   "en": "GEKKOU Production",
+   "ko": "GEKKOU Production",
+   "es": "GEKKOU Production",
+   "fr": "GEKKOU Production",
+   "zh": "GEKKOU Production",
+   "zht": "GEKKOU Production",
+   "pt": "GEKKOU Production",
+   "de": "GEKKOU Production",
+   "it": "GEKKOU Production"
+  },
+  "view": {
+   "ja": "GEKKOU Productionは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "GEKKOU Production is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "GEKKOU Production은 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "GEKKOU Production figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, GEKKOU Production figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，GEKKOU Production被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，GEKKOU Production被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "GEKKOU Production figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "GEKKOU Production ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, GEKKOU Production figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "good-smile-film",
+  "key": "Good Smile Film",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Good Smile Film",
+   "en": "Good Smile Film",
+   "ko": "Good Smile Film",
+   "es": "Good Smile Film",
+   "fr": "Good Smile Film",
+   "zh": "Good Smile Film",
+   "zht": "Good Smile Film",
+   "pt": "Good Smile Film",
+   "de": "Good Smile Film",
+   "it": "Good Smile Film"
+  },
+  "view": {
+   "ja": "本図鑑では『解雇された暗黒兵士（30代）のスローなセカンドライフ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Chillin' in My 30s After Getting Fired From the Demon King's Army.",
+   "ko": "이 도감에서는 Chillin' in My 30s After Getting Fired From the Demon King's Army 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Chillin' in My 30s After Getting Fired From the Demon King's Army.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Chillin' in My 30s After Getting Fired From the Demon King's Army.",
+   "zh": "在本图鉴中，它在 Chillin' in My 30s After Getting Fired From the Demon King's Army 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Chillin' in My 30s After Getting Fired From the Demon King's Army 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Chillin' in My 30s After Getting Fired From the Demon King's Army.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Chillin' in My 30s After Getting Fired From the Demon King's Army genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Chillin' in My 30s After Getting Fired From the Demon King's Army."
+  },
+  "works": [
+   "w358"
+  ]
+ },
+ {
+  "id": "gracie-films",
+  "key": "Gracie Films",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Gracie Films",
+   "en": "Gracie Films",
+   "ko": "Gracie Films",
+   "es": "Gracie Films",
+   "fr": "Gracie Films",
+   "zh": "Gracie Films",
+   "zht": "Gracie Films",
+   "pt": "Gracie Films",
+   "de": "Gracie Films",
+   "it": "Gracie Films"
+  },
+  "view": {
+   "ja": "本図鑑では『ザ・シンプソンズ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Simpsons.",
+   "ko": "이 도감에서는 The Simpsons 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como The Simpsons.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The Simpsons.",
+   "zh": "在本图鉴中，它在 The Simpsons 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 The Simpsons 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como The Simpsons.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The Simpsons genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The Simpsons."
+  },
+  "works": [
+   "w111"
+  ]
+ },
+ {
+  "id": "hayate",
+  "key": "HAYATE",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "HAYATE",
+   "en": "HAYATE",
+   "ko": "HAYATE",
+   "es": "HAYATE",
+   "fr": "HAYATE",
+   "zh": "HAYATE",
+   "zht": "HAYATE",
+   "pt": "HAYATE",
+   "de": "HAYATE",
+   "it": "HAYATE"
+  },
+  "view": {
+   "ja": "本図鑑では『帰還者の魔法は特別です』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as A Returner's Magic Should Be Special.",
+   "ko": "이 도감에서는 A Returner's Magic Should Be Special 등의 작품에서 애니메이션 제작 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como estudio de animación en obras como A Returner's Magic Should Be Special.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que A Returner's Magic Should Be Special.",
+   "zh": "在本图鉴中，它在 A Returner's Magic Should Be Special 等作品中被列为动画制作公司。",
+   "zht": "在本圖鑑中，它在 A Returner's Magic Should Be Special 等作品中被列為動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como A Returner's Magic Should Be Special.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie A Returner's Magic Should Be Special genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come A Returner's Magic Should Be Special."
+  },
+  "works": [
+   "w370"
+  ]
+ },
+ {
+  "id": "hi-production",
+  "key": "HI Production",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "HI Production",
+   "en": "HI Production",
+   "ko": "HI Production",
+   "es": "HI Production",
+   "fr": "HI Production",
+   "zh": "HI Production",
+   "zht": "HI Production",
+   "pt": "HI Production",
+   "de": "HI Production",
+   "it": "HI Production"
+  },
+  "view": {
+   "ja": "本図鑑では『東京リベンジャーズ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Tokyo Revengers.",
+   "ko": "이 도감에서는 Tokyo Revengers 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Tokyo Revengers.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Tokyo Revengers.",
+   "zh": "在本图鉴中，它在 Tokyo Revengers 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Tokyo Revengers 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Tokyo Revengers.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Tokyo Revengers genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Tokyo Revengers."
+  },
+  "works": [
+   "w288"
+  ]
+ },
+ {
+  "id": "hagoromo",
+  "key": "Hagoromo",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Hagoromo",
+   "en": "Hagoromo",
+   "ko": "Hagoromo",
+   "es": "Hagoromo",
+   "fr": "Hagoromo",
+   "zh": "Hagoromo",
+   "zht": "Hagoromo",
+   "pt": "Hagoromo",
+   "de": "Hagoromo",
+   "it": "Hagoromo"
+  },
+  "view": {
+   "ja": "本図鑑では『異世界のんびり農家』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Farming Life in Another World.",
+   "ko": "이 도감에서는 Farming Life in Another World 등의 작품에서 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como editorial / empresa del lado de la obra original en obras como Farming Life in Another World.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que Farming Life in Another World.",
+   "zh": "在本图鉴中，它在 Farming Life in Another World 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 Farming Life in Another World 等作品中被列為出版社／原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como Farming Life in Another World.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Farming Life in Another World genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come Farming Life in Another World."
+  },
+  "works": [
+   "w351"
+  ]
+ },
+ {
+  "id": "hayabusa-film",
+  "key": "Hayabusa Film",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Hayabusa Film",
+   "en": "Hayabusa Film",
+   "ko": "Hayabusa Film",
+   "es": "Hayabusa Film",
+   "fr": "Hayabusa Film",
+   "zh": "Hayabusa Film",
+   "zht": "Hayabusa Film",
+   "pt": "Hayabusa Film",
+   "de": "Hayabusa Film",
+   "it": "Hayabusa Film"
+  },
+  "view": {
+   "ja": "本図鑑では『ひとりぼっちの異世界攻略』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Loner Life in Another World.",
+   "ko": "이 도감에서는 Loner Life in Another World 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Loner Life in Another World.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Loner Life in Another World.",
+   "zh": "在本图鉴中，它在 Loner Life in Another World 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Loner Life in Another World 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Loner Life in Another World.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Loner Life in Another World genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Loner Life in Another World."
+  },
+  "works": [
+   "w409"
+  ]
+ },
+ {
+  "id": "hifumi-shobo",
+  "key": "Hifumi Shobo",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Hifumi Shobo",
+   "en": "Hifumi Shobo",
+   "ko": "Hifumi Shobo",
+   "es": "Hifumi Shobo",
+   "fr": "Hifumi Shobo",
+   "zh": "Hifumi Shobo",
+   "zht": "Hifumi Shobo",
+   "pt": "Hifumi Shobo",
+   "de": "Hifumi Shobo",
+   "it": "Hifumi Shobo"
+  },
+  "view": {
+   "ja": "本図鑑では『チート薬師のスローライフ～異世界に作ろうドラッグストア～』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Drug Store in Another World: The Slow Life of a Cheat Pharmacist.",
+   "ko": "이 도감에서는 Drug Store in Another World: The Slow Life of a Cheat Pharmacist 등의 작품에서 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como editorial / empresa del lado de la obra original en obras como Drug Store in Another World: The Slow Life of a Cheat Pharmacist.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que Drug Store in Another World: The Slow Life of a Cheat Pharmacist.",
+   "zh": "在本图鉴中，它在 Drug Store in Another World: The Slow Life of a Cheat Pharmacist 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 Drug Store in Another World: The Slow Life of a Cheat Pharmacist 等作品中被列為出版社／原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como Drug Store in Another World: The Slow Life of a Cheat Pharmacist.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Drug Store in Another World: The Slow Life of a Cheat Pharmacist genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come Drug Store in Another World: The Slow Life of a Cheat Pharmacist."
+  },
+  "works": [
+   "w286"
+  ]
+ },
+ {
+  "id": "hive-house",
+  "key": "Hive House",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Hive House",
+   "en": "Hive House",
+   "ko": "Hive House",
+   "es": "Hive House",
+   "fr": "Hive House",
+   "zh": "Hive House",
+   "zht": "Hive House",
+   "pt": "Hive House",
+   "de": "Hive House",
+   "it": "Hive House"
+  },
+  "view": {
+   "ja": "Hive Houseは、本図鑑では『アンダン ～時を超える者～』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Hive House is credited in this atlas as a production/distribution company on works such as Undone.",
+   "ko": "Hive House는 본 도감에서 Undone 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Hive House figura en este atlas como empresa de producción/distribución en obras como Undone.",
+   "fr": "Dans cet atlas, Hive House figure au générique d'œuvres telles que Undone en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Hive House被列为Undone等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Hive House被列為Undone等作品的製作/發行公司。",
+   "pt": "Hive House figura neste atlas como empresa de produção/distribuição em obras como Undone.",
+   "de": "Hive House ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Undone aufgeführt.",
+   "it": "In questo atlante, Hive House figura nei crediti come società di produzione/distribuzione per opere come Undone."
+  },
+  "works": [
+   "w245"
+  ]
+ },
+ {
+  "id": "hyperion-pictures",
+  "key": "Hyperion Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Hyperion Pictures",
+   "en": "Hyperion Pictures",
+   "ko": "Hyperion Pictures",
+   "es": "Hyperion Pictures",
+   "fr": "Hyperion Pictures",
+   "zh": "Hyperion Pictures",
+   "zht": "Hyperion Pictures",
+   "pt": "Hyperion Pictures",
+   "de": "Hyperion Pictures",
+   "it": "Hyperion Pictures"
+  },
+  "view": {
+   "ja": "Hyperion Picturesは、本図鑑では『全力！プラウドファミリー』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Hyperion Pictures is credited in this atlas as a production/distribution company on works such as The Proud Family: Louder and Prouder.",
+   "ko": "Hyperion Pictures은 본 도감에서 The Proud Family: Louder and Prouder 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Hyperion Pictures figura en este atlas como empresa de producción/distribución en obras como The Proud Family: Louder and Prouder.",
+   "fr": "Dans cet atlas, Hyperion Pictures figure au générique d'œuvres telles que The Proud Family: Louder and Prouder en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Hyperion Pictures被列为The Proud Family: Louder and Prouder等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Hyperion Pictures被列為The Proud Family: Louder and Prouder等作品的製作/發行公司。",
+   "pt": "Hyperion Pictures figura neste atlas como empresa de produção/distribuição em obras como The Proud Family: Louder and Prouder.",
+   "de": "Hyperion Pictures ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Proud Family: Louder and Prouder aufgeführt.",
+   "it": "In questo atlante, Hyperion Pictures figura nei crediti come società di produzione/distribuzione per opere come The Proud Family: Louder and Prouder."
+  },
+  "works": [
+   "w320"
+  ]
+ },
+ {
+  "id": "imagica",
+  "key": "IMAGICA",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "IMAGICA",
+   "en": "IMAGICA",
+   "ko": "IMAGICA",
+   "es": "IMAGICA",
+   "fr": "IMAGICA",
+   "zh": "IMAGICA",
+   "zht": "IMAGICA",
+   "pt": "IMAGICA",
+   "de": "IMAGICA",
+   "it": "IMAGICA"
+  },
+  "view": {
+   "ja": "本図鑑では『あずまんが大王 THE ANIMATION』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Azumanga Daioh.",
+   "ko": "이 도감에서는 Azumanga Daioh 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Azumanga Daioh.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Azumanga Daioh.",
+   "zh": "在本图鉴中，它在 Azumanga Daioh 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Azumanga Daioh 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Azumanga Daioh.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Azumanga Daioh genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Azumanga Daioh."
+  },
+  "works": [
+   "w117"
+  ]
+ },
+ {
+  "id": "important-science",
+  "key": "Important Science",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Important Science",
+   "en": "Important Science",
+   "ko": "Important Science",
+   "es": "Important Science",
+   "fr": "Important Science",
+   "zh": "Important Science",
+   "zht": "Important Science",
+   "pt": "Important Science",
+   "de": "Important Science",
+   "it": "Important Science"
+  },
+  "view": {
+   "ja": "Important Scienceは、本図鑑では『ソーラー・オポジット』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Important Science is credited in this atlas as a production/distribution company on works such as Solar Opposites.",
+   "ko": "Important Science는 본 도감에서 Solar Opposites 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Important Science figura en este atlas como empresa de producción/distribución en obras como Solar Opposites.",
+   "fr": "Dans cet atlas, Important Science figure au générique d'œuvres telles que Solar Opposites en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Important Science被列为Solar Opposites等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Important Science被列為Solar Opposites等作品的製作/發行公司。",
+   "pt": "Important Science figura neste atlas como empresa de produção/distribuição em obras como Solar Opposites.",
+   "de": "Important Science ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Solar Opposites aufgeführt.",
+   "it": "In questo atlante, Important Science figura nei crediti come società di produzione/distribuzione per opere come Solar Opposites."
+  },
+  "works": [
+   "w267"
+  ]
+ },
+ {
+  "id": "increws",
+  "key": "Increws",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Increws",
+   "en": "Increws",
+   "ko": "Increws",
+   "es": "Increws",
+   "fr": "Increws",
+   "zh": "Increws",
+   "zht": "Increws",
+   "pt": "Increws",
+   "de": "Increws",
+   "it": "Increws"
+  },
+  "view": {
+   "ja": "Increwsは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Increws is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "Increws은 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Increws figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, Increws figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Increws被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Increws被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "Increws figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "Increws ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, Increws figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "jin",
+  "key": "JIN",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "JIN",
+   "en": "JIN",
+   "ko": "JIN",
+   "es": "JIN",
+   "fr": "JIN",
+   "zh": "JIN",
+   "zht": "JIN",
+   "pt": "JIN",
+   "de": "JIN",
+   "it": "JIN"
+  },
+  "view": {
+   "ja": "本図鑑では『勇者パーティーを追放された白魔導師、Sランク冒険者に拾われる ～この白魔導師が規格外すぎる～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Scooped Up by an S-Rank Adventurer!.",
+   "ko": "이 도감에서는 Scooped Up by an S-Rank Adventurer! 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como Scooped Up by an S-Rank Adventurer!.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Scooped Up by an S-Rank Adventurer!.",
+   "zh": "在本图鉴中，它在 Scooped Up by an S-Rank Adventurer! 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 Scooped Up by an S-Rank Adventurer! 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Scooped Up by an S-Rank Adventurer!.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Scooped Up by an S-Rank Adventurer! genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Scooped Up by an S-Rank Adventurer!."
+  },
+  "works": [
+   "w437"
+  ]
+ },
+ {
+  "id": "jambalaya-studio",
+  "key": "Jambalaya Studio",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Jambalaya Studio",
+   "en": "Jambalaya Studio",
+   "ko": "Jambalaya Studio",
+   "es": "Jambalaya Studio",
+   "fr": "Jambalaya Studio",
+   "zh": "Jambalaya Studio",
+   "zht": "Jambalaya Studio",
+   "pt": "Jambalaya Studio",
+   "de": "Jambalaya Studio",
+   "it": "Jambalaya Studio"
+  },
+  "view": {
+   "ja": "Jambalaya Studioは、本図鑑では『全力！プラウドファミリー』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Jambalaya Studio is credited in this atlas as a production/distribution company on works such as The Proud Family: Louder and Prouder.",
+   "ko": "Jambalaya Studio는 본 도감에서 The Proud Family: Louder and Prouder 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Jambalaya Studio figura en este atlas como empresa de producción/distribución en obras como The Proud Family: Louder and Prouder.",
+   "fr": "Dans cet atlas, Jambalaya Studio figure au générique d'œuvres telles que The Proud Family: Louder and Prouder en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Jambalaya Studio被列为The Proud Family: Louder and Prouder等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Jambalaya Studio被列為The Proud Family: Louder and Prouder等作品的製作/發行公司。",
+   "pt": "Jambalaya Studio figura neste atlas como empresa de produção/distribuição em obras como The Proud Family: Louder and Prouder.",
+   "de": "Jambalaya Studio ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Proud Family: Louder and Prouder aufgeführt.",
+   "it": "In questo atlante, Jambalaya Studio figura nei crediti come società di produzione/distribuzione per opere come The Proud Family: Louder and Prouder."
+  },
+  "works": [
+   "w320"
+  ]
+ },
+ {
+  "id": "justin-roiland-s-solo-vanity-card-productions",
+  "key": "Justin Roiland's Solo Vanity Card Productions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Justin Roiland's Solo Vanity Card Productions",
+   "en": "Justin Roiland's Solo Vanity Card Productions",
+   "ko": "Justin Roiland's Solo Vanity Card Productions",
+   "es": "Justin Roiland's Solo Vanity Card Productions",
+   "fr": "Justin Roiland's Solo Vanity Card Productions",
+   "zh": "Justin Roiland's Solo Vanity Card Productions",
+   "zht": "Justin Roiland's Solo Vanity Card Productions",
+   "pt": "Justin Roiland's Solo Vanity Card Productions",
+   "de": "Justin Roiland's Solo Vanity Card Productions",
+   "it": "Justin Roiland's Solo Vanity Card Productions"
+  },
+  "view": {
+   "ja": "Justin Roiland's Solo Vanity Card Productionsは、本図鑑では『ソーラー・オポジット』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Justin Roiland's Solo Vanity Card Productions is credited in this atlas as a production/distribution company on works such as Solar Opposites.",
+   "ko": "Justin Roiland's Solo Vanity Card Productions은 본 도감에서 Solar Opposites 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Justin Roiland's Solo Vanity Card Productions figura en este atlas como empresa de producción/distribución en obras como Solar Opposites.",
+   "fr": "Dans cet atlas, Justin Roiland's Solo Vanity Card Productions figure au générique d'œuvres telles que Solar Opposites en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Justin Roiland's Solo Vanity Card Productions被列为Solar Opposites等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Justin Roiland's Solo Vanity Card Productions被列為Solar Opposites等作品的製作/發行公司。",
+   "pt": "Justin Roiland's Solo Vanity Card Productions figura neste atlas como empresa de produção/distribuição em obras como Solar Opposites.",
+   "de": "Justin Roiland's Solo Vanity Card Productions ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Solar Opposites aufgeführt.",
+   "it": "In questo atlante, Justin Roiland's Solo Vanity Card Productions figura nei crediti come società di produzione/distribuzione per opere come Solar Opposites."
+  },
+  "works": [
+   "w267"
+  ]
+ },
+ {
+  "id": "kbs-kyoto",
+  "key": "KBS Kyoto",
+  "kind": "broadcaster",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "KBS Kyoto",
+   "en": "KBS Kyoto",
+   "ko": "KBS Kyoto",
+   "es": "KBS Kyoto",
+   "fr": "KBS Kyoto",
+   "zh": "KBS Kyoto",
+   "zht": "KBS Kyoto",
+   "pt": "KBS Kyoto",
+   "de": "KBS Kyoto",
+   "it": "KBS Kyoto"
+  },
+  "view": {
+   "ja": "本図鑑では『真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました』などの作品に放送局としてクレジットされている。",
+   "en": "In this atlas it is credited as a broadcaster on works such as Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside.",
+   "ko": "이 도감에서는 Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside 등의 작품에서 방송국으로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como cadena de televisión en obras como Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside.",
+   "fr": "Dans cet atlas, elle est créditée comme chaîne de télévision sur des œuvres telles que Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside.",
+   "zh": "在本图鉴中，它在 Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside 等作品中被列为广播电视台。",
+   "zht": "在本圖鑑中，它在 Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside 等作品中被列為廣播電視台。",
+   "pt": "Neste atlas, ela é creditada como emissora de televisão em obras como Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside.",
+   "de": "In diesem Atlas wird sie als Fernsehsender bei Werken wie Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside genannt.",
+   "it": "In questo atlante è accreditata come emittente televisiva in opere come Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside."
+  },
+  "works": [
+   "w296"
+  ]
+ },
+ {
+  "id": "kms",
+  "key": "KMS",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "KMS",
+   "en": "KMS",
+   "ko": "KMS",
+   "es": "KMS",
+   "fr": "KMS",
+   "zh": "KMS",
+   "zht": "KMS",
+   "pt": "KMS",
+   "de": "KMS",
+   "it": "KMS"
+  },
+  "view": {
+   "ja": "本図鑑では『信じていた仲間達にダンジョン奥地で殺されかけたがギフト『無限ガチャ』でレベル9999の仲間達を手に入れて元パーティーメンバーと世界に復讐＆『ざまぁ！』します！』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "ko": "이 도감에서는 My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! 등의 작품에서 제작·배급 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como empresa de producción/distribución en obras como My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "zh": "在本图鉴中，它在 My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! 等作品中被列为制作/发行公司。",
+   "zht": "在本圖鑑中，它在 My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! 等作品中被列為製作／發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge! genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!."
+  },
+  "works": [
+   "w432"
+  ]
+ },
+ {
+  "id": "kadokawa-books",
+  "key": "Kadokawa Books",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Kadokawa Books",
+   "en": "Kadokawa Books",
+   "ko": "Kadokawa Books",
+   "es": "Kadokawa Books",
+   "fr": "Kadokawa Books",
+   "zh": "Kadokawa Books",
+   "zht": "Kadokawa Books",
+   "pt": "Kadokawa Books",
+   "de": "Kadokawa Books",
+   "it": "Kadokawa Books"
+  },
+  "view": {
+   "ja": "本図鑑では『デスマーチからはじまる異世界狂想曲』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Death March to the Parallel World Rhapsody.",
+   "ko": "이 도감에서는 Death March to the Parallel World Rhapsody 등의 작품에서 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como editorial / empresa del lado de la obra original en obras como Death March to the Parallel World Rhapsody.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que Death March to the Parallel World Rhapsody.",
+   "zh": "在本图鉴中，它在 Death March to the Parallel World Rhapsody 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 Death March to the Parallel World Rhapsody 等作品中被列為出版社／原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como Death March to the Parallel World Rhapsody.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Death March to the Parallel World Rhapsody genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come Death March to the Parallel World Rhapsody."
+  },
+  "works": [
+   "w212"
+  ]
+ },
+ {
+  "id": "kakao-piccoma",
+  "key": "Kakao piccoma",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Kakao piccoma",
+   "en": "Kakao piccoma",
+   "ko": "Kakao piccoma",
+   "es": "Kakao piccoma",
+   "fr": "Kakao piccoma",
+   "zh": "Kakao piccoma",
+   "zht": "Kakao piccoma",
+   "pt": "Kakao piccoma",
+   "de": "Kakao piccoma",
+   "it": "Kakao piccoma"
+  },
+  "view": {
+   "ja": "Kakao piccomaは、本図鑑では『帰還者の魔法は特別です』などの作品に出版社・原作側の会社としてクレジットされている会社である。",
+   "en": "Kakao piccoma is credited in this atlas as a publisher / source-side company on works such as A Returner's Magic Should Be Special.",
+   "ko": "Kakao piccoma는 본 도감에서 A Returner's Magic Should Be Special 등의 작품에 출판사·원작 측 회사로 크레딧에 올라 있는 회사이다.",
+   "es": "Kakao piccoma figura en este atlas como editorial / empresa vinculada a la obra original en obras como A Returner's Magic Should Be Special.",
+   "fr": "Dans cet atlas, Kakao piccoma figure au générique d'œuvres telles que A Returner's Magic Should Be Special en tant qu'éditeur / société du côté de l'œuvre originale.",
+   "zh": "在本图鉴中，Kakao piccoma被列为A Returner's Magic Should Be Special等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，Kakao piccoma被列為A Returner's Magic Should Be Special等作品的出版社/原作方公司。",
+   "pt": "Kakao piccoma figura neste atlas como editora / empresa do lado da obra original em obras como A Returner's Magic Should Be Special.",
+   "de": "Kakao piccoma ist in diesem Atlas als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie A Returner's Magic Should Be Special aufgeführt.",
+   "it": "In questo atlante, Kakao piccoma figura nei crediti come casa editrice / società dal lato dell'opera originale per opere come A Returner's Magic Should Be Special."
+  },
+  "works": [
+   "w370"
+  ]
+ },
+ {
+  "id": "kanon",
+  "key": "Kanon",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Kanon",
+   "en": "Kanon",
+   "ko": "Kanon",
+   "es": "Kanon",
+   "fr": "Kanon",
+   "zh": "Kanon",
+   "zht": "Kanon",
+   "pt": "Kanon",
+   "de": "Kanon",
+   "it": "Kanon"
+  },
+  "view": {
+   "ja": "Kanonは、本図鑑では『精霊幻想記』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Kanon is credited in this atlas as a production/distribution company on works such as Seirei Gensouki: Spirit Chronicles.",
+   "ko": "Kanon은 본 도감에서 Seirei Gensouki: Spirit Chronicles 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Kanon figura en este atlas como empresa de producción/distribución en obras como Seirei Gensouki: Spirit Chronicles.",
+   "fr": "Dans cet atlas, Kanon figure au générique d'œuvres telles que Seirei Gensouki: Spirit Chronicles en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Kanon被列为Seirei Gensouki: Spirit Chronicles等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Kanon被列為Seirei Gensouki: Spirit Chronicles等作品的製作/發行公司。",
+   "pt": "Kanon figura neste atlas como empresa de produção/distribuição em obras como Seirei Gensouki: Spirit Chronicles.",
+   "de": "Kanon ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Seirei Gensouki: Spirit Chronicles aufgeführt.",
+   "it": "In questo atlante, Kanon figura nei crediti come società di produzione/distribuzione per opere come Seirei Gensouki: Spirit Chronicles."
+  },
+  "works": [
+   "w297"
+  ]
+ },
+ {
+  "id": "kobunsha",
+  "key": "Kobunsha",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Kobunsha",
+   "en": "Kobunsha",
+   "ko": "Kobunsha",
+   "es": "Kobunsha",
+   "fr": "Kobunsha",
+   "zh": "Kobunsha",
+   "zht": "Kobunsha",
+   "pt": "Kobunsha",
+   "de": "Kobunsha",
+   "it": "Kobunsha"
+  },
+  "view": {
+   "ja": "本図鑑では『舟を編む』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as The Great Passage.",
+   "ko": "이 도감에서는 The Great Passage 등의 작품에서 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas aparece acreditada como editorial / empresa del lado de la obra original en obras como The Great Passage.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que The Great Passage.",
+   "zh": "在本图鉴中，它在 The Great Passage 等作品中被列为出版社/原作方公司。",
+   "zht": "在本圖鑑中，它在 The Great Passage 等作品中被列為出版社／原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como The Great Passage.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie The Great Passage genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come The Great Passage."
+  },
+  "works": [
+   "w177"
+  ]
+ },
+ {
+  "id": "konami-digital-entertainment",
+  "key": "Konami Digital Entertainment",
+  "kind": "producer",
+  "founded": 1969,
+  "hq": null,
+  "name": {
+   "ja": "Konami Digital Entertainment",
+   "en": "Konami Digital Entertainment",
+   "ko": "Konami Digital Entertainment",
+   "es": "Konami Digital Entertainment",
+   "fr": "Konami Digital Entertainment",
+   "zh": "Konami Digital Entertainment",
+   "zht": "Konami Digital Entertainment",
+   "pt": "Konami Digital Entertainment",
+   "de": "Konami Digital Entertainment",
+   "it": "Konami Digital Entertainment"
+  },
+  "view": {
+   "ja": "本図鑑では『七つの魔剣が支配する』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Reign of the Seven Spellblades.",
+   "ko": "이 도감에서는 Reign of the Seven Spellblades 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Reign of the Seven Spellblades.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Reign of the Seven Spellblades.",
+   "zh": "在本图鉴中，它被列为 Reign of the Seven Spellblades 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Reign of the Seven Spellblades 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Reign of the Seven Spellblades.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Reign of the Seven Spellblades aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Reign of the Seven Spellblades."
+  },
+  "works": [
+   "w346"
+  ]
+ },
+ {
+  "id": "kripke-enterprises",
+  "key": "Kripke Enterprises",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Kripke Enterprises",
+   "en": "Kripke Enterprises",
+   "ko": "Kripke Enterprises",
+   "es": "Kripke Enterprises",
+   "fr": "Kripke Enterprises",
+   "zh": "Kripke Enterprises",
+   "zht": "Kripke Enterprises",
+   "pt": "Kripke Enterprises",
+   "de": "Kripke Enterprises",
+   "it": "Kripke Enterprises"
+  },
+  "view": {
+   "ja": "Kripke Enterprisesは、本図鑑では『ザ・ボーイズ ダイアボリカル』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Kripke Enterprises is credited in this atlas as a production/distribution company on works such as The Boys Presents: Diabolical.",
+   "ko": "Kripke Enterprises은 본 도감에서 The Boys Presents: Diabolical 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Kripke Enterprises figura en este atlas como empresa de producción/distribución en obras como The Boys Presents: Diabolical.",
+   "fr": "Dans cet atlas, Kripke Enterprises figure au générique d'œuvres telles que The Boys Presents: Diabolical en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Kripke Enterprises被列为The Boys Presents: Diabolical等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Kripke Enterprises被列為The Boys Presents: Diabolical等作品的製作/發行公司。",
+   "pt": "Kripke Enterprises figura neste atlas como empresa de produção/distribuição em obras como The Boys Presents: Diabolical.",
+   "de": "Kripke Enterprises ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Boys Presents: Diabolical aufgeführt.",
+   "it": "In questo atlante, Kripke Enterprises figura nei crediti come società di produzione/distribuzione per opere come The Boys Presents: Diabolical."
+  },
+  "works": [
+   "w331"
+  ]
+ },
+ {
+  "id": "line-digital-frontier",
+  "key": "LINE Digital Frontier",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "LINE Digital Frontier",
+   "en": "LINE Digital Frontier",
+   "ko": "LINE Digital Frontier",
+   "es": "LINE Digital Frontier",
+   "fr": "LINE Digital Frontier",
+   "zh": "LINE Digital Frontier",
+   "zht": "LINE Digital Frontier",
+   "pt": "LINE Digital Frontier",
+   "de": "LINE Digital Frontier",
+   "it": "LINE Digital Frontier"
+  },
+  "view": {
+   "ja": "本図鑑では『クレバテス-魔獣の王と赤子と屍の勇者』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Clevatess.",
+   "ko": "이 도감에서는 Clevatess 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Clevatess.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Clevatess.",
+   "zh": "在本图鉴中，它被列为 Clevatess 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Clevatess 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Clevatess.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Clevatess aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Clevatess."
+  },
+  "works": [
+   "w422"
+  ]
+ },
+ {
+  "id": "lesprit",
+  "key": "Lesprit",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Lesprit",
+   "en": "Lesprit",
+   "ko": "Lesprit",
+   "es": "Lesprit",
+   "fr": "Lesprit",
+   "zh": "Lesprit",
+   "zht": "Lesprit",
+   "pt": "Lesprit",
+   "de": "Lesprit",
+   "it": "Lesprit"
+  },
+  "view": {
+   "ja": "本図鑑では『上野さんは不器用』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as How Clumsy you are, Miss Ueno..",
+   "ko": "이 도감에서는 How Clumsy you are, Miss Ueno. 등의 작품에서 애니메이션 제작사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como estudio de animación en obras como How Clumsy you are, Miss Ueno.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme studio d'animation pour des œuvres telles que How Clumsy you are, Miss Ueno.",
+   "zh": "在本图鉴中，它被列为 How Clumsy you are, Miss Ueno. 等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為 How Clumsy you are, Miss Ueno. 等作品的動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como How Clumsy you are, Miss Ueno.",
+   "de": "In diesem Atlas ist sie als Animationsstudio für Werke wie How Clumsy you are, Miss Ueno. aufgeführt.",
+   "it": "In questo atlante è accreditata come studio di animazione per opere come How Clumsy you are, Miss Ueno."
+  },
+  "works": [
+   "w238"
+  ]
+ },
+ {
+  "id": "mag-garden",
+  "key": "MAG Garden",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "MAG Garden",
+   "en": "MAG Garden",
+   "ko": "MAG Garden",
+   "es": "MAG Garden",
+   "fr": "MAG Garden",
+   "zh": "MAG Garden",
+   "zht": "MAG Garden",
+   "pt": "MAG Garden",
+   "de": "MAG Garden",
+   "it": "MAG Garden"
+  },
+  "view": {
+   "ja": "本図鑑では『リィンカーネーションの花弁』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Petals of Reincarnation.",
+   "ko": "이 도감에서는 Petals of Reincarnation 등의 작품에서 출판사·원작 측 회사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como editorial / empresa del lado de la obra original en obras como Petals of Reincarnation.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme éditeur / société du côté de l'œuvre originale pour des œuvres telles que Petals of Reincarnation.",
+   "zh": "在本图鉴中，它被列为 Petals of Reincarnation 等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，它被列為 Petals of Reincarnation 等作品的出版社/原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como Petals of Reincarnation.",
+   "de": "In diesem Atlas ist sie als Verlag / Unternehmen auf Seiten der Vorlage für Werke wie Petals of Reincarnation aufgeführt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale per opere come Petals of Reincarnation."
+  },
+  "works": [
+   "w439"
+  ]
+ },
+ {
+  "id": "maho-film",
+  "key": "MAHO FILM",
+  "kind": "producer",
+  "founded": 2018,
+  "hq": null,
+  "name": {
+   "ja": "MAHO FILM",
+   "en": "MAHO FILM",
+   "ko": "MAHO FILM",
+   "es": "MAHO FILM",
+   "fr": "MAHO FILM",
+   "zh": "MAHO FILM",
+   "zht": "MAHO FILM",
+   "pt": "MAHO FILM",
+   "de": "MAHO FILM",
+   "it": "MAHO FILM"
+  },
+  "view": {
+   "ja": "2018年設立のスタジオ。なろう系原作のアニメ化を多く手がける。",
+   "en": "A studio founded in 2018, handling many adaptations of web-novel sources.",
+   "ko": "2018년에 설립된 스튜디오. 웹소설 원작의 애니메이션화를 많이 맡고 있다.",
+   "es": "Un estudio fundado en 2018, que realiza muchas adaptaciones de novelas web.",
+   "fr": "Un studio fondé en 2018, qui réalise de nombreuses adaptations de romans web.",
+   "zh": "成立于2018年的工作室，负责许多网络小说原作的改编动画。",
+   "zht": "成立於2018年的工作室，負責許多網路小說原作的改編動畫。",
+   "pt": "Um estúdio fundado em 2018, responsável por muitas adaptações de web novels.",
+   "de": "Ein 2018 gegründetes Studio, das viele Adaptionen von Web-Roman-Vorlagen umsetzt.",
+   "it": "Uno studio fondato nel 2018, che realizza molti adattamenti di web novel."
+  },
+  "works": [
+   "w433"
+  ]
+ },
+ {
+  "id": "monaca",
+  "key": "MONACA",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "MONACA",
+   "en": "MONACA",
+   "ko": "MONACA",
+   "es": "MONACA",
+   "fr": "MONACA",
+   "zh": "MONACA",
+   "zht": "MONACA",
+   "pt": "MONACA",
+   "de": "MONACA",
+   "it": "MONACA"
+  },
+  "view": {
+   "ja": "MONACAは、本図鑑では『デスマーチからはじまる異世界狂想曲』などの作品に音楽レーベル・音楽制作会社としてクレジットされている会社である。",
+   "en": "MONACA is credited in this atlas as a music label / music production company on works such as Death March to the Parallel World Rhapsody.",
+   "ko": "MONACA는 본 도감에서 Death March to the Parallel World Rhapsody 등의 작품에 음악 레이블·음악 제작사로 크레딧에 올라 있는 회사이다.",
+   "es": "MONACA figura en este atlas como sello musical / empresa de producción musical en obras como Death March to the Parallel World Rhapsody.",
+   "fr": "Dans cet atlas, MONACA figure au générique d'œuvres telles que Death March to the Parallel World Rhapsody en tant que label musical / société de production musicale.",
+   "zh": "在本图鉴中，MONACA被列为Death March to the Parallel World Rhapsody等作品的音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，MONACA被列為Death March to the Parallel World Rhapsody等作品的音樂廠牌/音樂製作公司。",
+   "pt": "MONACA figura neste atlas como selo musical / empresa de produção musical em obras como Death March to the Parallel World Rhapsody.",
+   "de": "MONACA ist in diesem Atlas als Musiklabel / Musikproduktionsunternehmen bei Werken wie Death March to the Parallel World Rhapsody aufgeführt.",
+   "it": "In questo atlante, MONACA figura nei crediti come etichetta musicale / società di produzione musicale per opere come Death March to the Parallel World Rhapsody."
+  },
+  "works": [
+   "w212"
+  ]
+ },
+ {
+  "id": "makaria",
+  "key": "Makaria",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Makaria",
+   "en": "Makaria",
+   "ko": "Makaria",
+   "es": "Makaria",
+   "fr": "Makaria",
+   "zh": "Makaria",
+   "zht": "Makaria",
+   "pt": "Makaria",
+   "de": "Makaria",
+   "it": "Makaria"
+  },
+  "view": {
+   "ja": "本図鑑では『一瞬で治療していたのに役立たずと追放された天才治癒師、闇ヒーラーとして楽しく生きる』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as The Brilliant Healer's New Life in the Shadows.",
+   "ko": "이 도감에서는 The Brilliant Healer's New Life in the Shadows 등의 작품에서 애니메이션 제작사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como estudio de animación en obras como The Brilliant Healer's New Life in the Shadows.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme studio d'animation pour des œuvres telles que The Brilliant Healer's New Life in the Shadows.",
+   "zh": "在本图鉴中，它被列为 The Brilliant Healer's New Life in the Shadows 等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為 The Brilliant Healer's New Life in the Shadows 等作品的動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como The Brilliant Healer's New Life in the Shadows.",
+   "de": "In diesem Atlas ist sie als Animationsstudio für Werke wie The Brilliant Healer's New Life in the Shadows aufgeführt.",
+   "it": "In questo atlante è accreditata come studio di animazione per opere come The Brilliant Healer's New Life in the Shadows."
+  },
+  "works": [
+   "w431"
+  ]
+ },
+ {
+  "id": "marc-platt-productions",
+  "key": "Marc Platt Productions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Marc Platt Productions",
+   "en": "Marc Platt Productions",
+   "ko": "Marc Platt Productions",
+   "es": "Marc Platt Productions",
+   "fr": "Marc Platt Productions",
+   "zh": "Marc Platt Productions",
+   "zht": "Marc Platt Productions",
+   "pt": "Marc Platt Productions",
+   "de": "Marc Platt Productions",
+   "it": "Marc Platt Productions"
+  },
+  "view": {
+   "ja": "Marc Platt Productionsは、本図鑑では『スコット・ピルグリム テイクス・オフ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Marc Platt Productions is credited in this atlas as a production/distribution company on works such as Scott Pilgrim Takes Off.",
+   "ko": "Marc Platt Productions은 본 도감에서 Scott Pilgrim Takes Off 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Marc Platt Productions figura en este atlas como empresa de producción/distribución en obras como Scott Pilgrim Takes Off.",
+   "fr": "Dans cet atlas, Marc Platt Productions figure au générique d'œuvres telles que Scott Pilgrim Takes Off en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Marc Platt Productions被列为Scott Pilgrim Takes Off等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Marc Platt Productions被列為Scott Pilgrim Takes Off等作品的製作/發行公司。",
+   "pt": "Marc Platt Productions figura neste atlas como empresa de produção/distribuição em obras como Scott Pilgrim Takes Off.",
+   "de": "Marc Platt Productions ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Scott Pilgrim Takes Off aufgeführt.",
+   "it": "In questo atlante, Marc Platt Productions figura nei crediti come società di produzione/distribuzione per opere come Scott Pilgrim Takes Off."
+  },
+  "works": [
+   "w347"
+  ]
+ },
+ {
+  "id": "marui-group",
+  "key": "Marui Group",
+  "kind": "sponsor",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Marui Group",
+   "en": "Marui Group",
+   "ko": "Marui Group",
+   "es": "Marui Group",
+   "fr": "Marui Group",
+   "zh": "Marui Group",
+   "zht": "Marui Group",
+   "pt": "Marui Group",
+   "de": "Marui Group",
+   "it": "Marui Group"
+  },
+  "view": {
+   "ja": "本図鑑では『虚構推理』などの作品にスポンサー企業としてクレジットされている。",
+   "en": "In this atlas it is credited as a sponsor company on works such as In/Spectre.",
+   "ko": "이 도감에서는 In/Spectre 등의 작품에서 스폰서 기업으로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa patrocinadora en obras como In/Spectre.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société sponsor pour des œuvres telles que In/Spectre.",
+   "zh": "在本图鉴中，它被列为 In/Spectre 等作品的赞助企业。",
+   "zht": "在本圖鑑中，它被列為 In/Spectre 等作品的贊助企業。",
+   "pt": "Neste atlas, ela é creditada como empresa patrocinadora em obras como In/Spectre.",
+   "de": "In diesem Atlas ist sie als Sponsorunternehmen für Werke wie In/Spectre aufgeführt.",
+   "it": "In questo atlante è accreditata come società sponsor per opere come In/Spectre."
+  },
+  "works": [
+   "w260"
+  ]
+ },
+ {
+  "id": "marvelous",
+  "key": "Marvelous",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Marvelous",
+   "en": "Marvelous",
+   "ko": "Marvelous",
+   "es": "Marvelous",
+   "fr": "Marvelous",
+   "zh": "Marvelous",
+   "zht": "Marvelous",
+   "pt": "Marvelous",
+   "de": "Marvelous",
+   "it": "Marvelous"
+  },
+  "view": {
+   "ja": "本図鑑では『悪役令嬢転生おじさん』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "ko": "이 도감에서는 From Bureaucrat to Villainess: Dad's Been Reincarnated! 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "zh": "在本图鉴中，它被列为 From Bureaucrat to Villainess: Dad's Been Reincarnated! 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 From Bureaucrat to Villainess: Dad's Been Reincarnated! 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie From Bureaucrat to Villainess: Dad's Been Reincarnated! aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come From Bureaucrat to Villainess: Dad's Been Reincarnated!."
+  },
+  "works": [
+   "w423"
+  ]
+ },
+ {
+  "id": "media-factory",
+  "key": "Media Factory",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Media Factory",
+   "en": "Media Factory",
+   "ko": "Media Factory",
+   "es": "Media Factory",
+   "fr": "Media Factory",
+   "zh": "Media Factory",
+   "zht": "Media Factory",
+   "pt": "Media Factory",
+   "de": "Media Factory",
+   "it": "Media Factory"
+  },
+  "view": {
+   "ja": "本図鑑では『月刊少女野崎くん』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Monthly Girls' Nozaki-kun.",
+   "ko": "이 도감에서는 Monthly Girls' Nozaki-kun 등의 작품에서 출판사·원작 측 회사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como editorial / empresa del lado de la obra original en obras como Monthly Girls' Nozaki-kun.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme éditeur / société du côté de l'œuvre originale pour des œuvres telles que Monthly Girls' Nozaki-kun.",
+   "zh": "在本图鉴中，它被列为 Monthly Girls' Nozaki-kun 等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，它被列為 Monthly Girls' Nozaki-kun 等作品的出版社/原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como Monthly Girls' Nozaki-kun.",
+   "de": "In diesem Atlas ist sie als Verlag / Unternehmen auf Seiten der Vorlage für Werke wie Monthly Girls' Nozaki-kun aufgeführt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale per opere come Monthly Girls' Nozaki-kun."
+  },
+  "works": [
+   "w154"
+  ]
+ },
+ {
+  "id": "melonbooks",
+  "key": "Melonbooks",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Melonbooks",
+   "en": "Melonbooks",
+   "ko": "Melonbooks",
+   "es": "Melonbooks",
+   "fr": "Melonbooks",
+   "zh": "Melonbooks",
+   "zht": "Melonbooks",
+   "pt": "Melonbooks",
+   "de": "Melonbooks",
+   "it": "Melonbooks"
+  },
+  "view": {
+   "ja": "Melonbooksは、本図鑑では『精霊幻想記』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Melonbooks is credited in this atlas as a production/distribution company on works such as Seirei Gensouki: Spirit Chronicles.",
+   "ko": "Melonbooks은 본 도감에서 Seirei Gensouki: Spirit Chronicles 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Melonbooks figura en este atlas como empresa de producción/distribución en obras como Seirei Gensouki: Spirit Chronicles.",
+   "fr": "Dans cet atlas, Melonbooks figure au générique d'œuvres telles que Seirei Gensouki: Spirit Chronicles en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Melonbooks被列为Seirei Gensouki: Spirit Chronicles等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Melonbooks被列為Seirei Gensouki: Spirit Chronicles等作品的製作/發行公司。",
+   "pt": "Melonbooks figura neste atlas como empresa de produção/distribuição em obras como Seirei Gensouki: Spirit Chronicles.",
+   "de": "Melonbooks ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Seirei Gensouki: Spirit Chronicles aufgeführt.",
+   "it": "In questo atlante, Melonbooks figura nei crediti come società di produzione/distribuzione per opere come Seirei Gensouki: Spirit Chronicles."
+  },
+  "works": [
+   "w297"
+  ]
+ },
+ {
+  "id": "mercury-filmworks",
+  "key": "Mercury Filmworks",
+  "kind": "producer",
+  "founded": 1997,
+  "hq": null,
+  "name": {
+   "ja": "Mercury Filmworks",
+   "en": "Mercury Filmworks",
+   "ko": "Mercury Filmworks",
+   "es": "Mercury Filmworks",
+   "fr": "Mercury Filmworks",
+   "zh": "Mercury Filmworks",
+   "zht": "Mercury Filmworks",
+   "pt": "Mercury Filmworks",
+   "de": "Mercury Filmworks",
+   "it": "Mercury Filmworks"
+  },
+  "view": {
+   "ja": "Mercury Filmworksは、本図鑑では『悪魔バスター★スター・バタフライ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Mercury Filmworks is credited in this atlas as a production/distribution company on works such as Star vs. the Forces of Evil.",
+   "ko": "Mercury Filmworks은 본 도감에서 Star vs. the Forces of Evil 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Mercury Filmworks figura en este atlas como empresa de producción/distribución en obras como Star vs. the Forces of Evil.",
+   "fr": "Dans cet atlas, Mercury Filmworks figure au générique d'œuvres telles que Star vs. the Forces of Evil en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Mercury Filmworks被列为Star vs. the Forces of Evil等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Mercury Filmworks被列為Star vs. the Forces of Evil等作品的製作/發行公司。",
+   "pt": "Mercury Filmworks figura neste atlas como empresa de produção/distribuição em obras como Star vs. the Forces of Evil.",
+   "de": "Mercury Filmworks ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Star vs. the Forces of Evil aufgeführt.",
+   "it": "In questo atlante, Mercury Filmworks figura nei crediti come società di produzione/distribuzione per opere come Star vs. the Forces of Evil."
+  },
+  "works": [
+   "w163"
+  ]
+ },
+ {
+  "id": "metapigeon",
+  "key": "Metapigeon",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Metapigeon",
+   "en": "Metapigeon",
+   "ko": "Metapigeon",
+   "es": "Metapigeon",
+   "fr": "Metapigeon",
+   "zh": "Metapigeon",
+   "zht": "Metapigeon",
+   "pt": "Metapigeon",
+   "de": "Metapigeon",
+   "it": "Metapigeon"
+  },
+  "view": {
+   "ja": "Metapigeonは、本図鑑では『ヴォクス・マキナの伝説』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Metapigeon is credited in this atlas as a production/distribution company on works such as The Legend of Vox Machina.",
+   "ko": "Metapigeon은 본 도감에서 The Legend of Vox Machina 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Metapigeon figura en este atlas como empresa de producción/distribución en obras como The Legend of Vox Machina.",
+   "fr": "Dans cet atlas, Metapigeon figure au générique d'œuvres telles que The Legend of Vox Machina en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Metapigeon被列为The Legend of Vox Machina等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Metapigeon被列為The Legend of Vox Machina等作品的製作/發行公司。",
+   "pt": "Metapigeon figura neste atlas como empresa de produção/distribuição em obras como The Legend of Vox Machina.",
+   "de": "Metapigeon ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Legend of Vox Machina aufgeführt.",
+   "it": "In questo atlante, Metapigeon figura nei crediti come società di produzione/distribuzione per opere come The Legend of Vox Machina."
+  },
+  "works": [
+   "w328"
+  ]
+ },
+ {
+  "id": "mighty-media",
+  "key": "Mighty Media",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Mighty Media",
+   "en": "Mighty Media",
+   "ko": "Mighty Media",
+   "es": "Mighty Media",
+   "fr": "Mighty Media",
+   "zh": "Mighty Media",
+   "zht": "Mighty Media",
+   "pt": "Mighty Media",
+   "de": "Mighty Media",
+   "it": "Mighty Media"
+  },
+  "view": {
+   "ja": "Mighty Mediaは、本図鑑では『現実主義勇者の王国再建記』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Mighty Media is credited in this atlas as a production/distribution company on works such as How a Realist Hero Rebuilt the Kingdom.",
+   "ko": "Mighty Media는 본 도감에서 How a Realist Hero Rebuilt the Kingdom 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Mighty Media figura en este atlas como empresa de producción/distribución en obras como How a Realist Hero Rebuilt the Kingdom.",
+   "fr": "Dans cet atlas, Mighty Media figure au générique d'œuvres telles que How a Realist Hero Rebuilt the Kingdom en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Mighty Media被列为How a Realist Hero Rebuilt the Kingdom等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Mighty Media被列為How a Realist Hero Rebuilt the Kingdom等作品的製作/發行公司。",
+   "pt": "Mighty Media figura neste atlas como empresa de produção/distribuição em obras como How a Realist Hero Rebuilt the Kingdom.",
+   "de": "Mighty Media ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie How a Realist Hero Rebuilt the Kingdom aufgeführt.",
+   "it": "In questo atlante, Mighty Media figura nei crediti come società di produzione/distribuzione per opere come How a Realist Hero Rebuilt the Kingdom."
+  },
+  "works": [
+   "w285"
+  ]
+ },
+ {
+  "id": "millarworld",
+  "key": "Millarworld",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Millarworld",
+   "en": "Millarworld",
+   "ko": "Millarworld",
+   "es": "Millarworld",
+   "fr": "Millarworld",
+   "zh": "Millarworld",
+   "zht": "Millarworld",
+   "pt": "Millarworld",
+   "de": "Millarworld",
+   "it": "Millarworld"
+  },
+  "view": {
+   "ja": "Millarworldは、本図鑑では『スーパー・クルックス』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Millarworld is credited in this atlas as a production/distribution company on works such as Super Crooks.",
+   "ko": "Millarworld은 본 도감에서 Super Crooks 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Millarworld figura en este atlas como empresa de producción/distribución en obras como Super Crooks.",
+   "fr": "Dans cet atlas, Millarworld figure au générique d'œuvres telles que Super Crooks en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Millarworld被列为Super Crooks等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Millarworld被列為Super Crooks等作品的製作/發行公司。",
+   "pt": "Millarworld figura neste atlas como empresa de produção/distribuição em obras como Super Crooks.",
+   "de": "Millarworld ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Super Crooks aufgeführt.",
+   "it": "In questo atlante, Millarworld figura nei crediti come società di produzione/distribuzione per opere come Super Crooks."
+  },
+  "works": [
+   "w305"
+  ]
+ },
+ {
+  "id": "movie-walker",
+  "key": "Movie Walker",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Movie Walker",
+   "en": "Movie Walker",
+   "ko": "Movie Walker",
+   "es": "Movie Walker",
+   "fr": "Movie Walker",
+   "zh": "Movie Walker",
+   "zht": "Movie Walker",
+   "pt": "Movie Walker",
+   "de": "Movie Walker",
+   "it": "Movie Walker"
+  },
+  "view": {
+   "ja": "Movie Walkerは、本図鑑では『ジョゼと虎と魚たち』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Movie Walker is credited in this atlas as a production/distribution company on works such as Josee, the Tiger and the Fish.",
+   "ko": "Movie Walker은 본 도감에서 Josee, the Tiger and the Fish 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Movie Walker figura en este atlas como empresa de producción/distribución en obras como Josee, the Tiger and the Fish.",
+   "fr": "Dans cet atlas, Movie Walker figure au générique d'œuvres telles que Josee, the Tiger and the Fish en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Movie Walker被列为Josee, the Tiger and the Fish等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Movie Walker被列為Josee, the Tiger and the Fish等作品的製作/發行公司。",
+   "pt": "Movie Walker figura neste atlas como empresa de produção/distribuição em obras como Josee, the Tiger and the Fish.",
+   "de": "Movie Walker ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Josee, the Tiger and the Fish aufgeführt.",
+   "it": "In questo atlante, Movie Walker figura nei crediti come società di produzione/distribuzione per opere come Josee, the Tiger and the Fish."
+  },
+  "works": [
+   "w274"
+  ]
+ },
+ {
+  "id": "myrica-music",
+  "key": "Myrica Music",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Myrica Music",
+   "en": "Myrica Music",
+   "ko": "Myrica Music",
+   "es": "Myrica Music",
+   "fr": "Myrica Music",
+   "zh": "Myrica Music",
+   "zht": "Myrica Music",
+   "pt": "Myrica Music",
+   "de": "Myrica Music",
+   "it": "Myrica Music"
+  },
+  "view": {
+   "ja": "本図鑑では『シャングリラ・フロンティア』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as Shangri-La Frontier.",
+   "ko": "이 도감에서는 Shangri-La Frontier 등의 작품에서 음악 레이블·음악 제작사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como sello musical / empresa de producción musical en obras como Shangri-La Frontier.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme label musical / société de production musicale pour des œuvres telles que Shangri-La Frontier.",
+   "zh": "在本图鉴中，它被列为 Shangri-La Frontier 等作品的音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它被列為 Shangri-La Frontier 等作品的音樂廠牌/音樂製作公司。",
+   "pt": "Neste atlas, ela é creditada como gravadora musical / empresa de produção musical em obras como Shangri-La Frontier.",
+   "de": "In diesem Atlas ist sie als Musiklabel / Musikproduktionsunternehmen für Werke wie Shangri-La Frontier aufgeführt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale per opere come Shangri-La Frontier."
+  },
+  "works": [
+   "w357"
+  ]
+ },
+ {
+  "id": "nut",
+  "key": "NUT",
+  "kind": "studio",
+  "founded": 2017,
+  "hq": null,
+  "name": {
+   "ja": "NUT",
+   "en": "NUT",
+   "ko": "NUT",
+   "es": "NUT",
+   "fr": "NUT",
+   "zh": "NUT",
+   "zht": "NUT",
+   "pt": "NUT",
+   "de": "NUT",
+   "it": "NUT"
+  },
+  "view": {
+   "ja": "2017年設立。『幼女戦記』の劇場版などを担い、少数精鋭の作風で知られる新進スタジオ。",
+   "en": "Founded in 2017, a rising small studio known for the Saga of Tanya the Evil film.",
+   "ko": "2017년에 설립된 신진 스튜디오로, Saga of Tanya the Evil 극장판 등을 담당했으며 소수 정예의 스타일로 알려져 있다.",
+   "es": "Fundado en 2017, un pequeño estudio emergente conocido por la película de Saga of Tanya the Evil.",
+   "fr": "Fondé en 2017, un petit studio émergent connu pour le film Saga of Tanya the Evil.",
+   "zh": "成立于2017年，是一家新兴的小型工作室，以 Saga of Tanya the Evil 剧场版而闻名。",
+   "zht": "成立於2017年，是一家新興的小型工作室，以 Saga of Tanya the Evil 劇場版而聞名。",
+   "pt": "Fundado em 2017, um pequeno estúdio em ascensão conhecido pelo filme de Saga of Tanya the Evil.",
+   "de": "2017 gegründet, ein aufstrebendes kleines Studio, bekannt für den Film zu Saga of Tanya the Evil.",
+   "it": "Fondato nel 2017, un piccolo studio emergente noto per il film di Saga of Tanya the Evil."
+  },
+  "works": [
+   "w162"
+  ]
+ },
+ {
+  "id": "naver-webtoon",
+  "key": "Naver Webtoon",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Naver Webtoon",
+   "en": "Naver Webtoon",
+   "ko": "Naver Webtoon",
+   "es": "Naver Webtoon",
+   "fr": "Naver Webtoon",
+   "zh": "Naver Webtoon",
+   "zht": "Naver Webtoon",
+   "pt": "Naver Webtoon",
+   "de": "Naver Webtoon",
+   "it": "Naver Webtoon"
+  },
+  "view": {
+   "ja": "本図鑑では『THE GOD OF HIGH SCHOOL ゴッド・オブ・ハイスクール』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as The God of High School.",
+   "ko": "이 도감에서는 The God of High School 등의 작품에서 출판사·원작 측 회사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como editorial / empresa del lado de la obra original en obras como The God of High School.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme éditeur / société du côté de l'œuvre originale pour des œuvres telles que The God of High School.",
+   "zh": "在本图鉴中，它被列为 The God of High School 等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，它被列為 The God of High School 等作品的出版社/原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como The God of High School.",
+   "de": "In diesem Atlas ist sie als Verlag / Unternehmen auf Seiten der Vorlage für Werke wie The God of High School aufgeführt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale per opere come The God of High School."
+  },
+  "works": [
+   "w270"
+  ]
+ },
+ {
+  "id": "netmarble",
+  "key": "Netmarble",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Netmarble",
+   "en": "Netmarble",
+   "ko": "Netmarble",
+   "es": "Netmarble",
+   "fr": "Netmarble",
+   "zh": "Netmarble",
+   "zht": "Netmarble",
+   "pt": "Netmarble",
+   "de": "Netmarble",
+   "it": "Netmarble"
+  },
+  "view": {
+   "ja": "Netmarbleは、本図鑑では『シャングリラ・フロンティア』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Netmarble is credited in this atlas as a production/distribution company on works such as Shangri-La Frontier.",
+   "ko": "Netmarble는 본 도감에서 Shangri-La Frontier 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Netmarble figura en este atlas como empresa de producción/distribución en obras como Shangri-La Frontier.",
+   "fr": "Dans cet atlas, Netmarble figure au générique d'œuvres telles que Shangri-La Frontier en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Netmarble被列为Shangri-La Frontier等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Netmarble被列為Shangri-La Frontier等作品的製作/發行公司。",
+   "pt": "Netmarble figura neste atlas como empresa de produção/distribuição em obras como Shangri-La Frontier.",
+   "de": "Netmarble ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Shangri-La Frontier aufgeführt.",
+   "it": "In questo atlante, Netmarble figura nei crediti come società di produzione/distribuzione per opere come Shangri-La Frontier."
+  },
+  "works": [
+   "w357"
+  ]
+ },
+ {
+  "id": "newgin",
+  "key": "NewGin",
+  "kind": "sponsor",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "NewGin",
+   "en": "NewGin",
+   "ko": "NewGin",
+   "es": "NewGin",
+   "fr": "NewGin",
+   "zh": "NewGin",
+   "zht": "NewGin",
+   "pt": "NewGin",
+   "de": "NewGin",
+   "it": "NewGin"
+  },
+  "view": {
+   "ja": "本図鑑では『陰の実力者になりたくて！』などの作品にスポンサー企業としてクレジットされている。",
+   "en": "In this atlas it is credited as a sponsor company on works such as The Eminence in Shadow.",
+   "ko": "이 도감에서는 The Eminence in Shadow 등의 작품에서 스폰서 기업으로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa patrocinadora en obras como The Eminence in Shadow.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société sponsor pour des œuvres telles que The Eminence in Shadow.",
+   "zh": "在本图鉴中，它被列为 The Eminence in Shadow 等作品的赞助企业。",
+   "zht": "在本圖鑑中，它被列為 The Eminence in Shadow 等作品的贊助企業。",
+   "pt": "Neste atlas, ela é creditada como empresa patrocinadora em obras como The Eminence in Shadow.",
+   "de": "In diesem Atlas ist sie als Sponsorunternehmen für Werke wie The Eminence in Shadow aufgeführt.",
+   "it": "In questo atlante è accreditata come società sponsor per opere come The Eminence in Shadow."
+  },
+  "works": [
+   "w318"
+  ]
+ },
+ {
+  "id": "nexus",
+  "key": "Nexus",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Nexus",
+   "en": "Nexus",
+   "ko": "Nexus",
+   "es": "Nexus",
+   "fr": "Nexus",
+   "zh": "Nexus",
+   "zht": "Nexus",
+   "pt": "Nexus",
+   "de": "Nexus",
+   "it": "Nexus"
+  },
+  "view": {
+   "ja": "本図鑑では『陰の実力者になりたくて！』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Eminence in Shadow.",
+   "ko": "이 도감에서는 The Eminence in Shadow 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como The Eminence in Shadow.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que The Eminence in Shadow.",
+   "zh": "在本图鉴中，它被列为 The Eminence in Shadow 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 The Eminence in Shadow 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como The Eminence in Shadow.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie The Eminence in Shadow aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come The Eminence in Shadow."
+  },
+  "works": [
+   "w318"
+  ]
+ },
+ {
+  "id": "nippon-television-music-corporation",
+  "key": "Nippon Television Music Corporation",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Nippon Television Music Corporation",
+   "en": "Nippon Television Music Corporation",
+   "ko": "Nippon Television Music Corporation",
+   "es": "Nippon Television Music Corporation",
+   "fr": "Nippon Television Music Corporation",
+   "zh": "Nippon Television Music Corporation",
+   "zht": "Nippon Television Music Corporation",
+   "pt": "Nippon Television Music Corporation",
+   "de": "Nippon Television Music Corporation",
+   "it": "Nippon Television Music Corporation"
+  },
+  "view": {
+   "ja": "本図鑑では『自動販売機に生まれ変わった俺は迷宮を彷徨う』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "ko": "이 도감에서는 Reborn as a Vending Machine, I Now Wander the Dungeon 등의 작품에서 음악 레이블·음악 제작사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como sello musical / empresa de producción musical en obras como Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme label musical / société de production musicale pour des œuvres telles que Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "zh": "在本图鉴中，它被列为 Reborn as a Vending Machine, I Now Wander the Dungeon 等作品的音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它被列為 Reborn as a Vending Machine, I Now Wander the Dungeon 等作品的音樂廠牌/音樂製作公司。",
+   "pt": "Neste atlas, ela é creditada como gravadora musical / empresa de produção musical em obras como Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "de": "In diesem Atlas ist sie als Musiklabel / Musikproduktionsunternehmen für Werke wie Reborn as a Vending Machine, I Now Wander the Dungeon aufgeführt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale per opere come Reborn as a Vending Machine, I Now Wander the Dungeon."
+  },
+  "works": [
+   "w360"
+  ]
+ },
+ {
+  "id": "office-dci",
+  "key": "Office DCI",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Office DCI",
+   "en": "Office DCI",
+   "ko": "Office DCI",
+   "es": "Office DCI",
+   "fr": "Office DCI",
+   "zh": "Office DCI",
+   "zht": "Office DCI",
+   "pt": "Office DCI",
+   "de": "Office DCI",
+   "it": "Office DCI"
+  },
+  "view": {
+   "ja": "本図鑑では『ワカコ酒』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Wakakozake.",
+   "ko": "이 도감에서는 Wakakozake 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Wakakozake.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Wakakozake.",
+   "zh": "在本图鉴中，它被列为 Wakakozake 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Wakakozake 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Wakakozake.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Wakakozake aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Wakakozake."
+  },
+  "works": [
+   "w172"
+  ]
+ },
+ {
+  "id": "original-film",
+  "key": "Original Film",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Original Film",
+   "en": "Original Film",
+   "ko": "Original Film",
+   "es": "Original Film",
+   "fr": "Original Film",
+   "zh": "Original Film",
+   "zht": "Original Film",
+   "pt": "Original Film",
+   "de": "Original Film",
+   "it": "Original Film"
+  },
+  "view": {
+   "ja": "Original Filmは、本図鑑では『ザ・ボーイズ ダイアボリカル』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Original Film is credited in this atlas as a production/distribution company on works such as The Boys Presents: Diabolical.",
+   "ko": "Original Film은 본 도감에서 The Boys Presents: Diabolical 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Original Film figura en este atlas como empresa de producción/distribución en obras como The Boys Presents: Diabolical.",
+   "fr": "Dans cet atlas, Original Film figure au générique d'œuvres telles que The Boys Presents: Diabolical en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Original Film被列为The Boys Presents: Diabolical等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Original Film被列為The Boys Presents: Diabolical等作品的製作/發行公司。",
+   "pt": "Original Film figura neste atlas como empresa de produção/distribuição em obras como The Boys Presents: Diabolical.",
+   "de": "Original Film ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Boys Presents: Diabolical aufgeführt.",
+   "it": "In questo atlante, Original Film figura nei crediti come società di produzione/distribuzione per opere come The Boys Presents: Diabolical."
+  },
+  "works": [
+   "w331"
+  ]
+ },
+ {
+  "id": "pflug",
+  "key": "PFLUG",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "PFLUG",
+   "en": "PFLUG",
+   "ko": "PFLUG",
+   "es": "PFLUG",
+   "fr": "PFLUG",
+   "zh": "PFLUG",
+   "zht": "PFLUG",
+   "pt": "PFLUG",
+   "de": "PFLUG",
+   "it": "PFLUG"
+  },
+  "view": {
+   "ja": "PFLUGは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "PFLUG is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "PFLUG은 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "PFLUG figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, PFLUG figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，PFLUG被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，PFLUG被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "PFLUG figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "PFLUG ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, PFLUG figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "pierrot-films",
+  "key": "PIERROT FILMS",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "PIERROT FILMS",
+   "en": "PIERROT FILMS",
+   "ko": "PIERROT FILMS",
+   "es": "PIERROT FILMS",
+   "fr": "PIERROT FILMS",
+   "zh": "PIERROT FILMS",
+   "zht": "PIERROT FILMS",
+   "pt": "PIERROT FILMS",
+   "de": "PIERROT FILMS",
+   "it": "PIERROT FILMS"
+  },
+  "view": {
+   "ja": "PIERROT FILMSは、本図鑑では『BLEACH』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "PIERROT FILMS is credited in this atlas as a production/distribution company on works such as Bleach.",
+   "ko": "PIERROT FILMS은 본 도감에서 Bleach 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "PIERROT FILMS figura en este atlas como empresa de producción/distribución en obras como Bleach.",
+   "fr": "Dans cet atlas, PIERROT FILMS figure au générique d'œuvres telles que Bleach en tant que société de production/distribution.",
+   "zh": "在本图鉴中，PIERROT FILMS被列为Bleach等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，PIERROT FILMS被列為Bleach等作品的製作/發行公司。",
+   "pt": "PIERROT FILMS figura neste atlas como empresa de produção/distribuição em obras como Bleach.",
+   "de": "PIERROT FILMS ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Bleach aufgeführt.",
+   "it": "In questo atlante, PIERROT FILMS figura nei crediti come società di produzione/distribuzione per opere come Bleach."
+  },
+  "works": [
+   "w119"
+  ]
+ },
+ {
+  "id": "pine-jam",
+  "key": "PINE JAM",
+  "kind": "producer",
+  "founded": 2015,
+  "hq": null,
+  "name": {
+   "ja": "PINE JAM",
+   "en": "PINE JAM",
+   "ko": "PINE JAM",
+   "es": "PINE JAM",
+   "fr": "PINE JAM",
+   "zh": "PINE JAM",
+   "zht": "PINE JAM",
+   "pt": "PINE JAM",
+   "de": "PINE JAM",
+   "it": "PINE JAM"
+  },
+  "view": {
+   "ja": "2015年設立のスタジオ。『ゲーマーズ！』『Do It Yourself!!』など、少人数の丁寧な制作で知られる。",
+   "en": "A studio founded in 2015, known for careful small-team productions such as Gamers! and Do It Yourself!!",
+   "ko": "2015년에 설립된 스튜디오. Gamers!와 Do It Yourself!! 등 소규모 팀의 정성스러운 제작으로 알려져 있다.",
+   "es": "Un estudio fundado en 2015, conocido por producciones cuidadosas de equipos pequeños como Gamers! y Do It Yourself!!",
+   "fr": "Un studio fondé en 2015, connu pour des productions soignées en petite équipe telles que Gamers! et Do It Yourself!!",
+   "zh": "成立于2015年的工作室，以 Gamers! 和 Do It Yourself!! 等小团队精心制作的作品而闻名。",
+   "zht": "成立於2015年的工作室，以 Gamers! 和 Do It Yourself!! 等小團隊精心製作的作品而聞名。",
+   "pt": "Um estúdio fundado em 2015, conhecido por produções cuidadosas de equipes pequenas como Gamers! e Do It Yourself!!",
+   "de": "Ein 2015 gegründetes Studio, bekannt für sorgfältige Produktionen in kleinen Teams wie Gamers! und Do It Yourself!!",
+   "it": "Uno studio fondato nel 2015, noto per produzioni curate realizzate da piccoli team come Gamers! e Do It Yourself!!"
+  },
+  "works": [
+   "w292"
+  ]
+ },
+ {
+  "id": "project-studio-q",
+  "key": "PROJECT STUDIO Q",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "PROJECT STUDIO Q",
+   "en": "PROJECT STUDIO Q",
+   "ko": "PROJECT STUDIO Q",
+   "es": "PROJECT STUDIO Q",
+   "fr": "PROJECT STUDIO Q",
+   "zh": "PROJECT STUDIO Q",
+   "zht": "PROJECT STUDIO Q",
+   "pt": "PROJECT STUDIO Q",
+   "de": "PROJECT STUDIO Q",
+   "it": "PROJECT STUDIO Q"
+  },
+  "view": {
+   "ja": "PROJECT STUDIO Qは、本図鑑では『スター・ウォーズ：ビジョンズ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "PROJECT STUDIO Q is credited in this atlas as a production/distribution company on works such as Star Wars: Visions.",
+   "ko": "PROJECT STUDIO Q은 본 도감에서 Star Wars: Visions 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "PROJECT STUDIO Q figura en este atlas como empresa de producción/distribución en obras como Star Wars: Visions.",
+   "fr": "Dans cet atlas, PROJECT STUDIO Q figure au générique d'œuvres telles que Star Wars: Visions en tant que société de production/distribution.",
+   "zh": "在本图鉴中，PROJECT STUDIO Q被列为Star Wars: Visions等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，PROJECT STUDIO Q被列為Star Wars: Visions等作品的製作/發行公司。",
+   "pt": "PROJECT STUDIO Q figura neste atlas como empresa de produção/distribuição em obras como Star Wars: Visions.",
+   "de": "PROJECT STUDIO Q ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Star Wars: Visions aufgeführt.",
+   "it": "In questo atlante, PROJECT STUDIO Q figura nei crediti come società di produzione/distribuzione per opere come Star Wars: Visions."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "procen-studio",
+  "key": "Procen Studio",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Procen Studio",
+   "en": "Procen Studio",
+   "ko": "Procen Studio",
+   "es": "Procen Studio",
+   "fr": "Procen Studio",
+   "zh": "Procen Studio",
+   "zht": "Procen Studio",
+   "pt": "Procen Studio",
+   "de": "Procen Studio",
+   "it": "Procen Studio"
+  },
+  "view": {
+   "ja": "本図鑑では『俺は星間国家の悪徳領主！』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as I'm the Evil Lord of an Intergalactic Empire!.",
+   "ko": "이 도감에서는 I'm the Evil Lord of an Intergalactic Empire! 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como I'm the Evil Lord of an Intergalactic Empire!.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que I'm the Evil Lord of an Intergalactic Empire!.",
+   "zh": "在本图鉴中，它被列为 I'm the Evil Lord of an Intergalactic Empire! 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 I'm the Evil Lord of an Intergalactic Empire! 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como I'm the Evil Lord of an Intergalactic Empire!.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie I'm the Evil Lord of an Intergalactic Empire! aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come I'm the Evil Lord of an Intergalactic Empire!."
+  },
+  "works": [
+   "w429"
+  ]
+ },
+ {
+  "id": "proximity-media",
+  "key": "Proximity Media",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Proximity Media",
+   "en": "Proximity Media",
+   "ko": "Proximity Media",
+   "es": "Proximity Media",
+   "fr": "Proximity Media",
+   "zh": "Proximity Media",
+   "zht": "Proximity Media",
+   "pt": "Proximity Media",
+   "de": "Proximity Media",
+   "it": "Proximity Media"
+  },
+  "view": {
+   "ja": "Proximity Mediaは、本図鑑では『アイズ・オブ・ワカンダ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Proximity Media is credited in this atlas as a production/distribution company on works such as Eyes of Wakanda.",
+   "ko": "Proximity Media는 본 도감에서 Eyes of Wakanda 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Proximity Media figura en este atlas como empresa de producción/distribución en obras como Eyes of Wakanda.",
+   "fr": "Dans cet atlas, Proximity Media figure au générique d'œuvres telles que Eyes of Wakanda en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Proximity Media被列为Eyes of Wakanda等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Proximity Media被列為Eyes of Wakanda等作品的製作/發行公司。",
+   "pt": "Proximity Media figura neste atlas como empresa de produção/distribuição em obras como Eyes of Wakanda.",
+   "de": "Proximity Media ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Eyes of Wakanda aufgeführt.",
+   "it": "In questo atlante, Proximity Media figura nei crediti come società di produzione/distribuzione per opere come Eyes of Wakanda."
+  },
+  "works": [
+   "w421"
+  ]
+ },
+ {
+  "id": "punkrobot",
+  "key": "Punkrobot",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Punkrobot",
+   "en": "Punkrobot",
+   "ko": "Punkrobot",
+   "es": "Punkrobot",
+   "fr": "Punkrobot",
+   "zh": "Punkrobot",
+   "zht": "Punkrobot",
+   "pt": "Punkrobot",
+   "de": "Punkrobot",
+   "it": "Punkrobot"
+  },
+  "view": {
+   "ja": "本図鑑では『スター・ウォーズ：ビジョンズ』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Star Wars: Visions.",
+   "ko": "이 도감에서는 Star Wars: Visions 등의 작품에서 애니메이션 제작사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como estudio de animación en obras como Star Wars: Visions.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme studio d'animation pour des œuvres telles que Star Wars: Visions.",
+   "zh": "在本图鉴中，它被列为 Star Wars: Visions 等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為 Star Wars: Visions 等作品的動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como Star Wars: Visions.",
+   "de": "In diesem Atlas ist sie als Animationsstudio für Werke wie Star Wars: Visions aufgeführt.",
+   "it": "In questo atlante è accreditata come studio di animazione per opere come Star Wars: Visions."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "quad",
+  "key": "Quad",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Quad",
+   "en": "Quad",
+   "ko": "Quad",
+   "es": "Quad",
+   "fr": "Quad",
+   "zh": "Quad",
+   "zht": "Quad",
+   "pt": "Quad",
+   "de": "Quad",
+   "it": "Quad"
+  },
+  "view": {
+   "ja": "本図鑑では『俺は星間国家の悪徳領主！』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as I'm the Evil Lord of an Intergalactic Empire!.",
+   "ko": "이 도감에서는 I'm the Evil Lord of an Intergalactic Empire! 등의 작품에서 애니메이션 제작사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como estudio de animación en obras como I'm the Evil Lord of an Intergalactic Empire!.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme studio d'animation pour des œuvres telles que I'm the Evil Lord of an Intergalactic Empire!.",
+   "zh": "在本图鉴中，它被列为 I'm the Evil Lord of an Intergalactic Empire! 等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為 I'm the Evil Lord of an Intergalactic Empire! 等作品的動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como I'm the Evil Lord of an Intergalactic Empire!.",
+   "de": "In diesem Atlas ist sie als Animationsstudio für Werke wie I'm the Evil Lord of an Intergalactic Empire! aufgeführt.",
+   "it": "In questo atlante è accreditata come studio di animazione per opere come I'm the Evil Lord of an Intergalactic Empire!."
+  },
+  "works": [
+   "w429"
+  ]
+ },
+ {
+  "id": "quaras",
+  "key": "Quaras",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Quaras",
+   "en": "Quaras",
+   "ko": "Quaras",
+   "es": "Quaras",
+   "fr": "Quaras",
+   "zh": "Quaras",
+   "zht": "Quaras",
+   "pt": "Quaras",
+   "de": "Quaras",
+   "it": "Quaras"
+  },
+  "view": {
+   "ja": "本図鑑では『かげきしょうじょ‼』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Kageki Shojo!!.",
+   "ko": "이 도감에서는 Kageki Shojo!! 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Kageki Shojo!!.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Kageki Shojo!!.",
+   "zh": "在本图鉴中，它被列为 Kageki Shojo!! 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Kageki Shojo!! 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Kageki Shojo!!.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Kageki Shojo!! aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Kageki Shojo!!."
+  },
+  "works": [
+   "w292"
+  ]
+ },
+ {
+  "id": "qubic-pictures",
+  "key": "Qubic Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Qubic Pictures",
+   "en": "Qubic Pictures",
+   "ko": "Qubic Pictures",
+   "es": "Qubic Pictures",
+   "fr": "Qubic Pictures",
+   "zh": "Qubic Pictures",
+   "zht": "Qubic Pictures",
+   "pt": "Qubic Pictures",
+   "de": "Qubic Pictures",
+   "it": "Qubic Pictures"
+  },
+  "view": {
+   "ja": "Qubic Picturesは、本図鑑では『エデン』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Qubic Pictures is credited in this atlas as a production/distribution company on works such as Eden.",
+   "ko": "Qubic Pictures은 본 도감에서 Eden 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Qubic Pictures figura en este atlas como empresa de producción/distribución en obras como Eden.",
+   "fr": "Dans cet atlas, Qubic Pictures figure au générique d'œuvres telles que Eden en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Qubic Pictures被列为Eden等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Qubic Pictures被列為Eden等作品的製作/發行公司。",
+   "pt": "Qubic Pictures figura neste atlas como empresa de produção/distribuição em obras como Eden.",
+   "de": "Qubic Pictures ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Eden aufgeführt.",
+   "it": "In questo atlante, Qubic Pictures figura nei crediti come società di produzione/distribuzione per opere come Eden."
+  },
+  "works": [
+   "w279"
+  ]
+ },
+ {
+  "id": "quebico",
+  "key": "Quebico",
+  "kind": "studio",
+  "founded": 2017,
+  "hq": null,
+  "name": {
+   "ja": "Quebico",
+   "en": "Quebico",
+   "ko": "Quebico",
+   "es": "Quebico",
+   "fr": "Quebico",
+   "zh": "Quebico",
+   "zht": "Quebico",
+   "pt": "Quebico",
+   "de": "Quebico",
+   "it": "Quebico"
+  },
+  "view": {
+   "ja": "本図鑑では『バイオハザード: インフィニット ダークネス』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as RESIDENT EVIL: Infinite Darkness.",
+   "ko": "이 도감에서는 RESIDENT EVIL: Infinite Darkness 등의 작품에서 애니메이션 제작사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como estudio de animación en obras como RESIDENT EVIL: Infinite Darkness.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme studio d'animation pour des œuvres telles que RESIDENT EVIL: Infinite Darkness.",
+   "zh": "在本图鉴中，它被列为 RESIDENT EVIL: Infinite Darkness 等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為 RESIDENT EVIL: Infinite Darkness 等作品的動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como RESIDENT EVIL: Infinite Darkness.",
+   "de": "In diesem Atlas ist sie als Animationsstudio für Werke wie RESIDENT EVIL: Infinite Darkness aufgeführt.",
+   "it": "In questo atlante è accreditata come studio di animazione per opere come RESIDENT EVIL: Infinite Darkness."
+  },
+  "works": [
+   "w290"
+  ]
+ },
+ {
+  "id": "revoroot",
+  "key": "REVOROOT",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "REVOROOT",
+   "en": "REVOROOT",
+   "ko": "REVOROOT",
+   "es": "REVOROOT",
+   "fr": "REVOROOT",
+   "zh": "REVOROOT",
+   "zht": "REVOROOT",
+   "pt": "REVOROOT",
+   "de": "REVOROOT",
+   "it": "REVOROOT"
+  },
+  "view": {
+   "ja": "本図鑑では『スライム倒して300年、知らないうちにレベルMAXになってました』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "ko": "이 도감에서는 I've Been Killing Slimes for 300 Years and Maxed Out My Level 등의 작품에서 애니메이션 제작사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como estudio de animación en obras como I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme studio d'animation pour des œuvres telles que I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "zh": "在本图鉴中，它被列为 I've Been Killing Slimes for 300 Years and Maxed Out My Level 等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為 I've Been Killing Slimes for 300 Years and Maxed Out My Level 等作品的動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como I've Been Killing Slimes for 300 Years and Maxed Out My Level.",
+   "de": "In diesem Atlas ist sie als Animationsstudio für Werke wie I've Been Killing Slimes for 300 Years and Maxed Out My Level aufgeführt.",
+   "it": "In questo atlante è accreditata come studio di animazione per opere come I've Been Killing Slimes for 300 Years and Maxed Out My Level."
+  },
+  "works": [
+   "w283"
+  ]
+ },
+ {
+  "id": "rkb-mainichi-broadcasting-corporation",
+  "key": "RKB Mainichi Broadcasting Corporation",
+  "kind": "broadcaster",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "RKB Mainichi Broadcasting Corporation",
+   "en": "RKB Mainichi Broadcasting Corporation",
+   "ko": "RKB Mainichi Broadcasting Corporation",
+   "es": "RKB Mainichi Broadcasting Corporation",
+   "fr": "RKB Mainichi Broadcasting Corporation",
+   "zh": "RKB Mainichi Broadcasting Corporation",
+   "zht": "RKB Mainichi Broadcasting Corporation",
+   "pt": "RKB Mainichi Broadcasting Corporation",
+   "de": "RKB Mainichi Broadcasting Corporation",
+   "it": "RKB Mainichi Broadcasting Corporation"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王様、リトライ!』などの作品に放送局としてクレジットされている。",
+   "en": "In this atlas it is credited as a broadcaster on works such as Demon Lord, Retry!.",
+   "ko": "이 도감에서는 Demon Lord, Retry! 등의 작품에서 방송사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como cadena de televisión en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme diffuseur pour des œuvres telles que Demon Lord, Retry!.",
+   "zh": "在本图鉴中，它被列为 Demon Lord, Retry! 等作品的电视台。",
+   "zht": "在本圖鑑中，它被列為 Demon Lord, Retry! 等作品的電視台。",
+   "pt": "Neste atlas, ela é creditada como emissora em obras como Demon Lord, Retry!.",
+   "de": "In diesem Atlas ist sie als Fernsehsender für Werke wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante è accreditata come emittente televisiva per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "rabbit-gate",
+  "key": "Rabbit Gate",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Rabbit Gate",
+   "en": "Rabbit Gate",
+   "ko": "Rabbit Gate",
+   "es": "Rabbit Gate",
+   "fr": "Rabbit Gate",
+   "zh": "Rabbit Gate",
+   "zht": "Rabbit Gate",
+   "pt": "Rabbit Gate",
+   "de": "Rabbit Gate",
+   "it": "Rabbit Gate"
+  },
+  "view": {
+   "ja": "本図鑑では『しょうたいむ！〜歌のお姉さんだってしたい〜』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Show Time!.",
+   "ko": "이 도감에서는 Show Time! 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Show Time!.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Show Time!.",
+   "zh": "在本图鉴中，它被列为 Show Time! 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Show Time! 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Show Time!.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Show Time! aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Show Time!."
+  },
+  "works": [
+   "w307"
+  ]
+ },
+ {
+  "id": "rising-force",
+  "key": "Rising Force",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Rising Force",
+   "en": "Rising Force",
+   "ko": "Rising Force",
+   "es": "Rising Force",
+   "fr": "Rising Force",
+   "zh": "Rising Force",
+   "zht": "Rising Force",
+   "pt": "Rising Force",
+   "de": "Rising Force",
+   "it": "Rising Force"
+  },
+  "view": {
+   "ja": "本図鑑では『のうりん』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as No-Rin.",
+   "ko": "이 도감에서는 No-Rin 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como No-Rin.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que No-Rin.",
+   "zh": "在本图鉴中，它被列为 No-Rin 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 No-Rin 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como No-Rin.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie No-Rin aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come No-Rin."
+  },
+  "works": [
+   "w148"
+  ]
+ },
+ {
+  "id": "rudel",
+  "key": "Rudel",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Rudel",
+   "en": "Rudel",
+   "ko": "Rudel",
+   "es": "Rudel",
+   "fr": "Rudel",
+   "zh": "Rudel",
+   "zht": "Rudel",
+   "pt": "Rudel",
+   "de": "Rudel",
+   "it": "Rudel"
+  },
+  "view": {
+   "ja": "本図鑑では『ヤニねこ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Chainsmoker Cat.",
+   "ko": "이 도감에서는 Chainsmoker Cat 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Chainsmoker Cat.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Chainsmoker Cat.",
+   "zh": "在本图鉴中，它被列为 Chainsmoker Cat 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Chainsmoker Cat 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Chainsmoker Cat.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Chainsmoker Cat aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Chainsmoker Cat."
+  },
+  "works": [
+   "w442"
+  ]
+ },
+ {
+  "id": "safehouse",
+  "key": "SAFEHOUSE",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "SAFEHOUSE",
+   "en": "SAFEHOUSE",
+   "ko": "SAFEHOUSE",
+   "es": "SAFEHOUSE",
+   "fr": "SAFEHOUSE",
+   "zh": "SAFEHOUSE",
+   "zht": "SAFEHOUSE",
+   "pt": "SAFEHOUSE",
+   "de": "SAFEHOUSE",
+   "it": "SAFEHOUSE"
+  },
+  "view": {
+   "ja": "本図鑑では『機動戦士ガンダム 復讐のレクイエム』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Gundam: Requiem for Vengeance.",
+   "ko": "이 도감에서는 Gundam: Requiem for Vengeance 등의 작품에서 애니메이션 제작사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como estudio de animación en obras como Gundam: Requiem for Vengeance.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme studio d'animation pour des œuvres telles que Gundam: Requiem for Vengeance.",
+   "zh": "在本图鉴中，它被列为 Gundam: Requiem for Vengeance 等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為 Gundam: Requiem for Vengeance 等作品的動畫製作公司。",
+   "pt": "Neste atlas, ela é creditada como estúdio de animação em obras como Gundam: Requiem for Vengeance.",
+   "de": "In diesem Atlas ist sie als Animationsstudio für Werke wie Gundam: Requiem for Vengeance aufgeführt.",
+   "it": "In questo atlante è accreditata come studio di animazione per opere come Gundam: Requiem for Vengeance."
+  },
+  "works": [
+   "w392"
+  ]
+ },
+ {
+  "id": "sand-b",
+  "key": "SAND B",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "SAND B",
+   "en": "SAND B",
+   "ko": "SAND B",
+   "es": "SAND B",
+   "fr": "SAND B",
+   "zh": "SAND B",
+   "zht": "SAND B",
+   "pt": "SAND B",
+   "de": "SAND B",
+   "it": "SAND B"
+  },
+  "view": {
+   "ja": "本図鑑では『冰剣の魔術師が世界を統べる』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The Iceblade Sorcerer Shall Rule the World.",
+   "ko": "이 도감에서는 The Iceblade Sorcerer Shall Rule the World 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como The Iceblade Sorcerer Shall Rule the World.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que The Iceblade Sorcerer Shall Rule the World.",
+   "zh": "在本图鉴中，它被列为 The Iceblade Sorcerer Shall Rule the World 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 The Iceblade Sorcerer Shall Rule the World 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como The Iceblade Sorcerer Shall Rule the World.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie The Iceblade Sorcerer Shall Rule the World aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come The Iceblade Sorcerer Shall Rule the World."
+  },
+  "works": [
+   "w354"
+  ]
+ },
+ {
+  "id": "sankyo",
+  "key": "SANKYO",
+  "kind": "sponsor",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "SANKYO",
+   "en": "SANKYO",
+   "ko": "SANKYO",
+   "es": "SANKYO",
+   "fr": "SANKYO",
+   "zh": "SANKYO",
+   "zht": "SANKYO",
+   "pt": "SANKYO",
+   "de": "SANKYO",
+   "it": "SANKYO"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王城でおやすみ』などの作品にスポンサー企業としてクレジットされている。",
+   "en": "In this atlas it is credited as a sponsor company on works such as Sleepy Princess in the Demon Castle.",
+   "ko": "이 도감에서는 Sleepy Princess in the Demon Castle 등의 작품에서 스폰서 기업으로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa patrocinadora en obras como Sleepy Princess in the Demon Castle.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société sponsor pour des œuvres telles que Sleepy Princess in the Demon Castle.",
+   "zh": "在本图鉴中，它被列为 Sleepy Princess in the Demon Castle 等作品的赞助企业。",
+   "zht": "在本圖鑑中，它被列為 Sleepy Princess in the Demon Castle 等作品的贊助企業。",
+   "pt": "Neste atlas, ela é creditada como empresa patrocinadora em obras como Sleepy Princess in the Demon Castle.",
+   "de": "In diesem Atlas ist sie als Sponsorunternehmen für Werke wie Sleepy Princess in the Demon Castle aufgeführt.",
+   "it": "In questo atlante è accreditata come società sponsor per opere come Sleepy Princess in the Demon Castle."
+  },
+  "works": [
+   "w268"
+  ]
+ },
+ {
+  "id": "sega",
+  "key": "SEGA",
+  "kind": "producer",
+  "founded": 1960,
+  "hq": null,
+  "name": {
+   "ja": "SEGA",
+   "en": "SEGA",
+   "ko": "SEGA",
+   "es": "SEGA",
+   "fr": "SEGA",
+   "zh": "SEGA",
+   "zht": "SEGA",
+   "pt": "SEGA",
+   "de": "SEGA",
+   "it": "SEGA"
+  },
+  "view": {
+   "ja": "ゲームメーカーであり、『ソニック』などの自社キャラクターのアニメ展開にも関わる。",
+   "en": "A game maker involved in animating its own characters such as Sonic.",
+   "ko": "게임 제작사로, Sonic 등 자사 캐릭터의 애니메이션 전개에도 관여한다.",
+   "es": "Un fabricante de videojuegos que también participa en la animación de sus propios personajes, como Sonic.",
+   "fr": "Un fabricant de jeux vidéo également impliqué dans l'animation de ses propres personnages, tels que Sonic.",
+   "zh": "一家游戏厂商，也参与 Sonic 等自家角色的动画化。",
+   "zht": "一家遊戲廠商，也參與 Sonic 等自家角色的動畫化。",
+   "pt": "Uma fabricante de jogos que também participa da animação de seus próprios personagens, como Sonic.",
+   "de": "Ein Spielehersteller, der auch an der Animation seiner eigenen Figuren wie Sonic beteiligt ist.",
+   "it": "Un produttore di videogiochi coinvolto anche nell'animazione dei propri personaggi, come Sonic."
+  },
+  "works": [
+   "w112"
+  ]
+ },
+ {
+  "id": "sky-perfect-pictures",
+  "key": "SKY Perfect Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "SKY Perfect Pictures",
+   "en": "SKY Perfect Pictures",
+   "ko": "SKY Perfect Pictures",
+   "es": "SKY Perfect Pictures",
+   "fr": "SKY Perfect Pictures",
+   "zh": "SKY Perfect Pictures",
+   "zht": "SKY Perfect Pictures",
+   "pt": "SKY Perfect Pictures",
+   "de": "SKY Perfect Pictures",
+   "it": "SKY Perfect Pictures"
+  },
+  "view": {
+   "ja": "SKY Perfect Picturesは、本図鑑では『フェルマーの料理』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "SKY Perfect Pictures is credited in this atlas as a production/distribution company on works such as Fermat Kitchen.",
+   "ko": "SKY Perfect Pictures은 본 도감에서 Fermat Kitchen 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "SKY Perfect Pictures figura en este atlas como empresa de producción/distribución en obras como Fermat Kitchen.",
+   "fr": "Dans cet atlas, SKY Perfect Pictures figure au générique d'œuvres telles que Fermat Kitchen en tant que société de production/distribution.",
+   "zh": "在本图鉴中，SKY Perfect Pictures被列为Fermat Kitchen等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，SKY Perfect Pictures被列為Fermat Kitchen等作品的製作/發行公司。",
+   "pt": "SKY Perfect Pictures figura neste atlas como empresa de produção/distribuição em obras como Fermat Kitchen.",
+   "de": "SKY Perfect Pictures ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Fermat Kitchen aufgeführt.",
+   "it": "In questo atlante, SKY Perfect Pictures figura nei crediti come società di produzione/distribuzione per opere come Fermat Kitchen."
+  },
+  "works": [
+   "w435"
+  ]
+ },
+ {
+  "id": "studio-massket",
+  "key": "STUDIO MASSKET",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "STUDIO MASSKET",
+   "en": "STUDIO MASSKET",
+   "ko": "STUDIO MASSKET",
+   "es": "STUDIO MASSKET",
+   "fr": "STUDIO MASSKET",
+   "zh": "STUDIO MASSKET",
+   "zht": "STUDIO MASSKET",
+   "pt": "STUDIO MASSKET",
+   "de": "STUDIO MASSKET",
+   "it": "STUDIO MASSKET"
+  },
+  "view": {
+   "ja": "本図鑑では『不滅のあなたへ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as To Your Eternity.",
+   "ko": "이 도감에서는 To Your Eternity 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como To Your Eternity.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que To Your Eternity.",
+   "zh": "在本图鉴中，它被列为 To Your Eternity 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 To Your Eternity 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como To Your Eternity.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie To Your Eternity aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come To Your Eternity."
+  },
+  "works": [
+   "w282"
+  ]
+ },
+ {
+  "id": "supa-love",
+  "key": "SUPA LOVE",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "SUPA LOVE",
+   "en": "SUPA LOVE",
+   "ko": "SUPA LOVE",
+   "es": "SUPA LOVE",
+   "fr": "SUPA LOVE",
+   "zh": "SUPA LOVE",
+   "zht": "SUPA LOVE",
+   "pt": "SUPA LOVE",
+   "de": "SUPA LOVE",
+   "it": "SUPA LOVE"
+  },
+  "view": {
+   "ja": "SUPA LOVEは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "SUPA LOVE is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "SUPA LOVE는 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "SUPA LOVE figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, SUPA LOVE figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，SUPA LOVE被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，SUPA LOVE被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "SUPA LOVE figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "SUPA LOVE ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, SUPA LOVE figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "scarlett",
+  "key": "Scarlett",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Scarlett",
+   "en": "Scarlett",
+   "ko": "Scarlett",
+   "es": "Scarlett",
+   "fr": "Scarlett",
+   "zh": "Scarlett",
+   "zht": "Scarlett",
+   "pt": "Scarlett",
+   "de": "Scarlett",
+   "it": "Scarlett"
+  },
+  "view": {
+   "ja": "本図鑑では『魔王城でおやすみ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Sleepy Princess in the Demon Castle.",
+   "ko": "이 도감에서는 Sleepy Princess in the Demon Castle 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Sleepy Princess in the Demon Castle.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Sleepy Princess in the Demon Castle.",
+   "zh": "在本图鉴中，它被列为 Sleepy Princess in the Demon Castle 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Sleepy Princess in the Demon Castle 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Sleepy Princess in the Demon Castle.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Sleepy Princess in the Demon Castle aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Sleepy Princess in the Demon Castle."
+  },
+  "works": [
+   "w268"
+  ]
+ },
+ {
+  "id": "sentai-filmworks",
+  "key": "Sentai Filmworks",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Sentai Filmworks",
+   "en": "Sentai Filmworks",
+   "ko": "Sentai Filmworks",
+   "es": "Sentai Filmworks",
+   "fr": "Sentai Filmworks",
+   "zh": "Sentai Filmworks",
+   "zht": "Sentai Filmworks",
+   "pt": "Sentai Filmworks",
+   "de": "Sentai Filmworks",
+   "it": "Sentai Filmworks"
+  },
+  "view": {
+   "ja": "Sentai Filmworksは、本図鑑では『リィンカーネーションの花弁』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Sentai Filmworks is credited in this atlas as a production/distribution company on works such as Petals of Reincarnation.",
+   "ko": "Sentai Filmworks은 본 도감에서 Petals of Reincarnation 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Sentai Filmworks figura en este atlas como empresa de producción/distribución en obras como Petals of Reincarnation.",
+   "fr": "Dans cet atlas, Sentai Filmworks figure au générique d'œuvres telles que Petals of Reincarnation en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Sentai Filmworks被列为Petals of Reincarnation等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Sentai Filmworks被列為Petals of Reincarnation等作品的製作/發行公司。",
+   "pt": "Sentai Filmworks figura neste atlas como empresa de produção/distribuição em obras como Petals of Reincarnation.",
+   "de": "Sentai Filmworks ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Petals of Reincarnation aufgeführt.",
+   "it": "In questo atlante, Sentai Filmworks figura nei crediti come società di produzione/distribuzione per opere come Petals of Reincarnation."
+  },
+  "works": [
+   "w439"
+  ]
+ },
+ {
+  "id": "seva",
+  "key": "Seva",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Seva",
+   "en": "Seva",
+   "ko": "Seva",
+   "es": "Seva",
+   "fr": "Seva",
+   "zh": "Seva",
+   "zht": "Seva",
+   "pt": "Seva",
+   "de": "Seva",
+   "it": "Seva"
+  },
+  "view": {
+   "ja": "本図鑑では『モンスター娘のいる日常』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Monster Musume: Everyday Life with Monster Girls.",
+   "ko": "이 도감에서는 Monster Musume: Everyday Life with Monster Girls 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Monster Musume: Everyday Life with Monster Girls.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Monster Musume: Everyday Life with Monster Girls.",
+   "zh": "在本图鉴中，它被列为 Monster Musume: Everyday Life with Monster Girls 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Monster Musume: Everyday Life with Monster Girls 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Monster Musume: Everyday Life with Monster Girls.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Monster Musume: Everyday Life with Monster Girls aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Monster Musume: Everyday Life with Monster Girls."
+  },
+  "works": [
+   "w168"
+  ]
+ },
+ {
+  "id": "shonen-gahosha",
+  "key": "Shonen Gahosha",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Shonen Gahosha",
+   "en": "Shonen Gahosha",
+   "ko": "Shonen Gahosha",
+   "es": "Shonen Gahosha",
+   "fr": "Shonen Gahosha",
+   "zh": "Shonen Gahosha",
+   "zht": "Shonen Gahosha",
+   "pt": "Shonen Gahosha",
+   "de": "Shonen Gahosha",
+   "it": "Shonen Gahosha"
+  },
+  "view": {
+   "ja": "本図鑑では『悪役令嬢転生おじさん』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "ko": "이 도감에서는 From Bureaucrat to Villainess: Dad's Been Reincarnated! 등의 작품에서 출판사·원작 측 회사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como editorial / empresa del lado de la obra original en obras como From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme éditeur / société du côté de l'œuvre originale pour des œuvres telles que From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "zh": "在本图鉴中，它被列为 From Bureaucrat to Villainess: Dad's Been Reincarnated! 等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，它被列為 From Bureaucrat to Villainess: Dad's Been Reincarnated! 等作品的出版社/原作方公司。",
+   "pt": "Neste atlas, ela é creditada como editora / empresa do lado da obra original em obras como From Bureaucrat to Villainess: Dad's Been Reincarnated!.",
+   "de": "In diesem Atlas ist sie als Verlag / Unternehmen auf Seiten der Vorlage für Werke wie From Bureaucrat to Villainess: Dad's Been Reincarnated! aufgeführt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale per opere come From Bureaucrat to Villainess: Dad's Been Reincarnated!."
+  },
+  "works": [
+   "w423"
+  ]
+ },
+ {
+  "id": "skybound-animation",
+  "key": "Skybound Animation",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Skybound Animation",
+   "en": "Skybound Animation",
+   "ko": "Skybound Animation",
+   "es": "Skybound Animation",
+   "fr": "Skybound Animation",
+   "zh": "Skybound Animation",
+   "zht": "Skybound Animation",
+   "pt": "Skybound Animation",
+   "de": "Skybound Animation",
+   "it": "Skybound Animation"
+  },
+  "view": {
+   "ja": "Skybound Animationは、本図鑑では『インビンシブル ～無敵のヒーロー～』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Skybound Animation is credited in this atlas as a production/distribution company on works such as INVINCIBLE.",
+   "ko": "Skybound Animation은 본 도감에서 INVINCIBLE 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Skybound Animation figura en este atlas como empresa de producción/distribución en obras como INVINCIBLE.",
+   "fr": "Dans cet atlas, Skybound Animation figure au générique d'œuvres telles que INVINCIBLE en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Skybound Animation被列为INVINCIBLE等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Skybound Animation被列為INVINCIBLE等作品的製作/發行公司。",
+   "pt": "Skybound Animation figura neste atlas como empresa de produção/distribuição em obras como INVINCIBLE.",
+   "de": "Skybound Animation ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie INVINCIBLE aufgeführt.",
+   "it": "In questo atlante, Skybound Animation figura nei crediti come società di produzione/distribuzione per opere come INVINCIBLE."
+  },
+  "works": [
+   "w280"
+  ]
+ },
+ {
+  "id": "skybound-entertainment",
+  "key": "Skybound Entertainment",
+  "kind": "producer",
+  "founded": 2010,
+  "hq": null,
+  "name": {
+   "ja": "Skybound Entertainment",
+   "en": "Skybound Entertainment",
+   "ko": "Skybound Entertainment",
+   "es": "Skybound Entertainment",
+   "fr": "Skybound Entertainment",
+   "zh": "Skybound Entertainment",
+   "zht": "Skybound Entertainment",
+   "pt": "Skybound Entertainment",
+   "de": "Skybound Entertainment",
+   "it": "Skybound Entertainment"
+  },
+  "view": {
+   "ja": "『インビンシブル』の原作者ロバート・カークマンが率いる製作会社。コミック原作の映像化を自社で担う体制の代表例。",
+   "en": "The production company led by Invincible creator Robert Kirkman — a representative case of a comics publisher adapting its own works in-house.",
+   "ko": "Invincible의 창작자 Robert Kirkman이 이끄는 제작사. 코믹스 출판사가 자사 작품을 직접 영상화하는 체제의 대표적인 사례이다.",
+   "es": "La productora dirigida por Robert Kirkman, creador de Invincible: un caso representativo de una editorial de cómics que adapta sus propias obras internamente.",
+   "fr": "La société de production dirigée par Robert Kirkman, créateur d'Invincible — un cas représentatif d'un éditeur de comics adaptant ses propres œuvres en interne.",
+   "zh": "由 Invincible 创作者 Robert Kirkman 领导的制作公司——是漫画出版社自行改编自家作品的代表性案例。",
+   "zht": "由 Invincible 創作者 Robert Kirkman 領導的製作公司——是漫畫出版社自行改編自家作品的代表性案例。",
+   "pt": "A produtora liderada por Robert Kirkman, criador de Invincible — um caso representativo de uma editora de quadrinhos que adapta suas próprias obras internamente.",
+   "de": "Die Produktionsfirma unter der Leitung von Robert Kirkman, dem Schöpfer von Invincible — ein repräsentatives Beispiel dafür, wie ein Comicverlag seine eigenen Werke im eigenen Haus adaptiert.",
+   "it": "La società di produzione guidata da Robert Kirkman, creatore di Invincible — un caso rappresentativo di un editore di fumetti che adatta le proprie opere internamente."
+  },
+  "works": [
+   "w280"
+  ]
+ },
+ {
+  "id": "skybound-north",
+  "key": "Skybound North",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Skybound North",
+   "en": "Skybound North",
+   "ko": "Skybound North",
+   "es": "Skybound North",
+   "fr": "Skybound North",
+   "zh": "Skybound North",
+   "zht": "Skybound North",
+   "pt": "Skybound North",
+   "de": "Skybound North",
+   "it": "Skybound North"
+  },
+  "view": {
+   "ja": "Skybound Northは、本図鑑では『インビンシブル ～無敵のヒーロー～』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Skybound North is credited in this atlas as a production/distribution company on works such as INVINCIBLE.",
+   "ko": "Skybound North은 본 도감에서 INVINCIBLE 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Skybound North figura en este atlas como empresa de producción/distribución en obras como INVINCIBLE.",
+   "fr": "Dans cet atlas, Skybound North figure au générique d'œuvres telles que INVINCIBLE en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Skybound North被列为INVINCIBLE等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Skybound North被列為INVINCIBLE等作品的製作/發行公司。",
+   "pt": "Skybound North figura neste atlas como empresa de produção/distribuição em obras como INVINCIBLE.",
+   "de": "Skybound North ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie INVINCIBLE aufgeführt.",
+   "it": "In questo atlante, Skybound North figura nei crediti come società di produzione/distribuzione per opere come INVINCIBLE."
+  },
+  "works": [
+   "w280"
+  ]
+ },
+ {
+  "id": "slow-curve",
+  "key": "Slow Curve",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Slow Curve",
+   "en": "Slow Curve",
+   "ko": "Slow Curve",
+   "es": "Slow Curve",
+   "fr": "Slow Curve",
+   "zh": "Slow Curve",
+   "zht": "Slow Curve",
+   "pt": "Slow Curve",
+   "de": "Slow Curve",
+   "it": "Slow Curve"
+  },
+  "view": {
+   "ja": "本図鑑では『自動販売機に生まれ変わった俺は迷宮を彷徨う』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "ko": "이 도감에서는 Reborn as a Vending Machine, I Now Wander the Dungeon 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "zh": "在本图鉴中，它被列为 Reborn as a Vending Machine, I Now Wander the Dungeon 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Reborn as a Vending Machine, I Now Wander the Dungeon 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Reborn as a Vending Machine, I Now Wander the Dungeon aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Reborn as a Vending Machine, I Now Wander the Dungeon."
+  },
+  "works": [
+   "w360"
+  ]
+ },
+ {
+  "id": "sola-entertainment",
+  "key": "Sola Entertainment",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Sola Entertainment",
+   "en": "Sola Entertainment",
+   "ko": "Sola Entertainment",
+   "es": "Sola Entertainment",
+   "fr": "Sola Entertainment",
+   "zh": "Sola Entertainment",
+   "zht": "Sola Entertainment",
+   "pt": "Sola Entertainment",
+   "de": "Sola Entertainment",
+   "it": "Sola Entertainment"
+  },
+  "view": {
+   "ja": "本図鑑では『THE GOD OF HIGH SCHOOL ゴッド・オブ・ハイスクール』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The God of High School.",
+   "ko": "이 도감에서는 The God of High School 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como The God of High School.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que The God of High School.",
+   "zh": "在本图鉴中，它被列为 The God of High School 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 The God of High School 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como The God of High School.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie The God of High School aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come The God of High School."
+  },
+  "works": [
+   "w270"
+  ]
+ },
+ {
+  "id": "spindlehorse",
+  "key": "SpindleHorse",
+  "kind": "producer",
+  "founded": 2018,
+  "hq": null,
+  "name": {
+   "ja": "SpindleHorse",
+   "en": "SpindleHorse",
+   "ko": "SpindleHorse",
+   "es": "SpindleHorse",
+   "fr": "SpindleHorse",
+   "zh": "SpindleHorse",
+   "zht": "SpindleHorse",
+   "pt": "SpindleHorse",
+   "de": "SpindleHorse",
+   "it": "SpindleHorse"
+  },
+  "view": {
+   "ja": "本図鑑では『ハズビン・ホテルへようこそ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Hazbin Hotel.",
+   "ko": "이 도감에서는 Hazbin Hotel 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Hazbin Hotel.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Hazbin Hotel.",
+   "zh": "在本图鉴中，它被列为 Hazbin Hotel 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Hazbin Hotel 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Hazbin Hotel.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Hazbin Hotel aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Hazbin Hotel."
+  },
+  "works": [
+   "w377"
+  ]
+ },
+ {
+  "id": "staple-entertainment",
+  "key": "Staple Entertainment",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Staple Entertainment",
+   "en": "Staple Entertainment",
+   "ko": "Staple Entertainment",
+   "es": "Staple Entertainment",
+   "fr": "Staple Entertainment",
+   "zh": "Staple Entertainment",
+   "zht": "Staple Entertainment",
+   "pt": "Staple Entertainment",
+   "de": "Staple Entertainment",
+   "it": "Staple Entertainment"
+  },
+  "view": {
+   "ja": "本図鑑では『実は俺、最強でした？』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Am I Actually the Strongest?.",
+   "ko": "이 도감에서는 Am I Actually the Strongest? 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Am I Actually the Strongest?.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Am I Actually the Strongest?.",
+   "zh": "在本图鉴中，它被列为 Am I Actually the Strongest? 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Am I Actually the Strongest? 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Am I Actually the Strongest?.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Am I Actually the Strongest? aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Am I Actually the Strongest?."
+  },
+  "works": [
+   "w364"
+  ]
+ },
+ {
+  "id": "star-child-recording",
+  "key": "Star Child Recording",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Star Child Recording",
+   "en": "Star Child Recording",
+   "ko": "Star Child Recording",
+   "es": "Star Child Recording",
+   "fr": "Star Child Recording",
+   "zh": "Star Child Recording",
+   "zht": "Star Child Recording",
+   "pt": "Star Child Recording",
+   "de": "Star Child Recording",
+   "it": "Star Child Recording"
+  },
+  "view": {
+   "ja": "本図鑑では『新世紀エヴァンゲリオン劇場版 Air／まごころを、君に』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Neon Genesis Evangelion: The End of Evangelion.",
+   "ko": "이 도감에서는 Neon Genesis Evangelion: The End of Evangelion 등의 작품에서 제작·배급사로 크레디트되어 있다.",
+   "es": "En este atlas se le acredita como empresa de producción/distribución en obras como Neon Genesis Evangelion: The End of Evangelion.",
+   "fr": "Dans cet atlas, cette entreprise est créditée comme société de production/distribution pour des œuvres telles que Neon Genesis Evangelion: The End of Evangelion.",
+   "zh": "在本图鉴中，它被列为 Neon Genesis Evangelion: The End of Evangelion 等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為 Neon Genesis Evangelion: The End of Evangelion 等作品的製作/發行公司。",
+   "pt": "Neste atlas, ela é creditada como empresa de produção/distribuição em obras como Neon Genesis Evangelion: The End of Evangelion.",
+   "de": "In diesem Atlas ist sie als Produktions-/Vertriebsunternehmen für Werke wie Neon Genesis Evangelion: The End of Evangelion aufgeführt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione per opere come Neon Genesis Evangelion: The End of Evangelion."
+  },
+  "works": [
+   "w112"
+  ]
+ },
+ {
+  "id": "starry-cube",
+  "key": "Starry Cube",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Starry Cube",
+   "en": "Starry Cube",
+   "ko": "Starry Cube",
+   "es": "Starry Cube",
+   "fr": "Starry Cube",
+   "zh": "Starry Cube",
+   "zht": "Starry Cube",
+   "pt": "Starry Cube",
+   "de": "Starry Cube",
+   "it": "Starry Cube"
+  },
+  "view": {
+   "ja": "Starry Cubeは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Starry Cube is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "Starry Cube는 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Starry Cube figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, Starry Cube figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Starry Cube被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Starry Cube被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "Starry Cube figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "Starry Cube ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, Starry Cube figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "strawberry-meets-pictures",
+  "key": "Strawberry Meets Pictures",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Strawberry Meets Pictures",
+   "en": "Strawberry Meets Pictures",
+   "ko": "Strawberry Meets Pictures",
+   "es": "Strawberry Meets Pictures",
+   "fr": "Strawberry Meets Pictures",
+   "zh": "Strawberry Meets Pictures",
+   "zht": "Strawberry Meets Pictures",
+   "pt": "Strawberry Meets Pictures",
+   "de": "Strawberry Meets Pictures",
+   "it": "Strawberry Meets Pictures"
+  },
+  "view": {
+   "ja": "Strawberry Meets Picturesは、本図鑑では『精霊幻想記』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Strawberry Meets Pictures is credited in this atlas as a production/distribution company on works such as Seirei Gensouki: Spirit Chronicles.",
+   "ko": "Strawberry Meets Pictures은 본 도감에서 Seirei Gensouki: Spirit Chronicles 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Strawberry Meets Pictures figura en este atlas como empresa de producción/distribución en obras como Seirei Gensouki: Spirit Chronicles.",
+   "fr": "Dans cet atlas, Strawberry Meets Pictures figure au générique d'œuvres telles que Seirei Gensouki: Spirit Chronicles en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Strawberry Meets Pictures被列为Seirei Gensouki: Spirit Chronicles等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Strawberry Meets Pictures被列為Seirei Gensouki: Spirit Chronicles等作品的製作/發行公司。",
+   "pt": "Strawberry Meets Pictures figura neste atlas como empresa de produção/distribuição em obras como Seirei Gensouki: Spirit Chronicles.",
+   "de": "Strawberry Meets Pictures ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Seirei Gensouki: Spirit Chronicles aufgeführt.",
+   "it": "In questo atlante, Strawberry Meets Pictures figura nei crediti come società di produzione/distribuzione per opere come Seirei Gensouki: Spirit Chronicles."
+  },
+  "works": [
+   "w297"
+  ]
+ },
+ {
+  "id": "studio-3hz",
+  "key": "Studio 3Hz",
+  "kind": "producer",
+  "founded": 2013,
+  "hq": null,
+  "name": {
+   "ja": "Studio 3Hz",
+   "en": "Studio 3Hz",
+   "ko": "Studio 3Hz",
+   "es": "Studio 3Hz",
+   "fr": "Studio 3Hz",
+   "zh": "Studio 3Hz",
+   "zht": "Studio 3Hz",
+   "pt": "Studio 3Hz",
+   "de": "Studio 3Hz",
+   "it": "Studio 3Hz"
+  },
+  "view": {
+   "ja": "Studio 3Hzは、本図鑑では『はたらく魔王さま！』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Studio 3Hz is credited in this atlas as a production/distribution company on works such as The Devil Is a Part-Timer!.",
+   "ko": "Studio 3Hz은 본 도감에서 The Devil Is a Part-Timer! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Studio 3Hz figura en este atlas como empresa de producción/distribución en obras como The Devil Is a Part-Timer!.",
+   "fr": "Dans cet atlas, Studio 3Hz figure au générique d'œuvres telles que The Devil Is a Part-Timer! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Studio 3Hz被列为The Devil Is a Part-Timer!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Studio 3Hz被列為The Devil Is a Part-Timer!等作品的製作/發行公司。",
+   "pt": "Studio 3Hz figura neste atlas como empresa de produção/distribuição em obras como The Devil Is a Part-Timer!.",
+   "de": "Studio 3Hz ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Devil Is a Part-Timer! aufgeführt.",
+   "it": "In questo atlante, Studio 3Hz figura nei crediti come società di produzione/distribuzione per opere come The Devil Is a Part-Timer!."
+  },
+  "works": [
+   "w141"
+  ]
+ },
+ {
+  "id": "studio-a-cat",
+  "key": "Studio A-CAT",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Studio A-CAT",
+   "en": "Studio A-CAT",
+   "ko": "Studio A-CAT",
+   "es": "Studio A-CAT",
+   "fr": "Studio A-CAT",
+   "zh": "Studio A-CAT",
+   "zht": "Studio A-CAT",
+   "pt": "Studio A-CAT",
+   "de": "Studio A-CAT",
+   "it": "Studio A-CAT"
+  },
+  "view": {
+   "ja": "本図鑑では『無職の英雄 別にスキルなんか要らなかったんだが』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Hero Without a Class: Who Even Needs Skills?!.",
+   "ko": "이 도감에서는 Hero Without a Class: Who Even Needs Skills?! 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Hero Without a Class: Who Even Needs Skills?!.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Hero Without a Class: Who Even Needs Skills?!.",
+   "zh": "在本图鉴中，它被列为Hero Without a Class: Who Even Needs Skills?!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為Hero Without a Class: Who Even Needs Skills?!等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Hero Without a Class: Who Even Needs Skills?!.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Hero Without a Class: Who Even Needs Skills?! genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Hero Without a Class: Who Even Needs Skills?!."
+  },
+  "works": [
+   "w419"
+  ]
+ },
+ {
+  "id": "studio-clutch",
+  "key": "Studio Clutch",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Studio Clutch",
+   "en": "Studio Clutch",
+   "ko": "Studio Clutch",
+   "es": "Studio Clutch",
+   "fr": "Studio Clutch",
+   "zh": "Studio Clutch",
+   "zht": "Studio Clutch",
+   "pt": "Studio Clutch",
+   "de": "Studio Clutch",
+   "it": "Studio Clutch"
+  },
+  "view": {
+   "ja": "Studio Clutchは、本図鑑では『強くてニューサーガ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Studio Clutch is credited in this atlas as a production/distribution company on works such as New Saga.",
+   "ko": "Studio Clutch은 본 도감에서 New Saga 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Studio Clutch figura en este atlas como empresa de producción/distribución en obras como New Saga.",
+   "fr": "Dans cet atlas, Studio Clutch figure au générique d'œuvres telles que New Saga en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Studio Clutch被列为New Saga等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Studio Clutch被列為New Saga等作品的製作/發行公司。",
+   "pt": "Studio Clutch figura neste atlas como empresa de produção/distribuição em obras como New Saga.",
+   "de": "Studio Clutch ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie New Saga aufgeführt.",
+   "it": "In questo atlante, Studio Clutch figura nei crediti come società di produzione/distribuzione per opere come New Saga."
+  },
+  "works": [
+   "w418"
+  ]
+ },
+ {
+  "id": "studio-kai",
+  "key": "Studio KAI",
+  "kind": "producer",
+  "founded": 2019,
+  "hq": null,
+  "name": {
+   "ja": "Studio KAI",
+   "en": "Studio KAI",
+   "ko": "Studio KAI",
+   "es": "Studio KAI",
+   "fr": "Studio KAI",
+   "zh": "Studio KAI",
+   "zht": "Studio KAI",
+   "pt": "Studio KAI",
+   "de": "Studio KAI",
+   "it": "Studio KAI"
+  },
+  "view": {
+   "ja": "2019年にGONZOの制作部門が独立して生まれたスタジオ。『ウマ娘』第2期などで評価を得た。",
+   "en": "A studio born in 2019 from GONZO's production division, praised for works such as Umamusume Season 2.",
+   "ko": "2019년에 GONZO의 제작 부문이 독립해 탄생한 스튜디오. Umamusume Season 2 등의 작품으로 평가를 받았다.",
+   "es": "Un estudio nacido en 2019 a partir de la división de producción de GONZO, elogiado por obras como Umamusume Season 2.",
+   "fr": "Un studio né en 2019 de la division de production de GONZO, salué pour des œuvres telles que Umamusume Season 2.",
+   "zh": "一家于2019年由GONZO的制作部门独立而诞生的工作室，凭借Umamusume Season 2等作品获得好评。",
+   "zht": "一家於2019年由GONZO的製作部門獨立而誕生的工作室，憑藉Umamusume Season 2等作品獲得好評。",
+   "pt": "Um estúdio nascido em 2019 a partir da divisão de produção da GONZO, elogiado por obras como Umamusume Season 2.",
+   "de": "Ein 2019 aus der Produktionsabteilung von GONZO hervorgegangenes Studio, das für Werke wie Umamusume Season 2 gelobt wurde.",
+   "it": "Uno studio nato nel 2019 dalla divisione di produzione di GONZO, apprezzato per opere come Umamusume Season 2."
+  },
+  "works": [
+   "w243"
+  ]
+ },
+ {
+  "id": "studio-la-cachette",
+  "key": "Studio La Cachette",
+  "kind": "producer",
+  "founded": 2018,
+  "hq": null,
+  "name": {
+   "ja": "Studio La Cachette",
+   "en": "Studio La Cachette",
+   "ko": "Studio La Cachette",
+   "es": "Studio La Cachette",
+   "fr": "Studio La Cachette",
+   "zh": "Studio La Cachette",
+   "zht": "Studio La Cachette",
+   "pt": "Studio La Cachette",
+   "de": "Studio La Cachette",
+   "it": "Studio La Cachette"
+  },
+  "view": {
+   "ja": "フランスのアニメーションスタジオ。『Primal』などで、作画の力そのものを見せる作風が国際的に評価された。",
+   "en": "A French animation studio; works such as Primal, showing the power of drawing itself, won international acclaim.",
+   "ko": "프랑스의 애니메이션 스튜디오. Primal 등, 작화의 힘 그 자체를 보여주는 작풍이 국제적으로 평가받았다.",
+   "es": "Un estudio de animación francés; obras como Primal, que muestran el poder del dibujo en sí mismo, obtuvieron reconocimiento internacional.",
+   "fr": "Un studio d'animation français ; des œuvres telles que Primal, qui montrent la puissance du dessin lui-même, ont été saluées à l'international.",
+   "zh": "一家法国动画工作室；Primal等作品展现了绘画本身的力量，赢得了国际赞誉。",
+   "zht": "一家法國動畫工作室；Primal等作品展現了繪畫本身的力量，贏得了國際讚譽。",
+   "pt": "Um estúdio de animação francês; obras como Primal, que mostram o poder do próprio desenho, conquistaram reconhecimento internacional.",
+   "de": "Ein französisches Animationsstudio; Werke wie Primal, die die Kraft der Zeichnung selbst zeigen, fanden international Anerkennung.",
+   "it": "Uno studio di animazione francese; opere come Primal, che mostrano la potenza del disegno stesso, hanno ottenuto riconoscimenti internazionali."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "studio-lings",
+  "key": "Studio Lings",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Studio Lings",
+   "en": "Studio Lings",
+   "ko": "Studio Lings",
+   "es": "Studio Lings",
+   "fr": "Studio Lings",
+   "zh": "Studio Lings",
+   "zht": "Studio Lings",
+   "pt": "Studio Lings",
+   "de": "Studio Lings",
+   "it": "Studio Lings"
+  },
+  "view": {
+   "ja": "本図鑑では『立花館To Lieあんぐる』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Love To-LIE-Angle.",
+   "ko": "이 도감에서는 Love To-LIE-Angle 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Love To-LIE-Angle.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Love To-LIE-Angle.",
+   "zh": "在本图鉴中，它被列为Love To-LIE-Angle等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為Love To-LIE-Angle等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Love To-LIE-Angle.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Love To-LIE-Angle genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Love To-LIE-Angle."
+  },
+  "works": [
+   "w218"
+  ]
+ },
+ {
+  "id": "studio-m2",
+  "key": "Studio M2",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Studio M2",
+   "en": "Studio M2",
+   "ko": "Studio M2",
+   "es": "Studio M2",
+   "fr": "Studio M2",
+   "zh": "Studio M2",
+   "zht": "Studio M2",
+   "pt": "Studio M2",
+   "de": "Studio M2",
+   "it": "Studio M2"
+  },
+  "view": {
+   "ja": "本図鑑では『PLUTO』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as PLUTO.",
+   "ko": "이 도감에서는 PLUTO 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como PLUTO.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que PLUTO.",
+   "zh": "在本图鉴中，它被列为PLUTO等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為PLUTO等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como PLUTO.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie PLUTO genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come PLUTO."
+  },
+  "works": [
+   "w340"
+  ]
+ },
+ {
+  "id": "studio-mir",
+  "key": "Studio Mir",
+  "kind": "producer",
+  "founded": 2010,
+  "hq": null,
+  "name": {
+   "ja": "Studio Mir",
+   "en": "Studio Mir",
+   "ko": "Studio Mir",
+   "es": "Studio Mir",
+   "fr": "Studio Mir",
+   "zh": "Studio Mir",
+   "zht": "Studio Mir",
+   "pt": "Studio Mir",
+   "de": "Studio Mir",
+   "it": "Studio Mir"
+  },
+  "view": {
+   "ja": "韓国のアニメーションスタジオ。『アバター 伝説の少年アン』以来、アメリカのシリーズの下請けから共同制作へと進み、作画の質で国際的な評価を得た。アニメ学では、アジアの制作拠点の役割の変化を示す例として論じられる。",
+   "en": "A South Korean animation studio. From subcontracting American series such as Avatar's sequel Korra it advanced to co-production, winning international regard for its drawing quality; anime studies cites it as evidence of Asian production bases' changing role.",
+   "ko": "한국의 애니메이션 스튜디오. Avatar의 속편 Korra 등 미국 시리즈의 하청 제작에서 공동 제작으로 나아갔으며, 작화의 질로 국제적인 평가를 얻었다. 애니메이션 연구에서는 아시아 제작 거점의 역할 변화를 보여주는 사례로 논의된다.",
+   "es": "Un estudio de animación surcoreano. Pasó de subcontratar series estadounidenses como Korra, la secuela de Avatar, a la coproducción, ganando reconocimiento internacional por la calidad de su dibujo; los estudios de anime lo citan como muestra del papel cambiante de las bases de producción asiáticas.",
+   "fr": "Un studio d'animation sud-coréen. De la sous-traitance de séries américaines telles que Korra, la suite d'Avatar, il est passé à la coproduction, gagnant une reconnaissance internationale pour la qualité de son dessin ; les études sur l'anime le citent comme preuve du rôle changeant des bases de production asiatiques.",
+   "zh": "一家韩国动画工作室。它从承接Avatar续作Korra等美国剧集的外包制作，发展到联合制作，凭借作画质量赢得了国际声誉；动画研究将其引为亚洲制作基地角色变化的例证。",
+   "zht": "一家韓國動畫工作室。它從承接Avatar續作Korra等美國劇集的外包製作，發展到聯合製作，憑藉作畫品質贏得了國際聲譽；動畫研究將其引為亞洲製作基地角色變化的例證。",
+   "pt": "Um estúdio de animação sul-coreano. Da subcontratação de séries americanas como Korra, a sequência de Avatar, avançou para a coprodução, conquistando reconhecimento internacional pela qualidade de seu desenho; os estudos de anime o citam como evidência do papel em mudança das bases de produção asiáticas.",
+   "de": "Ein südkoreanisches Animationsstudio. Von der Zulieferarbeit für amerikanische Serien wie Korra, die Fortsetzung von Avatar, entwickelte es sich zur Koproduktion und gewann internationale Anerkennung für seine Zeichenqualität; die Anime-Forschung führt es als Beleg für die sich wandelnde Rolle asiatischer Produktionsstandorte an.",
+   "it": "Uno studio di animazione sudcoreano. Dal subappalto di serie americane come Korra, il seguito di Avatar, è passato alla coproduzione, guadagnando riconoscimento internazionale per la qualità del suo disegno; gli studi sull'anime lo citano come prova del ruolo in evoluzione delle basi di produzione asiatiche."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "studio-palette",
+  "key": "Studio Palette",
+  "kind": "producer",
+  "founded": 2018,
+  "hq": null,
+  "name": {
+   "ja": "Studio Palette",
+   "en": "Studio Palette",
+   "ko": "Studio Palette",
+   "es": "Studio Palette",
+   "fr": "Studio Palette",
+   "zh": "Studio Palette",
+   "zht": "Studio Palette",
+   "pt": "Studio Palette",
+   "de": "Studio Palette",
+   "it": "Studio Palette"
+  },
+  "view": {
+   "ja": "本図鑑では『世界最高の暗殺者、異世界貴族に転生する』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "ko": "이 도감에서는 The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "zh": "在本图鉴中，它被列为The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat."
+  },
+  "works": [
+   "w304"
+  ]
+ },
+ {
+  "id": "studio-gokumi",
+  "key": "Studio五組",
+  "kind": "studio",
+  "founded": 2010,
+  "hq": null,
+  "name": {
+   "ja": "Studio五組",
+   "en": "Studio Gokumi",
+   "ko": "Studio Gokumi",
+   "es": "Studio Gokumi",
+   "fr": "Studio Gokumi",
+   "zh": "Studio Gokumi",
+   "zht": "Studio Gokumi",
+   "pt": "Studio Gokumi",
+   "de": "Studio Gokumi",
+   "it": "Studio Gokumi"
+  },
+  "view": {
+   "ja": "Studio五組は、本図鑑では『自動販売機に生まれ変わった俺は迷宮を彷徨う』などの作品にアニメーション制作会社としてクレジットされている会社である。",
+   "en": "Studio Gokumi is credited in this atlas as an animation studio on works such as Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "ko": "Studio Gokumi는 본 도감에서 Reborn as a Vending Machine, I Now Wander the Dungeon 등의 작품에 애니메이션 제작사로 크레딧에 올라 있는 회사이다.",
+   "es": "Studio Gokumi figura en este atlas como estudio de animación en obras como Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "fr": "Dans cet atlas, Studio Gokumi figure au générique d'œuvres telles que Reborn as a Vending Machine, I Now Wander the Dungeon en tant que studio d'animation.",
+   "zh": "在本图鉴中，Studio Gokumi被列为Reborn as a Vending Machine, I Now Wander the Dungeon等作品的动画制作公司。",
+   "zht": "在本圖鑑中，Studio Gokumi被列為Reborn as a Vending Machine, I Now Wander the Dungeon等作品的動畫製作公司。",
+   "pt": "Studio Gokumi figura neste atlas como estúdio de animação em obras como Reborn as a Vending Machine, I Now Wander the Dungeon.",
+   "de": "Studio Gokumi ist in diesem Atlas als Animationsstudio bei Werken wie Reborn as a Vending Machine, I Now Wander the Dungeon aufgeführt.",
+   "it": "In questo atlante, Studio Gokumi figura nei crediti come studio di animazione per opere come Reborn as a Vending Machine, I Now Wander the Dungeon."
+  },
+  "works": [
+   "w360"
+  ]
+ },
+ {
+  "id": "submarine",
+  "key": "Submarine",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Submarine",
+   "en": "Submarine",
+   "ko": "Submarine",
+   "es": "Submarine",
+   "fr": "Submarine",
+   "zh": "Submarine",
+   "zht": "Submarine",
+   "pt": "Submarine",
+   "de": "Submarine",
+   "it": "Submarine"
+  },
+  "view": {
+   "ja": "本図鑑では『アンダン ～時を超える者～』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Undone.",
+   "ko": "이 도감에서는 Undone 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Undone.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Undone.",
+   "zh": "在本图鉴中，它被列为Undone等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Undone等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Undone.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Undone genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Undone."
+  },
+  "works": [
+   "w245"
+  ]
+ },
+ {
+  "id": "suiseisha",
+  "key": "Suiseisha",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Suiseisha",
+   "en": "Suiseisha",
+   "ko": "Suiseisha",
+   "es": "Suiseisha",
+   "fr": "Suiseisha",
+   "zh": "Suiseisha",
+   "zht": "Suiseisha",
+   "pt": "Suiseisha",
+   "de": "Suiseisha",
+   "it": "Suiseisha"
+  },
+  "view": {
+   "ja": "本図鑑では『黒ギャルになったから親友としてみた。』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as Seduced by My Best Friend.",
+   "ko": "이 도감에서는 Seduced by My Best Friend 등의 작품에 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas figura como editorial / empresa del lado de la obra original en obras como Seduced by My Best Friend.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que Seduced by My Best Friend.",
+   "zh": "在本图鉴中，它被列为Seduced by My Best Friend等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，它被列為Seduced by My Best Friend等作品的出版社/原作方公司。",
+   "pt": "Neste atlas, é creditada como editora / empresa do lado da obra original em obras como Seduced by My Best Friend.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie Seduced by My Best Friend genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come Seduced by My Best Friend."
+  },
+  "works": [
+   "w303"
+  ]
+ },
+ {
+  "id": "sunrise-music",
+  "key": "Sunrise Music",
+  "kind": "music",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Sunrise Music",
+   "en": "Sunrise Music",
+   "ko": "Sunrise Music",
+   "es": "Sunrise Music",
+   "fr": "Sunrise Music",
+   "zh": "Sunrise Music",
+   "zht": "Sunrise Music",
+   "pt": "Sunrise Music",
+   "de": "Sunrise Music",
+   "it": "Sunrise Music"
+  },
+  "view": {
+   "ja": "本図鑑では『TIGER & BUNNY』などの作品に音楽レーベル・音楽制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a music label / music production company on works such as TIGER & BUNNY.",
+   "ko": "이 도감에서는 TIGER & BUNNY 등의 작품에 음악 레이블·음악 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como sello musical / empresa de producción musical en obras como TIGER & BUNNY.",
+   "fr": "Dans cet atlas, elle est créditée comme label musical / société de production musicale sur des œuvres telles que TIGER & BUNNY.",
+   "zh": "在本图鉴中，它被列为TIGER & BUNNY等作品的音乐厂牌/音乐制作公司。",
+   "zht": "在本圖鑑中，它被列為TIGER & BUNNY等作品的音樂廠牌/音樂製作公司。",
+   "pt": "Neste atlas, é creditada como selo musical / empresa de produção musical em obras como TIGER & BUNNY.",
+   "de": "In diesem Atlas wird sie als Musiklabel / Musikproduktionsunternehmen bei Werken wie TIGER & BUNNY genannt.",
+   "it": "In questo atlante è accreditata come etichetta musicale / società di produzione musicale in opere come TIGER & BUNNY."
+  },
+  "works": [
+   "w132"
+  ]
+ },
+ {
+  "id": "synergysp",
+  "key": "SynergySP",
+  "kind": "studio",
+  "founded": 1982,
+  "hq": null,
+  "name": {
+   "ja": "SynergySP",
+   "en": "SynergySP",
+   "ko": "SynergySP",
+   "es": "SynergySP",
+   "fr": "SynergySP",
+   "zh": "SynergySP",
+   "zht": "SynergySP",
+   "pt": "SynergySP",
+   "de": "SynergySP",
+   "it": "SynergySP"
+  },
+  "view": {
+   "ja": "本図鑑では『ハズレ枠の【状態異常スキル】で最強になった俺がすべてを蹂躙するまで』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "ko": "이 도감에서는 Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "zh": "在本图鉴中，它被列为Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells."
+  },
+  "works": [
+   "w402"
+  ]
+ },
+ {
+  "id": "tbs-radio",
+  "key": "TBS Radio",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "TBS Radio",
+   "en": "TBS Radio",
+   "ko": "TBS Radio",
+   "es": "TBS Radio",
+   "fr": "TBS Radio",
+   "zh": "TBS Radio",
+   "zht": "TBS Radio",
+   "pt": "TBS Radio",
+   "de": "TBS Radio",
+   "it": "TBS Radio"
+  },
+  "view": {
+   "ja": "TBS Radioは、本図鑑では『ジョゼと虎と魚たち』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "TBS Radio is credited in this atlas as a production/distribution company on works such as Josee, the Tiger and the Fish.",
+   "ko": "TBS Radio는 본 도감에서 Josee, the Tiger and the Fish 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "TBS Radio figura en este atlas como empresa de producción/distribución en obras como Josee, the Tiger and the Fish.",
+   "fr": "Dans cet atlas, TBS Radio figure au générique d'œuvres telles que Josee, the Tiger and the Fish en tant que société de production/distribution.",
+   "zh": "在本图鉴中，TBS Radio被列为Josee, the Tiger and the Fish等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，TBS Radio被列為Josee, the Tiger and the Fish等作品的製作/發行公司。",
+   "pt": "TBS Radio figura neste atlas como empresa de produção/distribuição em obras como Josee, the Tiger and the Fish.",
+   "de": "TBS Radio ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Josee, the Tiger and the Fish aufgeführt.",
+   "it": "In questo atlante, TBS Radio figura nei crediti come società di produzione/distribuzione per opere come Josee, the Tiger and the Fish."
+  },
+  "works": [
+   "w274"
+  ]
+ },
+ {
+  "id": "to-books",
+  "key": "TO BOOKS",
+  "kind": "publisher",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "TO BOOKS",
+   "en": "TO BOOKS",
+   "ko": "TO BOOKS",
+   "es": "TO BOOKS",
+   "fr": "TO BOOKS",
+   "zh": "TO BOOKS",
+   "zht": "TO BOOKS",
+   "pt": "TO BOOKS",
+   "de": "TO BOOKS",
+   "it": "TO BOOKS"
+  },
+  "view": {
+   "ja": "本図鑑では『没落予定の貴族だけど、暇だったから魔法を極めてみた』などの作品に出版社・原作側の会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a publisher / source-side company on works such as I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "ko": "이 도감에서는 I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic 등의 작품에 출판사·원작 측 회사로 크레딧되어 있다.",
+   "es": "En este atlas figura como editorial / empresa del lado de la obra original en obras como I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "fr": "Dans cet atlas, elle est créditée comme maison d'édition / société du côté de l'œuvre originale sur des œuvres telles que I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "zh": "在本图鉴中，它被列为I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic等作品的出版社/原作方公司。",
+   "zht": "在本圖鑑中，它被列為I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic等作品的出版社/原作方公司。",
+   "pt": "Neste atlas, é creditada como editora / empresa do lado da obra original em obras como I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic.",
+   "de": "In diesem Atlas wird sie als Verlag / Unternehmen auf Seiten des Originalwerks bei Werken wie I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic genannt.",
+   "it": "In questo atlante è accreditata come casa editrice / società dal lato dell'opera originale in opere come I'm a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic."
+  },
+  "works": [
+   "w425"
+  ]
+ },
+ {
+  "id": "toho-global",
+  "key": "TOHO Global",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "TOHO Global",
+   "en": "TOHO Global",
+   "ko": "TOHO Global",
+   "es": "TOHO Global",
+   "fr": "TOHO Global",
+   "zh": "TOHO Global",
+   "zht": "TOHO Global",
+   "pt": "TOHO Global",
+   "de": "TOHO Global",
+   "it": "TOHO Global"
+  },
+  "view": {
+   "ja": "本図鑑では『怪獣８号』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Kaiju No. 8.",
+   "ko": "이 도감에서는 Kaiju No. 8 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Kaiju No. 8.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Kaiju No. 8.",
+   "zh": "在本图鉴中，它被列为Kaiju No. 8等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為Kaiju No. 8等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Kaiju No. 8.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Kaiju No. 8 genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Kaiju No. 8."
+  },
+  "works": [
+   "w383"
+  ]
+ },
+ {
+  "id": "troyca",
+  "key": "TROYCA",
+  "kind": "studio",
+  "founded": 2013,
+  "hq": null,
+  "name": {
+   "ja": "TROYCA",
+   "en": "TROYCA",
+   "ko": "TROYCA",
+   "es": "TROYCA",
+   "fr": "TROYCA",
+   "zh": "TROYCA",
+   "zht": "TROYCA",
+   "pt": "TROYCA",
+   "de": "TROYCA",
+   "it": "TROYCA"
+  },
+  "view": {
+   "ja": "2013年設立。『ロード・エルメロイII世の事件簿』など、演出の冴えた作品で知られるスタジオ。",
+   "en": "Founded in 2013, a studio known for sharply directed works such as Lord El-Melloi II's Case Files.",
+   "ko": "2013년 설립. Lord El-Melloi II's Case Files 등 연출이 돋보이는 작품으로 알려진 스튜디오.",
+   "es": "Fundado en 2013, un estudio conocido por obras de dirección afilada como Lord El-Melloi II's Case Files.",
+   "fr": "Fondé en 2013, un studio connu pour des œuvres à la mise en scène incisive telles que Lord El-Melloi II's Case Files.",
+   "zh": "成立于2013年，以Lord El-Melloi II's Case Files等导演手法出色的作品而闻名的工作室。",
+   "zht": "成立於2013年，以Lord El-Melloi II's Case Files等導演手法出色的作品而聞名的工作室。",
+   "pt": "Fundado em 2013, um estúdio conhecido por obras de direção marcante como Lord El-Melloi II's Case Files.",
+   "de": "2013 gegründet, ein Studio, das für scharf inszenierte Werke wie Lord El-Melloi II's Case Files bekannt ist.",
+   "it": "Fondato nel 2013, uno studio noto per opere dalla regia incisiva come Lord El-Melloi II's Case Files."
+  },
+  "works": [
+   "w186"
+  ]
+ },
+ {
+  "id": "tv-aichi",
+  "key": "TV Aichi",
+  "kind": "broadcaster",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "TV Aichi",
+   "en": "TV Aichi",
+   "ko": "TV Aichi",
+   "es": "TV Aichi",
+   "fr": "TV Aichi",
+   "zh": "TV Aichi",
+   "zht": "TV Aichi",
+   "pt": "TV Aichi",
+   "de": "TV Aichi",
+   "it": "TV Aichi"
+  },
+  "view": {
+   "ja": "本図鑑では『世界最高の暗殺者、異世界貴族に転生する』などの作品に放送局としてクレジットされている。",
+   "en": "In this atlas it is credited as a broadcaster on works such as The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "ko": "이 도감에서는 The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat 등의 작품에 방송사로 크레딧되어 있다.",
+   "es": "En este atlas figura como cadena de televisión en obras como The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "fr": "Dans cet atlas, elle est créditée comme chaîne de diffusion sur des œuvres telles que The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "zh": "在本图鉴中，它被列为The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat等作品的播出电视台。",
+   "zht": "在本圖鑑中，它被列為The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat等作品的播出電視台。",
+   "pt": "Neste atlas, é creditada como emissora em obras como The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat.",
+   "de": "In diesem Atlas wird sie als Fernsehsender bei Werken wie The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat genannt.",
+   "it": "In questo atlante è accreditata come emittente televisiva in opere come The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat."
+  },
+  "works": [
+   "w304"
+  ]
+ },
+ {
+  "id": "tamakoshi",
+  "key": "Tamakoshi",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Tamakoshi",
+   "en": "Tamakoshi",
+   "ko": "Tamakoshi",
+   "es": "Tamakoshi",
+   "fr": "Tamakoshi",
+   "zh": "Tamakoshi",
+   "zht": "Tamakoshi",
+   "pt": "Tamakoshi",
+   "de": "Tamakoshi",
+   "it": "Tamakoshi"
+  },
+  "view": {
+   "ja": "Tamakoshiは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Tamakoshi is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "Tamakoshi는 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Tamakoshi figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, Tamakoshi figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Tamakoshi被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Tamakoshi被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "Tamakoshi figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "Tamakoshi ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, Tamakoshi figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "the-curiosity-company",
+  "key": "The Curiosity Company",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "The Curiosity Company",
+   "en": "The Curiosity Company",
+   "ko": "The Curiosity Company",
+   "es": "The Curiosity Company",
+   "fr": "The Curiosity Company",
+   "zh": "The Curiosity Company",
+   "zht": "The Curiosity Company",
+   "pt": "The Curiosity Company",
+   "de": "The Curiosity Company",
+   "it": "The Curiosity Company"
+  },
+  "view": {
+   "ja": "本図鑑では『フューチュラマ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Futurama.",
+   "ko": "이 도감에서는 Futurama 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Futurama.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Futurama.",
+   "zh": "在本图鉴中，它被列为Futurama等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為Futurama等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Futurama.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Futurama genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Futurama."
+  },
+  "works": [
+   "w114"
+  ]
+ },
+ {
+  "id": "the-tornante-company",
+  "key": "The Tornante Company",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "The Tornante Company",
+   "en": "The Tornante Company",
+   "ko": "The Tornante Company",
+   "es": "The Tornante Company",
+   "fr": "The Tornante Company",
+   "zh": "The Tornante Company",
+   "zht": "The Tornante Company",
+   "pt": "The Tornante Company",
+   "de": "The Tornante Company",
+   "it": "The Tornante Company"
+  },
+  "view": {
+   "ja": "The Tornante Companyは、本図鑑では『アンダン ～時を超える者～』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "The Tornante Company is credited in this atlas as a production/distribution company on works such as Undone.",
+   "ko": "The Tornante Company는 본 도감에서 Undone 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "The Tornante Company figura en este atlas como empresa de producción/distribución en obras como Undone.",
+   "fr": "Dans cet atlas, The Tornante Company figure au générique d'œuvres telles que Undone en tant que société de production/distribution.",
+   "zh": "在本图鉴中，The Tornante Company被列为Undone等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，The Tornante Company被列為Undone等作品的製作/發行公司。",
+   "pt": "The Tornante Company figura neste atlas como empresa de produção/distribuição em obras como Undone.",
+   "de": "The Tornante Company ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Undone aufgeführt.",
+   "it": "In questo atlante, The Tornante Company figura nei crediti come società di produzione/distribuzione per opere come Undone."
+  },
+  "works": [
+   "w245"
+  ]
+ },
+ {
+  "id": "tohjak",
+  "key": "Tohjak",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Tohjak",
+   "en": "Tohjak",
+   "ko": "Tohjak",
+   "es": "Tohjak",
+   "fr": "Tohjak",
+   "zh": "Tohjak",
+   "zht": "Tohjak",
+   "pt": "Tohjak",
+   "de": "Tohjak",
+   "it": "Tohjak"
+  },
+  "view": {
+   "ja": "本図鑑では『チート薬師のスローライフ～異世界に作ろうドラッグストア～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Drug Store in Another World: The Slow Life of a Cheat Pharmacist.",
+   "ko": "이 도감에서는 Drug Store in Another World: The Slow Life of a Cheat Pharmacist 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Drug Store in Another World: The Slow Life of a Cheat Pharmacist.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Drug Store in Another World: The Slow Life of a Cheat Pharmacist.",
+   "zh": "在本图鉴中，它被列为Drug Store in Another World: The Slow Life of a Cheat Pharmacist等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為Drug Store in Another World: The Slow Life of a Cheat Pharmacist等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Drug Store in Another World: The Slow Life of a Cheat Pharmacist.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Drug Store in Another World: The Slow Life of a Cheat Pharmacist genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Drug Store in Another World: The Slow Life of a Cheat Pharmacist."
+  },
+  "works": [
+   "w286"
+  ]
+ },
+ {
+  "id": "toon-city-animation",
+  "key": "Toon City Animation",
+  "kind": "producer",
+  "founded": 1993,
+  "hq": null,
+  "name": {
+   "ja": "Toon City Animation",
+   "en": "Toon City Animation",
+   "ko": "Toon City Animation",
+   "es": "Toon City Animation",
+   "fr": "Toon City Animation",
+   "zh": "Toon City Animation",
+   "zht": "Toon City Animation",
+   "pt": "Toon City Animation",
+   "de": "Toon City Animation",
+   "it": "Toon City Animation"
+  },
+  "view": {
+   "ja": "Toon City Animationは、本図鑑では『悪魔バスター★スター・バタフライ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Toon City Animation is credited in this atlas as a production/distribution company on works such as Star vs. the Forces of Evil.",
+   "ko": "Toon City Animation은 본 도감에서 Star vs. the Forces of Evil 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Toon City Animation figura en este atlas como empresa de producción/distribución en obras como Star vs. the Forces of Evil.",
+   "fr": "Dans cet atlas, Toon City Animation figure au générique d'œuvres telles que Star vs. the Forces of Evil en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Toon City Animation被列为Star vs. the Forces of Evil等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Toon City Animation被列為Star vs. the Forces of Evil等作品的製作/發行公司。",
+   "pt": "Toon City Animation figura neste atlas como empresa de produção/distribuição em obras como Star vs. the Forces of Evil.",
+   "de": "Toon City Animation ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Star vs. the Forces of Evil aufgeführt.",
+   "it": "In questo atlante, Toon City Animation figura nei crediti come società di produzione/distribuzione per opere come Star vs. the Forces of Evil."
+  },
+  "works": [
+   "w163"
+  ]
+ },
+ {
+  "id": "triggerfish",
+  "key": "Triggerfish",
+  "kind": "studio",
+  "founded": 2010,
+  "hq": null,
+  "name": {
+   "ja": "Triggerfish",
+   "en": "Triggerfish",
+   "ko": "Triggerfish",
+   "es": "Triggerfish",
+   "fr": "Triggerfish",
+   "zh": "Triggerfish",
+   "zht": "Triggerfish",
+   "pt": "Triggerfish",
+   "de": "Triggerfish",
+   "it": "Triggerfish"
+  },
+  "view": {
+   "ja": "南アフリカのアニメーションスタジオ。アフリカ発の長編アニメの担い手として、アニメーションの地理の広がりを示す。",
+   "en": "A South African animation studio; as a bearer of African feature animation it shows the widening geography of the medium.",
+   "ko": "남아프리카의 애니메이션 스튜디오. 아프리카발 장편 애니메이션의 주역으로서, 애니메이션 지리의 확산을 보여준다.",
+   "es": "Un estudio de animación sudafricano; como portador del largometraje de animación africano, muestra la geografía en expansión del medio.",
+   "fr": "Un studio d'animation sud-africain ; en tant que porteur du long métrage d'animation africain, il montre l'élargissement de la géographie du médium.",
+   "zh": "一家南非动画工作室；作为非洲长篇动画的承载者，它展现了这一媒介地理范围的不断扩大。",
+   "zht": "一家南非動畫工作室；作為非洲長篇動畫的承載者，它展現了這一媒介地理範圍的不斷擴大。",
+   "pt": "Um estúdio de animação sul-africano; como portador do longa-metragem de animação africano, mostra a geografia em expansão do meio.",
+   "de": "Ein südafrikanisches Animationsstudio; als Träger des afrikanischen Animationsspielfilms zeigt es die sich erweiternde Geografie des Mediums.",
+   "it": "Uno studio di animazione sudafricano; in quanto portatore del lungometraggio d'animazione africano, mostra l'ampliamento della geografia del medium."
+  },
+  "works": [
+   "w298"
+  ]
+ },
+ {
+  "id": "tsumugi-akita-animation-lab",
+  "key": "Tsumugi Akita Animation Lab",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Tsumugi Akita Animation Lab",
+   "en": "Tsumugi Akita Animation Lab",
+   "ko": "Tsumugi Akita Animation Lab",
+   "es": "Tsumugi Akita Animation Lab",
+   "fr": "Tsumugi Akita Animation Lab",
+   "zh": "Tsumugi Akita Animation Lab",
+   "zht": "Tsumugi Akita Animation Lab",
+   "pt": "Tsumugi Akita Animation Lab",
+   "de": "Tsumugi Akita Animation Lab",
+   "it": "Tsumugi Akita Animation Lab"
+  },
+  "view": {
+   "ja": "本図鑑では『転生したら第七王子だったので、気ままに魔術を極めます』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability.",
+   "ko": "이 도감에서는 I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability.",
+   "zh": "在本图鉴中，它被列为I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability."
+  },
+  "works": [
+   "w386"
+  ]
+ },
+ {
+  "id": "ucp",
+  "key": "UCP",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "UCP",
+   "en": "UCP",
+   "ko": "UCP",
+   "es": "UCP",
+   "fr": "UCP",
+   "zh": "UCP",
+   "zht": "UCP",
+   "pt": "UCP",
+   "de": "UCP",
+   "it": "UCP"
+  },
+  "view": {
+   "ja": "UCPは、本図鑑では『スコット・ピルグリム テイクス・オフ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "UCP is credited in this atlas as a production/distribution company on works such as Scott Pilgrim Takes Off.",
+   "ko": "UCP은 본 도감에서 Scott Pilgrim Takes Off 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "UCP figura en este atlas como empresa de producción/distribución en obras como Scott Pilgrim Takes Off.",
+   "fr": "Dans cet atlas, UCP figure au générique d'œuvres telles que Scott Pilgrim Takes Off en tant que société de production/distribution.",
+   "zh": "在本图鉴中，UCP被列为Scott Pilgrim Takes Off等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，UCP被列為Scott Pilgrim Takes Off等作品的製作/發行公司。",
+   "pt": "UCP figura neste atlas como empresa de produção/distribuição em obras como Scott Pilgrim Takes Off.",
+   "de": "UCP ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Scott Pilgrim Takes Off aufgeführt.",
+   "it": "In questo atlante, UCP figura nei crediti come società di produzione/distribuzione per opere come Scott Pilgrim Takes Off."
+  },
+  "works": [
+   "w347"
+  ]
+ },
+ {
+  "id": "underdog-productions",
+  "key": "Underdog Productions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Underdog Productions",
+   "en": "Underdog Productions",
+   "ko": "Underdog Productions",
+   "es": "Underdog Productions",
+   "fr": "Underdog Productions",
+   "zh": "Underdog Productions",
+   "zht": "Underdog Productions",
+   "pt": "Underdog Productions",
+   "de": "Underdog Productions",
+   "it": "Underdog Productions"
+  },
+  "view": {
+   "ja": "Underdog Productionsは、本図鑑では『アメリカン・ダッド』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Underdog Productions is credited in this atlas as a production/distribution company on works such as American Dad!.",
+   "ko": "Underdog Productions은 본 도감에서 American Dad! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Underdog Productions figura en este atlas como empresa de producción/distribución en obras como American Dad!.",
+   "fr": "Dans cet atlas, Underdog Productions figure au générique d'œuvres telles que American Dad! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Underdog Productions被列为American Dad!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Underdog Productions被列為American Dad!等作品的製作/發行公司。",
+   "pt": "Underdog Productions figura neste atlas como empresa de produção/distribuição em obras como American Dad!.",
+   "de": "Underdog Productions ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie American Dad! aufgeführt.",
+   "it": "In questo atlante, Underdog Productions figura nei crediti come società di produzione/distribuzione per opere come American Dad!."
+  },
+  "works": [
+   "w120"
+  ]
+ },
+ {
+  "id": "viz-media",
+  "key": "VIZ Media",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "VIZ Media",
+   "en": "VIZ Media",
+   "ko": "VIZ Media",
+   "es": "VIZ Media",
+   "fr": "VIZ Media",
+   "zh": "VIZ Media",
+   "zht": "VIZ Media",
+   "pt": "VIZ Media",
+   "de": "VIZ Media",
+   "it": "VIZ Media"
+  },
+  "view": {
+   "ja": "本図鑑では『ゾン100～ゾンビになるまでにしたい100のこと～』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Zom 100: Bucket List of the Dead.",
+   "ko": "이 도감에서는 Zom 100: Bucket List of the Dead 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Zom 100: Bucket List of the Dead.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Zom 100: Bucket List of the Dead.",
+   "zh": "在本图鉴中，它被列为Zom 100: Bucket List of the Dead等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為Zom 100: Bucket List of the Dead等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Zom 100: Bucket List of the Dead.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Zom 100: Bucket List of the Dead genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Zom 100: Bucket List of the Dead."
+  },
+  "works": [
+   "w369"
+  ]
+ },
+ {
+  "id": "vegan-blintzes",
+  "key": "Vegan Blintzes",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Vegan Blintzes",
+   "en": "Vegan Blintzes",
+   "ko": "Vegan Blintzes",
+   "es": "Vegan Blintzes",
+   "fr": "Vegan Blintzes",
+   "zh": "Vegan Blintzes",
+   "zht": "Vegan Blintzes",
+   "pt": "Vegan Blintzes",
+   "de": "Vegan Blintzes",
+   "it": "Vegan Blintzes"
+  },
+  "view": {
+   "ja": "Vegan Blintzesは、本図鑑では『アンダン ～時を超える者～』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Vegan Blintzes is credited in this atlas as a production/distribution company on works such as Undone.",
+   "ko": "Vegan Blintzes은 본 도감에서 Undone 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Vegan Blintzes figura en este atlas como empresa de producción/distribución en obras como Undone.",
+   "fr": "Dans cet atlas, Vegan Blintzes figure au générique d'œuvres telles que Undone en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Vegan Blintzes被列为Undone等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Vegan Blintzes被列為Undone等作品的製作/發行公司。",
+   "pt": "Vegan Blintzes figura neste atlas como empresa de produção/distribuição em obras como Undone.",
+   "de": "Vegan Blintzes ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Undone aufgeführt.",
+   "it": "In questo atlante, Vegan Blintzes figura nei crediti come società di produzione/distribuzione per opere come Undone."
+  },
+  "works": [
+   "w245"
+  ]
+ },
+ {
+  "id": "visual-arts",
+  "key": "Visual Arts",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Visual Arts",
+   "en": "Visual Arts",
+   "ko": "Visual Arts",
+   "es": "Visual Arts",
+   "fr": "Visual Arts",
+   "zh": "Visual Arts",
+   "zht": "Visual Arts",
+   "pt": "Visual Arts",
+   "de": "Visual Arts",
+   "it": "Visual Arts"
+  },
+  "view": {
+   "ja": "Visual Artsは、本図鑑では『Angel Beats!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Visual Arts is credited in this atlas as a production/distribution company on works such as Angel Beats!.",
+   "ko": "Visual Arts은 본 도감에서 Angel Beats! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Visual Arts figura en este atlas como empresa de producción/distribución en obras como Angel Beats!.",
+   "fr": "Dans cet atlas, Visual Arts figure au générique d'œuvres telles que Angel Beats! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Visual Arts被列为Angel Beats!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Visual Arts被列為Angel Beats!等作品的製作/發行公司。",
+   "pt": "Visual Arts figura neste atlas como empresa de produção/distribuição em obras como Angel Beats!.",
+   "de": "Visual Arts ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Angel Beats! aufgeführt.",
+   "it": "In questo atlante, Visual Arts figura nei crediti come società di produzione/distribuzione per opere come Angel Beats!."
+  },
+  "works": [
+   "w128"
+  ]
+ },
+ {
+  "id": "voltage-unlimited",
+  "key": "Voltage Unlimited",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Voltage Unlimited",
+   "en": "Voltage Unlimited",
+   "ko": "Voltage Unlimited",
+   "es": "Voltage Unlimited",
+   "fr": "Voltage Unlimited",
+   "zh": "Voltage Unlimited",
+   "zht": "Voltage Unlimited",
+   "pt": "Voltage Unlimited",
+   "de": "Voltage Unlimited",
+   "it": "Voltage Unlimited"
+  },
+  "view": {
+   "ja": "Voltage Unlimitedは、本図鑑では『スーパー・クルックス』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Voltage Unlimited is credited in this atlas as a production/distribution company on works such as Super Crooks.",
+   "ko": "Voltage Unlimited은 본 도감에서 Super Crooks 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Voltage Unlimited figura en este atlas como empresa de producción/distribución en obras como Super Crooks.",
+   "fr": "Dans cet atlas, Voltage Unlimited figure au générique d'œuvres telles que Super Crooks en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Voltage Unlimited被列为Super Crooks等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Voltage Unlimited被列為Super Crooks等作品的製作/發行公司。",
+   "pt": "Voltage Unlimited figura neste atlas como empresa de produção/distribuição em obras como Super Crooks.",
+   "de": "Voltage Unlimited ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Super Crooks aufgeführt.",
+   "it": "In questo atlante, Voltage Unlimited figura nei crediti come società di produzione/distribuzione per opere come Super Crooks."
+  },
+  "works": [
+   "w305"
+  ]
+ },
+ {
+  "id": "wowmax",
+  "key": "WOWMAX",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "WOWMAX",
+   "en": "WOWMAX",
+   "ko": "WOWMAX",
+   "es": "WOWMAX",
+   "fr": "WOWMAX",
+   "zh": "WOWMAX",
+   "zht": "WOWMAX",
+   "pt": "WOWMAX",
+   "de": "WOWMAX",
+   "it": "WOWMAX"
+  },
+  "view": {
+   "ja": "WOWMAXは、本図鑑では『現実主義勇者の王国再建記』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "WOWMAX is credited in this atlas as a production/distribution company on works such as How a Realist Hero Rebuilt the Kingdom.",
+   "ko": "WOWMAX은 본 도감에서 How a Realist Hero Rebuilt the Kingdom 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "WOWMAX figura en este atlas como empresa de producción/distribución en obras como How a Realist Hero Rebuilt the Kingdom.",
+   "fr": "Dans cet atlas, WOWMAX figure au générique d'œuvres telles que How a Realist Hero Rebuilt the Kingdom en tant que société de production/distribution.",
+   "zh": "在本图鉴中，WOWMAX被列为How a Realist Hero Rebuilt the Kingdom等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，WOWMAX被列為How a Realist Hero Rebuilt the Kingdom等作品的製作/發行公司。",
+   "pt": "WOWMAX figura neste atlas como empresa de produção/distribuição em obras como How a Realist Hero Rebuilt the Kingdom.",
+   "de": "WOWMAX ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie How a Realist Hero Rebuilt the Kingdom aufgeführt.",
+   "it": "In questo atlante, WOWMAX figura nei crediti come società di produzione/distribuzione per opere come How a Realist Hero Rebuilt the Kingdom."
+  },
+  "works": [
+   "w285"
+  ]
+ },
+ {
+  "id": "wilo-productions",
+  "key": "Wilo Productions",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Wilo Productions",
+   "en": "Wilo Productions",
+   "ko": "Wilo Productions",
+   "es": "Wilo Productions",
+   "fr": "Wilo Productions",
+   "zh": "Wilo Productions",
+   "zht": "Wilo Productions",
+   "pt": "Wilo Productions",
+   "de": "Wilo Productions",
+   "it": "Wilo Productions"
+  },
+  "view": {
+   "ja": "Wilo Productionsは、本図鑑では『ボブズ・バーガーズ』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Wilo Productions is credited in this atlas as a production/distribution company on works such as Bob's Burgers.",
+   "ko": "Wilo Productions은 본 도감에서 Bob's Burgers 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Wilo Productions figura en este atlas como empresa de producción/distribución en obras como Bob's Burgers.",
+   "fr": "Dans cet atlas, Wilo Productions figure au générique d'œuvres telles que Bob's Burgers en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Wilo Productions被列为Bob's Burgers等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Wilo Productions被列為Bob's Burgers等作品的製作/發行公司。",
+   "pt": "Wilo Productions figura neste atlas como empresa de produção/distribuição em obras como Bob's Burgers.",
+   "de": "Wilo Productions ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Bob's Burgers aufgeführt.",
+   "it": "In questo atlante, Wilo Productions figura nei crediti come società di produzione/distribuzione per opere come Bob's Burgers."
+  },
+  "works": [
+   "w130"
+  ]
+ },
+ {
+  "id": "wolfsbane",
+  "key": "Wolfsbane",
+  "kind": "studio",
+  "founded": 2018,
+  "hq": null,
+  "name": {
+   "ja": "Wolfsbane",
+   "en": "Wolfsbane",
+   "ko": "Wolfsbane",
+   "es": "Wolfsbane",
+   "fr": "Wolfsbane",
+   "zh": "Wolfsbane",
+   "zht": "Wolfsbane",
+   "pt": "Wolfsbane",
+   "de": "Wolfsbane",
+   "it": "Wolfsbane"
+  },
+  "view": {
+   "ja": "本図鑑では『真の仲間じゃないと勇者のパーティーを追い出されたので、辺境でスローライフすることにしました』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside.",
+   "ko": "이 도감에서는 Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside.",
+   "zh": "在本图鉴中，它被列为Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Banished from the Hero's Party, I Decided to Live a Quiet Life in the Countryside."
+  },
+  "works": [
+   "w296"
+  ]
+ },
+ {
+  "id": "xing",
+  "key": "XING",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "XING",
+   "en": "XING",
+   "ko": "XING",
+   "es": "XING",
+   "fr": "XING",
+   "zh": "XING",
+   "zht": "XING",
+   "pt": "XING",
+   "de": "XING",
+   "it": "XING"
+  },
+  "view": {
+   "ja": "XINGは、本図鑑では『犬とハサミは使いよう』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "XING is credited in this atlas as a production/distribution company on works such as Dog & Scissors.",
+   "ko": "XING은 본 도감에서 Dog & Scissors 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "XING figura en este atlas como empresa de producción/distribución en obras como Dog & Scissors.",
+   "fr": "Dans cet atlas, XING figure au générique d'œuvres telles que Dog & Scissors en tant que société de production/distribution.",
+   "zh": "在本图鉴中，XING被列为Dog & Scissors等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，XING被列為Dog & Scissors等作品的製作/發行公司。",
+   "pt": "XING figura neste atlas como empresa de produção/distribuição em obras como Dog & Scissors.",
+   "de": "XING ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Dog & Scissors aufgeführt.",
+   "it": "In questo atlante, XING figura nei crediti come società di produzione/distribuzione per opere come Dog & Scissors."
+  },
+  "works": [
+   "w142"
+  ]
+ },
+ {
+  "id": "yostar-pictures",
+  "key": "Yostar Pictures",
+  "kind": "producer",
+  "founded": 2020,
+  "hq": null,
+  "name": {
+   "ja": "Yostar Pictures",
+   "en": "Yostar Pictures",
+   "ko": "Yostar Pictures",
+   "es": "Yostar Pictures",
+   "fr": "Yostar Pictures",
+   "zh": "Yostar Pictures",
+   "zht": "Yostar Pictures",
+   "pt": "Yostar Pictures",
+   "de": "Yostar Pictures",
+   "it": "Yostar Pictures"
+  },
+  "view": {
+   "ja": "ゲーム会社Yostarのアニメスタジオ。2020年設立で、『アークナイツ』のアニメ化を自社で担う、ゲーム会社の内製化の例。",
+   "en": "Game company Yostar's anime studio, established in 2020; its in-house Arknights adaptation exemplifies game companies' move to internal production.",
+   "ko": "게임 회사 Yostar의 애니메이션 스튜디오. 2020년 설립되었으며, Arknights의 애니메이션화를 자체적으로 맡은, 게임 회사의 내제화 사례이다.",
+   "es": "El estudio de anime de la compañía de videojuegos Yostar, fundado en 2020; su adaptación interna de Arknights ejemplifica el paso de las compañías de videojuegos a la producción interna.",
+   "fr": "Le studio d'anime de la société de jeux Yostar, fondé en 2020 ; son adaptation interne d'Arknights illustre le mouvement des sociétés de jeux vers la production interne.",
+   "zh": "游戏公司Yostar的动画工作室，成立于2020年；其自主制作的Arknights动画化是游戏公司走向内部制作的典型例子。",
+   "zht": "遊戲公司Yostar的動畫工作室，成立於2020年；其自主製作的Arknights動畫化是遊戲公司走向內部製作的典型例子。",
+   "pt": "O estúdio de anime da empresa de jogos Yostar, fundado em 2020; sua adaptação interna de Arknights exemplifica o movimento das empresas de jogos rumo à produção interna.",
+   "de": "Das Anime-Studio des Spieleunternehmens Yostar, gegründet 2020; seine hausinterne Arknights-Adaption steht beispielhaft für den Übergang von Spieleunternehmen zur Eigenproduktion.",
+   "it": "Lo studio di anime della società di videogiochi Yostar, fondato nel 2020; il suo adattamento interno di Arknights esemplifica il passaggio delle società di videogiochi alla produzione interna."
+  },
+  "works": [
+   "w387"
+  ]
+ },
+ {
+  "id": "yoyogi-animation-academy",
+  "key": "Yoyogi Animation Academy",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Yoyogi Animation Academy",
+   "en": "Yoyogi Animation Academy",
+   "ko": "Yoyogi Animation Academy",
+   "es": "Yoyogi Animation Academy",
+   "fr": "Yoyogi Animation Academy",
+   "zh": "Yoyogi Animation Academy",
+   "zht": "Yoyogi Animation Academy",
+   "pt": "Yoyogi Animation Academy",
+   "de": "Yoyogi Animation Academy",
+   "it": "Yoyogi Animation Academy"
+  },
+  "view": {
+   "ja": "Yoyogi Animation Academyは、本図鑑では『魔王様、リトライ!』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Yoyogi Animation Academy is credited in this atlas as a production/distribution company on works such as Demon Lord, Retry!.",
+   "ko": "Yoyogi Animation Academy는 본 도감에서 Demon Lord, Retry! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Yoyogi Animation Academy figura en este atlas como empresa de producción/distribución en obras como Demon Lord, Retry!.",
+   "fr": "Dans cet atlas, Yoyogi Animation Academy figure au générique d'œuvres telles que Demon Lord, Retry! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Yoyogi Animation Academy被列为Demon Lord, Retry!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Yoyogi Animation Academy被列為Demon Lord, Retry!等作品的製作/發行公司。",
+   "pt": "Yoyogi Animation Academy figura neste atlas como empresa de produção/distribuição em obras como Demon Lord, Retry!.",
+   "de": "Yoyogi Animation Academy ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Demon Lord, Retry! aufgeführt.",
+   "it": "In questo atlante, Yoyogi Animation Academy figura nei crediti come società di produzione/distribuzione per opere come Demon Lord, Retry!."
+  },
+  "works": [
+   "w248"
+  ]
+ },
+ {
+  "id": "yumeta-company",
+  "key": "Yumeta Company",
+  "kind": "producer",
+  "founded": 1990,
+  "hq": null,
+  "name": {
+   "ja": "Yumeta Company",
+   "en": "Yumeta Company",
+   "ko": "Yumeta Company",
+   "es": "Yumeta Company",
+   "fr": "Yumeta Company",
+   "zh": "Yumeta Company",
+   "zht": "Yumeta Company",
+   "pt": "Yumeta Company",
+   "de": "Yumeta Company",
+   "it": "Yumeta Company"
+  },
+  "view": {
+   "ja": "本図鑑では『終末のワルキューレ』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Record of Ragnarok.",
+   "ko": "이 도감에서는 Record of Ragnarok 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Record of Ragnarok.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Record of Ragnarok.",
+   "zh": "在本图鉴中，它被列为Record of Ragnarok等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為Record of Ragnarok等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Record of Ragnarok.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Record of Ragnarok genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Record of Ragnarok."
+  },
+  "works": [
+   "w299"
+  ]
+ },
+ {
+  "id": "zexcs",
+  "key": "ZEXCS",
+  "kind": "studio",
+  "founded": 1998,
+  "hq": null,
+  "name": {
+   "ja": "ZEXCS",
+   "en": "ZEXCS",
+   "ko": "ZEXCS",
+   "es": "ZEXCS",
+   "fr": "ZEXCS",
+   "zh": "ZEXCS",
+   "zht": "ZEXCS",
+   "pt": "ZEXCS",
+   "de": "ZEXCS",
+   "it": "ZEXCS"
+  },
+  "view": {
+   "ja": "1998年設立のスタジオ。少女漫画原作のアニメ化などを手がけてきた。",
+   "en": "A studio founded in 1998, handling shōjo manga adaptations among others.",
+   "ko": "1998년 설립된 스튜디오. 소녀 만화 원작의 애니메이션화 등을 맡아 왔다.",
+   "es": "Un estudio fundado en 1998, que ha realizado adaptaciones de manga shōjo, entre otras.",
+   "fr": "Un studio fondé en 1998, qui a notamment réalisé des adaptations de mangas shōjo.",
+   "zh": "一家成立于1998年的工作室，曾负责少女漫画改编动画等作品。",
+   "zht": "一家成立於1998年的工作室，曾負責少女漫畫改編動畫等作品。",
+   "pt": "Um estúdio fundado em 1998, que realizou adaptações de mangás shōjo, entre outras.",
+   "de": "Ein 1998 gegründetes Studio, das unter anderem Shōjo-Manga-Adaptionen umgesetzt hat.",
+   "it": "Uno studio fondato nel 1998, che ha realizzato, tra l'altro, adattamenti di manga shōjo."
+  },
+  "works": [
+   "w177"
+  ]
+ },
+ {
+  "id": "zack-promotion",
+  "key": "Zack Promotion",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "Zack Promotion",
+   "en": "Zack Promotion",
+   "ko": "Zack Promotion",
+   "es": "Zack Promotion",
+   "fr": "Zack Promotion",
+   "zh": "Zack Promotion",
+   "zht": "Zack Promotion",
+   "pt": "Zack Promotion",
+   "de": "Zack Promotion",
+   "it": "Zack Promotion"
+  },
+  "view": {
+   "ja": "Zack Promotionは、本図鑑では『BLEACH』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "Zack Promotion is credited in this atlas as a production/distribution company on works such as Bleach.",
+   "ko": "Zack Promotion은 본 도감에서 Bleach 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "Zack Promotion figura en este atlas como empresa de producción/distribución en obras como Bleach.",
+   "fr": "Dans cet atlas, Zack Promotion figure au générique d'œuvres telles que Bleach en tant que société de production/distribution.",
+   "zh": "在本图鉴中，Zack Promotion被列为Bleach等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，Zack Promotion被列為Bleach等作品的製作/發行公司。",
+   "pt": "Zack Promotion figura neste atlas como empresa de produção/distribuição em obras como Bleach.",
+   "de": "Zack Promotion ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Bleach aufgeführt.",
+   "it": "In questo atlante, Zack Promotion figura nei crediti come società di produzione/distribuzione per opere come Bleach."
+  },
+  "works": [
+   "w119"
+  ]
+ },
+ {
+  "id": "enish",
+  "key": "enish",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "enish",
+   "en": "enish",
+   "ko": "enish",
+   "es": "enish",
+   "fr": "enish",
+   "zh": "enish",
+   "zht": "enish",
+   "pt": "enish",
+   "de": "enish",
+   "it": "enish"
+  },
+  "view": {
+   "ja": "enishは、本図鑑では『ゆるキャン△』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "enish is credited in this atlas as a production/distribution company on works such as Laid-Back Camp.",
+   "ko": "enish은 본 도감에서 Laid-Back Camp 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "enish figura en este atlas como empresa de producción/distribución en obras como Laid-Back Camp.",
+   "fr": "Dans cet atlas, enish figure au générique d'œuvres telles que Laid-Back Camp en tant que société de production/distribution.",
+   "zh": "在本图鉴中，enish被列为Laid-Back Camp等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，enish被列為Laid-Back Camp等作品的製作/發行公司。",
+   "pt": "enish figura neste atlas como empresa de produção/distribuição em obras como Laid-Back Camp.",
+   "de": "enish ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie Laid-Back Camp aufgeführt.",
+   "it": "In questo atlante, enish figura nei crediti come società di produzione/distribuzione per opere come Laid-Back Camp."
+  },
+  "works": [
+   "w210"
+  ]
+ },
+ {
+  "id": "feel",
+  "key": "feel.",
+  "kind": "studio",
+  "founded": 2002,
+  "hq": null,
+  "name": {
+   "ja": "feel.",
+   "en": "feel.",
+   "ko": "feel.",
+   "es": "feel.",
+   "fr": "feel.",
+   "zh": "feel.",
+   "zht": "feel.",
+   "pt": "feel.",
+   "de": "feel.",
+   "it": "feel."
+  },
+  "view": {
+   "ja": "2002年設立のスタジオ。『やはり俺の青春ラブコメはまちがっている。』などで知られる。",
+   "en": "A studio founded in 2002, known for My Teen Romantic Comedy SNAFU and others.",
+   "ko": "2002년 설립된 스튜디오. My Teen Romantic Comedy SNAFU 등으로 알려져 있다.",
+   "es": "Un estudio fundado en 2002, conocido por My Teen Romantic Comedy SNAFU, entre otras.",
+   "fr": "Un studio fondé en 2002, connu notamment pour My Teen Romantic Comedy SNAFU.",
+   "zh": "一家成立于2002年的工作室，以My Teen Romantic Comedy SNAFU等作品闻名。",
+   "zht": "一家成立於2002年的工作室，以My Teen Romantic Comedy SNAFU等作品聞名。",
+   "pt": "Um estúdio fundado em 2002, conhecido por My Teen Romantic Comedy SNAFU, entre outras.",
+   "de": "Ein 2002 gegründetes Studio, bekannt unter anderem für My Teen Romantic Comedy SNAFU.",
+   "it": "Uno studio fondato nel 2002, noto tra l'altro per My Teen Romantic Comedy SNAFU."
+  },
+  "works": [
+   "w216"
+  ]
+ },
+ {
+  "id": "i0plus",
+  "key": "i0plus",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "i0plus",
+   "en": "i0plus",
+   "ko": "i0plus",
+   "es": "i0plus",
+   "fr": "i0plus",
+   "zh": "i0plus",
+   "zht": "i0plus",
+   "pt": "i0plus",
+   "de": "i0plus",
+   "it": "i0plus"
+  },
+  "view": {
+   "ja": "本図鑑では『ご注文はうさぎですか？』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Is the Order a Rabbit?.",
+   "ko": "이 도감에서는 Is the Order a Rabbit? 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Is the Order a Rabbit?.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Is the Order a Rabbit?.",
+   "zh": "在本图鉴中，它被列为Is the Order a Rabbit?等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Is the Order a Rabbit?等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Is the Order a Rabbit?.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Is the Order a Rabbit? genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Is the Order a Rabbit?."
+  },
+  "works": [
+   "w152"
+  ]
+ },
+ {
+  "id": "infinite",
+  "key": "infinite",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "infinite",
+   "en": "infinite",
+   "ko": "infinite",
+   "es": "infinite",
+   "fr": "infinite",
+   "zh": "infinite",
+   "zht": "infinite",
+   "pt": "infinite",
+   "de": "infinite",
+   "it": "infinite"
+  },
+  "view": {
+   "ja": "infiniteは、本図鑑では『はたらく魔王さま！』などの作品に製作・配給会社としてクレジットされている会社である。",
+   "en": "infinite is credited in this atlas as a production/distribution company on works such as The Devil Is a Part-Timer!.",
+   "ko": "infinite는 본 도감에서 The Devil Is a Part-Timer! 등의 작품에 제작·배급사로 크레딧에 올라 있는 회사이다.",
+   "es": "infinite figura en este atlas como empresa de producción/distribución en obras como The Devil Is a Part-Timer!.",
+   "fr": "Dans cet atlas, infinite figure au générique d'œuvres telles que The Devil Is a Part-Timer! en tant que société de production/distribution.",
+   "zh": "在本图鉴中，infinite被列为The Devil Is a Part-Timer!等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，infinite被列為The Devil Is a Part-Timer!等作品的製作/發行公司。",
+   "pt": "infinite figura neste atlas como empresa de produção/distribuição em obras como The Devil Is a Part-Timer!.",
+   "de": "infinite ist in diesem Atlas als Produktions-/Vertriebsunternehmen bei Werken wie The Devil Is a Part-Timer! aufgeführt.",
+   "it": "In questo atlante, infinite figura nei crediti come società di produzione/distribuzione per opere come The Devil Is a Part-Timer!."
+  },
+  "works": [
+   "w141"
+  ]
+ },
+ {
+  "id": "production-doa",
+  "key": "production doA",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "production doA",
+   "en": "production doA",
+   "ko": "production doA",
+   "es": "production doA",
+   "fr": "production doA",
+   "zh": "production doA",
+   "zht": "production doA",
+   "pt": "production doA",
+   "de": "production doA",
+   "it": "production doA"
+  },
+  "view": {
+   "ja": "本図鑑では『ご注文はうさぎですか？』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Is the Order a Rabbit?.",
+   "ko": "이 도감에서는 Is the Order a Rabbit? 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Is the Order a Rabbit?.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Is the Order a Rabbit?.",
+   "zh": "在本图鉴中，它被列为Is the Order a Rabbit?等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為Is the Order a Rabbit?等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Is the Order a Rabbit?.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Is the Order a Rabbit? genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Is the Order a Rabbit?."
+  },
+  "works": [
+   "w152"
+  ]
+ },
+ {
+  "id": "production-reed",
+  "key": "production reed",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "production reed",
+   "en": "production reed",
+   "ko": "production reed",
+   "es": "production reed",
+   "fr": "production reed",
+   "zh": "production reed",
+   "zht": "production reed",
+   "pt": "production reed",
+   "de": "production reed",
+   "it": "production reed"
+  },
+  "view": {
+   "ja": "本図鑑では『異世界はスマートフォンとともに。』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as In Another World with My Smartphone.",
+   "ko": "이 도감에서는 In Another World with My Smartphone 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como In Another World with My Smartphone.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que In Another World with My Smartphone.",
+   "zh": "在本图鉴中，它被列为In Another World with My Smartphone等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為In Another World with My Smartphone等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como In Another World with My Smartphone.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie In Another World with My Smartphone genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come In Another World with My Smartphone."
+  },
+  "works": [
+   "w194"
+  ]
+ },
+ {
+  "id": "project-no-9",
+  "key": "project No.9",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "project No.9",
+   "en": "project No.9",
+   "ko": "project No.9",
+   "es": "project No.9",
+   "fr": "project No.9",
+   "zh": "project No.9",
+   "zht": "project No.9",
+   "pt": "project No.9",
+   "de": "project No.9",
+   "it": "project No.9"
+  },
+  "view": {
+   "ja": "本図鑑では『喧嘩番長 乙女-Girl Beats Boys-』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as Kenka Banchou Otome: Girl Beats Boys.",
+   "ko": "이 도감에서는 Kenka Banchou Otome: Girl Beats Boys 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como Kenka Banchou Otome: Girl Beats Boys.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que Kenka Banchou Otome: Girl Beats Boys.",
+   "zh": "在本图鉴中，它被列为Kenka Banchou Otome: Girl Beats Boys等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為Kenka Banchou Otome: Girl Beats Boys等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como Kenka Banchou Otome: Girl Beats Boys.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie Kenka Banchou Otome: Girl Beats Boys genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come Kenka Banchou Otome: Girl Beats Boys."
+  },
+  "works": [
+   "w188"
+  ]
+ },
+ {
+  "id": "qooop",
+  "key": "qooop",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "qooop",
+   "en": "qooop",
+   "ko": "qooop",
+   "es": "qooop",
+   "fr": "qooop",
+   "zh": "qooop",
+   "zht": "qooop",
+   "pt": "qooop",
+   "de": "qooop",
+   "it": "qooop"
+  },
+  "view": {
+   "ja": "本図鑑では『ぐらんぶる』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Grand Blue Dreaming.",
+   "ko": "이 도감에서는 Grand Blue Dreaming 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Grand Blue Dreaming.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Grand Blue Dreaming.",
+   "zh": "在本图鉴中，它被列为Grand Blue Dreaming等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Grand Blue Dreaming等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Grand Blue Dreaming.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Grand Blue Dreaming genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Grand Blue Dreaming."
+  },
+  "works": [
+   "w224"
+  ]
+ },
+ {
+  "id": "studio-mother",
+  "key": "studio MOTHER",
+  "kind": "producer",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "studio MOTHER",
+   "en": "studio MOTHER",
+   "ko": "studio MOTHER",
+   "es": "studio MOTHER",
+   "fr": "studio MOTHER",
+   "zh": "studio MOTHER",
+   "zht": "studio MOTHER",
+   "pt": "studio MOTHER",
+   "de": "studio MOTHER",
+   "it": "studio MOTHER"
+  },
+  "view": {
+   "ja": "本図鑑では『転生貴族、鑑定スキルで成り上がる』などの作品に製作・配給会社としてクレジットされている。",
+   "en": "In this atlas it is credited as a production/distribution company on works such as As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World.",
+   "ko": "이 도감에서는 As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 등의 작품에 제작·배급사로 크레딧되어 있다.",
+   "es": "En este atlas figura como empresa de producción/distribución en obras como As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World.",
+   "fr": "Dans cet atlas, elle est créditée comme société de production/distribution sur des œuvres telles que As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World.",
+   "zh": "在本图鉴中，它被列为As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World等作品的制作/发行公司。",
+   "zht": "在本圖鑑中，它被列為As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World等作品的製作/發行公司。",
+   "pt": "Neste atlas, é creditada como empresa de produção/distribuição em obras como As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World.",
+   "de": "In diesem Atlas wird sie als Produktions-/Vertriebsunternehmen bei Werken wie As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World genannt.",
+   "it": "In questo atlante è accreditata come società di produzione/distribuzione in opere come As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World."
+  },
+  "works": [
+   "w397"
+  ]
+ },
+ {
+  "id": "pierrot-plus",
+  "key": "ぴえろプラス",
+  "kind": "studio",
+  "founded": 2009,
+  "hq": null,
+  "name": {
+   "ja": "ぴえろプラス",
+   "en": "Pierrot Plus",
+   "ko": "Pierrot Plus",
+   "es": "Pierrot Plus",
+   "fr": "Pierrot Plus",
+   "zh": "Pierrot Plus",
+   "zht": "Pierrot Plus",
+   "pt": "Pierrot Plus",
+   "de": "Pierrot Plus",
+   "it": "Pierrot Plus"
+  },
+  "view": {
+   "ja": "本図鑑では『さばげぶっ！』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Survival Game Club.",
+   "ko": "이 도감에서는 Survival Game Club 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Survival Game Club.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Survival Game Club.",
+   "zh": "在本图鉴中，它被列为Survival Game Club等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Survival Game Club等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Survival Game Club.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Survival Game Club genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Survival Game Club."
+  },
+  "works": [
+   "w157"
+  ]
+ },
+ {
+  "id": "actas",
+  "key": "アクタス",
+  "kind": "studio",
+  "founded": 1998,
+  "hq": null,
+  "name": {
+   "ja": "アクタス",
+   "en": "Actas",
+   "ko": "Actas",
+   "es": "Actas",
+   "fr": "Actas",
+   "zh": "Actas",
+   "zht": "Actas",
+   "pt": "Actas",
+   "de": "Actas",
+   "it": "Actas"
+  },
+  "view": {
+   "ja": "本図鑑では『英雄教室』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as CLASSROOM FOR HEROES.",
+   "ko": "이 도감에서는 CLASSROOM FOR HEROES 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como CLASSROOM FOR HEROES.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que CLASSROOM FOR HEROES.",
+   "zh": "在本图鉴中，它被列为CLASSROOM FOR HEROES等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為CLASSROOM FOR HEROES等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como CLASSROOM FOR HEROES.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie CLASSROOM FOR HEROES genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come CLASSROOM FOR HEROES."
+  },
+  "works": [
+   "w344"
+  ]
+ },
+ {
+  "id": "okuruto-noboru",
+  "key": "オクルトノボル",
+  "kind": "studio",
+  "founded": 2017,
+  "hq": null,
+  "name": {
+   "ja": "オクルトノボル",
+   "en": "Okuruto Noboru",
+   "ko": "Okuruto Noboru",
+   "es": "Okuruto Noboru",
+   "fr": "Okuruto Noboru",
+   "zh": "Okuruto Noboru",
+   "zht": "Okuruto Noboru",
+   "pt": "Okuruto Noboru",
+   "de": "Okuruto Noboru",
+   "it": "Okuruto Noboru"
+  },
+  "view": {
+   "ja": "本図鑑では『即死チートが最強すぎて、異世界のやつらがまるで相手にならないんですが。』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as My Instant Death Ability Is Overpowered.",
+   "ko": "이 도감에서는 My Instant Death Ability Is Overpowered 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como My Instant Death Ability Is Overpowered.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que My Instant Death Ability Is Overpowered.",
+   "zh": "在本图鉴中，它被列为My Instant Death Ability Is Overpowered等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為My Instant Death Ability Is Overpowered等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como My Instant Death Ability Is Overpowered.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie My Instant Death Ability Is Overpowered genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come My Instant Death Ability Is Overpowered."
+  },
+  "works": [
+   "w395"
+  ]
+ },
+ {
+  "id": "creators-in-pack",
+  "key": "クリエイターズインパック",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "クリエイターズインパック",
+   "en": "Creators in Pack",
+   "ko": "Creators in Pack",
+   "es": "Creators in Pack",
+   "fr": "Creators in Pack",
+   "zh": "Creators in Pack",
+   "zht": "Creators in Pack",
+   "pt": "Creators in Pack",
+   "de": "Creators in Pack",
+   "it": "Creators in Pack"
+  },
+  "view": {
+   "ja": "クリエイターズインパックは、本図鑑では『立花館To Lieあんぐる』などの作品にアニメーション制作会社としてクレジットされている会社である。",
+   "en": "Creators in Pack is credited in this atlas as an animation studio on works such as Love To-LIE-Angle.",
+   "ko": "Creators in Pack은 본 도감에서 Love To-LIE-Angle 등의 작품에 애니메이션 제작사로 크레딧에 올라 있는 회사이다.",
+   "es": "Creators in Pack figura en este atlas como estudio de animación en obras como Love To-LIE-Angle.",
+   "fr": "Dans cet atlas, Creators in Pack figure au générique d'œuvres telles que Love To-LIE-Angle en tant que studio d'animation.",
+   "zh": "在本图鉴中，Creators in Pack被列为Love To-LIE-Angle等作品的动画制作公司。",
+   "zht": "在本圖鑑中，Creators in Pack被列為Love To-LIE-Angle等作品的動畫製作公司。",
+   "pt": "Creators in Pack figura neste atlas como estúdio de animação em obras como Love To-LIE-Angle.",
+   "de": "Creators in Pack ist in diesem Atlas als Animationsstudio bei Werken wie Love To-LIE-Angle aufgeführt.",
+   "it": "In questo atlante, Creators in Pack figura nei crediti come studio di animazione per opere come Love To-LIE-Angle."
+  },
+  "works": [
+   "w218"
+  ]
+ },
+ {
+  "id": "signal-md",
+  "key": "シグナル・エムディ",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "シグナル・エムディ",
+   "en": "Signal.MD",
+   "ko": "Signal.MD",
+   "es": "Signal.MD",
+   "fr": "Signal.MD",
+   "zh": "Signal.MD",
+   "zht": "Signal.MD",
+   "pt": "Signal.MD",
+   "de": "Signal.MD",
+   "it": "Signal.MD"
+  },
+  "view": {
+   "ja": "本図鑑では『サイダーのように言葉が湧き上がる』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Words Bubble Up Like Soda Pop.",
+   "ko": "이 도감에서는 Words Bubble Up Like Soda Pop 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Words Bubble Up Like Soda Pop.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Words Bubble Up Like Soda Pop.",
+   "zh": "在本图鉴中，它被列为Words Bubble Up Like Soda Pop等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Words Bubble Up Like Soda Pop等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Words Bubble Up Like Soda Pop.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Words Bubble Up Like Soda Pop genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Words Bubble Up Like Soda Pop."
+  },
+  "works": [
+   "w308"
+  ]
+ },
+ {
+  "id": "shin-ei-animation",
+  "key": "シンエイ動画",
+  "kind": "studio",
+  "founded": 1976,
+  "hq": null,
+  "name": {
+   "ja": "シンエイ動画",
+   "en": "Shin-Ei Animation",
+   "ko": "Shin-Ei Animation",
+   "es": "Shin-Ei Animation",
+   "fr": "Shin-Ei Animation",
+   "zh": "Shin-Ei Animation",
+   "zht": "Shin-Ei Animation",
+   "pt": "Shin-Ei Animation",
+   "de": "Shin-Ei Animation",
+   "it": "Shin-Ei Animation"
+  },
+  "view": {
+   "ja": "『ドラえもん』『クレヨンしんちゃん』を担う国民的スタジオ。1976年の設立以来、家族向けアニメの中心であり続ける。",
+   "en": "The national studio behind Doraemon and Crayon Shin-chan; since 1976 it has remained the centre of family anime.",
+   "ko": "Doraemon과 Crayon Shin-chan을 담당하는 국민적 스튜디오. 1976년 설립 이래 가족용 애니메이션의 중심으로 자리해 왔다.",
+   "es": "El estudio nacional detrás de Doraemon y Crayon Shin-chan; desde 1976 ha seguido siendo el centro del anime familiar.",
+   "fr": "Le studio national derrière Doraemon et Crayon Shin-chan ; depuis 1976, il reste le centre de l'anime familial.",
+   "zh": "负责Doraemon和Crayon Shin-chan的国民级工作室；自1976年成立以来，它一直是家庭向动画的中心。",
+   "zht": "負責Doraemon和Crayon Shin-chan的國民級工作室；自1976年成立以來，它一直是家庭向動畫的中心。",
+   "pt": "O estúdio nacional por trás de Doraemon e Crayon Shin-chan; desde 1976, continua sendo o centro do anime familiar.",
+   "de": "Das nationale Studio hinter Doraemon und Crayon Shin-chan; seit 1976 ist es das Zentrum des Familien-Anime geblieben.",
+   "it": "Lo studio nazionale dietro Doraemon e Crayon Shin-chan; dal 1976 è rimasto il centro dell'anime per famiglie."
+  },
+  "works": [
+   "w155"
+  ]
+ },
+ {
+  "id": "studio-voln",
+  "key": "スタジオヴォルン",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "スタジオヴォルン",
+   "en": "Studio VOLN",
+   "ko": "Studio VOLN",
+   "es": "Studio VOLN",
+   "fr": "Studio VOLN",
+   "zh": "Studio VOLN",
+   "zht": "Studio VOLN",
+   "pt": "Studio VOLN",
+   "de": "Studio VOLN",
+   "it": "Studio VOLN"
+  },
+  "view": {
+   "ja": "本図鑑では『からくりサーカス』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Karakuri Circus.",
+   "ko": "이 도감에서는 Karakuri Circus 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Karakuri Circus.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Karakuri Circus.",
+   "zh": "在本图鉴中，它被列为Karakuri Circus等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Karakuri Circus等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Karakuri Circus.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Karakuri Circus genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Karakuri Circus."
+  },
+  "works": [
+   "w234"
+  ]
+ },
+ {
+  "id": "nomad",
+  "key": "ノーマッド",
+  "kind": "studio",
+  "founded": null,
+  "hq": null,
+  "name": {
+   "ja": "ノーマッド",
+   "en": "Nomad",
+   "ko": "Nomad",
+   "es": "Nomad",
+   "fr": "Nomad",
+   "zh": "Nomad",
+   "zht": "Nomad",
+   "pt": "Nomad",
+   "de": "Nomad",
+   "it": "Nomad"
+  },
+  "view": {
+   "ja": "2003年設立のスタジオ。小規模な体制で多様なジャンルの作品を手がける。",
+   "en": "A studio founded in 2003, handling diverse genres with a small structure.",
+   "ko": "2003년 설립된 스튜디오. 소규모 체제로 다양한 장르의 작품을 다룬다.",
+   "es": "Un estudio fundado en 2003, que aborda géneros diversos con una estructura pequeña.",
+   "fr": "Un studio fondé en 2003, qui traite des genres variés avec une petite structure.",
+   "zh": "一家成立于2003年的工作室，以小规模体制制作多种类型的作品。",
+   "zht": "一家成立於2003年的工作室，以小規模體制製作多種類型的作品。",
+   "pt": "Um estúdio fundado em 2003, que trabalha com gêneros diversos em uma estrutura pequena.",
+   "de": "Ein 2003 gegründetes Studio, das mit kleiner Struktur vielfältige Genres bearbeitet.",
+   "it": "Uno studio fondato nel 2003, che tratta generi diversi con una struttura ridotta."
+  },
+  "works": [
+   "w148"
+  ]
+ },
+ {
+  "id": "bridge",
+  "key": "ブリッジ",
+  "kind": "studio",
+  "founded": 2007,
+  "hq": null,
+  "name": {
+   "ja": "ブリッジ",
+   "en": "Bridge",
+   "ko": "Bridge",
+   "es": "Bridge",
+   "fr": "Bridge",
+   "zh": "Bridge",
+   "zht": "Bridge",
+   "pt": "Bridge",
+   "de": "Bridge",
+   "it": "Bridge"
+  },
+  "view": {
+   "ja": "本図鑑では『SHAMAN KING』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as SHAMAN KING.",
+   "ko": "이 도감에서는 SHAMAN KING 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como SHAMAN KING.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que SHAMAN KING.",
+   "zh": "在本图鉴中，它被列为SHAMAN KING等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為SHAMAN KING等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como SHAMAN KING.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie SHAMAN KING genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come SHAMAN KING."
+  },
+  "works": [
+   "w287"
+  ]
+ },
+ {
+  "id": "production-ims",
+  "key": "プロダクションアイムズ",
+  "kind": "studio",
+  "founded": 2013,
+  "hq": null,
+  "name": {
+   "ja": "プロダクションアイムズ",
+   "en": "Production IMS",
+   "ko": "Production IMS",
+   "es": "Production IMS",
+   "fr": "Production IMS",
+   "zh": "Production IMS",
+   "zht": "Production IMS",
+   "pt": "Production IMS",
+   "de": "Production IMS",
+   "it": "Production IMS"
+  },
+  "view": {
+   "ja": "本図鑑では『たくのみ。』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Takunomi.",
+   "ko": "이 도감에서는 Takunomi 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Takunomi.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Takunomi.",
+   "zh": "在本图鉴中，它被列为Takunomi等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Takunomi等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Takunomi.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Takunomi genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Takunomi."
+  },
+  "works": [
+   "w211"
+  ]
+ },
+ {
+  "id": "magic-bus",
+  "key": "マジックバス",
+  "kind": "studio",
+  "founded": 1977,
+  "hq": null,
+  "name": {
+   "ja": "マジックバス",
+   "en": "Magic Bus",
+   "ko": "Magic Bus",
+   "es": "Magic Bus",
+   "fr": "Magic Bus",
+   "zh": "Magic Bus",
+   "zht": "Magic Bus",
+   "pt": "Magic Bus",
+   "de": "Magic Bus",
+   "it": "Magic Bus"
+  },
+  "view": {
+   "ja": "本図鑑では『デス・パレード』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Death Parade.",
+   "ko": "이 도감에서는 Death Parade 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Death Parade.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Death Parade.",
+   "zh": "在本图鉴中，它被列为Death Parade等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Death Parade等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Death Parade.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Death Parade genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Death Parade."
+  },
+  "works": [
+   "w162"
+  ]
+ },
+ {
+  "id": "asahi-production",
+  "key": "旭プロダクション",
+  "kind": "studio",
+  "founded": 1973,
+  "hq": null,
+  "name": {
+   "ja": "旭プロダクション",
+   "en": "Asahi Production",
+   "ko": "Asahi Production",
+   "es": "Asahi Production",
+   "fr": "Asahi Production",
+   "zh": "Asahi Production",
+   "zht": "Asahi Production",
+   "pt": "Asahi Production",
+   "de": "Asahi Production",
+   "it": "Asahi Production"
+  },
+  "view": {
+   "ja": "本図鑑では『外れスキル《木の実マスター》 ～スキルの実（食べたら死ぬ）を無限に食べられるようになった件について～』などの作品にアニメーション制作会社としてクレジットされている。",
+   "en": "In this atlas it is credited as an animation studio on works such as Bogus Skill «Fruitmaster» ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~.",
+   "ko": "이 도감에서는 Bogus Skill «Fruitmaster» ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~ 등의 작품에 애니메이션 제작사로 크레딧되어 있다.",
+   "es": "En este atlas figura como estudio de animación en obras como Bogus Skill «Fruitmaster» ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~.",
+   "fr": "Dans cet atlas, elle est créditée comme studio d'animation sur des œuvres telles que Bogus Skill «Fruitmaster» ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~.",
+   "zh": "在本图鉴中，它被列为Bogus Skill «Fruitmaster» ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~等作品的动画制作公司。",
+   "zht": "在本圖鑑中，它被列為Bogus Skill «Fruitmaster» ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~等作品的動畫製作公司。",
+   "pt": "Neste atlas, é creditada como estúdio de animação em obras como Bogus Skill «Fruitmaster» ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~.",
+   "de": "In diesem Atlas wird sie als Animationsstudio bei Werken wie Bogus Skill «Fruitmaster» ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~ genannt.",
+   "it": "In questo atlante è accreditata come studio di animazione in opere come Bogus Skill «Fruitmaster» ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~."
+  },
+  "works": [
+   "w430"
   ]
  }
 ];
