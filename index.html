@@ -646,6 +646,8 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
 .ag-eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--dim);margin-bottom:8px}
 .ag-eyebrow .ag-rec{color:var(--rec)}
 .ag-title{font-family:var(--display);font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.ag-sec{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--amber);margin-top:24px}
+.ag-sec + .ag-steps,.ag-sec + .ag-intro{margin-top:10px}
 .ag-intro{font-size:14px;line-height:1.65;color:var(--bone);margin-top:10px}
 .ag-intro .ja,.ag-step .ja{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
 .ag-steps{list-style:none;margin-top:16px;display:grid;gap:14px;counter-reset:agstep}
@@ -3405,15 +3407,24 @@ html[data-pr-season="summer"] #prAmb{filter:saturate(1.15)}
      screen, not ARCADE. -->
 <div class="ag-overlay" id="appGuideOverlay" hidden>
   <div class="ag-card" id="appGuideCard" role="dialog" aria-modal="true" aria-labelledby="appGuideTitle">
-    <p class="ag-eyebrow">CHRISTOPHER STUDIO <span class="ag-rec">●</span> <span data-i18n="howTo">HOW TO</span></p>
-    <h3 class="ag-title" id="appGuideTitle" data-i18n="agTitle">Use Christopher Studio as an app</h3>
-    <p class="ag-intro" data-i18n="agIntro">Add this Studio entrance to your home screen and it opens right away, just like an app — every room behind one door.<span class="ja" lang="ja">この Studio の入口をホーム画面に追加すると、アプリのようにすぐ開けます。全部の部屋への入口です。</span></p>
+    <p class="ag-eyebrow">CHRISTOPHER STUDIO <span class="ag-rec">●</span> <span id="appGuideHowTo">使い方</span></p>
+    <h3 class="ag-title" id="appGuideTitle">Christopher Studio をアプリとして使う</h3>
+    <p class="ag-intro" id="appGuideIntro">この Studio の入口をホーム画面に追加すると、アプリのようにすぐ開けます。全部の部屋への入口です。</p>
+    <h4 class="ag-sec" id="appGuideSecDoor">入口 — 1つで全部の部屋へ</h4>
     <ol class="ag-steps">
-      <li class="ag-step" data-i18n="agStep1" data-i18n-rich><b>Stay on this page.</b> The steps below add this Studio entrance itself — there is no need to open any of the rooms first. Just follow the one step for your device.<span class="ja" lang="ja">このページのままで大丈夫です。下の手順で、この Studio の入口そのものを追加します。部屋を開く必要はありません。お使いの端末の手順だけを行ってください。</span></li>
-      <li class="ag-step" data-i18n="agStep2" data-i18n-rich><b>iPhone / iPad (Safari):</b> tap the Share button, choose “Add to Home Screen”, then tap “Add”.<span class="ja" lang="ja">共有ボタンをタップし、「ホーム画面に追加」を選んで、「追加」を押します。</span></li>
-      <li class="ag-step" data-i18n="agStep3" data-i18n-rich><b>Android (Chrome):</b> open the menu at the top right and choose “Install app” (or “Add to Home screen”).<span class="ja" lang="ja">右上のメニューを開き、「アプリをインストール」（または「ホーム画面に追加」）を選びます。</span></li>
+      <li class="ag-step" id="appGuideStep1"><b>このページのままで大丈夫です。</b>下の手順で、この Studio の入口そのものを追加します。部屋を開く必要はありません。お使いの端末の手順だけを行ってください。</li>
+      <li class="ag-step" id="appGuideStep2"><b>iPhone / iPad (Safari)：</b>共有ボタンをタップし、「ホーム画面に追加」を選んで、「追加」を押します。</li>
+      <li class="ag-step" id="appGuideStep3"><b>Android (Chrome)：</b>右上のメニューを開き、「アプリをインストール」（または「ホーム画面に追加」）を選びます。</li>
     </ol>
-    <button type="button" class="ag-close" id="appGuideClose" data-i18n="close">Close <span class="ja" lang="ja">／ 閉じる</span></button>
+    <h4 class="ag-sec" id="appGuideSecRooms">部屋ごとに個別に追加もできます</h4>
+    <p class="ag-intro" id="appGuideRoomsIntro">各部屋（カード）も、それぞれ専用のアイコンを持つ独立したアプリとして使えます。よく使う部屋を追加しておけば、入口を通らずに、その部屋のアイコンから直接開けます。</p>
+    <ol class="ag-steps">
+      <li class="ag-step" id="appGuideRoomStep1"><b>まず追加したい部屋を開きます。</b>追加したい部屋のカードをタップして、その部屋の中に入ってください。</li>
+      <li class="ag-step" id="appGuideRoomStep2"><b>iPhone / iPad (Safari)：</b>共有ボタンをタップし、「ホーム画面に追加」を選んで、「追加」を押します。</li>
+      <li class="ag-step" id="appGuideRoomStep3"><b>Android (Chrome)：</b>右上のメニューを開き、「アプリをインストール」（または「ホーム画面に追加」）を選びます。</li>
+      <li class="ag-step" id="appGuideRoomStep4">これで、その部屋専用のアイコンがホーム画面に並びます。タップすればその部屋が直接開けます。</li>
+    </ol>
+    <button type="button" class="ag-close" id="appGuideClose">閉じる</button>
   </div>
 </div>
 <script>
@@ -3464,6 +3475,210 @@ html[data-pr-season="summer"] #prAmb{filter:saturate(1.15)}
     closeBtn.addEventListener("click", close);
     ov.addEventListener("click", function(ev){ if(ev.target === ov) close(); });
     document.addEventListener("keydown", function(ev){ if(ev && ev.key === "Escape" && !ov.hidden) close(); });
+  }catch(e){ /* the guide is a signpost — never break the door */ }
+})();
+</script>
+<script>
+/* BN-526b (2026-12-21, Ryuichi order): the app-guide panel speaks ONE
+   language — the language chosen in the UI. The designed EN+JA two-line
+   layout is retired inside this panel only: every string lives in
+   __AG_TEXT__ in all ten studio languages, the static HTML carries the
+   default (ja), and the panel re-renders on every studio-lang-change.
+   The panel also documents the second way in: each room (card) is an
+   app of its own, with its own manifest and icon, added from inside
+   the room and opened straight from its home-screen icon. */
+window.__AG_TEXT__ = {
+ "howTo": {
+  "en": "HOW TO",
+  "ja": "使い方",
+  "ko": "사용 방법",
+  "es": "CÓMO SE USA",
+  "fr": "MODE D'EMPLOI",
+  "zh": "使用方法",
+  "zht": "使用方法",
+  "pt": "COMO USAR",
+  "de": "SO GEHT'S",
+  "it": "COME SI USA"
+ },
+ "title": {
+  "en": "Use Christopher Studio as an app",
+  "ja": "Christopher Studio をアプリとして使う",
+  "ko": "Christopher Studio를 앱으로 사용하기",
+  "es": "Usa Christopher Studio como una app",
+  "fr": "Utiliser Christopher Studio comme une application",
+  "zh": "将 Christopher Studio 作为应用使用",
+  "zht": "將 Christopher Studio 作為應用程式使用",
+  "pt": "Use o Christopher Studio como um app",
+  "de": "Christopher Studio als App verwenden",
+  "it": "Usa Christopher Studio come un'app"
+ },
+ "intro": {
+  "en": "Add this Studio entrance to your home screen and it opens right away, just like an app — every room behind one door.",
+  "ja": "この Studio の入口をホーム画面に追加すると、アプリのようにすぐ開けます。全部の部屋への入口です。",
+  "ko": "이 Studio 입구를 홈 화면에 추가하면 앱처럼 바로 열립니다 — 하나의 문 뒤에 방이 모두 있습니다.",
+  "es": "Añade esta entrada del Studio a tu pantalla de inicio y se abrirá al instante, como una app: todas las salas tras una sola puerta.",
+  "fr": "Ajoutez cette entrée du Studio à votre écran d'accueil et elle s'ouvrira aussitôt, comme une application — toutes les pièces derrière une seule porte.",
+  "zh": "把这个 Studio 入口添加到主屏幕，它就会像应用一样立即打开——一扇门后面就是全部房间。",
+  "zht": "把這個 Studio 入口加入主畫面，它就會像應用程式一樣立即開啟——一扇門後面就是全部房間。",
+  "pt": "Adicione esta entrada do Studio à sua tela inicial e ela abrirá na hora, como um app — todas as salas atrás de uma única porta.",
+  "de": "Füge diesen Studio-Eingang zu deinem Startbildschirm hinzu, und er öffnet sich sofort, genau wie eine App — alle Räume hinter einer Tür.",
+  "it": "Aggiungi questo ingresso dello Studio alla schermata Home e si aprirà subito, proprio come un'app — tutte le stanze dietro un'unica porta."
+ },
+ "secDoor": {
+  "en": "THE ENTRANCE — ONE ICON FOR EVERY ROOM",
+  "ja": "入口 — 1つで全部の部屋へ",
+  "ko": "입구 — 하나로 모든 방에",
+  "es": "LA ENTRADA: UN ICONO PARA TODAS LAS SALAS",
+  "fr": "L'ENTRÉE — UNE ICÔNE POUR TOUTES LES PIÈCES",
+  "zh": "入口——一个图标通往全部房间",
+  "zht": "入口——一個圖示通往全部房間",
+  "pt": "A ENTRADA — UM ÍCONE PARA TODAS AS SALAS",
+  "de": "DER EINGANG — EIN SYMBOL FÜR ALLE RÄUME",
+  "it": "L'INGRESSO — UN'ICONA PER TUTTE LE STANZE"
+ },
+ "step1": {
+  "en": "<b>Stay on this page.</b> The steps below add this Studio entrance itself — there is no need to open any of the rooms first. Just follow the one step for your device.",
+  "ja": "<b>このページのままで大丈夫です。</b>下の手順で、この Studio の入口そのものを追加します。部屋を開く必要はありません。お使いの端末の手順だけを行ってください。",
+  "ko": "<b>이 페이지에 그대로 머무르세요.</b> 아래 단계는 이 Studio 입구 자체를 추가합니다 — 먼저 어느 방을 열 필요가 없습니다. 사용 중인 기기에 맞는 단계 하나만 따르면 됩니다.",
+  "es": "<b>Quédate en esta página.</b> Los pasos siguientes añaden esta entrada del Studio en sí: no hace falta abrir ninguna sala primero. Sigue solo el paso de tu dispositivo.",
+  "fr": "<b>Restez sur cette page.</b> Les étapes ci-dessous ajoutent cette entrée du Studio elle-même — nul besoin d'ouvrir l'une des pièces d'abord. Suivez simplement l'étape correspondant à votre appareil.",
+  "zh": "<b>请停留在此页面。</b>以下步骤添加的是这个 Studio 入口本身——无需先打开任何房间。只需按照适用于您设备的那个步骤操作即可。",
+  "zht": "<b>請停留在此頁面。</b>以下步驟加入的是這個 Studio 入口本身——無需先開啟任何房間。只需按照適用於您裝置的那個步驟操作即可。",
+  "pt": "<b>Permaneça nesta página.</b> Os passos abaixo adicionam esta própria entrada do Studio — não é preciso abrir nenhuma sala antes. Basta seguir o passo do seu dispositivo.",
+  "de": "<b>Bleib auf dieser Seite.</b> Die Schritte unten fügen diesen Studio-Eingang selbst hinzu — du musst vorher keinen der Räume öffnen. Folge einfach dem einen Schritt für dein Gerät.",
+  "it": "<b>Resta su questa pagina.</b> I passaggi qui sotto aggiungono proprio questo ingresso dello Studio — non serve aprire prima nessuna stanza. Segui semplicemente il passaggio per il tuo dispositivo."
+ },
+ "step2": {
+  "en": "<b>iPhone / iPad (Safari):</b> tap the Share button, choose “Add to Home Screen”, then tap “Add”.",
+  "ja": "<b>iPhone / iPad (Safari)：</b>共有ボタンをタップし、「ホーム画面に追加」を選んで、「追加」を押します。",
+  "ko": "<b>iPhone / iPad (Safari):</b> 공유 버튼을 탭하고 “홈 화면에 추가”를 선택한 뒤 “추가”를 탭하세요.",
+  "es": "<b>iPhone / iPad (Safari):</b> toca el botón Compartir, elige «Añadir a pantalla de inicio» y luego toca «Añadir».",
+  "fr": "<b>iPhone / iPad (Safari) :</b> touchez le bouton Partager, choisissez « Sur l'écran d'accueil », puis touchez « Ajouter ».",
+  "zh": "<b>iPhone / iPad（Safari）：</b>点按分享按钮，选择“添加到主屏幕”，然后点按“添加”。",
+  "zht": "<b>iPhone / iPad（Safari）：</b>點按分享按鈕，選擇「加入主畫面」，然後點按「加入」。",
+  "pt": "<b>iPhone / iPad (Safari):</b> toque no botão Compartilhar, escolha “Adicionar à Tela de Início” e depois toque em “Adicionar”.",
+  "de": "<b>iPhone / iPad (Safari):</b> Tippe auf die Teilen-Schaltfläche, wähle „Zum Home-Bildschirm“ und tippe dann auf „Hinzufügen“.",
+  "it": "<b>iPhone / iPad (Safari):</b> tocca il pulsante Condividi, scegli «Aggiungi a schermata Home», poi tocca «Aggiungi»."
+ },
+ "step3": {
+  "en": "<b>Android (Chrome):</b> open the menu at the top right and choose “Install app” (or “Add to Home screen”).",
+  "ja": "<b>Android (Chrome)：</b>右上のメニューを開き、「アプリをインストール」（または「ホーム画面に追加」）を選びます。",
+  "ko": "<b>Android (Chrome):</b> 오른쪽 위 메뉴를 열고 “앱 설치”(또는 “홈 화면에 추가”)를 선택하세요.",
+  "es": "<b>Android (Chrome):</b> abre el menú de la esquina superior derecha y elige «Instalar app» (o «Añadir a pantalla de inicio»).",
+  "fr": "<b>Android (Chrome) :</b> ouvrez le menu en haut à droite et choisissez « Installer l'application » (ou « Ajouter à l'écran d'accueil »).",
+  "zh": "<b>Android（Chrome）：</b>打开右上角菜单，选择“安装应用”（或“添加到主屏幕”）。",
+  "zht": "<b>Android（Chrome）：</b>開啟右上角選單，選擇「安裝應用程式」（或「新增至主畫面」）。",
+  "pt": "<b>Android (Chrome):</b> abra o menu no canto superior direito e escolha “Instalar app” (ou “Adicionar à tela inicial”).",
+  "de": "<b>Android (Chrome):</b> Öffne das Menü oben rechts und wähle „App installieren“ (oder „Zum Startbildschirm hinzufügen“).",
+  "it": "<b>Android (Chrome):</b> apri il menu in alto a destra e scegli «Installa app» (o «Aggiungi a schermata Home»)."
+ },
+ "secRooms": {
+  "en": "OR ADD EACH ROOM ON ITS OWN",
+  "ja": "部屋ごとに個別に追加もできます",
+  "ko": "방마다 따로 추가할 수도 있습니다",
+  "es": "O AÑADE CADA SALA POR SEPARADO",
+  "fr": "OU AJOUTEZ CHAQUE PIÈCE SÉPARÉMENT",
+  "zh": "也可以逐个添加每个房间",
+  "zht": "也可以逐一加入每個房間",
+  "pt": "OU ADICIONE CADA SALA SEPARADAMENTE",
+  "de": "ODER FÜGE JEDEN RAUM EINZELN HINZU",
+  "it": "OPPURE AGGIUNGI OGNI STANZA SINGOLARMENTE"
+ },
+ "roomsIntro": {
+  "en": "Every room (card) is an app of its own, with its own icon. Add the rooms you use most, and each one opens straight from its own home-screen icon — no need to pass through the entrance.",
+  "ja": "各部屋（カード）も、それぞれ専用のアイコンを持つ独立したアプリとして使えます。よく使う部屋を追加しておけば、入口を通らずに、その部屋のアイコンから直接開けます。",
+  "ko": "각 방(카드)도 저마다의 아이콘을 가진 독립 앱으로 사용할 수 있습니다. 자주 쓰는 방을 추가해 두면 입구를 거치지 않고 그 방의 아이콘에서 바로 열립니다.",
+  "es": "Cada sala (tarjeta) también es una app propia, con su propio icono. Añade las salas que más uses y cada una se abrirá directamente desde su icono en la pantalla de inicio, sin pasar por la entrada.",
+  "fr": "Chaque pièce (carte) est aussi une application à part entière, avec sa propre icône. Ajoutez les pièces que vous utilisez le plus : chacune s'ouvre directement depuis son icône sur l'écran d'accueil, sans passer par l'entrée.",
+  "zh": "每个房间（卡片）也都是独立的应用，拥有各自的图标。把常用的房间添加好，就能从它自己的主屏幕图标直接打开，无需经过入口。",
+  "zht": "每個房間（卡片）也都是獨立的應用程式，擁有各自的圖示。把常用的房間加入後，就能從它自己的主畫面圖示直接開啟，無需經過入口。",
+  "pt": "Cada sala (cartão) também é um app próprio, com seu próprio ícone. Adicione as salas que você mais usa e cada uma abrirá direto do seu ícone na tela inicial, sem passar pela entrada.",
+  "de": "Jeder Raum (jede Karte) ist auch eine eigene App mit eigenem Symbol. Füge die Räume hinzu, die du am häufigsten nutzt, und jeder öffnet sich direkt über sein eigenes Symbol auf dem Startbildschirm — ganz ohne den Eingang.",
+  "it": "Ogni stanza (scheda) è anche un'app a sé, con la sua icona. Aggiungi le stanze che usi di più e ognuna si aprirà direttamente dalla sua icona sulla schermata Home, senza passare dall'ingresso."
+ },
+ "roomStep1": {
+  "en": "<b>Open the room first.</b> Tap the card of the room you want to add, so you are inside that room.",
+  "ja": "<b>まず追加したい部屋を開きます。</b>追加したい部屋のカードをタップして、その部屋の中に入ってください。",
+  "ko": "<b>먼저 추가할 방을 여세요.</b> 추가할 방의 카드를 탭해 그 방 안으로 들어가세요.",
+  "es": "<b>Abre primero la sala.</b> Toca la tarjeta de la sala que quieres añadir, para estar dentro de esa sala.",
+  "fr": "<b>Ouvrez d'abord la pièce.</b> Touchez la carte de la pièce que vous voulez ajouter, pour vous trouver dans cette pièce.",
+  "zh": "<b>先打开要添加的房间。</b>点按想要添加的房间卡片，进入那个房间。",
+  "zht": "<b>先開啟要加入的房間。</b>點按想要加入的房間卡片，進入那個房間。",
+  "pt": "<b>Abra primeiro a sala.</b> Toque no cartão da sala que você quer adicionar, para estar dentro dessa sala.",
+  "de": "<b>Öffne zuerst den Raum.</b> Tippe auf die Karte des Raums, den du hinzufügen möchtest, damit du dich in diesem Raum befindest.",
+  "it": "<b>Apri prima la stanza.</b> Tocca la scheda della stanza che vuoi aggiungere, in modo da trovarti dentro quella stanza."
+ },
+ "roomStep4": {
+  "en": "Done — that room's own icon now sits on your home screen, and tapping it opens the room directly.",
+  "ja": "これで、その部屋専用のアイコンがホーム画面に並びます。タップすればその部屋が直接開けます。",
+  "ko": "완료 — 이제 그 방 전용 아이콘이 홈 화면에 놓이고, 탭하면 그 방이 바로 열립니다.",
+  "es": "Listo: el icono propio de esa sala quedará en tu pantalla de inicio y, al tocarlo, la sala se abrirá directamente.",
+  "fr": "C'est fait : l'icône propre à cette pièce apparaît sur votre écran d'accueil et, en la touchant, la pièce s'ouvre directement.",
+  "zh": "完成——该房间自己的图标会出现在主屏幕上，点按即可直接打开那个房间。",
+  "zht": "完成——該房間自己的圖示會出現在主畫面上，點按即可直接開啟那個房間。",
+  "pt": "Pronto — o ícone próprio dessa sala ficará na sua tela inicial e, ao tocá-lo, a sala abrirá diretamente.",
+  "de": "Fertig — das eigene Symbol dieses Raums liegt nun auf deinem Startbildschirm, und ein Tippen darauf öffnet den Raum direkt.",
+  "it": "Fatto: l'icona propria di quella stanza comparirà sulla schermata Home e, toccandola, la stanza si aprirà direttamente."
+ },
+ "close": {
+  "en": "Close",
+  "ja": "閉じる",
+  "ko": "닫기",
+  "es": "Cerrar",
+  "fr": "Fermer",
+  "zh": "关闭",
+  "zht": "關閉",
+  "pt": "Fechar",
+  "de": "Schließen",
+  "it": "Chiudi"
+ },
+ "roomStep2": {
+  "en": "<b>iPhone / iPad (Safari):</b> tap the Share button, choose “Add to Home Screen”, then tap “Add”.",
+  "ja": "<b>iPhone / iPad (Safari)：</b>共有ボタンをタップし、「ホーム画面に追加」を選んで、「追加」を押します。",
+  "ko": "<b>iPhone / iPad (Safari):</b> 공유 버튼을 탭하고 “홈 화면에 추가”를 선택한 뒤 “추가”를 탭하세요.",
+  "es": "<b>iPhone / iPad (Safari):</b> toca el botón Compartir, elige «Añadir a pantalla de inicio» y luego toca «Añadir».",
+  "fr": "<b>iPhone / iPad (Safari) :</b> touchez le bouton Partager, choisissez « Sur l'écran d'accueil », puis touchez « Ajouter ».",
+  "zh": "<b>iPhone / iPad（Safari）：</b>点按分享按钮，选择“添加到主屏幕”，然后点按“添加”。",
+  "zht": "<b>iPhone / iPad（Safari）：</b>點按分享按鈕，選擇「加入主畫面」，然後點按「加入」。",
+  "pt": "<b>iPhone / iPad (Safari):</b> toque no botão Compartilhar, escolha “Adicionar à Tela de Início” e depois toque em “Adicionar”.",
+  "de": "<b>iPhone / iPad (Safari):</b> Tippe auf die Teilen-Schaltfläche, wähle „Zum Home-Bildschirm“ und tippe dann auf „Hinzufügen“.",
+  "it": "<b>iPhone / iPad (Safari):</b> tocca il pulsante Condividi, scegli «Aggiungi a schermata Home», poi tocca «Aggiungi»."
+ },
+ "roomStep3": {
+  "en": "<b>Android (Chrome):</b> open the menu at the top right and choose “Install app” (or “Add to Home screen”).",
+  "ja": "<b>Android (Chrome)：</b>右上のメニューを開き、「アプリをインストール」（または「ホーム画面に追加」）を選びます。",
+  "ko": "<b>Android (Chrome):</b> 오른쪽 위 메뉴를 열고 “앱 설치”(또는 “홈 화면에 추가”)를 선택하세요.",
+  "es": "<b>Android (Chrome):</b> abre el menú de la esquina superior derecha y elige «Instalar app» (o «Añadir a pantalla de inicio»).",
+  "fr": "<b>Android (Chrome) :</b> ouvrez le menu en haut à droite et choisissez « Installer l'application » (ou « Ajouter à l'écran d'accueil »).",
+  "zh": "<b>Android（Chrome）：</b>打开右上角菜单，选择“安装应用”（或“添加到主屏幕”）。",
+  "zht": "<b>Android（Chrome）：</b>開啟右上角選單，選擇「安裝應用程式」（或「新增至主畫面」）。",
+  "pt": "<b>Android (Chrome):</b> abra o menu no canto superior direito e escolha “Instalar app” (ou “Adicionar à tela inicial”).",
+  "de": "<b>Android (Chrome):</b> Öffne das Menü oben rechts und wähle „App installieren“ (oder „Zum Startbildschirm hinzufügen“).",
+  "it": "<b>Android (Chrome):</b> apri il menu in alto a destra e scegli «Installa app» (o «Aggiungi a schermata Home»)."
+ }
+};
+(function(){
+  try{
+    var MAP = {howTo:"appGuideHowTo", title:"appGuideTitle", intro:"appGuideIntro",
+      secDoor:"appGuideSecDoor", step1:"appGuideStep1", step2:"appGuideStep2", step3:"appGuideStep3",
+      secRooms:"appGuideSecRooms", roomsIntro:"appGuideRoomsIntro",
+      roomStep1:"appGuideRoomStep1", roomStep2:"appGuideRoomStep2",
+      roomStep3:"appGuideRoomStep3", roomStep4:"appGuideRoomStep4", close:"appGuideClose"};
+    function agApply(lang){
+      var T = window.__AG_TEXT__; if(!T) return;
+      Object.keys(MAP).forEach(function(k){
+        var el = document.getElementById(MAP[k]); if(!el) return;
+        var e = T[k]; var v = e && (e[lang] || e.en); if(!v) return;
+        if(k === "close") el.textContent = v; else el.innerHTML = v;
+      });
+    }
+    window.__agApply = agApply;
+    document.addEventListener("studio-lang-change", function(ev){
+      agApply((ev && ev.detail && ev.detail.lang) || "ja");
+    });
+    var cur = "ja";
+    try{ cur = localStorage.getItem("studio-lang") || "ja"; }catch(e){}
+    agApply(cur);
   }catch(e){ /* the guide is a signpost — never break the door */ }
 })();
 </script>
