@@ -74,7 +74,18 @@ const I18N = {
   kTHEME: { ja: "主題歌", en: "Theme song", ko: "주제가", es: "Tema principal", fr: "Chanson thème", zh: "主题歌", zht: "主題歌", pt: "Tema principal", de: "Titelsong", it: "Tema principale" },
   kBGM: { ja: "劇伴", en: "Score", ko: "극반", es: "Banda sonora", fr: "Musique de fond", zh: "配乐", zht: "配樂", pt: "Trilha", de: "Score", it: "Colonna sonora" },
   report: { ja: "報告・リクエスト", en: "Report / Request", ko: "보고·요청", es: "Informe / Solicitud", fr: "Signalement / Demande", zh: "报告·请求", zht: "報告·請求", pt: "Relato / Pedido", de: "Meldung / Wunsch", it: "Segnalazione / Richiesta" },
-  tmdb: { ja: "この図鑑は TMDB API のデータを使っています。TMDB の公認・認証を受けたものではありません。ポスター画像 © 各権利者", en: "This atlas uses data from the TMDB API; it is not endorsed or certified by TMDB. Poster images © their respective owners.", ko: "이 도감은 TMDB API의 데이터를 사용합니다. TMDB의 공인·인증을 받은 것은 아닙니다. 포스터 이미지 © 각 권리자", es: "Este atlas usa datos de la API de TMDB; no está respaldado ni certificado por TMDB. Imágenes de pósteres © sus respectivos titulares.", fr: "Cet atlas utilise les données de l'API TMDB ; il n'est ni approuvé ni certifié par TMDB. Affiches © leurs ayants droit respectifs.", zh: "本图鉴使用 TMDB API 的数据；未经 TMDB 认可或认证。海报图片 © 各权利方", zht: "本圖鑑使用 TMDB API 的數據；未經 TMDB 認可或認證。海報圖片 © 各權利方", pt: "Este atlas usa dados da API do TMDB; não é endossado nem certificado pelo TMDB. Imagens dos pôsteres © seus respectivos titulares.", de: "Dieser Atlas nutzt Daten der TMDB-API; er wird von TMDB weder unterstützt noch zertifiziert. Poster © die jeweiligen Rechteinhaber.", it: "Questo atlante usa dati dell'API TMDB; non è approvato né certificato da TMDB. Immagini dei poster © i rispettivi titolari." }
+  tmdb: { ja: "この図鑑は TMDB API のデータを使っています。TMDB の公認・認証を受けたものではありません。ポスター画像 © 各権利者", en: "This atlas uses data from the TMDB API; it is not endorsed or certified by TMDB. Poster images © their respective owners.", ko: "이 도감은 TMDB API의 데이터를 사용합니다. TMDB의 공인·인증을 받은 것은 아닙니다. 포스터 이미지 © 각 권리자", es: "Este atlas usa datos de la API de TMDB; no está respaldado ni certificado por TMDB. Imágenes de pósteres © sus respectivos titulares.", fr: "Cet atlas utilise les données de l'API TMDB ; il n'est ni approuvé ni certifié par TMDB. Affiches © leurs ayants droit respectifs.", zh: "本图鉴使用 TMDB API 的数据；未经 TMDB 认可或认证。海报图片 © 各权利方", zht: "本圖鑑使用 TMDB API 的數據；未經 TMDB 認可或認證。海報圖片 © 各權利方", pt: "Este atlas usa dados da API do TMDB; não é endossado nem certificado pelo TMDB. Imagens dos pôsteres © seus respectivos titulares.", de: "Dieser Atlas nutzt Daten der TMDB-API; er wird von TMDB weder unterstützt noch zertifiziert. Poster © die jeweiligen Rechteinhaber.", it: "Questo atlante usa dati dell'API TMDB; non è approvato né certificato da TMDB. Immagini dei poster © i rispettivi titolari." },
+  lRelated: { ja: "関連作品", en: "Related Works", ko: "관련 작품", es: "Obras relacionadas", fr: "Œuvres liées", zh: "相关作品", zht: "相關作品", pt: "Obras relacionadas", de: "Verwandte Werke", it: "Opere correlate" },
+  rSequel: { ja: "続編", en: "Sequel", ko: "속편", es: "Secuela", fr: "Suite", zh: "续集", zht: "續集", pt: "Sequência", de: "Fortsetzung", it: "Seguito" },
+  rPrequel: { ja: "前作", en: "Prequel", ko: "전작", es: "Precuela", fr: "Préquelle", zh: "前传", zht: "前傳", pt: "Prequela", de: "Prequel", it: "Prequel" },
+  rSideStory: { ja: "外伝", en: "Side Story", ko: "외전", es: "Historia paralela", fr: "Histoire parallèle", zh: "外传", zht: "外傳", pt: "História paralela", de: "Nebengeschichte", it: "Storia secondaria" },
+  rSpinoff: { ja: "スピンオフ", en: "Spin-off", ko: "스핀오프", es: "Spin-off", fr: "Spin-off", zh: "衍生作", zht: "衍生作", pt: "Spin-off", de: "Spin-off", it: "Spin-off" },
+  rMainStory: { ja: "本編", en: "Main Story", ko: "본편", es: "Historia principal", fr: "Histoire principale", zh: "本篇", zht: "本篇", pt: "História principal", de: "Hauptgeschichte", it: "Storia principale" },
+  rSummary: { ja: "総集編", en: "Recap", ko: "총집편", es: "Recopilación", fr: "Récapitulatif", zh: "总集篇", zht: "總集篇", pt: "Recapitulação", de: "Zusammenschnitt", it: "Riepilogo" },
+  rAltVersion: { ja: "別バージョン", en: "Alternative Version", ko: "별도 버전", es: "Versión alternativa", fr: "Version alternative", zh: "另一版本", zht: "另一版本", pt: "Versão alternativa", de: "Alternative Version", it: "Versione alternativa" },
+  rAltSetting: { ja: "別世界版", en: "Alternative Setting", ko: "별도 세계관", es: "Escenario alternativo", fr: "Univers alternatif", zh: "平行世界版", zht: "平行世界版", pt: "Universo alternativo", de: "Alternative Welt", it: "Ambientazione alternativa" },
+  rAdaptation: { ja: "映像化", en: "Adaptation", ko: "영상화", es: "Adaptación", fr: "Adaptation", zh: "改编", zht: "改編", pt: "Adaptação", de: "Adaption", it: "Adattamento" },
+  rSeries: { ja: "シリーズ", en: "Series", ko: "시리즈", es: "Serie", fr: "Série", zh: "系列", zht: "系列", pt: "Série", de: "Reihe", it: "Serie" },
 };
 /* Global-readability: credits written in Japanese script are shown in their
    verified international (romaji / official English) form for Latin-script
@@ -267,8 +278,25 @@ function renderLenses() {
 function bindCards(root) { root.querySelectorAll(".wcard,.pcard").forEach(b => b.onclick = () => openWork(b.dataset.wid)); }
 
 function row(k, v) { return v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : ""; }
+/* Related works (2026-12-22): franchise relations from Kitsu media-relationships
+   + TMDB collections, anchored on unique IDs (relations-data.js). */
+const ROLEKEY = { sequel: "rSequel", prequel: "rPrequel", side_story: "rSideStory", spinoff: "rSpinoff", parent_story: "rMainStory", full_story: "rMainStory", summary: "rSummary", alternative_version: "rAltVersion", alternative_setting: "rAltSetting", adaptation: "rAdaptation", series: "rSeries" };
+function relatedHtml(w){
+  const rel = (window.ANIME_RELATIONS || {})[w.id] || [];
+  if (!rel.length) return "";
+  const items = rel.map(r => {
+    const rw = WBID[r.to]; if (!rw) return "";
+    return `<button class="st-work" data-rel="${rw.id}"><img loading="lazy" src="${esc(rw.img)}" alt=""><span class="rr">${esc(T(ROLEKEY[r.role] || "rSeries"))}</span><span>${esc(workTitle(rw))}（${rw.year}）</span></button>`;
+  }).join("");
+  return items ? `<div class="m-sec rel-sec"><h3>${esc(T("lRelated"))}</h3><div class="st-works">${items}</div></div>` : "";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".rel-sec .st-work");
+  if (b) openWork(b.dataset.rel);
+});
 function openWork(id) {
   const w = W.find(x => x.id === id); if (!w) return;
+  const _sh = $("#modal .sheet"); if (_sh) _sh.scrollTop = 0;
   const genres = (w.genres || []).map(g => (GENRES[g] && LT(GENRES[g])) || g).join(" / ");
   $("#modal-body").innerHTML = `
     <div class="m-flex"><img src="${esc(w.img)}" alt=""><div>
@@ -281,6 +309,7 @@ function openWork(id) {
       </dl>
     </div></div>
     ${workOverview(w) ? `<div class="m-sec"><h3>${esc(T("lOverview"))}</h3><p>${esc(workOverview(w))}</p></div>` : ""}
+    ${relatedHtml(w)}
     <div class="m-sec view-sec"><h3>${esc(T("lView"))}</h3><p>${esc(workView(w))}</p></div>`;
   showModal();
   document.querySelectorAll("#modal .studio-link").forEach(a => a.onclick = () => openStudio(a.dataset.studio));

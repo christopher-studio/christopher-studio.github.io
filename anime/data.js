@@ -227446,5 +227446,25436 @@ window.ANIME_WORKS = [
     ]
    }
   }
+ },
+ {
+  "id": "w443",
+  "tmdbId": 9148,
+  "mediaType": "tv",
+  "year": 1974,
+  "era": "1970s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "東映アニメーション",
+  "director": "今沢哲男、明比正行、Nobuo Onuki、田宮武、勝間田具治、山吉康夫",
+  "cast": [
+   "Keiichi Noda",
+   "Hidekatsu Shibata",
+   "Kenichi Ogata",
+   "Osamu Kato",
+   "Yumi Nakatani"
+  ],
+  "img": "img/w443.jpg",
+  "originalTitle": "グレートマジンガー",
+  "title": {
+   "ja": "グレートマジンガー",
+   "en": "Great Mazinger",
+   "ko": "그레이트 마징가",
+   "es": "Gran Mazinger",
+   "fr": "Great Mazinger",
+   "zh": "大魔神",
+   "zht": "鐵甲萬能俠 2 號",
+   "pt": "Grande Mazinger",
+   "de": "Great Mazinger",
+   "it": "Il Grande Mazinga"
+  },
+  "overview": {
+   "ja": "かつてエーゲ海に君臨し、脅威の機械化文明を誇った古代ミケーネ帝国。ドクター・ヘルの機械獣を作った存在でもある彼らが、ついに地上世界支配に乗り出した。闇の帝王を頂点に、暗黒大将軍やアルゴス長官といった大幹部、そして七大将軍率いる戦闘獣軍団という一大帝国に対し、敢然と立ち上がったのは兜剣造と科学要塞研究所。その最大の戦力は、マジンガーＺをも超えた新勇者・グレートマジンガーである。マジンガーＺ最大の危機を救った剣鉄也とグレートマジンガーは、甲児とＺの後を引き継いで世界防衛の最前線に立つと、女性パイロット・炎ジュンと彼女のスーパーロボット・ビューナスＡと共に、ミケーネ帝国の戦闘獣との激戦を展開する。果たして人類は、未曾有の危機に打ち勝つことが出来るのか!?",
+   "en": "After Koji Kabuto and Sayaka Yumi leave to the USA, it's up to the rash orphan Tetsuya Tsurugi to pilot the next Mazinger robot: the Great Mazinger. Under the direction of Dr. Kenzo Kabuto and helped by his adoptive sister Jun Honou, Tetsuya battles the Miccene Empire.",
+   "ko": "헬박사의 지구정복의 야망이 마징가 Z와 카부토 코지에 의해 좌절되자 기나긴 세월 동안 어둠 속에 숨겨져 있던 기계제국 미케네 군단의 지상침공이 시작되었다. 헬박사의 기계수를 훨씬 상회하는 강력한 전투수 군단의 파워 앞에 마징가 Z가 속절없이 패배하는 찰나, 천둥과 번개에 부르며 또다른 정체불명의 마징가가 전투수 군단 앞에 그 당당한 위용을 드러낸다.\n\n죽은 줄만 알았던 카부터 코지의 부친 카부토 겐죠 박사가 과학연구소에서 독자적으로 만들어 낸 그레이트 마징가와 그레이트 마징가의 조종사가 되기 위해서 어려서부터 겐죠 박사에게 훈련을 받아온 츠루기 테츠야. 이제 마징가 Z의 뒤를 이어 압도적인 미케네 제국의 전투수 군단과의 결전을 위해 그레이트 마징가가 움직인다.",
+   "es": "La historia se centra en Tetsuya Tsurugi, un chico huérfano que creció sin nadie más que Kenzo Kabuto, quien es el padre del piloto de Mazinger Z, Koji Kabuto.",
+   "fr": "Il y a des millénaires, le peuple de Mykènes (la ville de Mycène pour les adeptes de la mythologie grecque) avait bâti des robots géants pour soumettre les autres peuples. Mais un cataclysme détruisit la cité et força les mykéniens à trouver refuge dans les profondeurs de la Terre. Les plus grands guerriers eurent leur cerveau connecté à un robot géant. Koji Kabuto (Alcor) est le héros de cet animé, avec Tetsuya. Aux commandes de Great Mazinger, un robot géant créé par son père, ils doivent combattre l'Empereur des Ténèbres de Mykénes, réveillé après des millénaires de sommeil pour conquérir le monde à l'aide de ses robots géants. Koji devra faire face tel Goldorak à toutes sortes de robots. ",
+   "zh": "在地狱博士意图征服世界的野心被击溃后，却有股潜伏于地底的新势力趁虚而起，那就是正打着坐收渔翁之利算盘的“迈锡尼帝国”，开始以“战斗兽”大肆挥军攻向地面。仍还浸溺于和平之中的光子力研究所遭遇到了另一场空前未有的新危机，甲儿乘坐着建造研发的大魔神划过夕阳从天而降，轻而易举地将来犯敌军通通一扫而空。",
+   "zht": "在地獄博士意圖徵服世界的野心被擊潰後，卻有股潛伏於地底的新勢力趁虛而起，那就是正打著坐收漁翁之利算盤的“邁錫尼帝國”，開始以“戰鬥獸”大肆揮軍攻向地面。仍還浸溺於和平之中的光子力研究所遭遇到了另一場空前未有的新危機，甲兒乘坐著建造研發的大魔神劃過夕陽從天而降，輕而易舉地將來犯敵軍通通一掃而空。",
+   "pt": "Depois que Koji Kabuto e Sayaka Yumi partem para os EUA, cabe ao impetuoso órfão Tetsuya Tsurugi pilotar o próximo robô Mazinger: o Great Mazinger. Sob a orientação do Dr. Kenzo Kabuto e com a ajuda de sua irmã adotiva, Jun Honou, Tetsuya enfrenta o Império Miccene.",
+   "de": "Nachdem Koji Kabuto und Sayaka Yumi in die USA aufgebrochen sind, liegt es nun an dem unbesonnenen Waisenjungen Tetsuya Tsurugi, den nächsten Mazinger-Roboter zu steuern: den Great Mazinger. Unter der Leitung von Dr. Kenzo Kabuto und mit der Unterstützung seiner Adoptivschwester Jun Honou kämpft Tetsuya gegen das Miccene-Imperium.",
+   "it": "Il grande Mazinga è una serie televisiva anime di genere mecha creata da Gō Nagai nel 1974. La serie ha inizio dove terminava la precedente Mazinga Z nella quale, nell'ultima puntata, il Grande Mazinger veniva in aiuto di quest'ultimo. Esiste inoltre un lungometraggio, Mazinga Z contro il Generale Nero, che fa da ponte tra le due serie. La serie, composta di 56 episodi, si inserisce nello stesso universo narrativo di Mazinga Z e UFO Robot Goldrake. Contemporaneamente all'anime fu sviluppato anche il manga, che Nagai affidò, come era accaduto per Mazinga Z, al suo collega Gosaku Ota che sviluppa meglio il carattere di alcuni personaggi e si rende parzialmente autonomo dalle vicende dell'anime; in Italia è stato pubblicato per la prima volta dalla casa editrice Fabbri Editori, successivamente, negli anni novanta il manga venne nuovamente pubblicato dalla casa editrice Granata Press e successivamente ristampato da d/visual e nel 2014 dalla J-Pop."
+  },
+  "view": {
+   "ja": "『マジンガーZ』の正式な続編として、永井豪原作の巨大ロボット路線を継いだ作品。合体・変形に加えて科学要塞研究所の世代交代を描き、主人公交代型の続編フォーマットを確立した。アニメ学では、70年代ロボットアニメが「新兵器の追加」と「世代交代」でシリーズを持続させる方法を編んだ転換点とされる。",
+   "en": "The direct sequel to Mazinger Z, carrying on Go Nagai's giant-robot line. Alongside new combinations and weapons it dramatised a changing of the guard at the research lab, establishing the protagonist-succession format for sequels. Anime studies treats it as the point where 1970s robot anime learned to sustain a series through new armaments and generational turnover.",
+   "ko": "『마징가 Z』의 정식 속편으로서, 나가이 고의 원작이 제시한 거대 로봇 장르의 계보를 이어받은 작품이다. 합체와 변형에 더해 과학요새연구소의 세대 교체를 그려내며, 주인공이 바뀌는 속편 형식을 확립했다. 애니메이션학에서는 70년대 로봇 애니메이션이 ‘신무기 추가’와 ‘세대 교체’를 통해 시리즈를 지속시키는 방식을 정립한 전환점으로 평가된다.",
+   "es": "La secuela directa de Mazinger Z, que da continuidad a la línea de robots gigantes de Go Nagai. Además de introducir nuevas combinaciones y armas, narraba un relevo generacional en el laboratorio de investigación, estableciendo así el formato de sucesión de protagonistas para las secuelas. Los estudios sobre el anime la consideran el punto en el que el anime de robots de la década de 1970 aprendió a mantener una serie mediante nuevas armas y el relevo generacional.",
+   "fr": "Suite directe de Mazinger Z, cette série s'inscrit dans la lignée des robots géants créée par Go Nagai. Outre de nouvelles combinaisons et armes, elle met en scène une passation de pouvoir au sein du laboratoire de recherche, établissant ainsi le modèle de succession des protagonistes qui caractérisera les suites. Les études sur l'anime considèrent cette série comme le moment où les anime de robots des années 1970 ont appris à pérenniser une série grâce à de nouveaux armements et au renouvellement générationnel.",
+   "zh": "作为《魔神Z》的正式续作，该作品继承了永井豪原作中巨型机器人题材的风格。除合体与变形外，还描绘了科学要塞研究所的世代更替，确立了“主角更替型”续作的模式。在动画学领域，该作被视为70年代机器人动画通过“新增武器”与“世代更替”来延续系列的作品，标志着该类作品发展方式的转折点。",
+   "zht": "作為《魔神Z》的正式續作，本作繼承了永井豪原作的巨型機器人風格。除了描繪合體與變形之外，更刻畫了科學要塞研究所的世代交替，從而確立了「主角更替型」續作的模式。在動畫學領域中，本作被視為70年代機器人動畫的轉捩點，標誌著該類型透過「新增新武器」與「世代交替」來延續系列的模式。",
+   "pt": "A sequência direta de Mazinger Z, dando continuidade à linha de robôs gigantes de Go Nagai. Além de novas combinações e armas, a série retratou uma troca de comando no laboratório de pesquisa, estabelecendo o formato de sucessão de protagonistas para as sequências. Os estudos sobre anime consideram essa obra o ponto em que os animes de robôs da década de 1970 aprenderam a sustentar uma série por meio de novos armamentos e da renovação geracional.",
+   "de": "Die direkte Fortsetzung von „Mazinger Z“, die Go Nagai’s Reihe über Riesenroboter fortsetzt. Neben neuen Kombinationen und Waffen thematisierte die Serie einen Generationswechsel im Forschungslabor und etablierte damit das Format der Protagonistenfolge für Fortsetzungen. In der Anime-Forschung gilt sie als der Punkt, an dem die Roboter-Animes der 1970er Jahre lernten, eine Serie durch neue Bewaffnung und Generationswechsel am Leben zu erhalten.",
+   "it": "Il sequel diretto di Mazinger Z, che porta avanti la serie sui robot giganti di Go Nagai. Oltre a introdurre nuove combinazioni e armi, la serie ha messo in scena un cambio della guardia presso il laboratorio di ricerca, consolidando il modello di successione dei protagonisti per i sequel. Gli studi sull’anime lo considerano il punto di svolta in cui gli anime sui robot degli anni ’70 hanno imparato a sostenere una serie attraverso nuovi armamenti e il ricambio generazionale."
+  },
+  "popularity": 11.795,
+  "rating": 8.31,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w444",
+  "tmdbId": 46252,
+  "mediaType": "tv",
+  "year": 1975,
+  "era": "1970s",
+  "genres": [
+   "Action & Adventure",
+   "Animation",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "東映アニメーション、Dynamic Planning、ADK",
+  "director": "永井豪",
+  "cast": [
+   "Kei Tomiyama",
+   "Hiroya Ishimaru",
+   "Joji Yanami",
+   "Chiyoko Kawashima",
+   "Kosei Tomita"
+  ],
+  "img": "img/w444.jpg",
+  "originalTitle": "UFOロボグレンダイザー",
+  "title": {
+   "ja": "UFOロボ グレンダイザー",
+   "en": "UFO Robot Grendizer",
+   "ko": "UFO로보 그렌다이저",
+   "es": "Grendizer",
+   "fr": "Goldorak",
+   "zh": "UFO魔神古连泰沙",
+   "zht": "UFO 魔神古蘭戴薩",
+   "pt": "Robô OVNI Grendizer",
+   "de": "UFO Robo Grendizer",
+   "it": "Atlas UFO Robot"
+  },
+  "overview": {
+   "ja": "全宇宙の侵略を企むベガ星連合軍が、月の裏側に建設した「スカルムーン」を前線基地に、ついに地球へ攻撃をしかけてきた。それを知った青年・宇門大介は、これまで隠し通してきた過去に向き合い、ベガ星連合軍に立ち向かう決意を固めた。シラカバ牧場で平和に暮らしてきた彼の正体は、故郷であるフリード星を侵略され、ＵＦＯロボ・グレンダイザーに乗って地球に逃れてきた宇宙人だったのだ。彼は再びグレンダイザーに乗り込み、かつてマジンガーＺに乗り込んで地球を守った兜甲児や妹のマリアなど、周囲の人々に支えられながらベガ星よりの刺客を撃破してゆく。だが、勝利への道はとても平坦とは言えない。幼なじみであるナイーダとの再会や、母の仇との対決など、大介の前には数々の苦難が待ち受けている…。",
+   "en": "The story revolves around Duke Fleed who is a survivor of the Vega Star, raised by Dr. Umon as his adoptive son, and known as Daisuke Umon on Earth. Years after his arrival, he's faced with the threat of King Vega and his army, who want to conquer the Earth. With his friends Koji and Hikaru (and later his kid sister Maria Grace), Duke decides to fight back using his best weapon, the almighty Grendizer.",
+   "ko": "베가성(星)의 난폭한 정복왕 베가 대왕의 군대에 의해 처참히 짓밟힌 프리드성. 프리드성 최후의 생존자이자 왕족인 듀크 프리드 왕자는 프리드성과 베가성의 기술이 합쳐진 원반 로봇 그렌다이저를 탈취하여 극적으로 태양계로 탈출하게 된다. 일본 후지산에 불시착한 프리드 왕자는 우주 과학 연구소의 소장 우몬 박사에 의해 구조되고, 프리드 왕자의 사정을 들은 우몬 박사는 그렌다이저를 자신의 연구소에 숨기고 프리드 왕자를 자신의 양자로 삼게 된다. 지구에  체류하게 된 프리드 왕자의 이름은 다이스케 우몬. 다이스케는 연구소 근처의 단페이씨 농장에서 비정규직으로 근무하게 된다.\n\n한편, 마징가 Z의 조종사로 질풍노도의 십대를 보냈던 카부토 코우지는 미국으로 건너가 NASA에서 UFO 연구를 하다가 자신이 직접 설계한 UFO인 'TFO'를 타고 일본으로 되돌아 온다. 때마침 프리드 왕자를 쫓아 수년간 우주를 헤매던 베가 대왕은 지구의 존재와 프리드 왕자의 행방을 알게 되고, 휘하의 군대에게 지구 침공을 명하게 된다. 블라키 장군과 간달 장군이 이끄는 베가성의 원반수가 지구로 침공을 계시하자 코우지가 TFO를 타고 맞이하러 나갔다가 원반수의 공격으로 위기에 처하게 된다.\n\n절체절명의 위기에 처한 코우지, 바로 그 때 오랜 세월 연구소 지하 속에서 잠자고 있던 원반로봇 그렌다이저가 듀크 프리드와 함께 마침내 모습을 드러내었다.",
+   "es": "UFO Robot Grendizer (UFOロボ グレンダイザー 'Ufo robo gurendaiza') es una serie de anime del dibujante japonés Gō Nagaidentro de la saga de robots que comenzó con Mazinger Z y Gran Mazinger, considerándose a Grendizer como una secuela más. Este anime fue transmitido por la televisión japonesa entre los años 1975 y 1977, constando de 74 episodios de 25 minutos de duración. La animación de la serie corrió a cargo de Kazuo Kamatsubara y Tadanao Tsuji.  Se nos presenta a Daisuke (el príncipe Duke Fleed) siempre pensando en salvar al planeta Tierra y recordando los buenos momentos vividos en su planeta, sus amistades y seres queridos.  Los capítulos siguientes tienen más temática adulta, con buena dosis de violencia para la época.",
+   "fr": "Vega, Grand Stratéguerre de la planète Stykadès, s'empare d'Euphor, une planète pacifique qu'il va ravager avec sa flotte de soucoupes et de robots géants. Durant l'attaque qui mènera à la destruction finale d'Euphor, la famille royale est exterminée. Actarus, fils du roi et prince, parvient à s'échapper après s'être emparé de Goldorak, le plus perfectionné des robots mis au point par les scientifiques de la planète, et s'enfuit vers la Terre. Il est recueilli par la professeur Procyon qui dirige le Centre de recherches spatiales. Poursuivant sa conquête de nouvelles planètes, Vega établit une base sur la face cachée de la Lune, à partir de laquelle il compte lancer l'offensive sur la planète bleue. Actarus se voit alors dans l'obligation d'utiliser Goldorak afin d'éviter que la Terre subisse le même sort que sa planète natale.",
+   "zh": "杜克·弗里德本来是弗利特星的王子，当他的星球被贝加星联合军毁灭后他逃到了地球上并以“宇门大介”为名生活下来。可是贝加星又开始了对地球的侵略，大介不想看到地球像自己的故乡一样被毁灭，于是作为古兰戴萨抵抗敌人。",
+   "zht": "杜克·弗里德本來是弗利特星的王子，當他的星球被貝加星聯合軍毀滅後他逃到了地球上並以“宇門大介”為名生活下來。可是貝加星又開始了對地球的侵略，大介不想看到地球像自己的故鄉一樣被毀滅，於是作為古蘭戴薩抵抗敵人。\n\n這部動畫是《魔神》系列的第三彈。",
+   "pt": "A história gira em torno de Duke Fleed, um sobrevivente da Estrela Vega, criado pelo Dr. Umon como seu filho adotivo e conhecido na Terra como Daisuke Umon. Anos após sua chegada, ele se depara com a ameaça do Rei Vega e seu exército, que querem conquistar a Terra. Com seus amigos Koji e Hikaru (e, mais tarde, sua irmãzinha Maria Grace), Duke decide revidar usando sua melhor arma, o todo-poderoso Grendizer.",
+   "de": "Im Mittelpunkt der Geschichte steht Duke Fleed, ein Überlebender des Vega-Sterns, der von Dr. Umon als Adoptivsohn aufgezogen wurde und auf der Erde als Daisuke Umon bekannt ist. Jahre nach seiner Ankunft sieht er sich der Bedrohung durch König Vega und dessen Armee gegenüber, die die Erde erobern wollen. Zusammen mit seinen Freunden Koji und Hikaru (und später auch seiner kleinen Schwester Maria Grace) beschließt Duke, sich mit seiner besten Waffe, dem allmächtigen Grendizer, zur Wehr zu setzen.",
+   "it": "Tutto inizia quando Fleed, pacifica stella della nebulosa di Vega, dalle avanzate conoscenze scientifiche, viene invasa dall'esercito del malvagio Re Vega, intenzionato ad estendere il proprio dominio su tutta l'intera galassia. Ben presto Fleed cade sotto il dominio delle truppe di Vega, che seminando morte e distruzione, la conquistano. Duke Fleed, principe ereditario della stella che porta il suo nome, viene catturato ed imprigionato mentre la famiglia trova una morte orrenda. Il perfido Re Vega costringe gli scienziati di Fleed ad usare tutte le loro sofisticate tecnologie per creare una terribile macchina da guerra che gli permetta di conquistare l'intero universo: l'astronave-robot \"Goldrake\". Il principe non può permettere che un arma tanto potente finisca nelle mani di Vega e fuggendo dalla prigione in cui è rinchiuso riesce a rubare \"Goldrake\"."
+  },
+  "view": {
+   "ja": "永井豪原作、東映動画制作。日本国内の人気に比べ、フランスやイタリアなどヨーロッパで爆発的な社会現象となったことで知られる。アニメ学では、日本アニメの評価が国内と海外で逆転しうること、そして輸出先の放送編成が作品の地位を作ることを示す代表例として論じられる。",
+   "en": "Created by Go Nagai and Toei Animation. It is famous for becoming a far bigger social phenomenon in France, Italy and other parts of Europe than at home. Anime studies cites it as the classic case of a work's standing being reversed between domestic and overseas audiences — and of how a broadcaster's scheduling abroad can make a series' reputation.",
+   "ko": "나가이 고 원작, 토에이 애니메이션 제작. 일본 국내에서의 인기에 비해 프랑스나 이탈리아 등 유럽에서 폭발적인 사회 현상을 일으킨 것으로 알려져 있다. 애니메이션학에서는 일본 애니메이션에 대한 평가가 국내와 해외에서 뒤바뀔 수 있다는 점, 그리고 수출 대상국의 방송 편성이 작품의 위상을 결정한다는 점을 보여주는 대표적인 사례로 논의된다.",
+   "es": "Creada por Go Nagai y Toei Animation. Es famosa por haberse convertido en un fenómeno social mucho más importante en Francia, Italia y otras partes de Europa que en su propio país. Los estudios sobre el anime la citan como el caso clásico en el que la acogida de una obra se invierte entre el público nacional y el extranjero, y de cómo la programación de una cadena en el extranjero puede forjar la reputación de una serie.",
+   "fr": "Créée par Go Nagai et Toei Animation, cette série est célèbre pour avoir connu un succès bien plus retentissant en France, en Italie et dans d’autres pays d’Europe qu’au Japon. Les études sur l’anime la citent comme l’exemple classique d’un renversement de la perception d’une œuvre entre le public national et le public étranger — et illustrent à quel point la programmation d’une chaîne à l’étranger peut forger la réputation d’une série.",
+   "zh": "改编自永井豪原作，由东映动画制作。该作品虽在日本国内人气平平，却因在法国、意大利等欧洲国家引发了爆炸性的社会现象而闻名。在动画学领域，它被视为一个典型案例，说明日本动画的评价在国内与海外可能截然相反，且出口地的播出编排会决定作品的地位。",
+   "zht": "原作：永井豪，製作：東映動畫。相較於在日本國內的人氣，本作因在法國、義大利等歐洲國家引發爆炸性的社會現象而聞名。在動畫學領域中，本作常被視為一個代表性案例，用以說明日本動畫的評價可能在國內與海外呈現截然不同的局面，以及出口地的播出編排如何形塑作品的地位。",
+   "pt": "Criado por Go Nagai e pela Toei Animation. É famoso por ter se tornado um fenômeno social muito maior na França, na Itália e em outras partes da Europa do que em seu próprio país. Os estudos sobre anime citam a série como um caso clássico de inversão da percepção de uma obra entre o público nacional e o internacional — e de como a programação de uma emissora no exterior pode definir a reputação de uma série.",
+   "de": "Entstanden durch Go Nagai und Toei Animation. Die Serie ist dafür bekannt, dass sie in Frankreich, Italien und anderen Teilen Europas zu einem weitaus größeren gesellschaftlichen Phänomen wurde als in ihrem Heimatland. In der Anime-Forschung wird sie als klassisches Beispiel dafür angeführt, dass sich die Bedeutung eines Werks beim heimischen und beim ausländischen Publikum umkehren kann – und dafür, wie die Sendeplanung eines Senders im Ausland den Ruf einer Serie prägen kann.",
+   "it": "Creato da Go Nagai e Toei Animation. È famoso per essere diventato un fenomeno sociale di gran lunga più importante in Francia, in Italia e in altre parti d’Europa che nel proprio Paese d’origine. Gli studi sugli anime lo citano come il classico esempio di come la reputazione di un’opera possa essere diametralmente opposta tra il pubblico nazionale e quello estero — e di come la programmazione di un’emittente all’estero possa determinare la reputazione di una serie."
+  },
+  "popularity": 21.423,
+  "rating": 7.7,
+  "providers": {
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "JP": {
+    "rent": [
+     "FOD"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w445",
+  "tmdbId": 13674,
+  "mediaType": "tv",
+  "year": 1985,
+  "era": "1980s",
+  "genres": [
+   "Action & Adventure",
+   "Animation",
+   "War & Politics",
+   "Drama"
+  ],
+  "studio": "SUNRISE、Sotsu、Nagoya Broadcasting Network",
+  "director": "富野由悠季",
+  "cast": [
+   "Nobuo Tobita",
+   "Shuichi Ikeda",
+   "Miyuki Matsuoka",
+   "Maya Okamoto",
+   "Kazuhiko Inoue"
+  ],
+  "img": "img/w445.jpg",
+  "originalTitle": "機動戦士Zガンダム",
+  "title": {
+   "ja": "機動戦士Zガンダム",
+   "en": "Mobile Suit Zeta Gundam",
+   "ko": "기동전사 Z 건담",
+   "es": "Mobile Suit Zeta Gundam",
+   "fr": "Mobile Suit Zeta Gundam",
+   "zh": "机动战士Z高达",
+   "zht": "機動戰士Z鋼彈",
+   "pt": "Kidou Senshi Zeta Gundam",
+   "de": "Mobile Suit Zeta Gundam",
+   "it": "Mobile Suit Z Gundam"
+  },
+  "overview": {
+   "ja": "宇宙世紀0087年､シャア・アズナブルはクワトロと名前を変え､反地球連邦組織エゥーゴに参加していた。潜入したコロニー｢グリーン･ノア｣で､彼はティターンズが開発した黒いガンダムを目撃する。一方､カミーユは憲兵からの尋問中に起きたガンダム墜落の混乱に乗じて脱走する。ガンダムMk-Ⅱ奪取をたくらみ､再度コロニーに潜入するシャア。その戦闘のさなか､カミーユはガンダムMk-Ⅱに乗り込み､操縦を見事にこなしてしまう。それを目撃したブライトは、カミーユにアムロの再来を感じるのだった･･･。",
+   "en": "Universal Century 0087, 7 years have passed since the end of the One Year War between the Earth Federation and the Principality of Zeon. The Earth Federation has created an elite task force, known as the Titans, who are responsible for hunting the remaining Zeon forces. However, the power-hungry Titans have spurred the creation of a rebellious faction called the Anti-Earth Union Group (AEUG).",
+   "ko": "선라이즈제작, 토미노 요시유키가 감독을 맡은 기동전사 건담의 후속작으로, 1985년에 방영되었다. 읽는 법은 '기동전사 제타 건담'. 보통 Z(제타)라는 약칭으로 불린다. 건담 시리즈의 두 번째 작품이기도 하다. 79년에 방영된 기동전사 건담의 대히트로 반다이에서 후속작을 기획했고 퍼스트 극장판 3부작이 종료된 후 제작에 들어갔다.",
+   "es": "Siglo Universal 0087. Han pasado siete años desde el fin de la Guerra de un Año entre la Federación Terrestre y el Principado de Zeon. La Federación Terrestre ha creado una fuerza de intervención de élite, conocida como los Titanes, encargada de dar caza a las fuerzas de Zeon que aún quedan. Sin embargo, los Titanes, ávidos de poder, han provocado la creación de una facción rebelde denominada Grupo Antifederación Terrestre (AEUG).",
+   "fr": "UC0087 : sept ans ont passé depuis la fin de la Guerre d'Un An. Rendu paranoïaque par les exactions des survivants des Forces de Zéon (voir Gundam 0083), le Gouvernement Fédéral a autorisé la création d'un corps d'armée spécial, les Titans, dont le rôle est de pourchasser ceux-ci, mais qui se comportent en véritables SS. C'est dans des conditions dramatiques que le jeune Camille Bidan va s'engager aux côtés de l'AEUG, groupe paramilitaire soutenu par des trust politico-économiques, pour lutter contre les Titans. Or, ce que tout le monde ignore encore, c'est que le conflit qui se dessine derrière ce qui fut tout d'abord une guerre froide, cache des enjeux bien plus complexes que quiconque peut l'imaginer. Alors qu'Amuro Rei, Bright Noah et les vétérans de la Guerre d'Un An doivent reprendre les armes, une nouvelle génération de jeunes gens va se consumer dans le brasier.",
+   "zh": "故事舞台是在机动战士高达中的一年战争终结后七年。\n\n战争结束后一部份吉恩公国军事势力并未降伏继续在各地与地球联邦军发生军事冲突，因此地球联邦军内部强力主张追杀吉恩残余份子的激进排他势力泰坦斯（Titans）结成。\n\n由于泰坦斯对宇宙住民的强硬血腥镇压的手段，反势力奥古(A.E.U.G.)结成。\n\n故事的开始于宇宙世纪0087年（U.C. 0087），前半主要围绕奥古和泰坦斯两派系的对抗，中段吉恩残余份子阿克西斯登场，与奥古、泰坦斯角力周周旋，展开激战。",
+   "zht": "故事舞台是在機動戰士鋼彈中的一年戰爭終結後七年。\n\n戰爭結束後一部份吉翁公國軍事勢力並未降伏繼續在各地與地球聯邦軍發生軍事衝突，因此地球聯邦軍內部的部分精英形成了主張以地球為主導的，清除地球聯邦內部吉翁殘餘份子的激進軍事組織－迪坦斯（Titans）。\n\n由於迪坦斯對宇宙住民的強硬血腥鎮壓的手段，逼使反對勢力幽谷誕生。\n\n故事的開始於宇宙世紀0087年（U.C. 0087），前半段主要圍繞於幽谷和迪坦斯兩派系的對抗，中段吉翁殘餘份子阿克西斯登場，與幽谷、迪坦斯角力週旋，展開三方激戰。",
+   "pt": "Universal Century 0087, e a Guerra de Um Ano entre a Federação Terrestre e o Principado de Zeon acabou. A Federação Terrestre criou uma força-tarefa de elite, conhecida como Titãs, responsável por caçar as forças remanescentes de Zeon. No entanto, os Titãs famintos por poder estimularam a criação de uma facção rebelde chamada Anti-Earth Union Group (AEUG).",
+   "de": "Wir schreiben das Jahr UC 0087. Seit dem Ende des einjährigen Krieges sind nun sieben Jahre vergangen. Es wurde eine neue Militärorganisation, die Titans, gebildet, um alle Überreste des alten Zeon Reiches zu beseitigen. Allerdings gehen sie überaus skrupellos vor und schrecken nicht einmal vor Giftgasangriffen auf die Zivilbevölkerung zurück. Daher hat sich die A.E.U.G. Gruppe gebildet, welche gegen die Titans und die Erdallianz kämpft und für die Rechte und Souveränität der Kolonien eintritt. Kamille Bidan ist ein Jugendlicher, welcher die Titans aus ganzem Herzen hasst. Während eines Tests des neuen Gundam Mk-II gelingt es Kamille einen Gundam Mk-II zu stehlen, woraufhin er sich der A.E.U.G. anschließt, um gegen die Titans zu kämpfen. Nach und nach stellt sich heraus, dass er ein überaus starker Newtype ist.",
+   "it": "Anno 0087 UC, sette anni dopo la fine della Guerra di un anno. All'indomani degli eventi narrati in Mobile Suit Gundam 0083: Stardust Memory (prequel realizzato successivamente), l'esercito della Federazione Terrestre crea un corpo speciale di élite denominato Titani per dare la caccia ed eliminare le sacche di resistenza di Zeon. La brutalità dei metodi terroristici adottati dai Titani per raggiungere i loro scopi fa nascere in risposta due gruppi di resistenza, l'AEUG (Anti-Earth Union Group - Gruppo anti Unione Terrestre) e la sua emanazione terrestre Karaba (guidata dall'ex membro della Base Bianca Hayato Kobayashi e del quale farà parte anche Amuro Ray), che affronteranno la Federazione in quella che viene chiamata la Guerra di Gryps. La serie inizia con Char Aznable, diventato membro dell'AEUG con l'alias \"Quattro Bajeena\", che attacca una base militare dei Titani nella colonia occupata di Green Noah a Side 7 per raccogliere informazioni sul nuovo prototipo di mobile suit federale, il tipo RX-178 Gundam Mark II. Kamille Bidan, un giovane ed impulsivo newtype che vive nella colonia, si ritrova coinvolto suo malgrado ed aiuta l'AEUG a trafugare il Mark II. Infine si unisce all'AEUG, prima come pilota del Mark II, quindi come pilota del nuovo Mobile Suit Z Gundam (creato dall'AEUG e basato su un'idea di Kamille). Lo scontro tra le parti vedrà in un secondo momento l'ingresso in campo di una terza forza, quella di Axis, l'asteroide su cui alla fine della Guerra di un anno si erano rifugiati i sostenitori degli Zabi e della restaurazione del Principato di Zeon, guidati dalla giovane Haman Karn, reggente della piccola Mineva Zabi."
+  },
+  "view": {
+   "ja": "富野由悠季監督による『機動戦士ガンダム』の続編。戦争の英雄が精神を病み、敵味方を入れ替えながら戦う陰鬱な群像劇で、勧善懲悪のロボットアニメ像を決定的に更新した。アニメ学では、ロボットアニメが「大人の鑑賞に耐えるドラマ」へ移行した転換点であり、後のリアルロボット路線の基準作とされる。",
+   "en": "Yoshiyuki Tomino's sequel to Mobile Suit Gundam: a bleak ensemble drama in which a war hero breaks down and sides keep switching, decisively overturning the good-versus-evil image of robot anime. Anime studies marks it as the turning point where robot anime became drama fit for adult viewers, and the benchmark for the real-robot line that followed.",
+   "ko": "토미노 유유키 감독의 『기동전사 건담』 속편. 전쟁의 영웅이 정신적 고통을 겪으며, 적과 아군의 경계를 넘나들며 싸우는 음울한 군상극으로, 선악을 명확히 구분하는 로봇 애니메이션의 이미지를 결정적으로 갱신했다. 애니메이션학에서는 로봇 애니메이션이 ‘성인이 감상하기에 손색없는 드라마’로 전환된 분기점이며, 이후 리얼 로봇 계열의 기준작으로 꼽힌다.",
+   "es": "La secuela de Mobile Suit Gundam, de Yoshiyuki Tomino: un sombrío drama coral en el que un héroe de guerra se derrumba y las alianzas cambian constantemente, lo que da un giro decisivo a la imagen del «bien contra el mal» propia del anime de robots. Los estudios sobre el anime la señalan como el punto de inflexión en el que el anime de robots se convirtió en un género dramático apto para un público adulto, y como el referente de la línea de «robots reales» que le siguió.",
+   "fr": "La suite de *Mobile Suit Gundam* signée Yoshiyuki Tomino : un drame collectif sombre dans lequel un héros de guerre s'effondre et où les camps ne cessent de changer, bouleversant radicalement l'image du « bien contre le mal » propre aux anime de robots. Les études sur l'anime considèrent cette œuvre comme le tournant à partir duquel les anime de robots sont devenus des drames destinés à un public adulte, et comme la référence pour la lignée des « real-robot » qui a suivi.",
+   "zh": "由富野由悠季执导的《机动战士高达》续作。这部阴郁的群像剧讲述了战争英雄因精神失常，在敌我阵营间来回转换而展开战斗的故事，彻底颠覆了机器人动画中“劝善惩恶”的传统形象。在动画学领域，该作被视为机器人动画向“经得起成年人品鉴的剧情片”转型的转折点，并被视为后来“写实机器人”路线的标杆之作。",
+   "zht": "由富野由悠季執導的《機動戰士鋼彈》續作。這部作品描繪了戰爭英雄因精神失常，在敵我立場不斷轉換中奮戰的陰鬱群像劇，徹底顛覆了機器人動畫中「勸善懲惡」的傳統形象。在動畫學界，本作被視為機器人動畫邁向「足以讓成人欣賞的戲劇」的轉捩點，並被視為日後「寫實機器人路線」的標竿之作。",
+   "pt": "A sequência de *Mobile Suit Gundam*, de Yoshiyuki Tomino: um drama sombrio com um elenco diversificado, no qual um herói de guerra entra em colapso e as alianças mudam constantemente, subvertendo de forma decisiva a imagem do bem contra o mal dos animes de robôs. Os estudos sobre anime apontam essa obra como o ponto de inflexão em que os animes de robôs se tornaram dramas adequados para o público adulto, além de servir como referência para a linha de “robôs reais” que se seguiu.",
+   "de": "Yoshiyuki Tominos Fortsetzung zu „Mobile Suit Gundam“: ein düsteres Ensemble-Drama, in dem ein Kriegsheld zusammenbricht und die Seiten ständig wechseln, wodurch das Bild vom Kampf zwischen Gut und Böse in Roboter-Animes entscheidend auf den Kopf gestellt wird. In der Anime-Forschung gilt der Film als Wendepunkt, an dem Roboter-Animes zu Dramen für ein erwachsenes Publikum wurden, und als Maßstab für die darauf folgende „Real-Robot“-Reihe.",
+   "it": "Il sequel di *Mobile Suit Gundam* di Yoshiyuki Tomino: un cupo dramma corale in cui un eroe di guerra crolla psicologicamente e gli schieramenti cambiano continuamente, ribaltando definitivamente l’immagine del bene contro il male tipica degli anime sui robot. Gli studi sugli anime lo indicano come il punto di svolta in cui gli anime sui robot sono diventati drammi adatti a un pubblico adulto, nonché il punto di riferimento per la linea dei “real-robot” che ne è seguita."
+  },
+  "popularity": 17.003,
+  "rating": 7.827,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w446",
+  "tmdbId": 5660,
+  "mediaType": "tv",
+  "year": 1986,
+  "era": "1980s",
+  "genres": [
+   "Animation",
+   "War & Politics",
+   "Action & Adventure",
+   "Drama",
+   "Comedy",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "SUNRISE、Nagoya Broadcasting Network、Sotsu",
+  "director": "",
+  "cast": [
+   "Kazuki Yao",
+   "Hirotaka Suzuoki",
+   "Masami Kikuchi",
+   "Naoko Matsui",
+   "Eriko Hara"
+  ],
+  "img": "img/w446.jpg",
+  "originalTitle": "機動戦士ガンダムZZ",
+  "title": {
+   "ja": "機動戦士ガンダムΖΖ",
+   "en": "Mobile Suit Gundam ZZ",
+   "ko": "기동전사 건담 ZZ",
+   "es": "Mobile Suit Gundam ZZ",
+   "fr": "Mobile Suit Gundam ZZ",
+   "zh": "机动战士高达ZZ",
+   "zht": "機動戰士鋼彈ZZ",
+   "pt": "Mobile Suit Gundam ZZ",
+   "de": "Mobile Suit Gundam ZZ",
+   "it": "Mobile Suit Gundam ZZ"
+  },
+  "overview": {
+   "ja": "地球連邦軍内のエゥーゴとティターンズの戦いであるグリプス戦役が終結して数日後。ティターンズには、かろうじて勝ったものの、深く傷ついたエゥーゴの強襲巡洋艦アーガマはその船体を休めるべくサイド１のコロニー、シャングリラに向かっていた。\n\nなんとかシャングリラに入港したアーガマだったが、主力パイロットのカミーユ・ビダンは精神を崩壊させてしまい戦力不足は否めない。そんなおりシャングリラでジャンク屋を営むジュドー・アーシタがＺガンダムを盗み出し一儲けしようとアーガマに潜入した。アーガマに続きシャングリラへ入港してきたのが、アクシズの巡洋艦エンドラ。司令官であるマシュマー・セロは宿敵であるアーガマを拿捕し、心酔するハマーン・カーンに献上しようというのである。襲い来るアクシズに対し、偶然からＺガンダムで立ち向かったジュドーは、アーガマ艦長ブライトからパイロットに勧誘される。渋っていたジュドーだったが、妹リィナがアクシズにさらわれてしまいエゥーゴに参加せざるおえなくなる。\n\nやがてアナハイムエレクトロニクスのドック艦ラビアンローズと接触したアーガマは新型ＭＳのＺＺガンダムを受け取った。同時にアーガマがエゥーゴの上層部から受けた命令は単独でハマーン艦隊を追撃、殲滅せよというものだった。",
+   "en": "The year is Universal Century 0088. Directly after the end of the  Gryps War, Haman Karn and her army of Zeon remnants on the asteroid Axis  begin their quest of reviving the lost empire of the Zabi's, and  proclaim themselves as the Neo-Zeon. With the Earth Federation as  hapless as ever, only the Anti-Earth Union Group (AEUG) is able oppose  the plans of Neo-Zeon. In need of all the help it can get after being  decimated in the previous war and losing many of its key members, the  AEUG ship Argama enlists the aid of a young junk collector from the Side  1 colony of Shangri-La named Judau Ashta to pilot its newest mobile  suit, the ZZ Gundam.",
+   "ko": "기동전사 건담 ZZ (일본어: 機動戦士ガンダムΖΖ)은 일본 선라이즈가 제작한 건담 시리즈의 텔레비전 애니메이션이다. 《기동전사 Z 건담》의 직접적인 속편으로 만들어진 건담 시리즈 중 하나이다. 1986년 3월 1일부터 1987년 1월 31일까지 나고야 테레비전이 제작하여 TV 아사히 계에서 매주 토요일 17시 30분부터 18시 00분까지 전 47회가 방송됐다.",
+   "es": "Estamos en el Año Universal 0088. Justo tras el fin de la Guerra de Gryps, Haman Karn y su ejército de supervivientes de Zeon, con base en el asteroide Axis, emprenden su misión de resucitar el imperio perdido de los Zabi y se proclaman como Neo-Zeon. Con la Federación Terrestre tan desamparada como siempre, solo el Grupo Antifederación Terrestre (AEUG) es capaz de oponerse a los planes de Neo-Zeon. Necesitada de toda la ayuda posible tras haber sido diezmada en la guerra anterior y haber perdido a muchos de sus miembros clave, la nave Argama del AEUG recurre a la ayuda de un joven chatarrero de la colonia Side 1 de Shangri-La llamado Judau Ashta para que pilote su nuevo traje móvil, el ZZ Gundam.",
+   "fr": "Année 0088 du Siècle Universel. Ayant subi de lourds dégâts, le vaisseau de guerre Argama fait une halte sur la colonie Shangri-La pour réparations. Alors que le navire de l’AEUG est immobilisé, un jeune ferrailleur du nom de Judau Ashta s’introduit à bord. Son objectif : subtiliser le Zeta Gundam pour le revendre afin d’envoyer sa petite sœur dans une bonne école. Hélas, Judau est pris en flagrant délit et se retrouve forcé de rejoindre l’équipage malgré lui, et avec toute sa bande ! De plus, l’Argama est dans le collimateur d’un officier de Neo Zeon particulièrement zélé, Mashymer Cello. Afin de survivre et protéger sa sœur, Judau devra maîtriser au plus vite le nouveau Mobile Suit de l’Argama, le Double Zeta Gundam.",
+   "zh": "0088年6月6日，新吉恩军向地球空降先遣部队，经两个月时间的活动，于8月1日正式开始对地球进攻。8月29日，新吉恩占领达卡尔，并将大量旧公国军及提坦斯残党收编。此后一发不可收拾，10月31日，新吉恩实施卫星坠落战术，终于迫使联邦于11月24日同意将殖民卫星群SIDE3让给新吉恩，以此作为吉恩从地球撤兵的条件。然而，哈曼的文治武略无法令所有追随者认同。新吉恩旗下的年轻军官格雷米，在独自振兴吉恩信念驱使下于圣诞节反叛哈曼，率部从阿克西斯独立出来。在这一系列重大变动造成的复杂局面中，代表联邦而战的军事组织奥古，在以布莱德为首的领导层指挥下，持续着艰苦卓绝的斗争。成为这一时期奥古主力的战士，是以名叫捷多·亚西塔的少年为首的一群来自殖民卫星的孩子，而捷多的座机，正是当年阿纳海姆社以卡繆为中心所进行开发的Z计划最后的作品枣可变型机动战士MSZ-010高达ZZ，捷多的恋人露·鲁卡则搭乘Z高达，其余同伴亦分别乘坐高达MK Ⅱ等机种。 \n\n　　与阿姆罗、卡繆一样，捷多也是一样强大的NEW TYPE，然而似乎也正因如此，同样难逃悲剧性事件的围绕：在战场上接触到的新吉恩NEW TYPE少女璞露，以及璞露的克隆体璞露2（读作璞露茨），与捷多产生共鸣并消除敌意，但却又随之先后为保护捷多而丧生…… \n\n　　在露的鼓励下，捷多终于从沮丧中摆脱出来，同时，露亦创下击毙新吉恩叛军首领格雷米的战绩。终于，在0089年1月17日，以奥古为核心的联邦军，向阿克西斯发动了最后的进攻。战斗如火如荼地展开了，为各自所相信的理想、信念而争个不休，同时进行着对决的捷多与哈曼，在一轮恶斗后，以哈曼·卡恩之死迎来了这场动乱的结束。随着和平的曙光再次降临，捷多与露一起踏上了前往木星的旅途。对他们而言，出生入死的人生经历已经结束，新的生活正在前方招手。然而对于宇宙间多数平民百姓，真正的和平什么时候才能到来呢？",
+   "zht": "宇宙世紀0088年，幽谷在格利布斯戰役後元氣大傷，而幽谷主力戰艦之一阿卡馬（此詞來自梵文「阿含」）進入Side1香格里拉殖民地進行補給與修理時，從事資源回收業的主角傑特·亞希達與他的朋友們企圖偷走Z鋼彈拿去賣錢，由這個事件開始，傑特與朋友們被捲入了幽谷與新吉翁的衝突當中，在故事中期哈曼·坎恩發動第一次新吉翁抗戰，抗戰後期葛雷米佔領阿克西斯發動叛亂為故事的完結。",
+   "pt": "Imediatamente após o término do Conflito de Gryps — narrado em Mobile Suit Zeta Gundam — a facção rebelde AEUG sai vitoriosa contra os Titãs ao custo de pesadas perdas humanas e materiais, deixando seu principal piloto, Kamille Bidan, em estado catatônico. Aproveitando o vácuo de poder e o enfraquecimento tanto da Federação Terrestre quanto da AEUG, as forças remanescentes de Axis Zeon, agora autodeclaradas Neo Zeon e lideradas pela implacável regente Haman Karn, iniciam uma nova investida para conquistar as colônias e a Terra.A história passa a acompanhar o cotidiano no interior da degradada colônia espacial Shangri-La (Side 1), onde o jovem catador de sucata Judau Ashta trabalha duro ao lado de seus amigos para sustentar os estudos de sua irmã mais nova, Leina. A rotina do grupo muda drasticamente quando o encouraçado Argama, seriamente avariado e sob o comando do Capitão Bright Noa, atraca na colônia em busca de reparos de emergência.",
+   "de": "Wir schreiben das Jahr Universal Century 0088. Unmittelbar nach dem Ende des Gryps-Krieges beginnen Haman Karn und ihre Armee aus Zeon-Überresten auf dem Asteroiden Axis mit ihrem Bestreben, das untergegangene Imperium der Zabis wiederzubeleben, und erklären sich zur Neo-Zeon. Da die Erdallianz so hilflos ist wie eh und je, ist nur die Anti-Erdallianz-Gruppe (AEUG) in der Lage, sich den Plänen von Neo-Zeon entgegenzustellen. Da die AEUG nach den schweren Verlusten im vorangegangenen Krieg und dem Verlust vieler ihrer Schlüsselmitglieder jede nur erdenkliche Hilfe benötigt, gewinnt das AEUG-Schiff „Argama“ die Unterstützung eines jungen Schrottsammlers aus der Side-1-Kolonie Shangri-La namens Judau Ashta, der ihren neuesten Mobile Suit, den ZZ Gundam, steuern soll.",
+   "it": "Anno 0088 Universal Century. L'Anti-Earth Union Group ( AEUG ), guidata da Bright Noah, dopo un lungo e crudelissimo conflitto, è uscita vincitrice della Guerra dei Gryps. Nel frattempo, sull'asteroide Fortezza di Axis, sotto il vessillo di Haman Kharn e quelle di Minerva Lao Zabi, si sono riuniti un gran numero di superstiti degli eserciti del Principato di Zeon. Determinata a ripristinare il dominio della Famiglia Zabi, Haman Kharn la ribattezza l'asteroide Axis con il nome di Neo-Zeon e proclama l'indipendenza del nuovo stato. Solo l'Anti-Earth Union Group (AEUG) è in grado di opporsi ai piani di Neo-Zeon, ma i suoi ranghi sono oramai molto ridotti. Qui la strada di Bright si incrocerà con quella di Judau Ashta, un giovanissimo commerciante di rottami a cui sarà affidato il più potente e nuovo Mobile Suit dell'organizzazione."
+  },
+  "view": {
+   "ja": "『Zガンダム』の直接の続編でありながら、序盤の明るい作風への揺り戻しが賛否を分けた作品。ジュドー・アーシタら少年たちの視点で戦争の日常を描いた。アニメ学では、シリーズの作風が監督の意図と市場の要請の間で振れる「続編の作風問題」を考える素材として取り上げられる。",
+   "en": "A direct sequel to Zeta Gundam whose swing back to a lighter tone in its early episodes split audiences. Through Judau Ashta and other boys it depicts war at the level of everyday life. Anime studies uses it to examine the 'sequel tone problem' — how a series' style oscillates between a director's intent and market demands.",
+   "ko": "『Z 건담』의 직접적인 속편이면서도, 초반의 밝은 작풍으로의 회귀가 호불호를 갈랐던 작품이다. 주도 아시타 등 소년들의 시점에서 전쟁의 일상을 그려냈다. 애니메이션학에서는 시리즈의 작풍이 감독의 의도와 시장의 요구 사이에서 오가는 ‘속편의 작풍 문제’를 고찰하는 자료로 다루어진다.",
+   "es": "Una secuela directa de «Zeta Gundam», cuyo cambio hacia un tono más ligero en sus primeros episodios dividió a la audiencia. A través de Judau Ashta y otros chicos, retrata la guerra desde la perspectiva de la vida cotidiana. Los estudios sobre anime la utilizan para analizar el «problema del tono de las secuelas»: cómo el estilo de una serie oscila entre la intención del director y las exigencias del mercado.",
+   "fr": "Suite directe de *Zeta Gundam*, dont le retour à un ton plus léger dans les premiers épisodes a divisé le public. À travers Judau Ashta et d’autres adolescents, la série dépeint la guerre au quotidien. Les études sur l’animation s’en servent pour analyser le « problème du ton des suites » : la manière dont le style d’une série oscille entre l’intention du réalisateur et les exigences du marché.",
+   "zh": "虽然是《Z高达》的直接续作，但因回归了开篇那种明快的风格而引发了褒贬不一的评价。该作品通过朱多·阿西塔等少年们的视角，描绘了战争中的日常生活。在动画学领域，该系列常被作为探讨“续作风格问题”的案例——即作品风格在导演意图与市场需求之间摇摆不定的现象。",
+   "zht": "雖是《Z鋼彈》的直接續作，但因開篇風格回歸明快而引發褒貶不一的評價。本作透過朱多·阿希塔等少年們的視角，描繪了戰爭中的日常生活。在動畫學領域中，本作常被作為探討系列作品風格在導演意圖與市場需求之間搖擺的「續作風格問題」之分析素材。",
+   "pt": "Uma sequência direta de Zeta Gundam, cuja volta a um tom mais leve nos primeiros episódios dividiu o público. Por meio de Judau Ashta e outros garotos, a série retrata a guerra no contexto da vida cotidiana. Os estudos sobre anime utilizam essa obra para analisar o “problema do tom nas sequências” — como o estilo de uma série oscila entre a intenção do diretor e as demandas do mercado.",
+   "de": "Eine direkte Fortsetzung von „Zeta Gundam“, deren Rückkehr zu einem leichteren Ton in den ersten Episoden das Publikum spaltete. Anhand von Judau Ashta und anderen Jungen wird der Krieg auf der Ebene des Alltags dargestellt. In der Anime-Forschung wird die Serie herangezogen, um das „Problem des Tons in Fortsetzungen“ zu untersuchen – nämlich wie der Stil einer Serie zwischen den Absichten des Regisseurs und den Anforderungen des Marktes schwankt.",
+   "it": "Un sequel diretto di *Zeta Gundam*, il cui ritorno a un tono più leggero nei primi episodi ha diviso il pubblico. Attraverso Judau Ashta e gli altri ragazzi, la serie descrive la guerra dal punto di vista della vita quotidiana. Gli studi sull’anime la utilizzano per analizzare il “problema del tono nei sequel”, ovvero il modo in cui lo stile di una serie oscilla tra l’intento del regista e le esigenze del mercato."
+  },
+  "popularity": 17.423,
+  "rating": 7.159,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w447",
+  "tmdbId": 25797,
+  "mediaType": "tv",
+  "year": 1993,
+  "era": "1990s",
+  "genres": [
+   "Animation",
+   "Drama",
+   "Sci-Fi & Fantasy",
+   "War & Politics",
+   "Action & Adventure"
+  ],
+  "studio": "TV Asahi、SUNRISE",
+  "director": "",
+  "cast": [
+   "Daisuke Sakaguchi",
+   "Yumi Ichihara",
+   "Tomoyuki Dan",
+   "Kumiko Watanabe",
+   "Ayako Shiraishi"
+  ],
+  "img": "img/w447.jpg",
+  "originalTitle": "機動戦士Vガンダム",
+  "title": {
+   "ja": "機動戦士Vガンダム",
+   "en": "Mobile Suit Victory Gundam",
+   "ko": "기동전사 V건담",
+   "es": "Mobile Suit Victory Gundam",
+   "fr": "Mobile Suit Victory Gundam",
+   "zh": "机动战士V高达",
+   "zht": "機動戰士V鋼彈",
+   "pt": "Mobile Suit Victory Gundam",
+   "de": "Mobile Suit Victory Gundam",
+   "it": "Mobile Suit Victory Gundam"
+  },
+  "overview": {
+   "ja": "宇宙世紀0149年。サイド2にて建国したザンスカール帝国は地球に侵攻を開始。地球連邦はさしたる抵抗をすることもできず、民間の抵抗組織「リガ・ミリティア」だけがザンスカール帝国の「ベスパ」と戦っていた。ある日、戦闘に巻き込まれたウッソは、成り行きで「V(ヴィクトリー)ガンダム」を操縦することになり…。",
+   "en": "It is the Universal Century, year 0153. The Zanscare Empire, which rules almost all of Side 2, has declared its independence from the old government, the hollow and corrupt Earth Federation. Under the justification of creating a new, space-based order, it has begun an invasion of Earth; and Point Kasarelia, the illegal residence area in Eastern Europe where Üso Ewin and Shahkti Kareen live, is no exception. As they are caught in the fighting between Zanscare and the opposing resistance organization, the League Militaire, fate draws Üso and his friends into the midst of battle.",
+   "ko": "우주세기 0153년, 사실상 힘을 잃은 지구연방의 통제를 벗어난 우주의 조직들이 각자 독자적인 힘을 가지고 대립하는 이른바 '우주 전국시대'가 열리는데, 사이드 2에 건국된 잔스칼 제국은 제국군 베스파를 지구에 파견해 본격적으로 지구 침공을 노리게 되고 이런 잔스칼 제국에 대항하기 위해 저항 조직 리가 밀리티어가 결성된다.\n\n한편 유럽의 도시 우이크의 카사렐리아 근처에서 패러글라이딩을 하던 초딩 웃소 에빈은 리가 밀리티어의 전투기와 교전을 벌이던 베스파의 크로노클 아샤의 모빌슈트 샷코와 충돌하게 되고, 크로노클과 실랑이를 벌이다가 끝내 모빌슈트를 빼앗아 버린다.  이 활약을 지켜본 리가 밀리티어는 자신들의 신병기 빅토리 건담의 파일럿으로 웃소를 맞아들이게 되고, 웃소는 카사렐리아의 친구들을 지키기 위해 리가 밀리티어에 참가하게 되는데...",
+   "es": "Estamos en el Siglo Universal, año 0153. El Imperio Zanscare, que gobierna casi todo el Lado 2, ha declarado su independencia del antiguo gobierno, la vacía y corrupta Federación Terrestre. Con el pretexto de crear un nuevo orden basado en el espacio, ha iniciado una invasión de la Tierra; y Point Kasarelia, la zona de residencia ilegal de Europa del Este donde viven Üso Ewin y Shahkti Kareen, no es una excepción. Al verse envueltos en los combates entre Zanscare y la organización de resistencia opositora, la Liga Militar, el destino arrastra a Üso y a sus amigos al centro de la batalla.",
+   "fr": "UC 0153 : le Gouvernement Fédéral, jadis puissant, n'est plus que l'ombre de lui-même. Après avoir permis l'émancipation de la colonie spatiale Side-2 et la création de l'Empire de Zanscare, il a permis aux troupes d'élite de l'empire, les Yellow Jackets, de débarquer sur Terre et de les laisser procéder sans rien faire aux préparatifs d'un génocide généralisé de la population terrienne. Devant l'apathie totale du gouvernement, la population civile se regroupe en cellules de résistance et forme la Ligue Militaire, ultime rempart contre la sauvagerie des Yellow Jackets. Le jeune Usso Evin et son amie Shakti Kareen voient leur paisible existence définitivement broyée, le jour où un petit groupe de la Ligue Militaire arrive dans leur région apportant avec eux leur dernier atout, l'arme qui porte tout leurs espoirs : le prototype du V-Gundam.",
+   "zh": "宇宙世纪0153年，这个时候地球联邦已经名存实亡，统治衰颓腐朽，宇宙殖民地纷纷脱离控制，地球圈成为诸多军阀逐鹿的场所；建立于Side 2的新兴国家赞斯卡尔帝国开始对地球的侵略，联邦军根本无法阻挡，只有民间军事组织“神圣军事同盟”还在坚持抵抗。出于一个完全偶然的机会，少年胡索·艾文成为神圣军事同盟的驾驶员，被赋予了最新锐的机体，V高达……",
+   "zht": "地球聯邦軍經歷多場戰役上令戰力大大削減，而且地球聯邦軍內部高層在一年戰爭後開始腐敗，使腐敗風氣一直維持下去，加上不斷戰爭令到地球受到嚴重的污染，使人類開始慢慢遷移宇宙殖民地生活。\n\nU.C.0140年，受到「殖民地主義」抬頭下，各宇宙殖民地為了確立自治權的權利，紛紛建立各自的勢力，脫離地球聯邦軍的統治，於是宇宙戰國時代正式爆發。其中Side2以女政治家瑪麗亞·阿莫尼為首參政，在U.C.0150年建立贊斯卡爾帝國，更推行「瑪麗亞主義」，一方面得到宇宙殖民地的人民支持，另一方面實行恐怖政治－「斷頭台主義」，以進行武力侵略壓制其它宇宙殖民地。之後贊斯卡爾帝國為了擴展勢力，更以建立新秩序為理由向地球聯邦軍宣戰，在U.C.0153年地球侵略部隊－「卑斯帕」對地球實行侵略計劃，卑斯帕部隊首先壓制各歐洲的城市，作為侵略地球的重要據點。同時，為了抵抗贊斯卡爾帝國的侵略，由原屬地球聯邦軍士兵、亞納海姆公司成員和民間組織組成「神聖軍事同盟」的組織，已經在歐洲各個城市上作出零星的對抗，而且利用「鋼彈」的名氣，在不同據點進行開發新型機動戰士—「V鋼彈」去抵抗贊斯卡爾帝國的攻擊。\n\n本故事主角胡索·艾溫在加沙里尼亞使用滑翔傘飛行的時候遇上贊斯卡爾帝國的新型試作機動戰士，在混亂中搭上新型試作機動戰士，於是胡索·艾溫捲入贊斯卡爾帝國與神聖軍事同盟的戰火中。",
+   "pt": "Victory Gundam se passa em UC 0153, sucedendo o conflito entre a Federação e a Crossbone Vanguard visto em Gundam F91, estando bem distante dos conflitos com Zeon vistos em produções anteriores. As forças da Federação, bastante enfraquecidas, são atacadas pelas forças BESPA do Império Zanscare, e apenas a organização League Militaire está em seu caminho. O Victory Gundam produzido em massa é a arma secreta do Militaire League contra os invasores da BESPA. Porém, o poder de BESPA continua a crescer, com o uso de meios violentos, incluindo execuções públicas com o uso de guilhotinas, de modo a atemorizar a população.",
+   "de": "Wir befinden uns im Universellen Jahrhundert, im Jahr 0153. Das Zanscare-Imperium, das fast ganz Side 2 beherrscht, hat seine Unabhängigkeit von der alten Regierung, der hohlen und korrupten Erdföderation, erklärt. Unter dem Vorwand, eine neue, im Weltraum verankerte Ordnung zu schaffen, hat es eine Invasion der Erde begonnen; und Point Kasarelia, das illegale Wohngebiet in Osteuropa, in dem Üso Ewin und Shahkti Kareen leben, bildet da keine Ausnahme. Als sie in die Kämpfe zwischen Zanscare und der gegnerischen Widerstandsorganisation, der „League Militaire“, geraten, zieht das Schicksal Üso und seine Freunde mitten in die Schlacht.",
+   "it": "Ultima serie TV Gundam ambientata nella datazione Universal Century. L'anno è il 153 e non ci sono riferimenti di trama sostanziali alle serie precedenti. E', tra l'altro, l'ultima serie che il creatore, Yoshiyuki Tomino, ha curato prima di prendersi una pausa di cinque anni dalla saga dei mobile suit.\n\nNata su precisa richiesta della Sunrise, V(ictory) Gundam doveva essere una serie pensata per un pubblico più giovane, lontana dalle rappresentazioni dei formalisimi militari così presenti nelle altre serie. Tomino recepì solo in parte le richieste dell'editore. Propose un'atmosfera più \"robottona\" e con i protagonisti veramente giovanissimi ma la complessa trama trasforma quasi da subito V nel più cupo e tragico Gundam che si fosse visto fino a quel momento. Le situazioni vagamente demenziali a volte presenti nel corso dello svolgimento non intaccano minimamente uno svolgimento che richiama in più punti il classico (e quasi altrettanto oscuro) Z Gundam."
+  },
+  "view": {
+   "ja": "宇宙世紀を舞台とする富野由悠季監督の最後のテレビ版ガンダム。小型化したモビルスーツと、戦争の被害者である少年の視点が特徴。アニメ学では、長期シリーズが「原点回帰」と「世代交代」を同時に試みた作例であり、90年代のガンダムが商業路線と作家性の間で揺れた記録として読まれる。",
+   "en": "The last TV Gundam directed by Yoshiyuki Tomino in the Universal Century, marked by miniaturised mobile suits and the viewpoint of a boy who is a victim of war. Anime studies reads it as a long-running series attempting a return to origins and a generational handover at once — a record of 1990s Gundam wavering between commerce and authorship.",
+   "ko": "우주세기를 배경으로 한 토미노 유유키 감독의 마지막 TV판 건담. 소형화된 모빌슈트와 전쟁의 피해자인 소년의 시점이 특징이다. 애니메이션학에서는 장기 시리즈가 ‘원점 회귀’와 ‘세대 교체’를 동시에 시도한 사례로 꼽히며, 90년대 건담이 상업적 노선과 작가적 개성 사이에서 흔들렸던 기록으로 해석된다.",
+   "es": "La última serie de «Gundam» para televisión dirigida por Yoshiyuki Tomino en el Siglo Universal, caracterizada por trajes móviles miniaturizados y el punto de vista de un niño víctima de la guerra. Los estudios sobre el anime la interpretan como una serie de larga duración que intenta, a la vez, un retorno a los orígenes y un relevo generacional: un reflejo del «Gundam» de los años noventa, que se debatía entre el aspecto comercial y la autoría.",
+   "fr": "Dernière série télévisée Gundam réalisée par Yoshiyuki Tomino dans l’Universal Century, marquée par des mobile suits miniaturisés et le point de vue d’un garçon victime de la guerre. Les études sur l’animation y voient à la fois une série de longue haleine qui tente un retour aux sources et un passage de relais générationnel — un témoignage du Gundam des années 1990, tiraillé entre commerce et création artistique.",
+   "zh": "以宇宙世纪为背景的富野由悠季导演的最后一部电视版《高达》。其特点在于小型化的机动战士以及作为战争受害者的少年的视角。在动画学领域，该作被视为长期系列作品同时尝试“回归原点”与“世代交替”的典型案例，并被视为90年代《高达》在商业路线与作者性之间摇摆的记录。",
+   "zht": "以宇宙世紀為背景，由富野由悠季執導的最後一部電視版《鋼彈》。其特色在於小型化的機動戰士，以及以身為戰爭受害者的少年為視角的敘事。在動畫學領域中，本作被視為長期系列作品同時嘗試「回歸原點」與「世代交替」的典範，並被解讀為90年代《鋼彈》在商業路線與作者風格之間搖擺不定的紀錄。",
+   "pt": "O último Gundam para TV dirigido por Yoshiyuki Tomino no Século Universal, marcado por mobile suits miniaturizados e pela perspectiva de um menino que é vítima da guerra. Os estudos sobre anime interpretam a série como uma produção de longa duração que busca, ao mesmo tempo, um retorno às origens e uma transição geracional — um registro do Gundam dos anos 1990 oscilando entre o comercial e a autoria.",
+   "de": "Der letzte TV-Gundam unter der Regie von Yoshiyuki Tomino im Universal Century, geprägt von miniaturisierten Mobile Suits und der Perspektive eines Jungen, der Opfer des Krieges ist. In der Anime-Forschung wird die Serie als langlaufende Serie interpretiert, die gleichzeitig eine Rückkehr zu den Ursprüngen und einen Generationswechsel anstrebt – eine Aufzeichnung des Gundam der 1990er Jahre, der zwischen Kommerz und Autorenfilm schwankt.",
+   "it": "L’ultimo Gundam televisivo diretto da Yoshiyuki Tomino nell’Universal Century, caratterizzato da mobile suit in miniatura e dal punto di vista di un ragazzo vittima della guerra. Gli studi sull’anime lo interpretano come una serie di lunga durata che tenta al tempo stesso un ritorno alle origini e un passaggio generazionale — una testimonianza del Gundam degli anni ’90 in bilico tra commercialità e autorevolezza."
+  },
+  "popularity": 14.358,
+  "rating": 7.0,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "U-NEXT"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w448",
+  "tmdbId": 21735,
+  "mediaType": "tv",
+  "year": 1994,
+  "era": "1990s",
+  "genres": [
+   "Animation",
+   "Action & Adventure"
+  ],
+  "studio": "Production Reed、Ashi Productions",
+  "director": "河森正治",
+  "cast": [
+   "Nobutoshi Canna",
+   "Tomo Sakurai",
+   "Takehito Koyasu",
+   "Show Hayami",
+   "Urara Takano"
+  ],
+  "img": "img/w448.jpg",
+  "originalTitle": "マクロス7",
+  "title": {
+   "ja": "マクロス7",
+   "en": "Macross 7",
+   "ko": "마크로스 7",
+   "es": "Macross 7",
+   "fr": "Macross 7",
+   "zh": "超时空要塞7",
+   "zht": "超時空要塞7",
+   "pt": "Macross 7",
+   "de": "Macross 7",
+   "it": "Macross 7"
+  },
+  "overview": {
+   "ja": "西暦2045年。リン・ミンメイの歌により宇宙戦争を終結させてから35年の時が流れた。新マクロス級の7番艦(マクロス7)は移民惑星を求め、7年前地球を旅立ち宇宙旅行を続ける。その船団内では100万人の人々が平和に暮らしていた。しかし、そんなある日、突如としてマクロス艦の前衛艦が奇襲を受ける。一方、マクロス・シティ内の公園に設置された野外ステージでは、ロックバンドのライブが行われていた。そのグループの名は｢ファイアー・ボンバー｣。ボーカル&ギターは破天荒で情熱的な熱気バサラ。ボーカル&ベースはマックスとミリアの7番目の娘、ミレーヌ。キーボード&リーダーに飄々としたレイ。ドラムに寡黙なゼントラン女性、ビヒーダ。ライブが盛り上がりを見せた最中、敵の戦闘部隊がマクロス本艦にまで攻め込んできた。果たしてなぞの船団の目的は、そして正体は…100万の市民の運命を載せ巨大戦艦マクロスは、やがて恐るべき戦いの渦に呑み込まれてゆく……",
+   "en": "35 years have passed since Lynn Minmay had brought peace between the Zentradi and the humans. Nekki Basara is a guitarist and a singer of the band Fire Bomber. Living in the flying colony City 7 , he composes and sings songs in the belief that music holds a greater power. However, an unknown alien race appeared and started laying siege upon City 7.",
+   "ko": "서기 2045년. 새로운 마크로스급인 7번함 마크로스 7을 중심으로하는 제37차 초장거리 이민선단은 또다른 이민행성을 찾아 은하를 떠돌고 있었다. 그러던 중, 정체불명의 적 바로타군의 기습을 받게되고, 그들은 '스피리치아'라고 부르는 생명 에너지를 흡수해간다. 스피리치아를 빼앗긴 사람들은 살아갈 의지 그 자체를 잃어버리게 되고 종국에는 생명활동마저 정지되고 만다. 마크로스 7은 군을 파견해 바로타군에 응전하지만, 그 가운데 락맨드 'FIRE BOMBER'의 보컬 넥키 바사라가 VF-19를 타고 뛰어든다. 싸움은 가치가 없다고 말하며 전장 한복판에서 노래를 부르는 바사라는 군의 눈엣가시처럼 여겨져, 엘리트 파일럿 감린 키자키의 원성을 사게된다. 하지만 그가 노래를 반복할수록 스피리치아를 잃은 사람들 그리고 바로타군의 파일럿들 마저 그의 노래에 매료되기 시작한다.",
+   "es": "Una banda de rock debe jugar un papel clave en la defensa de una flota de colonias espaciales.",
+   "fr": "35 ans se sont écoulés depuis que Lynn Minmay a apporté la paix entre les Zentradi et les humains. Nekki Basara est un guitariste et un chanteur du groupe Fire Bomber. Vivant dans la colonie volante City 7, il compose et chante des chansons en croyant que la musique a un plus grand pouvoir. Cependant, une race extraterrestre inconnue est apparue et a commencé à assiéger City 7.",
+   "zh": "人类与杰特拉帝人在第一次星间战争之后握手言和。2038年从地球派出第37次超长距离宇宙移民船团－新Macross级超大型船团7号（NMCV-007）前往太空深处寻找适合人类生活的星球，直到2045年遇见神秘的原始恶魔军团……（袭击超时空要塞七号的是被普罗多恶魔洗脑操控的2043年巴洛塔调查部队）。\n\n‘普罗多’族为宇宙第一个拥有文化的种族，在文明高度发展过程中分裂为二大势力，双方在向宇宙扩张势力版图时爆发冲突，双方都同时发展出巨型生物兵器‘杰特拉帝’（女性称：‘美特兰蒂’）以遂行战斗，在战争蔓延扩大到整个宇宙时的战争末期，‘普罗多’族为克制敌方的‘杰特拉帝’而制造出七具战斗生物兵器：‘艾比尔’（日语：エビル，英语：Ebiru），但是在尚未启动前即被来自异次元的纯精神能量生命体スピリチア(su-pi-ri-chia)占据操纵，大约在地球纪年前50万年，‘普罗多’几近覆灭才将其封印于一颗冰封的先进科学行星(后来人类所发现的巴洛塔3198XE星系第4行星)。\n\n2043年巴洛塔（日语：バロータ，英语：Baroita）3198XE星系第4行星特别调查部队，在调查当地的‘普罗多’（Proto）遗迹时意外使附身在‘艾比尔’身上的‘普罗多恶魔’（Protodevilns）觉醒，并将巴洛塔调查部队洗脑为己所用。\n\n超时空要塞五号船团降落殖民‘拉克斯’行星后，也遭到普罗多恶魔和巴洛塔军袭击及洗脑。\n\n本作叙述热气·巴萨拉（Basara Nekki、熱気バサラ），米莲·吉纳斯（Mylene Flare Jenius、ミレーヌ・F・ジーナス），雷伊·拉布洛克（Ray Lovelock），比希达·费斯（Veffidas Feaze、ビヒーダ・フィーズ）等人以摇滚团体Fire Bomber在MACROSS 7活动的故事。",
+   "zht": "人類與傑特拉帝人在第一次星間戰爭之後握手言和。2038年從地球派出第37次超長距離宇宙移民船團－新Macross級超大型船團7號（NMCV-007）前往太空深處尋找適合人類生活的星球，直到2045年遇見神祕的原始惡魔軍團……（襲擊超時空要塞七號的是被普羅多惡魔洗腦操控的2043年巴洛塔調查部隊）。\n\n『普羅多』族為宇宙第一個擁有文化的種族，在文明高度發展過程中分裂為二大勢力，雙方在向宇宙擴張勢力版圖時爆發衝突，雙方都同時發展出巨型生物兵器『傑特拉帝』（女性稱：『美特蘭蒂』）以遂行戰鬥，在戰爭蔓延擴大到整個宇宙時的戰爭末期，『普羅多』族為克制敵方的『傑特拉帝』而製造出七具戰鬥生物兵器：『艾比爾』（日語：エビル，英語：Ebiru），但是在尚未啟動前即被來自異次元的純精神能量生命體スピリチア(su-pi-ri-chia)佔據操縱，大約在地球紀年前50萬年，『普羅多』幾近覆滅才將其封印於一顆冰封的先進科學行星(後來人類所發現的巴洛塔3198XE星系第4行星)。\n\n2043年巴洛塔（日語：バロータ，英語：Baroita）3198XE星系第4行星特別調查部隊，在調查當地的『普羅多』（Proto）遺跡時意外使附身在『艾比爾』身上的『普羅多惡魔』（Protodevilns）覺醒，並將巴洛塔調查部隊洗腦為己所用。\n\n超時空要塞五號船團降落殖民『拉克斯』行星後，也遭到普羅多惡魔和巴洛塔軍襲擊及洗腦。\n\n本作敘述熱氣·巴薩拉（Basara Nekki、熱気バサラ），米蓮·吉納斯（Mylene Flare Jenius、ミレーヌ・F・ジーナス），雷伊·拉布洛克（Ray Lovelock），比希達·費斯（Veffidas Feaze、ビヒーダ・フィーズ）等人以搖滾團體Fire Bomber在MACROSS 7活動的故事。",
+   "pt": "35 anos após os eventos do original The Super Dimension Fortress Macross, uma espaçonave chamada Macross 7 lidera a 37ª frota colonial em uma missão de colonização no espaço profundo. A história se concentra nos encontros da frota com uma força alienígena chamada Protodeviln, e especialmente eventos em torno de uma banda de rock and roll chamada Fire Bomber, composta por Basara Nekki (vocalista), Mylene Flare Jenius (sétima filha de Maximilian Jenius e Milia Fallyna Jenius), Ray Lovelock, e Zentradi Veffidas Feaze.",
+   "de": "35 Jahre sind vergangen, seit Lynn Minmay Frieden zwischen den Zentradi und den Menschen gestiftet hat. Nekki Basara ist Gitarrist und Sänger der Band Fire Bomber. Er lebt in der fliegenden Kolonie City 7 und komponiert und singt Lieder in der Überzeugung, dass Musik eine große Kraft besitzt. Doch dann tauchte eine unbekannte außerirdische Rasse auf und begann, City 7 zu belagern.",
+   "it": "Sono ormai passati 35 anni da quando Lynn Minmay ha portato la pace tra zentradi e umani. Basara, 21 anni, è un chitarrista e cantante della rock band Fire Bomber. Compone e canta canzoni nella convinzione che la musica possegga un grande potere. Vive nei pressi di City 7, in un settore in decadenza non registrato come facente parte della flotta Macross 7, in viaggio per lo spazio alla ricerca di un pianeta abitabile. Durante questo viaggio una razza aliena sconosciuta appare dal nulla, iniziando l'assedio della città. I suo i attacchi, però, non sono convenzionali. Anzichè uccidere o sottomettere la popolazione, ruba a quest'ultima lo \"Spiritia\", l'energia spirituale presente negli essere viventi, riducendo le vittime a uno stato vegetale. Nel corso di queste battaglie, Basara, a bordo del suo personale caccia VF-19 Excalibur Custom, vola nel mezzo della zona di guerra, cantando le sue canzoni aspettandosi che amici e nemici lo ascoltino e siano scossi dalla sua musica."
+  },
+  "view": {
+   "ja": "『超時空要塞マクロス』の系譜に連なる作品で、ロックバンド「FIRE BOMBER」の歌を武器ではなく心を動かす力として描いた。音楽が物語の中心装置になる設計は、後のマクロスシリーズの標準となった。アニメ学では、アイドル・歌姫の系譜と「歌の力」の物語文法を接続した転換点とされる。",
+   "en": "A successor to Super Dimension Fortress Macross that made the rock band Fire Bomber's songs a force that moves hearts rather than a weapon. Placing music at the centre of the story's machinery became the standard for later Macross series. Anime studies treats it as the link between the idol/diva lineage and the narrative grammar of 'the power of song'.",
+   "ko": "『초시공요새 마크로스』의 계보를 잇는 작품으로, 록 밴드 ‘FIRE BOMBER’의 노래를 무기가 아닌 마음을 움직이는 힘으로 묘사했다. 음악이 이야기의 중심 장치로 기능하도록 설계된 이 방식은 이후 마크로스 시리즈의 표준이 되었다. 애니메이션 연구에서는 아이돌·가희의 계보와 ‘노래의 힘’이라는 서사 문법을 연결한 전환점으로 평가된다.",
+   "es": "Una secuela de «Super Dimension Fortress Macross» que convirtió las canciones del grupo de rock Fire Bomber en una fuerza capaz de conmover los corazones, en lugar de en un arma. Situar la música en el centro de la trama se convirtió en la norma para las series posteriores de Macross. Los estudios sobre el anime la consideran el nexo de unión entre la tradición de las ídolos y divas y la gramática narrativa del «poder de la canción».",
+   "fr": "Une suite de « Super Dimension Fortress Macross » qui a fait des chansons du groupe de rock Fire Bomber une force capable de toucher les cœurs plutôt qu’une arme. Placer la musique au cœur du mécanisme narratif est devenu la norme pour les séries Macross ultérieures. Les études sur l’anime la considèrent comme le trait d’union entre la lignée des idoles et des divas et la grammaire narrative du « pouvoir de la chanson ».",
+   "zh": "该作品承袭了《超时空要塞Macross》的血脉，将摇滚乐队“FIRE BOMBER”的歌曲描绘成一种能够打动人心的力量，而非武器。这种以音乐作为故事核心装置的设计，后来成为了《Macross》系列的标准模式。在动画学领域，该作被视为将偶像·歌姬的传承与“歌曲的力量”这一叙事语法相连接的转折点。",
+   "zht": "本作承襲《超時空要塞馬克羅斯》的血脈，將搖滾樂團「FIRE BOMBER」的歌曲描繪成一種能觸動人心的力量，而非單純的武器。這種將音樂作為故事核心裝置的設計，後來成為馬克羅斯系列的標準模式。在動畫學領域中，本作被視為將偶像・歌姬的脈絡與「歌曲的力量」這類敘事語法相連結的轉捩點。",
+   "pt": "Uma sequência de *Super Dimension Fortress Macross* que transformou as canções da banda de rock Fire Bomber em uma força capaz de comover corações, em vez de uma arma. Colocar a música no centro da estrutura narrativa tornou-se o padrão para as séries posteriores de *Macross*. Os estudos sobre anime consideram essa obra o elo entre a tradição das ídols/divas e a gramática narrativa do “poder da música”.",
+   "de": "Ein Nachfolger von „Super Dimension Fortress Macross“, in dem die Songs der Rockband Fire Bomber nicht mehr als Waffe, sondern als Kraft dienen, die die Herzen bewegt. Die Musik in den Mittelpunkt der Handlung zu stellen, wurde zum Maßstab für spätere Macross-Serien. In der Anime-Forschung gilt die Serie als Bindeglied zwischen der Idol-/Diva-Tradition und der Erzählgrammatik der „Kraft des Gesangs“.",
+   "it": "Il seguito di *Super Dimension Fortress Macross* che ha trasformato le canzoni della rock band Fire Bomber in una forza capace di commuovere i cuori, piuttosto che in un'arma. Porre la musica al centro della trama è diventato lo standard per le successive serie di *Macross*. Gli studi sull'anime lo considerano il trait d'union tra la tradizione delle idol e delle dive e la grammatica narrativa del “potere della canzone”."
+  },
+  "popularity": 19.919,
+  "rating": 6.9,
+  "providers": {
+   "AU": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Disney Plus",
+     "U-NEXT",
+     "Anime Times Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w449",
+  "tmdbId": 30093,
+  "mediaType": "tv",
+  "year": 1994,
+  "era": "1990s",
+  "genres": [
+   "Action & Adventure",
+   "Sci-Fi & Fantasy",
+   "Animation",
+   "War & Politics"
+  ],
+  "studio": "SUNRISE、TV Asahi",
+  "director": "",
+  "cast": [
+   "Tomokazu Seki",
+   "Yuri Amano",
+   "Hochu Otsuka",
+   "Kappei Yamaguchi",
+   "Takumi Yamazaki"
+  ],
+  "img": "img/w449.jpg",
+  "originalTitle": "機動武闘伝Gガンダム",
+  "title": {
+   "ja": "機動武闘伝Gガンダム",
+   "en": "Mobile Fighter G Gundam",
+   "ko": "기동무투전 G건담",
+   "es": "Mobile Fighter G Gundam",
+   "fr": "Mobile Fighter G Gundam",
+   "zh": "机动武斗传G高达",
+   "zht": "機動武鬥傳G鋼彈",
+   "pt": "Mobile Fighter G Gundam",
+   "de": "Mobile Fighter G Gundam",
+   "it": "Mobile Fighter G Gundam"
+  },
+  "overview": {
+   "ja": "未来世紀――荒廃しつつある地球を捨てた人類は、宇宙にスペースコロニー国家を作り生活していた。各国では宇宙での大規模な戦争を避けるため、ガンダムファイトと称し、地球をリングに各国の代表としてガンダム同士を闘わせ、優勝した国にその後4年間の主導権を与える制度を発案する。\n\nそして未来世紀60年、ガンダムファイト第13回大会が開催されようとしていた。自己再生能力を持つデビルガンダムとともに逃亡した兄キョウジを追うドモン・カッシュは、クルーのレイン・ミカムラとともに各地をさまよいながら、ネオジャパン代表のガンダムファイターとしてガンダムファイトを続けていた。\n\nその旅の途中で、後に\"シャッフル同盟\"として仲間となるチボデー、サイ・サイシー、ジョルジュ、アルゴと拳を交えお互いを認め合い、信頼できる仲間となっていった。\n\nまた、行方不明となっていたドモンの師匠にして、最強の格闘家である東方不敗マスター・アジアとも再会。しかし、それがドモンにとっての悲劇の始まりだった。",
+   "en": "In the Year F.C. (Future Century) 60, much of mankind inhabits space colonies which orbit the Earth. Dominance over the colonies is decided once every four years by a large tournament in which each nation sends a single representative to fight the others with a giant robot called a Gundam. Domon Kashuu is selected to represent Neo-Japan in one of these tournaments, but he fights less to ensure his nation's victory than to find his brother, who has been blamed for the deaths of Domon's parents and the disappearance of a very dangerous weapon, the Devil Gundam (Dark Gundam).",
+   "ko": "미래세기--황폐해져 가는 지구를 버린 인류는 우주에 스페이스 콜로니 국가를 만들어 생활하고 있었다.각국에서는 우주에서의 대규모 전쟁을 피하기 위해 건담 파이팅이라고 칭하고 지구를 링으로 각국 대표로서 건담끼리 싸우게 해 우승한 나라에 이후 4년간의 주도권을 부여하는 제도를 발안한다. 그리고 미래세기 60년 건담 파이팅 제13회 대회가 개최되려 하고 있었다.자기 재생 능력을 가진 데빌 건담과 함께 도망간 형 교지를 쫓는 도몬 캐시는 크루 레인 미카무라와 함께 각지를 떠돌며 네오재팬 대표 건담 파이터로 건담 파이팅을 이어갔다. 그 여행 도중 나중에 \"셔플 동맹\"으로서 동료가 되는 치보데, 사이사이시, 조르주, 아르고와 주먹을 맞잡고 서로를 인정하고 신뢰할 수 있는 동료가 되어 갔다. 또 실종됐던 도몬의 스승이자 최강 격투가인 동방불패, 마스터 아시아와도 재회. 그러나 그것이 도몬에게 비극의 시작이었다.",
+   "es": "En el año 60 del Era del Siglo de la Luna (Future Century), la humanidad ha abandonado una Tierra devastada para vivir en colonias espaciales. Para evitar guerras globales, las naciones resuelven sus disputas políticas cada cuatro años mediante el \"Torneo de Combate Gundam\": cada país envía a un peleador a la Tierra para enfrentarse en un torneo donde el ganador otorga a su colonia el dominio del universo. Domon Kasshu, el representante de Neo Japón, viaja por la Tierra pilotando el Shining Finger no solo para ganar el torneo, sino con una misión personal secreta. A lo largo de su camino, Domon deberá enfrentarse a poderosos luchadores de todo el mundo, forjar alianzas inesperadas y descubrir una conspiración que amenaza con exterminar a toda la humanidad.",
+   "fr": "Une grande partie de la population mondiale est partie vivre dans des colonies en orbite autour de la Terre. Pour déterminer qui dirige l'alliance de ces nouveaux états, un grand tournoi est organisé sur Terre tous les quatre ans au cours duquel s'affrontent les meilleurs modèles de Gundam. Chaque pays envoie ainsi son prototype afin de défendre ses couleurs et sa patrie. Domon Kasshu est sélectionné pour représenter le Néo-Japon, mais en participant à cet événement, il espère surtout retrouver son frère qui a été accusé du meurtre de ses parents et du vol d'un Gundam très dangereux…",
+   "zh": "未来世纪——抛弃了荒废的地球的人类，在宇宙空间建立了殖民地国家。各国之间为了避免在宇宙中爆发大规模战争，提出了名为“高达格斗”，以地球为擂台，由各国派出代表进行高达之间的对决，最终授予优胜国长达4年的主导权的制度。然后，在未来世纪60年代，第13届高达格斗大会开幕了。\n\n作为新日本代表的高达斗士的多蒙·卡修，为了追寻带着拥有自我再生能力的恶魔高达逃跑的哥哥京二，和组员深村玲一起走访于世界各地。在这个旅途过程中，多蒙认识了后来一起结成“撒夫尔同盟”的伙伴——奇波迪、蔡斋西、乔尔殊和阿鲁哥，他们以拳交心，彼此认可，成为相互信赖的同伴。而且，多蒙还跟一直行踪不明的师傅——最强的格斗家东方不败·亚洲尊者再会。但是，那只是多蒙的悲剧的开始。本来应该一同去打倒恶魔高达的师傅，居然跟恶魔高达勾结起来。来自他国的代表，长期协助多蒙的修巴鲁兹，真实身份竟然是京二的克隆体。\n\n随着恶魔高达的猛攻，战斗越来越激烈。那个时候，为了平息恶魔高达，多蒙不得不攻击已成为恶魔高达的生体单元的京二和克制恶魔高达行动的休巴鲁茨，然后又跟师傅进行了最后的对决。悲伤过后，又因为新日本军人乌鲁贝少校的策略，玲被作为生体单元让恶魔高达重新启动。世界各国的高达斗士和撒夫尔同盟，还有怀着对玲无比关爱的多蒙，最终成功地救出了玲，并将恶魔高达完全抹杀于宇宙之中。\n\n世界恢复和平，高达斗士们发誓要在第14界大会上再会，回到各自祖国。然后，多蒙和玲回到了他们的重要之人所爱着的那颗地球……",
+   "zht": "在未來世紀（Future Century，F.C.）由於地球嚴重被污染，人類移往宇宙殖民星，建立了新香港、新中國、新日本、新美國等殖民星國。各國在地球雖然還存有領土，但已受到嚴重忽視。\n\n為避免戰爭，各國決定以一場鋼彈擂臺賽──鋼彈武鬥（Gundam Fight）來決定各殖民星國對地球的統治權。比賽每四年一度，以地球為擂台，每個國家（殖民星）派出一位代表參賽，一對一以鋼彈對戰，直至只有一名勝利者。勝利者所屬國家可獲得各殖民星國及地球管理權四年，直至另一個國家在下一次鋼彈對決獲勝。\n\n而活在地球上的居民，便要忍受在各國代表在對戰時所造成的破壞。\n\n故事發生在未來世紀六十年開始，當時正開始第十三屆鋼彈擂臺賽。故事的主角，來自新日本的多門·火州，為了追尋盜去以DG細胞三大理論（自我增殖、自我再生、自我進化）設計出來的惡魔鋼彈（デビルガンダム、Devil Gundam）的兄長，決定參加這一次的鋼彈對決，故事就此展開。",
+   "pt": "O ano é FC 0059. FC (Future Century). Todos os lados vivem pacificamente, cada um sendo colônia de uma nação diferente. Temos assim a Neo Japão, Neo México, entre outras. Para decidir quem governará as Neo Nações foi criado um torneio entre os Gundams, que é realizado de 4 em 4 anos. O termo MS (Mobile Suit) foi trocado por MF (Mobile Fighter) pois os Gundam agora são construídos com o objetivo único de lutar.  A aparente paz é quebrada quando o cientista do Neo Japão responsável pelo projeto G Gundam é sequestrado juntamente com seu filho. Assim o Neo Japão(Neo Japan) envia o Shining Gundam pilotado por Domon Kasshu. Na série ele enfrenta o Master Gundam e o Devil Gundam.",
+   "de": "Alle vier Jahre wird auf der Erde ein grausiges Gundam-Fight-Turnier ausgetragen. Ausrichter sind die wohlhabenden Kolonien, die die nahezu vollständig zerstörte Erde als ihren Ring nehmen. Der eigensinnige und verschrobene Domon Kasshu tritt im Shining Gundam für Neo-Japan an. Doch anstatt den braven Fighter zu spielen, wie die Kolonie es von ihm erwartet, widmet er sich gemeinsam mit seiner Partnerin Rain seinem ganz eigenen Ziel: Der Suche nach seinem verschollenen Bruder Kyoji. Doch die Familie Kasshu birgt ein düsteres Geheimnis, das erst im Laufe des Turniers gelüftet wird.",
+   "it": "In un lontano futuro l'umanità ha quasi interamente abbandonato la Terra per trasferirsi nelle colonie spaziali. Ogni nazione terrestre possiede una colonia orbitante ai confini dell'atmosfera, e per evitare conflitti tra di esse ogni quattro anni viene organizzato il \"Gundam Fight\", un torneo in cui i rappresentanti delle varie nazioni si sfidano in combattimento a bordo di robot umanoidi chiamati Gundam. Il vincitore di questa sfida guadagna per il suo paese il diritto di governare tutte le colonie spaziali fino al torneo successivo. Domon Kasshu, maestro di arti marziali e pilota dello Shining Gundam, viene costretto a partecipare alla competizione come rappresentante di Neo Japan. Solo vincendo potrà infatti ottenere la libertà per suo padre, agli arresti per aver costruito il Devil Gundam, un pericolosissimo Gundam sperimentale."
+  },
+  "view": {
+   "ja": "富野由悠季の宇宙世紀とは異なる世界で、格闘技と戦争を結びつけた異色のガンダム。『ガンダム』という看板が、格闘・スポーツ・少年漫画の文法まで取り込める器になったことを示した。アニメ学では、長期ブランドが世界観を固定せずジャンル横断で延命する「オルタナティブ路線」の起点として評価される。",
+   "en": "A Gundam set outside Tomino's Universal Century that fused martial arts with war — proof that the Gundam banner could absorb the grammar of fighting stories, sports and boys' manga. Anime studies values it as the starting point of the 'alternative route', in which a long-lived brand survives by crossing genres instead of fixing one world.",
+   "ko": "토미노 요시키의 우주세기와는 다른 세계를 배경으로, 격투기와 전쟁을 결합한 이색적인 건담. ‘건담’이라는 간판이 격투·스포츠·소년 만화의 문법까지 흡수할 수 있는 그릇이 되었음을 보여주었다. 애니메이션학에서는 장기 브랜드가 세계관을 고착시키지 않고 장르를 넘나들며 수명을 연장하는 ‘대안적 노선’의 시점으로 평가된다.",
+   "es": "Un Gundam situado fuera del «Siglo Universal» de Tomino que fusionaba las artes marciales con la guerra: prueba de que la franquicia Gundam podía absorber los elementos característicos de las historias de lucha, los deportes y el manga para chicos. Los estudios sobre el anime lo consideran el punto de partida de la «vía alternativa», en la que una marca de larga trayectoria sobrevive cruzando géneros en lugar de limitarse a un único universo.",
+   "fr": "Un Gundam situé en dehors de l’« Universal Century » de Tomino, qui alliait arts martiaux et guerre — preuve que l’univers Gundam pouvait intégrer les codes des récits de combat, du sport et des mangas pour garçons. Les études sur l’anime le considèrent comme le point de départ de la « voie alternative », dans laquelle une marque pérenne survit en mélangeant les genres plutôt qu’en se cantonnant à un seul univers.",
+   "zh": "这是一部与富野由悠季的“宇宙世纪”截然不同的世界观中，将格斗技与战争相结合的另类《高达》。它表明，“高达”这一招牌已然成为能够包容格斗、体育乃至少年漫画叙事手法的载体。在动画学领域，它被视为长期品牌不拘泥于固定世界观、而是通过跨类型创作来延续生命力的“另类路线”的起点。",
+   "zht": "這是一部以與富野由悠季的「宇宙世紀」截然不同的世界為舞台、將格鬥技與戰爭相結合的獨樹一幟的《鋼彈》。它展現了「鋼彈」這個招牌，已成為足以融合格鬥、運動及少年漫畫敘事手法的載體。在動畫學領域中，本作被視為長期品牌不拘泥於固定世界觀、而是透過跨類型延伸來延續生命力的「另類路線」之起點。",
+   "pt": "Um Gundam ambientado fora do Século Universal de Tomino, que fundiu artes marciais com a guerra — prova de que a franquia Gundam era capaz de absorver a linguagem das histórias de luta, dos esportes e dos mangás infantojuvenis. Os estudos sobre anime o consideram o ponto de partida da “trajetória alternativa”, na qual uma marca duradoura sobrevive ao cruzar gêneros, em vez de se limitar a um único universo.",
+   "de": "Ein Gundam, der außerhalb von Tominos „Universal Century“ angesiedelt ist und Kampfkunst mit Krieg verbindet – ein Beweis dafür, dass das Gundam-Franchise die Erzählstrukturen von Kampfgeschichten, Sport und Jungen-Manga in sich aufnehmen kann. Die Anime-Forschung wertet dies als Ausgangspunkt des „alternativen Weges“ ein, auf dem eine langlebige Marke überlebt, indem sie Genres miteinander verbindet, anstatt sich auf eine einzige Welt festzulegen.",
+   "it": "Un Gundam ambientato al di fuori dell’Universal Century di Tomino, che fondeva le arti marziali con la guerra — a dimostrazione del fatto che il marchio Gundam fosse in grado di assorbire gli elementi caratteristici delle storie di combattimento, dello sport e dei manga per ragazzi. Gli studi sull’anime lo considerano il punto di partenza del “percorso alternativo”, in cui un marchio di lunga durata sopravvive attraversando i generi invece di limitarsi a un unico universo."
+  },
+  "popularity": 15.945,
+  "rating": 7.581,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w450",
+  "tmdbId": 21730,
+  "mediaType": "tv",
+  "year": 1995,
+  "era": "1990s",
+  "genres": [
+   "Action & Adventure",
+   "Animation",
+   "Sci-Fi & Fantasy",
+   "War & Politics"
+  ],
+  "studio": "SUNRISE、TV Asahi",
+  "director": "",
+  "cast": [
+   "Hikaru Midorikawa",
+   "Akiko Yajima",
+   "Toshihiko Seki",
+   "Shigeru Nakahara",
+   "Ai Orikasa"
+  ],
+  "img": "img/w450.jpg",
+  "originalTitle": "新機動戦記ガンダムW",
+  "title": {
+   "ja": "新機動戦記ガンダムW",
+   "en": "Mobile Suit Gundam Wing",
+   "ko": "신기동전기 건담 W",
+   "es": "Mobile Suit Gundam Wing",
+   "fr": "Mobile Suit Gundam WING",
+   "zh": "新机动战记高达W",
+   "zht": "新機動戰記鋼彈W",
+   "pt": "Mobile Suit Gundam Wing",
+   "de": "Gundam Wing",
+   "it": "Mobile Suit Gundam Wing"
+  },
+  "overview": {
+   "ja": "A.C.195年――宇宙コロニーは、武力によって統治下に治めようする地球統一連合に対し、ＭＳガンダムの降下作戦「オペレーション・メテオ」を決行する。ガンダムパイロットのひとり、ヒイロ・ユイの姿を目撃してしまったことから、リリーナ・ドーリアンは、運命の渦に巻き込まれることとなる。ヒイロと同じ目的である４機のガンダムパイロット――デュオ・マックスウェル、トロワ・バートン、カトル・ラバーバ・ウィナー、張五飛は、それぞれ引き寄せられるかのように接触する中、秘密結社ＯＺの総帥トレーズ・クシュリナーダの罠によって、連合の和平派を一掃してしまう。この事件をきっかけにＯＺは、歴史の表舞台へと躍り出るのであった。",
+   "en": "After Colony (A.C.) 195. Mankind has moved into space. Thousands of people live on giant orbiting space colonies called \"Sides.\" However, the Earth Government, which rules the colonies, is unjust and cruel. A group of revolutionaries builds five robotic weapons called Gundams and plans to send them to Earth to begin their fight for independence. Piloted by five young men, these Gundams carry the hopes and dreams of freedom of the colonists with them as they descend to Earth to begin Operation Meteor!",
+   "ko": "헤이세이 건담 3연작 중의 하나. 기동무투전 G건담 다음으로 만들어진 작품으로, 상업적으로 상당히 성공한 건담이자 건담을 좀 더 대중에게 보편적으로 알리고, 미국 등지에 건담을 알린 작품이기도 하다.[6] 그리고 탈건담의 시초이자 가장 성공적으로 건담에서 탈피한 G건담의 바통을 이어 엄청난 상업적 성공을 거둠으로써 비우주세기 건담을 자리잡게 만들고 신건담이 제작될 수 있는 토양을 만들어낸 작품이기도 하다. 또한 이 작품이 노벨화가 되면서 건담의 노벨화가 지금처럼 체계적으로 진행되게 되었다.",
+   "es": "Han pasado casi dos siglos desde que la humanidad empezó a dejar su planeta natal, para establecerse en Colonias Espaciales. La construcción de las primeras Colonias se llevó a cabo con grandes esfuerzos y sacrificios de los pioneros terrícolas. Una importante razón de este éxito estaba basada en los Mobile Suits (Trajes Móviles), esencialmente armaduras individuales humanoides, que permitían a los humanos operar en el espacio.\n\nGW23\n\nSin embargo, las cosas habrían de cambiar. En el año 175 A.C., un importante líder pacifista, Heero Yuy, es asesinado por un francotirador durante unas conferencias en las Colonias. Muchos atribuyeron el asesinato a la organización OZ (Organización del Zodíaco). Dicha organización se ha enmascarado como la fuerza élite de la Alianza Unida de la Esfera Terrestre, haciéndose llamar el grupo de los Specials. El propósito de esta organización era forzar un alto nivel de desconfianza en las Colonias que permitiera su fácil ocupación por los miembros de la aristocracia que esperaban extender su sistema de clases sociales al espacio exterior.\n\nLa ocupación militar se produjo posteriormente cuando el brazo armado de la Alianza Unida de la Esfera Terrestre tomo el control de varias Colonias. Sin embargo los movimientos de resistencia y los enfrentamientos que terminaron con masacres de Colonias completas determinaron que OZ se quedara en la Tierra, soportando al brazo público de los aristócratas llamado la Fundación Romefeller. Mientras, sin un líder fuerte como había sido Heero Yuy, las Colonias se estaban desintegrando y las diferencias políticas entre ellas se acentuaban.\n\n5 científicos que habían trabajado en un proyecto ultrasecreto para crear el Mobile Suit de combate definitivo, llamado Wing, decidieron esconderse de las fuerzas de la Alianza Unida de la Esfera Terrestre. Tras construir el primer MS (Mobile Suit) de combate para OZ, llamado OZ-00MS Tallgeese, cada uno de ellos se llevó consigo una copia de los planos originales del proyecto Wing. Ellos no volvieron a verse en mucho tiempo, y cada uno por separado empezó a hacer realidad su sueño de construir el mobile suit de combate definitivo. Aún estando separados, empezaron a trabajar alentados y auspiciados por la Fundación Barton, una organización en las Colonias cuyo objetivo era el opuesto al de la Fundación Romefeller, es decir: la ocupación militar de la Tierra para propagar las ideologías de la humanidad del espacio.",
+   "fr": "À l’époque des colonies spatiales, l’Alliance règne sans partage sur la Terre à l’aide de ses Mobile Suits. Après avoir imposé sa loi sur notre vieille planète, elle veut à présent étendre son emprise aux colonies. L’opération « Météore », organisée par plusieurs groupes de colons rebelles, a pour objectif de contrecarrer l’impérialisme de l’Alliance en se servant de cinq nouvelles machines de guerre : les Gundam. Leurs pilotes auront la lourde tâche de faire régner la paix dans la galaxie.",
+   "zh": "　从人类开始开发宇宙开始进入A.C.（After Colony）纪年，在第一个宇宙殖民地L1完成后百年，地球统一政府对殖民地以武力实行高压统治。 在A.C.165宇宙住民对地球圈发起抗争，而在其中的调停者是非暴力非武装份子的希罗·維，并在各殖民地和地上展开演说推广其理想，但其在A.C.175遭到暗杀（其中一种说法为杀手是OZ前身的特务组织的成员），随后殖民地陷入混乱并遭到特务部队（后来的OZ前身）镇压。之后在地球上提倡和平主义的山克王国和其王室匹斯克拉福特家族也遭消灭。 A.C.195年强力反对地球统一政府强力支配的殖民地份子，对地球送入了五架高达，开始歼灭特务部队OZ的“流星作战”（Operation Meteor）。",
+   "zht": "從人類開始進入A.C.（After Colony）紀年，在第一個宇宙殖民地 L1 完成後百年，地球統一政府對殖民地以武力實行高壓統治。在A.C.165宇宙殖民地居民對地球圈發起抗爭，而在其中的調停者是非暴力非武裝份子的希洛·唯，並在各殖民地和地上展開演說推廣其理想，但其在A.C.175遭到暗殺（其中一種說法為殺手是OZ前身的特務組織的成員），隨後殖民地陷入混亂並遭到特務部隊（OZ前身）鎮壓。之後在地球上提倡和平主義的山克王國和其王室匹斯克拉福特家族也遭消滅。A.C.195年反對地球統一政府強力支配的殖民地份子，對地球送入五架鋼彈，開始殲滅特務部隊OZ的「流星作戰」（Operation Meteor）。",
+   "pt": "A história de Gundam Wing começa no ano de 195 Depois da Colonização (After Colony), com a \"Operação Meteoro\": o plano dos cientistas para se vingar da OZ. A operação envolve cinco adolescentes, que foram escolhidos e treinados por cada um dos cinco cientistas, e então enviados à Terra independentemente em Mobile Suits extremamente avançados (cada um desenvolvido por um cientista diferente) conhecidos como \"Gundams\" (chamados assim por causa do raro e incrivelmente durável material que foram construídos, chamado de liga de Gundanium - tal liga só pode ser produzida no espaço sideral). Cada Gundam é enviado de uma colônia diferente, e os pilotos, inicialmente, não sabem da existência dos demais.",
+   "de": "Nach 20 Jahren Knechtschaft unter der Allianz, versucht eine Handvoll Rebellen sich gegen das Regime aufzulehnen. Die fünf hochtrainierten Gundam-Piloten Heero Yuy, Quatre Raberba Winner, Duo Maxwell, Chang Wu Fei, Trowa Barton werden unabhängig voneinander von der Rebellen-Basis zur Erde geschickt: Dort sollen sie in der „Operation Meteor“ die Regierung der Weltallianz stürzen, deren Geheimgesellschaft OZ die Weltraumkolonien mit Tyrannei und ihren grausamen OZ-MS (Mobile Suit-Maschinen) unter Kontrolle halten will.  Die fünf Elite-Kämpfer – allesamt erst fünfzehn Jahre alt und ausgerüstet mit ihren weiter entwickelten, fast unzerstörbaren Mobile Suits, den so genannten Gundams – sollen in unterschiedlichen Regionen der Erde mit Guerilla-Taktik die Rebellion der Weltall-Kolonien vorbereiten. Von den Elite-Piloten muss vor allem Heero Yuy die gefährlichsten Abenteuer bestehen, aber mit Hilfe seiner Freunde gelingt es ihm, sich gegen einen übermächtigen Feind und seinen wehrhaften OZs-Mobile Suits zur Wehr zu setzen. ",
+   "it": "Dopo decenni di guerre e lotte intense, i popoli della Terra decisero di creare un unico governo mondiale, noto come la Federazione degli Stati terrestri (nel manga viene chiamata Alleanza per l’Unità della Sfera Terrestre) con l’incarico di mantenere la pace tramite l’imposizione della forza militare. Nel nome di ideali quali la pace e la giustizia, la Federazione assunse ben presto il controllo – una dopo l’altra – delle colonie spaziali orbitanti nei cinque punti di Lagrange."
+  },
+  "view": {
+   "ja": "アメリカをはじめ海外でガンダム人気に火を付けた作品。5人の少年のテロと戦争を描く物語と、キャラクターデザインの訴求力が女性層を含む新しいファンを開拓した。アニメ学では、日本アニメの海外展開が「現地の文脈での再評価」を通じて起こることを示し、ガンダムの国際化の転換点とされる。",
+   "en": "The series that ignited Gundam's popularity overseas, above all in the United States. Its story of five boys' terrorism and war, and the appeal of its character designs, opened up a new audience including many women. Anime studies treats it as Gundam's international turning point — a case of Japanese anime expanding through re-evaluation in local contexts abroad.",
+   "ko": "미국을 비롯한 해외에서 건담의 인기를 불러일으킨 작품이다. 5명의 소년들이 벌이는 테러와 전쟁을 그린 스토리와 캐릭터 디자인의 매력 덕분에 여성층을 포함한 새로운 팬층을 확보했다. 애니메이션학에서는 일본 애니메이션의 해외 진출이 ‘현지 맥락에서의 재평가’를 통해 이루어진다는 점을 보여주었으며, 이 작품은 건담의 국제화에 있어 전환점으로 여겨진다.",
+   "es": "La serie que impulsó la popularidad de Gundam en el extranjero, sobre todo en Estados Unidos. Su historia sobre el terrorismo y la guerra vivida por cinco chicos, junto con el atractivo del diseño de sus personajes, atrajo a un nuevo público, entre el que se encontraban muchas mujeres. Los estudios sobre el anime la consideran el punto de inflexión internacional de Gundam: un ejemplo de cómo el anime japonés se expandió gracias a su reevaluación en los contextos locales de otros países.",
+   "fr": "La série qui a déclenché l'engouement pour Gundam à l'étranger, notamment aux États-Unis. Son histoire, qui met en scène cinq garçons confrontés au terrorisme et à la guerre, ainsi que l'attrait exercé par le design de ses personnages, ont permis de conquérir un nouveau public, composé notamment de nombreuses femmes. Les études sur l'anime la considèrent comme un tournant international pour Gundam — un exemple de l'expansion de l'anime japonais grâce à une réévaluation dans les contextes locaux à l'étranger.",
+   "zh": "这部作品在美国等海外地区点燃了《高达》的热潮。故事描绘了五名少年与恐怖主义及战争抗争的历程，其极具吸引力的角色设计成功开拓了包括女性群体在内的新粉丝群体。在动漫研究领域，该作品表明日本动漫的海外拓展是通过“在当地语境下的重新评价”实现的，因此被视为《高达》国际化的转折点。",
+   "zht": "這部作品在美國等海外地區點燃了《鋼彈》的熱潮。故事描繪了五名少年面對恐怖主義與戰爭的經歷，加上角色設計的吸引力，成功開拓了包括女性在內的新粉絲群體。在動畫學領域中，這部作品顯示了日本動畫的海外拓展是透過「在當地語境下的重新評價」而實現的，因此被視為《鋼彈》國際化的轉捩點。",
+   "pt": "A série que impulsionou a popularidade de Gundam no exterior, sobretudo nos Estados Unidos. Sua história sobre terrorismo e guerra envolvendo cinco meninos, aliada ao apelo do design dos personagens, conquistou um novo público, incluindo muitas mulheres. Os estudos sobre anime consideram essa série o ponto de inflexão internacional de Gundam — um exemplo de como o anime japonês se expandiu por meio de uma reavaliação em contextos locais no exterior.",
+   "de": "Die Serie, die Gundams Popularität im Ausland, vor allem in den Vereinigten Staaten, beflügelte. Die Geschichte von fünf Jungen, die sich mit Terrorismus und Krieg auseinandersetzen, sowie die ansprechenden Charakterdesigns erschlossen ein neues Publikum, darunter auch viele Frauen. In der Anime-Forschung gilt sie als internationaler Wendepunkt für Gundam – ein Beispiel dafür, wie japanische Anime durch eine Neubewertung im lokalen Kontext im Ausland an Bedeutung gewannen.",
+   "it": "La serie che ha dato il via alla popolarità di Gundam all’estero, soprattutto negli Stati Uniti. La sua storia, incentrata sul terrorismo e sulla guerra vissuti da cinque ragazzi, e il fascino del design dei personaggi, hanno conquistato un nuovo pubblico, tra cui molte donne. Gli studi sugli anime la considerano il punto di svolta internazionale di Gundam: un esempio di espansione degli anime giapponesi grazie alla loro rivalutazione nei contesti locali all’estero."
+  },
+  "popularity": 20.103,
+  "rating": 7.898,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "U-NEXT",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w451",
+  "tmdbId": 12697,
+  "mediaType": "tv",
+  "year": 1996,
+  "era": "1990s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "東映アニメーション、Toei Company、Fuji Television Network",
+  "director": "",
+  "cast": [
+   "Masako Nozawa",
+   "Yuko Minaguchi",
+   "Takeshi Kusao",
+   "Bin Shimada",
+   "Atsushi Kisaichi"
+  ],
+  "img": "img/w451.jpg",
+  "originalTitle": "ドラゴンボールGT",
+  "title": {
+   "ja": "ドラゴンボールGT",
+   "en": "Dragon Ball GT",
+   "ko": "드래곤볼 GT",
+   "es": "Dragon Ball GT",
+   "fr": "Dragon Ball GT",
+   "zh": "龙珠GT",
+   "zht": "七龍珠GT",
+   "pt": "Dragon Ball GT",
+   "de": "Dragonball GT",
+   "it": "Dragon Ball GT"
+  },
+  "overview": {
+   "ja": "いまだに世界征服を狙っていたピラフ一味。彼らが天界で見つけたドラゴンボールは、普通のものとは少し違っていた。出てきた神龍の色は真っ赤。とんでもないパワーのせいで、悟空が子供の姿に戻ってしまう。しかも宇宙に散らばったボールを１年以内に集めなければ、地球が消滅してしまうというのだ！　悟空はトランクスや悟天と共に、宇宙へ旅立つはずだった。ところが、孫娘のパンが宇宙船に潜り込み、悟天を置き去りにしたまま出発してしまう。はじめにたどり着いたのは、商人の惑星イメッガ。超がめつい住人ばかりの星で苦労していると、ギルという小型ロボットに頼みのドラゴンレーダーを食べられてしまう。そのうえ、宇宙船まで星の支配者に奪われ…。",
+   "en": "Ten years have passed since Goku left his friends and family to hone his skills. But Goku soon finds himself helpless against the mystical power of the Dragon Balls and an accidental wish made by the devious Emperor Pilaf. The wish; that Goku once again become a child! Goku, together with Trunks, and his own granddaughter Pan, blast off into the outer reaches of space in search of the mysterious Black Star Dragon Balls. But these Dragon Balls have a fatal secret: if not collected within one year Earth will be destroyed.",
+   "ko": "드래곤볼 애니메이션 시리즈로, 애니메이션 드래곤볼 Z의 후속편. 원작 만화는 완결되었기 때문에 GT는 애니판의 오리지널. 시기상으론 애니메이션 전작인 드래곤볼 Z의 마인 부우편 마지막 시점에서 이후 10년이 지났다, 드래곤볼 구극장판 시리즈에 등장한 요소들도 상당수 본작에 도입되었다. 또한 드래곤볼 Z 이전의 캐릭터들도 부활시켰다. 손오공이 드래곤 볼에 의해서 다시 어려지게 되면서 발생하는 일들을 다루고 있으며 초반에 한정해서 약간 개그적인 분위기가 풍긴다. 총 네개의 챕터로 나뉘어진다. 각각의 챕터가 모험편-우주인-인조인간-마인으로 전개된다는 점이 드래곤볼 전 시리즈에 대한 오마쥬 라는 해석도 있다.\n\n여담으로 내용이 은근히 어두운 편이다. 특히 치치에게 정말 꿈도 희망도 없는데 치치가 저승에 가더라도 천국에 오공은 없었다. 하지만 100년뒤에 손오공이 드래곤볼과 분리되었으니 손오공이 치치를 보고싶다면 언제든지 순간이동으로 천국에 가서 치치를 볼 수 있다",
+   "es": "Cuando las Bolas de Dragón de la Estrella Negra transforman a Goku en un niño, se embarca en una misión con Pan y Trunks para recuperar su estado normal, enfrentándose a diversos peligros y Aventura a lo largo del universo.",
+   "fr": "Des années après Dragon Ball Z, tout semblait en paix mais Pilaf réapparaît et s'empare des boules de cristal... Une nouvelle odyssée commence pour Songoku, Pan, Trunks et leurs amis. Ils vont rencontrer de nouveaux ennemis, connaître la peur, l'angoisse et la défaite mais leur opiniâtreté légendaire est aussi au rendez-vous !",
+   "zh": "许多年过去，地球在 Z 战士的保卫下日渐和平与繁荣。某天，皮拉夫大王和他的爪牙历经千辛万苦来到神殿，找到了神仙与比克大魔王分身前制造的黑星龙珠。由于孙悟空的突然出现，皮拉夫慌忙之中许下让孙悟空变成少年模样的愿望。在此之后，黑星龙珠散落到宇宙各个角落，如果在一年之内无法找到七颗黑星龙珠的话，地球将会爆炸毁灭。情况危急，小悟空和孙女小芳开始了一段惊险刺激的宇宙大冒险。超级 17 号、邪恶龙等强大的对手接连出现，悟空面临更大的挑战…… 本片根据鸟山明人气原著漫画《龙珠》改编，不过剧情并非鸟山明原创，系东映动画公司取得授权后全新创作的动画。鸟山明参与了部分的人设工作。",
+   "zht": "許多年過去，地球在Z戰士的保衛下日漸和平與繁榮。某天，皮拉夫大王和他的爪牙歷經千辛萬苦來到神殿，找到了神仙與比克大魔王分身前製造的黑星龍珠。由於孫悟空的突然出現，皮拉夫慌忙之中許下讓孫悟空變成少年模樣的願望。在此之後，黑星龍珠散落到宇宙各個角落，如果在一年之內無法找到七顆黑星龍珠的話，地球將會爆炸毀滅。情況危急，小悟空和孫女小芳開始了一段驚險刺激的宇宙大冒險。超級17號、邪惡龍等強大的對手接連出現，悟空面臨更大的挑戰……",
+   "pt": "A história se passa 10 anos após o final da saga Z, Goku reencontra vilões de sua infância, que estão roubando as esferas do dragão que estão no templo do kamisama, goku descobre o que eles estão tramando e por um engano, pilaf deseja que Shenlong transforme Goku em criança, agora as esferas se espalharam pelo universo e goku e seus amigos tem apenas um ano para encontrar todas, antes que a terra exploda. Eles embarcam numa aventura em busca das 7 esferas do dragão.",
+   "de": "Der Bösewicht Pilaf ist immer noch auf Suche nach den Dragonballs und will damit die Weltherrschaft erlangen. Er stößt dabei auf die Black Star Dragonballs, die den Dragonballs zwar sehr ähnlich sind, jedoch auch dunkle Kräfte besitzen. Durch einen Unfall wünscht er sich von dem Drachen Shen Long, der einen Wunsch erfüllt, sobald man sieben Dragonballs zusammen hat, nicht die Weltherrschaft, sondern die Verwandlung von Son-Goku in ein Kind. Der Wunsch wird ihm erfüllt und Son-Goku schrumpft in sein junges Selbst - doch zum Glück bleibt Son-Goku der größte Teil seiner Kraft erhalten. Son-Goku versucht nun die sieben Black Star Dragonballs zu finden, um sein normales Alter zurückzuerhalten. Findet man außerdem die Black Star Dragonballs nicht innerhalb eines Jahres, wird die Erde zerstört. Bloß sind diese Dragonballs nicht alle auf der Erde, sondern irgendwo auf fremden Planeten im Universum verstreut und so beginnt die Reise …",
+   "it": "Cinque anni dopo gli avvenimenti di Dragon Ball Z, presso il palazzo di Dende si allenano Goku e Ub, reincarnazione del Majin Bu originale con il quale il Saiyan era partito alla fine della serie precedente. Pilaf, Mai e Shu arrivano al palazzo dove scoprono l'esistenza di un nuovo set di sfere del drago con le stelle nere ed evocano il drago Red Shenron; dopo aver notato uno strano bagliore proveniente dall'osservatorio, Goku si imbatte nella banda e ha un breve scontro al termine del quale, a seguito di un desiderio errato formulato da Pilaf, si ritrova ad essere nuovamente un bambino di dodici anni. Re Kaioh spiega che le sette sfere si sono sparse nell'universo e che vanno ricollocate al loro posto entro un anno pena la distruzione del pianeta Terra, così Goku, assieme a Trunks e all'imprevedibile nipote Pan, decide di intraprendere la ricerca dirigendosi verso lo spazio aperto."
+  },
+  "view": {
+   "ja": "鳥山明の原作漫画が完結した後、アニメ側のオリジナル展開として制作された続編。悟空が子供の姿に戻る冒険譚で、原作者の監修の度合いをめぐる議論とともに記憶される。アニメ学では、原作終了後も続くメディアミックス時代に「誰が物語の正統を担うか」が問われた初期の作例として論じられる。",
+   "en": "A sequel produced as an anime-original continuation after Akira Toriyama's manga ended, sending Goku on an adventure in a child's body again. It is remembered together with debates over how far the original author's supervision extended. Anime studies discusses it as an early case where, in the media-mix era, the question arose of who carries a story's legitimacy once the source ends.",
+   "ko": "아키라 토리야마의 원작 만화가 완결된 후, 애니메이션 측의 오리지널 전개로 제작된 속편이다. 오공이 어린아이의 모습으로 돌아가는 모험담으로, 원작자의 감수 정도를 둘러싼 논란과 함께 기억된다. 애니메이션학에서는 원작이 끝난 후에도 이어지는 미디어 믹스 시대에 ‘누가 이야기의 정통성을 이어받을 것인가’라는 질문이 제기되었던 초기 사례로 논의된다.",
+   "es": "Una secuela producida como continuación original del anime tras el final del manga de Akira Toriyama, en la que Goku se embarca de nuevo en una aventura con el cuerpo de un niño. Se recuerda junto con los debates sobre hasta qué punto se extendió la supervisión del autor original. Los estudios sobre el anime la analizan como uno de los primeros casos en los que, en la era del «media mix», surgió la cuestión de quién ostenta la legitimidad de una historia una vez que la obra original llega a su fin.",
+   "fr": "Une suite produite sous forme d’adaptation originale pour l’animation après la fin du manga d’Akira Toriyama, dans laquelle Goku se lance à nouveau dans une aventure sous les traits d’un enfant. On s’en souvient notamment en raison des débats sur l’étendue de la supervision exercée par l’auteur original. Les études sur l’animation y voient l’un des premiers cas où, à l’ère du « media mix », s’est posée la question de savoir à qui revient la légitimité d’une histoire une fois que l’œuvre source a pris fin.",
+   "zh": "这是在鸟山明原作漫画完结后，作为动画方面的原创剧情而制作的续篇。该作品讲述了悟空变回孩童形态后的冒险故事，因围绕原作者参与监修程度的争议而被人们铭记。在动画学领域，它被视为在原作完结后仍持续的跨媒体时代中，关于“谁应承担故事正统性”这一问题的早期典型案例。",
+   "zht": "這是鳥山明原作漫畫完結後，作為動畫方面的原創劇情而製作的續集。這是一部講述悟空變回孩童模樣後展開冒險的故事，同時也因關於原作者監修程度的爭議而被人們銘記。在動畫學領域中，本作被視為在原作結束後仍持續的跨媒體時代裡，探討「誰應承擔故事正統性」這一議題的早期案例。",
+   "pt": "Uma sequência produzida como continuação original do anime após o término do mangá de Akira Toriyama, levando Goku a uma nova aventura no corpo de uma criança. É lembrada juntamente com os debates sobre até que ponto se estendeu a supervisão do autor original. Os estudos sobre anime a abordam como um dos primeiros casos em que, na era do media mix, surgiu a questão de quem detém a legitimidade de uma história após o término da obra original.",
+   "de": "Eine Fortsetzung, die nach dem Ende von Akira Toriyamas Manga als eigenständige Anime-Fortsetzung produziert wurde und in der Goku erneut in einem Kinderkörper auf Abenteuerreise geht. Sie ist vor allem wegen der Diskussionen darüber in Erinnerung geblieben, inwieweit der ursprüngliche Autor noch Einfluss auf die Produktion hatte. In der Anime-Forschung wird sie als frühes Beispiel dafür diskutiert, wie im Zeitalter des Media-Mix die Frage aufkam, wer die Legitimität einer Geschichte trägt, sobald die Vorlage endet.",
+   "it": "Un sequel realizzato come continuazione originale dell’anime dopo la conclusione del manga di Akira Toriyama, che vede Goku nuovamente impegnato in un’avventura nel corpo di un bambino. È ricordato anche per le discussioni su fino a che punto si sia estesa la supervisione dell’autore originale. Gli studi sull’anime lo considerano uno dei primi casi in cui, nell’era del media mix, è emersa la questione di chi detenga la legittimità di una storia una volta terminata l’opera originale."
+  },
+  "popularity": 3.285,
+  "rating": 7.68,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w452",
+  "tmdbId": 25504,
+  "mediaType": "tv",
+  "year": 1996,
+  "era": "1990s",
+  "genres": [
+   "Animation",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "SUNRISE、TV Asahi",
+  "director": "",
+  "cast": [
+   "Wataru Takagi",
+   "Mika Kanai",
+   "Takumi Yamazaki",
+   "Toshiyuki Morikawa",
+   "Kazuya Nakai"
+  ],
+  "img": "img/w452.jpg",
+  "originalTitle": "機動新世紀ガンダムＸ",
+  "title": {
+   "ja": "機動新世紀ガンダムＸ",
+   "en": "After War Gundam X",
+   "ko": "기동신세기 건담 X",
+   "es": "After War Gundam X",
+   "fr": "After War Gundam X",
+   "zh": "机动新世纪高达X",
+   "zht": "機動新世紀鋼彈 X",
+   "pt": "After War Gundam X",
+   "de": "After War Gundam X",
+   "it": "After War Gundam X"
+  },
+  "overview": {
+   "ja": "ひとつのスペースコロニーの独立運動に端を発した戦争は、地球とスペースコロニーの全面戦争へと発展。全ての人類の故郷である地球はコロニー落としで壊滅的なダメージを負い、100億を誇った人口はそのほとんどが失われた。それから15年、地球環境はようやく安定期に入った。\n\nモビルスーツについて一級の知識と技量を持つ戦災孤児の少年ガロードは、ニュータイプ能力を持つがゆえに何者かに狙われる少女ティファと出会い、彼女の不思議な力に導かれてモビルスーツ“ガンダムX”を発見するのだった。",
+   "en": "15 years post an interstellar war's end, an orphan named Garrod makes a living stealing mobile suits, then gets enlisted for a girl's rescue mission.",
+   "ko": "우리는 뉴타입이라는 환상으로 이어진 세대니까―\n\n한 스페이스 콜로니의 독립 운동으로 시작된 전쟁은 지구와 스페이스 콜로니의 전면전으로 번졌다.  모든 인류의 고향인 지구는 콜로니 낙하로 괴멸적인 피해를 입었고, 100억에 달했던 인구는 그 대부분을 잃었다.  그로부터 15년, 지구 환경은 마침내 안정기에 접어들었다.\n\n모빌슈트에 관해서는 일류의 지식과 기술을 가진 전쟁 고아 소년 가로드는, 뉴타입 능력을 가졌다는 이유로 누군가에게 쫓기는 소녀 티파와 만나고, 그녀의 신비한 힘에 이끌려 모빌슈트 “건담X”를 발견하게 된다.",
+   "es": "Gundam X es la historia de los supervivientes de la Séptima Guerra Espacial que intentan vivir entre las ruinas de su civilización. \"Buitres\", carroñeros de material de guerra y ciudades en ruinas vagan por la devastada Tierra. Sin embargo, lo que nadie sabe es que los líderes de los bandos enfrentados han estado tramando un plan para recuperar la gloria perdida, y utilizarán Newtypes (humanos mejorados) para dominar el mundo. Pero Jamil Neate, un héroe de guerra y ex piloto del monstruoso Gundam X, el valiente adolescente Garrod Ran y la chica Newtype Tiffa Adil intentarán buscar un medio para salvar la raza humana de otra oleada de autodestrucción.",
+   "fr": "Lors la septième guerre spatiale, les colonies insurgées menacèrent la Terre d'une destruction totale. La Fédération, en retour, mobilisa son arme la plus puissante pour contrecarrer les plans des Forces Révolutionnaires : le Gundam X. Il en résulta la plus grande tragédie de l'Histoire qui oblitéra 99% de l'humanité.\n\n15 après cet holocauste, le monde survit comme il peut. Garrod Roan, un orphelin des décombres n'ayant appris qu'à compter sur lui-même, vit de petites magouilles diverses. Un jour, un personnage mystérieux l'embauche pour qu'il retrouve une jeune fille de son âge prisonnière du vaisseau vulture Frieden. Garrod constate rapidement que Tiffa Adil fait preuve d'une intuition étonnante : se pourrait-il que la légende des newtypes, des personnes aux capacités extra-sensorielles surhumaines, soit vraie ?",
+   "zh": "这是一个人类科技高度发达，已可以自由出入宇宙的时代…… \n\n　　人们纷纷向太空的殖民卫星移民并形成庞大的群体，随后便为争取政治、经济地位而掀起运动，进而引发了地球与殖民卫星的武力冲突。 \n\n　　战火不断地燃烧，数以千万计人们的生命被一次次的战争埋葬。终于，“第七次宇宙战争”爆发了，这场战争几乎导致人类社会的崩溃。存活下来的人们，在荒废的地球上开始了艰难的重建工作，这一新的时代，被称为战后世纪（A.W）。",
+   "zht": "After War（A.W.）15年，舞台在人類和地球受到毀滅性破壞的大戰──第7次宇宙戰爭後荒廢的地球。\n\n由於戰爭成為孤兒的主角嘉羅德以回收和奪取機動戰士為生計。有一天受到委託，內容是希望奪回被綁架到自由號戰艦上的少女蒂芬。對蒂芬一見鍾情的嘉羅德，因為蒂芬見到委託人時的膽怯模樣而帶著她一起逃走。\n\n在蒂芬的引導下，嘉羅德找到了傳說的MS「鋼彈X」。2人歷經幾番曲折，和自由號戰艦艦長傑米爾一起踏上旅程尋找被稱為「Newtype」的人們。",
+   "pt": "A trama se passa no ano de 15AW, depois da Sétima Guerra Espacial que resultou na morte de 99% da população terrestre. O garoto órfão Garrod Ran, de 15 anos, sobrevive vendendo peças de Mobile Suits. Um dia ele é contratado por um misterioso homem para resgatar uma garota, chamada Tiffa Adill, de um grupo de piratas conhecidos como \"Vulture\". Durante a jornada, ele encontra numa base abandonada da Federação Terrestre o GX-9900 Gundam X.",
+   "de": "Das Streben einer Kolonie nach Unabhängigkeit entwickelte sich zu einem totalen Krieg zwischen der Erde und den Kolonien. In acht Monaten unerbittlichem Kampf konnte keine Seite einen Vorteil gewinnen, bis die Kolonien drohten, eine Kolonie auf die Erde stürzen zu lassen, um den blauen Planeten in globales Chaos zu stürzen. Sie wollen die Erde mit aller Macht zur Kapitulation zwingen. Um dieser Bedrohung Herr zu werden, aktivierte die Erdregierung ihre Geheimwaffe, genannt »Mobile Suit Gundam« - ein Kampfsystem, das entwickelt worden war, um den Krieg zu entscheiden. Mit diesem vernichtete die Erde diejenige Kolonie, welche die Erde bedrohte, rief aber damit die größte Tragödie der Menschheit herbei: Unter dem Druck dieser neuen Bedrohung steuerten alle Kolonien auf die Erde zu. An dem Tag, an dem die Kolonien auf die Erde fielen, wurde die Bevölkerung der Erde - 10 Milliarden Menschen - fast vollständig ausgelöscht. Der Krieg endete ohne einen Sieger … 15 Jahre sind seitdem vergangen.",
+   "it": "Gli ingenti danni causati dalla Settima Guerra Spaziale hanno costretto i pochi sopravvissuti a vivere in un pianeta ormai in rovina. Nonostante ciò, tra la popolazione si nascondono ugualmente delle persone decise a dare inizio ad un nuovo conflitto per impadronirsi di quel poco che è rimasto sulla Terra. A tale scopo sono stati creati degli umani dotati di poteri e per impedire lo scoppio di una nuova guerra, un ex-pilota di nome Garrod deciderà di contrastarli grazie all'utilizzo di un Gundam X. Per raggiungere il suo obiettivo, però, avrà bisogno dell'aiuto di altri compagni, tra cui Tiffa Adil."
+  },
+  "view": {
+   "ja": "戦争終結後の荒廃した世界を舞台に、ガンダムという「戦争の記憶」そのものを掘り起こす物語。放映期間の短さとは裏腹に、後の評価が高まった作品である。アニメ学では、シリーズが自らの歴史を相対化し始めた90年代ガンダムの自己批評性と、放送時の商業評価と後世の評価がずれる現象の作例として扱われる。",
+   "en": "Set in a world devastated after a war, it digs up the Gundam itself as a 'memory of war'. Despite a short broadcast run, its reputation grew afterwards. Anime studies treats it as an example of 1990s Gundam turning self-critical about its own history — and of the gap that can open between commercial reception on air and later re-evaluation.",
+   "ko": "전쟁 종결 후 황폐해진 세상을 배경으로, ‘건담’이라는 ‘전쟁의 기억’ 그 자체를 파헤치는 이야기다. 방영 기간이 짧았음에도 불구하고, 후대에 들어 평가가 높아진 작품이다. 애니메이션학에서는, 시리즈가 자신의 역사를 상대화하기 시작한 90년대 건담의 자기비판성과, 방영 당시의 상업적 평가와 후세의 평가가 엇갈리는 현상의 사례로 다루어진다.",
+   "es": "Ambientada en un mundo devastado tras una guerra, la serie presenta al propio Gundam como un «recuerdo de la guerra». A pesar de su breve duración en antena, su reputación creció posteriormente. Los estudios sobre el anime la consideran un ejemplo de cómo el Gundam de los años noventa se volvió autocrítico respecto a su propia historia, así como de la brecha que puede abrirse entre la acogida comercial durante su emisión y la reevaluación posterior.",
+   "fr": "Se déroulant dans un monde dévasté par la guerre, la série présente le Gundam lui-même comme un « souvenir de la guerre ». Malgré une diffusion de courte durée, sa réputation n’a cessé de grandir par la suite. Les études sur l’anime le considèrent comme un exemple illustrant la manière dont les séries Gundam des années 1990 ont commencé à porter un regard autocritique sur leur propre histoire — et comme un exemple du fossé qui peut se creuser entre l’accueil commercial lors de la diffusion et la réévaluation ultérieure.",
+   "zh": "这部作品以战争结束后满目疮痍的世界为舞台，讲述了重新发掘名为“高达”的“战争记忆”本身的故事。尽管播出时间较短，但该作品在后来的评价中却日益提升。在动画学领域，它被视为90年代高达系列开始对自身历史进行相对化处理的自我批判性，以及播出时的商业评价与后世评价出现偏差这一现象的典型案例。",
+   "zht": "這是一部以戰爭結束後荒蕪的世界為舞台，探討「鋼彈」這項「戰爭記憶」本身的物語。儘管播出期間短暫，但此作品在後世卻獲得了高度評價。在動畫學領域中，本系列被視為90年代鋼彈開始對自身歷史進行相對化處理的自我批判性，以及播出時的商業評價與後世評價產生落差現象的典型案例。",
+   "pt": "Ambientada em um mundo devastado após uma guerra, a série apresenta o próprio Gundam como uma “memória da guerra”. Apesar de ter tido uma curta duração na TV, sua reputação cresceu posteriormente. Os estudos sobre anime a consideram um exemplo de como a série Gundam da década de 1990 passou a fazer uma reflexão autocrítica sobre sua própria história — e da discrepância que pode surgir entre a recepção comercial durante a exibição e a reavaliação posterior.",
+   "de": "Die Handlung spielt in einer Welt, die nach einem Krieg verwüstet ist, und greift den Gundam selbst als „Erinnerung an den Krieg“ auf. Trotz der kurzen Ausstrahlungsdauer wuchs sein Ansehen im Nachhinein. In der Anime-Forschung gilt die Serie als Beispiel dafür, wie die „Gundam“-Reihe der 1990er Jahre eine selbstkritische Haltung gegenüber ihrer eigenen Geschichte einnahm – und für die Kluft, die sich zwischen der kommerziellen Resonanz während der Ausstrahlung und der späteren Neubewertung auftun kann.",
+   "it": "Ambientato in un mondo devastato dalla guerra, la serie presenta lo stesso Gundam come un “ricordo della guerra”. Nonostante la breve durata della messa in onda, la sua fama è cresciuta in seguito. Gli studi sull’anime lo considerano un esempio di come il Gundam degli anni ’90 abbia assunto un atteggiamento autocritico nei confronti della propria storia — e del divario che può crearsi tra l’accoglienza commerciale durante la messa in onda e la successiva rivalutazione."
+  },
+  "popularity": 12.131,
+  "rating": 7.0,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "U-NEXT"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w453",
+  "tmdbId": 30983,
+  "mediaType": "tv",
+  "year": 1996,
+  "era": "1990s",
+  "genres": [
+   "Animation",
+   "Crime",
+   "Mystery",
+   "Comedy"
+  ],
+  "studio": "トムス・エンタテインメント、Kyokuichi-Tokyo Movie",
+  "director": "",
+  "cast": [
+   "Minami Takayama",
+   "Kappei Yamaguchi",
+   "Wakana Yamazaki",
+   "Akemi Okamura",
+   "Akira Kamiya"
+  ],
+  "img": "img/w453.jpg",
+  "originalTitle": "名探偵コナン",
+  "title": {
+   "ja": "名探偵コナン",
+   "en": "Detective Conan",
+   "ko": "명탐정 코난",
+   "es": "Detective Conan",
+   "fr": "Détective Conan",
+   "zh": "名侦探柯南",
+   "zht": "名偵探柯南",
+   "pt": "Detetive Conan",
+   "de": "Detektiv Conan",
+   "it": "Detective Conan"
+  },
+  "overview": {
+   "ja": "主人公、工藤新一（くどう しんいち）は、大人顔負けの推理力と洞察力を併せ持つ高校生探偵。ある日、新一は幼なじみの毛利蘭（もうり らん）と遊園地に遊びに行くが、そこで謎の組織の取引現場を目撃する。取引の模様を見るのに夢中になっていた新一は、組織のもう1人の仲間によって背後から殴り倒され、口封じのために毒薬を飲まされる。だが、組織も知らなかった薬の副作用によって神経を除いたすべての組織が退行し、小学1年生の体となってしまう。新一は、自分が生きていることを組織に知られたら再び命を狙われ、周囲の人間も巻き添えにしてしまうと隣人の阿笠博士（あがさはかせ）から助言を受ける。そして、正体を隠して江戸川コナン（えどがわ コナン）と名乗り、蘭の父・毛利小五郎（もうり こごろう）が探偵であることから謎の組織の情報が得られると考え、蘭の家に居候する。以後、コナンは周囲で次々に起きる事件を持ち前の推理力や、阿笠の開発した万能アイテムを駆使して解決していく。同時に、元の身体を取り戻すために謎に包まれた黒の組織の陰謀を追う。",
+   "en": "The son of a world famous mystery writer, Jimmy Kudo, has achieved his own notoriety by assisting the local police as a student detective. He has always been able to solve the most difficult of criminal cases using his wits and power of reason.",
+   "ko": "검은 조직의 약물에 당해서 초등학생의 몸이 된 고등학생 쿠도 신이치가 에도가와 코난이라는 가명을 사용하여 소꿉친구인 란의 아버지가 운영하는 탐정사무소에서 얹혀 살며 사건을 해결하는 이야기를 다루고 있다.",
+   "es": "Shinichi Kudo es un joven detective que consigue esclarecer cualquier misterio, por difícil que sea. Un día, nuestro protagonista descubre los maléficos planes de una peligrosa organización criminal y es envenenado. Sin embargo, el veneno no lo mata, sino que por accidente, lo encoge y lo convierte en un niño de apenas 6 años. Atrapado en este cuerpo, Shinichi, bajo el seudónimo de Conan Edogawa, deberá resolver los casos más difíciles mientras intenta encontrar un antídoto que lo devuelva a la normalidad y hacer lo posible para que su amiga, Ran Mouri, no sospeche quién es realmente el sabiondo Conan...",
+   "fr": "Shinichi Kudo est un jeune lycéen de renom au Japon. Grâce à sa perspicacité et son intelligence, il est souvent amené à résoudre des affaires criminelles pour la police. Un jour, dans un parc d’attraction, il est témoin d’une étrange affaire qu'il voudra élucider : malgré son expérience et sa vigilance habituelle, Shinichi est enlevé par les membres d’une mystérieuse organisation, \"les hommes en noir\". Ces derniers lui font alors avaler une étrange pilule. Shinichi s'évanoui pour se réveiller dans le corps d'un enfant de 7 ans...",
+   "zh": "高中生侦探工藤新一与毛利兰在游乐园游玩时发现两个行动诡异的黑衣男子，便跟踪他们，不料被灌下一种叫「APTX4869」的神秘毒药，然而因为药物副作用，新一的身体竟回到孩童状态。为不使周围的人受到牵连，他化名为「江户川柯南」，寄住在毛利兰家中，用阿笠博士发明的手表型麻醉枪让毛利小五郎睡着，接着用蝴蝶结变声器模仿他的声音来进行推理，解决了许多案件，并一直寻找着黑衣组织的人的下落，希望有朝一日将其绳之以法，并变回原来的样子。",
+   "zht": "主角工藤新一原本是一位經常幫助警方破案的17歲高中生偵探；某一天和青梅竹馬的女朋友毛利蘭在熱帶樂園遊玩時目擊黑暗組織的可疑行動，獨自前往交易現場時卻遭另一名同夥從背後偷襲擊昏，並灌下代號為「APTX-4869」的神秘藥物。後來雖然倖免於死，但身體就此縮小為小學一年級時的模樣；情急之下化名為江戶川柯南，在鄰居阿笠博士的建議下，寄住在毛利蘭的父親毛利小五郎家中。同時他也憑藉著過人的推理能力，以及使用阿笠博士為他發明的各種道具，讓小五郎成為全國知名的名偵探，並藉由平時的案件調查努力找尋有關黑暗組織的線索。",
+   "pt": "Transformado em criança por uma substância misteriosa, o detetive adolescente Conan ajuda na solução de crimes complexos enquanto persegue os vilões que o envenenaram.",
+   "de": "Conan Edogawa sieht aus wie ein Grundschüler. Tatsächlich ist er Shinichi Kudo, der 17-jährige Meisterdetektiv Japans, der von zwei Verbrechern vergiftet wurde. Er starb zwar nicht, entwickelte sich aber körperlich zum Kind zurück. Im Kopf ist er aber weiter der brillante Ermittler von einst und so stürzt er sich weiterhin auf geheimnisvolle Mordfälle.",
+   "it": "Il giovane investigatore Shinichi Kudo viene avvelenato da una pericolosa organizzazione criminale, ma il farmaco invece di ucciderlo lo fa tornare bambino. Assunta l'identità di Conan Edogawa, inizia ad investigare sui suoi assalitori."
+  },
+  "view": {
+   "ja": "青山剛昌原作の推理漫画をアニメ化した国民的シリーズ。1話完結の事件と、黒ずくめの組織をめぐる長期の縦糸を併走させる設計が、30年近い放送を支えてきた。劇場版が毎年の興行イベントとして定着した点も含め、アニメ学では「終わらない日常」を維持する長期シリーズ運営の代表例として論じられる。",
+   "en": "The long-running adaptation of Gosho Aoyama's detective manga: a national institution. Its design — self-contained cases in each episode running alongside a long arc about a shadowy organisation — has sustained nearly three decades on air. With its films becoming an annual box-office event, anime studies treats it as the representative case of managing a long series as 'an everyday that never ends'.",
+   "ko": "아오야마 고쇼의 원작 추리 만화를 애니메이션으로 제작한 국민적 시리즈. 1화 완결형 사건과 ‘검은 옷의 조직’을 둘러싼 장기적인 줄거리가 병행되는 구성이 30년 가까이 이어진 방영을 지탱해 왔다. 극장판이 매년 열리는 흥행 이벤트로 자리 잡은 점 등을 포함해, 애니메이션학에서는 ‘끝나지 않는 일상’을 유지하는 장기 시리즈 운영의 대표적인 사례로 논의된다.",
+   "es": "La adaptación de larga duración del manga policíaco de Gosho Aoyama: toda una institución nacional. Su formato —casos independientes en cada episodio que se desarrollan en paralelo a una trama argumental de fondo sobre una organización secreta— ha permitido que la serie se mantenga en antena durante casi tres décadas. Dado que sus películas se han convertido en una cita anual de taquilla, los estudios sobre anime la consideran el ejemplo paradigmático de cómo gestionar una serie de larga duración como «una rutina que nunca termina».",
+   "fr": "L'adaptation de longue date du manga policier de Gosho Aoyama : une véritable institution nationale. Sa structure — des enquêtes autonomes dans chaque épisode, parallèlement à une intrigue à long terme autour d'une organisation mystérieuse — lui a permis de rester à l'antenne pendant près de trois décennies. Ses films étant devenus un rendez-vous annuel incontournable au box-office, les études sur l'animation la considèrent comme l'exemple type de la gestion d'une longue série, « un quotidien qui ne s'achève jamais ».",
+   "zh": "这是根据青山刚昌原作推理漫画改编的国民级动画系列。该系列通过将单集完结的案件与围绕“全黑组织”展开的长期主线并行推进，支撑了近30年的播出。包括其剧场版已作为年度电影盛事深入人心这一点在内，在动画学领域，该系列被视为维持“永无止境的日常”的长期系列运营的代表案例。",
+   "zht": "這是一部改編自青山剛昌原著推理漫畫、廣受國民喜愛的動畫系列。其劇情設計同時並行「單集完結的案件」與「圍繞『全黑組織』的長期主線」，正是支撐該系列近30年播映的關鍵。加上劇場版已成為每年固定舉辦的票房盛事，在動畫學領域中，本系列被視為維持「永無止境的日常」之長期系列營運的代表案例。",
+   "pt": "A adaptação de longa duração do mangá policial de Gosho Aoyama: uma instituição nacional. Seu formato — casos independentes em cada episódio, acompanhados por um arco narrativo de longa duração sobre uma organização misteriosa — tem mantido a série no ar por quase três décadas. Com seus filmes se tornando um evento anual de bilheteria, os estudos sobre anime a consideram o caso representativo da gestão de uma série de longa duração como “um cotidiano que nunca acaba”.",
+   "de": "Die langjährige Adaption von Gosho Aoyamas Krimi-Manga: eine nationale Institution. Ihr Konzept – in jeder Folge eigenständige Fälle, die parallel zu einem lang angelegten Handlungsbogen über eine geheimnisvolle Organisation verlaufen – hat dafür gesorgt, dass die Serie seit fast drei Jahrzehnten ausgestrahlt wird. Da die Kinofilme zu einem jährlichen Kassenschlager geworden sind, wird die Serie in der Anime-Forschung als repräsentatives Beispiel dafür angesehen, wie eine Langzeitserie als „ein Alltag, der niemals endet“ gestaltet wird.",
+   "it": "L'adattamento di lunga durata del manga poliziesco di Gosho Aoyama: un'istituzione nazionale. La sua struttura — casi autonomi in ogni episodio che si intrecciano con un arco narrativo di ampio respiro incentrato su un'organizzazione misteriosa — ha garantito alla serie quasi tre decenni di presenza in onda. Con i suoi film diventati un appuntamento annuale al botteghino, gli studi sull'anime la considerano il caso emblematico di come gestire una serie di lunga durata come “una quotidianità che non finisce mai”."
+  },
+  "popularity": 124.137,
+  "rating": 8.0,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Molotov TV",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Crunchyroll",
+     "Anime Generation Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w454",
+  "tmdbId": 45610,
+  "mediaType": "tv",
+  "year": 1998,
+  "era": "1990s",
+  "genres": [
+   "Action & Adventure",
+   "Animation",
+   "Drama",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "MBS、PolyGram、Tokyo Movie、Kyokuichi-Tokyo Movie",
+  "director": "",
+  "cast": [
+   "Junko Iwao",
+   "Kisho Taniyama",
+   "Hochu Otsuka",
+   "Kaoru Shimamura",
+   "Kazusa Murai"
+  ],
+  "img": "img/w454.jpg",
+  "originalTitle": "デビルマンレディー",
+  "title": {
+   "ja": "デビルマンレディー",
+   "en": "Devil Lady",
+   "ko": "데빌맨 레이디",
+   "es": "Devilman Lady",
+   "fr": "Devil Lady",
+   "zh": "女恶魔人",
+   "zht": "獵魔獸女",
+   "pt": "Devilman Lady",
+   "de": "Devilman Lady",
+   "it": "Devil Lady"
+  },
+  "overview": {
+   "ja": "謎の美女アスカ・蘭により不動ジュンはデビルマンとして覚醒する。人を超越した力を得た彼女は、人が変貌した化物・ビーストを狩る役目を負わされてしまう。突然、異形の存在となった己に苦悩するジュン。しかし、そんな想いとは裏腹に、ひとたびデビルマンに変身すると彼女の“獣”が目覚め、歓喜と共にビーストに向かっていく……。",
+   "en": "The beautiful and successful supermodel Jun Fudou meets a woman named Lan Asuka, who confronts her with a werewolf monster, which she calls a devil beast. As a result, unimagined powers awaken in Jun, and she manages to defeat the monster. She, just like this werewolf, is part of the next step in human evolution: humans who can mutate into beast-like monsters and then mercilessly terrorise civilisation. Unlike the other devil beasts, however, she can retain her humanity, which is her undoing because Lan Asuka is a high-ranking employee of the government and of the “Anti-Beast Special Squad”, which wants to abuse her powers and train her to mercilessly hunt down her own species.\n\nCaught between these extremes and her weak self, the question arises: what fate will Jun meet? Will she ever be able to decide it for herself?",
+   "ko": "미모의 인기 패션 모델 인 부동 증은 어느 날 밤 갑자기 아스카 난초라고 자칭하는 여성의 방문을 받아 이형의 짐승 '비스트'가 될 끔찍한 광경을 목격한다. 그리고 비스트에게 습격 당하는 순간, 그녀의 눈에 이상한 빛이 깃들여 그 육체는 무섭고도 아름다운 짐승으로 변모를 이룬다. 비스트의 모습이면서 사람의 마음을 가진 \"데빌맨\"으로 그리고 '인간'으로서의 그녀의 가혹한 운명이 시작된다.",
+   "es": "Fudo Jun es una bella supermodelo idolatrada por muchos, pero también oculta un oscuro secreto que inicialmente hasta ella desconocía, por sus venas corre la sangre que transporta los genes del siguiente paso en la evolución humano, la misma sangre que tienen los superhumanos con apariencia de bestia que aterrorizan la ciudad. No obstante, al contrario que ellos, Jun ha sido capaz de mantener un débil vínculo con su humanidad, y es reclutada por el misterioso Asuka Ran, miembro de una organización gubernamental secreta, que tiene por objeto controlar, y si es posible eliminar, a estos enloquecidos destructores de la humanidad. Jun, como Devilman Lady, tiene ahora el deber de exterminar a los de su propia raza. ¿Pero durante cuánto tiempo será capaz de mantener la cordura en una situación, que para empezar, nunca eligió?",
+   "fr": "L'histoire se déroule dans le Japon actuel. Fudo Jun est une jeune mannequin vedette d'un magazine appelé Kiki. Jun a visiblement tout pour elle, la beauté et le succès. Ainsi, Kazumi, sa meilleure amie qui est encore étudiante, l'admire au point de vouloir lui ressembler.\n\nCes derniers temps, Jun a l'étrange sentiment d'être observée. Ce sentiment va se révéler exact lorsqu'une belle jeune femme blonde du nom d'Asuka Ran va l'appréhender et l'emmener dans un hangar. Là-bas, Jun doit faire face à un ignoble monstre loup-garou. Cette situation va provoquer en elle une transformation inattendue en démon. Jun n'est donc pas humaine, elle est Devilman et va servir l'intérêt d'une organisation secrète appelée l'Alliance Humaine dont Asuka est la représentante. L'Alliance Humaine est chargée de lutter contre un fléau qui s'est abattu sur le Japon : les gens se transforment en monstres, des bêtes à l'instar de Devilman. Jun doit donc tuer ses semblables, ce qui n'est pas sans lui poser quelques états d'âmes...",
+   "zh": "不动珍是一名年轻的职业模特，自从遇见一位自称为阿斯卡兰的神秘女子后，平静的生活被打乱。原来兰隶属于一个跨政府的组织：人类同盟，珍在兰的实验室内面对怪物时变身为兽人！一系列突如其来的打击令珍几乎崩溃。  世界各国都陆续发现妖兽，其中有不少失去了人性而成为纯粹的野兽，给社会带来危害，但由于各国政府的掩盖，这些事件都不为大众所知；同时兰告诉珍：她的存在是特殊的！因为她是恶魔人：具有惊人力量、邪恶的心、却保留着人类脆弱感情的生物；她的存在就是为了消灭这些妖兽。  珍的唯一好友泷浦和美一直把珍当做是自己的亲人，双亲被敌视珍的妖兽杀害后，她与珍更加亲密。在与妖兽不断的杀戮中，珍越来越迷惑自身的存在。而兰却渐渐显露出她的目的：原来她也有兽性基因，为达到目的她不断的利用善良的珍。珍虽然察觉到这些，但是自己的内心却无法抗拒兰的每项要求（命令）。  妖兽的变身需要突变的兽性基因，虽然普通人可借用憎恨、欲望而妖兽化，但是与妖兽的接触同样会引发普通人的基因突变，日本国内的妖兽由此越来越多，当局已经无法再掩盖事实。此时由兰所提议的一项计划得到实施：给全体国民注射防止兽化的疫苗！同时把那些有兽化征兆的人关进集中营。可谁又知道，这是兰的一个阴谋：所谓的疫苗只会加速基因的突变！疫苗导致国民的不断兽化，日本政府机构的职能几乎完全瘫痪。美军进驻了日本，而兰也进化成大天使，以一副带给世人幸福安详的姿态出现在天空。  失去了和美的珍清楚的知道，建立在无数鲜血上的天使是多么的虚伪，为了亲人与那些被屠杀迫害的兽人们，一场恶魔与天使的决战终于爆发……",
+   "zht": "年輕的職業模特不動純自從遇見一位自稱為飛鳥蘭的神秘女子後，平靜的生活被打亂。原來蘭隸屬於跨政府組織「人類同盟」，純在蘭的實驗室內面對怪物時變身為惡魔人，這一系列突如其來的打擊令不動幾乎崩潰。\n\n世界各國開始陸續出現妖獸，蘭告知不動其實她的真實身份是惡魔人，其存在就是為了消滅妖獸。在殺戮中不動越來越迷惑，而且發現原來蘭有著不可告人的秘密，為了達到目的而利用自己……。",
+   "pt": "Fudou Jun é uma bela supermodelo, que é idolatrada por muitos. Ela também tem um segredo que nem mesmo ela sabia: em suas veias correm os genes que serão o próximo passo na evolução da humanidade. O mesmo sangue das bestas super-humanas que aterrorizam a cidade. Ao contrário do resto deles, Jun conseguiu manter sua humanidade, e ela é recrutada pela misteriosa Asuka Ran, membro de uma organização secreta do governo, que visa controlar, ou até eliminar, essas destruidoras bestas da humanidade. Jun, como Devilman Lady, agora deve exterminar sua própria espécie. Mas por quanto tempo mais ela pode manter sua sanidade nesta situação?",
+   "de": "Das wunderschöne und erfolgreiche Supermodel Jun Fudou trifft auf eine Frau namens Lan Asuka, die sie mit einem Werwolf-Monster konfrontiert, das sie als Teufelsbiest bezeichnet. Daraufhin erwachen in Jun ungeahnte Kräfte und sie schafft es, das Monster zu besiegen. Tatsächlich fließt in ihren Adern, ebenso wie in denen des Werwolfs, das Blut des nächsten Schrittes in der menschlichen Evolution: Menschen, die in bestiengleiche Monster mutieren können und dann gnadenlos die Zivilisation terrorisieren. Im Gegensatz zu den anderen Teufelsbestien kann sie sich jedoch ihre Menschlichkeit bewahren und dies wird ihr nun zum Verhängnis, denn Lan ist eine ranghohe Mitarbeiterin der Regierung und vom Antibestien-Spezialtrupp, der ihre Kräfte missbrauchen und sie zur gnadenlosen Jagd auf ihre eigene Spezies abrichten möchte.\n\nGefangen zwischen diesen Extremen und ihrem schwachen Selbst, stellt sich die Frage: Welches Schicksal wird Jun zuteil? Wird sie es jemals selbst entscheiden können?",
+   "it": "Jun Fudo, un'insegnante che viene attaccata dai demoni mentre accompagna un gruppo di studenti in gita scolastica, si trasforma nella Devil Lady e difende i sopravvissuti all'attacco iniziale, uccidendo i demoni con la sua ritrovata forza. Jun, ora Devilman Lady, combatte per il bene dell'umanità per proteggerli dalle bestie diaboliche e dalle loro creazioni."
+  },
+  "view": {
+   "ja": "永井豪『デビルマン』の世界を受け継ぎ、女性を主人公に据えたダークヒーロー作品。人と悪魔の境界を、身体と社会の両面から描いた。アニメ学では、古典的タイトルが時代のジェンダー意識に合わせて読み替えられる過程を示す作例であり、深夜アニメの表現領域の広がりを記録する作品として位置づけられる。",
+   "en": "A dark-hero series inheriting Go Nagai's Devilman world, with a woman as protagonist. It portrays the boundary between human and demon through both the body and society. Anime studies positions it as a case of a classic title being re-read through the gender consciousness of a new era, and as a record of late-night anime's expanding expressive territory.",
+   "ko": "나가이 고의 『데빌맨』의 세계를 계승하며 여성을 주인공으로 내세운 다크 히어로 작품이다. 인간과 악마의 경계를 신체와 사회 양면에서 그려냈다. 애니메이션 연구에서는 고전적인 작품이 시대의 젠더 의식에 맞춰 재해석되는 과정을 보여주는 사례이며, 심야 애니메이션의 표현 영역이 확장되는 과정을 기록한 작품으로 평가된다.",
+   "es": "Una serie de héroes oscuros que hereda el universo de «Devilman», de Go Nagai, con una mujer como protagonista. Retrata la frontera entre lo humano y lo demoníaco tanto a través del cuerpo como de la sociedad. Los estudios sobre anime la sitúan como un ejemplo de reinterpretación de un título clásico a través de la conciencia de género de una nueva era, y como un testimonio de la ampliación del territorio expresivo del anime de madrugada.",
+   "fr": "Une série mettant en scène un héros sombre, qui s'inscrit dans l'univers de *Devilman* de Go Nagai, avec une femme comme personnage principal. Elle explore la frontière entre l'humain et le démon à travers le corps et la société. Les études sur l'animation la considèrent comme un exemple de réinterprétation d'un titre classique à la lumière de la conscience de genre d'une nouvelle ère, ainsi que comme un témoignage de l'élargissement du champ d'expression des anime diffusés en fin de soirée.",
+   "zh": "这部作品继承了永井豪《恶魔人》的世界观，以女性为主角，是一部暗黑英雄题材的作品。它从身体和社会两个层面描绘了人与恶魔之间的界限。在动画研究领域，该作既展示了经典作品如何随着时代性别意识的变化而被重新解读，也被视为记录深夜动画表现领域拓展历程的重要作品。",
+   "zht": "這部作品承襲了永井豪《惡魔人》的世界觀，並以女性為主角，是一部暗黑英雄題材的作品。它從身體與社會雙重面向，描繪了人類與惡魔之間的界線。在動畫研究領域中，本作既是展現經典作品如何配合時代性別意識而被重新詮釋的範例，也被定位為記錄深夜動畫表現領域拓展歷程的作品。",
+   "pt": "Uma série de heróis sombrios que herda o universo de *Devilman*, de Go Nagai, tendo uma mulher como protagonista. Ela retrata a fronteira entre humanos e demônios tanto no plano físico quanto no social. Os estudos sobre anime a posicionam como um caso de releitura de um título clássico à luz da consciência de gênero de uma nova era e como um registro da expansão do território expressivo dos animes exibidos no horário noturno.",
+   "de": "Eine „Dark-Hero“-Serie, die an Go Nagai’s „Devilman“-Universum anknüpft und eine Frau als Protagonistin in den Mittelpunkt stellt. Sie thematisiert die Grenze zwischen Mensch und Dämon sowohl auf körperlicher als auch auf gesellschaftlicher Ebene. In der Anime-Forschung wird sie als Beispiel dafür angesehen, wie ein Klassiker durch das Geschlechterbewusstsein einer neuen Ära neu interpretiert wird, und als Zeugnis für die sich erweiternden Ausdrucksmöglichkeiten des Late-Night-Anime.",
+   "it": "Una serie dedicata a un eroe oscuro che riprende l’universo di Devilman di Go Nagai, con una donna come protagonista. Il racconto esplora il confine tra umano e demone sia a livello fisico che sociale. Gli studi sull’anime la considerano un esempio di rilettura di un titolo classico alla luce della consapevolezza di genere di una nuova era, nonché una testimonianza dell’ampliamento del territorio espressivo degli anime in seconda serata."
+  },
+  "popularity": 10.619,
+  "rating": 7.4,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w455",
+  "tmdbId": 37546,
+  "mediaType": "tv",
+  "year": 1999,
+  "era": "1990s",
+  "genres": [
+   "Animation",
+   "Drama",
+   "Action & Adventure",
+   "War & Politics",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "SUNRISE、Fuji Television Network",
+  "director": "富野由悠季",
+  "cast": [
+   "Romi Park",
+   "Setsuji Sato",
+   "Akio Nojima",
+   "Hidenari Ugaki",
+   "Rio Natsuki"
+  ],
+  "img": "img/w455.jpg",
+  "originalTitle": "∀ガンダム",
+  "title": {
+   "ja": "∀ガンダム",
+   "en": "Turn A Gundam",
+   "ko": "턴에이 건담",
+   "es": "Turn A Gundam",
+   "fr": "Turn A Gundam",
+   "zh": "机动战士高达逆A",
+   "zht": "∀鋼彈",
+   "pt": "Turn-A Gundam",
+   "de": "Turn A Gundam",
+   "it": "Turn A Gundam"
+  },
+  "overview": {
+   "ja": "月の民、ムーンレィスの少年ロランは、地球帰還作戦を前に環境適応テストのため地球へ降下。地球での暮らしになじんだ頃、突然月の軍隊ディアナ・カウンターが地球に降下、地球軍と戦闘となる。ロランは月と地球の平和共存を望みつつ、地球側の人間として“∀ガンダム”に乗り、同胞たちと戦うことになるのだった。",
+   "en": "It is the Correct Century, two millenniums after a devastating conflict which left the world broken. Earth is now mostly uninhabitable, and thus a remnant of humanity has resided on the Moon while the Earth and its few survivors recover.",
+   "ko": "먼 미래 우주세기 ‘정력’. 우주세기에서 일어나는 전쟁은 밝혀지지 않는 역사의 일부분으로 잠겨있었다. 달의 여왕 디아나 소렐은 지구로 귀환하기 원했고, 지구에 선발파견조사대로 소년, 소녀들을 보낸다. 로랑 세아크는 달의 민족 문 레이스와 지구인들의 평화를 바라고 있었다. 그는 선발파견조사대로 선택되어 지구로 향한다.",
+   "es": "Estamos en el Siglo Correcto, dos milenios después de un conflicto devastador que dejó el mundo destrozado. La Tierra es ahora prácticamente inhabitable, por lo que un grupo de supervivientes ha establecido su hogar en la Luna mientras la Tierra y sus pocos supervivientes se recuperan.",
+   "fr": "Turn A Gundam prend place dans pendant l'année 2345 du Correct Century. Après des siècles d'isolement, les habitants de la Lune (appelés Moonrace ou Sélénites en français) en manque de ressource décident de revenir s'installer sur Terre. Mais ce retour est perçu comme une invasion par les terriens qui s'organisent alors en milice armées. Lors d'une bataille, Loran Cehack jeune éclaireur sélénite arrivé sur terre 2 ans auparavant et maintenant bien intégré, découvre un mystérieux Mobile Suit : le ∀ Gundam.",
+   "zh": "主角罗那（兰/拿）是一个平凡的月之子（月之居民）。为贯彻月之女王迪安娜的回归地球行动而与另外两个同伴一同被送到地球。因不适应新环境而几乎遇险，被姬艾尔/苏菲亚姐妹所救而为她们家打工。在一次偶然的机会下发现了埋在矿山中的Turn A Gundam并凭借月之子的经验/判断力而驾驶其对抗入侵的月之回归军。动画并没有特意便标榜罗那为New Type。剧中一些细节，例如罗那变装美女“罗伦”，用高达运牛，洗衣服等等都为这部高达增添了一份前所未有的轻松感．\n\n罗兰肩负月之住民的期望，他是为了用自己的肉体证明月之住民适合地球的环境而被送来的少年中的一人。这是月之住民为回到地球而进行的战斗的第一步，可说是一种献身的行为，罗兰顺利地完成了任务，少年们自从落到地球后，适应了地球的环境并溶入了这里的社会……他们相信，当月球的同伙们访问地球的时候，无论是月之住民还是地球人都可以拉起手来成为朋友。\n\n但是现实无情地打碎了少年们的理想。地球人与月之住民各自的道路是不同的，要让两支小流合成一条大河，也许冲突将不可避免。乘上MS的罗兰，虽是月球人，但却成为地球上最强的战斗力。面对最崇拜的月之女王还有在他身上寄予厚望的一帮地球朋友他将怎么样选择自己的命运？？面对苏菲雅和迪亚娜女王（甚至是高安少爷）的爱他又该何去何从？？面对最终劲敌金卡拉姆的Turn X他又将如何应付？？",
+   "zht": "故事舞台是在遙遠的未來，部份人類厭倦了戰爭與腐敗而離開太陽系外，發展出高度的文明，這個文明的一架廢棄機體（逆X）偶然漂流回到地球上，地球上的人驚覺外面有極高淵明的人類，自己卻連逆向工程複製一架廢棄機體都做不到（但於過程中創造了∀），於是擔心高度發展的文明可能發動侵略戰爭，科技競爭差距大會打不贏，地球上的人分成了兩派，一方認為應該繼續全力發展現存文明，急起直追；另一方則認為繼續發展還是不可能追上，只有毀滅文明，重新從其他方式發展才能夠追上（這裡解說不清楚，可能指改造人類）。毀滅派系所設計的∀，會週期性破壞地球城市，淘汰不良的文明，兩派地球人矛盾增大而各持逆X和∀交戰，在交戰過程中，全球文明被毀，機器人因為沒有攻擊目標而陷入沉睡，於是部分留守地球的人在地球上重新建立起相對發達的文明，而科技再度發展到類似第二次科技革命的時代。\n\n而被留在月球上馮·布朗的居民Moonrace，則是保存了以前人類地球居民文明所發展的高科技（但仍然和太陽系外有重大差距）。留在月球上的居民想要重回地球居住，於是派遣了「先遣部隊」作實驗性移民並和留守地球的人類接觸。",
+   "pt": "A história se passa milhares de anos após as cronologias anteriores.  A população da Terra vive em paz, a tecnologia retrocedeu à do início do século XX. Quando uma nação residente na Lua (provavelmente descendentes das velhas colônias) tenta conquistar a Terra, uma antiguidade é encontrada: o Gundam Turn-A. Esta relíquia é a chave para a defesa da Terra contra os invasores.",
+   "de": "Wir befinden uns im „Correct Century“, zwei Jahrtausende nach einem verheerenden Konflikt, der die Welt in Trümmern zurückgelassen hat. Die Erde ist mittlerweile größtenteils unbewohnbar, weshalb sich ein Rest der Menschheit auf dem Mond niedergelassen hat, während sich die Erde und ihre wenigen Überlebenden erholen.",
+   "it": "Siamo nel “Secolo Corretto”, due millenni dopo un conflitto devastante che ha lasciato il mondo in rovina. La Terra è ormai in gran parte inabitabile, e così un residuo dell’umanità si è stabilito sulla Luna, in attesa che la Terra e i suoi pochi sopravvissuti si riprendano."
+  },
+  "view": {
+   "ja": "富野由悠季が「ガンダムの20年を総括する」と位置づけた作品で、それまでの全ガンダム世界を一つの歴史に統合する大胆な設定を持つ。アニメ学では、長期シリーズが自らの多元宇宙を「正史」として縫合しようとした試みとして、また工業デザインの巨匠シド・ミードの参加による美術面の転換点として評価される。",
+   "en": "The work Yoshiyuki Tomino positioned as a summation of twenty years of Gundam, with the bold premise of unifying all previous Gundam worlds into a single history. Anime studies values it as a long series' attempt to stitch its multiverse into one 'correct history', and as an art-direction turning point through industrial designer Syd Mead's participation.",
+   "ko": "토미노 요시키가 “건담의 20년을 총결산한다”고 규정했던 작품으로, 그간의 모든 건담 세계를 하나의 역사로 통합하는 대담한 설정을 담고 있다. 애니메이션학에서는 장기 시리즈가 자신만의 다중우주를 ‘정사’로 통합하려는 시도로, 또한 산업 디자인의 거장 시드 미드의 참여로 인한 미술적 전환점으로 평가된다.",
+   "es": "La obra que Yoshiyuki Tomino presentó como una síntesis de veinte años de Gundam, con la audaz premisa de unificar todos los universos anteriores de Gundam en una única historia. Los estudios sobre el anime la valoran como el intento de una larga serie de coser su multiverso en una única «historia correcta», y como un punto de inflexión en la dirección artística gracias a la participación del diseñador industrial Syd Mead.",
+   "fr": "Cette œuvre, que Yoshiyuki Tomino a présentée comme la synthèse de vingt ans de Gundam, repose sur le postulat audacieux de réunir tous les univers Gundam précédents en une seule et même histoire. Les spécialistes de l'animation y voient la tentative d'une longue série de rassembler son multivers en une seule « histoire officielle », ainsi qu'un tournant en matière de direction artistique grâce à la participation du designer industriel Syd Mead.",
+   "zh": "这是富野由悠季定位为“总结《高达》20年历程”的作品，其大胆的设定将此前所有《高达》世界观整合为一部统一的历史。在动画学领域，该作被视为长期系列试图将自身的多元宇宙缝合为“正史”的一次尝试，同时也因工业设计大师西德·米德的参与，被视为美术方面的转折点。",
+   "zht": "這部作品被富野由悠季定位為「總結《鋼彈》20年的作品」，其設定大膽，將此前所有《鋼彈》世界觀整合為單一歷史。在動畫學領域中，該作被視為長期系列試圖將自身多元宇宙縫合為「正史」的嘗試，同時也因工業設計大師西德·米德的參與，被視為美術層面的轉捩點。",
+   "pt": "A obra que Yoshiyuki Tomino apresentou como uma síntese de vinte anos de Gundam, com a ousada premissa de unificar todos os mundos anteriores de Gundam em uma única história. Os estudos sobre anime a valorizam como uma tentativa de uma longa série de costurar seu multiverso em uma única “história correta” e como um ponto de inflexão na direção de arte, graças à participação do designer industrial Syd Mead.",
+   "de": "Das Werk, das Yoshiyuki Tomino als Zusammenfassung von zwanzig Jahren „Gundam“ positionierte, basierte auf der kühnen Prämisse, alle bisherigen „Gundam“-Welten zu einer einzigen Geschichte zu vereinen. In der Anime-Forschung wird es als Versuch einer langjährigen Serie gewertet, ihr Multiversum zu einer einzigen „korrekten Geschichte“ zusammenzufügen, sowie als Wendepunkt in der künstlerischen Gestaltung durch die Mitwirkung des Industriedesigners Syd Mead.",
+   "it": "L'opera che Yoshiyuki Tomino ha definito come la sintesi di vent'anni di Gundam, con l'audace premessa di unificare tutti i mondi di Gundam precedenti in un'unica storia. Gli studi sull'anime la considerano come il tentativo di una lunga serie di ricucire il proprio multiverso in un'unica \"storia corretta\" e come una svolta nella direzione artistica grazie alla partecipazione del designer industriale Syd Mead."
+  },
+  "popularity": 14.463,
+  "rating": 6.632,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "U-NEXT"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w456",
+  "tmdbId": 45952,
+  "mediaType": "tv",
+  "year": 1999,
+  "era": "1990s",
+  "genres": [
+   "Sci-Fi & Fantasy",
+   "Action & Adventure",
+   "Animation",
+   "Comedy",
+   "Drama"
+  ],
+  "studio": "日本アニメーション",
+  "director": "古橋一浩",
+  "cast": [
+   "Junko Takeuchi",
+   "Kanako Mitsuhashi",
+   "Yuki Kaida",
+   "Hozumi Goda",
+   "Hiroki Takahashi"
+  ],
+  "img": "img/w456.jpg",
+  "originalTitle": "HUNTER×HUNTER",
+  "title": {
+   "ja": "ハンター×ハンター",
+   "en": "Hunter x Hunter",
+   "ko": "헌터X헌터",
+   "es": "HunterxHunter",
+   "fr": "Hunter × Hunter",
+   "zh": "全职猎人",
+   "zht": "全職獵人",
+   "pt": "Hunter x Hunter",
+   "de": "Hunter X Hunter",
+   "it": "Hunter x Hunter"
+  },
+  "overview": {
+   "ja": "『HUNTER×HUNTER (1999年のアニメ)』（ハンターハンター）では、冨樫義博の漫画『HUNTER×HUNTER』を原作としたテレビアニメ化作品の第1作にあたる、日本アニメーション制作の『ハンター×ハンター』およびその続編となるOVAを扱う。",
+   "en": "Gon Freecss discovers that the father he had always been told was dead was actually alive the whole time. Ging is a famous Hunter: an individual who has proven themself an elite member of humanity. Gon becomes determined to follow in his father's footsteps, pass the rigorous Hunter Examination.",
+   "ko": "양친의 얼굴도 모른채 성장한 12살 소년 곤은 세계 제일의 헌터라 칭송받는 아버지와 만나기 위해 헌터가 되기로 결심한다. 헌터란 세계 최고의 직업으로 괴수나 범죄자를 잡거나 보물을 찾고, 새로운 자연현상을 발견하는 등 귀중하고 구하기 힘든 아이템을 찾아 생명을 거는 사람들을 뜻한다. 사람과 자연의 질서를 지키는 일을 기본적인 사명으로 삼는 헌터는 방대한 지식, 건강한 육체와 건전한 정신 그리고 강한 신념을 필요로 하는 세계적인 엘리트 집단이다. 헌터 자격증을 소진한 정식 헌터는 임무를 위한 모든 편의가 무상으로 제공되며, 부와 명성을 누릴 수 있는 최고 지위의 상징이기도 하다. 최고의 헌터를 발탁하기 위해 매우 까다로운 고난도의 헌터 자격시험에는 매년 수많은 헌터 지망생들이 각자의 신념을 위해 몰려든다. 자신을 키워준 미트 고모의 거센 반대에도 불구하고 마침내 곤은 헌터 자격시험 지원허락을 받아 여행길에 오른다. 곤은 헌터 시험에 도전하는 과정에서 키르아, 레오리오, 크라비카와 우정을 쌓게 되고, 일생 일대의 라이벌 히소카와도 만나게 된다. 어려운 시험을 통과하기 위해 힘과 재치, 순발력과 적응력은 기본이며, 친구를 위해 고통을 감수하는 우정 또한 필수요소이다. 다양한 능력을 지닌 사람들과 만나고 맞서면서 곤은 자신의 숨겨진 능력을 발굴해 내고 마침내 헌터 자격증을 따낸다. 그리고 천공격투장에서 격투를 하면서 육체의 잠재력을 이끌어 내는 기술 넨(念)을 배우게 된다. 과연 곤은 히소카와 대등한 능력을 지닌 헌터로 성장할 수 있을까? 그리고 아버지 진을 만날 수 있을까?",
+   "es": "La historia tiene como protagonista a Gon Freecss, un niño de doce años que desea encontrar a su padre a toda costa, por lo que decide convertirse en «cazador», justo como él, y de alguna forma hallar su paradero. A medida que avanza la historia, Gon se hace amigo de otros tres aspirantes a cazador: Leorio, Kurapika y Killua, quienes lo acompañarán en sus aventuras.",
+   "fr": "Gon est un jeune garçon intrépide et aventureux qui vit chez sa tante Mito. Son rêve : devenir un Hunter, comme son père. Les Hunters forment une caste à part. Ce sont des personnes qui ont dédié toute leur existence à la recherche d'espèces rares, de mets inconnus, de territoires inexplorés ou encore de trésors enfouis. Mais pour en faire partie, Gon va devoir passer un examen particulièrement difficile truffé d'épreuves plus dangereuses les unes que les autres. Heureusement, il pourra compter sur son ingéniosité et sur son courage, ainsi que sur trois compagnons qu'il rencontre au cours de l'examen : Leorio, Kurapika et Killua. Ensemble, ils comptent bien triompher de tous les obstacles et obtenir l'un des trésors les plus convoités de la planète : la carte de Hunter !",
+   "zh": "主人公小杰从小在鲸鱼岛长大，与米特阿姨和阿婆相依为伴。性格开朗的他，有着能与动物沟通的灵性。因为无父无母，小杰将米特阿姨当成自己的生母爱着。直到9岁那一年，小杰在森林里被一位青年男子搭救。从他口中小杰得知自己的父亲还活着而且职业是猎人。在说服米特阿姨之后，小杰独自踏上了寻父的征程。然而世界那么大，在茫茫人海中找到父亲谈何容易？于是，小杰决定成为猎人，从这里开始找寻他父亲的踪迹。靠这样一种信念开始了冒险旅途，并在旅途当中结交好友，不断成长，从而引发了后面的所有故事，引出全职猎人的精彩世界。",
+   "zht": "這位小男孩為了達成夢想，跟父親一樣成為傳奇獵人，必須通過一項艱難的試驗，並找到失蹤的爸爸。",
+   "pt": "A história tem como protagonista Gon Freecss, um menino de 12 anos que quer encontrar o seu pai a todo o custo, então ele decide se tornar um \"Hunter\", assim como ele, e de alguma forma encontrar o seu paradeiro.",
+   "de": "Hunter x Hunter dreht sich um die Abenteuer des 12-jährigen Gon Freecss, der auf der Suche nach seinem Vater ist. Sein Vater ist ein Hunter, der versucht Geheimnisse zu lüften und das Gleichgewicht zwischen Mensch und Natur aufrechtzuerhalten. Um ihn zu finden, will Gon ebenso ein Hunter werden und schon bei der Einstiegsprüfung zum Hunter wird Gon klar, dass dies erst der Beginn einer langen Reise ist …",
+   "it": "Gon Freecss è un bambino di dodici anni che vive sull'Isola Balena con la zia Mito, sua madre adottiva. Incontrando Kaito, un \"hunter\" professionista, scopre che suo padre Ging, che lui non ha mai conosciuto, è vivo ed è uno dei migliori hunter al mondo, Gon decide perciò di diventare un hunter per cercarlo. Partecipa quindi all'esame per diventare Hunter, durante il quale conoscerà altri aspiranti Hunter con cui stringerà un forte legame di amicizia: Leorio, desideroso di guadagnare soldi per diventare medico chirurgo, Kurapika, che vuole diventare Hunter per vendicare lo sterminio del suo clan, e Killua, un ragazzino di 12 anni figlio della famiglia di assassini Zoldick che partecipa all’esame per divertimento."
+  },
+  "view": {
+   "ja": "冨樫義博原作の最初のテレビアニメ化。古橋一浩監督のもと、原作の格闘と心理戦を丁寧に映像化し、特に「暗黒武術会」編の演出で高い評価を得た。アニメ学では、少年漫画原作の映像化における「原作の呼吸の再現」の成功例として、2011年版との比較研究の基準点になっている。",
+   "en": "The first TV adaptation of Yoshihiro Togashi's manga. Under director Kazuhiro Furuhashi it carefully visualised the source's battles and psychological warfare, winning particular praise for the Dark Tournament arc. Anime studies uses it as the benchmark in comparisons with the 2011 version — a successful 'reproduction of the source's breathing' in adapting a boys' manga.",
+   "ko": "토가시 요시히로 원작의 첫 TV 애니메이션화 작품이다. 후루하시 카즈히로 감독의 지휘 아래, 원작의 격투와 심리전을 세심하게 영상화했으며, 특히 ‘암흑무술회’ 편 연출로 높은 평가를 받았다. 애니메이션학에서는 소년 만화 원작의 영상화 과정에서 ‘원작의 호흡 재현’에 성공한 사례로 꼽히며, 2011년판과의 비교 연구에서 기준점이 되고 있다.",
+   "es": "La primera adaptación televisiva del manga de Yoshihiro Togashi. Bajo la dirección de Kazuhiro Furuhashi, plasmó con gran detalle las batallas y la guerra psicológica de la obra original, y recibió elogios especiales por el arco argumental del Torneo Oscuro. Los estudios sobre anime la utilizan como punto de referencia a la hora de compararla con la versión de 2011: una «reproducción del espíritu de la obra original» muy lograda a la hora de adaptar un manga para chicos.",
+   "fr": "Première adaptation télévisée du manga de Yoshihiro Togashi. Sous la direction de Kazuhiro Furuhashi, cette série a su transposer avec soin les combats et les jeux psychologiques de l'œuvre originale, et a notamment été saluée pour son arc narratif consacré au Tournoi des Ténèbres. Les spécialistes de l'animation japonaise s'y réfèrent comme référence pour comparer cette version à celle de 2011 — une « reproduction réussie de l'esprit de l'œuvre originale » dans l'adaptation d'un manga destiné aux garçons.",
+   "zh": "这是根据富樫义博原作改编的首部电视动画。在古桥一浩导演的执导下，该作细致入微地将原作中的格斗与心理战搬上荧幕，尤其因“暗黑武术会”篇的演出而广受好评。在动画学领域，该作被视为将少年漫画原作改编为动画时“还原原作韵味”的成功范例，并成为与2011年版进行比较研究的基准点。",
+   "zht": "這是根據富樫義博原作改編的首部電視動畫。在古橋一浩導演的執導下，細膩地將原作中的格鬥與心理戰轉化為影像，特別是在「暗黑武術會」篇的演出方面獲得高度評價。在動畫學領域中，本作被視為將少年漫畫原作改編為影像時「重現原作韻味」的成功範例，並成為與2011年版進行比較研究的基準點。",
+   "pt": "A primeira adaptação para a TV do mangá de Yoshihiro Togashi. Sob a direção de Kazuhiro Furuhashi, a série visualizou com cuidado as batalhas e a guerra psicológica da obra original, recebendo elogios especiais pelo arco do Torneio das Trevas. Os estudos sobre anime a utilizam como referência nas comparações com a versão de 2011 — uma bem-sucedida “reprodução da essência da obra original” na adaptação de um mangá voltado para o público masculino.",
+   "de": "Die erste TV-Adaption des Mangas von Yoshihiro Togashi. Unter der Regie von Kazuhiro Furuhashi wurden die Kämpfe und die psychologischen Auseinandersetzungen der Vorlage sorgfältig umgesetzt, wobei insbesondere der Handlungsbogen um das „Dark Tournament“ großes Lob erhielt. In der Anime-Forschung dient diese Adaption als Maßstab für Vergleiche mit der Version von 2011 – eine gelungene „Wiedergabe des Atems der Vorlage“ bei der Adaption eines Boys'-Mangas.",
+   "it": "Il primo adattamento televisivo del manga di Yoshihiro Togashi. Sotto la regia di Kazuhiro Furuhashi, ha saputo rappresentare con cura le battaglie e le dinamiche psicologiche dell’opera originale, ottenendo particolari elogi per l’arco narrativo del Torneo Oscuro. Gli studi sull’anime lo utilizzano come punto di riferimento nei confronti con la versione del 2011: una riuscita “riproduzione del respiro dell’opera originale” nell’adattamento di un manga per ragazzi."
+  },
+  "popularity": 42.017,
+  "rating": 8.368,
+  "providers": {}
+ },
+ {
+  "id": "w457",
+  "tmdbId": 9302,
+  "mediaType": "tv",
+  "year": 2001,
+  "era": "2000s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "Fuji Television Network、東映アニメーション、YOMIKO Advertising",
+  "director": "",
+  "cast": [
+   "Makoto Tsumura",
+   "Masako Nozawa",
+   "Fumiko Orikasa",
+   "Yuka Imai",
+   "Mayumi Yamaguchi"
+  ],
+  "img": "img/w457.jpg",
+  "originalTitle": "デジモンテイマーズ",
+  "title": {
+   "ja": "デジモンテイマーズ",
+   "en": "Digimon Tamers",
+   "ko": "디지몬 테이머즈",
+   "es": "Digimon Tamers",
+   "fr": "Digimon : Tamers",
+   "zh": "数码宝贝：驯兽师之王",
+   "zht": "數碼寶貝03馴獸師之王",
+   "pt": "Digimon Tamers",
+   "de": "Digimon Tamers",
+   "it": "Digimon Tamers"
+  },
+  "overview": {
+   "ja": "　どこにでもいるごく普通のデジモン大好き少年だったタカト。そんなタカトが見つけた青いカードは、カードリーダーを本物のデジヴァイスに変える不思議な力を秘めていた。画面に映るデジモンのタマゴ・デジタマをドキドキしながら見守るタカト。しかし次の日の朝、タカトが見たものはすでに割れてしまった空っぽのデジタマだった。\n\n　それでもデジモンの誕生を信じ、生まれたはずのデジモンを自分から探しに行くタカト。そしてタカトは空から降りてきた光の下でついに出会う。ずっと夢見ていた本物のデジモンに。タカトの想像したとおりの姿で生まれてきたタカトだけのデジモン・ギルモンに。\n\n　ギルモンと出会えたことに素直な喜びを感じ、失敗したり落ち込んだりしながらも一生懸命ギルモンの世話を続けるタカト。好奇心いっぱいの行動でときにはまわりを驚かせながらも、無邪気にタカトを慕うギルモン。そんな２人の二人三脚の冒険は今やっと始まったばかり。はたしてこれから２人をどんな事件が待ちうけているのだろうか……！？",
+   "en": "Takato, Ruki, and Lee are children who have, by fate, received real Digimon, unlike the imaginary ones in the card game they play. Each of the children, or Digimon Tamers, have their different views on how Digimon should be treated. But when other Digimon begin to appear around Japan, they must put aside their differences to fend off the digital intruders.",
+   "ko": "디지몬 시리즈 중 세번째 시리즈로 도쿄 신주쿠와 디지털 세계를 배경으로 디지몬들의 활약을 그린 애니메이션",
+   "es": "Digimon Tamers toma lugar en una continuidad diferente a la de su predecesora (Digimon Adventure 02), un mundo parecido al nuestro donde los Digimon son una franquicia de juguetes y una serie de TV. Un grupo de niños de 10 años, Takato, Jenrya y Ruki, se alían con sus propios Digimon, para poder detener a los Digimon Salvajes que intentan invadir el Mundo Real, y detener a una sombría organización del gobierno, que también va contra los Salvajes, aunque con propósitos diferentes. Tercera serie de animación basada en el fenómeno Digimon.",
+   "fr": "Le destin de Takato Matsuda, Ruki Matsuno, et Lee Jenrya est bouleversé lorsqu'ils font la rencontre de \"Digimon\" réel, issu du jeu de carte auquel ils jouent. Chacun des enfants, appelés aussi, \"Digimon Tamers\", ont des opinions très différents sur la façon dont les 'digimons\" doivent être traités...",
+   "zh": "松田启人是个稍微有点率真个性极普通得小学五年级男生，现在最喜欢东西就数码宝贝！\n\n对他来说与朋友玩数码宝贝卡片游戏及上课时偷偷地把自己创作数码暴龙画笔记簿上最大乐趣！热爱数码宝贝少年启人某日竟偶然得到了一张能把命运大大改变的以往从未有人见过的不可思议的蓝色卡片——蓝卡！\n\n就在把蓝卡放读卡机读进去瞬间启人眼前冒险之门已经打开了。与接着到访的命运拍档——基尔兽相遇，现在西新宿舞台上的新故事要揭开序幕了……\n\n松田启人、李建良、牧野留姬、秋山辽、加藤树莉、盐田博和、北川健太、李小春八个小朋友，来到数码宝贝世界，打败堕天地狱兽后回到人类世界，并合力打败帝厉魔，拯救了世界。后来数码宝贝们都回到了数码世界。结尾启人在基尔兽的洞中又看到了通往数码世界的大门，留下了悬念……",
+   "zht": "故事發生在現實世界，2001年，數碼獸存在於電子遊戲、交換卡片遊戲還有動畫系列。五年級的小學生松田啟人因熱愛數碼怪獸卡片遊戲設計出了一隻數碼獸，因為對真正數碼獸的無比嚮往，某天刷卡機吸收了自己設計的數碼獸令因而他的刷卡器變成了真正的暴龍機——「D-Ark」，之後又認識了李健良和牧野留姬，他們遇到了自己的搭檔數碼獸，與來到現實世界的數碼獸戰鬥。最初的冒險在現實世界展開，然而數碼世界四聖獸之一的朱雀獸為了保護他們的進化之光，不斷派遣帝魔（十二隻以十二神將為原型的數碼獸）來到現實世界，而後又把古樂獸帶走，啟人他們為了救它，帶了博和、樹莉以及健太，決定進入數碼世界。[3]在數碼世界中，啟人一行人又遇到了傳說中的馴獸師——秋山遼。而後又遇到了被傳送至數碼世界的建良的妹妹——小春。他們8個人在得到了四聖獸的認可後，帶著古樂獸回到現實世界。 但是在消滅真正的敵人「數碼死神（D-Reaper）」之後，因為程式的關係，使得基爾獸他們必須要返回數碼世界。在離別前基爾獸和啟人約定：「之後還是要一起玩喔，要記得喔。」在數碼獸們都回去後，馴獸師們又再度開始了還沒有遇見數碼獸時的生活。但是有一天啟人經過基爾獸曾經住的地方，到裡面察看時，發現了現實世界和數碼世界的大門又打開了……",
+   "pt": "Takato, Ruki e Lee são crianças que, por coincidência do destino, receberam Digimon reais, ao contrário dos imaginários do seu jogo de cartas. Cada uma das crianças, ou Digimon Tamers, tem suas opiniões diferentes sobre como os Digimon devem ser tratados. Mas quando outros Digimon começam a aparecer no Japão, eles precisam deixar de lado suas diferenças para afastar os intrusos digitais.",
+   "de": "Eine neue Geschichte beginnt. Takato, ein gewöhnlicher Junge und Anhänger des Digimon Kartenspiels, findet eines Tages eine besondere Karte. Kurz darauf erscheint ihm ein Digimon. Ein Digimon, dass er selbst gezeichnet hat. Sein Digipartner Guilmon, ein Drachen-Digimon des Typus Virus.  Kurz darauf trifft er auch schon andere Digiritter, die ihn auf seinem Weg begleiten. Lee, mit seinem Digipartner Terriermon und Rika, mit ihrem Digimon Renamon. Und natürlich lassen auch diesmal die bösen Digimon nicht auf sich warten. Doch statt in der Digiwelt tauchen sie jetzt eher in der realen Welt auf.  Doch woher kommen die Digimon immer wieder? Und warum erscheinen sie überhaupt? Ein neuer großer Kampf um die Rettung der Welten beginnt. Doch die neuen Digiritter werden von ihren Freunden unterstützt und auch gute Digimon sind da um ihnen Hilfe zu leisten. Und auch ein „legendärer Tamer“ taucht auf und steht ihnen zur Seite bei einem neuen Kampf um den Frieden der Welten.",
+   "it": "Digimon Tamers si svolge in un mondo in cui il popolare franchise Digimon è di gran moda, composto da un cartone animato, videogiochi e un gioco di carte collezionabili. Takato Matsuda è un grande fan dei Digimon, particolarmente ossessionato dal gioco di carte, e sogna costantemente ad occhi aperti l'universo che contiene. Un giorno, trova una misteriosa carta blu, che fa scorrere attraverso uno scanner giocattolo da usare nel popolare gioco di battaglia. Il suo giocattolo improvvisamente si illumina e si trasforma in un Digivice, e il disegno fan-made di Takato, Guilmon, si materializza davanti a lui. Emozionato dalla prospettiva di avere un Digimon in carne ed ossa, Takato abbraccia il suo nuovo compagno, e le sue avventure come domatore di Digimon iniziano."
+  },
+  "view": {
+   "ja": "『デジモン』シリーズで初めて「カードゲーム」と「現実の子供の日常」を前面に出し、シリーズの作風を大きく変えた作品。脚本の小中千昭による実在感のある描写が、子供向け番組の枠を超えた評価を受けた。アニメ学では、玩具販促アニメが作家性を獲得する過程の代表例として論じられる。",
+   "en": "The Digimon entry that first put a card game and children's everyday reality at the front, greatly changing the series' tone. Chiaki J. Konaka's grounded writing earned praise beyond the frame of a children's show. Anime studies discusses it as a representative case of a toy-promotion anime acquiring genuine authorship.",
+   "ko": "『디지몬』 시리즈에서 처음으로 ‘카드 게임’과 ‘현실 속 아이들의 일상’을 전면에 내세워 시리즈의 작풍을 크게 바꾼 작품이다. 각본가 코나카 치아키가 그려낸 실감 나는 묘사가 어린이 프로그램의 틀을 넘어선 평가를 받았다. 애니메이션학에서는 장난감 판촉용 애니메이션이 작가성을 획득하는 과정의 대표적인 사례로 논의된다.",
+   "es": "La entrega de Digimon que, por primera vez, puso en primer plano un juego de cartas y la realidad cotidiana de los niños, lo que cambió profundamente el tono de la serie. La escritura realista de Chiaki J. Konaka recibió elogios más allá del ámbito de un programa infantil. Los estudios sobre anime la analizan como un caso representativo de un anime promocional de juguetes que adquirió una autoría genuina.",
+   "fr": "Cet épisode de Digimon a été le premier à mettre en avant à la fois un jeu de cartes et la réalité quotidienne des enfants, modifiant ainsi profondément le ton de la série. L'écriture réaliste de Chiaki J. Konaka a suscité des éloges bien au-delà du cadre d'une émission pour enfants. Les études sur l'animation y voient un exemple emblématique d'un anime destiné à promouvoir des jouets qui a su acquérir une véritable identité d'auteur.",
+   "zh": "这是《数码宝贝》系列中首部将“卡牌游戏”与“现实中孩子的日常生活”作为核心元素，从而大幅改变系列风格的作品。编剧小中千昭所呈现的极具真实感的描写，获得了超越儿童节目范畴的广泛好评。在动画研究领域，该作被视为玩具促销动画获得作家性的典型案例。",
+   "zht": "這是《數碼寶貝》系列中首部將「卡牌遊戲」與「現實中孩童的日常生活」置於前台，並大幅改變系列風格的作品。編劇小中千昭所呈現的真實感描寫，獲得了超越兒童節目框架的評價。在動畫學領域中，本作被視為玩具促銷動畫獲得作家性的過程之代表案例。",
+   "pt": "A obra de Digimon que, pela primeira vez, colocou em destaque um jogo de cartas e a realidade cotidiana das crianças, mudando significativamente o tom da série. A narrativa realista de Chiaki J. Konaka recebeu elogios que foram além do âmbito de um programa infantil. Os estudos sobre anime a discutem como um caso representativo de um anime promocional de brinquedos que adquiriu uma autoria genuína.",
+   "de": "Der „Digimon“-Beitrag, der erstmals ein Kartenspiel und den Alltag von Kindern in den Vordergrund rückte und damit den Ton der Serie grundlegend veränderte. Chiaki J. Konakas bodenständige Drehbucharbeit wurde über den Rahmen einer Kindersendung hinaus gelobt. In der Anime-Forschung wird dies als repräsentatives Beispiel dafür diskutiert, wie ein Anime zur Spielzeugwerbung echte Autorenschaft erlangte.",
+   "it": "L'episodio di Digimon che per primo ha messo in primo piano un gioco di carte e la realtà quotidiana dei bambini, cambiando profondamente il tono della serie. La sceneggiatura realistica di Chiaki J. Konaka ha ottenuto elogi che vanno ben oltre l'ambito di un programma per bambini. Gli studi sull'anime lo considerano un caso emblematico di anime promozionale per giocattoli che ha acquisito una vera e propria identità autoriale."
+  },
+  "popularity": 15.066,
+  "rating": 8.554,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Aniverse Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w458",
+  "tmdbId": 40143,
+  "mediaType": "tv",
+  "year": 2001,
+  "era": "2000s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "XEBEC、King Records、TV Tokyo、NAS",
+  "director": "",
+  "cast": [
+   "Inuko Inuyama",
+   "Katsuyuki Konishi",
+   "Masahiko Tanaka",
+   "Yuuko Satou",
+   "Megumi Hayashibara"
+  ],
+  "img": "img/w458.jpg",
+  "originalTitle": "シャーマンキング",
+  "title": {
+   "ja": "シャーマンキング",
+   "en": "Shaman King",
+   "ko": "샤먼킹",
+   "es": "Shaman King",
+   "fr": "Shaman King",
+   "zh": "通灵王",
+   "zht": "通靈王",
+   "pt": "Shaman King",
+   "de": "Shaman King",
+   "it": "Shaman King"
+  },
+  "overview": {
+   "ja": "夜の墓場で「小山田まん太」が出会った少年、「麻倉葉」。森羅学園に転校生としてやって来た彼は「あの世とこの世を結ぶ者」すなわち「シャーマン」だった。600年前のサムライの霊「阿弥陀丸」と運命的な出会いを通して「麻倉葉」は「シャーマンの王:シャーマンキング」になるための資質を開花させていく。そして宿命のライバル「道蓮」をはじめ、「世を浄化するシャーマンの王」を目指す様々なライバルたちの登場。巨大な2つの彗星が夜空を駆け、世界中のシャーマン達にシャーマンキングの座を巡る闘いの始まりを告げる。そして今、運命の歯車が回りはじめる。",
+   "en": "Asakura Yoh is a shaman, a person who communicates with ghosts. He enters the Shaman Fight, for whoever wins the tournament gets to commune with the Great Spirit, God... that and his fiance Anna wants to be the wife of the Shaman King. Helping him are his friends Manta, Horo Horo, Ryu, and his samurai ghost partner, Amidamaru.",
+   "ko": "일명 샤먼이라고 일컬어지는 영 능력자인 소년 아사쿠라 요우가 샤먼의 정상을 결정하는 싸움인 〈샤먼 파이트〉에 참가해, 전지 전능한 힘을 가진 샤먼킹이 되기 위한 싸움을 그린 이야기",
+   "es": "La historia comienza cuando Manta Oyamada, un estudiante de secundaria, toma un atajo por el cementerio local y divisa a un joven misterioso que simplemente observa las estrellas llamado Yoh Asakura, el cual le invita a quedarse con él y sus \"amigos\", pero Manta huye asustado al ver que estos eran fantasmas. Tiempo después Yoh se revela así mismo como un \"chamán\" (el vínculo entre este mundo y el de los espíritus) para demostrarle a Manta que entre ellos ha nacido una amistad.",
+   "fr": "Manta est un collégien très ordinaire. Un jour, traversant un cimetière pour gagner du temps, il rencontre Yoh, un shaman. Yoh peut voir les fantômes, et fusionner avec eux pour utiliser leurs compétences. Son rêve est de devenir Shaman King, le shaman possédant le fantôme ultime, le Great Spirit, la connaissance universelle. Mais la route est semée d'embûches, et de nombreux autres shamans ont le même objectif : gagner le Shaman Fight !",
+   "zh": "出生在通灵世家的麻仓叶（佐藤佑子 配音），从小就被爷爷教导成为了一名通灵人。通灵人，即可以和神、精灵乃至往生者自由沟通，且借由这些神灵的能力来治疗或是破坏。这种能力被很多人所渴望拥有。从爷爷那，叶得知如果能从通灵王大赛中脱颖而出并胜出，即能得到精灵王，从而实现自己的任何愿望。一直信奉“船到桥头自然直”的叶也立下了志愿，朝着通灵王之路前进。\n\n　　为了寻找自己的持有灵，叶转学来到了踏张之丘，认识了小山田万太（犬山犬子 配音），并迅速和他成为了朋友。后又结识了同样志向成为通灵王的木刀之龙（田中正彦 配音）。因一次意外，叶得到了他的持有灵——600年前的武士阿弥陀丸（小西克幸 配音）。因而正式踏上了通力王之路。随后叶的未婚妻恐山安娜（林原惠美 配音）等也悉数登场。通灵王比赛也日渐来临……",
+   "zht": "徘徊於世間的亡者之魂，在大地森林中生息的精靈，以及崇高的神佛們，他們被人類稱作為「靈」。在人類的世界裡，有少部分的人能夠與他們自由的交流，並且能夠隨意操控某種常人無所可及的力量，這些人便通稱為「通靈人」。\n\n羅侯星和計都星是秘教中象徵「破滅」的神祕之星。每500年會一起接近地球，相傳會為地球帶來大災難。每當此時，就會出現一位救世主，將500年一次的「破壞」轉為重大的「再生」。「通靈人大賽」便是為此而每500年舉行一次，勝利者可得到代表一切的偉大精靈「The Great Spirit」的祝福，而成為「通靈王」。\n\n主角為13歲的通靈人麻倉葉，為了實現「能夠過著無憂無慮的生活」之願望和與未婚妻恐山安娜的約定，從老家出雲出發到東京修行。越接近比賽開始之時，開始有來自世界各地的通靈人，懷抱各自的夢想聚集到日本東京參加東京通靈人預賽。\n\n葉在這段期間內為了存活並變的更強，接受各式各樣的考驗，碰到各式各樣的夥伴與敵人，心靈與力量隨之成長茁壯。直到正式比賽開始，要跟隨帕契族出發到美國時，遇到了一位自稱「未來王」的人，名叫葉王，野心是創造一個「只有通靈人的世界」，將所有的人類毀滅。而此時麻倉家為了阻止祖先傳下來的罪孽，將一切實情與秘笈「超．占事略決」交予安娜，要她前往通靈人大賽，並將這背負的使命傳達給葉。\n\n然而樂天的葉，選擇了另一種做法。",
+   "pt": "Antigamente, existiam pessoas no qual tinha o poder de fazer a conexão entre o mundo dos humanos e o mundo dos mortos. Essas pessoas chamadas de Shaman, podiam incorporar espíritos, permanecendo num estado de transe durante todo esse processo de incorporação. Baseada nisso, o anime conta a trajetória de Yoh, nosso personagem principal, que é um Shaman que deseja se tornar o Rei do Shaman,assim como dezenas de outros Shamans espalhados pelo mundo. Para se tornar o Rei, Yoh terá que enfrentar numa luta shamans igualmente e até mais poderosos que ele, que com a ajuda de seu amigo Manta, sua noiva Anna e seu espírito guardião Amidamaru, ele terá que superar todos os desafios para se tornar um Shaman King.",
+   "de": "Der kleine Manta Oyamada ist eigentlich ein ganz normaler Schüler aus Funbarigaoka, ziemlich begabt und hat Freude am Lernen. Doch eines Tages, als er auf dem Heimweg eine Abkürzung über den örtlichen Friedhof nimmt, trifft er zufällig auf Yoh Asakura. Wenige Augenblicke später sieht Manta sich von zahllosen Geisterwesen umringt und ergreift schreiend die Flucht. Die nächsten Tage verfolgt der kleine Schüler den mysteriösen Yoh auf Schritt und Tritt, weil niemand von seinen Klassenkameraden ihm die Geistererscheinungen glauben will.\n\nKurze Zeit später stellt sich heraus, daß Yoh Asakura ein waschechter Schamane ist, der sich die Eigenschaften rastloser Seelen (Geister) zu Nutze machen kann. Aus Yoh und Manta werden schnell gute Freunde. Manta ist absolut fasziniert von der Fähigkeit der Schamanen und den Geistern an sich. Eine besondere Rolle spielt Amidamaru, der Geist eines vor 600 Jahren verstorbenen Samurais. Nachdem er Yoh näher kennengelernt hat, willigt er ein der Main-Spirit des jungen Schamanen zu werden.\n\nSchon bald müssen die Freunde allerdings feststellen, daß nicht alle Schamanen nur Gutes im Sinn haben. Doch ein Ziel haben sie alle gemeinsam. Alle streben danach Shaman King, König aller Schamanen, zu werden. Denn nur dieser ist in der Lage mit dem ‚Großen Geist‘ zu verschmelzen und der Welt das Gleichgewicht wiederzubringen (was natürlich nicht die Intention aller Schamanen ist). Es liegt also noch einiges vor Yoh und den anderen. Als dann eines Tages plötzlich Yohs Verlobte Anna auftaucht, die selbst ein Medium ist, welches Geister aus der anderen Welt herbeirufen kann, ist das faule Leben vorbei. Denn ihr unabänderliches Ziel ist es Yoh zum Titel des Shaman King zu verhelfen, schließlich kann sie nicht irgendeinen Schamanen heiraten …",
+   "it": "Yoh Asakura è il discendente di una antichissima famiglia di sciamani. Fin da piccolo è in grado di vedere gli spiriti e, anziché ignorarli o essere spaventato da loro, tende sempre a farci amicizia. Il suo desiderio più grande è di vivere in tranquillità. La storia si apre a Tokyo dove inizia a frequentare la scuola insieme ad un ragazzo di nome Manta, da lui incontrato in un cimitero. Fin da subito troverà in Manta un amico importantissimo, tanto che gli rivelerà la sua abilità di intermediario con gli spiriti. Yoh si trova a Tokyo per partecipare allo Shaman Fight, ossia un torneo tra sciamani che si svolge ogni 500 anni per eleggere lo Shaman King. Chi diventa Shaman King può esaudire il suo più grande desiderio, e con l'assimilazione al grande spirito (conseguente l'incoronazione a re degli sciamani) possederà tutte le conoscenze del passato, presente e futuro."
+  },
+  "view": {
+   "ja": "武井宏之原作の最初のテレビアニメ化。霊と共に戦う少年マンタと阿弥陀丸の関係を軸に、原作の独特の緩さと死生観を伝えた。アニメ学では、原作未完のまま映像化が進んだ時代の「原作追いつき問題」と、その後に完全版準拠のリメイクが生まれる条件を考える素材として位置づけられる。",
+   "en": "The first TV adaptation of Hiroyuki Takei's manga, built around Manta and his spirit partner Amidamaru, conveying the source's distinctive looseness and view of life and death. Anime studies positions it within the era's 'catching up with an unfinished source' problem — and as material for considering the conditions that later produced a remake faithful to the completed edition.",
+   "ko": "타케이 히로유키 원작의 첫 TV 애니메이션화 작품이다. 영혼과 함께 싸우는 소년 만타와 아미다마루의 관계를 중심으로, 원작 특유의 느긋한 분위기와 사생관을 잘 전달했다. 애니메이션학에서는 원작이 미완성인 상태에서 영상화가 진행된 시대의 ‘원작 따라잡기 문제’와, 그 후 완전판에 기반한 리메이크가 탄생하는 조건을 고찰하는 자료로 자리매김하고 있다.",
+   "es": "La primera adaptación televisiva del manga de Hiroyuki Takei, centrada en Manta y su compañero espiritual Amidamaru, que transmite el característico tono desenfadado de la obra original y su visión de la vida y la muerte. Los estudios sobre el anime la sitúan en el contexto del problema de aquella época de «ponerse al día con una obra original inacabada», y la consideran un material a partir del cual analizar las condiciones que más tarde dieron lugar a un remake fiel a la edición completa.",
+   "fr": "Première adaptation télévisée du manga de Hiroyuki Takei, centrée sur Manta et son compagnon spirituel Amidamaru, qui restitue le ton décontracté caractéristique de l’œuvre originale ainsi que sa vision de la vie et de la mort. Les études sur l’animation la situent dans le contexte du problème de l’époque consistant à « rattraper une œuvre originale inachevée » — et la considèrent comme un support permettant d’examiner les conditions qui ont par la suite conduit à la réalisation d’un remake fidèle à l’édition achevée.",
+   "zh": "这是武井宏之原作的首部电视动画改编作品。该作以与灵体并肩作战的少年曼塔与阿弥陀丸之间的关系为主线，传达了原作特有的悠闲氛围与生死观。在动画学领域，该作被视为探讨在原作尚未完结便推进影像化制作的时代所面临的“赶超原作问题”，以及随后诞生基于完全版进行重制的条件的重要研究素材。",
+   "zht": "這是武井宏之原作的首部電視動畫改編作品。以與靈體並肩作戰的少年曼塔與阿彌陀丸之間的關係為核心，傳達了原作獨特的悠閒氛圍與生死觀。在動畫學領域中，本作被視為探討「原作尚未完結便展開影像化製作的時代所面臨的『原作追趕問題』」，以及此後誕生以完全版為基準的重製版之條件的重要研究素材。",
+   "pt": "A primeira adaptação para a TV do mangá de Hiroyuki Takei, centrada em Manta e seu parceiro espiritual Amidamaru, que transmite o tom descontraído característico da obra original e sua visão sobre a vida e a morte. Os estudos sobre anime a situam no contexto do problema da época de “tentar acompanhar uma obra original inacabada” — e como material para refletir sobre as condições que mais tarde levaram à produção de um remake fiel à edição completa.",
+   "de": "Die erste TV-Adaption von Hiroyuki Takeis Manga, in deren Mittelpunkt Manta und sein Geistpartner Amidamaru stehen und die die für die Vorlage charakteristische Lässigkeit sowie deren Sichtweise auf Leben und Tod vermittelt. In der Anime-Forschung wird sie im Zusammenhang mit dem für diese Ära typischen Problem des „Aufholens mit einer unvollendeten Vorlage“ betrachtet – und als Ausgangspunkt für Überlegungen zu den Umständen, die später zur Entstehung eines Remakes führten, das der vollendeten Ausgabe treu blieb.",
+   "it": "Il primo adattamento televisivo del manga di Hiroyuki Takei, incentrato su Manta e sul suo compagno spirituale Amidamaru, che trasmette la caratteristica disinvoltura dell’opera originale e la sua visione della vita e della morte. Gli studi sull’anime lo collocano nel contesto del problema tipico di quell’epoca, ovvero il “dover recuperare il ritardo rispetto a un’opera originale incompiuta”, e lo considerano un materiale utile per riflettere sulle condizioni che in seguito hanno portato alla realizzazione di un remake fedele all’edizione completa."
+  },
+  "popularity": 22.648,
+  "rating": 8.5,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "MovistarTV"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "MovistarTV"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Aniverse Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hulu",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w459",
+  "tmdbId": 56425,
+  "mediaType": "tv",
+  "year": 2001,
+  "era": "2000s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Drama"
+  ],
+  "studio": "グループ・タック",
+  "director": "",
+  "cast": [
+   "Masami Kikuchi",
+   "Kazuhiro Nakata",
+   "Naomi Kusumi",
+   "Sachiko Kojima",
+   "Masayuki Nakata"
+  ],
+  "img": "img/w459.jpg",
+  "originalTitle": "グラップラー刃牙",
+  "title": {
+   "ja": "グラップラー刃牙",
+   "en": "Baki the Grappler",
+   "ko": "격투왕 바키",
+   "es": "Grappler Baki",
+   "fr": "Baki the Grappler",
+   "zh": "刃牙",
+   "zht": "刃牙",
+   "pt": "Baki the Grappler",
+   "de": "Baki",
+   "it": "Baki the Grappler"
+  },
+  "overview": {
+   "ja": "範馬刃牙は13歳、中学生にして向かうところ敵なしの喧嘩巧者だ。しかし、100人相手の喧嘩に挑み、リーダー格の２人は倒したものの、37人で力つきてしまう。こんなことでは駄目だとイラつく刃牙。地上最強と呼ばれる父親の勇次郎に近づき、いつか彼を超えることが彼の夢なのだ。",
+   "en": "Baki Hanma is a young fighter who yearns to follow in the footsteps of his father, Yujiro, and become the strongest fighter in the world. Through that he trains tirelessly and fights constantly to hone his skills and develop his body to achieve these goals. Many intense battles lay ahead of Baki as he goes about his quest to be the best and ultimately take the title of \"King\" from his father.",
+   "ko": "바키 한마는 아버지 유지로의 뒤를 이어 세계 최강의 파이터가 되고자 열망하는 젊은 파이터다. 그는 이 목표를 달성하기 위해 쉼 없이 훈련하고 끊임없이 싸우며 실력을 갈고닦고 체력을 단련한다. 최고가 되어 마침내 아버지로부터 ‘킹’이라는 타이틀을 빼앗기 위한 여정 속에서, 바키에게는 수많은 치열한 전투가 기다리고 있다.",
+   "es": "Baki Hanma, es un luchador joven que se muere de ganas por seguir los pasos de su padre, Yujiro Hanma, y convertirse en el luchador más fuerte del mundo. A través de esto, él se entrena incansablemente y lucha constantemente para afilar sus habilidades y desarrollar su cuerpo para alcanzar estos objetivos. Muchas batallas intensas le deparan a Baki; como él va buscando ser el mejor para, en última instancia, tomar el título de \"Rey\" de su padre; Baki Hanma, hijo del grappler más fuerte del mundo, trata de reclamar el trono de su padre. Para conseguirlo, él tiene que luchar mucho, y hacer muchos amigos y enemigos en el proceso.",
+   "fr": "Baki Hanma, à peine treize ans et le voilà dans une arène où cent combattants l'attendent de pieds ferme. Mais ce n'est qu'un échauffement, il n'a pas l'ambition d'en rester là. Pour lui, le combat représente une grande part de sa vie et il fera tout son possible pour atteindre le niveau de son père, à qui il voue une admiration sans limite. Et pour cause ! Yujiro Hanma, qu'on appelle également « l'Ogre », est considéré comme l'homme le plus fort du monde, et pas que dans les arts martiaux…",
+   "zh": "在全国空手道竞赛中，一位系白带的少年刃牙，居然轻易地击败了连续三次夺得空手道冠军的末堂选手！究竟这个来历不明的小子是谁呢？刃牙的独门格斗技巧，造成格斗界极大的震撼，也吸引各地高手前來向他挑战，一场一场令人血脈沸腾的激战展开了……",
+   "zht": "在全国空手道竞赛中，一位系白帶的少年刃牙，居然轻易地击败了连续三次夺得空手道冠军的末堂选手！究竟這个來历不明的小子是谁呢？刃牙的独门格斗技巧，造成格斗界极大的震撼，也吸引各地高手前來向他挑战，一场一场令人血脈沸腾的激战展开了……",
+   "pt": "A série conta a saga do jovem Baki Hanma que ambiciona ser mais forte que seu pai. O grande problema é que seu pai, Yujiro Hanma, é o ser vivo mais forte do planeta. Para tal enfrenta os treinos mais duros que existem, para além de enfrentar todo o tipo de adversários em que cada um deles tem um estilo de luta muito peculiar.",
+   "de": "Hanma Baki hat den Traum, der stärkste Ringkämpfer der Welt zu werden. Um sein Ziel zu erreichen, muss Hanma allerdings zuerst einmal den aktuellen Titelträger besiegen – der ausgerechnet sein Vater ist.",
+   "it": "Baki Hanma  cerca di farsi strada nel mondo della lotta da strada. Inizialmente sembra un burattino nelle mani della madre, ma quando questa viene uccisa da suo padre, l'essere più forte di tutto il pianeta, Baki si pone un solo obiettivo nella vita: diventare il combattente più forte del mondo e sconfiggerlo."
+  },
+  "view": {
+   "ja": "板垣恵介原作の格闘漫画を最初にテレビアニメ化した作品。地下闘技場の死闘と、範馬刃牙の成長を骨太に描いた。アニメ学では、格闘漫画の身体表現——筋肉と打撃の「重さ」をいかに絵にするか——の蓄積を示す作例として、後のNetflix版との比較で参照される。",
+   "en": "The first TV adaptation of Keisuke Itagaki's fighting manga, drawing the underground arena's death matches and Baki's growth with a heavy hand. Anime studies references it, in comparison with the later Netflix version, as a record of how fighting manga's bodily expression — giving drawn 'weight' to muscle and impact — accumulated over time.",
+   "ko": "이타가키 케이스케 원작의 격투 만화를 최초로 TV 애니메이션으로 제작한 작품이다. 지하 격투장에서 펼쳐지는 사투와 한마 바가의 성장을 탄탄하게 그려냈다. 애니메이션 연구 분야에서는 격투 만화의 신체 표현——근육과 타격의 ‘무게감’을 어떻게 그림으로 표현할 것인가——에 대한 축적을 보여주는 사례로서, 이후 제작된 넷플릭스 버전과의 비교를 통해 자주 인용된다.",
+   "es": "La primera adaptación televisiva del manga de lucha de Keisuke Itagaki, que retrata con mano firme los combates a muerte de las arenas clandestinas y la evolución de Baki. Los estudios sobre anime la citan, en comparación con la versión posterior de Netflix, como un ejemplo de cómo la expresión corporal en los mangas de lucha —que confiere «peso» gráfico a los músculos y a los impactos— se fue consolidando con el paso del tiempo.",
+   "fr": "Première adaptation télévisée du manga de combat de Keisuke Itagaki, qui dépeint sans concession les combats à mort dans les arènes clandestines et l'évolution de Baki. Les spécialistes de l'animation y voient, en comparaison avec la version ultérieure de Netflix, un témoignage de la manière dont l'expression corporelle dans les mangas de combat — qui consiste à donner un « poids » graphique aux muscles et aux impacts — s'est développée au fil du temps.",
+   "zh": "这是首部将板垣惠介原作的格斗漫画改编为电视动画的作品。该作以扎实的笔触描绘了地下斗技场中的生死搏斗以及范马刃牙的成长历程。在动画研究领域，作为展现格斗漫画身体表现——即如何将肌肉与打击的“重量感”通过画面呈现出来——这一领域积累的典型案例，常被拿来与后来的Netflix版进行比较。",
+   "zht": "這是首部將板垣惠介原著的格鬥漫畫改編為電視動畫的作品。該作以厚重筆觸描繪了地下鬥技場的殊死搏鬥，以及範馬刃牙的成長歷程。在動畫研究領域中，本作被視為展現格鬥漫畫身體表現——即如何將肌肉與打擊的「重量感」轉化為畫面——之累積成果的典範，常被拿來與後來的Netflix版進行比較。",
+   "pt": "A primeira adaptação para a TV do mangá de luta de Keisuke Itagaki, que retrata com traços marcantes as lutas mortais nas arenas clandestinas e o amadurecimento de Baki. Os estudos sobre anime a citam, em comparação com a versão posterior da Netflix, como um registro de como a expressão corporal nos mangás de luta — conferindo “peso” gráfico aos músculos e aos impactos — se desenvolveu ao longo do tempo.",
+   "de": "Die erste TV-Adaption von Keisuke Itagakis Kampf-Manga, die die Todeskämpfe in der Untergrundarena und Bakis Entwicklung mit kräftigem Strich darstellt. In der Anime-Forschung wird sie im Vergleich zur späteren Netflix-Version als Beispiel dafür herangezogen, wie sich der körperliche Ausdruck in Kampf-Mangas – die Darstellung von „Gewicht“ bei Muskeln und Schlägen – im Laufe der Zeit weiterentwickelt hat.",
+   "it": "Il primo adattamento televisivo del manga di combattimenti di Keisuke Itagaki, che descrive con mano pesante gli incontri all’ultimo sangue nelle arene clandestine e la crescita di Baki. Gli studi sull’anime lo citano, mettendolo a confronto con la successiva versione di Netflix, come testimonianza di come l’espressività corporea dei manga di combattimenti — che conferisce “peso” grafico ai muscoli e agli impatti — si sia evoluta nel tempo."
+  },
+  "popularity": 16.821,
+  "rating": 7.845,
+  "providers": {}
+ },
+ {
+  "id": "w460",
+  "tmdbId": 8991,
+  "mediaType": "tv",
+  "year": 2002,
+  "era": "2000s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "東映アニメーション、Fuji Television Network、YOMIKO Advertising",
+  "director": "貝澤幸男",
+  "cast": [
+   "Junko Takeuchi",
+   "Hiroshi Kamiya",
+   "Sawa Ishige",
+   "Michael Shitanda",
+   "Kenichi Suzumura"
+  ],
+  "img": "img/w460.jpg",
+  "originalTitle": "デジモンフロンティア",
+  "title": {
+   "ja": "デジモンフロンティア",
+   "en": "Digimon Frontier",
+   "ko": "디지몬 프론티어",
+   "es": "Digimon Frontier",
+   "fr": "Digimon : Frontier",
+   "zh": "数码宝贝：无限地带",
+   "zht": "數碼寶貝04無限地帶",
+   "pt": "Digimon Frontier",
+   "de": "Digimon Frontier",
+   "it": "Digimon Frontier"
+  },
+  "overview": {
+   "ja": "日常生活に退屈していた神原拓也は、弟・信也の誕生日の日に携帯電話から謎のメールを受け取り、その指示に従い同じメールを受け取った謎の少年と共に、渋谷駅の地下へ向かいトレイルモンに乗り込む。そして同乗していた織本泉、柴山純平、氷見友樹とともに未知の世界・デジタルワールドへとたどり着く。\n\nだが到着した場所ではケルベロモンがデジコードを奪って暴れていた。その地に眠っていた炎のスピリットに選ばれ、拓也は炎の闘士・アグニモンへと進化、ケルベロモンを倒し、デジタマへ還した。\n\nそこで出会ったボコモン&ネーモンとトレイルモンに同乗した3人、そして再会した謎の少年・源輝二と共にデジタルワールドを支配するケルビモンを倒すため、拓也達の冒険が始まった。",
+   "en": "Five children receive strange messages on their cell phones that lead them to a train that takes them to the Digital World, a strange world filled with bizarre creatures called Digimon. These children have been sent there to stop an evil Digimon named Cherubimon from completely annihilating the planet of all its inhabitants. In order to accomplish this, the five children must locate their \"spirits\", which will evolve them into the Legendary Warrior Digimon. Unfortunately for them Cherubimon has ordered his servants to stop the kids from finishing the mission; eventually the children will have to fight Cherubimon's forces in order to save the planet.",
+   "ko": "디지몬 프론티어",
+   "es": "Digimon Frontier es la cuarta serie de animación basada en el mundo Digimon. Ésta narra unos acontecimientos completamente independientes de lo ocurrido en las anteriores series de Digimon. Fue la que sucedió a Digimon Tamers al finalizar.\n\nEn esta serie los niños son \"poseídos\" por los Digispirts/Espíritus Digitales con lo que los mismos Niños Elegidos pueden Digievolucionar en los Guerreros Legendarios (Digimons). Los espíritus digitales fueron creados por los antiguos guerreros y están escondidos por todo el digimundo. Se diferencian dos tipos: los Espíritus Digitales de tipo Humano y los Espíritus Digitales de tipo Bestia/Animal; los de tipo Humano permiten una Digievolución a un Digimon de forma humanoide, mientras que los de tipo Bestia/Animal permiten Digievolucionar a una forma en la que se aprecian las partes de diferentes animales.",
+   "fr": "Depuis longtemps, un groupe de dix digimon ont donné leur vie pour vaincre les forces du mal qui menaçaient le digimonde. Ces guerriers ont créé des artéfacts depuis leurs propres données, les douze esprits avant de laisser le digimonde entre les mains de trois digimon célestes. Cependant, l'un de ces trois digimon, Cherubimon, décide d'emprisonner ces compagnons afin de régner en maître. Pour remédier à cette situation, un autre digimon céleste Ophanimon invoque cinq jeunes enfants élus du monde réel grâce aux Trailmon (digimon à l'apparence de trains hybrides). Dans le digimonde, ces cinq élus trouvent deux esprits, chacun pour se transformer en guerriers digimon. Cependant, tandis qu'ils trouvent leurs esprits respectifs, les cinq élus sont pris en chasse par plusieurs digimon, sbires de Cherubimon.",
+   "zh": "很久以前，数码世界中人型，兽型数码兽发生冲突，战争不断。光明兽平息了这场战争，成为数码世界的统治者。后来他变得专制，不断地虐待其他数码兽，被古代十斗士封印在黑暗区域，封印光明兽后，古代十斗士留下斗士之魂，交付给三大天使掌管，此后数码世界在三大天使的统治下得到和平。\n\n光明兽用邪气感染了基路比兽，并且很多数码兽被基路比兽感染而变得残暴，不断吞食数码世界数据。基路比兽将自己拥有的五个斗士之魂，做出了五位邪恶斗士神圣天女兽向现实世界求 救，有些接到电话的孩子们进了数码世界。",
+   "zht": "很久以前，數碼世界中的人型和獸型數碼獸發生了嚴重衝突，光明獸調停了這次衝突並成為數碼世界的統治者，後來他變得殘暴，不斷虐待他的子民，這時出現了傳說中的十鬥士，打敗並封印了光明獸。然而，十鬥士消失了並化為鬥士精神，受三大天使掌管。此後數碼世界在三大天使的管治下得到和平。[5]\n\n可是有一天，數碼世界出現了新的黑暗勢力，三大天使之一的智天使獸（基路比獸）受光明獸邪氣所感染，很多數碼獸被智天使獸傳染而變得殘暴，不斷吞食數碼世界的數據。數碼世界有十個鬥士精神，歸於三大天使的熾天使獸（究極天使獸）、座天使獸（神聖天女獸）和智天使獸，作為三大天使擁有了十個鬥士精神（炎、光、冰、雷、風、土、水、木、鋼和暗），後五個鬥士精神變成了邪惡鬥士、並四處破壞；現實世界有許多孩子們收到了來自數碼世界的求救訊息、踏入數碼世界……",
+   "pt": "No mundo ameaçado do Digimundo, após o desequilíbrio causado pela rebelião de Cherubimon, um grupo de crianças humanas é agraciado com o poder dos Guerreiros Lendários. Transformando-se em Digimon, eles embarcam em uma épica jornada de batalhas e aventuras para restaurar a harmonia e salvar ambos os mundos da iminente destruição.",
+   "de": "Takuya, Kouji, Izumi, Junpei, Tomoki und Kouichi sind die neuen Helden von Digimon. Eines Tages, Takuya schwerst gelangweilt, bekam er eine SMS auf sein Handy, wie die anderen: Er solle zum Bahnhof kommen und in einen bestimmten Zug steigen.  Takuya folgte den Anweisungen. Als er im Zug war, sah er auch noch drei andere Kinder: Izumi, Junpei und Tomoki. Tomoki wollte eigentlich nicht mitfahren, wurde aber von älteren Kindern in den Zug gestoßen. Er weinte und wollte wieder zurück.  Als die Kinder eine Zeit lang im Zug saßen, bemerkten sie, dass der Zug ein Digimon war. Dieses schmiss die 4 Freunde raus, und erklärte ihnen, dass sie sich jetzt in der Digiwelt befinden. Doch gleich als den Kindern klar wurde, dass sie sich in einer anderen Welt befanden, wurden sie schon vom ersten Digimon angegriffen. Takuya digitierte zu Agunimon und besiegte es …",
+   "it": "Dopo aver ricevuto strani messaggi telefonici che li interrogavano sul loro desiderio di cambiare la propria vita, cinque ragazzi, Takuya Kanbara, Koji Minamoto, JP Shibayama, Zoe Ayamoto e Tommy Hiyomi, decidono di seguire le indicazioni che vengono loro date e di prendere un treno per quello che scopriranno essere un mondo digitale: Digiworld.\n\nUna volta lì, incontreranno due Digimon pacifici, Bokomon e Neemon, che fungeranno per loro da guide in quel mondo sconosciuto. I due Digimon spiegheranno ai Digiprescelti che il mondo digitale è in pericolo e che toccherà a loro, eredi dei Leggendari Guerrieri, salvarlo. I cinque dovranno lottare contro un Digimon malvagio, Kerpymon, e gli altri cinque Leggendari Guerrieri, suoi emissari, e sconfiggerli prima che riescano a dominare il mondo."
+  },
+  "view": {
+   "ja": "子供たち自身がデジモンに変身する大胆な設定で、シリーズの「相棒」関係を根底から組み替えた作品。アニメ学では、長期シリーズが核となる関係性をあえて壊して新陳代謝を図る手法の作例として、また変身ヒーローの文法とモンスター育成の文法の交差として論じられる。",
+   "en": "A bold entry in which the children themselves transform into Digimon, rebuilding the series' core 'partner' relationship from the ground up. Anime studies discusses it as a case of a long series deliberately breaking its central relationship to renew itself — and as a crossing of transforming-hero grammar with monster-raising grammar.",
+   "ko": "아이들 스스로가 디지몬으로 변신한다는 대담한 설정으로, 시리즈의 ‘파트너’ 관계를 근본적으로 재구성한 작품이다. 애니메이션 연구에서는 장기 시리즈의 핵심이 되는 관계성을 과감히 깨뜨려 새로운 활력을 불어넣는 기법의 사례로, 또한 변신 히어로의 문법과 몬스터 육성 문법의 교차점으로 논의된다.",
+   "es": "Una propuesta audaz en la que los propios niños se transforman en Digimon, reconstruyendo desde cero la relación fundamental de «compañerismo» de la serie. Los estudios sobre anime la analizan como un caso en el que una serie de larga trayectoria rompe deliberadamente su relación central para renovarse, y como una fusión entre la narrativa del héroe transformable y la narrativa de la cría de monstruos.",
+   "fr": "Une initiative audacieuse dans laquelle les enfants se transforment eux-mêmes en Digimon, redéfinissant ainsi de fond en comble la relation de « partenariat » qui est au cœur de la série. Les études sur l'anime y voient l'exemple d'une longue série qui rompt délibérément avec sa relation centrale pour se renouveler — ainsi qu'un croisement entre les codes du héros transformable et ceux de l'élevage de monstres.",
+   "zh": "这部作品以孩子们自己变身为数码兽这一大胆设定，从根本上重构了该系列中“搭档”关系。在动画研究领域，它既被视为长期系列作品通过刻意打破核心关系来实现新陈代谢的手法范例，也被视为变身英雄叙事模式与怪兽养成叙事模式的交汇点。",
+   "zht": "這部作品以「孩子們自己變身為數碼寶貝」的大膽設定，從根本上重塑了該系列中「夥伴」關係。在動畫研究領域中，它既被視為長期系列刻意打破核心關係以促進新陳代謝的手法範例，也被視為變身英雄敘事法則與怪獸培育敘事法則交匯的典範。",
+   "pt": "Uma abordagem ousada, na qual as próprias crianças se transformam em Digimon, reconstruindo do zero a relação central de “parceria” da série. Os estudos sobre anime abordam isso como um caso em que uma série de longa duração rompe deliberadamente com sua relação central para se renovar — e como uma fusão entre a narrativa do herói que se transforma e a narrativa da criação de monstros.",
+   "de": "Ein mutiger Ansatz, bei dem sich die Kinder selbst in Digimon verwandeln und so die zentrale „Partner“-Beziehung der Serie von Grund auf neu gestalten. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie eine langjährige Serie bewusst ihre zentrale Beziehung aufbricht, um sich neu zu erfinden – und als Verschmelzung der Erzählstruktur des sich verwandelnden Helden mit der Erzählstruktur der Monsterzucht.",
+   "it": "Un'opera audace in cui sono proprio i bambini a trasformarsi in Digimon, ricostruendo da zero il rapporto fondamentale di “partenariato” che è alla base della serie. Gli studi sull’anime la analizzano come un caso in cui una serie di lunga durata rompe deliberatamente il proprio rapporto centrale per rinnovarsi — e come un incrocio tra la logica dell’eroe che si trasforma e quella dell’allevamento dei mostri."
+  },
+  "popularity": 15.403,
+  "rating": 8.0,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Aniverse Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w461",
+  "tmdbId": 15370,
+  "mediaType": "movie",
+  "year": 2002,
+  "era": "2000s",
+  "genres": [
+   "Adventure",
+   "Fantasy",
+   "Animation",
+   "Drama",
+   "Family"
+  ],
+  "studio": "スタジオジブリ、Mitsubishi、Nippon Television Network Corporation、TOHO、Tokuma Shoten、Hakuhodo",
+  "director": "森田宏幸",
+  "cast": [
+   "Chizuru Ikewaki",
+   "Yoshihiko Hakamada",
+   "Aki Maeda",
+   "Takayuki Yamada",
+   "Hitomi Sato"
+  ],
+  "img": "img/w461.jpg",
+  "originalTitle": "猫の恩返し",
+  "title": {
+   "ja": "猫の恩返し",
+   "en": "The Cat Returns",
+   "ko": "고양이의 보은",
+   "es": "Haru en el reino de los gatos",
+   "fr": "Le Royaume des chats",
+   "zh": "猫的报恩",
+   "zht": "貓的報恩",
+   "pt": "O Reino dos Gatos",
+   "de": "Das Königreich der Katzen",
+   "it": "La ricompensa del gatto"
+  },
+  "overview": {
+   "ja": "女子高生のハルは、車にひかれそうになっていた猫の国の王子ルーンを助けたことから、その恩返しとして猫の国に招待される。気楽な猫の世界にすっかり魅了され、「このまま猫になるのもいいかも」と思ったハルは、ルーンの妃候補にされ、猫の姿に変化させられてしまう。このままでは人間の世界に戻れないとあわてたハルは、猫の男爵バロンの助けを借り、元の姿に戻るため奮闘する。",
+   "en": "Young Haru rescues a cat from being run over, but soon learns it's no ordinary feline; it happens to be the Prince of the Cats.",
+   "ko": "17살의 평범한 여고생 하루는 매일 따분하기만 하고 즐거운 일이 하나도 없다. 어느 날 우연히 트럭에 치일 뻔한 고양이를 구해주면서부터 그녀의 일상은 변화를 맞는다. 하루가 구해준 고양이가 고양이 왕국의 룬 왕자라는 것. 그날 밤 하루의 집에 찾아온 고양이 떼는 자신들의 왕자를 구해준 보답으로 룬 왕자와 결혼해달라는 요청과 함께 앞으로는 행복한 일들만 일어날 것이라는 이상한 말을 남긴 채 사라진다. 얼마 후 고양이 왕국으로 초대된 하루는 고민 바쁜 일도 없이 즐거운 일만 고양이 왕국에 점차 매료되지만, 고양이 왕국의 대왕이 하루를 며느리 감으로 생각하고 룬 왕자와 결혼시키겠다고 하자 고민에 빠지는데...",
+   "es": "Esta es la historia de Haru, una joven cuya suerte cambiará un día al volver del instituto, cuando salvará a un gato de ser atropellado por un camión. Pero no es un gato común, es Lune, el Príncipe del Reino de los Gatos. En recompensa por su acción, Haru será invitada a pasar un tiempo en el Reino de los Gatos, aunque no es lo que ella esperaba....",
+   "fr": "Haru est une jeune lycéenne de 17 ans pleine de doutes qui ne trouve pas sa place au milieu des autres. Sa vie bascule le jour où, sur le chemin du retour du lycée avec sa meilleure amie Hiromi, elle sauve la vie d'un chat qui manque d'être écrasé par un camion. Mais il ne s'agit pas de n'importe quel chat, car celui-ci parle et se présente comme Loon, le prince du Royaume des chats...",
+   "zh": "高中生小春这天因为贪睡而迟到了。正当她为了避免出丑而准备翘课时，眼看一只猫就要被车撞上了，小春眼疾手快，用好友的球拍救了这只猫。晚上，小春家门口来了一大群猫，惊讶的小春这时才得知她白天救的是猫国的王子。隔天早上，怪事发生了。小春的鞋箱里塞满了猫们送来的礼物，猫王这时出现了，他邀请小春到猫国旅游和成为自己儿子的王妃，稀里糊涂的小春答应了。忽然小春听闻一把声音叫她去找猫事务所，街上小春遇到了猫事务所的男爵猫。男爵猫告诉小春如果她和猫王子成亲将会永远留在猫国。为了帮小春解除婚约，男爵猫前往面见猫王，临行前叮嘱小春要小心。岂料男爵刚走，一大群猫就蜂拥进了事务所，将小春带到猫国……",
+   "zht": "人類與貓族的偶然相遇，少女小春展開謎樣的貓國之旅。 17歲高中女生小春在一次上學途中，救了差點被卡車撞到的貓，想不到竟成了貓國王子的救命恩人，更被邀請到貓國作客。小春糊裡糊塗的開始貓國之旅，一路上遇到許多奇貓怪事，貓國國王甚至向小春提親，請她下嫁王子做王妃。漸漸覺得當貓也不錯的小春，會留在貓國還是回到現實世界？",
+   "pt": "Essa é a história de Haru, uma garota muito preguiçosa e que todos os dias chega atrasada na escola. Um belo dia, voltando para casa, salva um misterioso gato de ser atropelado. Na mesma noite a menina recebe a visita do Rei dos Gatos, que a convida para conhecer seu reino, um lugar mágico, diferente de tudo, onde os bichos falam e se comportam como gente.",
+   "de": "Die naive, etwas ungeschickte 17-jährige Haru rettet auf ihrem Schulweg eine Katze vor einem nahenden Lastwagen. Zu ihrer Verwunderung stellt die Katze sich darauf auf ihre Hinterbeine und spricht ihrer Retterin ihren Dank aus, bevor sie verschwindet. In der darauffolgenden Nacht erhält Haru zudem hohen Besuch. Der Katzenkönig höchstpersönlich ist mit seinem Gefolge gekommen, um der verblüfften Schülerin zu verkünden, dass ihr auf Grund der Rettung seines Sohnes Prinz Lune die große Ehre zuteil werde, eben jenen Thronfolger zu ehelichen. Am nächsten Morgen tut das Mädchen noch alles als sonderbaren Traum ab, doch schnell muss sie einsehen, dass sie wohl schon bald als Katzenbraut vor den Altar geführt werden wird.",
+   "it": "Haru è una ragazza molto sbadata, lenta, la cui vita scolastica scorre senza alcun scotimento e che quindi la lascia sempre relativamente insoddisfatta. Non ha un ragazzo, ha pochi amici, a casa fa poco e nulla, ma è dotata di un altruismo fuori del comune. La sua vita cambia quando salva un gatto da una morte certa (acciaccato da un TIR) e questo lo ringrazia garbatamente proferendogli parole di elogio. inutile dire che la ragazza rimanga basita, ma ancor più basita rimane la sera quando riceve una ambasciata dal re dei gatti in persona che la invita al suo regno a vsisitarlo per ringraziarla di aver salvato il suo unico figlio nonchè erede al trono. Il giorno seguente dopo aver subito delle situazioni a dir poco particolari, viene eletta dai lacché del re come promessa sposa e trascinata nel regno."
+  },
+  "view": {
+   "ja": "『耳をすませば』の脇役だった猫の男爵バロンを主役に据えた、スタジオジブリのスピンオフ的作品。森田宏幸監督の軽やかな冒険譚として、ジブリ作品としては異例の「続編・外伝」の位置にある。アニメ学では、国民的スタジオの作品群の中で、キャラクターの再利用と物語世界の拡張がどう行われたかを示す作例とされる。",
+   "en": "A Studio Ghibli spin-off elevating Baron, the cat figurine who appeared in Whisper of the Heart, to protagonist. As Hiroyuki Morita's light adventure, it occupies the unusual position of a sequel/side story within Ghibli's catalogue. Anime studies treats it as a case of how character reuse and world expansion worked inside a national studio's body of work.",
+   "ko": "『귀를 기울이면』의 조연이었던 고양이 남작 바론을 주인공으로 내세운 스튜디오 지브리의 스핀오프 작품이다. 모리타 히로유키 감독의 경쾌한 모험담으로, 지브리 작품 중에서는 이례적으로 ‘속편·외전’의 위치를 차지하고 있다. 애니메이션학에서는 국민적 스튜디오의 작품군 속에서 캐릭터의 재사용과 이야기 세계의 확장이 어떻게 이루어졌는지를 보여주는 사례로 꼽힌다.",
+   "es": "Una historia derivada de Studio Ghibli que convierte a Baron, la figurita de gato que aparecía en «Susurros del corazón», en protagonista. Al tratarse de una aventura ligera de Hiroyuki Morita, ocupa la inusual posición de secuela o historia paralela dentro del catálogo de Ghibli. Los estudios sobre el anime la consideran un ejemplo de cómo funcionaron la reutilización de personajes y la ampliación del universo dentro de la obra de un estudio nacional.",
+   "fr": "Une série dérivée du Studio Ghibli qui met en avant Baron, la figurine de chat apparue dans *Le Murmure du cœur*, en lui conférant le rôle de protagoniste. Cette aventure légère signée Hiroyuki Morita occupe une place atypique dans le catalogue du Studio Ghibli, à mi-chemin entre la suite et l’histoire parallèle. Les études sur l’animation la considèrent comme un exemple illustrant comment la réutilisation des personnages et l’élargissement de l’univers ont été mis en œuvre au sein de l’œuvre d’un studio national.",
+   "zh": "这是一部以《侧耳倾听》中的配角——猫男爵巴隆为主角的吉卜力工作室衍生作品。作为森田宏幸导演执导的一部轻松愉快的冒险故事，该片在吉卜力作品中占据了“续集·外传”这一不同寻常的定位。在动画学领域，该片被视为一个典型案例，展示了这家国民级动画工作室如何在其作品群中实现角色再利用与故事世界的拓展。",
+   "zht": "這部吉卜力工作室的衍生作品，將《心之谷》中的配角——貓男爵巴隆——推上了主角位置。作為森田宏幸導演執導的一部輕快冒險故事，本片在吉卜力作品中佔據了罕見的「續集・外傳」定位。在動畫學領域中，本片被視為一個典範案例，展現了這家國民級工作室如何在其作品群中進行角色再利用與故事世界的擴展。",
+   "pt": "Um spin-off do Studio Ghibli que eleva Baron, a estatueta de gato que apareceu em “O Sussurro do Coração”, à condição de protagonista. Por se tratar de uma aventura leve de Hiroyuki Morita, a obra ocupa a posição incomum de sequência/história paralela dentro do catálogo do Ghibli. Os estudos sobre anime a consideram um exemplo de como a reutilização de personagens e a expansão do universo funcionaram na obra de um estúdio nacional.",
+   "de": "Ein Spin-off von Studio Ghibli, in dem Baron, die Katzenfigur aus „Whisper of the Heart“, zur Hauptfigur erhoben wird. Als leichtes Abenteuer von Hiroyuki Morita nimmt der Film innerhalb des Ghibli-Katalogs die ungewöhnliche Position einer Fortsetzung bzw. Nebengeschichte ein. In der Anime-Forschung wird er als Beispiel dafür herangezogen, wie die Wiederverwendung von Figuren und die Erweiterung des Universums im Gesamtwerk eines nationalen Studios funktionierten.",
+   "it": "Uno spin-off dello Studio Ghibli che vede come protagonista Baron, la statuetta di gatto apparsa in *Il sussurro del cuore*. Essendo un’avventura leggera firmata da Hiroyuki Morita, occupa la posizione insolita di sequel/storia parallela all’interno del catalogo dello Studio Ghibli. Gli studi sull’anime lo considerano un esempio di come il riutilizzo dei personaggi e l’espansione dell’universo narrativo abbiano funzionato all’interno dell’opera di uno studio nazionale."
+  },
+  "popularity": 6.883,
+  "rating": 7.147,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "YouTube",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "TriArt Play"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w462",
+  "tmdbId": 20111,
+  "mediaType": "tv",
+  "year": 2002,
+  "era": "2000s",
+  "genres": [
+   "Action & Adventure",
+   "Animation",
+   "Sci-Fi & Fantasy",
+   "War & Politics"
+  ],
+  "studio": "SUNRISE、MBS",
+  "director": "",
+  "cast": [
+   "Kenichi Suzumura",
+   "Maaya Sakamoto",
+   "Toshihiko Seki",
+   "Fumiko Orikasa",
+   "Mami Koyama"
+  ],
+  "img": "img/w462.jpg",
+  "originalTitle": "機動戦士ガンダムSEED",
+  "title": {
+   "ja": "機動戦士ガンダムSEED",
+   "en": "Mobile Suit Gundam SEED",
+   "ko": "기동전사 건담 SEED",
+   "es": "Mobile Suit Gundam SEED",
+   "fr": "Mobile Suit Gundam SEED",
+   "zh": "机动战士高达SEED",
+   "zht": "機動戰士鋼彈SEED",
+   "pt": "Mobile Suit Gundam SEED",
+   "de": "Mobile Suit Gundam SEED",
+   "it": "Mobile Suit Gundam SEED"
+  },
+  "overview": {
+   "ja": "C.E.71、工学を専攻するコーディネイターの少年キラ・ヤマトはナチュラルの友人達に囲まれ、中立国オーブの資源衛星ヘリオポリスで平和に暮らしていた。\n\nしかし中立のはずのヘリオポリスでは地球連合軍による新型MSの開発が秘密裏に行われており、その情報を掴んだプラントの国軍・ザフトによりヘリオポリスは強襲を受ける。\n\n悲鳴と兵士や技術者たちの血が飛び交う中を逃げ惑い、思いがけずMS工場に辿り着いたキラは、ザフトの軍人となり新型MS強奪の命を受けたかつての親友アスラン・ザラと再会する。",
+   "en": "Cosmic Era 71. Mankind has developed into two subspecies: Naturals, who reside on Earth, and Coordinators, genetically enhanced humans capable of withstanding the rigors of space who inhabit orbital colonies known as PLANTs. The story revolves around a young Coordinator named Kira Yamato, who becomes involved in the war between the two races after a neutral space colony secretly developing mobile suits for the Earth Alliance is attacked by the PLANTs' military force, ZAFT.",
+   "ko": "C.E (Cosmic Era) 70년. 중립자원위성 헬리오폴리스에서 평화로운 나날을 보내던 키라. 하지만 그곳에서는 지구군 비밀 병기인 ‘G’ 가 만들어지고 있었다. 이것을 눈치챈 자프트군이 ‘G’를 노리고 공격해오고, 키라는 공장으로 피신한다. 그리고 그곳에서 우연히 Z.A.F.T(자프트)군의 파일럿이 된 옛 친구, 아스란을 만나면서 새로운 갈등이 전개된다.\n\n가공의 시대인 코즈믹 이라(Cosmic Era, C.E) 70년대에 일어난 내츄럴(자연 인류)을 대표하는 지구연합군(O.M.N.I.Enforcer)과 코디네이터(유전자 조작을 통한 신인류)를 대표하는 자유조약 황도동맹(Zodiac Alliance of Freedom Treaty, Z.A.F.T)간의 전쟁을 배경으로 소년, 소녀들이 전쟁에 휘말려 들어가는 모습을 그리고 있다.",
+   "es": "En el año 70 de la era cósmica, la colonia espacial de Junius 7 es destruida por un ataque nuclear. Es así como empieza la guerra entre ZAFT (Zodiac Alliance for Fredom Treaty) un ejercito compuesto por los habitantes de las colonias, conocidos como coordinadores, humanos mejorados genéticamente, siendo más fuertes e inteligentes; y la alianza terrestre. Un año después los naturales, humanos sin modificaciones genéticas, inician la creación de Mobile Suits capaces de vencer a los Mobiles Suits de ZAFT, sin embargo son descubiertos. Kira un joven coordinador que vive en una colonia espacial de la nación neutral de ORB, vive la invasión y destrucción de su hogar por parte de ZAFT y descubriendo que su mejor amigo de la infancia, Athrun, se convirtió en un soldado de ZAFT. Kira decide proteger a sus amigos piloteando el Gundam, sin embargo eso significaría una cosa: tendrá que pelear contra los coordinadores, entre los cuales se encuentra Athrun.",
+   "fr": "Ère cosmique 70. La tragédie de la St-Valentin sanglante transforme les tensions qui existent entre la Terre et les PLANT en une guerre totale. Alors que tous prévoyaient une victoire de l’Alliance Terrienne, numériquement supérieure, les faits allaient démontrer le contraire. Onze mois ont passé depuis que le conflit s’est enlisé dans le statu quo. Kira, un jeune Coordinateur, vit et étudie avec ses amis Naturels sur Héliopolis. Leur quotidien sera chamboulé lorsque ZAFT attaquera la colonie censée être neutre…",
+   "zh": "在人工卫星生活的新人类“COORDINATOR”，在认知世间开始了数十年后…C.E.70.02.11…地球联合与Z.A.F.T.因为经济的摩擦而引起对立，正处于胶着状态，两者试图循外交手段来解决纠纷，但种种问题把两方塞在岔道中，最后终于宣布开战。两派的战与和在所谓的“血染情人节”事件后变成了彻底的战争，情人节期间，人类利用核弹攻击了新人类的卫星，造成大量伤亡。两方势力的全面开战直接导致了一些事件的发生，比如将第三方中立势力拖入战斗，也把一些少年卷入战争的旋涡。基拉·大和是一名的工业大学学生，曾与新人类势力的最高权利人士萨拉议长的儿子阿斯兰是非常要好的朋友，阿斯兰回国后，基拉过着平静的日子。一直到有一天与一帮朋友去学校，却碰到ZAFT军来这里抢夺高达，基拉便因此得以进入高达内部开始驾驶高达，并与自己儿时的好朋友阿斯兰作战。",
+   "zht": "本作首次將鋼彈系列的舞台放到了名為「宇宙紀元」的世界中，在這個時空下，人類分為在地球土生土長的「自然人」以及被稱為「調整者」的基因改造人類。故事劇情的主要矛盾衝突由自然人對調整者的能力的嫉妒和憎惡派生，進而產生仇恨，最終幾乎所有調整者都移民到了外太空，在由他們自己設計名為P.L.A.N.T的巨大軌道空間殖民地內，自號為「P.L.A.N.T」並過著田園詩般的生活。但是地球和P.L.A.N.T之間最終還是爆發了戰爭。",
+   "pt": "A série se passa na \"Cosmic Era\" (Era Cósmica) e inicia a saga nesta era do universo Gundam. Tudo começa com a guerra de Bloody Valentine entre a Terra e as colônias. De um lado estava a Aliança Terrestre e do outro ZAFT representando, respectivamente, Terra e PLANT (colônias). Nesta era, a humanidade está dividida entre Naturais, humanos sem qualquer manipulação genética e os Coordinators, humanos alterados geneticamente para alcançar patamares mais altos de desempenho. O ódio entre alguns representantes de ambas as nações é enorme e, assim, uma nova guerra acontece.",
+   "de": "Wir schreiben Cosmic Era (C.E.) 70 ...\n\n„Die Spannungen zwischen der Erdenallianz und den ZAFT-Mächten, die durch die 'Bloody Valentine'-Tragödie entstanden waren, sind in einen offenen Krieg ausgeartet. Die mobilen Einheiten und Panzer der Erdenallianz wurden mobilisiert ... ein Mobile Suit nach dem anderen wird zerstört ...“\n\n„Es schien schon sicher, dass die Erdenallianz mit ihren überlegenen Streitkräften siegen würde. Doch diese anfängliche Vermutung erwies sich als falsch. Beinahe elf Monate sind seit dem Ausbruch des Konflikts vergangen und es ist kein Ende in Sicht ...“",
+   "it": "C.E. (Cosmic Era) 70.02.11\n\nLo scontro tra l'Alleanza Terrestre (Naturals) e Zaft (Coordinators), originata da contrasti economici, ha raggiunto una situazione critica. Infine, i due contendenti hanno optato per l'ultima risorsa della diplomazia: in altre parole, la guerra. La nostra storia inizia circa un anno dopo.\n\nHeliopolis, un satellite appartenente ad una nazione neutrale, viene improvvisamente attaccato dai Mobile Suit dell'esercito di Zaft. L'obiettivo è distruggere i nuovi Mobile Suit \"Gundam\" dell'Alleanza Terrestre, costruiti in totale segretezza. Il raid ha successo, e Zaft cattura quattro Gundam. Kira Yamato, studente in un college industriale, viene coinvolto nel conflitto quando ritrova il suo vecchio amico Aslan Zara. Tragicamente, Kira scopre che il suo compagno Aslan e gli altri Coordinators sono diventati suoi nemici. Per amor di patriottismo, Kira decide di sconfiggere Aslan. Uno contro quattro... la battaglia dei Gundam inizia!"
+  },
+  "view": {
+   "ja": "21世紀のガンダム人気を決定づけた作品で、戦争を「対立する少年たち」の視点で描き直し、女性層を含む幅広い視聴者を獲得した。アニメ学では、携帯電話やインターネットと連動したメディア展開の本格化と、キャラクター人気が作品の持続力を左右するようになった時代の転換点として評価される。",
+   "en": "The series that decided Gundam's popularity in the twenty-first century, re-telling war through boys on opposing sides and winning a broad audience including many women. Anime studies values it as a turning point: media tie-ins with mobile phones and the internet in earnest, and an era in which character popularity came to govern a work's staying power.",
+   "ko": "21세기 건담의 인기를 확고히 한 작품으로, 전쟁을 ‘대립하는 소년들’의 시점에서 재해석하여 여성층을 포함한 폭넓은 시청자를 확보했다. 애니메이션학에서는 휴대전화와 인터넷과 연계된 미디어 전개가 본격화되고, 캐릭터 인기가 작품의 지속력을 좌우하게 된 시대의 전환점으로 평가된다.",
+   "es": "La serie que consolidó la popularidad de Gundam en el siglo XXI, al retratar la guerra a través de unos chicos de bandos opuestos y conquistar a un amplio público, entre el que se encontraban muchas mujeres. Los estudios sobre el anime la consideran un punto de inflexión: el inicio de las colaboraciones con los medios de comunicación, como los teléfonos móviles e Internet, y el comienzo de una era en la que la popularidad de los personajes pasó a determinar la perdurabilidad de una obra.",
+   "fr": "Cette série, qui a scellé la popularité de Gundam au XXIe siècle, revisite le thème de la guerre à travers le regard d’adolescents appartenant à des camps opposés et a conquis un large public, notamment de nombreuses femmes. Les spécialistes de l’animation la considèrent comme un tournant : elle a marqué le début d’une véritable intégration des médias, notamment des téléphones portables et d’Internet, et l’avènement d’une ère où la popularité des personnages est devenue le facteur déterminant de la longévité d’une œuvre.",
+   "zh": "这部作品奠定了21世纪《高达》的人气基础，它从“相互对立的少年们”的视角重新诠释了战争，赢得了包括女性观众在内的广泛受众。在动漫研究领域，该作品被视为一个转折点：标志着与手机及互联网联动的媒体推广正式步入正轨，同时也标志着角色人气开始左右作品生命力的时代。",
+   "zht": "這部作品奠定了21世紀《鋼彈》的人氣基礎，透過「相互對立的少年們」的視角重新詮釋戰爭，成功吸引包括女性觀眾在內的廣泛觀眾群。在動畫學領域中，本作被視為一個轉捩點：此時，與手機及網路連動的媒體推廣已臻成熟，且角色人氣開始成為決定作品持久力的關鍵因素。",
+   "pt": "A série que consolidou a popularidade de Gundam no século XXI, retratando a guerra por meio de meninos de lados opostos e conquistando um público amplo, incluindo muitas mulheres. Os estudos sobre anime a consideram um ponto de inflexão: o início das parcerias com a mídia, envolvendo celulares e a internet, e uma era em que a popularidade dos personagens passou a determinar a longevidade de uma obra.",
+   "de": "Die Serie, die den Erfolg von Gundam im 21. Jahrhundert begründete, schilderte den Krieg aus der Perspektive von Jungen auf gegnerischen Seiten und erreichte damit ein breites Publikum, darunter auch viele Frauen. In der Anime-Forschung gilt sie als Wendepunkt: Es begann die ernsthafte Verknüpfung mit anderen Medien wie Mobiltelefonen und dem Internet, und es brach eine Ära an, in der die Beliebtheit der Figuren maßgeblich über die Langlebigkeit eines Werks entschied.",
+   "it": "La serie che ha determinato la popolarità di Gundam nel XXI secolo, raccontando la guerra attraverso le vicende di ragazzi schierati su fronti opposti e conquistando un vasto pubblico, tra cui molte donne. Gli studi sull’anime la considerano un punto di svolta: l’inizio di una vera e propria integrazione con i media, in particolare i telefoni cellulari e Internet, e l’avvento di un’era in cui la popolarità dei personaggi è diventata determinante per la longevità di un’opera."
+  },
+  "popularity": 36.962,
+  "rating": 7.6,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w463",
+  "tmdbId": 12050,
+  "mediaType": "tv",
+  "year": 2003,
+  "era": "2000s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy",
+   "Family",
+   "Comedy",
+   "Kids"
+  ],
+  "studio": "手塚プロダクション、dentsu、Sony Pictures、Fuji Television Network",
+  "director": "小中和哉",
+  "cast": [
+   "Makoto Tsumura",
+   "Miki Maruyama",
+   "Hisashi Katsuta",
+   "Shin'ya Ohwada",
+   "Kazuo Kumakura"
+  ],
+  "img": "img/w463.jpg",
+  "originalTitle": "ASTROBOY 鉄腕アトム",
+  "title": {
+   "ja": "ASTROBOY 鉄腕アトム",
+   "en": "Astro Boy",
+   "ko": "ASTRO BOY 철완 아톰",
+   "es": "Astroboy",
+   "fr": "Astro Boy",
+   "zh": "自动机器人·铁臂阿童木",
+   "zht": "自動機器人·原子小金剛",
+   "pt": "Astro Boy",
+   "de": "Astro Boy",
+   "it": "Astro Boy"
+  },
+  "overview": {
+   "ja": "世界では様々なロボットが開発され、人間の手足となって活躍していました。しかしそれらは命令のままに動くただの機械でしかありませんでした。そんな中でアトムは世界初の心を持つロボットとして誕生しました。\n\n心を持つロボットの存在は、人間達の間に波紋を広げます。憧れるもの、恐れるもの、中には、「心を持つロボットを排除しろ!」と声高々に叫ぶものまで…。そんな中でアトムは、素晴らしい能力を使って、人々を危機から救うために活躍していきます。人間と同じように、学校に通いはじめたアトムには、仲良しの友達もたくさん出来ます。心を持つロボット、アトムの存在は、徐々に人々に間に受け入れられていくかにみえました。\n\nロボットに反対する人々の策略のために、ロボットは時に信用を失い、人間から迫害を受ける事も…。そんな中で、不当な扱いを受けるロボットを救うために、人間と敵対し、ロボットだけの国を作ろうとするロボットも現れます。\n\nまた、元科学省長官天馬博士は、人間に敵対するロボットを作り、アトムに挑戦状を叩きつけて来ます。天馬博士はなぜ執拗にアトムを試そうとするのか? その理由を探るうち、アトムは天馬博士に関わる自分の出生の秘密を知ってしまいます。",
+   "en": "Astro is a robotic boy created by Dr. Tenma to replace his late son. When Tenma destroys his laboratory and shuts down Astro, the Ministry of Science revives him and tries to give him a normal life as a 6th-grade student who occasionally helps keep renegade robots from causing harm.",
+   "ko": "인간과 로봇이 공존하는 21세기의 미래를 무대로 소년 로봇 아톰의 활약상을 그린 애니메이션이다.",
+   "es": "Astro es un niño robótico creado por el doctor Tenma para sustituir a su difunto hijo. Cuando Tenma destruye su laboratorio y apaga a Astro, el Ministerio de Ciencia lo revive e intenta proporcionarle una vida normal como alumno de 6.º de primaria que, de vez en cuando, ayuda a evitar que los robots rebeldes causen daños.",
+   "fr": "Astro Boy, petit robot aux pouvoirs extraordinaires créé par le docteur Tenma se bat pour défendre l'humanité, la justice... et sa petite soeur Ulan. Justicier au grand coeur, toujours là quand il faut, Astro Boy protège aussi bien les hommes que les androïdes...",
+   "zh": "富士电视台在2003年第三次重绘本劇《铁臂阿童木》，由手塚制作公司(手塚プロダクション)制作，命名为《自动机器人‧铁臂阿童木》（《アストロボーイ‧鉄腕アトム》），日本在2003年4月6日開播，至2004年3月28日止，第三版播出了50集。香港的無綫電視翡翠台從2004年初開始播放第三版。中國中央電視台於2004年12月28日至2005年2月13日期間在其中國中央電視台少兒頻道播出了49集。",
+   "zht": "根據手塚治虫在漫畫中的設定，原子小金剛的生日在2003年4月7日。所以，在2003年4月，富士電視開始播放第三度重製的電視動畫《自動機器人·原子小金剛》 。",
+   "pt": "Astro é um garoto robô criado pelo Dr. Tenma para substituir seu filho falecido. Após ser abandonado por seu criador, ele é reativado pelo Ministério da Ciência e tenta viver como um estudante normal, enquanto usa seus poderes para proteger as pessoas de robôs fora de controle.",
+   "de": "Astro Boy erzählt die Geschichte eines jungen Roboterjungen namens Astro, der dem verstorbenen Sohn des Forschers Dr. Tenma nachempfunden ist. Ursprünglich sollte seine Existenz geheim bleiben, doch der atomgetriebene Roboter entwickelt sich zu einem widerwilligen Superhelden, der für Gerechtigkeit und Frieden – sowohl für Menschen als auch für Roboter – kämpft.",
+   "it": "Astro è un ragazzo robot creato dal Dr. Tenma per sostituire il suo defunto figlio. Quando Tenma distrugge il suo laboratorio e chiude Astro, il Ministero della Scienza lo riporta in vita e cerca di dargli una vita normale come studente di prima media che occasionalmente aiuta a impedire ai robot rinnegati di fare del male."
+  },
+  "view": {
+   "ja": "手塚治虫の没後、21世紀に制作された『鉄腕アトム』の本格リメイク。3DCGと手描きの融合や、ロボットと人間の共生という原点の主題を現代の技術環境で描き直した。アニメ学では、国民的古典が世代ごとにどう再生産されるか、そして原作の「心」の主題が技術の時代ごとにどう翻訳されるかを示す作例とされる。",
+   "en": "A full-scale Astro Boy remake made in the twenty-first century, after Osamu Tezuka's death. Blending 3DCG with hand-drawn animation, it re-told the founding theme of human–robot coexistence for a new technological environment. Anime studies treats it as a case of how a national classic is reproduced for each generation, and how its theme of the 'heart' is translated for each technological era.",
+   "ko": "데즈카 오사무의 사후, 21세기에 제작된 『철완 아톰』의 본격적인 리메이크 작품이다. 3DCG와 수작업의 융합, 그리고 로봇과 인간의 공생이라는 원점의 주제를 현대 기술 환경에서 재해석했다. 애니메이션학에서는 국민적 고전이 세대마다 어떻게 재생산되는지, 그리고 원작의 ‘마음’이라는 주제가 기술 시대마다 어떻게 재해석되는지를 보여주는 사례로 꼽힌다.",
+   "es": "Un remake a gran escala de Astro Boy realizado en el siglo XXI, tras la muerte de Osamu Tezuka. Combinando imágenes generadas por ordenador (3DCG) con animación dibujada a mano, reinterpreta el tema fundamental de la coexistencia entre humanos y robots adaptándolo a un nuevo entorno tecnológico. Los estudios sobre el anime lo consideran un ejemplo de cómo se reproduce un clásico nacional para cada generación y de cómo se adapta su tema del «corazón» a cada era tecnológica.",
+   "fr": "Un remake à grande échelle d’Astro Boy réalisé au XXIe siècle, après la mort d’Osamu Tezuka. Alliant images de synthèse 3D et animation dessinée à la main, cette œuvre réinterprète le thème fondateur de la coexistence entre les humains et les robots dans un nouveau contexte technologique. Les études sur l’animation japonaise y voient un exemple illustrant comment un classique national est réinterprété à chaque génération, et comment son thème du « cœur » est transposé à chaque ère technologique.",
+   "zh": "这是手冢治虫去世后，于21世纪制作的《铁臂阿童木》的正统翻拍版。该作品融合了3DCG与手绘技术，并在现代技术背景下重新诠释了“机器人与人类共生”这一原初主题。在动画学领域，该作品被视为一个典型案例，展示了这部国民经典如何在不同世代中被重新演绎，以及原作中“心”这一主题如何在各个技术时代中被重新诠释。",
+   "zht": "這是手塚治蟲逝世後，於21世紀製作的《鐵臂阿童木》正統重製版。本作融合了3DCG與手繪技術，並在現代技術環境下，重新詮釋了「機器人與人類共生」這一原初主題。在動畫學領域中，本作被視為一個典範案例，展現了這部國民經典如何隨著世代更迭而被重新詮釋，以及原作中「心」的主題如何在不同技術時代中被重新詮釋。",
+   "pt": "Um remake completo de Astro Boy produzido no século XXI, após a morte de Osamu Tezuka. Combinando 3DCG com animação desenhada à mão, a obra recontou o tema fundamental da coexistência entre humanos e robôs para um novo ambiente tecnológico. Os estudos sobre anime tratam-na como um caso que ilustra como um clássico nacional é reproduzido para cada geração e como seu tema do “coração” é interpretado em cada era tecnológica.",
+   "de": "Ein umfassendes „Astro Boy“-Remake, das im 21. Jahrhundert nach dem Tod von Osamu Tezuka entstand. Durch die Verschmelzung von 3DCG und handgezeichneter Animation wurde das Grundthema der Koexistenz von Mensch und Roboter für ein neues technologisches Umfeld neu erzählt. In der Anime-Forschung wird es als Beispiel dafür herangezogen, wie ein nationaler Klassiker für jede Generation neu interpretiert wird und wie sein Thema des „Herzens“ für jedes technologische Zeitalter neu umgesetzt wird.",
+   "it": "Un remake completo di Astro Boy realizzato nel XXI secolo, dopo la morte di Osamu Tezuka. Combinando la computer grafica 3D con l’animazione disegnata a mano, il film ha riproposto il tema fondamentale della convivenza tra esseri umani e robot in un nuovo contesto tecnologico. Gli studi sull’anime lo considerano un esempio di come un classico nazionale venga riproposto per ogni generazione e di come il suo tema del “cuore” venga reinterpretato in ogni era tecnologica."
+  },
+  "popularity": 16.952,
+  "rating": 7.9,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Sony One Amazon Channel"
+    ]
+   },
+   "CA": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Sony One Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Sony One Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Sony One Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Sony One Amazon Channel"
+    ]
+   },
+   "FR": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GB": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Sony One Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "U-NEXT",
+     "dAnime Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Sony One Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Sony One Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Sony One Amazon Channel"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "RetroCrush Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w464",
+  "tmdbId": 42999,
+  "mediaType": "tv",
+  "year": 2005,
+  "era": "2000s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Drama"
+  ],
+  "studio": "トムス・エンタテインメント、Yomiuri Telecasting Corporation、Aniplex",
+  "director": "",
+  "cast": [
+   "Mao Kawasaki",
+   "Yoko Asagami",
+   "Kazue Ikura",
+   "Akira Kamiya",
+   "Chihiro Suzuki"
+  ],
+  "img": "img/w464.jpg",
+  "originalTitle": "エンジェル・ハート",
+  "title": {
+   "ja": "エンジェル・ハート",
+   "en": "Angel Heart",
+   "ko": "엔젤 하트",
+   "es": "Angel Heart",
+   "fr": "Angel Heart",
+   "zh": "天使之心",
+   "zht": "Angel Heart 天使心",
+   "pt": "Angel Heart",
+   "de": "Angel Heart",
+   "it": "Angel Heart"
+  },
+  "overview": {
+   "ja": "台湾マフィアに殺人マシンとして養成されたグラス・ハート。彼女は自殺を図るが、心臓移植を受けて一命を取りとめた。一方“シティハンター”こと冴羽リョウは1年前に最愛のパートナー槇村香を交通事故で亡くしていた。その直後、香の心臓が強奪されるという事件が起きる。",
+   "en": "The last time she closed her eyes, Glass Heart prayed that she'd be set free from the torment she'd wrought as an assassin. A year later, she awakes from a coma to discover a deep scar on her chest and memories that aren't hers. These vivid flash-backs lead the young assassin to Shinjuku and the doorstep of Ryo Saeba, the legendary City Hunter. However, it quickly becomes apparent that Ryo isn't the sweeper he once was.",
+   "ko": "시티헌터 그 이후의 이야기를 그린 애니메이션",
+   "es": "Una joven asesina taiwanesa de sobrenombre \"Glass Heart\" se tira de un edificio al no soportar la carga emocional de su tarea. En la caída, una valla metálica le atraviesa el corazón. Milagrosamente, un trasplante de corazón le salva la vida. Durante la convalecencia comienza a experimentar sueños extraños, que la llevan a Japón en busca de su donante, que resulta ser Kaori Makimura, antigua compañera de City Hunter. La serie tiene un tono más dramático, aunque sin perder el típico humor.",
+   "fr": "Shinjuku, une tueuse à gage du nom de code Glass Heart est rongée par les remords des meurtres qu'elle a commis et se suicide en se jetant du haut d'un immeuble. Ses employeurs font tout pour la maintenir en vie, et volent le cœur d'une femme décédée au même moment, celui de Kaori, la femme du célèbre Ryo Saeba morte le jour de leur mariage…",
+   "zh": "台湾黑道正道会的朱雀部队专司暗杀，玻璃心（Glass Heart/G•H）正是组织一手培养的顶尖杀手，作风纤细精密，其谨慎程度甚至被人讥为胆小，却能一枪准确命中任何猎物的心脏，射程达六百米以上。在暗杀五十人后，第五十名猎物的女儿无心的几句童语让G•H终于崩溃，无法再继续作为杀人机器的生活。于是她从高楼跃下，让尖锐的铁栏杆贯穿自己心脏。",
+   "zht": "故事一開始，槙村香不幸於交通事故中逝世，其心臟被移植到台灣的殺手李香瑩身上。之後，李香瑩脫離組織，成為冴羽獠的女兒，共組新的城市獵人。\n\n《天使心》劇情多著墨在槙村香與李香瑩之間的心靈溝通部分，故整體風格比較偏向感性發展，與《城市獵人》相同角色的背景設定略有不同。例如：原本在《城市獵人》裡的海坊主與美樹這對夫妻一同經營貓眼咖啡店，但在《天使心》裡則是由海坊主（海怪）一人經營，海怪則單身，沒有美樹這個角色。而海坊主（海怪）另外收養了一名少女（美紀）。而冴羽獠跟槙村香的初次相遇也不同。還有香的姐姐也從未跟香見過面。",
+   "pt": "Uma jovem assassina de Taiwan de codinome \"Glass Hearth\" cometeu suicídio pulando de um edifício, e seu coração foi perfurado por uma cerca de metal. Milagrosamente, sua vida foi salva por um transplante cardíaco. Durante sua recuperação, ela começou a ter sonhos estranhos, que a levou para o Japão, à procura do doador de seu coração, que era Kaori Makimura, ex parceira do City Hunter Ryo Saeba.",
+   "de": "Eine junge taiwanesische Auftragsmörderin mit dem Codenamen „Glasherz“ begeht Selbstmord, indem sie von einem Gebäude springt und ihr Herz von einem Metallzaun aufgespießt wird. Doch wie durch ein Wunder wurde ihr Leben durch eine Herztransplantation gerettet. Während ihrer Genesung hat sie immer öfter komische Träume, die sie zu dem Spender ihres Herzens führen. Der Spender war Kaori Makimura, die frühere Partnerin von City Hunter aka Ryo Saeba.",
+   "it": "In questo spin-off di \"City Hunter\" (settato in una sorta di futuro parallelo) il cuore Kreta Mancinelli è stato trapiantato in una ragazza, un'assassina professionista di nome Glass Heart, la quale aveva cercato di suicidarsi perché inorridita e provata dalla sua vita criminale. Guidata da sogni premonitori e da Kreta, la ragazza si ritrova a Tokyo, dove incontra un Ryo Saeba, più maturo, sulla quarantina e meno sessuomane ma sempre alla ricerca dell'alzabandiera."
+  },
+  "view": {
+   "ja": "北条司『シティーハンター』の主人公たちの未来を描く続編で、原作者自身が「もう一つの未来」として描いた原作をアニメ化したもの。アニメ学では、人気シリーズのキャラクターが年齢を重ねることを許された稀な作例として、また原作者公認の「並行する未来」という物語管理の手法の例として論じられる。",
+   "en": "A sequel depicting the future of the City Hunter leads, adapting Tsukasa Hojo's own manga drawn as 'another future'. Anime studies discusses it as a rare case in which a popular series' characters were allowed to grow older — and as an example of the author-sanctioned 'parallel future' as a method of story management.",
+   "ko": "호조 츠카사 원작 『시티 헌터』의 주인공들의 미래를 그린 속편으로, 원작자 자신이 ‘또 다른 미래’로 묘사한 원작을 애니메이션화한 작품이다. 애니메이션학에서는 인기 시리즈의 캐릭터가 나이를 먹는 것이 허용된 드문 사례로서, 또한 원작자가 공인한 ‘병행하는 미래’라는 서사 구성 기법의 예로서 논의된다.",
+   "es": "Una secuela que narra el futuro de los protagonistas de City Hunter, adaptada del propio manga de Tsukasa Hojo, concebido como «otro futuro». Los estudios sobre anime la analizan como un caso excepcional en el que se permitió que los personajes de una serie popular envejecieran, y como un ejemplo de «futuro paralelo» autorizado por el autor como método de desarrollo narrativo.",
+   "fr": "Une suite qui dépeint l'avenir des protagonistes de City Hunter, adaptée du manga de Tsukasa Hojo lui-même, conçu comme « un autre avenir ». Les études sur l'animation y voient un cas rare où les personnages d'une série populaire ont pu vieillir — et un exemple d'« avenir parallèle » approuvé par l'auteur comme méthode de gestion narrative.",
+   "zh": "这是北条司《城市猎人》的续作，描绘了主角们的未来，改编自原作者本人作为“另一个未来”创作的原作。在动画研究领域，该作品被视为罕见的、允许人气系列角色随时间推移而成长的案例，同时也是原作者公认的“平行未来”这一叙事手法的范例。",
+   "zht": "這是北條司《城市獵人》的續作，描繪了主角們未來的故事，改編自原作者親自以「另一個未來」為題所創作的原著。在動畫研究領域中，本作被視為罕見的案例，不僅允許人氣系列的角色隨著時間推移而成長，同時也作為原作者官方認可的「平行未來」這類敘事手法的範例而受到探討。",
+   "pt": "Uma sequência que retrata o futuro dos protagonistas de City Hunter, adaptada do próprio mangá de Tsukasa Hojo, concebido como “outro futuro”. Os estudos sobre anime abordam a obra como um caso raro em que os personagens de uma série popular puderam envelhecer — e como um exemplo do “futuro paralelo” aprovado pelo autor como método de condução da narrativa.",
+   "de": "Eine Fortsetzung, die die Zukunft des City Hunter schildert und dabei Tsukasa Hojo’s eigenen Manga adaptiert, der als „eine andere Zukunft“ gezeichnet wurde. In der Anime-Forschung wird dies als seltener Fall diskutiert, in dem die Figuren einer beliebten Serie älter werden durften – und als Beispiel für die vom Autor gebilligte „parallele Zukunft“ als Methode der Handlungsgestaltung.",
+   "it": "Un sequel che descrive il futuro del protagonista di City Hunter, tratto dal manga dello stesso Tsukasa Hojo, concepito come “un altro futuro”. Gli studi sull’anime lo considerano un caso raro in cui ai personaggi di una serie popolare è stato permesso di invecchiare — e un esempio di “futuro parallelo” approvato dall’autore come metodo di gestione della trama."
+  },
+  "popularity": 10.568,
+  "rating": 6.3,
+  "providers": {
+   "IT": {
+    "flatrate": [
+     "Anime Generation Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w465",
+  "tmdbId": 37858,
+  "mediaType": "tv",
+  "year": 2006,
+  "era": "2000s",
+  "genres": [
+   "Animation",
+   "Sci-Fi & Fantasy",
+   "Action & Adventure"
+  ],
+  "studio": "スタジオディーン、Notes、Geneon Entertainment、TBS、TYPE-MOON、Frontier Works、CREi",
+  "director": "",
+  "cast": [
+   "Noriaki Sugiyama",
+   "Ayako Kawasumi",
+   "Kana Ueda"
+  ],
+  "img": "img/w465.jpg",
+  "originalTitle": "Fate/stay night",
+  "title": {
+   "ja": "Fate/stay night",
+   "en": "Fate/stay night",
+   "ko": "페이트/스테이 나이트",
+   "es": "Fate/stay night",
+   "fr": "Fate/stay night",
+   "zh": "命运之夜",
+   "zht": "命運／停駐之夜",
+   "pt": "Fate/stay night",
+   "de": "Fate/Stay Night",
+   "it": "Fate/stay night"
+  },
+  "overview": {
+   "ja": "街を焼き尽くす大災害で孤児となった士郎は、魔術師・衛宮切嗣に助けられ養子となる。そして十年後、平穏に暮らす士郎はふとしたきっかけから、あらゆる願いを叶えると言われる聖杯を巡る戦い｢聖杯戦争｣に巻き込まれ、魔術師として最強の使い魔(サーヴァント)セイバーと共に戦いに身を投じることとなった。",
+   "en": "Shirou Emiya lost his parents in a fire when he was young and was later adopted by the sorcerer Kiritsugu Emiya. Shirou is drawn into the Holy Grail War summons a female \"Servant\" known as Saber to protect him and obtain the Holy Grail.",
+   "ko": "˝성배를 얻기 위한 7팀의 치열한 전쟁! 과연 최후의 승자는?˝\n\n원하는 것을 모두 실현 시켜준다는 성배. 하지만, 성배를 얻기 위해서는 마술사인 ‘마스터’와 전투사인 ‘서번트’가 한 팀이 되어 이라고 불리는 전투를 해야만 한다. 마술능력은 거의 제로에 가까운 고교생 에미야 시로는 어느날 우연히 서번트들의 대결현장을 목격하여 위기에 처한다. 그때 갑자기 나타나 시로를 구해주는 금발의 미소녀 세이버. 알고 보니 그녀는 시로를 위해 선택된 서번트였던 것! 얼떨결에 마스터로 선택된 시로와 그의 서번트 세이버. 이제 그들을 죽이려는 마스터와 서번트들의 양보할 수 없는 승부가 시작된다.",
+   "es": "Shirō Emiya perdió a su familia hace diez años en un enorme incendio que consumió gran parte de la ciudad de Shinto. Atrapado entre las llamas, se da por vencido y acepta su propia muerte, pero un enigmático hombre lo encuentra y lo ayuda. Este hombre, Kiritsugu Emiya, adopta a Shirō, y le revela su identidad como mago. Kiritsugu también le cuenta a Shirō su fallido intento en ser un \"Héroe de la Justicia\", un guardián de la humanidad que podría salvar cualquier vida. Por petición de Shirō, Kiritsugu intenta enseñarle magia, pero descubre que Shirō no tiene talento ni para la mayoría de hechizos fundamentales, por eso, después de la muerte de Kiritsugu, Shirō se encuentra terriblemente frustrado, sintiéndose incapaz de cumplir los designios de su padre con la justicia.\n\nBasada en la primera de las tres rutas de la novela virtual.",
+   "fr": "Tous les dix ans, sept magiciens s'affrontent avec leur servant dans une guerre secrète afin de posséder le Saint Graal. À l'issue de ce combat, le magicien vainqueur aura le droit de voir un souhait exaucé. Emiya Shiro est un jeune lycéen ordinaire si ce n est qu'il est l'enfant adoptif d'un magicien très puissant décédé. Emiya ne possède pas le talent de son père mais cultive un pouvoir bien spécifique, celui de pouvoir réparer les objets. Seulement, le jour où il se retrouve aux prises d'un combat opposant deux magiciens, il va réveiller le pouvoir qui sommeille en lui sous la forme d'une jeune femme à la beauté aussi dévastatrice que sa puissance : Saber. L'ordre des sept magiciens est désormais réuni, la guerre peut commencer.",
+   "zh": "十年前，几乎毁灭世界的大灾难中，卫宫士郎被魔术师卫宫切嗣所救，成为其养子。十年后，士郎为履行与已故的养父之间的约定 —— 成为“正义的伙伴”，而每日不停的进行魔术锻炼。偶然的一天，士郎被卷入了称为“圣杯战争”的魔术师之间的对决。规则是一位魔术师与一位“英灵”结成契约。所谓“圣杯战争”，胜利者可以获得圣杯来实现任何愿望。于是，七位魔术师与七位“英灵”一起加入了这个为了创造奇迹的厮杀之中。卫宫士郎深知，十年前的那场大灾难就是“圣杯战争”引起的，为了避免悲剧再次发生，他与自己的“英灵” Sabar 一起，投身于这充满危险与艰辛的”圣杯战争”之中。",
+   "zht": "故事的主軸是一場圍繞聖杯而進行的戰爭，聖杯可以實現入手者的任何願望。要令聖杯出現，必須要七位御主（Master）與七位從者（Servant）齊集才能開始，Servant一共有七個職階：Rider（騎士）、Archer（弓兵）、Lancer（槍兵）、Caster（魔術師）、Berserker（狂戰士）、Saber（劍士）與Assassin（暗殺者）。Master必須與這七種類的Servant其中一位訂下契約，並證明自己是最適合聖杯的人。換言之，Master必須消去其他的Master來證明自己是最強的。這個求取聖杯的儀式被稱為─「聖杯戰爭」。本部動畫的主人公是位不成材的魔術師「衛宮士郎」，在偶然的情況下捲入聖杯戰爭當中，與七人從者之一「Saber」結下了契約，在非自願的情況下成為七人Master其中之一……",
+   "pt": "Após perder sua família em um incêndio catastrófico, Shirou é salvo e adotado por Kiritsugu Emiya, que lhe ensina os caminhos da magia e da justiça. Uma noite, anos após a morte de Kiritsugu, Shirou está limpando a escola quando se vê no meio de um confronto mortal entre dois super-humanos. Desesperado, ele acaba realizando um feitiço acima de sua capacidade mágica, convocando acidentalmente uma bela cavaleira para protegê-lo. Os dois agora devem participar da Quinta Guerra do Santo Graal, uma batalha onde sete servos e os magos que os convocaram lutam para adquirir um poderoso artefato que, segundo a lenda, pode realizar qualquer desejo.",
+   "de": "Shirō ist der einzige Überlebende des großen Brandes vor zehn Jahren. Er wurde vom Magus Kiritsugu Emiya gerettet und adoptiert. Selbst nach dessen Ableben bleibt Shirō den Idealen seines Adoptivvaters treu und träumt davon, ein Kämpfer der Gerechtigkeit zu werden. Eines Tages verwickeln ihn seltsame Ereignisse in der Schule in einen tödlichen Kampf um den sogenannten Heiligen Gral – eine Reliquie, die jeden Wunsch wahr werden lässt …",
+   "it": "Shirou Emiya è un normale studente che viene improvvisamente trascinato in una guerra per ottenere il Santo Graal, un oggetto capace di esaudire qualunque desiderio. Tutti i partecipanti devono usare spiriti eroici chiamati Servant per combattere tra di loro, tuttavia, dato che Shirou è un novizio e privo delle abilità magiche necessarie, dovrà appoggiarsi a Rin Tohsaka per sopravvivere le battaglie. Questa però è solo una soluzione temporanea, dato che prima o poi dovranno comunque affrontarsi. Questa serie sarà incentrata soprattutto su Saber e in essa verranno spiegate le basi della guerra del Santo Graal, ma a differenza delle serie uscite successivamente, questo anime tenterà di adattare tutte e tre le route contemporaneamente."
+  },
+  "view": {
+   "ja": "TYPE-MOONの同人ゲームから商業展開した『Fate』系譜の最初のテレビアニメ化。聖杯戦争の枠組みと英霊の召喚という設定を広く知らしめ、後のシリーズの大規模な展開の起点となった。アニメ学では、同人文化発のIPが商業アニメの中心へ躍り出た時代の転換点として位置づけられる。",
+   "en": "The first TV adaptation in the Fate lineage, which grew from a TYPE-MOON doujin game into a commercial franchise. It popularised the Holy Grail War framework and the summoning of heroic spirits, becoming the starting point for the series' later large-scale expansion. Anime studies positions it as a turning point: IP born in doujin culture stepping to the centre of commercial anime.",
+   "ko": "TYPE-MOON의 동인 게임에서 상업화되어 탄생한 『Fate』 계보의 첫 번째 TV 애니메이션화 작품이다. 성배 전쟁이라는 틀과 영령 소환이라는 설정을 널리 알렸으며, 이후 시리즈의 대규모 전개에 시발점이 되었다. 애니메이션학에서는 동인 문화에서 비롯된 IP가 상업 애니메이션의 중심으로 도약한 시대의 전환점으로 평가된다.",
+   "es": "La primera adaptación televisiva de la saga Fate, que pasó de ser un juego «doujin» de TYPE-MOON a convertirse en una franquicia comercial. Popularizó el marco narrativo de la Guerra del Santo Grial y la invocación de espíritus heroicos, convirtiéndose en el punto de partida para la posterior expansión a gran escala de la serie. Los estudios sobre anime la consideran un punto de inflexión: una propiedad intelectual nacida en la cultura «doujin» que se abre paso hasta el centro del anime comercial.",
+   "fr": "Il s'agit de la première adaptation télévisée de la saga Fate, qui est passée d'un jeu « doujin » de TYPE-MOON à une franchise commerciale. Elle a popularisé le concept de la « Guerre du Saint Graal » et l'invocation d'esprits héroïques, devenant ainsi le point de départ de l'expansion à grande échelle de la série. Les études sur l'anime la considèrent comme un tournant : une propriété intellectuelle issue de la culture « doujin » s'imposant au cœur de l'anime commercial.",
+   "zh": "这是源自TYPE-MOON同人游戏并实现商业化的《Fate》系列的首部电视动画。该作广泛传播了“圣杯战争”的框架和“英灵召唤”的设定，成为后续系列大规模发展的起点。在动画研究领域，它被视为同人文化衍生IP跃升为商业动画核心的时代转折点。",
+   "zht": "這是源自TYPE-MOON同人遊戲並發展為商業作品的《Fate》系列中，首部改編為電視動畫的作品。該作廣泛推廣了「聖杯戰爭」的框架與「英靈召喚」的設定，成為後續系列大規模發展的起點。在動畫學領域中，此作被視為源自同人文化的IP躍升為商業動畫核心的時代轉捩點。",
+   "pt": "A primeira adaptação para a TV da série Fate, que evoluiu de um jogo doujin da TYPE-MOON para uma franquia comercial. Ela popularizou o enredo da Guerra do Santo Graal e a invocação de espíritos heróicos, tornando-se o ponto de partida para a posterior expansão em grande escala da série. Os estudos sobre anime a consideram um ponto de inflexão: uma propriedade intelectual nascida na cultura doujin que chegou ao centro do anime comercial.",
+   "de": "Die erste TV-Adaption der „Fate“-Reihe, die sich von einem Doujin-Spiel von TYPE-MOON zu einem kommerziellen Franchise entwickelte. Sie machte das Konzept des Heiligen-Gral-Kriegs und die Beschwörung von Heldengeistern populär und wurde zum Ausgangspunkt für die spätere groß angelegte Erweiterung der Serie. In der Anime-Forschung wird sie als Wendepunkt angesehen: Ein aus der Doujin-Kultur stammendes IP, das in den Mittelpunkt des kommerziellen Anime-Geschäfts rückte.",
+   "it": "Il primo adattamento televisivo della saga di Fate, nata da un gioco doujin di TYPE-MOON e poi trasformata in un franchise commerciale. Ha reso popolare l’ambientazione della Guerra del Santo Graal e l’evocazione degli spiriti eroici, diventando il punto di partenza per la successiva espansione su larga scala della serie. Gli studi sull’anime lo considerano un punto di svolta: un’opera nata nella cultura doujin che si è fatta strada fino a diventare protagonista dell’anime commerciale."
+  },
+  "popularity": 18.591,
+  "rating": 7.244,
+  "providers": {
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Animation Digital Network"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w466",
+  "tmdbId": 39980,
+  "mediaType": "tv",
+  "year": 2006,
+  "era": "2000s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "東映アニメーション、Fuji Television Network、YOMIKO Advertising",
+  "director": "",
+  "cast": [
+   "Soichiro Hoshi",
+   "Taiki Matsuno",
+   "Hirofumi Nojima",
+   "Kazuya Nakai",
+   "Yui Aragaki"
+  ],
+  "img": "img/w466.jpg",
+  "originalTitle": "デジモンセイバーズ",
+  "title": {
+   "ja": "デジモンセイバーズ",
+   "en": "Digimon Data Squad",
+   "ko": "디지몬 세이버즈",
+   "es": "Digimon Savers",
+   "fr": "Digimon : Savers",
+   "zh": "数码宝贝：拯救者",
+   "zht": "數碼寶貝拯救隊",
+   "pt": "Digimon Data Squad",
+   "de": "Digimon: Data Squad",
+   "it": "Digimon Savers"
+  },
+  "overview": {
+   "ja": "3度の飯よりケンカが好きな少年・大門大。ある日、ケンカに明け暮れていた大の前に、恐竜のような姿をした奇妙な生物が現れる。その奇妙な生物「アグモン」は異世界「デジタルワールド」からやってきた「デジタルモンスター」だった。\n\n大とアグモンはケンカを通じて意気投合する。ところが、アグモンはデジモン事件の捜査組織「DATS（ダット）」から追われているはぐれデジモンだった。大からアグモンを取り戻そうとするDATS。\n\n追われる大とアグモンの前に、成熟期デジモン・コカトリモンが現れる。その巨大な姿に闘争心を書きたてられた大は、コカトリモンに戦いを挑む。コカトリモンに一撃を加えた大の拳に「デジソウル」が宿る。大のデジソウルを受け取ったアグモンはジオグレイモンに進化し、コカトリモンを倒すのだった。その様子を見たDATSの司令官・薩摩は大とアグモンをDATSに正式にスカウトする。\n\nかくして、ケンカ番長・大門大はアグモンを率いて人間界を脅かすデジモンの脅威に立ち向かうことになるのだった。",
+   "en": "Masaru, is a second year Junior High student, and is undefeated in  battle, He meets the Digital Monster Agumon, who has escaped from DATS,  a secret government organization. Despite terrible first impressions,  the two become best friends by talking with their \"fists\". With others,  Masaru and Agumon work to investigate various incidents involving the  Digital World and Digital Monsters, to try and get to the bottom of  things.",
+   "ko": "마사루는 중학교 2학년생으로, 지금까지 한 번도 패배한 적이 없는 전적의 소유자다. 그는 비밀 정부 기관인 DATS에서 탈출한 디지털 몬스터 아구몬을 만나게 된다. 첫인상은 끔찍했지만, 두 사람은 ‘주먹’으로 소통하며 절친한 친구가 된다. 마사루와 아구몬은 다른 이들과 힘을 합쳐 디지털 월드와 디지털 몬스터와 관련된 다양한 사건을 조사하며, 그 진상을 파헤치기 위해 노력한다.",
+   "es": "Masaru Daimon, un chico de 17 años con bastante temperamento, se encuentra inesperadamente con Agumon, un digimon que había escapado de la organización gubernamental secreta DATS. Estos se retan a una pelea, llegando a un empate, por lo que terminan aceptándose el uno al otro, haciéndose amigos. Es cuando comienzan a aparecer digimons en la ciudad, causando estragos. Tras vencer Masaru a Kokatorimon, él y su reciente amigo Agumon, son detenidos y llevados al cuartel de DATS. Esta organización tiene como misión principal la de bloquear la acción de cualquier digimon que aparezca en el mundo real de la manera más silenciosa, llevándolos de vuelta al mundo digital de donde provienen y borrando las memorias de los ciudadanos que han llegado a ver a uno de estos seres. Por tanto, la existencia de los digimon sólo es conocida por los miembros de DATS, de la que Masaru termina formando parte.",
+   "fr": "Marcus Daimon, adolescent et combattant des rues invaincu, fait la rencontre d'Agumon, qui tente en parallèle de fuir la Digital Accident Tactics Squad (DATS), une organisation gouvernementale secrète ayant pour mission de défendre le monde réel face aux menaces en provenance du digimonde. À la suite d'un combat acharné, les deux protagonistes se lient rapidement d'amitié, puis, après une petite série d'événements, sont recrutés par le directeur de la DATS, Richard Sampson. Les deux jeunes recrues font désormais équipe avec Thomas H. Norstein et son partenaire Gaomon, et Yoshino Yoshi Fujieda et sa partenaire Lalamon. Au fil des épisodes, Thomas découvre qu'en réalité les digimon se défendent face à la noirceur des humains.",
+   "zh": "大门大意外地遇到了亚古兽，两人见面就大打出手，亚古兽战败后称大门大为大哥，但是数码特搜部队（DATS）不容许未受其队员管理的数码兽留存在这个世界上，必需送回数码世界，而后汤岛告诉大若加入DATS他就可以跟数码世界的强敌战斗，大因此加入DATS，与淑乃及托玛组成小组，一同解决数码事件。\n\n托玛发现日本的数码事件频率增加并非偶然，因此请假回到欧洲调查，发现根源来自于人类的七宗罪。而比丘兽的事情让大他们知道了其幕后黑手是究极体数码兽——墨丘利兽搞的鬼，也因此决定动身前往数码世界。而在数码世界，他们见到了一个人类小孩——郁人，他自称数码兽，对人类怀有怨恨。\n\n历经艰难以后和汤岛老人会合并见到了墨丘利兽，墨丘利兽指责人类没有遵守约定，严重干扰了数码世界的秩序，对数码兽实施残酷的杀戮，然而汤岛却一再强调人类什么事情都没有做。最后谈判破裂，汤岛一面努力制造混乱局面，一面把大一行人送回了人类世界，自己却留在了数码世界。回到人类世界的大家决定去见见郁人的父母。\n\n在见到郁人的父母后，郁人拒绝承认自己人类的身份，在大的开导下，他才准备融入这个家庭，并希望回到数码世界，跟墨丘利兽告别。然而等待他们的，却是墨丘利兽的死亡，而杀死它的，就是曾经和大的父亲，郁人的父母以及汤岛、萨摩一同前往过数码世界的仓田。最后，大门大为DATS中唯一一位留在数码世界者。",
+   "zht": "大門大意外地遇到了亞古獸，兩人見面就大打出手，事後亞古獸稱大門大為大哥，但是數碼特搜部隊（DATS，Digital Accident Tactic Squad，直譯為「數碼意外戰略處理隊」）不容許未受其隊員管理的數碼獸留存在這個世界上，必需送回數碼世界，而後湯島浩告訴大門大若加入DATS他就可以跟數碼世界的強敵戰鬥，大門大因此加入DATS，與藤枝淑乃及托瑪·Ｈ·諾史丁組成小隊，一同解決數碼獸事件。",
+   "pt": "Digimon Data Squad ou Digimon Savers marca a 5ª temporada da série Digimon. Com novos conceitos e novas aberturas. O nome do protagonista é Daimon Masaru, um estudante de 14 anos do segundo ano colegial, invicto em batalhas. Embora falte habilidade com computadores e tecnologia, seu pai é a autoridade principal no “Mundo Digital” em pesquisa. Masaru encontra o digimon Agumon, que escapou de DATS (Análise Digital e Esquadra de Prova), uma organização secreta do governo. Apesar de terríveis primeiras impressões, os dois tornam-se melhores amigos. Com os outros membros do DATS, o trabalho de Masaru e Agumon é investigar vários incidentes envolvendo os Monstros Digitais no mundo real. Acompanhe Masaru nessa nova jornada onde agora os humanos ameaçam o Mundo Digital.",
+   "de": "Digimon Data Squad ist die fünfte Anime-Serie des Digimon-Franchises. Der Straßenkämpfer Marcus Damon trifft durch Zufall auf das durch ein Digitor in die menschliche Welt gelangte Digimon Agumon und fängt eine Schlägerei mit ihm an. Dabei werden beide aber letztendlich Freunde. Um zu verhindern, dass Agumon zurück in die Digiwelt geschickt wird, schließt sich Marcus der DATS (Digitale Abwehr-Taktik Sondereinheit) an, die dafür zuständig ist, in die menschlichen Welt eindringende Digimon abzuwehren und entsprechende Vorfälle vor der Öffentlichkeit geheim zu halten. Er kommt in ein Team mit Thomas Norstein mit dem er sich am Anfang nicht sehr gut versteht und Yoshino Fujieda, die ebenfalls Digimon-Partner besitzen.",
+   "it": "Quando si incontrano per la prima volta, l'imbattuto combattente di strada Marcus Damon e il rinnegato Digimon Agumon diventano amici nel modo più naturale possibile per questo duo di imbranati: combattendo con il cuore. L'autoproclamata \"squadra definitiva\" viene reclutata da un'organizzazione governativa segreta chiamata Digimon Data Squad, o DATS, che aveva assistito a un incredibile combattimento umano colpo su colpo con un Digimon. L'obiettivo primario è di indagare sui problemi causati dai Digimon entrati nel mondo reale, e il mondo è attualmente nel mezzo di una crisi con Digimon che appaiono ad un ritmo senza precedenti. Imbarcandosi in varie missioni con il DATS, Marcus e Agumon diventano colleghi del genio adolescente Thomas H. Norstein e del suo partner Digimon Gaoman, insieme alla gentile Yoshino \"Yoshi\" Fujeda e al suo partner Digimon Lalamon. Mentre il gruppo continua a indagare sull'aumento dei Digimon nel loro mondo, una verità più oscura comincia a venire a galla."
+  },
+  "view": {
+   "ja": "『デジモン』シリーズの第5作として、組織に所属する少年たちと「デジソウル」という新しい進化の仕組みを導入した作品。アニメ学では、長期シリーズが対象年齢層の引き上げと原点回帰を同時に狙う際の設計の難しさを示す作例として、シリーズの世代交代の記録の一部をなす。",
+   "en": "The fifth Digimon series, introducing boys who belong to an organisation and a new evolution mechanism, 'Digi-Soul'. Anime studies treats it as part of the record of the series' generational turnover — a case showing the difficulty of aiming at an older audience and a return to origins at the same time.",
+   "ko": "『디지몬』 시리즈의 5번째 작품으로, 조직에 소속된 소년들과 ‘디지소울’이라는 새로운 진화 체계를 도입한 작품이다. 애니메이션 연구에서는 장기 시리즈가 대상 연령층을 높임과 동시에 원점으로 회귀하려는 경우 설계상의 어려움을 보여주는 사례로 꼽히며, 시리즈의 세대 교체를 기록한 일부를 이룬다.",
+   "es": "La quinta serie de Digimon, en la que aparecen unos chicos que pertenecen a una organización y se introduce un nuevo mecanismo de evolución, el «Digi-Soul». Los estudios sobre anime la consideran parte del historial del relevo generacional de la serie: un caso que pone de manifiesto la dificultad de dirigirse a un público más adulto y, al mismo tiempo, volver a los orígenes.",
+   "fr": "La cinquième série Digimon, qui met en scène des garçons appartenant à une organisation et présente un nouveau mécanisme d’évolution, le « Digi-Soul ». Les études sur l’animation la considèrent comme un exemple du renouvellement générationnel de la série — un cas illustrant la difficulté de s’adresser à un public plus âgé tout en opérant un retour aux sources.",
+   "zh": "作为《数码宝贝》系列的第5部作品，该作讲述了隶属于某个组织的少年们的故事，并引入了名为“数码灵魂”的新进化机制。在动画学领域，该作作为长期系列在同时追求提升目标受众年龄层与回归本源时所面临的设计难度的典型案例，构成了该系列代际更替历程的一部分。",
+   "zht": "作為《數碼寶貝》系列的第五部作品，本片描繪了隸屬於某組織的少年們，並引進了名為「數碼靈魂」的新進化機制。在動畫學領域中，本作被視為長期系列作品在同時追求擴大目標年齡層與回歸原點時，所面臨的設計難題之典型案例，亦是該系列世代交替歷程的一部分。",
+   "pt": "A quinta série de Digimon, que apresenta meninos que fazem parte de uma organização e um novo mecanismo de evolução, o “Digi-Soul”. Os estudos sobre anime a consideram parte do histórico da transição geracional da série — um caso que ilustra a dificuldade de se visar um público mais velho e, ao mesmo tempo, buscar um retorno às origens.",
+   "de": "Die fünfte Digimon-Serie, in der Jungen vorgestellt werden, die einer Organisation angehören, sowie ein neuer Evolutionsmechanismus namens „Digi-Soul“. In der Anime-Forschung wird sie als Teil der Entwicklung des Generationswechsels innerhalb der Serie betrachtet – ein Beispiel dafür, wie schwierig es ist, gleichzeitig ein älteres Publikum anzusprechen und zu den Wurzeln zurückzukehren.",
+   "it": "La quinta serie di Digimon, che presenta dei ragazzi appartenenti a un’organizzazione e un nuovo meccanismo di evoluzione, il “Digi-Soul”. Gli studi sull’anime la considerano parte della storia del ricambio generazionale della serie: un caso che evidenzia la difficoltà di rivolgersi a un pubblico più adulto e, al contempo, di tornare alle origini."
+  },
+  "popularity": 14.29,
+  "rating": 7.8,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Aniverse Amazon Channel",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Aniverse Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w467",
+  "tmdbId": 68203,
+  "mediaType": "tv",
+  "year": 2006,
+  "era": "2000s",
+  "genres": [
+   "Animation",
+   "Action & Adventure"
+  ],
+  "studio": "ポリゴン・ピクチュアズ、APPP Company",
+  "director": "Yoshio Kazumi",
+  "cast": [
+   "Koichi Yamadera",
+   "Yumi Touma",
+   "Sumire Uesaka",
+   "Nobuyuki Hiyama",
+   "Akeno Watanabe"
+  ],
+  "img": "img/w467.jpg",
+  "originalTitle": "蒼天の拳",
+  "title": {
+   "ja": "蒼天の拳",
+   "en": "Fist of the Blue Sky",
+   "ko": "창천의 권",
+   "es": "El puño del Cielo Azul",
+   "fr": "Souten no Ken",
+   "zh": "苍天之拳",
+   "zht": "蒼天之拳",
+   "pt": "Fist of the Blue Sky: Regenesis",
+   "de": "Fist of the Blue Sky",
+   "it": "Ken il guerriero: Le origini del mito"
+  },
+  "overview": {
+   "ja": "1930年代の上海は危険な場所だった。外国政府や中国の諸勢力がこの街をさまざまな地区に分割し、それぞれが独自の法律と統治体制を敷いていたが、そのすべてが汚職にまみれていた。列強が政治的支配権を争う中、街は地元のギャングたちの手に委ねられていた。命は軽んじられ、死は常に身近に潜んでいた。\n\nかつて、一人の男がこの荒れた街を歩き、悪の勢力と戦っていた。彼は「死の王」ことヤン・ワンとしてのみ知られていた。彼の正体を知る者はほとんどいなかったが、彼が「北斗神拳」――致命的な武術――の達人であることは多くの者に知られていた。彼は数年前に、この街で最も凶悪なギャングたちを始末した後、姿を消し、現在は日本にいると噂されている。彼を探して様々な人々が日本を訪れているが、果たして誰が最初に彼を見つけ出すのだろうか？",
+   "en": "Shanghai in the 1930s is a dangerous place. Foreign governments and Chinese factions have carved the city into different quarters, each with its own laws and government, and all rife with corruption. As the major powers vie for political control, the streets are left to local gangs. Life is cheap, and death is always near.\n\nIn days past, one man walked these mean streets battling the forces of evil. He was known only as Yan Wang, \"the King of Death.\" Few knew who he really was, but many knew that he was a master of Hokuto Shinken - Fist of the North Star - a lethal martial art. He disappeared years ago after dispatching the city's worst gangsters, and is now rumored to be in Japan. Various people have come to Japan in search of him, but who will find him first?",
+   "ko": "상하이를 무대로 한 북두 종가의 이야기를 담은 액션 감동 애니메이션.\n\n하라 테츠오가 '주간 코믹 번치'에서 연재하는 북두의 권 후속작으로, 프리퀄에 해당하는 작품이다.",
+   "es": "El protagonista de esta historia es Kasumi Kenshirō, mejor conocido como Yán-Wáng o El Rey de la Muerte (derivado del mito de Yan Luo Wang), Kasumi es un tranquilo y fumador profesor de Tokyo, quien posee el antiguo arte marcial chino, Hokuto Shinken. El viaja a Shangai después de escuchar que su amigo Pān Guāng-Lín y su hermana Yù-Líng están en problemas.\n\nEn Shangai, Kasumi debe enfrentarse a las tres familias de Hokuto: Hokuto Sonkaken, Hokuto Sōkaken, y Hokuto Ryūkaken (basadas en las familias nobles de Los tres reinos). Al mismo tiempo Kasumi debe ayudar a la Tríada Qīng-Bāng contra las inmorales triadas Hóng-Huá para ganar influencia sobre Shangai.\n\nMuchas de las historias en el manga contienen hechos históricos reales, como que Shangai era controlada por el Establecimiento Internacional, los refugiados judíos que huyeron de la persecución Nazi y la invasión del ejército Japonés, Chiang Kai-shek y sus Kuomintang también son mencionados.",
+   "fr": "Le « Hokuto Shinken », poing meurtrier de l'ultime carnage, est une technique de combat secrète transmise à un unique disciple. Sa création remonte à un passé vieux de 1 800 ans : l'ère des Trois Royaumes. La paix revenue, cette technique, jugée trop redoutable, tombe dans l'oubli. Des siècles plus tard, le 62ème héritier du Hokuto Shinken profite de son exil au Japon pour goûter à une paix bien méritée après des années de trouble. Son nom : Kasumi Kenshirô, autrefois surnommé le Roi des Enfers. Malheureusement, la trêve est de courte durée, et Kenshirô est bientôt appelé à Shanghai afin de sauver deux de ses amis des griffes de la triade rivale. Là-bas, des adversaires bien plus forts que les mafieux vont se dresser sur son chemin, des ennemis initiés à des techniques elles-aussi issues du Hokuto.",
+   "zh": "苍天之拳是原哲夫连载的新作。主要的舞台是在1930年代的上海，当时的中国正是处于内忧外患的年代。故事的主角霞拳志郎和北斗神拳中的拳四郎两人的个性截然不同。相对于拳四郎的冷漠耍酷，我还是比较喜欢霞拳志郎的风趣。霞拳志郎和前田庆次是同一种类型的人。由于故事的背景是在中国，而且又有些历史人物登场，所以看起来备感亲切。",
+   "zht": "《北斗神拳》是三國時代創造出來的暗殺拳法，每代只單傳一人。　\n\n　　故事發生在1935年黑道勢力橫行的上海。男主角《霞拳志郎》是北斗神拳的主角《拳志郎》(二人的名字相同，或叫作拳四郎、健次郞) 的伯父，北斗神拳第62代傳人，人稱閻王。拳志郎原本是東京的一所大學的講師，他刻意把自己的能力隱藏起來，平時活像一個普通人 (其外表打扮跟北斗神拳的主角有很大分別)。但後來青幫的朋友李永健到東京找他，並說他的朋友潘光琳及其妹潘玉玲(拳志郎的戀人)有麻煩之後，便隻身啟程到上海拯救他們。　\n\n　　在三國時代，由於戰亂，北斗神拳亦多分了三個流派，分別是北斗孫家拳, 北斗曹家拳和北斗劉家拳。而當拳志郎到了上海，必須與三個流派的高手戰鬥，以維持他才是北斗神拳的正統。同時拳志郎亦必須幫助潘光琳的青幫對抗另一個作姦犯科的幫派紅華會，以擴大在上海的勢力。",
+   "pt": "Esta é a história de Kenshiro Kasumi, o 62º herdeiro do Punho Divino de Hokuto e tio do protagonista de Fist of the North Star. Na Xangai de 193X, a guerra entre as tríades Qing Bang e Honghua Hui chega ao fim - mas a luta de Kenshiro Kasumi está longe de acabar.",
+   "de": "Shanghai im Jahre 1930; ein sehr gefährlicher Ort. Ausländische Regierungen und chinesische Fraktionen teilten die Stadt in viele verschiedene Viertel und überall herrscht ein eigenes Gesetz und alles wird von korrupten Leuten geführt. Während die Großmächte in politische Machtkämpfe verwickelt sind, werden die Straßen den ansässigen Banden überlassen. Das Leben ist nichts wert und überall erwartet einen der Tod.\n\nIn vergangenen Tagen gab es einen Mann, der gegen diese bösen Mächte ankämpfte. Man kannte den Mann nur als Yan Wang, den »König des Todes«. Nur wenige kannten ihn persönlich, aber sie alle wussten, dass er ein Meister in Hokuto Shinken – »Fist of the North Star« –, der tödlichen Kampfkunst, war. Nachdem er die schlimmsten Gangster der Stadt vertrieben hatte, verschwand er spurlos, aber ein Gerücht besagt, dass er sich wieder in Japan aufhält. Viele Leute sind nach Japan gereist, um ihn zu suchen, doch wer wird ihn finden?",
+   "it": "La serie è un prequel di Ken il guerriero e narra le avventure dello zio di Kenshiro, che porta lo stesso nome, nell'Asia della fine degli anni trenta, proprio quando le tensioni mondiali stanno per esplodere dando origine alla seconda guerra mondiale."
+  },
+  "view": {
+   "ja": "原哲夫・武論尊『北斗の拳』に先行する時代を描く前日譚のアニメ化。霞拳四郎の上海での戦いを通じて、本編の世界の過去を掘り下げた。アニメ学では、人気作の世界を「過去方向へ拡張する」前日譚の手法が、シリーズの持続戦略として定着していく過程を示す作例とされる。",
+   "en": "An adaptation of the prequel manga set before Fist of the North Star, digging into the past of the main story's world through Kenshiro Kasumi's battles in Shanghai. Anime studies treats it as a case of the prequel method — expanding a popular work's world backwards in time — becoming an established strategy for sustaining a series.",
+   "ko": "하라 테츠오·부론손의 『북두의 권』보다 앞선 시대를 그린 프리퀄의 애니메이션화. 카스미 켄시로가 상하이에서 벌인 전투를 통해 본편 세계의 과거를 심도 있게 다뤘다. 애니메이션학에서는 인기 작품의 세계를 ‘과거 방향으로 확장하는’ 프리퀄 기법이 시리즈의 지속 전략으로 자리 잡아가던 과정을 보여주는 사례로 꼽힌다.",
+   "es": "Una adaptación del manga precuela ambientada antes de *Fist of the North Star*, que se adentra en el pasado del mundo de la historia principal a través de las batallas de Kenshiro Kasumi en Shanghái. Los estudios sobre anime la consideran un ejemplo de cómo el «método de la precuela» —la ampliación del universo de una obra popular retrocediendo en el tiempo— se ha convertido en una estrategia consolidada para dar continuidad a una serie.",
+   "fr": "Une adaptation du manga préquel se déroulant avant *Fist of the North Star*, qui explore le passé de l'univers de l'histoire principale à travers les combats de Kenshiro Kasumi à Shanghai. Les études sur l'animation considèrent cela comme un exemple de la « méthode du préquel » — qui consiste à élargir l'univers d'une œuvre populaire en remontant dans le temps —, devenue une stratégie bien établie pour pérenniser une série.",
+   "zh": "该动画改编自原哲夫、武论尊创作的《北斗神拳》前传，描绘了该作品故事发生之前的时代。通过霞拳四郎在上海的战斗，深入挖掘了正传世界观的过去。在动画研究领域，该作品被视为一个典型案例，展示了将人气作品的世界观“向过去延伸”的前传手法如何逐渐确立为系列作品的延续策略。",
+   "zht": "這部動畫改編自原哲夫與武論尊所著《北斗神拳》的前傳，描繪了該作故事背景之前所發生的時代。透過霞拳四郎在上海的戰鬥，深入探討了正傳世界觀的過往。在動畫研究領域中，此作被視為一個典型案例，展現了將人氣作品的世界觀「向過去延伸」的前傳手法，如何逐漸確立為系列作品的延續策略。",
+   "pt": "Uma adaptação do mangá prequela, ambientado antes de *Fist of the North Star*, que explora o passado do universo da história principal por meio das batalhas de Kenshiro Kasumi em Xangai. Os estudos sobre anime consideram isso um exemplo do “método da prequela” — a expansão do universo de uma obra popular retroativamente no tempo —, que se tornou uma estratégia consolidada para dar continuidade a uma série.",
+   "de": "Eine Adaption des Prequel-Mangas, der vor den Ereignissen von „Fist of the North Star“ spielt und anhand der Kämpfe von Kenshiro Kasumi in Shanghai Einblicke in die Vergangenheit der Welt der Hauptgeschichte gewährt. In der Anime-Forschung wird dies als Beispiel für die „Prequel-Methode“ angesehen – die Erweiterung der Welt eines beliebten Werks in die Vergangenheit –, die sich zu einer etablierten Strategie zur Fortführung einer Serie entwickelt hat.",
+   "it": "Un adattamento del manga prequel ambientato prima di “Fist of the North Star”, che approfondisce il passato dell’universo narrativo della storia principale attraverso le battaglie di Kenshiro Kasumi a Shanghai. Gli studi sull’anime lo considerano un esempio del “metodo prequel” — ovvero l’espansione a ritroso nel tempo dell’universo narrativo di un’opera popolare — che è diventato una strategia consolidata per garantire la continuità di una serie."
+  },
+  "popularity": 11.5,
+  "rating": 6.7,
+  "providers": {
+   "BR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Anime Generation Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w468",
+  "tmdbId": 21732,
+  "mediaType": "tv",
+  "year": 2007,
+  "era": "2000s",
+  "genres": [
+   "Action & Adventure",
+   "Animation",
+   "Drama",
+   "Sci-Fi & Fantasy",
+   "War & Politics"
+  ],
+  "studio": "SUNRISE、ADK、Sotsu、MBS",
+  "director": "",
+  "cast": [
+   "Mamoru Miyano",
+   "Shin-ichiro Miki",
+   "Hiroyuki Yoshino",
+   "Hiroshi Kamiya",
+   "Yoko Honna"
+  ],
+  "img": "img/w468.jpg",
+  "originalTitle": "機動戦士ガンダム00",
+  "title": {
+   "ja": "機動戦士ガンダム00",
+   "en": "Mobile Suit Gundam 00",
+   "ko": "기동전사 건담 더블오",
+   "es": "Mobile Suit Gundam 00",
+   "fr": "Mobile Suit Gundam 00",
+   "zh": "机动战士高达00",
+   "zht": "機動戰士鋼彈00",
+   "pt": "Mobile Suit Gundam 00",
+   "de": "Mobile Suit Gundam 00",
+   "it": "Mobile Suit Gundam 00"
+  },
+  "overview": {
+   "ja": "西暦2307年。 化石燃料は枯渇したが、人類はそれに代わる新たなエネルギーを手に入れていた。 3本の巨大な軌道エレベーターと、それに伴う大規模な太陽光発電システム。 しかし、このシステムの恩恵を得られるのは、一部の大国とその同盟国だけだった。 3つの軌道エレベーターを所有する3つの超大国群。 アメリカ合衆国を中心とした『ユニオン』。 中国、ロシア、インドを中心とした『人類革新連盟』。 ヨーロッパを中心とした『AEU』。 各超大国群は己の威信と繁栄のため、大いなるゼロサム・ゲームを続ける。 そう、24世紀になっても、人類は未だ一つになりきれずにいたのだ……。 そんな終わりのない戦いの世界で、「武力による戦争の根絶」を掲げる私設武装組織が現れる。 モビルスーツ「ガンダム」を所有する彼らの名は、ソレスタルビーイング。ガンダムによる全戦争行為への武力介入がはじまる。",
+   "en": "The year is 2307 A.D. Although fossil fuels have been depleted, humanity has obtained a new source of energy to replace them, in the form of a large-scale solar power generation system based on three huge orbital elevators. However, the benefits of this system are available only to a handful of major powers and their allies. In this world of never-ending conflict, a private armed organization appears, dedicated to the elimination of war through armed force. Its name is Celestial Being, and it is in possession of \"Gundam\" mobile suits.",
+   "ko": "서력 2307년. 화석연료는 고갈되었지만 인류는 이를 대신할 새로운 에너지를 손에 넣었다. 3개의 거대한 궤도 엘리베이터와 그에 따른 대규모의 태양광 발전 시스템이 바로 그것이었다. 그러나 이 시스템의 은혜를 받는 것은 일부의 대국과 그에 연계된 동맹국들 뿐이었다. 미국을 중심으로 하는 유니온, 중국·러시아·인도를 중심으로 하는 '인류혁신연맹', 유럽을 중심으로 하는 'AEU'... 이상 궤도 엘리베이터를 소유하고 있는 이 3개의 세력은 각기 자신들의 번영과 안위를 위해 끝없는 제로섬 게임을 계속하고 있었고, 이는 24세기에 접어든 지금도 계속되어 인류를 끊임없는 위협 속으로 몰아가고 있었다. 그런 끝없는 분쟁 속에서 '무력에 의한 전쟁의 근절'을 주창하며 나타난 것이 사설무장조직 CB (Celestial Being)였다. 모빌슈트 건담을 소유하고 있는 그들은 지구상의 모든 적대적 대전 행위에 대한 무력 개입을 선언하는데...",
+   "es": "El año es 2307 D.C. Aunque los combustibles fósiles se han agotado, la humanidad ha obtenido una nueva fuente de energía para reemplazarlos, en forma de un sistema de generación de energía solar a gran escala basado en tres enormes ascensores orbitales. Sin embargo, los beneficios de este sistema están disponibles solo para un puñado de grandes potencias y sus aliados. En este mundo de conflictos interminables, aparece una organización armada privada, dedicada a la eliminación de la guerra a través de la fuerza armada. Su nombre es Celestial Being, y posee trajes móviles \"Gundam\".",
+   "fr": "An 2307, les énergies fossiles ont été épuisées et l'humanité s'est tournée vers l'énergie solaire grâce à trois ascenseurs orbitaux de 50 000 km permettant de transmettre l'énergie solaire à trois grands blocs nationaux : l'AEU, la LRH et l'Union. Malheureusement, l'énergie produite par ces ascenseurs ne profite pas à toutes les nations, ce qui attise des conflits et en fait perdurer d'autres. Une organisation répondant au nom de « Celestial Being » émerge et annonce qu'elle utilisera désormais ses Mobile Suits Gundam pour éradiquer tous les conflits.",
+   "zh": "公元2307年，地球的化石燃料枯竭了。经过将近半个世纪的建设后，建成了全长5万千米、以3条轨道升降机为中心的太阳能发电系统。为了建造出这个能制造半永久能量的巨大建筑物，世界形成了3个巨大的国家联盟--以美国为中心的“世界经济联盟”，通称UNION，以中国、俄罗斯、印度为中心的“人类革新联盟”，新欧洲共同体AEU。由于轨道升降机过于巨大，防卫变成了十分困难的任务。但各国军队依然为了自己的威信与繁荣进行着大规模的zero-sum-game（任何一方都得不到好处的竞争）。这样的世界，要为其画上句号的组织出现了--拥有机动战士高达的“天人”私人武装组织。他们为了消除世界的纷争，展开了超越民族、国家、宗教的作战行动。高达驾驶员刹那·F·清英决心改变这个世界。",
+   "zht": "公元2307年。儘管化石燃料已經枯竭，但是人類已經獲得了新的能源來替代它們，這是一種大型的太陽能發電系統，該系統基於三個巨大的軌道電梯而建立。 但是，該系統的好處僅適用於少數幾個主要大國及其盟國。 在這個永無止境的衝突世界中，出現了一個私營武裝組織，致力於通過武裝力量消除戰爭。 它的名字叫天上人，它擁有機動戰士“鋼彈”。",
+   "pt": "A série começa em 2307 AD. AD do calendário Gregoriano. Nesta era os combustíveis fósseis acabaram e a humanidade na Terra, dividida basicamente entre três grandes blocos de poder, a Aliança Econômica Internacional ou UNION centralizada nos Estados Unidos, a Liga Reformista da Humanidade centralizada na China, Rússia e Índia, e a nova União Européia, AEU, desenvolveu um sistema de captação de energia solar composto por um anel externo no planeta com aproximadamente 50 mil quilômetros de comprimento. Mesmo no século XXIII a humanidade continua criando conflitos entre os blocos de poder e, cansados deste cenário de guerras sem fim, uma organização paramilitar possuindo 4 mobile suits chamados Gundam, resolveu lutar para unificar o mundo em um único bloco e acabar com todos as guerras de uma vez por todas. Esta organização se chama Celestial Being.",
+   "de": "Wir schreiben das Jahr 2037. Obwohl fossile Brennstoffe erschöpft sind, hat die Menschheit eine neue Energiequelle als Ersatz gefunden: Eine großangelegte Solaranlage, basierend auf drei riesigen orbitalen Aufzügen. Jedoch sind deren Vorzüge nur manchen Großmächten und ihren Verbündeten vorbehalten.\n\nIn dieser Welt des niemals endenden Konflikts taucht eine private Militärorganisation auf, welche sich der Auslöschung des Krieges durch Gewalt verschrieben hat. Ihr Name ist Celestial Being und sie verfügt über \"Gundam\" Mobile Suits. Mit diesen intervenieren sie allen möglichen Kriegsakten.",
+   "it": "Dopo l'esaurimento dei combustibili fossili, l'umanità è stata costretta a ripiegare sull'energia solare, costruendo un sistema di anelli orbitanti intorno al pianeta in grado di accumulare e trasferire l'energia. Tali anelli sono stati divisi tra le tre potenze politiche ed economiche in cui si è diviso il pianeta: l’AEU (la nuova Unione Europea), l’Union (America) e l’Alleanza (Asia). Questi tre blocchi si trovano in uno stato di costante guerra fredda che, pur non palesandosi in aperte ostilità, porta a un continuo sviluppo di armi e allo sfoggio della rispettiva potenza e un continuo proliferare dei conflitti, per ragioni di razza, religione o per l’estromissione dall'utilizzo dell'energia solare. In questo quadro appaiono i Gundam Meister il cui compito dovrebbe essere quello di estirpare la guerra tramite l’intervento armato realizzato per mezzo dei Gundam, mobile suit avanzatissimi che non hanno rivali."
+  },
+  "view": {
+   "ja": "『ガンダム』シリーズで初めて21世紀生まれの若い制作陣が中心となり、現代の国際政治や資源問題を正面から取り込んだ作品。アニメ学では、シリーズが同時代の現実と接続し直す試みとして、また2クール分割放送という新しい放映形態が物語構成に与えた影響の作例として評価される。",
+   "en": "The first Gundam series led mainly by a young creative team born in the twenty-first century, taking contemporary international politics and resource issues head-on. Anime studies values it as the series reconnecting with present-day reality — and as a case of how the new split-cour broadcast format affected story structure.",
+   "ko": "『건담』 시리즈에서 처음으로 21세기에 태어난 젊은 제작진이 주축이 되어, 현대의 국제 정치와 자원 문제를 정면으로 다룬 작품이다. 애니메이션학에서는 이 시리즈가 동시대 현실과 다시 연결되려는 시도로서, 또한 2쿨 분할 방영이라는 새로운 방영 형식이 이야기 구성에 미친 영향을 보여주는 사례로 평가받고 있다.",
+   "es": "La primera serie de Gundam, dirigida principalmente por un joven equipo creativo nacido en el siglo XXI, aborda de lleno la política internacional contemporánea y los problemas relacionados con los recursos. Los estudios sobre anime la valoran por ser una serie que vuelve a conectar con la realidad actual, y como un ejemplo de cómo el nuevo formato de emisión «split-cour» influyó en la estructura narrativa.",
+   "fr": "La première série Gundam, dirigée principalement par une jeune équipe créative née au XXIe siècle, aborde de front les enjeux contemporains de la politique internationale et des ressources. Les études sur l'anime la considèrent comme une série qui renoue avec la réalité actuelle — et comme un exemple illustrant l'impact du nouveau format de diffusion en deux parties (« split-cour ») sur la structure narrative.",
+   "zh": "这是《高达》系列中首部由21世纪出生的年轻制作团队主导、直面当代国际政治与资源问题的作品。在动画学领域，该作既被视为该系列重新与当代现实建立联系的尝试，也被视为分两季播出的新播出形式对故事结构产生影响的典型案例。",
+   "zht": "這是《鋼彈》系列中首部由21世紀出生的年輕製作團隊主導，並正面探討當代國際政治與資源問題的作品。在動畫學領域中，本作被視為該系列試圖重新連結當代現實的嘗試，同時也是「兩季分段播出」這種新型播出形式對故事結構所產生影響的典範案例。",
+   "pt": "A primeira série de Gundam foi liderada principalmente por uma jovem equipe criativa nascida no século XXI, abordando de frente questões contemporâneas de política internacional e recursos naturais. Os estudos sobre anime valorizam a série por ela se reconectar com a realidade atual — e como um exemplo de como o novo formato de exibição em “split-cour” afetou a estrutura da narrativa.",
+   "de": "Die erste „Gundam“-Serie wurde hauptsächlich von einem jungen Kreativteam gestaltet, dessen Mitglieder im 21. Jahrhundert geboren wurden, und setzt sich direkt mit aktuellen internationalen politischen Themen und Ressourcenfragen auseinander. In der Anime-Forschung wird sie als Serie gewürdigt, die wieder eine Verbindung zur heutigen Realität herstellt – und als Beispiel dafür, wie sich das neue „Split-Cour“-Ausstrahlungsformat auf die Erzählstruktur ausgewirkt hat.",
+   "it": "La prima serie di Gundam, guidata principalmente da un giovane team creativo nato nel XXI secolo, affronta senza mezzi termini le questioni di politica internazionale contemporanea e quelle relative alle risorse. Gli studi sull’anime la considerano una serie che ristabilisce un legame con la realtà odierna, nonché un esempio di come il nuovo formato di trasmissione “split-cour” abbia influenzato la struttura narrativa."
+  },
+  "popularity": 22.218,
+  "rating": 7.723,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w469",
+  "tmdbId": 61709,
+  "mediaType": "tv",
+  "year": 2009,
+  "era": "2000s",
+  "genres": [
+   "Sci-Fi & Fantasy",
+   "Animation",
+   "Action & Adventure",
+   "Comedy"
+  ],
+  "studio": "東映アニメーション",
+  "director": "野渡康弘",
+  "cast": [
+   "Masako Nozawa",
+   "Joji Yanami",
+   "Mayumi Tanaka",
+   "Ryo Horikawa",
+   "Toshio Furukawa"
+  ],
+  "img": "img/w469.jpg",
+  "originalTitle": "ドラゴンボール改「カイ」",
+  "title": {
+   "ja": "ドラゴンボール改「カイ」",
+   "en": "Dragon Ball Z Kai",
+   "ko": "드래곤볼 Z KAI",
+   "es": "Dragon Ball Z Kai",
+   "fr": "Dragon Ball Z Kaï",
+   "zh": "龙珠改",
+   "zht": "七龍珠改",
+   "pt": "Dragon Ball Z Kai",
+   "de": "Dragon Ball Z Kai",
+   "it": "Dragon Ball Kai"
+  },
+  "overview": {
+   "ja": "1989年4月26日から1996年1月31日までフジテレビ系列で放送されたテレビアニメ『ドラゴンボールZ』（以下『Z』と表記）のデジタルリマスター再編集版として同系列で放送。\n\n原作者の鳥山明自らが監修に携わり、音楽は新規のものに差し替えられ、音声も全て再録された。既に故人となっている声優を中心に、多くのキャラクターの配役が変更され、元々の担当声優が現役で活動している場合でも新たな声優を起用する事が多い。2009年発売の『レイジングブラスト』以降のゲームや2013年公開の映画『神と神』と2015年公開の映画『復活の「F」』でも本作のキャスティングが踏襲されている。\n\n『Z』では放送内容が、週刊連載中であった原作に追いつかないように、回想シーンを多く挿入したりアニメオリジナルエピソードを挿入するといった引き伸ばし措置が行われていたが、本作では原作が既に完結済みであるため、原作の構成に近い無駄のないスピーディーな展開が可能となり、アニメオリジナルエピソードなどを大幅に省略し[1]、演出のテンポを早めることで『Z』の2話から数話分の展開を1話でこなしている。また、これまでのテレビシリーズとは異なり、前回のあらすじはアバンタイトルで行われ、次回予告がエンディングの後に設けられている。",
+   "en": "Rejoin Goku and his friends in a series of cosmic battles! Toei has redubbed, recut, and cleaned up the animation of the original 1989 animated series. The show's story arc has been refined to better follow the comic book series on which it is based. The show also features a new opening and ending. In the series, martial artist Goku, and his various friends, battle increasingly powerful enemies to defend the world against evil. Can Earth's defender defeat demons, aliens, and other villains?",
+   "ko": "드래곤볼 카이(改)(일본어: ドラゴンボール改)는 토리야마 아키라의 만화인 드래곤볼을 원작으로 한 TV판 애니메이션이다. 초기 시리즈인 드래곤볼 이후의 스토리를 그리고있다\n\n변화점으로는 Z 방영 당시의 늘어지는 전개와 불필요한 각본 등을 잘라내고, 보다 원작의 빠른 전개에 가까운 구성으로 바꾸었으며, 화면 상의 비율을 위아래를 잘라내어 16:9로 맞추었으며, 성우들의 재녹음도 이루어졌다. 극소수의 장면에서는 디지털 기술을 사용해서 새로 그렸으나 일부분 뿐으로 대부분의 장면은 필름 영상을 재사용한 것에 지나지 않는다.",
+   "es": "Tras descubrir su herencia saiyan, Goku se convierte en el principal defensor de su planeta adoptivo, la Tierra, superando todos los límites para hacer frente a amenazas como la de los últimos miembros de la orgullosa raza guerrera de los saiyans, el cruel tirano espacial Freezer, el androide perfecto llegado del futuro Cell o el maléfico e infantil demonio Buu.",
+   "fr": "Dragon Ball Z Kai (connu au Japon sous le titre Dragon Ball Kaï) est une nouvelle et seconde version de l'anime japonais, Dragon Ball Z, produit en commémoration du vingtième anniversaire de la série originale. La première diffusion s'est tenue sur la chaîne télévisée Fuji Television le 5 avril 2009. Cette version expose une image, un son et des effets spéciaux en haute définition et de nouvelles voix dans le doublage.",
+   "zh": "许多年前降临在贝吉塔行星上的灾难，无形中改变了整个宇宙的命运。经过最为艰苦的修炼和战斗，孙悟空（野泽雅子 配音）终于赢得天下第一比武大会冠军，和朋友和家人们过上幸福的生活。但是他的战斗并未中止，邪恶无情的手足同胞拉蒂兹、贝吉塔（堀川りょう 配音）、那霸先后造访，之后与曾一手毁灭贝吉塔行星的宇宙最大恶魔弗利萨（中尾隆圣 配音）的宿命决战，再到后来人造人危机以及拥有所有Z战士绝招和不死之身的怪物沙鲁（若本规夫 配音）。宇宙最强战争不断升级，孙悟空和他的朋友们为了全宇宙的和平勇猛冲锋。久违的《龙珠》故事，焕发耀眼夺目的光彩……本片根据著名漫画家鸟山明的同名经典原作改编，是动画版开播20周年的纪念作品。",
+   "zht": "《七龍珠改》（日語：ドラゴンボールカイ，Dragon Ball KAI），改編自日本漫畫家鳥山明《七龍珠》漫畫的電視動畫作品，《七龍珠Z》的再編輯版。\n\n本作為了盡量貼近鳥山明原著漫畫的情節，把原本電視版原創或拖時間的多餘內容省略掉，劇情更加流暢明快。[1][2]此外動畫以高解析規格播放，配音和配樂部份會重新製作，邀請原任聲優重新配音演繹。\n\n原本按照鳥山明心中最理想的橋段，只至『人造人·賽魯篇』便結束，由於收視火熱、加開後續劇情的要求不斷出現，2014年2月21日官方宣布將播出『魔人普烏篇』，並從4月6日開始在日本播出[3]。",
+   "pt": "Para comemorar os 20 anos de aniversário da série, a Toei relança um de seus maiores sucessos numa versão remasterizada em alta definição. Junte-se novamente a Goku e seus amigos em batalhas cósmicas!",
+   "de": "Son Goku ist zurück! Seit fünf Jahren ist er jetzt schon mit Chichi verheiratet und hat mit ihr einen Sohn, Son Gohan, bekommen. Doch die Zeit des Friedens und der Ruhe währt nicht lange, denn eine neue Gefahr bedroht die Erde. Ein außerirdischer Krieger taucht auf, der sich als Son Gokus älterer Bruder Radditz vorstellt, und konfrontiert Son Goku mit der Wahrheit über seine Herkunft: Er ist kein Mensch, sondern ein Saiyajin! Nun ist er gekommen, um Son Goku zu holen und das Universum zu unterwerfen. Auf Son Goku und seine Freunde warten neue Abenteuer und Kämpfe auf Leben und Tod, denn ihre Feinde sind mächtiger als jemals zuvor. Son Goku muss noch härter trainieren und nie geahnte Grenzen überwinden. Das Schicksal der Erde steht wieder einmal auf dem Spiel …",
+   "it": "Dragon Ball Kai è una versione restaurata in alta definizione con nuove musiche ed effetti speciali dell'anime originale di Dragon Ball Z che segue più fedelmente gli eventi del manga di Akira Toriyama del 1984, rinunciando alla maggior parte del contenuto filler. Sono presenti nuove sigle di apertura e di chiusura con nuove animazioni, un nuovo doppiaggio e alcune scene ridisegnate."
+  },
+  "view": {
+   "ja": "『ドラゴンボールZ』をデジタルリマスターし、原作に沿って再編集した作品。新作ではなく「編集」が主役の珍しいシリーズである。アニメ学では、アーカイブの再利用が新作と並ぶ価値を持つようになった時代の象徴であり、フィルム保存と再商品化の関係を考える素材として論じられる。",
+   "en": "A digitally remastered, re-edited version of Dragon Ball Z that follows the manga more closely — a rare series whose protagonist is editing rather than new footage. Anime studies treats it as a symbol of the era when archive reuse gained value alongside new production, and as material for thinking about film preservation and re-commercialisation.",
+   "ko": "『드래곤볼 Z』를 디지털 리마스터링하고, 원작에 따라 재편집한 작품이다. 신작이 아닌 ‘편집’이 주역인 드문 시리즈이다. 애니메이션학에서는 아카이브의 재사용이 신작과 어깨를 나란히 할 만큼의 가치를 갖게 된 시대의 상징이며, 필름 보존과 재상품화의 관계를 고찰하는 자료로서 논의된다.",
+   "es": "Una versión remasterizada digitalmente y reeditada de «Dragon Ball Z» que sigue más fielmente el manga —una serie poco común cuyo protagonista es el montaje, en lugar de las nuevas secuencias—. Los estudios sobre el anime la consideran un símbolo de la época en la que la reutilización de material de archivo cobró valor junto a la nueva producción, y un material de reflexión sobre la conservación y la recomercialización de las películas.",
+   "fr": "Une version remastérisée numériquement et remontée de *Dragon Ball Z* qui suit de plus près le manga — une série rare dont le principal élément est le remontage plutôt que l’ajout de nouvelles séquences. Les études sur l’animation la considèrent comme un symbole de l’époque où la réutilisation d’archives a pris de la valeur au même titre que la nouvelle production, et comme un support de réflexion sur la préservation et la recommercialisation des films.",
+   "zh": "这是一部对《龙珠Z》进行数字修复，并按照原作重新剪辑的作品。这并非新作，而是一部以“剪辑”为主角的罕见系列。在动画学领域，它被视为一个时代的象征——即档案素材的再利用已与新作具有同等价值的时代；同时，它也被作为探讨胶片保存与再商品化之间关系的素材进行研究。",
+   "zht": "本作品是將《七龍珠Z》進行數位修復，並依照原作重新剪輯而成的作品。這是一個罕見的系列，其重點不在於「新作」，而在於「剪輯」。在動畫學領域中，它被視為一個象徵——標誌著檔案再利用已與新作並列具有同等價值的時代，並常被作為探討膠片保存與再商品化之間關係的論述素材。",
+   "pt": "Uma versão remasterizada digitalmente e reeditada de Dragon Ball Z que segue mais fielmente o mangá — uma série rara cujo protagonista é a edição, e não novas filmagens. Os estudos sobre anime a consideram um símbolo da época em que a reutilização de material de arquivo ganhou valor ao lado da nova produção, e como material para reflexões sobre a preservação e a recomercialização de filmes.",
+   "de": "Eine digital remasterte, neu geschnittene Version von „Dragon Ball Z“, die sich enger an den Manga hält – eine seltene Serie, bei der der Protagonist eher der Schnitt als neues Filmmaterial ist. In der Anime-Forschung gilt sie als Symbol für eine Ära, in der die Wiederverwendung von Archivmaterial neben der Neuproduktion an Bedeutung gewann, und als Ausgangspunkt für Überlegungen zur Filmkonservierung und Wiedervermarktung.",
+   "it": "Una versione di *Dragon Ball Z* rimasterizzata digitalmente e rimontata, che segue più fedelmente il manga — una serie rara il cui protagonista è il montaggio piuttosto che le nuove riprese. Gli studi sull’anime la considerano un simbolo dell’epoca in cui il riutilizzo di materiale d’archivio acquisì valore al pari delle nuove produzioni, nonché uno spunto di riflessione sulla conservazione e la ricommercializzazione dei film."
+  },
+  "popularity": 20.711,
+  "rating": 7.5,
+  "providers": {
+   "AG": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "AU": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "HBO Max",
+     "Crunchyroll",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "HBO Max",
+     "Crunchyroll",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "YouTube TV",
+     "Adult Swim"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w470",
+  "tmdbId": 37851,
+  "mediaType": "tv",
+  "year": 2010,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "東映アニメーション",
+  "director": "",
+  "cast": [
+   "Marina Inoue",
+   "Kumiko Watanabe",
+   "Minami Takayama",
+   "Kanae Oki",
+   "Masami Kikuchi"
+  ],
+  "img": "img/w470.jpg",
+  "originalTitle": "デジモンクロスウォーズ",
+  "title": {
+   "ja": "デジモンクロスウォーズ",
+   "en": "Digimon Fusion",
+   "ko": "디지몬 크로스워즈",
+   "es": "Digimon Xros Wars",
+   "fr": "Digimon : Fusion",
+   "zh": "数码宝贝：合体战争",
+   "zht": "數碼寶貝大匯戰",
+   "pt": "Digimon Xros Wars",
+   "de": "Digimon Fusion",
+   "it": "Digimon Fusion Battles"
+  },
+  "overview": {
+   "ja": "ある日、中学1年生の少年・工藤タイキは謎の声の問いかけに答え、デジモンクロスローダーを手に入れ、「ジェネラル」に選ばれた。そのままデジタルワールドに呼び込まれたタイキはそこで出会ったシャウトモンや仲間たちと共にデジタルワールドの危機に立ち向かう。",
+   "en": "Digimon Fusion, known in Japan as Digimon Xros Wars and in Malaysia as Digimon Fusion Battles, is the sixth anime children television series in the Digimon franchise by Akiyoshi Hongō, produced by Toei Animation. It follows a boy named Taiki Kudō who utilizes the power of joining together Digimon in order to save the Digital World. The series was broadcast on TV Asahi and Asahi Broadcasting Corporation between July 6, 2010 and March 25, 2012, divided into three seasons, titled Xros Wars, The Evil Death Generals and the Seven Kingdoms, and The Young Hunters Who Leapt Through Time respectively.",
+   "ko": "일본에서는 ‘디지몬 크로스 워즈(Digimon Xros Wars)’, 말레이시아에서는 ‘디지몬 퓨전 배틀(Digimon Fusion Battles)’로 알려진 《디지몬 퓨전》은 혼고 아키요시가 원작을 맡고 토에이 애니메이션이 제작한 디지몬 프랜차이즈의 여섯 번째 어린이용 애니메이션 TV 시리즈이다. 이 작품은 디지털 월드를 구하기 위해 디지몬을 합체시키는 힘을 활용하는 쿠도 타이키라는 소년의 이야기를 다룬다. 이 시리즈는 2010년 7월 6일부터 2012년 3월 25일까지 TV 아사히와 아사히 방송에서 방영되었으며, ‘크로스 워즈’, ‘사악한 죽음의 장군들과 일곱 왕국’, ‘시간을 뛰어넘은 젊은 사냥꾼들’이라는 제목의 세 시즌으로 나뉘어 방영되었다.",
+   "es": "Taiki Kudou es un estudiante de septimo grado prodigio, q siempre lo gana todo. Un dia el escucha una voz misteriosa que le pide ayuda y empiezan a ocurrir sucesos extraños en ese momento, al encontrar al que le pide ayuda, Shoutmon un Digimon Melodia, se le aparece en frente de el \"LoaderXross\" (digivice de esta temporada) y lo elige para poder salvar el digimundo. Fue así que Taiki junto a sus amigos Akari Hinomoto y su rival Zenjirou Tsurugi se lanzan a un universo paralelo, el mundo digital (Digimundo) para asi poder ayudar a Shoutmon y a sus amigos Digimon para poder formar un ejercito para la guerra \"Xross Wars\" y asi salvar al digimundo de las nuevas fuerzas del mal que lo amenazan...",
+   "fr": "Trois enfants sont transportés dans le Monde numérique où ils doivent sauvegarder leurs zones spécifiques avec l’aide de Shoutmon, un digimon énergique habitant le monde.",
+   "zh": "某日，工藤大器听到了神秘的旋律。那是将死之人的喘息和求救声。\n\n「我…不能丢下不管！」\n\n脱口而出的大器与发出声音的的高吼兽的心灵回响的瞬间，神秘的DEVICE·DIGIMON XROS LOADER出现了！高吼兽那行将消逝的旋律被收入其中，而大器则被带入了未曾相识的世界。\n\n大器战斗着，前进着。他所希望的究竟是数码世界的王者、还是和平的再临？\n\n如今在数码世界，超越想象的大战即将展开！",
+   "zht": "一天，工藤大樹偶然聽到了神秘聲音的呼喚，與朋友們一起來到了數碼世界，在那裡認識了眾多的數碼獸同伴並且成為指揮官建立「Xros Heart」團隊。意想不到的是，在數碼世界中除了他們外竟然還有別的人類在數碼世界中活躍著……然而，為了防止邪惡的巴古拉軍企圖稱霸數碼世界，他們將要努力地收集水晶（Code Crown）來保護各個地區（Zone），擔負起拯救數碼世界的命運。",
+   "pt": "Tudo começa com uma visão. Um sonho… Onde o conhecido Império Bagura, equipe de Digimons que quer dominar o DigiMundo, está devastando tudo o que há pela frente, quando aparecem, no alto de uma montanha, um garoto chamado Taiki Kudou e um grupo de Digimons. Taiki usa um estranho dispositivo e une os Digimons que o acompanham em um único e forte Digimon guerreiro que carrega uma grande espada e… O sonho acaba incompleto. Taiki acorda, mas logo descobre que há algo de errado: o mundo está sendo todo distorcido. Taiki e seus amigos acabam sendo transportados para o DigiMundo e ele percebe que aquilo não foi apenas um sonho.",
+   "de": "„Digimon Fusion“, in Japan als „Digimon Xros Wars“ und in Malaysia als „Digimon Fusion Battles“ bekannt, ist die sechste Anime-Fernsehserie für Kinder aus der „Digimon“-Reihe von Akiyoshi Hongō, produziert von Toei Animation. Sie handelt von einem Jungen namens Taiki Kudō, der die Kraft der Vereinigung von Digimon nutzt, um die Digitale Welt zu retten. Die Serie wurde vom 6. Juli 2010 bis zum 25. März 2012 auf TV Asahi und bei der Asahi Broadcasting Corporation ausgestrahlt und gliederte sich in drei Staffeln mit den Titeln „Xros Wars“, „Die bösen Todesgeneräle und die sieben Königreiche“ sowie „Die jungen Jäger, die durch die Zeit sprangen“.",
+   "it": "Taiki Kudo, un ragazzo di tredici anni, un giorno sente per caso una melodia misteriosa che lo conduce in un vicolo. Improvvisamente, un leggendario Digivice chiamato Xros Loader appare dinanzi ai suoi occhi. Accompagnato dai suoi amici, Akari Hinomoto e Zenjiro Tsurugi, Taiki viene trasportato a Digiworld, il mondo digitale. Qui incontra Shoutmon, abitante del non lontano \"Villaggio dei Sorrisi\", che giorno dopo giorno lotta contro l'esercito di Bagramon per difendere la propria terra e per diventare il futuro Re dei Digimon."
+  },
+  "view": {
+   "ja": "合体（ジョグレス）を発展させた「デジクロス」を軸に、軍勢同士の戦争として描いたシリーズ第6作。アニメ学では、玩具のギミックと物語の戦術が直結する設計が極まった作例として、またシリーズが放送枠の移動とともに視聴者層を組み替えてきた歴史の一部として位置づけられる。",
+   "en": "The sixth Digimon series, built on 'DigiXros' combinations and depicted as a war between armies. Anime studies positions it as the extreme case of toy gimmicks and story tactics being directly linked — and as part of the history of how the series reshuffled its audience as its broadcast slot moved.",
+   "ko": "합체(조그레스)를 발전시킨 ‘디지크로스’를 중심으로, 군대 간의 전쟁으로 그려진 시리즈 제6작. 애니메이션 연구에서는 장난감의 기믹과 이야기 속 전술이 직접적으로 연결되는 구성이 극대화된 사례로, 또한 시리즈가 방송 시간대 변경에 따라 시청자층을 재편해 온 역사의 일부로 평가된다.",
+   "es": "La sexta serie de Digimon, basada en las combinaciones «DigiXros» y representada como una guerra entre ejércitos. Los estudios sobre anime la consideran el caso más extremo de vínculo directo entre los recursos publicitarios de los juguetes y las estrategias narrativas, y la sitúan como parte de la historia de cómo la serie fue renovando su público a medida que cambiaba su franja horaria de emisión.",
+   "fr": "La sixième série Digimon, articulée autour des combinaisons « DigiXros » et présentée comme une guerre entre deux armées. Les études sur l'anime la considèrent comme un cas extrême de lien direct entre les gadgets des jouets et les stratagèmes narratifs — et comme un chapitre de l'histoire illustrant comment la série a redéfini son public au fur et à mesure que son créneau de diffusion changeait.",
+   "zh": "本作为系列第6部作品，以在“合体（Jogress）”基础上进一步发展的“数码融合”为核心，描绘了军势之间的战争。在动画研究领域，该作被视为将玩具的机关设计与故事中的战术直接关联这一设计理念达到极致的典范，同时也作为该系列随着播出时段的变动而不断调整观众群体的历史历程中的一部分而被定位。",
+   "zht": "本系列第六部作品以「數位融合」（Digicross）——即「合體」（Jogress）的進化形態——為核心，描繪了軍隊之間的戰爭。在動畫研究領域中，本作被視為將玩具的機械結構與故事中的戰術直接連結的設計達到極致的典範，同時也作為該系列隨著播出時段變動而重塑觀眾群體的歷史歷程之一。",
+   "pt": "A sexta série de Digimon, baseada nas combinações “DigiXros” e retratada como uma guerra entre exércitos. Os estudos sobre anime a posicionam como o caso extremo em que os recursos promocionais dos brinquedos e as táticas narrativas estão diretamente ligados — e como parte da história de como a série reformulou seu público à medida que seu horário de exibição mudava.",
+   "de": "Die sechste Digimon-Serie, die auf „DigiXros“-Kombinationen basiert und als Krieg zwischen Armeen dargestellt wird. In der Anime-Forschung gilt sie als Extremfall einer direkten Verknüpfung von Spielzeug-Gimmicks und erzählerischen Strategien – und als Teil der Geschichte, wie die Serie mit der Verlegung ihres Sendeplatzes ihr Publikum neu zusammensetzte.",
+   "it": "La sesta serie di Digimon, incentrata sulle combinazioni “DigiXros” e rappresentata come una guerra tra eserciti. Gli studi sull’anime la considerano il caso estremo in cui gli espedienti legati ai giocattoli e le strategie narrative sono direttamente collegati, nonché parte della storia di come la serie abbia ridefinito il proprio pubblico con il cambiamento della fascia oraria di trasmissione."
+  },
+  "popularity": 20.931,
+  "rating": 8.2,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w471",
+  "tmdbId": 45835,
+  "mediaType": "tv",
+  "year": 2011,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Drama",
+   "War & Politics"
+  ],
+  "studio": "SUNRISE、LEVEL5、MBS",
+  "director": "山口晋",
+  "cast": [
+   "Toshiyuki Toyonaga",
+   "Takuya Eguchi",
+   "Hiroshi Kamiya",
+   "Kana Hanazawa",
+   "Kazutomi Yamamoto"
+  ],
+  "img": "img/w471.jpg",
+  "originalTitle": "機動戦士 ガンダム AGE",
+  "title": {
+   "ja": "機動戦士ガンダムAGE",
+   "en": "Mobile Suit Gundam AGE",
+   "ko": "기동전사 건담 AGE",
+   "es": "Mobile Suit Gundam AGE",
+   "fr": "Mobile Suit Gundam AGE",
+   "zh": "机动战士高达AGE",
+   "zht": "機動戰士鋼彈 AGE",
+   "pt": "Kidou Senshi Gundam AGE",
+   "de": "Mobile Suit Gundam AGE",
+   "it": "Mobile Suit Gundam AGE"
+  },
+  "overview": {
+   "ja": "圧倒的な強さを誇る、謎の敵『UE』を前に、 戦うことによって自己進化する、新たなるガンダムが動き出す。 今ここに、100年３世代に渡る、壮大なガンダム大河ストーリ",
+   "en": "Advanced Generation (A.G.) 101. The space colony Angel is attacked and destroyed by a mysterious \"Unknown Enemy\" with overwhelming strength. As this \"UE\" continues its attacks, a boy named Flit Asuno loses his mother when she is caught in the crossfire. Now in A.G. 115, Flit must fight using a new Gundam of his own creation, which evolves itself through battle. The curtain rises on an epic Gundam saga spanning 100 years and three generations.",
+   "ko": "스페이스 콜로니로 이민이 시작된지 수백년이 지난 우주시대. 지구권의 패권을 둘러싼 전쟁은 끝나고, 평화의 시대가 왔다고 여겨졌다. 하지만 그 평화는 덧없이 무너졌다.\n\nA.G.101년(Advanced Generation)- 갑자기 나타난 정체불명의 적 UE(Unknown Enemy)에 의해 스페이스콜로니 엔젤이 공격받아 붕괴되었다. 많은 희생을 낸 이 대참사는 후에 '천사의 낙일'이라 불렸다. 그 후에도 UE는 지구권에 사는 사람들을 오랜시간 괴롭히게 된다.\n\nA.G.108년- UE와의 전쟁은 계속되어, 그때까지 평화로웠던 콜로니 오르반도 습격당하게 된다. 거기에 살던 7살 소년 플리트 아스노는 전투에 말려들어 어머니를 잃게 되지만 동시에 집안 대대로 물려내려 오던 메모리 유니트 'AGE 디바이스'를 얻게 된다. 거기엔 과거, 구세주라고 불리었던 고대의 모빌슈트 건담의 설계도가 들어있었다. 플리트는 어머니의 유지를 이어 건담을 다시 만들 것을 결심한다.",
+   "es": "Advanced Generation (A.G.) 101. La colonia espacial Angel es atacada y destruida por un misterioso «Enemigo Desconocido» de una fuerza abrumadora. Mientras este «UE» continúa con sus ataques, un chico llamado Flit Asuno pierde a su madre, que queda atrapada en el fuego cruzado. Ahora, en A.G. 115, Flit debe luchar utilizando un nuevo Gundam de su propia creación, que evoluciona por sí mismo a través del combate. Se levanta el telón de una épica saga de Gundam que abarca 100 años y tres generaciones.",
+   "fr": "Gundam AGE se déroule sur une Terre futuriste en proie à une guerre interplanétaire qui s'étend sur tout un siècle. Son histoire tourne autour de trois protagonistes de la même famille, chacun pilotant sa propre version du mecha éponyme, luttant pour défendre la Terre. et ses colonies spatiales d'une race ennemie beaucoup plus avancée en termes de technologie.",
+   "zh": "自人类移民至太空殖民地以来，经过了数百年的宇宙时代，围绕地球圈霸权的争夺战争结束，大家以为和平的时代终于到来。\n\nA.G.101年，突然出现的未知敌人（Unknown Enemy，简称“UE”）前来袭击，太空殖民地“天使”完全崩毁，死伤无数。这事件就是“天使的落日”，它让居住于地球圈的人类，再度陷入漫长的苦痛之中，而此事亦为长达一百年的战争揭开序幕……",
+   "zht": "自人類移民至太空殖民地以來，經過了數百年的宇宙時代，圍繞地球圈霸權的爭奪戰爭結束，大家以為和平的時代終於到來。\n\nA.G.101年，突然出現的未知敵人（Unknown Enemy。以下簡稱「UE」）前來襲擊，太空殖民地「天使」完全崩毀，死傷無數。這事件就是「天使的落日」，它讓居住於地球圈的人類，再度陷入漫長的苦痛之中，而此事亦為長達一百年的戰爭揭開序幕。",
+   "pt": "Viver em colônias se tornou algo normal para a sociedade desde algumas décadas, ou centenas de anos atrás. Porém a paz nas colônias espaciais ficam ameaçadas com o surgimento de um inimigo desconhecido chamado GAFRAN que ataca a colônia Angel no ano AG101. A guerra tem início e as colônias começam os perigosos embates contra a UE. Sete anos depois, um garoto chamado Flit Asuno, que perdeu sua mãe quando a UE atacou sua colônia, completa o projeto de um móbile suit chamado AGE, deixado pela sua mãe antes de morrer. Nasce assim o Gundam AGE, que partirá em busca de justiça contra a GAFRAN",
+   "de": "Man schreibt das Jahr 101 A.G., Advanced Generation. Einige hundert Jahre nachdem die Menschheit den Weltraum kolonisiert hat, wird die Weltraumkolonie Angel plötzlich von einem unbekannten Feind angegriffen und zerstört. Dieses Ereignis ging als „Der Tag an dem der Engel vom Himmel fiel“ in die Geschichte ein. Sieben Jahre später erreicht der Krieg mit den Feinden die ‒ einstmals friedliche ‒ Kolonie auf der der sieben Jahre alte Furitto Asuno lebt. Als Furittos Mutter infolge des Angriffs stirbt, wird ihm das „AGE Device“ anvertraut, ein Datenspeicher, der von Generation zu Generation in seiner Familie weitergegeben wird. Im Speicher finden sich die Baupläne für „Gundam“, einen antiken Mobile Suit, der als Retter bekannt ist. Furitto beschließt, den Gundam zu bauen. Der Gundam ist ausgestattet mit dem AGE-System, das es ihm erlaubt, sich automatisch weiterzuentwickeln. Als jedoch die UE plötzlich die Basis angreifen, muss Furitto selbst mit dem Gundam gegen sie kämpfen.",
+   "it": "La serie è ambientata nella nuova linea temporale A.G. (Advanced Generation), nel corso della Guerra dei Cento Anni, e segue le vicende di tre generazioni di piloti (padre, figlio e nipote)."
+  },
+  "view": {
+   "ja": "ゲームメーカー・レベルファイブと組んで企画された、親子三世代100年にわたる物語を描く異色のガンダム。アニメ学では、玩具・ゲーム連動の設計が濃い作品ほど作家性との緊張が強まることを示す作例として、また長期ブランドが外部パートナーと組む際の企画手法の記録として扱われる。",
+   "en": "An unusual Gundam planned together with game maker Level-5, telling a century-spanning story across three generations of one family. Anime studies treats it as a case where the denser the toy-and-game tie-in design, the stronger the tension with authorship — and as a record of how a long-lived brand plans with outside partners.",
+   "ko": "게임 제작사 레벨 파이브와 협력하여 기획된, 3대에 걸친 100년에 걸친 이야기를 그린 이색적인 건담. 애니메이션학에서는 장난감·게임 연동 요소가 두드러진 작품일수록 작가적 개성과의 긴장감이 강해진다는 점을 보여주는 사례로, 또한 장기 브랜드가 외부 파트너와 협력할 때의 기획 기법 기록으로 다루어진다.",
+   "es": "Un Gundam poco habitual, concebido en colaboración con la empresa de videojuegos Level-5, que narra una historia que abarca un siglo a lo largo de tres generaciones de una misma familia. Los estudios sobre el anime lo consideran un caso en el que, cuanto más estrecha es la relación entre el diseño del juguete y el del videojuego, mayor es la tensión con respecto a la autoría, y un ejemplo de cómo una marca de larga trayectoria planifica sus proyectos con socios externos.",
+   "fr": "Un Gundam hors du commun, conçu en collaboration avec le développeur de jeux vidéo Level-5, qui raconte une histoire s'étendant sur un siècle et couvrant trois générations d'une même famille. Les études sur l'animation y voient un exemple illustrant que plus la conception d'un produit dérivé (jouet ou jeu) est étroitement liée à celle du jeu, plus la tension avec la question de la paternité de l'œuvre est forte — et un témoignage de la manière dont une marque pérenne planifie ses projets avec des partenaires externes.",
+   "zh": "这是一部与游戏开发商Level-5合作策划、描绘三代人跨越100年故事的另类《高达》作品。在动画学领域，该作既被视为一个典型案例——说明作品中玩具与游戏的联动设计越浓厚，其与创作者个性的张力就越强；同时也作为长期品牌与外部合作伙伴合作时的策划手法的记录而被研究。",
+   "zht": "這部與遊戲公司Level-5合作企劃、描繪橫跨三代、長達100年親子故事的獨特《鋼彈》作品。在動畫學領域中，它既被視為「玩具與遊戲联动設計越濃厚的作品，其與作者個性的張力就越強」的典型案例，同時也作為長期品牌與外部合作夥伴聯手時的企劃手法紀錄而被研究。",
+   "pt": "Um Gundam incomum, planejado em parceria com a desenvolvedora de jogos Level-5, que conta uma história que se estende por um século, abrangendo três gerações de uma mesma família. Os estudos sobre anime tratam esse caso como um exemplo em que, quanto mais intensa é a integração entre o design do brinquedo e do jogo, mais forte é a tensão em relação à autoria — e como um registro de como uma marca de longa data planeja projetos com parceiros externos.",
+   "de": "Ein ungewöhnlicher Gundam, der gemeinsam mit dem Spielehersteller Level-5 konzipiert wurde und eine Geschichte erzählt, die sich über ein Jahrhundert und drei Generationen einer Familie erstreckt. In der Anime-Forschung wird dies als Beispiel dafür angesehen, dass die Spannung im Hinblick auf die Urheberschaft umso größer ist, je enger die Verknüpfung zwischen Spielzeug und Spiel ist – und als Beleg dafür, wie eine langlebige Marke mit externen Partnern zusammenarbeitet.",
+   "it": "Un insolito Gundam ideato in collaborazione con la società di videogiochi Level-5, che racconta una storia che abbraccia un secolo e tre generazioni di una stessa famiglia. Gli studi sull’anime lo considerano un caso in cui più il design è strettamente legato ai prodotti derivati (giocattoli e videogiochi), più forte è la tensione con la paternità artistica — e come testimonianza di come un marchio di lunga data pianifichi le proprie iniziative con partner esterni."
+  },
+  "popularity": 17.287,
+  "rating": 8.5,
+  "providers": {
+   "JP": {
+    "rent": [
+     "Amazon Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w472",
+  "tmdbId": 43168,
+  "mediaType": "tv",
+  "year": 2012,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Comedy",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "ぴえろ",
+  "director": "",
+  "cast": [
+   "Yōichi Masukawa",
+   "Koichi Tochika",
+   "Yukari Tamura",
+   "Masashi Ebara",
+   "Junko Takeuchi"
+  ],
+  "img": "img/w472.jpg",
+  "originalTitle": "NARUTO SD ロック・リーの青春フルパワー忍伝",
+  "title": {
+   "ja": "NARUTO SD ロック・リーの青春フルパワー忍伝",
+   "en": "NARUTO Spin-Off: Rock Lee & His Ninja Pals",
+   "ko": "나루토 SD 록리의 청춘 풀파워 인법",
+   "es": "Naruto SD: Rock Lee no Seishun Full-Power Ninden",
+   "fr": "Rock Lee : Les Péripéties d'un ninja en herbe",
+   "zh": "火影忍者外传：李洛克的青春全力忍传",
+   "zht": "火影忍者 SD 李洛克的青春全力忍傳",
+   "pt": "Naruto SD: Rock Lee No Seishun Full Power Ninden",
+   "de": "Naruto Spin-Off! Rock Lee & seine Ninja Kumpels",
+   "it": "Spin-off di NARUTO: Rock Lee e i suoi amici ninja"
+  },
+  "overview": {
+   "ja": "『NARUTO SD ロック・リーの青春フルパワー忍伝』は、『NARUTO』の登場人物であるリロックを主人公としたスピンオフ作品。リーロックは国際カンフースターのブルース・リーをモデルにした人物で、単純で熱血で、優れた忍者になりたい一心だ。しかし残念なことに、彼には無敵の主役の輪に包まれていないし、恵まれた強力な忍術の資質もなく、幻術と忍術はほとんどできない。しかしそれでも夢を諦めず、むしろ人の何十倍もの努力で体術に励み、何度も失敗しても落胆せず、最終的には理想を実現し、立派な忍者になり、アーカイ先生から「努力の天才」と称賛された。この物語はまさに、努力の天才リロックが毎日仲間と楽しく修練生活を送っていることを物語っている。",
+   "en": "Welcome to the Hidden Leaf Village. The village where Uzumaki Naruto, star of the TV show \"Naruto\" makes his home. Every day, countless powerful ninjas carry out missions and train to hone their skills. Our main character is one of these powerful ninjas... but it's not Naruto! It's the ninja who can't use ninjutsu, Rock Lee!",
+   "ko": "꿈틀꿈틀 송충이 눈썹 록리의 닌자 되기 프로젝트! 여기는 나뭇잎 마을. \"나루토\"의 주인공으로 유명한 닌자 나루토도(!) 살고있는 닌자의 마을에서 벌어지는 이야기를 그린 애니메이션",
+   "es": "La historia se centra en Konoha, todos los personajes son chibis (diminutos) y el personaje principal es Rock Lee. Junto con Tenten, Neji, su sensei Maito Gai y los demás, viven aventuras extraordinarias mientras intentan detener el mal de Orochimaru y Kabuto. Rock Lee intenta ganar el amor de Sakura, compitiendo con Naruto. En esta serie los personajes son más exagerados de lo normal y normalmente hacen pequeñas bromas, lo que lo hace muy divertido a la vez.",
+   "fr": "Rock Lee, l’apprenti ninja aux sourcils broussailleux, n’a qu’un objectif : devenir un grand ninja… qui ignore le ninjutsu ! Mais il s’entraîne très dur au taijutsu sous la houlette de son maître Gaï, entouré de ses condisciples, TenTen et Neji ainsi que de ses camarades du village caché de Konoha. Suivez le quotidien délirant de celui qui se fait appeler « le resplendissant fauve de jade du village caché de Konoha » !",
+   "zh": "　　《李洛克的青春 FULL POWER 忍传》是以《火影忍者》中的登场人物李洛克为主人公的派生作品。李洛克是以国际功夫巨星李小龙为原型创作的人物，他既单纯又热血，一心想要成为一个优秀的忍者。但可惜的是，他身上既没有被笼罩上无敌的主角光环，也没有得天独厚的强大的忍术资质，幻术和忍术基本不会。但即使如此他也没有放弃梦想，反而用比别人多上几十倍的努力，刻苦修炼体术，经历一次次失败也不气馁，最终实现了理想，成为了一名优秀的忍者，被阿凯老师称赞为“努力的天才”。本故事正是讲述了努力的天才李洛克每天和同伴一起其乐融融的修炼生活。",
+   "zht": "《火影忍者 SD 李洛克的青春活力全開忍傳》是以人氣漫畫《火影忍者》中的登場角色李洛克為主角的 Q 版漫畫外傳。\n\n李洛克這個角色，是以世界聞名的華人武打巨星李小龍為藍本創作的，設定的生日也跟李小龍在同一天。李洛克最大的特點，在於他和阿凱老師有著如出一撤的西瓜皮髮型與特濃雙眉，綠色的緊身戰衣以及熱血的性格。小時候幾乎和阿凱一樣，被同學們取笑是吊車尾，由於不擅長控制查克拉，所以不懂得其他忍術和幻術。為此他集中於體術的訓練，深信只要通過努力，總有一天可以超越像同組的日向寧次這種天才，阿凱曾稱讚他為「努力型的天才」。其身手跟阿凱不分上下，外號為「木葉美麗的蒼藍野獸」。",
+   "pt": "A história foca nos estranhos membros do Time Gai, mostrando como trabalham para se tornarem grandes ninjas, um trabalho que muitas vezes requer salvar Lee dele mesmo.",
+   "de": "Rock Lee, das grüne Biest von Konoha, hat kein einfaches Leben. Da er nur Taijutsu beherrscht, muss er härter an sich arbeiten als alle anderen, um seinen Traum, ein richtiger Ninja zu werden, zu verwirklichen. Nicht nur im Training gibt er dabei stets sein Bestes, auch seine Ninja-Missionen erfüllt er mit dergleichen heißblütigen Energie und Einstellung. Zusammen mit seinen Teamkameraden Neji und Tenten, sowie seinem über alles geliebten Sensei Guy erlebt er dabei die haarsträubendsten Abenteuer und gerät nicht selten genug in urkomische Situationen.",
+   "it": "Benvenuti al Villaggio della Foglia Nascosta. Il villaggio in cui vive Uzumaki Naruto, protagonista della serie TV \"Naruto\". Ogni giorno, innumerevoli potenti ninja svolgono missioni e si allenano per affinare le proprie abilità. Il nostro protagonista è uno di questi potenti ninja... ma non è Naruto! È il ninja che non sa usare il ninjutsu, Rock Lee!"
+  },
+  "view": {
+   "ja": "『NARUTO』の人気キャラクター、ロック・リーを主役にしたギャグスピンオフ。原作のシリアスな世界をデフォルメと日常ギャグで組み替えた。アニメ学では、長期シリーズの持続において、スピンオフが本編の重さを相対化し、低い年齢層への入口として機能する仕組みを示す作例とされる。",
+   "en": "A gag spin-off starring Naruto's popular Rock Lee, rebuilding the source's serious world through chibi deformation and everyday comedy. Anime studies treats it as a case of how, in sustaining a long series, a spin-off relativises the main story's heaviness and works as an entrance for younger viewers.",
+   "ko": "『나루토』의 인기 캐릭터 록 리를 주인공으로 한 코미디 스핀오프. 원작의 진지한 세계관을 과장된 표현과 일상 코미디로 재구성했다. 애니메이션 연구에서는 장기 시리즈의 지속에 있어, 스핀오프가 본편의 무게감을 상쇄시키고 어린 연령층을 끌어들이는 통로 역할을 하는 구조를 보여주는 사례로 꼽힌다.",
+   "es": "Una serie derivada de tono humorístico protagonizada por el popular Rock Lee de Naruto, que recrea el mundo serio de la obra original mediante la deformación «chibi» y el humor cotidiano. Los estudios sobre anime la consideran un ejemplo de cómo, a la hora de mantener una serie de larga duración, una serie derivada relativiza la seriedad de la historia principal y sirve de puerta de entrada para los espectadores más jóvenes.",
+   "fr": "Une série dérivée humoristique mettant en scène Rock Lee, le personnage populaire de Naruto, qui revisite l'univers sérieux de l'œuvre originale à travers des personnages chibi et des situations comiques du quotidien. Les études sur l'animation considèrent cette série comme un exemple illustrant comment, dans le cadre d'une longue série, une série dérivée permet d'alléger le ton de l'histoire principale et sert de porte d'entrée pour les jeunes spectateurs.",
+   "zh": "这是一部以《火影忍者》人气角色李洛克为主角的搞笑衍生作品。它通过夸张的造型和日常搞笑桥段，重新诠释了原作严肃的世界观。在动画学领域，该作品被视为一个典型案例，展示了衍生作品如何在长期系列作品的持续发展中，通过淡化正传的沉重感，从而为低龄观众提供进入该系列的切入点。",
+   "zht": "以《火影忍者》人氣角色李洛克為主角的搞笑衍生作品。透過卡通化風格與日常搞笑橋段，重新詮釋原作嚴肅的世界觀。在動畫研究領域中，此作被視為一個典型案例，展現了衍生作品如何在長期連載系列中，透過淡化正傳的沉重感，並作為吸引低齡觀眾的切入點，從而維持系列作品的持續性。",
+   "pt": "Um spin-off cômico estrelado pelo popular Rock Lee, de Naruto, que reconstrói o mundo sério da obra original por meio de personagens em estilo chibi e de um humor cotidiano. Os estudos sobre anime consideram essa série um exemplo de como, ao dar continuidade a uma longa série, um spin-off ameniza o tom sério da história principal e funciona como uma porta de entrada para o público mais jovem.",
+   "de": "Ein humorvolles Spin-off mit dem beliebten Rock Lee aus „Naruto“, das die ernste Welt der Vorlage durch Chibi-Darstellungen und Alltags-Komik neu interpretiert. In der Anime-Forschung wird es als Beispiel dafür herangezogen, wie ein Spin-off bei einer langjährigen Serie die Schwere der Hauptgeschichte relativiert und als Einstieg für jüngere Zuschauer dient.",
+   "it": "Uno spin-off comico con protagonista il popolare Rock Lee di Naruto, che ricostruisce il mondo serio dell’opera originale attraverso la stilizzazione chibi e la comicità quotidiana. Gli studi sull’anime lo considerano un esempio di come, nel corso di una lunga serie, uno spin-off possa alleggerire la serietà della trama principale e fungere da punto di accesso per gli spettatori più giovani."
+  },
+  "popularity": 28.166,
+  "rating": 6.4,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "STARZPLAY",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Aniverse Amazon Channel",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Aniverse Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "STARZPLAY",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "STARZPLAY"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w473",
+  "tmdbId": 45844,
+  "mediaType": "tv",
+  "year": 2013,
+  "era": "2010s",
+  "genres": [
+   "Action & Adventure",
+   "Animation",
+   "Drama",
+   "Sci-Fi & Fantasy",
+   "War & Politics"
+  ],
+  "studio": "XEBEC、Anime International Company",
+  "director": "",
+  "cast": [
+   "Rie Tanaka",
+   "Kenichi Suzumura",
+   "Takayuki Sugo",
+   "Aya Hisakawa",
+   "Minori Chihara"
+  ],
+  "img": "img/w473.jpg",
+  "originalTitle": "宇宙戦艦ヤマト２１９９",
+  "title": {
+   "ja": "宇宙戦艦ヤマト2199",
+   "en": "Star Blazers: Space Battleship Yamato 2199",
+   "ko": "우주전함 야마토 2199",
+   "es": "Uchuu Senkan Yamato 2199",
+   "fr": "Star Blazers : Space Battleship Yamato 2199",
+   "zh": "宇宙战舰大和号2199",
+   "zht": "宇宙戰艦大和號2199",
+   "pt": "Space Battleship Yamato 2199",
+   "de": "Star Blazers 2199 - Space Battleship Yamato",
+   "it": "Star Blazers 2199"
+  },
+  "overview": {
+   "ja": "時は西暦2199年、地球は絶望の淵に立たされていた。外宇宙から襲来した謎の星間国家＜ガミラス＞によって、遊星爆弾の無差別攻撃を受けていたのだ。人類は地下都市を築き抵抗を続けたが、遊星爆弾の死の影はその地下都市にも迫っていた。科学者によると、人類が滅亡するまでの猶予はおよそ一年…。国連宇宙軍の若き士官「古代 進」と「島 大介」は、火星に不時着した宇宙船から謎のカプセルを回収し地球へと帰還する。地球に帰還した古代と島を待っていたのは、人類最後の希望を託すべく進められていた＜ヤマト計画＞であった。それは、大マゼラン銀河の彼方にある未知の星イスカンダルから技術提供を受け、人類初の恒星間飛行を可能とする宇宙戦艦を建造し、ガミラスの攻撃によって汚染された地球を浄化再生させるシステムを受け取りに行くという計画だった。しかし、人類に残された猶予はあと一年しかない。ヤマトは果たして人類を救うことができるのか。",
+   "en": "The year is 2199. The human race has been crushed in their war with the Gamilos, driven into underground cities by the invader's assault. Scientists estimate they have only a year left. The young officers Susumu Kodai and Daisuke Shima receive a mysterious capsule from a ship that made an emergency landing on Mars and return with it to Earth. It contains humanity's last hope: the planet Iscandar on the other side of the Magellan Galaxy has the technology to defeat the Gamilos and restore the planet. The space battleship Yamato is entrusted with this task, but they have only one year before humanity ends.",
+   "ko": "2199년 인류는 가미라스 제국과의 전쟁에서 패배하여 그들의 공격을 피해 지하도시로 내몰리게 되었다. 남은 생존 기간은 일년. 젊은 장교 코다이 스스무와 시마 다이스케는 화성에 불시착한 우주선으로부터 정체불명의 캡슐을 얻어 지구로 가져온다. 그안에는 인류의 마지막 희망이 들어 있었다. 마젤란 은하의 반대편에 가미라스를 물리치고 지구를 복구할 기술을 가진 이스칸다르 행성이 있다는 것이었다. 우주전함 야마토가 이 임무를 맏게 되었다. 이제 인류에게 남은 기간은 일년.",
+   "es": "Año 2199, la Tierra fue bombardeada por el planeta Gamilus y contaminada por la radiactividad de sus ataques con asteroides, la faz de la tierra se ha borrado, los océanos se han evaporado y la radiación ha llegado hasta gran parte del subsuelo. 2 cadetes: Kodai Susumu y Shima Daisuke descubren una bella mujer que yace muerta y que tiene en su poder una cápsula con un mensaje de la hermana de aquella chica, quien se identifica como Starsha, reina del planeta Iscandar. Ella ofrece su ayuda a los terrestres enviándoles un plano para la construcción de un motor que les permitirá viajar más rápido que la luz y así poder alcanzar, en menos de 1 año, el sistema Sunzar donde está el planeta Iscandar.",
+   "fr": "L'année est 2199. La race humaine a été écrasée dans sa guerre contre les Gamilos, poussée dans les villes souterraines par l'assaut de l'envahisseur. Les scientifiques estiment qu'il ne leur reste qu'une année. Les jeunes officiers Susumu Kodai et Daisuke Shima reçoivent une capsule mystérieuse d'un navire qui a fait un atterrissage d'urgence sur Mars et est retourné avec lui sur Terre. Il contient le dernier espoir de l'humanité: la planète Iscandar de l'autre côté de la Galaxie de Magellan a la technologie pour vaincre les Gamilos et restaurer la planète. Le vaisseau spatial Yamato est chargé de cette tâche, mais ils n'ont qu'une année avant la fin de l'humanité.",
+   "zh": "西元2199年，来自太阳系外的敌人加米拉斯帝国，为了挽救母星的危亡，开始侵略其他星球。地球军在与加米拉斯帝国军的交战中惨败，同时加米拉斯帝国军向地球发射大量含有放射能的游星炸弹。地球的抵抗力量越来越弱。本与加米拉斯为双子星球的伊斯坎达尔星球仗义相助，向地球发送了波动引擎和波动炮的设计图纸，并告知地球军本星球拥有清除放射能的设备“宇宙清洗器D”。在与欧洲、美洲失去联系的情况下，地球防卫军利用伊斯坎达尔星球提供的技术将沉睡于海底的大和号改造为宇宙战舰。大和号全体乘员踏上了取回“宇宙清洗器D”的漫漫征程。",
+   "zht": "西元2191年，地球人類於史上首次與地球外智慧生命體接觸，兩者之間並引發戰端。對方名為「卡米拉斯」。在擁有壓倒性軍事力量的卡米拉斯攻擊下，地球防衛艦隊即將潰滅，且由於卡米拉斯冥王星基地發射的遊星炸彈對地球不斷轟炸，將人類逼進地下都市，大地一片枯竭，大氣遭到污染，地下都市中則因能源不足、飢餓、暴動等狀況將人類逼入絕境。並且覆蓋地表的汚染亦往地下都市侵蝕。2198年，地球接收了來自異星人行星「伊斯坎達爾」的「次元波動引擎」技術供應，並開啟了星際航行用宇宙戰艦「大和」號的建造計劃。2199年1月，經科學家估計後得出，人類距離滅絶只剩下一年的時間。沖田十三提督所率的聯合國宇宙軍第一艦隊，在冥王星宙域開始了「メ號作戰」。這場戰鬥中，有一艘暗號代碼為「天照」（アマテラス）的宇宙船飛入太陽系。於火星等待「天照」的古代進與島大介，將墜落宇宙船中的座艙回收，並由撤退的宇宙戰艦 霧島號 收容回到地球。回到地球，於「天照」計劃中回收的「波動核心」被裝進「大和」號，成為主要能源核心。古代等人均以遴選乘員身分受到召集。雖然他們估計受到召集是因為要啟動宇宙移民計畫「出雲計畫」（イズモ計画），但實際上發動的，卻是以前往異星人行星「伊斯坎達爾」接收汚染淨化系統為目的的「大和計畫」（ヤマト計画）。於地球拔錨的大和號，成功於太陽系內突破光速。帶著人類最後的一線希望，踏上了這場以一年為限的33萬6千光年旅程，前往大麥哲倫銀河星球「伊斯坎達爾」。",
+   "pt": "O ano é 2199. A raça humana foi esmagada em sua guerra com os Gamilos, levada às cidades subterrâneas pelo ataque do invasor. Os cientistas estimam que eles têm apenas um ano. Os jovens oficiais Susumu Kodai e Daisuke Shima recebem uma cápsula misteriosa de uma nave que fez um pouso de emergência em Marte e retornam com ela para a Terra. Ele contém a última esperança da humanidade: o planeta Iscandar do outro lado da Galáxia de Magalhães tem a tecnologia para derrotar os Gamilos e restaurar o planeta. O encouraçado espacial Yamato é encarregado dessa tarefa, mas eles têm apenas um ano antes que a humanidade termine.",
+   "de": "Nach ihren ersten zaghaften Schritten im All steht die Menschheit im Jahre 2199 bereits kurz vor ihrer Vernichtung: Die Gamilas, ein mysteriöses, außerirdisches Großreich, haben die Erde nahezu unbewohnbar gemacht und die Erdnationen sprichwörtlich in den Untergrund getrieben. Die letzte Hoffnung auf Überleben liegt in der Technologie der Iscanderianer, welche nicht nur die Erde wieder bewohnbar machen, sondern gar das Tor in die Weiten des Weltraums aufstoßen würde! Das ehemalige Kriegsschiff „Yamato“ macht sich auf die lange, gefahrvolle Reise nach Iscandar. Es bleiben 365 Tage bis zur Vernichtung der Menschheit.",
+   "it": "Uchuu Senkan Yamato 2199 è una serie televisiva anime del 2013. Si tratta di un remake della prima stagione della serie degli anni settanta Space Battleship Yamato dell'autore Leiji Matsumoto.\n\nAnno 2199, la razza umana è stata quasi annientata dalla civiltà aliena del pianeta Gamilas attraverso il sistematico bombardamento della superficie con bombe termonucleari altamente radioattive. I sopravvissuti sono stati costretti a rifugiarsi in città sotterrane, ma gli scienziati stimano che potranno continuare a vivere al massimo per un altro anno, poiché la radioattività penetra sempre più in profondità. Inoltre, l'ultima flotta terrestre viene annientata nella battaglia di Plutone. L'ultima speranza per gli umani è rappresentata da una misteriosa tecnologia, donata da un lontano pianeta, Iscandar. Da quel mondo la regina Starsha invia sua sorella in una missione disperata per consegnare ai terrestri i progetti per costruire un motore interstellare, la tecnologia \"a onde moventi\", e consentire loro di raggiungere il suo pianeta che si trova dall'altro lato della galassia. La marina spaziale terrestre decide allora di trasformare in corazzata spaziale il relitto della nave da battaglia giapponese Yamato, affondata dagli americani alla fine della Seconda guerra mondiale. I giovani ufficiali Susumu Kodai e Daisuke Shima partono con la potentissima corazzata spaziale alla volta di Iscandar per recuperare la tecnologia con cui salvare la Terra dalla radioattività. Ma per portare a termine la loro missione, avranno soltanto un anno di tempo e dovranno attraversare combattendo l'enorme impero di Gamilas."
+  },
+  "view": {
+   "ja": "1974年の『宇宙戦艦ヤマト』を現代の映像技術と設定考証で作り直したリメイク。旧作のファンと新規層の双方を取り込み、「リメイクの成功例」として語られることが多い。アニメ学では、古典のリメイクにおける原典への敬意と更新のバランス、そして劇場先行公開とテレビ放送の複合展開の転換点として評価される。",
+   "en": "A remake of 1974's Space Battleship Yamato with modern visual technology and rebuilt setting logic, winning both old fans and new audiences; it is often cited as a successful remake. Anime studies values it for the balance between reverence for the original and renewal, and as a turning point in combining theatrical pre-release with TV broadcast.",
+   "ko": "1974년작 『우주전함 야마토』를 현대적인 영상 기술과 설정 고증을 바탕으로 재구성한 리메이크 작품이다. 원작 팬과 신규 시청자 모두를 사로잡아 ‘리메이크의 성공 사례’로 자주 거론된다. 애니메이션학에서는 고전 리메이크에 있어 원작에 대한 경의와 혁신의 균형, 그리고 극장 선공개와 TV 방영을 병행한 복합적인 전개 방식의 전환점으로 평가받는다.",
+   "es": "Un remake de la película «La nave espacial Yamato», de 1974, con tecnología visual moderna y una lógica argumental renovada, que ha conquistado tanto a los antiguos seguidores como a un nuevo público; a menudo se cita como un remake exitoso. Los estudios sobre el anime lo valoran por el equilibrio entre el respeto al original y la renovación, y como un punto de inflexión en la combinación del estreno en cines con la emisión televisiva.",
+   "fr": "Une nouvelle version du film « Space Battleship Yamato » de 1974, réalisée à l’aide de technologies visuelles modernes et d’une logique narrative repensée, qui a su séduire à la fois les fans de la première heure et un nouveau public ; elle est souvent citée comme un exemple de remake réussi. Les spécialistes de l’animation japonaise l’apprécient pour l’équilibre qu’elle trouve entre le respect de l’œuvre originale et son renouvellement, et la considèrent comme un tournant dans la combinaison de la sortie en salles et de la diffusion télévisée.",
+   "zh": "这是将1974年的《宇宙战舰大和号》运用现代影像技术和设定考据重新制作的翻拍版。该作品既吸引了原版粉丝，又赢得了新观众群，常被誉为“翻拍的成功范例”。在动画学领域，它被视为在经典作品翻拍中对原著的尊重与创新之间取得平衡的典范，同时也被视为从影院先行上映转向电视播出的重要转折点。",
+   "zht": "這是一部運用現代影像技術與設定考證，重新製作1974年《宇宙戰艦大和號》的翻拍作品。該作成功吸引了舊作粉絲與新觀眾群，常被譽為「翻拍的成功典範」。在動畫學領域中，本作被視為在經典作品翻拍時，如何在對原著的敬意與創新之間取得平衡的典範，同時也被視為從「先在戲院上映」轉向「電視播映」的複合式推廣模式之轉捩點。",
+   "pt": "Um remake do filme “Nave Espacial Yamato”, de 1974, com tecnologia visual moderna e uma lógica de enredo reformulada, que conquistou tanto os fãs de longa data quanto um novo público; é frequentemente citado como um remake de sucesso. Os estudos sobre anime o valorizam pelo equilíbrio entre a reverência ao original e a renovação, e como um marco na combinação do lançamento nos cinemas com a exibição na TV.",
+   "de": "Ein Remake des Films „Space Battleship Yamato“ aus dem Jahr 1974 mit moderner Bildtechnik und einer überarbeiteten Handlungslogik, das sowohl alte Fans als auch ein neues Publikum für sich gewinnen konnte; es wird oft als erfolgreiches Remake bezeichnet. In der Anime-Forschung wird es wegen der Ausgewogenheit zwischen Respekt vor dem Original und Erneuerung geschätzt und gilt als Wendepunkt bei der Kombination von Kinostart und anschließender Ausstrahlung im Fernsehen.",
+   "it": "Un remake della serie “Space Battleship Yamato” del 1974, realizzato con tecnologie visive moderne e una logica narrativa rivisitata, che ha conquistato sia i fan di vecchia data che un nuovo pubblico; viene spesso citato come un remake di successo. Gli studi sull’anime lo apprezzano per l’equilibrio tra il rispetto per l’originale e il rinnovamento, e lo considerano un punto di svolta nella combinazione tra l’uscita nelle sale e la trasmissione televisiva."
+  },
+  "popularity": 18.387,
+  "rating": 7.3,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w474",
+  "tmdbId": 49471,
+  "mediaType": "tv",
+  "year": 2013,
+  "era": "2010s",
+  "genres": [
+   "Action & Adventure",
+   "Animation",
+   "Drama",
+   "Mystery"
+  ],
+  "studio": "Lerche、Showgate、希望峰学园映像部",
+  "director": "",
+  "cast": [
+   "Megumi Ogata",
+   "Yoko Hikasa",
+   "Kanata Hongo",
+   "Chiwa Saito",
+   "Junichi Suwabe"
+  ],
+  "img": "img/w474.jpg",
+  "originalTitle": "ダンガンロンパ 希望の学園と絶望の高校生 The Animation",
+  "title": {
+   "ja": "ダンガンロンパ 希望の学園と絶望の高校生 The Animation",
+   "en": "Danganronpa: The Animation",
+   "ko": "단간론파 희망의 학원과 절망의 고교생",
+   "es": "Danganronpa The Animation",
+   "fr": "Danganronpa: The Animation",
+   "zh": "弹丸论破",
+   "zht": "槍彈辯駁 希望學園與絕望高中生 The Animation",
+   "pt": "Danganronpa: The Animation",
+   "de": "Danganronpa",
+   "it": "Danganronpa: The Animation"
+  },
+  "overview": {
+   "ja": "卒業するだけで人生の成功が約束されるという、｢私立 希望ヶ峰学園｣。“超高校級”と呼ばれる、突出した才能を持つ生徒たちだけが集められるエリート高校への入学を抽選によって許された苗木誠。学園の門に足を踏み入れた途端に身体を走る衝撃。そして次に目を覚ました時、彼は14人の仲間たちと封鎖された校舎に閉じ込められていることを知る。戸惑う苗木たちに学園長を名乗る｢モノクマ｣は、｢これからみなさんには一生、ここで暮らしていただきます。学園から卒業したければ、仲間を殺さなければなりません｣と告げて…。",
+   "en": "Being just a normal student without a special talent, Makoto Naegi wins a lottery to attend the prestigious Hope's Peak Academy where only the top prodigies attend. However, instead of this being the beginning of a wonderful high school life, it's a ticket to despair, because the only way to graduate from Hope's Peak Academy is to kill one of your fellow students or be one of their victims.",
+   "ko": "전국으로부터 스포츠나 학문은 물론이고 갬블, 점술, 프로그래밍 등 각종 분야의 초고교급 재능을 가진 소수의 학생들을 선발해 교육하는 특수고교에 초고교급 행운이란 명목으로 추첨을 통해 입학한 소년 나에기 마코토. 첫 등교날 그는 다른 신입생들과 함께 학교 내부에 감금을 당하고, 어디선가 나타난 정체불명의 기계 곰 모노쿠마의 명령에 따라 서로를 죽인 뒤 범인을 추리해내야 하는 살인게임을 강요받는다.",
+   "es": "Un grupo de 15 estudiantes de secundaria que sobresalen en sus propios campos (ej:shaman, deportista, Idol) son invitados a la Academia Hope Peak, una secundaria que solo acepta lo mejor de lo mejor. Graduarse de esta academia significa éxito asegurado en la vida. Poco después de llegar, los estudiantes se ven atrapados en la escuela, con todas las entradas y ventanas selladas, por un sádico oso de peluche llamado \"Monokuma\", quien ha tomado control de las instalaciones y les da dos opciones a los estudiantes: 1) Vivir por el resto de sus vidas dentro de las paredes de la escuela, o, 2) intentar escapar de esta \"graduándose\". Para graduarse un estudiante tiene que realizar un \"Asesinato perfecto\", matando a uno de sus compañeros sin ser descubierto por el resto de los estudiantes. Si el culpable es descubierto, este será \"castigado\". Si se sale con la suya, el quedara en libertad y el resto de los estudiantes serán \"castigados\".",
+   "fr": "Un groupe de 15 étudiants d’élite est rassemblé dans un lycée très spécial. L’école est sous la direction d’un ours appelé Monokuma, il leur explique que leur diplôme s’articule autour d’assassinats. La seule façon d’obtenir leur diplôme est de tuer l’un de leurs camarades de classe sans être découvert. Si les autres découvrent l’identité du tueur, l’assassin est le seul a être exécuté. Toutefois, si ils ne parviennent pas à attraper le tueur, seul l’assassin est diplômé et les autres sont annihilés.",
+   "zh": "据说光仅仅是从那里毕业，人生的成功就等于掌握在手掌心的“私立希望之峰学园”。然而能够进入这学园的，仅限于极少数的人们——被称为“超高校级”，拥有突出才能的学生们而已……而现在，有一位少年正准备踏入这一所学园。没有什么值得一提的特征，极为平凡的主角·苗木诚。他就是透过抽选，拥有入学许可的唯一一位“超高校级”的幸运的持有者。面对自己的幸运及崭新的环境，苗木难掩心中的兴奋。但是等待着他的，却是完全想象不到的事态。当苗木踏进这学园的大门的同时，冲击遍布了整个身体。苗木再次睁开眼睛时，他与其他14名伙伴一同得知被困在已经封锁住的学校内。紧接着自称为校长的黑白熊出现在因为突发情况而不知所措的苗木等人面前，他向大家这么宣布：“从现在开始就要请大家在这里生活一辈子。如果想要从学园毕业的话，你们必须要将伙伴给杀死”……",
+   "zht": "主角苗木誠於希望之峰學園舉行開學典禮當天踏進校門後不久便突然暈倒。當他醒來時發現自己身旁有一張和惡作劇沒兩樣的入學章程。他在看完章程後環顧四周，這下他才發現自己身在一個窗戶被金屬板所封閉的教室……",
+   "pt": "Hope's Peak Academy é uma escola de elite que aceita apenas os alunos mais talentosos. Indivíduos que se matriculam com sucesso recebem seus títulos exclusivos, refletindo adequadamente suas habilidades e características. Dos quinze candidatos admitidos na escola peculiar naquele ano, Makoto Naegi é um indivíduo completamente comum que foi aceito por pura sorte, com o título de \"Super Sorte de Nível Médio\". Naegi e seus colegas de classe estão inicialmente em êxtase por serem escolhidos para estudar nesta prestigiada instituição, mas esses sentimentos de felicidade são de curta duração.",
+   "de": "Im ersten Moment noch froh darüber, eine Einladung zur Oberschule bekommen zu haben, erwacht Naegi kurz darauf in einem Klassenzimmer der Schule - ohne Erinnerung daran, wie er dorthin gekommen ist.\n\nKurz darauf findet er noch weitere Schüler, welchen allesamt dasselbe passiert ist. Doch bevor sie sich großartig wundern können, was genau vor sich geht, begrüßt sie auch schon der Direktor der Schule, ein kleiner Teddybär.\n\nVon ihm erfahren sie, dass sie an einem Spiel teilnehmen. Die Schüler müssen unbemerkt einen anderen umbringen, wird der Täter in der darauffolgenden Gerichtsverhandlung überführt muss er sterben. Liegen die Schüler allerdings falsch, werden sie umgebracht und der Täter darf das abgeriegelte Schulgebäude endlich verlassen. Der Beginn eines tödlichen Spiels.",
+   "it": "Essendo solo uno studente normale senza un talento speciale, Makoto Naegi vince una lotteria per partecipare alla prestigiosa Hope's Peak Academy, dove partecipano solo i migliori prodigi. Tuttavia, invece di essere l'inizio di una meravigliosa vita da liceo, è un biglietto per la disperazione, perché l'unico modo per diplomarsi alla Hope's Peak Academy è uccidere uno dei tuoi compagni studenti o essere una delle loro vittime."
+  },
+  "view": {
+   "ja": "人気ゲーム『ダンガンロンパ』の最初のアニメ化で、「学級裁判」の推理と議論をアニメの時間構成に落とし込むことに挑んだ作品。アニメ学では、ゲーム固有の対話・証拠提示の文法をアニメへ翻訳する際の圧縮と取捨の問題を示す作例として、メディアミックス研究の素材になる。",
+   "en": "The first anime adaptation of the Danganronpa games, attempting to fit the class trials' deduction and debate into anime's time structure. Anime studies uses it in media-mix research as a case of the compression and selection problems that arise when translating a game's grammar of dialogue and evidence presentation into animation.",
+   "ko": "인기 게임 『단간론파』의 첫 애니메이션화로, ‘학급 재판’의 추리와 토론을 애니메이션의 시간 구성에 녹여내는 데 도전한 작품이다. 애니메이션학에서는 게임 고유의 대화 및 증거 제시 방식을 애니메이션으로 옮길 때 발생하는 압축과 선별의 문제를 보여주는 사례로서, 미디어 믹스 연구의 소재가 된다.",
+   "es": "La primera adaptación al anime de los videojuegos de Danganronpa, en la que se intentó adaptar la deducción y el debate de los juicios de clase a la estructura temporal del anime. Los estudios sobre el anime la utilizan en la investigación sobre el «media mix» como un ejemplo de los problemas de compresión y selección que surgen al trasladar la gramática del diálogo y la presentación de pruebas de un videojuego a la animación.",
+   "fr": "Première adaptation en anime des jeux « Danganronpa », qui tente d’intégrer les déductions et les débats des « procès de classe » dans la structure temporelle propre à l’anime. Les études sur l’anime s’en servent, dans le cadre de la recherche sur le « media mix », comme exemple illustrant les problèmes de compression et de sélection qui surgissent lorsqu’on transpose la grammaire du jeu — en matière de dialogues et de présentation des preuves — dans l’animation.",
+   "zh": "作为人气游戏《弹丸论破》的首部动画改编作品，该作尝试将“学级审判”中的推理与辩论融入动画的时间结构之中。在动画学领域，该作作为将游戏特有的对话与证据呈现规则转化为动画形式时所面临的压缩与取舍问题的典型案例，已成为跨媒体研究的重要素材。",
+   "zht": "本作是人氣遊戲《彈丸論破》的首部動畫化作品，嘗試將「班級審判」中的推理與辯論融入動畫的時間結構之中。在動畫學領域中，本作作為將遊戲特有的對話與證據呈現規則轉譯為動畫時，所面臨的壓縮與取捨問題之範例，已成為跨媒體研究的重要素材。",
+   "pt": "A primeira adaptação para anime dos jogos Danganronpa, que tentou adequar a dedução e o debate dos julgamentos em sala de aula à estrutura temporal do anime. Os estudos sobre anime utilizam essa obra em pesquisas sobre media-mix como um caso ilustrativo dos problemas de compressão e seleção que surgem ao traduzir a gramática do diálogo e da apresentação de evidências de um jogo para a animação.",
+   "de": "Die erste Anime-Adaption der „Danganronpa“-Spiele, bei der versucht wurde, die Deduktions- und Debattenelemente der Klassenprozesse in die zeitliche Struktur eines Animes einzubinden. In der Anime-Forschung wird sie im Rahmen der Media-Mix-Forschung als Beispiel für die Probleme der Komprimierung und Auswahl herangezogen, die entstehen, wenn die Spielregeln für Dialoge und die Darstellung von Beweisen aus einem Spiel in eine Animation übertragen werden.",
+   "it": "Il primo adattamento anime dei videogiochi della serie Danganronpa, che ha cercato di adattare i processi di deduzione e dibattito delle “class trials” alla struttura temporale tipica degli anime. Gli studi sull’anime lo utilizzano, nell’ambito della ricerca sul media mix, come caso esemplificativo dei problemi di compressione e selezione che sorgono quando si traduce la grammatica del dialogo e la presentazione delle prove propria di un videogioco in un’animazione."
+  },
+  "popularity": 14.491,
+  "rating": 7.58,
+  "providers": {
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w475",
+  "tmdbId": 61339,
+  "mediaType": "tv",
+  "year": 2014,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "東映アニメーション、Kodansha",
+  "director": "",
+  "cast": [
+   "Kotono Mitsuishi",
+   "Hisako Kanemoto",
+   "Rina Sato",
+   "Ami Koshimizu",
+   "Shizuka Itoh"
+  ],
+  "img": "img/w475.jpg",
+  "originalTitle": "美少女戦士セーラームーンCrystal",
+  "title": {
+   "ja": "美少女戦士セーラームーンCrystal",
+   "en": "Sailor Moon Crystal",
+   "ko": "미소녀 전사 세일러 문 Crystal",
+   "es": "Sailor Moon Crystal",
+   "fr": "Sailor Moon Crystal",
+   "zh": "美少女战士Crystal",
+   "zht": "美少女戰士Crystal",
+   "pt": "Sailor Moon Crystal",
+   "de": "Sailor Moon Crystal",
+   "it": "Sailor Moon Crystal"
+  },
+  "overview": {
+   "ja": "月野うさぎは、ちょっとドジで泣き虫だけど、元気いっぱいの中学2年生。ある日、額に三日月模様をもつ黒猫「ルナ」と出会い、愛と正義のセーラー服美少女戦士「セーラームーン」に変身することに！ セーラームーンは他のセーラー戦士とともに幻の銀水晶を探し出し、プリンセスを守ることができるのか…!?",
+   "en": "Usagi Tsukino is chosen to be a guardian of justice and is sent on a quest to locate a Silver Crystal before the Dark Kingdom invades the Earth.",
+   "ko": "세일러 문 탄생 20주년 기념 프로젝트로 준비한 미소녀 전사 세일러 문 시리즈 신작 애니메이션.  원작 만화에 기반한 리부트로 원작과 구작 애니메이션은 동시에 시작해서, 커다란 줄거리를 제외한 많은 것, 특히 츠키노 우사기, 히노 레이, 텐오 하루카 등 많은 주역 인물들의 캐릭터성이 다들 다르다.",
+   "es": "Usagi Tsukino es una estudiante de segundo curso un poco torpe y llorica, pero que siempre está llena de energía. Un día se encuentra con Luna, un gato negro con una luna creciente en la frente, y se transforma en “Sailor Moon”, una guerra del amor y la justicia que luce un traje especial. Elegida como la guardiana de la justicia, a Usagi se le encomienda la misión de encontrar el “Cristal de plata ilusorio” junto a otras Sailor y de proteger a la Princesa. Mientras tanto, la Reina Beryl, realeza del Reino Oscuro, envía secuaces a la ciudad en la que vive Usagi para arrebatarle el Cristal, que resulta ser un objeto con un poder inmenso. Y entonces, extraños sucesos comienzan a darse… ¡¿Podrá Sailor Moon, acompañada del resto de Sailor, encontrar el Cristal y proteger a la Princesa?!",
+   "fr": "Un jour, Usagi Tsukino rencontre Luna, un chat noir marqué d’un croissant de lune sur le front, et se transforme en Sailor Moon ! En tant que gardienne choisie de la justice, Usagi a pour mission de protéger une princesse, de retrouver ses camarades Gardiennes et de découvrir le Cristal d’Argent légendaire.",
+   "zh": "据悉，在很早之前就有付出过动画化消息的《美少女战士Sailor Moon》，但是一直都没有相应后续的消息发布，直至今日，才刚刚发布了此作动画化的相关消息，据了解，其现在官方终于发布了新作动画终于迎来了开播日期的相关消息，已经确定《美少女战士》动画版将在今年夏季7月进行开播，敬请关注吧。 \n\n　　动画化《美少女战士》官方称它将会于2014年7月在NICONICO动画网站中全球同步开播，这对于许多粉丝来说 ，绝对是一个非常好的消息，另外，大家之前就一直非常关注的动画制作如今也也公布了，其动画是将由东映动画负责制作的。而其动画的监督已经确定是在2009年参与过《ONE PIECE FILM STRONG WORLD》等杰出作品制作的境宗久担任，相信这个不会让大家失望吧。在系列构成方面，确定由小林雄次担任，此外，为此部作品献唱主题曲的如之前报道中所说的一样，是桃色幸运草Z组合。",
+   "zht": "月野兔是一個個性迷糊又愛哭的中學二年級女生，有一天在路上遇上了一隻額頭上有著三日月印的黑貓露娜。此契機使之變身為愛與正義的水手服美少女戰士 Sailor Moon。小兔與其朋友化身為戰士的使命，在於找尋幻之銀水晶以保護某個王國的公主。另一方面黑暗帝國的貝莉爾女王顯現，為了得到幻之銀水晶，派部下至兔居住的城鎮中引發了各樣奇怪的事情。到底一眾美少女戰士能否完成她們的使命？",
+   "pt": "Usagi Tsukino e suas amigas descobrem que têm o poder de se transformar em guardiãs Sailor para proteger o mundo contra a maldade.",
+   "de": "Usagi Tsukino, eine leicht unbeholfenes, weinerliches Mädchen, im zweiten Jahr der Mittelschule, trifft eines Tages auf eine schwarze Katze mit einem Halbmondsymbol auf der Stirn und verwandelt sich in Sailor Moon, die Hüterin von Gerechtigkeit und Liebe. Schnell stellt sich heraus, dass dieses Zusammentreffen kein Zufall war und Usagi erhält – zusammen mit den anderen Wächterinnen – den Auftrag, den Illusion Silver Crystal zu finden und die Prinzessin Serenity zu beschützen.\n\nWährenddessen sendet auch Beryl, die Königin des dunklen Königreichs, ihre Lakaien aus, um den Illusion Silver Crystal zu finden. Ein Kampf um diesen unheimlich mächtigen Kristall scheint unvermeidlich.",
+   "it": "Usagi Tsukino frequenta la seconda media è un po' goffa e piagnucolona, ma piena di energia. Un giorno incontra Luna, una gatta nera con la mezzaluna sulla fronte, che le dona una spilla che le consente di trasformarsi in Sailor Moon: la bella guerriera dell'amore e della giustizia. Come guerriera della giustizia\", Usagi ha la missione di ritrovare il Cristallo d'Argento Illusorio con le altre guerriere e proteggere \"Princess\", la principessa del regno della Luna. Tuttavia, la regina del Dark Kingdom (Queen Beryl) invia i suoi servitori a Tokyo, per cercare il cristallo e il suo immenso potere causando una serie di strani eventi che cambieranno la vita di Usagi."
+  },
+  "view": {
+   "ja": "武内直子の原作漫画に忠実な形で再アニメ化された『セーラームーン』の新シリーズ。原作準拠のリメイクという方針自体が、90年代版への再評価と並走した。アニメ学では、古典少女漫画の映像化における「原作の絵柄と物語への回帰」をめぐる議論の中心作として位置づけられる。",
+   "en": "A new Sailor Moon series re-adapted faithfully from Naoko Takeuchi's original manga. The policy of fidelity to the source itself ran alongside a re-evaluation of the 1990s version. Anime studies positions it at the centre of debates about returning to a classic shojo manga's artwork and story in adaptation.",
+   "ko": "타케우치 나오코의 원작 만화에 충실한 형태로 재애니메이션화된 『세일러문』의 신작 시리즈. 원작을 충실히 따르는 리메이크라는 방침 자체가 90년대 버전에 대한 재평가와 나란히 진행되었다. 애니메이션학에서는 고전 소녀 만화의 영상화 과정에서 ‘원작의 그림체와 이야기로의 회귀’를 둘러싼 논의의 중심 작품으로 자리매김하고 있다.",
+   "es": "Una nueva serie de Sailor Moon readaptada fielmente a partir del manga original de Naoko Takeuchi. La política de fidelidad a la obra original fue acompañada de una reevaluación de la versión de los años noventa. Los estudios sobre anime la sitúan en el centro de los debates sobre el retorno al estilo artístico y la historia de un manga shojo clásico en las adaptaciones.",
+   "fr": "Une nouvelle série « Sailor Moon », fidèlement réadaptée du manga original de Naoko Takeuchi. Cette volonté de fidélité à l'œuvre originale s'est accompagnée d'une réévaluation de la version des années 1990. Les études sur l'animation la placent au cœur des débats concernant le retour, dans les adaptations, au style graphique et à l'intrigue d'un manga shojo classique.",
+   "zh": "这是忠实于武内直子原作漫画而重新动画化的《美少女战士》新系列。这一“遵循原作进行重制”的方针本身，与对90年代版作品的重新评价相辅相成。在动画学领域，该作品被视为围绕“古典少女漫画影像化中对原作画风与故事的回归”这一议题展开讨论的核心作品。",
+   "zht": "這部《美少女戰士》新系列動畫，忠實重製自武內直子的原著漫畫。這種「依循原作進行重製」的方針本身，便與對90年代版作品的重新評價並行不悖。在動畫學領域中，本作被視為關於「古典少女漫畫影像化時對原作畫風與故事的回歸」這項議題的核心討論對象。",
+   "pt": "Uma nova série de Sailor Moon, readaptada fielmente do mangá original de Naoko Takeuchi. A política de fidelidade à obra original ocorreu em paralelo a uma reavaliação da versão da década de 1990. Os estudos sobre anime a colocam no centro dos debates sobre o retorno à arte e à história de um mangá shojo clássico nas adaptações.",
+   "de": "Eine neue „Sailor Moon“-Serie, die originalgetreu nach dem Manga von Naoko Takeuchi neu adaptiert wurde. Das Bestreben, dem Original treu zu bleiben, ging einher mit einer Neubewertung der Version aus den 1990er Jahren. In der Anime-Forschung steht diese Serie im Mittelpunkt der Debatten über die Rückkehr zu den künstlerischen Elementen und der Handlung eines klassischen Shojo-Mangas bei Adaptionen.",
+   "it": "Una nuova serie di Sailor Moon, fedelmente riadattata dal manga originale di Naoko Takeuchi. La scelta di rimanere fedeli all’opera originale è andata di pari passo con una rivalutazione della versione degli anni ’90. Gli studi sull’anime la collocano al centro dei dibattiti sul ritorno allo stile grafico e alla trama di un classico manga shojo negli adattamenti."
+  },
+  "popularity": 17.666,
+  "rating": 8.143,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w476",
+  "tmdbId": 62715,
+  "mediaType": "tv",
+  "year": 2015,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "Toei Company、東映アニメーション、Fuji Television Network、YOMIKO Advertising",
+  "director": "",
+  "cast": [
+   "Masako Nozawa",
+   "Ryo Horikawa",
+   "Hiromi Tsuru",
+   "Koichi Yamadera",
+   "Takeshi Kusao"
+  ],
+  "img": "img/w476.jpg",
+  "originalTitle": "ドラゴンボール超（スーパー）",
+  "title": {
+   "ja": "ドラゴンボール超（スーパー）",
+   "en": "Dragon Ball Super",
+   "ko": "드래곤볼 슈퍼",
+   "es": "Dragon Ball Super",
+   "fr": "Dragon Ball Super",
+   "zh": "龙珠超",
+   "zht": "七龍珠超",
+   "pt": "Dragon Ball Super",
+   "de": "Dragonball Super",
+   "it": "Dragon Ball Super"
+  },
+  "overview": {
+   "ja": "鳥山明オリジナル原案のテレビ新シリーズ！今回のシリーズは、悟空が史上最強の敵・魔人ブウとの壮絶な戦いを制し平和を取り戻した地球のその後からスタートする。長い眠りから目覚めた破壊の神ビルスとの出会い、かつて「宇宙の帝王」と恐れられたフリーザの復活など、悟空たちに次々と迫る脅威に加え、地球の周辺では星が消える不思議な現象が起こっていた。地球に何が起こっているのか・・・。",
+   "en": "With Majin Buu defeated, Goku has taken a completely new role as...a radish farmer?! With Earth at peace, our heroes have settled into normal lives. But they can’t get too comfortable. Far away, the powerful God of Destruction, Beerus, awakens to a prophecy revealing his demise at the hands of an even more formidable being. When his search for the Saiyan God brings him to Earth, can Goku and his friends take on their strongest foe yet?",
+   "ko": "오공은 사상 최대의 강적인 마인 부우와의 처절한 사투 끝에 마인 부우를 제압하는데 성공하고, 지구에는 다시 평화가 찾아온다. 그렇게 평화로운 나날을 보내던 중, 오랜 잠에서 깨어난 파괴의 신 비루스가 등장하고, 과거 우주의 제왕으로 불리며 사람들을 공포에 떨게 했던 프리저마저 부활하는 등, 오공 일행을 위협하는 일들이 끊임없이 발생한다. 거기에 지구 주변에서 갑자기 별들이 사라지는 기묘한 현상까지 일어나기 시작하면서 지구에는 또 다시 불길한 위기감이 감돈다. 오공 일행은 이 위기를 타파하고 지구의 평화를 지키기 위해 다시 힘을 모아 일어서기로 하는데...",
+   "es": "Tras la batalla contra Majin Buu, la paz regresó a la Tierra y ahora Goku, presionado por Chichi, trabaja como granjero mientras entrena a escondidas. Pero todo cambia con el fatídico despertar de Beerus el Dios de la Destrucción tras una larga siesta de 39 años. En su letargo, ha tenido un sueño premonitorio acerca de aquel que ha de ser su rival: el Super Saiyan Dios.",
+   "fr": "Après le combat contre Boo, la Terre connait une période de paix. Cependant, le dieu de la destruction, Beerus, vient de se réveiller d'un sommeil de 39 ans avec l'intention d'affronter le Super Saïyen Divin, le guerrier légendaire dont parle une ancienne prophétie exprimée par le Poisson Oracle.",
+   "zh": "结束了与魔人布欧的惨烈之战后，多灾多难的地球重归和平，而作为救世主存在的孙悟空（野泽雅子 配音）还生人间，和家人们过着无忧无虑的快乐生活。这边厢Z战士们安享太平，遥远的宇宙最深处，一个可怕的神明悠然苏醒。他是破坏神比鲁斯（山寺宏一 配音），嗜好美食又无比任性，稍有不满意的地方便面不改色地摧毁一颗星球以及上面的生命，堪称是界王神都不敢轻易招惹的可怕神明。受一个神秘之梦的侵扰，比鲁斯决定寻找强大的对手比试一番。他和随从维斯（森田成一 配音）来到了地球。孙悟空和伙伴们面临前所未有的挑战，而他将朝着神的境界全力冲刺……本片是由鸟山明担任原案所开启的全新的龙珠故事。",
+   "zht": "悟空與魔人佈歐的壯絕戰鬥結束後，地球重新恢復和平之後發生的故事。與自漫長沉睡中覺醒的破壞神比魯斯的相遇，加上曾經被人敬畏為「宇宙帝王」的弗利薩的複活，在這些接連迫近悟空等人的威脅之上，地球周邊還發生了星球消失的不可思議現象，更有神祕的新角色「象帕」登場。",
+   "pt": "Seis meses após a derrota de Majin Buu, Goku arranja um novo emprego como... fazendeiro de nabos? Agora que a Terra está em paz, nosso heróis levam vidas mundanas, mas não por muito tempo. Longe dali, Bills, o poderoso Deus da Destruição, recebe uma profecia de que encontrará seu fim nas mãos de um ser ainda mais poderoso, e sua busca pelo Deus dos Saiyajins o traz para a Terra. Será que Goku e seus amigos conseguirão derrotar seu mais poderoso inimigo até então?",
+   "de": "Son Goku und seine Freunde genießen das ruhige Leben auf der Erde. Doch das friedliche Idyll wird urplötzlich gestört, als Beerus, der Gott der Zerstörung, aus einem langen Schlaf erwacht und zusammen mit seinem Begleiter Whis bei Bulmas Geburtstagsfeier auftaucht. Sie haben die letzten verbliebenen Saiyajins, Vegeta und Son Goku, aufgespürt, in der Hoffnung, unter ihnen den Super-Saiyajin-Gott zu finden. Zu Beerus’ Verdruss wissen die beiden nichts darüber, dabei hatte er sich auf einen Kampf gefreut. Als Boo ihn dann auch noch erzürnt, schwört er die Erde auszulöschen. Nun liegt es erneut an Son Goku, den Gott der Zerstörung aufzuhalten und die Vernichtung des Planeten zu verhindern …",
+   "it": "Dopo la sconfitta di Majin Bu, la pace è tornata sulla Terra e Goku e i suoi amici hanno ripreso la loro vita quotidiana. Tuttavia, una nuova e sconfinata minaccia sta per risvegliarsi: potenti divinità e avversari provenienti da universi paralleli sono pronti a mettersi alla prova, dando inizio a una nuova, grandiosa era di battaglie per Goku e i suoi compagni."
+  },
+  "view": {
+   "ja": "鳥山明の原案・キャラクターデザインによる『ドラゴンボール』の正史続編。映画の成功を受けてテレビシリーズとして再始動し、世界的な同時代人気を回復した。アニメ学では、世界的IPが「原作者の関与」を前面に出して正統性を再構築する手法と、配信時代の国際同時展開の代表例として論じられる。",
+   "en": "A canonical Dragon Ball sequel with story drafts and character designs by Akira Toriyama, restarted as a TV series after the films' success and restoring the franchise's worldwide contemporary popularity. Anime studies discusses it as a case of a global IP rebuilding its legitimacy by foregrounding the original author's involvement, and of simultaneous international rollout in the streaming era.",
+   "ko": "아키라 토리야마의 원안 및 캐릭터 디자인을 바탕으로 한 『드래곤볼』의 정식 속편. 영화의 성공에 힘입어 TV 시리즈로 재출범하며, 전 세계적으로 당시의 인기를 되찾았다. 애니메이션학에서는 세계적인 IP가 ‘원작자의 참여’를 전면에 내세워 정통성을 재구축하는 기법과, 스트리밍 시대의 국제 동시 방영을 대표하는 사례로 논의된다.",
+   "es": "Una secuela canónica de Dragon Ball, con guiones preliminares y diseños de personajes de Akira Toriyama, que se relanzó como serie de televisión tras el éxito de las películas y que ha devuelto a la franquicia su popularidad actual en todo el mundo. Los estudios sobre anime la analizan como un caso de una propiedad intelectual global que reconstruye su legitimidad poniendo de relieve la participación del autor original, y como un ejemplo de lanzamiento internacional simultáneo en la era del streaming.",
+   "fr": "Suite canonique de *Dragon Ball*, dont les ébauches scénaristiques et les dessins des personnages ont été réalisés par Akira Toriyama, relancée sous forme de série télévisée après le succès des films, ce qui a permis de redonner à la franchise sa popularité mondiale actuelle. Les études sur l’animation la présentent comme un exemple de propriété intellectuelle mondiale ayant su rétablir sa légitimité en mettant en avant l’implication de l’auteur original, ainsi que de lancement international simultané à l’ère du streaming.",
+   "zh": "这是由鸟山明担任原案及角色设计的《龙珠》正统续作。在电影取得成功后，该作品以电视动画系列的形式重启，重新赢得了全球范围内的同时代人气。在动画学领域，该作品被视为全球IP通过突出“原作者的参与”来重建正统性的手法，以及流媒体时代国际同步推出的代表性案例。",
+   "zht": "這部由鳥山明擔任原案與角色設計的《七龍珠》正史續作。在電影大獲成功後，該系列以電視動畫的形式重新啟動，並重拾了全球範圍內的當代人氣。在動畫研究領域中，本作被視為全球IP透過「原作者參與」來重塑正統性的手法，以及串流時代國際同步推出的代表性案例。",
+   "pt": "Uma sequência canônica de Dragon Ball, com rascunhos da história e desenhos dos personagens de Akira Toriyama, que foi relançada como série de TV após o sucesso dos filmes, restaurando a popularidade contemporânea da franquia em todo o mundo. Os estudos sobre anime abordam o caso como um exemplo de uma propriedade intelectual global que reconstrói sua legitimidade ao destacar o envolvimento do autor original, bem como de um lançamento internacional simultâneo na era do streaming.",
+   "de": "Eine kanonische Fortsetzung von „Dragon Ball“ mit Storyentwürfen und Charakterdesigns von Akira Toriyama, die nach dem Erfolg der Kinofilme als Fernsehserie neu aufgelegt wurde und der Franchise weltweit wieder zu zeitgemäßer Beliebtheit verhalf. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie ein globales IP seine Legitimität wiederherstellt, indem die Beteiligung des ursprünglichen Autors in den Vordergrund gerückt wird, sowie als Beispiel für eine gleichzeitige internationale Markteinführung im Zeitalter des Streamings.",
+   "it": "Un sequel canonico di Dragon Ball, con bozze della trama e disegni dei personaggi realizzati da Akira Toriyama, che è stato rilanciato come serie televisiva dopo il successo dei film, riportando il franchise alla popolarità mondiale di cui gode oggi. Gli studi sull’anime lo analizzano come un caso in cui un IP globale ha ricostruito la propria legittimità mettendo in primo piano il coinvolgimento dell’autore originale, nonché come esempio di lancio internazionale simultaneo nell’era dello streaming."
+  },
+  "popularity": 24.397,
+  "rating": 8.205,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Disney Plus",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Disney Plus",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Animation Digital Network",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Adultswim Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "BBC iPlayer"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w477",
+  "tmdbId": 63510,
+  "mediaType": "tv",
+  "year": 2015,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Comedy",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "Production I.G、dentsu、Kodansha、MBS、Pony Canyon",
+  "director": "Saki Nakagawa",
+  "cast": [
+   "Yuki Kaji",
+   "Yui Ishikawa",
+   "Marina Inoue",
+   "Hiroshi Kamiya",
+   "Yu Kobayashi"
+  ],
+  "img": "img/w477.jpg",
+  "originalTitle": "進撃！巨人中学校",
+  "title": {
+   "ja": "進撃！巨人中学校",
+   "en": "Attack on Titan: Junior High",
+   "ko": "진격! 거인중학교",
+   "es": "Ataque a los Titanes: Junior High",
+   "fr": "L'Attaque des Titans - Junior High School",
+   "zh": "进击！巨人中学",
+   "zht": "進擊！巨人中學校",
+   "pt": "Attack on Titan: Junior High",
+   "de": "Attack on Titan: Junior High",
+   "it": "Attack on Titan: Junior High"
+  },
+  "overview": {
+   "ja": "今日から中学一年生。学校中、いや世界中の巨人を駆逐してやる！そんな夢と希望を胸に入学式の朝を迎えたエレンはさっそく寝坊してしまう。幼馴染のミカサに起こされ、遅刻ギリギリに家を飛び出すエレンは通学路を爆走するなか、サシャ、ジャン、コニーといった他の小学校出身者たちと出会う。「ここが進撃中学校か」エレンたちが見上げる先にはそびえ立つ巨大な壁と校門。ここをくぐれば入学式が待っている。しかし、エレンは知らなかった。この進撃中学校は人間と巨人が共に通う人巨共学の学校だということを！果たしてエレンは巨人を駆逐することができるのか？！？",
+   "en": "Your favorite characters from Attack on Titan are back in…junior high school? Adapted from the hit spinoff manga series—Attack on Titan: Junior High (written by Saki Nakagawa), this parody reimagines Eren, Mikasa, Armin, and other characters from the original manga as students and teachers at Titan Junior High School.",
+   "ko": "스핀오브 작품. 칼 대신 연필을 쥔다! 거인은 사람대신 도시락을 먹는다!  거인에게 습격당해서 벽 안에 갇혀 새장 같은 생활을 하던 인류....는 꿈이었다?  아침부터 지각 위기에 처한 엘런을 미카사가 깨워 둘은 함께 학교를 향해 달린다.\n\n가는 길에 사샤, 장, 코니 등을 만나고 이들은 거대 벽처럼 생긴 학교에 도착한다. 이곳은 거인과 함께 다니는 학교였다!\n\n거인에게 도시락을 뺏긴 슬픈 경험이 있는 엘런. 오늘은 도시락을 지킬 수 있을 것인가?",
+   "es": "En esta serie parodia podremos ver a los protagonistas de la saga original (titanes incluidos) acudiendo al instituto Kyojin.",
+   "fr": "L'histoire suit Eren Yeager et Mikasa Ackerman entrant Titan Jr. High, une école où les humains et les Titans étudient dans la même région en coexistence. En raison d'un événement «traumatisant», où le Titan colossal a mangé son déjeuner au collège, Eren déteste les Titans, et essaie constamment de trouver un moyen de débarrasser la terre de leur espèce. A cause de cela, il a du mal à se faire des amis, beaucoup à l'inquiétude de Mikasa.",
+   "zh": "今天开始就是中学一年级了。将学校中，不对，是世界中的巨人驱逐出去。怀着这样的梦想与希望迎来开学典礼早晨的艾伦，立刻又睡过去了。被青梅竹马的三笠叫起来，在马上就要迟到时才飞奔出家门的艾伦在上学路上疾驰，途中遇到了萨莎、让、康尼等来自其他小学的人们。“这就是进击中学吗”艾伦等人仰望的是高耸入云的巨大墙壁和校门。进入这里的话，开学典礼就近在眼前了。但艾伦并不知道，这所学校有着人类决不能违逆巨人的校规？！？",
+   "zht": "改編自少年漫畫《進擊的巨人》、其性質類似《小涼宮春日的憂鬱》等作的官方同人四格漫畫，由原作者 諫山創在設計學校時的學妹 中川沙樹繪製。故事內除了放入了大量原作彩蛋之外，也追加了很多網路上二次創作的角色印象，可說是完全的粉絲向作品。\n\n世界觀與原作可說是完全不同，在這裡，巨人是能夠跟人類和平的上同一所學校的存在、但艾連因為五年前發生的某件事而痛恨巨人。而這個故事就是描述剛升上中學年紀的艾連和米卡莎，在這個人與巨人共同就讀的「進擊中學」中，和其他夥伴度過的有趣的日常。",
+   "pt": "Comédia escolar situada numa escola de ensino fundamental contando com os personagens originais do mangá, tais como Eren e Mikasa e sua batalha contra os Titãs. A série incorpora piadas enquanto usa a história e cenas marcantes de Shingeki no Kyojin como base.",
+   "de": "Attack on Titan: Junior High steckt die Geschichte des Originals statt in ein düsteres Fantasy-Setting, in eine heitere Schulkomödie. Die Geschehnisse spiegeln die Ereignisse der ersten Staffel von Attack on Titan bis zur 13. Folge in einem verzerrten Licht wieder.\n\nEren und seine Freunde versuchen, ihren Alltag an ihrer neuen Schule zu genießen, wären da nicht die gemeinen Titanen, die es auf ihre leckeren Bentos abgesehen haben.",
+   "it": "Eren e Mikasa si iscrivono al Liceo Titan, luogo speciale dove esseri umani e giganti studiano convivendo in armonia… più o meno. Eren ha infatti un cruccio: quando era alle scuole medie, il Gigante Colossale ha mangiato il suo pranzo. Da allora, il nostro eroe odia i giganti ed è in costante lotta per liberare la Terra dalla loro funesta presenza. Una lotta epica che si svolge in versione “chibi” ed è condita da innumerevoli gag!"
+  },
+  "view": {
+   "ja": "『進撃の巨人』の世界を学園ギャグとして組み替えたスピンオフ。巨人への恐怖という本編の核を、給食や部活の笑いに置き換える大胆な翻案である。アニメ学では、重厚な本編を持つシリーズにおけるパロディ・スピンオフの機能——緊張の緩和とキャラクターの愛着の増幅——を示す作例とされる。",
+   "en": "A spin-off rebuilding Attack on Titan's world as school comedy, daringly replacing the main story's core terror of the Titans with laughs about school lunches and clubs. Anime studies treats it as a case of the parody spin-off's functions within a heavy main series: releasing tension and amplifying affection for the characters.",
+   "ko": "『진격의 거인』의 세계를 학원 코미디로 재구성한 스핀오프. 거인에 대한 공포라는 본편의 핵심을 급식이나 동아리 활동의 유머로 대체한 대담한 각색이다. 애니메이션 연구 분야에서는, 중후한 본편을 가진 시리즈에서 패러디·스핀오프가 수행하는 기능——긴장 완화 및 캐릭터에 대한 애착 증대——을 보여주는 사례로 꼽힌다.",
+   "es": "Un spin-off que recrea el mundo de «Ataque a los titanes» en forma de comedia escolar, sustituyendo de forma atrevida el terror que inspiran los titanes —elemento central de la historia principal— por risas sobre los menús escolares y los clubes. Los estudios sobre el anime lo consideran un ejemplo de las funciones que desempeña un spin-off paródico dentro de una serie principal de gran intensidad: aliviar la tensión y reforzar el cariño hacia los personajes.",
+   "fr": "Un spin-off qui revisite l'univers de *L'Attaque des Titans* sous la forme d'une comédie scolaire, remplaçant avec audace la terreur centrale de l'histoire principale, celle des Titans, par des moments hilarants autour des repas à la cantine et des clubs scolaires. Les études sur l'anime considèrent ce spin-off comme un exemple de la fonction que peut remplir une parodie au sein d'une série principale au ton grave : relâcher la tension et renforcer l'attachement aux personnages.",
+   "zh": "这是一部将《进击的巨人》的世界观重新构思为校园喜剧的衍生作品。该作大胆地将正传的核心——对巨人的恐惧——替换为围绕学校午餐和社团活动的笑料。在动画研究领域，该作被视为一个典型案例，展示了在拥有厚重正传的系列作品中，恶搞与衍生作品所发挥的功能——缓解紧张感并增强观众对角色的喜爱。",
+   "zht": "這是一部將《進擊的巨人》世界觀改編為校園喜劇的衍生作品。這是一部大膽的改編之作，將正傳的核心——對巨人的恐懼——轉化為關於營養午餐與社團活動的笑料。在動畫學領域中，本作被視為展現了在擁有厚重正傳的系列作品中，惡搞與衍生作品所發揮的功能——緩解緊張感並增強對角色的喜愛——的典範案例。",
+   "pt": "Um spin-off que reconstrói o universo de *Attack on Titan* como uma comédia escolar, substituindo ousadamente o terror central dos Titãs — presente na história principal — por risadas sobre merendas escolares e clubes. Os estudos sobre anime tratam isso como um exemplo das funções que um spin-off paródico desempenha dentro de uma série principal de grande impacto: aliviar a tensão e ampliar o carinho pelo elenco.",
+   "de": "Ein Spin-off, das die Welt von „Attack on Titan“ als Schulkomödie neu erschafft und dabei den zentralen Schrecken der Titanen aus der Hauptgeschichte gewagt durch Lacher über Schulessen und AGs ersetzt. In der Anime-Forschung wird dies als Beispiel dafür angesehen, welche Funktionen ein parodistisches Spin-off innerhalb einer ernsten Hauptserie erfüllt: Es baut Spannungen ab und verstärkt die Zuneigung zu den Figuren.",
+   "it": "Uno spin-off che ricostruisce l’universo di “L’attacco dei giganti” sotto forma di commedia scolastica, sostituendo audacemente il terrore dei giganti, elemento centrale della trama principale, con risate sui pasti scolastici e sui club. Gli studi sull’anime lo considerano un esempio delle funzioni che uno spin-off parodistico può svolgere all’interno di una serie principale dal tono cupo: allentare la tensione e amplificare l’affetto per i personaggi."
+  },
+  "popularity": 10.019,
+  "rating": 7.8,
+  "providers": {
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w478",
+  "tmdbId": 64375,
+  "mediaType": "tv",
+  "year": 2015,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "War & Politics",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "SUNRISE、MBS、Sotsu",
+  "director": "",
+  "cast": [
+   "Kengo Kawanishi",
+   "Yoshimasa Hosoya",
+   "Yuka Terasaki",
+   "Hisako Kanemoto",
+   "Yuuichirou Umehara"
+  ],
+  "img": "img/w478.jpg",
+  "originalTitle": "機動戦士ガンダム 鉄血のオルフェンズ",
+  "title": {
+   "ja": "機動戦士ガンダム 鉄血のオルフェンズ",
+   "en": "Mobile Suit Gundam: Iron-Blooded Orphans",
+   "ko": "기동전사 건담 철혈의 오펀스",
+   "es": "Mobile Suit Gundam: Iron-Blooded Orphans",
+   "fr": "Mobile Suit Gundam: Iron-Blooded Orphans",
+   "zh": "机动战士高达：铁血的奥尔芬斯",
+   "zht": "機動戰士鋼彈 鐵血的孤兒",
+   "pt": "Mobile Suit Gundam: Iron-Blooded Orphans",
+   "de": "Mobile Suit Gundam: Iron Blooded Orphans",
+   "it": "Mobile Suit Gundam: Iron-Blooded Orphans"
+  },
+  "overview": {
+   "ja": "地球圏全体を巻き込む大戦争「厄祭戦（やくさいせん）」が終結してから約300年後のP.D.(Post Disaster)323。新たに4つの経済圏が誕生した地球圏は軍事を司る武力組織「ギャラルホルン」の監視の下で平和を保っていた。しかし、地球圏重視の政策は貧困という形で火星を始めとした圏外圏に降りかかり、主人公の三日月・オーガスを始めとする非正規の少年兵や人身売買される孤児「ヒューマンデブリ」などの社会問題を生み出していた。\n\nそんな中、三日月たちが所属する民間警備会社「クリュセ・ガード・セキュリティ（以下CGS）」は、火星の独立運動を指揮する少女クーデリア・藍那・バーンスタインの依頼で、彼女を地球圏まで護衛することになる。しかしその準備の最中、CGSはクーデリアの存在を疎むギャラルホルンの攻撃を受け、社長のマルバ・アーケイや主力部隊（一軍）の大人たちは、事態の処理を少年兵で構成される非正規部隊「参番組」に押し付けて逃亡する。この危機に対し、参番組隊長のオルガ・イツカは、CGSに保管されていた厄祭戦時代のモビルスーツ(MS)「ガンダム・バルバトス」を三日月に託し、ギャラルホルンの撃退に成功する。戦闘後、オルガは仲間の同意を得て傍若無人に振る舞うCGSの大人たちに対しクーデターを決行。組織の名を「鉄華団」と改め、クーデリアの護衛任務を続行する。",
+   "en": "On a terraformed post-disaster Mars, a group of child security agents rebel against the adults who betrayed them and the oppressive Earth government.",
+   "ko": "「재앙의 전쟁」이라 불리는 큰 전쟁 이후 300년이 흘렀다. 지구권은 그때까지의 통치기구를 잃고 새로운 지배체계를 구축하며 임시적인 평화를 되찾았다.  그러나 지구에서 떨어진 화성권에서는 새로운 전쟁의 불씨가 생겨나기 시작하는데.  미카즈키 아우구스가 소속된 민간 경비회사 크리세 가드 시큐리티(이하 CGS)는 화성도시 크리세를 독립시키려는 소녀, 쿠델리아 아이나 번스타인의 호위 임무를 맡게 된다. 그러나 반란의 싹을 없애려는 무력조직 걀라르호른은 CGS를 습격하고, CGS는 미카즈키를 비롯한 아이들을 미끼로 던지고 퇴각을 시작한다.  그때, 소년들의 리더 올가 이츠카는 이걸 계기로 자신들을 학대했던 어른들에게 반기를 드는 쿠데타를 결의하는데.  올가에게 걀라르호른을 저지하라는 부탁을 받게 된 미카즈키는 CGS의 동력원으로 사용되던 재앙의 전쟁 시대의 모빌슈트, ‘건담 발바토스’를 타고 전투에 임한다.",
+   "es": "En un planeta Marte terraformado, un grupo de niños agentes de seguridad se rebelan contra los adultos que los traicionaron y la opresión del Gobierno terrestre.",
+   "fr": "300 ans après un conflit sanguinaire ayant opposé la Terre et Mars, une femme nommée Kudelia se rend sur Terre pour défendre l’indépendance de la ville martienne de Chryse, actuellement contrôlée par le Gouvernement terrestre. Elle est escortée par Mikazuki Augus et Orga Itsuka, deux membres de CGS (Chryse Guard Security), quand ils sont victimes d’une attaque d’un groupe extrémiste, Gjallarhorn. Orga et Mikazuki profitent de l’occasion pour se rebeller et tenter un coup d’État. Dans l’action, Mikazuki découvre le Gundam Barbatos, une vieille armure mobile datant d'avant la fameuse guerre…",
+   "zh": "曾经有一场被称作“厄祭战”的大型战争。那场战争终结后过了大约300年。地球圈失去了至今为止的统治机构，在新的支配体系下，新世界被构筑起来。一时的和平到来，与此同时，远离地球的火星圈燃起了新战争的火种。主人公--少年三日月·奥古斯，从所属的民间警备公司克律塞安保公司（下称CGS）那里，接受了打算让在地球势力统治下的火星都市独立的少女库德莉亚·蓝那·伯恩斯坦的护卫任务。但CGS受到摘取反叛之芽的武力组织加拉尔霍恩的袭击，于是在把三日月这些孩子当做诱饵后撤退了。少年们的领袖，奥尔加·伊兹卡认为这是个机会，并决定对虐待自己的大人们掀起反旗。被奥尔加托付击退加拉尔霍恩的三日月，利用被当做CGS动力炉来使用的“厄祭战”时代的机动战士--高达巴巴托斯，向敌军发起挑战。",
+   "zht": "過去曾爆發過一場被稱為「厄祭戰爭」的大規模戰爭。在這場戰爭結束後，時光匆匆地過了300年。\n\n地球圈失去了過往的統治機構，改由新的支配體系建構了全新世界。有別於眾人認為和平總算到來的表象，在距離地球甚遠的火星圈中，其實早已埋下了全新戰爭的火種。\n\n身為主角的少年三日月．奧古斯隸屬於民營保全公司「克里斯護衛保全」（以下簡稱為CGS），該公司接受了一項委託，內容是為主張火星都市克里斯要從地球特定勢力統治下獨立的少女庫德莉雅．藍那．伯恩斯坦擔任護衛。然而CGS卻遭到負責摘除叛亂火種的武裝組織末日號角襲擊，此時該公司竟以三日月和孩童們為誘餌逕行撤退。這群少年的領袖歐格．伊祖卡以此為契機，打算對向來虐待自己和朋友的大人們揭竿起義。在受歐格委託擊退末日號角後，三日月便啟動了原本作為CGS動力爐使用的「厄祭戰爭」時期MS「獵魔鋼彈」迎戰。",
+   "pt": "A história se passa mais de 300 anos após a Calamity War, a grande guerra entre Terra e Marte. Desde então, Marte foi terraformada e colonizada com sucesso, mas mesmo com os avanços tecnológicos, os humanos de Marte ainda anseiam por independência do governo da Terra. Augus Mikazuki faz parte de um grupo de crianças que trabalham para uma empresa de segurança civil chamada Chryse Guard Security (CGS). Eles recebem a missão de escoltar Kudelia Aina Bernstein, que luta pela independência da cidade marciana de Chryse. Quando o CGS é atacado por Gjallarhorn, Mikazuki se vê obrigado a escolher entre sua missão e seu amigo de infância Orga Itsuka, que se rebelou contra o comando corrupto. É durante esse dilema que Augus acaba encontrando Gundam Barbatos, o lendário Traje Móvel.",
+   "de": "300 Jahre sind seit dem großen Krieg vergangen, es gibt großen technologischen Fortschritt und die Menschen haben erfolgreich den Mars besiedelt. In dieser Welt lebt Augus Mikazuki, ein Mitglied der privaten Sicherheitsfirma CGS, der als Bodyguard der Diplomatin Kudelia Aina Bernstein fungiert, die für die Unabhängigkeit des Mars von der Erde eintritt.\n\nDer Unabhängigkeitsbewegung der CGS stellt sich schnell eine Armee der Erde entgegen und um sich und ihre eigenen Geschäfte zu sichern, opfern die Ranghöchsten Mikazuki und seine Mannschaft. Somit steht Orga Itsuka mit seiner Mannschaft rund um Mikazuki, die zum größten Teil aus Jungen besteht, allein auf dem Schlachtfeld und nutzt die Gelegenheit zu einem Staatsstreich gegen seine Anführer. Als eigenständige Rebellen stellen sie sich nun dem Kampf und Mikazuki muss auf eine der ältesten und gefährlichsten Kampfmaschinen zurückgreifen ‒ den Gundam Barbatos.",
+   "it": "La serie è ambientata 300 anni dopo il grande conflitto tra la Terra e Marte, conosciuto con il nome Calamity War. Una donna di nome Cordelia comincia un viaggio verso la Terra per discutere dell'indipendenza della città marziana di Chryse, che si trova sotto il controllo del governo terrestre. I due protagonisti, Mikazuki Augus e Orga Itsuka, sono membri della compagnia di sicurezza CGS e hanno il compito di fare da scorta a Cordelia. Quando un gruppo di nome Gjallarhorn attacca la CGS e Cordelia, Orga approfitta della situazione per ribellarsi contro la CGS e iniziare un colpo di stato. Come conseguenza, Mikazuki e Orga si trovano coinvolti in un nuovo conflitto. Per difendersi da Gjallarhorn, Mikazuki guida un vecchio mobile suit dei tempi della Calamity War, alimentato da un reattore nucleare, il Gundam Barbatos."
+  },
+  "view": {
+   "ja": "長井龍雪監督・岡田麿里脚本の布陣で、戦争の当事者である少年兵の視点を選んだガンダム。過酷な戦闘描写と子供たちの共同体の物語が、シリーズの中でも際立った評価を受けた。アニメ学では、21世紀のガンダムが「戦争をどう描くか」を更新した作例として、制作陣の作家性とブランドの緊張の好例とされる。",
+   "en": "A Gundam that chose the viewpoint of child soldiers, with director Tatsuyuki Nagai and writer Mari Okada; its harsh combat and story of a children's community earned it standout acclaim within the series. Anime studies treats it as twenty-first-century Gundam renewing 'how to depict war', and as a fine example of tension between a creative team's authorship and the brand.",
+   "ko": "나가이 류세츠 감독과 오카다 마리 각본으로 구성된 제작진이, 전쟁의 당사자인 소년병의 시점을 선택한 건담. 가혹한 전투 묘사와 아이들의 공동체 이야기가 시리즈 중에서도 특히 높은 평가를 받았다. 애니메이션학에서는 21세기 건담이 ‘전쟁을 어떻게 묘사할 것인가’에 대한 새로운 기준을 제시한 사례로, 제작진의 작가성과 브랜드 간의 긴장 관계를 잘 보여주는 좋은 예로 꼽힌다.",
+   "es": "Un Gundam que adoptó el punto de vista de los niños soldado, con el director Tatsuyuki Nagai y la guionista Mari Okada; sus crudos combates y la historia de una comunidad infantil le valieron un reconocimiento excepcional dentro de la serie. Los estudios sobre el anime lo consideran un Gundam del siglo XXI que renueva «la forma de representar la guerra», así como un buen ejemplo de la tensión entre la autoría del equipo creativo y la marca.",
+   "fr": "Un Gundam qui a choisi de se placer du point de vue des enfants soldats, avec le réalisateur Tatsuyuki Nagai et la scénariste Mari Okada ; ses combats acharnés et l’histoire d’une communauté d’enfants lui ont valu des éloges exceptionnels au sein de la série. Les études sur l’animation le considèrent comme un Gundam du XXIe siècle qui renouvelle la « manière de représenter la guerre », et comme un excellent exemple de la tension entre la liberté créative d’une équipe de création et la marque.",
+   "zh": "由长井龙雪执导、冈田麿里编剧的这部《高达》，选择了作为战争当事者的少年兵视角。其残酷的战斗描写与孩子们共同体的故事，在系列作品中获得了尤为突出的评价。在动画学领域，该作被视为21世纪《高达》系列中刷新了“如何描绘战争”这一命题的典范，也是制作团队的创作个性与品牌定位之间张力关系的绝佳范例。",
+   "zht": "由長井龍雪執導、岡田麿里編劇的這部《鋼彈》，選擇了身為戰爭當事人的少年兵視角。其殘酷的戰鬥描寫與孩童群體的故事，在系列作品中獲得了極高的評價。在動畫學領域中，這部作品被視為21世紀《鋼彈》重新定義「如何描繪戰爭」的典範，也是製作團隊的創作個性與品牌定位之間張力平衡的絕佳範例。",
+   "pt": "Um Gundam que adotou a perspectiva das crianças-soldados, com o diretor Tatsuyuki Nagai e a roteirista Mari Okada; seus combates intensos e a história de uma comunidade infantil lhe renderam grande reconhecimento dentro da série. Os estudos sobre anime o consideram um Gundam do século XXI que renova a “maneira de retratar a guerra” e um excelente exemplo da tensão entre a autoridade criativa da equipe e a marca.",
+   "de": "Ein „Gundam“, der die Perspektive von Kindersoldaten einnahm – unter der Regie von Tatsuyuki Nagai und nach einem Drehbuch von Mari Okada; seine schonungslosen Kampfszenen und die Geschichte einer Kindergemeinschaft brachten ihm innerhalb der Serie herausragende Anerkennung ein. In der Anime-Forschung gilt er als „Gundam des 21. Jahrhunderts“, der die Darstellung von Krieg neu definiert, sowie als hervorragendes Beispiel für das Spannungsfeld zwischen der künstlerischen Freiheit des Kreativteams und den Vorgaben der Marke.",
+   "it": "Un Gundam che ha scelto di raccontare la storia dal punto di vista dei bambini soldato, con il regista Tatsuyuki Nagai e la sceneggiatrice Mari Okada; i suoi combattimenti crudi e la storia di una comunità di bambini gli hanno valso un successo eccezionale all’interno della serie. Gli studi sull’anime lo considerano un Gundam del XXI secolo che ha rinnovato il “modo di rappresentare la guerra” e un ottimo esempio della tensione tra l’autorealità del team creativo e il marchio."
+  },
+  "popularity": 17.976,
+  "rating": 7.556,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w479",
+  "tmdbId": 66111,
+  "mediaType": "tv",
+  "year": 2016,
+  "era": "2010s",
+  "genres": [
+   "Action & Adventure",
+   "Animation",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "SATELIGHT、Studio Nue",
+  "director": "河森正治",
+  "cast": [
+   "Yuma Uchida",
+   "Minori Suzuki",
+   "Asami Seto",
+   "Ami Koshimizu",
+   "Kiyono Yasuno"
+  ],
+  "img": "img/w479.jpg",
+  "originalTitle": "マクロスΔ（デルタ）",
+  "title": {
+   "ja": "マクロスΔ",
+   "en": "Macross Δ",
+   "ko": "마크로스 델타",
+   "es": "Macross Delta",
+   "fr": "Macross Delta",
+   "zh": "超时空要塞Δ",
+   "zht": "超時空要塞Δ",
+   "pt": "Macross Delta",
+   "de": "Macross Delta",
+   "it": "Macross Delta"
+  },
+  "overview": {
+   "ja": "西暦2067年、人間が我を失い凶暴化する奇病｢ヴァールシンドローム｣が猛威を振るう銀河辺境の地。対抗手段として結成された戦術音楽ユニット｢ワルキューレ｣は、｢ヴァールシンドローム｣の症状を歌で鎮めるため、星々を駆けめぐり、ライブ活動を展開していた。一方、時を同じくして、｢空中騎士団｣と呼ばれる｢風の王国｣の可変戦闘機部隊が動き始め――。プロトカルチャーの遺産の謎が絡み合い、星系を超える熱きチームワークと恋の物語が幕をあげる",
+   "en": "Macross Delta is set in the year 2067, 8 years after the events of  the latest Macross TV series, Macross Frontier. The story focuses on  Walküre, a team of talented idols and the Delta Squadron, a team of  experienced Valkyrie pilots as they battle against the Var Syndrome, a  mysterious phenomena that is consuming the galaxy and there is also the  mysterious Aerial Knights Valkyrie fighter team of the Kingdom of Wind.",
+   "ko": "서기 2067년 은하계 변방의 성계를 중심으로 자신을 잃고 광폭화하여 파괴의 최후를 맞는 바르 신드롬이 확대되고 있었다. 사태를 중요하게 본 성간복합기업체는 그 증상을 진정시키기 위해 소녀들에 의한 전술음악유닛 발퀴레와 공동작전을 수행하는 발키리 부대를 결성한다.\n\n한편 바람의 왕국의 공중기사단이라 불리는 수수께끼의 발키리 부대가 움직이기 시작한다. 프로토 컬쳐의 유산의 수수께끼가 얽혀가며 성계를 넘나드는 뜨거운 사랑과 우정의 이야기가 막이 오른다.",
+   "es": "Cinco chicas conformarán la “Unidad Táctica de Sonido” Walküre, el que será el primer gran grupo exclusivamente femenino de la franquicia. El grupo Walküre luchará contra el Var Syndrome que está consumiendo la galaxia, apareciendo también el misterioso equipo de Valquirias conocido como los Caballeros Aéreos del Reino del Viento.",
+   "fr": "Pour éviter l'extinction, l'espèce humaine s'est tournée vers l'espace où elle s'est liée à d'autres espèces. En un peu plus de 50 ans est né un gigantesque empire interstellaire, où différents peuples cohabitent. Malheureusement, cette paix apparente est gravement menacée par le Syndrome Var, une terrible maladie qui incite à la violence tous ceux qui la contractent. An 2067 AD. Sur la planète Al Shahal, d'étranges phénomènes ont été observés, faisant craindre une infection massive. Les Walkure, des chanteuses dont les mélodies peuvent contrer les effets du virus, sont donc envoyés incognitos pour enquêter et, si nécessaire, intervenir.",
+   "zh": "公元2067年，以银河系边境的星系为中心，丧失自我而狂暴化、极尽破坏之能事的“Var”症候群，正在逐渐扩大。察觉事态严重性的星间复合企业体，为了将这一症状镇静化，将少女们的“战术音乐组合Walküre”与执行共同作战的“Valkyrie部队”编成到一起。\n\n另一方面，“风之王国”的被称作“空中骑士团”的“谜之Valkyrie部队”开始行动。在“原始文明的遗产”之谜的交错当中，超越星系的热切恋情与友情的物语开幕。",
+   "zht": "西元2067年，一種名為「瓦爾氏症候群」的神秘疾病肆虐銀河邊境，使人類失去理智，變得暴力。為了因應這場危機，一支名為「瓦爾」的戰術音樂部隊應運而生，他們穿梭於星際之間，舉辦現場音樂會，用音樂撫慰「瓦爾症候群」的症狀。同時，來自「風之王國」的一支名為「空中騎士」的可變戰鬥機中隊也開始行動——原始文明的遺留之謎也隨之交織，由此展開了一段超越星系、充滿激情、關於團隊合作與愛的動人故事。",
+   "pt": "Macross Delta se passa em 2067, 8 anos após os eventos de Macross Frontier. A história segue Walkure, um time de idols talentosas e pilotos de Valkyrie e o Esquadrão Delta, um time de pilotos de Valkyrie experientes enquanto enfrentam a Var Syndrome, uma entidade misteriosa que está consumindo a galáxia. Mas ambos devem enfrentar os Cavaleiros Aéreos, um grupo de Valkyries do Reino do Vento.",
+   "de": "Im Jahr 2067, also 8 Jahre nach den Ereignissen von Macross Frontier, haben die Menschen und die Zentradi weit über die Hälfte der Galaxie erobert und bewohnen mittlerweile über 400 Planeten. Doch eine mysteriöse Krankheit, genannt Vars-Syndrom, verbreitet sich auf rätselhafte Weise in der ganzen Galaxie und sorgt dafür, dass sowohl Menschen als auch alle anderen Rassen ihren Verstand verlieren. Dies schlägt eine Schneise der Verwüstung. Um dem Problem Herr zu werden, werden überall junge Mädchen zusammengesucht, die die Fähigkeit besitzen, Erkrankte mit ihrem Gesang zu beeinflussen. Als taktische Musikgruppe \"Walküre\" sagen sie dem Virus den Kampf an, Unterstützung erhalten sie vom Militär.  Freyja flüchtet vor einer arrangierten Heirat. Ihr großer Wunsch ist es, an einem Casting für \"Walküre\" teilzunehmen, doch sie landet versehentlich auf dem falschen Transportschiff. Dort trifft sie den ziellos reisenden Hayate, mit dem sie sich schnell anfreundet. Als plötzlich der Kampf ausbricht, müssen beide sofort handeln, und das Militär sowie die Delta Squadron werden auf Freyja und Hayate aufmerksam.",
+   "it": "Le vicende di Delta si collocano nell'anno 2067, otto anni dopo le vicende di Macross Frontier, su un pianeta ai confini della galassia sotto la minaccia di una non meglio identificata \"Sindrome di Var\" avente qualche legame con \"l'eredità della Protocultura\" (l'antica civiltà scomparsa, che nell'universo di Macross abitava la Galassia ai suoi albori). Qui avviene l'incontro tra Freyja Wion, una ragazza del pianeta Windermerian fuggita di casa sperando di poter unirsi al gruppo delle Walküre, dive che cercano di contrastare la Sindrome di Var attraverso le loro canzoni, e Hayate Immelmann, un ragazzo libero come il vento che viaggia di pianeta in pianeta..."
+  },
+  "view": {
+   "ja": "『マクロス』シリーズの新作として、歌う少女たち「ワルキューレ」のライブパフォーマンスを物語の中心に据えた作品。アニメ学では、歌姫の系譜が「グループアイドル」の時代の文法と接続した転換点として、また現実のライブ活動とアニメ本編が相互に強化し合うメディアミックスの作例として評価される。",
+   "en": "A new Macross built around the live performances of the singing group Walküre. Anime studies values it as the point where the diva lineage connected with the grammar of the group-idol era — and as a media-mix case in which real-world live activity and the anime itself reinforced each other.",
+   "ko": "『마크로스』 시리즈의 신작으로, 노래하는 소녀들 ‘발키리’의 라이브 공연을 이야기의 중심에 둔 작품이다. 애니메이션 연구 분야에서는, 디바의 계보가 ‘그룹 아이돌’ 시대의 문법과 연결된 전환점으로, 또한 현실의 라이브 활동과 애니메이션 본편이 서로를 강화해 주는 미디어 믹스의 사례로 평가받고 있다.",
+   "es": "Una nueva serie de Macross basada en las actuaciones en directo del grupo musical Walküre. Los estudios sobre anime la consideran el punto en el que el linaje de las divas se unió con la estética de la era de los grupos de ídolos, y un ejemplo de «media mix» en el que las actuaciones en directo del mundo real y el propio anime se reforzaban mutuamente.",
+   "fr": "Un nouveau Macross articulé autour des concerts du groupe vocal Walküre. Les spécialistes de l’animation y voient le point de convergence entre la lignée des divas et les codes de l’ère des groupes d’idoles — ainsi qu’un exemple de stratégie multimédia dans laquelle les concerts réels et l’anime lui-même se sont mutuellement renforcés.",
+   "zh": "作为《超时空要塞》系列的新作，本片以歌唱少女组合“瓦尔基里”的现场演出为核心展开故事。在动画学领域，该作被视为歌姬系谱与“团体偶像”时代叙事逻辑相衔接的转折点，同时也是现实中的现场演出与动画正片相互强化、形成媒体融合的典范。",
+   "zht": "作為《超時空要塞》系列的新作，本片以歌唱少女團體「瓦爾基里」的現場演出為故事核心。在動畫學領域中，本作被視為歌姬系譜與「團體偶像」時代敘事邏輯相連結的轉捩點，同時也是現實中的現場演出與動畫本篇相互強化、形成媒體融合的典範案例。",
+   "pt": "Um novo Macross construído em torno das apresentações ao vivo do grupo musical Walküre. Os estudos sobre anime o consideram o ponto em que a tradição das divas se conectou com a linguagem da era dos ídolos em grupo — e um caso de mídia mista em que as atividades ao vivo no mundo real e o próprio anime se reforçaram mutuamente.",
+   "de": "Ein neues „Macross“-Projekt, das sich um die Live-Auftritte der Gesangsgruppe Walküre dreht. In der Anime-Forschung wird es als der Punkt gewertet, an dem die Tradition der Diven mit den Regeln der Group-Idol-Ära verschmolz – und als Beispiel für einen Medienmix, bei dem sich die realen Live-Auftritte und der Anime gegenseitig verstärkten.",
+   "it": "Un nuovo Macross incentrato sulle esibizioni dal vivo del gruppo musicale Walküre. Gli studiosi di anime lo considerano il punto di incontro tra la tradizione delle dive e la grammatica dell’era degli idol di gruppo, nonché un esempio di media-mix in cui le attività dal vivo nel mondo reale e l’anime stesso si sono rafforzati a vicenda."
+  },
+  "popularity": 12.856,
+  "rating": 6.3,
+  "providers": {
+   "AU": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Disney Plus",
+     "Watcha"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w480",
+  "tmdbId": 70881,
+  "mediaType": "tv",
+  "year": 2017,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Comedy"
+  ],
+  "studio": "ぴえろ、Shueisha、TV Tokyo、Aniplex",
+  "director": "",
+  "cast": [
+   "Yuko Sanpei",
+   "Cocoro Kikuchi",
+   "Ryuichi Kijima"
+  ],
+  "img": "img/w480.jpg",
+  "originalTitle": "BORUTO-ボルト- NARUTO NEXT GENERATIONS",
+  "title": {
+   "ja": "BORUTO-ボルト- NARUTO NEXT GENERATIONS",
+   "en": "Boruto: Naruto Next Generations",
+   "ko": "보루토: 나루토 넥스트 제너레이션즈",
+   "es": "Boruto: Naruto Next Generations",
+   "fr": "Boruto : Naruto Next Generations",
+   "zh": "博人传 火影忍者新时代",
+   "zht": "BORUTO-火影新世代-NARUTO NEXT GENERATIONS",
+   "pt": "Boruto: Naruto Next Generations",
+   "de": "Boruto: Naruto Next Generations",
+   "it": "Boruto: Naruto Next Generations"
+  },
+  "overview": {
+   "ja": "平和と共に近代化が進んだ木ノ葉隠れの里｡高いビルが立ち並び、巨大モニターには映像が流れ、区画と区画を結ぶ雷車が里の中を走り抜ける｡忍の里とはいえ一般の人が増え、忍の生き方も変わりつつあるそんな時代――里のリーダー、七代目火影・うずまきナルトの息子であるボルトは、忍者を育てる学校“忍者学校(アカデミー)”に入学する｡周りの生徒達はボルトの事を“火影の息子”と偏見の目で見るのだが、ボルトは持ち前の破天荒な性格でそんなものは跳ね飛ばす！ボルトは新しい仲間と出会い、そして勃発する謎の事件にどう挑むのか？皆の心の中を疾風の如く駆け抜けて行く“うずまきボルト”の物語が今、始まる！！",
+   "en": "The life of the shinobi is beginning to change. Boruto Uzumaki, son of Seventh Hokage Naruto Uzumaki, has enrolled in the Ninja Academy to learn the ways of the ninja. Now, as a series of mysterious events unfolds, Boruto’s story is about to begin!",
+   "ko": "평화와 함께 근대화가 진행된 나뭇잎 마을.\n\n높은 빌딩이 늘어서고 거대 모니터에는 영상이 흐르며 구획과 구획을 잇는 전차가 마을을 달린다.\n\n닌자들의 마을이라고는 하지만 보통의 사람들이 늘어나 닌자들의 삶의 방식도 변하는 시대\n\n마을의 리더, 7대 호카게 우즈마키 나루토의 아들인 보루토는\n\n닌자를 육성하는 학교 “닌자 학교 (아카데미)”에 입학한다.\n\n주변의 학생들은 보루토를 “호카게의 아들”이라며 편견을 가진 눈으로 보지만,\n\n보루토는 전대미문의 천성으로 그런 것 따위 신경쓰지 않는다!\n\n보루토는 새로운 동료들과 만나고 발발하는 미지의 사건들에 어떻게 도전할 것 인가?\n\n모두의 마음 속을 질풍과 같이 뛰게 하는\n\n“우즈마키 보루토”의 이야기가 지금 시작된다!!",
+   "es": "En Konoha han entrado en una era de paz y modernidad. Los altos edificios despuntan en las calles, las pantallas gigantes muestran imágenes de todo tipo y los medios de transporte conectan los vairos distritos. Pese a que sigue siendo una aldea ninja, el número de civiles ha aumentado y la vida de los ninja ha cambiado. Boruto Uzumaki es hijo del Séptimo Hokage, Naruto Uzumaki, y se ha unido a la Academia Ninja para aprender. Otros estudiantes lo menosprecian de inmediato y consideran que solo está ahí por ser \"hijo del Hokage\", pero pronto Boruto disipará todas esas dudas sobre él.",
+   "fr": "Les grands affrontements dans le monde des ninjas appartiennent désormais au passé. Le village de Konoha est entré dans une ère de paix. Boruto, le fils du 7e Hokage, vit mal d’être dans l’ombre de son éminent paternel. Il ne se doute pas qu’une nouvelle menace plane sur eux… La légende de la nouvelle génération commence maintenant !",
+   "zh": "　　随着和平的到来而走向近代化的木叶忍者村。高楼林立，巨大显示屏中播放出影像，连结各区域的电车在村里奔驰。虽说是忍者村，但一般民众也增多，忍者的生存方式也在逐渐改变的这个时代—— 村子的领袖，第七代火影·漩涡鸣人的儿子慕留人，进入了培育忍者的学校“忍者学校”。周围的学生们带着“火影的儿子”这样偏见的目光看待慕留人，但慕留人凭借天生的破天荒性格将这种小事轻松越过！ 慕留人与新的伙伴相遇，他将如何挑战突然发生的神秘事件？ 在众人心中如疾风般狂奔的“漩涡慕留人”的物语，现在开始！！",
+   "zht": "《慕留人 - 火影新世代 -》（日語：BORUTO-ボルト- -NARUTO NEXT GENERATIONS-）是在《火影忍者》於2014年11月結束連載後，自2016年12月起在每個月第一週的《週刊少年Jump》上進行連載的火影忍者後傳漫畫。作者搭檔為負責劇本的小說家小太刀右京（曾協助製作《火影忍者劇場版：慕留人》劇本）與負責原稿的岸本齊史助手池本幹雄，此外原作者岸本齊史也會對劇本進行監修。故事主軸是描繪《火影忍者》完結的10多年、漩渦鳴人成為第七代火影之後，其長子、本作男主角漩渦慕留人及其新世代忍者們如何在現代化程度突飛猛進的時代中，走出不同於前代主角們的忍道",
+   "pt": "Boruto Uzumaki, filho de Naruto Uzumaki, o Sétimo Hokage, se inscreveu na Academia Ninja para aprender a ser um verdadeiro ninja. Os outros estudantes o ignoram por ser \"apenas o filho do Hokage\", mas a paixão e a personalidade do Boruto vai acabar com todos esses preconceitos. Quando uma série de misteriosos eventos começa a se desenrolar, cabe a Boruto e seus novos amigos a investigá-los. Como um tornado, Boruto entra no coração de todos: sua história está prestes a começar!",
+   "de": "Das Dorf hinter den Blättern befindet sich in einem Zeitalter des Friedens und der Moderne. Riesige Gebäude wachen über die Straßen, gigantische Bildschirme zeigen ihre Farben und die Donnerbahn rast durch das Dorf, um alle Distrikte zu verbinden. Auch wenn es noch ein Dorf von Ninjas ist, wuchs die Bevölkerung enorm und das Leben der Ninja ändert sich langsam. Boruto Uzumaki, der Sohn Narutos , tritt der Ninja Akademie bei, um die Wege der Ninja zu erlernen. Seine Mitschüler sehen ihn nur als \"Sohn des Hokage\", doch seine Passion und sein Charakter blasen alle Vorurteile bald davon.",
+   "it": "Una nuova generazione di ninja è pronta a entrare in scena, guidata da Boruto, il figlio di Naruto! Naruto ha realizzato il suo sogno di diventare il Settimo Hokage. Ma questa non è la sua storia. Anche con il sostegno di Naruto e Sasuke, Boruto dovrà trovare tutto il coraggio che possiede se vuole sopravvivere! La serie sequel del manga sui ninja più famoso e popolare del mondo!"
+  },
+  "view": {
+   "ja": "『NARUTO』の主人公の息子ボルトを主人公に据えた次世代編。親の世代の物語を知る視聴者と、新規の子供層の双方に向けて設計された。アニメ学では、長期シリーズの「世代交代」が物語内と視聴者層の双方で同時に進む作例として、またアニメオリジナル展開の比重の高さが議論を呼んだ作品として位置づけられる。",
+   "en": "A next-generation chapter starring Boruto, son of Naruto's protagonist, designed for both viewers who know the parents' story and a new child audience. Anime studies positions it as a case where a long series' generational handover proceeds simultaneously inside the story and within its audience — and as a work debated for the large share of its anime-original material.",
+   "ko": "『나루토』의 주인공의 아들 보ルト를 주인공으로 내세운 차세대 편. 부모 세대의 이야기를 알고 있는 시청자와 새로운 어린이 시청자층 양쪽을 모두 겨냥해 기획되었다. 애니메이션 연구 분야에서는 장기 시리즈의 ‘세대 교체’가 이야기 내부와 시청자층 양쪽에서 동시에 진행되는 사례로, 또한 애니메이션 오리지널 전개 비중이 높다는 점에서 논란을 불러일으킨 작품으로 평가된다.",
+   "es": "Una nueva etapa protagonizada por Boruto, el hijo del protagonista de Naruto, pensada tanto para los espectadores que conocen la historia de sus padres como para un nuevo público infantil. Los estudios sobre anime la consideran un ejemplo en el que el relevo generacional de una serie de larga duración se produce simultáneamente tanto dentro de la propia historia como entre su público, y una obra controvertida por la gran proporción de material original del anime.",
+   "fr": "Une nouvelle génération de la saga mettant en scène Boruto, le fils du héros de Naruto, destinée à la fois aux spectateurs qui connaissent déjà l’histoire de ses parents et à un nouveau public d’enfants. Les études sur l’anime la considèrent comme un exemple où le passage de relais générationnel d’une longue série s’opère simultanément au sein de l’intrigue et parmi son public — et comme une œuvre controversée en raison de la part importante de son contenu original par rapport à l’anime.",
+   "zh": "以《火影忍者》主角之子博尔特为主角的次世代篇。该作品旨在同时面向了解父母一代故事的观众以及新加入的儿童观众群体。在动画学领域，该作品被视为长期系列中“代际更替”在故事内部与观众群体中同步推进的典型案例，同时也因动画原创情节所占比例较高而引发热议。",
+   "zht": "以《火影忍者》主角之子波特為主角的次世代篇。本作品專為已熟悉父母世代故事的觀眾，以及新加入的兒童觀眾群體雙方所設計。在動畫學領域中，本作被視為長期系列中「世代交替」在故事內與觀眾群體兩方面同步推進的典範，同時也因動畫原創劇情所佔比重之高而引發熱議。",
+   "pt": "Uma nova geração da série protagonizada por Boruto, filho do protagonista de Naruto, criada tanto para os espectadores que conhecem a história dos pais quanto para um novo público infantil. Os estudos sobre anime a posicionam como um caso em que a transição geracional de uma longa série ocorre simultaneamente dentro da narrativa e entre o público — e como uma obra debatida pela grande proporção de material original do anime.",
+   "de": "Eine neue Serie der nächsten Generation mit Boruto, dem Sohn der Hauptfigur aus „Naruto“, die sowohl für Zuschauer, die die Geschichte der Eltern kennen, als auch für ein neues junges Publikum konzipiert ist. In der Anime-Forschung wird sie als Beispiel dafür angesehen, dass der Generationswechsel einer langjährigen Serie sowohl innerhalb der Handlung als auch beim Publikum gleichzeitig stattfindet – und als ein Werk, das wegen des hohen Anteils an Anime-Originalmaterial kontrovers diskutiert wird.",
+   "it": "Una nuova serie incentrata su Boruto, figlio del protagonista di Naruto, pensata sia per gli spettatori che conoscono la storia dei genitori sia per un nuovo pubblico di bambini. Gli studi sull’anime la considerano un caso in cui il passaggio generazionale di una lunga serie avviene contemporaneamente sia all’interno della trama che tra il pubblico, nonché un’opera oggetto di dibattito per l’ampia percentuale di contenuti originali rispetto all’anime."
+  },
+  "popularity": 12.924,
+  "rating": 7.818,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "STARZPLAY",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "RTL+",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "STARZPLAY",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Molotov TV",
+     "TF1+",
+     "Netflix Standard with Ads",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "STARZPLAY"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w481",
+  "tmdbId": 73833,
+  "mediaType": "tv",
+  "year": 2017,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Drama",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "WIT STUDIO、FlyingDog、Production I.G、Shochiku、MAG Garden、Studio Kafka、bilibili、Twin Engine",
+  "director": "",
+  "cast": [
+   "Atsumi Tanezaki",
+   "Ryota Takeuchi",
+   "Koki Uchiyama",
+   "Aya Endo",
+   "Minami Tsuda"
+  ],
+  "img": "img/w481.jpg",
+  "originalTitle": "魔法使いの嫁",
+  "title": {
+   "ja": "魔法使いの嫁",
+   "en": "The Ancient Magus' Bride",
+   "ko": "마법사의 신부",
+   "es": "The Ancient Magus' Bride (Mahou Tsukai no Yome)",
+   "fr": "The Ancient Magus Bride",
+   "zh": "魔法使的新娘",
+   "zht": "魔法使的新娘",
+   "pt": "The Ancient Magus' Bride",
+   "de": "The Ancient Magus' Bride",
+   "it": "The Ancient Magus' Bride"
+  },
+  "overview": {
+   "ja": "羽鳥チセは15歳の少女。彼女は帰れる場所も、生きる理由も、そのための術も、何も持ち合わせていない。ただひとつ、生まれ持った特別な力を除いて。そんなチセを弟子として、そして将来の花嫁として迎え入れたのは、異形の魔法使い・エリアス。自然と寄り添い、悠久の時を生きる魔法使いの暮しの中で、チセは大切な何かを少しずつ取り戻していく…。\n\nこれは、世界の美しさを識る為の物語。",
+   "en": "Hatori Chise has lived a life full of neglect and abuse, devoid of anything resembling love. Far from the warmth of family, she has had her share of troubles and pitfalls. Just when all hope seems lost, a fateful encounter awaits her. When a man with the head of a beast, wielding strange powers, obtains her through a slave auction, Chise's life will never be the same again. The man is a \"magus,\"a sorcerer of great power, who decides to free Chise from the bonds of captivity. The magus then makes a bold statement: Chise will become his apprentice--and his bride!",
+   "ko": "하토리 치세는 돌아갈 곳도, 살아갈 이유도, 먹고 살 기술도 그 무엇도 없는 15살 소녀였다. 단 한가지, 태어날 때부터 가지고 있는 힘을 제외하고. 그런 치세를 제자로서 그리고 미래의 신부로서 거둔 사람은 바로 신기한 모습을 한 마법사 엘리어스였다. 유구의 시간을 살아온 마법사의 삶 속에서 치세는 중요한 무엇인가를 조금씩 되돌려나간다. 이것은, 세상의 아름다움을 기록하기 위한 이야기.",
+   "es": "Chise Hatori, 15 años.\n\nPerdida, sin esperanza y sin familia, la compran por dinero. Pero quien la compra no es otra persona, sino un hechicero no humano llamado Elias. Aunque al inicio duda, la joven comenzará una nueva vida como su aprendiz y futura esposa.\n\nSe muda y comienza a vivir una nueva vida pacífica, tranquila pero firme, hasta que un día encuentra un libro ilustrado japonés entre los muchos que le envía Angelica desde Londres. Es un libro que ella descubrió en sus años jóvenes, cuando todavía estaba sola y desamparada.",
+   "fr": "Chise Hatori a 15 ans. Elle n’a ni famille, ni talent particulier, ni aucun espoir dans la vie. Un jour, elle est vendue à un sorcier, un non-humain dont l’existence remonte à la nuit des temps… Il la prend sous son aile pour faire d’elle sa disciple et lui annonce qu’à terme, elle deviendra son épouse. Alors, les aiguilles qui semblaient à tout jamais figées dans son cœur se mettent à tourner de nouveau, petit à petit…",
+   "zh": "羽鸟智世是15岁的少女。不论是能够回去的地方，还是生存的理由，亦或是活下去的手段，她都一无所有。除了一种她与生俱来的特别力量之外。将这样的智世收为弟子，以及迎作未来新娘的是，异形的魔法使·艾利亚斯。在融入自然、生活了悠久时日的魔法使生活当中，智世一点一点地取回她所重视的某些东西……这是一个为了知晓世间美丽，而编织的故事。",
+   "zht": "母親死掉、父親下落不明的十五歲少女 羽鳥智世，被當成拍賣品，以五百萬鎊買下她的是個非人類的獸頭魔法使 艾利亞斯·恩滋華斯，他說要把智世當成「徒弟」和「新娘」…教會委託艾利亞斯幫忙解決三件事，智世就在艾利亞斯的帶領下，經歷一連串事件，她心中停止已久的時間也開始慢慢地運轉…",
+   "pt": "Chise tem quinze anos e pouca esperança no mundo, mas tudo muda quando ela se torna a discípula e futura mulher de um mago sobrenatural.",
+   "de": "Chise Hatori wurde ihr ganzes Leben mit Vernachlässigung und Misshandlung gepeinigt und durfte nie aus eigener Hand erfahren, was Liebe ist. Abseits der Wärme einer Familie musste sie selbst alle möglichen Hindernisse überwinden. Doch als schon alle Hoffnung verloren scheint, macht sie eine schicksalhafte Begegnung. Als sie ein Mann mit dem Schädel einer Bestie bei einer Sklavenauktion erwirbt, ändert sich Chises Leben für immer.\n\nDieser Mann ist ein Magier und er befreit Chise von ihren Fesseln. Kurz darauf trifft er eine tollkühne Aussage: Chise wird sein Lehrling werden - und seine Braut!",
+   "it": "Disperata e abbandonata da tutti, la quindicenne Chise Hatori decide di vendersi all'asta, venendo acquistata dal misterioso mago Elias Ainsworth. L'uomo la accoglie nella dimora inglese per farne la propria apprendista e promessa sposa, rivelandole la sua vera natura di Sleigh Beggy. Tra creature fatate e pericoli arcani, Chise intraprenderà un percorso di guarigione interiore e scoperta della magia."
+  },
+  "view": {
+   "ja": "ヤマザキコレ原作のファンタジーをWIT STUDIOが映像化した作品。人間と魔法の世界の境界にいる少女と、長命の魔法使いの関係を静かに描いた。アニメ学では、2010年代後半の「丁寧な暮らし」の想像力とファンタジーを接続した作例として、作画の質感が物語の倫理と響き合う点が評価される。",
+   "en": "WIT Studio's adaptation of Kore Yamazaki's fantasy, quietly depicting a girl who stands at the boundary of the human and magical worlds and the long-lived mage who takes her in. Anime studies values it as a late-2010s case connecting the imagination of a 'careful life' with fantasy, where the texture of the animation resonates with the story's ethics.",
+   "ko": "야마자키 코레의 원작 판타지를 WIT STUDIO가 영상화한 작품이다. 인간과 마법의 세계 경계에 서 있는 소녀와 장수하는 마법사의 관계를 차분하게 그려냈다. 애니메이션 연구 분야에서는 2010년대 후반의 ‘정성스러운 삶’에 대한 상상력과 판타지를 연결한 사례로서, 작화의 질감이 이야기의 윤리와 조화를 이루는 점이 높이 평가된다.",
+   "es": "La adaptación de WIT Studio de la obra fantástica de Kore Yamazaki, que retrata con sutileza a una niña que se encuentra en la frontera entre el mundo humano y el mágico, y al mago longevo que la acoge. Los estudios sobre anime la valoran como un ejemplo de finales de la década de 2010 que vincula la visión de una «vida consciente» con la fantasía, en la que la textura de la animación resuena con la ética de la historia.",
+   "fr": "L'adaptation par WIT Studio du roman fantastique de Kore Yamazaki dépeint avec délicatesse une jeune fille qui se trouve à la frontière entre le monde des humains et celui de la magie, ainsi que le mage immortel qui l'accueille chez lui. Les spécialistes de l'animation japonaise considèrent cette œuvre comme un exemple marquant de la fin des années 2010, qui associe l'imaginaire d'une « vie pleine de délicatesse » au genre fantastique, où la texture de l'animation fait écho à l'éthique de l'histoire.",
+   "zh": "该作品改编自山崎可礼的奇幻小说，由WIT STUDIO制作成动画。故事静静地描绘了身处人类与魔法世界边界的一名少女，与一位长寿魔法师之间的关系。在动画研究领域，该作品被视为将2010年代后半期“精致生活”的想象力与奇幻元素相融合的典范，其作画质感与故事伦理相呼应的特点备受好评。",
+   "zht": "本作品改編自山崎可蕾的原著奇幻小說，由WIT STUDIO負責動畫化。故事靜謐地描繪了身處人類與魔法世界邊界的少女，與長壽魔法師之間的關係。在動畫研究領域中，本作被視為將2010年代後期「細膩生活」的想像力與奇幻元素相連結的典範，其作畫質感與故事倫理相互呼應之處備受肯定。",
+   "pt": "A adaptação do WIT Studio da obra de fantasia de Kore Yamazaki retrata, de forma discreta, uma menina que se encontra na fronteira entre o mundo humano e o mundo mágico, e o mago longevo que a acolhe. Os estudos sobre anime a consideram um exemplo do final da década de 2010 que conecta a imaginação de uma “vida cuidadosa” com a fantasia, onde a textura da animação entra em sintonia com a ética da história.",
+   "de": "Die Verfilmung von Kore Yamazakis Fantasy-Roman durch WIT Studio schildert auf zurückhaltende Weise das Leben eines Mädchens, das an der Grenze zwischen der menschlichen und der magischen Welt steht, sowie das eines langlebigen Magiers, der sie bei sich aufnimmt. In der Anime-Forschung wird die Serie als Beispiel aus den späten 2010er Jahren gewürdigt, das die Vorstellung eines „achtsamen Lebens“ mit Fantasy verbindet, wobei die Bildsprache der Animation im Einklang mit der Ethik der Geschichte steht.",
+   "it": "L'adattamento realizzato da WIT Studio del romanzo fantasy di Kore Yamazaki, che descrive con delicatezza la storia di una ragazza in bilico tra il mondo umano e quello magico e del mago longevo che la accoglie. Gli studiosi di anime lo considerano un esempio della fine degli anni 2010 che coniuga l'immaginario di una “vita attenta” con il genere fantasy, in cui la qualità dell'animazione è in sintonia con l'etica della storia."
+  },
+  "popularity": 46.933,
+  "rating": 8.4,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w482",
+  "tmdbId": 77939,
+  "mediaType": "tv",
+  "year": 2018,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Drama",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "TBS、トムス・エンタテインメント、TFC、3×Cube",
+  "director": "",
+  "cast": [
+   "Yoshimasa Hosoya",
+   "Hiroki Yasumoto",
+   "Michiyo Murase",
+   "Nanako Mori",
+   "Tatsuhisa Suzuki"
+  ],
+  "img": "img/w482.jpg",
+  "originalTitle": "メガロボクス",
+  "title": {
+   "ja": "メガロボクス",
+   "en": "MEGALOBOX",
+   "ko": "메갈로 복스",
+   "es": "Megalo Box",
+   "fr": "Megalo Box",
+   "zh": "装甲重拳",
+   "zht": "機甲拳擊",
+   "pt": "Megalo Box",
+   "de": "Megalo Box",
+   "it": "Megalo Box"
+  },
+  "overview": {
+   "ja": "とどまるか、抗うか―\n\nあしたを、選べ。\n\n肉体とギア・テクノロジーを融合させた究極の格闘技―「メガロボクス」にすべてを賭ける男たちの熱い闘いがはじまる！\n\n今日も未認可地区の賭け試合のリングに立つメガロボクサー“ジャンクドッグ”。実力はありながらも八百長試合で稼ぐしか生きる術のない自分の“現在（いま）”に苛立っていた。\n\nだが、孤高のチャンピオン・勇利と出会い、メガロボクサーとして、男として、自分の“現在（いま）”に挑んでいく―。",
+   "en": "A desolate land stretches out from the city of poverty. A motorcycle speeds recklessly, blowing clouds of sand and dust. The rider is the protagonist of this story – he has neither a name nor a past. All he has is his ring name, “Junk Dog” and a technique for rigging MEGALOBOX matches with his pal Gansaku Nanbu, which they use to support their hand-to-mouth lives. JD is bored, resigned, and unfulfilled. Yuri has been the reigning champion of MEGALOBOX for the past few years. He has the skills and presence of a true champion. This is a story of JD and his rival, Yuri.",
+   "ko": "육체와 기어 기술을 융합한 궁극의 격투기 \"메갈로 복스\"에 모든 것을 건 남자들의 뜨거운 싸움이 시작된다!\n\n오늘의 미인가지구의 도박시합장 링에 선 메갈로복서 \"정크독\".\n\n실력이 있으면서도 내기시합에서밖에 돈을 버는 기술을 가지고 있지 않은 자신의 \"지금\"에 질려하고 있다.\n\n그러나 고독의 챔피언 유리와의 만남으로 메갈로복서로써, 남자로써, 자신의 \"지금\"에 도전해간다.",
+   "es": "En una tierra desolada donde la pobreza aguarda en cada esquina, una moto recorre los caminos a toda velocidad dejando tras de sí una nube de polvo. Sobre ella viaja nuestro protagonista, un hombre sin nombre, sin futuro y sin pasado. Lo único que tiene este hombre es su nombre sobre el ring, \"Perro Chatarrero\", y se gana la vida amañando combates de MEGALOBOX con su compañero.",
+   "fr": "Des combattants humains munis d'exosquelettes mécaniques s'affrontent pour devenir champion de Megalo Box. Créé en l'honneur du 50e anniversaire du manga « Ashita No Joe ».",
+   "zh": "将肉体与“机甲技术”融合的究极格斗技——“MEGALO BOX”，将自己的全部赌在上面的男人们的热血战斗开始！\n\n今天也立于未认可地区的赌博比赛赛场上的MEGALO拳击手“Junk Dog”。虽然具备实力，却只有靠比赛造假赚钱这一条生存之道，他为自己的“现在”感到心焦。\n\n但，他与孤高的冠军·勇利相遇，作为MEGALO拳击手，作为男人，向自己的“现在”发起挑战——。",
+   "zht": "故事描述在一個賽博龐克風的近未來，發展出了以外骨骼裝甲和拳擊融合的究極格鬥競技「MEGALOBOX」，但身為沒有市民權資格、居住在非認可區的主角JNK DOG即便想參賽，卻也只能被困在鄉下靠著打假比賽維生。但在他邂逅了MEGALOBOX的冠軍勇利之後，身為一個拳擊手、身為一個男人，他誓言要向自己的「現在」發起挑戰──",
+   "pt": "Um jovem sem nome nem passado ganha a vida no ringue brigando em lutas clandestinas de um esporte chamado “Megalobox”.",
+   "de": "In naher Zukunft. Irgendwo in der Kantô-Region, Japan. Der Boxer JNK.DOG verdient sich seinen Lebensunterhalt durch manipulierte Wettkämpfe im Megaloboxen – einer Weiterentwicklung des Boxsports, bei dem die Schlagkraft der Gegner zusätzlich durch Exoskelette verstärkt wird. Während JNK.DOG einerseits versucht, in der Untergrundszene zu überleben, sehnt er sich nach echtem sportlichem Ruhm. Eine Möglichkeit dafür bietet sich beim größten Megalobox-Turnier der Welt: dem Megalonia.",
+   "it": "C'è un mondo sotterraneo, affollato e bollente, dove gli incontri di boxe clandestini sono all'ordine del giorno. Questo mondo è Megalo Box. A guadagnarsi il pane sul ring ci sono tanti pugili, tra cui il giovane JD (Junk Dog). L'ennesima battaglia sul ring lo porta a un incontro fuori dal comune. Sarà questo a metterlo in carreggiata per una sfida in cui rischiare il tutto per tutto."
+  },
+  "view": {
+   "ja": "『あしたのジョー』連載開始50周年を機に、その物語構造を近未来の格闘技「メガロボクス」へ移植した作品。原典へのオマージュと更新を同時に成立させた。アニメ学では、古典の「精神」を設定ごと移し替える翻案の手法として、また手描きの質感を意図的に残した映像設計の点で評価される。",
+   "en": "Created for the fiftieth anniversary of Ashita no Joe's debut, transplanting its story structure into the near-future combat sport of Megalobox. It achieved homage and renewal at once. Anime studies values it as a method of adaptation that transfers a classic's 'spirit' together with its setting — and for a visual design that deliberately kept a hand-drawn texture.",
+   "ko": "『내일의 조』 연재 시작 50주년을 계기로, 그 이야기 구조를 근미래의 격투기 ‘메가로복스’에 이식한 작품이다. 원작에 대한 오마주와 혁신을 동시에 이루어 냈다. 애니메이션학에서는 고전의 ‘정신’을 설정 그대로 옮겨 담은 각색 기법으로, 또한 손으로 그린 질감을 의도적으로 살린 영상 설계 측면에서 높이 평가받고 있다.",
+   "es": "Creada con motivo del quincuagésimo aniversario del estreno de *Ashita no Joe*, traslada la estructura narrativa de esta obra al deporte de combate del futuro cercano llamado *Megalobox*. Consiguió rendir homenaje y renovar la historia al mismo tiempo. Los estudios sobre anime la valoran como un método de adaptación que traslada el «espíritu» de un clásico junto con su ambientación, y por un diseño visual que mantuvo deliberadamente una textura de dibujo a mano.",
+   "fr": "Créé à l'occasion du cinquantième anniversaire de la parution d'Ashita no Joe, ce film transpose la structure narrative de l'œuvre originale dans l'univers du « Megalobox », un sport de combat se déroulant dans un futur proche. Il a su allier hommage et renouveau. Les spécialistes de l'animation le considèrent comme un exemple d'adaptation réussie, qui transmet à la fois « l'esprit » d'un classique et son univers, tout en mettant en avant un design visuel qui a délibérément conservé une texture dessinée à la main.",
+   "zh": "借《明日之乔》连载50周年之机，将该作品的故事结构移植到近未来的格斗技“MegaRobox”中的作品。既向原作致敬，又实现了创新。在动画学领域，该作品因将经典作品的“精神”连同设定一并移植的改编手法，以及在影像设计中刻意保留手绘质感而备受好评。",
+   "zht": "本作以《明日之喬》連載開始50週年為契機，將其故事結構移植至近未來的格鬥技「MegaRobox」。既向原著致敬，又成功實現了創新。在動畫學領域中，本作因將經典作品的「精神」連同設定一併轉移的改編手法，以及刻意保留手繪質感的影像設計而備受肯定。",
+   "pt": "Criado para o quinquagésimo aniversário da estreia de *Ashita no Joe*, a obra transpone a estrutura narrativa da série para o esporte de combate do futuro próximo chamado *Megalobox*. Conseguiu, ao mesmo tempo, prestar homenagem e trazer uma renovação. Os estudos sobre anime valorizam a obra como um método de adaptação que transfere o “espírito” de um clássico juntamente com seu cenário — e por um design visual que manteve deliberadamente uma textura de desenho à mão.",
+   "de": "Der Anime entstand anlässlich des 50. Jahrestags des Debüts von „Ashita no Joe“ und übertrug dessen Erzählstruktur auf den in der nahen Zukunft angesiedelten Kampfsport „Megalobox“. Damit gelang es, gleichzeitig eine Hommage zu zollen und eine Erneuerung zu schaffen. In der Anime-Forschung wird er als Adaptionsmethode geschätzt, die den „Geist“ eines Klassikers zusammen mit dessen Schauplatz überträgt – sowie für ein visuelles Design, das bewusst eine handgezeichnete Textur beibehielt.",
+   "it": "Realizzato in occasione del cinquantesimo anniversario dell’uscita di *Ashita no Joe*, il film ne riprende la struttura narrativa trasponendola nell’universo di *Megalobox*, uno sport da combattimento ambientato in un futuro prossimo. L’opera è riuscita a essere al tempo stesso un omaggio e un’opera di rinnovamento. Gli studiosi di anime la considerano un esempio di adattamento che trasferisce lo “spirito” di un classico insieme alla sua ambientazione, oltre che per un design visivo che ha volutamente mantenuto una texture disegnata a mano."
+  },
+  "popularity": 15.596,
+  "rating": 7.9,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amasia+ Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amasia+ Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "maxdome Store",
+     "Freenet meinVOD"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w483",
+  "tmdbId": 78102,
+  "mediaType": "tv",
+  "year": 2018,
+  "era": "2010s",
+  "genres": [
+   "Sci-Fi & Fantasy",
+   "Animation",
+   "Drama"
+  ],
+  "studio": "Nitroplus、WHITE FOX",
+  "director": "",
+  "cast": [
+   "Mamoru Miyano",
+   "Sayuri Yahagi",
+   "Asami Imai",
+   "Kana Hanazawa",
+   "Tomokazu Seki"
+  ],
+  "img": "img/w483.jpg",
+  "originalTitle": "シュタインズ・ゲート ゼロ",
+  "title": {
+   "ja": "シュタインズ・ゲート ゼロ",
+   "en": "Steins;Gate 0",
+   "ko": "슈타인즈 게이트 제로",
+   "es": "Steins;Gate 0",
+   "fr": "Steins;Gate 0",
+   "zh": "命运石之门 0",
+   "zht": "命運石之門0",
+   "pt": "Steins;Gate 0",
+   "de": "Steins;Gate 0",
+   "it": "Steins;Gate 0"
+  },
+  "overview": {
+   "ja": "2010年冬 β世界線――― 主人公・岡部倫太郎が数々の苦難、悲哀を乗り越えた果てに 「彼女」を救うことをあきらめてしまった世界線。 失意の底にある岡部倫太郎。 彼を心配する仲間たち。 救われなかった「彼女」はどうなったのか？ 新たなキャラクターを迎えて描かれる「ゼロ」の物語。",
+   "en": "Eccentric Rintaro falls into a depression after failing to save Kurisu, but then a neuroscientist offers him the chance to interact with an AI copy.",
+   "ko": "무대는 베타 세계선. 슈타인즈 게이트 세계선에 진입하는 것을 포기하고 리얼충이 된 오카베 린타로의 앞에 나타난 것은 마키세 크리스의 기억을 데이터화한 인공지능, 아마데우스였다.",
+   "es": "Okabe, tras no poder salvar a Makise Kurisu, conoce a nuevos científicos que trabajan en el proyecto “Amadeus”, que digitaliza recuerdos humanos. Al descubrir que la réplica digital de Kurisu está dentro de este sistema, su vida cambia por completo.",
+   "fr": "Le lien manquant de l’annulateur. Une errance infinie à travers d'innombrables lignes d’univers. Au cours de ce rude voyage, Okade a finalement abandonné l’idée de sauver Kurisu de son destin funeste. Ainsi, il revient sur les bancs de l’université et s’enlise dans un quotidien banal. Cependant, Okabe qui se rend régulièrement dans une clinique psychiatrique sans pouvoir panser la blessure qui déchire son cœur, rejette peu à peu son alter égo de savant fou autoproclamé.",
+   "zh": "2010年11月β世界线——\n\n主人公·冈部伦太郎跨越无数的苦难与悲哀，终究还是放弃拯救“她”的世界线。\n\n跌落失意谷底的冈部伦太郎。担心着他的同伴们。\n\n没能得到拯救的“她”将会变得如何？\n\n迎来新的角色，描绘而成的“零”之物语。",
+   "zht": "2010年11月、β世界線。這是岡部倫太郎沒能在7月28日救回牧瀬紅莉栖之後的故事……對於自己無法拯救紅莉栖而感到失意的岡部，以前往孔多利亞大學就讀為人生目標，展開日復一日的普通大學生活。某天，岡部在協助大學教授進行實驗時，認識了以往和紅莉栖同一組別的教授萊斯基寧及學姊比屋定真帆。得知他們正在研究將人類記憶輸入電腦並進行活用的全新系統「Amadeus」的岡部，在系統中遇見被輸入的紅莉栖記憶，因此掀起另一場風波……",
+   "pt": "Uma continuação divergente do fim do Steins;Gate original, Steins;Gate 0 explora uma linha alternativa, onde Okabe desiste da viagem no tempo. Enquanto tenta esquecer traumas passados e colocar sua vida de volta nos trilhos, ele encontra uma IA que reabre feridas antigas.",
+   "de": "November 2010 auf der Beta-Weltlinie. Okabe Rintarou hat sich letztendlich dafür entschieden, Mayuri zu retten und dafür Kurisu aufzugeben. Er verabschiedet sich von seinem lebhaften Alter Ego als Wissenschaftler, um die Vergangenheit zu vergessen. Seine Freunde sind sehr um ihn besorgt… Als alles vergessen scheint, taucht jemand auf, der Kurisu kannte und enthüllt Okabe, dass an einer Maschine gearbeitet wird, die menschliche Erinnerungen speichert und eine Simulation von der betreffenden Person erstellen kann. Ein unvorhergesehenes Wiedersehen erfüllt sich, welches erneutes Leid und Tragödien mit sich bringt…",
+   "it": "Sono trascorsi alcuni mesi da quando Okabe, viaggiando con la macchina del tempo insieme a Suzuha, ha cercato di salvare la vita a Kurisu, fallendo nel tentativo. Nella nuova linea di universo Okabe ha deciso di arrendersi e abbandonare il suo alter ego Kyoma Hooin, cercando così di dimenticare il passato. Ma come Okabe dovrebbe ben sapere, l’universo ha i suoi piani e non sono di certo quelli previsti…"
+  },
+  "view": {
+   "ja": "『STEINS;GATE』のもう一つの世界線を描く続編で、失敗した未来から物語を再開させる大胆な構成を持つ。ゲームの分岐構造をアニメの物語順序へ翻訳する試みが核にある。アニメ学では、分岐と選択を主題とする作品群（科学ADVシリーズ）における「正史」の作られ方を示す作例として論じられる。",
+   "en": "A sequel depicting another world line of Steins;Gate, boldly restarting the story from a future where the hero failed. Its core is the attempt to translate a game's branching structure into an anime's narrative order. Anime studies discusses it as a case of how 'canon' is constructed within the Science Adventure works, whose theme is branching and choice.",
+   "ko": "『STEINS;GATE』의 또 다른 세계관을 그린 속편으로, 실패한 미래에서 이야기를 재개하는 대담한 구성을 갖추고 있다. 게임의 분기 구조를 애니메이션의 이야기 순서로 옮겨놓은 시도가 핵심이다. 애니메이션학에서는 분기와 선택을 주제로 하는 작품군(과학 ADV 시리즈)에서 ‘정사’가 어떻게 만들어지는지를 보여주는 사례로 논의된다.",
+   "es": "Una secuela que retrata otra línea temporal de *Steins;Gate* y que, con gran audacia, reinicia la historia desde un futuro en el que el protagonista fracasó. Su esencia radica en el intento de trasladar la estructura ramificada de un videojuego al orden narrativo de un anime. Los estudios sobre anime lo analizan como un ejemplo de cómo se construye el «canon» dentro de las obras de «Science Adventure», cuya temática gira en torno a las ramificaciones y las elecciones.",
+   "fr": "Une suite qui explore une autre ligne temporelle de *Steins;Gate*, reprenant audacieusement l’histoire à partir d’un futur où le héros a échoué. Elle s’articule autour de la tentative de transposer la structure ramifiée d’un jeu vidéo dans l’ordre narratif d’un anime. Les études sur l’anime l’analysent comme un exemple illustrant la manière dont le « canon » se construit au sein des œuvres de la série *Science Adventure*, dont le thème central est celui des ramifications et des choix.",
+   "zh": "这是描绘《STEINS;GATE》另一条世界线的续作，其大胆的叙事结构从失败的未来重新开启了故事。其核心在于尝试将游戏的分支结构转化为动画的叙事顺序。在动画学领域，该作品常被作为探讨以分支与选择为主题的作品群（科学ADV系列）中“正史”构建方式的典型案例进行讨论。",
+   "zht": "本作是描繪《STEINS;GATE》另一條世界線的續作，採用了從失敗的未來重新展開故事的大膽敘事結構。其核心在於嘗試將遊戲的分支結構轉化為動畫的故事敘事順序。在動畫研究領域中，本作常被視為探討以分支與選擇為主題的作品群（科學ADV系列）中，「正史」如何被建構的典型案例。",
+   "pt": "Uma sequência que retrata outra linha temporal de *Steins;Gate*, reiniciando ousadamente a história a partir de um futuro em que o protagonista fracassou. Seu ponto central é a tentativa de traduzir a estrutura ramificada de um jogo para a ordem narrativa de um anime. Os estudos sobre anime abordam essa obra como um caso que ilustra como o “canon” é construído dentro das obras do gênero “Science Adventure”, cujo tema é a ramificação e a escolha.",
+   "de": "Eine Fortsetzung, die eine alternative Zeitlinie von „Steins;Gate“ schildert und die Geschichte mutig aus einer Zukunft neu aufgreift, in der der Held gescheitert ist. Im Mittelpunkt steht der Versuch, die verzweigte Struktur eines Spiels in die Erzählstruktur eines Animes zu übertragen. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie der „Kanon“ innerhalb der „Science Adventure“-Werke konstruiert wird, deren Thema Verzweigungen und Entscheidungen sind.",
+   "it": "Un sequel che descrive un’altra linea temporale di *Steins;Gate*, riprendendo con coraggio la storia da un futuro in cui il protagonista ha fallito. Il suo fulcro è il tentativo di tradurre la struttura ramificata di un videogioco nell’ordine narrativo di un anime. Gli studi sull’anime lo analizzano come un caso esemplare di come si costruisca il “canone” all’interno delle opere del genere “Science Adventure”, il cui tema centrale è proprio la ramificazione e la scelta."
+  },
+  "popularity": 12.575,
+  "rating": 8.1,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Akibapass"
+    ],
+    "buy": [
+     "Akibapass"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w484",
+  "tmdbId": 78204,
+  "mediaType": "tv",
+  "year": 2018,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "Studio 3Hz、EGG FIRM、A-1 Pictures、Aniplex、KADOKAWA、ASCII Media Works、Bandai Namco Entertainment、GENCO、Straight Edge",
+  "director": "",
+  "cast": [
+   "Tomori Kusunoki",
+   "Yoko Hikasa",
+   "Kazuyuki Okitsu",
+   "Chinatsu Akasaki"
+  ],
+  "img": "img/w484.jpg",
+  "originalTitle": "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
+  "title": {
+   "ja": "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
+   "en": "Sword Art Online Alternative: Gun Gale Online",
+   "ko": "소드 아트 온라인 얼터너티브 건 게일 온라인",
+   "es": "Sword Art Online: Alternative Gun Gale Online",
+   "fr": "Sword Art Online Alternative: Gun Gale Online",
+   "zh": "刀剑神域外传：暴风之铳",
+   "zht": "刀劍神域外傳 Gun Gale Online",
+   "pt": "Sword Art Online Alternative: Gun Gale Online",
+   "de": "Sword Art Online Alternative: Gun Gale Online",
+   "it": "Sword Art Online Alternative - Gun Gale Online"
+  },
+  "overview": {
+   "ja": "銃と鋼鉄の世界《ガンゲイル・オンライン》でソロプレイを満喫している女性プレイヤー・レン。可愛いものが大好きな彼女は全身をピンクの装備で統一し、コツコツと地道にプレイを重ね、実力をつけていた。そしてとあることからPK――プレイヤー狩りの面白さに目覚めたレンはPKにのめり込み、ついには「ピンクの悪魔」と呼ばれるまでになる。そんなレンは美人でミステリアスなプレイヤー・ピトフーイと出会い、意気投合。彼女に言われるがまま、チーム戦イベント《スクワッド・ジャム》に参加することになる。",
+   "en": "College student Karen takes up Gun Gale Online and gets a reputation as the Pink Demon. Then her gaming buddy Pitohui asks her to join the Squad Jam.",
+   "ko": "총과 강철의 세계 '건게일 온라인'에서 솔로 플레이를 만끽하던 여성 플레이어 렌. 귀여운 걸 좋아해 분홍색 의상으로만 꾸민 렌은 꾸준하게 플레이하면서 실력을 쌓아갔다. 그러다 PK 플레이에 재미를 느낀 렌은 아름답고 미스터리한 플레이어인 피토휘를 만나 함께 팀 대항 이벤트인 스쿼드 잼에 참가하기로 한다....",
+   "es": "Karen Kohiruimaki siempre se sintió fuera de lugar en el mundo real. Debido a su altura extrema, le resultó difícil hacer amigos con otras chicas de su edad. Todo cambia cuando se presenta a VR y Gun Gale en línea. ¡En GGO, Karen es libre de jugar al lindo y chibi avatar de sus sueños! ¿Puede Karen encontrar amistad en este MMO de disparos?",
+   "fr": "Llenn est une gameuse qui évolue en solo dans le monde de l’acier et des flingues, Gun Gale Online. Elle aime tout ce qui est mignon et est toute revêtue de rose. Son sérieux et son assiduité au jeu lui ont conféré nombre de compétences. Un jour, elle s’éveille au plaisir de chasser les joueurs, le PK, et se prend au jeu, on la surnomme même La Démone Rose. Llenn fait alors la rencontre de la belle et mystérieuse Pitohui , avec qui elle s’entend parfaitement. Sur les conseils de cette dernière, elles décident de participer à l’event « Squad Jam »",
+   "zh": "在枪与钢铁的世界“暴风之铳”享受着单人游戏的女性玩家·莲。喜欢可爱事物的她，全身清一色的粉红色装备，不断累积游戏经验，并逐渐增强实力。之后，由于某件事而对于PK（玩家狩猎）觉醒了兴趣的莲沉迷于PK中，并终于到达被人称作“粉红恶魔”的地步。这样的莲，与神秘的美女玩家Pitohui相遇，并和她意气相投。莲按照她所说的，参加了小队作战活动“特攻强袭”。",
+   "zht": "蓮是在槍與鋼鐵的世界《Gun Gale Online》一個人盡情遊玩的女性玩家，她最喜歡可愛的東西，全身的裝備也統一都是粉紅色，又在遊戲裡務實地鍛鍊與成長，累積了一身的實力。然後，因為遇到某件事讓蓮發現 PK ─ 狩獵玩家的樂趣，就是沉醉在 PK 當中，最後終於被別人稱為「粉紅色的惡魔」。",
+   "pt": "No mundo de armas e chumbo que é Gun Gale Online, LLENN é uma jogadora solo bastante dedicada. Ela é obcecada com duas coisas: aprimorar suas técnicas de jogo e se vestir totalmente de rosa. Ela rapidamente ganha gosto por matar outros jogadores (Player Kill, ou PK), e torna-se conhecida como a Diaba Rosa. Um dia, LLENN descobre uma bela e misteriosa jogadora chamada Pitohui, e sente logo de cara uma sinergia bem grande com ela. Convencida por Pitohui, LLENN entra na Squad Jam, uma batalha em grupos.",
+   "de": "SAO Alternative: Gun Gale Online ist ein Ableger von SAO und spielt nach dessen zweiten Staffel: Karen Kohiruimaki hat es nicht leicht im Leben. Die Studentin kann schlecht mit Menschen umgehen und schämt sich wegen ihrer überdurchschnittlichen Körpergröße von 183 cm. Doch in dem VR-Shooter Gun Gale Online (GGO) kann sie ganz aus sich herausgehen. Dort nennt sie sich LLEN, ist nur 150 cm groß und trägt von oben bis unten rosa Klamotten. Hier trifft sie auf die erfahrene Spielerin Pitohui, in der sie eine Gefährtin findet, die ihr hilft, in der Welt von GGO zurechtzukommen und die sie schließlich dazu bewegt, am PvP-Wettbewerb „Squad Jam“ teilzunehmen, einer Team-Battle-Royale-Version des berühmten Bullet-of-Bullets-Turniers. Nach anfänglicher Unsicherheit willigt LLEN ein und Pitohui vermittelt ihr als Partner den versierten Scharfschützen M, mit dem sie sich nun in die Schlacht stürzt...",
+   "it": "Gun Gale Online è un gioco a realtà virtuale ambientato in un mondo devastato e dominato dalle armi da fuoco. Karen inizia a giocarci solo perché in quel mondo può impersonare un avatar molto carino e piccolino di nome Llenn. Ben presto diventa molto brava e scopre quanto le dia soddisfazione dare la caccia agli altri giocatori, diventando così famosa col soprannome di \"diavolo rosa\"."
+  },
+  "view": {
+   "ja": "『ソードアート・オンライン』の世界を、銃のゲーム「ガンゲイル・オンライン」と小柄な主人公レンを軸に描いたスピンオフ。時雨沢恵一の原作小説をもとに、本編の重さとは異なる軽快な競技の物語に仕上げた。アニメ学では、大規模IPの世界を別作家が引き継ぐスピンオフの制度と、世界観の共有の仕組みを示す作例とされる。",
+   "en": "A spin-off of Sword Art Online built around the gun game Gun Gale Online and its petite protagonist LLENN, based on Keiichi Sigsawa's novels and finished as a brisk competition story unlike the main series' heaviness. Anime studies treats it as a case of the spin-off system in which another author inherits a large IP's world — and of how a shared world is maintained.",
+   "ko": "『소드 아트 온라인』의 세계를, 총기 게임 ‘건게일 온라인’과 작은 체구의 주인공 렌을 중심으로 그린 스핀오프 작품이다. 시구레자와 케이이치의 원작 소설을 바탕으로, 본편과는 다른 경쾌한 경쟁 이야기를 완성했다. 애니메이션학에서는 대규모 IP의 세계를 다른 작가가 이어받는 스핀오프의 체계와, 세계관을 공유하는 구조를 보여주는 사례로 꼽힌다.",
+   "es": "Un spin-off de Sword Art Online centrado en el juego de disparos Gun Gale Online y en su menuda protagonista, LLENN, basado en las novelas de Keiichi Sigsawa y que se desarrolla como una ágil historia de competición, a diferencia de la atmósfera más densa de la serie principal. Los estudios sobre anime lo consideran un ejemplo del sistema de spin-offs, en el que otro autor hereda el universo de una gran propiedad intelectual, y de cómo se mantiene un universo compartido.",
+   "fr": "Une série dérivée de *Sword Art Online* articulée autour du jeu de tir *Gun Gale Online* et de sa petite héroïne LLENN, inspirée des romans de Keiichi Sigsawa et qui se présente comme une histoire de compétition au rythme soutenu, contrairement à l’atmosphère plus sombre de la série principale. Les études sur l’animation la considèrent comme un exemple du système des séries dérivées, dans lequel un autre auteur hérite de l’univers d’une grande franchise, et illustrent la manière dont un univers partagé est préservé.",
+   "zh": "这是一部以射击游戏《Gun Gale Online》和身材娇小的女主角伦为中心，描绘《刀剑神域》世界的衍生作品。该作改编自时雨泽惠一的原著小说，呈现了一段与正传沉重氛围截然不同的、轻快明快的竞技故事。在动画学领域，该作被视为展示大规模IP世界由其他作家接手创作的衍生作品机制，以及世界观共享机制的典型案例。",
+   "zht": "這是一部以射擊遊戲《Gun Gale Online》及身材嬌小的女主角蓮為核心，描繪《刀劍神域》世界的衍生作品。該作改編自時雨澤惠一的原著小說，打造出與正傳沉重氛圍截然不同的輕快競技故事。在動畫學領域中，本作被視為展現「由其他作家接手大型IP世界觀」的衍生作品機制，以及「世界觀共享」運作方式的典範案例。",
+   "pt": "Um spin-off de Sword Art Online centrado no jogo de tiro Gun Gale Online e em sua pequena protagonista, LLENN, baseado nos romances de Keiichi Sigsawa e concluído como uma história ágil de competição, em contraste com o tom mais pesado da série principal. Os estudos sobre anime tratam a obra como um exemplo do sistema de spin-offs, no qual outro autor herda o universo de uma grande propriedade intelectual — e de como um universo compartilhado é mantido.",
+   "de": "Ein Spin-off von „Sword Art Online“, das sich um das Schießspiel „Gun Gale Online“ und dessen zierliche Protagonistin LLENN dreht. Es basiert auf den Romanen von Keiichi Sigsawa und ist im Gegensatz zur Schwere der Hauptserie als rasante Wettkampfgeschichte konzipiert. In der Anime-Forschung wird es als Beispiel für das Spin-off-System betrachtet, bei dem ein anderer Autor die Welt eines großen IPs übernimmt – und dafür, wie eine gemeinsame Welt aufrechterhalten wird.",
+   "it": "Uno spin-off di Sword Art Online incentrato sul gioco sparatutto Gun Gale Online e sulla sua minuta protagonista LLENN, tratto dai romanzi di Keiichi Sigsawa e realizzato come una vivace storia di competizione, in netto contrasto con la pesantezza della serie principale. Gli studi sull'anime lo considerano un esempio del sistema degli spin-off, in cui un altro autore eredita l'universo di un grande franchise, e di come venga mantenuto un universo condiviso."
+  },
+  "popularity": 19.443,
+  "rating": 7.697,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w485",
+  "tmdbId": 85991,
+  "mediaType": "tv",
+  "year": 2019,
+  "era": "2010s",
+  "genres": [
+   "Animation",
+   "Drama",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "トムス・エンタテインメント、Funimation Global Group",
+  "director": "",
+  "cast": [
+   "Manaka Iwami",
+   "Nobunaga Shimazaki",
+   "Yuma Uchida",
+   "Yuichi Nakamura",
+   "Rie Kugimiya"
+  ],
+  "img": "img/w485.jpg",
+  "originalTitle": "フルーツバスケット",
+  "title": {
+   "ja": "フルーツバスケット",
+   "en": "Fruits Basket",
+   "ko": "후르츠 바스켓",
+   "es": "Fruits Basket",
+   "fr": "Fruits Basket",
+   "zh": "水果篮子",
+   "zht": "魔法水果籃",
+   "pt": "Fruits Basket",
+   "de": "Fruits Basket",
+   "it": "Fruits Basket"
+  },
+  "overview": {
+   "ja": "高校生の本田透は、唯一の家族だった母親を亡くしてから一人でテント暮らしをしていた。ところが、テントを張ったその場所は由緒正しい『草摩家』の敷地内だった！草摩紫呉に家事の腕を買われた透は、学校の王子様的存在の草摩由希、そして由希を敵視する草摩夾と一緒に住むことに。しかし、透はまだ知らない。『草摩家』が何百年も前からある呪いに縛られていることを……。",
+   "en": "After a family tragedy turns her life upside down, 16-year-old high school student Tohru Honda takes matters into her own hands and moves out… into a tent! Unfortunately for her, she pitches her new home on private land belonging to the mysterious Soma clan, and it isn't long before the owners discover her secret. But, as Tohru quickly finds out when the family offers to take her in, the Somas have a secret of their own—when hugged by the opposite sex, they turn into the animals of the Chinese Zodiac!",
+   "ko": "산속에서 혼자 살게 된 소녀가 이성에게 안기면 동물로 변해버리는 '소우마' 집안과 엮이게 되면서 일어나는 이야기를 그린 애니메이션",
+   "es": "Después de una tragedia familiar, Tooru Honda, estudiante de secundaria de 16 años, toma el asunto en sus manos y se muda ... ¡a una tienda de campaña! Desafortunadamente para ella, lanza su nuevo hogar en terrenos privados pertenecientes al misterioso clan Souma, y ​​no pasa mucho tiempo antes de que los propietarios descubran su secreto. Pero, como Tooru se entera rápidamente cuando la familia se ofrece a acogerla, los Soumas tienen su propio secreto: cuando son abrazados por el sexo opuesto, ¡se convierten en los animales del zodiaco chino!",
+   "fr": "Tohru Honda pensait sa vie vouée au malheur après qu’une tragédie familiale lui impose de vivre seule dans une tente. Lorsque son modeste logis est découvert par le mystérieux clan Soma, elle se retrouve soudain à vivre avec Yuki, Kyo et Shigure Soma. Mais elle découvre rapidement que la famille cache un secret des plus étranges : lors d’une étreinte avec une personne du sexe opposé, ils se transforment en créatures du Zodiaque !",
+   "zh": "高中生本田透在失去了自己唯一亲人的母亲之后过起了独自一人的帐篷生活。但是，透安扎帐篷的地方刚好就是历史渊源的家族“草摩家”的领地之内！在草摩紫吴的邀请下成为了草摩家佣人的透，居然要与学校里王子般存在的草摩由希、以及视由希为眼中钉的草摩夹这两人一起生活。然而，透却仍未知晓。“草摩家”自从数百年前起就被忌讳的诅咒所束缚的事实。",
+   "zht": "《魔法水果籃》故事的主角是高中女生，本田透。和她相依為命的母親亡故以後，她開始了露營生活，而她搭起帳篷的地方卻是家世顯赫的「草摩家」的土地。草摩紫吳決定讓透住進來幫忙家務，於是透開始了和學校的人氣王子草摩由希，以及看由希不順眼的草摩夾的共同生活。但是，透還不知道的是，「草摩家」從幾百年前就被不祥的詛咒束縛……。",
+   "pt": "Tohru pensava que sua vida seria só de azar quando uma tragédia a força a ir morar em uma tenda. Mas quando os rapazes do Clã Soma a convidam para morar com eles, ela descobre um segredo de família muito estranho: ao serem abraçados, eles viram animais do Zodíaco Chinês!",
+   "de": "Tohru Honda ist eine Oberschülerin, die nach dem Tod ihrer Mutter, ihrem letzten Familienmitglied, in einem Zelt leben muss. Allerdings gehört das Grundstück, auf dem sie ihr Zelt aufgeschlagen hat, der reichen Soma-Familie! Sie wird von Shigure Soma als Haushälterin in dessen Haus gelassen, wo sie von nun an zusammen mit Yuki Soma, einem jungen Mann mit der Aura eines Traumprinzen, sowie dessen Erzfeind Kyo Soma zusammenlebt. Allerdings weiß sie noch nicht, dass auf der Soma-Familie seit Jahrhunderten ein Fluch lastet …",
+   "it": "Dopo che una tragedia familiare ha sconvolto la sua vita, la studentessa sedicenne Tohru Honda prende in mano la situazione e si trasferisce... in una tenda! Sfortunatamente per lei, lancia la sua nuova casa su un terreno privato appartenente al misterioso clan Soma, e non passa molto tempo prima che i proprietari scoprano il suo segreto. Ma, come Tohru scopre rapidamente quando la famiglia si offre di accoglierla, i Soma hanno un segreto tutto loro: quando abbracciati dal sesso opposto, si trasformano negli animali dello zodiaco cinese!"
+  },
+  "view": {
+   "ja": "高屋奈月原作の少女漫画を、原作の完結後に全編を再アニメ化した作品。1998年版では描かれなかった原作後半の物語までを映像化し、「完全版リメイク」の成功例として語られる。アニメ学では、原作完結を前提に全体を設計できるリメイクの条件と、声優陣の世代交代を含む受け継ぎの作法を示す作例とされる。",
+   "en": "A re-adaptation of Natsuki Takaya's shojo manga made after the source was complete, filming the manga's later half that the 1998 version never reached; it is cited as a successful 'complete remake'. Anime studies treats it as a case of the conditions a remake gains when it can be designed around a finished source — and of inheritance practices including a generational change of voice cast.",
+   "ko": "타카야 나츠키의 원작 소녀 만화를, 원작이 완결된 후 전편을 다시 애니메이션화한 작품이다. 1998년판에서는 다루지 않았던 원작 후반부의 이야기까지 영상화하여, ‘완전판 리메이크’의 성공 사례로 꼽힌다. 애니메이션학에서는 원작의 완결을 전제로 전체를 설계할 수 있는 리메이크의 조건과, 성우진의 세대 교체를 포함한 계승 방식을 보여주는 사례로 평가된다.",
+   "es": "Una readaptación del manga shojo de Natsuki Takaya realizada tras la finalización de la obra original, que lleva a la pantalla la segunda mitad del manga, hasta la que nunca llegó la versión de 1998; se considera un «remake completo» exitoso. Los estudios sobre el anime la consideran un ejemplo de las condiciones que reúne un remake cuando puede diseñarse a partir de una obra original ya terminada, así como de las prácticas de sucesión, incluido el cambio generacional del reparto de voces.",
+   "fr": "Il s'agit d'une nouvelle adaptation du manga shojo de Natsuki Takaya, réalisée après la fin de la série originale, qui porte sur la seconde moitié de l'œuvre, que la version de 1998 n'avait jamais abordée ; elle est considérée comme un « remake complet » réussi. Les études sur l'animation la considèrent comme un exemple illustrant les avantages dont bénéficie un remake lorsqu'il peut s'appuyer sur une œuvre originale achevée — ainsi que les pratiques de transmission, notamment le renouvellement générationnel de la distribution des voix.",
+   "zh": "该作品改编自高屋奈月原作的少女漫画，是在原作完结后对全篇进行重新动画化的作品。它将1998年版中未曾呈现的原作后半部分故事也搬上了荧幕，被誉为“完全版重制”的成功范例。在动画学领域，该作被视为一个典型案例，既展示了以原作完结为前提、能够对整体进行设计的重制条件，也体现了包括声优阵容代际更替在内的传承手法。",
+   "zht": "本作品是根據高屋奈月原著的少女漫畫，在原作完結後將全篇重新改編為動畫的作品。該作將1998年版未曾描繪的原著後半部故事也搬上螢幕，被譽為「完全版重製」的成功範例。在動畫學領域中，此作被視為一個典範案例，既展現了以原作完結為前提、能對整體進行規劃的重製條件，也體現了包含聲優陣容世代交替在內的傳承手法。",
+   "pt": "Uma readaptação do mangá shojo de Natsuki Takaya, produzida após a conclusão da obra original, que adapta a segunda metade do mangá — parte que a versão de 1998 nunca chegou a abordar; é considerada um “remake completo” bem-sucedido. Os estudos sobre anime a tratam como um exemplo das condições que um remake adquire quando pode ser concebido com base em uma obra original já concluída — e das práticas de herança, incluindo uma mudança geracional no elenco de dubladores.",
+   "de": "Eine Neuverfilmung des Shojo-Mangas von Natsuki Takaya, die nach Fertigstellung der Vorlage entstand und die zweite Hälfte des Mangas verfilmt, die in der Version von 1998 noch nicht behandelt wurde; sie gilt als gelungenes „vollständiges Remake“. In der Anime-Forschung wird sie als Beispiel dafür herangezogen, welche Voraussetzungen ein Remake erfüllt, wenn es auf der Grundlage einer abgeschlossenen Vorlage konzipiert werden kann – sowie für Praktiken der Weitergabe, einschließlich eines Generationswechsels bei den Synchronsprechern.",
+   "it": "Un riadattamento del manga shojo di Natsuki Takaya realizzato dopo il completamento dell'opera originale, che porta sullo schermo la seconda metà della storia, mai trattata nella versione del 1998; è considerato un \"remake completo\" di successo. Gli studi sull'anime lo considerano un esempio delle condizioni che un remake può raggiungere quando viene concepito sulla base di un'opera originale già completata, nonché delle pratiche di eredità che includono un ricambio generazionale del cast di doppiatori."
+  },
+  "popularity": 44.407,
+  "rating": 8.0,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "STARZPLAY",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Stan",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Globoplay",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Oneplay",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Akibapass"
+    ],
+    "buy": [
+     "Akibapass"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "STARZPLAY",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Animax Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Neon TV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "STARZPLAY"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w486",
+  "tmdbId": 94523,
+  "mediaType": "tv",
+  "year": 2020,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Mystery",
+   "Sci-Fi & Fantasy",
+   "Drama"
+  ],
+  "studio": "SHAFT、Aniplex、Magia Record Anime Partners、CloverWorks、Millepensee、Studio Lings、SILVER LINK.、Studio Gram、STUDIO MASSKET、Jumondou、Studio Elle",
+  "director": "",
+  "cast": [
+   "Momo Asakura",
+   "Sora Amamiya",
+   "Shiina Natsukawa",
+   "Yui Ogura",
+   "Ayane Sakura"
+  ],
+  "img": "img/w486.jpg",
+  "originalTitle": "マギアレコード 魔法少女まどか☆マギカ外伝",
+  "title": {
+   "ja": "マギアレコード 魔法少女まどか☆マギカ外伝",
+   "en": "Magia Record: Puella Magi Madoka Magica Side Story",
+   "ko": "마기아 레코드 마법소녀 마도카☆마기카 외전",
+   "es": "Magia Record: Puella Magi Madoka Magica Side Story",
+   "fr": "Magia Record: Puella Magi Madoka Magica Side Story",
+   "zh": "魔法纪录 魔法少女小圆外传",
+   "zht": "魔法紀錄 魔法少女小圓外傳",
+   "pt": "Magia Record: Puella Magi Madoka Magica Side Story",
+   "de": "Magia Record: Puella Magi Madoka Magica Side Story",
+   "it": "Magia Record: Puella Magi Madoka Magica Side Story"
+  },
+  "overview": {
+   "ja": "願いの成就とひきかえに、人知れず戦い続ける魔法少女たち。 しかし環いろはは、自分の願いを忘れてしまっていた。 『魔法少女になった時、私は何を願ったんだっけ？』 日常の中にぽっかりと空いた穴。 失われてしまった大切ななにか。 理由もわからないまま、戦いつづける毎日……。 そんなとき、魔法少女たちの間で噂が流れはじめる。 『神浜に行けば、魔法少女は救われる』 魔法少女とウワサの集まる街、神浜市。 失われた願いを求める、環いろはの物語がはじまる――。",
+   "en": "Few people know the truth: the world is safe thanks to the Magical Girls who are forced to slay Witches. Even though these girls are putting their lives on the line for a wish, rumors say they can be saved in Kamihama City. That’s where Iroha Tamaki is headed in search of answers; she can’t remember the wish she made to Kyubey.",
+   "ko": "소원을 이뤄주는 대가로 남들은 모르는 싸움을 계속하는 마법소녀들.\n\n하지만 타마키 이로하는 자신의 소원을 잊어버렸다.\n\n'마법소녀가 됐을 때 나는 뭘 빌었었지?'\n\n일상 속에서 휑하니 뚫린 구멍.\n\n잃어버린 소중한 무언가.\n\n이유도 모른 채 싸움을 계속하는 나날......\n\n그런 때에 마법소녀들 사이에서\n\n소문이 돌기 시작한다.\n\n'카미하마시에 가면 마법소녀는 구원받는다.'\n\n마법소녀와 소문이 모이는 마을 카미하마시.\n\n잃어버린 소원을 찾고 싶은\n\n타마키 이로하의 이야기가 시작된다.",
+   "es": "La historia se desarrolla en la ciudad de Kamihama. Allí, guiadas por un extraño poder, se reúnen chicas mágicas para combatir entre ellas y hacerse con un nuevo poder extraído de las brujas.\n\nIroha Tamaki es una joven cuya hermana menor sufre de cierta enfermedad y su deseo a cumplir como chica mágica es salvarla. Madoka Kaname llega buscando a su amiga Homura, quien está desaparecida.",
+   "fr": "Une magicienne, Iroha Tamaki, cherche sa sœur disparue dans la mystérieuse ville de Kamihama, où les sorcières puissantes et les nouveaux types de créatures étranges abondent…",
+   "zh": "魔法少女们以实现愿望作为代价，持续着不为人知的战斗。可是，环彩羽却忘记了自己许下的愿望。“我成为魔法少女时，许下了什么愿望？”她的日常生活中出现了这样无法填补的空缺。就在不明原因的情况下，她每天战斗着……就在这时，魔法少女之间开始出现一个传闻：“只要去神滨市，魔法少女就能得到救赎。”魔法少女与传闻汇聚的城市——神滨市。为了为了找回失去的愿望，环彩羽的故事由此展开——",
+   "zht": "以動畫《魔法少女小圓》的世界觀為基礎的全新作品，舞台為某個藏有秘密的新興都市，並以新的魔法少女「環彩羽」為中心的故事，本傳的 鹿目圓、巴麻美等人亦有登場。",
+   "pt": "Em troca da realização de um desejo, as Garotas Mágicas lutam entre si, sem que o resto do mundo saiba. Mas Iroha Tamaki não consegue lembrar o desejo que fez. \"O que foi que eu desejei quando virei uma garota mágica?\" Há um vazio em sua vida. Algo de importante foi perdido. Mas ela continua a lutar todos os dias, mesmo sem saber o porquê. Até que um rumor começa a se espalhar entre as Garotas. \"As Garotas que vão pra Kamihama encontram a salvação.\" Kamihama, a cidade onde as Garotas Mágicas se reúnem. É lá que começa a história de Iroha Tamaki, em busca de um desejo perdido.",
+   "de": "Im Austausch gegen die Erfüllung ihrer Wünsche führen die Magical Girls ihren Kampf im Geheimen fort. Aber Tamaki Iroha weiß überhaupt nicht mehr, was ihr Wunsch war. „Irgendwas hatte ich mir doch gewünscht, als ich ein Magical Girl wurde, aber was war das noch gleich?“ In ihrem Gedächtnis klafft eine riesige Lücke. Sie muss irgendetwas sehr Wichtiges vergessen haben. Und doch kämpft sie Tag für Tag weiter, ohne den Grund dafür zu kennen … Zu diesem Zeitpunkt macht zwischen den Magical Girls ein Gerücht die Runde. „Kommt nach Kamihama. Magical Girls werden dort erlöst.“ Durch dieses Gerücht angelockt, versammeln sich die Mädchen in Kamihama. Dies ist der Beginn von Tamaki Irohas Geschichte und der Suche nach ihrem Wunsch …",
+   "it": "Un mago, Iroha Tamaki, cerca la sorella scomparsa nella misteriosa città di Kamihama, dove abbondano streghe e nuove strane creature..."
+  },
+  "view": {
+   "ja": "スマートフォンゲーム『マギアレコード』を原作とし、『魔法少女まどか☆マギカ』の世界を別の魔法少女たちの視点で拡張した外伝。アニメ学では、ソーシャルゲーム発の物語がテレビアニメへ逆流するメディアミックスの循環を示す作例として、また本編の「救済」の主題が外伝でどう変奏されるかが論じられる。",
+   "en": "A side story expanding Puella Magi Madoka Magica's world through other magical girls, based on the smartphone game Magia Record. Anime studies discusses it as a case of media-mix circulation in which a story born in a social game flows back into TV anime — and of how the main work's theme of 'salvation' is varied in a side story.",
+   "ko": "스마트폰 게임 『마기아 레코드』를 원작으로 하며, 『마법소녀 마도카☆마기카』의 세계를 다른 마법소녀들의 시점에서 확장한 외전이다. 애니메이션학에서는 소셜 게임에서 시작된 이야기가 TV 애니메이션으로 역류하는 미디어 믹스의 순환을 보여주는 사례로, 또한 본편의 ‘구원’이라는 주제가 외전에서 어떻게 변주되는지가 논의된다.",
+   "es": "Una historia paralela que amplía el universo de *Puella Magi Madoka Magica* a través de otras chicas mágicas, basada en el juego para móviles *Magia Record*. Los estudios sobre anime la analizan como un caso de circulación «media-mix», en el que una historia nacida en un juego social vuelve a incorporarse al anime televisivo, y de cómo el tema de la «salvación» de la obra principal se reinterpreta en esta historia paralela.",
+   "fr": "Une histoire parallèle qui élargit l'univers de *Puella Magi Madoka Magica* à travers d'autres « magical girls », inspirée du jeu mobile *Magia Record*. Les études sur l'anime y voient un exemple de circulation « cross-média », dans lequel une histoire née d'un jeu social revient alimenter un anime télévisé — et examinent comment le thème du « salut », présent dans l'œuvre principale, est décliné dans cette histoire parallèle.",
+   "zh": "这是一部以智能手机游戏《魔法记录》为原作，从其他魔法少女的视角扩展了《魔法少女小圆☆魔法》世界观的外传。在动画学领域，该作品既被视为社交游戏衍生故事反向流入电视动画的跨媒体循环的典型案例，同时也常被用来探讨正传中“救赎”这一主题在外传中如何被重新演绎。",
+   "zht": "這部外傳以手機遊戲《魔法紀錄》為原作，從其他魔法少女的視角延伸了《魔法少女小圓☆魔法》的世界觀。在動畫學領域中，本作被視為展現「由社交遊戲衍生出的故事逆流回電視動畫」這種跨媒體循環的典型案例，同時學界也探討了正傳中「救贖」的主題在外傳中如何被重新詮釋。",
+   "pt": "Uma história paralela que amplia o universo de *Puella Magi Madoka Magica* por meio de outras garotas mágicas, baseada no jogo para smartphones *Magia Record*. Os estudos sobre anime abordam essa obra como um caso de circulação de mídia mista, em que uma história que surgiu em um jogo social retorna ao anime de TV — e de como o tema da “salvação”, presente na obra principal, é reinterpretado nessa história paralela.",
+   "de": "Eine Nebenhandlung, die die Welt von „Puella Magi Madoka Magica“ durch weitere Magical Girls erweitert und auf dem Smartphone-Spiel „Magia Record“ basiert. In der Anime-Forschung wird dies als Beispiel für einen Medienmix-Kreislauf diskutiert, bei dem eine aus einem Social Game stammende Geschichte wieder in einen TV-Anime einfließt – und wie das Thema „Erlösung“ des Hauptwerks in dieser Nebenhandlung variiert wird.",
+   "it": "Una storia secondaria che amplia l’universo di *Puella Magi Madoka Magica* attraverso altre ragazze magiche, basata sul gioco per smartphone *Magia Record*. Gli studi sull’anime la analizzano come un caso di circolazione crossmediale in cui una storia nata in un social game torna a confluire in un anime televisivo — e di come il tema della “salvezza”, centrale nell’opera principale, venga reinterpretato in questa storia secondaria."
+  },
+  "popularity": 24.244,
+  "rating": 6.9,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w487",
+  "tmdbId": 98034,
+  "mediaType": "tv",
+  "year": 2020,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy",
+   "Kids"
+  ],
+  "studio": "東映アニメーション",
+  "director": "",
+  "cast": [
+   "Yuko Sanpei",
+   "Chika Sakamoto",
+   "Daisuke Namikawa",
+   "Ryoko Shiraishi",
+   "Yumiko Kobayashi"
+  ],
+  "img": "img/w487.jpg",
+  "originalTitle": "デジモンアドベンチャー：",
+  "title": {
+   "ja": "デジモンアドベンチャー：",
+   "en": "Digimon Adventure:",
+   "ko": "디지몬 어드벤처:",
+   "es": "Digimon Adventure:",
+   "fr": "Digimon : Adventure",
+   "zh": "数码宝贝大冒险",
+   "zht": "數碼寶貝大冒險",
+   "pt": "Digimon Adventure:",
+   "de": "Digimon Adventure",
+   "it": "Digimon Adventure: 2020"
+  },
+  "overview": {
+   "ja": "西暦2020年。ネットワークは今や人間の生活にとってなくてはならないものとなった。だが人間は知らない。ネットワークの向こう側、無限の世界・デジタルワールドと、そこに住むデジモン達がいることを…。首都圏を中心に大規模なネットワーク障害が発生する。めちゃくちゃに明滅する信号や、文字化けした屋外ビジョン。サイバーテロだと報じるニュース。主人公は東京近郊のタワーマンションに住む小学5年生の八神太一。週末のサマーキャンプの準備をするために一人で家に残っていたが、渋谷へ出かけた母と妹のヒカリが停車出来なくなった電車に乗り込んでいた。母と妹を助けるために渋谷へと急ぐ太一だが、駅のホームに向かうその瞬間――「選ばれし子供たち」に不思議な現象が起き、太一はデジタルワールドへ!子供たちはパートナーのデジモンと出会い、未知なる“アドベンチャー\"に立ち向かう!",
+   "en": "It's the year 2020. The Network has become something humans can no longer do without in their daily lives. But what humans don't know is that on the other side of the Network is the Digital World, a realm of light and darkness. Nor are they aware of the Digimon who live there. Fifth grader Taichi Yagami's mother and little sister Hikari went to Shibuya, and now they're aboard a runaway train. Taichi hurries to Shibuya to save his mother and sister, but the instant he heads toward the station platform... a strange phenomenon befalls the DigiDestined, and Taichi goes to the Digital World!",
+   "ko": "서기 2020년. 네트워크는 이제 인간의 삶에 있어서 없어서는 안 되는 것이 되었다. 하지만 인간은 모른다. 네트워크 너머 무한한 디지털 세계와 그곳에 사는 디지몬들이 있는지…. 수도권을 중심으로 대규모 네트워크 오류가 발생한다. 엉망으로 깜박이는 신호와 글자가 일그러진 야외 텔레비전. 사이버 테러라고 보도하는 뉴스. 주인공은 도쿄 근교의 타워 아파트에 사는 초등학교 5학년 야가미 타이치. 주말 여름 캠프를 준비하기 위해 혼자 집에 남아 있었지만, 시부야에 나간 어머니와 여동생 히카리가 정차할 수 없게 된 전차를 타고 있었다. 어머니와 동생을 돕기 위해 시부야로 돌진한 타이치지만, 역의 홈에 가는 그 순간 - 「선택받은 아이들」에 이상한 현상이 일어나고, 타이치는 디지털 세계로! 아이들은 파트너 디지몬을 만나 미지의 \"모험\"에 맞선다!",
+   "es": "Estamos en el año 2020. La red es algo sin lo que los humanos no son capaces de llevar su día a día, pero lo que nadie sabe es que al otro mundo de esa gran red que los conecta se encuentra el Mundo Digital, un reino de luz y oscuridad. Y tampoco saben de la existencia de los Digimon que allí viven. De repente un día comienza a haber problemas con la red en todas partes, en especial en la zona de Tokio. Las luces de tráfico se vuelven locas, las pantallas gigantes solo muestran texto sin sentido y mucho más. Las noticias indican que es un acto de ciberterrorismo.",
+   "fr": "Nous sommes en 2020. Les humains ne peuvent désormais plus se passer du réseau dans leur vie quotidienne. Mais ils ignorent que, de l'autre côté, existe le Monde Digital, un royaume entre ombre et lumière. Ils ne connaissent pas non plus l'existence des Digimon qui y vivent. Tout à coup, le réseau connaît plusieurs dysfonctionnements. Le jeune Taichi Yagami est resté chez lui pendant que sa mère et sa petite sœur sont parties pour le quartier de Shibuya. Mais leur train ne s'arrête plus et tandis que Taichi part vers la gare pour essayer de les sauver, un phénomène étrange le transporte dans le Monde Digital. Il fait alors la connaissance de son nouveau partenaire, Agumon…",
+   "zh": "2020年，网络对于如今人们的生活而言已经是不可或缺的一部分。但是，人类所不知道的是，在网络的另一面有着一个无限的世界——数码世界，以及居住在其中的数码兽……以首都圈为中心发生了大规模网络故障，乱闪的信号灯、乱码的室外屏幕……新闻上报道是网络恐怖袭击。故事的主人公是住在东京近郊高层公寓的小学五年级生八神太一。为了准备周末的夏令营而一个人留在家中，去涩谷的母亲和妹妹八神光乘上了一辆无法停止的电车。为了救母亲和妹妹，太一急忙赶往涩谷，当他前往车站月台的瞬间发生了不可思议的现象，太一去了数码世界！孩子们与搭档数码兽相遇，一同面对未知的“冒险”！",
+   "zht": "在數碼世界發生某些異常狀況之際，為了修復這些異常狀況，被選召的普遍人類。他們比其他人更早得到搭檔數碼獸，附加了「為了修復異常狀況而戰」的義務",
+   "pt": "É o ano de 2020. A Rede tornou-se algo indispensável para a vida dos humanos. Mas o que eles não sabem é que, por trás da Rede, existe um mundo de luz e trevas conhecido como o Mundo Digital, habitado pelos Digimons. Quando Taichi Yagami tenta salvar sua mãe e sua irmã, que estão a bordo de um trem desgovernado, ele entra na plataforma... e um estranho fenômeno o leva para o Mundo Digital. Ele e outros Digiescolhidos encontram seus parceiros Digimons e embarcam numa aventura em um mundo desconhecido!",
+   "de": "Wir schreiben 2020: Ohne das allgegenwärtige Netzwerk ist der Alltag kaum denkbar. Niemand ahnt jedoch, dass jenseits davon eine digitale Welt existiert — ein Reich aus Licht und Schatten, bewohnt von Digimon.\n\nPlötzlich kommt es rund um Tokyo zu massiven Störungen: Ampeln spinnen, Fernseher fallen aus, Geräte versagen. Die Medien sprechen von einem cyberterroristischen Anschlag.\n\nDer Fünftklässler Taichi Yagami packt zu Hause fürs Sommercamp, während seine Mutter mit seiner Schwester Hikari nach Shibuya fährt. Als Taichi davon hört, eilt er los, um ihnen zu helfen — und wird Zeuge eines rätselhaften Phänomens. Er findet sich in der digitalen Welt wieder, trifft dort mit weiteren Digirittern auf seine Digimon-Partner und stürzt in ein unbekanntes Abenteuer.",
+   "it": "Il nuovo anime si svolgerà nel 2020 e presenterà una nuova storia incentrata su Taichi Yagami quando è al suo quinto anno di scuola elementare. Il suo compagno è Agumon. La storia inizia a Tokyo quando si verifica un malfunzionamento della rete su larga scala. Taichi si sta preparando per il suo weekend estivo in campeggio quando avviene l'incidente. La madre di Taichi e sua sorella minore Hikari rimangono bloccate su un treno che non smette di muoversi, e Taichi si dirige a Shibuya per aiutarle. Tuttavia, sulla sua strada, incontra uno strano fenomeno che lo trasporta nel Mondo Digitale insieme agli altri DigiPrescelti."
+  },
+  "view": {
+   "ja": "1999年の『デジモンアドベンチャー』を、スマートフォンの時代設定に置き直して再構成したリブート。原典の物語骨格を保ちながら、ネットワーク社会の主題を更新した。アニメ学では、古典の子供向けシリーズが「当時の子供の現実」に合わせて主題を差し替えるリブートの手法を示す作例とされる。",
+   "en": "A reboot of 1999's Digimon Adventure, re-set in the smartphone era while keeping the original's story skeleton and renewing its theme of a networked society. Anime studies treats it as a case of how a classic children's series reboot substitutes its themes to match 'the reality of children today'.",
+   "ko": "1999년작 『디지몬 어드벤처』를 스마트폰 시대를 배경으로 재구성하여 리부트한 작품이다. 원작의 이야기 골격을 유지하면서 네트워크 사회라는 주제를 새롭게 다뤘다. 애니메이션 연구 분야에서는, 고전 아동용 시리즈가 ‘당대 어린이들의 현실’에 맞춰 주제를 바꾸는 리부트 기법을 보여주는 사례로 꼽힌다.",
+   "es": "Un reboot de «Digimon Adventure», de 1999, ambientado en la era de los smartphones, que conserva la estructura narrativa original y renueva su temática sobre una sociedad interconectada. Los estudios sobre anime lo consideran un ejemplo de cómo el reboot de una serie infantil clásica adapta sus temas para que se ajusten a «la realidad de los niños de hoy en día».",
+   "fr": "Une nouvelle version de « Digimon Adventure », série de 1999, transposée à l'ère des smartphones tout en conservant la trame narrative originale et en revisitant son thème de la société connectée. Les études sur l'animation la considèrent comme un exemple illustrant comment le reboot d'une série classique pour enfants adapte ses thèmes pour correspondre à « la réalité des enfants d'aujourd'hui ».",
+   "zh": "这是一部将1999年的《数码宝贝大冒险》重新设定为智能手机时代背景并重新构思的重启作品。在保留原作故事主线的同时，更新了网络社会这一主题。在动画学领域，该作品被视为经典儿童系列通过“重启”手法，根据“当时儿童的现实”调整主题的典型案例。",
+   "zht": "這是一部將1999年的《數碼寶貝大冒險》重新設定於智慧型手機時代並重新構建的重啟作品。在保留原著故事主軸的同時，更新了網路社會的主題。在動畫學領域中，這部作品被視為經典兒童系列作品根據「當時兒童的現實」調整主題以進行重啟的手法範例。",
+   "pt": "Um reboot de “Digimon Adventure”, de 1999, ambientado na era dos smartphones, mantendo a estrutura narrativa original e renovando seu tema de uma sociedade conectada. Os estudos sobre anime tratam a série como um exemplo de como o reboot de uma série infantil clássica substitui seus temas para se adequar à “realidade das crianças de hoje”.",
+   "de": "Ein Reboot der Serie „Digimon Adventure“ aus dem Jahr 1999, der in der Smartphone-Ära angesiedelt ist, dabei jedoch das Grundgerüst der ursprünglichen Handlung beibehält und das Thema der vernetzten Gesellschaft neu aufgreift. In der Anime-Forschung wird dies als Beispiel dafür angesehen, wie bei einem Reboot einer klassischen Kinderserie die Themen angepasst werden, um sie an „die Realität der Kinder von heute“ anzupassen.",
+   "it": "Un reboot di *Digimon Adventure* del 1999, ambientato nell’era degli smartphone, che mantiene la struttura narrativa dell’originale e ne rinnova il tema della società interconnessa. Gli studi sull’anime lo considerano un esempio di come il reboot di una serie classica per bambini sostituisca i propri temi per adattarli alla “realtà dei bambini di oggi”."
+  },
+  "popularity": 22.614,
+  "rating": 7.6,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sky Go",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Sky Go",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w488",
+  "tmdbId": 103254,
+  "mediaType": "tv",
+  "year": 2020,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action & Adventure"
+  ],
+  "studio": "SUNRISE、Shogakukan、Yomiuri Telecasting Corporation",
+  "director": "",
+  "cast": [
+   "Sara Matsumoto",
+   "Mikako Komatsu",
+   "Azusa Tadokoro",
+   "Ryohei Kimura",
+   "Takehiro Urao"
+  ],
+  "img": "img/w488.jpg",
+  "originalTitle": "半妖の夜叉姫",
+  "title": {
+   "ja": "半妖の夜叉姫",
+   "en": "Yashahime: Princess Half-Demon",
+   "ko": "반요 야샤히메",
+   "es": "Yashahime: Princess Half-Demon",
+   "fr": "Yashahime: Princess Half-Demon",
+   "zh": "半妖的夜叉姬",
+   "zht": "半妖的夜叉姬",
+   "pt": "Yashahime: Princess Half-Demon",
+   "de": "Yashahime: Princess Half-Demon",
+   "it": "Yashahime Princess Half-Demon"
+  },
+  "overview": {
+   "ja": "とわ、せつな、もろはは、妖怪と人間の血を引く半妖の少女たちだ。\n\n幼い頃、森の火事に巻き込まれ、離ればなれになった双子の少女、とわとせつな。とわは、時代樹の時空を越えるトンネルをくぐり抜け、戦国時代から現代へとタイムスリップ。かごめゆかりの日暮家の娘として育てられ、武道に長けた女子中学生に成長した。一方、戦国時代に残された妹のせつなは、妖怪退治屋のお頭となった琥珀の下で妖怪退治を生業にしていた。もろはは、かごめと犬夜叉の娘。賞金稼ぎとして「化け殺しのもろは」の異名を取り、やはり妖怪退治に明け暮れている。\n\nとわとせつなが別れ別れになってから、10年。時代樹の時空を越えるトンネルが再び開かれた。現代に現れたせつなと再会するとわだったが、せつなは何故かとわのことを忘れてしまっていた。\n\nせつなと共に､現代にやって来たもろはも加わり、とわたち「半妖の夜叉姫」が、現代を、そして戦国時代を、縦横無尽に暴れ回る！",
+   "en": "In feudal Japan, half-demon twins Towa and Setsuna are separated from each other during a forest fire. While desperately searching for her younger sister, Towa wanders into a mysterious tunnel that sends her into present-day Japan, where she is found and raised by Kagome Higurashi’s brother, Sota, and his family. Ten years later, the tunnel that connects the two eras has reopened, allowing Towa to be reunited with Setsuna, who is now a demon slayer working for Kohaku. But to Towa’s shock, Setsuna appears to have lost all memories of her older sister",
+   "ko": "토와, 세츠나, 모로하는 요괴와 인간의 피를 이어받는 반요의 소녀들이다.\n\n어린 시절 숲의 화재에 휩쓸려 헤어진 쌍둥이 소녀, 토와와 세츠나.  언니인 토와는 시대수의 시공을 넘는 터널로 전국시대부터 현대에 시간여행을 해, 카고메의 남동생 소타의 도움을 받은 것을 계기로 히구라시 가의 딸로 양육되어 무도를 잘하는 중학생으로 성장했다.\n\n한편, 전국시대에 남겨진 여동생인 세츠나는 요괴 퇴치사의 우두머리가 된 코하쿠 밑에서 요괴 퇴치를 생업으로 하고 있었다.\n\n카고메와 이누야샤의 딸 모로하 역시 현상금 사냥꾼으로 '귀신 잡는 모로하'란 별명을 얻으며 역시 요괴 퇴치를 일삼고 있다.\n\n토와와 세츠나가 헤어진 지 10년, 시대수의 시공을 넘는 터널이 다시 열린다.\n\n토와는 현대에 온 세츠나와 재회하지만, 그녀는 왜인지 토와를 잊어버리고 있었다.\n\n이렇게 되어 세츠나와 같이 현대에 온 모로하가 가세해 그녀들 \"반요 야차공주\"가 현대와 전국시대를 종횡무진 뛰어다닌다.",
+   "es": "Sigue la historia de las hijas de Sesshomaru e Inuyasha en un viaje que trascenderá el tiempo. En la era feudal, las gemelas medio demonio Towa y Setsuna se separan tras un incendio forestal. Mientras busca desesperadamente a su hermana menor, Towa acaba entrando en un misterioso tunel temporal que la envía al Japón de la era actual, donde se encuentra con Sora, hermano de Kagome Higurashi, quien la acoge en su familia.",
+   "fr": "Dans le Japon féodal, les jumelles mi-yôkai, mi-humaines, Towa et Setsuna sont séparées lors de l'attaque d'un yôkai. Alors qu'elle cherche désespérément sa jeune soeur, Towa se retrouve dans un mystérieux tunnel qui l'envoie dans le Japon d'aujourd'hui où elle est élevée par le frère de Kagome Higurashi, Sôta et sa famille.",
+   "zh": "永远、刹那、诸叶，是继承了妖怪与人类血脉的半妖少女们。幼时被卷入森林大火而分离的双胞胎少女，永远与刹那。永远通过能穿越时代树时空的隧道，从战国时代来到了现代。她被戈薇所在的日暮家养育长大，成长为精通武道的女初中生。与此同时，留在战国时代的妹妹刹那，在已经成为除妖师首领的琥珀手下以除妖为业。诸叶是戈薇与犬夜叉的女儿，身为赏金猎人的她拥有“妖怪杀手诸叶”这一称号，每天也是在做着除妖的工作。自从永远与刹那两人分开以来过了10年，穿越时代树时空的隧道再度开启。永远与出现在现代的刹那重逢，但刹那不知为何忘记了永远的事情。包括与刹那一同来到现代的诸叶在内，永远她们这些“半妖的夜叉姬”，开始在现代和战国时代掀起波澜！",
+   "zht": "描述犬夜叉和殺生丸的故事時光流逝，兄弟的女兒們開啟新的傳說之門。",
+   "pt": "No Japão feudal, um incêndio florestal separa as gêmeas meio-youkai Towa e Setsuna. Em busca de sua irmã, Towa acaba entrando num misterioso túnel que a leva para o Japão moderno, onde ela é criada por Sota, irmão de Agome Higurashi. Dez anos depois, o túnel que conecta as duas eras se reabre, permitindo que Towa reencontre sua irmã, que tornou-se uma caçadora de youkai a serviço de Kohaku. Para espanto de Towa, Setsuna parece ter se esquecido completamente ela. Junto de Moroha, filha de Inuyasha e Agome, as três jovens viajam pelas eras numa aventura para reaver seu passado perdido.",
+   "de": "Mehrere Jahre sind seit den spannenden Abenteuern um das Juwel der vier Seelen vergangen. Dämonenjägerin Sango und Lust-Mönch Miroku sind inzwischen Eltern geworden und auch Kagome und Inuyasha haben eine Tochter bekommen: Moroha, die zu einem Viertel Dämonin ist. Sesshomaru, Vollblutdämon und Inuyashas älterer Bruder, hat ebenfalls zwei Töchter – Towa und Setsuna, die jedoch nur Halbdämoninnen sind. Eines Tages werden die beiden Schwestern bei einem verheerenden Waldbrand voneinander getrennt und Towa gelangt durch ein Portal ins gegenwärtige Japan. Dort wird sie von Sota Higurashi, Kagomes jüngerem Bruder, gefunden und aufgenommen. Viele Jahre später öffnet sich das Portal erneut und einem Wiedersehen der Schwestern steht scheinbar nichts mehr im Weg. Da Setsuna aber die Erinnerungen an ihre Kindheit verloren hat, hat sie auch Towa vergessen, und ist mittlerweile eine gefürchtete Dämonenjägerin …",
+   "it": "Nel Giappone feudale, le gemelle mezze demoni Towa e Setsuna vengono separate a causa di un incendio. Alla disperata ricerca della sorella minore, Towa si imbatte in un tunnel misterioso che la porta nel Giappone odierno, dove viene trovata e cresciuta da Sota, il fratello di Kagome, e da tutta la famiglia Higurashi. Dieci anni dopo, il tunnel si riapre e Towa può tornare nella sua epoca e ricongiungersi con Setsuna, diventata nel frattempo una sterminatrice di demoni al servizio di Kohaku. Peccato però che Setsuna sembra aver perso ogni ricordo di Towa. Insieme a Moroha, la figlia di Inuyasha e Kagome, le tre giovani donne intraprendono un viaggio tra passato e presente alla ricerca del proprio passato."
+  },
+  "view": {
+   "ja": "高橋留美子『犬夜叉』の次世代を描く続編で、犬夜叉と殺生丸の娘たちを主人公に据えた。原作者がキャラクターデザインで関与し、アニメ側主導で物語が作られた点が特徴。アニメ学では、平成の人気作の世界を令和の制作体制で継承する「次世代編」の制度と、原作者の関与の形の変化を示す作例とされる。",
+   "en": "A sequel to Rumiko Takahashi's Inuyasha starring the daughters of Inuyasha and Sesshomaru. Takahashi contributed character designs while the story was created anime-led. Anime studies treats it as a case of the 'next-generation chapter' system — a Heisei-era hit's world inherited by a Reiwa-era production — and of changing forms of original-author involvement.",
+   "ko": "타카하시 루미코의 『이누야샤』의 차세대 이야기를 그린 속편으로, 이누야샤와 사쇼마루의 딸들을 주인공으로 내세웠다. 원작자가 캐릭터 디자인에 참여했으며, 애니메이션 측이 주도하여 이야기가 만들어진 점이 특징이다. 애니메이션학에서는 헤이세이 시대의 인기 작품 세계를 레이와 시대의 제작 체제로 계승하는 ‘차세대 편’ 제도와, 원작자의 참여 형태 변화를 보여주는 사례로 꼽힌다.",
+   "es": "Una secuela de «Inuyasha», de Rumiko Takahashi, protagonizada por las hijas de Inuyasha y Sesshomaru. Takahashi colaboró en el diseño de los personajes, mientras que la historia fue creada por el equipo del anime. Los estudios sobre el anime la consideran un ejemplo del sistema de «capítulo de la siguiente generación» —el universo de un éxito de la era Heisei heredado por una producción de la era Reiwa— y de la evolución de las formas de participación del autor original.",
+   "fr": "Une suite de la série « Inuyasha » de Rumiko Takahashi, mettant en scène les filles d’Inuyasha et de Sesshomaru. Takahashi a participé à la conception des personnages, tandis que l’histoire a été élaborée sous l’impulsion des créateurs de l’anime. Les études sur l’anime considèrent cette œuvre comme un exemple du système dit du « chapitre de la nouvelle génération » — l’univers d’un succès de l’ère Heisei repris par une production de l’ère Reiwa — et de l’évolution des formes d’implication de l’auteur original.",
+   "zh": "这是高桥留美子《犬夜叉》描绘下一代的续作，以犬夜叉和杀生丸的女儿们为主角。其特点在于原作者参与了角色设计，而故事则由动画制作方主导创作。在动画学领域，该作品被视为“下一代篇”制度的典型案例——即通过令和时期的制作体制继承平成时期人气作品的世界观，同时也体现了原作者参与形式的变化。",
+   "zht": "本作是描繪高橋留美子《犬夜叉》「次世代」的續作，以犬夜叉與殺生丸的女兒們為主角。其特色在於原作者參與了角色設計，而故事則由動畫製作方主導創作。在動畫學領域中，本作被視為「次世代篇」制度的典範——即以令和時期的製作體制繼承平成時期人氣作品的世界觀——同時也展現了原作者參與形式變化的案例。",
+   "pt": "Uma sequência de *Inuyasha*, de Rumiko Takahashi, estrelada pelas filhas de Inuyasha e Sesshomaru. Takahashi contribuiu com os designs dos personagens, enquanto a história foi criada com base no anime. Os estudos sobre anime tratam a obra como um caso do sistema de “capítulo da próxima geração” — o universo de um sucesso da era Heisei herdado por uma produção da era Reiwa — e das mudanças nas formas de envolvimento do autor original.",
+   "de": "Eine Fortsetzung von Rumiko Takahashis „Inuyasha“, in der die Töchter von Inuyasha und Sesshomaru die Hauptrollen spielen. Takahashi steuerte die Charakterentwürfe bei, während die Geschichte unter der Federführung der Anime-Produktion entstand. In der Anime-Forschung wird dies als Beispiel für das System der „nächsten Generation“ betrachtet – bei dem die Welt eines Hits aus der Heisei-Ära von einer Produktion der Reiwa-Ära übernommen wird – sowie für die sich wandelnden Formen der Beteiligung der ursprünglichen Autorin.",
+   "it": "Un sequel di *Inuyasha* di Rumiko Takahashi, con protagoniste le figlie di Inuyasha e Sesshomaru. Takahashi ha contribuito alla creazione dei personaggi, mentre la trama è stata ideata dagli autori dell’anime. Gli studi sull’anime lo considerano un esempio del sistema del “capitolo di nuova generazione” — ovvero l’eredità dell’universo di un successo dell’era Heisei a una produzione dell’era Reiwa — e dell’evoluzione delle forme di coinvolgimento dell’autore originale."
+  },
+  "popularity": 26.389,
+  "rating": 8.3,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w489",
+  "tmdbId": 118541,
+  "mediaType": "tv",
+  "year": 2021,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Comedy",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "8bit、Bandai Namco Arts、Emotion、Kodansha、MICRO MAGAZINE、Bandai Spirits、BS11、ADK Marketing Solutions、Sony Music Solutions",
+  "director": "",
+  "cast": [
+   "Miho Okasaki",
+   "Makoto Furukawa",
+   "Sayaka Senbongi",
+   "Mao Ichimichi",
+   "Takuya Eguchi"
+  ],
+  "img": "img/w489.jpg",
+  "originalTitle": "転生したらスライムだった件 転スラ日記",
+  "title": {
+   "ja": "転生したらスライムだった件 転スラ日記",
+   "en": "The Slime Diaries",
+   "ko": "전생했더니 슬라임이었던 건에 대하여: 전생슬라임 일기",
+   "es": "The Slime Diaries",
+   "fr": "The Slime Diaries",
+   "zh": "转生史莱姆日记",
+   "zht": "轉生史萊姆日記",
+   "pt": "The Slime Diaries",
+   "de": "Die Schleim-Tagebücher",
+   "it": "The Slime Diaries"
+  },
+  "overview": {
+   "ja": "「貴重な紙を手に入れたので、俺のこれまでを日記形式で綴ることにした。書き出しはそうだな…『転生したらスライムだった』。そこから俺の冒険が――冒険…が？」\n\nお茶目でユーモラスなリムルとテンペストの仲間たちの日常をふんだんに描く、“スライムライフ系”転生エンターテインメント！",
+   "en": "Even in another world, lives aren’t always on the line. There’s plenty of work to be done, from feeding the community and forging the items the community needs; as well as plenty of play …and hijinks throughout! Join Rimuru and friends as they kick back and enjoy their daily lives.",
+   "ko": "멋진 슬라임 인생!\n\n'귀한 종이가 손에 들어와서 나의 지금까지를 일기로 쓰기로 했다.\n\n서두는 이렇게 할까... '전생했더니 슬라임이었다'.\n\n거기서부터 내 모험이, 모험..이?'\n\n장난기가 많고 유머러스한 리무루와 템페스트에 살고 있는 동료 마물들의 일상을 아낌없이 그려낸 '슬라임 계열'\n\n전생 엔터테인먼트!...",
+   "es": "La historia narra la vida diaria de Rimuru Tempest en compañía de sus amigos dentro de la Federación de Jura Tempest.",
+   "fr": "Même dans un autre monde, on ne met pas sa vie en jeu à longueur de temps. Il y a beaucoup de travail à faire, qu'il s'agisse de nourrir les siens ou d’élaborer les objets dont on aura besoin pour le prochain combat. Il y a également des moments de détente... et de pitreries ! Découvrez comment Limule et ses amis occupent leurs journées.",
+   "zh": "美妙的史莱姆人生！累计突破50万部的大人气外传四格漫画『转生史莱姆日记』，作为转生史莱姆的外传系列首次TV动画化！「因为拿到了贵重的纸，我把至今为止发生的事情以日记形式记录了下来。开头的话就这么写吧…『转生后成为了史莱姆』。从这里开始我的冒险就——冒险…就？」大量描写利姆鲁以及特恩佩斯特的同伴们幽默搞笑日常的“史莱姆人生系”转生喜剧！",
+   "zht": "《關於我轉生變成史萊姆這檔事》最新衍生作品！\n\n作者用日常生活角度，描寫角色們在平常時的生活。除了戰鬥之外，許多角色都在日常生活中展現出豐富的個性。大家穿上泳裝到湖邊玩水，戈畢爾率隊唱歌跳舞讚美利姆路，城鎮裡首次舉辦七夕祭典，托蕾妮還開起了酒吧……！",
+   "pt": "Nem todo mundo que vive em outro mundo está correndo risco de vida. Tem muito trabalho a ser feito, como alimentar o povo e forjar todos os itens necessários para a comunidade. Também há muita diversão... e muitas pegadinhas! Acompanhe a rotina de Rimuru e seus amigos, relaxando e aproveitando o tranquilo dia-a-dia.",
+   "de": "In »Die Schleim-Tagebücher« erfährt man viele witzige Details darüber, was die Helden der Serie »Meine Wiedergeburt als Schleim in einer anderen Welt« in ihrer »Freizeit« tun, wenn sie gerade mal keine epischen Abenteuer zu erleben haben.",
+   "it": "Anche in un altro mondo la vita è turbolenta. C’è tantissimo da fare, procurare il cibo per la tua comunità, fornirgli gli oggetti necessari… ma anche giocare e farsi scherzi! Apprezziamo la vita quotidiana di Rimuru e i suoi amici."
+  },
+  "view": {
+   "ja": "『転生したらスライムだった件』の日常面を切り取ったスピンオフ日記形式の作品。本編の国家建設の物語とは対照的に、食と季節の営みを穏やかに描く。アニメ学では、大規模シリーズの持続において「日常のスピンオフ」が世界の厚みと視聴者の滞在時間を作る仕組みを示す作例とされる。",
+   "en": "A diary-format spin-off cutting out the everyday side of That Time I Got Reincarnated as a Slime; in contrast to the main story's nation-building, it calmly depicts food and seasonal life. Anime studies treats it as a case of how an 'everyday spin-off' builds a world's thickness and viewers' dwelling time within a large series.",
+   "ko": "『전생했더니 슬라임이었던 그 일』의 일상적인 면모를 담아낸 스핀오프 일기 형식의 작품이다. 본편의 국가 건설 이야기와는 대조적으로, 음식과 계절의 흐름을 차분하게 그려낸다. 애니메이션학에서는 대규모 시리즈의 지속에 있어 ‘일상 스핀오프’가 세계관의 깊이와 시청자의 체류 시간을 만들어내는 구조를 보여주는 사례로 꼽힌다.",
+   "es": "Un spin-off en formato de diario que se centra en la faceta cotidiana de *That Time I Got Reincarnated as a Slime*; en contraste con la construcción de una nación que caracteriza a la historia principal, retrata con tranquilidad la gastronomía y la vida estacional. Los estudios sobre anime lo consideran un ejemplo de cómo un «spin-off cotidiano» aporta profundidad al mundo y aumenta el tiempo de permanencia de los espectadores dentro de una serie de gran envergadura.",
+   "fr": "Une série dérivée sous forme de journal intime qui met de côté l'aspect quotidien de *That Time I Got Reincarnated as a Slime* ; contrairement à l'histoire principale, axée sur la construction d'une nation, elle dépeint sereinement la gastronomie et la vie au fil des saisons. Les études sur l'animation la considèrent comme un exemple illustrant comment une « série dérivée axée sur le quotidien » contribue à enrichir l'univers d'une grande série et à prolonger le temps passé par les spectateurs à s'y plonger.",
+   "zh": "这是一部以日记形式呈现的衍生作品，聚焦于《转生成为史莱姆》中的日常生活片段。与正篇中关于国家建设的叙事形成鲜明对比，该作以平和的笔触描绘了饮食与季节更迭中的生活点滴。在动画研究领域，此类“日常题材的衍生作品”被视为典型案例，展示了其如何在大型系列作品的持续发展中，通过构建世界观的深度来延长观众的停留时间。",
+   "zht": "這是一部以日記形式呈現、截取自《轉生為史萊姆》日常片段的衍生作品。與正篇中關於國家建設的故事形成鮮明對比，本作溫和地描繪了飲食與季節變遷的生活點滴。在動畫學領域中，此作被視為典範案例，展現了「日常衍生作品」如何在大型系列作品的長期經營中，為世界觀增添深度並延長觀眾的觀看時間。",
+   "pt": "Um spin-off em formato de diário que se concentra no lado cotidiano de *Aquela Vez em que Eu Reencarnei como um Slime*; em contraste com a construção de uma nação presente na história principal, ele retrata com tranquilidade a culinária e a vida sazonal. Os estudos sobre anime o consideram um exemplo de como um “spin-off cotidiano” contribui para a riqueza do mundo da série e aumenta o tempo de permanência dos espectadores em uma série de grande porte.",
+   "de": "Ein Spin-off im Tagebuchformat, das den Alltagsaspekt von „That Time I Got Reincarnated as a Slime“ in den Vordergrund rückt; im Gegensatz zum Aufbau einer Nation in der Hauptgeschichte schildert es auf ruhige Weise das Essen und das Leben im Wechsel der Jahreszeiten. In der Anime-Forschung wird es als Beispiel dafür herangezogen, wie ein „Alltags-Spin-off“ die Tiefe einer Welt und die Verweildauer der Zuschauer innerhalb einer großen Serie verstärkt.",
+   "it": "Uno spin-off in formato diario che tralascia l’aspetto quotidiano di *That Time I Got Reincarnated as a Slime*; in contrasto con la costruzione di una nazione presente nella storia principale, descrive con calma il cibo e la vita stagionale. Gli studi sull’anime lo considerano un esempio di come uno “spin-off quotidiano” contribuisca a dare spessore a un mondo e ad aumentare il tempo di permanenza degli spettatori all’interno di una grande serie."
+  },
+  "popularity": 12.663,
+  "rating": 7.906,
+  "providers": {
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Sony Liv"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Disney Plus",
+     "Hulu"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w490",
+  "tmdbId": 810693,
+  "mediaType": "movie",
+  "year": 2021,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action",
+   "Fantasy"
+  ],
+  "studio": "MAPPA、Shueisha、Sumzap、MBS、TOHO",
+  "director": "朴性厚",
+  "cast": [
+   "Megumi Ogata",
+   "Kana Hanazawa",
+   "Yuichi Nakamura",
+   "Takahiro Sakurai",
+   "Mikako Komatsu"
+  ],
+  "img": "img/w490.jpg",
+  "originalTitle": "劇場版 呪術廻戦 0",
+  "title": {
+   "ja": "劇場版 呪術廻戦 0",
+   "en": "Jujutsu Kaisen 0",
+   "ko": "극장판 주술회전 0",
+   "es": "Jujutsu Kaisen 0",
+   "fr": "Jujutsu Kaisen 0",
+   "zh": "咒术回战0",
+   "zht": "劇場版 咒術迴戰 0",
+   "pt": "Jujutsu Kaisen 0: O Filme",
+   "de": "Jujutsu Kaisen 0",
+   "it": "Jujutsu Kaisen 0 - Il film"
+  },
+  "overview": {
+   "ja": "幼少のころ、幼なじみの祈本里香を交通事故により目の前で失った乙骨憂太。「約束だよ 里香と憂太は大人になったら結婚するの」怨霊と化した里香の呪いに苦しみ、自身の死を望む乙骨だったが、最強の呪術師・五条悟によって、呪術高専に迎え入れられた。そして、同級生の禪院真希・狗巻 棘・パンダと出会い、乙骨はある決意をする。「生きてていいって自信が欲しいんだ」「僕は呪術高専で里香ちゃんの呪いを解きます」一方、乙骨たちの前にかつて一般人を大量虐殺し高専を追放された最悪の呪詛師・夏油 傑が現れる。「来たる12月24日 我々は百鬼夜行を行う」呪術師だけの楽園を標榜する夏油は、非術師を殲滅させんと、ついに新宿・京都に千の呪いを放ち――果たして、乙骨は夏油を止められるのか、そして、里香の解呪の行方は‥‥。",
+   "en": "Yuta Okkotsu is a nervous high school student who is suffering from a serious problem—his childhood friend Rika has turned into a curse and won't leave him alone. Since Rika is no ordinary curse, his plight is noticed by Satoru Gojo, a teacher at Jujutsu High, a school where fledgling exorcists learn how to combat curses. Gojo convinces Yuta to enroll, but can he learn enough in time to confront the curse that haunts him?",
+   "ko": "어린 시절, 소꿉친구인 오리모토 리카를 교통사고로 눈 앞에서 잃은 옷코츠 유타. 옷코츠는 원령으로 변한 리카의 저주에 괴로워한 나머지 자신도 죽기를 바라지만, 최강의 주술사인 고죠 사토루에 의해 주술고전에 들어가게 된다. 그리고 동급생인 젠인 마키, 이누마키 토게, 판다를 만나면서 굳은 결심을 한다. 한편 옷코츠와 친구들 앞에 과거에 일반인을 대량으로 학살해서 고전에서 추방된 최악의 주저사인 게토 스구루가 나타난다. 주술사만의 낙원을 만들려는 게토는 비술사를 섬멸하겠다면서 신주쿠와 교토에 천의 저주를 내리는데...",
+   "es": "Yuta Okkotsu es un nervioso estudiante de instituto que sufre un grave problema: su amiga de la infancia Rika se ha convertido en una maldición y no le deja en paz. Como Rika no es una maldición cualquiera, su situación es percibida por Satoru Gojo, un profesor del instituto Jujutsu, una escuela donde los exorcistas noveles aprenden a combatir las maldiciones. Gojo convence a Yuta para que se matricule, pero ¿podrá aprender lo suficiente a tiempo para enfrentarse a la Maldición que le persigue?",
+   "fr": "Lorsqu’il était enfant, Yuta Okkotsu a vu son amie Rika Orimoto perdre la vie dans un terrible accident. Depuis, Rika vient hanter Yuta qui a même souhaité sa propre mort après avoir souffert des années de cette malédiction. Jusqu’au jour où le plus puissant des exorcistes, Satoru Gojo, l’accueille dans l’école d’exorcisme de Tokyo. Tandis que Yuta trouve enfin un nouveau sens à sa vie, une menace plane sur le monde. En effet, quelqu’un projette de déchaîner un millier de malédictions sur Shinjuku et Kyoto pour exterminer tous les non-exorcistes…",
+   "zh": "乙骨忧太是一个高中生，他正面临着一个严重的问题，青梅竹马理香变成了一个咒灵，不会让他一个人呆着。由于理香不是普通的咒灵，他的困境被咒术高专的老师五条悟注意到了。五条说服忧太入学，但他赶得及吗？",
+   "zht": "自幼感情極好的乙骨憂太與祈本里香約好長大後要結婚，卻不料里香因死亡車禍化為強大怨靈依附在憂太身邊，為此所苦的憂太一心求死，之後在五條悟的帶領下進入咒術高專結識了新同學：禪院真希、狗卷棘與熊貓，他決定在這裡找到活下去的自信並解除里香的詛咒。意欲奪取里香強大怨靈力量的夏油傑宣布在12月24日舉行「百鬼夜行」，在新宿與京都釋出上千個詛咒。面臨如此重大浩劫，憂太能否阻止夏油的野心並解開里香的詛咒？",
+   "pt": "Quando Yuta Okkotsu era pequeno, sua amiga Rika Orimoto morreu num acidente de trânsito, bem na sua frente. Ela se tornou uma aparição, assombrando o jovem e atormentando a sua vida, até o dia em que Satoru Gojo, um feiticeiro Jujutsu, o convida para se matricular no Colégio Jujutsu. Junto com seus novos colegas de sala: Maki Zen'in, Toge Inumaki e Panda, Yuta encontra a coragem para perseverar. Enquanto isso, Suguru Geto, um vil manipulador de maldições que foi expulso do colégio por massacrar inocentes, põe em prática seu plano: lançar mil maldições em Shinjuku e em Kyoto e exterminar todos os não-feiticeiros, criando um paraíso para feiticeiros Jujutsu. Será que Yuta será capaz de impedir Geto? E o que acontecerá quando ele se livrar da maldição da Rika?",
+   "de": "Als Kind musste Yuta Okkotsu mit ansehen, wie seine Freundin Rika Orimoto tödlich verunglückte. Seitdem sucht sie ihn als Fluch heim. Yuta wünscht sich sogar seinen eigenen Tod, bis ihn der stärkste Jujuzist, Satoru Gojo, an der städtischen Jujutsu-Akademie Tokyo aufnimmt. Mit neuem Lebensmut und seinen Mitschülern Maki Zen'in, Toge Inumaki und Panda will Yuta den Fluch endlich brechen. Sie müssen aber auch versuchen, den üblen Fluchmagier Suguru Geto aufzuhalten, der tausend Flüche auf Shinjuku und Kyoto entfesseln will, um alle einfachen Leute auszumerzen und ein Paradies für Jujuzisten zu kreieren.",
+   "it": "Yuta Okkotsu è uno studente liceale nervoso che soffre di un problema serio: la sua amica d'infanzia Rika si è trasformata in una maledizione e non lo lascerà in pace. Dal momento che Rika non è una maledizione ordinaria, la sua situazione viene notata da Satoru Gojo, un insegnante del liceo Jujutsu, una scuola in cui gli esorcisti alle prime armi imparano a combattere le maledizioni. Gojo convince Yuta ad iscriversi, ma riuscirà a imparare abbastanza in tempo per affrontare la maledizione che lo perseguita?"
+  },
+  "view": {
+   "ja": "『呪術廻戦』の前日譚にあたる「東京都立呪術高等専門学校」編の劇場版。乙骨憂太を主人公に、本編に先行する物語を一本の映画として完結させた構成が、テレビシリーズへの入口として機能した。アニメ学では、前日譚の劇場版がシリーズ全体の観客層を組み替える現象と、作画の密度が興行を牽引する時代の作例として論じられる。",
+   "en": "The film of Jujutsu Kaisen's prequel arc, starring Yuta Okkotsu and completing the story that precedes the main series as a single movie; it functioned as an entrance into the TV series. Anime studies discusses it as a case of a prequel film reshuffling a series' whole audience, and of an era in which animation density itself drives box office.",
+   "ko": "『주술회전』의 전일담을 다룬 ‘도쿄도립 주술고등전문학교’ 편을 다룬 극장판. 오토코네 유타를 주인공으로, 본편에 앞서 펼쳐지는 이야기를 하나의 영화로 완결 지은 구성이 TV 시리즈의 입문점으로 기능했다. 애니메이션학에서는 전일담을 다룬 극장판이 시리즈 전체의 관객층을 재편하는 현상과, 작화의 밀도가 흥행을 이끄는 시대의 사례로 논의된다.",
+   "es": "La película del arco argumental precuela de «Jujutsu Kaisen», protagonizada por Yuta Okkotsu, que completa la historia previa a la serie principal en un único largometraje; sirvió como puerta de entrada a la serie de televisión. Los estudios sobre anime la analizan como un caso en el que una película precuela reestructura por completo la audiencia de una serie, y como ejemplo de una época en la que la propia densidad de la animación impulsa la taquilla.",
+   "fr": "Ce film, qui retrace l'arc narratif préquel de *Jujutsu Kaisen* avec Yuta Okkotsu dans le rôle principal, conclut en un seul long métrage l'histoire qui précède la série principale ; il a servi de porte d'entrée à la série télévisée. Les études sur l'animation l'évoquent comme l'exemple d'un film préquel qui a redynamisé l'ensemble du public d'une série, et comme le reflet d'une époque où la densité même de l'animation est un moteur du succès au box-office.",
+   "zh": "作为《咒术回战》前传的“东京都立咒术高等专门学校”篇剧场版。该片以乙骨忧太为主角，将发生在本篇之前的故事以一部电影的形式完整呈现，从而成为观众接触电视动画系列的切入点。在动画学领域，这部前传剧场版被视为两种现象的典型案例：其一，前传剧场版能够重塑整个系列的观众群体；其二，作画密度成为推动票房增长的关键因素。",
+   "zht": "這部以《咒術迴戰》前傳「東京都立咒術高等專門學校」篇為題材的劇場版，以乙骨憂太為主角，將本篇故事之前的情節獨立成一部完整的電影，此種敘事結構成功地成為觀眾接觸電視動畫系列的入門之作。在動畫學領域中，這部前傳劇場版被視為「前傳劇場版能重塑系列整體觀眾群」現象的實例，同時也是「作畫密度驅動票房」時代的典範。",
+   "pt": "O filme do arco de prequela de *Jujutsu Kaisen*, estrelado por Yuta Okkotsu e que completa a história que antecede a série principal em um único filme; ele serviu como porta de entrada para a série de TV. Os estudos sobre anime o abordam como um caso em que um filme de prequela reestrutura todo o público de uma série e como um exemplo de uma época em que a própria densidade da animação impulsiona a bilheteria.",
+   "de": "Der Film zum Prequel-Arc von „Jujutsu Kaisen“ mit Yuta Okkotsu in der Hauptrolle, der die Geschichte vor der Hauptserie in einem einzigen Film abschließt; er diente als Einstieg in die Fernsehserie. In der Anime-Forschung wird er als Beispiel für einen Prequel-Film diskutiert, der das gesamte Publikum einer Serie neu zusammenmischt, sowie für eine Ära, in der die Dichte der Animationen selbst den Erfolg an den Kinokassen bestimmt.",
+   "it": "Il film dedicato all'arco narrativo prequel di *Jujutsu Kaisen*, con protagonista Yuta Okkotsu, che completa in un unico film la storia che precede la serie principale; ha fatto da trampolino di lancio per la serie televisiva. Gli studi sull'anime lo analizzano come un caso in cui un film prequel ha ridefinito l'intero pubblico di una serie, e come esempio di un'epoca in cui è proprio la densità dell'animazione a determinare il successo al botteghino."
+  },
+  "popularity": 8.88,
+  "rating": 8.095,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "RTL+",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crave",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads",
+     "Crave Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "maxdome Store",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "maxdome Store"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Sky Store"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "wavve",
+     "Crunchyroll",
+     "TVING"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Neon TV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Premiery Canal+"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w491",
+  "tmdbId": 154524,
+  "mediaType": "tv",
+  "year": 2022,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Comedy",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "david production、Fuji Television Network、Aniplex、Shogakukan、Shogakukan-Shueisha Productions、Fuji Creative Corporation、dentsu",
+  "director": "",
+  "cast": [
+   "Hiroshi Kamiya",
+   "Sumire Uesaka",
+   "Maaya Uchida",
+   "Mamoru Miyano",
+   "Wataru Takagi"
+  ],
+  "img": "img/w491.jpg",
+  "originalTitle": "うる星やつら",
+  "title": {
+   "ja": "うる星やつら",
+   "en": "Urusei Yatsura",
+   "ko": "시끌별 녀석들",
+   "es": "Urusei Yatsura",
+   "fr": "Lamu : The Reboot",
+   "zh": "福星小子",
+   "zht": "她來自煩星",
+   "pt": "Turma do Barulho",
+   "de": "Urusei Yatsura",
+   "it": "Lamù e i casinisti planetari"
+  },
+  "overview": {
+   "ja": "「でもうちは、やっぱりダーリンが、好きだっちゃ。」地球“最凶”の高校生・諸星あたると、宇宙から舞い降りた“鬼っ娘”美少女ラム。二人の出会いからすべてが始まった…!今なお第一線で活躍する高橋留美子による鮮烈のデビュー作「うる星やつら」。小学館創業１００周年を記念し、選び抜かれた原作エピソードを４クールに渡ってテレビアニメ化！（第１期2022年放送予定）監督は「ジョジョの奇妙な冒険 黄金の風」を手掛けた髙橋秀弥・木村泰大、シリーズ構成に「はたらく細胞」の柿原優子、キャラクターデザインに「おそ松さん」「映像研には手を出すな！」の浅野直之、アニメーション制作は「ジョジョの奇妙な冒険」シリーズ、「炎炎ノ消防隊」のdavid productionが担当。そして、主人公の“ダーリン”こと諸星あたると、ヒロイン・ラムという稀代のカップル役を神谷浩史と上坂すみれが演じる。大胆不敵、恋にも全力、でもどこか切なくて…あたるとラムのボーイ・ミーツ・ガールを、銀河中から集結するキャラクターたちが彩るラブコメディ。目を見て「好き」と言えない今だからこそ届けたい。ゴージャスでタフ、クレイジーな“やつら”の青春がかけめぐる！",
+   "en": "Tokyo, Tomobiki Town. Lum, the gorgeous princess of the invading alien race of Oni is smitten with high school student Ataru Moroboshi. A dedicated womanizer, Ataru is unfazed by Lum’s fierce electric shock attacks and continues his daily hunt for pretty girls. With a host of other unique characters, including girl-next-door Shinobu, elegant shrine maiden Sakura, Lum’s best friends Oyuki, Benten, and Ran, Buddhist Monk Cherry, Ten, the little brat, heir to a wealthy family Shutaro Mendo and the masculine beauty Ryunosuke…it's a classic slapstick love comedy where anything goes!",
+   "ko": "1986년 3월에 종영한 후 36년 만인 2022년, 쇼가쿠칸 창립 100주년 기념으로 리메이크하여 2022년 10월부터 방영.  '그치만 난 역시 달링이 좋닷짜' 지구의 바람둥이 고등학생 '모로보시 아타루'와 우주에서 날아온 도깨비 공주 '라무'. 두 사람의 만남으로 이 모든 것이 시작됐다! 어느 날 갑자기 우주에서 떨어진 '라무'는 소문난 바람둥이 고등학생 '모로보시 아타루'에게 반해서 그의 곁에 머문다. 애인이 있는 아타루는 다짜고짜 자신을 달링이라고 부르는 라무를 피해서 시노부와의 관계를 이어가려고 하지만 라무의 짜릿한 전기 공격에 속수무책으로 당하고 만다. 게다가 아타루의 바람둥이 본능은 멈출 줄 모르고 만나는 여자마다 한눈을 팔며 스스로 재앙을 불러오는데... 대담무쌍하고 사랑엔 전력을 다하는 라무와 아타루의 이야기에 은하에서 몰려온 외계인들까지 합세한 정신 없는 러브 코미디가 지금 시작된다!",
+   "es": "No hay mucho que destacar del lascivo Ataru Moroboshi, pero su extraordinaria mala suerte sobresale como los cuernos de la cabeza de un alienígena. Cuando la Tierra se ve amenazada por una flota de invasores alienígenas conocidos como los Oni, Ataru es seleccionado para representar a la humanidad en un duelo contra uno de ellos. Para Ataru es un golpe de suerte que el duelo sea en realidad jugar al pilla-pilla y que su oponente sea Lum, hija del líder de los Oni, que antepone su dignidad personal a la victoria, como descubre Ataru al apoderarse de la parte superior del bikini de Lum y, con ella, de la victoria.",
+   "fr": "Dans cette nouvelle adaptation, Lamu, la pétillante extraterrestre aux pouvoirs électriques, débarque sur Terre et bouleverse la vie d’Ataru Moroboshi, lycéen aussi malchanceux que coureur de jupons. Entre quiproquos amoureux, invasions extraterrestres et situations complètement délirantes, leur quotidien devient une tornade de romance et de science-fiction.\n\nLamu: The Reboot revisite la série culte avec une animation moderne tout en conservant son humour déjanté et son énergie rétro.",
+   "zh": "友引高中二年级4班的学生诸星当，堪称史上最好色的男子，虽然有青梅竹马的阿忍，但他仍然四处搭讪，为了美女命都可以不顾。某天外星鬼族入侵地球，鬼族首领要求双方各派出一名代表，通过赛跑决定地球的命运。一向厄运缠身的阿当成了当之无愧的中彩者，鬼族则派出首领的女儿——身穿比基尼，吊眼梢，会飞会放电的小美女拉姆。这场重要的比赛最终以阿当获胜告终，而拉姆却爱上了这个不着调的对手。从此，他们的命运被紧紧联系在一起，也由此引发了一系列神奇、爆笑、感人的小故事……\n\n本作动画是继1981年同名电视动画版后的第二部电视动画版，内容均为重新制作。日本地区于2022年10月13日起在富士电视台的“noitaminA”时段首播，因此又被日本媒体称为“令和版福星小子”。",
+   "zht": "日本老牌漫畫家高橋留美子首部長篇連載漫畫，1978 年起在「週刊少年 SUNDAY」雜誌開始連載。以魔幻寫實的現代日本為舞台，外星鬼族少女「拉姆」與地球好色少年「諸星當」之間的愛情故事為主軸，描寫一連串由人類、外星人、妖怪、幽靈、神明等眾多稀奇古怪角色共同演出的荒誕喜劇。",
+   "pt": "Um adolescente com os hormônios à flor da pele e um azar incrível se torna o alvo do afeto de uma alienígena de biquíni nesta nova versão da clássica série de anime.",
+   "de": "In einem spannenden Fangspiel muss Ataru innerhalb von zehn Tagen Lums Hörner berühren – sonst übernehmen Außerirdische die Erde! Die Tatsache, dass Lum fliegen kann, macht Atarus Aufgabe auch nicht einfacher. Wie sich herausstellt, ist das Fangspiel nur der Anfang seiner Problemen, denn er hat weiterhin seltsame Begegnungen mit außerirdischen Wesen wie der wunderschönen Yuki Onna Oyuki und dem sexy Krähengoblin Prinzessin Kurama!",
+   "it": "La storia narra le bizzarre avventure di un gruppo di liceali che vivono a Tomobiki, località immaginaria nel distretto cittadino di Nerima, Tokyo, dove frequentano l'omonimo liceo. La vicenda in particolare ruota intorno ad Ataru Moroboshi, un ragazzo estremamente sfortunato e donnaiolo, e a Lamù, figlia del grande capo degli Oni giunto dallo spazio per invadere la Terra. Vestita unicamente dal suo bikini tigrato, Lamù si innamora di Ataru dopo aver frainteso una sua frase per una proposta di matrimonio."
+  },
+  "view": {
+   "ja": "高橋留美子の出世作を40年ぶりに本格再アニメ化した作品。1話に複数の短編を詰める構成や、原作のギャグの速度を現代の制作で再現する試みが話題となった。アニメ学では、昭和のラブコメ文法が令和の視聴環境でどう受け止められるか、そして声優の世代交代を含む古典継承の作法を示す作例とされる。",
+   "en": "The first full re-adaptation in forty years of Rumiko Takahashi's breakthrough work. Its format of packing several short stories into one episode, and its attempt to reproduce the source gags' speed with modern production, drew attention. Anime studies treats it as a case of how Showa-era romantic-comedy grammar is received in Reiwa-era viewing — and of classic inheritance including a generational change of voice actors.",
+   "ko": "타카하시 루미코의 출세작을 40년 만에 본격적으로 재애니메이션화한 작품이다. 한 화에 여러 편의 단편을 담아낸 구성과, 원작의 개그 리듬을 현대적인 제작 기법으로 재현하려는 시도가 화제가 되었다. 애니메이션학계에서는 쇼와 시대의 로맨틱 코미디 문법이 레이와 시대의 시청 환경에서 어떻게 받아들여지는지, 그리고 성우의 세대 교체를 포함한 고전 계승의 방식을 보여주는 사례로 꼽힌다.",
+   "es": "La primera readaptación completa en cuarenta años de la obra que supuso el gran salto a la fama de Rumiko Takahashi. Llamó la atención su formato, que consiste en reunir varios relatos cortos en un solo episodio, así como su intento de reproducir el ritmo de los gags originales mediante técnicas de producción modernas. Los estudios sobre el anime la consideran un ejemplo de cómo se percibe la gramática de la comedia romántica de la era Showa entre el público de la era Reiwa, así como de la herencia clásica, incluido el cambio generacional de los actores de doblaje.",
+   "fr": "Il s’agit de la première réadaptation complète, en quarante ans, de l’œuvre qui a révélé Rumiko Takahashi. Son format, qui consiste à regrouper plusieurs nouvelles en un seul épisode, ainsi que sa volonté de reproduire le rythme des gags originaux grâce à une production moderne, ont attiré l’attention. Les études sur l’animation y voient un exemple illustrant la manière dont la grammaire de la comédie romantique de l’ère Showa est perçue par le public de l’ère Reiwa, ainsi qu’un exemple d’héritage classique, notamment à travers le renouvellement générationnel des doubleurs.",
+   "zh": "这是时隔40年，对高桥留美子成名作进行全面重新动画化的作品。其将多篇短篇故事浓缩于单集的编排方式，以及尝试通过现代制作技术还原原作搞笑节奏的尝试，均引发了热议。在动画学领域，该作被视为一个典型案例，展现了昭和时代的恋爱喜剧叙事模式在令和时代的观看环境中将如何被接受，同时也体现了包括声优代际更替在内的经典传承之道。",
+   "zht": "這是時隔40年，將高橋留美子的成名作進行全面重新動畫化的作品。其將多部短篇故事濃縮於單集的編排方式，以及試圖透過現代製作技術重現原作搞笑節奏的嘗試，皆引發熱議。在動畫學領域中，本作被視為一個典範案例，展現了昭和時代的愛情喜劇敘事模式在令和時代的觀影環境中將如何被接受，同時也體現了包含聲優世代交替在內的經典傳承手法。",
+   "pt": "A primeira readaptação completa, em quarenta anos, da obra que marcou a carreira de Rumiko Takahashi. Seu formato, que reúne várias histórias curtas em um único episódio, e sua tentativa de reproduzir o ritmo das piadas originais com a produção moderna, chamaram a atenção. Os estudos sobre anime tratam a série como um caso que ilustra como a gramática da comédia romântica da era Showa é recebida pelo público da era Reiwa — e como a herança clássica inclui uma mudança geracional entre os dubladores.",
+   "de": "Die erste vollständige Neuverfilmung von Rumiko Takahashis Durchbruchwerk seit vierzig Jahren. Das Format, bei dem mehrere Kurzgeschichten in einer Folge zusammengefasst werden, sowie der Versuch, das Tempo der Gags aus der Vorlage mit modernen Produktionsmitteln wiederzugeben, sorgten für Aufsehen. In der Anime-Forschung wird die Serie als Beispiel dafür herangezogen, wie die Erzählweise romantischer Komödien aus der Showa-Ära vom Publikum der Reiwa-Ära aufgenommen wird – und als Beispiel für die Weitergabe klassischer Traditionen, einschließlich eines Generationswechsels bei den Synchronsprechern.",
+   "it": "Il primo adattamento completo in quarant'anni dell'opera che ha segnato la svolta nella carriera di Rumiko Takahashi. Il suo formato, che consiste nel riunire diversi racconti brevi in un unico episodio, e il tentativo di riprodurre il ritmo serrato delle gag originali con le tecniche di produzione moderne, hanno attirato l'attenzione. Gli studi sull'anime lo considerano un caso esemplare di come la grammatica della commedia romantica dell'era Showa venga recepita dal pubblico dell'era Reiwa, nonché un esempio di eredità classica che include un ricambio generazionale dei doppiatori."
+  },
+  "popularity": 35.377,
+  "rating": 6.8,
+  "providers": {
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll",
+     "HiDive",
+     "Hidive Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Netflix Standard with Ads",
+     "Aniverse Amazon Channel",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Molotov TV",
+     "Netflix Standard with Ads",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Anime Generation Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "HiDive",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w492",
+  "tmdbId": 218843,
+  "mediaType": "tv",
+  "year": 2023,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "テレコム・アニメーションフィルム、UNLIMITED PRODUCE by TMS、Kodansha、トムス・エンタテインメント、VAP、TBS、Sammy、dentsu、movic、Marui",
+  "director": "",
+  "cast": [
+   "Shou Komura",
+   "Kikunosuke Toya",
+   "Aino Shimada",
+   "Kanna Nakamura",
+   "Koki Uchiyama"
+  ],
+  "img": "img/w492.jpg",
+  "originalTitle": "七つの大罪 黙示録の四騎士",
+  "title": {
+   "ja": "七つの大罪 黙示録の四騎士",
+   "en": "The Seven Deadly Sins: Four Knights of the Apocalypse",
+   "ko": "일곱 개의 대죄: 묵시록의 4기사",
+   "es": "The Seven Deadly Sins: Los cuatro jinetes del apocalipsis",
+   "fr": "The Seven Deadly Sins: Four Knights of the Apocalypse",
+   "zh": "七大罪：默示录的四骑士",
+   "zht": "七大罪：啟示錄四騎士",
+   "pt": "The Seven Deadly Sins: Os Quatro Cavaleiros do Apocalipse",
+   "de": "The Seven Deadly Sins: Four Knights of the Apocalypse",
+   "it": "The Seven Deadly Sins: Four Knights of the Apocalypse"
+  },
+  "overview": {
+   "ja": "平和な時代を迎えたブリタニアに影を落とす、忌まわしき不吉な予言。清き心を持つ少年はまだ見ぬ世界を知るため、そして大切な人の敵を討つために、壮大な旅へと飛び出してゆく。",
+   "en": "As a prophecy of doom unfolds on the peaceful land of Britannia, a purehearted boy sets out on a journey of discovery — and revenge.",
+   "ko": "평화로운 브리타니아 땅에 멸망의 불길한 예언이 드리우자, 순수한 마음을 지닌 소년이 새로운 발견과 복수를 향한 여정에 오른다.",
+   "es": "Mientras una profecía apocalíptica se cierne sobre la pacífica tierra de Britania, un chico con un corazón puro emprende un viaje de descubrimiento... y venganza.",
+   "fr": "Alors qu'une prophétie funeste plane sur le paisible royaume de Britannia, un garçon au cœur pur se lance dans un périple captivant de découverte... et de vengeance.",
+   "zh": "帕西瓦尔和爷爷住在荒芜的边境之地，过着悠闲的生活。在帕西瓦尔快满16之时，爷爷问他是否要去冒险，看看外面神奇的世界，帕西瓦尔虽然以要陪爷爷为由，拒绝了冒险，但内心依旧是向往冒险的。 就在这时，一个叫伊隆希德的男人找上门来，杀害了爷爷，而这个男人正是帕西瓦尔的父亲。 帕西瓦尔为搞清真相，踏上了旅途…",
+   "zht": "善良的小男孩珀西瓦里與爺爺一起生活在名為「神之指」的偏遠地區，然而祖孫倆的安穩日子好景不常，某天他巧遇一名神祕騎士，對方透露了驚人的祕密，珀西瓦里的命運就此改變，也展開一段遙遙無終期的漫長旅程。",
+   "pt": "Uma maldição profética recai sobre as terras pacíficas de Britânia, fazendo com que um garoto de bom coração embarque em uma jornada de descoberta (e vingança).",
+   "de": "Als eine finstere Prophezeiung den Untergang des Landes Britannia voraussagt, begibt sich ein gutherziger Junge auf eine Entdeckungsreise und will Rache üben.",
+   "it": "Mentre una profezia funesta colpisce le tranquille terre di Britannia, un ragazzo dal cuore puro parte in un viaggio di scoperta... e vendetta."
+  },
+  "view": {
+   "ja": "『七つの大罪』の次世代を描く続編で、パーシバルら「黙示録の四騎士」の旅を軸に、前作の世界と人物を受け継ぐ。アニメ学では、週刊少年漫画の長期シリーズが「親の世代の物語」を土台に新連載・アニメ化へ移行する継承の制度と、その際の読者・視聴者の二重構造を示す作例とされる。",
+   "en": "A sequel to The Seven Deadly Sins following Percival and the Four Knights of the Apocalypse, inheriting the previous work's world and characters. Anime studies treats it as a case of the inheritance system by which a long weekly boys'-manga series moves into a new serialisation and anime built on 'the parents' generation's story' — and of the doubled structure of its readers and viewers.",
+   "ko": "『일곱 가지 대죄』의 다음 세대를 그린 속편으로, 퍼시벌 등 ‘계시록의 네 기사’의 여정을 중심으로 전작의 세계관과 등장인물을 계승한다. 애니메이션학에서는 주간 소년 만화의 장기 시리즈가 ‘부모 세대의 이야기’를 토대로 새로운 연재 및 애니메이션화로 전환되는 계승 체계와, 그 과정에서 나타나는 독자·시청자의 이중 구조를 보여주는 사례로 꼽힌다.",
+   "es": "Una secuela de «Los siete pecados capitales» que sigue las andanzas de Percival y los Cuatro Caballeros del Apocalipsis, y que retoma el universo y los personajes de la obra anterior. Los estudios sobre el anime la consideran un ejemplo del sistema de sucesión por el que una larga serie semanal de manga para chicos da paso a una nueva serialización y a una adaptación al anime basada en «la historia de la generación de los padres», así como de la estructura dual de sus lectores y espectadores.",
+   "fr": "Suite de *The Seven Deadly Sins* mettant en scène Percival et les Quatre Chevaliers de l’Apocalypse, cette œuvre reprend l’univers et les personnages de la série précédente. Les études sur l’anime la considèrent comme un exemple du système de succession par lequel une longue série hebdomadaire de mangas pour garçons donne lieu à une nouvelle publication et à un anime s’appuyant sur « l’histoire de la génération des parents » — ainsi que de la double structure de son public, composé à la fois de lecteurs et de téléspectateurs.",
+   "zh": "作为描绘《七大罪》下一代故事的续作，本作以帕西瓦尔等人组成的“启示录四骑士”的旅程为主线，延续了前作的世界观和人物设定。在动漫研究领域，该作品被视为一个典型案例，展现了周刊少年漫画长期连载系列如何以“上一代人的故事”为基础，过渡到新连载及动画化的传承机制，以及在此过程中读者与观众的双重结构。",
+   "zht": "本作是描繪《七大罪》下一代故事的續作，以帕西瓦爾等人「啟示錄四騎士」的旅程為主軸，延續前作的世界觀與角色設定。在動畫學領域中，本作被視為一個典型案例，展現了週刊少年漫畫長期連載系列如何以「父輩世代的故事」為基礎，過渡至新連載與動畫化的繼承機制，以及此過程中讀者與觀眾所呈現的雙重結構。",
+   "pt": "Uma sequência de *The Seven Deadly Sins* que acompanha Percival e os Quatro Cavaleiros do Apocalipse, herdando o universo e os personagens da obra anterior. Os estudos sobre anime tratam-na como um caso do sistema de herança pelo qual uma longa série semanal de mangá para meninos dá origem a uma nova serialização e a um anime baseados na “história da geração dos pais” — e da dupla estrutura de seus leitores e telespectadores.",
+   "de": "Eine Fortsetzung von „The Seven Deadly Sins“, die sich um Percival und die vier Reiter der Apokalypse dreht und die Welt sowie die Figuren des Vorgängers übernimmt. In der Anime-Forschung wird dies als Beispiel für das „Erbschaftssystem“ betrachtet, bei dem eine langjährige wöchentliche Boys'-Manga-Serie in eine neue Serie und einen neuen Anime übergeht, die auf der Geschichte der „Elterngeneration“ aufbauen – sowie als Beispiel für die doppelte Struktur ihrer Leser und Zuschauer.",
+   "it": "Un sequel di *The Seven Deadly Sins* incentrato su Percival e i Quattro Cavalieri dell’Apocalisse, che riprende l’universo narrativo e i personaggi dell’opera precedente. Gli studi sull’anime lo considerano un esempio del sistema di eredità attraverso il quale una lunga serie settimanale di manga per ragazzi dà vita a una nuova serializzazione e a un anime basati sulla “storia della generazione dei genitori” — nonché della doppia struttura del suo pubblico di lettori e spettatori."
+  },
+  "popularity": 21.341,
+  "rating": 8.1,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w493",
+  "tmdbId": 236994,
+  "mediaType": "tv",
+  "year": 2024,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Comedy",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "東映アニメーション",
+  "director": "",
+  "cast": [],
+  "img": "img/w493.jpg",
+  "originalTitle": "ドラゴンボールDAIMA",
+  "title": {
+   "ja": "ドラゴンボールDAIMA",
+   "en": "Dragon Ball DAIMA",
+   "ko": "드래곤볼 다이마",
+   "es": "Dragon Ball Daima",
+   "fr": "Dragon Ball DAIMA",
+   "zh": "龙珠大魔",
+   "zht": "七龍珠大魔",
+   "pt": "Dragon Ball Daima",
+   "de": "Dragon Ball DAIMA",
+   "it": "Dragon Ball DAIMA"
+  },
+  "overview": {
+   "ja": "ある陰謀により小さな姿にされてしまった悟空たちは、新たな世界「大魔界」へと乗り込むことに！",
+   "en": "Mysteriously transformed into mini versions of themselves, Goku and his friends travel to the Demon Realm to uncover the truth and find a cure.",
+   "ko": "마인 부우와의 싸움이 끝난 뒤 평화를 누리던 오공과 동료들은 어느 날 갑자기 어린아이의 몸으로 변해 버린다. 낯설게 짧아진 팔다리에 적응할 틈도 없이, 오공은 덴데까지 납치되었다는 소식을 듣고 사건의 배후가 있는 대마계로 갈 방법을 찾는다. 그때 마계에서 온 수수께끼의 청년 글로리오가 나타나 도움을 청하고, 오공은 계왕신과 함께 그의 비행기에 오른다. 어릴 적 쓰던 여의봉을 다시 손에 쥔 오공 앞에는 무거운 공기와 낯선 마법이 가득한 세계가 펼쳐진다. 대마계의 드래곤볼을 모아 원래 몸을 되찾으려는 일행에게, 길을 아는 마인 소녀 팬지가 새로운 동료로 합류한다. 그러나 그 구슬들을 얻으려면 강력한 수호자 타마가미의 시험을 통과해야 한다.",
+   "es": "Son Goku y sus amigos, que llevaban una vida de paz y tranquilidad, se ven repentinamente reducidos de tamaño a causa de una misteriosa conspiración. Cuando nuestros héroes descubren que el origen del problema se encuentra en un mundo conocido como el \"Gran Reino Demoníaco\", ¡aparece ante ellos un joven y misterioso majin llamado Glorio! Son Goku y sus amigos se ven obligados a emprender un viaje hacia ese mundo desconocido para encontrar la forma de recuperar su aspecto original.",
+   "fr": "Goku et ses amis menaient une vie paisible quand, tout à coup, ils redeviennent petits ! Ils découvrent que l’origine de cette conspiration trouve sa source dans un monde connu sous le nom du “Royaume des Démons\". C’est alors qu'apparaît un jeune et mystérieux Majin nommé Glorio...",
+   "zh": "由于孙悟空等人的活跃表现，魔人布欧被击败，世界迎来了和平。另一方面，在大魔界，曾是暗黑魔界王的达普拉被魔术师巴菲迪操纵而离去，以及对巴菲迪所制造的魔人布欧感到警惕的戈麻和随从迪盖斯一直在魔王宫监视他们的动向。在这期间，他们得知了魔人布欧的复活以及巴菲迪和达布拉的死亡，戈麻随即以新魔界王的身份即位。他们目睹了孙悟空等人与魔人布欧战斗的影像，对拥有足以击败布欧的力量的孙悟空等人感到恐惧和警惕。然而，在影像调查过程中，他们发现了那美克星人比克和丹迪的存在，以及地球上也存在龙珠的事实，于是他们计划利用地球上的龙珠将孙悟空等人变回孩童模样，并以第二个愿望获得达普拉的父亲阿布拉王曾经拥有的“魔之第三眼”。\n\n根据计划，戈麻一行人降临到第七宇宙的地球天界，击败了试图阻止他们阴谋的丹迪，并命令一同带来的古代那美克星人奈巴收集龙珠。他们向神龙许下了第一个愿望：“让与布欧战斗过的人及其伙伴们变回孩童”，使孙悟空等人变回了孩童模样。然而，第二个愿望“魔之第三眼”被神龙拒绝，最终哥玛一行人只能带着变成婴儿的丹迪返回大魔界。\n\n与此同时，孙悟空等人在特兰克斯9岁生日派对上突然变回了孩童的身体，他们在天界的宫殿里讨论着当前的情况。这时，少年魔人古罗里奥出现并向他们求助，为了救出丹迪并恢复原来的身体，孙悟空、界王神和古罗里奥三人决定前往大魔界。",
+   "zht": "故事描述悟空一行人捲入某個陰謀事件，全員因此回歸小時候的身軀。為了解決這件事，及彌補自己嬌小的體型，所以悟空重拾過去的如意棒，在未知而神秘的世界中展開一場的盛大冒險。",
+   "pt": "Goku e companhia viviam pacificamente quando de repente ficaram pequenos por causa de uma conspiração! Quando eles descobrem que o motivo para isso pode estar no \"Mundo dos Demônios\", um misterioso Majin chamado Glorio aparece para eles.",
+   "de": "Goku und seine Freunde führten ein friedliches Leben, als sie plötzlich aufgrund einer Verschwörung geschrumpft wurden! Als sie herausfinden, dass der Grund dafür in einer Welt namens „Demon Realm“ liegen könnte, taucht ein geheimnisvoller junger Majin namens Glorio vor ihnen auf.",
+   "it": "Misteriosamente trasformati in versioni mini di se stessi, Goku e i suoi amici viaggiano nel Regno dei Demoni per scoprire la verità e trovare una cura."
+  },
+  "view": {
+   "ja": "鳥山明の原案・キャラクターデザインによる『ドラゴンボール』の新作で、鳥山の没後に公開された最後の関与作の一つとなった。陰謀で子供の姿にされた悟空たちの冒険を、初期の冒険活劇の味わいで描く。アニメ学では、世界的IPの「原点回帰」と、原作者の不在を前提にし始めたシリーズ運営の転換点として論じられる。",
+   "en": "A new Dragon Ball work with story and character designs by Akira Toriyama — one of the last works he was involved in, released after his death. It depicts Goku and friends, turned into children by a conspiracy, in the flavour of the early adventure stories. Anime studies discusses it as a global IP's 'return to origins' and as a turning point, where series management began to presuppose the author's absence.",
+   "ko": "아키라 토리야마의 원안 및 캐릭터 디자인을 바탕으로 한 『드래곤볼』의 신작으로, 토리야마 사후에 공개된 그가 마지막으로 참여한 작품 중 하나가 되었다. 음모로 인해 어린아이의 모습으로 변해버린 오공 일행의 모험을, 초기 모험 활극의 정취를 담아 그려낸다. 애니메이션학에서는 세계적인 IP의 ‘원점 회귀’이자, 원작자의 부재를 전제로 시작된 시리즈 운영의 전환점으로 논의된다.",
+   "es": "Una nueva obra de Dragon Ball con guion y diseño de personajes de Akira Toriyama —una de las últimas en las que participó, publicada tras su fallecimiento—. En ella se muestra a Goku y sus amigos, convertidos en niños a causa de una conspiración, al estilo de las primeras historias de aventuras. Los estudios sobre anime la analizan como el «retorno a los orígenes» de una propiedad intelectual global y como un punto de inflexión, en el que la dirección de la serie comenzó a dar por sentada la ausencia del autor.",
+   "fr": "Une nouvelle œuvre de Dragon Ball dont le scénario et la conception des personnages sont signés Akira Toriyama — l’une des dernières œuvres auxquelles il a participé, publiée après son décès. Elle met en scène Goku et ses amis, transformés en enfants à la suite d’un complot, dans l’esprit des premières histoires d’aventure. Les spécialistes de l’animation y voient un « retour aux sources » pour cette franchise mondiale, ainsi qu’un tournant décisif, marquant le moment où les responsables de la série ont commencé à composer avec l’absence de l’auteur.",
+   "zh": "这是由鸟山明担任原案和角色设计的《龙珠》新作，也是鸟山明去世后上映的、他参与制作的最后几部作品之一。该作以早期冒险剧的风格，描绘了因阴谋而变回孩童形态的悟空等人展开的冒险。在动画学领域，该作被视为全球知名IP的“回归原点”，也是系列运营在以原作者缺席为前提下开始转型的转折点。",
+   "zht": "這部由鳥山明擔任原案與角色設計的《七龍珠》新作，是鳥山明逝世後上映、他最後參與製作的作品之一。故事以早期冒險活劇的風格，描繪了因陰謀而變回孩童模樣的悟空等人所展開的冒險。在動畫學領域中，本作被視為全球知名IP的「回歸原點」，同時也是系列作品在以原作者缺席為前提下展開營運的轉捩點。",
+   "pt": "Uma nova obra de Dragon Ball com roteiro e desenhos de personagens de Akira Toriyama — uma das últimas obras nas quais ele esteve envolvido, lançada após sua morte. A história retrata Goku e seus amigos, transformados em crianças por uma conspiração, no estilo das primeiras histórias de aventura. Os estudos sobre anime abordam a obra como um “retorno às origens” dessa propriedade intelectual global e como um ponto de inflexão, no qual a gestão da série passou a pressupor a ausência do autor.",
+   "de": "Ein neues „Dragon Ball“-Werk mit Story und Charakterdesigns von Akira Toriyama – eines der letzten Werke, an denen er mitgewirkt hat und das nach seinem Tod veröffentlicht wurde. Es handelt von Goku und seinen Freunden, die durch eine Verschwörung in Kinder verwandelt wurden, ganz im Stil der frühen Abenteuergeschichten. In der Anime-Forschung wird es als „Rückkehr zu den Wurzeln“ eines globalen IP und als Wendepunkt diskutiert, an dem das Serienmanagement begann, die Abwesenheit des Autors vorauszusetzen.",
+   "it": "Una nuova opera di Dragon Ball con la trama e il design dei personaggi di Akira Toriyama — una delle ultime opere a cui ha collaborato, pubblicata dopo la sua morte. Racconta di Goku e dei suoi amici, trasformati in bambini a causa di un complotto, nello stile delle prime storie d’avventura. Gli studi sull’anime la considerano un “ritorno alle origini” di un franchise globale e un punto di svolta, in cui la gestione della serie ha iniziato a fare i conti con l’assenza dell’autore."
+  },
+  "popularity": 32.732,
+  "rating": 8.201,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Claro video",
+     "HBO Max",
+     "Crunchyroll",
+     "Claro tv+",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Claro video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Claro video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Animation Digital Network",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Molotov TV",
+     "Netflix Standard with Ads",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Anime Generation Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Claro video",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w494",
+  "tmdbId": 278704,
+  "mediaType": "tv",
+  "year": 2025,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy",
+   "Drama"
+  ],
+  "studio": "khara、バンダイナムコフィルムワークス、Nippon Television Network Corporation、SUNRISE",
+  "director": "",
+  "cast": [
+   "Tomoyo Kurosawa",
+   "Yui Ishikawa",
+   "Shimba Tsuchiya",
+   "Shinji Kawada",
+   "Seiichiro Yamashita"
+  ],
+  "img": "img/w494.jpg",
+  "originalTitle": "機動戦士Gundam GQuuuuuuX（ジークアクス）",
+  "title": {
+   "ja": "機動戦士Gundam GQuuuuuuX（ジークアクス）",
+   "en": "Mobile Suit Gundam GQuuuuuuX",
+   "ko": "기동전사 건담 지쿠악스",
+   "es": "Mobile Suit Gundam GQuuuuuuX",
+   "fr": "Mobile Suit Gundam GQuuuuuuX",
+   "zh": "机动战士高达 GQuuuuuuX",
+   "zht": "機動戰士Gundam GQuuuuuuX",
+   "pt": "Mobile Suit Gundam GQuuuuuuX",
+   "de": "Mobile Suit Gundam GQuuuuuuX",
+   "it": "Mobile Suit Gundam GQuuuuuuX"
+  },
+  "overview": {
+   "ja": "宇宙に浮かぶスペース・コロニーで平穏に暮らしていた女子高生アマテ・ユズリハは、少女ニャアンと出会ったことで、非合法なモビルスーツ決闘競技《クランバトル》に巻き込まれる。エントリーネーム《マチュ》を名乗るアマテは、 GQuuuuuuX（ジークアクス）を駆り、苛烈なバトルの日々に身を投じていく。同じ頃、宇宙軍と警察の双方から追われていた正体不明のモビルスーツ《ガンダム》と、そのパイロットの少年シュウジが彼女の前に姿を現す。そして、世界は新たな時代を迎えようとしていた。",
+   "en": "High-school student Amate Yuzuriha lives peacefully in a space colony floating in outer space. But when she meets a war refugee named Nyaan, Amate is drawn into the illegal mobile suit dueling sport known as Clan Battle.",
+   "ko": "우주에 떠 있는 스페이스 콜로니에서 평온하게 지내던 여고생 아마테 유즈리하는 전쟁 난민 소녀 냐안과의 만남으로 인해 불법 모빌슈트 결투 경기인 \"클랜 배틀\"에 휘말리게 된다.\"마츄\"라는 이름으로 참가한 아마테는 GQuuuuuuX를 몰고 격렬한 전투의 나날로 뛰어든다.그 무렵, 우주군과 경찰 양측으로부터 쫓기던 정체불명의 모빌슈트 \"건담\"과, 그 파일럿인 소년 슈우지가 아마테의 앞에 나타난다.세계가 새로운 시대를 맞이하려 한다.",
+   "es": "Amate Yuzuriha es una estudiante de bachillerato que vive tranquilamente en una colonia espacial. Cuando conoce a una refugiada de guerra, Nyaan, Amate se ve atraída a un duelo ilegal de mobile suits conocido como Batalla de Clanes.",
+   "fr": "Amate Yuzuriha est une lycéenne qui coule des jours paisibles sur une colonie spatiale jusqu'au jour où elle rencontre Nyaan, une réfugiée de guerre qui l'entraîne dans la Bataille de clans, un sport illégal où s'affrontent des Mobile Suits. Sous l'alias \"Machu\" et aux commandes du GQuuuuuuX, Amate s'élance dans un nouveau quotidien fait de combats acharnés.",
+   "zh": "天手让叶是名女高中生，在空中的宇宙殖民卫星过着平静的生活。但在遇到难民少女尼娅安后，她被卷入了非法MS决斗竞技“军团战”之中。她化名“玛秋”参赛，驾驶着高达GQuuuuuuX，每日投身激烈的战斗。同时，被宇宙军和警察两方追捕的神秘高达及其驾驶员少年修司，出现在她们面前。接着世界迎向了新时代。",
+   "zht": "天手讓葉是名女高中生，在空中的宇宙殖民地過著平靜的生活。但在遇到難民少女涅安後，她被捲入了非法機動戰士決鬥競技《戰團對決》之中。她化名《瑪秋》參賽，駕駛著GQuuuuuuX，每日投身激烈的戰鬥。同時，被宇宙軍隊和警察兩方追捕的神秘機動戰士《鋼彈》及其駕駛員──少年修司，出現在她們面前。接著，世界迎向了新時代。",
+   "pt": "Amate Yuzuriha é uma estudante do colegial vivendo de forma pacata em uma colônia flutuando no meio do espaço. Quando ela conhece uma refugiada de guerra chamada Nyaan, Amate é atraída para um esporte ilegal de batalhas de Mobile Suits, chamado Batalha de Clãs.",
+   "de": "Amate Yuzuriha ist eine Higschool-Schülerin, die in einer friedlichen, durch das All schwebenden Weltraum-Kolonie lebt.Als sie einen Kriegsflüchtling namens Nyaan trifft, wird Amate in den illegalen Mobile-Suit-Duell-Sport, bekannt als Clan Battle, hineingezogen.",
+   "it": "Amate Yuzuriha è una studentessa liceale che vive pacificamente in una colonia spaziale che galleggia nello spazio. Quando incontra un rifugiato di guerra di nome Nyaan, Amate viene coinvolta in uno sport illegale di duelli tra tute mobili noto come Battaglia tra Clan."
+  },
+  "view": {
+   "ja": "スタジオカラーとサンライズの共同制作という異例の布陣で作られたガンダム。『機動戦士ガンダム』の歴史改変的な要素を含む大胆な構成で、シリーズの正史観を揺さぶった。アニメ学では、長期ブランドが自らの起源を書き換える自己言及的な試みとして、また制作スタジオ間の越境がもたらす作風の交雑の作例として評価される。",
+   "en": "A Gundam made by the unusual pairing of Studio Khara and Sunrise, with a bold structure that includes alternate-history elements touching Mobile Suit Gundam itself, shaking the series' sense of canon. Anime studies values it as a long brand's self-referential attempt to rewrite its own origin — and as a case of stylistic crossbreeding brought by studios crossing borders.",
+   "ko": "스튜디오 컬러와 선라이즈의 공동 제작이라는 이례적인 구도로 제작된 건담. 『기동전사 건담』의 역사를 재구성하는 요소를 담은 대담한 구성으로, 시리즈의 정사관을 뒤흔들었다. 애니메이션학에서는 장기 브랜드가 자신의 기원을 재구성하는 자기 참조적인 시도로서, 또한 제작 스튜디오 간의 경계를 넘나들며 발생하는 작풍의 융합 사례로서 평가받고 있다.",
+   "es": "Un Gundam fruto de la inusual colaboración entre Studio Khara y Sunrise, con una estructura audaz que incluye elementos de historia alternativa relacionados con el propio *Mobile Suit Gundam*, lo que sacude el canon de la serie. Los estudios sobre anime lo valoran como un intento autorreferencial de una marca consolidada por reescribir su propio origen, y como un ejemplo de fusión estilística surgida de la colaboración entre estudios que traspasan fronteras.",
+   "fr": "Un Gundam né de la collaboration inhabituelle entre le Studio Khara et Sunrise, doté d’une structure audacieuse qui intègre des éléments d’uchronie touchant au Mobile Suit Gundam lui-même, ébranlant ainsi le canon de la série. Les spécialistes de l’animation y voient une tentative autoréférentielle de cette marque de longue date de réécrire ses propres origines — ainsi qu’un exemple de métissage stylistique né de la collaboration transfrontalière entre ces deux studios.",
+   "zh": "这部《高达》由Studio Color与Sunrise以罕见的联合制作形式打造而成。其大胆的构思包含了对《机动战士高达》历史的改写，动摇了该系列的正史观。在动画学领域，该作被视为长期运营的品牌对自身起源进行重写的自指性尝试，同时也是制作工作室跨界合作所带来的风格交融的典型案例。",
+   "zht": "這部《鋼彈》是以Studio Color與Sunrise共同製作這一罕見陣容打造而成。其大膽的敘事結構包含對《機動戰士鋼彈》歷史的改寫元素，動搖了該系列的正史觀。在動畫學領域中，本作被視為長期品牌重新書寫自身起源的自我指涉性嘗試，同時也是製作工作室跨界合作所帶來的風格交融之典範。",
+   "pt": "Um Gundam produzido pela parceria inusitada entre o Studio Khara e a Sunrise, com uma estrutura ousada que inclui elementos de história alternativa relacionados ao próprio *Mobile Suit Gundam*, abalando o cânone da série. Os estudos sobre anime o valorizam como uma tentativa autorreferencial de uma marca de longa data de reescrever sua própria origem — e como um caso de fusão estilística resultante da colaboração entre estúdios que ultrapassam fronteiras.",
+   "de": "Ein Gundam, der aus der ungewöhnlichen Zusammenarbeit zwischen Studio Khara und Sunrise hervorgegangen ist und sich durch eine gewagte Struktur auszeichnet, die Elemente einer alternativen Geschichte enthält, die „Mobile Suit Gundam“ selbst betreffen und das Kanon-Verständnis der Serie ins Wanken bringen. In der Anime-Forschung wird er als selbstreferenzieller Versuch einer langjährigen Marke gewertet, ihre eigene Entstehungsgeschichte neu zu schreiben – und als Beispiel für eine stilistische Verschmelzung, die durch die grenzüberschreitende Zusammenarbeit der Studios entstanden ist.",
+   "it": "Un Gundam frutto dell’insolita collaborazione tra Studio Khara e Sunrise, caratterizzato da una struttura audace che include elementi di storia alternativa che toccano lo stesso *Mobile Suit Gundam*, scuotendo il canone della serie. Gli studi sull’anime lo considerano un tentativo autoreferenziale di un marchio di lunga data di riscrivere le proprie origini — nonché un esempio di fusione stilistica scaturita dalla collaborazione tra studi che superano i confini."
+  },
+  "popularity": 17.53,
+  "rating": 7.292,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w495",
+  "tmdbId": 280110,
+  "mediaType": "tv",
+  "year": 2025,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Drama",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "BONES Film、TOHO、Yomiuri Telecasting Corporation、BONES、Shueisha、dentsu、Sony Music Entertainment (Japan)、movic",
+  "director": "",
+  "cast": [
+   "Shuichiro Umeda",
+   "Ikumi Hasegawa",
+   "Yasuhiro Mamiya"
+  ],
+  "img": "img/w495.jpg",
+  "originalTitle": "ヴィジランテ -僕のヒーローアカデミア ILLEGALS-",
+  "title": {
+   "ja": "ヴィジランテ -僕のヒーローアカデミア ILLEGALS-",
+   "en": "My Hero Academia: Vigilantes",
+   "ko": "비질랜티 -나의 히어로 아카데미아 ILLEGALS-",
+   "es": "My Hero Academia: Vigilantes",
+   "fr": "My Hero Academia : Vigilantes",
+   "zh": "正义使者-我的英雄学院之非法英雄",
+   "zht": "正義使者 - 我的英雄學院之非法英雄",
+   "pt": "My Hero Academia: Vigilantes",
+   "de": "My Hero Academia: Vigilantes",
+   "it": "My Hero Academia: Vigilantes"
+  },
+  "overview": {
+   "ja": "時代は世界総人口の約8割が超常能力を持つ超人社会。混乱渦巻く世の中で、事故や災害、そして“個性”を悪用する敵（ヴィラン）から人々を守る「選ばれし」職業＜ヒーロー＞。その一方で、「選ばれる」ことはなくとも、目の前の人を救わずにはいられない人々もいる。これは、そんな非合法（イリーガル）ヒーロー《ヴィジランテ》の物語。",
+   "en": "After a life-changing incident, timid college student Koichi Haimawari accepts an offer from revered vigilante Knuckleduster to train as his protégé.",
+   "ko": "하이마와리 코이치는 히어로를 동경하면서도 꿈을 포기한 시원찮은 대학생. 그런 그의 은밀한 즐거움은, 올마이트를 코스프레한 모습으로 거리를 배회하며 프로 히어로인 척 남 돕기에 힘쓰는 것이었다. 평범한 나날을 보내고 있던 코이치였지만 무허가로 게릴라 라이브를 진행하는 자칭 프리 아이돌 팝☆스텝, 자신을 쓰레기 전문 청소부라 칭하는 수수께끼 복면남 너클 더스터를 만나 비질랜티 활동에 동참하게 된다. 비합법적으로 사람들을 구하는 그들은 질서를 어지럽히는 범죄자인가, 정의의 자경단인가. 비합법 히어로 ‘비질랜티’의 이야기가 지금 막을 연다!",
+   "es": "Koichi Haimawari es un estudiante aburrido que aspiraba a ser un héroe pero abandonó su sueño. Aunque el 80% de la población mundial tenga poderes sobrehumanos llamados Dones, pocos son elegidos para convertirse en héroes y proteger a las personas. ¡Todo cambia para Koichi cuando él y Pop☆Step son salvados por el vigilante Knuckleduster y son reclutados para convertirse en vigilantes!",
+   "fr": "Koichi Haimawari est un banal étudiant qui aspire à devenir un héros, mais ayant abandonné son rêve. Bien que 80 % de la population mondiale possède des pouvoirs surhumains appelés Alters, peu sont choisis pour devenir des héros et protéger les gens. Tout change pour Koichi lorsque Pop☆Step et lui sont sauvés par le justicier Knuckle Duster et sont recrutés pour devenir eux-mêmes des justiciers !",
+   "zh": "“无法成为英雄……即便如此，也想要拯救某个人！”一部讲述非正规“非法英雄”们真实成长的故事！\n\n故事描绘的是《我的英雄学院》本篇发生前几年的世界。在这个大约八成人口拥有超常能力的超人社会中，人们生活在混乱之中，由事故、灾难、甚至是滥用“个性”的敌人所威胁。而守护人们的，是被选中的职业——“英雄”。然而，即便无法成为被选中的“英雄”，仍有些人，无法对眼前的困境视而不见，渴望拯救他人。这是关于这样一群“非合法英雄”——非法英雄的故事。",
+   "zht": "灰迴航一是個有過英雄夢，現在卻已放棄的平凡大學生。  然而這樣的他，卻暗地裡穿著扮成歐爾麥特的服裝，假裝自己是職業英雄熱心助人並樂此不疲。  過著一天天平凡日子的航一，有天卻遇上了未經許可在街頭辦演唱會的自稱偶像．POP☆STEP與自稱「專門清理垃圾的＂清道夫＂」的神秘面具男．手指虎，並捲了「義警團」的行動之中。  以非法方式拯救人們的他們，是擾辭秩序的犯罪者，又或者是正義的自警團。  ＂非法英雄＂「義警團」的故事就此展開－!",
+   "pt": "Koichi Haimawari é um universitário sem graça que sonhava em ser um super-herói, mas já desistiu disso. Embora 80% da população mundial possua poderes sobre-humanos chamados Individualidades, poucos conseguem se tornar super-heróis e proteger as pessoas. Tudo muda quando Koichi e Pop☆Step são salvos pelo justiceiro Knuckleduster e acabam sendo recrutados para se tornarem justiceiros também!",
+   "de": "Koichi ist ein einfacher Student, der den Traum vom Heldsein aufgegeben hat. Nur wenige Auserwählte mit können die Heldenlizenz erwerben, doch mit seiner Spezialität ist er nicht einer von ihnen. Im Schatten der Nacht tut er dennoch Gutes, bis er eines Tages mit der Sängerin Pop☆Step von dem Vigilante Knuckleduster gerettet wird und dieser ihm verkündet, dass er ihn zu einem Helden machen wird!",
+   "it": "Koichi Haimawari è un noioso universitario che aspira a diventare un eroe, ma ha rinunciato al suo sogno. Malgrado l'80% della popolazione mondiale possieda poteri chiamati Quirk, sono pochi gli individui prescelti a ergersi a difesa degli umani. Tutto cambia per Koichi quando lui e Pop☆Step vengono salvati dal vigilante Knuckleduster e vengono reclutati da lui per diventare loro stessi dei vigilanti!"
+  },
+  "view": {
+   "ja": "『僕のヒーローアカデミア』の外伝漫画をアニメ化した作品で、無免許の自警団「ヴィジランテ」の活動を通じて、本編のヒーロー制度の周縁を描く。アニメ学では、巨大IPの世界を「制度の内側と外側」の二層で描く外伝の機能と、本編完結期における世界の持続の手法を示す作例とされる。",
+   "en": "An adaptation of the My Hero Academia spin-off manga, depicting the margins of the main story's hero system through unlicensed vigilantes. Anime studies treats it as a case of the side story's function — drawing a huge IP's world in two layers, inside and outside the system — and of how a world is sustained around its main story's conclusion.",
+   "ko": "『나의 히어로 아카데미아』의 외전 만화를 애니메이션으로 제작한 작품으로, 무면허 자경단 ‘비질란테’의 활동을 통해 본편의 히어로 제도의 주변부를 그린다. 애니메이션 연구에서는 거대 IP의 세계를 ‘제도의 내부와 외부’라는 두 층위로 그려내는 외전의 기능과, 본편 완결기에 있어 세계관의 지속성을 유지하는 기법을 보여주는 사례로 꼽힌다.",
+   "es": "Una adaptación del manga derivado de *My Hero Academia*, que retrata los márgenes del sistema de héroes de la historia principal a través de justicieros sin licencia. Los estudios sobre anime lo consideran un ejemplo de la función de las historias secundarias —que dibujan el mundo de una gran propiedad intelectual en dos capas, dentro y fuera del sistema— y de cómo se mantiene un mundo tras la conclusión de su historia principal.",
+   "fr": "Une adaptation du manga dérivé de *My Hero Academia*, qui explore les marges du système des héros de l’histoire principale à travers des justiciers non agréés. Les études sur l’animation considèrent cette œuvre comme un exemple illustrant la fonction d’une histoire parallèle — qui dépeint l’univers d’une grande franchise en deux niveaux, à l’intérieur et à l’extérieur du système — et la manière dont un univers continue d’exister après la conclusion de son histoire principale.",
+   "zh": "该作品改编自《我的英雄学院》的外传漫画，通过无执照自卫团“维吉兰特”的活动，描绘了正传中英雄制度的边缘地带。在动画研究领域，该作品被视为一个典型案例，既展示了外传通过“制度的内侧与外侧”两层结构来描绘大型IP世界的功能，也体现了在正传完结之际维持世界观延续的手法。",
+   "zht": "本作是根據《我的英雄學院》外傳漫畫改編的動畫，透過無照自警團「維吉蘭特」的活動，描繪正傳中英雄制度的邊緣地帶。在動畫研究領域中，本作被視為一個典例，既展現了外傳透過「制度內與外」兩層次來描繪大型IP世界的功能，也呈現了在正傳完結之際維持世界觀延續的手法。",
+   "pt": "Uma adaptação do mangá spin-off de *My Hero Academia*, que retrata as margens do sistema de heróis da história principal por meio de justiceiros não autorizados. Os estudos sobre anime tratam essa obra como um exemplo da função da história paralela — que desenha o mundo de uma grande propriedade intelectual em duas camadas, dentro e fora do sistema — e de como um mundo se mantém após o desfecho da história principal.",
+   "de": "Eine Adaption des „My Hero Academia“-Spin-off-Mangas, der die Randbereiche des Heldensystems der Hauptgeschichte anhand von nicht lizenzierten Selbstjustizlern beleuchtet. In der Anime-Forschung wird dies als Beispiel für die Funktion einer Nebenhandlung betrachtet – die Darstellung der Welt eines riesigen IP in zwei Ebenen, innerhalb und außerhalb des Systems – sowie dafür, wie eine Welt auch nach dem Ende der Hauptgeschichte weiterbesteht.",
+   "it": "Un adattamento del manga spin-off di *My Hero Academia*, che descrive i margini del sistema eroico della storia principale attraverso figure di giustizieri senza licenza. Gli studi sull’anime lo considerano un esempio della funzione della storia secondaria — che delinea il mondo di un grande franchise in due livelli, all’interno e all’esterno del sistema — e di come un mondo continui a esistere anche dopo la conclusione della storia principale."
+  },
+  "popularity": 24.375,
+  "rating": 7.7,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w496",
+  "tmdbId": 1218925,
+  "mediaType": "movie",
+  "year": 2025,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action",
+   "Romance",
+   "Fantasy"
+  ],
+  "studio": "MAPPA",
+  "director": "吉原達矢",
+  "cast": [
+   "Kikunosuke Toya",
+   "Shiori Izawa",
+   "Tomori Kusunoki",
+   "Reina Ueda",
+   "Shogo Sakata"
+  ],
+  "img": "img/w496.jpg",
+  "originalTitle": "劇場版 チェンソーマン レゼ篇",
+  "title": {
+   "ja": "劇場版 チェンソーマン レゼ篇",
+   "en": "Chainsaw Man - The Movie: Reze Arc",
+   "ko": "극장판 체인소 맨:  레제편",
+   "es": "Chainsaw Man - La película: El arco de Reze",
+   "fr": "Chainsaw Man – Le Film : L'arc de Reze",
+   "zh": "电锯人剧场版：蕾塞篇",
+   "zht": "劇場版『鏈鋸人 蕾潔篇』",
+   "pt": "Chainsaw Man – O Filme: Arco da Reze",
+   "de": "Chainsaw Man – The Movie: Reze Arc",
+   "it": "Chainsaw Man: La storia di Reze"
+  },
+  "overview": {
+   "ja": "悪魔の心臓を持つ「チェンソーマン」となり、公安対魔特異4課のデビルハンターに所属する少年・デンジ。憧れのマキマとのデートでうかれる帰り道、雨宿りをしていると、カフェで働く少女レゼと出会いー!?",
+   "en": "In a world where devils are born from humanity’s fears, Denji has only ever dreamed of living a simple life, eating good food, finding happiness, and experiencing the warmth of being loved. Then, one rainy afternoon, fate leads him to Reze, a mysterious girl working at a small café. With her disarming smile, playful charm, and unexpected kindness, she offers Denji something he has rarely known—a glimpse of an ordinary life beyond bloodshed and chaos.",
+   "ko": "데블 헌터로 일하는 소년 ‘덴지’는 조직의 배신으로 죽음에 내몰린 순간 전기톱 악마견 ‘포치타’와의 계약으로 하나로 합쳐져 누구도 막을 수 없는 존재 ‘체인소 맨’으로 다시 태어난다. 악마와 사냥꾼, 그리고 정체불명의 적들이 얽힌 잔혹한 전쟁 속에서 ‘레제’라는 이름의 미스터리한 소녀가 ‘덴지’ 앞에 나타나는데… ‘덴지’는 사랑이라는 감정에 이끌려 지금껏 가장 위험한 배틀에 몸을 던진다!",
+   "es": "Denji trabajaba como cazador de demonios para la yakuza, tratando de saldar la deuda que había heredado de sus padres, pero la yakuza lo traicionó y lo mató. Antes de perder el conocimiento, Pochita, el perro-demonio motosierra de Denji, hizo un trato con él y le salvó la vida. Así se fusionaron, creando al imparable Chainsaw Man. Ahora, en medio de una brutal guerra entre demonios, cazadores y enemigos secretos, una misteriosa chica llamada Reze irrumpe en su mundo y Denji se enfrenta a su batalla más mortífera, impulsado por el amor, en un mundo donde la supervivencia no conoce reglas.",
+   "fr": "Après avoir mit hors d'état de nuire Katana Man, Denji se demande avec l'agitation de sa vie s'il a toujours un cœur. Il va faire la rencontre de Reze, une jeune femme qui semble s'intéresser à lui. Leur relation s'épanouit jusqu'à ce que la vraie nature de Reze se révèle. Il va livrer un combat périlleux guidé par l'amour mais qui sera explosif.",
+   "zh": "故事延续TV动画的最终章，讲述男主角电次在偶然邂逅的神秘少女蕾塞的庇护下，在快节奏的战斗中，奔向难以预测的命运。  电次，一个少年，与“电锯恶魔”签订契约，化身“电锯人”，成为隶属于公安部魔物对策特别课四课的魔物猎人，与魔物战斗。正兴奋地等待着与心仪的女性、公安部上司玛奇玛约会，却遭遇突如其来的暴雨，不得不在雨中避雨。在避雨的过程中，他邂逅了名为蕾塞的少女。在附近咖啡馆工作的蕾塞对电次露出了和善的笑容，两人迅速成为了好朋友。这次邂逅标志着电次的日常生活发生了重大改变。",
+   "zht": "為了償還父母留下的債務，為黑道打工的惡魔獵人淀治，遭到背叛並慘遭殺害。在意識消散之際，與他感情深厚的鏈鋸惡魔狗波奇塔，與淀治簽訂契約救了他一命，也讓兩人合而為一，從此誕生了所向無敵的「鏈鋸人」。  如今，在惡魔、獵人與潛藏敵人交鋒的殘酷戰爭中，一位神祕少女蕾潔，闖入了淀治的世界。面對史上最致命的對決，淀治將在這個毫無規則可言的生存遊戲中，被愛推向命運的漩渦。",
+   "pt": "Denji trabalhava como Caçador de Demônios para a yakuza, tentando pagar a dívida que herdou de seus pais, até que um dia, ele é traído e morre. Em seus últimos momentos de consciência, ele forma um pacto com Pochita e essa fusão cria o Homem-Motosserra. Agora, em uma guerra brutal contra demônios, caçadores e inimigos secretos, uma garota misteriosa chamada Reze entrou em seu universo e Denji precisa enfrentar sua batalha mais perigosa até hoje, movido pelo amor em um mundo onde a sobrevivência não conhece regras.",
+   "de": "Denji wurde zum „Kettensägenmann“, einem Jungen mit dem Herzen eines Teufels, und gehört nun zu den Teufelsjägern der Spezialabteilung 4. Nach einer Verabredung mit Makima, der Frau seiner Träume, sucht Denji Schutz vor dem Regen. Dort lernt er Reze kennen, ein Mädchen, das in einem Café arbeitet.",
+   "it": "In una brutale guerra tra diavoli, cacciatori e nemici segreti, una misteriosa ragazza di nome Reze è entrata nel mondo di Denji, che affronta la sua battaglia più mortale, alimentata dall'amore in un mondo in cui la sopravvivenza non conosce regole."
+  },
+  "view": {
+   "ja": "『チェンソーマン』のレゼ編を劇場版として映像化した作品。テレビシリーズから監督を交代し、原作の絵柄に寄せた作画方針への転換が大きな話題となった。アニメ学では、映像化における「原作の線への回帰」をめぐる議論の中心作として、また劇場版がシリーズの評価を組み替える現象の作例として位置づけられる。",
+   "en": "The film adaptation of Chainsaw Man's Reze arc. The change of director from the TV series and the shift toward an art approach closer to the manga's drawings became a major topic. Anime studies positions it at the centre of debates about 'returning to the source's line' in adaptation — and as a case of a film rearranging a series' reputation.",
+   "ko": "『체인소맨』의 레제 편을 극장판으로 영상화한 작품이다. TV 시리즈와 달리 감독이 교체되었으며, 원작의 그림체에 맞춘 작화 방침으로의 전환이 큰 화제가 되었다. 애니메이션학에서는 영상화 과정에서 ‘원작의 선으로의 회귀’를 둘러싼 논의의 중심 작품으로, 또한 극장판이 시리즈의 평가를 재편하는 현상의 사례로 자리매김하고 있다.",
+   "es": "La adaptación cinematográfica del arco argumental de Reze de *Chainsaw Man*. El cambio de director con respecto a la serie de televisión y el giro hacia un enfoque artístico más cercano a los dibujos del manga se convirtieron en tema de gran debate. Los estudios sobre anime la sitúan en el centro de los debates sobre el «retorno a la línea original» en las adaptaciones, y como un caso en el que una película redefίνει la reputación de una serie.",
+   "fr": "L'adaptation cinématographique de l'arc « Reze » de *Chainsaw Man*. Le changement de réalisateur par rapport à la série télévisée et l'orientation vers une approche artistique plus proche du style graphique du manga ont fait beaucoup parler d'eux. Les études sur l'anime placent ce film au cœur des débats sur le « retour à l'esprit d'origine » dans le domaine de l'adaptation — et le considèrent comme un exemple de film qui redéfinit la réputation d'une série.",
+   "zh": "本片是将《链锯人》的“蕾泽篇”改编为剧场版的作品。该片更换了电视系列的导演，其作画风格转向贴近原作画风的方针，这一转变曾引发广泛热议。在动画学领域，该作被视为围绕影像化中“回归原作线条”这一议题的核心作品，同时也作为剧场版重塑系列评价现象的典型案例而被定位。",
+   "zht": "本片是將《鏈鋸人》的「蕾澤篇」改編為劇場版的作品。由於導演較電視系列有所更替，且作畫方針轉向貼近原作畫風，此舉引發了廣泛討論。在動畫學領域中，本片被視為圍繞「改編時回歸原作線條」這一議題的核心討論作品，同時也是劇場版重新定義系列評價現象的典型案例。",
+   "pt": "A adaptação cinematográfica do arco “Reze” de *Chainsaw Man*. A mudança de diretor em relação à série de TV e a virada para uma abordagem artística mais próxima dos desenhos do mangá se tornaram um tema importante. Os estudos sobre anime a colocam no centro dos debates sobre o “retorno à linha da obra original” nas adaptações — e como um caso em que um filme reformula a reputação de uma série.",
+   "de": "Die Verfilmung des „Reze“-Arcs von „Chainsaw Man“. Der Wechsel des Regisseurs gegenüber der Fernsehserie und die Hinwendung zu einem künstlerischen Ansatz, der den Zeichnungen des Mangas näherkommt, sorgten für großes Aufsehen. In der Anime-Forschung steht der Film im Mittelpunkt der Debatten über die „Rückkehr zur Linie der Vorlage“ bei Adaptionen – und gilt als Beispiel dafür, wie ein Film das Ansehen einer Serie neu gestalten kann.",
+   "it": "L'adattamento cinematografico dell'arco narrativo dedicato a Reze di *Chainsaw Man*. Il cambio di regista rispetto alla serie TV e il passaggio a un approccio artistico più vicino allo stile grafico del manga sono stati al centro dell'attenzione. Gli studi sull'anime lo collocano al centro dei dibattiti sul “ritorno alla linea originale” negli adattamenti — e lo considerano un caso in cui un film ha ridefinito la reputazione di una serie."
+  },
+  "popularity": 21.642,
+  "rating": 8.557,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Rakuten TV",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "BG": {
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BO": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Canal+",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "blue TV",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CR": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CV": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Viaplay",
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime",
+     "Amazon Video"
+    ]
+   },
+   "EC": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "EG": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime",
+     "Viaplay",
+     "Amazon Video"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Canal+"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "Pathé Home",
+     "VIVA by videofutur",
+     "Premiere Max"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "GT": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "ID": {
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "IL": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IS": {
+    "buy": [
+     "Viaplay",
+     "Amazon Video"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Timvision",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "LT": {
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "LU": {
+    "buy": [
+     "Rakuten TV"
+    ]
+   },
+   "LV": {
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MY": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "MZ": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Viaplay",
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime",
+     "TV 2 Play",
+     "Amazon Video"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PH": {
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Rakuten TV",
+     "Pilot WP"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "PY": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Viaplay",
+     "Rakuten TV",
+     "SF Anytime",
+     "Amazon Video"
+    ]
+   },
+   "SG": {
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "SI": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "TH": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TR": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "TW": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UA": {
+    "buy": [
+     "Rakuten TV"
+    ]
+   },
+   "UG": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Google Play Movies",
+     "YouTube"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "VE": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w497",
+  "tmdbId": 1311031,
+  "mediaType": "movie",
+  "year": 2025,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action",
+   "Fantasy",
+   "Drama",
+   "Horror"
+  ],
+  "studio": "ufotable、Aniplex、Shueisha",
+  "director": "外崎春雄",
+  "cast": [
+   "Natsuki Hanae",
+   "Takahiro Sakurai",
+   "Akira Ishida",
+   "Hiro Shimono",
+   "Yoshimasa Hosoya"
+  ],
+  "img": "img/w497.jpg",
+  "originalTitle": "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
+  "title": {
+   "ja": "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
+   "en": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+   "ko": "극장판 귀멸의 칼날: 무한성편",
+   "es": "Guardianes de la noche: Kimetsu no Yaiba La fortaleza infinita",
+   "fr": "Demon Slayer : Kimetsu no Yaiba La Forteresse Infinie",
+   "zh": "鬼灭之刃：无限城篇 第一章 猗窝座再袭",
+   "zht": "劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲",
+   "pt": "Demon Slayer: Kimetsu no Yaiba Castelo Infinito",
+   "de": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+   "it": "Demon Slayer: Il Castello dell'Infinito - Parte 1"
+  },
+  "overview": {
+   "ja": "鬼となった妹・禰󠄀豆子を人間に戻すため鬼狩りの組織《鬼殺隊》に入った竈門炭治郎。入隊後、仲間である我妻善逸、嘴平伊之助と共に様々な鬼と戦い、成長しながら友情や絆を深めていく。そして炭治郎は《鬼殺隊》最高位の剣士である《柱》と共に戦い、「無限列車」では炎柱・煉󠄁獄杏寿郎、「遊郭」では音柱・宇髄天元、「刀鍛冶の里」では、霞柱・時透無一郎、恋柱・甘露寺蜜璃と共に激闘を繰り広げていった。その後、来たる鬼との決戦に備えて、隊士たちと共に《柱》による合同強化訓練《柱稽古》に挑んでいる最中、《鬼殺隊》の本部である産屋敷邸に現れた鬼舞辻󠄀無惨。お館様の危機に駆けつけた《柱》たちと炭治郎であったが、無惨の手によって謎の空間へと落とされてしまう。炭治郎たちが落下した先、それは鬼の根城≪無限城≫―”鬼殺隊”と”鬼”の最終決戦の火蓋が切って落とされる。",
+   "en": "The Demon Slayer Corps are drawn into the Infinity Castle, where Tanjiro, Nezuko, and the Hashira face terrifying Upper Rank demons in a desperate fight as the final battle against Muzan Kibutsuji begins.",
+   "ko": "혈귀가 된 여동생 네즈코를 인간으로 되돌리기 위해 귀살대에 들어온 카마도 탄지로는 동료들과 함께 수많은 혈귀를 물리치며 강인한 검사로 성장해 왔다. 다가올 결전을 대비해 최고위 검사인 주들과 합동 강화 훈련에 매진하던 중, 혈귀의 시조 키부츠지 무잔이 귀살대 본부인 우부야시키 저택에 기습적으로 나타난다. 위기를 감지하고 달려온 탄지로와 주들은 무잔을 노리지만, 오히려 그의 술수에 휘말려 미지의 이공간으로 추락하고 만다. 그들이 떨어진 곳은 시시각각 구조가 뒤틀리는 혈귀들의 본거지 무한성이다. 사방으로 흩어진 전장에서 충주 시노부와 동료 젠이츠가 각자의 숙적과 맞서고, 수주 토미오카 기유와 함께 원수 아카자 앞에 다시 선 탄지로가 비장하게 칼을 뽑아 드는데...",
+   "es": "El Cuerpo de Cazadores de Demonios se enfrenta a los Doce Kizuki restantes antes de enfrentarse a Muzan en el Castillo del Infinito para derrotarlo de una vez por todas.",
+   "fr": "L'armée des pourfendeurs de démons est attirée dans la Forteresse Infinie, où Tanjiro, Zenitsu et Inosuke  affrontent de terrifiants démons de rang supérieur dans un combat désespéré alors que la bataille finale contre Kibutsuji Muzan commence.",
+   "zh": "当鬼杀队的成员和柱之人在为即将到来的与鬼的战斗做准备，完成共同的体能训练——柱之训练时，鬼舞辻无惨在产屋敷宅邸出现。由于鬼杀队的主公处于危险之中，炭治郎和柱急忙赶往总部，但却被鸣女推入一个神秘的异空间。炭治郎和鬼杀队的目标是鬼的堡垒——无限城。因此，鬼杀队和鬼之间的最终战斗的战场已经准备就绪。",
+   "zht": "為了面對與鬼即將到來的決戰，竈門炭治郎和隊員們集體參加聯合強化訓練《柱訓練》。此時，鬼舞辻無慘卻出現在「鬼殺隊」的大本營產屋敷府。「柱」們與炭治郎在無慘的操縱之下落入了充滿謎團的空間，炭治郎等人落下的地方，正是鬼的大本營「無限城」──「鬼殺隊」與「鬼」的決戰，序幕就此揭開。",
+   "pt": "Enquanto os membros dos caçadores e os Hashira participavam de um rigoroso programa de fortalecimento coletivo, conhecido como Treinamento dos Hashira, em preparação para a batalha final contra os demônios, Muzan Kibutsuji aparece na Mansão Ubuyashiki. Com a vida do líder da organização em risco, Tanjiro e os Hashira correm até o quartel-general, mas acabam sendo lançados, pelas mãos de Muzan, em uma queda profunda rumo a um espaço misterioso para um confronto final, o Castelo Infinito.",
+   "de": "Während die Mitglieder des Dämonentöter-Korps und die Hashira in Vorbereitung auf den bevorstehenden Kampf gegen die Dämonen ein gemeinsames Krafttrainingsprogramm, das Hashira-Training, absolvieren, taucht Muzan Kibutsuji in der Ubuyashiki-Villa auf. Da der Leiter des Dämonenkorps in Gefahr ist, eilen Tanjiro und die Hashira zum Hauptquartier, werden aber von Muzan Kibutsuji in einen tiefen Abstieg in einen mysteriösen Raum gestürzt. Das Ziel, in das Tanjiro und das Dämonentöter-Korps gestürzt sind, ist die Festung der Dämonen - die Unendlichkeitsburg. Und so ist das Schlachtfeld für die finale Schlacht zwischen dem Dämonentöterkorps und den Dämonen bereitet.",
+   "it": "Tanjiro Kamado è un ragazzo unitosi a un’organizzazione dedita alla caccia dei demoni chiamata Squadra dei cacciatori di demoni dopo che la sorella minore Nezuko è diventata una di questi mostri. Acquisendo sempre più forza e approfondendo i legami di amicizia con i suoi compagni, Tanjiro ha combattuto molti demoni con i suoi compagni Zenitsu Agatsuma e Inosuke Hashibira. Con il capo della Squadra dei cacciatori di demoni in pericolo, Tanjiro e i Pilastri accorrono al quartier generale, dove però per mano di Muzan Kibutsuji precipitano in un luogo misterioso. Lo spazio in cui Tanjiro e la Squadra dei cacciatori di demoni sono piombati è la fortezza dei demoni: il Castello dell'Infinito. Il campo di battaglia è pronto e lo scontro finale tra la Squadra dei cacciatori di demoni e i demoni si accende."
+  },
+  "view": {
+   "ja": "『鬼滅の刃』の最終章「無限城編」の劇場三部作の第一章。テレビシリーズの物語を劇場版の連作で完結させる形式が、興行と物語設計の両面で注目された。アニメ学では、テレビアニメの最終章が「映画館で完結する」時代の転換を示す作例として、作画密度と上映時間の関係からも論じられる。",
+   "en": "The first chapter of a theatrical trilogy adapting Demon Slayer's final 'Infinity Castle' arc. Concluding a TV series' story through a sequence of films drew attention in both box-office and narrative-design terms. Anime studies discusses it as a case marking the shift to an era when a TV anime's final chapter 'concludes in the cinema', including the relation between animation density and running time.",
+   "ko": "『귀멸의 칼날』 최종장 ‘무한성 편’의 극장판 3부작 중 제1장. TV 시리즈의 이야기를 극장판 연작으로 완결 짓는 형식이 흥행과 스토리 구성 양면에서 주목받았다. 애니메이션학에서는 TV 애니메이션의 최종장이 ‘영화관에서 완결되는’ 시대의 전환을 보여주는 사례로, 작화 밀도와 상영 시간의 관계 측면에서도 논의되고 있다.",
+   "es": "El primer capítulo de una trilogía cinematográfica que adapta el arco argumental final de «Demon Slayer», titulado «Infinity Castle». La conclusión de la historia de una serie de televisión a través de una secuencia de películas llamó la atención tanto en términos de taquilla como de diseño narrativo. Los estudios sobre anime lo analizan como un caso que marca el paso a una era en la que el capítulo final de un anime de televisión «concluye en el cine», incluyendo la relación entre la densidad de la animación y la duración de la película.",
+   "fr": "Premier volet d’une trilogie cinématographique adaptant l’arc final « Infinity Castle » de Demon Slayer. La conclusion de l’histoire d’une série télévisée à travers une série de films a retenu l’attention tant sur le plan du box-office que de la conception narrative. Les études sur l’animation japonaise y voient un cas emblématique du passage à une ère où le chapitre final d’un anime télévisé « se termine au cinéma », notamment en ce qui concerne la relation entre la densité de l’animation et la durée du film.",
+   "zh": "《鬼灭之刃》最终章“无限城篇”剧场版三部曲的第一部。这种通过剧场版连作来为电视动画系列故事画上句号的形式，在票房表现和故事设计两方面都备受瞩目。在动画学领域，该作品被视为标志着电视动画最终章“在电影院收官”这一时代转折的典型案例，其作画密度与上映时长的关系也成为讨论的焦点。",
+   "zht": "《鬼滅之刃》最終章「無限城篇」劇場版三部曲的第一章。這種透過劇場版連作來為電視動畫系列故事畫下句點的形式，無論在票房表現或故事設計方面都備受矚目。在動畫學領域中，此作被視為標誌著「電視動畫最終章在電影院完結」時代轉折的典範案例，亦常從作畫密度與上映時間的關係等角度進行探討。",
+   "pt": "O primeiro capítulo de uma trilogia cinematográfica que adapta o arco final “Castelo do Infinito” de Demon Slayer. A conclusão da história de uma série de TV por meio de uma sequência de filmes chamou a atenção tanto em termos de bilheteria quanto de construção narrativa. Os estudos sobre anime abordam esse caso como um marco na transição para uma era em que o capítulo final de um anime de TV “se conclui no cinema”, incluindo a relação entre a densidade da animação e a duração do filme.",
+   "de": "Der erste Teil einer Kinofilm-Trilogie, die den letzten Handlungsbogen „Infinity Castle“ von „Demon Slayer“ adaptiert. Der Abschluss der Geschichte einer Fernsehserie durch eine Filmreihe erregte sowohl hinsichtlich der Einspielergebnisse als auch der erzählerischen Gestaltung Aufmerksamkeit. In der Anime-Forschung wird dies als ein Fall diskutiert, der den Übergang in eine Ära markiert, in der das letzte Kapitel eines TV-Animes „im Kino endet“, einschließlich des Zusammenhangs zwischen Animationsdichte und Laufzeit.",
+   "it": "Il primo capitolo di una trilogia cinematografica tratta dall’arco narrativo finale di *Demon Slayer*, intitolato “Infinity Castle”. La scelta di concludere la storia di una serie televisiva attraverso una sequenza di film ha suscitato grande interesse sia dal punto di vista del botteghino che di quello della struttura narrativa. Gli studi sull’anime lo considerano un caso emblematico del passaggio a un’era in cui il capitolo finale di un anime televisivo “si conclude al cinema”, tenendo conto anche del rapporto tra densità animativa e durata del film."
+  },
+  "popularity": 23.311,
+  "rating": 8.8,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Mewatch"
+    ],
+    "rent": [
+     "Catchplay",
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "HBO Max"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w498",
+  "tmdbId": 300054,
+  "mediaType": "tv",
+  "year": 2026,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action & Adventure"
+  ],
+  "studio": "Netflix、TMS Entertainment / Studio 5、HEIWA、Akita Shoten、LIVE VIEWING JAPAN、トムス・エンタテインメント",
+  "director": "",
+  "cast": [
+   "Nobunaga Shimazaki",
+   "Naoya Uchida",
+   "Akio Otsuka",
+   "Takuya Eguchi",
+   "Kenta Miyake"
+  ],
+  "img": "img/w498.jpg",
+  "originalTitle": "刃牙道",
+  "title": {
+   "ja": "刃牙道",
+   "en": "BAKI-DOU: The Invincible Samurai",
+   "ko": "바키도: 무적의 검사 편",
+   "es": "Baki-Dou: El samurái invencible",
+   "fr": "BAKI-DOU : Le samouraï invincible",
+   "zh": "刃牙道：无敌武士",
+   "zht": "刃牙道：無敵武士",
+   "pt": "BAKI-DOU: O Samurai Invencível",
+   "de": "BAKI-DOU: The Invincible Samurai",
+   "it": "BAKI-DOU: L'invincibile samurai"
+  },
+  "overview": {
+   "ja": "\"地上最強の親子喧嘩\"を経て退屈な日々を送る範馬刃牙。だが刃牙と地下闘技場の戦士たちは、日本最強の剣豪・宮本武蔵が時を超えて復活するという、とてつもない脅威に直面する。",
+   "en": "Baki and the strongest Underground Arena fighters face a threat of historical proportions: the resurrected Musashi Miyamoto, Japan's greatest samurai.",
+   "ko": "아버지와의 격렬한 대결을 지나온 바키와 지하격투장의 강자들은 더 이상 자신들을 흥분시킬 상대를 찾지 못한 채 무료한 나날을 보낸다. 그들이 각자의 방식으로 강함을 갈구하는 동안, 도쿄 스카이트리 지하에서는 시대를 거스를 비밀 계획이 진행된다. 마침내 일본 역사에 이름을 남긴 검사 미야모토 무사시가 현대에 되살아나, 맨주먹의 강자들이 지켜 온 질서 앞에 선다. 승부를 겨루는 격투와 생명을 끊기 위한 검술은 같은 강함을 말하면서도 전혀 다른 법칙으로 움직인다. 바키를 비롯한 격투가들은 낯선 상대에게 끌리면서도, 지금까지 단련한 육체와 기술만으로 그를 상대할 수 있을지 시험받는다. 수백 년을 건너온 무사 앞에서, 최강이라는 이름을 차지하기 위한 대결의 의미부터 다시 바뀐다.",
+   "es": "Baki y los luchadores más fuertes del Estadio clandestino se enfrentan a una amenaza de proporciones históricas: el resucitado Musashi Miyamoto, el samurái más famoso de Japón.",
+   "fr": "Baki et les maîtres de l'arène souterraine se retrouvent face à une menace d'envergure historique : le plus grand samouraï du Japon, Musashi Miyamoto, a été ramené à la vie.",
+   "zh": "力量的终极象征“宫本武藏”来到允许使用武器的地下斗技场，愚地独步、涉川刚气、烈海王等强者轮番上阵，挑战武藏如神一般的力量。刀剑与拳头的生死对决，落败者难逃一死，战况令人血脉贲张。\n\n做好心理准备，看刃牙和其他地下斗技场选手英勇迎接全新战斗，凭胜负决定谁才是人类史上最强战士。\n\n该剧改编自板垣惠介的同名漫画，原作于 2014 至 2018 年间在《周刊少年 Champion》上连载。",
+   "zht": "《刃牙道：無敵武士》改編自板垣惠介的漫畫《刃牙道》，原作 2014 年至 2018 年間連載於《週刊少年 Champion》。地表最強父子大戰結束後，刃牙和其他傳奇格鬥家都閒得發慌。與此同時，在東京晴空塔底下 364 公尺深處，有個祕密計畫正悄悄進行，打算讓劍豪宮本武藏死而復生……",
+   "pt": "Baki e os lutadores mais fortes da arena subterrânea encaram uma ameaça de proporções históricas: Musashi Miyamoto, o maior samurai do Japão, que foi ressuscitado.",
+   "de": "Baki und die stärksten Untergrund-Arena-Kämpfer stellen sich ihrer bisher größten Bedrohung: Japans bestem Samurai Musashi Miyamoto.",
+   "it": "Baki e i più forti combattenti dell'arena sotterranea affrontano una minaccia di proporzioni epiche: il risorto Musashi Miyamoto, il più grande samurai giapponese."
+  },
+  "view": {
+   "ja": "板垣恵介『刃牙道』のアニメ化で、宮本武蔵のクローンをめぐる物語をNetflix配信シリーズとして映像化したもの。アニメ学では、格闘漫画の長期シリーズが配信プラットフォームを主戦場に移した後の姿として、また「歴史上の強者」を持ち込む物語装置がシリーズの持続に果たす役割の作例として位置づけられる。",
+   "en": "An adaptation of Keisuke Itagaki's Baki-Dou as a Netflix streaming series, built around the cloned swordsman Musashi Miyamoto. Anime studies positions it as the form a long fighting-manga series takes after moving its main battlefield to streaming platforms — and as a case of the role that the 'strongest figure from history' device plays in sustaining a series.",
+   "ko": "이타가키 케이스케의 『바가도』를 애니메이션화한 작품으로, 미야모토 무사시의 클론을 둘러싼 이야기를 넷플릭스 스트리밍 시리즈로 제작한 것이다. 애니메이션 연구 분야에서는 격투 만화의 장기 시리즈가 스트리밍 플랫폼을 주 무대로 옮긴 후의 모습으로, 또한 ‘역사상의 강자’를 도입하는 서사 장치가 시리즈의 지속에 기여하는 역할을 보여주는 사례로 평가된다.",
+   "es": "Una adaptación de «Baki-Dou», de Keisuke Itagaki, como serie de Netflix, centrada en el espadachín clonado Musashi Miyamoto. Los estudios sobre anime la consideran un ejemplo de cómo una larga serie de manga de lucha se adapta al pasar su escenario principal a las plataformas de streaming, así como un caso que ilustra el papel que desempeña el recurso de la «figura más fuerte de la historia» a la hora de mantener el interés de una serie.",
+   "fr": "Une adaptation de « Baki-Dou » de Keisuke Itagaki sous la forme d’une série en streaming sur Netflix, articulée autour du sabreur cloné Musashi Miyamoto. Les études sur l’anime la considèrent comme l’incarnation de ce que devient une longue série de mangas de combat lorsque son terrain d’action principal se déplace vers les plateformes de streaming — et comme un exemple du rôle que joue le procédé du « personnage le plus puissant de l’histoire » dans la pérennité d’une série.",
+   "zh": "该作品改编自板垣惠介的《刃牙道》，以Netflix流媒体剧集的形式，将围绕宫本武藏克隆体展开的故事搬上荧屏。在动画研究领域，该作品被视为格斗漫画长期连载系列将主战场转移至流媒体平台后的典型案例，同时也作为引入“历史强者”这一叙事装置对系列持续发展所起作用的范例。",
+   "zht": "本作是根據板垣惠介的《刃牙道》改編的動畫，將圍繞宮本武藏克隆體的故事以Netflix串流影集的形式搬上螢幕。在動畫研究領域中，本作被視為格鬥漫畫長期系列將主戰場轉移至串流平台後的樣貌，同時也是「引入歷史上的強者」作為敘事裝置，對系列作品延續所發揮作用的典型案例。",
+   "pt": "Uma adaptação de “Baki-Dou”, de Keisuke Itagaki, para uma série de streaming da Netflix, centrada no espadachim clonado Musashi Miyamoto. Os estudos sobre anime a posicionam como a forma que uma longa série de mangás de luta assume após transferir seu principal campo de batalha para as plataformas de streaming — e como um exemplo do papel que o recurso da “figura mais forte da história” desempenha na sustentabilidade de uma série.",
+   "de": "Eine Adaption von Keisuke Itagakis „Baki-Dou“ als Netflix-Streaming-Serie, in deren Mittelpunkt der geklonte Schwertkämpfer Musashi Miyamoto steht. In der Anime-Forschung wird dies als Beispiel dafür angesehen, wie eine langjährige Kampf-Manga-Serie sich weiterentwickelt, nachdem ihr Hauptschauplatz auf Streaming-Plattformen verlagert wurde – und als Beispiel dafür, welche Rolle das Motiv der „stärksten Figur der Geschichte“ bei der Fortführung einer Serie spielt.",
+   "it": "Un adattamento di *Baki-Dou* di Keisuke Itagaki sotto forma di serie in streaming su Netflix, incentrata sul spadaccino clonato Musashi Miyamoto. Gli studi sull’anime la considerano l’evoluzione che una lunga serie di manga di combattimento assume dopo aver spostato il proprio campo di battaglia principale sulle piattaforme di streaming — e un esempio del ruolo che il espediente della “figura più forte della storia” svolge nel sostenere una serie."
+  },
+  "popularity": 11.163,
+  "rating": 9.036,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w499",
+  "tmdbId": 312359,
+  "mediaType": "tv",
+  "year": 2026,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "studio": "東映アニメーション",
+  "director": "",
+  "cast": [
+   "Masako Nozawa",
+   "Ryo Horikawa",
+   "Naoko Watanabe",
+   "Unsho Ishizuka",
+   "Koichi Yamadera"
+  ],
+  "img": "img/w499.jpg",
+  "originalTitle": "ドラゴンボール超 ビルス",
+  "title": {
+   "ja": "ドラゴンボール超 ビルス",
+   "en": "Dragon Ball Super: Beerus",
+   "ko": "드래곤볼 슈퍼: 비루스",
+   "es": "Dragon Ball Super: Beerus",
+   "fr": "Dragon Ball Super : Beerus",
+   "zh": "龙珠超：比鲁斯",
+   "zht": "七龍珠超：比魯斯",
+   "pt": "Dragon Ball Super: Beerus",
+   "de": "Dragon Ball Super: Beerus",
+   "it": "Dragon Ball Super: Beerus"
+  },
+  "overview": {
+   "ja": "魔人ブウとの壮絶な闘いから数年が経ち、地球は束の間の平和を取り戻していた。時を同じくして、長い眠りから目覚めた破壊神・ビルス。星々を破壊する圧倒的な力を持つビルスの目覚めを、界王や界王神たちですら畏れをもって見守っていたのだが…そのさなか、フリーザを倒したサイヤ人の噂を聞きつけたビルスは、突如悟空の前に現れる--。かつてない力を持つビルスの襲来により、消滅の危機に直面する地球…破壊神と悟空たちの宇宙を揺るがす超絶バトルが幕を開ける--。",
+   "en": "When Beerus, the God of Destruction, awakens in search of a worthy rival, Goku and his friends face an epic battle to stop him from destroying Earth.\n\nRemastered and re-edited version of Dragon Ball Super.",
+   "ko": "마인 부우와의 처절한 싸움으로부터 몇 년이 흐르고, 지구는 잠시나마 평화를 되찾고 있었다. 그와 같은 시기, 오랜 잠에서 깨어난 파괴신 비루스. 별들을 파괴하는 압도적인 힘을 지닌 비루스의 각성을, 계왕과 계왕신들조차 두려움을 품고 지켜보고 있었는데... 바로 그때, 프리저를 쓰러뜨린 사이어인의 소문을 들은 비루스는 갑자기 손오공 앞에 모습을 드러낸다. 전례 없는 힘을 가진 비루스의 습격으로 인해 지구는 소멸의 위기에 직면하게 되는데... 파괴신과 오공 일행이 벌이는 우주를 뒤흔드는 초절정 배틀의 막이 오른다.",
+   "es": "Años después de la derrota de Majin Buu, la Tierra ha recuperado la paz. Sin embargo, cuando Beerus, el Dios de la Destrucción, despierta, dicha paz se ve truncada. Atraído a la Tierra por los rumores sobre el Saiyan que derrotó a Freezer, Beerus busca desafiar a Goku con un poder capaz de destruir planetas enteros. Ahora, Goku y sus aliados deben enfrentarse a Beerus en una batalla que sacudirá el universo.",
+   "fr": "Des années après la défaite de Majin Buu, la paix est revenue sur Terre. Mais lorsque Beerus, le Dieu de la Destruction, se réveille, cette tranquillité vole en éclats. Attiré sur Terre par des rumeurs concernant le Saiyan qui a vaincu Freezer, Beerus cherche à défier Goku en déployant une puissance capable de détruire des planètes entières. Goku et ses alliés doivent désormais affronter Beerus dans un combat qui fera trembler l'univers.",
+   "zh": "魔人布欧之战结束数年后，地球重归和平。沉睡已久的破坏神比鲁斯苏醒，听闻打败弗利萨的赛亚人孙悟空后，突然现身地球。面对拥有毁灭星球之力的比鲁斯，悟空和伙伴们迎来关乎地球存亡的宇宙级战斗。",
+   "zht": "劇情圍繞著從長眠甦醒的破壞神比路斯降臨地球所展開，為了地球免於滅亡危機，悟空等人挺身而戰，化身為「超級撒亞人之神」的悟空將與比路斯展開足以撼動宇宙的超絕對決 。",
+   "pt": "Anos após a feroz batalha contra Majin Boo, a Terra recupera uma breve paz. Simultaneamente, Bills, o Deus da Destruição, desperta de seu longo sono. Cientes de seu poder avassalador para destruir planetas, Sr. Kaioh e Kaiohshin observam seu retorno com grande temor.",
+   "de": "Jahre nach dem erbitterten Kampf gegen Majin Boo herrscht auf der Erde endlich Frieden. Doch dann erwacht Beerus, der Gott der Zerstörung, aus seinem langen Schlaf. Als er von dem Saiyajin hört, der Freezer besiegt hat, taucht er unvermittelt bei Son Goku auf – und die ganze Erde gerät in Gefahr. Goku und seine Freunde stellen sich einem Kampf, der das Universum erschüttert.",
+   "it": "Dopo la sconfitta di Majin Buu, la Terra vive un periodo di pace. Ma nell'Universo 7 si risveglia Beerus, il temibile Dio della Distruzione, incuriosito da una profezia che parla di un guerriero Saiyan capace di tenergli testa. Seguendo queste voci, Beerus arriva sulla Terra e incontra Goku e i suoi compagni. Quello che inizia come una semplice sfida si trasforma presto in una minaccia reale: se nessuno riuscirà a soddisfare Beerus, il pianeta verrà distrutto. Per salvare la Terra, Goku e Vegeta dovranno superare i propri limiti e affrontare un potere mai visto prima, dando inizio a una nuova era di battaglie divine."
+  },
+  "view": {
+   "ja": "『ドラゴンボール超』の破壊神ビルス編を、新作カットを含む再構成で描き直す記念碑的プロジェクト。鳥山明の遺志を継ぐ形でシリーズの映像資産を更新する試みとして発表された。アニメ学では、世界的IPにおけるアーカイブの「再創造」と、原作者不在後の正統性の管理をめぐる転換点として注目される。",
+   "en": "A commemorative project re-telling Dragon Ball Super's God of Destruction Beerus arc in a rebuilt form including new footage, presented as an updating of the series' visual assets in line with Akira Toriyama's legacy. Anime studies watches it as a turning point for 're-creation' of archives within a global IP, and for the management of legitimacy after the author's death.",
+   "ko": "『드래곤볼 슈퍼』의 파괴신 비루스 편을, 신작 컷을 포함한 재구성을 통해 새롭게 그려낸 기념비적인 프로젝트. 토리야마 아키라의 유지를 이어받아 시리즈의 영상 자산을 갱신하려는 시도로 발표되었다. 애니메이션학계에서는 세계적인 IP의 아카이브에 대한 ‘재창조’와, 원작자 부재 이후의 정통성 관리를 둘러싼 전환점으로 주목받고 있다.",
+   "es": "Un proyecto conmemorativo que vuelve a narrar el arco argumental de «Beerus, el Dios de la Destrucción» de *Dragon Ball Super* en una versión reelaborada que incluye nuevas secuencias, presentada como una actualización de los recursos visuales de la serie en consonancia con el legado de Akira Toriyama. Los estudios de anime lo consideran un punto de inflexión para la «recreación» de los archivos dentro de una propiedad intelectual global, así como para la gestión de la legitimidad tras la muerte del autor.",
+   "fr": "Un projet commémoratif qui revisite l'arc narratif consacré au Dieu de la Destruction Beerus dans « Dragon Ball Super », sous une forme remaniée comprenant de nouvelles séquences, présenté comme une mise à jour des éléments visuels de la série dans le respect de l'héritage d'Akira Toriyama. Les spécialistes de l'animation y voient un tournant dans la « recréation » des archives au sein d'une propriété intellectuelle mondiale, ainsi que dans la gestion de la légitimité après le décès de l'auteur.",
+   "zh": "这是一项以包含全新画面为特色、对《龙珠超》“破坏神比鲁斯篇”进行重新剪辑的里程碑式项目。该项目作为继承鸟山明遗志、更新系列影像资产的尝试而公布。在动画学领域，该项目被视为全球IP档案“再创造”以及原作者离世后正统性管理方面的转折点，备受关注。",
+   "zht": "這是一項以包含全新畫面、重新剪輯《七龍珠超》「破壞神比魯斯篇」為核心的紀念性企劃。該企劃以繼承鳥山明遺志的形式，旨在更新該系列的影像資產。在動畫學領域中，此舉被視為全球性IP檔案庫「再創造」，以及原作者離世後正統性管理方面的轉捩點，因而備受矚目。",
+   "pt": "Um projeto comemorativo que reconta o arco do Deus da Destruição Beerus, de Dragon Ball Super, em uma versão reformulada que inclui novas cenas, apresentada como uma atualização dos recursos visuais da série, em consonância com o legado de Akira Toriyama. Os estudiosos de anime consideram isso um ponto de inflexão para a “recriação” de arquivos dentro de uma propriedade intelectual global e para a gestão da legitimidade após a morte do autor.",
+   "de": "Ein Gedenkprojekt, das den „Beerus“-Handlungsbogen aus „Dragon Ball Super“ in einer überarbeiteten Form mit neuem Filmmaterial nacherzählt und als Aktualisierung der visuellen Elemente der Serie im Sinne des Vermächtnisses von Akira Toriyama präsentiert wird. In der Anime-Forschung wird dies als Wendepunkt für die „Neugestaltung“ von Archiven innerhalb eines globalen geistigen Eigentums sowie für den Umgang mit Legitimität nach dem Tod des Autors angesehen.",
+   "it": "Un progetto commemorativo che ripropone l’arco narrativo dedicato al Dio della Distruzione Beerus di *Dragon Ball Super* in una versione rielaborata che include nuove scene, presentata come un aggiornamento degli elementi visivi della serie in linea con l’eredità di Akira Toriyama. Gli studiosi di anime lo considerano un punto di svolta per la “ricreazione” degli archivi all’interno di un IP globale e per la gestione della legittimità dopo la morte dell’autore."
+  },
+  "popularity": 29.454,
+  "rating": 9.607,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Disney Plus",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Netflix Standard with Ads",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Timvision",
+     "Crunchyroll",
+     "Anime Generation Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
+  }
+ },
+ {
+  "id": "w500",
+  "tmdbId": 1566920,
+  "mediaType": "movie",
+  "year": 2026,
+  "era": "2020s",
+  "genres": [
+   "Animation",
+   "Drama",
+   "Mystery"
+  ],
+  "studio": "TOHO animation STUDIO、オー・エル・エム",
+  "director": "長沼範裕",
+  "cast": [
+   "Aoi Yuki",
+   "Takeo Otsuka",
+   "Katsuyuki Konishi",
+   "Mariya Ise",
+   "Nobuo Tobita"
+  ],
+  "img": "img/w500.jpg",
+  "originalTitle": "劇場版 薬屋のひとりごと 亡妃の秘宝",
+  "title": {
+   "ja": "劇場版 薬屋のひとりごと 亡妃の秘宝",
+   "en": "The Apothecary Diaries: The Late Lady's Treasure",
+   "ko": "극장판 약사의 혼잣말: 망비의 비보",
+   "es": "Los diarios de la boticaria: El tesoro de la dama fallecida",
+   "fr": "Les Carnets de l’apothicaire : The Late Lady’s Treasure",
+   "zh": "剧场版 药屋少女的呢喃",
+   "zht": "劇場版 藥師少女的獨語 亡妃的秘寶",
+   "pt": "Os Diários do Boticário: O Tesouro da Falecida Senhora",
+   "de": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+   "it": "Il monologo della Speziale: Il tesoro della dama scomparsa"
+  },
+  "overview": {
+   "ja": "水上都市に隠された秘宝を巡り、新たなミステリーの幕が上がる  帝から壬氏にとある命が下された。 それは、5年前に後宮で命を落とした妃の“故郷へ帰りたい”という最期の願いを叶えること。  彼女を家族の元へと返すため、遺体を確認すると、 まるで生きているかのように美しい姿のまま眠っていた。 遺体の謎を解き明かすため、猫猫は壬氏に連れられ、 未の一族が治める南の地・未南州へと旅に出る。  辿り着いたのは、活気あふれる水上都市。 見たことのない薬や植物に心躍らせる猫猫だったが、 その地では前頭領が隠した財宝を巡り水賊が暴れまわり、不穏な空気が漂っていた。  「何も起こらないといいが―」  壬氏の嫌な予感は的中し、妃の葬儀当日に起きた大事件をきっかけに、 想像を超える事態へと発展していくー",
+   "en": "The emperor gives Jinshi an order: He must grant the final wish of a concubine who passed away five years ago by returning her to her homeland. In order to return her to her family, Jinshi examines the remains, only to discover that they're in pristine condition. To solve the mystery of the remains, Jinshi drags Maomao along on a journey to Binan-shu, the southern province ruled by the Bi clan. Maomao is excited to see herbs and medicines she has never seen before, but tensions are high in the area, as pirates are viciously trying to find the treasure their late leader hid away. On the day of the concubine's funeral, a huge incident occurs, triggering a chain of events that nobody could see coming.",
+   "ko": "진시는 황제로부터 5년 전 후궁에서 세상을 떠난 황비의 마지막 소원을 이루어 주라는 명을 받는다. 비의 소원은 고향으로 돌아가는 것. 그런데 5년 만에 마주한 황비의 시신은 마치 시간이 멈춘 듯 아름다운 모습 그대로였다. 시신에 얽힌 수수께끼를 풀기 위해 남쪽 땅으로 향하는 마오마오와 진시. 활기찬 수상도시에는 전 두령이 남긴 보물을 둘러싼 불길한 기운이 감돌고 있는데… “아무 일도 일어나지 않으면 좋겠는데…\" 진시의 불안은 현실이 되고, 황비의 장례식 날 벌어진 사건을 시작으로 상상을 뛰어넘는 거대한 미스터리가 펼쳐진다!",
+   "es": "El emperador le da una orden a Jinshi: debe cumplir el último deseo de una concubina fallecida hace cinco años y devolverla a su tierra natal. Para poder devolverla a su familia, Jinshi examina los restos, solo para descubrir que se encuentran en perfecto estado. Para resolver el misterio de los restos, Jinshi se lleva a Maomao consigo en un viaje a Binan-shu, la provincia del sur gobernada por el clan Bi. Maomao está entusiasmada por ver hierbas y medicinas que nunca antes había visto, pero la tensión es alta en la zona, ya que los piratas están intentando por todos los medios encontrar el tesoro que su difunto líder escondió. El día del funeral de la concubina, se produce un grave incidente que desencadena una cadena de acontecimientos que nadie podía prever.",
+   "fr": "L'empereur donne un ordre à Jinshi : il doit exaucer le dernier vœu d'une concubine décédée il y a cinq ans en la ramenant dans sa terre natale. Afin de la rendre à sa famille, Jinshi examine la dépouille, mais découvre qu'elle est en parfait état. Pour élucider le mystère de cette dépouille, Jinshi entraîne Maomao dans un voyage vers Binan-shu, la province méridionale gouvernée par le clan Bi. Maomao est ravie de découvrir des herbes et des remèdes qu’elle n’a jamais vus auparavant, mais la tension est palpable dans la région, car des pirates cherchent sans relâche le trésor que leur défunt chef avait caché. Le jour des funérailles de la concubine, un incident majeur se produit, déclenchant une série d’événements que personne n’aurait pu prévoir.",
+   "zh": "　　水上都市中隐藏的秘宝，一场新的谜团拉开帷幕—— 　　皇帝向壬氏下达了一道旨意。 　　那就是，实现五年前在后宫殒命的妃子临终前的愿望——“想要回到故乡”。 　　为了将她送回家人身边，众人确认了遗体，却发现她宛如生者一般，以美丽的姿态沉睡着。 　　为了解开遗体的谜团，猫猫随壬氏一同，踏上了由未氏一族治理的南方之地——未南州的旅途。 　　两人抵达的，是一座生机盎然的水上都市。 　　猫猫因为从未见过的药材和植物而心潮澎湃，然而在这片土地上，水贼为争夺前任头领藏匿的财宝四处横行，空气中弥漫着不安的气息。 　　“但愿什么都不要发生——” 　　壬氏的不祥预感应验了，以妃子葬礼当天发生的大事件为导火索，事态朝着超乎想象的方向发展而去——",
+   "zht": "皇帝下令給金石：他必須實現五年前過世的嬪妃的最後心願，將她送回故鄉。為了讓她回到家人身邊，金石檢查了遺骸，卻發現遺骸保存得完好無損。為了解開遺骸之謎，金石硬是拉著毛毛一同踏上前往「比南蜀」的旅程——那是由比氏家族統治的南方行省。毛毛見到從未見過的草藥和藥材，興奮不已；然而該地區局勢緊張，海盜們正不擇手段地尋找已故首領藏匿的寶藏。在該嬪的葬禮當天，一場重大事件爆發，引發了一連串無人能預見的連鎖反應。",
+   "pt": "O imperador dá uma ordem a Jinshi: ele deve realizar o último desejo de uma concubina que faleceu há cinco anos, levando-a de volta à sua terra natal. Para devolvê-la à família, Jinshi examina os restos mortais, mas descobre que eles estão em perfeitas condições. Para desvendar o mistério dos restos mortais, Jinshi leva Maomao consigo em uma jornada até Binan-shu, a província do sul governada pelo clã Bi. Maomao fica animada ao ver ervas e remédios que nunca viu antes, mas a tensão é alta na região, já que piratas estão tentando desesperadamente encontrar o tesouro que seu falecido líder escondeu. No dia do funeral da concubina, ocorre um grande incidente, desencadeando uma cadeia de eventos que ninguém poderia prever.",
+   "de": "Im Auftrag des Kaisers soll Jinshi den letzten Wunsch einer vor fünf Jahren verstorbenen Konkubine erfüllen und ihren Leichnam in ihre Heimat überführen. Bei der Untersuchung macht er jedoch eine erstaunliche Entdeckung: Ihr Leichnam ist vollkommen unversehrt, als wäre sie noch am Leben.  Um das Rätsel zu lösen, reist Jinshi gemeinsam mit Maomao in die südliche Provinz Binan-shu, die vom Bi-Clan regiert wird. Dort erreichen sie eine geschäftige Stadt am Wasser. Während Maomao von den unbekannten Heilkräutern und Arzneien begeistert ist, sorgen Piraten auf der Suche nach dem verborgenen Schatz ihres verstorbenen Anführers für Unruhe.  Am Tag der Beisetzung bewahrheitet sich Jinshis böse Vorahnung: Ein folgenschwerer Zwischenfall löst eine Kette unvorhersehbarer Ereignisse aus.",
+   "it": "L'imperatore dà un ordine a Renshi. Deve esaudire l'ultimo desiderio di una concubina che è morta cinque anni prima, riportandola nella sua terra d'origine.  Per poterla restituire alla sua famiglia, Renshi esamina la salma, solo per scoprire che si trova in una condizione impeccabile. Stupenda, come se fosse ancora viva.  Per risolvere il mistero del cadavere, Renshi trascina Maomao in un viaggio verso Binan-shu, la provincia meridionale governata dal clan Bi.  Arrivano così in una città vivace che sorge sull'acqua. Maomao è emozionata nel vedere piante e medicine che non aveva mai visto prima, ma la zona è densa di tensione, perché i pirati stanno tentando ferocemente di trovare un tesoro che il loro defunto capo ha nascosto.  “Spero non accada nulla...”  Ma il presentimento di Renshi si avvera. Il giorno del funerale della concubina, avviene un terribile incidente che innesca a una catena di eventi che nessuno si sarebbe aspettato."
+  },
+  "view": {
+   "ja": "日向夏原作『薬屋のひとりごと』の初の劇場版。テレビシリーズの世界を映画の尺で描くオリジナルに近い物語として制作され、長沼範裕が監督を務めた。アニメ学では、配信時代の人気作が劇場版によって「事件の規模」と観客層を拡張する際の設計と、シリーズの日常感を映画で保つ方法の作例として位置づけられる。",
+   "en": "The first film of The Apothecary Diaries, directed by Norihiro Naganuma and made as a near-original story in a feature-length frame. Anime studies positions it as a case of how a streaming-era hit uses a film to expand 'the scale of the case' and its audience — and of how a series' everyday feel can be preserved in a movie.",
+   "ko": "히우가나츠의 원작 『약사의 독백』을 바탕으로 한 첫 극장판이다. TV 시리즈의 세계를 영화 러닝타임에 맞춰 그려낸, 원작에 가까운 오리지널 스토리로 제작되었으며, 나가누마 노리히로가 감독을 맡았다. 애니메이션 연구 분야에서는 스트리밍 시대의 인기작이 극장판을 통해 ‘사건의 규모’와 관객층을 확장할 때의 설계 방식, 그리고 시리즈의 일상적인 분위기를 영화에서 유지하는 방법에 대한 사례로 평가된다.",
+   "es": "La primera película de «The Apothecary Diaries», dirigida por Norihiro Naganuma y concebida como una historia casi original en formato de largometraje. Los estudios sobre anime la sitúan como un ejemplo de cómo un éxito de la era del streaming utiliza una película para ampliar «el alcance del proyecto» y su público, y de cómo se puede conservar en una película el carácter cotidiano de una serie.",
+   "fr": "Le premier film de la série « The Apothecary Diaries », réalisé par Norihiro Naganuma, est une histoire quasi originale adaptée au format long métrage. Les spécialistes de l’animation y voient un exemple illustrant comment un succès de l’ère du streaming utilise un film pour élargir « l’ampleur du phénomène » et son public — et comment l’atmosphère quotidienne d’une série peut être préservée dans un film.",
+   "zh": "这是改编自日向夏原著《药屋的独白》的首部剧场版。该片由长沼范裕执导，作为一部接近原著的原创故事，以电影的篇幅再现了电视动画系列的世界观。在动画研究领域，该片被视为流媒体时代热门作品通过剧场版扩大“事件规模”和观众群体的设计范例，以及在电影中保持系列作品日常感的典型案例。",
+   "zht": "這是改編自日向夏原著《藥屋的獨白》的首部劇場版。本片由長沼範裕執導，以接近原創故事的形式，將電視動畫系列的世界觀濃縮於電影篇幅中呈現。在動畫研究領域中，本片被視為一例，展現了在串流時代的人氣作品如何透過劇場版來擴大「事件規模」與觀眾群，以及如何在電影中維持系列作品的日常感。",
+   "pt": "O primeiro filme da série “The Apothecary Diaries”, dirigido por Norihiro Naganuma e produzido como uma história quase original no formato de longa-metragem. Os estudos sobre anime o consideram um exemplo de como um sucesso da era do streaming utiliza um filme para ampliar “a dimensão da história” e seu público — e de como o tom cotidiano de uma série pode ser preservado em um filme.",
+   "de": "Der erste Film der Reihe „The Apothecary Diaries“ unter der Regie von Norihiro Naganuma wurde als nahezu eigenständige Geschichte im Spielfilmformat umgesetzt. In der Anime-Forschung wird er als Beispiel dafür angesehen, wie ein Hit des Streaming-Zeitalters mithilfe eines Films „die Reichweite“ und das Publikum erweitert – und wie die alltägliche Atmosphäre einer Serie in einem Film bewahrt werden kann.",
+   "it": "Il primo film della serie *The Apothecary Diaries*, diretto da Norihiro Naganuma e realizzato come una storia quasi originale all’interno di una struttura da lungometraggio. Gli studi sull’animazione lo considerano un esempio di come un successo dell’era dello streaming utilizzi un film per ampliare “la portata del fenomeno” e il proprio pubblico, nonché di come l’atmosfera quotidiana di una serie possa essere preservata in un film."
+  },
+  "popularity": 12.42,
+  "rating": 5.8,
+  "providers": {}
  }
 ];
