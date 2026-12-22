@@ -5655,16 +5655,18 @@ renderWorld();
 #travelPanel .tp-cov{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim)}
 #travelPanel .tp-navrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
 #travelPanel .tp-sel{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--bone);background:var(--void);border:1.5px solid var(--edge);border-radius:9px;padding:8px 10px;min-height:38px;max-width:100%}
-#travelPanel .tp-row{border-top:1.5px dashed var(--edge)}
-#travelPanel .tp-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:11px 2px;cursor:pointer;flex-wrap:wrap}
+#travelPanel .tp-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:14px}
+#travelPanel .tp-card{border:1.5px solid var(--edge);border-radius:14px;background:linear-gradient(160deg, rgba(237,232,220,.065), rgba(237,232,220,.025));padding:14px 16px}
+#travelPanel .tp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #travelPanel .tp-n{font-family:var(--mono);font-size:11px;color:var(--dim);width:22px;flex:none}
 #travelPanel .tp-phrase{font-size:17px;font-weight:800;color:var(--bone);flex:1 1 170px}
 #travelPanel .tp-badge{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:4px 9px;flex:none}
 #travelPanel .tp-badge.loc{color:#171207;background:var(--amber);border:1.5px solid var(--amber)}
 #travelPanel .tp-badge.asl{color:var(--dim);background:transparent;border:1.5px solid var(--edge)}
-#travelPanel .tp-body{padding:2px 0 14px}
+#travelPanel .tp-body{padding-top:12px}
+#travelPanel .tp-figwrap{flex:1 1 260px;min-width:min(271px,100%)}
 #travelPanel .tp-figs{display:flex;flex-wrap:wrap;gap:14px}
-#travelPanel .tp-fig{width:min(271px,80vw)}
+#travelPanel .tp-fig{width:min(271px,100%);margin:0 auto}
 #travelPanel .tp-fig svg{width:100%;height:auto;display:block}
 #travelPanel .tp-figcap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--amber);margin-top:4px;text-align:center}
 #travelPanel .tp-brk{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--bone)}
@@ -5820,14 +5822,16 @@ window.__hrJump = function(en){
 };
 
 /* ---------- H-05 (v2, 2026-12-21): travel phrases with LOCAL signs ----------
-   Each phrase row carries its sign figure inline (expand in place), so the
-   figure sits beside the phrase — no jump to the dictionary tab needed.
+   Each phrase is a card that carries its sign figure inline (always shown,
+   v3 2026-12-22), so the figure sits beside the phrase — no jump to the
+   dictionary tab needed.
    Signs verified against deaf-association / dictionary sources for the
    local language are badged with that language's code; everything else
    opens the ASL sign, badged ASL (SUBSTITUTE) — never presented as local.
-   Country switching lives in the panel header (select + prev/next), and
-   phrases chain with prev/next inside the expanded row. The dictionary
-   jump survives as a secondary button in the expanded row. */
+   Country switching lives in the panel header (select + prev/next).
+   Every card shows its figure, gloss caption and hand/place/movement
+   breakdown without a tap, in a dictionary-style card grid. The dictionary
+   jump survives as a secondary button in each card. */
 var TPL = {
   "tpLocal": {"en": "LOCAL SIGN", "ja": "現地の手話", "ko": "현지 수화", "es": "SEÑA LOCAL", "fr": "SIGNE LOCAL", "zh": "当地手语", "pt": "SINAL LOCAL", "de": "LOKALE GEBÄRDE", "zht": "當地手語", "it": "SEGNO LOCALE"},
   "tpAsl": {"en": "ASL (SUBSTITUTE)", "ja": "ASL（代用）", "ko": "ASL(대용)", "es": "ASL (SUSTITUTO)", "fr": "ASL (SUBSTITUT)", "zh": "ASL（代用）", "pt": "ASL (SUBSTITUTO)", "de": "ASL (ERSATZ)", "zht": "ASL（代用）", "it": "ASL (SOSTITUTO)"},
@@ -5867,7 +5871,6 @@ if (worldView){
   worldView.insertBefore(panel, wf || null);
 }
 var panelCode = null;
-var tpOpen = -1;
 function signByEn(en){
   var f = null;
   if (typeof SIGNS !== 'undefined') SIGNS.forEach(function(x){ if (x.en === en) f = x; });
@@ -5895,7 +5898,6 @@ function brkHTML(s){
 function openTravel(code, keep){
   var L = (typeof WORLD_BY_CODE !== 'undefined') ? WORLD_BY_CODE[code] : null;
   var sl = SPOKEN[code]; if (!L || !sl) return;
-  if (code !== panelCode) tpOpen = -1;
   panelCode = code;
   var ja = curL() === 'ja';
   var codes = travelCodes();
@@ -5913,25 +5915,19 @@ function openTravel(code, keep){
     var badge = loc
       ? '<span class="tp-badge loc">' + esc(code) + ' · ' + esc(T('tpLocal')) + '</span>'
       : '<span class="tp-badge asl">' + esc(T('tpAsl')) + '</span>';
-    var gloss = signs.map(function(sn){ return sn.en; }).join(' + ');
-    var head = '<button type="button" class="tp-head" data-tp="' + i + '" aria-expanded="' + (tpOpen === i ? 'true' : 'false') + '">' +
+    var head = '<div class="tp-head">' +
       '<span class="tp-n">' + (i + 1) + '</span>' +
-      '<span class="tp-phrase">' + esc(ph[1][sl] || ph[1].en) + '</span>' + badge + '</button>';
-    if (tpOpen !== i) return '<div class="tp-row">' + head + '</div>';
+      '<span class="tp-phrase">' + esc(ph[1][sl] || ph[1].en) + '</span>' + badge + '</div>';
     var figs = signs.map(function(sn){
       var s = signByEn(sn.en);
       var fig = (s && typeof figureSVG === 'function') ? figureSVG(s) : '';
-      return '<div><div class="tp-fig">' + fig + '</div><div class="tp-figcap">' + esc(sn.en) + '</div>' + brkHTML(s) + '</div>';
+      return '<div class="tp-figwrap"><div class="tp-fig">' + fig + '</div><div class="tp-figcap">' + esc(sn.en) + '</div>' + brkHTML(s) + '</div>';
     }).join('');
     var dictBtns = signs.map(function(sn){
       return '<button type="button" class="hr-btn tp-dict" data-en="' + esc(sn.en) + '">' + esc(T('tpOpenDict')) + ' · ' + esc(sn.en) + '</button>';
     }).join('');
-    var foot = '<div class="tp-foot">' +
-      (i > 0 ? '<button type="button" class="hr-btn tp-prev">' + esc(T('tpPrev')) + '</button>' : '') +
-      dictBtns +
-      (i < PHRASES.length - 1 ? '<button type="button" class="hr-btn tp-next">' + esc(T('tpNext')) + '</button>' : '') +
-      '</div>';
-    return '<div class="tp-row">' + head + '<div class="tp-body"><div class="tp-figs">' + figs + '</div>' + foot + '</div></div>';
+    var foot = '<div class="tp-foot">' + dictBtns + '</div>';
+    return '<div class="tp-card">' + head + '<div class="tp-body"><div class="tp-figs">' + figs + '</div>' + foot + '</div></div>';
   }).join('');
   panel.innerHTML =
     '<div class="tp-top"><span class="tp-title"><span data-hr="travel"></span> · ' + esc(code) + ' · ' + esc(ja ? L.countryJa : L.countryEn) + '</span>' +
@@ -5942,28 +5938,14 @@ function openTravel(code, keep){
       '<button type="button" class="hr-btn" id="tpNextC" aria-label="next country">›</button>' +
       '<button type="button" class="hr-btn" id="tpClose">×</button>' +
     '</div>' +
-    '<p><span class="en">Ten phrases for a trip, in the country\u2019s everyday words. A phrase badged with the local sign language\u2019s code shows that language\u2019s own sign, checked against deaf-association and dictionary sources — tap it and the diagram opens right here. Phrases badged ASL (SUBSTITUTE) show the ASL sign as a starting point only: sign languages differ from country to country, so an ASL shape is not the local sign.</span>' +
-    '<span class="ja" lang="ja">旅行で使う10フレーズを、その国の日常の言葉で。手話コードのバッジが付いたフレーズは、ろう協会・辞典の出典で確認した現地の手話そのものです（タップすると図がその場で開きます）。「ASL（代用）」のバッジは、出発点として ASL のサインを表示しているだけです——手話は国ごとに違うので、ASL の形は現地のサインではありません。</span></p>' +
-    rows;
+    '<p><span class="en">Ten phrases for a trip, in the country\u2019s everyday words. A phrase badged with the local sign language\u2019s code shows that language\u2019s own sign, checked against deaf-association and dictionary sources — and its diagram is shown right here with the phrase. Phrases badged ASL (SUBSTITUTE) show the ASL sign as a starting point only: sign languages differ from country to country, so an ASL shape is not the local sign.</span>' +
+    '<span class="ja" lang="ja">旅行で使う10フレーズを、その国の日常の言葉で。手話コードのバッジが付いたフレーズは、ろう協会・辞典の出典で確認した現地の手話そのものです（図は各フレーズと一緒にその場で表示されます）。「ASL（代用）」のバッジは、出発点として ASL のサインを表示しているだけです——手話は国ごとに違うので、ASL の形は現地のサインではありません。</span></p>' +
+    '<div class="tp-grid">' + rows + '</div>';
   panel.hidden = false;
   refreshLabels(panel);
-  panel.querySelectorAll('.tp-head').forEach(function(h){
-    h.addEventListener('click', function(){
-      var i = parseInt(h.getAttribute('data-tp'), 10);
-      tpOpen = (tpOpen === i) ? -1 : i;
-      openTravel(panelCode, true);
-      if (tpOpen >= 0){
-        var row = panel.querySelectorAll('.tp-row')[tpOpen];
-        if (row) row.scrollIntoView({behavior: 'smooth', block: 'nearest'});
-      }
-    });
-  });
   panel.querySelectorAll('.tp-dict').forEach(function(b){
     b.addEventListener('click', function(){ window.__hrJump(b.getAttribute('data-en')); });
   });
-  var pv = panel.querySelector('.tp-prev'), nx = panel.querySelector('.tp-next');
-  if (pv) pv.addEventListener('click', function(){ tpOpen = Math.max(0, tpOpen - 1); openTravel(panelCode, true); var r = panel.querySelectorAll('.tp-row')[tpOpen]; if (r) r.scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
-  if (nx) nx.addEventListener('click', function(){ tpOpen = Math.min(PHRASES.length - 1, tpOpen + 1); openTravel(panelCode, true); var r = panel.querySelectorAll('.tp-row')[tpOpen]; if (r) r.scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
   var sel = byId('tpCountry');
   if (sel) sel.addEventListener('change', function(){ openTravel(sel.value, true); });
   var pc = byId('tpPrevC'), nc = byId('tpNextC');
