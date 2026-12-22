@@ -96,8 +96,7 @@ h1 .dot{color:var(--rec)}
 .cyl-lab span{font-size:9px;white-space:nowrap}
 .cyl-lab[aria-pressed="true"] b{color:var(--amber)}
 .cyl-lab[aria-pressed="true"] span{color:var(--amber)}
-.cyl-stage{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border:1.5px solid var(--edge);background:radial-gradient(circle at 50% 50%,#17181d 0%,#0B0C0E 74%);touch-action:none;cursor:grab}
-.cyl-stage:active{cursor:grabbing}
+.cyl-stage{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border:1.5px solid var(--edge);background:radial-gradient(circle at 50% 50%,#17181d 0%,#0B0C0E 74%);touch-action:pan-x pan-y;cursor:default}
 .cyl-lines{position:absolute;inset:0;pointer-events:none;z-index:2}
 .cyl-disc{position:absolute;left:50%;top:50%;transform-origin:50% 50%;will-change:transform}
 .cyl-ring{position:absolute;border:1px solid rgba(237,232,220,.13);border-radius:50%;pointer-events:none}
@@ -112,6 +111,32 @@ h1 .dot{color:var(--rec)}
 .cyl-btn{background:var(--void);border:1.5px solid var(--edge);color:var(--bone);font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:9px 12px;cursor:pointer;white-space:nowrap}
 .cyl-btn:hover{border-color:var(--amber)}
 .cyl-hint{font-size:11px;color:var(--dim);margin-top:8px;font-family:"IBM Plex Mono",monospace}
+/* ---------- cylinder fullscreen + gesture grammar (2026-12-21, Ryuichi) ----------
+   Confirmed on the real device: in the normal view a swipe on the
+   figure must scroll the page like anywhere else, and zoom is a
+   two-finger pinch. Direct manipulation (spin / pan / double-tap)
+   lives in figure-only fullscreen only. Entry is the expand button
+   at the stage top-right; exit is the ✕ in the same spot or an
+   upward flick — the BRAIN view grammar. While fullscreen is on,
+   the detail layer is promoted above the stage so a poster tap
+   opens its record over the figure and closing it returns here. */
+.cyl-fs-btn{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--edge);background:rgba(14,14,18,.86);color:var(--bone);z-index:6;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cyl-fs-btn[hidden]{display:none!important}
+.cyl-fs-btn:active{transform:scale(.94)}
+.cyl-fs-btn svg{width:18px;height:18px;display:block}
+.cyl-wrap.cyl-fs{position:fixed;inset:0;z-index:100010;background:#0B0C0E;margin:0;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));height:100vh;height:100dvh}
+.cyl-wrap.cyl-fs .cyl-stage{flex:1 1 auto;aspect-ratio:auto;min-height:0;touch-action:none;cursor:grab}
+.cyl-wrap.cyl-fs .cyl-stage:active{cursor:grabbing}
+.cyl-wrap.cyl-fs .cyl-hint{display:none}
+html.cylfig .detail{z-index:100020}
+html.cylfig .d-close{z-index:100021}
+html.cylfig #ptr-ind{display:none!important}
+/* main.stage is a z-index:1 stacking context, which would trap the
+   fullscreen wrap under the fixed studio chrome (100002-100004);
+   while figure mode is on, the whole stage context is lifted
+   above that chrome — the opaque wrap covers the viewport, so
+   nothing else in the context becomes visible. */
+html.cylfig main.stage{z-index:100005}
 
 /* ---------- shelves & grid ---------- */
 .shelf{margin-top:38px}
@@ -487,16 +512,16 @@ it:{tonightH:"Il film di oggi",tonightSub:"Un film solo in base a tempo, umore e
 };
 Object.keys(UI2).forEach(function(l){ if (UI[l]) { for (var k in UI2[l]) UI[l][k] = UI2[l][k]; } });
 var UI3 = {
- ja:{viewCyl:"円筒ビュー",cylDive:"潜る",cylReset:"全体",cylAll:"全年代",cylZoomIn:"拡大",cylZoomOut:"縮小",cylHint:"ドラッグで回転 · 潜る／ピンチで奥へ · ポスターをタップで詳細"},
- en:{viewCyl:"Cylinder",cylDive:"Dive in",cylReset:"Overview",cylAll:"All decades",cylZoomIn:"Zoom in",cylZoomOut:"Zoom out",cylHint:"Drag to spin · dive / pinch to go deeper · tap a poster for details"},
- ko:{viewCyl:"원통 뷰",cylDive:"들어가기",cylReset:"전체",cylAll:"모든 연대",cylZoomIn:"확대",cylZoomOut:"축소",cylHint:"드래그로 회전 · 들어가기/핀치로 확대 · 포스터를 탭하면 상세"},
- es:{viewCyl:"Cilindro",cylDive:"Sumergirse",cylReset:"Vista general",cylAll:"Todas las décadas",cylZoomIn:"Acercar",cylZoomOut:"Alejar",cylHint:"Arrastra para girar · sumergirse / pellizcar para acercar · toca un póster para ver detalles"},
- fr:{viewCyl:"Cylindre",cylDive:"Plonger",cylReset:"Vue d'ensemble",cylAll:"Toutes les décennies",cylZoomIn:"Zoomer",cylZoomOut:"Dézoomer",cylHint:"Glisser pour tourner · plonger / pincer pour avancer · touchez une affiche pour le détail"},
- zh:{viewCyl:"圆筒视图",cylDive:"潜入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"缩小",cylHint:"拖动旋转 · 潜入/双指缩放深入 · 点海报看详情"},
- zht:{viewCyl:"圓筒視圖",cylDive:"潛入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"縮小",cylHint:"拖動旋轉 · 潛入/雙指縮放深入 · 點海報看詳情"},
- pt:{viewCyl:"Cilindro",cylDive:"Mergulhar",cylReset:"Visão geral",cylAll:"Todas as décadas",cylZoomIn:"Aproximar",cylZoomOut:"Afastar",cylHint:"Arraste para girar · mergulhar / pinça para avançar · toque num póster para detalhes"},
- de:{viewCyl:"Zylinder",cylDive:"Eintauchen",cylReset:"Übersicht",cylAll:"Alle Jahrzehnte",cylZoomIn:"Vergrößern",cylZoomOut:"Verkleinern",cylHint:"Ziehen zum Drehen · Eintauchen / Pinch zum Zoomen · Poster antippen für Details"},
- it:{viewCyl:"Cilindro",cylDive:"Immergiti",cylReset:"Panoramica",cylAll:"Tutti i decenni",cylZoomIn:"Ingrandisci",cylZoomOut:"Rimpicciolisci",cylHint:"Trascina per ruotare · immergiti / pizzica per avanzare · tocca un poster per i dettagli"}
+ ja:{viewCyl:"円筒ビュー",cylDive:"潜る",cylReset:"全体",cylAll:"全年代",cylZoomIn:"拡大",cylZoomOut:"縮小",cylFull:"全画面",cylHint:"ピンチで拡大縮小 · 全画面ではドラッグで回転 · ポスターをタップで詳細"},
+ en:{viewCyl:"Cylinder",cylDive:"Dive in",cylReset:"Overview",cylAll:"All decades",cylZoomIn:"Zoom in",cylZoomOut:"Zoom out",cylFull:"Fullscreen",cylHint:"Pinch to zoom · drag to spin in fullscreen · tap a poster for details"},
+ ko:{viewCyl:"원통 뷰",cylDive:"들어가기",cylReset:"전체",cylAll:"모든 연대",cylZoomIn:"확대",cylZoomOut:"축소",cylFull:"전체화면",cylHint:"핀치로 확대/축소 · 전체화면에서 드래그로 회전 · 포스터를 탭하면 상세"},
+ es:{viewCyl:"Cilindro",cylDive:"Sumergirse",cylReset:"Vista general",cylAll:"Todas las décadas",cylZoomIn:"Acercar",cylZoomOut:"Alejar",cylFull:"Pantalla completa",cylHint:"Pellizca para acercar · arrastra para girar en pantalla completa · toca un póster para ver detalles"},
+ fr:{viewCyl:"Cylindre",cylDive:"Plonger",cylReset:"Vue d'ensemble",cylAll:"Toutes les décennies",cylZoomIn:"Zoomer",cylZoomOut:"Dézoomer",cylFull:"Plein écran",cylHint:"Pincez pour zoomer · glissez pour tourner en plein écran · touchez une affiche pour le détail"},
+ zh:{viewCyl:"圆筒视图",cylDive:"潜入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"缩小",cylFull:"全屏",cylHint:"双指缩放 · 全屏中拖动旋转 · 点海报看详情"},
+ zht:{viewCyl:"圓筒視圖",cylDive:"潛入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"縮小",cylFull:"全屏",cylHint:"雙指縮放 · 全屏中拖動旋轉 · 點海報看詳情"},
+ pt:{viewCyl:"Cilindro",cylDive:"Mergulhar",cylReset:"Visão geral",cylAll:"Todas as décadas",cylZoomIn:"Aproximar",cylZoomOut:"Afastar",cylFull:"Tela cheia",cylHint:"Pinça para zoom · arraste para girar em tela cheia · toque num póster para detalhes"},
+ de:{viewCyl:"Zylinder",cylDive:"Eintauchen",cylReset:"Übersicht",cylAll:"Alle Jahrzehnte",cylZoomIn:"Vergrößern",cylZoomOut:"Verkleinern",cylFull:"Vollbild",cylHint:"Pinch zum Zoomen · im Vollbild ziehen zum Drehen · Poster antippen für Details"},
+ it:{viewCyl:"Cilindro",cylDive:"Immergiti",cylReset:"Panoramica",cylAll:"Tutti i decenni",cylZoomIn:"Ingrandisci",cylZoomOut:"Rimpicciolisci",cylFull:"Schermo intero",cylHint:"Pizzica per zoomare · trascina per ruotare a schermo intero · tocca un poster per i dettagli"}
 };
 Object.keys(UI3).forEach(function(l){ if (UI[l]) { for (var k in UI3[l]) UI[l][k] = UI3[l][k]; } });
 
@@ -924,10 +949,14 @@ function render(){
 /* ---------------- cylinder view: concentric decade rings ----------------
    Posters tile rings by decade (oldest at the centre, newest outside);
    each ring's radius fits its film count, so the disc reads like the
-   telescope of decades in the reference reel. Drag spins, pinch / dive
-   travels inward, tapping a poster opens its record. */
+   telescope of decades in the reference reel. Normal view: one
+   finger scrolls the page, pinch zooms, buttons dive; fullscreen
+   (expand button, BRAIN grammar) owns the drag — spin with
+   inertia, pan when zoomed, double-tap, flick up to leave.
+   Tapping a poster opens its record in either mode. */
 var CYL = { built:false, key:"", rings:[], D:0, s:1, sFit:1, tx:0, ty:0, rot:0, focus:-1,
-  anim:null, pointers:{}, suppress:false, lastTap:0, total:0 };
+  anim:null, pointers:{}, suppress:false, lastTap:0, total:0,
+  fsOn:false, fsSavedScroll:0, fsSavedOverflow:"", vel:0, glide:null };
 var CYL_PW = 40, CYL_PH = 60, CYL_SLOT = 46, CYL_GAP = 72, CYL_MINR = 60, CYL_MAXS = 3.6;
 function cylThumb(u){ return u ? u.replace("/w500/", "/w185/") : u; }
 function cylGroups(list){
@@ -972,7 +1001,10 @@ function renderCyl(){
           return '<button type="button" class="cyl-p" data-cylid="' + f.tmdb + '" data-ring="' + rg.decade + '" aria-label="' + esc(dispTitle(f)) + '" style="transform:translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + deg.toFixed(1) + 'deg)"><img src="' + esc(cylThumb(f.poster)) + '" alt="" loading="lazy" decoding="async"></button>';
         }).join("");
       }).join("")
-    + '</div></div>';
+    + '</div>'
+    + '<button type="button" class="cyl-fs-btn" id="cylFsOpen" aria-label="' + esc(t("cylFull")) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>'
+    + '<button type="button" class="cyl-fs-btn" id="cylFsExit" aria-label="' + esc(t("close")) + '" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+    + '</div>';
   h += '<div class="cyl-bar"><span class="cyl-read" id="cylRead"></span>'
     + '<button type="button" class="cyl-btn" id="cylDiveBtn">' + esc(t("cylDive")) + '</button>'
     + '<button type="button" class="cyl-btn" id="cylOutBtn" aria-label="' + esc(t("cylZoomOut")) + '">−</button>'
@@ -982,6 +1014,7 @@ function renderCyl(){
   root.innerHTML = h;
   CYL.built = true;
   cylBind();
+  if (CYL.fsOn) cylFsDom();
   if (keep && keep.D === CYL.D){
     CYL.s = keep.s; CYL.tx = keep.tx; CYL.ty = keep.ty; CYL.rot = keep.rot; CYL.focus = keep.focus;
     cylMeasure(); cylApply();
@@ -993,6 +1026,7 @@ function cylStage(){ return document.getElementById("cylStage"); }
 function cylMeasure(){
   var st = cylStage(); if (!st) return 0;
   var w = st.clientWidth || 358;
+  if (CYL.fsOn){ var hh = st.clientHeight || w; if (hh > 0 && hh < w) w = hh; }
   CYL.sFit = w / CYL.D;
   return w;
 }
@@ -1097,20 +1131,41 @@ function cylBind(){
   document.getElementById("cylResetBtn").addEventListener("click", function(){
     CYL.focus = -1; cylFit(true); cylApply();
   });
+  document.getElementById("cylFsOpen").addEventListener("click", function(){ cylEnterFS(); });
+  document.getElementById("cylFsExit").addEventListener("click", function(){ cylExitFS(); });
+  if (!window.__cylEsc){
+    window.__cylEsc = true;
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && CYL.fsOn && !detailEl.classList.contains("on")) cylExitFS();
+    });
+  }
+  if (!window.__cylObs){
+    window.__cylObs = true;
+    /* the detail layer manages body overflow itself (locks on
+       open, clears on close); while fullscreen is on, re-assert
+       the lock whenever a detail opened over the figure closes */
+    new MutationObserver(function(){
+      if (CYL.fsOn && !detailEl.classList.contains("on")) document.body.style.overflow = "hidden";
+    }).observe(detailEl, { attributes:true, attributeFilter:["class"] });
+  }
   st.addEventListener("click", function(e){
     if (CYL.suppress){ CYL.suppress = false; return; }
     var b = e.target.closest ? e.target.closest(".cyl-p") : null;
     if (b) openById(+b.getAttribute("data-cylid"));
   });
   st.addEventListener("wheel", function(e){
+    if (!CYL.fsOn) return;
     e.preventDefault();
     var r = st.getBoundingClientRect();
     cylZoomAt(e.clientX - r.left - r.width/2, e.clientY - r.top - r.height/2, e.deltaY < 0 ? 1.12 : 0.89);
   }, { passive:false });
   st.addEventListener("pointerdown", function(e){
+    if (e.target.closest && e.target.closest(".cyl-fs-btn")) return;
     if (CYL.anim){ cancelAnimationFrame(CYL.anim); CYL.anim = null; }
-    try { st.setPointerCapture(e.pointerId); } catch (err) {}
-    CYL.pointers[e.pointerId] = { x:e.clientX, y:e.clientY, moved:0 };
+    if (CYL.glide){ cancelAnimationFrame(CYL.glide); CYL.glide = null; }
+    CYL.vel = 0;
+    if (CYL.fsOn){ try { st.setPointerCapture(e.pointerId); } catch (err) {} }
+    CYL.pointers[e.pointerId] = { x:e.clientX, y:e.clientY, moved:0, t0:e.timeStamp, lt:0, regime:"", samples:[{ x:e.clientX, y:e.clientY, t:e.timeStamp }] };
     CYL.downAt = { x:e.clientX, y:e.clientY };
   });
   st.addEventListener("pointermove", function(e){
@@ -1127,10 +1182,20 @@ function cylBind(){
         var r = st.getBoundingClientRect();
         cylZoomAt((p.x + other.x)/2 - r.left - r.width/2, (p.y + other.y)/2 - r.top - r.height/2, newD / prevD);
       }
+      p.regime = "pinch"; CYL.vel = 0;
       CYL.suppress = true;
       return;
     }
+    if (!CYL.fsOn){
+      /* normal mode: a single finger belongs to the page — it
+         scrolls, and the figure does not move. The two-pointer
+         pinch above is the only figure gesture in this mode. */
+      p.x = e.clientX; p.y = e.clientY;
+      return;
+    }
     p.x = e.clientX; p.y = e.clientY;
+    p.samples.push({ x:e.clientX, y:e.clientY, t:e.timeStamp });
+    if (p.samples.length > 14) p.samples.shift();
     if (p.moved > 7) CYL.suppress = true;
     var r = st.getBoundingClientRect();
     var cx = r.left + r.width/2, cy = r.top + r.height/2;
@@ -1140,7 +1205,12 @@ function cylBind(){
       var da = (a1 - a0) * 180 / Math.PI;
       if (da > 180) da -= 360; if (da < -180) da += 360;
       CYL.rot += da;
+      p.regime = "rot";
+      var dtv = Math.max(1, e.timeStamp - (p.lt || e.timeStamp));
+      CYL.vel = CYL.vel * 0.65 + (da / dtv) * 0.35;
+      p.lt = e.timeStamp;
     } else {
+      p.regime = "pan";
       CYL.tx += dx; CYL.ty += dy;
       var lim = CYL.D * CYL.s * 0.5;
       CYL.tx = Math.max(-lim, Math.min(lim, CYL.tx));
@@ -1151,16 +1221,25 @@ function cylBind(){
   function cylUp(e){
     var p = CYL.pointers[e.pointerId];
     delete CYL.pointers[e.pointerId];
-    if (p && !CYL.suppress && e.type === "pointerup"){
-      var now = performance.now();
-      if (now - CYL.lastTap < 320){
-        CYL.lastTap = 0;
-        if (CYL.s > CYL.sFit * 1.3){ CYL.focus = -1; cylFit(true); }
-        else cylAnim({ s:Math.min(CYL_MAXS, CYL.s * 1.8), tx:CYL.tx * 0.45, ty:CYL.ty * 0.45 }, 600);
+    var last = !Object.keys(CYL.pointers).length;
+    if (p && e.type === "pointerup" && last){
+      if (CYL.fsOn && p.regime !== "pinch" && cylFsFlick(p, e.clientX, e.clientY, e.timeStamp) === -1){
+        /* upward flick leaves figure-only mode (BRAIN grammar);
+           the flick signature keeps slow drags meaningful */
         CYL.suppress = true;
-      } else CYL.lastTap = now;
+        cylExitFS();
+      } else if (CYL.fsOn && !CYL.suppress){
+        var now = performance.now();
+        if (now - CYL.lastTap < 320){
+          CYL.lastTap = 0;
+          if (CYL.s > CYL.sFit * 1.3){ CYL.focus = -1; cylFit(true); }
+          else cylAnim({ s:Math.min(CYL_MAXS, CYL.s * 1.8), tx:CYL.tx * 0.45, ty:CYL.ty * 0.45 }, 600);
+          CYL.suppress = true;
+        } else CYL.lastTap = now;
+      }
+      if (CYL.fsOn && p.regime === "rot" && p.moved > 7 && Math.abs(CYL.vel) > 0.03 && !CYL.anim) cylGlide();
     }
-    if (!Object.keys(CYL.pointers).length) setTimeout(function(){ CYL.suppress = false; }, 60);
+    if (last) setTimeout(function(){ CYL.suppress = false; }, 60);
   }
   st.addEventListener("pointerup", cylUp);
   st.addEventListener("pointercancel", cylUp);
@@ -1185,6 +1264,85 @@ function cylZoomAt(vx, vy, factor){
   CYL.ty = vy - (vy - CYL.ty) * k;
   CYL.s = ns;
   cylApply();
+}
+/* ---------- cylinder figure-only fullscreen (2026-12-21) ----------
+   The BRAIN view grammar, transplanted: the wrap goes fixed over
+   the whole viewport (iPhone Safari has no element fullscreen),
+   the page scroll position is saved and restored, the body is
+   scroll-locked while on, and the view state (rotation, zoom,
+   focus) lives in CYL, so entering / leaving preserves it
+   exactly. Entry: the expand button. Exit: the ✕ in the same
+   corner, an upward flick on the stage, or Escape. */
+function cylFsFlick(g, x, y, now){
+  var dx = x - g.samples[0].x, dy = y - g.samples[0].y;
+  if (now - g.t0 > 400) return 0;
+  if (Math.abs(dy) < 64) return 0;
+  if (Math.abs(dy) < 2 * Math.abs(dx)) return 0;
+  var ref = g.samples[0];
+  for (var i = 0; i < g.samples.length; i++){ if (g.samples[i].t <= now - 50) ref = g.samples[i]; else break; }
+  var vy = (y - ref.y) / Math.max(1, now - ref.t);
+  if (dy < 0 && vy <= -0.35) return -1;
+  if (dy > 0 && vy >= 0.35) return 1;
+  return 0;
+}
+function cylGlide(){
+  if (CYL.glide) cancelAnimationFrame(CYL.glide);
+  var last = performance.now();
+  var step = function(now){
+    var dt = Math.min(50, now - last); last = now;
+    CYL.rot += CYL.vel * dt;
+    CYL.vel *= Math.pow(0.90, dt / 16.7);
+    cylApply();
+    CYL.glide = Math.abs(CYL.vel) > 0.004 ? requestAnimationFrame(step) : null;
+  };
+  CYL.glide = requestAnimationFrame(step);
+}
+function cylFsDom(){
+  if (!CYL.fsOn) return;
+  var wrap = document.getElementById("cylWrap"); if (!wrap) return;
+  wrap.classList.add("cyl-fs");
+  var ob = document.getElementById("cylFsOpen"), xb = document.getElementById("cylFsExit");
+  if (ob) ob.hidden = true;
+  if (xb) xb.hidden = false;
+}
+function cylFsRefit(){
+  var run = function(){
+    if (VIEW !== "cyl" || !cylStage()) return;
+    var oldFit = CYL.sFit, w = cylMeasure(); if (!w) return;
+    if (Math.abs(CYL.s - oldFit) < 0.002){ CYL.s = CYL.sFit; CYL.tx = 0; CYL.ty = 0; }
+    else {
+      if (CYL.s < CYL.sFit * 0.92) CYL.s = CYL.sFit * 0.92;
+      var lim = CYL.D * CYL.s * 0.5;
+      CYL.tx = Math.max(-lim, Math.min(lim, CYL.tx));
+      CYL.ty = Math.max(-lim, Math.min(lim, CYL.ty));
+    }
+    cylApply();
+  };
+  requestAnimationFrame(run); setTimeout(run, 60); setTimeout(run, 300);
+}
+function cylEnterFS(){
+  var wrap = document.getElementById("cylWrap"); if (!wrap || CYL.fsOn) return;
+  CYL.fsOn = true;
+  CYL.fsSavedScroll = window.scrollY || 0;
+  CYL.fsSavedOverflow = document.body.style.overflow || "";
+  document.body.style.overflow = "hidden";
+  document.documentElement.classList.add("cylfig");
+  cylFsDom();
+  cylFsRefit();
+}
+function cylExitFS(){
+  if (!CYL.fsOn) return;
+  CYL.fsOn = false;
+  if (CYL.glide){ cancelAnimationFrame(CYL.glide); CYL.glide = null; }
+  var wrap = document.getElementById("cylWrap");
+  if (wrap) wrap.classList.remove("cyl-fs");
+  var ob = document.getElementById("cylFsOpen"), xb = document.getElementById("cylFsExit");
+  if (ob) ob.hidden = false;
+  if (xb) xb.hidden = true;
+  document.documentElement.classList.remove("cylfig");
+  document.body.style.overflow = CYL.fsSavedOverflow;
+  window.scrollTo(0, CYL.fsSavedScroll);
+  cylFsRefit();
 }
 
 function bindCards(){
