@@ -448,6 +448,10 @@ table.cmp .cnm2{font-family:var(--serif);font-weight:700;font-size:15px;color:va
 .dclose{margin-left:auto;appearance:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
   background:var(--panel);color:var(--bone);font-size:19px;cursor:pointer;flex:none}
 .dclose:active{transform:scale(.94)}
+.dback{margin-left:auto;appearance:none;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--bone);font-size:13.5px;font-weight:700;cursor:pointer;flex:none}
+.dback:active{transform:scale(.96)}
+.dhead.has-back .dclose{margin-left:0}
 .dbody{padding:4px 18px 60px}
 .dhero{display:flex;gap:16px;align-items:flex-start}
 .dhero .im{width:158px;flex:none;aspect-ratio:3/4.1;position:relative;
@@ -589,6 +593,7 @@ details.fold .fin p+p{margin-top:9px}
   <div class="dpanel" id="dpanel">
     <div class="dhead">
       <span class="dt" data-k="detailKick">銘柄レコード</span>
+      <button class="dback" id="dback" hidden><span aria-hidden="true">‹&nbsp;</span><span data-k="back">戻る</span></button>
       <button class="dclose" id="dclose" aria-label="Close">×</button>
     </div>
     <div class="dbody" id="dbody"></div>
@@ -1032,8 +1037,32 @@ function showDetail(){
 }
 /* the signature motion: the pack grows into the record (View Transitions
    FLIP; unsupported engines and reduced-motion fall back to the sheet-in) */
+/* detail-to-detail back stack (2026-12-22): in-detail [data-open] hops
+   (family head / variants) push the current record; the back button in
+   the detail head pops one step. Closing resets the stack. */
+var dStack=[], dCur=null, dBackNav=false;
+function syncBackBtn(){
+  var bb=document.getElementById("dback"); if(!bb)return;
+  bb.hidden=!dStack.length;
+  bb.setAttribute("aria-label",U("back"));
+  var hd=bb.parentNode; if(hd)hd.classList.toggle("has-back",!!dStack.length);
+}
+function detailBack(){
+  if(!dStack.length)return;
+  var e=dStack.pop();
+  dBackNav=true;
+  openDetail(e.id,null);
+  dBackNav=false;
+  document.getElementById("dpanel").scrollTop=e.scroll||0;
+  syncBackBtn();
+}
+document.getElementById("dback").addEventListener("click",detailBack);
 function openDetail(id,srcEl){
   var b=D.brands.filter(function(x){return x.id===id;})[0];if(!b)return;
+  if(!dBackNav&&document.getElementById("detail").classList.contains("open")&&dCur&&dCur!==id){
+    dStack.push({id:dCur,scroll:document.getElementById("dpanel").scrollTop});
+  }
+  dCur=id; syncBackBtn();
   markViewed(id);
   var srcIm=null;
   if(srcEl){
@@ -1089,6 +1118,7 @@ function closeDetail(){
   var det=document.getElementById("detail");
   det.classList.remove("open");det.classList.remove("vt");
   document.body.style.overflow="";
+  dStack=[];dCur=null;syncBackBtn();
 }
 document.getElementById("dclose").addEventListener("click",closeDetail);
 document.getElementById("detail").addEventListener("click",function(e){if(e.target===this)closeDetail();});
