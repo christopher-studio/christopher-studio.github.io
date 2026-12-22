@@ -1,0 +1,230 @@
+"use strict";
+const W = window.ANIME_WORKS || [];
+const S = window.ANIME_SONGS || [];
+const ST = window.ANIME_STUDY || { eras: [], lenses: [], lineage: { nodes: [], edges: [] } };
+const $ = s => document.querySelector(s);
+const WBID = {}; W.forEach(w => { WBID[w.id] = w; });
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
+const LANG_NAMES = { ja: "日本語", en: "English", ko: "한국어", es: "Español", fr: "Français", zh: "简体中文", zht: "繁體中文", pt: "Português", de: "Deutsch", it: "Italiano" };
+let LANG = localStorage.getItem("studio-lang") || "ja";
+if (!LANGS.includes(LANG)) LANG = "ja";
+
+const I18N = {
+  sig: { ja: "アニメは、手から手へ渡る絵である。", en: "Anime is a drawing passed from hand to hand.", ko: "애니메이션은 손에서 손으로 전해지는 그림이다.", es: "El anime es un dibujo que pasa de mano en mano.", fr: "L'anime est un dessin qui passe de main en main.", zh: "动画，是从一只手传到另一只手的画。", zht: "動畫，是從一隻手傳到另一隻手的畫。", pt: "O anime é um desenho passado de mão em mão.", de: "Anime ist eine Zeichnung, die von Hand zu Hand weitergegeben wird.", it: "L'anime è un disegno che passa di mano in mano." },
+  sub: { ja: "1963年の『鉄腕アトム』から現在まで。日本アニメの作品と主題歌を、スタジオと人の系譜、そしてアニメ学の視点で辿る図鑑。", en: "From Astro Boy in 1963 to today — an atlas of Japanese anime and its theme songs, traced through studio lineages and the lens of anime studies.", ko: "1963년 『우주소년 아톰』부터 현재까지. 일본 애니메이션 작품과 주제가를 스튜디오와 사람의 계보, 그리고 애니메이션학의 시점으로 따라가는 도감.", es: "Desde Astro Boy en 1963 hasta hoy: un atlas del anime japonés y sus canciones, trazado por los linajes de estudios y la mirada de los estudios de anime.", fr: "D'Astro Boy en 1963 à aujourd'hui : un atlas de l'anime japonais et de ses chansons, retracé par les lignées de studios et le regard des études d'animation.", zh: "从1963年的《铁臂阿童木》到今天：通过工作室与人的谱系、以及动画学的视角，追溯日本动画作品与主题曲的图鉴。", zht: "從1963年的《原子小金剛》到今天：透過工作室與人的譜系、以及動畫學的視角，追溯日本動畫作品與主題曲的圖鑑。", pt: "De Astro Boy, em 1963, até hoje: um atlas do anime japonês e de suas canções, traçado pelas linhagens dos estúdios e pelo olhar dos estudos de anime.", de: "Von Astro Boy 1963 bis heute — ein Atlas des japanischen Anime und seiner Titelsongs, nachgezeichnet durch Studio-Genealogien und den Blick der Anime-Studien.", it: "Da Astro Boy del 1963 a oggi: un atlante dell'anime giapponese e delle sue sigle, tracciato attraverso le genealogie degli studi e lo sguardo degli studi sull'animazione." },
+  counts: { ja: "作品 {w} 本 ／ 主題歌 {s} 曲", en: "{w} works / {s} songs", ko: "작품 {w}편 / 주제가 {s}곡", es: "{w} obras / {s} canciones", fr: "{w} œuvres / {s} chansons", zh: "作品 {w} 部 / 主题曲 {s} 首", zht: "作品 {w} 部 / 主題曲 {s} 首", pt: "{w} obras / {s} canções", de: "{w} Werke / {s} Songs", it: "{w} opere / {s} brani" },
+  tabToday: { ja: "今日", en: "Today", ko: "오늘", es: "Hoy", fr: "Aujourd'hui", zh: "今日", zht: "今日", pt: "Hoje", de: "Heute", it: "Oggi" },
+  tabRiver: { ja: "時代の川", en: "River of Eras", ko: "시대의 강", es: "Río de eras", fr: "Rivière des ères", zh: "时代之河", zht: "時代之河", pt: "Rio das eras", de: "Fluss der Epochen", it: "Fiume delle ere" },
+  tabWorks: { ja: "作品", en: "Works", ko: "작품", es: "Obras", fr: "Œuvres", zh: "作品", zht: "作品", pt: "Obras", de: "Werke", it: "Opere" },
+  tabSongs: { ja: "主題歌", en: "Songs", ko: "주제가", es: "Canciones", fr: "Chansons", zh: "主题曲", zht: "主題曲", pt: "Canções", de: "Songs", it: "Brani" },
+  tabLineage: { ja: "系譜", en: "Lineage", ko: "계보", es: "Linaje", fr: "Lignée", zh: "谱系", zht: "譜系", pt: "Linhagem", de: "Genealogie", it: "Genealogia" },
+  tabLenses: { ja: "アニメ学", en: "Anime Studies", ko: "애니메이션학", es: "Estudios de anime", fr: "Études d'animation", zh: "动画学", zht: "動畫學", pt: "Estudos de anime", de: "Anime-Studien", it: "Studi sull'animazione" },
+  todayAnime: { ja: "今日のアニメ", en: "Today's Anime", ko: "오늘의 애니메이션", es: "El anime de hoy", fr: "L'anime du jour", zh: "今日动画", zht: "今日動畫", pt: "O anime de hoje", de: "Der Anime des Tages", it: "L'anime di oggi" },
+  todayStudy: { ja: "今日のアニメ学", en: "Today's Anime Studies", ko: "오늘의 애니메이션학", es: "Estudios de anime de hoy", fr: "Les études d'animation du jour", zh: "今日动画学", zht: "今日動畫學", pt: "Estudos de anime de hoje", de: "Anime-Studien des Tages", it: "Studi sull'animazione di oggi" },
+  riverH: { ja: "時代の川 — アニメ史", en: "River of Eras — A History of Anime", ko: "시대의 강 — 애니메이션의 역사", es: "Río de eras — Historia del anime", fr: "Rivière des ères — Histoire de l'anime", zh: "时代之河 — 动画史", zht: "時代之河 — 動畫史", pt: "Rio das eras — História do anime", de: "Fluss der Epochen — Geschichte des Anime", it: "Fiume delle ere — Storia dell'anime" },
+  riverLede: { ja: "1963年のテレビアニメ開始から、セル画の時代、デジタルの時代、世界同時配信の時代へ。作品の位置が、そのまま歴史の転換点を示す。", en: "From the start of TV anime in 1963, through the cel era and the digital era, to worldwide simultaneous streaming — each work's position marks a turning point.", ko: "1963년 TV 애니메이션의 시작부터 셀화의 시대, 디지털의 시대, 전 세계 동시 배포의 시대까지. 작품의 위치가 그대로 역사의 전환점을 보여준다.", es: "Desde el inicio del anime televisivo en 1963, pasando por la era del celuloide y la era digital, hasta la distribución mundial simultánea: la posición de cada obra marca un punto de inflexión.", fr: "Du début de l'anime télévisé en 1963, à l'ère du celluloïd puis du numérique, jusqu'à la diffusion mondiale simultanée : la position de chaque œuvre marque un tournant.", zh: "从1963年电视动画的开端，经由赛璐珞时代、数字时代，直到全球同步播出的时代。每部作品的位置，本身就是历史的转折点。", zht: "從1963年電視動畫的開端，經由賽璐珞時代、數位時代，直到全球同步播出的時代。每部作品的位置，本身就是歷史的轉折點。", pt: "Do início do anime de TV em 1963, passando pela era do celuloide e pela era digital, até a distribuição mundial simultânea: a posição de cada obra marca um ponto de virada.", de: "Vom Beginn des TV-Anime 1963 über die Cel-Ära und die digitale Ära bis zum weltweiten Simultan-Streaming — die Position jedes Werks markiert einen Wendepunkt.", it: "Dall'inizio dell'anime TV nel 1963, attraverso l'era del cel e l'era digitale, fino alla distribuzione mondiale simultanea: la posizione di ogni opera segna una svolta." },
+  worksH: { ja: "作品の壁", en: "The Works Wall", ko: "작품의 벽", es: "El muro de obras", fr: "Le mur des œuvres", zh: "作品墙", zht: "作品牆", pt: "A parede de obras", de: "Die Werkewand", it: "Il muro delle opere" },
+  worksLede: { ja: "ポスターをタップすると詳細が開く。すべての作品に、その作品固有の「アニメ学の視点」が付いている。", en: "Tap a poster for details. Every work carries its own Anime Studies viewpoint.", ko: "포스터를 누르면 상세가 열린다. 모든 작품에는 그 작품 고유의 『애니메이션학의 시점』이 붙어 있다.", es: "Toca un póster para ver el detalle. Cada obra lleva su propio punto de vista de los Estudios de anime.", fr: "Touchez une affiche pour le détail. Chaque œuvre porte son propre point de vue des Études d'animation.", zh: "点击海报查看详情。每部作品都附有其专属的《动画学的视角》。", zht: "點擊海報查看詳情。每部作品都附有其專屬的《動畫學的視角》。", pt: "Toque num pôster para ver os detalhes. Cada obra traz seu próprio ponto de vista dos Estudos de Anime.", de: "Tippen Sie auf ein Poster für Details. Jedes Werk trägt seinen eigenen Blickwinkel der Anime-Studien.", it: "Tocca un poster per i dettagli. Ogni opera porta il suo punto di vista degli Studi sull'animazione." },
+  songsH: { ja: "主題歌の棚", en: "The Song Shelf", ko: "주제가 선반", es: "La estantería de canciones", fr: "L'étagère des chansons", zh: "主题曲架", zht: "主題曲架", pt: "A prateleira de canções", de: "Das Song-Regal", it: "Lo scaffale dei brani" },
+  songsLede: { ja: "OP・ED・挿入歌・劇伴。曲をタップすると、楽曲固有の視点（音楽学／アニソン史）が開く。画像は対応する作品のポスター。", en: "Openings, endings, insert songs and scores. Tap a song for its own viewpoint from musicology and anison history. Images are the posters of the corresponding works.", ko: "OP·ED·삽입곡·극반. 곡을 누르면 음악학/애니송사의 시점이 열린다. 이미지는 대응하는 작품의 포스터.", es: "Aperturas, cierres, canciones insertas y bandas sonoras. Toca una canción para ver su punto de vista desde la musicología y la historia del anison. Las imágenes son los pósteres de las obras correspondientes.", fr: "Génériques, chansons insérées et musiques de fond. Touchez un titre pour son point de vue issu de la musicologie et de l'histoire de l'anison. Les images sont les affiches des œuvres correspondantes.", zh: "片头曲、片尾曲、插曲与配乐。点击歌曲可查看其专属的音乐学/动画歌曲史视角。图片为对应作品的海报。", zht: "片頭曲、片尾曲、插曲與配樂。點擊歌曲可查看其專屬的音樂學/動畫歌曲史視角。圖片為對應作品的海報。", pt: "Aberturas, encerramentos, canções inseridas e trilhas. Toque numa canção para ver seu ponto de vista da musicologia e da história do anison. As imagens são os pôsteres das obras correspondentes.", de: "Vorspanne, Abspanne, Insert-Songs und Scores. Tippen Sie auf einen Song für seinen eigenen Blickwinkel aus Musikwissenschaft und Anison-Geschichte. Die Bilder sind die Poster der zugehörigen Werke.", it: "Sigle di apertura e chiusura, canzoni inserite e colonne sonore. Tocca un brano per il suo punto di vista dalla musicologia e dalla storia dell'anison. Le immagini sono i poster delle opere corrispondenti." },
+  linH: { ja: "スタジオと人の系譜", en: "Lineage of Studios and People", ko: "스튜디오와 사람의 계보", es: "Linaje de estudios y personas", fr: "Lignée des studios et des personnes", zh: "工作室与人的谱系", zht: "工作室與人的譜系", pt: "Linhagem de estúdios e pessoas", de: "Genealogie der Studios und Menschen", it: "Genealogia di studi e persone" },
+  linLede: { ja: "名前をタップすると、その家系（影響の上流と下流）だけが光る。線は、師弟・移籍・設立など根拠のある関係だけに引いてある。", en: "Tap a name and only its family — upstream and downstream — lights up. Lines are drawn only where a documented relationship exists: mentorship, a move, a founding.", ko: "이름을 누르면 그 가계(영향의 상류와 하류)만 빛난다. 선은 사제·이적·설립 등 근거 있는 관계에만 그어져 있다.", es: "Toca un nombre y solo su familia — aguas arriba y aguas abajo — se ilumina. Las líneas se trazan solo donde existe una relación documentada: mentoría, traslado, fundación.", fr: "Touchez un nom et seule sa famille — en amont et en aval — s'illumine. Les lignes ne sont tracées que là où une relation documentée existe : mentorat, transfert, fondation.", zh: "点击名字，只有其家族（影响的上游与下游）会亮起。连线只画在有依据的关系上：师徒、转会、创立。", zht: "點擊名字，只有其家族（影響的上游與下游）會亮起。連線只畫在有依據的關係上：師徒、轉投、創立。", pt: "Toque num nome e apenas sua família — a montante e a jusante — se acende. As linhas só são traçadas onde existe uma relação documentada: mentoria, transferência, fundação.", de: "Tippen Sie auf einen Namen, und nur seine Familie — stromauf und stromab — leuchtet auf. Linien werden nur gezogen, wo eine belegte Beziehung besteht: Mentorschaft, Wechsel, Gründung.", it: "Tocca un nome e solo la sua famiglia — a monte e a valle — si illumina. Le linee sono tracciate solo dove esiste una relazione documentata: mentore, trasferimento, fondazione." },
+  lensH: { ja: "アニメ学の視点", en: "Anime Studies Viewpoints", ko: "애니메이션학의 시점", es: "Puntos de vista de los Estudios de anime", fr: "Points de vue des Études d'animation", zh: "动画学的视角", zht: "動畫學的視角", pt: "Pontos de vista dos Estudos de Anime", de: "Blickwinkel der Anime-Studien", it: "Punti di vista degli Studi sull'animazione" },
+  lensLede: { ja: "作画、演出、音楽、声優、制作体制、技術史——アニメを読み解く切り口の棚。タップで開く。", en: "Drawing, direction, music, voice acting, production systems, technical history — a shelf of lenses for reading anime. Tap to open.", ko: "작화, 연출, 음악, 성우, 제작 체제, 기술사 — 애니메이션을 읽는 관점의 선반. 눌러서 연다.", es: "Dibujo, dirección, música, actuación de voz, sistemas de producción, historia técnica: una estantería de lentes para leer el anime. Toca para abrir.", fr: "Dessin, mise en scène, musique, doublage, systèmes de production, histoire technique : une étagère de lentilles pour lire l'anime. Touchez pour ouvrir.", zh: "作画、演出、音乐、声优、制作体制、技术史——解读动画的视角之架。点击展开。", zht: "作畫、演出、音樂、聲優、製作體制、技術史——解讀動畫的視角之架。點擊展開。", pt: "Desenho, direção, música, dublagem, sistemas de produção, história técnica — uma prateleira de lentes para ler anime. Toque para abrir.", de: "Zeichnung, Regie, Musik, Synchronisation, Produktionssysteme, Technikgeschichte — ein Regal mit Blickwinkeln zum Lesen von Anime. Tippen zum Öffnen.", it: "Disegno, regia, musica, doppiaggio, sistemi di produzione, storia tecnica: uno scaffale di lenti per leggere l'anime. Tocca per aprire." },
+  fAll: { ja: "すべて", en: "All", ko: "전체", es: "Todo", fr: "Tout", zh: "全部", zht: "全部", pt: "Tudo", de: "Alle", it: "Tutto" },
+  lYear: { ja: "年", en: "Year", ko: "연도", es: "Año", fr: "Année", zh: "年份", zht: "年份", pt: "Ano", de: "Jahr", it: "Anno" },
+  lType: { ja: "種別", en: "Type", ko: "종류", es: "Tipo", fr: "Type", zh: "类型", zht: "類型", pt: "Tipo", de: "Typ", it: "Tipo" },
+  tv: { ja: "TVアニメ", en: "TV anime", ko: "TV 애니메이션", es: "Anime de TV", fr: "Anime TV", zh: "电视动画", zht: "電視動畫", pt: "Anime de TV", de: "TV-Anime", it: "Anime TV" },
+  movie: { ja: "映画", en: "Film", ko: "영화", es: "Película", fr: "Film", zh: "电影", zht: "電影", pt: "Filme", de: "Film", it: "Film" },
+  lGenre: { ja: "ジャンル", en: "Genres", ko: "장르", es: "Géneros", fr: "Genres", zh: "类型", zht: "類型", pt: "Gêneros", de: "Genres", it: "Generi" },
+  lStudio: { ja: "制作", en: "Studio", ko: "제작", es: "Estudio", fr: "Studio", zh: "制作", zht: "製作", pt: "Estúdio", de: "Studio", it: "Studio" },
+  lDirector: { ja: "監督", en: "Director", ko: "감독", es: "Dirección", fr: "Réalisation", zh: "导演", zht: "導演", pt: "Direção", de: "Regie", it: "Regia" },
+  lCast: { ja: "声優", en: "Voices", ko: "성우", es: "Voces", fr: "Voix", zh: "声优", zht: "聲優", pt: "Vozes", de: "Stimmen", it: "Voci" },
+  lOverview: { ja: "あらすじ", en: "Overview", ko: "줄거리", es: "Sinopsis", fr: "Synopsis", zh: "剧情简介", zht: "劇情簡介", pt: "Sinopse", de: "Überblick", it: "Trama" },
+  lView: { ja: "アニメ学の視点", en: "Anime Studies Viewpoint", ko: "애니메이션학의 시점", es: "Punto de vista de los Estudios de anime", fr: "Point de vue des Études d'animation", zh: "动画学的视角", zht: "動畫學的視角", pt: "Ponto de vista dos Estudos de Anime", de: "Blickwinkel der Anime-Studien", it: "Punto di vista degli Studi sull'animazione" },
+  lSongView: { ja: "楽曲の視点 — 音楽学／アニソン史", en: "Song Viewpoint — Musicology / Anison History", ko: "악곡의 시점 — 음악학/애니송사", es: "Punto de vista del tema — Musicología / Historia del anison", fr: "Point de vue du morceau — Musicologie / Histoire de l'anison", zh: "乐曲的视角 — 音乐学/动画歌曲史", zht: "樂曲的視角 — 音樂學/動畫歌曲史", pt: "Ponto de vista da canção — Musicologia / História do anison", de: "Blickwinkel zum Song — Musikwissenschaft / Anison-Geschichte", it: "Punto di vista del brano — Musicologia / Storia dell'anison" },
+  lArtist: { ja: "歌手", en: "Artist", ko: "가수", es: "Artista", fr: "Artiste", zh: "歌手", zht: "歌手", pt: "Artista", de: "Künstler", it: "Artista" },
+  lWork: { ja: "作品", en: "Work", ko: "작품", es: "Obra", fr: "Œuvre", zh: "作品", zht: "作品", pt: "Obra", de: "Werk", it: "Opera" },
+  lComposer: { ja: "作曲", en: "Composer", ko: "작곡", es: "Composición", fr: "Composition", zh: "作曲", zht: "作曲", pt: "Composição", de: "Komposition", it: "Composizione" },
+  lNote: { ja: "記録", en: "Record", ko: "기록", es: "Registro", fr: "Note", zh: "记录", zht: "記錄", pt: "Registro", de: "Vermerk", it: "Nota" },
+  kOP: { ja: "オープニング", en: "Opening", ko: "오프닝", es: "Apertura", fr: "Générique d'ouverture", zh: "片头曲", zht: "片頭曲", pt: "Abertura", de: "Vorspann", it: "Sigla di apertura" },
+  kED: { ja: "エンディング", en: "Ending", ko: "엔딩", es: "Cierre", fr: "Générique de fin", zh: "片尾曲", zht: "片尾曲", pt: "Encerramento", de: "Abspann", it: "Sigla di chiusura" },
+  kINS: { ja: "挿入歌", en: "Insert song", ko: "삽입곡", es: "Canción inserta", fr: "Chanson insérée", zh: "插曲", zht: "插曲", pt: "Canção inserida", de: "Insert-Song", it: "Canzone inserita" },
+  kTHEME: { ja: "主題歌", en: "Theme song", ko: "주제가", es: "Tema principal", fr: "Chanson thème", zh: "主题歌", zht: "主題歌", pt: "Tema principal", de: "Titelsong", it: "Tema principale" },
+  kBGM: { ja: "劇伴", en: "Score", ko: "극반", es: "Banda sonora", fr: "Musique de fond", zh: "配乐", zht: "配樂", pt: "Trilha", de: "Score", it: "Colonna sonora" },
+  report: { ja: "報告・リクエスト", en: "Report / Request", ko: "보고·요청", es: "Informe / Solicitud", fr: "Signalement / Demande", zh: "报告·请求", zht: "報告·請求", pt: "Relato / Pedido", de: "Meldung / Wunsch", it: "Segnalazione / Richiesta" },
+  tmdb: { ja: "この図鑑は TMDB API のデータを使っています。TMDB の公認・認証を受けたものではありません。ポスター画像 © 各権利者", en: "This atlas uses data from the TMDB API; it is not endorsed or certified by TMDB. Poster images © their respective owners.", ko: "이 도감은 TMDB API의 데이터를 사용합니다. TMDB의 공인·인증을 받은 것은 아닙니다. 포스터 이미지 © 각 권리자", es: "Este atlas usa datos de la API de TMDB; no está respaldado ni certificado por TMDB. Imágenes de pósteres © sus respectivos titulares.", fr: "Cet atlas utilise les données de l'API TMDB ; il n'est ni approuvé ni certifié par TMDB. Affiches © leurs ayants droit respectifs.", zh: "本图鉴使用 TMDB API 的数据；未经 TMDB 认可或认证。海报图片 © 各权利方", zht: "本圖鑑使用 TMDB API 的數據；未經 TMDB 認可或認證。海報圖片 © 各權利方", pt: "Este atlas usa dados da API do TMDB; não é endossado nem certificado pelo TMDB. Imagens dos pôsteres © seus respectivos titulares.", de: "Dieser Atlas nutzt Daten der TMDB-API; er wird von TMDB weder unterstützt noch zertifiziert. Poster © die jeweiligen Rechteinhaber.", it: "Questo atlante usa dati dell'API TMDB; non è approvato né certificato da TMDB. Immagini dei poster © i rispettivi titolari." }
+};
+const GENRES = {
+  "Animation": { ja: "アニメーション", en: "Animation", ko: "애니메이션", es: "Animación", fr: "Animation", zh: "动画", zht: "動畫", pt: "Animação", de: "Animation", it: "Animazione" },
+  "Action & Adventure": { ja: "アクション・冒険", en: "Action & Adventure", ko: "액션·모험", es: "Acción y aventura", fr: "Action et aventure", zh: "动作冒险", zht: "動作冒險", pt: "Ação e aventura", de: "Action & Abenteuer", it: "Azione e avventura" },
+  "Sci-Fi & Fantasy": { ja: "SF・ファンタジー", en: "Sci-Fi & Fantasy", ko: "SF·판타지", es: "Ciencia ficción y fantasía", fr: "Science-fiction et fantastique", zh: "科幻奇幻", zht: "科幻奇幻", pt: "Ficção científica e fantasia", de: "Sci-Fi & Fantasy", it: "Fantascienza e fantasy" },
+  "Drama": { ja: "ドラマ", en: "Drama", ko: "드라마", es: "Drama", fr: "Drame", zh: "剧情", zht: "劇情", pt: "Drama", de: "Drama", it: "Drammatico" },
+  "Comedy": { ja: "コメディ", en: "Comedy", ko: "코미디", es: "Comedia", fr: "Comédie", zh: "喜剧", zht: "喜劇", pt: "Comédia", de: "Komödie", it: "Commedia" },
+  "Kids": { ja: "キッズ", en: "Kids", ko: "키즈", es: "Infantil", fr: "Enfants", zh: "儿童", zht: "兒童", pt: "Infantil", de: "Kinder", it: "Bambini" },
+  "Family": { ja: "ファミリー", en: "Family", ko: "가족", es: "Familiar", fr: "Familial", zh: "家庭", zht: "家庭", pt: "Família", de: "Familie", it: "Famiglia" },
+  "Action": { ja: "アクション", en: "Action", ko: "액션", es: "Acción", fr: "Action", zh: "动作", zht: "動作", pt: "Ação", de: "Action", it: "Azione" },
+  "Adventure": { ja: "冒険", en: "Adventure", ko: "모험", es: "Aventura", fr: "Aventure", zh: "冒险", zht: "冒險", pt: "Aventura", de: "Abenteuer", it: "Avventura" },
+  "Science Fiction": { ja: "SF", en: "Science Fiction", ko: "SF", es: "Ciencia ficción", fr: "Science-fiction", zh: "科幻", zht: "科幻", pt: "Ficção científica", de: "Science-Fiction", it: "Fantascienza" },
+  "Fantasy": { ja: "ファンタジー", en: "Fantasy", ko: "판타지", es: "Fantasía", fr: "Fantastique", zh: "奇幻", zht: "奇幻", pt: "Fantasia", de: "Fantasy", it: "Fantasy" },
+  "War": { ja: "戦争", en: "War", ko: "전쟁", es: "Bélica", fr: "Guerre", zh: "战争", zht: "戰爭", pt: "Guerra", de: "Krieg", it: "Guerra" },
+  "Romance": { ja: "ロマンス", en: "Romance", ko: "로맨스", es: "Romance", fr: "Romance", zh: "爱情", zht: "愛情", pt: "Romance", de: "Liebe", it: "Romantico" },
+  "Mystery": { ja: "ミステリー", en: "Mystery", ko: "미스터리", es: "Misterio", fr: "Mystère", zh: "悬疑", zht: "懸疑", pt: "Mistério", de: "Mystery", it: "Mistero" },
+  "Horror": { ja: "ホラー", en: "Horror", ko: "호러", es: "Terror", fr: "Horreur", zh: "恐怖", zht: "恐怖", pt: "Terror", de: "Horror", it: "Horror" },
+  "History": { ja: "歴史", en: "History", ko: "역사", es: "Historia", fr: "Histoire", zh: "历史", zht: "歷史", pt: "História", de: "Geschichte", it: "Storia" }
+};
+const T = k => (I18N[k] && (I18N[k][LANG] || I18N[k].en || I18N[k].ja)) || k;
+const L = (o, f) => { if (!o) return ""; if (LANG === "ja") return o[f] || o[f + "En"] || ""; return o[f + cap(LANG)] || o[f + "En"] || o[f] || ""; };
+const LT = (o) => { if (!o) return ""; return o[LANG] || o.en || o.ja || ""; };
+function cap(l) { return l === "zht" ? "Zht" : l.charAt(0).toUpperCase() + l.slice(1); }
+const workTitle = w => LT(w.title);
+const workOverview = w => LT(w.overview);
+const workView = w => LT(w.view);
+
+const ERAS = ["1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"];
+let curTab = "today", workFilter = "all", songFilter = "all", litNode = null;
+
+function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return ((s % n) + n) % n; }
+
+function render() {
+  document.documentElement.lang = LANG;
+  $("#lang-cur").textContent = LANG_NAMES[LANG];
+  $("#sig").innerHTML = esc(T("sig")).replace("手から手へ", '<span class="hl">手から手へ</span>');
+  if (LANG !== "ja") $("#sig").textContent = T("sig");
+  $("#sub").textContent = T("sub");
+  $("#counts").textContent = T("counts").replace("{w}", W.length).replace("{s}", S.length);
+  const tabs = [["today", "tabToday"], ["river", "tabRiver"], ["works", "tabWorks"], ["songs", "tabSongs"], ["lineage", "tabLineage"], ["lenses", "tabLenses"]];
+  $("#tabs").innerHTML = tabs.map(([k, lk]) => `<button data-tab="${k}" class="${curTab === k ? "on" : ""}">${esc(T(lk))}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); });
+  document.querySelectorAll("section.view").forEach(v => v.classList.toggle("on", v.id === "view-" + curTab));
+  renderToday(); renderRiver(); renderWorks(); renderSongs(); renderLineage(); renderLenses();
+  $("#studio-rpt-foot").innerHTML = `<a href="https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform?usp=pp_url&entry.1596403552=${encodeURIComponent("anime | page | ANIME — アニメ図鑑")}" target="_blank" rel="noopener">${esc(T("report"))}</a>`;
+  $("#tmdb-note").textContent = T("tmdb");
+}
+
+function renderToday() {
+  $("#today-anime-hd").textContent = T("todayAnime");
+  $("#today-study-hd").textContent = T("todayStudy");
+  if (W.length) {
+    const w = W[dayIndex(W.length)];
+    $("#today-anime").innerHTML = `<div class="today-flex"><img src="${esc(w.img)}" alt=""><div><div class="tt">${esc(workTitle(w))}</div><div class="meta">${w.year} · ${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}${w.studio ? " · " + esc(w.studio) : ""}</div><p class="vp">${esc(workView(w))}</p></div></div>`;
+    $("#today-anime").querySelector("img").onclick = () => openWork(w.id);
+    $("#today-anime").querySelector(".tt").style.cursor = "pointer";
+    $("#today-anime").querySelector(".tt").onclick = () => openWork(w.id);
+  }
+  if (ST.lenses.length) {
+    const l = ST.lenses[dayIndex(ST.lenses.length)];
+    $("#today-study").innerHTML = `<div class="lens-body"><div class="lt">${esc(LT(l.title))}</div><p>${esc(LT(l.body))}</p></div>`;
+  }
+}
+
+function wcard(w) {
+  return `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}<span class="tag ${w.mediaType}">${esc(T(w.mediaType === "movie" ? "movie" : "tv"))}</span></span></button>`;
+}
+
+function renderRiver() {
+  $("#river-h").textContent = T("riverH");
+  $("#river-lede").textContent = T("riverLede");
+  $("#river").innerHTML = ERAS.map(e => {
+    const items = W.filter(w => w.era === e).sort((a, b) => a.year - b.year);
+    if (!items.length) return "";
+    const era = (ST.eras || []).find(x => x.key === e);
+    return `<div class="era"><div class="era-hd"><span class="yr">${e.replace("s", "")}s</span><span class="air">${esc(era ? LT(era.air) : "")}</span></div><div class="river-row">${items.map(wcard).join("")}</div></div>`;
+  }).join("");
+  bindCards($("#river"));
+}
+
+function renderWorks() {
+  $("#works-h").textContent = T("worksH");
+  $("#works-lede").textContent = T("worksLede");
+  const eras = ["all", ...ERAS];
+  $("#work-filters").innerHTML = eras.map(e => `<button data-f="${e}" class="${workFilter === e ? "on" : ""}">${e === "all" ? esc(T("fAll")) : e}</button>`).join("");
+  document.querySelectorAll("#work-filters button").forEach(b => b.onclick = () => { workFilter = b.dataset.f; renderWorks(); });
+  const items = W.filter(w => workFilter === "all" || w.era === workFilter).sort((a, b) => a.year - b.year);
+  $("#wall").innerHTML = items.map(wcard).join("");
+  bindCards($("#wall"));
+}
+
+function renderSongs() {
+  $("#songs-h").textContent = T("songsH");
+  $("#songs-lede").textContent = T("songsLede");
+  const kinds = ["all", "OP", "ED", "INS", "THEME", "BGM"];
+  $("#song-filters").innerHTML = kinds.map(k => `<button data-f="${k}" class="${songFilter === k ? "on" : ""}">${k === "all" ? esc(T("fAll")) : esc(T("k" + k))}</button>`).join("");
+  document.querySelectorAll("#song-filters button").forEach(b => b.onclick = () => { songFilter = b.dataset.f; renderSongs(); });
+  const items = S.filter(s => songFilter === "all" || s.kind === songFilter);
+  $("#song-list").innerHTML = items.map(s => `<button class="srow" data-sid="${s.id}"><img loading="lazy" src="${esc(s.img)}" alt=""><span><span class="st">${esc(s.title)}</span><br><span class="sa">${esc(s.artist)} — ${esc(s.workId && WBID[s.workId] ? LT(WBID[s.workId].title) : s.workTitle)}（${s.workYear}）</span></span><span class="sk">${esc(T("k" + s.kind))}</span></button>`).join("");
+  document.querySelectorAll("#song-list .srow").forEach(b => b.onclick = () => openSong(b.dataset.sid));
+}
+
+function renderLineage() {
+  $("#lin-h").textContent = T("linH");
+  $("#lin-lede").textContent = T("linLede");
+  const { nodes, edges } = ST.lineage;
+  const fam = new Set();
+  if (litNode) {
+    fam.add(litNode);
+    edges.forEach(e => { if (e.from === litNode) fam.add(e.to); if (e.to === litNode) fam.add(e.from); });
+  }
+  $("#lin-nodes").innerHTML = nodes.map(n => `<button class="lin-node ${litNode && fam.has(n.id) ? "lit" : ""}" data-nid="${n.id}">${esc(LT(n.name))}<small>${esc(LT(n.sub))}</small></button>`).join("");
+  document.querySelectorAll("#lin-nodes .lin-node").forEach(b => b.onclick = () => { litNode = litNode === b.dataset.nid ? null : b.dataset.nid; renderLineage(); });
+  const nm = id => { const n = nodes.find(x => x.id === id); return n ? LT(n.name) : id; };
+  $("#lin-edges").innerHTML = edges.map(e => `<div class="lin-edge ${litNode && (e.from === litNode || e.to === litNode) ? "lit" : ""}"><b>${esc(nm(e.from))}</b> → <b>${esc(nm(e.to))}</b> — ${esc(LT(e.label))}</div>`).join("");
+}
+
+function renderLenses() {
+  $("#lens-h").textContent = T("lensH");
+  $("#lens-lede").textContent = T("lensLede");
+  $("#lens-list").innerHTML = ST.lenses.map((l, i) => `<div class="lens-card" data-lid="${l.id}"><button><span class="no">LENS ${String(i + 1).padStart(2, "0")}</span><span class="lt2">${esc(LT(l.title))}</span><span class="chev">▾</span></button><div class="lb">${esc(LT(l.body))}</div></div>`).join("");
+  document.querySelectorAll("#lens-list .lens-card>button").forEach(b => b.onclick = () => b.parentElement.classList.toggle("open"));
+}
+
+function bindCards(root) { root.querySelectorAll(".wcard").forEach(b => b.onclick = () => openWork(b.dataset.wid)); }
+
+function row(k, v) { return v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : ""; }
+function openWork(id) {
+  const w = W.find(x => x.id === id); if (!w) return;
+  const genres = (w.genres || []).map(g => (GENRES[g] && LT(GENRES[g])) || g).join(" / ");
+  $("#modal-body").innerHTML = `
+    <div class="m-flex"><img src="${esc(w.img)}" alt=""><div>
+      <div class="mt">${esc(workTitle(w))}</div>
+      <div class="mo">${esc(w.originalTitle || "")}</div>
+      <dl class="m-rows">
+        ${row(T("lYear"), String(w.year))}${row(T("lType"), T(w.mediaType === "movie" ? "movie" : "tv"))}
+        ${row(T("lGenre"), genres)}${row(T("lStudio"), w.studio)}${row(T("lDirector"), w.director)}
+        ${row(T("lCast"), (w.cast || []).join("、"))}
+      </dl>
+    </div></div>
+    ${workOverview(w) ? `<div class="m-sec"><h3>${esc(T("lOverview"))}</h3><p>${esc(workOverview(w))}</p></div>` : ""}
+    <div class="m-sec view-sec"><h3>${esc(T("lView"))}</h3><p>${esc(workView(w))}</p></div>`;
+  showModal();
+}
+function openSong(id) {
+  const s = S.find(x => x.id === id); if (!s) return;
+  $("#modal-body").innerHTML = `
+    <div class="m-flex"><img src="${esc(s.img)}" alt=""><div>
+      <div class="mt">${esc(s.title)}</div>
+      <div class="mo">${esc(s.artist)}</div>
+      <dl class="m-rows">
+        ${row(T("lWork"), (s.workId && WBID[s.workId] ? LT(WBID[s.workId].title) : s.workTitle) + "（" + s.workYear + "）")}${row(T("lType"), T("k" + s.kind))}
+        ${row(T("lYear"), String(s.year || ""))}${row(T("lComposer"), s.composer)}
+      </dl>
+    </div></div>
+    ${LT(s.note) ? `<div class="m-sec"><h3>${esc(T("lNote"))}</h3><p>${esc(LT(s.note))}</p></div>` : ""}
+    <div class="m-sec view-sec"><h3>${esc(T("lSongView"))}</h3><p>${esc(LT(s.view))}</p></div>`;
+  showModal();
+}
+function showModal() { $("#modal").classList.add("open"); $("#modal").setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
+function hideModal() { $("#modal").classList.remove("open"); $("#modal").setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+$("#modal-x").onclick = hideModal;
+$("#modal-scrim").onclick = hideModal;
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideModal(); });
+
+/* language menu */
+const menu = $("#lang-menu");
+menu.innerHTML = LANGS.map(l => `<button data-l="${l}" class="${l === LANG ? "on" : ""}">${LANG_NAMES[l]}</button>`).join("");
+$("#lang-btn").onclick = e => { e.stopPropagation(); menu.classList.toggle("open"); };
+document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.classList.remove("open"); });
+menu.querySelectorAll("button").forEach(b => b.onclick = () => { LANG = b.dataset.l; localStorage.setItem("studio-lang", LANG); menu.classList.remove("open"); render(); });
+
+render();

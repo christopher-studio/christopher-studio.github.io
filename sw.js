@@ -47,10 +47,15 @@
    cannot message the worker. The percent is count-based by design;
    byte counts are not tracked.
 
+   ANIME room (v4, 2026-12-22): the anime atlas joined the precache
+   inventory (6 URLs, 2,004,605 bytes measured on the bundle files),
+   bringing the list to 108 URLs / approx. 75.58 MB. No other change
+   to the list or the policy.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
-var VERSION = "v3";
+var VERSION = "v4";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
 var XDOM_LIMIT = 400;
@@ -156,11 +161,19 @@ function staleWhileRevalidate(ev, req, cacheName, trim) {
 
 /* ---- Room precache (v2, progress reporting added in v3) --------------
    PRECACHE_URLS is the full inventory of every room's page + data
-   files, measured on the live origin on 2026-12-22 (102 URLs,
-   73.58 MB — each entry GET-verified 200; see the lane record).
+   files, measured on the live origin on 2026-12-22 (108 URLs,
+   approx. 75.58 MB — the original 102 entries GET-verified 200;
+   the 6 ANIME entries added in v4 measured on the publish bundle,
+   2,004,605 bytes; see the lane record).
    Images are deliberately absent: they keep arriving visit-driven
    through the SWR path, exactly as before. */
 var PRECACHE_URLS = [
+  "/anime/",
+  "/anime/app.js",
+  "/anime/data.js",
+  "/anime/manifest.webmanifest",
+  "/anime/songs-data.js",
+  "/anime/study-data.js",
   "/brain/",
   "/brain/assets/brain-data.js",
   "/brain/assets/brain-features.js",
@@ -264,9 +277,9 @@ var PRECACHE_URLS = [
   "/tobacco/data.js",
   "/tobacco/manifest.webmanifest"
 ];
-var PRECACHE_STATE = "/__studio-precache-state-v3.json";
-var PRECACHE_DONE = "/__studio-precache-done-v3";
-var PRECACHE_PROGRESS = "/__studio-precache-progress-v3.json";
+var PRECACHE_STATE = "/__studio-precache-state-v4.json";
+var PRECACHE_DONE = "/__studio-precache-done-v4";
+var PRECACHE_PROGRESS = "/__studio-precache-progress-v4.json";
 var PRECACHE_CHUNK = 6;
 var PRECACHE_BUDGET_MS = 20000;
 var PRECACHE_MAX_ATTEMPTS = 3;
