@@ -28,7 +28,7 @@ self.addEventListener("install", function (ev) {
 self.addEventListener("activate", function (ev) {
   ev.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) { return k === CACHE ? null : caches.delete(k); }));
+      return Promise.all(keys.map(function (k) { return (k.indexOf("arcade-pwa-") === 0 && k !== CACHE) ? caches.delete(k) : null; }));
     }).then(function () { return self.clients.claim(); })
   );
 });

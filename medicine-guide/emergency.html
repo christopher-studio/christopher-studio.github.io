@@ -59,5 +59,8 @@ else {
   mc.innerHTML = ""; mc.appendChild(tmp);
 }
 </script>
+
+<script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>

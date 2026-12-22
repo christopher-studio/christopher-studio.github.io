@@ -2074,5 +2074,8 @@ function lens2Text(p, kind){ if(!p || !window.__PHOTO_LENS2__) return null; var 
 function lens2Label(kind){ var lang = window.__PW_BOOT__ || "en"; return L2_LABELS[kind][lang] || L2_LABELS[kind].en; }
 function renderLBLens2(p){ var host = document.getElementById("lbLens2"); if(!host) return; host.innerHTML = ""; ["subject", "around"].forEach(function(kind){ var t = lens2Text(p, kind); if(!t) return; var block = document.createElement("div"); block.className = "l2-block"; var head = document.createElement("button"); head.type = "button"; head.className = "l2-head"; head.textContent = lens2Label(kind); head.setAttribute("aria-expanded", "false"); var body = document.createElement("div"); body.className = "l2-body"; body.textContent = t; head.addEventListener("click", function(ev){ ev.stopPropagation(); var open = block.classList.toggle("open"); head.setAttribute("aria-expanded", open ? "true" : "false"); }); block.appendChild(head); block.appendChild(body); host.appendChild(block); }); }
 </script>
+
+<script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
 </html>
