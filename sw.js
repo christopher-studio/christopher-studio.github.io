@@ -37,10 +37,20 @@
    its own shell at its own install and keeps its own freshness
    contract — it stays visit-driven by design.
 
+   Progress reporting (v3, owner decision 2026-12-22): the HOW TO
+   panel's offline gauge asks this worker for the real saving state.
+   A "studio-progress-query" message is answered with a fresh count
+   of PRECACHE_URLS against the CORE cache on this device (plus the
+   completion flag), so the number is the state right now — after a
+   reopen, and offline too. The same snapshot is also written into
+   the cache after every round (PRECACHE_PROGRESS) for readers that
+   cannot message the worker. The percent is count-based by design;
+   byte counts are not tracked.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
-var VERSION = "v2";
+var VERSION = "v3";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
 var XDOM_LIMIT = 400;
@@ -144,7 +154,7 @@ function staleWhileRevalidate(ev, req, cacheName, trim) {
 }
 
 
-/* ---- Room precache (v2) ----------------------------------------------
+/* ---- Room precache (v2, progress reporting added in v3) --------------
    PRECACHE_URLS is the full inventory of every room's page + data
    files, measured on the live origin on 2026-12-22 (102 URLs,
    73.58 MB — each entry GET-verified 200; see the lane record).
@@ -254,23 +264,33 @@ var PRECACHE_URLS = [
   "/tobacco/data.js",
   "/tobacco/manifest.webmanifest"
 ];
-var PRECACHE_STATE = "/__studio-precache-state-v2.json";
-var PRECACHE_DONE = "/__studio-precache-done-v2";
+var PRECACHE_STATE = "/__studio-precache-state-v3.json";
+var PRECACHE_DONE = "/__studio-precache-done-v3";
+var PRECACHE_PROGRESS = "/__studio-precache-progress-v3.json";
 var PRECACHE_CHUNK = 6;
 var PRECACHE_BUDGET_MS = 20000;
 var PRECACHE_MAX_ATTEMPTS = 3;
 var precacheRunning = false;
 
-function precacheRound(navReq) {
-  /* Rounds ride on successful navigations only: the portal navigation
+function precacheRound(navReq, viaQuery) {
+  /* Rounds ride on successful navigations: the portal navigation
      starts the process, any later navigation resumes it. A network
      failure aborts the round without consuming attempts, so going
-     offline mid-precache simply pauses it. */
+     offline mid-precache simply pauses it. Since v3 a progress
+     query from the HOW TO gauge also resumes a paused round (the
+     round then rides the message's waitUntil instead of a
+     navigation's) — a visitor watching the gauge climb is exactly
+     the visitor who wants the saving to finish, and a round still
+     never delays any page. A query can only resume, never start:
+     the started flag still comes from a portal navigation. */
   if (precacheRunning) return Promise.resolve();
-  if (!navReq || navReq.mode !== "navigate") return Promise.resolve();
-  var p = "/";
-  try { p = new URL(navReq.url).pathname; } catch (e) {}
-  var isPortal = (p === "/" || p === "/index.html");
+  var isPortal = false;
+  if (navReq) {
+    if (navReq.mode !== "navigate") return Promise.resolve();
+    var p = "/";
+    try { p = new URL(navReq.url).pathname; } catch (e) {}
+    isPortal = (p === "/" || p === "/index.html");
+  }
   precacheRunning = true;
   return caches.open(CORE).then(function (c) {
     return c.match(PRECACHE_DONE).then(function (done) {
@@ -327,8 +347,65 @@ function precacheRound(navReq) {
         return step();
       });
     });
-  }).catch(function () {}).then(function () { precacheRunning = false; });
+  }).catch(function () {}).then(function () {
+    return writeProgressSnapshot();
+  }).then(function () { precacheRunning = false; });
 }
+
+/* ---- Precache progress (v3) ------------------------------------------
+   The single source of truth is the CORE cache itself: how many of
+   PRECACHE_URLS are actually stored on this device right now. The
+   message handler recounts on every query, so the gauge in the HOW TO
+   panel never shows a remembered number — reopening the portal, or
+   asking while offline, reports the state as it is (an OS eviction
+   honestly lowers the count, and the next online portal visit simply
+   resumes the rounds). The snapshot entry is the same count, written
+   after each round for readers that cannot message the worker. */
+function precacheProgress() {
+  return caches.open(CORE).then(function (c) {
+    return c.match(PRECACHE_DONE).then(function (doneRes) {
+      var saved = 0;
+      var chain = Promise.resolve();
+      PRECACHE_URLS.forEach(function (u) {
+        chain = chain.then(function () {
+          return c.match(u, { ignoreSearch: true }).then(function (hit) { if (hit) saved++; });
+        });
+      });
+      return chain.then(function () {
+        return {
+          type: "studio-progress",
+          version: VERSION,
+          total: PRECACHE_URLS.length,
+          saved: saved,
+          complete: !!doneRes
+        };
+      });
+    });
+  }).catch(function () {
+    return { type: "studio-progress", version: VERSION, total: PRECACHE_URLS.length, saved: 0, complete: false };
+  });
+}
+
+function writeProgressSnapshot() {
+  return precacheProgress().then(function (p) {
+    return caches.open(CORE).then(function (c) {
+      return c.put(PRECACHE_PROGRESS, new Response(JSON.stringify(p), {
+        headers: { "Content-Type": "application/json" }
+      }));
+    });
+  }).catch(function () {});
+}
+
+self.addEventListener("message", function (ev) {
+  var d = ev.data || {};
+  if (d.type !== "studio-progress-query") return;
+  var port = (ev.ports && ev.ports[0]) || null;
+  ev.waitUntil(precacheProgress().then(function (p) {
+    if (port) { try { port.postMessage(p); } catch (e) {} }
+    if (!p.complete) return precacheRound(null, true);
+    return null;
+  }));
+});
 
 self.addEventListener("fetch", function (ev) {
   var req = ev.request;

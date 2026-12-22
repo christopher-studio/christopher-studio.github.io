@@ -630,7 +630,10 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
 .app-guide-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(11,12,14,.55)}
 .app-guide-btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
 .app-guide-btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-/* already installed / running as an app: no install button at all */
+/* already installed / running as an app: the floating pill is gone.
+   (2026-12-22: the button itself is relocated into the portal foot
+   by buildAppSlot and stays reachable there — the panel is no longer
+   install-only; it carries the offline guide and saving gauge.) */
 @media (display-mode: standalone), (display-mode: fullscreen){
   .app-guide{display:none}
 }
@@ -683,6 +686,13 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
 }
 .ag-step b{font-weight:800}
 .ag-step a{color:var(--amber);font-weight:700;text-underline-offset:3px}
+.ag-gauge{margin-top:18px;border:1.5px solid var(--edge);border-radius:14px;background:rgba(237,232,220,.04);padding:13px 15px 12px}
+.ag-gauge-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--amber)}
+.ag-gauge-pct{font-size:17px;font-weight:700;letter-spacing:.03em;color:var(--bone);white-space:nowrap}
+.ag-gauge-bar{margin-top:10px;height:8px;border-radius:99px;background:rgba(237,232,220,.10);overflow:hidden}
+.ag-gauge-fill{height:100%;width:0%;border-radius:99px;background:var(--amber);transition:width .6s ease}
+.ag-gauge-state{margin-top:9px;font-size:12.5px;line-height:1.55;color:var(--dim)}
+.ag-gauge-state:empty{display:none}
 .ag-close{
   display:block;width:100%;margin-top:20px;min-height:46px;cursor:pointer;
   border:1.5px solid var(--edge);border-radius:999px;background:rgba(237,232,220,.05);
@@ -2013,9 +2023,13 @@ body.sq .tile-sub{height:32px}
 
     <!-- BN-526: the app guide — the install how-to moved here from
          inside the app. A small pill fixed to the bottom-right corner
-         (2026-12-04: shrunk + fixed at the user's word; hidden when
-         already running standalone); the panel itself sits at the end
-         of the body. It installs the Studio entrance (this page). -->
+         (2026-12-04: shrunk + fixed at the user's word; the floating
+         pill is hidden when already running standalone, but since
+         2026-12-22 buildAppSlot moves this button into the portal
+         foot in every mode — the panel now also carries the offline
+         guide and saving gauge, so app users can open it too); the
+         panel itself sits at the end of the body. It installs the
+         Studio entrance (this page). -->
     <div class="app-guide">
       <button type="button" class="app-guide-btn" id="appGuideBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="appGuideOverlay">
         <span class="ag-label" data-i18n="useAsApp">Use as an app<span class="ag-jp" lang="ja">アプリとして使う</span></span>
@@ -3551,6 +3565,27 @@ body.sq .tile-sub{height:32px}
       <li class="ag-step" id="appGuideRoomStep3"><b>Android (Chrome)：</b>右上のメニューを開き、「アプリをインストール」（または「ホーム画面に追加」）を選びます。</li>
       <li class="ag-step" id="appGuideRoomStep4">これで、その部屋専用のアイコンがホーム画面に並びます。タップすればその部屋が直接開けます。</li>
     </ol>
+    <h4 class="ag-sec" id="appGuideSecOff">オフラインでも開けます</h4>
+    <p class="ag-intro" id="appGuideOffIntro">ネットがある時にこのポータルを一度開くと、全部の部屋が裏側で端末に保存されます。だから、電波のない所でも各部屋が開けます。</p>
+    <ol class="ag-steps">
+      <li class="ag-step" id="appGuideOffStep1"><b>ネットがある時に、ポータルを開きます。</b>このページを一度開くだけで大丈夫です。</li>
+      <li class="ag-step" id="appGuideOffStep2"><b>少し待ちます。</b>保存は自動で進みます（全部で約74MB）。終わるまでポータルを開いたままにしてください。</li>
+      <li class="ag-step" id="appGuideOffStep3"><b>あとは圏外でも開けます。</b>機内モードや電波のない場所でも、各部屋がそのまま開きます。</li>
+    </ol>
+    <div class="ag-gauge" id="appGuideGauge" hidden>
+      <p class="ag-gauge-label"><span id="appGuideGaugeLabel">オフライン保存の進み具合</span><span class="ag-gauge-pct" id="appGuideGaugePct">—</span></p>
+      <div class="ag-gauge-bar"><div class="ag-gauge-fill" id="appGuideGaugeFill"></div></div>
+      <p class="ag-gauge-state" id="appGuideGaugeState"></p>
+    </div>
+    <p class="ag-intro" id="appGuideOffNote">画像は、部屋を開くたびにその部屋の分が順に保存されます。ARCADE のゲームは仕組みが別なので、ARCADE を一度開いておけばオフラインでも遊べます。</p>
+    <p class="ag-intro" id="appGuideOffStay">この説明も、ホーム画面のアプリの中にそのまま残ります。アプリからいつでも読み返せます。</p>
+    <h4 class="ag-sec" id="appGuideSecTips">知っておくとよいこと</h4>
+    <ol class="ag-steps">
+      <li class="ag-step" id="appGuideTipPc"><b>パソコンでも。</b>Chrome や Edge では、アドレスバーの右端にあるインストールのアイコンから、この Studio をアプリとして追加できます。ホーム画面やデスクトップに追加したアプリは、全画面で開けて普通のアプリのように使えます。</li>
+      <li class="ag-step" id="appGuideTipUpdate"><b>更新は自動です。</b>内容が新しくなっても、手続きはいりません。ネットがある時に開けば、最新の内容が自動で届きます。</li>
+      <li class="ag-step" id="appGuideTipIos"><b>iPhone / iPad の方へ。</b>Safari とホーム画面のアプリでは、保存場所が別々です。アプリで使いたい場合は、ホーム画面のアイコンからも一度開いてください。</li>
+      <li class="ag-step" id="appGuideTipStorage"><b>空き容量が少ない時。</b>端末の空き容量が極端に少ないと、保存したページが OS に消されることがあります。その時は、ネットがある時にポータルを開き直せば、また保存されます。</li>
+    </ol>
     <button type="button" class="ag-close" id="appGuideClose">閉じる</button>
   </div>
 </div>
@@ -3565,21 +3600,16 @@ body.sq .tile-sub{height:32px}
     var ov = document.getElementById("appGuideOverlay");
     var closeBtn = document.getElementById("appGuideClose");
     if(!btn || !ov || !closeBtn) return;
-    /* Already running as an installed app (home-screen launch):
-       hide the install pill entirely. The CSS display-mode media
-       query covers modern engines; this covers legacy iOS
-       (navigator.standalone) and any engine that misses the query. */
-    var standalone = false;
-    try{
-      standalone = (window.navigator && window.navigator.standalone === true) ||
-        (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches ||
-                               window.matchMedia("(display-mode: fullscreen)").matches));
-    }catch(e){}
-    if(standalone){
-      var wrap = btn.closest ? btn.closest(".app-guide") : null;
-      if(wrap) wrap.style.display = "none"; else btn.style.display = "none";
-      return;
-    }
+    /* Standalone (installed app) note, changed 2026-12-22: this panel
+       used to be unreachable in standalone — the wiring returned
+       early and hid the pill, because the panel was only the install
+       how-to and an installed app needs no installing. The panel now
+       also carries the offline guide and the saving gauge, which are
+       written for app users most of all, so the panel is wired in
+       every display mode. The floating pill wrapper stays hidden in
+       standalone via the CSS media query; buildAppSlot() below moves
+       the button itself into the portal foot, where it stays visible
+       as the HOW TO entry in browser and app alike. */
     function open(){
       ov.hidden = false;
       btn.setAttribute("aria-expanded","true");
@@ -3782,6 +3812,190 @@ window.__AG_TEXT__ = {
   "pt": "<b>Android (Chrome):</b> abra o menu no canto superior direito e escolha “Instalar app” (ou “Adicionar à tela inicial”).",
   "de": "<b>Android (Chrome):</b> Öffne das Menü oben rechts und wähle „App installieren“ (oder „Zum Startbildschirm hinzufügen“).",
   "it": "<b>Android (Chrome):</b> apri il menu in alto a destra e scegli «Installa app» (o «Aggiungi a schermata Home»)."
+ },
+ /* Offline section + saving gauge (2026-12-22, Ryuichi order): the
+    panel also explains offline use and shows the real saving state.
+    gaugeSaving carries {saved} / {total} placeholders, filled by the
+    gauge script below from the service worker's own count. */
+ "secOff": {
+  "en": "WORKS OFFLINE, TOO",
+  "ja": "オフラインでも開けます",
+  "ko": "오프라인에서도 열립니다",
+  "es": "TAMBIÉN FUNCIONA SIN CONEXIÓN",
+  "fr": "FONCTIONNE AUSSI HORS LIGNE",
+  "zh": "离线也能打开",
+  "zht": "離線也能開啟",
+  "pt": "TAMBÉM FUNCIONA OFFLINE",
+  "de": "FUNKTIONIERT AUCH OFFLINE",
+  "it": "FUNZIONA ANCHE OFFLINE"
+ },
+ "offIntro": {
+  "en": "Open this portal once while you are online, and every room is quietly saved onto your device in the background. After that, the rooms open even where there is no connection.",
+  "ja": "ネットがある時にこのポータルを一度開くと、全部の部屋が裏側で端末に保存されます。だから、電波のない所でも各部屋が開けます。",
+  "ko": "인터넷이 있을 때 이 포털을 한 번 열면 모든 방이 백그라운드에서 기기에 조용히 저장됩니다. 그 뒤로는 연결이 없는 곳에서도 방이 열립니다.",
+  "es": "Abre este portal una vez mientras tengas conexión y todas las salas se guardarán en tu dispositivo, en segundo plano. Después, las salas se abren incluso donde no haya cobertura.",
+  "fr": "Ouvrez ce portail une fois pendant que vous êtes en ligne, et toutes les pièces seront enregistrées en arrière-plan sur votre appareil. Ensuite, elles s'ouvriront même là où il n'y a pas de réseau.",
+  "zh": "在有网络时打开一次这个入口，全部房间就会在后台悄悄保存到您的设备上。之后，即使没有网络，每个房间也能打开。",
+  "zht": "在有網路時開啟一次這個入口，全部房間就會在背景悄悄儲存到您的裝置上。之後，即使沒有網路，每個房間也能開啟。",
+  "pt": "Abra este portal uma vez enquanto estiver online e todas as salas serão salvas no seu dispositivo, em segundo plano. Depois disso, as salas abrem mesmo onde não há conexão.",
+  "de": "Öffne dieses Portal einmal, während du online bist, und alle Räume werden im Hintergrund leise auf deinem Gerät gespeichert. Danach öffnen sich die Räume auch dort, wo es keine Verbindung gibt.",
+  "it": "Apri questo portale una volta mentre sei online e tutte le stanze verranno salvate sul tuo dispositivo, in background. Da quel momento le stanze si aprono anche dove non c'è rete."
+ },
+ "offStep1": {
+  "en": "<b>Open the portal while you are online.</b> Opening this page once is all it takes.",
+  "ja": "<b>ネットがある時に、ポータルを開きます。</b>このページを一度開くだけで大丈夫です。",
+  "ko": "<b>인터넷이 있을 때 포털을 여세요.</b> 이 페이지를 한 번 열기만 하면 됩니다.",
+  "es": "<b>Abre el portal mientras tengas conexión.</b> Basta con abrir esta página una vez.",
+  "fr": "<b>Ouvrez le portail pendant que vous êtes en ligne.</b> Il suffit d'ouvrir cette page une fois.",
+  "zh": "<b>在有网络时打开入口。</b>只需打开此页面一次即可。",
+  "zht": "<b>在有網路時開啟入口。</b>只需開啟此頁面一次即可。",
+  "pt": "<b>Abra o portal enquanto estiver online.</b> Basta abrir esta página uma vez.",
+  "de": "<b>Öffne das Portal, während du online bist.</b> Diese Seite einmal zu öffnen genügt.",
+  "it": "<b>Apri il portale mentre sei online.</b> Basta aprire questa pagina una volta."
+ },
+ "offStep2": {
+  "en": "<b>Wait a little.</b> Saving runs automatically (about 74 MB in total). Keep the portal open until it finishes.",
+  "ja": "<b>少し待ちます。</b>保存は自動で進みます（全部で約74MB）。終わるまでポータルを開いたままにしてください。",
+  "ko": "<b>잠시 기다리세요.</b> 저장은 자동으로 진행됩니다(전체 약 74MB). 끝날 때까지 포털을 열어 두세요.",
+  "es": "<b>Espera un poco.</b> El guardado es automático (unos 74 MB en total). Mantén el portal abierto hasta que termine.",
+  "fr": "<b>Patientez un peu.</b> L'enregistrement est automatique (environ 74 Mo au total). Gardez le portail ouvert jusqu'à la fin.",
+  "zh": "<b>稍等一会儿。</b>保存会自动进行（总共约74MB）。请保持入口页面打开，直到保存完成。",
+  "zht": "<b>稍等一會兒。</b>儲存會自動進行（總共約74MB）。請保持入口頁面開啟，直到儲存完成。",
+  "pt": "<b>Espere um pouco.</b> O salvamento é automático (cerca de 74 MB no total). Mantenha o portal aberto até terminar.",
+  "de": "<b>Warte einen Moment.</b> Das Speichern läuft automatisch (insgesamt etwa 74 MB). Lass das Portal geöffnet, bis es fertig ist.",
+  "it": "<b>Aspetta un momento.</b> Il salvataggio è automatico (circa 74 MB in totale). Tieni il portale aperto finché non finisce."
+ },
+ "offStep3": {
+  "en": "<b>That's it — the rooms now open offline.</b> In airplane mode or anywhere without a signal, every room opens as usual.",
+  "ja": "<b>あとは圏外でも開けます。</b>機内モードや電波のない場所でも、各部屋がそのまま開きます。",
+  "ko": "<b>이제 오프라인에서도 열립니다.</b> 비행기 모드나 신호가 없는 곳에서도 각 방이 그대로 열립니다.",
+  "es": "<b>Ya está: las salas ahora se abren sin conexión.</b> En modo avión o en lugares sin señal, cada sala se abre como siempre.",
+  "fr": "<b>C'est fait : les pièces s'ouvrent désormais hors ligne.</b> En mode avion ou sans réseau, chaque pièce s'ouvre comme d'habitude.",
+  "zh": "<b>完成——之后离线也能打开。</b>在飞行模式或没有信号的地方，每个房间都能照常打开。",
+  "zht": "<b>完成——之後離線也能開啟。</b>在飛航模式或沒有訊號的地方，每個房間都能照常開啟。",
+  "pt": "<b>Pronto — agora as salas abrem offline.</b> No modo avião ou em lugares sem sinal, cada sala abre normalmente.",
+  "de": "<b>Fertig — die Räume öffnen sich jetzt auch offline.</b> Im Flugmodus oder überall ohne Empfang öffnet sich jeder Raum wie gewohnt.",
+  "it": "<b>Fatto: ora le stanze si aprono anche offline.</b> In modalità aereo o dove non c'è segnale, ogni stanza si apre come sempre."
+ },
+ "offNote": {
+  "en": "Pictures are saved room by room, each time you open a room. ARCADE games use their own system — open ARCADE once and they will play offline too.",
+  "ja": "画像は、部屋を開くたびにその部屋の分が順に保存されます。ARCADE のゲームは仕組みが別なので、ARCADE を一度開いておけばオフラインでも遊べます。",
+  "ko": "이미지는 방을 열 때마다 그 방의 분량이 차례로 저장됩니다. ARCADE 게임은 별도의 방식을 사용하므로, ARCADE를 한 번 열어 두면 오프라인에서도 플레이할 수 있습니다.",
+  "es": "Las imágenes se guardan sala por sala, cada vez que abres una. Los juegos de ARCADE usan su propio sistema: abre ARCADE una vez y también funcionarán sin conexión.",
+  "fr": "Les images sont enregistrées pièce par pièce, à chaque fois que vous en ouvrez une. Les jeux ARCADE utilisent leur propre système : ouvrez ARCADE une fois et ils fonctionneront aussi hors ligne.",
+  "zh": "图片会在您每次打开房间时逐个保存。ARCADE 的游戏使用自己的系统——打开一次 ARCADE，它们也能离线游玩。",
+  "zht": "圖片會在您每次開啟房間時逐一儲存。ARCADE 的遊戲使用自己的系統——開啟一次 ARCADE，它們也能離線遊玩。",
+  "pt": "As imagens são salvas sala por sala, cada vez que você abre uma. Os jogos do ARCADE usam um sistema próprio — abra o ARCADE uma vez e eles também funcionarão offline.",
+  "de": "Bilder werden Raum für Raum gespeichert, jedes Mal, wenn du einen öffnest. Die ARCADE-Spiele nutzen ein eigenes System — öffne ARCADE einmal, und sie laufen auch offline.",
+  "it": "Le immagini vengono salvate stanza per stanza, ogni volta che ne apri una. I giochi ARCADE usano un sistema proprio: apri ARCADE una volta e funzioneranno anche offline."
+ },
+ "offStay": {
+  "en": "This guide stays inside the home-screen app as well — you can read it again any time from the app, even offline.",
+  "ja": "この説明も、ホーム画面のアプリの中にそのまま残ります。アプリからいつでも読み返せます。",
+  "ko": "이 설명도 홈 화면 앱 안에 그대로 남습니다. 앱에서 언제든지 다시 읽을 수 있습니다.",
+  "es": "Esta guía también queda dentro de la app de la pantalla de inicio: puedes volver a leerla cuando quieras desde la app, incluso sin conexión.",
+  "fr": "Ce guide reste aussi dans l'application de l'écran d'accueil : vous pouvez le relire à tout moment depuis l'application, même hors ligne.",
+  "zh": "这份说明也会原样保留在主屏幕应用中——随时可以从应用里再看，离线时也可以。",
+  "zht": "這份說明也會原樣保留在主畫面應用程式中——隨時可以從應用程式裡再看，離線時也可以。",
+  "pt": "Este guia também fica dentro do app da tela inicial — você pode relê-lo quando quiser pelo app, mesmo offline.",
+  "de": "Diese Anleitung bleibt auch in der App auf dem Startbildschirm erhalten — du kannst sie jederzeit in der App nachlesen, auch offline.",
+  "it": "Questa guida resta anche dentro l'app sulla schermata Home: puoi rileggerla quando vuoi dall'app, anche offline."
+ },
+ "gaugeLabel": {
+  "en": "OFFLINE SAVING PROGRESS",
+  "ja": "オフライン保存の進み具合",
+  "ko": "오프라인 저장 진행 상황",
+  "es": "PROGRESO DEL GUARDADO SIN CONEXIÓN",
+  "fr": "PROGRESSION DE L'ENREGISTREMENT HORS LIGNE",
+  "zh": "离线保存进度",
+  "zht": "離線儲存進度",
+  "pt": "PROGRESSO DO SALVAMENTO OFFLINE",
+  "de": "FORTSCHRITT DER OFFLINE-SPEICHERUNG",
+  "it": "AVANZAMENTO DEL SALVATAGGIO OFFLINE"
+ },
+ "gaugeSaving": {
+  "en": "{saved} of {total} files saved so far.",
+  "ja": "{total} 件のうち {saved} 件が保存済みです。",
+  "ko": "전체 {total}개 중 {saved}개가 저장되었습니다.",
+  "es": "{saved} de {total} archivos guardados por ahora.",
+  "fr": "{saved} fichiers enregistrés sur {total} pour le moment.",
+  "zh": "目前已保存 {total} 个文件中的 {saved} 个。",
+  "zht": "目前已儲存 {total} 個檔案中的 {saved} 個。",
+  "pt": "{saved} de {total} arquivos salvos até agora.",
+  "de": "Bisher {saved} von {total} Dateien gespeichert.",
+  "it": "{saved} file salvati su {total} finora."
+ },
+ "gaugeDone": {
+  "en": "All rooms are saved — everything opens offline.",
+  "ja": "全ての部屋が保存されました。圏外でも開けます。",
+  "ko": "모든 방이 저장되었습니다. 오프라인에서도 열립니다.",
+  "es": "Todas las salas están guardadas: todo se abre sin conexión.",
+  "fr": "Toutes les pièces sont enregistrées : tout s'ouvre hors ligne.",
+  "zh": "全部房间已保存完成——离线也能打开一切。",
+  "zht": "全部房間已儲存完成——離線也能開啟一切。",
+  "pt": "Todas as salas foram salvas — tudo abre offline.",
+  "de": "Alle Räume sind gespeichert — alles öffnet sich auch offline.",
+  "it": "Tutte le stanze sono salvate: tutto si apre anche offline."
+ },
+ "secTips": {
+  "en": "GOOD TO KNOW",
+  "ja": "知っておくとよいこと",
+  "ko": "알아 두면 좋은 것",
+  "es": "CONVIENE SABER",
+  "fr": "BON À SAVOIR",
+  "zh": "几点小提示",
+  "zht": "幾點小提示",
+  "pt": "É BOM SABER",
+  "de": "GUT ZU WISSEN",
+  "it": "UTILE DA SAPERE"
+ },
+ "tipPc": {
+  "en": "<b>On a computer, too.</b> In Chrome or Edge, use the install icon at the right end of the address bar to add this Studio as an app. Apps added to your home screen or desktop open full-screen, just like normal apps.",
+  "ja": "<b>パソコンでも。</b>Chrome や Edge では、アドレスバーの右端にあるインストールのアイコンから、この Studio をアプリとして追加できます。ホーム画面やデスクトップに追加したアプリは、全画面で開けて普通のアプリのように使えます。",
+  "ko": "<b>컴퓨터에서도 됩니다.</b> Chrome이나 Edge에서는 주소창 오른쪽 끝의 설치 아이콘으로 이 Studio를 앱으로 추가할 수 있습니다. 홈 화면이나 데스크톱에 추가한 앱은 전체 화면으로 열려 일반 앱처럼 쓸 수 있습니다.",
+  "es": "<b>También en el ordenador.</b> En Chrome o Edge, usa el icono de instalación al final de la barra de direcciones para añadir este Studio como app. Las apps añadidas a la pantalla de inicio o al escritorio se abren a pantalla completa, como apps normales.",
+  "fr": "<b>Sur ordinateur aussi.</b> Dans Chrome ou Edge, utilisez l'icône d'installation à droite de la barre d'adresse pour ajouter ce Studio comme application. Les applications ajoutées à l'écran d'accueil ou au bureau s'ouvrent en plein écran, comme des applications normales.",
+  "zh": "<b>在电脑上也可以。</b>在 Chrome 或 Edge 中，点击地址栏右端的安装图标，即可把这个 Studio 添加为应用。添加到主屏幕或桌面的应用会以全屏打开，就像普通应用一样。",
+  "zht": "<b>在電腦上也可以。</b>在 Chrome 或 Edge 中，點按網址列右端的安裝圖示，即可把這個 Studio 加入為應用程式。加入主畫面或桌面的應用程式會以全螢幕開啟，就像一般應用程式一樣。",
+  "pt": "<b>No computador também.</b> No Chrome ou no Edge, use o ícone de instalação no canto direito da barra de endereços para adicionar este Studio como app. Os apps adicionados à tela inicial ou à área de trabalho abrem em tela cheia, como apps normais.",
+  "de": "<b>Auch am Computer.</b> In Chrome oder Edge kannst du dieses Studio über das Installationssymbol am rechten Ende der Adressleiste als App hinzufügen. Apps auf dem Startbildschirm oder Desktop öffnen sich im Vollbild, genau wie normale Apps.",
+  "it": "<b>Anche sul computer.</b> In Chrome o Edge, usa l'icona di installazione all'estremità destra della barra degli indirizzi per aggiungere questo Studio come app. Le app aggiunte alla schermata Home o al desktop si aprono a schermo intero, come normali app."
+ },
+ "tipUpdate": {
+  "en": "<b>Updates are automatic.</b> When the content changes, there is nothing to do — open it while online and the newest version arrives on its own.",
+  "ja": "<b>更新は自動です。</b>内容が新しくなっても、手続きはいりません。ネットがある時に開けば、最新の内容が自動で届きます。",
+  "ko": "<b>업데이트는 자동입니다.</b> 내용이 바뀌어도 따로 할 일은 없습니다. 인터넷이 있을 때 열면 최신 내용이 자동으로 도착합니다.",
+  "es": "<b>Las actualizaciones son automáticas.</b> Cuando el contenido cambia, no hay nada que hacer: ábrelo con conexión y la versión más reciente llegará sola.",
+  "fr": "<b>Les mises à jour sont automatiques.</b> Quand le contenu change, vous n'avez rien à faire : ouvrez-le en ligne et la version la plus récente arrive toute seule.",
+  "zh": "<b>更新是自动的。</b>内容有变化时无需任何操作——在有网络时打开，最新版本就会自动送达。",
+  "zht": "<b>更新是自動的。</b>內容有變化時無需任何操作——在有網路時開啟，最新版本就會自動送達。",
+  "pt": "<b>As atualizações são automáticas.</b> Quando o conteúdo muda, não há nada a fazer — abra online e a versão mais recente chega sozinha.",
+  "de": "<b>Updates kommen automatisch.</b> Wenn sich Inhalte ändern, musst du nichts tun — öffne die Seite online, und die neueste Version kommt von allein.",
+  "it": "<b>Gli aggiornamenti sono automatici.</b> Quando i contenuti cambiano, non devi fare nulla: apri la pagina online e la versione più recente arriva da sola."
+ },
+ "tipIos": {
+  "en": "<b>On iPhone / iPad:</b> Safari and the home-screen app keep their saved copies separately. If you mainly use the app icon, open it once from the icon as well.",
+  "ja": "<b>iPhone / iPad の方へ。</b>Safari とホーム画面のアプリでは、保存場所が別々です。アプリで使いたい場合は、ホーム画面のアイコンからも一度開いてください。",
+  "ko": "<b>iPhone / iPad 사용자분께:</b> Safari와 홈 화면 앱은 저장 위치가 서로 다릅니다. 앱으로 주로 쓰신다면 아이콘에서도 한 번 열어 주세요.",
+  "es": "<b>En iPhone / iPad:</b> Safari y la app de la pantalla de inicio guardan sus copias por separado. Si usas sobre todo el icono de la app, ábrela también una vez desde el icono.",
+  "fr": "<b>Sur iPhone / iPad :</b> Safari et l'application de l'écran d'accueil conservent leurs copies séparément. Si vous utilisez surtout l'icône de l'application, ouvrez-la aussi une fois depuis l'icône.",
+  "zh": "<b>iPhone / iPad 用户请注意：</b>Safari 和主屏幕应用的保存位置是分开的。如果您主要使用应用图标，请也从图标打开一次。",
+  "zht": "<b>iPhone / iPad 用戶請注意：</b>Safari 和主畫面應用程式的儲存位置是分開的。如果您主要使用應用程式圖示，請也從圖示開啟一次。",
+  "pt": "<b>No iPhone / iPad:</b> o Safari e o app da tela inicial guardam suas cópias separadamente. Se você usa mais o ícone do app, abra-o também uma vez pelo ícone.",
+  "de": "<b>Auf iPhone / iPad:</b> Safari und die App auf dem Startbildschirm speichern ihre Kopien getrennt. Wenn du vor allem das App-Symbol nutzt, öffne die App auch einmal über das Symbol.",
+  "it": "<b>Su iPhone / iPad:</b> Safari e l'app sulla schermata Home conservano le loro copie separatamente. Se usi soprattutto l'icona dell'app, aprila anche una volta dall'icona."
+ },
+ "tipStorage": {
+  "en": "<b>If storage runs very low:</b> when a device is almost out of space, the system may clear the saved pages. If that happens, just open the portal online again and everything is saved once more.",
+  "ja": "<b>空き容量が少ない時。</b>端末の空き容量が極端に少ないと、保存したページが OS に消されることがあります。その時は、ネットがある時にポータルを開き直せば、また保存されます。",
+  "ko": "<b>저장 공간이 부족할 때:</b> 기기의 빈 공간이 극히 적으면 저장된 페이지가 시스템에 의해 지워질 수 있습니다. 그럴 때는 인터넷이 있을 때 포털을 다시 열면 다시 저장됩니다.",
+  "es": "<b>Si el espacio es muy escaso:</b> cuando a un dispositivo le queda muy poco espacio, el sistema puede borrar las páginas guardadas. Si ocurre, vuelve a abrir el portal con conexión y todo se guardará de nuevo.",
+  "fr": "<b>Si l'espace vient à manquer :</b> quand un appareil n'a presque plus d'espace, le système peut effacer les pages enregistrées. Si cela arrive, rouvrez simplement le portail en ligne et tout sera à nouveau enregistré.",
+  "zh": "<b>当存储空间非常少时：</b>设备空间几乎用完时，系统可能会清除已保存的页面。如果发生这种情况，只需在有网络时重新打开入口，一切都会再次保存。",
+  "zht": "<b>當儲存空間非常少時：</b>裝置空間幾乎用完時，系統可能會清除已儲存的頁面。如果發生這種情況，只需在有網路時重新開啟入口，一切都會再次儲存。",
+  "pt": "<b>Se o espaço ficar muito escasso:</b> quando um dispositivo está quase sem espaço, o sistema pode apagar as páginas salvas. Se isso acontecer, basta abrir o portal online de novo e tudo será salvo outra vez.",
+  "de": "<b>Wenn der Speicher sehr knapp wird:</b> Ist ein Gerät fast voll, kann das System die gespeicherten Seiten löschen. Öffne in dem Fall das Portal einfach online erneut, und alles wird wieder gespeichert.",
+  "it": "<b>Se lo spazio è quasi esaurito:</b> quando un dispositivo ha pochissimo spazio, il sistema può cancellare le pagine salvate. In quel caso, riapri il portale online e tutto verrà salvato di nuovo."
  }
 };
 (function(){
@@ -3790,7 +4004,12 @@ window.__AG_TEXT__ = {
       secDoor:"appGuideSecDoor", step1:"appGuideStep1", step2:"appGuideStep2", step3:"appGuideStep3",
       secRooms:"appGuideSecRooms", roomsIntro:"appGuideRoomsIntro",
       roomStep1:"appGuideRoomStep1", roomStep2:"appGuideRoomStep2",
-      roomStep3:"appGuideRoomStep3", roomStep4:"appGuideRoomStep4", close:"appGuideClose"};
+      roomStep3:"appGuideRoomStep3", roomStep4:"appGuideRoomStep4", close:"appGuideClose",
+      secOff:"appGuideSecOff", offIntro:"appGuideOffIntro",
+      offStep1:"appGuideOffStep1", offStep2:"appGuideOffStep2", offStep3:"appGuideOffStep3",
+      offNote:"appGuideOffNote", offStay:"appGuideOffStay", gaugeLabel:"appGuideGaugeLabel",
+      secTips:"appGuideSecTips", tipPc:"appGuideTipPc", tipUpdate:"appGuideTipUpdate",
+      tipIos:"appGuideTipIos", tipStorage:"appGuideTipStorage"};
     function agApply(lang){
       var T = window.__AG_TEXT__; if(!T) return;
       Object.keys(MAP).forEach(function(k){
@@ -3806,6 +4025,98 @@ window.__AG_TEXT__ = {
     var cur = "ja";
     try{ cur = localStorage.getItem("studio-lang") || "ja"; }catch(e){}
     agApply(cur);
+
+    /* Offline-saving gauge (2026-12-22): the service worker owns the
+       truth about offline saving, so the gauge asks it directly — a
+       "studio-progress-query" message is answered with a fresh count
+       of the precache list against the CORE cache on this device.
+       The number is therefore the real state right now: it survives
+       reopening the portal, and it still answers while offline.
+       Fallback: the progress entry the worker writes into the cache
+       after every precache round, read through the Cache Storage
+       API when no worker replies (e.g. the very first visit).
+       Polls while the panel is open. Where service workers do not
+       exist the gauge stays hidden; the text guide stands alone. */
+    var gBox = document.getElementById("appGuideGauge");
+    if(gBox && "serviceWorker" in navigator){
+      var gPct = document.getElementById("appGuideGaugePct");
+      var gFill = document.getElementById("appGuideGaugeFill");
+      var gState = document.getElementById("appGuideGaugeState");
+      var gLang = cur, gProg = null;
+      document.addEventListener("studio-lang-change", function(ev){
+        gLang = (ev && ev.detail && ev.detail.lang) || gLang;
+        gRender();
+      });
+      function gRender(){
+        if(!gProg) return;
+        var T = window.__AG_TEXT__ || {};
+        var total = gProg.total || 0, saved = gProg.saved || 0;
+        /* saved == total IS completion for the reader: the worker's
+           done marker lands one internal step after the last file,
+           and the gauge should settle the moment nothing is missing. */
+        var doneAll = !!gProg.complete || (total > 0 && saved >= total);
+        var pct = total ? Math.round(saved * 100 / total) : 0;
+        if(doneAll) pct = 100;
+        if(gPct) gPct.textContent = pct + "%";
+        if(gFill) gFill.style.width = pct + "%";
+        var tpl = null;
+        if(doneAll){
+          var d = T.gaugeDone; tpl = d && (d[gLang] || d.en);
+        }else{
+          var s = T.gaugeSaving; tpl = s && (s[gLang] || s.en);
+          if(tpl) tpl = tpl.split("{saved}").join(saved).split("{total}").join(total);
+        }
+        if(gState && tpl) gState.textContent = tpl;
+      }
+      function gShow(p){
+        if(p && typeof p.saved === "number" && typeof p.total === "number"){
+          gProg = p; gBox.hidden = false; gRender();
+        }
+      }
+      function gQuerySW(){
+        return navigator.serviceWorker.ready.then(function(reg){
+          var sw = navigator.serviceWorker.controller || reg.active || reg.installing || reg.waiting;
+          if(!sw) return null;
+          return new Promise(function(resolve){
+            var done = false;
+            function fin(v){ if(!done){ done = true; resolve(v); } }
+            try{
+              var ch = new MessageChannel();
+              ch.port1.onmessage = function(ev){ fin(ev.data); };
+              sw.postMessage({type:"studio-progress-query"}, [ch.port2]);
+            }catch(e){ fin(null); return; }
+            setTimeout(function(){ fin(null); }, 2500);
+          });
+        }).catch(function(){ return null; });
+      }
+      function gQueryCache(){
+        if(!("caches" in window)) return Promise.resolve(null);
+        return caches.keys().then(function(names){
+          var name = null;
+          for(var i = 0; i < names.length; i++){
+            if(names[i].indexOf("studio-core-") === 0) name = names[i];
+          }
+          if(!name) return null;
+          return caches.open(name).then(function(c){
+            return c.match("/__studio-precache-progress-v3.json").then(function(r){
+              if(!r) return null;
+              return r.json().catch(function(){ return null; });
+            });
+          });
+        }).catch(function(){ return null; });
+      }
+      function gTick(){
+        var ov = document.getElementById("appGuideOverlay");
+        if(ov && ov.hidden) return;
+        gQuerySW().then(function(p){
+          if(p) gShow(p);
+          else gQueryCache().then(gShow);
+        });
+      }
+      var gBtn = document.getElementById("appGuideBtn");
+      if(gBtn) gBtn.addEventListener("click", function(){ setTimeout(gTick, 80); });
+      setInterval(gTick, 2500);
+    }
   }catch(e){ /* the guide is a signpost — never break the door */ }
 })();
 </script>
@@ -6640,7 +6951,29 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     if(c){ setT('tdDrinkT', titleOf(c)); setT('tdDrinkS', snippetOf(c)); }
     var p=pick(d.digest.paper);
     if(p){ setT('tdPaperT', titleOf(p)); setT('tdPaperS', snippetOf(p)); var pc=document.getElementById('tdPaperCard'); if(pc&&p[2]) pc.href=p[2]; }
-    var k=pick(d.brain, d.digest.knowCount);
+    /* Language-complete filter (2026-12-22): a BRAIN row whose title /
+       snippet maps lack any of the 10 languages renders in Japanese under
+       a non-Japanese UI (the digest leak). Start from the shared serial
+       pick and advance to the next complete row, so the digest only ever
+       draws fully translated topics. 1,825 of the first 2,104 rows are
+       complete, so the scan always finds one. */
+    function knowComplete(r){
+      if(!r || !r[0] || !r[1] || !r[4] || !r[5]) return false;
+      var LS=['en','ko','es','fr','zh','zht','pt','de','it'];
+      for(var i=0;i<LS.length;i++){ if(!r[4][LS[i]] || !r[5][LS[i]]) return false; }
+      return true;
+    }
+    function knowPick(){
+      var pool=d.brain, lim=d.digest.knowCount||pool.length;
+      var n=new Date();
+      var serial=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);
+      for(var step=0; step<lim; step++){
+        var r=pool[(serial+step)%lim];
+        if(knowComplete(r)) return r;
+      }
+      return null;
+    }
+    var k=knowPick();
     if(k){ setT('tdKnowT', titleOf(k)); setT('tdKnowS', snippetOf(k)); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
     var ph=pick(d.digest.photo);
     if(ph){
@@ -8461,7 +8794,10 @@ function buildMeta(){
 /* ---- P-06: the app guide lives in ONE place — the portal foot ---- */
 function buildAppSlot(){
   var btn=document.getElementById('appGuideBtn'); if(!btn) return;
-  if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches){ btn.style.display='none'; return; }
+  /* 2026-12-22: no standalone early-return any more — the HOW TO
+     panel now carries the offline guide and saving gauge, so its
+     entry stays in the foot in the installed app too (see the
+     BN-526 wiring note). */
   var foot=document.querySelector('footer'); if(!foot) return;
   var slot=document.createElement('div'); slot.id='prAppSlot'; foot.appendChild(slot); slot.appendChild(btn);
   btn.style.position='static';
