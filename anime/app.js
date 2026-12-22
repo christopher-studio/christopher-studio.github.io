@@ -112,7 +112,7 @@ const workOverview = w => LT(w.overview);
 const workView = w => LT(w.view);
 
 const ERAS = ["1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"];
-let curTab = "today", workFilter = "all", songFilter = "all", studioFilter = "all", litNode = null;
+let curTab = "home", workFilter = "all", songFilter = "all", studioFilter = "all", litNode = null;
 
 function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return ((s % n) + n) % n; }
 
@@ -127,9 +127,26 @@ function render() {
   $("#tabs").innerHTML = tabs.map(([k, lk]) => `<button data-tab="${k}" class="${curTab === k ? "on" : ""}">${esc(T(lk))}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); });
   document.querySelectorAll("section.view").forEach(v => v.classList.toggle("on", v.id === "view-" + curTab));
-  renderToday(); renderRiver(); renderWorks(); renderSongs(); renderLineage(); renderStudios(); renderLenses();
+  renderHome(); renderToday(); renderRiver(); renderWorks(); renderSongs(); renderLineage(); renderStudios(); renderLenses();
   $("#studio-rpt-foot").innerHTML = `<a href="https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform?usp=pp_url&entry.1596403552=${encodeURIComponent("anime | page | ANIME — アニメ図鑑")}" target="_blank" rel="noopener">${esc(T("report"))}</a>`;
   $("#tmdb-note").textContent = T("tmdb");
+}
+
+/* Home (first screen): FILM-style poster wall — posters only, no text blocks.
+   Order = "trending now": popularity (refreshed daily) descending. Works
+   without a popularity value go last, newest first; id breaks final ties so
+   the order is stable across renders. */
+function renderHome() {
+  const num = id => { const n = parseInt(String(id).replace(/\D/g, ""), 10); return isNaN(n) ? 0 : n; };
+  const items = [...W].sort((a, b) => {
+    const pa = typeof a.popularity === "number" ? a.popularity : -1;
+    const pb = typeof b.popularity === "number" ? b.popularity : -1;
+    if (pb !== pa) return pb - pa;
+    if (b.year !== a.year) return b.year - a.year;
+    return num(a.id) - num(b.id);
+  });
+  $("#pwall").innerHTML = items.map(w => `<button class="pcard" data-wid="${w.id}" aria-label="${esc(workTitle(w))}"><img loading="lazy" src="${esc(w.img)}" alt=""></button>`).join("");
+  bindCards($("#pwall"));
 }
 
 function renderToday() {
@@ -247,7 +264,7 @@ function renderLenses() {
   document.querySelectorAll("#lens-list .lens-card>button").forEach(b => b.onclick = () => b.parentElement.classList.toggle("open"));
 }
 
-function bindCards(root) { root.querySelectorAll(".wcard").forEach(b => b.onclick = () => openWork(b.dataset.wid)); }
+function bindCards(root) { root.querySelectorAll(".wcard,.pcard").forEach(b => b.onclick = () => openWork(b.dataset.wid)); }
 
 function row(k, v) { return v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : ""; }
 function openWork(id) {

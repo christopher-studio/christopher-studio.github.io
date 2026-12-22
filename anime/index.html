@@ -88,6 +88,14 @@ p.lede{color:var(--mut);font-size:14px;margin-bottom:16px;max-width:820px}
 .filters button{padding:6px 13px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
 .filters button.on{color:#0D1021;background:var(--amb);border-color:var(--amb);font-weight:700}
 
+/* home poster wall — FILM-style: posters only, trending (popularity) order */
+.pwall{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:760px){.pwall{grid-template-columns:repeat(5,1fr);gap:14px}}
+.pcard{position:relative;display:block;width:100%;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#22264a;box-shadow:0 0 0 1px var(--line);padding:0}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(242,237,223,.14);pointer-events:none}
+.pcard:hover{box-shadow:0 0 0 2px var(--cyan)}
+
 /* songs */
 .srow{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:9px}
 .srow:hover{border-color:var(--cyan)}
@@ -169,6 +177,10 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--mut);fon
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
 
 <main>
+  <section class="view" id="view-home">
+    <div class="pwall" id="pwall"></div>
+  </section>
+
   <section class="view" id="view-today">
     <div class="today-grid">
       <article class="today-card">
