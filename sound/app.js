@@ -41,7 +41,16 @@ const I18N = {
   singersUnit: { ja: "名の歌手", en: "singers", ko: "명의 가수", es: "cantantes", fr: "chanteurs", zh: "位歌手", zht: "位歌手", pt: "cantores", de: "Sänger", it: "cantanti" },
   jacketsUnit: { ja: "点のジャケット", en: "jackets", ko: "점의 재킷", es: "portadas", fr: "pochettes", zh: "张封面", zht: "張封面", pt: "capas", de: "Cover", it: "copertine" },
   arrowsUnit: { ja: "本の系譜の矢印", en: "lineage arrows", ko: "개의 계보 화살표", es: "flechas de linaje", fr: "flèches de lignée", zh: "条谱系箭头", zht: "條譜系箭頭", pt: "setas de linhagem", de: "Abstammungspfeile", it: "frecce di discendenza" },
-  rangesUnit: { ja: "名の出典つき音域", en: "sourced ranges", ko: "명의 출처 있는 음역", es: "rangos con fuente", fr: "tessitures sourcées", zh: "位有出处的音域", zht: "位有出處的音域", pt: "extensões com fonte", de: "belegte Umfänge", it: "estensioni con fonte" }
+  rangesUnit: { ja: "名の出典つき音域", en: "sourced ranges", ko: "명의 출처 있는 음역", es: "rangos con fuente", fr: "tessitures sourcées", zh: "位有出处的音域", zht: "位有出處的音域", pt: "extensões com fonte", de: "belegte Umfänge", it: "estensioni con fonte" },
+  t_songs: { ja: "曲", en: "Songs", ko: "곡", es: "Canciones", fr: "Chansons", zh: "歌曲", zht: "歌曲", pt: "Músicas", de: "Songs", it: "Brani" },
+  songView: { ja: "曲の視点", en: "Reading this song", ko: "곡의 시점", es: "Lectura de la canción", fr: "Lecture de la chanson", zh: "歌曲视角", zht: "歌曲視角", pt: "Leitura da música", de: "Blick auf den Song", it: "Lettura del brano" },
+  songBg: { ja: "作られた背景", en: "Background", ko: "만들어진 배경", es: "Contexto", fr: "Contexte", zh: "创作背景", zht: "創作背景", pt: "Contexto", de: "Hintergrund", it: "Contesto" },
+  songFacts: { ja: "数字と記録", en: "Numbers & records", ko: "숫자와 기록", es: "Números y récords", fr: "Chiffres et records", zh: "数字与记录", zht: "數字與紀錄", pt: "Números e recordes", de: "Zahlen & Rekorde", it: "Numeri e record" },
+  songArrows: { ja: "系譜（サンプリング・カバー）", en: "Lineage (sampling & covers)", ko: "계보 (샘플링·커버)", es: "Linaje (sampling y versiones)", fr: "Lignée (sampling et reprises)", zh: "谱系（采样与翻唱）", zht: "譜系（採樣與翻唱）", pt: "Linhagem (sampling e covers)", de: "Abstammung (Sampling & Cover)", it: "Discendenza (campionamenti e cover)" },
+  songCover: { ja: "ジャケット", en: "Cover", ko: "재킷", es: "Portada", fr: "Pochette", zh: "封面", zht: "封面", pt: "Capa", de: "Cover", it: "Copertina" },
+  noCover: { ja: "ジャケット未特定（推測の画像は当てていません）", en: "Cover not identified (no guessed image is used)", ko: "재킷 미특정 (추측 이미지는 사용하지 않습니다)", es: "Portada no identificada (no se usa imagen supuesta)", fr: "Pochette non identifiée (aucune image supposée)", zh: "封面未确定（不使用推测图片）", zht: "封面未確定（不使用推測圖片）", pt: "Capa não identificada (sem imagem suposta)", de: "Cover nicht identifiziert (kein geratenes Bild)", it: "Copertina non identificata (nessuna immagine supposta)" },
+  repSongs: { ja: "代表曲", en: "Signature songs", ko: "대표곡", es: "Canciones emblemáticas", fr: "Chansons emblématiques", zh: "代表歌曲", zht: "代表歌曲", pt: "Músicas emblemáticas", de: "Bekannteste Songs", it: "Brani emblematici" },
+  songsUnit: { ja: "曲のレコード", en: "song records", ko: "곡 레코드", es: "registros de canciones", fr: "fiches de chansons", zh: "歌曲记录", zht: "歌曲記錄", pt: "registros de músicas", de: "Song-Einträge", it: "schede di brani" },
 };
 window.__STUDIO_DICT__ = I18N;
 let LANG = "ja";
@@ -228,7 +237,87 @@ function renderLenses() {
   ];
   return strip + cards.map(c => `<div class="lenscard"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p><p class="src">${esc(t("source"))}: ${esc(c.src)}</p></div>`).join("");
 }
-const VIEWS = { river: renderRiver, singers: renderSingers, lineage: renderLineage, ranges: renderRanges, jackets: renderJackets, lenses: renderLenses };
+
+/* ---- 今日の音楽学 (Today's Musicology) + 曲レコード (Songs) — 2026-12-21 ---- */
+const MSTUDY = window.__MUSIC_STUDY__ || [];
+const MSTUDY_UI = window.__MUSIC_STUDY_UI__ || {};
+const SONGS = window.__SONGS__ || [];
+const SONG_BY_ID = {}; SONGS.forEach(x => { SONG_BY_ID[x.id] = x; });
+const msUI = k => { const d = MSTUDY_UI[k]; return (d && (d[LANG] || d.ja)) || k; };
+const msTx = o => (o && (o[LANG] || o.en || o.ja)) || "";
+function dayIndexSnd() { return Math.floor(Date.now() / 86400000); }
+function studyOfSinger(id) { return MSTUDY.find(c => c.singer === id); }
+function studyOfJacket(id) { return MSTUDY.find(c => c.jacket === id); }
+function songCoverHTML(rec, cls) {
+  if (rec.cov === "j") return `<img class="${cls}" src="img/j${rec.j}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+  if (rec.cov === "g") return `<img class="${cls}" src="img/g${rec.id}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+  return "";
+}
+function renderStudy() {
+  const el = document.getElementById("musicStudy");
+  if (!el || !MSTUDY.length) return;
+  const c = MSTUDY[dayIndexSnd() % MSTUDY.length];
+  const rep = SONGS.find(x => x.study === c.id);
+  const singer = c.singer ? D.singers.find(s => s.id === c.singer) : null;
+  const face = singer ? `<button class="ms-face" data-sid="${singer.id}" aria-label="${esc(singer.name)}"><img src="img/s${singer.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>`
+    : (c.jacket ? `<button class="ms-face" data-jid="${c.jacket}" aria-label="jacket"><img src="img/j${c.jacket}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>` : "");
+  el.innerHTML = `<div class="ms-in">
+    <div class="ms-head"><span class="ms-k">${esc(msUI("studyH"))}</span><span class="ms-sub">${esc(msUI("studySub"))}</span></div>
+    <h3 class="ms-name">${esc(msTx(c.name))}</h3>
+    <p class="ms-text">${esc(msTx(c.text))}</p>
+    <p class="ms-note">${esc(msTx(c.note))}</p>
+    ${rep ? `<div class="ms-rep">${face}<div class="ms-repmeta"><span class="ms-repk">${esc(msUI("studySong"))}</span>
+      <button class="ms-song" data-songid="${rep.id}">「${esc(rep.t)}」</button>
+      <span class="ms-artist">${esc(singer ? singer.name : (rep.a || ""))} · ${rep.y}</span></div></div>` : ""}
+  </div>`;
+  el.querySelectorAll("[data-sid]").forEach(b => b.addEventListener("click", () => openSinger(+b.dataset.sid)));
+  el.querySelectorAll("[data-jid]").forEach(b => b.addEventListener("click", () => openJacket(+b.dataset.jid)));
+  el.querySelectorAll("[data-songid]").forEach(b => b.addEventListener("click", () => openSong(+b.dataset.songid)));
+}
+function songCard(rec) {
+  const singer = rec.s ? D.singers.find(s => s.id === rec.s) : null;
+  const artist = singer ? singer.name : (rec.a || "");
+  return `<button class="scard gcard" data-songid="${rec.id}" aria-label="${esc(rec.t)}">
+    <span class="ph">${songCoverHTML(rec, "")}<span class="initial">${esc(rec.t.charAt(0))}</span></span>
+    <span class="bd"><span class="nm">${esc(rec.t)}</span>
+    <span class="yr">${esc(artist)} · ${rec.y}</span>
+    <span class="pos">${esc(rec.view)}</span>
+    ${rec.study ? `<span class="chip" style="border-color:var(--copper);color:var(--copper)">${esc(msUI("viewH"))}</span>` : ""}</span></button>`;
+}
+function renderSongs() {
+  const list = SONGS.filter(rec => {
+    if (!query) return true;
+    const singer = rec.s ? D.singers.find(s => s.id === rec.s) : null;
+    return (rec.t + " " + (singer ? singer.name : (rec.a || "")) + " " + rec.view).toLowerCase().includes(query.toLowerCase());
+  });
+  const byDec = {};
+  list.forEach(rec => { const d = Math.floor(rec.y / 10) * 10 + "s"; (byDec[d] = byDec[d] || []).push(rec); });
+  return `<p class="secsub">${SONGS.length} ${esc(t("songsUnit"))}</p>` + Object.keys(byDec).sort().map(d =>
+    `<h2 class="sec"><span class="no">${d}</span></h2><div class="grid">${byDec[d].map(songCard).join("")}</div>`).join("") || `<p class="empty">—</p>`;
+}
+function openSong(id) {
+  const rec = SONG_BY_ID[id]; if (!rec) return;
+  const singer = rec.s ? D.singers.find(s => s.id === rec.s) : null;
+  const artist = singer ? singer.name : (rec.a || "");
+  const study = rec.study ? MSTUDY.find(c => c.id === rec.study) : null;
+  const sheet = $("#sheet");
+  sheet.innerHTML = `<button class="close" id="shClose" aria-label="close">✕</button>
+   <div class="head"><span>${songCoverHTML(rec, "") || `<span class=initial>${esc(rec.t.charAt(0))}</span>`}</span>
+   <div><h3>${esc(rec.t)}</h3><div style="color:var(--paper-dim);font-size:12.5px">${esc(artist)} · ${rec.y}</div>
+   ${singer ? `<div style="margin-top:6px"><button class="chip" data-sid="${singer.id}">${esc(singer.name)}</button></div>` : ""}
+   ${rec.j ? `<div style="margin-top:6px"><button class="chip" data-jid="${rec.j}">${esc(t("songCover"))}</button></div>` : ""}</div></div>
+   <div class="blk"><h4>${esc(t("songCover"))}</h4>${rec.cov === "none" ? `<p>${esc(t("noCover"))}</p>` : `<p>${esc(rec.col || "")}</p>`}</div>
+   <div class="blk"><h4>① ${esc(t("songView"))}</h4><p>${esc(rec.view)}</p></div>
+   <div class="blk"><h4>② ${esc(t("songBg"))}</h4><p>${esc(rec.bg)}</p></div>
+   <div class="blk"><h4>③ ${esc(t("songFacts"))}</h4><p>${esc(rec.facts)}</p></div>
+   ${rec.arrows && rec.arrows.length ? `<div class="blk"><h4>④ ${esc(t("songArrows"))}</h4><p>${rec.arrows.map(a => esc(a.arrow) + "（" + esc(a.kind) + "）").join("<br>")}</p></div>` : ""}
+   ${study ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(study.name))}</h4><p>${esc(msTx(study.text))}</p><p style="margin-top:6px">${esc(msTx(study.note))}</p></div>` : ""}`;
+  sheet.classList.add("on"); $("#overlay").classList.add("on");
+  $("#shClose").addEventListener("click", closeSheet);
+  sheet.querySelectorAll("[data-sid]").forEach(b => b.addEventListener("click", () => openSinger(+b.dataset.sid)));
+  sheet.querySelectorAll("[data-jid]").forEach(b => b.addEventListener("click", () => openJacket(+b.dataset.jid)));
+}
+const VIEWS = { river: renderRiver, singers: renderSingers, songs: renderSongs, lineage: renderLineage, ranges: renderRanges, jackets: renderJackets, lenses: renderLenses };
 function render() {
   $("#stats").innerHTML =
     `<span class="stat"><b>${D.singers.length}</b> ${esc(t("singersUnit"))}</span><span class="stat"><b>${D.jackets.length}</b> ${esc(t("jacketsUnit"))}</span>` +
@@ -237,12 +326,14 @@ function render() {
     `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === curTab}">${esc(t("t_" + k))}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); }));
   $("#main").innerHTML = `<section class="view on">${VIEWS[curTab]()}</section>`;
+  renderStudy();
   bindMain();
   if (curTab === "jackets") newQuiz();
 }
 function bindMain() {
   document.querySelectorAll("[data-sid]").forEach(b => b.addEventListener("click", () => openSinger(+b.dataset.sid)));
   document.querySelectorAll("[data-jid]").forEach(b => b.addEventListener("click", () => openJacket(+b.dataset.jid)));
+  document.querySelectorAll("[data-songid]").forEach(b => b.addEventListener("click", () => openSong(+b.dataset.songid)));
   document.querySelectorAll("[data-rname]").forEach(b => b.addEventListener("click", () => showRange(b.dataset.rname)));
   const lc = $("#linClear"); if (lc) lc.addEventListener("click", () => { linFilter = ""; render(); });
   document.querySelectorAll(".lin .arr").forEach(el => el.addEventListener("click", () => {}));
@@ -271,9 +362,12 @@ function openSinger(id) {
    ${arrows.length ? `<p class="src">${arrows.map(a => esc(a.arrow) + "（" + esc(a.kind) + "）").join("<br>")}</p>` : ""}</div>
    <div class="blk"><h4>④ ${esc(t("listen"))}</h4><p>「${esc(s.song)}」</p></div>
    ${ENG[s.name] ? `<div class="blk"><h4>${esc(t("engLens"))}</h4><p>${esc(ENG[s.name])}</p></div>` : ""}
+   ${(() => { const st = studyOfSinger(s.id); return st ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(st.name))}</h4><p>${esc(msTx(st.text))}</p><p style="margin-top:6px">${esc(msTx(st.note))}</p></div>` : ""; })()}
+   ${(() => { const ss = SONGS.filter(x => x.s === s.id); return ss.length ? `<div class="blk"><h4>${esc(t("repSongs"))}</h4><p>${ss.map(x => `<button class="chip" data-songlink="${x.id}">「${esc(x.t)}」 (${x.y})</button>`).join(" ")}</p></div>` : ""; })()}
    <div class="blk"><h4>${esc(t("eraLens"))}</h4><p>${esc(ERA_LISTEN[dec] || "")}</p></div>`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
+  sheet.querySelectorAll("[data-songlink]").forEach(b => b.addEventListener("click", () => openSong(+b.dataset.songlink)));
 }
 function openJacket(id) {
   const j = D.jackets.find(x => x.id === id); if (!j) return;
@@ -284,14 +378,15 @@ function openJacket(id) {
    <div class="blk"><h4>${esc(t("designer"))}</h4><p>${esc(j.designer)}</p></div>
    <div class="blk"><h4>${esc(t("reading"))}</h4><p>${esc(j.reading)}</p></div>
    <div class="blk"><h4>${esc(t("story"))}</h4><p>${esc(j.story) || "—"}</p></div>
-   <div class="blk"><h4>${esc(t("countrydiff"))}</h4><p>${esc(j.countrydiff) || "—"}</p></div>`;
+   <div class="blk"><h4>${esc(t("countrydiff"))}</h4><p>${esc(j.countrydiff) || "—"}</p></div>
+   ${(() => { const st = studyOfJacket(j.id); return st ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(st.name))}</h4><p>${esc(msTx(st.text))}</p><p style="margin-top:6px">${esc(msTx(st.note))}</p></div>` : ""; })()}`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
 }
 function closeSheet() { $("#sheet").classList.remove("on"); $("#overlay").classList.remove("on"); }
 $("#overlay").addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
-$("#q").addEventListener("input", e => { query = e.target.value.trim(); if (curTab !== "river" && curTab !== "singers") curTab = "singers"; render(); });
+$("#q").addEventListener("input", e => { query = e.target.value.trim(); if (curTab !== "river" && curTab !== "singers" && curTab !== "songs") curTab = "songs"; render(); });
 function applyStatic(lang) {
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n"), entry = I18N[key]; if (!entry) return;
