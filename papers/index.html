@@ -71,6 +71,40 @@ body{
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
 .chip:active{transform:scale(.96)}
 .hits{font-size:13px;color:var(--dim);margin:14px 2px 0}
+/* manner-layout 2026-12-21 (owner directive: lay PAPERS out like MANNER):
+   the field selector is an entrance grid of image tiles — the plate of
+   each field's most-cited paper — instead of folded text chips. */
+.fields{margin-top:30px}
+.fields-h{font-family:Georgia,'Hiragino Mincho ProN',serif;font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.fields-h::after{content:"";flex:1;height:1.6px;background:rgba(34,48,74,.3)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ftile{
+  display:block;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);
+  background:var(--paper);border:2px solid var(--edge);border-radius:12px;overflow:hidden;
+  box-shadow:4px 5px 0 rgba(34,48,74,.13);
+}
+.ftile:active{transform:scale(.98)}
+.ftile .fplate{display:block;background:#1b2440}
+.ftile .fplate img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover}
+.ftile .flabel{display:block;padding:8px 10px 2px;font-weight:800;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.ftile .fcount{display:block;padding:0 10px 9px;font-size:11.5px;color:var(--dim);font-weight:700}
+.ftile[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.ftile[aria-pressed="true"] .fcount{color:rgba(253,251,242,.75)}
+@media (max-width:559px){
+  .fgrid{gap:8px}
+  .ftile .flabel{font-size:12.5px;padding:7px 8px 1px}
+  .ftile .fcount{padding:0 8px 8px}
+}
+/* manner-layout 2026-12-21: on each card the conclusion stands first,
+   in a ruled box under the plate; title and meta follow. */
+.clead{
+  display:block;border:2px solid var(--ink);border-radius:10px;background:rgba(46,95,163,.05);
+  padding:11px 13px 10px;margin:0 0 12px;
+}
+.clead .q{display:block;font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--red);margin:0 0 5px}
+.clead .a{display:block;font-size:15.5px;line-height:1.8;font-weight:600;margin:0}
+.clead .a.ruby-on{line-height:2.15}
+.shelf{scroll-margin-top:84px}
 /* paper cards */
 .shelf{margin-top:8px}
 .pcard{
@@ -289,13 +323,16 @@ ruby rt{font-size:.52em;letter-spacing:.01em}
       </div>
     </header>
 
+    <section class="fields" aria-label="Fields">
+      <h2 class="fields-h"><span data-i18n="fieldsTitle" data-i18n-full>分野から入る</span></h2>
+      <div class="fgrid" id="fgrid"></div>
+    </section>
+
     <section class="search-card" aria-label="Search the shelf">
       <label for="q" data-i18n="searchLabel" data-i18n-full>論文をさがす</label>
       <div class="search-row">
         <input id="q" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="タイトル・著者・キーワード（例：DNA、重力波）">
       </div>
-      <button type="button" class="chip chip-toggle" id="chipsToggle" aria-expanded="false" aria-controls="chips"></button>
-      <div class="chips" id="chips" role="group" aria-label="Fields" hidden></div>
       <p class="hits" id="hits"></p>
     </section>
 
@@ -371,6 +408,8 @@ window.__STUDIO_DICT__ = {
 "searchLabel": {"ja":"論文をさがす","en":"Search the shelf","ko":"논문 찾기","es":"Buscar artículos","fr":"Chercher un article","zh":"找论文","zht":"找論文","it":"Cerca sullo scaffale","pt":"Procurar artigos","de":"Arbeiten suchen"},
 "searchPh": {"ja":"タイトル・著者・キーワード（例：DNA、重力波）","en":"Title, author or keyword (e.g. DNA, gravity)","ko":"제목·저자·키워드 (예: DNA, 중력파)","es":"Título, autor o palabra clave (ej.: ADN, gravedad)","fr":"Titre, auteur ou mot-clé (ex. : ADN, gravité)","zh":"标题·作者·关键词（例：DNA、引力波）","zht":"標題·作者·關鍵詞（例：DNA、引力波）","it":"Titolo, autore o parola chiave (es.: DNA, gravità)","pt":"Título, autor ou palavra-chave (ex.: DNA, gravidade)","de":"Titel, Autor oder Stichwort (z. B. DNA, Gravitation)"},
 "allLabel": {"ja":"すべて","en":"All","ko":"전부","es":"Todo","fr":"Tout","zh":"全部","zht":"全部","it":"Tutti","pt":"Tudo","de":"Alle"},
+"fieldsTitle": {"ja":"分野から入る","en":"Browse by field","ko":"분야로 들어가기","es":"Entrar por tema","fr":"Parcourir par domaine","zh":"按领域浏览","zht":"按領域瀏覽","it":"Sfoglia per campo","pt":"Navegar por área","de":"Nach Gebiet stöbern"},
+"tileCountFmt": {"ja":"{n}本","en":"{n} papers","ko":"{n}편","es":"{n} artículos","fr":"{n} articles","zh":"{n} 篇","zht":"{n} 篇","it":"{n} articoli","pt":"{n} artigos","de":"{n} Arbeiten"},
 "cl_science": {"ja":"うちゅう・物理","en":"Space & Physics","ko":"우주·물리","es":"Espacio y física","fr":"Espace et physique","zh":"宇宙·物理","zht":"宇宙·物理","it":"Spazio e fisica","pt":"Espaço e física","de":"Weltall & Physik"},
 "cl_nature": {"ja":"自然・地球","en":"Nature & Earth","ko":"자연·지구","es":"Naturaleza y Tierra","fr":"Nature et Terre","zh":"自然·地球","zht":"自然·地球","it":"Natura e Terra","pt":"Natureza e Terra","de":"Natur & Erde"},
 "cl_body": {"ja":"からだ・生命","en":"Body & Life","ko":"몸·생명","es":"Cuerpo y vida","fr":"Corps et vie","zh":"身体·生命","zht":"身體·生命","it":"Corpo e vita","pt":"Corpo e vida","de":"Körper & Leben"},
@@ -606,32 +645,40 @@ window.__STUDIO_DICT__ = {
       return hay.indexOf(q) >= 0;
     });
   }
-  function renderChips() {
-    var present = {};
-    PAPERS.forEach(function (p) { present[p.cluster] = true; });
-    var keys = ["all"].concat(CLUSTER_ORDER.filter(function (k) { return present[k]; }));
-    $("chips").innerHTML = keys.map(function (k) {
-      var label = k === "all" ? T("allLabel") : clusterLabel(k);
-      return '<button type="button" class="chip" data-cluster="' + esc(k) + '" aria-pressed="' + (state.cluster === k ? "true" : "false") + '">' + esc(label) + "</button>";
-    }).join("");
-    Array.prototype.forEach.call($("chips").querySelectorAll("[data-cluster]"), function (b) {
-      b.addEventListener("click", function () { state.cluster = b.getAttribute("data-cluster"); closeChips(); renderChips(); renderList(); });
+  /* manner-layout 2026-12-21 (owner directive): the field selector is an
+     entrance grid of image tiles, MANNER-style — each tile carries the
+     plate of the field's most-cited paper. (Function name kept from the
+     BN-806 chip era so the language-switch call sites stay untouched.) */
+  function repSlug(k) {
+    var best = null, bestC = -1;
+    PAPERS.forEach(function (p) {
+      if (k !== "all" && p.cluster !== k) return;
+      var c = Number(p.cited) || 0;
+      if (c > bestC) { bestC = c; best = p; }
     });
-    /* BN-806: the toggle header always names the current selection */
-    var sel = state.cluster === "all" ? T("allLabel") : clusterLabel(state.cluster);
-    $("chipsToggle").innerHTML = esc(sel) + '<span class="ct-chev" aria-hidden="true"></span>';
+    return best ? best.slug : "";
   }
-  /* BN-806: field chips start folded; the toggle opens them, and
-     picking a chip closes the group again (header shows the pick). */
-  function closeChips() {
-    $("chips").hidden = true;
-    $("chipsToggle").setAttribute("aria-expanded", "false");
+  function renderChips() {
+    var present = {}, counts = {};
+    PAPERS.forEach(function (p) { present[p.cluster] = true; counts[p.cluster] = (counts[p.cluster] || 0) + 1; });
+    var keys = ["all"].concat(CLUSTER_ORDER.filter(function (k) { return present[k]; }));
+    $("fgrid").innerHTML = keys.map(function (k) {
+      var label = k === "all" ? T("allLabel") : clusterLabel(k);
+      var n = k === "all" ? PAPERS.length : counts[k];
+      return '<button type="button" class="ftile" data-cluster="' + esc(k) + '" aria-pressed="' + (state.cluster === k ? "true" : "false") + '">' +
+        '<span class="fplate"><img src="img/plates/' + esc(repSlug(k)) + '.webp" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></span>' +
+        '<span class="flabel">' + esc(label) + "</span>" +
+        '<span class="fcount">' + esc(T("tileCountFmt").replace("{n}", n)) + "</span></button>";
+    }).join("");
+    Array.prototype.forEach.call($("fgrid").querySelectorAll("[data-cluster]"), function (b) {
+      b.addEventListener("click", function () {
+        state.cluster = b.getAttribute("data-cluster");
+        renderChips(); renderList();
+        var shelf = $("list");
+        if (shelf && shelf.scrollIntoView) shelf.scrollIntoView({ block: "start" });
+      });
+    });
   }
-  $("chipsToggle").addEventListener("click", function () {
-    var open = $("chips").hidden;
-    $("chips").hidden = !open;
-    $("chipsToggle").setAttribute("aria-expanded", open ? "true" : "false");
-  });
   function badgesHTML(p, extra) {
     var h = '<span class="badge">' + esc(clusterLabel(p.cluster)) + "</span>";
     if (p.nobel) h += '<span class="badge nobel">' + esc(T("nobelBadge")) + "</span>";
@@ -642,17 +689,17 @@ window.__STUDIO_DICT__ = {
   function renderList() {
     var list = filtered();
     $("countChip").textContent = T("countFmt").replace("{n}", PAPERS.length);
-    $("hits").textContent = (state.q.trim() || state.cluster !== "all") ? T("hitsFmt").replace("{n}", list.length) : "";
+    $("hits").textContent = (state.q.trim() || state.cluster !== "all") ? ((state.cluster !== "all" ? clusterLabel(state.cluster) + " · " : "") + T("hitsFmt").replace("{n}", list.length)) : "";
     $("nohits").hidden = list.length > 0;
     $("list").innerHTML = list.map(function (p) {
       var L = loc(p);
       return '<button type="button" class="pcard" data-open="' + esc(p.slug) + '">' +
         '<span class="pplate"><img src="img/plates/' + esc(p.slug) + '.webp" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></span>' +
-        '<span class="badges">' + badgesHTML(p) + "</span>" +
+        '<span class="clead"><span class="q">' + esc(T("conclusionQ")) + '</span><span class="a one-line' + (state.lang === "ja" ? " ruby-on" : "") + '">' + jaRich(L.conclusion) + "</span></span>" +
         "<h3>" + esc(L.title) + "</h3>" +
         (L.title !== p.title ? '<p class="orig-title">' + esc(p.title) + "</p>" : "") +
         '<p class="meta">' + esc(metaLine(p)) + "</p>" +
-        '<p class="one-line' + (state.lang === "ja" ? " ruby-on" : "") + '"><b>' + esc(T("namely")) + "</b>" + jaRich(L.conclusion) + "</p>" +
+        '<span class="badges">' + badgesHTML(p) + "</span>" +
         "</button>";
     }).join("");
     Array.prototype.forEach.call($("list").querySelectorAll("[data-open]"), function (b) {
