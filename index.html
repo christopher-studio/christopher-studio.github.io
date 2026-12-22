@@ -100,15 +100,23 @@ a{color:inherit}
 
 /* ---------- studio signage plate (smoked glass) ---------- */
 .signbar{
-  position:relative;
+  position:relative;isolation:isolate;
   display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;
   padding:11px clamp(20px,4.5vw,54px) 12px;
-  background:linear-gradient(165deg, rgba(19,20,24,.86), rgba(11,12,14,.78));
-  -webkit-backdrop-filter:blur(7px) saturate(1.02) brightness(.96);
-  backdrop-filter:blur(7px) saturate(1.02) brightness(.96);
   border-bottom:2px solid var(--edge);
   color:var(--bone);
   box-shadow:0 12px 28px rgba(11,12,14,.6);
+}
+/* PERF (2026-12-21): the glass lives on an empty ::before layer behind
+   the content, never on the content-bearing element itself — if the
+   backdrop pass lags or fails (iPad Safari paint starvation), only the
+   tint lags; the words and art always paint. Same gradient, same blur,
+   same sampling area as the old on-element glass. */
+.signbar::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(165deg, rgba(19,20,24,.86), rgba(11,12,14,.78));
+  -webkit-backdrop-filter:blur(7px) saturate(1.02) brightness(.96);
+  backdrop-filter:blur(7px) saturate(1.02) brightness(.96);
 }
 .signbar::after{ /* the red seal under the sign, like a studio door's ON AIR strip */
   content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--rec);
@@ -221,15 +229,21 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 
 /* ---------- the desk: turntable + mixing console (smoked glass) ---------- */
 .desk{
+  position:relative;isolation:isolate;
   margin-top:clamp(16px,2.6vh,26px);
   display:grid;grid-template-columns:auto 1fr;gap:10px clamp(22px,3vw,34px);align-items:center;
-  background:rgba(237,232,220,.045);
-  -webkit-backdrop-filter:blur(8px) saturate(1.02) brightness(.96);
-  backdrop-filter:blur(8px) saturate(1.02) brightness(.96);
   border:2px solid var(--edge);border-radius:16px;
   padding:14px 18px 15px;
   box-shadow:0 14px 30px rgba(11,12,14,.5);
   font-family:var(--mono);
+}
+/* PERF (2026-12-21): desk glass on an empty ::before layer, same
+   pattern as .signbar::before — content never waits on the backdrop. */
+.desk::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:rgba(237,232,220,.045);
+  -webkit-backdrop-filter:blur(8px) saturate(1.02) brightness(.96);
+  backdrop-filter:blur(8px) saturate(1.02) brightness(.96);
 }
 
 /* the turntable — it really plays (see the deck script).
@@ -557,10 +571,17 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
   position:relative;height:100%;
   display:flex;flex-direction:column;
   border:2.5px solid var(--edge);border-radius:var(--r-lg);
-  /* smoked liquid glass over the dark studio */
+  /* smoked liquid glass over the dark studio.
+     PERF (2026-12-21, iPad paint-starvation fix): no backdrop-filter on
+     .card-in itself anymore. Every door's ground (#cardInX below) is a
+     fully opaque theme gradient, so the blur/refraction was painted
+     under opaque paint — invisible, yet the engine still re-rastered
+     ~160k px² of backdrop per door on every animation frame and scroll
+     tick, and on iPad Safari the card interiors (art, text) starved
+     behind that pass and never painted. The tint gradient stays; the
+     backdrop pass goes. Doors that ever ship without an opaque theme
+     ground get the flat coal fallback at the bottom of this sheet. */
   background:linear-gradient(160deg, rgba(237,232,220,.075), rgba(237,232,220,.028));
-  -webkit-backdrop-filter:blur(9px) saturate(1.02) brightness(.96);
-  backdrop-filter:blur(9px) saturate(1.02) brightness(.96);
   box-shadow:0 20px 38px rgba(11,12,14,.55);
   padding:14px 14px 16px;
   transform:rotate(var(--tilt));
@@ -632,8 +653,9 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
   width:100%;max-width:540px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;
   color:var(--bone);border:2.5px solid var(--edge);border-bottom:none;border-radius:var(--r-lg) var(--r-lg) 0 0;
   background:linear-gradient(160deg, rgba(28,29,35,.92), rgba(19,20,24,.94));
-  -webkit-backdrop-filter:blur(9px) saturate(1.02) brightness(.96);
-  backdrop-filter:blur(9px) saturate(1.02) brightness(.96);
+  /* PERF (2026-12-21): backdrop-filter removed — the panel floats over
+     the uniform dim overlay, so the blur sampled a flat colour and
+     showed nothing, while still costing a full backdrop pass. */
   box-shadow:0 -18px 48px rgba(11,12,14,.6);
   padding:22px 22px calc(20px + env(safe-area-inset-bottom));
   transform:translateY(16px);transition:transform .24s var(--spring);
@@ -676,15 +698,21 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
 
 /* studio door plate: the engraved sign over each door (smoked glass) */
 .roomplate{
+  position:relative;isolation:isolate;
   display:flex;align-items:center;gap:11px;
-  background:rgba(237,232,220,.05);
-  -webkit-backdrop-filter:blur(6px) saturate(1.02) brightness(.96);
-  backdrop-filter:blur(6px) saturate(1.02) brightness(.96);
   border:2px solid var(--edge);border-radius:11px;
   padding:7px 13px 8px;margin-bottom:12px;
   height:37px;   /* card unification (2026-12-21): the header block is the
                     same height on every door, at every width — the fixed
                     heights per breakpoint live with their media queries */
+}
+/* PERF (2026-12-21): room-plate glass on an empty ::before layer —
+   the plate's words never wait on the backdrop pass. */
+.roomplate::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:rgba(237,232,220,.05);
+  -webkit-backdrop-filter:blur(6px) saturate(1.02) brightness(.96);
+  backdrop-filter:blur(6px) saturate(1.02) brightness(.96);
 }
 .roomplate .no{
   font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:.06em;color:var(--bone);
@@ -782,11 +810,16 @@ footer{
   font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--dim);font-weight:600;
 }
 footer .f-pill{
+  position:relative;isolation:isolate;
   display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  border:1.5px solid var(--edge);border-radius:999px;padding:6px 13px 7px;color:var(--bone);
+}
+/* PERF (2026-12-21): footer-pill glass on an empty ::before layer. */
+footer .f-pill::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
   background:rgba(237,232,220,.05);
   -webkit-backdrop-filter:blur(6px) saturate(1.02) brightness(.96);
   backdrop-filter:blur(6px) saturate(1.02) brightness(.96);
-  border:1.5px solid var(--edge);border-radius:999px;padding:6px 13px 7px;color:var(--bone);
 }
 footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:none;
   box-shadow:0 0 8px rgba(255,59,48,.5)}
@@ -800,24 +833,28 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
    The filters are built per element by the lg script at the end of
    the body; everywhere the url() form is not understood — and under
    reduced transparency below — the plain glass renders unchanged. */
-@supports (backdrop-filter: url("#lgCardA")){
-  #cardInA.lg-on{backdrop-filter:url("#lgCardA") blur(9px) saturate(1.02) brightness(.96)}
-  #cardInP.lg-on{backdrop-filter:url("#lgCardP") blur(9px) saturate(1.02) brightness(.96)}
-  #cardInC.lg-on{backdrop-filter:url("#lgCardC") blur(9px) saturate(1.02) brightness(.96)}
-  #signBar.lg-on{backdrop-filter:url("#lgSign") blur(7px) saturate(1.02) brightness(.96)}
+/* PERF (2026-12-21): the door cards (#cardIn*) and the app-guide card
+   no longer take a lens — their grounds are opaque (doors) or the
+   backdrop is a flat dim (guide panel), so the refraction was
+   invisible yet still re-rastered per frame. The remaining lenses sit
+   on the ::before glass layers, behind the content they serve. */
+@supports (backdrop-filter: url("#lgSign")){
+  #signBar.lg-on::before{backdrop-filter:url("#lgSign") blur(7px) saturate(1.02) brightness(.96)}
   #badgeGlass.lg-on{backdrop-filter:url("#lgBadge") blur(6px) saturate(1.02) brightness(.96)}
-  #deskStrip.lg-on{backdrop-filter:url("#lgDesk") blur(8px) saturate(1.02) brightness(.96)}
-  #roomPlateA.lg-on{backdrop-filter:url("#lgRoomA") blur(6px) saturate(1.02) brightness(.96)}
-  #roomPlateP.lg-on{backdrop-filter:url("#lgRoomP") blur(6px) saturate(1.02) brightness(.96)}
-  #roomPlateC.lg-on{backdrop-filter:url("#lgRoomC") blur(6px) saturate(1.02) brightness(.96)}
-  #footPill.lg-on{backdrop-filter:url("#lgFoot") blur(6px) saturate(1.02) brightness(.96)}
+  #deskStrip.lg-on::before{backdrop-filter:url("#lgDesk") blur(8px) saturate(1.02) brightness(.96)}
+  #roomPlateA.lg-on::before{backdrop-filter:url("#lgRoomA") blur(6px) saturate(1.02) brightness(.96)}
+  #roomPlateP.lg-on::before{backdrop-filter:url("#lgRoomP") blur(6px) saturate(1.02) brightness(.96)}
+  #roomPlateC.lg-on::before{backdrop-filter:url("#lgRoomC") blur(6px) saturate(1.02) brightness(.96)}
+  #footPill.lg-on::before{backdrop-filter:url("#lgFoot") blur(6px) saturate(1.02) brightness(.96)}
   #appGuideBtn.lg-on{backdrop-filter:url("#lgGuideBar") blur(8px) saturate(1.02) brightness(.96)}
-  #appGuideCard.lg-on{backdrop-filter:url("#lgGuideCard") blur(9px) saturate(1.02) brightness(.96)}
 }
 
 /* ---------- glass fallbacks: fully opaque, dark ---------- */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .card-in{background:var(--coal)}
+  /* PERF (2026-12-21): no backdrop pass anywhere -> the ::before glass
+     layers go transparent so the flat opaque grounds below read as-is */
+  .signbar::before,.desk::before,.roomplate::before,footer .f-pill::before{background:transparent}
   .signbar{background:var(--void)}
   .desk{background:var(--coal)}
   .roomplate{background:var(--rack)}
@@ -838,10 +875,15 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   footer .f-pill{background:var(--coal)}
   .app-guide-btn{background:var(--coal)}
   .ag-card{background:var(--coal)}
-  #cardInA.lg-on,#cardInP.lg-on,#cardInC.lg-on,#signBar.lg-on,#badgeGlass.lg-on,
-  #deskStrip.lg-on,#roomPlateA.lg-on,#roomPlateP.lg-on,#roomPlateC.lg-on,#footPill.lg-on,
-  #appGuideBtn.lg-on,#appGuideCard.lg-on{
+  #signBar.lg-on,#badgeGlass.lg-on,#appGuideBtn.lg-on{
     -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  /* PERF (2026-12-21): the decoupled glass layers follow the same
+     reduced-transparency rule — no blur, no tint, flat ground shows */
+  .signbar::before,.desk::before,.roomplate::before,footer .f-pill::before,
+  #signBar.lg-on::before,#deskStrip.lg-on::before,#roomPlateA.lg-on::before,
+  #roomPlateP.lg-on::before,#roomPlateC.lg-on::before,#footPill.lg-on::before{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:transparent;
   }
 }
 
@@ -1634,7 +1676,11 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .sd-wave rect{transform-box:fill-box;transform-origin:center}
 .mn-fold{animation:mnFold 6s ease-in-out infinite}
 @keyframes mnFold{0%,100%{opacity:.55}50%{opacity:1}}
-@media (prefers-reduced-motion: reduce){.sd-cone,.sd-wave rect,.mn-fold{animation:none!important}}
+.mn-napkin{transform-box:view-box;transform-origin:76px 30px;animation:mnSway 5s ease-in-out infinite}
+@keyframes mnSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.4deg)}}
+.mn-ring{animation:mnGlint 3.2s ease-in-out infinite}
+@keyframes mnGlint{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.sd-cone,.sd-wave rect,.mn-fold,.mn-napkin,.mn-ring{animation:none!important}}
 </style>
 <style id="portal-review-css">
 /* ===== portal fresh-review 2026-12-21 (P-01..P-12) — additive only ===== */
@@ -2220,7 +2266,7 @@ html[data-pr-season="summer"] #prAmb{filter:saturate(1.15)}
           <span class="onair" data-i18n="statusManner"><i></i>IN GOOD FORM</span>
         </div>
         <div class="logo-stage st-mn">
-          <div class="logo-box has-compact" data-logo="manner"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 112" class="logo-svg logo-manner" role="img" aria-label="MANNER"><text x="6" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#33302A">M</text><g class="mn-napkin"><path d="M76 30 L57 84 L95 84 Z" fill="#FDFBF5" stroke="#A98534" stroke-width="2.6" stroke-linejoin="round"/><path class="mn-fold" d="M76 30 L76 84 M64 57 L88 57" stroke="#A98534" stroke-width="1.6" fill="none"/></g><text x="102" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#33302A">NNER</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 12 300 88" class="logo-compact logo-manner" role="img" aria-label="MANNER"><text x="6" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#33302A">M</text><g class="mn-napkin"><path d="M76 30 L57 84 L95 84 Z" fill="#FDFBF5" stroke="#A98534" stroke-width="2.6" stroke-linejoin="round"/><path class="mn-fold" d="M76 30 L76 84 M64 57 L88 57" stroke="#A98534" stroke-width="1.6" fill="none"/></g><text x="102" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#33302A">NNER</text></svg></div>
+          <div class="logo-box has-compact" data-logo="manner"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 112" class="logo-svg logo-manner" role="img" aria-label="MANNER"><ellipse cx="150" cy="100" rx="134" ry="8.5" fill="none" stroke="#A98534" stroke-width="2.2"/><ellipse cx="150" cy="100" rx="118" ry="6" fill="none" stroke="#A98534" stroke-width="1" opacity=".55"/><g stroke="#8A6D2F" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M8 34 V52 M2 34 V46 M14 34 V46 M2 46 Q8 53 14 46 M8 52 V86"/></g><g stroke="#8A6D2F" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M290 32 Q297 52 290 70 V86 M290 32 V70"/></g><g transform="translate(14,0)"><text x="6" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#33302A">M</text><g class="mn-napkin"><path d="M76 30 L57 84 L95 84 Z" fill="#FDFBF5" stroke="#A98534" stroke-width="2.6" stroke-linejoin="round"/><path d="M76 30 L76 84 L95 84 Z" fill="#EFE6CE"/><path d="M76 30 L64 84 M76 30 L88 84" stroke="#C9B98A" stroke-width="1" fill="none"/><path class="mn-fold" d="M76 30 L76 84 M64 57 L88 57" stroke="#A98534" stroke-width="1.6" fill="none"/><path d="M67 74 L85 74" stroke="#A98534" stroke-width="1.2" stroke-dasharray="3 2.4" fill="none"/><g class="mn-ring"><rect x="66" y="54" width="20" height="9" rx="3" fill="#A98534"/><text x="76" y="61.5" font-family="'Courier New',monospace" font-size="7" font-weight="700" fill="#FDFBF5" text-anchor="middle">N</text></g></g><text x="102" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#33302A">NNER</text></g><text x="150" y="107.5" font-family="'Courier New',monospace" font-size="7" letter-spacing="2.6" fill="#A98534" text-anchor="middle">GRACE, PRACTISED</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 8 300 102" class="logo-compact logo-manner" role="img" aria-label="MANNER"><ellipse cx="150" cy="100" rx="134" ry="8.5" fill="none" stroke="#A98534" stroke-width="2.2"/><ellipse cx="150" cy="100" rx="118" ry="6" fill="none" stroke="#A98534" stroke-width="1" opacity=".55"/><g stroke="#8A6D2F" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M8 34 V52 M2 34 V46 M14 34 V46 M2 46 Q8 53 14 46 M8 52 V86"/></g><g stroke="#8A6D2F" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M290 32 Q297 52 290 70 V86 M290 32 V70"/></g><g transform="translate(14,0)"><text x="6" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#33302A">M</text><g class="mn-napkin"><path d="M76 30 L57 84 L95 84 Z" fill="#FDFBF5" stroke="#A98534" stroke-width="2.6" stroke-linejoin="round"/><path d="M76 30 L76 84 L95 84 Z" fill="#EFE6CE"/><path d="M76 30 L64 84 M76 30 L88 84" stroke="#C9B98A" stroke-width="1" fill="none"/><path class="mn-fold" d="M76 30 L76 84 M64 57 L88 57" stroke="#A98534" stroke-width="1.6" fill="none"/><path d="M67 74 L85 74" stroke="#A98534" stroke-width="1.2" stroke-dasharray="3 2.4" fill="none"/><g class="mn-ring"><rect x="66" y="54" width="20" height="9" rx="3" fill="#A98534"/><text x="76" y="61.5" font-family="'Courier New',monospace" font-size="7" font-weight="700" fill="#FDFBF5" text-anchor="middle">N</text></g></g><text x="102" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#33302A">NNER</text></g><text x="150" y="107.5" font-family="'Courier New',monospace" font-size="7" letter-spacing="2.6" fill="#A98534" text-anchor="middle">GRACE, PRACTISED</text></svg></div>
         </div>
         <div class="tile-main">
           <h2 class="vh">MANNER — The World's Manners</h2>
@@ -2495,11 +2541,6 @@ html[data-pr-season="summer"] #prAmb{filter:saturate(1.15)}
       <span class="td-signfig" id="tdSignFig" aria-hidden="true"></span>
       <span class="td-t" id="tdSignT">—</span>
       <span class="td-s" id="tdSignS"></span>
-    </a>
-    <a class="td-card" href="brain/" id="tdKnowCard">
-      <span class="td-lab" data-i18n="todayKnow" data-i18n-full>TODAY'S KNOWLEDGE</span>
-      <span class="td-t" id="tdKnowT">—</span>
-      <span class="td-s" id="tdKnowS"></span>
     </a>
     <a class="td-card" href="cocktails/">
       <span class="td-lab" data-i18n="todayDrink" data-i18n-full>TODAY'S POUR</span>
@@ -3694,7 +3735,7 @@ window.__AG_TEXT__ = {
   try{
     if(!window.CSS || !CSS.supports) return;
     if(!CSS.supports("backdrop-filter","blur(1px)")) return;
-    if(!CSS.supports("backdrop-filter","url(\"#lgCardA\")")) return;
+    if(!CSS.supports("backdrop-filter","url(\"#lgSign\")")) return;
     var defs = document.getElementById("lgDefs");
     if(!defs) return;
     var MAP = "portal-lg-map.png";
@@ -3740,10 +3781,11 @@ window.__AG_TEXT__ = {
         else built[i].el.classList.add("lg-on");
       }
     }
-    build(document.getElementById("cardInA"), "lgCardA", 40, 26);
-    build(document.getElementById("cardInP"), "lgCardP", 40, 26);
-    build(document.getElementById("cardInC"), "lgCardC", 40, 26);
-    build(document.getElementById("cardInT"), "lgCardT", 40, 26);
+    /* PERF (2026-12-21): the four door-card lenses (lgCardA/P/C/T) are
+       retired — the doors' grounds are opaque theme gradients, so the
+       refraction never showed, yet each lens forced a full-card
+       backdrop raster on every frame. The smaller surfaces keep
+       theirs, now riding on ::before glass layers. */
     /* studio round: gentler lenses for the smaller surfaces —
        sign plate 14, badge lens 18, directory 16, room plates 12,
        footer pill 10. Text is never distorted (backdrop only). */
@@ -3755,10 +3797,11 @@ window.__AG_TEXT__ = {
     build(document.getElementById("roomPlateC"), "lgRoomC", 12, 12);
     build(document.getElementById("roomPlateT"), "lgRoomT", 12, 12);
     build(document.getElementById("footPill"), "lgFoot", 10, 10);
-    /* BN-526: the app-guide surfaces join the same lens family —
-       bar 14 like the sign plate, panel card 16 like the desk. */
+    /* BN-526: the app-guide bar joins the same lens family —
+       bar 14 like the sign plate. (The panel card's lens was retired
+       in the 2026-12-21 perf pass: its backdrop is the flat dim
+       overlay, so the refraction showed nothing.) */
     build(document.getElementById("appGuideBtn"), "lgGuideBar", 14, 18);
-    build(document.getElementById("appGuideCard"), "lgGuideCard", 16, 18);
     apply();
     if(mq.addEventListener) mq.addEventListener("change", apply);
     window.addEventListener("load", function(){
@@ -6502,8 +6545,6 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     var sSer=Math.round(Date.UTC(sNow.getFullYear(),sNow.getMonth(),sNow.getDate())/86400000);
     var s=sPool.length?sPool[sSer%sPool.length]:null;
     if(s){ setT('tdSignT', titleOf(s)); setT('tdSignS', snippetOf(s, 2)); fillSignFig(s); }
-    var k=pick(d.brain, d.digest.knowCount);
-    if(k){ setT('tdKnowT', titleOf(k)); setT('tdKnowS', snippetOf(k)); var kc=document.getElementById('tdKnowCard'); if(kc&&k[2]) kc.href=k[2]; }
     var c=pick(d.cocktails);
     if(c){ setT('tdDrinkT', titleOf(c)); setT('tdDrinkS', snippetOf(c)); }
     var p=pick(d.digest.paper);
@@ -8212,7 +8253,7 @@ var S={
  play:{ja:'遊ぶ',en:'Play',ko:'놀다',es:'Jugar',fr:'Jouer',zh:'玩',zht:'玩',pt:'Jogar',de:'Spielen',it:'Giocare'},
  playS:{ja:'ARCADE — 30秒で1ゲーム',en:'ARCADE — a game in 30 seconds',ko:'ARCADE — 30초 게임',es:'ARCADE — un juego en 30 s',fr:'ARCADE — un jeu en 30 s',zh:'ARCADE — 30秒一局',zht:'ARCADE — 30秒一局',pt:'ARCADE — um jogo em 30 s',de:'ARCADE — ein Spiel in 30 s',it:'ARCADE — un gioco in 30 s'},
  know:{ja:'知る',en:'Learn',ko:'알다',es:'Aprender',fr:'Découvrir',zh:'学',zht:'學',pt:'Aprender',de:'Entdecken',it:'Scoprire'},
- knowS:{ja:'BRAIN — 今日の知識から',en:'BRAIN — start with today\u2019s knowledge',ko:'BRAIN — 오늘의 지식부터',es:'BRAIN — el saber de hoy',fr:'BRAIN — le savoir du jour',zh:'BRAIN — 从今日知识开始',zht:'BRAIN — 從今日知識開始',pt:'BRAIN — o saber de hoje',de:'BRAIN — Wissen des Tages',it:'BRAIN — la conoscenza di oggi'},
+ knowS:{ja:'BRAIN — 1件3分で読める',en:'BRAIN — one idea in ~3 minutes',ko:'BRAIN — 한 가지 아이디어, 약 3분',es:'BRAIN — una idea en ~3 minutos',fr:'BRAIN — une idée en ~3 minutes',zh:'BRAIN — 一个想法，约3分钟',zht:'BRAIN — 一個想法，約3分鐘',pt:'BRAIN — uma ideia em ~3 minutos',de:'BRAIN — eine Idee in ~3 Minuten',it:'BRAIN — un\u2019idea in ~3 minuti'},
  look:{ja:'調べる',en:'Look up',ko:'찾다',es:'Buscar',fr:'Chercher',zh:'查',zht:'查',pt:'Procurar',de:'Nachschlagen',it:'Cercare'},
  lookS:{ja:'全室検索 — 映画・薬・銘柄まで',en:'Search every room — films, medicines, brands',ko:'전실 검색 — 영화·약·銘柄까지',es:'Busca en todo — películas, medicinas, marcas',fr:'Recherche partout — films, médicaments, marques',zh:'全室搜索 — 电影·药品·品牌',zht:'全室搜尋 — 電影·藥品·品牌',pt:'Busca em tudo — filmes, remédios, marcas',de:'Alle Räume — Filme, Arzneien, Marken',it:'Cerca ovunque — film, farmaci, marche'},
  todayShelf:{ja:'今日の棚',en:'TODAY\u2019S SHELF',ko:'오늘의 선반',es:'ESTANTE DE HOY',fr:'ÉTAGÈRE DU JOUR',zh:'今日货架',zht:'今日貨架',pt:'PRATELEIRA DE HOJE',de:'HEUTIGES REGAL',it:'SCAFFALE DI OGGI'},
@@ -8299,7 +8340,6 @@ function buildShelf(){
     var host=document.getElementById('prChips'); var det=document.getElementById('prShelf'); if(!host||!det) return; if(!d){ det.remove(); return; } var s=serial(); var chips=[];
     function pick(pool){ return pool&&pool.length?pool[s%pool.length]:null; }
     var k=pick(d.brain), p=pick(d.digest&&d.digest.paper), tb=pick(d.tobacco), sg=pick(d.digest&&d.digest.sign), ph=pick(d.digest&&d.digest.photo);
-    if(k) chips.push(['tKnow',titleOf(k),k[2]||'brain/']);
     if(p) chips.push(['tPaper',titleOf(p),(d.digest.paper[s%d.digest.paper.length]||[])[2]||'papers/']);
     if(tb) chips.push(['tBox',titleOf(tb),'tobacco/']);
     if(sg) chips.push(['tSign',titleOf(sg),'signs/']);
@@ -8400,6 +8440,62 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 document.addEventListener('studio-lang-change',function(){ ['prTop','prShelf','prContinue','prShare'].forEach(function(id){ var e=document.getElementById(id); if(e) e.remove(); }); buildAll(); });
 })();
 
+</script>
+<script>
+/* PERF GUARD (2026-12-21, iPad paint-starvation fix): infinite
+   animations only run while their section is on screen (or near it).
+   Off-screen doors kept repainting forever — dozens of animated layers
+   re-rastering under glass — and on iPad Safari the compositor fell so
+   far behind that card interiors never painted at all. Visible motion
+   is untouched: anything in view animates exactly as designed, and a
+   section resumes the moment it comes back. Finite animations (the
+   .rv rise-in) are never paused. The tab-hidden case pauses the whole
+   page. Decoration only — a failure here must never break the door. */
+(function(){
+  try{
+    if(!("IntersectionObserver" in window)) return;
+    var paused = new Map();   /* section -> [animations we paused] */
+    var offscreen = new Set();
+    function infiniteRunning(root, out){
+      var els = root.querySelectorAll ? [root].concat(Array.prototype.slice.call(root.querySelectorAll("*"))) : [root];
+      for(var i=0;i<els.length;i++){
+        var el = els[i];
+        if(!el.getAnimations) continue;
+        var as = el.getAnimations();
+        for(var j=0;j<as.length;j++){
+          var a = as[j], t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+          if(t && t.iterations === Infinity && a.playState === "running") out.push(a);
+        }
+      }
+    }
+    function pauseTree(sec){
+      if(paused.has(sec)) return;
+      var list = [];
+      infiniteRunning(sec, list);
+      for(var i=0;i<list.length;i++){ try{ list[i].pause(); }catch(e){} }
+      paused.set(sec, list);
+      if(sec.querySelectorAll) sec.querySelectorAll("svg").forEach(function(sv){ if(sv.pauseAnimations) try{ sv.pauseAnimations(); }catch(e){} });
+    }
+    function resumeTree(sec){
+      var list = paused.get(sec);
+      if(list){ for(var i=0;i<list.length;i++){ try{ list[i].play(); }catch(e){} } paused.delete(sec); }
+      if(sec.querySelectorAll) sec.querySelectorAll("svg").forEach(function(sv){ if(sv.unpauseAnimations) try{ sv.unpauseAnimations(); }catch(e){} });
+    }
+    var secs = document.querySelectorAll(".card, .hero, .desk, .signbar, .badge, .xsearch, .today, footer");
+    var seen = new Set();
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ offscreen.delete(en.target); resumeTree(en.target); }
+        else { offscreen.add(en.target); pauseTree(en.target); }
+      });
+    }, { rootMargin: "30% 0px 30% 0px", threshold: 0 });
+    secs.forEach(function(s){ if(!seen.has(s)){ seen.add(s); io.observe(s); } });
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden){ seen.forEach(function(s){ pauseTree(s); }); }
+      else { seen.forEach(function(s){ if(!offscreen.has(s)) resumeTree(s); }); }
+    });
+  }catch(e){ /* decoration only — never break the door */ }
+})();
 </script>
 </body>
 </html>

@@ -510,35 +510,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 12px 6px; }
 
-      /* 今日の知識 (2026-12-08): a permanent featured card at the face
-         of the view, between the mode head and the main area. One
-         library entry per day, chosen deterministically from the
-         local date. flex 0 0 auto like the head, so it never gives
-         up its height to the stage or the list. */
-      .bv-today { flex: 0 0 auto; margin: 2px 12px 8px; padding: 10px 14px 12px; border: 1px solid #22335c; border-radius: 14px; background: linear-gradient(180deg, rgba(23,34,61,.88), rgba(13,21,38,.88)); }
-      .bv-today[hidden] { display: none; }
-      .bv-today-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
-      .bv-today-label { font-family: var(--mono, monospace); font-size: 10.5px; font-weight: 700; letter-spacing: .22em; color: #9fb0cc; }
-      .bv-today-date { font-size: 11px; color: #7286a8; }
-      .bv-today-genre { margin-left: auto; font-size: 11px; font-weight: 700; color: #a9c2e8; background: #131c30; border: 1px solid #26355a; border-radius: 999px; padding: 3px 10px 4px; }
-      .bv-today-title { margin: 7px 0 5px; font-size: 17px; font-weight: 800; line-height: 1.45; color: #e8ecf4; }
-      .bv-today-body { margin: 0; font-size: 13.5px; line-height: 1.7; color: #b9c6de; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-      .bv-today-open { margin-top: 10px; min-height: 40px; border: 0; border-radius: 999px; background: #e8ecf4; color: #0a1122; font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 8px 16px; cursor: pointer; }
-      .bv-today-open:active { transform: scale(.97); }
-      /* Collapsible (2026-12-18, Ryuichi directive): the card rests
-         in a compact strip — head row + one title line + the toggle —
-         so the view below gets the height; tapping the toggle opens
-         the full card (excerpt + open button) in place. The card is
-         flex 0 0 auto in the column root, so every pixel it gives
-         up goes straight to .bv-main. Display-only state: nothing
-         is stored and the day's pick is untouched. */
-      .bv-today-toggle { flex: 0 0 auto; min-height: 36px; border: 1px solid #26355a; border-radius: 999px; background: #131c30; color: #a9c2e8; font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 6px 13px; cursor: pointer; }
-      .bv-today-toggle:active { transform: scale(.97); }
-      .bv-today.is-mini { padding: 8px 14px 9px; }
-      .bv-today.is-mini .bv-today-title { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin: 5px 0 0; }
-      .bv-today.is-mini .bv-today-body, .bv-today.is-mini .bv-today-open { display: none; }
-      @media (max-width: 640px) { .bv-today.is-mini { padding: 8px 12px 9px; } }
-      @media (max-width: 640px) { .bv-today { margin: 2px 8px 6px; padding: 9px 12px 11px; } .bv-today-title { font-size: 15.5px; } .bv-today-body { -webkit-line-clamp: 2; } }
 
       .bv-title { font-family: var(--font-display); font-size: 16.5px; font-weight: 900; letter-spacing: 0.02em; }
 
@@ -566,9 +537,9 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-shelf .nm { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; line-height: 1.3; }
 
-      .bv-stagewrap { flex: 1 1 auto; min-width: 0; position: relative; touch-action: none; }
+      .bv-stagewrap { flex: 1 1 auto; min-width: 0; position: relative; touch-action: pan-y; }
 
-      .bv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+      .bv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 
       .bv-hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 700; color: #5f7296; pointer-events: none; }
 
@@ -587,12 +558,19 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
          stage so a tap inside fullscreen still opens the reader
          over it. */
       .bv-stagewrap.bv-fs { position: fixed; inset: 0; z-index: 100010; background: #05070d; height: 100vh; height: 100dvh; }
+      /* Figure-only mode keeps the figure's own gestures: no page scroll to yield to. */
+      .bv-stagewrap.bv-fs, .bv-stagewrap.bv-fs .bv-canvas { touch-action: none; }
 
       .bv-root.bv-fs-on .bv-stagewrap { margin-right: 0 !important; }
 
       .bv-root.bv-fs-on .bv-panel { z-index: 100020; }
 
       .bv-root.bv-fs-on .bv-panel-tab { z-index: 100030; }
+      /* In figure-only mode the restore tab becomes a tall tab on
+         the bottom-right edge: anchored clear of the exit button
+         (top-right), long enough for the vertical label + title to
+         breathe in every language. */
+      .bv-root.bv-fs-on .bv-panel-tab { position: fixed; right: 0; top: auto; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: none; width: 48px; min-height: 216px; max-height: calc(100dvh - 168px); padding: 20px 11px; font-size: 12.5px; letter-spacing: .08em; line-height: 1.6; border-radius: 12px 0 0 12px; display: flex; align-items: center; justify-content: center; }
 
       .bv-root.bv-fs-on .bv-full { z-index: 100040; }
 
@@ -6243,170 +6221,7 @@ body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
 })();
 </script>
 
-<script>
-/* ============ 今日の知識 — Today's Knowledge (2026-12-08) ============
-   A permanent featured slot at the face of the BRAIN view: one
-   library entry per day, read as a short piece. The pick follows
-   the shared STUDIO daily-pick convention (unified 2026-12-11):
-   the local calendar date becomes a day serial,
-   Math.round(Date.UTC(y, m, d) / 86400000) from the local date
-   parts, and serial modulo the library size picks the entry —
-   the same rule the portal's digest card and HANDS' sign of the
-   day use, over the same pool (the library topics, in order), so
-   the portal card and this card always show the same entry. The
-   same entry all day, a new one tomorrow, no storage involved.
-   (Before 2026-12-11 this card used an FNV-1a hash of the date
-   string while the portal used a different seed over a different
-   pool, and the two showed different entries — do not
-   reintroduce a second formula.) The card is inserted into
-   .bv-root between the mode head and the main area once the view's
-   skeleton exists, and is rebuilt in place (never re-inserted).
-   Texts: the label and button strings are registered in
-   window.__STUDIO_DICT__ above (todayLabel / todayOpen) and driven
-   here from the same table; the entry's title/body come through
-   the library engine's own localiser (__libTopicText), and the
-   shelf chip carries the Japanese shelf name, which the view's
-   genre-name swapper localises like every other shelf label.
-   The button opens the very entry in the reader through the
-   view's public surface (__BRAIN_VIEW__.selectNode + openFull),
-   so the card always lands on the entry's real place. */
-(function () {
-  "use strict";
-  var GENRE_JA_BY_CODE = { mech: "仕組み・機械", math: "数学", digital: "コンピュータ・デジタル", science: "科学", nature: "自然と宇宙", body: "体と脳", music: "音楽", food: "食・ドリンク", hosp: "ホスピタリティ", sports: "スポーツ", games: "チェス・ゲーム", history: "歴史と文化", city: "街と交通", money: "お金と社会", marketing: "マーケティング", words: "言葉・言語", visual: "写真・映像", other: "その他", psych: "心理学", histories: "歴史" };
-  var LABEL = { en: "TODAY'S KNOWLEDGE", ja: "今日の知識", ko: "오늘의 지식", zh: "今日知识", zht: "今日知識", es: "CONOCIMIENTO DE HOY", fr: "SAVOIR DU JOUR", de: "WISSEN DES TAGES", pt: "CONHECIMENTO DE HOJE", it: "CONOSCENZA DI OGGI" };
-  var OPEN = { en: "Open this entry", ja: "この知識を開く", ko: "이 지식 열기", zh: "打开这条知识", zht: "打開這條知識", es: "Abrir esta entrada", fr: "Ouvrir cette entrée", de: "Diesen Eintrag öffnen", pt: "Abrir esta entrada", it: "Apri questa voce" };
-  var MORE = { en: "Expand", ja: "ひらく", ko: "펼치기", zh: "展开", zht: "展開", es: "Expandir", fr: "Déplier", de: "Aufklappen", pt: "Expandir", it: "Espandi" };
-  var LESS = { en: "Collapse", ja: "たたむ", ko: "접기", zh: "收起", zht: "收起", es: "Contraer", fr: "Replier", de: "Zuklappen", pt: "Recolher", it: "Comprimi" };
-  var LOCALE = { en: "en-US", ja: "ja-JP", ko: "ko-KR", zh: "zh-CN", zht: "zh-TW", es: "es-ES", fr: "fr-FR", de: "de-DE", pt: "pt-PT", it: "it-IT" };
-  function lang() {
-    try { if (window.arcadeLang) return window.arcadeLang(); } catch (e) {}
-    return "en";
-  }
-  function dayKey(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-  function daySerial(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
-  function excerpt(text) {
-    var t = String(text || "").split("\n").filter(function (p) { return p.trim(); })[0] || "";
-    if (t.length <= 170) return t;
-    var cut = t.slice(0, 170);
-    var p = Math.max(cut.lastIndexOf("。"), cut.lastIndexOf("、"), cut.lastIndexOf(" "));
-    if (p > 90) cut = cut.slice(0, p + 1);
-    return cut + "…";
-  }
-  var card = null, curIdx = -1, curDay = "", topicsRef = null;
-  /* Collapse state (2026-12-18): compact by default, per Ryuichi's
-     request — the strip shows the date, the genre and one title
-     line; the toggle opens the full card. In-memory only. */
-  var expanded = false;
-  var l10nRetryKey = "";
-  function applyState() {
-    if (!card) return;
-    var L = lang();
-    card.classList.toggle("is-mini", !expanded);
-    var tg = card.querySelector(".bv-today-toggle");
-    if (tg) {
-      tg.textContent = expanded ? (LESS[L] || LESS.en) : (MORE[L] || MORE.en);
-      tg.setAttribute("aria-expanded", expanded ? "true" : "false");
-    }
-  }
-  function render() {
-    if (!card || !topicsRef || !topicsRef.length) return;
-    var now = new Date();
-    curDay = dayKey(now);
-    curIdx = daySerial(now) % topicsRef.length;
-    var t = topicsRef[curIdx];
-    var L = lang();
-    card.querySelector(".bv-today-label").textContent = LABEL[L] || LABEL.en;
-    try {
-      card.querySelector(".bv-today-date").textContent = new Intl.DateTimeFormat(LOCALE[L] || "en-US", { year: "numeric", month: "long", day: "numeric", weekday: "short" }).format(now);
-    } catch (e) { card.querySelector(".bv-today-date").textContent = curDay; }
-    card.querySelector(".bv-today-genre").textContent = GENRE_JA_BY_CODE[t.g] || "";
-    var title = "", body = "";
-    if (window.__libTopicText) {
-      try { title = window.__libTopicText(t, false); body = window.__libTopicText(t, true); } catch (e) {}
-    }
-    if (!title) title = t.t || "";
-    if (!body) body = t.b || "";
-    card.querySelector(".bv-today-title").textContent = title;
-    card.querySelector(".bv-today-body").textContent = excerpt(body);
-    card.querySelector(".bv-today-open").textContent = OPEN[L] || OPEN.en;
-    applyState();
-    card.hidden = false;
-    /* i18n race fix (2026-12-19): on a language switch this render can
-       run before the library engine has loaded/merged the new
-       language's chunk, so __libTopicText falls back to the Japanese
-       original and nothing re-renders the card after the merge. If the
-       picked entry has no translation for the current language yet,
-       ask the engine to load+merge it, then render once more. The
-       retry key keeps a genuine data hole from looping forever. */
-    if (L !== "ja" && window.__libEnsureLang && !(t.x && t.x[L])) {
-      var rk = L + ":" + curIdx;
-      if (l10nRetryKey !== rk) {
-        l10nRetryKey = rk;
-        try { window.__libEnsureLang(L, function () { render(); }); } catch (e) {}
-      }
-    }
-  }
-  function insert() {
-    var root = document.getElementById("brainRoot");
-    if (!root) return false;
-    var main = root.querySelector(".bv-main");
-    if (!main) return false;
-    if (card) return true;
-    card = document.createElement("section");
-    card.className = "bv-today";
-    card.setAttribute("aria-label", "Today's Knowledge");
-    card.hidden = true;
-    card.innerHTML =
-      '<div class="bv-today-head"><span class="bv-today-label"></span><span class="bv-today-date"></span><span class="bv-today-genre"></span><button type="button" class="bv-today-toggle" aria-expanded="false"></button></div>' +
-      '<h3 class="bv-today-title"></h3>' +
-      '<p class="bv-today-body"></p>' +
-      '<button type="button" class="bv-today-open"></button>';
-    card.querySelector(".bv-today-toggle").addEventListener("click", function () {
-      expanded = !expanded;
-      applyState();
-    });
-    applyState();
-    card.querySelector(".bv-today-open").addEventListener("click", function () {
-      if (curIdx < 0 || !window.__BRAIN_VIEW__) return;
-      try {
-        window.__BRAIN_VIEW__.selectNode(curIdx);
-        window.__BRAIN_VIEW__.openFull();
-      } catch (e) {}
-    });
-    root.insertBefore(card, main);
-    return true;
-  }
-  function boot() {
-    if (!insert()) return false;
-    if (window.__libEnsure) {
-      window.__libEnsure(function (ok) {
-        if (!ok) { card.hidden = true; return; }
-        topicsRef = window.__libTopics ? window.__libTopics() : [];
-        render();
-      });
-    }
-    return true;
-  }
-  var tries = 0;
-  var iv = setInterval(function () {
-    tries++;
-    if (boot() || tries > 160) clearInterval(iv); // ~24 s worst case
-  }, 150);
-  /* Follow the UI language like the library engine does: the
-     language layer stamps the choice onto <html lang>. */
-  var lastLang = lang();
-  if ("MutationObserver" in window) {
-    new MutationObserver(function () {
-      var now = lang();
-      if (now === lastLang) return;
-      lastLang = now;
-      render();
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  }
-  /* A page left open across midnight rolls to the new day's entry. */
-  setInterval(function () { if (card && !card.hidden && dayKey(new Date()) !== curDay) render(); }, 60000);
-})();
-</script>
+
 
 <!-- STUDIO-CHROME-HIDE v2 -->
 <style>
