@@ -318,6 +318,19 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);displ
 .xchip.on{background:var(--bone);color:var(--void)}
 .x-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 .x-picks.one{grid-template-columns:minmax(0,250px)}
+.xf{display:flex;gap:16px;margin-top:14px;align-items:flex-start}
+.xf-poster{flex:0 0 208px;width:208px;background:none;border:none;padding:0;cursor:pointer;text-align:left}
+.xf-poster img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border:1px solid var(--edge)}
+.xf-main{flex:1 1 auto;min-width:0}
+.xf-title{font-size:16.5px;font-weight:600;line-height:1.4}
+.xf-meta{font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.55}
+.xf-ov{font-size:12.5px;line-height:1.75;margin-top:9px}
+.xf-lens{margin-top:13px;border-top:1px solid #26272e;padding-top:11px}
+.xf-lens-h{font-size:13.5px;font-weight:600}
+.xf-lens-i{margin-top:8px}
+.xf-lens-t{font-size:11.5px;color:var(--dim);line-height:1.6;margin-top:2px}
+@media (max-width:620px){.xf{flex-direction:column}.xf-poster{flex:none;width:min(250px,100%)}}
+@media (min-width:900px){.x-band{display:grid;grid-template-columns:1.06fr .94fr;gap:16px;align-items:start}.x-band .xsec{min-width:0}}
 .x-picks.duo{grid-template-columns:repeat(2,1fr)}
 .study-c{margin-top:10px}
 .study-name{font-size:16.5px;margin:0 0 6px}
@@ -385,8 +398,10 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);displ
   <p class="lede rv" style="--d:.22s" data-u="lede">系譜で辿る映画の棚。監督・ジャンル・年代・時間・国・キャスト——あらゆる角度から探せます。タグは全部タップできて、そのまま絞り込みになります。</p>
   <div class="countline rv" style="--d:.26s" id="countLine"></div>
 
+  <div class="x-band">
   <section class="xsec rv" style="--d:.34s" id="xTonight" aria-label="Today's pick"></section>
   <section class="xsec rv" style="--d:.42s" id="xStudy" aria-label="Today's film studies"></section>
+  </div>
 
   <section class="tools rv" style="--d:.3s" aria-label="Search and filters">
     <div class="tools-row">
@@ -1456,7 +1471,7 @@ function renderTonight(el){
   h += '</div>';
   var picks = tonightPicks();
   if (!picks.length) h += '<p class="x-none">' + esc(t("noPick")) + '</p>';
-  else h += '<div class="x-picks one">' + picks.map(function(f){ return '<div class="xpick">' + miniCard(f) + '<p class="x-reason">' + esc(reasonFor(f)) + '</p></div>'; }).join("") + '</div>' + lensBlockHTML();
+  else h += featureHTML(picks[0], pickSideHTML(picks[0]));
   el.innerHTML = h;
   el.querySelectorAll("[data-tn]").forEach(function(b){
     b.addEventListener("click", function(){
@@ -1469,17 +1484,32 @@ function renderTonight(el){
   });
   bindOpen(el);
 }
-var PROP_IDS = [11, 630, 601, 85, 620, 78, 603, 157336, 105, 165, 155];
-var LATER_IDS = [278, 1585, 78, 694, 62, 426, 1091, 22538, 10386, 115, 9323, 68, 97];
-function lensBlockHTML(){
-  var d = dayIndex();
-  var pf = byId(PROP_IDS[d % PROP_IDS.length]);
-  var lf = byId(LATER_IDS[(d * 7 + 3) % LATER_IDS.length]);
-  if (!pf && !lf) return "";
-  var h = '<div class="x-head" style="margin-top:16px"><h2 style="font-size:14.5px">' + esc(stUI("lensH")) + '</h2></div><div class="x-picks duo">';
-  if (pf) h += '<div class="xpick"><span class="x-tag">' + esc(t("todayProp")) + '</span>' + miniCard(pf) + '<p class="x-reason">' + esc(propsFor(pf).slice(0, 110)) + '…</p></div>';
-  if (lf) h += '<div class="xpick"><span class="x-tag">' + esc(t("todayLater")) + '</span>' + miniCard(lf) + '<p class="x-reason">' + esc(laterFor(lf).slice(0, 110)) + '…</p></div>';
-  return h + '</div>';
+function featureHTML(f, sideHTML, tagLabel){
+  var r = recOf(f.tmdb);
+  var meta = f.year + ' · ' + f.runtime + t("min") + (f.rating ? ' · ★' + f.rating.toFixed(1) : '') + (r && r.status === "watched" ? ' · ' + t("watched") : '');
+  var sub = [];
+  if (f.genres && f.genres.length) sub.push(f.genres.map(genreName).join(" / "));
+  if (f.directors && f.directors.length) sub.push(f.directors.join(", "));
+  return '<div class="xf"><button type="button" class="xf-poster" data-openid="' + f.tmdb + '"><img src="' + esc(f.poster) + '" alt="' + esc(dispTitle(f)) + '" loading="lazy"></button><div class="xf-main">'
+    + (tagLabel ? '<span class="x-tag">' + esc(tagLabel) + '</span>' : '')
+    + '<div class="xf-title">' + esc(dispTitle(f)) + '</div>'
+    + '<div class="xf-meta">' + esc(meta) + '</div>'
+    + (sub.length ? '<div class="xf-meta">' + esc(sub.join(" · ")) + '</div>' : '')
+    + (sideHTML || "") + '</div></div>';
+}
+function pickSideHTML(f){
+  var h = '<p class="x-reason">' + esc(reasonFor(f)) + '</p>';
+  var ov = overviewFor(f);
+  if (ov) h += '<p class="xf-ov">' + esc(ov.length > 150 ? ov.slice(0, 150) + '…' : ov) + '</p>';
+  return h + pickLensHTML(f);
+}
+function pickLensHTML(f){
+  if (!f) return "";
+  var items = "";
+  if (f.props) items += '<div class="xf-lens-i"><span class="x-tag">' + esc(t("propsH")) + '</span><p class="xf-lens-t">' + esc(propsFor(f).slice(0, 110)) + '…</p></div>';
+  if (f.later) items += '<div class="xf-lens-i"><span class="x-tag">' + esc(t("laterH")) + '</span><p class="xf-lens-t">' + esc(laterFor(f).slice(0, 110)) + '…</p></div>';
+  if (!items) return "";
+  return '<div class="xf-lens"><div class="xf-lens-h">' + esc(stUI("lensH")) + '</div>' + items + '</div>';
 }
 function stUI(k){ var d = (window.__STUDY_UI__ || {})[k]; return (d && (d[LANG] || d.ja)) || k; }
 function stTxt(o){ return (o && (o[LANG] || o.ja)) || ""; }
@@ -1490,7 +1520,7 @@ function renderStudy(el){
   var f = byId(c.tmdb);
   var h = '<div class="x-head"><h2>' + esc(stUI("studyH")) + '</h2><span class="x-sub">' + esc(stUI("studySub")) + '</span></div>';
   h += '<div class="study-c"><h3 class="study-name">' + esc(stTxt(c.name)) + '</h3><p class="study-text">' + esc(stTxt(c.text)) + '</p></div>';
-  if (f) h += '<div class="x-picks one"><div class="xpick"><span class="x-tag">' + esc(stUI("studyFilm")) + '</span>' + miniCard(f) + '<p class="x-reason">' + esc(stTxt(c.note)) + '</p></div></div>';
+  if (f) h += featureHTML(f, '<p class="x-reason">' + esc(stTxt(c.note)) + '</p>', stUI("studyFilm"));
   el.innerHTML = h;
   bindOpen(el);
 }
