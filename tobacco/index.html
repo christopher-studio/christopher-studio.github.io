@@ -825,7 +825,7 @@ function renderForms(){
         ?'<span class="fthumb"><img src="'+esc(f.img.file)+'" alt="'+esc(T(f.name))+'" loading="lazy"></span>'
         :'<span class="fthumb fplate"><span class="fglyph">'+esc((T(f.name)||"").charAt(0))+'</span></span>')
       +'<span class="fnm">'+esc(T(f.name))+'</span>'
-      +'<span class="ftmp">'+esc(f.temp||"")+'</span>'
+      +'<span class="ftmp">'+esc(T(f.temp)||"")+'</span>'
       +'<span class="fcnt">'+brands.length+' '+esc(U("records"))+'</span>'
       +'</summary><div class="formbody">'
       +'<div class="fsec"><h4>'+esc(U("mech"))+'</h4><p>'+esc(T(f.mechanism))+'</p></div>'
@@ -2399,7 +2399,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   var LANGS=[
     {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
     {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
-    {c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"}
+    {c:"zht",n:"繁體中文",s:"ZHT"},{c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"},
+    {c:"it",n:"Italiano",s:"IT"}
   ];
   var EXTRA={zht:"繁體中文",it:"Italiano"};
   var HTMLLANG={zh:"zh-CN",zht:"zh-TW"};

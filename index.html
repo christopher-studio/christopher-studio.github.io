@@ -611,7 +611,11 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
    little smaller now and capped at 150px wide (long labels wrap), and
    the page keeps its corner free BN-625-style: room plates reserve
    120px on their right at tablet-portrait widths, and the footer
-   reserves 72px at the page end, so the pill never sits on text. */
+   reserves 72px at the page end, so the pill never sits on text.
+   Evolved 2026-12-22 (user directive): the pill shows in every
+   display mode — in the installed app it becomes the download
+   button (live percentage) while the full offline saving is
+   incomplete, and returns to HOW TO at 100%. */
 .app-guide{
   position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));
   z-index:900;min-width:0;
@@ -630,13 +634,15 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
 .app-guide-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(11,12,14,.55)}
 .app-guide-btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
 .app-guide-btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-/* already installed / running as an app: the floating pill is gone.
-   (2026-12-22: the button itself is relocated into the portal foot
-   by buildAppSlot and stays reachable there — the panel is no longer
-   install-only; it carries the offline guide and saving gauge.) */
-@media (display-mode: standalone), (display-mode: fullscreen){
-  .app-guide{display:none}
-}
+/* already installed / running as an app: the floating pill stays.
+   (2026-12-22, first build: the button was relocated into the
+   portal foot by buildAppSlot so app users could reach the panel.
+   Later the same day Ryuichi directed the button's evolved form:
+   it stays a floating pill in the bottom-right corner in every
+   display mode — in the app it turns into the download button
+   while the full offline saving is still incomplete, and returns
+   to HOW TO when the saving completes. The standalone hide that
+   used to live here is retired.) */
 .ag-tag{
   font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--void);
   background:var(--amber);border-radius:6px;padding:4px 8px;flex:none;
@@ -645,6 +651,10 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
 .ag-label .ag-jp{display:block;font-size:11px;font-weight:600;color:var(--dim);margin-top:0}
 .ag-arrow{margin-left:2px;flex:none;color:var(--dim)}
 .ag-arrow svg{display:block}
+.ag-dl-icon{display:none;flex:none}
+.app-guide-btn.is-dl .ag-dl-icon{display:block}
+.app-guide-btn.is-dl .ag-label,.app-guide-btn.is-dl .ag-arrow{display:none}
+.ag-dl-text{font-size:11.5px;font-weight:700;letter-spacing:.01em;line-height:1.25}
 .ag-overlay{
   position:fixed;inset:0;z-index:1200;background:rgba(11,12,14,.68);
   display:flex;align-items:flex-end;justify-content:center;
@@ -693,6 +703,11 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
 .ag-gauge-fill{height:100%;width:0%;border-radius:99px;background:var(--amber);transition:width .6s ease}
 .ag-gauge-state{margin-top:9px;font-size:12.5px;line-height:1.55;color:var(--dim)}
 .ag-gauge-state:empty{display:none}
+.ag-gauge-actions{margin-top:10px;text-align:right}
+.ag-gauge-actions:empty{display:none}
+.ag-gauge-dismiss{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--dim);background:transparent;border:1px solid var(--edge);border-radius:99px;padding:5px 10px;cursor:pointer}
+.ag-gauge-dismiss:hover{color:var(--bone);border-color:var(--amber)}
+.ag-gauge-dismiss:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .ag-close{
   display:block;width:100%;margin-top:20px;min-height:46px;cursor:pointer;
   border:1.5px solid var(--edge);border-radius:999px;background:rgba(237,232,220,.05);
@@ -2029,10 +2044,14 @@ body.sq .tile-sub{height:32px}
          foot in every mode — the panel now also carries the offline
          guide and saving gauge, so app users can open it too); the
          panel itself sits at the end of the body. It installs the
-         Studio entrance (this page). -->
+         Studio entrance (this page). (Later on 2026-12-22 the move
+         into the foot was itself superseded at Ryuichi's word: the
+         pill stays floating in every mode — see buildAppSlot.) -->
     <div class="app-guide">
       <button type="button" class="app-guide-btn" id="appGuideBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="appGuideOverlay">
+        <span class="ag-dl-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
         <span class="ag-label" data-i18n="useAsApp">Use as an app<span class="ag-jp" lang="ja">アプリとして使う</span></span>
+        <span class="ag-dl-text" id="appGuideDlText" hidden></span>
         <span class="ag-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 H20 M14 5 L21 12 L14 19"/></svg></span>
       </button>
     </div>
@@ -3614,6 +3633,7 @@ body.sq .tile-sub{height:32px}
       <p class="ag-gauge-label"><span id="appGuideGaugeLabel">オフライン保存の進み具合</span><span class="ag-gauge-pct" id="appGuideGaugePct">—</span></p>
       <div class="ag-gauge-bar"><div class="ag-gauge-fill" id="appGuideGaugeFill"></div></div>
       <p class="ag-gauge-state" id="appGuideGaugeState"></p>
+      <p class="ag-gauge-actions"><button type="button" class="ag-gauge-dismiss" id="appGuideGaugeDismiss">二度と表示しない</button></p>
     </div>
     <p class="ag-intro" id="appGuideOffNote">画像は、部屋を開くたびにその部屋の分が順に保存されます。ARCADE のゲームは仕組みが別なので、ARCADE を一度開いておけばオフラインでも遊べます。</p>
     <p class="ag-intro" id="appGuideOffStay">この説明も、ホーム画面のアプリの中にそのまま残ります。アプリからいつでも読み返せます。</p>
@@ -3644,11 +3664,16 @@ body.sq .tile-sub{height:32px}
        how-to and an installed app needs no installing. The panel now
        also carries the offline guide and the saving gauge, which are
        written for app users most of all, so the panel is wired in
-       every display mode. The floating pill wrapper stays hidden in
-       standalone via the CSS media query; buildAppSlot() below moves
-       the button itself into the portal foot, where it stays visible
-       as the HOW TO entry in browser and app alike. */
+       every display mode. The pill itself stays floating in the
+       bottom-right corner in every mode (Ryuichi, later on
+       2026-12-22): in the app it doubles as the download button
+       while the full offline saving is incomplete. */
     function open(){
+      /* Opening the panel also starts (or resumes) the FULL offline
+         download — pages and data arrive on their own, everything
+         including images starts here (2026-12-22 two-stage design).
+         The worker-side hook is defined with the gauge below. */
+      try{ if(window.__studioFullStart) window.__studioFullStart(); }catch(e){}
       ov.hidden = false;
       btn.setAttribute("aria-expanded","true");
       /* Separate the hidden state from the open state with a forced
@@ -3939,6 +3964,30 @@ window.__AG_TEXT__ = {
   "de": "Diese Anleitung bleibt auch in der App auf dem Startbildschirm erhalten — du kannst sie jederzeit in der App nachlesen, auch offline.",
   "it": "Questa guida resta anche dentro l'app sulla schermata Home: puoi rileggerla quando vuoi dall'app, anche offline."
  },
+ "offDismiss": {
+  "en": "Don't show this again",
+  "ja": "二度と表示しない",
+  "ko": "다시 표시하지 않기",
+  "es": "No volver a mostrar",
+  "fr": "Ne plus afficher",
+  "zh": "不再显示",
+  "zht": "不再顯示",
+  "pt": "Não mostrar novamente",
+  "de": "Nicht mehr anzeigen",
+  "it": "Non mostrare più"
+ },
+ "dlBtn": {
+  "en": "Download",
+  "ja": "ダウンロード",
+  "ko": "다운로드",
+  "es": "Descargar",
+  "fr": "Télécharger",
+  "zh": "下载",
+  "zht": "下載",
+  "pt": "Baixar",
+  "de": "Herunterladen",
+  "it": "Scarica"
+ },
  "gaugeLabel": {
   "en": "OFFLINE SAVING PROGRESS",
   "ja": "オフライン保存の進み具合",
@@ -4045,7 +4094,7 @@ window.__AG_TEXT__ = {
       roomStep3:"appGuideRoomStep3", roomStep4:"appGuideRoomStep4", close:"appGuideClose",
       secOff:"appGuideSecOff", offIntro:"appGuideOffIntro",
       offStep1:"appGuideOffStep1", offStep2:"appGuideOffStep2", offStep3:"appGuideOffStep3",
-      offNote:"appGuideOffNote", offStay:"appGuideOffStay", gaugeLabel:"appGuideGaugeLabel",
+      offNote:"appGuideOffNote", offStay:"appGuideOffStay", gaugeLabel:"appGuideGaugeLabel", offDismiss:"appGuideGaugeDismiss",
       secTips:"appGuideSecTips", tipPc:"appGuideTipPc", tipUpdate:"appGuideTipUpdate",
       tipIos:"appGuideTipIos", tipStorage:"appGuideTipStorage"};
     function agApply(lang){
@@ -4074,7 +4123,16 @@ window.__AG_TEXT__ = {
        after every precache round, read through the Cache Storage
        API when no worker replies (e.g. the very first visit).
        Polls while the panel is open. Where service workers do not
-       exist the gauge stays hidden; the text guide stands alone. */
+       exist the gauge stays hidden; the text guide stands alone.
+       Settled behaviour (2026-12-22, Ryuichi): at 100% the gauge
+       disappears. If the site is updated and the total grows, the
+       percentage drops and the gauge returns with the new number;
+       when the new saving completes it disappears again — the
+       announcement and the content are one piece of information.
+       The gauge's "don't show this again" button dismisses it for
+       the content version of that moment only (the worker's
+       VERSION, or the total when no version is reported); a
+       substantive update brings the gauge, button included, back. */
     var gBox = document.getElementById("appGuideGauge");
     if(gBox && "serviceWorker" in navigator){
       var gPct = document.getElementById("appGuideGaugePct");
@@ -4106,11 +4164,26 @@ window.__AG_TEXT__ = {
         }
         if(gState && tpl) gState.textContent = tpl;
       }
+      function gVer(p){
+        return p && p.version ? String(p.version) : (p ? "total-" + p.total : "");
+      }
+      var gDismissKey = "studio-gauge-dismissed";
+      var gDismissed = null;
+      try{ gDismissed = localStorage.getItem(gDismissKey); }catch(e){}
       function gShow(p){
         if(p && typeof p.saved === "number" && typeof p.total === "number"){
-          gProg = p; gBox.hidden = false; gRender();
+          gProg = p;
+          var doneAll = !!p.complete || (p.total > 0 && p.saved >= p.total);
+          if(doneAll || (gDismissed && gDismissed === gVer(p))){ gBox.hidden = true; return; }
+          gBox.hidden = false; gRender();
         }
       }
+      var gDismissBtn = document.getElementById("appGuideGaugeDismiss");
+      if(gDismissBtn) gDismissBtn.addEventListener("click", function(){
+        gDismissed = gVer(gProg);
+        try{ localStorage.setItem(gDismissKey, gDismissed); }catch(e){}
+        gBox.hidden = true;
+      });
       function gQuerySW(){
         return navigator.serviceWorker.ready.then(function(reg){
           var sw = navigator.serviceWorker.controller || reg.active || reg.installing || reg.waiting;
@@ -4154,6 +4227,73 @@ window.__AG_TEXT__ = {
       var gBtn = document.getElementById("appGuideBtn");
       if(gBtn) gBtn.addEventListener("click", function(){ setTimeout(gTick, 80); });
       setInterval(gTick, 2500);
+      /* FULL-download start (2026-12-22, two-stage offline design):
+         CORE (pages + data) precaches itself when the portal is
+         visited; the FULL pass — everything, images and assets
+         included — starts when the HOW TO panel opens. The page
+         tells the worker with a "studio-full-start" message (no
+         payload, no reply expected; the worker treats it as an
+         idempotent start/resume and folds the FULL items into the
+         progress it reports, so the gauge total is CORE + FULL
+         combined). The panel wiring calls window.__studioFullStart
+         from open(), which every entry path goes through. */
+      window.__studioFullStart = function(){
+        try{
+          if(!("serviceWorker" in navigator)) return;
+          navigator.serviceWorker.ready.then(function(reg){
+            var sw = navigator.serviceWorker.controller || reg.active || reg.installing || reg.waiting;
+            if(sw){ try{ sw.postMessage({type:"studio-full-start"}); }catch(e){} }
+          }).catch(function(){});
+        }catch(e){}
+      };
+      /* Floating-button download state (2026-12-22, Ryuichi): in
+         the installed app, while the combined saving is incomplete,
+         the HOW TO pill turns into a download button carrying the
+         live percentage; at 100% it returns to HOW TO. Tapping it
+         opens the panel, which starts/resumes the FULL pass via
+         the hook above. The gauge's dismissal never touches the
+         button — it stays as the HOW TO entry either way. Browser
+         tabs keep the plain HOW TO pill and pay no polling cost. */
+      var dlText = document.getElementById("appGuideDlText");
+      var dlActive = false;
+      function gStandalone(){
+        try{
+          if(window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches)) return true;
+        }catch(e){}
+        return navigator.standalone === true;
+      }
+      function gBtnRender(){
+        if(!gBtn || !dlText) return;
+        if(dlActive && gProg){
+          var total = gProg.total || 0, saved = gProg.saved || 0;
+          var pct = total ? Math.round(saved * 100 / total) : 0;
+          var T = window.__AG_TEXT__ || {};
+          var d = T.dlBtn, label = d && (d[gLang] || d.en);
+          dlText.textContent = label ? (label + " " + pct + "%") : (pct + "%");
+          dlText.hidden = false;
+          gBtn.classList.add("is-dl");
+        }else{
+          dlText.hidden = true;
+          gBtn.classList.remove("is-dl");
+        }
+      }
+      function gBtnTick(){
+        gQuerySW().then(function(p){
+          if(p){
+            gProg = p;
+            dlActive = !(!!p.complete || (p.total > 0 && p.saved >= p.total));
+          }else{
+            dlActive = false;
+          }
+          gBtnRender();
+        });
+      }
+      if(gBtn && dlText && gStandalone()){
+        document.addEventListener("studio-lang-change", function(){ gBtnRender(); });
+        gBtnTick();
+        setInterval(function(){ if(!document.hidden) gBtnTick(); }, 5000);
+        document.addEventListener("visibilitychange", function(){ if(!document.hidden) gBtnTick(); });
+      }
     }
   }catch(e){ /* the guide is a signpost — never break the door */ }
 })();
@@ -8834,13 +8974,12 @@ function buildMeta(){
 /* ---- P-06: the app guide lives in ONE place — the portal foot ---- */
 function buildAppSlot(){
   var btn=document.getElementById('appGuideBtn'); if(!btn) return;
-  /* 2026-12-22: no standalone early-return any more — the HOW TO
-     panel now carries the offline guide and saving gauge, so its
-     entry stays in the foot in the installed app too (see the
-     BN-526 wiring note). */
-  var foot=document.querySelector('footer'); if(!foot) return;
-  var slot=document.createElement('div'); slot.id='prAppSlot'; foot.appendChild(slot); slot.appendChild(btn);
-  btn.style.position='static';
+  /* 2026-12-22, later the same day (Ryuichi): the button is NOT
+     moved into the foot after all — it stays the floating pill in
+     the bottom-right corner (its BN-526 form), visible in the
+     installed app too, where it doubles as the download button
+     while the full offline saving is incomplete. Only the account
+     panel's proxy entry is still built here. */
   var panel=document.getElementById('studio-acct-panel');
   if(panel&&!panel.querySelector('.pr-acct-app')){ var b=document.createElement('button'); b.type='button'; b.className='pr-acct-app'; b.textContent=t(S.share)?btn.textContent:btn.textContent; b.addEventListener('click',function(){ btn.click(); }); panel.appendChild(b); }
 }
