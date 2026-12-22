@@ -20,7 +20,7 @@
   "use strict";
   if (/[?&]step=1/.test(location.search)) return;
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var LANG = window.__PW_BOOT__ || "ja";
+  var LANG = "ja"; /* resolved by curLang() below, once T exists */
   var PHOTOS = window.__PHOTOS__ || [];
 
   var T = {
@@ -36,6 +36,20 @@
     it:   { doorLine: "Dietro questa porta, il muro si rivela.", enter: "Entra", walk: "Percorri la sala", stop: "FERMATA", of: "/", finalTitle: "Ultima fermata — Il Muro", finalLine: "Alla fine del percorso, aspettano tutte le fotografie.", toWall: "Al muro", again: "Percorri ancora", close: "Chiudi", prevP: "Foto precedente", nextP: "Foto successiva", prevS: "Fermata precedente", nextS: "Fermata successiva" }
   };
   function t(k) { var d = T[LANG] || T.en; return d[k] || T.en[k] || k; }
+
+  /* Language resolution (2026-12-22 fix): this script executes before the
+     inline script that assigns window.__PW_BOOT__, so a one-time read of
+     __PW_BOOT__ always fell back to "ja". Read the same "studio-lang" key
+     __PW_BOOT__ itself reads — storage is available immediately — and
+     follow later in-page switches via pxSetLang() at the bottom. */
+  function curLang() {
+    var v = null;
+    try { v = localStorage.getItem("studio-lang"); } catch (e) {}
+    if (v && T[v]) return v;
+    if (window.__PW_BOOT__ && T[window.__PW_BOOT__]) return window.__PW_BOOT__;
+    return "ja";
+  }
+  LANG = curLang();
 
   /* ---------------- CSS ---------------- */
   var css = [
@@ -514,4 +528,36 @@
     if (grid) crate.insertBefore(bar, grid);
     else crate.appendChild(bar);
   }
+
+  /* ---- language follow (2026-12-22): the LANG-SNIPPET dispatches
+     "studio-lang-change" on document whenever it applies a language
+     (menu switch, cross-tab storage sync, geo default). Re-render this
+     layer's own texts in place; wording table T is unchanged. ---- */
+  function pxSetLang(l) {
+    if (!l || !T[l] || l === LANG) return;
+    LANG = l;
+    var line = door.querySelector(".px-line");
+    if (line) line.textContent = t("doorLine");
+    enterBtn.textContent = t("enter");
+    doorWalkBtn.textContent = t("walk");
+    wClose.setAttribute("aria-label", t("close"));
+    finH.textContent = t("finalTitle");
+    finP.textContent = t("finalLine");
+    toWallBtn.textContent = t("toWall");
+    againBtn.textContent = t("again");
+    prevSBtn.textContent = "« " + t("stop");
+    prevSBtn.setAttribute("aria-label", t("prevS"));
+    prevBtn.setAttribute("aria-label", t("prevP"));
+    nextBtn.setAttribute("aria-label", t("nextP"));
+    nextSBtn.textContent = t("stop") + " »";
+    nextSBtn.setAttribute("aria-label", t("nextS"));
+    if (typeof wb !== "undefined" && wb) wb.textContent = t("walk");
+    if (W.open) renderWalk();
+  }
+  document.addEventListener("studio-lang-change", function (e) {
+    pxSetLang((e.detail && e.detail.lang) || curLang());
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === "studio-lang") pxSetLang(curLang());
+  });
 })();
