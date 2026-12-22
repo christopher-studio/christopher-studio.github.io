@@ -57,6 +57,48 @@ window.ANIME_WORKS = [
    "pt": "Astro Boy (1963) é considerado o ponto de partida da história do anime televisivo japonês, a primeira série de animação para televisão do país em sentido pleno. A Mushi Production, liderada por Osamu Tezuka, estabeleceu a animação limitada — menos desenhos e um movimento estilizado e simbólico — como o método que tornou possível uma exibição semanal, criando assim o próprio modelo de produção do anime televisivo japonês, produzido em série com baixo orçamento. Seu tema, um robô que levanta questões sobre o coração e a ética humanos, foi pioneiro para a época e se tornou a base temática de todo o anime de robôs que veio depois. Exportada também para os Estados Unidos, a série é o primeiro grande caso de animação japonesa a alcançar mercados estrangeiros, um ponto de virada na história da indústria.",
    "de": "Astro Boy (1963) gilt als Ausgangspunkt der japanischen TV-Anime-Geschichte, die erste vollwertige Fernsehzeichentrickserie des Landes. Mushi Production unter Osamu Tezuka etablierte die Limited Animation – weniger Zeichnungen und eine stilisierte, zeichenhaft reduzierte Bewegung – als das Verfahren, das einen wöchentlichen Sendebetrieb möglich machte, und schuf damit das Produktionsmodell des japanischen TV-Anime selbst: Serienfertigung mit kleinem Budget. Das Thema eines Roboters, der Fragen nach Herz und Ethik des Menschen stellt, war für seine Zeit wegweisend und wurde zur thematischen Grundlage des gesamten späteren Roboter-Anime. Die Serie wurde auch in die USA exportiert und ist der erste große Fall, in dem japanische Animation ausländische Märkte erreichte – ein Wendepunkt der Industriegeschichte.",
    "it": "Astro Boy (1963) è considerato il punto di partenza della storia dell'anime televisivo giapponese, la prima vera serie animata per la televisione del paese. La Mushi Production, guidata da Osamu Tezuka, stabilì l'animazione limitata — meno disegni e un movimento stilizzato e simbolico — come il metodo che rese possibile una programmazione settimanale, creando così il modello stesso di produzione dell'anime televisivo giapponese, realizzato in serie a basso costo. Il suo tema, un robot che pone domande sul cuore e sull'etica umani, fu pionieristico per l'epoca e divenne la base tematica di tutto l'anime di robot successivo. Esportata anche negli Stati Uniti, la serie è il primo grande caso di animazione giapponese giunta sui mercati esteri, una svolta nella storia dell'industria."
+  },
+  "popularity": 37.976,
+  "rating": 7.0,
+  "providers": {
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GB": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GG": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "U-NEXT",
+     "dAnime Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "RetroCrush Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   }
   }
  },
  {
@@ -115,6 +157,60 @@ window.ANIME_WORKS = [
    "pt": "Tetsujin 28-go (1963), baseado no mangá de Mitsuteru Yokoyama, é considerado o primeiro anime japonês de robô gigante. Vale notar que o protagonista não pilota o robô por dentro, mas o controla remotamente de fora, de modo que o robô é retratado como uma ferramenta — uma arma sem personalidade própria. A premissa original, segundo a qual o robô nasce do desenvolvimento de armas em tempo de guerra, pode ser lida como um exemplo de como as memórias da guerra e a tecnologia do Japão do pós-guerra foram tecidas no entretenimento infantil. Nos Estados Unidos, foi exibido como Gigantor, com nomes de personagens alterados e violência atenuada, um exemplo precoce das transformações por localização que se repetiriam ao longo da história da exportação do anime.",
    "de": "Tetsujin 28-go (1963) nach dem Manga von Mitsuteru Yokoyama gilt als Japans erster Anime mit Riesenroboter. Bemerkenswert ist, dass der Held den Roboter nicht von innen steuert, sondern per Fernbedienung von außen – der Roboter wird daher als Werkzeug dargestellt, als Waffe ohne eigene Persönlichkeit. Die Vorlage, der zufolge der Roboter aus der Waffenentwicklung in Kriegszeiten stammt, lässt sich als Beispiel dafür lesen, wie Nachkriegsjapans Erinnerungen an Krieg und Technik in Kinderunterhaltung eingewoben wurden. In den USA lief die Serie als Gigantor mit geänderten Figurennamen und abgemilderter Gewalt – ein frühes Beispiel für die Veränderungen durch Lokalisierung, die sich in der Exportgeschichte des Anime immer wieder zeigen sollten.",
    "it": "Tetsujin 28-go (1963), tratto dal manga di Mitsuteru Yokoyama, è considerato il primo anime giapponese di robot giganti. Da notare che il protagonista non pilota il robot dall'interno, ma lo comanda a distanza dall'esterno: il robot è quindi raffigurato come uno strumento, un'arma senza una propria personalità. La premessa originale, secondo cui il robot nasce dallo sviluppo di armi in tempo di guerra, può essere letta come un esempio di come i ricordi della guerra e la tecnologia del Giappone del dopoguerra siano stati intrecciati nell'intrattenimento per bambini. Negli Stati Uniti fu trasmesso come Gigantor, con i nomi dei personaggi cambiati e la violenza attenuata: un esempio precoce delle trasformazioni dovute alla localizzazione, destinate a ripetersi in tutta la storia dell'esportazione dell'anime."
+  },
+  "popularity": 5.733,
+  "rating": 6.625,
+  "providers": {
+   "AU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -173,6 +269,18 @@ window.ANIME_WORKS = [
    "pt": "Sally the Witch (1966), da Toei Animation, é posicionada como a obra pioneira do gênero de garotas mágicas no anime televisivo. Numa época em que a animação televisiva era voltada principalmente aos meninos, ela abriu as meninas como público, e seus signos — a transformação e a magia — tornaram-se o ponto de partida da gramática do anime para meninas. Sua estrutura de vida dupla, escondendo a magia como segredo enquanto vive como uma escolar comum, é o modelo que as séries de garotas mágicas posteriores referenciaram repetidamente. Também tem grande significado na história da indústria por ter contribuído para estabelecer um mercado para meninas, incluindo produtos derivados.",
    "de": "Sally the Witch (1966) von Toei Animation gilt als das Pionierwerk des Magical-Girl-Genres im TV-Anime. Zu einer Zeit, in der sich Fernseh­animation vor allem an Jungen richtete, erschloss die Serie Mädchen als Publikum, und ihre Zeichen – Verwandlung und Magie – wurden zum Ausgangspunkt der Grammatik des Mädchen-Anime. Ihre Struktur eines Doppellebens, in dem Magie als Geheimnis verborgen bleibt, während sie als gewöhnliche Schülerin lebt, ist die Vorlage, auf die spätere Magical-Girl-Serien immer wieder zurückgriffen. Auch industriegeschichtlich ist sie bedeutsam, weil sie zur Entstehung eines Marktes für Mädchen beitrug, Merchandising eingeschlossen.",
    "it": "Sally la maga (1966), della Toei Animation, è posizionata come l'opera pioniera del genere delle ragazze magiche nell'anime televisivo. In un'epoca in cui l'animazione televisiva si rivolgeva soprattutto ai bambini maschi, aprì le bambine come pubblico, e i suoi segni — la trasformazione e la magia — divennero il punto di partenza della grammatica dell'anime per ragazze. La sua struttura di doppia vita, in cui la magia resta un segreto mentre lei vive da scolara comune, è il modello a cui le serie di ragazze magiche successive hanno fatto riferimento di continuo. È significativa anche nella storia dell'industria per aver contribuito a creare un mercato per le bambine, prodotti derivati inclusi."
+  },
+  "popularity": 11.323,
+  "rating": 7.0,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   }
   }
  },
  {
@@ -227,6 +335,20 @@ window.ANIME_WORKS = [
    "pt": "Star of the Giants (1968), a partir do mangá de Ikki Kajiwara, é a obra representativa do gênero «spokon» (esporte e perseverança) e um ponto de virada em que o anime televisivo se uniu ao entretenimento popular nacional. O regime brutal de treinamento imposto pelo pai e a invenção dos «arremessos mágicos», simbolizados pela «bola das Grandes Ligas», transformaram esforço e perseverança em mito além dos limites do beisebol real, refletindo fortemente os valores da era de alto crescimento do Japão. A série também abordou cedo o problema expressivo de como mostrar em animação o movimento corporal esportivo, como a forma de arremessar. Seu sucesso em sintonia com a popularidade do beisebol profissional demonstrou um modelo industrial de sinergia entre o esporte real e o anime.",
    "de": "Star of the Giants (1968) nach dem Manga von Ikki Kajiwara ist das repräsentative Werk des „Spokon“-Genres (Sport und Durchhaltewillen) und ein Wendepunkt, an dem sich TV-Anime mit nationaler Volksunterhaltung verband. Das brutale Trainingsregime des Vaters und die erfundenen „magischen Würfe“, symbolisiert durch den „Major-League-Ball“, verwandelten Anstrengung und Ausdauer in einen Mythos jenseits der Grenzen des realen Baseballs und spiegelten die Werte der japanischen Hochwachstumsära stark wider. Die Serie stellte sich auch früh der darstellerischen Aufgabe, sportliche Körperbewegung wie die Wurfform in Animation zu zeigen. Ihr Erfolg im Gleichklang mit der Popularität des Profibaseballs demonstrierte ein industrielles Modell der Synergie zwischen realem Sport und Anime.",
    "it": "Star of the Giants (1968), dal manga di Ikki Kajiwara, è l'opera rappresentativa del genere «spokon» (sport e perseveranza) e una svolta in cui l'anime televisivo si unì all'intrattenimento popolare nazionale. Il brutale regime di allenamento imposto dal padre e l'invenzione dei «lanci magici», simboleggiati dalla «palla delle Grandi Leghe», trasformarono lo sforzo e la perseveranza in mito oltre i limiti del baseball reale, riflettendo fortemente i valori dell'era di alta crescita del Giappone. Affrontò anche precocemente il problema espressivo di come mostrare in animazione il movimento corporeo sportivo, come la forma del lancio. Il suo successo in sintonia con la popolarità del baseball professionistico dimostrò un modello industriale di sinergia tra sport reale e anime."
+  },
+  "popularity": 25.143,
+  "rating": 7.8,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   }
   }
  },
  {
@@ -286,6 +408,185 @@ window.ANIME_WORKS = [
    "pt": "Tomorrow's Joe (1970), ambientado num bairro de pensões baratas de Tóquio, destaca-se como um anime televisivo que enfrentou de frente a pobreza e as margens da sociedade. A trama em torno da morte de um rival provocou tamanha resposta que, segundo se conta, foi realizado um funeral de verdade para o personagem fictício — fato registrado na história do anime como um caso em que o envolvimento emocional com a ficção se tornou um acontecimento social. Seu desenho áspero e suas imagens carregadas de sombras alcançaram um peso que superava o rótulo de «para crianças». Ao ressoar com o clima da cultura juvenil por volta de 1970, a obra permanece um documento histórico-cultural que vai além de um simples anime de boxe.",
    "de": "Tomorrow's Joe (1970), angesiedelt in einem Tokioter Viertel billiger Absteigen, ist bemerkenswert als TV-Anime, der Armut und die Ränder der Gesellschaft frontal darstellte. Die Handlung um den Tod eines Rivalen löste eine solche Resonanz aus, dass Berichten zufolge eine echte Trauerfeier für die fiktive Figur abgehalten wurde – in der Anime-Geschichte verzeichnet als Fall, in dem emotionale Bindung an Fiktion zu einem gesellschaftlichen Ereignis wurde. Sein rauer Zeichenstil und seine schattenreichen Bilder erreichten ein Gewicht jenseits des Rahmens „für Kinder“. Weil die Serie mit der Stimmung der Jugendkultur um 1970 mitschwang, bleibt sie ein kulturhistorisches Dokument, das über einen bloßen Box-Anime hinausgeht.",
    "it": "Tomorrow's Joe (1970), ambientato in un quartiere di pensioni economiche di Tokyo, si distingue come anime televisivo che affrontò di petto la povertà e i margini della società. La vicenda legata alla morte di un rivale suscitò una tale risposta che, secondo la tradizione, fu celebrato un vero funerale per il personaggio di finzione — un fatto registrato nella storia dell'anime come caso in cui il coinvolgimento emotivo nella finzione divenne un evento sociale. Il suo disegno ruvido e le immagini cariche d'ombra raggiunsero un peso che superava l'etichetta «per bambini». Risuonando con l'atmosfera della cultura giovanile intorno al 1970, l'opera resta un documento storico-culturale che va oltre un semplice anime di pugilato."
+  },
+  "popularity": 36.841,
+  "rating": 8.4,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -345,6 +646,277 @@ window.ANIME_WORKS = [
    "pt": "A primeira série de Lupin III (1971) foi feita com um tom duro, conscientemente voltado aos adultos, numa tentativa de elevar a faixa etária do anime televisivo. Diz-se que sofreu na audiência e ajustou seu rumo, mas sem esse experimento orientado a adultos é difícil explicar a expansão posterior do anime noturno e das obras de cinema. Sua música de base jazzística e seu estilo de drama criminal urbano deram ao anime uma face distinta da das aventuras juvenis. A longevidade da franquia — mais de meio século, com trocas de elenco — demonstra por si só como o Japão mantém personagens nacionais por meio do media mix.",
    "de": "Die erste Serie von Lupin III. (1971) wurde mit einem hartgesottenen, bewusst auf Erwachsene zielenden Ton produziert – ein Versuch, das Zielalter des TV-Anime anzuheben. Sie soll mit den Einschaltquoten gekämpft und ihren Kurs angepasst haben, doch ohne dieses Experiment für Erwachsene ließe sich die spätere Ausbreitung von Late-Night-Anime und Kinowerken kaum erklären. Ihre jazzbasierte Musik und ihr urbaner Kriminalstil gaben dem Anime ein Gesicht, das sich von Jungenabenteuern unterschied. Die Langlebigkeit des Franchise – über ein halbes Jahrhundert mit Besetzungswechseln – zeigt selbst, wie Japan nationale Figuren durch Media Mix am Leben hält.",
    "it": "La prima serie di Lupin III (1971) fu realizzata con un tono duro, consapevolmente rivolto agli adulti, nel tentativo di alzare l'età di riferimento dell'anime televisivo. Si dice che abbia sofferto negli ascolti e aggiustato la rotta, ma senza questo esperimento per adulti sarebbe difficile spiegare la successiva espansione dell'anime notturno e delle opere cinematografiche. La sua musica a base jazz e il suo stile da dramma criminale urbano diedero all'anime un volto distinto da quello delle avventure per ragazzi. La longevità del franchise — oltre mezzo secolo, con cambi di cast — dimostra di per sé come il Giappone mantenga i personaggi nazionali attraverso il media mix."
+  },
+  "popularity": 75.813,
+  "rating": 8.0,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hidive Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "HiDive",
+     "Amazon Prime Video with Ads",
+     "Hidive Amazon Channel"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "MovistarTV",
+     "Crunchyroll"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "MovistarTV",
+     "Crunchyroll"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Anime Generation Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "TVING"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hidive Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HiDive",
+     "Amazon Prime Video with Ads",
+     "Hidive Amazon Channel",
+     "RetroCrush Amazon Channel"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -404,6 +976,35 @@ window.ANIME_WORKS = [
    "pt": "Mazinger Z (1972), do mangá de Go Nagai e produzido pela Toei Animation, estabeleceu o tipo pilotado — o herói acopla uma nave à cabeça do robô para controlá-lo — e criou a forma básica do anime de super-robôs. Ao retratar o robô como uma extensão do corpo do piloto, o prazer e a sensação de unidade ao pilotar tornaram-se um deleite central do gênero. Suas linhas de brinquedos que evocavam a liga fundida, sobretudo o sucesso dos brinquedos Chogokin, são conhecidas como o caso que consolidou o modelo de negócio que vincula anime e venda de brinquedos. Golpes emblemáticos como o Rocket Punch também se tornaram gramática para o anime de robôs posterior.",
    "de": "Mazinger Z (1972) nach dem Manga von Go Nagai, produziert von Toei Animation, etablierte den pilotierten Typ – der Held dockt mit einem Fluggerät an den Kopf des Roboters an, um ihn zu steuern – und schuf die Grundform des Super-Roboter-Anime. Indem der Roboter als Verlängerung des Körpers des Piloten dargestellt wurde, wurden das Vergnügen und das Einheitsgefühl des Steuerns zu einem zentralen Genuss des Genres. Seine an Druckgusslegierung erinnernden Spielzeuglinien, vor allem der Hit der Chogokin-Spielzeuge, gelten als der Fall, der das Geschäftsmodell der Verknüpfung von Anime und Spielzeugverkauf festigte. Signaturangriffe wie die Rocket Punch wurden ebenfalls zur Grammatik späterer Roboter-Anime.",
    "it": "Mazinger Z (1972), dal manga di Go Nagai e prodotto dalla Toei Animation, stabilì il tipo pilotato — l'eroe aggancia un velivolo alla testa del robot per controllarlo — creando la forma base dell'anime di super robot. Rappresentando il robot come un'estensione del corpo del pilota, il piacere e il senso di unità nel pilotarlo divennero un godimento centrale del genere. Le sue linee di giocattoli che evocavano la lega pressofusa, soprattutto il successo dei giocattoli Chogokin, sono note come il caso che consolidò il modello di business che lega l'anime alla vendita di giocattoli. Anche mosse emblematiche come il Rocket Punch divennero grammatica per gli anime di robot successivi."
+  },
+  "popularity": 23.58,
+  "rating": 7.986,
+  "providers": {
+   "CO": {
+    "flatrate": [
+     "MovistarTV"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   }
   }
  },
  {
@@ -463,6 +1064,55 @@ window.ANIME_WORKS = [
    "pt": "Science Ninja Team Gatchaman (1972), da Tatsunoko, apresentou em anime o protótipo do formato de heróis em equipe de cinco membros centrados num líder. Dar a cada membro um papel e uma personalidade, e combinar trajes com motivos de pássaros com maquinaria de ficção científica, é um estilo que se acredita ter influenciado amplamente o design posterior de séries sentai e de equipes. Seus vilões, que planejavam a destruição do meio ambiente, refletiam as questões sociais da época. A versão americana, Battle of the Planets, aplicou extensas edições e filmagens adicionais, tornando-se um caso de localização tão divergente do original que é estudado como tal.",
    "de": "Science Ninja Team Gatchaman (1972) von Tatsunoko zeigte im Anime den Prototyp des fünfköpfigen Teamhelden-Formats um einen Anführer. Jedem Mitglied eine Rolle und Persönlichkeit zu geben und vogelthematische Kostüme mit Science-Fiction-Maschinerie zu verbinden, prägte nach allgemeiner Einschätzung das Design späterer Sentai- und Teamserien breit. Seine Schurken, die Umweltzerstörung planten, spiegelten die gesellschaftlichen Themen der Zeit. Die amerikanische Fassung Battle of the Planets nahm umfangreiche Schnitte und zusätzliches Material vor und wurde zu einem Lokalisierungsfall, der so weit vom Original abweicht, dass er als solcher untersucht wird.",
    "it": "Science Ninja Team Gatchaman (1972), della Tatsunoko, presentò in anime il prototipo del formato di eroi in squadra di cinque membri incentrato su un leader. Dare a ciascun membro un ruolo e una personalità, e combinare costumi a tema uccello con macchinari fantascientifici, è uno stile che si ritiene abbia influenzato ampiamente il design delle successive serie sentai e di squadra. I suoi nemici, che tramavano la distruzione dell'ambiente, riflettevano le questioni sociali dell'epoca. La versione americana, Battle of the Planets, applicò ampie modifiche e filmati aggiuntivi, diventando un caso di localizzazione così divergente dall'originale da essere studiato come tale."
+  },
+  "popularity": 36.192,
+  "rating": 8.374,
+  "providers": {
+   "CA": {
+    "flatrate": [
+     "HiDive",
+     "Hidive Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Anime Generation Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HiDive",
+     "Hidive Amazon Channel"
+    ]
+   }
   }
  },
  {
@@ -522,6 +1172,20 @@ window.ANIME_WORKS = [
    "pt": "Devilman (1972), da Toei Animation, levou ao anime televisivo a figura invertida do herói: um demônio que luta pela humanidade. Entende-se que a versão televisiva foi feita dentro de uma estrutura de bem contra o mal, diferente da trajetória apocalíptica do mangá, e essa própria divergência entre original e adaptação ilustra as regras de expressão distintas por mídia e o processo de popularização da época. Um herói cuja própria forma é monstruosa abalou a imagem até então limpa do paladino justo. É um ponto de virada frequentemente citado por sua influência sobre os heróis sombrios posteriores e sobre as obras que retratam o horror da transformação.",
    "de": "Devilman (1972) von Toei Animation brachte die umgekehrte Heldenfigur in den TV-Anime: einen Dämon, der für die Menschheit kämpft. Die TV-Fassung soll in einem Gut-gegen-Böse-Rahmen entstanden sein, der sich vom apokalyptischen Verlauf des Mangas unterschied, und gerade diese Abweichung zwischen Original und Adaption veranschaulicht die unterschiedlichen Ausdrucksregeln und die Popularisierung je nach Medium in jener Zeit. Ein Held, dessen eigene Gestalt monströs ist, erschütterte das bis dahin saubere Bild des gerechten Kämpfers. Die Serie ist ein Wendepunkt, der oft für seinen Einfluss auf spätere dunkle Helden und Werke über den Schrecken der Verwandlung angeführt wird.",
    "it": "Devilman (1972), della Toei Animation, portò nell'anime televisivo la figura invertita dell'eroe: un demone che combatte per l'umanità. Si ritiene che la versione televisiva sia stata realizzata in una cornice di bene contro male, diversa dalla traiettoria apocalittica del manga, e proprio quella divergenza tra originale e adattamento illustra le diverse regole espressive e il processo di popolarizzazione a seconda del medium nell'epoca. Un eroe la cui forma stessa è mostruosa scosse l'immagine fino ad allora pulita del paladino giusto. È una svolta spesso citata per la sua influenza sugli eroi oscuri successivi e sulle opere che ritraggono l'orrore della trasformazione."
+  },
+  "popularity": 9.422,
+  "rating": 7.2,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   }
   }
  },
  {
@@ -580,6 +1244,23 @@ window.ANIME_WORKS = [
    "pt": "Aim for the Ace (1973), dirigido por Osamu Dezaki, foi um ponto de virada ao adaptar com direção cinematográfica um mangá esportivo feminino. As técnicas que se tornaram assinatura de Dezaki — uso frequente de quadros congelados, telas divididas e imagens em camada tripla — estabeleceram-se como soluções para visualizar picos emocionais com recursos limitados de animação e, como «direção Dezaki», influenciaram a encenação do anime em geral. Seu método de retratar o ciúme das garotas e o vínculo mentor-aluna como melodrama denso ampliou o alcance expressivo do anime para meninas. Além do tema do tênis, continua sendo referenciada como um manual de técnica de direção.",
    "de": "Aim for the Ace (1973) unter der Regie von Osamu Dezaki war ein Wendepunkt: ein Mädchen-Sportmanga, mit filmischer Regie adaptiert. Techniken, die zu Dezakis Markenzeichen wurden – häufige Standbilder, geteilte Bilder und dreifach überlagerte Bilder –, etablierten sich als Lösungen, um emotionale Höhepunkte mit begrenzten Animationsmitteln zu visualisieren, und beeinflussten als „Dezaki-Regie“ die Inszenierung im Anime insgesamt. Seine Methode, Eifersucht von Mädchen und die Mentor-Schülerin-Bindung als dichtes Melodram darzustellen, erweiterte die Ausdrucksspanne des Mädchen-Anime. Über sein Tennis-Thema hinaus wird das Werk weiterhin als Lehrbuch der Regietechnik herangezogen.",
    "it": "Aim for the Ace (1973), diretto da Osamu Dezaki, fu una svolta nell'adattare con regia cinematografica un manga sportivo per ragazze. Le tecniche divenute firma di Dezaki — uso frequente di fermi immagine, schermi divisi e immagini a triplo strato — si affermarono come soluzioni per visualizzare i picchi emotivi con risorse d'animazione limitate e, come «regia Dezaki», influenzarono la messa in scena dell'anime nel suo complesso. Il suo metodo di rendere la gelosia delle ragazze e il legame mentore-allieva come denso melodramma ampliò la gamma espressiva dell'anime per ragazze. Oltre il tema tennistico, continua a essere citata come un manuale di tecnica registica."
+  },
+  "popularity": 5.612,
+  "rating": 6.4,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "Nihon Eiga Net Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "RetroCrush Amazon Channel"
+    ]
+   }
   }
  },
  {
@@ -639,6 +1320,18 @@ window.ANIME_WORKS = [
    "pt": "Space Battleship Yamato (1974) sofreu no início na audiência, mas, por meio de reprises e de um filme para cinema, conquistou um apoio fervoroso e produziu o fenômeno social conhecido como «boom Yamato». Tornar visível uma base de fãs que incluía jovens adultos rompeu o pressuposto de que o anime televisivo era só para crianças, e é visto como o momento em que o fandom de anime se tornou um grupo cultural público. O sucesso de seu denso drama de ficção científica sobre uma Terra moribunda e a responsabilidade geracional abriu o caminho do «anime que adultos também assistem» que levou a Mobile Suit Gundam. Também foi a primeira obra de anime a ganhar o Prêmio Seiun, marcando uma mudança no status social do gênero.",
    "de": "Space Battleship Yamato (1974) kämpfte anfangs mit den Einschaltquoten, gewann aber durch Wiederholungen und einen Kinofilm glühende Unterstützung und erzeugte das gesellschaftliche Phänomen des „Yamato-Booms“. Dass eine Fangemeinde sichtbar wurde, die auch junge Erwachsene umfasste, brach mit der Annahme, TV-Anime sei nur für Kinder, und gilt als der Moment, in dem Anime-Fandom zu einer öffentlichen kulturellen Gruppe wurde. Der Erfolg seines gewichtigen SF-Dramas über eine sterbende Erde und generationelle Verantwortung öffnete den Weg zum „Anime, den auch Erwachsene sehen“, der zu Mobile Suit Gundam führte. Es war zudem das erste Anime-Werk, das den Seiun-Preis gewann – ein Zeichen für den Wandel der gesellschaftlichen Stellung des Genres.",
    "it": "Space Battleship Yamato (1974) all'inizio soffrì negli ascolti, ma attraverso repliche e un film cinematografico ottenne un sostegno fervido e produsse il fenomeno sociale noto come «boom Yamato». Rendere visibile una base di fan che includeva giovani adulti ruppe il presupposto che l'anime televisivo fosse solo per bambini, ed è considerato il momento in cui il fandom dell'anime divenne un gruppo culturale pubblico. Il successo del suo denso dramma fantascientifico su una Terra morente e la responsabilità generazionale aprì la strada all'«anime che guardano anche gli adulti» che condusse a Mobile Suit Gundam. Fu anche la prima opera anime a vincere il Premio Seiun, segno di un cambiamento nella posizione sociale del genere."
+  },
+  "popularity": 19.566,
+  "rating": 7.575,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "dAnime Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "FOD"
+    ]
+   }
   }
  },
  {
@@ -698,6 +1391,41 @@ window.ANIME_WORKS = [
    "pt": "Heidi: Girl of the Alps (1974), produzida pela Zuiyo, elevou o realismo do anime televisivo por meio de uma representação da natureza baseada em pesquisa de locação na Suíça e de atenção cuidadosa à vida cotidiana de uma criança. Sua narrativa — acumular refeições, brincadeiras e mudanças de estação em vez de incidentes dramáticos — tornou-se o fundamento metodológico da linha World Masterpiece Theater que se seguiu. Sua densidade de layout e direção é elogiada por superar os padrões do anime televisivo da época, e muitos de sua equipe passaram a liderar a animação japonesa. Transmitida por toda a Europa, foi um sucesso precoce em que o anime japonês alcançou o público estrangeiro por meio da emoção cotidiana.",
    "de": "Heidi: Girl of the Alps (1974), produziert von Zuiyo, hob den Realismus des TV-Anime durch Naturdarstellung auf Grundlage von Recherchen vor Ort in der Schweiz und sorgfältige Aufmerksamkeit für den Alltag eines Kindes. Seine Erzählweise – Mahlzeiten, Spiel und den Wechsel der Jahreszeiten anzuhäufen statt dramatischer Zwischenfälle – wurde zur methodischen Grundlage der folgenden World-Masterpiece-Theater-Reihe. Seine Dichte an Layout und Regie wird als über dem TV-Anime-Standard der Zeit stehend gelobt, und viele seiner Mitarbeiter führten später die japanische Animation an. In ganz Europa ausgestrahlt, war es ein früher Erfolg, bei dem japanischer Anime durch alltägliche Emotion ausländische Zuschauer erreichte.",
    "it": "Heidi: Girl of the Alps (1974), prodotta dalla Zuiyo, elevò il realismo dell'anime televisivo attraverso una rappresentazione della natura basata su ricerche sul campo in Svizzera e un'attenzione accurata alla vita quotidiana di una bambina. La sua narrazione — accumulare pasti, giochi e cambi di stagione invece di incidenti drammatici — divenne il fondamento metodologico della linea World Masterpiece Theater che seguì. La sua densità di layout e regia è lodata come superiore agli standard dell'anime televisivo dell'epoca, e molti membri del suo staff in seguito guidarono l'animazione giapponese. Trasmessa in tutta Europa, fu un successo precoce in cui l'anime giapponese raggiunse il pubblico straniero attraverso l'emozione quotidiana."
+  },
+  "popularity": 16.895,
+  "rating": 7.5,
+  "providers": {
+   "AT": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DE": {
+    "buy": [
+     "Amazon Prime Video",
+     "Amazon Video"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Filmin"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ]
+   }
   }
  },
  {
@@ -756,6 +1484,37 @@ window.ANIME_WORKS = [
    "pt": "A Dog of Flanders (1975), da Nippon Animation, abriu o formato do World Masterpiece Theater, adaptando cuidadosamente literatura infantil ao longo de um ano inteiro como sua primeira obra. Retratar até o fim o destino trágico de um menino que aspira a pintar em meio à pobreza, numa transmissão voltada a crianças, ampliou a temática admissível do anime televisivo. Sua recepção cultural é notavelmente assimétrica: uma história por muito tempo quase desconhecida na Bélgica, seu cenário, tornou-se um conto nacional no Japão, influenciando, segundo relatos, o turismo e memoriais lá. É uma inversão em que o anime japonês se tornou o guardião da memória de uma literatura estrangeira.",
    "de": "A Dog of Flanders (1975) von Nippon Animation eröffnete den Rahmen des World Masterpiece Theater, indem es als erster Beitrag Kinderliteratur sorgfältig über ein ganzes Jahr adaptierte. Das tragische Schicksal eines Jungen, der in Armut Maler werden will, in einer Sendung für Kinder bis zum Ende darzustellen, erweiterte den zulässigen Stoff des TV-Anime. Seine kulturelle Rezeption ist auffallend asymmetrisch: Eine Geschichte, die in Belgien, ihrem Schauplatz, lange nahezu unbekannt war, wurde in Japan zu einer nationalen Erzählung und beeinflusste Berichten zufolge dort Tourismus und Denkmäler. Es ist eine Umkehrung, in der japanischer Anime zum Hüter der Erinnerung an ausländische Literatur wurde.",
    "it": "A Dog of Flanders (1975), della Nippon Animation, aprì il quadro del World Masterpiece Theater, adattando con cura la letteratura per l'infanzia nell'arco di un intero anno come sua prima opera. Rappresentare fino in fondo il tragico destino di un ragazzo che aspira a dipingere nella povertà, in una trasmissione rivolta ai bambini, ampliò la materia ammissibile dell'anime televisivo. La sua ricezione culturale è vistosamente asimmetrica: una storia a lungo quasi sconosciuta in Belgio, il suo scenario, divenne un racconto nazionale in Giappone, influenzando a quanto si dice turismo e memoriali sul posto. È un'inversione in cui l'anime giapponese divenne custode della memoria di una letteratura straniera."
+  },
+  "popularity": 11.685,
+  "rating": 7.6,
+  "providers": {
+   "AT": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DE": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "NHK On Demand Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   }
   }
  },
  {
@@ -813,7 +1572,10 @@ window.ANIME_WORKS = [
    "pt": "3000 Leagues in Search of Mother (1976), dirigido por Isao Takahata, acompanha um menino que viaja da Itália à Argentina em busca da mãe que partiu como trabalhadora migrante, trazendo as realidades do trabalho e da família na era da emigração para o anime infantil. Sua estrutura de road movie, de encontros e despedidas, e a espessura de sua representação de paisagens e modos de vida locais definiram o rumo realista do World Masterpiece Theater. Sua encenação emocionalmente direta é posicionada como método que conduz às obras posteriores de Takahata. Lembrada por muito tempo junto de sua canção-tema, também se tornou no Japão uma porta de entrada para o interesse pela história da emigração italiana.",
    "de": "3000 Leagues in Search of Mother (1976) unter der Regie von Isao Takahata folgt einem Jungen, der von Italien nach Argentinien reist, um seine als Arbeitsmigrantin fortgegangene Mutter zu finden, und brachte die Realitäten von Arbeit und Familie im Zeitalter der Auswanderung in den Kinder-Anime. Seine Roadmovie-Struktur aus Begegnungen und Abschieden und die Dichte seiner Darstellung lokaler Landschaften und Lebensweisen bestimmten den realistischen Kurs des World Masterpiece Theater. Seine emotional direkte Inszenierung gilt als Methode, die zu Takahatas späteren Werken führt. Lange zusammen mit seinem Titelsong erinnert, wurde es in Japan auch zu einem Einstieg in das Interesse an der Geschichte der italienischen Auswanderung.",
    "it": "3000 Leagues in Search of Mother (1976), diretto da Isao Takahata, segue un ragazzo che viaggia dall'Italia all'Argentina per trovare la madre partita come lavoratrice migrante, portando le realtà del lavoro e della famiglia nell'era dell'emigrazione nell'anime per bambini. La sua struttura da road movie, di incontri e separazioni, e lo spessore della rappresentazione di paesaggi e modi di vita locali definirono la rotta realista del World Masterpiece Theater. La sua messa in scena emotivamente diretta è considerata un metodo che conduce alle opere successive di Takahata. Ricordata a lungo insieme alla sua sigla, divenne anche in Giappone una porta d'ingresso all'interesse per la storia dell'emigrazione italiana."
-  }
+  },
+  "popularity": 2.354,
+  "rating": 0.0,
+  "providers": {}
  },
  {
   "id": "w15",
@@ -870,6 +1632,156 @@ window.ANIME_WORKS = [
    "pt": "Future Boy Conan (1978), produzido pela Nippon Animation e transmitido pela NHK, foi um ponto de virada também por seu horário, como um anime televisivo de aventura em plena forma na emissora pública. Ambientado após uma guerra final, fez entretenimento — sem pregação — de uma ação dinâmica que explora a fisicalidade de um menino e a oposição entre natureza e tecnologia. Seu ritmo dentro dos episódios e sua busca por um movimento básico prazeroso — correr, pular — são elogiados por definir padrões para o anime de ação posterior. Comprimindo a gramática da narrativa de aventura numa série completa e compacta de 26 episódios, é um clássico da forma fechada.",
    "de": "Future Boy Conan (1978), produziert von Nippon Animation und auf NHK ausgestrahlt, war auch hinsichtlich seines Sendeplatzes ein Wendepunkt – als vollwertiger Abenteuer-TV-Anime beim öffentlich-rechtlichen Sender. Nach einem letzten Krieg angesiedelt, machte die Serie ohne Predigtton Unterhaltung aus dynamischer Action, die die Körperlichkeit eines Jungen nutzt, und aus dem Gegensatz von Natur und Technik. Ihr Tempo innerhalb der Episoden und ihr Streben nach angenehmer Grundbewegung – Laufen, Springen – werden dafür gelobt, Standards für späteren Action-Anime gesetzt zu haben. Die Grammatik des Abenteuererzählens in eine kompakte, abgeschlossene Serie von 26 Episoden verdichtend, ist sie ein Klassiker der in sich geschlossenen Form.",
    "it": "Future Boy Conan (1978), prodotto dalla Nippon Animation e trasmesso dalla NHK, fu una svolta anche per la sua collocazione, come anime televisivo d'avventura a pieno titolo sull'emittente pubblica. Ambientato dopo una guerra finale, fece intrattenimento — senza prediche — di un'azione dinamica che sfrutta la fisicità di un ragazzo e dell'opposizione tra natura e tecnologia. Il suo ritmo all'interno degli episodi e la ricerca di un movimento di base piacevole — correre, saltare — sono lodati per aver fissato standard per l'anime d'azione successivo. Comprimendo la grammatica del racconto d'avventura in una serie completa e compatta di 26 episodi, è un classico della forma autonoma."
+  },
+  "popularity": 16.192,
+  "rating": 8.364,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "AT": {
+    "buy": [
+     "Amazon Video",
+     "maxdome Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Koiplay Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Fandor",
+     "Retrocrush"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Koiplay Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Koiplay Amazon Channel"
+    ]
+   },
+   "DE": {
+    "buy": [
+     "Amazon Video",
+     "maxdome Store",
+     "Freenet meinVOD"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "NHK On Demand Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Koiplay Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Philo",
+     "Fandor",
+     "Retrocrush",
+     "Fandor Amazon Channel",
+     "RetroCrush Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
   }
  },
  {
@@ -929,6 +1841,89 @@ window.ANIME_WORKS = [
    "pt": "Galaxy Express 999 (1978), a partir da obra de Leiji Matsumoto, levou a um público jovem um tema filosófico — o desejo de vida eterna num corpo mecânico versus a finitude da carne — por meio de fábulas fechadas em cada planeta. Seu design romântico de um trem espacial em forma de locomotiva a vapor mostrou que os futuros da ficção científica não precisam ser inorgânicos, consolidando o estilo lírico de ficção científica de Matsumoto. O sucesso de seus filmes de cinema, junto à série de TV, ajudou a estender aos cinemas o boom do anime pós-Yamato. A personagem Maetel é considerada um dos protótipos da figura da «mulher mais velha misteriosa» no anime posterior.",
    "de": "Galaxy Express 999 (1978) nach dem Werk von Leiji Matsumoto brachte einem jungen Publikum ein philosophisches Thema – den Wunsch nach ewigem Leben in einem mechanischen Körper gegenüber der Endlichkeit des Fleisches – in Form eigenständiger Fabeln auf jedem Planeten. Sein romantisches Design eines Weltraumzugs in Form einer Dampflokomotive zeigte, dass SF-Zukünfte nicht anorganisch sein müssen, und festigte Matsumotos lyrischen SF-Stil. Der Erfolg seiner Kinofilme neben der TV-Serie half, den Anime-Boom nach Yamato in die Kinos zu tragen. Die Figur Maetel gilt als einer der Prototypen der „geheimnisvollen älteren Frau“ im späteren Anime.",
    "it": "Galaxy Express 999 (1978), dall'opera di Leiji Matsumoto, portò a un pubblico giovane un tema filosofico — il desiderio di vita eterna in un corpo meccanico contro la finitezza della carne — attraverso favole autoconclusive su ogni pianeta. Il suo romantico design di un treno spaziale a forma di locomotiva a vapore mostrò che i futuri fantascientifici non devono essere inorganici, consolidando lo stile lirico fantascientifico di Matsumoto. Il successo dei suoi film cinematografici, accanto alla serie TV, contribuì a estendere ai cinema il boom dell'anime post-Yamato. Il personaggio di Maetel è considerato uno dei prototipi della figura della «donna più grande e misteriosa» nell'anime successivo."
+  },
+  "popularity": 15.522,
+  "rating": 7.8,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -987,6 +1982,85 @@ window.ANIME_WORKS = [
    "pt": "The Rose of Versailles (1979), baseada no mangá feminino de Riyoko Ikeda, foi uma obra ambiciosa que colocou a própria Revolução Francesa no centro de um anime televisivo. Oscar, uma mulher criada como homem e guarda do palácio, levantou questões sobre papéis de gênero dentro do entretenimento popular, tornando-se um ponto de virada para a representação de gênero no mangá e anime para meninas. A troca de diretores, de Tadao Nagahama para Osamu Dezaki, cuja encenação visual dramática definiu a segunda metade, é também um caso favorito nos estudos sobre diretores. Ao lado da popularidade da versão teatral de Takarazuka, elevou o reconhecimento social do mangá histórico feminino como gênero.",
    "de": "The Rose of Versailles (1979) nach dem Mädchenmanga von Riyoko Ikeda war ein ehrgeiziges Werk, das die Französische Revolution selbst ins Zentrum eines TV-Anime stellte. Oscar, eine als Mann erzogene Frau und Palastgardistin, warf innerhalb der Volksunterhaltung Fragen zu Geschlechterrollen auf und wurde zu einem Wendepunkt für die Geschlechterdarstellung in Mädchenmanga und -anime. Der Regiewechsel von Tadao Nagahama zu Osamu Dezaki, dessen dramatische Bildinszenierung die zweite Hälfte prägte, ist auch ein beliebter Fall der Regieforschung. Zusammen mit der Popularität der Takarazuka-Bühnenfassung hob die Serie die gesellschaftliche Anerkennung des historischen Mädchenmangas als Genre.",
    "it": "The Rose of Versailles (1979), dal manga per ragazze di Riyoko Ikeda, fu un'opera ambiziosa che pose la Rivoluzione francese stessa al centro di un anime televisivo. Oscar, una donna cresciuta come uomo e guardia di palazzo, pose domande sui ruoli di genere all'interno dell'intrattenimento popolare, diventando una svolta per la rappresentazione di genere nel manga e nell'anime per ragazze. Il cambio di registi, da Tadao Nagahama a Osamu Dezaki, la cui drammatica messa in scena visiva definì la seconda metà, è anche un caso prediletto negli studi sui registi. Accanto alla popolarità della versione teatrale Takarazuka, innalzò il riconoscimento sociale del manga storico per ragazze come genere."
+  },
+  "popularity": 13.676,
+  "rating": 8.3,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Shahid VIP",
+     "Maraya"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Aniverse Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Anime Generation Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay",
+     "PTS +"
+    ]
+   }
   }
  },
  {
@@ -1047,6 +2121,540 @@ window.ANIME_WORKS = [
    "pt": "Mobile Suit Gundam (1979), dirigido por Yoshiyuki Tomino e produzido pela Sunrise, tratou os robôs como armas chamadas «mobile suits» e abriu o caminho do robô realista, retratando a política da guerra e o drama humano. Audiências e vendas de brinquedos foram fracas na primeira exibição, mas reprises e filmes de cinema conquistaram um apoio explosivo entre jovens adultos, levando ao boom dos kits Gunpla — um caso industrial clássico de uma obra cuja avaliação se inverte com o tempo. Sua narrativa de guerra, que dá a ambos os lados motivos e convicções, tornou-se o padrão do anime de robôs posterior. Incluindo o modo como o conceito de Newtype entrou no vocabulário da cultura de fãs, é um divisor de águas no anime japonês.",
    "de": "Mobile Suit Gundam (1979) unter der Regie von Yoshiyuki Tomino, produziert von Sunrise, behandelte Roboter als Waffen namens Mobile Suits und eröffnete den Real-Robot-Weg, der Kriegspolitik und menschliches Drama darstellte. Quoten und Spielzeugverkäufe waren in der Erstausstrahlung schwach, doch Wiederholungen und Kinofilme gewannen explosive Unterstützung unter jungen Erwachsenen und führten zum Gunpla-Modellbauboom – ein Lehrbuchfall der Industriegeschichte dafür, wie sich die Bewertung eines Werks mit der Zeit umkehrt. Seine Kriegserzählung, die beiden Seiten Motive und Überzeugungen gibt, wurde zum Standard späteren Roboter-Anime. Einschließlich der Art, wie der Begriff Newtype in den Wortschatz der Fankultur einging, ist die Serie ein Wendepunkt des japanischen Anime.",
    "it": "Mobile Suit Gundam (1979), diretto da Yoshiyuki Tomino e prodotto dalla Sunrise, trattò i robot come armi chiamate «mobile suit» e aprì la via del robot realistico, raffigurando la politica della guerra e il dramma umano. Ascolti e vendite di giocattoli furono deboli alla prima trasmissione, ma repliche e film cinematografici ottennero un sostegno esplosivo tra i giovani adulti, portando al boom dei kit Gunpla — un caso industriale da manuale di un'opera la cui valutazione si rovescia col tempo. La sua narrazione di guerra, che dà a entrambi gli schieramenti motivi e convinzioni, divenne lo standard dell'anime di robot successivo. Incluso il modo in cui il concetto di Newtype entrò nel vocabolario della cultura dei fan, è uno spartiacque nell'anime giapponese."
+  },
+  "popularity": 15.165,
+  "rating": 7.9,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -1107,6 +2715,63 @@ window.ANIME_WORKS = [
    "pt": "Urusei Yatsura (1981), do mangá de Rumiko Takahashi, adaptou uma comédia romântica pastelão publicada semanalmente para anime televisivo e impulsionou o boom do anime dos anos 1980. Sua heroína Lum, com um design fortemente simbólico — biquíni de listras de tigre e sua fala característica — apresentou um novo tipo de heroína no centro dos produtos de personagem e da cultura de fãs. A direção experimental dos primeiros episódios e seus animadores distintos tornaram visível o papel do anime televisivo como porta de entrada para jovens talentos. Também é posicionada como um exemplo maduro de media mix, em que mangá, TV, filmes e música se entrelaçaram.",
    "de": "Urusei Yatsura (1981) nach dem Manga von Rumiko Takahashi machte aus einer wöchentlich erscheinenden Slapstick-Liebeskomödie einen TV-Anime und trieb den Anime-Boom der 1980er Jahre an. Seine Heldin Lum mit stark symbolischem Design – Tigerstreifen-Bikini und ihre charakteristische Sprechweise – präsentierte einen neuen Heldinnentyp, der im Zentrum von Charakter-Merchandising und Fankultur stand. Die experimentelle Regie der frühen Episoden und markante Animatoren machten die Rolle des TV-Anime als Sprungbrett für junge Talente sichtbar. Die Serie gilt auch als reifes Beispiel für Media Mix, in dem Manga, TV, Filme und Musik ineinandergriffen.",
    "it": "Urusei Yatsura (1981), dal manga di Rumiko Takahashi, adattò una commedia romantica slapstick a pubblicazione settimanale in anime televisivo e guidò il boom dell'anime degli anni Ottanta. La sua eroina Lum, dal design fortemente simbolico — bikini a strisce di tigre e il suo caratteristico modo di parlare — presentò un nuovo tipo di eroina al centro dei prodotti di personaggio e della cultura dei fan. La regia sperimentale dei primi episodi e i suoi animatori distintivi resero visibile il ruolo dell'anime televisivo come trampolino per giovani talenti. È anche considerata un esempio maturo di media mix, in cui manga, TV, film e musica si intrecciarono."
+  },
+  "popularity": 59.751,
+  "rating": 7.3,
+  "providers": {
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "rent": [
+     "Akibapass"
+    ],
+    "buy": [
+     "Akibapass"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Anime Generation Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "RetroCrush Amazon Channel"
+    ]
+   }
   }
  },
  {
@@ -1167,6 +2832,19 @@ window.ANIME_WORKS = [
    "pt": "Super Dimension Fortress Macross (1982) foi inovadora ao integrar numa única obra três elementos díspares: a representação realista de caças variáveis, as canções de uma cantora idol e um drama de triângulo amoroso. Sua premissa — de que a canção influencia o curso da guerra contra alienígenas — apresentou o tema de que a cultura pode ser uma arma, abrindo caminho para o uso da música como dispositivo narrativo pleno no anime. Os mecanismos de transformação convincentes resultaram da colaboração com o design de brinquedos, também um ponto de virada industrial ao vincular o design de mechas e o desenvolvimento de produtos. Sua reedição americana, Robotech, é um caso clássico nos debates sobre adaptação.",
    "de": "Super Dimension Fortress Macross (1982) war bahnbrechend, weil die Serie drei unterschiedliche Elemente in einem Werk verband: realistische variable Kampfjets, die Lieder einer Idol-Sängerin und ein Liebesdreieck-Drama. Ihre Prämisse – dass Gesang den Verlauf des Krieges gegen Außerirdische beeinflusst – stellte das Thema vor, dass Kultur eine Waffe sein kann, und öffnete den Weg, Musik als vollwertiges narratives Mittel im Anime zu nutzen. Die überzeugenden Verwandlungsmechanismen waren Ergebnis der Zusammenarbeit mit dem Spielzeugdesign, auch ein industrieller Wendepunkt in der Verknüpfung von Mecha-Design und Produktentwicklung. Ihre amerikanische Neubearbeitung Robotech ist ein klassischer Fall in Debatten über Adaption.",
    "it": "Super Dimension Fortress Macross (1982) fu innovativa nell'integrare in un'unica opera tre elementi disparati: la rappresentazione realistica di caccia variabili, le canzoni di una cantante idol e un dramma di triangolo amoroso. La sua premessa — che la canzone influenzi il corso della guerra contro gli alieni — presentò il tema che la cultura può essere un'arma, aprendo la strada all'uso della musica come dispositivo narrativo a pieno titolo nell'anime. I convincenti meccanismi di trasformazione furono frutto della collaborazione con il design dei giocattoli, anche una svolta industriale nel legare il design dei mecha e lo sviluppo dei prodotti. La sua riedizione americana, Robotech, è un caso classico nei dibattiti sull'adattamento."
+  },
+  "popularity": 14.903,
+  "rating": 7.886,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "Disney Plus",
+     "U-NEXT"
+    ],
+    "rent": [
+     "FOD"
+    ]
+   }
   }
  },
  {
@@ -1223,6 +2901,19 @@ window.ANIME_WORKS = [
    "pt": "Armored Trooper VOTOMS (1983), da Sunrise, levou a linha do robô realista ao extremo, retratando os robôs não como veículos heroicos, mas como armas descartáveis — Armored Troopers cobertos de lama e óleo. O taciturno protagonista Chirico, e sua errância como um homem que não consegue deixar o campo de batalha mesmo após o fim da guerra, simbolizam um estilo que prioriza a seca realidade da guerra sobre o entretenimento. Sua longa continuação por OVA após a exibição na TV mostrou a chegada de uma era em que o mercado de vídeo doméstico recebia as sequências televisivas. Também é valorizada como um ponto de encontro sério entre o hobby militar e o anime.",
    "de": "Armored Trooper VOTOMS (1983) von Sunrise trieb die Real-Robot-Linie auf die Spitze und stellte Roboter nicht als heroische Fahrzeuge dar, sondern als entbehrliche Waffen – Armored Troopers, bedeckt mit Schlamm und Öl. Der wortkarge Protagonist Chirico und sein Umherirren als Mann, der das Schlachtfeld auch nach Kriegsende nicht verlassen kann, symbolisieren einen Stil, der die trockene Realität des Krieges über Unterhaltung stellt. Seine lange Fortsetzung über OVAs nach der TV-Ausstrahlung zeigte den Anbruch einer Ära, in der der Heimvideomarkt Fernsehfortsetzungen aufnahm. Die Serie wird auch als ernsthafter Berührungspunkt zwischen Militärhobby und Anime geschätzt.",
    "it": "Armored Trooper VOTOMS (1983), della Sunrise, spinse la linea del robot realistico all'estremo, raffigurando i robot non come veicoli eroici ma come armi sacrificabili — Armored Trooper coperti di fango e olio. Il taciturno protagonista Chirico, e il suo vagare da uomo che non riesce a lasciare il campo di battaglia nemmeno dopo la fine della guerra, simboleggiano uno stile che privilegia la secca realtà della guerra sull'intrattenimento. La sua lunga continuazione in OVA dopo la trasmissione TV mostrò l'arrivo di un'era in cui il mercato dell'home video accoglieva i seguiti televisivi. È anche apprezzata come un serio punto d'incontro tra l'hobbistica militare e l'anime."
+  },
+  "popularity": 40.882,
+  "rating": 6.882,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   }
   }
  },
  {
@@ -1283,6 +2974,279 @@ window.ANIME_WORKS = [
    "pt": "Fist of the North Star (1984), da Toei Animation, definiu a imagem corporal do anime juvenil dos anos 1980 por meio de seu deserto pós-nuclear e da violência exercida por corpos excessivamente musculosos. Suas representações violentas na televisão suscitaram debate na época, um caso que mostra a tensão entre a regulação da expressão e o entusiasmo popular. Suas falas emblemáticas, exemplificadas por «Você já está morto», e seu combate estilizado infiltraram-se na cultura japonesa cotidiana por meio da paródia e da citação. Popularizar a própria palavra e o imaginário do «fim do século» foi uma influência cultural que vai além do próprio anime.",
    "de": "Fist of the North Star (1984) von Toei Animation definierte das Körperbild des Jungen-Anime der 1980er Jahre durch seine postnukleare Ödnis und die von übermäßig muskulösen Körpern ausgeübte Gewalt. Seine Gewaltdarstellungen im Fernsehen lösten schon damals Debatten aus – ein Fall, der die Spannung zwischen Ausdrucksregulierung und Volksbegeisterung zeigt. Seine Signatursätze, verkörpert durch „Du bist bereits tot“, und sein stilisierter Kampf sickerten durch Parodie und Zitat in die japanische Alltagskultur ein. Das Wort und die Bildwelt vom „Ende des Jahrhunderts“ zu popularisieren, war ein kultureller Einfluss über den Anime hinaus.",
    "it": "Fist of the North Star (1984), della Toei Animation, definì l'immagine corporea dell'anime per ragazzi degli anni Ottanta attraverso la sua landa post-nucleare e la violenza esercitata da corpi eccessivamente muscolosi. Le sue rappresentazioni violente in televisione suscitarono dibattito all'epoca, un caso che mostra la tensione tra regolazione dell'espressione ed entusiasmo popolare. Le sue frasi emblematiche, esemplificate da «Sei già morto», e il suo combattimento stilizzato penetrarono nella cultura giapponese quotidiana attraverso la parodia e la citazione. Popolarizzare la stessa parola e immaginario della «fine del secolo» fu un'influenza culturale che va oltre l'anime stesso."
+  },
+  "popularity": 46.155,
+  "rating": 8.0,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Anime Generation Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -1342,6 +3306,321 @@ window.ANIME_WORKS = [
    "pt": "Dragon Ball (1986), do mangá de Akira Toriyama e produzido pela Toei Animation, começou como uma história de aventura e humor modelada em Jornada ao Oeste, e depois deslocou seu peso para os torneios de artes marciais, construindo o esqueleto de uma série de longa duração. Sua estrutura, centrada no crescimento de Goku e na continuidade geracional, mostrou como o anime de mangá juvenil podia funcionar como uma história sem fim. Combinar um design de personagens arredondado com animação de luta veloz também tornou seu estilo de desenho altamente influente. É o ponto de partida que conduziu, através de Z, à popularidade mundial, e uma das origens em qualquer relato da globalização do anime.",
    "de": "Dragon Ball (1986) nach dem Manga von Akira Toriyama, produziert von Toei Animation, begann als Abenteuer-Gag-Geschichte nach dem Vorbild der Reise nach Westen und verlagerte seinen Schwerpunkt dann auf Kampfsportturniere – und baute so das Skelett einer Langzeitserie. Seine Struktur, die sich um Gokus Wachstum und generationelle Kontinuität dreht, zeigte, wie Jungenmanga-Anime als nie endende Geschichte funktionieren konnte. Die Verbindung von abgerundetem Figurendesign mit schneller Kampf­animation machte auch seinen Zeichenstil sehr einflussreich. Die Serie ist der Ausgangspunkt, der über Z zu weltweiter Popularität führte, und einer der Ursprünge in jeder Darstellung der Globalisierung des Anime.",
    "it": "Dragon Ball (1986), dal manga di Akira Toriyama e prodotto dalla Toei Animation, iniziò come storia d'avventura e umorismo modellata sul Viaggio in Occidente, poi spostò il suo peso verso i tornei di arti marziali, costruendo lo scheletro di una serie di lunga durata. La sua struttura, incentrata sulla crescita di Goku e sulla continuità generazionale, mostrò come l'anime da manga per ragazzi potesse funzionare come una storia senza fine. Combinare un design dei personaggi arrotondato con un'animazione di combattimento veloce rese anche il suo stile di disegno molto influente. È il punto di partenza che condusse, attraverso Z, alla popolarità mondiale, e una delle origini in ogni racconto della globalizzazione dell'anime."
+  },
+  "popularity": 5.02,
+  "rating": 8.281,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Viaplay",
+     "Allente"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Viaplay"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Viaplay",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Claro video"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Viaplay",
+     "Strim"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "FILMBOX+ Stream",
+     "CANAL+"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Viaplay"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -1402,6 +3681,158 @@ window.ANIME_WORKS = [
    "pt": "Saint Seiya (1986), do mangá de Masami Kurumada, tornou-se um sucesso integrado ao design de produtos: constelações e mito grego como motivos, e armaduras «Cloths» projetadas para serem realizadas como brinquedos. Seu estilo — jovens belos lutando arriscando a vida — atraiu uma espessa base de fãs femininas apesar de ser voltado a meninos, mostrando uma estrutura de público dupla. Os brinquedos cuja armadura se reconfigura da forma de objeto para a forma humanoide simbolizam uma era em que o próprio design do anime se fundiu com a engenharia de produtos. Sua popularidade duradoura, especialmente na América Latina e na Europa, mostra como o anime japonês se enraizou de forma diferente em cada região.",
    "de": "Saint Seiya (1986) nach dem Manga von Masami Kurumada wurde zu einem Hit, der mit Produktdesign verwoben war: Sternbilder und griechischer Mythos als Motive und Rüstungen namens „Cloths“, die als Spielzeug realisiert werden sollten. Sein Stil – schöne Jungen, die unter Einsatz ihres Lebens kämpfen – zog trotz der Ausrichtung auf Jungen eine dicke weibliche Fangemeinde an und zeigte eine doppelte Publikumsstruktur. Spielzeuge, deren Rüstung sich von der Objektform zur humanoiden Form umbauen lässt, symbolisieren eine Ära, in der Anime-Design selbst mit Produkttechnik verschmolz. Seine anhaltende Popularität, besonders in Lateinamerika und Europa, zeigt, wie japanischer Anime in jeder Region anders Wurzeln schlug.",
    "it": "Saint Seiya (1986), dal manga di Masami Kurumada, divenne un successo integrato con il design dei prodotti: costellazioni e mito greco come motivi, e armature «Cloth» progettate per essere realizzate come giocattoli. Il suo stile — giovani belli che combattono rischiando la vita — attirò una folta base di fan femminili nonostante fosse rivolto ai ragazzi, mostrando una doppia struttura di pubblico. I giocattoli la cui armatura si riconfigura da forma a oggetto a forma umanoide simboleggiano un'era in cui il design stesso dell'anime si fuse con l'ingegneria dei prodotti. La sua popolarità duratura, soprattutto in America Latina e in Europa, mostra come l'anime giapponese abbia messo radici in modo diverso in ogni regione."
+  },
+  "popularity": 39.129,
+  "rating": 8.5,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Oldflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Molotov TV",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Anime Generation Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -1462,6 +3893,100 @@ window.ANIME_WORKS = [
    "pt": "City Hunter (1987), da Sunrise, ambientado na atmosfera da cidade real de Shinjuku, criou o modelo de ação urbana em que elementos duros e gags coexistem. Sua estrutura — casos episódicos de clientes girando em torno da dualidade do herói como profissional mestre e bufão lascivo — funcionou como entretenimento ágil voltado a espectadores adultos. «Get Wild», do TM NETWORK, no encerramento, ainda é citada como o tie-up representativo que liga uma canção à memória de um anime. Sua fusão da paisagem noturna urbana com jazz e pop simboliza a sensibilidade urbana do anime japonês do fim dos anos 1980.",
    "de": "City Hunter (1987) von Sunrise, angesiedelt in der Atmosphäre der realen Stadt Shinjuku, schuf die Vorlage des urbanen Actionformats, in dem hartgesottene Elemente und Gags koexistieren. Seine Struktur – episodische Klientenfälle, die sich um die Dualität des Helden als meisterhafter Profi und lüsterner Clown drehen – funktionierte als flotte Unterhaltung für erwachsene Zuschauer. „Get Wild“ von TM NETWORK im Abspann wird noch immer als das repräsentative Tie-up angeführt, das einen Song an die Erinnerung an einen Anime bindet. Seine Verschmelzung von nächtlicher Stadtlandschaft mit Jazz und Pop symbolisiert die urbane Sensibilität des japanischen Anime der späten 1980er Jahre.",
    "it": "City Hunter (1987), della Sunrise, ambientato nell'atmosfera della città reale di Shinjuku, creò il modello d'azione urbana in cui elementi duri e gag coesistono. La sua struttura — casi episodici di clienti che ruotano intorno alla dualità dell'eroe come professionista maestro e buffone lascivo — funzionò come intrattenimento vivace rivolto a spettatori adulti. «Get Wild» dei TM NETWORK, nella sigla finale, è ancora citata come il tie-up rappresentativo che lega una canzone alla memoria di un anime. La sua fusione del paesaggio notturno urbano con jazz e pop simboleggia la sensibilità urbana dell'anime giapponese della fine degli anni Ottanta."
+  },
+  "popularity": 34.935,
+  "rating": 7.8,
+  "providers": {
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Molotov TV",
+     "SFR Play",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "JustWatch TV Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "RetroCrush Amazon Channel",
+     "Cineverse Amazon Channel"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -1521,6 +4046,19 @@ window.ANIME_WORKS = [
    "pt": "A série televisiva de Patlabor (1989) foi inovadora ao retratar os robôs como «Labors», extensões de máquinas de construção, e fazer o gênero de robôs funcionar como procedimento policial e drama de trabalho. Num mundo em que robôs gigantes são ferramentas do trabalho e do crime cotidianos, as relações organizacionais e os procedimentos, mais do que o combate, tornam-se o centro do drama. O desenvolvimento paralelo em mangá, OVA, cinema e TV pelo coletivo criador Headgear marcou uma mudança no pensamento de design do media mix. A coexistência do realismo dos filmes e da leveza da série de TV estabeleceu um precedente para fazer obras de temperaturas diferentes dentro de um mesmo mundo.",
    "de": "Die TV-Serie Patlabor (1989) war neuartig darin, Roboter als „Labors“ darzustellen, Verlängerungen von Baumaschinen, und das Roboter-Genre als Polizei- und Arbeitsplatzdrama funktionieren zu lassen. In einer Welt, in der Riesenroboter Werkzeuge alltäglicher Arbeit und Kriminalität sind, werden Organisationsbeziehungen und Verfahren, mehr als der Kampf, zum Zentrum des Dramas. Die parallele Entwicklung über Manga, OVA, Film und TV durch die Schöpfergruppe Headgear markierte einen Wandel im Media-Mix-Designdenken. Das Nebeneinander des Realismus der Filme und der Leichtigkeit der TV-Serie setzte einen Präzedenzfall dafür, Werke unterschiedlicher Temperatur innerhalb einer Welt zu schaffen.",
    "it": "La serie televisiva Patlabor (1989) fu innovativa nel raffigurare i robot come «Labor», estensioni delle macchine da costruzione, e nel far funzionare il genere robotico come procedura poliziesca e dramma lavorativo. In un mondo in cui i robot giganti sono strumenti del lavoro e del crimine quotidiani, le relazioni organizzative e le procedure, più che il combattimento, diventano il centro del dramma. Lo sviluppo parallelo su manga, OVA, cinema e TV da parte del collettivo creatore Headgear segnò un cambiamento nel pensiero progettuale del media mix. La coesistenza del realismo dei film e della leggerezza della serie TV creò un precedente per realizzare opere di temperature diverse all'interno di un unico mondo."
+  },
+  "popularity": 14.579,
+  "rating": 7.094,
+  "providers": {
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD"
+    ]
+   }
   }
  },
  {
@@ -1580,6 +4118,333 @@ window.ANIME_WORKS = [
    "pt": "Dragon Ball Z (1989) estabeleceu no mundo inteiro o estilo de «batalha inflacionária», em que a força do inimigo aumenta sem limite. Visualizar os aumentos de poder em etapas por meio da transformação mudou o modo como a animação e a direção constroem seus momentos de exibição, tornando-se central na gramática do anime de batalha juvenil. Por meio de transmissões no exterior, especialmente na América do Norte, tornou-se o rosto do anime japonês e por muito tempo moldou o que «anime» significava na cultura juvenil local. Sua expansão ininterrupta para jogos e novas animações após o fim do mangá simboliza um modelo industrial de gestão de ativos de personagens a longo prazo.",
    "de": "Dragon Ball Z (1989) etablierte weltweit den „inflationären Kampf“-Stil, in dem die Stärke der Gegner grenzenlos steigt. Die Visualisierung gestufter Power-ups durch Verwandlung veränderte, wie Animation und Regie ihre Schaustücke konstruieren, und wurde zum Zentrum der Grammatik des Jungen-Kampf-Anime. Durch Ausstrahlungen im Ausland, besonders in Nordamerika, wurde die Serie zum Gesicht des japanischen Anime und prägte lange, was „Anime“ in der lokalen Jugendkultur bedeutete. Ihre ununterbrochene Ausweitung auf Spiele und neue Animationen nach dem Ende des Mangas symbolisiert ein industrielles Modell langfristiger Verwaltung von Charakterwerten.",
    "it": "Dragon Ball Z (1989) stabilì in tutto il mondo lo stile della «battaglia inflazionistica», in cui la forza del nemico aumenta senza limite. Visualizzare i potenziamenti a tappe attraverso la trasformazione cambiò il modo in cui animazione e regia costruiscono i loro momenti di spicco, diventando centrale nella grammatica dell'anime di battaglia per ragazzi. Attraverso le trasmissioni all'estero, soprattutto in Nord America, divenne il volto dell'anime giapponese e a lungo plasmò ciò che «anime» significava nella cultura giovanile locale. La sua espansione ininterrotta verso giochi e nuove animazioni dopo la fine del manga simboleggia un modello industriale di gestione a lungo termine degli asset dei personaggi."
+  },
+  "popularity": 95.057,
+  "rating": 8.386,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Oldflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Viaplay"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Viaplay"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Viaplay",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Viaplay"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Viaplay"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -1639,6 +4504,534 @@ window.ANIME_WORKS = [
    "pt": "Yu Yu Hakusho (1992), do mangá de Yoshihiro Togashi e produzido pelo Studio Pierrot, elevou o acabamento do anime de batalha juvenil dos anos 1990 com uma abertura em que o herói morre e uma estrutura que passa de casos de detetive espiritual para um torneio de artes marciais. Dar a seus quatro protagonistas estilos de luta e origens diferentes, e retratar as batalhas em equipe como disputas de leitura do oponente, tornou-se um ponto de referência para obras de batalha posteriores. Entretecer a guerra psicológica e o peso do sacrifício nas vitórias e derrotas é elogiado como uma superação dos simples concursos de força. Junto a suas canções-tema, também representa a cultura da canção de anime de sua era.",
    "de": "Yu Yu Hakusho (1992) nach dem Manga von Yoshihiro Togashi, produziert von Studio Pierrot, hob die Ausarbeitung des Jungen-Kampf-Anime der 1990er Jahre mit einem Auftakt, in dem der Held stirbt, und einer Struktur, die von Geisterdetektivfällen zu einem Kampfsportturnier übergeht. Seinen vier Hauptfiguren unterschiedliche Kampfstile und Hintergründe zu geben und Teamkämpfe als Wettbewerbe im Lesen des Gegners darzustellen, wurde zu einem Bezugspunkt für spätere Kampfwerke. Psychologische Kriegsführung und das Gewicht von Opfern in Sieg und Niederlage einzuweben, wird als Abkehr von einfachen Kraftproben gelobt. Zusammen mit seinen Titelsongs repräsentiert die Serie auch die Anime-Song-Kultur ihrer Zeit.",
    "it": "Yu Yu Hakusho (1992), dal manga di Yoshihiro Togashi e prodotto dallo Studio Pierrot, elevò la rifinitura dell'anime di battaglia per ragazzi degli anni Novanta con un'apertura in cui l'eroe muore e una struttura che passa dai casi da detective spirituale a un torneo di arti marziali. Dare ai suoi quattro protagonisti stili di lotta e trascorsi diversi, e raffigurare le battaglie di squadra come gare di lettura dell'avversario, divenne un punto di riferimento per le opere di battaglia successive. Intrecciare la guerra psicologica e il peso del sacrificio nelle vittorie e nelle sconfitte è lodato come un superamento dei semplici confronti di forza. Insieme alle sue sigle, rappresenta anche la cultura della canzone anime della sua epoca."
+  },
+  "popularity": 56.996,
+  "rating": 8.468,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GG": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Anime Generation Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -1700,6 +5093,187 @@ window.ANIME_WORKS = [
    "pt": "Sailor Moon (1992) fundiu a garota mágica que se transforma, do mangá feminino, com o combate em equipe de estilo sentai, refazendo fundamentalmente a forma do anime para meninas. Suas filmagens de transformação reutilizadas e suas falas emblemáticas funcionaram poderosamente como símbolos e, combinadas com o merchandising de brinquedos e papelaria, formaram um enorme mercado para meninas. O escopo de sua história — romance e amizade, reencarnação e inimigos em escala cósmica — teria mudado os pressupostos da indústria sobre o que «para meninas» poderia conter. Recebida amplamente no exterior, é um caso internacional referenciado em discussões sobre cultura das meninas e gênero em muitos países.",
    "de": "Sailor Moon (1992) verschmolz das sich verwandelnde Magical Girl des Mädchenmangas mit Sentai-artigem Teamkampf und formte die Gestalt des Mädchen-Anime von Grund auf neu. Ihr wiederverwendetes Verwandlungsmaterial und ihre Signatursprüche wirkten stark als Symbole und bildeten, verbunden mit Spielzeug- und Schreibwaren-Merchandising, einen riesigen Mädchenmarkt. Der Umfang ihrer Geschichte – Liebe und Freundschaft, Reinkarnation und Feinde kosmischen Ausmaßes – soll die Annahmen der Industrie darüber verändert haben, was „für Mädchen“ umfassen kann. Im Ausland breit rezipiert, ist sie ein internationaler Fall, der in Diskussionen über Mädchenkultur und Gender in vielen Ländern herangezogen wird.",
    "it": "Sailor Moon (1992) fuse la ragazza magica che si trasforma, del manga per ragazze, con il combattimento di squadra in stile sentai, rifacendo fondamentalmente la forma dell'anime per bambine. Le sue sequenze di trasformazione in stock e le sue frasi emblematiche funzionarono potentemente come simboli e, combinate con il merchandising di giocattoli e cancelleria, formarono un enorme mercato per le bambine. L'ampiezza della sua storia — amore e amicizia, reincarnazione e nemici su scala cosmica — avrebbe cambiato i presupposti dell'industria su ciò che «per bambine» poteva contenere. Accolta ampiamente all'estero, è un caso internazionale citato nelle discussioni sulla cultura delle ragazze e sul genere in molti paesi."
+  },
+  "popularity": 62.505,
+  "rating": 8.349,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Claro video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Oldflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CA": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Claro video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Claro video"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Claro video"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Claro video",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Claro video"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -1758,6 +5332,290 @@ window.ANIME_WORKS = [
    "pt": "Slam Dunk (1993), do mangá de Takehiko Inoue, elevou o padrão de realismo do anime esportivo ao evitar técnicas sobre-humanas e retratar cuidadosamente regras, táticas e etapas de crescimento dos jogadores. Seu ponto de vista de um iniciante que começa pelos treinos básicos também funcionou como introdução ao esporte, e diz-se amplamente que impulsionou a popularidade do basquete e a participação em clubes escolares no Japão e em toda a Ásia. Seu alongamento do tempo de jogo em câmera lenta atraiu tanto elogios quanto críticas, mas é lembrado como um estilo de representação de partidas no anime televisivo. O anime terminar antes do arco final do mangá também é um caso para considerar as relações mangá-anime.",
    "de": "Slam Dunk (1993) nach dem Manga von Takehiko Inoue hob den Realismusstandard des Sport-Anime, indem die Serie übermenschliche Techniken vermied und Regeln, Taktiken und Wachstumsphasen der Spieler sorgfältig darstellte. Ihre Perspektive eines Anfängers, der mit Grundübungen beginnt, funktionierte auch als Einführung in den Sport, und es heißt weithin, sie habe die Popularität des Basketballs und die Teilnahme an Schulclubs in Japan und ganz Asien gefördert. Ihre Zeitlupen-Dehnung der Spielzeit rief Lob und Kritik hervor, wird aber als Stil der Spiel­darstellung im TV-Anime erinnert. Dass der Anime vor dem finalen Handlungsbogen des Mangas endet, ist auch ein Fall, um über Manga-Anime-Beziehungen nachzudenken.",
    "it": "Slam Dunk (1993), dal manga di Takehiko Inoue, elevò lo standard di realismo dell'anime sportivo evitando tecniche sovrumane e rappresentando con cura regole, tattiche e fasi di crescita dei giocatori. Il suo punto di vista di un principiante che inizia dagli esercizi di base funzionò anche come introduzione allo sport, e si dice ampiamente che abbia stimolato la popolarità della pallacanestro e la partecipazione ai club scolastici in Giappone e in tutta l'Asia. La sua dilatazione del tempo di gioco al rallentatore suscitò tanto lodi quanto critiche, ma è ricordata come uno stile di rappresentazione delle partite nell'anime televisivo. La fine dell'anime prima dell'arco finale del manga è anche un caso per riflettere sulle relazioni manga-anime."
+  },
+  "popularity": 35.201,
+  "rating": 8.7,
+  "providers": {
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Toei Animation Channel  Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -1817,6 +5675,708 @@ window.ANIME_WORKS = [
    "pt": "Neon Genesis Evangelion (1995), produzido pela GAINAX, encheu o interior da casca de um anime de robôs com a interioridade adolescente e símbolos religioso-filosóficos, derrubando as premissas do gênero por dentro. Sua encenação introspectiva e suas passagens abstratas na segunda metade suscitaram um grande debate sobre os limites e as possibilidades da expressão no anime televisivo. O boom pós-transmissão foi chamado de fenômeno social, posicionado como um ponto de virada em que o anime se tornou um tema discutido na mídia geral. A longevidade de seu merchandising e de seus desdobramentos cinematográficos posteriores antecipou o estilo industrial pós-2000 de gerir o próprio mundo de uma obra como um ativo.",
    "de": "Neon Genesis Evangelion (1995), produziert von GAINAX, packte jugendliche Innerlichkeit und religiös-philosophische Symbole in die Hülle eines Roboter-Anime und brachte die Prämissen des Genres von innen zum Einsturz. Seine introspektive Inszenierung und seine abstrakten Passagen in der zweiten Hälfte lösten eine große Debatte über Grenzen und Möglichkeiten des Ausdrucks im TV-Anime aus. Der Boom nach der Ausstrahlung wurde als gesellschaftliches Phänomen bezeichnet und gilt als Wendepunkt, an dem Anime zu einem Thema in den allgemeinen Medien wurde. Die Langlebigkeit seines Merchandisings und seiner späteren Filmentwicklungen nahm den industriellen Stil nach 2000 vorweg, die Welt eines Werks selbst als Vermögenswert zu verwalten.",
    "it": "Neon Genesis Evangelion (1995), prodotto dalla GAINAX, stipò l'interiorità adolescenziale e simboli religioso-filosofici dentro il guscio di un anime di robot, facendo crollare le premesse del genere dall'interno. La sua messa in scena introspettiva e i suoi passaggi astratti nella seconda metà suscitarono un grande dibattito sui limiti e le possibilità dell'espressione nell'anime televisivo. Il boom post-trasmissione fu chiamato fenomeno sociale, posizionato come una svolta in cui l'anime divenne un argomento discusso nei media generalisti. La longevità del suo merchandising e dei suoi successivi sviluppi cinematografici anticipò lo stile industriale post-2000 di gestire il mondo stesso di un'opera come un asset."
+  },
+  "popularity": 33.34,
+  "rating": 8.558,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "JustWatch TV Plus"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "JustWatch TV Plus",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Animation Digital Network",
+     "Netflix Standard with Ads",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Criterion Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -1876,6 +6436,34 @@ window.ANIME_WORKS = [
    "pt": "Rurouni Kenshin (1996), ambientado na virada histórica do Bakumatsu para Meiji, conectou o drama de época ao anime juvenil por meio do herói paradoxal de um espadachim que jurou nunca matar. Seu tratamento da história, entretecendo eventos e figuras reais, ofereceu aos espectadores o prazer da fronteira entre ficção e fato. Sua estrutura, incluindo desdobramentos originais para a TV, também pode ser lida como um caso típico do esticamento e da alteração envolvidos na adaptação de um mangá em andamento. O sucesso posterior da série de filmes em live-action provou o valor de longo prazo das propriedades-fonte do anime dos anos 1990.",
    "de": "Rurouni Kenshin (1996), angesiedelt an der historischen Wende vom Bakumatsu zur Meiji-Zeit, verband das Historiendrama mit dem Jungen-Anime durch den paradoxen Helden eines Schwertkämpfers, der geschworen hat, niemals zu töten. Sein Umgang mit Geschichte, der reale Ereignisse und Figuren einwebt, bot den Zuschauern das Vergnügen der Grenze zwischen Fiktion und Tatsache. Seine Struktur, einschließlich TV-originaler Entwicklungen, lässt sich auch als typischer Fall des Streckens und Veränderns lesen, das die Adaption eines laufenden Mangas mit sich bringt. Der spätere Erfolg der Realfilmreihe bewies den langfristigen Wert der Ausgangsstoffe des Anime der 1990er Jahre.",
    "it": "Rurouni Kenshin (1996), ambientato alla svolta storica dal Bakumatsu a Meiji, collegò il dramma in costume all'anime per ragazzi attraverso l'eroe paradossale di uno spadaccino che ha giurato di non uccidere mai. Il suo trattamento della storia, intrecciando eventi e figure reali, offrì agli spettatori il piacere del confine tra finzione e realtà. La sua struttura, inclusi sviluppi originali per la TV, può anche essere letta come un caso tipico dell'allungamento e dell'alterazione implicati nell'adattare un manga in corso. Il successivo successo della serie di film live-action dimostrò il valore a lungo termine delle proprietà originali dell'anime degli anni Novanta."
+  },
+  "popularity": 36.676,
+  "rating": 8.52,
+  "providers": {
+   "BR": {
+    "flatrate": [
+     "Oldflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   }
   }
  },
  {
@@ -1934,6 +6522,704 @@ window.ANIME_WORKS = [
    "pt": "Pokémon (1997) está no ápice do media mix centrado em jogos, mostrando como um anime televisivo pôde se tornar o coração de uma enorme indústria de personagens. O incidente de 1997, em que imagens piscantes de um episódio exibido deixaram muitos espectadores indispostos, tornou-se uma questão social e motivou em toda a indústria um cuidado voluntário e diretrizes sobre luz piscante — um grande ponto de virada na história da expressão. O processo pelo qual Pikachu se tornou um mascote além das fronteiras mudou a própria forma das exportações da cultura japonesa de personagens. Sua longa serialização e a eventual troca de protagonista também fazem dele um caso de sucessão geracional no anime nacional.",
    "de": "Pokémon (1997) steht an der Spitze des spielezentrierten Media Mix und zeigt, wie ein TV-Anime zum Herz einer riesigen Charakterindustrie werden konnte. Der Vorfall von 1997, bei dem blinkende Bilder in einer ausgestrahlten Episode viele Zuschauer unwohl werden ließen, wurde zu einem gesellschaftlichen Problem und veranlasste branchenweit freiwillige Sorgfalt und Richtlinien zu Blinklicht – ein großer Wendepunkt in der Geschichte des Ausdrucks. Dass Pikachu zu einem Maskottchen über Grenzen hinweg wurde, veränderte die Form der Exporte japanischer Charakterkultur selbst. Seine lange Laufzeit und der spätere Protagonistenwechsel machen die Serie auch zu einem Fall generationeller Nachfolge im nationalen Anime.",
    "it": "Pokémon (1997) si trova all'apice del media mix incentrato sui giochi, mostrando come un anime televisivo potesse diventare il cuore di un'enorme industria di personaggi. L'incidente del 1997, in cui le immagini lampeggianti di un episodio trasmesso fecero sentire male molti spettatori, divenne una questione sociale e spinse l'intera industria a una cura volontaria e a linee guida sulla luce lampeggiante — una grande svolta nella storia dell'espressione. Il processo per cui Pikachu divenne una mascotte oltre i confini cambiò la stessa forma delle esportazioni della cultura giapponese dei personaggi. La sua lunga serializzazione e l'eventuale cambio di protagonista ne fanno anche un caso di successione generazionale nell'anime nazionale."
+  },
+  "popularity": 176.839,
+  "rating": 7.996,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "STARZPLAY"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "RTL+",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Oldflix",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Disney Plus",
+     "Netflix",
+     "Crave",
+     "Crave Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "RTL+"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Viaplay"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "STARZPLAY"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "STARZPLAY"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Tivify"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Viaplay"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "TFOU Max Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "BBC iPlayer",
+     "Netflix Standard with Ads",
+     "Pokémon Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Pokémon Amazon Channel"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Vidio"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "U-NEXT",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix",
+     "STARZPLAY"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Viaplay"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix",
+     "STARZPLAY"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Viaplay"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "STARZPLAY"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "YouTube TV"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -1994,6 +7280,56 @@ window.ANIME_WORKS = [
    "pt": "Revolutionary Girl Utena (1997), dirigida por Kunihiko Ikuhara, retratou seu tema da revolução de uma garota em forma experimental, por meio do ritual repetido dos duelos e de um denso simbolismo. Seu teatro dentro do teatro pelas garotas de sombra e suas estruturas de episódios que variam incessantemente o mesmo padrão destacam-se como experimentos na forma narrativa do anime televisivo. A heroína que se veste de menino aspirando a ser um príncipe gerou muitas leituras sobre gênero e normas do mangá feminino, tornando-se objeto de análise acadêmica. Equilibrando dificuldade e transmissão de massa, representa o anime de autor do fim dos anos 1990.",
    "de": "Revolutionary Girl Utena (1997) unter der Regie von Kunihiko Ikuhara stellte ihr Thema der Revolution eines Mädchens in experimenteller Form dar, durch das wiederholte Ritual der Duelle und dichte Symbolik. Ihr Spiel im Spiel durch die Schattengirls und Episodenstrukturen, die endlos dasselbe Muster variieren, stechen als Experimente in der Erzählform des TV-Anime hervor. Die Heldin, die sich als Junge kleidet und ein Prinz werden will, erzeugte viele Lesarten zu Gender und Normen des Mädchenmangas und wurde Gegenstand akademischer Analyse. In der Balance von Schwierigkeit und Massen­ausstrahlung repräsentiert die Serie den Autoren-Anime der späten 1990er Jahre.",
    "it": "Revolutionary Girl Utena (1997), diretta da Kunihiko Ikuhara, raffigurò il suo tema della rivoluzione di una ragazza in forma sperimentale, attraverso il rituale ripetuto dei duelli e un denso simbolismo. Il suo teatro nel teatro delle ragazze ombra e le sue strutture episodiche che variano senza sosta lo stesso schema spiccano come esperimenti nella forma narrativa dell'anime televisivo. L'eroina che si veste da ragazzo aspirando a essere un principe generò molte letture sul genere e sulle norme del manga per ragazze, diventando oggetto di analisi accademica. Equilibrando difficoltà e trasmissione di massa, rappresenta l'anime d'autore della fine degli anni Novanta."
+  },
+  "popularity": 20.012,
+  "rating": 8.1,
+  "providers": {
+   "AT": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Anime Generation Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   }
   }
  },
  {
@@ -2053,6 +7389,748 @@ window.ANIME_WORKS = [
    "pt": "Cowboy Bebop (1998), produzida pela Sunrise, elevou a reputação do anime no exterior por meio do acabamento de seus episódios autoconclusivos, cada um variando um estilo de cinema de gênero dentro de uma estrutura como uma sessão de jazz. Seu cansaço e seu apego ao passado, apesar do cenário espacial, alcançaram o público adulto como ficção científica não voltada a crianças. Especialmente por meio das transmissões noturnas na América do Norte, tornou-se uma porta de entrada para o anime japonês e diz-se amplamente que mudou a percepção local de que anime é para crianças. Sua estética de sincronização entre música e imagem tornou-se um dos padrões de estilo para o anime posterior.",
    "de": "Cowboy Bebop (1998), produziert von Sunrise, hob den Ruf des Anime im Ausland durch die Ausarbeitung seiner in sich geschlossenen Episoden, die jeweils einen Genre-Filmstil innerhalb einer Struktur wie eine Jazz-Session variieren. Seine Müdigkeit und seine Bindung an die Vergangenheit erreichten trotz des Weltraumschauplatzes ein erwachsenes Publikum als Science-Fiction, die nicht für Kinder bestimmt ist. Besonders durch Late-Night-Ausstrahlungen in Nordamerika wurde die Serie zu einem Einstieg in den japanischen Anime und soll weithin die lokale Wahrnehmung verändert haben, Anime sei für Kinder. Ihre Ästhetik der Musik-Bild-Synchronisation wurde zu einem der Stilstandards für späteren Anime.",
    "it": "Cowboy Bebop (1998), prodotto dalla Sunrise, elevò la reputazione dell'anime all'estero attraverso la rifinitura dei suoi episodi autoconclusivi, ciascuno dei quali varia uno stile di cinema di genere all'interno di una struttura simile a una sessione jazz. La sua stanchezza e il suo attaccamento al passato, nonostante l'ambientazione spaziale, raggiunsero il pubblico adulto come fantascienza non rivolta ai bambini. Soprattutto attraverso le trasmissioni notturne in Nord America, divenne una porta d'ingresso all'anime giapponese e si dice ampiamente che abbia cambiato la percezione locale che l'anime sia per bambini. La sua estetica di sincronizzazione tra musica e immagine divenne uno degli standard di stile per l'anime successivo."
+  },
+  "popularity": 72.544,
+  "rating": 8.5,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Neon TV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -2113,6 +8191,37 @@ window.ANIME_WORKS = [
    "pt": "Serial Experiments Lain (1998) foi uma obra visionária que retratou a dissolução da fronteira entre rede e realidade justamente quando a internet começava a entrar nos lares comuns. Como produção experimental noturna, sua encenação — com grande uso de silêncio e de informação fragmentária — afastou-se deliberadamente da gramática narrativa do anime televisivo. Seus temas filosóficos, incluindo Deus e o inconsciente coletivo, foram reavaliados à medida que a cultura da internet se tornou real, formando um público internacional cult. Seu desenvolvimento midiático composto, através de jogos e música, também antecipou um estilo de recepção em que os espectadores montam um mundo a partir de fragmentos.",
    "de": "Serial Experiments Lain (1998) war ein vorausschauendes Werk, das die Auflösung der Grenze zwischen Netzwerk und Realität darstellte, gerade als das Internet in gewöhnliche Haushalte einzog. Als experimentelle Late-Night-Produktion wich ihre Inszenierung – mit starkem Einsatz von Stille und fragmentarischer Information – bewusst von der Erzählgrammatik des TV-Anime ab. Ihre philosophischen Themen, darunter Gott und das kollektive Unbewusste, wurden neu bewertet, als die Internetkultur Wirklichkeit wurde, und bildeten eine kultige internationale Anhängerschaft. Ihre zusammengesetzte Medienentwicklung über Spiele und Musik nahm auch einen Rezeptionsstil vorweg, bei dem Zuschauer eine Welt aus Fragmenten zusammensetzen.",
    "it": "Serial Experiments Lain (1998) fu un'opera preveggente che raffigurò la dissoluzione del confine tra rete e realtà proprio quando internet stava entrando nelle case comuni. Come produzione sperimentale notturna, la sua messa in scena — con ampio uso di silenzio e di informazioni frammentarie — si discostò deliberatamente dalla grammatica narrativa dell'anime televisivo. I suoi temi filosofici, tra cui Dio e l'inconscio collettivo, sono stati rivalutati man mano che la cultura di internet diventava realtà, formando un seguito internazionale di culto. Il suo sviluppo mediatico composito, attraverso giochi e musica, anticipò anche uno stile di ricezione in cui gli spettatori assemblano un mondo a partire da frammenti."
+  },
+  "popularity": 12.07,
+  "rating": 8.191,
+  "providers": {
+   "CA": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "US": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   }
   }
  },
  {
@@ -2172,6 +8281,772 @@ window.ANIME_WORKS = [
    "pt": "One Piece (1999), produzida pela Toei Animation, demonstra um modelo de produção sustentável para um anime que corre em paralelo com seu mangá por mais de um quarto de século. Sua história, carregando temas pesados — governo mundial, discriminação, história em branco — dentro de um conto de aventura, contém camadas de leitura além do quadro juvenil. Embora seu horário de exibição e seu estilo de desenho tenham mudado com as eras, a continuidade de seu elenco de vozes principal garantiu a identidade da obra, algo notável como cultura da voz em séries longas. Seu crescimento no exterior na era do streaming mostra como os animes longevos do Japão são redescobertos nos mercados globais.",
    "de": "One Piece (1999), produziert von Toei Animation, zeigt ein tragfähiges Produktionsmodell für einen Anime, der seit über einem Vierteljahrhundert parallel zu seinem Manga läuft. Seine Geschichte, die gewichtige Themen – Weltregierung, Diskriminierung, leere Geschichte – in einer Abenteuererzählung trägt, enthält Leseschichten jenseits des Jungenrahmens. Während sich Sendeplatz und Zeichenstil mit den Epochen änderten, hat die Kontinuität seiner Hauptsprecherriege die Identität des Werks garantiert, bemerkenswert als Kultur der Stimme in langen Serien. Sein Wachstum im Ausland in der Streaming-Ära zeigt, wie Japans langlebige Anime auf globalen Märkten wiederentdeckt werden.",
    "it": "One Piece (1999), prodotto dalla Toei Animation, dimostra un modello di produzione sostenibile per un anime che corre in parallelo con il suo manga da oltre un quarto di secolo. La sua storia, che porta temi pesanti — governo mondiale, discriminazione, storia in bianco — dentro un racconto d'avventura, contiene strati di lettura oltre la cornice per ragazzi. Sebbene la sua fascia di trasmissione e il suo stile di disegno siano cambiati con le epoche, la continuità del suo cast vocale principale ha garantito l'identità dell'opera, fatto notevole come cultura della voce nelle serie lunghe. La sua crescita all'estero nell'era dello streaming mostra come gli anime longevi del Giappone vengano riscoperti nei mercati globali."
+  },
+  "popularity": 85.954,
+  "rating": 8.754,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Claro video",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Claro video",
+     "HBO Max",
+     "Crunchyroll",
+     "Claro tv+",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Claro video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Claro video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Viaplay",
+     "Crunchyroll",
+     "Allente",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Telia Play",
+     "Viaplay",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Molotov TV",
+     "Netflix Standard with Ads",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "BBC iPlayer",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Animax Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Viaplay"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Claro video",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Viaplay",
+     "Strim",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Viaplay",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2232,6 +9107,421 @@ window.ANIME_WORKS = [
    "pt": "Digimon Adventure (1999), produzida pela Toei Animation, mostrou o nível alcançável pelo drama de conjunto infantil, atribuindo a cada uma de suas sete crianças um desafio de crescimento pessoal combinado com a evolução de um parceiro. Seu cenário do Mundo Digital pode ser lido como uma metáfora da sociedade em rede para crianças às vésperas da adoção da internet. O mecanismo que liga a evolução ao crescimento emocional, atando transformação e aumento de poder a uma história de sentimentos, influenciou obras infantis posteriores. A posterior alta reavaliação de seu curta-metragem cinematográfico por motivos de autoria é outro ponto distintivo desta série.",
    "de": "Digimon Adventure (1999), produziert von Toei Animation, zeigte das Niveau, das ein Ensemble-Drama für Kinder erreichen kann, indem es jedem seiner sieben Kinder eine persönliche Wachstumsaufgabe zuwies, die zur Evolution eines Partners passte. Seine Digitale Welt lässt sich als Metapher für die Netzwerkgesellschaft für Kinder am Vorabend der Internetverbreitung lesen. Der Mechanismus, der Evolution mit emotionalem Wachstum verbindet und Verwandlung und Power-up an eine Geschichte der Gefühle bindet, beeinflusste spätere Kinderwerke. Die spätere hohe Neubewertung ihres Kinokurzfilms aus Autorengründen ist ein weiterer markanter Punkt dieser Serie.",
    "it": "Digimon Adventure (1999), prodotto dalla Toei Animation, mostrò il livello raggiungibile dal dramma corale per bambini, assegnando a ciascuno dei suoi sette bambini una sfida di crescita personale abbinata all'evoluzione di un partner. Il suo scenario del Mondo Digitale può essere letto come una metafora della società in rete per i bambini alla vigilia dell'adozione di internet. Il meccanismo che lega l'evoluzione alla crescita emotiva, vincolando trasformazione e potenziamento a una storia di sentimenti, influenzò le opere per bambini successive. La successiva alta rivalutazione del suo cortometraggio cinematografico per motivi autoriali è un altro punto distintivo di questa serie."
+  },
+  "popularity": 36.037,
+  "rating": 8.064,
+  "providers": {
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Oldflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Aniverse Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2291,6 +9581,202 @@ window.ANIME_WORKS = [
    "pt": "Fruits Basket (2001), produzida pelo Studio Deen, é um drama psicológico do anime feminino que permite ler sua premissa da maldição do zodíaco como uma metáfora do controle familiar e do trauma. A lacuna entre seu exterior cômico — transformar-se em animais quando abraçado pelo sexo oposto — e sua representação da opressão doméstica é o núcleo de sua expressão. A versão de 2001, adaptada no meio do mangá com seu próprio ponto de chegada, e a versão de 2019, que readaptou todo o original, formam juntas um caso primordial para a tendência industrial dos remakes completos. Também mostrou até onde a representação interior oriunda do mangá feminino pode ir no anime.",
    "de": "Fruits Basket (2001), produziert von Studio Deen, ist ein psychologisches Drama des Mädchen-Anime, das seine Prämisse des Tierkreisfluchs als Metapher für familiäre Kontrolle und Trauma lesbar macht. Die Kluft zwischen seiner komischen Außenseite – sich bei Umarmung durch das andere Geschlecht in Tiere zu verwandeln – und seiner Darstellung häuslicher Unterdrückung ist der Kern seines Ausdrucks. Die Fassung von 2001, mitten im Manga mit eigenem Landepunkt adaptiert, und die Fassung von 2019, die das ganze Original neu adaptierte, bilden zusammen einen Musterfall für den Industrietrend vollständiger Remakes. Die Serie zeigte auch, wie weit innere Darstellung aus Mädchenmanga im Anime gehen kann.",
    "it": "Fruits Basket (2001), prodotto dallo Studio Deen, è un dramma psicologico dell'anime per ragazze che lascia leggere la sua premessa della maledizione dello zodiaco come metafora del controllo familiare e del trauma. Il divario tra il suo esterno comico — trasformarsi in animali quando si viene abbracciati dal sesso opposto — e la sua rappresentazione dell'oppressione domestica è il nucleo della sua espressione. La versione del 2001, adattata a metà del manga con un proprio punto di approdo, e la versione del 2019 che riadattò l'intero originale, formano insieme un caso primario per la tendenza industriale dei remake completi. Mostrò anche fin dove può arrivare nell'anime la rappresentazione interiore tratta dal manga per ragazze."
+  },
+  "popularity": 10.43,
+  "rating": 7.024,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Fandango At Home"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2350,6 +9836,612 @@ window.ANIME_WORKS = [
    "pt": "Naruto (2002), produzido pelo Studio Pierrot, é uma das obras que traduziram o tema ninja para uma forma viável nos mercados mundiais e cimentaram a penetração global do anime japonês. Sua história de um herói fracassado que ganha reconhecimento, e sua escrita que dá até aos inimigos suas razões, criaram canais de empatia através das fronteiras. Os muitos episódios originais («filler») que acompanharam sua longa exibição são debatidos como um caso que visualiza o problema estrutural do anime que persegue o mangá. A imitação e a difusão on-line do jeito de correr do herói também a tornam simbólica do vínculo do anime com a cultura dos memes na era das redes sociais.",
    "de": "Naruto (2002), produziert von Studio Pierrot, ist eines der Werke, die das Ninja-Thema in eine auf Weltmärkten tragfähige Form übersetzten und die globale Durchdringung des japanischen Anime festigten. Seine Geschichte eines Versagerhelden, der Anerkennung gewinnt, und seine Schreibweise, die selbst Feinden ihre Gründe gibt, schufen Kanäle der Empathie über Grenzen hinweg. Die vielen Originalepisoden („Filler“), die seine lange Laufzeit begleiteten, werden als Fall diskutiert, der das strukturelle Problem des dem Manga hinterherlaufenden Anime sichtbar macht. Die Nachahmung und Verbreitung des Laufstils des Helden im Netz macht die Serie auch zum Symbol der Bindung des Anime an die Meme-Kultur im Social-Media-Zeitalter.",
    "it": "Naruto (2002), prodotto dallo Studio Pierrot, è una delle opere che tradussero il tema ninja in una forma praticabile sui mercati mondiali e consolidarono la penetrazione globale dell'anime giapponese. La sua storia di un eroe bocciato che conquista il riconoscimento, e la sua scrittura che dà persino ai nemici le loro ragioni, crearono canali di empatia attraverso le frontiere. I molti episodi originali («filler») che accompagnarono la sua lunga trasmissione sono discussi come un caso che visualizza il problema strutturale dell'anime che insegue il manga. L'imitazione e la diffusione on-line dello stile di corsa dell'eroe la rendono anche simbolica del legame dell'anime con la cultura dei meme nell'era dei social media."
+  },
+  "popularity": 115.758,
+  "rating": 8.359,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "STARZPLAY",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Aniverse Amazon Channel",
+     "RTL+",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Aniverse Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "STARZPLAY"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "STARZPLAY",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Molotov TV",
+     "TF1+",
+     "Netflix Standard with Ads",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "BBC iPlayer",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Crunchyroll",
+     "Anime Generation Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "STARZPLAY"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Player",
+     "FILMBOX+ Stream",
+     "CANAL+"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "STARZPLAY"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "STARZPLAY"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2410,6 +10502,171 @@ window.ANIME_WORKS = [
    "pt": "Ghost in the Shell: Stand Alone Complex (2002), da Production I.G, reconstruiu um mundo conhecido dos filmes como série de TV, adotando uma estrutura narrativa de duas camadas que faz correr casos independentes ao lado do arco do Homem Risonho (o «Complex»). Esse aninhamento tentou expressar o tema do original — o indivíduo e o coletivo numa sociedade da informação — através da própria forma de uma série de televisão. O charme dos Tachikoma, coexistindo com um denso drama político, funcionou para baixar o limiar da ficção científica dura. Seu orçamento e sua densidade visual são registrados como uma ambição que excedeu os padrões do anime televisivo da época.",
    "de": "Ghost in the Shell: Stand Alone Complex (2002) von Production I.G baute eine aus Filmen bekannte Welt als TV-Serie neu auf und übernahm eine zweischichtige Erzählstruktur, die eigenständige Fälle neben dem Lachender-Mann-Handlungsbogen (dem „Complex“) laufen lässt. Diese Verschachtelung versuchte, das Thema des Originals – das Individuum und das Kollektiv in einer Informationsgesellschaft – durch die Form einer TV-Serie selbst auszudrücken. Der Charme der Tachikoma, der mit schwerem politischen Drama koexistiert, wirkte, um die Schwelle harter SF zu senken. Budget und visuelle Dichte sind als Ehrgeiz verzeichnet, der die TV-Anime-Standards der Zeit übertraf.",
    "it": "Ghost in the Shell: Stand Alone Complex (2002), della Production I.G, ricostruì un mondo noto dai film come serie televisiva, adottando una struttura narrativa a due strati che fa correre casi autonomi accanto all'arco dell'Uomo che ride (il «Complex»). Questo annidamento tentò di esprimere il tema dell'originale — l'individuo e il collettivo in una società dell'informazione — attraverso la stessa forma di una serie televisiva. Il fascino dei Tachikoma, coesistente con un pesante dramma politico, funzionò per abbassare la soglia della fantascienza dura. Il suo budget e la sua densità visiva sono registrati come un'ambizione che superò gli standard dell'anime televisivo dell'epoca."
+  },
+  "popularity": 17.87,
+  "rating": 8.227,
+  "providers": {
+   "AT": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "Videoload",
+     "Freenet meinVOD"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Anime Times Amazon Channel",
+     "Movie Sphere+"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "YouTube TV",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   }
   }
  },
  {
@@ -2469,6 +10726,108 @@ window.ANIME_WORKS = [
    "pt": "Fullmetal Alchemist (2003), produzida pela BONES, tornou-se um caso representativo nos estudos de adaptação ao ultrapassar seu mangá em andamento e construir uma segunda metade original. Sua alteração ousada — conectar o tema da troca equivalente a uma conclusão diferente da do mangá — atraiu tanto elogios quanto críticas, e a posterior readaptação fiel criou uma comparação rara: dois animes diferentes nascidos de uma mesma fonte. A história dos corpos e do pecado de dois irmãos é elogiada por sustentar questões éticas dentro do quadro juvenil. Seu cenário de estilo europeu e sua representação de um Estado militar também mostraram a dimensão política da fantasia.",
    "de": "Fullmetal Alchemist (2003), produziert von BONES, wurde zu einem repräsentativen Fall der Adaptionsforschung, indem die Serie ihren laufenden Manga überholte und eine originale zweite Hälfte konstruierte. Ihre kühne Veränderung – das Thema des äquivalenten Tauschs mit einem anderen Schluss als im Manga zu verbinden – rief Lob und Kritik hervor, und die spätere werkgetreue Neuadaption schuf einen seltenen Vergleich: zwei verschiedene Anime aus einer Quelle. Die Geschichte von den Körpern und der Sünde zweier Brüder wird dafür gelobt, ethische Fragen innerhalb des Jungenrahmens aufrechtzuerhalten. Sein europäisch anmutendes Setting und seine Darstellung eines Militärstaats zeigten auch die politische Dimension der Fantasy.",
    "it": "Fullmetal Alchemist (2003), prodotto dalla BONES, divenne un caso rappresentativo negli studi sull'adattamento superando il suo manga in corso e costruendo una seconda metà originale. La sua audace alterazione — collegare il tema dello scambio equivalente a una conclusione diversa da quella del manga — attirò tanto lodi quanto critiche, e la successiva riadattazione fedele creò un confronto raro: due anime diversi nati da una stessa fonte. La storia dei corpi e del peccato di due fratelli è lodata per sostenere questioni etiche all'interno della cornice per ragazzi. Il suo scenario in stile europeo e la rappresentazione di uno Stato militare mostrarono anche la dimensione politica della fantasy."
+  },
+  "popularity": 23.208,
+  "rating": 8.205,
+  "providers": {
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Aniverse Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Animation Digital Network",
+     "Netflix Standard with Ads",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Sony Liv",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hulu",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   }
   }
  },
  {
@@ -2527,6 +10886,342 @@ window.ANIME_WORKS = [
    "pt": "Planetes (2003), da Sunrise, é uma obra distintiva que funde a pesquisa de ficção científica dura com o drama de assalariados, centrada no trabalho pouco glamoroso de coletar detritos espaciais. Seu ponto de vista — retratar não a glória do desenvolvimento espacial, mas os riscos de acidentes, a desigualdade e o terrorismo — ampliou a gama de assuntos do anime de ficção científica. Sua insistência na exatidão técnica é citada como modelo de produção que recorre ao conhecimento especializado. Que uma obra de ficção científica sem combates chamativos tenha conquistado apoio num horário noturno também mostrou o amadurecimento do público dos anos 2000.",
    "de": "Planetes (2003) von Sunrise ist ein eigenwilliges Werk, das Hard-SF-Recherche mit Salaryman-Drama verbindet und den unglamourösen Beruf des Sammelns von Weltraumschrott ins Zentrum stellt. Seine Sichtweise – nicht den Ruhm der Weltraumentwicklung, sondern Unfallrisiken, Ungleichheit und Terrorismus darzustellen – erweiterte das Themenspektrum des SF-Anime. Sein Beharren auf technischer Genauigkeit wird als Modell einer Produktion angeführt, die Expertenwissen einbezieht. Dass ein SF-Werk ohne auffällige Kämpfe in einem Late-Night-Slot Unterstützung fand, zeigte auch die Reifung des Publikums der 2000er Jahre.",
    "it": "Planetes (2003), della Sunrise, è un'opera distintiva che fonde la ricerca fantascientifica dura con il dramma dei colletti bianchi, incentrata sul poco affascinante lavoro di raccolta dei detriti spaziali. Il suo punto di vista — raffigurare non la gloria dello sviluppo spaziale ma i rischi di incidenti, la disuguaglianza e il terrorismo — ampliò la gamma di argomenti dell'anime di fantascienza. La sua insistenza sull'accuratezza tecnica è citata come modello di produzione che attinge alla conoscenza esperta. Che un'opera di fantascienza senza combattimenti appariscenti abbia ottenuto sostegno in una fascia notturna mostrò anche la maturazione del pubblico degli anni Duemila."
+  },
+  "popularity": 11.682,
+  "rating": 7.904,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2582,6 +11277,224 @@ window.ANIME_WORKS = [
    "pt": "Keroro Gunso (2004), da Sunrise, inverteu o clichê de ficção científica da invasão alienígena numa comédia doméstica de um hóspede que se instala numa casa. Sua vasta paródia de Gundam e de outros animes de robôs da Sunrise e de material militar criou uma estrutura dupla, embutindo uma camada de leitura para fãs adultos dentro de um programa infantil. Também é conhecida pelo profundo envolvimento do autor original na produção, que se diz ter liberado o estilo da obra pela proximidade entre mangá e anime. Os designs afáveis de alienígenas em forma de sapo e seu forte merchandising foram fatores industriais que sustentaram sua longa exibição.",
    "de": "Keroro Gunso (2004) von Sunrise kehrte das SF-Klischee der Alien-Invasion in eine häusliche Komödie um einen eingezogenen Untermieter um. Seine ausgedehnte Parodie auf Gundam und andere Sunrise-Roboter-Anime sowie militärisches Material schuf eine Doppelstruktur, die eine Leseschicht für erwachsene Fans in ein Kinderprogramm einbettete. Die Serie ist auch für die tiefe Beteiligung des Originalautors an der Produktion bekannt, die den Stil des Werks durch die Nähe von Manga und Anime befreit haben soll. Die zugänglichen Frosch-Alien-Designs und starkes Merchandising waren industrielle Faktoren, die ihre lange Laufzeit stützten.",
    "it": "Keroro Gunso (2004), della Sunrise, invertì il cliché fantascientifico dell'invasione aliena in una commedia domestica di un ospite che si installa in una casa. La sua vasta parodia di Gundam e di altri anime robotici della Sunrise e di materiale militare creò una struttura duale, inserendo uno strato di lettura per i fan adulti dentro un programma per bambini. È anche nota per il profondo coinvolgimento dell'autore originale nella produzione, che si dice abbia liberato lo stile dell'opera grazie alla vicinanza tra manga e anime. I design amichevoli di alieni a forma di rana e il suo forte merchandising furono fattori industriali che sostennero la sua lunga trasmissione."
+  },
+  "popularity": 44.261,
+  "rating": 7.0,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2642,6 +11555,96 @@ window.ANIME_WORKS = [
    "pt": "Eureka Seven (2005), da BONES, como anime de robôs original para TV, criou um estilo de ação único no «lifting» — deslizar sobre ondas no céu. Referências à cultura club e rave dos anos 1990, e a nomenclatura subcultural de seus mechas e termos, inscreveram distintivamente os gostos da geração de seus criadores diretamente no mundo. Realizar uma epopeia original de 50 episódios na televisão coloca-se como um contraponto numa era que se inclinava para as adaptações. Sua história, que liga o amor de um menino por uma garota de outra espécie à transformação do mundo, é também um ponto de ramificação para o anime de robôs após o modo sekai-kei.",
    "de": "Eureka Seven (2005) von BONES schuf als originaler TV-Roboter-Anime einen einzigartigen Actionstil im „Lifting“ – dem Gleiten auf Wellen am Himmel. Verweise auf die Club- und Rave-Kultur der 1990er Jahre und die subkulturelle Benennung seiner Mechas und Begriffe schrieben die Vorlieben der Schöpfergeneration markant direkt in die Welt ein. Ein 50 Episoden langes Original-Epos im Fernsehen zu verwirklichen, steht als Gegenpol in einer Ära, die sich Adaptionen zuneigte. Seine Geschichte, die die Liebe eines Jungen zu einem Mädchen einer anderen Spezies mit Weltveränderung verknüpft, ist auch ein Verzweigungspunkt für Roboter-Anime nach der Sekai-kei-Weise.",
    "it": "Eureka Seven (2005), della BONES, come anime di robot originale per la TV, creò uno stile d'azione unico nel «lifting» — scivolare su onde nel cielo. I riferimenti alla cultura club e rave degli anni Novanta, e la nomenclatura subculturale dei suoi mecha e termini, inscrissero distintivamente i gusti della generazione dei suoi creatori direttamente nel mondo. Realizzare un'epopea originale di 50 episodi in televisione si pone come un contrappunto in un'era che si inclinava verso gli adattamenti. La sua storia, che lega l'amore di un ragazzo per una ragazza di un'altra specie alla trasformazione del mondo, è anche un punto di ramificazione per l'anime di robot dopo la modalità sekai-kei."
+  },
+  "popularity": 35.923,
+  "rating": 7.4,
+  "providers": {
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "US": {
+    "buy": [
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
   }
  },
  {
@@ -2701,6 +11704,303 @@ window.ANIME_WORKS = [
    "pt": "The Melancholy of Haruhi Suzumiya (2006), da Kyoto Animation, fez uma escolha de apresentação experimental: exibir os episódios fora da ordem cronológica da fonte, levando os espectadores a deduzir e reassistir. Esse recurso da ordem de exibição simbolizou um ambiente de visionamento transformado, baseado em gravação e discussão on-line. A densidade de desenho e encenação em cenas como a apresentação no festival escolar consolidou a ascensão de um estúdio regional ao reconhecimento nacional. A imitação massiva on-line da dança de seus personagens anunciou uma era em que a difusão secundária impulsionada pelos fãs prolonga a vida de uma obra.",
    "de": "The Melancholy of Haruhi Suzumiya (2006) von Kyoto Animation traf eine experimentelle Präsentationswahl: die Episoden in anderer Reihenfolge als der Chronologie der Vorlage auszustrahlen und die Zuschauer so zum Schlussfolgern und Wiedersehen anzuregen. Diese Ausstrahlungsordnung symbolisierte ein verändertes Sehumfeld, das auf Aufzeichnung und Online-Diskussion beruht. Die Dichte von Zeichnung und Inszenierung in Szenen wie dem Auftritt beim Schulfest festigte den Aufstieg eines regionalen Studios zu nationaler Anerkennung. Die massenhafte Nachahmung ihres Charaktertanzes im Netz kündigte eine Ära an, in der fanbetriebene Sekundärverbreitung das Leben eines Werks verlängert.",
    "it": "The Melancholy of Haruhi Suzumiya (2006), della Kyoto Animation, fece una scelta di presentazione sperimentale: trasmettere gli episodi in un ordine diverso da quello cronologico della fonte, spingendo gli spettatori a dedurre e rivedere. Questo dispositivo dell'ordine di trasmissione simboleggiò un ambiente di visione cambiato, basato su registrazione e discussione on-line. La densità di disegno e messa in scena in scene come l'esibizione al festival scolastico consolidò l'ascesa di uno studio regionale al riconoscimento nazionale. L'imitazione di massa on-line della danza dei suoi personaggi annunciò un'era in cui la diffusione secondaria guidata dai fan prolunga la vita di un'opera."
+  },
+  "popularity": 16.366,
+  "rating": 7.8,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2760,6 +12060,790 @@ window.ANIME_WORKS = [
    "pt": "Death Note (2006), produzida pela Madhouse, é uma obra de suspense que retrata uma batalha de inteligência em torno de uma ferramenta sobrenatural como uma questão ética. Sua escrita, que constrói a tensão por meio do raciocínio e da troca psicológica em vez de ação chamativa, mostrou a amplitude do anime baseado em mangá juvenil. Estilisticamente, sua inflação dramática das ações cotidianas gerou muitas paródias, tornando o próprio excesso de direção um objeto de crítica e afeto. Seu reconhecimento entre o público geral estrangeiro é considerado uma prova de que o anime japonês sombrio e fortemente narrativo pode ter sucesso nos mercados mundiais.",
    "de": "Death Note (2006), produziert von Madhouse, ist ein Suspense-Werk, das einen Wettstreit der Köpfe um ein übernatürliches Werkzeug als ethische Frage darstellt. Seine Schreibweise, die Spannung durch Schlussfolgern und psychologischen Austausch statt auffälliger Action aufbaut, zeigte die Breite des Jungenmanga-Anime. Stilistisch brachte seine dramatische Aufblähung alltäglicher Handlungen viele Parodien hervor und machte den inszenatorischen Exzess selbst zum Gegenstand von Kritik und Zuneigung. Seine Bekanntheit beim allgemeinen ausländischen Publikum gilt als ein Beweis dafür, dass dunkler, stark narrativer japanischer Anime auf Weltmärkten Erfolg haben kann.",
    "it": "Death Note (2006), prodotto dalla Madhouse, è un'opera di suspense che raffigura una battaglia di ingegni intorno a uno strumento soprannaturale come una questione etica. La sua scrittura, che costruisce la tensione attraverso il ragionamento e lo scambio psicologico invece dell'azione appariscente, mostrò l'ampiezza dell'anime tratto da manga per ragazzi. Stilisticamente, la sua drammatizzazione esagerata delle azioni quotidiane generò molte parodie, rendendo lo stesso eccesso registico un oggetto di critica e affetto. Il suo riconoscimento presso il pubblico generale straniero è considerato una prova che l'anime giapponese oscuro e fortemente narrativo può avere successo sui mercati mondiali."
+  },
+  "popularity": 42.914,
+  "rating": 8.615,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Claro tv+",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Molotov TV",
+     "Netflix Standard with Ads",
+     "SFR Play",
+     "Crunchyroll Amazon Channel",
+     "Mangas Amazon Channel"
+    ],
+    "rent": [
+     "Canal VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Canal VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -2819,6 +12903,509 @@ window.ANIME_WORKS = [
    "pt": "Code Geass: Lelouch of the Rebellion (2006), da Sunrise, perseguiu a fundo um desenho para sustentar o calor da audiência semanal por meio de fortes cliffhangers em cada episódio, num drama político de robôs original. Seu cenário de um Japão ocupado suscitou debate como uma reelaboração, pela geração de seus criadores, das memórias da guerra e do domínio colonial. Seu método de tie-up, colocando produtos de uma empresa real na história, atraiu atenção industrial como um modelo de receita para o anime noturno. Construir seu protagonista como um revolucionário do tipo vilão influenciou as figuras de herói em animes originais posteriores.",
    "de": "Code Geass: Lelouch of the Rebellion (2006) von Sunrise verfolgte gründlich ein Design, das die Hitze des wöchentlichen Sehens durch starke Cliffhanger in jeder Episode aufrechterhält, in einem originalen Roboter-Politikdrama. Sein Setting eines besetzten Japan löste Diskussionen aus, als Verarbeitung der Erinnerungen an Krieg und Kolonialherrschaft durch die Generation seiner Schöpfer. Seine Tie-up-Methode, Produkte eines realen Unternehmens in der Geschichte zu platzieren, zog industrielle Aufmerksamkeit als ein Einnahmemodell für Late-Night-Anime auf sich. Seinen Protagonisten als schurkischen Revolutionär aufzubauen, beeinflusste Heldenfiguren in späteren Original-Anime.",
    "it": "Code Geass: Lelouch of the Rebellion (2006), della Sunrise, perseguì a fondo un disegno volto a sostenere il calore della visione settimanale attraverso forti cliffhanger in ogni episodio, in un dramma politico robotico originale. La sua ambientazione di un Giappone occupato suscitò dibattito come rielaborazione, da parte della generazione dei suoi creatori, dei ricordi della guerra e del dominio coloniale. Il suo metodo di tie-up, che colloca i prodotti di un'azienda reale nella storia, attirò attenzione industriale come un modello di ricavo per l'anime notturno. Costruire il suo protagonista come un rivoluzionario di tipo cattivo influenzò le figure di eroe negli anime originali successivi."
+  },
+  "popularity": 39.623,
+  "rating": 8.354,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2878,6 +13465,423 @@ window.ANIME_WORKS = [
    "pt": "Gurren Lagann (2007), da GAINAX, incorporou a própria história do anime de super-robôs à sua estrutura narrativa, tematizando o prazer da escalada em espiral da escala. Sua composição, que eleva as apostas da história de uma pequena aldeia até uma batalha final cósmica, pode ser lida como uma homenagem crítica à linhagem do anime de robôs. Em termos de animação, sua maneira de construir cenas de exibição em que a personalidade de cada animador-chave vem à frente acelerou a cultura de avaliação do sakuga na era da internet. É posicionada como o ponto de virada que reacendeu o estilo apaixonado nos anos 2000.",
    "de": "Gurren Lagann (2007) von GAINAX nahm die Geschichte des Super-Roboter-Anime selbst in seine Erzählstruktur auf und thematisierte das Vergnügen der spiralförmigen Eskalation des Maßstabs. Seine Komposition, die den Einsatz von einer kleinen Dorfgeschichte zu einer kosmischen Endschlacht steigert, lässt sich als kritische Hommage an die Abstammungslinie des Roboter-Anime lesen. In Animationshinsicht beschleunigte seine Art, Schaustücke zu bauen, in denen die Persönlichkeiten einzelner Schlüsselanimatoren hervortreten, die Sakuga-Bewertungskultur des Internetzeitalters. Die Serie gilt als Wendepunkt, der den heißblütigen Stil in den 2000er Jahren neu entfachte.",
    "it": "Gurren Lagann (2007), della GAINAX, incorporò la stessa storia dell'anime di super robot nella sua struttura narrativa, tematizzando il piacere dell'escalation a spirale della scala. La sua composizione, che alza la posta dalla storia di un piccolo villaggio a una battaglia finale cosmica, può essere letta come un omaggio critico alla linea dell'anime di robot. In termini di animazione, il suo modo di costruire scene di spicco in cui le personalità dei singoli animatori chiave emergono accelerò la cultura di valutazione del sakuga nell'era di internet. È posizionata come la svolta che riaccese lo stile ardente negli anni Duemila."
+  },
+  "popularity": 28.738,
+  "rating": 8.187,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2935,6 +13939,187 @@ window.ANIME_WORKS = [
    "pt": "Lucky Star (2007), da Kyoto Animation, colocou a própria conversa otaku no centro da comédia do cotidiano, estabelecendo um estilo meta baseado em gostos compartilhados entre criadores e espectadores. Sua forma «atmosférica», excluindo os altos e baixos narrativos, simboliza o florescimento do anime de vida cotidiana no fim dos anos 2000. As visitas de fãs ao santuário que serviu de modelo tornaram-se um caso representativo que generalizou o termo e a prática da «peregrinação» (seichi junrei), referenciado repetidamente nos estudos de turismo de anime. A difusão imitativa de sua dança de abertura é um símbolo precoce da cultura de fãs na era dos sites de vídeo.",
    "de": "Lucky Star (2007) von Kyoto Animation stellte die Otaku-Konversation selbst ins Zentrum der Alltags­komödie und etablierte einen Meta-Stil, der auf geteilten Vorlieben zwischen Machern und Zuschauern beruht. Seine „atmosphärische“ Form, die narrative Höhen und Tiefen ausschließt, symbolisiert die Blüte des Slice-of-Life-Anime in den späten 2000er Jahren. Fanbesuche am Schrein, der als Vorbild diente, wurden zu einem repräsentativen Fall, der Begriff und Praxis der „Pilgerfahrt“ (seichi junrei) verallgemeinerte und in Anime-Tourismus-Studien wiederholt angeführt wird. Die nachahmende Verbreitung ihres Eröffnungstanzes ist ein frühes Symbol der Fankultur im Zeitalter der Video-Sharing-Seiten.",
    "it": "Lucky Star (2007), della Kyoto Animation, pose la stessa conversazione otaku al centro della commedia quotidiana, stabilendo uno stile meta basato su gusti condivisi tra creatori e spettatori. La sua forma «atmosferica», che esclude gli alti e bassi narrativi, simboleggia la fioritura dell'anime slice-of-life alla fine degli anni Duemila. Le visite dei fan al santuario che servì da modello divennero un caso rappresentativo che generalizzò il termine e la pratica del «pellegrinaggio» (seichi junrei), citato ripetutamente negli studi sul turismo anime. La diffusione imitativa della sua danza di apertura è un simbolo precoce della cultura dei fan nell'era dei siti di condivisione video."
+  },
+  "popularity": 18.345,
+  "rating": 7.5,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Aniverse Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -2994,6 +14179,94 @@ window.ANIME_WORKS = [
    "pt": "Clannad (2007), da Kyoto Animation, é um caso representativo de tradução da estrutura de múltiplas rotas de uma visual novel romântica para um drama televisivo contínuo. A reputação do jogo-fonte como «jogo de chorar» colocou a família também no centro do anime, dando-lhe uma posição distinta da de um simples romance escolar. A representação do tempo familiar em sua sequência After Story é elogiada por mostrar o poder da composição serial de acumular emoção a longo prazo. É referenciada como prova de que adaptações de jogos podem projetar sua própria experiência comovente além de simplesmente visualizar a fonte.",
    "de": "Clannad (2007) von Kyoto Animation ist ein repräsentativer Fall dafür, die Mehrroutenstruktur einer romantischen Visual Novel in ein kontinuierliches TV-Drama zu übersetzen. Der Ruf des Quellspiels als „Tränenspiel“ stellte die Familie auch im Anime ins Zentrum und gab ihm eine Position, die sich vom bloßen Schulroman unterscheidet. Die Darstellung von Familienzeit in der Fortsetzung After Story wird dafür gelobt, die Kraft der Serienkomposition zu zeigen, Emotion über lange Zeit anzuhäufen. Die Serie wird als Beweis angeführt, dass Spieleadaptionen ihre eigene bewegende Erfahrung gestalten können, über das bloße Visualisieren der Quelle hinaus.",
    "it": "Clannad (2007), della Kyoto Animation, è un caso rappresentativo di traduzione della struttura a più rotte di una visual novel romantica in un dramma televisivo continuo. La reputazione del gioco originale come «gioco da piangere» pose la famiglia al centro anche dell'anime, dandogli una posizione distinta da quella di un semplice romance scolastico. La rappresentazione del tempo familiare nel suo seguito After Story è lodata per mostrare il potere della composizione seriale di accumulare emozione nel lungo termine. È citata come prova che gli adattamenti di giochi possono progettare una propria esperienza commovente oltre la semplice visualizzazione della fonte."
+  },
+  "popularity": 31.952,
+  "rating": 8.3,
+  "providers": {
+   "AT": {
+    "flatrate": [
+     "Aniverse Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "HiDive",
+     "Hidive Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Aniverse Amazon Channel",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HiDive",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   }
   }
  },
  {
@@ -3052,6 +14325,66 @@ window.ANIME_WORKS = [
    "pt": "Macross Frontier (2008), produzida pela Satelight, renovou a trilogia de canção, romance e caças variáveis no 25.º aniversário da franquia usando tecnologia visual contemporânea. Sua fusão de cenas de batalha em 3DCG com personagens desenhados à mão, e sua encenação de concertos, mostraram o nível que os visuais do anime televisivo do fim dos anos 2000 haviam alcançado. A configuração de duas divas redesenhou o tema de Macross — a canção move a história — também como uma estrutura de popularidade de personagens. Que uma cantora estreante e as canções da obra tenham chegado às paradas musicais reais faz dela um sucesso conhecido do media mix musical.",
    "de": "Macross Frontier (2008), produziert von Satelight, erneuerte die Trilogie aus Gesang, Liebe und variablen Jägern zum 25. Jubiläum des Franchise mit zeitgenössischer Bildtechnik. Seine Verschmelzung von 3DCG-Kampfszenen mit handgezeichneten Figuren und seine Konzertinszenierung zeigten das Niveau, das die Bilder des TV-Anime der späten 2000er Jahre erreicht hatten. Die Zwei-Diven-Konfiguration gestaltete Macross' Thema – Gesang bewegt die Geschichte – auch als Struktur der Charakterpopularität neu. Dass eine Debütsängerin und die Lieder der Serie reale Musikcharts erreichten, macht sie zu einem bekannten Erfolg des Musik-Media-Mix.",
    "it": "Macross Frontier (2008), prodotto dalla Satelight, rinnovò la trilogia di canzone, amore e caccia variabili al 25.º anniversario del franchise utilizzando la tecnologia visiva contemporanea. La sua fusione di scene di battaglia in 3DCG con personaggi disegnati a mano, e la sua messa in scena dei concerti, mostrarono il livello raggiunto dai visivi dell'anime televisivo alla fine degli anni Duemila. La configurazione a due dive ridisegnò il tema di Macross — la canzone muove la storia — anche come struttura di popolarità dei personaggi. Che una cantante esordiente e le canzoni dell'opera abbiano raggiunto le classifiche musicali reali ne fa un successo noto del media mix musicale."
+  },
+  "popularity": 21.08,
+  "rating": 7.988,
+  "providers": {
+   "AU": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Disney Plus",
+     "TVING"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu"
+    ]
+   }
   }
  },
  {
@@ -3111,6 +14444,143 @@ window.ANIME_WORKS = [
    "pt": "Toradora (2008), da J.C.STAFF, ganhou grandes elogios como comédia romântica escolar de light novel por sua escrita que acumula cuidadosamente as sutilezas dos sentimentos de seus personagens. Seu redesenho do chamado tipo tsundere — como uma história de circunstâncias e crescimento por trás da agressão — pode ser lido como uma renovação de um arquétipo de personagem. A completude de sua estrutura de 25 episódios concluindo um único relacionamento romântico tornou-se uma referência para comédias românticas posteriores. Sua contínua aquisição de novos fãs, incluindo no exterior, por meio do streaming após a transmissão mostra uma era em que os animes noturnos sobrevivem à sua exibição.",
    "de": "Toradora (2008) von J.C.STAFF gewann als schulische Liebeskomödie nach einer Light Novel großes Lob für seine Schreibweise, die die Feinheiten der Gefühle seiner Figuren sorgfältig anhäuft. Seine Neuzeichnung des sogenannten Tsundere-Typs – als Geschichte von Umständen und Wachstum hinter der Aggression – lässt sich als Erneuerung eines Charakterarchetyps lesen. Die Vollständigkeit seiner 25-Episoden-Struktur, die eine einzige Liebesbeziehung abschließt, wurde zu einem Maßstab für spätere Liebeskomödien. Seine fortgesetzte Gewinnung neuer Fans, auch im Ausland, durch Streaming nach der Ausstrahlung zeigt eine Ära, in der Late-Night-Anime ihre Sendezeit überleben.",
    "it": "Toradora (2008), della J.C.STAFF, ottenne grandi elogi come commedia romantica scolastica da light novel per la sua scrittura che accumula con cura le sottigliezze dei sentimenti dei suoi personaggi. Il suo ridisegno del cosiddetto tipo tsundere — come una storia di circostanze e crescita dietro l'aggressività — può essere letto come un rinnovamento di un archetipo di personaggio. La completezza della sua struttura di 25 episodi che conclude un'unica relazione romantica divenne un riferimento per le commedie romantiche successive. La sua continua acquisizione di nuovi fan, anche all'estero, tramite lo streaming dopo la trasmissione mostra un'era in cui gli anime notturni sopravvivono alla loro messa in onda."
+  },
+  "popularity": 19.322,
+  "rating": 8.18,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
   }
  },
  {
@@ -3169,6 +14639,112 @@ window.ANIME_WORKS = [
    "pt": "K-ON (2009), da Kyoto Animation, marcou o auge do anime «atmosférico» com sua relaxada representação cotidiana centrada na hora do chá na sala do clube em vez dos ensaios. Sua influência nas vendas reais dos instrumentos que aparecem na obra, e o maior interesse pela atividade de bandas femininas, foram relatados na mídia, atraindo atenção social como um caso de como o anime afeta o comportamento de consumo. As visitas à escola que modelou seu cenário confirmaram o enraizamento da cultura da peregrinação. Que as canções da banda da história tenham animado as paradas musicais reais também é registrado como um ponto culminante comercial para as canções de personagem.",
    "de": "K-ON (2009) von Kyoto Animation markierte den Gipfel des „atmosphärischen“ Anime mit seiner entspannten Alltagsdarstellung, die die Teezeit im Clubraum über das Üben stellt. Sein Einfluss auf reale Verkäufe der in der Serie vorkommenden Instrumente und das gestiegene Interesse an Mädchenbandaktivitäten wurden in den Medien berichtet und zogen gesellschaftliche Aufmerksamkeit als Fall dafür auf sich, wie Anime das Konsumverhalten beeinflusst. Besuche der Schule, die als Vorbild für seinen Schauplatz diente, bestätigten die Verfestigung der Pilgerkultur. Dass die Lieder der Band aus der Geschichte reale Musikcharts belebten, ist auch als kommerzieller Höhepunkt für Charaktersongs verzeichnet.",
    "it": "K-ON (2009), della Kyoto Animation, segnò l'apice dell'anime «atmosferico» con la sua rilassata rappresentazione quotidiana incentrata sull'ora del tè nella sala del club invece che sulle prove. La sua influenza sulle vendite reali degli strumenti che compaiono nell'opera, e il maggiore interesse per l'attività delle band femminili, furono riportati dai media, attirando attenzione sociale come caso di come l'anime influenzi il comportamento di consumo. Le visite alla scuola che modellò la sua ambientazione confermarono il radicamento della cultura del pellegrinaggio. Che le canzoni della band della storia abbiano animato le classifiche musicali reali è anche registrato come un punto culminante commerciale per le canzoni dei personaggi."
+  },
+  "popularity": 30.311,
+  "rating": 8.0,
+  "providers": {
+   "AT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "HiDive",
+     "Hidive Amazon Channel"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HiDive",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   }
   }
  },
  {
@@ -3229,6 +14805,249 @@ window.ANIME_WORKS = [
    "pt": "Bakemonogatari (2009), produzida pela SHAFT, visualizou a light novel centrada em diálogos de Nisio Isin por meio de texto em tela, ângulos extremos e um ritmo de quadros fixos e cortes, estabelecendo decisivamente o «estilo SHAFT». Mostrou que a expressão com número contido de desenhos podia se sustentar como beleza estilística em vez de fraqueza, renovando a estética da animação limitada para o presente. Fornecer a cada heroína sua própria canção-tema e seus próprios visuais também foi pioneiro como design de produto por unidade de personagem. Colocar o próprio drama conversacional no centro do entretenimento influenciou o modo como são feitas as adaptações posteriores de light novels.",
    "de": "Bakemonogatari (2009), produziert von SHAFT, visualisierte Nisio Isins dialogzentrierte Light Novel durch Bildschirmtext, extreme Winkel und einen Rhythmus aus Standbildern und Schnitten und etablierte entscheidend den „SHAFT-Stil“. Die Serie zeigte, dass Ausdruck mit zurückhaltender Zeichenzahl als stilistische Schönheit statt als Schwäche bestehen kann, und erneuerte die Ästhetik der Limited Animation für die Gegenwart. Jeder Heldin ihren eigenen Titelsong und eigene Bilder zu geben, war auch als Produktdesign pro Charaktereinheit wegweisend. Das Konversationsdrama selbst ins Zentrum der Unterhaltung zu stellen, beeinflusste, wie spätere Light-Novel-Adaptionen gemacht werden.",
    "it": "Bakemonogatari (2009), prodotta dalla SHAFT, visualizzò la light novel incentrata sui dialoghi di Nisio Isin attraverso testo a schermo, angolazioni estreme e un ritmo di fermi immagine e tagli, stabilendo decisivamente lo «stile SHAFT». Mostrò che l'espressione con un numero contenuto di disegni poteva reggersi come bellezza stilistica invece che come debolezza, rinnovando l'estetica dell'animazione limitata per il presente. Fornire a ciascuna eroina la propria sigla e i propri visivi fu anche pionieristico come design di prodotto per unità di personaggio. Porre lo stesso dramma conversazionale al centro dell'intrattenimento influenzò il modo in cui vengono realizzati gli adattamenti successivi di light novel."
+  },
+  "popularity": 67.394,
+  "rating": 8.072,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -3289,6 +15108,33 @@ window.ANIME_WORKS = [
    "pt": "Esta obra de 2010 pode ser lida como um ponto de virada que transformou deliberadamente a tradição da animação limitada — fazer uma história avançar com poucos desenhos — em um estilo de direção exagerado. Sua repetição ousada de expressões e composições transformou o próprio diálogo em ritmo visual, estabelecendo as restrições orçamentárias da animação televisiva como estilo, e não como fraqueza. Sua estrutura de repetição e variação dentro do espaço fechado de um quarto de tatames em Quioto ligou a estrutura de mundos paralelos da ficção científica aos arrependimentos da vida estudantil e fez da própria forma em loop o seu tema, tornando-se uma referência para obras posteriores de loops temporais.",
    "de": "Dieses Werk von 2010 lässt sich als Wendepunkt lesen, der die Tradition der Limited Animation – eine Geschichte mit wenigen Zeichnungen zu bewegen – bewusst in einen übertriebenen Inszenierungsstil verwandelte. Die kühne Wiederholung von Gesichtsausdrücken und Bildkompositionen machte den Dialog selbst zum visuellen Rhythmus und etablierte die Budgetbeschränkungen des Fernsehanime nicht als Schwäche, sondern als Stil. Seine Struktur aus Wiederholung und Variation im geschlossenen Raum eines Kyoter Tatami-Zimmers verband die Parallelwelt-Struktur der Science-Fiction mit dem Bedauern eines Studentenlebens und machte die Schleifenform selbst zum Thema – ein Bezugspunkt für spätere Zeit­schleifen-Werke.",
    "it": "Quest'opera del 2010 può essere letta come un punto di svolta che ha deliberatamente trasformato la tradizione dell'animazione limitata — far avanzare una storia con pochi disegni — in uno stile registico esagerato. La sua audace ripetizione di espressioni e composizioni ha trasformato il dialogo stesso in ritmo visivo, facendo dei vincoli di budget dell'anime televisivo uno stile anziché una debolezza. La sua struttura di ripetizione e variazione all'interno dello spazio chiuso di una stanza di tatami a Kyoto ha legato la struttura dei mondi paralleli della fantascienza ai rimpianti della vita studentesca e ha reso la forma circolare il suo stesso tema, diventando un punto di riferimento per le successive opere sui loop temporali."
+  },
+  "popularity": 8.846,
+  "rating": 8.3,
+  "providers": {
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   }
   }
  },
  {
@@ -3348,6 +15194,223 @@ window.ANIME_WORKS = [
    "pt": "Esta obra de 2011 funciona como uma autocrítica da história do gênero, ao inverter uma a uma as convenções das garotas mágicas. O contraste entre seus adoráveis designs de personagens e seu cruel sistema de contratos chocou os espectadores e, ao mesmo tempo, questionou as narrativas de devoção e autossacrifício que as histórias de garotas mágicas carregavam desde os anos 1990. Seu design artístico em colagem para os espaços de outro mundo ampliou o vocabulário visual da animação televisiva, e sua enorme repercussão é lembrada como um exemplo de como o anime noturno se tornou um fenômeno social.",
    "de": "Dieses Werk von 2011 funktioniert als Selbstkritik der Genre­geschichte, indem es die Konventionen des Magical-Girl-Genres eine nach der anderen umkehrt. Der Abstand zwischen den niedlichen Charakterdesigns und dem grausamen Vertragssystem schockierte die Zuschauer und stellte zugleich die Erzählungen von Hingabe und Selbstaufopferung infrage, die Magical-Girl-Geschichten seit den 1990er Jahren trugen. Sein collageartiges Artdesign für fremde Räume erweiterte das visuelle Vokabular des Fernsehanime, und seine große Resonanz gilt als ein Beispiel dafür, wie Late-Night-Anime zu einem gesellschaftlichen Phänomen wurde.",
    "it": "Quest'opera del 2011 funziona come un'autocritica della storia del genere, rovesciando una a una le convenzioni delle ragazze magiche. Il divario tra i suoi graziosi design dei personaggi e il suo crudele sistema di contratti ha scioccato gli spettatori e, allo stesso tempo, ha messo in discussione le narrazioni di devozione e sacrificio di sé che le storie di ragazze magiche portavano con sé dagli anni Novanta. Il suo design artistico a collage per gli spazi ultraterreni ha ampliato il vocabolario visivo dell'anime televisivo, e la sua enorme risonanza è ricordata come un esempio di come l'anime notturno sia diventato un fenomeno sociale."
+  },
+  "popularity": 11.244,
+  "rating": 8.1,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "maxdome Store",
+     "Freenet meinVOD"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -3408,6 +15471,212 @@ window.ANIME_WORKS = [
    "pt": "Esta obra de 2011 é importante pela forma como reconstruiu a estrutura ramificada de seu jogo original em uma repetição ao longo de uma única linha do tempo em sua adaptação para anime. Sua premissa de mudar o passado por meio de mensagens de celular transformou a difusão cotidiana da mídia móvel no motor da ficção científica, refletindo uma era em que os dispositivos de comunicação se tornaram dispositivos narrativos. A animação sólida da White Fox e sua tensão sustentada mostraram que uma narrativa intrincada de prenúncios e desfechos podia funcionar em uma série de televisão, influenciando histórias posteriores de loops e animes de suspense.",
    "de": "Dieses Werk von 2011 ist wichtig dafür, wie es die verzweigte Struktur seiner Spielvorlage in der Anime-Adaption zu einer Wiederholung entlang einer einzigen Zeitlinie umbaute. Seine Prämisse, die Vergangenheit durch Handy-Nachrichten zu verändern, machte die alltägliche Verbreitung mobiler Medien zum Motor der Science-Fiction und spiegelte eine Zeit, in der Kommunikationsgeräte zu Erzählgeräten wurden. Die solide Animation von White Fox und die aufrechterhaltene Spannung zeigten, dass komplexes Erzählen mit Vorausdeutungen und Auflösungen auch in einer Fernsehserie funktionieren konnte, und beeinflussten spätere Zeitschleifen- und Suspense-Anime.",
    "it": "Quest'opera del 2011 è importante per come ha ricostruito la struttura ramificata del suo gioco originale in una ripetizione lungo un'unica linea temporale nel suo adattamento anime. La sua premessa — cambiare il passato tramite messaggi di cellulare — ha trasformato la diffusione quotidiana dei media mobili nel motore della fantascienza, riflettendo un'epoca in cui i dispositivi di comunicazione diventavano dispositivi narrativi. La solida animazione di White Fox e la sua tensione costante hanno dimostrato che una narrazione intricata di anticipazioni e risoluzioni poteva funzionare in una serie televisiva, influenzando le successive storie di loop e gli anime di suspense."
+  },
+  "popularity": 24.707,
+  "rating": 8.466,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "rent": [
+     "Akibapass"
+    ],
+    "buy": [
+     "Akibapass"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -3467,6 +15736,339 @@ window.ANIME_WORKS = [
    "pt": "Este anime televisivo original de 2011 transformou a nostalgia em força narrativa ao retratar a morte de uma amiga de infância como algo em torno do qual o grupo atual precisa reparar suas relações. Seus cenários cuidadosamente desenhados da cidade real de Chichibu se ligaram à expansão do turismo de peregrinação aos cenários de anime, tornando-o um estudo de caso da relação entre regiões e anime. A animação da A-1 Pictures, atenta às nuances emocionais, e seu retorno repetido à base secreta da infância o colocam em uma linhagem de dramas juvenis dos anos 2010 que retratam a perda como algo com que conviver, e não superar.",
    "de": "Dieser originale Fernsehanime von 2011 machte Nostalgie zum Erzählantrieb, indem er den Tod einer Kindheitsfreundin als etwas darstellte, um das herum die heutige Gruppe ihre Beziehungen reparieren muss. Seine sorgfältig gezeichneten Hintergründe der realen Stadt Chichibu verbanden sich mit der Ausbreitung des Anime-Pilgertourismus und machten ihn zu einer Fallstudie für das Verhältnis von Regionen und Anime. Die auf emotionale Nuancen achtende Animation von A-1 Pictures und die wiederholte Rückkehr zum geheimen Kinderversteck verorten ihn in einer Linie von Jugenddramen der 2010er Jahre, die Verlust als etwas darstellen, mit dem man lebt, statt ihn zu überwinden.",
    "it": "Questo anime televisivo originale del 2011 ha trasformato la nostalgia in forza narrativa, raffigurando la morte di un'amica d'infanzia come qualcosa attorno a cui il gruppo di oggi deve riparare le proprie relazioni. I suoi fondali accuratamente disegnati della città reale di Chichibu si sono collegati alla diffusione del pellegrinaggio nei luoghi degli anime, rendendolo un caso di studio del rapporto tra regioni e anime. L'animazione di A-1 Pictures, attenta alle sfumature emotive, e il suo ritorno ripetuto alla base segreta dell'infanzia lo collocano in una linea di drammi giovanili degli anni 2010 che ritraggono la perdita come qualcosa con cui convivere, piuttosto che da superare."
+  },
+  "popularity": 10.548,
+  "rating": 8.171,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -3526,6 +16128,277 @@ window.ANIME_WORKS = [
    "pt": "Esta obra de 2011 é um ponto de virada em que a fusão plena da composição digital e do 3DCG pela ufotable elevou o padrão de densidade visual da animação televisiva. Seu formato de prequela deu a uma história de final conhecido a inevitabilidade da tragédia, apresentando a política e a traição por trás da lenda heroica como fantasia para o público adulto. Sua abordagem pesada e centrada no roteirista, com Gen Urobuchi creditado nos dados de produção, fortaleceu a tendência de discutir adaptações de light novels e jogos em termos de autoria e ajudou a estabelecer a marca ufotable que suas obras posteriores herdariam.",
    "de": "Dieses Werk von 2011 ist ein Wendepunkt, an dem ufotables vollständige Verschmelzung von digitalem Compositing und 3DCG den Maßstab für die visuelle Dichte im Fernsehanime anhob. Sein Prequel-Format verlieh einer Geschichte mit bekanntem Ende die Unausweichlichkeit der Tragödie und präsentierte die Politik und den Verrat hinter der Heldenlegende als Fantasy für erwachsene Zuschauer. Sein gewichtiger, autorenzentrierter Ansatz – Gen Urobuchi wird auch in den Produktionsdaten genannt – verstärkte die Tendenz, Light-Novel- und Spieladaptionen unter dem Gesichtspunkt der Autorschaft zu diskutieren, und half, die Marke ufotable zu etablieren, die spätere Werke erbten.",
    "it": "Quest'opera del 2011 è un punto di svolta in cui la piena fusione di compositing digitale e 3DCG da parte di ufotable ha innalzato lo standard di densità visiva dell'anime televisivo. Il suo formato di prequel ha dato a una storia dal finale noto l'inevitabilità della tragedia, presentando la politica e il tradimento dietro la leggenda eroica come fantasy per un pubblico adulto. Il suo approccio pesante e centrato sullo sceneggiatore, con Gen Urobuchi accreditato nei dati di produzione, ha rafforzato la tendenza a discutere gli adattamenti di light novel e videogiochi in termini di autorialità e ha contribuito a stabilire il marchio ufotable che le opere successive avrebbero ereditato."
+  },
+  "popularity": 20.638,
+  "rating": 8.0,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel",
+     "Animax Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Hulu",
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -3586,6 +16459,881 @@ window.ANIME_WORKS = [
    "pt": "Exibida em 2012, esta série da Production I.G se posiciona como ficção científica que trata a sociedade da vigilância e a predição de crimes no formato de drama policial. Sua premissa de estados mentais quantificados foi discutida como uma antecipação das ansiedades sobre big data e pontuação social que se espalharam na década seguinte. Exibida no horário noitaminA, mostrou que o anime noturno havia se tornado um espaço para dramas sociais voltados a jovens adultos, e suas sequências e filmes demonstraram uma permanência incomum como franquia.",
    "de": "Diese 2012 ausgestrahlte Serie von Production I.G gilt als Science-Fiction, die Überwachungsgesellschaft und Verbrechensvorhersage im Format eines Polizeidramas behandelt. Ihre Prämisse quantifizierter psychischer Zustände wurde als Vorwegnahme der Ängste vor Big Data und sozialem Scoring diskutiert, die sich im folgenden Jahrzehnt ausbreiteten. Die Ausstrahlung im noitaminA-Sendeplatz zeigte, dass Late-Night-Anime zu einem Zuhause für gesellschaftlich engagierte Dramen für junge Erwachsene geworden war, und ihre Fortsetzungen und Filme bewiesen eine ungewöhnliche Beständigkeit als Franchise.",
    "it": "Trasmessa nel 2012, questa serie di Production I.G si colloca come fantascienza che affronta la società della sorveglianza e la previsione dei crimini nel formato del dramma poliziesco. La sua premessa di stati mentali quantificati è stata discussa come un'anticipazione delle ansie su big data e punteggio sociale diffuse nel decennio successivo. Trasmessa nella fascia noitaminA, ha mostrato che l'anime notturno era diventato uno spazio per drammi sociali rivolti a giovani adulti, e i suoi sequel e film ne hanno dimostrato un'insolita longevità come franchise."
+  },
+  "popularity": 25.728,
+  "rating": 7.754,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "MovistarTV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "MovistarTV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Animation Digital Network",
+     "TF1+",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Canal VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Canal VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Kinopoisk",
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
   }
  },
  {
@@ -3645,6 +17393,777 @@ window.ANIME_WORKS = [
    "pt": "Iniciada em 2013, esta série tornou conhecida no mundo inteiro a ação de manobras tridimensionais da WIT STUDIO por meio de um trabalho de câmera e de um desenho tridimensionais. Sua cidade murada e o terror dos Titãs foram frequentemente lidos em relação a um clima de desastre e ansiedade, como um espelho do sentimento contemporâneo. Sua popularidade internacional, espalhada junto com a transmissão no exterior, tornou-se um caso simbólico da transição do anime japonês para uma distribuição que assumia desde o início um mercado global.",
    "de": "Diese 2013 begonnene Serie machte die 3D-Manöver-Action von WIT STUDIO durch dreidimensionale Kameraführung und Zeichnung weltweit bekannt. Ihre ummauerte Stadt und der Schrecken der Titanen wurden oft vor dem Hintergrund einer Stimmung von Katastrophe und Angst gelesen, als Spiegel zeitgenössischen Empfindens. Ihre internationale Popularität, die sich mit dem Streaming im Ausland ausbreitete, wurde zu einem symbolischen Fall für den Übergang des japanischen Anime zu einer Distribution, die von Anfang an einen globalen Markt voraussetzte.",
    "it": "Iniziata nel 2013, questa serie ha fatto conoscere in tutto il mondo l'azione delle manovre tridimensionali di WIT STUDIO attraverso un lavoro di camera e un disegno tridimensionali. La sua città circondata da mura e il terrore dei Giganti sono stati spesso letti in relazione a un clima di disastro e ansia, come uno specchio del sentire contemporaneo. La sua popolarità internazionale, diffusasi insieme alla distribuzione all'estero, è diventata un caso simbolico del passaggio dell'anime giapponese a una distribuzione che presupponeva fin dall'inizio un mercato globale."
+  },
+  "popularity": 42.387,
+  "rating": 8.7,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "RTL+",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Aniverse Amazon Channel",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Netflix Standard with Ads",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Kinopoisk"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -3704,6 +18223,192 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2013 transformou as ídolos escolares em um campo de experimentação de media mix, ligando a popularidade do grupo na história às atividades reais de sua unidade de dubladoras. As performances de palco com sensação de ao vivo da SUNRISE aceleraram a consolidação da música e da dança como espetáculos centrais do anime. Seu motivo narrativo de uma escola ameaçada de fechar incorporou o problema social real da queda da natalidade a um formato de entretenimento, dando-lhe um lugar distinto na linhagem dos animes de ídolos.",
    "de": "Diese Serie von 2013 machte School Idols zu einem Media-Mix-Experiment, das die Popularität der Gruppe in der Geschichte mit den realen Aktivitäten ihrer Synchronsprecherinnen-Einheit verknüpfte. Die Bühnenauftritte von SUNRISE mit Live-Gefühl beschleunigten die Etablierung von Gesang und Tanz als zentrale Spektakel im Anime. Ihr Erzählmotiv einer von Schließung bedrohten Schule brachte das reale gesellschaftliche Problem sinkender Geburtenraten in einen Unterhaltungsrahmen und gab der Serie einen eigenen Platz in der Linie der Idol-Anime.",
    "it": "Questa serie del 2013 ha trasformato le idol scolastiche in un esperimento di media mix, collegando la popolarità del gruppo nella storia alle attività reali della sua unità di doppiatrici. Le esibizioni dal vivo di SUNRISE, dal sapore di concerto, hanno accelerato il consolidamento di canto e danza come spettacoli centrali dell'anime. Il suo motivo narrativo di una scuola a rischio chiusura ha portato il problema sociale reale del calo delle nascite dentro un quadro di intrattenimento, dandole un posto distintivo nella linea degli anime di idol."
+  },
+  "popularity": 20.367,
+  "rating": 7.3,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "TVING"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -3764,6 +18469,519 @@ window.ANIME_WORKS = [
    "pt": "Como a série de televisão que simbolizou a fundação da TRIGGER em 2013, esta obra transformou o próprio movimento da animação em prazer por meio de um desenho que prioriza o impulso e de uma direção exagerada. Sua história de rebelião contra a hierarquia escolar, contada por meio de transformações de figurino e duelos, convida a leituras que a conectam a obras anteriores sobre garotas revolucionárias. Em um momento de transição para o desenho digital, sua insistência no calor da animação desenhada à mão estabeleceu a identidade autoral da TRIGGER dentro da cultura dos fãs de animação.",
    "de": "Als die Fernsehserie, die 2013 die Gründung von TRIGGER symbolisierte, verwandelte dieses Werk die Bewegung der Animation selbst in Vergnügen – durch Zeichnung, die Schwung vor alles stellt, und übertriebene Inszenierung. Seine Geschichte einer Rebellion gegen die Schulhierarchie, erzählt durch Kostümverwandlungen und Duelle, lädt zu Lesarten ein, die es mit früheren Werken über revolutionäre Mädchen verbinden. In einer Übergangszeit zur digitalen Zeichnung etablierte sein Beharren auf der Hitze handgezeichneter Animation TRIGGERs Autorenidentität in der Sakuga-Fankultur.",
    "it": "Come la serie televisiva che ha simboleggiato la fondazione di TRIGGER nel 2013, quest'opera ha trasformato il movimento stesso dell'animazione in piacere, attraverso un disegno che privilegia lo slancio e una regia esagerata. La sua storia di ribellione contro la gerarchia scolastica, raccontata attraverso trasformazioni di costume e duelli, invita a letture che la collegano a opere precedenti sulle ragazze rivoluzionarie. In un momento di transizione al disegno digitale, la sua insistenza sul calore dell'animazione disegnata a mano ha stabilito l'identità autoriale di TRIGGER nella cultura dei fan dell'animazione."
+  },
+  "popularity": 20.108,
+  "rating": 8.1,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -3819,6 +19037,53 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2014 tomou a própria produção de anime como tema, retratando a divisão do trabalho de assistentes de produção, animadores e equipe de som como um drama coral de autorreflexão do setor. A cuidadosa atuação cotidiana da P.A.WORKS sustentou uma representação dos compromissos impostos por prazos que evitou glamourizar demais o local de trabalho. Ao tornar visível o trabalho dos criadores, aprofundou o interesse dos fãs pelo processo de produção e incentivou uma cultura de espectadores que escolhem obras pelos nomes da equipe, o que é grande parte de sua importância.",
    "de": "Diese Serie von 2014 nahm die Anime-Produktion selbst zum Thema und stellte die Arbeitsteilung von Produktionsassistenten, Animatoren und Tonpersonal als Ensemble-Drama der Branchen-Selbstreflexion dar. P.A.WORKS' sorgfältiges Alltagsspiel stützte eine Darstellung des von Fristen getriebenen Kompromissalltags, die den Arbeitsplatz nicht übermäßig beschönigte. Indem sie die Arbeit der Schöpfer sichtbar machte, vertiefte sie das Interesse der Fans am Produktionsprozess und förderte eine Sehkultur, die Werke nach den Namen der Mitarbeiter auswählt – ein großer Teil ihrer Bedeutung.",
    "it": "Questa serie del 2014 ha preso come soggetto la produzione stessa degli anime, ritraendo la divisione del lavoro di assistenti di produzione, animatori e personale del suono come un dramma corale di autoriflessione del settore. La recitazione quotidiana accurata di P.A.WORKS ha sostenuto una rappresentazione dei compromessi imposti dalle scadenze che ha evitato di abbellire troppo il luogo di lavoro. Rendendo visibile il lavoro dei creatori, ha approfondito l'interesse dei fan per il processo produttivo e ha incoraggiato una cultura di visione che sceglie le opere in base ai nomi dello staff, il che è gran parte della sua importanza."
+  },
+  "popularity": 28.905,
+  "rating": 7.823,
+  "providers": {
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Aniverse Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "U-NEXT",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
   }
  },
  {
@@ -3875,6 +19140,757 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2015 se lê como uma paródia que inverte a gramática da história de batalhas baseada em crescimento, com um herói invencível que encerra lutas com um único soco. O contraste entre a fluida animação de ação da Madhouse e suas cenas cotidianas esvaziadas funcionou como autocrítica de um gênero cansado da inflação de poder. Sua origem como mangá da web mostrou o alargamento do caminho pelo qual obras fora das revistas comerciais podiam chegar a grandes adaptações em anime, simbolizando a diversificação das fontes nos anos 2010.",
    "de": "Diese Serie von 2015 liest sich als Parodie, die die Grammatik der wachstumsbasierten Kampfgeschichte umkehrt – mit einem unbesiegbaren Helden, der Kämpfe mit einem Schlag beendet. Der Kontrast zwischen Madhouses flüssiger Action-Animation und den ernüchterten Alltagsszenen wirkte als Selbstkritik eines Genres, das der Machtinflation müde war. Ihr Ursprung als Webmanga zeigte die Ausweitung des Weges, auf dem Werke außerhalb kommerzieller Magazine zu großen Anime-Adaptionen gelangen konnten, und symbolisierte die Diversifizierung des Ausgangsmaterials in den 2010er Jahren.",
    "it": "Questa serie del 2015 si legge come una parodia che rovescia la grammatica della storia di battaglie basata sulla crescita, con un eroe invincibile che chiude i combattimenti con un solo pugno. Il contrasto tra la fluida animazione d'azione di Madhouse e le sue scene quotidiane sgonfiate ha funzionato come autocritica di un genere stanco dell'inflazione di potenza. La sua origine come manga web ha mostrato l'ampliamento del percorso con cui opere esterne alle riviste commerciali potevano arrivare a grandi adattamenti anime, simboleggiando la diversificazione delle fonti negli anni 2010."
+  },
+  "popularity": 32.972,
+  "rating": 8.354,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Disney Plus",
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "iflix",
+     "Catchplay",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "iflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -3936,6 +19952,481 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2016 usou seu loop de retorno pela morte para retratar o desgaste psicológico e a dependência dos outros, convertendo a ideia de reinício, típica dos jogos, em um acúmulo de emoção. A direção da White Fox deu sentido às diferenças dentro das cenas repetidas, criando uma densidade que recompensa reassistir. Dentro do boom do isekai, sua insistência na impotência do protagonista a tornou uma autocrítica do gênero e um sucesso representativo das adaptações de web novels.",
    "de": "Diese Serie von 2016 nutzte ihre Schleife der Rückkehr durch den Tod, um psychische Abnutzung und Abhängigkeit von anderen darzustellen und die spielartige Idee eines Neustarts in eine Anhäufung von Emotion zu verwandeln. Die Regie von White Fox gab den Unterschieden in wiederholten Szenen Bedeutung und schuf eine Dichte, die erneutes Sehen belohnt. Innerhalb des Isekai-Booms machte ihr Beharren auf der Machtlosigkeit des Protagonisten sie zu einer Selbstkritik des Genres und zu einem repräsentativen Erfolg der Web-Novel-Adaptionen.",
    "it": "Questa serie del 2016 ha usato il suo loop di ritorno dalla morte per ritrarre il logoramento psicologico e la dipendenza dagli altri, convertendo l'idea ludica del reset in un accumulo di emozioni. La regia di White Fox ha dato senso alle differenze all'interno delle scene ripetute, creando una densità che premia la visione ripetuta. Nel boom dell'isekai, la sua insistenza sull'impotenza del protagonista l'ha resa un'autocritica del genere e un successo rappresentativo degli adattamenti di web novel."
+  },
+  "popularity": 83.081,
+  "rating": 8.109,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Oneplay",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "iflix",
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "iflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "iflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Kinopoisk"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Voyo",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "iflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -3993,6 +20484,320 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2017 construiu seu design visual sobre o contraste entre uma bela arte da natureza e uma aventura cruel, pegando os espectadores desprevenidos por trás de seus adoráveis designs de personagens. A arte de cenários e o design de criaturas da Kinema Citrus empurraram o próprio Abismo, que desce verticalmente, para o papel de protagonista. Sua disposição de retratar um perigo implacável em torno de protagonistas crianças levantou questões sobre os limites de faixa etária e se tornou um exemplo do alcance expressivo do anime noturno.",
    "de": "Diese Serie von 2017 baute ihr visuelles Design auf der Kluft zwischen schöner Naturkunst und einem grausamen Abenteuer auf und überraschte die Zuschauer hinter ihren niedlichen Charakterdesigns. Die Hintergrundkunst und das Kreaturendesign von Kinema Citrus rückten den vertikal absteigenden Abyss selbst in die Rolle des Protagonisten. Ihre Bereitschaft, gnadenlose Gefahr um Kinder als Hauptfiguren darzustellen, warf Fragen nach Altersgrenzen auf und wurde zu einem Beispiel für die Ausdrucksbreite des Late-Night-Anime.",
    "it": "Questa serie del 2017 ha costruito il suo design visivo sul divario tra una bella arte della natura e un'avventura crudele, cogliendo gli spettatori alla sprovvista dietro i suoi graziosi design dei personaggi. L'arte degli sfondi e il design delle creature di Kinema Citrus hanno spinto lo stesso Abisso, che scende verticalmente, nel ruolo di protagonista. La sua volontà di raffigurare un pericolo spietato attorno a protagonisti bambini ha sollevato questioni sui confini di età del pubblico ed è diventata un esempio dell'ampiezza espressiva dell'anime notturno."
+  },
+  "popularity": 27.644,
+  "rating": 8.346,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "HiDive",
+     "Amazon Prime Video with Ads",
+     "Hidive Amazon Channel"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HiDive",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4053,6 +20858,681 @@ window.ANIME_WORKS = [
    "pt": "Lançada em 2018, esta série da Kyoto Animation uniu um desenho meticuloso e uma cuidadosa expressão da luz a uma história sobre uma protagonista que não consegue colocar seus sentimentos em palavras, mediada por cartas. Em um cenário que lembra a recuperação do pós-guerra, a perda da guerra e o trabalho de escrever cartas por encomenda sustentam um tema de recuperação da comunicação. Sua recepção mundial por streaming mostrou como o ofício visual da Kyoto Animation se tornava um padrão internacional de avaliação, reputação que sua continuação cinematográfica manteve.",
    "de": "Diese 2018 erschienene Serie von Kyoto Animation verband akribische Zeichnung und Lichtgestaltung mit einer Geschichte über eine Protagonistin, die ihre Gefühle nicht in Worte fassen kann, vermittelt durch Briefe. In einer an den Wiederaufbau der Nachkriegszeit erinnernden Kulisse stützen Kriegsverlust und der Beruf des Briefeschreibens im Auftrag ein Thema der Wiederherstellung von Kommunikation. Ihre weltweite Rezeption über Streaming zeigte, wie Kyoto Animations visuelles Handwerk zu einem internationalen Bewertungsmaßstab wurde – ein Ruf, den ihre Kinofortsetzung bewahrte.",
    "it": "Uscita nel 2018, questa serie di Kyoto Animation ha unito un disegno meticoloso e un'attenta espressione della luce a una storia su una protagonista incapace di mettere i sentimenti in parole, mediata dalle lettere. In un'ambientazione che ricorda la ripresa del dopoguerra, la perdita bellica e il lavoro di scrittura di lettere su commissione sostengono un tema di recupero della comunicazione. La sua ricezione mondiale tramite streaming ha mostrato come l'artigianato visivo di Kyoto Animation stesse diventando uno standard internazionale di valutazione, reputazione che la sua continuazione cinematografica ha mantenuto."
+  },
+  "popularity": 20.299,
+  "rating": 8.508,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4111,6 +21591,956 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2019 atraiu ampla atenção pela fusão da ufotable de tecnologia digital e animação desenhada à mão em sua esgrima fluida, considerada um ponto alto da ação televisiva. Sua visualização dos efeitos da respiração da água e do fogo por meio de padrões que lembram o ukiyo-e pode ser lida como uma incorporação do design da arte tradicional japonesa ao quadro do anime moderno. O modo como sua história familiar da era Taisho alcançou uma ampla faixa etária mostrou um caminho pelo qual o anime noturno podia crescer até se tornar um sucesso nacional.",
    "de": "Diese Serie von 2019 erregte breite Aufmerksamkeit für ufotables Verschmelzung von digitaler Technik und handgezeichneter Animation in ihrem fließenden Schwertkampf, der als Höhepunkt der Fernseh-Action galt. Ihre Visualisierung der Wasser- und Feuer-Atemeffekte durch Muster, die an Ukiyo-e erinnern, lässt sich als Einbringung traditionellen japanischen Kunstdesigns in das moderne Anime-Bild lesen. Dass ihre Familiengeschichte aus der Taisho-Zeit eine breite Altersspanne erreichte, zeigte einen Weg, auf dem Late-Night-Anime zu einem nationalen Hit wachsen konnte.",
    "it": "Questa serie del 2019 ha attirato ampia attenzione per la fusione di ufotable tra tecnologia digitale e animazione disegnata a mano nella sua fluida scherma, considerata un punto culminante dell'azione televisiva. La sua visualizzazione degli effetti del respiro dell'acqua e del fuoco attraverso motivi che ricordano l'ukiyo-e può essere letta come un'incorporazione del design dell'arte tradizionale giapponese nel quadro dell'anime moderno. Il modo in cui la sua storia familiare dell'era Taisho ha raggiunto un'ampia fascia d'età ha mostrato un percorso con cui l'anime notturno poteva crescere fino a diventare un successo nazionale."
+  },
+  "popularity": 20.092,
+  "rating": 8.6,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "RTL+",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Aniverse Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Netflix Standard with Ads",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "VI movies and tv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel",
+     "Animax Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "dAnime Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   }
   }
  },
  {
@@ -4169,6 +22599,564 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2019 inverteu a gramática da confissão da comédia romântica ao retratar o amor como uma batalha de inteligência. A direção da A-1 Pictures usou abundantemente a narração e o monólogo interior para fazer a guerra psicológica funcionar como comédia de ritmo rápido. Sua premissa de que quem se confessa primeiro perde também pode ser lida como um reflexo de uma hesitação moderna diante da honestidade emocional, posicionando-a como uma atualização da estrutura padrão da comédia romântica escolar.",
    "de": "Diese Serie von 2019 kehrte die Bekenntnis-Grammatik der romantischen Komödie um, indem sie Liebe als Kampf der Köpfe darstellte. Die Regie von A-1 Pictures nutzte Erzählung und inneren Monolog ausgiebig, um den psychologischen Krieg als temporeiche Komödie funktionieren zu lassen. Ihre Prämisse, dass verliert, wer sich zuerst bekennt, lässt sich auch als Spiegel eines modernen Zögerns gegenüber emotionaler Ehrlichkeit lesen und verortet die Serie als Aktualisierung der Standardstruktur der Schul-Romantikkomödie.",
    "it": "Questa serie del 2019 ha rovesciato la grammatica della confessione della commedia romantica raffigurando l'amore come una battaglia di ingegno. La regia di A-1 Pictures ha usato abbondantemente narrazione e monologo interiore per far funzionare la guerra psicologica come commedia dal ritmo serrato. La sua premessa — chi si confessa per primo perde — può anche essere letta come un riflesso di una moderna esitazione verso l'onestà emotiva, posizionandola come un aggiornamento della struttura standard della commedia romantica scolastica."
+  },
+  "popularity": 42.042,
+  "rating": 8.5,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Claro video",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -4226,6 +23214,1076 @@ window.ANIME_WORKS = [
    "pt": "Esta série da MAPPA de 2020 uniu uma animação dinâmica ao tema folclórico da feitiçaria, estabelecendo um novo padrão para adaptações de mangás shonen. Seu tratamento de temas pesados como morte e maldições por meio de ação de ritmo rápido e drama coral a coloca dentro da corrente mais sombria do shonen do final dos anos 2010 em diante. Sua popularidade simultânea por meio da transmissão no exterior simboliza um modelo de produção e distribuição em que adaptações de mangás semanais se conectam diretamente ao mercado global.",
    "de": "Diese MAPPA-Serie von 2020 verband dynamische Animation mit dem folkloristischen Thema der Zauberei und setzte einen neuen Standard für Shonen-Manga-Adaptionen. Ihre Behandlung schwerer Themen wie Tod und Flüche durch temporeiche Action und Ensemble-Drama verortet sie in der dunkleren Shonen-Strömung seit den späten 2010er Jahren. Ihre gleichzeitige Popularität durch Streaming im Ausland symbolisiert ein Produktions- und Distributionsmodell, in dem wöchentliche Manga-Adaptionen direkt mit dem globalen Markt verbunden sind.",
    "it": "Questa serie MAPPA del 2020 ha unito un'animazione dinamica al tema folkloristico della stregoneria, stabilendo un nuovo standard per gli adattamenti di manga shonen. Il suo trattamento di temi pesanti come la morte e le maledizioni attraverso un'azione dal ritmo serrato e un dramma corale la colloca nella corrente più cupa dello shonen dalla fine degli anni 2010. La sua popolarità simultanea tramite la distribuzione all'estero simboleggia un modello di produzione e distribuzione in cui gli adattamenti di manga settimanali si collegano direttamente al mercato globale."
+  },
+  "popularity": 99.472,
+  "rating": 8.572,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "RTL+",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Globoplay",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Catchplay",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "TOD"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Neon TV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "TOD",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   }
   }
  },
  {
@@ -4284,6 +24342,859 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2021 atraiu atenção da indústria porque uma web novel considerada uma das fontes do gênero de reencarnação isekai recebeu uma adaptação em grande escala junto com a fundação do Studio Bind para ela. Sua estrutura, que acompanha cuidadosamente a vida do protagonista desde a infância, dedicou tempo ao processo de crescimento que as histórias de reencarnação costumam comprimir, tentando redefinir o protótipo do gênero. Seu investimento na densidade da animação e da construção de mundo é discutido como um exemplo da competição por qualidade na adaptação de web novels.",
    "de": "Diese Serie von 2021 erregte industrielles Interesse, weil eine Web-Novel, die als eine der Quellen des Isekai-Wiedergeburtsgenres gilt, zusammen mit der Gründung von Studio Bind für sie eine groß angelegte Adaption erhielt. Ihre Struktur, die das Leben des Protagonisten sorgfältig von der Kindheit an verfolgt, nahm sich Zeit für den Wachstumsprozess, den Wiedergeburtsgeschichten oft komprimieren, und versuchte, den Prototyp des Genres neu zu definieren. Ihre Investition in Animations- und Weltbau-Dichte wird als Beispiel für den Qualitätswettbewerb bei Web-Novel-Adaptionen diskutiert.",
    "it": "Questa serie del 2021 ha attirato l'attenzione dell'industria perché una web novel considerata una delle fonti del genere della reincarnazione isekai ha ricevuto un adattamento su larga scala insieme alla fondazione di Studio Bind per essa. La sua struttura, che segue con cura la vita del protagonista dall'infanzia, ha dedicato tempo al processo di crescita che le storie di reincarnazione spesso comprimono, tentando di ridefinire il prototipo del genere. Il suo investimento nella densità dell'animazione e della costruzione del mondo è discusso come un esempio della competizione di qualità nell'adattamento di web novel."
+  },
+  "popularity": 67.869,
+  "rating": 8.439,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Stan",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Oneplay",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4342,6 +25253,914 @@ window.ANIME_WORKS = [
    "pt": "Esta coprodução de 2022 da WIT STUDIO e da CloverWorks mostrou uma divisão de trabalho que respondia às diferentes exigências da ação e da comédia doméstica. Sua história de uma família de fachada que desenvolve afeto real em uma cidade fictícia da Guerra Fria levou o tema contemporâneo da família além dos laços de sangue a um público amplo. A animação, que traduziu o desenho simples do mangá em expressões ricas, sustentou uma recepção que cruzou a fronteira entre o público familiar e o anime noturno.",
    "de": "Diese Koproduktion von WIT STUDIO und CloverWorks aus dem Jahr 2022 zeigte eine Arbeitsteilung, die den unterschiedlichen Anforderungen von Action und häuslicher Komödie gerecht wurde. Ihre Geschichte einer vorgetäuschten Familie, die in einer fiktiven Stadt des Kalten Krieges echte Zuneigung entwickelt, brachte das zeitgenössische Thema der Familie jenseits von Blutsbanden zu einem breiten Publikum. Die Animation, die die einfache Zeichnung des Mangas in reiche Ausdrücke übersetzte, stützte eine Rezeption, die die Grenze zwischen Familienpublikum und Late-Night-Anime überschritt.",
    "it": "Questa coproduzione del 2022 di WIT STUDIO e CloverWorks ha mostrato una divisione del lavoro che rispondeva alle diverse esigenze dell'azione e della commedia domestica. La sua storia di una famiglia finta che sviluppa un affetto reale in una città fittizia della Guerra Fredda ha portato il tema contemporaneo della famiglia oltre i legami di sangue a un pubblico ampio. L'animazione, che ha tradotto il disegno semplice del manga in espressioni ricche, ha sostenuto una ricezione che ha attraversato il confine tra visione familiare e anime notturno."
+  },
+  "popularity": 74.275,
+  "rating": 8.5,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "RTL+",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Globoplay",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Disney Plus",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Oneplay",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Strim",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Neon TV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Voyo",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4399,6 +26218,705 @@ window.ANIME_WORKS = [
    "pt": "Esta série de banda de 2022 se destacou por transformar a ansiedade social de sua protagonista em comédia por meio de uma direção exagerada e formatos visuais variados. A CloverWorks inseriu material experimental, incluindo cortes de aspecto realista e objetos físicos, demonstrando a liberdade disponível para a comédia televisiva. Sua representação da autoexpressão e do desejo de reconhecimento na era das redes sociais, por meio de uma protagonista que publica vídeos, a torna um caso interessante para pensar a conexão entre a cultura da internet e a expressão do anime.",
    "de": "Diese Band-Serie von 2022 fiel dadurch auf, dass sie die soziale Angst ihrer Protagonistin durch übertriebene Inszenierung und vielfältige visuelle Formate in Komödie verwandelte. CloverWorks fügte experimentelles Material ein, darunter realistisch wirkende Schnitte und physische Objekte, und demonstrierte die Freiheit, die der Fernsehkomödie zur Verfügung steht. Ihre Darstellung von Selbstausdruck und dem Wunsch nach Anerkennung im Zeitalter der sozialen Medien, durch eine Protagonistin, die Videos veröffentlicht, macht sie zu einem interessanten Fall für das Nachdenken über die Verbindung von Internetkultur und Anime-Ausdruck.",
    "it": "Questa serie musicale del 2022 si è distinta per aver trasformato l'ansia sociale della sua protagonista in commedia attraverso una regia esagerata e formati visivi variati. CloverWorks ha inserito materiale sperimentale, inclusi tagli dall'aspetto realistico e oggetti fisici, dimostrando la libertà disponibile per la commedia televisiva. La sua rappresentazione dell'autoespressione e del desiderio di riconoscimento nell'era dei social media, attraverso una protagonista che pubblica video, la rende un caso interessante per pensare al legame tra cultura di internet ed espressione dell'anime."
+  },
+  "popularity": 17.504,
+  "rating": 8.433,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -4458,6 +26976,725 @@ window.ANIME_WORKS = [
    "pt": "Esta adaptação da MAPPA de 2022 foi discutida por manter deliberadamente ásperas suas texturas de desenho e composição para transferir ao anime o impulso das linhas grosseiras e da violência do mangá. Uma direção repleta de referências a um amor pelo cinema tornou visível a cultura cinematográfica da equipe como fonte da autoria no anime. Junto com a atenção dada à sua produção e financiamento por um único estúdio, a série pode ser lida como uma pergunta feita a uma indústria há muito dominada pelo sistema de comitês de produção.",
    "de": "Diese MAPPA-Adaption von 2022 wurde dafür diskutiert, dass sie ihre Zeichnungs- und Compositing-Texturen bewusst rau hielt, um den Schwung der groben Linien und der Gewalt des Mangas in den Anime zu übertragen. Eine Inszenierung voller Verweise auf eine Liebe zum Kino machte die Filmkultur der Mitarbeiter als Quelle der Anime-Autorschaft sichtbar. Zusammen mit der Aufmerksamkeit für ihre Produktion und Finanzierung durch ein einziges Studio lässt sich die Serie als Frage an eine Industrie lesen, die lange vom Produktionskomitee-System dominiert wurde.",
    "it": "Questo adattamento MAPPA del 2022 è stato discusso per aver deliberatamente mantenuto ruvide le sue texture di disegno e compositing per trasferire nell'anime lo slancio delle linee grezze e della violenza del manga. Una regia piena di riferimenti a un amore per il cinema ha reso visibile la cultura cinematografica dello staff come fonte dell'autorialità nell'anime. Insieme all'attenzione prestata alla sua produzione e finanziamento da parte di un unico studio, la serie può essere letta come una domanda posta a un'industria a lungo dominata dal sistema dei comitati di produzione."
+  },
+  "popularity": 31.174,
+  "rating": 8.5,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Toei Animation Channel  Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -4517,6 +27754,531 @@ window.ANIME_WORKS = [
    "pt": "Este anime original da A-1 Pictures de 2022 se caracterizou por envolver a combinação de garotas e armas em cores brilhantes e cenas cotidianas leves. O contraste entre sua premissa sombria de ordem pública e seus personagens alegres gerou um debate sobre como a violência deve ser retratada, tornando-se material para pensar a ética da ação com armas como entretenimento. Sua atenção à representação realista de armas de fogo mostra o vínculo entre a cultura dos entusiastas militares e a cultura de material de referência do anime.",
    "de": "Dieser originale Anime von A-1 Pictures aus dem Jahr 2022 zeichnete sich dadurch aus, dass er die Kombination von Mädchen und Waffen in leuchtende Farben und leichte Alltagsszenen hüllte. Die Kluft zwischen seiner dunklen Prämisse der öffentlichen Ordnung und seinen fröhlichen Figuren löste eine Diskussion darüber aus, wie Gewalt dargestellt werden sollte, und wurde zu Material für Überlegungen zur Ethik von Waffenaction als Unterhaltung. Seine Aufmerksamkeit für die realistische Darstellung von Schusswaffen zeigt die Verbindung zwischen militärischer Hobbykultur und der Referenzmaterial-Kultur des Anime.",
    "it": "Questo anime originale di A-1 Pictures del 2022 si è caratterizzato per aver avvolto la combinazione di ragazze e armi in colori brillanti e leggere scene quotidiane. Il divario tra la sua cupa premessa di ordine pubblico e i suoi personaggi allegri ha suscitato un dibattito su come la violenza dovrebbe essere rappresentata, diventando materiale per riflettere sull'etica dell'azione con armi come intrattenimento. La sua attenzione alla rappresentazione realistica delle armi da fuoco mostra il legame tra la cultura degli appassionati militari e la cultura del materiale di riferimento dell'anime."
+  },
+  "popularity": 17.186,
+  "rating": 8.11,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "FOD"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -4576,6 +28338,661 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2022 se posiciona como um ponto de virada para Gundam, como a primeira entrada televisiva com uma protagonista feminina. Creditada ao diretor Hiroshi Kobayashi, situou sua história em uma escola dentro de uma sociedade espacial dominada por corporações e avançou a trama por meio de duelos formais, oferecendo uma entrada diferente da tradicional epopeia de guerra. Sua premissa de um Gundam como propriedade corporativa trouxe o tema contemporâneo do capital e da tecnologia para o anime de robôs, e é discutida como uma tentativa de autorrenovação da franquia.",
    "de": "Diese Serie von 2022 gilt als Wendepunkt für Gundam, als erster Fernseheintrag mit einer weiblichen Hauptfigur. Unter der Regie von Hiroshi Kobayashi angesiedelt, spielte ihre Geschichte in einer Schule innerhalb einer von Konzernen dominierten Weltraumgesellschaft und trieb die Handlung durch formelle Duelle voran – ein anderer Einstieg als das traditionelle Kriegsepos. Ihre Prämisse eines Gundam als Firmeneigentum brachte das zeitgenössische Thema von Kapital und Technologie in den Roboter-Anime, und sie wird als Versuch der Selbsterneuerung der Franchise diskutiert.",
    "it": "Questa serie del 2022 si colloca come un punto di svolta per Gundam, in quanto primo capitolo televisivo con una protagonista femminile. Accreditata al regista Hiroshi Kobayashi, ha ambientato la sua storia in una scuola all'interno di una società spaziale dominata dalle corporazioni e ha fatto avanzare la trama attraverso duelli formali, offrendo un ingresso diverso dalla tradizionale epopea bellica. La sua premessa di un Gundam come proprietà aziendale ha portato il tema contemporaneo del capitale e della tecnologia nell'anime di robot, ed è discussa come un tentativo di autorinnovamento della franchise."
+  },
+  "popularity": 29.262,
+  "rating": 7.5,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Disney Plus",
+     "U-NEXT",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "XK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -4634,6 +29051,781 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2023 usou um quadro de fantasia de reencarnação para retratar a luz e a escuridão da indústria do entretenimento, tornando essa própria indústria um objeto de crítica. A animação da Doga Kobo contrastou o glamour das cenas ao vivo com representações frias das redes sociais e da imprensa sensacionalista, trazendo o ambiente midiático moderno para o quadro. Seu primeiro episódio estendido também foi notado como uma mudança no design de episódios do anime televisivo adaptado aos hábitos de consumo da era do streaming.",
    "de": "Diese Serie von 2023 nutzte einen Wiedergeburts-Fantasy-Rahmen, um Licht und Dunkelheit der Unterhaltungsindustrie darzustellen und diese Industrie selbst zum Gegenstand der Kritik zu machen. Die Animation von Doga Kobo stellte glamouröse Live-Szenen kalten Darstellungen von sozialen Medien und Boulevardberichterstattung gegenüber und brachte die moderne Medienumgebung ins Bild. Ihre verlängerte erste Episode wurde auch als Veränderung im Episodendesign des Fernsehanime bemerkt, angepasst an die Sehgewohnheiten des Streaming-Zeitalters.",
    "it": "Questa serie del 2023 ha usato un quadro fantasy di reincarnazione per raffigurare la luce e l'oscurità dell'industria dell'intrattenimento, rendendo quell'industria stessa oggetto di critica. L'animazione di Doga Kobo ha contrapposto il glamour delle scene dal vivo a fredde rappresentazioni dei social media e della stampa scandalistica, portando l'ambiente mediatico moderno nel quadro. Il suo primo episodio esteso è stato anche notato come un cambiamento nel design degli episodi dell'anime televisivo adattato alle abitudini di visione dell'era dello streaming."
+  },
+  "popularity": 35.047,
+  "rating": 8.283,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "HiDive",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Netflix Standard with Ads",
+     "Aniverse Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Akibapass"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Akibapass"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "AMC+ Amazon Channel",
+     "AMC Plus Apple TV channel",
+     "Crunchyroll Amazon Channel",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Animation Digital Network",
+     "Netflix Standard with Ads",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel",
+     "Animax Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Anime Generation Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Hidive Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HiDive",
+     "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4694,6 +29886,817 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2023 fez do próprio senso de tempo da fantasia seu tema, por meio da ideia invertida de retratar o que vem depois que a aventura termina. A direção calma da Madhouse e sua representação da natureza escolheram retratar a lacuna entre o tempo de uma protagonista longeva e o tempo humano por meio de momentos cotidianos acumulados, em vez de eventos espetaculares. Ao tratar o brilho residual da lenda heroica, ela se lê como uma crítica silenciosa à narrativa centrada no clímax e é considerada um sinal de maturidade no anime de fantasia recente.",
    "de": "Diese Serie von 2023 machte den Zeitsinn der Fantasy selbst zu ihrem Thema – durch die umgekehrte Idee, darzustellen, was nach dem Ende des Abenteuers kommt. Die ruhige Regie von Madhouse und ihre Naturdarstellung wählten, die Kluft zwischen der Zeit einer langlebigen Protagonistin und der menschlichen Zeit durch angesammelte Alltagsmomente statt durch spektakuläre Ereignisse darzustellen. Indem sie das Nachglühen der Heldenlegende behandelt, liest sie sich als stille Kritik an höhepunktzentriertem Erzählen und gilt als Zeichen der Reife des jüngeren Fantasy-Anime.",
    "it": "Questa serie del 2023 ha reso il senso del tempo proprio della fantasy il suo stesso tema, attraverso l'idea rovesciata di raffigurare ciò che viene dopo la fine dell'avventura. La regia calma di Madhouse e la sua rappresentazione della natura hanno scelto di ritrarre il divario tra il tempo di una protagonista longeva e il tempo umano attraverso momenti quotidiani accumulati, piuttosto che eventi spettacolari. Trattando il bagliore residuo della leggenda eroica, si legge come una critica silenziosa della narrazione centrata sul climax ed è considerata un segno di maturità nel recente anime fantasy."
+  },
+  "popularity": 85.559,
+  "rating": 8.83,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Oneplay",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Animax Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Catchplay",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Catchplay",
+     "Crunchyroll",
+     "PTS +"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4751,6 +30754,800 @@ window.ANIME_WORKS = [
    "pt": "Esta série de 2023 mostrou as possibilidades do anime como mistério histórico, avançando sua história por meio do raciocínio de uma protagonista versada em medicina e venenos dentro do espaço fechado de um palácio interno. A coprodução da OLM e do TOHO animation STUDIO retratou cuidadosamente trajes e mobiliário suntuosos, transformando a riqueza material da cultura da corte em credibilidade visual. Colocar a inteligência e a habilidade profissional de uma protagonista feminina no centro reflete uma mudança no design de protagonistas comum a obras populares recentes.",
    "de": "Diese Serie von 2023 zeigte die Möglichkeiten des Anime als historischer Krimi, indem sie ihre Geschichte durch die Schlussfolgerungen einer in Medizin und Giften bewanderten Protagonistin im geschlossenen Raum eines inneren Palastes vorantrieb. Die Koproduktion von OLM und TOHO animation STUDIO stellte prächtige Kostüme und Einrichtungsgegenstände sorgfältig dar und verwandelte den materiellen Reichtum der Hofkultur in visuelle Glaubwürdigkeit. Dass sie Intellekt und berufliche Fähigkeit einer weiblichen Hauptfigur ins Zentrum stellt, spiegelt einen Wandel im Protagonistendesign, der jüngeren populären Werken gemeinsam ist.",
    "it": "Questa serie del 2023 ha mostrato le possibilità dell'anime come mistero storico, facendo avanzare la sua storia attraverso il ragionamento di una protagonista esperta di medicina e veleni all'interno dello spazio chiuso di un palazzo interno. La coproduzione di OLM e TOHO animation STUDIO ha raffigurato con cura costumi e arredi sontuosi, trasformando la ricchezza materiale della cultura di corte in credibilità visiva. Porre l'intelletto e l'abilità professionale di una protagonista femminile al centro riflette un cambiamento nel design dei protagonisti comune alle opere popolari recenti."
+  },
+  "popularity": 108.794,
+  "rating": 8.682,
+  "providers": {
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Oneplay",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Neon TV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4810,6 +31607,873 @@ window.ANIME_WORKS = [
    "pt": "Esta série da Science SARU de 2024 expressou a mistura de ocultismo e ficção científica de sua fonte por meio de um movimento de tela rápido e fluido. Sua direção, que processa o material de horror em um ritmo cômico, borrou a fronteira entre medo e riso e transformou o próprio cruzamento de gêneros em prazer. Incluindo suas cores pop e seu uso da música, que viajam bem para o público estrangeiro, a série é um exemplo do estilo de anime em uma era em que as obras são projetadas desde o início para o streaming global.",
    "de": "Diese Science-SARU-Serie von 2024 brachte die Mischung aus Okkultismus und Science-Fiction ihrer Vorlage durch schnelle, fließende Bildbewegung zum Ausdruck. Ihre Inszenierung, die Horrormaterial im komödiantischen Tempo verarbeitet, verwischte die Grenze zwischen Angst und Lachen und verwandelte die Genreüberschreitung selbst in Vergnügen. Einschließlich ihrer Popfarben und Musik, die gut zu ausländischen Zuschauern reisen, ist die Serie ein Beispiel für den Anime-Stil in einer Ära, in der Werke von Anfang an für globales Streaming entworfen werden.",
    "it": "Questa serie di Science SARU del 2024 ha espresso la miscela di occulto e fantascienza della sua fonte attraverso un movimento dello schermo rapido e fluido. La sua regia, che elabora il materiale horror a un ritmo comico, ha sfumato il confine tra paura e risata e ha trasformato l'attraversamento dei generi stesso in piacere. Incluse le sue tinte pop e il suo uso della musica, che viaggiano bene verso il pubblico straniero, la serie è un esempio dello stile dell'anime in un'epoca in cui le opere sono progettate fin dall'inizio per lo streaming globale."
+  },
+  "popularity": 31.898,
+  "rating": 8.518,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Aniverse Amazon Channel",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix",
+     "Rakuten Viki",
+     "HBO Max"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "HBO Max Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix",
+     "Rakuten Viki",
+     "HBO Max"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll",
+     "Rakuten Viki",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "HBO Max Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Amazon Prime Video with Ads",
+     "Netflix Standard with Ads",
+     "Aniverse Amazon Channel",
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Rakuten Viki",
+     "HBO Max"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Anime Digital Network Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Vidio",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Timvision",
+     "Crunchyroll",
+     "Anime Generation Amazon Channel",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Rakuten Viki",
+     "HBO Max"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Rakuten Viki",
+     "HBO Max"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix",
+     "Shahid VIP"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay",
+     "Crunchyroll",
+     "Mewatch"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Rakuten Viki",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "YouTube TV",
+     "Adult Swim",
+     "Rakuten Viki",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "HBO Max",
+     "Rakuten Viki",
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "HBO Max"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4869,6 +32533,948 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Hayao Miyazaki e lançado em 1984, este filme se situa no ponto de partida do sistema de produção que levaria ao Studio Ghibli. Ao tratar a destruição ambiental e a sobrevivência humana dentro de um formato de aventura, abriu uma linhagem na animação japonesa em que a natureza é uma questão ética, e não um mero pano de fundo. A animação da Topcraft equilibrou a euforia do voo com a estranheza da selva tóxica, e ainda é citada como um dos pontos altos da animação desenhada à mão.",
    "de": "Dieser 1984 erschienene Film unter der Regie von Hayao Miyazaki steht am Ausgangspunkt des Produktionssystems, das zur Gründung von Studio Ghibli führen sollte. Indem er Umweltzerstörung und menschliches Überleben im Abenteuerformat behandelte, eröffnete er eine Linie in der japanischen Animation, in der Natur eine ethische Frage und nicht bloß Hintergrund ist. Die Animation von Topcraft balancierte die Euphorie des Fliegens mit der Unheimlichkeit des giftigen Dschungels und wird noch immer als einer der Höhepunkte handgezeichneter Animation zitiert.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 1984, questo film si colloca al punto di partenza del sistema di produzione che avrebbe portato allo Studio Ghibli. Trattando la distruzione ambientale e la sopravvivenza umana in un formato d'avventura, ha aperto una linea nell'animazione giapponese in cui la natura è una questione etica e non un mero sfondo. L'animazione di Topcraft ha bilanciato l'euforia del volo con l'inquietudine della giungla tossica, ed è ancora citata come uno dei punti più alti dell'animazione disegnata a mano."
+  },
+  "popularity": 11.797,
+  "rating": 7.94,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Joyn Plus",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix",
+     "Lepsi TV"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Joyn Plus",
+     "Netflix Standard with Ads",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "LaCinetek",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TV 2 Play"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "TriArt Play"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TriArt Play"
+    ],
+    "buy": [
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4930,6 +33536,884 @@ window.ANIME_WORKS = [
    "pt": "Lançado em 1986 como o segundo longa-metragem do Studio Ghibli, esta aventura fez do anseio por voar seu motor narrativo. O amor do diretor Hayao Miyazaki por aeronaves vivia nos detalhes das cidades mineradoras e da vida dos piratas do céu, dando ao mundo fictício uma textura material que os filmes posteriores da Ghibli herdaram. Embora conte uma história clássica de um garoto e uma garota que se encontram e se separam, sua sobreposição do luto por uma antiga civilização caída a tornou um dos protótipos do filme de aventura da Ghibli.",
    "de": "Dieser 1986 als zweiter Spielfilm von Studio Ghibli erschienene Abenteuerfilm machte die Sehnsucht nach dem Fliegen zu seinem Erzählmotor. Die Liebe von Regisseur Hayao Miyazaki zu Flugzeugen lebte in den Details von Bergbaustädten und dem Leben der Luftpiraten und gab der fiktiven Welt eine materielle Textur, die spätere Ghibli-Filme erbten. Während er eine klassische Geschichte von Begegnung und Abschied eines Jungen und eines Mädchens erzählt, machte seine Überlagerung der Trauer um eine untergegangene antike Zivilisation ihn zu einem der Prototypen des Ghibli-Abenteuerfilms.",
    "it": "Uscito nel 1986 come secondo lungometraggio dello Studio Ghibli, questo film d'avventura ha fatto del desiderio di volare il suo motore narrativo. L'amore del regista Hayao Miyazaki per gli aerei viveva nei dettagli delle città minerarie e della vita dei pirati del cielo, dando al mondo fittizio una consistenza materiale che i film Ghibli successivi hanno ereditato. Pur raccontando una storia classica di incontro e separazione tra un ragazzo e una ragazza, la sua sovrapposizione del lutto per un'antica civiltà caduta ne ha fatto uno dei prototipi del film d'avventura Ghibli."
+  },
+  "popularity": 10.273,
+  "rating": 7.97,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Joyn Plus",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Magenta TV",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video",
+     "Plex"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Joyn Plus",
+     "Netflix Standard with Ads",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TV 2 Play"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "TriArt Play"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home",
+     "Plex"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -4988,6 +34472,58 @@ window.ANIME_WORKS = [
    "pt": "Lançado em 1987 como a estreia em longa-metragem da GAINAX, este filme é conhecido porque um jovem grupo de criadores retratou o mundo do desenvolvimento espacial com pesquisa minuciosa. Sob a direção de Hiroyuki Yamaga, seus procedimentos de lançamento e sua ausência de gravidade transmitiram respeito pela engenharia espacial real e elevaram o padrão de realismo no anime de ficção científica. Além de seu desempenho comercial, é lembrado como um símbolo da mudança geracional entre criadores e uma ponte para as obras posteriores da GAINAX e o autorismo do anime dos anos 1990.",
    "de": "Dieser 1987 erschienene Film, GAINAX' Spielfilmdebüt, ist dafür bekannt, dass eine junge Gruppe von Schöpfern die Welt der Raumfahrtentwicklung mit gründlicher Recherche darstellte. Unter Regisseur Hiroyuki Yamaga vermittelten seine Startverfahren und Schwerelosigkeit Respekt vor realer Raumfahrttechnik und hoben den Realismusstandard im Science-Fiction-Anime. Abgesehen von seinem kommerziellen Erfolg gilt er als Symbol des Generationswechsels unter den Schöpfern und als Brücke zu späteren GAINAX-Werken und dem Anime-Autorismus der 1990er Jahre.",
    "it": "Uscito nel 1987 come debutto in lungometraggio di GAINAX, questo film è noto perché un giovane gruppo di creatori ha raffigurato il mondo dello sviluppo spaziale con una ricerca approfondita. Sotto il regista Hiroyuki Yamaga, le sue procedure di lancio e l'assenza di gravità hanno trasmesso rispetto per la vera ingegneria spaziale e hanno innalzato lo standard di realismo nell'anime di fantascienza. A parte la sua performance commerciale, è ricordato come un simbolo del cambio generazionale tra i creatori e un ponte verso le opere successive di GAINAX e l'autorialità dell'anime degli anni Novanta."
+  },
+  "popularity": 2.959,
+  "rating": 6.922,
+  "providers": {
+   "GB": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "IE": {
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "Toei Animation Channel  Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha"
+    ]
+   }
   }
  },
  {
@@ -5047,6 +34583,912 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Hayao Miyazaki e lançado em 1988, este filme retratou as maravilhas da natureza na altura dos olhos de uma criança no Japão rural da era Showa. Seu método de avançar a história por meio de pequenos eventos cotidianos, em vez de incidentes dramáticos, reafirmou a animação como um meio para as nuances dos sentimentos infantis. Lançado junto com o contrastante Túmulo dos Vagalumes, mostrou a amplitude do Studio Ghibli, e o design de Totoro se consolidou como um dos personagens mais representativos do Japão.",
    "de": "Dieser 1988 unter der Regie von Hayao Miyazaki erschienene Film stellte die Wunder der Natur auf Augenhöhe eines Kindes im ländlichen Japan der Showa-Zeit dar. Seine Methode, die Geschichte durch kleine Alltagsereignisse statt durch dramatische Vorfälle voranzutreiben, bestätigte die Animation als Medium für die Nuancen kindlicher Gefühle. Zusammen mit dem kontrastierenden Die letzten Glühwürmchen erschienen, zeigte er die Breite von Studio Ghibli, und Totoros Design setzte sich als eine der repräsentativsten Figuren Japans durch.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 1988, questo film ha raffigurato le meraviglie della natura all'altezza degli occhi di un bambino nel Giappone rurale dell'era Showa. Il suo metodo di far avanzare la storia attraverso piccoli eventi quotidiani anziché incidenti drammatici ha riaffermato l'animazione come mezzo per le sfumature dei sentimenti dei bambini. Uscito insieme al contrastante Una tomba per le lucciole, ha mostrato l'ampiezza dello Studio Ghibli, e il design di Totoro si è affermato come uno dei personaggi più rappresentativi del Giappone."
+  },
+  "popularity": 17.604,
+  "rating": 8.071,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Plex"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix",
+     "Lepsi TV"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "LaCinetek",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TV 2 Play"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "TriArt Play"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TriArt Play"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Catchplay"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home",
+     "Plex"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -5106,6 +35548,711 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Isao Takahata e lançado em 1988, este filme é um clássico do cinema antiguerra que retrata a vida de crianças em tempo de guerra com contenção observacional, em vez de sensacionalismo. Sua insistência em detalhes cotidianos realistas, apesar de ser animação, foi discutida como um questionamento da fronteira entre ficção desenhada e registro documental. Incluindo sua história como sessão dupla com Meu Amigo Totoro, mostrou desde cedo que a Ghibli era um estúdio que assumia tanto o entretenimento quanto os temas sociais.",
    "de": "Dieser 1988 unter der Regie von Isao Takahata erschienene Film ist ein Klassiker des Antikriegskinos, der das Leben von Kindern im Krieg mit beobachtender Zurückhaltung statt Sensationalismus darstellt. Sein Beharren auf lebensechten Alltagsdetails, obwohl es Animation ist, wurde als Infragestellung der Grenze zwischen gezeichneter Fiktion und dokumentarischem Bericht diskutiert. Einschließlich seiner Geschichte als Doppelfeature mit Mein Nachbar Totoro zeigte er von Anfang an, dass Ghibli ein Studio war, das sowohl Unterhaltung als auch gesellschaftliche Themen trug.",
    "it": "Diretto da Isao Takahata e uscito nel 1988, questo film è un classico del cinema contro la guerra che raffigura la vita dei bambini in tempo di guerra con una sobrietà osservativa anziché con sensazionalismo. La sua insistenza sul dettaglio quotidiano realistico, pur essendo animazione, è stata discussa come una messa in questione del confine tra finzione disegnata e documento. Inclusa la sua storia come doppio programma con Il mio vicino Totoro, ha mostrato fin dall'inizio che la Ghibli era uno studio che portava sia l'intrattenimento sia i temi sociali."
+  },
+  "popularity": 0.014,
+  "rating": 8.45,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -5165,6 +36312,447 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Katsuhiro Otomo e lançado em 1988, esta adaptação de seu próprio mangá redefiniu o padrão dos longas de animação japoneses por seu volume de desenho e pela densidade de seus cenários. Suas sequências da cidade em colapso e da motocicleta ainda são citadas como desafios técnicos que empurraram os limites da animação em celulóide. Seu papel em mostrar ao exterior o lado adulto da animação japonesa foi grande, e diz-se que continuou a influenciar a imagética posterior da ficção científica e do cyberpunk.",
    "de": "Dieser 1988 unter der Regie von Katsuhiro Otomo erschienene Film, eine Adaption seines eigenen Mangas, setzte durch sein Zeichnungsvolumen und seine Hintergrunddichte den Maßstab für japanische Animationsfilme neu. Seine Sequenzen der zusammenstürzenden Stadt und der Motorradfahrt werden noch immer als technische Herausforderungen zitiert, die die Grenzen der Cel-Animation erweiterten. Seine Rolle, die erwachsene Seite der japanischen Animation im Ausland bekannt zu machen, war groß, und er soll die spätere Science-Fiction- und Cyberpunk-Bildsprache weiterhin beeinflusst haben.",
    "it": "Diretto da Katsuhiro Otomo e uscito nel 1988, questo adattamento del suo stesso manga ha ridefinito lo standard dei lungometraggi d'animazione giapponesi per il suo volume di disegno e la densità dei suoi sfondi. Le sue sequenze della città in crollo e della corsa in moto sono ancora citate come sfide tecniche che hanno spinto i limiti dell'animazione su rodovetro. Il suo ruolo nel mostrare all'estero il lato adulto dell'animazione giapponese è stato grande, e si dice che abbia continuato a influenzare l'immaginario successivo della fantascienza e del cyberpunk."
+  },
+  "popularity": 13.286,
+  "rating": 7.939,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AT": {
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Sky Store"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Anime Digital Network Amazon Channel",
+     "Mangas Amazon Channel"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Reserva Imovision Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "blue TV",
+     "Sky"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DE": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "Sky Store",
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "Sky Store",
+     "Rakuten TV"
+    ]
+   },
+   "DK": {
+    "rent": [
+     "Blockbuster"
+    ],
+    "buy": [
+     "Blockbuster"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Movistar Plus+",
+     "Movistar Plus+ Ficción Total ",
+     "Animebox Channel Amazon Channel"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "FI": {
+    "rent": [
+     "Telia Play"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Animation Digital Network",
+     "Sooner",
+     "Molotov TV",
+     "Netflix Standard with Ads",
+     "SFR Play",
+     "Anime Digital Network Amazon Channel",
+     "Mangas Amazon Channel"
+    ],
+    "rent": [
+     "Sooner"
+    ],
+    "buy": [
+     "Sooner"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "TVING"
+    ],
+    "rent": [
+     "wavve"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "NI": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ]
+   },
+   "SE": {
+    "rent": [
+     "Blockbuster"
+    ],
+    "buy": [
+     "Blockbuster"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   }
   }
  },
  {
@@ -5224,6 +36812,992 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Hayao Miyazaki e lançado em 1989, este filme se tornou um ponto de virada nas histórias de amadurecimento da Ghibli ao retratar a independência de uma jovem bruxa por meio do trabalho e dos reveses, em vez de uma grande aventura. Sua cidade portuária de estilo europeu, que se diz ter sido construída a partir de referências a várias cidades reais, estabeleceu um método de arte de cenários para dar aos mundos fictícios uma sensação de vida. Ligar a imagem clássica de voar em uma vassoura a empregos e à vida cotidiana influenciou muito as obras posteriores sobre garotas que se tornam independentes.",
    "de": "Dieser 1989 unter der Regie von Hayao Miyazaki erschienene Film wurde zu einem Wendepunkt in Ghiblis Coming-of-Age-Geschichten, indem er die Unabhängigkeit einer jungen Hexe durch Arbeit und Rückschläge statt durch ein großes Abenteuer darstellte. Seine Hafenstadt im europäischen Stil, die aus Verweisen auf mehrere reale Städte gebaut worden sein soll, etablierte eine Hintergrundkunst-Methode, um fiktiven Welten ein bewohntes Gefühl zu geben. Die klassische Vorstellung, auf einem Besen zu fliegen, mit Berufen und Alltagsleben zu verbinden, beeinflusste spätere Werke über Mädchen, die unabhängig werden, stark.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 1989, questo film è diventato un punto di svolta nelle storie di formazione della Ghibli, raffigurando l'indipendenza di una giovane strega attraverso il lavoro e le battute d'arresto anziché una grande avventura. La sua città portuale in stile europeo, che si dice sia stata costruita a partire da riferimenti a diverse città reali, ha stabilito un metodo di arte degli sfondi per dare ai mondi fittizi una sensazione di vissuto. Collegare l'immagine classica del volo su una scopa a lavori e vita quotidiana ha influenzato molto le opere successive sulle ragazze che diventano indipendenti."
+  },
+  "popularity": 12.523,
+  "rating": 7.842,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Joyn Plus",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Magenta TV",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix",
+     "Lepsi TV"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Joyn Plus",
+     "Netflix Standard with Ads",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TV 2 Play"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -5283,6 +37857,953 @@ window.ANIME_WORKS = [
    "pt": "Lançado em 1992, este é o filme de aventura para adultos em que o amor do diretor Hayao Miyazaki por aeronaves e pela Itália aparece com mais força. Ambientado no Adriático entre as guerras, sua representação da vida cotidiana de um caçador de recompensas sob a sombra da guerra, com leveza e melancolia ao mesmo tempo, ocupa um lugar distinto entre as obras da Ghibli. Sua estrutura, que celebra plenamente a alegria de voar enquanto coloca atrás dela uma era inquietante, pode ser lida como uma forma de retratar um ponto de virada histórico dentro do cinema de entretenimento.",
    "de": "Dieser 1992 erschienene Film ist der Abenteuerfilm für Erwachsene, in dem die Liebe von Regisseur Hayao Miyazaki zu Flugzeugen und Italien am stärksten zum Ausdruck kommt. An der Adria der Zwischenkriegszeit angesiedelt, nimmt seine Darstellung des Alltags eines Kopfgeldjägers im Schatten des Krieges, mit Leichtigkeit und Melancholie zugleich, einen eigenen Platz unter den Ghibli-Werken ein. Seine Struktur, die die Freude am Fliegen gründlich feiert und zugleich eine unruhige Ära dahinter platziert, lässt sich als Methode lesen, einen historischen Wendepunkt im Unterhaltungskino darzustellen.",
    "it": "Uscito nel 1992, questo è il film d'avventura per adulti in cui l'amore del regista Hayao Miyazaki per gli aerei e l'Italia appare più fortemente. Ambientato sull'Adriatico tra le due guerre, la sua rappresentazione della vita quotidiana di un cacciatore di taglie sotto l'ombra della guerra, con leggerezza e malinconia insieme, occupa un posto distintivo tra le opere Ghibli. La sua struttura, che celebra a fondo la gioia di volare ponendo dietro di essa un'epoca inquieta, può essere letta come un modo di raffigurare un punto di svolta storico all'interno del cinema d'intrattenimento."
+  },
+  "popularity": 8.432,
+  "rating": 7.789,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "LaCinetek",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TV 2 Play"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "TriArt Play"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -5342,6 +38863,869 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Isao Takahata e lançado em 1994, este filme retratou os tanuki que perdem suas colinas para o desenvolvimento por meio de uma mistura de narração folclórica e observação de tipo documental. Sua tentativa de reposicionar a transformação dos tanuki dentro do folclore japonês abriu uma forma de tratar questões ambientais com riso e tristeza, em vez de sermões. Incluindo suas imagens em live-action inseridas e seu aspecto como registro de sua época, é valorizado como um experimento que ampliou os limites formais da animação.",
    "de": "Dieser 1994 unter der Regie von Isao Takahata erschienene Film stellte Tanuki, die ihre Hügel an die Erschließung verlieren, durch eine Mischung aus volkstümlicher Erzählung und dokumentarisch anmutender Beobachtung dar. Sein Versuch, die Verwandlung der Tanuki im japanischen Volksgut neu zu verorten, eröffnete eine Art, Umweltprobleme mit Lachen und Traurigkeit statt mit Predigten zu behandeln. Einschließlich seines eingefügten Realfilmmaterials und seines Aspekts als Zeitzeugnis wird er als Experiment geschätzt, das die formalen Grenzen der Animation erweiterte.",
    "it": "Diretto da Isao Takahata e uscito nel 1994, questo film ha raffigurato i tanuki che perdono le loro colline a causa dello sviluppo attraverso una miscela di narrazione folklorica e osservazione di tipo documentaristico. Il suo tentativo di ricollocare la trasformazione dei tanuki nel folklore giapponese ha aperto un modo di trattare le questioni ambientali con risate e tristezza anziché con prediche. Incluse le sue immagini dal vivo inserite e il suo aspetto come testimonianza della sua epoca, è apprezzato come un esperimento che ha ampliato i confini formali dell'animazione."
+  },
+  "popularity": 4.504,
+  "rating": 7.179,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Joyn Plus",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "YouTube",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Joyn Plus",
+     "Netflix Standard with Ads",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TV 2 Play"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "TriArt Play"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -5401,6 +39785,862 @@ window.ANIME_WORKS = [
    "pt": "Lançado em 1995 como o longa-metragem de Yoshifumi Kondo, este filme juvenil sobrepôs um anseio por ler e escrever livros a um tênue romance adolescente. Sua atenção cuidadosa à paisagem cotidiana e às ansiedades sobre o futuro representa a linhagem realista da Ghibli, que não depende de grandes incidentes. Sua estrutura, em que uma versão adaptada de Take Me Home, Country Roads se torna o núcleo da história, também é interessante por fazer do próprio ato de traduzir música existente para um contexto juvenil japonês o seu tema.",
    "de": "Dieser 1995 erschienene Jugendfilm, Yoshifumi Kondos Spielfilm, legte eine Sehnsucht nach dem Lesen und Schreiben von Büchern über eine zarte jugendliche Romanze. Seine sorgfältige Aufmerksamkeit für Alltagslandschaft und Zukunftsängste repräsentiert Ghiblis realistische Linie, die nicht auf große Vorfälle angewiesen ist. Seine Struktur, in der eine adaptierte Version von Take Me Home, Country Roads zum Kern der Geschichte wird, ist auch deshalb interessant, weil sie den Akt der Übersetzung vorhandener Musik in einen japanischen Jugendkontext selbst zum Thema macht.",
    "it": "Uscito nel 1995 come lungometraggio di Yoshifumi Kondo, questo film giovanile ha sovrapposto un desiderio di leggere e scrivere libri a un tenue romance adolescenziale. La sua attenta cura per il paesaggio quotidiano e le ansie sul futuro rappresenta la linea realistica della Ghibli, che non dipende da grandi incidenti. La sua struttura, in cui una versione adattata di Take Me Home, Country Roads diventa il nucleo della storia, è anche interessante per aver reso suo tema l'atto stesso di tradurre musica esistente in un contesto giovanile giapponese."
+  },
+  "popularity": 6.858,
+  "rating": 7.937,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Joyn Plus",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "YouTube",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "YouTube",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Joyn Plus",
+     "Netflix Standard with Ads",
+     "ProSieben Fun Amazon Channel",
+     "Seven Entertainment Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD"
+    ],
+    "buy": [
+     "Orange VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TV 2 Play"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "TriArt Play"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -5460,6 +40700,654 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Mamoru Oshii e lançado em 1995, este filme foi um ponto de virada que apresentou uma ficção científica filosófica sobre a fronteira entre corpo e consciência no momento em que a animação em celulóide e a tecnologia digital se fundiam. Sua cidade decadente modelada em Hong Kong e seu acúmulo de diálogos inorgânicos estabeleceram o método de Oshii de trazer o trabalho de câmera realista para o anime. Por meio de sua reputação no exterior, estabeleceu em todo o mundo o lado intelectual e adulto do anime japonês e foi amplamente referenciado por obras cyberpunk posteriores no cinema e na animação.",
    "de": "Dieser 1995 unter der Regie von Mamoru Oshii erschienene Film war ein Wendepunkt, der philosophische Science-Fiction über die Grenze zwischen Körper und Bewusstsein in dem Moment präsentierte, als Cel-Animation und digitale Technik verschmolzen. Seine nach Hongkong modellierte verfallende Stadt und seine Anhäufung anorganischer Dialoge etablierten Oshiis Methode, realistische Kameraführung in den Anime zu bringen. Durch seinen Ruf im Ausland etablierte er die intellektuelle, erwachsene Seite des japanischen Anime weltweit und wurde von späteren Cyberpunk-Werken in Film und Animation breit zitiert.",
    "it": "Diretto da Mamoru Oshii e uscito nel 1995, questo film è stato un punto di svolta che ha presentato una fantascienza filosofica sul confine tra corpo e coscienza nel momento in cui l'animazione su rodovetro e la tecnologia digitale si fondevano. La sua città decadente modellata su Hong Kong e il suo accumulo di dialoghi inorganici hanno stabilito il metodo di Oshii di portare il lavoro di camera realistico nell'anime. Attraverso la sua reputazione all'estero ha stabilito in tutto il mondo il lato intellettuale e adulto dell'anime giapponese ed è stato ampiamente citato dalle opere cyberpunk successive nel cinema e nell'animazione."
+  },
+  "popularity": 10.315,
+  "rating": 7.93,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "MovistarTV"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AT": {
+    "rent": [
+     "Amazon Video",
+     "Rakuten TV",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Rakuten TV",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Stan",
+     "Lionsgate+ Amazon Channel"
+    ],
+    "rent": [
+     "JustWatch TV Store",
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Lionsgate+ Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "BG": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BO": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Reserva Imovision Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BY": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CA": {
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "blue TV",
+     "Sky"
+    ],
+    "rent": [
+     "blue TV",
+     "Apple TV Store",
+     "Rakuten TV"
+    ],
+    "buy": [
+     "blue TV",
+     "Apple TV Store",
+     "Rakuten TV"
+    ]
+   },
+   "CL": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CO": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CR": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Cinobo"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DE": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Rakuten TV",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Rakuten TV",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "MovistarTV"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ES": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime",
+     "Amazon Video"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Sooner",
+     "Molotov TV",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Lionsgate+ Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Rakuten TV",
+     "Canal VOD",
+     "Amazon Video",
+     "Pathé Home",
+     "VIVA by videofutur",
+     "Premiere Max"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Rakuten TV",
+     "Canal VOD",
+     "Amazon Video",
+     "Pathé Home",
+     "VIVA by videofutur",
+     "Premiere Max"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "BFI Player",
+     "BFI Player Amazon Channel",
+     "BFI Player Apple TV Channel",
+     "Lionsgate+ Amazon Channel",
+     "Fifty cent Action Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store",
+     "YouTube"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "BFI Player Amazon Channel",
+     "Lionsgate+ Amazon Channel",
+     "Fifty cent Action Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Cinobo"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GT": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HU": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel",
+     "BFI Player Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "wavve",
+     "Watcha",
+     "TVING"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "LT": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LU": {
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ]
+   },
+   "LV": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Howdy Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NI": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "rent": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "NO": {
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime",
+     "TV 2 Play"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime",
+     "TV 2 Play"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "rent": [
+     "Neon TV",
+     "Apple TV Store",
+     "JustWatch TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PE": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "CANAL+",
+     "CDA Premium",
+     "Lionsgate+ Amazon Channel",
+     "Cinobo"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Premiery Canal+",
+     "Rakuten TV",
+     "Pilot WP"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Rakuten TV",
+     "Pilot WP"
+    ]
+   },
+   "PT": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PY": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "SF Anytime",
+     "Amazon Video"
+    ]
+   },
+   "SI": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SK": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TR": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UA": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "MovieSphere+ Amazon Channel",
+     "Howdy Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "VE": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   }
   }
  },
  {
@@ -5519,6 +41407,1010 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Hayao Miyazaki e lançado em 1997, este filme se tornou um sucesso recordista ao se recusar a reduzir o conflito entre natureza e humanidade a um simples esquema de bem e mal, retratando a violência e a lógica de ambos os lados. Sua introdução parcial de CG inicial dentro da animação desenhada à mão marca um momento de transição na tecnologia de produção da Ghibli. Sua visão da floresta como uma presença mítica ressoou com a crescente preocupação ambiental e mostrou que o anime podia provocar um debate nacional sobre um tema social.",
    "de": "Dieser 1997 unter der Regie von Hayao Miyazaki erschienene Film wurde zu einem Rekordhit, indem er sich weigerte, den Konflikt zwischen Natur und Menschheit auf ein einfaches Schema von Gut und Böse zu reduzieren, und die Gewalt und Logik beider Seiten darstellte. Seine teilweise Einführung früher CG innerhalb handgezeichneter Animation markiert einen Übergangsmoment in Ghiblis Produktionstechnik. Seine Sicht des Waldes als mythische Präsenz resonierte mit wachsender Umweltbesorgnis und zeigte, dass Anime eine nationale Diskussion über ein gesellschaftliches Thema auslösen konnte.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 1997, questo film è diventato un successo da record rifiutandosi di ridurre il conflitto tra natura e umanità a un semplice schema di bene e male, raffigurando la violenza e la logica di entrambe le parti. La sua parziale introduzione della prima CG all'interno dell'animazione disegnata a mano segna un momento di transizione nella tecnologia di produzione della Ghibli. La sua visione della foresta come presenza mitica ha risuonato con la crescente preoccupazione ambientale e ha mostrato che l'anime poteva suscitare un dibattito nazionale su un tema sociale."
+  },
+  "popularity": 20.733,
+  "rating": 8.323,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Magenta TV",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Sooner",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sooner",
+     "Amazon Video"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Go3"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "LaCinetek",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Go3"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Sooner"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sooner"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Go3"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TV 2 Play"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TriArt Play"
+    ],
+    "buy": [
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -5579,6 +42471,1020 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Hayao Miyazaki e lançado em 2001, este filme reuniu divindades japonesas e motivos folclóricos no local de trabalho de uma casa de banhos, retratando o crescimento de uma garota por meio do trabalho e da recuperação de seu nome. Seu Oscar de melhor filme de animação simbolizou a chegada de uma era em que os filmes de animação japoneses eram honrados no centro dos prêmios mundiais de cinema. Ao quebrar os recordes de bilheteria da Ghibli, seu sucesso é lembrado como um ponto de virada que elevou o status cultural da animação, há muito propensa a ser descartada como entretenimento infantil.",
    "de": "Dieser 2001 unter der Regie von Hayao Miyazaki erschienene Film versammelte japanische Gottheiten und folkloristische Motive am Arbeitsplatz eines Badehauses und stellte das Wachstum eines Mädchens durch Arbeit und die Wiedererlangung ihres Namens dar. Sein Oscar für den besten Animationsfilm symbolisierte die Ankunft einer Ära, in der japanische Animationsfilme im Zentrum der weltweiten Filmpreise geehrt wurden. Indem er Ghiblis Kassenrekorde brach, gilt sein Erfolg als Wendepunkt, der den kulturellen Status der Animation hob, die lange dazu neigte, als Kinderunterhaltung abgetan zu werden.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 2001, questo film ha riunito divinità giapponesi e motivi folkloristici nel luogo di lavoro di uno stabilimento termale, raffigurando la crescita di una ragazza attraverso il lavoro e il recupero del suo nome. Il suo Oscar per il miglior film d'animazione ha simboleggiato l'arrivo di un'epoca in cui i film d'animazione giapponesi venivano onorati al centro dei premi cinematografici mondiali. Infrangendo i record al botteghino della Ghibli, il suo successo è ricordato come un punto di svolta che ha elevato lo status culturale dell'animazione, a lungo incline a essere liquidata come intrattenimento per bambini."
+  },
+  "popularity": 46.918,
+  "rating": 8.536,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Magenta TV",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video",
+     "Plex"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix",
+     "Lepsi TV"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Kids",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Go3"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "LaCinetek",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "SF Anytime",
+     "TV 2 Play"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "TriArt Play"
+    ],
+    "rent": [
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home",
+     "Plex"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -5639,6 +43545,268 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Mamoru Hosoda e lançado em 2006, este longa-metragem reconstruiu o clássico romance de ficção científica de Yasutaka Tsutsui em torno da vida cotidiana de uma garota moderna do ensino médio e da sensação do tempo de verão. Embora retrate um dia repetido em um ritmo leve, equilibrou o entretenimento do salto temporal com o tema de que as escolhas acumuladas mudam uma vida. Dentro de uma linhagem de produção que leva da Madhouse ao Studio Chizu, seu sucesso estabeleceu a marca autoral de Hosoda e abriu uma linha de ficção científica juvenil quase original.",
    "de": "Dieser 2006 unter der Regie von Mamoru Hosoda erschienene Spielfilm baute Yasutaka Tsutsuis klassischen Science-Fiction-Roman um den Alltag eines modernen Oberschulmädchens und das Gefühl der Sommerzeit neu auf. Während er einen wiederholten Tag in leichtem Tempo darstellt, balancierte er die Unterhaltung des Zeitsprungs mit dem Thema, dass angesammelte Entscheidungen ein Leben verändern. Innerhalb einer Produktionslinie, die von Madhouse zu Studio Chizu führt, etablierte sein Erfolg Hosodas Autorenmarke und eröffnete eine Linie nahezu originaler Jugend-Science-Fiction.",
    "it": "Diretto da Mamoru Hosoda e uscito nel 2006, questo lungometraggio ha ricostruito il classico romanzo di fantascienza di Yasutaka Tsutsui attorno alla vita quotidiana di una moderna liceale e alla sensazione del tempo estivo. Pur raffigurando una giornata ripetuta a un ritmo leggero, ha bilanciato l'intrattenimento del salto temporale con il tema che le scelte accumulate cambiano una vita. All'interno di una linea di produzione che porta da Madhouse a Studio Chizu, il suo successo ha stabilito il marchio autoriale di Hosoda e ha aperto una linea di fantascienza giovanile quasi originale."
+  },
+  "popularity": 5.613,
+  "rating": 7.772,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Aniverse Amazon Channel",
+     "RTL+",
+     "RTL+ Max Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "CA": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Aniverse Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Videoload"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Canal VOD",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Canal VOD",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "HK": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "wavve",
+     "Watcha",
+     "TVING"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "rent": [
+     "Neon TV",
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "TW": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   }
   }
  },
  {
@@ -5698,6 +43866,737 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Satoshi Kon e lançado em 2006, este filme é uma culminação de sua técnica de montagem para cruzar a fronteira entre sonho e realidade sem quebrar a continuidade visual. Seu método de tratar sonhos aninhados por meio de conexões visuais do tipo match cut foi muito elogiado como uma gramática de montagem própria da animação. Embora adapte um romance de Yasutaka Tsutsui, incorporou o amor pelo próprio cinema como tema, ocupando um lugar autorreferencial na filmografia de Kon.",
    "de": "Dieser 2006 unter der Regie von Satoshi Kon erschienene Film ist eine Vollendung seiner Schnitttechnik, die Grenze zwischen Traum und Wirklichkeit zu überschreiten, ohne die visuelle Kontinuität zu brechen. Seine Methode, verschachtelte Träume durch match-cut-artige visuelle Verbindungen zu behandeln, wurde als eine der Animation eigene Schnittgrammatik hoch gelobt. Obwohl er einen Roman von Yasutaka Tsutsui adaptiert, nahm er die Liebe zum Kino selbst als Thema auf und nimmt einen selbstreferenziellen Platz in Kons Filmografie ein.",
    "it": "Diretto da Satoshi Kon e uscito nel 2006, questo film è un culmine della sua tecnica di montaggio per attraversare il confine tra sogno e realtà senza rompere la continuità visiva. Il suo metodo di trattare i sogni annidati attraverso connessioni visive simili al match cut è stato molto elogiato come una grammatica di montaggio propria dell'animazione. Pur adattando un romanzo di Yasutaka Tsutsui, ha incorporato l'amore per il cinema stesso come tema, occupando un posto autoreferenziale nella filmografia di Kon."
+  },
+  "popularity": 7.778,
+  "rating": 7.81,
+  "providers": {
+   "AE": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AR": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "AT": {
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "AU": {
+    "rent": [
+     "JustWatch TV Store",
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ]
+   },
+   "BE": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BG": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BO": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BY": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BZ": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CA": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "CH": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CL": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CO": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "CV": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CY": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "DE": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ]
+   },
+   "DK": {
+    "rent": [
+     "Viaplay",
+     "Apple TV Store",
+     "SF Anytime",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Viaplay",
+     "Apple TV Store",
+     "SF Anytime",
+     "Amazon Video"
+    ]
+   },
+   "EC": {
+    "rent": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "EG": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ES": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "FI": {
+    "rent": [
+     "Apple TV Store",
+     "SF Anytime",
+     "Telia Play",
+     "Viaplay",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "SF Anytime",
+     "Viaplay",
+     "Amazon Video"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "rent": [
+     "Apple TV Store",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max"
+    ]
+   },
+   "GB": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store",
+     "YouTube"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GR": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "GT": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HR": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "HU": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "IE": {
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "IL": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IN": {
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "IS": {
+    "rent": [
+     "Viaplay",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Viaplay",
+     "Amazon Video"
+    ]
+   },
+   "IT": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "KR": {
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "LT": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "LU": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "LV": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MU": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Howdy Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "MZ": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NI": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "NO": {
+    "rent": [
+     "Viaplay",
+     "Apple TV Store",
+     "SF Anytime",
+     "TV 2 Play",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Viaplay",
+     "Apple TV Store",
+     "SF Anytime",
+     "TV 2 Play",
+     "Amazon Video"
+    ]
+   },
+   "NZ": {
+    "rent": [
+     "Apple TV Store",
+     "JustWatch TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PE": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PL": {
+    "rent": [
+     "Apple TV Store",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "PT": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube",
+     "Amazon Video"
+    ]
+   },
+   "PY": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "RO": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Kinopoisk"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SA": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SE": {
+    "rent": [
+     "Apple TV Store",
+     "Viaplay",
+     "SF Anytime",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Viaplay",
+     "SF Anytime",
+     "Amazon Video"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "SI": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SK": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TR": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UA": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UG": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Sony Pictures Core Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "VE": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ZA": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   }
   }
  },
  {
@@ -5758,6 +44657,783 @@ window.ANIME_WORKS = [
    "pt": "Lançado em 2007 como o primeiro dos filmes Rebuild da khara, esta obra traduziu a série televisiva dos anos 1990 para uma linguagem visual moderna por meio de desenho e tecnologia digital renovados. Sob diretores que incluem Hideaki Anno, suas batalhas foram redesenhadas por uma fusão de 3DCG e desenho à mão, atualizando a gramática visual da série. Seu método de reconstrução, voltado tanto para os fãs existentes quanto para novos públicos, influenciou abordagens posteriores para reiniciar franquias de longa duração.",
    "de": "Dieser 2007 als erster von kharas Rebuild-Filmen erschienene Film übersetzte die Fernsehserie der 1990er Jahre durch erneuerte Zeichnung und digitale Technik in eine moderne Bildsprache. Unter Regisseuren wie Hideaki Anno wurden seine Kämpfe durch eine Verschmelzung von 3DCG und Handzeichnung neu gestaltet und die visuelle Grammatik der Serie aktualisiert. Seine Rekonstruktionsmethode, die sich sowohl an bestehende Fans als auch an neue Zuschauer richtete, beeinflusste spätere Ansätze zum Neustart langlebiger Franchises.",
    "it": "Uscito nel 2007 come il primo dei film Rebuild di khara, quest'opera ha tradotto la serie televisiva degli anni Novanta in un linguaggio visivo moderno attraverso un disegno e una tecnologia digitale rinnovati. Sotto registi tra cui Hideaki Anno, le sue battaglie sono state riprogettate attraverso una fusione di 3DCG e disegno a mano, aggiornando la grammatica visiva della serie. Il suo metodo di ricostruzione, rivolto sia ai fan esistenti sia ai nuovi pubblici, ha influenzato gli approcci successivi al riavvio di franchise di lunga durata."
+  },
+  "popularity": 6.869,
+  "rating": 7.593,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Animebox Channel Amazon Channel"
+    ],
+    "rent": [
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Rakuten TV"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Sky Store"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Sky Store"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "U-NEXT",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ],
+    "buy": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -5817,6 +45493,245 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Makoto Shinkai e lançado em 2007, esta obra de curtas-metragens ligados estabeleceu sua autoria — retratar a distância e os desencontros por meio da beleza da paisagem — enquanto ele passava de uma produção quase individual para os longas comerciais. Sua precisa arte de cenários e luz, baseada em referências fotográficas, chamou a atenção como um método para criadores individuais na era da produção digital. Ao construir sua história em torno do e-mail de celular, a ferramenta de comunicação de seu tempo, registra a sensação de uma época em que a tecnologia não podia fechar completamente a distância emocional.",
    "de": "Dieser 2007 unter der Regie von Makoto Shinkai erschienene, verbundene Kurzfilm etablierte seine Autorschaft – Distanz und verpasste Begegnungen durch schöne Landschaft darzustellen –, während er von einer nahezu individuellen Produktion zu kommerziellen Spielfilmen überging. Seine präzise, auf fotografischen Vorlagen basierende Hintergrundkunst und sein Licht erregten Aufmerksamkeit als Methode für einzelne Schöpfer im Zeitalter der digitalen Produktion. Indem er seine Geschichte um Handy-Mail, das Kommunikationsmittel seiner Zeit, aufbaut, zeichnet er das Gefühl einer Zeit auf, in der Technologie emotionale Distanz nicht vollständig schließen konnte.",
    "it": "Diretto da Makoto Shinkai e uscito nel 2007, questa opera di cortometraggi collegati ha stabilito la sua autorialità — raffigurare la distanza e gli incontri mancati attraverso la bellezza del paesaggio — mentre passava da una produzione quasi individuale ai lungometraggi commerciali. La sua precisa arte degli sfondi e della luce, basata su riferimenti fotografici, ha attirato l'attenzione come metodo per i creatori individuali nell'era della produzione digitale. Costruendo la sua storia attorno alla posta del cellulare, lo strumento di comunicazione del suo tempo, registra la sensazione di un'epoca in cui la tecnologia non poteva colmare del tutto la distanza emotiva."
+  },
+  "popularity": 6.032,
+  "rating": 7.309,
+  "providers": {
+   "AT": {
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube"
+    ]
+   },
+   "CA": {
+    "rent": [
+     "Apple TV Store",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube"
+    ]
+   },
+   "CH": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DE": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "maxdome Store",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "maxdome Store"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Molotov TV",
+     "SFR Play",
+     "France TV Amazon Channel"
+    ],
+    "rent": [
+     "VIVA by videofutur",
+     "Premiere Max"
+    ],
+    "buy": [
+     "VIVA by videofutur",
+     "Premiere Max"
+    ]
+   },
+   "GB": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "HK": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "rent": [
+     "Apple TV Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "FOD Channel Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "U-NEXT",
+     "Amazon Video",
+     "Apple TV Store",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "wavve",
+     "Watcha"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Kinopoisk"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Mewatch"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TW": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UA": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
   }
  },
  {
@@ -5875,6 +45790,271 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Mamoru Hosoda e lançado em 2009, este filme da Madhouse retratou as relações de uma família extensa em paralelo com um espaço virtual em rede, apresentando uma imagem da família na sociedade da internet. O design branco e plano de seu mundo virtual OZ foi uma visualização distintiva do espaço on-line do tipo plataforma da época. Sua estrutura, que conecta uma antiga forma de comunidade — a família extensa rural — a redes de ponta, foi acolhida por sua visão afirmativa da tecnologia e da comunidade.",
    "de": "Dieser 2009 unter der Regie von Mamoru Hosoda erschienene Madhouse-Film stellte die Beziehungen einer Großfamilie parallel zu einem virtuellen Netzwerkraum dar und präsentierte ein Bild der Familie in der Internetgesellschaft. Das weiße, flache Design seiner virtuellen Welt OZ war eine charakteristische Visualisierung des plattformartigen Online-Raums der Zeit. Seine Struktur, die eine alte Gemeinschaftsform – die ländliche Großfamilie – mit modernsten Netzwerken verbindet, wurde für ihre bejahende Sicht auf Technologie und Gemeinschaft begrüßt.",
    "it": "Diretto da Mamoru Hosoda e uscito nel 2009, questo film di Madhouse ha raffigurato le relazioni di una famiglia allargata in parallelo con uno spazio virtuale in rete, presentando un'immagine della famiglia nella società di internet. Il design bianco e piatto del suo mondo virtuale OZ era una visualizzazione distintiva dello spazio online di tipo piattaforma dell'epoca. La sua struttura, che collega un'antica forma di comunità — la famiglia allargata rurale — a reti all'avanguardia, è stata accolta per la sua visione affermativa della tecnologia e della comunità."
+  },
+  "popularity": 4.725,
+  "rating": 7.464,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Aniverse Amazon Channel",
+     "RTL+",
+     "RTL+ Max Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "CA": {
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo"
+    ]
+   },
+   "CH": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Aniverse Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Videoload"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Canal VOD",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Canal VOD",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "HK": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Amazon Video"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "wavve",
+     "Watcha",
+     "TVING"
+    ],
+    "rent": [
+     "wavve"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Filmelier Plus Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "rent": [
+     "Neon TV",
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko"
+    ],
+    "rent": [
+     "Okko"
+    ],
+    "buy": [
+     "Okko"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TW": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
   }
  },
  {
@@ -5934,6 +46114,146 @@ window.ANIME_WORKS = [
    "pt": "Lançado em 2013 como uma sequência da SHAFT para a série televisiva, este filme rompeu deliberadamente a estrutura circular da história e fez da própria natureza do filme-sequência um tema. Sob o diretor Yukihiro Miyamoto, ampliou o mundo artístico da versão televisiva enquanto reescrevia as regras de seu mundo em torno de um novo personagem, trazendo para dentro da obra a relação entre a expectativa dos fãs e a traição. Como um caso de um filme de anime noturno que alcançou grandes resultados de bilheteria, mostrou a maturidade do media mix entre televisão e cinema.",
    "de": "Dieser 2013 als SHAFT-Fortsetzung der Fernsehserie erschienene Film brach die kreisförmige Struktur der Geschichte bewusst und machte das Wesen des Fortsetzungsfilms selbst zum Thema. Unter Regisseur Yukihiro Miyamoto erweiterte er die Kunstwelt der Fernsehversion und schrieb zugleich die Regeln seiner Welt um eine neue Figur herum um, wodurch er das Verhältnis von Fan-Erwartung und Verrat in das Werk hineinholte. Als Fall eines Late-Night-Anime-Films mit großen Kassenerfolgen zeigte er die Reife des Media Mix aus Fernsehen und Kino.",
    "it": "Uscito nel 2013 come sequel di SHAFT alla serie televisiva, questo film ha deliberatamente rotto la struttura circolare della storia e ha reso la natura stessa del film sequel un tema. Sotto il regista Yukihiro Miyamoto, ha ampliato il mondo artistico della versione televisiva riscrivendo al contempo le regole del suo mondo attorno a un nuovo personaggio, portando all'interno dell'opera il rapporto tra aspettativa dei fan e tradimento. Come caso di un film di anime notturno che ha ottenuto grandi risultati al botteghino, ha mostrato la maturità del media mix tra televisione e cinema."
+  },
+  "popularity": 3.58,
+  "rating": 7.776,
+  "providers": {
+   "AT": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "rent": [
+     "YouTube",
+     "Fetch TV"
+    ],
+    "buy": [
+     "YouTube",
+     "Fetch TV"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "CA": {
+    "rent": [
+     "Apple TV Store",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube"
+    ]
+   },
+   "CH": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "maxdome Store",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "maxdome Store"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Animebox Channel Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Animation Digital Network",
+     "Anime Digital Network Amazon Channel"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "Amazon Prime Video with Ads",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Catchplay"
+    ],
+    "rent": [
+     "Catchplay"
+    ]
+   },
+   "US": {
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "Fandango At Home"
+    ]
+   }
   }
  },
  {
@@ -5994,6 +46314,312 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Sunao Katabuchi e lançado em 2016, este filme retratou a vida cotidiana na Hiroshima e em Kure em tempo de guerra por meio de extensa pesquisa histórica e um toque suave desenhado à mão. A difusão do apoio por financiamento coletivo à sua produção atraiu atenção e mostrou que o apoio direto do público podia influenciar como o anime teatral é feito. Seu método de acumular a perda da vida cotidiana através do ponto de vista de sua protagonista se junta a uma linhagem de filmes japoneses que retratam a guerra como a ruptura da vida diária, e não como grandes eventos.",
    "de": "Dieser 2016 unter der Regie von Sunao Katabuchi erschienene Film stellte das Alltagsleben im kriegszeitlichen Hiroshima und Kure durch umfangreiche historische Recherche und einen weichen, handgezeichneten Strich dar. Die Ausbreitung der Crowdfunding-Unterstützung für seine Produktion erregte Aufmerksamkeit und zeigte, dass direkte Publikumsunterstützung beeinflussen kann, wie Kino-Anime gemacht wird. Seine Methode, den Verlust des Alltags durch den Blickwinkel seiner Protagonistin anzuhäufen, reiht sich in eine Linie japanischer Filme ein, die Krieg als Bruch des täglichen Lebens statt als große Ereignisse darstellen.",
    "it": "Diretto da Sunao Katabuchi e uscito nel 2016, questo film ha raffigurato la vita quotidiana nella Hiroshima e nella Kure in tempo di guerra attraverso un'ampia ricerca storica e un tocco morbido disegnato a mano. La diffusione del sostegno tramite crowdfunding alla sua produzione ha attirato l'attenzione e ha mostrato che il sostegno diretto del pubblico poteva influenzare il modo in cui viene realizzato l'anime teatrale. Il suo metodo di accumulare la perdita della vita quotidiana attraverso il punto di vista della sua protagonista si unisce a una linea di film giapponesi che raffigurano la guerra come la rottura della vita quotidiana anziché come grandi eventi."
+  },
+  "popularity": 3.307,
+  "rating": 7.939,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "YouTube",
+     "Fetch TV",
+     "Beamafilm"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube",
+     "Fetch TV"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Crave",
+     "Amazon Prime Video with Ads",
+     "Crave Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "blue TV"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "VIVA by videofutur",
+     "Premiere Max"
+    ],
+    "buy": [
+     "VIVA by videofutur",
+     "Premiere Max"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Catchplay"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Nihon Eiga Net Amazon Channel",
+     "Premier TV Pack Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Watcha",
+     "TVING"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "LU": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Beamafilm"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Premiery Canal+"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   }
   }
  },
  {
@@ -6053,6 +46679,502 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Makoto Shinkai e lançado em 2016, este filme combinou a troca de corpos e o deslocamento temporal para retratar a distância entre uma cidade rural e Tóquio como uma história adolescente, tornando-se um fenômeno social. A paisagem precisa da CoMix Wave Films e sua sincronização com a música pop teriam mostrado um novo padrão para a música no cinema de animação. Sua penetração em um público amplo que as obras anteriores de Shinkai não haviam alcançado provou que o cinema de animação autoral podia se tornar um sucesso nacional, em um ponto de virada.",
    "de": "Dieser 2016 unter der Regie von Makoto Shinkai erschienene Film kombinierte Körpertausch und Zeitverschiebung, um die Distanz zwischen einer ländlichen Stadt und Tokio als Jugendgeschichte darzustellen, und wurde zu einem gesellschaftlichen Phänomen. Die präzise Landschaft von CoMix Wave Films und ihre Synchronisation mit Popmusik sollen ein neues Muster für Musik im Animationsfilm gezeigt haben. Sein Eindringen in ein breites Publikum, das Shinkais frühere Werke nicht erreicht hatten, bewies, dass autorengetriebener Animationsfilm zu einem nationalen Hit werden konnte – ein Wendepunkt.",
    "it": "Diretto da Makoto Shinkai e uscito nel 2016, questo film ha combinato lo scambio di corpi e lo spostamento temporale per raffigurare la distanza tra una città rurale e Tokyo come una storia adolescenziale, diventando un fenomeno sociale. Il preciso paesaggio di CoMix Wave Films e la sua sincronizzazione con la musica pop avrebbero mostrato un nuovo modello per la musica nel cinema d'animazione. La sua penetrazione in un pubblico ampio che le opere precedenti di Shinkai non avevano raggiunto ha dimostrato che il cinema d'animazione d'autore poteva diventare un successo nazionale, in un punto di svolta."
+  },
+  "popularity": 29.703,
+  "rating": 8.491,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "MovistarTV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "JustWatch TV Plus",
+     "Crunchyroll",
+     "Arthouse CNMA Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Magenta TV",
+     "Rakuten TV",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "JustWatch TV Store",
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Sooner",
+     "CineMember"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Sooner",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Sooner",
+     "Amazon Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BZ": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CA": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "MovistarTV",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Crunchyroll",
+     "JustWatch TV Plus",
+     "ArthouseCNMA",
+     "Arthouse CNMA Amazon Channel",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "rent": [
+     "Viaplay",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "MovistarTV"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Kirjastokino"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Blockbuster",
+     "SF Anytime",
+     "Kirjastokino",
+     "Elisa Viihde",
+     "Telia Play"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Blockbuster",
+     "SF Anytime",
+     "Elisa Viihde"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Canal VOD",
+     "Sooner",
+     "Pathé Home",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Canal VOD",
+     "Sooner",
+     "Pathé Home",
+     "VIVA by videofutur",
+     "Premiere Max",
+     "ARTE VOD"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "Sky Store",
+     "YouTube"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Rakuten TV"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "U-NEXT",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "wavve",
+     "Watcha"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NI": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Sooner",
+     "CineMember",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "meJane"
+    ],
+    "buy": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "meJane"
+    ]
+   },
+   "NO": {
+    "rent": [
+     "Viaplay",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "JustWatch TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Kinopoisk"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "TriArt Play"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   }
   }
  },
  {
@@ -6113,6 +47235,469 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Makoto Shinkai e lançado em 2019, este filme situou sua história em uma Tóquio de clima anormal, ligando a natureza incontrolável às escolhas dos jovens. A precisão de sua chuva e a luz de sua cidade chamaram a atenção como um ponto alto na fusão da arte digital de cenários e do desenho. Após o enorme sucesso de seu predecessor, a escolha do filme por um final divisivo é às vezes discutida como uma virada autocrítica de Shinkai como autor de nível nacional.",
    "de": "Dieser 2019 unter der Regie von Makoto Shinkai erschienene Film verortete seine Geschichte in einem Tokio anomalen Wetters und verband die unkontrollierbare Natur mit den Entscheidungen junger Menschen. Die Präzision seines Regens und das Licht seiner Stadt erregten Aufmerksamkeit als Höhepunkt der Verschmelzung von digitaler Hintergrundkunst und Zeichnung. Nach dem riesigen Erfolg seines Vorgängers wird die Wahl eines spaltenden Endes durch den Film manchmal als selbstkritische Wende für Shinkai als Autor von nationalem Rang diskutiert.",
    "it": "Diretto da Makoto Shinkai e uscito nel 2019, questo film ha ambientato la sua storia in una Tokyo dal clima anomalo, collegando la natura incontrollabile alle scelte dei giovani. La precisione della sua pioggia e la luce della sua città hanno attirato l'attenzione come punto culminante nella fusione dell'arte digitale degli sfondi e del disegno. Dopo l'enorme successo del suo predecessore, la scelta del film di un finale divisivo è talvolta discussa come una svolta autocritica per Shinkai come autore di livello nazionale."
+  },
+  "popularity": 10.834,
+  "rating": 7.964,
+  "providers": {
+   "AE": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "MovistarTV"
+    ],
+    "rent": [
+     "Claro video"
+    ]
+   },
+   "AT": {
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Rakuten TV",
+     "maxdome Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Rakuten TV",
+     "maxdome Store",
+     "Sky Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "Fetch TV"
+    ]
+   },
+   "BE": {
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "BR": {
+    "rent": [
+     "Claro video"
+    ]
+   },
+   "BY": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CA": {
+    "rent": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "CosmoGo",
+     "YouTube"
+    ]
+   },
+   "CH": {
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "MovistarTV"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "MovistarTV"
+    ],
+    "rent": [
+     "Claro video"
+    ]
+   },
+   "DE": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "MagentaTV",
+     "maxdome Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "rent": [
+     "Viaplay",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ],
+    "buy": [
+     "Viaplay",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "MovistarTV"
+    ],
+    "rent": [
+     "Claro video"
+    ]
+   },
+   "EG": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Acontra Plus",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "Acontra Plus"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "FI": {
+    "rent": [
+     "Apple TV Store",
+     "Kirjastokino",
+     "Elisa Viihde"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Elisa Viihde"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Disney Plus",
+     "SFR Play",
+     "France TV Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Rakuten TV",
+     "Canal VOD",
+     "Pathé Home"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Rakuten TV",
+     "Canal VOD",
+     "Pathé Home"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "HK": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ID": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Disney Plus"
+    ],
+    "rent": [
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Rakuten TV"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "U-NEXT",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "wavve",
+     "Watcha"
+    ]
+   },
+   "LU": {
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ]
+   },
+   "MX": {
+    "rent": [
+     "Claro video"
+    ],
+    "buy": [
+     "Claro video"
+    ]
+   },
+   "MY": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "rent": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "meJane"
+    ],
+    "buy": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "meJane"
+    ]
+   },
+   "NO": {
+    "rent": [
+     "Viaplay",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ],
+    "buy": [
+     "Viaplay",
+     "Apple TV Store",
+     "Rakuten TV",
+     "Blockbuster",
+     "SF Anytime"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PE": {
+    "rent": [
+     "Claro video"
+    ]
+   },
+   "PT": {
+    "rent": [
+     "Filmin Plus"
+    ]
+   },
+   "RU": {
+    "flatrate": [
+     "Okko",
+     "Kinopoisk"
+    ]
+   },
+   "SA": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "TriArt Play"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "SF Anytime"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "SF Anytime"
+    ]
+   },
+   "SG": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TW": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UA": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "HBO Max Amazon Channel",
+     "HBO Max"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   }
   }
  },
  {
@@ -6172,6 +47757,519 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Haruo Sotozaki e lançado em 2020, este filme da ufotable expandiu a beleza visual da série televisiva para a tela grande e, segundo relatos, quebrou os recordes de bilheteria do cinema japonês. Seu método de retratar batalhas contínuas no espaço fechado de um trem, por meio de uma fusão de desenho e efeitos digitais, elevou o padrão de qualidade das versões cinematográficas de séries televisivas. Ter atraído um grande público mesmo durante o período da pandemia é lembrado como um evento que simboliza a mudança do status social do cinema de animação.",
    "de": "Dieser 2020 unter der Regie von Haruo Sotozaki erschienene ufotable-Film erweiterte die visuelle Schönheit der Fernsehserie auf die große Leinwand und brach Berichten zufolge die Kassenrekorde des japanischen Kinos. Seine Methode, kontinuierliche Kämpfe im geschlossenen Raum eines Zuges durch eine Verschmelzung von Zeichnung und digitalen Effekten darzustellen, hob den Qualitätsstandard für Kinoversionen von Fernsehserien an. Dass er selbst während der Pandemiezeit ein großes Publikum anzog, gilt als Ereignis, das den veränderten gesellschaftlichen Status des Animationsfilms symbolisiert.",
    "it": "Diretto da Haruo Sotozaki e uscito nel 2020, questo film di ufotable ha esteso la bellezza visiva della serie televisiva al grande schermo e, secondo quanto riportato, ha infranto i record al botteghino del cinema giapponese. Il suo metodo di raffigurare battaglie continue nello spazio chiuso di un treno, attraverso una fusione di disegno ed effetti digitali, ha innalzato lo standard di qualità delle versioni cinematografiche di serie televisive. Aver attirato un vasto pubblico anche durante il periodo della pandemia è ricordato come un evento che simboleggia il cambiato status sociale del cinema d'animazione."
+  },
+  "popularity": 9.298,
+  "rating": 8.229,
+  "providers": {
+   "AR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "RTL+",
+     "RTL+ Max Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BO": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Claro tv+",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "RTL+",
+     "RTL+ Max Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store",
+     "YouTube"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Sony Liv",
+     "Crunchyroll Amazon Channel",
+     "Anime Times Amazon Channel"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "dAnime Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Anime Times Amazon Channel",
+     "dAnime Amazon Channel",
+     "FOD"
+    ],
+    "rent": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "wavve",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "TVING"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NI": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PE": {
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Catchplay"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Catchplay"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Crunchyroll"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   }
   }
  },
  {
@@ -6232,6 +48330,786 @@ window.ANIME_WORKS = [
    "pt": "Lançado em 2021, este filme da khara, dirigido por Hideaki Anno e outros, concluiu a história de Evangelion após um quarto de século. Sua mistura de 3DCG, animação desenhada à mão e trabalho de câmera de aspecto realista foi composta como uma soma dos métodos visuais que a série havia acumulado. A própria forma como a história termina tematiza sua relação com a cultura dos fãs, e o encerramento de uma série definidora dos anos 1990 foi recebido como o fim de uma era.",
    "de": "Dieser 2021 erschienene khara-Film unter der Regie von Hideaki Anno und anderen schloss die Evangelion-Geschichte nach einem Vierteljahrhundert ab. Seine Mischung aus 3DCG, handgezeichneter Animation und realistisch wirkender Kameraführung war als Summe der visuellen Methoden komponiert, die die Serie angesammelt hatte. Die Art, wie die Geschichte selbst endet, thematisiert ihr Verhältnis zur Fankultur, und der Abschluss einer prägenden Serie der 1990er Jahre wurde als Ende einer Ära aufgenommen.",
    "it": "Uscito nel 2021, questo film di khara, diretto da Hideaki Anno e altri, ha concluso la storia di Evangelion dopo un quarto di secolo. La sua miscela di 3DCG, animazione disegnata a mano e lavoro di camera dall'aspetto realistico è stata composta come una somma dei metodi visivi che la serie aveva accumulato. Il modo stesso in cui la storia finisce tematizza il suo rapporto con la cultura dei fan, e la chiusura di una serie definitoria degli anni Novanta è stata accolta come la fine di un'epoca."
+  },
+  "popularity": 6.929,
+  "rating": 8.214,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Videoload"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "MovistarTV"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads",
+     "Animebox Channel Amazon Channel"
+    ],
+    "rent": [
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "U-NEXT",
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home",
+     "Plex"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -6292,6 +49170,895 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Makoto Shinkai e lançado em 2022, este filme confrontou as memórias do Grande Terremoto do Leste do Japão por meio da forma fantástica de uma jornada para fechar portas contra o desastre. Sua cuidadosa arte de cenários de ruínas e cidades regionais em todo o Japão acrescentou um novo significado ao método paisagístico de Shinkai, como um olhar para os lugares perdidos. Incluindo o debate sobre tomar o desastre como tema, tornou-se material para a discussão sobre como o cinema de animação deve enfrentar a memória social.",
    "de": "Dieser 2022 unter der Regie von Makoto Shinkai erschienene Film setzte sich mit den Erinnerungen an das Große Ostjapanische Erdbeben in der Fantasy-Form einer Reise zum Schließen von Türen gegen die Katastrophe direkt auseinander. Seine sorgfältige Hintergrundkunst von Ruinen und Regionalstädten in ganz Japan fügte Shinkais Landschaftsmethode als Blick auf verlorene Orte eine neue Bedeutung hinzu. Einschließlich der Debatte darüber, die Katastrophe zum Thema zu machen, wurde er zu Material für die Diskussion darüber, wie sich der Animationsfilm der gesellschaftlichen Erinnerung stellen sollte.",
    "it": "Diretto da Makoto Shinkai e uscito nel 2022, questo film ha affrontato i ricordi del Grande Terremoto del Giappone orientale attraverso la forma fantastica di un viaggio per chiudere porte contro il disastro. La sua attenta arte degli sfondi di rovine e città regionali in tutto il Giappone ha aggiunto un nuovo significato al metodo paesaggistico di Shinkai, come uno sguardo verso i luoghi perduti. Incluso il dibattito sul prendere il disastro come soggetto, è diventato materiale per la discussione su come il cinema d'animazione debba affrontare la memoria sociale."
+  },
+  "popularity": 10.319,
+  "rating": 7.888,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "RTL+",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube",
+     "Fetch TV"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Disney Plus",
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crave",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crave Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "YouTube"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "YouTube"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Sky Store",
+     "YouTube"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "HK": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "HU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "buy": [
+     "Sky Store"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Crunchyroll",
+     "Sony Liv",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "U-NEXT",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "wavve"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ME": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Premiery Canal+"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "RO": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crunchyroll"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SK": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "TW": {
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "UA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Hulu",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Google Play Movies",
+     "YouTube",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Disney Plus",
+     "Crunchyroll"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -6350,6 +50117,455 @@ window.ANIME_WORKS = [
    "pt": "Lançado em 2022 e dirigido pelo próprio autor original, Takehiko Inoue, este filme reconstruiu a presença dos jogos de basquete do mangá por meio de uma fusão de 3DCG e desenho à mão. Sua atenção ao movimento corporal dos jogadores, ao suor e aos sons da quadra foi discutida como um novo padrão de realismo para o anime esportivo. O modo como uma obra de continuação, chegada muito depois do fim do mangá, reuniu públicos de várias gerações mostrou o poder de permanência cultural de um mangá popular dos anos 1990.",
    "de": "Dieser 2022 erschienene Film unter der Regie des Originalautors Takehiko Inoue selbst baute die Präsenz der Basketballspiele des Mangas durch eine Verschmelzung von 3DCG und Handzeichnung neu auf. Seine Aufmerksamkeit für die Körperbewegung der Spieler, den Schweiß und die Geräusche des Spielfelds wurde als neuer Realismusstandard für Sport-Anime diskutiert. Dass ein Fortsetzungswerk, das lange nach dem Ende des Mangas eintraf, Zuschauer über Generationen hinweg versammelte, zeigte die kulturelle Beständigkeit eines populären Mangas der 1990er Jahre.",
    "it": "Uscito nel 2022 e diretto dallo stesso autore originale, Takehiko Inoue, questo film ha ricostruito la presenza delle partite di basket del manga attraverso una fusione di 3DCG e disegno a mano. La sua attenzione al movimento corporeo dei giocatori, al sudore e ai suoni del campo è stata discussa come un nuovo standard di realismo per l'anime sportivo. Il modo in cui un'opera di seguito, arrivata molto dopo la fine del manga, ha riunito pubblici di diverse generazioni ha mostrato il potere di permanenza culturale di un manga popolare degli anni Novanta."
+  },
+  "popularity": 4.857,
+  "rating": 7.794,
+  "providers": {
+   "AG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Rakuten TV",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Rakuten TV",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BE": {
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "CU": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Aniverse Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Rakuten TV",
+     "Videoload",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "MagentaTV",
+     "maxdome Store",
+     "Rakuten TV",
+     "Videoload"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "FR": {
+    "rent": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "VIVA by videofutur",
+     "Premiere Max"
+    ]
+   },
+   "GB": {
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IE": {
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Netflix",
+     "Aniverse Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Timvision",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Timvision",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "JP": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus",
+     "wavve",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "TVING"
+    ],
+    "rent": [
+     "wavve"
+    ],
+    "buy": [
+     "wavve"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LU": {
+    "rent": [
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Rakuten TV"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "NL": {
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "rent": [
+     "Premiery Canal+"
+    ]
+   },
+   "PT": {
+    "rent": [
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Rakuten TV"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Netflix",
+     "Disney Plus"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Netflix"
+    ]
+   }
   }
  },
  {
@@ -6411,6 +50627,689 @@ window.ANIME_WORKS = [
    "pt": "Dirigido por Goro Taniguchi e lançado em 2022, este filme colocou a música e a performance ao vivo no centro de sua história e expandiu a forma de um capítulo cinematográfico por meio da colaboração com artistas reais. Sua estrutura, em que o filme de uma série de longa duração carregava tanto novos desenvolvimentos da história quanto o caráter de um evento musical, chamou a atenção como uma forma madura de media mix. Sua premissa de tratar o próprio canto como um poder narrativo reflete uma era em que a música impulsiona a popularidade global do anime.",
    "de": "Dieser 2022 unter der Regie von Goro Taniguchi erschienene Film stellte Musik und Live-Auftritt ins Zentrum seiner Geschichte und erweiterte die Form eines Kinoeintrags durch die Zusammenarbeit mit realen Künstlern. Seine Struktur, in der der Film einer langlebigen Serie sowohl neue Handlungsentwicklungen als auch den Charakter eines Musikereignisses trug, erregte Aufmerksamkeit als reife Form des Media Mix. Seine Prämisse, das Singen selbst als narrative Kraft zu behandeln, spiegelt eine Ära wider, in der Musik die globale Popularität des Anime antreibt.",
    "it": "Diretto da Goro Taniguchi e uscito nel 2022, questo film ha posto la musica e l'esibizione dal vivo al centro della sua storia e ha ampliato la forma di un capitolo cinematografico attraverso la collaborazione con artisti reali. La sua struttura, in cui il film di una serie di lunga durata portava sia nuovi sviluppi della storia sia il carattere di un evento musicale, ha attirato l'attenzione come una forma matura di media mix. La sua premessa di trattare il canto stesso come un potere narrativo riflette un'epoca in cui la musica guida la popolarità globale dell'anime."
+  },
+  "popularity": 5.386,
+  "rating": 7.2,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Diamond Films Plus Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Netflix",
+     "RTL+",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "RTL+ Max Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "maxdome Store"
+    ],
+    "buy": [
+     "Amazon Video",
+     "maxdome Store"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Netflix",
+     "Stan",
+     "Netflix Standard with Ads",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video",
+     "Fetch TV"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Mangas Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Telenet",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Diamond Films Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll Amazon Channel",
+     "Crave",
+     "Crunchyroll",
+     "Netflix Standard with Ads",
+     "Crave Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "blue TV",
+     "Apple TV Store",
+     "Sky Store"
+    ],
+    "buy": [
+     "blue TV",
+     "Apple TV Store",
+     "Sky Store"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Diamond Films Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Diamond Films Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Diamond Films Plus Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "RTL+",
+     "RTL+ Max Amazon Channel",
+     "Netflix Standard with Ads",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Amazon Video",
+     "maxdome Store",
+     "Freenet meinVOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "maxdome Store"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Diamond Films Plus Amazon Channel"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Shahid VIP"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Animebox Channel Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Disney Plus",
+     "Molotov TV",
+     "HBO Max",
+     "HBO Max Amazon Channel",
+     "Mangas Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "TF1+",
+     "Pathé Home",
+     "VIVA by videofutur",
+     "Premiere Max"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Orange VOD",
+     "YouTube",
+     "Rakuten TV",
+     "Canal VOD",
+     "Sooner",
+     "Amazon Video",
+     "Pathé Home",
+     "VIVA by videofutur",
+     "Premiere Max"
+    ]
+   },
+   "GB": {
+    "rent": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "Sky Store"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Rakuten TV",
+     "Amazon Video",
+     "Sky Store"
+    ]
+   },
+   "GG": {
+    "rent": [
+     "Amazon Video"
+    ],
+    "buy": [
+     "Amazon Video"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Diamond Films Plus Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "IE": {
+    "rent": [
+     "Apple TV Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Sky Store",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Timvision",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Timvision",
+     "Rakuten TV",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Timvision",
+     "Rakuten TV",
+     "Amazon Video"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "FOD"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Netflix",
+     "Watcha",
+     "Netflix Standard with Ads",
+     "TVING"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "LU": {
+    "rent": [
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Rakuten TV"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "HBO Max"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads",
+     "Diamond Films Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NL": {
+    "rent": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ],
+    "buy": [
+     "Pathé Thuis",
+     "Apple TV Store",
+     "Amazon Video",
+     "meJane"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store",
+     "Amazon Video"
+    ],
+    "buy": [
+     "Apple TV Store",
+     "Amazon Video"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Diamond Films Plus Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel"
+    ],
+    "rent": [
+     "Premiery Canal+"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "PT": {
+    "rent": [
+     "Rakuten TV"
+    ],
+    "buy": [
+     "Rakuten TV"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Crunchyroll",
+     "Diamond Films Plus Amazon Channel"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Netflix"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Shahid VIP"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Netflix",
+     "Crunchyroll",
+     "Crunchyroll Amazon Channel",
+     "Netflix Standard with Ads"
+    ],
+    "rent": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ],
+    "buy": [
+     "Amazon Video",
+     "Apple TV Store",
+     "Fandango At Home"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ],
+    "rent": [
+     "Apple TV Store"
+    ],
+    "buy": [
+     "Apple TV Store"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Crunchyroll"
+    ]
+   }
   }
  },
  {
@@ -6469,6 +51368,662 @@ window.ANIME_WORKS = [
    "pt": "Lançado em 2024, este filme do Studio Durian, liderado pelo diretor Kiyotaka Oshiyama, adaptou o mangá curto de Tatsuki Fujimoto em uma obra de 58 minutos com linhas desenhadas à mão que mantêm sua aspereza. Sua história de paixão pelo desenho e de perda convida a uma leitura autorreferencial que se sobrepõe à experiência dos próprios criadores, e sua densidade, possível por causa de sua curta duração, foi elogiada. Incluindo seu formato de lançamento nos cinemas, é posicionado como uma obra que mostra as possibilidades do anime teatral avulso, fora das grandes franquias.",
    "de": "Dieser 2024 erschienene Film von Studio Durian unter der Leitung von Regisseur Kiyotaka Oshiyama adaptierte Tatsuki Fujimotos kurzen Manga zu einem 58-minütigen Werk mit handgezeichneten Linien, die ihre Rauheit behalten. Seine Geschichte von der Leidenschaft für das Zeichnen und von Verlust lädt zu einer selbstreferenziellen Lesart ein, die sich mit der Erfahrung der Schöpfer selbst überschneidet, und seine Dichte, die durch seine kurze Länge möglich wurde, wurde gelobt. Einschließlich seines Kino-Veröffentlichungsformats gilt er als Werk, das die Möglichkeiten eigenständiger Kino-Anime außerhalb großer Franchises zeigt.",
    "it": "Uscito nel 2024, questo film di Studio Durian, guidato dal regista Kiyotaka Oshiyama, ha adattato il manga breve di Tatsuki Fujimoto in un'opera di 58 minuti con linee disegnate a mano che conservano la loro ruvidità. La sua storia di passione per il disegno e di perdita invita a una lettura autoreferenziale che si sovrappone all'esperienza degli stessi creatori, e la sua densità, possibile grazie alla sua breve durata, è stata elogiata. Incluso il suo formato di uscita nelle sale, è posizionato come un'opera che mostra le possibilità dell'anime teatrale autonomo, al di fuori delle grandi franchise."
+  },
+  "popularity": 9.956,
+  "rating": 8.244,
+  "providers": {
+   "AD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "AT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "AU": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "AZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BB": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "BS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "BZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CA": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "CD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "CY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "DE": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "DK": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "DO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "DZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "EC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "EE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "EG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ES": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "FI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "FJ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "FR": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GB": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "GF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GQ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "GY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HK": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "HR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ID": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IN": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "IQ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "IT": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Timvision",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "JM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "JO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "JP": {
+    "flatrate": [
+     "Netflix",
+     "Amazon Prime Video",
+     "Disney Plus",
+     "Hulu",
+     "U-NEXT",
+     "Netflix Standard with Ads",
+     "Amazon Prime Video with Ads"
+    ],
+    "rent": [
+     "FOD"
+    ]
+   },
+   "KE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "KR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "KW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LB": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LU": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "LY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MK": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ML": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MX": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "MY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "MZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NO": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "NZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "OM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PF": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PK": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PL": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "PY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "QA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "RS": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SI": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "SV": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TC": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TD": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TH": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TN": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TR": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TT": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "TZ": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "UG": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "US": {
+    "flatrate": [
+     "Amazon Prime Video",
+     "Amazon Prime Video with Ads"
+    ]
+   },
+   "UY": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "VE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "YE": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ZA": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ZM": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   },
+   "ZW": {
+    "flatrate": [
+     "Amazon Prime Video"
+    ]
+   }
   }
  }
 ];
