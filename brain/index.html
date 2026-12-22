@@ -4324,7 +4324,17 @@ function geoClassify(title, body, genreCode, idx) {
      on release. In the rings arrangement a drag pans instead of
      orbiting; the sphere arrangement orbits the globe with the
      same trackball (applyOrbitDelta dispatches to sphQ);
-     selection follows the same tap rule. */
+     selection follows the same tap rule.
+     - Normal-mode touch rule (2026-12-21, Ryuichi, after trying
+       the FILM cylinder on his iPad): outside figure-only
+       fullscreen, a one-finger swipe must never move or zoom the
+       figure — swipes scroll the page (touch-action: pan-y owns
+       the vertical axis; horizontal swipes leave the figure
+       untouched), and zoom is pinch-only, the pinch itself
+       reduced to pure zoom (no centroid orbit, no twist).
+       Orbit / pan / twist live in fullscreen, where every
+       gesture above keeps its full behaviour. Mouse input is
+       unchanged everywhere. */
   var ORBIT_GAIN = 0.008, VEL_CAP = 0.007, TAP_DIST = 8, TAP_MS = 500;
   var pointers = {}, gesture = null;
   var pinchD = 0, pinchC = null, pinchAng = null, twistAccum = 0;
@@ -4592,17 +4602,24 @@ function geoClassify(title, body, genreCode, idx) {
         }
         pinchD = d;
         var cNow = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
-        if (pinchC) applyOrbitDelta((cNow.x - pinchC.x) * ORBIT_GAIN, (cNow.y - pinchC.y) * ORBIT_GAIN);
-        pinchC = cNow;
-        var angNow = Math.atan2(ps[1].y - ps[0].y, ps[1].x - ps[0].x);
-        if (pinchAng === null) { pinchAng = angNow; }
-        else {
-          var dAng = angNow - pinchAng;
-          if (dAng > Math.PI) dAng -= Math.PI * 2; else if (dAng < -Math.PI) dAng += Math.PI * 2;
-          pinchAng = angNow;
-          if (!(Math.abs(dDist) > 2.5 && Math.abs(dAng) < 0.02)) twistAccum += dAng;
-          if (Math.abs(twistAccum) >= 0.045) { applyRollDelta(twistAccum); twistAccum = 0; }
+        /* Normal mode (2026-12-21, Ryuichi): a pinch ONLY zooms.
+           The centroid orbit and the two-finger twist are direct
+           manipulation of the figure, so outside figure-only
+           fullscreen they stay off; in fullscreen the pinch keeps
+           its full cube behaviour, unchanged. */
+        if (fsOn) {
+          if (pinchC) applyOrbitDelta((cNow.x - pinchC.x) * ORBIT_GAIN, (cNow.y - pinchC.y) * ORBIT_GAIN);
+          var angNow = Math.atan2(ps[1].y - ps[0].y, ps[1].x - ps[0].x);
+          if (pinchAng === null) { pinchAng = angNow; }
+          else {
+            var dAng = angNow - pinchAng;
+            if (dAng > Math.PI) dAng -= Math.PI * 2; else if (dAng < -Math.PI) dAng += Math.PI * 2;
+            pinchAng = angNow;
+            if (!(Math.abs(dDist) > 2.5 && Math.abs(dAng) < 0.02)) twistAccum += dAng;
+            if (Math.abs(twistAccum) >= 0.045) { applyRollDelta(twistAccum); twistAccum = 0; }
+          }
         }
+        pinchC = cNow;
         camAnim = null;
         return;
       }
@@ -4616,7 +4633,17 @@ function geoClassify(title, body, genreCode, idx) {
           var dxEv = ev.clientX - gesture.lastX, dyEv = ev.clientY - gesture.lastY;
           gesture.lastX = ev.clientX; gesture.lastY = ev.clientY;
           var dtEv = Math.max(1, now2 - gesture.lastT); gesture.lastT = now2;
-          if ((mode === "brain" || orbitIsSphere()) && !ev.shiftKey) {
+          if (!fsOn && ev.pointerType !== "mouse") {
+            /* Normal mode (2026-12-21, Ryuichi): a one-finger swipe
+               belongs to the page, never to the figure — touch and
+               pen drags outside figure-only fullscreen do not orbit
+               or pan (vertical swipes scroll via touch-action:pan-y;
+               horizontal ones simply leave the figure alone). Zoom
+               is pinch-only (above); orbit/pan live in fullscreen.
+               The gesture is still tracked (maxDisp), so a swipe
+               never turns into a selection on release. Mouse drags
+               keep the desktop orbit, unchanged. */
+          } else if ((mode === "brain" || orbitIsSphere()) && !ev.shiftKey) {
             var dYawO = dxEv * ORBIT_GAIN, dPitchO = dyEv * ORBIT_GAIN;
             applyOrbitDelta(dYawO, dPitchO);
             var instYaw = Math.max(-VEL_CAP, Math.min(VEL_CAP, dYawO / dtEv));
