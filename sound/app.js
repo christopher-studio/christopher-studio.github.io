@@ -99,6 +99,13 @@ const ENG = {
 
 const GENRE_COLOR = { Jazz: "var(--jazz)", Blues: "var(--blues)", Gospel: "var(--gospel)", Rock: "var(--rock)", Pop: "var(--pop)", Soul: "var(--soul)", "R&B": "var(--soul)", Funk: "var(--soul)", Country: "var(--country)", Folk: "var(--country)", "Hip-Hop": "var(--hiphop)", Electronic: "var(--elec)", Dance: "var(--elec)", World: "var(--world)" };
 function gcolor(g) { for (const k in GENRE_COLOR) if (g && g.indexOf(k) >= 0) return GENRE_COLOR[k]; return "var(--copper)"; }
+const NAME2ID = {}; D.singers.forEach(x => { NAME2ID[x.name] = x.id; });
+function faceImg(name, cls) {
+  const id = NAME2ID[name];
+  const initCls = cls === "face" ? "faceinit" : "rfaceinit";
+  if (!id) return `<span class="${initCls}">${esc(name.charAt(0))}</span>`;
+  return `<span style="position:relative;display:inline-flex;flex:none"><span class="${initCls}">${esc(name.charAt(0))}</span><img class="${cls}" style="position:absolute;inset:0" src="img/s${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></span>`;
+}
 function decadeOf(s) {
   const m = (s.era || "").match(/\d{4}s/) || (s.years || "").match(/(\d{4})/);
   if (!m) return "—";
@@ -126,20 +133,26 @@ function renderRiver() {
   const byDec = {};
   D.singers.filter(matchQ).forEach(s => { const d = decadeOf(s); (byDec[d] = byDec[d] || []).push(s); });
   const decs = Object.keys(byDec).sort();
-  return decs.map(d => `<div class="decade"><span class="yr">${d}</span><span class="air">${esc(ERA_AIR[d] || "")}</span></div>
-    <div class="riverline"><div class="grid">${byDec[d].map(singerCard).join("")}</div></div>`).join("") || `<p class="empty">—</p>`;
+  return decs.map(d => { const list = byDec[d]; const lead = list[0];
+    return `<div class="decade-hero"><button class="leadph" data-sid="${lead.id}" aria-label="${esc(lead.name)}"><img src="img/s${lead.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>
+    <div class="dmeta"><span class="yr">${d}</span><span class="air">${esc(ERA_AIR[d] || "")}</span>
+    <span class="era-faces">${list.slice(0, 8).map(x => `<button data-sid="${x.id}" aria-label="${esc(x.name)}" title="${esc(x.name)}"><img src="img/s${x.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></button>`).join("")}</span></div></div>
+    <div class="riverline"><div class="grid">${list.map(singerCard).join("")}</div></div>`; }).join("") || `<p class="empty">—</p>`;
 }
 function renderSingers() {
   const genres = [...new Set(D.singers.map(s => s.genre))];
-  return genres.map(g => `<h2 class="sec"><span class="no">${esc(g).toUpperCase()}</span></h2>
-    <div class="grid">${D.singers.filter(s => s.genre === g && matchQ(s)).map(singerCard).join("")}</div>`).join("");
+  return genres.map(g => { const first = D.singers.find(s => s.genre === g);
+    return `<h2 class="sec">${first ? `<img class="secface" src="img/s${first.id}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="no">${esc(g).toUpperCase()}</span></h2>
+    <div class="grid">${D.singers.filter(s => s.genre === g && matchQ(s)).map(singerCard).join("")}</div>`; }).join("");
 }
 function renderLineage() {
   const items = D.lineage.filter(l => !linFilter || l.arrow.includes(linFilter));
   return `<p class="secsub">${esc(t("linHint"))}</p>` +
     (linFilter ? `<p><button class="chip" id="linClear">${esc(t("all"))} ✕ ${esc(linFilter)}</button></p>` : "") +
-    items.map(l => `<div class="lin"><span class="arr">${esc(l.arrow)}</span> <span class="kind">${esc(l.kind)}</span>
-      <p>${esc(l.basis)}</p><span class="vf">${esc(t("source"))}: ${esc(l.verify)}</span></div>`).join("");
+    items.map(l => { const seg = l.arrow.split("→"); const fromN = (seg[0] || "").trim(); const toN = ((seg[1] || "").split("（")[0] || "").trim();
+      const faces = (fromN || toN) ? `<span class="faces"><span class="fwrap">${faceImg(fromN, "face")}<span class="fname">${esc(fromN)}</span></span><span class="farrow">→</span><span class="fwrap">${faceImg(toN, "face")}<span class="fname">${esc(toN)}</span></span></span>` : "";
+      return `<div class="lin">${faces}<span class="arr">${esc(l.arrow)}</span> <span class="kind">${esc(l.kind)}</span>
+      <p>${esc(l.basis)}</p><span class="vf">${esc(t("source"))}: ${esc(l.verify)}</span></div>`; }).join("");
 }
 const NOTE_BASE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function noteMidi(n) {
@@ -171,7 +184,7 @@ function renderRanges() {
   const rows = Object.entries(D.ranges).filter(([name]) => !RECORD.has(name)).map(([name, r]) => ({ name, ...r, inAtlas: singerNames.has(name) })).sort((a, b) => b.semitones - a.semitones);
   const max = Math.max(...rows.map(r => r.semitones));
   return `<p class="secsub">${esc(t("rangeHint"))}</p><div id="rangeDetail"></div>` +
-    rows.map(r => `<button class="rrow" data-rname="${esc(r.name)}"><span class="rn">${esc(r.name)}${r.inAtlas ? "" : ' <span class="chip" style="margin:0">参考</span>'}</span>
+    rows.map(r => `<button class="rrow" data-rname="${esc(r.name)}">${faceImg(r.name, "rface")}<span class="rn">${esc(r.name)}${r.inAtlas ? "" : ' <span class="chip" style="margin:0">参考</span>'}</span>
       <span class="rt"><i style="width:${Math.round(r.semitones / max * 100)}%"></i></span>
       <span class="rs">${esc(r.range)} · ${r.semitones} ${esc(t("semitones"))}</span></button>`).join("") +
     `<div class="lenscard" style="margin-top:16px"><span class="tag">${esc(t("recordFrame"))}</span>
@@ -207,17 +220,18 @@ function newQuiz() {
   $("#quizNext").addEventListener("click", newQuiz);
 }
 function renderLenses() {
+  const strip = `<div class="lens-strip">${[27, 13, 48, 20, 51, 31].map(jid => { const j = D.jackets.find(x => x.id === jid); return j ? `<button data-jid="${j.id}" aria-label="${esc(j.album)}"><img src="img/j${j.id}.jpg" alt="" loading="lazy" onerror="this.closest('button').remove()"></button>` : ""; }).join("")}</div>`;
   const cards = [
     { tag: "LENS G — NEW", h: t("engLens"), p: "名唱の半分は、エンジニアが作った「音の置き場所」。Rudy Van Gelder（Blue Note）のクローズマイキングと高レベル録音、Sam Phillips（Sun）のスラップバック、Tom Dowd（Atlantic）の8トラック、Geoff Emerick（Abbey Road）の4トラックの工夫、Motown「Snake Pit」の狭い部屋、Capitol の地下エコーチェンバー——歌手ごとの適用は各歌手カードの詳細に、出典つきで付けています（適用できたのは " + Object.keys(ENG).length + " 名。残りは出典が確保できず付けていません）。", src: "Tape Op（Emerick インタビュー）／Pro Sound Web（Martin）／RVG Legacy／NEA Jazz Masters ほか。詳細は知識ライブラリ lenses-supplement。" },
     { tag: "LENS H — NEW", h: t("eraLens"), p: "曲の「凄さ」の半分は、当時の聴き手の条件が作っている。ラジオの前で家族で待つ時代、テレビ生放送に7,300万人が集まった夜（Beatles、1964年2月9日）、Walkman が音楽を個人の持ち物に変えた1979年。各歌手の詳細に、その時代の聴き方を出典つきで付けています。有名な「Elvis は腰から上だけ映された」話は、実は3回目の出演（1957年1月6日）だけの話——俗説の訂正もこのレンズの仕事です。", src: "TV Academy／Fast Company（Walkman 45年）／Sound & Vision ほか" },
     { tag: "LENS A–F", h: "ファン／作り手／批評／時代背景／数字／外からの見方", p: "既存の6レンズは歌手カードの項目そのものに宿しています：歴史の位置（批評・時代背景）、声の正体（数字・作り手）、影響の矢印（系譜）、まずこれを聴け（ファンの入口）。カードを開くと全てが揃います。", src: "設計書 §6" }
   ];
-  return cards.map(c => `<div class="lenscard"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p><p class="src">${esc(t("source"))}: ${esc(c.src)}</p></div>`).join("");
+  return strip + cards.map(c => `<div class="lenscard"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p><p class="src">${esc(t("source"))}: ${esc(c.src)}</p></div>`).join("");
 }
 const VIEWS = { river: renderRiver, singers: renderSingers, lineage: renderLineage, ranges: renderRanges, jackets: renderJackets, lenses: renderLenses };
 function render() {
   $("#stats").innerHTML =
-    `<span class="stat"><b>100</b> ${esc(t("singersUnit"))}</span><span class="stat"><b>52</b> ${esc(t("jacketsUnit"))}</span>` +
+    `<span class="stat"><b>${D.singers.length}</b> ${esc(t("singersUnit"))}</span><span class="stat"><b>${D.jackets.length}</b> ${esc(t("jacketsUnit"))}</span>` +
     `<span class="stat"><b>${D.lineage.length}</b> ${esc(t("arrowsUnit"))}</span><span class="stat"><b>${Object.keys(D.ranges).length}</b> ${esc(t("rangesUnit"))}</span>`;
   $("#tabs").innerHTML = Object.keys(VIEWS).map(k =>
     `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === curTab}">${esc(t("t_" + k))}</button>`).join("");
@@ -235,8 +249,9 @@ function bindMain() {
 }
 function showRange(name) {
   const r = D.ranges[name]; if (!r) return;
+  const sid = NAME2ID[name];
   $("#rangeDetail").innerHTML = `<div class="blk" style="margin:0 0 14px"><h4>${esc(name)} — ${esc(t("voice"))}</h4>
-    <p>${esc(r.range)}（${r.semitones} ${esc(t("semitones"))} ≒ ${(r.semitones / 12).toFixed(2)} オクターブ）</p>${keyboardHTML(r)}
+    <div class="rdetail-head">${sid ? `<img src="img/s${sid}.jpg" alt="" onerror="this.remove()">` : ""}<p style="margin:0">${esc(r.range)}（${r.semitones} ${esc(t("semitones"))} ≒ ${(r.semitones / 12).toFixed(2)} オクターブ）</p></div>${keyboardHTML(r)}
     <p class="src">${esc(t("source"))}: ${esc(r.source)}</p></div>`;
   $("#rangeDetail").scrollIntoView({ behavior: "smooth", block: "center" });
 }
