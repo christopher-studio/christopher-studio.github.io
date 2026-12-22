@@ -194,18 +194,14 @@
     card.className = "br-qcard"; card.id = "brQCard";
     var y = new Date(now.getTime() - 86400000);
     var yIdx = serialPick(daySerial(y), WEEK_GENRE[y.getDay()]);
-    var tIdx = serialPick(serial, WEEK_GENRE[now.getDay()]);
     card.innerHTML =
       '<div class="br-q-label">' + esc(L("qLabel")) + '</div>' +
       '<p class="br-q-text">' + esc(fmt("qTpl", title(today))) + '</p>' +
       '<button type="button" class="br-q-open">' + esc(L("qOpen")) + '</button>' +
       '<div class="br-serial"><span>' + esc(L("serial")) + ' · ' + esc(GENRE_JA[WEEK_GENRE[now.getDay()]] || "") + '</span><br>' +
-      '<button type="button" data-y="' + yIdx + '">' + esc(L("yesterday")) + '：' + esc(title(yIdx)) + '</button>' +
-      '<button type="button" data-t="' + tIdx + '">' + esc(L("todayShort")) + '：' + esc(title(tIdx)) + '</button>' +
-      '<span>' + esc(L("toToday")) + '</span></div>';
+      '<button type="button" data-y="' + yIdx + '">' + esc(L("yesterday")) + '：' + esc(title(yIdx)) + '</button></div>';
     card.querySelector(".br-q-open").addEventListener("click", function () { openTopic(today); });
     card.querySelector("[data-y]").addEventListener("click", function () { openTopic(yIdx); });
-    card.querySelector("[data-t]").addEventListener("click", function () { openTopic(tIdx); });
     var todayCard = root.querySelector(".bv-today");
     if (todayCard && todayCard.parentNode === root) root.insertBefore(card, todayCard);
     else { var main = root.querySelector(".bv-main"); if (main) root.insertBefore(card, main); else root.appendChild(card); }
