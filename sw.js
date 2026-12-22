@@ -20,10 +20,27 @@
    - Cross-origin media (TMDB posters, Google Fonts) is cached at
      display time only, in a separate size-capped cache.
 
+   Room precache (v2, owner decision 2026-12-22 "②"): once the portal
+   has been opened online, this worker downloads every room's page and
+   data files (JS/JSON/CSS — no images) in the background, in small
+   resumable rounds, so all rooms open offline afterwards. Rounds run
+   inside waitUntil of successful navigations: the portal navigation
+   starts the process, any later successful navigation resumes it,
+   and a round never delays the page it rides on. Precached entries
+   are ordinary CORE entries, so the freshness contract above applies
+   unchanged — online, network-first still wins over the precache.
+   A URL that answers with an HTTP error three times is given up for
+   this version (recorded in the state entry) instead of blocking
+   completion; a network failure (offline) just pauses the round.
+   The ARCADE subtree is NOT precached here: /arcade/ requests are
+   controlled by arcade/sw.js (longest scope match), which precaches
+   its own shell at its own install and keeps its own freshness
+   contract — it stays visit-driven by design.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
-var VERSION = "v1";
+var VERSION = "v2";
 var CORE = "studio-core-" + VERSION;
 var XDOM = "studio-xdom-" + VERSION;
 var XDOM_LIMIT = 400;
@@ -77,6 +94,7 @@ function networkFirst(ev, req) {
     if (res && res.ok) {
       ev.waitUntil(putIn(CORE, req, res));
       maybeCacheEmergency(ev, req);
+      ev.waitUntil(precacheRound(req));
     }
     return res;
   });
@@ -123,6 +141,193 @@ function staleWhileRevalidate(ev, req, cacheName, trim) {
     }
     return refresh.then(function (res) { return res || Response.error(); });
   });
+}
+
+
+/* ---- Room precache (v2) ----------------------------------------------
+   PRECACHE_URLS is the full inventory of every room's page + data
+   files, measured on the live origin on 2026-12-22 (102 URLs,
+   73.58 MB — each entry GET-verified 200; see the lane record).
+   Images are deliberately absent: they keep arriving visit-driven
+   through the SWR path, exactly as before. */
+var PRECACHE_URLS = [
+  "/brain/",
+  "/brain/assets/brain-data.js",
+  "/brain/assets/brain-features.js",
+  "/brain/assets/brain-lenses.js",
+  "/brain/assets/brain-review.js",
+  "/brain/assets/brain-shell-data.js",
+  "/brain/assets/earth-data.js",
+  "/brain/assets/library-data.js",
+  "/brain/assets/library-i18n-de-2.js",
+  "/brain/assets/library-i18n-de.js",
+  "/brain/assets/library-i18n-en-2.js",
+  "/brain/assets/library-i18n-en.js",
+  "/brain/assets/library-i18n-es-2.js",
+  "/brain/assets/library-i18n-es.js",
+  "/brain/assets/library-i18n-fr-2.js",
+  "/brain/assets/library-i18n-fr.js",
+  "/brain/assets/library-i18n-it-2.js",
+  "/brain/assets/library-i18n-it.js",
+  "/brain/assets/library-i18n-ko-2.js",
+  "/brain/assets/library-i18n-ko.js",
+  "/brain/assets/library-i18n-pt-2.js",
+  "/brain/assets/library-i18n-pt.js",
+  "/brain/assets/library-i18n-zh-2.js",
+  "/brain/assets/library-i18n-zh.js",
+  "/brain/assets/library-i18n-zht-2.js",
+  "/brain/assets/library-i18n-zht.js",
+  "/brain/assets/nobel-cards.js",
+  "/brain/assets/stars-data.js",
+  "/brain/manifest.webmanifest",
+  "/cocktails/",
+  "/cocktails/manifest.webmanifest",
+  "/fillers/",
+  "/film/",
+  "/film/enrich-data.js",
+  "/film/films-data-1.js",
+  "/film/films-data-2.js",
+  "/film/films-data-3.js",
+  "/film/films-meta.js",
+  "/film/lens-data.js",
+  "/film/lens2-data.js",
+  "/film/manifest.webmanifest",
+  "/film/study-data.js",
+  "/free-atlas/",
+  "/free-atlas/atlas-img.js",
+  "/free-atlas/manifest.webmanifest",
+  "/manifest.webmanifest",
+  "/manner/",
+  "/manner/app.js",
+  "/manner/data.js",
+  "/manner/manifest.webmanifest",
+  "/medicine-guide/",
+  "/medicine-guide/emergency.html",
+  "/medicine-guide/guide.js",
+  "/medicine-guide/ing.js",
+  "/medicine-guide/lens.js",
+  "/medicine-guide/pkgimg.js",
+  "/medicine-guide/qbank-i18n.js",
+  "/medicine-guide/supp.js",
+  "/medicine-guide/suppimg.js",
+  "/medicine-guide/version.json",
+  "/medicine-guide/xstr.js",
+  "/medicine-guide/xtr.js",
+  "/papers/",
+  "/papers/manifest.webmanifest",
+  "/papers/papers-data.js",
+  "/papers/papers-details-2.js",
+  "/papers/papers-details.js",
+  "/papers/papers-lens.js",
+  "/papers/papers-lens2.js",
+  "/papers/papers-review.js",
+  "/passages-data.js",
+  "/photo-coach/",
+  "/photo-coach/manifest.webmanifest",
+  "/photo-wall/",
+  "/photo-wall/glass.js",
+  "/photo-wall/i18n/pw-i18n-de.js",
+  "/photo-wall/i18n/pw-i18n-en.js",
+  "/photo-wall/i18n/pw-i18n-es.js",
+  "/photo-wall/i18n/pw-i18n-fr.js",
+  "/photo-wall/i18n/pw-i18n-it.js",
+  "/photo-wall/i18n/pw-i18n-ko.js",
+  "/photo-wall/i18n/pw-i18n-pt.js",
+  "/photo-wall/i18n/pw-i18n-zh.js",
+  "/photo-wall/i18n/pw-i18n-zht.js",
+  "/photo-wall/manifest.js",
+  "/photo-wall/manifest.webmanifest",
+  "/photo-wall/photo-lens.js",
+  "/photo-wall/photo-lens2.js",
+  "/photo-wall/photo-review-data.js",
+  "/photo-wall/photo-review.js",
+  "/portal-index-ext.js",
+  "/portal-index.js",
+  "/signs/",
+  "/sound/",
+  "/sound/app.js",
+  "/sound/data.js",
+  "/sound/manifest.webmanifest",
+  "/sound/songs-data.js",
+  "/sound/study-data.js",
+  "/tobacco/",
+  "/tobacco/data.js",
+  "/tobacco/manifest.webmanifest"
+];
+var PRECACHE_STATE = "/__studio-precache-state-v2.json";
+var PRECACHE_DONE = "/__studio-precache-done-v2";
+var PRECACHE_CHUNK = 6;
+var PRECACHE_BUDGET_MS = 20000;
+var PRECACHE_MAX_ATTEMPTS = 3;
+var precacheRunning = false;
+
+function precacheRound(navReq) {
+  /* Rounds ride on successful navigations only: the portal navigation
+     starts the process, any later navigation resumes it. A network
+     failure aborts the round without consuming attempts, so going
+     offline mid-precache simply pauses it. */
+  if (precacheRunning) return Promise.resolve();
+  if (!navReq || navReq.mode !== "navigate") return Promise.resolve();
+  var p = "/";
+  try { p = new URL(navReq.url).pathname; } catch (e) {}
+  var isPortal = (p === "/" || p === "/index.html");
+  precacheRunning = true;
+  return caches.open(CORE).then(function (c) {
+    return c.match(PRECACHE_DONE).then(function (done) {
+      if (done) return null;
+      return c.match(PRECACHE_STATE).then(function (stRes) {
+        var state = { started: false, attempts: {}, givenUp: [] };
+        if (stRes) {
+          return stRes.json().then(function (j) { if (j) state = j; return state; }).catch(function () { return state; });
+        }
+        return state;
+      }).then(function (state) {
+        if (!state.started && !isPortal) return null;
+        state.started = true;
+        var deadline = Date.now() + PRECACHE_BUDGET_MS;
+        function saveState() {
+          return c.put(PRECACHE_STATE, new Response(JSON.stringify(state), {
+            headers: { "Content-Type": "application/json" }
+          })).catch(function () {});
+        }
+        function step() {
+          var missing = [];
+          var chain = Promise.resolve();
+          PRECACHE_URLS.forEach(function (u) {
+            if (state.givenUp.indexOf(u) >= 0) return;
+            chain = chain.then(function () {
+              return c.match(u, { ignoreSearch: true }).then(function (hit) { if (!hit) missing.push(u); });
+            });
+          });
+          return chain.then(function () {
+            if (!missing.length) {
+              return c.put(PRECACHE_DONE, new Response("done", {
+                headers: { "Content-Type": "text/plain" }
+              })).then(function () { return c.delete(PRECACHE_STATE); }).catch(function () {});
+            }
+            var batch = missing.slice(0, PRECACHE_CHUNK);
+            return Promise.all(batch.map(function (u) {
+              return fetch(u).then(function (res) {
+                if (res && res.ok) return c.put(u, res).catch(function () {});
+                state.attempts[u] = (state.attempts[u] || 0) + 1;
+                if (state.attempts[u] >= PRECACHE_MAX_ATTEMPTS && state.givenUp.indexOf(u) < 0) {
+                  state.givenUp.push(u);
+                }
+                return null;
+              }).catch(function () { return "NETERR"; });
+            })).then(function (results) {
+              if (results.indexOf("NETERR") >= 0) return saveState();
+              return saveState().then(function () {
+                if (Date.now() > deadline) return null;
+                return step();
+              });
+            });
+          });
+        }
+        return step();
+      });
+    });
+  }).catch(function () {}).then(function () { precacheRunning = false; });
 }
 
 self.addEventListener("fetch", function (ev) {
