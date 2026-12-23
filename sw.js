@@ -73,6 +73,29 @@
    build that reads the fallback path names it that way. The percent
    is count-based by design; byte counts are not tracked.
 
+   Progress reporting (v4, 2026-12-23 — live-sync revision): the
+   counts above were only persisted at the END of a round, so during
+   a round the gauge sat frozen at the round-start number and the
+   owner could not feel the download moving. A round now flushes
+   its state about once a second while it works: counts are
+   recomputed from the live stored-set memo and byte totals from
+   the measured file sizes (PRECACHE_SIZES, below), so a progress
+   answer moves continuously, mid-round. Byte totals are measured,
+   never estimated: a file's size is learned when it is stored
+   (Content-Length, or the verified byte buffer for images) or by a
+   bounded sweep that measures files stored before size tracking
+   existed; savedBytes sums measured sizes of list files actually
+   stored, totalBytes sums measured sizes of every list file whose
+   size is known so far, and a file of unknown size counts in the
+   file count only. The reply also carries a "live" note while a
+   round is storing — the file being saved right now (room + file
+   name) and the recent storing rate — so the saving is visible,
+   not just countable. VERSION is intentionally NOT bumped for
+   this revision: the change is additive (new state fields, new
+   reply fields, same lists, same fetch behaviour), and a bump
+   would delete the owner's already-saved files on activate — the
+   opposite of what this revision is for.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
@@ -262,23 +285,33 @@ function verifyImageBytes(u, res, buf) {
 /* Store a response, verifying first when it is an image. Resolves
    true when the bytes are stored (or were already fine to store),
    false when verification failed and nothing was stored. */
-function putVerified(cacheName, req, res) {
-  if (!res || !(res.ok || res.type === "opaque")) return Promise.resolve(false);
-  if (res.type === "opaque" || !isImageReq(typeof req === "string" ? req : req.url, res)) {
-    return putIn(cacheName, req, res).then(function () { return true; });
+/* Like putVerified, but resolves { ok, size }: size is the stored
+   byte count when it could be measured (the verified buffer for
+   images, Content-Length otherwise), null when it could not. */
+function putVerifiedSized(cacheName, req, res) {
+  if (!res || !(res.ok || res.type === "opaque")) return Promise.resolve({ ok: false, size: null });
+  var u = typeof req === "string" ? req : req.url;
+  if (res.type === "opaque" || !isImageReq(u, res)) {
+    var cl = null;
+    try { var h = res.headers.get("content-length"); if (h) { var n = parseInt(h, 10); if (!isNaN(n)) cl = n; } } catch (e) {}
+    return putIn(cacheName, req, res).then(function () { return { ok: true, size: cl }; });
   }
   var copy = res.clone();
   return copy.arrayBuffer().then(function (buf) {
-    return verifyImageBytes(typeof req === "string" ? req : req.url, res, buf).then(function (ok) {
-      if (!ok) return false;
+    return verifyImageBytes(u, res, buf).then(function (ok) {
+      if (!ok) return { ok: false, size: null };
       var headers = {};
       try { res.headers.forEach(function (v, k) { headers[k] = v; }); } catch (e) {}
       var stored = new Response(buf, { status: res.status, statusText: res.statusText, headers: headers });
       return caches.open(cacheName).then(function (c) { return c.put(req, stored); })
-        .then(function () { noteStored(cacheName, typeof req === "string" ? req : req.url); return true; })
-        .catch(function () { return false; });
+        .then(function () { noteStored(cacheName, u); return { ok: true, size: buf.byteLength }; })
+        .catch(function () { return { ok: false, size: null }; });
     });
-  }).catch(function () { return false; });
+  }).catch(function () { return { ok: false, size: null }; });
+}
+
+function putVerified(cacheName, req, res) {
+  return putVerifiedSized(cacheName, req, res).then(function (r) { return !!r.ok; });
 }
 
 /* Stale-while-revalidate for media/styles: instant render from cache,
@@ -6387,6 +6420,7 @@ var PRECACHE_PROGRESS = "/__studio-precache-progress-v5.json";
 var PRECACHE_PROGRESS_LEGACY = "/__studio-precache-progress-v3.json";
 var FULL_MARKER = "/__studio-full-started-v5";
 var FULL_CARRYOVER = "/__studio-full-carryover-v5";
+var PRECACHE_SIZES = "/__studio-precache-sizes-v5.json";
 var PRECACHE_BUDGET_MS = 20000;
 var PRECACHE_CONCURRENCY = 8;
 var PRECACHE_MAX_ATTEMPTS = 3;
@@ -6449,6 +6483,91 @@ function noteStored(cacheName, url) {
     if (cacheName === XDOM) storedMemo.xdom[url] = 1;
     else storedMemo.same[href] = 1;
   } catch (e) {}
+}
+
+/* ---- Measured file sizes (2026-12-23) -------------------------------
+   A href -> bytes map for every precache-list file whose size has
+   been measured, persisted as one cache entry so byte progress
+   survives worker restarts. Sizes are only ever MEASURED — at store
+   time (Content-Length, or the verified buffer for images) or by
+   the bounded sweep in precacheRound that reads already-stored
+   entries — never estimated from averages or file types. */
+var sizesMap = null;
+var sizesDirty = false;
+var sizesLoading = null;
+
+function loadSizes(c) {
+  if (sizesMap) return Promise.resolve(sizesMap);
+  if (sizesLoading) return sizesLoading;
+  sizesLoading = c.match(PRECACHE_SIZES).then(function (r) {
+    if (!r) { sizesMap = {}; return sizesMap; }
+    return r.json().then(function (j) {
+      sizesMap = (j && typeof j === "object") ? j : {};
+      return sizesMap;
+    }).catch(function () { sizesMap = {}; return sizesMap; });
+  }).catch(function () { sizesMap = sizesMap || {}; return sizesMap; });
+  return sizesLoading;
+}
+
+function persistSizes(c) {
+  if (!sizesMap || !sizesDirty) return Promise.resolve();
+  sizesDirty = false;
+  var body = JSON.stringify(sizesMap);
+  return c.put(PRECACHE_SIZES, new Response(body, {
+    headers: { "Content-Type": "application/json" }
+  })).catch(function () { sizesDirty = true; });
+}
+
+function noteSize(u, n) {
+  if (!sizesMap || typeof n !== "number" || !(n >= 0)) return;
+  var href = hrefOf(u);
+  if (sizesMap[href] !== n) { sizesMap[href] = n; sizesDirty = true; }
+}
+
+var listHrefs = null;
+function getListHrefs() {
+  if (listHrefs) return listHrefs;
+  listHrefs = {
+    core: PRECACHE_URLS.map(hrefOf),
+    full: PRECACHE_FULL_URLS.map(hrefOf),
+    xdom: PRECACHE_XDOM_URLS.map(hrefOf)
+  };
+  return listHrefs;
+}
+
+/* Byte progress from the stored-set memo and the sizes map:
+   savedBytes counts only files actually stored AND measured;
+   totalBytes counts every list file measured so far. */
+function byteAggregates(sets) {
+  var saved = 0, total = 0, sized = 0;
+  if (!sizesMap) return { saved: 0, total: 0, sized: 0 };
+  var lh = getListHrefs();
+  function scan(hrefs, storedSet) {
+    for (var i = 0; i < hrefs.length; i++) {
+      var n = sizesMap[hrefs[i]];
+      if (typeof n === "number") {
+        sized++; total += n;
+        if (storedSet[hrefs[i]]) saved += n;
+      }
+    }
+  }
+  scan(lh.core, sets.same);
+  scan(lh.full, sets.same);
+  scan(lh.xdom, sets.xdom);
+  return { saved: saved, total: total, sized: sized };
+}
+
+/* "room/file" label for the file being saved right now: the first
+   path segment is the room; cross-origin files keep their host. */
+function displayName(u) {
+  try {
+    var url = new URL(u, self.location.origin);
+    var parts = url.pathname.split("/").filter(function (x) { return !!x; });
+    var file = parts.length ? parts[parts.length - 1] : "index.html";
+    if (url.origin !== self.location.origin) return url.hostname + "/" + file;
+    if (parts.length <= 1) return "portal/" + file;
+    return parts[0] + "/" + file;
+  } catch (e) { return String(u); }
 }
 
 function loadState(c) {
@@ -6526,6 +6645,60 @@ function precacheRound(navReq, startFull) {
            lag a full budget behind, and the portal reads the flag
            to render its button state). */
         saveState();
+        /* Live progress (2026-12-23): while this round stores
+           files, flush the state about once a second so a progress
+           query moves DURING the round instead of jumping at round
+           boundaries. The flushed counts and byte totals are
+           recomputed from the stored-set memo and the sizes map —
+           the same sources the round-start enumeration uses — so
+           the live number is the real number, only fresher. The
+           sizes map and the progress snapshot are refreshed on a
+           slower cadence (and on the final flush) to keep the
+           flush itself cheap. */
+        var liveEvents = [];
+        var lastFlush = 0, lastSizeFlush = 0;
+        var storeHook = null;
+        function flushLive(force) {
+          var now = Date.now();
+          if (!force && now - lastFlush < 1000) return Promise.resolve();
+          lastFlush = now;
+          return storedSets().then(function (sets) {
+            var lh = getListHrefs();
+            var cc = 0, cf = 0, i;
+            for (i = 0; i < lh.core.length; i++) { if (sets.same[lh.core[i]]) cc++; }
+            for (i = 0; i < lh.full.length; i++) { if (sets.same[lh.full[i]]) cf++; }
+            for (i = 0; i < lh.xdom.length; i++) { if (sets.xdom[lh.xdom[i]]) cf++; }
+            state.counts = { coreSaved: cc, fullSaved: cf };
+            state.bytes = byteAggregates(sets);
+            var cutoff = now - 10000;
+            while (liveEvents.length && liveEvents[0][0] < cutoff) liveEvents.shift();
+            if (state.live && liveEvents.length > 1) {
+              var span = (now - liveEvents[0][0]) / 1000;
+              if (span > 0.5) {
+                var bsum = 0;
+                liveEvents.forEach(function (e) { bsum += e[1]; });
+                state.live.rate = liveEvents.length / span;
+                state.live.byteRate = bsum / span;
+                state.live.at = now;
+              }
+            }
+            return saveState().then(function () {
+              if (force || now - lastSizeFlush >= 10000) {
+                lastSizeFlush = now;
+                return persistSizes(c).then(function () { return writeProgressSnapshot(); });
+              }
+              return null;
+            });
+          }).catch(function () {});
+        }
+        storeHook = function (u, size) {
+          if (size !== null && size !== undefined) noteSize(u, size);
+          if (!state.live) state.live = {};
+          state.live.now = displayName(u);
+          state.live.at = Date.now();
+          liveEvents.push([Date.now(), size || 0]);
+          flushLive(false);
+        };
         function markFailed(u) {
           state.attempts[u] = (state.attempts[u] || 0) + 1;
           if (state.attempts[u] >= PRECACHE_MAX_ATTEMPTS && state.givenUp.indexOf(u) < 0) {
@@ -6562,12 +6735,15 @@ function precacheRound(navReq, startFull) {
                  A truncated transfer is a failed attempt, never a
                  saved picture (ANIME poster incident, 2026-12-22). */
               if (res.type !== "opaque" && isImageReq(u, res)) {
-                return putVerified(cacheName, u, res).then(function (ok) {
-                  if (!ok) markFailed(u);
+                return putVerifiedSized(cacheName, u, res).then(function (r) {
+                  if (!r.ok) { markFailed(u); return null; }
+                  if (storeHook) storeHook(u, r.size);
                   return null;
                 });
               }
-              return cc.put(u, res).then(function () { noteStored(cacheName, u); }).catch(function () {});
+              var clSize = null;
+              try { var clh = res.headers.get("content-length"); if (clh) { var cln = parseInt(clh, 10); if (!isNaN(cln)) clSize = cln; } } catch (e) {}
+              return cc.put(u, res).then(function () { noteStored(cacheName, u); if (storeHook) storeHook(u, clSize); }).catch(function () {});
             }).catch(function () {
               if (timedOut) { markFailed(u); return null; }
               return "NETERR";
@@ -6606,6 +6782,38 @@ function precacheRound(navReq, startFull) {
           PRECACHE_FULL_URLS.forEach(function (u) { if (sets.same[hrefOf(u)]) cntFull++; });
           PRECACHE_XDOM_URLS.forEach(function (u) { if (sets.xdom[u]) cntFull++; });
           state.counts = { coreSaved: cntCore, fullSaved: cntFull };
+          /* Sizes sweep (2026-12-23): files stored before size
+             tracking existed (or stored by runtime caching) have
+             no measured size yet, so the byte totals would lag
+             the counts. Measure a bounded batch of them from the
+             caches themselves — Content-Length header first, the
+             stored body only when no length was kept. Capped per
+             round; the rounds chain, so it converges without ever
+             delaying the downloads themselves. */
+          loadSizes(c).then(function () {
+            var unsized = [];
+            PRECACHE_URLS.forEach(function (u) { var h = hrefOf(u); if (sets.same[h] && typeof sizesMap[h] !== "number") unsized.push({ xdom: false, u: u }); });
+            PRECACHE_FULL_URLS.forEach(function (u) { var h = hrefOf(u); if (sets.same[h] && typeof sizesMap[h] !== "number") unsized.push({ xdom: false, u: u }); });
+            PRECACHE_XDOM_URLS.forEach(function (u) { if (sets.xdom[u] && typeof sizesMap[u] !== "number") unsized.push({ xdom: true, u: u }); });
+            var sweep = unsized.slice(0, 150);
+            if (!sweep.length) return null;
+            var chain = Promise.resolve();
+            sweep.forEach(function (it) {
+              chain = chain.then(function () {
+                var job = it.xdom
+                  ? caches.open(XDOM).then(function (xc) { return xc.match(it.u); })
+                  : c.match(it.u);
+                return job.then(function (r) {
+                  if (!r) return null;
+                  var cl = null;
+                  try { var h = r.headers.get("content-length"); if (h) { var n = parseInt(h, 10); if (!isNaN(n)) cl = n; } } catch (e) {}
+                  if (cl !== null) { noteSize(it.u, cl); return null; }
+                  return r.blob().then(function (b) { noteSize(it.u, b.size); return null; }).catch(function () { return null; });
+                }).catch(function () { return null; });
+              });
+            });
+            return chain.then(function () { return flushLive(true); });
+          }).catch(function () {});
           if (!queue.length && state.fullStarted) {
             /* Done only when nothing failed permanently: an item in
                givenUp is NOT saved, so the round stays incomplete
@@ -6617,15 +6825,18 @@ function precacheRound(navReq, startFull) {
                anything missing, the memo is refreshed and the round
                saves state instead — the next round fetches what is
                actually missing. */
-            return storedSets(true).then(function (fresh) {
+            return loadSizes(c).then(function () { return storedSets(true); }).then(function (fresh) {
               var missing = 0;
               PRECACHE_URLS.forEach(function (u) { if (!fresh.same[hrefOf(u)]) missing++; });
               PRECACHE_FULL_URLS.forEach(function (u) { if (!fresh.same[hrefOf(u)]) missing++; });
               PRECACHE_XDOM_URLS.forEach(function (u) { if (!fresh.xdom[u]) missing++; });
               if (missing > 0) return saveState();
-              return c.put(PRECACHE_DONE, new Response("done", {
-                headers: { "Content-Type": "text/plain" }
-              })).then(function () { return c.delete(PRECACHE_STATE); }).catch(function () {});
+              var doneAgg = byteAggregates(fresh);
+              return persistSizes(c).then(function () {
+                return c.put(PRECACHE_DONE, new Response(JSON.stringify({ done: 1, savedBytes: doneAgg.saved, totalBytes: doneAgg.total, sizedFiles: doneAgg.sized }), {
+                  headers: { "Content-Type": "application/json" }
+                })).then(function () { return c.delete(PRECACHE_STATE); });
+              }).catch(function () {});
             });
           }
           if (!queue.length) return saveState();
@@ -6663,7 +6874,7 @@ function precacheRound(navReq, startFull) {
           }
           var pool = [];
           for (var i = 0; i < PRECACHE_CONCURRENCY; i++) pool.push(worker());
-          return Promise.all(pool).then(function () { roundNetErr = netErr; return saveState(); });
+          return Promise.all(pool).then(function () { roundNetErr = netErr; return flushLive(true); });
         });
       });
     });
@@ -6699,7 +6910,7 @@ function precacheRound(navReq, startFull) {
    breakdown for anyone who wants it. The snapshot entries are the
    same count, written after each round for readers that cannot
    message the worker. */
-function precacheProgress() {
+function precacheProgressRaw() {
   return caches.open(CORE).then(function (c) {
     return c.match(PRECACHE_DONE).then(function (doneRes) {
       return loadState(c).then(function (st) {
@@ -6773,6 +6984,44 @@ function precacheProgress() {
       coreTotal: PRECACHE_URLS.length, coreSaved: 0,
       fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length, fullSaved: 0
     };
+  });
+}
+
+/* The progress reply the portal actually reads: the raw count,
+   plus the measured byte progress and the live note. At completion
+   the byte totals ride inside the DONE entry itself (written by
+   the round that finished, from a fresh enumeration), so this
+   path stays one small cache read — no re-enumeration of ~6,000
+   entries on a cold worker. Before completion the byte totals and
+   the live note come from the state entry the rounds keep
+   flushing about once a second. */
+function precacheProgress() {
+  return precacheProgressRaw().then(function (p) {
+    return caches.open(CORE).then(function (c) {
+      if (p.complete) {
+        return c.match(PRECACHE_DONE).then(function (doneRes) {
+          if (!doneRes) return p;
+          return doneRes.json().then(function (j) {
+            if (j && typeof j.totalBytes === "number") {
+              p.savedBytes = j.savedBytes;
+              p.totalBytes = j.totalBytes;
+              p.sizedFiles = j.sizedFiles;
+            }
+            return p;
+          }).catch(function () { return p; });
+        }).catch(function () { return p; });
+      }
+      return loadState(c).then(function (st) {
+        var b = st.bytes || { saved: 0, total: 0, sized: 0 };
+        p.savedBytes = b.saved || 0;
+        p.totalBytes = b.total || 0;
+        p.sizedFiles = b.sized || 0;
+        p.live = (st.live && st.live.now && (Date.now() - (st.live.at || 0)) < 20000)
+          ? { now: st.live.now, rate: st.live.rate || 0, byteRate: st.live.byteRate || 0 }
+          : null;
+        return p;
+      }).catch(function () { return p; });
+    }).catch(function () { return p; });
   });
 }
 
