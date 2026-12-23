@@ -1754,6 +1754,25 @@
      flies to the molecule, stage 2 (tapping it again once arrived)
      opens its detail. Dragging never changes the selection. */
   var ptrs = {}, pinch = null;
+  /* World point under a screen position, on the plane through the
+     free-camera target perpendicular to the view direction — the
+     focus point for pinch / wheel zoom (common map grammar,
+     2026-12-23: every STUDIO 3D map zooms toward the gesture's
+     centre, not the screen centre). */
+  var _fv = null, _fn = null;
+  function focalPoint(cx, cy){
+    if (!WK.camera || !WK.free) return null;
+    var rect = vp.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    if (!_fv){ _fv = new THREE.Vector3(); _fn = new THREE.Vector3(); }
+    _fv.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1, 0.5)
+      .unproject(WK.camera).sub(WK.camera.position).normalize();
+    WK.camera.getWorldDirection(_fn);
+    var denom = _fv.dot(_fn);
+    if (Math.abs(denom) < 1e-6) return null;
+    var t = WK.free.tgt.clone().sub(WK.camera.position).dot(_fn) / denom;
+    return WK.camera.position.clone().addScaledVector(_fv, t);
+  }
   function panBy(dx, dy){
     enterFree("pan");
     if (!WK.free || !WK.camera) return;
@@ -1787,7 +1806,7 @@
       wdrag.id = null;
     } else {
       wdrag.id = ev.pointerId; wdrag.lastX = ev.clientX; wdrag.lastY = ev.clientY;
-      wdrag.sx = ev.clientX; wdrag.sy = ev.clientY; wdrag.t0 = performance.now();
+      wdrag.sx = ev.clientX; wdrag.sy = ev.clientY; wdrag.t0 = ev.timeStamp;
       wdrag.moved = 0; wdrag.pan = (ev.button === 2 || !!ev.shiftKey);
       if (WK.free){ WK.free.vth = 0; WK.free.vph = 0; WK.free.vrad = 0; WK.free.panv.set(0, 0, 0); }
     }
@@ -1806,7 +1825,10 @@
         var ncx = (a.x + b.x) / 2, ncy = (a.y + b.y) / 2;
         enterFree("pinch");
         if (WK.free){
+          var oldRad = WK.free.rad;
+          var W = focalPoint(ncx, ncy);
           WK.free.rad *= Math.exp(-(nd - pinch.d) / 200);
+          if (W) WK.free.tgt.addScaledVector(W.sub(WK.free.tgt), 1 - WK.free.rad / oldRad);
           clampFree();
         }
         panBy(ncx - pinch.cx, ncy - pinch.cy);
@@ -1843,9 +1865,34 @@
     if (ev.pointerId !== wdrag.id) return;
     wdrag.id = null; WK.dragging = false;
     vp.classList.remove("dragging");
-    var quick = performance.now() - wdrag.t0 < 450;
-    if (wdrag.moved < 9 && quick && !wdrag.pan) handleTap(wdrag.sx, wdrag.sy);
+    var quick = ev.timeStamp - wdrag.t0 < 450;
+    if (wdrag.moved < 8 && quick && !wdrag.pan){
+      /* double-tap = back to the default (rail) view (common map
+         grammar, 2026-12-23): a second tap within 320ms near the
+         first resets instead of selecting */
+      var now = ev.timeStamp; /* event time, not handler time */
+      if (lastTap.t && now - lastTap.t < 320 && Math.hypot(wdrag.sx - lastTap.x, wdrag.sy - lastTap.y) < 48){
+        lastTap.t = 0;
+        resetToRail();
+      } else {
+        lastTap = { t: now, x: wdrag.sx, y: wdrag.sy };
+        handleTap(wdrag.sx, wdrag.sy);
+      }
+    }
     kick();
+  }
+  var lastTap = { t: 0, x: 0, y: 0 };
+  /* The default view of this map is the rail view of the current
+     target — the view the walk opens with. Fly back to it the same
+     way a stage-1 tap flies to its molecule. */
+  function resetToRail(){
+    if (!WK.camera || !WK.items.length) return;
+    var rc = railCamFor(Math.max(0, Math.min(WK.items.length - 1, WK.target)));
+    flyTo(rc.pos, rc.look, 900, function(){
+      WK.camMode = "rail"; WK.zoom = 0; WK.zoomTarget = 0;
+      WK.labelsDirty = true;
+      kick();
+    });
   }
   vp.addEventListener("pointerup", walkDragEnd);
   vp.addEventListener("pointercancel", walkDragEnd);
@@ -1855,14 +1902,24 @@
     markInteracted();
     var dy = ev.deltaY * (ev.deltaMode === 1 ? 33 : (ev.deltaMode === 2 ? 400 : 1));
     if (WK.camMode === "free"){
-      if (WK.free){ WK.free.rad *= Math.exp(dy / 340); WK.free.vrad = 0; clampFree(); }
+      if (WK.free){
+        var W1 = focalPoint(ev.clientX, ev.clientY);
+        WK.free.rad *= Math.exp(dy / 340); WK.free.vrad = 0;
+        if (W1) WK.free.tgt.addScaledVector(W1.sub(WK.free.tgt), 1 - Math.exp(dy / 340));
+        clampFree();
+      }
       kick();
       return;
     }
     if (ev.ctrlKey){
       /* trackpad pinch: take free control and dolly */
       enterFree("wheel-ctrl");
-      if (WK.free){ WK.free.rad *= Math.exp(dy / 340); clampFree(); }
+      if (WK.free){
+        var W2 = focalPoint(ev.clientX, ev.clientY);
+        WK.free.rad *= Math.exp(dy / 340);
+        if (W2) WK.free.tgt.addScaledVector(W2.sub(WK.free.tgt), 1 - Math.exp(dy / 340));
+        clampFree();
+      }
       kick();
       return;
     }
@@ -2143,7 +2200,7 @@
   /* Empty-space tap: close the info card and clear the selection
      (user, 2026-12-22), in the walk view and the overview alike.
      Reaching handleTap already means the gesture was a true tap —
-     walkDragEnd forwards only gestures under its movement (< 9px)
+     walkDragEnd forwards only gestures under its movement (< 8px)
      and duration (< 450ms) thresholds, and a finger left over from
      a pinch is seeded with moved = 99, so drags and pinches never
      arrive here. The camera does not move, and the card stays
@@ -2312,6 +2369,34 @@
   var fsBtn = $("m3-fs-btn"), fsCloseBtn = $("m3-fs-close");
   var fsFallback = false, fsHistArmed = false, fsSelfPop = false;
   function fsOn(){ return !!(document.fullscreenElement || document.webkitFullscreenElement || fsFallback); }
+  /* ---------- fullscreen route selection (2026-12-23, swipe-exit fix) ----------
+     (1) iOS / iPadOS Safari exits native fullscreen on a downward
+     swipe from the top edge — a browser gesture no page code can
+     suppress — and that swipe is this map's main drag, so on Apple
+     touch devices the fallback frame is taken from the start.
+     Detection is capability-based: iPadOS 13+ sends a desktop Mac
+     UA, but its platform is MacIntel WITH multi-touch, while a real
+     Mac reports maxTouchPoints 0. (2) A native request can also
+     "succeed" in an in-app WebView while the section never actually
+     fills the viewport, leaving the state claiming fullscreen over
+     an embedded view (user report, 2026-12-23, COSMOS): entry is
+     therefore judged by measurement in enterFs below — if the
+     section does not cover the visible viewport shortly after
+     entry, the native route counts as failed and the fallback
+     frame takes over. */
+  function fsTouchIOS(){
+    var p = navigator.platform || "", ua = navigator.userAgent || "";
+    if (/iP(hone|ad|od)/.test(p) || /iP(hone|ad|od)/.test(ua)) return true;
+    return p === "MacIntel" && (navigator.maxTouchPoints || 0) > 1;
+  }
+  function fsCoversVp(el){
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    var vv = window.visualViewport;
+    var W = vv ? vv.width : window.innerWidth, H = vv ? vv.height : window.innerHeight;
+    return r.width >= W - 8 && r.height >= H - 8 && Math.abs(r.left) <= 8 && Math.abs(r.top) <= 8;
+  }
+  function fsDisplayFull() { try { return !window.matchMedia || window.matchMedia("(display-mode: fullscreen)").matches; } catch (e) { return true; } }
   /* The detail overlay (#m3-detail) is a SIBLING of this section in
      the page DOM, not a child — so while the section is fullscreen it
      paints behind the map on both paths (the native top layer shows
@@ -2362,6 +2447,7 @@
     if (fsOn()) return;
     fsAttemptDone = false;
     adoptDetail();
+    if (fsTouchIOS()){ enterFsFallback(); return; }
     var p = null;
     try {
       if (rootEl.requestFullscreen) p = rootEl.requestFullscreen();
@@ -2380,6 +2466,19 @@
       if (!fsAttemptDone && !document.fullscreenElement && !document.webkitFullscreenElement && !fsFallback)
         enterFsFallback();
     }, 600);
+    /* Reality check (see the route-selection note above): native
+       engaged on paper but the section does not cover the viewport
+       — leave native and take the fallback frame. Runs regardless
+       of fsAttemptDone: if the user already left, no fullscreen
+       element remains and this is a no-op. */
+    setTimeout(function(){
+      if (fsFallback) return;
+      var nel = document.fullscreenElement || document.webkitFullscreenElement;
+      if (nel === rootEl && !(fsCoversVp(rootEl) && fsDisplayFull())){
+        try { if (document.exitFullscreen) document.exitFullscreen(); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (e) {}
+        enterFsFallback();
+      }
+    }, 700);
     setTimeout(syncFsUI, 400);
   }
   function exitFs(){
