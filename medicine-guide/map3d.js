@@ -2300,14 +2300,39 @@
   var fsBtn = $("m3-fs-btn"), fsCloseBtn = $("m3-fs-close");
   var fsFallback = false, fsHistArmed = false, fsSelfPop = false;
   function fsOn(){ return !!(document.fullscreenElement || document.webkitFullscreenElement || fsFallback); }
+  /* The detail overlay (#m3-detail) is a SIBLING of this section in
+     the page DOM, not a child — so while the section is fullscreen it
+     paints behind the map on both paths (the native top layer shows
+     only the fullscreen element's subtree; the fallback frame sits at
+     z-index 1400 over the overlay's 90) and a second tap on a model
+     looked like nothing happened (user report, 2026-12-22). While
+     fullscreen is on, the overlay is adopted into the section so it
+     renders above the map; when fullscreen ends it returns to its
+     exact original place, so normal-mode behaviour is unchanged.
+     It cannot live in the section permanently: the section's retained
+     `rise` entrance animation leaves a transform on it, which would
+     make the section the containing block for the fixed overlay in
+     normal page flow and break its viewport positioning. */
+  var detailHome = detailEl ? { parent: detailEl.parentNode, next: detailEl.nextSibling } : null;
+  function adoptDetail(){
+    if (detailEl && detailHome && detailEl.parentNode !== rootEl) rootEl.appendChild(detailEl);
+  }
+  function releaseDetail(){
+    if (!detailEl || !detailHome || detailEl.parentNode !== rootEl) return;
+    if (detailHome.next && detailHome.next.parentNode === detailHome.parent)
+      detailHome.parent.insertBefore(detailEl, detailHome.next);
+    else detailHome.parent.appendChild(detailEl);
+  }
   function syncFsUI(){
     var on = fsOn();
+    if (on) adoptDetail(); else releaseDetail();
     if (fsBtn) fsBtn.hidden = on;
     if (fsCloseBtn) fsCloseBtn.hidden = !on;
     kick();
   }
   function enterFsFallback(){
     if (fsFallback) return;
+    adoptDetail();
     fsFallback = true;
     rootEl.classList.add("m3-fs-fallback");
     try { history.pushState({ m3fs: true }, ""); fsHistArmed = true; } catch (e) {}
@@ -2315,6 +2340,7 @@
   }
   function enterFs(){
     if (fsOn()) return;
+    adoptDetail();
     var p = null;
     try {
       if (rootEl.requestFullscreen) p = rootEl.requestFullscreen();
