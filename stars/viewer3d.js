@@ -15,8 +15,10 @@
      (HYG Database v4.1), so the figure is a true 3D structure. */
 (function(){
 "use strict";
-var overlay=document.getElementById('viewerOverlay');
+var home=document.getElementById('viewerHome');
+var stage=document.getElementById('viewerStage');
 var canvas=document.getElementById('viewerCanvas');
+var viewerActive=false;
 var titleEl=document.getElementById('viewerTitle');
 var loadEl=document.getElementById('viewerLoading');
 var noteEl=document.getElementById('viewerNote');
@@ -51,7 +53,8 @@ function initThree(){
 }
 function resize(){
   if(!renderer) return;
-  var w=canvas.clientWidth||window.innerWidth, h=canvas.clientHeight||window.innerHeight;
+  if(!canvas.clientWidth || !canvas.clientHeight) return;
+  var w=canvas.clientWidth, h=canvas.clientHeight;
   renderer.setSize(w, h, false);
   camera.aspect=w/h; camera.updateProjectionMatrix();
   fitDist=4.35/Math.min(1, camera.aspect);
@@ -691,7 +694,7 @@ function clearCurrent(){
 }
 function animate(){
   raf=requestAnimationFrame(animate);
-  if(!renderer || overlay.hidden) return;
+  if(!renderer || !viewerActive) return;
   resize();
   if(!dragging){ rot.y+=vel.y; rot.x+=vel.x; vel.x*=0.94; vel.y=vel.y*0.94+0.0035*0.06; }
   dist+=(targetDist-dist)*0.12;
@@ -714,30 +717,115 @@ canvas.addEventListener('pointermove', function(e){
   var ps=pList();
   if(ps.length===2){
     var d=Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y);
-    if(pinchD>0) targetDist=Math.max(fitDist*0.5, Math.min(fitDist*2.4, targetDist*pinchD/Math.max(20,d)));
+    if(pinchD>0 && fsOn()) targetDist=Math.max(fitDist*0.5, Math.min(fitDist*2.4, targetDist*pinchD/Math.max(20,d)));
     pinchD=d;
   } else if(dragging){
     var dx=e.clientX-lastX, dy=e.clientY-lastY;
     lastX=e.clientX; lastY=e.clientY;
-    rot.y+=dx*0.008; rot.x+=dy*0.008;
-    rot.x=Math.max(-1.45, Math.min(1.45, rot.x));
-    vel.y=dx*0.008; vel.x=dy*0.008;
+    if(fsOn()){
+      rot.y+=dx*0.008; rot.x+=dy*0.008;
+      rot.x=Math.max(-1.45, Math.min(1.45, rot.x));
+      vel.y=dx*0.008; vel.x=dy*0.008;
+    } else {
+      /* embedded: horizontal drag rotates; vertical swipes belong
+         to the detail page's scroll (canvas is touch-action:pan-y) */
+      rot.y+=dx*0.008;
+      vel.y=dx*0.008; vel.x=0;
+    }
   }
 });
 function pEnd(e){ delete pointers[e.pointerId]; if(!pList().length) dragging=false; pinchD=0; }
 canvas.addEventListener('pointerup', pEnd);
 canvas.addEventListener('pointercancel', pEnd);
 canvas.addEventListener('wheel', function(e){
+  if(!fsOn()) return; /* embedded: the wheel scrolls the detail page */
   e.preventDefault();
   targetDist=Math.max(fitDist*0.5, Math.min(fitDist*2.4, targetDist + (e.deltaY>0? 0.5: -0.5)));
 }, {passive:false});
 
+/* ---------- embedded viewer + fullscreen, two-tier (2026-12-23) ----------
+   The viewer stage is embedded at the top of the detail (the old
+   separate "View in 3D" screen is gone). Its own button takes the
+   STAGE fullscreen: Native Fullscreen API first; devices without
+   element fullscreen (iPhone Safari, in-app WebViews) get the fixed
+   fallback frame (.cosmos-fs-fallback, the MEDICINE pattern) sized
+   to the visible viewport (100dvh / --cosmos-vh, kept in sync by
+   app.js), with a history entry so the device back button leaves
+   fullscreen too. resize() runs every animation frame from the
+   canvas's real client size, so rotation / resize / fullscreen
+   changes re-fit the 3D view continuously.
+   Scroll grammar (detail rule): embedded, the canvas is
+   touch-action:pan-y — a one-finger vertical swipe scrolls the
+   detail page and only the horizontal drag component rotates;
+   wheel zoom is disabled. In fullscreen the canvas takes every
+   gesture (full drag rotate, pinch zoom, wheel zoom). */
+var fsBtn=document.getElementById('stageFsBtn');
+var fsCloseBtn=document.getElementById('stageFsClose');
+var fsFallback=false, fsHistArmed=false, fsSelfPop=false;
+function fsNativeEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function fsOn(){ return fsNativeEl()===stage || fsFallback; }
+function syncFsUI(){
+  /* another surface (the sky) is the fullscreen element: leave this
+     surface's state exactly as it is */
+  var nel=fsNativeEl();
+  if(nel && nel!==stage && !fsFallback) return;
+  var on=fsOn();
+  stage.classList.toggle('cosmos-fs-on', on);
+  if(fsBtn) fsBtn.hidden=on;
+  if(fsCloseBtn) fsCloseBtn.hidden=!on;
+  resize();
+}
+function enterFsFallback(){
+  if(fsFallback) return;
+  fsFallback=true;
+  stage.classList.add('cosmos-fs-fallback');
+  try{ history.pushState({cosmosViewerFs:true}, ''); fsHistArmed=true; }catch(e){}
+  syncFsUI();
+}
+function enterFs(){
+  if(fsOn()) return;
+  var p=null;
+  try{
+    if(stage.requestFullscreen) p=stage.requestFullscreen();
+    else if(stage.webkitRequestFullscreen) p=stage.webkitRequestFullscreen();
+  }catch(e){ p=null; }
+  if(p && p.catch) p.catch(function(){ enterFsFallback(); });
+  else if(!stage.requestFullscreen && !stage.webkitRequestFullscreen) enterFsFallback();
+  setTimeout(syncFsUI, 400);
+}
+function exitFs(){
+  if(fsNativeEl()===stage){
+    if(document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+  } else if(fsFallback){
+    fsFallback=false;
+    stage.classList.remove('cosmos-fs-fallback');
+    if(fsHistArmed){ fsHistArmed=false; fsSelfPop=true; try{ history.back(); }catch(e){} }
+    syncFsUI();
+  }
+}
+if(fsBtn) fsBtn.addEventListener('click', enterFs);
+if(fsCloseBtn) fsCloseBtn.addEventListener('click', exitFs);
+document.addEventListener('fullscreenchange', syncFsUI);
+document.addEventListener('webkitfullscreenchange', syncFsUI);
+window.addEventListener('popstate', function(){
+  if(fsSelfPop){ fsSelfPop=false; return; }
+  if(fsFallback){
+    fsFallback=false; fsHistArmed=false;
+    stage.classList.remove('cosmos-fs-fallback');
+    syncFsUI();
+  }
+});
+window.addEventListener('resize', function(){ if(fsOn()) resize(); });
+window.addEventListener('orientationchange', function(){ if(fsOn()) resize(); });
+if(window.visualViewport) window.visualViewport.addEventListener('resize', function(){ if(fsOn()) resize(); });
+
 window.CosmosViewer={
-  open: function(ref, title, note){
+  open: function(ref, title, note, container){
     if(!initThree()){ return; }
-    overlay.hidden=false;
-    document.body.style.overflow='hidden';
-    titleEl.textContent=title||'';
+    if(container && stage.parentNode!==container) container.appendChild(stage);
+    viewerActive=true;
+    if(titleEl) titleEl.textContent=title||'';
     /* tiangong/starlink are real dimension-built models now, and the deep-sky /
        constellation models are built from the real objects' data: all take the
        plain model note. The schematic note survives only for legacy refs. */
@@ -762,12 +850,13 @@ window.CosmosViewer={
     } else place();
   },
   close: function(){
-    overlay.hidden=true;
+    if(fsOn()) exitFs();
+    viewerActive=false;
     cancelAnimationFrame(raf);
     clearCurrent();
-    if(document.getElementById('detailOverlay').hidden) document.body.style.overflow='';
-  }
+    if(home && stage.parentNode!==home) home.appendChild(stage);
+  },
+  embed: function(container, ref, title, note){ this.open(ref, title, note, container); },
+  isFullscreen: function(){ return fsOn(); }
 };
-document.getElementById('viewerBack').addEventListener('click', function(){ window.CosmosViewer.close(); });
-document.getElementById('viewerClose').addEventListener('click', function(){ window.CosmosViewer.close(); });
 })();
