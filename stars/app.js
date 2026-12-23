@@ -331,6 +331,25 @@ function drawSky(){
   if(skyDirty || now.getTime()-lastCompute>20000) computeSky(now);
   if(now.getTime()-lastSatCompute>600) computeSats(now);
   skyDirty=false;
+  /* flick inertia + double-tap home tween (common map grammar,
+     2026-12-23): inertia advances the target with the shared
+     exp(-3.2 dt) decay; the home tween eases target + fov back to
+     the opening view (az 180 / alt 28 / fov 90) */
+  var nowMs=performance.now();
+  var dtF=skyLastFrame? Math.min(0.05, (nowMs-skyLastFrame)/1000) : 0.016;
+  skyLastFrame=nowMs;
+  if(skyHome){
+    var hp=Math.min(1, (nowMs-skyHome.t0)/skyHome.dur), he=hp*hp*(3-2*hp);
+    targetView.az=mod360(skyHome.fAz+(skyHome.tAz-skyHome.fAz)*he);
+    targetView.alt=skyHome.fAlt+(28-skyHome.fAlt)*he;
+    view.fov=skyHome.fFov+(90-skyHome.fFov)*he;
+    if(hp>=1) skyHome=null;
+  } else if(skyVel && !drag && !holdMode){
+    targetView.az=mod360(targetView.az + skyVel.az*dtF);
+    targetView.alt=Math.max(-15, Math.min(88, targetView.alt + skyVel.alt*dtF));
+    var dk=Math.exp(-3.2*dtF); skyVel.az*=dk; skyVel.alt*=dk;
+    if(Math.hypot(skyVel.az, skyVel.alt)<3) skyVel=null;
+  }
   /* smooth view toward target (sensor mode / inertia) */
   var daz=((targetView.az-view.az+540)%360)-180;
   view.az=mod360(view.az+daz*0.18);
@@ -631,17 +650,42 @@ function shortSatName(id){ return {iss:'ISS', css:'CSS', hst:'Hubble', starlink:
    a tap selects the object and shows its information card, a tap
    on empty sky clears the selection. No selection ring. */
 var drag=null, moved=0;
-var skyPtrs={}, skyPinchD=0;
+var skyPtrs={}, skyPinchD=0, skyPinchMid=null;
+var skyVel=null, skyHome=null, dragVel={az:0, alt:0}, skyLastTap=null, skyLastFrame=0;
 function ptrPos(e){ var r=canvas.getBoundingClientRect(); return [ (e.clientX-r.left), (e.clientY-r.top) ]; }
+/* Angular offset (degrees) of a canvas point from the view centre
+   at a given fov — the basis of focal pinch / wheel zoom: the world
+   direction under the gesture centre stays under it (common map
+   grammar, 2026-12-23). */
+function skyAngOff(mx, my, fov){
+  var sc=(canvas.clientHeight/2)/Math.tan(fov*Math.PI/360);
+  return [ Math.atan((mx-canvas.clientWidth/2)/sc)*180/Math.PI,
+           Math.atan((canvas.clientHeight/2-my)/sc)*180/Math.PI ];
+}
+function skyFocalShift(mx, my, fovOld, fovNew){
+  if(fovOld===fovNew) return;
+  var o=skyAngOff(mx, my, fovOld), n=skyAngOff(mx, my, fovNew);
+  targetView.az=mod360(targetView.az + (o[0]-n[0]));
+  targetView.alt=Math.max(-15, Math.min(88, targetView.alt + (o[1]-n[1])));
+}
+function resetSkyView(){
+  var cur=targetView.az, dAz=((180-cur+540)%360)-180;
+  skyHome={ t0:performance.now(), dur:600, fAz:cur, tAz:cur+dAz, fAlt:targetView.alt, fFov:view.fov };
+  skyVel=null;
+}
 canvas.addEventListener('pointerdown', function(e){
   skyPtrs[e.pointerId]={x:e.clientX, y:e.clientY};
+  skyVel=null; skyHome=null;
   var n=Object.keys(skyPtrs).length;
   if(n===2){
     var ps=Object.keys(skyPtrs).map(function(k){ return skyPtrs[k]; });
     skyPinchD=Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y);
+    skyPinchMid={x:(ps[0].x+ps[1].x)/2, y:(ps[0].y+ps[1].y)/2};
     moved=999; /* a pinch is never a tap */
   } else {
-    drag={x:e.clientX, y:e.clientY, az:targetView.az, alt:targetView.alt}; moved=0;
+    drag={x:e.clientX, y:e.clientY, az:targetView.az, alt:targetView.alt, lx:e.clientX, ly:e.clientY, lt:performance.now()};
+    dragVel={az:0, alt:0};
+    moved=0;
   }
   canvas.setPointerCapture(e.pointerId);
 });
@@ -651,8 +695,24 @@ canvas.addEventListener('pointermove', function(e){
   if(n===2){
     var ps=Object.keys(skyPtrs).map(function(k){ return skyPtrs[k]; });
     var d=Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y);
-    if(skyPinchD>0 && d>0 && !holdMode) view.fov=Math.max(28, Math.min(110, view.fov*skyPinchD/d));
+    var nmid={x:(ps[0].x+ps[1].x)/2, y:(ps[0].y+ps[1].y)/2};
+    if(!holdMode){
+      var k2=view.fov/canvas.clientHeight;
+      /* two-finger drag = pan: the midpoint's movement shifts the
+         view with the same signs as a one-finger drag */
+      if(skyPinchMid){
+        targetView.az=mod360(targetView.az - (nmid.x-skyPinchMid.x)*k2);
+        targetView.alt=Math.max(-15, Math.min(88, targetView.alt + (nmid.y-skyPinchMid.y)*k2));
+      }
+      if(skyPinchD>0 && d>0){
+        var fovOld=view.fov;
+        view.fov=Math.max(28, Math.min(110, view.fov*skyPinchD/d));
+        var r=canvas.getBoundingClientRect();
+        skyFocalShift(nmid.x-r.left, nmid.y-r.top, fovOld, view.fov);
+      }
+    }
     skyPinchD=d;
+    skyPinchMid=nmid;
     return;
   }
   if(!drag) return;
@@ -660,24 +720,51 @@ canvas.addEventListener('pointermove', function(e){
   moved=Math.max(moved, Math.abs(dx)+Math.abs(dy));
   if(holdMode) return;
   var k=view.fov/canvas.clientHeight;
-  targetView.az=mod360(drag.az + dx*k);
+  /* grab grammar (common to every STUDIO 3D map, 2026-12-23): the
+     sky follows the finger — dragging right pulls the scene right,
+     so the view azimuth decreases (the projection puts a star's
+     screen x at tan(starAz - viewAz); altitude already follows) */
+  targetView.az=mod360(drag.az - dx*k);
   targetView.alt=Math.max(-15, Math.min(88, drag.alt + dy*k));
+  /* flick velocity (deg/s), blended per move event */
+  var nowT=performance.now(), dts=Math.max(1, nowT-drag.lt)/1000;
+  var vAz=-((e.clientX-drag.lx)*k)/dts, vAl=((e.clientY-drag.ly)*k)/dts;
+  dragVel.az=dragVel.az*0.6+vAz*0.4; dragVel.alt=dragVel.alt*0.6+vAl*0.4;
+  drag.lx=e.clientX; drag.ly=e.clientY; drag.lt=nowT;
 });
 canvas.addEventListener('pointerup', function(e){
   delete skyPtrs[e.pointerId];
-  if(Object.keys(skyPtrs).length<2) skyPinchD=0;
-  if(drag && moved<7){
+  if(Object.keys(skyPtrs).length<2){ skyPinchD=0; skyPinchMid=null; }
+  if(drag && moved<8){
+    /* double-tap = back to the default view (common map grammar,
+       2026-12-23): a second tap within 320ms near the first resets
+       instead of selecting */
+    var nowT=e.timeStamp; /* event timeStamp, not handler time: on a busy main thread the
+       handler can run hundreds of ms after the tap itself */
+    if(skyLastTap && nowT-skyLastTap.t<320 && Math.hypot(e.clientX-skyLastTap.x, e.clientY-skyLastTap.y)<48){
+      skyLastTap=null;
+      resetSkyView();
+      drag=null;
+      return;
+    }
+    skyLastTap={t:nowT, x:e.clientX, y:e.clientY};
     var p=ptrPos(e), dpr=canvas.width/canvas.clientWidth;
     var px=p[0]*dpr, py=p[1]*dpr, best=null, bd=1e9;
     hitTargets.forEach(function(h){ var d=Math.hypot(h.x-px, h.y-py); if(d<h.r*dpr+10 && d<bd){ bd=d; best=h; } });
     if(best) selectSky(best.ref);
     else deselectSky();
+  } else if(drag && !holdMode && (Math.abs(dragVel.az)>4 || Math.abs(dragVel.alt)>4)){
+    /* flick: hand the drag's velocity to the inertia glide */
+    skyVel={az:dragVel.az, alt:dragVel.alt};
   }
   drag=null;
 });
 canvas.addEventListener('wheel', function(e){
   e.preventDefault();
+  var fovOld=view.fov;
   view.fov=Math.max(28, Math.min(110, view.fov + (e.deltaY>0? 5: -5)));
+  var r=canvas.getBoundingClientRect();
+  skyFocalShift(e.clientX-r.left, e.clientY-r.top, fovOld, view.fov);
 }, {passive:false});
 /* Touch: a gesture that starts on the sky belongs to the sky. Browsers that
    ignore touch-action would otherwise take the gesture over for page
@@ -1055,6 +1142,49 @@ var skyWrap=$('skyWrap'), skyFsBtn=$('skyFsBtn'), skyFsCloseBtn=$('skyFsClose');
 var skyFsFallback=false, skyFsHistArmed=false, skyFsSelfPop=false;
 function skyFsNativeEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
 function skyFsOn(){ return skyFsNativeEl()===skyWrap || skyFsFallback; }
+/* ---------- fullscreen route selection (2026-12-23, swipe-exit fix) ----------
+   Two defects, one rule: the route is chosen by the environment and
+   the result is judged by measurement, never by API success alone.
+   (1) iOS / iPadOS Safari exits native fullscreen on a downward
+   swipe from the top edge — a browser gesture no page code can
+   suppress — and that swipe is this view's main drag. On Apple
+   touch devices the fallback frame is therefore taken from the
+   start. Detection is capability-based, not UA-based: iPadOS 13+
+   sends a desktop Mac UA, but its platform is MacIntel WITH
+   multi-touch, while a real Mac reports maxTouchPoints 0.
+   (2) In-app WebViews can resolve requestFullscreen (and even fire
+   fullscreenchange) while the element never actually fills the
+   viewport; the state then claims fullscreen over an embedded view
+   and the button offers "exit" for a fullscreen that is not there
+   (user report, 2026-12-23). After entry the element is measured:
+   if it does not cover the visible viewport, the native route is
+   treated as failed and the fallback frame takes over, so the
+   state drawn by syncSkyFsUI always matches reality. */
+function skyFsTouchIOS(){
+  var p=navigator.platform||'', ua=navigator.userAgent||'';
+  if(/iP(hone|ad|od)/.test(p)||/iP(hone|ad|od)/.test(ua)) return true;
+  return p==='MacIntel' && (navigator.maxTouchPoints||0)>1;
+}
+function skyFsCoversVp(el){
+  if(!el) return false;
+  var r=el.getBoundingClientRect();
+  var vv=window.visualViewport;
+  var W=vv?vv.width:window.innerWidth, H=vv?vv.height:window.innerHeight;
+  return r.width>=W-8 && r.height>=H-8 && Math.abs(r.left)<=8 && Math.abs(r.top)<=8;
+}
+function skyFsDisplayFull(){ try{ return !window.matchMedia || window.matchMedia('(display-mode: fullscreen)').matches; }catch(e){ return true; } }
+var skyFsRealT=null;
+function skyFsArmReality(){
+  if(skyFsRealT) return;
+  skyFsRealT=setTimeout(function(){
+    skyFsRealT=null;
+    if(skyFsFallback) return;
+    if(skyFsNativeEl()===skyWrap && !(skyFsCoversVp(skyWrap) && skyFsDisplayFull())){
+      try{ if(document.exitFullscreen) document.exitFullscreen(); else if(document.webkitExitFullscreen) document.webkitExitFullscreen(); }catch(e){}
+      enterSkyFsFallback();
+    }
+  }, 700);
+}
 var fsAdoptHomes=null;
 function fsAdoptOverlays(){
   if(fsAdoptHomes) return;
@@ -1085,6 +1215,7 @@ function syncSkyFsUI(){
   var nel=skyFsNativeEl();
   if(nel && nel!==skyWrap && !skyFsFallback) return;
   var on=skyFsOn();
+  if(on && skyFsNativeEl()===skyWrap) skyFsArmReality();
   skyWrap.classList.toggle('cosmos-fs-on', on);
   if(skyFsBtn) skyFsBtn.hidden=on;
   if(skyFsCloseBtn) skyFsCloseBtn.hidden=!on;
@@ -1103,6 +1234,7 @@ function enterSkyFsFallback(){
 function enterSkyFs(){
   if(skyFsOn()) return;
   fsAdoptOverlays();
+  if(skyFsTouchIOS()){ enterSkyFsFallback(); return; }
   var p=null;
   try{
     if(skyWrap.requestFullscreen) p=skyWrap.requestFullscreen();
@@ -1111,6 +1243,7 @@ function enterSkyFs(){
   if(p && p.catch) p.catch(function(){ enterSkyFsFallback(); });
   else if(!skyWrap.requestFullscreen && !skyWrap.webkitRequestFullscreen) enterSkyFsFallback();
   setTimeout(syncSkyFsUI, 400);
+  skyFsArmReality();
 }
 function exitSkyFs(){
   if(skyFsNativeEl()===skyWrap){
