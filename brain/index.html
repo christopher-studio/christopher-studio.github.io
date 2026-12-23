@@ -1485,23 +1485,23 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       links.hidden = true;
     }
     if (window.__libLens) {
-      ["cf", "sc"].forEach(function (kind) {
+      ["cf", "sc", "fl"].forEach(function (kind) {
         var txt = window.__libLens(i, t, kind);
         if (!txt) return;
         var det = document.createElement("details");
         det.className = "lib-lens";
         var sum = document.createElement("summary");
         sum.className = "lib-lens-h";
-        sum.textContent = window.__libLensHead(kind === "cf" ? "cf" : "sc");
+        sum.textContent = window.__libLensHead(kind);
         det.appendChild(sum);
         var p = document.createElement("p");
         p.className = "lib-lens-p";
         p.textContent = txt;
         det.appendChild(p);
-        if (kind === "cf") {
+        if (kind === "cf" || kind === "fl") {
           var n = document.createElement("p");
           n.className = "lib-lens-note";
-          n.textContent = window.__libLensHead("cfNote");
+          n.textContent = window.__libLensHead(kind === "cf" ? "cfNote" : "flNote");
           det.appendChild(n);
         }
         body.appendChild(det);
@@ -1721,7 +1721,9 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "takeawayHead": {"ja":"持ち帰り","en":"Takeaway","ko":"핵심 한 줄","zh":"一句话要点","zht":"一句話要點","es":"La idea clave","fr":"À retenir","de":"Kernaussage","pt":"A ideia central","it":"Il punto chiave"},
   "cfHead": {"ja":"もし無かったら","en":"If it didn't exist","ko":"만약 없었다면","zh":"如果没有它","zht":"如果沒有它","es":"Si no existiera","fr":"Si ça n'existait pas","de":"Wenn es das nicht gäbe","pt":"Se não existisse","it":"Se non esistesse"},
   "scHead": {"ja":"体感換算","en":"In body scale","ko":"체감으로 바꾸면","zh":"换算成体感","zht":"換算成體感","es":"En escala humana","fr":"À échelle humaine","de":"Im Körpermaß","pt":"Em escala humana","it":"In scala umana"},
+  "flHead": {"ja":"表と裏","en":"Two faces","ko":"두 얼굴","es":"Dos caras","fr":"Deux faces","zh":"两面","zht":"兩面","pt":"Duas faces","de":"Zwei Seiten","it":"Due facce"},
   "cfNote": {"ja":"視点・考察：事実ではなく、根拠にもとづく推論です","en":"A viewpoint: reasoned inference from the facts, not a fact itself","ko":"관점·고찰: 사실이 아니라 근거에 기반한 추론입니다","zh":"观点·考察：不是事实，而是基于依据的推论","zht":"觀點·考察：不是事實，而是基於依據的推論","es":"Un punto de vista: una inferencia razonada, no un hecho","fr":"Un point de vue : une inférence raisonnée, pas un fait","de":"Eine Sichtweise: begründete Folgerung, keine Tatsache","pt":"Um ponto de vista: inferência fundamentada, não um fato","it":"Un punto di vista: un'inferenza ragionata, non un fatto"},
+  "flNote": {"ja":"視点・考察：同じ性質の裏の顔を読む視点です","en":"A viewpoint: reading the other face of the same property","ko":"관점·고찰: 같은 성질의 다른 얼굴을 읽는 관점입니다","zh":"观点·考察：读同一性质另一面的视角","zht":"觀點·考察：讀同一性質另一面的視角","es":"Un punto de vista: leer la otra cara de la misma propiedad","fr":"Un point de vue : lire l’autre face de la même propriété","de":"Eine Sichtweise: die andere Seite derselben Eigenschaft lesen","pt":"Um ponto de vista: ler a outra face da mesma propriedade","it":"Un punto di vista: leggere l’altra faccia della stessa proprietà"},
   "loading": {"ja":"読み込み中…","en":"Loading…","ko":"불러오는 중…","zh":"加载中…","zht":"讀取中…","es":"Cargando...","fr":"Chargement en cours…","de":"Wird geladen…","pt":"Carregando...","it":"Caricamento in corso..."},
   "noConn": {"ja":"この項目に接続はありません（オーファン）。","en":"This entry has no connections (orphan).","ko":"이 항목에는 연결이 없습니다(고아).","zh":"此项目无连接（孤立）。","zht":"此項目無連接（孤立）。","es":"Este elemento no tiene conexión (huérfano).","fr":"Cet élément n'a pas de connexion (orphelin).","de":"Dieses Element hat keine Verbindung (verwaist).","pt":"Este item não tem conexão (órfão).","it":"Questo elemento non ha connessione (orfano)."},
   "title": {"ja":"知識ライブラリ ブレイン・ビュー","en":"Knowledge Library Brain View","ko":"지식 라이브러리 브레인 뷰","zh":"知识库大脑视图","zht":"知識庫大腦檢視器","es":"Visor del cerebro de la biblioteca de conocimientos","fr":"Vue cérébrale de la bibliothèque de connaissances","de":"Wissensbibliothek Brain-View","pt":"Visualizador de Cérebro da Biblioteca de Conhecimento","it":"Visualizzatore della libreria di conoscenza"},
@@ -3947,6 +3949,8 @@ function geoClassify(title, body, genreCode, idx) {
     if (lensCf) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("cfHead")) + '</summary><p class="bv-a-body">' + esc(lensCf) + '</p><p class="bv-lens-note">' + esc(L("cfNote")) + '</p></details>';
     var lensSc = (window.__libLens ? window.__libLens(i, t, "sc") : "");
     if (lensSc) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("scHead")) + '</summary><p class="bv-a-body">' + esc(lensSc) + '</p></details>';
+    var lensFl = (window.__libLens ? window.__libLens(i, t, "fl") : "");
+    if (lensFl) html += '<details class="bv-lens"><summary class="bv-conn-h bv-lens-h">' + esc(L("flHead")) + '</summary><p class="bv-a-body">' + esc(lensFl) + '</p><p class="bv-lens-note">' + esc(L("flNote")) + '</p></details>';
     html += '<h4 class="bv-conn-h">' + esc(fmt("connHead", adj[i].length)) + "</h4>";
     if (adj[i].length) {
       adj[i].slice().sort(function (a, b) { return deg[b.to] - deg[a.to]; }).forEach(function (nb) {
