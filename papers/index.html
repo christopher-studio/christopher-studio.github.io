@@ -325,6 +325,14 @@ ruby rt{font-size:.52em;letter-spacing:.01em}
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PAPERS">
 <meta name="theme-color" content="#131418">
+
+<style>
+/* PA-1 (Lane A, 2026-12-22): paper-grain layer for the notebook background.
+   An SVG feTurbulence noise tile is laid over the existing ruled-paper
+   background (the two original layers are repeated verbatim below, so the
+   settled design is unchanged apart from the added grain). */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),linear-gradient(90deg, rgba(0,0,0,0) 0 26px, rgba(216,84,62,.35) 26px 27.5px, rgba(0,0,0,0) 27.5px),repeating-linear-gradient(180deg, rgba(46,95,163,0) 0 27px, rgba(46,95,163,.13) 27px 28px)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -3130,7 +3138,57 @@ else init();
 </script>
 
 
+
+<script>
+/* PA-2 (Lane A, 2026-12-22): CountUp for the paper total in #countChip.
+   Inventory total only (rule X-6) — the settled value is never changed,
+   it is counted up to once, on first view; language re-renders and
+   prefers-reduced-motion keep the plain settled value. */
+(function () {
+  "use strict";
+  var chip = document.getElementById("countChip");
+  if (!chip) return;
+  var REDUCED = false;
+  try { REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (REDUCED || typeof window.IntersectionObserver !== "function") return;
+  var done = false, busy = false, seen = false;
+  function attempt() {
+    if (done || busy) return;
+    var txt = chip.textContent || "";
+    var m = txt.match(/\d[\d,]*/);
+    if (!m) return;
+    var target = parseInt(m[0].replace(/,/g, ""), 10);
+    if (!(target > 0)) return;
+    var idx = txt.indexOf(m[0]);
+    busy = true;
+    var t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 1100);
+      var e = 1 - Math.pow(1 - k, 3);
+      chip.textContent = txt.slice(0, idx) + Math.round(target * e).toLocaleString("en-US") + txt.slice(idx + m[0].length);
+      if (k < 1) requestAnimationFrame(step); else { busy = false; done = true; }
+    }
+    requestAnimationFrame(step);
+  }
+  new MutationObserver(function () { if (seen) attempt(); }).observe(chip, { childList: true, characterData: true, subtree: true });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { seen = true; attempt(); io.disconnect(); } });
+  }, { threshold: 0.2 });
+  io.observe(chip);
+})();
+</script>
+
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+<!-- X-2 footer elevation (footer.design grammar) for PAPERS.
+     INSERT: immediately BEFORE the room's existing <footer> content (or as the
+     first child of the existing <footer>). Do not remove or move the existing
+     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">PAPERS</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain-globe/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+</div>
+<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--edge);color:var(--ink)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--ink)}</style>
 </body>
 </html>
