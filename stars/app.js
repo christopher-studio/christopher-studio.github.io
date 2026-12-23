@@ -410,6 +410,13 @@ canvas.addEventListener('wheel', function(e){
   e.preventDefault();
   view.fov=Math.max(28, Math.min(110, view.fov + (e.deltaY>0? 5: -5)));
 }, {passive:false});
+/* Touch: a gesture that starts on the sky belongs to the sky. Browsers that
+   ignore touch-action would otherwise take the gesture over for page
+   scrolling (and cancel the pointer stream), so cancel the native touch
+   handling on the canvas itself. Pointer events (drag / tap) still fire. */
+canvas.addEventListener('touchstart', function(e){ e.preventDefault(); }, {passive:false});
+canvas.addEventListener('touchmove', function(e){ e.preventDefault(); }, {passive:false});
+canvas.addEventListener('pointercancel', function(){ drag=null; });
 
 /* ---------- hold-up (sensor) mode ---------- */
 var holdBtn=$('holdBtn'), skyMsg=$('skyMsg');
