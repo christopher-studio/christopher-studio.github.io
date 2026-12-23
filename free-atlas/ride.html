@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ride the Thing — FREE ATLAS</title>
+<style>
+:root{ --line:#4E0813; --bone:#FFE8EB; --dim:#D98A94; --bg:#0d0207; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--bone);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+body{background:
+  radial-gradient(900px 420px at 50% -60px, rgba(120,10,30,.28), transparent 60%),
+  radial-gradient(700px 500px at 85% 110%, rgba(60,4,18,.35), transparent 60%),
+  linear-gradient(180deg,#14030b, var(--bg) 260px);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 44px}
+a.back{color:var(--dim);text-decoration:none;font-size:12.5px;letter-spacing:.22em;font-weight:700}
+h1{font-size:clamp(22px,4.4vw,32px);letter-spacing:.05em;margin:14px 0 4px;font-weight:800}
+.sig{color:var(--dim);font-style:italic;font-size:14.5px;margin:0 0 6px}
+.lede{color:#cdb4b8;font-size:13.5px;line-height:1.75;margin:0 0 20px;max-width:600px}
+.hint{font-size:12.5px;color:var(--dim);letter-spacing:.08em;margin:0 0 10px}
+.stage{perspective:900px;display:flex;justify-content:center;padding:8px 0 4px}
+.specimen{position:relative;width:min(430px,92vw);min-height:300px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(165deg,#22040f,#130209 65%);padding:26px 24px 22px;cursor:grab;touch-action:none;
+  user-select:none;-webkit-user-select:none;transform-style:preserve-3d;outline:none;
+  box-shadow:0 24px 50px rgba(0,0,0,.55), inset 0 0 60px rgba(120,10,30,.12)}
+.specimen:active{cursor:grabbing}
+.specimen:focus-visible{border-color:var(--dim)}
+.specimen .cat{font-size:11px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
+.specimen .name{font-size:clamp(24px,5vw,32px);font-weight:800;line-height:1.3;margin:12px 0 6px}
+.specimen .prov{font-size:13px;color:#cdb4b8;letter-spacing:.06em}
+.specimen .pricel{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(255,232,235,.04)}
+.specimen .real{margin-top:20px;font-size:15px;line-height:1.8;color:var(--bone);border-top:1px dashed rgba(217,138,148,.35);padding-top:16px}
+.specimen .real b{display:block;font-size:10.5px;letter-spacing:.3em;color:var(--dim);font-weight:700;margin-bottom:6px}
+.morph{height:8px;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:16px auto 4px;max-width:430px;background:rgba(0,0,0,.4)}
+.morph i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#7d0f24,#D98A94)}
+.morphlab{text-align:center;font-size:11px;color:var(--dim);letter-spacing:.18em;min-height:15px}
+.trail{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:20px auto 0;max-width:430px}
+.trail i{width:8px;height:8px;border-radius:50%;border:1px solid var(--dim);opacity:.45}
+.trail i.seen{background:var(--dim);opacity:.9}
+.trail i.now{background:var(--bone);border-color:var(--bone);opacity:1;transform:scale(1.25)}
+.count{text-align:center;color:var(--dim);font-size:12px;letter-spacing:.24em;margin-top:10px}
+.foot{margin-top:34px;color:#7d5560;font-size:11px;letter-spacing:.14em;text-align:center}
+@media (prefers-reduced-motion: reduce){ .specimen{transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html" id="back"></a>
+  <h1 id="ttl"></h1>
+  <p class="sig" id="sig"></p>
+  <p class="lede" id="lede"></p>
+  <p class="hint" id="hint"></p>
+  <div class="stage">
+    <article class="specimen" id="card" tabindex="0" role="button" aria-live="polite">
+      <div class="cat" id="cCat"></div>
+      <div class="name" id="cName"></div>
+      <div class="prov" id="cProv"></div>
+      <span class="pricel" id="cPrice"></span>
+      <div class="real"><b id="realLab"></b><span id="cReal"></span></div>
+    </article>
+  </div>
+  <div class="morph"><i id="morphFill"></i></div>
+  <div class="morphlab" id="morphLab"></div>
+  <div class="trail" id="trail"></div>
+  <div class="count" id="count"></div>
+  <p class="foot">CHRISTOPHER STUDIO — FREE ATLAS · THE RIDE</p>
+</div>
+<script src="./corridor-data.js"></script>
+<script>
+(function(){
+"use strict";
+var LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
+function lang(){ try{ var v=localStorage.getItem("studio-lang"); if(v&&LANGS.indexOf(v)>=0) return v; }catch(e){} return "ja"; }
+var L=lang(); document.documentElement.lang=(L==="zht"?"zh-TW":L);
+function T(o){ return (o&&(o[L]||o.en||o.ja))||""; }
+var UI={
+ back:{ja:"← FREE ATLAS へ戻る",en:"← Back to FREE ATLAS",ko:"← FREE ATLAS로 돌아가기",es:"← Volver a FREE ATLAS",fr:"← Retour à FREE ATLAS",zh:"← 返回 FREE ATLAS",zht:"← 返回 FREE ATLAS",pt:"← Voltar ao FREE ATLAS",de:"← Zurück zum FREE ATLAS",it:"← Torna a FREE ATLAS"},
+ ttl:{ja:"モノに乗る",en:"Ride the thing itself",ko:"사물에 타다",es:"Súbete a la cosa misma",fr:"Montez sur la chose même",zh:"乘上物品本身",zht:"乘上物品本身",pt:"Suba na própria coisa",de:"Steig auf das Ding selbst",it:"Sali sulla cosa stessa"},
+ sig:{ja:"入口は歩くものとは限らない。これは、モノのほうが連れていく。",en:"An entrance is not always walked. Here, the thing does the carrying.",ko:"입구가 늘 걷는 것은 아니다. 여기서는 사물이 너를 운반한다.",es:"Una entrada no siempre se recorre a pie. Aquí, la cosa es la que lleva.",fr:"Une entrée ne se marche pas toujours. Ici, c'est la chose qui vous porte.",zh:"入口不总是用来走的。在这里，是物品载着你。",zht:"入口不總是用來走的。在這裡，是物品載著你。",pt:"Uma entrada nem sempre se percorre a pé. Aqui, é a coisa que leva.",de:"Ein Eingang wird nicht immer begangen. Hier trägt dich das Ding.",it:"Un ingresso non si percorre sempre a piedi. Qui è la cosa a trasportarti."},
+ lede:{ja:"目の前の一品を、横へ引きずるか、押し続ける。するとモノ自体が姿を変えて、次の発見へ運んでいく。回廊とも夜の街とも違う、第三の進み方。",en:"Drag the thing in front of you sideways, or keep pressing it — and the thing itself changes shape and carries you to the next find. A third way onward, neither the corridor nor the night street.",ko:"눈앞의 한 품을 옆으로 끌거나 계속 누르면, 사물 자체가 모습을 바꿔 다음 발견으로 운반한다. 회랑도 밤거리도 아닌 세 번째 전진법.",es:"Arrastra la cosa que tienes delante hacia un lado, o sigue presionándola, y la cosa misma cambia de forma y te lleva al siguiente hallazgo. Una tercera manera de avanzar, ni el pasillo ni la calle nocturna.",fr:"Tirez la chose devant vous sur le côté, ou maintenez-la pressée — la chose elle-même change de forme et vous porte à la découverte suivante. Une troisième manière d'avancer, ni le couloir ni la rue nocturne.",zh:"把眼前的一件物品向侧面拖动，或持续按压——物品本身会变形，载你前往下一个发现。第三种前进方式，既非回廊，也非夜街。",zht:"把眼前的一件物品向側面拖動，或持續按壓——物品本身會變形，載你前往下一個發現。第三種前進方式，既非回廊，也非夜街。",pt:"Arraste a coisa à sua frente para o lado, ou continue a pressioná-la — e a própria coisa muda de forma e leva-o ao achado seguinte. Uma terceira maneira de avançar, nem o corredor nem a rua noturna.",de:"Zieh das Ding vor dir zur Seite oder halte es gedrückt — und das Ding selbst verwandelt sich und trägt dich zum nächsten Fund. Ein dritter Weg weiter, weder Korridor noch Nachtstraße.",it:"Trascina la cosa davanti a te di lato, o continua a premerla — e la cosa stessa cambia forma e ti trasporta alla scoperta successiva. Un terzo modo di avanzare, né il corridoio né la via notturna."},
+ hint:{ja:"ドラッグ／長押しで、モノが姿を変える",en:"DRAG / HOLD — THE THING CHANGES SHAPE",ko:"드래그/길게 누르기 — 사물이 모습을 바꾼다",es:"ARRASTRA / MANTÉN — LA COSA CAMBIA DE FORMA",fr:"GLISSER / MAINTENIR — LA CHOSE CHANGE DE FORME",zh:"拖动／长按——物品会变形",zht:"拖動／長按——物品會變形",pt:"ARRASTE / SEGURE — A COISA MUDA DE FORMA",de:"ZIEHEN / HALTEN — DAS DING VERWANDELT SICH",it:"TRASCINA / TIENI PREMUTO — LA COSA CAMBIA FORMA"},
+ real:{ja:"本当の対価",en:"THE REAL PRICE",ko:"진짜 대가",es:"EL PRECIO REAL",fr:"LE VRAI PRIX",zh:"真正的代价",zht:"真正的對價",pt:"O PREÇO REAL",de:"DER WAHRE PREIS",it:"IL VERO PREZZO"},
+ morph:{ja:"変形",en:"METAMORPHOSIS",ko:"변형",es:"METAMORFOSIS",fr:"MÉTAMORPHOSE",zh:"变形",zht:"變形",pt:"METAMORFOSE",de:"VERWANDLUNG",it:"METAMORFOSI"}
+};
+var $=function(id){return document.getElementById(id);};
+$("back").textContent=T(UI.back); $("ttl").textContent=T(UI.ttl); $("sig").textContent=T(UI.sig); $("lede").textContent=T(UI.lede); $("hint").textContent=T(UI.hint); $("realLab").textContent=T(UI.real); $("morphLab").textContent=T(UI.morph);
+
+var recs=(window.__CORRIDOR_DATA__&&window.__CORRIDOR_DATA__.records)||[];
+var card=$("card"), fill=$("morphFill"), trail=$("trail");
+var idx=0, seen={}, morphing=false;
+var REDUCED=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+recs.forEach(function(){ var i=document.createElement("i"); trail.appendChild(i); });
+function render(){
+  var r=recs[idx]; if(!r) return;
+  $("cCat").textContent=r.cat||""; $("cName").textContent=T(r.name); $("cProv").textContent=r.provider||"";
+  $("cPrice").textContent=T(r.priceL)||r.price||""; $("cReal").textContent=T(r.real1);
+  seen[r.id]=1;
+  var dots=trail.children;
+  for(var i=0;i<dots.length;i++){ dots[i].className = i===idx ? "now" : (seen[recs[i].id] ? "seen" : ""); }
+  $("count").textContent=(idx+1)+" / "+recs.length;
+  fill.style.width="0%";
+}
+function advance(){
+  if(morphing||!recs.length) return; morphing=true;
+  var done=function(){ idx=(idx+1)%recs.length; render();
+    card.style.transition=REDUCED?"none":"transform .45s cubic-bezier(.22,1,.36,1), opacity .3s";
+    card.style.transform=""; card.style.opacity="1";
+    setTimeout(function(){ morphing=false; }, REDUCED?30:380); };
+  if(REDUCED){ done(); return; }
+  card.style.transition="transform .38s cubic-bezier(.5,0,.75,0), opacity .38s";
+  card.style.transform="rotateX(64deg) scale(.82) translateY(14px)"; card.style.opacity=".15";
+  setTimeout(done, 390);
+}
+/* the thing itself carries the transition: drag it sideways, or hold it down */
+var drag=null;
+card.addEventListener("pointerdown",function(e){ drag={x:e.clientX,y:e.clientY,charge:0,t:Date.now()}; card.setPointerCapture(e.pointerId); });
+card.addEventListener("pointermove",function(e){
+  if(!drag||morphing) return;
+  var dx=e.clientX-drag.x;
+  if(!REDUCED){ var p=Math.min(1,Math.abs(dx)/130); card.style.transition="none";
+    card.style.transform="translateX("+dx*0.55+"px) rotateY("+(dx*0.16)+"deg) rotateX("+(p*26)+"deg) scale("+(1-p*0.07)+")"; }
+  fill.style.width=Math.min(100,Math.abs(dx)/1.3)+"%";
+  if(Math.abs(dx)>130){ drag=null; advance(); }
+});
+function endDrag(){ if(drag&&!morphing){ drag=null; fill.style.width="0%"; if(!REDUCED){ card.style.transition="transform .35s cubic-bezier(.22,1,.36,1)"; card.style.transform=""; } } }
+card.addEventListener("pointerup",endDrag); card.addEventListener("pointercancel",endDrag);
+/* hold-to-morph: charge accrues while pressed without moving */
+setInterval(function(){
+  if(drag&&!morphing){ drag.charge+=100; fill.style.width=Math.min(100,drag.charge/11)+"%";
+    if(drag.charge>=1100){ drag=null; advance(); } }
+},100);
+card.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); advance(); } });
+card.addEventListener("click",function(e){ if(REDUCED) advance(); });
+render();
+})();
+</script>
+</body>
+</html>
