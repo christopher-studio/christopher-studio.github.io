@@ -2183,6 +2183,7 @@ html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 <script src="study.js"></script>
+<script src="flipside-manner.js"></script>
 <script>(function(){var hf=document.getElementById("heroFold");if(hf){hf.addEventListener("click",function(){var h=document.querySelector("header.hero");var f=h.classList.toggle("folded");hf.setAttribute("aria-expanded",String(!f));});}var td=document.getElementById("today");if(td){td.addEventListener("click",function(e){var c=e.target.closest?e.target.closest(".card"):null;if(c)td.classList.toggle("clp");});}})();</script>
   <script src="manner-dual.js" defer></script>
 </body>
