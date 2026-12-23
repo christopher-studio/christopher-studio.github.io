@@ -358,7 +358,16 @@ body{padding-top:0}
     </div>
     <div id="rowsSlot"></div>
   </div>
-  <footer>
+  <footer><!-- X-2 footer elevation (footer.design grammar) for HANDS.
+     INSERT: immediately BEFORE the room's existing <footer> content (or as the
+     first child of the existing <footer>). Do not remove or move the existing
+     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">HANDS</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain-globe/">BRAIN</a></nav>
+</div>
+<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--edge);color:var(--bone)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--bone)}</style>
+
     <b data-i18n="videoHeading">Watching in sign language, first.</b> <span data-i18n="videoLede">Every video here is signed — news, lessons, stories, music and comedy made by Deaf creators and sign-language channels, embedded from YouTube. The videos belong to their creators; HANDS is a doorway, not a copy.
     </span><span class="ja" lang="ja">ここにある動画はすべて手話の動画です。ニュース、レッスン、物語、音楽、コメディ——ろうのクリエイターと手話チャンネルの作品を、YouTube の埋め込みで届けています。動画の権利は各クリエイターにあります。HANDS はコピーではなく、入口です。</span>
     <span class="ja" lang="ja" style="margin-top:8px" data-i18n="videoFooter" data-i18n-full>Christopher Studio · Studio E — HANDS. New videos are added to the shelves over time.</span>
@@ -2509,7 +2518,7 @@ d:["Journey's anthem, signed by Amber G.", "Journey のアンセムを Amber G �
 d:["Amber G's interpretation of “This Is Me” from The Greatest Showman.", "『グレイテスト・ショーマン』の「This Is Me」を Amber G が解釈。"]},
 /* ---- comedy & talk ---- */
 {id:"-GFMDRsb_Rk", cat:"comedy", t:"“Is our son Deaf?” - Keith Wann ASL Comedy", ch:"Keith Wann", y:2012, dur:"2:39", lang:"ASL",
-d:["CODA comedian Keith Wann's signature bit, performed in ASL.", "CODA コメディアン Keith Wann の代表ネタを ASL で。"]},
+d:["CODA (a hearing child of deaf adults) comedian Keith Wann's signature bit, performed in ASL.", "CODA（ろうの親を持つ聴者）コメディアン Keith Wann の代表ネタを ASL で。"]},
 {id:"Jj44gL2OQ3I", cat:"comedy", t:"If Deaf People Behave Like ASL Signs!", ch:"Deafies in Drag", y:2021, dur:"3:29", lang:"ASL",
 d:["Deafies in Drag act out what happens if people behaved the way signs look.", "「人がサインの見た目通りに振る舞ったら」を演じる Deafies in Drag のコント。"]},
 {id:"vjfMn2e0bEc", cat:"comedy", t:"Deaf 101: Walking Through", ch:"Deafies in Drag", y:2019, dur:"4:19", lang:"ASL",
@@ -6091,5 +6100,119 @@ if ('MutationObserver' in window){
 
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+<!-- HANDS ADOPTION B-2 (2026-12-22, H-2 + H-3): motion-only additions.
+     H-2: WORLD SIGNS has NO pairwise relation lines in the base page —
+     profiles are grouped by family (.fsec > .wgrid of cards); inventing
+     pairwise lines would invent relations the data does not carry. The
+     beam is therefore applied to the one relation surface that exists:
+     a flowing light strip under each family heading, tying the family
+     name to its member cards. Line meaning/layout/data are unchanged.
+     H-3: fingerspelling cells (ASL chart + WORLD charts) and dictionary
+     cards land cell-by-cell, once per element, when they enter view.
+     Artwork, text and data are untouched; entrance is transform/opacity
+     only, never replays on re-render, and is skipped entirely under
+     prefers-reduced-motion. No new UI text is added (nothing to leak). -->
+<style id="hands-adoption-b2">
+.wbeam{position:relative;height:3px;margin:14px 2px 2px;border-radius:999px;background:rgba(232,163,61,.16);overflow:hidden}
+.wbeam i{position:absolute;top:0;bottom:0;left:0;width:36%;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(232,163,61,.95) 35%,rgba(237,232,220,.9) 55%,transparent);transform:translateX(-130%);animation:handsBeamFlow 3.4s linear infinite}
+@keyframes handsBeamFlow{to{transform:translateX(310%)}}
+.hinv-pre{opacity:0;transform:translateY(12px) scale(.985)}
+.hinv-in{opacity:1;transform:translateY(0) scale(1);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1);transition-delay:var(--hinv-d,0ms)}
+@media (prefers-reduced-motion:reduce){
+  .wbeam i{animation:none;transform:translateX(90%);opacity:.55}
+  .hinv-pre{opacity:1;transform:none}
+  .hinv-in{transition:none}
+}
+@media print{.hinv-pre{opacity:1!important;transform:none!important}.wbeam{display:none}}
+</style>
+<script>
+(function(){
+  'use strict';
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+  /* ---------- H-2: Animated Beam on the family relation strip ---------- */
+  function addBeams(){
+    document.querySelectorAll('#worldFamilies .fsec').forEach(function(sec, i){
+      if (sec.querySelector(':scope > .wbeam')) return;
+      var beam = document.createElement('div');
+      beam.className = 'wbeam';
+      beam.setAttribute('aria-hidden', 'true');
+      var flow = document.createElement('i');
+      flow.style.animationDelay = (i * 0.55) + 's';
+      beam.appendChild(flow);
+      var intro = sec.querySelector(':scope > .sec-note');
+      if (intro && intro.nextSibling) sec.insertBefore(beam, intro.nextSibling);
+      else if (intro) sec.appendChild(beam);
+      else sec.insertBefore(beam, sec.firstChild);
+    });
+  }
+  addBeams();
+  var famHost = document.getElementById('worldFamilies');
+  if (famHost && 'MutationObserver' in window){
+    new MutationObserver(function(){ addBeams(); }).observe(famHost, {childList:true});
+  }
+  /* ---------- H-3: In View entrance, once per element ---------- */
+  var SEL = '#alphaGrid .fcell, #numGrid .fcell, #worldCharts .fcell, #grid .catcards .sign';
+  var doneKeys = {};
+  function keyOf(el){
+    var lab = '';
+    var L = el.querySelector('.L'); if (L) lab = L.textContent.trim();
+    var grid = el.closest('#grid');
+    if (grid){
+      var sec = el.closest('.catgroup');
+      var h2 = el.querySelector('h2');
+      return 'd:' + (sec ? sec.getAttribute('data-cat') : '') + ':' + (h2 ? h2.textContent.trim() : lab);
+    }
+    var wc = el.closest('#worldCharts');
+    if (wc){
+      var fsec = el.closest('.fsec');
+      return 'w:' + (fsec ? fsec.id : '') + ':' + lab;
+    }
+    var fg = el.closest('#alphaGrid, #numGrid');
+    return 'f:' + (fg ? fg.id : '') + ':' + lab;
+  }
+  var io = null;
+  if (!reduced && 'IntersectionObserver' in window){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        doneKeys[el.getAttribute('data-hinv-key')] = 1;
+        el.classList.add('hinv-in');
+        setTimeout(function(){
+          el.classList.remove('hinv-pre', 'hinv-in');
+          el.style.removeProperty('--hinv-d');
+          el.setAttribute('data-hinv', 'done');
+        }, 900);
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -4% 0px'});
+  }
+  function scan(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      if (el.getAttribute('data-hinv')) return;
+      var key = keyOf(el);
+      el.setAttribute('data-hinv-key', key);
+      if (!io || doneKeys[key]){
+        el.setAttribute('data-hinv', 'done');
+        return;
+      }
+      var parent = el.parentNode;
+      var idx = parent ? Array.prototype.indexOf.call(parent.children, el) : 0;
+      el.style.setProperty('--hinv-d', ((idx % 14) * 30) + 'ms');
+      el.setAttribute('data-hinv', 'pre');
+      el.classList.add('hinv-pre');
+      io.observe(el);
+    });
+  }
+  scan();
+  if ('MutationObserver' in window){
+    [['grid', true], ['alphaGrid', false], ['numGrid', false], ['worldCharts', true]].forEach(function(pair){
+      var host = document.getElementById(pair[0]);
+      if (host) new MutationObserver(function(){ scan(); }).observe(host, {childList:true, subtree:pair[1]});
+    });
+  }
+})();
+</script>
 </body>
 </html>
