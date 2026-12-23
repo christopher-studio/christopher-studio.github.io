@@ -33,7 +33,7 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 40px}
 .sky-head h2{font-size:20px;margin:6px 0}
 .sky-clock{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .sky-wrap{position:relative;border:1px solid var(--border);border-radius:18px;overflow:hidden;
-  background:#02040a;height:min(62vh,560px);min-height:340px}
+  background:#02040a;height:min(62vh,560px);height:min(62dvh,560px);min-height:340px}
 #skyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #skyCanvas:active{cursor:grabbing}
 .sky-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
@@ -41,9 +41,9 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 40px}
 /* the author display:flex above would otherwise override the hidden
    attribute and leave an invisible overlay swallowing every sky gesture */
 .sky-fallback[hidden]{display:none}
-.sky-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+.sky-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:10px;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
 .hud-btn{pointer-events:auto;background:rgba(22,28,56,.92);color:var(--text);border:1px solid var(--ring);
-  border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+  border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;flex:none;white-space:nowrap}
 .hud-btn.active{background:var(--ring);color:#06121f}
 .loc-note{margin-left:auto;max-width:55%;background:rgba(10,14,31,.85);border:1px solid var(--border);
   color:var(--muted);font-size:12px;border-radius:10px;padding:6px 10px}
@@ -91,8 +91,6 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 40px}
   max-width:860px;width:100%;margin:0 auto}
 .detail-hero{display:flex;gap:16px;flex-wrap:wrap}
 .detail-hero .plate-lg{width:min(300px,80vw);aspect-ratio:1/1;border-radius:14px;border:1px solid var(--border);background:#04060f}
-.art-toggle{margin-top:12px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:13px;cursor:pointer}
-.art-toggle.on{border-color:#e8b34b;color:#e8b34b}
 .detail-facts{flex:1;min-width:220px}
 .detail-facts h2{margin:2px 0 8px;font-size:24px}
 .fact-table{width:100%;border-collapse:collapse;font-size:14px}
@@ -119,3 +117,79 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 40px}
 #viewerCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .viewer-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);margin:0}
 .viewer-note{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;color:var(--muted);font-size:12.5px;pointer-events:none;padding:0 16px}
+/* ---- fullscreen, two-tier (2026-12-23) ----
+   Native Fullscreen API first; where element fullscreen is missing
+   (iPhone Safari / in-app WebViews) the same surface gets the fixed
+   fallback frame (.cosmos-fs-fallback, the MEDICINE .m3-fs-fallback
+   pattern). Sizes follow the real visible viewport: 100dvh plus the
+   --cosmos-vh custom property, which app.js keeps in sync with
+   visualViewport on resize / orientationchange, so rotation and
+   mobile URL-bar show/hide never clip the controls.
+   The fallback frames sit above the page's fixed chrome (STUDIO pill
+   and language select, z-index 60), so no control can slide under
+   that cluster while a fallback frame is up; in native fullscreen
+   the cluster is outside the fullscreen subtree and never painted.
+   Only geometry changes here — colours, artwork and layout grammar
+   are untouched. */
+.sky-wrap:fullscreen,
+.sky-wrap:-webkit-full-screen{
+  width:100%;height:100%;border-radius:0;border:none}
+.sky-wrap.cosmos-fs-fallback{
+  position:fixed;inset:0;z-index:100;width:100%;
+  height:100vh;height:100dvh;height:calc(var(--cosmos-vh,1vh)*100);
+  border-radius:0;border:none}
+.sky-wrap:fullscreen .sky-hud,
+.sky-wrap:-webkit-full-screen .sky-hud,
+.sky-wrap.cosmos-fs-fallback .sky-hud{
+  top:calc(10px + env(safe-area-inset-top,0px));
+  left:calc(10px + env(safe-area-inset-left,0px));
+  right:calc(10px + env(safe-area-inset-right,0px))}
+.sky-wrap:fullscreen .drag-hint,
+.sky-wrap:-webkit-full-screen .drag-hint,
+.sky-wrap.cosmos-fs-fallback .drag-hint{
+  bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+.sky-wrap:fullscreen .sky-msg,
+.sky-wrap:-webkit-full-screen .sky-msg,
+.sky-wrap.cosmos-fs-fallback .sky-msg{
+  bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+.hud-btn[hidden],.bar-btn[hidden]{display:none}
+/* ---- embedded 3D viewer in the detail hero (2026-12-23) ----
+   The viewer stage lives in the detail's top slot; its own button
+   takes the stage fullscreen (same two-tier rules as the sky). */
+.embed-slot{position:relative;width:min(300px,80vw);aspect-ratio:1/1;flex:none;
+  border-radius:14px;border:1px solid var(--border);background:#04060f;overflow:hidden}
+.embed-slot .plate-lg{width:100%;height:100%;display:block;border:none;border-radius:0}
+.embed-slot #viewerStage{position:absolute;inset:0}
+#viewerStage{background:#01020a;overflow:hidden}
+#viewerStage:fullscreen,
+#viewerStage:-webkit-full-screen{width:100%;height:100%}
+#viewerStage.cosmos-fs-fallback{
+  position:fixed;inset:0;z-index:200;width:100%;
+  height:100vh;height:100dvh;height:calc(var(--cosmos-vh,1vh)*100)}
+.viewer-tools{position:absolute;top:10px;right:10px;z-index:5;display:flex;gap:8px}
+#viewerStage:fullscreen .viewer-note,
+#viewerStage:-webkit-full-screen .viewer-note,
+#viewerStage.cosmos-fs-fallback .viewer-note{
+  bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+/* scroll grammar: embedded, a one-finger vertical swipe scrolls the
+   detail page (pan-y) and a horizontal drag rotates; in fullscreen
+   the canvas takes every gesture (pinch zoom included) */
+#viewerCanvas{touch-action:pan-y}
+#viewerStage.cosmos-fs-on #viewerCanvas,
+#viewerStage:fullscreen #viewerCanvas,
+#viewerStage:-webkit-full-screen #viewerCanvas{touch-action:none}
+/* ---- sky 3D layer + selection card (2026-12-23) ---- */
+#skyGl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.sky-info{position:absolute;left:10px;right:10px;bottom:26px;z-index:6;display:flex;gap:8px;
+  align-items:center;background:rgba(10,14,31,.94);border:1px solid var(--gold);
+  border-radius:12px;padding:8px 10px}
+.sky-info[hidden]{display:none}
+.sky-info-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sky-info-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sky-info-meta{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sky-wrap:fullscreen .sky-info,
+.sky-wrap:-webkit-full-screen .sky-info,
+.sky-wrap.cosmos-fs-fallback .sky-info{
+  bottom:calc(26px + env(safe-area-inset-bottom,0px));
+  left:calc(10px + env(safe-area-inset-left,0px));
+  right:calc(10px + env(safe-area-inset-right,0px))}
