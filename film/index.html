@@ -438,6 +438,22 @@ html.cylfig .d-back{z-index:100021}
 .deep-note{display:block;font-size:11px;color:var(--dim);margin-top:6px}
 </style>
 
+
+<style id="film-collapse-2026-12-23">
+/* ---------- collapse-first-view (2026-12-23) ----------
+   The auxiliary blocks above the poster wall (the whole facet
+   panel + media fan, Today's Pick, Today's Film Studies) start
+   folded to a single header bar so the wall is the first view's
+   main act. Expanding a bar restores the full, unchanged block.
+   Order and scroll behaviour are untouched. */
+.tools.facets-shut #facets,.tools.facets-shut #fanWrap{display:none}
+.facets-bar{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-top:1px solid rgba(237,232,220,.13);color:var(--bone);font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;padding:12px 4px;cursor:pointer;margin-top:14px}
+.facets-bar .fg-chev{margin-left:auto}
+.facets-bar[aria-expanded="true"] .fg-chev{transform:rotate(225deg)}
+.x-foldbar{background:none;border:none;width:100%;cursor:pointer;color:inherit;font:inherit;text-align:left;padding:0}
+.x-foldbar .x-title{font-size:17px;font-weight:700}
+.x-foldbar .fg-chev{margin-left:auto;flex:none}
+</style>
 </head>
 <body>
 
@@ -463,7 +479,7 @@ html.cylfig .d-back{z-index:100021}
   <section class="xsec rv" style="--d:.42s" id="xStudy" aria-label="Today's film studies"></section>
   </div>
 
-  <section class="tools rv" style="--d:.3s" aria-label="Search and filters">
+  <section class="tools rv facets-shut" style="--d:.3s" aria-label="Search and filters">
     <div class="tools-row">
       <label class="search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -473,6 +489,7 @@ html.cylfig .d-back{z-index:100021}
       <div class="viewseg" role="group" aria-label="View"><button type="button" data-viewseg="wall"></button><button type="button" data-viewseg="list"></button><button type="button" data-viewseg="cyl"></button></div>
     </div>
     <div class="activebar" id="activeBar"></div>
+    <button type="button" id="facetsBar" class="facets-bar" aria-expanded="false" aria-controls="facets fanWrap"></button>
     <div class="facets" id="facets"></div>
     <div class="fan-wrap" id="fanWrap"></div>
   </section>
@@ -779,6 +796,8 @@ function chip(label, count, on, attrs){
   return '<button type="button" class="chip'+(on?" on":"")+'" '+attrs+'>'+esc(label)+(count!=null?'<span class="n">'+count+'</span>':"")+'</button>';
 }
 var FG_OPEN = {};
+var FACETS_OPEN = false;
+var XSEC_OPEN = { xTonight: false, xStudy: false };
 function fgSummary(list){
   var xs = list.filter(function(x){ return x; });
   if (!xs.length) return "";
@@ -1889,7 +1908,9 @@ function reasonFor(f){
   return parts.join(" — ");
 }
 function renderTonight(el){
-  var h = '<div class="x-head"><h2>' + esc(t("tonightH")) + '</h2><span class="x-sub">' + esc(t("tonightSub")) + '</span></div>';
+  var open = !!XSEC_OPEN.xTonight;
+  var h = '<button type="button" class="x-head x-foldbar" data-xfold="xTonight" aria-expanded="' + (open ? "true" : "false") + '"><span class="x-title">' + esc(t("tonightH")) + '</span><span class="x-sub">' + esc(t("tonightSub")) + '</span><span class="fg-chev" aria-hidden="true"></span></button>';
+  if (open){
   h += '<div class="x-row"><span class="x-lab">' + esc(t("bucket")) + '</span>';
   [45, 60, 90, 120, 180, 0].forEach(function(m){ h += xchip(m ? m + t("min") : t("timeAny"), TN.mins === m, 'data-tn="mins" data-v="' + m + '"'); });
   h += '</div><div class="x-row"><span class="x-lab">' + esc(t("tMoodL")) + '</span>';
@@ -1900,7 +1921,9 @@ function renderTonight(el){
   var picks = tonightPicks();
   if (!picks.length) h += '<p class="x-none">' + esc(t("noPick")) + '</p>';
   else h += featureHTML(picks[0], pickSideHTML(picks[0]));
+  }
   el.innerHTML = h;
+  wireXFold(el);
   el.querySelectorAll("[data-tn]").forEach(function(b){
     b.addEventListener("click", function(){
       var k = b.getAttribute("data-tn"), v = b.getAttribute("data-v");
@@ -1946,10 +1969,14 @@ function renderStudy(el){
   if (!pool.length){ el.innerHTML = ""; return; }
   var c = pool[dayIndex() % pool.length];
   var f = byId(c.tmdb);
-  var h = '<div class="x-head"><h2>' + esc(stUI("studyH")) + '</h2><span class="x-sub">' + esc(stUI("studySub")) + '</span></div>';
+  var open = !!XSEC_OPEN.xStudy;
+  var h = '<button type="button" class="x-head x-foldbar" data-xfold="xStudy" aria-expanded="' + (open ? "true" : "false") + '"><span class="x-title">' + esc(stUI("studyH")) + '</span><span class="x-sub">' + esc(stUI("studySub")) + '</span><span class="fg-chev" aria-hidden="true"></span></button>';
+  if (open){
   h += '<div class="study-c"><h3 class="study-name">' + esc(stTxt(c.name)) + '</h3><p class="study-text">' + esc(stTxt(c.text)) + '</p></div>';
   if (f) h += featureHTML(f, '<p class="x-reason">' + esc(stTxt(c.note)) + '</p>', stUI("studyFilm"));
+  }
   el.innerHTML = h;
+  wireXFold(el);
   bindOpen(el);
 }
 function bindOpen(scope){
@@ -2163,6 +2190,24 @@ function applyFacetSplit(){
   facetsEl.appendChild(btn);
   moved.forEach(function(g){ box.appendChild(g); });
   facetsEl.appendChild(box);
+  paintFacetsBar();
+}
+/* collapse-first-view (2026-12-23): the whole facet panel + media
+   fan start folded behind one header bar in the tools panel;
+   search / sort / view switch above it stay always visible. */
+var facetsBarEl = document.getElementById("facetsBar");
+var toolsEl = facetsBarEl ? facetsBarEl.closest(".tools") : null;
+function paintFacetsBar(){
+  if (!facetsBarEl) return;
+  facetsBarEl.innerHTML = '<span>' + esc(t(FACETS_OPEN ? "lessFilters" : "moreFilters")) + '</span><span class="fg-chev" aria-hidden="true"></span>';
+  facetsBarEl.setAttribute("aria-expanded", FACETS_OPEN ? "true" : "false");
+  if (toolsEl) toolsEl.classList.toggle("facets-shut", !FACETS_OPEN);
+}
+if (facetsBarEl) facetsBarEl.addEventListener("click", function(){ FACETS_OPEN = !FACETS_OPEN; paintFacetsBar(); });
+function wireXFold(el){
+  var b = el.querySelector("[data-xfold]");
+  if (!b) return;
+  b.addEventListener("click", function(){ var id = b.getAttribute("data-xfold"); XSEC_OPEN[id] = !XSEC_OPEN[id]; renderExtras(); });
 }
 
 applyStaticLang(); renderSort(); render();
