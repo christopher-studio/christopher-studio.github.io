@@ -1,0 +1,830 @@
+/* BRAIN 3D knowledge map (added 2026-12-22).
+   A new, additional view for the BRAIN room: every library topic as a
+   point in a constellation-like 3D space.
+   Placement basis (standing rule): positions come ONLY from the data's
+   logical relations -- topic category (genre) and the mutual-link graph
+   (brain-data.js keyword edges; later topics linked by the same keyword
+   method). The layout is a force-directed equilibrium computed offline
+   into assets/brain-map3d-data.js. Point size/brightness = link count.
+   Interaction grammar mirrors the MEDICINE structure 3D map: free
+   camera (orbit / pan / dolly with inertia), raycast-style picking,
+   two-stage tap (1st tap selects and flies closer, 2nd opens details),
+   tapping empty space clears the selection, NO selection ring.
+   This module is additive: it never touches the existing views, their
+   state or their rendering. It only appends one view button and one
+   overlay inside .bv-stagewrap. */
+(function () {
+  "use strict";
+  var GENRES21 = ["mech", "math", "digital", "science", "nature", "body", "music", "food", "hosp", "sports", "games", "history", "city", "money", "marketing", "words", "visual", "other", "nobel", "psych", "histories"];
+  var GENRE_JA = ["仕組み・機械", "数学", "コンピュータ・デジタル", "科学", "自然と宇宙", "体と脳", "音楽", "食・ドリンク", "ホスピタリティ", "スポーツ", "チェス・ゲーム", "歴史と文化", "街と交通", "お金と社会", "マーケティング", "言葉・言語", "写真・映像", "その他", "ノーベル賞", "心理学", "歴史"];
+  var HUE = [32, 205, 160, 95, 265, 335, 12, 52, 300, 130, 225, 38, 188, 68, 248, 222, 282, 0, 43, 310, 150];
+  var DICT = {
+    view: { ja: "3Dマップ", en: "3D Map", ko: "3D 지도", zh: "3D地图", zht: "3D地圖", es: "Mapa 3D", fr: "Carte 3D", de: "3D-Karte", pt: "Mapa 3D", it: "Mappa 3D" },
+    hint: {
+      ja: "ドラッグで回転 ・ 右ドラッグ／2本指で移動 ・ ピンチ／ホイールで近づく ・ タップで選択、もう一度タップで詳細",
+      en: "Drag to orbit · Right-drag / two fingers to pan · Pinch or scroll to zoom · Tap to select, tap again for details",
+      ko: "드래그로 회전 · 오른쪽 드래그/두 손가락으로 이동 · 핀치/휠로 확대 · 탭하면 선택, 한 번 더 탭하면 상세",
+      zh: "拖动旋转 · 右键拖动/双指平移 · 双指缩放/滚轮拉近 · 点按选择，再点一次查看详情",
+      zht: "拖曳旋轉 · 右鍵拖曳/雙指平移 · 雙指縮放/滾輪拉近 · 點按選擇，再點一次查看詳情",
+      es: "Arrastra para girar · Arrastre secundario / dos dedos para desplazar · Pellizca o usa la rueda para acercar · Toca para seleccionar y otra vez para ver detalles",
+      fr: "Faire glisser pour pivoter · Glisser secondaire / deux doigts pour déplacer · Pincer ou molette pour zoomer · Taper pour sélectionner, taper encore pour les détails",
+      de: "Ziehen zum Drehen · Rechts ziehen / zwei Finger zum Verschieben · Pinch oder Rad zum Zoomen · Tippen zum Auswählen, erneut tippen für Details",
+      pt: "Arraste para girar · Arrastar secundário / dois dedos para mover · Pinça ou roda para aproximar · Toque para selecionar e de novo para detalhes",
+      it: "Trascina per ruotare · Trascina con tasto destro / due dita per spostare · Pizzica o rotella per zoomare · Tocca per selezionare, di nuovo per i dettagli"
+    },
+    basis: {
+      ja: "配置の根拠：トピックはカテゴリ（棚）ごとに集まり、相互リンクのあるトピック同士が近くに配置されています。線は相互リンク、点の大きさと明るさはリンクの多さを表します。",
+      en: "Layout basis: topics cluster by category (shelf), and topics with mutual links sit close together. Lines are mutual links; a point's size and brightness show how many links it has.",
+      ko: "배치 근거: 주제는 카테고리(선반)별로 모이고, 서로 링크된 주제는 가까이 배치됩니다. 선은 상호 링크, 점의 크기와 밝기는 링크 수를 나타냅니다.",
+      zh: "布局依据：主题按类别（架子）聚集，相互链接的主题彼此靠近。线条表示相互链接，点的大小和亮度表示链接数量。",
+      zht: "配置依據：主題按類別（書架）聚集，相互連結的主題彼此靠近。線條表示相互連結，點的大小和亮度表示連結數量。",
+      es: "Base del diseño: los temas se agrupan por categoría (estante) y los temas con enlaces mutuos quedan cerca. Las líneas son enlaces mutuos; el tamaño y el brillo de cada punto muestran cuántos enlaces tiene.",
+      fr: "Base de la disposition : les sujets se regroupent par catégorie (rayon) et les sujets liés entre eux sont proches. Les lignes sont les liens mutuels ; la taille et la luminosité d'un point indiquent son nombre de liens.",
+      de: "Grundlage der Anordnung: Themen gruppieren sich nach Kategorie (Regal), und Themen mit gegenseitigen Links liegen nahe beieinander. Linien sind gegenseitige Links; Größe und Helligkeit eines Punkts zeigen seine Linkanzahl.",
+      pt: "Base do layout: os tópicos agrupam-se por categoria (estante) e tópicos com links mútuos ficam próximos. As linhas são links mútuos; o tamanho e o brilho de cada ponto mostram quantos links ele tem.",
+      it: "Base del layout: gli argomenti si raggruppano per categoria (scaffale) e gli argomenti con link reciproci sono vicini. Le linee sono link reciproci; dimensione e luminosità di un punto mostrano quanti link ha."
+    },
+    tapDetail: { ja: "もう一度タップで詳細", en: "Tap again for details", ko: "한 번 더 탭하면 상세", zh: "再点一次查看详情", zht: "再點一次查看詳情", es: "Toca de nuevo para ver detalles", fr: "Taper encore pour les détails", de: "Erneut tippen für Details", pt: "Toque de novo para detalhes", it: "Tocca di nuovo per i dettagli" },
+    related: { ja: "つながりのあるトピック", en: "Connected topics", ko: "연결된 주제", zh: "相关主题", zht: "相關主題", es: "Temas conectados", fr: "Sujets connectés", de: "Verbundene Themen", pt: "Tópicos conectados", it: "Argomenti collegati" },
+    back: { ja: "戻る", en: "Back", ko: "뒤로", zh: "返回", zht: "返回", es: "Atrás", fr: "Retour", de: "Zurück", pt: "Voltar", it: "Indietro" },
+    close: { ja: "閉じる", en: "Close", ko: "닫기", zh: "关闭", zht: "關閉", es: "Cerrar", fr: "Fermer", de: "Schließen", pt: "Fechar", it: "Chiudi" },
+    loading: { ja: "3Dマップを読み込み中…", en: "Loading the 3D map…", ko: "3D 지도를 불러오는 중…", zh: "正在加载3D地图…", zht: "正在載入3D地圖…", es: "Cargando el mapa 3D…", fr: "Chargement de la carte 3D…", de: "3D-Karte wird geladen…", pt: "Carregando o mapa 3D…", it: "Caricamento della mappa 3D…" },
+    fsEnter: { ja: "全画面", en: "Fullscreen", ko: "전체 화면", zh: "全屏", zht: "全螢幕", es: "Pantalla completa", fr: "Plein écran", de: "Vollbild", pt: "Tela cheia", it: "Schermo intero" },
+    fsExit: { ja: "全画面を終了", en: "Exit fullscreen", ko: "전체 화면 종료", zh: "退出全屏", zht: "退出全螢幕", es: "Salir de pantalla completa", fr: "Quitter le plein écran", de: "Vollbild beenden", pt: "Sair da tela cheia", it: "Esci da schermo intero" },
+    takeaway: { ja: "持ち帰り", en: "Takeaway", ko: "핵심 한 줄", zh: "要点", zht: "要點", es: "Idea clave", fr: "À retenir", de: "Merksatz", pt: "Ideia-chave", it: "Da ricordare" },
+    glFail: { ja: "この端末では3D表示が使えません", en: "3D is not available on this device", ko: "이 기기에서는 3D 표시를 사용할 수 없습니다", zh: "此设备无法使用3D显示", zht: "此裝置無法使用3D顯示", es: "El 3D no está disponible en este dispositivo", fr: "La 3D n'est pas disponible sur cet appareil", de: "3D ist auf diesem Gerät nicht verfügbar", pt: "O 3D não está disponível neste dispositivo", it: "Il 3D non è disponibile su questo dispositivo" },
+    sameGenre: { ja: "同じカテゴリ", en: "Same category", ko: "같은 카테고리", zh: "同一类别", zht: "同一類別", es: "Misma categoría", fr: "Même catégorie", de: "Gleiche Kategorie", pt: "Mesma categoria", it: "Stessa categoria" },
+    diffEasy: { ja: "易", en: "Easy", ko: "쉬움", zh: "简单", zht: "簡單", es: "Fácil", fr: "Facile", de: "Leicht", pt: "Fácil", it: "Facile" },
+    diffMid: { ja: "中", en: "Medium", ko: "보통", zh: "中等", zht: "中等", es: "Media", fr: "Moyen", de: "Mittel", pt: "Média", it: "Media" },
+    diffHard: { ja: "難", en: "Hard", ko: "어려움", zh: "困难", zht: "困難", es: "Difícil", fr: "Difficile", de: "Schwer", pt: "Difícil", it: "Difficile" }
+  };
+  function lang() { try { return window.arcadeLang() || "en"; } catch (e) { return "en"; } }
+  function L(k) { var d = DICT[k]; if (!d) return k; var l = lang(); return d[l] || d.en || d.ja || k; }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function genreName(gid) {
+    var gi = GENRES21.indexOf(gid); if (gi < 0) return gid || "";
+    var ja = GENRE_JA[gi], l = lang();
+    if (l === "ja") return ja;
+    var m = window.__genreI18n;
+    return (m && m[ja] && m[ja][l]) || ja;
+  }
+  function genreColor(gid) { var gi = GENRES21.indexOf(gid); return gi < 0 ? "#9fb0cc" : "hsl(" + HUE[gi] + ",85%,66%)"; }
+  function topicTitle(i) { var t = topics[i]; if (!t) return ""; try { return window.__libTopicText ? window.__libTopicText(t, false) : (t.t || ""); } catch (e) { return t.t || ""; } }
+  function topicBody(i) { var t = topics[i]; if (!t) return ""; try { return window.__libTopicText ? window.__libTopicText(t, true) : (t.b || ""); } catch (e) { return t.b || ""; } }
+
+  /* ---------- state ---------- */
+  var btn = null, root = null, stage = null, ui = null;
+  var built = false, building = false, active = false;
+  var THREE = null, renderer = null, scene = null, camera = null;
+  var points = null, lines = null, hlPoints = null, hlLines = null;
+  var topics = [], N = 0, posArr = null, gidxArr = [], degArr = [], adj = [];
+  var centroids = {}; // genre id -> [x,y,z]
+  var rig = null, fly = null, raf = 0, lastT = 0, interacted = false;
+  var selected = -1, detailIdx = -1, hist = [];
+  var labelEls = {}; // genre id -> div
+  var reduced = false;
+  try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+
+  /* ---------- styles (injected; index.html stays untouched) ---------- */
+  var CSS = [
+    ".bm3{position:absolute;inset:0;z-index:30;background:#070b16;overflow:hidden}",
+    ".bm3[hidden]{display:none!important}",
+    ".bm3-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}",
+    ".bm3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}",
+    ".bm3-label{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:rgba(10,17,34,.55);border:1px solid rgba(159,176,204,.28);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit}",
+    ".bm3-top{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;z-index:4}",
+    ".bm3-hint{flex:1;font-size:11.5px;line-height:1.5;color:#9fb0cc;background:rgba(10,17,34,.55);padding:6px 10px;border-radius:10px}",
+    ".bm3-fs{pointer-events:auto;flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:rgba(10,17,34,.72);color:#e8ecf4;border:1px solid rgba(159,176,204,.32);cursor:pointer;display:flex;align-items:center;justify-content:center}",
+    ".bm3:has(.bm3-card:not([hidden])) .bm3-basis,.bm3:has(.bm3-panel:not([hidden])) .bm3-basis{display:none}",
+    ".bm3-basis{position:absolute;left:10px;right:10px;bottom:8px;font-size:10.5px;line-height:1.5;color:#8fa2c4;background:rgba(10,17,34,.55);padding:6px 10px;border-radius:10px;z-index:3}",
+    ".bm3-card{position:absolute;left:50%;transform:translateX(-50%);bottom:58px;width:min(430px,calc(100% - 24px));background:rgba(13,20,38,.93);border:1px solid rgba(159,176,204,.35);border-radius:16px;padding:12px 40px 12px 14px;color:#e8ecf4;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:4}",
+    ".bm3-chip{display:inline-block;font-size:11px;font-weight:800;color:#0a1122;padding:3px 9px;border-radius:999px}",
+    ".bm3-chip-dim{background:rgba(159,176,204,.25);color:#cfe0ff}",
+    ".bm3-card-title{font-size:16.5px;font-weight:800;margin-top:7px;line-height:1.35}",
+    ".bm3-card-sub{font-size:12.5px;color:#b9c7e2;margin-top:4px;line-height:1.5}",
+    ".bm3-card-tap{font-size:11px;color:#7fd4ff;margin-top:6px;font-weight:700}",
+    ".bm3-card-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:999px;background:rgba(159,176,204,.15);color:#e8ecf4;border:0;cursor:pointer}",
+    ".bm3-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,94%);background:rgba(10,16,30,.97);border-left:1px solid rgba(159,176,204,.3);display:flex;flex-direction:column;z-index:5}",
+    ".bm3-panel[hidden]{display:none!important}",
+    ".bm3-phead{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(159,176,204,.2)}",
+    ".bm3-back{background:none;border:0;color:#7fd4ff;font-size:13px;font-weight:700;cursor:pointer;padding:6px 4px;white-space:nowrap;font-family:inherit}",
+    ".bm3-ptitle{flex:1;font-size:13.5px;font-weight:800;color:#e8ecf4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".bm3-pclose{width:32px;height:32px;border-radius:999px;background:rgba(159,176,204,.15);color:#e8ecf4;border:0;cursor:pointer;flex:0 0 auto}",
+    ".bm3-pbody{flex:1;overflow-y:auto;padding:14px 16px 28px;color:#dbe6fa;font-size:14px;line-height:1.75;-webkit-overflow-scrolling:touch}",
+    ".bm3-pbody p{margin:0 0 10px}",
+    ".bm3-dtitle{font-size:19px;line-height:1.4;margin:10px 0 8px;color:#fff}",
+    ".bm3-chips{display:flex;gap:6px;flex-wrap:wrap}",
+    ".bm3-take{margin-top:14px;background:rgba(127,212,255,.08);border:1px solid rgba(127,212,255,.25);border-radius:12px;padding:10px 12px}",
+    ".bm3-take span{font-size:11px;font-weight:800;color:#7fd4ff}",
+    ".bm3-take p{margin:4px 0 0}",
+    ".bm3-relh{margin:18px 0 8px;font-size:13px;color:#9fb0cc}",
+    ".bm3-rel{display:flex;flex-direction:column;gap:6px}",
+    ".bm3-relbtn{display:flex;gap:8px;align-items:center;text-align:left;background:rgba(159,176,204,.08);border:1px solid rgba(159,176,204,.18);border-radius:10px;padding:8px 10px;color:#e8ecf4;cursor:pointer;font-family:inherit;width:100%}",
+    ".bm3-relkw{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#0a1122;padding:2px 7px;border-radius:999px;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".bm3-relt{font-size:13px;line-height:1.4}",
+    ".bm3-fig{margin:8px 0}",
+    ".bm3-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe0ff;font-size:14px;background:rgba(7,11,22,.6);z-index:6}",
+    ".bm3-loading[hidden]{display:none!important}",
+    ".bm3-card[hidden]{display:none!important}"
+  ].join("\n");
+
+  /* ---------- skeleton ---------- */
+  function buildUI() {
+    var st = document.createElement("style");
+    st.textContent = CSS;
+    document.head.appendChild(st);
+    ui = document.createElement("div");
+    ui.className = "bm3";
+    ui.hidden = true;
+    ui.innerHTML =
+      '<canvas class="bm3-canvas"></canvas>' +
+      '<div class="bm3-labels"></div>' +
+      '<div class="bm3-top"><div class="bm3-hint"></div>' +
+      '<button type="button" class="bm3-fs" aria-label="">' +
+      '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>' +
+      '</button></div>' +
+      '<div class="bm3-basis"></div>' +
+      '<div class="bm3-card" hidden><button type="button" class="bm3-card-x" aria-label="">✕</button>' +
+      '<span class="bm3-chip"></span><div class="bm3-card-title"></div>' +
+      '<div class="bm3-card-sub"></div><div class="bm3-card-tap"></div></div>' +
+      '<div class="bm3-panel" hidden><div class="bm3-phead">' +
+      '<button type="button" class="bm3-back"></button><span class="bm3-ptitle"></span>' +
+      '<button type="button" class="bm3-pclose" aria-label="">✕</button></div>' +
+      '<div class="bm3-pbody"></div></div>' +
+      '<div class="bm3-loading" hidden></div>';
+    stage.appendChild(ui);
+    ui.querySelector(".bm3-fs").addEventListener("click", toggleFS);
+    // The host app runs its own drag grammar on the stage element and claims
+    // pointer capture for events that bubble up to it, which would swallow
+    // clicks on this overlay's buttons and canvas. Keep every pointer event
+    // that starts inside the overlay from ever reaching the stage handlers.
+    ["pointerdown", "pointerup", "pointercancel", "wheel"].forEach(function (t) {
+      ui.addEventListener(t, function (ev) { ev.stopPropagation(); });
+    });
+    ui.querySelector(".bm3-card").addEventListener("click", function () { if (selected >= 0) openDetail(selected, false); });
+    ui.querySelector(".bm3-card-x").addEventListener("click", function (ev) { ev.stopPropagation(); clearSelection(); });
+    ui.querySelector(".bm3-card").addEventListener("click", function () { if (selected >= 0) openDetail(selected, false); });
+    ui.querySelector(".bm3-pclose").addEventListener("click", closeDetail);
+    ui.querySelector(".bm3-back").addEventListener("click", detailBack);
+    applyLang();
+  }
+  function applyLang() {
+    if (btn) btn.textContent = L("view");
+    if (!ui) return;
+    ui.querySelector(".bm3-hint").textContent = L("hint");
+    ui.querySelector(".bm3-basis").textContent = L("basis");
+    var fs = ui.querySelector(".bm3-fs");
+    fs.setAttribute("aria-label", L(document.fullscreenElement ? "fsExit" : "fsEnter"));
+    ui.querySelector(".bm3-card-x").setAttribute("aria-label", L("close"));
+    ui.querySelector(".bm3-pclose").setAttribute("aria-label", L("close"));
+    ui.querySelector(".bm3-loading").textContent = L("loading");
+    if (selected >= 0) fillCard(selected);
+    if (detailIdx >= 0) renderDetail(detailIdx);
+  }
+
+  /* ---------- data ---------- */
+  function assembleData() {
+    var D = window.__BRAIN_MAP3D__;
+    topics = (window.__libTopics ? window.__libTopics() : []);
+    N = topics.length;
+    var M = D ? D.count : 0;
+    posArr = new Float32Array(N * 3);
+    gidxArr = new Array(N); degArr = new Array(N);
+    adj = new Array(N);
+    var i, g;
+    // genre centroids from data (for labels + fallback placement)
+    centroids = {};
+    if (D && D.centroids) for (g in D.centroids) centroids[g] = D.centroids[g];
+    var counts = {};
+    for (i = 0; i < N; i++) {
+      var t = topics[i];
+      var gi = D && i < M ? D.gidx[i] : GENRES21.indexOf(t.g);
+      if (gi < 0) gi = 17;
+      gidxArr[i] = gi;
+      degArr[i] = D && i < M ? D.deg[i] : 0;
+      adj[i] = [];
+      if (D && i < M) {
+        posArr[i * 3] = D.pos[i * 3]; posArr[i * 3 + 1] = D.pos[i * 3 + 1]; posArr[i * 3 + 2] = D.pos[i * 3 + 2];
+      } else {
+        // Runtime fallback for topics added after the layout was built:
+        // placed at their own genre centroid with a deterministic offset
+        // (same placement basis: category). Rebuilds of the layout file
+        // absorb them properly.
+        var c = centroids[GENRES21[gi]] || [0, 0, 0];
+        var h1 = Math.sin(i * 127.1) * 43758.5453, h2 = Math.sin(i * 311.7) * 12543.123, h3 = Math.sin(i * 74.7) * 9876.543;
+        posArr[i * 3] = c[0] + ((h1 - Math.floor(h1)) - 0.5) * 14;
+        posArr[i * 3 + 1] = c[1] + ((h2 - Math.floor(h2)) - 0.5) * 14;
+        posArr[i * 3 + 2] = c[2] + ((h3 - Math.floor(h3)) - 0.5) * 14;
+      }
+      var gid = GENRES21[gi];
+      counts[gid] = (counts[gid] || 0) + 1;
+    }
+    if (D) {
+      for (var e = 0; e < D.edges.length; e++) {
+        var a = D.edges[e][0], b = D.edges[e][1], kw = D.kw[D.edges[e][2]];
+        if (a < N && b < N) { adj[a].push({ to: b, kw: kw }); adj[b].push({ to: a, kw: kw }); }
+      }
+    }
+    // recompute centroids for genres missing from data (fallback topics)
+    var sums = {}, cnts = {};
+    for (i = 0; i < N; i++) {
+      var g2 = GENRES21[gidxArr[i]];
+      if (!sums[g2]) { sums[g2] = [0, 0, 0]; cnts[g2] = 0; }
+      sums[g2][0] += posArr[i * 3]; sums[g2][1] += posArr[i * 3 + 1]; sums[g2][2] += posArr[i * 3 + 2]; cnts[g2]++;
+    }
+    for (var g3 in sums) if (!centroids[g3]) centroids[g3] = [sums[g3][0] / cnts[g3], sums[g3][1] / cnts[g3], sums[g3][2] / cnts[g3]];
+  }
+
+  /* ---------- scene ---------- */
+  function buildScene() {
+    var canvas = ui.querySelector(".bm3-canvas");
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x070b16);
+    scene.fog = new THREE.FogExp2(0x070b16, 0.0011);
+    camera = new THREE.PerspectiveCamera(55, 1, 0.1, 1200);
+    rig = { tgt: new THREE.Vector3(0, 0, 0), rad: 265, th: 0.7, ph: 1.12, vth: 0, vph: 0, vrad: 0, panv: new THREE.Vector3() };
+    // points
+    var geo = new THREE.BufferGeometry();
+    var col = new Float32Array(N * 3), siz = new Float32Array(N);
+    var c = new THREE.Color();
+    for (var i = 0; i < N; i++) {
+      c.set(genreColor(GENRES21[gidxArr[i]]));
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      siz[i] = 2.0 + Math.log2(degArr[i] + 1) * 1.15;
+    }
+    geo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    geo.setAttribute("aSize", new THREE.BufferAttribute(siz, 1));
+    var mat = new THREE.ShaderMaterial({
+      uniforms: { uScale: { value: 300 } },
+      vertexShader: [
+        "attribute float aSize; varying vec3 vC;",
+        "uniform float uScale;",
+        "void main(){ vC = color; vec4 mv = modelViewMatrix * vec4(position,1.0);",
+        "gl_PointSize = aSize * uScale / max(1.0,-mv.z); gl_Position = projectionMatrix * mv; }"
+      ].join("\n"),
+      fragmentShader: [
+        "varying vec3 vC;",
+        "void main(){ vec2 d = gl_PointCoord - 0.5; float r2 = dot(d,d);",
+        "if(r2 > 0.25) discard;",
+        "float a = smoothstep(0.25, 0.02, r2);",
+        "gl_FragColor = vec4(vC, a); }"
+      ].join("\n"),
+      vertexColors: true, transparent: true, depthWrite: false
+    });
+    points = new THREE.Points(geo, mat);
+    points.frustumCulled = false;
+    scene.add(points);
+    // all link lines (faint web)
+    var D = window.__BRAIN_MAP3D__;
+    var lp = [];
+    if (D) for (var e = 0; e < D.edges.length; e++) {
+      var a = D.edges[e][0], b = D.edges[e][1];
+      if (a >= N || b >= N) continue;
+      lp.push(posArr[a * 3], posArr[a * 3 + 1], posArr[a * 3 + 2], posArr[b * 3], posArr[b * 3 + 1], posArr[b * 3 + 2]);
+    }
+    var lg = new THREE.BufferGeometry();
+    lg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(lp), 3));
+    lines = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x54719e, transparent: true, opacity: 0.13 }));
+    lines.frustumCulled = false;
+    scene.add(lines);
+    // highlight layer (selected + neighbours)
+    var hg = new THREE.BufferGeometry();
+    hg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(0), 3));
+    hg.setAttribute("color", new THREE.BufferAttribute(new Float32Array(0), 3));
+    hg.setAttribute("aSize", new THREE.BufferAttribute(new Float32Array(0), 1));
+    hlPoints = new THREE.Points(hg, mat.clone());
+    hlPoints.material.uniforms.uScale = mat.uniforms.uScale;
+    hlPoints.frustumCulled = false;
+    scene.add(hlPoints);
+    var hlg = new THREE.BufferGeometry();
+    hlg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(0), 3));
+    hlLines = new THREE.LineSegments(hlg, new THREE.LineBasicMaterial({ color: 0xaFC4e8, transparent: true, opacity: 0.8 }));
+    hlLines.frustumCulled = false;
+    scene.add(hlLines);
+    buildLabels();
+    bindPointer(canvas);
+    resize();
+  }
+  function buildLabels() {
+    var host = ui.querySelector(".bm3-labels");
+    host.innerHTML = ""; labelEls = {};
+    for (var gi = 0; gi < GENRES21.length; gi++) {
+      var gid = GENRES21[gi];
+      if (!centroids[gid]) continue;
+      var d = document.createElement("button");
+      d.type = "button"; d.className = "bm3-label";
+      d.textContent = genreName(gid);
+      d.style.color = genreColor(gid);
+      (function (gid2) {
+        d.addEventListener("click", function () {
+          var c = centroids[gid2]; if (!c) return;
+          flyTo(new THREE.Vector3(c[0], c[1], c[2]), 95, reduced ? 0 : 1000);
+        });
+      })(gid);
+      host.appendChild(d);
+      labelEls[gid] = d;
+    }
+  }
+  var _pv = null;
+  function layoutLabels() {
+    if (!camera || !renderer) return;
+    if (!_pv) _pv = new THREE.Vector3();
+    // Genre labels only once the camera is close enough for the
+    // clusters to separate; at full-cloud distance they would pile up
+    // on top of each other (the colours + basis note carry the meaning
+    // from far away).
+    var camD = rig ? camera.position.distanceTo(rig.tgt) : 999;
+    var show = camD < 200;
+    var w = ui.clientWidth, h = ui.clientHeight;
+    for (var gid in labelEls) {
+      var c = centroids[gid]; if (!c) continue;
+      _pv.set(c[0], c[1], c[2]).project(camera);
+      var el = labelEls[gid];
+      if (!show || _pv.z > 1 || _pv.z < -1) { el.style.display = "none"; continue; }
+      el.style.display = "";
+      el.style.left = ((_pv.x * 0.5 + 0.5) * w) + "px";
+      el.style.top = ((-_pv.y * 0.5 + 0.5) * h) + "px";
+    }
+  }
+
+  /* ---------- camera (MEDICINE free-rig grammar) ---------- */
+  function clampRig() {
+    var F = rig; if (!F) return;
+    F.ph = Math.max(0.06, Math.min(Math.PI - 0.06, F.ph));
+    F.rad = Math.max(7, Math.min(430, F.rad));
+    var m = 150;
+    F.tgt.x = Math.max(-m, Math.min(m, F.tgt.x));
+    F.tgt.y = Math.max(-m, Math.min(m, F.tgt.y));
+    F.tgt.z = Math.max(-m, Math.min(m, F.tgt.z));
+  }
+  function stepRig(dt) {
+    var F = rig; if (!F || fly) return;
+    if (!dragging) {
+      var damp = Math.exp(-dt * 3.2);
+      F.vth *= damp; F.vph *= damp; F.vrad *= damp; F.panv.multiplyScalar(damp);
+      F.th += F.vth * dt; F.ph += F.vph * dt;
+      F.rad *= Math.exp(F.vrad * dt);
+      F.tgt.addScaledVector(F.panv, dt);
+      if (!interacted && !reduced) F.th += dt * 0.02;
+    }
+    clampRig();
+    var sp = Math.sin(F.ph);
+    camera.position.set(
+      F.tgt.x + F.rad * sp * Math.sin(F.th),
+      F.tgt.y + F.rad * Math.cos(F.ph),
+      F.tgt.z + F.rad * sp * Math.cos(F.th));
+    camera.lookAt(F.tgt);
+  }
+  function flyTo(toTgt, toRad, dur, shiftPx) {
+    if (!camera || !rig) return;
+    if (shiftPx) {
+      // keep the destination visible above the bottom info card: aim the
+      // camera below the topic by the card's screen height share
+      var sp0 = Math.sin(rig.ph);
+      var endPos = new THREE.Vector3(
+        toTgt.x + toRad * sp0 * Math.sin(rig.th),
+        toTgt.y + toRad * Math.cos(rig.ph),
+        toTgt.z + toRad * sp0 * Math.cos(rig.th));
+      var scratch = new THREE.PerspectiveCamera();
+      scratch.position.copy(endPos); scratch.lookAt(toTgt);
+      var up = new THREE.Vector3(0, 1, 0).applyQuaternion(scratch.quaternion);
+      var stageH = (renderer && renderer.domElement.clientHeight) || 600;
+      var shiftWorld = shiftPx * 2 * toRad * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.max(200, stageH);
+      toTgt = toTgt.clone().sub(up.multiplyScalar(shiftWorld));
+    }
+    if (!dur) { rig.tgt.copy(toTgt); rig.rad = toRad; fly = null; return; }
+    fly = {
+      t0: performance.now(), dur: dur,
+      fp: camera.position.clone(), tp: null,
+      fl: rig.tgt.clone(), tl: toTgt.clone(),
+      fr: rig.rad, tr: toRad
+    };
+    // end position: keep current orbit angles around the new target
+    var sp = Math.sin(rig.ph);
+    fly.tp = new THREE.Vector3(
+      toTgt.x + toRad * sp * Math.sin(rig.th),
+      toTgt.y + toRad * Math.cos(rig.ph),
+      toTgt.z + toRad * sp * Math.cos(rig.th));
+  }
+  function stepFly(now) {
+    var F = fly; if (!F) return;
+    var p = Math.max(0, Math.min(1, (now - F.t0) / F.dur));
+    var e = p * p * p * (p * (p * 6 - 15) + 10); // smootherstep
+    camera.position.lerpVectors(F.fp, F.tp, e);
+    var look = F.fl.clone().lerp(F.tl, e);
+    camera.lookAt(look);
+    if (p >= 1) {
+      rig.tgt.copy(F.tl); rig.rad = F.tr;
+      rig.vth = rig.vph = rig.vrad = 0; rig.panv.set(0, 0, 0);
+      fly = null;
+    }
+  }
+
+  /* ---------- picking (screen-space, ~20px tolerance) ---------- */
+  function pick(cx, cy) {
+    if (!camera || !renderer) return -1;
+    var rect = renderer.domElement.getBoundingClientRect();
+    var w = rect.width, h = rect.height;
+    var v = new THREE.Vector3();
+    var best = -1, bestD = 22, bestZ = Infinity;
+    for (var i = 0; i < N; i++) {
+      v.set(posArr[i * 3], posArr[i * 3 + 1], posArr[i * 3 + 2]).project(camera);
+      if (v.z > 1 || v.z < -1) continue;
+      var sx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h;
+      var dx = sx - cx, dy = sy - cy, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < bestD || (Math.abs(d - bestD) < 3 && v.z < bestZ)) {
+        if (d <= 22) { best = i; bestD = d; bestZ = v.z; }
+      }
+    }
+    return best;
+  }
+
+  /* ---------- selection / detail ---------- */
+  function nodePos(i) { return new THREE.Vector3(posArr[i * 3], posArr[i * 3 + 1], posArr[i * 3 + 2]); }
+  function select(i, flyThere) {
+    selected = i;
+    updateHighlight();
+    if (i >= 0) {
+      fillCard(i);
+      ui.querySelector(".bm3-card").hidden = false;
+      if (flyThere) {
+        var cardEl = ui.querySelector(".bm3-card");
+        var shift = (!cardEl.hidden && cardEl.offsetHeight) ? cardEl.offsetHeight / 2 + 14 : 0;
+        flyTo(nodePos(i), Math.max(15, 30 - Math.log2(degArr[i] + 1) * 1.6), reduced ? 0 : 900, shift);
+      }
+    } else {
+      ui.querySelector(".bm3-card").hidden = true;
+    }
+  }
+  function clearSelection() {
+    selected = -1;
+    updateHighlight();
+    ui.querySelector(".bm3-card").hidden = true;
+  }
+  function fillCard(i) {
+    var t = topics[i]; if (!t) return;
+    var chip = ui.querySelector(".bm3-chip");
+    chip.textContent = genreName(t.g);
+    chip.style.background = genreColor(t.g);
+    ui.querySelector(".bm3-card-title").textContent = topicTitle(i);
+    var sub = "";
+    try { sub = window.__libTakeaway ? window.__libTakeaway(t) : ""; } catch (e) {}
+    if (!sub) { var b = topicBody(i); sub = b.length > 90 ? b.slice(0, 90) + "…" : b; }
+    ui.querySelector(".bm3-card-sub").textContent = sub;
+    ui.querySelector(".bm3-card-tap").textContent = L("tapDetail");
+  }
+  function updateHighlight() {
+    if (!hlPoints) return;
+    var idxs = [];
+    if (selected >= 0) {
+      idxs.push(selected);
+      adj[selected].forEach(function (e) { idxs.push(e.to); });
+    }
+    var p = new Float32Array(idxs.length * 3), c = new Float32Array(idxs.length * 3), s = new Float32Array(idxs.length);
+    var col = new THREE.Color();
+    idxs.forEach(function (ix, k) {
+      p[k * 3] = posArr[ix * 3]; p[k * 3 + 1] = posArr[ix * 3 + 1]; p[k * 3 + 2] = posArr[ix * 3 + 2];
+      if (k === 0) col.setRGB(1, 1, 1); else col.set(genreColor(GENRES21[gidxArr[ix]]));
+      c[k * 3] = col.r; c[k * 3 + 1] = col.g; c[k * 3 + 2] = col.b;
+      s[k] = k === 0 ? 7.5 : 4.2 + Math.log2(degArr[ix] + 1) * 0.9;
+    });
+    hlPoints.geometry.setAttribute("position", new THREE.BufferAttribute(p, 3));
+    hlPoints.geometry.setAttribute("color", new THREE.BufferAttribute(c, 3));
+    hlPoints.geometry.setAttribute("aSize", new THREE.BufferAttribute(s, 1));
+    var lp = [];
+    if (selected >= 0) adj[selected].forEach(function (e) {
+      lp.push(posArr[selected * 3], posArr[selected * 3 + 1], posArr[selected * 3 + 2], posArr[e.to * 3], posArr[e.to * 3 + 1], posArr[e.to * 3 + 2]);
+    });
+    hlLines.geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(lp), 3));
+  }
+  function openDetail(i, push) {
+    if (push && detailIdx >= 0 && detailIdx !== i) hist.push(detailIdx);
+    detailIdx = i;
+    select(i, true);
+    renderDetail(i);
+    ui.querySelector(".bm3-panel").hidden = false;
+  }
+  function renderDetail(i) {
+    var t = topics[i]; if (!t) return;
+    ui.querySelector(".bm3-ptitle").textContent = topicTitle(i);
+    var back = ui.querySelector(".bm3-back");
+    back.textContent = "‹ " + L("back");
+    back.style.visibility = hist.length ? "visible" : "hidden";
+    var host = ui.querySelector(".bm3-pbody");
+    host.innerHTML = "";
+    var chipRow = document.createElement("div");
+    chipRow.className = "bm3-chips";
+    var gc = document.createElement("span");
+    gc.className = "bm3-chip"; gc.textContent = genreName(t.g); gc.style.background = genreColor(t.g);
+    chipRow.appendChild(gc);
+    if (t.d) {
+      var dc = document.createElement("span");
+      dc.className = "bm3-chip bm3-chip-dim";
+      dc.textContent = t.d === "易" ? L("diffEasy") : t.d === "難" ? L("diffHard") : L("diffMid");
+      chipRow.appendChild(dc);
+    }
+    host.appendChild(chipRow);
+    var h = document.createElement("h3");
+    h.className = "bm3-dtitle"; h.textContent = topicTitle(i);
+    host.appendChild(h);
+    if (t.fig && window.__libDiagram) {
+      try { var fg = window.__libDiagram(t.fig, t.x); if (fg) { var fw = document.createElement("div"); fw.className = "bm3-fig"; fw.appendChild(fg); host.appendChild(fw); } } catch (e) {}
+    }
+    topicBody(i).split("\n").forEach(function (para) {
+      if (!para.trim()) return;
+      var p = document.createElement("p"); p.textContent = para; host.appendChild(p);
+    });
+    var tk = "";
+    try { tk = window.__libTakeaway ? window.__libTakeaway(t) : ""; } catch (e) {}
+    if (tk) {
+      var box = document.createElement("div"); box.className = "bm3-take";
+      box.innerHTML = "<span>" + esc(L("takeaway")) + "</span><p></p>";
+      box.querySelector("p").textContent = tk;
+      host.appendChild(box);
+    }
+    var rel = (adj[i] || []).slice().sort(function (a, b) { return degArr[b.to] - degArr[a.to]; });
+    if (rel.length) {
+      var rh = document.createElement("h4"); rh.className = "bm3-relh"; rh.textContent = L("related") + " (" + rel.length + ")";
+      host.appendChild(rh);
+      var list = document.createElement("div"); list.className = "bm3-rel";
+      rel.forEach(function (e2) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "bm3-relbtn";
+        var kwTxt = e2.kw === "__genre__" ? L("sameGenre") : e2.kw;
+        b.innerHTML = '<span class="bm3-relkw"></span><span class="bm3-relt"></span>';
+        b.querySelector(".bm3-relkw").textContent = kwTxt;
+        b.querySelector(".bm3-relkw").style.background = genreColor(topics[e2.to].g);
+        b.querySelector(".bm3-relt").textContent = topicTitle(e2.to);
+        b.addEventListener("click", function () { openDetail(e2.to, true); });
+        list.appendChild(b);
+      });
+      host.appendChild(list);
+    }
+    host.scrollTop = 0;
+  }
+  function detailBack() {
+    if (!hist.length) { closeDetail(); return; }
+    var i = hist.pop();
+    detailIdx = i;
+    select(i, true);
+    renderDetail(i);
+  }
+  function closeDetail() {
+    detailIdx = -1; hist = [];
+    if (ui) ui.querySelector(".bm3-panel").hidden = true;
+  }
+
+  /* ---------- pointer (orbit / pan / pinch / tap) ---------- */
+  var dragging = false, pointers = {}, pinchD = 0, pinchMid = null;
+  function bindPointer(canvas) {
+    canvas.style.touchAction = "none";
+    canvas.addEventListener("pointerdown", function (ev) {
+      ev.stopPropagation();
+      interacted = true;
+      pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY, pan: ev.button === 2 || ev.shiftKey };
+      try { canvas.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic / already-released pointers */ }
+      if (Object.keys(pointers).length === 1) {
+        dragging = true;
+        downInfo = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp, moved: 0, id: ev.pointerId };
+      } else {
+        downInfo = null;
+        var ps = Object.values(pointers);
+        pinchD = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+        pinchMid = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
+      }
+      fly = null;
+    });
+    canvas.addEventListener("pointermove", function (ev) {
+      ev.stopPropagation();
+      var p = pointers[ev.pointerId];
+      if (!p) return;
+      var dx = ev.clientX - p.x, dy = ev.clientY - p.y;
+      if (downInfo && downInfo.id === ev.pointerId) downInfo.moved = Math.max(downInfo.moved, Math.hypot(ev.clientX - downInfo.x, ev.clientY - downInfo.y));
+      var ps = Object.values(pointers);
+      if (ps.length === 2) {
+        p.x = ev.clientX; p.y = ev.clientY;
+        var nd = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+        var nm = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
+        if (pinchD > 0) {
+          rig.vrad = 0;
+          rig.rad = Math.max(7, Math.min(430, rig.rad * (pinchD / Math.max(20, nd))));
+          panBy(nm.x - pinchMid.x, nm.y - pinchMid.y, 0.6);
+        }
+        pinchD = nd; pinchMid = nm;
+        return;
+      }
+      p.x = ev.clientX; p.y = ev.clientY;
+      if (p.pan) { panBy(dx, dy, 1); rig.vth = 0; rig.vph = 0; }
+      else {
+        var dth = -dx * 0.0052, dph = -dy * 0.0052;
+        rig.th += dth; rig.ph += dph;
+        rig.vth = dth * 60; rig.vph = dph * 60;
+        clampRig();
+      }
+    });
+    function endPointer(ev) {
+      ev.stopPropagation();
+      var wasTap = false, tx = 0, ty = 0;
+      if (downInfo && downInfo.id === ev.pointerId && downInfo.moved < 7 && ev.timeStamp - downInfo.t < 500 && Object.keys(pointers).length === 1) {
+        wasTap = true; tx = ev.clientX; ty = ev.clientY;
+      }
+      delete pointers[ev.pointerId];
+      if (!Object.keys(pointers).length) { dragging = false; downInfo = null; }
+      if (wasTap) handleTap(tx, ty);
+    }
+    canvas.addEventListener("pointerup", endPointer);
+    canvas.addEventListener("pointercancel", endPointer);
+    canvas.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+    canvas.addEventListener("wheel", function (ev) {
+      ev.stopPropagation();
+      ev.preventDefault();
+      interacted = true;
+      fly = null;
+      rig.vrad = Math.max(-3, Math.min(3, rig.vrad + ev.deltaY * 0.0035));
+    }, { passive: false });
+  }
+  var downInfo = null;
+  function panBy(dx, dy, scaleF) {
+    if (!camera || !rig) return;
+    var dist = rig.rad;
+    var f = dist * 0.0016 * (scaleF || 1);
+    var right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+    var up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+    var mv = right.multiplyScalar(-dx * f).add(up.multiplyScalar(dy * f));
+    rig.tgt.add(mv);
+    rig.panv.copy(mv.multiplyScalar(60));
+    clampRig();
+  }
+  function handleTap(cx, cy) {
+    if (detailIdx >= 0) return; // detail open: canvas taps are inert
+    var rect = renderer.domElement.getBoundingClientRect();
+    var i = pick(cx - rect.left, cy - rect.top);
+    if (i < 0) { clearSelection(); return; }
+    if (i === selected) openDetail(i, false);
+    else select(i, true);
+  }
+
+  /* ---------- fullscreen ---------- */
+  function toggleFS() {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    var el = stage;
+    if (el && el.requestFullscreen) el.requestFullscreen().catch(function () {});
+  }
+  document.addEventListener("fullscreenchange", function () {
+    if (ui) { applyLang(); resize(); }
+  });
+
+  /* ---------- activation ---------- */
+  function resize() {
+    if (!renderer || !ui) return;
+    var w = ui.clientWidth, h = ui.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (points) points.material.uniforms.uScale.value = h * 0.55;
+    if (hlPoints) hlPoints.material.uniforms.uScale.value = h * 0.55;
+  }
+  function loop(now) {
+    if (!active) return;
+    raf = requestAnimationFrame(loop);
+    var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
+    lastT = now;
+    if (fly) stepFly(now); else stepRig(dt);
+    // link web fades with distance (cheap LOD: fewer overdraw surprises)
+    if (lines) lines.material.opacity = rig.rad > 200 ? 0.05 : rig.rad > 120 ? 0.09 : 0.15;
+    renderer.render(scene, camera);
+    layoutLabels();
+  }
+  var prevOnBtn = null;
+  function activate() {
+    if (active) return;
+    active = true;
+    if (btn) btn.classList.add("on");
+    // The brain app keeps its own current-view button highlighted; move
+    // the highlight to this view while the map is open and hand it back
+    // on exit (setView early-returns for the already-current view, so
+    // without this the row could end up with no highlighted button).
+    prevOnBtn = null;
+    if (btn && btn.parentNode) {
+      var sib = btn.parentNode.querySelectorAll("[data-bv-mode].on");
+      if (sib.length) { prevOnBtn = sib[0]; prevOnBtn.classList.remove("on"); }
+    }
+    ui.hidden = false;
+    var loadEl = ui.querySelector(".bm3-loading");
+    var begin = function () {
+      window.__libEnsure(function () {
+        if (!active) return;
+        try {
+          assembleData();
+          buildScene();
+          built = true;
+          loadEl.hidden = true;
+          resize();
+          lastT = 0;
+          raf = requestAnimationFrame(loop);
+        } catch (err) {
+          loadEl.textContent = L("glFail");
+        }
+      });
+    };
+    if (built) { loadEl.hidden = true; resize(); lastT = 0; raf = requestAnimationFrame(loop); return; }
+    if (building) return;
+    building = true;
+    loadEl.hidden = false;
+    var jobs = [];
+    if (!window.__BRAIN_MAP3D__) jobs.push(loadScript("assets/brain-map3d-data.js"));
+    if (!window.THREE) jobs.push(loadScript("assets/brain-map3d-three.min.js"));
+    Promise.all(jobs).then(function () {
+      THREE = window.THREE;
+      building = false;
+      begin();
+    }).catch(function () {
+      building = false;
+      loadEl.textContent = L("glFail");
+    });
+  }
+  function deactivate() {
+    if (!active) return;
+    active = false;
+    if (btn) btn.classList.remove("on");
+    if (prevOnBtn && btn && btn.parentNode && !btn.parentNode.querySelector("[data-bv-mode].on")) {
+      prevOnBtn.classList.add("on");
+    }
+    prevOnBtn = null;
+    if (ui) ui.hidden = true;
+    if (raf) cancelAnimationFrame(raf);
+    closeDetail();
+  }
+
+  /* ---------- boot: inject the view button ---------- */
+  function inject() {
+    root = document.getElementById("brainRoot");
+    if (!root) return false;
+    var views = root.querySelector(".bv-views");
+    stage = root.querySelector(".bv-stagewrap");
+    if (!views || !stage) return false;
+    if (views.querySelector("[data-bm3]")) return true;
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bv-view-btn";
+    btn.setAttribute("data-bm3", "map3d");
+    btn.textContent = L("view");
+    btn.addEventListener("click", function () { activate(); });
+    views.appendChild(btn);
+    views.querySelectorAll("[data-bv-mode]").forEach(function (b) {
+      b.addEventListener("click", function () { deactivate(); });
+    });
+    buildUI();
+    new MutationObserver(function () { applyLang(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    window.addEventListener("resize", resize);
+    return true;
+  }
+  var tries = 0;
+  var iv = setInterval(function () {
+    if (inject() || ++tries > 120) clearInterval(iv);
+  }, 250);
+  if (document.readyState !== "loading") { if (inject()) clearInterval(iv); }
+  else document.addEventListener("DOMContentLoaded", function () { if (inject()) clearInterval(iv); });
+
+  /* verification hooks */
+  window.__bm3 = {
+    activate: function () { if (btn) btn.click(); },
+    deactivate: deactivate,
+    isActive: function () { return active; },
+    isBuilt: function () { return built; },
+    count: function () { return N; },
+    edgeCount: function () { var D = window.__BRAIN_MAP3D__; return D ? D.edges.length : 0; },
+    select: function (i) { select(i, false); },
+    selected: function () { return selected; },
+    openDetail: function (i) { openDetail(i, false); },
+    detail: function () { return detailIdx; },
+    back: detailBack,
+    closeDetail: closeDetail,
+    clearSelection: clearSelection,
+    screenPos: function (i) {
+      if (!camera || !renderer) return null;
+      var v = nodePos(i).project(camera);
+      var r = renderer.domElement.getBoundingClientRect();
+      return { x: r.left + (v.x * 0.5 + 0.5) * r.width, y: r.top + (-v.y * 0.5 + 0.5) * r.height, z: v.z };
+    },
+    rig: function () { return rig ? { rad: rig.rad, th: rig.th, ph: rig.ph, tgt: [rig.tgt.x, rig.tgt.y, rig.tgt.z] } : null; },
+    pickAt: function (cx, cy) { var r = renderer.domElement.getBoundingClientRect(); return pick(cx - r.left, cy - r.top); },
+    posOf: function (i) { return [posArr[i * 3], posArr[i * 3 + 1], posArr[i * 3 + 2]]; },
+    genreOf: function (i) { return GENRES21[gidxArr[i]]; },
+    degreeOf: function (i) { return degArr[i]; },
+    neighbours: function (i) { return (adj[i] || []).map(function (e) { return e.to; }); },
+    version: "2026-12-22"
+  };
+})();
