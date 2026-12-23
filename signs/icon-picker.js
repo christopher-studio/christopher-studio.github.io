@@ -7,6 +7,8 @@
      Nothing is uploaded. A photo cannot be written into the site's icon
      files, so the exported PNG is applied through the iOS Shortcuts
      home-screen route, explained in the panel (all 10 studio languages).
+     Export also copies this page's URL to the clipboard, so the
+     Shortcuts steps are only: paste URL, name it, pick the photo.
    Include with: <script src="icon-picker.js" data-room="brain"
      data-name="BRAIN" defer></script> before </body>. */
 (function () {
@@ -27,14 +29,14 @@
       namePh: "名前（任意）", export: "PNGを書き出す",
       loadfail: "写真を読み込めませんでした。別の写真でお試しください。",
       privacy: "写真はこの端末の中だけで処理され、どこにも送信されません。",
-      direct: "写真はサイトのアイコンファイルには直接入れられないため、写真アイコンは下のショートカット経由で置くのが確実です。上のプリセットは、選んでからホーム画面に追加すればそのまま使えます。",
+      direct: "写真はサイトに直接入れられないため、写真アイコンは下のショートカット経由で置きます。上のデザインでよければ、選んでホーム画面に追加するだけです。",
       scTitle: "ホーム画面に置く（ショートカット経由）",
-      sc1: "「ショートカット」アプリを開き、＋で新規ショートカットを作ります。",
-      sc2: "アクション「URLを開く」を追加し、下のこのページのURLを貼ります。",
-      sc3: "名前を付け、メニュー（•••）から「ホーム画面に追加」を選びます。",
-      sc4: "アイコンをタップして「写真を選択」を選び、書き出したPNGを選んで「追加」を押します。",
+      sc1: "「ショートカット」アプリで＋を押し、アクション「URLを開く」を追加して、コピー済みのURLを貼ります。",
+      sc2: "名前を付け、メニュー（•••）から「ホーム画面に追加」を選びます。",
+      sc3: "アイコンをタップして「写真を選択」を選び、書き出したPNGを選んで「追加」を押します。",
       copy: "URLをコピー", copied: "コピーしました", url: "このページのURL",
-      applied: "設定しました — ホーム画面に追加するとこのアイコンになります。" },
+      applied: "設定しました — ホーム画面に追加するとこのアイコンになります。",
+      expNote: "PNGを書き出し、このページのURLをコピーしました。あとは下の3ステップだけです。" },
     en: { title: "App icon", a: "Classic", b: "Emblem", c: "Poster",
       note: "Pick a design, then add this page to your Home Screen — it will be added with that icon. If it is already on your Home Screen, remove it first, then add it again.",
       create: "Make your own from a photo", choose: "Choose a photo", zoom: "Zoom",
@@ -42,14 +44,14 @@
       namePh: "Name (optional)", export: "Download PNG",
       loadfail: "The photo could not be loaded. Please try another one.",
       privacy: "Your photo is processed only on this device and is never sent anywhere.",
-      direct: "A photo can't be placed directly into the site's icon files, so the Shortcuts route below is the reliable way to use a photo icon. The presets above apply directly: pick one, then add to Home Screen.",
+      direct: "A photo can't go directly into the site's icon files, so photo icons use the Shortcuts route below. If a design above is fine, just pick it and add to Home Screen.",
       scTitle: "Put it on your Home Screen (via Shortcuts)",
-      sc1: "Open the Shortcuts app and tap + to create a new shortcut.",
-      sc2: "Add the action “Open URLs” and paste this page's URL (below).",
-      sc3: "Give it a name, open its menu (•••) and choose “Add to Home Screen”.",
-      sc4: "Tap the icon, choose “Choose Photo”, pick the PNG you downloaded, then tap “Add”.",
+      sc1: "In the Shortcuts app, tap + , add the “Open URLs” action, and paste the URL (already copied for you).",
+      sc2: "Give it a name, open its menu (•••) and choose “Add to Home Screen”.",
+      sc3: "Tap the icon, choose “Choose Photo”, pick the PNG you downloaded, then tap “Add”.",
       copy: "Copy URL", copied: "Copied", url: "This page's URL",
-      applied: "Set — add to Home Screen now to use this icon." },
+      applied: "Set — add to Home Screen now to use this icon.",
+      expNote: "PNG downloaded, and this page's URL copied. Just the 3 steps below are left." },
     ko: { title: "앱 아이콘", a: "클래식", b: "엠블럼", c: "포스터",
       note: "디자인을 고른 뒤 이 페이지를 홈 화면에 추가하면 그 아이콘으로 추가됩니다. 이미 추가되어 있다면 홈 화면의 아이콘을 삭제한 뒤 다시 추가하세요.",
       create: "내 사진으로 만들기", choose: "사진 선택", zoom: "확대",
@@ -57,14 +59,14 @@
       namePh: "이름 (선택)", export: "PNG 다운로드",
       loadfail: "사진을 불러오지 못했습니다. 다른 사진으로 시도해 주세요.",
       privacy: "사진은 이 기기 안에서만 처리되며 어디에도 전송되지 않습니다.",
-      direct: "사진은 사이트의 아이콘 파일에 직접 넣을 수 없으므로, 사진 아이콘은 아래 단축어 경로가 확실합니다. 위 프리셋은 고른 뒤 홈 화면에 추가하면 바로 적용됩니다.",
+      direct: "사진은 사이트에 직접 넣을 수 없어, 사진 아이콘은 아래 단축어 경로로 둡니다. 위 디자인으로 충분하면 골라서 홈 화면에 추가하기만 하면 됩니다.",
       scTitle: "홈 화면에 두기 (단축어 경유)",
-      sc1: "“단축어” 앱을 열고 +를 탭해 새 단축어를 만듭니다.",
-      sc2: "“URL 열기” 동작을 추가하고 아래 이 페이지의 URL을 붙여 넣습니다.",
-      sc3: "이름을 붙이고 메뉴(•••)에서 “홈 화면에 추가”를 선택합니다.",
-      sc4: "아이콘을 탭해 “사진 선택”을 고르고, 내려받은 PNG를 선택한 뒤 “추가”를 탭합니다.",
+      sc1: "“단축어” 앱에서 +를 탭하고 “URL 열기” 동작을 추가한 뒤, 복사된 URL을 붙여 넣습니다.",
+      sc2: "이름을 붙이고 메뉴(•••)에서 “홈 화면에 추가”를 선택합니다.",
+      sc3: "아이콘을 탭해 “사진 선택”을 고르고, 내려받은 PNG를 선택한 뒤 “추가”를 탭합니다.",
       copy: "URL 복사", copied: "복사됨", url: "이 페이지의 URL",
-      applied: "설정됨 — 지금 홈 화면에 추가하면 이 아이콘이 됩니다." },
+      applied: "설정됨 — 지금 홈 화면에 추가하면 이 아이콘이 됩니다.",
+      expNote: "PNG를 다운로드하고 이 페이지의 URL을 복사했습니다. 아래 3단계만 남았습니다." },
     es: { title: "Icono de la app", a: "Clásico", b: "Emblema", c: "Póster",
       note: "Elige un diseño y añade esta página a tu pantalla de inicio: se añadirá con ese icono. Si ya está en tu pantalla de inicio, elimínala primero y vuelve a añadirla.",
       create: "Crear el tuyo con una foto", choose: "Elegir una foto", zoom: "Zoom",
@@ -72,14 +74,14 @@
       namePh: "Nombre (opcional)", export: "Descargar PNG",
       loadfail: "No se pudo cargar la foto. Prueba con otra.",
       privacy: "Tu foto se procesa solo en este dispositivo y nunca se envía a ningún sitio.",
-      direct: "Una foto no puede colocarse directamente en los archivos de icono del sitio, así que la ruta de Atajos de abajo es la forma fiable de usar un icono con foto. Los diseños de arriba se aplican directamente: elige uno y añade a la pantalla de inicio.",
+      direct: "Una foto no puede ir directamente a los archivos de icono del sitio, así que los iconos con foto usan la ruta de Atajos de abajo. Si te basta un diseño de arriba, elígelo y añádelo a la pantalla de inicio.",
       scTitle: "Ponlo en tu pantalla de inicio (con Atajos)",
-      sc1: "Abre la app Atajos y toca + para crear un atajo nuevo.",
-      sc2: "Añade la acción «Abrir URL» y pega la URL de esta página (abajo).",
-      sc3: "Ponle un nombre, abre su menú (•••) y elige «Añadir a pantalla de inicio».",
-      sc4: "Toca el icono, elige «Seleccionar foto», escoge el PNG que descargaste y toca «Añadir».",
+      sc1: "En la app Atajos, toca + , añade la acción «Abrir URL» y pega la URL (ya copiada).",
+      sc2: "Ponle un nombre, abre su menú (•••) y elige «Añadir a pantalla de inicio».",
+      sc3: "Toca el icono, elige «Seleccionar foto», escoge el PNG descargado y toca «Añadir».",
       copy: "Copiar URL", copied: "Copiado", url: "URL de esta página",
-      applied: "Listo: añade ahora a la pantalla de inicio para usar este icono." },
+      applied: "Listo: añade ahora a la pantalla de inicio para usar este icono.",
+      expNote: "PNG descargado y URL de esta página copiada. Solo quedan los 3 pasos de abajo." },
     fr: { title: "Icône de l'app", a: "Classique", b: "Emblème", c: "Affiche",
       note: "Choisissez un motif, puis ajoutez cette page à votre écran d'accueil : elle sera ajoutée avec cette icône. Si elle y est déjà, supprimez-la d'abord, puis ajoutez-la à nouveau.",
       create: "Créer le vôtre avec une photo", choose: "Choisir une photo", zoom: "Zoom",
@@ -87,14 +89,14 @@
       namePh: "Nom (facultatif)", export: "Télécharger le PNG",
       loadfail: "Impossible de charger la photo. Essayez-en une autre.",
       privacy: "Votre photo est traitée uniquement sur cet appareil et n'est envoyée nulle part.",
-      direct: "Une photo ne peut pas être placée directement dans les fichiers d'icônes du site ; la voie Raccourcis ci-dessous est donc le moyen fiable d'utiliser une photo comme icône. Les motifs ci-dessus s'appliquent directement : choisissez-en un, puis ajoutez à l'écran d'accueil.",
+      direct: "Une photo ne peut pas aller directement dans les fichiers d'icônes du site ; les icônes photo passent donc par les Raccourcis ci-dessous. Si un motif ci-dessus vous suffit, choisissez-le et ajoutez-le à l'écran d'accueil.",
       scTitle: "Le mettre sur l'écran d'accueil (via Raccourcis)",
-      sc1: "Ouvrez l'app Raccourcis et touchez + pour créer un raccourci.",
-      sc2: "Ajoutez l'action « Ouvrir les URL » et collez l'URL de cette page (ci-dessous).",
-      sc3: "Donnez-lui un nom, ouvrez son menu (•••) et choisissez « Sur l'écran d'accueil ».",
-      sc4: "Touchez l'icône, choisissez « Choisir une photo », prenez le PNG téléchargé, puis touchez « Ajouter ».",
+      sc1: "Dans l'app Raccourcis, touchez + , ajoutez l'action « Ouvrir les URL » et collez l'URL (déjà copiée).",
+      sc2: "Donnez-lui un nom, ouvrez son menu (•••) et choisissez « Sur l'écran d'accueil ».",
+      sc3: "Touchez l'icône, choisissez « Choisir une photo », prenez le PNG téléchargé, puis touchez « Ajouter ».",
       copy: "Copier l'URL", copied: "Copié", url: "URL de cette page",
-      applied: "C'est défini — ajoutez maintenant à l'écran d'accueil pour utiliser cette icône." },
+      applied: "C'est défini — ajoutez maintenant à l'écran d'accueil pour utiliser cette icône.",
+      expNote: "PNG téléchargé et URL de cette page copiée. Il ne reste que les 3 étapes ci-dessous." },
     zh: { title: "应用图标", a: "经典", b: "徽章", c: "海报",
       note: "选好设计后，把本页添加到主屏幕，就会以该图标添加。如果已经在主屏幕上，请先删除，再重新添加。",
       create: "用自己的照片制作", choose: "选择照片", zoom: "缩放",
@@ -102,14 +104,14 @@
       namePh: "名字（可选）", export: "下载 PNG",
       loadfail: "无法加载照片,请换一张试试。",
       privacy: "照片只在这台设备上处理，不会发送到任何地方。",
-      direct: "照片无法直接放入网站的图标文件，因此用照片作图标时，下面通过“快捷指令”的方式最可靠。上面的预设可以直接应用：选好后添加到主屏幕即可。",
+      direct: "照片无法直接放入网站的图标文件，因此照片图标走下面快捷指令的方式。上面的设计如果合意，选好后添加到主屏幕即可。",
       scTitle: "放到主屏幕（通过快捷指令）",
-      sc1: "打开“快捷指令”App，点 ＋ 新建一个快捷指令。",
-      sc2: "添加“打开 URL”操作，并粘贴下方本页的 URL。",
-      sc3: "给它命名，打开菜单（•••），选择“添加到主屏幕”。",
-      sc4: "点按图标，选择“选择照片”，选中下载的 PNG，再点“添加”。",
+      sc1: "打开“快捷指令”App，点 ＋，添加“打开 URL”操作，粘贴已复制的 URL。",
+      sc2: "给它命名，打开菜单（•••），选择“添加到主屏幕”。",
+      sc3: "点按图标，选择“选择照片”，选中下载的 PNG，再点“添加”。",
       copy: "复制 URL", copied: "已复制", url: "本页 URL",
-      applied: "已设置——现在添加到主屏幕即可使用此图标。" },
+      applied: "已设置——现在添加到主屏幕即可使用此图标。",
+      expNote: "已下载 PNG，并复制了本页 URL。只剩下面 3 步。" },
     zht: { title: "應用圖示", a: "經典", b: "徽章", c: "海報",
       note: "選好設計後，把本頁加入主畫面，就會以該圖示加入。如果已在主畫面上，請先刪除，再重新加入。",
       create: "用自己的照片製作", choose: "選擇照片", zoom: "縮放",
@@ -117,14 +119,14 @@
       namePh: "名字（可選）", export: "下載 PNG",
       loadfail: "無法載入照片,請換一張試試。",
       privacy: "照片只在這台裝置上處理，不會傳送到任何地方。",
-      direct: "照片無法直接放入網站的圖示檔案，因此用照片作圖示時，下方透過「捷徑」的方式最可靠。上面的預設可以直接套用：選好後加入主畫面即可。",
+      direct: "照片無法直接放入網站的圖示檔案，因此照片圖示走下方捷徑的方式。上面的設計如果合意，選好後加入主畫面即可。",
       scTitle: "放到主畫面（透過捷徑）",
-      sc1: "開啟「捷徑」App，點 ＋ 新增一個捷徑。",
-      sc2: "加入「開啟 URL」動作，並貼上下方本頁的 URL。",
-      sc3: "為它命名，開啟選單（•••），選擇「加入主畫面」。",
-      sc4: "點按圖示，選擇「選擇照片」，選取下載的 PNG，再點「加入」。",
+      sc1: "開啟「捷徑」App，點 ＋，加入「開啟 URL」動作，貼上已複製的 URL。",
+      sc2: "為它命名，開啟選單（•••），選擇「加入主畫面」。",
+      sc3: "點按圖示，選擇「選擇照片」，選取下載的 PNG，再點「加入」。",
       copy: "複製 URL", copied: "已複製", url: "本頁 URL",
-      applied: "已設定——現在加入主畫面即可使用此圖示。" },
+      applied: "已設定——現在加入主畫面即可使用此圖示。",
+      expNote: "已下載 PNG，並複製了本頁 URL。只剩下面 3 步。" },
     pt: { title: "Ícone do app", a: "Clássico", b: "Emblema", c: "Pôster",
       note: "Escolha um design e adicione esta página à sua tela inicial — ela será adicionada com esse ícone. Se já estiver na tela inicial, remova primeiro e adicione de novo.",
       create: "Criar o seu com uma foto", choose: "Escolher uma foto", zoom: "Zoom",
@@ -132,14 +134,14 @@
       namePh: "Nome (opcional)", export: "Baixar PNG",
       loadfail: "Não foi possível carregar a foto. Tente outra.",
       privacy: "Sua foto é processada apenas neste dispositivo e nunca é enviada a lugar nenhum.",
-      direct: "Uma foto não pode ser colocada diretamente nos arquivos de ícone do site, por isso o caminho pelos Atalhos abaixo é a forma confiável de usar uma foto como ícone. Os designs acima aplicam-se diretamente: escolha um e adicione à tela inicial.",
+      direct: "Uma foto não pode ir diretamente para os arquivos de ícone do site, por isso os ícones com foto usam o caminho dos Atalhos abaixo. Se um design acima bastar, escolha-o e adicione à tela inicial.",
       scTitle: "Colocar na tela inicial (pelos Atalhos)",
-      sc1: "Abra o app Atalhos e toque em + para criar um atalho novo.",
-      sc2: "Adicione a ação “Abrir URL” e cole a URL desta página (abaixo).",
-      sc3: "Dê um nome, abra o menu (•••) e escolha “Adicionar à Tela de Início”.",
-      sc4: "Toque no ícone, escolha “Escolher Foto”, selecione o PNG baixado e toque em “Adicionar”.",
+      sc1: "No app Atalhos, toque em + , adicione a ação “Abrir URL” e cole a URL (já copiada).",
+      sc2: "Dê um nome, abra o menu (•••) e escolha “Adicionar à Tela de Início”.",
+      sc3: "Toque no ícone, escolha “Escolher Foto”, selecione o PNG baixado e toque em “Adicionar”.",
       copy: "Copiar URL", copied: "Copiado", url: "URL desta página",
-      applied: "Definido — adicione agora à tela inicial para usar este ícone." },
+      applied: "Definido — adicione agora à tela inicial para usar este ícone.",
+      expNote: "PNG baixado e URL desta página copiada. Restam só os 3 passos abaixo." },
     de: { title: "App-Symbol", a: "Klassisch", b: "Emblem", c: "Poster",
       note: "Wähle ein Design und füge diese Seite dann zum Startbildschirm hinzu — sie wird mit diesem Symbol hinzugefügt. Ist sie schon auf dem Startbildschirm, entferne sie zuerst und füge sie erneut hinzu.",
       create: "Eigenes aus einem Foto machen", choose: "Foto wählen", zoom: "Zoom",
@@ -147,14 +149,14 @@
       namePh: "Name (optional)", export: "PNG herunterladen",
       loadfail: "Das Foto konnte nicht geladen werden. Bitte ein anderes versuchen.",
       privacy: "Dein Foto wird nur auf diesem Gerät verarbeitet und nirgendwohin gesendet.",
-      direct: "Ein Foto kann nicht direkt in die Symboldateien der Website gelegt werden; der Weg über Kurzbefehle unten ist daher der zuverlässige Weg für ein Foto-Symbol. Die Designs oben gelten direkt: eines wählen und zum Startbildschirm hinzufügen.",
+      direct: "Ein Foto kann nicht direkt in die Symboldateien der Website; Foto-Symbole laufen daher über die Kurzbefehle unten. Reicht ein Design oben, einfach wählen und zum Startbildschirm hinzufügen.",
       scTitle: "Auf den Startbildschirm legen (über Kurzbefehle)",
-      sc1: "Öffne die App „Kurzbefehle“ und tippe auf +, um einen neuen Kurzbefehl zu erstellen.",
-      sc2: "Füge die Aktion „URL öffnen“ hinzu und setze die URL dieser Seite (unten) ein.",
-      sc3: "Gib ihm einen Namen, öffne sein Menü (•••) und wähle „Zum Startbildschirm“.",
-      sc4: "Tippe auf das Symbol, wähle „Foto auswählen“, nimm die heruntergeladene PNG und tippe auf „Hinzufügen“.",
+      sc1: "Tippe in der App „Kurzbefehle“ auf +, füge die Aktion „URL öffnen“ hinzu und setze die URL ein (bereits kopiert).",
+      sc2: "Gib ihm einen Namen, öffne sein Menü (•••) und wähle „Zum Startbildschirm“.",
+      sc3: "Tippe auf das Symbol, wähle „Foto auswählen“, nimm die heruntergeladene PNG und tippe auf „Hinzufügen“.",
       copy: "URL kopieren", copied: "Kopiert", url: "URL dieser Seite",
-      applied: "Gesetzt — jetzt zum Startbildschirm hinzufügen, um dieses Symbol zu nutzen." },
+      applied: "Gesetzt — jetzt zum Startbildschirm hinzufügen, um dieses Symbol zu nutzen.",
+      expNote: "PNG heruntergeladen und URL dieser Seite kopiert. Nur noch die 3 Schritte unten." },
     it: { title: "Icona dell'app", a: "Classica", b: "Emblema", c: "Poster",
       note: "Scegli un design, poi aggiungi questa pagina alla schermata Home: verrà aggiunta con quell'icona. Se è già sulla schermata Home, rimuovila prima e aggiungila di nuovo.",
       create: "Crea la tua con una foto", choose: "Scegli una foto", zoom: "Zoom",
@@ -162,14 +164,14 @@
       namePh: "Nome (facoltativo)", export: "Scarica PNG",
       loadfail: "Impossibile caricare la foto. Provane un’altra.",
       privacy: "La tua foto viene elaborata solo su questo dispositivo e non viene inviata da nessuna parte.",
-      direct: "Una foto non può essere inserita direttamente nei file icona del sito, quindi il percorso con Comandi Rapidi qui sotto è il modo affidabile per usare una foto come icona. I design qui sopra si applicano direttamente: scegline uno e aggiungi alla schermata Home.",
+      direct: "Una foto non può andare direttamente nei file icona del sito, quindi le icone foto usano il percorso Comandi Rapidi qui sotto. Se un design qui sopra basta, sceglilo e aggiungilo alla schermata Home.",
       scTitle: "Mettila sulla schermata Home (con Comandi Rapidi)",
-      sc1: "Apri l'app Comandi Rapidi e tocca + per creare un nuovo comando.",
-      sc2: "Aggiungi l'azione “Apri URL” e incolla l'URL di questa pagina (qui sotto).",
-      sc3: "Dagli un nome, apri il suo menu (•••) e scegli “Aggiungi alla schermata Home”.",
-      sc4: "Tocca l'icona, scegli “Scegli foto”, seleziona il PNG scaricato e tocca “Aggiungi”.",
+      sc1: "Nell'app Comandi Rapidi, tocca + , aggiungi l'azione “Apri URL” e incolla l'URL (già copiato).",
+      sc2: "Dagli un nome, apri il suo menu (•••) e scegli “Aggiungi alla schermata Home”.",
+      sc3: "Tocca l'icona, scegli “Scegli foto”, seleziona il PNG scaricato e tocca “Aggiungi”.",
       copy: "Copia URL", copied: "Copiato", url: "URL di questa pagina",
-      applied: "Impostata — aggiungi ora alla schermata Home per usare questa icona." }
+      applied: "Impostata — aggiungi ora alla schermata Home per usare questa icona.",
+      expNote: "PNG scaricato e URL di questa pagina copiato. Restano solo i 3 passaggi qui sotto." }
   };
   function lang() {
     var v = null;
@@ -348,6 +350,24 @@
     } catch (e) { /* spacer is best-effort */ }
   }
 
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  }
+
   function buildMaker() {
     var wrap = el("div", "sip-maker");
     var fileLabel = el("label", "sip-file", T.choose);
@@ -459,6 +479,7 @@
 
     var exp = el("button", "sip-export", T.export);
     exp.type = "button";
+    var expNote = el("p", "sip-applied", "");
     exp.addEventListener("click", function () {
       canvas.toBlob(function (blob) {
         if (!blob) return;
@@ -467,13 +488,19 @@
         a.download = "icon-custom-" + ROOM + ".png";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        /* one tap fewer in the Shortcuts app: the page URL is already
+           on the clipboard when the user gets there */
+        copyText(location.origin + location.pathname, function (ok) {
+          if (ok) expNote.textContent = T.expNote;
+        });
       }, "image/png");
     });
     wrap.appendChild(exp);
+    wrap.appendChild(expNote);
     wrap.appendChild(el("p", null, T.direct));
     wrap.appendChild(el("h4", null, T.scTitle));
     var ol = document.createElement("ol");
-    [T.sc1, T.sc2, T.sc3, T.sc4].forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
+    [T.sc1, T.sc2, T.sc3].forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
     wrap.appendChild(ol);
     wrap.appendChild(el("p", null, T.url));
     var urlIn = document.createElement("input");
@@ -483,11 +510,10 @@
     var copyBtn = el("button", "sip-copy", T.copy);
     copyBtn.type = "button";
     copyBtn.addEventListener("click", function () {
-      urlIn.select();
-      function done() { copyBtn.textContent = T.copied; setTimeout(function () { copyBtn.textContent = T.copy; }, 2000); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(urlIn.value).then(done, function () { document.execCommand("copy"); done(); });
-      } else { document.execCommand("copy"); done(); }
+      copyText(urlIn.value, function (ok) {
+        if (!ok) return;
+        copyBtn.textContent = T.copied; setTimeout(function () { copyBtn.textContent = T.copy; }, 2000);
+      });
     });
     wrap.appendChild(copyBtn);
     return wrap;
