@@ -1,0 +1,58 @@
+/* ============================================================
+   STUDIO 採用レシピ共通 CSS（レーンC 共有資産）
+   - スプリング作法 (FL-3 / レシピ12): 僅かな行き過ぎ→収束
+   - Shift Card (ME-2 / レシピ11): 触れると詳細がせり上がる
+   - Blend (T-1 / PC-1): 状態差分のピクセル一致ブレンド
+   - Tilt (PC-2 / レシピ6): カードの傾き（外枠のみ）
+   - Gooey (FL-2 / レシピ7): 切替のつなぎ目だけ
+   ============================================================ */
+:root{
+  --ad-spring:cubic-bezier(.3,1.45,.5,1);      /* 行き過ぎ→収束 */
+  --ad-spring-soft:cubic-bezier(.25,1.25,.45,1);
+  --ad-ease:cubic-bezier(.22,.8,.3,1);
+}
+
+/* --- Shift Card (ME-2) --- */
+.ad-shift{position:relative;overflow:hidden}
+.ad-shift .ad-shift-detail{
+  transform:translateY(102%);
+  transition:transform .45s var(--ad-spring);
+  will-change:transform;
+}
+@media (hover:hover) and (pointer:fine){
+  .ad-shift:hover .ad-shift-detail,
+  .ad-shift:focus-within .ad-shift-detail{transform:translateY(0)}
+}
+.ad-shift.open .ad-shift-detail{transform:translateY(0)}
+
+/* --- Blend (T-1 / PC-1): 2状態を同一の面で切り替える --- */
+.ad-blend{position:relative;overflow:hidden;line-height:0}
+.ad-blend img{display:block;width:100%;height:100%;object-fit:cover}
+.ad-blend .ad-blend-top{position:absolute;inset:0}
+.ad-blend[data-mode="wipe"] .ad-blend-top{clip-path:inset(0 50% 0 0)}
+.ad-blend[data-mode="fade"] .ad-blend-top{opacity:0}
+.ad-blend-bar{display:flex;align-items:center;gap:.6em;line-height:1.4}
+.ad-blend-bar input[type="range"]{flex:1;accent-color:currentColor}
+
+/* --- Tilt (PC-2): JS が transform を書く。盤面には使わない --- */
+.ad-tilt{transform-style:preserve-3d;will-change:transform}
+.ad-tilt .ad-tilt-lift{transform:translateZ(18px)}
+
+/* --- Gooey (FL-2): モード切替のつなぎ目専用 --- */
+.ad-goo{filter:url(#ad-goo-filter)}
+
+/* --- 状態遷移のスプリング (FL-3) を当てるためのユーティリティ --- */
+.ad-spring-t{transition-timing-function:var(--ad-spring)!important}
+
+@media (prefers-reduced-motion: reduce){
+  .ad-shift .ad-shift-detail{transition:none}
+}
+
+/* --- Lane C TOBACCO additions (T-1 Blend sizing / T-2 Dither face) --- */
+.ad-blend{aspect-ratio:3/4.1;max-width:340px;margin:14px 0 4px;border:1px solid var(--line,#3a4716);border-radius:9px;background:#0a0d02}
+.ad-blend-bar{max-width:340px;margin-top:8px;color:var(--mut,#b3b98f);font-size:12px;font-family:var(--sans,sans-serif)}
+.ad-dither-sec{margin:16px 0 4px}
+.ad-dither-btn{background:var(--panel,#1a2106);border:1px solid var(--line,#3a4716);color:var(--bone,#f5fae6);border-radius:999px;padding:8px 16px;font:600 12.5px/1.4 var(--sans,sans-serif);cursor:pointer}
+.ad-dither-btn:active{transform:scale(.97)}
+.ad-dither{margin-top:10px;max-width:420px;border:1px solid var(--line,#3a4716);border-radius:9px;overflow:hidden;line-height:0}
+.ad-dither-hint{color:var(--mut,#b3b98f);font-size:12px;line-height:1.7;margin:8px 0 0}
