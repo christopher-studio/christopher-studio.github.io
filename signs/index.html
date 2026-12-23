@@ -2058,6 +2058,8 @@ render();
    transform at rest). Only diagrams actually on screen are driven
    (IntersectionObserver + one shared rAF, desynchronised cycles),
    and with prefers-reduced-motion nothing moves at all.
+   The travel-phrase diagrams in the world view are these same
+   diagrams, and this same animator drives them too (2026-12-22).
    ================================================================ */
 (function(){
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2143,7 +2145,13 @@ render();
       morphs[el.getAttribute("data-morph")] = el;
     });
     movers.forEach(function(mv, j){
-      mv.to = ghosts[j] || null;
+      /* A few recipes draw two start hands but only one finish hand
+         (e.g. WHERE IS THE BATHROOM (Auslan)). The unpaired hand has
+         no finish to travel to, so it holds its start pose (mv.hold).
+         Leaving mv.to null made poseTravel throw on every frame and
+         froze the diagrams queued behind it in the frame loop. */
+      mv.to = ghosts[j] || mv.from;
+      mv.hold = !ghosts[j];
       mv.morph = morphs[j] || null;
       mv.morphAt = ov.morphAt || 0.72;
     });
@@ -2201,6 +2209,7 @@ render();
   }
 
   function poseTravel(st, mv, p){
+    if (mv.hold){ return; }
     var from = mv.from, to = mv.to;
     var x, y;
     var arrow = st.arrows.length ? st.arrows[Math.min(+mv.el.getAttribute("data-mv"), st.arrows.length - 1)] : null;
@@ -2370,7 +2379,16 @@ render();
   }, {threshold: 0.2}) : null;
   var stateBySvg = new Map();
   function scan(){
-    document.querySelectorAll("#grid svg.sg-fig, #todaySign svg.sg-fig").forEach(function(svg){
+    /* The travel panel re-renders on every country switch: drop states
+       whose svg has left the document so they do not pile up. */
+    for (var i = states.length - 1; i >= 0; i--){
+      if (!document.contains(states[i].svg)){
+        if (io) io.unobserve(states[i].svg);
+        stateBySvg.delete(states[i].svg);
+        states.splice(i, 1);
+      }
+    }
+    document.querySelectorAll("#grid svg.sg-fig, #todaySign svg.sg-fig, #travelPanel svg.sg-fig").forEach(function(svg){
       if (seen.has(svg)) return;
       seen.add(svg);
       var st = buildState(svg);
@@ -2387,6 +2405,13 @@ render();
   var todaySec = document.getElementById("todaySign");
   if (todaySec && "MutationObserver" in window){
     new MutationObserver(function(){ scan(); }).observe(todaySec, {childList: true, subtree: true});
+  }
+  /* Travel phrases (2026-12-22): the same diagrams, rendered inline in
+     the world view's travel panel, join this same animator — same
+     engine, same reading of each sign's own recipe. */
+  var worldSec = document.getElementById("view-world");
+  if (worldSec && "MutationObserver" in window){
+    new MutationObserver(function(){ scan(); }).observe(worldSec, {childList: true, subtree: true});
   }
   var lastT = performance.now();
   requestAnimationFrame(frame);
