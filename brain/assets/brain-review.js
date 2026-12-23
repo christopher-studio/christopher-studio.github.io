@@ -91,6 +91,7 @@
     ".br-bar{flex:0 0 auto;margin:0 12px 8px;padding:9px 12px;border:1px solid #22335c;border-radius:14px;background:rgba(13,21,38,.88);color:#cdd8ee}",
     "@media (max-width:640px){.br-bar{margin:0 8px 6px}}",
     ".br-bar summary{font-size:12px;font-weight:800;color:#a9c2e8;cursor:pointer;min-height:32px;display:flex;align-items:center}",
+    ".br-bar:not([open])>.br-sec{display:none}",
     ".br-sec{margin-top:8px}",
     ".br-sec-h{font-size:11px;font-weight:800;letter-spacing:.08em;color:#9fb0cc;margin:0 0 6px}",
     ".br-chips{display:flex;flex-wrap:wrap;gap:6px}",
