@@ -1378,6 +1378,32 @@
      painted over by page chrome (the MEDICINE map's rule). ----- */
   var fsFallback = false;
   function fsActive() { return !!(document.fullscreenElement || document.webkitFullscreenElement || fsFallback); }
+  /* Route selection (2026-12-23, swipe-exit fix): (1) iOS / iPadOS
+     Safari exits native fullscreen on a downward swipe from the top
+     edge — a browser gesture no page code can suppress — so on Apple
+     touch devices the pseudo-fullscreen frame is taken from the
+     start. Detection is capability-based: iPadOS 13+ sends a desktop
+     Mac UA, but its platform is MacIntel WITH multi-touch, while a
+     real Mac reports maxTouchPoints 0. (2) A native request can also
+     "succeed" in an in-app WebView while the walk never actually
+     fills the viewport, leaving the state claiming fullscreen over
+     an embedded view: entry is judged by measurement below — if the
+     walk does not cover the visible viewport shortly after entry,
+     the native route counts as failed and the fallback frame takes
+     over, so the button's state always matches reality. */
+  function fsTouchIOS() {
+    var p = navigator.platform || "", ua = navigator.userAgent || "";
+    if (/iP(hone|ad|od)/.test(p) || /iP(hone|ad|od)/.test(ua)) return true;
+    return p === "MacIntel" && (navigator.maxTouchPoints || 0) > 1;
+  }
+  function fsCoversVp(el) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    var vv = window.visualViewport;
+    var W = vv ? vv.width : window.innerWidth, H = vv ? vv.height : window.innerHeight;
+    return r.width >= W - 8 && r.height >= H - 8 && Math.abs(r.left) <= 8 && Math.abs(r.top) <= 8;
+  }
+  function fsDisplayFull() { try { return !window.matchMedia || window.matchMedia("(display-mode: fullscreen)").matches; } catch (e) { return true; } }
   function enterFsFallback() {
     if (fsFallback) return;
     fsFallback = true;
@@ -1402,6 +1428,8 @@
         toggleFs._n = (toggleFs._n || 0) + 1;
         var ex = document.exitFullscreen || document.webkitExitFullscreen;
         if (ex) ex.call(document);
+      } else if (fsTouchIOS()) {
+        enterFsFallback();
       } else {
         var rq = walk.requestFullscreen || walk.webkitRequestFullscreen;
         if (rq) {
@@ -1413,6 +1441,18 @@
           setTimeout(function () {
             if (toggleFs._n === attempt && M.open && !fsActive()) enterFsFallback();
           }, 450);
+          /* engines that "enter" fullscreen on paper while the walk
+             never actually fills the viewport (in-app WebViews):
+             judged by measurement — leave native, take the frame */
+          setTimeout(function () {
+            if (toggleFs._n === attempt && M.open && !fsFallback &&
+                (document.fullscreenElement === walk || document.webkitFullscreenElement === walk) &&
+                !(fsCoversVp(walk) && fsDisplayFull())) {
+              var ex2 = document.exitFullscreen || document.webkitExitFullscreen;
+              try { if (ex2) ex2.call(document); } catch (e) {}
+              enterFsFallback();
+            }
+          }, 800);
         } else enterFsFallback();
       }
     } catch (e) { enterFsFallback(); }
