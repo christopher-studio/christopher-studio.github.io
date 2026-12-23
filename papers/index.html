@@ -369,6 +369,7 @@ section.fields:not(.open) .fld-chev{transform:rotate(-90deg)}
       <p class="hits" id="hits"></p>
     </section>
 
+    <div class="chips" id="sortRow" role="group" aria-label="Sort"></div>
     <main class="shelf" id="list" aria-live="polite"></main>
     <div class="nohits" id="nohits" hidden>
       <p data-i18n="noHits" data-i18n-full>その言葉では、棚に見つかりませんでした。その論文も、やさしい言葉で読みたいですか？</p>
@@ -472,6 +473,9 @@ window.__STUDIO_DICT__ = {
 "nobelBadge": {"ja":"ノーベル賞につながる","en":"Nobel-linked","ko":"노벨상과 연결","es":"Ligado al Nobel","fr":"Lié au Nobel","zh":"与诺贝尔奖相关","zht":"與諾貝爾獎相關","it":"Legato al Nobel","pt":"Ligado ao Nobel","de":"Nobel-nah"},
 "namely": {"ja":"つまり：","en":"In short: ","ko":"즉: ","es":"En resumen: ","fr":"En résumé : ","zh":"也就是说：","zht":"也就是說：","it":"In breve: ","pt":"Em resumo: ","de":"Kurz gesagt: "},
 "citedFmt": {"ja":"引用 {n} 件","en":"cited {n} times","ko":"{n}회 인용","es":"citado {n} veces","fr":"cité {n} fois","zh":"被引 {n} 次","zht":"被引 {n} 次","it":"citato {n} volte","pt":"citado {n} vezes","de":"{n}-mal zitiert"},
+"sortCited": {"ja":"引用数順","en":"Most cited","ko":"인용순","es":"Más citados","fr":"Les plus cités","zh":"引用最多","zht":"引用最多","it":"Più citati","pt":"Mais citados","de":"Meistzitiert"},
+"sortNew": {"ja":"新着順","en":"Newest","ko":"최신순","es":"Más recientes","fr":"Les plus récents","zh":"最新","zht":"最新","it":"Più recenti","pt":"Mais recentes","de":"Neueste"},
+"sortAdded": {"ja":"追加順","en":"As added","ko":"추가순","es":"Orden de incorporación","fr":"Ordre d'ajout","zh":"添加顺序","zht":"新增順序","it":"Ordine di aggiunta","pt":"Ordem de adição","de":"Hinzugefügt-Reihenfolge"},
 "conclusionQ": {"ja":"つまり何が分かったの？","en":"So what did they find?","ko":"결국 무엇이 밝혀졌나요?","es":"¿Y qué descubrieron al final?","fr":"Alors, qu'ont-ils découvert ?","zh":"到底弄明白了什么？","zht":"到底弄明白了什麼？","it":"Insomma, che cosa hanno scoperto?","pt":"E o que eles descobriram, afinal?","de":"Was haben sie also herausgefunden?"},
 "unknownQ": {"ja":"まだ何が分かっていないの？","en":"What is still unknown?","ko":"아직 무엇이 밝혀지지 않았나요?","es":"¿Qué es lo que aún no se sabe?","fr":"Qu'est-ce qu'on ne sait pas encore ?","zh":"还有什么是不知道的？","zht":"還有什麼是不知道的？","it":"Che cosa non si sa ancora?","pt":"O que ainda não se sabe?","de":"Was weiß man noch nicht?"},
 "lensTitle": {"ja":"視点ノート","en":"A lens for reading","ko":"관점 노트","es":"Una lente para leer","fr":"Un angle de lecture","zh":"阅读视角","zht":"閱讀視角","it":"Una lente di lettura","pt":"Uma lente de leitura","de":"Eine Lesebrille"},
@@ -639,7 +643,7 @@ window.__STUDIO_DICT__ = {
     var df = detOf(p); return { title: p.jaTitle, conclusion: p.conclusion, levels: df.levels || {}, gloss: df.gloss || {}, fb: i18nState[state.lang] !== "loading", unknown: df.unknown, unknownIsJa: true };
   }
   var CLUSTER_ORDER = ["science", "nature", "body", "math", "digital", "mech", "food", "games", "nobel", "sports", "visual", "history", "city", "money", "marketing", "words", "hosp", "music", "expansion:biology", "expansion:physics", "expansion:chemistry", "expansion:astronomy", "other"];
-  var state = { q: "", cluster: "all", lang: "ja", level: "elem", current: null };
+  var state = { q: "", cluster: "all", lang: "ja", level: "elem", current: null, sort: "cited" };
   try { state.lang = localStorage.getItem("studio-lang") || "ja"; } catch (e) {}
 
   function $(id) { return document.getElementById(id); }
@@ -668,14 +672,38 @@ window.__STUDIO_DICT__ = {
   }
 
   /* ---------- list ---------- */
+  /* sort (2026-12-23, delegated decision): the shelf default is citation
+     count — for papers, citations are the measured proxy for "talked about",
+     matching the STUDIO wall rule (trending first). "new" = year desc,
+     "added" = the data order (previous behaviour). filter() returns a fresh
+     array, so sorting it never disturbs the source order. */
   function filtered() {
     var q = state.q.trim().toLowerCase();
-    return PAPERS.filter(function (p) {
+    var list = PAPERS.filter(function (p) {
       if (state.cluster !== "all" && p.cluster !== state.cluster) return false;
       if (!q) return true;
       var L = loc(p);
       var hay = (p.jaTitle + " " + L.title + " " + p.title + " " + p.authors + " " + p.conclusion + " " + L.conclusion + " " + clusterLabel(p.cluster) + " " + p.cluster + " " + p.id).toLowerCase();
       return hay.indexOf(q) >= 0;
+    });
+    if (state.sort === "cited") {
+      list.sort(function (a, b) { return (Number(b.cited) || 0) - (Number(a.cited) || 0) || (Number(b.year) || 0) - (Number(a.year) || 0); });
+    } else if (state.sort === "new") {
+      list.sort(function (a, b) { return (Number(b.year) || 0) - (Number(a.year) || 0) || (Number(b.cited) || 0) - (Number(a.cited) || 0); });
+    }
+    return list;
+  }
+  function renderSort() {
+    var row = $("sortRow");
+    if (!row) return;
+    row.innerHTML = [["cited", "sortCited"], ["new", "sortNew"], ["added", "sortAdded"]].map(function (pair) {
+      return '<button type="button" class="chip" data-sort="' + pair[0] + '" aria-pressed="' + (state.sort === pair[0] ? "true" : "false") + '">' + esc(T(pair[1])) + "</button>";
+    }).join("");
+    Array.prototype.forEach.call(row.querySelectorAll("[data-sort]"), function (b) {
+      b.addEventListener("click", function () {
+        state.sort = b.getAttribute("data-sort");
+        renderSort(); renderList();
+      });
     });
   }
   /* manner-layout 2026-12-21 (owner directive): the field selector is an
@@ -1094,7 +1122,7 @@ window.__STUDIO_DICT__ = {
     state.lang = lang || "ja";
     if (window.__studioApplyDict) window.__studioApplyDict(lang);
     var rerender = function () {
-      renderChips(); renderList();
+      renderChips(); renderSort(); renderList();
       if (state.current) renderDetail(state.current);
       renderReqList();
       renderReview();
@@ -1106,6 +1134,7 @@ window.__STUDIO_DICT__ = {
   };
 
   renderChips();
+  renderSort();
   renderList();
   renderReview();
   route();
@@ -3197,6 +3226,5 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 </div>
 <style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--edge);color:var(--ink)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--ink)}</style>
 <script>(function(){var h=document.querySelector("section.fields .fields-h");if(!h)return;var c=document.createElement("span");c.className="fld-chev";c.setAttribute("aria-hidden","true");c.textContent="\u25BE";h.appendChild(c);h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-expanded","false");var sec=h.closest("section.fields");function tg(){var o=sec.classList.toggle("open");h.setAttribute("aria-expanded",String(o));}h.addEventListener("click",tg);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg();}});})();</script>
-  <script src="papers-dual.js" defer></script>
 </body>
 </html>
