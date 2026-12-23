@@ -372,3 +372,32 @@
 #view-map3d.active:fullscreen .m3-walk-hint,
 #view-map3d.active:-webkit-full-screen .m3-walk-hint,
 #view-map3d.active.m3-fs-fallback .m3-walk-hint{ bottom:auto; top:12px; }
+/* fallback frame only (2026-12-23, user screenshot): the frame sits
+   at z-index 1400 while the fixed STUDIO cluster (back pill,
+   z-index 100002, and the account button under it) stays painted
+   above the frame, so the subbar row slid under the pill and the
+   close button overlapped it. The subbar steps right of the
+   cluster's reserved rect (pill right edge = safe-area + ~123px at
+   tablet width, ~51px at phone width) for as long as the fallback
+   frame is up. Native fullscreen never paints the pill (it lives
+   outside the fullscreen subtree), so it needs no offset, and
+   normal-mode layout is untouched. */
+#view-map3d.active.m3-fs-fallback .m3-subbar{
+  margin-left:calc(env(safe-area-inset-left,0px) + 120px);
+}
+/* same fallback frame, detail card open (measured 2026-12-23, phone
+   width): the card spans nearly the full frame, so its top-left
+   corner ran under the cluster's second row (account button,
+   bottom edge = safe-area top + 98px) and the button covered the
+   first characters of the item name. Keep the card below the
+   cluster's reserved rect while the fallback frame is up; the
+   overlay backdrop still covers the whole frame. Selector only
+   matches while the detail sits inside the fullscreen section
+   (it is re-parented there during fullscreen), so normal mode
+   and native fullscreen are untouched. */
+#view-map3d.active.m3-fs-fallback #m3-detail{
+  padding-top:calc(env(safe-area-inset-top,0px) + 106px);
+}
+#view-map3d.active.m3-fs-fallback #m3-detail .m3-detail-card{
+  max-height:calc(100dvh - 122px);
+}
