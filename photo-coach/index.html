@@ -88,6 +88,11 @@ input[type=file]{display:none}
 .tk-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tk-stat{background:rgba(16,26,40,.66);border:1px solid rgba(140,180,220,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:5px 12px;font-size:12.5px;color:#dcebf7}
 .tk-stat b{color:#fff;font-size:14px}
+.tk-stat[data-go]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .18s,transform .12s}
+.tk-stat[data-go]:hover{border-color:#fff}
+.tk-stat[data-go]:active{transform:scale(.96)}
+.tk-stat[data-go]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tk-stat[data-go]::after{content:" ›";color:#fff;font-weight:700}
 .tk-nav{z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:10px auto 2px;max-width:860px;scrollbar-width:none}
 .tk-nav::-webkit-scrollbar{display:none}
 .tk-nav a{flex:0 0 auto;text-decoration:none;color:var(--txt);background:rgba(22,32,47,.82);border:1px solid rgba(140,180,220,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:9px 15px;border-radius:99px;font-size:13.5px;font-weight:600}
@@ -1034,9 +1039,19 @@ function renderTech(){
   const stats=$("tk-stats");
   if(stats){
     const shootN=TECH_SHOOT.length, editN=TECH_EDIT.length, fixN=TECH_FIX.length;
-    stats.innerHTML='<span class="tk-stat"><b data-cu="'+shootN+'">'+shootN+'</b> '+tkEsc(TUI("statShoot"))+'</span>'
-      +'<span class="tk-stat"><b data-cu="'+editN+'">'+editN+'</b> '+tkEsc(TUI("statEdit"))+'</span>'
-      +'<span class="tk-stat"><b data-cu="'+fixN+'">'+fixN+'</b> '+tkEsc(TUI("statFix"))+'</span>';
+    stats.innerHTML='<span class="tk-stat" data-go="#tk-shoot-sec" role="button" tabindex="0"><b data-cu="'+shootN+'">'+shootN+'</b> '+tkEsc(TUI("statShoot"))+'</span>'
+      +'<span class="tk-stat" data-go="#tk-edit-sec" role="button" tabindex="0"><b data-cu="'+editN+'">'+editN+'</b> '+tkEsc(TUI("statEdit"))+'</span>'
+      +'<span class="tk-stat" data-go="#tk-fix-sec" role="button" tabindex="0"><b data-cu="'+fixN+'">'+fixN+'</b> '+tkEsc(TUI("statFix"))+'</span>';
+    /* stat chips act as section tabs: tap a total to jump to its section
+       (same targets as the tk-nav anchors below) */
+    stats.querySelectorAll('.tk-stat[data-go]').forEach(function(sp){
+      function jump(){
+        var t=document.querySelector(sp.getAttribute('data-go'));
+        if(t) t.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});
+      }
+      sp.addEventListener('click',jump);
+      sp.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); jump(); } });
+    });
   }
   const nav=$("tk-nav");
   if(nav){
