@@ -1042,6 +1042,8 @@
 <script src="xstr.js"></script>
 <script src="lens.js"></script>
 <script src="lawlens.js"></script>
+<script src="flipside-data.js"></script>
+<script src="flipside.js"></script>
 <script src="map3d-ids.js"></script>
 <script src="supp.js"></script>
 <script src="suppimg.js"></script>
@@ -2735,6 +2737,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         if(gres.length){ html += '<h3 class="subh">' + esc(t("guideResT")) + '</h3><ul class="reasons">' + gres.map(function(r){ return '<li><b>' + esc(LR(r.name)) + '</b> ' + esc(LR(r.contact)) + (r.note ? ' — ' + esc(LR(r.note)) : '') + '</li>'; }).join("") + '</ul>'; }
         html += '</div>';
       });
+      state.sym.forEach(function(sid){ var fh = symFlipHtml(sid); if(fh) html += fh; });
       if(guideSyms.length && !drugSyms.length){
         html = actionHtml45("guide") + html;
         captureMemo45([]);
@@ -3316,6 +3319,7 @@ return out;
       h += '<div class="d-sec"><h3>'+esc(t("srcT"))+'</h3><p>'+esc(L(g.src))+'</p><p class="src" style="margin:0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
       h += '<p class="src" style="text-align:center;margin-top:14px">'+esc(t("signLine"))+'</p>';
+      h += detailFlipHtml("i:" + g.id);
       if (window.__MAP3D_IDS__ && window.__MAP3D_IDS__[g.id]) h += '<div style="text-align:center;margin-top:14px"><button type="button" class="btn" data-map3d="' + g.id + '">' + esc(t("map3dBtn")) + '</button></div>';
       $("detailBody").innerHTML = h;
       __rptMed(g.id, L(g.name));
@@ -3505,6 +3509,7 @@ return out;
         + '<p class="src" style="margin:6px 0 0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
       h += '<p class="src" style="text-align:center;margin-top:14px">'+esc(t("signLine"))+'</p>';
+      h += detailFlipHtml("x:" + x.id);
       if (window.__MAP3D_IDS__ && window.__MAP3D_IDS__[x.id]) h += '<div style="text-align:center;margin-top:14px"><button type="button" class="btn" data-map3d="' + x.id + '">' + esc(t("map3dBtn")) + '</button></div>';
       $("detailBody").innerHTML = h;
       __rptMed(x.id, xName(x));
@@ -3889,6 +3894,7 @@ return out;
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("suppClaimLbl")) + '</span><p>' + esc(L(s.claim)) + '</p></div>'
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("suppWhyLbl")) + '</span><p>' + esc(L(s.why)) + '</p></div>'
         + '<div class="st-sec" style="background:rgba(127,127,127,.08);border-radius:10px;padding:8px 10px"><span class="st-lbl">' + esc(t("suppGrade" + s.grade)) + '</span><p>' + esc(L(s.gradeWhy)) + '</p></div>'
+        + suppFlipHtml(s.id)
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("suppDoseLbl")) + '</span><p>' + esc(L(s.dose)) + '</p></div>'
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("suppCautLbl")) + '</span>' + li(LA(s.caut)) + '</div>'
         + '<div class="kv"><div class="cell"><b>' + esc(t("suppJpLbl")) + '</b><span>' + esc(L(s.jp)) + '</span></div>'
@@ -4585,7 +4591,7 @@ return out;
         + '<div class="cell"><b>' + esc(t("durL")) + '</b><span>' + esc(L(g.dur)) + '</span></div></div></div>'
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("avoidT")) + '</span>' + li(LA(g.avoid)) + '</div>'
         + studyTrapBlock(studyTrapsIng(g))
-        + studyLensHtml(key) + studyLawHtml(key)
+        + studyLensHtml(key) + studyLawHtml(key) + studyFlipHtml(key)
         + '<details class="st-more"><summary>' + esc(ST("stMore")) + '</summary>'
         + (g.pop ? '<p><b>' + t("popT") + '</b><br>' + esc(L(g.pop)) + '</p>' : '')
         + (g.long ? '<p><b>' + t("longT") + '</b><br>' + esc(L(g.long)) + '</p>' : '')
@@ -4607,7 +4613,7 @@ return out;
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("doseT")) + '</span><div class="st-dose">' + (x.dose ? studyDoseHtml(XS(x.dose)) : esc(t("labelCheck"))) + '</div></div>'
         + (caut.length ? '<div class="st-sec"><span class="st-lbl">' + esc(ST("stNote")) + '</span>' + li(caut) + '</div>' : '')
         + studyTrapBlock(studyTrapsX(x))
-        + studyLensHtml(key) + studyLawHtml(key)
+        + studyLensHtml(key) + studyLawHtml(key) + studyFlipHtml(key)
         + '<details class="st-more"><summary>' + esc(ST("stMore")) + '</summary>';
       if(x.pop){
         var rows = [["pregnancy", "popPregL"], ["lactation", "popLactL"], ["child", "popChildL"], ["elderly", "popEldL"]];
