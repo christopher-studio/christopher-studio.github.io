@@ -148,6 +148,18 @@ details.fold summary{padding:12px 14px; cursor:pointer; font-size:14px; font-wei
 details.fold summary::-webkit-details-marker{display:none}
 details.fold .in{padding:0 14px 14px; font-size:13.5px; line-height:1.8; color:var(--paper)}
 .empty{color:var(--paper-dim); font-size:13px; padding:16px 0}
+/* INTRO FOLD (2026-12-23): preamble (hero + today's musicology) starts
+   collapsed so the jacket wall is the first view; one tap opens all of it.
+   Same details/summary grammar as details.fold; inner layout untouched. */
+.introfold{max-width:1060px; margin:12px auto 0}
+.introfold>summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px;
+  margin:0 16px; border:1px solid var(--line); background:var(--panel); border-radius:999px;
+  padding:11px 18px; font-size:13px; letter-spacing:.1em; color:var(--paper-dim)}
+.introfold>summary::-webkit-details-marker{display:none}
+.introfold>summary:hover{border-color:var(--copper); color:var(--paper)}
+.introfold .ib-mark{color:var(--copper); font-size:14px; line-height:1}
+.introfold .ib-c{margin-left:auto; color:var(--copper2); font-size:12px; transition:transform .25s ease}
+.introfold[open]>summary .ib-c{transform:rotate(180deg)}
 
 /* === VISUAL-FIRST (2026-12-21): photo-led layout === */
 .hero-strip{display:flex; gap:6px; margin:14px 0 2px; border-radius:12px; overflow:hidden}
@@ -1476,6 +1488,8 @@ else init();
 <!-- /STUDIO-ACCOUNT-SNIPPET v1.1 -->
 
 <div class="topband"></div>
+<details class="introfold" id="introFold">
+<summary class="introbar"><span class="ib-mark" aria-hidden="true">◎</span><span data-i18n="introBar">はじめに・今日の音楽学</span><span class="ib-c" aria-hidden="true">▾</span></summary>
 <header class="hero">
   <div class="kicker">STUDIO — SOUND</div>
   <h1>S<span class="cone">◎</span>UND</h1>
@@ -1485,6 +1499,7 @@ else init();
   <div class="hero-strip" aria-hidden="true"><img src="img/s22.jpg" alt="" loading="lazy" onerror="this.remove()"><img src="img/s37.jpg" alt="" loading="lazy" onerror="this.remove()"><img src="img/s25.jpg" alt="" loading="lazy" onerror="this.remove()"><img src="img/s38.jpg" alt="" loading="lazy" onerror="this.remove()"><img src="img/s48.jpg" alt="" loading="lazy" onerror="this.remove()"><img src="img/s67.jpg" alt="" loading="lazy" onerror="this.remove()"><img src="img/s94.jpg" alt="" loading="lazy" onerror="this.remove()"><img src="img/j27.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
 </header>
 <section id="musicStudy" class="mstudy" aria-label="Today's Musicology"></section>
+</details>
 <div class="searchbar"><input id="q" type="search" data-i18n-ph="search" placeholder="歌手・曲・ジャンルで探す"></div>
 <nav class="tabs"><div class="tabs-in" id="tabs" role="tablist"></div></nav>
 <main id="main"></main>
