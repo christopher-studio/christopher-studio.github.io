@@ -130,6 +130,7 @@ function computeSky(now){
     if(id==='moon'){ var tp=A.moonTopo(rp, now, OBS.lat, OBS.lon); aa=A.altAz(tp.ra, tp.dec, now, OBS.lat, OBS.lon); }
     else aa=A.altAz(rp.ra, rp.dec, now, OBS.lat, OBS.lon);
     bodyPosCache[id]={alt:aa.alt, az:aa.az, ra:rp.ra, dec:rp.dec, dist:rp.dist, illum:rp.illum,
+      elong:rp.elong, distKm:rp.distKm,
       mag:A.planetMag(id, now)};
   });
   sunAltNow=bodyPosCache.sun.alt;
@@ -290,6 +291,22 @@ function resizeCanvas(){
   canvas.height=Math.max(50, Math.round(r.height*dpr));
 }
 window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', resizeCanvas);
+/* keep --cosmos-vh equal to 1% of the *visible* viewport and re-fit the
+   sky canvas whenever the visible size changes (rotation, mobile URL
+   bar show/hide, fullscreen enter/exit): the fullscreen fallback
+   frames in style.css size themselves from this variable */
+function syncViewportVar(){
+  var h=(window.visualViewport && window.visualViewport.height) || window.innerHeight;
+  document.documentElement.style.setProperty('--cosmos-vh', (h*0.01)+'px');
+  resizeCanvas();
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize', syncViewportVar);
+}
+window.addEventListener('orientationchange', syncViewportVar);
+window.addEventListener('resize', syncViewportVar);
+syncViewportVar();
 function vec(alt, az){ var a=alt*Math.PI/180, z=az*Math.PI/180;
   return [Math.cos(a)*Math.sin(z), Math.cos(a)*Math.cos(z), Math.sin(a)]; }
 function project(alt, az, basis){
@@ -301,6 +318,14 @@ function project(alt, az, basis){
   return [basis.cx + x/z*basis.scale, basis.cy - y/z*basis.scale, z];
 }
 function drawSky(){
+  /* rotation / resize follow-through: if the wrap's real size no
+     longer matches the canvas backing store, re-fit before drawing
+     (covers orientation changes no event reached us for) */
+  (function(){
+    var r=canvas.parentElement.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1, 2);
+    if(Math.abs(canvas.width-Math.round(r.width*dpr))>1 || Math.abs(canvas.height-Math.round(r.height*dpr))>1) resizeCanvas();
+  })();
   var W=canvas.width, H=canvas.height; if(!W) return;
   var now=new Date();
   if(skyDirty || now.getTime()-lastCompute>20000) computeSky(now);
@@ -383,47 +408,69 @@ function drawSky(){
   }
   /* horizon glow: two soft bands hugging the horizon line */
   function horizonBand(altBot, altTop, col, alpha){
-    ctx.beginPath();
-    var started=false, i;
-    var topPts=[], botPts=[];
-    for(i=0; i<=360; i+=3){
+    /* per contiguous run, like the ground fills below: one joined
+       polygon across the behind-camera gap would chord across the
+       sky and paint a wedge of glow where no horizon is */
+    var runs=[], run=[];
+    for(var i=0; i<=360; i+=3){
       var pt=project(altTop, i, basis), pb=project(altBot, i, basis);
-      if(pt && pb){ topPts.push(pt); botPts.push(pb); }
+      if(pt && pb) run.push([pt, pb]);
+      else if(run.length){ runs.push(run); run=[]; }
     }
-    if(topPts.length<3) return;
-    ctx.moveTo(topPts[0][0], topPts[0][1]);
-    for(i=1;i<topPts.length;i++) ctx.lineTo(topPts[i][0], topPts[i][1]);
-    for(i=botPts.length-1;i>=0;i--) ctx.lineTo(botPts[i][0], botPts[i][1]);
-    ctx.closePath();
-    ctx.fillStyle='rgba('+col+','+(alpha*(1-dayF*0.45)).toFixed(3)+')'; ctx.fill();
-    void started;
+    if(run.length) runs.push(run);
+    ctx.fillStyle='rgba('+col+','+(alpha*(1-dayF*0.45)).toFixed(3)+')';
+    runs.forEach(function(rn){
+      if(rn.length<3) return;
+      ctx.beginPath();
+      ctx.moveTo(rn[0][0][0], rn[0][0][1]);
+      for(var i=1;i<rn.length;i++) ctx.lineTo(rn[i][0][0], rn[i][0][1]);
+      for(var j=rn.length-1;j>=0;j--) ctx.lineTo(rn[j][1][0], rn[j][1][1]);
+      ctx.closePath(); ctx.fill();
+    });
   }
   horizonBand(8, 24, '110,150,215', 0.10);
   horizonBand(0, 8, '130,170,225', 0.13);
-  /* horizon fill (ground) */
-  var horizonPts=[];
-  for(var az2=0; az2<=360; az2+=2){ var hp=project(0, az2, basis); if(hp) horizonPts.push(hp); }
-  if(horizonPts.length>2){
+  /* horizon fill (ground) + ground skyline silhouette.
+     Both are filled PER CONTIGUOUS RUN of projectable azimuths:
+     joining every projected point into one polygon connects the
+     run in front of the viewer with the run behind the 0/360 seam
+     by a straight chord, and that chord plus the bottom corners
+     painted a black triangular wedge under the view (the
+     2026-12-23 "road" defect, worst when facing north). Each run
+     is closed straight down from its own endpoints instead, and
+     both layers use one identical opaque ground colour, so below
+     the horizon is a single uniform dark mass with no seam. */
+  function groundRuns(altFn){
+    var runs=[], run=[];
+    for(var az=0; az<=360; az+=2){
+      var p=project(altFn(az), az, basis);
+      if(p) run.push(p);
+      else if(run.length){ runs.push(run); run=[]; }
+    }
+    if(run.length) runs.push(run);
+    return runs;
+  }
+  groundRuns(function(){ return 0; }).forEach(function(run){
+    if(run.length<2) return;
     ctx.beginPath();
-    ctx.moveTo(horizonPts[0][0], horizonPts[0][1]);
-    for(var i=1;i<horizonPts.length;i++) ctx.lineTo(horizonPts[i][0], horizonPts[i][1]);
-    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-    ctx.fillStyle='rgba(4,4,9,0.94)'; ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(horizonPts[0][0], horizonPts[0][1]);
-    for(var j=1;j<horizonPts.length;j++) ctx.lineTo(horizonPts[j][0], horizonPts[j][1]);
+    ctx.moveTo(run[0][0], run[0][1]);
+    for(var i=1;i<run.length;i++) ctx.lineTo(run[i][0], run[i][1]);
     ctx.strokeStyle='rgba(127,212,255,0.4)'; ctx.lineWidth=Math.max(1, W/500); ctx.stroke();
-  }
-  /* ground skyline silhouette along the horizon */
-  var silPts=[];
-  for(var az3=0; az3<=360; az3+=2){ var sp=project(silh(az3), az3, basis); if(sp) silPts.push(sp); }
-  if(silPts.length>2){
+    ctx.lineTo(run[run.length-1][0], H+4);
+    ctx.lineTo(run[0][0], H+4);
+    ctx.closePath();
+    ctx.fillStyle='rgb(3,3,8)'; ctx.fill();
+  });
+  groundRuns(silh).forEach(function(run){
+    if(run.length<2) return;
     ctx.beginPath();
-    ctx.moveTo(silPts[0][0], silPts[0][1]);
-    for(var k2=1;k2<silPts.length;k2++) ctx.lineTo(silPts[k2][0], silPts[k2][1]);
-    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-    ctx.fillStyle='rgba(3,3,8,0.98)'; ctx.fill();
-  }
+    ctx.moveTo(run[0][0], run[0][1]);
+    for(var i=1;i<run.length;i++) ctx.lineTo(run[i][0], run[i][1]);
+    ctx.lineTo(run[run.length-1][0], H+4);
+    ctx.lineTo(run[0][0], H+4);
+    ctx.closePath();
+    ctx.fillStyle='rgb(3,3,8)'; ctx.fill();
+  });
   hitTargets=[];
   var fade=Math.max(0.18, 1-dayF*0.75);
   var cwPx=canvas.clientWidth||W, dprS=W/cwPx;
@@ -497,15 +544,20 @@ function drawSky(){
       }
     }
   });
-  /* DSO markers */
+  /* DSO markers (the ring glyph is the no-WebGL fallback; with the
+     3D layer live the real model replaces it, label + hit stay) */
   CONTENT.dsos.forEach(function(d){
     var dp=dsoPosCache[d.id]; if(!dp || dp.alt<0) return;
     var pr=project(dp.alt, dp.az, basis); if(!pr) return;
-    ctx.beginPath(); ctx.arc(pr[0], pr[1], Math.max(3, W/160), 0, 6.2832);
-    ctx.strokeStyle='rgba(160,220,255,0.75)'; ctx.lineWidth=1.2; ctx.stroke();
+    if(!gl3){
+      ctx.beginPath(); ctx.arc(pr[0], pr[1], Math.max(3, W/160), 0, 6.2832);
+      ctx.strokeStyle='rgba(160,220,255,0.75)'; ctx.lineWidth=1.2; ctx.stroke();
+    }
     ctx.font=fSmall+'px sans-serif'; ctx.fillStyle='rgba(190,228,255,0.85)';
-    ctx.textAlign='left'; ctx.fillText(d.id==='Hyades'?'Mel 25':d.id, pr[0]+7, pr[1]+3);
-    hitTargets.push({x:pr[0], y:pr[1], r:22, ref:{kind:'dso', id:d.id}});
+    ctx.textAlign='left';
+    var dOff=gl3? Math.max(9, (H/2)*0.024/Math.tan(view.fov*Math.PI/360)) : 7;
+    ctx.fillText(d.id==='Hyades'?'Mel 25':d.id, pr[0]+dOff, pr[1]+3);
+    hitTargets.push({x:pr[0], y:pr[1], r:gl3? Math.max(24, dOff) : 22, ref:{kind:'dso', id:d.id}});
   });
   /* bodies */
   BODY_ORDER.forEach(function(id){
@@ -513,6 +565,13 @@ function drawSky(){
     var pr=project(bp.alt, bp.az, basis); if(!pr) return;
     var col=BODY_COLORS[id];
     var rad=id==='sun'? Math.max(10, W/38) : id==='moon'? Math.max(8, W/48) : Math.max(3.2, W/150);
+    if(gl3){ /* 3D model replaces the disc; label + hit target below stay */
+      ctx.font='600 '+fBody+'px sans-serif';
+      ctx.fillStyle='rgba(240,244,255,0.95)'; ctx.textAlign='center';
+      ctx.fillText(L(bodiesById[id].names), pr[0], pr[1]-Math.max(14, W/46)-6);
+      hitTargets.push({x:pr[0], y:pr[1], r:Math.max(24, W/42), ref:{kind:'body', id:id}});
+      return;
+    }
     if(id==='sun'){
       var gg=ctx.createRadialGradient(pr[0],pr[1],0,pr[0],pr[1],rad*3.4);
       gg.addColorStop(0,'rgba(255,190,90,0.85)'); gg.addColorStop(1,'rgba(255,190,90,0)');
@@ -520,17 +579,14 @@ function drawSky(){
     }
     ctx.beginPath(); ctx.arc(pr[0], pr[1], rad, 0, 6.2832); ctx.fillStyle=col; ctx.fill();
     if(id==='moon'){
-      /* phase shadow: dark offset circle toward the unlit side.
-         Waxing (sun east of moon in RA terms => elong>0) lights the west/right side for N observers;
-         approximate with elongation sign from sun/moon RA difference. */
-      var elong=((bodyPosCache.sun.ra - bp.ra + 36)%24)-12; /* hours; >0: sun west of moon (waxing) */
-      var k=bp.illum||0, off=(1-k)*rad*1.55;
-      ctx.save();
-      ctx.beginPath(); ctx.arc(pr[0], pr[1], rad, 0, 6.2832); ctx.clip();
-      ctx.beginPath();
-      ctx.arc(pr[0] + (elong>=0? -off: off), pr[1], rad*1.02, 0, 6.2832);
+      /* phase shadow: limb semicircle + terminator semi-ellipse
+         (see moonShadowPath). Waxing is read from the geocentric
+         ecliptic elongation in moonRaDec (0..180 deg = waxing,
+         the lit limb is the western/right one for N observers);
+         an RA-difference sign flips near full moon and must not
+         be used for this. */
+      moonShadowPath(ctx, pr[0], pr[1], rad, bp.illum||0, (bp.elong||0)<180);
       ctx.fillStyle='rgba(4,6,14,0.88)'; ctx.fill();
-      ctx.restore();
     }
     if(id==='saturn'){
       ctx.beginPath(); ctx.ellipse(pr[0], pr[1], rad*2.1, rad*0.62, -0.32, 0, 6.2832);
@@ -546,13 +602,17 @@ function drawSky(){
     if(id==='jwst') return;
     var sp=satPosCache[id]; if(!sp || sp.alt<0) return;
     var pr=project(sp.alt, sp.az, basis); if(!pr) return;
-    ctx.save(); ctx.translate(pr[0], pr[1]); ctx.rotate(0.6);
-    ctx.fillStyle='rgba(160,255,200,0.95)';
-    var sz=Math.max(3.5, W/170); ctx.fillRect(-sz, -sz*0.36, sz*2, sz*0.72);
-    ctx.restore();
+    if(!gl3){
+      ctx.save(); ctx.translate(pr[0], pr[1]); ctx.rotate(0.6);
+      ctx.fillStyle='rgba(160,255,200,0.95)';
+      var sz=Math.max(3.5, W/170); ctx.fillRect(-sz, -sz*0.36, sz*2, sz*0.72);
+      ctx.restore();
+    }
     ctx.font=fSmall+'px sans-serif'; ctx.fillStyle='rgba(190,255,215,0.9)';
-    ctx.textAlign='left'; ctx.fillText(satsById[id]? shortSatName(id): id, pr[0]+8, pr[1]+3);
-    hitTargets.push({x:pr[0], y:pr[1], r:20, ref:{kind:'sat', id:id}});
+    ctx.textAlign='left';
+    var sOff=gl3? Math.max(10, (H/2)*0.030/Math.tan(view.fov*Math.PI/360)) : 8;
+    ctx.fillText(satsById[id]? shortSatName(id): id, pr[0]+sOff, pr[1]+3);
+    hitTargets.push({x:pr[0], y:pr[1], r:gl3? Math.max(24, sOff) : 20, ref:{kind:'sat', id:id}});
   });
   /* cardinal points */
   ctx.font='700 '+fCard+'px sans-serif'; ctx.textAlign='center';
@@ -561,18 +621,40 @@ function drawSky(){
     ctx.fillStyle='rgba(127,212,255,0.95)';
     ctx.fillText(t(cd[0]), pr[0], Math.min(pr[1]-8, H-10));
   });
+  if(gl3) renderSky3D(basis);
   requestAnimationFrame(drawSky);
 }
 function shortSatName(id){ return {iss:'ISS', css:'CSS', hst:'Hubble', starlink:'Starlink'}[id]||id; }
 
-/* ---------- sky interaction ---------- */
+/* ---------- sky interaction ----------
+   MEDICINE-map grammar: drag looks around, pinch / wheel zooms,
+   a tap selects the object and shows its information card, a tap
+   on empty sky clears the selection. No selection ring. */
 var drag=null, moved=0;
+var skyPtrs={}, skyPinchD=0;
 function ptrPos(e){ var r=canvas.getBoundingClientRect(); return [ (e.clientX-r.left), (e.clientY-r.top) ]; }
 canvas.addEventListener('pointerdown', function(e){
-  drag={x:e.clientX, y:e.clientY, az:targetView.az, alt:targetView.alt}; moved=0;
+  skyPtrs[e.pointerId]={x:e.clientX, y:e.clientY};
+  var n=Object.keys(skyPtrs).length;
+  if(n===2){
+    var ps=Object.keys(skyPtrs).map(function(k){ return skyPtrs[k]; });
+    skyPinchD=Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y);
+    moved=999; /* a pinch is never a tap */
+  } else {
+    drag={x:e.clientX, y:e.clientY, az:targetView.az, alt:targetView.alt}; moved=0;
+  }
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove', function(e){
+  if(skyPtrs[e.pointerId]) skyPtrs[e.pointerId]={x:e.clientX, y:e.clientY};
+  var n=Object.keys(skyPtrs).length;
+  if(n===2){
+    var ps=Object.keys(skyPtrs).map(function(k){ return skyPtrs[k]; });
+    var d=Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y);
+    if(skyPinchD>0 && d>0 && !holdMode) view.fov=Math.max(28, Math.min(110, view.fov*skyPinchD/d));
+    skyPinchD=d;
+    return;
+  }
   if(!drag) return;
   var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
   moved=Math.max(moved, Math.abs(dx)+Math.abs(dy));
@@ -582,11 +664,14 @@ canvas.addEventListener('pointermove', function(e){
   targetView.alt=Math.max(-15, Math.min(88, drag.alt + dy*k));
 });
 canvas.addEventListener('pointerup', function(e){
+  delete skyPtrs[e.pointerId];
+  if(Object.keys(skyPtrs).length<2) skyPinchD=0;
   if(drag && moved<7){
     var p=ptrPos(e), dpr=canvas.width/canvas.clientWidth;
     var px=p[0]*dpr, py=p[1]*dpr, best=null, bd=1e9;
     hitTargets.forEach(function(h){ var d=Math.hypot(h.x-px, h.y-py); if(d<h.r*dpr+10 && d<bd){ bd=d; best=h; } });
-    if(best) openDetail(best.ref);
+    if(best) selectSky(best.ref);
+    else deselectSky();
   }
   drag=null;
 });
@@ -600,7 +685,288 @@ canvas.addEventListener('wheel', function(e){
    handling on the canvas itself. Pointer events (drag / tap) still fire. */
 canvas.addEventListener('touchstart', function(e){ e.preventDefault(); }, {passive:false});
 canvas.addEventListener('touchmove', function(e){ e.preventDefault(); }, {passive:false});
-canvas.addEventListener('pointercancel', function(){ drag=null; });
+canvas.addEventListener('pointercancel', function(e){ drag=null; if(e && e.pointerId!=null) delete skyPtrs[e.pointerId]; skyPinchD=0; });
+
+/* ---------- sky selection card ---------- */
+var skySel=null;
+var skyInfo=$('skyInfo'), skyInfoName=$('skyInfoName'), skyInfoMeta=$('skyInfoMeta');
+function skyRefName(ref){
+  if(ref.kind==='const') return L(constMap[ref.id].names);
+  if(ref.kind==='body') return L(bodiesById[ref.id].names);
+  if(ref.kind==='dso') return L(dsosById[ref.id].names);
+  return L(satsById[ref.id].names);
+}
+function skyRefPos(ref){
+  if(ref.kind==='const'){ var c=constMap[ref.id]; return {alt:c._alt, az:c._az}; }
+  if(ref.kind==='body') return bodyPosCache[ref.id];
+  if(ref.kind==='dso') return dsoPosCache[ref.id];
+  return satPosCache[ref.id];
+}
+function selectSky(ref){
+  skySel=ref;
+  var pos=skyRefPos(ref)||{alt:0, az:0};
+  skyInfoName.textContent=skyRefName(ref);
+  var typeKey = ref.kind==='const'? 'shelfConst' : ref.kind==='dso'? 'shelfBodies' : ref.kind==='sat'? 'shelfSats' : 'shelfBodies';
+  skyInfoMeta.textContent=t(typeKey)+' · '+t('altitude')+' '+(pos.alt!=null? pos.alt.toFixed(1):'—')+'° · '+t('direction')+' '+windName(pos.az||0);
+  $('skyInfoDetail').textContent=t('details');
+  skyInfo.hidden=false;
+}
+function deselectSky(){ skySel=null; skyInfo.hidden=true; }
+$('skyInfoClose').addEventListener('click', deselectSky);
+$('skyInfoDetail').addEventListener('click', function(){ if(skySel) openDetail(skySel); });
+
+/* ---------- sky 3D layer (2026-12-23) ----------
+   Bodies, DSOs and satellites as proper 3D models at their real
+   alt/az (design memo: work/DESIGN-MEMO-sky3d.md). A WebGL canvas
+   sits over the 2D sky canvas (pointer-events:none — every gesture
+   still belongs to the 2D canvas and its handlers) and is driven
+   from the same view state (view.az / view.alt / view.fov) with
+   the same projection basis as project(), so models, stars,
+   constellation lines and labels never drift apart. Sun and Moon
+   use their true angular diameters; other objects use planetarium
+   display sizes that preserve the real apparent-size ordering.
+   If WebGL or three.js is unavailable the layer stays off and the
+   2D markers drawn above remain — the sky never breaks. */
+var gl3=null;
+var skyGl=document.createElement('canvas'); skyGl.id='skyGl';
+canvas.parentElement.insertBefore(skyGl, canvas.nextSibling);
+function dir3w(alt, az){ var a=alt*Math.PI/180, z=az*Math.PI/180;
+  return [Math.cos(a)*Math.sin(z), Math.sin(a), -Math.cos(a)*Math.cos(z)]; }
+var R3=50;
+function angR(deg){ return R3*Math.tan(deg*Math.PI/360); }
+function loadThree(cb){
+  if(window.THREE) return cb();
+  var s=document.createElement('script'); s.src='three.min.js';
+  s.onload=cb; s.onerror=function(){}; document.head.appendChild(s);
+}
+function buildSky3D(){
+  if(gl3 || !window.THREE) return;
+  var renderer;
+  try{ renderer=new THREE.WebGLRenderer({canvas:skyGl, antialias:true, alpha:true}); }
+  catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(90, 1, 0.1, 400);
+  scene.add(new THREE.AmbientLight(0x8899bb, 0.30));
+  var sunLight=new THREE.DirectionalLight(0xffffff, 1.25);
+  scene.add(sunLight); scene.add(sunLight.target);
+  var moonLight=new THREE.DirectionalLight(0xffffff, 1.6);
+  scene.add(moonLight);
+  var tl=new THREE.TextureLoader();
+  function stdMat(file, extra){
+    var m=new THREE.MeshStandardMaterial(Object.assign({roughness:0.95, metalness:0}, extra||{}));
+    if(file) tl.load(file, function(tx){ m.map=tx; m.needsUpdate=true; });
+    return m;
+  }
+  function sph(r, mat){ return new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), mat); }
+  function tiltGrp(tiltDeg, inner){
+    var g=new THREE.Group(), tg=new THREE.Group();
+    if(tiltDeg) tg.rotation.z=tiltDeg*Math.PI/180;
+    tg.add(inner); g.add(tg); g.userData.tiltG=tg; return g;
+  }
+  function ringSky(rIn, rOut, stops, opacity){
+    var W=256, cv=document.createElement('canvas'); cv.width=W; cv.height=4;
+    var c=cv.getContext('2d'), img=c.createImageData(W,4);
+    for(var x=0;x<W;x++){
+      var f=x/(W-1), a=0, cr=205, cg=192, cb=160;
+      for(var i=0;i<stops.length;i++){ var s=stops[i]; if(f>=s[0]&&f<=s[1]){ a=s[2]; if(s[3]){ cr=s[3][0]; cg=s[3][1]; cb=s[3][2]; } } }
+      for(var y=0;y<4;y++){ var o=(y*W+x)*4; img.data[o]=cr; img.data[o+1]=cg; img.data[o+2]=cb; img.data[o+3]=Math.round(a*255); }
+    }
+    c.putImageData(img,0,0);
+    var geo=new THREE.RingGeometry(rIn, rOut, 128, 1);
+    var posA=geo.attributes.position, uvA=geo.attributes.uv, v=new THREE.Vector3();
+    for(var j=0;j<posA.count;j++){ v.fromBufferAttribute(posA,j); uvA.setXY(j, (v.length()-rIn)/(rOut-rIn), 1); }
+    var mesh=new THREE.Mesh(geo, new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(cv),
+      side:THREE.DoubleSide, transparent:true, opacity:opacity==null?1:opacity, depthWrite:false}));
+    mesh.rotation.x=-Math.PI/2;
+    return mesh;
+  }
+  var objs={};
+  function addBody(id, obj, baseR){ obj.userData.baseR=baseR; objs['body-'+id]=obj; scene.add(obj); }
+  /* Sun: basic material (it is the light source) at true angular size */
+  addBody('sun', sph(angR(0.533), new THREE.MeshBasicMaterial({})), angR(0.533));
+  tl.load('tex/sun.jpg', function(tx){ objs['body-sun'].material.map=tx; objs['body-sun'].material.needsUpdate=true; });
+  /* Moon: LOLA height bump, lit by its own sun-direction light (real phase) */
+  var moonMat=stdMat('tex/moon.jpg');
+  tl.load('tex/moon-height.jpg', function(tx){ moonMat.bumpMap=tx; moonMat.bumpScale=0.02; moonMat.needsUpdate=true; });
+  var moonMesh=sph(angR(0.52), moonMat); moonMesh.rotation.y=-Math.PI/2;
+  addBody('moon', tiltGrp(6.68, moonMesh), angR(0.52));
+  moonLight.target=objs['body-moon'];
+  addBody('mercury', tiltGrp(0.03, sph(angR(1.3), stdMat('tex/mercury.jpg'))), angR(1.3));
+  addBody('venus', tiltGrp(177.4, sph(angR(2.3), stdMat(null, {color:0xe8cf9f, roughness:0.65}))), angR(2.3));
+  addBody('mars', tiltGrp(25.19, sph(angR(1.7), stdMat('tex/mars.jpg'))), angR(1.7));
+  addBody('jupiter', tiltGrp(3.13, sph(angR(2.7), stdMat('tex/jupiter.jpg'))), angR(2.7));
+  var satGrp=tiltGrp(26.73, sph(angR(2.3), stdMat('tex/saturn.jpg')));
+  satGrp.userData.tiltG.add(ringSky(angR(2.3)*1.11, angR(2.3)*2.33,
+    [[0,0.10,0.10],[0.10,0.30,0.35],[0.30,0.62,0.92],[0.62,0.70,0.06],[0.70,0.97,0.72],[0.97,1,0.25]]));
+  addBody('saturn', satGrp, angR(2.3));
+  var uraGrp=tiltGrp(97.77, sph(angR(1.4), stdMat('tex/uranus.jpg')));
+  uraGrp.userData.tiltG.add(ringSky(angR(1.4)*1.6, angR(1.4)*2.0, [[0,1,0.4,[180,230,230]]], 0.5));
+  addBody('uranus', uraGrp, angR(1.4));
+  addBody('neptune', tiltGrp(28.32, sph(angR(1.35), stdMat('tex/neptune.jpg'))), angR(1.35));
+  addBody('pluto', sph(angR(1.0), stdMat(null, {color:0xc9b8a6})), angR(1.0));
+  /* ---- DSO point volumes (DSP inclinations for the named objects) ---- */
+  var DSP_INCL={M31:77, M33:54, M51:22, M81:59, M104:84, LMC:35};
+  function seeded(seed){ var s=seed>>>0; return function(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+  function dsoObj(d){
+    var rnd=seeded(d.id.split('').reduce(function(a,c){ return a+c.charCodeAt(0); }, 7));
+    function gauss(){ var u=0,v=0; while(!u)u=rnd(); while(!v)v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+    var pts=[], cols=[];
+    function push(x,y,z,col){ pts.push(x,y,z); cols.push(col[0],col[1],col[2]); }
+    var i, n=700;
+    if(d.type==='s'){
+      for(i=0;i<n;i++){
+        var t=Math.pow(rnd(),0.8), arm=i%2, th=arm*Math.PI + t*3.0 + gauss()*0.16, r=0.14+t*0.86;
+        var col=rnd()<0.06? [1,0.55,0.62] : rnd()<0.55? [0.74,0.84,1] : [0.95,0.88,0.74];
+        push(Math.cos(th)*r, Math.sin(th)*r, gauss()*0.035, col);
+      }
+    } else if(d.type==='e' || d.type==='gc'){
+      for(i=0;i<n;i++){
+        var rr=Math.pow(rnd(), d.type==='gc'? 2.4: 2.0), th2=rnd()*6.283, ph=Math.acos(2*rnd()-1);
+        push(rr*Math.sin(ph)*Math.cos(th2), rr*Math.sin(ph)*Math.sin(th2), rr*Math.cos(ph)*0.8, [1,0.9,0.74]);
+      }
+    } else if(d.type==='pn'){
+      for(i=0;i<n;i++){
+        var th3=rnd()*6.283, rr2=0.72+gauss()*0.10;
+        push(Math.cos(th3)*rr2, Math.sin(th3)*rr2, gauss()*0.10, [0.55,0.95,0.82]);
+      }
+      push(0,0,0,[1,1,1]);
+    } else if(d.type==='oc'){
+      for(i=0;i<380;i++){
+        var th4=rnd()*6.283, ph4=Math.acos(2*rnd()-1), rr3=Math.pow(rnd(),1.5)*0.95;
+        push(rr3*Math.sin(ph4)*Math.cos(th4), rr3*Math.cos(ph4), rr3*Math.sin(ph4)*Math.sin(th4),
+          rnd()<0.4? [1,0.9,0.7] : [0.78,0.87,1]);
+      }
+    } else { /* snr / sfr: clumpy cloud */
+      var cl=[[0,0,0,0.4],[-0.5,-0.1,0.1,0.3],[0.5,-0.15,-0.1,0.32],[0.05,0.3,-0.15,0.24]];
+      for(i=0;i<n;i++){
+        var cc=cl[Math.floor(rnd()*cl.length)];
+        push(cc[0]+gauss()*cc[3], cc[1]+gauss()*cc[3]*0.75, cc[2]+gauss()*cc[3]*0.7,
+          d.type==='snr'? [0.75,0.8,1] : rnd()<0.5? [0.62,0.97,0.9] : [0.95,0.6,0.5]);
+      }
+    }
+    var g=new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts), 3));
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cols), 3));
+    var p=new THREE.Points(g, new THREE.PointsMaterial({size:0.055, vertexColors:true, transparent:true,
+      opacity:0.95, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true}));
+    var holder=new THREE.Group(); holder.add(p);
+    var target=angR(d.id==='M45'? 3.4 : 2.6);
+    holder.scale.setScalar(target);
+    if(DSP_INCL[d.id]) holder.rotation.x=DSP_INCL[d.id]*Math.PI/180;
+    return holder;
+  }
+  CONTENT.dsos.forEach(function(d){ var o=dsoObj(d); objs['dso-'+d.id]=o; scene.add(o); });
+  /* ---- satellites: dimension-built models (detail viewer's GLBs
+     are the reference shapes; sky copies are built from the same
+     published dimensions so the sky stays light) ---- */
+  function bm(col, rough, metal){ return new THREE.MeshStandardMaterial({color:col, roughness:rough, metalness:metal}); }
+  function bx(w,h,dep,mat,x,y,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,dep), mat); m.position.set(x||0,y||0,z||0); return m; }
+  function cy(rt,rb,h,mat,x,y,z,axis){ var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,24), mat);
+    m.position.set(x||0,y||0,z||0); if(axis==='x') m.rotation.z=Math.PI/2; if(axis==='z') m.rotation.x=Math.PI/2; return m; }
+  function satObj(id){
+    var g=new THREE.Group(), body=bm(0xc9cfda,0.5,0.55), panel=bm(0x2c5f9e,0.45,0.35), gold=bm(0xc9962e,0.4,0.6);
+    if(id==='iss'){ /* 109 m truss, 73 m panel span, module cluster */
+      g.add(bx(109,2.2,2.2,body,0,0,0));
+      [-40,-24,24,40].forEach(function(x){ g.add(bx(15,0.6,9,panel,x,0,6)); g.add(bx(15,0.6,9,panel,x,0,-6)); });
+      g.add(cy(2.1,2.1,24,body,0,0,0,'z'));
+      g.add(cy(1.8,1.8,10,gold,-4,0,8,'z'));
+    } else if(id==='hst'){ /* 13.2 m long, 4.2 m diameter */
+      g.add(cy(2.1,2.1,13.2,body,0,0,0,'x'));
+      g.add(bx(0.4,5.6,2.8,panel,-1,0,4.6)); g.add(bx(0.4,5.6,2.8,panel,-1,0,-4.6));
+      g.children[1].rotation.x=0.5; g.children[2].rotation.x=-0.5;
+    } else if(id==='jwst'){ /* 6.5 m segmented mirror + 21 m sunshield */
+      var mir=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.3,0.4,6), gold); mir.rotation.x=Math.PI/2; g.add(mir);
+      g.add(bx(14,0.3,8,bm(0xd8dce8,0.6,0.3),0,-2.6,-1.5));
+    } else if(id==='css'){
+      g.add(cy(2.1,2.1,13,body,0,0,0,'x'));
+      g.add(cy(1.65,1.65,9.5,body,-11,0,0,'x')); g.add(cy(1.65,1.65,9.5,body,11,0,0,'x'));
+      g.add(bx(17,0.3,5.5,panel,0,0,-6)); g.add(bx(17,0.3,5.5,panel,0,0,13));
+      g.add(cy(1.5,1.5,7,body,0,0,7,'z'));
+    } else { /* starlink: flat bus + single long panel */
+      g.add(bx(4.5,0.8,2.8,body,0,0,0));
+      g.add(bx(5,13,0.25,panel,0,7.5,0));
+    }
+    var box=new THREE.Box3().setFromObject(g), size=box.getSize(new THREE.Vector3());
+    var s=angR(3.6)/(Math.max(size.x,size.y,size.z)||1);
+    g.scale.setScalar(s);
+    var holder=new THREE.Group(); holder.add(g);
+    return holder;
+  }
+  ['iss','css','hst','starlink','jwst'].forEach(function(id){ var o=satObj(id); objs['sat-'+id]=o; scene.add(o); });
+  gl3={renderer:renderer, scene:scene, camera:camera, objs:objs, sunLight:sunLight, moonLight:moonLight};
+}
+function renderSky3D(){
+  if(!gl3) return;
+  var wrap=canvas.parentElement.getBoundingClientRect();
+  if(wrap.width<10 || wrap.bottom<0 || wrap.top>window.innerHeight) return;
+  if(skyGl.width!==canvas.width || skyGl.height!==canvas.height){
+    skyGl.width=canvas.width; skyGl.height=canvas.height;
+    gl3.renderer.setSize(canvas.width, canvas.height, false);
+  }
+  var f=vec(view.alt, view.az);
+  var r=[f[1], -f[0], 0]; var rl=Math.hypot(r[0], r[1]);
+  if(rl<1e-4){ r=[1,0,0]; } else { r=[r[0]/rl, r[1]/rl, 0]; }
+  var u=[r[1]*f[2]-r[2]*f[1], r[2]*f[0]-r[0]*f[2], r[0]*f[1]-r[1]*f[0]];
+  function Mv(v){ return new THREE.Vector3(v[0], v[2], -v[1]); }
+  var m=new THREE.Matrix4().makeBasis(Mv(r), Mv(u), Mv([-f[0], -f[1], -f[2]]));
+  gl3.camera.quaternion.setFromRotationMatrix(m);
+  gl3.camera.position.set(0,0,0);
+  gl3.camera.fov=view.fov; gl3.camera.aspect=canvas.width/Math.max(1,canvas.height);
+  gl3.camera.updateProjectionMatrix();
+  function place(key, pos){
+    var o=gl3.objs[key]; if(!o) return;
+    var vis=pos && pos.alt>0.3;
+    o.visible=!!vis;
+    if(vis){ var d=dir3w(pos.alt, pos.az); o.position.set(d[0]*R3, d[1]*R3, d[2]*R3); }
+  }
+  BODY_ORDER.forEach(function(id){
+    place('body-'+id, bodyPosCache[id]);
+    var o=gl3.objs['body-'+id], bp=bodyPosCache[id];
+    if(o && bp && (id==='sun' || id==='moon')){
+      var rk=id==='sun'? 696000 : 1737.4;
+      var dk=(id==='moon' && bp.distKm)? bp.distKm : bp.dist*149597870.7;
+      if(dk>0) o.scale.setScalar((R3*Math.tan(Math.atan(rk/dk)))/o.userData.baseR);
+    }
+  });
+  CONTENT.dsos.forEach(function(d){ place('dso-'+d.id, dsoPosCache[d.id]); });
+  Object.keys(satPosCache).forEach(function(id){ place('sat-'+id, satPosCache[id]); });
+  var sp=bodyPosCache.sun;
+  if(sp){ var sd=dir3w(sp.alt, sp.az); gl3.sunLight.position.set(sd[0]*120, sd[1]*120, sd[2]*120); }
+  var mp=bodyPosCache.moon, mo=gl3.objs['body-moon'];
+  if(mp && mo && sp){
+    var sd2=dir3w(sp.alt, sp.az);
+    gl3.moonLight.position.set(mo.position.x+sd2[0]*60, mo.position.y+sd2[1]*60, mo.position.z+sd2[2]*60);
+  }
+  gl3.renderer.render(gl3.scene, gl3.camera);
+}
+setTimeout(function(){ loadThree(buildSky3D); }, 1500);
+window.__SKY3D__={
+  ready: function(){ return !!gl3; },
+  visibleCount: function(){ if(!gl3) return 0; var n=0;
+    Object.keys(gl3.objs).forEach(function(k){ if(gl3.objs[k].visible) n++; }); return n; },
+  centerOn: function(ref){
+    var pos=skyRefPos(ref); if(!pos) return false;
+    targetView.az=pos.az; targetView.alt=Math.max(-10, Math.min(88, pos.alt));
+    view.az=targetView.az; view.alt=targetView.alt;
+    return true;
+  },
+  project: function(ref){
+    var pos=skyRefPos(ref); if(!pos) return null;
+    var f=vec(view.alt, view.az);
+    var r=[f[1], -f[0], 0]; var rl=Math.hypot(r[0], r[1]);
+    if(rl<1e-4){ r=[1,0,0]; } else { r=[r[0]/rl, r[1]/rl, 0]; }
+    var u=[r[1]*f[2]-r[2]*f[1], r[2]*f[0]-r[0]*f[2], r[0]*f[1]-r[1]*f[0]];
+    var basis={f:f, r:r, u:u, cx:canvas.width/2, cy:canvas.height/2, scale:(canvas.height/2)/Math.tan(view.fov*Math.PI/360)};
+    var pr=project(pos.alt, pos.az, basis); if(!pr) return null;
+    var dpr=canvas.width/canvas.clientWidth;
+    return {x:pr[0]/dpr, y:pr[1]/dpr};
+  },
+  selected: function(){ return skySel; },
+  deselect: function(){ deselectSky(); },
+  fov: function(){ return view.fov; },
+  viewState: function(){ return {az: view.az, alt: view.alt, hold: holdMode}; }
+};
 
 /* ---------- hold-up (sensor) mode ---------- */
 var holdBtn=$('holdBtn'), skyMsg=$('skyMsg');
@@ -673,28 +1039,167 @@ function stopHold(){
 }
 holdBtn.addEventListener('click', function(){ if(holdMode) { stopHold(); hideSkyMsg(); } else startHold(); });
 
+/* ---------- sky fullscreen, two-tier (2026-12-23) ----------
+   Native Fullscreen API on #skyWrap first; devices without element
+   fullscreen (iPhone Safari, in-app WebViews) get the fixed fallback
+   frame (.cosmos-fs-fallback, the MEDICINE pattern) with a history
+   entry pushed on entry so the device back button leaves it too.
+   The detail and viewer overlays are siblings of #skyWrap in the
+   page DOM, so while the sky is fullscreen they are adopted into
+   #skyWrap (otherwise a tap on a sky target would open the detail
+   behind the fullscreen layer / fallback frame); on exit they
+   return to their exact original places, so normal-mode behaviour
+   is unchanged. Hold-up (sensor) mode is untouched: it only reads
+   targetView, which fullscreen never modifies. */
+var skyWrap=$('skyWrap'), skyFsBtn=$('skyFsBtn'), skyFsCloseBtn=$('skyFsClose');
+var skyFsFallback=false, skyFsHistArmed=false, skyFsSelfPop=false;
+function skyFsNativeEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function skyFsOn(){ return skyFsNativeEl()===skyWrap || skyFsFallback; }
+var fsAdoptHomes=null;
+function fsAdoptOverlays(){
+  if(fsAdoptHomes) return;
+  var d=$('detailOverlay');
+  fsAdoptHomes={ d:{el:d, parent:d.parentNode, next:d.nextSibling} };
+  skyWrap.appendChild(d);
+  /* the embedded viewer stage lives inside the detail, so it rides
+     along with this single adoption */
+}
+function fsReleaseOverlays(){
+  if(!fsAdoptHomes) return;
+  var homes=fsAdoptHomes;
+  /* if a descendant of the detail (the embedded viewer stage) is
+     the fullscreen element, moving the detail would disturb it —
+     leave the adoption in place until that fullscreen ends */
+  var nel=skyFsNativeEl();
+  if(nel && homes.d.el.contains(nel)) return;
+  fsAdoptHomes=null;
+  var h=homes.d;
+  if(h.el.parentNode!==h.parent){
+    if(h.next && h.next.parentNode===h.parent) h.parent.insertBefore(h.el, h.next);
+    else h.parent.appendChild(h.el);
+  }
+}
+function syncSkyFsUI(){
+  /* another surface (the viewer) took over fullscreen: leave the
+     adoption and this surface's state exactly as they are */
+  var nel=skyFsNativeEl();
+  if(nel && nel!==skyWrap && !skyFsFallback) return;
+  var on=skyFsOn();
+  skyWrap.classList.toggle('cosmos-fs-on', on);
+  if(skyFsBtn) skyFsBtn.hidden=on;
+  if(skyFsCloseBtn) skyFsCloseBtn.hidden=!on;
+  if(on) fsAdoptOverlays(); else fsReleaseOverlays();
+  resizeCanvas();
+}
+function enterSkyFsFallback(){
+  if(skyFsFallback) return;
+  fsAdoptOverlays();
+  skyFsFallback=true;
+  skyWrap.classList.add('cosmos-fs-fallback');
+  document.body.style.overflow='hidden';
+  try{ history.pushState({cosmosSkyFs:true}, ''); skyFsHistArmed=true; }catch(e){}
+  syncSkyFsUI();
+}
+function enterSkyFs(){
+  if(skyFsOn()) return;
+  fsAdoptOverlays();
+  var p=null;
+  try{
+    if(skyWrap.requestFullscreen) p=skyWrap.requestFullscreen();
+    else if(skyWrap.webkitRequestFullscreen) p=skyWrap.webkitRequestFullscreen();
+  }catch(e){ p=null; }
+  if(p && p.catch) p.catch(function(){ enterSkyFsFallback(); });
+  else if(!skyWrap.requestFullscreen && !skyWrap.webkitRequestFullscreen) enterSkyFsFallback();
+  setTimeout(syncSkyFsUI, 400);
+}
+function exitSkyFs(){
+  if(skyFsNativeEl()===skyWrap){
+    if(document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+  } else if(skyFsFallback){
+    skyFsFallback=false;
+    skyWrap.classList.remove('cosmos-fs-fallback');
+    if(!detailStack.length) document.body.style.overflow='';
+    if(skyFsHistArmed){ skyFsHistArmed=false; skyFsSelfPop=true; try{ history.back(); }catch(e){} }
+    syncSkyFsUI();
+  }
+}
+if(skyFsBtn) skyFsBtn.addEventListener('click', enterSkyFs);
+if(skyFsCloseBtn) skyFsCloseBtn.addEventListener('click', exitSkyFs);
+document.addEventListener('fullscreenchange', syncSkyFsUI);
+document.addEventListener('webkitfullscreenchange', syncSkyFsUI);
+window.addEventListener('popstate', function(){
+  if(skyFsSelfPop){ skyFsSelfPop=false; return; }
+  if(skyFsFallback){
+    skyFsFallback=false; skyFsHistArmed=false;
+    skyWrap.classList.remove('cosmos-fs-fallback');
+    if(!detailStack.length) document.body.style.overflow='';
+    syncSkyFsUI();
+  }
+});
+window.addEventListener('resize', function(){ if(skyFsOn()) resizeCanvas(); });
+window.addEventListener('orientationchange', function(){ if(skyFsOn()) resizeCanvas(); });
+
+/* ---------- moon phase shadow (terminator geometry) ----------
+   The dark part of the Moon is NOT an offset circle: at 99%
+   illumination an offset disc still covers nearly the whole face
+   (the 2026-12-23 black-moon defect). The true shadow region is
+   bounded by the dark-side limb semicircle and the terminator
+   semi-ellipse, whose semi-axis is |2k-1| * r for illuminated
+   fraction k: at k=1 the ellipse meets the limb (no shadow), at
+   k=0.5 it is the diameter (half moon), at k=0 it meets the lit
+   limb (whole face dark). waxing=true when the lit side is the
+   right (western) limb; callers derive it from moonRaDec's
+   geocentric ecliptic elongation (0..180 deg = waxing). */
+function moonShadowPath(c, cx, cy, r, k, waxing){
+  k=Math.max(0, Math.min(1, k));
+  var rx=Math.abs(2*k-1)*r;
+  c.beginPath();
+  if(waxing){
+    c.arc(cx, cy, r, -Math.PI/2, Math.PI/2, true);
+    if(k<0.5) c.ellipse(cx, cy, rx, r, 0, Math.PI/2, -Math.PI/2, true);
+    else c.ellipse(cx, cy, rx, r, 0, Math.PI/2, Math.PI*1.5, false);
+  } else {
+    c.arc(cx, cy, r, -Math.PI/2, Math.PI/2, false);
+    if(k<0.5) c.ellipse(cx, cy, rx, r, 0, Math.PI/2, Math.PI*1.5, false);
+    else c.ellipse(cx, cy, rx, r, 0, Math.PI/2, -Math.PI/2, true);
+  }
+  c.closePath();
+}
+
 /* ---------- star plates (tiles & detail) ---------- */
+var plateRedraws=[];
+var plateImages={};
+function plateImg(key){
+  /* pre-renders of the real 3D models (captured from the detail
+     viewer itself; see SECTION.md). Returns the image only when
+     fully loaded; plates draw their procedural fallback until
+     then and re-draw in place when the render arrives. */
+  if(!plateImages[key]){
+    var im=new Image();
+    im.onload=function(){ plateRedraws.slice().forEach(function(f){ f(); }); };
+    im.onerror=function(){ im.__failed=true; };
+    im.src='plates3d/'+key+'.jpg';
+    plateImages[key]=im;
+  }
+  var im2=plateImages[key];
+  return (im2.complete && im2.naturalWidth>0 && !im2.__failed)? im2 : null;
+}
+var PLATE_MOON_R=0.446, PLATE_MOON_CX=0.505; /* moon disc radius / centre-x as fractions of the plate, measured on the full-moon capture (2D bbox scan, verify/moon_radius.json) */
 function makePlate(draw, size){
   var cv=document.createElement('canvas'); cv.width=size||220; cv.height=size||220;
-  var c=cv.getContext('2d');
-  var g=c.createRadialGradient(cv.width/2, cv.height/2, 8, cv.width/2, cv.height/2, cv.width/1.3);
-  g.addColorStop(0,'#0a1030'); g.addColorStop(1,'#04060f');
-  c.fillStyle=g; c.fillRect(0,0,cv.width,cv.height);
-  draw(c, cv.width);
+  function render(){
+    var c=cv.getContext('2d');
+    var g=c.createRadialGradient(cv.width/2, cv.height/2, 8, cv.width/2, cv.height/2, cv.width/1.3);
+    g.addColorStop(0,'#0a1030'); g.addColorStop(1,'#04060f');
+    c.fillStyle=g; c.fillRect(0,0,cv.width,cv.height);
+    draw(c, cv.width);
+  }
+  render();
+  plateRedraws.push(render);
   return cv;
 }
-/* ----- constellation art overlay: classical atlas figures, detail plate only ----- */
-var ART_ON=true; try{ ART_ON=localStorage.getItem('cosmos-art')!=='0'; }catch(e){}
-var ART_CACHE={};
-function artReady(abbr){ var im=ART_CACHE[abbr]; return !!(im && im.complete && im.naturalWidth); }
-function loadArt(abbr, cb){
-  if(ART_CACHE[abbr]){ if(artReady(abbr)) cb(); return; }
-  var im=new Image();
-  im.onload=function(){ cb(); };
-  im.src='art/'+abbr.toLowerCase()+'.png';
-  ART_CACHE[abbr]=im;
-}
-function plateConst(abbr, detail){
+function plateConst(abbr){
   var c=constMap[abbr]; if(!c) return makePlate(function(){});
   var stars=(starsByCon[abbr]||[]).slice();
   var lines=SKY.lines[abbr]||[];
@@ -708,15 +1213,9 @@ function plateConst(abbr, detail){
   var minX=Math.min.apply(null,xs), maxX=Math.max.apply(null,xs);
   var minY=Math.min.apply(null,decs), maxY=Math.max.apply(null,decs);
   var span=Math.max(maxX-minX, maxY-minY, 4);
-  var cv=makePlate(function(g, S){
+  return makePlate(function(g, S){
     var pad=S*0.1, sc=(S-2*pad)/span;
     function XY(r, d){ return [pad+(uw(r)*Math.cos(c.anchorDec*Math.PI/180)-minX)*sc, S-(pad+(d-minY)*sc)]; }
-    if(detail && ART_ON && window.CONST_ART && CONST_ART[abbr] && artReady(abbr)){
-      var aw=(maxX-minX)*sc, ah=(maxY-minY)*sc, im=ART_CACHE[abbr], ia=im.naturalWidth/im.naturalHeight;
-      var dw=aw, dh=aw/ia; if(dh>ah){ dh=ah; dw=ah*ia; }
-      var k=CONST_ART[abbr]; if(typeof k==='number' && k>0 && k!==1){ dw*=k; dh*=k; }
-      g.drawImage(im, pad+(aw-dw)/2, S-pad-(ah+dh)/2, dw, dh);
-    }
     g.strokeStyle='rgba(232,179,75,0.75)'; g.lineWidth=Math.max(1, S/160);
     lines.forEach(function(seg){ g.beginPath(); seg.forEach(function(p,i){ var xy=XY(p[0],p[1]); i?g.lineTo(xy[0],xy[1]):g.moveTo(xy[0],xy[1]); }); g.stroke(); });
     stars.forEach(function(s){
@@ -726,15 +1225,11 @@ function plateConst(abbr, detail){
     /* faint background stars */
     for(var i=0;i<26;i++){ var x=((i*67)%S), y=((i*97)%S); g.fillStyle='rgba(200,215,255,0.25)'; g.fillRect(x,y,1.3,1.3); }
   });
-  if(detail && ART_ON && window.CONST_ART && CONST_ART[abbr] && !artReady(abbr)){
-    loadArt(abbr, function(){
-      if(cv.isConnected && ART_ON){ var f=plateConst(abbr, true); f.className='plate-lg'; cv.replaceWith(f); }
-    });
-  }
-  return cv;
 }
 function plateDSO(d){
   return makePlate(function(g, S){
+    var pim=plateImg('dso-'+d.id.replace(/[^A-Za-z0-9]/g,'_'));
+    if(pim){ g.drawImage(pim,0,0,S,S); return; }
     var cx=S/2, cy=S/2;
     for(var i=0;i<70;i++){
       var x=((i*53+d.ra*7)%S), y=((i*89+d.dec*5)%S);
@@ -753,6 +1248,19 @@ function plateDSO(d){
 function plateBody(id){
   var col=BODY_COLORS[id];
   return makePlate(function(g, S){
+    var pim=plateImg('body-'+id);
+    if(pim){
+      g.drawImage(pim,0,0,S,S);
+      if(id==='moon'){
+        /* the capture is the full disc; today's real phase is laid
+           over it with the terminator geometry (waxing from the
+           ecliptic elongation, see moonShadowPath) */
+        var mm2=A.moonRaDec(new Date());
+        moonShadowPath(g, S*PLATE_MOON_CX, S/2, S*PLATE_MOON_R, mm2.illum, (mm2.elong||0)<180);
+        g.fillStyle='rgba(5,7,16,0.92)'; g.fill();
+      }
+      return;
+    }
     for(var i=0;i<40;i++){ g.fillStyle='rgba(210,225,255,'+(0.1+((i*31)%40)/110)+')'; g.fillRect((i*61)%S,(i*83)%S,1.4,1.4); }
     var cx=S/2, cy=S/2, r=S*0.26;
     if(id==='sun'){
@@ -764,11 +1272,9 @@ function plateBody(id){
     rg.addColorStop(0,'#ffffff'); rg.addColorStop(0.25,col); rg.addColorStop(1,'#141428');
     g.fillStyle=rg; g.beginPath(); g.arc(cx,cy,r,0,6.2832); g.fill();
     if(id==='moon'){
-      var now=new Date(); var mm=A.moonRaDec(now); var k=mm.illum;
-      var sr=A.sunRaDec(now); var elong=((sr.ra-mm.ra+36)%24)-12;
-      g.save(); g.beginPath(); g.arc(cx,cy,r,0,6.2832); g.clip();
-      g.beginPath(); g.arc(cx+(elong>=0?-1:1)*(1-k)*r*1.5, cy, r*1.02, 0, 6.2832);
-      g.fillStyle='rgba(5,7,16,0.9)'; g.fill(); g.restore();
+      var mm=A.moonRaDec(new Date());
+      moonShadowPath(g, cx, cy, r, mm.illum, (mm.elong||0)<180);
+      g.fillStyle='rgba(5,7,16,0.9)'; g.fill();
     }
     if(id==='saturn'){
       g.beginPath(); g.ellipse(cx, cy, r*1.9, r*0.55, -0.32, 0, 6.2832);
@@ -786,6 +1292,8 @@ function plateBody(id){
 }
 function plateSat(id){
   return makePlate(function(g, S){
+    var pim=plateImg('sat-'+id);
+    if(pim){ g.drawImage(pim,0,0,S,S); return; }
     for(var i=0;i<44;i++){ g.fillStyle='rgba(210,225,255,'+(0.1+((i*37)%40)/110)+')'; g.fillRect((i*59)%S,(i*91)%S,1.4,1.4); }
     g.strokeStyle='rgba(127,212,255,0.4)'; g.lineWidth=1.2;
     g.beginPath(); g.ellipse(S/2, S*1.28, S*0.62, S*0.5, 0, Math.PI*1.15, Math.PI*1.85); g.stroke();
@@ -901,6 +1409,7 @@ function showDetail(ref, pushed){
   var overlay=$('detailOverlay'); overlay.hidden=false;
   document.body.style.overflow='hidden';
   $('detailBack').hidden=detailStack.length<=1;
+  parkViewer(); /* the stage must leave the old hero before it is wiped */
   var body=$('detailBody'); body.innerHTML=''; body.scrollTop=0;
   var now=new Date();
   if(now.getTime()-lastCompute>15000) computeSky(now);
@@ -910,6 +1419,7 @@ function showDetail(ref, pushed){
   else if(ref.kind==='dso') buildDSODetail(body, dsosById[ref.id], now);
   else if(ref.kind==='sat') buildSatDetail(body, satsById[ref.id], now);
   $('overlayTitle').textContent=detailTitle(ref);
+  embedDetail3D(body);
 }
 function detailTitle(ref){
   if(ref.kind==='const') return L(constMap[ref.id].names);
@@ -924,9 +1434,10 @@ $('detailBack').addEventListener('click', function(){
 });
 $('detailClose').addEventListener('click', closeDetail);
 function closeDetail(){
+  parkViewer();
   detailStack=[]; currentDetail=null;
   $('detailOverlay').hidden=true;
-  document.body.style.overflow='';
+  if(!skyFsFallback) document.body.style.overflow='';
 }
 function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 function factRow(table, k, v){ var tr=el('tr'); tr.appendChild(el('th','',k)); tr.appendChild(el('td','',v)); table.appendChild(tr); }
@@ -972,36 +1483,55 @@ function ensureViewer(cb){
   var files=['three.min.js','gltf-loader.js','draco-loader.js','viewer3d.js'], i=0;
   (function next(){
     if(i>=files.length){ var cbs=viewerLoading; viewerLoading=null; cbs.forEach(function(f){ f(); }); return; }
+    if(i===1 && !window.THREE){
+      /* three.js itself failed to load (offline etc.): stop the
+         chain — the loaders would throw "THREE is not defined"
+         and the detail simply keeps its plate fallback */
+      var cbs2=viewerLoading; viewerLoading=null; cbs2.forEach(function(f){ f(); }); return;
+    }
     var s=document.createElement('script'); s.src=files[i++]; s.onload=next;
     s.onerror=next; document.head.appendChild(s);
   })();
 }
-function btn3d(ref, note){
-  var b=el('button','action-btn', t('view3d'));
-  b.addEventListener('click', function(){
-    ensureViewer(function(){ if(window.CosmosViewer) window.CosmosViewer.open(ref, detailTitle(ref), note||''); });
+/* ---------- embedded 3D in the detail hero (2026-12-23) ----------
+   Every object with a 3D model gets the interactive viewer embedded
+   in the hero slot at the top of its detail (the old separate
+   "View in 3D" screen and its button are gone). The plate stays
+   visible inside the slot until the viewer renders, and remains as
+   the fallback if the viewer libraries cannot load. */
+function heroWith3D(plate, name, table, ref, note){
+  var wrap=el('div','detail-hero');
+  var slot=el('div','embed-slot');
+  plate.className='plate-lg'; slot.appendChild(plate);
+  wrap.appendChild(slot);
+  var f=el('div','detail-facts'); f.appendChild(el('h2','',name)); f.appendChild(table);
+  wrap.appendChild(f);
+  wrap.__embedRef=ref; wrap.__embedNote=note||'';
+  return wrap;
+}
+function parkViewer(){
+  if(window.CosmosViewer) window.CosmosViewer.close();
+}
+function embedDetail3D(body){
+  var slot=body.querySelector('.embed-slot');
+  if(!slot) return;
+  var hero=slot.parentElement;
+  var ref=hero.__embedRef, note=hero.__embedNote;
+  if(!ref) return;
+  ensureViewer(function(){
+    if(!window.CosmosViewer) return;
+    if(!currentDetail || currentDetail.kind!==ref.kind || currentDetail.id!==ref.id) return;
+    if(!document.body.contains(slot)) return;
+    window.CosmosViewer.embed(slot, ref, detailTitle(ref), note);
   });
-  return b;
 }
 function buildConstDetail(body, c, now){
   var tbl=el('table','fact-table');
   factRow(tbl, t('area'), c.area+' '+t('sqDeg')+' · '+fmt('rankOf',{n:c.rank}));
   var anchorPP=A.precess(c.anchorRa/15, c.anchorDec, now);
   factRow(tbl, t('season'), bestSeason(anchorPP.ra)+' '+t('seasonNote'));
-  var hero=heroWith(plateConst(c.abbr, true), L(c.names), tbl);
+  var hero=heroWith3D(plateConst(c.abbr), L(c.names), tbl, {kind:'const', id:c.abbr});
   body.appendChild(hero);
-  if(window.CONST_ART && CONST_ART[c.abbr]){
-    var ab=el('button','art-toggle'+(ART_ON?' on':''), t('artToggle'));
-    ab.setAttribute('aria-pressed', ART_ON?'true':'false');
-    ab.addEventListener('click', function(){
-      ART_ON=!ART_ON;
-      try{ localStorage.setItem('cosmos-art', ART_ON?'1':'0'); }catch(e){}
-      ab.classList.toggle('on', ART_ON); ab.setAttribute('aria-pressed', ART_ON?'true':'false');
-      var old=hero.querySelector('canvas.plate-lg');
-      if(old){ var f=plateConst(c.abbr, true); f.className='plate-lg'; old.replaceWith(f); }
-    });
-    hero.querySelector('.detail-facts').appendChild(ab);
-  }
   body.appendChild(tonightBlock(fixedRaDec(anchorPP.ra, anchorPP.dec), 0));
   /* main stars */
   var s=el('section','detail-sec'); s.appendChild(el('h3','',t('mainStars')));
@@ -1048,14 +1578,13 @@ function buildBodyDetail(body, b, now){
   if(b.data.periodDays) factRow(tbl, t('periodDays'), b.data.periodDays+' '+t('days'));
   if(b.data.moons!=null) factRow(tbl, t('moons'), ''+b.data.moons);
   if(b.id==='moon' && bp){ factRow(tbl, t('illum'), Math.round((bp.illum||0)*100)+'%'); }
-  body.appendChild(heroWith(plateBody(b.id), L(b.names), tbl));
+  body.appendChild(heroWith3D(plateBody(b.id), L(b.names), tbl, {kind:'body', id:b.id}));
   body.appendChild(tonightBlock(function(d){
     if(b.id==='moon'){ var mm=A.moonRaDec(d); var tp=A.moonTopo(mm, d, OBS.lat, OBS.lon); return tp; }
     return A.planetRaDec(b.id, d);
   }, b.id==='sun'? -0.833 : 0));
   body.appendChild(sec('fact', L(b.fact)));
   body.appendChild(sec('astroView', L(b.view)));
-  body.appendChild(actionRow([btn3d({kind:'body', id:b.id})]));
 }
 function buildDSODetail(body, d, now){
   var tbl=el('table','fact-table');
@@ -1064,18 +1593,18 @@ function buildDSODetail(body, d, now){
   factRow(tbl, t('distance'), d.distLy.toLocaleString()+' '+t('lightYears'));
   var cc=constMap[d.con];
   if(cc) factRow(tbl, t('inConst'), L(cc.names));
-  body.appendChild(heroWith(plateDSO(d), L(d.names), tbl));
+  body.appendChild(heroWith3D(plateDSO(d), L(d.names), tbl, {kind:'dso', id:d.id}, 'schema'));
   var pp=A.precess(d.ra/15, d.dec, now);
   body.appendChild(tonightBlock(fixedRaDec(pp.ra, pp.dec), 0));
   body.appendChild(sec('fact', L(d.note)));
   body.appendChild(sec('astroView', L(d.view)));
-  var row=[btn3d({kind:'dso', id:d.id}, 'schema')];
+  var row=[];
   if(cc){
     var chip=el('button','action-btn secondary', L(cc.names));
     chip.addEventListener('click', function(){ openDetail({kind:'const', id:d.con}); });
     row.push(chip);
   }
-  body.appendChild(actionRow(row));
+  if(row.length) body.appendChild(actionRow(row));
 }
 function satPasses(id, now){
   var rec=satRecs[id]; if(!rec || !window.satellite) return [];
@@ -1123,7 +1652,8 @@ function buildSatDetail(body, s, now){
   if(s.data.launched) factRow(tbl, t('launched'), s.data.launched);
   var sp=satPosCache[s.id];
   if(sp && s.id!=='jwst') factRow(tbl, t('altitude'), sp.alt.toFixed(1)+'° · '+(sp.alt>0? t('alwaysUp'): t('belowNow')));
-  body.appendChild(heroWith(plateSat(s.id), L(s.names), tbl));
+  var note2=(s.id==='css'||s.id==='starlink')? 'schema':'';
+  body.appendChild(heroWith3D(plateSat(s.id), L(s.names), tbl, {kind:'sat', id:s.id}, note2));
   if(s.id==='jwst'){
     body.appendChild(sec('tonight', t('notInSky')));
   } else {
@@ -1146,8 +1676,6 @@ function buildSatDetail(body, s, now){
   }
   body.appendChild(sec('fact', L(s.fact)));
   body.appendChild(sec('spaceView', L(s.view)));
-  var note2=(s.id==='css'||s.id==='starlink')? 'schema':'';
-  body.appendChild(actionRow([btn3d({kind:'sat', id:s.id}, note2)]));
 }
 
 /* ---------- constellation content (merged at build) ---------- */
