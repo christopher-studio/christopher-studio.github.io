@@ -231,6 +231,11 @@
         border:1.5px solid var(--line); background:var(--surface); color:var(--ink); min-height:48px; margin-bottom:12px;
       }
       .catfilter{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+      /* picker-ui 2026-12-22: grouped ingredient picker (search + genre groups + selected strip) */
+      .selstrip{ display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin:0 0 12px; }
+      .selstrip .seltitle{ font-weight:800; font-size:.88rem; }
+      .mixgroup{ margin-top:12px; }
+      .mixgroup .foldbody{ padding:2px 0 10px; }
       .ing-card{
         width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
         padding:14px 16px; margin-bottom:10px; cursor:pointer; font:inherit; color:var(--ink); min-height:56px;
@@ -650,6 +655,7 @@
           <div class="foldbody">
             <p class="hint" data-i18n="s2h">年齢層を1つ選び、当てはまる状態があればタップしてください。安全性の判定に使います。</p>
             <div class="seg" id="ageSeg" style="margin-bottom:10px"></div>
+            <input class="search" id="condSearch" type="search" data-i18n-ph="condSearchPh" placeholder="状態の名前で検索（例：妊娠、喘息）" autocomplete="off" />
             <div class="chips" id="condChips"></div>
             <p class="hint" style="font-weight:800;color:var(--ink);margin-top:14px" data-i18n="algT">薬・成分のアレルギー（過去に発疹・発作・腫れが出たもの）</p>
             <div class="chips" id="allergyChips"></div>
@@ -718,7 +724,10 @@
         <h2 class="sec" data-i18n="mixT">一緒に飲むものを選ぶ</h2>
         <p class="hint" data-i18n="mixH">市販薬の成分と、処方薬のグループを混ぜて選べます。組み合わせの問題をすべて洗い出します。</p>
         <p class="hint" style="font-weight:800;color:var(--ink)" data-i18n="mixIng">市販薬の成分</p>
-        <div class="chips" id="mixIngChips"></div>
+        <input class="search" id="mixSearch" type="search" data-i18n-ph="mixSearchPh" placeholder="成分名・商品名で検索（例：イブプロフェン、タイレノール）" autocomplete="off" />
+        <div class="selstrip hidden" id="mixSelStrip"></div>
+        <div id="mixIngChips"></div>
+        <div class="alert warn hidden" id="mixNone" style="margin-top:10px"><b data-i18n="mixSearchNone">合う成分が見つかりませんでした</b></div>
         <p class="hint" style="font-weight:800;color:var(--ink);margin-top:16px" data-i18n="mixMed">処方薬・習慣</p>
         <div class="chips" id="mixMedChips"></div>
         <button class="cta" id="runMix" type="button" data-i18n="mixBtn">飲み合わせをチェック</button>
@@ -1246,6 +1255,11 @@
       mixIng:{ja:"市販薬の成分", en:"OTC ingredients", ko:"일반의약품 성분", es:"Ingredientes de venta libre", fr:"Ingrédients en vente libre", zh:"非处方药成分", zht:"非處方藥成分", pt:"Ingredientes de venda livre", de:"Rezeptfreie Wirkstoffe", it:"Principi attivi da banco"},
       mixMed:{ja:"処方薬・習慣", en:"Prescription medicines / habits", ko:"처방약·습관", es:"Medicamentos con receta / hábitos", fr:"Médicaments sur ordonnance / habitudes", zh:"处方药、习惯", zht:"處方藥、習慣", pt:"Medicamentos com receita / hábitos", de:"Verschreibungspflichtige Medikamente / Gewohnheiten", it:"Farmaci su prescrizione / abitudini"},
       mixBtn:{ja:"飲み合わせをチェック", en:"Check interactions", ko:"병용 주의 확인", es:"Comprobar interacciones", fr:"Vérifier les interactions", zh:"检查相互作用", zht:"檢查交互作用", pt:"Verificar interações", de:"Wechselwirkungen prüfen", it:"Controlla le interazioni"},
+      mixSearchPh:{ja:"成分名・商品名で検索（例：イブプロフェン、タイレノール）", en:"Search by ingredient or product name (e.g. ibuprofen, Tylenol)", ko:"성분명·제품명으로 검색 (예: 이부프로펜, 타이레놀)", es:"Buscar por ingrediente o producto (p. ej., ibuprofeno, Tylenol)", fr:"Rechercher par ingrédient ou produit (ex. ibuprofène, Tylenol)", zh:"按成分名或商品名搜索（例：布洛芬、泰诺）", zht:"依成分名或商品名搜尋（例：布洛芬、普拿疼）", pt:"Buscar por ingrediente ou produto (ex.: ibuprofeno, Tylenol)", de:"Nach Wirkstoff oder Produkt suchen (z. B. Ibuprofen, Tylenol)", it:"Cerca per principio attivo o prodotto (es. ibuprofene, Tylenol)"},
+      mixSearchNone:{ja:"合う成分が見つかりませんでした", en:"No matching ingredients found", ko:"맞는 성분을 찾을 수 없습니다", es:"No se encontraron ingredientes coincidentes", fr:"Aucun ingrédient correspondant trouvé", zh:"未找到匹配的成分", zht:"未找到匹配的成分", pt:"Nenhum ingrediente correspondente encontrado", de:"Keine übereinstimmenden Wirkstoffe gefunden", it:"Nessun principio attivo corrispondente trovato"},
+      selNowT:{ja:"選択中", en:"Selected", ko:"선택 중", es:"Seleccionado", fr:"Sélectionné", zh:"已选", zht:"已選", pt:"Selecionado", de:"Ausgewählt", it:"Selezionati"},
+      condSearchPh:{ja:"状態の名前で検索（例：妊娠、喘息）", en:"Search conditions (e.g. pregnant, asthma)", ko:"상태 이름으로 검색 (예: 임신, 천식)", es:"Buscar condiciones (p. ej., embarazo, asma)", fr:"Rechercher un état (ex. grossesse, asthme)", zh:"按状况搜索（例：怀孕、哮喘）", zht:"依狀況搜尋（例：懷孕、氣喘）", pt:"Buscar condições (ex.: gravidez, asma)", de:"Zustände suchen (z. B. Schwangerschaft, Asthma)", it:"Cerca condizioni (es. gravidanza, asma)"},
+      eyeCatLbl:{ja:"目薬", en:"Eye drops", ko:"안약", es:"Colirio", fr:"Collyre", zh:"滴眼液", zht:"滴眼液", pt:"Colírio", de:"Augentropfen", it:"Collirio"},
       back:{ja:"戻る", en:"Back", ko:"뒤로", es:"Volver", fr:"Retour", zh:"返回", zht:"返回", pt:"Voltar", de:"Zurück", it:"Indietro"},
       libPh:{ja:"成分名・症状で検索（例：頭痛、イブプロフェン）", en:"Search by ingredient or symptom", ko:"성분명·증상으로 검색", es:"Buscar por ingrediente o síntoma (p. ej., dolor de cabeza, ibuprofeno)", fr:"Rechercher par ingrédient ou symptôme", zh:"按成分名或症状搜索（例：头痛、布洛芬）", zht:"依成分名或症狀搜尋（例：頭痛、布洛芬）", pt:"Pesquisar por ingrediente ou sintoma", de:"Nach Wirkstoff oder Symptom suchen", it:"Cerca per principio attivo o sintomo"},
       foot1:{ja:"このガイドは一般的な情報提供のためのもので、診断や治療の代わりにはなりません。症状が重い・長引く場合や、判断に迷う場合は、医師または薬剤師に相談してください。", en:"This guide provides general information only and is not a substitute for diagnosis or treatment. If symptoms are severe or prolonged, or you are unsure, consult a doctor or pharmacist.", ko:"이 가이드는 일반 정보 제공용이며 진단·치료를 대신하지 않습니다. 증상이 심하거나 오래가거나 판단이 어려우면 의사나 약사에게 상담하세요.", es:"Esta guía ofrece información general y no sustituye un diagnóstico ni un tratamiento. Si los síntomas son graves o prolongados, o si tienes dudas, consulta a un médico o farmacéutico.", fr:"Ce guide fournit des informations générales et ne remplace ni un diagnostic ni un traitement. Si les symptômes sont graves ou prolongés, ou en cas de doute, consultez un médecin ou un pharmacien.", zh:"本指南仅提供一般信息，不能替代诊断或治疗。如果症状严重或持续，或您不确定，请咨询医生或药剂师。", zht:"本指南僅提供一般資訊，不能替代診斷或治療。如果症狀嚴重或持續，或您不確定，請諮詢醫師或藥師。", pt:"Este guia fornece apenas informações gerais e não substitui diagnóstico nem tratamento. Se os sintomas forem graves ou prolongados, ou se você tiver dúvidas, consulte um médico ou farmacêutico.", de:"Dieser Leitfaden bietet allgemeine Informationen und ersetzt keine Diagnose oder Behandlung. Wenn Symptome schwerwiegend sind oder anhalten oder Sie unsicher sind, fragen Sie einen Arzt oder Apotheker.", it:"Questa guida fornisce solo informazioni generali e non sostituisce una diagnosi o un trattamento. Se i sintomi sono gravi o prolungati, o se hai dubbi, consulta un medico o un farmacista."},
@@ -2037,6 +2051,96 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
       b.addEventListener("click", fn);
       return b;
     }
+    /* ---------- picker-ui 2026-12-22: search + genre grouping for large choice lists ----------
+       Selection UI layer only: state sets, judgement logic and data are untouched.
+       Grouping source = the existing `cat` field (CATS order); search covers the
+       display names in all 10 languages plus aliases / INN / brand names in the data. */
+    var mixOpenCats = {}, mixQ = "", condQ = "", pickerHayCache = {};
+    var PICKER_LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
+    function allLangNames(o){
+      if(!o) return "";
+      var src = o.names ? o.names : o, out = [];
+      PICKER_LANGS.forEach(function(l){ if(src[l]) out.push(src[l]); });
+      return out.join(" ");
+    }
+    function ingHay(g){
+      if(pickerHayCache[g.id]) return pickerHayCache[g.id];
+      var s = allLangNames(g.name) + " " + (g.inn || "");
+      if(g.aka) s += " " + allLangNames(g.aka);
+      if(g.brands) Object.keys(g.brands).forEach(function(cc){ s += " " + (g.brands[cc] || []).join(" "); });
+      return (pickerHayCache[g.id] = normQ(s));
+    }
+    function xingHay(x){
+      if(pickerHayCache[x.id]) return pickerHayCache[x.id];
+      var s = x.ja + " " + x.en + " " + (x.inn || "") + " " + (x.aka || []).join(" ") + " " + (x.tags || []).join(" ");
+      return (pickerHayCache[x.id] = normQ(s));
+    }
+    function mixCatLabel(cid){ return cid === "eye" ? t("eyeCatLbl") : catName(cid); }
+    function mixIngName(id){
+      for(var i = 0; i < ING.length; i++) if(ING[i].id === id) return L(ING[i].name);
+      for(var j = 0; j < XING.length; j++) if(XING[j].id === id) return xName(XING[j]);
+      return id;
+    }
+    function renderMixSelStrip(){
+      var box = $("mixSelStrip"); if(!box) return;
+      if(!state.mixIng.size){ box.innerHTML = ""; box.classList.add("hidden"); return; }
+      var h = '<span class="seltitle">' + esc(t("selNowT")) + '</span>';
+      state.mixIng.forEach(function(id){
+        h += '<span class="selchip">' + esc(mixIngName(id)) + '<button type="button" data-msel-del="' + esc(id) + '" aria-label="remove">×</button></span>';
+      });
+      box.innerHTML = h;
+      box.classList.remove("hidden");
+      box.querySelectorAll("[data-msel-del]").forEach(function(b){
+        b.addEventListener("click", function(){ state.mixIng.delete(b.getAttribute("data-msel-del")); buildChips(); });
+      });
+    }
+    function renderMixIngGroups(mi){
+      var q = normQ((mixQ || "").trim());
+      var order = CATS.map(function(c){ return c.id; });
+      var groups = {};
+      ING.forEach(function(g){ (groups[g.cat] = groups[g.cat] || []).push({ o: g, hay: ingHay(g), x: false }); });
+      XING.forEach(function(x){ (groups[x.cat] = groups[x.cat] || []).push({ o: x, hay: xingHay(x), x: true }); });
+      Object.keys(groups).forEach(function(cid){ if(order.indexOf(cid) < 0) order.push(cid); });
+      var shownTotal = 0;
+      order.forEach(function(cid){
+        var items = groups[cid]; if(!items || !items.length) return;
+        var shown = items.filter(function(it){ return !q || it.hay.indexOf(q) >= 0; });
+        if(q && !shown.length) return;
+        var selN = 0;
+        items.forEach(function(it){ if(state.mixIng.has(it.o.id)) selN++; });
+        var det = document.createElement("details");
+        det.className = "xfold foldplain mixgroup";
+        if(q || mixOpenCats[cid] || selN > 0) det.open = true;
+        det.addEventListener("toggle", function(){ mixOpenCats[cid] = det.open; });
+        var sum = document.createElement("summary");
+        sum.innerHTML = '<span class="ftitle"></span><span class="selsum"></span>';
+        sum.querySelector(".ftitle").textContent = mixCatLabel(cid) + "（" + items.length + "）";
+        if(selN) sum.querySelector(".selsum").textContent = t("selNowT") + " " + selN;
+        det.appendChild(sum);
+        var body = document.createElement("div"); body.className = "foldbody";
+        var wrap = document.createElement("div"); wrap.className = "chips";
+        shown.forEach(function(it){
+          var o = it.o;
+          wrap.appendChild(chip(it.x ? xName(o) : L(o.name), state.mixIng.has(o.id), function(){
+            state.mixIng.has(o.id) ? state.mixIng.delete(o.id) : state.mixIng.add(o.id); buildChips();
+          }, true));
+        });
+        body.appendChild(wrap); det.appendChild(body); mi.appendChild(det);
+        shownTotal += shown.length;
+      });
+      var nf = $("mixNone"); if(nf) nf.classList.toggle("hidden", !(q && shownTotal === 0));
+    }
+    function applyCondFilter(){
+      var box = $("condChips"); if(!box) return;
+      var q = normQ((condQ || "").trim());
+      var chips = box.querySelectorAll(".chip");
+      CONDS.forEach(function(c, i){
+        var b = chips[i]; if(!b) return;
+        var on = !q || state.cond.has(c.id) || normQ(allLangNames(c)).indexOf(q) >= 0;
+        b.style.display = on ? "" : "none";
+      });
+    }
+
     function buildChips(){
       var dc = $("dangerChips"); dc.innerHTML = "";
       DANGER.forEach(function(d){
@@ -2074,6 +2178,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
           state.cond.has(c.id) ? state.cond.delete(c.id) : state.cond.add(c.id); buildChips();
         }, true));
       });
+      applyCondFilter();
       var mc = $("medChips"); mc.innerHTML = "";
       MEDS.forEach(function(m){
         mc.appendChild(chip(L(m), state.med.has(m.id), function(){
@@ -2081,16 +2186,8 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
         }, true));
       });
       var mi = $("mixIngChips"); mi.innerHTML = "";
-      ING.forEach(function(g){
-        mi.appendChild(chip(L(g.name), state.mixIng.has(g.id), function(){
-          state.mixIng.has(g.id) ? state.mixIng.delete(g.id) : state.mixIng.add(g.id); buildChips();
-        }, true));
-      });
-      XING.forEach(function(x){
-        mi.appendChild(chip(xName(x), state.mixIng.has(x.id), function(){
-          state.mixIng.has(x.id) ? state.mixIng.delete(x.id) : state.mixIng.add(x.id); buildChips();
-        }, true));
-      });
+      renderMixIngGroups(mi);
+      renderMixSelStrip();
       var mm = $("mixMedChips"); mm.innerHTML = "";
       MEDS.forEach(function(m){
         mm.appendChild(chip(L(m), state.mixMed.has(m.id), function(){
@@ -2578,7 +2675,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
       var shown = 0;
       box.querySelectorAll(".chip.tile").forEach(function(b){
         var s = null; SYMPTOMS.forEach(function(x){ if(x.id === b.getAttribute("data-sid")) s = x; });
-        var on = !q || (s && symNorm(L(s) + " " + (s.en || "") + " " + (s.ja || "") + " " + s.id).indexOf(q) >= 0);
+        var on = !q || (s && symNorm(allLangNames(s) + " " + s.id).indexOf(q) >= 0);
         b.style.display = on ? "" : "none";
         if(on) shown++;
       });
@@ -2589,6 +2686,7 @@ var PICIMG = {fever:1,headache:1,toothache:1,sorethroat:1,drycough:1,wetcough:1,
       state.age = "adult";
       state.bodySel.clear(); state.bodyZoom = null; state.bodyInside = false;
       state.symQ = ""; var ss = $("symSearch"); if(ss) ss.value = "";
+      condQ = ""; var cq = $("condSearch"); if(cq) cq.value = "";
       $("results").innerHTML = "";
       ["step2Fold", "step3Fold", "bodyFold"].forEach(function(id){ var f = $(id); if(f) f.removeAttribute("open"); });
       buildChips(); renderBodyAll();
@@ -3842,6 +3940,10 @@ return out;
     $("runCheck").addEventListener("click", runCheck);
     $("resetCheck").addEventListener("click", resetCheck);
     $("symSearch").addEventListener("input", function(e){ state.symQ = e.target.value; applySymFilter(); });
+    var mixSearchEl = $("mixSearch");
+    if(mixSearchEl) mixSearchEl.addEventListener("input", function(e){ mixQ = e.target.value; buildChips(); });
+    var condSearchEl = $("condSearch");
+    if(condSearchEl) condSearchEl.addEventListener("input", function(e){ condQ = e.target.value; applyCondFilter(); });
     syncRunBar();
     if(window.MutationObserver) new MutationObserver(syncRunBar).observe($("view-check"), { attributes:true, attributeFilter:["class"] });
     $("runMix").addEventListener("click", runMix);
