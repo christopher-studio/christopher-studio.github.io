@@ -404,6 +404,33 @@ var modalHome = null;   /* {parent, next} captured just before the first move */
 var fsFallback = false, fsHistArmed = false, fsSelfPop = false;
 function fsNativeEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
 function fsOn(){ return !!(fsNativeEl() || fsFallback); }
+/* Route selection (2026-12-23, swipe-exit fix): (1) iOS / iPadOS
+   Safari exits native fullscreen on a downward swipe from the top
+   edge — a browser gesture no page code can suppress — and that
+   swipe is this map's main drag, so on Apple touch devices the
+   fallback frame is taken from the start. Detection is
+   capability-based: iPadOS 13+ sends a desktop Mac UA, but its
+   platform is MacIntel WITH multi-touch, while a real Mac reports
+   maxTouchPoints 0. (2) A native request can also "succeed" in an
+   in-app WebView while the map never actually fills the viewport,
+   leaving the state claiming fullscreen over an embedded view
+   (user report, 2026-12-23, COSMOS): entry is judged by measurement
+   in enterFs below — if the map does not cover the visible viewport
+   shortly after entry, the native route counts as failed and the
+   fallback frame takes over, so fsOn() always matches reality. */
+function fsTouchIOS(){
+  var p = navigator.platform || '', ua = navigator.userAgent || '';
+  if (/iP(hone|ad|od)/.test(p) || /iP(hone|ad|od)/.test(ua)) return true;
+  return p === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1;
+}
+function fsCoversVp(el){
+  if (!el) return false;
+  var r = el.getBoundingClientRect();
+  var vv = window.visualViewport;
+  var W = vv ? vv.width : window.innerWidth, H = vv ? vv.height : window.innerHeight;
+  return r.width >= W - 8 && r.height >= H - 8 && Math.abs(r.left) <= 8 && Math.abs(r.top) <= 8;
+}
+function fsDisplayFull(){ try{ return !window.matchMedia || window.matchMedia('(display-mode: fullscreen)').matches; }catch(e){ return true; } }
 function fitFallbackFrame(){
   if (!fsFallback) return;
   var vv = window.visualViewport;
@@ -452,6 +479,7 @@ function exitFsFallback(fromPop){
 }
 function enterFs(){
   if (fsOn()) return;
+  if (fsTouchIOS()){ enterFsFallback(); return; }
   syncModalHome();
   var p = null;
   try {
@@ -461,6 +489,17 @@ function enterFs(){
   if (p && p.catch) p.catch(function(){ enterFsFallback(); });
   else if (!root.requestFullscreen && !root.webkitRequestFullscreen) enterFsFallback();
   setTimeout(syncModalHome, 400);
+  /* Reality check (see the route-selection note above): native
+     engaged on paper but the map does not cover the viewport —
+     leave native and take the fallback frame. */
+  setTimeout(function(){
+    if (fsFallback) return;
+    if (fsNativeEl() === root && !(fsCoversVp(root) && fsDisplayFull())){
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      enterFsFallback();
+    }
+  }, 700);
 }
 function exitFs(){
   if (fsNativeEl()){
@@ -474,7 +513,45 @@ window.addEventListener('popstate', function(){
 });
 
 /* pointer handling: drag = move (main), pinch = zoom/forward, tap = select */
-var ptrs = {}, dragMoved = 0, downAt = 0, lastPinch = 0;
+var ptrs = {}, dragMoved = 0, downAt = 0, lastPinch = 0, lastPinchMid = null, lastTap = null;
+/* Common map grammar helpers (2026-12-23, shared with the other
+   STUDIO 3D maps): focal zoom — the world point under the gesture
+   centre stays under it — and two-finger pan of the orbit target. */
+var _fv = null, _fn = null;
+function focalPointOver(cx, cy){
+  if (!camera || !renderer) return null;
+  var rect = renderer.domElement.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  if (!_fv){ _fv = new THREE.Vector3(); _fn = new THREE.Vector3(); }
+  _fv.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1, 0.5)
+    .unproject(camera).sub(camera.position).normalize();
+  camera.getWorldDirection(_fn);
+  var denom = _fv.dot(_fn);
+  if (Math.abs(denom) < 1e-6) return null;
+  var t = new THREE.Vector3(over.tx, over.ty, over.tz).sub(camera.position).dot(_fn) / denom;
+  return camera.position.clone().addScaledVector(_fv, t);
+}
+function clampTarget(){
+  var m = MAP_R * 1.2, l = Math.hypot(over.tx, over.ty, over.tz);
+  if (l > m){ over.tx *= m / l; over.ty *= m / l; over.tz *= m / l; }
+}
+function focalShiftOver(factor, cx, cy){
+  var W = focalPointOver(cx, cy);
+  if (!W) return;
+  var k = 1 - factor;
+  over.tx += (W.x - over.tx) * k; over.ty += (W.y - over.ty) * k; over.tz += (W.z - over.tz) * k;
+  clampTarget();
+}
+function panOverBy(dx, dy){
+  if (!camera) return;
+  var right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+  var up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+  var f = over.dist * 0.0016;
+  over.tx += (-dx * right.x + dy * up.x) * f;
+  over.ty += (-dx * right.y + dy * up.y) * f;
+  over.tz += (-dx * right.z + dy * up.z) * f;
+  clampTarget();
+}
 function stagePos(ev){
   var r = renderer.domElement.getBoundingClientRect();
   return { x: ev.clientX - r.left, y: ev.clientY - r.top, w: r.width, h: r.height };
@@ -483,12 +560,13 @@ function bindPointer(){
   var el = renderer.domElement;
   el.style.touchAction = 'none';
   el.addEventListener('pointerdown', function(ev){
-    el.setPointerCapture(ev.pointerId);
+    try { el.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic / already-released pointers */ }
     ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
-    if (Object.keys(ptrs).length === 1){ dragMoved = 0; downAt = performance.now(); }
+    if (Object.keys(ptrs).length === 1){ dragMoved = 0; downAt = ev.timeStamp; }
     if (Object.keys(ptrs).length === 2){
       var ps = Object.values(ptrs);
       lastPinch = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+      lastPinchMid = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
     }
   });
   el.addEventListener('pointermove', function(ev){
@@ -501,15 +579,25 @@ function bindPointer(){
       var ps = Object.values(ptrs);
       var d = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
       var dd = d - lastPinch; lastPinch = d;
+      var mid = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
       dragMoved += Math.abs(dd);
-      if (viewMode === 'over'){ over.vDist = -dd * over.dist * 0.0035; over.dist = clampDist(over.dist * (1 - dd * 0.0035)); }
+      if (viewMode === 'over'){
+        var oldDist = over.dist;
+        over.vDist = -dd * over.dist * 0.0035; over.dist = clampDist(over.dist * (1 - dd * 0.0035));
+        /* focal pinch + two-finger pan (common map grammar,
+           2026-12-23): zoom toward the pinch centre, and the
+           midpoint's own movement pans the orbit target */
+        if (over.dist !== oldDist) focalShiftOver(over.dist / oldDist, mid.x, mid.y);
+        if (lastPinchMid) panOverBy(mid.x - lastPinchMid.x, mid.y - lastPinchMid.y);
+      }
       else { walk.vF += dd * 0.3; }
+      lastPinchMid = mid;
       return;
     }
     dragMoved += Math.abs(dx) + Math.abs(dy);
     if (viewMode === 'over'){
-      over.theta -= dx * 0.005; over.phi = clamp(over.phi - dy * 0.004, 0.12, 1.45);
-      over.vTheta = -dx * 0.005 * 60; over.vPhi = -dy * 0.004 * 60;
+      over.theta -= dx * 0.0052; over.phi = clamp(over.phi - dy * 0.0052, 0.12, 1.45);
+      over.vTheta = -dx * 0.0052 * 60; over.vPhi = -dy * 0.0052 * 60;
     } else {
       walk.heading -= dx * 0.0042; walk.vTurn = -dx * 0.0042 * 60;
       walk.vF += -dy * 0.55;
@@ -517,20 +605,53 @@ function bindPointer(){
     }
   });
   function endPtr(ev){
-    var wasTap = Object.keys(ptrs).length === 1 && dragMoved < 7 && (performance.now() - downAt) < 450;
+    var wasTap = Object.keys(ptrs).length === 1 && dragMoved < 8 && (ev.timeStamp - downAt) < 450;
     delete ptrs[ev.pointerId];
-    if (wasTap) handleTap(ev);
+    if (wasTap){
+      /* double-tap = reset to the default view (common map
+         grammar, 2026-12-23) */
+      var now = ev.timeStamp; /* event time, not handler time */
+      if (lastTap && now - lastTap.t < 320 && Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) < 48){
+        lastTap = null;
+        resetView();
+        return;
+      }
+      lastTap = { t: now, x: ev.clientX, y: ev.clientY };
+      handleTap(ev);
+    }
   }
   el.addEventListener('pointerup', endPtr);
   el.addEventListener('pointercancel', function(ev){ delete ptrs[ev.pointerId]; });
   el.addEventListener('wheel', function(ev){
     ev.preventDefault();
-    if (viewMode === 'over'){ over.dist = clampDist(over.dist * (1 + ev.deltaY * 0.0011)); }
+    if (viewMode === 'over'){
+      var oldDist = over.dist;
+      over.dist = clampDist(over.dist * (1 + ev.deltaY * 0.0011));
+      if (over.dist !== oldDist) focalShiftOver(over.dist / oldDist, ev.clientX, ev.clientY);
+    }
     else { walk.vF += -ev.deltaY * 0.3; }
   }, { passive: false });
 }
 function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 function clampDist(d){ return clamp(d, 26, MAP_R * 4.6); }
+
+/* Double-tap reset (common map grammar, 2026-12-23): ease back to
+   the view the map opens with — over: theta 0.7 / phi 0.55 / dist
+   1200 around the origin; walk: the entry point and heading. */
+var OVER_HOME = { theta: 0.7, phi: 0.55, dist: 1200 };
+function resetView(){
+  if (viewMode === 'over'){
+    over.vTheta = 0; over.vPhi = 0; over.vDist = 0;
+    tween(over, 'theta', OVER_HOME.theta, 0.65);
+    tween(over, 'phi', OVER_HOME.phi, 0.65);
+    tween(over, 'dist', OVER_HOME.dist, 0.65);
+    tween(over, 'tx', 0, 0.65); tween(over, 'ty', 0, 0.65); tween(over, 'tz', 0, 0.65);
+  } else {
+    walk.vF = 0; walk.vTurn = 0;
+    tween(walk, 'x', 0, 0.65); tween(walk, 'z', MAP_R * 0.92, 0.65);
+    tween(walk, 'heading', 0, 0.65); tween(walk, 'pitch', 0.02, 0.65);
+  }
+}
 
 /* inertia + render loop */
 var lastT = 0;
@@ -538,7 +659,7 @@ function animate(ts){
   rafId = requestAnimationFrame(animate);
   var dt = Math.min(0.05, lastT ? (ts - lastT) / 1000 : 0.016); lastT = ts;
   stepTweens(dt);
-  var decay = Math.exp(-3.0 * dt);
+  var decay = Math.exp(-3.2 * dt);
   if (!Object.keys(ptrs).length){
     if (viewMode === 'over'){
       over.theta += over.vTheta * dt; over.phi = clamp(over.phi + over.vPhi * dt, 0.12, 1.45);
