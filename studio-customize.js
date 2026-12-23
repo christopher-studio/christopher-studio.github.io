@@ -111,9 +111,18 @@ function applyLayout(){
 }
 
 /* ---------------- theme / font / icon ---------------- */
+function ambienceForNow(){
+  /* the portal's own time-of-day rule (parse-time pass in index.html),
+     recomputed so switching back to "auto" takes effect immediately
+     instead of leaving a pinned ambience in place until reload. */
+  try{ var h=parseInt(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Vancouver",hour:"numeric",hour12:false}).format(new Date()),10);
+    if(isNaN(h)) h=new Date().getHours();
+    return h<5?"night":h<9?"dawn":h<17?"day":h<20?"dusk":"night";
+  }catch(e){ return "night"; }
+}
 function applyTheme(){
   var amb=S.theme.ambience;
-  if(amb&&amb!=="auto") document.documentElement.setAttribute("data-pr-amb", amb);
+  document.documentElement.setAttribute("data-pr-amb", (amb&&amb!=="auto")?amb:ambienceForNow());
   if(S.theme.backdrop==="deep") document.documentElement.setAttribute("data-scz-bd","deep");
   else document.documentElement.removeAttribute("data-scz-bd");
 }
@@ -146,6 +155,13 @@ function applyIcon(){
 /* ---------------- BGM (shared store: studio-bgm-v1) ---------------- */
 function bgmState(){ var v=parseJ(lsGet("studio-bgm-v1"),null); return (v&&typeof v==="object")?v:{}; }
 function bgmSetVol(vol){
+  /* the portal deck's real engine handle comes first: it applies the
+     volume live and persists it to studio-bgm-v1 itself. (The old
+     #bgmVol lookup never matches the shipped portal — its volume
+     control is the deck's SVG fader — and the localStorage-only
+     fallback was silently overwritten by the engine's own state.) */
+  var d=window.__deck;
+  if(d&&typeof d.setVol==="function"){ try{ d.setVol(vol); return; }catch(e){} }
   var el=document.getElementById("bgmVol");
   if(el){ var max=parseFloat(el.getAttribute("max"))||100;
     el.value=Math.round(vol*max);
@@ -154,7 +170,14 @@ function bgmSetVol(vol){
     return; }
   var st=bgmState(); st.vol=vol; lsSet("studio-bgm-v1", JSON.stringify(st));
 }
-function bgmStop(){ var b=document.getElementById("bgmStop"); if(b) b.click(); }
+function bgmStop(){
+  var b=document.getElementById("bgmStop"); if(b){ b.click(); return; }
+  /* no #bgmStop exists in the shipped portal; stop via the deck. */
+  var d=window.__deck;
+  if(d&&typeof d.toggle==="function"&&typeof d.state==="function"){
+    try{ if(d.state().playing) d.toggle(); }catch(e){}
+  }
+}
 function applyBgmAtBoot(){
   if(S.bgm.enabled===false){
     var st=bgmState();
@@ -355,6 +378,22 @@ function seg(options, current, onPick){
   return wrap;
 }
 function row(labelText){ var r=el("div","scz-row"); r.appendChild(el("label",null,labelText)); return r; }
+/* every settings group starts collapsed to its heading bar
+   (tonight's house rule for all pages); tap the heading to expand. */
+function collapsible(g){
+  var h=g.querySelector("h3"); if(!h) return;
+  g.classList.add("scz-closed");
+  h.setAttribute("role","button"); h.setAttribute("tabindex","0");
+  h.setAttribute("aria-expanded","false");
+  function toggle(){
+    var closed=g.classList.toggle("scz-closed");
+    h.setAttribute("aria-expanded", closed?"false":"true");
+  }
+  h.addEventListener("click", toggle);
+  h.addEventListener("keydown", function(e){
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); }
+  });
+}
 var hiddenListEl=null;
 function buildHiddenList(){
   if(!hiddenListEl) return;
@@ -418,7 +457,7 @@ function buildSettings(){
   g1.appendChild(r1);
   var r1b=row(t("hiddenTitle")); hiddenListEl=el("div","scz-hidden-list");
   r1b.appendChild(hiddenListEl); g1.appendChild(r1b); buildHiddenList();
-  sec.appendChild(g1);
+  collapsible(g1); sec.appendChild(g1);
 
   /* theme */
   var g2=el("div","scz-group"); g2.appendChild(el("h3",null,t("theme")));
@@ -434,7 +473,7 @@ function buildSettings(){
   r2c.appendChild(seg([["s",t("fsS")],["m",t("fsM")],["l",t("fsL")],["xl",t("fsXL")]],
     S.fontScale, function(v){ S.fontScale=v; save(); applyFont(); }));
   g2.appendChild(r2c);
-  sec.appendChild(g2);
+  collapsible(g2); sec.appendChild(g2);
 
   /* bgm + icon */
   var g3=el("div","scz-group"); g3.appendChild(el("h3",null,t("bgm")));
@@ -453,7 +492,7 @@ function buildSettings(){
     (S.portal.iconDesign||"a").toLowerCase(), function(v){ S.portal.iconDesign=v; save(); applyIcon(); }));
   r3c.appendChild(el("span","scz-none",t("iconNote")));
   g3.appendChild(r3c);
-  sec.appendChild(g3);
+  collapsible(g3); sec.appendChild(g3);
 
   /* locale */
   var g4=el("div","scz-group"); g4.appendChild(el("h3",null,t("locale")));
@@ -466,7 +505,10 @@ function buildSettings(){
     var v=langSel.value||null;
     S.locale.lang=v; save();
     if(v){ lsSet("studio-lang", v); lsSet("studio-lang-auto", null); }
-    else { lsSet("studio-lang-auto","1"); }
+    else { lsSet("studio-lang-auto","1"); lsSet("studio-lang", null); }
+    /* auto must clear the stored language too: the portal's getLang()
+       reads studio-lang first, so leaving a stale value behind made
+       "auto" a no-op and the previous language stuck forever. */
     location.reload();
   });
   r4.appendChild(langSel); g4.appendChild(r4);
@@ -496,7 +538,7 @@ function buildSettings(){
   });
   r4d.appendChild(learnSel); g4.appendChild(r4d);
   g4.appendChild(el("p","scz-note",t("dualNote")));
-  sec.appendChild(g4);
+  collapsible(g4); sec.appendChild(g4);
 
   /* per-room defaults */
   var g5=el("div","scz-group"); g5.appendChild(el("h3",null,t("roomDefaults")));
@@ -527,7 +569,7 @@ function buildSettings(){
   var r5b=row(t("sort")); r5b.appendChild(sortSel); g5.appendChild(r5b);
   var r5c=row(t("view")); r5c.appendChild(viewSel); g5.appendChild(r5c);
   g5.appendChild(el("p","scz-note",t("roomNote")));
-  sec.appendChild(g5);
+  collapsible(g5); sec.appendChild(g5);
 
   /* transfer + reset */
   var g6=el("div","scz-group"); g6.appendChild(el("h3",null,t("transfer")));
@@ -563,7 +605,7 @@ function buildSettings(){
   });
   r6c.appendChild(rs); g6.appendChild(r6c);
   g6.appendChild(el("p","scz-note",t("savedNote")));
-  sec.appendChild(g6);
+  collapsible(g6); sec.appendChild(g6);
 
   /* mount: last in-flow block before the footer (icon-picker precedent) */
   var footer=document.querySelector("footer");
