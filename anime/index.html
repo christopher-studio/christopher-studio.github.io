@@ -80,6 +80,26 @@ p.lede{color:var(--mut);font-size:14px;margin-bottom:16px;max-width:820px}
 .tag.movie{color:var(--amb);border-color:rgba(245,184,61,.4)}
 .tag.tv{color:var(--cyan);border-color:rgba(55,224,200,.4)}
 
+/* era shelf (NA-1, 2026-12-22) — works shelved by era; each era's first work
+   lies under a rub-to-develop cover painted in that era's own technology */
+.wcard .sl{display:block;font-size:11px;color:var(--mut);line-height:1.45;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dev{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0 14px}
+.dev-pw{position:relative;flex:0 0 168px;width:168px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#22264a}
+.dev-pw img{width:100%;height:100%;object-fit:cover;display:block}
+.dev-pw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.dev-tx{min-width:0}
+.dev-tech{font-size:11.5px;letter-spacing:.12em;color:var(--vio);font-weight:800}
+.dev-title{font-size:17px;font-weight:700;margin:4px 0 2px;cursor:pointer;line-height:1.4}
+.dev-title:hover{color:var(--cyan)}
+.dev-year{color:var(--mut);font-size:12.5px}
+.dev-air{font-size:13.5px;color:var(--ink);margin-top:8px}
+.dev-hint{color:var(--mut);font-size:12.5px;margin-top:10px}
+.dev-row{display:flex;align-items:center;gap:12px;margin-top:10px}
+.dev-pct{font-size:13px;color:var(--amb);font-weight:700;min-width:44px}
+.dev-btn{padding:7px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.dev-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+@media(max-width:640px){.dev{flex-direction:column}.dev-pw{flex:none;width:150px}}
+
 /* works wall */
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:16px 12px}
 @media(max-width:480px){.wall{grid-template-columns:repeat(3,1fr);gap:13px 9px}.wcard{flex-basis:104px}}
@@ -166,6 +186,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--mut);fon
 .tmdb-note{margin-top:14px;text-align:center}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/walk.css">
 </head>
 <body>
 <a id="studio-back-btn" href="../">← STUDIO</a>
@@ -177,6 +198,128 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--mut);fon
   <p class="sub" id="sub"></p>
   <div class="counts" id="counts"></div>
 </header>
+<!-- A-1 Walk-In entrance (River of Eras) + A-4 SAKUGA door — studio-adoption lane F -->
+<section class="walk" id="walk" data-walk data-film-avc="assets/walk-avc.mp4" data-film-vp9="assets/walk-vp9.mp4" data-worker="assets/walk-worker.js" data-mp4box="assets/mp4box.all.min.js" aria-label="Walk-in entrance: River of Eras">
+  <div class="walk-pin">
+    <div class="walk-media">
+      <img class="walk-poster" src="assets/walk-poster.jpg" alt="" fetchpriority="high">
+      <canvas class="walk-canvas" width="960" height="540"></canvas>
+      <div class="walk-shade"></div>
+    </div>
+    <div class="walk-door" data-stop data-img="assets/walk-poster.jpg">
+      <div class="walk-door-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="SAKUGA — geometric letterform artwork">
+<rect x="0" y="0" width="1200" height="440" fill="#0B0E1F"/>
+<g transform="translate(0 50)">
+<rect x="20" y="20" width="150" height="44" fill="#37E0C8"/>
+<rect x="20" y="20" width="44" height="138" fill="#37E0C8"/>
+<rect x="20" y="158" width="150" height="44" fill="#37E0C8"/>
+<rect x="126" y="158" width="44" height="138" fill="#37E0C8"/>
+<rect x="20" y="252" width="150" height="44" fill="#37E0C8"/>
+</g>
+<g transform="translate(172 50)">
+<rect x="24" y="20" width="44" height="320" fill="#FF4D8D"/>
+<rect x="132" y="20" width="44" height="320" fill="#FF4D8D"/>
+<rect x="24" y="20" width="152" height="44" fill="#FF4D8D"/>
+<rect x="24" y="158" width="152" height="44" fill="#FF4D8D"/>
+<circle cx="100" cy="252" r="30" fill="none" stroke="#37E0C8" stroke-width="20"/>
+</g>
+<g transform="translate(344 50)">
+<rect x="20" y="20" width="44" height="320" fill="#F5B83D"/>
+<rect x="88" y="84" width="112" height="42" fill="#F5B83D" transform="rotate(-40 88 105)"/>
+<rect x="88" y="234" width="122" height="42" fill="#F5B83D" transform="rotate(40 88 255)"/>
+</g>
+<g transform="translate(516 50)">
+<rect x="24" y="20" width="44" height="248" fill="#8B7CFF"/>
+<rect x="132" y="20" width="44" height="248" fill="#8B7CFF"/>
+<path d="M 46 268 A 54 54 0 0 0 154 268" fill="none" stroke="#8B7CFF" stroke-width="44"/>
+</g>
+<g transform="translate(688 50)">
+<circle cx="100" cy="180" r="86" fill="none" stroke="#F2EDDF" stroke-width="44"/>
+<rect x="148" y="52" width="72" height="64" fill="#0B0E1F"/>
+<rect x="100" y="158" width="100" height="44" fill="#F2EDDF"/>
+<rect x="156" y="158" width="44" height="118" fill="#F2EDDF"/>
+</g>
+<g transform="translate(860 50)">
+<rect x="24" y="20" width="44" height="320" fill="#37E0C8"/>
+<rect x="132" y="20" width="44" height="320" fill="#37E0C8"/>
+<rect x="24" y="20" width="152" height="44" fill="#37E0C8"/>
+<rect x="24" y="158" width="152" height="44" fill="#37E0C8"/>
+<circle cx="100" cy="252" r="30" fill="none" stroke="#F5B83D" stroke-width="20"/>
+</g>
+<rect x="0" y="416" width="1200" height="3" fill="#F2EDDF" opacity="0.35"/>
+<circle cx="30" cy="398" r="7" fill="#37E0C8"/>
+<circle cx="64" cy="398" r="7" fill="#FF4D8D"/>
+<circle cx="98" cy="398" r="7" fill="#F5B83D"/>
+<circle cx="132" cy="398" r="7" fill="#8B7CFF"/>
+<circle cx="166" cy="398" r="7" fill="#F2EDDF"/>
+<circle cx="200" cy="398" r="7" fill="#37E0C8"/>
+</svg></div>
+      <h2 class="walk-door-title" id="walk-door-title"></h2>
+      <p class="walk-door-read">&#20316;&#30011; &mdash; SAKUGA</p>
+      <p class="walk-door-gloss" id="walk-door-gloss"></p>
+      <p class="walk-door-sig" id="walk-door-sig"></p>
+      <p class="walk-scroll-hint" id="walk-scroll-hint"></p>
+    </div>
+    <article class="walk-cap" data-stop data-era="1960s" data-img="img/w1.jpg">
+      <div class="walk-cap-in">
+        <div class="walk-era"></div>
+        <h3 class="walk-work"></h3>
+        <p class="walk-air"></p>
+      </div>
+    </article>
+    <article class="walk-cap" data-stop data-era="1970s" data-img="img/w11.jpg">
+      <div class="walk-cap-in">
+        <div class="walk-era"></div>
+        <h3 class="walk-work"></h3>
+        <p class="walk-air"></p>
+      </div>
+    </article>
+    <article class="walk-cap" data-stop data-era="1980s" data-img="img/w83.jpg">
+      <div class="walk-cap-in">
+        <div class="walk-era"></div>
+        <h3 class="walk-work"></h3>
+        <p class="walk-air"></p>
+      </div>
+    </article>
+    <article class="walk-cap" data-stop data-era="1990s" data-img="img/w31.jpg">
+      <div class="walk-cap-in">
+        <div class="walk-era"></div>
+        <h3 class="walk-work"></h3>
+        <p class="walk-air"></p>
+      </div>
+    </article>
+    <article class="walk-cap" data-stop data-era="2000s" data-img="img/w95.jpg">
+      <div class="walk-cap-in">
+        <div class="walk-era"></div>
+        <h3 class="walk-work"></h3>
+        <p class="walk-air"></p>
+      </div>
+    </article>
+    <article class="walk-cap" data-stop data-era="2010s" data-img="img/w103.jpg">
+      <div class="walk-cap-in">
+        <div class="walk-era"></div>
+        <h3 class="walk-work"></h3>
+        <p class="walk-air"></p>
+      </div>
+    </article>
+    <article class="walk-cap" data-stop data-era="2020s" data-img="img/w72.jpg">
+      <div class="walk-cap-in">
+        <div class="walk-era"></div>
+        <h3 class="walk-work"></h3>
+        <p class="walk-air"></p>
+      </div>
+    </article>
+    <div class="walk-finale" data-stop>
+      <p id="walk-finale-txt"></p>
+      <button class="walk-cta" id="walk-cta" type="button"></button>
+    </div>
+    <div class="walk-hud">
+      <div class="walk-dots" aria-hidden="true"></div>
+      <button class="walk-skip" id="walk-skip" type="button"></button>
+      <div class="walk-bar"><i></i></div>
+    </div>
+  </div>
+</section>
 
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
 
@@ -199,6 +342,12 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--mut);fon
     <h2 class="sec" id="river-h"></h2>
     <p class="lede" id="river-lede"></p>
     <div id="river"></div>
+  </section>
+
+  <section class="view" id="view-shelf">
+    <h2 class="sec" id="shelf-h"></h2>
+    <p class="lede" id="shelf-lede"></p>
+    <div id="shelf"></div>
   </section>
 
   <section class="view" id="view-works">
@@ -238,7 +387,16 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--mut);fon
   </section>
 </main>
 
-<footer>
+<footer><!-- X-2 footer elevation (footer.design grammar) for ANIME.
+     INSERT: immediately BEFORE the room's existing <footer> content (or as the
+     first child of the existing <footer>). Do not remove or move the existing
+     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">ANIME</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../sound/">SOUND</a><a href="../brain-globe/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+</div>
+<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--line);color:var(--paper)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--mut);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--paper)}</style>
+
   <div id="studio-rpt-foot"></div>
   <p class="tmdb-note" id="tmdb-note"></p>
 </footer>
@@ -258,6 +416,8 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--mut);fon
 <script src="study-data.js"></script>
 <script src="studios-data.js"></script>
 <script src="app.js"></script>
+<script src="assets/walk-ui.js"></script>
+<script src="assets/walk-engine.js"></script>
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>

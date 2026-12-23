@@ -19,6 +19,17 @@ const I18N = {
   counts: { ja: "作品 {w} 本 ／ 主題歌 {s} 曲", en: "{w} works / {s} songs", ko: "작품 {w}편 / 주제가 {s}곡", es: "{w} obras / {s} canciones", fr: "{w} œuvres / {s} chansons", zh: "作品 {w} 部 / 主题曲 {s} 首", zht: "作品 {w} 部 / 主題曲 {s} 首", pt: "{w} obras / {s} canções", de: "{w} Werke / {s} Songs", it: "{w} opere / {s} brani" },
   tabToday: { ja: "今日", en: "Today", ko: "오늘", es: "Hoy", fr: "Aujourd'hui", zh: "今日", zht: "今日", pt: "Hoje", de: "Heute", it: "Oggi" },
   tabRiver: { ja: "時代の川", en: "River of Eras", ko: "시대의 강", es: "Río de eras", fr: "Rivière des ères", zh: "时代之河", zht: "時代之河", pt: "Rio das eras", de: "Fluss der Epochen", it: "Fiume delle ere" },
+  tabShelf: { ja: "年代棚", en: "Era Shelf", ko: "연대 선반", es: "Estante de eras", fr: "Étagère des ères", zh: "年代架", zht: "年代架", pt: "Prateleira de eras", de: "Epochenregal", it: "Scaffale delle ere" },
+  shelfH: { ja: "年代棚 — 触って辿るアニメ史", en: "The Era Shelf — Anime History You Can Touch", ko: "연대 선반 — 만지며 따라가는 애니메이션사", es: "El estante de eras — historia del anime para tocar", fr: "L'étagère des ères — l'histoire de l'anime au toucher", zh: "年代架 — 可以触摸的动画史", zht: "年代架 — 可以觸摸的動畫史", pt: "A prateleira de eras — história do anime para tocar", de: "Das Epochenregal — Anime-Geschichte zum Anfassen", it: "Lo scaffale delle ere — la storia dell'anime da toccare" },
+  shelfLede: { ja: "年代順に作品を棚へ並べた。各時代の代表作は、その時代の技術の姿のまま覆われている。擦ると現像される — セル画を分ける手つき、フィルムの傷を拭う手つきを、指でなぞる小さな疑似体験。", en: "Works shelved in chronological order. Each era's representative work lies covered in the texture of its own technology — rub to develop it: parting cel sheets, wiping scratches off film, a small hands-on echo of the era's craft.", ko: "연대순으로 작품을 선반에 나란히 놓았다. 각 시대의 대표작은 그 시대 기술의 모습 그대로 덮여 있다. 문지르면 현상된다 — 셀화를 가르는 손길, 필름의 흠집을 닦는 손길을 손가락으로 따라가는 작은 체험.", es: "Obras en estantes por orden cronológico. La obra representativa de cada era yace cubierta con la textura de su propia tecnología: frótala para revelarla — separar hojas de celuloide, limpiar los arañazos del film, un pequeño eco táctil del oficio de la época.", fr: "Les œuvres sont rangées par ordre chronologique. L'œuvre représentative de chaque ère est recouverte de la texture de sa propre technologie : frottez pour la révéler — écarter les celluloïds, essuyer les rayures du film, un petit écho tactile du métier de l'époque.", zh: "作品按年代顺序摆上架。每个时代的代表作都覆着那个时代技术本身的质感——擦一擦就能显像：分开赛璐珞片、擦去胶片划痕，用手指重温那个时代的手艺。", zht: "作品按年代順序擺上架。每個時代的代表作都覆著那個時代技術本身的質感——擦一擦就能顯像：分開賽璐珞片、擦去膠片劃痕，用手指重溫那個時代的手藝。", pt: "Obras nas prateleiras em ordem cronológica. A obra representativa de cada era está coberta pela textura da sua própria tecnologia — esfregue para revelar: separar folhas de celuloide, limpar os riscos do filme, um pequeno eco tátil do ofício da época.", de: "Werke in chronologischer Reihenfolge im Regal. Das repräsentative Werk jeder Epoche ist von der Textur seiner eigenen Technik bedeckt — reiben Sie, um es zu entwickeln: Cel-Blätter trennen, Kratzer vom Film wischen, ein kleines taktiles Echo des Handwerks jener Zeit.", it: "Opere sugli scaffali in ordine cronologico. L'opera rappresentativa di ogni era è coperta dalla texture della sua stessa tecnologia: strofinala per rivelarla — separare i fogli di celluloide, pulire i graffi della pellicola, un piccolo eco tattile del mestiere dell'epoca." },
+  shelfRubHint: { ja: "指で擦ると現像されます", en: "Rub with your finger to develop it", ko: "손가락으로 문지르면 현상됩니다", es: "Frota con el dedo para revelar", fr: "Frottez du doigt pour révéler", zh: "用手指擦拭即可显像", zht: "用手指擦拭即可顯像", pt: "Esfregue com o dedo para revelar", de: "Mit dem Finger reiben, um zu entwickeln", it: "Strofina con il dito per rivelare" },
+  shelfReveal: { ja: "現像する", en: "Develop", ko: "현상하기", es: "Revelar", fr: "Révéler", zh: "显像", zht: "顯像", pt: "Revelar", de: "Entwickeln", it: "Rivela" },
+  shelfDone: { ja: "現像完了", en: "Developed", ko: "현상 완료", es: "Revelado", fr: "Révélé", zh: "已显像", zht: "已顯像", pt: "Revelado", de: "Entwickelt", it: "Rivelato" },
+  rubFilm: { ja: "フィルムの傷", en: "Film scratches", ko: "필름의 흠집", es: "Arañazos del film", fr: "Rayures du film", zh: "胶片划痕", zht: "膠片劃痕", pt: "Riscos do filme", de: "Filmkratzer", it: "Graffi della pellicola" },
+  rubCel: { ja: "セル画の重なり", en: "Stacked cel sheets", ko: "겹친 셀화", es: "Hojas de celuloide apiladas", fr: "Celluloïds empilés", zh: "叠放的赛璐珞片", zht: "疊放的賽璐珞片", pt: "Folhas de celuloide empilhadas", de: "Übereinanderliegende Cel-Blätter", it: "Fogli di celluloide sovrapposti" },
+  rubPix: { ja: "デジタル彩色の画素", en: "Digital paint pixels", ko: "디지털 채색의 픽셀", es: "Píxeles de pintura digital", fr: "Pixels de peinture numérique", zh: "数字上色的像素", zht: "數位上色的像素", pt: "Pixels de pintura digital", de: "Pixel digitaler Kolorierung", it: "Pixel di pittura digitale" },
+  rubGrad: { ja: "デジタル作画のグラデーション", en: "Digital drawing gradients", ko: "디지털 작화의 그라데이션", es: "Degradados del dibujo digital", fr: "Dégradés du dessin numérique", zh: "数字作画的渐变", zht: "數位作畫的漸變", pt: "Degradês do desenho digital", de: "Verläufe der digitalen Zeichnung", it: "Sfumature del disegno digitale" },
+  rubStream: { ja: "配信の圧縮ノイズ", en: "Streaming compression noise", ko: "스트리밍 압축 노이즈", es: "Ruido de compresión del streaming", fr: "Bruit de compression du streaming", zh: "流媒体压缩噪点", zht: "串流壓縮噪點", pt: "Ruído de compressão do streaming", de: "Kompressionsrauschen des Streamings", it: "Rumore di compressione dello streaming" },
   tabWorks: { ja: "作品", en: "Works", ko: "작품", es: "Obras", fr: "Œuvres", zh: "作品", zht: "作品", pt: "Obras", de: "Werke", it: "Opere" },
   tabSongs: { ja: "主題歌", en: "Songs", ko: "주제가", es: "Canciones", fr: "Chansons", zh: "主题曲", zht: "主題曲", pt: "Canções", de: "Songs", it: "Brani" },
   tabLineage: { ja: "系譜", en: "Lineage", ko: "계보", es: "Linaje", fr: "Lignée", zh: "谱系", zht: "譜系", pt: "Linhagem", de: "Genealogie", it: "Genealogia" },
@@ -136,11 +147,11 @@ function render() {
   if (LANG !== "ja") $("#sig").textContent = T("sig");
   $("#sub").textContent = T("sub");
   $("#counts").textContent = T("counts").replace("{w}", W.length).replace("{s}", S.length);
-  const tabs = [["today", "tabToday"], ["river", "tabRiver"], ["works", "tabWorks"], ["songs", "tabSongs"], ["lineage", "tabLineage"], ["studios", "tabStudios"], ["lenses", "tabLenses"]];
+  const tabs = [["today", "tabToday"], ["river", "tabRiver"], ["shelf", "tabShelf"], ["works", "tabWorks"], ["songs", "tabSongs"], ["lineage", "tabLineage"], ["studios", "tabStudios"], ["lenses", "tabLenses"]];
   $("#tabs").innerHTML = tabs.map(([k, lk]) => `<button data-tab="${k}" class="${curTab === k ? "on" : ""}">${esc(T(lk))}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); });
   document.querySelectorAll("section.view").forEach(v => v.classList.toggle("on", v.id === "view-" + curTab));
-  renderHome(); renderToday(); renderRiver(); renderWorks(); renderSongs(); renderLineage(); renderStudios(); renderLenses();
+  renderHome(); renderToday(); renderRiver(); renderShelf(); renderWorks(); renderSongs(); renderLineage(); renderStudios(); renderLenses();
   $("#studio-rpt-foot").innerHTML = `<a href="https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform?usp=pp_url&entry.1596403552=${encodeURIComponent("anime | page | ANIME — アニメ図鑑")}" target="_blank" rel="noopener">${esc(T("report"))}</a>`;
   $("#tmdb-note").textContent = T("tmdb");
 }
@@ -192,6 +203,122 @@ function renderRiver() {
     return `<div class="era"><div class="era-hd"><span class="yr">${e.replace("s", "")}s</span><span class="air">${esc(era ? LT(era.air) : "")}</span></div><div class="river-row">${items.map(wcard).join("")}</div></div>`;
   }).join("");
   bindCards($("#river"));
+}
+
+/* ---- NA-1 (2026-12-22): the Era Shelf ----
+   ORREL grammar (Lisa's camera shelf) moved to anime history: works are
+   shelved in chronological order (year + title + one line each), and one
+   work per era lies under a cover painted in that era's own technology —
+   film scratches, stacked cel sheets, digital paint pixels, gradients,
+   streaming noise. Rubbing the cover develops it: the input (friction)
+   matches the era's craft (parting cels, wiping film). Covers are drawn
+   in code on canvas; no image assets. Developed state survives re-renders
+   (language switches) via devDone. */
+const devDone = {};
+function rubKeyFor(era) { return era === "1960s" ? "rubFilm" : era === "2000s" ? "rubPix" : era === "2010s" ? "rubGrad" : era === "2020s" ? "rubStream" : "rubCel"; }
+function texKind(era) { return era === "1960s" ? "film" : era === "2000s" ? "pix" : era === "2010s" ? "grad" : era === "2020s" ? "stream" : "cel"; }
+function oneLine(w) {
+  let s = workView(w) || workOverview(w) || "";
+  let cut = s.length;
+  const i1 = s.indexOf("。"); if (i1 >= 0) cut = Math.min(cut, i1 + 1);
+  const i2 = s.indexOf(". "); if (i2 >= 0) cut = Math.min(cut, i2 + 1);
+  s = s.slice(0, cut);
+  return s.length > 68 ? s.slice(0, 68) + "…" : s;
+}
+function renderShelf() {
+  $("#shelf-h").textContent = T("shelfH");
+  $("#shelf-lede").textContent = T("shelfLede");
+  $("#shelf").innerHTML = ERAS.map(e => {
+    const items = W.filter(w => w.era === e).sort((a, b) => a.year - b.year);
+    if (!items.length) return "";
+    const era = (ST.eras || []).find(x => x.key === e);
+    const rep = items[0];
+    const done = !!devDone[e];
+    return `<div class="era"><div class="era-hd"><span class="yr">${e.replace("s", "")}s</span><span class="air">${esc(era ? LT(era.air) : "")}</span></div>`
+      + `<div class="dev"><div class="dev-pw"><img src="${esc(rep.img)}" alt="">${done ? "" : `<canvas class="dev-cv" data-era="${e}" width="336" height="504"></canvas>`}</div>`
+      + `<div class="dev-tx"><div class="dev-tech">${esc(T(rubKeyFor(e)))}</div>`
+      + `<div class="dev-title" data-wid="${rep.id}">${esc(workTitle(rep))}</div><div class="dev-year">${rep.year}</div>`
+      + `<p class="dev-air">${esc(workView(rep))}</p>`
+      + (done
+        ? `<div class="dev-row"><span class="dev-pct">${esc(T("shelfDone"))}</span></div>`
+        : `<p class="dev-hint">${esc(T("shelfRubHint"))}</p><div class="dev-row"><span class="dev-pct" data-pct="${e}">0%</span><button type="button" class="dev-btn" data-dev="${e}">${esc(T("shelfReveal"))}</button></div>`)
+      + `</div></div>`
+      + `<div class="river-row">${items.map(w => `<button class="wcard" data-wid="${w.id}"><span class="pw"><img loading="lazy" src="${esc(w.img)}" alt=""></span><span class="wt">${esc(workTitle(w))}</span><span class="wy">${w.year}</span><span class="sl">${esc(oneLine(w))}</span></button>`).join("")}</div></div>`;
+  }).join("");
+  bindCards($("#shelf"));
+  $("#shelf").querySelectorAll(".dev-title").forEach(el => el.onclick = () => openWork(el.dataset.wid));
+  $("#shelf").querySelectorAll("[data-dev]").forEach(b => b.onclick = () => finishDev(b.dataset.dev, true));
+  $("#shelf").querySelectorAll("canvas.dev-cv").forEach(cv => { paintCover(cv, texKind(cv.dataset.era)); bindRub(cv); });
+}
+function paintCover(cv, kind) {
+  const ctx = cv.getContext("2d"), w = cv.width, h = cv.height;
+  let seed = 1234567;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  if (kind === "film") {
+    ctx.fillStyle = "#43434b"; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2400; i++) { const g = rnd() > .5 ? 255 : 0; ctx.fillStyle = `rgba(${g},${g},${g},${(rnd() * .14).toFixed(2)})`; ctx.fillRect(rnd() * w, rnd() * h, 1.6, 1.6); }
+    for (let i = 0; i < 26; i++) { const x = rnd() * w; ctx.strokeStyle = `rgba(230,230,220,${(0.10 + rnd() * 0.22).toFixed(2)})`; ctx.lineWidth = rnd() < .85 ? 1 : 2; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + (rnd() * 8 - 4), h); ctx.stroke(); }
+    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.fillRect(0, 0, 14, h); ctx.fillRect(w - 14, 0, 14, h);
+  } else if (kind === "cel") {
+    ctx.fillStyle = "#4a4438"; ctx.fillRect(0, 0, w, h);
+    const cols = ["rgba(140,190,255,.20)", "rgba(255,170,200,.16)", "rgba(170,255,210,.14)", "rgba(255,230,160,.15)"];
+    for (let i = 0; i < 4; i++) { ctx.strokeStyle = cols[i]; ctx.lineWidth = 3; const ox = rnd() * 36 - 18, oy = rnd() * 36 - 18; ctx.strokeRect(26 + ox, 26 + oy, w - 52, h - 52); }
+    for (let i = 0; i < 130; i++) { ctx.fillStyle = `rgba(20,18,12,${(rnd() * .16).toFixed(2)})`; ctx.beginPath(); ctx.arc(rnd() * w, rnd() * h, rnd() * 22 + 4, 0, 7); ctx.fill(); }
+    ctx.strokeStyle = "rgba(240,240,230,.5)"; ctx.lineWidth = 2;
+    [[30, 30], [w - 30, 30], [30, h - 30], [w - 30, h - 30]].forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(x - 9, y); ctx.lineTo(x + 9, y); ctx.moveTo(x, y - 9); ctx.lineTo(x, y + 9); ctx.stroke(); });
+  } else if (kind === "pix") {
+    const gx = 14, gy = 21, cw = w / gx, ch = h / gy;
+    for (let y = 0; y < gy; y++) for (let x = 0; x < gx; x++) { const v = 40 + rnd() * 70; ctx.fillStyle = `rgb(${v | 0},${(v + 14) | 0},${(v + 34) | 0})`; ctx.fillRect(x * cw, y * ch, cw + 1, ch + 1); }
+  } else if (kind === "grad") {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#5a4a9e"); g.addColorStop(.5, "#2b3a7a"); g.addColorStop(1, "#0f5e6e");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9; i++) { const x = rnd() * w, y = rnd() * h; const rg = ctx.createRadialGradient(x, y, 4, x, y, 60 + rnd() * 90); rg.addColorStop(0, "rgba(255,255,255,.13)"); rg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = rg; ctx.fillRect(0, 0, w, h); }
+  } else {
+    ctx.fillStyle = "#23242e"; ctx.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 18) { if (rnd() < .5) { ctx.fillStyle = `rgba(255,77,141,${(rnd() * .28).toFixed(2)})`; ctx.fillRect(rnd() * 30 - 15, y, w, 5 + rnd() * 8); ctx.fillStyle = `rgba(55,224,200,${(rnd() * .28).toFixed(2)})`; ctx.fillRect(rnd() * 30 - 15, y + 6, w, 4 + rnd() * 6); } }
+    for (let i = 0; i < 380; i++) { const v = (120 + rnd() * 120) | 0; ctx.fillStyle = `rgba(${v},${v},${v + 20},${(rnd() * .2).toFixed(2)})`; ctx.fillRect(rnd() * w, rnd() * h, 8, 8); }
+  }
+}
+function bindRub(cv) {
+  const ctx = cv.getContext("2d"), era = cv.dataset.era;
+  let down = false, last = null, tick = 0;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
+  const erase = p => {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.strokeStyle = "rgba(0,0,0,1)"; /* paintCover leaves a translucent strokeStyle behind — erase must be fully opaque */
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 54;
+    ctx.beginPath();
+    if (last) { ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); } else { ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + .1, p.y + .1); }
+    ctx.stroke(); last = p;
+  };
+  const frac = () => {
+    const t = document.createElement("canvas"); t.width = 28; t.height = 42;
+    const tc = t.getContext("2d"); tc.drawImage(cv, 0, 0, 28, 42);
+    const d = tc.getImageData(0, 0, 28, 42).data;
+    let clear = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 110) clear++;
+    return clear / (28 * 42);
+  };
+  const upd = () => {
+    const f = frac();
+    const el = document.querySelector(`[data-pct="${era}"]`);
+    if (el) el.textContent = Math.round(f * 100) + "%";
+    if (f >= 0.55) finishDev(era, false);
+  };
+  cv.addEventListener("pointerdown", e => { down = true; last = null; try { cv.setPointerCapture(e.pointerId); } catch (_) {} erase(pos(e)); upd(); });
+  cv.addEventListener("pointermove", e => { if (!down) return; erase(pos(e)); if (++tick % 3 === 0) upd(); });
+  ["pointerup", "pointercancel"].forEach(ev => cv.addEventListener(ev, () => { down = false; last = null; upd(); }));
+}
+function finishDev(era, instant) {
+  if (devDone[era]) return;
+  devDone[era] = true;
+  const cv = document.querySelector(`canvas.dev-cv[data-era="${era}"]`);
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (cv && !instant && !reduced) {
+    cv.style.transition = "opacity .5s";
+    cv.style.opacity = "0";
+    setTimeout(() => renderShelf(), 520);
+  } else renderShelf();
 }
 
 function renderWorks() {
