@@ -1047,8 +1047,8 @@
     "use strict";
     /* ================= DATA ================= */
     var LANG = "ja";
-    function L(o){ return o[LANG] || o.en || o.ja; }
-    function LA(o){ return o[LANG] || o.en || o.ja; }
+    function L(o){ if(o && o.names) return o.names[LANG] || o.names.en || o.names.ja; return o[LANG] || o.en || o.ja; }
+    function LA(o){ if(o && o.names) return o.names[LANG] || o.names.en || o.names.ja; return o[LANG] || o.en || o.ja; }
     /* i18n leak fix 2026-12-19: XING (extended library) content strings are
        Japanese-only in the data; xtr.js carries their translations keyed by
        the Japanese string. XS() resolves a content string for the UI

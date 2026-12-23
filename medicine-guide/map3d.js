@@ -356,6 +356,21 @@
           throw new Error("full config: " + m1 + " | low-power config: " + m2);
         }
       }
+      cv.addEventListener("webglcontextlost", function(e){
+        e.preventDefault();
+        GL.ok = false; GL.lost = true;
+        console.warn("[map3d] WebGL context lost — will restore on 'webglcontextrestored'");
+      }, false);
+      cv.addEventListener("webglcontextrestored", function(){
+        GL.lost = false;
+        resetGL();
+        if (initGL()){
+          document.querySelectorAll("[data-m3-gl-fallback]").forEach(function(f){ f.style.display = "none"; });
+          nodes.forEach(function(n){ n.drawn = false; });
+          if (typeof WK !== "undefined" && WK.invalidateViews) WK.invalidateViews();
+          kick();
+        }
+      }, false);
       stage = "renderer-config";
       GL.renderer.outputEncoding = THREE.sRGBEncoding;
       GL.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1201,7 +1216,13 @@
        zoom 0 = walk, 1 = overview; LOD = instanced ball-and-stick for
        every molecule, full views only near the focus. */
     zoom: 0, zoomTarget: 0, ovC: null, ovR: 60, ovClean: false, ovClassOn: false, ovStatic: false, zoomT: 0,
-    lodBuilt: false, lodItems: [], lodHidden: {}, labelsDirty: true, labelSig: ""
+    lodBuilt: false, lodItems: [], lodHidden: {}, labelsDirty: true, labelSig: "",
+    /* free camera (user orbit / pan / dolly) + camera flights + selection.
+       camMode: "rail" (walk path) | "ov" (overview framing) | "free".
+       WK.fly is a camera tween between modes; WK.zoom is derived from
+       the camera distance outside rail mode (see walkFrameInner). */
+    camMode: "rail", free: null, freeT: 0, fly: null, sel: -1, lookCur: null, hl: null,
+    lodMeshes: null, lodByUuid: null, frameErr: 0, _labZoom: -1, _labAt: 0
   };
   var WK_NEAR = 6;
   var WK_DIST = 4.7;
@@ -1228,6 +1249,23 @@
     addLights(scene);
     WK.scene = scene;
     WK.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 3000);
+    WK.lookCur = WK.pos.length ? WK.pos[0].clone() : new THREE.Vector3();
+    /* selection highlight: a soft ring sprite that stays readable at
+       any distance (shown for WK.sel, the stage-1 selected molecule) */
+    var hcv = document.createElement("canvas");
+    hcv.width = hcv.height = 128;
+    var hg = hcv.getContext("2d");
+    hg.strokeStyle = "rgba(127,227,203,0.95)"; hg.lineWidth = 7;
+    hg.beginPath(); hg.arc(64, 64, 50, 0, Math.PI * 2); hg.stroke();
+    hg.strokeStyle = "rgba(255,255,255,0.85)"; hg.lineWidth = 2.5;
+    hg.beginPath(); hg.arc(64, 64, 57, 0, Math.PI * 2); hg.stroke();
+    WK.hl = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(hcv), transparent: true, depthTest: false, depthWrite: false
+    }));
+    WK.hl.renderOrder = 999;
+    WK.hl.visible = false;
+    WK.hl.scale.set(3.1, 3.1, 1);
+    scene.add(WK.hl);
     /* overview framing: centroid + bounding radius of the layout
        (positions themselves are the existing layout data, unchanged) */
     var cen = new THREE.Vector3();
@@ -1348,7 +1386,7 @@
       var loc = molLocal(item), P = loc.P, s = loc.s;
       item.atoms.forEach(function(a, i){
         var arr = perEl[a.e] || (perEl[a.e] = []);
-        arr.push({ rec: rec, off: P[i], rad: elemOf(a.e).r * s });
+        arr.push({ rec: rec, k: k, off: P[i], rad: elemOf(a.e).r * s });
       });
       item.bonds.forEach(function(b){
         var pa = P[b[0]], pb = P[b[1]], ord = b[2] || 1;
@@ -1360,7 +1398,7 @@
         var q = new THREE.Quaternion().setFromUnitVectors(UP, dir);
         offs.forEach(function(off){
           var mid = new THREE.Vector3().addVectors(pa, pb).multiplyScalar(0.5).addScaledVector(perp, off);
-          bondList.push({ rec: rec, mid: mid, q: q, len: len, rad: brad });
+          bondList.push({ rec: rec, k: k, mid: mid, q: q, len: len, rad: brad });
         });
       });
     });
@@ -1385,6 +1423,9 @@
       });
       mesh.instanceMatrix.needsUpdate = true;
       WK.scene.add(mesh);
+      var aRec = { mesh: mesh, itemOf: list.map(function(en){ return en.k; }) };
+      (WK.lodMeshes || (WK.lodMeshes = [])).push(aRec);
+      (WK.lodByUuid || (WK.lodByUuid = {}))[mesh.uuid] = aRec;
     });
     var cylGeo = new THREE.CylinderGeometry(1, 1, 1, 5, 1, true);
     var stickMat = new THREE.MeshStandardMaterial({
@@ -1401,6 +1442,9 @@
     });
     bmesh.instanceMatrix.needsUpdate = true;
     WK.scene.add(bmesh);
+    var bRec = { mesh: bmesh, itemOf: bondList.map(function(en){ return en.k; }) };
+    (WK.lodMeshes || (WK.lodMeshes = [])).push(bRec);
+    (WK.lodByUuid || (WK.lodByUuid = {}))[bmesh.uuid] = bRec;
     WK.lodAtoms = 0; WK.lodBonds = bondList.length;
     WK.lodItems.forEach(function(r){ WK.lodAtoms += r.atoms.length; });
     buildOvAnchors();
@@ -1430,6 +1474,7 @@
       setDev(v, 1);
       v.group.position.copy(WK.pos[k]);
       WK.scene.add(v.group);
+      v.group.userData.m3idx = k;
       WK.views[k] = v;
     }
     var winKey = lo + ":" + hi;
@@ -1442,25 +1487,28 @@
   }
   function smoother(x){ return x * x * x * (x * (x * 6 - 15) + 10); }
   var _lk = null, _dv = null;
-  var _wp = null, _op = null, _lt = null, OV_DIR = null;
-  function walkFrame(now){
+  var _wp = null, _op = null, _lt = null, _lt2 = null, _pr = null, _pu = null;
+  var OV_DIR = new THREE.Vector3(0.38, 0.30, 1).normalize();
+  function walkFrameInner(now){
     if (state.mode !== "walk" || !WK.built) return;
     if (detailState.open) return;
     var N = WK.items.length;
     if (!N) return;
-    WK.cur += (WK.target - WK.cur) * (REDUCED ? 1 : 0.16);
-    if (Math.abs(WK.target - WK.cur) < 0.0005) WK.cur = WK.target;
-    var c = WK.cur;
-    /* continuous zoom between the walk camera and the overview camera —
-       one scene, one camera; 全体図 is this same space pulled back.
-       Time-based easing so the transition takes ~1.2s of wall time at
-       any frame rate (a per-frame factor would crawl on slow devices). */
-    if (WK.zoom !== WK.zoomTarget){
-      var dt = WK.zoomT ? Math.min(0.2, Math.max(0.001, (now - WK.zoomT) / 1000)) : 0.016;
-      var zf = REDUCED ? 1 : 1 - Math.exp(-dt / 0.30);
-      WK.zoom += (WK.zoomTarget - WK.zoom) * zf;
-      if (Math.abs(WK.zoomTarget - WK.zoom) < 0.002) WK.zoom = WK.zoomTarget;
+    if (WK.camMode === "rail"){
+      WK.cur += (WK.target - WK.cur) * (REDUCED ? 1 : 0.16);
+      if (Math.abs(WK.target - WK.cur) < 0.0005) WK.cur = WK.target;
     }
+    var c = WK.cur;
+    /* Camera modes: "rail" (the walk path), "ov" (全体図 = this same
+       space pulled back) and "free" (the user's own orbit / pan /
+       dolly). WK.fly tweens the camera between modes. Outside rail
+       mode WK.zoom is DERIVED from the camera's distance to the
+       layout centre, so the LOD window, label fade and DPR cap all
+       follow the actual camera wherever the user takes it. */
+    if (WK.fly){ stepFly(now); WK.zoom = derivedZoom(); }
+    else if (WK.camMode === "free"){ stepFree(now); WK.zoom = derivedZoom(); }
+    else if (WK.camMode === "ov"){ WK.zoom = 1; WK.zoomTarget = 1; }
+    else { WK.zoom = 0; WK.zoomTarget = 0; }
     WK.zoomT = now;
     var ovOn = WK.zoom > 0.45;
     if (ovOn !== WK.ovClassOn){
@@ -1509,24 +1557,36 @@
         var sizeChanged = walkCanvas.width !== wpx || walkCanvas.height !== hpx;
         if (sizeChanged){ walkCanvas.width = wpx; walkCanvas.height = hpx; }
         WK.camera.aspect = wpx / hpx;
-        var wf = Math.exp(-Math.pow(c - Math.round(c), 2) / 0.22);
-        var dist = WK_DIST / Math.min(1, wpx / hpx) * (1 - 0.13 * wf);
-        if (!_wp){ _wp = new THREE.Vector3(); _op = new THREE.Vector3(); _lt = new THREE.Vector3(); OV_DIR = new THREE.Vector3(0.38, 0.30, 1).normalize(); }
-        _wp.copy(_lk).addScaledVector(_dv, dist);
-        /* overview camera: pull straight back until the whole
-           constellation (bounding sphere) fits the frame */
-        var t2 = Math.tan(THREE.MathUtils.degToRad(WK.camera.fov / 2));
-        var ovD = WK.ovR / (t2 * Math.min(1, wpx / hpx)) * 1.05;
-        _op.copy(WK.ovC).addScaledVector(OV_DIR, ovD);
-        var zz = smoother(Math.max(0, Math.min(1, WK.zoom)));
-        WK.camera.position.copy(_wp).lerp(_op, zz);
-        _lt.copy(_lk).lerp(WK.ovC, zz);
-        WK.camera.lookAt(_lt);
+        if (!WK.fly && WK.camMode !== "free"){
+          var wf = Math.exp(-Math.pow(c - Math.round(c), 2) / 0.22);
+          var dist = WK_DIST / Math.min(1, wpx / hpx) * (1 - 0.13 * wf);
+          if (!_wp){ _wp = new THREE.Vector3(); _op = new THREE.Vector3(); _lt = new THREE.Vector3(); }
+          _wp.copy(_lk).addScaledVector(_dv, dist);
+          /* overview camera: pull straight back until the whole
+             constellation (bounding sphere) fits the frame */
+          var t2 = Math.tan(THREE.MathUtils.degToRad(WK.camera.fov / 2));
+          var ovD = WK.ovR / (t2 * Math.min(1, wpx / hpx)) * 1.05;
+          _op.copy(WK.ovC).addScaledVector(OV_DIR, ovD);
+          var zz = smoother(Math.max(0, Math.min(1, WK.zoom)));
+          WK.camera.position.copy(_wp).lerp(_op, zz);
+          _lt.copy(_lk).lerp(WK.ovC, zz);
+          WK.camera.lookAt(_lt);
+          if (WK.lookCur) WK.lookCur.copy(_lt);
+        }
         WK.camera.updateProjectionMatrix();
+        if (WK.hl){
+          if (WK.sel >= 0 && WK.pos[WK.sel]){
+            WK.hl.visible = true;
+            WK.hl.position.copy(WK.pos[WK.sel]);
+            var hps = 3.1 * (1 + 0.07 * Math.sin(now / 300));
+            WK.hl.scale.set(hps, hps, 1);
+          } else WK.hl.visible = false;
+        }
         /* settled overview = a static scene (LOD instances do not
            breathe/rotate, camera parked): skip the GL redraw until the
            next interaction (kick clears ovStatic) or a size change */
-        var settledOv = WK.zoom === 1 && WK.zoomTarget === 1 && WK.cur === WK.target && !WK.dragging;
+        var settledOv = (WK.camMode === "ov" && WK.cur === WK.target && !WK.dragging) ||
+          (WK.camMode === "free" && !WK.dragging && !WK.fly && WK.zoom > 0.55 && freeCalm());
         if (!(settledOv && WK.ovStatic && !sizeChanged)){
           GL.renderer.setSize(wpx, hpx, false);
           GL.renderer.render(WK.scene, WK.camera);
@@ -1543,8 +1603,129 @@
     if (fi !== WK.focus){
       WK.focus = fi;
       updateFocusLabel();
-      if (now - WK.lastBlip > 110){ WK.lastBlip = now; blip(392, 587); }
+      if (WK.camMode === "rail" && now - WK.lastBlip > 110){ WK.lastBlip = now; blip(392, 587); }
     }
+  }
+  /* Defence: a frame error must never leave the canvas gone or the
+     UI stuck mid-transition. Errors are logged; repeated errors fall
+     back to the plain rail walk state (canvas untouched, sub reset). */
+  function walkFrame(now){
+    try { walkFrameInner(now); }
+    catch (e) {
+      console.warn("[map3d] walk frame error (recovered)", e);
+      WK.frameErr = (WK.frameErr || 0) + 1;
+      if (WK.frameErr >= 2){
+        WK.frameErr = 0;
+        WK.fly = null;
+        WK.camMode = "rail";
+        WK.zoom = 0; WK.zoomTarget = 0;
+        if (state.sub !== "walk"){ state.sub = "walk"; syncSubAria(); }
+        kick();
+      }
+    }
+  }
+  function derivedZoom(){
+    if (!WK.camera || !WK.ovC) return WK.zoom;
+    var t2 = Math.tan(THREE.MathUtils.degToRad(WK.camera.fov / 2));
+    var ovD = WK.ovR / (t2 * Math.min(1, WK.camera.aspect || 1)) * 1.05;
+    var d = WK.camera.position.distanceTo(WK.ovC);
+    return Math.max(0, Math.min(1, (d - 6.5) / Math.max(1, ovD - 6.5)));
+  }
+  function ovCamPos(){
+    var aspect = (walkCanvas.clientHeight > 0) ? walkCanvas.clientWidth / walkCanvas.clientHeight : 1;
+    var t2 = Math.tan(THREE.MathUtils.degToRad(WK.camera.fov / 2));
+    var ovD = WK.ovR / (t2 * Math.min(1, aspect)) * 1.05;
+    return WK.ovC.clone().addScaledVector(OV_DIR, ovD);
+  }
+  function railCamFor(idx){
+    var aspect = (walkCanvas.clientHeight > 0) ? walkCanvas.clientWidth / walkCanvas.clientHeight : 1;
+    var dist = WK_DIST / Math.min(1, aspect) * (1 - 0.13);
+    var look = WK.pos[idx].clone();
+    return { pos: look.clone().addScaledVector(wkDir(idx), dist), look: look };
+  }
+  function nearestItem(p){
+    var best = -1, bd = Infinity;
+    for (var k = 0; k < WK.items.length; k++){
+      var d = WK.pos[k].distanceToSquared(p);
+      if (d < bd){ bd = d; best = k; }
+    }
+    return best;
+  }
+  /* ---------- free camera: orbit / pan / dolly with inertia ---------- */
+  function enterFree(srcTag){
+    if (WK.camMode === "free" || !WK.camera) return;
+    WK.freeSrc = srcTag || "?";
+    var tgt = WK.lookCur ? WK.lookCur.clone()
+      : (WK.pos[Math.max(0, WK.focus)] || WK.ovC || new THREE.Vector3()).clone();
+    var off = WK.camera.position.clone().sub(tgt);
+    var rad = Math.max(1.7, off.length());
+    WK.free = {
+      tgt: tgt, rad: rad,
+      th: Math.atan2(off.x, off.z),
+      ph: Math.acos(Math.max(-1, Math.min(1, off.y / rad))),
+      vth: 0, vph: 0, vrad: 0, panv: new THREE.Vector3()
+    };
+    WK.fly = null;
+    WK.camMode = "free";
+    WK.freeT = 0;
+  }
+  function clampFree(){
+    var F = WK.free; if (!F) return;
+    F.ph = Math.max(0.1, Math.min(Math.PI - 0.1, F.ph));
+    F.rad = Math.max(1.7, Math.min(Math.max(120, WK.ovR * 9), F.rad));
+    var m = WK.ovR + 26;
+    F.tgt.x = Math.max(WK.ovC.x - m, Math.min(WK.ovC.x + m, F.tgt.x));
+    F.tgt.y = Math.max(WK.ovC.y - m, Math.min(WK.ovC.y + m, F.tgt.y));
+    F.tgt.z = Math.max(WK.ovC.z - m, Math.min(WK.ovC.z + m, F.tgt.z));
+  }
+  function freeCalm(){
+    var F = WK.free; if (!F) return true;
+    return Math.abs(F.vth) < 0.02 && Math.abs(F.vph) < 0.02 && Math.abs(F.vrad) < 0.02 && F.panv.lengthSq() < 0.004;
+  }
+  function stepFree(now){
+    var F = WK.free; if (!F || !WK.camera) return;
+    var dt = WK.freeT ? Math.min(0.05, (now - WK.freeT) / 1000) : 0.016;
+    WK.freeT = now;
+    if (!WK.dragging){
+      var damp = Math.exp(-dt * 3.2);
+      F.vth *= damp; F.vph *= damp; F.vrad *= damp; F.panv.multiplyScalar(damp);
+      F.th += F.vth * dt;
+      F.ph += F.vph * dt;
+      F.rad *= Math.exp(F.vrad * dt);
+      F.tgt.addScaledVector(F.panv, dt);
+    }
+    clampFree();
+    var sp = Math.sin(F.ph);
+    WK.camera.position.set(
+      F.tgt.x + F.rad * sp * Math.sin(F.th),
+      F.tgt.y + F.rad * Math.cos(F.ph),
+      F.tgt.z + F.rad * sp * Math.cos(F.th));
+    WK.camera.lookAt(F.tgt);
+    if (WK.lookCur) WK.lookCur.copy(F.tgt);
+    var ni = nearestItem(F.tgt);
+    if (ni >= 0 && ni !== WK.target){ WK.target = ni; WK.cur = ni; }
+  }
+  /* ---------- camera flights (mode transitions + stage-1 approach) ---------- */
+  function flyTo(toPos, toLook, dur, onDone){
+    if (!WK.camera){ if (onDone) onDone(); return; }
+    WK.fly = {
+      t0: performance.now(), dur: Math.max(200, dur || 1100),
+      fp: WK.camera.position.clone(), tp: toPos.clone(),
+      fl: WK.lookCur ? WK.lookCur.clone() : toLook.clone(), tl: toLook.clone(),
+      onDone: onDone || null
+    };
+    kick();
+  }
+  function stepFly(now){
+    var F = WK.fly; if (!F) return;
+    var p = Math.max(0, Math.min(1, (now - F.t0) / F.dur));
+    var e = smoother(p);
+    WK.camera.position.lerpVectors(F.fp, F.tp, e);
+    if (!_lt2) _lt2 = new THREE.Vector3();
+    _lt2.lerpVectors(F.fl, F.tl, e);
+    WK.camera.lookAt(_lt2);
+    if (WK.lookCur) WK.lookCur.copy(_lt2);
+    if (p >= 1){ WK.fly = null; if (F.onDone) F.onDone(); }
   }
   function updateFocusLabel(){
     var k = WK.focus;
@@ -1573,6 +1754,10 @@
     if (state.lastKey && WK.idxOf[state.lastKey] != null) startIdx = WK.idxOf[state.lastKey];
     WK.cur = startIdx; WK.target = startIdx;
     WK.focus = WK.items.length ? startIdx : -1;
+    WK.fly = null;
+    WK.camMode = (state.sub === "chart") ? "ov" : "rail";
+    WK.zoom = (state.sub === "chart") ? 1 : 0; WK.zoomTarget = WK.zoom;
+    WK.sel = WK.items.length ? startIdx : -1;
     updateFocusLabel();
     if (!WK.interacted) hintEl.classList.remove("gone");
     walkFrame(performance.now());
@@ -1581,25 +1766,52 @@
   function markInteracted(){
     if (!WK.interacted){ WK.interacted = true; hintEl.classList.add("gone"); }
   }
-  var wdrag = { id: null, lastX: 0, lastY: 0, sx: 0, sy: 0, t0: 0, vel: 0, moved: 0 };
-  /* pinch (two pointers) drives the walk<->overview zoom directly;
-     on release the zoom snaps to the nearer end state */
+  var wdrag = { id: null, lastX: 0, lastY: 0, sx: 0, sy: 0, t0: 0, moved: 0, pan: false };
+  /* Free camera gestures (the user's own navigation of the space):
+       one finger / mouse drag  = orbit (look around)
+       pinch / wheel in free    = dolly (move forward / back)
+       two-finger drag          = pan (slide sideways)
+       right-drag / Shift+drag  = pan
+     A short tap is selection, never navigation: stage 1 selects and
+     flies to the molecule, stage 2 (tapping it again once arrived)
+     opens its detail. Dragging never changes the selection. */
   var ptrs = {}, pinch = null;
-  function snapZoom(){
-    if (WK.zoom >= 0.5) setSub("chart");
-    else setSub("walk");
+  function panBy(dx, dy){
+    enterFree("pan");
+    if (!WK.free || !WK.camera) return;
+    var F = WK.free;
+    var s = F.rad * 0.0016;
+    if (!_pr){ _pr = new THREE.Vector3(); _pu = new THREE.Vector3(); }
+    _pr.setFromMatrixColumn(WK.camera.matrix, 0);
+    _pu.setFromMatrixColumn(WK.camera.matrix, 1);
+    F.tgt.addScaledVector(_pr, -dx * s).addScaledVector(_pu, dy * s);
+    F.panv.set(0, 0, 0);
+    clampFree();
+  }
+  function rotateBy(dx, dy){
+    enterFree("rotate");
+    if (!WK.free) return;
+    var F = WK.free;
+    F.th += -dx * 0.0052;
+    F.ph += -dy * 0.0052;
+    F.ph = Math.max(0.1, Math.min(Math.PI - 0.1, F.ph));
+    F.vth = -dx * 0.30; F.vph = -dy * 0.30;
   }
   vp.addEventListener("pointerdown", function(ev){
     ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
     var ids = Object.keys(ptrs);
+    /* a flight is cancelled only when the gesture becomes a drag /
+       pinch (rotateBy / panBy / pinch call enterFree) — a plain tap
+       during a flight must not tear the camera loose */
     if (ids.length === 2){
       var a = ptrs[ids[0]], b = ptrs[ids[1]];
-      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) };
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
       wdrag.id = null;
     } else {
       wdrag.id = ev.pointerId; wdrag.lastX = ev.clientX; wdrag.lastY = ev.clientY;
       wdrag.sx = ev.clientX; wdrag.sy = ev.clientY; wdrag.t0 = performance.now();
-      wdrag.vel = 0; wdrag.moved = 0;
+      wdrag.moved = 0; wdrag.pan = (ev.button === 2 || !!ev.shiftKey);
+      if (WK.free){ WK.free.vth = 0; WK.free.vph = 0; WK.free.vrad = 0; WK.free.panv.set(0, 0, 0); }
     }
     WK.dragging = true;
     vp.classList.add("dragging");
@@ -1613,9 +1825,14 @@
       if (ids.length === 2){
         var a = ptrs[ids[0]], b = ptrs[ids[1]];
         var nd = Math.hypot(a.x - b.x, a.y - b.y);
-        /* fingers closing = pull back to the overview; spreading = dive in */
-        WK.zoom = Math.max(0, Math.min(1, WK.zoom + (pinch.d - nd) / 280));
-        pinch.d = nd;
+        var ncx = (a.x + b.x) / 2, ncy = (a.y + b.y) / 2;
+        enterFree("pinch");
+        if (WK.free){
+          WK.free.rad *= Math.exp(-(nd - pinch.d) / 200);
+          clampFree();
+        }
+        panBy(ncx - pinch.cx, ncy - pinch.cy);
+        pinch.d = nd; pinch.cx = ncx; pinch.cy = ncy;
         kick();
       }
       return;
@@ -1624,25 +1841,23 @@
     var dx = ev.clientX - wdrag.lastX, dy = ev.clientY - wdrag.lastY;
     wdrag.lastX = ev.clientX; wdrag.lastY = ev.clientY;
     wdrag.moved += Math.abs(dx) + Math.abs(dy);
-    var raw = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
-    if (state.sub === "chart" || WK.zoom > 0.02){
-      /* in / near the overview a drag pulls the camera in or out */
-      WK.zoom = Math.max(0, Math.min(1, WK.zoom + raw / 240));
-      kick();
-      return;
-    }
-    var d = -raw / 110;
-    WK.target = Math.max(0, Math.min(WK.items.length - 1, WK.target + d));
-    wdrag.vel = wdrag.vel * 0.6 + d * 0.4;
+    if (wdrag.pan) panBy(dx, dy); else rotateBy(dx, dy);
+    kick();
   });
   function walkDragEnd(ev){
     var wasPinch = !!pinch;
     delete ptrs[ev.pointerId];
     if (pinch && Object.keys(ptrs).length < 2){
       pinch = null;
-      wdrag.id = null; WK.dragging = false;
-      vp.classList.remove("dragging");
-      snapZoom();
+      var rest = Object.keys(ptrs);
+      if (rest.length === 1){
+        var rp = ptrs[rest[0]];
+        wdrag.id = +rest[0]; wdrag.lastX = rp.x; wdrag.lastY = rp.y;
+        wdrag.sx = rp.x; wdrag.sy = rp.y; wdrag.t0 = performance.now(); wdrag.moved = 99; wdrag.pan = false;
+      } else {
+        WK.dragging = false;
+        vp.classList.remove("dragging");
+      }
       kick();
       return;
     }
@@ -1651,36 +1866,25 @@
     wdrag.id = null; WK.dragging = false;
     vp.classList.remove("dragging");
     var quick = performance.now() - wdrag.t0 < 450;
-    if (state.sub === "chart" || WK.zoom > 0.02){
-      if (wdrag.moved < 9 && quick){
-        var idx = pickMolecule(wdrag.sx, wdrag.sy);
-        if (idx >= 0) ovJump(idx);
-      } else {
-        snapZoom();
-      }
-      kick();
-      return;
-    }
-    if (wdrag.moved < 9 && quick){
-      var it = WK.items[WK.focus];
-      if (it) openDetail(it);
-    } else {
-      WK.target = Math.max(0, Math.min(WK.items.length - 1, WK.target + wdrag.vel * 9));
-    }
+    if (wdrag.moved < 9 && quick && !wdrag.pan) handleTap(wdrag.sx, wdrag.sy);
     kick();
   }
   vp.addEventListener("pointerup", walkDragEnd);
   vp.addEventListener("pointercancel", walkDragEnd);
-  var wheelSnapT = null;
+  vp.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
   vp.addEventListener("wheel", function(ev){
     ev.preventDefault();
     markInteracted();
     var dy = ev.deltaY * (ev.deltaMode === 1 ? 33 : (ev.deltaMode === 2 ? 400 : 1));
+    if (WK.camMode === "free"){
+      if (WK.free){ WK.free.rad *= Math.exp(dy / 340); WK.free.vrad = 0; clampFree(); }
+      kick();
+      return;
+    }
     if (ev.ctrlKey){
-      /* trackpad pinch: pull in / out between walk and overview */
-      WK.zoom = Math.max(0, Math.min(1, WK.zoom + dy / 260));
-      if (wheelSnapT) clearTimeout(wheelSnapT);
-      wheelSnapT = setTimeout(snapZoom, 180);
+      /* trackpad pinch: take free control and dolly */
+      enterFree("wheel-ctrl");
+      if (WK.free){ WK.free.rad *= Math.exp(dy / 340); clampFree(); }
       kick();
       return;
     }
@@ -1692,7 +1896,7 @@
     kick();
   }, { passive: false });
   document.addEventListener("keydown", function(ev){
-    if (state.mode !== "walk" || state.sub !== "walk" || !viewActive() || detailState.open) return;
+    if (state.mode !== "walk" || state.sub !== "walk" || WK.camMode !== "rail" || !viewActive() || detailState.open) return;
     var step = 0;
     if (ev.key === "ArrowDown" || ev.key === "ArrowRight" || ev.key === " ") step = 1;
     else if (ev.key === "ArrowUp" || ev.key === "ArrowLeft") step = -1;
@@ -1722,6 +1926,9 @@
   var ovLinesEl = $("m3-ov-lines");
   var ovAnchors = [];      /* {id, n, v:Vector3} labelled clusters only */
   var ovDivs = {};         /* cluster id -> label div */
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ WK.labelsDirty = true; kick(); });
+  }
   function buildOvAnchors(){
     ovAnchors = [];
     var sums = {};
@@ -1772,6 +1979,7 @@
     Object.keys(ovDivs).forEach(function(id){ if (!seen[id]) ovDivs[id].style.display = "none"; });
     items.sort(function(p, q){ return q.n - p.n; });
     var placed = [];
+    var placedRecs = [];
     var svg = "";
     items.forEach(function(it){
       var hw = it.w / 2, hh = it.h / 2;
@@ -1798,8 +2006,8 @@
       for (var oi = 0; oi < offs.length && !chosen; oi++) chosen = trySpot(offs[oi][0], offs[oi][1]);
       if (!chosen){
         var cands = [];
-        for (var gx = -170; gx <= 170; gx += 8)
-          for (var gy = -110; gy <= 130; gy += 6)
+        for (var gx = -238; gx <= 238; gx += 7)
+          for (var gy = -160; gy <= 190; gy += 6)
             cands.push([gx, gy]);
         cands.sort(function(p, q){
           return Math.hypot(p[0], p[1] + 6) - Math.hypot(q[0], q[1] + 6);
@@ -1809,16 +2017,60 @@
       if (!chosen){ it.div.style.display = "none"; return; }
       placed.push(chosen.box);
       it.div.style.transform = "translate(" + (chosen.bx - hw).toFixed(1) + "px," + (chosen.by - hh).toFixed(1) + "px)";
+      var rec = { box: chosen.box, n: it.n, div: it.div, line: null };
       if (Math.abs(chosen.bx - it.x) > 8 || Math.abs(chosen.by - (it.y - 6)) > 8){
-        svg += '<line x1="' + it.x.toFixed(1) + '" y1="' + it.y.toFixed(1) + '" x2="' + chosen.bx.toFixed(1) + '" y2="' + (chosen.by - 3).toFixed(1) + '" stroke="rgba(159,208,255,.38)" stroke-width="1"/>' +
-               '<circle cx="' + it.x.toFixed(1) + '" cy="' + it.y.toFixed(1) + '" r="1.6" fill="rgba(159,208,255,.85)"/>';
+        rec.line = { x1: it.x, y1: it.y, x2: chosen.bx, y2: chosen.by - 3 };
       }
+      placedRecs.push(rec);
+    });
+    /* final audit: no two surviving label boxes may overlap (a layout
+       computed from a moving camera can leave a residual pair); the
+       smaller cluster's label yields, per the existing rule */
+    for (var ai = 0; ai < placedRecs.length; ai++){
+      var ra = placedRecs[ai];
+      if (ra.div.style.display === "none") continue;
+      for (var bi = ai + 1; bi < placedRecs.length; bi++){
+        var rb = placedRecs[bi];
+        if (rb.div.style.display === "none") continue;
+        if (ra.box.x0 < rb.box.x1 && ra.box.x1 > rb.box.x0 && ra.box.y0 < rb.box.y1 && ra.box.y1 > rb.box.y0){
+          rb.div.style.display = "none";
+          rb.line = null;
+        }
+      }
+    }
+    placedRecs.forEach(function(rec){
+      if (!rec.line || rec.div.style.display === "none") return;
+      /* a leader line must not run underneath another label */
+      for (var oi = 0; oi < placedRecs.length; oi++){
+        var other = placedRecs[oi];
+        if (other === rec || other.div.style.display === "none") continue;
+        if (segHitsRect(rec.line.x1, rec.line.y1, rec.line.x2, rec.line.y2, other.box)) return;
+      }
+      svg += '<line x1="' + rec.line.x1.toFixed(1) + '" y1="' + rec.line.y1.toFixed(1) + '" x2="' + rec.line.x2.toFixed(1) + '" y2="' + rec.line.y2.toFixed(1) + '" stroke="rgba(159,208,255,.38)" stroke-width="1"/>' +
+             '<circle cx="' + rec.line.x1.toFixed(1) + '" cy="' + rec.line.y1.toFixed(1) + '" r="1.6" fill="rgba(159,208,255,.85)"/>';
     });
     if (ovLinesEl){
       ovLinesEl.setAttribute("viewBox", "0 0 " + W + " " + H);
       ovLinesEl.innerHTML = svg;
     }
     WK.labelSig = W + "x" + H + ":" + glang();
+    WK._labZoom = WK.zoom;
+    WK._labAt = performance.now();
+  }
+  function segHitsRect(x1, y1, x2, y2, b){
+    function inside(x, y){ return x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1; }
+    if (inside(x1, y1) || inside(x2, y2)) return true;
+    function segInt(ax, ay, bx, by, cx, cy, dx, dy){
+      var d1 = (dx - cx) * (ay - cy) - (dy - cy) * (ax - cx);
+      var d2 = (dx - cx) * (by - cy) - (dy - cy) * (bx - cx);
+      var d3 = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+      var d4 = (bx - ax) * (dy - ay) - (by - ay) * (dx - ax);
+      return ((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0));
+    }
+    return segInt(x1, y1, x2, y2, b.x0, b.y0, b.x1, b.y0) ||
+           segInt(x1, y1, x2, y2, b.x1, b.y0, b.x1, b.y1) ||
+           segInt(x1, y1, x2, y2, b.x1, b.y1, b.x0, b.y1) ||
+           segInt(x1, y1, x2, y2, b.x0, b.y1, b.x0, b.y0);
   }
   function updateOvLabels(){
     if (!ovLabelsEl) return;
@@ -1828,35 +2080,120 @@
     if (ovLinesEl) ovLinesEl.style.opacity = String(op);
     if (op <= 0) return;
     var sig = vp.clientWidth + "x" + vp.clientHeight + ":" + glang();
-    if (WK.labelsDirty || WK.labelSig !== sig) layoutOvLabels();
+    /* the layout must be computed from the SETTLED camera: while the
+       zoom is still moving, anchor projections keep shifting, so a
+       layout frozen mid-flight ends up overlapping in the centre.
+       Re-run it (throttled) while zoom changes, and once at rest. */
+    var nowL = performance.now();
+    if (WK.labelsDirty || WK.labelSig !== sig ||
+        (Math.abs(z - WK._labZoom) > 0.015 && nowL - WK._labAt > 120)) layoutOvLabels();
     WK.labelsDirty = false;
   }
-  /* screen-space pick: nearest molecule within 30px of the tap */
+  /* Picking: a true raycast, so the molecule under the tap is the
+     one selected from ANY angle and distance. Full views are hit as
+     meshes; at overview distance the LOD InstancedMeshes are hit per
+     instance (instanceId -> item). The nearest hit along the ray
+     wins, so a molecule hidden behind another is never chosen over
+     the one in front. If the exact ray misses (a few px off a tiny
+     far molecule), a ray-to-centre pass with a practical tap
+     tolerance (~18px at that depth) picks the nearest candidate
+     along the ray. */
+  var _ray = null, _ndc = null;
+  function itemPickable(k){
+    if (WK.views[k]) return true;
+    return !WK.lodHidden[k];
+  }
+  function findViewIdx(obj){
+    while (obj){
+      if (obj.userData && obj.userData.m3idx != null) return obj.userData.m3idx;
+      obj = obj.parent;
+    }
+    return -1;
+  }
   function pickMolecule(clientX, clientY){
-    if (!WK.camera || !WK.items.length) return -1;
+    if (!WK.camera || !WK.items.length || !WK.scene) return -1;
     var rect = walkCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return -1;
     var mx = clientX - rect.left, my = clientY - rect.top;
+    if (!_ray){ _ray = new THREE.Raycaster(); _ndc = new THREE.Vector2(); }
+    _ray.setFromCamera(_ndc.set((mx / rect.width) * 2 - 1, -(my / rect.height) * 2 + 1), WK.camera);
+    _ray.far = 5000;
+    var targets = [];
+    Object.keys(WK.views).forEach(function(k){ targets.push(WK.views[k].group); });
+    (WK.lodMeshes || []).forEach(function(rec){ targets.push(rec.mesh); });
+    var hits = [];
+    try { hits = _ray.intersectObjects(targets, true); } catch (e) { hits = []; }
+    for (var hi = 0; hi < hits.length; hi++){
+      var h = hits[hi], idx = -1;
+      if (h.object && h.object.isInstancedMesh){
+        var rec2 = WK.lodByUuid && WK.lodByUuid[h.object.uuid];
+        if (rec2 && h.instanceId != null && rec2.itemOf[h.instanceId] != null) idx = rec2.itemOf[h.instanceId];
+      } else {
+        idx = findViewIdx(h.object);
+      }
+      if (idx >= 0 && itemPickable(idx)) return idx;
+    }
     if (!_pv) _pv = new THREE.Vector3();
-    var best = -1, bestD = 30;
+    var tanH = Math.tan(THREE.MathUtils.degToRad(WK.camera.fov / 2));
+    var best = -1, bestT = Infinity;
     for (var k = 0; k < WK.items.length; k++){
-      _pv.copy(WK.pos[k]).project(WK.camera);
-      if (_pv.z > 1) continue;
-      var px = (_pv.x * 0.5 + 0.5) * rect.width, py = (-_pv.y * 0.5 + 0.5) * rect.height;
-      var d = Math.hypot(px - mx, py - my);
-      if (d < bestD){ bestD = d; best = k; }
+      if (!itemPickable(k)) continue;
+      _pv.copy(WK.pos[k]).sub(_ray.ray.origin);
+      var t = _pv.dot(_ray.ray.direction);
+      if (t < 0) continue;
+      var d2 = _ray.ray.distanceSqToPoint(WK.pos[k]);
+      var thr = Math.max(0.55, t * 2 * tanH * (18 / rect.height));
+      if (d2 < thr * thr && t < bestT){ bestT = t; best = k; }
     }
     return best;
   }
-  function ovJump(idx){
+  /* Stage 1 of the two-stage tap: select the molecule (highlight +
+     the name/formula card, which is the focus caption) and fly the
+     camera to it once. The detail opens only on a second tap. */
+  function selectItem(idx){
     var it = WK.items[idx];
     if (!it) return;
+    WK.sel = idx;
     state.lastKey = it.key;
-    WK.cur = idx; WK.target = idx; WK.focus = idx;
-    setSub("walk");
+    WK.focus = idx;
+    WK.cur = idx; WK.target = idx;
     updateFocusLabel();
-    kick();
+    if (state.sub !== "walk"){ state.sub = "walk"; syncSubAria(); }
+    var rc = railCamFor(idx);
+    flyTo(rc.pos, rc.look, 1150, function(){
+      WK.camMode = "rail"; WK.zoom = 0; WK.zoomTarget = 0;
+      WK.labelsDirty = true;
+      kick();
+    });
   }
-
+  function handleTap(x, y){
+    var idx = pickMolecule(x, y);
+    if (idx < 0) return; /* empty space: nothing opens, selection stays */
+    if (WK.camMode === "rail"){
+      if (idx === WK.focus){
+        /* the focus molecule is already stage-1 selected (its card
+           is on screen): this tap is stage 2 */
+        WK.sel = idx;
+        var it = WK.items[idx];
+        if (it) openDetail(it);
+      } else {
+        selectItem(idx);
+      }
+      return;
+    }
+    if (WK.camMode === "free" && WK.free && WK.free.tgt.distanceTo(WK.pos[idx]) < 0.6 && WK.free.rad < WK_DIST * 2.4){
+      /* the camera is already at this molecule (orbited by hand) */
+      if (WK.sel === idx){ openDetail(WK.items[idx]); return; }
+      WK.sel = idx; WK.focus = idx; WK.cur = idx; WK.target = idx;
+      WK.camMode = "rail"; WK.zoom = 0; WK.zoomTarget = 0;
+      if (state.sub !== "walk"){ state.sub = "walk"; syncSubAria(); }
+      updateFocusLabel();
+      kick();
+      return;
+    }
+    if (idx === WK.sel && WK.fly){ return; } /* already flying to it */
+    selectItem(idx);
+  }
 
   /* ---------- list mode ---------- */
   var listState = { filter: "all", cat: "all", q: "" };
@@ -1951,20 +2288,52 @@
   }
   /* walk and overview share the one viewport: the sub switch only
      retargets the camera zoom (全体図 = the same space, pulled back) */
+  function syncSubAria(){
+    document.querySelectorAll("[data-m3sub]").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-m3sub") === state.sub ? "true" : "false");
+    });
+  }
+  /* walk and overview share the one viewport: switching flies the
+     camera (全体図 = the same space, pulled back). Any failure falls
+     back to the plain walk state — the canvas is never left gone. */
   function setSub(s){
     state.sub = s;
-    document.querySelectorAll("[data-m3sub]").forEach(function(b){
-      b.setAttribute("aria-selected", b.getAttribute("data-m3sub") === s ? "true" : "false");
-    });
-    if (s === "chart"){
-      retryGL();
-      buildWalk();
-      WK.zoomTarget = 1;
-      WK.labelsDirty = true;
+    syncSubAria();
+    try {
+      if (s === "chart"){
+        retryGL();
+        buildWalk();
+        WK.labelsDirty = true;
+        if (WK.camera && WK.ovC){
+          flyTo(ovCamPos(), WK.ovC.clone(), 1200, function(){
+            WK.camMode = "ov"; WK.zoom = 1; WK.zoomTarget = 1;
+            WK.labelsDirty = true;
+            kick();
+          });
+        } else {
+          WK.camMode = "ov"; WK.zoomTarget = 1;
+        }
+        kick();
+      } else {
+        WK.zoomTarget = 0;
+        if (WK.camMode !== "rail" && WK.built && WK.camera && WK.items.length){
+          var fi = WK.sel >= 0 ? WK.sel : Math.max(0, WK.focus);
+          WK.cur = fi; WK.target = fi;
+          var rc = railCamFor(fi);
+          flyTo(rc.pos, rc.look, 1100, function(){
+            WK.camMode = "rail"; WK.zoom = 0;
+            kick();
+          });
+        } else if (WK.built) kick();
+      }
+    } catch (e) {
+      console.warn("[map3d] sub switch failed — staying in walk", e);
+      WK.fly = null;
+      WK.camMode = "rail";
+      WK.zoom = 0; WK.zoomTarget = 0;
+      state.sub = "walk";
+      syncSubAria();
       kick();
-    } else {
-      WK.zoomTarget = 0;
-      if (WK.built) kick();
     }
   }
   document.querySelectorAll("[data-m3mode]").forEach(function(b){
@@ -2031,6 +2400,8 @@
         built: WK.built, items: WK.items.length,
         lodBuilt: WK.lodBuilt, lodAtoms: WK.lodAtoms || 0, lodBonds: WK.lodBonds || 0,
         zoom: WK.zoom, sub: state.sub, focus: WK.focus,
+        camMode: WK.camMode, sel: WK.sel, flying: !!WK.fly, freeSrc: WK.freeSrc || null,
+        freeRad: WK.free ? WK.free.rad : null,
         views: Object.keys(WK.views).length, labels: labels
       };
     },
