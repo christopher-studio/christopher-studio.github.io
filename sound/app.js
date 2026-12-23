@@ -10,6 +10,7 @@ const I18N = {
   search: { ja: "歌手・曲・ジャンルで探す", en: "Search singers, songs, genres", ko: "가수·곡·장르로 검색", es: "Buscar cantantes, canciones, géneros", fr: "Rechercher chanteurs, chansons, genres", zh: "搜索歌手、歌曲、流派", zht: "搜尋歌手、歌曲、流派", pt: "Pesquisar cantores, músicas, gêneros", de: "Sänger, Songs, Genres suchen", it: "Cerca cantanti, brani, generi" },
   foot: { ja: "数字（売上・音域・記録）は出典のあるものだけを載せています。音域は測り方で変わるため、半音数と測り方を併記します。伝説として広まる未確認の数値は載せていません。ジャケット画像は Cover Art Archive（各レーベルの実物カバー）、歌手の写真は Wikipedia／Wikimedia Commons の実物で、出所は制作記録に全件記録しています。", en: "Only sourced figures are shown. Vocal ranges are given in semitones with their measurement method; unverified legend values are excluded. Jacket images are real covers via Cover Art Archive; portraits are from Wikipedia / Wikimedia Commons, with all sources recorded.", ko: "출처가 있는 수치만 게재합니다. 음역은 반음 수와 측정법을 함께 표기합니다.", es: "Solo se muestran cifras con fuente. Los rangos vocales se dan en semitonos con su método de medición.", fr: "Seuls les chiffres sourcés sont affichés. Les tessitures sont données en demi-tons avec leur méthode de mesure.", zh: "仅刊载有出处的数字。音域以半音数并记测量方法。", zht: "僅刊載有出處的數字。音域以半音數並記測量方法。", pt: "Apenas números com fonte são exibidos. Extensões vocais em semitons, com o método de medição.", de: "Nur belegte Zahlen werden gezeigt. Stimmumfänge in Halbtönen mit Messmethode.", it: "Sono mostrati solo numeri con fonte. Estensioni vocali in semitoni, con il metodo di misura." },
   t_river: { ja: "時代の川", en: "River of Eras", ko: "시대의 강", es: "Río de épocas", fr: "Fleuve des époques", zh: "时代之河", zht: "時代之河", pt: "Rio das eras", de: "Fluss der Epochen", it: "Fiume delle epoche" },
+  t_wall: { ja: "ジャケットの壁", en: "Jacket Wall", ko: "재킷 월", es: "Muro de portadas", fr: "Mur de pochettes", zh: "封面墙", zht: "封面牆", pt: "Muro de capas", de: "Cover-Wand", it: "Muro di copertine" },
   t_singers: { ja: "歌手", en: "Singers", ko: "가수", es: "Cantantes", fr: "Chanteurs", zh: "歌手", zht: "歌手", pt: "Cantores", de: "Sänger", it: "Cantanti" },
   t_lineage: { ja: "系譜", en: "Lineage", ko: "계보", es: "Linaje", fr: "Lignée", zh: "谱系", zht: "譜系", pt: "Linhagem", de: "Abstammung", it: "Discendenza" },
   t_ranges: { ja: "音域くらべ", en: "Vocal Ranges", ko: "음역 비교", es: "Rangos vocales", fr: "Tessitures", zh: "音域比较", zht: "音域比較", pt: "Extensões vocais", de: "Stimmumfänge", it: "Estensioni vocali" },
@@ -135,7 +136,7 @@ function decadeOf(s) {
   const y = m[0].length === 5 ? +m[0].slice(0, 4) : Math.floor(+m[1] / 10) * 10;
   return y + "s";
 }
-let curTab = "river", query = "", linFilter = "";
+let curTab = "wall", query = "", linFilter = "";
 
 function singerCard(s) {
   return `<button class="scard" data-sid="${s.id}" aria-label="${esc(s.name)}">
@@ -291,6 +292,19 @@ function renderStudy() {
   el.querySelectorAll("[data-jid]").forEach(b => b.addEventListener("click", () => openJacket(+b.dataset.jid)));
   el.querySelectorAll("[data-songid]").forEach(b => b.addEventListener("click", () => openSong(+b.dataset.songid)));
 }
+/* Jacket wall (2026-12-22, first view): the shared atlas grammar — a wall
+   of same-size visual tiles; tap a tile to open the song sheet. Songs
+   without a cover (and tiles whose image fails) fall back to a generated
+   jacket-style art tile (CSS gradients in a per-song hue), never text. */
+function wallHue(id) { return (id * 47) % 360; }
+function renderWall() {
+  return `<div class="wall">${SONGS.map(rec => {
+    const has = rec.cov === "g" || rec.cov === "j";
+    const src = rec.cov === "g" ? `img/g${rec.id}.jpg` : (rec.cov === "j" ? `img/j${rec.j}.jpg` : "");
+    const img = has ? `<img src="${src}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg'); this.remove()">` : "";
+    return `<button class="wtile${has ? "" : " noimg"}" data-songid="${rec.id}" style="--h:${wallHue(rec.id)}" aria-label="${esc(rec.t)}" title="${esc(rec.t)}">${img}</button>`;
+  }).join("")}</div>`;
+}
 function songCard(rec) {
   const singer = rec.s ? D.singers.find(s => s.id === rec.s) : null;
   const artist = singer ? singer.name : (rec.a || "");
@@ -359,7 +373,7 @@ function openSong(id) {
   sheet.querySelectorAll("[data-sid]").forEach(b => b.addEventListener("click", () => openSinger(+b.dataset.sid)));
   sheet.querySelectorAll("[data-jid]").forEach(b => b.addEventListener("click", () => openJacket(+b.dataset.jid)));
 }
-const VIEWS = { river: renderRiver, singers: renderSingers, songs: renderSongs, lineage: renderLineage, ranges: renderRanges, jackets: renderJackets, lenses: renderLenses };
+const VIEWS = { wall: renderWall, river: renderRiver, singers: renderSingers, songs: renderSongs, lineage: renderLineage, ranges: renderRanges, jackets: renderJackets, lenses: renderLenses };
 function render() {
   $("#stats").innerHTML =
     `<span class="stat"><b>${D.singers.length}</b> ${esc(t("singersUnit"))}</span><span class="stat"><b>${D.jackets.length}</b> ${esc(t("jacketsUnit"))}</span>` +
@@ -446,5 +460,46 @@ function applyStatic(lang) {
     el.setAttribute("placeholder", entry[lang] || el.__slPh);
   });
 }
-window.__STUDIO_APPLY_LANG__ = function (lang) { LANG = lang; render(); applyStatic(lang); };
-render();
+window.__STUDIO_APPLY_LANG__ = function (lang) { LANG = lang; __loadLang(lang, function () { render(); applyStatic(lang); }); };
+/* Language-overlay data loading (2026-12-22 lighten): data-core.js /
+   songs-core.js carry Japanese + language-neutral fields only. The other
+   9 languages live in data-<lang>.js / songs-<lang>.js overlays, fetched
+   on first use of that language and merged in place; L() fallbacks are
+   unchanged, so a failed overlay degrades to the previous behaviour. */
+var __ovlLoaded = { ja: true };
+function __deepMerge(t, o) {
+  for (const k in o) {
+    const ov = o[k];
+    if (Array.isArray(ov) && Array.isArray(t[k])) {
+      ov.forEach((el, i) => { if (el && typeof el === "object" && t[k][i]) __deepMerge(t[k][i], el); });
+    } else if (ov && typeof ov === "object" && t[k] && typeof t[k] === "object") {
+      __deepMerge(t[k], ov);
+    } else t[k] = ov;
+  }
+}
+function __mergeOvl() {
+  const o = window.__SOUND_DATA_OVL__;
+  if (o) {
+    const byId = (arr, m) => { if (!m) return; const ix = {}; arr.forEach(r => ix[r.id] = r); for (const id in m) if (ix[id]) __deepMerge(ix[id], m[id]); };
+    byId(D.singers, o.singers); byId(D.jackets, o.jackets); byId(D.lineage, o.lineage);
+    if (o.ranges) for (const k in o.ranges) if (D.ranges[k]) __deepMerge(D.ranges[k], o.ranges[k]);
+    window.__SOUND_DATA_OVL__ = null;
+  }
+  const so = window.__SONGS_OVL__;
+  if (so) {
+    const ix = {}; SONGS.forEach(r => ix[r.id] = r);
+    for (const id in so) if (ix[id]) __deepMerge(ix[id], so[id]);
+    window.__SONGS_OVL__ = null;
+  }
+}
+function __loadLang(lang, cb) {
+  if (!lang || lang === "ja" || __ovlLoaded[lang]) { if (cb) cb(); return; }
+  let n = 2;
+  const done = () => { if (--n === 0) { __mergeOvl(); __ovlLoaded[lang] = true; if (cb) cb(); } };
+  ["data-" + lang + ".js", "songs-" + lang + ".js"].forEach(src => {
+    const sc = document.createElement("script");
+    sc.src = src; sc.onload = done; sc.onerror = done;
+    document.head.appendChild(sc);
+  });
+}
+__loadLang(LANG, function () { render(); });
