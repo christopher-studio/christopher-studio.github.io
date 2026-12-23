@@ -59,6 +59,20 @@
 .featcard .fbtnrow{margin-top:12px}
 .featlist{display:flex;flex-direction:column;gap:12px;margin:16px 0 20px}
 .featlist .featcard{margin:0}
+/* feat fold (2026-12-23, delegated decision): the wall's weekly feature starts
+   folded behind a slim bar — the same grammar as the masthead and vitrine
+   bars above it (standing rule: preamble/auxiliary sections start folded,
+   first view stays simple). The reading view's full list keeps full cards. */
+.featbar{display:flex;align-items:center;gap:12px;width:100%;appearance:none;cursor:pointer;text-align:left;font:inherit;color:var(--bone);
+  margin:14px 0 4px;padding:13px 16px;border:1px solid var(--glass-brd);border-radius:14px;background:var(--glass);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 22px rgba(0,0,0,.35)}
+.featbar:active{transform:scale(.995)}
+.featbar .fb-kick{font:600 11px/1 var(--mono);letter-spacing:.3em;color:var(--brass);text-transform:uppercase;flex:none}
+.featbar .fb-title{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.featbar.open .fchev{transform:rotate(225deg)}
+#featBody{margin-top:10px}
+#featBody[hidden]{display:none}
 .rhead h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,6.4vw,38px);color:var(--bone);margin:6px 0 8px}
 .rlead{font-size:13.5px;line-height:1.9;color:var(--mut);max-width:64ch}
 .rcard{border:1px solid var(--line);border-radius:16px;background:rgba(8,11,2,.35);margin:12px 0;overflow:hidden}
@@ -1462,13 +1476,21 @@ function weekIndex(){
   var wk=Math.floor(((now-start)/86400000+start.getDay()+1)/7);
   return wk%FEATURES.length;
 }
-function featCardHTML(f){
+function featCardHTML(f, folded){
+  if(folded){
+    return '<button class="featbar" id="featBar" type="button" aria-expanded="false" aria-controls="featBody">'
+      +'<span class="fb-kick">'+esc(S2("featKick"))+'</span>'
+      +'<span class="fb-title">'+esc(T(f.t))+'</span>'
+      +'<span class="fchev" aria-hidden="true"></span></button>'
+      +'<div class="featcard" id="featBody" hidden><p>'+esc(T(f.d))+'</p>'
+      +'<div class="fbtnrow"><button class="fbrand" data-feat="'+esc(f.act)+'">'+esc(S2("featAll"))+'</button></div></div>';
+  }
   return '<div class="featcard"><div class="fkick">'+esc(S2("featKick"))+'</div><div class="ftitle">'+esc(T(f.t))+'</div><p>'+esc(T(f.d))+'</p>'
     +'<div class="fbtnrow"><button class="fbrand" data-feat="'+esc(f.act)+'">'+esc(S2("featAll"))+'</button></div></div>';
 }
 function renderFeature(){
   var box=document.getElementById("featCard");if(!box)return;
-  box.innerHTML=featCardHTML(FEATURES[weekIndex()]);
+  box.innerHTML=featCardHTML(FEATURES[weekIndex()], true);
   var list=document.getElementById("featList");
   if(list)list.innerHTML=FEATURES.map(function(f){return featCardHTML(f);}).join("");
 }
@@ -2358,7 +2380,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 /* PREFACE-FOLD (2026-12-23, Ryuichi order): the masthead preface and tonight's
    vitrine start folded behind slim bars that stay in their original places.
    Order and initial scroll position are untouched; one short scroll reaches
-   the package wall. Content, data and features are unchanged. */
+   the package wall. Content, data and features are unchanged.
+   FEAT-FOLD (2026-12-23, delegated decision): the wall's weekly feature card
+   follows the same rule — slim bar in place, body folded until tapped.
+   renderFeature re-renders on language change, so its toggle is delegated. */
 (function(){
   var mast=document.getElementById("mast"),mbar=document.getElementById("mastBar"),mbody=document.getElementById("mastBody");
   if(mbar&&mbody){
@@ -2389,6 +2414,16 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       vbar.classList.toggle("open",open);
     });
   }
+  document.addEventListener("click",function(e){
+    var bar=e.target&&e.target.closest?e.target.closest("#featBar"):null;
+    if(!bar)return;
+    var fbody=document.getElementById("featBody");
+    if(!fbody)return;
+    var open=fbody.hidden;
+    fbody.hidden=!open;
+    bar.setAttribute("aria-expanded",open?"true":"false");
+    bar.classList.toggle("open",open);
+  });
 })();
 </script>
 <!-- PTR-SNIPPET v1.3 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. v1.3 (2026-12-19, panel-close fix): touches starting inside an open overlay panel (#studio-acct-panel, #bgmPanel, #studio-lang-menu) are hard-excluded too, zones included — a pull that begins inside a panel must never reload the page and destroy what is being typed in it. -->
@@ -4410,6 +4445,5 @@ else init();
 </script>
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
-  <script src="tobacco-dual.js" defer></script>
 </body>
 </html>
