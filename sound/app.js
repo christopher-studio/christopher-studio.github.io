@@ -298,7 +298,17 @@ function renderStudy() {
    jacket-style art tile (CSS gradients in a per-song hue), never text. */
 function wallHue(id) { return (id * 47) % 360; }
 function renderWall() {
-  return `<div class="wall">${SONGS.map(rec => {
+  /* Trending order (2026-12-23): the wall defaults to what's hot now --
+     songs sort by their singer's current Spotify monthly listeners
+     (the singers' ml field; song 169, whose artist has no singer card,
+     carries its own ml), ties by the song's Spotify play count (pc)
+     when known, then by original order. */
+  const mlOf = {};
+  D.singers.forEach(s => { mlOf[s.id] = typeof s.ml === "number" ? s.ml : -1; });
+  const keyOf = rec => (typeof rec.ml === "number" ? rec.ml : (rec.s != null && mlOf[rec.s] != null ? mlOf[rec.s] : -1));
+  const ordered = SONGS.map((rec, i) => [rec, i]).sort((a, b) =>
+    (keyOf(b[0]) - keyOf(a[0])) || ((b[0].pc || -1) - (a[0].pc || -1)) || (a[1] - b[1])).map(p => p[0]);
+  return `<div class="wall">${ordered.map(rec => {
     const has = rec.cov === "g" || rec.cov === "j";
     const src = rec.cov === "g" ? `img/g${rec.id}.jpg` : (rec.cov === "j" ? `img/j${rec.j}.jpg` : "");
     const img = has ? `<img src="${src}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg'); this.remove()">` : "";
