@@ -596,9 +596,19 @@ a.sgx-btn{text-decoration:none;display:inline-block;line-height:1.35}
 #sgx.practice #sgx-stage{height:372px;max-width:520px}
 #sgx.practice #sgx-cap{font-size:15px}
 #sgx-practice.on{background:var(--amber);color:#171207;border-color:var(--amber)}
+/* Collapsible sentence panel (Ryuichi's order, 2026-12-23): the panel
+   starts as a slim header bar — title + chevron only — and opens on tap,
+   mirroring the dictionary's .cathead grammar. Once open, everything
+   inside is exactly as before. */
+#sgx-toggle{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;margin:0;cursor:pointer;color:var(--bone);font:inherit;text-align:left}
+#sgx-toggle .sgx-chev{margin-left:auto;color:var(--amber);flex:none;transition:transform .25s var(--ease-ui)}
+#sgx.open #sgx-toggle .sgx-chev{transform:rotate(180deg)}
+#sgx:not(.open) h2{margin-bottom:0}
+#sgx-body[hidden]{display:none}
 </style>
 <section id="sgx" aria-label="Sentence to signs">
-  <h2 id="sgx-title">Sentence &rarr; signs</h2>
+  <h2><button id="sgx-toggle" type="button" aria-expanded="false" aria-controls="sgx-body"><span id="sgx-title">Sentence &rarr; signs</span><svg class="sgx-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9 L12 16 L19 9"/></svg></button></h2>
+  <div id="sgx-body" hidden>
   <div class="sgx-row">
     <input id="sgx-in" type="text" autocomplete="off" spellcheck="false">
     <button id="sgx-go" class="sgx-btn" type="button">Play</button>
@@ -621,7 +631,21 @@ a.sgx-btn{text-decoration:none;display:inline-block;line-height:1.35}
       <button id="sgx-miss-clear" class="sgx-btn ghost" type="button">Clear list</button>
     </div>
   </div>
+  </div>
 </section>
+<script>
+/* Sentence panel starts collapsed (Ryuichi's order, 2026-12-23):
+   header bar only until tapped; tap again to fold it back. */
+(function(){
+  var sec=document.getElementById('sgx'), btn=document.getElementById('sgx-toggle'), body=document.getElementById('sgx-body');
+  if(!sec||!btn||!body) return;
+  btn.addEventListener('click', function(){
+    var open=sec.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    if(open){ body.removeAttribute('hidden'); } else { body.setAttribute('hidden',''); }
+  });
+})();
+</script>
 
 <style>
 /* Collapsible category groups (Ryuichi's order, 2026-12-19): the
@@ -6212,6 +6236,25 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       if (host) new MutationObserver(function(){ scan(); }).observe(host, {childList:true, subtree:pair[1]});
     });
   }
+})();
+</script>
+<script>
+/* Corner reserve fix (2026-12-23): --navh was a fixed 64px guess, but
+   the sticky topbar wraps to ~126px (1180px wide) / ~171px (820px), so
+   the dictionary's sticky .controls (top: var(--navh) + 14px) slid
+   underneath it and the My List pill landed on the search field.
+   Measure the real topbar and keep the reserve equal to it. */
+(function(){
+  var tb=document.querySelector('.topbar');
+  if(!tb) return;
+  function sync(){
+    var h=tb.offsetHeight;
+    if(h>0) document.documentElement.style.setProperty('--navh', h+'px');
+  }
+  sync();
+  window.addEventListener('resize', sync);
+  window.addEventListener('load', sync);
+  if(window.ResizeObserver) new ResizeObserver(sync).observe(tb);
 })();
 </script>
 </body>
