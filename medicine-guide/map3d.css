@@ -342,7 +342,7 @@
   padding:10px 12px; box-sizing:border-box; overflow:hidden;
 }
 #view-map3d.active.m3-fs-fallback{
-  position:fixed; inset:0; z-index:1400; overflow:auto;
+  position:fixed; inset:0; z-index:1000100; overflow:auto;
   /* the frame is sized from the real visible viewport (JS keeps
      --m3-vvw/--m3-vvh synced to visualViewport on resize,
      orientationchange and visualViewport resize), so on devices
