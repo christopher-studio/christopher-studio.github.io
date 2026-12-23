@@ -133,7 +133,25 @@
     ".bm3-fig{margin:8px 0}",
     ".bm3-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe0ff;font-size:14px;background:rgba(7,11,22,.6);z-index:6}",
     ".bm3-loading[hidden]{display:none!important}",
-    ".bm3-card[hidden]{display:none!important}"
+    ".bm3-card[hidden]{display:none!important}",
+    /* Fullscreen fit (2026-12-23): two-tier fullscreen. Tier 1 is the
+       native Fullscreen API on the stage; tier 2 (below) is a pseudo-
+       fullscreen frame used where the native API is missing or refuses
+       (iPhone Safari / in-app WebViews have no element fullscreen).
+       The frame reuses the host page's own figure-fullscreen pattern
+       (.bv-stagewrap.bv-fs): fixed, viewport-sized with dvh, z-index
+       100010 -- above the fixed STUDIO chrome cluster (100002-100003),
+       so no page chrome can overlap or cover the map's controls while
+       the frame is up. In BOTH tiers the controls additionally respect
+       the safe-area insets, so nothing sits under a notch or home
+       indicator in either orientation. Normal (non-fullscreen) layout
+       is untouched: every rule below is scoped to :fullscreen or to
+       the fallback frame class. */
+    ".bv-stagewrap.bm3-fs-frame{position:fixed;inset:0;z-index:100010;background:#05070d;height:100vh;height:100dvh;touch-action:none}",
+    ":fullscreen .bm3-top,.bm3-fs-frame .bm3-top{top:calc(8px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px))}",
+    ":fullscreen .bm3-basis,.bm3-fs-frame .bm3-basis{bottom:calc(8px + env(safe-area-inset-bottom,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px))}",
+    ":fullscreen .bm3-card,.bm3-fs-frame .bm3-card{bottom:calc(58px + env(safe-area-inset-bottom,0px))}",
+    ":fullscreen .bm3-panel,.bm3-fs-frame .bm3-panel{padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px)}"
   ].join("\n");
 
   /* ---------- skeleton ---------- */
@@ -161,6 +179,14 @@
       '<div class="bm3-pbody"></div></div>' +
       '<div class="bm3-loading" hidden></div>';
     stage.appendChild(ui);
+    // The overlay's own box is the ground truth for the renderer's
+    // size: observe it directly so rotation, fullscreen transitions
+    // and mobile browser-chrome show/hide all re-measure the canvas
+    // the moment the box actually changes (window resize events can
+    // fire before the new layout settles, or not fire at all).
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(function () { resize(); }).observe(ui); } catch (e) {}
+    }
     ui.querySelector(".bm3-fs").addEventListener("click", toggleFS);
     // The host app runs its own drag grammar on the stage element and claims
     // pointer capture for events that bubble up to it, which would swallow
@@ -182,7 +208,7 @@
     ui.querySelector(".bm3-hint").textContent = L("hint");
     ui.querySelector(".bm3-basis").textContent = L("basis");
     var fs = ui.querySelector(".bm3-fs");
-    fs.setAttribute("aria-label", L(document.fullscreenElement ? "fsExit" : "fsEnter"));
+    fs.setAttribute("aria-label", L(fsOn() ? "fsExit" : "fsEnter"));
     ui.querySelector(".bm3-card-x").setAttribute("aria-label", L("close"));
     ui.querySelector(".bm3-pclose").setAttribute("aria-label", L("close"));
     ui.querySelector(".bm3-loading").textContent = L("loading");
@@ -675,14 +701,92 @@
     else select(i, true);
   }
 
-  /* ---------- fullscreen ---------- */
+  /* ---------- fullscreen (two-tier, 2026-12-23) ----------
+     Tier 1: native Fullscreen API on the stage element.
+     Tier 2: pseudo-fullscreen frame (.bm3-fs-frame on the stage,
+     the host page's own .bv-fs pattern) for environments where the
+     native API is absent (iPhone Safari / WebView) or where the
+     request is rejected or silently never takes effect. The toggle
+     button exits whichever tier is active; the device back button
+     also leaves the fallback frame (history entry armed on entry,
+     the MEDICINE map's established pattern). */
+  var fsFallback = false, fsHistArmed = false, fsSelfPop = false, fsWanted = false;
+  var fsSavedOverflow = null;
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsOn() { return !!fsElement() || fsFallback; }
+  function syncFs() {
+    if (!ui) return;
+    applyLang();
+    resize();
+    // Rotation / URL-bar settle can report stale sizes at event time;
+    // re-measure once shortly after as well.
+    setTimeout(resize, 350);
+  }
+  function enterFsFallback() {
+    if (fsFallback || !stage) return;
+    fsFallback = true;
+    stage.classList.add("bm3-fs-frame");
+    fsSavedOverflow = document.documentElement.style.overflow || "";
+    document.documentElement.style.overflow = "hidden";
+    try { history.pushState({ bm3fs: true }, ""); fsHistArmed = true; } catch (e) {}
+    syncFs();
+  }
+  function exitFsFallback() {
+    if (!fsFallback) return;
+    fsFallback = false;
+    fsWanted = false;
+    if (stage) stage.classList.remove("bm3-fs-frame");
+    document.documentElement.style.overflow = fsSavedOverflow || "";
+    fsSavedOverflow = null;
+    if (fsHistArmed) {
+      fsHistArmed = false; fsSelfPop = true;
+      try { history.back(); } catch (e) {}
+    }
+    syncFs();
+  }
   function toggleFS() {
-    if (document.fullscreenElement) { document.exitFullscreen(); return; }
-    var el = stage;
-    if (el && el.requestFullscreen) el.requestFullscreen().catch(function () {});
+    if (fsElement()) {
+      fsWanted = false;
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      return;
+    }
+    if (fsFallback) { exitFsFallback(); return; }
+    if (!stage) return;
+    fsWanted = true;
+    var p = null;
+    try {
+      if (stage.requestFullscreen) p = stage.requestFullscreen();
+      else if (stage.webkitRequestFullscreen) p = stage.webkitRequestFullscreen();
+    } catch (e) { p = null; }
+    if (p && p.catch) p.catch(function () { if (fsWanted) enterFsFallback(); });
+    else if (!stage.requestFullscreen && !stage.webkitRequestFullscreen) enterFsFallback();
+    // Some WebViews expose requestFullscreen yet never enter and never
+    // reject: if nothing has happened shortly after, take the fallback.
+    setTimeout(function () {
+      if (fsWanted && !fsElement() && !fsFallback) enterFsFallback();
+    }, 450);
   }
   document.addEventListener("fullscreenchange", function () {
-    if (ui) { applyLang(); resize(); }
+    if (!fsElement() && !fsFallback) fsWanted = false;
+    syncFs();
+  });
+  document.addEventListener("webkitfullscreenchange", function () {
+    if (!fsElement() && !fsFallback) fsWanted = false;
+    syncFs();
+  });
+  window.addEventListener("popstate", function () {
+    if (fsSelfPop) { fsSelfPop = false; return; }
+    if (fsFallback) {
+      // The device back button consumed the entry armed on entry:
+      // leave the fallback frame to match the navigation (no second
+      // history.back -- the entry is already gone).
+      fsFallback = false; fsHistArmed = false; fsWanted = false;
+      if (stage) stage.classList.remove("bm3-fs-frame");
+      document.documentElement.style.overflow = fsSavedOverflow || "";
+      fsSavedOverflow = null;
+      syncFs();
+    }
   });
 
   /* ---------- activation ---------- */
@@ -757,6 +861,14 @@
   }
   function deactivate() {
     if (!active) return;
+    // Leaving the view while fullscreen is up (either tier) must not
+    // strand the stage in fullscreen showing another view.
+    if (fsFallback) exitFsFallback();
+    else if (fsElement()) {
+      fsWanted = false;
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
     active = false;
     if (btn) btn.classList.remove("on");
     if (prevOnBtn && btn && btn.parentNode && !btn.parentNode.querySelector("[data-bv-mode].on")) {
@@ -789,6 +901,17 @@
     buildUI();
     new MutationObserver(function () { applyLang(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     window.addEventListener("resize", resize);
+    // Orientation / viewport tracking (2026-12-23): rotation does not
+    // always surface as a window resize (iOS Safari/WebView), and the
+    // visual viewport is what actually changes when mobile browser
+    // chrome shows/hides. Follow all three signals; resize() is
+    // idempotent and cheap. The delayed re-measure covers the stale
+    // dimensions iOS reports at orientationchange time.
+    window.addEventListener("orientationchange", function () {
+      resize();
+      setTimeout(resize, 350);
+    });
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
     return true;
   }
   var tries = 0;
@@ -825,6 +948,16 @@
     genreOf: function (i) { return GENRES21[gidxArr[i]]; },
     degreeOf: function (i) { return degArr[i]; },
     neighbours: function (i) { return (adj[i] || []).map(function (e) { return e.to; }); },
-    version: "2026-12-22"
+    fsState: function () {
+      return {
+        on: fsOn(),
+        native: !!fsElement(),
+        fallback: fsFallback,
+        ui: ui ? [ui.clientWidth, ui.clientHeight] : null,
+        canvas: renderer ? [renderer.domElement.width, renderer.domElement.height] : null
+      };
+    },
+    toggleFS: toggleFS,
+    version: "2026-12-23-fs2"
   };
 })();
