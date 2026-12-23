@@ -64,6 +64,7 @@
     <div class="modebar" role="tablist">
       <button id="modeBook" class="modebtn on" role="tab"></button>
       <button id="modeCard" class="modebtn" role="tab"></button>
+      <button id="modeMap" class="modebtn" role="tab"></button>
     </div>
   </div>
   <p class="holdhint" id="holdHint"></p>
@@ -131,8 +132,60 @@
 
 <div id="dualToast" hidden></div>
 
+<main id="mapView" hidden></main>
+
 <script src="i18n.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>
+/* VOCAB 3D MAP hook — lazy-loads three.js + vocab-map only on first entry.
+   The map lives in its own files (vocab-map.js / vocab-map.css); app.js is untouched. */
+(function(){
+  var LABELS = {ja:'3Dマップ',en:'3D Map',ko:'3D 지도',es:'Mapa 3D',fr:'Carte 3D',zh:'3D地图',zht:'3D地圖',pt:'Mapa 3D',de:'3D-Karte',it:'Mappa 3D'};
+  function curLang(){ var l = localStorage.getItem('vocab-lang') || 'ja'; return LABELS[l] ? l : 'ja'; }
+  var btn = document.getElementById('modeMap');
+  function setLabel(){ btn.textContent = LABELS[curLang()]; }
+  setLabel();
+  document.getElementById('langSel').addEventListener('change', setLabel);
+  var loading = false;
+  function loadScript(src, cb){
+    var s = document.createElement('script'); s.src = src;
+    s.onload = cb; s.onerror = cb; document.body.appendChild(s);
+  }
+  btn.addEventListener('click', function(){
+    document.getElementById('modeBook').classList.remove('on');
+    document.getElementById('modeCard').classList.remove('on');
+    btn.classList.add('on');
+    var mv = document.getElementById('mapView');
+    mv.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (window.VOCAB_MAP){ window.VOCAB_MAP.open(); return; }
+    if (loading) return;
+    loading = true;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet'; link.href = 'vocab-map.css';
+    document.head.appendChild(link);
+    loadScript('three-r128.min.js', function(){
+      loadScript('vocab-map.js', function(){
+        if (window.VOCAB_MAP) window.VOCAB_MAP.open();
+      });
+    });
+  });
+  function leaveMap(){
+    var mv = document.getElementById('mapView');
+    if (!mv.hidden){
+      mv.hidden = true;
+      document.body.style.overflow = '';
+      if (window.VOCAB_MAP) window.VOCAB_MAP.close();
+    }
+    btn.classList.remove('on');
+    if (!document.getElementById('cardView').hidden) document.getElementById('modeCard').classList.add('on');
+    else document.getElementById('modeBook').classList.add('on');
+  }
+  document.getElementById('modeBook').addEventListener('click', leaveMap);
+  document.getElementById('modeCard').addEventListener('click', leaveMap);
+  window.VOCAB_MAP_LEAVE = leaveMap;
+})();
+</script>
 </body>
 </html>
