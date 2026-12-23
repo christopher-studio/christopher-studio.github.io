@@ -160,13 +160,34 @@ function render() {
   $("#tmdb-note").textContent = T("tmdb");
 }
 
+/* Walls show one representative per series (2026-12-23, at Ryuichi's word):
+   season records share their series' TMDB id and popularity, so listing
+   them all floods the trending wall with one franchise. Group by TMDB id +
+   media type and keep the base series record (or the earliest season when
+   a group has no base record). Season records stay in the data and remain
+   reachable from the series detail's season relations and the era shelves. */
+function wallReps(list) {
+  const groups = new Map();
+  for (const w of list) {
+    const key = `${w.tmdbId}|${w.mediaType || ""}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(w);
+  }
+  const reps = [];
+  for (const g of groups.values()) {
+    const base = g.find(w => typeof w.season !== "number");
+    reps.push(base || g.slice().sort((a, b) => a.season - b.season)[0]);
+  }
+  return reps;
+}
+
 /* Poster wall under today's cards (today tab): FILM-style — posters only,
    no text blocks. Order = "trending now": popularity (refreshed daily)
    descending. Works without a popularity value go last, newest first; id
    breaks final ties so the order is stable across renders. */
 function renderHome() {
   const num = id => { const n = parseInt(String(id).replace(/\D/g, ""), 10); return isNaN(n) ? 0 : n; };
-  const items = [...W].sort((a, b) => {
+  const items = wallReps(W).sort((a, b) => {
     const pa = typeof a.popularity === "number" ? a.popularity : -1;
     const pb = typeof b.popularity === "number" ? b.popularity : -1;
     if (pb !== pa) return pb - pa;
@@ -338,7 +359,7 @@ function renderWorks() {
   $("#work-sorts").innerHTML = `<span class="sort-lab">${esc(T("sortLabel"))}</span>` + sorts.map(([k, lk]) => `<button data-s="${k}" class="${workSort === k ? "on" : ""}">${esc(T(lk))}</button>`).join("");
   document.querySelectorAll("#work-sorts button").forEach(b => b.onclick = () => { workSort = b.dataset.s; renderWorks(); });
   const num = id => { const n = parseInt(String(id).replace(/\D/g, ""), 10); return isNaN(n) ? 0 : n; };
-  const items = W.filter(w => workFilter === "all" || w.era === workFilter);
+  const items = wallReps(W.filter(w => workFilter === "all" || w.era === workFilter));
   if (workSort === "trend") items.sort((a, b) => {
     const pa = typeof a.popularity === "number" ? a.popularity : -1;
     const pb = typeof b.popularity === "number" ? b.popularity : -1;
