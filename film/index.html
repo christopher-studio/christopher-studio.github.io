@@ -111,6 +111,30 @@ h1 .dot{color:var(--rec)}
 .cyl-btn{background:var(--void);border:1.5px solid var(--edge);color:var(--bone);font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:9px 12px;cursor:pointer;white-space:nowrap}
 .cyl-btn:hover{border-color:var(--amber)}
 .cyl-hint{font-size:11px;color:var(--dim);margin-top:8px;font-family:"IBM Plex Mono",monospace}
+/* NFM-2 (2026-12-22): Ring-style position readout — counter + title + progress,
+   synced to the rotation on every cylApply. In-flow, below the stage. */
+.cyl-now{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:"IBM Plex Mono",monospace;min-height:16px}
+.cyl-now-count{font-size:11.5px;color:var(--amber);white-space:nowrap}
+.cyl-now-title{font-size:12.5px;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cyl-now-bar{flex:0 0 84px;height:3px;background:rgba(237,232,220,.16);position:relative;margin-left:auto}
+.cyl-now-bar span{position:absolute;left:0;top:0;bottom:0;background:var(--amber);width:0}
+/* NFM-3 (2026-12-22): media fan — floppy-stack grammar re-invented for the
+   watch-provider choice. Disks fan out; the selected disk's metal shutter
+   slides open. Pure CSS/DOM, no external assets. */
+.fan-wrap{margin-top:14px}
+.fan-stage{position:relative;height:158px;overflow:hidden;border:1.5px solid var(--edge);background:radial-gradient(circle at 50% 118%,#17181d 0%,#0B0C0E 72%);touch-action:pan-y;cursor:grab}
+.fan-stage:active{cursor:grabbing}
+.fan-disk{position:absolute;left:50%;bottom:-64px;width:104px;height:104px;margin-left:-52px;padding:0;border:1px solid rgba(237,232,220,.3);border-radius:7px;background:linear-gradient(160deg,#26272e,#14151a);cursor:pointer;transform-origin:50% 132px;overflow:hidden;color:var(--bone);font-family:"IBM Plex Mono",monospace}
+.fan-disk .fan-shutter{position:absolute;left:9px;right:9px;top:7px;height:34px;background:linear-gradient(180deg,#c9cdd4,#878d97 55%,#6d727c);border-radius:3px;transition:transform .38s cubic-bezier(.3,1.2,.4,1)}
+.fan-disk .fan-shutter::after{content:"";position:absolute;right:7px;top:6px;width:26px;height:22px;background:#26272e;border-radius:2px}
+.fan-disk .fan-label{position:absolute;left:6px;right:6px;top:50px;font-size:10.5px;line-height:1.35;text-align:center;word-break:break-word}
+.fan-disk .fan-n{position:absolute;left:0;right:0;bottom:6px;font-size:9.5px;color:var(--dim);text-align:center}
+.fan-disk.on{border-color:var(--amber)}
+.fan-disk.on .fan-shutter{transform:translateX(58%)}
+.fan-disk:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.fan-hint{font-size:11px;color:var(--dim);margin-top:8px;font-family:"IBM Plex Mono",monospace}
+.fan-head{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.24em;color:var(--dim);margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.fan-disk .fan-shutter{transition:none}}
 /* ---------- cylinder fullscreen + gesture grammar (2026-12-21, Ryuichi) ----------
    Confirmed on the real device: in the normal view a swipe on the
    figure must scroll the page like anywhere else, and zoom is a
@@ -295,8 +319,10 @@ html.cylfig .d-back{z-index:100021}
 .fgroup.open .fg-body{animation:fgIn .3s var(--mv-panel) both}
 @keyframes detailBgIn{from{background-color:rgba(7,8,10,0)}to{background-color:rgba(7,8,10,.86)}}
 .detail.on{animation:detailBgIn .25s var(--ease-ui) both}
-.detail.on .detail-inner{animation:mvModalIn .3s var(--mv-panel) both}
-.detail .detail-inner.mv-modal-out{animation:mvModalOut .18s var(--mv-out) both}
+/* NFM-1 (2026-12-22): the detail sheet's open/close motion is driven by the
+   JS spring integrator (spring(210, 25)) instead of the mvModalIn/Out
+   keyframes, so a close interrupted by a reopen keeps its velocity.
+   The background fade (detailBgIn) is unchanged. */
 @media (prefers-reduced-motion:reduce){
   .card,.wcard,.fgroup.open .fg-body,.detail.on,.detail.on .detail-inner{animation:none}
   .card .poster,.wcard .poster,.card .poster img,.wcard .poster img,
@@ -448,6 +474,7 @@ html.cylfig .d-back{z-index:100021}
     </div>
     <div class="activebar" id="activeBar"></div>
     <div class="facets" id="facets"></div>
+    <div class="fan-wrap" id="fanWrap"></div>
   </section>
 
   <details class="xfold" id="xJourneys"></details>
@@ -516,16 +543,16 @@ it:{tonightH:"Il film di oggi",tonightSub:"Un film solo in base a tempo, umore e
 };
 Object.keys(UI2).forEach(function(l){ if (UI[l]) { for (var k in UI2[l]) UI[l][k] = UI2[l][k]; } });
 var UI3 = {
- ja:{viewCyl:"円筒ビュー",cylDive:"潜る",cylReset:"全体",cylAll:"全年代",cylZoomIn:"拡大",cylZoomOut:"縮小",cylFull:"全画面",cylHint:"ピンチで拡大縮小 · 全画面ではドラッグで回転 · ポスターをタップで詳細"},
- en:{viewCyl:"Cylinder",cylDive:"Dive in",cylReset:"Overview",cylAll:"All decades",cylZoomIn:"Zoom in",cylZoomOut:"Zoom out",cylFull:"Fullscreen",cylHint:"Pinch to zoom · drag to spin in fullscreen · tap a poster for details"},
- ko:{viewCyl:"원통 뷰",cylDive:"들어가기",cylReset:"전체",cylAll:"모든 연대",cylZoomIn:"확대",cylZoomOut:"축소",cylFull:"전체화면",cylHint:"핀치로 확대/축소 · 전체화면에서 드래그로 회전 · 포스터를 탭하면 상세"},
- es:{viewCyl:"Cilindro",cylDive:"Sumergirse",cylReset:"Vista general",cylAll:"Todas las décadas",cylZoomIn:"Acercar",cylZoomOut:"Alejar",cylFull:"Pantalla completa",cylHint:"Pellizca para acercar · arrastra para girar en pantalla completa · toca un póster para ver detalles"},
- fr:{viewCyl:"Cylindre",cylDive:"Plonger",cylReset:"Vue d'ensemble",cylAll:"Toutes les décennies",cylZoomIn:"Zoomer",cylZoomOut:"Dézoomer",cylFull:"Plein écran",cylHint:"Pincez pour zoomer · glissez pour tourner en plein écran · touchez une affiche pour le détail"},
- zh:{viewCyl:"圆筒视图",cylDive:"潜入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"缩小",cylFull:"全屏",cylHint:"双指缩放 · 全屏中拖动旋转 · 点海报看详情"},
- zht:{viewCyl:"圓筒視圖",cylDive:"潛入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"縮小",cylFull:"全屏",cylHint:"雙指縮放 · 全屏中拖動旋轉 · 點海報看詳情"},
- pt:{viewCyl:"Cilindro",cylDive:"Mergulhar",cylReset:"Visão geral",cylAll:"Todas as décadas",cylZoomIn:"Aproximar",cylZoomOut:"Afastar",cylFull:"Tela cheia",cylHint:"Pinça para zoom · arraste para girar em tela cheia · toque num póster para detalhes"},
- de:{viewCyl:"Zylinder",cylDive:"Eintauchen",cylReset:"Übersicht",cylAll:"Alle Jahrzehnte",cylZoomIn:"Vergrößern",cylZoomOut:"Verkleinern",cylFull:"Vollbild",cylHint:"Pinch zum Zoomen · im Vollbild ziehen zum Drehen · Poster antippen für Details"},
- it:{viewCyl:"Cilindro",cylDive:"Immergiti",cylReset:"Panoramica",cylAll:"Tutti i decenni",cylZoomIn:"Ingrandisci",cylZoomOut:"Rimpicciolisci",cylFull:"Schermo intero",cylHint:"Pizzica per zoomare · trascina per ruotare a schermo intero · tocca un poster per i dettagli"}
+ ja:{viewCyl:"円筒ビュー",cylDive:"潜る",cylReset:"全体",cylAll:"全年代",cylZoomIn:"拡大",cylZoomOut:"縮小",cylFull:"全画面",cylHint:"ピンチで拡大縮小 · 全画面ではドラッグで回転 · ポスターをタップで詳細",fanH:"媒体で選ぶ — 配信ファン",fanHint:"ディスクをタップするとシャッターが開き、その配信先で絞り込む。横に擦ると扇が回る。"},
+ en:{viewCyl:"Cylinder",cylDive:"Dive in",cylReset:"Overview",cylAll:"All decades",cylZoomIn:"Zoom in",cylZoomOut:"Zoom out",cylFull:"Fullscreen",cylHint:"Pinch to zoom · drag to spin in fullscreen · tap a poster for details",fanH:"Choose by medium — the streaming fan",fanHint:"Tap a disk and its shutter slides open, filtering by that service. Swipe sideways to turn the fan."},
+ ko:{viewCyl:"원통 뷰",cylDive:"들어가기",cylReset:"전체",cylAll:"모든 연대",cylZoomIn:"확대",cylZoomOut:"축소",cylFull:"전체화면",cylHint:"핀치로 확대/축소 · 전체화면에서 드래그로 회전 · 포스터를 탭하면 상세",fanH:"매체로 고르기 — 스트리밍 팬",fanHint:"디스크를 누르면 셔터가 열리며 해당 서비스로 좁혀진다. 옆으로 밀면 부채가 돌아간다."},
+ es:{viewCyl:"Cilindro",cylDive:"Sumergirse",cylReset:"Vista general",cylAll:"Todas las décadas",cylZoomIn:"Acercar",cylZoomOut:"Alejar",cylFull:"Pantalla completa",cylHint:"Pellizca para acercar · arrastra para girar en pantalla completa · toca un póster para ver detalles",fanH:"Elegir por medio — el abanico de streaming",fanHint:"Toca un disco y su persiana se abre, filtrando por ese servicio. Desliza de lado para girar el abanico."},
+ fr:{viewCyl:"Cylindre",cylDive:"Plonger",cylReset:"Vue d'ensemble",cylAll:"Toutes les décennies",cylZoomIn:"Zoomer",cylZoomOut:"Dézoomer",cylFull:"Plein écran",cylHint:"Pincez pour zoomer · glissez pour tourner en plein écran · touchez une affiche pour le détail",fanH:"Choisir par support — l'éventail du streaming",fanHint:"Touchez un disque : son volet s’ouvre et filtre par ce service. Glissez de côté pour faire tourner l’éventail."},
+ zh:{viewCyl:"圆筒视图",cylDive:"潜入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"缩小",cylFull:"全屏",cylHint:"双指缩放 · 全屏中拖动旋转 · 点海报看详情",fanH:"按媒介选 — 流媒体扇",fanHint:"点按磁盘，挡板滑开并按该平台筛选。左右滑动可转动扇面。"},
+ zht:{viewCyl:"圓筒視圖",cylDive:"潛入",cylReset:"全景",cylAll:"全部年代",cylZoomIn:"放大",cylZoomOut:"縮小",cylFull:"全屏",cylHint:"雙指縮放 · 全屏中拖動旋轉 · 點海報看詳情",fanH:"按媒介選 — 串流扇",fanHint:"點按磁碟，擋板滑開並按該平台篩選。左右滑動可轉動扇面。"},
+ pt:{viewCyl:"Cilindro",cylDive:"Mergulhar",cylReset:"Visão geral",cylAll:"Todas as décadas",cylZoomIn:"Aproximar",cylZoomOut:"Afastar",cylFull:"Tela cheia",cylHint:"Pinça para zoom · arraste para girar em tela cheia · toque num póster para detalhes",fanH:"Escolher por meio — o leque de streaming",fanHint:"Toque num disco e sua persiana se abre, filtrando por esse serviço. Deslize para o lado para girar o leque."},
+ de:{viewCyl:"Zylinder",cylDive:"Eintauchen",cylReset:"Übersicht",cylAll:"Alle Jahrzehnte",cylZoomIn:"Vergrößern",cylZoomOut:"Verkleinern",cylFull:"Vollbild",cylHint:"Pinch zum Zoomen · im Vollbild ziehen zum Drehen · Poster antippen für Details",fanH:"Nach Medium wählen — der Streaming-Fächer",fanHint:"Tippen Sie auf eine Disk: Ihr Verschluss öffnet sich und filtert nach diesem Dienst. Seitlich wischen dreht den Fächer."},
+ it:{viewCyl:"Cilindro",cylDive:"Immergiti",cylReset:"Panoramica",cylAll:"Tutti i decenni",cylZoomIn:"Ingrandisci",cylZoomOut:"Rimpicciolisci",cylFull:"Schermo intero",cylHint:"Pizzica per zoomare · trascina per ruotare a schermo intero · tocca un poster per i dettagli",fanH:"Scegli per mezzo — il ventaglio dello streaming",fanHint:"Tocca un disco: la sua serrandina si apre e filtra per quel servizio. Scorri di lato per ruotare il ventaglio."}
 };
 Object.keys(UI3).forEach(function(l){ if (UI[l]) { for (var k in UI3[l]) UI[l][k] = UI3[l][k]; } });
 
@@ -839,6 +866,84 @@ function renderFacets(){
   var ps = document.getElementById("provCCSel");
   if (ps) ps.addEventListener("change", function(){ F.provCC = ps.value; render(); });
 }
+/* ---------------- NFM-3 (2026-12-22): media fan ----------------
+   Floppy Stack grammar, re-invented from its described behaviour only
+   (source is members-only; nothing was copied): a collection shown as a
+   fan of disks, the medium's own mechanism — the sliding metal shutter —
+   as the star of the motion, and direct manipulation throughout (tap a
+   disk to open/close its shutter, drag sideways to turn the fan; no
+   separate execute button). The disks are the watch-provider choice:
+   the top services for the currently linked country. Selecting a disk
+   toggles the very same F.providers filter as the facet chips above. */
+var FAN = { built:false, key:"", rot:0, moved:0 };
+function fanProviders(){
+  var fcc = F.provCC || linkedCC();
+  var pcount = {};
+  FILMS.forEach(function(f){ provNames(f, fcc).forEach(function(n){ pcount[n] = (pcount[n] || 0) + 1; }); });
+  return Object.keys(pcount).sort(function(a, b){ return pcount[b] - pcount[a] || a.localeCompare(b); })
+    .slice(0, 7).map(function(n){ return { name:n, n:pcount[n] }; });
+}
+function renderFan(){
+  var wrap = document.getElementById("fanWrap"); if (!wrap) return;
+  var provs = fanProviders();
+  if (provs.length < 2){ wrap.innerHTML = ""; FAN.built = false; return; }
+  var key = provs.map(function(p){ return p.name; }).join("|") + ":" + (F.provCC || linkedCC()) + ":" + LANG
+    + ":" + Object.keys(F.providers).sort().join(",");
+  if (FAN.built && FAN.key === key && wrap.querySelector(".fan-stage")){ fanApply(); return; }
+  FAN.key = key; FAN.built = true;
+  var h = '<div class="fan-head">' + esc(t("fanH")) + '</div>'
+    + '<div class="fan-stage" id="fanStage">'
+    + provs.map(function(p){
+        return '<button type="button" class="fan-disk" data-fan="' + esc(p.name) + '" aria-pressed="' + (F.providers[p.name] ? "true" : "false") + '">'
+          + '<span class="fan-shutter" aria-hidden="true"></span>'
+          + '<span class="fan-label">' + esc(p.name) + '</span>'
+          + '<span class="fan-n">' + p.n + ' ' + esc(t("films")) + '</span></button>';
+      }).join("")
+    + '</div><p class="fan-hint">' + esc(t("fanHint")) + '</p>';
+  wrap.innerHTML = h;
+  fanBind();
+  fanApply();
+}
+function fanApply(){
+  var st = document.getElementById("fanStage"); if (!st) return;
+  var disks = st.querySelectorAll(".fan-disk");
+  var N = disks.length;
+  var spread = N > 1 ? Math.min(100, Math.max(52, (N - 1) * 16)) : 0;
+  disks.forEach(function(d, i){
+    var c = N === 1 ? 0 : (i / (N - 1) - 0.5);
+    d.style.transform = "rotate(" + (c * spread + FAN.rot).toFixed(2) + "deg)";
+    d.style.zIndex = String(100 - Math.round(Math.abs(c) * 40));
+    var on = !!F.providers[d.getAttribute("data-fan")];
+    d.classList.toggle("on", on);
+    d.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function fanBind(){
+  var st = document.getElementById("fanStage"); if (!st || st.__fanBound) return;
+  st.__fanBound = true;
+  st.addEventListener("click", function(e){
+    if (FAN.moved > 6) return;
+    var b = e.target.closest ? e.target.closest(".fan-disk") : null;
+    if (!b) return;
+    var n = b.getAttribute("data-fan");
+    if (F.providers[n]) delete F.providers[n]; else F.providers[n] = 1;
+    render();
+  });
+  var drag = null;
+  st.addEventListener("pointerdown", function(e){
+    drag = { x:e.clientX, rot:FAN.rot }; FAN.moved = 0;
+  });
+  st.addEventListener("pointermove", function(e){
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    FAN.moved = Math.max(FAN.moved, Math.abs(dx));
+    FAN.rot = Math.max(-28, Math.min(28, drag.rot + dx * 0.12));
+    fanApply();
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev){
+    st.addEventListener(ev, function(){ drag = null; setTimeout(function(){ FAN.moved = 0; }, 60); });
+  });
+}
 function condList(){
   var out = [];
   if (F.q) out.push({label:"「"+F.q+"」", clear:function(){ F.q=""; document.getElementById("q").value=""; }});
@@ -914,6 +1019,7 @@ function renderViewBtn(){
 }
 function render(){
   renderFacets();
+  renderFan();
   renderActive();
   applyFacetSplit();
   renderExtras();
@@ -960,7 +1066,15 @@ function render(){
    Tapping a poster opens its record in either mode. */
 var CYL = { built:false, key:"", rings:[], D:0, s:1, sFit:1, tx:0, ty:0, rot:0, focus:-1,
   anim:null, pointers:{}, suppress:false, lastTap:0, total:0,
-  fsOn:false, fsSavedScroll:0, fsSavedOverflow:"", vel:0, glide:null };
+  fsOn:false, fsSavedScroll:0, fsSavedOverflow:"", vel:0, glide:null 
+  vel:{ s:0, tx:0, ty:0, rot:0 }, tgt:null, spr:null, nowKey:"" };
+  vel:{ s:0, tx:0, ty:0, rot:0 }, tgt:null, spr:null, nowKey:"" };
+/* ---- NFM-1 (2026-12-22): real spring integration, Kinetics-style.
+   A spring is two numbers, not a duration: spring(stiffness, damping).
+   Retargeting mid-flight keeps the current velocity, so an interrupted
+   move never loses its speed (cubic-bezier tweens cannot do this). */
+var SPR = { cyl:{ k:170, c:26 }, sheet:{ k:210, c:25 } };
+function reduceMotion(){ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
 var CYL_PW = 40, CYL_PH = 60, CYL_SLOT = 46, CYL_GAP = 72, CYL_MINR = 60, CYL_MAXS = 3.6;
 function cylThumb(u){ return u ? u.replace("/w500/", "/w185/") : u; }
 function cylGroups(list){
@@ -1014,6 +1128,7 @@ function renderCyl(){
     + '<button type="button" class="cyl-btn" id="cylOutBtn" aria-label="' + esc(t("cylZoomOut")) + '">−</button>'
     + '<button type="button" class="cyl-btn" id="cylInBtn" aria-label="' + esc(t("cylZoomIn")) + '">+</button>'
     + '<button type="button" class="cyl-btn" id="cylResetBtn">' + esc(t("cylReset")) + '</button></div>'
+    + '<div class="cyl-now" id="cylNow"><span class="cyl-now-count" id="cylNowCount"></span><span class="cyl-now-title" id="cylNowTitle"></span><span class="cyl-now-bar" aria-hidden="true"><span id="cylNowFill"></span></span></div>'
     + '<p class="cyl-hint">' + esc(t("cylHint")) + '</p></div>';
   root.innerHTML = h;
   CYL.built = true;
@@ -1039,25 +1154,55 @@ function cylFit(animate){
   var to = { s:CYL.sFit, tx:0, ty:0, rot:0 };
   if (animate){ cylAnim(to, 550); } else { CYL.s = to.s; CYL.tx = 0; CYL.ty = 0; CYL.rot = 0; cylApply(); }
 }
+function cylStopSpring(){
+  if (CYL.spr) cancelAnimationFrame(CYL.spr);
+  CYL.spr = null; CYL.tgt = null; CYL.vel = { s:0, tx:0, ty:0, rot:0 };
+}
 function cylAnim(to, dur){
-  if (CYL.anim) cancelAnimationFrame(CYL.anim);
-  var from = { s:CYL.s, tx:CYL.tx, ty:CYL.ty, rot:CYL.rot };
-  if (to.rot === undefined){ to = { s:to.s, tx:to.tx, ty:to.ty, rot:from.rot }; }
+  /* NFM-1: the camera is now spring-driven (spring(170, 26)). The `dur`
+     argument is accepted for call-site compatibility and ignored — the
+     spring's stiffness/damping pair replaces the fixed-duration tween.
+     Velocity lives in CYL.vel and survives retargeting. */
+  if (to.rot === undefined){ to = { s:to.s, tx:to.tx, ty:to.ty, rot:CYL.rot }; }
   else {
-    var d = ((to.rot - from.rot) % 360 + 540) % 360 - 180;
-    to = { s:to.s, tx:to.tx, ty:to.ty, rot:from.rot + d };
+    var d = ((to.rot - CYL.rot) % 360 + 540) % 360 - 180;
+    to = { s:to.s, tx:to.tx, ty:to.ty, rot:CYL.rot + d };
   }
-  var t0 = performance.now(); dur = dur || 600;
+  if (reduceMotion()){
+    CYL.s = to.s; CYL.tx = to.tx; CYL.ty = to.ty; CYL.rot = to.rot;
+    cylStopSpring(); cylApply(); return;
+  }
+  CYL.tgt = to;
+  if (CYL.spr) return;
+  var last = performance.now();
   var step = function(now){
-    var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    CYL.s = from.s + (to.s - from.s) * e;
-    CYL.tx = from.tx + (to.tx - from.tx) * e;
-    CYL.ty = from.ty + (to.ty - from.ty) * e;
-    CYL.rot = from.rot + (to.rot - from.rot) * e;
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var tg = CYL.tgt;
+    if (!tg){ CYL.spr = null; return; }
+    var ch = ["s", "tx", "ty", "rot"];
+    var sub = Math.max(1, Math.ceil(dt / (1 / 240))), h = dt / sub, i, key;
+    for (i = 0; i < sub; i++){
+      for (var q = 0; q < ch.length; q++){
+        key = ch[q];
+        var acc = -SPR.cyl.k * (CYL[key] - tg[key]) - SPR.cyl.c * CYL.vel[key];
+        CYL.vel[key] += acc * h;
+        CYL[key] += CYL.vel[key] * h;
+      }
+    }
+    var settled = true;
+    for (var q2 = 0; q2 < ch.length; q2++){
+      key = ch[q2];
+      var posTol = key === "rot" ? 0.02 : 0.0008, velTol = key === "rot" ? 0.6 : 0.004;
+      if (Math.abs(CYL[key] - tg[key]) > posTol || Math.abs(CYL.vel[key]) > velTol) settled = false;
+    }
+    if (settled){
+      for (var q3 = 0; q3 < ch.length; q3++){ CYL[ch[q3]] = tg[ch[q3]]; CYL.vel[ch[q3]] = 0; }
+      CYL.tgt = null; CYL.spr = null; cylApply(); return;
+    }
     cylApply();
-    CYL.anim = k < 1 ? requestAnimationFrame(step) : null;
+    CYL.spr = requestAnimationFrame(step);
   };
-  CYL.anim = requestAnimationFrame(step);
+  CYL.spr = requestAnimationFrame(step);
 }
 function cylApply(){
   var disc = document.getElementById("cylDisc"); if (!disc) return;
@@ -1081,6 +1226,32 @@ function cylChrome(){
     read.innerHTML = focused
       ? "<b>" + focused.decade + "s</b> · " + focused.films.length + " " + esc(t("films"))
       : "<b>" + esc(t("cylAll")) + "</b> · " + CYL.total + " " + esc(t("films"));
+  }
+  /* NFM-2: Ring-style position readout — the poster nearest the top of its
+     ring is the current selection; counter, title and progress stay in
+     sync with the rotation. DOM writes happen only when the selection
+     actually changes (this runs on every cylApply, i.e. every frame). */
+  var nc = document.getElementById("cylNowCount"), nt = document.getElementById("cylNowTitle"), nf = document.getElementById("cylNowFill");
+  if (nc && nt && nf && CYL.rings.length){
+    var pool = focused ? [focused] : CYL.rings, best = null;
+    pool.forEach(function(rg){
+      var N = rg.films.length;
+      rg.films.forEach(function(f, j){
+        var disp = (j / N) * 360 + CYL.rot;
+        var m = ((disp % 360) + 360) % 360;
+        var dist = Math.min(m, 360 - m);
+        if (!best || dist < best.dist) best = { f:f, j:j, N:N, decade:rg.decade, dist:dist };
+      });
+    });
+    if (best){
+      var nkey = best.f.tmdb + ":" + best.j + ":" + best.decade;
+      if (CYL.nowKey !== nkey){
+        CYL.nowKey = nkey;
+        nc.textContent = best.decade + "s · " + (best.j + 1) + " / " + best.N;
+        nt.textContent = dispTitle(best.f);
+        nf.style.width = ((best.j + 1) / best.N * 100).toFixed(1) + "%";
+      }
+    }
   }
   /* leader lines: label -> the top point of its ring (rings are circles,
      so the top point is rotation-invariant). Coordinates are wrap-relative;
@@ -1178,7 +1349,7 @@ function cylBind(){
   }, { passive:false });
   st.addEventListener("pointerdown", function(e){
     if (e.target.closest && e.target.closest(".cyl-fs-btn")) return;
-    if (CYL.anim){ cancelAnimationFrame(CYL.anim); CYL.anim = null; }
+    cylStopSpring();
     if (CYL.glide){ cancelAnimationFrame(CYL.glide); CYL.glide = null; }
     CYL.vel = 0;
     if (CYL.fsOn){ try { st.setPointerCapture(e.pointerId); } catch (err) {} }
@@ -1275,6 +1446,7 @@ function cylBind(){
   }
 }
 function cylZoomAt(vx, vy, factor){
+  cylStopSpring();
   var ns = Math.max(CYL.sFit * 0.92, Math.min(CYL_MAXS, CYL.s * factor));
   var k = ns / CYL.s;
   CYL.tx = vx - (vx - CYL.tx) * k;
@@ -1421,7 +1593,47 @@ function detailBack(){
   detailNavBack = false;
   detailEl.scrollTop = e.scroll || 0;
 }
+/* NFM-1: detail-sheet spring state (opacity / scale / translateY). */
+var DS = null;
+function sheetApply(){
+  var inner = detailEl.querySelector(".detail-inner");
+  if (!inner || !DS) return;
+  inner.style.opacity = DS.o.toFixed(3);
+  inner.style.transform = "scale(" + DS.s.toFixed(4) + ") translateY(" + DS.y.toFixed(2) + "px)";
+}
+function sheetSpringTo(tg, done){
+  var inner = detailEl.querySelector(".detail-inner");
+  if (!inner){ if (done) done(); return; }
+  if (!DS) DS = { o:0, s:0.96, y:8, vo:0, vs:0, vy:0, raf:null };
+  if (DS.raf) cancelAnimationFrame(DS.raf);
+  if (reduceMotion()){
+    DS.o = tg.o; DS.s = tg.s; DS.y = tg.y; DS.vo = DS.vs = DS.vy = 0; DS.raf = null;
+    sheetApply(); if (done) done(); return;
+  }
+  var last = performance.now();
+  var step = function(now){
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var sub = Math.max(1, Math.ceil(dt / (1 / 240))), h = dt / sub;
+    var chans = [["o", "vo", tg.o], ["s", "vs", tg.s], ["y", "vy", tg.y]];
+    for (var i = 0; i < sub; i++){
+      chans.forEach(function(m){
+        var acc = -SPR.sheet.k * (DS[m[0]] - m[2]) - SPR.sheet.c * DS[m[1]];
+        DS[m[1]] += acc * h; DS[m[0]] += DS[m[1]] * h;
+      });
+    }
+    sheetApply();
+    var settled = Math.abs(DS.o - tg.o) < 0.004 && Math.abs(DS.s - tg.s) < 0.002 && Math.abs(DS.y - tg.y) < 0.05
+      && Math.abs(DS.vo) < 0.02 && Math.abs(DS.vs) < 0.01 && Math.abs(DS.vy) < 0.4;
+    if (settled){
+      DS.o = tg.o; DS.s = tg.s; DS.y = tg.y; DS.vo = DS.vs = DS.vy = 0; DS.raf = null;
+      sheetApply(); if (done) done(); return;
+    }
+    DS.raf = requestAnimationFrame(step);
+  };
+  DS.raf = requestAnimationFrame(step);
+}
 function openDetail(f){
+  var wasOn = detailEl.classList.contains("on") && !detailClosing;
   detailClosing = false;
   if (!detailNavBack && detailEl.classList.contains("on") && currentDetail && currentDetail.tmdb !== f.tmdb){
     detailStack.push({ tmdb: currentDetail.tmdb, scroll: detailEl.scrollTop });
@@ -1475,6 +1687,15 @@ function openDetail(f){
     + '</div>';
   detailEl.innerHTML = h;
   detailEl.classList.add("on");
+  if (!wasOn){
+    /* fresh open: start from the mvModalIn start pose, spring to rest */
+    DS = { o:0, s:0.96, y:8, vo:0, vs:0, vy:0, raf:null };
+    sheetApply();
+    sheetSpringTo({ o:1, s:1, y:0 }, null);
+  } else if (DS){
+    /* reopened mid-close: keep the sheet's current velocity and spring back */
+    sheetSpringTo({ o:1, s:1, y:0 }, null);
+  }
   detailEl.scrollTop = 0;
   document.body.style.overflow = "hidden";
   document.getElementById("dClose").addEventListener("click", closeDetail);
@@ -1530,6 +1751,8 @@ function openDetail(f){
 }
 var detailClosing = false;
 function finishCloseDetail(){
+  if (DS && DS.raf) cancelAnimationFrame(DS.raf);
+  DS = null;
   detailStack = [];
   detailEl.classList.remove("on");
   detailEl.innerHTML = "";
@@ -1541,11 +1764,11 @@ function finishCloseDetail(){
 function closeDetail(){
   if (!detailEl.classList.contains("on") || detailClosing){ finishCloseDetail(); return; }
   var inner = detailEl.querySelector(".detail-inner");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!inner || reduce){ finishCloseDetail(); return; }
+  if (!inner || reduceMotion()){ finishCloseDetail(); return; }
   detailClosing = true;
-  inner.classList.add("mv-modal-out");
-  setTimeout(function(){ if (detailClosing) finishCloseDetail(); }, 180);
+  /* NFM-1: spring out (the mvModalOut endpoint pose), velocity carries. */
+  sheetSpringTo({ o:0, s:0.98, y:0 }, function(){ if (detailClosing) finishCloseDetail(); });
+  setTimeout(function(){ if (detailClosing) finishCloseDetail(); }, 700);
 }
 detailEl.addEventListener("click", function(e){ if (e.target === detailEl) closeDetail(); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDetail(); });
