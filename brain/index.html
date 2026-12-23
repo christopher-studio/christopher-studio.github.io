@@ -5833,7 +5833,8 @@ window.__STUDIO_DICT__ = {"brainSignSub": {"en": "STUDIO C — KNOWLEDGE LIBRARY
   var LANGS=[
     {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
     {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
-    {c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"}
+    {c:"zht",n:"繁體中文",s:"ZHT"},{c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"},
+    {c:"it",n:"Italiano",s:"IT"}
   ];
   var EXTRA={zht:"繁體中文",it:"Italiano"};
   var HTMLLANG={zh:"zh-CN",zht:"zh-TW"};
@@ -7714,8 +7715,154 @@ else init();
 </script>
 
 
+<style>
+/* Lane A additions (2026-12-22): B-3 In-View stagger for the shelf-list
+   view (.bv-list). Additive only — no existing rule changes. Rows start
+   hidden ONLY via the .cu-pre class, which the script below adds and then
+   lands once; reduced-motion (or no IntersectionObserver) never hides a
+   row, so content can never be trapped invisible. */
+.bv-row.cu-pre, .bv-sec-head.cu-pre { opacity: 0; transform: translateY(7px); }
+.bv-row.cu-pre.cu-landed, .bv-sec-head.cu-pre.cu-landed { opacity: 1; transform: none; transition: opacity .45s ease, transform .45s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .bv-row.cu-pre, .bv-sec-head.cu-pre { opacity: 1; transform: none; transition: none; }
+}
+</style>
+<script>
+/* Lane A (2026-12-22) — B-1 shelf-count CountUp + B-3 In-View stagger,
+   for the BRAIN shelf-list view (.bv-list).
+   Standing rule X-6: CountUp animates INVENTORY TOTALS ONLY — here, the
+   per-shelf real counts (.bv-sec-head .ct, written by buildList from the
+   actual shelf sizes). While searching, those same elements show a live
+   "n / total" reading value; that form is never animated, and a count
+   animation aborts the moment the text stops being the plain count.
+   NOTE: the grand total has no display surface on this page — module
+   23's #libMeta belonged to the shelf screen abolished in the
+   2026-11-16 library unification (its DOM no longer exists), so there
+   is no total element to count up without inventing new UI.
+   Landing is driven by IntersectionObserver, backed by a rect sweep on
+   scroll / resize / view-open: elements that were armed while the list
+   was hidden can otherwise miss their intersection callback in some
+   browsers, and a row must never stay invisible. Every animation runs
+   once; prefers-reduced-motion leaves the settled values untouched. */
+(function () {
+  "use strict";
+  var REDUCED = false;
+  try { REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (REDUCED) return;
+  var hasIO = typeof window.IntersectionObserver === "function";
+  var staggerBudget = 120; /* perf cap: the list holds ~2,800 rows; land at most this many per page load */
+  var seen = new WeakSet();
+  var pending = [];
+  function land(el) {
+    if (el.classList.contains("cu-pre")) el.classList.add("cu-landed");
+    if (el.hasAttribute("data-cu-count")) runCount(el);
+    var i = pending.indexOf(el);
+    if (i >= 0) pending.splice(i, 1);
+    if (io) io.unobserve(el);
+  }
+  var io = null;
+  if (hasIO) {
+    io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) land(en.target); });
+    }, { rootMargin: "80px 0px" });
+  }
+  function arm(el) {
+    seen.add(el);
+    pending.push(el);
+    if (io) io.observe(el);
+  }
+  function sweep() {
+    if (!pending.length) return;
+    var vh = window.innerHeight || 844;
+    for (var i = pending.length - 1; i >= 0; i--) {
+      var el = pending[i];
+      if (!el.isConnected) { pending.splice(i, 1); continue; }
+      var r = el.getBoundingClientRect();
+      if (r.bottom > -80 && r.top < vh + 80 && r.width > 0) land(el);
+    }
+  }
+  function runCount(el) {
+    var target = parseInt(el.getAttribute("data-cu-count"), 10);
+    if (!(target > 0)) return;
+    var t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 900);
+      var e = 1 - Math.pow(1 - k, 3);
+      if (!/^\d+$/.test(el.textContent || "")) return; /* search took over: abort, never fight it */
+      el.textContent = String(Math.round(target * e));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function scan(root) {
+    if (!root) return;
+    var counts = root.querySelectorAll(".bv-sec-head .ct");
+    for (var i = 0; i < counts.length; i++) {
+      var c = counts[i];
+      if (seen.has(c)) continue;
+      var txt = (c.textContent || "").trim();
+      if (!/^\d+$/.test(txt)) continue; /* "n / total" search form: not an inventory display */
+      var v = parseInt(txt, 10);
+      if (v > 0) { c.setAttribute("data-cu-count", String(v)); arm(c); }
+    }
+    if (staggerBudget > 0) {
+      var rows = root.querySelectorAll(".bv-sec-head:not(.cu-pre), .bv-row:not(.cu-pre)");
+      for (var j = 0; j < rows.length && staggerBudget > 0; j++) {
+        var r = rows[j];
+        if (seen.has(r)) continue;
+        r.classList.add("cu-pre");
+        r.style.transitionDelay = Math.min((j % 12) * 45, 360) + "ms";
+        arm(r);
+        staggerBudget--;
+      }
+    }
+    sweep();
+  }
+  var queued = false;
+  function queueScan(root) {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; scan(root); });
+  }
+  var listEl = null, sweepQueued = false;
+  function queueSweep() {
+    if (sweepQueued) return;
+    sweepQueued = true;
+    requestAnimationFrame(function () { sweepQueued = false; sweep(); });
+  }
+  function discover() {
+    if (listEl) return;
+    var v = document.querySelector(".bv-list");
+    if (v) {
+      listEl = v;
+      new MutationObserver(function () { queueScan(listEl); }).observe(listEl, { childList: true, subtree: true });
+      new MutationObserver(queueSweep).observe(listEl, { attributes: true, attributeFilter: ["hidden", "class", "style"] });
+      listEl.addEventListener("scroll", queueSweep, { passive: true });
+      window.addEventListener("resize", queueSweep);
+      document.addEventListener("click", function () { setTimeout(queueSweep, 60); }, true);
+      scan(listEl);
+      setTimeout(queueSweep, 600);
+      setTimeout(queueSweep, 1600);
+    }
+  }
+  new MutationObserver(discover).observe(document.body, { childList: true, subtree: true });
+  discover();
+})();
+</script>
+
+
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 <script src="assets/brain-map3d.js"></script>
+<!-- X-2 footer elevation (footer.design grammar) for BRAIN.
+     INSERT: immediately BEFORE the room's existing <footer> content (or as the
+     first child of the existing <footer>). Do not remove or move the existing
+     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">BRAIN</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../signs/">HANDS</a></nav>
+</div>
+<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid rgba(128,128,128,.35)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:inherit;opacity:.62;font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{opacity:1}</style>
 </body>
 </html>
