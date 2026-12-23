@@ -718,6 +718,8 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
 @media (prefers-reduced-motion: reduce){.ag-gauge-logo .agl-fill{transition:none}}
 .ag-gauge-state{margin-top:9px;font-size:12.5px;line-height:1.55;color:var(--dim)}
 .ag-gauge-state:empty{display:none}
+.ag-gauge-live{margin-top:5px;font-size:11.5px;line-height:1.5;color:var(--dim);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-gauge-live:empty{display:none}
 .ag-gauge-actions{margin-top:10px;text-align:right}
 .ag-gauge-actions:empty{display:none}
 .ag-gauge-dismiss{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--dim);background:transparent;border:1px solid var(--edge);border-radius:99px;padding:5px 10px;cursor:pointer}
@@ -2214,6 +2216,7 @@ body.sq .tile-sub{height:32px}
     <p class="sob-label"><span id="sobLabel">オフライン保存の進み具合</span><span class="sob-pct" id="sobPct">—</span></p>
     <div class="sob-track"><div class="sob-fill" id="sobFill"></div></div>
     <p class="sob-state" id="sobState"></p>
+    <p class="sob-live" id="sobLive" hidden></p>
     <button type="button" class="sob-btn" id="sobBtn">ダウンロード</button>
   </div>
     </div>
@@ -4010,6 +4013,7 @@ body.sq .tile-sub{height:32px}
       <p class="ag-gauge-label"><span id="appGuideGaugeLabel">オフライン保存の進み具合</span><span class="ag-gauge-pct" id="appGuideGaugePct">—</span></p>
       <div class="ag-gauge-logo" aria-hidden="true"><span class="agl-base">CHRISTOPHER STUDIO</span><span class="agl-fill" id="appGuideGaugeFill"><span class="agl-fill-in">CHRISTOPHER STUDIO</span></span></div>
       <p class="ag-gauge-state" id="appGuideGaugeState"></p>
+      <p class="ag-gauge-live" id="appGuideGaugeLive" hidden></p>
       <p class="ag-gauge-actions"><button type="button" class="ag-gauge-dismiss" id="appGuideGaugeDismiss">二度と表示しない</button></p>
     </div>
     <p class="ag-intro" id="appGuideOffNote">画像もゲームも、同じ1回のダウンロードに全部含まれます。1つずつ開く必要はありません。途中で止まっても、もう一度ボタンを押せば続きから保存されます。</p>
@@ -4387,6 +4391,54 @@ window.__AG_TEXT__ = {
   "de": "Bisher {saved} von {total} Dateien gespeichert.",
   "it": "{saved} file salvati su {total} finora."
  },
+ "gaugeBytes": {
+  "en": "{savedSize} of {totalSize} saved so far.",
+  "ja": "{totalSize} \u306E\u3046\u3061 {savedSize} \u3092\u4FDD\u5B58\u6E08\u307F\u3002",
+  "ko": "\uC9C0\uAE08\uAE4C\uC9C0 {totalSize} \uC911 {savedSize} \uC800\uC7A5\uB428.",
+  "es": "{savedSize} de {totalSize} guardados por ahora.",
+  "fr": "{savedSize} enregistr\u00E9s sur {totalSize} pour le moment.",
+  "zh": "\u76EE\u524D\u5DF2\u4FDD\u5B58 {savedSize} / {totalSize}\u3002",
+  "zht": "\u76EE\u524D\u5DF2\u5132\u5B58 {savedSize} / {totalSize}\u3002",
+  "pt": "{savedSize} de {totalSize} salvos at\u00E9 agora.",
+  "de": "Bisher {savedSize} von {totalSize} gespeichert.",
+  "it": "Finora salvati {savedSize} su {totalSize}."
+ },
+ "gaugeNow": {
+  "en": "Now saving: {file}",
+  "ja": "\u4FDD\u5B58\u4E2D\uFF1A {file}",
+  "ko": "\uC800\uC7A5 \uC911: {file}",
+  "es": "Guardando: {file}",
+  "fr": "Enregistrement : {file}",
+  "zh": "\u6B63\u5728\u4FDD\u5B58\uFF1A{file}",
+  "zht": "\u6B63\u5728\u5132\u5B58\uFF1A{file}",
+  "pt": "Salvando: {file}",
+  "de": "Wird gespeichert: {file}",
+  "it": "Salvataggio in corso: {file}"
+ },
+ "gaugeRateFiles": {
+  "en": "{n} files/s",
+  "ja": "{n} \u4EF6/\u79D2",
+  "ko": "{n}\uAC1C/\uCD08",
+  "es": "{n} archivos/s",
+  "fr": "{n} fichiers/s",
+  "zh": "{n} \u4E2A/\u79D2",
+  "zht": "{n} \u500B/\u79D2",
+  "pt": "{n} arquivos/s",
+  "de": "{n} Dateien/s",
+  "it": "{n} file/s"
+ },
+ "gaugeRateMB": {
+  "en": "{n} MB/s",
+  "ja": "{n} MB/\u79D2",
+  "ko": "{n} MB/\uCD08",
+  "es": "{n} MB/s",
+  "fr": "{n} Mo/s",
+  "zh": "{n} MB/\u79D2",
+  "zht": "{n} MB/\u79D2",
+  "pt": "{n} MB/s",
+  "de": "{n} MB/s",
+  "it": "{n} MB/s"
+ },
  "gaugeDone": {
   "en": "All rooms are saved — everything opens offline.",
   "ja": "全ての部屋が保存されました。圏外でも開けます。",
@@ -4514,6 +4566,40 @@ window.__AG_TEXT__ = {
       var gFill = document.getElementById("appGuideGaugeFill");
       var gState = document.getElementById("appGuideGaugeState");
       var gLang = cur, gProg = null;
+      var gLive = document.getElementById("appGuideGaugeLive");
+      function gTxt(k){ var T = window.__AG_TEXT__ || {}; var e = T[k]; return e ? (e[gLang] || e.en || "") : ""; }
+      function gFmtSize(b){
+        if(typeof b !== "number" || !(b > 0)) return "";
+        if(b < 1048576) return Math.max(1, Math.round(b / 1024)) + " KB";
+        var mb = b / 1048576;
+        return (mb < 100 ? mb.toFixed(1) : Math.round(mb)) + " MB";
+      }
+      function gRateText(lv){
+        if(!lv) return "";
+        if(lv.byteRate && lv.byteRate >= 104858){
+          var tm = gTxt("gaugeRateMB");
+          return tm ? tm.split("{n}").join((lv.byteRate / 1048576).toFixed(1)) : "";
+        }
+        if(lv.rate && lv.rate > 0){
+          var tf = gTxt("gaugeRateFiles");
+          return tf ? tf.split("{n}").join(lv.rate >= 10 ? String(Math.round(lv.rate)) : lv.rate.toFixed(1)) : "";
+        }
+        return "";
+      }
+      function gLiveText(p){
+        var parts = [];
+        if(p.totalBytes > 0){
+          var tb = gTxt("gaugeBytes");
+          if(tb) parts.push(tb.split("{savedSize}").join(gFmtSize(p.savedBytes || 0)).split("{totalSize}").join(gFmtSize(p.totalBytes)));
+        }
+        if(p.live && p.live.now){
+          var nw = gTxt("gaugeNow");
+          if(nw) parts.push(nw.split("{file}").join(p.live.now));
+          var rt = gRateText(p.live);
+          if(rt) parts.push(rt);
+        }
+        return parts.join(" \u00B7 ");
+      }
       document.addEventListener("studio-lang-change", function(ev){
         gLang = (ev && ev.detail && ev.detail.lang) || gLang;
         gRender();
@@ -4538,6 +4624,14 @@ window.__AG_TEXT__ = {
           if(tpl) tpl = tpl.split("{saved}").join(saved).split("{total}").join(total);
         }
         if(gState && tpl) gState.textContent = tpl;
+        if(gLive){
+          if(doneAll){ gLive.hidden = true; }
+          else{
+            var glt = gLiveText(gProg);
+            gLive.hidden = !glt;
+            if(glt) gLive.textContent = glt;
+          }
+        }
       }
       function gVer(p){
         return p && p.version ? String(p.version) : (p ? "total-" + p.total : "");
@@ -4633,7 +4727,8 @@ window.__AG_TEXT__ = {
           var pct = total ? Math.round(saved * 100 / total) : 0;
           var T = window.__AG_TEXT__ || {};
           var d = T.dlBtn, label = d && (d[gLang] || d.en);
-          dlText.textContent = label ? (label + " " + pct + "%") : (pct + "%");
+          var bytesNote = (gProg.savedBytes > 0) ? " \u00B7 " + gFmtSize(gProg.savedBytes) : "";
+          dlText.textContent = (label ? (label + " " + pct + "%") : (pct + "%")) + bytesNote;
           dlText.hidden = false;
           gBtn.classList.add("is-dl");
         }else{
@@ -9599,6 +9694,8 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   background:linear-gradient(90deg,#c1271b,#ff3b30);
   transition:width .5s ease; }
 .sob-state{ margin:8px 0 0; font-size:12.5px; line-height:1.5; opacity:.85; }
+.sob-live{ margin:5px 0 0; font-size:11.5px; line-height:1.5; opacity:.7;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .sob-btn{ display:block; width:100%; margin:12px 0 0; padding:13px 16px;
   border:0; border-radius:12px; cursor:pointer;
   background:#161616; color:#f7ead1;
@@ -9633,8 +9730,9 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     var pctEl = document.getElementById("sobPct");
     var fill = document.getElementById("sobFill");
     var stateEl = document.getElementById("sobState");
+    var liveEl = document.getElementById("sobLive");
     var btn = document.getElementById("sobBtn");
-    var WANT_VERSION = "v5";
+    var WANT_VERSION = "v6";
     var FLAG = "studio-gauge-dismissed";
     var last = null, lastSaved = -1, lastMove = Date.now(), startedLocal = false, timer = null, lastSend = 0;
     function lang(){ try{ return localStorage.getItem("studio-lang") || "ja"; }catch(e){ return "ja"; } }
@@ -9650,6 +9748,43 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
        see the one report he is owed. */
     var flagAtStart = flag();
     function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    /* Live line (2026-12-23): measured bytes (saved / known total)
+       and, while a round is storing, the file being saved right now
+       plus the recent rate — the felt sense that the download is
+       actually moving. Every part is optional: a worker that does
+       not report a part simply leaves it out. */
+    function fmtSize(b){
+      if(typeof b !== "number" || !(b > 0)) return "";
+      if(b < 1048576) return Math.max(1, Math.round(b / 1024)) + " KB";
+      var mb = b / 1048576;
+      return (mb < 100 ? mb.toFixed(1) : Math.round(mb)) + " MB";
+    }
+    function rateText(lv){
+      if(!lv) return "";
+      if(lv.byteRate && lv.byteRate >= 104858){
+        var tm = T("gaugeRateMB");
+        return tm ? tm.split("{n}").join((lv.byteRate / 1048576).toFixed(1)) : "";
+      }
+      if(lv.rate && lv.rate > 0){
+        var tf = T("gaugeRateFiles");
+        return tf ? tf.split("{n}").join(lv.rate >= 10 ? String(Math.round(lv.rate)) : lv.rate.toFixed(1)) : "";
+      }
+      return "";
+    }
+    function liveText(p){
+      var parts = [];
+      if(p.totalBytes > 0){
+        var tb = T("gaugeBytes");
+        if(tb) parts.push(tb.split("{savedSize}").join(fmtSize(p.savedBytes || 0)).split("{totalSize}").join(fmtSize(p.totalBytes)));
+      }
+      if(p.live && p.live.now){
+        var nw = T("gaugeNow");
+        if(nw) parts.push(nw.split("{file}").join(p.live.now));
+        var rt = rateText(p.live);
+        if(rt) parts.push(rt);
+      }
+      return parts.join(" \u00B7 ");
+    }
     function render(p){
       if(!p || p.version !== WANT_VERSION) return;
       last = p;
@@ -9662,6 +9797,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
         pctEl.textContent = "100%";
         fill.style.width = "100%";
         stateEl.textContent = T("gaugeDone");
+        if(liveEl) liveEl.hidden = true;
         btn.hidden = true;
         bar.hidden = false;
         setFlag(p.version);
@@ -9679,6 +9815,11 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       fill.style.width = pct + "%";
       var tpl = T("gaugeSaving");
       stateEl.textContent = tpl ? tpl.split("{saved}").join(saved).split("{total}").join(total) : "";
+      if(liveEl){
+        var lt = liveText(p);
+        liveEl.hidden = !lt;
+        if(lt) liveEl.textContent = lt;
+      }
       if(saved !== lastSaved){ lastSaved = saved; lastMove = Date.now(); }
       var saving = !!p.fullStarted || startedLocal;
       var stalled = Date.now() - lastMove > 30000;
