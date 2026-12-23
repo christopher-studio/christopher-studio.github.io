@@ -428,11 +428,12 @@
     }
     return { values: [a[0][0], a[1][1], a[2][2]], vectors: v };
   }
-  function buildView(item, lo){
-    var sphereGeo = lo ? GL.sphereGeoLo : GL.sphereGeo;
-    var cylGeo = lo ? GL.cylGeoLo : GL.cylGeo;
-    var atoms = item.atoms, bonds = item.bonds;
-    var cx = 0, cy = 0, cz = 0, i, a;
+  /* Local molecule geometry shared by buildView and the overview LOD:
+     centroid -> PCA axes -> unit-radius normalisation. The math is the
+     original buildView computation, extracted unchanged. */
+  function molLocal(item){
+    var atoms = item.atoms;
+    var cx = 0, cy = 0, cz = 0, i;
     for (i = 0; i < atoms.length; i++){ cx += atoms[i].x; cy += atoms[i].y; cz += atoms[i].z; }
     cx /= atoms.length; cy /= atoms.length; cz /= atoms.length;
     var pts = atoms.map(function(at){ return [at.x - cx, at.y - cy, at.z - cz]; });
@@ -476,6 +477,15 @@
     }
     var s = 1 / R;
     var P = rp.map(function(p){ return new THREE.Vector3(p[0] * s, p[1] * s, p[2] * s); });
+    return { P: P, s: s };
+  }
+  function buildView(item, lo){
+    var sphereGeo = lo ? GL.sphereGeoLo : GL.sphereGeo;
+    var cylGeo = lo ? GL.cylGeoLo : GL.cylGeo;
+    var atoms = item.atoms, bonds = item.bonds;
+    var loc = molLocal(item);
+    var P = loc.P, s = loc.s;
+    var i, a;
     var mats = {};
     function matFor(e){
       if (mats[e]) return mats[e];
@@ -619,11 +629,11 @@
         }
       }
     }
-    if (typeof WK !== "undefined" && WK.built && state.mode === "walk" && state.sub === "walk") alive = true;
+    if (typeof WK !== "undefined" && WK.built && state.mode === "walk") alive = true;
     if (dOpen) alive = true;
     rafId = alive ? requestAnimationFrame(tick) : null;
   }
-  function kick(){ if (!rafId) rafId = requestAnimationFrame(tick); }
+  function kick(){ if (typeof WK !== "undefined") WK.ovStatic = false; if (!rafId) rafId = requestAnimationFrame(tick); }
 
   /* ---------- audio (focus blip, from the prototype) ---------- */
   var actx = null;
@@ -886,7 +896,7 @@
     if (resizeT) clearTimeout(resizeT);
     resizeT = setTimeout(function(){
       layoutFields();
-      if (state.mode === "walk" && state.sub === "chart") drawChart();
+      if (state.mode === "walk" && state.sub === "chart") WK.labelsDirty = true;
       kick();
     }, 120);
   });
@@ -1186,7 +1196,12 @@
   var WK = {
     built: false, items: [], pos: [], clusterOf: [], idxOf: {},
     scene: null, camera: null, views: {},
-    cur: 0, target: 0, focus: -1, lastBlip: 0, dragging: false, interacted: false
+    cur: 0, target: 0, focus: -1, lastBlip: 0, dragging: false, interacted: false,
+    /* overview (全体図): the same 3D scene with the camera pulled back.
+       zoom 0 = walk, 1 = overview; LOD = instanced ball-and-stick for
+       every molecule, full views only near the focus. */
+    zoom: 0, zoomTarget: 0, ovC: null, ovR: 60, ovClean: false, ovClassOn: false, ovStatic: false, zoomT: 0,
+    lodBuilt: false, lodItems: [], lodHidden: {}, labelsDirty: true, labelSig: ""
   };
   var WK_NEAR = 6;
   var WK_DIST = 4.7;
@@ -1213,6 +1228,14 @@
     addLights(scene);
     WK.scene = scene;
     WK.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 3000);
+    /* overview framing: centroid + bounding radius of the layout
+       (positions themselves are the existing layout data, unchanged) */
+    var cen = new THREE.Vector3();
+    WK.pos.forEach(function(v){ cen.add(v); });
+    cen.multiplyScalar(1 / WK.pos.length);
+    var bR = 0;
+    WK.pos.forEach(function(v){ var d = v.distanceTo(cen); if (d > bR) bR = d; });
+    WK.ovC = cen; WK.ovR = bR + 1.6;
     var i, p, q;
     var dotCv = document.createElement("canvas");
     dotCv.width = dotCv.height = 64;
@@ -1223,16 +1246,6 @@
     drg.addColorStop(1, "rgba(255,255,255,0)");
     dg.fillStyle = drg; dg.fillRect(0, 0, 64, 64);
     var dotTex = new THREE.CanvasTexture(dotCv);
-    var pg = new THREE.BufferGeometry();
-    var parr = new Float32Array(WK.pos.length * 3);
-    WK.pos.forEach(function(v, k){ parr[k * 3] = v.x; parr[k * 3 + 1] = v.y; parr[k * 3 + 2] = v.z; });
-    pg.setAttribute("position", new THREE.BufferAttribute(parr, 3));
-    WK.pointGeo = pg;
-    WK.pointArr = parr;
-    scene.add(new THREE.Points(pg, new THREE.PointsMaterial({
-      color: 0xcfe2ff, size: 1.5, sizeAttenuation: true, map: dotTex,
-      transparent: true, opacity: 0.95, depthWrite: false
-    })));
     /* constellation lines: structural relations from the layout data —
        Tanimoto >= 0.40 pairs and same-Murcko-scaffold pairs */
     var lp = [], lg2 = [];
@@ -1273,6 +1286,124 @@
         blending: THREE.AdditiveBlending, depthWrite: false
       })));
     });
+    buildLOD();
+  }
+  /* ---------- overview LOD: every molecule as real ball-and-stick ----------
+     One InstancedMesh per element (atoms) + one for bonds. Instance
+     transforms reuse molLocal() and the same base orientation as
+     buildView, so a molecule looks identical in LOD and in a full view.
+     Far LOD uses low-segment geometry and MeshStandardMaterial (no
+     clearcoat) — at overview distance the molecule's ball-and-stick
+     shape stays readable; it never degenerates into points/symbols. */
+  var LOD_ZERO = null;
+  function lodSetItem(k, visible){
+    var rec = WK.lodItems[k];
+    if (!rec) return;
+    if (visible === !WK.lodHidden[k]) return;
+    WK.lodHidden[k] = !visible;
+    var m = new THREE.Matrix4(), touched = {};
+    rec.atoms.forEach(function(a){
+      if (visible){
+        m.copy(rec.base).multiply(a.local);
+      } else m.copy(LOD_ZERO);
+      a.mesh.setMatrixAt(a.idx, m);
+      touched[a.mesh.uuid] = a.mesh;
+    });
+    rec.bonds.forEach(function(b){
+      if (visible){
+        m.copy(rec.base).multiply(b.local);
+      } else m.copy(LOD_ZERO);
+      b.mesh.setMatrixAt(b.idx, m);
+      touched[b.mesh.uuid] = b.mesh;
+    });
+    Object.keys(touched).forEach(function(u){ touched[u].instanceMatrix.needsUpdate = true; });
+  }
+  function lodSyncWindow(){
+    if (!WK.lodBuilt) return;
+    var want = {};
+    Object.keys(WK.views).forEach(function(k){ want[k] = true; });
+    /* distance culling while walking: LOD molecules far from the focus
+       are subpixel in the 38° walk view, so they rest (zero-scaled).
+       The radius grows with zoom and is unbounded at overview, where
+       every molecule must be present. */
+    var fc = WK.pos[Math.max(0, Math.min(WK.items.length - 1, Math.round(WK.cur)))];
+    var zr = WK.zoom >= 0.55 ? 1e9 : 24 + smoother(Math.max(0, Math.min(1, WK.zoom / 0.55))) * 80;
+    WK.items.forEach(function(_, k){
+      var shouldHide = !!want[k] || (fc && WK.pos[k].distanceTo(fc) > zr);
+      if (shouldHide === !!WK.lodHidden[k]) return;
+      lodSetItem(k, !shouldHide);
+    });
+  }
+  function buildLOD(){
+    if (WK.lodBuilt || !WK.scene) return;
+    WK.lodBuilt = true;
+    LOD_ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+    var RB = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(-0.32, 0.62, 0.05));
+    var perEl = {}, bondList = [];
+    var UP = new THREE.Vector3(0, 1, 0);
+    WK.items.forEach(function(item, k){
+      var rec = { base: new THREE.Matrix4().makeTranslation(WK.pos[k].x, WK.pos[k].y, WK.pos[k].z).multiply(RB), atoms: [], bonds: [] };
+      WK.lodItems[k] = rec;
+      if (!item.atoms) return;
+      var loc = molLocal(item), P = loc.P, s = loc.s;
+      item.atoms.forEach(function(a, i){
+        var arr = perEl[a.e] || (perEl[a.e] = []);
+        arr.push({ rec: rec, off: P[i], rad: elemOf(a.e).r * s });
+      });
+      item.bonds.forEach(function(b){
+        var pa = P[b[0]], pb = P[b[1]], ord = b[2] || 1;
+        var dir = new THREE.Vector3().subVectors(pb, pa);
+        var len = dir.length(); dir.normalize();
+        var perp = new THREE.Vector3().crossVectors(dir, Math.abs(dir.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0)).normalize();
+        var offs = ord === 2 ? [-0.13 * s, 0.13 * s] : [0];
+        var brad = (ord === 2 ? 0.09 : 0.13) * s;
+        var q = new THREE.Quaternion().setFromUnitVectors(UP, dir);
+        offs.forEach(function(off){
+          var mid = new THREE.Vector3().addVectors(pa, pb).multiplyScalar(0.5).addScaledVector(perp, off);
+          bondList.push({ rec: rec, mid: mid, q: q, len: len, rad: brad });
+        });
+      });
+    });
+    var sphereGeo = new THREE.SphereGeometry(1, 7, 5);
+    var m4 = new THREE.Matrix4(), sc = new THREE.Vector3();
+    Object.keys(perEl).forEach(function(e){
+      var list = perEl[e];
+      var col = new THREE.Color(elemOf(e).c);
+      col.convertSRGBToLinear();
+      var mat = new THREE.MeshStandardMaterial({
+        color: col, roughness: 0.38, metalness: 0.0, envMapIntensity: 0.5, toneMapped: false
+      });
+      var mesh = new THREE.InstancedMesh(sphereGeo, mat, list.length);
+      mesh.frustumCulled = false;
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      list.forEach(function(en, idx){
+        m4.makeTranslation(en.off.x, en.off.y, en.off.z);
+        sc.set(en.rad, en.rad, en.rad);
+        m4.scale(sc);
+        en.rec.atoms.push({ mesh: mesh, idx: idx, local: m4.clone() });
+        mesh.setMatrixAt(idx, en.rec.base.clone().multiply(m4));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      WK.scene.add(mesh);
+    });
+    var cylGeo = new THREE.CylinderGeometry(1, 1, 1, 5, 1, true);
+    var stickMat = new THREE.MeshStandardMaterial({
+      color: 0xb9c0c8, metalness: 0.9, roughness: 0.3, envMapIntensity: 0.6
+    });
+    stickMat.color.convertSRGBToLinear();
+    var bmesh = new THREE.InstancedMesh(cylGeo, stickMat, bondList.length);
+    bmesh.frustumCulled = false;
+    bmesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    bondList.forEach(function(en, idx){
+      m4.compose(en.mid, en.q, sc.set(en.rad, en.len, en.rad));
+      en.rec.bonds.push({ mesh: bmesh, idx: idx, local: m4.clone() });
+      bmesh.setMatrixAt(idx, en.rec.base.clone().multiply(m4));
+    });
+    bmesh.instanceMatrix.needsUpdate = true;
+    WK.scene.add(bmesh);
+    WK.lodAtoms = 0; WK.lodBonds = bondList.length;
+    WK.lodItems.forEach(function(r){ WK.lodAtoms += r.atoms.length; });
+    buildOvAnchors();
   }
   function disposeWalkView(k){
     var v = WK.views[k];
@@ -1302,29 +1433,56 @@
       WK.views[k] = v;
     }
     var winKey = lo + ":" + hi;
-    if (WK.winKey !== winKey && WK.pointArr){
+    if (WK.winKey !== winKey){
       WK.winKey = winKey;
-      for (var k2 = 0; k2 < WK.items.length; k2++){
-        var built = !!WK.views[k2];
-        WK.pointArr[k2 * 3]     = built ? 0 : WK.pos[k2].x;
-        WK.pointArr[k2 * 3 + 1] = built ? -1e6 : WK.pos[k2].y;
-        WK.pointArr[k2 * 3 + 2] = built ? 0 : WK.pos[k2].z;
-      }
-      WK.pointGeo.attributes.position.needsUpdate = true;
+      /* molecules with a full view hide their LOD instances; all
+         others stay visible as instanced ball-and-stick */
+      lodSyncWindow();
     }
   }
   function smoother(x){ return x * x * x * (x * (x * 6 - 15) + 10); }
   var _lk = null, _dv = null;
+  var _wp = null, _op = null, _lt = null, OV_DIR = null;
   function walkFrame(now){
-    if (state.mode !== "walk" || state.sub !== "walk" || !WK.built) return;
+    if (state.mode !== "walk" || !WK.built) return;
     if (detailState.open) return;
     var N = WK.items.length;
     if (!N) return;
     WK.cur += (WK.target - WK.cur) * (REDUCED ? 1 : 0.16);
     if (Math.abs(WK.target - WK.cur) < 0.0005) WK.cur = WK.target;
     var c = WK.cur;
+    /* continuous zoom between the walk camera and the overview camera —
+       one scene, one camera; 全体図 is this same space pulled back.
+       Time-based easing so the transition takes ~1.2s of wall time at
+       any frame rate (a per-frame factor would crawl on slow devices). */
+    if (WK.zoom !== WK.zoomTarget){
+      var dt = WK.zoomT ? Math.min(0.2, Math.max(0.001, (now - WK.zoomT) / 1000)) : 0.016;
+      var zf = REDUCED ? 1 : 1 - Math.exp(-dt / 0.30);
+      WK.zoom += (WK.zoomTarget - WK.zoom) * zf;
+      if (Math.abs(WK.zoomTarget - WK.zoom) < 0.002) WK.zoom = WK.zoomTarget;
+    }
+    WK.zoomT = now;
+    var ovOn = WK.zoom > 0.45;
+    if (ovOn !== WK.ovClassOn){
+      WK.ovClassOn = ovOn;
+      vp.classList.toggle("ov", ovOn);
+    }
     if (GL.ok && WK.scene){
-      ensureWalkViews();
+      if (WK.scene.environment !== GL.envTex && GL.envTex) WK.scene.environment = GL.envTex;
+      if (WK.zoom < 0.55){
+        WK.ovClean = false;
+        ensureWalkViews();
+        /* as the camera pulls back the LOD culling radius must grow —
+           re-sync in coarse zoom bands (a few times per transition) */
+        var band = Math.floor(WK.zoom / 0.09);
+        if (band !== WK.lodBand){ WK.lodBand = band; lodSyncWindow(); }
+      } else if (!WK.ovClean){
+        /* far out: full views retire, every molecule is LOD */
+        WK.ovClean = true;
+        Object.keys(WK.views).forEach(function(k){ disposeWalkView(k); });
+        WK.winKey = null;
+        lodSyncWindow();
+      }
       Object.keys(WK.views).forEach(function(k){
         var v = WK.views[k], idx = +k;
         var th = now / 1000 * BREATH_W + idx * GOLDEN_ANGLE;
@@ -1341,21 +1499,43 @@
       if (!_lk){ _lk = new THREE.Vector3(); _dv = new THREE.Vector3(); }
       _lk.copy(WK.pos[k0]).lerp(WK.pos[k1], fr);
       _dv.copy(wkDir(k0)).lerp(wkDir(k1), fr).normalize();
-      var wpx = Math.max(2, Math.round(walkCanvas.clientWidth * WALL_DPR));
-      var hpx = Math.max(2, Math.round(walkCanvas.clientHeight * WALL_DPR));
+      /* far out, cap the render scale: at overview distance the LOD
+         molecules are a few px across, so DPR 1.0 loses nothing and
+         cuts fill cost; near views keep the full WALL_DPR */
+      var dprNow = WK.zoom > 0.9 ? Math.min(1, WALL_DPR) : WALL_DPR;
+      var wpx = Math.max(2, Math.round(walkCanvas.clientWidth * dprNow));
+      var hpx = Math.max(2, Math.round(walkCanvas.clientHeight * dprNow));
       if (walkCanvas.clientWidth > 0 && walkCanvas.clientHeight > 0){
-        if (walkCanvas.width !== wpx || walkCanvas.height !== hpx){ walkCanvas.width = wpx; walkCanvas.height = hpx; }
+        var sizeChanged = walkCanvas.width !== wpx || walkCanvas.height !== hpx;
+        if (sizeChanged){ walkCanvas.width = wpx; walkCanvas.height = hpx; }
         WK.camera.aspect = wpx / hpx;
         var wf = Math.exp(-Math.pow(c - Math.round(c), 2) / 0.22);
         var dist = WK_DIST / Math.min(1, wpx / hpx) * (1 - 0.13 * wf);
-        WK.camera.position.copy(_lk).addScaledVector(_dv, dist);
-        WK.camera.lookAt(_lk);
+        if (!_wp){ _wp = new THREE.Vector3(); _op = new THREE.Vector3(); _lt = new THREE.Vector3(); OV_DIR = new THREE.Vector3(0.38, 0.30, 1).normalize(); }
+        _wp.copy(_lk).addScaledVector(_dv, dist);
+        /* overview camera: pull straight back until the whole
+           constellation (bounding sphere) fits the frame */
+        var t2 = Math.tan(THREE.MathUtils.degToRad(WK.camera.fov / 2));
+        var ovD = WK.ovR / (t2 * Math.min(1, wpx / hpx)) * 1.05;
+        _op.copy(WK.ovC).addScaledVector(OV_DIR, ovD);
+        var zz = smoother(Math.max(0, Math.min(1, WK.zoom)));
+        WK.camera.position.copy(_wp).lerp(_op, zz);
+        _lt.copy(_lk).lerp(WK.ovC, zz);
+        WK.camera.lookAt(_lt);
         WK.camera.updateProjectionMatrix();
-        GL.renderer.setSize(wpx, hpx, false);
-        GL.renderer.render(WK.scene, WK.camera);
-        var ctx = walkCanvas.getContext("2d");
-        ctx.clearRect(0, 0, wpx, hpx);
-        ctx.drawImage(GL.renderer.domElement, 0, 0, wpx, hpx);
+        /* settled overview = a static scene (LOD instances do not
+           breathe/rotate, camera parked): skip the GL redraw until the
+           next interaction (kick clears ovStatic) or a size change */
+        var settledOv = WK.zoom === 1 && WK.zoomTarget === 1 && WK.cur === WK.target && !WK.dragging;
+        if (!(settledOv && WK.ovStatic && !sizeChanged)){
+          GL.renderer.setSize(wpx, hpx, false);
+          GL.renderer.render(WK.scene, WK.camera);
+          var ctx = walkCanvas.getContext("2d");
+          ctx.clearRect(0, 0, wpx, hpx);
+          ctx.drawImage(GL.renderer.domElement, 0, 0, wpx, hpx);
+          WK.ovStatic = settledOv;
+        }
+        updateOvLabels();
       }
     }
     progressEl.style.width = (N > 1 ? (c / (N - 1)) * 100 : 100).toFixed(1) + "%";
@@ -1402,29 +1582,85 @@
     if (!WK.interacted){ WK.interacted = true; hintEl.classList.add("gone"); }
   }
   var wdrag = { id: null, lastX: 0, lastY: 0, sx: 0, sy: 0, t0: 0, vel: 0, moved: 0 };
+  /* pinch (two pointers) drives the walk<->overview zoom directly;
+     on release the zoom snaps to the nearer end state */
+  var ptrs = {}, pinch = null;
+  function snapZoom(){
+    if (WK.zoom >= 0.5) setSub("chart");
+    else setSub("walk");
+  }
   vp.addEventListener("pointerdown", function(ev){
-    wdrag.id = ev.pointerId; wdrag.lastX = ev.clientX; wdrag.lastY = ev.clientY;
-    wdrag.sx = ev.clientX; wdrag.sy = ev.clientY; wdrag.t0 = performance.now();
-    wdrag.vel = 0; wdrag.moved = 0;
+    ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var ids = Object.keys(ptrs);
+    if (ids.length === 2){
+      var a = ptrs[ids[0]], b = ptrs[ids[1]];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) };
+      wdrag.id = null;
+    } else {
+      wdrag.id = ev.pointerId; wdrag.lastX = ev.clientX; wdrag.lastY = ev.clientY;
+      wdrag.sx = ev.clientX; wdrag.sy = ev.clientY; wdrag.t0 = performance.now();
+      wdrag.vel = 0; wdrag.moved = 0;
+    }
     WK.dragging = true;
     vp.classList.add("dragging");
     try { vp.setPointerCapture(ev.pointerId); } catch (e) {}
     markInteracted();
   });
   vp.addEventListener("pointermove", function(ev){
+    if (ptrs[ev.pointerId]){ ptrs[ev.pointerId].x = ev.clientX; ptrs[ev.pointerId].y = ev.clientY; }
+    if (pinch){
+      var ids = Object.keys(ptrs);
+      if (ids.length === 2){
+        var a = ptrs[ids[0]], b = ptrs[ids[1]];
+        var nd = Math.hypot(a.x - b.x, a.y - b.y);
+        /* fingers closing = pull back to the overview; spreading = dive in */
+        WK.zoom = Math.max(0, Math.min(1, WK.zoom + (pinch.d - nd) / 280));
+        pinch.d = nd;
+        kick();
+      }
+      return;
+    }
     if (!WK.dragging || ev.pointerId !== wdrag.id) return;
     var dx = ev.clientX - wdrag.lastX, dy = ev.clientY - wdrag.lastY;
     wdrag.lastX = ev.clientX; wdrag.lastY = ev.clientY;
     wdrag.moved += Math.abs(dx) + Math.abs(dy);
-    var d = -(Math.abs(dy) >= Math.abs(dx) ? dy : dx) / 110;
+    var raw = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+    if (state.sub === "chart" || WK.zoom > 0.02){
+      /* in / near the overview a drag pulls the camera in or out */
+      WK.zoom = Math.max(0, Math.min(1, WK.zoom + raw / 240));
+      kick();
+      return;
+    }
+    var d = -raw / 110;
     WK.target = Math.max(0, Math.min(WK.items.length - 1, WK.target + d));
     wdrag.vel = wdrag.vel * 0.6 + d * 0.4;
   });
   function walkDragEnd(ev){
+    var wasPinch = !!pinch;
+    delete ptrs[ev.pointerId];
+    if (pinch && Object.keys(ptrs).length < 2){
+      pinch = null;
+      wdrag.id = null; WK.dragging = false;
+      vp.classList.remove("dragging");
+      snapZoom();
+      kick();
+      return;
+    }
+    if (wasPinch) return;
     if (ev.pointerId !== wdrag.id) return;
     wdrag.id = null; WK.dragging = false;
     vp.classList.remove("dragging");
     var quick = performance.now() - wdrag.t0 < 450;
+    if (state.sub === "chart" || WK.zoom > 0.02){
+      if (wdrag.moved < 9 && quick){
+        var idx = pickMolecule(wdrag.sx, wdrag.sy);
+        if (idx >= 0) ovJump(idx);
+      } else {
+        snapZoom();
+      }
+      kick();
+      return;
+    }
     if (wdrag.moved < 9 && quick){
       var it = WK.items[WK.focus];
       if (it) openDetail(it);
@@ -1435,10 +1671,23 @@
   }
   vp.addEventListener("pointerup", walkDragEnd);
   vp.addEventListener("pointercancel", walkDragEnd);
+  var wheelSnapT = null;
   vp.addEventListener("wheel", function(ev){
     ev.preventDefault();
     markInteracted();
     var dy = ev.deltaY * (ev.deltaMode === 1 ? 33 : (ev.deltaMode === 2 ? 400 : 1));
+    if (ev.ctrlKey){
+      /* trackpad pinch: pull in / out between walk and overview */
+      WK.zoom = Math.max(0, Math.min(1, WK.zoom + dy / 260));
+      if (wheelSnapT) clearTimeout(wheelSnapT);
+      wheelSnapT = setTimeout(snapZoom, 180);
+      kick();
+      return;
+    }
+    if (state.sub === "chart"){
+      if (dy > 0) setSub("walk"); /* scroll forward dives back into the walk */
+      return;
+    }
     WK.target = Math.max(0, Math.min(WK.items.length - 1, WK.target + dy / 110));
     kick();
   }, { passive: false });
@@ -1457,86 +1706,157 @@
   var baseTick = tick;
   tick = function(){
     baseTick();
-    if (state.mode === "walk" && state.sub === "walk" && WK.built && viewActive()) walkFrame(performance.now());
+    if (state.mode === "walk" && WK.built && viewActive()) walkFrame(performance.now());
   };
 
-  /* ---------- overview chart (全体図) ---------- */
-  var chartCanvas = $("m3-chart");
-  var chartSel = null;
-  var chartTf = null;
-  function drawChart(){
-    if (!chartCanvas) return;
-    var wrap = $("m3-chart-wrap");
-    var W = wrap.clientWidth, H = Math.max(340, Math.min(560, Math.round(W * 0.72)));
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    chartCanvas.style.height = H + "px";
-    chartCanvas.width = Math.round(W * dpr);
-    chartCanvas.height = Math.round(H * dpr);
-    var ctx = chartCanvas.getContext("2d");
-    ctx.scale(dpr, dpr);
-    var pad = 34;
-    var sc = Math.min((W - pad * 2) / 216, (H - pad * 2) / 216);
-    var ox = W / 2, oy = H / 2;
-    chartTf = { sc: sc, ox: ox, oy: oy };
-    /* signed-sqrt spread: the dense centre opens up, outliers stay in frame */
-    function T(v){ return (v < 0 ? -1 : 1) * Math.sqrt(Math.abs(v) / 108) * 108; }
-    chartTf.T = T;
-    function X(x){ return ox + T(x) * sc; }
-    function Y(y){ return oy - T(y) * sc; }
-    ctx.clearRect(0, 0, W, H);
-    var L = D.layout;
-    L.edges.forEach(function(e){
-      var a = L.nodes[e[0]], b = L.nodes[e[1]];
-      if (!a || !b) return;
-      ctx.strokeStyle = e[3] === "scaffold" ? "rgba(217,185,106,.55)" : "rgba(127,168,255," + (0.10 + e[2] * 0.38).toFixed(2) + ")";
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(X(a.x), Y(a.y)); ctx.lineTo(X(b.x), Y(b.y)); ctx.stroke();
+  /* ---------- overview (全体図): the walk space, pulled back ----------
+     The old 2D star chart is gone: the overview is the same Three.js
+     scene rendered by walkFrame with WK.zoom -> 1 (camera pulled back
+     until the whole constellation fits). Molecules are the LOD
+     ball-and-stick instances, similarity lines are the scene's own 3D
+     lines, and cluster labels are HTML overlays placed in screen space
+     with the collision-aware greedy placement the 2D chart used
+     (largest clusters first, offset ring, then grid scan; a label that
+     fits nowhere is skipped rather than overlapped). */
+  var ovLabelsEl = $("m3-ov-labels");
+  var ovLinesEl = $("m3-ov-lines");
+  var ovAnchors = [];      /* {id, n, v:Vector3} labelled clusters only */
+  var ovDivs = {};         /* cluster id -> label div */
+  function buildOvAnchors(){
+    ovAnchors = [];
+    var sums = {};
+    WK.items.forEach(function(it, k){
+      var cl = WK.clusterOf[k];
+      if (!cl) return;
+      var s = sums[cl] || (sums[cl] = { v: new THREE.Vector3(), n: 0 });
+      s.v.add(WK.pos[k]); s.n++;
     });
-    Object.keys(L.nodes).forEach(function(k){
-      var nd = L.nodes[k];
-      var it = ITEM_BY_KEY[k];
-      ctx.fillStyle = it && it.kind === "famous" ? "#ffd97a" : "#ffffff";
-      ctx.beginPath(); ctx.arc(X(nd.x), Y(nd.y), k === chartSel ? 4.5 : 2.4, 0, Math.PI * 2); ctx.fill();
-      if (k === chartSel){
-        ctx.strokeStyle = "#6fd3bd"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(X(nd.x), Y(nd.y), 8, 0, Math.PI * 2); ctx.stroke();
-      }
-    });
-    ctx.font = "600 11px sans-serif";
-    ctx.textAlign = "center";
-    L.clusters.forEach(function(c){
+    D.layout.clusters.forEach(function(c){
       if (!c.label) return;
-      if (W < 560 && (c.n || 0) < 5) return; /* small screens: major clusters only */
-      ctx.fillStyle = "rgba(159,208,255,.92)";
-      ctx.fillText(LL(c.label), X(c.cx), Y(c.cy) - 6);
+      var s = sums[c.id];
+      if (!s) return;
+      ovAnchors.push({ id: c.id, n: c.n || s.n, v: s.v.clone().multiplyScalar(1 / s.n) });
     });
   }
-  function chartJump(key){
-    var idx = WK.idxOf[key];
-    if (idx == null) return;
-    chartSel = key;
-    state.lastKey = key;
-    setSub("walk");
+  var _pv = null;
+  function ovProject(v3, W, H){
+    if (!_pv) _pv = new THREE.Vector3();
+    _pv.copy(v3).project(WK.camera);
+    if (_pv.z > 1) return null;
+    return { x: (_pv.x * 0.5 + 0.5) * W, y: (-_pv.y * 0.5 + 0.5) * H };
+  }
+  function layoutOvLabels(){
+    if (!ovLabelsEl || !WK.camera || !ovAnchors.length) return;
+    var W = vp.clientWidth, H = vp.clientHeight;
+    if (!W || !H) return;
+    var majorOnly = W < 560; /* narrow screens: major clusters only (same rule as the old chart) */
+    var items = [];
+    ovAnchors.forEach(function(a){
+      if (majorOnly && a.n < 5) return;
+      var p = ovProject(a.v, W, H);
+      if (!p) return;
+      var div = ovDivs[a.id];
+      if (!div){
+        div = document.createElement("div");
+        div.className = "m3-ov-label";
+        ovLabelsEl.appendChild(div);
+        ovDivs[a.id] = div;
+      }
+      div.textContent = clusterLabel(a.id);
+      div.style.display = "";
+      items.push({ a: a, div: div, x: p.x, y: p.y, n: a.n, w: div.offsetWidth, h: div.offsetHeight });
+    });
+    /* hide divs not in this layout (language/rule change) */
+    var seen = {};
+    items.forEach(function(it){ seen[it.a.id] = true; });
+    Object.keys(ovDivs).forEach(function(id){ if (!seen[id]) ovDivs[id].style.display = "none"; });
+    items.sort(function(p, q){ return q.n - p.n; });
+    var placed = [];
+    var svg = "";
+    items.forEach(function(it){
+      var hw = it.w / 2, hh = it.h / 2;
+      function trySpot(dx, dy){
+        var bx = it.x + dx, by = it.y + dy;
+        bx = Math.max(hw + 5, Math.min(W - hw - 5, bx));
+        by = Math.max(hh + 5, Math.min(H - hh - 5, by));
+        var b = { x0: bx - hw - 4, x1: bx + hw + 4, y0: by - hh - 3, y1: by + hh + 3 };
+        for (var pi = 0; pi < placed.length; pi++){
+          var p = placed[pi];
+          if (b.x0 < p.x1 + 2 && b.x1 > p.x0 - 2 && b.y0 < p.y1 + 2 && b.y1 > p.y0 - 2) return null;
+        }
+        return { bx: bx, by: by, box: b };
+      }
+      var offs = [
+        [0, -6], [0, 17], [0, -21], [0, 32],
+        [-(hw + 12), 4], [hw + 12, 4],
+        [-(hw + 12), -13], [hw + 12, -13],
+        [-(hw + 12), 21], [hw + 12, 21],
+        [0, -36], [0, 47], [-(hw + 26), 4], [hw + 26, 4],
+        [0, -52], [0, 63]
+      ];
+      var chosen = null;
+      for (var oi = 0; oi < offs.length && !chosen; oi++) chosen = trySpot(offs[oi][0], offs[oi][1]);
+      if (!chosen){
+        var cands = [];
+        for (var gx = -170; gx <= 170; gx += 8)
+          for (var gy = -110; gy <= 130; gy += 6)
+            cands.push([gx, gy]);
+        cands.sort(function(p, q){
+          return Math.hypot(p[0], p[1] + 6) - Math.hypot(q[0], q[1] + 6);
+        });
+        for (var ci = 0; ci < cands.length && !chosen; ci++) chosen = trySpot(cands[ci][0], cands[ci][1]);
+      }
+      if (!chosen){ it.div.style.display = "none"; return; }
+      placed.push(chosen.box);
+      it.div.style.transform = "translate(" + (chosen.bx - hw).toFixed(1) + "px," + (chosen.by - hh).toFixed(1) + "px)";
+      if (Math.abs(chosen.bx - it.x) > 8 || Math.abs(chosen.by - (it.y - 6)) > 8){
+        svg += '<line x1="' + it.x.toFixed(1) + '" y1="' + it.y.toFixed(1) + '" x2="' + chosen.bx.toFixed(1) + '" y2="' + (chosen.by - 3).toFixed(1) + '" stroke="rgba(159,208,255,.38)" stroke-width="1"/>' +
+               '<circle cx="' + it.x.toFixed(1) + '" cy="' + it.y.toFixed(1) + '" r="1.6" fill="rgba(159,208,255,.85)"/>';
+      }
+    });
+    if (ovLinesEl){
+      ovLinesEl.setAttribute("viewBox", "0 0 " + W + " " + H);
+      ovLinesEl.innerHTML = svg;
+    }
+    WK.labelSig = W + "x" + H + ":" + glang();
+  }
+  function updateOvLabels(){
+    if (!ovLabelsEl) return;
+    var z = WK.zoom;
+    var op = z <= 0.82 ? 0 : Math.min(1, (z - 0.82) / 0.18);
+    ovLabelsEl.style.opacity = String(op);
+    if (ovLinesEl) ovLinesEl.style.opacity = String(op);
+    if (op <= 0) return;
+    var sig = vp.clientWidth + "x" + vp.clientHeight + ":" + glang();
+    if (WK.labelsDirty || WK.labelSig !== sig) layoutOvLabels();
+    WK.labelsDirty = false;
+  }
+  /* screen-space pick: nearest molecule within 30px of the tap */
+  function pickMolecule(clientX, clientY){
+    if (!WK.camera || !WK.items.length) return -1;
+    var rect = walkCanvas.getBoundingClientRect();
+    var mx = clientX - rect.left, my = clientY - rect.top;
+    if (!_pv) _pv = new THREE.Vector3();
+    var best = -1, bestD = 30;
+    for (var k = 0; k < WK.items.length; k++){
+      _pv.copy(WK.pos[k]).project(WK.camera);
+      if (_pv.z > 1) continue;
+      var px = (_pv.x * 0.5 + 0.5) * rect.width, py = (-_pv.y * 0.5 + 0.5) * rect.height;
+      var d = Math.hypot(px - mx, py - my);
+      if (d < bestD){ bestD = d; best = k; }
+    }
+    return best;
+  }
+  function ovJump(idx){
+    var it = WK.items[idx];
+    if (!it) return;
+    state.lastKey = it.key;
     WK.cur = idx; WK.target = idx; WK.focus = idx;
+    setSub("walk");
     updateFocusLabel();
     kick();
   }
-  if (chartCanvas){
-    chartCanvas.addEventListener("click", function(ev){
-      if (!chartTf) return;
-      var rect = chartCanvas.getBoundingClientRect();
-      var mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
-      var L = D.layout;
-      var best = null, bestD = 18;
-      Object.keys(L.nodes).forEach(function(k){
-        var nd = L.nodes[k];
-        var px = chartTf.ox + chartTf.T(nd.x) * chartTf.sc, py = chartTf.oy - chartTf.T(nd.y) * chartTf.sc;
-        var d = Math.hypot(px - mx, py - my);
-        if (d < bestD){ bestD = d; best = k; }
-      });
-      if (best) chartJump(best);
-    });
-  }
+
 
   /* ---------- list mode ---------- */
   var listState = { filter: "all", cat: "all", q: "" };
@@ -1626,18 +1946,26 @@
       b.setAttribute("aria-selected", b.getAttribute("data-m3mode") === m ? "true" : "false");
     });
     if (m === "wall"){ retryGL(); layoutFields(); kick(); }
-    if (m === "walk"){ setSub(state.sub); if (state.sub === "walk") startWalk(); else drawChart(); }
+    if (m === "walk"){ setSub(state.sub); if (state.sub === "walk") startWalk(); }
     if (m === "list"){ renderList(); }
   }
+  /* walk and overview share the one viewport: the sub switch only
+     retargets the camera zoom (全体図 = the same space, pulled back) */
   function setSub(s){
     state.sub = s;
-    $("m3-walk-viewport").hidden = s !== "walk";
-    $("m3-chart-wrap").hidden = s !== "chart";
     document.querySelectorAll("[data-m3sub]").forEach(function(b){
       b.setAttribute("aria-selected", b.getAttribute("data-m3sub") === s ? "true" : "false");
     });
-    if (s === "chart") drawChart();
-    if (s === "walk" && WK.built) kick();
+    if (s === "chart"){
+      retryGL();
+      buildWalk();
+      WK.zoomTarget = 1;
+      WK.labelsDirty = true;
+      kick();
+    } else {
+      WK.zoomTarget = 0;
+      if (WK.built) kick();
+    }
   }
   document.querySelectorAll("[data-m3mode]").forEach(function(b){
     b.addEventListener("click", function(){ setMode(b.getAttribute("data-m3mode")); });
@@ -1670,7 +1998,7 @@
     if (state.mode === "wall") layoutFields();
     if (detailState.open && detailState.item){ fillDetail(detailState.item); setDetailPane(); }
     if (WK.built) updateFocusLabel();
-    if (state.mode === "walk" && state.sub === "chart") drawChart();
+    WK.labelsDirty = true;
     kick();
   }
 
@@ -1694,6 +2022,29 @@
       setSub("walk");
       startWalk();
       return true;
+    },
+    /* diagnostics: counts and geometry used by the verification probes */
+    stats: function(){
+      var labels = 0;
+      Object.keys(ovDivs).forEach(function(id){ if (ovDivs[id].style.display !== "none") labels++; });
+      return {
+        built: WK.built, items: WK.items.length,
+        lodBuilt: WK.lodBuilt, lodAtoms: WK.lodAtoms || 0, lodBonds: WK.lodBonds || 0,
+        zoom: WK.zoom, sub: state.sub, focus: WK.focus,
+        views: Object.keys(WK.views).length, labels: labels
+      };
+    },
+    projectOf: function(key){
+      var idx = WK.idxOf[key];
+      if (idx == null || !WK.camera) return null;
+      var rect = walkCanvas.getBoundingClientRect();
+      if (!_pv) _pv = new THREE.Vector3();
+      _pv.copy(WK.pos[idx]).project(WK.camera);
+      return {
+        x: rect.left + (_pv.x * 0.5 + 0.5) * rect.width,
+        y: rect.top + (-_pv.y * 0.5 + 0.5) * rect.height,
+        idx: idx
+      };
     }
   };
 

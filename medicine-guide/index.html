@@ -812,9 +812,8 @@
               <p class="m3-cap-sub" id="m3-cap-sub"></p>
               <p class="m3-cap-view" id="m3-cap-view"></p>
             </div>
-          </div>
-          <div class="m3-chart-wrap" id="m3-chart-wrap" hidden>
-            <canvas class="m3-chart" id="m3-chart"></canvas>
+            <svg class="m3-ov-lines" id="m3-ov-lines" aria-hidden="true"></svg>
+            <div class="m3-ov-labels" id="m3-ov-labels" aria-hidden="true"></div>
           </div>
           <p class="m3-chart-hint" id="m3-chart-hint"></p>
           <p class="m3-chart-basis" id="m3-chart-basis"></p>
@@ -6355,9 +6354,16 @@ function __rptMed(id, title){
      (全カードに報告・リクエストフォーム, 2026-12-21 revision). -->
 <style>
 /* clip-scroll audit fix 2026-12-21: tab bar must swipe; long words must fit */
+/* tab spread fix 2026-12-22 (user: tabs hugged the left, big void right):
+   tabs now fill the bar — flex:1 equal distribution as the base design
+   always intended. min-width:max-content + nowrap guarantee no label
+   ever clips or wraps; when the five natural widths exceed the bar
+   (narrow screens, long-word languages such as de), the tabs keep their
+   natural width and the bar keeps the 2026-12-21 swipe scroll instead
+   of squeezing. Selected-pill look unchanged. */
 .tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto}
+.tab{flex:1 1 0;min-width:max-content;white-space:nowrap}
 .growbtn{min-width:0}
 .grow{min-width:0}
 .ing-card .nm,.ing-card .sub,.ing-card .treats{overflow-wrap:break-word}
@@ -6838,6 +6844,41 @@ render45();
 
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+<script>
+/* 構造式3Dマップ: early i18n for the static chrome (fix 2026-12-22).
+   The static markup carries Japanese for the mode buttons / hints
+   ([data-m3t]); map3d.js localizes them in applyLang() but is lazy-loaded
+   on first tab entry, so on a cold first load they flashed Japanese once
+   even with another language selected. This parse-time snippet resolves
+   the language exactly like the guide (manual "studio-lang" wins, then
+   the "studio-geo" default, else Japanese) and rewrites only those
+   static texts, from the same UI strings map3d.js ships. After boot,
+   applyLang() writes the identical values again — no visible change. */
+(function(){
+  try {
+    var VALID = ["ja","en","ko","es","fr","zh","zht","pt","de","it"];
+    var lang = null;
+    try { lang = localStorage.getItem("studio-lang"); } catch (e) {}
+    if (!lang || VALID.indexOf(lang) < 0){
+      lang = null;
+      try {
+        var geo = JSON.parse(localStorage.getItem("studio-geo") || "null");
+        if (geo){
+          var gl = geo.lang || ({JP:"ja",KR:"ko",CN:"zh",TW:"zht",HK:"zht",MO:"zht",FR:"fr",BE:"fr",LU:"fr",DE:"de",AT:"de",IT:"it",ES:"es",PT:"pt",BR:"pt",US:"en",GB:"en",CA:"en",AU:"en",NZ:"en",IE:"en"})[geo.cc];
+          if (gl && VALID.indexOf(gl) >= 0) lang = gl;
+        }
+      } catch (e) {}
+    }
+    if (!lang || lang === "ja") return;
+    var M3T = {"modeWall":{"ja":"壁","en":"Wall","ko":"벽","es":"Muro","fr":"Mur","zh":"墙","zht":"牆","pt":"Parede","de":"Wand","it":"Parete"},"modeWalk":{"ja":"星座","en":"Constellation","ko":"별자리","es":"Constelación","fr":"Constellation","zh":"星座","zht":"星座","pt":"Constelação","de":"Sternbild","it":"Costellazione"},"modeList":{"ja":"リスト","en":"List","ko":"목록","es":"Lista","fr":"Liste","zh":"列表","zht":"列表","pt":"Lista","de":"Liste","it":"Elenco"},"walkModeBtn":{"ja":"歩く","en":"Walk","ko":"걷기","es":"Recorrer","fr":"Traverser","zh":"漫步","zht":"漫步","pt":"Caminhar","de":"Gehen","it":"Passeggia"},"overviewBtn":{"ja":"全体図","en":"Full chart","ko":"전체도","es":"Mapa completo","fr":"Carte complète","zh":"全景图","zht":"全景圖","pt":"Mapa completo","de":"Gesamtkarte","it":"Mappa completa"},"backToWall":{"ja":"壁へ戻る","en":"Back to the wall","ko":"벽으로 돌아가기","es":"Volver al muro","fr":"Retour au mur","zh":"返回墙面","zht":"返回牆面","pt":"Voltar à parede","de":"Zurück zur Wand","it":"Torna alla parete"},"walkHint":{"ja":"スクロールで進む ・ タップで詳細","en":"Scroll to move · tap for details","ko":"스크롤로 이동 · 탭하면 상세","es":"Desplázate para avanzar · toca para ver detalles","fr":"Faites défiler pour avancer · touchez pour les détails","zh":"滚动前进 · 点按查看详情","zht":"滾動前進 · 點按查看詳情","pt":"Role para avançar · toque para detalhes","de":"Scrollen zum Bewegen · Tippen für Details","it":"Scorri per avanzare · tocca per i dettagli"},"detailHint":{"ja":"ドラッグで回転","en":"Drag to rotate","ko":"드래그하여 회전","es":"Arrastra para girar","fr":"Glisser pour tourner","zh":"拖动旋转","zht":"拖動旋轉","pt":"Arraste para girar","de":"Ziehen zum Drehen","it":"Trascina per ruotare"},"viewpointT":{"ja":"薬学の視点","en":"The pharmacology viewpoint","ko":"약학의 관점","es":"El punto de vista farmacológico","fr":"Le point de vue pharmacologique","zh":"药学视角","zht":"藥學視角","pt":"O ponto de vista farmacológico","de":"Die pharmakologische Sicht","it":"Il punto di vista farmacologico"}};
+    var els = document.querySelectorAll("#view-map3d [data-m3t], #m3-detail [data-m3t]");
+    for (var i = 0; i < els.length; i++){
+      var o = M3T[els[i].getAttribute("data-m3t")];
+      if (o) els[i].textContent = o[lang] || o.en || o.ja || els[i].textContent;
+    }
+  } catch (e) {}
+})();
+</script>
 <script>
 /* 構造式3Dマップ: lazy boot + guide integration (tab consolidation) */
 (function(){

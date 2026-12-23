@@ -155,15 +155,17 @@
 }
 #view-map3d .m3-walk-caption .m3-cap-view{ color:#93a9c4; font-size:.85rem; line-height:1.65; margin:6px 0 0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 
-/* ---------- overview chart ---------- */
-#view-map3d .m3-chart-wrap{
-  position:relative; border-radius:16px; overflow:hidden;
-  background:
-    radial-gradient(1100px 640px at 72% 16%, #182c49 0%, rgba(24,44,73,0) 62%),
-    radial-gradient(880px 560px at 16% 84%, #12233c 0%, rgba(18,35,60,0) 58%),
-    linear-gradient(180deg, #05080f, #0a1424 52%, #05080f);
+/* ---------- overview (全体図): same 3D space, camera pulled back ---------- */
+#view-map3d .m3-ov-lines{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4; opacity:0; }
+#view-map3d .m3-ov-labels{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:5; opacity:0; }
+#view-map3d .m3-ov-label{
+  position:absolute; left:0; top:0; white-space:nowrap;
+  font-size:11px; font-weight:600; letter-spacing:.02em; color:rgba(159,208,255,.95);
+  text-shadow:0 1px 3px rgba(5,8,15,.92), 0 0 7px rgba(5,8,15,.75);
 }
-#view-map3d .m3-chart{ display:block; width:100%; cursor:pointer; }
+#view-map3d .m3-walk-viewport.ov .m3-walk-caption{ opacity:0 !important; }
+#view-map3d .m3-walk-viewport.ov .m3-walk-progress{ opacity:0; }
+#view-map3d .m3-walk-viewport.ov .m3-walk-hint{ opacity:0; }
 #view-map3d .m3-chart-hint{ color:var(--m3-ink-soft); font-size:.82rem; line-height:1.7; margin:10px 2px 0; }
 #view-map3d .m3-chart-basis{ color:var(--m3-ink-soft); font-size:.74rem; line-height:1.8; margin:6px 2px 0; }
 
