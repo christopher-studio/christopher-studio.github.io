@@ -65,6 +65,7 @@ function ruleCard(r) {
     ${fld(t("how"), L(r, "how"))}${fld(t("why"), L(r, "why"))}${fld(t("dont"), L(r, "dont"), "dont")}
     ${fld(t("grade"), L(r, "grade"))}${fld(t("exception"), L(r, "exception"))}${fld(t("scope"), L(r, "scope"))}
     ${fld(t("view"), L(r, "view"))}
+    ${window.__flipMannerHtml ? window.__flipMannerHtml(r) : ""}
     <div class="fld"><h5>${esc(t("source"))} / ${esc(t("verify"))}</h5><p class="src">${esc(L(r, "source"))} ／ ${esc(L(r, "verify"))}</p></div>
    </div></details>`;
 }
