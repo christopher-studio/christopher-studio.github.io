@@ -279,6 +279,50 @@ document.getElementById("zoomClose").addEventListener("click", function () { doc
   var cv = document.getElementById("mapCanvas"), wrap = document.getElementById("mapWrap");
   var ctx = cv.getContext("2d");
   var rotY = 1.05, rotX = 0.5, dragging = false, moved = 0, lx = 0, ly = 0;
+  /* Common map grammar state (2026-12-23): user zoom / pan over the
+     auto-fit, flick inertia and double-tap reset, driven by one
+     on-demand rAF loop (the map otherwise draws only on change). */
+  var zoomS = 1, panX = 0, panY = 0;
+  var ptrs2 = {}, pinchD2 = 0, pinchMid2 = null, lastVel = { y: 0, x: 0 }, lastTap2 = null;
+  var anim2 = null, animMode = null, animT0 = 0, animFrom = null, animLast = 0;
+  var HOME2 = { rotY: 1.05, rotX: 0.5 };
+  function stopAnim() { if (anim2) { cancelAnimationFrame(anim2); anim2 = null; } animMode = null; }
+  function startAnim(mode) {
+    if (anim2) return;
+    animMode = mode; animLast = 0;
+    anim2 = requestAnimationFrame(animStep);
+  }
+  function animStep(ts) {
+    anim2 = null;
+    var dt = animLast ? Math.min(0.05, (ts - animLast) / 1000) : 0.016;
+    animLast = ts;
+    if (animMode === "inertia") {
+      var dk = Math.exp(-3.2 * dt);
+      lastVel.y *= dk; lastVel.x *= dk;
+      rotY += lastVel.y * (dt * 60); rotX = Math.max(-1.2, Math.min(1.2, rotX + lastVel.x * (dt * 60)));
+      draw();
+      if (Math.hypot(lastVel.y, lastVel.x) > 0.00004) { anim2 = requestAnimationFrame(animStep); return; }
+      animMode = null; return;
+    }
+    if (animMode === "reset" && animFrom) {
+      var p = Math.min(1, (ts - animT0) / 600), e = p * p * (3 - 2 * p);
+      rotY = animFrom.rotY + (animFrom.tRotY - animFrom.rotY) * e;
+      rotX = animFrom.rotX + (HOME2.rotX - animFrom.rotX) * e;
+      zoomS = animFrom.zoomS + (1 - animFrom.zoomS) * e;
+      panX = animFrom.panX * (1 - e); panY = animFrom.panY * (1 - e);
+      draw();
+      if (p < 1) { anim2 = requestAnimationFrame(animStep); return; }
+      animMode = null; animFrom = null; return;
+    }
+  }
+  function startReset() {
+    var twoPi = Math.PI * 2;
+    var tRotY = HOME2.rotY + Math.round((rotY - HOME2.rotY) / twoPi) * twoPi;
+    animFrom = { rotY: rotY, tRotY: tRotY, rotX: rotX, zoomS: zoomS, panX: panX, panY: panY };
+    animT0 = performance.now();
+    startAnim("reset");
+  }
+  function devScale() { var r = cv.getBoundingClientRect(); return r.width ? cv.width / r.width : 1; }
   function timeX(y) { var ago = Math.max(1, 2025 - y); return -Math.log10(ago); } // oldest ~-4.4 .. newest ~-1.1
   var raw = works.map(function (w) { return { w: w, tx: timeX(w.year), la: w.lat || 0, lo: w.lon || 0 }; });
   var txs = raw.map(function (p) { return p.tx; });
@@ -346,6 +390,15 @@ document.getElementById("zoomClose").addEventListener("click", function () { doc
     }
 
     proj.sort(function (a, b) { return a.z - b.z; });
+    /* user zoom / pan (common map grammar, 2026-12-23) ride on top
+       of the auto-fit positions as a centre-anchored transform, so
+       the declutter cache above is untouched */
+    if (zoomS !== 1 || panX !== 0 || panY !== 0) {
+      proj.forEach(function (p) {
+        p.sx = W / 2 + (p.sx - W / 2) * zoomS + panX;
+        p.sy = H / 2 + (p.sy - H / 2) * zoomS + panY;
+      });
+    }
     proj.forEach(function (p) {
       var r = Math.max(2.6, (p.z + 2.2) * 1.6) * (window.devicePixelRatio || 1) * 0.85;
       ctx.beginPath(); ctx.arc(p.sx, p.sy, r, 0, 6.2832);
@@ -358,21 +411,90 @@ document.getElementById("zoomClose").addEventListener("click", function () { doc
   function frame() { resize(); draw(); }
   window.addEventListener("resize", frame);
   function pos(e) { var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr }; }
-  cv.addEventListener("pointerdown", function (e) { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointerdown", function (e) {
+    stopAnim();
+    ptrs2[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(ptrs2);
+    if (ids.length === 2) {
+      var a = ptrs2[ids[0]], b = ptrs2[ids[1]];
+      pinchD2 = Math.hypot(a.x - b.x, a.y - b.y);
+      pinchMid2 = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      dragging = false; moved = 999; /* a pinch is never a tap */
+    } else {
+      dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; lastVel = { y: 0, x: 0 };
+    }
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  });
   cv.addEventListener("pointermove", function (e) {
+    if (!ptrs2[e.pointerId]) return;
+    ptrs2[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(ptrs2);
+    if (ids.length === 2) {
+      var a = ptrs2[ids[0]], b = ptrs2[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      var mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      var ds = devScale(), r = cv.getBoundingClientRect();
+      if (pinchD2 > 0 && d > 0) {
+        /* focal pinch: zoom toward the pinch centre */
+        var oldZ = zoomS;
+        zoomS = Math.max(0.45, Math.min(3.5, zoomS * (d / pinchD2)));
+        var mx = (mid.x - r.left) * ds, my = (mid.y - r.top) * ds;
+        var f = zoomS / oldZ - 1;
+        panX -= (mx - cv.width / 2 - panX) * f;
+        panY -= (my - cv.height / 2 - panY) * f;
+      }
+      /* two-finger drag = pan */
+      if (pinchMid2) { panX += (mid.x - pinchMid2.x) * ds; panY += (mid.y - pinchMid2.y) * ds; }
+      pinchD2 = d; pinchMid2 = mid;
+      draw();
+      return;
+    }
     if (!dragging) return;
     var dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
     moved += Math.abs(dx) + Math.abs(dy);
-    rotY += dx * 0.006; rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.004)); draw();
+    rotY += dx * 0.0052; rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.0052));
+    lastVel = { y: dx * 0.0052, x: dy * 0.0052 };
+    draw();
   });
-  cv.addEventListener("pointerup", function (e) {
+  function artUp(e) {
+    var wasDragging = dragging && ptrs2[e.pointerId] && Object.keys(ptrs2).length === 1;
+    delete ptrs2[e.pointerId];
+    if (Object.keys(ptrs2).length < 2) { pinchD2 = 0; pinchMid2 = null; }
+    if (!wasDragging) return;
     dragging = false;
-    if (moved < 6 && cv._proj) {
-      var p = pos(e), best = null, bd = 24 * (window.devicePixelRatio || 1);
-      cv._proj.forEach(function (q) { var d = Math.hypot(q.sx - p.x, q.sy - p.y); if (d < bd) { bd = d; best = q; } });
-      if (best) openDetail(best.w.key, false);
+    if (moved < 8) {
+      /* double-tap = back to the default view (common map grammar,
+         2026-12-23); a single tap on a point opens its detail */
+      var now = e.timeStamp; /* event time, not handler time */
+      if (lastTap2 && now - lastTap2.t < 320 && Math.hypot(e.clientX - lastTap2.x, e.clientY - lastTap2.y) < 48) {
+        lastTap2 = null;
+        startReset();
+        return;
+      }
+      lastTap2 = { t: now, x: e.clientX, y: e.clientY };
+      if (cv._proj) {
+        var p = pos(e), best = null, bd = 24 * (window.devicePixelRatio || 1);
+        cv._proj.forEach(function (q) { var d = Math.hypot(q.sx - p.x, q.sy - p.y); if (d < bd) { bd = d; best = q; } });
+        if (best) openDetail(best.w.key, false);
+      }
+    } else if (Math.hypot(lastVel.y, lastVel.x) > 0.0006) {
+      startAnim("inertia");
     }
-  });
+  }
+  cv.addEventListener("pointerup", artUp);
+  cv.addEventListener("pointercancel", artUp);
+  cv.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    stopAnim();
+    var ds = devScale(), r = cv.getBoundingClientRect();
+    var oldZ = zoomS;
+    zoomS = Math.max(0.45, Math.min(3.5, zoomS * (e.deltaY < 0 ? 1.12 : 0.89)));
+    var mx = (e.clientX - r.left) * ds, my = (e.clientY - r.top) * ds;
+    var f = zoomS / oldZ - 1;
+    panX -= (mx - cv.width / 2 - panX) * f;
+    panY -= (my - cv.height / 2 - panY) * f;
+    draw();
+  }, { passive: false });
   document.getElementById("mapFs").addEventListener("click", function () {
     if (document.fullscreenElement) document.exitFullscreen(); else if (wrap.requestFullscreen) wrap.requestFullscreen();
     setTimeout(frame, 350);
