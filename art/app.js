@@ -15,6 +15,9 @@ searchPh: { ja: "作品名・作者名で検索（全言語対象）", en: "Sear
 grpCategory: { ja: "ジャンル", en: "Genre", ko: "장르", es: "Género", fr: "Genre", zh: "类别", zht: "類別", pt: "Gênero", de: "Gattung", it: "Genere" },
 grpEra: { ja: "時代", en: "Era", ko: "시대", es: "Época", fr: "Époque", zh: "时代", zht: "時代", pt: "Época", de: "Epoche", it: "Epoca" },
 grpRegion: { ja: "地域", en: "Region", ko: "지역", es: "Región", fr: "Région", zh: "地区", zht: "地區", pt: "Região", de: "Region", it: "Regione" },
+grpSort: { ja: "並び順", en: "Sort order", ko: "정렬 순서", es: "Orden", fr: "Ordre de tri", zh: "排序", zht: "排序", pt: "Ordenação", de: "Sortierung", it: "Ordinamento" },
+sortFame: { ja: "有名順", en: "Most famous", ko: "유명순", es: "Más famosos", fr: "Plus célèbres", zh: "知名度优先", zht: "知名度優先", pt: "Mais famosos", de: "Bekannteste zuerst", it: "Più famosi" },
+sortYear: { ja: "時代順", en: "By era", ko: "시대순", es: "Por época", fr: "Par époque", zh: "按时代", zht: "按時代", pt: "Por época", de: "Nach Epoche", it: "Per epoca" },
 all: { ja: "すべて", en: "All", ko: "전체", es: "Todo", fr: "Tout", zh: "全部", zht: "全部", pt: "Tudo", de: "Alle", it: "Tutto" },
 countText: { ja: "件の作品", en: "works", ko: "점의 작품", es: "obras", fr: "œuvres", zh: "件作品", zht: "件作品", pt: "obras", de: "Werke", it: "opere" },
 noHit: { ja: "条件に合う作品がありません。絞り込みを変えてみてください。", en: "No works match. Try changing the filters.", ko: "조건에 맞는 작품이 없습니다. 필터를 바꿔 보세요.", es: "Ninguna obra coincide. Cambia los filtros.", fr: "Aucune œuvre ne correspond. Modifiez les filtres.", zh: "没有符合条件的作品，请调整筛选。", zht: "沒有符合條件的作品，請調整篩選。", pt: "Nenhuma obra corresponde. Mude os filtros.", de: "Keine Werke gefunden. Filter ändern.", it: "Nessuna opera corrisponde. Cambia i filtri." },
@@ -90,7 +93,7 @@ function t(dict) { return (dict && (dict[lang] || dict.en || dict.ja)) || ""; }
 function wt(w, field) { var d = w[field]; if (!d) return ""; return d[lang] || d.en || d.ja || ""; }
 function ui(key) { return t(UI[key]); }
 
-var state = { cat: "all", era: "all", region: "all", query: "" };
+var state = { cat: "all", era: "all", region: "all", query: "", sort: "fame" };
 var stack = []; // detail navigation stack of keys
 
 function yearLabel(y) {
@@ -124,6 +127,8 @@ function renderChips() {
   chipRow(document.getElementById("eraChips"), eras, state.era, function (id) { state.era = id; renderAll(); });
   var regs = [{ id: "all", label: ui("all") }].concat(Object.keys(REGIONS).map(function (r) { return { id: r, label: t(REGIONS[r]) }; }));
   chipRow(document.getElementById("regionChips"), regs, state.region, function (id) { state.region = id; renderAll(); });
+  var sorts = [{ id: "fame", label: ui("sortFame") }, { id: "year", label: ui("sortYear") }];
+  chipRow(document.getElementById("sortChips"), sorts, state.sort, function (id) { state.sort = id; renderWall(); });
 }
 function matches(w) {
   if (state.cat !== "all" && w.cat !== state.cat) return false;
@@ -138,7 +143,14 @@ function matches(w) {
 }
 function renderWall() {
   var wall = document.getElementById("wall");
-  var list = works.filter(matches).slice().sort(function (a, b) { return a.year - b.year; });
+  var list = works.filter(matches).slice().sort(function (a, b) {
+    if (state.sort === "year") return a.year - b.year;
+    var df = (b.fame || 0) - (a.fame || 0);
+    if (df) return df;
+    var dp = (b.famePv || 0) - (a.famePv || 0);
+    if (dp) return dp;
+    return a.key < b.key ? -1 : 1;
+  });
   document.getElementById("countLine").textContent = list.length + " " + ui("countText");
   wall.innerHTML = "";
   if (!list.length) {
