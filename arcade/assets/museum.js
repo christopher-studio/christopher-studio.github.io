@@ -193,6 +193,12 @@ var STR = {
   ex3why: { ja: "Box2D の物理世界では、触れ合った物体同士が「島」を作り、静止した島は丸ごと眠る。眠った物体は計算を止めるので、積み上がった山は崩れず、端末も熱くならない。落とす→積もる→眠る、の気持ちよさはこの仕組みの上に立っている。", en: "In Box2D's world, touching bodies form 'islands', and an island that comes to rest falls asleep as a whole. Sleeping bodies stop costing computation, so a stacked pile stays stacked — and the device stays cool. Drop, stack, settle: the satisfaction stands on this mechanism.", ko: "Box2D의 물리 세계에서는 맞닿은 물체끼리 '섬'을 이루고, 멈춘 섬은 통째로 잠듭니다. 잠든 물체는 계산을 멈추므로 쌓인 더미는 무너지지 않고, 기기도 뜨거워지지 않습니다. 떨어뜨리기→쌓이기→잠들기의 기분 좋음은 이 메커니즘 위에 서 있습니다.", es: "En el mundo físico de Box2D, los cuerpos que se tocan forman «islas», y una isla que se detiene se duerme entera. Los cuerpos dormidos dejan de costar cálculo, así que una pila apilada se queda apilada — y el dispositivo no se calienta. Soltar, apilar, asentarse: la satisfacción se apoya en este mecanismo.", fr: "Dans le monde physique de Box2D, les corps qui se touchent forment des « îles », et une île qui s'immobilise s'endort tout entière. Les corps endormis ne coûtent plus de calcul : une pile empilée reste donc en place — et l'appareil ne chauffe pas. Lâcher, empiler, se stabiliser : la satisfaction repose sur ce mécanisme.", zh: "在 Box2D 的物理世界里，相互接触的物体会形成“岛”，静止下来的岛会整体睡去。睡去的物体不再消耗计算，所以堆起的山不会塌，设备也不会发热。落下→堆积→睡去，这份舒适感正建立在这一机制之上。", pt: "No mundo físico do Box2D, corpos que se tocam formam “ilhas”, e uma ilha que para adormece inteira. Corpos adormecidos param de custar cálculo, então uma pilha empilhada fica empilhada — e o aparelho não esquenta. Soltar, empilhar, assentar: a satisfação se apoia nesse mecanismo.", de: "In Box2Ds Physikwelt bilden sich berührende Körper „Inseln“, und eine Insel, die zur Ruhe kommt, schläft als Ganzes ein. Schlafende Körper kosten keine Rechenzeit mehr, also bleibt ein gestapelter Haufen gestapelt — und das Gerät bleibt kühl. Fallen lassen, stapeln, zur Ruhe kommen: Die Zufriedenheit steht auf diesem Mechanismus." },
   ex3applies: { ja: "ビリヤードのラックが微振動しない条件、Patapin と Holes の物理の安定化、積み上げ系パズルの軽量化の設計源。", en: "Why the billiards rack never trembles, how Patapin and Holes keep their physics stable, and the lightness trick behind stacking puzzles.", ko: "당구 랙이 미세하게 떨리지 않는 조건, Patapin과 Holes의 물리 안정화, 쌓기형 퍼즐의 경량화의 설계 원천입니다.", es: "Por qué el triángulo de billar nunca tiembla, cómo Patapin y Holes mantienen estable su física, y el truco de ligereza detrás de los puzles de apilar.", fr: "Pourquoi le triangle de billard ne tremble jamais, comment Patapin et Holes gardent une physique stable, et l'astuce de légèreté derrière les puzzles d'empilement.", zh: "台球三角架为何从不微颤、Patapin 与 Holes 如何保持物理稳定，以及堆叠类谜题的轻量化诀窍，都源于此。", pt: "Por que o triângulo de bilhar nunca treme, como Patapin e Holes mantêm a física estável e o truque de leveza por trás dos quebra-cabeças de empilhar.", de: "Warum das Billard-Dreieck nie zittert, wie Patapin und Holes ihre Physik stabil halten, und der Leichtigkeitstrick hinter Stapel-Puzzles." },
   ex3src: { ja: "出典: Box2D（Erin Catto）— Game Source 学習 #4（box2d-releases）", en: "Source: Box2D (Erin Catto) — Game Source study #4 (box2d-releases)", ko: "출처: Box2D(Erin Catto) — Game Source 학습 #4(box2d-releases)", es: "Fuente: Box2D (Erin Catto) — Estudio Game Source n.º 4 (box2d-releases)", fr: "Source : Box2D (Erin Catto) — étude Game Source n° 4 (box2d-releases)", zh: "出处：Box2D（Erin Catto）— Game Source 学习 #4（box2d-releases）", pt: "Fonte: Box2D (Erin Catto) — Estudo Game Source nº 4 (box2d-releases)", de: "Quelle: Box2D (Erin Catto) — Game-Source-Studie #4 (box2d-releases)" },
+  walkBtn: { ja: "歩いて回る", en: "Walk the hall", ko: "걸어 둘러보기", es: "Recorrer a pie", fr: "Visiter \u00e0 pied", zh: "步行参观", pt: "Percorrer a p\u00e9", de: "Durchlaufen" },
+  walkBack: { ja: "一覧に戻る", en: "Back to list", ko: "목록으로", es: "Volver a la lista", fr: "Retour \u00e0 la liste", zh: "回到列表", pt: "Voltar \u00e0 lista", de: "Zur Liste" },
+  walkHint: { ja: "上下のスワイプ／ドラッグで歩く（横ドラッグで見回す）。展示をタップで選択、もう一度タップで開く", en: "Swipe or drag up/down to walk (drag sideways to look around). Tap an exhibit to select it; tap it again to open it.", ko: "위아래 스와이프/드래그로 걷고(옆으로 드래그하면 둘러보기), 전시를 탭하면 선택, 한 번 더 탭하면 열립니다", es: "Desliza hacia arriba o abajo para caminar (hacia los lados para mirar). Toca una pieza para seleccionarla y otra vez para abrirla.", fr: "Balayez vers le haut ou le bas pour avancer (sur le c\u00f4t\u00e9 pour regarder). Touchez une pi\u00e8ce pour la s\u00e9lectionner, puis \u00e0 nouveau pour l'ouvrir.", zh: "上下滑动/拖动可步行（横向拖动可环视）。点按展品进行选择，再点一次打开。", pt: "Deslize para cima ou para baixo para caminhar (para os lados para olhar). Toque numa pe\u00e7a para a selecionar e outra vez para a abrir.", de: "Nach oben/unten wischen oder ziehen zum Laufen (seitlich ziehen zum Umsehen). Ein Exponat antippen zum Ausw\u00e4hlen, noch einmal zum \u00d6ffnen." },
+  walkBasis: { ja: "配置の根拠：展示は棚（分野）ごとに区切られ、棚の中では原典の発表年順に並んでいます（年が取れないものは学習順）。", en: "Layout basis: exhibits are grouped by shelf (field); within a shelf they stand in the release-year order of the original work (study order where no year is recorded).", ko: "배치 근거: 전시는 선반(분야)별로 나뉘고, 선반 안에서는 원전의 발표 연도 순으로 놓여 있습니다(연도를 알 수 없으면 학습 순).", es: "Base de la disposici\u00f3n: las piezas se agrupan por estante (campo) y, dentro de cada estante, por a\u00f1o de publicaci\u00f3n de la obra original (orden de estudio si no hay a\u00f1o).", fr: "Base de la disposition : les pi\u00e8ces sont regroup\u00e9es par rayon (domaine) et, dans chaque rayon, par ann\u00e9e de parution de l'\u0153uvre originale (ordre d'\u00e9tude si l'ann\u00e9e manque).", zh: "布局依据：展品按展架（领域）分组，展架内按原作发表年份排列（无年份时按学习顺序）。", pt: "Base da disposi\u00e7\u00e3o: as pe\u00e7as s\u00e3o agrupadas por prateleira (\u00e1rea) e, dentro de cada uma, pelo ano de lan\u00e7amento da obra original (ordem de estudo quando n\u00e3o h\u00e1 ano).", de: "Grundlage der Anordnung: Die Exponate sind nach Regal (Gebiet) gruppiert und stehen im Regal nach dem Erscheinungsjahr des Originalwerks (ohne Jahr: Studienreihenfolge)." },
+  walkOpenBtn: { ja: "展示を開く", en: "Open exhibit", ko: "전시 열기", es: "Abrir la pieza", fr: "Ouvrir la pi\u00e8ce", zh: "打开展品", pt: "Abrir a pe\u00e7a", de: "Exponat \u00f6ffnen" },
+  walkSelAgain: { ja: "選択中 — もう一度タップで開きます", en: "Selected \u2014 tap again to open", ko: "선택됨 — 한 번 더 탭하면 열립니다", es: "Seleccionada: toca otra vez para abrirla", fr: "S\u00e9lectionn\u00e9e \u2014 touchez \u00e0 nouveau pour ouvrir", zh: "已选择——再点一次打开", pt: "Selecionada \u2014 toque outra vez para abrir", de: "Ausgew\u00e4hlt \u2014 erneut tippen zum \u00d6ffnen" },
   switchMode: { ja: "モード切替", en: "Switch mode", ko: "모드 전환", es: "Cambiar modo", fr: "Changer de mode", zh: "切换模式", pt: "Trocar modo", de: "Modus wechseln" },
   cycleMat: { ja: "素材を変える", en: "Change material", ko: "재료 변경", es: "Cambiar material", fr: "Changer de matériau", zh: "换材料", pt: "Trocar material", de: "Material wechseln" },
   nextPattern: { ja: "次の弾幕", en: "Next pattern", ko: "다음 탄막", es: "Siguiente patrón", fr: "Motif suivant", zh: "下一种弹幕", pt: "Próximo padrão", de: "Nächstes Muster" },
@@ -22709,18 +22715,20 @@ function build() {
   ];
   var seedRef = { seed: 630 };
   var h = '<p style="font-size:13.5px;line-height:1.65;opacity:.92;margin:2px 0 12px">' + S("lead") + '</p>';
+  h += '<div style="margin:0 0 12px"><button type="button" class="exp-chip" data-mus-walk-open style="font-size:13px;padding:6px 16px">' + S("walkBtn") + '</button></div>';
   var SHELVES = [ ["gen", S("shelfGen")], ["phys", S("shelfPhys")], ["ai", S("shelfAI")], ["puzzle", S("shelfPuzzle")], ["sim", S("shelfSim")] ];
   var ordered = [];
   SHELVES.forEach(function (sh) { defs.forEach(function (d) { if (d.genre === sh[0]) ordered.push({ d: d, shelf: sh[1] }); }); });
   var lastShelf = "";
   ordered.forEach(function (o) {
     var d = o.d;
-    if (o.shelf !== lastShelf) { lastShelf = o.shelf; h += '<h3 style="margin:16px 0 8px;font-size:14px;letter-spacing:.04em" data-mus-shelf>' + o.shelf + '</h3>'; }
+    if (o.shelf !== lastShelf) { lastShelf = o.shelf; h += '<h3 style="margin:16px 0 8px;font-size:14px;letter-spacing:.04em" data-mus-shelf>' + o.shelf + '<span data-mus-rate="' + d.genre + '" style="font-size:12px;opacity:.7;margin-left:8px"></span></h3><div style="height:3px;background:rgba(232,194,104,.16);border-radius:2px;margin:-3px 0 4px;overflow:hidden"><div data-mus-ratebar="' + d.genre + '" style="height:100%;width:0%;background:#e8c268"></div></div>'; }
     h += '<section class="pts-card" style="margin-bottom:14px">' +
       '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><h3 class="pts-h" style="margin:0">' + d.name + '</h3>' +
       '<span class="exp-chip" data-i18n-skip>' + S("autoTag") + '</span></div>' +
       '<p style="font-size:11.5px;opacity:.75;margin:4px 0 8px">' + d.src + '</p>' +
-      '<canvas width="320" height="200" data-mus-cv="' + d.id + '" style="width:100%;height:auto;display:block;border-radius:10px;touch-action:pan-y;background:#0d0a18"></canvas>' +
+      '<div style="position:relative"><canvas width="320" height="200" data-mus-cv="' + d.id + '" style="width:100%;height:auto;display:block;border-radius:10px;touch-action:pan-y;background:#0d0a18"></canvas>' +
+      '<div data-mus-draft="' + d.id + '" style="position:absolute;inset:0;border-radius:10px;pointer-events:none;-webkit-backdrop-filter:grayscale(1) brightness(1.34) contrast(.84);backdrop-filter:grayscale(1) brightness(1.34) contrast(.84)"></div></div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">' +
       '<span style="font-size:12px;opacity:.85">' + d.hint + '</span>' +
       '<button type="button" class="exp-chip" data-mus-btn="' + d.id + '">' + d.btn + '</button></div>' +
@@ -22739,8 +22747,403 @@ function build() {
     } else d.wire(demo);
     return demo;
   });
+  musRlInit(root, defs);
+  musWalkInit(root, defs, ordered);
   built = true;
 }
+/* ---------- style-realize (danluu-arcade-impl 2026-12-22, candidate A) ----------
+   Each exhibit holds a realization value (0..1). An untouched exhibit is
+   shown as a draft: a monochrome wash derived live from the real canvas
+   underneath (backdrop-filter over the actual drawing -- no second image
+   asset, no hand-drawn line art). Touching the exhibit fills it real,
+   the reveal growing from the centre of the canvas over ~0.95s. The
+   state source is the existing visit stamp (arcade-museum-v1 "touched"),
+   so realization is cumulative and is never rolled back. Shelf headers
+   carry the section's realization rate (gold hairline + %). Where
+   backdrop-filter is unavailable the canvas itself takes an interpolated
+   CSS filter instead (uniform blend, same state value). */
+var musRl = {}, musRlList = [], musDraftEls = {}, musCvEls = {}, musRateEls = {}, musRateBarEls = {}, musRlSeen = {}, musRlPoll = 0, musRlIO = null;
+var MUS_BF = !!(window.CSS && CSS.supports && (CSS.supports("backdrop-filter", "grayscale(1)") || CSS.supports("-webkit-backdrop-filter", "grayscale(1)")));
+var MUS_RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function musRlPaint(id) {
+  var r = musRl[id]; if (!r) return;
+  var ov = musDraftEls[id], cv = musCvEls[id]; if (!ov || !cv) return;
+  if (r.p >= 1) { ov.style.display = "none"; cv.style.filter = ""; return; }
+  if (MUS_BF) {
+    ov.style.display = "";
+    cv.style.filter = "";
+    var w = ov.clientWidth, hg = ov.clientHeight;
+    if (w && hg) {
+      var R = r.p * (Math.hypot(w, hg) / 2 + 2), F = Math.max(20, R * 0.3);
+      var m = "radial-gradient(circle at 50% 50%, transparent " + R.toFixed(1) + "px, black " + (R + F).toFixed(1) + "px)";
+      ov.style.webkitMaskImage = m; ov.style.maskImage = m;
+    }
+  } else {
+    ov.style.display = "none";
+    var q = 1 - r.p;
+    cv.style.filter = "grayscale(" + q.toFixed(3) + ") brightness(" + (1 + 0.3 * q).toFixed(3) + ") contrast(" + (1 - 0.15 * q).toFixed(3) + ")";
+  }
+}
+function musRlRates() {
+  var sums = {}, counts = {};
+  musRlList.forEach(function (ex) { var r = musRl[ex.id]; if (!r) return; sums[ex.genre] = (sums[ex.genre] || 0) + r.p; counts[ex.genre] = (counts[ex.genre] || 0) + 1; });
+  for (var g in sums) {
+    var pct = Math.round(100 * sums[g] / counts[g]);
+    if (musRlSeen[g] === pct) continue; musRlSeen[g] = pct;
+    if (musRateEls[g]) musRateEls[g].textContent = pct + "%";
+    if (musRateBarEls[g]) musRateBarEls[g].style.width = pct + "%";
+  }
+}
+function musRlInit(root, defs) {
+  var st = loadStamp();
+  if (musRlIO) { try { musRlIO.disconnect(); } catch (e) {} musRlIO = null; }
+  musRl = {}; musRlList = []; musDraftEls = {}; musCvEls = {}; musRateEls = {}; musRateBarEls = {}; musRlSeen = {};
+  defs.forEach(function (d) {
+    var on = st.touched[d.id] ? 1 : 0;
+    musRl[d.id] = { p: on, t: on };
+    musRlList.push({ id: d.id, genre: d.genre });
+    musDraftEls[d.id] = root.querySelector("[data-mus-draft='" + d.id + "']");
+    musCvEls[d.id] = root.querySelector("[data-mus-cv='" + d.id + "']");
+  });
+  root.querySelectorAll("[data-mus-rate]").forEach(function (el) { musRateEls[el.getAttribute("data-mus-rate")] = el; });
+  root.querySelectorAll("[data-mus-ratebar]").forEach(function (el) { musRateBarEls[el.getAttribute("data-mus-ratebar")] = el; });
+  musRlList.forEach(function (ex) { musRlPaint(ex.id); });
+  musRlRates();
+  if (window.IntersectionObserver) {
+    musRlIO = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { var id = en.target.getAttribute("data-mus-draft"); if (id) musRlPaint(id); } }); }, { root: root, rootMargin: "80px" });
+    musRlList.forEach(function (ex) { if (musDraftEls[ex.id]) musRlIO.observe(musDraftEls[ex.id]); });
+  }
+}
+function musRlStep(dt) {
+  musRlPoll -= dt;
+  if (musRlPoll <= 0) {
+    musRlPoll = 0.25;
+    var st = loadStamp();
+    musRlList.forEach(function (ex) { var r = musRl[ex.id]; if (r) r.t = st.touched[ex.id] ? 1 : 0; });
+  }
+  var any = false;
+  musRlList.forEach(function (ex) {
+    var r = musRl[ex.id]; if (!r || r.p === r.t) return;
+    if (MUS_RM) r.p = r.t;
+    else { var dir = r.t > r.p ? 1 : -1; r.p += dir * dt / 0.95; if ((dir > 0 && r.p > r.t) || (dir < 0 && r.p < r.t)) r.p = r.t; }
+    musRlPaint(ex.id); any = true;
+  });
+  if (any) musRlRates();
+}
+
+/* ---------- walk mode: the MEDICINE map grammar, museum hall ----------
+   (arcade-museum-3dgrammar 2026-12-22)
+   Free movement: drag/swipe up-down walks the corridor with inertia,
+   sideways drag looks, wheel and pinch dolly, prev/next buttons step
+   exhibit to exhibit. Two-stage tap: tap an exhibit once to select
+   it -- the camera glides to it, the LIVE exhibit canvas moves into
+   the frame, and its name card rises at the foot of the hall; tap it
+   again (or the card's open button) to open the full exhibit card
+   in the list. Tapping empty floor closes the card and clears the
+   selection. There is no selection ring, by the owner's word.
+   Placement is data, not decoration: exhibits are grouped by shelf
+   (genre) and stand inside each shelf in the release-year order of
+   the studied original work (the year is read from the card's own
+   source line; study order where no year is recorded). The basis
+   line is printed at the foot of the hall. Untouched exhibits wear
+   the monochrome draft wash on their frame snapshot; approaching
+   one (or it being already touched, or selected) shows the real
+   colours -- the same state source as the list (arcade-museum-v1). */
+var musW = null;
+var MUSW_RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function musWYear(srcText) { var m = /((?:18|19|20)\d{2})/.exec(srcText || ""); return m ? parseInt(m[1], 10) : null; }
+function musWalkInit(root, defs, ordered) {
+  if (musW) { try { musWalkClose(); } catch (e) {} if (musW.ov && musW.ov.parentNode) musW.ov.parentNode.removeChild(musW.ov); musW = null; }
+  var groups = {}, gorder = [], idxOf = {};
+  defs.forEach(function (d, i) { idxOf[d.id] = i; });
+  ordered.forEach(function (o) { if (!groups[o.d.genre]) { groups[o.d.genre] = { shelf: o.shelf, list: [] }; gorder.push(o.d.genre); } groups[o.d.genre].list.push({ id: o.d.id, genre: o.d.genre, shelf: o.shelf, name: o.d.name, src: o.d.src, hint: o.d.hint, year: musWYear(o.d.src), idx: idxOf[o.d.id] }); });
+  var entries = [], signs = [], z = 0;
+  gorder.forEach(function (g) {
+    var list = groups[g].list.slice().sort(function (a, b) { var ya = a.year == null ? 9999 : a.year, yb = b.year == null ? 9999 : b.year; return (ya - yb) || (a.idx - b.idx); });
+    z += 200; signs.push({ z: z, label: groups[g].shelf }); z += 160;
+    list.forEach(function (e, i) { z += 340; e.z = z; e.side = (i % 2 === 0) ? -1 : 1; entries.push(e); });
+    z += 260;
+  });
+  var totalZ = z;
+  var ov = document.createElement("div");
+  ov.setAttribute("data-musw", "1");
+  ov.style.cssText = "position:fixed;display:none;flex-direction:column;background:radial-gradient(120% 90% at 50% 0%,#171233 0%,#0b0817 55%,#070512 100%);color:#eee;z-index:80;overflow:hidden;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none";
+  ov.innerHTML =
+    '<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(232,194,104,.22)">' +
+    '<button type="button" class="exp-chip" data-musw-prev style="min-width:38px">&#8249;</button>' +
+    '<span data-musw-pos style="font-size:12.5px;opacity:.9;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>' +
+    '<button type="button" class="exp-chip" data-musw-next style="min-width:38px">&#8250;</button>' +
+    '<button type="button" class="exp-chip" data-musw-close>' + S("walkBack") + '</button></div>' +
+    '<div data-musw-corridor style="flex:1;position:relative;overflow:hidden;perspective:760px;touch-action:none">' +
+    '<div data-musw-world style="position:absolute;inset:0;transform-style:preserve-3d"></div></div>' +
+    '<div style="border-top:1px solid rgba(232,194,104,.22);padding:8px 12px 10px">' +
+    '<div style="font-size:10.5px;line-height:1.55;opacity:.72">' + S("walkBasis") + '</div>' +
+    '<div data-musw-hint style="font-size:12px;line-height:1.6;opacity:.85;margin-top:4px">' + S("walkHint") + '</div>' +
+    '<div data-musw-card style="display:none;margin-top:4px">' +
+    '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span data-musw-cname style="font-size:15px;font-weight:600"></span><span data-musw-cmeta style="font-size:11px;opacity:.7"></span></div>' +
+    '<div data-musw-csrc style="font-size:11px;opacity:.75;margin-top:2px"></div>' +
+    '<div data-musw-chint style="font-size:12.5px;line-height:1.6;margin-top:3px"></div>' +
+    '<div style="display:flex;align-items:center;gap:10px;margin-top:7px;flex-wrap:wrap"><button type="button" class="exp-chip" data-musw-open>' + S("walkOpenBtn") + '</button><span style="font-size:11.5px;opacity:.7">' + S("walkSelAgain") + '</span></div>' +
+    '</div></div>';
+  var world = ov.querySelector("[data-musw-world]");
+  var ph = "";
+  signs.forEach(function (sg, i) { ph += '<div data-musw-sign="' + i + '" style="position:absolute;left:50%;top:11%;padding:5px 16px;border:1px solid rgba(232,194,104,.55);border-radius:999px;color:#e8c268;font-size:13px;letter-spacing:.05em;white-space:nowrap;display:none;background:rgba(10,8,20,.55)">' + sg.label + '</div>'; });
+  var floors = [];
+  for (var fz = 140; fz < totalZ + 900; fz += 280) floors.push(fz);
+  floors.forEach(function (zc, i) { ph += '<div data-musw-floor="' + i + '" data-zc="' + zc + '" style="position:absolute;left:50%;top:47%;width:1180px;height:280px;display:none;background:linear-gradient(90deg,rgba(232,194,104,.30) 0 2px,transparent 2px calc(100% - 2px),rgba(232,194,104,.30) calc(100% - 2px)),linear-gradient(0deg,rgba(238,238,255,.10) 0 2px,transparent 2px),linear-gradient(180deg,rgba(32,26,58,.92),rgba(15,11,29,.92))"></div>'; });
+  entries.forEach(function (e) {
+    ph += '<div data-musw-panel="' + e.id + '" style="position:absolute;left:50%;top:45%;display:none;will-change:transform">' +
+      '<div style="background:#221a47;border:1px solid rgba(232,194,104,.6);border-radius:12px;padding:7px 7px 6px;box-shadow:0 18px 44px rgba(0,0,0,.6)">' +
+      '<div data-musw-holder="' + e.id + '" style="position:relative;width:100%;aspect-ratio:8/5;border-radius:8px;overflow:hidden;background:#0d0a18">' +
+      '<canvas width="320" height="200" data-musw-snap="' + e.id + '" style="width:100%;height:100%;display:block"></canvas></div>' +
+      '<div style="display:flex;align-items:baseline;gap:7px;padding:6px 2px 1px;min-width:0"><span style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + e.name + '</span>' +
+      '<span style="font-size:10.5px;opacity:.65;white-space:nowrap">' + (e.year ? String(e.year) : e.shelf) + '</span></div>' +
+      '</div></div>';
+  });
+  world.innerHTML = ph;
+  musW = {
+    root: root, ov: ov, world: world, entries: entries, signs: signs, floors: floors, totalZ: totalZ,
+    corridor: ov.querySelector("[data-musw-corridor]"), posEl: ov.querySelector("[data-musw-pos]"),
+    hintEl: ov.querySelector("[data-musw-hint]"), card: ov.querySelector("[data-musw-card]"),
+    cname: ov.querySelector("[data-musw-cname]"), cmeta: ov.querySelector("[data-musw-cmeta]"),
+    csrc: ov.querySelector("[data-musw-csrc]"), chint: ov.querySelector("[data-musw-chint]"),
+    cvMap: {}, open: false, camZ: entries.length ? entries[0].z - 430 : -240, vel: 0, lookX: 0, lookTX: 0, sel: null,
+    focusP: 0, focusZ: 0, glide: false, drag: false, touched: {}, touchT: 0, sideX: 120, panelW: 300, posTxt: ""
+  };
+  entries.forEach(function (e) {
+    e.el = world.querySelector("[data-musw-panel='" + e.id + "']");
+    e.holder = world.querySelector("[data-musw-holder='" + e.id + "']");
+    e.snapEl = world.querySelector("[data-musw-snap='" + e.id + "']");
+    e.snapCtx = e.snapEl.getContext("2d");
+    e.snapT = 0; e.home = null; e.homeCss = "";
+    musW.cvMap[e.id] = root.querySelector("[data-mus-cv='" + e.id + "']");
+  });
+  signs.forEach(function (sg, i) { sg.el = world.querySelector("[data-musw-sign='" + i + "']"); });
+  floors.forEach(function (zc, i) { /* resolved in step via query each open */ });
+  musW.floorEls = [];
+  world.querySelectorAll("[data-musw-floor]").forEach(function (el) { musW.floorEls.push({ el: el, zc: parseFloat(el.getAttribute("data-zc")) }); });
+  var openBtn = root.querySelector("[data-mus-walk-open]");
+  if (openBtn) openBtn.addEventListener("click", function () { musWalkShow(); });
+  ov.querySelector("[data-musw-close]").addEventListener("click", function () { musWalkClose(); });
+  ov.querySelector("[data-musw-open]").addEventListener("click", function () { musWalkOpenDetail(); });
+  ov.querySelector("[data-musw-prev]").addEventListener("click", function () { musWalkStepSel(-1); });
+  ov.querySelector("[data-musw-next]").addEventListener("click", function () { musWalkStepSel(1); });
+  musWalkWire(ov.querySelector("[data-musw-corridor]"));
+  if (!window.__musWResize) { window.__musWResize = 1; window.addEventListener("resize", function () { if (musW && musW.open) musWalkFit(); }); }
+}
+function musWalkFit() {
+  var W = musW; if (!W) return;
+  var view = document.getElementById("museumView"); if (!view) return;
+  var r = view.getBoundingClientRect();
+  W.ov.style.left = r.left + "px"; W.ov.style.top = r.top + "px"; W.ov.style.width = r.width + "px"; W.ov.style.height = r.height + "px";
+  var cw = W.corridor.clientWidth || r.width;
+  W.panelW = Math.max(240, Math.min(500, Math.round(cw * 0.78)));
+  W.sideX = Math.max(Math.round(W.panelW * 0.30), Math.round(cw * 0.30));
+  W.entries.forEach(function (e) { e.el.style.width = W.panelW + "px"; });
+}
+function musWalkShow() {
+  var W = musW; if (!W) return;
+  var view = document.getElementById("museumView"); if (!view) return;
+  if (!W.ov.parentNode) view.appendChild(W.ov);
+  W.ov.style.display = "flex";
+  W.root.style.overflowY = "hidden";
+  W.open = true;
+  W.touched = loadStamp().touched;
+  W.entries.forEach(function (e) { e.snapT = 0; });
+  musWalkFit();
+}
+function musWalkClose() {
+  var W = musW; if (!W) return;
+  musWalkDeselect();
+  W.ov.style.display = "none";
+  W.root.style.overflowY = "auto";
+  W.open = false; W.vel = 0; W.glide = false;
+}
+function musWalkReturnLive() {
+  var W = musW; if (!W || !W.sel) return;
+  var e = W.sel, cv = W.cvMap[e.id];
+  if (cv && e.home) { e.home.appendChild(cv); cv.style.cssText = e.homeCss || ""; }
+  e.home = null;
+  if (e.snapEl) e.snapEl.style.display = "";
+  W.sel = null;
+}
+function musWalkDeselect() {
+  var W = musW; if (!W) return;
+  musWalkReturnLive();
+  W.card.style.display = "none"; W.hintEl.style.display = "";
+  W.glide = false;
+}
+function musWalkSelect(e) {
+  var W = musW; if (!W || W.sel === e) return;
+  musWalkReturnLive();
+  W.sel = e;
+  var cv = W.cvMap[e.id];
+  if (cv) {
+    e.home = cv.parentNode; e.homeCss = cv.style.cssText;
+    e.holder.appendChild(cv);
+    cv.style.cssText = "width:100%;height:100%;display:block;border-radius:8px;pointer-events:none;touch-action:none;background:#0d0a18";
+    e.snapEl.style.display = "none";
+  }
+  W.focusZ = e.z - 24;
+  if (MUSW_RM) { W.camZ = W.focusZ; W.glide = false; } else W.glide = true;
+  W.lookTX = 0;
+  W.cname.textContent = e.name;
+  W.cmeta.textContent = (e.year ? String(e.year) + " \u30fb " : "") + e.shelf;
+  W.csrc.textContent = e.src;
+  W.chint.textContent = e.hint;
+  W.card.style.display = ""; W.hintEl.style.display = "none";
+}
+function musWalkNearest() {
+  var W = musW, best = null, bd = 1e12;
+  W.entries.forEach(function (e, i) { var d = Math.abs(e.z - W.camZ); if (d < bd) { bd = d; best = i; } });
+  return best;
+}
+function musWalkStepSel(dir) {
+  var W = musW; if (!W || !W.open) return;
+  var i = W.sel ? W.entries.indexOf(W.sel) : musWalkNearest();
+  var j = Math.max(0, Math.min(W.entries.length - 1, i + dir));
+  musWalkSelect(W.entries[j]);
+}
+function musWalkOpenDetail() {
+  var W = musW; if (!W || !W.sel) return;
+  var id = W.sel.id, root = W.root;
+  musWalkClose();
+  var cv = root.querySelector("[data-mus-cv='" + id + "']"); if (!cv) return;
+  var card = cv;
+  while (card && card.tagName !== "SECTION") card = card.parentNode;
+  if (card) { var rr = root.getBoundingClientRect(), cr = card.getBoundingClientRect(); root.scrollTop += (cr.top - rr.top) - 10; }
+}
+function musWalkWire(corridor) {
+  var W = function () { return musW; };
+  var pts = {}, dragId = null, sx = 0, sy = 0, lx = 0, ly = 0, lt = 0, moved = 0, downT = 0, look0 = 0, pinchD = 0;
+  corridor.addEventListener("pointerdown", function (e) {
+    var w = W(); if (!w || !w.open) return;
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (Object.keys(pts).length === 1) {
+      dragId = e.pointerId; sx = lx = e.clientX; sy = ly = e.clientY; lt = performance.now(); moved = 0; downT = lt; look0 = w.lookTX;
+      w.drag = true; w.glide = false; w.vel = 0;
+      try { corridor.setPointerCapture(e.pointerId); } catch (err) {}
+    } else if (Object.keys(pts).length === 2) {
+      var ks = Object.keys(pts); pinchD = Math.hypot(pts[ks[0]].x - pts[ks[1]].x, pts[ks[0]].y - pts[ks[1]].y); moved = 99;
+    }
+  });
+  corridor.addEventListener("pointermove", function (e) {
+    var w = W(); if (!w || !w.open || !pts[e.pointerId]) return;
+    var prev = pts[e.pointerId]; pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var n = Object.keys(pts).length;
+    if (n === 2) {
+      var ks = Object.keys(pts), d = Math.hypot(pts[ks[0]].x - pts[ks[1]].x, pts[ks[0]].y - pts[ks[1]].y);
+      if (pinchD > 0) { w.camZ += (d - pinchD) * 3.2; w.camZ = Math.max(-260, Math.min(w.totalZ + 300, w.camZ)); }
+      pinchD = d; return;
+    }
+    if (e.pointerId !== dragId) return;
+    var now = performance.now(), dx = e.clientX - lx, dy = e.clientY - ly, dt = Math.max(1, now - lt);
+    lx = e.clientX; ly = e.clientY; lt = now;
+    moved += Math.abs(dx) + Math.abs(dy);
+    w.camZ += -dy * 2.4;
+    w.camZ = Math.max(-260, Math.min(w.totalZ + 300, w.camZ));
+    var inst = (-dy / dt) * 1000 * 2.4;
+    w.vel = w.vel * 0.65 + inst * 0.35;
+    w.lookTX = Math.max(-1, Math.min(1, look0 + (e.clientX - sx) * 0.0038));
+  });
+  function up(e) {
+    var w = W(); if (!w) return;
+    var wasDrag = pts[e.pointerId] && e.pointerId === dragId;
+    delete pts[e.pointerId];
+    if (Object.keys(pts).length < 2) pinchD = 0;
+    if (!wasDrag) return;
+    dragId = null; w.drag = false;
+    var isTap = moved < 9 && (performance.now() - downT) < 600;
+    if (!isTap) { w.vel = Math.max(-4200, Math.min(4200, w.vel)); return; }
+    w.vel = 0;
+    /* Manual hit test: WebKit's elementFromPoint does not reliably
+       descend into preserve-3d children, so project each visible
+       frame's rect and take the nearest one under the tap (the
+       raycast-with-tolerance idea from the MEDICINE map). */
+    var entry = null, bestRel = 1e12;
+    w.entries.forEach(function (en) {
+      if (en.el.style.display === "none") return;
+      var rel = en.z - w.camZ;
+      if (rel < 0 || rel > 1900) return;
+      var r = en.el.getBoundingClientRect();
+      var ix = r.width * 0.06, iy = r.height * 0.06;
+      if (e.clientX >= r.left + ix && e.clientX <= r.right - ix && e.clientY >= r.top + iy && e.clientY <= r.bottom - iy) {
+        if (rel < bestRel) { bestRel = rel; entry = en; }
+      }
+    });
+    if (!entry) { musWalkDeselect(); return; }
+    if (w.sel === entry) musWalkOpenDetail(); else musWalkSelect(entry);
+  }
+  corridor.addEventListener("pointerup", up);
+  corridor.addEventListener("pointercancel", up);
+  corridor.addEventListener("wheel", function (e) {
+    var w = W(); if (!w || !w.open) return;
+    e.preventDefault();
+    w.glide = false;
+    w.vel = Math.max(-4600, Math.min(4600, w.vel + e.deltaY * 7));
+  }, { passive: false });
+}
+function musWalkStep(dt) {
+  var W = musW; if (!W || !W.open) return;
+  if (W.glide && !W.drag) {
+    var k = 1 - Math.exp(-dt * 4.2);
+    W.camZ += (W.focusZ - W.camZ) * k;
+    if (Math.abs(W.focusZ - W.camZ) < 1.5) { W.camZ = W.focusZ; W.glide = false; }
+  }
+  if (!W.drag) {
+    W.camZ += W.vel * dt;
+    W.vel *= Math.exp(-dt * 2.6);
+    if (Math.abs(W.vel) < 4) W.vel = 0;
+  }
+  if (W.camZ < -260) { W.camZ = -260; W.vel = 0; }
+  if (W.camZ > W.totalZ + 300) { W.camZ = W.totalZ + 300; W.vel = 0; }
+  W.lookX += (W.lookTX - W.lookX) * (1 - Math.exp(-dt * 10));
+  W.focusP += ((W.sel ? 1 : 0) - W.focusP) * (1 - Math.exp(-dt * 7));
+  W.world.style.transform = "rotateY(" + (-W.lookX * 6).toFixed(2) + "deg)";
+  W.touchT -= dt;
+  if (W.touchT <= 0) { W.touchT = 1; W.touched = loadStamp().touched; }
+  var now = performance.now();
+  W.entries.forEach(function (e) {
+    var rel = e.z - W.camZ;
+    if (rel < -320 || rel > 1900) { if (e.el.style.display !== "none") e.el.style.display = "none"; return; }
+    if (e.el.style.display === "none") e.el.style.display = "";
+    var f = (W.sel === e) ? W.focusP : 0;
+    var x = e.side * W.sideX * (1 - f);
+    var rot = -e.side * 24 * (1 - f);
+    e.el.style.transform = "translate(-50%,-54%) translate3d(" + x.toFixed(1) + "px,0," + (-rel).toFixed(1) + "px) rotateY(" + rot.toFixed(2) + "deg)";
+    var op = "";
+    if (rel < 0) op = String(Math.max(0, 1 + rel / 320));
+    else if (rel > 1500) op = String(Math.max(0, (1900 - rel) / 400));
+    e.el.style.opacity = op;
+    var real = W.touched[e.id] || W.sel === e || rel < 520;
+    var flt = real ? "" : "grayscale(1) brightness(1.32) contrast(.86)";
+    if (e.snapEl.style.filter !== flt) e.snapEl.style.filter = flt;
+    if (W.sel !== e && rel < 1700 && now - e.snapT > 1800) {
+      e.snapT = now;
+      var cv = W.cvMap[e.id];
+      if (cv && cv.parentNode !== e.holder) { try { e.snapCtx.drawImage(cv, 0, 0); } catch (err) {} }
+    }
+  });
+  W.signs.forEach(function (sg) {
+    var rel = sg.z - W.camZ;
+    if (rel < -200 || rel > 1900) { if (sg.el.style.display !== "none") sg.el.style.display = "none"; return; }
+    if (sg.el.style.display === "none") sg.el.style.display = "";
+    sg.el.style.transform = "translate(-50%,-50%) translate3d(0,0," + (-rel).toFixed(1) + "px)";
+    sg.el.style.opacity = rel > 1900 ? String(Math.max(0, (2500 - rel) / 600)) : "";
+  });
+  W.floorEls.forEach(function (fl) {
+    var rel = fl.zc - W.camZ;
+    if (rel < 150 || rel > 2600) { if (fl.el.style.display !== "none") fl.el.style.display = "none"; return; }
+    if (fl.el.style.display === "none") fl.el.style.display = "";
+    fl.el.style.transform = "translate(-50%,132px) translate3d(0,0," + (-rel).toFixed(1) + "px) rotateX(83deg)";
+  });
+  var ni = musWalkNearest();
+  if (ni != null) {
+    var txt = (ni + 1) + " / " + W.entries.length + " \u30fb " + W.entries[ni].shelf;
+    if (txt !== W.posTxt) { W.posTxt = txt; W.posEl.textContent = txt; }
+  }
+}
+
 var lastT = 0;
 function loop(t) {
   if (!running) return;
@@ -22749,6 +23152,8 @@ function loop(t) {
   var dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016);
   lastT = t;
   demos.forEach(function (d) { try { d.step(dt, t); d.draw(); } catch (e) {} });
+  try { musRlStep(dt); } catch (e) {}
+  try { musWalkStep(dt); } catch (e) {}
   requestAnimationFrame(loop);
 }
 function enter() {
@@ -23164,6 +23569,8 @@ window.__museum = {
   enter: enter,
   exhibits: ["raycast", "dungeon", "physics", "ghosts", "powder", "bullets", "crowd", "blocks", "city", "deduce", "sweeper", "trains", "mill", "hexhop", "hexagon", "biome", "flock", "life", "tactics", "kropki", "titans", "rocks", "search", "solver", "tetra", "bot", "rhythm", "crates", "tilt", "poly", "soft", "rtrain", "discs", "pairflow", "jetdig", "guardbox", "wordgrid", "relay", "solitaire", "panel", "kas", "fadeball", "marble", "wave", "bricks", "volley", "attach", "tunnelrun", "pushcade", "fold", "fallgaps", "pinball", "raceway", "estate", "roadcross", "growprey", "journey", "timepoints", "stomp", "replaygem", "passbits", "caveparser", "cmdconquest", "syncstep", "civrules", "beastqueue", "voxelworld", "pvsrooms", "impdig", "powertier", "gradfield", "springtower", "tetratile", "armory", "springlock", "mirrorbeam", "tractcapture", "speedrun", "gaugegold", "drycat", "lootforge", "itemtable", "quotadrop", "digledger", "shakejar", "parttree", "firstsafe", "reserve", "timefrogs", "arrowflow", "recoil", "softland", "seasons", "biastrade", "looprun", "popsector", "tiregrip", "landcolor", "beatfire", "slopeforce", "heightduel", "chainworks", "ragdollswitch", "tireheat", "cellterrain", "portraitscore", "qualtable", "seedregen", "thinkturn", "morphblend", "suspicionacct", "repairdwell", "hideparts", "bakecolor", "firefirst", "stomprefill", "shadowfish", "dryforecast", "typestep", "bubblecapsule", "indirecttrap", "kugelcarry", "fillshuffle", "possessbot", "permmask", "objectiveai", "colorchain", "tetracut", "placewalk", "buildpaint", "statechain", "probedive", "mirrorpass", "bodyskin", "railmeter", "thermoshift", "scoreammo", "flagmeet", "spawnattract", "bonuslist", "colorkey", "hexoshimap", "wilsonmaze", "nightresolve", "blupigoal", "pinballflip", "bastetpiece", "bardhold", "failkick", "eventack", "futureball", "cityshield", "roadrebake", "breakground", "tomebag", "roundworld", "hubreturn", "stancemoves", "safeautosend", "brogueblueprint", "trigbroadcast", "exitbytally", "gridforce", "weardown", "straingauge", "flashsign", "crystalflight", "bodyswap", "aimodesheet", "hostileclock", "switchweight", "wordduel", "missiontable", "duckanger", "blanketmesh", "rallycourt", "slotdungeon", "metafight", "slowroulette", "sectorgrid", "gravitywell", "stuckladder", "loyaltydrift", "screenrollback", "checkpointswitch", "modemeaning", "touchsave", "orderqueue", "lastexit", "edgewake", "spellseed", "raidledger", "affixloot", "lookshuffle", "circuitship", "vaultstitch", "sineprice", "questflags", "declareorder", "twoclocks", "crimelog", "supplylink", "bumpmeaning", "terrachain", "powerqueue", "alieninterest", "staleknow", "onepair", "actiontree", "fetchjob", "minertower", "creworder", "effectdrift", "clipflight", "plansteps", "loottable", "salvageparts", "trailflip", "roadgate", "flapgauge", "indivseed", "solvedline", "phaseorder", "mixgarden", "idleshop", "roomgrid", "wheelcolumn", "freezeswap", "holdgrid", "growshot", "moodgauge", "tagunlock", "formborrow", "centergrav", "doorbits", "sqrtlevel", "chargeone", "goalarbit", "bioshipxp", "sloperead", "dockauto", "returnshot", "pixelmap", "slicestep", "wiretouch", "roundhaul", "floodbreak", "gridrealtime", "onebait", "cellforest", "slimesplit", "beaconstage", "farnearworld", "partybase", "partstree", "missionbundle", "behaviormix", "opinionaxes", "liegegraph", "corpseabsorb", "powerchain", "pedalband", "gateflags", "ballvariant", "usegrowth", "stepbudget", "chargehold", "effectslots", "sightwake", "combowindow", "autotravel", "techtable", "storywatch", "offlinegen", "orderlayers", "humwarn", "stepencounter", "hungersat", "hotstate", "glyphlayers", "grouptags", "heirloomkeep", "dialogchain", "linkterritory", "brainnumber", "tagtriggers", "umbrellatrade", "compatflags", "fuzzyweights", "snapshotlist", "moveflags", "frametable", "lagrewind", "questvm", "voiceculling", "commandbuffer", "delayqueue", "textlinks", "cartchunks", "walkboxes", "separatorcam", "wangseams", "historyretry", "autolayers", "triviareturn", "spritecap", "scrollbuffer", "drawqueue", "twoworlds", "opqueue", "wegoresolve", "buffbackup", "timesmooth", "changetick", "shapehandle", "batchslots", "planevertex", "shadervariant", "escortslow", "asciishape", "fieldlayers", "pixeltri", "tickmod", "modechecks", "attrdeclare", "scenepack", "picklist", "loadyield", "placehandle", "outrelay", "stagesub", "assetref", "bakelight", "sharedmove", "callbacktrio", "jumptable", "ghostscope", "cadencekeep", "plugindiff", "commandpair", "powerhazard", "statetable", "featurebundle", "scenecull", "viewports", "scanlinefx", "onewaywall", "detecttable", "signedpatch", "modfallback", "idadapter", "eventparts", "specversion", "schemelod", "taskchain", "eventqueue", "ovenbake", "intervalnest", "renderbatch", "soundpool", "fsmswitch", "displayport", "hinttwotap", "sysdata", "truthpattern", "finitedeck", "noisegrid", "pietyledger", "blitzchain", "verblexicon", "hitpredicate", "huddiff", "profrace", "clickmove", "sceneinherit", "stockkeep", "muzzlenode", "gotodispatch", "deathstairs", "trapdisarm", "hintoverride", "percset", "traitstack", "partstemplate", "weightpick", "marketshadow", "effectmatrix", "damagetype", "usewear", "eventdelay", "fsmguard", "signpatch", "performchain"],
   debug: {
+    musRealize: function () { var o = {}; for (var k in musRl) o[k] = Math.round(musRl[k].p * 1000) / 1000; return o; },
+    musWalk: function () { if (!musW) return { init: false }; var vis = 0; musW.entries.forEach(function (e) { if (e.el && e.el.style.display !== "none") vis++; }); return { init: true, open: musW.open, camZ: Math.round(musW.camZ), sel: musW.sel ? musW.sel.id : null, selZ: musW.sel ? musW.sel.z : null, visible: vis, entries: musW.entries.length, order5: musW.entries.slice(0, 5).map(function (e) { return e.id; }), years5: musW.entries.slice(0, 5).map(function (e) { return e.year; }), lastZ: musW.totalZ }; },
     dungeonHash: dungeonHash,
     physicsSim: physicsSim,
     ghostSim: ghostSim,
