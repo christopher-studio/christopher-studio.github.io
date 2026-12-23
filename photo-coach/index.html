@@ -2696,6 +2696,7 @@ function buildBlocks(){
   const tabs=main.querySelector(".tabs");
   /* PC-06 */
   preEl=foldCard("pcx-pre","preTitle");
+  preEl.classList.add("pcx-closed");
   preEl.querySelector(".pcx-body").innerHTML=PLS.preItems.map((it,i)=>'<label class="pcx-check" data-i="'+i+'"><input type="checkbox"><span>'+esc(it[lang]||it.en||it.ja)+'</span></label>').join("")+'<button class="pcx-reset" type="button">'+esc(PL("resetLbl"))+'</button>';
   main.insertBefore(preEl,tabs);
   const preState=store("pcx-pre-v1")||[];
@@ -2713,6 +2714,7 @@ function buildBlocks(){
   preProg();
   /* PC-07 */
   privEl=foldCard("pcx-priv","privTitle","pcx-priv");
+  privEl.classList.add("pcx-closed");
   privEl.querySelector(".pcx-body").innerHTML="<ul>"+PLS.privItems.map(it=>"<li>"+esc(it[lang]||it.en||it.ja)+"</li>").join("")+"</ul>";
   main.insertBefore(privEl,tabs);
   /* PC-03 gear picker */
