@@ -224,6 +224,7 @@ function openDetail(key, pushOnly) {
     return o.key !== w.key && (o.artistKey && o.artistKey === w.artistKey || eraOf(o.year) === eraOf(w.year) && o.cat === w.cat);
   }).slice(0, 8);
   if (rel.length) {
+    html += (window.__flipArtHtml ? window.__flipArtHtml(w) : "");
     html += '<section class="lens-sec"><h3>' + ui("related") + '</h3><div class="rel-row">';
     rel.forEach(function (o) {
       html += '<button class="rel" data-key="' + o.key + '"><div class="rel-img" style="background-image:url(' + o.img + ')"></div><p>' + esc(wt(o, "title")) + "</p></button>";
