@@ -77,16 +77,16 @@
   var PHOTOS = window.__PHOTOS__ || [];
 
   var T = {
-    ja:   { doorLine: "扉の先で、壁が現像されていく。", walk: "写真美術館へ行く", stop: "停留所", of: "／", finalTitle: "最後の停留所 — ザ・ウォール", finalLine: "歩いた先に、全部の写真が待っている。", toWall: "壁へ", again: "もう一度歩く", close: "閉じる", hint: "スワイプで歩く", free: "自由に見る", freeOff: "歩く", tapAgain: "もう一度タップで大きく見る", freeHint: "ドラッグで見回す · つまむと近づく／離れる" , musSub: "写真美術館", hallName: "エントランスホール", galleryWord: "展示室", galleries: "展示室", worksWord: "点", dirTitle: "展示室のご案内", exitWord: "出口", musHint: "ドラッグで見回す · 写真をタップ", preparing: "開館準備中…", openNow: "開館中", noWebgl: "この端末では3D表示（WebGL）が使えないため、美術館に入れません。", dash: "ダッシュ", jump: "ジャンプ", full: "全画面", fullExit: "全画面を終了" },
-    en:   { doorLine: "Beyond this door, the wall develops.", walk: "Go to the Photo Museum", stop: "STOP", of: "/", finalTitle: "Final stop — The Wall", finalLine: "At the end of the walk, every photograph is waiting.", toWall: "To the wall", again: "Walk again", close: "Close", hint: "Swipe to walk", free: "Look freely", freeOff: "Walk", tapAgain: "Tap again to view", freeHint: "Drag to look around · Pinch to move closer" , musSub: "Museum of Photography", hallName: "Entrance Hall", galleryWord: "Gallery", galleries: "galleries", worksWord: "works", dirTitle: "Gallery Guide", exitWord: "EXIT", musHint: "Drag to look around · Tap a photo", preparing: "Preparing the galleries…", openNow: "Now open", noWebgl: "This device cannot use 3D (WebGL), so the museum cannot open.", dash: "Dash", jump: "Jump", full: "Fullscreen", fullExit: "Exit fullscreen" },
-    ko:   { doorLine: "이 문 너머에서, 벽이 현상된다.", walk: "사진 미술관으로 가기", stop: "정류장", of: "/", finalTitle: "마지막 정류장 — 더 월", finalLine: "걸음의 끝에서, 모든 사진이 기다리고 있다.", toWall: "벽으로", again: "다시 걷기", close: "닫기", hint: "스와이프해서 걷기", free: "자유롭게 보기", freeOff: "걷기", tapAgain: "한 번 더 탭하면 크게 보기", freeHint: "드래그로 둘러보기 · 핀치로 가까이/멀리" , musSub: "사진 미술관", hallName: "엔트런스 홀", galleryWord: "전시실", galleries: "전시실", worksWord: "점", dirTitle: "전시실 안내", exitWord: "출구", musHint: "드래그로 둘러보기 · 사진 탭", preparing: "개관 준비 중…", openNow: "개관 중", noWebgl: "이 기기에서는 3D(WebGL)를 사용할 수 없어 미술관에 들어갈 수 없습니다.", dash: "대시", jump: "점프", full: "전체 화면", fullExit: "전체 화면 종료" },
-    es:   { doorLine: "Tras esta puerta, el muro se revela.", walk: "Ir al Museo de Fotografía", stop: "PARADA", of: "/", finalTitle: "Última parada — El Muro", finalLine: "Al final del recorrido, esperan todas las fotografías.", toWall: "Al muro", again: "Recorrer de nuevo", close: "Cerrar", hint: "Desliza para caminar", free: "Mirar libremente", freeOff: "Caminar", tapAgain: "Toca de nuevo para ampliar", freeHint: "Arrastra para mirar · Pellizca para acercarte" , musSub: "Museo de Fotografía", hallName: "Vestíbulo", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guía de salas", exitWord: "SALIDA", musHint: "Arrastra para mirar · Toca una foto", preparing: "Preparando las salas…", openNow: "Abierto ahora", noWebgl: "Este dispositivo no puede usar 3D (WebGL), así que el museo no puede abrir.", dash: "Correr", jump: "Saltar", full: "Pantalla completa", fullExit: "Salir de pantalla completa" },
-    fr:   { doorLine: "Derrière cette porte, le mur se révèle.", walk: "Aller au Musée de la Photographie", stop: "ARRÊT", of: "/", finalTitle: "Dernier arrêt — Le Mur", finalLine: "Au bout de la marche, toutes les photographies attendent.", toWall: "Vers le mur", again: "Reparcourir", close: "Fermer", hint: "Glissez pour avancer", free: "Regarder librement", freeOff: "Marcher", tapAgain: "Touchez à nouveau pour agrandir", freeHint: "Glissez pour regarder · Pincez pour approcher" , musSub: "Musée de la Photographie", hallName: "Hall d'entrée", galleryWord: "Salle", galleries: "salles", worksWord: "œuvres", dirTitle: "Plan des salles", exitWord: "SORTIE", musHint: "Glissez pour regarder · Touchez une photo", preparing: "Préparation des salles…", openNow: "Ouvert", noWebgl: "Cet appareil ne peut pas utiliser la 3D (WebGL) : le musée ne peut pas ouvrir.", dash: "Courir", jump: "Sauter", full: "Plein écran", fullExit: "Quitter le plein écran" },
-    zh:   { doorLine: "这扇门之后，墙面正在显影。", walk: "前往摄影美术馆", stop: "停靠点", of: "/", finalTitle: "最后一站 — 墙面", finalLine: "走到尽头，全部照片都在等着。", toWall: "去墙面", again: "再走一次", close: "关闭", hint: "滑动前行", free: "自由观看", freeOff: "步行", tapAgain: "再次点按查看大图", freeHint: "拖动环视 · 双指捏合靠近或远离" , musSub: "摄影美术馆", hallName: "入口大厅", galleryWord: "展厅", galleries: "个展厅", worksWord: "件", dirTitle: "展厅指南", exitWord: "出口", musHint: "拖动环视 · 点按照片", preparing: "正在布展…", openNow: "开放中", noWebgl: "此设备无法使用3D（WebGL），美术馆无法开放。", dash: "疾跑", jump: "跳跃", full: "全屏", fullExit: "退出全屏" },
-    zht:  { doorLine: "這扇門之後，牆面正在顯影。", walk: "前往攝影美術館", stop: "停靠點", of: "/", finalTitle: "最後一站 — 牆面", finalLine: "走到盡頭，全部照片都在等著。", toWall: "去牆面", again: "再走一次", close: "關閉", hint: "滑動前行", free: "自由觀看", freeOff: "步行", tapAgain: "再次點按查看大圖", freeHint: "拖動環視 · 雙指捏合靠近或遠離" , musSub: "攝影美術館", hallName: "入口大廳", galleryWord: "展廳", galleries: "個展廳", worksWord: "件", dirTitle: "展廳指南", exitWord: "出口", musHint: "拖動環視 · 點按照片", preparing: "正在佈展…", openNow: "開放中", noWebgl: "此裝置無法使用3D（WebGL），美術館無法開放。", dash: "疾跑", jump: "跳躍", full: "全螢幕", fullExit: "退出全螢幕" },
-    pt:   { doorLine: "Atrás desta porta, a parede se revela.", walk: "Ir ao Museu de Fotografia", stop: "PARADA", of: "/", finalTitle: "Última parada — O Muro", finalLine: "No fim do percurso, todas as fotografias esperam.", toWall: "Para o muro", again: "Percorrer de novo", close: "Fechar", hint: "Deslize para percorrer", free: "Olhar livremente", freeOff: "Caminhar", tapAgain: "Toque de novo para ampliar", freeHint: "Arraste para olhar · Aperte para aproximar" , musSub: "Museu de Fotografia", hallName: "Saguão de Entrada", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guia de salas", exitWord: "SAÍDA", musHint: "Arraste para olhar · Toque numa foto", preparing: "A preparar as salas…", openNow: "Aberto agora", noWebgl: "Este dispositivo não pode usar 3D (WebGL), por isso o museu não pode abrir.", dash: "Correr", jump: "Saltar", full: "Tela cheia", fullExit: "Sair da tela cheia" },
-    de:   { doorLine: "Hinter dieser Tür entwickelt sich die Wand.", walk: "Zum Museum für Fotografie", stop: "STATION", of: "/", finalTitle: "Letzte Station — Die Wand", finalLine: "Am Ende des Weges warten alle Fotografien.", toWall: "Zur Wand", again: "Noch einmal gehen", close: "Schließen", hint: "Wischen zum Gehen", free: "Frei umsehen", freeOff: "Gehen", tapAgain: "Erneut tippen zum Ansehen", freeHint: "Ziehen zum Umsehen · Kneifen zum Nähern" , musSub: "Museum für Fotografie", hallName: "Eingangshalle", galleryWord: "Saal", galleries: "Säle", worksWord: "Werke", dirTitle: "Saalplan", exitWord: "AUSGANG", musHint: "Ziehen zum Umsehen · Foto antippen", preparing: "Säle werden vorbereitet…", openNow: "Jetzt geöffnet", noWebgl: "Dieses Gerät kann kein 3D (WebGL) nutzen, daher kann das Museum nicht öffnen.", dash: "Sprinten", jump: "Springen", full: "Vollbild", fullExit: "Vollbild beenden" },
-    it:   { doorLine: "Dietro questa porta, il muro si rivela.", walk: "Vai al Museo della Fotografia", stop: "FERMATA", of: "/", finalTitle: "Ultima fermata — Il Muro", finalLine: "Alla fine del percorso, aspettano tutte le fotografie.", toWall: "Al muro", again: "Percorri ancora", close: "Chiudi", hint: "Scorri per camminare", free: "Guarda liberamente", freeOff: "Cammina", tapAgain: "Tocca di nuovo per ingrandire", freeHint: "Trascina per guardarti intorno · Pizzica per avvicinarti" , musSub: "Museo della Fotografia", hallName: "Atrio d'ingresso", galleryWord: "Sala", galleries: "sale", worksWord: "opere", dirTitle: "Guida alle sale", exitWord: "USCITA", musHint: "Trascina per guardare · Tocca una foto", preparing: "Preparazione delle sale…", openNow: "Aperto ora", noWebgl: "Questo dispositivo non può usare il 3D (WebGL), quindi il museo non può aprire.", dash: "Scatto", jump: "Salta", full: "Schermo intero", fullExit: "Esci da schermo intero" }
+    ja:   { doorLine: "扉の先で、壁が現像されていく。", walk: "写真美術館へ行く", stop: "停留所", of: "／", finalTitle: "最後の停留所 — ザ・ウォール", finalLine: "歩いた先に、全部の写真が待っている。", toWall: "壁へ", again: "もう一度歩く", close: "閉じる", hint: "スワイプで歩く", free: "自由に見る", freeOff: "歩く", tapAgain: "もう一度タップで大きく見る", freeHint: "ドラッグで見回す · つまむと近づく／離れる" , musSub: "写真美術館", hallName: "エントランスホール", galleryWord: "展示室", galleries: "展示室", worksWord: "点", dirTitle: "展示室のご案内", exitWord: "出口", musHint: "ドラッグで見回す · 写真をタップ", preparing: "開館準備中…", openNow: "開館中", noWebgl: "この端末では3D表示（WebGL）が使えないため、美術館に入れません。", dash: "ダッシュ", jump: "ジャンプ", full: "全画面", fullExit: "全画面を終了", goWork: "この展示の前へ" },
+    en:   { doorLine: "Beyond this door, the wall develops.", walk: "Go to the Photo Museum", stop: "STOP", of: "/", finalTitle: "Final stop — The Wall", finalLine: "At the end of the walk, every photograph is waiting.", toWall: "To the wall", again: "Walk again", close: "Close", hint: "Swipe to walk", free: "Look freely", freeOff: "Walk", tapAgain: "Tap again to view", freeHint: "Drag to look around · Pinch to move closer" , musSub: "Museum of Photography", hallName: "Entrance Hall", galleryWord: "Gallery", galleries: "galleries", worksWord: "works", dirTitle: "Gallery Guide", exitWord: "EXIT", musHint: "Drag to look around · Tap a photo", preparing: "Preparing the galleries…", openNow: "Now open", noWebgl: "This device cannot use 3D (WebGL), so the museum cannot open.", dash: "Dash", jump: "Jump", full: "Fullscreen", fullExit: "Exit fullscreen", goWork: "Go to this work" },
+    ko:   { doorLine: "이 문 너머에서, 벽이 현상된다.", walk: "사진 미술관으로 가기", stop: "정류장", of: "/", finalTitle: "마지막 정류장 — 더 월", finalLine: "걸음의 끝에서, 모든 사진이 기다리고 있다.", toWall: "벽으로", again: "다시 걷기", close: "닫기", hint: "스와이프해서 걷기", free: "자유롭게 보기", freeOff: "걷기", tapAgain: "한 번 더 탭하면 크게 보기", freeHint: "드래그로 둘러보기 · 핀치로 가까이/멀리" , musSub: "사진 미술관", hallName: "엔트런스 홀", galleryWord: "전시실", galleries: "전시실", worksWord: "점", dirTitle: "전시실 안내", exitWord: "출구", musHint: "드래그로 둘러보기 · 사진 탭", preparing: "개관 준비 중…", openNow: "개관 중", noWebgl: "이 기기에서는 3D(WebGL)를 사용할 수 없어 미술관에 들어갈 수 없습니다.", dash: "대시", jump: "점프", full: "전체 화면", fullExit: "전체 화면 종료", goWork: "이 작품 앞으로" },
+    es:   { doorLine: "Tras esta puerta, el muro se revela.", walk: "Ir al Museo de Fotografía", stop: "PARADA", of: "/", finalTitle: "Última parada — El Muro", finalLine: "Al final del recorrido, esperan todas las fotografías.", toWall: "Al muro", again: "Recorrer de nuevo", close: "Cerrar", hint: "Desliza para caminar", free: "Mirar libremente", freeOff: "Caminar", tapAgain: "Toca de nuevo para ampliar", freeHint: "Arrastra para mirar · Pellizca para acercarte" , musSub: "Museo de Fotografía", hallName: "Vestíbulo", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guía de salas", exitWord: "SALIDA", musHint: "Arrastra para mirar · Toca una foto", preparing: "Preparando las salas…", openNow: "Abierto ahora", noWebgl: "Este dispositivo no puede usar 3D (WebGL), así que el museo no puede abrir.", dash: "Correr", jump: "Saltar", full: "Pantalla completa", fullExit: "Salir de pantalla completa", goWork: "Ir a esta obra" },
+    fr:   { doorLine: "Derrière cette porte, le mur se révèle.", walk: "Aller au Musée de la Photographie", stop: "ARRÊT", of: "/", finalTitle: "Dernier arrêt — Le Mur", finalLine: "Au bout de la marche, toutes les photographies attendent.", toWall: "Vers le mur", again: "Reparcourir", close: "Fermer", hint: "Glissez pour avancer", free: "Regarder librement", freeOff: "Marcher", tapAgain: "Touchez à nouveau pour agrandir", freeHint: "Glissez pour regarder · Pincez pour approcher" , musSub: "Musée de la Photographie", hallName: "Hall d'entrée", galleryWord: "Salle", galleries: "salles", worksWord: "œuvres", dirTitle: "Plan des salles", exitWord: "SORTIE", musHint: "Glissez pour regarder · Touchez une photo", preparing: "Préparation des salles…", openNow: "Ouvert", noWebgl: "Cet appareil ne peut pas utiliser la 3D (WebGL) : le musée ne peut pas ouvrir.", dash: "Courir", jump: "Sauter", full: "Plein écran", fullExit: "Quitter le plein écran", goWork: "Aller à cette œuvre" },
+    zh:   { doorLine: "这扇门之后，墙面正在显影。", walk: "前往摄影美术馆", stop: "停靠点", of: "/", finalTitle: "最后一站 — 墙面", finalLine: "走到尽头，全部照片都在等着。", toWall: "去墙面", again: "再走一次", close: "关闭", hint: "滑动前行", free: "自由观看", freeOff: "步行", tapAgain: "再次点按查看大图", freeHint: "拖动环视 · 双指捏合靠近或远离" , musSub: "摄影美术馆", hallName: "入口大厅", galleryWord: "展厅", galleries: "个展厅", worksWord: "件", dirTitle: "展厅指南", exitWord: "出口", musHint: "拖动环视 · 点按照片", preparing: "正在布展…", openNow: "开放中", noWebgl: "此设备无法使用3D（WebGL），美术馆无法开放。", dash: "疾跑", jump: "跳跃", full: "全屏", fullExit: "退出全屏", goWork: "前往这件作品" },
+    zht:  { doorLine: "這扇門之後，牆面正在顯影。", walk: "前往攝影美術館", stop: "停靠點", of: "/", finalTitle: "最後一站 — 牆面", finalLine: "走到盡頭，全部照片都在等著。", toWall: "去牆面", again: "再走一次", close: "關閉", hint: "滑動前行", free: "自由觀看", freeOff: "步行", tapAgain: "再次點按查看大圖", freeHint: "拖動環視 · 雙指捏合靠近或遠離" , musSub: "攝影美術館", hallName: "入口大廳", galleryWord: "展廳", galleries: "個展廳", worksWord: "件", dirTitle: "展廳指南", exitWord: "出口", musHint: "拖動環視 · 點按照片", preparing: "正在佈展…", openNow: "開放中", noWebgl: "此裝置無法使用3D（WebGL），美術館無法開放。", dash: "疾跑", jump: "跳躍", full: "全螢幕", fullExit: "退出全螢幕", goWork: "前往這件作品" },
+    pt:   { doorLine: "Atrás desta porta, a parede se revela.", walk: "Ir ao Museu de Fotografia", stop: "PARADA", of: "/", finalTitle: "Última parada — O Muro", finalLine: "No fim do percurso, todas as fotografias esperam.", toWall: "Para o muro", again: "Percorrer de novo", close: "Fechar", hint: "Deslize para percorrer", free: "Olhar livremente", freeOff: "Caminhar", tapAgain: "Toque de novo para ampliar", freeHint: "Arraste para olhar · Aperte para aproximar" , musSub: "Museu de Fotografia", hallName: "Saguão de Entrada", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guia de salas", exitWord: "SAÍDA", musHint: "Arraste para olhar · Toque numa foto", preparing: "A preparar as salas…", openNow: "Aberto agora", noWebgl: "Este dispositivo não pode usar 3D (WebGL), por isso o museu não pode abrir.", dash: "Correr", jump: "Saltar", full: "Tela cheia", fullExit: "Sair da tela cheia", goWork: "Ir para esta obra" },
+    de:   { doorLine: "Hinter dieser Tür entwickelt sich die Wand.", walk: "Zum Museum für Fotografie", stop: "STATION", of: "/", finalTitle: "Letzte Station — Die Wand", finalLine: "Am Ende des Weges warten alle Fotografien.", toWall: "Zur Wand", again: "Noch einmal gehen", close: "Schließen", hint: "Wischen zum Gehen", free: "Frei umsehen", freeOff: "Gehen", tapAgain: "Erneut tippen zum Ansehen", freeHint: "Ziehen zum Umsehen · Kneifen zum Nähern" , musSub: "Museum für Fotografie", hallName: "Eingangshalle", galleryWord: "Saal", galleries: "Säle", worksWord: "Werke", dirTitle: "Saalplan", exitWord: "AUSGANG", musHint: "Ziehen zum Umsehen · Foto antippen", preparing: "Säle werden vorbereitet…", openNow: "Jetzt geöffnet", noWebgl: "Dieses Gerät kann kein 3D (WebGL) nutzen, daher kann das Museum nicht öffnen.", dash: "Sprinten", jump: "Springen", full: "Vollbild", fullExit: "Vollbild beenden", goWork: "Zu diesem Werk" },
+    it:   { doorLine: "Dietro questa porta, il muro si rivela.", walk: "Vai al Museo della Fotografia", stop: "FERMATA", of: "/", finalTitle: "Ultima fermata — Il Muro", finalLine: "Alla fine del percorso, aspettano tutte le fotografie.", toWall: "Al muro", again: "Percorri ancora", close: "Chiudi", hint: "Scorri per camminare", free: "Guarda liberamente", freeOff: "Cammina", tapAgain: "Tocca di nuovo per ingrandire", freeHint: "Trascina per guardarti intorno · Pizzica per avvicinarti" , musSub: "Museo della Fotografia", hallName: "Atrio d'ingresso", galleryWord: "Sala", galleries: "sale", worksWord: "opere", dirTitle: "Guida alle sale", exitWord: "USCITA", musHint: "Trascina per guardare · Tocca una foto", preparing: "Preparazione delle sale…", openNow: "Aperto ora", noWebgl: "Questo dispositivo non può usare il 3D (WebGL), quindi il museo non può aprire.", dash: "Scatto", jump: "Salta", full: "Schermo intero", fullExit: "Esci da schermo intero", goWork: "Vai a quest'opera" }
   };
   function t(k) { var d = T[LANG] || T.en; return d[k] || T.en[k] || k; }
 
@@ -125,9 +125,9 @@
     ".px-walkbar{display:flex;justify-content:center;padding:6px 0 20px}",
     ".px-walkbar .px-btn{background:var(--ink,#2A1D17);border-color:var(--ink,#2A1D17);color:#FFF8EB;font-size:14px;padding:14px 32px;box-shadow:0 8px 22px rgba(42,29,23,.28)}",
     /* walk overlay (R2, rebuilt 2026-12-22 as a first-person gallery) */
-    ".px-walk{position:fixed;inset:0;z-index:900;background:#14100d;color:#f3efe3;display:flex;flex-direction:column;padding-top:calc(112px + env(safe-area-inset-top,0px))}",
+    ".px-walk{position:fixed;inset:0;z-index:1000100;background:#14100d;color:#f3efe3;display:flex;flex-direction:column}",
     ".px-walk[hidden]{display:none}",
-    ".px-wtop{display:flex;align-items:center;gap:14px;padding:16px 20px 8px}",
+    ".px-wtop{position:absolute;top:0;left:0;right:0;z-index:5500;display:flex;align-items:center;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) 20px 16px;background:linear-gradient(180deg,rgba(20,16,13,.94) 52%,rgba(20,16,13,0))}",
     ".px-wstop{font-size:12px;font-weight:700;letter-spacing:.22em;white-space:nowrap}",
     ".px-wname{font-family:Georgia,serif;font-style:italic;font-size:15px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".px-wcount{margin-left:auto;font-size:12px;letter-spacing:.18em;font-variant-numeric:tabular-nums;white-space:nowrap}",
@@ -143,7 +143,7 @@
        "black ellipse" at wide sizes, 2026-12-22) — while per-element
        3D transforms paint in every engine measured. Depth ordering is
        explicit z-index, recomputed per frame. */
-    ".px-wview{position:relative;flex:1;min-height:0;overflow:hidden}",
+    ".px-wview{position:absolute;inset:0;overflow:hidden}",
     ".px-wscene{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}",
     ".px-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}",
     ".px-glcanvas{position:absolute;inset:0;width:100%;height:100%;display:block}",
@@ -494,10 +494,10 @@
      walls filled far -> west -> east -> hall-side segments ----- */
   function layoutRoom(R) {
     var scale = R.ch === "fullsize" ? 1.55 : 1.0;
-    function psize(p) {
+    function psize(p, f) {
       var asp = p.w / p.h, h;
       if (asp >= 1.15) h = 0.95; else if (asp <= 0.87) h = 1.30; else h = 1.08;
-      h *= scale;
+      h *= scale * f;
       return { w: Math.min(h * asp, 2.6 * scale), h: h };
     }
     var hz = R.row === "N" ? R.z1 : R.z0;           /* hall-side wall z */
@@ -516,31 +516,61 @@
       { axis: "z", at: hz, n: [0, hn], a: R.x0 + 0.4, b: dc - dw / 2 - 0.35 },
       { axis: "z", at: hz, n: [0, hn], a: dc + dw / 2 + 0.35, b: R.x1 - 0.4 }
     ];
-    var items = R.list.map(function (p) { var s = psize(p); return { p: p, w: s.w, h: s.h, w0: s.w, h0: s.h }; });
-    function place(gap) {
-      var wi = 0, cur = walls[0].a, out = [];
+    /* v12 (2026-12-23): spacing is redistributed so FRAMES can never
+       touch. The old flow advanced by photo width + a fixed gap, but
+       a frame is 0.30 m wider than its photo, so at the tight gap
+       tiers (0.34 / 0.26) neighbouring frames overlapped by up to
+       5 cm and caption plates ran into the next frame (mechanical
+       full-count audit of the live layout: 98 frame-frame and 399
+       plate-frame intersections). The assignment order and the wall
+       each print hangs on are unchanged; what changes is only the
+       spacing arithmetic: assignment now budgets a minimum photo
+       gap of GAP (frame width + a plate-safe clearance), then each
+       wall segment's leftover length is spread evenly over its
+       spaces (segment ends included), so every frame gap is >=
+       GAP - 0.30 = 0.16 m and every caption plate clears both its
+       own frame and the next one. Rooms that cannot fit shrink in
+       fine 0.97 steps (the full-size gallery included) instead of
+       ever letting frames meet. */
+    var GAP = 0.46;
+    function attempt(f) {
+      var items = R.list.map(function (p) { var s2 = psize(p, f); return { p: p, w: s2.w, h: s2.h }; });
+      var segs = walls.map(function () { return []; });
+      var used = walls.map(function () { return 0; });
+      var wi = 0;
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
-        while (wi < walls.length && cur + it.w > walls[wi].b) { wi++; if (wi < walls.length) cur = walls[wi].a; }
-        if (wi >= walls.length) return null;
-        var W = walls[wi], along = cur + it.w / 2;
-        var rec = { p: it.p, w: it.w, h: it.h, wall: W, along: along };
-        if (W.axis === "z") { rec.x = along; rec.z = W.at + W.n[1] * 0.0; rec.nx = 0; rec.nz = W.n[1]; }
-        else { rec.z = along; rec.x = W.at; rec.nx = W.n[0]; rec.nz = 0; }
-        out.push(rec);
-        cur += it.w + gap;
+        for (;;) {
+          if (wi >= walls.length) return null;
+          var need = it.w + (segs[wi].length ? GAP : 0);
+          if (used[wi] + need <= walls[wi].b - walls[wi].a + 1e-9) {
+            segs[wi].push(it); used[wi] += need; break;
+          }
+          wi++;
+        }
       }
+      var out = [];
+      segs.forEach(function (seg, si) {
+        if (!seg.length) return;
+        var W = walls[si], segLen = W.b - W.a;
+        var totW = 0;
+        seg.forEach(function (it2) { totW += it2.w; });
+        var n = seg.length;
+        var surplus = segLen - totW - (n - 1) * GAP;
+        var space = surplus / (n + 1), gap = GAP + space, cur = W.a + space;
+        seg.forEach(function (it2) {
+          var along = cur + it2.w / 2;
+          var rec = { p: it2.p, w: it2.w, h: it2.h, wall: W, along: along, room: R.ch };
+          if (W.axis === "z") { rec.x = along; rec.z = W.at; rec.nx = 0; rec.nz = W.n[1]; }
+          else { rec.z = along; rec.x = W.at; rec.nx = W.n[0]; rec.nz = 0; }
+          out.push(rec);
+          cur += it2.w + gap;
+        });
+      });
       return out;
     }
-    var placed = place(0.5) || place(0.34) || place(0.26);
-    /* the full-size gallery (x1.55 prints) can exceed one row at full
-       scale: shrink progressively until the room holds everything */
-    var shrink = [0.88, 0.78, 0.68, 0.6];
-    for (var si = 0; !placed && si < shrink.length; si++) {
-      var f = shrink[si];
-      items.forEach(function (it) { it.w = it.w0 * f; it.h = it.h0 * f; });
-      placed = place(0.26);
-    }
+    var placed = null, f = 1.0;
+    while (!placed && f > 0.3) { placed = attempt(f); if (!placed) f *= 0.97; }
     R.prints = placed || [];
   }
   PLAN.forEach(function (pl) { layoutRoom(ROOMS[pl.ch]); });
@@ -569,8 +599,8 @@
        bar; landscape lays the pair in a row along the bottom-right
        thumb arc and narrows the caption bar so the two never meet. */
     "@media (orientation: landscape){.pxm-acts{flex-direction:row;align-items:flex-end;bottom:calc(20px + env(safe-area-inset-bottom,0px))}.px-wcapbar{max-width:min(50vw,600px)}}",
-    "@media (orientation: landscape) and (max-height:520px){.px-whint{top:calc(10px + env(safe-area-inset-top,0px))!important;bottom:auto!important}}",
-    "@media (max-width:640px){.px-wtop{flex-wrap:wrap;gap:8px 10px;padding:12px 12px 6px}.px-wcount{margin-left:0}}",
+    "@media (orientation: landscape) and (max-height:520px){.px-whint{top:calc(78px + env(safe-area-inset-top,0px))!important;bottom:auto!important}}",
+    "@media (max-width:640px){.px-wtop{flex-wrap:wrap;gap:8px 10px;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px}.px-wcount{margin-left:0}}",
     ".pxm-acts.on{display:flex}",
     ".pxm-actbtn{appearance:none;pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);color:#f3efe3;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;padding:0}",
     ".pxm-actbtn svg{width:27px;height:27px;display:block}",
@@ -581,18 +611,24 @@
     ".pxm-actbtn:focus-visible{outline:2px solid #FF7C80;outline-offset:3px}",
     /* v9: fullscreen button shares the top bar's round-button shape */
     ".px-wclose svg{width:22px;height:22px;display:block}",
-    /* v9: in fullscreen the walk keeps a 64px top reserve, so its
-       top bar can never slide under the page chrome's corner
-       reserves (STUDIO pill top-left, BGM disc top-right) on any
-       engine that keeps painting them */
-    ".px-walk:fullscreen{padding-top:calc(64px + env(safe-area-inset-top,0px))}",
+    /* v12 (2026-12-23): true fullscreen — the walk layer itself sits
+       ABOVE every page chrome element (z-index 1000100 > the page's
+       100002-100004 chrome cluster and the 99999 ptr indicator), so
+       no top reserve is needed in any mode: opening the museum IS
+       the fullscreen state (100dvw x 100dvh, page chrome invisible),
+       whether or not the native Fullscreen API engages. The view
+       layer is absolute inset:0, so the CANVAS itself — not just
+       the overlay — spans the whole viewport including the safe
+       areas; the museum's own top bar floats over the drawing as
+       a gradient scrim (z 5500, under the detail view and map). */
+    ".px-walk:fullscreen{padding-top:0}",
     ".px-walk{box-sizing:border-box;height:100svh;height:100dvh}",
     /* pseudo-fullscreen fallback (no native fullscreen API, e.g.
        iPhone Safari / in-app WebViews): the walk itself fills the
        real viewport, same 64px top reserve, controls stay inside */
-    ".px-walk.px-fs-fake{position:fixed;inset:0;z-index:9900;width:100dvw;height:100dvh;padding-top:calc(64px + env(safe-area-inset-top,0px));background:#14100d}",
+    ".px-walk.px-fs-fake{position:fixed;inset:0;z-index:1000100;width:100dvw;height:100dvh;padding-top:0;background:#14100d}",
     "html.px-fs-lock,html.px-fs-lock body{overflow:hidden!important}",
-    ".px-walk:-webkit-full-screen{padding-top:calc(64px + env(safe-area-inset-top,0px))}",
+    ".px-walk:-webkit-full-screen{padding-top:0}",
     /* v9: scroll/pinch can never become size — no scroll chaining
        and no gesture zoom anywhere on the walk overlay */
     ".px-walk{touch-action:none;overscroll-behavior:none}",
@@ -602,7 +638,25 @@
        two intersect whenever a hint is up. On coarse pointers the
        pill moves to the empty band under the top bar instead;
        desktop keeps the v8 placement (no stick, no buttons). */
-    "@media (pointer: coarse){.px-whint{bottom:auto;top:calc(196px + env(safe-area-inset-top,0px))}.px-wcapbar.on ~ .px-whint{bottom:auto;top:calc(196px + env(safe-area-inset-top,0px))}}"
+    "@media (pointer: coarse){.px-whint{bottom:auto;top:calc(264px + env(safe-area-inset-top,0px))}.px-wcapbar.on ~ .px-whint{bottom:auto;top:calc(264px + env(safe-area-inset-top,0px))}}",
+    "@media (pointer: coarse) and (max-width:640px){.px-whint{top:calc(298px + env(safe-area-inset-top,0px))}.px-wcapbar.on ~ .px-whint{top:calc(298px + env(safe-area-inset-top,0px))}}",
+    /* v12: museum map — minimap top-left (player marker follows by
+       transform only), full map with tappable works */
+    ".pxm-minimap{position:absolute;z-index:5900;left:12px;top:calc(78px + env(safe-area-inset-top,0px));width:min(172px,34vw);background:rgba(16,12,9,.55);border:1px solid rgba(243,239,227,.28);border-radius:10px;padding:5px;cursor:pointer}",
+    ".pxm-minimap svg{display:block;width:100%;height:auto}",
+    "@media (max-width:640px){.pxm-minimap{top:calc(112px + env(safe-area-inset-top,0px))}}",
+    ".pxm-fullmap{position:absolute;inset:0;z-index:6800;background:rgba(13,10,7,.95);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box}",
+    ".pxm-fullmap[hidden]{display:none}",
+    ".pxm-fm-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}",
+    ".pxm-fm-title{font-size:13px;font-weight:700;letter-spacing:.22em}",
+    ".pxm-fm-close{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
+    ".pxm-fm-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}",
+    ".pxm-fm-stage svg{display:block;max-width:100%;max-height:100%}",
+    ".pxm-mapcard{margin-top:10px;background:rgba(243,239,227,.06);border:1px solid rgba(243,239,227,.16);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px}",
+    ".pxm-mapcard[hidden]{display:none}",
+    ".pxm-mc-name{font-size:15px;font-weight:700;letter-spacing:.03em}",
+    ".pxm-mc-sub{font-size:11.5px;opacity:.7;letter-spacing:.14em;margin-top:3px}",
+    ".pxm-mc-go{margin-left:auto;flex:none;appearance:none;border:1px solid rgba(243,239,227,.5);background:#f3efe3;color:#14100d;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.08em;padding:11px 18px;border-radius:99px;cursor:pointer;white-space:nowrap}"
   ].join("");
   var mStyle = document.createElement("style");
   mStyle.id = "pxm-css";
@@ -695,10 +749,258 @@
   errVeil.appendChild(errMsg); errVeil.appendChild(errBtn);
   errVeil.hidden = true;
   wView.appendChild(errVeil);
-  walk.appendChild(wTop);
+  wView.appendChild(wTop);
   walk.appendChild(wView);
   document.body.appendChild(walk);
   errBtn.addEventListener("click", function () { closeWalk(); });
+
+
+  /* ----- v12: museum map — minimap + full map + glide travel -----
+     The plan is drawn from the layout data itself (ROOMS / PLAN /
+     R.prints), so the map can never disagree with the building.
+     The minimap marker follows the camera by transform only.
+     Travel is a glide along the hall axis and the room lanes —
+     never a warp, never through a wall or a bench — and walking
+     input is locked while it runs. Works already focused once
+     change colour on the map. */
+  var mapBuilt = false, mapOpen = false, mapSelRec = null, mapDots = [];
+  var miniMapEl = null, miniMarker = null, fullMapEl = null, fullSvg = null, fullMarker = null;
+  var mapCardEl = null, mapCardName = null, mapCardSub = null, mapGoBtn = null, fmTitle = null;
+  var mapLabelEls = [];
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var PLAN_BOUNDS = { x0: -32.6, x1: 32.6, z0: -15.1, z1: 15.1 };
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function refreshCtrls() {
+    var show = COARSE && M.open && !M.orb && !M.travel && !M.focus;
+    joy.classList.toggle("on", !!show);
+    acts.classList.toggle("on", !!show);
+  }
+  function buildPlanSvg(withDots, withLabels) {
+    var svg = svgEl("svg", { viewBox: PLAN_BOUNDS.x0 + " " + PLAN_BOUNDS.z0 + " " + (PLAN_BOUNDS.x1 - PLAN_BOUNDS.x0) + " " + (PLAN_BOUNDS.z1 - PLAN_BOUNDS.z0), "aria-hidden": "true" });
+    svg.appendChild(svgEl("rect", { x: HALL.x0, y: HALL.z0, width: HALL.x1 - HALL.x0, height: HALL.z1 - HALL.z0, fill: "rgba(243,239,227,.10)", stroke: "rgba(243,239,227,.45)", "stroke-width": 0.14 }));
+    PLAN.forEach(function (pl) {
+      var R = ROOMS[pl.ch];
+      var zA = Math.min(R.z0, R.z1), zB = Math.max(R.z0, R.z1);
+      svg.appendChild(svgEl("rect", { x: R.x0, y: zA, width: R.x1 - R.x0, height: zB - zA, fill: "rgba(243,239,227,.16)", stroke: "rgba(243,239,227,.45)", "stroke-width": 0.14 }));
+      var hz = pl.row === "N" ? R.z1 : R.z0;
+      svg.appendChild(svgEl("rect", { x: R.cx - 0.9, y: hz - 0.14, width: 1.8, height: 0.28, fill: "rgba(13,10,7,.95)" }));
+      if (withLabels) {
+        var tx = svgEl("text", { x: R.cx, y: R.cz - 0.4, "text-anchor": "middle", fill: "rgba(243,239,227,.88)", "font-size": 1.55, "font-weight": 700, "letter-spacing": ".08em" });
+        tx.textContent = t("galleryWord") + " " + R.num;
+        svg.appendChild(tx);
+        mapLabelEls.push({ el: tx, kind: "num", ch: pl.ch });
+        var tx2 = svgEl("text", { x: R.cx, y: R.cz + 1.5, "text-anchor": "middle", fill: "rgba(243,239,227,.65)", "font-size": 1.3, "letter-spacing": ".05em" });
+        tx2.textContent = chName(pl.ch);
+        svg.appendChild(tx2);
+        mapLabelEls.push({ el: tx2, kind: "name", ch: pl.ch });
+      }
+      if (withDots) {
+        R.prints.forEach(function (rec) {
+          var c = svgEl("circle", { cx: rec.x + rec.nx * 0.55, cy: rec.z + rec.nz * 0.55, r: 0.42, fill: "rgba(243,239,227,.75)", stroke: "rgba(20,16,13,.6)", "stroke-width": 0.08, "data-file": rec.p.file, style: "cursor:pointer" });
+          c.addEventListener("click", function (e) { e.stopPropagation(); mapSelectDot(rec); });
+          svg.appendChild(c);
+          mapDots.push({ rec: rec, el: c });
+        });
+      }
+    });
+    var g = svgEl("g", {});
+    g.appendChild(svgEl("path", { d: "M0,0 L-1.5,-3.4 A3.65,3.65 0 0 1 1.5,-3.4 Z", fill: "rgba(255,124,128,.30)" }));
+    g.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 0.55, fill: "#FF7C80", stroke: "#14100d", "stroke-width": 0.12 }));
+    svg.appendChild(g);
+    return { svg: svg, marker: g };
+  }
+  function buildMaps() {
+    if (mapBuilt) return;
+    mapBuilt = true;
+    miniMapEl = el("div", "pxm-minimap");
+    miniMapEl.setAttribute("role", "button");
+    miniMapEl.setAttribute("aria-label", t("dirTitle"));
+    var mini = buildPlanSvg(false, false);
+    miniMapEl.appendChild(mini.svg);
+    miniMarker = mini.marker;
+    miniMapEl.addEventListener("click", function () { openMap(); });
+    wView.appendChild(miniMapEl);
+    fullMapEl = el("div", "pxm-fullmap");
+    fullMapEl.hidden = true;
+    var head = el("div", "pxm-fm-head");
+    fmTitle = el("div", "pxm-fm-title", t("dirTitle"));
+    var fmClose = el("button", "pxm-fm-close", "\u2715");
+    fmClose.type = "button";
+    fmClose.setAttribute("aria-label", t("close"));
+    fmClose.addEventListener("click", function () { closeMap(); });
+    head.appendChild(fmTitle); head.appendChild(fmClose);
+    var stage = el("div", "pxm-fm-stage");
+    var full = buildPlanSvg(true, true);
+    fullSvg = full.svg; fullMarker = full.marker;
+    stage.appendChild(fullSvg);
+    mapCardEl = el("div", "pxm-mapcard");
+    mapCardEl.hidden = true;
+    var mcTxt = el("div");
+    mapCardName = el("div", "pxm-mc-name");
+    mapCardSub = el("div", "pxm-mc-sub");
+    mcTxt.appendChild(mapCardName); mcTxt.appendChild(mapCardSub);
+    mapGoBtn = el("button", "pxm-mc-go", t("goWork"));
+    mapGoBtn.type = "button";
+    mapGoBtn.addEventListener("click", function () { if (mapSelRec) travelToPrint(mapSelRec); });
+    mapCardEl.appendChild(mcTxt); mapCardEl.appendChild(mapGoBtn);
+    fullMapEl.appendChild(head); fullMapEl.appendChild(stage); fullMapEl.appendChild(mapCardEl);
+    wView.appendChild(fullMapEl);
+    fullSvg.addEventListener("click", function (e) { onMapTap(e); });
+    updateMapMarker();
+  }
+  function updateMapMarker() {
+    if (!mapBuilt) return;
+    var deg = -M.yaw * 180 / Math.PI;
+    var tr = "translate(" + M.x + " " + M.z + ") rotate(" + deg + ")";
+    if (miniMarker) miniMarker.setAttribute("transform", tr);
+    if (mapOpen && fullMarker) fullMarker.setAttribute("transform", tr);
+  }
+  function openMap() {
+    if (!mapBuilt || mapOpen || M.orb || M.focus || M.travel || !M.open) return;
+    mapDots.forEach(function (d) { d.el.setAttribute("fill", M.visited[d.rec.p.file] ? "#FF7C80" : "rgba(243,239,227,.75)"); });
+    mapOpen = true;
+    fullMapEl.hidden = false;
+    updateMapMarker();
+  }
+  function closeMap() {
+    mapOpen = false;
+    if (fullMapEl) fullMapEl.hidden = true;
+    mapSelRec = null;
+    if (mapCardEl) mapCardEl.hidden = true;
+  }
+  function mapSelectDot(rec) {
+    mapSelRec = rec;
+    mapDots.forEach(function (d) {
+      d.el.setAttribute("stroke", d.rec === rec ? "#FF7C80" : "rgba(20,16,13,.6)");
+      d.el.setAttribute("stroke-width", d.rec === rec ? 0.22 : 0.08);
+    });
+    mapCardName.textContent = prettyTag(rec.p);
+    var R = ROOMS[rec.room];
+    mapCardSub.textContent = t("galleryWord") + " " + (R ? R.num : "") + " \u00B7 " + chName(rec.room);
+    mapCardEl.hidden = false;
+  }
+  function onMapTap(e) {
+    if (!fullSvg || !fullSvg.getScreenCTM) return;
+    var pt = fullSvg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    var mtx = fullSvg.getScreenCTM();
+    if (!mtx) return;
+    var p = pt.matrixTransform(mtx.inverse());
+    var room = roomAt(p.x, p.y), tx, tz;
+    if (room === "hall") {
+      tx = Math.max(HALL.x0 + 0.55, Math.min(HALL.x1 - 0.55, p.x));
+      tz = Math.max(HALL.z0 + 0.55, Math.min(HALL.z1 - 0.55, p.y));
+    } else if (ROOMS[room]) {
+      var R = ROOMS[room];
+      tx = Math.max(R.x0 + 0.55, Math.min(R.x1 - 0.55, p.x));
+      tz = Math.max(Math.min(R.z0, R.z1) + 0.55, Math.min(Math.max(R.z0, R.z1) - 0.55, p.y));
+    } else return;
+    travelTo(tx, tz, null);
+  }
+  function refreshMapText() {
+    if (!mapBuilt) return;
+    if (fmTitle) fmTitle.textContent = t("dirTitle");
+    if (mapGoBtn) mapGoBtn.textContent = t("goWork");
+    if (miniMapEl) miniMapEl.setAttribute("aria-label", t("dirTitle"));
+    mapLabelEls.forEach(function (L) {
+      var R = ROOMS[L.ch];
+      L.el.textContent = L.kind === "num" ? (t("galleryWord") + " " + R.num) : chName(L.ch);
+    });
+    if (mapSelRec) mapSelectDot(mapSelRec);
+  }
+  /* travel: glide segments along the hall axis and the room lanes */
+  var GLIDE_BOXES = null;
+  function glideBoxes() {
+    if (GLIDE_BOXES) return GLIDE_BOXES;
+    var arr = [
+      { x0: -12.95, x1: -11.05, z0: -0.28, z1: 0.28 },
+      { x0: 11.05, x1: 12.95, z0: -0.28, z1: 0.28 },
+      { x0: -27.45, x1: -26.95, z0: 1.7, z1: 4.1 }
+    ];
+    PLAN.forEach(function (pl) { var R = ROOMS[pl.ch]; arr.push({ x0: R.cx - 0.95, x1: R.cx + 0.95, z0: R.cz - 0.28, z1: R.cz + 0.28 }); });
+    GLIDE_BOXES = arr;
+    return arr;
+  }
+  function segHitsBox(ax, az, bx, bz, b, pad) {
+    var steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 0.2));
+    for (var i = 0; i <= steps; i++) {
+      var x = ax + (bx - ax) * i / steps, z = az + (bz - az) * i / steps;
+      if (x > b.x0 - pad && x < b.x1 + pad && z > b.z0 - pad && z < b.z1 + pad) return true;
+    }
+    return false;
+  }
+  function planPath(tx, tz, tRoom) {
+    function doorIn(R) { var hz = R.row === "N" ? R.z1 : R.z0; return { x: R.cx, z: hz + (R.row === "N" ? -0.9 : 0.9) }; }
+    function lane(R) { return { x: R.cx, z: R.cz + (R.row === "N" ? 1.7 : -1.7) }; }
+    var pts = [{ x: M.x, z: M.z }];
+    var curRoom = roomAt(M.x, M.z);
+    if (curRoom !== "hall" && ROOMS[curRoom]) { var R0 = ROOMS[curRoom]; pts.push(lane(R0)); pts.push(doorIn(R0)); pts.push({ x: R0.cx, z: 0 }); }
+    if (tRoom && tRoom !== "hall" && tRoom !== curRoom && ROOMS[tRoom]) { var R1 = ROOMS[tRoom]; pts.push({ x: R1.cx, z: 0 }); pts.push(doorIn(R1)); pts.push(lane(R1)); }
+    pts.push({ x: tx, z: tz });
+    var out = [pts[0]];
+    pts.forEach(function (p) { var q = out[out.length - 1]; if (Math.hypot(p.x - q.x, p.z - q.z) > 0.05) out.push(p); });
+    var boxes = glideBoxes();
+    for (var pass = 0; pass < 2; pass++) {
+      var res = [out[0]], changed = false;
+      for (var i = 1; i < out.length; i++) {
+        var a = res[res.length - 1], b = out[i], det = null;
+        for (var bi = 0; bi < boxes.length; bi++) {
+          var bx = boxes[bi];
+          if (segHitsBox(a.x, a.z, b.x, b.z, bx, 0.5)) {
+            var mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2;
+            var side = mz >= (bx.z0 + bx.z1) / 2 ? 1 : -1;
+            det = { x: mx, z: (bx.z0 + bx.z1) / 2 + side * ((bx.z1 - bx.z0) / 2 + 0.8) };
+            break;
+          }
+        }
+        if (det) { res.push(det); changed = true; }
+        res.push(b);
+      }
+      out = res;
+      if (!changed) break;
+    }
+    return out;
+  }
+  function queueGlides(segs, onDone) {
+    if (!segs || !segs.length) { if (onDone) onDone(); return; }
+    M.travel = { segs: segs.slice(), onDone: onDone || null };
+    M.glide = null;
+    advanceTravel();
+    refreshCtrls();
+  }
+  function advanceTravel() {
+    if (!M.travel) return;
+    var sg = M.travel.segs.shift();
+    if (sg) { M.glide = sg; return; }
+    var cb = M.travel.onDone;
+    M.travel = null;
+    refreshCtrls();
+    if (cb) cb();
+  }
+  function travelTo(tx, tz, rec) {
+    closeMap();
+    if (M.orb) M.orb = null;
+    if (M.sel) deselect();
+    M.preFocus = { x: M.x, z: M.z, yaw: M.yaw, pitch: M.pitch };
+    var pts = planPath(tx, tz, rec ? rec.room : roomAt(tx, tz));
+    var segs = [], yaw = M.yaw;
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i];
+      var dx = b.x - a.x, dz = b.z - a.z, dist = Math.hypot(dx, dz);
+      if (dist < 0.05) continue;
+      var y1 = (i === pts.length - 1 && rec) ? Math.atan2(rec.nx, rec.nz) : Math.atan2(-dx, -dz);
+      segs.push({ x0: a.x, z0: a.z, y0: yaw, p0: i === 1 ? M.pitch : 0, x1: b.x, z1: b.z, y1: y1, p1: 0, t: 0, dur: Math.max(0.3, Math.min(3.0, dist / 3.4)) });
+      yaw = y1;
+    }
+    queueGlides(segs, rec ? function () { enterFocus(rec, false); } : null);
+  }
+  function travelToPrint(rec) {
+    travelTo(rec.x + rec.nx * 1.18, rec.z + rec.nz * 1.18, rec);
+  }
 
   /* ----- state ----- */
   var M = {
@@ -706,7 +1008,11 @@
     x: -30.4, z: 0, yaw: -Math.PI / 2, pitch: 0, vx: 0, vz: 0,
     room: "hall", sel: null, focus: null, glide: null, hinted: false,
     keys: {}, joyOn: false, joyX: 0, joyY: 0, lastRoom: "",
-    dashBtn: false, shift: false, dash: false, vy: 0, yOff: 0, fs: false
+    dashBtn: false, shift: false, dash: false, vy: 0, yOff: 0, fs: false,
+    /* v12: focus orbit (MEDICINE-map grammar after the first tap),
+       map travel glides, visited works, pre-focus walk pose */
+    orb: null, orbHinted: false, travel: null, visited: {},
+    preFocus: null, lastEmptyTap: null, emptyTapTimer: 0
   };
   window.__PX_WALK__ = { engine: "idle", fps: 0, open: false, room: "hall", sel: null, focus: null, hitAt: null };
 
@@ -1014,7 +1320,7 @@
         var slot = idx, scol = slot % cols, srow = Math.floor(slot / cols);
         var u0 = scol / cols, u1 = (scol + 1) / cols, v1 = 1 - srow / rowsN, v0 = 1 - (srow + 1) / rowsN;
         var pw2 = 0.15, ph2 = 0.115;
-        var along = rec.w / 2 + 0.21;
+        var along = rec.w / 2 + 0.235;   /* v12: plate clears its own frame (0.16) and the next frame at the redistributed spacing */
         var tot = (rec.wall.axis === "z") ? (rec.x + along > rec.wall.b - 0.2 ? -along : along) : (rec.z + along > rec.wall.b - 0.2 ? -along : along);
         var plx = rec.x + rec.nx * 0.126, plz = rec.z + rec.nz * 0.126;
         if (rec.wall.axis === "z") plx += tot; else plz += tot;
@@ -1307,7 +1613,20 @@
       dx = M.x - px; dz = M.z - pz;
       d2 = dx * dx + dz * dz;
       if (d2 < R * R) {
-        if (d2 < 1e-8) { M.z = b.z1 + R; continue; }
+        if (d2 < 1e-8) {
+          /* v12: the centre landed INSIDE the box (a coarse substep
+             at the button-dash tier can step past the face): leave
+             through the NEAREST face. The old code always ejected
+             +z, which teleported a west-side entry out through the
+             bench's side — the player appeared to pass through it. */
+          var pwA = M.x - b.x0, peA = b.x1 - M.x, psA = M.z - b.z0, pnA = b.z1 - M.z;
+          var mnA = Math.min(pwA, peA, psA, pnA);
+          if (mnA === pwA) M.x = b.x0 - R;
+          else if (mnA === peA) M.x = b.x1 + R;
+          else if (mnA === psA) M.z = b.z0 - R;
+          else M.z = b.z1 + R;
+          continue;
+        }
         var d3 = Math.sqrt(d2);
         M.x = px + dx / d3 * R;
         M.z = pz + dz / d3 * R;
@@ -1328,8 +1647,13 @@
     showHint(t("tapAgain"), 2600);
   }
   function selectRec(rec, second) {
+    if (!M.sel) M.preFocus = { x: M.x, z: M.z, yaw: M.yaw, pitch: M.pitch };
+    enterFocus(rec, second);
+  }
+  function enterFocus(rec, second) {
     M.sel = rec;
     window.__PX_WALK__.sel = rec.p.file;
+    M.visited[rec.p.file] = 1;
     var d = second ? 0.62 : 1.18;
     M.glide = {
       x0: M.x, z0: M.z, y0: M.yaw, p0: M.pitch,
@@ -1344,9 +1668,51 @@
     M.sel = null;
     window.__PX_WALK__.sel = null;
     wCapBar.classList.remove("on");
+    if (M.emptyTapTimer) { clearTimeout(M.emptyTapTimer); M.emptyTapTimer = 0; }
+    refreshCtrls();
+  }
+  /* v12 focus exits (MEDICINE-map grammar): a single empty tap lets
+     go in place — the walk pose is already synced from the orbit
+     camera every frame, so walking simply resumes. A double tap on
+     empty floor (320 ms / 48 px, the shared map window) resets to
+     the pose held before the focus began. The single-tap exit is
+     therefore deferred by the double-tap window. */
+  function exitFocusInPlace() {
+    M.orb = null;
+    deselect();
+  }
+  function resetFocus() {
+    var pf = M.preFocus;
+    M.orb = null;
+    deselect();
+    if (pf) queueGlides([{ x0: M.x, z0: M.z, y0: M.yaw, p0: M.pitch, x1: pf.x, z1: pf.z, y1: pf.yaw, p1: pf.pitch, t: 0, dur: 0.7 }], null);
+  }
+  function onEmptyTap(cx, cy) {
+    if (!M.orb) { deselect(); return; }
+    var now = performance.now(), lt = M.lastEmptyTap;
+    if (lt && now - lt.t < 320 && Math.hypot(cx - lt.x, cy - lt.y) < 48) {
+      M.lastEmptyTap = null;
+      if (M.emptyTapTimer) { clearTimeout(M.emptyTapTimer); M.emptyTapTimer = 0; }
+      resetFocus();
+      return;
+    }
+    M.lastEmptyTap = { t: now, x: cx, y: cy };
+    if (M.emptyTapTimer) clearTimeout(M.emptyTapTimer);
+    M.emptyTapTimer = setTimeout(function () {
+      M.emptyTapTimer = 0;
+      if (M.orb) exitFocusInPlace();
+    }, 330);
   }
   function openFocus() {
     if (!M.sel) return;
+    /* v12: the detail scrim is translucent — the top bar, caption
+       bar, hint and minimap would ghost through it (two x buttons,
+       the title twice). They rest while the detail is up; the
+       detail carries its own close. */
+    wTop.style.display = "none";
+    wCapBar.style.display = "none";
+    wHint.style.display = "none";
+    if (miniMapEl) miniMapEl.style.display = "none";
     M.focus = M.sel.p.file;
     window.__PX_WALK__.focus = M.focus;
     fImg.src = lgURL(M.sel.p);
@@ -1356,19 +1722,30 @@
     fQuote.textContent = q;
     fQuote.style.display = q ? "" : "none";
     wFocus.hidden = false;
+    refreshCtrls();   /* after M.focus is set, so the stick and action buttons rest too */
   }
   function closeFocus() {
     M.focus = null;
     window.__PX_WALK__.focus = null;
     wFocus.hidden = true;
+    wTop.style.display = "";
+    wCapBar.style.display = "";
+    wHint.style.display = "";
+    if (miniMapEl) miniMapEl.style.display = "";
+    refreshCtrls();
   }
+  /* detail backdrop tap: close the detail, then let go of the
+     focus — back to walking, in that order (v12 grammar) */
+  wFocus.addEventListener("click", function (e) {
+    if (e.target === wFocus) { closeFocus(); if (M.orb) exitFocusInPlace(); }
+  });
   fClose.addEventListener("click", closeFocus);
   wClose.addEventListener("click", function () { closeWalk(); });
 
   /* ----- v9: jump ----- */
   var GRAV = 12.5, JVY = 3.7;   /* apex = JVY^2 / (2*GRAV) ~= 0.55 m */
   function doJump() {
-    if (!M.open || M.focus) return;
+    if (!M.open || M.focus || M.orb || M.travel) return;
     if (M.yOff <= 0 && M.vy === 0) M.vy = JVY;
   }
 
@@ -1519,13 +1896,21 @@
   function bindInput(cv) {
     var lookId = null, lookLast = null, downAt = 0, downPos = null, downSel = null, moved = 0;
     var ptrs = {};   /* v9: live canvas pointers — a second one means pinch */
+    var pinchD = 0;   /* v12: live pinch span while orbiting a print */
     cv.addEventListener("pointerdown", function (e) {
       if (e.pointerId === joyId) return;   /* claimed by the joystick (capture phase ran first) */
-      ptrs[e.pointerId] = 1;
+      if (M.travel) return;   /* v12: map travel glide — input is locked */
+      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
       if (Object.keys(ptrs).length > 1) {
         /* pinch: freeze the look drag and drop any pending tap.
-           Pinch never maps to FOV or size (v9 scroll-size lock). */
+           In the focus orbit the pinch moves the camera in and
+           out (v12); everywhere else pinch never maps to FOV or
+           size (v9 scroll-size lock). */
         lookId = null; lookLast = null; downPos = null;
+        if (M.orb) {
+          var ids = Object.keys(ptrs);
+          pinchD = Math.hypot(ptrs[ids[0]].x - ptrs[ids[1]].x, ptrs[ids[0]].y - ptrs[ids[1]].y);
+        }
         return;
       }
       try { cv.setPointerCapture(e.pointerId); } catch (err) {}
@@ -1534,20 +1919,45 @@
       downAt = performance.now(); moved = 0;
       downPos = { x: e.clientX, y: e.clientY };
       downSel = M.sel;
-      M.glide = null;
+      if (M.orb) { M.orb.drag = true; M.orb.vaz = 0; M.orb.vel = 0; M.orb.lastT = performance.now(); }
+      else M.glide = null;
     });
     cv.addEventListener("pointermove", function (e) {
+      if (ptrs[e.pointerId]) {
+        ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (M.orb && Object.keys(ptrs).length > 1) {
+          var ids2 = Object.keys(ptrs);
+          var nd = Math.hypot(ptrs[ids2[0]].x - ptrs[ids2[1]].x, ptrs[ids2[0]].y - ptrs[ids2[1]].y);
+          if (pinchD > 0 && nd > 0) M.orb.dist = Math.max(0.55, Math.min(5.5, M.orb.dist * pinchD / nd));
+          pinchD = nd;
+          return;
+        }
+      }
       if (e.pointerId !== lookId || !lookLast) return;
       var dx = e.clientX - lookLast.x, dy = e.clientY - lookLast.y;
       lookLast = { x: e.clientX, y: e.clientY };
       if (downPos) moved = Math.max(moved, Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y));
       if (moved > 9) {
-        M.yaw -= dx * 0.0042;
-        M.pitch = Math.max(-0.62, Math.min(0.62, M.pitch - dy * 0.0032));
+        if (M.orb) {
+          /* v12: orbit the print — the shared map values
+             (0.0052 rad/px; inertia exp(-3.2 dt) runs in loop) */
+          var O = M.orb, now = performance.now();
+          var dtE = Math.max(1, now - (O.lastT || now)) / 1000;
+          O.lastT = now;
+          var dAz = -dx * 0.0052, dEl = dy * 0.0052;
+          O.az += dAz;
+          O.el = Math.max(-0.15, Math.min(1.15, O.el + dEl));
+          O.vaz = dAz / dtE; O.vel = dEl / dtE;
+        } else {
+          M.yaw -= dx * 0.0042;
+          M.pitch = Math.max(-0.62, Math.min(0.62, M.pitch - dy * 0.0032));
+        }
       }
     });
     function up(e) {
       delete ptrs[e.pointerId];
+      if (Object.keys(ptrs).length < 2) pinchD = 0;
+      if (M.orb) M.orb.drag = false;
       if (e.pointerId === lookId) lookId = null;
       if (downPos && performance.now() - downAt < 450 && moved < 9) handleTap(e.clientX, e.clientY, downSel);
       downPos = null;
@@ -1556,6 +1966,8 @@
     cv.addEventListener("pointercancel", up);
     cv.addEventListener("wheel", function (e) {
       e.preventDefault();
+      if (M.travel) return;
+      if (M.orb) { M.orb.dist = Math.max(0.55, Math.min(5.5, M.orb.dist * (e.deltaY > 0 ? 1.12 : 0.89))); return; }
       M.glide = null;
       var step = (e.deltaY > 0 ? -1 : 1) * 0.55;
       M.x += -Math.sin(M.yaw) * step;
@@ -1577,6 +1989,7 @@
     var joyId = null, joyCx = 0, joyCy = 0, joyTouchId = null;
     function joyClaimed() { return joyId !== null || joyTouchId !== null; }
     function startJoyAt(cx, cy) {
+      if (M.travel || M.orb) return;   /* v12: stick rests during travel glides and print focus */
       var r = wView.getBoundingClientRect();
       joyCx = cx; joyCy = cy;
       joy.style.left = (cx - r.left - 58) + "px";
@@ -1587,6 +2000,7 @@
       M.glide = null;
     }
     function joyDeflect(x, y) {
+      if (M.travel || M.orb) return;
       var dx = x - joyCx, dy = y - joyCy;
       var len = Math.hypot(dx, dy), max = 46;
       if (len > max) { dx = dx / len * max; dy = dy / len * max; }
@@ -1612,7 +2026,7 @@
       if (Math.hypot(e.clientX - joyCx, e.clientY - joyCy) > 4) joyDeflect(e.clientX, e.clientY);
     });
     wScene.addEventListener("pointerdown", function (e) {
-      if (!COARSE || joyClaimed()) return;
+      if (!COARSE || joyClaimed() || M.orb || M.travel) return;   /* v12: in print focus the drag orbits — the stick must not claim the touch */
       var r = wView.getBoundingClientRect();
       var lx = e.clientX - r.left, ly = e.clientY - r.top;
       if (lx < r.width * 0.55 && ly > r.height * 0.22) {
@@ -1659,7 +2073,7 @@
       claimTouch(t, jr.left + jr.width / 2, jr.top + jr.height / 2);
     }, { passive: true });
     wScene.addEventListener("touchstart", function (e) {
-      if (!COARSE || joyClaimed()) return;
+      if (!COARSE || joyClaimed() || M.orb || M.travel) return;   /* v12: same as the pointer claim */
       var t = e.changedTouches && e.changedTouches[0];
       if (!t) return;
       var r = wView.getBoundingClientRect();
@@ -1683,15 +2097,36 @@
   }
   function handleTap(cx, cy, prevSel) {
     if (!renderer || !camera) return;
+    if (M.travel) return;   /* map travel glide: input is locked */
     var rect = renderer.domElement.getBoundingClientRect();
     rayc.setFromCamera({ x: ((cx - rect.left) / rect.width) * 2 - 1, y: -((cy - rect.top) / rect.height) * 2 + 1 }, camera);
     var hits = rayc.intersectObjects(photoMeshes, false);
     var rec = null;
     for (var i = 0; i < hits.length; i++) if (hits[i].distance < 9) { rec = hits[i].object.userData.rec; break; }
     window.__PX_WALK__.hitAt = rec ? rec.p.file : null;
-    if (!rec) { deselect(); return; }
+    if (!rec) { onEmptyTap(cx, cy); return; }
+    M.lastEmptyTap = null;
+    if (M.emptyTapTimer) { clearTimeout(M.emptyTapTimer); M.emptyTapTimer = 0; }
     if (prevSel === rec && M.focus !== rec.p.file) { openFocus(); return; }
-    selectRec(rec, prevSel === rec);
+    if (M.orb) M.orb = null;   /* chaining to another print: leave the orbit, the approach glide takes over */
+    selectRec(rec, false);
+  }
+  /* v12: focus orbit initialisation — the orbit starts from wherever
+     the approach glide stopped, centred on the print itself */
+  function initOrbit() {
+    var rec = M.sel;
+    if (!rec) return;
+    var cxp = rec.x + rec.nx * 0.172, czp = rec.z + rec.nz * 0.172;
+    var dx = M.x - cxp, dz = M.z - czp, dy = EYE - HANG;
+    var dist = Math.max(0.55, Math.min(5.5, Math.hypot(Math.hypot(dx, dz), dy)));
+    M.orb = {
+      rec: rec, cx: cxp, cy: HANG, cz: czp,
+      az: Math.atan2(dx, dz),
+      el: Math.asin(Math.max(-1, Math.min(1, dy / dist))),
+      dist: dist, vaz: 0, vel: 0, drag: false, lastT: 0
+    };
+    if (!M.orbHinted) { M.orbHinted = true; showHint(t("freeHint"), 3600); }
+    refreshCtrls();
   }
   window.addEventListener("keydown", function (e) {
     if (!M.open) return;
@@ -1700,6 +2135,7 @@
     if (k === "shift") { M.shift = true; return; }
     if (k === " ") { e.preventDefault(); doJump(); return; }
     if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].indexOf(k) >= 0) {
+      if (M.travel) return;
       M.keys[k] = true; M.glide = null;
       if (k.indexOf("arrow") === 0) e.preventDefault();
     }
@@ -1729,19 +2165,45 @@
     /* v9: dash feedback is a slight FOV widening (68 -> 74) and
        nothing else; scroll/pinch never touch the FOV (see the
        scroll-size lock in bindInput and the overlay handlers) */
-    var fovT = (M.dash && Math.hypot(M.vx, M.vz) > 1.2) ? 74 : 68;
+    var spdNow = Math.hypot(M.vx, M.vz);
+    var fovT = ((M.dashBtn || M.shift) && spdNow > 1.2) ? 80 : ((M.dash && spdNow > 1.2) ? 74 : 68);
     if (Math.abs(camera.fov - fovT) > 0.05) {
       camera.fov += (fovT - camera.fov) * Math.min(1, rawDt * 6);
       camera.updateProjectionMatrix();
     }
-    camera.position.set(M.x, EYE + M.yOff, M.z);
+    /* v12: focus orbit — once the approach glide lands, the camera
+       orbits the print (drag 0.0052 rad/px with exp(-3.2 dt)
+       inertia, pinch to move in/out: the MEDICINE-map grammar).
+       The walk pose is synced from the orbit every frame, so
+       letting go resumes walking exactly where the camera is. */
+    if (M.sel && !M.glide && !M.travel && !M.focus && !M.orb) initOrbit();
+    if (M.orb && !M.focus) {
+      var O = M.orb;
+      if (!O.drag) {
+        O.az += O.vaz * rawDt;
+        O.el = Math.max(-0.15, Math.min(1.15, O.el + O.vel * rawDt));
+        var dec = Math.exp(-3.2 * rawDt);
+        O.vaz *= dec; O.vel *= dec;
+        if (Math.abs(O.vaz) < 0.002) O.vaz = 0;
+        if (Math.abs(O.vel) < 0.002) O.vel = 0;
+      }
+      var ce = Math.cos(O.el);
+      var ocx = O.cx + O.dist * ce * Math.sin(O.az);
+      var ocz = O.cz + O.dist * ce * Math.cos(O.az);
+      camera.position.set(ocx, O.cy + O.dist * Math.sin(O.el), ocz);
+      camera.lookAt(O.cx, O.cy, O.cz);
+      M.x = ocx; M.z = ocz; M.yaw = O.az; M.pitch = -O.el;
+    } else {
+      camera.position.set(M.x, EYE + M.yOff, M.z);
+      camera.rotation.order = "YXZ";
+      camera.rotation.y = M.yaw;
+      camera.rotation.x = M.pitch;
+    }
     window.__PX_WALK__.fov = Math.round(camera.fov * 10) / 10;
     window.__PX_WALK__.yOff = Math.round(M.yOff * 1000) / 1000;
     window.__PX_WALK__.dash = !!M.dash;
     window.__PX_WALK__.speed = Math.round(Math.hypot(M.vx, M.vz) * 100) / 100;
-    camera.rotation.order = "YXZ";
-    camera.rotation.y = M.yaw;
-    camera.rotation.x = M.pitch;
+    updateMapMarker();
     var rm = roomAt(M.x, M.z);
     if (rm !== M.room) { M.room = rm; refreshHud(); refreshTextures(); texTimer = 0; }
     texTimer += total;
@@ -1760,15 +2222,23 @@
       if (M.yOff > (M.peakY || 0)) M.peakY = M.yOff;   /* probe: true apex, even between frames */
     }
     var f = 0, s = 0;
-    if (M.keys.w || M.keys.arrowup) f += 1;
-    if (M.keys.s || M.keys.arrowdown) f -= 1;
-    if (M.keys.d) s += 1;
-    if (M.keys.a) s -= 1;
-    if (M.keys.arrowleft) M.yaw += dt * 1.7;
-    if (M.keys.arrowright) M.yaw -= dt * 1.7;
-    if (M.joyOn) { f += -M.joyY; s += M.joyX; }
+    if (!M.orb) {   /* v12: while a print is focused, walk input rests — the drag orbits instead */
+      if (M.keys.w || M.keys.arrowup) f += 1;
+      if (M.keys.s || M.keys.arrowdown) f -= 1;
+      if (M.keys.d) s += 1;
+      if (M.keys.a) s -= 1;
+      if (M.keys.arrowleft) M.yaw += dt * 1.7;
+      if (M.keys.arrowright) M.yaw -= dt * 1.7;
+      if (M.joyOn) { f += -M.joyY; s += M.joyX; }
+    }
     /* v9: dash — held button, held Shift, or the stick pushed to
-       its edge (input magnitude >= 0.95 before normalisation) */
+       its edge (input magnitude >= 0.95 before normalisation)
+       v12: the held BUTTON (or Shift) is its own faster tier. At a
+       full stick tilt the edge dash was already engaged, so pressing
+       the button changed nothing at all — the owner's report. The
+       button tier (7.8) sits above the stick-edge tier (5.2), so
+       the button always makes a perceptible difference; the walk
+       speed (2.6) and the stick-edge tier are unchanged. */
     var mag = Math.hypot(f, s);
     M.dash = !!(f || s) && (M.dashBtn || M.shift || (M.joyOn && mag >= 0.95));
     if (M.glide) {
@@ -1782,11 +2252,11 @@
       while (dy < -Math.PI) dy += Math.PI * 2;
       M.yaw = G.y0 + dy * k;
       M.pitch = G.p0 + (G.p1 - G.p0) * k;
-      if (G.t >= 1) M.glide = null;
+      if (G.t >= 1) { M.glide = null; advanceTravel(); }
     } else if (f || s) {
       var len = Math.hypot(f, s);
       if (len > 1) { f /= len; s /= len; }
-      var sp = M.dash ? 5.2 : 2.6, sy = Math.sin(M.yaw), cy = Math.cos(M.yaw);
+      var sp = (M.dashBtn || M.shift) ? 7.8 : (M.dash ? 5.2 : 2.6), sy = Math.sin(M.yaw), cy = Math.cos(M.yaw);
       var txv = (-sy * f + cy * s) * sp, tzv = (-cy * f - sy * s) * sp;
       M.vx += (txv - M.vx) * Math.min(1, dt * 9);
       M.vz += (tzv - M.vz) * Math.min(1, dt * 9);
@@ -1885,12 +2355,15 @@
     M.vx = 0; M.vz = 0; M.sel = null; M.focus = null; M.glide = null;
     M.vy = 0; M.yOff = 0; M.dashBtn = false; M.dash = false; M.shift = false;
     M.room = "hall";
+    M.orb = null; M.travel = null; M.preFocus = null;
+    buildMaps();
+    closeMap();
     deselect();
     closeFocus();
     errVeil.hidden = true;
     walk.hidden = false;
     document.body.style.overflow = "hidden";
-    if (COARSE) { joy.classList.add("on"); acts.classList.add("on"); }
+    refreshCtrls();
     refreshHud();
     if (M.failed) { failWalk(M.failed); return; }
     if (M.built) { onResize(); afterOpen(); return; }
@@ -1898,6 +2371,8 @@
   }
   function closeWalk() {
     if (!M.open) return;
+    closeMap();
+    M.orb = null; M.travel = null; M.glide = null;
     M.open = false;
     window.__PX_WALK__.open = false;
     if (rafId) cancelAnimationFrame(rafId);
@@ -1971,6 +2446,7 @@
     loadMsg.textContent = t("preparing");
     refreshDoorPlate();
     refreshHud();
+    refreshMapText();
     if (M.sel) showCaption();
     if (M.focus) openFocus();
     if (M.failed) errMsg.textContent = t("noWebgl");
@@ -1993,6 +2469,7 @@
   PXW.openWalk = function () { openWalk(); };
   PXW.closeWalk = function () { closeWalk(); };
   PXW.setPos = function (x, z, yaw, pitch) {
+    M.travel = null; M.orb = null;
     M.x = x; M.z = z;
     if (yaw !== undefined) M.yaw = yaw;
     if (pitch !== undefined) M.pitch = pitch;
@@ -2036,8 +2513,46 @@
       camY: camera ? Math.round(camera.position.y * 1000) / 1000 : null,
       fs: !!M.fs, room: M.room,
       joyOn: !!M.joyOn, joyX: Math.round(M.joyX * 100) / 100, joyY: Math.round(M.joyY * 100) / 100,
-      dashBtn: !!M.dashBtn
+      dashBtn: !!M.dashBtn,
+      orb: !!M.orb, travel: !!M.travel, mapOpen: !!mapOpen,
+      seen: Object.keys(M.visited).length
     };
+  };
+  PXW.orbState = function () {
+    if (!M.orb) return null;
+    var O = M.orb;
+    return { file: O.rec.p.file, az: Math.round(O.az * 1000) / 1000, el: Math.round(O.el * 1000) / 1000, dist: Math.round(O.dist * 1000) / 1000, cx: Math.round(O.cx * 100) / 100, cz: Math.round(O.cz * 100) / 100 };
+  };
+  PXW.recOf = function (file) {
+    for (var ci = 0; ci < CH_ORDER.length; ci++) {
+      var R = ROOMS[CH_ORDER[ci]];
+      for (var i = 0; i < R.prints.length; i++) {
+        var r = R.prints[i];
+        if (r.p.file === file) return { file: file, x: r.x, z: r.z, nx: r.nx, nz: r.nz, room: r.room, w: r.w, h: r.h };
+      }
+    }
+    return null;
+  };
+  PXW.layoutDump = function () {
+    var out = {};
+    CH_ORDER.forEach(function (ch) {
+      var R = ROOMS[ch];
+      out[ch] = R.prints.map(function (r) {
+        return { f: r.p.file, x: r.x, z: r.z, w: r.w, h: r.h, nx: r.nx, nz: r.nz, axis: r.wall.axis, at: r.along, wallA: r.wall.a, wallB: r.wall.b };
+      });
+    });
+    return out;
+  };
+  PXW.openMap = function () { openMap(); };
+  PXW.closeMap = function () { closeMap(); };
+  PXW.mapGo = function (file) {
+    var ri = PXW.recOf(file);
+    if (!ri) return false;
+    for (var ci = 0; ci < CH_ORDER.length; ci++) {
+      var R = ROOMS[CH_ORDER[ci]];
+      for (var i = 0; i < R.prints.length; i++) if (R.prints[i].p.file === file) { travelToPrint(R.prints[i]); return true; }
+    }
+    return false;
   };
   PXW.dashBtn = function (on) { M.dashBtn = !!on; if (!on) dashBtn.classList.remove("on"); };
   PXW.clearPeak = function () { M.peakY = 0; };
