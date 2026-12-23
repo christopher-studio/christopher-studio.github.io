@@ -889,6 +889,7 @@ function renderCard(d,wrap){
     ${d.note?`<p class="rnote">${d.note}</p>`:''}
     ${d.word?`<p class="rword"><span class="lab">${CKT('wordLab')||'カクテル言葉'}</span><span class="txt">「${d.word}」</span>${d.wordSrc==='studio'?'<span class="tag">' + (CKT("studioTag")||'STUDIO 創作') + '</span>':''}</p>`:''}
     ${d.lens?`<div class="rsec">${CKT('lensHead')||'LENS'}</div><p class="rtext">${d.lens}</p>${d.lensSrc?`<p class="rsrc">LENS — ${d.lensSrc}</p>`:''}`:''}
+    ${window.__flipCocktailHtml?window.__flipCocktailHtml(d):''}
     ${d.nameOrigin?`<div class="rsec">${CKT('nameOriginHead')||'NAME & ORIGIN'}</div><p class="rtext">${d.nameOrigin}</p>`:''}
     ${d.history?`<div class="rsec">${CKT('historyHead')||'HISTORY'}</div><p class="rtext">${d.history}</p>`:''}
     <div class="rsec">${CKT('ingHead')||'INGREDIENTS — TAP TO OPEN THE INDEX'}</div>
@@ -4546,6 +4547,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 })();
 </script>
 <script src="nc1.js"></script>
+<script src="flipside-cocktails.js"></script>
   <script src="cocktails-dual.js" defer></script>
 </body>
 </html>
