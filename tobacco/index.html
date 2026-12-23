@@ -601,6 +601,7 @@ details.fold .fin p+p{margin-top:9px}
 </div>
 
 <script src="data.js"></script>
+<script src="toblaw.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1021,7 +1022,7 @@ function fillDetail(b){
     +fold(U("design"), b.design?'<p>'+esc(T(b.design))+'</p>':"")
     +fold(U("regulation"), b.reg?'<p>'+esc(T(b.reg))+'</p>':"")
     +prodFold
-    +fold("lens", lensHTML)
+    +fold("lens", lensHTML) + (function(){ var W = window.__TOBLAW__ || {}; var lw = (W.items || {})[b.id]; return lw ? fold(T(W.label), '<p>' + esc(T(lw.law)) + '</p>') : ""; })()
     +(f?fold(U("health"), '<p>'+esc(firstSent(T(f.health)))+'</p><button class="fbrand" data-hjump="'+esc(f.form)+'">'+esc(S2("healthHubLink"))+'</button>'):"")
     +endReasonFold(b)+fold(U("sources"), srcHTML?'<div class="srclist">'+srcHTML+'</div>':"")
     +'<div id="cardReport"></div>';
