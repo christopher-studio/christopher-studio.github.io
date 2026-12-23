@@ -35,6 +35,11 @@ button{font:inherit; color:inherit; background:none; border:none; cursor:pointer
 .stats{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px}
 .stat{border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:12px; color:var(--paper-dim)}
 .stat b{color:var(--copper2); font-size:14px}
+.stat[data-go]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .18s,transform .12s}
+.stat[data-go]:hover{border-color:var(--copper2)}
+.stat[data-go]:active{transform:scale(.96)}
+.stat[data-go]:focus-visible{outline:2px solid var(--copper2);outline-offset:2px}
+.stat[data-go]::after{content:" ›";color:var(--copper2);font-weight:700}
 .searchbar{max-width:1060px; margin:10px auto 0; padding:0 18px}
 .searchbar input{width:100%; padding:12px 16px; border-radius:999px; border:1px solid var(--line);
   background:var(--ink2); color:var(--paper); font-size:15px; outline:none}
