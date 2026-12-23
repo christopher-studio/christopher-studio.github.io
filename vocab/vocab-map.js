@@ -364,6 +364,35 @@ function resize(){
 window.addEventListener('resize', resize);
 document.addEventListener('fullscreenchange', function(){ setTimeout(resize, 60); });
 
+/* Detail modal reparenting (fullscreen fix, same pattern as MEDICINE):
+   #modalWrap is a sibling of #mapView in the page DOM, and app.js opens it
+   there. While #mapView is the fullscreen element, only its subtree reaches
+   the top layer, so the modal opened behind the map and could not be seen
+   or tapped. While fullscreen is on, lend #modalWrap to #mapView; when
+   fullscreen ends, put it back at its exact original parent + position.
+   Safe for the modal's position:fixed CSS: measured in fullscreen,
+   #mapView and its ancestors (body/html) all compute transform/filter/
+   perspective to none, so the fixed containing block stays the viewport.
+   Normal (non-fullscreen) DOM and behaviour are untouched. */
+var modalWrapEl = document.getElementById('modalWrap');
+var modalHome = null;   /* {parent, next} captured just before the first move */
+function syncModalHome(){
+  if (!modalWrapEl) return;
+  if (document.fullscreenElement === root){
+    if (modalWrapEl.parentNode !== root){
+      if (!modalHome) modalHome = { parent: modalWrapEl.parentNode, next: modalWrapEl.nextSibling };
+      root.appendChild(modalWrapEl);
+    }
+  } else if (modalHome && modalWrapEl.parentNode !== modalHome.parent){
+    if (modalHome.next && modalHome.next.parentNode === modalHome.parent){
+      modalHome.parent.insertBefore(modalWrapEl, modalHome.next);
+    } else {
+      modalHome.parent.appendChild(modalWrapEl);
+    }
+  }
+}
+document.addEventListener('fullscreenchange', syncModalHome);
+
 /* pointer handling: drag = move (main), pinch = zoom/forward, tap = select */
 var ptrs = {}, dragMoved = 0, downAt = 0, lastPinch = 0;
 function stagePos(ev){
