@@ -789,27 +789,29 @@
       <section class="view" id="view-map3d">
         <div class="m3-modebar">
           <div class="m3-modes" role="tablist" aria-label="3D map modes">
-            <button type="button" data-m3mode="wall" aria-selected="true" data-m3t="modeWall">壁</button>
-            <button type="button" data-m3mode="walk" aria-selected="false" data-m3t="modeWalk">星座</button>
+            <button type="button" data-m3mode="wall" aria-selected="false" data-m3t="modeWall">壁</button>
+            <button type="button" data-m3mode="walk" aria-selected="true" data-m3t="modeWalk">マップ</button>
             <button type="button" data-m3mode="list" aria-selected="false" data-m3t="modeList">リスト</button>
           </div>
           <span class="m3-wall-count" id="m3-wall-count"></span>
         </div>
 
-        <div id="m3-panel-wall">
+        <div id="m3-panel-wall" hidden>
           <p class="m3-wall-intro" id="m3-wall-intro"></p>
           <div class="m3-legend" id="m3-legend"></div>
           <div id="m3-shelves"></div>
           <p class="m3-wall-stats" id="m3-wall-stats"></p>
         </div>
 
-        <div id="m3-panel-walk" hidden>
+        <div id="m3-panel-walk">
           <div class="m3-subbar">
             <div class="m3-modes" role="tablist" aria-label="constellation sub modes">
               <button type="button" data-m3sub="walk" aria-selected="true" data-m3t="walkModeBtn">歩く</button>
               <button type="button" data-m3sub="chart" aria-selected="false" data-m3t="overviewBtn">全体図</button>
             </div>
             <button type="button" class="ghostbtn" id="m3-back-wall" data-m3t="backToWall">壁へ戻る</button>
+            <button type="button" class="ghostbtn" id="m3-fs-btn" data-m3t="fsBtn">全画面</button>
+            <button type="button" class="ghostbtn" id="m3-fs-close" data-m3t="fsClose" hidden>閉じる</button>
           </div>
           <div class="m3-walk-viewport" id="m3-walk-viewport">
             <canvas class="m3-walk-canvas" id="m3-walk-canvas"></canvas>
@@ -6972,7 +6974,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       } catch (e) {}
     }
     if (!lang || lang === "ja") return;
-    var M3T = {"modeWall":{"ja":"壁","en":"Wall","ko":"벽","es":"Muro","fr":"Mur","zh":"墙","zht":"牆","pt":"Parede","de":"Wand","it":"Parete"},"modeWalk":{"ja":"星座","en":"Constellation","ko":"별자리","es":"Constelación","fr":"Constellation","zh":"星座","zht":"星座","pt":"Constelação","de":"Sternbild","it":"Costellazione"},"modeList":{"ja":"リスト","en":"List","ko":"목록","es":"Lista","fr":"Liste","zh":"列表","zht":"列表","pt":"Lista","de":"Liste","it":"Elenco"},"walkModeBtn":{"ja":"歩く","en":"Walk","ko":"걷기","es":"Recorrer","fr":"Traverser","zh":"漫步","zht":"漫步","pt":"Caminhar","de":"Gehen","it":"Passeggia"},"overviewBtn":{"ja":"全体図","en":"Full chart","ko":"전체도","es":"Mapa completo","fr":"Carte complète","zh":"全景图","zht":"全景圖","pt":"Mapa completo","de":"Gesamtkarte","it":"Mappa completa"},"backToWall":{"ja":"壁へ戻る","en":"Back to the wall","ko":"벽으로 돌아가기","es":"Volver al muro","fr":"Retour au mur","zh":"返回墙面","zht":"返回牆面","pt":"Voltar à parede","de":"Zurück zur Wand","it":"Torna alla parete"},"walkHint":{"ja":"スクロールで進む ・ タップで詳細","en":"Scroll to move · tap for details","ko":"스크롤로 이동 · 탭하면 상세","es":"Desplázate para avanzar · toca para ver detalles","fr":"Faites défiler pour avancer · touchez pour les détails","zh":"滚动前进 · 点按查看详情","zht":"滾動前進 · 點按查看詳情","pt":"Role para avançar · toque para detalhes","de":"Scrollen zum Bewegen · Tippen für Details","it":"Scorri per avanzare · tocca per i dettagli"},"detailHint":{"ja":"ドラッグで回転","en":"Drag to rotate","ko":"드래그하여 회전","es":"Arrastra para girar","fr":"Glisser pour tourner","zh":"拖动旋转","zht":"拖動旋轉","pt":"Arraste para girar","de":"Ziehen zum Drehen","it":"Trascina per ruotare"},"viewpointT":{"ja":"薬学の視点","en":"The pharmacology viewpoint","ko":"약학의 관점","es":"El punto de vista farmacológico","fr":"Le point de vue pharmacologique","zh":"药学视角","zht":"藥學視角","pt":"O ponto de vista farmacológico","de":"Die pharmakologische Sicht","it":"Il punto di vista farmacologico"}};
+    var M3T = {"modeWall":{"ja":"壁","en":"Wall","ko":"벽","es":"Muro","fr":"Mur","zh":"墙","zht":"牆","pt":"Parede","de":"Wand","it":"Parete"},"modeWalk":{"ja":"マップ","en":"Map","ko":"지도","es":"Mapa","fr":"Carte","zh":"地图","zht":"地圖","pt":"Mapa","de":"Karte","it":"Mappa"},"modeList":{"ja":"リスト","en":"List","ko":"목록","es":"Lista","fr":"Liste","zh":"列表","zht":"列表","pt":"Lista","de":"Liste","it":"Elenco"},"walkModeBtn":{"ja":"歩く","en":"Walk","ko":"걷기","es":"Recorrer","fr":"Traverser","zh":"漫步","zht":"漫步","pt":"Caminhar","de":"Gehen","it":"Passeggia"},"overviewBtn":{"ja":"全体図","en":"Full chart","ko":"전체도","es":"Mapa completo","fr":"Carte complète","zh":"全景图","zht":"全景圖","pt":"Mapa completo","de":"Gesamtkarte","it":"Mappa completa"},"backToWall":{"ja":"壁へ戻る","en":"Back to the wall","ko":"벽으로 돌아가기","es":"Volver al muro","fr":"Retour au mur","zh":"返回墙面","zht":"返回牆面","pt":"Voltar à parede","de":"Zurück zur Wand","it":"Torna alla parete"},"walkHint":{"ja":"スクロールで進む ・ タップで詳細","en":"Scroll to move · tap for details","ko":"스크롤로 이동 · 탭하면 상세","es":"Desplázate para avanzar · toca para ver detalles","fr":"Faites défiler pour avancer · touchez pour les détails","zh":"滚动前进 · 点按查看详情","zht":"滾動前進 · 點按查看詳情","pt":"Role para avançar · toque para detalhes","de":"Scrollen zum Bewegen · Tippen für Details","it":"Scorri per avanzare · tocca per i dettagli"},"detailHint":{"ja":"ドラッグで回転","en":"Drag to rotate","ko":"드래그하여 회전","es":"Arrastra para girar","fr":"Glisser pour tourner","zh":"拖动旋转","zht":"拖動旋轉","pt":"Arraste para girar","de":"Ziehen zum Drehen","it":"Trascina per ruotare"},"fsBtn":{"ja":"全画面","en":"Fullscreen","ko":"전체 화면","es":"Pantalla completa","fr":"Plein écran","zh":"全屏","zht":"全螢幕","pt":"Tela cheia","de":"Vollbild","it":"Schermo intero"},"fsClose":{"ja":"閉じる","en":"Close","ko":"닫기","es":"Cerrar","fr":"Fermer","zh":"关闭","zht":"關閉","pt":"Fechar","de":"Schließen","it":"Chiudi"},"viewpointT":{"ja":"薬学の視点","en":"The pharmacology viewpoint","ko":"약학의 관점","es":"El punto de vista farmacológico","fr":"Le point de vue pharmacologique","zh":"药学视角","zht":"藥學視角","pt":"O ponto de vista farmacológico","de":"Die pharmakologische Sicht","it":"Il punto di vista farmacologico"}};
     var els = document.querySelectorAll("#view-map3d [data-m3t], #m3-detail [data-m3t]");
     for (var i = 0; i < els.length; i++){
       var o = M3T[els[i].getAttribute("data-m3t")];

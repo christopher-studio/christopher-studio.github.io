@@ -273,7 +273,9 @@
   var rootEl = $("view-map3d");
   var wallPanel = $("m3-panel-wall"), walkPanel = $("m3-panel-walk"), listPanel = $("m3-panel-list");
   var shelvesEl = $("m3-shelves"), legendEl = $("m3-legend");
-  var state = { mode: "wall", sub: "walk", lastKey: null, booted: false };
+  /* default mode is the map (the 3D space, sub "walk"): the tab opens
+     straight onto the map, not the wall (user, 2026-12-22) */
+  var state = { mode: "walk", sub: "walk", lastKey: null, booted: false };
   function viewActive(){ return !!(rootEl && rootEl.classList.contains("active")); }
 
   var PHI = (1 + Math.sqrt(5)) / 2;
@@ -1250,22 +1252,11 @@
     WK.scene = scene;
     WK.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 3000);
     WK.lookCur = WK.pos.length ? WK.pos[0].clone() : new THREE.Vector3();
-    /* selection highlight: a soft ring sprite that stays readable at
-       any distance (shown for WK.sel, the stage-1 selected molecule) */
-    var hcv = document.createElement("canvas");
-    hcv.width = hcv.height = 128;
-    var hg = hcv.getContext("2d");
-    hg.strokeStyle = "rgba(127,227,203,0.95)"; hg.lineWidth = 7;
-    hg.beginPath(); hg.arc(64, 64, 50, 0, Math.PI * 2); hg.stroke();
-    hg.strokeStyle = "rgba(255,255,255,0.85)"; hg.lineWidth = 2.5;
-    hg.beginPath(); hg.arc(64, 64, 57, 0, Math.PI * 2); hg.stroke();
-    WK.hl = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: new THREE.CanvasTexture(hcv), transparent: true, depthTest: false, depthWrite: false
-    }));
-    WK.hl.renderOrder = 999;
-    WK.hl.visible = false;
-    WK.hl.scale.set(3.1, 3.1, 1);
-    scene.add(WK.hl);
+    /* selection ring removed 2026-12-22 (user: the ring is not wanted).
+       Selection itself (WK.sel, the name/formula card, the camera flight
+       and the stage-2 detail) is unchanged — only the ring sprite that
+       used to circle the selected molecule is gone, in both the walk
+       view and the overview (they shared the one sprite). */
     /* overview framing: centroid + bounding radius of the layout
        (positions themselves are the existing layout data, unchanged) */
     var cen = new THREE.Vector3();
@@ -1574,14 +1565,6 @@
           if (WK.lookCur) WK.lookCur.copy(_lt);
         }
         WK.camera.updateProjectionMatrix();
-        if (WK.hl){
-          if (WK.sel >= 0 && WK.pos[WK.sel]){
-            WK.hl.visible = true;
-            WK.hl.position.copy(WK.pos[WK.sel]);
-            var hps = 3.1 * (1 + 0.07 * Math.sin(now / 300));
-            WK.hl.scale.set(hps, hps, 1);
-          } else WK.hl.visible = false;
-        }
         /* settled overview = a static scene (LOD instances do not
            breathe/rotate, camera parked): skip the GL redraw until the
            next interaction (kick clears ovStatic) or a size change */
@@ -2166,9 +2149,24 @@
       kick();
     });
   }
+  /* Empty-space tap: close the info card and clear the selection
+     (user, 2026-12-22), in the walk view and the overview alike.
+     Reaching handleTap already means the gesture was a true tap —
+     walkDragEnd forwards only gestures under its movement (< 9px)
+     and duration (< 450ms) thresholds, and a finger left over from
+     a pinch is seeded with moved = 99, so drags and pinches never
+     arrive here. The camera does not move; in the walk view the
+     card returns on its own when the focus moves on (updateFocusLabel
+     runs only on a focus change). Tapping the focus molecule itself
+     still opens its detail (stage 2 keys off WK.focus, not WK.sel). */
+  function clearSelection(){
+    WK.sel = -1;
+    capEl.style.opacity = "0";
+    kick();
+  }
   function handleTap(x, y){
     var idx = pickMolecule(x, y);
-    if (idx < 0) return; /* empty space: nothing opens, selection stays */
+    if (idx < 0){ clearSelection(); return; } /* empty space: close the card, clear the selection */
     if (WK.camMode === "rail"){
       if (idx === WK.focus){
         /* the focus molecule is already stage-1 selected (its card
@@ -2348,6 +2346,70 @@
   var backWallBtn = $("m3-back-wall");
   if (backWallBtn) backWallBtn.addEventListener("click", function(){ setMode("wall"); });
 
+  /* ---------- fullscreen (user, 2026-12-22) ----------
+     The whole map view (the section, so the detail overlay that
+     lives in it stays reachable) goes fullscreen from the subbar
+     button. Native Fullscreen API first: the device's own back /
+     Esc gesture leaves it, and fullscreenchange resyncs the UI.
+     Devices without element fullscreen (iPhone Safari) get a fixed
+     fallback frame instead, with a history entry pushed on entry so
+     the device back button leaves it too. Only the frame changes —
+     the interaction grammar inside (free movement, two-stage tap,
+     empty-tap clear, no selection ring) is identical either way. */
+  var fsBtn = $("m3-fs-btn"), fsCloseBtn = $("m3-fs-close");
+  var fsFallback = false, fsHistArmed = false, fsSelfPop = false;
+  function fsOn(){ return !!(document.fullscreenElement || document.webkitFullscreenElement || fsFallback); }
+  function syncFsUI(){
+    var on = fsOn();
+    if (fsBtn) fsBtn.hidden = on;
+    if (fsCloseBtn) fsCloseBtn.hidden = !on;
+    kick();
+  }
+  function enterFsFallback(){
+    if (fsFallback) return;
+    fsFallback = true;
+    rootEl.classList.add("m3-fs-fallback");
+    try { history.pushState({ m3fs: true }, ""); fsHistArmed = true; } catch (e) {}
+    syncFsUI();
+  }
+  function enterFs(){
+    if (fsOn()) return;
+    var p = null;
+    try {
+      if (rootEl.requestFullscreen) p = rootEl.requestFullscreen();
+      else if (rootEl.webkitRequestFullscreen) p = rootEl.webkitRequestFullscreen();
+    } catch (e) { p = null; }
+    if (p && p.catch) p.catch(function(){ enterFsFallback(); });
+    else if (!rootEl.requestFullscreen && !rootEl.webkitRequestFullscreen) enterFsFallback();
+    setTimeout(syncFsUI, 400);
+  }
+  function exitFs(){
+    if (document.fullscreenElement || document.webkitFullscreenElement){
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else if (fsFallback){
+      fsFallback = false;
+      rootEl.classList.remove("m3-fs-fallback");
+      if (fsHistArmed){ fsHistArmed = false; fsSelfPop = true; try { history.back(); } catch (e) {} }
+      syncFsUI();
+    }
+  }
+  if (fsBtn) fsBtn.addEventListener("click", enterFs);
+  if (fsCloseBtn) fsCloseBtn.addEventListener("click", exitFs);
+  document.addEventListener("fullscreenchange", syncFsUI);
+  document.addEventListener("webkitfullscreenchange", syncFsUI);
+  window.addEventListener("popstate", function(){
+    if (fsSelfPop){ fsSelfPop = false; return; }
+    if (fsFallback){
+      /* the device back button consumed the entry pushed on entry:
+         leave the fallback frame to match the navigation */
+      fsFallback = false; fsHistArmed = false;
+      rootEl.classList.remove("m3-fs-fallback");
+      syncFsUI();
+    }
+  });
+  window.addEventListener("resize", function(){ if (fsOn()) kick(); });
+
   /* ---------- language ---------- */
   function applyLang(){
     document.querySelectorAll("#view-map3d [data-m3t], #m3-detail [data-m3t]").forEach(function(el){
@@ -2431,5 +2493,10 @@
     document.querySelectorAll("[data-m3-gl-fallback]").forEach(function(f){ f.style.display = "flex"; });
   }
   layoutFields();
+  /* open straight onto the map: build the walk scene up front so the
+     first thing seen in this tab is the 3D map itself, with no wall or
+     intro in between. walkFrame skips drawing while the view is still
+     hidden / zero-size, and the ticker keeps it live once active. */
+  setMode("walk");
   kick();
 })();

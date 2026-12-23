@@ -328,3 +328,47 @@
 @media (prefers-reduced-motion: reduce){
   #m3-detail .m3-detail-card{ animation-duration:.01s; }
 }
+
+/* ---------- fullscreen (2026-12-22) ----------
+   The map view fills the screen; the walk panel becomes a flex
+   column so the viewport takes every leftover pixel. Controls stay
+   in the normal flow (subbar above the viewport, info card inside
+   it), so nothing overlaps the card. The explanation paragraphs
+   under the viewport step aside while fullscreen. */
+#view-map3d.active:fullscreen,
+#view-map3d.active:-webkit-full-screen,
+#view-map3d.active.m3-fs-fallback{
+  background:#05080f; display:flex; flex-direction:column;
+  padding:10px 12px; box-sizing:border-box; overflow:hidden;
+}
+#view-map3d.active.m3-fs-fallback{
+  position:fixed; inset:0; z-index:1400; overflow:auto;
+}
+#view-map3d.active:fullscreen #m3-panel-walk:not([hidden]),
+#view-map3d.active:-webkit-full-screen #m3-panel-walk:not([hidden]),
+#view-map3d.active.m3-fs-fallback #m3-panel-walk:not([hidden]){
+  flex:1 1 auto; display:flex; flex-direction:column; min-height:0;
+}
+#view-map3d.active:fullscreen .m3-walk-viewport,
+#view-map3d.active:-webkit-full-screen .m3-walk-viewport,
+#view-map3d.active.m3-fs-fallback .m3-walk-viewport{
+  flex:1 1 auto; height:auto; min-height:0;
+}
+#view-map3d.active:fullscreen .m3-chart-hint,
+#view-map3d.active:fullscreen .m3-chart-basis,
+#view-map3d.active:-webkit-full-screen .m3-chart-hint,
+#view-map3d.active:-webkit-full-screen .m3-chart-basis,
+#view-map3d.active.m3-fs-fallback .m3-chart-hint,
+#view-map3d.active.m3-fs-fallback .m3-chart-basis{ display:none; }
+/* fullscreen refinements: the mode bar and trust slot step aside so
+   the map itself gets the room, and the walk hint moves to the top
+   of the viewport where it can never collide with the info card */
+#view-map3d.active:fullscreen .m3-modebar,
+#view-map3d.active:fullscreen .trustslot,
+#view-map3d.active:-webkit-full-screen .m3-modebar,
+#view-map3d.active:-webkit-full-screen .trustslot,
+#view-map3d.active.m3-fs-fallback .m3-modebar,
+#view-map3d.active.m3-fs-fallback .trustslot{ display:none; }
+#view-map3d.active:fullscreen .m3-walk-hint,
+#view-map3d.active:-webkit-full-screen .m3-walk-hint,
+#view-map3d.active.m3-fs-fallback .m3-walk-hint{ bottom:auto; top:12px; }
