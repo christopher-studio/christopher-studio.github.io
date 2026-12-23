@@ -133,6 +133,20 @@ table.langtab tr.cur th{color:var(--red)}
 #dualToast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:1500;
   background:var(--red);color:#fff;font:700 13.5px var(--sans);padding:11px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 
+/* long-press dual (app.js): the four press targets must never
+   start the native text selection / iOS callout — on touch
+   devices WebKit decides selectability from the styles in
+   effect when the touch starts, and without this the
+   selection loupe won the long-press and the language never
+   switched (real-device defect, 2026-12-23). Scoped to the
+   press targets only; all other text on the page keeps its
+   native selection. */
+.tile,.fcard,.relchip,.d-word{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+
 @media(max-width:560px){
   .wall{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:10px}
   .tile .tw{font-size:16px}
@@ -144,37 +158,3 @@ table.langtab tr.cur th{color:var(--red)}
   .fcard-in{transition:none}
   .tile{transition:none}
 }
-
-/* ---- Phase C: study features (known flags, progress, speak, quiz) ---- */
-.sec-prog{font:700 12px var(--sans);color:#2E7D6B;white-space:nowrap}
-.tile .tknown{font:700 11px var(--sans);color:#2E7D6B;letter-spacing:.04em}
-.d-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
-.toolbtn.small{padding:7px 14px;min-height:38px;font-size:13px}
-.toolbtn.primary{background:var(--ink);color:#F7F1E1;border-color:var(--ink)}
-.checklab{display:flex;flex-direction:row;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink);min-height:42px}
-.checklab input{width:19px;height:19px;accent-color:var(--ink)}
-.deck-actions{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 0 30px;margin-top:-14px}
-#quizView{max-width:1180px;margin:0 auto;padding:0 18px}
-.quiz-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:18px}
-.quiz-tools label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink2)}
-.quiz-tools select{min-height:42px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line2);background:var(--paper2);font-size:14.5px;font-weight:600;color:var(--ink)}
-.quiz-tools .checklab{flex-direction:row;letter-spacing:0}
-.quiz-empty{margin-top:22px;color:var(--red);font-weight:700;font-size:14.5px}
-.quiz-stage{margin-top:20px}
-.quiz-prog{display:flex;justify-content:space-between;font:700 13px var(--sans);color:var(--ink2);margin-bottom:10px}
-.quiz-card{background:var(--card);border:1.5px solid var(--line2);border-radius:20px;box-shadow:0 14px 34px rgba(62,48,16,.18);
-  padding:30px 26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
-.quiz-word{font-family:var(--serif);font-size:clamp(26px,6vw,40px);font-weight:700;line-height:1.25;word-break:break-word}
-.quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.qchoice{border:1.5px solid var(--line2);background:var(--paper2);color:var(--ink);border-radius:14px;padding:16px 14px;
-  font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.3;min-height:56px;word-break:break-word;text-align:center}
-.qchoice.good{background:#DDEBD3;border-color:#2E7D6B;color:#1E5631}
-.qchoice.bad{background:#F3D9D2;border-color:var(--red);color:var(--red)}
-.qchoice:disabled{opacity:.85}
-.quiz-feedback{margin-top:14px;font:700 15px var(--sans);color:var(--ink)}
-#quizNext{margin-top:12px}
-.quiz-result{margin-top:24px;text-align:center}
-.quiz-score{font-family:var(--serif);font-size:30px;font-weight:700;margin-bottom:14px}
-.quiz-perfect{font-weight:700;color:#2E7D6B}
-#quizAgain{margin-top:16px}
-@media (max-width:560px){ .quiz-choices{grid-template-columns:1fr} }
