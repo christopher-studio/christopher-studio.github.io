@@ -410,10 +410,20 @@ table.ptable{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13
 .sendbox .studio-rpt-wrap{margin-top:13px}
 
 </style>
+<style>
+header.mast.pre .intro,header.mast.pre .countline,header.mast.pre .guide{display:none}
+header.mast .sub{cursor:pointer}
+header.mast .sub::after{content:"\25BE";display:inline-block;margin-left:10px;transition:transform .2s}
+header.mast.pre .sub::after{transform:rotate(-90deg)}
+#entrance:not(.open) .entgrid{display:none}
+#entrance .ent-head{cursor:pointer}
+#entrance .ent-head::after{content:"\25BE";display:inline-block;margin-left:10px;transition:transform .2s}
+#entrance:not(.open) .ent-head::after{transform:rotate(-90deg)}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="mast">
+  <header class="mast pre">
     <div class="kick">STUDIO 0 — FREE ATLAS</div>
     <h1 data-i18n="atlasName" data-i18n-full>無料図鑑</h1>
     <p class="sub" data-i18n="subtitle" data-i18n-full>無料の正体は、値段が通貨じゃないだけ。</p>
@@ -3163,5 +3173,6 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   setInterval(upd, 2000);
 })();
 </script>
+<script>(function(){var sub=document.querySelector("header.mast .sub");if(sub){sub.setAttribute("role","button");sub.setAttribute("tabindex","0");sub.setAttribute("aria-expanded","false");var tg=function(){var m=document.querySelector("header.mast");var f=m.classList.toggle("pre");sub.setAttribute("aria-expanded",String(!f));};sub.addEventListener("click",tg);sub.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg();}});}document.addEventListener("click",function(e){var h=e.target.closest?e.target.closest("#entrance .ent-head"):null;if(h)document.getElementById("entrance").classList.toggle("open");});})();</script>
 </body>
 </html>
