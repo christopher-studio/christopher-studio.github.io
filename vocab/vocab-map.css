@@ -3,6 +3,18 @@
   font-family:inherit;-webkit-user-select:none;user-select:none}
 #mapView[hidden]{display:none}
 #mapView:fullscreen{width:100%;height:100%}
+#mapView:-webkit-full-screen{width:100%;height:100%}
+/* Pseudo-fullscreen fallback (2026-12-23): environments with no element
+   fullscreen (iPhone Safari / in-app WebViews). The map is already a
+   fixed inset-0 overlay; the fallback pins it to the visible viewport
+   (100dvh, with vocab-map.js also setting explicit visualViewport
+   pixels inline) so no control can slide under the browser chrome or
+   off the bottom. z-index deliberately stays at the base 1000: the
+   fixed STUDIO pill (#studioBtn, z-index 900 in style.css) stays
+   covered by the map, and #modalWrap (z-index 1200), lent into the map
+   root while fullscreen is on, paints above the canvas. Layout,
+   colours and control positions are unchanged. */
+#mapView.vm-fs-fallback{position:fixed;inset:0;width:100vw;height:100dvh;z-index:1000}
 .vm-stage{position:absolute;inset:0}
 .vm-stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .vm-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;
