@@ -56,14 +56,16 @@
   };
   function bootEnt() {
     var chain = document.getElementById("ckchain");
-    if (!chain || document.querySelector(".nc2-ent")) return;
+    var anchor = chain || document.getElementById("cksearch");
+    if (!anchor || document.querySelector(".nc2-ent")) return;
     var a = document.createElement("a");
     a.className = "nc2-ent"; a.href = "./craft.html";
     var l = lang();
     a.textContent = ENT.t[l] || ENT.t.en;
     var sm = document.createElement("small"); sm.textContent = ENT.s[l] || ENT.s.en;
     a.appendChild(sm);
-    chain.parentNode.insertBefore(a, chain.nextSibling);
+    if (chain) anchor.parentNode.insertBefore(a, chain.nextSibling);
+    else anchor.parentNode.insertBefore(a, anchor);
   }
 
   function boot() { bootGlide(); bootEnt(); }
