@@ -76,8 +76,12 @@
   function openTopic(i) { var bv = BV(); if (!bv) return; try { bv.selectNode(i); bv.openFull(); } catch (e) {} }
 
   var CSS = [
-    /* B-01: stage occupancy floor + label minimum size (normal view) */
-    ".bv-stagewrap{min-height:min(58vh,560px)}",
+    /* B-01: label minimum size (normal view). The stage occupancy
+       floor (min-height:min(58vh,560px)) was REMOVED 2026-12-23:
+       it forced the stage ~374px past the height the region layout
+       actually had, so the stage painted over the credit line and
+       the page-end blocks below it. The stage now takes exactly
+       the main region the layout gives it — no more, no less. */
     ".bv-glabel{font-size:11px!important}",
     /* question card (B-02) + serial strip (B-06) */
     ".br-qcard{flex:0 0 auto;margin:2px 12px 8px;padding:11px 14px 12px;border:1px solid #3a2c14;border-radius:14px;background:linear-gradient(180deg,rgba(46,36,16,.92),rgba(24,19,10,.92));color:#f2e7cd}",
