@@ -1,0 +1,54 @@
+/* A-1 walk-in entrance for ANIME — styles.
+   Room identity: cel texture x late-night neon on the room's own tokens.
+   Text over the moving picture always sits on a panel or gradient
+   (walk-in UX pattern: legibility at every stop). */
+.walk{position:relative;height:640vh;background:var(--bg)}
+.walk-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.walk-media{position:absolute;inset:0;background:#0B0E1F}
+.walk-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.walk-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.walk-shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(11,14,31,.42) 0%,rgba(11,14,31,0) 22%),
+  linear-gradient(0deg,rgba(11,14,31,.66) 0%,rgba(11,14,31,0) 34%)}
+.walk [data-stop]{position:absolute;opacity:0;visibility:hidden;will-change:opacity,transform}
+
+/* door stop (carries the A-4 art) */
+.walk-door{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 18px 90px}
+.walk-door-art{width:min(880px,92vw)}
+.walk-door-art svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.walk-door-title{margin-top:22px;font-size:clamp(26px,4.6vw,44px);font-weight:800;letter-spacing:.14em;color:var(--paper)}
+.walk-door-read{margin-top:8px;font-size:13px;letter-spacing:.34em;color:var(--cyan);font-weight:700}
+.walk-door-gloss{margin-top:6px;font-size:13.5px;color:var(--ink)}
+.walk-door-sig{margin-top:14px;font-size:15px;color:var(--amb)}
+.walk-scroll-hint{margin-top:26px;font-size:12.5px;color:var(--mut);letter-spacing:.18em;animation:walkHint 2.6s ease-in-out infinite}
+@keyframes walkHint{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* era caption stops — panel first, always readable over the film */
+.walk-cap{left:max(18px,4vw);bottom:72px;max-width:min(520px,86vw)}
+.walk-cap-in{background:rgba(13,16,33,.78);border:1px solid rgba(55,224,200,.35);border-radius:16px;padding:16px 18px;backdrop-filter:blur(8px)}
+.walk-era{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--cyan)}
+.walk-work{margin-top:5px;font-size:clamp(19px,3vw,26px);font-weight:800;color:var(--paper);line-height:1.3}
+.walk-air{margin-top:7px;font-size:13.5px;line-height:1.65;color:var(--ink)}
+
+/* finale stop — the walk ends at a real action */
+.walk-finale{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 18px 90px}
+.walk-finale p{font-size:clamp(18px,3vw,26px);font-weight:700;color:var(--paper);background:rgba(13,16,33,.72);border:1px solid var(--line);border-radius:16px;padding:16px 22px;backdrop-filter:blur(8px)}
+.walk-cta{margin-top:18px;background:var(--cyan);color:#06231E;font-weight:800;font-size:16px;padding:13px 30px;border-radius:99px;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(55,224,200,.35)}
+.walk-cta:active{transform:scale(.97)}
+
+/* HUD — same clock drives bar and dots */
+.walk-hud{position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none}
+.walk-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(237,235,244,.14)}
+.walk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--mag),var(--amb))}
+.walk-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:8px}
+.walk-dots i{width:7px;height:7px;border-radius:50%;background:rgba(237,235,244,.3);transition:background .3s,transform .3s}
+.walk-dots i.on{background:var(--cyan);transform:scale(1.35)}
+.walk-skip{position:absolute;right:14px;bottom:10px;pointer-events:auto;background:rgba(13,16,33,.72);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-size:12.5px;cursor:pointer;backdrop-filter:blur(6px)}
+
+/* reduced motion: the entrance becomes a static, stacked gallery */
+.walk.walk-static{height:auto}
+.walk.walk-static .walk-pin{position:static;height:auto;overflow:visible;padding:26px 0 8px}
+.walk.walk-static .walk-media,.walk.walk-static .walk-hud{display:none}
+.walk.walk-static [data-stop]{position:static;opacity:1!important;visibility:visible!important;transform:none!important;margin:0 auto 18px}
+.walk.walk-static .walk-cap{left:auto;bottom:auto}
+@media (prefers-reduced-motion: reduce){.walk-scroll-hint{animation:none}}
