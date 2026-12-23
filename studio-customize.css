@@ -1,0 +1,161 @@
+/* ============================================================
+   STUDIO CUSTOMIZE — personal-settings layer for the portal.
+   Scope discipline: this file styles ONLY the customize UI
+   (settings section, edit-mode chrome) and the page-level
+   backdrop/ambience hooks. It never restyles the room cards
+   themselves: card size, the 2-column grid and every settled
+   card element stay exactly as the portal ships them.
+   All selectors are .scz- prefixed to avoid collisions.
+   ============================================================ */
+
+/* ---------- theme hooks (page backdrop only) ---------- */
+html[data-scz-bd="deep"] body{ background-color:#050506; }
+
+/* ---------- edit mode: jiggle + chrome ---------- */
+@keyframes scz-jiggle{
+  0%{ transform:rotate(-.55deg); }
+  100%{ transform:rotate(.55deg); }
+}
+body.scz-editing .doors .card{
+  animation:scz-jiggle .16s ease-in-out infinite alternate;
+  cursor:grab;
+  -webkit-user-select:none; user-select:none;
+  -webkit-user-drag:none;
+  -webkit-touch-callout:none;
+}
+body.scz-editing .doors .card *{ -webkit-user-drag:none; }
+body.scz-editing .doors .card:nth-child(2n){ animation-delay:-.08s; }
+body.scz-editing .doors .card:nth-child(3n){ animation-delay:-.04s; }
+body.scz-editing .doors .card.scz-dragging{
+  animation:none;
+  cursor:grabbing;
+  z-index:40;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+body.scz-editing .doors .card.scz-flip{
+  transition:transform .22s cubic-bezier(.3,1.2,.4,1);
+}
+
+/* per-card badges in edit mode (inside the card, iPhone-style) */
+.scz-badge{
+  position:absolute; z-index:50;
+  display:none;
+  align-items:center; justify-content:center;
+  border:2px solid rgba(237,232,220,.9);
+  background:#1C1D23; color:#EDE8DC;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  cursor:pointer; padding:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.45);
+}
+body.scz-editing .scz-badge{ display:inline-flex; }
+.scz-badge-hide{
+  top:-11px; left:-11px;
+  width:30px; height:30px; border-radius:50%;
+  font-size:17px; line-height:1; font-weight:700;
+  background:#FF3B30; border-color:#EDE8DC; color:#fff;
+}
+.scz-badge-pin{
+  top:-11px; right:-11px;
+  min-width:30px; height:30px; border-radius:15px;
+  font-size:10px; font-weight:700; letter-spacing:.08em;
+  padding:0 9px;
+}
+.scz-badge-pin[aria-pressed="true"]{
+  background:#FFB340; color:#131418; border-color:#EDE8DC;
+}
+
+/* edit-mode bar (in-flow, sits above the doors grid) */
+.scz-editbar{
+  display:none;
+  align-items:center; justify-content:space-between; gap:12px;
+  margin:0 0 14px; padding:10px 14px;
+  background:#1C1D23; border:1.5px solid #33353D; border-radius:14px;
+  color:#EDE8DC;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  font-size:12.5px; letter-spacing:.06em;
+}
+body.scz-editing .scz-editbar{ display:flex; }
+.scz-editbar .scz-done{
+  background:#EDE8DC; color:#131418; border:0; border-radius:999px;
+  font:inherit; font-weight:700; padding:8px 18px; cursor:pointer;
+  white-space:nowrap;
+}
+
+/* ---------- settings section (in-flow, page end) ---------- */
+.scz-settings{
+  margin:34px auto 8px; max-width:1060px;
+  padding:22px 20px 18px;
+  background:#131418; border:1.5px solid #33353D; border-radius:22px;
+  color:#EDE8DC;
+  font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+}
+.scz-settings *{ box-sizing:border-box; }
+.scz-kick{
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  font-size:10.5px; font-weight:700; letter-spacing:.3em; color:#FFB340;
+}
+.scz-title{
+  font-family:"Bricolage Grotesque","Avenir Next",sans-serif;
+  font-size:clamp(22px,3.4vw,32px); font-weight:800; line-height:1.1;
+  margin:6px 0 4px;
+}
+.scz-intro{ color:#A79F8E; font-size:13.5px; line-height:1.55; margin:0 0 16px; }
+.scz-group{
+  border-top:1px solid #26272E; padding:14px 0 4px; margin-top:6px;
+}
+.scz-group > h3{
+  font-size:12px; letter-spacing:.22em; margin:0 0 10px; color:#EDE8DC;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-weight:700;
+}
+.scz-row{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;
+  padding:6px 0;
+}
+.scz-row label{ font-size:13.5px; color:#A79F8E; min-width:92px; }
+.scz-seg{ display:inline-flex; flex-wrap:wrap; gap:0; border:1.5px solid #33353D; border-radius:999px; overflow:hidden; }
+.scz-seg button{
+  background:transparent; border:0; border-right:1.5px solid #33353D;
+  color:#EDE8DC; font:inherit; font-size:13px; padding:8px 14px; cursor:pointer;
+  white-space:nowrap;
+}
+.scz-seg button:last-child{ border-right:0; }
+.scz-seg button[aria-pressed="true"]{ background:#EDE8DC; color:#131418; font-weight:700; }
+.scz-settings select{
+  background:#0B0C0E; color:#EDE8DC; border:1.5px solid #33353D;
+  border-radius:10px; font:inherit; font-size:13.5px; padding:8px 10px;
+  max-width:100%;
+}
+.scz-settings input[type="range"]{ accent-color:#FFB340; width:170px; }
+.scz-btn{
+  background:#EDE8DC; color:#131418; border:0; border-radius:999px;
+  font:inherit; font-size:13.5px; font-weight:700; padding:10px 20px; cursor:pointer;
+}
+.scz-btn.ghost{ background:transparent; color:#EDE8DC; border:1.5px solid #33353D; font-weight:600; }
+.scz-btn.danger{ background:transparent; color:#FF8A80; border:1.5px solid #5A2B28; font-weight:600; }
+.scz-hidden-list{ display:flex; flex-wrap:wrap; gap:8px; }
+.scz-chip{
+  display:inline-flex; align-items:center; gap:8px;
+  border:1.5px solid #33353D; border-radius:999px; padding:6px 8px 6px 14px;
+  font-size:13px;
+}
+.scz-chip button{
+  background:#EDE8DC; color:#131418; border:0; border-radius:999px;
+  font:inherit; font-size:12px; font-weight:700; padding:4px 10px; cursor:pointer;
+}
+.scz-none{ color:#A79F8E; font-size:13px; }
+.scz-settings textarea{
+  width:100%; min-height:64px; resize:vertical;
+  background:#0B0C0E; color:#EDE8DC; border:1.5px solid #33353D; border-radius:12px;
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-size:11.5px;
+  padding:10px; word-break:break-all;
+}
+.scz-note{ color:#A79F8E; font-size:12px; line-height:1.5; margin-top:8px; }
+.scz-msg{ color:#FFB340; font-size:12.5px; min-height:1em; }
+
+/* long rows must wrap, never clip (390px check in verify) */
+@media (max-width:560px){
+  .scz-settings{ padding:18px 14px 14px; border-radius:18px; }
+  .scz-row label{ min-width:0; width:100%; }
+  .scz-seg{ max-width:100%; }
+  .scz-seg button{ padding:8px 11px; font-size:12.5px; }
+}

@@ -1,0 +1,35 @@
+/* ============================================================
+   STUDIO DUAL — press-and-hold language peek (method B).
+   Scope discipline: this file styles ONLY the dual layer's
+   own press feedback. It never restyles any room content:
+   the two classes below exist only while a finger/mouse is
+   physically held down, and only in dual mode.
+   ============================================================ */
+
+/* while a dual press is live on an element: no iOS callout,
+   no text selection, no link drag — the gesture is a peek */
+.scz-dual-press{
+  -webkit-touch-callout:none !important;
+  -webkit-user-select:none !important;
+  user-select:none !important;
+  -webkit-user-drag:none;
+}
+
+/* while the block is showing the learning language: a faint
+   warm tint is the only visual change, so the reader can tell
+   at a glance that the text is switched, and it disappears
+   the moment the press ends */
+.scz-dual-show{
+  background-color:rgba(255,179,64,.12);
+  border-radius:6px;
+  box-shadow:0 0 0 3px rgba(255,179,64,.12);
+  transition:background-color .15s ease, box-shadow .15s ease;
+}
+
+/* dual mode on: long-press is a reading gesture across the
+   page, so the callout is pre-suppressed on the plain text
+   elements the core can actually swap (form controls and
+   images keep their native behaviour) */
+html.scz-dual-on :is(h1,h2,h3,h4,h5,h6,p,li,figcaption,blockquote,td,th){
+  -webkit-touch-callout:none;
+}
