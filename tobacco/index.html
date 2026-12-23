@@ -220,6 +220,28 @@ body::after{content:"";position:fixed;inset:-22% -12%;z-index:0;pointer-events:n
 .frow.open .fchev{transform:rotate(225deg)}
 .flabel{font:600 10.5px/1 var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase;min-width:64px}
 .resultline{font:500 11.5px/1 var(--mono);letter-spacing:.1em;color:var(--dim);margin:2px 0 12px}
+/* ---------- preface fold (2026-12-23): mast + tonight's case start folded, bars stay in place ---------- */
+.mastbar{display:flex;align-items:center;gap:12px;width:100%;appearance:none;background:none;border:none;
+  border-bottom:1px solid rgba(180,214,88,.22);padding:2px 0 12px;cursor:pointer;color:var(--bone);text-align:left;font:inherit}
+.mastbar:active{transform:scale(.995)}
+.mastbar .mb-word{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.06em;line-height:1;flex:none}
+.mastbar .mb-word em{font-style:normal;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mastbar .mb-sub{font-size:12.5px;color:var(--mut);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mast.open .mastbar{margin-bottom:16px}
+.mast.open .mastbar .fchev{transform:rotate(225deg)}
+.mast-body[hidden]{display:none}
+.vitbar{display:flex;align-items:center;gap:12px;width:100%;appearance:none;cursor:pointer;text-align:left;font:inherit;
+  color:var(--bone);border-radius:14px;padding:13px 16px;margin-bottom:20px;
+  background:linear-gradient(165deg,#232c0c 0%,#151b04 60%,#101403 100%);
+  border:1px solid rgba(180,214,88,.30);box-shadow:inset 0 1px 0 rgba(245,250,230,.06),0 10px 22px rgba(0,0,0,.35)}
+.vitbar:active{transform:scale(.995)}
+.vitbar.open{margin-bottom:10px}
+.vitbar .vb-kick{font:600 11px/1 var(--mono);letter-spacing:.3em;color:var(--brass);text-transform:uppercase;flex:none}
+.vitbar .vb-date{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--dim);flex:none}
+.vitbar .vb-name{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vitbar.open .fchev{transform:rotate(225deg)}
+.vitbar[hidden]{display:none}
+#vitrine[hidden]{display:none}
 /* ---------- the vitrine: tonight's case, one pack under one light ---------- */
 .vitrine{border-radius:18px;padding:18px;margin-bottom:20px;position:relative;overflow:hidden;
   background:linear-gradient(165deg,#27300e 0%,#171e05 58%,#111503 100%);
@@ -511,7 +533,9 @@ details.fold .fin p+p{margin-top:9px}
 </head>
 <body>
 <div class="wrap">
-  <header class="mast">
+  <header class="mast" id="mast">
+    <button class="mastbar" id="mastBar" type="button" aria-expanded="false" aria-controls="mastBody"><span class="mb-word">TOB<em>A</em>CCO</span><span class="mb-sub" data-k="subtitle">世界のタバコ図鑑</span><span class="fchev" aria-hidden="true"></span></button>
+    <div class="mast-body" id="mastBody" hidden>
     <div class="kick" data-k="kick">Studio T — The Tobacco Atlas</div>
     <h1>TOB<em>A</em>CCO</h1>
     <div class="rule" aria-hidden="true"></div>
@@ -528,6 +552,7 @@ details.fold .fin p+p{margin-top:9px}
       <span class="pn" id="progN"></span>
       <div class="pbar"><i id="progFill"></i></div>
     </div>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -539,7 +564,8 @@ details.fold .fin p+p{margin-top:9px}
   </nav>
 
   <section id="view-wall" class="view on">
-    <div class="vitrine" id="vitrine"></div>
+    <button class="vitbar" id="vitBar" type="button" aria-expanded="false" aria-controls="vitrine"><span class="vb-kick" data-k="ux_vitrine_kick">今夜の一箱</span><span class="vb-date" id="vitDate"></span><span class="vb-name" id="vitName"></span><span class="fchev" aria-hidden="true"></span></button>
+    <div class="vitrine" id="vitrine" hidden></div>
     <div id="featCard"></div>
     <div class="filters">
       <div class="searchrow">
@@ -2323,6 +2349,43 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+<script>
+/* PREFACE-FOLD (2026-12-23, Ryuichi order): the masthead preface and tonight's
+   vitrine start folded behind slim bars that stay in their original places.
+   Order and initial scroll position are untouched; one short scroll reaches
+   the package wall. Content, data and features are unchanged. */
+(function(){
+  var mast=document.getElementById("mast"),mbar=document.getElementById("mastBar"),mbody=document.getElementById("mastBody");
+  if(mbar&&mbody){
+    mbar.addEventListener("click",function(){
+      var open=mbody.hidden;
+      mbody.hidden=!open;
+      mbar.setAttribute("aria-expanded",open?"true":"false");
+      if(mast)mast.classList.toggle("open",open);
+    });
+  }
+  var vbar=document.getElementById("vitBar"),vit=document.getElementById("vitrine");
+  if(vbar&&vit){
+    var d=new Date(),pad=function(n){return String(n).padStart(2,"0");};
+    var vd=document.getElementById("vitDate");
+    if(vd)vd.textContent=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+    var vn=document.getElementById("vitName");
+    function syncName(){
+      var n=vit.querySelector(".vit-name");
+      if(vn)vn.textContent=n?n.textContent:"";
+      if(!vit.innerHTML)vbar.hidden=true;
+    }
+    syncName();
+    if(window.MutationObserver)new MutationObserver(syncName).observe(vit,{childList:true,subtree:true});
+    vbar.addEventListener("click",function(){
+      var open=vit.hidden;
+      if(open)vit.removeAttribute("hidden");else vit.setAttribute("hidden","");
+      vbar.setAttribute("aria-expanded",open?"true":"false");
+      vbar.classList.toggle("open",open);
+    });
+  }
+})();
+</script>
 <!-- PTR-SNIPPET v1.3 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. v1.3 (2026-12-19, panel-close fix): touches starting inside an open overlay panel (#studio-acct-panel, #bgmPanel, #studio-lang-menu) are hard-excluded too, zones included — a pull that begins inside a panel must never reload the page and destroy what is being typed in it. -->
 <style>
 #ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
