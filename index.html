@@ -1935,6 +1935,136 @@ body.sq .tile-sub{height:32px}
 </style>
   <link rel="stylesheet" href="studio-customize.css">
   <link rel="stylesheet" href="studio-dual.css">
+<style id="portal-cards-luxe">
+/* ===== portal cards LUXE 2026-12-23 (additive redesign layer) =====
+   Richer card surfaces + motion, added on top of the settled portal.
+   Nothing here touches: layout, grid, card size, letterforms, text
+   opacity/contrast, or any functional layer (PTR / customize / dual /
+   offline gauge). Animations are transform/opacity only.
+   Legibility guard (user, 2026-12-23): title art must stay readable
+   as alphabet — no filter, blur, opacity or transform animation is
+   ever applied to logo letterforms; the sheen crosses the stage and
+   waits off-stage, never resting over the letters. */
+
+/* per-room accent (aura, sheen tint, glow) */
+#cardInA{--lux:#FF3B30}   /* ARCADE  */
+#cardInC{--lux:#C8A24A}   /* BRAIN   */
+#cardInT{--lux:#D9A441}   /* COCKTAILS */
+#cardInF{--lux:#E8C476}   /* FILM    */
+#cardInE{--lux:#E8A33D}   /* HANDS   */
+#cardInM{--lux:#3BB3C7}   /* MEDICINE */
+#cardInP{--lux:#E0A458}   /* PHOTOS  */
+#cardInR{--lux:#2E5FA3}   /* PAPERS  */
+#cardInTB{--lux:#C8A24A}  /* TOBACCO */
+#cardIn0{--lux:#E5566E}   /* FREE ATLAS */
+#cardInSD{--lux:#C98A4B}  /* SOUND   */
+#cardInMN{--lux:#A98534}  /* MANNER  */
+#cardInAN{--lux:#FF7A9E}  /* ANIME   */
+#cardInU{--lux:#7FD4FF}   /* COSMOS  */
+#cardInV{--lux:#D84A35}   /* VOCAB   */
+#cardInW{--lux:#D9A441}   /* ART     */
+
+/* --- layer 1: accent halo breathing outside the card edge ----------
+   A blurred accent bloom behind the plates. Opacity-only animation,
+   compositor-cheap. Sits behind the card (z -1), never over text. */
+.doors a.card::before{
+  content:"";position:absolute;inset:-9px;z-index:-1;border-radius:inherit;
+  background:radial-gradient(62% 58% at 50% 42%, var(--lux,#C8A24A) 0%, transparent 70%);
+  filter:blur(15px);opacity:0;pointer-events:none;
+  transition:opacity .5s ease;
+}
+.doors a.card.inview-lux::before{opacity:.30;animation:luxBreath 8.5s ease-in-out infinite alternate}
+.doors a.card:hover::before,.doors a.card:focus-visible::before{opacity:.5;animation:none}
+@keyframes luxBreath{from{opacity:.20}to{opacity:.38}}
+
+/* --- card face: a still inset accent line + deepened seat ---------- */
+.doors a.card .card-in{
+  box-shadow:0 20px 38px rgba(11,12,14,.55),
+             inset 0 1px 0 color-mix(in srgb, var(--lux,#C8A24A) 34%, transparent),
+             inset 0 0 34px color-mix(in srgb, var(--lux,#C8A24A) 7%, transparent);
+}
+.doors a.card:hover .card-in,.doors a.card:focus-visible .card-in{
+  box-shadow:0 28px 48px rgba(11,12,14,.65),
+             inset 0 1px 0 color-mix(in srgb, var(--lux,#C8A24A) 55%, transparent),
+             inset 0 0 44px color-mix(in srgb, var(--lux,#C8A24A) 12%, transparent);
+}
+.doors a.card:active .card-in{
+  box-shadow:0 12px 24px rgba(11,12,14,.55),
+             inset 0 1px 0 color-mix(in srgb, var(--lux,#C8A24A) 70%, transparent),
+             inset 0 0 52px color-mix(in srgb, var(--lux,#C8A24A) 17%, transparent);
+}
+
+/* --- layer 2: glass sheen crossing the logo stage -------------------
+   One pass every ~8s, staggered per card by its entrance delay var.
+   The band waits off-stage (translateX(170%)) so letters are never
+   covered at rest. transform/opacity only. */
+.doors a.card .logo-stage::after{
+  content:"";position:absolute;top:-12%;bottom:-12%;left:0;width:42%;z-index:2;
+  background:linear-gradient(100deg, transparent 0%,
+    color-mix(in srgb, var(--lux,#fff) 16%, transparent) 38%,
+    rgba(255,255,255,.20) 50%,
+    color-mix(in srgb, var(--lux,#fff) 16%, transparent) 62%,
+    transparent 100%);
+  transform:translateX(-190%) skewX(-14deg);pointer-events:none;
+}
+.doors a.card.inview-lux .logo-stage::after{
+  animation:luxSheen 8.4s ease-in-out infinite;
+  animation-delay:calc(var(--d,0s) + 1.2s);
+}
+@keyframes luxSheen{
+  0%,58%{transform:translateX(-190%) skewX(-14deg)}
+  78%,100%{transform:translateX(430%) skewX(-14deg)}
+}
+
+/* --- layer 3: pointer parallax (JS drives the vars; fine pointers
+   only, and never while the customize editor is open) --------------- */
+.doors a.card.lux-tilt{
+  transform:perspective(900px) rotateX(var(--lrx,0deg)) rotateY(var(--lry,0deg));
+  will-change:transform;
+}
+.doors a.card .logo-box{transform:translate3d(var(--lpx,0px),var(--lpy,0px),0)}
+
+/* --- layer 4: entrance finish (runs once when the card scrolls in) --
+   Enter-arrow SVG path draws itself; corner screws pop in with a
+   stagger; a light runs once along the room plate's top edge. */
+.doors a.card .tile-go .arr{
+  stroke-dasharray:42;stroke-dashoffset:0;
+}
+.doors a.card.lux-in .tile-go .arr{
+  animation:luxDraw .7s .15s ease-out both;
+}
+@keyframes luxDraw{from{stroke-dashoffset:42}to{stroke-dashoffset:0}}
+.doors a.card.lux-in .screw{animation:luxScrew .45s cubic-bezier(.2,2.2,.4,1) both}
+.doors a.card.lux-in .screw.tr{animation-delay:.06s}
+.doors a.card.lux-in .screw.bl{animation-delay:.12s}
+.doors a.card.lux-in .screw.br{animation-delay:.18s}
+@keyframes luxScrew{0%{scale:.4}100%{scale:1}}
+.doors a.card .roomplate::after{
+  content:"";position:absolute;left:10px;right:10px;top:-2px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg, transparent, var(--lux,#C8A24A), transparent);
+  opacity:0;pointer-events:none;
+}
+.doors a.card.lux-in .roomplate::after{animation:luxPlate 1.1s .1s ease-out both}
+@keyframes luxPlate{0%{opacity:0;transform:scaleX(.2)}35%{opacity:.95}100%{opacity:.55;transform:scaleX(1)}}
+.doors a.card .roomplate::after{opacity:.55}  /* the line rests, lit, after the run */
+
+/* light-ground doors (HANDS / PAPERS / MANNER): halo reads as a warm
+   shadow-bloom there, so it is kept fainter */
+.doors a.card:has(#cardInE).inview-lux::before,
+.doors a.card:has(#cardInR).inview-lux::before,
+.doors a.card:has(#cardInMN).inview-lux::before{opacity:.16;animation-name:luxBreathLite}
+@keyframes luxBreathLite{from{opacity:.10}to{opacity:.20}}
+
+@media (prefers-reduced-motion: reduce){
+  .doors a.card.inview-lux::before{animation:none;opacity:.22}
+  .doors a.card.inview-lux .logo-stage::after{animation:none;transform:translateX(430%) skewX(-14deg)}
+  .doors a.card.lux-in .tile-go .arr,
+  .doors a.card.lux-in .screw,
+  .doors a.card.lux-in .roomplate::after{animation:none}
+  .doors a.card .roomplate::after{opacity:.55}
+}
+
+</style>
 </head>
 <body class="sq">
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
@@ -9626,5 +9756,77 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script src="icon-picker.js" data-room="portal" data-name="STUDIO" defer></script>
   <script src="studio-customize.js" defer></script>
   <script src="studio-dual.js" defer></script>
+<script id="portal-cards-luxe-js">
+/* ===== portal cards LUXE motion 2026-12-23 (additive) =====
+   Two jobs, both passive and cheap:
+   1) IntersectionObserver adds .inview-lux / .lux-in to each door card
+      (drives the CSS halo, sheen and one-shot entrance finish).
+   2) Fine-pointer parallax: a card leans toward the pointer (max
+      3.2deg) while its logo face drifts the other way (max 3px);
+      on leave, a damped spring settles it back. No pointer capture,
+      no preventDefault — taps, drags and the customize editor are
+      untouched, and the whole thing switches off while
+      body.scz-editing is open or reduced motion is requested. */
+(function(){
+  "use strict";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".doors a.card"));
+  if(!cards.length) return;
+
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("inview-lux","lux-in");
+        }else{
+          en.target.classList.remove("inview-lux");
+        }
+      });
+    },{rootMargin:"80px 0px"});
+    cards.forEach(function(c){ io.observe(c); });
+  }else{
+    cards.forEach(function(c){ c.classList.add("inview-lux","lux-in"); });
+  }
+
+  var fine = window.matchMedia && window.matchMedia("(pointer:fine)").matches;
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || calm) return;
+
+  cards.forEach(function(card){
+    var raf = 0, tx = 0, ty = 0, px = 0, py = 0, vx = 0, vy = 0, live = false;
+    function frame(){
+      /* damped spring toward (tx,ty); settles, then sleeps */
+      vx += (tx - px) * 0.16; vy += (ty - py) * 0.16;
+      vx *= 0.72; vy *= 0.72;
+      px += vx; py += vy;
+      card.style.setProperty("--lry", (px * 3.2).toFixed(3) + "deg");
+      card.style.setProperty("--lrx", (-py * 3.2).toFixed(3) + "deg");
+      card.style.setProperty("--lpx", (-px * 3).toFixed(2) + "px");
+      card.style.setProperty("--lpy", (-py * 3).toFixed(2) + "px");
+      if(Math.abs(vx) > 0.0004 || Math.abs(vy) > 0.0004 || Math.abs(tx - px) > 0.0004 || Math.abs(ty - py) > 0.0004){
+        raf = requestAnimationFrame(frame);
+      }else{
+        raf = 0; live = false;
+        if(tx === 0 && ty === 0) card.classList.remove("lux-tilt");
+      }
+    }
+    function kick(){
+      if(!raf){ live = true; raf = requestAnimationFrame(frame); }
+    }
+    card.addEventListener("pointermove", function(e){
+      if(document.body.classList.contains("scz-editing")) return;
+      if(e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      var r = card.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      card.classList.add("lux-tilt");
+      kick();
+    }, {passive:true});
+    card.addEventListener("pointerleave", function(){
+      tx = 0; ty = 0; kick();
+    }, {passive:true});
+  });
+})();
+
+</script>
 </body>
 </html>
