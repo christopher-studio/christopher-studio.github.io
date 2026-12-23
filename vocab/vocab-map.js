@@ -357,12 +357,22 @@ function applyCamera(){
 }
 function resize(){
   if (!renderer) return;
+  if (fsFallback) fitFallbackFrame();
   var w = root.clientWidth || window.innerWidth, h = root.clientHeight || window.innerHeight;
   renderer.setSize(w, h);
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
-window.addEventListener('resize', resize);
-document.addEventListener('fullscreenchange', function(){ setTimeout(resize, 60); });
+/* Refit on every geometry signal (2026-12-23): window resize alone misses
+   device rotation in some WebViews and the mobile browser chrome
+   show/hide cycle, so orientationchange and visualViewport resize feed
+   the same refit. The 3D canvas, the HUD (inset-anchored CSS) and the
+   fallback frame all follow the real visible size. */
+function refitSoon(){ resize(); setTimeout(resize, 60); setTimeout(resize, 300); }
+window.addEventListener('resize', refitSoon);
+window.addEventListener('orientationchange', refitSoon);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', refitSoon);
+document.addEventListener('fullscreenchange', refitSoon);
+document.addEventListener('webkitfullscreenchange', refitSoon);
 
 /* Detail modal reparenting (fullscreen fix, same pattern as MEDICINE):
    #modalWrap is a sibling of #mapView in the page DOM, and app.js opens it
@@ -376,9 +386,35 @@ document.addEventListener('fullscreenchange', function(){ setTimeout(resize, 60)
    Normal (non-fullscreen) DOM and behaviour are untouched. */
 var modalWrapEl = document.getElementById('modalWrap');
 var modalHome = null;   /* {parent, next} captured just before the first move */
+
+/* Fullscreen, two paths (2026-12-23, same pattern as MEDICINE):
+   1. native Fullscreen API (requestFullscreen / webkitRequestFullscreen);
+   2. pseudo-fullscreen fallback for environments with no element
+      fullscreen (iPhone Safari / in-app WebViews): the map is already a
+      fixed inset-0 overlay, so the fallback pins it to the *visible*
+      viewport (visualViewport / dvh sizing in vocab-map.css +
+      fitFallbackFrame below), marks it .vm-fs-fallback, and arms a
+      history entry so the device back button leaves it like native
+      fullscreen. The z-index stays 1000 on purpose: the fixed STUDIO
+      pill (#studioBtn, z-index 900) stays covered by the map on both
+      paths, and #modalWrap (z-index 1200) — lent into the map root
+      while either path is on — paints above the canvas.
+   fsOn() is the single state every consumer (modal lending, the full
+   button, closeMap) reads, so both paths behave identically. */
+var fsFallback = false, fsHistArmed = false, fsSelfPop = false;
+function fsNativeEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function fsOn(){ return !!(fsNativeEl() || fsFallback); }
+function fitFallbackFrame(){
+  if (!fsFallback) return;
+  var vv = window.visualViewport;
+  if (vv){
+    root.style.width = Math.round(vv.width) + 'px';
+    root.style.height = Math.round(vv.height) + 'px';
+  }
+}
 function syncModalHome(){
   if (!modalWrapEl) return;
-  if (document.fullscreenElement === root){
+  if (fsNativeEl() === root || fsFallback){
     if (modalWrapEl.parentNode !== root){
       if (!modalHome) modalHome = { parent: modalWrapEl.parentNode, next: modalWrapEl.nextSibling };
       root.appendChild(modalWrapEl);
@@ -392,6 +428,50 @@ function syncModalHome(){
   }
 }
 document.addEventListener('fullscreenchange', syncModalHome);
+document.addEventListener('webkitfullscreenchange', syncModalHome);
+function enterFsFallback(){
+  if (fsFallback) return;
+  fsFallback = true;
+  root.classList.add('vm-fs-fallback');
+  fitFallbackFrame();
+  syncModalHome();
+  try { history.pushState({ vmfs: true }, ''); fsHistArmed = true; } catch (e) {}
+  refitSoon();
+}
+function exitFsFallback(fromPop){
+  if (!fsFallback) return;
+  fsFallback = false;
+  root.classList.remove('vm-fs-fallback');
+  root.style.width = ''; root.style.height = '';
+  syncModalHome();
+  if (fsHistArmed && !fromPop){
+    fsHistArmed = false; fsSelfPop = true;
+    try { history.back(); } catch (e) {}
+  } else if (fromPop){ fsHistArmed = false; }
+  refitSoon();
+}
+function enterFs(){
+  if (fsOn()) return;
+  syncModalHome();
+  var p = null;
+  try {
+    if (root.requestFullscreen) p = root.requestFullscreen();
+    else if (root.webkitRequestFullscreen) p = root.webkitRequestFullscreen();
+  } catch (e) { p = null; }
+  if (p && p.catch) p.catch(function(){ enterFsFallback(); });
+  else if (!root.requestFullscreen && !root.webkitRequestFullscreen) enterFsFallback();
+  setTimeout(syncModalHome, 400);
+}
+function exitFs(){
+  if (fsNativeEl()){
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  } else if (fsFallback){ exitFsFallback(false); }
+}
+window.addEventListener('popstate', function(){
+  if (fsSelfPop){ fsSelfPop = false; return; }
+  if (fsFallback) exitFsFallback(true);
+});
 
 /* pointer handling: drag = move (main), pinch = zoom/forward, tap = select */
 var ptrs = {}, dragMoved = 0, downAt = 0, lastPinch = 0;
@@ -627,8 +707,7 @@ function setViewMode(m){
 root.querySelector('[data-vm="over"]').addEventListener('click', function(){ setViewMode('over'); });
 root.querySelector('[data-vm="walk"]').addEventListener('click', function(){ setViewMode('walk'); });
 root.querySelector('[data-vm="full"]').addEventListener('click', function(){
-  if (document.fullscreenElement){ document.exitFullscreen(); }
-  else if (root.requestFullscreen){ root.requestFullscreen().catch(function(){}); }
+  if (fsOn()) exitFs(); else enterFs();
 });
 root.querySelector('[data-vm="close"]').addEventListener('click', function(){
   if (window.VOCAB_MAP_LEAVE) window.VOCAB_MAP_LEAVE();
@@ -661,7 +740,7 @@ function openMap(){
 function closeMap(){
   isOpen = false;
   if (rafId){ cancelAnimationFrame(rafId); rafId = null; }
-  if (document.fullscreenElement) document.exitFullscreen();
+  exitFs();
   deselect();
 }
 window.VOCAB_MAP = { open: openMap, close: closeMap };
@@ -676,6 +755,7 @@ window.VOCAB_MAP_DEBUG = {
   mapR: MAP_R,
   state: function(){
     return { viewMode: viewMode, selected: selected, pairActive: pairActive,
+      fsFallback: fsFallback, fsNative: !!fsNativeEl(), fsOn: fsOn(),
       pairA: pairA, pairB: pairB, built: built, open: isOpen,
       camPos: camera ? [camera.position.x, camera.position.y, camera.position.z] : null,
       walk: { x: walk.x, z: walk.z, heading: walk.heading } };
