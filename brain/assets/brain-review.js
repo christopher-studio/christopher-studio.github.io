@@ -31,6 +31,7 @@
     "lensHead": { "ja": "レンズで選ぶ", "en": "Pick a lens", "ko": "렌즈로 고르기", "zh": "按视角选", "zht": "按視角選", "es": "Elige una lente", "fr": "Choisir une lentille", "de": "Linse wählen", "pt": "Escolha uma lente", "it": "Scegli una lente" },
     "lensNum": { "ja": "数字で感じる", "en": "Feel it in numbers", "ko": "숫자로 느끼기", "zh": "用数字感受", "zht": "用數字感受", "es": "Sentirlo en números", "fr": "Le sentir en chiffres", "de": "In Zahlen fühlen", "pt": "Sentir em números", "it": "Sentirlo in numeri" },
     "lensCf": { "ja": "もし無かったら", "en": "What if it vanished", "ko": "만약 없었다면", "zh": "如果没有它", "zht": "如果沒有它", "es": "Si desapareciera", "fr": "Si ça disparaissait", "de": "Wenn es das nicht gäbe", "pt": "Se desaparecesse", "it": "Se non ci fosse" },
+    "lensFl": {"ja":"表と裏","en":"Two faces","ko":"두 얼굴","es":"Dos caras","fr":"Deux faces","zh":"两面","zht":"兩面","pt":"Duas faces","de":"Zwei Seiten","it":"Due facce"},
     "lensKey": { "ja": "要点だけ掴む", "en": "Just the key point", "ko": "요점만 잡기", "zh": "只抓要点", "zht": "只抓要點", "es": "Solo lo esencial", "fr": "L'essentiel seulement", "de": "Nur der Kern", "pt": "Só o essencial", "it": "Solo l'essenziale" },
     "strongest": { "ja": "一番強いレンズ", "en": "Strongest lens", "ko": "가장 강한 렌즈", "zh": "最有力的视角", "zht": "最有力的視角", "es": "La lente más fuerte", "fr": "La lentille la plus forte", "de": "Die stärkste Linse", "pt": "A lente mais forte", "it": "La lente più forte" },
     "nextHead": { "ja": "次の一歩", "en": "Next steps", "ko": "다음 한 걸음", "zh": "下一步", "zht": "下一步", "es": "Siguientes pasos", "fr": "Prochaines étapes", "de": "Nächste Schritte", "pt": "Próximos passos", "it": "Prossimi passi" },
@@ -225,6 +226,7 @@
       var e = data.entries[k]; var i = Number(k);
       if (kind === "num" && e.sc) out.push({ i: i, why: (e.sc[lang()] || e.sc.ja || "") });
       if (kind === "cf" && e.cf) out.push({ i: i, why: (e.cf[lang()] || e.cf.ja || "") });
+      if (kind === "fl" && e.fl) out.push({ i: i, why: (e.fl[lang()] || e.fl.ja || "") });
     });
     return out;
   }
@@ -236,6 +238,7 @@
       '<div class="br-sec"><p class="br-sec-h">' + esc(L("lensHead")) + '</p><div class="br-chips">' +
       '<button type="button" class="br-chip" data-lens="num">' + esc(L("lensNum")) + '</button>' +
       '<button type="button" class="br-chip" data-lens="cf">' + esc(L("lensCf")) + '</button>' +
+      '<button type="button" class="br-chip" data-lens="fl">' + esc(L("lensFl")) + '</button>' +
       '<button type="button" class="br-chip" data-lens="key">' + esc(L("lensKey")) + '</button></div>' +
       '<ul class="br-list" data-lenslist></ul></div>' +
       '<div class="br-sec"><p class="br-sec-h">' + esc(L("askGo")) + '</p><div class="br-row">' +
