@@ -110,11 +110,11 @@ function buildSections(){
   var host = $('genreList'); host.innerHTML = '';
   window.VOCAB_GENRES.forEach(function(g, gi){
     var list = genreEntries[g.k];
-    secState[g.k] = { open: gi === 0, shown: Math.min(CHUNK, list.length) };
+    secState[g.k] = { open: false, shown: Math.min(CHUNK, list.length) };
     var sec = document.createElement('section');
-    sec.className = 'gsec' + (gi === 0 ? ' open' : ''); sec.id = 'sec-' + g.k; sec.style.setProperty('--gc', g.c);
+    sec.className = 'gsec'; sec.id = 'sec-' + g.k; sec.style.setProperty('--gc', g.c);
     sec.innerHTML =
-      '<button class="sec-head" aria-expanded="' + (gi === 0) + '">' +
+      '<button class="sec-head" aria-expanded="false">' +
         '<span class="motif" style="background:' + g.c + '"><svg><use href="#m-' + g.m + '"/></svg></span>' +
         '<h2>' + esc(g.n[lang] || g.n.en) + '</h2>' +
         '<span class="sec-count">' + list.length.toLocaleString() + ' ' + T('wordsUnit') + '</span>' +
@@ -128,7 +128,6 @@ function buildSections(){
       renderWallInto(wall, list, secState[g.k].shown);
       more.hidden = secState[g.k].shown >= list.length;
     }
-    if (gi === 0) paint();
     head.addEventListener('click', function(){
       var st = secState[g.k]; st.open = !st.open;
       sec.classList.toggle('open', st.open);
