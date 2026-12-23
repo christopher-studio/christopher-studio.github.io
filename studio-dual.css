@@ -1,9 +1,14 @@
 /* ============================================================
    STUDIO DUAL — press-and-hold language peek (method B).
-   Scope discipline: this file styles ONLY the dual layer's
-   own press feedback. It never restyles any room content:
-   the two classes below exist only while a finger/mouse is
-   physically held down, and only in dual mode.
+   Scope discipline: this file styles ONLY the dual layer.
+   It never restyles any room content: the press classes exist
+   only while a finger/mouse is physically held down, and the
+   selection/callout pre-arm applies only while dual mode is
+   ON (html.scz-dual-on) — with the mode off, this file has
+   no effect on any page.
+   2026-12-23: pre-arm strengthened to suppress text
+   selection as well as the callout (real-device defect: the
+   native selection won the long-press on iOS/WebKit).
    ============================================================ */
 
 /* while a dual press is live on an element: no iOS callout,
@@ -27,9 +32,27 @@
 }
 
 /* dual mode on: long-press is a reading gesture across the
-   page, so the callout is pre-suppressed on the plain text
-   elements the core can actually swap (form controls and
-   images keep their native behaviour) */
-html.scz-dual-on :is(h1,h2,h3,h4,h5,h6,p,li,figcaption,blockquote,td,th){
+   page, so BOTH the iOS callout and text selection are
+   pre-suppressed on the text elements the core can actually
+   swap — before any finger lands. This pre-arm is the load-
+   bearing half of the fix (defect found 2026-12-23): iOS /
+   WebKit decides whether a long-press becomes a selection
+   from the styles already in effect when the touch starts,
+   so suppressing selection only on the pressed element at
+   pointerdown time (the .scz-dual-press class alone) let the
+   native selection loupe win on real devices. The selector
+   covers the block containers rooms actually render text in
+   (div / span / a / dd / dt / summary / label and any element
+   carrying data-i18n), not just the classic prose tags.
+   Form controls and editable regions are carved back out
+   below and keep their native selection; with the mode OFF
+   (no .scz-dual-on) none of this applies at all. */
+html.scz-dual-on :is(h1,h2,h3,h4,h5,h6,p,li,figcaption,blockquote,td,th,dd,dt,div,span,a,summary,label,[data-i18n]){
   -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+html.scz-dual-on :is(input,textarea,select,[contenteditable="true"]){
+  -webkit-user-select:text;
+  user-select:text;
 }
