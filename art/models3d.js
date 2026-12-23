@@ -210,5 +210,25 @@ window.ART_MODELS = {
   "d": 0.994,
   "faces": 60000,
   "bytes": 1080840
+ },
+ "rosetta-stone": {
+  "f": "models/rosetta-stone.glb",
+  "mode": "plinth",
+  "yaw": 0,
+  "h": 1.123,
+  "w": 0.317,
+  "d": 0.757,
+  "faces": 60000,
+  "bytes": 3224804
+ },
+ "benin-bronzes": {
+  "f": "models/benin-bronzes.glb",
+  "mode": "pedestal",
+  "yaw": 0,
+  "h": 0.4,
+  "w": 0.145,
+  "d": 0.367,
+  "faces": 70000,
+  "bytes": 3853476
  }
 };
