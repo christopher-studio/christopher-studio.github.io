@@ -29,6 +29,11 @@ button{font:inherit; color:inherit; background:none; border:none; cursor:pointer
 .stats{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 2px; font-family:sans-serif}
 .stat{border:1px solid var(--shade); background:var(--paper); border-radius:999px; padding:5px 12px; font-size:12px; color:var(--ink2)}
 .stat b{color:var(--navy); font-size:14px}
+.stat[data-go]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .18s,transform .12s}
+.stat[data-go]:hover{border-color:var(--navy)}
+.stat[data-go]:active{transform:scale(.96)}
+.stat[data-go]:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.stat[data-go]::after{content:" ›";color:var(--navy);font-weight:700}
 .today{max-width:1000px; margin:16px auto 0; padding:0 20px}
 .today .card{border:1px solid var(--gold); background:var(--paper); border-radius:var(--radius); padding:14px 18px}
 .today .lab{font-size:11px; letter-spacing:.2em; color:var(--gold); font-family:sans-serif}
