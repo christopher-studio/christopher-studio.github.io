@@ -54,6 +54,11 @@ p.lede{color:var(--mut);font-size:14px;margin-bottom:16px;max-width:820px}
 @media(max-width:760px){.today-grid{grid-template-columns:1fr}}
 .today-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .today-card .hd{padding:12px 16px 0;font-size:12px;letter-spacing:.14em;color:var(--amb);font-weight:700}
+.today-card .hd{cursor:pointer;position:relative;padding-right:34px}
+.today-card .hd::after{content:"\25BE";position:absolute;right:14px;top:10px;font-size:13px;color:var(--amb);transition:transform .2s}
+.today-card.clp .hd{padding-bottom:12px}
+.today-card.clp .hd::after{transform:rotate(-90deg)}
+.today-card.clp>:not(.hd){display:none}
 .today-flex{display:flex;gap:14px;padding:12px 16px 16px}
 .today-flex img{width:104px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#22264a}
 .today-flex .tt{font-size:17px;font-weight:700;line-height:1.4}
@@ -297,5 +302,6 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--mut);fon
 <script src="app.js"></script>
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+<script>(function(){document.querySelectorAll(".today-card").forEach(function(card){card.classList.add("clp");var hd=card.querySelector(".hd");if(!hd)return;hd.setAttribute("role","button");hd.setAttribute("tabindex","0");hd.setAttribute("aria-expanded","false");function tg(){var c=card.classList.toggle("clp");hd.setAttribute("aria-expanded",String(!c));}hd.addEventListener("click",tg);hd.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg();}});});})();</script>
 </body>
 </html>
