@@ -109,6 +109,16 @@ details.folk .vd{display:inline-block; font-size:11px; border:1px solid var(--wi
 .entbanner{width:100%; aspect-ratio:21/9; object-fit:cover; display:block; border-radius:12px; margin-bottom:12px}
 .cimg{width:100%; aspect-ratio:16/7; object-fit:cover; display:block; border-radius:10px; margin-bottom:8px}
 </style>
+<style>
+.hero-fold{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.14em;cursor:pointer;font-family:sans-serif}
+.hero-fold::after{content:"\25BE";font-size:11px;transition:transform .2s}
+header.hero.folded .hero-fold::after{transform:rotate(-90deg)}
+header.hero.folded .sub,header.hero.folded .stats{display:none}
+.today .card{cursor:pointer}
+.today .card .lab::after{content:"\25BE";float:right;font-size:12px;color:var(--gold);transition:transform .2s}
+.today.clp .card .lab::after{transform:rotate(-90deg)}
+.today.clp .card .ttl,.today.clp .card .cnc{display:none}
+</style>
 </head>
 <body>
 <script>window.__STUDIO_ACCT_CFG__={anchor:"cluster"};</script>
@@ -1373,15 +1383,16 @@ else init();
 <!-- /STUDIO-ACCOUNT-SNIPPET v1.1 -->
 
 <div class="topband"></div>
-<header class="hero">
+<header class="hero folded">
   <div class="kicker">STUDIO — MANNER</div>
   <h1>M<span class="nap">△</span>NNER</h1>
   <p class="sig" data-i18n="sig">マナーは、理由ごと覚えるもの。</p>
+  <button type="button" class="hero-fold" id="heroFold" data-i18n="about" data-i18n-full aria-expanded="false">この図鑑について</button>
   <p class="sub" data-i18n="sub">この世にあるあらゆるルールやマナーを、場面と国から引ける図鑑。マナーは絶対の正解ではなく、文化と格で変わる約束事。だから理由と範囲を一緒に見せます。</p>
   <div class="stats" id="stats"></div>
 </header>
 <div class="goldrule"></div>
-<div class="today" id="today"></div>
+<div class="today clp" id="today"></div>
 <div class="searchbar"><input id="q" type="search" data-i18n-ph="search" placeholder="行為・場面・国で探す（例：左手、チップ、畳）"></div>
 <nav class="tabs"><div class="tabs-in" id="tabs" role="tablist"></div></nav>
 <main id="main"></main>
@@ -2165,5 +2176,6 @@ html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-
 
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+<script>(function(){var hf=document.getElementById("heroFold");if(hf){hf.addEventListener("click",function(){var h=document.querySelector("header.hero");var f=h.classList.toggle("folded");hf.setAttribute("aria-expanded",String(!f));});}var td=document.getElementById("today");if(td){td.addEventListener("click",function(e){var c=e.target.closest?e.target.closest(".card"):null;if(c)td.classList.toggle("clp");});}})();</script>
 </body>
 </html>
