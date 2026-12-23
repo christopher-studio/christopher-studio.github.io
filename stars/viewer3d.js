@@ -24,7 +24,39 @@ var loadEl=document.getElementById('viewerLoading');
 var noteEl=document.getElementById('viewerNote');
 var renderer=null, scene=null, camera=null, current=null, raf=0;
 var rot={x:0.35, y:0.6}, vel={x:0, y:0.0035}, dist=5.2, targetDist=5.2, fitDist=5.2;
-var pointers={}, pinchD=0, dragging=false, lastX=0, lastY=0;
+var pointers={}, pinchD=0, pinchMid=null, dragging=false, lastX=0, lastY=0;
+/* Common map grammar additions (2026-12-23): camTgt is the view
+   centre offset that two-finger pan and focal pinch / wheel zoom
+   move (the camera looks at it instead of the bare origin);
+   openRot is the rotation open() started from, for double-tap
+   reset. */
+var camTgt={x:0, y:0}, openRot={x:0.35, y:0.6}, resetting=false;
+var downTap=null, lastTapV=null;
+function focalPointV(cx, cy){
+  /* world point under a canvas position, on the z=camTgt plane */
+  var r=canvas.getBoundingClientRect();
+  if(!r.width || !r.height || !camera) return null;
+  var t=Math.tan(camera.fov*Math.PI/360);
+  var nx=((cx-r.left)/r.width)*2-1, ny=-(((cy-r.top)/r.height)*2-1);
+  return { x: camTgt.x + nx*dist*t*camera.aspect, y: camTgt.y + ny*dist*t };
+}
+function focalShiftV(factor, cx, cy){
+  var W=focalPointV(cx, cy);
+  if(!W) return;
+  camTgt.x += (W.x-camTgt.x)*(1-factor);
+  camTgt.y += (W.y-camTgt.y)*(1-factor);
+}
+function panV(dx, dy){
+  var t=Math.tan(camera.fov*Math.PI/360);
+  var wpp=2*dist*t/Math.max(1, canvas.clientHeight);
+  camTgt.x -= dx*wpp;
+  camTgt.y += dy*wpp;
+}
+function resetViewer(){
+  resetting=true;
+  vel.x=0; vel.y=0;
+  targetDist=fitDist;
+}
 var ptMats=[]; /* shader point materials needing the pixel-scale uniform */
 var I18N=window.I18N;
 function lang(){ return localStorage.getItem('cosmosLang')||'ja'; }
@@ -696,51 +728,87 @@ function animate(){
   raf=requestAnimationFrame(animate);
   if(!renderer || !viewerActive) return;
   resize();
-  if(!dragging){ rot.y+=vel.y; rot.x+=vel.x; vel.x*=0.94; vel.y=vel.y*0.94+0.0035*0.06; }
+  if(!dragging){ rot.y+=vel.y; rot.x+=vel.x; vel.x*=0.948; vel.y=vel.y*0.948+0.0035*0.052; }
+  if(resetting && !dragging){
+    rot.x+=(openRot.x-rot.x)*0.16; rot.y+=(openRot.y-rot.y)*0.16;
+    camTgt.x+=(0-camTgt.x)*0.16; camTgt.y+=(0-camTgt.y)*0.16;
+    if(Math.abs(openRot.x-rot.x)<0.002 && Math.abs(openRot.y-rot.y)<0.002 && Math.hypot(camTgt.x, camTgt.y)<0.005) resetting=false;
+  }
   dist+=(targetDist-dist)*0.12;
   if(current){ current.rotation.y=rot.y; current.rotation.x=rot.x; }
-  camera.position.set(0,0,dist);
-  camera.lookAt(0,0,0);
+  camera.position.set(camTgt.x, camTgt.y, dist);
+  camera.lookAt(camTgt.x, camTgt.y, 0);
   renderer.render(scene, camera);
 }
 /* pointer controls: drag rotate w/ inertia, pinch zoom, wheel zoom */
 function pList(){ return Object.keys(pointers).map(function(k){ return pointers[k]; }); }
 canvas.addEventListener('pointerdown', function(e){
   pointers[e.pointerId]={x:e.clientX, y:e.clientY};
-  dragging=true; lastX=e.clientX; lastY=e.clientY;
-  var ps=pList(); if(ps.length===2) pinchD=Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y);
+  dragging=true; resetting=false; lastX=e.clientX; lastY=e.clientY;
+  var ps=pList();
+  if(ps.length===2){ pinchD=Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y); pinchMid={x:(ps[0].x+ps[1].x)/2, y:(ps[0].y+ps[1].y)/2}; downTap=null; }
+  else downTap={x:e.clientX, y:e.clientY, t:e.timeStamp, moved:0};
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove', function(e){
   if(!pointers[e.pointerId]) return;
   pointers[e.pointerId]={x:e.clientX, y:e.clientY};
+  if(downTap) downTap.moved=Math.max(downTap.moved, Math.hypot(e.clientX-downTap.x, e.clientY-downTap.y));
   var ps=pList();
   if(ps.length===2){
     var d=Math.hypot(ps[0].x-ps[1].x, ps[0].y-ps[1].y);
-    if(pinchD>0 && fsOn()) targetDist=Math.max(fitDist*0.5, Math.min(fitDist*2.4, targetDist*pinchD/Math.max(20,d)));
+    var nmid={x:(ps[0].x+ps[1].x)/2, y:(ps[0].y+ps[1].y)/2};
+    if(pinchD>0 && fsOn()){
+      var oldTD=targetDist;
+      targetDist=Math.max(fitDist*0.5, Math.min(fitDist*2.4, targetDist*pinchD/Math.max(20,d)));
+      /* focal pinch + two-finger pan (common map grammar,
+         2026-12-23): zoom toward the pinch centre; the midpoint's
+         own movement pans the view */
+      if(targetDist!==oldTD) focalShiftV(targetDist/oldTD, nmid.x, nmid.y);
+      if(pinchMid) panV(nmid.x-pinchMid.x, nmid.y-pinchMid.y);
+    }
     pinchD=d;
+    pinchMid=nmid;
   } else if(dragging){
     var dx=e.clientX-lastX, dy=e.clientY-lastY;
     lastX=e.clientX; lastY=e.clientY;
     if(fsOn()){
-      rot.y+=dx*0.008; rot.x+=dy*0.008;
+      rot.y+=dx*0.0052; rot.x+=dy*0.0052;
       rot.x=Math.max(-1.45, Math.min(1.45, rot.x));
-      vel.y=dx*0.008; vel.x=dy*0.008;
+      vel.y=dx*0.0052; vel.x=dy*0.0052;
     } else {
       /* embedded: horizontal drag rotates; vertical swipes belong
          to the detail page's scroll (canvas is touch-action:pan-y) */
-      rot.y+=dx*0.008;
-      vel.y=dx*0.008; vel.x=0;
+      rot.y+=dx*0.0052;
+      vel.y=dx*0.0052; vel.x=0;
     }
   }
 });
-function pEnd(e){ delete pointers[e.pointerId]; if(!pList().length) dragging=false; pinchD=0; }
+function pEnd(e){
+  delete pointers[e.pointerId];
+  if(!pList().length){
+    dragging=false;
+    /* double-tap = back to the opening view (common map grammar,
+       2026-12-23) */
+    if(downTap && downTap.moved<8 && e.timeStamp-downTap.t<450){
+      var nowT=e.timeStamp;
+      if(lastTapV && nowT-lastTapV.t<320 && Math.hypot(e.clientX-lastTapV.x, e.clientY-lastTapV.y)<48){
+        lastTapV=null;
+        resetViewer();
+      } else lastTapV={t:nowT, x:e.clientX, y:e.clientY};
+    }
+    downTap=null;
+  }
+  pinchD=0; pinchMid=null;
+}
 canvas.addEventListener('pointerup', pEnd);
 canvas.addEventListener('pointercancel', pEnd);
 canvas.addEventListener('wheel', function(e){
   if(!fsOn()) return; /* embedded: the wheel scrolls the detail page */
   e.preventDefault();
+  var oldTD=targetDist;
   targetDist=Math.max(fitDist*0.5, Math.min(fitDist*2.4, targetDist + (e.deltaY>0? 0.5: -0.5)));
+  if(targetDist!==oldTD) focalShiftV(targetDist/oldTD, e.clientX, e.clientY);
 }, {passive:false});
 
 /* ---------- embedded viewer + fullscreen, two-tier (2026-12-23) ----------
@@ -764,12 +832,49 @@ var fsCloseBtn=document.getElementById('stageFsClose');
 var fsFallback=false, fsHistArmed=false, fsSelfPop=false;
 function fsNativeEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
 function fsOn(){ return fsNativeEl()===stage || fsFallback; }
+/* ---------- fullscreen route selection (2026-12-23, swipe-exit fix) ----------
+   Same rule as the sky view in app.js: (1) on iOS / iPadOS touch
+   devices the native route is never taken — Safari's top-edge
+   downward-swipe exit gesture would fight this view's drag — so the
+   fallback frame is used from the start (capability detection:
+   iPadOS sends a MacIntel platform WITH multi-touch, a real Mac
+   reports maxTouchPoints 0); (2) a native request that "succeeds"
+   in an in-app WebView while the stage never actually fills the
+   viewport is judged a failure by measurement and the fallback
+   frame takes over, so the state drawn by syncFsUI always matches
+   reality. */
+function fsTouchIOS(){
+  var p=navigator.platform||'', ua=navigator.userAgent||'';
+  if(/iP(hone|ad|od)/.test(p)||/iP(hone|ad|od)/.test(ua)) return true;
+  return p==='MacIntel' && (navigator.maxTouchPoints||0)>1;
+}
+function fsCoversVp(el){
+  if(!el) return false;
+  var r=el.getBoundingClientRect();
+  var vv=window.visualViewport;
+  var W=vv?vv.width:window.innerWidth, H=vv?vv.height:window.innerHeight;
+  return r.width>=W-8 && r.height>=H-8 && Math.abs(r.left)<=8 && Math.abs(r.top)<=8;
+}
+function fsDisplayFull(){ try{ return !window.matchMedia || window.matchMedia('(display-mode: fullscreen)').matches; }catch(e){ return true; } }
+var fsRealT=null;
+function fsArmReality(){
+  if(fsRealT) return;
+  fsRealT=setTimeout(function(){
+    fsRealT=null;
+    if(fsFallback) return;
+    if(fsNativeEl()===stage && !(fsCoversVp(stage) && fsDisplayFull())){
+      try{ if(document.exitFullscreen) document.exitFullscreen(); else if(document.webkitExitFullscreen) document.webkitExitFullscreen(); }catch(e){}
+      enterFsFallback();
+    }
+  }, 700);
+}
 function syncFsUI(){
   /* another surface (the sky) is the fullscreen element: leave this
      surface's state exactly as it is */
   var nel=fsNativeEl();
   if(nel && nel!==stage && !fsFallback) return;
   var on=fsOn();
+  if(on && fsNativeEl()===stage) fsArmReality();
   stage.classList.toggle('cosmos-fs-on', on);
   if(fsBtn) fsBtn.hidden=on;
   if(fsCloseBtn) fsCloseBtn.hidden=!on;
@@ -784,6 +889,7 @@ function enterFsFallback(){
 }
 function enterFs(){
   if(fsOn()) return;
+  if(fsTouchIOS()){ enterFsFallback(); return; }
   var p=null;
   try{
     if(stage.requestFullscreen) p=stage.requestFullscreen();
@@ -792,6 +898,7 @@ function enterFs(){
   if(p && p.catch) p.catch(function(){ enterFsFallback(); });
   else if(!stage.requestFullscreen && !stage.webkitRequestFullscreen) enterFsFallback();
   setTimeout(syncFsUI, 400);
+  fsArmReality();
 }
 function exitFs(){
   if(fsNativeEl()===stage){
@@ -835,6 +942,8 @@ window.CosmosViewer={
     /* constellations start exactly on the Earth view (their holder carries the
        orientation); the slow idle spin then reveals the true depth */
     rot=(ref.kind==='const')? {x:0, y:0} : {x:0.35, y:0.6};
+    openRot={x:rot.x, y:rot.y};
+    camTgt={x:0, y:0}; resetting=false;
     vel={x:0, y:(ref.kind==='const')? 0.0005 : 0.0035};
     function place(){
       current=buildObject(ref);
