@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Bench — Touch the Process · COCKTAILS</title>
+<style>
+:root{
+  --bg:#12100E; --panel:#1B1712; --panel2:#241D15; --line:#3A2E1E;
+  --cream:#F5EFE2; --dim:#B9A888; --faint:#8A7A5E;
+  --gold:#C9A44C; --gold2:#E8CD85; --walnut:#4A3421; --walnut2:#5D422A;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--cream);font-family:var(--sans)}
+body{background:
+  radial-gradient(1200px 500px at 50% -80px, rgba(201,164,76,.10), transparent 60%),
+  linear-gradient(180deg,#171310, var(--bg) 240px);}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 40px}
+a.back{color:var(--dim);text-decoration:none;font-size:13px;letter-spacing:.14em;font-weight:700}
+a.back:hover{color:var(--gold2)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(24px,4.6vw,38px);letter-spacing:.06em;margin:12px 0 4px;color:var(--cream)}
+.sig{color:var(--gold2);font-family:var(--serif);font-style:italic;font-size:15px;margin:0 0 6px}
+.lede{color:var(--dim);font-size:13.5px;line-height:1.7;margin:0 0 18px;max-width:640px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.pick button{border:1px solid var(--line);background:var(--panel);color:var(--dim);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;letter-spacing:.1em;cursor:pointer;font-family:var(--sans)}
+.pick button.on{color:#171310;background:var(--gold);border-color:var(--gold)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.steps span{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.steps span.on{color:#171310;background:var(--gold2);border-color:var(--gold2)}
+.steps span.done{color:var(--gold2);border-color:var(--gold)}
+.bench{position:relative;border:1px solid var(--line);border-radius:18px;background:
+  linear-gradient(180deg, rgba(255,255,255,.025), transparent 30%),
+  linear-gradient(180deg, var(--panel2), var(--panel) 70%);
+  min-height:430px;padding:18px 16px 14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench .msg{font-size:14.5px;line-height:1.65;color:var(--cream);min-height:24px;margin:0 0 4px}
+.bench .sub{font-size:12.5px;color:var(--faint);margin:0 0 10px;line-height:1.6}
+.meter{height:8px;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:rgba(0,0,0,.35);margin:8px 0 2px}
+.meter i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .12s linear}
+.meterlab{font-size:11px;color:var(--faint);letter-spacing:.12em}
+.stage{position:relative;height:300px;margin-top:6px}
+.ingrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ing{border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--cream);border-radius:12px;padding:10px 13px;font-size:13px;cursor:pointer;font-family:var(--sans)}
+.ing small{display:block;color:var(--faint);font-size:11px;margin-top:2px}
+.ing.added{opacity:.38;pointer-events:none;text-decoration:line-through}
+.ing:active{transform:scale(.97)}
+/* vessels */
+.vessel{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:150px;height:190px}
+.vessel .body{position:absolute;inset:0;border-radius:14px 14px 20px 20px;border:1px solid rgba(245,239,226,.28);
+  background:linear-gradient(100deg, rgba(255,255,255,.13), rgba(255,255,255,.03) 40%, rgba(255,255,255,.10) 75%, rgba(255,255,255,.02));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25), 0 18px 30px rgba(0,0,0,.45);overflow:hidden}
+.vessel.metal .body{background:linear-gradient(100deg,#6d6a63,#a9a499 30%,#7b776e 55%,#c0bcb2 80%,#8a867d);border-color:rgba(0,0,0,.4)}
+.vessel .liq{position:absolute;left:0;right:0;bottom:0;height:0%;transition:height .3s ease}
+.vessel .frost{position:absolute;inset:0;opacity:0;transition:opacity .6s;background:
+  radial-gradient(120px 60px at 30% 30%, rgba(255,255,255,.35), transparent 70%),
+  radial-gradient(100px 80px at 75% 65%, rgba(255,255,255,.28), transparent 70%)}
+.vessel.frosted .frost{opacity:1}
+.vessel .lid{position:absolute;left:8px;right:8px;top:-14px;height:22px;border-radius:9px;background:linear-gradient(100deg,#5d5a54,#b3afa4 45%,#6e6a62);border:1px solid rgba(0,0,0,.4);display:none}
+.vessel.metal .lid{display:block}
+.spoon{position:absolute;left:50%;bottom:120px;width:6px;height:150px;margin-left:-3px;border-radius:4px;background:linear-gradient(90deg,#8f8b82,#d8d4c9,#8f8b82);transform-origin:50% 88%;display:none}
+.presser{position:absolute;left:50%;bottom:150px;width:16px;height:120px;margin-left:-8px;border-radius:8px;background:linear-gradient(90deg,var(--walnut),var(--walnut2),var(--walnut));display:none;transform-origin:50% 100%}
+.presser::after{content:"";position:absolute;left:-9px;right:-9px;bottom:-16px;height:18px;border-radius:6px;background:linear-gradient(180deg,var(--walnut2),var(--walnut))}
+.ice{position:absolute;width:44px;height:44px;border-radius:11px;cursor:grab;touch-action:none;
+  background:linear-gradient(135deg, rgba(235,245,255,.95), rgba(180,205,235,.75) 55%, rgba(215,232,250,.9));
+  box-shadow:inset 0 0 8px rgba(255,255,255,.8), 0 6px 12px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.65)}
+.ice.held{cursor:grabbing;z-index:30;box-shadow:0 14px 22px rgba(0,0,0,.5)}
+.ice.in{opacity:0;pointer-events:none;transition:opacity .25s}
+.glass{position:absolute;right:9%;bottom:26px;width:120px;height:170px;display:none}
+.glass.show{display:block}
+.glass .cup{position:absolute;left:50%;transform:translateX(-50%);overflow:hidden;border:1px solid rgba(245,239,226,.35);
+  background:linear-gradient(100deg, rgba(255,255,255,.12), rgba(255,255,255,.02) 45%, rgba(255,255,255,.09));box-shadow:0 14px 24px rgba(0,0,0,.4)}
+.glass .fill{position:absolute;left:0;right:0;bottom:0;height:0%}
+.glass .foam{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(180deg, rgba(255,252,240,.95), rgba(255,252,240,.55));opacity:0}
+.glass.coupe .cup{top:0;width:118px;height:74px;border-radius:8px 8px 46px 46px / 8px 8px 34px 34px}
+.glass.coupe .stem{position:absolute;left:50%;top:74px;width:5px;height:56px;margin-left:-2.5px;background:rgba(245,239,226,.4)}
+.glass.coupe .base{position:absolute;left:50%;top:128px;width:64px;height:7px;margin-left:-32px;border-radius:50%;background:rgba(245,239,226,.3)}
+.glass.rocks .cup{top:56px;width:104px;height:96px;border-radius:10px 10px 16px 16px}
+.glass.high .cup{top:8px;width:86px;height:150px;border-radius:10px 10px 14px 14px}
+.garnish{position:absolute;display:none}
+.garnish.show{display:block}
+.g-olive{right:calc(9% + 34px);bottom:132px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #9db86a, #5d7038 70%);box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.g-olive::before{content:"";position:absolute;left:7px;top:-26px;width:2px;height:30px;background:#d8cf9f;transform:rotate(18deg)}
+.g-lemon{right:calc(9% + 6px);bottom:128px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%, #ffe98a, #e8b93b 75%);border:2px solid #f7e08a;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.g-mint{right:calc(9% + 22px);bottom:158px;width:34px;height:20px}
+.g-mint i{position:absolute;width:17px;height:11px;border-radius:60% 40% 60% 40%;background:linear-gradient(135deg,#5f9e4d,#2f6b2a)}
+.g-mint i:nth-child(1){left:0;top:4px;transform:rotate(-24deg)}
+.g-mint i:nth-child(2){left:13px;top:0;transform:rotate(14deg)}
+.g-mint i:nth-child(3){left:8px;top:9px;transform:rotate(48deg)}
+.done-card{display:none;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(170deg, rgba(201,164,76,.10), rgba(0,0,0,.18));padding:16px 18px;margin-top:14px}
+.done-card.show{display:block}
+.done-card h3{font-family:var(--serif);margin:0 0 6px;font-size:21px;letter-spacing:.05em}
+.done-card ul{margin:6px 0;padding-left:18px;color:var(--dim);font-size:13.5px;line-height:1.8}
+.done-card .method{color:var(--cream);font-size:13.5px;line-height:1.7;margin:6px 0 0}
+.again{margin-top:12px;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:9px 20px;font-weight:700;letter-spacing:.1em;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+.again:hover{background:rgba(201,164,76,.12)}
+.foot{margin-top:26px;color:var(--faint);font-size:11.5px;letter-spacing:.1em;text-align:center}
+@media (max-width:640px){ .glass{right:2%} .vessel{left:42%} }
+@media (prefers-reduced-motion: reduce){ .vessel .liq{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html" id="back"></a>
+  <h1 id="ttl"></h1>
+  <p class="sig" id="sig"></p>
+  <p class="lede" id="lede"></p>
+  <div class="pick" id="pick"></div>
+  <div class="steps" id="steps"></div>
+  <section class="bench" id="bench" aria-label="bench">
+    <p class="msg" id="msg"></p>
+    <p class="sub" id="sub"></p>
+    <div class="meter" id="meter" hidden><i id="meterFill"></i></div>
+    <div class="meterlab" id="meterLab"></div>
+    <div class="stage" id="stage">
+      <div class="vessel" id="vessel"><div class="body"><div class="liq" id="vliq"></div><div class="frost"></div></div><div class="lid"></div></div>
+      <div class="spoon" id="spoon"></div>
+      <div class="presser" id="presser"></div>
+      <div class="glass" id="glass"><div class="cup"><div class="fill" id="gfill"></div><div class="foam" id="gfoam"></div></div><div class="stem"></div><div class="base"></div></div>
+      <div class="garnish g-olive" id="gOlive"></div>
+      <div class="garnish g-lemon" id="gLemon"></div>
+      <div class="garnish g-mint" id="gMint"><i></i><i></i><i></i></div>
+    </div>
+    <div class="ingrow" id="ingrow"></div>
+  </section>
+  <div class="done-card" id="doneCard">
+    <h3 id="doneName"></h3>
+    <ul id="doneList"></ul>
+    <p class="method" id="doneMethod"></p>
+    <button class="again" id="again" type="button"></button>
+  </div>
+  <p class="foot">CHRISTOPHER STUDIO — ROOM C · COCKTAILS · THE BENCH</p>
+</div>
+<script>
+(function(){
+"use strict";
+var LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
+function lang(){ try{ var v=localStorage.getItem("studio-lang"); if(v&&LANGS.indexOf(v)>=0) return v; }catch(e){} return "ja"; }
+var L=lang(); document.documentElement.lang = (L==="zht"?"zh-TW":L);
+function T(o){ return o[L]||o.en||o.ja; }
+
+var UI={
+ back:{ja:"← THE BACK BAR へ戻る",en:"← Back to THE BACK BAR",ko:"← THE BACK BAR로 돌아가기",es:"← Volver a THE BACK BAR",fr:"← Retour à THE BACK BAR",zh:"← 返回 THE BACK BAR",zht:"← 返回 THE BACK BAR",pt:"← Voltar ao THE BACK BAR",de:"← Zurück zu THE BACK BAR",it:"← Torna a THE BACK BAR"},
+ ttl:{ja:"工程を、触る。",en:"Touch the process.",ko:"공정을 만지다.",es:"Toca el proceso.",fr:"Touchez le processus.",zh:"触摸工序。",zht:"觸摸工序。",pt:"Toque o processo.",de:"Den Prozess berühren.",it:"Tocca il processo."},
+ sig:{ja:"一杯は、手の仕事でできている。",en:"A glass is made by the work of hands.",ko:"한 잔은 손의 일로 만들어진다.",es:"Una copa se hace con el trabajo de las manos.",fr:"Un verre se fait par le travail des mains.",zh:"一杯酒，出自双手的功夫。",zht:"一杯酒，出自雙手的功夫。",pt:"Uma taça faz-se com o trabalho das mãos.",de:"Ein Glas entsteht durch die Arbeit der Hände.",it:"Un bicchiere nasce dal lavoro delle mani."},
+ lede:{ja:"素材を入れ、氷を落とし、シェイク／ステア／プレスを自分の手でやって、グラスへ注ぐ。3つの定番で、バーの工程を最初から最後まで触って辿る面。",en:"Add the ingredients, drop the ice, shake / stir / press with your own hand, then pour into the glass. Three classics, one bench — the bar's process, touched end to end.",ko:"재료를 넣고, 얼음을 떨어뜨리고, 셰이크/스터/프레스를 직접 손으로 한 뒤 잔에 따른다. 세 가지 클래식으로 바의 공정을 처음부터 끝까지 만지며 따라간다.",es:"Añade los ingredientes, deja caer el hielo, agita / remueve / prensa con tu mano y vierte en la copa. Tres clásicos, una barra: el proceso, tocado de principio a fin.",fr:"Ajoutez les ingrédients, laissez tomber la glace, secouez / remuez / pressez de votre main, puis versez dans le verre. Trois classiques, un banc : le processus, touché d'un bout à l'autre.",zh:"放入素材，落下冰块，用自己的手摇酒／搅拌／压榨，再倒入杯中。三款经典，一张吧台——把酒吧的工序从头到尾触摸一遍。",zht:"放入素材，落下冰塊，用自己的手搖酒／攪拌／壓榨，再倒入杯中。三款經典，一張吧台——把酒吧的工序從頭到尾觸摸一遍。",pt:"Junte os ingredientes, deixe cair o gelo, agite / mexa / prense com a sua mão e verta para a taça. Três clássicos, uma bancada — o processo, tocado de ponta a ponta.",de:"Zutaten hinein, Eis fallen lassen, mit der eigenen Hand shaken / rühren / pressen und ins Glas schenken. Drei Klassiker, eine Bank — der Prozess der Bar, von Anfang bis Ende berührt.",it:"Aggiungi gli ingredienti, fai cadere il ghiaccio, shakera / mescola / premi con la tua mano e versa nel bicchiere. Tre classici, un banco: il processo del bar, toccato da capo a fondo."},
+ steps:{ja:["素材","氷","工程","注ぐ","一杯"],en:["INGREDIENTS","ICE","THE TOUCH","POUR","THE SERVE"],ko:["재료","얼음","공정","따르기","완성"],es:["INGREDIENTES","HIELO","EL GESTO","VERTIDO","EL SERVICIO"],fr:["INGRÉDIENTS","GLACE","LE GESTE","VERSER","LE SERVICE"],zh:["素材","冰","工序","倾注","成品"],zht:["素材","冰","工序","傾注","成品"],pt:["INGREDIENTES","GELO","O GESTO","VERTER","O SERVIÇO"],de:["ZUTATEN","EIS","DIE HANDARBEIT","EINSCHENKEN","DAS SERVIEREN"],it:["INGREDIENTI","GHIACCIO","IL GESTO","VERSATA","IL SERVIZIO"]},
+ pickDrink:{ja:"まず一杯を選ぶ。",en:"First, choose a drink.",ko:"먼저 한 잔을 고른다.",es:"Primero, elige una copa.",fr:"D'abord, choisissez un verre.",zh:"先选一杯。",zht:"先選一杯。",pt:"Primeiro, escolha uma taça.",de:"Zuerst einen Drink wählen.",it:"Prima, scegli un drink."},
+ prepMsg:{ja:"素材をタップして、器に入れる。",en:"Tap each ingredient to add it to the vessel.",ko:"재료를 탭해 용기에 넣는다.",es:"Toca cada ingrediente para añadirlo al recipiente.",fr:"Touchez chaque ingrédient pour l'ajouter au récipient.",zh:"点按每种素材，把它放入器皿。",zht:"點按每種素材，把它放入器皿。",pt:"Toque em cada ingrediente para o juntar ao recipiente.",de:"Jede Zutat antippen, um sie ins Gefäß zu geben.",it:"Tocca ogni ingrediente per aggiungerlo al recipiente."},
+ iceMsg:{ja:"氷をドラッグして、器に落とす（3個）。",en:"Drag the ice cubes into the vessel (3).",ko:"얼음을 드래그해 용기에 떨어뜨린다 (3개).",es:"Arrastra los cubitos al recipiente (3).",fr:"Faites glisser les glaçons dans le récipient (3).",zh:"把冰块拖入器皿（3块）。",zht:"把冰塊拖入器皿（3塊）。",pt:"Arraste os cubos de gelo para o recipiente (3).",de:"Die Eiswürfel ins Gefäß ziehen (3).",it:"Trascina i cubetti nel recipiente (3)."},
+ shakeMsg:{ja:"シェイカーを押さえて、速く左右に振る。",en:"Hold the shaker and shake it fast, side to side.",ko:"셰이커를 잡고 빠르게 좌우로 흔든다.",es:"Sujeta la coctelera y agítala rápido, de lado a lado.",fr:"Tenez le shaker et secouez vite, de gauche à droite.",zh:"按住摇酒壶，快速左右摇晃。",zht:"按住搖酒壺，快速左右搖晃。",pt:"Segure a coqueteleira e agite depressa, de um lado para o outro.",de:"Den Shaker halten und schnell hin und her shaken.",it:"Tieni lo shaker e scuotilo veloce, da un lato all'altro."},
+ stirMsg:{ja:"バースプーンを押さえて、器の中で円を描く。",en:"Hold the bar spoon and draw circles in the mixing glass.",ko:"바 스푼을 잡고 믹싱 글라스 안에서 원을 그린다.",es:"Sujeta la cucharilla y dibuja círculos en el vaso mezclador.",fr:"Tenez la cuillère de bar et dessinez des cercles dans le verre à mélange.",zh:"按住吧匙，在调酒杯里画圈。",zht:"按住吧匙，在調酒杯裡畫圈。",pt:"Segure a colher de bar e desenhe círculos no copo de mistura.",de:"Den Barlöffel halten und Kreise im Mixglas ziehen.",it:"Tieni il cucchiaio da bar e disegna cerchi nel mixing glass."},
+ pressMsg:{ja:"マドラーを押さえ続けて、ミントを潰す（香りを出す。叩かない）。",en:"Hold the muddler down to press the mint — bruise it for aroma, never tear it.",ko:"머들러를 누른 채로 민트를 눌러 향을 낸다 (찢지 않는다).",es:"Mantén el mortero presionando la menta: magúllala para el aroma, sin romperla.",fr:"Maintenez le pilon sur la menthe : écrasez-la pour le parfum, sans la déchirer.",zh:"按住捣棒压薄荷——压出香气，不要捣碎。",zht:"按住搗棒壓薄荷——壓出香氣，不要搗碎。",pt:"Mantenha o pilão a pressionar a hortelã — machuque-a pelo aroma, sem a rasgar.",de:"Den Stößel auf der Minze gedrückt halten — für das Aroma andrücken, nicht zerreißen.",it:"Tieni premuto il pestello sulla menta: schiacciala per l'aroma, senza strapparla."},
+ pourMsg:{ja:"器を押さえて下へドラッグ——傾けて、グラスへ注ぐ。",en:"Hold the vessel and drag down — tilt it and pour into the glass.",ko:"용기를 잡고 아래로 드래그 — 기울여 잔에 따른다.",es:"Sujeta el recipiente y arrastra hacia abajo: inclínalo y vierte en la copa.",fr:"Tenez le récipient et tirez vers le bas — inclinez et versez dans le verre.",zh:"按住器皿向下拖动——倾斜它，把酒倒入杯中。",zht:"按住器皿向下拖動——傾斜它，把酒倒入杯中。",pt:"Segure o recipiente e arraste para baixo — incline-o e verta para a taça.",de:"Das Gefäß halten und nach unten ziehen — kippen und ins Glas schenken.",it:"Tieni il recipiente e trascina in basso: inclinalo e versa nel bicchiere."},
+ chill:{ja:"冷え",en:"CHILL",ko:"차가움",es:"FRÍO",fr:"FRAÎCHEUR",zh:"冰凉",zht:"冰涼",pt:"FRIO",de:"KÄLTE",it:"FREDDO"},
+ again:{ja:"もう一杯作る",en:"Make another",ko:"한 잔 더 만들기",es:"Hacer otra",fr:"En faire un autre",zh:"再做一杯",zht:"再做一杯",pt:"Fazer outra",de:"Noch einen machen",it:"Fanne un altro"},
+ serve:{ja:"一杯、完成。",en:"One glass, finished.",ko:"한 잔, 완성.",es:"Una copa, terminada.",fr:"Un verre, terminé.",zh:"一杯，完成。",zht:"一杯，完成。",pt:"Uma taça, terminada.",de:"Ein Glas, fertig.",it:"Un bicchiere, finito."}
+};
+
+var DRINKS=[
+ { id:"martini", name:"Martini", method:"stir", vessel:"glass", glass:"coupe", garnish:"gOlive",
+   color:"linear-gradient(180deg,#e9e4b8,#cfc47e)", foam:0,
+   ings:[["Gin","60 ml",{ja:"ジン",en:"Gin",ko:"진",es:"Ginebra",fr:"Gin",zh:"金酒",zht:"琴酒",pt:"Gin",de:"Gin",it:"Gin"}],
+         ["Dry Vermouth","10 ml",{ja:"ドライベルモット",en:"Dry vermouth",ko:"드라이 베르무트",es:"Vermut seco",fr:"Vermouth dry",zh:"干味美思",zht:"乾味美思",pt:"Vermute seco",de:"Trockener Wermut",it:"Vermouth dry"}],
+         ["Olive","1",{ja:"オリーブ",en:"Olive",ko:"올리브",es:"Aceituna",fr:"Olive",zh:"橄榄",zht:"橄欖",pt:"Azeitona",de:"Olive",it:"Oliva"}]],
+   methodLine:{ja:"ステアで冷やし、ストレインしてカクテルグラスへ。仕上げにオリーブ。",en:"Stir with ice, strain into a cocktail glass, finish with an olive.",ko:"얼음과 함께 스터하고 스트레인해 칵테일 글라스에. 마무리는 올리브.",es:"Remueve con hielo, cuela en una copa de cóctel y termina con una aceituna.",fr:"Remuez avec la glace, filtrez dans un verre à cocktail, finissez avec une olive.",zh:"加冰搅拌，滤入鸡尾酒杯，以橄榄收尾。",zht:"加冰攪拌，濾入雞尾酒杯，以橄欖收尾。",pt:"Mexa com gelo, coe para uma taça de cocktail e termine com uma azeitona.",de:"Mit Eis rühren, in ein Cocktailglas abseihen, mit einer Olive vollenden.",it:"Mescola con ghiaccio, filtra in una coppa da cocktail e finisci con un'oliva."} },
+ { id:"sour", name:"Whiskey Sour", method:"shake", vessel:"metal", glass:"rocks", garnish:"gLemon",
+   color:"linear-gradient(180deg,#e8a83e,#b96f14)", foam:16,
+   ings:[["Bourbon","60 ml",{ja:"バーボン",en:"Bourbon",ko:"버번",es:"Bourbon",fr:"Bourbon",zh:"波本威士忌",zht:"波本威士忌",pt:"Bourbon",de:"Bourbon",it:"Bourbon"}],
+         ["Lemon Juice","20 ml",{ja:"レモンジュース",en:"Lemon juice",ko:"레몬 주스",es:"Zumo de limón",fr:"Jus de citron",zh:"柠檬汁",zht:"檸檬汁",pt:"Sumo de limão",de:"Zitronensaft",it:"Succo di limone"}],
+         ["Sugar Syrup","15 ml",{ja:"シュガーシロップ",en:"Sugar syrup",ko:"슈가 시럽",es:"Jarabe de azúcar",fr:"Sirop de sucre",zh:"糖浆",zht:"糖漿",pt:"Xarope de açúcar",de:"Zuckersirup",it:"Sciroppo di zucchero"}]],
+   methodLine:{ja:"シェイクして氷の入ったロックグラスへ。泡の層がシェイクの証拠。",en:"Shake hard, pour over ice in a rocks glass — the foam is the shake's signature.",ko:"세게 셰이크해 얼음 든 록 글라스에. 거품 층이 셰이크의 증거.",es:"Agita fuerte y vierte sobre hielo en un vaso bajo: la espuma es la firma del agitado.",fr:"Secouez fort, versez sur glace dans un verre old fashioned — la mousse est la signature du shake.",zh:"用力摇酒，倒入装冰的古典杯——泡沫层是摇酒的印记。",zht:"用力搖酒，倒入裝冰的古典杯——泡沫層是搖酒的印記。",pt:"Agite com força e verta sobre gelo num copo baixo — a espuma é a assinatura do shake.",de:"Kräftig shaken, auf Eis in ein Tumbler-Glas schenken — der Schaum ist die Signatur des Shakes.",it:"Shakera forte e versa su ghiaccio in un tumbler: la schiuma è la firma dello shake."} },
+ { id:"mojito", name:"Mojito", method:"press", vessel:"glass", glass:"high", garnish:"gMint",
+   color:"linear-gradient(180deg,#cfe3a0,#9cbd62)", foam:0,
+   ings:[["White Rum","50 ml",{ja:"ホワイトラム",en:"White rum",ko:"화이트 럼",es:"Ron blanco",fr:"Rhum blanc",zh:"白朗姆酒",zht:"白蘭姆酒",pt:"Rum branco",de:"Weißer Rum",it:"Rum bianco"}],
+         ["Lime","1/2",{ja:"ライム",en:"Lime",ko:"라임",es:"Lima",fr:"Citron vert",zh:"青柠",zht:"萊姆",pt:"Lima",de:"Limette",it:"Lime"}],
+         ["Mint","8 leaves",{ja:"ミント",en:"Mint",ko:"민트",es:"Menta",fr:"Menthe",zh:"薄荷",zht:"薄荷",pt:"Hortelã",de:"Minze",it:"Menta"}],
+         ["Soda","top",{ja:"ソーダ",en:"Soda",ko:"소다",es:"Soda",fr:"Eau gazeuse",zh:"苏打水",zht:"蘇打水",pt:"Soda",de:"Soda",it:"Soda"}]],
+   methodLine:{ja:"グラスの中でミントを潰し、氷とソーダで仕上げる、ビルドの一杯。",en:"Built in the glass: press the mint, then ice and soda to finish.",ko:"글라스 안에서 민트를 누르고, 얼음과 소다로 마무리하는 빌드 한 잔.",es:"Se construye en el vaso: prensa la menta y termina con hielo y soda.",fr:"Construit dans le verre : pressez la menthe, puis glace et eau gazeuse pour finir.",zh:"在杯中制作：压薄荷，再以冰和苏打水完成。",zht:"在杯中製作：壓薄荷，再以冰和蘇打水完成。",pt:"Construído no copo: prense a hortelã e termine com gelo e soda.",de:"Im Glas gebaut: Minze andrücken, dann Eis und Soda zum Vollenden.",it:"Costruito nel bicchiere: premi la menta, poi ghiaccio e soda per finire."} }
+];
+
+var $=function(id){return document.getElementById(id);};
+var bench=$("bench"), stage=$("stage"), vessel=$("vessel"), vliq=$("vliq"), glassEl=$("glass"), gfill=$("gfill"), gfoam=$("gfoam");
+var state={ drink:null, step:0, added:0, ice:0, work:0, poured:0, holding:false, lastX:0, lastY:0, lastT:0, angle:null };
+var REDUCED=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+$("back").textContent=T(UI.back); $("ttl").textContent=T(UI.ttl); $("sig").textContent=T(UI.sig); $("lede").textContent=T(UI.lede); $("again").textContent=T(UI.again);
+
+var pick=$("pick");
+DRINKS.forEach(function(d,i){
+  var b=document.createElement("button"); b.type="button"; b.textContent=d.name;
+  b.addEventListener("click",function(){ choose(i); });
+  pick.appendChild(b);
+});
+function renderSteps(){
+  var names=UI.steps[L]||UI.steps.en, s=$("steps"); s.innerHTML="";
+  names.forEach(function(n,i){ var sp=document.createElement("span"); sp.textContent=n; if(state.drink){ if(i<state.step) sp.className="done"; else if(i===state.step) sp.className="on"; } s.appendChild(sp); });
+}
+function setMsg(m,sub){ $("msg").textContent=m||""; $("sub").textContent=sub||""; }
+function setMeter(on,label,frac){ $("meter").hidden=!on; $("meterLab").textContent=on?(label||""):""; if(on) $("meterFill").style.width=Math.min(100,Math.round(frac*100))+"%"; }
+
+function reset(){
+  state={ drink:state.drink, step:0, added:0, ice:0, work:0, poured:0, holding:false, lastX:0, lastY:0, lastT:0, angle:null };
+  vliq.style.height="0%"; gfill.style.height="0%"; gfoam.style.height="0"; gfoam.style.opacity="0";
+  vessel.className="vessel"; vessel.style.transform="translateX(-50%)";
+  glassEl.className="glass"; ["gOlive","gLemon","gMint"].forEach(function(id){ $(id).className="garnish "+(id==="gOlive"?"g-olive":id==="gLemon"?"g-lemon":"g-mint"); });
+  $("spoon").style.display="none"; $("presser").style.display="none";
+  stage.querySelectorAll(".ice").forEach(function(x){ x.remove(); });
+  $("doneCard").className="done-card"; setMeter(false);
+}
+function choose(i){
+  state.drink=DRINKS[i];
+  pick.querySelectorAll("button").forEach(function(b,j){ b.classList.toggle("on", i===j); });
+  reset(); state.step=0; renderSteps(); prepStage();
+}
+function prepStage(){
+  state.step=0; renderSteps(); setMsg(T(UI.prepMsg));
+  var d=state.drink, row=$("ingrow"); row.innerHTML="";
+  vessel.className="vessel"+(d.vessel==="metal"?" metal":"");
+  d.ings.forEach(function(ing){
+    var b=document.createElement("button"); b.type="button"; b.className="ing";
+    b.textContent=T(ing[2]); var sm=document.createElement("small"); sm.textContent=ing[1]; b.appendChild(sm);
+    b.addEventListener("click",function(){
+      b.classList.add("added"); state.added++;
+      vliq.style.background=d.color; vliq.style.height=Math.round(state.added/d.ings.length*38)+"%";
+      if(state.added>=d.ings.length) setTimeout(iceStage, 350);
+    });
+    row.appendChild(b);
+  });
+}
+function iceStage(){
+  state.step=1; renderSteps(); $("ingrow").innerHTML=""; setMsg(T(UI.iceMsg));
+  var pos=[[8,18],[64,8],[118,26]];
+  pos.forEach(function(p,i){
+    var c=document.createElement("div"); c.className="ice"; c.style.left=p[0]+"px"; c.style.top=p[1]+"px"; c.dataset.home=p[0]+","+p[1];
+    stage.appendChild(c); dragIce(c);
+  });
+}
+function dragIce(c){
+  var sx=0, sy=0, ox=0, oy=0, held=false;
+  c.addEventListener("pointerdown",function(e){ held=true; c.classList.add("held"); c.setPointerCapture(e.pointerId);
+    var r=c.getBoundingClientRect(), sr=stage.getBoundingClientRect(); sx=e.clientX; sy=e.clientY; ox=r.left-sr.left; oy=r.top-sr.top; e.preventDefault(); });
+  c.addEventListener("pointermove",function(e){ if(!held) return;
+    c.style.left=(ox+e.clientX-sx)+"px"; c.style.top=(oy+e.clientY-sy)+"px"; });
+  c.addEventListener("pointerup",function(e){ if(!held) return; held=false; c.classList.remove("held");
+    var cr=c.getBoundingClientRect(), vr=vessel.getBoundingClientRect();
+    var cx=cr.left+cr.width/2, cy=cr.top+cr.height/2;
+    if(cx>vr.left-6&&cx<vr.right+6&&cy>vr.top-6&&cy<vr.bottom+10){
+      c.classList.add("in"); state.ice++;
+      if(state.ice>=3) setTimeout(workStage, 300);
+    } else { var h=c.dataset.home.split(","); c.style.left=h[0]+"px"; c.style.top=h[1]+"px"; }
+  });
+}
+function workStage(){
+  state.step=2; renderSteps(); state.work=0;
+  var d=state.drink;
+  if(d.method==="shake"){ vessel.classList.add("metal"); setMsg(T(UI.shakeMsg)); }
+  if(d.method==="stir"){ $("spoon").style.display="block"; setMsg(T(UI.stirMsg)); }
+  if(d.method==="press"){ $("presser").style.display="block"; setMsg(T(UI.pressMsg)); }
+  setMeter(true, T(UI.chill), 0);
+}
+function pourStage(){
+  state.step=3; renderSteps(); setMeter(false); setMsg(T(UI.pourMsg));
+  var d=state.drink;
+  glassEl.className="glass show "+d.glass;
+  gfill.style.background=d.color;
+  if(d.foam){ gfoam.style.height=d.foam+"%"; }
+  $("spoon").style.display="none"; $("presser").style.display="none";
+}
+function serveStage(){
+  state.step=4; renderSteps(); setMsg(T(UI.serve));
+  var d=state.drink;
+  vessel.style.transform="translateX(-50%)";
+  vliq.style.height="0%";
+  if(d.foam) gfoam.style.opacity="1";
+  $(d.garnish).classList.add("show");
+  var card=$("doneCard"); card.classList.add("show");
+  $("doneName").textContent=d.name;
+  var ul=$("doneList"); ul.innerHTML="";
+  d.ings.forEach(function(ing){ var li=document.createElement("li"); li.textContent=T(ing[2])+" — "+ing[1]; ul.appendChild(li); });
+  $("doneMethod").textContent=T(d.methodLine);
+  card.scrollIntoView({behavior: REDUCED?"auto":"smooth", block:"nearest"});
+}
+$("again").addEventListener("click",function(){ if(state.drink) choose(DRINKS.indexOf(state.drink)); });
+
+/* ---- the touch work: shake / stir / press / pour, all direct manipulation ---- */
+function benchPos(e){ var r=stage.getBoundingClientRect(); return { x:e.clientX-r.left, y:e.clientY-r.top }; }
+bench.addEventListener("pointerdown",function(e){
+  if(!state.drink) return;
+  if(e.target.closest(".ing")||e.target.closest(".ice")||e.target.closest("button")) return;
+  state.holding=true; var p=benchPos(e); state.lastX=p.x; state.lastY=p.y; state.lastT=performance.now(); state.angle=null;
+  bench.setPointerCapture(e.pointerId);
+});
+bench.addEventListener("pointermove",function(e){
+  if(!state.holding||!state.drink) return;
+  var p=benchPos(e), now=performance.now(), dt=Math.max(1,now-state.lastT);
+  var d=state.drink;
+  if(state.step===2){
+    if(d.method==="shake"){
+      /* distance-based: ~6 hard side-to-side strokes fill the chill meter */
+      state.work+=(Math.abs(p.x-state.lastX)+Math.abs(p.y-state.lastY)*0.5)*0.09;
+      vessel.style.transform="translateX(calc(-50% + "+Math.round(Math.sin(now*0.05)*7)+"px)) rotate("+Math.round(Math.sin(now*0.043)*4)+"deg)";
+    } else if(d.method==="stir"){
+      var vr=vessel.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+      var cx=vr.left-sr.left+vr.width/2, cy=vr.top-sr.top+vr.height/2;
+      var a=Math.atan2(p.y-cy,p.x-cx);
+      if(state.angle!==null){ var da=a-state.angle; if(da>Math.PI)da-=2*Math.PI; if(da<-Math.PI)da+=2*Math.PI; state.work+=Math.abs(da)/(2*Math.PI)*16; 
+        $("spoon").style.transform="rotate("+Math.round(a*180/Math.PI+90)+"deg)"; }
+      state.angle=a;
+    } else if(d.method==="press"){
+      $("presser").style.transform="scaleY(.82)"; /* time-based accrual runs on the tick below */
+    }
+    if(REDUCED) state.work+=2;
+    state.work=Math.min(100,state.work);
+    setMeter(true,T(UI.chill),state.work/100);
+    if(state.work>=100){ state.holding=false; if(d.method==="shake") vessel.classList.add("frosted"); setTimeout(pourStage,300); }
+  } else if(state.step===3){
+    var dy=p.y-state.lastY;
+    if(dy>0){ state.poured+=dy/2.6; }
+    state.poured=Math.min(100,Math.max(0,state.poured));
+    var tilt=Math.min(64, state.poured*0.64);
+    vessel.style.transform="translateX(-50%) rotate(-"+tilt+"deg)";
+    vessel.style.transformOrigin="70% 90%";
+    gfill.style.height=Math.round(state.poured*0.92)+"%";
+    vliq.style.height=Math.round(38*(1-state.poured/100))+"%";
+    if(state.poured>=98){ state.holding=false; setTimeout(serveStage,350); }
+  }
+  state.lastX=p.x; state.lastY=p.y; state.lastT=now;
+});
+function endHold(){
+  if(state.drink&&state.step===2&&state.drink.method==="press"){ $("presser").style.transform=""; }
+  if(state.drink&&state.step===2&&state.drink.method==="shake"){ vessel.style.transform="translateX(-50%)"; }
+  state.holding=false;
+}
+bench.addEventListener("pointerup",endHold);
+bench.addEventListener("pointercancel",endHold);
+/* press accrues by holding time, checked on a slow tick */
+setInterval(function(){
+  if(state.holding&&state.drink&&state.step===2&&state.drink.method==="press"&&state.work<100){
+    state.work=Math.min(100,state.work+100/24); /* 24 ticks x 100ms = ~2.4s of holding in total */
+    setMeter(true,T(UI.chill),state.work/100);
+    if(state.work>=100){ state.holding=false; setTimeout(pourStage,300); }
+  }
+},100);
+/* taps also count a little (reduced-motion / trackpad path) */
+bench.addEventListener("click",function(e){
+  if(!state.drink||state.step!==2) return;
+  if(e.target.closest(".ing")||e.target.closest(".ice")||e.target.closest("button")) return;
+  state.work=Math.min(100,state.work+7);
+  setMeter(true,T(UI.chill),state.work/100);
+  if(state.work>=100){ if(state.drink.method==="shake") vessel.classList.add("frosted"); setTimeout(pourStage,300); }
+});
+
+setMsg(T(UI.pickDrink)); renderSteps();
+})();
+</script>
+</body>
+</html>

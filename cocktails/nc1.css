@@ -1,0 +1,25 @@
+/* COCKTAILS adoption round 2 (2026-12-22, lane 2C) — NC-1 pill glide + NC-2 entrance.
+   Additive only. The pill layer activates only when JS adds html.nc1-on;
+   without JS the original .on fill remains exactly as designed. */
+html.nc1-on .nav button.on, html.nc1-on .axis button.on { background: transparent; }
+.nav, .axis { position: relative; }
+.nc1-pill {
+  position: absolute; top: 0; left: 0; height: 0; width: 0; border-radius: 999px;
+  pointer-events: none; z-index: 0;
+  transition: transform .52s cubic-bezier(.32,1.35,.42,1), width .52s cubic-bezier(.32,1.35,.42,1), height .52s cubic-bezier(.32,1.35,.42,1), opacity .2s ease;
+}
+.nc1-pill.gold { background: var(--gold); }
+.nc1-pill.gold2 { background: var(--gold2); }
+.nc1-pill.snap { transition: none; }
+.nav button, .axis button { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .nc1-pill { transition: none; } }
+
+/* NC-2 entrance (inserted by nc1.js after the ingredient-to-glass chain) */
+.nc2-ent {
+  display: block; max-width: 1060px; margin: 10px auto 0; padding: 16px 18px;
+  border: 1px solid var(--line); border-radius: 14px; text-decoration: none;
+  background: linear-gradient(160deg, rgba(201,162,75,.10), rgba(0,0,0,.12));
+  color: var(--ink, #EDE6D6); font-weight: 800; letter-spacing: .04em; font-size: 15.5px; line-height: 1.5;
+}
+.nc2-ent small { display: block; font-weight: 600; letter-spacing: .02em; font-size: 12.5px; color: var(--dim); margin-top: 3px; }
+.nc2-ent:active { transform: scale(.995); }
