@@ -16,6 +16,37 @@ var dual = null;           // learn language while long-pressing
 var mode = 'book';
 var hist = [];             // detail history stack of vids
 
+/* ---------- study state (Phase C: known flags + quiz stats, on-device only) ---------- */
+var known = {}, qstats = {};
+try { known = JSON.parse(localStorage.getItem('vocab-known') || '{}') || {}; } catch (e) { known = {}; }
+try { qstats = JSON.parse(localStorage.getItem('vocab-quiz') || '{}') || {}; } catch (e) { qstats = {}; }
+function saveKnown(){ try { localStorage.setItem('vocab-known', JSON.stringify(known)); } catch (e) {} }
+function saveQstats(){ try { localStorage.setItem('vocab-quiz', JSON.stringify(qstats)); } catch (e) {} }
+function isKnown(e){ return !!(e && known[e.vid]); }
+function toggleKnown(e){
+  if (!e) return;
+  if (known[e.vid]) delete known[e.vid]; else known[e.vid] = 1;
+  saveKnown(); updateProgress(); repaintOpenWalls();
+  if (mode === 'card') paintCard();
+}
+var SPEAK_LANG = {ja:'ja-JP',en:'en-US',ko:'ko-KR',es:'es-ES',fr:'fr-FR',zh:'zh-CN',zht:'zh-TW',pt:'pt-PT',de:'de-DE',it:'it-IT'};
+function speakText(text, L){
+  if (!text || !window.speechSynthesis) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = SPEAK_LANG[L] || 'en-US';
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function updateProgress(){
+  document.querySelectorAll('[data-prog]').forEach(function(el){
+    var list = genreEntries[el.getAttribute('data-prog')] || [], c = 0;
+    list.forEach(function(e){ if (known[e.vid]) c++; });
+    el.textContent = list.length ? (T('known') + ' ' + c + '/' + list.length) : '';
+  });
+}
+
 function T(key){ var s = UI[key]; return (s && (s[lang] || s.en || s.ja)) || key; }
 function dispLang(){ return dual || lang; }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -62,6 +93,10 @@ function applyStatic(){
   $('aboutText').textContent = T('aboutText');
   $('footCount').textContent = DATA.length.toLocaleString() + ' ' + T('wordsUnit') + ' · 10 ' + (UI.langsWord ? '' : '') ;
   $('genreLab').textContent = T('genre');
+  $('modeQuiz').textContent = T('quizMode');
+  $('deckReviewLab').textContent = T('reviewOnly');
+  $('deckSpeak').textContent = T('speak');
+  fillQuizControls();
   $('shuffleBtn').textContent = T('shuffle');
   $('prevBtn').textContent = T('prev');
   $('nextBtn').textContent = T('next');
@@ -94,6 +129,7 @@ function tileHTML(e){
   return '<button class="tile" data-vid="' + e.vid + '" style="--gc:' + g.c + '">' +
     (w.l !== dispLang() ? '<span class="tlang">' + w.l.toUpperCase() + '</span>' : '') +
     '<span class="tw">' + esc(w.t) + '</span>' + learnLineHTML(e) + dotsHTML(e) +
+    (isKnown(e) ? '<span class="tknown">\u2713 ' + esc(T('known')) + '</span>' : '') +
     '<span class="ts">' + esc(g.n[lang] || g.n.en) + (e.s ? ' · ' + esc(e.s) : '') + '</span></button>';
 }
 function renderWallInto(el, list, shown){
@@ -118,6 +154,7 @@ function buildSections(){
         '<span class="motif" style="background:' + g.c + '"><svg><use href="#m-' + g.m + '"/></svg></span>' +
         '<h2>' + esc(g.n[lang] || g.n.en) + '</h2>' +
         '<span class="sec-count">' + list.length.toLocaleString() + ' ' + T('wordsUnit') + '</span>' +
+        '<span class="sec-prog" data-prog="' + g.k + '"></span>' +
         '<svg class="sec-chev" width="18" height="18" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
       '</button>' +
       '<div class="sec-body"><div class="wall"></div>' +
@@ -139,6 +176,7 @@ function buildSections(){
     });
     sec._paint = paint;
   });
+  updateProgress();
 }
 function repaintOpenWalls(){
   document.querySelectorAll('.gsec.open .wall').forEach(function(w){ var sec = w.closest('.gsec'); if (sec && sec._paint) sec._paint(); });
@@ -195,6 +233,10 @@ function openDetail(vid, push){
       esc(g.n[lang] || g.n.en) + ' · ' + esc(window.VOCAB_ROOM_NAMES[e.r] || e.r) + '</div>' +
     '<div class="d-word">' + esc(nameFor(e, dispLang()).t) + '</div>' +
     (e.s ? '<div class="d-sub">' + esc(e.s) + '</div>' : '') +
+    '<div class="d-actions">' +
+      '<button class="toolbtn small" data-speak="' + e.vid + '">' + esc(T('speak')) + '</button>' +
+      '<button class="toolbtn small" data-known="' + e.vid + '">' + (isKnown(e) ? '\u2713 ' + esc(T('known')) : esc(T('markKnown'))) + '</button>' +
+    '</div>' +
     '<div class="d-sec">' + T('allLangs') + '</div>' +
     '<table class="langtab">' + rows + '</table>' +
     ((e.a && e.a.length) ? '<div class="d-sec">' + T('aliases') + '</div><div class="aliasrow">' +
@@ -219,6 +261,12 @@ $('backBtn').addEventListener('click', function(){
 });
 document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !$('modalWrap').hidden) closeDetail(); });
 document.addEventListener('click', function(ev){
+  var sp = ev.target.closest('[data-speak]');
+  if (sp){ var se = byVid[sp.getAttribute('data-speak')]; if (se){ var w = nameFor(se, dispLang()); speakText(w.t, w.l); } return; }
+  var kn = ev.target.closest('[data-known]');
+  if (kn){ var ke = byVid[kn.getAttribute('data-known')]; if (ke){ toggleKnown(ke); if (hist.length) openDetail(hist[hist.length - 1], false); } return; }
+});
+document.addEventListener('click', function(ev){
   var t = ev.target.closest('[data-vid]');
   if (t){ if (suppressClick){ suppressClick = false; return; } openDetail(t.getAttribute('data-vid')); }
 });
@@ -226,11 +274,20 @@ document.addEventListener('click', function(ev){
 /* ---------- flashcards ---------- */
 var deck = { genre: window.VOCAB_GENRES[0].k, list: [], idx: 0, flipped: false };
 function buildDeck(){
-  deck.list = genreEntries[deck.genre].filter(function(e){ return e.n[lang] || e.n.en || e.n.ja; });
+  var ro = $('deckReviewOnly') && $('deckReviewOnly').checked;
+  deck.list = genreEntries[deck.genre].filter(function(e){ return (e.n[lang] || e.n.en || e.n.ja) && (!ro || !known[e.vid]); });
   deck.idx = 0; deck.flipped = false; paintCard();
 }
 function paintCard(){
-  var e = deck.list[deck.idx]; if (!e) return;
+  var e = deck.list[deck.idx];
+  if (!e){
+    $('ffWord').textContent = '\u2713 ' + T('known');
+    $('ffSub').textContent = ''; $('fbWord').textContent = ''; $('fbSub').textContent = '';
+    $('ffGenre').textContent = ''; $('fbGenre').textContent = '';
+    $('deckCount').textContent = '0 / 0';
+    $('deckKnown').textContent = T('markKnown');
+    return;
+  }
   var g = GN[e.g];
   $('fcard').classList.toggle('flipped', deck.flipped);
   $('ffGenre').textContent = (g.n[lang] || g.n.en) + ' · ' + (window.VOCAB_LANG_NAMES[lang]);
@@ -243,6 +300,7 @@ function paintCard(){
   else { bw.textContent = T('notRecorded'); bw.classList.add('missing'); }
   $('fbSub').textContent = (window.VOCAB_ROOM_NAMES[e.r] || e.r) + ' · ' + e.sid;
   $('deckCount').textContent = (deck.idx + 1) + ' / ' + deck.list.length;
+  $('deckKnown').textContent = isKnown(e) ? '\u2713 ' + T('known') : T('markKnown');
 }
 $('fcard').addEventListener('click', function(){ if (suppressClick){ suppressClick = false; return; } deck.flipped = !deck.flipped; paintCard(); });
 $('prevBtn').addEventListener('click', function(){ deck.idx = (deck.idx - 1 + deck.list.length) % deck.list.length; deck.flipped = false; paintCard(); });
@@ -252,6 +310,16 @@ $('shuffleBtn').addEventListener('click', function(){
   deck.idx = 0; deck.flipped = false; paintCard();
 });
 $('deckGenre').addEventListener('change', function(ev){ deck.genre = ev.target.value; buildDeck(); });
+$('deckReviewOnly').addEventListener('change', buildDeck);
+$('deckSpeak').addEventListener('click', function(){
+  var e = deck.list[deck.idx]; if (!e) return;
+  if (deck.flipped){ if (e.n[learn]) speakText(e.n[learn], learn); }
+  else { var w = nameFor(e, lang); speakText(w.t, w.l); }
+});
+$('deckKnown').addEventListener('click', function(){
+  var e = deck.list[deck.idx]; if (!e) return;
+  toggleKnown(e);
+});
 document.addEventListener('keydown', function(ev){
   if (mode !== 'card' || !$('modalWrap').hidden) return;
   if (ev.key === 'ArrowRight') $('nextBtn').click();
@@ -261,21 +329,26 @@ document.addEventListener('keydown', function(ev){
 
 /* ---------- mode switch ---------- */
 function setMode(m){
+  if (window.VOCAB_MAP_LEAVE) window.VOCAB_MAP_LEAVE();
   mode = m;
   $('modeBook').classList.toggle('on', m === 'book');
   $('modeCard').classList.toggle('on', m === 'card');
+  $('modeQuiz').classList.toggle('on', m === 'quiz');
   $('bookView').hidden = m !== 'book';
   $('cardView').hidden = m !== 'card';
+  $('quizView').hidden = m !== 'quiz';
   if (m === 'card' && !deck.list.length) buildDeck(); else if (m === 'card') paintCard();
 }
 $('modeBook').addEventListener('click', function(){ setMode('book'); });
 $('modeCard').addEventListener('click', function(){ setMode('card'); });
+$('modeQuiz').addEventListener('click', function(){ setMode('quiz'); });
 
 /* ---------- language controls ---------- */
 $('langSel').addEventListener('change', function(ev){
   lang = ev.target.value; localStorage.setItem('vocab-lang', lang);
   if (learn === lang){ learn = lang === 'en' ? 'ja' : 'en'; localStorage.setItem('vocab-learn', learn); }
   applyStatic(); buildSections(); if ($('search').value) doSearch($('search').value);
+  $('quizStage').hidden = true; $('quizResult').hidden = true;
   buildDeck(); if (!$('modalWrap').hidden && hist.length) openDetail(hist[hist.length - 1], false);
 });
 $('learnSel').addEventListener('change', function(ev){
@@ -305,6 +378,118 @@ document.addEventListener('pointerdown', function(ev){
 });
 ['pointerup','pointercancel','pointerleave'].forEach(function(t){
   document.addEventListener(t, function(){ clearTimeout(pressTimer); if (dual) dualOff(); }, { passive: true });
+});
+
+/* ---------- quiz ---------- */
+var quiz = { list: [], idx: 0, score: 0, missed: [], dir: 'toLearn', locked: false, cur: null };
+function fillQuizControls(){
+  var qg = $('quizGenre'); if (!qg) return;
+  var cur = qg.value || 'all';
+  qg.innerHTML = '<option value="all">' + esc(T('allGenres')) + '</option>' + window.VOCAB_GENRES.map(function(g){
+    return '<option value="' + g.k + '">' + esc(g.n[lang] || g.n.en) + '</option>';
+  }).join('');
+  qg.value = cur; if (!qg.value) qg.value = 'all';
+  $('quizGenreLab').textContent = T('genre');
+  $('quizDirLab').textContent = T('quizDir');
+  var qd = $('quizDir');
+  qd.options[0].textContent = T('dirToLearn');
+  qd.options[1].textContent = T('dirToDisp');
+  qd.value = quiz.dir;
+  $('quizReviewLab').textContent = T('reviewOnly');
+  $('quizStart').textContent = T('quizStart');
+  $('quizNext').textContent = T('quizNext');
+  $('quizAgain').textContent = T('quizAgain');
+  $('quizMissedTitle').textContent = T('missedWords');
+  $('quizSpeak').textContent = T('speak');
+  $('quizEmpty').textContent = T('quizEmpty');
+}
+function shuffleArr(a){
+  for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function quizPool(){
+  var gk = $('quizGenre').value || 'all';
+  var ro = $('quizReviewOnly').checked;
+  var src = gk === 'all' ? DATA : (genreEntries[gk] || []);
+  return src.filter(function(e){ return e.n[lang] && e.n[learn] && e.n[lang] !== e.n[learn] && (!ro || !known[e.vid]); });
+}
+function quizStartRun(){
+  var pool = quizPool();
+  if (pool.length < 4){
+    $('quizEmpty').hidden = false; $('quizStage').hidden = true; $('quizResult').hidden = true; return;
+  }
+  $('quizEmpty').hidden = true;
+  quiz.dir = $('quizDir').value || 'toLearn';
+  quiz.list = shuffleArr(pool.slice()).slice(0, 10);
+  quiz.idx = 0; quiz.score = 0; quiz.missed = []; quiz.locked = false;
+  $('quizResult').hidden = true; $('quizStage').hidden = false;
+  paintQuizQ();
+}
+function paintQuizQ(){
+  var e = quiz.list[quiz.idx];
+  if (!e){ quizFinish(); return; }
+  quiz.cur = e; quiz.locked = false;
+  var fromL = quiz.dir === 'toLearn' ? lang : learn;
+  var toL = quiz.dir === 'toLearn' ? learn : lang;
+  $('quizProg').textContent = T('questionOf') + ' ' + (quiz.idx + 1) + ' / ' + quiz.list.length;
+  $('quizScoreLive').textContent = T('correct') + ' ' + quiz.score;
+  $('quizGenreName').textContent = (GN[e.g].n[lang] || GN[e.g].n.en) + ' \u00b7 ' + window.VOCAB_LANG_NAMES[fromL];
+  $('quizWord').textContent = e.n[fromL];
+  var pool = shuffleArr(quizPool().filter(function(x){ return x.vid !== e.vid; }));
+  var opts = [e], seenT = {}; seenT[e.n[toL]] = 1;
+  for (var i = 0; i < pool.length && opts.length < 4; i++){
+    if (!seenT[pool[i].n[toL]]){ seenT[pool[i].n[toL]] = 1; opts.push(pool[i]); }
+  }
+  shuffleArr(opts);
+  $('quizChoices').innerHTML = opts.map(function(o){
+    return '<button class="qchoice" data-qvid="' + o.vid + '">' + esc(o.n[toL]) + '</button>';
+  }).join('');
+  $('quizFeedback').hidden = true; $('quizNext').hidden = true;
+}
+$('quizChoices').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-qvid]');
+  if (!b || quiz.locked || !quiz.cur) return;
+  quiz.locked = true;
+  var e = quiz.cur;
+  var toL = quiz.dir === 'toLearn' ? learn : lang;
+  var ok = b.getAttribute('data-qvid') === e.vid;
+  var st = qstats[e.vid] || [0, 0];
+  st[1]++; if (ok) st[0]++;
+  qstats[e.vid] = st; saveQstats();
+  document.querySelectorAll('#quizChoices .qchoice').forEach(function(c){
+    if (c.getAttribute('data-qvid') === e.vid) c.classList.add('good');
+    else if (c === b) c.classList.add('bad');
+    c.disabled = true;
+  });
+  if (ok) quiz.score++; else quiz.missed.push(e);
+  $('quizScoreLive').textContent = T('correct') + ' ' + quiz.score;
+  $('quizFeedback').textContent = ok ? ('\u2713 ' + T('correct')) : (T('incorrect') + ' \u2014 ' + e.n[toL]);
+  $('quizFeedback').hidden = false;
+  $('quizNext').textContent = quiz.idx + 1 >= quiz.list.length ? T('quizScore') : T('quizNext');
+  $('quizNext').hidden = false;
+});
+$('quizNext').addEventListener('click', function(){
+  quiz.idx++;
+  if (quiz.idx >= quiz.list.length) quizFinish(); else paintQuizQ();
+});
+function quizFinish(){
+  $('quizStage').hidden = true;
+  $('quizResult').hidden = false;
+  $('quizScoreText').textContent = T('quizScore') + ': ' + quiz.score + ' / ' + quiz.list.length;
+  $('quizPerfect').hidden = quiz.missed.length > 0;
+  $('quizPerfect').textContent = T('noMissed');
+  $('quizMissedTitle').hidden = quiz.missed.length === 0;
+  $('quizMissed').innerHTML = quiz.missed.map(function(e){
+    var g = GN[e.g];
+    return '<button class="relchip" data-vid="' + e.vid + '" style="--gc:' + g.c + '"><small>' + esc(g.n[lang] || g.n.en) + '</small>' + esc(nameFor(e, dispLang()).t) + '</button>';
+  }).join('');
+}
+$('quizStart').addEventListener('click', quizStartRun);
+$('quizAgain').addEventListener('click', quizStartRun);
+$('quizSpeak').addEventListener('click', function(){
+  if (!quiz.cur) return;
+  var fromL = quiz.dir === 'toLearn' ? lang : learn;
+  speakText(quiz.cur.n[fromL], fromL);
 });
 
 /* ---------- init ---------- */
