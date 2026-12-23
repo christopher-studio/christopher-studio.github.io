@@ -138,11 +138,26 @@ function renderLenses() {
   return cards.map(c => `<div class="lenscard"><span class="tag2">${esc(c.tag)}</span><h3>${esc(L(c, "h"))}</h3><p>${esc(L(c, "p"))}</p><p class="src">${esc(t("source"))}: ${esc(L(c, "src"))}</p></div>`).join("");
 }
 const VIEWS = { scenes: renderScenes, countries: renderCountries, compare: renderCompare, reverse: renderReverse, service: renderService, folk: renderFolk, lenses: renderLenses };
+/* stat chips act as tabs: tap a total to jump to the view that holds it.
+   Delegated (the chips are re-rendered with #stats on every render). */
+function statChipGo(st) {
+  const b = document.querySelector(`.tab[data-tab="${st.dataset.go}"]`);
+  if (b) b.click();
+}
+document.addEventListener("click", e => {
+  const st = e.target.closest && e.target.closest("#stats .stat[data-go]");
+  if (st) statChipGo(st);
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const st = e.target.closest && e.target.closest("#stats .stat[data-go]");
+  if (st) { e.preventDefault(); statChipGo(st); }
+});
 function render() {
   $("#stats").innerHTML =
-    `<span class="stat"><b>${D.rules.length}</b> ${esc(t("rulesUnit"))}</span><span class="stat"><b>${D.countries.length}</b> ${esc(t("countriesUnit"))}</span>` +
-    `<span class="stat"><b>${D.compares.length}</b> ${esc(t("compareUnit"))}</span><span class="stat"><b>${D.service.length}</b> ${esc(t("serviceUnit"))}</span>` +
-    `<span class="stat"><b>${D.folk.length}</b> ${esc(t("folkUnit"))}</span>`;
+    `<span class="stat" data-go="scenes" role="button" tabindex="0"><b>${D.rules.length}</b> ${esc(t("rulesUnit"))}</span><span class="stat" data-go="countries" role="button" tabindex="0"><b>${D.countries.length}</b> ${esc(t("countriesUnit"))}</span>` +
+    `<span class="stat" data-go="compare" role="button" tabindex="0"><b>${D.compares.length}</b> ${esc(t("compareUnit"))}</span><span class="stat" data-go="service" role="button" tabindex="0"><b>${D.service.length}</b> ${esc(t("serviceUnit"))}</span>` +
+    `<span class="stat" data-go="folk" role="button" tabindex="0"><b>${D.folk.length}</b> ${esc(t("folkUnit"))}</span>`;
   const now = new Date();
   const pick = D.rules[Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) % D.rules.length];
   $("#today").innerHTML = `<div class="card"><span class="lab">${esc(t("today"))} — ${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()}</span>
