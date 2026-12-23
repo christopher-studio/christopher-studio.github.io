@@ -706,6 +706,19 @@ body.mood-work #moodTint{background:#FFE9A8;opacity:.05}
 .ag-gauge-actions{margin-top:10px;text-align:right}
 .ag-gauge-actions:empty{display:none}
 .ag-gauge-dismiss{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--dim);background:transparent;border:1px solid var(--edge);border-radius:99px;padding:5px 10px;cursor:pointer}
+/* Standalone (installed app): the install instructions are no
+   longer needed — the app is already installed (owner decision
+   2026-12-22). The offline section and the tips stay. */
+@media (display-mode: standalone){
+  #appGuideSecDoor, #appGuideSecDoor + ol,
+  #appGuideSecRooms, #appGuideRoomsIntro, #appGuideRoomsIntro + ol,
+  #appGuideTipPc{ display:none !important; }
+}
+html.is-standalone #appGuideSecDoor, html.is-standalone #appGuideSecDoor + ol,
+html.is-standalone #appGuideSecRooms, html.is-standalone #appGuideRoomsIntro,
+html.is-standalone #appGuideRoomsIntro + ol,
+html.is-standalone #appGuideTipPc{ display:none !important; }
+
 .ag-gauge-dismiss:hover{color:var(--bone);border-color:var(--amber)}
 .ag-gauge-dismiss:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .ag-close{
@@ -1843,6 +1856,77 @@ body.sq .tile-sub{height:32px}
   body.sq .studio-rpt-btn{font-size:0;line-height:0;padding:5px 7px;gap:0}
 }
 </style>
+<style id="portal-motion-boost">
+/* ===== motion boost 2026-12-22 (Ryuichi: every card, flashier, always
+   moving). Motion only: no art geometry, colour or layout changes.
+   Keyframes below REDEFINE same-named keyframes from the main sheet
+   (later in the cascade, so these win): same travel paths, bigger
+   amplitude and far less standing still. Everything stays
+   transform/opacity, so the compositor carries it. ===== */
+
+/* ARCADE - the knight hops twice per 8s lap (was once per 11s); the
+   ghost's drift is ~1.8x wider so it actually reads at card size */
+@keyframes knightlife{0%,100%{translate:0 0}4%{translate:-13px -16px}7%,9.5%{translate:-26px 0}12%{translate:-13px -16px}15%,50%{translate:0 0}54%{translate:-13px -16px}57%,59.5%{translate:-26px 0}62%{translate:-13px -16px}65%{translate:0 0}}
+.inview .mot-knight{animation-duration:8s}
+@keyframes blinkylife{0%,74%,87%,100%{translate:0 0}10%{translate:2px -3px}22%{translate:4px -1px}34%{translate:1.8px -4.3px}46%{translate:-1.6px -2px}57%{translate:-3.4px -3.6px}67%{translate:-1.1px -.5px}78%{translate:.4px -.4px}80.5%,83.5%{translate:8px -1.8px}93%{translate:1.3px -2.3px}}
+.inview .mot-ghost{animation-duration:9.5s}
+
+/* COCKTAILS - the pour driver looks for a .ck-bottle that the current
+   art no longer has, so it never runs; the living motion is put on the
+   pieces the art does have: fizz rising in the coupe, the pick swaying,
+   the citrus wheel rocking, the surface sloshing wider */
+[data-logo="cocktails"] .ck-liquid{animation-duration:4s}
+@keyframes ckliq{0%,100%{transform:rotate(-3.6deg)}50%{transform:rotate(3.6deg)}}
+[data-logo="cocktails"] .ck-fizz{transform-box:fill-box;animation:ckfizz 2.8s ease-in infinite}
+[data-logo="cocktails"] .ck-fizz ~ .ck-fizz{animation-delay:1.15s;animation-duration:3.4s}
+@keyframes ckfizz{0%{transform:translateY(1px);opacity:0}18%{opacity:.9}68%{opacity:.65}100%{transform:translateY(-7px);opacity:0}}
+[data-logo="cocktails"] .ck-pick{transform-box:fill-box;transform-origin:50% 0;animation:ckpick 5.2s ease-in-out infinite alternate}
+@keyframes ckpick{from{transform:rotate(-3.4deg)}to{transform:rotate(3.4deg)}}
+[data-logo="cocktails"] .ck-citrus{transform-box:fill-box;transform-origin:center;animation:ckcitrus 7.5s ease-in-out infinite alternate}
+@keyframes ckcitrus{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+
+/* MEDICINE - heartbeat cross beats harder; the foil glint, the tablet
+   press and the specimen sheen come round more often */
+@keyframes crosspulse{0%,100%{transform:scale(1)}9%{transform:scale(1.16)}18%{transform:scale(1)}27%{transform:scale(1.09)}38%{transform:scale(1)}}
+[data-logo="medicine"].inview .mot-cross{animation-duration:2.2s}
+[data-logo="medicine"].inview .mot-glint{animation-duration:4.6s}
+[data-logo="medicine"].inview .mot-tab,[data-logo="medicine"].inview .mot-burst,[data-logo="medicine"].inview .mot-foil{animation-duration:5.2s}
+.inview .mot-sheen{animation-duration:5s}
+
+/* PHOTOS - the visible (compact) camera art had its shutter blades and
+   lens glint switched off by an animation:none !important rule written
+   for the JS print driver (which drives the hidden full logo's prints),
+   so the camera the visitor sees never moved. Re-enabled here at
+   higher specificity, with busier shutter/glint cycles, plus a slow
+   focus-breathing on the lens. The prints stay JS-driven. */
+[data-logo="photos"].inview .mot-blades{animation:shutterlife 7s ease-in-out infinite!important}
+[data-logo="photos"].inview .mot-glint{animation:glintlife 7.5s ease-out infinite!important}
+@keyframes shutterlife{0%,26%,52%,100%{transform:scale(1)}31%{transform:scale(.45)}36%{transform:scale(1.08)}41%{transform:scale(1)}57%{transform:scale(.5)}62%{transform:scale(1.06)}67%{transform:scale(1)}}
+@keyframes glintlife{0%,30%,58%,100%{transform:scale(1)}38%{transform:scale(2.6)}46%{transform:scale(1)}66%{transform:scale(2.2)}74%{transform:scale(1)}}
+[data-logo="photos"].inview .ph-lens{transform-box:fill-box;transform-origin:center;animation:phfocus 5.5s ease-in-out infinite}
+@keyframes phfocus{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+/* PAPERS - the sheen and the page curl come round sooner; the
+   hardcover/plain crossfade tightens (pair kept in sync) */
+.inview .pp-sheen{animation-duration:7.5s}
+.inview .pp-curl,.inview .pp-curlshadow{animation-duration:6.5s}
+.inview .pp-hard,.inview .pp-plain{animation-duration:8s}
+
+/* FREE ATLAS - the eye blinks twice per lap, the gaze travels further,
+   the dollar gets a double heartbeat */
+@keyframes eyeblink{0%,41%,47.5%,86.5%,93%,100%{transform:scaleY(1)}44%{transform:scaleY(.08)}89.5%{transform:scaleY(.08)}}
+.inview .fa-eye{animation-duration:6.8s}
+@keyframes gaze{0%,22%,84%,100%{transform:translate(0,0)}30%,44%{transform:translate(2.4px,.3px)}58%,72%{transform:translate(-2.1px,-.3px)}}
+.inview .fa-gaze{animation-duration:8s}
+@keyframes dollarbeat{0%,28%,100%{transform:scale(1)}7%{transform:scale(1.13)}14%{transform:scale(1)}21%{transform:scale(1.08)}}
+.inview .fa-dollar{animation-duration:5.5s}
+
+@media (prefers-reduced-motion: reduce){
+  .inview .mot-knight,.inview .mot-ghost,
+  [data-logo="cocktails"] .ck-fizz,[data-logo="cocktails"] .ck-pick,[data-logo="cocktails"] .ck-citrus,
+  [data-logo="photos"].inview .mot-blades,[data-logo="photos"].inview .mot-glint,[data-logo="photos"].inview .ph-lens{animation:none!important}
+}
+</style>
 </head>
 <body class="sq">
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
@@ -1971,6 +2055,20 @@ body.sq .tile-sub{height:32px}
 </g></svg>
       </div>
       <div class="film-edge" aria-hidden="true"></div>
+
+  <!-- Offline download bar (2026-12-22): a permanent fixture of the
+       portal itself, right under the hero. The progress bar and,
+       directly beneath it, the download button. The bar is fed by
+       the root service worker, which owns the saving state for the
+       whole site — opening rooms and coming back never loses it.
+       At 100% the bar shows the "usable offline" notice exactly
+       once and then never appears again for that content version. -->
+  <div class="sob" id="studioOfflineBar" hidden>
+    <p class="sob-label"><span id="sobLabel">オフライン保存の進み具合</span><span class="sob-pct" id="sobPct">—</span></p>
+    <div class="sob-track"><div class="sob-fill" id="sobFill"></div></div>
+    <p class="sob-state" id="sobState"></p>
+    <button type="button" class="sob-btn" id="sobBtn">ダウンロード</button>
+  </div>
     </div>
   </section>
 
@@ -2398,16 +2496,24 @@ body.sq .tile-sub{height:32px}
       </div>
     </a>
     <!-- ================= STUDIO A · ANIME =================
-         Added 2026-12-22 (ANIME build lane): the anime atlas. A = cel frame
-         (a drawn cel sheet with peg holes, layered over a second sheet),
-         M = a strip of film frames with sprocket holes. -->
+         Added 2026-12-22 (ANIME build lane): the anime atlas.
+         Title art rebuilt 2026-12-22 (letterform fix, Ryuichi's word):
+         A = the letter A itself drawn as two layered cel sheets (violet
+         back sheet + cream front sheet, drifting), construction circle
+         inside the counter, pink cel line as the crossbar, peg bar with
+         peg holes under the baseline, "A-12" tag. M = a real M glyph
+         treated as film stock (navy body, gold rim, sprocket holes on
+         both stems, two frames resting in the counters). -->
     <style>
-      .logo-anime .an-cel{animation:anCelShift 7s ease-in-out infinite}
-      .logo-anime .an-cel2{animation:anCelShift 7s ease-in-out infinite reverse}
+      .logo-anime .an-cel{animation:anCelShift 5.5s ease-in-out infinite}
+      .logo-anime .an-cel2{animation:anCelShift 5.5s ease-in-out infinite reverse}
       .logo-anime .an-sig{animation:anFlicker 5.2s linear infinite}
-      @keyframes anCelShift{0%,100%{transform:translate(0,0)}50%{transform:translate(1.6px,-1.2px)}}
-      @keyframes anFlicker{0%,86%,92%,100%{opacity:1}88%,90%{opacity:.35}}
-      @media (prefers-reduced-motion: reduce){.logo-anime .an-cel,.logo-anime .an-cel2,.logo-anime .an-sig{animation:none}}
+      @keyframes anCelShift{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-2.2px)}}
+      @keyframes anFlicker{0%,52%,58%,86%,92%,100%{opacity:1}54%,56%,88%,90%{opacity:.35}}
+.logo-anime .an-film > rect{animation:anFramePulse 2.6s ease-in-out infinite}
+.logo-anime .an-film > rect + rect{animation-delay:1.3s}
+@keyframes anFramePulse{0%,100%{opacity:.5}50%{opacity:.95}}
+      @media (prefers-reduced-motion: reduce){.logo-anime .an-cel,.logo-anime .an-cel2,.logo-anime .an-sig,.logo-anime .an-film > rect{animation:none}}
     </style>
     <a class="card rv tilt-c" style="--d:.68s" href="anime/" aria-label="Enter Studio A, ANIME, the anime atlas — a century of Japanese animation and its theme songs, traced through works, studios, lineages and anime studies">
       <span class="plate back" aria-hidden="true"></span>
@@ -2422,7 +2528,7 @@ body.sq .tile-sub{height:32px}
           <span class="onair" data-i18n="statusAnime"><i></i>ON AIR</span>
         </div>
         <div class="logo-stage st-an">
-          <div class="logo-box has-compact" data-logo="anime"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 112" class="logo-svg logo-anime" role="img" aria-label="ANIME"><g class="an-cel2"><rect x="10" y="30" width="40" height="52" rx="3" fill="rgba(139,124,255,.13)" stroke="#8B7CFF" stroke-width="1.4" opacity=".75"/></g><g class="an-cel"><rect x="5" y="26" width="40" height="52" rx="3" fill="rgba(242,237,223,.06)" stroke="#F2EDDF" stroke-width="2"/><circle cx="25" cy="46" r="8.5" fill="none" stroke="#37E0C8" stroke-width="2"/><path d="M12 66 H38" stroke="#FF4D8D" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="73" r="1.7" fill="#F5B83D"/><circle cx="25" cy="73" r="1.7" fill="#F5B83D"/><circle cx="35" cy="73" r="1.7" fill="#F5B83D"/><text x="17" y="22" font-family="'Courier New',monospace" font-size="7" letter-spacing="1" fill="#9BA0C3">A-12</text></g><text x="52" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">N</text><text x="98" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">I</text><g class="an-film"><rect x="126" y="28" width="46" height="52" rx="2.5" fill="#141733" stroke="#F5B83D" stroke-width="1.8"/><g fill="#F2EAD9" opacity=".8"><rect x="131" y="32" width="4" height="4" rx="1"/><rect x="139" y="32" width="4" height="4" rx="1"/><rect x="147" y="32" width="4" height="4" rx="1"/><rect x="155" y="32" width="4" height="4" rx="1"/><rect x="163" y="32" width="4" height="4" rx="1"/><rect x="131" y="72" width="4" height="4" rx="1"/><rect x="139" y="72" width="4" height="4" rx="1"/><rect x="147" y="72" width="4" height="4" rx="1"/><rect x="155" y="72" width="4" height="4" rx="1"/><rect x="163" y="72" width="4" height="4" rx="1"/></g><rect x="131" y="41" width="16" height="26" fill="#37E0C8" opacity=".55"/><rect x="151" y="41" width="16" height="26" fill="#FF4D8D" opacity=".5"/><path d="M134 60 L144 48 M154 64 L164 50" stroke="#0D1021" stroke-width="1.6" opacity=".65"/></g><text x="180" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">E</text><text class="an-sig" x="126" y="104" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" letter-spacing="3.5" fill="#37E0C8">SINCE 1963</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 12 252 88" class="logo-compact logo-anime" role="img" aria-label="ANIME"><g class="an-cel2"><rect x="10" y="30" width="40" height="52" rx="3" fill="rgba(139,124,255,.13)" stroke="#8B7CFF" stroke-width="1.4" opacity=".75"/></g><g class="an-cel"><rect x="5" y="26" width="40" height="52" rx="3" fill="rgba(242,237,223,.06)" stroke="#F2EDDF" stroke-width="2"/><circle cx="25" cy="46" r="8.5" fill="none" stroke="#37E0C8" stroke-width="2"/><path d="M12 66 H38" stroke="#FF4D8D" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="73" r="1.7" fill="#F5B83D"/><circle cx="25" cy="73" r="1.7" fill="#F5B83D"/><circle cx="35" cy="73" r="1.7" fill="#F5B83D"/><text x="17" y="22" font-family="'Courier New',monospace" font-size="7" letter-spacing="1" fill="#9BA0C3">A-12</text></g><text x="52" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">N</text><text x="98" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">I</text><g class="an-film"><rect x="126" y="28" width="46" height="52" rx="2.5" fill="#141733" stroke="#F5B83D" stroke-width="1.8"/><g fill="#F2EAD9" opacity=".8"><rect x="131" y="32" width="4" height="4" rx="1"/><rect x="139" y="32" width="4" height="4" rx="1"/><rect x="147" y="32" width="4" height="4" rx="1"/><rect x="155" y="32" width="4" height="4" rx="1"/><rect x="163" y="32" width="4" height="4" rx="1"/><rect x="131" y="72" width="4" height="4" rx="1"/><rect x="139" y="72" width="4" height="4" rx="1"/><rect x="147" y="72" width="4" height="4" rx="1"/><rect x="155" y="72" width="4" height="4" rx="1"/><rect x="163" y="72" width="4" height="4" rx="1"/></g><rect x="131" y="41" width="16" height="26" fill="#37E0C8" opacity=".55"/><rect x="151" y="41" width="16" height="26" fill="#FF4D8D" opacity=".5"/><path d="M134 60 L144 48 M154 64 L164 50" stroke="#0D1021" stroke-width="1.6" opacity=".65"/></g><text x="180" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">E</text><text class="an-sig" x="126" y="97" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" letter-spacing="3.5" fill="#37E0C8">SINCE 1963</text></svg></div>
+          <div class="logo-box has-compact" data-logo="anime"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 112" class="logo-svg logo-anime" role="img" aria-label="ANIME"><g class="an-cel2"><path d="M8.5 82 L24.5 45 L40.5 82" fill="none" stroke="#8B7CFF" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" transform="translate(3.5,-3)" opacity=".55"/></g><g class="an-cel"><circle cx="24.5" cy="59" r="5.5" fill="none" stroke="#37E0C8" stroke-width="1.6" opacity=".85"/><path d="M8.5 82 L24.5 45 L40.5 82" fill="none" stroke="#F2EDDF" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.8 66.5 H33.2" stroke="#FF4D8D" stroke-width="3.2" stroke-linecap="round"/><path d="M8 88.5 H41" stroke="#9BA0C3" stroke-width="1.2" opacity=".55"/><circle cx="13" cy="88.5" r="1.7" fill="#F5B83D"/><circle cx="24.5" cy="88.5" r="1.7" fill="#F5B83D"/><circle cx="36" cy="88.5" r="1.7" fill="#F5B83D"/><text x="24.5" y="30" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" letter-spacing="1" fill="#9BA0C3">A-12</text></g><text x="52" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">N</text><text x="98" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">I</text><g class="an-film"><text x="130" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#141733" stroke="#F5B83D" stroke-width="1.6">M</text><rect x="141.5" y="67" width="5.5" height="11" fill="#37E0C8" opacity=".55"/><rect x="151" y="67" width="5.5" height="11" fill="#FF4D8D" opacity=".5"/><path d="M142.5 76 L146 69.5 M152 76 L155.5 69.5" stroke="#0D1021" stroke-width="1.1" opacity=".65"/><g fill="#F2EAD9" opacity=".9"><rect x="134.7" y="47" width="3.4" height="3.4" rx="0.9"/><rect x="134.7" y="58" width="3.4" height="3.4" rx="0.9"/><rect x="134.7" y="69" width="3.4" height="3.4" rx="0.9"/><rect x="160.05" y="47" width="3.4" height="3.4" rx="0.9"/><rect x="160.05" y="58" width="3.4" height="3.4" rx="0.9"/><rect x="160.05" y="69" width="3.4" height="3.4" rx="0.9"/></g></g><text x="180" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">E</text><text class="an-sig" x="126" y="104" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" letter-spacing="3.5" fill="#37E0C8">SINCE 1963</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 12 252 88" class="logo-compact logo-anime" role="img" aria-label="ANIME"><g class="an-cel2"><path d="M8.5 82 L24.5 45 L40.5 82" fill="none" stroke="#8B7CFF" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" transform="translate(3.5,-3)" opacity=".55"/></g><g class="an-cel"><circle cx="24.5" cy="59" r="5.5" fill="none" stroke="#37E0C8" stroke-width="1.6" opacity=".85"/><path d="M8.5 82 L24.5 45 L40.5 82" fill="none" stroke="#F2EDDF" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.8 66.5 H33.2" stroke="#FF4D8D" stroke-width="3.2" stroke-linecap="round"/><path d="M8 88.5 H41" stroke="#9BA0C3" stroke-width="1.2" opacity=".55"/><circle cx="13" cy="88.5" r="1.7" fill="#F5B83D"/><circle cx="24.5" cy="88.5" r="1.7" fill="#F5B83D"/><circle cx="36" cy="88.5" r="1.7" fill="#F5B83D"/><text x="24.5" y="30" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" letter-spacing="1" fill="#9BA0C3">A-12</text></g><text x="52" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">N</text><text x="98" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">I</text><g class="an-film"><text x="130" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#141733" stroke="#F5B83D" stroke-width="1.6">M</text><rect x="141.5" y="67" width="5.5" height="11" fill="#37E0C8" opacity=".55"/><rect x="151" y="67" width="5.5" height="11" fill="#FF4D8D" opacity=".5"/><path d="M142.5 76 L146 69.5 M152 76 L155.5 69.5" stroke="#0D1021" stroke-width="1.1" opacity=".65"/><g fill="#F2EAD9" opacity=".9"><rect x="134.7" y="47" width="3.4" height="3.4" rx="0.9"/><rect x="134.7" y="58" width="3.4" height="3.4" rx="0.9"/><rect x="134.7" y="69" width="3.4" height="3.4" rx="0.9"/><rect x="160.05" y="47" width="3.4" height="3.4" rx="0.9"/><rect x="160.05" y="58" width="3.4" height="3.4" rx="0.9"/><rect x="160.05" y="69" width="3.4" height="3.4" rx="0.9"/></g></g><text x="180" y="82" font-family="'Courier New',monospace" font-size="64" font-weight="700" fill="#F2EAD9">E</text><text class="an-sig" x="126" y="97" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" letter-spacing="3.5" fill="#37E0C8">SINCE 1963</text></svg></div>
         </div>
         <div class="tile-main">
           <h2 class="vh">ANIME — The Anime Atlas</h2>
@@ -3670,10 +3776,10 @@ body.sq .tile-sub{height:32px}
       <li class="ag-step" id="appGuideRoomStep4">これで、その部屋専用のアイコンがホーム画面に並びます。タップすればその部屋が直接開けます。</li>
     </ol>
     <h4 class="ag-sec" id="appGuideSecOff">オフラインでも開けます</h4>
-    <p class="ag-intro" id="appGuideOffIntro">ネットがある時にこのポータルを一度開くと、全部の部屋が裏側で端末に保存されます。だから、電波のない所でも各部屋が開けます。</p>
+    <p class="ag-intro" id="appGuideOffIntro">このポータルの上にあるダウンロードボタンを押すと、全部の部屋・全部の画像・ARCADEのゲームまで、すべてが端末に保存されます。終われば、電波のない所でも全ページが開けて、ゲームも遊べます。</p>
     <ol class="ag-steps">
-      <li class="ag-step" id="appGuideOffStep1"><b>ネットがある時に、ポータルを開きます。</b>このページを一度開くだけで大丈夫です。</li>
-      <li class="ag-step" id="appGuideOffStep2"><b>少し待ちます。</b>保存は自動で進みます（全部で約74MB）。終わるまでポータルを開いたままにしてください。</li>
+      <li class="ag-step" id="appGuideOffStep1"><b>ダウンロードボタンを押します。</b>ポータルの上の、進み具合バーのすぐ下にあります。</li>
+      <li class="ag-step" id="appGuideOffStep2"><b>100%になるまで待ちます。</b>全部まとめて保存されます（全部で約550MB）。終わるまでポータルを開いたままにしてください。</li>
       <li class="ag-step" id="appGuideOffStep3"><b>あとは圏外でも開けます。</b>機内モードや電波のない場所でも、各部屋がそのまま開きます。</li>
     </ol>
     <div class="ag-gauge" id="appGuideGauge" hidden>
@@ -3682,7 +3788,7 @@ body.sq .tile-sub{height:32px}
       <p class="ag-gauge-state" id="appGuideGaugeState"></p>
       <p class="ag-gauge-actions"><button type="button" class="ag-gauge-dismiss" id="appGuideGaugeDismiss">二度と表示しない</button></p>
     </div>
-    <p class="ag-intro" id="appGuideOffNote">画像は、部屋を開くたびにその部屋の分が順に保存されます。ARCADE のゲームは仕組みが別なので、ARCADE を一度開いておけばオフラインでも遊べます。</p>
+    <p class="ag-intro" id="appGuideOffNote">画像もゲームも、同じ1回のダウンロードに全部含まれます。1つずつ開く必要はありません。途中で止まっても、もう一度ボタンを押せば続きから保存されます。</p>
     <p class="ag-intro" id="appGuideOffStay">この説明も、ホーム画面のアプリの中にそのまま残ります。アプリからいつでも読み返せます。</p>
     <h4 class="ag-sec" id="appGuideSecTips">知っておくとよいこと</h4>
     <ol class="ag-steps">
@@ -3716,11 +3822,9 @@ body.sq .tile-sub{height:32px}
        2026-12-22): in the app it doubles as the download button
        while the full offline saving is incomplete. */
     function open(){
-      /* Opening the panel also starts (or resumes) the FULL offline
-         download — pages and data arrive on their own, everything
-         including images starts here (2026-12-22 two-stage design).
-         The worker-side hook is defined with the gauge below. */
-      try{ if(window.__studioFullStart) window.__studioFullStart(); }catch(e){}
+      /* The FULL offline download starts only from the portal's
+         download button under the progress bar (owner decision,
+         revised 2026-12-22). Opening this panel never starts it. */
       ov.hidden = false;
       btn.setAttribute("aria-expanded","true");
       /* Separate the hidden state from the open state with a forced
@@ -3940,40 +4044,40 @@ window.__AG_TEXT__ = {
   "it": "FUNZIONA ANCHE OFFLINE"
  },
  "offIntro": {
-  "en": "Open this portal once while you are online, and every room is quietly saved onto your device in the background. After that, the rooms open even where there is no connection.",
-  "ja": "ネットがある時にこのポータルを一度開くと、全部の部屋が裏側で端末に保存されます。だから、電波のない所でも各部屋が開けます。",
-  "ko": "인터넷이 있을 때 이 포털을 한 번 열면 모든 방이 백그라운드에서 기기에 조용히 저장됩니다. 그 뒤로는 연결이 없는 곳에서도 방이 열립니다.",
-  "es": "Abre este portal una vez mientras tengas conexión y todas las salas se guardarán en tu dispositivo, en segundo plano. Después, las salas se abren incluso donde no haya cobertura.",
-  "fr": "Ouvrez ce portail une fois pendant que vous êtes en ligne, et toutes les pièces seront enregistrées en arrière-plan sur votre appareil. Ensuite, elles s'ouvriront même là où il n'y a pas de réseau.",
-  "zh": "在有网络时打开一次这个入口，全部房间就会在后台悄悄保存到您的设备上。之后，即使没有网络，每个房间也能打开。",
-  "zht": "在有網路時開啟一次這個入口，全部房間就會在背景悄悄儲存到您的裝置上。之後，即使沒有網路，每個房間也能開啟。",
-  "pt": "Abra este portal uma vez enquanto estiver online e todas as salas serão salvas no seu dispositivo, em segundo plano. Depois disso, as salas abrem mesmo onde não há conexão.",
-  "de": "Öffne dieses Portal einmal, während du online bist, und alle Räume werden im Hintergrund leise auf deinem Gerät gespeichert. Danach öffnen sich die Räume auch dort, wo es keine Verbindung gibt.",
-  "it": "Apri questo portale una volta mentre sei online e tutte le stanze verranno salvate sul tuo dispositivo, in background. Da quel momento le stanze si aprono anche dove non c'è rete."
+  "en": "Press the download button at the top of this portal, and everything — every room, every picture, and the ARCADE games too — is saved onto your device. After that, all of it opens and plays even where there is no connection.",
+  "ja": "このポータルの上にあるダウンロードボタンを押すと、全部の部屋・全部の画像・ARCADEのゲームまで、すべてが端末に保存されます。終われば、電波のない所でも全ページが開けて、ゲームも遊べます。",
+  "ko": "이 포털 위쪽의 다운로드 버튼을 누르면 모든 방, 모든 이미지, ARCADE 게임까지 전부 기기에 저장됩니다. 그 뒤로는 연결이 없는 곳에서도 모든 페이지가 열리고 게임도 플레이할 수 있습니다.",
+  "es": "Pulsa el botón de descarga en la parte superior de este portal y todo —cada sala, cada imagen y también los juegos de ARCADE— se guardará en tu dispositivo. Después, todo se abre y se puede jugar incluso donde no haya cobertura.",
+  "fr": "Appuyez sur le bouton de téléchargement en haut de ce portail, et tout — chaque pièce, chaque image et aussi les jeux ARCADE — sera enregistré sur votre appareil. Ensuite, tout s'ouvre et se joue même là où il n'y a pas de réseau.",
+  "zh": "按下这个入口顶部的下载按钮，全部房间、全部图片、连同 ARCADE 的游戏都会保存到您的设备上。之后，即使没有网络，所有页面也能打开，游戏也能玩。",
+  "zht": "按下這個入口頂部的下載按鈕，全部房間、全部圖片、連同 ARCADE 的遊戲都會儲存到您的裝置上。之後，即使沒有網路，所有頁面也能開啟，遊戲也能玩。",
+  "pt": "Toque no botão de download no topo deste portal e tudo — cada sala, cada imagem e também os jogos do ARCADE — será salvo no seu dispositivo. Depois disso, tudo abre e pode ser jogado mesmo onde não há conexão.",
+  "de": "Tippe oben in diesem Portal auf den Download-Button, und alles — jeder Raum, jedes Bild und auch die ARCADE-Spiele — wird auf deinem Gerät gespeichert. Danach öffnet und spielt sich alles auch dort, wo es keine Verbindung gibt.",
+  "it": "Premi il pulsante di download in cima a questo portale e tutto — ogni stanza, ogni immagine e anche i giochi ARCADE — verrà salvato sul tuo dispositivo. Da quel momento tutto si apre e si può giocare anche dove non c'è rete."
  },
  "offStep1": {
-  "en": "<b>Open the portal while you are online.</b> Opening this page once is all it takes.",
-  "ja": "<b>ネットがある時に、ポータルを開きます。</b>このページを一度開くだけで大丈夫です。",
-  "ko": "<b>인터넷이 있을 때 포털을 여세요.</b> 이 페이지를 한 번 열기만 하면 됩니다.",
-  "es": "<b>Abre el portal mientras tengas conexión.</b> Basta con abrir esta página una vez.",
-  "fr": "<b>Ouvrez le portail pendant que vous êtes en ligne.</b> Il suffit d'ouvrir cette page une fois.",
-  "zh": "<b>在有网络时打开入口。</b>只需打开此页面一次即可。",
-  "zht": "<b>在有網路時開啟入口。</b>只需開啟此頁面一次即可。",
-  "pt": "<b>Abra o portal enquanto estiver online.</b> Basta abrir esta página uma vez.",
-  "de": "<b>Öffne das Portal, während du online bist.</b> Diese Seite einmal zu öffnen genügt.",
-  "it": "<b>Apri il portale mentre sei online.</b> Basta aprire questa pagina una volta."
+  "en": "<b>Press the download button.</b> It sits right under the progress bar at the top of the portal.",
+  "ja": "<b>ダウンロードボタンを押します。</b>ポータルの上の、進み具合バーのすぐ下にあります。",
+  "ko": "<b>다운로드 버튼을 누르세요.</b> 포털 위쪽, 진행 바 바로 아래에 있습니다.",
+  "es": "<b>Pulsa el botón de descarga.</b> Está justo debajo de la barra de progreso, en la parte superior del portal.",
+  "fr": "<b>Appuyez sur le bouton de téléchargement.</b> Il se trouve juste sous la barre de progression, en haut du portail.",
+  "zh": "<b>按下下载按钮。</b>它就在入口顶部进度条的正下方。",
+  "zht": "<b>按下下載按鈕。</b>它就在入口頂部進度條的正下方。",
+  "pt": "<b>Toque no botão de download.</b> Ele fica logo abaixo da barra de progresso, no topo do portal.",
+  "de": "<b>Tippe auf den Download-Button.</b> Er sitzt direkt unter dem Fortschrittsbalken oben im Portal.",
+  "it": "<b>Premi il pulsante di download.</b> Si trova subito sotto la barra di avanzamento, in cima al portale."
  },
  "offStep2": {
-  "en": "<b>Wait a little.</b> Saving runs automatically (about 74 MB in total). Keep the portal open until it finishes.",
-  "ja": "<b>少し待ちます。</b>保存は自動で進みます（全部で約74MB）。終わるまでポータルを開いたままにしてください。",
-  "ko": "<b>잠시 기다리세요.</b> 저장은 자동으로 진행됩니다(전체 약 74MB). 끝날 때까지 포털을 열어 두세요.",
-  "es": "<b>Espera un poco.</b> El guardado es automático (unos 74 MB en total). Mantén el portal abierto hasta que termine.",
-  "fr": "<b>Patientez un peu.</b> L'enregistrement est automatique (environ 74 Mo au total). Gardez le portail ouvert jusqu'à la fin.",
-  "zh": "<b>稍等一会儿。</b>保存会自动进行（总共约74MB）。请保持入口页面打开，直到保存完成。",
-  "zht": "<b>稍等一會兒。</b>儲存會自動進行（總共約74MB）。請保持入口頁面開啟，直到儲存完成。",
-  "pt": "<b>Espere um pouco.</b> O salvamento é automático (cerca de 74 MB no total). Mantenha o portal aberto até terminar.",
-  "de": "<b>Warte einen Moment.</b> Das Speichern läuft automatisch (insgesamt etwa 74 MB). Lass das Portal geöffnet, bis es fertig ist.",
-  "it": "<b>Aspetta un momento.</b> Il salvataggio è automatico (circa 74 MB in totale). Tieni il portale aperto finché non finisce."
+  "en": "<b>Wait until it reaches 100%.</b> Everything is saved in one go (about 550 MB in total). Keep the portal open until it finishes.",
+  "ja": "<b>100%になるまで待ちます。</b>全部まとめて保存されます（全部で約550MB）。終わるまでポータルを開いたままにしてください。",
+  "ko": "<b>100%가 될 때까지 기다리세요.</b> 전부가 한 번에 저장됩니다(전체 약 550MB). 끝날 때까지 포털을 열어 두세요.",
+  "es": "<b>Espera hasta que llegue al 100%.</b> Todo se guarda de una vez (unos 550 MB en total). Mantén el portal abierto hasta que termine.",
+  "fr": "<b>Attendez qu'il atteigne 100 %.</b> Tout est enregistré en une fois (environ 550 Mo au total). Gardez le portail ouvert jusqu'à la fin.",
+  "zh": "<b>等到达到100%。</b>全部内容会一次性保存（总共约550MB）。请保持入口页面打开，直到保存完成。",
+  "zht": "<b>等到達到100%。</b>全部內容會一次儲存（總共約550MB）。請保持入口頁面開啟，直到儲存完成。",
+  "pt": "<b>Espere até chegar a 100%.</b> Tudo é salvo de uma vez (cerca de 550 MB no total). Mantenha o portal aberto até terminar.",
+  "de": "<b>Warte, bis es 100 % erreicht.</b> Alles wird in einem Durchgang gespeichert (insgesamt etwa 550 MB). Lass das Portal geöffnet, bis es fertig ist.",
+  "it": "<b>Aspetta che arrivi al 100%.</b> Tutto viene salvato in una volta sola (circa 550 MB in totale). Tieni il portale aperto finché non finisce."
  },
  "offStep3": {
   "en": "<b>That's it — the rooms now open offline.</b> In airplane mode or anywhere without a signal, every room opens as usual.",
@@ -3988,16 +4092,16 @@ window.__AG_TEXT__ = {
   "it": "<b>Fatto: ora le stanze si aprono anche offline.</b> In modalità aereo o dove non c'è segnale, ogni stanza si apre come sempre."
  },
  "offNote": {
-  "en": "Pictures are saved room by room, each time you open a room. ARCADE games use their own system — open ARCADE once and they will play offline too.",
-  "ja": "画像は、部屋を開くたびにその部屋の分が順に保存されます。ARCADE のゲームは仕組みが別なので、ARCADE を一度開いておけばオフラインでも遊べます。",
-  "ko": "이미지는 방을 열 때마다 그 방의 분량이 차례로 저장됩니다. ARCADE 게임은 별도의 방식을 사용하므로, ARCADE를 한 번 열어 두면 오프라인에서도 플레이할 수 있습니다.",
-  "es": "Las imágenes se guardan sala por sala, cada vez que abres una. Los juegos de ARCADE usan su propio sistema: abre ARCADE una vez y también funcionarán sin conexión.",
-  "fr": "Les images sont enregistrées pièce par pièce, à chaque fois que vous en ouvrez une. Les jeux ARCADE utilisent leur propre système : ouvrez ARCADE une fois et ils fonctionneront aussi hors ligne.",
-  "zh": "图片会在您每次打开房间时逐个保存。ARCADE 的游戏使用自己的系统——打开一次 ARCADE，它们也能离线游玩。",
-  "zht": "圖片會在您每次開啟房間時逐一儲存。ARCADE 的遊戲使用自己的系統——開啟一次 ARCADE，它們也能離線遊玩。",
-  "pt": "As imagens são salvas sala por sala, cada vez que você abre uma. Os jogos do ARCADE usam um sistema próprio — abra o ARCADE uma vez e eles também funcionarão offline.",
-  "de": "Bilder werden Raum für Raum gespeichert, jedes Mal, wenn du einen öffnest. Die ARCADE-Spiele nutzen ein eigenes System — öffne ARCADE einmal, und sie laufen auch offline.",
-  "it": "Le immagini vengono salvate stanza per stanza, ogni volta che ne apri una. I giochi ARCADE usano un sistema proprio: apri ARCADE una volta e funzioneranno anche offline."
+  "en": "Pictures and games are included in the same single download — there is nothing to open one by one. If saving was interrupted, press the button again and it picks up where it left off.",
+  "ja": "画像もゲームも、同じ1回のダウンロードに全部含まれます。1つずつ開く必要はありません。途中で止まっても、もう一度ボタンを押せば続きから保存されます。",
+  "ko": "이미지와 게임도 같은 한 번의 다운로드에 전부 포함됩니다. 하나씩 열 필요가 없습니다. 중간에 중단돼도 버튼을 다시 누르면 이어서 저장됩니다.",
+  "es": "Las imágenes y los juegos están incluidos en la misma descarga única: no hay que abrir nada uno por uno. Si el guardado se interrumpió, pulsa el botón otra vez y continuará donde quedó.",
+  "fr": "Les images et les jeux sont inclus dans le même téléchargement unique — rien à ouvrir un par un. Si l'enregistrement a été interrompu, appuyez à nouveau sur le bouton et il reprendra là où il s'était arrêté.",
+  "zh": "图片和游戏都包含在同一次下载中——不需要逐个打开。如果保存中断，再按一次按钮，就会从中断处继续。",
+  "zht": "圖片和遊戲都包含在同一次下載中——不需要逐個開啟。如果儲存中斷，再按一次按鈕，就會從中斷處繼續。",
+  "pt": "As imagens e os jogos estão incluídos no mesmo download único — não é preciso abrir nada um por um. Se o salvamento for interrompido, toque no botão outra vez e ele continua de onde parou.",
+  "de": "Bilder und Spiele sind im selben einen Download enthalten — nichts muss einzeln geöffnet werden. Wurde das Speichern unterbrochen, tippe erneut auf den Button, und es geht an der Stelle weiter.",
+  "it": "Immagini e giochi sono inclusi nello stesso unico download — non c'è nulla da aprire uno per uno. Se il salvataggio si è interrotto, premi di nuovo il pulsante e riprenderà da dove si era fermato."
  },
  "offStay": {
   "en": "This guide stays inside the home-screen app as well — you can read it again any time from the app, even offline.",
@@ -4274,31 +4378,20 @@ window.__AG_TEXT__ = {
       var gBtn = document.getElementById("appGuideBtn");
       if(gBtn) gBtn.addEventListener("click", function(){ setTimeout(gTick, 80); });
       setInterval(gTick, 2500);
-      /* FULL-download start (2026-12-22, two-stage offline design):
-         CORE (pages + data) precaches itself when the portal is
-         visited; the FULL pass — everything, images and assets
-         included — starts when the HOW TO panel opens. The page
-         tells the worker with a "studio-full-start" message (no
-         payload, no reply expected; the worker treats it as an
-         idempotent start/resume and folds the FULL items into the
-         progress it reports, so the gauge total is CORE + FULL
-         combined). The panel wiring calls window.__studioFullStart
-         from open(), which every entry path goes through. */
-      window.__studioFullStart = function(){
-        try{
-          if(!("serviceWorker" in navigator)) return;
-          navigator.serviceWorker.ready.then(function(reg){
-            var sw = navigator.serviceWorker.controller || reg.active || reg.installing || reg.waiting;
-            if(sw){ try{ sw.postMessage({type:"studio-full-start"}); }catch(e){} }
-          }).catch(function(){});
-        }catch(e){}
-      };
+      /* FULL-download start (2026-12-22, final form): the FULL pass —
+         everything, images and assets included — starts only from
+         the portal's download button under the progress bar.
+         The bar's own script sends the "studio-full-start" message;
+         the worker treats it as an idempotent start/resume and
+         folds the FULL items into the progress it reports, so the
+         reported total is CORE + FULL + cross-origin combined. */
       /* Floating-button download state (2026-12-22, Ryuichi): in
          the installed app, while the combined saving is incomplete,
-         the HOW TO pill turns into a download button carrying the
-         live percentage; at 100% it returns to HOW TO. Tapping it
-         opens the panel, which starts/resumes the FULL pass via
-         the hook above. The gauge's dismissal never touches the
+         the HOW TO pill turns into a download indicator carrying
+         the live percentage; at 100% it returns to HOW TO. Tapping
+         it only opens the panel — the download itself starts
+         solely from the download button under the progress bar.
+         The gauge's dismissal never touches the
          button — it stays as the HOW TO entry either way. Browser
          tabs keep the plain HOW TO pill and pay no polling cost. */
       var dlText = document.getElementById("appGuideDlText");
@@ -5575,15 +5668,15 @@ window.__STUDIO_APPLY_LANG__=function(lang){
       if(m) bBase = {a:parseFloat(m[1]), x:parseFloat(m[2]), y:parseFloat(m[3])};
     }
   }
-  var BOOKLIFE=[[0,0],[.46,0],[.54,7.5],[.62,-4],[.68,1.6],[.74,0],[1,0]];
-  var BOOKSHIFT=[[0,0],[.52,0],[.62,2.6],[.74,-1],[.84,0],[1,0]];
-  var BOOKSHIFT2=[[0,0],[.56,0],[.66,-2],[.78,.8],[.88,0],[1,0]];
+  var BOOKLIFE=[[0,0],[.40,0],[.48,9.5],[.57,-4.5],[.64,1.8],[.70,0],[1,0]];
+  var BOOKSHIFT=[[0,0],[.46,0],[.57,3.4],[.70,-1.2],[.82,0],[1,0]];
+  var BOOKSHIFT2=[[0,0],[.50,0],[.61,-2.8],[.74,1],[.86,0],[1,0]];
   var SWEEPKF=[[0,-70],[.42,260],[1,260]];
   function driveBrain(now){
-    if(bBook){ var a=kf(BOOKLIFE, phase(now,7.5,0)); bBook.setAttribute("transform","rotate("+(bBase.a+a).toFixed(3)+" "+bBase.x+" "+bBase.y+")"); dbg.brain.rock=a; }
-    if(bBookI){ var t1=kf(BOOKSHIFT, phase(now,8,0)); bBookI.setAttribute("transform","translate("+t1.toFixed(3)+" 0)"); dbg.brain.shiftI=t1; }
-    if(bBookA){ var t2=kf(BOOKSHIFT2, phase(now,10.5,5)); bBookA.setAttribute("transform","translate("+t2.toFixed(3)+" 0)"); dbg.brain.shiftA=t2; }
-    if(bSweep){ var sw=kf(SWEEPKF, phase(now,4.6,0)); bSweep.style.transform="translateX("+sw.toFixed(2)+"%)"; dbg.brain.sweep=sw; }
+    if(bBook){ var a=kf(BOOKLIFE, phase(now,6.8,0)); bBook.setAttribute("transform","rotate("+(bBase.a+a).toFixed(3)+" "+bBase.x+" "+bBase.y+")"); dbg.brain.rock=a; }
+    if(bBookI){ var t1=kf(BOOKSHIFT, phase(now,7.2,0)); bBookI.setAttribute("transform","translate("+t1.toFixed(3)+" 0)"); dbg.brain.shiftI=t1; }
+    if(bBookA){ var t2=kf(BOOKSHIFT2, phase(now,9.4,5)); bBookA.setAttribute("transform","translate("+t2.toFixed(3)+" 0)"); dbg.brain.shiftA=t2; }
+    if(bSweep){ var sw=kf(SWEEPKF, phase(now,4.2,0)); bSweep.style.transform="translateX("+sw.toFixed(2)+"%)"; dbg.brain.sweep=sw; }
   }
 
   /* ---------- PHOTOS B ---------- */
@@ -5594,11 +5687,11 @@ window.__STUDIO_APPLY_LANG__=function(lang){
       pPrints.push({el:el, i:i, cx:bb.x+bb.width/2, top:bb.y});
     });
   }
-  var PULL_TY=[[0,0],[.48,0],[.60,21],[.78,21],[.90,0],[1,0]];
-  var PULL_SC=[[0,1],[.48,1],[.60,1.3],[.78,1.3],[.90,1],[1,1]];
+  var PULL_TY=[[0,0],[.34,0],[.48,24],[.72,24],[.88,0],[1,0]];
+  var PULL_SC=[[0,1],[.34,1],[.48,1.32],[.72,1.32],[.88,1],[1,1]];
   function drivePhotos(now){
     for(var k=0;k<pPrints.length;k++){
-      var P=pPrints[k], ph=phase(now, 8, -P.i*1.1);
+      var P=pPrints[k], ph=phase(now, 7, -P.i*1.1);
       var ty=kf(PULL_TY, ph), sc=kf(PULL_SC, ph);
       P.el.setAttribute("transform","translate(0 "+ty.toFixed(3)+") translate("+P.cx+" "+P.top+") scale("+sc.toFixed(4)+") translate("+(-P.cx)+" "+(-P.top)+")");
       if(k===0){ dbg.photos.ty=ty; dbg.photos.sc=sc; }
@@ -6757,7 +6850,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
   HSEQ.forEach(function(e){ if(!HLET[e.L]) HLET[e.L] = e; });
   var HPOOL = HLETTERS.length + HSIGNS.length;
   var hItem = { kind: "letter", key: "S" };
-  var hItemTime = 0, hItemDur = 3.4;
+  var hItemTime = 0, hItemDur = 2.3;
   dbg.hands.item = "letter:S";
   dbg.hands.draws = 0;
   /* Word strip (2026-12-21 stage rebuild): the strip is a fixed-height
@@ -6854,7 +6947,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     tmp.innerHTML = hsgFigure(s);
     var tSvg = tmp.querySelector("svg");
     if (!tSvg) return false;
-    hSignDur = hsgBuildState(tSvg).T / 1000 + 2.3;
+    hSignDur = hsgBuildState(tSvg).T / 1000 + 1.6;
     /* the figure's own <defs> (its arrowhead marker) stays OUT of the
        stage svg: the stage references the card's one shared marker
        (#hs-ah, defined once in the card markup) instead, so the stage
@@ -6917,10 +7010,10 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     }
     if (it.kind === "wletter"){
       hShowWorldLetter(it);
-      hItemDur = 3.4;
+      hItemDur = 2.3;
       return true;
     }
-    hItemDur = 3.4;
+    hItemDur = 2.3;
     hShowLetter(it.key);
     return false;
   }
@@ -9259,5 +9352,190 @@ document.addEventListener('studio-lang-change',function(){ ['prTop','prShelf','p
 </script>
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+
+<style id="studio-offline-bar-style">
+.sob{ margin:18px auto 4px; max-width:640px; padding:14px 16px 16px;
+  border:1px solid rgba(22,22,22,.16); border-radius:18px;
+  background:rgba(255,255,255,.66); box-shadow:0 10px 30px rgba(20,16,8,.08); }
+.sob-label{ display:flex; justify-content:space-between; align-items:baseline;
+  margin:0 0 8px; font-size:11px; font-weight:700; letter-spacing:.14em; }
+.sob-pct{ font-size:13px; letter-spacing:.02em; }
+.sob-track{ height:10px; border-radius:99px; overflow:hidden;
+  background:rgba(22,22,22,.12); }
+.sob-fill{ height:100%; width:0%; border-radius:99px;
+  background:linear-gradient(90deg,#b78a2e,#e3b959);
+  transition:width .5s ease; }
+.sob-state{ margin:8px 0 0; font-size:12.5px; line-height:1.5; opacity:.85; }
+.sob-btn{ display:block; width:100%; margin:12px 0 0; padding:13px 16px;
+  border:0; border-radius:12px; cursor:pointer;
+  background:#161616; color:#f7ead1;
+  font-size:15px; font-weight:700; letter-spacing:.08em; }
+.sob-btn:disabled{ opacity:.55; cursor:default; }
+.sob-btn:not(:disabled):active{ transform:translateY(1px); }
+</style>
+<script id="studio-offline-bar">
+/* Portal offline bar (2026-12-22). The root service worker owns the
+   saving state; this bar only asks and renders, so the state is the
+   same no matter which rooms were opened in between — the bar the
+   owner saw vanish was a panel-only gauge whose home disappeared
+   at 100% of the small CORE tier; this one is a permanent portal
+   fixture fed by the full count (CORE + FULL + cross-origin).
+   Behaviour (owner decisions 2026-12-22):
+   - the button under the bar is the ONLY start of the full
+     download; pressing it also retries items that failed;
+   - while saving, the button is disabled and shows the percentage;
+   - at 100% the bar becomes the one-time "usable offline" notice
+     and is then never shown again for that content version (the
+     flag is the same one the HOW TO gauge's dismiss button uses:
+     localStorage "studio-gauge-dismissed" = the worker VERSION);
+   - progress answers from an older worker version are ignored, so
+     a stale worker can never fake a 100%. */
+(function(){
+  try{
+    if(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches){ document.documentElement.classList.add("is-standalone"); }
+    if(window.navigator && window.navigator.standalone){ document.documentElement.classList.add("is-standalone"); }
+    var bar = document.getElementById("studioOfflineBar");
+    if(!bar || !("serviceWorker" in navigator)) return;
+    var label = document.getElementById("sobLabel");
+    var pctEl = document.getElementById("sobPct");
+    var fill = document.getElementById("sobFill");
+    var stateEl = document.getElementById("sobState");
+    var btn = document.getElementById("sobBtn");
+    var WANT_VERSION = "v5";
+    var FLAG = "studio-gauge-dismissed";
+    var last = null, lastSaved = -1, lastMove = Date.now(), startedLocal = false, timer = null, lastSend = 0;
+    function lang(){ try{ return localStorage.getItem("studio-lang") || "ja"; }catch(e){ return "ja"; } }
+    function T(k){ var all = window.__AG_TEXT__; var e = all && all[k]; if(!e) return ""; return e[lang()] || e.en || ""; }
+    function flag(){ try{ return localStorage.getItem(FLAG); }catch(e){ return null; } }
+    function setFlag(v){ try{ localStorage.setItem(FLAG, v); }catch(e){} }
+    /* The dismissed flag as it stood when this page view began.
+       The completion notice is shown for the whole of the first
+       page view that sees 100% and is only suppressed from the
+       NEXT view on: judging by the live flag instead would let a
+       second poll in the same view hide the notice milliseconds
+       after the first poll set the flag — the owner would never
+       see the one report he is owed. */
+    var flagAtStart = flag();
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    function render(p){
+      if(!p || p.version !== WANT_VERSION) return;
+      last = p;
+      var total = p.total || 0;
+      var saved = Math.min(p.saved || 0, total);
+      var pct = total ? Math.floor(saved * 100 / total) : 0;
+      if(p.complete){
+        if(flagAtStart === p.version){ bar.hidden = true; stop(); return; }
+        label.textContent = T("gaugeLabel");
+        pctEl.textContent = "100%";
+        fill.style.width = "100%";
+        stateEl.textContent = T("gaugeDone");
+        btn.hidden = true;
+        bar.hidden = false;
+        setFlag(p.version);
+        stop();
+        return;
+      }
+      /* Self-healing start: if the button was pressed but the
+         worker never picked the start up (first-visit races),
+         send it again, throttled. */
+      if(startedLocal && !p.fullStarted && Date.now() - lastSend > 5000) sendStart();
+      bar.hidden = false;
+      btn.hidden = false;
+      label.textContent = T("gaugeLabel");
+      pctEl.textContent = pct + "%";
+      fill.style.width = pct + "%";
+      var tpl = T("gaugeSaving");
+      stateEl.textContent = tpl ? tpl.split("{saved}").join(saved).split("{total}").join(total) : "";
+      if(saved !== lastSaved){ lastSaved = saved; lastMove = Date.now(); }
+      var saving = !!p.fullStarted || startedLocal;
+      var stalled = Date.now() - lastMove > 30000;
+      if(saving && !stalled){
+        btn.disabled = true;
+        btn.textContent = pct + "%";
+      }else{
+        /* Not started yet, or started but no progress for a while
+           (interrupted): the button (re)starts the full download. */
+        btn.disabled = false;
+        btn.textContent = T("dlBtn") || "Download";
+      }
+    }
+    function querySW(){
+      return navigator.serviceWorker.ready.then(function(reg){
+        var sw = navigator.serviceWorker.controller || reg.active || reg.installing || reg.waiting;
+        if(!sw) return null;
+        return new Promise(function(resolve){
+          var done = false;
+          function fin(v){ if(!done){ done = true; resolve(v); } }
+          try{
+            var ch = new MessageChannel();
+            ch.port1.onmessage = function(ev){ fin(ev.data); };
+            sw.postMessage({type:"studio-progress-query"}, [ch.port2]);
+          }catch(e){ fin(null); return; }
+          setTimeout(function(){ fin(null); }, 25000);
+        });
+      }).catch(function(){ return null; });
+    }
+    function queryCache(){
+      if(!("caches" in window)) return Promise.resolve(null);
+      return caches.keys().then(function(names){
+        var candidates = names.filter(function(n){ return n.indexOf("studio-core-") === 0; });
+        var namesToTry = ["/__studio-precache-progress-v5.json", "/__studio-precache-progress-v3.json"];
+        function tryCache(i){
+          if(i >= candidates.length) return null;
+          return caches.open(candidates[i]).then(function(c){
+            function tryName(j){
+              if(j >= namesToTry.length) return tryCache(i + 1);
+              return c.match(namesToTry[j]).then(function(r){
+                if(!r) return tryName(j + 1);
+                return r.json().catch(function(){ return tryName(j + 1); });
+              });
+            }
+            return tryName(0);
+          });
+        }
+        return tryCache(0);
+      }).catch(function(){ return null; });
+    }
+    var queryBusy = false;
+    function query(){
+      if(queryBusy) return;
+      queryBusy = true;
+      querySW().then(function(p){
+        if(p && p.version === WANT_VERSION){ render(p); return; }
+        return queryCache().then(function(s){ if(s) render(s); });
+      }).then(function(){ queryBusy = false; }, function(){ queryBusy = false; });
+    }
+    function sendStart(){
+      startedLocal = true;
+      lastMove = Date.now();
+      lastSend = Date.now();
+      function send(sw){ try{ sw.postMessage({type:"studio-full-start"}); }catch(e){} }
+      /* On a first visit the page may not be controlled yet and the
+         worker may still be installing: tell every candidate. The
+         message is idempotent, so duplicates cost nothing. */
+      if(navigator.serviceWorker.controller) send(navigator.serviceWorker.controller);
+      navigator.serviceWorker.ready.then(function(reg){
+        var sw = reg.active || reg.waiting || reg.installing;
+        if(sw && sw !== navigator.serviceWorker.controller) send(sw);
+      }).catch(function(){});
+      setTimeout(query, 700);
+    }
+    btn.addEventListener("click", function(){
+      btn.disabled = true;
+      sendStart();
+    });
+    /* The HOW TO pill may SHOW the live percentage while saving
+       is incomplete, but it never starts the download: the one
+       and only start is the download button under the bar above
+       (owner decision, final form 2026-12-22). The pill's own
+       tap keeps its original job — opening the panel. */
+    document.addEventListener("studio-lang-change", function(){ if(last) render(last); });
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) query(); });
+    query();
+    timer = setInterval(query, 2500);
+  }catch(e){ /* the bar is an aid — never break the door */ }
+})();
+</script>
+<script src="icon-picker.js" data-room="portal" data-name="STUDIO" defer></script>
 </body>
 </html>
