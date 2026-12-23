@@ -507,6 +507,7 @@ details.fold .fin p+p{margin-top:9px}
   .dpanel{background:#151b04}
 }
 </style>
+<link rel="stylesheet" href="adoption.css">
 </head>
 <body>
 <div class="wrap">
@@ -580,7 +581,16 @@ details.fold .fin p+p{margin-top:9px}
     <div id="guessRoot"></div>
   </section>
 
-  <footer class="foot" data-k="foot">数値はすべて公表値の記録で、出典と時点を各レコードに併記しています。画像は出典を明示した実物デザインのみを使い、出典の辿れない転載画像は使いません。たばこと塩の博物館（tabashio.jp）の展示の視点は、lens の A 群として出典を明記して参照しています。</footer>
+  <footer class="foot" data-k="foot"><!-- X-2 footer elevation (footer.design grammar) for TOBACCO.
+     INSERT: immediately BEFORE the room's existing <footer> content (or as the
+     first child of the existing <footer>). Do not remove or move the existing
+     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">TOBACCO</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain-globe/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+</div>
+<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--line);color:var(--bone)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--mut);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--bone)}</style>
+数値はすべて公表値の記録で、出典と時点を各レコードに併記しています。画像は出典を明示した実物デザインのみを使い、出典の辿れない転載画像は使いません。たばこと塩の博物館（tabashio.jp）の展示の視点は、lens の A 群として出典を明記して参照しています。</footer>
   <div id="pageReport" style="margin-top:14px"></div>
 </div>
 
@@ -776,7 +786,7 @@ function renderProgress(){
   var pl=document.getElementById("progLabel"),pn=document.getElementById("progN"),pf=document.getElementById("progFill");
   if(!pl)return;
   pl.textContent=U("ux_collection");
-  pn.textContent=viewed.length+" / "+D.brands.length+" "+U("ux_opened");
+  pn.innerHTML=viewed.length+" / "+ '<span id="adProgTotal">'+D.brands.length+"</span> "+esc(U("ux_opened"));
   pf.style.width=(D.brands.length?Math.round(viewed.length/D.brands.length*100):0)+"%";
 }
 function markViewed(id){
@@ -964,6 +974,36 @@ function fold(title,inner){
   if(!inner)return "";
   return '<details class="fold"><summary>'+esc(title)+'<span class="pl">+</span></summary><div class="fin">'+inner+'</div></details>';
 }
+/* ===== STUDIO adoption lane C (2026-12-22): T-1 Blend / T-2 Dither =====
+   Local dictionary for the adoption UI only. All 10 languages are written
+   out in full here (no English fallback). data.js is NOT regenerated. */
+var AD_STR={
+ditherOpen:{ja:"網点顕像で見る",en:"View as halftone reveal",ko:"망점 현상으로 보기",es:"Ver en trama de puntos",fr:"Voir en trame (révélation)",zh:"以网点显像查看",zht:"以網點顯像查看",pt:"Ver em retícula",de:"Als Rasterbild ansehen",it:"Vedi in retino"},
+ditherClose:{ja:"顕像を閉じる",en:"Close halftone reveal",ko:"현상 닫기",es:"Cerrar trama",fr:"Fermer la trame",zh:"关闭显像",zht:"關閉顯像",pt:"Fechar retícula",de:"Rasteransicht schließen",it:"Chiudi retino"},
+ditherHint:{ja:"なぞった所だけ実物の写真が現れます",en:"Trace over it — the real photo appears where you touch",ko:"문지른 곳에만 실제 사진이 나타납니다",es:"Al pasar el dedo aparece la foto real",fr:"La vraie photo apparaît là où vous passez le doigt",zh:"手指划过的地方会显出真实照片",zht:"手指劃過的地方會顯出真實照片",pt:"A foto real aparece onde você passar o dedo",de:"Das echte Foto erscheint, wo Sie darüberstreichen",it:"La foto reale appare dove passi il dito"},
+blendA:{ja:"状態1",en:"State 1",ko:"상태 1",es:"Estado 1",fr:"État 1",zh:"状态1",zht:"狀態1",pt:"Estado 1",de:"Zustand 1",it:"Stato 1"},
+blendB:{ja:"状態2",en:"State 2",ko:"상태 2",es:"Estado 2",fr:"État 2",zh:"状态2",zht:"狀態2",pt:"Estado 2",de:"Zustand 2",it:"Stato 2"}
+};
+window.__AD_STR__=AD_STR;
+function AD(k){var o=AD_STR[k];return o?T(o):"";}
+/* T-1: state-difference Blend — emitted ONLY when a record carries a real
+   second state photo (b.img2, status "found"). No record has one yet, so
+   this renders for 0 records today; no photo is ever borrowed from another
+   brand. T-2: Dither reveal face for records with a real package photo. */
+function adPhotoHTML(b){
+  if(!(b.img&&b.img.status==="found"&&b.img.file))return "";
+  var h="";
+  if(b.img2&&b.img2.status==="found"&&b.img2.file){
+    h+='<div class="ad-blend-wrap"><div class="ad-blend" data-mode="wipe">'
+      +'<img src="'+esc(b.img.file)+'" alt="'+esc(brandName(b))+'">'
+      +'<span class="ad-blend-top"><img src="'+esc(b.img2.file)+'" alt="'+esc(brandName(b))+'"></span></div>'
+      +'<div class="ad-blend-bar"><span>'+esc(AD("blendA"))+'</span><input type="range" min="0" max="100" value="50" aria-label="'+esc(AD("blendA"))+' / '+esc(AD("blendB"))+'"><span>'+esc(AD("blendB"))+'</span></div></div>';
+  }
+  h+='<div class="ad-dither-sec"><button type="button" class="ad-dither-btn" id="adDitherBtn" aria-expanded="false">'+esc(AD("ditherOpen"))+'</button>'
+    +'<p class="ad-dither-hint" id="adDitherHint" hidden>'+esc(AD("ditherHint"))+'</p>'
+    +'<div class="ad-dither" id="adDitherBox" data-src="'+esc(b.img.file)+'" hidden></div></div>';
+  return h;
+}
 function fillDetail(b){
   var kick=document.querySelector("#detail .dt");
   if(kick)kick.textContent=isProd(b)?U("detailKickP"):U("detailKick");
@@ -1006,6 +1046,7 @@ function fillDetail(b){
       prodFold=fold(U("productsFold")+" · "+ps.length, pinner);
     }
   }
+  var adPhotoSec=adPhotoHTML(b);
   document.getElementById("dbody").innerHTML=
     '<div class="dhero"><div class="im">'+imgHTML(b)+'</div><div>'
     +'<div class="dname">'+esc(brandName(b))+'</div>'
@@ -1016,6 +1057,7 @@ function fillDetail(b){
     +'<button class="dform" data-nav="form" data-nk="'+esc(b.form)+'">'+esc(formName(b.form))+'</button>'
     +imgLineHTML(b)
     +'</div></div>'
+    +adPhotoSec
     +((specRows||priceRows)?'<table class="spec">'+specRows+priceRows+'</table>':"")+priceBreakdownHTML(b)
     +(mx?'<div class="fsec" style="margin-top:16px"><h4 style="font:600 10.5px/1 var(--mono);letter-spacing:.24em;color:var(--bronze);text-transform:uppercase;margin-bottom:7px">'+esc(U("matrix"))+'</h4><div class="matrix">'+mx+'</div></div>':"")
     +fold(U("history"), b.history?'<p>'+esc(T(b.history))+'</p>':"")
@@ -1030,6 +1072,7 @@ function fillDetail(b){
   if(rp&&window.__STUDIO_REPORT_BTN__){
     rp.innerHTML='<div class="studio-rpt-wrap">'+window.__STUDIO_REPORT_BTN__("TOBACCO",b.id,brandName(b))+'</div>';
   }
+  if(window.__adAfterDetail)window.__adAfterDetail(b);
 }
 function showDetail(){
   document.getElementById("detail").classList.add("open");
@@ -4278,6 +4321,8 @@ else init();
 </script>
 
 
+<script src="adoption.js"></script>
+<script src="dither.js"></script>
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 </body>
