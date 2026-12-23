@@ -34,7 +34,23 @@
    the visitor up to it (its caption card shows; there is NO
    selection ring — the owner removed it on the medicine map), the
    second tap on the same print opens the focus view. One tap on
-   empty room lets the selection go. */
+   empty room lets the selection go.
+   v8 (2026-12-22): the walk is rebuilt as a free-roam photography
+   museum — the corridor and its stops are gone. Ten white-cube
+   galleries (one per chapter in the data) open off a 6 m entrance
+   hall; interiors follow real photography museums (TOP MUSEUM,
+   The Photographers' Gallery, ICP, Fotografiska, Kyoto Museum of
+   Photography — see DESIGN.md in photos-museum-v8-2026-12-22):
+   3.6 m ceilings, prints centred at 1.45 m, track lighting at the
+   30-degree museum angle, oak and polished-concrete floors, a
+   bench and caption plates in every room, museum signage
+   throughout. Movement is game grammar — left stick / WASD to
+   walk, drag to look, walls collide. The two-stage tap is
+   unchanged. WebGL is required; without it the museum says why
+   instead of silently degrading (the owner lifted the Canvas-2D
+   fallback contract for this room). The door gains a museum
+   entrance plate; the door, the developing wall and the crate
+   are otherwise untouched. */
 (function () {
   "use strict";
   if (/[?&]step=1/.test(location.search)) return;
@@ -43,16 +59,16 @@
   var PHOTOS = window.__PHOTOS__ || [];
 
   var T = {
-    ja:   { doorLine: "扉の先で、壁が現像されていく。", enter: "入る", walk: "歩く写真室", stop: "停留所", of: "／", finalTitle: "最後の停留所 — ザ・ウォール", finalLine: "歩いた先に、全部の写真が待っている。", toWall: "壁へ", again: "もう一度歩く", close: "閉じる", hint: "スワイプで歩く", free: "自由に見る", freeOff: "歩く", tapAgain: "もう一度タップで大きく見る", freeHint: "ドラッグで見回す · つまむと近づく／離れる" },
-    en:   { doorLine: "Beyond this door, the wall develops.", enter: "Enter", walk: "Walk the room", stop: "STOP", of: "/", finalTitle: "Final stop — The Wall", finalLine: "At the end of the walk, every photograph is waiting.", toWall: "To the wall", again: "Walk again", close: "Close", hint: "Swipe to walk", free: "Look freely", freeOff: "Walk", tapAgain: "Tap again to view", freeHint: "Drag to look around · Pinch to move closer" },
-    ko:   { doorLine: "이 문 너머에서, 벽이 현상된다.", enter: "들어가기", walk: "걷는 사진실", stop: "정류장", of: "/", finalTitle: "마지막 정류장 — 더 월", finalLine: "걸음의 끝에서, 모든 사진이 기다리고 있다.", toWall: "벽으로", again: "다시 걷기", close: "닫기", hint: "스와이프해서 걷기", free: "자유롭게 보기", freeOff: "걷기", tapAgain: "한 번 더 탭하면 크게 보기", freeHint: "드래그로 둘러보기 · 핀치로 가까이/멀리" },
-    es:   { doorLine: "Tras esta puerta, el muro se revela.", enter: "Entrar", walk: "Recorrer la sala", stop: "PARADA", of: "/", finalTitle: "Última parada — El Muro", finalLine: "Al final del recorrido, esperan todas las fotografías.", toWall: "Al muro", again: "Recorrer de nuevo", close: "Cerrar", hint: "Desliza para caminar", free: "Mirar libremente", freeOff: "Caminar", tapAgain: "Toca de nuevo para ampliar", freeHint: "Arrastra para mirar · Pellizca para acercarte" },
-    fr:   { doorLine: "Derrière cette porte, le mur se révèle.", enter: "Entrer", walk: "Parcourir la salle", stop: "ARRÊT", of: "/", finalTitle: "Dernier arrêt — Le Mur", finalLine: "Au bout de la marche, toutes les photographies attendent.", toWall: "Vers le mur", again: "Reparcourir", close: "Fermer", hint: "Glissez pour avancer", free: "Regarder librement", freeOff: "Marcher", tapAgain: "Touchez à nouveau pour agrandir", freeHint: "Glissez pour regarder · Pincez pour approcher" },
-    zh:   { doorLine: "这扇门之后，墙面正在显影。", enter: "进入", walk: "步行展厅", stop: "停靠点", of: "/", finalTitle: "最后一站 — 墙面", finalLine: "走到尽头，全部照片都在等着。", toWall: "去墙面", again: "再走一次", close: "关闭", hint: "滑动前行", free: "自由观看", freeOff: "步行", tapAgain: "再次点按查看大图", freeHint: "拖动环视 · 双指捏合靠近或远离" },
-    zht:  { doorLine: "這扇門之後，牆面正在顯影。", enter: "進入", walk: "步行展廳", stop: "停靠點", of: "/", finalTitle: "最後一站 — 牆面", finalLine: "走到盡頭，全部照片都在等著。", toWall: "去牆面", again: "再走一次", close: "關閉", hint: "滑動前行", free: "自由觀看", freeOff: "步行", tapAgain: "再次點按查看大圖", freeHint: "拖動環視 · 雙指捏合靠近或遠離" },
-    pt:   { doorLine: "Atrás desta porta, a parede se revela.", enter: "Entrar", walk: "Percorrer a sala", stop: "PARADA", of: "/", finalTitle: "Última parada — O Muro", finalLine: "No fim do percurso, todas as fotografias esperam.", toWall: "Para o muro", again: "Percorrer de novo", close: "Fechar", hint: "Deslize para percorrer", free: "Olhar livremente", freeOff: "Caminhar", tapAgain: "Toque de novo para ampliar", freeHint: "Arraste para olhar · Aperte para aproximar" },
-    de:   { doorLine: "Hinter dieser Tür entwickelt sich die Wand.", enter: "Eintreten", walk: "Durch den Raum gehen", stop: "STATION", of: "/", finalTitle: "Letzte Station — Die Wand", finalLine: "Am Ende des Weges warten alle Fotografien.", toWall: "Zur Wand", again: "Noch einmal gehen", close: "Schließen", hint: "Wischen zum Gehen", free: "Frei umsehen", freeOff: "Gehen", tapAgain: "Erneut tippen zum Ansehen", freeHint: "Ziehen zum Umsehen · Kneifen zum Nähern" },
-    it:   { doorLine: "Dietro questa porta, il muro si rivela.", enter: "Entra", walk: "Percorri la sala", stop: "FERMATA", of: "/", finalTitle: "Ultima fermata — Il Muro", finalLine: "Alla fine del percorso, aspettano tutte le fotografie.", toWall: "Al muro", again: "Percorri ancora", close: "Chiudi", hint: "Scorri per camminare", free: "Guarda liberamente", freeOff: "Cammina", tapAgain: "Tocca di nuovo per ingrandire", freeHint: "Trascina per guardarti intorno · Pizzica per avvicinarti" }
+    ja:   { doorLine: "扉の先で、壁が現像されていく。", enter: "入る", walk: "歩く写真室", stop: "停留所", of: "／", finalTitle: "最後の停留所 — ザ・ウォール", finalLine: "歩いた先に、全部の写真が待っている。", toWall: "壁へ", again: "もう一度歩く", close: "閉じる", hint: "スワイプで歩く", free: "自由に見る", freeOff: "歩く", tapAgain: "もう一度タップで大きく見る", freeHint: "ドラッグで見回す · つまむと近づく／離れる" , musSub: "写真美術館", hallName: "エントランスホール", galleryWord: "展示室", galleries: "展示室", worksWord: "点", dirTitle: "展示室のご案内", exitWord: "出口", musHint: "ドラッグで見回す · 写真をタップ", preparing: "開館準備中…", openNow: "開館中", noWebgl: "この端末では3D表示（WebGL）が使えないため、美術館に入れません。" },
+    en:   { doorLine: "Beyond this door, the wall develops.", enter: "Enter", walk: "Walk the room", stop: "STOP", of: "/", finalTitle: "Final stop — The Wall", finalLine: "At the end of the walk, every photograph is waiting.", toWall: "To the wall", again: "Walk again", close: "Close", hint: "Swipe to walk", free: "Look freely", freeOff: "Walk", tapAgain: "Tap again to view", freeHint: "Drag to look around · Pinch to move closer" , musSub: "Museum of Photography", hallName: "Entrance Hall", galleryWord: "Gallery", galleries: "galleries", worksWord: "works", dirTitle: "Gallery Guide", exitWord: "EXIT", musHint: "Drag to look around · Tap a photo", preparing: "Preparing the galleries…", openNow: "Now open", noWebgl: "This device cannot use 3D (WebGL), so the museum cannot open." },
+    ko:   { doorLine: "이 문 너머에서, 벽이 현상된다.", enter: "들어가기", walk: "걷는 사진실", stop: "정류장", of: "/", finalTitle: "마지막 정류장 — 더 월", finalLine: "걸음의 끝에서, 모든 사진이 기다리고 있다.", toWall: "벽으로", again: "다시 걷기", close: "닫기", hint: "스와이프해서 걷기", free: "자유롭게 보기", freeOff: "걷기", tapAgain: "한 번 더 탭하면 크게 보기", freeHint: "드래그로 둘러보기 · 핀치로 가까이/멀리" , musSub: "사진 미술관", hallName: "엔트런스 홀", galleryWord: "전시실", galleries: "전시실", worksWord: "점", dirTitle: "전시실 안내", exitWord: "출구", musHint: "드래그로 둘러보기 · 사진 탭", preparing: "개관 준비 중…", openNow: "개관 중", noWebgl: "이 기기에서는 3D(WebGL)를 사용할 수 없어 미술관에 들어갈 수 없습니다." },
+    es:   { doorLine: "Tras esta puerta, el muro se revela.", enter: "Entrar", walk: "Recorrer la sala", stop: "PARADA", of: "/", finalTitle: "Última parada — El Muro", finalLine: "Al final del recorrido, esperan todas las fotografías.", toWall: "Al muro", again: "Recorrer de nuevo", close: "Cerrar", hint: "Desliza para caminar", free: "Mirar libremente", freeOff: "Caminar", tapAgain: "Toca de nuevo para ampliar", freeHint: "Arrastra para mirar · Pellizca para acercarte" , musSub: "Museo de Fotografía", hallName: "Vestíbulo", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guía de salas", exitWord: "SALIDA", musHint: "Arrastra para mirar · Toca una foto", preparing: "Preparando las salas…", openNow: "Abierto ahora", noWebgl: "Este dispositivo no puede usar 3D (WebGL), así que el museo no puede abrir." },
+    fr:   { doorLine: "Derrière cette porte, le mur se révèle.", enter: "Entrer", walk: "Parcourir la salle", stop: "ARRÊT", of: "/", finalTitle: "Dernier arrêt — Le Mur", finalLine: "Au bout de la marche, toutes les photographies attendent.", toWall: "Vers le mur", again: "Reparcourir", close: "Fermer", hint: "Glissez pour avancer", free: "Regarder librement", freeOff: "Marcher", tapAgain: "Touchez à nouveau pour agrandir", freeHint: "Glissez pour regarder · Pincez pour approcher" , musSub: "Musée de la Photographie", hallName: "Hall d'entrée", galleryWord: "Salle", galleries: "salles", worksWord: "œuvres", dirTitle: "Plan des salles", exitWord: "SORTIE", musHint: "Glissez pour regarder · Touchez une photo", preparing: "Préparation des salles…", openNow: "Ouvert", noWebgl: "Cet appareil ne peut pas utiliser la 3D (WebGL) : le musée ne peut pas ouvrir." },
+    zh:   { doorLine: "这扇门之后，墙面正在显影。", enter: "进入", walk: "步行展厅", stop: "停靠点", of: "/", finalTitle: "最后一站 — 墙面", finalLine: "走到尽头，全部照片都在等着。", toWall: "去墙面", again: "再走一次", close: "关闭", hint: "滑动前行", free: "自由观看", freeOff: "步行", tapAgain: "再次点按查看大图", freeHint: "拖动环视 · 双指捏合靠近或远离" , musSub: "摄影美术馆", hallName: "入口大厅", galleryWord: "展厅", galleries: "个展厅", worksWord: "件", dirTitle: "展厅指南", exitWord: "出口", musHint: "拖动环视 · 点按照片", preparing: "正在布展…", openNow: "开放中", noWebgl: "此设备无法使用3D（WebGL），美术馆无法开放。" },
+    zht:  { doorLine: "這扇門之後，牆面正在顯影。", enter: "進入", walk: "步行展廳", stop: "停靠點", of: "/", finalTitle: "最後一站 — 牆面", finalLine: "走到盡頭，全部照片都在等著。", toWall: "去牆面", again: "再走一次", close: "關閉", hint: "滑動前行", free: "自由觀看", freeOff: "步行", tapAgain: "再次點按查看大圖", freeHint: "拖動環視 · 雙指捏合靠近或遠離" , musSub: "攝影美術館", hallName: "入口大廳", galleryWord: "展廳", galleries: "個展廳", worksWord: "件", dirTitle: "展廳指南", exitWord: "出口", musHint: "拖動環視 · 點按照片", preparing: "正在佈展…", openNow: "開放中", noWebgl: "此裝置無法使用3D（WebGL），美術館無法開放。" },
+    pt:   { doorLine: "Atrás desta porta, a parede se revela.", enter: "Entrar", walk: "Percorrer a sala", stop: "PARADA", of: "/", finalTitle: "Última parada — O Muro", finalLine: "No fim do percurso, todas as fotografias esperam.", toWall: "Para o muro", again: "Percorrer de novo", close: "Fechar", hint: "Deslize para percorrer", free: "Olhar livremente", freeOff: "Caminhar", tapAgain: "Toque de novo para ampliar", freeHint: "Arraste para olhar · Aperte para aproximar" , musSub: "Museu de Fotografia", hallName: "Saguão de Entrada", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guia de salas", exitWord: "SAÍDA", musHint: "Arraste para olhar · Toque numa foto", preparing: "A preparar as salas…", openNow: "Aberto agora", noWebgl: "Este dispositivo não pode usar 3D (WebGL), por isso o museu não pode abrir." },
+    de:   { doorLine: "Hinter dieser Tür entwickelt sich die Wand.", enter: "Eintreten", walk: "Durch den Raum gehen", stop: "STATION", of: "/", finalTitle: "Letzte Station — Die Wand", finalLine: "Am Ende des Weges warten alle Fotografien.", toWall: "Zur Wand", again: "Noch einmal gehen", close: "Schließen", hint: "Wischen zum Gehen", free: "Frei umsehen", freeOff: "Gehen", tapAgain: "Erneut tippen zum Ansehen", freeHint: "Ziehen zum Umsehen · Kneifen zum Nähern" , musSub: "Museum für Fotografie", hallName: "Eingangshalle", galleryWord: "Saal", galleries: "Säle", worksWord: "Werke", dirTitle: "Saalplan", exitWord: "AUSGANG", musHint: "Ziehen zum Umsehen · Foto antippen", preparing: "Säle werden vorbereitet…", openNow: "Jetzt geöffnet", noWebgl: "Dieses Gerät kann kein 3D (WebGL) nutzen, daher kann das Museum nicht öffnen." },
+    it:   { doorLine: "Dietro questa porta, il muro si rivela.", enter: "Entra", walk: "Percorri la sala", stop: "FERMATA", of: "/", finalTitle: "Ultima fermata — Il Muro", finalLine: "Alla fine del percorso, aspettano tutte le fotografie.", toWall: "Al muro", again: "Percorri ancora", close: "Chiudi", hint: "Scorri per camminare", free: "Guarda liberamente", freeOff: "Cammina", tapAgain: "Tocca di nuovo per ingrandire", freeHint: "Trascina per guardarti intorno · Pizzica per avvicinarti" , musSub: "Museo della Fotografia", hallName: "Atrio d'ingresso", galleryWord: "Sala", galleries: "sale", worksWord: "opere", dirTitle: "Guida alle sale", exitWord: "USCITA", musHint: "Trascina per guardare · Tocca una foto", preparing: "Preparazione delle sale…", openNow: "Aperto ora", noWebgl: "Questo dispositivo non può usare il 3D (WebGL), quindi il museo non può aprire." }
   };
   function t(k) { var d = T[LANG] || T.en; return d[k] || T.en[k] || k; }
 
@@ -381,40 +397,26 @@
   sweep();
   window.addEventListener("load", sweep);
 
-  /* ---------------- Walk the room (R2; v5 renderer, 2026-12-22) ----------------
-     A first-person gallery: one long room, the visitor walks it.
-     There are no movement buttons — the finger is the legs. Dragging or
-     swiping moves a target depth and a spring chases it, so the room
-     follows the finger and settles with weight; a flick throws the target
-     ahead and the walk glides; near a chapter's viewing point a soft
-     magnet lets the walk come to rest facing that chapter's hero print.
-     Wheel and arrow keys feed the same target (access, not buttons).
-     Each chapter is one bay of the room: its hero stands on a freestanding
-     panel ahead, its other prints hang on both side walls in a two-row
-     salon hang and stream past as you walk. Tapping any print steps up to
-     it (focus view); tapping away returns to the same spot in the room.
-     The room ends at a wall carrying every photograph (a contact-sheet
-     mosaic), where the final words wait. Photos are never altered; the
-     tiers are the page's own (sm on the walls, lg for heroes and focus).
-     Inert under prefers-reduced-motion inertia (direct 1:1 drag only).
 
-     v5 RENDERER — why this build draws with Canvas 2D and no CSS 3D:
-     v1–v3 put the room in a shared preserve-3d context; v4 replaced it
-     with per-element matrix3d. Every one of those builds passed the
-     local harness (Playwright Chromium + WebKit, software rendering)
-     and every one painted NOTHING of the scene in the owner's real
-     browser check — HUD, captions and the focus view (all plain 2D)
-     worked, the images were loaded, the DOM was correct; only the
-     CSS-3D-transformed scene layers never painted. The divergence is
-     in the compositor/raster path for 3D-transformed layers, which
-     this renderer removes from the equation entirely: the corridor is
-     projected by the code below (the same pinhole math v4's matrices
-     encoded) and painted with Canvas 2D drawImage/fills. Every quad
-     is clipped against a near plane in camera space before projection,
-     so no polygon ever crosses the eye plane — the degenerate case
-     flat-projected DOM planes cannot avoid. What is left is the most
-     portable drawing surface the web has: if Canvas 2D paints, the
-     room paints, identically in every engine. */
+  /* ---------------- The Museum (v8, 2026-12-22) ----------------
+     The corridor is gone. In its place: a free-roam photography
+     museum, built to real gallery dimensions studied from TOP
+     MUSEUM, The Photographers' Gallery, ICP, Fotografiska and the
+     Kyoto Museum of Photography (DESIGN.md in
+     photos-museum-v8-2026-12-22): a 6 m entrance hall, ten white-
+     cube galleries — one per theme in the data's own `chapter`
+     field — 3.6 m ceilings, every print centred at 1.45 m, track
+     lighting at the 30-degree museum angle, oak and polished-
+     concrete floors, a bench in every room, caption plates beside
+     the prints, room plates and hanging signs for wayfinding.
+     Movement is game grammar: left stick (or WASD) to walk, drag
+     to look, walls collide. Two-stage tap is inherited from v7:
+     first tap steps up to the print (caption card, NO ring),
+     second tap opens the focus view; empty tap lets go.
+     WebGL is required; without it the museum shows its reason
+     instead of silently degrading (the owner lifted the v6/v7
+     Canvas-2D fallback contract for this room). The main page —
+     door, developing wall, crate — is untouched. */
   var CH_ORDER = ["sea", "city", "green", "still", "street", "animals", "fullsize", "sunset", "indoors", "night"];
   var CH_KEY = { sea: "chSea", city: "chCity", green: "chGreen", still: "chStill", street: "chStreet", animals: "chAnimals", fullsize: "chFull", sunset: "chSunset", indoors: "chIndoors", night: "chNight" };
   var stops = [];
@@ -443,73 +445,134 @@
   function smURL(p) { return p.file.replace("assets/", "assets-sm-webp/").replace(/\.jpg$/i, ".webp"); }
   function xsURL(p) { return p.file.replace("assets/", "assets-xs-webp/").replace(/\.jpg$/i, ".webp"); }
 
-  /* ----- room geometry (world px; depth D grows away from the door) ----- */
-  var HW = 600, RH = 760;              /* half room width, room height */
-  var BAY0 = 300, SEG = 2100;          /* first bay start, bay length */
-  var NB = stops.length;
-  var END_D = BAY0 + NB * SEG + 1150;  /* the final wall */
-  var MAXD = END_D - 980;              /* final viewing point */
-  var heroD = [], stopD = [];
-  for (var bi = 0; bi < NB; bi++) { heroD.push(BAY0 + bi * SEG + 430); stopD.push(heroD[bi] - 640); }
-  var ALL_STOPS = stopD.concat([MAXD]);
+  /* ----- plan (metres; x east, z south; hall centred on origin) -----
+     North row W->E: still green animals sea sunset (nature arc)
+     South row W->E: indoors city street fullsize night (urban arc) */
+  var RW = 12.8, RD = 10, HALL_D = 9, WT = 0.24;
+  var CEIL_R = 3.6, CEIL_F = 4.2, CEIL_H = 6.0, EYE = 1.6, HANG = 1.45;
+  var PLAN = [
+    { ch: "still", row: "N", slot: 0 }, { ch: "green", row: "N", slot: 1 },
+    { ch: "animals", row: "N", slot: 2 }, { ch: "sea", row: "N", slot: 3 },
+    { ch: "sunset", row: "N", slot: 4 },
+    { ch: "indoors", row: "S", slot: 0 }, { ch: "city", row: "S", slot: 1 },
+    { ch: "street", row: "S", slot: 2 }, { ch: "fullsize", row: "S", slot: 3 },
+    { ch: "night", row: "S", slot: 4 }
+  ];
+  var ROOMS = {};   /* ch -> room record */
+  PLAN.forEach(function (pl, i) {
+    var list = PHOTOS.filter(function (p) { return p.chapter === pl.ch; });
+    var x0 = -32 + pl.slot * RW, x1 = x0 + RW;
+    var z0, z1;
+    if (pl.row === "N") { z1 = -HALL_D / 2; z0 = z1 - RD; } else { z0 = HALL_D / 2; z1 = z0 + RD; }
+    ROOMS[pl.ch] = {
+      ch: pl.ch, num: i + 1, row: pl.row, slot: pl.slot, list: list,
+      x0: x0, x1: x1, z0: z0, z1: z1, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2,
+      ceil: pl.ch === "fullsize" ? CEIL_F : CEIL_R,
+      prints: []
+    };
+  });
+  var HALL = { x0: -32, x1: 32, z0: -HALL_D / 2, z1: HALL_D / 2 };
+  var WALL_TINT = {
+    sea: [0.930, 0.941, 0.949], sunset: [0.937, 0.914, 0.886], night: [0.137, 0.137, 0.149],
+    fullsize: [0.965, 0.961, 0.949]
+  };
+  function roomTint(ch) { return WALL_TINT[ch] || [0.949, 0.937, 0.914]; }
 
-  /* ----- v7 view state: free look (yaw/pitch, eased toward targets)
-     and the two-stage selection. Declared here, before both painters,
-     because the flat projector rotates every camera-space point
-     through rotPt() and the GL painter aims its camera with the same
-     angles. yaw > 0 looks right, pitch > 0 looks up; both are 0 in
-     the classic walk, where rotPt is the identity. ----- */
-  var VW = { yaw: 0, pitch: 0, yawT: 0, pitchT: 0 };
-  var YAW_MAX = 1.05, PITCH_MAX = 0.5;
-  function clampView() {
-    VW.yawT = Math.max(-YAW_MAX, Math.min(YAW_MAX, VW.yawT));
-    VW.pitchT = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, VW.pitchT));
+  /* ----- print layout: one row, centre 1.45 m, data order,
+     walls filled far -> west -> east -> hall-side segments ----- */
+  function layoutRoom(R) {
+    var scale = R.ch === "fullsize" ? 1.55 : 1.0;
+    function psize(p) {
+      var asp = p.w / p.h, h;
+      if (asp >= 1.15) h = 0.95; else if (asp <= 0.87) h = 1.30; else h = 1.08;
+      h *= scale;
+      return { w: Math.min(h * asp, 2.6 * scale), h: h };
+    }
+    var hz = R.row === "N" ? R.z1 : R.z0;           /* hall-side wall z */
+    var fz = R.row === "N" ? R.z0 : R.z1;           /* far wall z */
+    var hn = R.row === "N" ? -1 : 1;                /* hall wall normal (into room) */
+    var fn = -hn;
+    var dc = R.cx, dw = 1.8;                        /* hall door */
+    var za = Math.min(R.z0, R.z1) + 0.4, zb = Math.max(R.z0, R.z1) - 0.4;
+    var walls = [
+      { axis: "z", at: fz, n: [0, fn], a: R.x0 + 0.4, b: R.x1 - 0.4 },
+      /* side walls split around the enfilade door (1.2 m at cz) */
+      { axis: "x", at: R.x0, n: [1, 0], a: za, b: R.cz - 0.92 },
+      { axis: "x", at: R.x0, n: [1, 0], a: R.cz + 0.92, b: zb },
+      { axis: "x", at: R.x1, n: [-1, 0], a: za, b: R.cz - 0.92 },
+      { axis: "x", at: R.x1, n: [-1, 0], a: R.cz + 0.92, b: zb },
+      { axis: "z", at: hz, n: [0, hn], a: R.x0 + 0.4, b: dc - dw / 2 - 0.35 },
+      { axis: "z", at: hz, n: [0, hn], a: dc + dw / 2 + 0.35, b: R.x1 - 0.4 }
+    ];
+    var items = R.list.map(function (p) { var s = psize(p); return { p: p, w: s.w, h: s.h, w0: s.w, h0: s.h }; });
+    function place(gap) {
+      var wi = 0, cur = walls[0].a, out = [];
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        while (wi < walls.length && cur + it.w > walls[wi].b) { wi++; if (wi < walls.length) cur = walls[wi].a; }
+        if (wi >= walls.length) return null;
+        var W = walls[wi], along = cur + it.w / 2;
+        var rec = { p: it.p, w: it.w, h: it.h, wall: W, along: along };
+        if (W.axis === "z") { rec.x = along; rec.z = W.at + W.n[1] * 0.0; rec.nx = 0; rec.nz = W.n[1]; }
+        else { rec.z = along; rec.x = W.at; rec.nx = W.n[0]; rec.nz = 0; }
+        out.push(rec);
+        cur += it.w + gap;
+      }
+      return out;
+    }
+    var placed = place(0.5) || place(0.34) || place(0.26);
+    /* the full-size gallery (x1.55 prints) can exceed one row at full
+       scale: shrink progressively until the room holds everything */
+    var shrink = [0.88, 0.78, 0.68, 0.6];
+    for (var si = 0; !placed && si < shrink.length; si++) {
+      var f = shrink[si];
+      items.forEach(function (it) { it.w = it.w0 * f; it.h = it.h0 * f; });
+      placed = place(0.26);
+    }
+    R.prints = placed || [];
   }
-  function rotPt(p) {
-    if (!VW.yaw && !VW.pitch) return p;
-    var cy = Math.cos(VW.yaw), sy = Math.sin(VW.yaw);
-    var x1 = p.x * cy - p.d * sy, d1 = p.x * sy + p.d * cy;
-    var cp = Math.cos(VW.pitch), sp = Math.sin(VW.pitch);
-    var y2 = p.y * cp + d1 * sp, d2 = -p.y * sp + d1 * cp;
-    var out = { x: x1, y: y2, d: d2 };
-    if (p.u !== undefined) { out.u = p.u; out.v = p.v; }
-    return out;
-  }
-  /* photo -> its scene item (approach target for stage-1 selection) */
-  var itemByPhoto = {};
+  PLAN.forEach(function (pl) { layoutRoom(ROOMS[pl.ch]); });
 
-  /* ----- DOM (HUD and overlays stay DOM; only the room is canvas) ----- */
+  /* ----- DOM: overlay, HUD, focus (v7 classes kept) ----- */
+  var mcss = [
+    ".pxm-joy{position:absolute;z-index:6100;left:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:116px;height:116px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);display:none;touch-action:none}",
+    ".pxm-joy.on{display:block}",
+    ".pxm-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(243,239,227,.85);box-shadow:0 2px 10px rgba(0,0,0,.45)}",
+    ".pxm-veil{position:absolute;inset:0;z-index:6200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#14100d;color:#f3efe3;text-align:center;padding:24px}",
+    ".pxm-veil[hidden]{display:none}",
+    ".pxm-veil .pxm-msg{font-size:14.5px;line-height:1.8;max-width:52ch;letter-spacing:.04em}",
+    ".pxm-veil .pxm-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(243,239,227,.25);border-top-color:#f3efe3;animation:pxmspin 1s linear infinite}",
+    "@keyframes pxmspin{to{transform:rotate(360deg)}}",
+    ".pxm-brand{font-size:10.5px;font-weight:700;letter-spacing:.3em;opacity:.75;white-space:nowrap}",
+    "@media (prefers-reduced-motion: reduce){.pxm-veil .pxm-spin{animation:none}}"
+  ].join("");
+  var mStyle = document.createElement("style");
+  mStyle.id = "pxm-css";
+  mStyle.textContent = mcss;
+  document.head.appendChild(mStyle);
+
   var walk = el("section", "px-walk");
   walk.id = "walkMode";
   walk.hidden = true;
   walk.setAttribute("role", "dialog");
   walk.setAttribute("aria-modal", "true");
   var wTop = el("div", "px-wtop");
+  var wBrand = el("div");
+  var wBrandName = el("div", "px-wstop", "ALL THE PHOTOS");
+  var wBrandSub = el("div", "pxm-brand", t("musSub"));
+  wBrand.appendChild(wBrandName); wBrand.appendChild(wBrandSub);
   var wStop = el("div", "px-wstop");
   var wName = el("div", "px-wname");
   var wCount = el("div", "px-wcount");
-  wTop.appendChild(wStop); wTop.appendChild(wName); wTop.appendChild(wCount);
-  var wMode = el("button", "px-wmode", t("free"));
-  wMode.type = "button";
-  wMode.setAttribute("aria-pressed", "false");
-  wTop.appendChild(wMode);
   var wClose = el("button", "px-wclose", "✕");
   wClose.type = "button";
   wClose.setAttribute("aria-label", t("close"));
-  wTop.appendChild(wClose);
-  var wProg = el("div", "px-wprog");
-  var segEls = stops.map(function () {
-    var s = el("div", "px-wseg");
-    var i = el("i");
-    s.appendChild(i);
-    wProg.appendChild(s);
-    return i;
-  });
+  wTop.appendChild(wBrand); wTop.appendChild(wStop); wTop.appendChild(wName); wTop.appendChild(wCount); wTop.appendChild(wClose);
   var wView = el("div", "px-wview");
   var wScene = el("div", "px-wscene");
-  var wCanvas = document.createElement("canvas");
-  wCanvas.className = "px-canvas";
-  wScene.appendChild(wCanvas);
+  var glHost = el("div");
+  glHost.style.cssText = "position:absolute;inset:0;";
+  wScene.appendChild(glHost);
   wView.appendChild(wScene);
   wView.appendChild(el("div", "px-wfog"));
   var wCapBar = el("div", "px-wcapbar");
@@ -517,24 +580,12 @@
   var wQuote = el("div", "px-wquote");
   wCapBar.appendChild(wCap); wCapBar.appendChild(wQuote);
   wView.appendChild(wCapBar);
-  var wHint = el("div", "px-whint", t("hint"));
+  var wHint = el("div", "px-whint", t("musHint"));
   wView.appendChild(wHint);
-  var wFinal = el("div", "px-wfinal");
-  wFinal.hidden = true;
-  var finH = el("h3", null, t("finalTitle"));
-  var finP = el("p", null, t("finalLine"));
-  var finActs = el("div", "px-acts");
-  finActs.style.justifyContent = "center";
-  finActs.style.display = "flex";
-  finActs.style.gap = "12px";
-  finActs.style.flexWrap = "wrap";
-  var toWallBtn = el("button", "px-btn solid", t("toWall"));
-  toWallBtn.type = "button";
-  var againBtn = el("button", "px-btn", t("again"));
-  againBtn.type = "button";
-  finActs.appendChild(toWallBtn); finActs.appendChild(againBtn);
-  wFinal.appendChild(finH); wFinal.appendChild(finP); wFinal.appendChild(finActs);
-  wView.appendChild(wFinal);
+  var joy = el("div", "pxm-joy");
+  var knob = el("div", "pxm-knob");
+  joy.appendChild(knob);
+  wView.appendChild(joy);
   var wFocus = el("div", "px-wfocus");
   wFocus.hidden = true;
   var fClose = el("button", "px-wclose", "✕");
@@ -548,1454 +599,1056 @@
   var fQuote = el("div", "px-wquote");
   wFocus.appendChild(fClose); wFocus.appendChild(fMat); wFocus.appendChild(fCap); wFocus.appendChild(fQuote);
   wView.appendChild(wFocus);
+  var loadVeil = el("div", "pxm-veil");
+  var spin = el("div", "pxm-spin");
+  var loadMsg = el("div", "pxm-msg", t("preparing"));
+  loadVeil.appendChild(spin); loadVeil.appendChild(loadMsg);
+  loadVeil.hidden = true;
+  wView.appendChild(loadVeil);
+  var errVeil = el("div", "pxm-veil");
+  var errMsg = el("div", "pxm-msg", "");
+  var errBtn = el("button", "px-btn solid", t("close"));
+  errBtn.type = "button";
+  errVeil.appendChild(errMsg); errVeil.appendChild(errBtn);
+  errVeil.hidden = true;
+  wView.appendChild(errVeil);
   walk.appendChild(wTop);
-  walk.appendChild(wProg);
   walk.appendChild(wView);
   document.body.appendChild(walk);
+  errBtn.addEventListener("click", function () { closeWalk(); });
 
-  /* ----- v5 projection: the pinhole v4's matrices encoded -----
-     A world point (x, y, D) with the camera at depth cam projects to
-       s  = PERSP / (PERSP + (D - cam))
-       sx = stageW/2 + K*x*s
-       sy = stageH*0.42 + (stageH/2 - stageH*0.42)*s + K*(y + bob)*s
-     identical to v4's baseM · T(K·x, K·y, -K·dz) — the composition
-     verified at 1180px wide is preserved at any stage size via the
-     same world scale K (see fitScale). */
-  var PERSP = 860, NEAR = 24;
-  var stageW = 0, stageH = 0, K = 1, dpr = 1, bobCur = 0;
-  var ctx = wCanvas.getContext("2d");
-  function fitScale() {
-    stageW = wScene.clientWidth || 0;
-    stageH = wScene.clientHeight || 0;
-    if (!stageW || !stageH) return;
-    K = Math.min(stageW / 1180, stageH / 560);
-    K = Math.max(0.6, Math.min(2.4, K));
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    var cw = Math.round(stageW * dpr), chh = Math.round(stageH * dpr);
-    if (wCanvas.width !== cw || wCanvas.height !== chh) { wCanvas.width = cw; wCanvas.height = chh; }
+  /* ----- state ----- */
+  var M = {
+    open: false, savedY: 0, built: false, building: false, failed: "",
+    x: -30.4, z: 0, yaw: -Math.PI / 2, pitch: 0, vx: 0, vz: 0,
+    room: "hall", sel: null, focus: null, glide: null, hinted: false,
+    keys: {}, joyOn: false, joyX: 0, joyY: 0, lastRoom: ""
+  };
+  window.__PX_WALK__ = { engine: "idle", fps: 0, open: false, room: "hall", sel: null, focus: null, hitAt: null };
+
+  function roomAt(x, z) {
+    if (z >= HALL.z0 && z <= HALL.z1 && x >= HALL.x0 && x <= HALL.x1) return "hall";
+    for (var i = 0; i < PLAN.length; i++) {
+      var R = ROOMS[PLAN[i].ch];
+      if (x >= R.x0 && x <= R.x1 && z >= Math.min(R.z0, R.z1) && z <= Math.max(R.z0, R.z1)) return R.ch;
+    }
+    return M.room;
   }
-  function project(pt) {           /* pt: {x, y, d} camera space -> screen px (CSS) */
-    var s = PERSP / (PERSP + pt.d);
-    return {
-      x: stageW / 2 + K * pt.x * s,
-      y: stageH * 0.42 + (stageH * 0.5 - stageH * 0.42) * s + K * (pt.y + bobCur) * s,
-      s: s
-    };
+  function refreshHud() {
+    if (M.room === "hall") {
+      wStop.textContent = t("hallName");
+      wName.textContent = t("musSub");
+      wCount.textContent = PHOTOS.length + " " + t("worksWord");
+    } else {
+      var R = ROOMS[M.room];
+      wStop.textContent = t("galleryWord") + " " + R.num;
+      wName.textContent = chName(R.ch);
+      wCount.textContent = R.list.length + " " + t("worksWord");
+    }
+    window.__PX_WALK__.room = M.room;
   }
-  /* Sutherland–Hodgman clip of a camera-space polygon against d >= NEAR,
-     interpolating any extra fields (u, v) along cut edges. This is the
-     step flat DOM projection cannot do: quads that straddle the eye
-     plane are cut here, never projected through it. */
-  function clipNear(poly) {
-    var out = [];
-    for (var i = 0; i < poly.length; i++) {
-      var a = poly[i], b = poly[(i + 1) % poly.length];
-      var ain = a.d >= NEAR, bin = b.d >= NEAR;
-      if (ain) out.push(a);
-      if (ain !== bin) {
-        var f = (NEAR - a.d) / (b.d - a.d);
-        var p = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, d: NEAR };
-        if (a.u !== undefined) { p.u = a.u + (b.u - a.u) * f; p.v = a.v + (b.v - a.v) * f; }
-        out.push(p);
+  var hintTimer = 0;
+  function showHint(txt, ms) {
+    wHint.textContent = txt;
+    wHint.classList.remove("gone");
+    clearTimeout(hintTimer);
+    if (ms) hintTimer = setTimeout(function () { wHint.classList.add("gone"); }, ms);
+  }
+
+  /* ----- three.js scene ----- */
+  var THREE = null, renderer = null, scene = null, camera = null, rayc = null;
+  var photoMeshes = [];            /* raycast targets */
+  var printByFile = {};
+  var signRedraws = [];            /* {tex, canvas, draw()} language-follow signs */
+  var plateAtlases = [];           /* per-room caption-plate atlases */
+  var SEGS = [];                   /* collision segments {x0,z0,x1,z1} */
+  var BOXES = [];                  /* collision AABBs {x0,x1,z0,z1} */
+
+  function Batch() { this.p = []; this.n = []; this.c = []; this.u = []; this.i = []; this.v = 0; }
+  Batch.prototype.quad = function (a, b, c, d, nx, ny, nz, col) {
+    var P = this.p, N = this.n, C = this.c, U = this.u, I = this.i, v = this.v, k;
+    var pts = [a, b, c, d];
+    for (k = 0; k < 4; k++) { P.push(pts[k][0], pts[k][1], pts[k][2]); N.push(nx, ny, nz); C.push(col[0], col[1], col[2]); U.push(0, 0); }
+    I.push(v, v + 1, v + 2, v, v + 2, v + 3);
+    this.v += 4;
+  };
+  Batch.prototype.box = function (cx, cy, cz, sx, sy, sz, col) {
+    var x0 = cx - sx / 2, x1 = cx + sx / 2, y0 = cy - sy / 2, y1 = cy + sy / 2, z0 = cz - sz / 2, z1 = cz + sz / 2;
+    this.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], 0, 0, 1, col);
+    this.quad([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], 0, 0, -1, col);
+    this.quad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], 1, 0, 0, col);
+    this.quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], -1, 0, 0, col);
+    this.quad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], 0, 1, 0, col);
+    this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], 0, -1, 0, col);
+  };
+  Batch.prototype.build = function (mat) {
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(this.n, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(this.c, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(this.u, 2));
+    g.setIndex(this.i);
+    var m = new THREE.Mesh(g, mat);
+    m.matrixAutoUpdate = false;
+    return m;
+  };
+
+  function wallRun(batch, axis, at, a, b, h, gaps, col, dark) {
+    /* one wall run with door gaps; registers collision + skirting */
+    var cuts = [a];
+    var spans = [];
+    var sorted = gaps.slice().sort(function (g1, g2) { return g1.c - g2.c; });
+    sorted.forEach(function (g) { spans.push([g.c - g.w / 2, g.c + g.w / 2, g.top]); });
+    var edges = [a];
+    spans.forEach(function (s) { edges.push(s[0], s[1]); });
+    edges.push(b);
+    var i, s0, s1;
+    for (i = 0; i < edges.length; i += 2) {
+      s0 = edges[i]; s1 = edges[i + 1];
+      if (s1 - s0 < 0.01) continue;
+      if (axis === "z") batch.box((s0 + s1) / 2, h / 2, at, s1 - s0, h, WT, col);
+      else batch.box(at, h / 2, (s0 + s1) / 2, WT, h, s1 - s0, col);
+      /* skirting on both faces, clear of the gaps */
+      var sk = [0.13, 0.125, 0.12];
+      if (axis === "z") {
+        batch.box((s0 + s1) / 2, 0.045, at - WT / 2 - 0.006, s1 - s0, 0.09, 0.012, sk);
+        batch.box((s0 + s1) / 2, 0.045, at + WT / 2 + 0.006, s1 - s0, 0.09, 0.012, sk);
+        SEGS.push({ x0: s0, z0: at, x1: s1, z1: at });
+      } else {
+        batch.box(at - WT / 2 - 0.006, 0.045, (s0 + s1) / 2, 0.012, 0.09, s1 - s0, sk);
+        batch.box(at + WT / 2 + 0.006, 0.045, (s0 + s1) / 2, 0.012, 0.09, s1 - s0, sk);
+        SEGS.push({ x0: at, z0: s0, x1: at, z1: s1 });
       }
     }
-    return out;
-  }
-  function fillPoly(sp, fill) {    /* sp: screen pts */
-    if (sp.length < 3) return;
-    ctx.beginPath();
-    ctx.moveTo(sp[0].x, sp[0].y);
-    for (var i = 1; i < sp.length; i++) ctx.lineTo(sp[i].x, sp[i].y);
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-  }
-  function strokeSeg(a, b, style, wpx) {
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-    ctx.strokeStyle = style;
-    ctx.lineWidth = wpx;
-    ctx.stroke();
-  }
-  /* one image triangle: affine-map the source triangle onto the screen
-     triangle and paint the image through a clip — the building block
-     for perspective-correct textured quads */
-  function drawTri(img, s0, s1, s2, d0, d1, d2) {
-    var iw = img.naturalWidth, ih = img.naturalHeight;
-    if (!iw || !ih) return;
-    /* grow the destination triangle ~0.75px about its centroid:
-       adjacent affine triangles otherwise leave hairline seams
-       (anti-aliased clip edges) through every photograph */
-    var gx = (d0.x + d1.x + d2.x) / 3, gy = (d0.y + d1.y + d2.y) / 3;
-    function grow(p) {
-      var vx = p.x - gx, vy = p.y - gy, len = Math.hypot(vx, vy);
-      if (!len) return p;
-      var g = 0.75 / len;
-      return { x: p.x + vx * g, y: p.y + vy * g };
-    }
-    d0 = grow(d0); d1 = grow(d1); d2 = grow(d2);
-    var x0 = s0.u * iw, y0 = s0.v * ih, x1 = s1.u * iw, y1 = s1.v * ih, x2 = s2.u * iw, y2 = s2.v * ih;
-    /* A = Q * P^-1 for source triangle P -> screen triangle Q */
-    var det = (x0 - x2) * (y1 - y2) - (x1 - x2) * (y0 - y2);
-    if (!det) return;
-    var a = ((d0.x - d2.x) * (y1 - y2) - (d1.x - d2.x) * (y0 - y2)) / det;
-    var c = (-(d0.x - d2.x) * (x1 - x2) + (d1.x - d2.x) * (x0 - x2)) / det;
-    var b = ((d0.y - d2.y) * (y1 - y2) - (d1.y - d2.y) * (y0 - y2)) / det;
-    var dd = (-(d0.y - d2.y) * (x1 - x2) + (d1.y - d2.y) * (x0 - x2)) / det;
-    var e = d2.x - a * x2 - c * y2, f = d2.y - b * x2 - dd * y2;
-    var area = Math.abs((d1.x - d0.x) * (d2.y - d0.y) - (d2.x - d0.x) * (d1.y - d0.y));
-    if (area < 0.4) return;
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(d0.x, d0.y); ctx.lineTo(d1.x, d1.y); ctx.lineTo(d2.x, d2.y);
-    ctx.closePath();
-    ctx.clip();
-    ctx.setTransform(dpr * a, dpr * b, dpr * c, dpr * dd, dpr * e, dpr * f);
-    ctx.drawImage(img, 0, 0);
-    ctx.restore();
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  /* a textured quad given as 4 camera-space corners with uvs
-     [(0,0),(1,0),(1,1),(0,1)]: subdivided in world space (so the
-     interpolation is perspective-correct), each cell clipped at the
-     near plane, then painted as affine triangles */
-  function drawTexQuad(img, corners, nx, ny) {
-    var iw = img.naturalWidth, ih = img.naturalHeight;
-    if (!iw || !ih) return;
-    function gridPt(i, j) {
-      var u = i / nx, v = j / ny;
-      var top = { x: corners[0].x + (corners[1].x - corners[0].x) * u,
-                  y: corners[0].y + (corners[1].y - corners[0].y) * u,
-                  d: corners[0].d + (corners[1].d - corners[0].d) * u };
-      var bot = { x: corners[3].x + (corners[2].x - corners[3].x) * u,
-                  y: corners[3].y + (corners[2].y - corners[3].y) * u,
-                  d: corners[3].d + (corners[2].d - corners[3].d) * u };
-      return { x: top.x + (bot.x - top.x) * v, y: top.y + (bot.y - top.y) * v,
-               d: top.d + (bot.d - top.d) * v, u: u, v: v };
-    }
-    for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
-      var cell = [gridPt(i, j), gridPt(i + 1, j), gridPt(i + 1, j + 1), gridPt(i, j + 1)];
-      var clipped = clipNear(cell);
-      if (clipped.length < 3) continue;
-      var sp = clipped.map(project);
-      for (var t = 1; t + 1 < clipped.length; t++)
-        drawTri(img, clipped[0], clipped[t], clipped[t + 1], sp[0], sp[t], sp[t + 1]);
-    }
-  }
-  /* corners of an element centred at (cx, cy, D) with width w, height h
-     and authored rotY, in camera space (cam subtracted) */
-  function quadCorners(cx, cy, D, w, h, rotYdeg, cam) {
-    var th = (rotYdeg || 0) * Math.PI / 180, c = Math.cos(th), s = Math.sin(th);
-    var loc = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]];
-    return loc.map(function (L) {
-      return rotPt({ x: cx + c * L[0], y: cy + L[1], d: D + s * L[0] - cam });
+    spans.forEach(function (s) {   /* lintels above the gaps */
+      if (axis === "z") batch.box((s[0] + s[1]) / 2, (s[2] + h) / 2, at, s[1] - s[0], h - s[2], WT, col);
+      else batch.box(at, (s[2] + h) / 2, (s[0] + s[1]) / 2, WT, h - s[2], s[1] - s[0], col);
     });
-  }
-  function subdivFor(wWorld, screenW, screenH) {
-    return {
-      nx: Math.max(2, Math.min(10, Math.round(screenW / 80))),
-      ny: Math.max(1, Math.min(4, Math.round(screenH / 80)))
-    };
+    return sorted;
   }
 
-  /* ----- scene data (built once, on first open) -----
-     Same placement math as v4: hero of each chapter on a freestanding
-     panel (alternating sides), the rest in a two-row salon hang on
-     both walls, the final wall a mosaic of every photograph. */
-  var items = [];        /* {kind, p, D, x, y, rotY, w, h, url, img, srcSet, hero, win, bay, frameW, frameH} */
-  var mosaicImgs = null, mosaicDone = false, built = false;
-  function buildScene() {
-    if (built) return;
-    built = true;
-    stops.forEach(function (st, i) {
-      var bayStart = BAY0 + i * SEG;
-      var hero = st.list[0];
-      var hh = 400, hw2 = Math.round(hh * hero.w / hero.h);
-      if (hw2 > 590) { hw2 = 590; hh = Math.round(hw2 * hero.h / hero.w); }
-      var px = (i % 2 ? 238 : -238);
-      items.push({ kind: "panel", p: hero, D: heroD[i], x: px, y: -8, rotY: px < 0 ? 7 : -7,
-                   w: hw2 + 120, h: 600, frameW: hw2 + 18, frameH: hh + 18,
-                   url: lgURL(hero), img: null, srcSet: false, hero: true, win: [-30, 3500], bay: i });
-      var perSide = [0, 0];
-      st.list.slice(1).forEach(function (p, k) {
-        var side = k % 2, m = perSide[side]++;
-        var row = m % 2, col = Math.floor(m / 2);
-        var D = bayStart + 215 + col * 330;
-        var fh = 205, fw = Math.round(fh * p.w / p.h);
-        if (fw > 302) { fw = 302; fh = Math.round(fw * p.h / p.w); }
-        if (fw < 138) { fw = 138; fh = Math.round(fw * p.h / p.w); }
-        items.push({ kind: "frame", p: p, D: D, x: side ? (HW - 6) : (-HW + 6), y: row ? 120 : -120,
-                     rotY: side ? -90 : 90, w: fw + 18, h: fh + 18,
-                     url: smURL(p), img: null, srcSet: false, hero: false, win: [-30, 2700], bay: i });
-      });
-    });
-    items.push({ kind: "endwall", p: null, D: END_D, x: 0, y: 0, rotY: 0, w: HW * 2, h: RH,
-                 url: null, img: null, srcSet: true, hero: false, win: [-30, 4200], bay: -1 });
-    items.forEach(function (it) { if (it.p) itemByPhoto[it.p.file] = it; });
-  }
-  function buildMosaic() {
-    if (mosaicDone) return;
-    mosaicDone = true;
-    mosaicImgs = PHOTOS.map(function (p) {
-      var img = new Image();
-      img.src = xsURL(p);
-      return img;
-    });
-  }
-  /* sub-rectangle of a rotated element, in camera space: the rect of
-     size (w, h) centred at local (lx, ly) of the element `it` */
-  function locQuad(it, lx, ly, w, h, cam) {
-    var th = (it.rotY || 0) * Math.PI / 180, c = Math.cos(th), s = Math.sin(th);
-    var loc = [[lx - w / 2, ly - h / 2], [lx + w / 2, ly - h / 2], [lx + w / 2, ly + h / 2], [lx - w / 2, ly + h / 2]];
-    return loc.map(function (L) {
-      return rotPt({ x: it.x + c * L[0], y: it.y + L[1], d: it.D + s * L[0] - cam });
-    });
-  }
-  function locPoint(it, lx, ly, cam) {
-    var th = (it.rotY || 0) * Math.PI / 180, c = Math.cos(th), s = Math.sin(th);
-    return rotPt({ x: it.x + c * lx, y: it.y + ly, d: it.D + s * lx - cam });
-  }
-
-  /* ----- painting ----- */
-  var hitList = [];      /* {p, quad} in paint order; tap tests it in reverse */
-  /* A framed print: cream mat + dark outline, then the photograph,
-     whose corners the caller computed 9.5 world px inside the mat. */
-  function drawFrameQuad(matCorners, photoCorners, img, photo) {
-    var clipped = clipNear(matCorners);
-    if (clipped.length < 3) return;
-    var sp = clipped.map(project);
-    fillPoly(sp, "#FFF8EB");
-    ctx.beginPath();
-    ctx.moveTo(sp[0].x, sp[0].y);
-    for (var i = 1; i < sp.length; i++) ctx.lineTo(sp[i].x, sp[i].y);
-    ctx.closePath();
-    ctx.strokeStyle = "rgba(24,16,10,.85)";
-    var sc = sp.reduce(function (m, p) { return Math.max(m, p.s); }, 0);
-    ctx.lineWidth = Math.max(0.7, Math.min(6, 5 * K * sc));
-    ctx.stroke();
-    if (photo) hitList.push({ p: photo, quad: sp });
-    if (img && img.complete && img.naturalWidth) {
-      var bb = photoCorners.map(project);
-      var xs = bb.map(function (p) { return p.x; }), ys = bb.map(function (p) { return p.y; });
-      var sd = subdivFor(0, Math.max.apply(null, xs) - Math.min.apply(null, xs),
-                            Math.max.apply(null, ys) - Math.min.apply(null, ys));
-      drawTexQuad(img, photoCorners, sd.nx, sd.ny);
-    }
-  }
-
-  /* ----- room surfaces -----
-     The v4 room wore gradient textures on camera-pinned panels; here
-     the same colours are painted as true surfaces: base fills, the
-     brass chair-rail line on the walls, panel seams every 450,
-     floor planks every 150 with the centre runner, ceiling seams
-     every 900. Surfaces run from behind the camera (clipped at the
-     near plane) to just past the final wall. */
-  function cs(x, y, D, cam) { return rotPt({ x: x, y: y, d: D - cam }); }
-  function surfFill(pts, fill) {
-    var cl = clipNear(pts);
-    if (cl.length < 3) return;
-    fillPoly(cl.map(project), fill);
-  }
-  function seg(a, b, style, wpx) {
-    if (a.d < NEAR && b.d < NEAR) return;
-    if (a.d < NEAR || b.d < NEAR) {
-      var f = (NEAR - a.d) / (b.d - a.d);
-      var p = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, d: NEAR };
-      if (a.d < NEAR) a = p; else b = p;
-    }
-    strokeSeg(project(a), project(b), style, wpx);
-  }
-  function paintSurfaces(cam) {
-    var zA = cam - 240, zB = END_D + 90, z;
-    /* ceiling */
-    surfFill([cs(-HW, -RH / 2, zA, cam), cs(HW, -RH / 2, zA, cam), cs(HW, -RH / 2, zB, cam), cs(-HW, -RH / 2, zB, cam)], "#100d0b");
-    for (z = Math.ceil(zA / 900) * 900; z < zB; z += 900)
-      seg(cs(-HW, -RH / 2, z, cam), cs(HW, -RH / 2, z, cam), "rgba(243,239,227,.08)", 2);
-    /* floor */
-    surfFill([cs(-HW, RH / 2, zA, cam), cs(HW, RH / 2, zA, cam), cs(HW, RH / 2, zB, cam), cs(-HW, RH / 2, zB, cam)], "#211810");
-    surfFill([cs(-168, RH / 2, zA, cam), cs(168, RH / 2, zA, cam), cs(168, RH / 2, zB, cam), cs(-168, RH / 2, zB, cam)], "rgba(146,110,64,.20)");
-    for (z = Math.ceil(zA / 150) * 150; z < zB; z += 150)
-      seg(cs(-HW, RH / 2, z, cam), cs(HW, RH / 2, z, cam), "rgba(0,0,0,.38)", 2.5);
-    /* walls: horizontal bands (the v4 gradient stops), then seams */
-    var bands = [[0, 0.229, "#1c1611"], [0.229, 0.458, "#191410"], [0.458, 0.462, "rgba(201,162,39,.30)"], [0.462, 0.96, "#171310"], [0.96, 1, "#0a0806"]];
-    [-1, 1].forEach(function (side) {
-      var x = side * HW;
-      bands.forEach(function (bd) {
-        var y0 = -RH / 2 + bd[0] * RH, y1 = -RH / 2 + bd[1] * RH;
-        surfFill([cs(x, y0, zA, cam), cs(x, y0, zB, cam), cs(x, y1, zB, cam), cs(x, y1, zA, cam)], bd[2]);
-      });
-      for (var zw = Math.ceil(zA / 450) * 450; zw < zB; zw += 450)
-        seg(cs(x, -RH / 2, zw, cam), cs(x, RH / 2, zw, cam), "rgba(0,0,0,.5)", 2);
-    });
-  }
-  function paintPanel(it, cam, dz) {
-    var corners = quadCorners(it.x, it.y, it.D, it.w, it.h, it.rotY, cam);
-    var cl = clipNear(corners);
-    if (cl.length >= 3) {
-      var sp = cl.map(project);
-      var ys = sp.map(function (p) { return p.y; });
-      var grad = ctx.createLinearGradient(0, Math.min.apply(null, ys), 0, Math.max.apply(null, ys));
-      grad.addColorStop(0, "#251b13");
-      grad.addColorStop(1, "#150f09");
-      fillPoly(sp, grad);
-      ctx.beginPath();
-      ctx.moveTo(sp[0].x, sp[0].y);
-      for (var i = 1; i < sp.length; i++) ctx.lineTo(sp[i].x, sp[i].y);
-      ctx.closePath();
-      ctx.strokeStyle = "rgba(243,239,227,.13)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-    var band = locQuad(it, 0, it.h / 2 - 5, it.w, 10, cam);
-    var bcl = clipNear(band);
-    if (bcl.length >= 3) fillPoly(bcl.map(project), "#0d0906");
-    drawFrameQuad(locQuad(it, 0, -19, it.frameW, it.frameH, cam),
-                  locQuad(it, 0, -19, it.frameW - 19, it.frameH - 19, cam),
-                  it.img, it.p);
-    if (dz > 60) {
-      var plateY = -19 + it.frameH / 2 + 16 + 11;
-      var pc = project(locPoint(it, 0, plateY, cam));
-      var px2 = project(locPoint(it, 30, plateY, cam));
-      var py2 = project(locPoint(it, 0, plateY + 30, cam));
-      ctx.save();
-      ctx.setTransform(dpr * (px2.x - pc.x) / 30, dpr * (px2.y - pc.y) / 30,
-                       dpr * (py2.x - pc.x) / 30, dpr * (py2.y - pc.y) / 30,
-                       dpr * pc.x, dpr * pc.y);
-      try { ctx.letterSpacing = "5px"; } catch (e) {}
-      ctx.font = "700 15px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = "rgba(243,239,227,.82)";
-      ctx.fillText(chName(stops[it.bay].ch).toUpperCase(), 0, 0);
-      ctx.restore();
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-  }
-  function paintEndwall(it, cam) {
-    var corners = quadCorners(it.x, it.y, it.D, it.w, it.h, 0, cam);
-    var cl = clipNear(corners);
-    if (cl.length < 3) return;
-    fillPoly(cl.map(project), "#14100d");
-    if (!mosaicImgs) return;
-    var cols = 16, rows = Math.ceil(PHOTOS.length / cols);
-    var cw = (HW * 2 - 48 - 5 * (cols - 1)) / cols;
-    var chh = (RH - 48 - 5 * (rows - 1)) / rows;
-    for (var idx = 0; idx < PHOTOS.length; idx++) {
-      var col = idx % cols, row = Math.floor(idx / cols);
-      var x0 = -HW + 24 + col * (cw + 5), y0 = -RH / 2 + 24 + row * (chh + 5);
-      var tl = project(rotPt({ x: x0, y: y0, d: it.D - cam }));
-      var br = project(rotPt({ x: x0 + cw, y: y0 + chh, d: it.D - cam }));
-      ctx.fillStyle = "#0d0a07";
-      ctx.fillRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
-      var img = mosaicImgs[idx];
-      if (img && img.complete && img.naturalWidth) {
-        var sc2 = Math.min((br.x - tl.x) / img.naturalWidth, (br.y - tl.y) / img.naturalHeight);
-        var dw = img.naturalWidth * sc2, dh = img.naturalHeight * sc2;
-        ctx.drawImage(img, tl.x + (br.x - tl.x - dw) / 2, tl.y + (br.y - tl.y - dh) / 2, dw, dh);
+  function floorTexture(kind) {
+    var cv = document.createElement("canvas");
+    cv.width = cv.height = 512;
+    var g = cv.getContext("2d");
+    var i, j;
+    if (kind === "wood") {
+      g.fillStyle = "#b9906a"; g.fillRect(0, 0, 512, 512);
+      var rows = 6;
+      for (i = 0; i < rows; i++) {
+        var y = i * 512 / rows, tone = 0.92 + ((i * 37) % 10) / 62;
+        g.fillStyle = "rgb(" + Math.round(178 * tone) + "," + Math.round(138 * tone) + "," + Math.round(98 * tone) + ")";
+        g.fillRect(0, y, 512, 512 / rows - 2);
+        g.fillStyle = "rgba(90,60,35,.55)"; g.fillRect(0, y + 512 / rows - 2, 512, 2);
+        var joint = ((i * 173) % 512);
+        g.fillRect(joint, y, 2, 512 / rows - 2);
+        g.strokeStyle = "rgba(120,84,50,.16)";
+        for (j = 0; j < 7; j++) {
+          g.beginPath();
+          var gy = y + 6 + ((i * 31 + j * 53) % 66);
+          g.moveTo(0, gy); g.bezierCurveTo(150, gy + 3, 340, gy - 3, 512, gy + 2); g.stroke();
+        }
       }
-    }
-  }
-  function paintItem(it, cam) {
-    var dz = it.D - cam;
-    var op = 1;
-    if (dz > 1900) op = Math.max(0, 1 - (dz - 1900) / 800);
-    else if (dz < 0) op = Math.max(0, 1 + dz / 30);
-    if (op <= 0.01) return;
-    ctx.globalAlpha = op;
-    if (it.kind === "frame") {
-      drawFrameQuad(quadCorners(it.x, it.y, it.D, it.w, it.h, it.rotY, cam),
-                    quadCorners(it.x, it.y, it.D, it.w - 19, it.h - 19, it.rotY, cam),
-                    it.img, it.p);
-    } else if (it.kind === "panel") paintPanel(it, cam, dz);
-    else if (it.kind === "endwall") paintEndwall(it, cam);
-    ctx.globalAlpha = 1;
-  }
-  function render() {
-    if (GL.active) { renderGL(); return; }
-    renderCanvas2D();
-  }
-  function renderCanvas2D() {
-    if (!stageW || !stageH) fitScale();
-    if (!stageW || !ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#14100d";
-    ctx.fillRect(0, 0, stageW, stageH);
-    hitList = [];
-    var cam = W.cam, i, it;
-    /* image src budget (v4 rule: decode in small batches — a burst of
-       40 image decodes at open can kill a busy renderer) */
-    srcLeft = false;
-    var budget = 3;
-    for (i = 0; i < items.length; i++) {
-      it = items[i];
-      if (it.srcSet || !it.url) continue;
-      if (it.D - cam < (it.hero ? 5400 : 3300)) {
-        if (budget > 0) { it.srcSet = true; budget--; it.img = new Image(); it.img.src = it.url; }
-        else srcLeft = true;
+    } else {
+      g.fillStyle = "#a9a49b"; g.fillRect(0, 0, 512, 512);
+      for (i = 0; i < 2600; i++) {
+        var v = 150 + ((i * 89) % 40) - 20;
+        g.fillStyle = "rgba(" + v + "," + (v - 4) + "," + (v - 12) + ",.25)";
+        g.fillRect((i * 197) % 512, (i * 281) % 512, 2.4, 2.4);
       }
+      g.fillStyle = "rgba(70,66,60,.5)";
+      g.fillRect(0, 0, 512, 2); g.fillRect(0, 0, 2, 512);
+      var grad = g.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, "rgba(255,255,255,.10)");
+      grad.addColorStop(0.5, "rgba(255,255,255,0)");
+      grad.addColorStop(1, "rgba(255,255,255,.07)");
+      g.fillStyle = grad; g.fillRect(0, 0, 512, 512);
     }
-    if (cam > MAXD - 6200) buildMosaic();
-    paintSurfaces(cam);
-    var vis = [];
-    for (i = 0; i < items.length; i++) {
-      it = items[i];
-      var dz = it.D - cam;
-      if (dz > it.win[0] && dz < it.win[1]) vis.push(it);
-    }
-    vis.sort(function (a, b) { return b.D - a.D; });
-    for (i = 0; i < vis.length; i++) paintItem(vis[i], cam);
-    ctx.globalAlpha = 1;
-  }
-
-
-  /* ----- v6 WebGL engine (Three.js) — the same room, made of light -----
-     Why WebGL, after v1–v4 died on CSS 3D: those builds failed in the
-     compositor/raster path for CSS-3D-transformed layers — a surface
-     whose behaviour differs per engine. WebGL is one specified drawing
-     surface (the medicine constellation prototype rendered correctly
-     in this same software-GL audit family), and everything the flat
-     projector fakes — true parallax, light falloff, fog, specular
-     sheen on a frame's edge — the GPU does natively here.
-     The experience grammar is v5's, untouched: same world units, same
-     placement math (buildScene), same stops/springs/input/HUD/focus.
-     Only the painter changes. And the painter is an enhancement, never
-     a single point of failure: if the library fails to load, if no
-     WebGL context can be created, or if the context is lost mid-walk,
-     the engine hands the room back to the v5 Canvas 2D renderer,
-     which paints the identical scene. The room can never be black.
-
-     Presentation design (what the richness budget buys, and why):
-     photographs are flat, authored rectangles — they do not want to
-     be stars. They want a wall, a frame, and a light. So the room
-     stays a room, and the money goes on light and material:
-       · a warm fog (FogExp2) — depth falls off into darkness and
-         each chapter's hero emerges out of it as you approach;
-       · picture lights — a small brass bar and a warm glow over
-         every framed print, a soft shaft and a floor pool at the
-         heroes, two real point lights recycled to the nearest
-         heroes so frame edges catch a moving specular highlight;
-       · photographs themselves stay unlit (MeshBasicMaterial): a
-         print's own colours are the exhibit, and real galleries
-         solve legibility with picture lights, not by dimming the
-         art. The drama is around the print, never on it.
-       · dust — a few hundred motes drifting in the light field
-         that follows the camera; the cheapest "rich air" there is.
-       · the hero panels turn a few degrees to face you as you
-         arrive at their stop — the "どんっ" gets a physical cause.
-       · pointer parallax: the camera looks a breath toward where
-         the finger/mouse rests, so near frames sweep and far ones
-         drift — the depth cue no flat projection can fake.
-     Texture discipline is v5's budget rule, kept: sm on the walls,
-     lg on heroes, at most 3 loads started per frame, heroes load
-     5400 ahead, frames 3300, and textures far behind are disposed
-     so a 224-photo walk never holds the whole archive on the GPU. */
-  var GL = { state: "idle", active: false, failed: "" };
-  window.__PX_WALK__ = { engine: "canvas2d", fps: 0, glState: "idle", reason: "" };
-  function glNote() {
-    window.__PX_WALK__.engine = GL.active ? "webgl" : "canvas2d";
-    window.__PX_WALK__.glState = GL.state;
-    window.__PX_WALK__.reason = GL.failed || "";
-  }
-  function glFail(why) {
-    GL.state = "failed";
-    GL.failed = why || "unknown";
-    if (GL.active) {
-      GL.active = false;
-      if (GL.canvas) GL.canvas.style.display = "none";
-      wCanvas.style.display = "";
-      fitScale();
-    }
-    glNote();
-    if (W.open) applyFrame(true);
-  }
-  var glBootTimer = 0;
-  function glBoot() {
-    if (GL.state !== "idle") return;
-    GL.state = "loading";
-    glNote();
-    glBootTimer = setTimeout(function () { if (GL.state === "loading") glFail("three-load-timeout"); }, 9000);
-    var s = document.createElement("script");
-    s.src = "three.min.js";
-    s.onload = function () {
-      clearTimeout(glBootTimer);
-      if (!window.THREE) { glFail("three-missing"); return; }
-      glInit();
-    };
-    s.onerror = function () { clearTimeout(glBootTimer); glFail("three-load-error"); };
-    document.head.appendChild(s);
-  }
-
-  /* --- small canvas textures (light shapes, wall/floor skins) --- */
-  function glCanvasTex(w, h, draw, repX, repY) {
-    var c = document.createElement("canvas");
-    c.width = w; c.height = h;
-    draw(c.getContext("2d"), w, h);
-    var tx = new THREE.CanvasTexture(c);
+    var tx = new THREE.CanvasTexture(cv);
+    tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
     tx.encoding = THREE.sRGBEncoding;
-    if (repX) { tx.wrapS = THREE.RepeatWrapping; tx.repeat.x = repX; }
-    if (repY) { tx.wrapT = THREE.RepeatWrapping; tx.repeat.y = repY; }
     tx.anisotropy = 4;
     return tx;
   }
-  function radialTex(size, stops) {
-    return glCanvasTex(size, size, function (g) {
-      var gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-      stops.forEach(function (st) { gr.addColorStop(st[0], st[1]); });
-      g.fillStyle = gr;
-      g.fillRect(0, 0, size, size);
+
+  function makeSign(w, h, draw) {
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    var rec = { canvas: cv, draw: draw, tex: null };
+    draw(cv.getContext("2d"), w, h);
+    rec.tex = new THREE.CanvasTexture(cv);
+    rec.tex.encoding = THREE.sRGBEncoding;
+    rec.tex.anisotropy = 4;
+    signRedraws.push(rec);
+    return rec;
+  }
+  function signPlane(rec, pw, ph, doubleSided) {
+    var mat = new THREE.MeshBasicMaterial({ map: rec.tex, side: doubleSided ? THREE.DoubleSide : THREE.FrontSide });
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), mat);
+    return m;
+  }
+
+  var COL = {
+    ceil: [0.905, 0.895, 0.875], dark: [0.10, 0.095, 0.09], track: [0.07, 0.07, 0.075],
+    frame: [0.13, 0.11, 0.095], mat: [0.972, 0.957, 0.925], oak: [0.72, 0.565, 0.38],
+    steel: [0.16, 0.16, 0.17], gold: [0.79, 0.635, 0.15], glass: [0.23, 0.28, 0.31]
+  };
+
+  function buildArchitecture() {
+    var B = new Batch();       /* all static architecture, vertex-coloured */
+    var glow = new Batch();    /* lamp faces (warm basic material) */
+    var spaces = [{ x0: HALL.x0, x1: HALL.x1, z0: HALL.z0, z1: HALL.z1, h: CEIL_H, col: [0.949, 0.937, 0.914] }];
+    PLAN.forEach(function (pl) {
+      var R = ROOMS[pl.ch];
+      spaces.push({ x0: R.x0, x1: R.x1, z0: Math.min(R.z0, R.z1), z1: Math.max(R.z0, R.z1), h: R.ceil, col: roomTint(R.ch) });
     });
-  }
-
-  var glR = null, glScene = null, glCam = null, glTexLoader = null;
-  var glHeroLights = [], glFill = null, glDust = null, glDustBase = null, glDustPhase = null;
-  var glAtlasTex = null, glAtlasState = "idle";
-  var glLastW = 0, glLastH = 0, glLastTs = 0, glFpsN = 0, glFpsT = 0;
-  var glInFlight = 0;   /* texture loads in flight (burst pacing) */
-  var glPtr = { x: 0, y: 0, lx: 0, ly: 0 };
-  wScene.addEventListener("pointermove", function (e) {
-    var r = wScene.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    glPtr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    glPtr.y = ((e.clientY - r.top) / r.height) * 2 - 1;
-  });
-
-  function glDprCap(w, h) {
-    /* backbuffer budget: hi-dpi tablets at full DPR2 ask for ~4M px
-       per frame; weak GPUs and software GL lose the context at that
-       size (observed in SwiftShader). Photo textures top out at
-       1024-2048px anyway, so cap the backbuffer at ~2.1M px — the
-       perceived loss is small, the stability gain is the feature. */
-    var dpr = Math.min(1.75, window.devicePixelRatio || 1);
-    var px = w * dpr * h * dpr;
-    if (px > 2100000) dpr = Math.max(1, dpr * Math.sqrt(2100000 / px));
-    return dpr;
-  }
-
-  function glInit() {
-    var renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", stencil: false });
-    } catch (e) { glFail("webgl-unavailable"); return; }
-    glR = renderer;
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    /* a driver info-log quirk (ANGLE returning a null program log)
-       or a transient link hiccup under memory pressure must never
-       throw into the app loop: with checkShaderErrors off, a program
-       that genuinely fails costs only its own object, which visual
-       QA would catch — it cannot kill the room */
-    renderer.debug.checkShaderErrors = false;
-    renderer.setPixelRatio(glDprCap(window.innerWidth || 1, window.innerHeight || 1));
-    renderer.setClearColor(0x14100d, 1);
-    var cv = renderer.domElement;
-    cv.className = "px-glcanvas";
-    GL.canvas = cv;
-    cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); glFail("context-lost"); });
-    wScene.insertBefore(cv, wCanvas);
-    glTexLoader = new THREE.TextureLoader();
-    glScene = new THREE.Scene();
-    glScene.background = new THREE.Color(0x14100d);
-    glScene.fog = new THREE.FogExp2(0x14100d, 0.00034);
-    glCam = new THREE.PerspectiveCamera(40, 1, 10, END_D + 4000);
-
-    /* lights: a dim warm hemisphere so surfaces never go void-black,
-       a soft fill that travels with the camera, and two point lights
-       recycled to whichever heroes are nearest */
-    glScene.add(new THREE.HemisphereLight(0xf3e6c8, 0x1a120b, 0.55));
-    glFill = new THREE.PointLight(0xffe2b0, 0.55, 5600, 1);
-    glScene.add(glFill);
-    for (var li = 0; li < 2; li++) {
-      var pl = new THREE.PointLight(0xffd9a0, 0.95, 2800, 1);
-      glScene.add(pl);
-      glHeroLights.push(pl);
-    }
-
-    glBuildRoom();
-    glBuildItems();
-    glBuildDust();
-    GL.state = "ready";
-    window.__PX_GL__ = { renderer: renderer, scene: glScene, camera: glCam };
-    glActivate();
-  }
-  function glActivate() {
-    if (GL.state !== "ready" || GL.active) return;
-    GL.active = true;
-    wCanvas.style.display = "none";
-    if (GL.canvas) GL.canvas.style.display = "";
-    glLastW = 0; /* force a resize pass in renderGL */
-    glNote();
-    if (W.open) applyFrame(true);
-  }
-
-  function glBuildRoom() {
-    var roomLen = END_D + 1200, roomCZ = -END_D / 2 + 300;
-    /* floor skin: one 150-unit plank tile — seam across, plank tone,
-       and the centre runner band at u .36–.64, as v5 painted it */
-    var floorTex = glCanvasTex(512, 512, function (g) {
-      g.fillStyle = "#211810"; g.fillRect(0, 0, 512, 512);
-      g.fillStyle = "rgba(146,110,64,.20)"; g.fillRect(512 * 0.36, 0, 512 * 0.28, 512);
-      g.fillStyle = "rgba(0,0,0,.16)"; g.fillRect(0, 0, 60, 512); g.fillRect(452, 0, 60, 512);
-      g.fillStyle = "rgba(0,0,0,.38)"; g.fillRect(0, 0, 512, 5);
-      g.fillStyle = "rgba(255,230,180,.05)"; g.fillRect(0, 250, 512, 3);
-    }, 1, Math.round(roomLen / 150));
-    var floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(HW * 2, roomLen),
-      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.94, metalness: 0 }));
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.set(0, -RH / 2, roomCZ);
-    glScene.add(floor);
-    /* wall skin: one 450-unit panel tile — v5's horizontal bands
-       (dark warm wall, brass chair-rail at 45.8% from the top),
-       a seam at the tile edge */
-    var wallTex = glCanvasTex(256, 256, function (g) {
-      var bands = [[0, 0.229, "#1c1611"], [0.229, 0.458, "#191410"], [0.458, 0.462, "rgba(201,162,39,.55)"], [0.462, 0.96, "#171310"], [0.96, 1, "#0a0806"]];
-      bands.forEach(function (bd) { g.fillStyle = bd[2]; g.fillRect(0, bd[0] * 256, 256, (bd[1] - bd[0]) * 256 + 1); });
-      g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(0, 0, 4, 256);
-      g.fillStyle = "rgba(243,239,227,.045)"; g.fillRect(128, 0, 2, 256);
-    }, Math.round(roomLen / 450), 1);
-    [-1, 1].forEach(function (side) {
-      var wall = new THREE.Mesh(
-        new THREE.PlaneGeometry(roomLen, RH),
-        new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95, metalness: 0 }));
-      wall.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-      wall.position.set(side * HW, 0, roomCZ);
-      glScene.add(wall);
+    /* ceilings take the room's own tone (the night gallery's ceiling
+       is dark too — a white slab over charcoal walls reads as a lid) */
+    spaces.forEach(function (S) {
+      B.box((S.x0 + S.x1) / 2, S.h + 0.06, (S.z0 + S.z1) / 2, S.x1 - S.x0 + 0.24, 0.12, S.z1 - S.z0 + 0.24, S.col);
     });
-    var ceil = new THREE.Mesh(
-      new THREE.PlaneGeometry(HW * 2, roomLen),
-      new THREE.MeshStandardMaterial({ color: 0x100d0b, roughness: 1 }));
-    ceil.rotation.x = Math.PI / 2;
-    ceil.position.set(0, RH / 2, roomCZ);
-    glScene.add(ceil);
-  }
-
-  var glGlowTex = null, glDotTex = null, glConeTex = null;
-  function glSharedTex() {
-    if (glGlowTex) return;
-    glGlowTex = radialTex(128, [[0, "rgba(255,214,150,0.85)"], [0.4, "rgba(255,190,110,0.28)"], [1, "rgba(255,180,100,0)"]]);
-    glDotTex = radialTex(64, [[0, "rgba(255,240,210,1)"], [0.5, "rgba(255,240,210,0.4)"], [1, "rgba(255,240,210,0)"]]);
-    glConeTex = glCanvasTex(32, 256, function (g) {
-      var gr = g.createLinearGradient(0, 0, 0, 256);
-      gr.addColorStop(0, "rgba(255,216,150,0.55)");
-      gr.addColorStop(1, "rgba(255,216,150,0)");
-      g.fillStyle = gr;
-      g.fillRect(0, 0, 32, 256);
+    /* hall <-> room boundary walls: built per room segment in the
+       room's own tint at full hall height (the hall reads each
+       gallery's colour around its door — the night gallery's portal
+       is dark, as in a real museum), one 1.8 m door per room */
+    PLAN.forEach(function (pl) {
+      var R = ROOMS[pl.ch], col = roomTint(R.ch);
+      var hz = pl.row === "N" ? R.z1 : R.z0;
+      wallRun(B, "z", hz, R.x0, R.x1, CEIL_H, [{ c: R.cx, w: 1.8, top: 2.6 }], col);
     });
-  }
-  /* one framed print as an object: dark edge box (catches sheen),
-     cream mat, the photograph itself (unlit), a brass picture-light
-     bar and its warm glow. Local +z faces the room. */
-  function glMakeFrame(w, h, withLight) {
-    var grp = new THREE.Group();
-    var edge = new THREE.Mesh(
-      new THREE.BoxGeometry(w + 8, h + 8, 9),
-      new THREE.MeshStandardMaterial({ color: 0x241610, roughness: 0.45, metalness: 0.3 }));
-    grp.add(edge);
-    var mat = new THREE.Mesh(
-      new THREE.PlaneGeometry(w, h),
-      new THREE.MeshStandardMaterial({ color: 0xfff8eb, roughness: 0.92, metalness: 0 }));
-    mat.position.z = 5;
-    grp.add(mat);
-    var photo = new THREE.Mesh(
-      new THREE.PlaneGeometry(w - 19, h - 19),
-      new THREE.MeshBasicMaterial({ color: 0x0d0a07 }));
-    photo.position.z = 6;
-    grp.add(photo);
-    if (withLight) {
-      var bar = new THREE.Mesh(
-        new THREE.BoxGeometry(Math.min(w * 0.5, 190), 6, 6),
-        new THREE.MeshStandardMaterial({ color: 0xd8b25c, roughness: 0.4, metalness: 0.25, emissive: 0x2a1c00 }));
-      bar.position.set(0, h / 2 + 10, 9);
-      grp.add(bar);
-      var glow = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: glGlowTex, color: 0xffd9a0, transparent: true, opacity: 0.10,
-        blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-      glow.scale.set(w * 1.05, 52, 1);
-      glow.position.set(0, h / 2 + 18, 12);
-      grp.add(glow);
-    }
-    return { group: grp, photo: photo };
-  }
-  function glBuildItems() {
-    glSharedTex();
-    items.forEach(function (it) {
-      if (it.kind === "frame") {
-        var f = glMakeFrame(it.w, it.h, true);
-        f.group.position.set(it.x, -it.y, -it.D);
-        f.group.rotation.y = (it.rotY || 0) * Math.PI / 180;
-        glScene.add(f.group);
-        it.gl = { group: f.group, photo: f.photo, tex: null, texSet: false };
-      } else if (it.kind === "panel") {
-        var grp = new THREE.Group();
-        grp.position.set(it.x, -it.y, -it.D);
-        var baseRot = (it.rotY || 0) * Math.PI / 180;
-        grp.rotation.y = baseRot;
-        var board = new THREE.Mesh(
-          new THREE.BoxGeometry(it.w, it.h, 14),
-          new THREE.MeshStandardMaterial({ color: 0x1d150e, roughness: 0.85, metalness: 0.05 }));
-        grp.add(board);
-        var hf = glMakeFrame(it.frameW, it.frameH, false);
-        hf.group.position.set(0, 19, 10);
-        grp.add(hf.group);
-        /* chapter plate: a small canvas-texture nameplate under the
-           hero frame, redrawn in place on language change */
-        var pc = document.createElement("canvas");
-        pc.width = 1024; pc.height = 80;
-        var ptex = new THREE.CanvasTexture(pc);
-        ptex.encoding = THREE.sRGBEncoding;
-        var plate = new THREE.Mesh(
-          new THREE.PlaneGeometry(it.frameW, 34),
-          new THREE.MeshBasicMaterial({ map: ptex, transparent: true }));
-        plate.position.set(0, -(it.frameH / 2 + 8), 10);
-        grp.add(plate);
-        /* light shaft + floor pool: the hero's pool of light */
-        var cone = new THREE.Mesh(
-          new THREE.CylinderGeometry(20, 215, 300, 20, 1, true),
-          new THREE.MeshBasicMaterial({ map: glConeTex, color: 0xffd9a0, transparent: true, opacity: 0.05,
-            blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
-        cone.position.set(it.x, 300, -it.D + 30);
-        glScene.add(cone);
-        var pool = new THREE.Mesh(
-          new THREE.CircleGeometry(it.frameW * 0.8, 28),
-          new THREE.MeshBasicMaterial({ map: glGlowTex, color: 0xffc98a, transparent: true, opacity: 0.10,
-            blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-        pool.rotation.x = -Math.PI / 2;
-        pool.position.set(it.x, -RH / 2 + 2, -it.D + 130);
-        glScene.add(pool);
-        var hglow = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: glGlowTex, color: 0xffd9a0, transparent: true, opacity: 0.16,
-          blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-        hglow.scale.set(it.frameW * 1.15, 96, 1);
-        hglow.position.set(0, 19 + it.frameH / 2 + 26, 16);
-        grp.add(hglow);
-        glScene.add(grp);
-        it.gl = { group: grp, photo: hf.photo, tex: null, texSet: false,
-                  plateCanvas: pc, plateTex: ptex, cone: cone, pool: pool, glow: hglow,
-                  baseRot: baseRot, extraRot: 0 };
-        glDrawPlate(it);
-      } else if (it.kind === "endwall") {
-        var wall = new THREE.Mesh(
-          new THREE.PlaneGeometry(it.w, it.h),
-          new THREE.MeshStandardMaterial({ color: 0x14100d, roughness: 1 }));
-        wall.position.set(0, 0, -it.D);
-        glScene.add(wall);
-        var mos = new THREE.Mesh(
-          new THREE.PlaneGeometry(it.w - 48, it.h - 48),
-          new THREE.MeshBasicMaterial({ color: 0x0d0a07 }));
-        mos.position.set(0, 0, -it.D + 4);
-        glScene.add(mos);
-        it.gl = { group: wall, photo: mos, tex: null, texSet: true };
-      }
+    /* room far walls + west side walls (shared walls built once,
+       from the east room's side; the last east wall follows after) */
+    PLAN.forEach(function (pl) {
+      var R = ROOMS[pl.ch], col = roomTint(R.ch);
+      var fz = pl.row === "N" ? R.z0 : R.z1;
+      wallRun(B, "z", fz, R.x0, R.x1, R.ceil, [], col);
+      var gaps = [];
+      if (R.x0 !== -32) gaps.push({ c: R.cz, w: 1.2, top: 2.4 });
+      wallRun(B, "x", R.x0, Math.min(R.z0, R.z1), Math.max(R.z0, R.z1), R.ceil, gaps, col);
     });
-  }
-  function glDrawPlate(it) {
-    if (!it.gl || !it.gl.plateCanvas) return;
-    var g = it.gl.plateCanvas.getContext("2d");
-    g.clearRect(0, 0, 1024, 80);
-    g.font = "700 40px sans-serif";
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.fillStyle = "rgba(243,239,227,.85)";
-    var name = chName(stops[it.bay].ch).toUpperCase();
-    try { g.letterSpacing = "14px"; } catch (e) {}
-    g.fillText(name, 512, 42);
-    it.gl.plateTex.needsUpdate = true;
-  }
-  function glLangRefresh() {
-    if (!GL.active && GL.state !== "ready") return;
-    items.forEach(function (it) { if (it.kind === "panel") glDrawPlate(it); });
-  }
-
-  function glBuildDust() {
-    glSharedTex();
-    var N = 420;
-    glDustBase = new Float32Array(N * 3);
-    glDustPhase = new Float32Array(N);
-    var pos = new Float32Array(N * 3);
-    for (var i = 0; i < N; i++) {
-      glDustBase[i * 3] = (Math.random() * 2 - 1) * 560;
-      glDustBase[i * 3 + 1] = (Math.random() * 2 - 1) * 340;
-      glDustBase[i * 3 + 2] = 300 - Math.random() * 4100;
-      glDustPhase[i] = Math.random() * 6.2832;
-      pos[i * 3] = glDustBase[i * 3];
-      pos[i * 3 + 1] = glDustBase[i * 3 + 1];
-      pos[i * 3 + 2] = glDustBase[i * 3 + 2];
-    }
-    var geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    glDust = new THREE.Points(geo, new THREE.PointsMaterial({
-      size: 15, map: glDotTex, color: 0xffeec9, transparent: true, opacity: 0.42,
-      depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, fog: false }));
-    glScene.add(glDust);
-  }
-  /* the final wall's mosaic as one atlas texture (xs tier, contain-fit
-     per cell, exactly as the flat renderer composes it) */
-  function glBuildAtlas() {
-    if (glAtlasState !== "idle") return;
-    glAtlasState = "building";
-    var cols = 16, rows = Math.ceil(PHOTOS.length / cols);
-    var cw = 128, chh = 82;
-    var c = document.createElement("canvas");
-    c.width = cols * cw; c.height = rows * chh;
-    var g = c.getContext("2d");
-    g.fillStyle = "#14100d";
-    g.fillRect(0, 0, c.width, c.height);
-    var pending = PHOTOS.length;
-    PHOTOS.forEach(function (p, idx) {
-      var img = new Image();
-      img.onload = img.onerror = function () {
-        if (img.naturalWidth) {
-          var cellX = (idx % cols) * cw, cellY = Math.floor(idx / cols) * chh;
-          g.fillStyle = "#0d0a07";
-          g.fillRect(cellX + 2, cellY + 2, cw - 4, chh - 4);
-          var sc = Math.min((cw - 4) / img.naturalWidth, (chh - 4) / img.naturalHeight);
-          var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
-          g.drawImage(img, cellX + (cw - dw) / 2, cellY + (chh - dh) / 2, dw, dh);
-        }
-        if (--pending === 0) {
-          glAtlasTex = new THREE.CanvasTexture(c);
-          glAtlasTex.encoding = THREE.sRGBEncoding;
-          glAtlasTex.anisotropy = 4;
-          glAtlasState = "done";
-          items.forEach(function (it) {
-            if (it.kind === "endwall" && it.gl) {
-              it.gl.photo.material.map = glAtlasTex;
-              it.gl.photo.material.color.setHex(0xffffff);
-              it.gl.photo.material.needsUpdate = true;
-            }
-          });
-        }
-      };
-      img.src = xsURL(p);
+    ["N", "S"].forEach(function (row) {
+      var zA = row === "N" ? -HALL_D / 2 - RD : HALL_D / 2;
+      var zB = row === "N" ? -HALL_D / 2 : HALL_D / 2 + RD;
+      wallRun(B, "x", 32, Math.min(zA, zB), Math.max(zA, zB), CEIL_R, [], [0.949, 0.937, 0.914]);
     });
-  }
-
-  var glV3 = null, glV3b = null;
-  function glProjectQuad(mesh, w, h) {
-    /* screen quad of a centred plane of size (w, h), or null if any
-       corner is at/behind the near plane */
-    if (!glV3) { glV3 = new THREE.Vector3(); glV3b = new THREE.Vector3(); }
-    var hw = w / 2, hh = h / 2, out = [];
-    var loc = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
-    for (var i = 0; i < 4; i++) {
-      glV3.set(loc[i][0], loc[i][1], 0);
-      mesh.localToWorld(glV3);
-      glV3b.copy(glV3).applyMatrix4(glCam.matrixWorldInverse);
-      if (glV3b.z > -26) return null;
-      glV3.project(glCam);
-      out.push({ x: (glV3.x + 1) / 2 * stageW, y: (1 - glV3.y) / 2 * stageH });
-    }
-    return out;
-  }
-  function renderGL() {
-    if (!stageW || !stageH) fitScale();
-    if (!stageW || !glR) return;
-    if (stageW !== glLastW || stageH !== glLastH) {
-      glLastW = stageW; glLastH = stageH;
-      glR.setPixelRatio(glDprCap(stageW, stageH));
-      glR.setSize(stageW, stageH, false);
-      glCam.aspect = stageW / stageH;
-      glCam.fov = 2 * Math.atan((stageH / 2) / (K * PERSP)) * 180 / Math.PI;
-      glCam.updateProjectionMatrix();
-    }
-    var cam = W.cam;
-    var now = performance.now();
-    var dt = glLastTs ? Math.min(0.05, (now - glLastTs) / 1000) : 0.016;
-    glLastTs = now;
-    var t = now / 1000;
-    /* texture budget (v5 rule): heroes 5400 ahead, frames 3300,
-       at most 3 new loads per frame; dispose far behind */
-    srcLeft = false;
-    var budget = 3;
-    var i, it, dz;
-    for (i = 0; i < items.length; i++) {
-      it = items[i];
-      if (!it.gl || it.kind === "endwall") continue;
-      dz = it.D - cam;
-      if (!it.gl.texSet && dz < (it.hero ? 5400 : 3300) && dz > -1200) {
-        if (budget > 0 && glInFlight < 6) {
-          it.gl.texSet = true;
-          budget--;
-          glInFlight++;
-          (function (rec, url) {
-            glTexLoader.load(url, function (tex) {
-              glInFlight--;
-              tex.encoding = THREE.sRGBEncoding;
-              tex.anisotropy = 4;
-              rec.tex = tex;
-              rec.photo.material.map = tex;
-              rec.photo.material.color.setHex(0xffffff);
-              rec.photo.material.needsUpdate = true;
-            }, undefined, function () { glInFlight--; /* failed loads stay dark-matted, as in v5 */ });
-          })(it.gl, it.url);
-        } else srcLeft = true;
-      } else if (it.gl.texSet && it.gl.tex && dz < -1400) {
-        it.gl.tex.dispose();
-        it.gl.tex = null;
-        it.gl.texSet = false;
-        it.gl.photo.material.map = null;
-        it.gl.photo.material.color.setHex(0x0d0a07);
-        it.gl.photo.material.needsUpdate = true;
-      }
-      /* visibility windows (v5's paint windows, as object visibility) */
-      var vis = dz > -80 && dz < (it.kind === "panel" ? 3900 : 2900);
-      if (it.gl.group) it.gl.group.visible = vis;
-    }
-    if (cam > MAXD - 6200) glBuildAtlas();
-    /* camera: v5's eye line, a breath of sway while moving, the
-       walk bob, and a gentle look toward the resting pointer */
-    glPtr.lx += (glPtr.x - glPtr.lx) * Math.min(1, dt * 3.2);
-    glPtr.ly += (glPtr.y - glPtr.ly) * Math.min(1, dt * 3.2);
-    var moveF = REDUCED ? 0 : Math.min(1, Math.abs(W.vel) / 700);
-    var swayX = REDUCED ? 0 : Math.sin(cam * 0.0021) * 10 * (0.25 + moveF);
-    var eyeY = 45 + (REDUCED ? 0 : bobCur);
-    glCam.position.set(swayX + glPtr.lx * 14, eyeY - glPtr.ly * 9, -cam);
-    /* v7: the free-look yaw/pitch rotates the classic look target
-       around the eye — the same angles the flat projector applies
-       through rotPt(), so both painters face the same way */
-    var lkX = (swayX * 0.5 + glPtr.lx * 130) - glCam.position.x;
-    var lkY = (eyeY - glPtr.ly * 80) - glCam.position.y;
-    var lkZ = -1000;
-    if (VW.yaw || VW.pitch) {
-      var cy2 = Math.cos(VW.yaw), sy2 = Math.sin(VW.yaw);
-      var rx = lkX * cy2 - lkZ * sy2, rz = lkX * sy2 + lkZ * cy2;
-      var cp2 = Math.cos(VW.pitch), sp2 = Math.sin(VW.pitch);
-      var ry = lkY * cp2 - rz * sp2, rz2 = lkY * sp2 + rz * cp2;
-      lkX = rx; lkY = ry; lkZ = rz2;
-    }
-    glCam.lookAt(glCam.position.x + lkX, glCam.position.y + lkY, -cam + lkZ);
-    glFill.position.set(glCam.position.x, eyeY + 150, -cam + 170);
-    /* heroes: turn to face the arriving visitor, light swells;
-       two real point lights take posts at the two nearest heroes */
-    var near = [];
-    for (i = 0; i < items.length; i++) {
-      it = items[i];
-      if (it.kind !== "panel" || !it.gl) continue;
-      var sd = Math.abs(cam - stopD[it.bay]);
-      var approach = Math.max(0, 1 - sd / 850);
-      approach = approach * approach * (3 - 2 * approach);
-      var target = (it.x > 0 ? -1 : 1) * approach * 0.21;
-      it.gl.extraRot += (target - it.gl.extraRot) * Math.min(1, dt * 3.4);
-      it.gl.group.rotation.y = it.gl.baseRot + (REDUCED ? 0 : it.gl.extraRot);
-      var glowO = 0.14 + approach * 0.13;
-      it.gl.glow.material.opacity = glowO;
-      it.gl.cone.material.opacity = REDUCED ? 0.04 : 0.04 + approach * 0.075;
-      it.gl.pool.material.opacity = 0.09 + approach * 0.11;
-      near.push({ d: sd, it: it });
-    }
-    near.sort(function (a, b) { return a.d - b.d; });
-    for (i = 0; i < glHeroLights.length; i++) {
-      var hp = near[i] && near[i].it;
-      if (hp) {
-        glHeroLights[i].position.set(hp.x * 0.5, 170, -hp.D + 330);
-        glHeroLights[i].intensity = 0.55 + (1 - Math.min(1, near[i].d / 850)) * 0.55;
-      } else glHeroLights[i].intensity = 0;
-    }
-    /* dust: the light field travels with the camera; motes drift */
-    if (glDust) {
-      glDust.position.z = -cam;
-      if (!REDUCED) {
-        var posA = glDust.geometry.attributes.position;
-        var arr = posA.array;
-        for (i = 0; i < glDustPhase.length; i++) {
-          arr[i * 3] = glDustBase[i * 3] + Math.sin(t * 0.11 + glDustPhase[i]) * 16;
-          arr[i * 3 + 1] = glDustBase[i * 3 + 1] + Math.sin(t * 0.07 + glDustPhase[i] * 1.7) * 12;
-        }
-        posA.needsUpdate = true;
-      }
-    }
-    glR.render(glScene, glCam);
-    /* hit list from the real projection (same contract as the flat
-       renderer: paint order far -> near, tap tests it in reverse) */
-    hitList = [];
-    var sorted = items.slice().sort(function (a, b) { return b.D - a.D; });
-    for (i = 0; i < sorted.length; i++) {
-      it = sorted[i];
-      if (!it.gl || it.kind === "endwall" || !it.gl.group.visible) continue;
-      dz = it.D - cam;
-      if (dz < 30) continue;
-      var q = glProjectQuad(it.gl.photo, it.gl.photo.geometry.parameters.width, it.gl.photo.geometry.parameters.height);
-      if (q) hitList.push({ p: it.p, quad: q });
-    }
-    /* fps meter (verification + the record; not shown to visitors) */
-    glFpsN++;
-    if (now - glFpsT > 1000) {
-      window.__PX_WALK__.fps = Math.round(glFpsN * 1000 / Math.max(1, now - glFpsT));
-      glFpsN = 0; glFpsT = now;
-    }
-  }
-
-  /* ----- walk state + spring ----- */
-  var W = { open: false, savedY: 0, cam: 0, tgt: 0, vel: 0, dragging: false, focus: null, hinted: false,
-            free: false, sel: null, selD: 0 };
-  var rafId = 0, lastTs = 0, srcLeft = false;
-  function clampTgt(v) { return Math.max(-280, Math.min(MAXD + 280, v)); }
-  function nearestStop(v) {
-    var best = null, bd = 1e9;
-    ALL_STOPS.forEach(function (s) { var d = Math.abs(s - v); if (d < bd) { bd = d; best = s; } });
-    return bd <= 215 ? best : null;
-  }
-  function wake() {
-    if (!rafId && W.open) { lastTs = performance.now(); rafId = requestAnimationFrame(tick); }
-  }
-  function tick(ts) {
-    rafId = 0;
-    if (!W.open) return;
-    var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
-    lastTs = ts;
-    /* v7: ease the free-look angles toward their targets (snap under
-       reduced motion, like the walk spring) */
-    if (REDUCED) { VW.yaw = VW.yawT; VW.pitch = VW.pitchT; }
-    else {
-      var ve = Math.min(1, dt * 9);
-      VW.yaw += (VW.yawT - VW.yaw) * ve;
-      VW.pitch += (VW.pitchT - VW.pitch) * ve;
-      if (Math.abs(VW.yawT - VW.yaw) < 0.0005) VW.yaw = VW.yawT;
-      if (Math.abs(VW.pitchT - VW.pitch) < 0.0005) VW.pitch = VW.pitchT;
-    }
-    if (REDUCED) { W.cam = W.tgt; W.vel = 0; }
-    else {
-      var K = W.dragging ? 340 : 118, C = W.dragging ? 38 : 23;
-      var n = 3, h = dt / n;
-      for (var s = 0; s < n; s++) {
-        var a = (W.tgt - W.cam) * K - W.vel * C;
-        W.vel += a * h;
-        W.cam += W.vel * h;
-      }
-    }
-    applyFrame(false);
-    if (W.dragging || srcLeft || GL.active || Math.abs(W.tgt - W.cam) > 0.4 || Math.abs(W.vel) > 4 ||
-        VW.yaw !== VW.yawT || VW.pitch !== VW.pitchT) rafId = requestAnimationFrame(tick);
-    else { W.cam = W.tgt; W.vel = 0; applyFrame(false); }
-  }
-  var lastBay = -2, lastStop = -2, lastFinal = null, lastCapKey = "";
-  function applyFrame(force) {
-    var cam = W.cam;
-    bobCur = REDUCED ? 0 : Math.sin(cam * 0.045) * 3 * Math.min(1, Math.abs(W.vel) / 900);
-    render();
-    /* HUD */
-    var bay = Math.max(0, Math.min(NB - 1, Math.floor((cam - BAY0 + SEG / 2) / SEG)));
-    var fin = cam > MAXD - 340;
-    if (force || bay !== lastBay || fin !== lastFinal) {
-      lastBay = bay; lastFinal = fin;
-      wStop.textContent = t("stop") + " " + (fin ? NB : bay + 1) + " " + t("of") + " " + NB;
-      wName.textContent = fin ? "" : chName(stops[bay].ch);
-      wCount.textContent = fin ? "" : (stops[bay].list.length + " " + t("of") + " " + PHOTOS.length);
-    }
-    segEls.forEach(function (seg, i) {
-      var frac = Math.max(0, Math.min(1, (cam - (BAY0 + i * SEG)) / SEG));
-      seg.style.width = (frac * 100).toFixed(1) + "%";
+    /* hall end walls */
+    wallRun(B, "x", -32, HALL.z0, HALL.z1, CEIL_H, [], [0.949, 0.937, 0.914]);
+    wallRun(B, "x", 32, HALL.z0, HALL.z1, CEIL_H, [], [0.949, 0.937, 0.914]);
+    /* entrance glass doors on the west end (the way you came in) */
+    [-0.62, 0.62].forEach(function (dz) {
+      B.box(-31.86, 1.25, dz, 0.1, 2.5, 1.16, COL.glass);
+      B.box(-31.79, 1.25, dz + (dz < 0 ? 0.42 : -0.42), 0.05, 0.62, 0.045, COL.gold);
     });
-    /* caption of the hero you are standing in front of */
-    var act = -1, ad = 1e9;
-    for (var j = 0; j < NB; j++) { var dd = Math.abs(cam - stopD[j]); if (dd < ad) { ad = dd; act = j; } }
-    if (ad > 300) act = -1;
-    /* v7: walking far away from a selected print lets the selection
-       go (the medicine map's card closes the same way). The walk
-       TARGET is the measure, not the camera: right after a stage-1
-       tap the camera may still be a whole room away from the print
-       it is gliding to, and a camera-based check would drop the
-       selection before the visitor ever arrives (found by the v7
-       verification drive, switch-selection case) */
-    if (W.sel && Math.abs(W.tgt - W.selD) > 950) W.sel = null;
-    var capKey = fin ? "F" : (W.sel ? "P" + W.sel.file : (act >= 0 ? "S" + act : ""));
-    if (force || capKey !== lastCapKey) {
-      lastCapKey = capKey;
-      if (fin) {
-        wFinal.hidden = false;
-        wCapBar.classList.remove("on");
+    B.box(-31.86, 2.72, 0, 0.1, 0.44, 2.6, COL.dark);
+    /* benches: hall x2, one per room */
+    function bench(cx, cz, alongX) {
+      if (alongX) {
+        B.box(cx, 0.43, cz, 1.8, 0.07, 0.45, COL.oak);
+        B.box(cx - 0.7, 0.2, cz, 0.08, 0.4, 0.38, COL.steel);
+        B.box(cx + 0.7, 0.2, cz, 0.08, 0.4, 0.38, COL.steel);
+        BOXES.push({ x0: cx - 0.95, x1: cx + 0.95, z0: cz - 0.28, z1: cz + 0.28 });
       } else {
-        wFinal.hidden = true;
-        if (W.sel && !W.focus) {
-          wCap.textContent = prettyTag(W.sel);
-          wQuote.textContent = quoteFor(W.sel);
-          wCapBar.classList.add("on");
-        } else if (act >= 0 && !W.focus) {
-          var hp = stops[act].list[0];
-          wCap.textContent = prettyTag(hp);
-          wQuote.textContent = quoteFor(hp);
-          wCapBar.classList.add("on");
-        } else wCapBar.classList.remove("on");
+        B.box(cx, 0.43, cz, 0.45, 0.07, 1.8, COL.oak);
+        B.box(cx, 0.2, cz - 0.7, 0.38, 0.4, 0.08, COL.steel);
+        B.box(cx, 0.2, cz + 0.7, 0.38, 0.4, 0.08, COL.steel);
+        BOXES.push({ x0: cx - 0.28, x1: cx + 0.28, z0: cz - 0.95, z1: cz + 0.95 });
       }
     }
-    if (lastStop !== act) lastStop = act;
-    /* v7 diagnostics (verification only; nothing visitor-facing) */
-    window.__PX_WALK__.free = W.free;
-    window.__PX_WALK__.sel = W.sel ? W.sel.file : "";
-    window.__PX_WALK__.yaw = Math.round(VW.yaw * 1000) / 1000;
-    window.__PX_WALK__.pitch = Math.round(VW.pitch * 1000) / 1000;
-    window.__PX_WALK__.cam = Math.round(cam);
-    /* the page's own tap test, exposed for verification: which print
-       a tap at scene-relative (x, y) would hit right now */
-    window.__PX_WALK__.hitAt = function (x, y) {
-      for (var qi = hitList.length - 1; qi >= 0; qi--) {
-        if (inQuad(x, y, hitList[qi].quad)) return hitList[qi].p.file;
-      }
-      return "";
+    bench(-12, 0, true); bench(12, 0, true);
+    PLAN.forEach(function (pl) { var R = ROOMS[pl.ch]; bench(R.cx, R.cz, true); });
+    /* directory panel near the entrance */
+    B.box(-27.2, 1.35, 2.9, 0.12, 2.7, 2.2, COL.dark);
+    BOXES.push({ x0: -27.45, x1: -26.95, z0: 1.7, z1: 4.1 });
+
+    /* ---- prints: frames + mats merged; photo planes individual ---- */
+    var glowTexCv = document.createElement("canvas");
+    glowTexCv.width = glowTexCv.height = 128;
+    var gg = glowTexCv.getContext("2d");
+    var grd = gg.createRadialGradient(64, 64, 6, 64, 64, 62);
+    grd.addColorStop(0, "rgba(255,238,196,.85)");
+    grd.addColorStop(1, "rgba(255,238,196,0)");
+    gg.fillStyle = grd; gg.fillRect(0, 0, 128, 128);
+    var glowTex = new THREE.CanvasTexture(glowTexCv);
+    var glowGeos = [];
+
+    PLAN.forEach(function (pl) {
+      var R = ROOMS[pl.ch];
+      /* caption-plate atlas for this room */
+      var slots = Math.max(R.prints.length, 1);
+      var cols = 4, rowsN = Math.ceil(slots / cols);
+      var acv = document.createElement("canvas");
+      acv.width = 1024; acv.height = rowsN * 256;
+      var atex = new THREE.CanvasTexture(acv);
+      atex.encoding = THREE.sRGBEncoding;
+      var atlas = { canvas: acv, tex: atex, room: R, cols: cols, rows: rowsN, geos: null };
+      plateAtlases.push(atlas);
+      var pPos = [], pUv = [], pIdx = [], pN = [], pv = 0;
+
+      R.prints.forEach(function (rec, idx) {
+        /* offsets are from the wall centre line; the wall face is at
+           WT/2 = 0.12, frame back sits slightly into the wall */
+        var fx = rec.x + rec.nx * 0.152, fz = rec.z + rec.nz * 0.152;
+        /* mat (white border) + frame (dark box behind) */
+        if (rec.nz !== 0) {
+          B.box(fx, HANG, fz, rec.w + 0.20, rec.h + 0.20, 0.035, COL.mat);
+          B.box(rec.x + rec.nx * 0.125, HANG, rec.z + rec.nz * 0.125, rec.w + 0.30, rec.h + 0.30, 0.05, COL.frame);
+        } else {
+          B.box(fx, HANG, fz, 0.035, rec.h + 0.20, rec.w + 0.20, COL.mat);
+          B.box(rec.x + rec.nx * 0.125, HANG, rec.z + rec.nz * 0.125, 0.05, rec.h + 0.30, rec.w + 0.30, COL.frame);
+        }
+        /* photo plane */
+        var mat4 = new THREE.MeshBasicMaterial({ color: 0x8f8a80 });
+        var geo = new THREE.PlaneGeometry(rec.w, rec.h);
+        var mesh = new THREE.Mesh(geo, mat4);
+        var px = rec.x + rec.nx * 0.172, pz = rec.z + rec.nz * 0.172;
+        mesh.position.set(px, HANG, pz);
+        if (rec.nz === 1) mesh.rotation.y = 0;
+        else if (rec.nz === -1) mesh.rotation.y = Math.PI;
+        else if (rec.nx === 1) mesh.rotation.y = Math.PI / 2;
+        else mesh.rotation.y = -Math.PI / 2;
+        mesh.userData.rec = rec;
+        rec.mesh = mesh;
+        rec.level = 0; rec.tex = null;
+        scene.add(mesh);
+        photoMeshes.push(mesh);
+        printByFile[rec.p.file] = rec;
+        /* light pool on the wall + lamp head on the track */
+        var gw = rec.w + 1.0, gh = rec.h + 1.15;
+        var gGeo = new THREE.PlaneGeometry(gw, gh);
+        var gMesh = new THREE.Mesh(gGeo, null);
+        gMesh.position.set(rec.x + rec.nx * 0.124, HANG + 0.08, rec.z + rec.nz * 0.124);
+        gMesh.rotation.y = mesh.rotation.y;
+        glowGeos.push(gMesh);
+        var ceil = R.ceil;
+        var tx = rec.x + rec.nx * 1.15, tz = rec.z + rec.nz * 1.15;
+        B.box(tx, ceil - 0.13, tz, rec.nz !== 0 ? 0.075 : 0.19, 0.1, rec.nz !== 0 ? 0.19 : 0.075, COL.track);
+        glow.quad(
+          [tx - 0.045, ceil - 0.185, tz - 0.045], [tx + 0.045, ceil - 0.185, tz - 0.045],
+          [tx + 0.045, ceil - 0.185, tz + 0.045], [tx - 0.045, ceil - 0.185, tz + 0.045],
+          0, -1, 0, [1, 0.85, 0.62]);
+        /* caption plate (atlas UV) */
+        var slot = idx, scol = slot % cols, srow = Math.floor(slot / cols);
+        var u0 = scol / cols, u1 = (scol + 1) / cols, v1 = 1 - srow / rowsN, v0 = 1 - (srow + 1) / rowsN;
+        var pw2 = 0.15, ph2 = 0.115;
+        var along = rec.w / 2 + 0.21;
+        var tot = (rec.wall.axis === "z") ? (rec.x + along > rec.wall.b - 0.2 ? -along : along) : (rec.z + along > rec.wall.b - 0.2 ? -along : along);
+        var plx = rec.x + rec.nx * 0.126, plz = rec.z + rec.nz * 0.126;
+        if (rec.wall.axis === "z") plx += tot; else plz += tot;
+        var c0, c1, c2, c3, nx = rec.nx, nz = rec.nz;
+        if (nz === 1) { c0 = [plx - pw2 / 2, HANG - ph2 / 2, plz]; c1 = [plx + pw2 / 2, HANG - ph2 / 2, plz]; c2 = [plx + pw2 / 2, HANG + ph2 / 2, plz]; c3 = [plx - pw2 / 2, HANG + ph2 / 2, plz]; }
+        else if (nz === -1) { c0 = [plx + pw2 / 2, HANG - ph2 / 2, plz]; c1 = [plx - pw2 / 2, HANG - ph2 / 2, plz]; c2 = [plx - pw2 / 2, HANG + ph2 / 2, plz]; c3 = [plx + pw2 / 2, HANG + ph2 / 2, plz]; }
+        else if (nx === 1) { c0 = [plx, HANG - ph2 / 2, plz + pw2 / 2]; c1 = [plx, HANG - ph2 / 2, plz - pw2 / 2]; c2 = [plx, HANG + ph2 / 2, plz - pw2 / 2]; c3 = [plx, HANG + ph2 / 2, plz + pw2 / 2]; }
+        else { c0 = [plx, HANG - ph2 / 2, plz - pw2 / 2]; c1 = [plx, HANG - ph2 / 2, plz + pw2 / 2]; c2 = [plx, HANG + ph2 / 2, plz + pw2 / 2]; c3 = [plx, HANG + ph2 / 2, plz - pw2 / 2]; }
+        [c0, c1, c2, c3].forEach(function (c) { pPos.push(c[0], c[1], c[2]); pN.push(nx, 0, nz); });
+        pUv.push(u0, v0, u1, v0, u1, v1, u0, v1);
+        pIdx.push(pv, pv + 1, pv + 2, pv, pv + 2, pv + 3);
+        pv += 4;
+      });
+      /* lighting tracks along each hang wall of the room */
+      var hz = R.row === "N" ? R.z1 : R.z0, fz = R.row === "N" ? R.z0 : R.z1;
+      var hn = R.row === "N" ? -1 : 1;
+      B.box(R.cx, R.ceil - 0.05, fz - hn * 1.15, RW - 1.2, 0.045, 0.07, COL.track);
+      B.box(R.x0 + 1.15, R.ceil - 0.05, R.cz, 0.07, 0.045, RD - 1.2, COL.track);
+      B.box(R.x1 - 1.15, R.ceil - 0.05, R.cz, 0.07, 0.045, RD - 1.2, COL.track);
+      B.box(R.cx, R.ceil - 0.05, hz + hn * 1.15, RW - 1.2, 0.045, 0.07, COL.track);
+
+      var pg = new THREE.BufferGeometry();
+      pg.setAttribute("position", new THREE.Float32BufferAttribute(pPos, 3));
+      pg.setAttribute("normal", new THREE.Float32BufferAttribute(pN, 3));
+      pg.setAttribute("uv", new THREE.Float32BufferAttribute(pUv, 2));
+      pg.setIndex(pIdx);
+      var pmesh = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: atex }));
+      pmesh.matrixAutoUpdate = false;
+      scene.add(pmesh);
+      atlas.geos = pg;
+    });
+
+    /* hall ceiling tracks (long runs, the hall's line of light) */
+    [-1.6, 1.6].forEach(function (dz) {
+      B.box(0, CEIL_H - 0.05, dz, 58, 0.045, 0.07, COL.track);
+    });
+    var arch = B.build(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+    scene.add(arch);
+    var glowMesh = glow.build(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+    scene.add(glowMesh);
+    /* wall light pools */
+    var glowMat = new THREE.MeshBasicMaterial({
+      map: glowTex, transparent: true, opacity: 0.34,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+    });
+    glowGeos.forEach(function (m) { m.material = glowMat; scene.add(m); });
+    /* floors */
+    var woodT = floorTexture("wood"); woodT.repeat.set(16, 3);
+    var concT = floorTexture("conc"); concT.repeat.set(16, 3);
+    var concT2 = floorTexture("conc"); concT2.repeat.set(21, 3);
+    function floorPlane(w, d, cx, cz, tex) {
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: tex }));
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(cx, 0, cz);
+      m.matrixAutoUpdate = false; m.updateMatrix();
+      scene.add(m);
+    }
+    floorPlane(64.6, RD + 0.4, 0, -HALL_D / 2 - RD / 2, woodT);
+    floorPlane(64.6, RD + 0.4, 0, HALL_D / 2 + RD / 2, concT);
+    floorPlane(64.6, HALL_D + 0.4, 0, 0, concT2);
+    buildSignage();
+  }
+
+  /* ----- signage: room plates, hanging signs, title, directory ----- */
+  function plateDraw(num, ch, count) {
+    return function (g, w, h) {
+      g.fillStyle = "#f6f3ec"; g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#2a251e"; g.lineWidth = 3; g.strokeRect(7, 7, w - 14, h - 14);
+      g.fillStyle = "#2a251e"; g.textAlign = "left";
+      g.font = "700 30px 'Helvetica Neue', Arial, sans-serif";
+      g.fillText(t("galleryWord") + " " + num, 30, 58);
+      g.font = "700 64px Georgia, 'Hiragino Mincho ProN', serif";
+      g.fillText(chName(ch), 28, 138);
+      g.font = "400 27px 'Helvetica Neue', Arial, sans-serif";
+      g.fillStyle = "#6d6455";
+      g.fillText(count + " " + t("worksWord"), 30, 186);
     };
   }
+  function buildSignage() {
+    PLAN.forEach(function (pl) {
+      var R = ROOMS[pl.ch];
+      var hz = pl.row === "N" ? R.z1 : R.z0;
+      var hallSide = pl.row === "N" ? 1 : -1;   /* hall is at larger z for N rooms */
+      /* room plate on the hall wall, right of the door */
+      var rec = makeSign(512, 224, plateDraw(R.num, R.ch, R.list.length));
+      var plate = signPlane(rec, 0.72, 0.315);
+      plate.position.set(R.cx + 0.9 + 0.51, 1.66, hz + hallSide * (WT / 2 + 0.012));
+      if (hallSide < 0) plate.rotation.y = Math.PI;
+      plate.matrixAutoUpdate = false; plate.updateMatrix();
+      scene.add(plate);
+      /* hanging sign above the door, both faces */
+      var hs = makeSign(512, 128, function (g, w, h) {
+        g.fillStyle = "#211d17"; g.fillRect(0, 0, w, h);
+        g.fillStyle = "#f3efe3"; g.textAlign = "center";
+        g.font = "700 56px Georgia, 'Hiragino Mincho ProN', serif";
+        g.fillText(chName(R.ch), w / 2, 84);
+      });
+      var sign = signPlane(hs, 1.7, 0.425, true);
+      sign.position.set(R.cx, 3.3, hz + hallSide * 0.9);
+      sign.matrixAutoUpdate = false; sign.updateMatrix();
+      scene.add(sign);
+      /* enfilade plate: inside this room, beside the door to the next */
+    });
+    /* neighbour plates on shared walls (both faces of each shared wall) */
+    ["N", "S"].forEach(function (row) {
+      var rowRooms = PLAN.filter(function (pl) { return pl.row === row; });
+      for (var i = 0; i < rowRooms.length - 1; i++) {
+        var RA = ROOMS[rowRooms[i].ch], RB = ROOMS[rowRooms[i + 1].ch];
+        var x = RA.x1, cz = RA.cz;
+        [[RA, RB, -1], [RB, RA, 1]].forEach(function (cfg) {
+          var host = cfg[0], dest = cfg[1], side = cfg[2];
+          var rec = makeSign(512, 224, plateDraw(dest.num, dest.ch, dest.list.length));
+          var plate = signPlane(rec, 0.6, 0.2625);
+          plate.position.set(x + side * (WT / 2 + 0.012), 1.66, cz + 1.05);
+          plate.rotation.y = side > 0 ? Math.PI / 2 : -Math.PI / 2;
+          plate.matrixAutoUpdate = false; plate.updateMatrix();
+          scene.add(plate);
+        });
+      }
+    });
+    /* hall title wall (east end) */
+    var title = makeSign(1024, 512, function (g, w, h) {
+      g.fillStyle = "#f2efe9"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#221d16"; g.textAlign = "center";
+      g.font = "700 92px Georgia, serif";
+      g.fillText("ALL THE PHOTOS", w / 2, 218);
+      g.font = "400 54px Georgia, 'Hiragino Mincho ProN', serif";
+      g.fillText(t("musSub"), w / 2, 308);
+      g.fillStyle = "#8a7f6a";
+      g.fillRect(w / 2 - 130, 356, 260, 3);
+      g.font = "400 34px 'Helvetica Neue', Arial, sans-serif";
+      g.fillStyle = "#6d6455";
+      g.fillText(PHOTOS.length + " " + t("worksWord") + " · " + PLAN.length + " " + t("galleries"), w / 2, 428);
+    });
+    var tp = signPlane(title, 5.2, 2.6);
+    tp.position.set(31.86, 3.2, 0);
+    tp.rotation.y = -Math.PI / 2;
+    tp.matrixAutoUpdate = false; tp.updateMatrix();
+    scene.add(tp);
+    /* exit sign over the entrance doors (west end) */
+    var exitRec = makeSign(512, 128, function (g, w, h) {
+      g.fillStyle = "#14532d"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#f3efe3"; g.textAlign = "center";
+      g.font = "700 62px 'Helvetica Neue', Arial, sans-serif";
+      g.fillText(t("exitWord"), w / 2, 86);
+    });
+    var ep = signPlane(exitRec, 1.15, 0.29);
+    ep.position.set(-31.86, 3.05, 0);
+    ep.rotation.y = Math.PI / 2;
+    ep.matrixAutoUpdate = false; ep.updateMatrix();
+    scene.add(ep);
+    /* directory board */
+    var dir = makeSign(1024, 640, function (g, w, h) {
+      g.fillStyle = "#f6f3ec"; g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#2a251e"; g.lineWidth = 4; g.strokeRect(10, 10, w - 20, h - 20);
+      g.fillStyle = "#221d16"; g.textAlign = "left";
+      g.font = "700 44px Georgia, serif";
+      g.fillText("ALL THE PHOTOS", 44, 74);
+      g.font = "700 30px 'Helvetica Neue', Arial, sans-serif";
+      g.fillText(t("dirTitle"), 44, 122);
+      g.font = "400 30px 'Helvetica Neue', Arial, sans-serif";
+      PLAN.forEach(function (pl, i) {
+        var R = ROOMS[pl.ch];
+        var y = 186 + i * 44;
+        g.fillStyle = "#221d16";
+        g.fillText(t("galleryWord") + " " + R.num, 44, y);
+        g.fillText(chName(R.ch), 330, y);
+        g.fillStyle = "#6d6455"; g.textAlign = "right";
+        g.fillText(R.list.length + "", w - 44, y);
+        g.textAlign = "left";
+      });
+    });
+    var dp = signPlane(dir, 1.9, 1.19);
+    dp.position.set(-27.12, 1.5, 2.9);
+    dp.rotation.y = Math.PI / 2;
+    dp.matrixAutoUpdate = false; dp.updateMatrix();
+    scene.add(dp);
+    drawPlates();
+  }
+  function drawPlates() {
+    plateAtlases.forEach(function (at) {
+      var g = at.canvas.getContext("2d");
+      var W = at.canvas.width, H = at.canvas.height;
+      g.fillStyle = "#f7f4ec"; g.fillRect(0, 0, W, H);
+      var cellW = W / at.cols, cellH = H / at.rows;
+      at.room.prints.forEach(function (rec, idx) {
+        var cx = (idx % at.cols) * cellW, cy = Math.floor(idx / at.cols) * cellH;
+        g.fillStyle = "#221d16"; g.textAlign = "left";
+        var title = prettyTag(rec.p);
+        var fs = 44;
+        g.font = "700 " + fs + "px Georgia, 'Hiragino Mincho ProN', serif";
+        while (g.measureText(title).width > cellW - 26 && fs > 20) { fs -= 4; g.font = "700 " + fs + "px Georgia, 'Hiragino Mincho ProN', serif"; }
+        g.fillText(title, cx + 14, cy + 66);
+        g.font = "400 30px 'Helvetica Neue', Arial, sans-serif";
+        g.fillStyle = "#6d6455";
+        g.fillText(chName(at.room.ch) + " · " + rec.p.w + "×" + rec.p.h, cx + 14, cy + 118);
+      });
+      at.tex.needsUpdate = true;
+    });
+  }
 
-  /* ----- focus view: step up to one print ----- */
-  function openFocus(p) {
-    W.focus = p;
-    W.sel = null;
-    hideHint();
-    fImg.src = lgURL(p);
-    fImg.alt = prettyTag(p);
-    fCap.textContent = prettyTag(p);
-    fQuote.textContent = quoteFor(p);
-    wFocus.hidden = false;
-    wCapBar.classList.remove("on");
+  /* ----- texture manager: current room + neighbours, xs -> sm -> lg */
+  var texQueue = [], texBusy = 0, texTimer = 0;
+  function wantLevel(rec) {
+    var room = roomAt(M.x, M.z);
+    var recRoom = null;
+    for (var i = 0; i < PLAN.length; i++) if (ROOMS[PLAN[i].ch].prints.indexOf(rec) >= 0) { recRoom = PLAN[i].ch; break; }
+    if (M.sel === rec) return 3;
+    if (recRoom === room) {
+      var dx = rec.x - M.x, dz = rec.z - M.z;
+      if (dx * dx + dz * dz < 6.5) return 3;
+      return 2;
+    }
+    if (room === "hall" || recRoom === "hall") return 1;
+    var a = PLAN.findIndex(function (pl) { return pl.ch === room; });
+    var b = PLAN.findIndex(function (pl) { return pl.ch === recRoom; });
+    if (a >= 0 && b >= 0) {
+      var ra = PLAN[a], rb = PLAN[b];
+      if (ra.row === rb.row && Math.abs(ra.slot - rb.slot) === 1) return 2;
+      if (Math.abs(ra.slot - rb.slot) <= 1) return 1;
+    }
+    return 0;
   }
-  function closeFocus() {
-    if (!W.focus) return;
-    W.focus = null;
-    wFocus.hidden = true;
-    applyFrame(true);
+  function queueTex(rec, level) {
+    for (var i = 0; i < texQueue.length; i++) if (texQueue[i].rec === rec) { texQueue[i].level = Math.max(texQueue[i].level, level); return; }
+    texQueue.push({ rec: rec, level: level });
+  }
+  function pumpTex() {
+    while (texBusy < 3 && texQueue.length) {
+      var job = texQueue.shift();
+      if (job.level <= job.rec.level) continue;
+      (function (job) {
+        texBusy++;
+        var img = new Image();
+        img.onload = function () {
+          texBusy--;
+          if (!renderer) return;
+          var tx = new THREE.Texture(img);
+          tx.encoding = THREE.sRGBEncoding;
+          tx.anisotropy = 4;
+          tx.needsUpdate = true;
+          if (job.rec.tex) job.rec.tex.dispose();
+          job.rec.tex = tx;
+          job.rec.level = job.level;
+          job.rec.mesh.material.map = tx;
+          job.rec.mesh.material.color.setHex(0xffffff);
+          job.rec.mesh.material.needsUpdate = true;
+          pumpTex();
+        };
+        img.onerror = function () { texBusy--; job.rec.level = job.level; pumpTex(); };
+        img.src = job.level >= 3 ? lgURL(job.rec.p) : (job.level === 2 ? smURL(job.rec.p) : xsURL(job.rec.p));
+      })(job);
+    }
+  }
+  function refreshTextures() {
+    PLAN.forEach(function (pl) {
+      ROOMS[pl.ch].prints.forEach(function (rec) {
+        var want = wantLevel(rec);
+        if (want > rec.level) queueTex(rec, want);
+        else if (want === 0 && rec.level > 1) { /* far away: drop back to xs to free memory */
+          queueTex(rec, 1);
+        }
+      });
+    });
+    pumpTex();
   }
 
-  /* ----- v7: two-stage selection (the medicine map's grammar) -----
-     Stage 1: a tap selects the print and steps the visitor up to
-     it; the caption card names it. There is deliberately NO ring
-     or outline around the print — the owner removed the selection
-     ring on the medicine map ("この輪っかは要らない"), and the
-     approach + caption carry the selection here too.
-     Stage 2: a second tap on the same print opens the focus view.
-     A tap on empty room, or walking far away, lets it go. */
-  function viewDFor(it) {
-    if (!it) return null;
-    if (it.kind === "panel") return stopD[it.bay];
-    return Math.max(0, Math.min(MAXD, it.D - 430));
+  /* ----- collision: circle vs wall segments + boxes ----- */
+  function collide() {
+    var R = 0.32, i, s, dx, dz, t, px, pz, d2;
+    for (i = 0; i < SEGS.length; i++) {
+      s = SEGS[i];
+      dx = s.x1 - s.x0; dz = s.z1 - s.z0;
+      t = ((M.x - s.x0) * dx + (M.z - s.z0) * dz) / (dx * dx + dz * dz || 1);
+      t = Math.max(0, Math.min(1, t));
+      px = s.x0 + dx * t; pz = s.z0 + dz * t;
+      dx = M.x - px; dz = M.z - pz;
+      d2 = dx * dx + dz * dz;
+      if (d2 < R * R) {
+        if (d2 < 1e-8) { dx = 0; dz = 1; d2 = 1; }
+        var d = Math.sqrt(d2);
+        M.x = px + dx / d * R;
+        M.z = pz + dz / d * R;
+      }
+    }
+    for (i = 0; i < BOXES.length; i++) {
+      var b = BOXES[i];
+      px = Math.max(b.x0, Math.min(b.x1, M.x));
+      pz = Math.max(b.z0, Math.min(b.z1, M.z));
+      dx = M.x - px; dz = M.z - pz;
+      d2 = dx * dx + dz * dz;
+      if (d2 < R * R) {
+        if (d2 < 1e-8) { M.z = b.z1 + R; continue; }
+        var d3 = Math.sqrt(d2);
+        M.x = px + dx / d3 * R;
+        M.z = pz + dz / d3 * R;
+      }
+    }
+    M.x = Math.max(-31.6, Math.min(31.6, M.x));
+    M.z = Math.max(-14.1, Math.min(14.1, M.z));
   }
-  function selectPhoto(p) {
-    var it = itemByPhoto[p.file];
-    var vd = viewDFor(it);
-    W.sel = p;
-    if (vd != null) { W.selD = vd; W.tgt = clampTgt(vd); }
-    else W.selD = W.cam;
-    showHint(t("tapAgain"), 3000);
-    applyFrame(true);
-    wake();
+
+  /* ----- selection: two-stage tap (v7 grammar, no ring) ----- */
+  function showCaption() {
+    if (!M.sel) { wCapBar.classList.remove("on"); return; }
+    wCap.textContent = prettyTag(M.sel.p);
+    var q = quoteFor(M.sel.p);
+    wQuote.textContent = q;
+    wQuote.style.display = q ? "" : "none";
+    wCapBar.classList.add("on");
+    showHint(t("tapAgain"), 2600);
+  }
+  function selectRec(rec, second) {
+    M.sel = rec;
+    window.__PX_WALK__.sel = rec.p.file;
+    var d = second ? 0.62 : 1.18;
+    M.glide = {
+      x0: M.x, z0: M.z, y0: M.yaw, p0: M.pitch,
+      x1: rec.x + rec.nx * d, z1: rec.z + rec.nz * d,
+      y1: Math.atan2(rec.nx, rec.nz), p1: 0,
+      t: 0, dur: second ? 0.65 : 0.95
+    };
+    showCaption();
+    refreshTextures();
   }
   function deselect() {
-    if (!W.sel) return;
-    W.sel = null;
-    hideHint();
-    applyFrame(true);
+    M.sel = null;
+    window.__PX_WALK__.sel = null;
+    wCapBar.classList.remove("on");
   }
-  /* the hint pill is shared: the walk hint, the free-look hint and
-     the tap-again hint take turns on it */
-  var hintTimer = 0;
-  function showHint(text, ms) {
-    wHint.textContent = text;
-    wHint.classList.remove("gone");
-    clearTimeout(hintTimer);
-    if (ms) hintTimer = setTimeout(hideHint, ms);
+  function openFocus() {
+    if (!M.sel) return;
+    M.focus = M.sel.p.file;
+    window.__PX_WALK__.focus = M.focus;
+    fImg.src = lgURL(M.sel.p);
+    fImg.alt = prettyTag(M.sel.p);
+    fCap.textContent = prettyTag(M.sel.p);
+    var q = quoteFor(M.sel.p);
+    fQuote.textContent = q;
+    fQuote.style.display = q ? "" : "none";
+    wFocus.hidden = false;
   }
-  function hideHint() {
-    clearTimeout(hintTimer);
-    wHint.classList.add("gone");
+  function closeFocus() {
+    M.focus = null;
+    window.__PX_WALK__.focus = null;
+    wFocus.hidden = true;
   }
-  /* ----- v7: free-look mode toggle ----- */
-  function setFree(on) {
-    W.free = !!on;
-    if (!W.free) { VW.yawT = 0; VW.pitchT = 0; }
-    wMode.textContent = W.free ? t("freeOff") : t("free");
-    wMode.setAttribute("aria-pressed", W.free ? "true" : "false");
-    if (W.free) showHint(t("freeHint"), 3400);
-    else hideHint();
-    wake();
-  }
-  wMode.addEventListener("click", function () { setFree(!W.free); });
   fClose.addEventListener("click", closeFocus);
-  /* The backdrop closes the view — but only on a genuine backdrop
-     tap, one whose own pointerdown landed on the backdrop. The tap
-     that OPENED the view (from the room) is followed by a
-     compatibility click that lands on this backdrop once the view
-     is up; without the pointerdown check, that trailing click
-     closed the view inside the same gesture that opened it.
-     (Found by the v7 verification drive; the hazard predates v7 —
-     v6's single-tap open had the same open-then-close path when
-     the tap point fell on backdrop area.) */
-  var focusDownBackdrop = false;
-  wFocus.addEventListener("pointerdown", function (e) {
-    focusDownBackdrop = (e.target === wFocus);
-    e.stopPropagation();
+  wClose.addEventListener("click", function () { closeWalk(); });
+
+  /* ----- input: joystick (left) + look drag (right) + tap + keys ----- */
+  var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  function bindInput(cv) {
+    var lookId = null, lookLast = null, downAt = 0, downPos = null, downSel = null, moved = 0;
+    cv.addEventListener("pointerdown", function (e) {
+      if (e.pointerId === joyId) return;   /* claimed by the joystick (capture phase ran first) */
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      lookId = e.pointerId;
+      lookLast = { x: e.clientX, y: e.clientY };
+      downAt = performance.now(); moved = 0;
+      downPos = { x: e.clientX, y: e.clientY };
+      downSel = M.sel;
+      M.glide = null;
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (e.pointerId !== lookId || !lookLast) return;
+      var dx = e.clientX - lookLast.x, dy = e.clientY - lookLast.y;
+      lookLast = { x: e.clientX, y: e.clientY };
+      if (downPos) moved = Math.max(moved, Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y));
+      if (moved > 9) {
+        M.yaw -= dx * 0.0042;
+        M.pitch = Math.max(-0.62, Math.min(0.62, M.pitch - dy * 0.0032));
+      }
+    });
+    function up(e) {
+      if (e.pointerId === lookId) lookId = null;
+      if (downPos && performance.now() - downAt < 450 && moved < 9) handleTap(e.clientX, e.clientY, downSel);
+      downPos = null;
+    }
+    cv.addEventListener("pointerup", up);
+    cv.addEventListener("pointercancel", up);
+    cv.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      M.glide = null;
+      var step = (e.deltaY > 0 ? -1 : 1) * 0.55;
+      M.x += -Math.sin(M.yaw) * step;
+      M.z += -Math.cos(M.yaw) * step;
+      collide();
+    }, { passive: false });
+    /* joystick: floating base where the left thumb lands */
+    var joyId = null, joyCx = 0, joyCy = 0;
+    joy.addEventListener("pointerdown", function (e) {
+      e.stopPropagation();
+    });
+    wScene.addEventListener("pointerdown", function (e) {
+      if (!COARSE || joyId !== null) return;
+      var r = wView.getBoundingClientRect();
+      var lx = e.clientX - r.left, ly = e.clientY - r.top;
+      if (lx < r.width * 0.45 && ly > r.height * 0.35) {
+        joyId = e.pointerId;
+        joyCx = e.clientX; joyCy = e.clientY;
+        joy.style.left = (lx - 58) + "px";
+        joy.style.top = (ly - 58) + "px";
+        joy.style.bottom = "auto";
+        joy.classList.add("on");
+        M.joyOn = true;
+      }
+    }, true);
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerId !== joyId) return;
+      var dx = e.clientX - joyCx, dy = e.clientY - joyCy;
+      var len = Math.hypot(dx, dy), max = 46;
+      if (len > max) { dx = dx / len * max; dy = dy / len * max; }
+      knob.style.transform = "translate(" + dx + "px," + dy + "px)";
+      M.joyX = dx / max; M.joyY = dy / max;
+      M.glide = null;
+    });
+    function joyUp(e) {
+      if (e.pointerId !== joyId) return;
+      joyId = null;
+      M.joyOn = false; M.joyX = 0; M.joyY = 0;
+      knob.style.transform = "";
+      joy.style.left = "20px"; joy.style.top = "auto";
+      joy.style.bottom = "calc(92px + env(safe-area-inset-bottom,0px))";
+    }
+    window.addEventListener("pointerup", joyUp);
+    window.addEventListener("pointercancel", joyUp);
+  }
+  function handleTap(cx, cy, prevSel) {
+    if (!renderer || !camera) return;
+    var rect = renderer.domElement.getBoundingClientRect();
+    rayc.setFromCamera({ x: ((cx - rect.left) / rect.width) * 2 - 1, y: -((cy - rect.top) / rect.height) * 2 + 1 }, camera);
+    var hits = rayc.intersectObjects(photoMeshes, false);
+    var rec = null;
+    for (var i = 0; i < hits.length; i++) if (hits[i].distance < 9) { rec = hits[i].object.userData.rec; break; }
+    window.__PX_WALK__.hitAt = rec ? rec.p.file : null;
+    if (!rec) { deselect(); return; }
+    if (prevSel === rec && M.focus !== rec.p.file) { openFocus(); return; }
+    selectRec(rec, prevSel === rec);
+  }
+  window.addEventListener("keydown", function (e) {
+    if (!M.open) return;
+    var k = e.key.toLowerCase();
+    if (k === "escape") { if (M.focus) closeFocus(); else closeWalk(); return; }
+    if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].indexOf(k) >= 0) {
+      M.keys[k] = true; M.glide = null;
+      if (k.indexOf("arrow") === 0) e.preventDefault();
+    }
   });
-  wFocus.addEventListener("click", function (e) {
-    if (e.target === wFocus && focusDownBackdrop) closeFocus();
-    focusDownBackdrop = false;
+  window.addEventListener("keyup", function (e) {
+    var k = e.key.toLowerCase();
+    if (M.keys[k] !== undefined) M.keys[k] = false;
   });
 
-  /* ----- movement input: the finger is the legs ----- */
-  function inQuad(x, y, q) {
-    var pos = false, neg = false;
-    for (var i = 0; i < q.length; i++) {
-      var a = q[i], b = q[(i + 1) % q.length];
-      var cr = (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x);
-      if (cr > 0) pos = true; else if (cr < 0) neg = true;
-      if (pos && neg) return false;
-    }
-    return true;
+  /* ----- main loop ----- */
+  var rafId = 0, lastT = 0, fpsN = 0, fpsT = 0;
+  function loop(ts) {
+    if (!M.open) { rafId = 0; return; }
+    rafId = requestAnimationFrame(loop);
+    var rawDt = lastT ? (ts - lastT) / 1000 : 0.016;
+    lastT = ts;
+    fpsN++; fpsT += rawDt;
+    if (fpsT >= 1) { window.__PX_WALK__.fps = Math.round(fpsN / fpsT * 10) / 10; fpsN = 0; fpsT = 0; }
+    /* integrate in substeps of <= 50 ms of game time, up to 0.9 s per
+       frame: game time tracks real time even on a slow renderer,
+       and a fast step can never tunnel through a wall */
+    var total = Math.min(0.9, Math.max(0.001, rawDt));
+    var nSub = Math.max(1, Math.min(18, Math.ceil(total / 0.05)));
+    var dt = total / nSub;
+    for (var sub = 0; sub < nSub; sub++) stepWorld(dt);
+    camera.position.set(M.x, EYE, M.z);
+    camera.rotation.order = "YXZ";
+    camera.rotation.y = M.yaw;
+    camera.rotation.x = M.pitch;
+    var rm = roomAt(M.x, M.z);
+    if (rm !== M.room) { M.room = rm; refreshHud(); refreshTextures(); texTimer = 0; }
+    texTimer += total;
+    if (texTimer > 1.5) { texTimer = 0; refreshTextures(); }
+    renderer.render(scene, camera);
   }
-  var drag = null;
-  /* v7: live pointers, for pinch travel. A second finger cancels
-     the single-finger gesture (walk or look) and starts a pinch;
-     lifting back to one finger does not resume the old gesture. */
-  var pointers = {};
-  var pinch = null;
-  function ptrCount() { return Object.keys(pointers).length; }
-  function pinchGeom() {
-    var ks = Object.keys(pointers);
-    var a = pointers[ks[0]], b = pointers[ks[1]];
-    return { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+  function stepWorld(dt) {
+    var f = 0, s = 0;
+    if (M.keys.w || M.keys.arrowup) f += 1;
+    if (M.keys.s || M.keys.arrowdown) f -= 1;
+    if (M.keys.d) s += 1;
+    if (M.keys.a) s -= 1;
+    if (M.keys.arrowleft) M.yaw += dt * 1.7;
+    if (M.keys.arrowright) M.yaw -= dt * 1.7;
+    if (M.joyOn) { f += -M.joyY; s += M.joyX; }
+    if (M.glide) {
+      var G = M.glide;
+      G.t += dt / G.dur;
+      var k = G.t >= 1 ? 1 : 1 - Math.pow(1 - G.t, 3);
+      M.x = G.x0 + (G.x1 - G.x0) * k;
+      M.z = G.z0 + (G.z1 - G.z0) * k;
+      var dy = G.y1 - G.y0;
+      while (dy > Math.PI) dy -= Math.PI * 2;
+      while (dy < -Math.PI) dy += Math.PI * 2;
+      M.yaw = G.y0 + dy * k;
+      M.pitch = G.p0 + (G.p1 - G.p0) * k;
+      if (G.t >= 1) M.glide = null;
+    } else if (f || s) {
+      var len = Math.hypot(f, s);
+      if (len > 1) { f /= len; s /= len; }
+      var sp = 2.6, sy = Math.sin(M.yaw), cy = Math.cos(M.yaw);
+      var txv = (-sy * f + cy * s) * sp, tzv = (-cy * f - sy * s) * sp;
+      M.vx += (txv - M.vx) * Math.min(1, dt * 9);
+      M.vz += (tzv - M.vz) * Math.min(1, dt * 9);
+      M.x += M.vx * dt; M.z += M.vz * dt;
+      collide();
+    } else {
+      M.vx *= 0.8; M.vz *= 0.8;
+    }
   }
-  wScene.addEventListener("pointerdown", function (e) {
-    if (!W.open || W.focus) return;
-    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-    if (ptrCount() === 2) {
-      drag = null;
-      W.dragging = false;
-      var g0 = pinchGeom();
-      pinch = { d0: g0.d, tgt0: W.tgt, cx0: g0.cx, cy0: g0.cy, yaw0: VW.yawT, pitch0: VW.pitchT };
-      wake();
-      return;
-    }
-    if (ptrCount() > 2) return;
-    /* the tapped print is found by testing the point against the
-       quads the renderer actually painted (hitList, nearest last) —
-       the canvas has no per-print DOM to hit-test, and this tests
-       exactly what is on screen */
-    var r = wScene.getBoundingClientRect();
-    var lx = e.clientX - r.left, ly = e.clientY - r.top, pt = null;
-    for (var qi = hitList.length - 1; qi >= 0; qi--) {
-      if (inQuad(lx, ly, hitList[qi].quad)) { pt = hitList[qi].p; break; }
-    }
-    drag = {
-      id: e.pointerId, x0: e.clientX, y0: e.clientY, tgt0: W.tgt,
-      axis: null, f: 0, t0: performance.now(), samples: [{ t: performance.now(), f: 0 }],
-      photo: pt, moved: false, yaw0: VW.yawT, pitch0: VW.pitchT
+
+  /* ----- boot: three.js is vendored beside this file, loaded lazily ----- */
+  function failWalk(msg) {
+    M.failed = msg || "webgl";
+    window.__PX_WALK__.engine = "failed";
+    loadVeil.hidden = true;
+    errMsg.textContent = t("noWebgl");
+    errVeil.hidden = false;
+  }
+  function buildScene() {
+    THREE = window.THREE;
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.domElement.className = "px-glcanvas";
+    glHost.appendChild(renderer.domElement);
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x14120e);
+    camera = new THREE.PerspectiveCamera(68, 1, 0.08, 90);
+    rayc = new THREE.Raycaster();
+    buildArchitecture();
+    bindInput(renderer.domElement);
+    onResize();
+    M.built = true;
+    window.__PX_WALK__.engine = "webgl-museum";
+  }
+  function bootThree() {
+    if (M.built || M.building) return;
+    M.building = true;
+    loadVeil.hidden = false;
+    var done = function () {
+      M.building = false;
+      try { buildScene(); }
+      catch (e) { failWalk("build"); return; }
+      loadVeil.hidden = true;
+      afterOpen();
     };
-    try { wScene.setPointerCapture(e.pointerId); } catch (err) {}
-  });
-  wScene.addEventListener("pointermove", function (e) {
-    if (pointers[e.pointerId]) { pointers[e.pointerId].x = e.clientX; pointers[e.pointerId].y = e.clientY; }
-    if (pinch && ptrCount() >= 2) {
-      var g = pinchGeom();
-      if (pinch.d0 > 0) {
-        /* pinch apart -> step closer; pinch together -> step back.
-           Works in both modes (the medicine map's dolly). */
-        var tgt = pinch.tgt0 + (g.d - pinch.d0) * 2.4;
-        if (tgt < 0) tgt = tgt * 0.35;
-        if (tgt > MAXD) tgt = MAXD + (tgt - MAXD) * 0.35;
-        W.tgt = clampTgt(tgt);
-      }
-      if (W.free) {
-        /* two-finger drag turns the head */
-        VW.yawT = pinch.yaw0 - (g.cx - pinch.cx0) * 0.0042;
-        VW.pitchT = pinch.pitch0 + (g.cy - pinch.cy0) * 0.0032;
-        clampView();
-      }
-      W.dragging = true;
-      wake();
-      return;
-    }
-    if (!drag || e.pointerId !== drag.id) return;
-    if (W.free) {
-      /* free look: drag the world — drag left to face right, drag
-         down to face up (the street-view grab). The head eases
-         after the finger in tick(). */
-      var fdx = e.clientX - drag.x0, fdy = e.clientY - drag.y0;
-      if (Math.abs(fdx) > 4 || Math.abs(fdy) > 4) drag.moved = true;
-      VW.yawT = drag.yaw0 - fdx * 0.0042;
-      VW.pitchT = drag.pitch0 + fdy * 0.0032;
-      clampView();
-      W.dragging = true;
-      if (!W.hinted) { W.hinted = true; hideHint(); }
-      wake();
-      return;
-    }
-    var dx = drag.x0 - e.clientX;      /* swipe left  -> forward */
-    var dy = drag.y0 - e.clientY;      /* swipe up    -> forward */
-    if (!drag.axis && (Math.abs(dx) > 11 || Math.abs(dy) > 11)) drag.axis = Math.abs(dy) >= Math.abs(dx) ? "y" : "x";
-    if (!drag.axis) return;
-    var f = drag.axis === "y" ? dy : dx;
-    drag.f = f;
-    drag.moved = true;
-    var now = performance.now();
-    drag.samples.push({ t: now, f: f });
-    if (drag.samples.length > 6) drag.samples.shift();
-    var tgt = drag.tgt0 + f * 3.0;
-    if (tgt < 0) tgt = tgt * 0.35;
-    if (tgt > MAXD) tgt = MAXD + (tgt - MAXD) * 0.35;
-    W.tgt = clampTgt(tgt);
-    W.dragging = true;
-    if (!W.hinted && Math.abs(f) > 26) { W.hinted = true; wHint.classList.add("gone"); }
-    wake();
-  });
-  function endDrag(e, cancelled) {
-    if (e && pointers[e.pointerId]) delete pointers[e.pointerId];
-    if (pinch) {
-      if (ptrCount() < 2) {
-        pinch = null;
-        W.dragging = false;
-        if (W.tgt < 0) W.tgt = 0;
-        if (W.tgt > MAXD) W.tgt = MAXD;
-        if (!W.free) { var psnap = nearestStop(W.tgt); if (psnap != null) W.tgt = psnap; }
-        wake();
-      }
-      return;
-    }
-    if (!drag || (e && e.pointerId !== drag.id)) return;
-    var d = drag;
-    drag = null;
-    W.dragging = false;
-    var dtMs = performance.now() - d.t0;
-    if (!cancelled && !d.moved && dtMs < 400) {
-      /* v7 two-stage tap: first tap selects + steps up; a second
-         tap on the SAME print opens it; a tap on empty room lets
-         the selection go */
-      if (d.photo) {
-        if (W.sel && W.sel.file === d.photo.file) { W.sel = null; openFocus(d.photo); }
-        else selectPhoto(d.photo);
-      } else deselect();
-      return;
-    }
-    if (W.free) { wake(); return; }   /* a look drag never walks or snaps */
-    if (!REDUCED && d.samples.length > 1) {
-      var s0 = d.samples[0], s1 = d.samples[d.samples.length - 1];
-      var v = (s1.f - s0.f) / Math.max(1, s1.t - s0.t);       /* px per ms */
-      v = Math.max(-3.2, Math.min(3.2, v));
-      W.tgt = clampTgt(W.tgt + v * 3.0 * 230);
-    }
-    if (W.tgt < 0) W.tgt = 0;
-    if (W.tgt > MAXD) W.tgt = MAXD;
-    var snap = nearestStop(W.tgt);
-    if (snap != null) W.tgt = snap;
-    wake();
+    if (window.THREE) { done(); return; }
+    var s = document.createElement("script");
+    s.src = "three.min.js";
+    s.onload = done;
+    s.onerror = function () { M.building = false; failWalk("load"); };
+    document.head.appendChild(s);
   }
-  wScene.addEventListener("pointerup", function (e) { endDrag(e, false); });
-  wScene.addEventListener("pointercancel", function (e) { endDrag(e, true); });
-  var wheelIdle = null;
-  walk.addEventListener("wheel", function (e) {
-    if (!W.open || W.focus) return;
-    e.preventDefault();
-    W.tgt = clampTgt(W.tgt + (e.deltaY + e.deltaX) * 2.4);
-    if (!W.hinted) { W.hinted = true; wHint.classList.add("gone"); }
-    wake();
-    clearTimeout(wheelIdle);
-    wheelIdle = setTimeout(function () {
-      if (W.tgt < 0) W.tgt = 0;
-      if (W.tgt > MAXD) W.tgt = MAXD;
-      if (W.free) { wake(); return; }   /* free mode: travel, no stop magnet */
-      var snap = nearestStop(W.tgt);
-      if (snap != null) { W.tgt = snap; wake(); }
-    }, 150);
-  }, { passive: false });
-  document.addEventListener("keydown", function (e) {
-    if (!W.open) return;
-    if (e.key === "Escape") { if (W.focus) closeFocus(); else closeWalk(); }
-    else if (W.focus) return;
-    else if (e.key === "f" || e.key === "F") { setFree(!W.free); }
-    else if (W.free && e.key === "ArrowRight") { VW.yawT += 0.28; clampView(); wake(); }
-    else if (W.free && e.key === "ArrowLeft") { VW.yawT -= 0.28; clampView(); wake(); }
-    else if (W.free && e.key === "ArrowUp") { VW.pitchT += 0.16; clampView(); wake(); }
-    else if (W.free && e.key === "ArrowDown") { VW.pitchT -= 0.16; clampView(); wake(); }
-    else if (e.key === "ArrowDown" || e.key === "ArrowRight") { W.tgt = clampTgt(W.tgt + 430); wake(); }
-    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { W.tgt = clampTgt(W.tgt - 430); wake(); }
-    else if (e.key === "PageDown") { var nx = ALL_STOPS.filter(function (s) { return s > W.tgt + 4; })[0]; if (nx != null) { W.tgt = nx; wake(); } }
-    else if (e.key === "PageUp") { var pv = ALL_STOPS.filter(function (s) { return s < W.tgt - 4; }).pop(); if (pv != null) { W.tgt = pv; wake(); } }
-  });
+  function onResize() {
+    if (!renderer) return;
+    var w = wView.clientWidth || window.innerWidth, h = wView.clientHeight || window.innerHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", onResize);
 
-  function openWalk(si, ii) {
-    if (!stops.length) return;
-    buildScene();
-    var start = (si && stopD[si]) ? stopD[si] : stopD[0];
-    W.cam = W.tgt = start; W.vel = 0;
-    /* v7: every entry starts in the classic walk, facing forward,
-       nothing selected */
-    W.sel = null; pointers = {}; pinch = null; drag = null;
-    VW.yaw = VW.pitch = VW.yawT = VW.pitchT = 0;
-    if (W.free) setFree(false);
-    wHint.textContent = t("hint");
-    wHint.classList.remove("gone");
-    W.savedY = window.scrollY;
-    W.open = true;
+  function afterOpen() {
+    refreshHud();
+    refreshTextures();
+    if (!M.hinted) {
+      M.hinted = true;
+      showHint(t("musHint"), 4200);
+    }
+    if (!rafId) { lastT = 0; rafId = requestAnimationFrame(loop); }
+  }
+  function openWalk() {
+    if (M.open) return;
+    M.open = true;
+    window.__PX_WALK__.open = true;
+    M.savedY = window.scrollY || 0;
+    M.x = -28.5; M.z = 0; M.yaw = -Math.PI / 2; M.pitch = 0;
+    M.vx = 0; M.vz = 0; M.sel = null; M.focus = null; M.glide = null;
+    M.room = "hall";
+    deselect();
+    closeFocus();
+    errVeil.hidden = true;
     walk.hidden = false;
     document.body.style.overflow = "hidden";
-    lastBay = -2; lastCapKey = "";
-    fitScale();
-    applyFrame(true);
-    wake();
-    glBoot();
-    wClose.focus();
+    if (COARSE) joy.classList.add("on");
+    refreshHud();
+    if (M.failed) { failWalk(M.failed); return; }
+    if (M.built) { onResize(); afterOpen(); return; }
+    bootThree();
   }
   function closeWalk() {
-    W.open = false;
-    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    W.sel = null; pointers = {}; pinch = null; drag = null;
-    VW.yaw = VW.pitch = VW.yawT = VW.pitchT = 0;
-    if (W.free) setFree(false);
-    if (W.focus) { W.focus = null; wFocus.hidden = true; }
+    if (!M.open) return;
+    M.open = false;
+    window.__PX_WALK__.open = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    closeFocus();
     walk.hidden = true;
+    joy.classList.remove("on");
     document.body.style.overflow = "";
-    window.scrollTo(0, W.savedY);
+    window.scrollTo(0, M.savedY);
   }
-  window.addEventListener("resize", function () {
-    if (!W.open) return;
-    fitScale();
-    applyFrame(true);
-  });
-  wClose.addEventListener("click", closeWalk);
-  toWallBtn.addEventListener("click", function () {
-    closeWalk();
-    var c = document.getElementById("crateSec");
-    if (c) setTimeout(function () { c.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); }, 60);
-  });
-  againBtn.addEventListener("click", function () { W.tgt = stopD[0]; wake(); });
 
+  /* ----- entrance plate: the door becomes the museum entrance ----- */
+  var doorPlate = el("div", "pxm-doorplate");
+  var dpName = el("div", "pxm-dp-name", "ALL THE PHOTOS");
+  var dpSub = el("div", "pxm-dp-sub", t("musSub"));
+  var dpMeta = el("div", "pxm-dp-meta", "");
+  var dpRooms = el("div", "pxm-dp-rooms", "");
+  doorPlate.appendChild(dpName); doorPlate.appendChild(dpSub);
+  doorPlate.appendChild(dpMeta); doorPlate.appendChild(dpRooms);
+  var dpStyle = document.createElement("style");
+  dpStyle.textContent = [
+    ".pxm-doorplate{margin-top:34px;border:1px solid rgba(243,239,227,.28);padding:20px 26px 16px;text-align:center;max-width:min(680px,92vw);background:rgba(243,239,227,.04)}",
+    ".pxm-dp-name{font-family:Georgia,serif;font-size:clamp(19px,3.4vw,27px);letter-spacing:.24em;text-indent:.24em}",
+    ".pxm-dp-sub{margin-top:6px;font-size:12.5px;letter-spacing:.34em;text-indent:.34em;opacity:.8}",
+    ".pxm-dp-meta{margin-top:10px;font-size:11.5px;letter-spacing:.18em;opacity:.65}",
+    ".pxm-dp-rooms{margin-top:12px;font-size:11.5px;line-height:2;letter-spacing:.08em;opacity:.85}"
+  ].join("");
+  document.head.appendChild(dpStyle);
+  function refreshDoorPlate() {
+    dpSub.textContent = t("musSub");
+    dpMeta.textContent = t("openNow") + " · " + PHOTOS.length + " " + t("worksWord") + " · " + PLAN.length + " " + t("galleries");
+    dpRooms.textContent = PLAN.map(function (pl) {
+      var R = ROOMS[pl.ch];
+      return t("galleryWord") + " " + R.num + " " + chName(pl.ch);
+    }).join("　·　");
+  }
+  refreshDoorPlate();
+  var actsEl = door.querySelector(".px-acts");
+  if (actsEl && actsEl.parentNode) actsEl.parentNode.insertBefore(doorPlate, actsEl.nextSibling);
 
-  /* walk entry bar above the crate wall */
+  /* walk entry bar above the crate wall (kept from v7) */
+  var walkBarBtn = null;
   var crate = document.getElementById("crateSec");
   if (crate) {
-    var bar = el("div", "px-walkbar");
-    var wb = el("button", "px-btn", t("walk"));
-    wb.type = "button";
-    wb.addEventListener("click", function () { openWalk(0, 0); });
-    bar.appendChild(wb);
+    var bar2 = el("div", "px-walkbar");
+    walkBarBtn = el("button", "px-btn", t("walk"));
+    walkBarBtn.type = "button";
+    walkBarBtn.addEventListener("click", function () { openWalk(); });
+    bar2.appendChild(walkBarBtn);
     var grid = document.getElementById("wallGrid");
-    if (grid) crate.insertBefore(bar, grid);
-    else crate.appendChild(bar);
+    if (grid) crate.insertBefore(bar2, grid);
+    else crate.appendChild(bar2);
   }
 
-  /* ---- language follow (2026-12-22): the LANG-SNIPPET dispatches
-     "studio-lang-change" on document whenever it applies a language
-     (menu switch, cross-tab storage sync, geo default). Re-render this
-     layer's own texts in place; wording table T is unchanged. ---- */
+  /* ----- language: everything follows the selected language ----- */
   function pxSetLang(l) {
-    if (!l || !T[l] || l === LANG) return;
-    LANG = l;
+    LANG = (l && T[l]) ? l : curLang();
     var line = door.querySelector(".px-line");
     if (line) line.textContent = t("doorLine");
     enterBtn.textContent = t("enter");
     doorWalkBtn.textContent = t("walk");
+    if (walkBarBtn) walkBarBtn.textContent = t("walk");
+    wBrandSub.textContent = t("musSub");
     wClose.setAttribute("aria-label", t("close"));
-    finH.textContent = t("finalTitle");
-    finP.textContent = t("finalLine");
-    toWallBtn.textContent = t("toWall");
-    againBtn.textContent = t("again");
-    wMode.textContent = W.free ? t("freeOff") : t("free");
-    wHint.textContent = W.sel ? t("tapAgain") : (W.free ? t("freeHint") : t("hint"));
     fClose.setAttribute("aria-label", t("close"));
-    /* chapter plates are painted in the canvas from chName() each frame */
-    if (W.focus) { fCap.textContent = prettyTag(W.focus); fQuote.textContent = quoteFor(W.focus); }
-    glLangRefresh();
-    if (W.open) applyFrame(true);
-  }
+    errBtn.textContent = t("close");
+    loadMsg.textContent = t("preparing");
+    refreshDoorPlate();
+    refreshHud();
+    if (M.sel) showCaption();
+    if (M.focus) openFocus();
+    if (M.failed) errMsg.textContent = t("noWebgl");
+    signRedraws.forEach(function (rec) {
+      rec.draw(rec.canvas.getContext("2d"), rec.canvas.width, rec.canvas.height);
+      rec.tex.needsUpdate = true;
+    });
+    if (plateAtlases.length) drawPlates();
+  };
+  window.pxSetLang = pxSetLang;
   document.addEventListener("studio-lang-change", function (e) {
     pxSetLang((e.detail && e.detail.lang) || curLang());
   });
   window.addEventListener("storage", function (e) {
     if (e.key === "studio-lang") pxSetLang(curLang());
   });
+
+  /* ----- verification probe (driven by the v8 verify script) ----- */
+  var PXW = window.__PX_WALK__;
+  PXW.openWalk = function () { openWalk(); };
+  PXW.closeWalk = function () { closeWalk(); };
+  PXW.setPos = function (x, z, yaw, pitch) {
+    M.x = x; M.z = z;
+    if (yaw !== undefined) M.yaw = yaw;
+    if (pitch !== undefined) M.pitch = pitch;
+    M.glide = null;
+    collide();
+  };
+  PXW.pos = function () {
+    return { x: Math.round(M.x * 100) / 100, z: Math.round(M.z * 100) / 100, yaw: Math.round(M.yaw * 1000) / 1000, room: M.room };
+  };
+  PXW.key = function (k, on) { M.keys[k] = !!on; };
+  PXW.joy = function (x, y) { M.joyOn = true; M.joyX = x; M.joyY = y; };
+  PXW.joyOff = function () { M.joyOn = false; M.joyX = 0; M.joyY = 0; };
+  PXW.project = function (file) {
+    var rec = printByFile[file];
+    if (!rec || !camera) return null;
+    var v = new THREE.Vector3(rec.x + rec.nx * 0.2, HANG, rec.z + rec.nz * 0.2);
+    v.project(camera);
+    return { x: Math.round(v.x * 1000) / 1000, y: Math.round(v.y * 1000) / 1000, behind: v.z > 1 };
+  };
+  PXW.tapNDC = function (nx, ny) {
+    var rect = renderer.domElement.getBoundingClientRect();
+    handleTap(rect.left + (nx + 1) / 2 * rect.width, rect.top + (1 - ny) / 2 * rect.height, M.sel);
+    return PXW.sel;
+  };
+  PXW.rooms = function () {
+    return PLAN.map(function (pl) {
+      var R = ROOMS[pl.ch];
+      return { ch: pl.ch, num: R.num, n: R.list.length, prints: R.prints.length, cx: R.cx, cz: R.cz };
+    });
+  };
+  PXW.prints = function () { return photoMeshes.length; };
+  PXW.wait = function (ms) { return new Promise(function (res) { setTimeout(res, ms); }); };
 })();
