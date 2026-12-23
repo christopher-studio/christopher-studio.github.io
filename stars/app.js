@@ -143,6 +143,18 @@ function computeSky(now){
     var aa=A.altAz(pp.ra, pp.dec, now, OBS.lat, OBS.lon);
     c._alt=aa.alt; c._az=aa.az;
   });
+  /* Milky Way spine + dust: equatorial coords are fixed (galactic frame),
+     only the alt-az changes, so it rides on the same recompute cadence */
+  mwSpine.forEach(function(mp){
+    var pp=A.precess(mp.ra/15, mp.dec, now);
+    var aa=A.altAz(pp.ra, pp.dec, now, OBS.lat, OBS.lon);
+    mp.alt=aa.alt; mp.az=aa.az;
+  });
+  mwDust.forEach(function(mp){
+    var pp=A.precess(mp.ra/15, mp.dec, now);
+    var aa=A.altAz(pp.ra, pp.dec, now, OBS.lat, OBS.lon);
+    mp.alt=aa.alt; mp.az=aa.az;
+  });
   lastCompute=now.getTime();
 }
 function computeSats(now){
@@ -206,9 +218,68 @@ function fetchTLE(){
   });
 }
 
+/* ---------- Milky Way (galactic plane, real geometry) ----------
+   The band is the galactic equator converted from galactic coordinates
+   (l, b) to equatorial J2000 with the standard rotation matrix, so it
+   crosses the dome exactly where the real Milky Way runs tonight.
+   Brightness follows the real profile: brilliant toward the galactic
+   centre (Sagittarius), a second swell in Cygnus, faint at the anticentre. */
+function galToEq(lDeg, bDeg){
+  var l=lDeg*Math.PI/180, b=bDeg*Math.PI/180;
+  var x=Math.cos(b)*Math.cos(l), y=Math.cos(b)*Math.sin(l), z=Math.sin(b);
+  var ex=-0.0548755604*x + 0.4941094279*y - 0.8676661490*z;
+  var ey=-0.8734370902*x - 0.4448296300*y - 0.1980763734*z;
+  var ez=-0.4838350155*x + 0.7469822445*y + 0.4559837762*z;
+  return [mod360(Math.atan2(ey, ex)*180/Math.PI), Math.asin(Math.max(-1, Math.min(1, ez)))*180/Math.PI];
+}
+function mwBright(l){
+  function dCirc(a, b){ var d=Math.abs(a-b)%360; return d>180? 360-d : d; }
+  var dc=dCirc(l, 0), dcy=dCirc(l, 80);
+  return Math.min(1, 0.30 + 0.85*Math.exp(-(dc*dc)/(2*52*52)) + 0.34*Math.exp(-(dcy*dcy)/(2*26*26)));
+}
+var mwSpine=[], mwDust=[];
+(function buildMilkyWay(){
+  for(var l=0; l<360; l+=3){
+    var eq=galToEq(l, 0);
+    mwSpine.push({ra:eq[0], dec:eq[1], w:mwBright(l), alt:-90, az:0});
+  }
+  var s=1234567;
+  function rnd(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; }
+  function gauss(){ var u=0, v=0; while(!u) u=rnd(); while(!v) v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v); }
+  for(var i=0; i<750; i++){
+    var l2=rnd()*360, b2=Math.max(-13, Math.min(13, gauss()*4.0));
+    if(rnd()>mwBright(l2)) continue;              /* density follows the glow */
+    var eq2=galToEq(l2, b2);
+    mwDust.push({ra:eq2[0], dec:eq2[1], a:0.25+0.75*rnd(), alt:-90, az:0});
+  }
+})();
+/* ground skyline: height above the horizon in degrees, a function of azimuth.
+   Layered ridges + a per-cell tree line + a few building blocks, so the dome
+   stands in a place instead of floating over a glowing ruler line. */
+function silh(az){
+  var hills=1.05 + 0.75*Math.sin(az*0.040+1.7) + 0.5*Math.sin(az*0.093+0.4) + 0.3*Math.sin(az*0.21+2.9);
+  var cell=Math.floor(az/3), f=(az-cell*3)/3;
+  function cellH(c){ var x=Math.sin(c*127.1)*43758.5453; return x-Math.floor(x); }
+  var tree=(cellH(cell)*(1-f)+cellH(cell+1)*f)*1.5;
+  var h=hills+tree;
+  var blocks=[[38,52,3.9],[131,140,3.2],[205,214,4.3],[318,330,3.5]];
+  for(var i=0;i<blocks.length;i++){ if(az>=blocks[i][0] && az<=blocks[i][1]) h=Math.max(h, blocks[i][2]); }
+  return Math.max(0.35, Math.min(4.6, h));
+}
+
 /* ---------- sky rendering ---------- */
 var canvas=$('skyCanvas'), ctx=canvas.getContext('2d');
-var view={az:180, alt:28, fov:72};
+var starGlowSprite=(function(){
+  var cv=document.createElement('canvas'); cv.width=64; cv.height=64;
+  var c=cv.getContext('2d');
+  var rg=c.createRadialGradient(32,32,0,32,32,32);
+  rg.addColorStop(0,'rgba(235,242,255,0.9)');
+  rg.addColorStop(0.25,'rgba(200,218,255,0.38)');
+  rg.addColorStop(1,'rgba(180,200,255,0)');
+  c.fillStyle=rg; c.fillRect(0,0,64,64);
+  return cv;
+})();
+var view={az:180, alt:28, fov:90};
 var targetView={az:180, alt:28};
 var holdMode=false, sensorOK=false;
 var hitTargets=[];
@@ -245,26 +316,113 @@ function drawSky(){
   if(rl<1e-4){ r=[1,0,0]; } else { r=[r[0]/rl, r[1]/rl, 0]; }
   var u=[r[1]*f[2]-r[2]*f[1], r[2]*f[0]-r[0]*f[2], r[0]*f[1]-r[1]*f[0]];
   var basis={f:f, r:r, u:u, cx:W/2, cy:H/2, scale:(H/2)/Math.tan(view.fov*Math.PI/360)};
-  /* background: twilight aware */
+  /* background: a dome, not a backdrop — the shading is anchored to altitude
+     (zenith / mid-sky / horizon projected at the view azimuth), so the colours
+     travel with the view and the sky reads as a sphere around the observer */
   var dayF=Math.max(0, Math.min(1, (sunAltNow+12)/18)); /* 0 night .. 1 day-ish */
-  var g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0, dayF>0.4? '#27406e' : '#030612');
-  g.addColorStop(0.6, dayF>0.4? '#3a5a8c' : '#060a1c');
-  g.addColorStop(1, '#0a0d1d');
+  function mixc(c1, c2, f){
+    return 'rgb('+Math.round(c1[0]+(c2[0]-c1[0])*f)+','+Math.round(c1[1]+(c2[1]-c1[1])*f)+','+Math.round(c1[2]+(c2[2]-c1[2])*f)+')';
+  }
+  function scrY(altDeg){
+    var pr=project(altDeg, view.az, basis);
+    return pr? pr[1] : null;
+  }
+  var yZ=scrY(90), yM=scrY(38), yH=scrY(0);
+  var pZ=yZ===null? -0.6 : Math.max(-1.5, Math.min(2.5, yZ/H));
+  var pM=yM===null? (pZ+1)/2 : Math.max(-1.5, Math.min(2.5, yM/H));
+  var pH=yH===null? 1.6 : Math.max(-1.5, Math.min(2.5, yH/H));
+  var g=ctx.createLinearGradient(0, Math.min(pZ, pM, pH)*H, 0, Math.max(pZ, pM, pH)*H);
+  var stops=[[pZ, mixc([1,2,10], [23,52,110], dayF)], [pM, mixc([5,9,28], [46,84,140], dayF)], [pH, mixc([13,20,40], [96,128,175], dayF)]];
+  stops.sort(function(a, b){ return a[0]-b[0]; });
+  var span=Math.max(0.001, stops[2][0]-stops[0][0]);
+  stops.forEach(function(st){ g.addColorStop(Math.max(0, Math.min(1, (st[0]-stops[0][0])/span)), st[1]); });
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  var fadeSky=Math.max(0.18, 1-dayF*0.75);
+  /* Milky Way: dust first, then the glowing spine over it */
+  var di, dp2, da;
+  for(di=0; di<mwDust.length; di++){
+    dp2=mwDust[di]; if(dp2.alt<0) continue;
+    var prd=project(dp2.alt, dp2.az, basis); if(!prd) continue;
+    da=dp2.a * fadeSky * Math.min(1, (dp2.alt+2)/9) * 0.5;
+    if(da<0.02) continue;
+    ctx.beginPath(); ctx.arc(prd[0], prd[1], Math.max(0.8, W/620), 0, 6.2832);
+    ctx.fillStyle='rgba(205,218,245,'+da.toFixed(3)+')'; ctx.fill();
+  }
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  /* one continuous path per run and pass: per-segment strokes bead where the
+     round caps overlap, a single joined path keeps the glow even */
+  for(var pass=0; pass<3; pass++){
+    var lw=[W/13, W/26, W/60][pass], la=[0.05, 0.09, 0.16][pass];
+    var runW=[], runMinAlt=99, runWSum=0, inRun=false;
+    function flushRun(){
+      if(runW.length>=2){
+        var runA=la * (runWSum/runW.length) * fadeSky * Math.min(1, (runMinAlt+3)/10);
+        if(runA>=0.008){
+          ctx.beginPath();
+          ctx.moveTo(runW[0][0], runW[0][1]);
+          for(var ri=1; ri<runW.length; ri++) ctx.lineTo(runW[ri][0], runW[ri][1]);
+          ctx.strokeStyle='rgba(196,210,240,'+runA.toFixed(3)+')'; ctx.lineWidth=lw; ctx.stroke();
+        }
+      }
+      inRun=false; runW=[]; runMinAlt=99; runWSum=0;
+    }
+    for(di=0; di<mwSpine.length; di++){
+      var m1=mwSpine[di];
+      var q1=(m1.alt>=-2)? project(m1.alt, m1.az, basis) : null;
+      if(!q1){ flushRun(); continue; }
+      if(inRun && runW.length){
+        var lp=runW[runW.length-1];
+        if(Math.abs(q1[0]-lp[0])>W*0.75 || Math.abs(q1[1]-lp[1])>H*0.75) flushRun(); /* wrap seam */
+      }
+      runW.push([q1[0], q1[1]]);
+      runWSum+=m1.w;
+      if(m1.alt<runMinAlt) runMinAlt=m1.alt;
+      inRun=true;
+    }
+    flushRun();
+  }
+  /* horizon glow: two soft bands hugging the horizon line */
+  function horizonBand(altBot, altTop, col, alpha){
+    ctx.beginPath();
+    var started=false, i;
+    var topPts=[], botPts=[];
+    for(i=0; i<=360; i+=3){
+      var pt=project(altTop, i, basis), pb=project(altBot, i, basis);
+      if(pt && pb){ topPts.push(pt); botPts.push(pb); }
+    }
+    if(topPts.length<3) return;
+    ctx.moveTo(topPts[0][0], topPts[0][1]);
+    for(i=1;i<topPts.length;i++) ctx.lineTo(topPts[i][0], topPts[i][1]);
+    for(i=botPts.length-1;i>=0;i--) ctx.lineTo(botPts[i][0], botPts[i][1]);
+    ctx.closePath();
+    ctx.fillStyle='rgba('+col+','+(alpha*(1-dayF*0.45)).toFixed(3)+')'; ctx.fill();
+    void started;
+  }
+  horizonBand(8, 24, '110,150,215', 0.10);
+  horizonBand(0, 8, '130,170,225', 0.13);
   /* horizon fill (ground) */
   var horizonPts=[];
-  for(var az=0; az<=360; az+=2){ var hp=project(0, az, basis); if(hp) horizonPts.push(hp); }
+  for(var az2=0; az2<=360; az2+=2){ var hp=project(0, az2, basis); if(hp) horizonPts.push(hp); }
   if(horizonPts.length>2){
     ctx.beginPath();
     ctx.moveTo(horizonPts[0][0], horizonPts[0][1]);
     for(var i=1;i<horizonPts.length;i++) ctx.lineTo(horizonPts[i][0], horizonPts[i][1]);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-    ctx.fillStyle='rgba(6,5,10,0.88)'; ctx.fill();
+    ctx.fillStyle='rgba(4,4,9,0.94)'; ctx.fill();
     ctx.beginPath();
     ctx.moveTo(horizonPts[0][0], horizonPts[0][1]);
     for(var j=1;j<horizonPts.length;j++) ctx.lineTo(horizonPts[j][0], horizonPts[j][1]);
-    ctx.strokeStyle='rgba(127,212,255,0.5)'; ctx.lineWidth=Math.max(1, W/500); ctx.stroke();
+    ctx.strokeStyle='rgba(127,212,255,0.4)'; ctx.lineWidth=Math.max(1, W/500); ctx.stroke();
+  }
+  /* ground skyline silhouette along the horizon */
+  var silPts=[];
+  for(var az3=0; az3<=360; az3+=2){ var sp=project(silh(az3), az3, basis); if(sp) silPts.push(sp); }
+  if(silPts.length>2){
+    ctx.beginPath();
+    ctx.moveTo(silPts[0][0], silPts[0][1]);
+    for(var k2=1;k2<silPts.length;k2++) ctx.lineTo(silPts[k2][0], silPts[k2][1]);
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+    ctx.fillStyle='rgba(3,3,8,0.98)'; ctx.fill();
   }
   hitTargets=[];
   var fade=Math.max(0.18, 1-dayF*0.75);
@@ -276,11 +434,17 @@ function drawSky(){
   /* stars */
   var i2, s2;
   for(i2=0;i2<SKY.stars.length;i2++){
-    var alt=starPos[i2*2]; if(alt<-1.5) continue;
+    var alt=starPos[i2*2]; if(alt<-0.5) continue; /* below the skyline is ground, not sky */
     var pr=project(alt, starPos[i2*2+1], basis); if(!pr) continue;
     s2=SKY.stars[i2];
     var rad=Math.max(0.5, (3.1-0.5*s2[3]))*(W/700+0.55);
     var a=Math.max(0.06, Math.min(1, (1.15-0.16*s2[3]))) * fade * Math.min(1, (alt+3)/6);
+    if(s2[3]<1.8){ /* bright stars get a soft glow halo, like the eye sees */
+      var gs=rad*7;
+      ctx.globalAlpha=Math.min(0.85, a*1.15);
+      ctx.drawImage(starGlowSprite, pr[0]-gs/2, pr[1]-gs/2, gs, gs);
+      ctx.globalAlpha=1;
+    }
     ctx.beginPath(); ctx.arc(pr[0], pr[1], rad, 0, 6.2832);
     ctx.fillStyle='rgba(235,240,255,'+a.toFixed(3)+')'; ctx.fill();
   }
@@ -292,13 +456,33 @@ function drawSky(){
     ctx.strokeStyle=strong? 'rgba(232,179,75,0.55)' : 'rgba(232,179,75,0.13)';
     ctx.lineWidth=Math.max(1, W/640);
     lines.forEach(function(seg){
-      ctx.beginPath(); var started=false;
+      ctx.beginPath(); var started=false, prevAlt=99, prevAz=0, prevPr=null;
+      function crossPt(alt1, az1, alt2, az2){
+        /* point where the segment crosses alt=-0.5 (the skyline cut) */
+        var f=(alt1+0.5)/Math.max(0.0001, alt1-alt2);
+        var dAz=((az2-az1+540)%360)-180;
+        return project(alt1+(alt2-alt1)*f, az1+dAz*f, basis);
+      }
       seg.forEach(function(p){
         var pp=A.precess(mod360(p[0])/15, p[1], now);
         var aa=A.altAz(pp.ra, pp.dec, now, OBS.lat, OBS.lon);
         var pr=project(aa.alt, aa.az, basis);
-        if(!pr){ started=false; return; }
-        if(!started){ ctx.moveTo(pr[0], pr[1]); started=true; } else ctx.lineTo(pr[0], pr[1]);
+        if(!pr){ started=false; prevAlt=aa.alt; prevAz=aa.az; prevPr=null; return; }
+        /* figure lines stop at the skyline instead of crossing the ground */
+        if(aa.alt<-0.5 && prevAlt<-0.5){ started=false; }
+        else if(aa.alt<-0.5 && started && prevPr){
+          var cp=crossPt(prevAlt, prevAz, aa.alt, aa.az);
+          if(cp) ctx.lineTo(cp[0], cp[1]);
+          started=false;
+        }
+        else if(aa.alt>=-0.5 && prevAlt<-0.5 && prevPr){
+          var cp2=crossPt(prevAlt, prevAz, aa.alt, aa.az);
+          if(cp2){ ctx.moveTo(cp2[0], cp2[1]); ctx.lineTo(pr[0], pr[1]); started=true; }
+          else { ctx.moveTo(pr[0], pr[1]); started=true; }
+        }
+        else if(!started){ ctx.moveTo(pr[0], pr[1]); started=true; }
+        else ctx.lineTo(pr[0], pr[1]);
+        prevAlt=aa.alt; prevAz=aa.az; prevPr=pr;
       });
       ctx.stroke();
     });
@@ -373,7 +557,7 @@ function drawSky(){
   /* cardinal points */
   ctx.font='700 '+fCard+'px sans-serif'; ctx.textAlign='center';
   [['dirN',0],['dirE',90],['dirS',180],['dirW',270]].forEach(function(cd){
-    var pr=project(0, cd[1], basis); if(!pr) return;
+    var pr=project(7.5, cd[1], basis); if(!pr) return; /* floats above the skyline */
     ctx.fillStyle='rgba(127,212,255,0.95)';
     ctx.fillText(t(cd[0]), pr[0], Math.min(pr[1]-8, H-10));
   });
