@@ -218,6 +218,22 @@ function relatedEntries(e){
   });
   return out.slice(0, 24);
 }
+
+/* flipside (flipside-lens-2026-12-23): two-faces note for ambivalent words.
+   Data: window.__FLIPVOCAB__ (flipside-vocab.js). Both faces always in the
+   DOM and readable; tap swaps emphasis only. */
+function flipVocabHtml(vid){
+  var F = window.__FLIPVOCAB__; if (!F) return '';
+  var e = F[vid]; if (!e) return '';
+  function tx(o){ return o ? esc(o[dispLang()] || o.ja || '') : ''; }
+  var h = '<div class="d-sec">' + T('flipHead') + '</div>' +
+    '<div class="flip-card" data-flip role="button" tabindex="0" aria-label="' + T('flipHead') + '">' +
+    '<p class="flip-face"><span class="flip-tag">' + T('flipFace') + '</span>' + tx(e.f) + '</p>' +
+    '<p class="flip-back"><span class="flip-tag">' + T('flipBack') + '</span>' + tx(e.b) + '</p>' +
+    (e.h ? '<p class="flip-hinge"><span class="flip-tag">' + T('flipHinge') + '</span>' + tx(e.h) + '</p>' : '') +
+    '</div>';
+  return h;
+}
 function openDetail(vid, push){
   var e = byVid[vid]; if (!e) return;
   if (push !== false) hist.push(vid);
@@ -241,6 +257,7 @@ function openDetail(vid, push){
     '<table class="langtab">' + rows + '</table>' +
     ((e.a && e.a.length) ? '<div class="d-sec">' + T('aliases') + '</div><div class="aliasrow">' +
       e.a.map(function(a){ return '<span class="aliaschip">' + esc(a) + '</span>'; }).join('') + '</div>' : '') +
+    flipVocabHtml(e.vid) +
     '<div class="d-sec">' + T('source') + '</div>' +
     '<div class="srcbox"><span class="sb-t"><b>' + esc(window.VOCAB_ROOM_NAMES[e.r] || e.r) + '</b> · ' + T('sourceId') + ': ' + esc(e.sid) + '</span>' +
       '<a class="srclink" href="' + esc(window.VOCAB_ROOM_URLS[e.r] || '../') + '">' + T('openRoom') + '</a></div>' +
@@ -267,6 +284,8 @@ document.addEventListener('click', function(ev){
   if (kn){ var ke = byVid[kn.getAttribute('data-known')]; if (ke){ toggleKnown(ke); if (hist.length) openDetail(hist[hist.length - 1], false); } return; }
 });
 document.addEventListener('click', function(ev){
+  var fc = ev.target.closest('[data-flip]');
+  if (fc){ fc.classList.toggle('flip-swapped'); return; }
   var t = ev.target.closest('[data-vid]');
   if (t){ if (suppressClick){ suppressClick = false; return; } openDetail(t.getAttribute('data-vid')); }
 });
