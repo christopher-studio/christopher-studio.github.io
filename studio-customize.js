@@ -359,6 +359,45 @@ document.addEventListener("pointermove", function(e){
   }, true);
 });
 
+/* while editing, a tap on empty space (the portal background, or a gap in the
+   card grid) finishes editing, exactly like the Done button. A drag or a
+   scroll never counts as a tap, and taps on a card / button / badge / the
+   edit bar / the settings never finish editing this way. */
+var blankTap=null, blankTapDoneAt=0;
+function isBlankArea(t){
+  if(!t||!t.closest) return false;
+  if(t.closest(".doors a.card")) return false;
+  if(t.closest(".scz-editbar")||t.closest(".scz-settings")) return false;
+  if(t.closest("a,button,input,select,textarea,label,summary,[role=\"button\"]")) return false;
+  return true;
+}
+document.addEventListener("pointerdown", function(e){
+  blankTap=null;
+  if(!editing||drag) return;
+  if(!isBlankArea(e.target)) return;
+  blankTap={ id:e.pointerId, x:e.clientX, y:e.clientY };
+}, true);
+document.addEventListener("pointermove", function(e){
+  if(blankTap&&e.pointerId===blankTap.id){
+    if(Math.abs(e.clientX-blankTap.x)>10||Math.abs(e.clientY-blankTap.y)>10) blankTap=null;
+  }
+}, {passive:true, capture:true});
+["pointerup","pointercancel"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if(!blankTap||e.pointerId!==blankTap.id) return;
+    var wasTap=(ev==="pointerup"&&editing&&!drag);
+    blankTap=null;
+    if(wasTap){ blankTapDoneAt=Date.now(); exitEdit(); }
+  }, true);
+});
+/* swallow the click that follows a blank-tap finish, so it cannot activate
+   anything the tap happened to land on */
+document.addEventListener("click", function(e){
+  if(blankTapDoneAt&&Date.now()-blankTapDoneAt<500&&isBlankArea(e.target)){
+    e.preventDefault(); e.stopPropagation();
+  }
+}, true);
+
 /* ---------------- settings section ---------------- */
 function el(tag, cls, text){ var n=document.createElement(tag);
   if(cls) n.className=cls; if(text!==undefined) n.textContent=text; return n; }
