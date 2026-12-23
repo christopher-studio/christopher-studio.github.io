@@ -67,6 +67,15 @@
    This file is idempotent and safe to load on any page:
    with the mode OFF (the default) it installs no listeners
    and changes nothing.
+
+   2026-12-23 real-device fix: on iOS/WebKit the native text
+   selection could win the long-press (selection handles
+   appeared, no language switch). Defence is now layered:
+   (1) studio-dual.css pre-arms user-select:none +
+   touch-callout:none on text elements while the mode is ON,
+   before any touch; (2) a live press marks the target's
+   whole ancestor chain .scz-dual-press; (3) selectstart is
+   preventDefault()ed while a press is live.
    ============================================================ */
 (function(){
 "use strict";
@@ -150,8 +159,12 @@ function restorePress(){
   }
   if (press.block){
     press.block.classList.remove("scz-dual-show");
+    press.block.classList.remove("scz-dual-press");
     press.block.removeAttribute("lang");
   }
+  if (press.chain) press.chain.forEach(function(n){
+    if (n && n.classList) n.classList.remove("scz-dual-press");
+  });
   if (press.pressedEl) press.pressedEl.classList.remove("scz-dual-press");
   press = null;
 }
@@ -346,10 +359,23 @@ function onDown(e){
   if (excluded(e.target)) return;
   var el = e.target;
   press = { id: e.pointerId, x: e.clientX, y: e.clientY,
-            pressedEl: el, block: null, swapped: false, restore: null, timer: null };
-  /* suppress the iOS callout / selection for this press from the
-     start: mark the pressed element itself (cheap, always safe) */
-  if (el && el.classList) el.classList.add("scz-dual-press");
+            pressedEl: el, block: null, swapped: false, restore: null,
+            timer: null, chain: [] };
+  /* suppress the iOS callout / selection for this press from
+     the start: mark the pressed element AND its ancestor
+     chain. WebKit may consult any element above the touched
+     text when it decides selectability, so every link of the
+     chain carries the suppression for the duration of the
+     press. (The mode-on CSS pre-arm in studio-dual.css is the
+     primary defence; this chain covers elements outside its
+     selector list. Added 2026-12-23 for the real-device
+     defect where the native selection won the long-press.) */
+  var cn = el;
+  while (cn && cn !== document.body && press.chain.length < 12){
+    if (cn.classList) cn.classList.add("scz-dual-press");
+    press.chain.push(cn);
+    cn = cn.parentElement;
+  }
   press.timer = setTimeout(function(){
     if (!press) return;
     press.timer = null;
@@ -359,6 +385,7 @@ function onDown(e){
     try{ ok = trySwap(el, ctx); }catch(err){ ok = false; }
     if (ok && press){
       press.swapped = true;
+      press.block.classList.add("scz-dual-press");
       press.block.classList.add("scz-dual-show");
       press.block.setAttribute("lang", ctx.learn);
       try{ if (navigator.vibrate) navigator.vibrate(8); }catch(err){}
@@ -398,6 +425,14 @@ document.addEventListener("click", function(e){
 document.addEventListener("contextmenu", function(e){
   /* a long-press on Android/Chrome raises a context menu; while
      a dual press is live (pending or swapped) it belongs to us */
+  if (press) { e.preventDefault(); }
+}, true);
+document.addEventListener("selectstart", function(e){
+  /* JS backstop for the same defect: while a dual press is live
+     (pending or swapped), a native text selection must never
+     begin. The CSS pre-arm stops the gesture recognisers; this
+     stops selection that starts from the DOM side. Outside a
+     live press this listener does nothing. */
   if (press) { e.preventDefault(); }
 }, true);
 
