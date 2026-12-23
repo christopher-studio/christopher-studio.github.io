@@ -80,11 +80,20 @@ function applyStatic(){
 function dotsHTML(e){
   return '<span class="dots" aria-hidden="true">' + LANGS.map(function(L){ return '<i class="' + (e.n[L] ? 'f' : '') + '"></i>'; }).join('') + '</span>';
 }
+/* second line on every tile: the word in the learn language, always shown.
+   No fallback: a language the source never recorded is shown honestly as not recorded.
+   Hidden only when the displayed main language already is the learn language. */
+function learnLineHTML(e){
+  if (dispLang() === learn) return '';
+  var v = e.n[learn];
+  if (v) return '<span class="tl2">' + esc(v) + '</span>';
+  return '<span class="tl2 miss">— ' + esc(T('notRecorded')) + ' · ' + esc(window.VOCAB_LANG_NAMES[learn]) + '</span>';
+}
 function tileHTML(e){
   var w = nameFor(e, dispLang()), g = GN[e.g];
   return '<button class="tile" data-vid="' + e.vid + '" style="--gc:' + g.c + '">' +
     (w.l !== dispLang() ? '<span class="tlang">' + w.l.toUpperCase() + '</span>' : '') +
-    '<span class="tw">' + esc(w.t) + '</span>' + dotsHTML(e) +
+    '<span class="tw">' + esc(w.t) + '</span>' + learnLineHTML(e) + dotsHTML(e) +
     '<span class="ts">' + esc(g.n[lang] || g.n.en) + (e.s ? ' · ' + esc(e.s) : '') + '</span></button>';
 }
 function renderWallInto(el, list, shown){
@@ -271,7 +280,8 @@ $('langSel').addEventListener('change', function(ev){
   buildDeck(); if (!$('modalWrap').hidden && hist.length) openDetail(hist[hist.length - 1], false);
 });
 $('learnSel').addEventListener('change', function(ev){
-  learn = ev.target.value; localStorage.setItem('vocab-learn', learn); paintCard();
+  learn = ev.target.value; localStorage.setItem('vocab-learn', learn);
+  repaintOpenWalls(); paintCard();
 });
 
 /* ---------- long-press dual language (studio-dual pattern, standalone) ---------- */
