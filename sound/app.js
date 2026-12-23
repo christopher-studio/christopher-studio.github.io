@@ -385,10 +385,25 @@ function openSong(id) {
   sheet.querySelectorAll("[data-jid]").forEach(b => b.addEventListener("click", () => openJacket(+b.dataset.jid)));
 }
 const VIEWS = { wall: renderWall, river: renderRiver, singers: renderSingers, songs: renderSongs, lineage: renderLineage, ranges: renderRanges, jackets: renderJackets, lenses: renderLenses };
+/* stat chips act as tabs: tap a total to jump to the view that holds it.
+   Delegated (the chips are re-rendered with #stats on every render). */
+function statChipGo(st) {
+  const b = document.querySelector(`.tab[data-tab="${st.dataset.go}"]`);
+  if (b) b.click();
+}
+document.addEventListener("click", e => {
+  const st = e.target.closest && e.target.closest("#stats .stat[data-go]");
+  if (st) statChipGo(st);
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const st = e.target.closest && e.target.closest("#stats .stat[data-go]");
+  if (st) { e.preventDefault(); statChipGo(st); }
+});
 function render() {
   $("#stats").innerHTML =
-    `<span class="stat"><b>${D.singers.length}</b> ${esc(t("singersUnit"))}</span><span class="stat"><b>${D.jackets.length}</b> ${esc(t("jacketsUnit"))}</span>` +
-    `<span class="stat"><b>${D.lineage.length}</b> ${esc(t("arrowsUnit"))}</span><span class="stat"><b>${Object.keys(D.ranges).length}</b> ${esc(t("rangesUnit"))}</span>`;
+    `<span class="stat" data-go="singers" role="button" tabindex="0"><b>${D.singers.length}</b> ${esc(t("singersUnit"))}</span><span class="stat" data-go="jackets" role="button" tabindex="0"><b>${D.jackets.length}</b> ${esc(t("jacketsUnit"))}</span>` +
+    `<span class="stat" data-go="lineage" role="button" tabindex="0"><b>${D.lineage.length}</b> ${esc(t("arrowsUnit"))}</span><span class="stat" data-go="ranges" role="button" tabindex="0"><b>${Object.keys(D.ranges).length}</b> ${esc(t("rangesUnit"))}</span>`;
   $("#tabs").innerHTML = Object.keys(VIEWS).map(k =>
     `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === curTab}">${esc(t("t_" + k))}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { curTab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); }));
