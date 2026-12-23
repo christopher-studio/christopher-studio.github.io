@@ -203,6 +203,15 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 /* the intro block now lives under the desk — the first view
    belongs to the two destination tiles */
 .intro{position:relative;margin-top:clamp(22px,3.6vh,36px)}
+/* the Control Room block now closes the page (moved to the very bottom,
+   after the footer — Ryuichi, 2026-12-23): outside <main class="stage">
+   it keeps the stage's measure — same max width, side padding, centred —
+   so its presentation is unchanged, plus air below it at the page foot. */
+body>.intro{
+  width:min(1240px,100%);margin-left:auto;margin-right:auto;
+  padding-left:clamp(20px,4.5vw,54px);padding-right:clamp(20px,4.5vw,54px);
+  padding-bottom:clamp(30px,5vh,54px);
+}
 .intro .badge{top:0;right:0}
 
 /* rotating badge — now a still glass lens seal (rotation retired
@@ -2919,6 +2928,87 @@ body.sq .tile-sub{height:32px}
     </div>
   </div>
 
+</main>
+
+
+<!-- ============ TODAY'S DIGEST (2026-12-08) ============
+     The day's sign / knowledge / pour / paper / photograph, plus
+     the line a visitor left behind (moved in from its standalone
+     section, 2026-12-19), in one place. Per Ryuichi (2026-12-19
+     22:02) the digest cards carry NO report / request chips.
+     Picks are a deterministic function of the date — see the
+     seed note in the portal daily-picks script below. -->
+<section class="today rv" style="--d:.6s" aria-label="Today's digest">
+  <span class="xs-kick" data-i18n="todayKick">TODAY AT THE STUDIO</span>
+  <h2 class="xs-title" data-i18n="todayTitle" data-i18n-full>Today's digest</h2>
+  <p id="tdLine"></p>
+  <div class="td-grid">
+    <a class="td-card" href="signs/">
+      <span class="td-lab" data-i18n="todaySign" data-i18n-full>TODAY'S SIGN</span>
+      <span class="td-signfig" id="tdSignFig" aria-hidden="true"></span>
+      <span class="td-t" id="tdSignT">—</span>
+      <span class="td-s" id="tdSignS"></span>
+    </a>
+    <a class="td-card" href="cocktails/">
+      <span class="td-lab" data-i18n="todayDrink" data-i18n-full>TODAY'S POUR</span>
+      <span class="td-t" id="tdDrinkT">—</span>
+      <span class="td-s" id="tdDrinkS"></span>
+    </a>
+    <a class="td-card" id="tdPaperCard" href="papers/">
+      <span class="td-lab" data-i18n="todayPaper" data-i18n-full>TODAY'S PAPER</span>
+      <span class="td-t" id="tdPaperT">—</span>
+      <span class="td-s" id="tdPaperS"></span>
+    </a>
+    <a class="td-card" href="brain/" id="tdKnowCard">
+      <span class="td-lab" data-i18n="todayKnow" data-i18n-full>TODAY'S KNOWLEDGE</span>
+      <span class="td-t" id="tdKnowT">—</span>
+      <span class="td-s" id="tdKnowS"></span>
+    </a>
+    <a class="td-card td-wide td-photo-card" href="photo-wall/" id="tdPhotoCard">
+      <span class="td-photo"><img id="tdPhotoImg" alt="" loading="lazy" decoding="async"></span>
+      <span class="td-photo-txt">
+        <span class="td-lab" data-i18n="todayPhoto" data-i18n-full>TODAY'S PHOTO</span>
+        <span class="td-t" id="tdPhotoT">—</span>
+        <span class="td-s" id="tdPhotoQ"></span>
+      </span>
+    </a>
+    <div class="td-card td-wide lp-card" id="lpSection" hidden>
+      <span class="td-lab" id="lpLab"></span>
+      <span class="lp-line" id="lpTodayLine"></span>
+      <span class="lp-src"><span id="lpTodayTitle"></span> &middot; <span class="lp-from" id="lpTodayFrom"></span> &middot; <span id="lpTodayDate"></span></span>
+      <p class="lp-note" id="lpIntro"></p>
+      <div class="lp-bar">
+        <button type="button" class="lp-btn" id="lpToggle" aria-expanded="false"></button>
+        <button type="button" class="lp-btn" id="lpLeave"></button>
+        <span class="lp-count" id="lpCount"></span>
+      </div>
+      <div class="lp-list" id="lpList"><div class="lp-list-in" id="lpListIn"></div></div>
+      <p class="lp-note" id="lpNote"></p>
+    </div>
+  </div>
+</section>
+
+
+<footer class="rv" style="--d:.68s"><!-- X-2 footer elevation (footer.design grammar) for STUDIO.
+     INSERT: immediately BEFORE the room's existing <footer> content (or as the
+     first child of the existing <footer>). Do not remove or move the existing
+     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">STUDIO</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain-globe/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+</div>
+<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--edge);color:var(--bone)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--bone)}</style>
+
+  <span>© <span id="yr">2026</span> CHRISTOPHER STUDIO — RECORDED ON THE WEB</span>
+  <span class="f-pill" id="footPill"><span class="f-dot" aria-hidden="true"></span>CHRISTOPHER-STUDIO.GITHUB.IO</span>
+</footer>
+
+<!-- ============ CONTROL ROOM (moved to the foot of the page, 2026-12-23) ============
+     The Control Room block (Christopher wordmark + lede) used to sit
+     inside <main class="stage"> under the desk. Per Ryuichi it now
+     closes the portal: it is the last content of the page, after the
+     footer. Its bytes are unchanged; the body>.intro rule in the
+     stylesheet hands it the stage's measure so it renders as before. -->
   <div class="intro">
   <div class="badge rv" style="--d:.47s" aria-hidden="true">
     <div class="badge-glass" id="badgeGlass"></div>
@@ -3025,80 +3115,6 @@ body.sq .tile-sub{height:32px}
     <span class="jp" lang="ja">ゲームの惑星、知識の棚、写真の壁、クラシックカクテルのバックバー、手話、薬のガイド、世界の論文をやさしい言葉で読み解く部屋、映画図鑑、タバコ図鑑、そして無料の領収書 — 部屋は今も増え続けています。どれか一つを選んでください。</span>
   </p>
   </div>
-</main>
-
-
-<!-- ============ TODAY'S DIGEST (2026-12-08) ============
-     The day's sign / knowledge / pour / paper / photograph, plus
-     the line a visitor left behind (moved in from its standalone
-     section, 2026-12-19), in one place. Per Ryuichi (2026-12-19
-     22:02) the digest cards carry NO report / request chips.
-     Picks are a deterministic function of the date — see the
-     seed note in the portal daily-picks script below. -->
-<section class="today rv" style="--d:.6s" aria-label="Today's digest">
-  <span class="xs-kick" data-i18n="todayKick">TODAY AT THE STUDIO</span>
-  <h2 class="xs-title" data-i18n="todayTitle" data-i18n-full>Today's digest</h2>
-  <p id="tdLine"></p>
-  <div class="td-grid">
-    <a class="td-card" href="signs/">
-      <span class="td-lab" data-i18n="todaySign" data-i18n-full>TODAY'S SIGN</span>
-      <span class="td-signfig" id="tdSignFig" aria-hidden="true"></span>
-      <span class="td-t" id="tdSignT">—</span>
-      <span class="td-s" id="tdSignS"></span>
-    </a>
-    <a class="td-card" href="cocktails/">
-      <span class="td-lab" data-i18n="todayDrink" data-i18n-full>TODAY'S POUR</span>
-      <span class="td-t" id="tdDrinkT">—</span>
-      <span class="td-s" id="tdDrinkS"></span>
-    </a>
-    <a class="td-card" id="tdPaperCard" href="papers/">
-      <span class="td-lab" data-i18n="todayPaper" data-i18n-full>TODAY'S PAPER</span>
-      <span class="td-t" id="tdPaperT">—</span>
-      <span class="td-s" id="tdPaperS"></span>
-    </a>
-    <a class="td-card" href="brain/" id="tdKnowCard">
-      <span class="td-lab" data-i18n="todayKnow" data-i18n-full>TODAY'S KNOWLEDGE</span>
-      <span class="td-t" id="tdKnowT">—</span>
-      <span class="td-s" id="tdKnowS"></span>
-    </a>
-    <a class="td-card td-wide td-photo-card" href="photo-wall/" id="tdPhotoCard">
-      <span class="td-photo"><img id="tdPhotoImg" alt="" loading="lazy" decoding="async"></span>
-      <span class="td-photo-txt">
-        <span class="td-lab" data-i18n="todayPhoto" data-i18n-full>TODAY'S PHOTO</span>
-        <span class="td-t" id="tdPhotoT">—</span>
-        <span class="td-s" id="tdPhotoQ"></span>
-      </span>
-    </a>
-    <div class="td-card td-wide lp-card" id="lpSection" hidden>
-      <span class="td-lab" id="lpLab"></span>
-      <span class="lp-line" id="lpTodayLine"></span>
-      <span class="lp-src"><span id="lpTodayTitle"></span> &middot; <span class="lp-from" id="lpTodayFrom"></span> &middot; <span id="lpTodayDate"></span></span>
-      <p class="lp-note" id="lpIntro"></p>
-      <div class="lp-bar">
-        <button type="button" class="lp-btn" id="lpToggle" aria-expanded="false"></button>
-        <button type="button" class="lp-btn" id="lpLeave"></button>
-        <span class="lp-count" id="lpCount"></span>
-      </div>
-      <div class="lp-list" id="lpList"><div class="lp-list-in" id="lpListIn"></div></div>
-      <p class="lp-note" id="lpNote"></p>
-    </div>
-  </div>
-</section>
-
-
-<footer class="rv" style="--d:.68s"><!-- X-2 footer elevation (footer.design grammar) for STUDIO.
-     INSERT: immediately BEFORE the room's existing <footer> content (or as the
-     first child of the existing <footer>). Do not remove or move the existing
-     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
-<div class="studio-foot" aria-label="footer signature">
-  <div class="sf-sig">STUDIO</div>
-  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain-globe/">BRAIN</a><a href="../signs/">HANDS</a></nav>
-</div>
-<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--edge);color:var(--bone)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--bone)}</style>
-
-  <span>© <span id="yr">2026</span> CHRISTOPHER STUDIO — RECORDED ON THE WEB</span>
-  <span class="f-pill" id="footPill"><span class="f-dot" aria-hidden="true"></span>CHRISTOPHER-STUDIO.GITHUB.IO</span>
-</footer>
 
 <div id="moodTint" aria-hidden="true"></div>
 <script>
