@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>宇宙図鑑 COSMOS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='13' fill='%23e8b34b'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='9' fill='none' stroke='%237fd4ff' stroke-width='4' transform='rotate(-18 32 32)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="studio-pill" href="../index.html" aria-label="STUDIO">STUDIO</a>
+<div class="lang-wrap">
+  <select id="langSel" aria-label="Language"></select>
+</div>
+
+<header class="masthead">
+  <h1 class="wordmark" aria-label="COSMOS">
+    <span class="wm-c">C</span><span class="wm-o" aria-hidden="true"><svg viewBox="0 0 100 100" class="planet-o"><circle cx="50" cy="50" r="26" fill="#e8b34b"/><ellipse cx="50" cy="50" rx="46" ry="16" fill="none" stroke="#7fd4ff" stroke-width="7" transform="rotate(-18 50 50)"/></svg></span><span class="wm-s">SMOS</span>
+  </h1>
+  <p class="app-sub" data-i18n="appSub"></p>
+</header>
+
+<main>
+  <section class="sky-section" aria-label="Tonight">
+    <div class="sky-head">
+      <h2 data-i18n="tonightSky"></h2>
+      <span id="skyClock" class="sky-clock"></span>
+    </div>
+    <div id="skyWrap" class="sky-wrap">
+      <canvas id="skyCanvas"></canvas>
+      <div id="skyFallback" class="sky-fallback" hidden></div>
+      <div class="sky-hud">
+        <button id="holdBtn" class="hud-btn" data-i18n="holdUp"></button>
+        <span id="locNote" class="loc-note"></span>
+      </div>
+      <p id="skyMsg" class="sky-msg" hidden></p>
+      <p class="drag-hint" data-i18n="dragHint"></p>
+    </div>
+  </section>
+
+  <nav class="shelf-tabs" role="tablist">
+    <button class="shelf-tab active" data-shelf="const" role="tab" data-i18n="shelfConst"></button>
+    <button class="shelf-tab" data-shelf="bodies" role="tab" data-i18n="shelfBodies"></button>
+    <button class="shelf-tab" data-shelf="sats" role="tab" data-i18n="shelfSats"></button>
+  </nav>
+
+  <div class="controls">
+    <input id="searchBox" type="search" data-i18n-ph="searchPh" autocomplete="off">
+    <button id="visFilter" class="vis-filter" aria-pressed="false" data-i18n="visibleNow"></button>
+  </div>
+
+  <section id="wall" class="wall" aria-live="polite"></section>
+  <p id="noResults" class="no-results" data-i18n="noResults" hidden></p>
+
+  <footer class="foot">
+    <h3 data-i18n="credits"></h3>
+    <p data-i18n="creditsBody"></p>
+    <p class="foot-links"><a href="https://christopher-studio.github.io/" data-i18n="appTitle"></a> · <span data-i18n="reportLink"></span></p>
+  </footer>
+</main>
+
+<div id="detailOverlay" class="overlay" hidden>
+  <div class="overlay-bar">
+    <button id="detailBack" class="bar-btn" hidden><span aria-hidden="true">←</span> <span data-i18n="back"></span></button>
+    <span class="overlay-title" id="overlayTitle"></span>
+    <button id="detailClose" class="bar-btn"><span data-i18n="close"></span> <span aria-hidden="true">✕</span></button>
+  </div>
+  <div id="detailBody" class="overlay-body"></div>
+</div>
+
+<div id="viewerOverlay" class="overlay viewer-overlay" hidden>
+  <div class="overlay-bar">
+    <button id="viewerBack" class="bar-btn"><span aria-hidden="true">←</span> <span data-i18n="back"></span></button>
+    <span class="overlay-title" id="viewerTitle"></span>
+    <button id="viewerClose" class="bar-btn"><span data-i18n="close"></span> <span aria-hidden="true">✕</span></button>
+  </div>
+  <div id="viewerStage" class="viewer-stage">
+    <canvas id="viewerCanvas"></canvas>
+    <p id="viewerLoading" class="viewer-loading" data-i18n="loading"></p>
+    <p id="viewerNote" class="viewer-note"></p>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="data-sky.js"></script>
+<script src="content-data.js"></script>
+<script src="const-content.js"></script>
+<script src="astro.js"></script>
+<script src="tle-fallback.js"></script>
+<script src="satellite.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
