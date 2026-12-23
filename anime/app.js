@@ -86,6 +86,8 @@ const I18N = {
   rAltSetting: { ja: "別世界版", en: "Alternative Setting", ko: "별도 세계관", es: "Escenario alternativo", fr: "Univers alternatif", zh: "平行世界版", zht: "平行世界版", pt: "Universo alternativo", de: "Alternative Welt", it: "Ambientazione alternativa" },
   rAdaptation: { ja: "映像化", en: "Adaptation", ko: "영상화", es: "Adaptación", fr: "Adaptation", zh: "改编", zht: "改編", pt: "Adaptação", de: "Adaption", it: "Adattamento" },
   rSeries: { ja: "シリーズ", en: "Series", ko: "시리즈", es: "Serie", fr: "Série", zh: "系列", zht: "系列", pt: "Série", de: "Reihe", it: "Serie" },
+  rSeason: { ja: "シーズン", en: "Season", ko: "시즌", es: "Temporada", fr: "Saison", zh: "季", zht: "季", pt: "Temporada", de: "Staffel", it: "Stagione" },
+  lBack: { ja: "戻る", en: "Back", ko: "뒤로", es: "Atrás", fr: "Retour", zh: "返回", zht: "返回", pt: "Voltar", de: "Zurück", it: "Indietro" },
 };
 /* Global-readability: credits written in Japanese script are shown in their
    verified international (romaji / official English) form for Latin-script
@@ -246,6 +248,7 @@ function renderStudios() {
 }
 function openStudio(id) {
   const s = SDBID[id]; if (!s) return;
+  mhistNote("studio", id);
   const title = LT(s.name);
   const sub = s.name.ja !== title ? s.name.ja : (s.name.en !== title ? s.name.en : "");
   $("#modal-body").innerHTML = `
@@ -280,7 +283,7 @@ function bindCards(root) { root.querySelectorAll(".wcard,.pcard").forEach(b => b
 function row(k, v) { return v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : ""; }
 /* Related works (2026-12-22): franchise relations from Kitsu media-relationships
    + TMDB collections, anchored on unique IDs (relations-data.js). */
-const ROLEKEY = { sequel: "rSequel", prequel: "rPrequel", side_story: "rSideStory", spinoff: "rSpinoff", parent_story: "rMainStory", full_story: "rMainStory", summary: "rSummary", alternative_version: "rAltVersion", alternative_setting: "rAltSetting", adaptation: "rAdaptation", series: "rSeries" };
+const ROLEKEY = { sequel: "rSequel", prequel: "rPrequel", side_story: "rSideStory", spinoff: "rSpinoff", parent_story: "rMainStory", full_story: "rMainStory", summary: "rSummary", alternative_version: "rAltVersion", alternative_setting: "rAltSetting", adaptation: "rAdaptation", series: "rSeries", season: "rSeason" };
 function relatedHtml(w){
   const rel = (window.ANIME_RELATIONS || {})[w.id] || [];
   if (!rel.length) return "";
@@ -294,8 +297,34 @@ document.addEventListener("click", e => {
   const b = e.target.closest(".rel-sec .st-work");
   if (b) openWork(b.dataset.rel);
 });
+/* In-modal back navigation (standing rule 2026-12-22): a page-local history
+   stack across work/song/studio details; the back button appears only when
+   the stack is non-empty; closing the modal clears it. Browser history is
+   not used. */
+let MHIST = [], MCUR = null, MBACK = false;
+function mhistNote(kind, id) {
+  if (MBACK) { MBACK = false; }
+  else if (MCUR && (MCUR.kind !== kind || MCUR.id !== id) && $("#modal").classList.contains("open")) MHIST.push(MCUR);
+  MCUR = { kind, id };
+  mhistSync();
+}
+function mhistSync() {
+  const b = $("#modal-back"); if (!b) return;
+  b.textContent = "← " + T("lBack");
+  b.setAttribute("aria-label", T("lBack"));
+  b.classList.toggle("show", MHIST.length > 0);
+}
+function mhistBack() {
+  const prev = MHIST.pop(); if (!prev) return;
+  MBACK = true;
+  if (prev.kind === "work") openWork(prev.id);
+  else if (prev.kind === "song") openSong(prev.id);
+  else openStudio(prev.id);
+  mhistSync();
+}
 function openWork(id) {
   const w = W.find(x => x.id === id); if (!w) return;
+  mhistNote("work", id);
   const _sh = $("#modal .sheet"); if (_sh) _sh.scrollTop = 0;
   const genres = (w.genres || []).map(g => (GENRES[g] && LT(GENRES[g])) || g).join(" / ");
   $("#modal-body").innerHTML = `
@@ -316,6 +345,7 @@ function openWork(id) {
 }
 function openSong(id) {
   const s = S.find(x => x.id === id); if (!s) return;
+  mhistNote("song", id);
   $("#modal-body").innerHTML = `
     <div class="m-flex"><img src="${esc(s.img)}" alt=""><div>
       <div class="mt">${esc(s.title)}</div>
@@ -330,8 +360,9 @@ function openSong(id) {
   showModal();
 }
 function showModal() { $("#modal").classList.add("open"); $("#modal").setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
-function hideModal() { $("#modal").classList.remove("open"); $("#modal").setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+function hideModal() { $("#modal").classList.remove("open"); $("#modal").setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; MHIST = []; MCUR = null; mhistSync(); }
 $("#modal-x").onclick = hideModal;
+$("#modal-back").onclick = mhistBack;
 $("#modal-scrim").onclick = hideModal;
 document.addEventListener("keydown", e => { if (e.key === "Escape") hideModal(); });
 

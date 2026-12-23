@@ -129,6 +129,8 @@ p.lede{color:var(--mut);font-size:14px;margin-bottom:16px;max-width:820px}
 #modal .scrim{position:absolute;inset:0;background:rgba(5,6,16,.72);backdrop-filter:blur(3px)}
 #modal .sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,94vw);max-height:88vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 #modal .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:var(--card2);border:1px solid var(--line);font-size:16px;line-height:1;z-index:2}
+#modal .backbtn{position:absolute;top:12px;right:56px;height:36px;padding:0 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;line-height:1;z-index:2;display:none;color:var(--tx)}
+#modal .backbtn.show{display:block}
 .m-flex{display:flex;gap:16px}
 .m-flex img{width:148px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;flex:0 0 auto;background:#22264a}
 @media(max-width:560px){.m-flex{flex-direction:column}.m-flex img{width:128px}}
@@ -244,6 +246,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--mut);fon
 <div id="modal" aria-hidden="true">
   <div class="scrim" id="modal-scrim"></div>
   <div class="sheet" role="dialog" aria-modal="true">
+    <button class="backbtn" id="modal-back" aria-label="back"></button>
     <button class="x" id="modal-x" aria-label="close">✕</button>
     <div id="modal-body"></div>
   </div>
