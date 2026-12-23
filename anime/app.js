@@ -64,6 +64,10 @@ const I18N = {
   skCommittee: { ja: "製作委員会", en: "Production committee", ko: "제작위원회", es: "Comité de producción", fr: "Comité de production", zh: "制作委员会", zht: "製作委員會", pt: "Comitê de produção", de: "Produktionskomitee", it: "Comitato di produzione" },
   skOther: { ja: "その他", en: "Other", ko: "기타", es: "Otros", fr: "Autres", zh: "其他", zht: "其他", pt: "Outros", de: "Sonstige", it: "Altro" },
   fAll: { ja: "すべて", en: "All", ko: "전체", es: "Todo", fr: "Tout", zh: "全部", zht: "全部", pt: "Tudo", de: "Alle", it: "Tutto" },
+  sortLabel: { ja: "並び順", en: "Sort", ko: "정렬", es: "Ordenar", fr: "Trier", zh: "排序", zht: "排序", pt: "Ordenar", de: "Sortieren", it: "Ordina" },
+  sortTrend: { ja: "話題順", en: "Trending", ko: "화제순", es: "Tendencias", fr: "Tendances", zh: "热门", zht: "熱門", pt: "Em alta", de: "Trend", it: "Di tendenza" },
+  sortYear: { ja: "年順", en: "By year", ko: "연도순", es: "Por año", fr: "Par année", zh: "按年份", zht: "按年份", pt: "Por ano", de: "Nach Jahr", it: "Per anno" },
+  sortName: { ja: "名前順", en: "By title", ko: "제목순", es: "Por título", fr: "Par titre", zh: "按标题", zht: "按標題", pt: "Por título", de: "Nach Titel", it: "Per titolo" },
   lYear: { ja: "年", en: "Year", ko: "연도", es: "Año", fr: "Année", zh: "年份", zht: "年份", pt: "Ano", de: "Jahr", it: "Anno" },
   lType: { ja: "種別", en: "Type", ko: "종류", es: "Tipo", fr: "Type", zh: "类型", zht: "類型", pt: "Tipo", de: "Typ", it: "Tipo" },
   tv: { ja: "TVアニメ", en: "TV anime", ko: "TV 애니메이션", es: "Anime de TV", fr: "Anime TV", zh: "电视动画", zht: "電視動畫", pt: "Anime de TV", de: "TV-Anime", it: "Anime TV" },
@@ -136,7 +140,7 @@ const workOverview = w => LT(w.overview);
 const workView = w => LT(w.view);
 
 const ERAS = ["1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"];
-let curTab = "today", workFilter = "all", songFilter = "all", studioFilter = "all", litNode = null;
+let curTab = "today", workFilter = "all", workSort = "trend", songFilter = "all", studioFilter = "all", litNode = null;
 
 function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return ((s % n) + n) % n; }
 
@@ -145,7 +149,7 @@ function render() {
   $("#lang-cur").textContent = LANG_NAMES[LANG];
   $("#sig").innerHTML = esc(T("sig")).replace("手から手へ", '<span class="hl">手から手へ</span>');
   if (LANG !== "ja") $("#sig").textContent = T("sig");
-  $("#sub").textContent = T("sub");
+  const subEl = $("#sub"); if (subEl) subEl.textContent = T("sub");
   $("#counts").textContent = T("counts").replace("{w}", W.length).replace("{s}", S.length);
   const tabs = [["today", "tabToday"], ["river", "tabRiver"], ["shelf", "tabShelf"], ["works", "tabWorks"], ["songs", "tabSongs"], ["lineage", "tabLineage"], ["studios", "tabStudios"], ["lenses", "tabLenses"]];
   $("#tabs").innerHTML = tabs.map(([k, lk]) => `<button data-tab="${k}" class="${curTab === k ? "on" : ""}">${esc(T(lk))}</button>`).join("");
@@ -321,13 +325,29 @@ function finishDev(era, instant) {
   } else renderShelf();
 }
 
+/* Works wall order (2026-12-23): default is "trending now" — TMDB popularity
+   (refreshed daily by card-daily-refresh) descending, same comparator as the
+   home poster wall. Year and title orders stay available as sort chips. */
 function renderWorks() {
   $("#works-h").textContent = T("worksH");
   $("#works-lede").textContent = T("worksLede");
   const eras = ["all", ...ERAS];
   $("#work-filters").innerHTML = eras.map(e => `<button data-f="${e}" class="${workFilter === e ? "on" : ""}">${e === "all" ? esc(T("fAll")) : e}</button>`).join("");
   document.querySelectorAll("#work-filters button").forEach(b => b.onclick = () => { workFilter = b.dataset.f; renderWorks(); });
-  const items = W.filter(w => workFilter === "all" || w.era === workFilter).sort((a, b) => a.year - b.year);
+  const sorts = [["trend", "sortTrend"], ["year", "sortYear"], ["name", "sortName"]];
+  $("#work-sorts").innerHTML = `<span class="sort-lab">${esc(T("sortLabel"))}</span>` + sorts.map(([k, lk]) => `<button data-s="${k}" class="${workSort === k ? "on" : ""}">${esc(T(lk))}</button>`).join("");
+  document.querySelectorAll("#work-sorts button").forEach(b => b.onclick = () => { workSort = b.dataset.s; renderWorks(); });
+  const num = id => { const n = parseInt(String(id).replace(/\D/g, ""), 10); return isNaN(n) ? 0 : n; };
+  const items = W.filter(w => workFilter === "all" || w.era === workFilter);
+  if (workSort === "trend") items.sort((a, b) => {
+    const pa = typeof a.popularity === "number" ? a.popularity : -1;
+    const pb = typeof b.popularity === "number" ? b.popularity : -1;
+    if (pb !== pa) return pb - pa;
+    if (b.year !== a.year) return b.year - a.year;
+    return num(a.id) - num(b.id);
+  });
+  else if (workSort === "name") items.sort((a, b) => workTitle(a).localeCompare(workTitle(b), LANG) || (a.year - b.year) || (num(a.id) - num(b.id)));
+  else items.sort((a, b) => (a.year - b.year) || (num(a.id) - num(b.id)));
   $("#wall").innerHTML = items.map(wcard).join("");
   bindCards($("#wall"));
 }
