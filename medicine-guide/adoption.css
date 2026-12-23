@@ -1,0 +1,84 @@
+/* ============================================================
+   MEDICINE adoption (Lane C, 2026-12-22) — ME-1/ME-2/ME-3
+   Sources:
+   - CountUp / Shift Card recipes: lane-c shared/recipes (recipes.css, recipes.js)
+   - Uiverse pure-CSS items: lane-c shared/uiverse/uiverse.css + CREDITS.md
+     uv-toggle by nikk7007 (MIT), uv-check by G4b413l (MIT)
+   Colours follow MEDICINE's existing accent (--accent #0b7285).
+   ============================================================ */
+:root{
+  --ad-spring:cubic-bezier(.3,1.45,.5,1);
+  --ad-ease:cubic-bezier(.22,.8,.3,1);
+  --uv-on:var(--accent);
+  --uv-off:#b9c8c4;
+  --uv-check:var(--accent);
+  --uv-check-box:#47635e;
+}
+
+/* --- ME-1: inventory stats strip (study tab / library entrance) --- */
+.ad-stats{
+  display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;
+}
+.ad-stat{
+  flex:1 1 0;min-width:70px;text-align:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:8px 4px 7px;
+}
+.ad-stat-num{
+  display:block;font-family:"Archivo","Zen Kaku Gothic New",sans-serif;
+  font-size:1.25rem;font-weight:800;color:var(--accent);line-height:1.2;
+}
+.ad-stat-lbl{display:block;font-size:.72rem;font-weight:700;color:var(--ink2)}
+
+/* --- ME-2: Shift Card treatment for study cards.
+   The study card's single existing fold (<details>) IS the shift:
+   its body (.ad-shift-detail) rises up when the card opens.
+   No second fold is added. --- */
+.ad-shift{position:relative;overflow:hidden}
+.study-card.ad-shift[open ] .ad-shift-detail{
+  animation:ad-shift-up .45s var(--ad-spring);
+}
+@keyframes ad-shift-up{
+  from{transform:translateY(16px);opacity:.35}
+  to{transform:translateY(0);opacity:1}
+}
+
+/* --- ME-3: uv-toggle (from Uiverse.io by nikk7007, MIT) --- */
+.uv-toggle{display:inline-block;line-height:0;flex:0 0 auto}
+.uv-toggle input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;
+  height:2rem;width:3.5rem;
+  background-color:#fff;
+  position:relative;border-radius:.2em;cursor:pointer;
+  margin:0;vertical-align:middle;
+}
+.uv-toggle input[type=checkbox]::before{
+  content:'';display:block;height:1.9em;width:1.9em;
+  transform:translate(-50%,-50%);
+  position:absolute;top:50%;left:calc(1.9em/2 + .3em);
+  background-color:var(--uv-off);border-radius:.2em;
+  transition:.3s ease;
+}
+.uv-toggle input[type=checkbox]:checked::before{
+  background-color:var(--uv-on);left:calc(100% - (1.9em/2 + .3em));
+}
+
+/* --- ME-3: uv-check (from Uiverse.io by G4b413l, MIT) --- */
+.uv-check{display:inline-block;width:20px;height:20px;cursor:pointer;position:relative;vertical-align:middle;flex:0 0 auto}
+.uv-check input[type='checkbox']{position:absolute;transform:scale(0);margin:0}
+.uv-check .uv-check-box{
+  display:block;width:100%;height:100%;
+  border:solid 3px var(--uv-check-box);border-radius:6px;
+  transition:all .375s;box-sizing:border-box;
+}
+.uv-check input[type='checkbox']:checked ~ .uv-check-box{
+  transform:rotate(45deg);width:14px;margin-left:5px;
+  border-color:var(--uv-check);border-width:5px;
+  border-top-color:transparent;border-left-color:transparent;border-radius:0;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .study-card.ad-shift[open ] .ad-shift-detail{animation:none}
+  .uv-toggle input[type=checkbox]::before,
+  .uv-check .uv-check-box{transition:none}
+}
