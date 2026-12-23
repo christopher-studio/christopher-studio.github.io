@@ -75,7 +75,7 @@ body{margin:0;background:var(--bg);color:var(--bone);font-family:var(--sans);
 /* filters — the reception window: the ONE glass surface (Obsidian gradient +
    smoked tint). Sticky so the ledger blurs behind it; content never sits on
    glass. Folded by default; the summary carries the current state. */
-.filters{margin-top:26px;position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:40;
+.filters{margin-top:26px;z-index:40;
   border:1px solid rgba(18,1,4,.62);border-radius:12px;
   background:linear-gradient(180deg,rgba(56,4,14,.78),rgba(26,2,7,.95));
   -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
