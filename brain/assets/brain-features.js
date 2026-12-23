@@ -9,10 +9,6 @@
    section view, which clips the stage layers with CSS clip-path
    (a real cut through shell + nodes + dust, swept by a slider).
 
-     1 synapse   — continuous pulse traffic along the REAL edges
-                   (module 61 already fires an occasional ambient
-                   pulse; this is the dedicated, denser mode)
-     2 section   — clip-plane section sweep （断面）
      3 weakness  — per-shelf density map: sparse shelves glow
      4 ask       — question mode: text hits + their graph
                    neighbours surface, with the connecting keyword
@@ -25,6 +21,20 @@
      7 quiz      — daily quiz + flashcards from the real library
      8 export    — records a rotating, node-lit brain clip in the
                    browser (canvas captureStream -> webm)
+
+   REMOVED 2026-12-23 (usability pass, Ryuichi's word + delegated
+   judgement; restorable from the pre-pass file):
+     1 synapse   — continuous pulse traffic along the edges. Pure
+                   decoration: module 61 already fires ambient
+                   pulses, and the mode taught/surfaced nothing.
+     2 section   — clip-plane section sweep （断面）. Removed at
+                   Ryuichi's direct instruction.
+   The panel is now a viewport sheet (bottom sheet / centred
+   modal on wide screens) with its own backdrop, reparented to
+   <body>: the old 336px stage-corner panel was too small to
+   read or scroll (quiz body clipped at 180px in a nested
+   scroller). Quiz/ask/weak/growth/export logic is unchanged —
+   only the container, sizes and touch targets moved.
 
    All UI strings ship in the same 10 languages as module 61.
    ================================================================ */
@@ -123,52 +133,55 @@
   /* ---------------- styles (injected; keeps the index.html diff to two hunks) ---------------- */
   var CSS = [
     ".bf-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 12px 2px;}",
-    ".bf-btn{flex:1 1 auto;text-align:center;white-space:nowrap;appearance:none;border:1px solid #26355a;background:#131c30;color:#cdd8ee;font:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer;letter-spacing:.02em}",
+    ".bf-btn{flex:1 1 auto;text-align:center;white-space:nowrap;appearance:none;border:1px solid #26355a;background:#131c30;color:#cdd8ee;font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:7px 13px;min-height:44px;cursor:pointer;letter-spacing:.02em}",
     ".bf-btn.on{background:#FFB340;border-color:#FFB340;color:#131313}",
     ".bf-btn:active{transform:scale(.97)}",
     ".bf-overlay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:4}",
-    ".bf-panel{position:absolute;top:76px;right:10px;width:min(336px,calc(100% - 20px));max-height:calc(100% - 92px);overflow-y:auto;z-index:7;background:rgba(8,12,24,.97);border:1px solid #26355a;border-radius:14px;padding:13px 14px;color:#e8ecf4;font-size:13px;line-height:1.55;box-shadow:0 14px 34px rgba(0,0,0,.5);-webkit-overflow-scrolling:touch}",
-    ".bf-panel h4{font-size:13px;font-weight:900;margin:0 26px 6px 0;letter-spacing:.03em}",
-    ".bf-note{font-size:11.5px;color:#9fb0cc;line-height:1.6;margin:4px 0 8px}",
-    ".bf-x{position:absolute;top:7px;right:7px;width:32px;height:32px;border-radius:50%;border:1px solid #26355a;background:#131c30;color:#cdd8ee;font-size:14px;cursor:pointer;line-height:1}",
-    ".bf-row{display:flex;gap:8px;align-items:center;margin:8px 0}",
-    ".bf-row input[type=text]{flex:1 1 auto;min-width:0;background:#0a0f1c;border:1px solid #26355a;border-radius:9px;color:#e8ecf4;font:inherit;font-size:13px;padding:9px 10px;min-height:38px}",
-    ".bf-row input[type=range]{flex:1 1 auto;min-width:0;accent-color:#FFB340;height:38px}",
-    ".bf-act{appearance:none;border:1px solid #26355a;background:#1b2740;color:#e8ecf4;font:inherit;font-size:12.5px;font-weight:800;border-radius:9px;padding:9px 13px;min-height:38px;cursor:pointer;white-space:nowrap}",
+    /* 2026-12-23: the panel is a viewport SHEET, not a stage-corner
+       box — bottom sheet on narrow screens, centred modal on wide
+       ones. It lives on <body> so no stage layer can cover it and
+       its scroller is the sheet itself (one scroll region). */
+    ".bf-backdrop{position:fixed;inset:0;background:rgba(2,4,10,.55);z-index:6890}",
+    ".bf-panel{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(680px,100%);max-height:88dvh;overflow-y:auto;z-index:6900;background:rgba(8,12,24,.98);border:1px solid #26355a;border-bottom:0;border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));color:#e8ecf4;font-size:15px;line-height:1.65;box-shadow:0 -18px 44px rgba(0,0,0,.55);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}",
+    "@media (min-width:900px){.bf-panel{bottom:auto;top:50%;transform:translate(-50%,-50%);border-bottom:1px solid #26355a;border-radius:18px;max-height:86dvh;width:min(680px,calc(100vw - 48px))}}",
+    ".bf-panel h4{font-size:16px;font-weight:900;margin:0 52px 8px 0;letter-spacing:.03em;line-height:44px}",
+    ".bf-note{font-size:13px;color:#9fb0cc;line-height:1.65;margin:4px 0 10px}",
+    ".bf-x{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid #26355a;background:#131c30;color:#cdd8ee;font-size:16px;cursor:pointer;line-height:1}",
+    ".bf-row{display:flex;gap:8px;align-items:center;margin:10px 0}",
+    ".bf-row input[type=text]{flex:1 1 auto;min-width:0;background:#0a0f1c;border:1px solid #26355a;border-radius:9px;color:#e8ecf4;font:inherit;font-size:16px;padding:9px 10px;min-height:44px}",
+    ".bf-row input[type=range]{flex:1 1 auto;min-width:0;accent-color:#FFB340;height:44px}",
+    ".bf-act{appearance:none;border:1px solid #26355a;background:#1b2740;color:#e8ecf4;font:inherit;font-size:13.5px;font-weight:800;border-radius:9px;padding:9px 13px;min-height:44px;cursor:pointer;white-space:nowrap}",
     ".bf-act.primary{background:#FFB340;border-color:#FFB340;color:#131313}",
     ".bf-act:disabled{opacity:.45;cursor:default}",
-    ".bf-big{font-size:15px;font-weight:900;letter-spacing:.02em}",
+    ".bf-big{font-size:16.5px;font-weight:900;letter-spacing:.02em}",
     ".bf-list{margin:6px 0 0;padding:0;list-style:none}",
-    ".bf-item{border-top:1px solid #1b2740;padding:8px 2px;cursor:pointer}",
+    ".bf-item{border-top:1px solid #1b2740;padding:10px 2px;cursor:pointer;min-height:44px}",
     ".bf-item:hover{background:rgba(38,53,90,.25)}",
-    ".bf-item .t{font-weight:800;font-size:13px;line-height:1.4}",
-    ".bf-item .c{font-size:11px;color:#9fb0cc;margin-top:2px;line-height:1.5}",
+    ".bf-item .t{font-weight:800;font-size:14.5px;line-height:1.45}",
+    ".bf-item .c{font-size:12.5px;color:#9fb0cc;margin-top:2px;line-height:1.55}",
     ".bf-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}",
-    ".bf-bar-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #1b2740;font-size:12px}",
+    ".bf-bar-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #1b2740;font-size:13px}",
     ".bf-bar-row .nm{flex:0 0 34%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".bf-bar-track{flex:1 1 auto;height:8px;border-radius:4px;background:#131c30;overflow:hidden}",
     ".bf-bar-fill{height:100%;border-radius:4px}",
-    ".bf-bar-row .ct{flex:0 0 auto;color:#9fb0cc;font-size:11px;white-space:nowrap}",
+    ".bf-bar-row .ct{flex:0 0 auto;color:#9fb0cc;font-size:12px;white-space:nowrap}",
     ".bf-tag{display:inline-block;font-size:10px;font-weight:900;color:#131313;background:#FFB340;border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:1px}",
-    ".bf-qbody{background:#0a0f1c;border:1px solid #1b2740;border-radius:10px;padding:10px 11px;font-size:13px;line-height:1.7;margin:8px 0;max-height:180px;overflow-y:auto}",
-    ".bf-choice{display:block;width:100%;text-align:left;margin:6px 0;appearance:none;border:1px solid #26355a;background:#131c30;color:#e8ecf4;font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:11px 12px;min-height:44px;cursor:pointer}",
+    ".bf-qbody{background:#0a0f1c;border:1px solid #1b2740;border-radius:10px;padding:13px 14px;font-size:15.5px;line-height:1.8;margin:10px 0}",
+    ".bf-choice{display:block;width:100%;text-align:left;margin:7px 0;appearance:none;border:1px solid #26355a;background:#131c30;color:#e8ecf4;font:inherit;font-size:15px;font-weight:700;border-radius:10px;padding:13px 14px;min-height:52px;cursor:pointer}",
     ".bf-choice.good{border-color:#3ddc84;background:rgba(61,220,132,.16)}",
     ".bf-choice.bad{border-color:#FF3B30;background:rgba(255,59,48,.14)}",
     ".bf-choice:disabled{cursor:default;opacity:.92}",
-    ".bf-verdict{font-weight:900;margin:8px 0 2px}",
+    ".bf-verdict{font-weight:900;margin:10px 0 2px;font-size:15.5px}",
     ".bf-seg{display:inline-flex;border:1px solid #26355a;border-radius:9px;overflow:hidden}",
-    ".bf-seg button{appearance:none;border:0;background:#131c30;color:#cdd8ee;font:inherit;font-size:12px;font-weight:800;padding:8px 12px;min-height:36px;cursor:pointer}",
+    ".bf-seg button{appearance:none;border:0;background:#131c30;color:#cdd8ee;font:inherit;font-size:13px;font-weight:800;padding:10px 14px;min-height:44px;cursor:pointer}",
     ".bf-seg button.on{background:#FFB340;color:#131313}",
-    ".bf-panel video{width:100%;border-radius:10px;margin-top:8px;background:#000}",
-    "@media (max-width:640px){.bf-panel{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:54%}}"
+    ".bf-panel video{width:100%;border-radius:10px;margin-top:8px;background:#000}"
   ].join("\n");
 
   /* ---------------- state ---------------- */
   var S = {
-    built: false, root: null, stage: null, canvas: null, octx: null, bar: null, panel: null,
-    openPanel: null, /* 'section' | 'weak' | 'ask' | 'growth' | 'quiz' | 'exp' | null */
-    synapse: false, pulses: [], lastSpawn: 0,
-    section: false, secPos: 58, secPlaying: false,
+    built: false, root: null, stage: null, canvas: null, octx: null, bar: null, panel: null, backdrop: null,
+    openPanel: null, /* 'weak' | 'ask' | 'growth' | 'quiz' | 'exp' | null */
     weak: false, weakRows: null, weakSparse: null,
     askHits: null, askRel: null,
     growth: false, gT: 1, gPlaying: false, gDated: null, gMin: 0, gMax: 1,
@@ -232,7 +245,7 @@
     S.bar = document.createElement("div");
     S.bar.className = "bf-bar";
     var feats = [
-      ["synapse", "synapse"], ["section", "section"], ["weak", "weak"], ["ask", "ask"],
+      ["weak", "weak"], ["ask", "ask"],
       ["growth", "growth"], ["quiz", "quiz"], ["speech", "speech"], ["exp", "exp"]
     ];
     S.btns = {};
@@ -249,19 +262,23 @@
     var main = S.root.querySelector(".bv-main");
     main.parentNode.insertBefore(S.bar, main);
 
-    /* shared panel */
+    /* shared panel — a viewport sheet on <body> (2026-12-23), with
+       its own backdrop. It used to live inside the stage as a 336px
+       corner box: too small to read, and its inner scrollers fought
+       the stage. On <body> nothing in the stage can cover it. */
+    S.backdrop = document.createElement("div");
+    S.backdrop.className = "bf-backdrop";
+    S.backdrop.hidden = true;
+    S.backdrop.addEventListener("click", function () { closeCurrent(); });
+    document.body.appendChild(S.backdrop);
     S.panel = document.createElement("div");
     S.panel.className = "bf-panel";
     S.panel.hidden = true;
-    S.stage.appendChild(S.panel);
-    /* Module 61's stage pointerdown handler captures the pointer to
-       the stage for any press inside it (its own overlays — article
-       panel, arrange/shell switches, region labels — are whitelisted
-       in that handler). This panel is not, so without this guard the
-       capture retargets every press and clicks/sliders inside the
-       panel never fire. Stopping pointerdown at the panel keeps the
-       stage's drag-orbit for canvas presses and restores normal
-       click delivery inside the panel. */
+    document.body.appendChild(S.panel);
+    /* Keep presses inside the sheet from reaching any page-level
+       pointer handlers (the stage's drag-orbit capture lives on the
+       stage, but other global listeners exist); clicks and sliders
+       inside the sheet must be delivered to the sheet only. */
     S.panel.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); });
 
     relabel();
@@ -278,7 +295,7 @@
   }
   function syncBtns() {
     var on = {
-      synapse: S.synapse, section: S.section, weak: S.weak,
+      weak: S.weak,
       ask: S.openPanel === "ask", growth: S.growth,
       quiz: S.openPanel === "quiz", speech: S.speech, exp: S.openPanel === "exp"
     };
@@ -289,9 +306,7 @@
   }
 
   function onFeatureButton(k) {
-    if (k === "synapse") { S.synapse = !S.synapse; if (!S.synapse) S.pulses = []; syncBtns(); return; }
     if (k === "speech") { toggleSpeech(); syncBtns(); return; }
-    if (k === "section") { S.section = !S.section; if (S.section) { openPanel("section"); } else { stopSection(); closePanel(); } syncBtns(); return; }
     if (k === "weak") { S.weak = !S.weak; if (S.weak) { computeWeak(); openPanel("weak"); } else closePanel(); syncBtns(); return; }
     if (k === "growth") { S.growth = !S.growth; if (S.growth) { prepareGrowth(); openPanel("growth"); } else { S.gPlaying = false; closePanel(); } syncBtns(); return; }
     /* panel-only features */
@@ -303,6 +318,8 @@
   function openPanel(k) {
     S.openPanel = k;
     S.panel.hidden = false;
+    if (S.backdrop) S.backdrop.hidden = false;
+    S.panel.scrollTop = 0;
     renderPanel();
     syncBtns();
   }
@@ -310,27 +327,30 @@
     S.openPanel = null;
     S.panel.hidden = true;
     S.panel.innerHTML = "";
+    if (S.backdrop) S.backdrop.hidden = true;
     syncBtns();
+  }
+  /* the ✕ and the backdrop share one exit: toggle-features that
+     own state (weak/growth) are switched off, panel-only features
+     simply close. */
+  function closeCurrent() {
+    if (S.openPanel === "weak") S.weak = false;
+    if (S.openPanel === "growth") { S.growth = false; S.gPlaying = false; }
+    closePanel();
   }
   function panelHead(titleKey) {
     return '<button type="button" class="bf-x" data-bf-x aria-label="' + esc(L("close")) + '">✕</button><h4>' + esc(L(titleKey)) + "</h4>";
   }
   function bindClose() {
     var x = S.panel.querySelector("[data-bf-x]");
-    if (x) x.addEventListener("click", function () {
-      if (S.openPanel === "section") { S.section = false; stopSection(); }
-      if (S.openPanel === "weak") S.weak = false;
-      if (S.openPanel === "growth") { S.growth = false; S.gPlaying = false; }
-      closePanel();
-    });
+    if (x) x.addEventListener("click", function () { closeCurrent(); });
   }
 
   /* ================= panel renderers ================= */
   function renderPanel() {
     if (!S.openPanel) return;
     var k = S.openPanel;
-    if (k === "section") renderSection();
-    else if (k === "weak") renderWeak();
+    if (k === "weak") renderWeak();
     else if (k === "ask") renderAsk();
     else if (k === "growth") renderGrowth();
     else if (k === "quiz") renderQuiz();
@@ -338,37 +358,7 @@
     bindClose();
   }
 
-  /* ---------- 2. section ---------- */
-  function renderSection() {
-    S.panel.innerHTML = panelHead("section") +
-      '<p class="bf-note">' + esc(L("secNote")) + "</p>" +
-      '<div class="bf-row"><input type="range" min="8" max="96" step="1" value="' + S.secPos + '" data-bf-sec aria-label="' + esc(L("section")) + '">' +
-      '<button type="button" class="bf-act" data-bf-secplay>' + esc(S.secPlaying ? L("pause") : L("play")) + "</button></div>" +
-      '<div class="bf-big"><span data-bf-secval>' + S.secPos + "%</span></div>";
-    var r = S.panel.querySelector("[data-bf-sec]");
-    r.addEventListener("input", function () { S.secPos = Number(r.value); S.secPlaying = false; var b = S.panel.querySelector("[data-bf-secplay]"); if (b) b.textContent = L("play"); var v = S.panel.querySelector("[data-bf-secval]"); if (v) v.textContent = S.secPos + "%"; applySectionClip(); });
-    S.panel.querySelector("[data-bf-secplay]").addEventListener("click", function (ev) {
-      S.secPlaying = !S.secPlaying && !reduced;
-      ev.currentTarget.textContent = S.secPlaying ? L("pause") : L("play");
-    });
-    applySectionClip();
-  }
-  function clipTargets() {
-    var out = [];
-    [".bv-canvas", ".bv-labels", ".bv-glabels", ".bv-slabels", ".bv-rlabels"].forEach(function (sel) {
-      var el = S.stage.querySelector(sel);
-      if (el) out.push(el);
-    });
-    return out;
-  }
-  function applySectionClip() {
-    var v = "inset(0 " + (100 - S.secPos) + "% 0 0)";
-    clipTargets().forEach(function (el) { el.style.clipPath = v; });
-  }
-  function stopSection() {
-    S.secPlaying = false;
-    clipTargets().forEach(function (el) { el.style.clipPath = ""; });
-  }
+  /* ---------- 2. section — REMOVED 2026-12-23 (see header) ---------- */
 
   /* ---------- 3. weakness map ---------- */
   function computeWeak() {
@@ -563,6 +553,7 @@
     else if (!("speechSynthesis" in window)) {
       S.speech = false;
       S.panel.hidden = false;
+      if (S.backdrop) S.backdrop.hidden = false;
       S.openPanel = null;
       S.panel.innerHTML = panelHead("speech") + '<p class="bf-note">' + esc(L("speechNone")) + "</p>";
       bindClose();
@@ -781,20 +772,7 @@
       if (S.gT >= 1) { S.gT = 1; S.gPlaying = false; var b = S.panel.querySelector("[data-bf-gplay]"); if (b) b.textContent = L("play"); }
       refreshGrowthReadout();
     }
-    /* section sweep */
-    if (S.section && S.secPlaying) {
-      S.secPos = 57 + 27 * Math.sin(now / 1400);
-      applySectionClip();
-      var v = S.panel.querySelector("[data-bf-secval]"); if (v) v.textContent = Math.round(S.secPos) + "%";
-      var r = S.panel.querySelector("[data-bf-sec]"); if (r && document.activeElement !== r) r.value = S.secPos;
-    }
-    /* section selection guard: a node hidden by the cut cannot stay selected */
-    if (S.section && st.selected >= 0) {
-      var planeX = P.w * S.secPos / 100;
-      if (P.pts[st.selected * 2] > planeX + 6) bv.clearSelection();
-    }
-
-    var anyDraw = S.synapse || S.weak || (S.askHits && S.openPanel === "ask") || S.growth || S.section;
+    var anyDraw = S.weak || (S.askHits && S.openPanel === "ask") || S.growth;
     var w = S.stage.clientWidth, h = S.stage.clientHeight;
     if (!anyDraw) {
       if (S.canvas.width) { S.octx.clearRect(0, 0, S.canvas.width, S.canvas.height); }
@@ -808,54 +786,6 @@
     g.clearRect(0, 0, w, h);
     if (st.mode === "list") return;
     var pts = P.pts;
-
-    /* While the section is open, node-space effects (pulses, halos,
-       rings) are clipped to the kept side of the plane — otherwise
-       pulses keep travelling over the cut-away void. The plane
-       itself is drawn afterwards, unclipped. */
-    if (S.section) { g.save(); g.beginPath(); g.rect(0, 0, w * S.secPos / 100 + 1, h); g.clip(); }
-
-    /* --- synapse traffic --- */
-    if (S.synapse && P.edges && P.edges.length) {
-      if (!reduced && now - S.lastSpawn > 90) {
-        S.lastSpawn = now;
-        for (var s2 = 0; s2 < 3; s2++) {
-          var e = P.edges[Math.floor(Math.random() * P.edges.length)];
-          if (!e || P.orphans[e[0]] || P.orphans[e[1]]) continue;
-          S.pulses.push({ a: e[0], b: e[1], t0: now, life: 750 + Math.random() * 650, col: hexRgb(P.shelfCss[P.genreOf[e[0]]]) });
-        }
-        if (S.pulses.length > 42) S.pulses.splice(0, S.pulses.length - 42);
-      }
-      /* faint lines under live pulses */
-      g.lineWidth = 1;
-      S.pulses.forEach(function (p) {
-        g.strokeStyle = rgba(p.col, 0.10);
-        g.beginPath(); g.moveTo(pts[p.a * 2], pts[p.a * 2 + 1]); g.lineTo(pts[p.b * 2], pts[p.b * 2 + 1]); g.stroke();
-      });
-      S.pulses = S.pulses.filter(function (p) { return now - p.t0 < p.life; });
-      S.pulses.forEach(function (p) {
-        var t = (now - p.t0) / p.life;
-        if (t < 0 || t > 1) return;
-        for (var k2 = 7; k2 >= 0; k2--) {
-          var tt = t - k2 * 0.016;
-          if (tt < 0) continue;
-          var x = pts[p.a * 2] + (pts[p.b * 2] - pts[p.a * 2]) * tt;
-          var y = pts[p.a * 2 + 1] + (pts[p.b * 2 + 1] - pts[p.a * 2 + 1]) * tt;
-          var a2 = (1 - k2 / 8) * 0.85;
-          var r2 = 3.4 - k2 * 0.32;
-          g.fillStyle = rgba(p.col, a2);
-          g.beginPath(); g.arc(x, y, Math.max(0.6, r2), 0, 6.2832); g.fill();
-        }
-        var hx = pts[p.a * 2] + (pts[p.b * 2] - pts[p.a * 2]) * t;
-        var hy = pts[p.a * 2 + 1] + (pts[p.b * 2 + 1] - pts[p.a * 2 + 1]) * t;
-        var gr = g.createRadialGradient(hx, hy, 0, hx, hy, 9);
-        gr.addColorStop(0, "rgba(255,255,255,0.95)");
-        gr.addColorStop(0.35, rgba(p.col, 0.8));
-        gr.addColorStop(1, rgba(p.col, 0));
-        g.fillStyle = gr;
-        g.beginPath(); g.arc(hx, hy, 9, 0, 6.2832); g.fill();
-      });
-    }
 
     /* --- weakness halos --- */
     if (S.weak && S.weakSparse) {
@@ -907,21 +837,5 @@
       });
     }
 
-    if (S.section) g.restore();
-
-    /* --- section plane --- */
-    if (S.section) {
-      var px = w * S.secPos / 100;
-      var grad = g.createLinearGradient(px, 0, w, 0);
-      grad.addColorStop(0, "rgba(140,175,255,0.10)");
-      grad.addColorStop(1, "rgba(140,175,255,0.02)");
-      g.fillStyle = grad;
-      g.fillRect(px, 0, w - px, h);
-      g.strokeStyle = "rgba(190,210,255,0.85)";
-      g.lineWidth = 1.6;
-      g.beginPath(); g.moveTo(px, 0); g.lineTo(px, h); g.stroke();
-      g.fillStyle = "rgba(190,210,255,0.9)";
-      g.beginPath(); g.moveTo(px, h / 2 - 9); g.lineTo(px + 8, h / 2); g.lineTo(px, h / 2 + 9); g.closePath(); g.fill();
-    }
   }
 })();
