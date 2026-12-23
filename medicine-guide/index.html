@@ -600,6 +600,7 @@
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tab-check" aria-selected="true" data-view="view-check" data-i18n="tabCheck">症状チェック</button>
         <button class="tab" role="tab" id="tab-lib" aria-selected="false" data-view="view-lib" data-i18n="tabLib">成分ライブラリ</button>
+        <button class="tab" role="tab" id="tab-study" aria-selected="false" data-view="view-study" data-i18n="tabStudy">学ぶ</button>
         <button class="tab" role="tab" id="tab-mix" aria-selected="false" data-view="view-mix" data-i18n="tabMix">飲み合わせ</button>
         <button class="tab" role="tab" id="tab-supp" aria-selected="false" data-view="view-supp" data-i18n="tabSupp">サプリ</button>
         <button class="tab" role="tab" id="tab-map3d" aria-selected="false" data-view="view-map3d" data-i18n="tabMap3d">構造式3Dマップ</button>
@@ -692,7 +693,6 @@
 
       <!-- ============ 成分ライブラリ ============ -->
       <section class="view" id="view-lib">
-        <div class="libmode" role="tablist" aria-label="library mode"><button type="button" id="libModeList" class="libmode-btn on" data-i18n="libModeList">一覧</button><button type="button" id="libModeStudy" class="libmode-btn" data-i18n="libModeStudy">学ぶ</button></div>
         <input class="search" id="libSearch" type="search" data-i18n-ph="libPh" placeholder="成分名・症状で検索（例：頭痛、イブプロフェン）" />
         <details class="xfold foldplain" style="margin-top:2px">
           <summary><span class="ftitle" data-i18n="filterT">絞り込み</span></summary>
@@ -805,10 +805,6 @@
 
         <div id="m3-panel-walk">
           <div class="m3-subbar">
-            <div class="m3-modes" role="tablist" aria-label="constellation sub modes">
-              <button type="button" data-m3sub="walk" aria-selected="true" data-m3t="walkModeBtn">歩く</button>
-              <button type="button" data-m3sub="chart" aria-selected="false" data-m3t="overviewBtn">全体図</button>
-            </div>
             <button type="button" class="ghostbtn" id="m3-back-wall" data-m3t="backToWall">壁へ戻る</button>
             <button type="button" class="ghostbtn" id="m3-fs-btn" data-m3t="fsBtn">全画面</button>
             <button type="button" class="ghostbtn" id="m3-fs-close" data-m3t="fsClose" hidden>閉じる</button>
@@ -1218,7 +1214,7 @@
       tabLib:{ja:"成分ライブラリ", en:"Ingredient library", ko:"성분 라이브러리", es:"Biblioteca de ingredientes", fr:"Bibliothèque des ingrédients", zh:"成分库", zht:"成分庫", pt:"Biblioteca de ingredientes", de:"Wirkstoff-Bibliothek", it:"Libreria dei principi attivi"},
       tabMix:{ja:"飲み合わせ", en:"Interactions", ko:"병용 주의", es:"Interacciones", fr:"Interactions", zh:"药物相互作用", zht:"藥物交互作用", pt:"Interações", de:"Wechselwirkungen", it:"Interazioni"},
       tabMine:{ja:"手元の薬", en:"My medicines", ko:"내 약", es:"Mis medicamentos", fr:"Mes médicaments", zh:"我手边的药", zht:"我手邊的藥", pt:"Meus medicamentos", de:"Meine Medikamente", it:"I miei farmaci"},
-      tabFamous:{"ja": "有名成分", "en": "Famous ingredients", "ko": "유명 성분", "es": "Ingredientes famosos", "fr": "Ingrédients célèbres", "zh": "著名的食材", "zht": "著名的食材", "pt": "Ingredientes famosos", "de": "Bekannte Zutaten", "it": "Ingredienti famosi"},tabStudy:{ja:"学習", en:"Study", ko:"학습", es:"Estudio", fr:"Étude", zh:"学习", zht:"學習", pt:"Estudo", de:"Lernen", it:"Studio"},stIntro:{ja:"クイズで問われる観点に沿って、成分ごとに「どう効くか・用量の数字・注意・間違えやすいポイント」をまとめた学習カードです。間違えた問題は復習リストに自動で溜まります。", en:"Study cards for every ingredient, organized around what the quiz asks: how it works, the dose numbers, cautions, and easy-to-mix-up points. Questions you miss are collected in the review list automatically.", ko:"퀴즈에서 출제되는 관점에 따라 성분별로 작용 방식, 용량 숫자, 주의점, 헷갈리기 쉬운 포인트를 정리한 학습 카드입니다. 틀린 문제는 복습 목록에 자동으로 쌓입니다.", es:"Tarjetas de estudio por ingrediente, organizadas según lo que pregunta el cuestionario: cómo actúa, las cifras de dosis, precauciones y puntos fáciles de confundir. Las preguntas que falles se guardan automáticamente en la lista de repaso.", fr:"Des fiches d'étude par ingrédient, organisées selon les questions du quiz : mode d'action, chiffres de dose, précautions et points faciles à confondre. Les questions ratées s'ajoutent automatiquement à la liste de révision.", zh:"按测验的出题角度，为每种成分整理的学习卡：作用方式、剂量数字、注意事项和容易混淆的要点。答错的题目会自动存入复习列表。", zht:"按測驗的出題角度，為每種成分整理的學習卡：作用方式、劑量數字、注意事項和容易混淆的要點。答錯的題目會自動存入複習列表。", pt:"Cartões de estudo por ingrediente, organizados pelo que o quiz pergunta: como funciona, os números da dose, cuidados e pontos fáceis de confundir. As questões que você errar são guardadas automaticamente na lista de revisão.", de:"Lernkarten zu jedem Wirkstoff, ausgerichtet an den Quizfragen: Wirkweise, Dosierungszahlen, Vorsichtspunkte und leicht zu verwechselnde Punkte. Falsch beantwortete Fragen landen automatisch in der Wiederholungsliste.", it:"Schede di studio per ogni ingrediente, organizzate in base a ciò che chiede il quiz: come funziona, i numeri della dose, le precauzioni e i punti facili da confondere. Le domande sbagliate finiscono automaticamente nell'elenco di ripasso."},stSearchPh:{ja:"成分名で検索（例：イブプロフェン）", en:"Search ingredients (e.g. ibuprofen)", ko:"성분명으로 검색 (예: 이부프로펜)", es:"Buscar ingredientes (p. ej., ibuprofeno)", fr:"Rechercher un ingrédient (ex. ibuprofène)", zh:"搜索成分（例：布洛芬）", zht:"搜尋成分（例：布洛芬）", pt:"Buscar ingredientes (ex.: ibuprofeno)", de:"Wirkstoffe suchen (z. B. Ibuprofen)", it:"Cerca ingredienti (es. ibuprofene)"},
+      tabFamous:{"ja": "有名成分", "en": "Famous ingredients", "ko": "유명 성분", "es": "Ingredientes famosos", "fr": "Ingrédients célèbres", "zh": "著名的食材", "zht": "著名的食材", "pt": "Ingredientes famosos", "de": "Bekannte Zutaten", "it": "Ingredienti famosi"},tabStudy:{ja:"学ぶ", en:"Study", ko:"학습", es:"Estudio", fr:"Étude", zh:"学习", zht:"學習", pt:"Estudo", de:"Lernen", it:"Studio"},stIntro:{ja:"クイズで問われる観点に沿って、成分ごとに「どう効くか・用量の数字・注意・間違えやすいポイント」をまとめた学習カードです。間違えた問題は復習リストに自動で溜まります。", en:"Study cards for every ingredient, organized around what the quiz asks: how it works, the dose numbers, cautions, and easy-to-mix-up points. Questions you miss are collected in the review list automatically.", ko:"퀴즈에서 출제되는 관점에 따라 성분별로 작용 방식, 용량 숫자, 주의점, 헷갈리기 쉬운 포인트를 정리한 학습 카드입니다. 틀린 문제는 복습 목록에 자동으로 쌓입니다.", es:"Tarjetas de estudio por ingrediente, organizadas según lo que pregunta el cuestionario: cómo actúa, las cifras de dosis, precauciones y puntos fáciles de confundir. Las preguntas que falles se guardan automáticamente en la lista de repaso.", fr:"Des fiches d'étude par ingrédient, organisées selon les questions du quiz : mode d'action, chiffres de dose, précautions et points faciles à confondre. Les questions ratées s'ajoutent automatiquement à la liste de révision.", zh:"按测验的出题角度，为每种成分整理的学习卡：作用方式、剂量数字、注意事项和容易混淆的要点。答错的题目会自动存入复习列表。", zht:"按測驗的出題角度，為每種成分整理的學習卡：作用方式、劑量數字、注意事項和容易混淆的要點。答錯的題目會自動存入複習列表。", pt:"Cartões de estudo por ingrediente, organizados pelo que o quiz pergunta: como funciona, os números da dose, cuidados e pontos fáceis de confundir. As questões que você errar são guardadas automaticamente na lista de revisão.", de:"Lernkarten zu jedem Wirkstoff, ausgerichtet an den Quizfragen: Wirkweise, Dosierungszahlen, Vorsichtspunkte und leicht zu verwechselnde Punkte. Falsch beantwortete Fragen landen automatisch in der Wiederholungsliste.", it:"Schede di studio per ogni ingrediente, organizzate in base a ciò che chiede il quiz: come funziona, i numeri della dose, le precauzioni e i punti facili da confondere. Le domande sbagliate finiscono automaticamente nell'elenco di ripasso."},stSearchPh:{ja:"成分名で検索（例：イブプロフェン）", en:"Search ingredients (e.g. ibuprofen)", ko:"성분명으로 검색 (예: 이부프로펜)", es:"Buscar ingredientes (p. ej., ibuprofeno)", fr:"Rechercher un ingrédient (ex. ibuprofène)", zh:"搜索成分（例：布洛芬）", zht:"搜尋成分（例：布洛芬）", pt:"Buscar ingredientes (ex.: ibuprofeno)", de:"Wirkstoffe suchen (z. B. Ibuprofen)", it:"Cerca ingredienti (es. ibuprofene)"},
       fmTitle:{"ja": "薬ではない有名成分", "en": "Famous ingredients (not medicines)", "ko": "유명 성분 (의약품이 아닌 것)", "es": "Ingredientes famosos (no medicamentos)", "fr": "Ingrédients célèbres (et non des médicaments)", "zh": "著名的食材（非药品）", "zht": "著名的食材（非藥材）", "pt": "Ingredientes famosos (não são medicamentos)", "de": "Bekannte Inhaltsstoffe (keine Arzneimittel)", "it": "Ingredienti famosi (non medicinali)"},
       fmIntro:{"ja": "薬ではないのに名前が知られている、体・食べ物・化粧品・日用品の成分を集めた棚です。各成分について、正体・ありか・働きと、検証済みデータ（PubChem）から描いた構造式を載せています。", "en": "A shelf of well-known ingredients that are not medicines — from the body, food, cosmetics and daily life. Each entry shows what it is, where it is found, and what it does, with a structure diagram drawn from verified data (PubChem).", "ko": "의약품이 아닌, 인체, 식품, 화장품 및 일상생활에서 흔히 볼 수 있는 잘 알려진 성분들을 모아놓은 코너입니다. 각 항목에는 해당 성분이 무엇인지, 어디에서 발견되는지, 어떤 효능이 있는지 설명되어 있으며, 검증된 데이터(PubChem)를 바탕으로 작성된 구조도가 함께 제공됩니다.", "es": "Una sección dedicada a ingredientes conocidos que no son medicamentos —procedentes del cuerpo, la alimentación, los cosméticos y la vida cotidiana—. Cada entrada indica qué es, dónde se encuentra y para qué sirve, junto con un diagrama estructural elaborado a partir de datos contrastados (PubChem).", "fr": "Une sélection d'ingrédients bien connus qui ne sont pas des médicaments — issus du corps humain, de l'alimentation, des cosmétiques et de la vie quotidienne. Chaque entrée indique de quoi il s'agit, où on le trouve et à quoi il sert, accompagnée d'un schéma de structure établi à partir de données vérifiées (PubChem).", "zh": "一整排非药用且广为人知的成分——源自人体、食物、化妆品和日常生活。每项条目都说明了该成分是什么、在哪里可以找到以及有何作用，并附有根据经核实的数据（PubChem）绘制的结构图。", "zht": "一整排來自人體、食物、化妝品及日常生活中的知名成分（非藥物）。每項條目皆說明其是什麼、從何處取得，以及具有何種功效，並附有根據經核實資料（PubChem）繪製的結構圖。", "pt": "Uma seção dedicada a ingredientes conhecidos que não são medicamentos — provenientes do corpo, da alimentação, dos cosméticos e da vida cotidiana. Cada entrada mostra o que é, onde é encontrado e qual é a sua função, acompanhada de um diagrama estrutural elaborado a partir de dados verificados (PubChem).", "de": "Ein Regal mit bekannten Inhaltsstoffen, die keine Arzneimittel sind – aus dem Körper, aus Lebensmitteln, aus Kosmetika und aus dem Alltag. Jeder Eintrag zeigt, um was es sich handelt, wo es vorkommt und welche Wirkung es hat, ergänzt durch ein Strukturdiagramm, das auf verifizierten Daten (PubChem) basiert.", "it": "Una raccolta di ingredienti ben noti che non sono medicinali — provenienti dal corpo, dall’alimentazione, dai cosmetici e dalla vita quotidiana. Ogni voce illustra di cosa si tratta, dove si trova e quali sono le sue proprietà, con un diagramma strutturale tratto da dati verificati (PubChem)."},
       fmPh:{"ja": "成分名で検索（例：カフェイン、ビタミンC）", "en": "Search by name (e.g. caffeine, vitamin C)", "ko": "이름으로 검색 (예: 카페인, 비타민 C)", "es": "Buscar por nombre (p. ej., cafeína, vitamina C)", "fr": "Recherche par nom (par exemple : caféine, vitamine C)", "zh": "按名称搜索（例如：咖啡因、维生素C）", "zht": "依名稱搜尋（例如：咖啡因、維生素 C）", "pt": "Pesquisar por nome (por exemplo, cafeína, vitamina C)", "de": "Nach Namen suchen (z. B. Koffein, Vitamin C)", "it": "Ricerca per nome (ad es. caffeina, vitamina C)"},
@@ -7037,6 +7033,10 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     window.scrollTo({ top: 0 });
     try { if (typeof refresh === "function") refresh(); } catch (e) {}
   }
+  var tabStudyBtn = document.getElementById("tab-study");
+  if (tabStudyBtn) tabStudyBtn.addEventListener("click", function(){
+    try { if (window.__FAMOUS_BOOT__) window.__FAMOUS_BOOT__(); } catch (e) {}
+  });
   var toStudy = document.getElementById("libModeStudy");
   if (toStudy) toStudy.addEventListener("click", function(){
     try { if (window.__FAMOUS_BOOT__) window.__FAMOUS_BOOT__(); } catch (e) {}
@@ -7073,6 +7073,53 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     var a = document.getElementById("libModeList"), b2 = document.getElementById("libModeStudy");
     if (a) a.classList.add("on"); if (b2) b2.classList.remove("on");
   });
+})();
+</script>
+<script src="mechcards.js"></script>
+<script>
+(function(){
+  var MC_I18N = {
+    secTitle: {"ja": "体の仕組みカード", "en": "How-the-body-works cards", "ko": "몸의 작동 원리 카드", "es": "Tarjetas de cómo funciona el cuerpo", "fr": "Fiches « comment le corps fonctionne »", "zh": "身体原理卡", "zht": "身體原理卡", "pt": "Cartões de como o corpo funciona", "de": "Karten „So funktioniert der Körper“", "it": "Schede «Come funziona il corpo»"},
+    secIntro: {"ja": "成分ではなく、体そのものの仕組みを扱う読み物カードです。薬の効き方の土台になります。", "en": "Reading cards about the body's own mechanisms rather than ingredients — the foundation under how medicines work.", "ko": "성분이 아닌 몸 자체의 작동 원리를 다루는 읽기 카드입니다. 약이 작용하는 방식의 토대가 됩니다.", "es": "Tarjetas de lectura sobre los mecanismos del propio cuerpo, no sobre ingredientes: la base de cómo actúan los medicamentos.", "fr": "Fiches de lecture sur les mécanismes du corps lui-même plutôt que sur les ingrédients — la base du mode d'action des médicaments.", "zh": "不是讲成分，而是讲身体自身机制的阅读卡——是理解药物作用方式的基础。", "zht": "不是講成分，而是講身體自身機制的閱讀卡——是理解藥物作用方式的基礎。", "pt": "Cartões de leitura sobre os mecanismos do próprio corpo, e não sobre ingredientes — a base de como os medicamentos agem.", "de": "Lesekarten zu den Mechanismen des Körpers selbst statt zu Wirkstoffen — die Grundlage dafür, wie Arzneimittel wirken.", "it": "Schede di lettura sui meccanismi del corpo stesso, non sugli ingredienti — la base di come agiscono i medicinali."}
+  };
+  function MC(key){ var o = MC_I18N[key]; return o ? (o[LANG] || o.en || o.ja) : key; }
+  function mcCard(c){
+    var traps = (c.traps || []).map(function(tr){ return "<li>" + esc(L(tr)) + "</li>"; }).join("");
+    var h = '<details class="xfold study-card">'
+      + '<summary><span class="ftitle"><b>' + esc(L(c.title)) + '</b>'
+      + (c.en && c.en !== L(c.title) ? ' <span class="st-en">' + esc(c.en) + '</span>' : '')
+      + '</span><span class="tag">' + esc(L(c.tag)) + '</span></summary>'
+      + '<div class="foldbody st-body">'
+      + '<div class="st-sec"><span class="st-lbl">' + esc(ST("stMech")) + '</span><p>' + esc(L(c.mech)) + '</p></div>'
+      + '<div class="st-sec"><span class="st-lbl">' + esc(L(c.twoLabel)) + '</span><p>' + esc(L(c.two)) + '</p></div>'
+      + '<div class="st-sec"><span class="st-lbl">' + esc(ST("stNote")) + '</span><p>' + esc(L(c.note)) + '</p></div>';
+    if(traps) h += '<div class="st-sec st-trap"><span class="st-lbl">' + esc(ST("stTrap")) + '</span><ul style="margin:0;padding-left:1.2em">' + traps + '</ul></div>';
+    h += '<p class="src" style="margin-top:8px">' + esc(t("srcT")) + '：' + esc(L(c.src)) + '</p>'
+      + '</div></details>';
+    return h;
+  }
+  function renderMechCards(){
+    var st = $("view-study"); if(!st) return;
+    var box = $("mechCardsMC");
+    if(!box){
+      box = document.createElement("div");
+      box.id = "mechCardsMC";
+      var anchor = $("studySearch");
+      if(anchor && anchor.parentNode === st) st.insertBefore(box, anchor);
+      else st.appendChild(box);
+    }
+    var cards = window.__MECHCARDS__ || [];
+    if(!cards.length){ box.innerHTML = ""; return; }
+    box.innerHTML = '<div style="margin:0 0 6px"><b>' + esc(MC("secTitle")) + '</b>'
+      + '<p class="hint" style="margin:4px 0 8px">' + esc(MC("secIntro")) + '</p></div>'
+      + cards.map(mcCard).join("");
+  }
+  if(typeof refresh === "function" && !window.__refreshWrapMC){
+    window.__refreshWrapMC = true;
+    var _refreshMC = refresh;
+    refresh = function(){ _refreshMC(); renderMechCards(); };
+  }
+  renderMechCards();
 })();
 </script>
 </body>

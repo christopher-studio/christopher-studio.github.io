@@ -913,7 +913,7 @@
     if (resizeT) clearTimeout(resizeT);
     resizeT = setTimeout(function(){
       layoutFields();
-      if (state.mode === "walk" && state.sub === "chart") WK.labelsDirty = true;
+      if (state.mode === "walk") WK.labelsDirty = true;
       kick();
     }, 120);
   });
@@ -1223,7 +1223,7 @@
        camMode: "rail" (walk path) | "ov" (overview framing) | "free".
        WK.fly is a camera tween between modes; WK.zoom is derived from
        the camera distance outside rail mode (see walkFrameInner). */
-    camMode: "rail", free: null, freeT: 0, fly: null, sel: -1, lookCur: null, hl: null,
+    camMode: "rail", free: null, freeT: 0, fly: null, sel: -1, cardOn: false, lookCur: null, hl: null,
     lodMeshes: null, lodByUuid: null, frameErr: 0, _labZoom: -1, _labAt: 0
   };
   var WK_NEAR = 6;
@@ -1490,15 +1490,15 @@
       if (Math.abs(WK.target - WK.cur) < 0.0005) WK.cur = WK.target;
     }
     var c = WK.cur;
-    /* Camera modes: "rail" (the walk path), "ov" (全体図 = this same
-       space pulled back) and "free" (the user's own orbit / pan /
-       dolly). WK.fly tweens the camera between modes. Outside rail
-       mode WK.zoom is DERIVED from the camera's distance to the
-       layout centre, so the LOD window, label fade and DPR cap all
-       follow the actual camera wherever the user takes it. */
+    /* Camera modes: "rail" (the walk path) and "free" (the user's
+       own orbit / pan / dolly). One continuous space (user,
+       2026-12-22): pulling back in free camera IS the overview —
+       WK.fly tweens the camera between modes, and outside rail mode
+       WK.zoom is DERIVED from the camera's distance to the layout
+       centre, so the LOD window, label fade and DPR cap all follow
+       the actual camera wherever the user takes it. */
     if (WK.fly){ stepFly(now); WK.zoom = derivedZoom(); }
     else if (WK.camMode === "free"){ stepFree(now); WK.zoom = derivedZoom(); }
-    else if (WK.camMode === "ov"){ WK.zoom = 1; WK.zoomTarget = 1; }
     else { WK.zoom = 0; WK.zoomTarget = 0; }
     WK.zoomT = now;
     var ovOn = WK.zoom > 0.45;
@@ -1568,8 +1568,7 @@
         /* settled overview = a static scene (LOD instances do not
            breathe/rotate, camera parked): skip the GL redraw until the
            next interaction (kick clears ovStatic) or a size change */
-        var settledOv = (WK.camMode === "ov" && WK.cur === WK.target && !WK.dragging) ||
-          (WK.camMode === "free" && !WK.dragging && !WK.fly && WK.zoom > 0.55 && freeCalm());
+        var settledOv = (WK.camMode === "free" && !WK.dragging && !WK.fly && WK.zoom > 0.55 && freeCalm());
         if (!(settledOv && WK.ovStatic && !sizeChanged)){
           GL.renderer.setSize(wpx, hpx, false);
           GL.renderer.render(WK.scene, WK.camera);
@@ -1591,7 +1590,7 @@
   }
   /* Defence: a frame error must never leave the canvas gone or the
      UI stuck mid-transition. Errors are logged; repeated errors fall
-     back to the plain rail walk state (canvas untouched, sub reset). */
+     back to the plain rail walk state (canvas untouched). */
   function walkFrame(now){
     try { walkFrameInner(now); }
     catch (e) {
@@ -1602,7 +1601,6 @@
         WK.fly = null;
         WK.camMode = "rail";
         WK.zoom = 0; WK.zoomTarget = 0;
-        if (state.sub !== "walk"){ state.sub = "walk"; syncSubAria(); }
         kick();
       }
     }
@@ -1613,12 +1611,6 @@
     var ovD = WK.ovR / (t2 * Math.min(1, WK.camera.aspect || 1)) * 1.05;
     var d = WK.camera.position.distanceTo(WK.ovC);
     return Math.max(0, Math.min(1, (d - 6.5) / Math.max(1, ovD - 6.5)));
-  }
-  function ovCamPos(){
-    var aspect = (walkCanvas.clientHeight > 0) ? walkCanvas.clientWidth / walkCanvas.clientHeight : 1;
-    var t2 = Math.tan(THREE.MathUtils.degToRad(WK.camera.fov / 2));
-    var ovD = WK.ovR / (t2 * Math.min(1, aspect)) * 1.05;
-    return WK.ovC.clone().addScaledVector(OV_DIR, ovD);
   }
   function railCamFor(idx){
     var aspect = (walkCanvas.clientHeight > 0) ? walkCanvas.clientWidth / walkCanvas.clientHeight : 1;
@@ -1727,7 +1719,7 @@
       if (r) vtext = LL(r.role) || vtext;
     }
     capView.textContent = vtext;
-    capEl.style.opacity = "1";
+    capEl.style.opacity = WK.cardOn ? "1" : "0";
     state.lastKey = item.key;
   }
   function startWalk(){
@@ -1738,9 +1730,12 @@
     WK.cur = startIdx; WK.target = startIdx;
     WK.focus = WK.items.length ? startIdx : -1;
     WK.fly = null;
-    WK.camMode = (state.sub === "chart") ? "ov" : "rail";
-    WK.zoom = (state.sub === "chart") ? 1 : 0; WK.zoomTarget = WK.zoom;
-    WK.sel = WK.items.length ? startIdx : -1;
+    WK.camMode = "rail";
+    WK.zoom = 0; WK.zoomTarget = 0;
+    /* no selection and no card on open (user, 2026-12-22): the card
+       appears only when a model is tapped */
+    WK.sel = -1;
+    WK.cardOn = false;
     updateFocusLabel();
     if (!WK.interacted) hintEl.classList.remove("gone");
     walkFrame(performance.now());
@@ -1871,15 +1866,11 @@
       kick();
       return;
     }
-    if (state.sub === "chart"){
-      if (dy > 0) setSub("walk"); /* scroll forward dives back into the walk */
-      return;
-    }
     WK.target = Math.max(0, Math.min(WK.items.length - 1, WK.target + dy / 110));
     kick();
   }, { passive: false });
   document.addEventListener("keydown", function(ev){
-    if (state.mode !== "walk" || state.sub !== "walk" || WK.camMode !== "rail" || !viewActive() || detailState.open) return;
+    if (state.mode !== "walk" || WK.camMode !== "rail" || !viewActive() || detailState.open) return;
     var step = 0;
     if (ev.key === "ArrowDown" || ev.key === "ArrowRight" || ev.key === " ") step = 1;
     else if (ev.key === "ArrowUp" || ev.key === "ArrowLeft") step = -1;
@@ -2137,11 +2128,11 @@
     var it = WK.items[idx];
     if (!it) return;
     WK.sel = idx;
+    WK.cardOn = true;
     state.lastKey = it.key;
     WK.focus = idx;
     WK.cur = idx; WK.target = idx;
     updateFocusLabel();
-    if (state.sub !== "walk"){ state.sub = "walk"; syncSubAria(); }
     var rc = railCamFor(idx);
     flyTo(rc.pos, rc.look, 1150, function(){
       WK.camMode = "rail"; WK.zoom = 0; WK.zoomTarget = 0;
@@ -2155,12 +2146,14 @@
      walkDragEnd forwards only gestures under its movement (< 9px)
      and duration (< 450ms) thresholds, and a finger left over from
      a pinch is seeded with moved = 99, so drags and pinches never
-     arrive here. The camera does not move; in the walk view the
-     card returns on its own when the focus moves on (updateFocusLabel
-     runs only on a focus change). Tapping the focus molecule itself
-     still opens its detail (stage 2 keys off WK.focus, not WK.sel). */
+     arrive here. The camera does not move, and the card stays
+     hidden until a model is tapped again: it is shown only for a
+     tap-made selection (WK.cardOn), never for the bare focus — on
+     open and after this clear alike, focus changes alone do not
+     show it (user, 2026-12-22). */
   function clearSelection(){
     WK.sel = -1;
+    WK.cardOn = false;
     capEl.style.opacity = "0";
     kick();
   }
@@ -2168,10 +2161,9 @@
     var idx = pickMolecule(x, y);
     if (idx < 0){ clearSelection(); return; } /* empty space: close the card, clear the selection */
     if (WK.camMode === "rail"){
-      if (idx === WK.focus){
-        /* the focus molecule is already stage-1 selected (its card
-           is on screen): this tap is stage 2 */
-        WK.sel = idx;
+      if (idx === WK.focus && WK.sel === idx && WK.cardOn){
+        /* stage 2: the focus molecule is already selected and its
+           card is on screen — this tap opens its detail */
         var it = WK.items[idx];
         if (it) openDetail(it);
       } else {
@@ -2181,10 +2173,9 @@
     }
     if (WK.camMode === "free" && WK.free && WK.free.tgt.distanceTo(WK.pos[idx]) < 0.6 && WK.free.rad < WK_DIST * 2.4){
       /* the camera is already at this molecule (orbited by hand) */
-      if (WK.sel === idx){ openDetail(WK.items[idx]); return; }
-      WK.sel = idx; WK.focus = idx; WK.cur = idx; WK.target = idx;
+      if (WK.sel === idx && WK.cardOn){ openDetail(WK.items[idx]); return; }
+      WK.sel = idx; WK.cardOn = true; WK.focus = idx; WK.cur = idx; WK.target = idx;
       WK.camMode = "rail"; WK.zoom = 0; WK.zoomTarget = 0;
-      if (state.sub !== "walk"){ state.sub = "walk"; syncSubAria(); }
       updateFocusLabel();
       kick();
       return;
@@ -2281,67 +2272,17 @@
       b.setAttribute("aria-selected", b.getAttribute("data-m3mode") === m ? "true" : "false");
     });
     if (m === "wall"){ retryGL(); layoutFields(); kick(); }
-    if (m === "walk"){ setSub(state.sub); if (state.sub === "walk") startWalk(); }
+    if (m === "walk"){ startWalk(); }
     if (m === "list"){ renderList(); }
   }
-  /* walk and overview share the one viewport: the sub switch only
-     retargets the camera zoom (全体図 = the same space, pulled back) */
-  function syncSubAria(){
-    document.querySelectorAll("[data-m3sub]").forEach(function(b){
-      b.setAttribute("aria-selected", b.getAttribute("data-m3sub") === state.sub ? "true" : "false");
-    });
-  }
-  /* walk and overview share the one viewport: switching flies the
-     camera (全体図 = the same space, pulled back). Any failure falls
-     back to the plain walk state — the canvas is never left gone. */
-  function setSub(s){
-    state.sub = s;
-    syncSubAria();
-    try {
-      if (s === "chart"){
-        retryGL();
-        buildWalk();
-        WK.labelsDirty = true;
-        if (WK.camera && WK.ovC){
-          flyTo(ovCamPos(), WK.ovC.clone(), 1200, function(){
-            WK.camMode = "ov"; WK.zoom = 1; WK.zoomTarget = 1;
-            WK.labelsDirty = true;
-            kick();
-          });
-        } else {
-          WK.camMode = "ov"; WK.zoomTarget = 1;
-        }
-        kick();
-      } else {
-        WK.zoomTarget = 0;
-        if (WK.camMode !== "rail" && WK.built && WK.camera && WK.items.length){
-          var fi = WK.sel >= 0 ? WK.sel : Math.max(0, WK.focus);
-          WK.cur = fi; WK.target = fi;
-          var rc = railCamFor(fi);
-          flyTo(rc.pos, rc.look, 1100, function(){
-            WK.camMode = "rail"; WK.zoom = 0;
-            kick();
-          });
-        } else if (WK.built) kick();
-      }
-    } catch (e) {
-      console.warn("[map3d] sub switch failed — staying in walk", e);
-      WK.fly = null;
-      WK.camMode = "rail";
-      WK.zoom = 0; WK.zoomTarget = 0;
-      state.sub = "walk";
-      syncSubAria();
-      kick();
-    }
-  }
+  /* one continuous 3D space (user, 2026-12-22): the walk / overview
+     switch is gone. Near a molecule the camera is the walk; pulled
+     back (pinch, or wheel in the free camera) the whole constellation
+     comes into frame — the same scene throughout, with WK.zoom
+     derived from the camera distance, so the LOD window, the
+     cluster labels and the render scale follow continuously. */
   document.querySelectorAll("[data-m3mode]").forEach(function(b){
     b.addEventListener("click", function(){ setMode(b.getAttribute("data-m3mode")); });
-  });
-  document.querySelectorAll("[data-m3sub]").forEach(function(b){
-    b.addEventListener("click", function(){
-      if (b.getAttribute("data-m3sub") === "walk" && !WK.built) startWalk();
-      setSub(b.getAttribute("data-m3sub"));
-    });
   });
   var backWallBtn = $("m3-back-wall");
   if (backWallBtn) backWallBtn.addEventListener("click", function(){ setMode("wall"); });
@@ -2450,7 +2391,6 @@
       if (!item) return false;
       state.lastKey = key;
       setMode("walk");
-      setSub("walk");
       startWalk();
       return true;
     },
