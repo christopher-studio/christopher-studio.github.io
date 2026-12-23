@@ -834,7 +834,18 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
            vertical pan only. Body copy goes to reading size. */
         .bv-panel { position: fixed; inset: 0; max-height: none; height: 100vh; height: 100dvh; z-index: 6600; flex-direction: column; background: #080c18; border-top: 0; }
 
-        .bv-panel-tab { position: fixed; right: 0; top: 50%; z-index: 6700; }
+        /* 2026-12-23: the tab stays anchored to .bv-main (absolute,
+           right edge, centred on the stage/list region). It used to
+           switch to position:fixed at viewport centre here, which on
+           phones landed it on top of the question card above the
+           stage — a floating remnant over unrelated content. */
+        .bv-panel-tab { z-index: 6700; }
+
+        /* 2026-12-23: same reserve the wide layout already gives the
+           tab (min-width:1101px block): while the panel is minimised,
+           the stage/list give up the tab's strip instead of letting
+           the tab float over list rows and the search field. */
+        .bv-root.bv-panel-min .bv-stagewrap, .bv-root.bv-panel-min .bv-list { margin-right: 60px; }
 
         .bv-rhead { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; border-bottom: 1px solid #26355a; background: #080c18; }
 
@@ -4028,7 +4039,11 @@ function geoClassify(title, body, genreCode, idx) {
     elPanel.classList.toggle("minimized", open && panelMin);
     if (elPanelTab) {
       elPanelTab.hidden = !(open && panelMin);
-      elPanelTab.textContent = L("panelRestore") + (selected >= 0 ? " — " + topicTitle(selected) : "");
+      /* 2026-12-23: the tab carries only the short restore label.
+         It used to append the full topic title, which rendered as a
+         long vertical strip of clipped text floating at the stage
+         edge — a leftover-looking remnant, not a readable label. */
+      elPanelTab.textContent = L("panelRestore");
     }
     resize();
   }
@@ -7855,14 +7870,11 @@ else init();
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
 <script src="assets/brain-map3d.js"></script>
-<!-- X-2 footer elevation (footer.design grammar) for BRAIN.
-     INSERT: immediately BEFORE the room's existing <footer> content (or as the
-     first child of the existing <footer>). Do not remove or move the existing
-     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
-<div class="studio-foot" aria-label="footer signature">
-  <div class="sf-sig">BRAIN</div>
-  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../signs/">HANDS</a></nav>
-</div>
-<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid rgba(128,128,128,.35)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:inherit;opacity:.62;font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{opacity:1}</style>
+<!-- X-2 footer signature block (BRAIN wordmark + room links) REMOVED
+     2026-12-23 at Ryuichi's direct instruction: in this fixed-height
+     app layout the block landed in the middle of the brain stage and
+     was painted over by it. Room navigation remains available via
+     the STUDIO pill / page chrome; the page-report mount
+     (#studio-rpt-foot) and the credit line are untouched. -->
 </body>
 </html>
