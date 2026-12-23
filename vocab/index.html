@@ -33,7 +33,8 @@
     <symbol id="m-pack" viewBox="0 0 48 48"><rect x="13" y="8" width="22" height="34" rx="2.6" fill="currentColor"/><rect x="13" y="8" width="22" height="8" fill="#fff" opacity=".32"/><circle cx="24" cy="27" r="6" fill="#fff" opacity=".92"/><circle cx="24" cy="27" r="2.6" fill="currentColor"/></symbol>
     <symbol id="m-bowtie" viewBox="0 0 48 48"><path d="M22 24L8 13v22z" fill="currentColor"/><path d="M26 24l14-11v22z" fill="currentColor"/><rect x="20.6" y="18.6" width="6.8" height="10.8" rx="2.4" fill="currentColor"/><path d="M22 24L8 13v22z" fill="#fff" opacity=".14"/></symbol>
     <symbol id="m-paper" viewBox="0 0 48 48"><path d="M13 5h15l8 8v28a2.5 2.5 0 0 1-2.5 2.5h-20A2.5 2.5 0 0 1 11 41V7.5A2.5 2.5 0 0 1 13 5z" fill="currentColor" opacity=".3"/><path d="M11 3h15l8 8v28a2.5 2.5 0 0 1-2.5 2.5h-20A2.5 2.5 0 0 1 9 39V5.5A2.5 2.5 0 0 1 11 3z" fill="currentColor"/><path d="M26 3l8 8h-8z" fill="#fff" opacity=".55"/><rect x="14" y="18" width="20" height="3" rx="1.5" fill="#fff" opacity=".9"/><rect x="14" y="24.4" width="20" height="3" rx="1.5" fill="#fff" opacity=".65"/><rect x="14" y="30.8" width="13" height="3" rx="1.5" fill="#fff" opacity=".45"/></symbol>
-    <symbol id="m-pin" viewBox="0 0 48 48"><path d="M24 4c7.7 0 13 5.2 13 12.4C37 27.6 24 44 24 44S11 27.6 11 16.4C11 9.2 16.3 4 24 4z" fill="currentColor"/><circle cx="24" cy="16.6" r="5.6" fill="#fff" opacity=".94"/></symbol>
+        <symbol id="m-frame" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="2" fill="currentColor"/><rect x="12" y="15" width="24" height="18" rx="1" fill="#fff" opacity=".92"/><path d="M12 29l7-8 5 6 4-4 8 7v3H12z" fill="currentColor" opacity=".55"/><circle cx="29.5" cy="20" r="2.4" fill="currentColor" opacity=".55"/></symbol>
+<symbol id="m-pin" viewBox="0 0 48 48"><path d="M24 4c7.7 0 13 5.2 13 12.4C37 27.6 24 44 24 44S11 27.6 11 16.4C11 9.2 16.3 4 24 4z" fill="currentColor"/><circle cx="24" cy="16.6" r="5.6" fill="#fff" opacity=".94"/></symbol>
     <symbol id="m-bulb" viewBox="0 0 48 48"><path d="M24 4a15 15 0 0 1 8.6 27.2c-.9.7-1.4 1.5-1.6 2.6l-.3 1.7H17.3l-.3-1.7c-.2-1.1-.7-1.9-1.6-2.6A15 15 0 0 1 24 4z" fill="currentColor"/><rect x="17.6" y="38" width="12.8" height="3" rx="1.5" fill="currentColor" opacity=".8"/><rect x="19.4" y="43" width="9.2" height="3" rx="1.5" fill="currentColor" opacity=".6"/><path d="M19 14.5A8.6 8.6 0 0 1 24 12" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/></symbol>
   </defs>
 </svg>
@@ -64,6 +65,7 @@
     <div class="modebar" role="tablist">
       <button id="modeBook" class="modebtn on" role="tab"></button>
       <button id="modeCard" class="modebtn" role="tab"></button>
+      <button id="modeQuiz" class="modebtn" role="tab"></button>
       <button id="modeMap" class="modebtn" role="tab"></button>
     </div>
   </div>
@@ -83,6 +85,7 @@
   <div class="deck-tools">
     <label><span id="genreLab"></span><select id="deckGenre"></select></label>
     <button id="shuffleBtn" class="toolbtn"></button>
+    <label class="checklab"><input type="checkbox" id="deckReviewOnly"><span id="deckReviewLab"></span></label>
   </div>
   <div class="deck-stage">
     <div class="fcard" id="fcard" tabindex="0" role="button" aria-label="flashcard">
@@ -105,6 +108,41 @@
     <button id="prevBtn" class="toolbtn"></button>
     <span id="deckCount"></span>
     <button id="nextBtn" class="toolbtn"></button>
+  </div>
+  <div class="deck-actions">
+    <button id="deckSpeak" class="toolbtn"></button>
+    <button id="deckKnown" class="toolbtn"></button>
+  </div>
+</main>
+
+<main id="quizView" hidden>
+  <div class="quiz-tools">
+    <label><span id="quizGenreLab"></span><select id="quizGenre"></select></label>
+    <label><span id="quizDirLab"></span><select id="quizDir">
+      <option value="toLearn"></option>
+      <option value="toDisp"></option>
+    </select></label>
+    <label class="checklab"><input type="checkbox" id="quizReviewOnly"><span id="quizReviewLab"></span></label>
+    <button id="quizStart" class="toolbtn primary"></button>
+  </div>
+  <p class="quiz-empty" id="quizEmpty" hidden></p>
+  <div class="quiz-stage" id="quizStage" hidden>
+    <div class="quiz-prog"><span id="quizProg"></span><span id="quizScoreLive"></span></div>
+    <div class="quiz-card">
+      <div class="fgenre" id="quizGenreName"></div>
+      <div class="quiz-word" id="quizWord"></div>
+      <button id="quizSpeak" class="toolbtn small"></button>
+    </div>
+    <div class="quiz-choices" id="quizChoices"></div>
+    <div class="quiz-feedback" id="quizFeedback" hidden></div>
+    <button id="quizNext" class="toolbtn primary" hidden></button>
+  </div>
+  <div class="quiz-result" id="quizResult" hidden>
+    <div class="quiz-score" id="quizScoreText"></div>
+    <div class="d-sec" id="quizMissedTitle"></div>
+    <div id="quizMissed"></div>
+    <p class="quiz-perfect" id="quizPerfect" hidden></p>
+    <button id="quizAgain" class="toolbtn primary"></button>
   </div>
 </main>
 
