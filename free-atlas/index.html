@@ -426,6 +426,14 @@ table.ptable{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13
       <div class="g-step"><span class="g-n">3</span><p><b id="gT3"></b><span id="gB3"></span></p></div>
     </div>
   </header>
+  <nav id="deepEntrances" aria-label="Immersive entrances" style="max-width:1060px;margin:0 auto;padding:0 16px 6px;">
+    <div id="entKick" style="font-size:11px;letter-spacing:.3em;color:var(--dim,#D98A94);margin:2px 0 10px;"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+      <a id="entCorridor" href="./corridor.html" style="display:block;padding:18px;border:1px solid var(--line,#4E0813);border-radius:14px;background:linear-gradient(160deg,#1c030d,#12020a);color:var(--bone,#FFE8EB);text-decoration:none;font-weight:800;font-size:16.5px;letter-spacing:.03em;line-height:1.45;"></a>
+      <a id="entWalk" href="./walk.html" style="display:block;padding:18px;border:1px solid var(--line,#4E0813);border-radius:14px;background:linear-gradient(160deg,#1c030d,#12020a);color:var(--bone,#FFE8EB);text-decoration:none;font-weight:800;font-size:16.5px;letter-spacing:.03em;line-height:1.45;"></a>
+      <a id="entRide" href="./ride.html" style="display:block;padding:18px;border:1px solid var(--line,#4E0813);border-radius:14px;background:linear-gradient(160deg,#1c030d,#12020a);color:var(--bone,#FFE8EB);text-decoration:none;font-weight:800;font-size:16.5px;letter-spacing:.03em;line-height:1.45;"></a>
+    </div>
+  </nav>
 
   <section id="entrance"></section>
 
@@ -441,7 +449,16 @@ table.ptable{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13
   <main id="shelves"></main>
   <section id="extras"></section>
 
-  <footer class="foot"><p data-i18n="footerNote"></p></footer>
+  <footer class="foot"><!-- X-2 footer elevation (footer.design grammar) for FREE ATLAS.
+     INSERT: immediately BEFORE the room's existing <footer> content (or as the
+     first child of the existing <footer>). Do not remove or move the existing
+     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">FREE ATLAS</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain-globe/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+</div>
+<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--line);color:var(--bone)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--bone)}</style>
+<p data-i18n="footerNote"></p></footer>
 </div>
 
 <script>
@@ -3128,5 +3145,23 @@ else init();
 
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+<script>
+/* lane-d 2026-12-22: labels for the two immersive entrances (corridor / night walk). Follows localStorage "studio-lang". */
+(function(){
+  var LBL={
+    kick:{ja:"もうひとつの入口",en:"Another way in",ko:"또 하나의 입구",es:"Otra entrada",fr:"Une autre entrée",zh:"另一个入口",zht:"另一個入口",pt:"Outra entrada",de:"Ein weiterer Eingang",it:"Un altro ingresso"},
+    corridor:{ja:"回廊を歩く — 発見の回廊",en:"Walk the corridor of findings",ko:"발견의 회랑을 걷다",es:"Recorre el pasillo de los hallazgos",fr:"Parcourir le couloir des découvertes",zh:"走进发现回廊",zht:"走進發現回廊",pt:"Percorra o corredor das descobertas",de:"Durch den Korridor der Funde gehen",it:"Percorri il corridoio delle scoperte"},
+    walk:{ja:"夜の街を歩く",en:"Walk the night street",ko:"밤거리를 걷다",es:"Paseo por la calle nocturna",fr:"Promenade dans la rue nocturne",zh:"夜街漫步",zht:"夜街漫步",pt:"Passeio pela rua noturna",de:"Gang durch die Nachtstraße",it:"Passeggiata nella via notturna"},
+    ride:{ja:"モノに乗る — 発見はモノが運ぶ",en:"Ride the thing itself — the find carries you",ko:"사물에 타다 — 발견이 너를 운반한다",es:"Súbete a la cosa misma: el hallazgo te lleva",fr:"Montez sur la chose même — la trouvaille vous porte",zh:"乘上物品本身——由发现载着你走",zht:"乘上物品本身——由發現載著你走",pt:"Suba na própria coisa — o achado leva você",de:"Steig auf das Ding selbst — der Fund trägt dich",it:"Sali sulla cosa stessa: il ritrovamento ti trasporta"}};
+  function cur(){ try{ var v=localStorage.getItem("studio-lang"); if(v&&LBL.kick[v]) return v; }catch(e){} return "ja"; }
+  function upd(){ var l=cur();
+    var k=document.getElementById("entKick"), c=document.getElementById("entCorridor"), w=document.getElementById("entWalk"), r=document.getElementById("entRide");
+    if(k) k.textContent=LBL.kick[l]; if(c) c.textContent=LBL.corridor[l]; if(w) w.textContent=LBL.walk[l]; if(r) r.textContent=LBL.ride[l]; }
+  upd();
+  var prev=window.__STUDIO_APPLY_LANG__;
+  window.__STUDIO_APPLY_LANG__=function(l){ if(prev) prev(l); upd(); };
+  setInterval(upd, 2000);
+})();
+</script>
 </body>
 </html>
