@@ -6,6 +6,11 @@
 <title>宇宙図鑑 COSMOS</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='13' fill='%23e8b34b'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='9' fill='none' stroke='%237fd4ff' stroke-width='4' transform='rotate(-18 32 32)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<style>
+.sky-fold-btn{background:none;border:1px solid rgba(232,179,75,.45);color:#e8b34b;border-radius:999px;width:34px;height:34px;font-size:14px;line-height:1;cursor:pointer;margin-left:auto;flex:none;align-self:center;transition:transform .2s}
+.sky-section.sky-folded .sky-fold-btn{transform:rotate(-90deg)}
+.sky-section.sky-folded #skyWrap{display:none}
+</style>
 </head>
 <body>
 <a class="studio-pill" href="../index.html" aria-label="STUDIO">STUDIO</a>
@@ -21,10 +26,11 @@
 </header>
 
 <main>
-  <section class="sky-section" aria-label="Tonight">
+  <section class="sky-section sky-folded" aria-label="Tonight">
     <div class="sky-head">
       <h2 data-i18n="tonightSky"></h2>
       <span id="skyClock" class="sky-clock"></span>
+      <button type="button" id="skyFoldBtn" class="sky-fold-btn" aria-expanded="false" aria-controls="skyWrap">&#9662;</button>
     </div>
     <div id="skyWrap" class="sky-wrap">
       <canvas id="skyCanvas"></canvas>
@@ -88,6 +94,8 @@
 <script src="astro.js"></script>
 <script src="tle-fallback.js"></script>
 <script src="satellite.min.js"></script>
+<script src="art-data.js"></script>
 <script src="app.js"></script>
+<script>(function(){var b=document.getElementById("skyFoldBtn");if(!b)return;var sec=b.closest(".sky-section");b.addEventListener("click",function(){var f=sec.classList.toggle("sky-folded");b.setAttribute("aria-expanded",String(!f));if(!f){requestAnimationFrame(function(){window.dispatchEvent(new Event("resize"));});}});})();</script>
 </body>
 </html>

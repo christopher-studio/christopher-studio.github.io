@@ -23,6 +23,7 @@ window.I18N = {
 "astroView":{"ja":"天文学の視点","en":"The astronomy view","ko":"천문학의 관점","es":"La mirada de la astronomía","fr":"Le regard de l’astronomie","zh":"天文学的视角","zht":"天文學的視角","pt":"O olhar da astronomia","de":"Der Blick der Astronomie","it":"Lo sguardo dell’astronomia"},
 "spaceView":{"ja":"宇宙飛行の視点","en":"The spaceflight view","ko":"우주 비행의 관점","es":"La mirada del vuelo espacial","fr":"Le regard du vol spatial","zh":"航天的视角","zht":"航太的視角","pt":"O olhar do voo espacial","de":"Der Blick der Raumfahrt","it":"Lo sguardo del volo spaziale"},
 "fact":{"ja":"この天体について","en":"About this object","ko":"이 천체에 대해","es":"Sobre este objeto","fr":"À propos de cet objet","zh":"关于这个天体","zht":"關於這個天體","pt":"Sobre este objeto","de":"Über dieses Objekt","it":"Su questo oggetto"},
+"artToggle":{"ja":"星座絵","en":"Constellation art","ko":"별자리 그림","es":"Arte de la constelación","fr":"Art de la constellation","zh":"星座古图","zht":"星座古圖","pt":"Arte da constelação","de":"Sternbildkunst","it":"Arte della costellazione"},
 "tonight":{"ja":"今夜の見え方","en":"Tonight here","ko":"오늘 밤의 모습","es":"Esta noche aquí","fr":"Ce soir ici","zh":"今夜在这里","zht":"今夜在這裡","pt":"Esta noite aqui","de":"Heute Nacht hier","it":"Stanotte qui"},
 "rise":{"ja":"出","en":"Rise","ko":"뜸","es":"Salida","fr":"Lever","zh":"升起","zht":"升起","pt":"Nascer","de":"Aufgang","it":"Sorgere"},
 "set":{"ja":"没","en":"Set","ko":"짐","es":"Puesta","fr":"Coucher","zh":"落下","zht":"落下","pt":"Pôr-se","de":"Untergang","it":"Tramonto"},

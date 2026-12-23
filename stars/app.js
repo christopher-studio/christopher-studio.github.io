@@ -683,7 +683,18 @@ function makePlate(draw, size){
   draw(c, cv.width);
   return cv;
 }
-function plateConst(abbr){
+/* ----- constellation art overlay: classical atlas figures, detail plate only ----- */
+var ART_ON=true; try{ ART_ON=localStorage.getItem('cosmos-art')!=='0'; }catch(e){}
+var ART_CACHE={};
+function artReady(abbr){ var im=ART_CACHE[abbr]; return !!(im && im.complete && im.naturalWidth); }
+function loadArt(abbr, cb){
+  if(ART_CACHE[abbr]){ if(artReady(abbr)) cb(); return; }
+  var im=new Image();
+  im.onload=function(){ cb(); };
+  im.src='art/'+abbr.toLowerCase()+'.png';
+  ART_CACHE[abbr]=im;
+}
+function plateConst(abbr, detail){
   var c=constMap[abbr]; if(!c) return makePlate(function(){});
   var stars=(starsByCon[abbr]||[]).slice();
   var lines=SKY.lines[abbr]||[];
@@ -697,9 +708,15 @@ function plateConst(abbr){
   var minX=Math.min.apply(null,xs), maxX=Math.max.apply(null,xs);
   var minY=Math.min.apply(null,decs), maxY=Math.max.apply(null,decs);
   var span=Math.max(maxX-minX, maxY-minY, 4);
-  return makePlate(function(g, S){
+  var cv=makePlate(function(g, S){
     var pad=S*0.1, sc=(S-2*pad)/span;
     function XY(r, d){ return [pad+(uw(r)*Math.cos(c.anchorDec*Math.PI/180)-minX)*sc, S-(pad+(d-minY)*sc)]; }
+    if(detail && ART_ON && window.CONST_ART && CONST_ART[abbr] && artReady(abbr)){
+      var aw=(maxX-minX)*sc, ah=(maxY-minY)*sc, im=ART_CACHE[abbr], ia=im.naturalWidth/im.naturalHeight;
+      var dw=aw, dh=aw/ia; if(dh>ah){ dh=ah; dw=ah*ia; }
+      var k=CONST_ART[abbr]; if(typeof k==='number' && k>0 && k!==1){ dw*=k; dh*=k; }
+      g.drawImage(im, pad+(aw-dw)/2, S-pad-(ah+dh)/2, dw, dh);
+    }
     g.strokeStyle='rgba(232,179,75,0.75)'; g.lineWidth=Math.max(1, S/160);
     lines.forEach(function(seg){ g.beginPath(); seg.forEach(function(p,i){ var xy=XY(p[0],p[1]); i?g.lineTo(xy[0],xy[1]):g.moveTo(xy[0],xy[1]); }); g.stroke(); });
     stars.forEach(function(s){
@@ -709,6 +726,12 @@ function plateConst(abbr){
     /* faint background stars */
     for(var i=0;i<26;i++){ var x=((i*67)%S), y=((i*97)%S); g.fillStyle='rgba(200,215,255,0.25)'; g.fillRect(x,y,1.3,1.3); }
   });
+  if(detail && ART_ON && window.CONST_ART && CONST_ART[abbr] && !artReady(abbr)){
+    loadArt(abbr, function(){
+      if(cv.isConnected && ART_ON){ var f=plateConst(abbr, true); f.className='plate-lg'; cv.replaceWith(f); }
+    });
+  }
+  return cv;
 }
 function plateDSO(d){
   return makePlate(function(g, S){
@@ -965,8 +988,20 @@ function buildConstDetail(body, c, now){
   factRow(tbl, t('area'), c.area+' '+t('sqDeg')+' · '+fmt('rankOf',{n:c.rank}));
   var anchorPP=A.precess(c.anchorRa/15, c.anchorDec, now);
   factRow(tbl, t('season'), bestSeason(anchorPP.ra)+' '+t('seasonNote'));
-  var hero=heroWith(plateConst(c.abbr), L(c.names), tbl);
+  var hero=heroWith(plateConst(c.abbr, true), L(c.names), tbl);
   body.appendChild(hero);
+  if(window.CONST_ART && CONST_ART[c.abbr]){
+    var ab=el('button','art-toggle'+(ART_ON?' on':''), t('artToggle'));
+    ab.setAttribute('aria-pressed', ART_ON?'true':'false');
+    ab.addEventListener('click', function(){
+      ART_ON=!ART_ON;
+      try{ localStorage.setItem('cosmos-art', ART_ON?'1':'0'); }catch(e){}
+      ab.classList.toggle('on', ART_ON); ab.setAttribute('aria-pressed', ART_ON?'true':'false');
+      var old=hero.querySelector('canvas.plate-lg');
+      if(old){ var f=plateConst(c.abbr, true); f.className='plate-lg'; old.replaceWith(f); }
+    });
+    hero.querySelector('.detail-facts').appendChild(ab);
+  }
   body.appendChild(tonightBlock(fixedRaDec(anchorPP.ra, anchorPP.dec), 0));
   /* main stars */
   var s=el('section','detail-sec'); s.appendChild(el('h3','',t('mainStars')));

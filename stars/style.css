@@ -91,6 +91,8 @@ main{max-width:1180px;margin:0 auto;padding:0 12px 40px}
   max-width:860px;width:100%;margin:0 auto}
 .detail-hero{display:flex;gap:16px;flex-wrap:wrap}
 .detail-hero .plate-lg{width:min(300px,80vw);aspect-ratio:1/1;border-radius:14px;border:1px solid var(--border);background:#04060f}
+.art-toggle{margin-top:12px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:13px;cursor:pointer}
+.art-toggle.on{border-color:#e8b34b;color:#e8b34b}
 .detail-facts{flex:1;min-width:220px}
 .detail-facts h2{margin:2px 0 8px;font-size:24px}
 .fact-table{width:100%;border-collapse:collapse;font-size:14px}
