@@ -140,7 +140,16 @@ footer .foot-note{font-size:12.5px;margin-top:6px}
   </ul>
 </section>
 
-<footer>
+<footer><!-- X-2 footer elevation (footer.design grammar) for FILLERS.
+     INSERT: immediately BEFORE the room's existing <footer> content (or as the
+     first child of the existing <footer>). Do not remove or move the existing
+     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">FILLERS</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain-globe/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+</div>
+<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--line);color:var(--ink)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--mut);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--ink)}</style>
+
   <div class="brand">CHRISTOPHER STUDIO</div>
   <div class="foot-note" data-i18n="foot">『残らない言葉たち』第1話のカウンター・モデルから</div>
 </footer>
@@ -462,7 +471,7 @@ thanksL:{ja:"1人1日の「ありがとう」",en:"“Thank you”s per person p
 signName:{ja:"手話（4言語）",en:"Sign languages (4)",ko:"수어 (4개)",es:"Lenguas de señas (4)",fr:"Langues des signes (4)",zh:"手语（四种）",pt:"Línguas de sinais (4)",de:"Gebärdensprachen (4)"},
 signNote:{ja:"手話は「言葉の数」では数えません。このカウンターは4つの手話の「ありがとう」そのものを数えています。話し言葉のカウンターが毎秒数十万〜数百万なのに対し、こちらは毎秒58回。その落差は計算ミスではなく、この展示の要点です。",en:"Sign is not counted in words. This counter counts “thank you” itself, in four sign languages. The spoken counters run at hundreds of thousands to millions per second; this one runs at 58 per second. That gap is not a modelling error — it is the point of this exhibit.",ko:"수어는 '말의 수'로 세지 않습니다. 이 카운터는 네 가지 수어의 '고마워' 그 자체를 셉니다. 말 카운터가 초당 수십만~수백만인 데 비해 이쪽은 초당 58회. 그 차이는 계산 실수가 아니라 이 전시의 요점입니다.",es:"La lengua de señas no se cuenta en palabras. Este contador cuenta el «gracias» en sí, en cuatro lenguas de señas. Los contadores hablados van de cientos de miles a millones por segundo; este va a 58 por segundo. Esa diferencia no es un error del modelo: es el sentido de esta exposición.",fr:"La langue des signes ne se compte pas en mots. Ce compteur compte le « merci » lui-même, dans quatre langues des signes. Les compteurs parlés tournent à des centaines de milliers, voire des millions par seconde ; celui-ci tourne à 58 par seconde. Cet écart n'est pas une erreur de modèle — c'est le propos de cette exposition.",zh:"手语不按“词数”计。这个计数器数的是四种手语中“谢谢”本身。口语计数器每秒数十万到数百万，而这个每秒58次。这个落差不是模型错误——正是本展览的要点。",pt:"A língua de sinais não se conta em palavras. Este contador conta o próprio “obrigado”, em quatro línguas de sinais. Os contadores falados rodam de centenas de milhares a milhões por segundo; este roda a 58 por segundo. Essa diferença não é um erro do modelo — é o ponto desta exposição.",de:"Gebärdensprache wird nicht in Wörtern gezählt. Dieser Zähler zählt das „Danke“ selbst — in vier Gebärdensprachen. Die gesprochenen Zähler laufen mit Hunderttausenden bis Millionen pro Sekunde; dieser mit 58 pro Sekunde. Dieser Abstand ist kein Modellfehler — er ist der Punkt dieser Ausstellung."},
 modelH:{ja:"数え方 — モデルと出典",en:"How this is counted — model & sources",ko:"세는 법 — 모델과 출처",es:"Cómo se cuenta — modelo y fuentes",fr:"Comment c'est compté — modèle et sources",zh:"计数方法——模型与出处",pt:"Como se conta — modelo e fontes",de:"Wie gezählt wird — Modell & Quellen"},
-modelBody:{ja:"1日の使用回数 = 話者数 × 16,000語/日 × 登場する言葉の割合。16,000語は Mehl ら（2007, Science）が実測した「1人が1日に話す語数」、話者数は Ethnologue（2025）の L1+L2 人口です。割合はコーパス実測がある言語はそれを使い、無い言語は最も近い実測値からの推計で、「推計」の印を付けています。カウンターは UTC の今日0時からの経過時間で1日分を按分し、毎フレーム滑らかに増えます。手話だけは別モデル：4言語の使用者数 × 1人1日の「ありがとう」6回（OnePoll, 2023）。",en:"Daily uses = speakers × 16,000 words/day × the cast words' share of speech. The 16,000 comes from Mehl et al. (2007, Science), who measured how many words a person speaks per day; speaker counts are Ethnologue (2025) L1+L2 populations. Where a corpus measurement exists for the share, it is used; where it does not, the share is an estimate from the closest measured analogue and is flagged “estimate”. Each counter prorates the daily total by the time elapsed since 00:00 UTC and rises smoothly, frame by frame. Sign uses a different model: users of the four languages × 6 thank-yous per person per day (OnePoll, 2023).",ko:"하루 사용 횟수 = 화자 수 × 하루 16,000단어 × 등장하는 말들의 비율. 16,000단어는 Mehl 등(2007, Science)이 실측한 '한 사람이 하루에 말하는 단어 수', 화자 수는 Ethnologue(2025)의 L1+L2 인구입니다. 비율은 코퍼스 실측이 있는 언어는 그것을 쓰고, 없는 언어는 가장 가까운 실측값에서 추정한 값에 '추정' 표시를 붙였습니다. 카운터는 UTC 오늘 0시부터의 경과 시간으로 하루 분량을 나누어 매 프레임 부드럽게 오릅니다. 수어만 다른 모델: 네 언어의 사용자 수 × 1인 1일 '고마워' 6회(OnePoll, 2023).",es:"Usos por día = hablantes × 16.000 palabras/día × la parte de las palabras protagonistas. Las 16.000 vienen de Mehl et al. (2007, Science), que midieron cuántas palabras dice una persona al día; los hablantes son poblaciones L1+L2 de Ethnologue (2025). Cuando existe una medición de corpus para la parte, se usa; cuando no, es una estimación desde el análogo medido más cercano y lleva la marca «estimación». Cada contador prorratea el total diario según el tiempo pasado desde las 00:00 UTC y sube suavemente, fotograma a fotograma. Las señas usan otro modelo: usuarios de las cuatro lenguas × 6 «gracias» por persona y día (OnePoll, 2023).",fr:"Utilisations par jour = locuteurs × 16 000 mots/jour × la part des mots comptés. Les 16 000 viennent de Mehl et al. (2007, Science), qui ont mesuré le nombre de mots prononcés par jour ; les effectifs sont les populations L1+L2 d'Ethnologue (2025). Quand une mesure de corpus existe pour la part, elle est utilisée ; sinon, c'est une estimation d'après l'analogue mesuré le plus proche, signalée « estimation ». Chaque compteur répartit le total du jour selon le temps écoulé depuis 00:00 UTC et monte en douceur, image par image. Les langues des signes suivent un autre modèle : utilisateurs des quatre langues × 6 « merci » par personne et par jour (OnePoll, 2023).",zh:"每日使用次数 = 使用者人数 × 每天16,000词 × 所数词语的占比。16,000词来自 Mehl 等人（2007, Science）实测的“每人每天说出的词数”；人数为 Ethnologue（2025）的 L1+L2 人口。占比有语料库实测的语言采用实测值；没有的语言则由最接近的实测值推算，并标注“估算”。每个计数器按 UTC 今日0点以来经过的时间对每日总量进行按分，并逐帧平滑增长。手语采用不同模型：四种语言的使用者人数 × 每人每天6次“谢谢”（OnePoll, 2023）。",pt:"Usos por dia = falantes × 16.000 palavras/dia × a parcela das palavras contadas. As 16.000 vêm de Mehl et al. (2007, Science), que mediram quantas palavras uma pessoa fala por dia; os falantes são populações L1+L2 do Ethnologue (2025). Quando há medição de corpus para a parcela, ela é usada; quando não há, é uma estimativa a partir do análogo medido mais próximo, marcada como «estimativa». Cada contador rateia o total diário pelo tempo decorrido desde 00:00 UTC e sobe suavemente, quadro a quadro. As línguas de sinais usam outro modelo: usuários das quatro línguas × 6 “obrigados” por pessoa por dia (OnePoll, 2023).",de:"Nutzung pro Tag = Sprecher × 16.000 Wörter/Tag × Anteil der gezählten Worte. Die 16.000 stammen von Mehl et al. (2007, Science), die gemessen haben, wie viele Wörter ein Mensch pro Tag spricht; die Sprecherzahlen sind L1+L2-Bevölkerungen aus Ethnologue (2025). Wo es eine Korpusmessung für den Anteil gibt, wird sie verwendet; wo nicht, ist er eine Schätzung aus dem nächsten gemessenen Analogon und als „Schätzung“ markiert. Jeder Zähler teilt die Tagesmenge nach der seit 00:00 UTC verstrichenen Zeit und steigt gleichmäßig, Bild für Bild. Gebärdensprache nutzt ein anderes Modell: Nutzer der vier Sprachen × 6 „Danke“ pro Person und Tag (OnePoll, 2023)."},
+modelBody:{ja:"1日の使用回数 = 話者数 × 16,000語/日 × 登場する言葉の割合。16,000語は Mehl ら（2007, Science）が実測した「1人が1日に話す語数」、話者数は Ethnologue（2025）の L1+L2 人口です。割合はコーパス実測がある言語はそれを使い、無い言語は最も近い実測値からの推計で、「推計」の印を付けています。カウンターは UTC の今日0時からの経過時間で1日分を按分し、毎フレーム滑らかに増えます。手話だけは別モデル：4言語の使用者数 × 1人1日の「ありがとう」6回（OnePoll, 2023）。なお「フィラー」の顔ぶれは言語ごとに違います。日本語の「すごい」「やばい」のような強め言葉、ドイツ語の halt／eben のような心の向きを示す小詞（モーダル粒子）まで含めて、その言語で会話をつなぐ言葉を集めています。",en:"Daily uses = speakers × 16,000 words/day × the cast words' share of speech. The 16,000 comes from Mehl et al. (2007, Science), who measured how many words a person speaks per day; speaker counts are Ethnologue (2025) L1+L2 populations. Where a corpus measurement exists for the share, it is used; where it does not, the share is an estimate from the closest measured analogue and is flagged “estimate”. Each counter prorates the daily total by the time elapsed since 00:00 UTC and rises smoothly, frame by frame. Sign uses a different model: users of the four languages × 6 thank-yous per person per day (OnePoll, 2023). Note that what counts as a “filler” differs by language: each list gathers the words that keep conversation moving in that language — including intensifiers like Japanese sugoi/yabai (“amazing” / “whoa”) and modal particles like German halt/eben, small words that shade attitude rather than fill a pause.",ko:"하루 사용 횟수 = 화자 수 × 하루 16,000단어 × 등장하는 말들의 비율. 16,000단어는 Mehl 등(2007, Science)이 실측한 '한 사람이 하루에 말하는 단어 수', 화자 수는 Ethnologue(2025)의 L1+L2 인구입니다. 비율은 코퍼스 실측이 있는 언어는 그것을 쓰고, 없는 언어는 가장 가까운 실측값에서 추정한 값에 '추정' 표시를 붙였습니다. 카운터는 UTC 오늘 0시부터의 경과 시간으로 하루 분량을 나누어 매 프레임 부드럽게 오릅니다. 수어만 다른 모델: 네 언어의 사용자 수 × 1인 1일 '고마워' 6회(OnePoll, 2023). '필러'의 얼굴은 언어마다 다릅니다. 일본어의 '진짜' 같은 강조어, 독일어 halt/eben 같은 태도를 나타내는 작은 말(양태 불변화사)까지, 그 언어로 대화를 이어가는 말들을 모았습니다.",es:"Usos por día = hablantes × 16.000 palabras/día × la parte de las palabras protagonistas. Las 16.000 vienen de Mehl et al. (2007, Science), que midieron cuántas palabras dice una persona al día; los hablantes son poblaciones L1+L2 de Ethnologue (2025). Cuando existe una medición de corpus para la parte, se usa; cuando no, es una estimación desde el análogo medido más cercano y lleva la marca «estimación». Cada contador prorratea el total diario según el tiempo pasado desde las 00:00 UTC y sube suavemente, fotograma a fotograma. Las señas usan otro modelo: usuarios de las cuatro lenguas × 6 «gracias» por persona y día (OnePoll, 2023). Qué cuenta como muletilla varía por lengua: cada lista reúne las palabras que mantienen la conversación en marcha en esa lengua, incluidos intensificadores y partículas modales como el halt/eben alemán, que matizan la actitud en vez de llenar una pausa.",fr:"Utilisations par jour = locuteurs × 16 000 mots/jour × la part des mots comptés. Les 16 000 viennent de Mehl et al. (2007, Science), qui ont mesuré le nombre de mots prononcés par jour ; les effectifs sont les populations L1+L2 d'Ethnologue (2025). Quand une mesure de corpus existe pour la part, elle est utilisée ; sinon, c'est une estimation d'après l'analogue mesuré le plus proche, signalée « estimation ». Chaque compteur répartit le total du jour selon le temps écoulé depuis 00:00 UTC et monte en douceur, image par image. Les langues des signes suivent un autre modèle : utilisateurs des quatre langues × 6 « merci » par personne et par jour (OnePoll, 2023). Ce qui compte comme mot de remplissage varie selon la langue : chaque liste rassemble les mots qui font avancer la conversation dans cette langue, y compris des renforçateurs et des particules modales comme le halt/eben allemand, qui nuancent l'attitude au lieu de combler un silence.",zh:"每日使用次数 = 使用者人数 × 每天16,000词 × 所数词语的占比。16,000词来自 Mehl 等人（2007, Science）实测的“每人每天说出的词数”；人数为 Ethnologue（2025）的 L1+L2 人口。占比有语料库实测的语言采用实测值；没有的语言则由最接近的实测值推算，并标注“估算”。每个计数器按 UTC 今日0点以来经过的时间对每日总量进行按分，并逐帧平滑增长。手语采用不同模型：四种语言的使用者人数 × 每人每天6次“谢谢”（OnePoll, 2023）。“填充词”的构成因语言而异：每份列表收集的是在该语言中推动对话的词，包括强调词，以及德语 halt/eben 这类表示态度的语气小词（情态助词）。",pt:"Usos por dia = falantes × 16.000 palavras/dia × a parcela das palavras contadas. As 16.000 vêm de Mehl et al. (2007, Science), que mediram quantas palavras uma pessoa fala por dia; os falantes são populações L1+L2 do Ethnologue (2025). Quando há medição de corpus para a parcela, ela é usada; quando não há, é uma estimativa a partir do análogo medido mais próximo, marcada como «estimativa». Cada contador rateia o total diário pelo tempo decorrido desde 00:00 UTC e sobe suavemente, quadro a quadro. As línguas de sinais usam outro modelo: usuários das quatro línguas × 6 “obrigados” por pessoa por dia (OnePoll, 2023). O que conta como vício de linguagem varia por língua: cada lista reúne as palavras que mantêm a conversa andando naquela língua, incluindo intensificadores e partículas modais como o halt/eben alemão, que matizam a atitude em vez de preencher uma pausa.",de:"Nutzung pro Tag = Sprecher × 16.000 Wörter/Tag × Anteil der gezählten Worte. Die 16.000 stammen von Mehl et al. (2007, Science), die gemessen haben, wie viele Wörter ein Mensch pro Tag spricht; die Sprecherzahlen sind L1+L2-Bevölkerungen aus Ethnologue (2025). Wo es eine Korpusmessung für den Anteil gibt, wird sie verwendet; wo nicht, ist er eine Schätzung aus dem nächsten gemessenen Analogon und als „Schätzung“ markiert. Jeder Zähler teilt die Tagesmenge nach der seit 00:00 UTC verstrichenen Zeit und steigt gleichmäßig, Bild für Bild. Gebärdensprache nutzt ein anderes Modell: Nutzer der vier Sprachen × 6 „Danke“ pro Person und Tag (OnePoll, 2023). Was als Füllwort zählt, ist je nach Sprache anders: Jede Liste sammelt die Wörter, die ein Gespräch in dieser Sprache am Laufen halten — auch Verstärker und Modalpartikeln wie halt/eben, die Haltung färben statt eine Pause zu füllen."},
 sourcesH:{ja:"出典",en:"Sources",ko:"출처",es:"Fuentes",fr:"Sources",zh:"出处",pt:"Fontes",de:"Quellen"},
 foot:{ja:"『残らない言葉たち』第1話のカウンター・モデルから",en:"From the counter model of “The Forgettable Words”, episode 1",ko:"『남지 않는 말들』 1화의 카운터 모델에서",es:"Del modelo de contador de «Las palabras que no quedan», episodio 1",fr:"D'après le modèle de compteur des « Mots qui ne restent pas », épisode 1",zh:"出自《不会被记住的话》第1集的计数模型",pt:"Do modelo de contador de “As palavras que não ficam”, episódio 1",de:"Aus dem Zählermodell von „Die Worte, die nicht bleiben“, Folge 1"}
 };
@@ -526,9 +535,18 @@ function renderHero(){
   Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(t){
     t.classList.toggle("on",t.getAttribute("data-id")===heroId);});
 }
+var gooTimer=null;
 function setHero(id,anim){
   heroId=id; renderHero();
-  if(anim){heroEl.classList.remove("swap");void heroEl.offsetWidth;heroEl.classList.add("swap");}
+  if(anim){heroEl.classList.remove("swap");void heroEl.offsetWidth;heroEl.classList.add("swap");
+    /* FL-2 (adoption 2026-12-22): gooey only at the switch seam — the hero-cast
+       pills are the elements replaced by a mode switch; .ad-goo is applied for
+       the duration of the swap animation (480ms) and then removed. */
+    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      hCast.classList.add("ad-goo");
+      if(gooTimer)clearTimeout(gooTimer);
+      gooTimer=setTimeout(function(){hCast.classList.remove("ad-goo");gooTimer=null;},480);
+    }}
 }
 
 /* ---------- wall ---------- */
@@ -538,7 +556,7 @@ var wall=document.getElementById("wall"), tileCounts={};
   var LOGMIN=6, LOGMAX=12;
   DATA.forEach(function(d){
     var b=document.createElement("button");
-    b.type="button"; b.className="tile"+(d.id==="sign"?" sign":"");
+    b.type="button"; b.className="tile uv-btn"+(d.id==="sign"?" sign":"");
     b.setAttribute("data-id",d.id); b.style.setProperty("--tc",d.c);
     var w=Math.max(4,Math.min(100,(Math.log10(d.daily)-LOGMIN)/(LOGMAX-LOGMIN)*100));
     b.innerHTML='<div class="t-name"></div><div class="t-lead"></div>'+
@@ -1860,6 +1878,64 @@ else init();
 </script>
 <!-- /STUDIO-ACCOUNT-SNIPPET v1.1 -->
 
+
+<!-- ============================================================
+     STUDIO adoption 2026-12-22, lane C — fillers (FL-1/FL-2/FL-3)
+     Single-file page: shared inventory is inlined here, no external files.
+     FL-1: Uiverse pure-CSS inventory (MIT) — see
+       ~/workspace/studio-adoption-2026-12-22/lane-c/shared/uiverse/CREDITS.md
+       uv-btn by 1osm (Uiverse.io). Only .uv-btn is used on this page:
+       the page has no checkbox, toggle or loading element (uv-check /
+       uv-toggle / uv-loader not applied — see lane REPORT).
+     FL-2: gooey recipe (recipes.css .ad-goo) — switch seam only.
+     FL-3: spring recipe (recipes.css --ad-spring) — scoped overrides at
+       the end of this block; no existing rule above is edited.
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ad-goo-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></defs></svg>
+<style>
+/* --- FL-1: uv-btn (from Uiverse.io by 1osm, MIT), colours tuned to fillers --- */
+:root{
+  --uv-btn-line:#FFB340;   /* fillers accent (--acc) */
+  --uv-btn-ink:var(--ink);
+  --ad-spring:cubic-bezier(.3,1.45,.5,1);
+}
+.uv-btn{
+  min-width:150px;height:50px;padding:0 18px;
+  background-color:transparent;color:var(--uv-btn-ink);
+  font-weight:bold;border:2px solid var(--uv-btn-line);
+  border-radius:20px;transition:all .3s;cursor:pointer;
+}
+.uv-btn:hover{transform:translateY(-10px);background-color:var(--uv-btn-line)}
+.uv-btn::after{transform:translateY(0)}
+/* Reconciliation (design invariance): .tile keeps its own box metrics,
+   border width, radius and panel background; uv-btn contributes the
+   per-tile accent outline colour and the hover lift + fill texture. */
+.tile.uv-btn{
+  --uv-btn-line:var(--tc,#FFB340);
+  min-width:0;height:auto;padding:15px 17px 13px;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  text-align:left;font-weight:400;
+  transition-property:transform,border-color;transition-duration:.18s,.18s;
+}
+.tile.uv-btn:hover{transform:translateY(-4px);background-color:var(--uv-btn-line);color:#17130A}
+.tile.uv-btn:hover .t-name,.tile.uv-btn:hover .t-lead,
+.tile.uv-btn:hover .t-count,.tile.uv-btn:hover .t-daily{color:#17130A}
+.tile.uv-btn:hover .bar{background:rgba(20,16,10,.18)}
+.tile.uv-btn:hover .bar i{background:#17130A}
+.tile.uv-btn:active{transform:scale(.97)}
+.tile.on{border-color:var(--tc,#FFB340)}
+/* --- FL-2: gooey, switch seam only (never on always-visible elements) --- */
+.ad-goo{filter:url(#ad-goo-filter)}
+@media (prefers-reduced-motion: reduce){
+  .uv-btn{transition:none}
+  .ad-goo{filter:none}
+}
+/* --- FL-3: spring overrides (scoped, end of page; existing rules untouched).
+       State transitions only: tile press/hover + hero swap rise.
+       Numeric counter updates are excluded by design. --- */
+.tile,.tile.uv-btn{transition-timing-function:var(--ad-spring),var(--ad-spring)}
+.hero.swap .hero-anim{animation-timing-function:var(--ad-spring)}
+</style>
 
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
