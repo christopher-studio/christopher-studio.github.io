@@ -174,8 +174,8 @@ window.__PHOTO_LENS__ = {
   "en": "Look at the quiet outline of Mt. Fuji standing across the bay. The water and townscape in front make the mountain's shape stand out all the more."
  },
  "assets/051_summit-signpost-nokogiriyama_IMG_1757.jpg": {
-  "ja": "山頂の道標と、その向こうに広がる眺めの関係を見る。縦長の画面で、標識が「ここまで来た」印として立つ。",
-  "en": "Look at the summit signpost and the view opening behind it. In the tall frame, the sign stands as a marker of having come this far."
+  "ja": "鋸山（千葉県）の山頂の道標と、その向こうに広がる眺めの関係を見る。縦長の画面で、標識が「ここまで来た」印として立つ。",
+  "en": "Look at the summit signpost on Mt. Nokogiri (Nokogiriyama, in Chiba, Japan) and the view opening behind it. In the tall frame, the sign stands as a marker of having come this far."
  },
  "assets/052_dead-tree-forest_IMG_1765.jpg": {
   "ja": "枯れ木の林の枝の線の複雑さを見る。葉がない分、木の骨格だけが模様になって空に描かれている。",
@@ -202,8 +202,8 @@ window.__PHOTO_LENS__ = {
   "en": "Look at the layered colors of the coral reef tank. The moving school of fish and the still coral — two speeds of time — live side by side."
  },
  "assets/060_rock-cave-shrine_IMG_3825.jpg": {
-  "ja": "岩の洞の中の祠に差す光の当たり方を見る。暗い岩肌の中で、小さな聖域だけが浮かび上がる明暗。",
-  "en": "Look at how the light falls on the small shrine inside the rock cave. Within the dark stone, only the tiny sanctuary emerges from the shadow."
+  "ja": "岩の洞の中の祠（ほこら＝岩場や道端に祀られる小さな神社の祠）に差す光の当たり方を見る。暗い岩肌の中で、小さな聖域だけが浮かび上がる明暗。",
+  "en": "Look at how the light falls on the small shrine (a hokora — a miniature Shinto shrine, the kind set into rock faces and roadsides in Japan) inside the rock cave. Within the dark stone, only the tiny sanctuary emerges from the shadow."
  },
  "assets/061_red-patterned-street-pillars_IMG_4307.jpg": {
   "ja": "赤い模様の柱の並びを、正方形の画面の模様として見る。通りの要素が、そのままデザインになっている。",
@@ -322,8 +322,8 @@ window.__PHOTO_LENS__ = {
   "en": "Look at the border between the real scene and its reflection on the lake at dusk. At the hour when water becomes a mirror, up and down pleasantly blur."
  },
  "assets/090_hornby-street-courthouse-vancouver_IMG_1125.jpg": {
-  "ja": "ホーンビーストリートの裁判所の建物の重厚さを、縦長の画面で見上げる。石の質感と縦の線が、建物の格を作っている。",
-  "en": "Look up at the courthouse on Hornby Street in the tall frame. The stone texture and vertical lines give the building its gravity."
+  "ja": "ホーンビーストリート（カナダ・バンクーバー中心部）の裁判所の建物の重厚さを、縦長の画面で見上げる。石の質感と縦の線が、建物の格を作っている。",
+  "en": "Look up at the courthouse on Hornby Street (in downtown Vancouver, Canada) in the tall frame. The stone texture and vertical lines give the building its gravity."
  },
  "assets/091_goose-night-silhouette_IMG_1304.jpg": {
   "ja": "夜のガチョウのシルエットを、縦長の画面の黒い形として見る。輪郭だけで鳥の存在感が伝わる、引き算の一枚。",
@@ -338,16 +338,16 @@ window.__PHOTO_LENS__ = {
   "en": "Look at the closeness between the white cat on the lap and its person. The frame's intimacy itself conveys the warmth of the relaxation."
  },
  "assets/094_bc-parliament-victoria_IMG_3201.jpg": {
-  "ja": "ビクトリアのBC州議事堂の建物の正面性を見る。左右対称に近い構図が、建物の格式を素直に伝えている。",
-  "en": "Look at the frontal presence of the BC Parliament building in Victoria. The near-symmetrical composition honestly conveys the building's formality."
+  "ja": "ビクトリア（カナダ・ブリティッシュコロンビア州の州都）の州議事堂の建物の正面性を見る。左右対称に近い構図が、建物の格式を素直に伝えている。",
+  "en": "Look at the frontal presence of the Parliament building in Victoria, capital of BC (British Columbia, Canada’s Pacific province). The near-symmetrical composition honestly conveys the building's formality."
  },
  "assets/095_coneflowers-closeup_IMG_3301.jpg": {
   "ja": "コーンフラワーの寄りの形と色を見る。縦長の画面で、花の造形が小さな彫刻のように立ち上がる。",
   "en": "Look closely at the coneflowers' shapes and colors. In the tall frame, each flower's form rises like a small sculpture."
  },
  "assets/096_burrard-bridge-walkway-dusk_IMG_3891.jpg": {
-  "ja": "夕暮れのバラード橋の歩道を進む視点で見る。橋の構造の線と、暮れていく空の色の重なり。",
-  "en": "See the Burrard Bridge walkway at dusk from a walker's viewpoint. The bridge's structural lines overlap with the darkening sky's colors."
+  "ja": "夕暮れのバラード橋（カナダ・バンクーバー）の歩道を進む視点で見る。橋の構造の線と、暮れていく空の色の重なり。",
+  "en": "See the walkway of the Burrard Bridge (in Vancouver, Canada) at dusk from a walker's viewpoint. The bridge's structural lines overlap with the darkening sky's colors."
  },
  "assets/097_birds-flock-over-skyline_IMG_3960.jpg": {
   "ja": "スカイラインの上を渡る鳥の群れの形を見る。建物の直線の上に、生き物の自由な曲線が重なっている。",
@@ -362,12 +362,12 @@ window.__PHOTO_LENS__ = {
   "en": "Compare the white of the snow-covered trees with the black lines of their branches. A winter scene is drawn not in color but in light and dark."
  },
  "assets/101_oculus-interior-nyc_IMG_4568.jpg": {
-  "ja": "オキュラスの内部の白い肋骨のような構造を、縦長の画面で見上げる。建築の骨格そのものが造形になっている。",
-  "en": "Look up at the Oculus interior's white rib-like structure in the tall frame. The building's skeleton itself becomes the sculpture."
+  "ja": "オキュラス（ニューヨークのワールドトレードセンター交通ハブ）の内部の白い肋骨のような構造を、縦長の画面で見上げる。建築の骨格そのものが造形になっている。",
+  "en": "Look up at the white rib-like structure inside the Oculus (the World Trade Center transport hub in New York City) in the tall frame. The building's skeleton itself becomes the sculpture."
  },
  "assets/102_manhattan-bridge-dumbo_IMG_4661.jpg": {
-  "ja": "建物の隙間から覗くマンハッタン橋の構図を見る。両側の壁が額縁になって、橋の塔が切り取られている。",
-  "en": "Look at the composition of the Manhattan Bridge glimpsed between buildings in DUMBO. The walls on both sides act as a frame, cropping the bridge tower."
+  "ja": "建物の隙間から覗くマンハッタン橋の構図を見る（ダンボ地区＝ニューヨーク・ブルックリンの橋の下の地区）。両側の壁が額縁になって、橋の塔が切り取られている。",
+  "en": "Look at the composition of the Manhattan Bridge glimpsed between buildings in DUMBO (the Brooklyn waterfront district in New York City, named for being Down Under the Manhattan Bridge Overpass). The walls on both sides act as a frame, cropping the bridge tower."
  },
  "assets/103_brooklyn-bridge-skyline_IMG_4683.jpg": {
   "ja": "ブルックリン橋とスカイラインを、縦長の画面に収める大胆さを見る。横に広い景色を縦で切ることで、橋のケーブルが主役になる。",
@@ -610,8 +610,8 @@ window.__PHOTO_LENS__ = {
   "en": "In the tall frame, quietly look at the sunset over the water. The vertical line of reflected light becomes the frame's axis."
  },
  "assets/IMG_3409.jpg": {
-  "ja": "日本の城の眺めを、周りの景色との関係で見る。白い壁と屋根の形が、緑の中でくっきりと浮かぶ。",
-  "en": "Look at the Japanese castle within its surrounding scenery. Its white walls and roof shape stand out clearly against the green."
+  "ja": "日本の城（戦国〜江戸時代の領主の要塞）の眺めを、周りの景色との関係で見る。白い壁と屋根の形が、緑の中でくっきりと浮かぶ。",
+  "en": "Look at the Japanese castle (a feudal-era fortress, home and symbol of a regional lord) within its surrounding scenery. Its white walls and roof shape stand out clearly against the green."
  },
  "assets/IMG_3439.jpg": {
   "ja": "夜の通りの横断標識を、正方形の画面で見る。暗闇の中で反射する標識が、街の小さな灯台のよう。",
