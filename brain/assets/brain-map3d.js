@@ -613,6 +613,27 @@
 
   /* ---------- pointer (orbit / pan / pinch / tap) ---------- */
   var dragging = false, pointers = {}, pinchD = 0, pinchMid = null;
+  var lastTap = null, resetAnim = null;
+  /* The default view = the rig the map opens with (see build():
+     tgt origin, rad 265, th 0.7, ph 1.12). Double-tap flies back to
+     it: flyTo carries target + radius, resetAnim carries the orbit
+     angles, both eased over the same 650ms. */
+  var HOME = { th: 0.7, ph: 1.12, rad: 265 };
+  function resetView() {
+    if (!rig || !camera) return;
+    interacted = true;
+    resetAnim = { t0: performance.now(), dur: 650, fth: rig.th, fph: rig.ph };
+    rig.vth = rig.vph = rig.vrad = 0; rig.panv.set(0, 0, 0);
+    flyTo(new THREE.Vector3(0, 0, 0), HOME.rad, 650);
+  }
+  function stepReset(now) {
+    if (!resetAnim || !rig) return;
+    var p = Math.max(0, Math.min(1, (now - resetAnim.t0) / resetAnim.dur));
+    var e = p * p * p * (p * (p * 6 - 15) + 10);
+    rig.th = resetAnim.fth + (HOME.th - resetAnim.fth) * e;
+    rig.ph = resetAnim.fph + (HOME.ph - resetAnim.fph) * e;
+    if (p >= 1) resetAnim = null;
+  }
   function bindPointer(canvas) {
     canvas.style.touchAction = "none";
     canvas.addEventListener("pointerdown", function (ev) {
@@ -630,6 +651,7 @@
         pinchMid = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
       }
       fly = null;
+      resetAnim = null;
     });
     canvas.addEventListener("pointermove", function (ev) {
       ev.stopPropagation();
@@ -644,8 +666,16 @@
         var nm = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
         if (pinchD > 0) {
           rig.vrad = 0;
+          var oldRad = rig.rad;
           rig.rad = Math.max(7, Math.min(430, rig.rad * (pinchD / Math.max(20, nd))));
+          /* focal pinch (common map grammar, 2026-12-23): the world
+             point under the pinch centre stays under it — shift the
+             target toward that point by the dolly fraction, on top
+             of the midpoint pan below */
+          var W = focalPoint(nm.x, nm.y);
+          if (W && oldRad > 0) rig.tgt.addScaledVector(W.sub(rig.tgt), 1 - rig.rad / oldRad);
           panBy(nm.x - pinchMid.x, nm.y - pinchMid.y, 0.6);
+          clampRig();
         }
         pinchD = nd; pinchMid = nm;
         return;
@@ -662,12 +692,24 @@
     function endPointer(ev) {
       ev.stopPropagation();
       var wasTap = false, tx = 0, ty = 0;
-      if (downInfo && downInfo.id === ev.pointerId && downInfo.moved < 7 && ev.timeStamp - downInfo.t < 500 && Object.keys(pointers).length === 1) {
+      if (downInfo && downInfo.id === ev.pointerId && downInfo.moved < 8 && ev.timeStamp - downInfo.t < 500 && Object.keys(pointers).length === 1) {
         wasTap = true; tx = ev.clientX; ty = ev.clientY;
       }
       delete pointers[ev.pointerId];
       if (!Object.keys(pointers).length) { dragging = false; downInfo = null; }
-      if (wasTap) handleTap(tx, ty);
+      if (wasTap) {
+        /* double-tap = reset to the default view (common map
+           grammar, 2026-12-23): a second tap within 320ms near the
+           first resets instead of selecting */
+        var now = ev.timeStamp; /* event time, not handler time */
+        if (lastTap && now - lastTap.t < 320 && Math.hypot(tx - lastTap.x, ty - lastTap.y) < 48) {
+          lastTap = null;
+          resetView();
+          return;
+        }
+        lastTap = { t: now, x: tx, y: ty };
+        handleTap(tx, ty);
+      }
     }
     canvas.addEventListener("pointerup", endPointer);
     canvas.addEventListener("pointercancel", endPointer);
@@ -678,9 +720,32 @@
       interacted = true;
       fly = null;
       rig.vrad = Math.max(-3, Math.min(3, rig.vrad + ev.deltaY * 0.0035));
+      /* focal wheel zoom (common map grammar, 2026-12-23): bias the
+         target toward the world point under the pointer by the
+         fraction this notch will dolly, so the zoom centres on the
+         pointer, not the screen centre */
+      var W = focalPoint(ev.clientX, ev.clientY);
+      if (W) { rig.tgt.addScaledVector(W.sub(rig.tgt), 1 - Math.exp(ev.deltaY * 0.0011)); clampRig(); }
     }, { passive: false });
   }
   var downInfo = null;
+  /* World point under a screen position, on the plane through the
+     orbit target perpendicular to the view direction — the focus
+     point for pinch / wheel zoom (common map grammar, 2026-12-23). */
+  var _fv = null, _fn = null;
+  function focalPoint(cx, cy) {
+    if (!camera || !renderer || !rig) return null;
+    var rect = renderer.domElement.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    if (!_fv) { _fv = new THREE.Vector3(); _fn = new THREE.Vector3(); }
+    _fv.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1, 0.5)
+      .unproject(camera).sub(camera.position).normalize();
+    camera.getWorldDirection(_fn);
+    var denom = _fv.dot(_fn);
+    if (Math.abs(denom) < 1e-6) return null;
+    var t = rig.tgt.clone().sub(camera.position).dot(_fn) / denom;
+    return camera.position.clone().addScaledVector(_fv, t);
+  }
   function panBy(dx, dy, scaleF) {
     if (!camera || !rig) return;
     var dist = rig.rad;
@@ -714,6 +779,33 @@
   var fsSavedOverflow = null;
   function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
   function fsOn() { return !!fsElement() || fsFallback; }
+  /* Route selection (2026-12-23, swipe-exit fix): (1) iOS / iPadOS
+     Safari exits native fullscreen on a downward swipe from the top
+     edge — a browser gesture no page code can suppress — and that
+     swipe is this map's main drag, so on Apple touch devices the
+     fallback frame is taken from the start. Detection is
+     capability-based: iPadOS 13+ sends a desktop Mac UA, but its
+     platform is MacIntel WITH multi-touch, while a real Mac reports
+     maxTouchPoints 0. (2) A native request can also "succeed" in an
+     in-app WebView while the stage never actually fills the
+     viewport, leaving the state claiming fullscreen over an
+     embedded view (user report, 2026-12-23, COSMOS): entry is
+     judged by measurement below — if the stage does not cover the
+     visible viewport shortly after entry, the native route counts
+     as failed and the fallback frame takes over. */
+  function fsTouchIOS() {
+    var p = navigator.platform || "", ua = navigator.userAgent || "";
+    if (/iP(hone|ad|od)/.test(p) || /iP(hone|ad|od)/.test(ua)) return true;
+    return p === "MacIntel" && (navigator.maxTouchPoints || 0) > 1;
+  }
+  function fsCoversVp(el) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    var vv = window.visualViewport;
+    var W = vv ? vv.width : window.innerWidth, H = vv ? vv.height : window.innerHeight;
+    return r.width >= W - 8 && r.height >= H - 8 && Math.abs(r.left) <= 8 && Math.abs(r.top) <= 8;
+  }
+  function fsDisplayFull() { try { return !window.matchMedia || window.matchMedia("(display-mode: fullscreen)").matches; } catch (e) { return true; } }
   function syncFs() {
     if (!ui) return;
     applyLang();
@@ -754,6 +846,7 @@
     if (fsFallback) { exitFsFallback(); return; }
     if (!stage) return;
     fsWanted = true;
+    if (fsTouchIOS()) { enterFsFallback(); return; }
     var p = null;
     try {
       if (stage.requestFullscreen) p = stage.requestFullscreen();
@@ -766,6 +859,17 @@
     setTimeout(function () {
       if (fsWanted && !fsElement() && !fsFallback) enterFsFallback();
     }, 450);
+    // WebViews that "enter" on paper while the stage never fills the
+    // viewport: judged by measurement — leave native, take the frame.
+    setTimeout(function () {
+      if (!fsWanted || fsFallback) return;
+      var nel = fsElement();
+      if (nel === stage && !(fsCoversVp(stage) && fsDisplayFull())) {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        enterFsFallback();
+      }
+    }, 800);
   }
   document.addEventListener("fullscreenchange", function () {
     if (!fsElement() && !fsFallback) fsWanted = false;
@@ -805,6 +909,7 @@
     raf = requestAnimationFrame(loop);
     var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
     lastT = now;
+    stepReset(now);
     if (fly) stepFly(now); else stepRig(dt);
     // link web fades with distance (cheap LOD: fewer overdraw surprises)
     if (lines) lines.material.opacity = rig.rad > 200 ? 0.05 : rig.rad > 120 ? 0.09 : 0.15;
