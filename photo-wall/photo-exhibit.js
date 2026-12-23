@@ -50,7 +50,25 @@
    instead of silently degrading (the owner lifted the Canvas-2D
    fallback contract for this room). The door gains a museum
    entrance plate; the door, the developing wall and the crate
-   are otherwise untouched. */
+   are otherwise untouched.
+   v9 (2026-12-23): game movement grows up, grammar unchanged —
+   (1) dash: push the stick to its edge, hold the on-screen dash
+   button, or hold Shift, and walking speed doubles (5.2 m/s)
+   with a slight FOV widening (68 -> 74) as the only feedback;
+   (2) jump: the on-screen jump button or Space gives a gravity
+   arc of about 0.55 m — the floor is always the landing, walls
+   and benches collide exactly as before, and the eye stays far
+   below the 3.6 m ceilings; (3) a fullscreen button in the top
+   bar takes the whole walk overlay (canvas, HUD, caption card,
+   focus view, every button — one subtree) into fullscreen, so
+   nothing can hide behind it; leaving is the button again, the
+   close button, Esc or the browser's own fullscreen exit;
+   (4) scroll can never become size: wheel still travels (v7
+   grammar), but neither wheel, ctrl-wheel, pinch nor the iOS
+   gesture events change the FOV or the canvas size — that is
+   the default behaviour, with no lock toggle. New buttons live
+   on the right edge and never overlap the existing UI (rect
+   probe in the v9 verify, phone and tablet, fullscreen too). */
 (function () {
   "use strict";
   if (/[?&]step=1/.test(location.search)) return;
@@ -59,16 +77,16 @@
   var PHOTOS = window.__PHOTOS__ || [];
 
   var T = {
-    ja:   { doorLine: "扉の先で、壁が現像されていく。", enter: "入る", walk: "歩く写真室", stop: "停留所", of: "／", finalTitle: "最後の停留所 — ザ・ウォール", finalLine: "歩いた先に、全部の写真が待っている。", toWall: "壁へ", again: "もう一度歩く", close: "閉じる", hint: "スワイプで歩く", free: "自由に見る", freeOff: "歩く", tapAgain: "もう一度タップで大きく見る", freeHint: "ドラッグで見回す · つまむと近づく／離れる" , musSub: "写真美術館", hallName: "エントランスホール", galleryWord: "展示室", galleries: "展示室", worksWord: "点", dirTitle: "展示室のご案内", exitWord: "出口", musHint: "ドラッグで見回す · 写真をタップ", preparing: "開館準備中…", openNow: "開館中", noWebgl: "この端末では3D表示（WebGL）が使えないため、美術館に入れません。" },
-    en:   { doorLine: "Beyond this door, the wall develops.", enter: "Enter", walk: "Walk the room", stop: "STOP", of: "/", finalTitle: "Final stop — The Wall", finalLine: "At the end of the walk, every photograph is waiting.", toWall: "To the wall", again: "Walk again", close: "Close", hint: "Swipe to walk", free: "Look freely", freeOff: "Walk", tapAgain: "Tap again to view", freeHint: "Drag to look around · Pinch to move closer" , musSub: "Museum of Photography", hallName: "Entrance Hall", galleryWord: "Gallery", galleries: "galleries", worksWord: "works", dirTitle: "Gallery Guide", exitWord: "EXIT", musHint: "Drag to look around · Tap a photo", preparing: "Preparing the galleries…", openNow: "Now open", noWebgl: "This device cannot use 3D (WebGL), so the museum cannot open." },
-    ko:   { doorLine: "이 문 너머에서, 벽이 현상된다.", enter: "들어가기", walk: "걷는 사진실", stop: "정류장", of: "/", finalTitle: "마지막 정류장 — 더 월", finalLine: "걸음의 끝에서, 모든 사진이 기다리고 있다.", toWall: "벽으로", again: "다시 걷기", close: "닫기", hint: "스와이프해서 걷기", free: "자유롭게 보기", freeOff: "걷기", tapAgain: "한 번 더 탭하면 크게 보기", freeHint: "드래그로 둘러보기 · 핀치로 가까이/멀리" , musSub: "사진 미술관", hallName: "엔트런스 홀", galleryWord: "전시실", galleries: "전시실", worksWord: "점", dirTitle: "전시실 안내", exitWord: "출구", musHint: "드래그로 둘러보기 · 사진 탭", preparing: "개관 준비 중…", openNow: "개관 중", noWebgl: "이 기기에서는 3D(WebGL)를 사용할 수 없어 미술관에 들어갈 수 없습니다." },
-    es:   { doorLine: "Tras esta puerta, el muro se revela.", enter: "Entrar", walk: "Recorrer la sala", stop: "PARADA", of: "/", finalTitle: "Última parada — El Muro", finalLine: "Al final del recorrido, esperan todas las fotografías.", toWall: "Al muro", again: "Recorrer de nuevo", close: "Cerrar", hint: "Desliza para caminar", free: "Mirar libremente", freeOff: "Caminar", tapAgain: "Toca de nuevo para ampliar", freeHint: "Arrastra para mirar · Pellizca para acercarte" , musSub: "Museo de Fotografía", hallName: "Vestíbulo", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guía de salas", exitWord: "SALIDA", musHint: "Arrastra para mirar · Toca una foto", preparing: "Preparando las salas…", openNow: "Abierto ahora", noWebgl: "Este dispositivo no puede usar 3D (WebGL), así que el museo no puede abrir." },
-    fr:   { doorLine: "Derrière cette porte, le mur se révèle.", enter: "Entrer", walk: "Parcourir la salle", stop: "ARRÊT", of: "/", finalTitle: "Dernier arrêt — Le Mur", finalLine: "Au bout de la marche, toutes les photographies attendent.", toWall: "Vers le mur", again: "Reparcourir", close: "Fermer", hint: "Glissez pour avancer", free: "Regarder librement", freeOff: "Marcher", tapAgain: "Touchez à nouveau pour agrandir", freeHint: "Glissez pour regarder · Pincez pour approcher" , musSub: "Musée de la Photographie", hallName: "Hall d'entrée", galleryWord: "Salle", galleries: "salles", worksWord: "œuvres", dirTitle: "Plan des salles", exitWord: "SORTIE", musHint: "Glissez pour regarder · Touchez une photo", preparing: "Préparation des salles…", openNow: "Ouvert", noWebgl: "Cet appareil ne peut pas utiliser la 3D (WebGL) : le musée ne peut pas ouvrir." },
-    zh:   { doorLine: "这扇门之后，墙面正在显影。", enter: "进入", walk: "步行展厅", stop: "停靠点", of: "/", finalTitle: "最后一站 — 墙面", finalLine: "走到尽头，全部照片都在等着。", toWall: "去墙面", again: "再走一次", close: "关闭", hint: "滑动前行", free: "自由观看", freeOff: "步行", tapAgain: "再次点按查看大图", freeHint: "拖动环视 · 双指捏合靠近或远离" , musSub: "摄影美术馆", hallName: "入口大厅", galleryWord: "展厅", galleries: "个展厅", worksWord: "件", dirTitle: "展厅指南", exitWord: "出口", musHint: "拖动环视 · 点按照片", preparing: "正在布展…", openNow: "开放中", noWebgl: "此设备无法使用3D（WebGL），美术馆无法开放。" },
-    zht:  { doorLine: "這扇門之後，牆面正在顯影。", enter: "進入", walk: "步行展廳", stop: "停靠點", of: "/", finalTitle: "最後一站 — 牆面", finalLine: "走到盡頭，全部照片都在等著。", toWall: "去牆面", again: "再走一次", close: "關閉", hint: "滑動前行", free: "自由觀看", freeOff: "步行", tapAgain: "再次點按查看大圖", freeHint: "拖動環視 · 雙指捏合靠近或遠離" , musSub: "攝影美術館", hallName: "入口大廳", galleryWord: "展廳", galleries: "個展廳", worksWord: "件", dirTitle: "展廳指南", exitWord: "出口", musHint: "拖動環視 · 點按照片", preparing: "正在佈展…", openNow: "開放中", noWebgl: "此裝置無法使用3D（WebGL），美術館無法開放。" },
-    pt:   { doorLine: "Atrás desta porta, a parede se revela.", enter: "Entrar", walk: "Percorrer a sala", stop: "PARADA", of: "/", finalTitle: "Última parada — O Muro", finalLine: "No fim do percurso, todas as fotografias esperam.", toWall: "Para o muro", again: "Percorrer de novo", close: "Fechar", hint: "Deslize para percorrer", free: "Olhar livremente", freeOff: "Caminhar", tapAgain: "Toque de novo para ampliar", freeHint: "Arraste para olhar · Aperte para aproximar" , musSub: "Museu de Fotografia", hallName: "Saguão de Entrada", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guia de salas", exitWord: "SAÍDA", musHint: "Arraste para olhar · Toque numa foto", preparing: "A preparar as salas…", openNow: "Aberto agora", noWebgl: "Este dispositivo não pode usar 3D (WebGL), por isso o museu não pode abrir." },
-    de:   { doorLine: "Hinter dieser Tür entwickelt sich die Wand.", enter: "Eintreten", walk: "Durch den Raum gehen", stop: "STATION", of: "/", finalTitle: "Letzte Station — Die Wand", finalLine: "Am Ende des Weges warten alle Fotografien.", toWall: "Zur Wand", again: "Noch einmal gehen", close: "Schließen", hint: "Wischen zum Gehen", free: "Frei umsehen", freeOff: "Gehen", tapAgain: "Erneut tippen zum Ansehen", freeHint: "Ziehen zum Umsehen · Kneifen zum Nähern" , musSub: "Museum für Fotografie", hallName: "Eingangshalle", galleryWord: "Saal", galleries: "Säle", worksWord: "Werke", dirTitle: "Saalplan", exitWord: "AUSGANG", musHint: "Ziehen zum Umsehen · Foto antippen", preparing: "Säle werden vorbereitet…", openNow: "Jetzt geöffnet", noWebgl: "Dieses Gerät kann kein 3D (WebGL) nutzen, daher kann das Museum nicht öffnen." },
-    it:   { doorLine: "Dietro questa porta, il muro si rivela.", enter: "Entra", walk: "Percorri la sala", stop: "FERMATA", of: "/", finalTitle: "Ultima fermata — Il Muro", finalLine: "Alla fine del percorso, aspettano tutte le fotografie.", toWall: "Al muro", again: "Percorri ancora", close: "Chiudi", hint: "Scorri per camminare", free: "Guarda liberamente", freeOff: "Cammina", tapAgain: "Tocca di nuovo per ingrandire", freeHint: "Trascina per guardarti intorno · Pizzica per avvicinarti" , musSub: "Museo della Fotografia", hallName: "Atrio d'ingresso", galleryWord: "Sala", galleries: "sale", worksWord: "opere", dirTitle: "Guida alle sale", exitWord: "USCITA", musHint: "Trascina per guardare · Tocca una foto", preparing: "Preparazione delle sale…", openNow: "Aperto ora", noWebgl: "Questo dispositivo non può usare il 3D (WebGL), quindi il museo non può aprire." }
+    ja:   { doorLine: "扉の先で、壁が現像されていく。", enter: "入る", walk: "歩く写真室", stop: "停留所", of: "／", finalTitle: "最後の停留所 — ザ・ウォール", finalLine: "歩いた先に、全部の写真が待っている。", toWall: "壁へ", again: "もう一度歩く", close: "閉じる", hint: "スワイプで歩く", free: "自由に見る", freeOff: "歩く", tapAgain: "もう一度タップで大きく見る", freeHint: "ドラッグで見回す · つまむと近づく／離れる" , musSub: "写真美術館", hallName: "エントランスホール", galleryWord: "展示室", galleries: "展示室", worksWord: "点", dirTitle: "展示室のご案内", exitWord: "出口", musHint: "ドラッグで見回す · 写真をタップ", preparing: "開館準備中…", openNow: "開館中", noWebgl: "この端末では3D表示（WebGL）が使えないため、美術館に入れません。", dash: "ダッシュ", jump: "ジャンプ", full: "全画面", fullExit: "全画面を終了" },
+    en:   { doorLine: "Beyond this door, the wall develops.", enter: "Enter", walk: "Walk the room", stop: "STOP", of: "/", finalTitle: "Final stop — The Wall", finalLine: "At the end of the walk, every photograph is waiting.", toWall: "To the wall", again: "Walk again", close: "Close", hint: "Swipe to walk", free: "Look freely", freeOff: "Walk", tapAgain: "Tap again to view", freeHint: "Drag to look around · Pinch to move closer" , musSub: "Museum of Photography", hallName: "Entrance Hall", galleryWord: "Gallery", galleries: "galleries", worksWord: "works", dirTitle: "Gallery Guide", exitWord: "EXIT", musHint: "Drag to look around · Tap a photo", preparing: "Preparing the galleries…", openNow: "Now open", noWebgl: "This device cannot use 3D (WebGL), so the museum cannot open.", dash: "Dash", jump: "Jump", full: "Fullscreen", fullExit: "Exit fullscreen" },
+    ko:   { doorLine: "이 문 너머에서, 벽이 현상된다.", enter: "들어가기", walk: "걷는 사진실", stop: "정류장", of: "/", finalTitle: "마지막 정류장 — 더 월", finalLine: "걸음의 끝에서, 모든 사진이 기다리고 있다.", toWall: "벽으로", again: "다시 걷기", close: "닫기", hint: "스와이프해서 걷기", free: "자유롭게 보기", freeOff: "걷기", tapAgain: "한 번 더 탭하면 크게 보기", freeHint: "드래그로 둘러보기 · 핀치로 가까이/멀리" , musSub: "사진 미술관", hallName: "엔트런스 홀", galleryWord: "전시실", galleries: "전시실", worksWord: "점", dirTitle: "전시실 안내", exitWord: "출구", musHint: "드래그로 둘러보기 · 사진 탭", preparing: "개관 준비 중…", openNow: "개관 중", noWebgl: "이 기기에서는 3D(WebGL)를 사용할 수 없어 미술관에 들어갈 수 없습니다.", dash: "대시", jump: "점프", full: "전체 화면", fullExit: "전체 화면 종료" },
+    es:   { doorLine: "Tras esta puerta, el muro se revela.", enter: "Entrar", walk: "Recorrer la sala", stop: "PARADA", of: "/", finalTitle: "Última parada — El Muro", finalLine: "Al final del recorrido, esperan todas las fotografías.", toWall: "Al muro", again: "Recorrer de nuevo", close: "Cerrar", hint: "Desliza para caminar", free: "Mirar libremente", freeOff: "Caminar", tapAgain: "Toca de nuevo para ampliar", freeHint: "Arrastra para mirar · Pellizca para acercarte" , musSub: "Museo de Fotografía", hallName: "Vestíbulo", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guía de salas", exitWord: "SALIDA", musHint: "Arrastra para mirar · Toca una foto", preparing: "Preparando las salas…", openNow: "Abierto ahora", noWebgl: "Este dispositivo no puede usar 3D (WebGL), así que el museo no puede abrir.", dash: "Correr", jump: "Saltar", full: "Pantalla completa", fullExit: "Salir de pantalla completa" },
+    fr:   { doorLine: "Derrière cette porte, le mur se révèle.", enter: "Entrer", walk: "Parcourir la salle", stop: "ARRÊT", of: "/", finalTitle: "Dernier arrêt — Le Mur", finalLine: "Au bout de la marche, toutes les photographies attendent.", toWall: "Vers le mur", again: "Reparcourir", close: "Fermer", hint: "Glissez pour avancer", free: "Regarder librement", freeOff: "Marcher", tapAgain: "Touchez à nouveau pour agrandir", freeHint: "Glissez pour regarder · Pincez pour approcher" , musSub: "Musée de la Photographie", hallName: "Hall d'entrée", galleryWord: "Salle", galleries: "salles", worksWord: "œuvres", dirTitle: "Plan des salles", exitWord: "SORTIE", musHint: "Glissez pour regarder · Touchez une photo", preparing: "Préparation des salles…", openNow: "Ouvert", noWebgl: "Cet appareil ne peut pas utiliser la 3D (WebGL) : le musée ne peut pas ouvrir.", dash: "Courir", jump: "Sauter", full: "Plein écran", fullExit: "Quitter le plein écran" },
+    zh:   { doorLine: "这扇门之后，墙面正在显影。", enter: "进入", walk: "步行展厅", stop: "停靠点", of: "/", finalTitle: "最后一站 — 墙面", finalLine: "走到尽头，全部照片都在等着。", toWall: "去墙面", again: "再走一次", close: "关闭", hint: "滑动前行", free: "自由观看", freeOff: "步行", tapAgain: "再次点按查看大图", freeHint: "拖动环视 · 双指捏合靠近或远离" , musSub: "摄影美术馆", hallName: "入口大厅", galleryWord: "展厅", galleries: "个展厅", worksWord: "件", dirTitle: "展厅指南", exitWord: "出口", musHint: "拖动环视 · 点按照片", preparing: "正在布展…", openNow: "开放中", noWebgl: "此设备无法使用3D（WebGL），美术馆无法开放。", dash: "疾跑", jump: "跳跃", full: "全屏", fullExit: "退出全屏" },
+    zht:  { doorLine: "這扇門之後，牆面正在顯影。", enter: "進入", walk: "步行展廳", stop: "停靠點", of: "/", finalTitle: "最後一站 — 牆面", finalLine: "走到盡頭，全部照片都在等著。", toWall: "去牆面", again: "再走一次", close: "關閉", hint: "滑動前行", free: "自由觀看", freeOff: "步行", tapAgain: "再次點按查看大圖", freeHint: "拖動環視 · 雙指捏合靠近或遠離" , musSub: "攝影美術館", hallName: "入口大廳", galleryWord: "展廳", galleries: "個展廳", worksWord: "件", dirTitle: "展廳指南", exitWord: "出口", musHint: "拖動環視 · 點按照片", preparing: "正在佈展…", openNow: "開放中", noWebgl: "此裝置無法使用3D（WebGL），美術館無法開放。", dash: "疾跑", jump: "跳躍", full: "全螢幕", fullExit: "退出全螢幕" },
+    pt:   { doorLine: "Atrás desta porta, a parede se revela.", enter: "Entrar", walk: "Percorrer a sala", stop: "PARADA", of: "/", finalTitle: "Última parada — O Muro", finalLine: "No fim do percurso, todas as fotografias esperam.", toWall: "Para o muro", again: "Percorrer de novo", close: "Fechar", hint: "Deslize para percorrer", free: "Olhar livremente", freeOff: "Caminhar", tapAgain: "Toque de novo para ampliar", freeHint: "Arraste para olhar · Aperte para aproximar" , musSub: "Museu de Fotografia", hallName: "Saguão de Entrada", galleryWord: "Sala", galleries: "salas", worksWord: "obras", dirTitle: "Guia de salas", exitWord: "SAÍDA", musHint: "Arraste para olhar · Toque numa foto", preparing: "A preparar as salas…", openNow: "Aberto agora", noWebgl: "Este dispositivo não pode usar 3D (WebGL), por isso o museu não pode abrir.", dash: "Correr", jump: "Saltar", full: "Tela cheia", fullExit: "Sair da tela cheia" },
+    de:   { doorLine: "Hinter dieser Tür entwickelt sich die Wand.", enter: "Eintreten", walk: "Durch den Raum gehen", stop: "STATION", of: "/", finalTitle: "Letzte Station — Die Wand", finalLine: "Am Ende des Weges warten alle Fotografien.", toWall: "Zur Wand", again: "Noch einmal gehen", close: "Schließen", hint: "Wischen zum Gehen", free: "Frei umsehen", freeOff: "Gehen", tapAgain: "Erneut tippen zum Ansehen", freeHint: "Ziehen zum Umsehen · Kneifen zum Nähern" , musSub: "Museum für Fotografie", hallName: "Eingangshalle", galleryWord: "Saal", galleries: "Säle", worksWord: "Werke", dirTitle: "Saalplan", exitWord: "AUSGANG", musHint: "Ziehen zum Umsehen · Foto antippen", preparing: "Säle werden vorbereitet…", openNow: "Jetzt geöffnet", noWebgl: "Dieses Gerät kann kein 3D (WebGL) nutzen, daher kann das Museum nicht öffnen.", dash: "Sprinten", jump: "Springen", full: "Vollbild", fullExit: "Vollbild beenden" },
+    it:   { doorLine: "Dietro questa porta, il muro si rivela.", enter: "Entra", walk: "Percorri la sala", stop: "FERMATA", of: "/", finalTitle: "Ultima fermata — Il Muro", finalLine: "Alla fine del percorso, aspettano tutte le fotografie.", toWall: "Al muro", again: "Percorri ancora", close: "Chiudi", hint: "Scorri per camminare", free: "Guarda liberamente", freeOff: "Cammina", tapAgain: "Tocca di nuovo per ingrandire", freeHint: "Trascina per guardarti intorno · Pizzica per avvicinarti" , musSub: "Museo della Fotografia", hallName: "Atrio d'ingresso", galleryWord: "Sala", galleries: "sale", worksWord: "opere", dirTitle: "Guida alle sale", exitWord: "USCITA", musHint: "Trascina per guardare · Tocca una foto", preparing: "Preparazione delle sale…", openNow: "Aperto ora", noWebgl: "Questo dispositivo non può usare il 3D (WebGL), quindi il museo non può aprire.", dash: "Scatto", jump: "Salta", full: "Schermo intero", fullExit: "Esci da schermo intero" }
   };
   function t(k) { var d = T[LANG] || T.en; return d[k] || T.en[k] || k; }
 
@@ -544,12 +562,49 @@
     ".pxm-veil .pxm-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(243,239,227,.25);border-top-color:#f3efe3;animation:pxmspin 1s linear infinite}",
     "@keyframes pxmspin{to{transform:rotate(360deg)}}",
     ".pxm-brand{font-size:10.5px;font-weight:700;letter-spacing:.3em;opacity:.75;white-space:nowrap}",
-    "@media (prefers-reduced-motion: reduce){.pxm-veil .pxm-spin{animation:none}}"
+    "@media (prefers-reduced-motion: reduce){.pxm-veil .pxm-spin{animation:none}}",
+    /* v9: dash / jump buttons — a vertical stack on the right edge,
+       clear of the caption bar (bottom centre), the hint pill and
+       the joystick (bottom left). Shown on coarse pointers only,
+       like the joystick; PC uses Shift / Space. */
+    ".pxm-acts{position:absolute;z-index:6100;right:20px;bottom:calc(176px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:12px;align-items:center}",
+    ".pxm-acts.on{display:flex}",
+    ".pxm-actbtn{appearance:none;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);color:#f3efe3;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;padding:0}",
+    ".pxm-actbtn svg{width:27px;height:27px;display:block}",
+    ".pxm-actbtn.jump{width:66px;height:66px}",
+    ".pxm-actbtn.jump svg{width:30px;height:30px}",
+    ".pxm-actbtn.on{background:rgba(243,239,227,.88);color:#14100d}",
+    ".pxm-actbtn:active{background:rgba(243,239,227,.88);color:#14100d}",
+    ".pxm-actbtn:focus-visible{outline:2px solid #FF7C80;outline-offset:3px}",
+    /* v9: fullscreen button shares the top bar's round-button shape */
+    ".px-wclose svg{width:22px;height:22px;display:block}",
+    /* v9: in fullscreen the walk keeps a 64px top reserve, so its
+       top bar can never slide under the page chrome's corner
+       reserves (STUDIO pill top-left, BGM disc top-right) on any
+       engine that keeps painting them */
+    ".px-walk:fullscreen{padding-top:calc(64px + env(safe-area-inset-top,0px))}",
+    ".px-walk:-webkit-full-screen{padding-top:calc(64px + env(safe-area-inset-top,0px))}",
+    /* v9: scroll/pinch can never become size — no scroll chaining
+       and no gesture zoom anywhere on the walk overlay */
+    ".px-walk{touch-action:none;overscroll-behavior:none}",
+    /* v9 overlap fix (found by the v9 probe, latent since v8): on
+       touch devices the hint pill's home at the bottom centre sits
+       in the same band as the joystick's home (bottom left) — the
+       two intersect whenever a hint is up. On coarse pointers the
+       pill moves to the empty band under the top bar instead;
+       desktop keeps the v8 placement (no stick, no buttons). */
+    "@media (pointer: coarse){.px-whint{bottom:auto;top:calc(196px + env(safe-area-inset-top,0px))}.px-wcapbar.on ~ .px-whint{bottom:auto;top:calc(196px + env(safe-area-inset-top,0px))}}"
   ].join("");
   var mStyle = document.createElement("style");
   mStyle.id = "pxm-css";
   mStyle.textContent = mcss;
   document.head.appendChild(mStyle);
+
+  /* v9 button icons: flat line SVGs in currentColor (no emoji) */
+  var SVG_FS_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M20 9V5a1 1 0 0 0-1-1h-4"/><path d="M4 15v4a1 1 0 0 0 1 1h4"/><path d="M20 15v4a1 1 0 0 1-1 1h-4"/></svg>';
+  var SVG_FS_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v4a1 1 0 0 1-1 1H4"/><path d="M15 4v4a1 1 0 0 0 1 1h4"/><path d="M9 20v-4a1 1 0 0 0-1-1H4"/><path d="M15 20v-4a1 1 0 0 1 1-1h4"/></svg>';
+  var SVG_DASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h8"/><path d="M1 12h11"/><path d="M2 16h8"/><path d="M16 5l6 7-6 7"/></svg>';
+  var SVG_JUMP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="M6 11l6-6 6 6"/><path d="M4 21h16"/></svg>';
 
   var walk = el("section", "px-walk");
   walk.id = "walkMode";
@@ -567,7 +622,12 @@
   var wClose = el("button", "px-wclose", "✕");
   wClose.type = "button";
   wClose.setAttribute("aria-label", t("close"));
-  wTop.appendChild(wBrand); wTop.appendChild(wStop); wTop.appendChild(wName); wTop.appendChild(wCount); wTop.appendChild(wClose);
+  var fsBtn = el("button", "px-wclose");
+  fsBtn.type = "button";
+  fsBtn.id = "pxFsBtn";
+  fsBtn.innerHTML = SVG_FS_IN;
+  fsBtn.setAttribute("aria-label", t("full"));
+  wTop.appendChild(wBrand); wTop.appendChild(wStop); wTop.appendChild(wName); wTop.appendChild(wCount); wTop.appendChild(fsBtn); wTop.appendChild(wClose);
   var wView = el("div", "px-wview");
   var wScene = el("div", "px-wscene");
   var glHost = el("div");
@@ -586,6 +646,20 @@
   var knob = el("div", "pxm-knob");
   joy.appendChild(knob);
   wView.appendChild(joy);
+  /* v9: dash (hold) + jump buttons, right edge */
+  var acts = el("div", "pxm-acts");
+  var dashBtn = el("button", "pxm-actbtn");
+  dashBtn.type = "button";
+  dashBtn.id = "pxDashBtn";
+  dashBtn.innerHTML = SVG_DASH;
+  dashBtn.setAttribute("aria-label", t("dash"));
+  var jumpBtn = el("button", "pxm-actbtn jump");
+  jumpBtn.type = "button";
+  jumpBtn.id = "pxJumpBtn";
+  jumpBtn.innerHTML = SVG_JUMP;
+  jumpBtn.setAttribute("aria-label", t("jump"));
+  acts.appendChild(dashBtn); acts.appendChild(jumpBtn);
+  wView.appendChild(acts);
   var wFocus = el("div", "px-wfocus");
   wFocus.hidden = true;
   var fClose = el("button", "px-wclose", "✕");
@@ -622,7 +696,8 @@
     open: false, savedY: 0, built: false, building: false, failed: "",
     x: -30.4, z: 0, yaw: -Math.PI / 2, pitch: 0, vx: 0, vz: 0,
     room: "hall", sel: null, focus: null, glide: null, hinted: false,
-    keys: {}, joyOn: false, joyX: 0, joyY: 0, lastRoom: ""
+    keys: {}, joyOn: false, joyX: 0, joyY: 0, lastRoom: "",
+    dashBtn: false, shift: false, dash: false, vy: 0, yOff: 0, fs: false
   };
   window.__PX_WALK__ = { engine: "idle", fps: 0, open: false, room: "hall", sel: null, focus: null, hitAt: null };
 
@@ -1281,12 +1356,86 @@
   fClose.addEventListener("click", closeFocus);
   wClose.addEventListener("click", function () { closeWalk(); });
 
+  /* ----- v9: jump ----- */
+  var GRAV = 12.5, JVY = 3.7;   /* apex = JVY^2 / (2*GRAV) ~= 0.55 m */
+  function doJump() {
+    if (!M.open || M.focus) return;
+    if (M.yOff <= 0 && M.vy === 0) M.vy = JVY;
+  }
+
+  /* ----- v9: fullscreen — the walk overlay itself is the fullscreen
+     element, so the canvas, HUD, caption card, focus view and every
+     button are inside the fullscreen subtree and can never be
+     painted over by page chrome (the MEDICINE map's rule). ----- */
+  function fsActive() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function toggleFs() {
+    try {
+      if (fsActive()) {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) ex.call(document);
+      } else {
+        var rq = walk.requestFullscreen || walk.webkitRequestFullscreen;
+        if (rq) { var pr = rq.call(walk); if (pr && pr.catch) pr.catch(function () {}); }
+      }
+    } catch (e) {}
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+  function exitFs() {
+    if (!fsActive()) return;
+    try {
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) ex.call(document);
+    } catch (e) {}
+  }
+  function onFsChange() {
+    M.fs = fsActive();
+    fsBtn.innerHTML = M.fs ? SVG_FS_OUT : SVG_FS_IN;
+    fsBtn.setAttribute("aria-label", t(M.fs ? "fullExit" : "full"));
+    onResize();
+  }
+  fsBtn.addEventListener("click", toggleFs);
+  document.addEventListener("fullscreenchange", onFsChange);
+  document.addEventListener("webkitfullscreenchange", onFsChange);
+
+  /* ----- v9: dash (hold) + jump button bindings ----- */
+  (function () {
+    var off = function () { M.dashBtn = false; dashBtn.classList.remove("on"); };
+    dashBtn.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      M.dashBtn = true;
+      dashBtn.classList.add("on");
+      try { dashBtn.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    dashBtn.addEventListener("pointerup", off);
+    dashBtn.addEventListener("pointercancel", off);
+    dashBtn.addEventListener("lostpointercapture", off);
+    jumpBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); doJump(); });
+  })();
+
+  /* ----- v9: scroll can never become size — iOS gesture zoom is
+     refused on the whole overlay, and wheel over the top bar (the
+     one part not covered by the canvas's own travel handler) is
+     swallowed instead of chaining to the page behind. Pinch is
+     neutralised in bindInput: a second pointer freezes the look
+     drag, and nothing anywhere maps pinch to FOV or size. ----- */
+  walk.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+  walk.addEventListener("gesturechange", function (e) { e.preventDefault(); });
+  wTop.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
+
   /* ----- input: joystick (left) + look drag (right) + tap + keys ----- */
   var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   function bindInput(cv) {
     var lookId = null, lookLast = null, downAt = 0, downPos = null, downSel = null, moved = 0;
+    var ptrs = {};   /* v9: live canvas pointers — a second one means pinch */
     cv.addEventListener("pointerdown", function (e) {
       if (e.pointerId === joyId) return;   /* claimed by the joystick (capture phase ran first) */
+      ptrs[e.pointerId] = 1;
+      if (Object.keys(ptrs).length > 1) {
+        /* pinch: freeze the look drag and drop any pending tap.
+           Pinch never maps to FOV or size (v9 scroll-size lock). */
+        lookId = null; lookLast = null; downPos = null;
+        return;
+      }
       try { cv.setPointerCapture(e.pointerId); } catch (err) {}
       lookId = e.pointerId;
       lookLast = { x: e.clientX, y: e.clientY };
@@ -1306,6 +1455,7 @@
       }
     });
     function up(e) {
+      delete ptrs[e.pointerId];
       if (e.pointerId === lookId) lookId = null;
       if (downPos && performance.now() - downAt < 450 && moved < 9) handleTap(e.clientX, e.clientY, downSel);
       downPos = null;
@@ -1375,6 +1525,8 @@
     if (!M.open) return;
     var k = e.key.toLowerCase();
     if (k === "escape") { if (M.focus) closeFocus(); else closeWalk(); return; }
+    if (k === "shift") { M.shift = true; return; }
+    if (k === " ") { e.preventDefault(); doJump(); return; }
     if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].indexOf(k) >= 0) {
       M.keys[k] = true; M.glide = null;
       if (k.indexOf("arrow") === 0) e.preventDefault();
@@ -1382,6 +1534,7 @@
   });
   window.addEventListener("keyup", function (e) {
     var k = e.key.toLowerCase();
+    if (k === "shift") M.shift = false;
     if (M.keys[k] !== undefined) M.keys[k] = false;
   });
 
@@ -1401,7 +1554,19 @@
     var nSub = Math.max(1, Math.min(18, Math.ceil(total / 0.05)));
     var dt = total / nSub;
     for (var sub = 0; sub < nSub; sub++) stepWorld(dt);
-    camera.position.set(M.x, EYE, M.z);
+    /* v9: dash feedback is a slight FOV widening (68 -> 74) and
+       nothing else; scroll/pinch never touch the FOV (see the
+       scroll-size lock in bindInput and the overlay handlers) */
+    var fovT = (M.dash && Math.hypot(M.vx, M.vz) > 1.2) ? 74 : 68;
+    if (Math.abs(camera.fov - fovT) > 0.05) {
+      camera.fov += (fovT - camera.fov) * Math.min(1, rawDt * 6);
+      camera.updateProjectionMatrix();
+    }
+    camera.position.set(M.x, EYE + M.yOff, M.z);
+    window.__PX_WALK__.fov = Math.round(camera.fov * 10) / 10;
+    window.__PX_WALK__.yOff = Math.round(M.yOff * 1000) / 1000;
+    window.__PX_WALK__.dash = !!M.dash;
+    window.__PX_WALK__.speed = Math.round(Math.hypot(M.vx, M.vz) * 100) / 100;
     camera.rotation.order = "YXZ";
     camera.rotation.y = M.yaw;
     camera.rotation.x = M.pitch;
@@ -1412,6 +1577,16 @@
     renderer.render(scene, camera);
   }
   function stepWorld(dt) {
+    /* v9: jump physics — a gravity arc in every substep, whatever
+       else is happening. Landing is always the floor (yOff = 0);
+       collide() below only ever speaks x/z, so walls and benches
+       hold exactly as before while airborne. */
+    if (M.vy !== 0 || M.yOff > 0) {
+      M.vy -= GRAV * dt;
+      M.yOff += M.vy * dt;
+      if (M.yOff <= 0) { M.yOff = 0; M.vy = 0; }
+      if (M.yOff > (M.peakY || 0)) M.peakY = M.yOff;   /* probe: true apex, even between frames */
+    }
     var f = 0, s = 0;
     if (M.keys.w || M.keys.arrowup) f += 1;
     if (M.keys.s || M.keys.arrowdown) f -= 1;
@@ -1420,6 +1595,10 @@
     if (M.keys.arrowleft) M.yaw += dt * 1.7;
     if (M.keys.arrowright) M.yaw -= dt * 1.7;
     if (M.joyOn) { f += -M.joyY; s += M.joyX; }
+    /* v9: dash — held button, held Shift, or the stick pushed to
+       its edge (input magnitude >= 0.95 before normalisation) */
+    var mag = Math.hypot(f, s);
+    M.dash = !!(f || s) && (M.dashBtn || M.shift || (M.joyOn && mag >= 0.95));
     if (M.glide) {
       var G = M.glide;
       G.t += dt / G.dur;
@@ -1435,7 +1614,7 @@
     } else if (f || s) {
       var len = Math.hypot(f, s);
       if (len > 1) { f /= len; s /= len; }
-      var sp = 2.6, sy = Math.sin(M.yaw), cy = Math.cos(M.yaw);
+      var sp = M.dash ? 5.2 : 2.6, sy = Math.sin(M.yaw), cy = Math.cos(M.yaw);
       var txv = (-sy * f + cy * s) * sp, tzv = (-cy * f - sy * s) * sp;
       M.vx += (txv - M.vx) * Math.min(1, dt * 9);
       M.vz += (tzv - M.vz) * Math.min(1, dt * 9);
@@ -1514,13 +1693,14 @@
     M.savedY = window.scrollY || 0;
     M.x = -28.5; M.z = 0; M.yaw = -Math.PI / 2; M.pitch = 0;
     M.vx = 0; M.vz = 0; M.sel = null; M.focus = null; M.glide = null;
+    M.vy = 0; M.yOff = 0; M.dashBtn = false; M.dash = false; M.shift = false;
     M.room = "hall";
     deselect();
     closeFocus();
     errVeil.hidden = true;
     walk.hidden = false;
     document.body.style.overflow = "hidden";
-    if (COARSE) joy.classList.add("on");
+    if (COARSE) { joy.classList.add("on"); acts.classList.add("on"); }
     refreshHud();
     if (M.failed) { failWalk(M.failed); return; }
     if (M.built) { onResize(); afterOpen(); return; }
@@ -1533,8 +1713,10 @@
     if (rafId) cancelAnimationFrame(rafId);
     rafId = 0;
     closeFocus();
+    exitFs();
     walk.hidden = true;
     joy.classList.remove("on");
+    acts.classList.remove("on");
     document.body.style.overflow = "";
     window.scrollTo(0, M.savedY);
   }
@@ -1593,6 +1775,9 @@
     wBrandSub.textContent = t("musSub");
     wClose.setAttribute("aria-label", t("close"));
     fClose.setAttribute("aria-label", t("close"));
+    dashBtn.setAttribute("aria-label", t("dash"));
+    jumpBtn.setAttribute("aria-label", t("jump"));
+    fsBtn.setAttribute("aria-label", t(M.fs ? "fullExit" : "full"));
     errBtn.textContent = t("close");
     loadMsg.textContent = t("preparing");
     refreshDoorPlate();
@@ -1650,5 +1835,33 @@
     });
   };
   PXW.prints = function () { return photoMeshes.length; };
+  /* v9 probes: dash / jump / fullscreen / size lock */
+  PXW.state = function () {
+    return {
+      yOff: Math.round(M.yOff * 1000) / 1000,
+      peakY: Math.round((M.peakY || 0) * 1000) / 1000,
+      vy: Math.round(M.vy * 1000) / 1000,
+      dash: !!M.dash,
+      speed: Math.round(Math.hypot(M.vx, M.vz) * 100) / 100,
+      fov: camera ? Math.round(camera.fov * 10) / 10 : null,
+      camY: camera ? Math.round(camera.position.y * 1000) / 1000 : null,
+      fs: !!M.fs, room: M.room
+    };
+  };
+  PXW.dashBtn = function (on) { M.dashBtn = !!on; if (!on) dashBtn.classList.remove("on"); };
+  PXW.clearPeak = function () { M.peakY = 0; };
+  PXW.jump = function () { doJump(); };
+  PXW.toggleFs = function () { toggleFs(); };
+  PXW.fsState = function () {
+    return {
+      active: fsActive(),
+      target: document.fullscreenElement ? (document.fullscreenElement.id || document.fullscreenElement.className) : null
+    };
+  };
+  PXW.canvasRect = function () {
+    if (!renderer) return null;
+    var r = renderer.domElement.getBoundingClientRect();
+    return { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
+  };
   PXW.wait = function (ms) { return new Promise(function (res) { setTimeout(res, ms); }); };
 })();
