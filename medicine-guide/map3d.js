@@ -2285,7 +2285,19 @@
     b.addEventListener("click", function(){ setMode(b.getAttribute("data-m3mode")); });
   });
   var backWallBtn = $("m3-back-wall");
-  if (backWallBtn) backWallBtn.addEventListener("click", function(){ setMode("wall"); });
+  if (backWallBtn) backWallBtn.addEventListener("click", function(){
+    /* Leaving for the wall while fullscreen (user report, 2026-12-23):
+       the wall panel has no fullscreen layout of its own, and the
+       mode bar plus the fullscreen close button live in the walk
+       panel — so switching panels without leaving fullscreen
+       stranded the user on the wall inside the fullscreen frame,
+       with the page tab bar unreachable and no way back to the map.
+       Exit fullscreen and switch views together: after the exit the
+       wall shows in the normal page, where the tab bar and the mode
+       bar (map tab included) are reachable again. */
+    if (fsOn()){ closeDetail(); exitFs(); }
+    setMode("wall");
+  });
 
   /* ---------- fullscreen (user, 2026-12-22) ----------
      The whole map view (the section, so the detail overlay that
@@ -2325,6 +2337,8 @@
   }
   function syncFsUI(){
     var on = fsOn();
+    if (on) fsAttemptDone = true;
+    syncViewportSize();
     if (on) adoptDetail(); else releaseDetail();
     if (fsBtn) fsBtn.hidden = on;
     if (fsCloseBtn) fsCloseBtn.hidden = !on;
@@ -2338,8 +2352,15 @@
     try { history.pushState({ m3fs: true }, ""); fsHistArmed = true; } catch (e) {}
     syncFsUI();
   }
+  var fsWatchdog = null;
+  /* Set once the current entry attempt is settled — fullscreen
+     engaged (syncFsUI saw it on) or the user already left again
+     (exitFs) — so a still-pending watchdog can never resurrect a
+     fullscreen the user has already entered and exited. */
+  var fsAttemptDone = false;
   function enterFs(){
     if (fsOn()) return;
+    fsAttemptDone = false;
     adoptDetail();
     var p = null;
     try {
@@ -2348,9 +2369,21 @@
     } catch (e) { p = null; }
     if (p && p.catch) p.catch(function(){ enterFsFallback(); });
     else if (!rootEl.requestFullscreen && !rootEl.webkitRequestFullscreen) enterFsFallback();
+    /* Some environments (iPhone WebViews and the like) expose
+       requestFullscreen but silently never engage it: no promise,
+       no error, no fullscreenchange. If nothing has engaged shortly
+       after the request, take the fallback frame instead, so the
+       fullscreen button always produces a fullscreen display. */
+    if (fsWatchdog) clearTimeout(fsWatchdog);
+    fsWatchdog = setTimeout(function(){
+      fsWatchdog = null;
+      if (!fsAttemptDone && !document.fullscreenElement && !document.webkitFullscreenElement && !fsFallback)
+        enterFsFallback();
+    }, 600);
     setTimeout(syncFsUI, 400);
   }
   function exitFs(){
+    fsAttemptDone = true;
     if (document.fullscreenElement || document.webkitFullscreenElement){
       if (document.exitFullscreen) document.exitFullscreen();
       else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
@@ -2365,6 +2398,8 @@
   if (fsCloseBtn) fsCloseBtn.addEventListener("click", exitFs);
   document.addEventListener("fullscreenchange", syncFsUI);
   document.addEventListener("webkitfullscreenchange", syncFsUI);
+  document.addEventListener("fullscreenerror", function(){ if (!fsOn()) enterFsFallback(); });
+  document.addEventListener("webkitfullscreenerror", function(){ if (!fsOn()) enterFsFallback(); });
   window.addEventListener("popstate", function(){
     if (fsSelfPop){ fsSelfPop = false; return; }
     if (fsFallback){
@@ -2375,7 +2410,36 @@
       syncFsUI();
     }
   });
-  window.addEventListener("resize", function(){ if (fsOn()) kick(); });
+  /* Sizing follows the real visible viewport: --m3-vvw / --m3-vvh
+     carry the visualViewport size (window.inner* as the fallback)
+     into the CSS that sizes the fallback frame, the walk viewport
+     and the detail card, so portrait fits portrait and landscape
+     fits landscape with no control cut off. Recalculated on resize
+     AND orientationchange AND visualViewport resize, in and out of
+     fullscreen. */
+  function syncViewportSize(){
+    var vv = window.visualViewport;
+    var w = vv ? vv.width : window.innerWidth;
+    var h = vv ? vv.height : window.innerHeight;
+    if (!(w > 0 && h > 0)) return;
+    rootEl.style.setProperty("--m3-vvw", w + "px");
+    rootEl.style.setProperty("--m3-vvh", h + "px");
+    if (detailEl){
+      detailEl.style.setProperty("--m3-vvw", w + "px");
+      detailEl.style.setProperty("--m3-vvh", h + "px");
+    }
+  }
+  syncViewportSize();
+  window.addEventListener("resize", function(){ syncViewportSize(); if (fsOn()) kick(); });
+  window.addEventListener("orientationchange", function(){
+    syncViewportSize();
+    setTimeout(syncViewportSize, 80);
+    setTimeout(function(){ syncViewportSize(); if (fsOn()) kick(); }, 350);
+  });
+  if (window.visualViewport)
+    window.visualViewport.addEventListener("resize", syncViewportSize);
+  document.addEventListener("fullscreenchange", syncViewportSize);
+  document.addEventListener("webkitfullscreenchange", syncViewportSize);
 
   /* ---------- language ---------- */
   function applyLang(){
