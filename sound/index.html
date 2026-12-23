@@ -210,6 +210,8 @@ details.fold .in{padding:0 14px 14px; font-size:13.5px; line-height:1.8; color:v
 .scard{contain-intrinsic-size:auto 300px}
 .jcard,.gcard{contain-intrinsic-size:auto 260px}
 </style>
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="ns.css">
 </head>
 <body>
 <script>window.__STUDIO_ACCT_CFG__={anchor:"cluster"};</script>
@@ -1486,7 +1488,16 @@ else init();
 <div class="searchbar"><input id="q" type="search" data-i18n-ph="search" placeholder="歌手・曲・ジャンルで探す"></div>
 <nav class="tabs"><div class="tabs-in" id="tabs" role="tablist"></div></nav>
 <main id="main"></main>
-<footer class="foot">
+<footer class="foot"><!-- X-2 footer elevation (footer.design grammar) for SOUND.
+     INSERT: immediately BEFORE the room's existing <footer> content (or as the
+     first child of the existing <footer>). Do not remove or move the existing
+     PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
+<div class="studio-foot" aria-label="footer signature">
+  <div class="sf-sig">SOUND</div>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../brain-globe/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+</div>
+<style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--line);color:var(--paper)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--paper-dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--paper)}</style>
+
   <p data-i18n="foot">数字（売上・音域・記録）は出典のあるものだけを載せています。音域は測り方で変わるため、半音数と測り方を併記します。伝説として広まる未確認の数値は載せていません。ジャケット画像は Cover Art Archive（各レーベルの実物カバー）、歌手の写真は Wikipedia／Wikimedia Commons の実物で、出所は制作記録に全件記録しています。</p>
   <!-- PAGE-REPORT-SNIPPET v3 (2026-12-21, Ryuichi directive — standing spec
      in STUDIO-CHROME.md 「全カードに報告・リクエストフォーム」):
@@ -1662,7 +1673,8 @@ else init();
   var LANGS=[
     {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
     {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
-    {c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"}
+    {c:"zht",n:"繁體中文",s:"ZHT"},{c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"},
+    {c:"it",n:"Italiano",s:"IT"}
   ];
   var EXTRA={zht:"繁體中文",it:"Italiano"};
   var HTMLLANG={zh:"zh-CN",zht:"zh-TW"};
@@ -2269,5 +2281,7 @@ html.studio-chrome-hidden #bgmBtn{transform:translateY(-72px);opacity:0;pointer-
 
 <script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. No UI, no behaviour change. */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+<script src="fx.js"></script>
+<script src="ns.js"></script>
 </body>
 </html>

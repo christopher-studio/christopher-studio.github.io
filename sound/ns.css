@@ -1,0 +1,33 @@
+/* SOUND adoption round 2 (2026-12-22, lane 2C) — NS-1 / NS-2 additive styles only.
+   No existing rule is overridden; everything lives under .ns1- / .ns2- prefixes. */
+
+/* ---------- NS-1: motion half of the motion+sound pair ---------- */
+.jcard, .scard { -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) {
+  .jcard.ns1-armed:hover, .scard.ns1-armed:hover { transform: translateY(-2px); }
+}
+.jcard.ns1-armed, .scard.ns1-armed { transition: transform .18s ease, box-shadow .18s ease; }
+.ns1-pulse { animation: ns1pulse .38s cubic-bezier(.2,.7,.3,1) 1; }
+@keyframes ns1pulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(.965); box-shadow: 0 0 0 2px rgba(201,138,75,.55), 0 6px 18px rgba(0,0,0,.35); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201,138,75,0); }
+}
+
+/* ---------- NS-2: particle wordmark door for the lineage view ---------- */
+.ns2-door {
+  position: relative; margin: 4px 0 14px; border: 1px solid rgba(201,138,75,.28);
+  border-radius: 14px; background: linear-gradient(160deg, rgba(24,22,48,.85), rgba(12,11,30,.9));
+  overflow: hidden; height: 96px;
+}
+.ns2-door canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.ns2-static {
+  display: flex; align-items: center; justify-content: center; height: 100%;
+  font-size: 34px; font-weight: 800; letter-spacing: .14em; color: #E8B06A;
+}
+.ns2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) { .ns2-door { height: 68px; } .ns2-static { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ns1-pulse { animation: none; }
+  .jcard.ns1-armed, .scard.ns1-armed { transition: none; }
+}
