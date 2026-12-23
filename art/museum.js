@@ -44,7 +44,12 @@ exitWord: { ja: "出口", en: "EXIT", ko: "출구", es: "SALIDA", fr: "SORTIE", 
 tapDetail: { ja: "タップで詳細", en: "Tap for details", ko: "탭하면 상세", es: "Toca para ver detalles", fr: "Touchez pour les détails", zh: "点按查看详情", zht: "點按查看詳情", pt: "Toque para detalhes", de: "Tippen für Details", it: "Tocca per i dettagli" },
 hintShort: { ja: "スワイプで歩く · 作品をタップ", en: "Swipe to walk · tap a work", ko: "스와이프로 걷기 · 작품 탭", es: "Desliza para caminar · toca una obra", fr: "Glissez pour marcher · touchez une œuvre", zh: "滑动行走 · 点按作品", zht: "滑動行走 · 點按作品", pt: "Deslize para caminhar · toque numa obra", de: "Wischen zum Gehen · Werk antippen", it: "Scorri per camminare · tocca un'opera" },
 howTitle: { ja: "歩き方", en: "How to walk", ko: "걷는 법", es: "Cómo caminar", fr: "Comment marcher", zh: "如何行走", zht: "如何行走", pt: "Como caminhar", de: "So geht es", it: "Come camminare" },
-dirTitle: { ja: "展示室のご案内", en: "Gallery guide", ko: "전시실 안내", es: "Guía de salas", fr: "Plan des salles", zh: "展厅指南", zht: "展廳指南", pt: "Guia de salas", de: "Saalplan", it: "Guida alle sale" }
+dirTitle: { ja: "展示室のご案内", en: "Gallery guide", ko: "전시실 안내", es: "Guía de salas", fr: "Plan des salles", zh: "展厅指南", zht: "展廳指南", pt: "Guia de salas", de: "Saalplan", it: "Guida alle sale" },
+mapTitle: { ja: "館内マップ", en: "Museum map", ko: "관내 지도", es: "Mapa del museo", fr: "Plan du musée", zh: "馆内地图", zht: "館內地圖", pt: "Mapa do museu", de: "Museumsplan", it: "Mappa del museo" },
+mapGo: { ja: "ここへ行く", en: "Go here", ko: "여기로 가기", es: "Ir aquí", fr: "Aller ici", zh: "去这里", zht: "去這裡", pt: "Ir para cá", de: "Hierhin gehen", it: "Vai qui" },
+mapToWork: { ja: "この作品の前へ", en: "Go to this work", ko: "이 작품 앞으로", es: "Ir a esta obra", fr: "Aller à cette œuvre", zh: "前往这件作品", zht: "前往這件作品", pt: "Ir para esta obra", de: "Zu diesem Werk", it: "Vai a quest'opera" },
+mapHint: { ja: "作品の点や、行きたい場所をタップ", en: "Tap a work's dot, or a spot you want to visit", ko: "작품의 점이나 가고 싶은 장소를 탭", es: "Toca el punto de una obra o un lugar", fr: "Touchez le point d'une œuvre ou un lieu", zh: "点按作品的圆点或想去的位置", zht: "點按作品的圓點或想去的位置", pt: "Toque no ponto de uma obra ou num local", de: "Tippen Sie auf einen Werkpunkt oder einen Ort", it: "Tocca il punto di un'opera o un luogo" },
+mapSpot: { ja: "回廊のこの場所", en: "This spot in the corridor", ko: "회랑의 이 장소", es: "Este lugar del pasillo", fr: "Cet endroit du couloir", zh: "回廊的这个位置", zht: "回廊的這個位置", pt: "Este lugar do corredor", de: "Diese Stelle im Gang", it: "Questo punto del corridoio" }
 };
 var ERAS = [
 ["ancient", -99999, 499, "BCE – 499", { ja: "古代〜5世紀", en: "Ancient – 5th c.", ko: "고대~5세기", es: "Antigüedad – s. V", fr: "Antiquité – Ve s.", zh: "古代—5世纪", zht: "古代—5世紀", pt: "Antiguidade – séc. V", de: "Antike – 5. Jh.", it: "Antichità – V sec." }],
@@ -118,7 +123,7 @@ var pedColliders = []; /* {x, z} */
     var E = items.filter(function (w) { return w.region !== "europe" && w.region !== "asia"; });
     var z0 = zCursor;
     function runSide(list, S) { /* S: -1 left wall (x=-4), +1 right wall */
-      var cur = z0 - 1.1, made = [];
+      var cur = z0 - 1.1, made = [], farEdge = null;
       list.forEach(function (w) {
         var s = dispSize(w);
         var slotW = s.kind === "wall" ? s.w + 0.55 : Math.max(s.w, 0.9) + 0.5;
@@ -138,95 +143,186 @@ var pedColliders = []; /* {x, z} */
         var dist = Math.max(1.5, Math.min(4.4, s.w * 0.8 + 1.1));
         p.view = { x: S < 0 ? -(3.92 - dist) : (3.92 - dist), z: wz, yaw: S < 0 ? Math.PI / 2 : -Math.PI / 2 };
         made.push(p);
+        farEdge = cur - s.w; /* deepest panel edge of this run */
         cur -= slotW + 0.65;
       });
-      return { made: made, endZ: cur + 0.65 };
+      return { made: made, endZ: cur + 0.65, farEdge: farEdge };
     }
     var runL = runSide(L, -1), runR = runSide(R, 1);
     var contentEnd = Math.min(runL.endZ, runR.endZ);
     var segLen = Math.max(12, (z0 - contentEnd) + 1.1);
     var z1 = z0 - segLen;
-    /* --- end wall of this era: other regions --- */
+    /* --- end wall of this era: other regions ---
+       The end wall is packed, not slotted. Shelf 1 (panel bottoms
+       at 1.16, tops at most 3.02) sits in a left and a right
+       segment beside the doorway; shelf 2 (bottoms at 3.10, tops
+       at most 4.31) runs the full width above the door.
+       Pedestal-kind works are placed first, widest reservation
+       first: the panel hangs in shelf 1 and the pedestal (or 3D
+       model) stands on the floor in front of it, so each floor
+       work reserves an interval as wide as the wider of its panel
+       frame and its model footprint. Reservations never overlap,
+       which keeps panels, nameplates, pedestals and models
+       mutually clear (the old fixed slots overlapped neighbours:
+       wide panels shared x ranges, and the side-wall slots landed
+       on top of the side runs). A floor work that fits neither
+       segment takes a side-wall slot at the deep end of a side
+       wall, and the segment is lengthened so that slot clears
+       the side run's last panel. Wall-kind works fill the shelf-1
+       space that remains, in year order, then shelf 2; a piece
+       too tall for shelf 2 is scaled just enough to fit under
+       the ceiling — the only shrink, since no spacing can solve
+       the wall's height. */
     var endMade = [];
     (function placeEnd() {
-      var doorHalf = 1.3, wallIn = 3.85, pieceIn = 1.45;
-      var floorSlots = [
-        { x: -3.25, z: z1 + 0.62 }, { x: -2.0, z: z1 + 0.62 },
-        { x: 2.0, z: z1 + 0.62 }, { x: 3.25, z: z1 + 0.62 },
-        { x: -3.35, z: z1 + 1.7, sideWall: "L" }, { x: 3.35, z: z1 + 1.7, sideWall: "R" }
-      ];
-      var fi = 0;
-      var rows = [
-        { name: "mainL", x0: -wallIn, x1: -pieceIn, y: 1.65, cur: -wallIn },
-        { name: "mainR", x0: pieceIn, x1: wallIn, y: 1.65, cur: pieceIn },
-        { name: "upper", x0: -wallIn, x1: wallIn, y: 3.68, cur: -wallIn, maxH: 1.18 },
-        { name: "overdoor", x0: -2.6, x1: 2.6, y: 3.7, cur: -2.6, maxH: 1.3, single: true }
-      ];
-      var sorted = E.slice();
-      /* oversize pieces claim the overdoor slot first */
-      sorted.sort(function (a, b) {
-        var aw = dispSize(a).w > 2.4 ? 0 : 1, bw = dispSize(b).w > 2.4 ? 0 : 1;
-        return aw - bw || a.year - b.year;
-      });
-      sorted.forEach(function (w) {
+      var WALLX = 3.96, DOORX = 1.44, GAP = 0.14;
+      var segL = { x0: -WALLX, x1: -DOORX, cur: -WALLX };
+      var segR = { x0: DOORX, x1: WALLX, cur: DOORX };
+      var shelf2 = { x0: -WALLX, x1: WALLX, cur: -WALLX };
+      var floors = [], walls = [];
+      E.forEach(function (w) {
         var s = dispSize(w);
-        if (s.kind === "pedestal") {
-          var slot = floorSlots[fi++] || floorSlots[floorSlots.length - 1];
-          var p;
-          if (slot.sideWall) {
-            var S = slot.sideWall === "L" ? -1 : 1;
-            p = { w: w, era: era, side: "E", kind: "pedestal", src: s.src, dw: s.w, dh: s.h,
-              x: S * 3.92, y: 1.14 + s.h / 2, z: slot.z, rotY: S < 0 ? Math.PI / 2 : -Math.PI / 2,
-              plate: { x: S * 3.945, y: 1.5, z: slot.z - s.w / 2 - 0.3, rotY: S < 0 ? Math.PI / 2 : -Math.PI / 2 },
-              ped: { x: slot.x, z: slot.z },
-              view: { x: S < 0 ? -(3.92 - 2.3) : (3.92 - 2.3), z: slot.z, yaw: S < 0 ? Math.PI / 2 : -Math.PI / 2 } };
-            pedColliders.push(p.ped);
-          } else {
-            p = { w: w, era: era, side: "E", kind: "pedestal", src: s.src, dw: s.w, dh: s.h,
-              x: slot.x, y: 1.14 + s.h / 2, z: z1 + 0.09, rotY: 0,
-              plate: { x: slot.x, y: 1.14 - 0.22, z: z1 + 0.1, rotY: 0 },
-              ped: { x: slot.x, z: slot.z },
-              view: { x: slot.x, z: z1 + 2.6, yaw: 0 } };
-            pedColliders.push(p.ped);
-          }
-          endMade.push(p);
-          return;
-        }
-        /* wall kind on the end wall */
-        var placedIt = false;
-        for (var ri = 0; ri < rows.length && !placedIt; ri++) {
-          var row = rows[ri];
-          if (row.maxH && s.h > row.maxH && row.name !== "overdoor") continue;
-          var wUse = s.w, hUse = s.h;
-          if (row.name === "overdoor") {
-            if (s.w <= 2.4 && rows[0].cur + s.w <= rows[0].x1) continue; /* leave for main rows */
-            var f = Math.min(1, 5.2 / wUse, 1.3 / hUse);
-            wUse *= f; hUse *= f;
-            if (row.used) continue;
-          }
-          if (row.cur + wUse > row.x1) continue;
-          var cx = row.cur + wUse / 2;
-          var pp = { w: w, era: era, side: "E", kind: "wall", src: s.src, dw: wUse, dh: hUse,
-            x: cx, y: row.y, z: z1 + 0.09, rotY: 0,
-            plate: { x: cx, y: row.y - hUse / 2 - 0.18, z: z1 + 0.1, rotY: 0 }, ped: null,
-            view: { x: cx, z: z1 + Math.max(1.8, Math.min(4.4, wUse * 0.8 + 1.2)), yaw: 0 } };
-          row.cur += wUse + 0.25;
-          if (row.name === "overdoor") row.used = true;
-          endMade.push(pp);
-          placedIt = true;
-        }
-        if (!placedIt) {
-          /* last resort: shrink onto the upper row */
-          var f2 = Math.min(1, 2.2 / s.w, 1.1 / s.h);
-          var w2 = s.w * f2, h2 = s.h * f2;
-          var cx2 = Math.max(-3.8, Math.min(3.8 - w2, rows[2].cur));
-          endMade.push({ w: w, era: era, side: "E", kind: "wall", src: s.src, dw: w2, dh: h2,
-            x: cx2 + w2 / 2, y: 3.68, z: z1 + 0.09, rotY: 0,
-            plate: { x: cx2 + w2 / 2, y: 3.68 - h2 / 2 - 0.18, z: z1 + 0.1, rotY: 0 }, ped: null,
-            view: { x: cx2 + w2 / 2, z: z1 + 2.6, yaw: 0 } });
-          rows[2].cur += w2 + 0.25;
-        }
+        (s.kind === "pedestal" ? floors : walls).push({ w: w, s: s });
       });
+      function modelAcross(w) {
+        var spec = (window.ART_MODELS || {})[w.key];
+        if (!spec || spec.mode === "pedestal") return 0;
+        var yr = (spec.yaw || 0) * Math.PI / 180;
+        return spec.w * Math.abs(Math.cos(yr)) + spec.d * Math.abs(Math.sin(yr));
+      }
+      function reserveOf(it) {
+        var spec = (window.ART_MODELS || {})[it.w.key];
+        var across = modelAcross(it.w);
+        if (spec && spec.mode === "plinth") across += 0.36; /* the plinth is wider than the model */
+        return Math.max(it.s.w + 0.13, across);
+      }
+      /* Nameplates on the end wall: below the panel by default.
+         A plate that would sit in the doorway opening shifts
+         beside the door; if that spot is taken by another plate,
+         the plate pins onto the frame's lower rail instead.
+         Every chosen plate rect is registered so plates on the
+         same wall can never overlap each other. */
+      var endPlates = [];
+      function plateRectAt(x, y) { return { u0: x - 0.23, u1: x + 0.23, v0: y - 0.0725, v1: y + 0.0725 }; }
+      function plateHitsDoor(r) { return r.u0 < 1.345 && r.u1 > -1.345 && r.v0 < 3.03; }
+      function plateClash(r) {
+        return endPlates.some(function (q) {
+          return r.u0 < q.u1 + 0.02 && r.u1 > q.u0 - 0.02 && r.v0 < q.v1 + 0.02 && r.v1 > q.v0 - 0.02;
+        });
+      }
+      function choosePlate(cx, bottom) {
+        var yB = bottom - 0.19;
+        var cands = [{ x: cx, y: yB }];
+        if (cx <= 0) { cands.push({ x: -1.62, y: yB }); cands.push({ x: 1.62, y: yB }); }
+        else { cands.push({ x: 1.62, y: yB }); cands.push({ x: -1.62, y: yB }); }
+        cands.push({ x: cx, y: bottom + 0.10, inFrame: true });
+        for (var i = 0; i < cands.length; i++) {
+          var c = cands[i], r = plateRectAt(c.x, c.y);
+          if (Math.abs(c.x) + 0.23 > 3.96) continue;
+          if (!c.inFrame && plateHitsDoor(r)) continue;
+          if (plateClash(r)) continue;
+          endPlates.push(r);
+          return { x: c.x, y: c.y, rect: r };
+        }
+        var last = cands[cands.length - 1], lr = plateRectAt(last.x, last.y);
+        endPlates.push(lr);
+        return { x: last.x, y: last.y, rect: lr };
+      }
+      /* 1) assign floor works to segments, widest reservation
+         first; each takes the segment it fits with the least
+         room to spare. Assignments first, placements after —
+         the overflow step below may still move z1. */
+      floors.sort(function (a, b) { return reserveOf(b) - reserveOf(a) || a.w.year - b.w.year; });
+      var frontList = [], overflow = [];
+      floors.forEach(function (it) {
+        var res = reserveOf(it), seg = null;
+        [segL, segR].forEach(function (sg) {
+          var need = res + (sg.cur > sg.x0 ? GAP : 0);
+          if (sg.cur + need > sg.x1) return;
+          if (!seg || (sg.x1 - sg.cur - need) < (seg.x1 - seg.cur - (res + (seg.cur > seg.x0 ? GAP : 0)))) seg = sg;
+        });
+        if (!seg) { overflow.push(it); return; }
+        if (seg.cur > seg.x0) seg.cur += GAP;
+        var cx = seg.cur + res / 2;
+        seg.cur += res;
+        frontList.push({ it: it, cx: cx });
+      });
+      /* 2) overflow floor works take side-wall slots at the deep
+         end of a side wall; lengthen the segment so each slot's
+         panel clears the side run's deepest panel by 0.15 */
+      var slotSides = [-1, 1];
+      var slotList = overflow.map(function (it, oi) {
+        var S = slotSides[Math.min(oi, slotSides.length - 1)];
+        var run = S < 0 ? runL : runR;
+        if (run.farEdge !== null && run.farEdge !== undefined) {
+          /* the slot panel's near edge must clear the run's
+             deepest nameplate (plates reach 0.53 past the last
+             panel) by 0.15; the slot also keeps 2.6 from the end
+             wall so its pedestal clears the end wall's models */
+          var zNeed = run.farEdge - 0.53 - 0.15 - 2.6 - it.s.w / 2;
+          if (zNeed < z1) z1 = zNeed;
+        }
+        return { it: it, S: S };
+      });
+      /* 3) create the placements with the final z1 */
+      frontList.forEach(function (rec) {
+        var it = rec.it, s = it.s, cx = rec.cx;
+        var p = { w: it.w, era: era, side: "E", kind: "pedestal", src: s.src, dw: s.w, dh: s.h,
+          x: cx, y: 1.16 + s.h / 2, z: z1 + 0.09, rotY: 0,
+          plate: { x: cx, y: 1.16 - 0.22, z: z1 + 0.1, rotY: 0 },
+          ped: { x: cx, z: z1 + 0.62 },
+          view: { x: cx, z: z1 + 2.6, yaw: 0 } };
+        pedColliders.push(p.ped);
+        endMade.push(p);
+      });
+      slotList.forEach(function (rec) {
+        var it = rec.it, s = it.s, S = rec.S;
+        var p = { w: it.w, era: era, side: "E", kind: "pedestal", src: s.src, dw: s.w, dh: s.h,
+          x: S * 3.92, y: 1.14 + s.h / 2, z: z1 + 2.6, rotY: S < 0 ? Math.PI / 2 : -Math.PI / 2,
+          plate: { x: S * 3.945, y: 1.5, z: z1 + 2.6 - s.w / 2 - 0.3, rotY: S < 0 ? Math.PI / 2 : -Math.PI / 2 },
+          ped: { x: S * 3.35, z: z1 + 2.6 },
+          view: { x: S < 0 ? -(3.92 - 2.3) : (3.92 - 2.3), z: z1 + 2.6, yaw: S < 0 ? Math.PI / 2 : -Math.PI / 2 } };
+        pedColliders.push(p.ped);
+        endMade.push(p);
+      });
+      /* wall works: shelf 1 segments in year order, then shelf 2 */
+      function placeWall(it, seg, bottom, hMax) {
+        var s = it.s, wUse = s.w, hUse = s.h;
+        if (hUse > hMax) { var f = hMax / hUse; wUse *= f; hUse *= f; }
+        if (seg.cur > seg.x0) seg.cur += GAP;
+        var cx = seg.cur + 0.065 + wUse / 2; /* 0.065: the frame's half-margin */
+        seg.cur += wUse + 0.13;
+        var pl = choosePlate(cx, bottom);
+        var pp = { w: it.w, era: era, side: "E", kind: "wall", src: s.src, dw: wUse, dh: hUse,
+          x: cx, y: bottom + hUse / 2, z: z1 + 0.09, rotY: 0,
+          plate: { x: pl.x, y: pl.y, z: z1 + 0.1, rotY: 0 }, ped: null,
+          view: { x: cx, z: z1 + Math.max(1.8, Math.min(4.4, wUse * 0.8 + 1.2)), yaw: 0 } };
+        pp.plateRect = pl.rect;
+        endMade.push(pp);
+        return pp;
+      }
+      var shelf2Items = [];
+      walls.forEach(function (it) {
+        var s = it.s, fw = s.w + 0.13, done = false;
+        [segL, segR].forEach(function (sg) {
+          if (done) return;
+          var need = fw + (sg.cur > sg.x0 ? GAP : 0);
+          if (s.h <= 1.86 && sg.cur + need <= sg.x1) { placeWall(it, sg, 1.16, 1.86); done = true; }
+        });
+        if (!done) shelf2Items.push(it);
+      });
+      shelf2Items.forEach(function (it) { placeWall(it, shelf2, 3.10, 1.21); });
+      /* a lone shelf-2 piece hangs centred over the door */
+      var s2 = endMade.filter(function (p) { return p.kind === "wall" && p.y > 3.0; });
+      if (s2.length === 1) {
+        var only = s2[0];
+        only.x = 0;
+        var oi = endPlates.indexOf(only.plateRect);
+        if (oi >= 0) endPlates.splice(oi, 1);
+        var repl = choosePlate(0, 3.10);
+        only.plate.x = repl.x; only.plate.y = repl.y; only.plateRect = repl.rect;
+        only.view.x = 0;
+      }
     })();
     runL.made.concat(runR.made).concat(endMade).forEach(function (p) { placements.push(p); });
     segments.push({ era: era, z0: z0, z1: z1, count: items.length });
@@ -287,7 +383,19 @@ var css = [
 ".am-veil .am-msg{font-size:14.5px;line-height:1.8;max-width:52ch;letter-spacing:.04em}",
 ".am-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(243,239,227,.25);border-top-color:#f3efe3;animation:amspin 1s linear infinite}",
 "@keyframes amspin{to{transform:rotate(360deg)}}",
-"@media (prefers-reduced-motion: reduce){.am-spin{animation:none}}"
+"@media (prefers-reduced-motion: reduce){.am-spin{animation:none}}",
+".am-minimap{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:57;width:108px;height:168px;background:rgba(16,12,9,.74);border:1px solid rgba(193,154,61,.65);border-radius:10px;overflow:hidden;cursor:pointer}",
+".am-minimap svg{display:block;width:100%;height:100%}",
+".am-mapmodal{position:absolute;inset:0;z-index:65;background:rgba(12,9,7,.94);display:flex;flex-direction:column}",
+".am-mapmodal[hidden]{display:none}",
+".am-maphead{display:flex;align-items:center;gap:10px;padding:12px 12px 6px}",
+".am-maphead b{flex:1;font-family:Georgia,'Hiragino Mincho ProN',serif;font-size:16px;letter-spacing:.08em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+".am-maphint{padding:0 14px 6px;font-size:12px;color:#b9ae97;letter-spacing:.04em}",
+".am-mapbody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;text-align:center;padding:6px 0 14px;-webkit-overflow-scrolling:touch}",
+".am-mapbody svg{width:min(58vw,240px);height:auto}",
+".am-mapfoot{display:flex;align-items:center;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(193,154,61,.35)}",
+".am-mapinfo{flex:1;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+"@media (pointer: coarse){.am-hint{top:calc(190px + env(safe-area-inset-top,0px))}}"
 ].join("\n");
 var styleEl = document.createElement("style");
 styleEl.id = "am-css";
@@ -361,6 +469,26 @@ errBtn.type = "button";
 errVeil.appendChild(errMsg); errVeil.appendChild(errBtn);
 errVeil.hidden = true;
 view.appendChild(errVeil);
+var miniMap = el("div", "am-minimap");
+miniMap.setAttribute("role", "button");
+view.appendChild(miniMap);
+var mapModal = el("div", "am-mapmodal");
+mapModal.hidden = true;
+var mapHead = el("div", "am-maphead");
+var mapTitleEl = el("b");
+var mapCloseBtn = el("button", "am-btn", "✕");
+mapCloseBtn.type = "button";
+mapHead.appendChild(mapTitleEl); mapHead.appendChild(mapCloseBtn);
+var mapHintEl = el("div", "am-maphint");
+var mapBody = el("div", "am-mapbody");
+var mapFoot = el("div", "am-mapfoot");
+var mapInfo = el("span", "am-mapinfo");
+var mapGoBtn = el("button", "am-btn");
+mapGoBtn.type = "button";
+mapGoBtn.disabled = true;
+mapFoot.appendChild(mapInfo); mapFoot.appendChild(mapGoBtn);
+mapModal.appendChild(mapHead); mapModal.appendChild(mapHintEl); mapModal.appendChild(mapBody); mapModal.appendChild(mapFoot);
+view.appendChild(mapModal);
 overlay.appendChild(topBar);
 overlay.appendChild(view);
 document.body.appendChild(overlay);
@@ -371,13 +499,26 @@ var M = {
   x: 0, z: LOBBY - 1.5, yaw: 0, vx: 0, vz: 0,
   focus: null, glide: null, keys: {},
   joyOn: false, joyX: 0, joyY: 0, fs: false,
-  lang: curLang(), texTick: 0, frames: 0, fps: 0, fpsT: 0, hinted: false
+  lang: curLang(), texTick: 0, frames: 0, fps: 0, fpsT: 0, hinted: false,
+  orb: null, seen: {}, glideLock: false, pathGlide: null, lift: 0,
+  lastTap: { t: 0, x: 0, y: 0 }, mapOpen: false, mapSel: null, mapsBuilt: false
 };
 window.__ART_MUSEUM__ = {
-  version: "1.0", open: false, placements: placements.map(function (p) {
+  version: "1.1", open: false, placements: placements.map(function (p) {
     return { key: p.w.key, era: p.era, side: p.side, kind: p.kind, src: p.src,
-      dw: +p.dw.toFixed(2), dh: +p.dh.toFixed(2), x: +p.x.toFixed(2), y: +p.y.toFixed(2), z: +p.z.toFixed(2) };
+      dw: +p.dw.toFixed(2), dh: +p.dh.toFixed(2), x: +p.x.toFixed(2), y: +p.y.toFixed(2), z: +p.z.toFixed(2),
+      ped: p.ped ? { x: +p.ped.x.toFixed(2), z: +p.ped.z.toFixed(2) } : null,
+      plate: { x: +p.plate.x.toFixed(2), y: +p.plate.y.toFixed(2), z: +p.plate.z.toFixed(2) },
+      view: { x: +p.view.x.toFixed(2), z: +p.view.z.toFixed(2), yaw: +p.view.yaw.toFixed(2) } };
   }),
+  state: function () {
+    return { mode: M.orb ? "orbit" : (M.glide ? "glide" : "walk"),
+      focusKey: M.focus ? M.focus.w.key : null,
+      seen: Object.keys(M.seen).length,
+      mapOpen: !!M.mapOpen, detailOpen: detailIsOpen(),
+      cam: camera ? { x: +camera.position.x.toFixed(2), y: +camera.position.y.toFixed(2), z: +camera.position.z.toFixed(2) } : null,
+      pos: { x: +M.x.toFixed(2), z: +M.z.toFixed(2), yaw: +M.yaw.toFixed(3) } };
+  },
   segments: segments.map(function (s) { return { era: s.era, z0: +s.z0.toFixed(1), z1: +s.z1.toFixed(1), count: s.count }; }),
   focusKey: null, fps: 0, cam: null,
   modelStats: function () {
@@ -411,6 +552,12 @@ function applyTexts() {
   enterBtn.textContent = tt(T.enter);
   veilMsg.textContent = tt(T.preparing);
   errBtn.textContent = tt(T.close);
+  mapTitleEl.textContent = tt(T.mapTitle);
+  mapHintEl.textContent = tt(T.mapHint);
+  mapGoBtn.textContent = M.mapSel && M.mapSel.kind === "work" ? tt(T.mapToWork) : tt(T.mapGo);
+  miniMap.setAttribute("aria-label", tt(T.mapTitle));
+  mapCloseBtn.setAttribute("aria-label", tt(T.close));
+  if (M.mapsBuilt) buildFullMap();
   buildDirs();
   refreshHud();
   signRedraws.forEach(function (s) { s.draw(); s.tex.needsUpdate = true; });
@@ -428,6 +575,7 @@ function buildDirs() {
     b.addEventListener("click", function () {
       panel.hidden = true;
       M.glide = null;
+      M.pathGlide = null; M.glideLock = false; M.lift = 0;
       M.x = 0; M.z = s.z0 - 2.2; M.yaw = 0; M.vx = 0; M.vz = 0;
       clearFocus();
     });
@@ -456,7 +604,7 @@ function clearFocus() {
   focusBar.hidden = true;
 }
 focusBar.addEventListener("click", function () {
-  if (M.focus && window.ART_openDetail) window.ART_openDetail(M.focus.w.key, false);
+  if (M.focus) openDetailFor(M.focus);
 });
 
 /* ---------------- three.js scene ---------------- */
@@ -691,6 +839,7 @@ function buildScene() {
   bindInput(renderer.domElement);
   onResize();
   texTick(true);
+  buildMaps();
 }
 function setWorkTexture(p, level) {
   if (p.texLevel === level) return;
@@ -729,20 +878,29 @@ function setupModel(p) {
     return;
   }
   var y = spec.mode === "plinth" ? 0.85 : 0;
-  var viewDist = spec.w / 2 + Math.max(1.7, spec.h * 0.85);
+  /* The footprint that actually stands in the room is the model's
+     rotated AABB: on the side walls (rotY ±90°) it is the model's
+     DEPTH that faces the wall, not its width. Centring on spec.w
+     pushed deep models (Laocoön, Kamakura Daibutsu, David…)
+     through the wall; centre on the AABB instead, and size the
+     plinth and the collider from it too. */
+  var cA = Math.abs(Math.cos(p.modelRotY)), sA = Math.abs(Math.sin(p.modelRotY));
+  var ex = (spec.w * cA + spec.d * sA) / 2, ez = (spec.w * sA + spec.d * cA) / 2;
+  p.modelHalf = { x: ex, z: ez };
+  var reach = Math.max(1.7, spec.h * 0.85);
   if (Math.abs(p.ped.x) > 3.0) { /* side-wall style slot */
     var S = p.ped.x < 0 ? -1 : 1;
-    var cx = S * (4 - 0.22 - spec.w / 2);
+    var cx = S * (4 - 0.20 - ex); /* 0.20: the plinth is 0.18 wider than the model and must clear the wall too */
     p.modelPos = { x: cx, y: y, z: p.ped.z };
-    p.plinthScale = [spec.w + 0.36, 0.85, spec.d + 0.36];
-    modelColliders.push({ x: cx, z: p.ped.z, hx: spec.w / 2 + 0.24, hz: spec.d / 2 + 0.24 });
-    p.view = { x: cx - S * viewDist, z: p.ped.z, yaw: S < 0 ? Math.PI / 2 : -Math.PI / 2 };
+    p.plinthScale = [ex * 2 + 0.36, 0.85, ez * 2 + 0.36];
+    modelColliders.push({ x: cx, z: p.ped.z, hx: ex + 0.22, hz: ez + 0.22 });
+    p.view = { x: cx - S * (ex + reach), z: p.ped.z, yaw: S < 0 ? Math.PI / 2 : -Math.PI / 2 };
   } else { /* end-wall front slot */
-    var cz = p.z + 0.19 + spec.w / 2;
+    var cz = p.z + 0.11 + ez;
     p.modelPos = { x: p.ped.x, y: y, z: cz };
-    p.plinthScale = [spec.d + 0.36, 0.85, spec.w + 0.36];
-    modelColliders.push({ x: p.ped.x, z: cz, hx: spec.d / 2 + 0.24, hz: spec.w / 2 + 0.24 });
-    p.view = { x: p.ped.x, z: cz + viewDist, yaw: 0 };
+    p.plinthScale = [ex * 2 + 0.36, 0.85, ez * 2 + 0.36];
+    modelColliders.push({ x: p.ped.x, z: cz, hx: ex + 0.22, hz: ez + 0.22 });
+    p.view = { x: p.ped.x, z: cz + ez + reach, yaw: 0 };
   }
 }
 function loadModel(p) {
@@ -768,6 +926,7 @@ function loadModel(p) {
     var grp = new THREE.Group();
     grp.position.set(p.modelPos.x, p.modelPos.y, p.modelPos.z);
     grp.rotation.y = p.modelRotY;
+    grp.userData.placement = p;
     grp.add(gltf.scene);
     if (p.model.mode === "plinth" && sharedBoxGeo) {
       var pl = new THREE.Mesh(sharedBoxGeo, sharedMatPed);
@@ -856,16 +1015,17 @@ function moveBy(dx, dz) {
   var c = collide(M.x + dx, M.z + dz, M.z);
   M.x = c.x; M.z = c.z;
 }
-function startGlide(tx, tz, tyaw, p, openDetailAfter) {
+function startGlide(tx, tz, tyaw, p, onDone) {
   var dy = tyaw - M.yaw;
   while (dy > Math.PI) dy -= Math.PI * 2;
   while (dy < -Math.PI) dy += Math.PI * 2;
   M.glide = { x0: M.x, z0: M.z, yaw0: M.yaw, x1: tx, z1: tz, yaw1: M.yaw + dy,
-    t0: performance.now(), dur: 880, p: p || null, detail: !!openDetailAfter };
+    t0: performance.now(), dur: 880, p: p || null, onDone: onDone || null };
   M.vx = 0; M.vz = 0;
 }
 function glideStep(now) {
   var g = M.glide; if (!g) return;
+  if (g.path) { pathGlideStep(now); return; }
   var t = Math.min(1, (now - g.t0) / g.dur);
   var e = t * t * t * (t * (t * 6 - 15) + 10);
   M.x = g.x0 + (g.x1 - g.x0) * e;
@@ -873,23 +1033,146 @@ function glideStep(now) {
   M.yaw = g.yaw0 + (g.yaw1 - g.yaw0) * e;
   if (t >= 1) {
     M.glide = null;
-    if (g.detail && g.p && M.focus === g.p && window.ART_openDetail) {
-      window.ART_openDetail(g.p.w.key, false);
-    }
+    if (g.onDone) g.onDone();
   }
 }
-function focusWork(p, withGlide) {
+/* ---- focus state: the MEDICINE structure-map grammar (user,
+   2026-12-23). Stage 1: one tap glides the camera to the work —
+   focus only, the detail does NOT open. In focus, drag orbits
+   the work (0.0052 rad/px, inertia exp(-3.2·dt), the common map
+   values), pinch dollies. Stage 2: tapping the focused work
+   again opens its detail. An empty-space tap, or a double-tap
+   (320 ms / 48 px), releases the focus back to walking. ---- */
+function markSeen(p) {
+  if (!p || M.seen[p.w.key]) return;
+  M.seen[p.w.key] = 1;
+  refreshMapDots();
+}
+function openDetailFor(p) {
+  if (!p) return;
+  markSeen(p);
+  if (window.ART_openDetail) window.ART_openDetail(p.w.key, false);
+}
+function focusTarget(p) {
+  if (p.modelPos && p.modelState === "loaded" && p.model) {
+    return { x: p.modelPos.x, y: p.modelPos.y + p.model.h / 2, z: p.modelPos.z };
+  }
+  return { x: p.x, y: p.y, z: p.z };
+}
+function enterOrbit(p) {
+  if (!camera || !p) return;
+  var tgt = focusTarget(p);
+  var off = { x: camera.position.x - tgt.x, y: camera.position.y - tgt.y, z: camera.position.z - tgt.z };
+  var rad = Math.hypot(off.x, off.y, off.z);
+  var minR = 0.85;
+  if (p.model && p.modelState === "loaded") minR = Math.max(0.85, Math.max(p.model.w, p.model.d) * 0.75);
+  else minR = Math.max(0.85, p.dw * 0.6);
+  rad = Math.max(minR, Math.min(7, rad || minR));
+  var ph = rad > 0.001 ? Math.acos(Math.max(-1, Math.min(1, off.y / rad))) : 1.2;
+  ph = Math.max(0.12, Math.min(2.75, ph));
+  M.orb = { p: p, tgt: tgt, th: Math.atan2(off.x, off.z), ph: ph, rad: rad, minR: minR, vth: 0, vph: 0, dragging: false };
+}
+function orbitStep(dt) {
+  var o = M.orb; if (!o || !camera) return;
+  if (!o.dragging) {
+    var damp = Math.exp(-3.2 * dt);
+    o.vth *= damp; o.vph *= damp;
+    o.th += o.vth * dt; o.ph += o.vph * dt;
+    o.ph = Math.max(0.12, Math.min(2.75, o.ph));
+  }
+  var sp = Math.sin(o.ph);
+  var cx = o.tgt.x + o.rad * sp * Math.sin(o.th);
+  var cy = o.tgt.y + o.rad * Math.cos(o.ph);
+  var cz = o.tgt.z + o.rad * sp * Math.cos(o.th);
+  /* the camera stays inside the corridor even at wide orbits */
+  cx = Math.max(-3.55, Math.min(3.55, cx));
+  cy = Math.max(0.30, Math.min(4.25, cy));
+  cz = Math.max(CORR_END + 0.4, Math.min(LOBBY - 0.3, cz));
+  camera.position.set(cx, cy, cz);
+  camera.lookAt(o.tgt.x, o.tgt.y, o.tgt.z);
+}
+function focusWork(p, withGlide, openDetail) {
   M.focus = p;
   window.__ART_MUSEUM__.focusKey = p.w.key;
   showFocusBar(p);
-  if (withGlide) startGlide(p.view.x, p.view.z, p.view.yaw, p, true);
-  else if (window.ART_openDetail) window.ART_openDetail(p.w.key, false);
+  M.orb = null;
+  M.keys = {};
+  M.joyOn = false; M.joyX = 0; M.joyY = 0;
+  knob.style.transform = "";
+  joy.classList.remove("on");
+  if (withGlide) startGlide(p.view.x, p.view.z, p.view.yaw, p, function () {
+    enterOrbit(p);
+    if (openDetail) openDetailFor(p);
+  });
+  else {
+    enterOrbit(p);
+    if (openDetail) openDetailFor(p);
+  }
 }
-function unfocus() {
-  if (!M.focus) return;
+function unfocusToWalk() {
+  if (detailIsOpen() && window.ART_closeDetail) window.ART_closeDetail();
   var p = M.focus;
+  M.orb = null;
   clearFocus();
-  startGlide(0, p.side === "E" ? p.z + 3.2 : p.z, 0, null, false);
+  if (camera && THREE) {
+    /* resume walking from where the orbit camera actually is */
+    M.x = Math.max(-3.0, Math.min(3.0, camera.position.x));
+    M.z = Math.max(CORR_END + 0.55, Math.min(LOBBY - 0.4, camera.position.z));
+    var fv = new THREE.Vector3();
+    camera.getWorldDirection(fv);
+    M.yaw = Math.atan2(-fv.x, -fv.z);
+  }
+  var az = p ? (p.side === "E" ? p.z + 3.2 : p.z) : M.z;
+  startGlide(0, az, 0, null, null);
+  if (COARSE) joy.classList.add("on");
+}
+function isDoubleTap(t, x, y) {
+  var lt = M.lastTap;
+  if (lt.t && t - lt.t < 320 && Math.hypot(x - lt.x, y - lt.y) < 48) {
+    M.lastTap = { t: 0, x: 0, y: 0 };
+    return true;
+  }
+  M.lastTap = { t: t, x: x, y: y };
+  return false;
+}
+function pickWork(cx, cy) {
+  if (!renderer || !camera) return null;
+  var rect = renderer.domElement.getBoundingClientRect();
+  rayc.setFromCamera({ x: ((cx - rect.left) / rect.width) * 2 - 1, y: -((cy - rect.top) / rect.height) * 2 + 1 }, camera);
+  var list = [];
+  artMeshes.forEach(function (m) { if (m.visible && m.parent && m.parent.visible) list.push(m); });
+  placements.forEach(function (p) { if (p.modelGroup && p.group && p.group.visible) list.push(p.modelGroup); });
+  var hits = rayc.intersectObjects(list, true);
+  for (var i = 0; i < hits.length; i++) {
+    if (hits[i].distance >= 12) continue;
+    var o = hits[i].object, pl = null;
+    while (o) { if (o.userData && o.userData.placement) { pl = o.userData.placement; break; } o = o.parent; }
+    if (pl) return pl;
+  }
+  return null;
+}
+/* Stage 2 is armed for 300 ms before it fires: a second tap
+   landing inside the double-tap window (320 ms) must win and
+   release the focus instead of opening the detail. A drag
+   starting inside the window cancels the arming too. */
+var pendingDetail = null;
+function cancelPendingDetail() {
+  if (pendingDetail) { clearTimeout(pendingDetail.timer); pendingDetail = null; }
+}
+function orbitTap(cx, cy, t) {
+  if (isDoubleTap(t, cx, cy)) { cancelPendingDetail(); unfocusToWalk(); return; }
+  var rec = pickWork(cx, cy);
+  if (!rec) { unfocusToWalk(); return; }
+  if (M.focus && rec === M.focus) { /* stage 2, armed */
+    cancelPendingDetail();
+    var p = rec;
+    pendingDetail = { p: p, timer: setTimeout(function () {
+      pendingDetail = null;
+      if (M.focus === p && M.orb && !detailIsOpen()) openDetailFor(p);
+    }, 300) };
+    return;
+  }
+  focusWork(rec, true, false); /* stage 1 for another work */
 }
 function visitWork(key) {
   var p = null;
@@ -901,19 +1184,322 @@ function visitWork(key) {
     if (!M.built) { if (++tries < 100) setTimeout(tryVisit, 120); return; }
     panel.hidden = true;
     M.glide = null;
+    M.pathGlide = null; M.glideLock = false; M.lift = 0;
     M.x = p.view.x; M.z = p.view.z; M.yaw = p.view.yaw; M.vx = 0; M.vz = 0;
-    focusWork(p, false);
+    focusWork(p, false, true);
   })();
   return true;
 }
 
+/* ---------------- museum map ----------------
+   The floor plan is generated from the layout itself (segments +
+   placements — the single source of truth), so the map follows
+   the collection as works are added. Map coordinates: x = world
+   x, y = -world z (the entrance is at the top). The minimap
+   (top-left) shows a window around the visitor with a view
+   wedge; tapping it opens the full map, where a work's dot or
+   any floor spot can be tapped to glide there along the
+   corridor's central axis. Works whose detail has been opened
+   turn gold on both maps. */
+var ZONECOLORS = { ancient: "#6b5b3e", medieval: "#55613f", renaissance: "#7a4a3a", earlymodern: "#4a5a6b", c19: "#6b4a5e", c20: "#3f5a5a", contemporary: "#5e5142" };
+var MAPTOP = LOBBY + 1.0, MAPBOT = CORR_END - 1.0;
+var SVGNS = "http://www.w3.org/2000/svg";
+var mmWorld = null, mmPlayer = null, fullSvg = null, fullPlayer = null, fullZoneRects = {}, selRing = null;
+var mmDots = {}, fullDots = {};
+var _fv = null;
+function svgEl(tag, attrs) {
+  var n = document.createElementNS(SVGNS, tag);
+  for (var k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+}
+function dotPos(p) {
+  if (p.modelPos && p.model) return { x: p.modelPos.x, z: p.modelPos.z };
+  if (p.ped) return { x: p.ped.x, z: p.ped.z };
+  return { x: p.x, z: p.z };
+}
+function buildMapWorld(withLabels, registry) {
+  var g = svgEl("g", {});
+  g.appendChild(svgEl("rect", { x: -4, y: -LOBBY, width: 8, height: LOBBY, fill: "#3a332a" }));
+  segments.forEach(function (s) {
+    var r = svgEl("rect", { x: -4, y: -s.z0, width: 8, height: s.z0 - s.z1, fill: ZONECOLORS[s.era] || "#444" });
+    g.appendChild(r);
+    if (withLabels) {
+      var t = svgEl("text", { x: 0, y: -(s.z0 + s.z1) / 2 + 0.33, "text-anchor": "middle", "font-size": 0.92, textLength: 7.2, lengthAdjust: "spacingAndGlyphs", fill: "#efe7d3", "font-family": "Georgia, 'Hiragino Mincho ProN', serif" });
+      t.textContent = tt(eraDef(s.era)[4]) + " · " + s.count;
+      g.appendChild(t);
+    }
+  });
+  segments.forEach(function (s, i) {
+    if (i === segments.length - 1) return;
+    g.appendChild(svgEl("rect", { x: -1.3, y: -s.z1 - 0.35, width: 2.6, height: 0.7, fill: "#14100d", opacity: 0.55 }));
+  });
+  placements.forEach(function (p) {
+    var d = dotPos(p);
+    var c = svgEl("circle", { cx: d.x, cy: -d.z, r: 0.30, fill: M.seen[p.w.key] ? "#e8c96a" : "#9a8c6d", stroke: "#14100d", "stroke-width": 0.07 });
+    g.appendChild(c);
+    (registry[p.w.key] = registry[p.w.key] || []).push(c);
+  });
+  var pg = svgEl("g", {});
+  pg.appendChild(svgEl("path", { d: "M0,0 L-0.62,1.15 A1.32,1.32 0 0 1 0.62,1.15 Z", fill: "rgba(255,217,112,.38)" }));
+  pg.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 0.24, fill: "#ffd970", stroke: "#14100d", "stroke-width": 0.08 }));
+  g.appendChild(pg);
+  return { g: g, player: pg };
+}
+function refreshMapDots() {
+  [mmDots, fullDots].forEach(function (reg) {
+    if (!reg) return;
+    Object.keys(reg).forEach(function (k) {
+      reg[k].forEach(function (c) { c.setAttribute("fill", M.seen[k] ? "#e8c96a" : "#9a8c6d"); });
+    });
+  });
+}
+function buildMaps() {
+  if (M.mapsBuilt) return;
+  M.mapsBuilt = true;
+  mmDots = {};
+  var ms = svgEl("svg", { viewBox: "0 0 108 168" });
+  var mw = buildMapWorld(false, mmDots);
+  mmWorld = mw.g; mmPlayer = mw.player;
+  ms.appendChild(mmWorld);
+  miniMap.appendChild(ms);
+  buildFullMap();
+}
+function buildFullMap() {
+  mapBody.innerHTML = "";
+  fullDots = {};
+  fullZoneRects = {};
+  var fw = buildMapWorld(true, fullDots);
+  fullPlayer = fw.player;
+  segments.forEach(function (s) {
+    var r = svgEl("rect", { x: -4, y: -s.z0, width: 8, height: s.z0 - s.z1, fill: "none", stroke: "#ffd970", "stroke-width": 0.16, opacity: 0 });
+    fw.g.appendChild(r);
+    fullZoneRects[s.era] = r;
+  });
+  selRing = svgEl("circle", { cx: 0, cy: 0, r: 0.85, fill: "none", stroke: "#ffd970", "stroke-width": 0.14, opacity: 0 });
+  fw.g.appendChild(selRing);
+  placements.forEach(function (p) {
+    var d = dotPos(p);
+    var hit = svgEl("circle", { cx: d.x, cy: -d.z, r: 1.05, fill: "rgba(0,0,0,0)", "pointer-events": "all", cursor: "pointer" });
+    hit.addEventListener("click", function (ev) { ev.stopPropagation(); selectMapWork(p); });
+    fw.g.appendChild(hit);
+  });
+  var fs = svgEl("svg", { viewBox: "-4.9 " + (-MAPTOP) + " 9.8 " + (MAPTOP - MAPBOT) });
+  fs.appendChild(fw.g);
+  fs.addEventListener("click", function (ev) {
+    if (!fs.createSVGPoint) return;
+    var pt = fs.createSVGPoint();
+    pt.x = ev.clientX; pt.y = ev.clientY;
+    var loc = pt.matrixTransform(fs.getScreenCTM().inverse());
+    var wx = Math.max(-3, Math.min(3, loc.x));
+    var wz = Math.max(CORR_END + 0.6, Math.min(LOBBY - 0.5, -loc.y));
+    selectMapSpot(wx, wz);
+  });
+  mapBody.appendChild(fs);
+  fullSvg = fs;
+  updateFullMapPlayer();
+}
+function updateFullMapPlayer() {
+  if (!fullPlayer) return;
+  var deg = facingDeg();
+  fullPlayer.setAttribute("transform", "translate(" + M.x + "," + (-M.z) + ") rotate(" + deg + ")");
+  var s = segAt(M.z);
+  Object.keys(fullZoneRects).forEach(function (era) {
+    fullZoneRects[era].setAttribute("opacity", s && era === s.era ? 1 : 0);
+  });
+}
+function facingDeg() {
+  if (camera && THREE) {
+    if (!_fv) _fv = new THREE.Vector3();
+    camera.getWorldDirection(_fv);
+    return Math.atan2(-_fv.x, -_fv.z) * 180 / Math.PI;
+  }
+  return M.yaw * 180 / Math.PI;
+}
+var MM_W = 108, MM_H = 168;
+function updateMinimap() {
+  if (!mmWorld || !M.open) return;
+  var s = MM_W / 9.8, winH = MM_H / s, py = -M.z;
+  var oy = Math.max(-MAPTOP, Math.min(-MAPBOT - winH, py - winH / 2));
+  mmWorld.setAttribute("transform", "translate(" + (4.9 * s) + "," + (-oy * s) + ") scale(" + s + ")");
+  mmPlayer.setAttribute("transform", "translate(" + M.x + "," + (-M.z) + ") rotate(" + facingDeg() + ")");
+  if (M.mapOpen) updateFullMapPlayer();
+}
+function selectMapWork(p) {
+  M.mapSel = { kind: "work", p: p };
+  mapInfo.textContent = wt(p.w, "title") + (wt(p.w, "artist") ? " · " + wt(p.w, "artist") : "");
+  mapGoBtn.textContent = tt(T.mapToWork);
+  mapGoBtn.disabled = false;
+  var d = dotPos(p);
+  if (selRing) { selRing.setAttribute("cx", d.x); selRing.setAttribute("cy", -d.z); selRing.setAttribute("opacity", 1); }
+}
+function selectMapSpot(x, z) {
+  M.mapSel = { kind: "spot", x: x, z: z };
+  var s = segAt(z);
+  mapInfo.textContent = tt(T.mapSpot) + (s ? " · " + tt(eraDef(s.era)[4]) : "");
+  mapGoBtn.textContent = tt(T.mapGo);
+  mapGoBtn.disabled = false;
+  if (selRing) { selRing.setAttribute("cx", x); selRing.setAttribute("cy", -z); selRing.setAttribute("opacity", 1); }
+}
+function openMap() {
+  if (!M.mapsBuilt) buildMaps();
+  buildFullMap();
+  M.mapOpen = true;
+  M.mapSel = null;
+  mapInfo.textContent = "";
+  mapGoBtn.disabled = true;
+  mapModal.hidden = false;
+  requestAnimationFrame(function () {
+    if (!fullSvg) return;
+    var rect = fullSvg.getBoundingClientRect();
+    var playerY = ((-M.z) + MAPTOP) / (MAPTOP - MAPBOT) * rect.height;
+    mapBody.scrollTop = Math.max(0, playerY - mapBody.clientHeight / 2);
+  });
+}
+function closeMap() {
+  M.mapOpen = false;
+  mapModal.hidden = true;
+}
+function startPathGlide(legs, onArrive) {
+  var pts = [{ x: M.x, z: M.z }].concat(legs);
+  var segs = [], total = 0;
+  for (var i = 1; i < pts.length; i++) {
+    var d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].z - pts[i - 1].z);
+    if (d < 0.05) continue;
+    segs.push({ x0: pts[i - 1].x, z0: pts[i - 1].z, x1: pts[i].x, z1: pts[i].z, d: d });
+    total += d;
+  }
+  if (!segs.length) { if (onArrive) onArrive(); return; }
+  var finalYaw = legs.length ? legs[legs.length - 1].yaw : undefined;
+  var dy = 0;
+  if (finalYaw !== undefined) {
+    dy = finalYaw - M.yaw;
+    while (dy > Math.PI) dy -= Math.PI * 2;
+    while (dy < -Math.PI) dy += Math.PI * 2;
+  }
+  M.pathGlide = { segs: segs, total: total, t0: performance.now(),
+    dur: Math.max(900, Math.min(3400, total / 7 * 1000)),
+    onArrive: onArrive || null, yaw0: M.yaw, yaw1: M.yaw + dy, hasYaw: finalYaw !== undefined };
+  M.glide = { path: true };
+  M.glideLock = true;
+  M.vx = 0; M.vz = 0;
+}
+function pathGlideStep(now) {
+  var g = M.pathGlide;
+  if (!g) { M.glide = null; M.glideLock = false; return; }
+  var t = Math.min(1, (now - g.t0) / g.dur);
+  var e = t * t * t * (t * (t * 6 - 15) + 10);
+  var dist = g.total * e, acc = 0;
+  for (var i = 0; i < g.segs.length; i++) {
+    var sg = g.segs[i];
+    if (dist <= acc + sg.d || i === g.segs.length - 1) {
+      var lt = sg.d > 0 ? Math.max(0, Math.min(1, (dist - acc) / sg.d)) : 1;
+      M.x = sg.x0 + (sg.x1 - sg.x0) * lt;
+      M.z = sg.z0 + (sg.z1 - sg.z0) * lt;
+      break;
+    }
+    acc += sg.d;
+  }
+  if (g.hasYaw) M.yaw = g.yaw0 + (g.yaw1 - g.yaw0) * e;
+  M.lift = Math.sin(Math.PI * t) * 0.85;
+  if (t >= 1) {
+    M.glide = null; M.pathGlide = null; M.glideLock = false; M.lift = 0;
+    if (g.onArrive) g.onArrive();
+  }
+}
+function travelTo(sel) {
+  closeMap();
+  if (!sel) return;
+  M.orb = null;
+  clearFocus();
+  if (COARSE) joy.classList.add("on");
+  if (sel.kind === "work") {
+    var p = sel.p, v = p.view;
+    startPathGlide([
+      { x: 0, z: M.z },
+      { x: 0, z: v.z },
+      { x: v.x, z: v.z, yaw: v.yaw }
+    ], function () { focusWork(p, false, false); });
+  } else {
+    var dz = sel.z - M.z;
+    var fyaw = Math.abs(dz) > 0.4 ? (dz < 0 ? 0 : Math.PI) : M.yaw;
+    startPathGlide([
+      { x: 0, z: M.z },
+      { x: 0, z: sel.z },
+      { x: sel.x, z: sel.z, yaw: fyaw }
+    ], null);
+  }
+}
+miniMap.addEventListener("click", function () { openMap(); });
+miniMap.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+mapCloseBtn.addEventListener("click", function () { closeMap(); });
+mapGoBtn.addEventListener("click", function () { travelTo(M.mapSel); });
+
 /* ---------------- input ---------------- */
 var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 var joyPointerId = null;
+function orbitActive() { return !!(M.focus && M.orb && !M.glide && !detailIsOpen()); }
 function bindInput(cv) {
   var lookId = null, lookLast = null, downAt = 0, downPos = null, moved = 0;
   var ptrs = {};
+  /* focus-state gestures (orbit / pinch / tap), MEDICINE map grammar */
+  var orbPtrs = {}, orbPinch = null, orbDrag = null;
+  function orbitDown(e) {
+    cancelPendingDetail();
+    orbPtrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(orbPtrs);
+    if (ids.length === 2) {
+      var a = orbPtrs[ids[0]], b = orbPtrs[ids[1]];
+      orbPinch = { d: Math.hypot(a.x - b.x, a.y - b.y) };
+      orbDrag = null;
+    } else if (ids.length === 1) {
+      orbDrag = { id: e.pointerId, lastX: e.clientX, lastY: e.clientY, sx: e.clientX, sy: e.clientY, t0: e.timeStamp, moved: 0 };
+      if (M.orb) { M.orb.vth = 0; M.orb.vph = 0; M.orb.dragging = true; }
+    }
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  function orbitMove(e) {
+    if (!orbPtrs[e.pointerId]) return;
+    orbPtrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (orbPinch) {
+      var ids = Object.keys(orbPtrs);
+      if (ids.length === 2 && M.orb) {
+        var a = orbPtrs[ids[0]], b = orbPtrs[ids[1]];
+        var nd = Math.hypot(a.x - b.x, a.y - b.y);
+        if (orbPinch.d > 0) M.orb.rad = Math.max(M.orb.minR, Math.min(7, M.orb.rad * Math.exp(-(nd - orbPinch.d) / 200)));
+        orbPinch.d = nd;
+      }
+      return;
+    }
+    if (!orbDrag || e.pointerId !== orbDrag.id || !M.orb) return;
+    var dx = e.clientX - orbDrag.lastX, dy = e.clientY - orbDrag.lastY;
+    orbDrag.lastX = e.clientX; orbDrag.lastY = e.clientY;
+    orbDrag.moved += Math.abs(dx) + Math.abs(dy);
+    M.orb.th += -dx * 0.0052;
+    M.orb.ph += -dy * 0.0052;
+    M.orb.ph = Math.max(0.12, Math.min(2.75, M.orb.ph));
+    M.orb.vth = -dx * 0.30; M.orb.vph = -dy * 0.30;
+  }
+  function orbitUp(e) {
+    var wasPinch = !!orbPinch;
+    delete orbPtrs[e.pointerId];
+    if (orbPinch && Object.keys(orbPtrs).length < 2) {
+      orbPinch = null;
+      var rest = Object.keys(orbPtrs);
+      if (rest.length === 1) {
+        var rp = orbPtrs[rest[0]];
+        orbDrag = { id: +rest[0], lastX: rp.x, lastY: rp.y, sx: rp.x, sy: rp.y, t0: e.timeStamp, moved: 99 };
+      } else if (M.orb) M.orb.dragging = false;
+      return;
+    }
+    if (wasPinch) return;
+    if (!orbDrag || e.pointerId !== orbDrag.id) return;
+    var d = orbDrag; orbDrag = null;
+    if (M.orb) M.orb.dragging = false;
+    if (d.moved < 8 && e.timeStamp - d.t0 < 450) orbitTap(d.sx, d.sy, e.timeStamp);
+  }
   cv.addEventListener("pointerdown", function (e) {
+    if (M.glideLock) return;
+    if (orbitActive()) { orbitDown(e); return; }
     if (e.pointerId === joyPointerId) return;
     ptrs[e.pointerId] = 1;
     if (Object.keys(ptrs).length > 1) { lookId = null; lookLast = null; downPos = null; return; }
@@ -925,11 +1511,12 @@ function bindInput(cv) {
     M.glide = null;
   });
   cv.addEventListener("pointermove", function (e) {
+    if (orbPtrs[e.pointerId] || orbDrag || orbPinch) { orbitMove(e); return; }
     if (e.pointerId !== lookId || !lookLast) return;
     var dx = e.clientX - lookLast.x, dy = e.clientY - lookLast.y;
     lookLast = { x: e.clientX, y: e.clientY };
     if (downPos) moved = Math.max(moved, Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y));
-    if (moved > 9) {
+    if (moved > 8) {
       M.yaw -= dx * 0.0042;
       var f = fwdVec();
       var dz = -dy * 0.014;
@@ -938,15 +1525,21 @@ function bindInput(cv) {
     }
   });
   function up(e) {
+    if (orbPtrs[e.pointerId] || orbDrag || orbPinch) { orbitUp(e); return; }
     delete ptrs[e.pointerId];
     if (e.pointerId === lookId) lookId = null;
-    if (downPos && performance.now() - downAt < 450 && moved < 9) handleTap(e.clientX, e.clientY);
+    if (downPos && performance.now() - downAt < 450 && moved < 8) handleTap(e.clientX, e.clientY, e.timeStamp);
     downPos = null;
   }
   cv.addEventListener("pointerup", up);
   cv.addEventListener("pointercancel", up);
   cv.addEventListener("wheel", function (e) {
     e.preventDefault();
+    if (M.glideLock) return;
+    if (orbitActive() && M.orb) {
+      M.orb.rad = Math.max(M.orb.minR, Math.min(7, M.orb.rad * Math.exp(e.deltaY / 340)));
+      return;
+    }
     M.glide = null;
     var f = fwdVec();
     var step = (e.deltaY > 0 ? -1 : 1) * 0.55;
@@ -959,6 +1552,7 @@ function bindInput(cv) {
   var joyId = null, joyCx = 0, joyCy = 0, joyTouchId = null;
   function joyClaimed() { return joyId !== null || joyTouchId !== null; }
   function startJoyAt(cx, cy) {
+    if (M.focus || M.glideLock) return; /* the stick belongs to walking only */
     var r = view.getBoundingClientRect();
     joyCx = cx; joyCy = cy;
     joy.style.left = (cx - r.left - 58) + "px";
@@ -1051,22 +1645,25 @@ function bindInput(cv) {
   window.addEventListener("touchend", joyTouchUp);
   window.addEventListener("touchcancel", joyTouchUp);
 }
-function handleTap(cx, cy) {
+function handleTap(cx, cy, t) {
   if (!renderer || !camera || detailIsOpen()) return;
-  var rect = renderer.domElement.getBoundingClientRect();
-  rayc.setFromCamera({ x: ((cx - rect.left) / rect.width) * 2 - 1, y: -((cy - rect.top) / rect.height) * 2 + 1 }, camera);
-  var hits = rayc.intersectObjects(artMeshes.filter(function (m) { return m.visible && m.parent.visible; }), false);
-  var rec = null;
-  for (var i = 0; i < hits.length; i++) if (hits[i].distance < 11) { rec = hits[i].object.userData.placement; break; }
-  if (!rec) { unfocus(); return; }
-  focusWork(rec, true);
+  if (isDoubleTap(t || 0, cx, cy)) { /* double-tap: back to walking */
+    if (M.focus) unfocusToWalk();
+    else M.glide = null;
+    return;
+  }
+  var rec = pickWork(cx, cy);
+  if (!rec) { if (M.focus) unfocusToWalk(); return; }
+  focusWork(rec, true, false); /* stage 1: glide only, no detail yet */
 }
 window.addEventListener("keydown", function (e) {
   if (!M.open) return;
   var k = (e.key || "").toLowerCase();
   if (k === "escape") {
     if (detailIsOpen() && window.ART_closeDetail) window.ART_closeDetail();
+    else if (M.mapOpen) closeMap();
     else if (!panel.hidden) panel.hidden = true;
+    else if (M.focus) unfocusToWalk();
     else closeMuseum();
     return;
   }
@@ -1079,7 +1676,7 @@ window.addEventListener("keyup", function (e) {
 overlay.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 overlay.addEventListener("gesturechange", function (e) { e.preventDefault(); });
 topBar.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
-[guideBtn, fsBtn, closeBtn, enterBtn, errBtn].forEach(function (b) {
+[guideBtn, fsBtn, closeBtn, enterBtn, errBtn, mapCloseBtn, mapGoBtn].forEach(function (b) {
   b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
   b.addEventListener("touchstart", function (e) { e.stopPropagation(); }, { passive: true });
 });
@@ -1193,6 +1790,7 @@ function animate(ts) {
   var lg = curLang();
   if (lg !== M.lang) { M.lang = lg; applyTexts(); }
   if (M.glide) glideStep(ts);
+  else if (M.orb) { /* orbitStep below owns the camera */ }
   else if (detailIsOpen()) { M.vx = 0; M.vz = 0; }
   else {
     var f = fwdVec();
@@ -1211,9 +1809,13 @@ function animate(ts) {
     M.vz += (tz - M.vz) * k;
     if (Math.abs(M.vx) > 0.001 || Math.abs(M.vz) > 0.001) moveBy(M.vx * dt, M.vz * dt);
   }
-  camera.position.set(M.x, EYE, M.z);
-  camera.rotation.y = M.yaw;
-  camera.rotation.x = 0;
+  if (M.orb && !M.glide) orbitStep(dt);
+  else {
+    camera.position.set(M.x, EYE + (M.lift || 0), M.z);
+    camera.rotation.y = M.yaw;
+    camera.rotation.x = 0;
+  }
+  updateMinimap();
   var s = segAt(M.z);
   if (s && s.era !== lastEra) { lastEra = s.era; refreshHud(); }
   texAcc += dt;
@@ -1283,6 +1885,8 @@ function closeMuseum() {
   restoreDetail();
   M.open = false;
   window.__ART_MUSEUM__.open = false;
+  M.orb = null; M.pathGlide = null; M.glideLock = false; M.lift = 0;
+  if (M.mapOpen) closeMap();
   overlay.hidden = true;
   panel.hidden = true;
   errVeil.hidden = true;
