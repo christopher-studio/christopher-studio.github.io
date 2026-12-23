@@ -7004,5 +7004,20 @@ body.bn568-fs .rr-panel{z-index:7070 !important}
 body.bn568-fs #hubDispChip{z-index:7071 !important}
 body.bn568-fs .hunt-modal{z-index:7080 !important}
 </style>
+<style id="fsfit-style">
+/* fsfit-1 (2026-12-23): bn568 pseudo-fullscreen sized the game view with
+   100dvh only and refit games only on enter/exit. Where dvh is missing or
+   the visible viewport differs from the layout viewport (mobile URL bar,
+   in-app browsers, on-screen keyboard), the view could extend past the
+   visible area and bottom/side controls were cut, and rotation/resize
+   while playing never refit the games. fsfit tracks the real visible
+   size through visualViewport CSS vars (fallback chain 100vh -> 100dvh
+   -> var) and re-runs the refit on resize / orientationchange /
+   visualViewport resize+scroll while pseudo-fullscreen is active.
+   Pinch-zoom (scale != 1) removes the vars and keeps bn568 behaviour. */
+body.bn568-fs .gameview.open,body.bn568-fs #retroView.open{top:var(--fsfit-y,0px) !important;left:var(--fsfit-x,0px) !important;width:var(--fsfit-w,100%) !important;height:100vh !important;height:100dvh !important;height:var(--fsfit-h,100dvh) !important;max-height:100vh !important;max-height:100dvh !important;max-height:var(--fsfit-h,100dvh) !important}
+body.bn568-fs #bn568Exit{top:calc(var(--fsfit-y,0px) + env(safe-area-inset-top,0px) + 10px) !important;left:calc(var(--fsfit-x,0px) + env(safe-area-inset-left,0px) + 10px) !important}
+</style>
+<script>(function(){"use strict";var root=document.documentElement,raf=0,timers=[],sending=!1,lastFs=null;function vv(){try{return window.visualViewport||null}catch(e){return null}}function clearVars(){["--fsfit-w","--fsfit-h","--fsfit-x","--fsfit-y"].forEach(function(k){root.style.removeProperty(k)})}function apply(){var v=vv();if(v&&v.scale&&Math.abs(v.scale-1)>.01){clearVars();return}var w,h,x,y;if(v){w=v.width;h=v.height;x=v.offsetLeft;y=v.offsetTop}else{w=window.innerWidth;h=window.innerHeight;x=0;y=0}if(!(w>0&&h>0))return;root.style.setProperty("--fsfit-w",Math.round(w)+"px"),root.style.setProperty("--fsfit-h",Math.round(h)+"px"),root.style.setProperty("--fsfit-x",Math.round(x)+"px"),root.style.setProperty("--fsfit-y",Math.round(y)+"px")}function refit(){if(!document.body||!document.body.classList.contains("bn568-fs"))return;sending=!0;try{window.dispatchEvent(new Event("resize"))}catch(e){}sending=!1}function schedule(){apply();if(!document.body||!document.body.classList.contains("bn568-fs"))return;raf&&cancelAnimationFrame(raf),raf=requestAnimationFrame(function(){apply(),refit()}),timers.forEach(clearTimeout),timers=[setTimeout(function(){apply(),refit()},120),setTimeout(function(){apply(),refit()},400)]}function onEvt(){if(!sending)schedule()}window.addEventListener("resize",onEvt,{passive:!0}),window.addEventListener("orientationchange",onEvt,{passive:!0});var v=vv();v&&(v.addEventListener("resize",onEvt,{passive:!0}),v.addEventListener("scroll",onEvt,{passive:!0}));function watch(){if(!document.body)return void setTimeout(watch,50);lastFs=document.body.classList.contains("bn568-fs"),window.MutationObserver&&new MutationObserver(function(){var f=document.body.classList.contains("bn568-fs");f!==lastFs&&(lastFs=f,schedule())}).observe(document.body,{attributes:!0,attributeFilter:["class"]})}apply(),watch(),window.__fsfit={marker:"fsfit-1",apply:apply,schedule:schedule,measure:function(){var v=vv(),view=document.querySelector(".gameview.open")||document.querySelector("#retroView.open"),r=view?view.getBoundingClientRect():null;return{fs:!!(document.body&&document.body.classList.contains("bn568-fs")),vv:v?{w:Math.round(v.width),h:Math.round(v.height),x:Math.round(v.offsetLeft),y:Math.round(v.offsetTop),scale:v.scale}:null,vars:{"--fsfit-w":root.style.getPropertyValue("--fsfit-w"),"--fsfit-h":root.style.getPropertyValue("--fsfit-h"),"--fsfit-x":root.style.getPropertyValue("--fsfit-x"),"--fsfit-y":root.style.getPropertyValue("--fsfit-y")},view:r?{w:Math.round(r.width),h:Math.round(r.height),top:Math.round(r.top),left:Math.round(r.left)}:null}}}})();</script>
 </body>
 </html>
