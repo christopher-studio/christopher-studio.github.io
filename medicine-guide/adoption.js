@@ -65,6 +65,50 @@ function fillCounts(){
   return any;
 }
 
+/* ---------- ME-1b Stat tiles act as tabs ----------
+   Each inventory tile jumps to the place that holds its information,
+   riding the page's own tab buttons (a real .click(), so the selected
+   tab state stays in sync). Tiles whose information is the list in
+   the same view scroll to that list instead. */
+function statGoTab(viewId){
+  var tab = document.querySelector('.tab[data-view="' + viewId + '"]');
+  if (tab) tab.click();
+}
+function statScroll(el){
+  if (!el) return;
+  try { el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
+  catch(e){ el.scrollIntoView(); }
+}
+function statGo(tile){
+  var num = tile.querySelector('[data-ad-count]');
+  var kind = num ? num.getAttribute('data-ad-count') : '';
+  var view = tile.closest ? tile.closest('.view') : null;
+  var vid = view ? view.id : '';
+  if (kind === 'ing') {
+    if (vid === 'view-lib') statScroll(document.getElementById('libList'));
+    else statGoTab('view-lib');
+  } else if (kind === 'sym') {
+    statGoTab('view-check');
+  } else if (kind === 'cards') {
+    statScroll(document.getElementById('studyList') || document.getElementById('studySearch'));
+  } else if (kind === 'supp') {
+    statGoTab('view-supp');
+  }
+}
+function initStatTabs(){
+  document.querySelectorAll('.ad-stat').forEach(function(tile){
+    if (tile.__statWired) return;
+    tile.__statWired = true;
+    tile.setAttribute('data-goto', '1');
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('tabindex', '0');
+    tile.addEventListener('click', function(){ statGo(tile); });
+    tile.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); statGo(tile); }
+    });
+  });
+}
+
 /* ---------- ME-2 Shift: hover opens the study card's own fold ---------- */
 function initShift(){
   var list = document.getElementById('studyList');
@@ -103,10 +147,11 @@ function init(){
   var ok = fillCounts();
   if (!ok) setTimeout(function(){ fillCounts(); initCountUps(document); }, 600);
   initCountUps(document);
+  initStatTabs();
   initShift();
   initToggles();
 }
-window.MedicineAdoption = { init: init, countUp: countUp, fillCounts: fillCounts };
+window.MedicineAdoption = { init: init, countUp: countUp, fillCounts: fillCounts, initStatTabs: initStatTabs };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
 })();
