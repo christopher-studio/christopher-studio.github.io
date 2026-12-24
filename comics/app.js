@@ -70,7 +70,7 @@ function renderFeatured(){
     return `<button class="feat" data-i="${w.i}"><img src="${w.img}" alt="${T(w)}" loading="lazy">
       <span class="pop" style="display:block"><b>${ui().pick}</b> — ${f.pop[LANG]||f.pop.en}<br>${T(w)}</span></button>`;
   }).join("");
-  $("featRow").querySelectorAll(".feat").forEach(el=>el.addEventListener("click",()=>{ select(byIdx.get(+el.dataset.i), true); }));
+  $("featRow").querySelectorAll(".feat").forEach(el=>el.addEventListener("click",()=>{ const w = byIdx.get(+el.dataset.i); select(w, true); openModal(w); }));
 }
 function renderShelves(){
   const t = ui();
@@ -98,7 +98,7 @@ function renderShelves(){
     }).join("");
     renderFeatured();
   }
-  document.querySelectorAll(".book").forEach(el=>el.addEventListener("click",()=>{ select(byIdx.get(+el.dataset.i), true); }));
+  document.querySelectorAll(".book").forEach(el=>el.addEventListener("click",()=>{ const w = byIdx.get(+el.dataset.i); select(w, true); openModal(w); }));
   renderStage(false);
 }
 function renderStage(flip){
