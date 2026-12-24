@@ -122,8 +122,8 @@ footer .rep{display:inline-block;margin-top:10px;color:var(--mut);border:1px sol
 </header>
 
 <nav class="tabs">
-  <button id="tabTree" class="on"></button>
-  <button id="tabWall"></button>
+  <button id="tabTree"></button>
+  <button id="tabWall" class="on"></button>
   <button id="tabStudy"></button>
 </nav>
 
@@ -133,11 +133,11 @@ footer .rep{display:inline-block;margin-top:10px;color:var(--mut);border:1px sol
 </div>
 
 <main>
-  <section id="viewTree">
+  <section id="viewTree" style="display:none">
     <div id="treeWrap"></div>
     <div class="legend"><span class="lg-done" id="lgDone"></span><span class="lg-open" id="lgOpen"></span><span class="lg-lock" id="lgLock"></span><span class="lg-soon" id="lgSoon"></span></div>
   </section>
-  <section id="viewWall" style="display:none"></section>
+  <section id="viewWall"></section>
   <section id="viewStudy" style="display:none"><div id="studyBox"></div></section>
 </main>
 
