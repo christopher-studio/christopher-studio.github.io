@@ -3321,7 +3321,7 @@ return out;
 
       /* 11 公式文書＋信頼ブロック */
       h += phraseHtml45(g);
-      h += '<div class="d-sec"><h3>' + esc(m45("confT")) + '</h3>' + confBadge45("i", g) + '</div>';
+      h += '<div class="d-sec">' + (window.__confHead45 ? window.__confHead45() : '') + confBadge45("i", g) + '</div>';
       h += '<div class="d-sec"><h3>'+esc(t("srcT"))+'</h3><p>'+esc(L(g.src))+'</p><p class="src" style="margin:0">'+esc(t("srcNote"))+'<br>'+esc(t("updated"))+'：2026-12-19</p></div>';
       h += trustHtml();
       h += '<p class="src" style="text-align:center;margin-top:14px">'+esc(t("signLine"))+'</p>';
@@ -6591,7 +6591,8 @@ function m45(k){ var o = UI45[k]; return o ? (o[LANG] || o.en || o.ja || k) : k;
 var CHECK_DATE = "2026-12-19";
 
 /* ---------- M-03 confidence badge ---------- */
-window.confBadge45 = function(kind, rec){
+window.__confHead45 = function(){ return '<h3>' + esc(m45("confT")) + '</h3>'; };
+  window.confBadge45 = function(kind, rec){
   var tier;
   if(kind === "i"){
     var src = (rec.src && (rec.src.ja || rec.src.en)) || "";
