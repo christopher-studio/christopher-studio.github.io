@@ -2955,6 +2955,69 @@ body.sq #cardInW .tile-main,body.sq #cardInL .tile-main,body.sq #cardInG .tile-m
   body.sq a.card .studio-rpt-wrap{margin-left:22px}
 }
     </style>
+    <style id="portal-artsync-2026-12-24">
+/* ===== ART-canonical layout sync 2026-12-24 (Ryuichi) =====
+   The ART door (cardInW) is the layout reference for every portal
+   card; this block syncs the shared elements to ART's measured
+   geometry on all 19 doors. Per-door colour, texture and artwork
+   are untouched.
+   - the caption block (Enter chip + subtitle) takes ART's 30px
+     left inset on every door (it was ART/LAW/CIV only, see the
+     portal-iconfix block);
+   - the plate label's left inset now tracks the corner screw:
+     the screw rides at left:6.4% of the card — a percentage —
+     while the old fixed padding let the screw catch up with the
+     label as cards widen; the label starts a fixed clearance
+     past the screw's right edge at every card width;
+   - the report/request chip leaves the caption flow at every
+     width (its in-flow row was what shrank 14 doors' stages
+     below ART's) and pins to the Enter row's right side,
+     vertically centred on the Enter pill — the one band that
+     is empty on every door in every language (the bottom band
+     belongs to the subtitle's second line and, on 13 doors,
+     the state line). The five patch doors that never received
+     a chip (COSMOS / VOCAB / ART / COMICS / CIV) are in the
+     injection map now, so every door carries one, in the same
+     place and size;
+   - the per-door state line (.pr-meta, 13 doors) also leaves
+     the flow: at >=900px it overlays the empty strip directly
+     under the logo stage's bottom frame edge, left-aligned
+     with the caption (HANDS, whose subtitle runs on one line,
+     keeps it in the subtitle block's free second-line slot
+     instead); below 900px the line is not rendered at all
+     (existing rule). Out of the flow it no longer shortens
+     the stage, so the stage, logo frame, Enter and subtitle
+     sit on ART's values on all 19 doors;
+   - at 621-899px the corner screws ride inside the Enter
+     band's right end, so there the chip sits in the same
+     band offset right of the Enter pill, clear of the pill,
+     the subtitle's first line and the screw alike. */
+body.sq a.card .tile-main{padding-left:30px}
+body.sq .roomplate{padding-left:calc(6.4% + 8px)}
+@media (min-width:900px){
+  body.sq a.card .tile-main{position:relative}
+  body.sq a.card .studio-rpt-wrap{position:absolute;right:-12px;bottom:44px;margin:0;padding:0}
+  body.sq #cardInL .studio-rpt-wrap{right:-12px}
+  body.sq a.card .studio-rpt-btn{font-size:9.6px;padding:5px 7px}
+  body.sq a.card .pr-meta{position:absolute;left:30px;bottom:calc(100% - 8px);margin:0;max-width:240px}
+  body.sq #cardInE .pr-meta{top:78px;bottom:auto}
+}
+@media (max-width:899px){
+  body.sq a.card .tile-go{letter-spacing:.06em;padding-left:7px;padding-right:7px}
+  body.sq a.card .studio-rpt-wrap{right:calc(6.4% + 2px);bottom:23px}
+  body.sq #cardInL .studio-rpt-wrap{right:calc(6.4% + 2px)}
+  body.sq a.card .pr-meta{position:absolute;left:42px;bottom:58px;margin:0;max-width:240px}
+  body.sq #cardInE .pr-meta{bottom:88px}
+}
+@media (min-width:621px) and (max-width:899px){
+  body.sq a.card .studio-rpt-wrap{left:180px;right:auto;bottom:38px}
+  body.sq #cardInL .studio-rpt-wrap{left:180px;right:auto;bottom:38px}
+}
+@media (max-width:620px){
+  body.sq a.card .studio-rpt-wrap{right:calc(6.4% - 5px);bottom:33px}
+  body.sq #cardInL .studio-rpt-wrap{right:calc(6.4% - 5px)}
+}
+    </style>
 <!-- ================= STUDIO W · ART (世界のアート図鑑) =================
      Portal card patch for the ART room (art/).
      Insert as a new card in the portal card grid, after the last room card.
@@ -8402,7 +8465,12 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     'sound/':          ['S-sound',    'SOUND'],
     'manner/':         ['N-manner',   'MANNER'],
     'anime/':          ['A-anime',    'ANIME'],
-    'law/':            ['L-law',      'LAW']
+    'law/':            ['L-law',      'LAW'],
+    'stars/':          ['U-cosmos',   'COSMOS'],
+    'vocab/':          ['V-vocab',    'VOCAB'],
+    'art/':            ['W-art',      'ART'],
+    'comics/':         ['X-comics',   'COMICS'],
+    'civ/':            ['G-civ',      'CIV']
   };
   function fill(){
     if(!window.__STUDIO_REPORT_BTN__) return false;
