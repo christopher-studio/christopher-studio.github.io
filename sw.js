@@ -96,6 +96,34 @@
    would delete the owner's already-saved files on activate — the
    opposite of what this revision is for.
 
+   State-sync fix (2026-12-23): the portal's four progress
+   surfaces (hero bar, floating pill, HOW TO gauge, /offline/ page)
+   showed four different numbers at the same moment (93% / 86% /
+   87% / 89% plus a "not started" status over an 89%-saved count).
+   Causes found in this file and the readers: the progress reply
+   had THREE counting methods (a DONE fast path that fabricated
+   saved == total, the rounds' persisted counts, and a live
+   re-count of the caches), the HOW TO gauge's 2.5s query timeout
+   dropped it onto the stale v3 snapshot, the /offline/ status
+   text keyed on fullStarted -- a flag that dies with the state
+   entry the completing round deletes -- and its headline percent
+   was byte-based while paired with file counts. The fix makes
+   the download execution's own ledger the single source of
+   truth: replies read only the state entry the rounds keep
+   (started / fullStarted / counts / bytes / givenUp / live) and,
+   after completion, the final tally the completing round
+   recorded in the DONE entry (counts included). No reply ever
+   re-counts the caches. A DONE entry whose recorded totals no
+   longer match the current lists is stale: replies fall through
+   to the ledger and rounds clear it and resume the remainder,
+   so an update honestly drops the gauge below 100 again. The
+   snapshot copy of the reply is refreshed on every live flush
+   (~1s). The readers were aligned in the same round (one
+   count-based rounded percent, one query timeout, the explicit
+   started flag). VERSION stays "v6": the reply gains fields
+   (started / running) and DONE gains recorded counts -- additive
+   changes; a bump would delete the owner's saved files.
+
    Stall fix (2026-12-23): the portal gauge froze at 99% (7,387 of
    7,451) on the owner's device. Two code causes are fixed in this
    revision. (1) A rejected cache put (quota / storage pressure) on
@@ -747,7 +775,6 @@ var PRECACHE_URLS = [
  "/photo-wall/three.min.js",
  "/portal-index-ext.js",
  "/portal-index.js",
- "/portal-views.js",
  "/shortcuts/",
  "/signs/",
  "/signs/apple-touch-icon-b.png",
@@ -884,6 +911,11 @@ var PRECACHE_URLS = [
  "/law/index.html",
  "/law/app.js",
  "/law/data.js",
+  "/civ/",
+  "/civ/index.html",
+  "/civ/app.js",
+  "/civ/data.js",
+  "/civ/data-content.js",
  "/vocab/",
  "/vocab/app.js",
  "/vocab/data.js",
@@ -10687,7 +10719,23 @@ function precacheRound(navReq, startFull) {
   var roundHadWork = false, roundNetErr = false;
   return caches.open(CORE).then(function (c) {
     return c.match(PRECACHE_DONE).then(function (done) {
-      if (done) return null;
+      if (!done) return false;
+      /* The DONE entry is the completing round's own record. If
+         it carries totals and they no longer match the current
+         lists, the site grew after completion: the record is
+         stale, so clear it and let this round run the remainder
+         (state-sync fix, 2026-12-23). A legacy entry without
+         totals is honoured exactly as before. */
+      return done.clone().json().then(function (j) {
+        if (j && typeof j.coreTotal === "number" &&
+            (j.coreTotal !== PRECACHE_URLS.length ||
+             j.fullTotal !== PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length)) {
+          return c.delete(PRECACHE_DONE).then(function () { return false; });
+        }
+        return true;
+      }).catch(function () { return true; });
+    }).then(function (alreadyDone) {
+      if (alreadyDone) return null;
       return loadState(c).then(function (state) {
         /* state.started is set ONLY by the button paths below
            (startFull / fullStartPending). A navigation or query
@@ -10764,11 +10812,18 @@ function precacheRound(navReq, startFull) {
               }
             }
             return saveState().then(function () {
+              /* The snapshot is a copy of the same ledger reply
+                 the message path serves; refresh it on every
+                 flush (throttled to ~1s by the caller) so a
+                 reader that falls back to it stays in step with
+                 the live reply (state-sync fix, 2026-12-23). The
+                 sizes map keeps its slower 10s cadence. */
+              var sized = Promise.resolve();
               if (force || now - lastSizeFlush >= 10000) {
                 lastSizeFlush = now;
-                return persistSizes(c).then(function () { return writeProgressSnapshot(); });
+                sized = persistSizes(c);
               }
-              return null;
+              return sized.then(function () { return writeProgressSnapshot(); });
             });
           }).catch(function () {});
         }
@@ -10982,9 +11037,23 @@ function precacheRound(navReq, startFull) {
               if (missing > 0) return saveState();
               var doneAgg = byteAggregates(fresh);
               return persistSizes(c).then(function () {
-                return c.put(PRECACHE_DONE, new Response(JSON.stringify({ done: 1, savedBytes: doneAgg.saved, totalBytes: doneAgg.total, sizedFiles: doneAgg.sized }), {
+                return c.put(PRECACHE_DONE, new Response(JSON.stringify({ done: 1, coreSaved: PRECACHE_URLS.length, fullSaved: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length, coreTotal: PRECACHE_URLS.length, fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length, savedBytes: doneAgg.saved, totalBytes: doneAgg.total, sizedFiles: doneAgg.sized, at: Date.now() }), {
                   headers: { "Content-Type": "application/json" }
-                })).then(function () { return c.delete(PRECACHE_STATE); });
+                })).then(function () {
+                  /* Keep the ledger (state-sync fix, 2026-12-23):
+                     the state entry is the download execution's
+                     own record. Deleting it here erased the
+                     started flag and the final counts, so after a
+                     later list growth the surfaces had nothing
+                     truthful left to read. The completing round
+                     writes its final tally into the ledger
+                     instead; the DONE entry stays the completion
+                     marker, checked first everywhere. */
+                  state.counts = { coreSaved: PRECACHE_URLS.length, fullSaved: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length };
+                  state.bytes = { saved: doneAgg.saved, total: doneAgg.total, sized: doneAgg.sized };
+                  state.live = null;
+                  return saveState();
+                });
               }).catch(function () {});
             });
           }
@@ -11048,95 +11117,96 @@ function precacheRound(navReq, startFull) {
 }
 
 /* ---- Precache progress ------------------------------------------------
-   The single source of truth is the caches themselves: how many of
-   the two tiers' lists are actually stored on this device right
-   now. The message handler recounts on every query, so the gauge in
-   the HOW TO panel never shows a remembered number — reopening the
-   portal, or asking while offline, reports the state as it is (an
-   OS eviction honestly lowers the count, and the next online visit
-   simply resumes the rounds). The reply carries the combined total
-   (CORE + FULL + cross-origin) in total/saved, plus a per-tier
-   breakdown for anyone who wants it. The snapshot entries are the
-   same count, written after each round for readers that cannot
-   message the worker. */
+   The single source of truth is the download execution itself:
+   the ledger the precache rounds maintain in the state entry
+   (started / fullStarted / counts / bytes / givenUp / live), and —
+   once a round has completed — the final tally that completing
+   round recorded in the DONE entry. A progress reply reads ONLY
+   that ledger; it never re-counts the caches (state-sync fix,
+   2026-12-23: a reply-time re-count, a DONE fast path that
+   fabricated saved == total, and the persisted counts were three
+   different answers, and the portal's four surfaces showed all
+   of them at once). The counts move because the rounds keep the
+   ledger flushed — a baseline stock-take when a round starts,
+   ~1s flushes while it stores, a final flush when it ends — so
+   the number a reader sees is the execution's own number, as of
+   its last flush. Files runtime caching stores between rounds
+   join the count at the next round's baseline, which is the
+   execution absorbing them into its own ledger. The reply
+   carries the combined total (CORE + FULL + cross-origin) in
+   total/saved, a per-tier breakdown, the explicit started flag
+   and a running flag (a round is storing right now). The
+   snapshot entries are a copy of this same reply, refreshed on
+   every flush for readers that cannot message the worker. */
 function precacheProgressRaw() {
-  return caches.open(CORE).then(function (c) {
-    return c.match(PRECACHE_DONE).then(function (doneRes) {
-      return loadState(c).then(function (st) {
-        if (doneRes) {
-          /* Fast path: DONE is only ever written after a fresh
-             full enumeration found nothing missing, so a completed
-             download can be reported without recounting ~6,000
-             cache entries on a cold worker — a slow first reply
-             was enough to outrun the portal bar's patience and
-             hide the completion notice (found in verification,
-             2026-12-22). */
-          return {
-            type: "studio-progress",
-            version: VERSION,
-            total: PRECACHE_URLS.length + PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
-            saved: PRECACHE_URLS.length + PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
-            complete: true,
-            fullStarted: !!st.fullStarted,
-            failed: (st.givenUp || []).length,
-            failedUrls: (st.givenUp || []).slice(0, 20),
-            coreTotal: PRECACHE_URLS.length,
-            coreSaved: PRECACHE_URLS.length,
-            fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
-            fullSaved: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length
-          };
-        }
-        if (st.counts && typeof st.counts.coreSaved === "number") {
-          /* Instant path: counts persisted by the last round.
-             Slight staleness between rounds (runtime caching,
-             OS eviction) is acceptable for a gauge; the DONE
-             decision and the rounds themselves never use these. */
-          return {
-            type: "studio-progress",
-            version: VERSION,
-            total: PRECACHE_URLS.length + PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
-            saved: st.counts.coreSaved + st.counts.fullSaved,
-            complete: false,
-            fullStarted: !!st.fullStarted,
-            failed: (st.givenUp || []).length,
-            failedUrls: (st.givenUp || []).slice(0, 20),
-            coreTotal: PRECACHE_URLS.length,
-            coreSaved: st.counts.coreSaved,
-            fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
-            fullSaved: st.counts.fullSaved
-          };
-        }
-        return storedSets().then(function (sets) {
-          var coreSaved = 0, fullSaved = 0;
-          PRECACHE_URLS.forEach(function (u) { if (sets.same[hrefOf(u)]) coreSaved++; });
-          PRECACHE_FULL_URLS.forEach(function (u) { if (sets.same[hrefOf(u)]) fullSaved++; });
-          PRECACHE_XDOM_URLS.forEach(function (u) { if (sets.xdom[u]) fullSaved++; });
-          return {
-            type: "studio-progress",
-            version: VERSION,
-            total: PRECACHE_URLS.length + PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
-            saved: coreSaved + fullSaved,
-            complete: !!doneRes,
-            fullStarted: !!st.fullStarted,
-            failed: (st.givenUp || []).length,
-            failedUrls: (st.givenUp || []).slice(0, 20),
-            coreTotal: PRECACHE_URLS.length,
-            coreSaved: coreSaved,
-            fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
-            fullSaved: fullSaved
-          };
-        });
-      });
-    });
-  }).catch(function () {
+  var totalCore = PRECACHE_URLS.length;
+  var totalFull = PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length;
+  function base() {
     return {
       type: "studio-progress", version: VERSION,
-      total: PRECACHE_URLS.length + PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
-      saved: 0, complete: false, fullStarted: false, failed: 0, failedUrls: [],
-      coreTotal: PRECACHE_URLS.length, coreSaved: 0,
-      fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length, fullSaved: 0
+      total: totalCore + totalFull, saved: 0,
+      complete: false, started: false, fullStarted: false, running: false,
+      failed: 0, failedUrls: [],
+      coreTotal: totalCore, coreSaved: 0,
+      fullTotal: totalFull, fullSaved: 0
     };
-  });
+  }
+  function fromLedger(c) {
+    return loadState(c).then(function (st) {
+      var p = base();
+      var counts = st.counts || { coreSaved: 0, fullSaved: 0 };
+      p.coreSaved = counts.coreSaved || 0;
+      p.fullSaved = counts.fullSaved || 0;
+      p.saved = p.coreSaved + p.fullSaved;
+      p.started = !!st.started;
+      p.fullStarted = !!st.fullStarted;
+      p.failed = (st.givenUp || []).length;
+      p.failedUrls = (st.givenUp || []).slice(0, 20);
+      /* Running = a round is storing in this worker instance, or
+         the ledger's live note is fresh (a round in a just-parked
+         instance was storing moments ago). */
+      p.running = !!st.started && (precacheRunning ||
+        !!(st.live && st.live.now && (Date.now() - (st.live.at || 0)) < 20000));
+      return p;
+    }).catch(function () { return base(); });
+  }
+  return caches.open(CORE).then(function (c) {
+    return c.match(PRECACHE_DONE).then(function (doneRes) {
+      if (!doneRes) return fromLedger(c);
+      return doneRes.json().then(function (j) {
+        /* The completing round recorded its own final tally in
+           the DONE entry. If its totals no longer match the
+           current lists, the site grew after completion and the
+           record is stale: fall through to the ledger, which the
+           resume rounds rebuild (the round path clears the stale
+           entry). A legacy entry without totals completed against
+           lists of the same lengths by construction, so its tally
+           is the list lengths themselves. */
+        if (j && typeof j.coreTotal === "number" &&
+            (j.coreTotal !== totalCore || j.fullTotal !== totalFull)) {
+          return fromLedger(c);
+        }
+        var p = base();
+        p.complete = true;
+        p.started = true;
+        p.fullStarted = true;
+        p.coreSaved = (j && typeof j.coreSaved === "number") ? j.coreSaved : totalCore;
+        p.fullSaved = (j && typeof j.fullSaved === "number") ? j.fullSaved : totalFull;
+        p.saved = p.coreSaved + p.fullSaved;
+        return loadState(c).then(function (st) {
+          p.failed = (st.givenUp || []).length;
+          p.failedUrls = (st.givenUp || []).slice(0, 20);
+          return p;
+        }).catch(function () { return p; });
+      }).catch(function () {
+        var p = base();
+        p.complete = true; p.started = true; p.fullStarted = true;
+        p.coreSaved = totalCore; p.fullSaved = totalFull;
+        p.saved = totalCore + totalFull;
+        return p;
+      });
+    });
+  }).catch(function () { return base(); });
 }
 
 /* The progress reply the portal actually reads: the raw count,
