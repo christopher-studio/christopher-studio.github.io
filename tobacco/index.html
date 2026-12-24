@@ -692,6 +692,7 @@ function U(k){var u=D.ui&&D.ui[k];return u?T(u):"";}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 window.__STUDIO_DICT__={};
 Object.keys(D.ui||{}).forEach(function(k){window.__STUDIO_DICT__[k]=D.ui[k];});
+window.__STUDIO_DICT__.title={ja:"TOBACCO — 世界の嗜好品図鑑 | An Atlas of Pleasure Goods", en:"TOBACCO — An Atlas of Pleasure Goods", ko:"TOBACCO — 세계 기호품 도감", es:"TOBACCO — Atlas mundial de productos de placer", fr:"TOBACCO — Atlas des plaisirs du monde", zh:"TOBACCO — 世界嗜好品图鉴", zht:"TOBACCO — 世界嗜好品圖鑑", pt:"TOBACCO — Atlas mundial de produtos de prazer", de:"TOBACCO — Atlas der Genussmittel der Welt", it:"TOBACCO — Atlante dei prodotti di piacere del mondo"};
 
 var state={view:"wall",q:"",chapter:"all",form:"all",maker:"all",country:"all",era:"all",view2:"brands",capsule:"all"};
 var RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);

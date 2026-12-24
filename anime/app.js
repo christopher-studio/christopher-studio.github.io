@@ -14,6 +14,7 @@ let LANG = localStorage.getItem("studio-lang") || "ja";
 if (!LANGS.includes(LANG)) LANG = "ja";
 
 const I18N = {
+  title: { ja: "ANIME — アニメ図鑑 | STUDIO", en: "ANIME — The Anime Atlas | STUDIO", ko: "ANIME — 애니메이션 도감 | STUDIO", es: "ANIME — Atlas de anime | STUDIO", fr: "ANIME — Atlas de l'anime | STUDIO", zh: "ANIME — 动漫图鉴 | STUDIO", zht: "ANIME — 動漫圖鑑 | STUDIO", pt: "ANIME — Atlas de anime | STUDIO", de: "ANIME — Anime-Atlas | STUDIO", it: "ANIME — Atlante degli anime | STUDIO" },
   sig: { ja: "アニメは、手から手へ渡る絵である。", en: "Anime is a drawing passed from hand to hand.", ko: "애니메이션은 손에서 손으로 전해지는 그림이다.", es: "El anime es un dibujo que pasa de mano en mano.", fr: "L'anime est un dessin qui passe de main en main.", zh: "动画，是从一只手传到另一只手的画。", zht: "動畫，是從一隻手傳到另一隻手的畫。", pt: "O anime é um desenho passado de mão em mão.", de: "Anime ist eine Zeichnung, die von Hand zu Hand weitergegeben wird.", it: "L'anime è un disegno che passa di mano in mano." },
   sub: { ja: "1963年の『鉄腕アトム』から現在まで。日本アニメの作品と主題歌を、スタジオと人の系譜、そしてアニメ学の視点で辿る図鑑。", en: "From Astro Boy in 1963 to today — an atlas of Japanese anime and its theme songs, traced through studio lineages and the lens of anime studies.", ko: "1963년 『우주소년 아톰』부터 현재까지. 일본 애니메이션 작품과 주제가를 스튜디오와 사람의 계보, 그리고 애니메이션학의 시점으로 따라가는 도감.", es: "Desde Astro Boy en 1963 hasta hoy: un atlas del anime japonés y sus canciones, trazado por los linajes de estudios y la mirada de los estudios de anime.", fr: "D'Astro Boy en 1963 à aujourd'hui : un atlas de l'anime japonais et de ses chansons, retracé par les lignées de studios et le regard des études d'animation.", zh: "从1963年的《铁臂阿童木》到今天：通过工作室与人的谱系、以及动画学的视角，追溯日本动画作品与主题曲的图鉴。", zht: "從1963年的《原子小金剛》到今天：透過工作室與人的譜系、以及動畫學的視角，追溯日本動畫作品與主題曲的圖鑑。", pt: "De Astro Boy, em 1963, até hoje: um atlas do anime japonês e de suas canções, traçado pelas linhagens dos estúdios e pelo olhar dos estudos de anime.", de: "Von Astro Boy 1963 bis heute — ein Atlas des japanischen Anime und seiner Titelsongs, nachgezeichnet durch Studio-Genealogien und den Blick der Anime-Studien.", it: "Da Astro Boy del 1963 a oggi: un atlante dell'anime giapponese e delle sue sigle, tracciato attraverso le genealogie degli studi e lo sguardo degli studi sull'animazione." },
   counts: { ja: "作品 {w} 本 ／ 主題歌 {s} 曲", en: "{w} works / {s} songs", ko: "작품 {w}편 / 주제가 {s}곡", es: "{w} obras / {s} canciones", fr: "{w} œuvres / {s} chansons", zh: "作品 {w} 部 / 主题曲 {s} 首", zht: "作品 {w} 部 / 主題曲 {s} 首", pt: "{w} obras / {s} canções", de: "{w} Werke / {s} Songs", it: "{w} opere / {s} brani" },
@@ -146,6 +147,7 @@ function dayIndex(n) { const d = new Date(); const s = Math.floor(Date.UTC(d.get
 
 function render() {
   document.documentElement.lang = LANG;
+  document.title = T("title");
   $("#lang-cur").textContent = LANG_NAMES[LANG];
   $("#sig").innerHTML = esc(T("sig")).replace("手から手へ", '<span class="hl">手から手へ</span>');
   if (LANG !== "ja") $("#sig").textContent = T("sig");

@@ -4,6 +4,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const I18N = {
+  title: { ja: "SOUND — 声の図鑑 | STUDIO", en: "SOUND — An Atlas of Voices | STUDIO", ko: "SOUND — 목소리 도감 | STUDIO", es: "SOUND — Atlas de voces | STUDIO", fr: "SOUND — Atlas des voix | STUDIO", zh: "SOUND — 声音图鉴 | STUDIO", zht: "SOUND — 聲音圖鑑 | STUDIO", pt: "SOUND — Atlas de vozes | STUDIO", de: "SOUND — Atlas der Stimmen | STUDIO", it: "SOUND — Atlante delle voci | STUDIO" },
   back: { ja: "戻る", en: "Back", ko: "뒤로", es: "Atrás", fr: "Retour", zh: "返回", zht: "返回", pt: "Voltar", de: "Zurück", it: "Indietro" },
   sig: { ja: "声は、受け継がれる楽器である。", en: "The voice is an instrument that is handed down.", ko: "목소리는 이어받는 악기이다.", es: "La voz es un instrumento que se hereda.", fr: "La voix est un instrument qui se transmet.", zh: "声音，是一件被传承的乐器。", zht: "聲音，是一件被傳承的樂器。", pt: "A voz é um instrumento que se transmite.", de: "Die Stimme ist ein Instrument, das weitergegeben wird.", it: "La voce è uno strumento che si tramanda." },
   introBar: { ja: "はじめに・今日の音楽学", en: "Introduction · Today's Musicology", ko: "소개 · 오늘의 음악학", es: "Introducción · Musicología de hoy", fr: "Introduction · Musicologie du jour", zh: "简介 · 今日音乐学", zht: "簡介 · 今日音樂學", pt: "Introdução · Musicologia de hoje", de: "Einführung · Musikologie von heute", it: "Introduzione · Musicologia di oggi" },
