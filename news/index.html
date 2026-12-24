@@ -103,7 +103,7 @@ applyStatic();render();
   ind.textContent=ptrStr()[0];
   function atTop(){var d=document.scrollingElement||document.documentElement;return (window.scrollY||0)<=0&&d.scrollTop<=0;}
   function hardReload(){
-    try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+    try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('studio-core-')===0||k.indexOf('studio-xdom-')===0||k.indexOf('arcade-pwa-')===0)return;caches.delete(k);});});}catch(e){}
     var u=new URL(location.href);u.searchParams.set('_ptr',Date.now().toString());
     location.replace(u.toString());
   }
