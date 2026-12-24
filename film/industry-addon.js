@@ -61,7 +61,7 @@ function render(){
  else{document.body.appendChild(sec);}
  var tg=document.getElementById("indToggle");
  if(tg)tg.addEventListener("click",function(){window.__indOpen=!window.__indOpen;render();});
- sec.querySelectorAll("[data-ind]").forEach(function(b){b.addEventListener("click",function(){window.__indSel=parseInt(b.getAttribute("data-ind"),10);render();var d=document.getElementById("indDetail");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"});});});
+ sec.querySelectorAll("[data-ind]").forEach(function(b){b.addEventListener("click",function(){window.__indSel=parseInt(b.getAttribute("data-ind"),10);render();var d=document.getElementById("indDetail");if(d&&d.scrollIntoView)d.scrollIntoView({behavior:"smooth",block:"nearest"});});});
 }
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",render);}else{render();}
 window.__indLang=lang();
