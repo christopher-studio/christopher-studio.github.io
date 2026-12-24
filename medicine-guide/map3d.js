@@ -286,7 +286,7 @@
 
   /* ================= 3D engine (Three.js r128, shared renderer) ================= */
   var GL = { ok: false, renderer: null, envTex: null, sphereGeo: null, cylGeo: null,
-             sphereGeoLo: null, cylGeoLo: null, mode: null, stage: null, error: null };
+             sphereGeoLo: null, cylGeoLo: null, bumpTex: null, mode: null, stage: null, error: null };
   function makeEnvTexture(){
     var cv = document.createElement("canvas");
     cv.width = 1024; cv.height = 512;
@@ -315,6 +315,30 @@
     tex.dispose(); pm.dispose();
     return rt.texture;
   }
+  /* Code-generated micro surface texture (standing 3D quality rule:
+     textures are generated on canvas, never image files). A soft
+     deterministic speckle field used as a bump map so atom/stick
+     surfaces carry fine grain instead of reading perfectly flat. */
+  function makeBumpTexture(){
+    var cv = document.createElement("canvas");
+    cv.width = 256; cv.height = 256;
+    var g = cv.getContext("2d");
+    g.fillStyle = "#808080"; g.fillRect(0, 0, 256, 256);
+    var seed = 987654321;
+    function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    for (var i = 0; i < 5200; i++){
+      var x = rnd() * 256, y = rnd() * 256, r = 0.6 + rnd() * 2.2, v = 108 + Math.floor(rnd() * 40);
+      var rg = g.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, "rgba(" + v + "," + v + "," + v + ",0.55)");
+      rg.addColorStop(1, "rgba(128,128,128,0)");
+      g.fillStyle = rg;
+      g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+    }
+    var tex = new THREE.CanvasTexture(cv);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 2);
+    return tex;
+  }
   function setGLError(stage, err){
     var msg = (err && err.message) ? err.message : String(err);
     GL.stage = stage; GL.error = msg;
@@ -328,12 +352,13 @@
   }
   function resetGL(){
     try { if (GL.envTex) GL.envTex.dispose(); } catch (e) {}
+    try { if (GL.bumpTex) GL.bumpTex.dispose(); } catch (e) {}
     try { if (GL.sphereGeo) GL.sphereGeo.dispose(); } catch (e) {}
     try { if (GL.cylGeo) GL.cylGeo.dispose(); } catch (e) {}
     try { if (GL.sphereGeoLo) GL.sphereGeoLo.dispose(); } catch (e) {}
     try { if (GL.cylGeoLo) GL.cylGeoLo.dispose(); } catch (e) {}
     try { if (GL.renderer) GL.renderer.dispose(); } catch (e) {}
-    GL.renderer = null; GL.envTex = null; GL.sphereGeo = null; GL.cylGeo = null;
+    GL.renderer = null; GL.envTex = null; GL.bumpTex = null; GL.sphereGeo = null; GL.cylGeo = null;
     GL.sphereGeoLo = null; GL.cylGeoLo = null; GL.mode = null;
   }
   function initGL(){
@@ -380,11 +405,12 @@
       GL.renderer.setClearColor(0x000000, 0);
       stage = "env-texture";
       GL.envTex = makeEnvTexture();
+      GL.bumpTex = makeBumpTexture();
       stage = "geometry";
-      GL.sphereGeo = new THREE.SphereGeometry(1, 40, 28);
-      GL.cylGeo = new THREE.CylinderGeometry(1, 1, 1, 16, 1, true);
-      GL.sphereGeoLo = new THREE.SphereGeometry(1, 22, 16);
-      GL.cylGeoLo = new THREE.CylinderGeometry(1, 1, 1, 10, 1, true);
+      GL.sphereGeo = new THREE.SphereGeometry(1, 48, 32);
+      GL.cylGeo = new THREE.CylinderGeometry(1, 1, 1, 24, 1, true);
+      GL.sphereGeoLo = new THREE.SphereGeometry(1, 32, 24);
+      GL.cylGeoLo = new THREE.CylinderGeometry(1, 1, 1, 16, 1, true);
     } catch (e) {
       setGLError(stage, e);
       resetGL();
@@ -513,14 +539,16 @@
       var matte = gloss.clone().lerp(new THREE.Color(lum, lum, lum), 0.72).lerp(new THREE.Color(0xdfe4e9).convertSRGBToLinear(), 0.10);
       var mat = new THREE.MeshPhysicalMaterial({
         color: matte.clone(), roughness: 0.82, metalness: 0.0,
-        clearcoat: 0, clearcoatRoughness: 0.35, envMapIntensity: 0.07,
+        clearcoat: 0, clearcoatRoughness: 0.35, envMapIntensity: 0.30,
+        bumpMap: GL.bumpTex || null, bumpScale: 0.012,
         toneMapped: false
       });
       mats[e] = { mat: mat, gloss: gloss, matte: matte };
       return mats[e];
     }
     var stickMat = new THREE.MeshStandardMaterial({
-      color: 0xb9c0c8, metalness: 0.65, roughness: 0.52, envMapIntensity: 0.6
+      color: 0xb9c0c8, metalness: 0.65, roughness: 0.52, envMapIntensity: 0.6,
+      bumpMap: GL.bumpTex || null, bumpScale: 0.008
     });
     stickMat.color.convertSRGBToLinear();
     var group = new THREE.Group();
@@ -564,9 +592,9 @@
       var rec = view.mats[e];
       rec.mat.color.copy(rec.matte).lerp(rec.gloss, dev);
       rec.mat.roughness = 0.82 - 0.48 * dev;
-      rec.mat.clearcoat = 0.22 * dev;
+      rec.mat.clearcoat = 0.45 * dev;
       rec.mat.clearcoatRoughness = 0.35 - 0.10 * dev;
-      rec.mat.envMapIntensity = 0.02 + 0.05 * dev;
+      rec.mat.envMapIntensity = 0.30 + 0.50 * dev;
     });
     view.stickMat.roughness = 0.52 - 0.26 * dev;
     view.stickMat.metalness = 0.65 + 0.30 * dev;
@@ -1393,14 +1421,14 @@
         });
       });
     });
-    var sphereGeo = new THREE.SphereGeometry(1, 7, 5);
+    var sphereGeo = new THREE.SphereGeometry(1, 18, 13);
     var m4 = new THREE.Matrix4(), sc = new THREE.Vector3();
     Object.keys(perEl).forEach(function(e){
       var list = perEl[e];
       var col = new THREE.Color(elemOf(e).c);
       col.convertSRGBToLinear();
       var mat = new THREE.MeshStandardMaterial({
-        color: col, roughness: 0.38, metalness: 0.0, envMapIntensity: 0.5, toneMapped: false
+        color: col, roughness: 0.34, metalness: 0.05, envMapIntensity: 0.85, bumpMap: (typeof GL !== "undefined" && GL.bumpTex) || null, bumpScale: 0.01, toneMapped: false
       });
       var mesh = new THREE.InstancedMesh(sphereGeo, mat, list.length);
       mesh.frustumCulled = false;
@@ -1418,9 +1446,10 @@
       (WK.lodMeshes || (WK.lodMeshes = [])).push(aRec);
       (WK.lodByUuid || (WK.lodByUuid = {}))[mesh.uuid] = aRec;
     });
-    var cylGeo = new THREE.CylinderGeometry(1, 1, 1, 5, 1, true);
+    var cylGeo = new THREE.CylinderGeometry(1, 1, 1, 12, 1, true);
     var stickMat = new THREE.MeshStandardMaterial({
-      color: 0xb9c0c8, metalness: 0.9, roughness: 0.3, envMapIntensity: 0.6
+      color: 0xb9c0c8, metalness: 0.9, roughness: 0.3, envMapIntensity: 0.6,
+      bumpMap: (typeof GL !== "undefined" && GL.bumpTex) || null, bumpScale: 0.008
     });
     stickMat.color.convertSRGBToLinear();
     var bmesh = new THREE.InstancedMesh(cylGeo, stickMat, bondList.length);

@@ -283,6 +283,58 @@
   }
 
   /* ---------- scene ---------- */
+  /* Code-generated textures (standing 3D quality rule: textures are
+     generated on canvas, never image files). The equirect softbox
+     sheet becomes the environment map, so node spheres take their
+     sheen from real reflections instead of flat colour; the speckle
+     sheet is a bump map giving each sphere fine surface grain. */
+  function makeEnvTexture() {
+    var cv = document.createElement("canvas");
+    cv.width = 1024; cv.height = 512;
+    var g = cv.getContext("2d");
+    var grad = g.createLinearGradient(0, 0, 0, 512);
+    grad.addColorStop(0, "#8fb4e8"); grad.addColorStop(0.45, "#dfeaff"); grad.addColorStop(1, "#1a2438");
+    g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
+    function softbox(x, y, w, h, a) {
+      var rg = g.createRadialGradient(x + w / 2, y + h / 2, 4, x + w / 2, y + h / 2, w * 0.62);
+      rg.addColorStop(0, "rgba(255,255,255," + a + ")");
+      rg.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = rg; g.fillRect(x - w * 0.2, y - h * 0.4, w * 1.4, h * 1.8);
+      g.fillStyle = "rgba(255,255,255," + Math.min(1, a + 0.25) + ")";
+      g.fillRect(x, y, w, h);
+    }
+    softbox(330, 26, 380, 120, 0.95);
+    softbox(60, 90, 120, 220, 0.55);
+    softbox(850, 80, 110, 240, 0.6);
+    var tex = new THREE.CanvasTexture(cv);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    var pm = new THREE.PMREMGenerator(renderer);
+    pm.compileEquirectangularShader();
+    var rt = pm.fromEquirectangular(tex);
+    tex.dispose(); pm.dispose();
+    return rt.texture;
+  }
+  function makeBumpTexture() {
+    var cv = document.createElement("canvas");
+    cv.width = 256; cv.height = 256;
+    var g = cv.getContext("2d");
+    g.fillStyle = "#808080"; g.fillRect(0, 0, 256, 256);
+    var seed = 192837465;
+    function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    for (var i = 0; i < 5200; i++) {
+      var x = rnd() * 256, y = rnd() * 256, r = 0.6 + rnd() * 2.2, v = 108 + Math.floor(rnd() * 40);
+      var rg = g.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, "rgba(" + v + "," + v + "," + v + ",0.55)");
+      rg.addColorStop(1, "rgba(128,128,128,0)");
+      g.fillStyle = rg;
+      g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+    }
+    var tex = new THREE.CanvasTexture(cv);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 2);
+    return tex;
+  }
+
   function buildScene() {
     var canvas = ui.querySelector(".bm3-canvas");
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
@@ -292,37 +344,41 @@
     scene.fog = new THREE.FogExp2(0x070b16, 0.0011);
     camera = new THREE.PerspectiveCamera(55, 1, 0.1, 1200);
     rig = { tgt: new THREE.Vector3(0, 0, 0), rad: 265, th: 0.7, ph: 1.12, vth: 0, vph: 0, vrad: 0, panv: new THREE.Vector3() };
-    // points
-    var geo = new THREE.BufferGeometry();
-    var col = new Float32Array(N * 3), siz = new Float32Array(N);
+    // nodes: real spheres (InstancedMesh), one instance per topic.
+    // Was THREE.Points flat discs (gl_PointCoord circles): no depth,
+    // no shading, visibly flat discs at close range. Sphere radius
+    // keeps the old point-size grammar (size = link count): the old
+    // aSize value maps to radius r = 0.34 * aSize, which projects to
+    // the same on-screen size at the home distance.
+    try { scene.environment = makeEnvTexture(); } catch (e) {}
+    var bumpTex = null;
+    try { bumpTex = makeBumpTexture(); } catch (e) {}
+    scene.add(new THREE.HemisphereLight(0xdfeaff, 0x1a2438, 0.40));
+    var key = new THREE.DirectionalLight(0xffffff, 0.85);
+    key.position.set(120, 180, 140); scene.add(key);
+    var fill = new THREE.DirectionalLight(0xaec6e8, 0.25);
+    fill.position.set(-160, -40, -120); scene.add(fill);
+    var sphereGeo = new THREE.SphereGeometry(1, 24, 18);
+    var sphereMat = new THREE.MeshStandardMaterial({
+      roughness: 0.38, metalness: 0.08, envMapIntensity: 0.65,
+      bumpMap: bumpTex, bumpScale: 0.015
+    });
+    points = new THREE.InstancedMesh(sphereGeo, sphereMat, Math.max(1, N));
+    points.frustumCulled = false;
+    var m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), sc = new THREE.Vector3(), pv = new THREE.Vector3();
     var c = new THREE.Color();
     for (var i = 0; i < N; i++) {
+      var aSize = 2.0 + Math.log2(degArr[i] + 1) * 1.15;
+      var r = 0.34 * aSize;
+      pv.set(posArr[i * 3], posArr[i * 3 + 1], posArr[i * 3 + 2]);
+      sc.set(r, r, r);
+      m4.compose(pv, q0, sc);
+      points.setMatrixAt(i, m4);
       c.set(genreColor(GENRES21[gidxArr[i]]));
-      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-      siz[i] = 2.0 + Math.log2(degArr[i] + 1) * 1.15;
+      points.setColorAt(i, c);
     }
-    geo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
-    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-    geo.setAttribute("aSize", new THREE.BufferAttribute(siz, 1));
-    var mat = new THREE.ShaderMaterial({
-      uniforms: { uScale: { value: 300 } },
-      vertexShader: [
-        "attribute float aSize; varying vec3 vC;",
-        "uniform float uScale;",
-        "void main(){ vC = color; vec4 mv = modelViewMatrix * vec4(position,1.0);",
-        "gl_PointSize = aSize * uScale / max(1.0,-mv.z); gl_Position = projectionMatrix * mv; }"
-      ].join("\n"),
-      fragmentShader: [
-        "varying vec3 vC;",
-        "void main(){ vec2 d = gl_PointCoord - 0.5; float r2 = dot(d,d);",
-        "if(r2 > 0.25) discard;",
-        "float a = smoothstep(0.25, 0.02, r2);",
-        "gl_FragColor = vec4(vC, a); }"
-      ].join("\n"),
-      vertexColors: true, transparent: true, depthWrite: false
-    });
-    points = new THREE.Points(geo, mat);
-    points.frustumCulled = false;
+    points.instanceMatrix.needsUpdate = true;
+    if (points.instanceColor) points.instanceColor.needsUpdate = true;
     scene.add(points);
     // all link lines (faint web)
     var D = window.__BRAIN_MAP3D__;
@@ -337,14 +393,19 @@
     lines = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x54719e, transparent: true, opacity: 0.13 }));
     lines.frustumCulled = false;
     scene.add(lines);
-    // highlight layer (selected + neighbours)
-    var hg = new THREE.BufferGeometry();
-    hg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(0), 3));
-    hg.setAttribute("color", new THREE.BufferAttribute(new Float32Array(0), 3));
-    hg.setAttribute("aSize", new THREE.BufferAttribute(new Float32Array(0), 1));
-    hlPoints = new THREE.Points(hg, mat.clone());
-    hlPoints.material.uniforms.uScale = mat.uniforms.uScale;
+    // highlight layer (selected + neighbours): same real-sphere
+    // treatment, slightly larger radius so the highlight sphere sits
+    // over the base node. Capacity is generous; count is set per
+    // selection in updateHighlight().
+    var hlGeo = new THREE.SphereGeometry(1, 28, 20);
+    var hlMat = new THREE.MeshStandardMaterial({
+      roughness: 0.28, metalness: 0.05, envMapIntensity: 0.9,
+      bumpMap: bumpTex, bumpScale: 0.01
+    });
+    hlPoints = new THREE.InstancedMesh(hlGeo, hlMat, 512);
+    hlPoints.count = 0;
     hlPoints.frustumCulled = false;
+    hlPoints.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     scene.add(hlPoints);
     var hlg = new THREE.BufferGeometry();
     hlg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(0), 3));
@@ -530,17 +591,22 @@
       idxs.push(selected);
       adj[selected].forEach(function (e) { idxs.push(e.to); });
     }
-    var p = new Float32Array(idxs.length * 3), c = new Float32Array(idxs.length * 3), s = new Float32Array(idxs.length);
     var col = new THREE.Color();
-    idxs.forEach(function (ix, k) {
-      p[k * 3] = posArr[ix * 3]; p[k * 3 + 1] = posArr[ix * 3 + 1]; p[k * 3 + 2] = posArr[ix * 3 + 2];
+    var m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), sc = new THREE.Vector3(), pv = new THREE.Vector3();
+    var n = Math.min(idxs.length, 512);
+    idxs.slice(0, n).forEach(function (ix, k) {
+      var s = k === 0 ? 7.5 : 4.2 + Math.log2(degArr[ix] + 1) * 0.9;
+      var r = 0.40 * s;
+      pv.set(posArr[ix * 3], posArr[ix * 3 + 1], posArr[ix * 3 + 2]);
+      sc.set(r, r, r);
+      m4.compose(pv, q0, sc);
+      hlPoints.setMatrixAt(k, m4);
       if (k === 0) col.setRGB(1, 1, 1); else col.set(genreColor(GENRES21[gidxArr[ix]]));
-      c[k * 3] = col.r; c[k * 3 + 1] = col.g; c[k * 3 + 2] = col.b;
-      s[k] = k === 0 ? 7.5 : 4.2 + Math.log2(degArr[ix] + 1) * 0.9;
+      hlPoints.setColorAt(k, col);
     });
-    hlPoints.geometry.setAttribute("position", new THREE.BufferAttribute(p, 3));
-    hlPoints.geometry.setAttribute("color", new THREE.BufferAttribute(c, 3));
-    hlPoints.geometry.setAttribute("aSize", new THREE.BufferAttribute(s, 1));
+    hlPoints.count = n;
+    hlPoints.instanceMatrix.needsUpdate = true;
+    if (hlPoints.instanceColor) hlPoints.instanceColor.needsUpdate = true;
     var lp = [];
     if (selected >= 0) adj[selected].forEach(function (e) {
       lp.push(posArr[selected * 3], posArr[selected * 3 + 1], posArr[selected * 3 + 2], posArr[e.to * 3], posArr[e.to * 3 + 1], posArr[e.to * 3 + 2]);
@@ -935,8 +1001,7 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    if (points) points.material.uniforms.uScale.value = h * 0.55;
-    if (hlPoints) hlPoints.material.uniforms.uScale.value = h * 0.55;
+    // (node sizing is world-space now; no point-size uniform to sync)
   }
   function loop(now) {
     if (!active) return;
