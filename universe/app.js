@@ -27,8 +27,8 @@ window.STUDIO_EARTH_GLOBE_URL='https://christopher-studio.github.io/art/#globeWr
 const $=s=>document.querySelector(s);
 const qs=new URLSearchParams(location.search);
 let LANG=qs.get('lang')||'ja';
-const T={ja:{basis:'見上げ配置：あなたを中心に、星座を天球ドームへ写した配置です。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で決めた球面レイアウトの方位と上下関係を保ったまま、高度10〜82度のドームへ移しました。星座の大きさ＝その部屋のカード数。星の明るさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル'},
-en:{basis:'Look-up layout: you stand at the centre and the constellations are mapped onto a celestial dome. Their directions keep the azimuth and up/down order of the original sphere layout, which was computed from real cross-room link density, remapped to dome elevations of 10-82 degrees — so the data neighbourhoods survive. Constellation size = card count of the room. Star brightness = representative number (citations / popularity / sales...), log-normalised per room. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates).',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal'}};
+const T={ja:{basis:'見上げ配置：あなたを中心に、星座を天球ドームへ写した配置です。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で決めた球面レイアウトの方位と上下関係を保ったまま、高度10〜82度のドームへ移しました。星座の大きさ＝その部屋のカード数。星の明るさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル'},
+en:{basis:'Look-up layout: you stand at the centre and the constellations are mapped onto a celestial dome. Their directions keep the azimuth and up/down order of the original sphere layout, which was computed from real cross-room link density, remapped to dome elevations of 10-82 degrees — so the data neighbourhoods survive. Constellation size = card count of the room. Star brightness = representative number (citations / popularity / sales...), log-normalised per room. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal'}};
 let IDX, scene, camera, renderer, ray;
 let centers={}, roomObjs={}, focusRoom=null, focusBody=null;
 const DOME=400, ER=30;
@@ -37,6 +37,8 @@ const HOME={yaw:0,pitch:0.46,fov:58};
 let sunMesh, sunGlow, earthMesh, earthGroup, earthSpin, earthGlow, pinPts=null, pinData=[];
 let earthReady=false, earthLoading=false, mode='sky', transT=0;
 let earthDist=ER*3.6, tEarthDist=ER*3.6;
+let previewPin=null, pinLbls=null;
+const EARTH_MIN=ER*1.15, EARTH_MAX=ER*7, CLOSE_DIST=ER*2.2; /* deep zoom: pins separate; below CLOSE_DIST pins get name labels + tap previews */
 let figOn=qs.get('fig')!=='off';
 let pointMats=[];
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
@@ -123,7 +125,7 @@ function build(){
   applyFigOpacity(); if(!figOn) figGroup.visible=false;
   window.__FIGGROUP__=figGroup;
   bindInput();
-  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls}),
+  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls,earthDist:+earthDist.toFixed(1),tEarthDist:+tEarthDist.toFixed(1),preview:previewPin?previewPin.kind:null}),
     centers, roomObjs, earthGroup, earthSpin,
     screenDir:(nx,ny)=>{ const v=new THREE.Vector3(nx*Math.tan(camera.fov*Math.PI/360)*camera.aspect,ny*Math.tan(camera.fov*Math.PI/360),-1).normalize(); return v.applyQuaternion(camera.quaternion); },
     project:(v)=>{ camera.updateMatrixWorld(); const vv=(v.isVector3?v:new THREE.Vector3(v.x,v.y,v.z)).clone(); const p=vv.project(camera); return {x:(p.x*0.5+0.5)*innerWidth,y:(-p.y*0.5+0.5)*innerHeight,z:p.z}; },
@@ -262,6 +264,11 @@ function loadHeritage(){ if(earthReady||earthLoading)return; earthLoading=true;
   s.onload=()=>{ buildPins(); earthReady=true; earthLoading=false; if(focusBody==='earth'&&mode==='sky')showEarth(); };
   s.onerror=()=>{ earthLoading=false; buildPins(); earthReady=true; };
   document.head.appendChild(s); }
+function pinMaterial(){ /* screen-clamped pin dots: small and separate at every zoom, never merging into blobs */
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,uniforms:{uPx:{value:600}},
+  vertexShader:'attribute float psize; varying vec3 vC; uniform float uPx; void main(){vC=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(psize*uPx/max(1.0,-mv.z),4.5,13.0); gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'varying vec3 vC; void main(){ vec2 d=gl_PointCoord-0.5; float a=smoothstep(0.5,0.12,length(d)); gl_FragColor=vec4(vC,a); }'});
+  pointMats.push(m); return m; }
 function buildPins(){ if(pinPts)return; pinData=[];
   IDX.cards.filter(c=>c.room==='art'&&typeof c.lat==='number').forEach(c=>pinData.push({kind:'work',card:c,lat:c.lat,lng:c.lng}));
   const H=window.ART_HERITAGE||[];
@@ -270,10 +277,10 @@ function buildPins(){ if(pinPts)return; pinData=[];
   const gold=new THREE.Color('#ffd166'), ice=new THREE.Color('#bfe0ff');
   pinData.forEach((p,i)=>{ p.pos=latLon(p.lat,p.lng,ER*1.02); arr.set([p.pos.x,p.pos.y,p.pos.z],i*3);
     const cc=p.kind==='work'?gold:ice; col.set([cc.r,cc.g,cc.b],i*3);
-    siz[i]=p.kind==='work'?1.5:1.05; });
+    siz[i]=p.kind==='work'?0.62:0.48; });
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
   geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
-  pinPts=new THREE.Points(geo,pointsMaterial()); pinPts.visible=false; earthSpin.add(pinPts); }
+  pinPts=new THREE.Points(geo,pinMaterial()); pinPts.visible=false; earthSpin.add(pinPts); }
 /* ---------- focus / cards ---------- */
 function viewTargetFor(dir){ const d=dir.clone().normalize(); return {yaw:Math.atan2(-d.x,-d.z), pitch:Math.asin(clamp(d.y,-1,1))}; }
 function focusOn(room){ focusRoom=room; focusBody=null; const vt=viewTargetFor(centers[room]);
@@ -283,10 +290,10 @@ function focusOn(room){ focusRoom=room; focusBody=null; const vt=viewTargetFor(c
 function focusBodyOn(body){ focusBody=body; focusRoom=null; Object.values(roomObjs).forEach(o=>o.lines.visible=false);
   const vt=viewTargetFor(body==='earth'?earthGroup.position:sunMesh.position);
   tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-0.10,1.62); tFov=body==='earth'?36:30; }
-function goHome(){ if(mode==='earth'){ mode='sky'; }
+function goHome(){ hidePinPreview(); if(mode==='earth'){ mode='sky'; }
   focusRoom=null; focusBody=null; tYaw=nearestAngle(HOME.yaw,yaw); tPitch=HOME.pitch; tFov=HOME.fov;
   Object.values(roomObjs).forEach(o=>o.lines.visible=false); hideCard(); }
-function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); hideCard(); }
+function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); hideCard(); hidePinPreview(); }
 function showCard(c){ const r=IDX.rooms.find(x=>x.id===c.room); $('#card').style.display='block';
   $('#card-room').textContent=(LANG==='ja'?r.name.ja:r.name.en)+' — '+(c.id);
   $('#card-title').textContent=(LANG==='ja'?c.title:c.titleEn)||c.title||c.id;
@@ -300,7 +307,7 @@ function showEarth(){ focusBodyOn('earth'); loadHeritage(); const pc=earthPinCou
   $('#card').style.display='block'; $('#card-room').textContent='STUDIO'; $('#card-title').textContent=T[LANG].earth;
   $('#card-meta').innerHTML=T[LANG].pins+': '+pc.total+'<br>'+T[LANG].earthMeta+'<br>'+(LANG==='ja'?'タップでもう一度地球を選ぶと、そのまま近づけます。':'Tap the Earth once more to approach it right here.');
   const lk=$('#card-link'); lk.textContent=T[LANG].enter; lk.href='#'; lk.onclick=e=>{ e.preventDefault(); enterEarth(); }; }
-function showPin(p){ const art=IDX.rooms.find(x=>x.id==='art'); $('#card').style.display='block';
+function showPin(p){ hidePinPreview(); const art=IDX.rooms.find(x=>x.id==='art'); $('#card').style.display='block';
   const lk=$('#card-link'); lk.textContent=T[LANG].open; lk.href=art.url; lk.onclick=null;
   if(p.kind==='work'){ const c=p.card; $('#card-room').textContent=(LANG==='ja'?art.name.ja:art.name.en)+' — '+(LANG==='ja'?'作品の場所':'Place of a work');
     $('#card-title').textContent=(LANG==='ja'?c.title:c.titleEn)||c.title;
@@ -313,6 +320,37 @@ function showPin(p){ const art=IDX.rooms.find(x=>x.id==='art'); $('#card').style
   $('#card-title').textContent=(LANG==='ja'?'世界遺産 ':'World Heritage ')+p.items.length+(LANG==='ja'?' 件':' sites');
   $('#card-meta').innerHTML=T[LANG].cluReason.replace('{n}',p.items.length).replace('{t}',h.name.en).replace('{country}',h.country)+'<br>'+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); }
 function hideCard(){ $('#card').style.display='none'; }
+/* ---------- close-view pin preview + name labels (far = clean, near = information) ---------- */
+function pinWorldPos(p){ return p.pos.clone().applyQuaternion(earthSpin.quaternion).add(earthGroup.position); }
+function pinTitle(p){ if(p.kind==='work'){ const c=p.card; return (LANG==='ja'?c.title:c.titleEn)||c.title; } return p.items[0].name.en; }
+function showPinPreview(p){ previewPin=p; hideCard();
+  $('#pin-preview .pp-title').textContent=pinTitle(p);
+  if(p.kind==='work'){ $('#pin-preview .pp-meta').textContent=(LANG==='ja'?'作品の場所':'Place of a work')+' · '+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); }
+  else { const h=p.items[0]; const catName=h.cat==='N'?T[LANG].catN:(h.cat==='M'?T[LANG].catM:T[LANG].catC);
+    $('#pin-preview .pp-meta').textContent=h.country+' · '+h.year+' · '+catName+' · '+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); }
+  $('#pin-preview .pp-hint').textContent=T[LANG].pvOpen;
+  $('#pin-preview').style.display='block'; positionPreview(); }
+function hidePinPreview(){ previewPin=null; const el=$('#pin-preview'); if(el)el.style.display='none'; }
+function positionPreview(){ if(!previewPin)return; const el=$('#pin-preview'); if(!el||el.style.display==='none')return;
+  const wp=pinWorldPos(previewPin); const facing=wp.clone().sub(earthGroup.position).normalize().dot(camera.position.clone().sub(earthGroup.position).normalize());
+  if(facing<0.12){ el.style.display='none'; return; } el.style.display='block';
+  const v=wp.project(camera); if(v.z>1){ el.style.display='none'; return; }
+  el.style.left=clamp((v.x*0.5+0.5)*innerWidth,110,innerWidth-110)+'px';
+  el.style.top=clamp((-v.y*0.5+0.5)*innerHeight,120,innerHeight-30)+'px'; }
+function updatePinLabels(){ if(!pinLbls){ pinLbls=[]; for(let i=0;i<6;i++){ const d=document.createElement('div'); d.className='pin-lbl'; $('#labels').appendChild(d); pinLbls.push(d); } }
+  if(transT<0.5||earthDist>=CLOSE_DIST||!pinData.length){ pinLbls.forEach(el=>el.style.display='none'); return; }
+  const ec=earthGroup.position;
+  const cl=camera.position.clone().sub(ec).normalize().applyQuaternion(earthSpin.quaternion.clone().invert());
+  const R=ER*1.02, cosT=Math.cos(0.26)*R; const cand=[];
+  for(const p of pinData){ if(p===previewPin)continue; const d=p.pos.x*cl.x+p.pos.y*cl.y+p.pos.z*cl.z; if(d>cosT)cand.push([d,p]); }
+  cand.sort((a,b)=>b[0]-a[0]);
+  const placed=[]; let slot=0;
+  for(const [,p] of cand){ if(slot>=pinLbls.length)break;
+    const v=pinWorldPos(p).project(camera); if(v.z>1)continue;
+    const x=(v.x*0.5+0.5)*innerWidth, y=(-v.y*0.5+0.5)*innerHeight;
+    if(placed.some(q=>Math.abs(q[0]-x)<84&&Math.abs(q[1]-y)<19))continue; /* labels never overlap each other */
+    placed.push([x,y]); const el=pinLbls[slot++]; el.textContent=pinTitle(p); el.style.display='block'; el.style.left=x+'px'; el.style.top=y+'px'; }
+  for(let i=slot;i<pinLbls.length;i++)pinLbls[i].style.display='none'; }
 /* ---------- input: unified pointer events, smooth focal pinch ---------- */
 function bindInput(){ const el=renderer.domElement; const pointers=new Map();
   let moved=0, downAt=0, pinchD=0;
@@ -332,7 +370,7 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
       tYaw+=angDiff(azT,Math.atan2(-D2.x,-D2.z));
       tPitch+=elT-Math.asin(clamp(D2.y,-1,1)); }
     tYaw=nearestAngle(tYaw,yaw); tPitch=clamp(tPitch,-0.10,1.62); }
-  el.addEventListener('pointerdown',e=>{ try{ el.setPointerCapture(e.pointerId); }catch(_){/* synthetic events */} pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  el.addEventListener('pointerdown',e=>{ hidePinPreview(); try{ el.setPointerCapture(e.pointerId); }catch(_){/* synthetic events */} pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pointers.size===1){ moved=0; downAt=performance.now(); }
     if(pointers.size===2){ pinchD=dist2(); moved=99; } });
   el.addEventListener('pointermove',e=>{ if(!pointers.has(e.pointerId))return; const prev=pointers.get(e.pointerId);
@@ -342,7 +380,7 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
       else if(transT<0.05){ const k=2*Math.tan(fov*Math.PI/360)/innerHeight; /* grab gain: the point under the finger tracks the finger */
         tYaw+=dx*k; tPitch=clamp(tPitch+dy*k,-0.10,1.62); } }
     else if(pointers.size===2){ const d=dist2(), c=centroid();
-      if(pinchD>0&&d>0){ if(transT>0.5){ tEarthDist=clamp(tEarthDist*pinchD/d,ER*1.7,ER*7); }
+      if(pinchD>0&&d>0){ if(transT>0.5){ tEarthDist=clamp(tEarthDist*pinchD/d,EARTH_MIN,EARTH_MAX); }
         else { const nf=clamp(tFov*pinchD/d,16,78); pinchFocal(c.x,c.y,tFov,nf); tFov=nf; } }
       pinchD=d; } });
   const up=e=>{ if(!pointers.has(e.pointerId))return; pointers.delete(e.pointerId);
@@ -350,15 +388,16 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
     if(pointers.size===0&&moved<6&&performance.now()-downAt<500) pick(e.clientX,e.clientY); };
   el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
   el.addEventListener('wheel',e=>{ e.preventDefault();
-    if(transT>0.5){ tEarthDist=clamp(tEarthDist*Math.exp(e.deltaY*0.0012),ER*1.7,ER*7); return; }
+    if(transT>0.5){ tEarthDist=clamp(tEarthDist*Math.exp(e.deltaY*0.0012),EARTH_MIN,EARTH_MAX); return; }
     const nf=clamp(tFov*Math.exp(e.deltaY*0.0012),16,78); pinchFocal(e.clientX,e.clientY,tFov,nf); tFov=nf; },{passive:false});
   el.addEventListener('dblclick',()=>goHome());
 }
 function pick(cx,cy){ const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/innerHeight)*2+1);
   ray=new THREE.Raycaster(); ray.setFromCamera(pointer,camera);
-  if(transT>0.5){ if(pinPts&&pinPts.visible){ ray.params.Points.threshold=2.4; const ph=ray.intersectObject(pinPts,false);
-      if(ph.length&&ph[0].index!=null){ showPin(pinData[ph[0].index]); return; } }
-    hideCard(); return; }
+  if(transT>0.5){ if(pinPts&&pinPts.visible){ ray.params.Points.threshold=clamp((earthDist-ER)*0.06,0.25,2.4); const ph=ray.intersectObject(pinPts,false);
+      if(ph.length&&ph[0].index!=null){ const p=pinData[ph[0].index];
+        if(earthDist<CLOSE_DIST) showPinPreview(p); else { hidePinPreview(); showPin(p); } return; } }
+    hidePinPreview(); hideCard(); return; }
   const hits=ray.intersectObjects([sunMesh,earthMesh],false);
   if(hits.length){ if(hits[0].object===sunMesh){ showSun(); return; }
     if(focusBody==='earth'){ enterEarth(); } else { showEarth(); } return; }
@@ -380,6 +419,7 @@ function animate(){ requestAnimationFrame(animate); const now=performance.now();
   camera.fov=fov*(1-e)+50*e; camera.updateProjectionMatrix();
   const uPx=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)); pointMats.forEach(m=>m.uniforms.uPx.value=uPx);
   if(pinPts)pinPts.visible=transT>0.05;
+  updatePinLabels(); positionPreview();
   const viewDir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
   Object.entries(roomObjs).forEach(([id,o])=>{ const el=o.label; if(!el)return;
     if(transT>0.4){ el.style.display='none'; return; }
@@ -400,4 +440,5 @@ $('#rng-op').oninput=()=>applyFigOpacity();
 $('#btn-lang').onclick=()=>{ LANG=LANG==='ja'?'en':'ja'; $('#btn-lang').textContent=LANG==='ja'?'EN':'JA'; $('#t-basis').textContent=T[LANG].basis; $('#studio-back').textContent='\u2039 '+T[LANG].portal; };
 $('#t-basis').textContent=T.ja.basis;
 $('#studio-back').textContent='\u2039 '+T[LANG].portal;
+$('#pin-preview').onclick=()=>{ if(previewPin){ const p=previewPin; showPin(p); } };
 load();

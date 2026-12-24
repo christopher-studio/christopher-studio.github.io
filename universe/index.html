@@ -24,6 +24,11 @@ canvas{display:block;touch-action:none}
 #card a{display:inline-block;margin-top:10px;background:#ffd166;color:#191204;padding:8px 14px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px}
 #card .x{float:right}
 .lbl{position:absolute;transform:translate(-50%,-130%);font-size:11px;letter-spacing:.06em;color:#e8e6df;text-shadow:0 1px 6px #000;pointer-events:none;white-space:nowrap}
+.pin-lbl{position:absolute;transform:translate(-50%,-160%);font-size:10px;color:#dfe8ff;background:rgba(10,13,24,.78);border:1px solid rgba(120,150,220,.45);border-radius:6px;padding:1px 5px;pointer-events:none;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis;display:none}
+#pin-preview{position:absolute;transform:translate(-50%,-118%);width:max-content;max-width:250px;background:rgba(12,16,30,.95);border:1px solid #ffd166;border-radius:10px;padding:8px 11px;display:none;cursor:pointer;z-index:30;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#pin-preview .pp-title{font-size:12.5px;font-weight:700;line-height:1.35}
+#pin-preview .pp-meta{font-size:11px;color:#a9adc0;margin-top:2px;line-height:1.45}
+#pin-preview .pp-hint{font-size:10px;color:#ffd166;margin-top:4px}
 #ctl{top:64px;right:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 #ctl label{background:rgba(10,13,24,.85);border:1px solid #2a3050;border-radius:999px;padding:6px 10px;font-size:12px;display:flex;gap:6px;align-items:center}
 @media(max-width:640px){#side{display:none}#title{max-width:56%}}
@@ -41,6 +46,7 @@ canvas{display:block;touch-action:none}
  <div class="hud" id="side"><h2 id="t-legend">18星座（部屋）— タップで寄る</h2><div id="rooms"></div></div>
  <details id="panel" class="hud"><summary id="t-basis-t">配置と線の根拠</summary><div id="t-basis" style="margin-top:6px"></div></details>
  <div id="card"><button class="btn x" id="card-x">×</button><div class="meta" id="card-room"></div><h3 id="card-title"></h3><div class="meta" id="card-meta"></div><a id="card-link" href="#" target="_blank" rel="noopener">この部屋で詳しく見る</a></div>
+ <div id="pin-preview"><div class="pp-title"></div><div class="pp-meta"></div><div class="pp-hint"></div></div>
  <div id="labels"></div>
 </div>
 <script src="three.min.js"></script><script src="app.js"></script>
