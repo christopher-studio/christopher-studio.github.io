@@ -8053,7 +8053,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     var pool=D.todayLines[curLang()]||D.todayLines.en; if(!pool||!pool.length) return;
     var n=new Date();
     var serial=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);
-    setT('tdLine', pool[serial%pool.length]);
+    setT('tdLine', pool[serial%pool.length].replace(/\{N\}/g,"4"));
   }
   /* Row titles follow the UI language: element [4] of a portal-index row
      is a {lang: title} map built from each room's own i18n data (see
