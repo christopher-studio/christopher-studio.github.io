@@ -1263,6 +1263,36 @@
     return m;
   };
 
+  /* v15 quality: material-class batching. The architecture Batch is
+     split by the material colour each box was built with, so walls /
+     frames stay matte, oak gets a satin roughness, steel / brass /
+     track become true metal (reflections come from the environment
+     map, not the colour) and glass becomes low-roughness glass.
+     Geometry, colours, layout and colliders are unchanged. */
+  function MatBatch() { this.matte = new Batch(); this.wood = new Batch(); this.metal = new Batch(); this.glass = new Batch(); }
+  MatBatch.prototype.route = function (col) {
+    if (col === COL.steel || col === COL.gold || col === COL.track) return this.metal;
+    if (col === COL.oak) return this.wood;
+    if (col === COL.glass) return this.glass;
+    return this.matte;
+  };
+  MatBatch.prototype.box = function (cx, cy, cz, sx, sy, sz, col) { this.route(col).box(cx, cy, cz, sx, sy, sz, col); };
+  MatBatch.prototype.quad = function (a, b, c, d, nx, ny, nz, col) { this.route(col).quad(a, b, c, d, nx, ny, nz, col); };
+  MatBatch.prototype.buildInto = function (scn) {
+    var defs = [
+      [this.matte, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.93, metalness: 0.0 }],
+      [this.wood, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.58, metalness: 0.0 }],
+      [this.metal, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.32, metalness: 0.88, envMapIntensity: 1.15 }],
+      [this.glass, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.55, envMapIntensity: 1.5 }]
+    ];
+    defs.forEach(function (d) {
+      if (!d[0].v) return;
+      var m = d[0].build(new THREE.MeshStandardMaterial(d[1]));
+      m.matrixAutoUpdate = false; m.updateMatrix();
+      scn.add(m);
+    });
+  };
+
   function wallRun(batch, axis, at, a, b, h, gaps, col, dark) {
     /* one wall run with door gaps; registers collision + skirting */
     var cuts = [a];
@@ -1365,8 +1395,9 @@
   };
 
   function buildArchitecture() {
-    var B = new Batch();       /* all static architecture, vertex-coloured */
+    var B = new MatBatch();    /* all static architecture, vertex-coloured, split by material class (v15) */
     var glow = new Batch();    /* lamp faces (warm basic material) */
+    var extraMeshes = [];      /* v15: curved pieces (rope tube, lens) */
     var spaces = [{ x0: HALL.x0, x1: HALL.x1, z0: HALL.z0, z1: HALL.z1, h: CEIL_H, col: [0.585, 0.560, 0.510] }];
     PLAN.forEach(function (pl) {
       var R = ROOMS[pl.ch];
@@ -1463,8 +1494,22 @@
         B.box(rx, 0.99, pz, 0.14, 0.06, 0.14, COL.gold);
         B.box(rx, 0.03, pz, 0.3, 0.06, 0.3, COL.steel);
       });
-      B.box(rx, 0.86, (3 * zA + zB) / 4, 0.035, 0.055, (zB - zA) / 2, rail);
-      B.box(rx, 0.86, (zA + 3 * zB) / 4, 0.035, 0.055, (zB - zA) / 2, rail);
+      /* v15: the rope itself is a sagging tube (32-seg curve, 10 radial
+         segs) instead of two straight boxes — same posts, same span,
+         same collider, real catenary dip. */
+      [zA, (zA + zB) / 2].forEach(function (s0) {
+        var s1 = s0 + (zB - zA) / 2;
+        var curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(rx, 0.93, s0),
+          new THREE.Vector3(rx, 0.80, (s0 + s1) / 2),
+          new THREE.Vector3(rx, 0.93, s1)
+        ]);
+        var rope = new THREE.Mesh(
+          new THREE.TubeGeometry(curve, 32, 0.026, 10, false),
+          new THREE.MeshStandardMaterial({ color: new THREE.Color(rail[0], rail[1], rail[2]), roughness: 0.85, metalness: 0.0 }));
+        rope.matrixAutoUpdate = false; rope.updateMatrix();
+        extraMeshes.push(rope);
+      });
       BOXES.push({ x0: rx - 0.2, x1: rx + 0.2, z0: zA, z1: zB });
     })();
     /* a display case with a vintage camera, west end of the hall:
@@ -1481,6 +1526,22 @@
       B.box(cx - 0.52, 1.33, cz, 0.09, 0.05, 0.09, COL.gold);
       B.box(cx - 0.08, 1.33, cz, 0.09, 0.05, 0.09, COL.gold);
       B.box(cx + 0.38, 1.08, cz, 0.34, 0.24, 0.5, COL.oak);
+      /* v15: a real lens barrel — 28-seg cylinder proud of the camera
+         body, with a low-roughness glass front element. */
+      var lens = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.058, 0.072, 0.2, 28),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color(0.05, 0.05, 0.055), roughness: 0.38, metalness: 0.65, envMapIntensity: 1.1 }));
+      lens.rotation.x = Math.PI / 2;
+      lens.position.set(cx - 0.3, 1.13, cz + 0.3);
+      lens.updateMatrix();
+      extraMeshes.push(lens);
+      var lensGlass = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.05, 0.05, 0.012, 28),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color(0.16, 0.22, 0.26), roughness: 0.05, metalness: 0.1, envMapIntensity: 1.6 }));
+      lensGlass.rotation.x = Math.PI / 2;
+      lensGlass.position.set(cx - 0.3, 1.13, cz + 0.4);
+      lensGlass.updateMatrix();
+      extraMeshes.push(lensGlass);
       [[-0.65, -0.3], [0.65, -0.3], [-0.65, 0.3], [0.65, 0.3]].forEach(function (o) {
         B.box(cx + o[0], 1.35, cz + o[1], 0.05, 0.78, 0.05, COL.steel);
       });
@@ -1597,8 +1658,8 @@
     [-1.6, 1.6].forEach(function (dz) {
       B.box(HALL.cx, CEIL_H - 0.05, HALL.cz + dz, 19.6, 0.045, 0.07, COL.track);
     });
-    var arch = B.build(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-    scene.add(arch);
+    B.buildInto(scene);
+    extraMeshes.forEach(function (m) { scene.add(m); });
     var glowMesh = glow.build(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
     scene.add(glowMesh);
     /* wall light pools */
@@ -1612,8 +1673,18 @@
     var woodT = floorTexture("wood"); woodT.repeat.set(3.2, 2.5);
     var concT = floorTexture("conc"); concT.repeat.set(3.2, 2.5);
     var concT2 = floorTexture("conc"); concT2.repeat.set(6.4, 2.5);
-    function floorPlane(w, d, cx, cz, tex) {
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: tex }));
+    function floorPlane(w, d, cx, cz, tex, kind) {
+      /* v15: floors are lit PBR now. The bump map is the SAME
+         procedurally drawn canvas as the colour map (no new files):
+         wood grain / concrete speckle become real surface relief.
+         Polished concrete is smoother (env reflection), oak satin. */
+      var bump = tex.clone();
+      bump.needsUpdate = true;
+      var mat = new THREE.MeshStandardMaterial({
+        map: tex, bumpMap: bump, bumpScale: kind === "wood" ? 0.6 : 0.35,
+        roughness: kind === "wood" ? 0.62 : 0.38, metalness: 0.04, envMapIntensity: 0.55
+      });
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d, Math.max(1, Math.round(w / 1.6)), Math.max(1, Math.round(d / 1.6))), mat);
       m.rotation.x = -Math.PI / 2;
       m.position.set(cx, 0, cz);
       m.matrixAutoUpdate = false; m.updateMatrix();
@@ -1622,9 +1693,9 @@
     var WOOD_CH = { still: 1, green: 1, animals: 1, sea: 1, sunset: 1 };
     PLAN.forEach(function (pl) {
       var R = ROOMS[pl.ch];
-      floorPlane(R.x1 - R.x0 + 0.4, R.z1 - R.z0 + 0.4, R.cx, R.cz, WOOD_CH[pl.ch] ? woodT : concT);
+      floorPlane(R.x1 - R.x0 + 0.4, R.z1 - R.z0 + 0.4, R.cx, R.cz, WOOD_CH[pl.ch] ? woodT : concT, WOOD_CH[pl.ch] ? "wood" : "conc");
     });
-    floorPlane(HALL.x1 - HALL.x0 + 0.4, HALL.z1 - HALL.z0 + 0.4, HALL.cx, HALL.cz, concT2);
+    floorPlane(HALL.x1 - HALL.x0 + 0.4, HALL.z1 - HALL.z0 + 0.4, HALL.cx, HALL.cz, concT2, "conc");
     buildSignage();
   }
 
@@ -2549,6 +2620,40 @@
     glHost.appendChild(renderer.domElement);
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0x14120e);
+    /* v15 quality: real lights + a procedurally built environment.
+       The env scene is a bright-window room rendered once through
+       PMREM (no image files); metals and polished floors pick up
+       its reflections. Hemisphere + key light are tuned so the
+       matte architecture keeps the exposure the room was set with,
+       while faces finally shade against each other. */
+    scene.add(new THREE.HemisphereLight(0xfff4e0, 0x77685a, 0.88));
+    var key = new THREE.DirectionalLight(0xffe8c4, 0.34);
+    key.position.set(8, 14, 6);
+    scene.add(key);
+    var fill = new THREE.DirectionalLight(0xdfe8ff, 0.12);
+    fill.position.set(-6, 10, -8);
+    scene.add(fill);
+    try {
+      var envScene = new THREE.Scene();
+      var envRoom = new THREE.Mesh(
+        new THREE.BoxGeometry(40, 20, 40),
+        new THREE.MeshBasicMaterial({ side: THREE.BackSide, color: 0x8a8074 }));
+      envRoom.position.y = 8;
+      envScene.add(envRoom);
+      [[0, 9, -19.5, 26, 7, 0], [0, 9, 19.5, 26, 7, Math.PI], [-19.5, 9, 0, 26, 7, Math.PI / 2], [19.5, 9, 0, 26, 7, -Math.PI / 2]].forEach(function (p) {
+        var win = new THREE.Mesh(new THREE.PlaneGeometry(p[3], p[4]),
+          new THREE.MeshBasicMaterial({ color: 0xfff2dc }));
+        win.position.set(p[0], p[1], p[2]); win.rotation.y = p[5];
+        envScene.add(win);
+      });
+      var ceilGlow = new THREE.Mesh(new THREE.PlaneGeometry(30, 30),
+        new THREE.MeshBasicMaterial({ color: 0xffe9c8 }));
+      ceilGlow.rotation.x = Math.PI / 2; ceilGlow.position.y = 17.5;
+      envScene.add(ceilGlow);
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+    } catch (e) { /* environment is an enhancement; lights still apply */ }
     camera = new THREE.PerspectiveCamera(68, 1, 0.08, 90);
     rayc = new THREE.Raycaster();
     buildArchitecture();
