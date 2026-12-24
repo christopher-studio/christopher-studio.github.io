@@ -332,6 +332,8 @@ body{padding-top:0}
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<style>/* audit followup 2026-12-23 R11: the dict/home footer Japanese gloss lines duplicate the primary line; dictChrome hides them by design, but the shared lang engine restores their inline display in ja mode. Pin them hidden in CSS. */
+#view-dict footer [lang="ja"]:not([data-i18n]), #view-home footer [lang="ja"]:not([data-i18n]) { display: none; }</style>
 </head>
 <body>
 <nav class="topbar" aria-label="HANDS">
