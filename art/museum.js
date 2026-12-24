@@ -27,9 +27,9 @@ var LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
 var T = {
 musTitle: { ja: "世界美術館", en: "Art Museum", ko: "세계 미술관", es: "Museo de Arte", fr: "Musée d'Art", zh: "世界美术馆", zht: "世界美術館", pt: "Museu de Arte", de: "Kunstmuseum", it: "Museo d'Arte" },
 basisTitle: { ja: "配置の根拠", en: "How the rooms are arranged", ko: "배치 근거", es: "Cómo se ordenan las salas", fr: "L'ordre des salles", zh: "布局依据", zht: "佈局依據", pt: "Como as salas se organizam", de: "So sind die Säle geordnet", it: "Come sono ordinate le sale" },
-basis: { ja: "回廊は時代の古い順に進む。左の壁がヨーロッパ、右の壁がアジア、各時代の突き当たりの壁がその他の地域（アフリカ・アメリカ大陸・オセアニア・宇宙）。壁の絵画は、寸法データがある作品は実寸に近い大きさで掛けてある。", en: "The corridor runs from the oldest era to the newest. Europe hangs on the left wall, Asia on the right, and each era's end wall holds the other regions (Africa, the Americas, Oceania, Space). Paintings with recorded dimensions hang at close to their real size.", ko: "회랑은 오래된 시대부터 새로운 시대로 이어진다. 왼쪽 벽은 유럽, 오른쪽 벽은 아시아, 각 시대의 끝 벽에는 그 밖의 지역(아프리카·아메리카·오세아니아·우주)이 걸려 있다. 크기 데이터가 있는 회화는 실제 크기에 가깝게 걸었다.", es: "El pasillo avanza de la época más antigua a la más reciente. Europa cuelga a la izquierda, Asia a la derecha, y el muro del fondo de cada época reúne las demás regiones (África, América, Oceanía, el espacio). Los cuadros con dimensiones registradas cuelgan casi a tamaño real.", fr: "Le couloir avance de l'époque la plus ancienne à la plus récente. L'Europe est accrochée à gauche, l'Asie à droite, et le mur du fond de chaque époque rassemble les autres régions (Afrique, Amériques, Océanie, espace). Les tableaux dont les dimensions sont connues sont accrochés presque à taille réelle.", zh: "回廊按时代从古至今延伸。左侧墙是欧洲，右侧墙是亚洲，每个时代尽头的墙面汇集其他地区（非洲、美洲、大洋洲、太空）。有尺寸记录的绘画按接近实物的大小悬挂。", zht: "回廊按時代從古至今延伸。左側牆是歐洲，右側牆是亞洲，每個時代盡頭的牆面匯集其他地區（非洲、美洲、大洋洲、太空）。有尺寸記錄的繪畫按接近實物的大小懸掛。", pt: "O corredor avança da época mais antiga à mais recente. A Europa fica na parede esquerda, a Ásia na direita, e a parede do fundo de cada época reúne as outras regiões (África, Américas, Oceania, espaço). As pinturas com dimensões registradas estão penduradas quase em tamanho real.", de: "Der Gang führt von der ältesten zur jüngsten Epoche. Europa hängt an der linken Wand, Asien an der rechten, und die Stirnwand jeder Epoche versammelt die übrigen Regionen (Afrika, Amerika, Ozeanien, Weltraum). Gemälde mit überlieferten Maßen hängen nahezu in Originalgröße.", it: "Il corridoio avanza dall'epoca più antica alla più recente. L'Europa è sulla parete sinistra, l'Asia sulla destra, e la parete di fondo di ogni epoca raccoglie le altre regioni (Africa, Americhe, Oceania, spazio). I dipinti con dimensioni registrate sono appesi quasi a grandezza reale." },
+basis: { ja: "配置の根拠：時代の古い順に展示室が連なります。各時代はヨーロッパ（西の壁）とアジア（東の壁）の本展示室に加え、その他の地域（アフリカ・アメリカ・オセアニア・宇宙）の脇展示室を持ち、2つの出入口で回遊できます。", en: "How the museum is laid out: the rooms run in chronological order. Each era has a main hall — Europe on the west wall, Asia on the east — plus a side gallery for the other regions (Africa, the Americas, Oceania, Space) joined by two doorways, so every suite can be walked as a loop.", ko: "배치의 근거: 전시실은 시대 순으로 이어집니다. 각 시대는 유럽(서쪽 벽)과 아시아(동쪽 벽)의 본 전시실에, 아프리카·아메리카·오세아니아·우주의 기타 지역을 위한 곁 전시실을 더하고, 두 개의 출입구로 순환할 수 있습니다.", es: "Cómo está organizado el museo: las salas siguen el orden cronológico. Cada época tiene una sala principal —Europa en la pared oeste, Asia en la este— y una galería lateral para las demás regiones (África, América, Oceanía, el Espacio) unida por dos puertas, para recorrer cada conjunto en circuito.", fr: "Comment le musée est organisé : les salles se succèdent par ordre chronologique. Chaque époque a une salle principale — l'Europe sur le mur ouest, l'Asie sur le mur est — et une galerie latérale pour les autres régions (Afrique, Amériques, Océanie, Espace) reliée par deux portes, pour un parcours en boucle.", zh: "布局依据：展厅按时代先后相连。每个时代设主展厅——欧洲在西墙、亚洲在东墙——另设侧展厅陈列其他地区（非洲、美洲、大洋洲、太空），由两道门连通，可环游一周。", zht: "佈局依據：展廳按時代先後相連。每個時代設主展廳——歐洲在西牆、亞洲在東牆——另設側展廳陳列其他地區（非洲、美洲、大洋洲、太空），由兩道門連通，可環遊一週。", pt: "Como o museu está organizado: as salas seguem a ordem cronológica. Cada época tem uma sala principal — Europa na parede oeste, Ásia na leste — e uma galeria lateral para as outras regiões (África, Américas, Oceania, Espaço) ligada por duas portas, para percorrer cada conjunto em circuito.", de: "So ist das Museum aufgebaut: Die Räume folgen der chronologischen Reihenfolge. Jede Epoche hat einen Hauptsaal — Europa an der Westwand, Asien an der Ostwand — plus eine Seitengalerie für die übrigen Regionen (Afrika, Amerika, Ozeanien, Weltraum), verbunden durch zwei Türen, sodass jede Suite als Rundgang begehbar ist.", it: "Come è organizzato il museo: le sale seguono l'ordine cronologico. Ogni epoca ha una sala principale — l'Europa sulla parete ovest, l'Asia su quella est — e una galleria laterale per le altre regioni (Africa, Americhe, Oceania, Spazio) collegata da due porte, per un percorso ad anello." },
 pedestalNote: { ja: "彫刻・建築・工芸は、実物の3Dデータが公開されている作品はそのデータで立体展示し、公開されていない作品は台座と実物写真のパネルで展示している。", en: "Sculptures, architecture and craft works with published 3D data of the real object are shown as 3D models; works without published 3D data are shown as photo panels on pedestals.", ko: "조각·건축·공예는 실물의 3D 데이터가 공개된 작품은 그 데이터로 입체 전시하고, 공개되지 않은 작품은 받침대와 실물 사진 패널로 전시합니다.", es: "Las esculturas, la arquitectura y la artesanía con datos 3D publicados del objeto real se muestran como modelos 3D; las obras sin datos 3D publicados se muestran como paneles fotográficos sobre pedestales.", fr: "Les sculptures, l'architecture et l'artisanat dont les données 3D de l'objet réel sont publiées sont présentés en modèles 3D ; les œuvres sans données 3D publiées sont présentées en panneaux photo sur socles.", zh: "雕塑、建筑与工艺作品中，已公开真实物体3D数据的以3D模型立体展示；未公开3D数据的作品以基座加实物照片面板展示。", zht: "雕塑、建築與工藝作品中，已公開真實物體3D數據的以3D模型立體展示；未公開3D數據的作品以基座加實物照片面板展示。", pt: "Esculturas, arquitetura e artesanato com dados 3D publicados do objeto real são exibidos como modelos 3D; obras sem dados 3D publicados são exibidas como painéis fotográficos sobre pedestais.", de: "Skulpturen, Architektur und Kunsthandwerk mit veröffentlichten 3D-Daten des realen Objekts werden als 3D-Modelle gezeigt; Werke ohne veröffentlichte 3D-Daten werden als Fototafeln auf Sockeln gezeigt.", it: "Sculture, architettura e artigianato con dati 3D pubblicati dell'oggetto reale sono mostrati come modelli 3D; le opere senza dati 3D pubblicati sono mostrate come pannelli fotografici su piedistalli." },
-how: { ja: "スワイプ（上下）で前へ・後ろへ、横へ引くと向きが変わる。スティックでも歩ける。作品をタップすると、前に寄って詳細が開く。", en: "Swipe up or down to walk forward or back; drag sideways to turn. The stick also walks. Tap a work to step up to it and open its details.", ko: "위아래로 스와이프하면 앞뒤로 걷고, 옆으로 끌면 방향이 바뀐다. 스틱으로도 걸을 수 있다. 작품을 탭하면 앞으로 다가가 상세가 열린다.", es: "Desliza arriba o abajo para avanzar o retroceder; arrastra de lado para girar. También puedes caminar con el mando. Toca una obra para acercarte y abrir sus detalles.", fr: "Glissez vers le haut ou le bas pour avancer ou reculer ; glissez de côté pour tourner. Le manche permet aussi de marcher. Touchez une œuvre pour vous en approcher et ouvrir ses détails.", zh: "上下滑动向前或向后走，横向拖动转向。也可以用摇杆行走。点按作品即可走近并打开详情。", zht: "上下滑動向前或向後走，橫向拖動轉向。也可以用搖桿行走。點按作品即可走近並打開詳情。", pt: "Deslize para cima ou para baixo para avançar ou recuar; arraste de lado para virar. O manípulo também caminha. Toque numa obra para se aproximar e abrir os detalhes.", de: "Wischen Sie auf oder ab, um vor- oder zurückzugehen; seitliches Ziehen dreht die Blickrichtung. Auch der Stick läuft. Tippen Sie ein Werk an, um heranzutreten und seine Details zu öffnen.", it: "Scorri su o giù per avanzare o indietreggiare; trascina di lato per girarti. Anche la levetta cammina. Tocca un'opera per avvicinarti e aprire i suoi dettagli." },
+how: { ja: "歩き方：左のスティックで歩き、スティックをいっぱいに倒すと速歩き、右のボタン長押しでダッシュ、丸ボタンでジャンプ。作品をタップすると近づき、もう一度タップで詳細。空の床をタップで歩行に戻ります。全体マップで部屋と作品を選んで移動もできます。", en: "How to walk: left stick to move; push it fully for a brisk pace, hold the right button to dash, tap the round button to jump. Tap a work to approach it, tap again for details. Tap empty floor to walk again. The full map lets you pick a room or a work and glide there.", ko: "걷는 법: 왼쪽 스틱으로 이동, 스틱을 끝까지 밀면 빠르게 걷고, 오른쪽 버튼을 누르고 있으면 대시, 둥근 버튼으로 점프. 작품을 탭하면 다가가고, 다시 탭하면 상세 정보. 빈 바닥을 탭하면 걷기로 돌아갑니다. 전체 지도에서 방과 작품을 골라 이동할 수도 있습니다.", es: "Cómo caminar: palanca izquierda para moverte; empújala del todo para andar rápido, mantén el botón derecho para correr y toca el botón redondo para saltar. Toca una obra para acercarte y otra vez para ver los detalles. Toca el suelo vacío para volver a caminar. El mapa completo permite elegir una sala o una obra y deslizarte hasta allí.", fr: "Comment marcher : stick gauche pour avancer ; poussé à fond, marche rapide ; bouton droit maintenu pour sprinter, bouton rond pour sauter. Touchez une œuvre pour vous en approcher, touchez-la à nouveau pour les détails. Touchez le sol vide pour remarcher. La carte complète permet de choisir une salle ou une œuvre et d'y glisser.", zh: "行走方式：左摇杆移动；推满为快走，按住右侧按钮冲刺，点圆形按钮跳跃。点作品可走近，再点查看详情。点空地板恢复行走。在全馆地图中也可选择房间或作品滑行前往。", zht: "行走方式：左搖桿移動；推滿為快走，按住右側按鈕衝刺，點圓形按鈕跳躍。點作品可走近，再點查看詳情。點空地板恢復行走。在全館地圖中也可選擇房間或作品滑行前往。", pt: "Como caminhar: manípulo esquerdo para andar; empurre totalmente para andar rápido, segure o botão direito para correr e toque no botão redondo para saltar. Toque numa obra para se aproximar e outra vez para os detalhes. Toque no chão vazio para voltar a andar. O mapa completo permite escolher uma sala ou uma obra e deslizar até lá.", de: "So geht's: linker Stick zum Gehen; ganz durchgedrückt schnelles Gehen, rechte Taste gedrückt halten zum Sprinten, runde Taste zum Springen. Ein Werk antippen, um heranzugehen, noch einmal für Details. Auf leeren Boden tippen, um weiterzugehen. Auf der Gesamtkarte Raum oder Werk wählen und dorthin gleiten.", it: "Come camminare: stick sinistro per muoverti; spinto a fondo, passo svelto; tieni premuto il pulsante destro per scattare, tocca il pulsante rotondo per saltare. Tocca un'opera per avvicinarti, toccala di nuovo per i dettagli. Tocca il pavimento vuoto per tornare a camminare. La mappa completa permette di scegliere una sala o un'opera e scivolare fin lì." },
 enter: { ja: "入る", en: "Enter", ko: "들어가기", es: "Entrar", fr: "Entrer", zh: "进入", zht: "進入", pt: "Entrar", de: "Betreten", it: "Entra" },
 guide: { ja: "ご案内", en: "Guide", ko: "안내", es: "Guía", fr: "Guide", zh: "导览", zht: "導覽", pt: "Guia", de: "Führung", it: "Guida" },
 close: { ja: "閉じる", en: "Close", ko: "닫기", es: "Cerrar", fr: "Fermer", zh: "关闭", zht: "關閉", pt: "Fechar", de: "Schließen", it: "Chiudi" },
@@ -39,7 +39,7 @@ preparing: { ja: "開館準備中…", en: "Preparing the galleries…", ko: "�
 noWebgl: { ja: "この端末では3D表示（WebGL）が使えないため、美術館に入れません。", en: "This device cannot use 3D (WebGL), so the museum cannot open.", ko: "이 기기에서는 3D(WebGL)를 사용할 수 없어 미술관에 들어갈 수 없습니다.", es: "Este dispositivo no puede usar 3D (WebGL), así que el museo no puede abrir.", fr: "Cet appareil ne peut pas utiliser la 3D (WebGL) : le musée ne peut pas ouvrir.", zh: "此设备无法使用3D（WebGL），美术馆无法开放。", zht: "此裝置無法使用3D（WebGL），美術館無法開放。", pt: "Este dispositivo não pode usar 3D (WebGL), por isso o museu não pode abrir.", de: "Dieses Gerät kann kein 3D (WebGL) nutzen, daher kann das Museum nicht öffnen.", it: "Questo dispositivo non può usare il 3D (WebGL), quindi il museo non può aprire." },
 worksWord: { ja: "点", en: "works", ko: "점", es: "obras", fr: "œuvres", zh: "件", zht: "件", pt: "obras", de: "Werke", it: "opere" },
 otherRegions: { ja: "その他の地域", en: "Other regions", ko: "기타 지역", es: "Otras regiones", fr: "Autres régions", zh: "其他地区", zht: "其他地區", pt: "Outras regiões", de: "Andere Regionen", it: "Altre regioni" },
-exitLine: { ja: "ここが回廊の終わりです。", en: "This is the end of the corridor.", ko: "여기가 회랑의 끝입니다.", es: "Aquí termina el pasillo.", fr: "C'est la fin du couloir.", zh: "这里是回廊的尽头。", zht: "這裡是回廊的盡頭。", pt: "Aqui termina o corredor.", de: "Hier endet der Gang.", it: "Qui finisce il corridoio." },
+exitLine: { ja: "美術館の終わり — 歩いてきた順路の向こうに、入口ロビーがあります", en: "The end of the museum — the entrance lobby lies back along the way you came", ko: "미술관의 끝 — 걸어온 길 너머에 입구 로비가 있습니다", es: "El final del museo: el vestíbulo de entrada queda volviendo por donde viniste", fr: "La fin du musée — le hall d'entrée se trouve en revenant sur vos pas", zh: "美术馆的尽头——沿来路回去便是入口大厅", zht: "美術館的盡頭——沿來路回去便是入口大廳", pt: "O fim do museu — o saguão de entrada fica voltando pelo caminho percorrido", de: "Das Ende des Museums — die Eingangshalle liegt den Weg zurück, den du gekommen bist", it: "La fine del museo: l'atrio d'ingresso si raggiunge tornando sui propri passi" },
 exitWord: { ja: "出口", en: "EXIT", ko: "출구", es: "SALIDA", fr: "SORTIE", zh: "出口", zht: "出口", pt: "SAÍDA", de: "AUSGANG", it: "USCITA" },
 tapDetail: { ja: "タップで詳細", en: "Tap for details", ko: "탭하면 상세", es: "Toca para ver detalles", fr: "Touchez pour les détails", zh: "点按查看详情", zht: "點按查看詳情", pt: "Toque para detalhes", de: "Tippen für Details", it: "Tocca per i dettagli" },
 hintShort: { ja: "スワイプで歩く · 作品をタップ", en: "Swipe to walk · tap a work", ko: "스와이프로 걷기 · 작품 탭", es: "Desliza para caminar · toca una obra", fr: "Glissez pour marcher · touchez une œuvre", zh: "滑动行走 · 点按作品", zht: "滑動行走 · 點按作品", pt: "Deslize para caminhar · toque numa obra", de: "Wischen zum Gehen · Werk antippen", it: "Scorri per camminare · tocca un'opera" },
@@ -49,7 +49,9 @@ mapTitle: { ja: "館内マップ", en: "Museum map", ko: "관내 지도", es: "M
 mapGo: { ja: "ここへ行く", en: "Go here", ko: "여기로 가기", es: "Ir aquí", fr: "Aller ici", zh: "去这里", zht: "去這裡", pt: "Ir para cá", de: "Hierhin gehen", it: "Vai qui" },
 mapToWork: { ja: "この作品の前へ", en: "Go to this work", ko: "이 작품 앞으로", es: "Ir a esta obra", fr: "Aller à cette œuvre", zh: "前往这件作品", zht: "前往這件作品", pt: "Ir para esta obra", de: "Zu diesem Werk", it: "Vai a quest'opera" },
 mapHint: { ja: "作品の点や、行きたい場所をタップ", en: "Tap a work's dot, or a spot you want to visit", ko: "작품의 점이나 가고 싶은 장소를 탭", es: "Toca el punto de una obra o un lugar", fr: "Touchez le point d'une œuvre ou un lieu", zh: "点按作品的圆点或想去的位置", zht: "點按作品的圓點或想去的位置", pt: "Toque no ponto de uma obra ou num local", de: "Tippen Sie auf einen Werkpunkt oder einen Ort", it: "Tocca il punto di un'opera o un luogo" },
-mapSpot: { ja: "回廊のこの場所", en: "This spot in the corridor", ko: "회랑의 이 장소", es: "Este lugar del pasillo", fr: "Cet endroit du couloir", zh: "回廊的这个位置", zht: "回廊的這個位置", pt: "Este lugar do corredor", de: "Diese Stelle im Gang", it: "Questo punto del corridoio" }
+mapSpot: { ja: "館内のこの場所", en: "This spot in the museum", ko: "관내의 이 장소", es: "Este lugar del museo", fr: "Cet endroit du musée", zh: "馆内的这个位置", zht: "館內的這個位置", pt: "Este lugar do museu", de: "Diese Stelle im Museum", it: "Questo punto del museo" },
+dash: { ja: "ダッシュ", en: "Dash", ko: "대시", es: "Correr", fr: "Courir", zh: "疾跑", zht: "疾跑", pt: "Correr", de: "Sprinten", it: "Scatto" },
+jump: { ja: "ジャンプ", en: "Jump", ko: "점프", es: "Saltar", fr: "Sauter", zh: "跳跃", zht: "跳躍", pt: "Saltar", de: "Springen", it: "Salta" },
 };
 var ERAS = [
 ["ancient", -99999, 499, "BCE – 499", { ja: "古代〜5世紀", en: "Ancient – 5th c.", ko: "고대~5세기", es: "Antigüedad – s. V", fr: "Antiquité – Ve s.", zh: "古代—5世纪", zht: "古代—5世紀", pt: "Antiguidade – séc. V", de: "Antike – 5. Jh.", it: "Antichità – V sec." }],
@@ -85,9 +87,27 @@ function yearLabel(y) {
 }
 
 /* ---------------- layout ----------------
-   Corridor: width 8 m (x in [-4,4]), height 4.4 m, runs toward -Z.
-   Lobby z in [0, 7.5]; era segments stack from z=0 toward -Z. */
-var CORR = 8, WALLH = 4.4, EYE = 1.6, LOBBY = 7.5;
+   A real museum floor plan, not a single corridor (owner,
+   2026-12-23: stop the straight-line layout, use a real museum
+   plan). A lobby, then one suite of rooms per era, oldest
+   first. Each suite is a main hall — Europe on the west wall,
+   Asia on the east wall — split into a sequence of halls when
+   an era is large, plus, for the eras that have them, a side
+   gallery for the other regions (Africa, the Americas,
+   Oceania, Space). The side gallery hangs off alternating
+   sides of the suite's last hall and joins it through TWO
+   doorways, so every suite can be walked as a loop. Suites
+   connect through wide central doorways. Rooms, doors and
+   placements below are the single source of truth: the 3D
+   builder, the collision union, the glide router and both
+   maps all read them. Paintings / prints / photographs hang
+   framed at close to real size where dimension data exists;
+   works without usable dims use a genre-standard size.
+   Sculpture, architecture and craft have no real 3D models
+   unless published scan data exists (models3d.js), so they are
+   shown honestly as photo panels with a pedestal in front —
+   never as fabricated solids. */
+var WALLH = 4.4, EYE = 1.6, LOBBY = 8;
 var WALLCATS = { painting: 1, print: 1, photography: 1 };
 function dispSize(w) {
   var aspect = (w.imgSize && w.imgSize[0] && w.imgSize[1]) ? w.imgSize[0] / w.imgSize[1] : 1;
@@ -109,227 +129,326 @@ function dispSize(w) {
 }
 
 var DATA = (window.ART_DATA && window.ART_DATA.works) || [];
-var segments = [];    /* {era, z0, z1, count} */
-var placements = [];  /* {w, era, side, kind, src, dw, dh, x, y, z, rotY, plate:{x,y,z,rotY}, ped:{x,z}|null, view:{x,z,yaw}} */
-var pedColliders = []; /* {x, z} */
+var rooms = [];       /* {id, era, kind:'lobby'|'hall'|'annex', x0, x1, zN, zS, hub:{x,z}, eraFirst} */
+var doors = [];       /* {a, b (room indices), axis:'x'|'z', at (plane), c (centre along), w} */
+var placements = [];  /* {w, era, room, side, kind, src, dw, dh, x, y, z, rotY, nx, nz, plate, ped, view} */
+var pedColliders = []; /* {x, z} — square, half 0.54 */
+var segments = [];     /* per-era compat {era, z0, z1, count} for the guide + HUD */
+var PLANB = { x0: 0, x1: 0, zN: 0, zS: 0 };
+
+function slotWOf(s) { return s.kind === "wall" ? s.w + 0.55 : Math.max(s.w, 0.9) + 0.5; }
+/* Lay a list of works along a chain of walls. Each wall:
+   {len, blocked:[[a,b],...]} in wall-local metres measured
+   from the wall's start corner; a work's slot starts no
+   earlier than `start` and its panel must end by len - `end`.
+   Blocked intervals (doorways) are skipped with the panel
+   span. Returns [{w, s, wall, center, slotEnd}] or null when
+   the chain cannot hold the list. The slot rhythm matches the
+   old corridor: slot = panel + 0.55, then a 0.65 gap in which
+   the nameplate sits. */
+function runSlots(list, walls, start, end) {
+  var out = [], wi = 0, cur = start;
+  for (var i = 0; i < list.length; i++) {
+    var w = list[i], s = dispSize(w), sw = slotWOf(s), done = false;
+    while (wi < walls.length && !done) {
+      var wall = walls[wi], pos = cur, guard = 0;
+      while (guard++ < 30) {
+        var hit = null;
+        (wall.blocked || []).forEach(function (b) {
+          if (pos < b[1] && pos + s.w > b[0]) hit = b;
+        });
+        if (!hit) break;
+        pos = Math.max(pos, hit[1]);
+      }
+      if (pos + sw <= wall.len - end + 0.0001) {
+        out.push({ w: w, s: s, wall: wi, center: pos + s.w / 2 });
+        cur = pos + sw + 0.65;
+        done = true;
+      } else { wi++; cur = start; }
+    }
+    if (!done) return null;
+  }
+  return out;
+}
+/* wall geometry for placement: (px,pz) start corner on the
+   wall plane, (dx,dz) advance direction, (nx,nz) inward normal */
+function emit(rec, g, room, side) {
+  var s = rec.s;
+  var cx = g.px + g.dx * rec.center, cz = g.pz + g.dz * rec.center;
+  /* panels stand 0.14 off the wall plane: the walls are
+     0.18-thick boxes (inner face at 0.09), so the old
+     corridor's 0.08 offset would bury the panel inside
+     the wall box */
+  var x = cx + g.nx * 0.14, z = cz + g.nz * 0.14;
+  var rotY = Math.atan2(g.nx, g.nz);
+  var y = s.kind === "wall"
+    ? Math.min(Math.max(1.72, s.h / 2 + 0.28), WALLH - 0.08 - s.h / 2)
+    : 1.14 + s.h / 2;
+  var p = { w: rec.w, era: room.era, room: room, side: side, kind: s.kind, src: s.src,
+    dw: s.w, dh: s.h, x: x, y: y, z: z, rotY: rotY, nx: g.nx, nz: g.nz,
+    plate: null, ped: null, view: null };
+  var plateAlong = rec.center + s.w / 2 + 0.30;
+  if (plateAlong + 0.23 <= g.len - 0.15) {
+    p.plate = { x: g.px + g.dx * plateAlong + g.nx * 0.115, y: 1.5,
+      z: g.pz + g.dz * plateAlong + g.nz * 0.115, rotY: rotY };
+  } else {
+    var pb = y - s.h / 2;
+    p.plate = { x: cx + g.nx * 0.12, y: pb - 0.19 >= 0.32 ? pb - 0.19 : pb + 0.10,
+      z: cz + g.nz * 0.12, rotY: rotY };
+  }
+  if (s.kind === "pedestal") {
+    p.ped = { x: cx + g.nx * 0.62, z: cz + g.nz * 0.62 };
+    pedColliders.push(p.ped);
+  }
+  var dist = Math.max(1.5, Math.min(room.kind === "annex" ? 3.2 : 4.4, s.w * 0.8 + 1.1));
+  p.view = { x: x + g.nx * dist, z: z + g.nz * dist, yaw: rotY };
+  placements.push(p);
+  return p;
+}
+/* A work's view point must stand inside its own room, clear of
+   every pedestal / model collider: focus glides and orbits are
+   only ever aimed at sanitised points, so the camera can never
+   be sent inside geometry (the owner's clipped-view report). */
+function sanitizeView(p) {
+  var v = p.view; if (!v || !p.room) return;
+  var r = p.room;
+  function clampRoom() {
+    v.x = Math.max(r.x0 + 0.55, Math.min(r.x1 - 0.55, v.x));
+    v.z = Math.max(r.zN + 0.55, Math.min(r.zS - 0.55, v.z));
+  }
+  clampRoom();
+  function push(list, square) {
+    list.forEach(function (c) {
+      var hx = square ? 0.54 : c.hx, hz = square ? 0.54 : c.hz;
+      var dx = v.x - c.x, dz = v.z - c.z;
+      if (Math.abs(dx) < hx + 0.45 && Math.abs(dz) < hz + 0.45) {
+        if (hx + 0.45 - Math.abs(dx) < hz + 0.45 - Math.abs(dz)) v.x = c.x + (dx >= 0 ? hx + 0.45 : -(hx + 0.45));
+        else v.z = c.z + (dz >= 0 ? hz + 0.45 : -(hz + 0.45));
+      }
+    });
+  }
+  push(pedColliders, true);
+  if (typeof modelColliders !== "undefined" && modelColliders) push(modelColliders, false);
+  clampRoom();
+}
+
 (function buildLayout() {
+  var lobby = { id: "lobby", era: null, kind: "lobby", x0: -6, x1: 6, zN: 0, zS: LOBBY, hub: { x: 0, z: LOBBY / 2 }, eraFirst: false };
+  rooms.push(lobby);
   var zCursor = 0;
-  ERAS.forEach(function (e) {
+  function runAdvance(list) {
+    var a = 0;
+    list.forEach(function (w) { a += slotWOf(dispSize(w)) + 0.65; });
+    return a;
+  }
+  function chunkByRun(list, cap) {
+    var chunks = [], cur = [], acc = 0;
+    list.forEach(function (w) {
+      var a = slotWOf(dispSize(w)) + 0.65;
+      if (cur.length && acc + a > cap) { chunks.push(cur); cur = []; acc = 0; }
+      cur.push(w); acc += a;
+    });
+    if (cur.length) chunks.push(cur);
+    return chunks.length ? chunks : [[]];
+  }
+  ERAS.forEach(function (e, ei) {
     var era = e[0];
     var items = DATA.filter(function (w) { return eraOf(w.year) === era; })
       .slice().sort(function (a, b) { return a.year - b.year; });
     var L = items.filter(function (w) { return w.region === "europe"; });
     var R = items.filter(function (w) { return w.region === "asia"; });
     var E = items.filter(function (w) { return w.region !== "europe" && w.region !== "asia"; });
-    var z0 = zCursor;
-    function runSide(list, S) { /* S: -1 left wall (x=-4), +1 right wall */
-      var cur = z0 - 1.1, made = [], farEdge = null;
-      list.forEach(function (w) {
-        var s = dispSize(w);
-        var slotW = s.kind === "wall" ? s.w + 0.55 : Math.max(s.w, 0.9) + 0.5;
-        var wz = cur - s.w / 2;
-        var x = S * 3.92, rotY = S < 0 ? Math.PI / 2 : -Math.PI / 2;
-        var y = s.kind === "wall"
-          ? Math.min(Math.max(1.72, s.h / 2 + 0.28), WALLH - 0.08 - s.h / 2)
-          : 1.14 + s.h / 2;
-        var p = { w: w, era: era, side: S < 0 ? "L" : "R", kind: s.kind, src: s.src,
-          dw: s.w, dh: s.h, x: x, y: y, z: wz, rotY: rotY,
-          plate: { x: S * 3.945, y: 1.5, z: cur - s.w - 0.30, rotY: rotY }, ped: null,
-          view: null };
-        if (s.kind === "pedestal") {
-          p.ped = { x: S * (CORR / 2 - 0.62), z: wz };
-          pedColliders.push(p.ped);
+    var chunksL = chunkByRun(L, 24), chunksR = chunkByRun(R, 24);
+    var nHalls = Math.max(chunksL.length, chunksR.length);
+    var eraFirstZ = null, eraLastZ = null;
+    for (var ci = 0; ci < nHalls; ci++) {
+      var lastHall = ci === nHalls - 1;
+      var hall = null, annexPlan = null;
+      for (var MD = 11; MD <= 64 && !hall; MD += 1) {
+        var MW = 10 + ((ei + ci) % 3);
+        var hx0 = -MW / 2, hx1 = MW / 2, hzS = zCursor, hzN = zCursor - MD;
+        annexPlan = null;
+        var blockedW = [], blockedE = [];
+        if (lastHall && E.length) {
+          var S = (ei % 2 === 0) ? 1 : -1;
+          var AW = 7, plan = null;
+          for (var AWtry = 7; AWtry <= 10 && !plan; AWtry += 1) {
+            for (var AD = 7; AD <= Math.min(16, MD - 1); AD += 1) {
+              var azN = hzN, azS = hzN + AD;
+              var ax0 = S > 0 ? hx1 : hx0 - AWtry, ax1 = S > 0 ? hx1 + AWtry : hx0;
+              var aWalls = [
+                { len: AD, blocked: [] },
+                { len: AWtry, blocked: [] },
+                { len: AWtry, blocked: [] }
+              ];
+              var recs = runSlots(E, aWalls, 1.3, 1.0);
+              if (recs) { plan = { S: S, AW: AWtry, AD: AD, ax0: ax0, ax1: ax1, azN: azN, azS: azS, recs: recs }; break; }
+            }
+          }
+          if (!plan) continue; /* a deeper hall may fit the annex */
+          annexPlan = plan;
+          /* the two doorways block the hall's shared side wall */
+          var doorAlong = [hzS - (plan.azN + 1.7), hzS - (plan.azS - 1.7)];
+          var blocks = doorAlong.map(function (a) { return [a - 1.3 - 0.35, a + 1.3 + 0.35]; });
+          if (S < 0) blockedW = blocks; else blockedE = blocks;
         }
-        var dist = Math.max(1.5, Math.min(4.4, s.w * 0.8 + 1.1));
-        p.view = { x: S < 0 ? -(3.92 - dist) : (3.92 - dist), z: wz, yaw: S < 0 ? Math.PI / 2 : -Math.PI / 2 };
-        made.push(p);
-        farEdge = cur - s.w; /* deepest panel edge of this run */
-        cur -= slotW + 0.65;
-      });
-      return { made: made, endZ: cur + 0.65, farEdge: farEdge };
+        var wallsW = [{ len: MD, blocked: blockedW }];
+        var wallsE = [{ len: MD, blocked: blockedE }];
+        var recsW = runSlots(chunksL[ci] || [], wallsW, 1.6, 1.2);
+        var recsE = runSlots(chunksR[ci] || [], wallsE, 1.6, 1.2);
+        if (!recsW || !recsE) continue;
+        hall = { id: "hall-" + era + "-" + ci, era: era, kind: "hall",
+          x0: hx0, x1: hx1, zN: hzN, zS: hzS,
+          hub: { x: 0, z: (hzN + hzS) / 2 }, eraFirst: ci === 0 };
+        var prevIdx = prevHallIdx();
+        var hallIdx = rooms.length;
+        rooms.push(hall);
+        if (ci === 0) doors.push({ a: prevIdx, b: hallIdx, axis: "z", at: hzS, c: 0, w: 3.4 });
+        else doors.push({ a: prevIdx, b: hallIdx, axis: "z", at: hzS, c: 0, w: 3.2 });
+        var gW = { len: MD, px: hx0, pz: hzS, dx: 0, dz: -1, nx: 1, nz: 0 };
+        var gE = { len: MD, px: hx1, pz: hzS, dx: 0, dz: -1, nx: -1, nz: 0 };
+        recsW.forEach(function (rec) { emit(rec, gW, hall, "L"); });
+        recsE.forEach(function (rec) { emit(rec, gE, hall, "R"); });
+        if (annexPlan) {
+          var an = { id: "annex-" + era, era: era, kind: "annex",
+            x0: annexPlan.ax0, x1: annexPlan.ax1, zN: annexPlan.azN, zS: annexPlan.azS,
+            hub: { x: (annexPlan.ax0 + annexPlan.ax1) / 2, z: (annexPlan.azN + annexPlan.azS) / 2 },
+            eraFirst: false, side: annexPlan.S };
+          var anIdx = rooms.length;
+          rooms.push(an);
+          var sharedX = annexPlan.S > 0 ? hx1 : hx0;
+          doors.push({ a: hallIdx, b: anIdx, axis: "x", at: sharedX, c: annexPlan.azN + 1.7, w: 2.6 });
+          doors.push({ a: hallIdx, b: anIdx, axis: "x", at: sharedX, c: annexPlan.azS - 1.7, w: 2.6 });
+          var aS = annexPlan.S;
+          var aGeos = [
+            aS > 0 ? { len: annexPlan.AD, px: annexPlan.ax1, pz: annexPlan.azS, dx: 0, dz: -1, nx: -1, nz: 0 }
+                   : { len: annexPlan.AD, px: annexPlan.ax0, pz: annexPlan.azS, dx: 0, dz: -1, nx: 1, nz: 0 },
+            aS > 0 ? { len: annexPlan.AW, px: annexPlan.ax1, pz: annexPlan.azN, dx: -1, dz: 0, nx: 0, nz: 1 }
+                   : { len: annexPlan.AW, px: annexPlan.ax0, pz: annexPlan.azN, dx: 1, dz: 0, nx: 0, nz: 1 },
+            aS > 0 ? { len: annexPlan.AW, px: annexPlan.ax1, pz: annexPlan.azS, dx: -1, dz: 0, nx: 0, nz: -1 }
+                   : { len: annexPlan.AW, px: annexPlan.ax0, pz: annexPlan.azS, dx: 1, dz: 0, nx: 0, nz: -1 }
+          ];
+          annexPlan.recs.forEach(function (rec) { emit(rec, aGeos[rec.wall], an, "E"); });
+        }
+        if (eraFirstZ === null) eraFirstZ = hzS;
+        eraLastZ = hzN;
+        zCursor = hzN;
+      }
+      if (!hall) { /* cannot happen with the data on hand; fail loud in the console, never silently */
+        if (window.console && console.warn) console.warn("ART museum: no hall fits era chunk", era, ci);
+      }
     }
-    var runL = runSide(L, -1), runR = runSide(R, 1);
-    var contentEnd = Math.min(runL.endZ, runR.endZ);
-    var segLen = Math.max(12, (z0 - contentEnd) + 1.1);
-    var z1 = z0 - segLen;
-    /* --- end wall of this era: other regions ---
-       The end wall is packed, not slotted. Shelf 1 (panel bottoms
-       at 1.16, tops at most 3.02) sits in a left and a right
-       segment beside the doorway; shelf 2 (bottoms at 3.10, tops
-       at most 4.31) runs the full width above the door.
-       Pedestal-kind works are placed first, widest reservation
-       first: the panel hangs in shelf 1 and the pedestal (or 3D
-       model) stands on the floor in front of it, so each floor
-       work reserves an interval as wide as the wider of its panel
-       frame and its model footprint. Reservations never overlap,
-       which keeps panels, nameplates, pedestals and models
-       mutually clear (the old fixed slots overlapped neighbours:
-       wide panels shared x ranges, and the side-wall slots landed
-       on top of the side runs). A floor work that fits neither
-       segment takes a side-wall slot at the deep end of a side
-       wall, and the segment is lengthened so that slot clears
-       the side run's last panel. Wall-kind works fill the shelf-1
-       space that remains, in year order, then shelf 2; a piece
-       too tall for shelf 2 is scaled just enough to fit under
-       the ceiling — the only shrink, since no spacing can solve
-       the wall's height. */
-    var endMade = [];
-    (function placeEnd() {
-      var WALLX = 3.96, DOORX = 1.44, GAP = 0.14;
-      var segL = { x0: -WALLX, x1: -DOORX, cur: -WALLX };
-      var segR = { x0: DOORX, x1: WALLX, cur: DOORX };
-      var shelf2 = { x0: -WALLX, x1: WALLX, cur: -WALLX };
-      var floors = [], walls = [];
-      E.forEach(function (w) {
-        var s = dispSize(w);
-        (s.kind === "pedestal" ? floors : walls).push({ w: w, s: s });
-      });
-      function modelAcross(w) {
-        var spec = (window.ART_MODELS || {})[w.key];
-        if (!spec || spec.mode === "pedestal") return 0;
-        var yr = (spec.yaw || 0) * Math.PI / 180;
-        return spec.w * Math.abs(Math.cos(yr)) + spec.d * Math.abs(Math.sin(yr));
-      }
-      function reserveOf(it) {
-        var spec = (window.ART_MODELS || {})[it.w.key];
-        var across = modelAcross(it.w);
-        if (spec && spec.mode === "plinth") across += 0.36; /* the plinth is wider than the model */
-        return Math.max(it.s.w + 0.13, across);
-      }
-      /* Nameplates on the end wall: below the panel by default.
-         A plate that would sit in the doorway opening shifts
-         beside the door; if that spot is taken by another plate,
-         the plate pins onto the frame's lower rail instead.
-         Every chosen plate rect is registered so plates on the
-         same wall can never overlap each other. */
-      var endPlates = [];
-      function plateRectAt(x, y) { return { u0: x - 0.23, u1: x + 0.23, v0: y - 0.0725, v1: y + 0.0725 }; }
-      function plateHitsDoor(r) { return r.u0 < 1.345 && r.u1 > -1.345 && r.v0 < 3.03; }
-      function plateClash(r) {
-        return endPlates.some(function (q) {
-          return r.u0 < q.u1 + 0.02 && r.u1 > q.u0 - 0.02 && r.v0 < q.v1 + 0.02 && r.v1 > q.v0 - 0.02;
-        });
-      }
-      function choosePlate(cx, bottom) {
-        var yB = bottom - 0.19;
-        var cands = [{ x: cx, y: yB }];
-        if (cx <= 0) { cands.push({ x: -1.62, y: yB }); cands.push({ x: 1.62, y: yB }); }
-        else { cands.push({ x: 1.62, y: yB }); cands.push({ x: -1.62, y: yB }); }
-        cands.push({ x: cx, y: bottom + 0.10, inFrame: true });
-        for (var i = 0; i < cands.length; i++) {
-          var c = cands[i], r = plateRectAt(c.x, c.y);
-          if (Math.abs(c.x) + 0.23 > 3.96) continue;
-          if (!c.inFrame && plateHitsDoor(r)) continue;
-          if (plateClash(r)) continue;
-          endPlates.push(r);
-          return { x: c.x, y: c.y, rect: r };
-        }
-        var last = cands[cands.length - 1], lr = plateRectAt(last.x, last.y);
-        endPlates.push(lr);
-        return { x: last.x, y: last.y, rect: lr };
-      }
-      /* 1) assign floor works to segments, widest reservation
-         first; each takes the segment it fits with the least
-         room to spare. Assignments first, placements after —
-         the overflow step below may still move z1. */
-      floors.sort(function (a, b) { return reserveOf(b) - reserveOf(a) || a.w.year - b.w.year; });
-      var frontList = [], overflow = [];
-      floors.forEach(function (it) {
-        var res = reserveOf(it), seg = null;
-        [segL, segR].forEach(function (sg) {
-          var need = res + (sg.cur > sg.x0 ? GAP : 0);
-          if (sg.cur + need > sg.x1) return;
-          if (!seg || (sg.x1 - sg.cur - need) < (seg.x1 - seg.cur - (res + (seg.cur > seg.x0 ? GAP : 0)))) seg = sg;
-        });
-        if (!seg) { overflow.push(it); return; }
-        if (seg.cur > seg.x0) seg.cur += GAP;
-        var cx = seg.cur + res / 2;
-        seg.cur += res;
-        frontList.push({ it: it, cx: cx });
-      });
-      /* 2) overflow floor works take side-wall slots at the deep
-         end of a side wall; lengthen the segment so each slot's
-         panel clears the side run's deepest panel by 0.15 */
-      var slotSides = [-1, 1];
-      var slotList = overflow.map(function (it, oi) {
-        var S = slotSides[Math.min(oi, slotSides.length - 1)];
-        var run = S < 0 ? runL : runR;
-        if (run.farEdge !== null && run.farEdge !== undefined) {
-          /* the slot panel's near edge must clear the run's
-             deepest nameplate (plates reach 0.53 past the last
-             panel) by 0.15; the slot also keeps 2.6 from the end
-             wall so its pedestal clears the end wall's models */
-          var zNeed = run.farEdge - 0.53 - 0.15 - 2.6 - it.s.w / 2;
-          if (zNeed < z1) z1 = zNeed;
-        }
-        return { it: it, S: S };
-      });
-      /* 3) create the placements with the final z1 */
-      frontList.forEach(function (rec) {
-        var it = rec.it, s = it.s, cx = rec.cx;
-        var p = { w: it.w, era: era, side: "E", kind: "pedestal", src: s.src, dw: s.w, dh: s.h,
-          x: cx, y: 1.16 + s.h / 2, z: z1 + 0.09, rotY: 0,
-          plate: { x: cx, y: 1.16 - 0.22, z: z1 + 0.1, rotY: 0 },
-          ped: { x: cx, z: z1 + 0.62 },
-          view: { x: cx, z: z1 + 2.6, yaw: 0 } };
-        pedColliders.push(p.ped);
-        endMade.push(p);
-      });
-      slotList.forEach(function (rec) {
-        var it = rec.it, s = it.s, S = rec.S;
-        var p = { w: it.w, era: era, side: "E", kind: "pedestal", src: s.src, dw: s.w, dh: s.h,
-          x: S * 3.92, y: 1.14 + s.h / 2, z: z1 + 2.6, rotY: S < 0 ? Math.PI / 2 : -Math.PI / 2,
-          plate: { x: S * 3.945, y: 1.5, z: z1 + 2.6 - s.w / 2 - 0.3, rotY: S < 0 ? Math.PI / 2 : -Math.PI / 2 },
-          ped: { x: S * 3.35, z: z1 + 2.6 },
-          view: { x: S < 0 ? -(3.92 - 2.3) : (3.92 - 2.3), z: z1 + 2.6, yaw: S < 0 ? Math.PI / 2 : -Math.PI / 2 } };
-        pedColliders.push(p.ped);
-        endMade.push(p);
-      });
-      /* wall works: shelf 1 segments in year order, then shelf 2 */
-      function placeWall(it, seg, bottom, hMax) {
-        var s = it.s, wUse = s.w, hUse = s.h;
-        if (hUse > hMax) { var f = hMax / hUse; wUse *= f; hUse *= f; }
-        if (seg.cur > seg.x0) seg.cur += GAP;
-        var cx = seg.cur + 0.065 + wUse / 2; /* 0.065: the frame's half-margin */
-        seg.cur += wUse + 0.13;
-        var pl = choosePlate(cx, bottom);
-        var pp = { w: it.w, era: era, side: "E", kind: "wall", src: s.src, dw: wUse, dh: hUse,
-          x: cx, y: bottom + hUse / 2, z: z1 + 0.09, rotY: 0,
-          plate: { x: pl.x, y: pl.y, z: z1 + 0.1, rotY: 0 }, ped: null,
-          view: { x: cx, z: z1 + Math.max(1.8, Math.min(4.4, wUse * 0.8 + 1.2)), yaw: 0 } };
-        pp.plateRect = pl.rect;
-        endMade.push(pp);
-        return pp;
-      }
-      var shelf2Items = [];
-      walls.forEach(function (it) {
-        var s = it.s, fw = s.w + 0.13, done = false;
-        [segL, segR].forEach(function (sg) {
-          if (done) return;
-          var need = fw + (sg.cur > sg.x0 ? GAP : 0);
-          if (s.h <= 1.86 && sg.cur + need <= sg.x1) { placeWall(it, sg, 1.16, 1.86); done = true; }
-        });
-        if (!done) shelf2Items.push(it);
-      });
-      shelf2Items.forEach(function (it) { placeWall(it, shelf2, 3.10, 1.21); });
-      /* a lone shelf-2 piece hangs centred over the door */
-      var s2 = endMade.filter(function (p) { return p.kind === "wall" && p.y > 3.0; });
-      if (s2.length === 1) {
-        var only = s2[0];
-        only.x = 0;
-        var oi = endPlates.indexOf(only.plateRect);
-        if (oi >= 0) endPlates.splice(oi, 1);
-        var repl = choosePlate(0, 3.10);
-        only.plate.x = repl.x; only.plate.y = repl.y; only.plateRect = repl.rect;
-        only.view.x = 0;
-      }
-    })();
-    runL.made.concat(runR.made).concat(endMade).forEach(function (p) { placements.push(p); });
-    segments.push({ era: era, z0: z0, z1: z1, count: items.length });
-    zCursor = z1;
+    segments.push({ era: era, z0: eraFirstZ || 0, z1: eraLastZ || 0, count: items.length });
   });
+  function prevHallIdx() {
+    for (var i = rooms.length - 1; i >= 0; i--) if (rooms[i].kind === "hall") return i;
+    return 0;
+  }
+  rooms.forEach(function (r) {
+    PLANB.x0 = Math.min(PLANB.x0, r.x0); PLANB.x1 = Math.max(PLANB.x1, r.x1);
+    PLANB.zN = Math.min(PLANB.zN, r.zN); PLANB.zS = Math.max(PLANB.zS, r.zS);
+  });
+  PLANB.x0 -= 1.2; PLANB.x1 += 1.2; PLANB.zN -= 1.2; PLANB.zS += 1.2;
+  placements.forEach(sanitizeView);
 })();
-var CORR_END = segments.length ? segments[segments.length - 1].z1 : -40;
+var CORR_END = PLANB.zN;
+
+/* ---------------- walkable union + navigation ----------------
+   The visitor's point may only ever be inside the union of the
+   room rectangles (shrunk by the body radius) and the doorway
+   prisms. Movement, glides and focus targets are all resolved
+   against this union, so the camera can never enter a wall, a
+   pedestal or a model — the broken "inside the wall" view of
+   the owner's screenshot is structurally impossible. */
+var PRAD = 0.45;
+var walkRects = [];
+rooms.forEach(function (r) {
+  walkRects.push({ x0: r.x0 + PRAD, x1: r.x1 - PRAD, z0: r.zN + PRAD, z1: r.zS - PRAD });
+});
+doors.forEach(function (d) {
+  if (d.axis === "z") walkRects.push({ x0: d.c - d.w / 2 + PRAD, x1: d.c + d.w / 2 - PRAD, z0: d.at - PRAD - 0.12, z1: d.at + PRAD + 0.12 });
+  else walkRects.push({ x0: d.at - PRAD - 0.12, x1: d.at + PRAD + 0.12, z0: d.c - d.w / 2 + PRAD, z1: d.c + d.w / 2 - PRAD });
+});
+function insideWalk(x, z) {
+  for (var i = 0; i < walkRects.length; i++) {
+    var r = walkRects[i];
+    if (x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) return true;
+  }
+  return false;
+}
+function roomIndexAt(x, z) {
+  for (var i = rooms.length - 1; i >= 0; i--) {
+    var r = rooms[i];
+    if (x >= r.x0 && x <= r.x1 && z >= r.zN && z <= r.zS) return i;
+  }
+  return -1;
+}
+function roomAt(x, z) {
+  var i = roomIndexAt(x, z);
+  if (i >= 0) return rooms[i];
+  var best = null, bd = Infinity;
+  rooms.forEach(function (r) {
+    var dx = Math.max(r.x0 - x, 0, x - r.x1), dz = Math.max(r.zN - z, 0, z - r.zS);
+    var d = dx * dx + dz * dz;
+    if (d < bd) { bd = d; best = r; }
+  });
+  return best;
+}
+function doorBetween(a, b) {
+  for (var i = 0; i < doors.length; i++) {
+    var d = doors[i];
+    if ((d.a === a && d.b === b) || (d.a === b && d.b === a)) return d;
+  }
+  return null;
+}
+function routeRooms(fromIdx, toIdx) {
+  if (fromIdx === toIdx) return [fromIdx];
+  var prev = {}, seen = { }, queue = [fromIdx];
+  seen[fromIdx] = true;
+  while (queue.length) {
+    var cur = queue.shift();
+    for (var i = 0; i < doors.length; i++) {
+      var d = doors[i], nx = d.a === cur ? d.b : (d.b === cur ? d.a : -1);
+      if (nx < 0 || seen[nx]) continue;
+      seen[nx] = true; prev[nx] = cur;
+      if (nx === toIdx) {
+        var path = [toIdx];
+        var p = toIdx;
+        while (p !== fromIdx) { p = prev[p]; path.unshift(p); }
+        return path;
+      }
+      queue.push(nx);
+    }
+  }
+  return null;
+}
+/* Waypoints from the visitor's position to a target point in
+   another (or the same) room: door entry/exit points just
+   inside each room plus intermediate room hubs, so a glide
+   follows the real circulation and never cuts through walls. */
+function routeLegs(tx, tz, targetRoom) {
+  var fromIdx = roomIndexAt(M.x, M.z);
+  if (fromIdx < 0) fromIdx = rooms.indexOf(roomAt(M.x, M.z));
+  var toIdx = rooms.indexOf(targetRoom);
+  var legs = [];
+  if (fromIdx === toIdx || toIdx < 0) { legs.push({ x: tx, z: tz }); return legs; }
+  var path = routeRooms(fromIdx, toIdx);
+  if (!path) { legs.push({ x: tx, z: tz }); return legs; }
+  for (var i = 1; i < path.length; i++) {
+    var d = doorBetween(path[i - 1], path[i]);
+    var c = d.axis === "z" ? { x: d.c, z: d.at } : { x: d.at, z: d.c };
+    function inward(r) {
+      if (d.axis === "z") return { x: 0, z: ((r.zN + r.zS) / 2 - c.z) > 0 ? 1 : -1 };
+      return { x: ((r.x0 + r.x1) / 2 - c.x) > 0 ? 1 : -1, z: 0 };
+    }
+    var nf = inward(rooms[path[i - 1]]), nt = inward(rooms[path[i]]);
+    legs.push({ x: c.x + nf.x * 1.35, z: c.z + nf.z * 1.35 });
+    legs.push({ x: c.x + nt.x * 1.35, z: c.z + nt.z * 1.35 });
+    if (i < path.length - 1) legs.push({ x: rooms[path[i]].hub.x, z: rooms[path[i]].hub.z });
+  }
+  legs.push({ x: tx, z: tz });
+  return legs;
+}
 
 /* ---------------- DOM ---------------- */
 function el(tag, cls, text) {
@@ -342,9 +461,7 @@ var css = [
 ".am-wrap{position:fixed;inset:0;z-index:900;background:#14100d;color:#f3efe3;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif}",
 ".am-wrap[hidden]{display:none}",
 ".am-wrap{box-sizing:border-box;height:100svh;height:100dvh;touch-action:none;overscroll-behavior:none}",
-".am-wrap:fullscreen{padding-top:calc(64px + env(safe-area-inset-top,0px))}",
-".am-wrap:-webkit-full-screen{padding-top:calc(64px + env(safe-area-inset-top,0px))}",
-".am-wrap.am-fs-fake{position:fixed;inset:0;z-index:9900;width:100dvw;height:100dvh;padding-top:calc(64px + env(safe-area-inset-top,0px));background:#14100d}",
+".am-wrap.am-fs-fake{position:fixed;inset:0;z-index:1000100;width:var(--am-vvw,100dvw);height:var(--am-vvh,100dvh);background:#14100d}",
 "html.am-fs-lock,html.am-fs-lock body{overflow:hidden!important}",
 ".am-top{display:flex;align-items:center;gap:10px;padding:10px 12px 8px;flex:0 0 auto}",
 ".am-brand{font-family:Georgia,'Hiragino Mincho ProN',serif;font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}",
@@ -369,7 +486,7 @@ var css = [
 ".am-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(243,239,227,.85);box-shadow:0 2px 10px rgba(0,0,0,.45)}",
 ".am-panel{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,8,6,.55)}",
 ".am-panel[hidden]{display:none}",
-".am-card{background:#f4eddc;color:#1d1a16;border:1px solid #c19a3d;border-radius:10px;max-width:600px;width:100%;max-height:88%;overflow-y:auto;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}",
+".am-card{background:#f4eddc;color:#1d1a16;border:1px solid #c19a3d;border-radius:10px;max-width:600px;width:100%;max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}",
 ".am-card h2{font-family:Georgia,'Hiragino Mincho ProN',serif;margin:0 0 2px;font-size:24px;letter-spacing:.05em}",
 ".am-card h3{font-family:Georgia,'Hiragino Mincho ProN',serif;margin:18px 0 6px;font-size:15px;color:#a37f27;letter-spacing:.06em}",
 ".am-card p{margin:0;font-size:14px;line-height:1.8}",
@@ -391,11 +508,21 @@ var css = [
 ".am-maphead{display:flex;align-items:center;gap:10px;padding:12px 12px 6px}",
 ".am-maphead b{flex:1;font-family:Georgia,'Hiragino Mincho ProN',serif;font-size:16px;letter-spacing:.08em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
 ".am-maphint{padding:0 14px 6px;font-size:12px;color:#b9ae97;letter-spacing:.04em}",
-".am-mapbody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;text-align:center;padding:6px 0 14px;-webkit-overflow-scrolling:touch}",
-".am-mapbody svg{width:min(58vw,240px);height:auto}",
+".am-mapbody{flex:1;min-height:0;overflow:hidden;position:relative;touch-action:none}",
+".am-mapbody svg{display:block}",
 ".am-mapfoot{display:flex;align-items:center;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(193,154,61,.35)}",
 ".am-mapinfo{flex:1;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-"@media (pointer: coarse){.am-hint{top:calc(190px + env(safe-area-inset-top,0px))}}"
+"@media (pointer: coarse){.am-hint{top:calc(190px + env(safe-area-inset-top,0px))}}",
+".am-acts{position:absolute;z-index:60;right:20px;bottom:calc(176px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:12px;align-items:center;pointer-events:none}",
+".am-acts.on{display:flex}",
+".am-actbtn{appearance:none;pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);color:#f3efe3;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;padding:0}",
+".am-actbtn svg{width:27px;height:27px;display:block}",
+".am-actbtn.jump{width:74px;height:74px}",
+".am-actbtn.jump svg{width:33px;height:33px}",
+".am-actbtn.on{background:rgba(243,239,227,.88);color:#14100d}",
+".am-actbtn:active{background:rgba(243,239,227,.88);color:#14100d}",
+".am-actbtn:focus-visible{outline:2px solid #c19a3d;outline-offset:3px}",
+"@media (orientation: landscape){.am-acts{flex-direction:row;align-items:flex-end;bottom:calc(20px + env(safe-area-inset-bottom,0px))}}",
 ].join("\n");
 var styleEl = document.createElement("style");
 styleEl.id = "am-css";
@@ -403,6 +530,8 @@ styleEl.textContent = css;
 document.head.appendChild(styleEl);
 
 var SVG_FS_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M20 9V5a1 1 0 0 0-1-1h-4"/><path d="M4 15v4a1 1 0 0 0 1 1h4"/><path d="M20 15v4a1 1 0 0 1-1 1h-4"/></svg>';
+var SVG_DASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h7"/><path d="M2.5 12h10"/><path d="M4 7h7"/><path d="M13.5 5.5 18 12l-4.5 6.5"/></svg>';
+var SVG_JUMP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V7"/><path d="m6.5 12 5.5-5.5L17.5 12"/></svg>';
 var SVG_FS_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v4a1 1 0 0 1-1 1H4"/><path d="M15 4v4a1 1 0 0 0 1 1h4"/><path d="M9 20v-4a1 1 0 0 0-1-1H4"/><path d="M15 20v-4a1 1 0 0 1 1-1h4"/></svg>';
 
 var overlay = el("section", "am-wrap");
@@ -439,6 +568,20 @@ var joy = el("div", "am-joy");
 var knob = el("div", "am-knob");
 joy.appendChild(knob);
 view.appendChild(joy);
+  /* dash (hold) + jump buttons — the PHOTOS grammar: a
+     vertical stack at the right edge, shown on coarse
+     pointers only; dash is its own speed tier above the
+     stick's full-tilt brisk pace */
+  var acts = el("div", "am-acts");
+  var dashBtn = el("button", "am-actbtn");
+  dashBtn.type = "button";
+  dashBtn.innerHTML = SVG_DASH;
+  var jumpBtn = el("button", "am-actbtn jump");
+  jumpBtn.type = "button";
+  jumpBtn.innerHTML = SVG_JUMP;
+  acts.appendChild(dashBtn);
+  acts.appendChild(jumpBtn);
+  view.appendChild(acts);
 var panel = el("div", "am-panel");
 var card = el("div", "am-card");
 var cardTitle = el("h2");
@@ -499,6 +642,7 @@ var M = {
   x: 0, z: LOBBY - 1.5, yaw: 0, vx: 0, vz: 0,
   focus: null, glide: null, keys: {},
   joyOn: false, joyX: 0, joyY: 0, fs: false,
+  dashBtn: false, dashTier: 3.4, yOff: 0, vy: 0, peakY: 0, _actsOn: null,
   lang: curLang(), texTick: 0, frames: 0, fps: 0, fpsT: 0, hinted: false,
   orb: null, seen: {}, glideLock: false, pathGlide: null, lift: 0,
   lastTap: { t: 0, x: 0, y: 0 }, mapOpen: false, mapSel: null, mapsBuilt: false
@@ -507,16 +651,38 @@ window.__ART_MUSEUM__ = {
   version: "1.1", open: false, placements: placements.map(function (p) {
     return { key: p.w.key, era: p.era, side: p.side, kind: p.kind, src: p.src,
       dw: +p.dw.toFixed(2), dh: +p.dh.toFixed(2), x: +p.x.toFixed(2), y: +p.y.toFixed(2), z: +p.z.toFixed(2),
+      nx: p.nx, nz: p.nz, room: p.room ? p.room.id : null,
       ped: p.ped ? { x: +p.ped.x.toFixed(2), z: +p.ped.z.toFixed(2) } : null,
       plate: { x: +p.plate.x.toFixed(2), y: +p.plate.y.toFixed(2), z: +p.plate.z.toFixed(2) },
-      view: { x: +p.view.x.toFixed(2), z: +p.view.z.toFixed(2), yaw: +p.view.yaw.toFixed(2) } };
+      view: { x: +p.view.x.toFixed(2), z: +p.view.z.toFixed(2), yaw: +p.view.yaw.toFixed(2) },
+      modelPos: p.modelPos ? { x: +p.modelPos.x.toFixed(2), y: +p.modelPos.y.toFixed(2), z: +p.modelPos.z.toFixed(2) } : null,
+      model: p.model ? { mode: p.model.mode } : null };
   }),
+  rooms: rooms.map(function (r) {
+    return { id: r.id, era: r.era, kind: r.kind, x0: r.x0, x1: r.x1, zN: r.zN, zS: r.zS };
+  }),
+  doors: doors.map(function (d) {
+    return { axis: d.axis, at: d.at, c: d.c, w: d.w };
+  }),
+  dumpPlacements: function () {
+    return placements.map(function (p) {
+      return { key: p.w.key, era: p.era, side: p.side, kind: p.kind, src: p.src,
+        dw: +p.dw.toFixed(2), dh: +p.dh.toFixed(2), x: +p.x.toFixed(2), y: +p.y.toFixed(2), z: +p.z.toFixed(2),
+        nx: p.nx, nz: p.nz, room: p.room ? p.room.id : null,
+        ped: p.ped ? { x: +p.ped.x.toFixed(2), z: +p.ped.z.toFixed(2) } : null,
+        plate: { x: +p.plate.x.toFixed(2), y: +p.plate.y.toFixed(2), z: +p.plate.z.toFixed(2) },
+        view: { x: +p.view.x.toFixed(2), z: +p.view.z.toFixed(2), yaw: +p.view.yaw.toFixed(2) },
+        modelPos: p.modelPos ? { x: +p.modelPos.x.toFixed(2), y: +p.modelPos.y.toFixed(2), z: +p.modelPos.z.toFixed(2) } : null,
+        model: p.model ? { mode: p.model.mode } : null };
+    });
+  },
   state: function () {
     return { mode: M.orb ? "orbit" : (M.glide ? "glide" : "walk"),
       focusKey: M.focus ? M.focus.w.key : null,
       seen: Object.keys(M.seen).length,
       mapOpen: !!M.mapOpen, detailOpen: detailIsOpen(),
       cam: camera ? { x: +camera.position.x.toFixed(2), y: +camera.position.y.toFixed(2), z: +camera.position.z.toFixed(2) } : null,
+      speed: +Math.hypot(M.vx, M.vz).toFixed(2), yOff: +M.yOff.toFixed(3), dashTier: M.dashTier,
       pos: { x: +M.x.toFixed(2), z: +M.z.toFixed(2), yaw: +M.yaw.toFixed(3) } };
   },
   segments: segments.map(function (s) { return { era: s.era, z0: +s.z0.toFixed(1), z1: +s.z1.toFixed(1), count: s.count }; }),
@@ -539,6 +705,8 @@ function applyTexts() {
   brandSub.textContent = tt(T.musTitle);
   guideBtn.textContent = tt(T.guide);
   closeBtn.setAttribute("aria-label", tt(T.close));
+  dashBtn.setAttribute("aria-label", tt(T.dash));
+  jumpBtn.setAttribute("aria-label", tt(T.jump));
   fsBtn.setAttribute("aria-label", tt(M.fs ? T.fullExit : T.full));
   hint.textContent = tt(T.hintShort);
   cardTitle.textContent = tt(T.musTitle);
@@ -583,11 +751,21 @@ function buildDirs() {
   });
 }
 function segAt(z) {
-  for (var i = 0; i < segments.length; i++) if (z <= segments[i].z0 + 0.001 && z >= segments[i].z1 - 0.001) return segments[i];
+  var r = roomAt(M.x, z);
+  if (r && r.era) {
+    for (var i = 0; i < segments.length; i++) if (segments[i].era === r.era) return segments[i];
+  }
+  for (var j = 0; j < segments.length; j++) if (z <= segments[j].z0 + 0.001 && z >= segments[j].z1 - 0.001) return segments[j];
   if (z > 0) return segments[0];
   return segments[segments.length - 1];
 }
 function refreshHud() {
+  var rmNow = roomAt(M.x, M.z);
+  if (rmNow && rmNow.kind === "lobby") {
+    eraName.textContent = tt(T.musTitle);
+    eraCount.textContent = DATA.length + " " + tt(T.worksWord);
+    return;
+  }
   var s = segAt(M.z);
   if (!s) return;
   eraName.textContent = tt(eraDef(s.era)[4]);
@@ -722,72 +900,161 @@ function buildScene() {
     plane(len, 0.16, matCeil, -CORR / 2 + 0.012, WALLH - 0.08, zm, 0, Math.PI / 2);
     plane(len, 0.16, matCeil, CORR / 2 - 0.012, WALLH - 0.08, zm, 0, -Math.PI / 2);
   }
-  stretch(LOBBY, 0, false);
-  segments.forEach(function (s, si) {
-    stretch(s.z0, s.z1, true);
-    var last = si === segments.length - 1;
-    if (last) {
-      box(CORR, WALLH, 0.18, matWall, 0, WALLH / 2, s.z1);
-      var exitRec = makeCanvasTex(1024, 256, function (ctx, W, H) {
-        ctx.fillStyle = "#1d1a16"; ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = "#c19a3d"; ctx.lineWidth = 6; ctx.strokeRect(10, 10, W - 20, H - 20);
-        ctx.fillStyle = "#efe7d3"; ctx.textAlign = "center";
-        ctx.font = "700 92px Georgia, 'Hiragino Mincho ProN', serif";
-        ctx.fillText(tt(T.exitWord), W / 2, 118);
-        ctx.font = "40px -apple-system, 'Hiragino Sans', sans-serif";
-        ctx.fillStyle = "#b9ae97";
-        ctx.fillText(tt(T.exitLine), W / 2, 196);
-        ctx.textAlign = "left";
-      });
-      var exitMesh = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: exitRec.tex }));
-      exitMesh.scale.set(2.9, 0.72, 1); exitMesh.position.set(0, 2.95, s.z1 + 0.12);
-      scene.add(exitMesh);
-    } else {
-      box(2.7, WALLH, 0.18, matWall, -2.65, WALLH / 2, s.z1);
-      box(2.7, WALLH, 0.18, matWall, 2.65, WALLH / 2, s.z1);
-      box(CORR, 1.4, 0.18, matWall, 0, 3.7, s.z1);
-      box(0.07, 3.0, 0.26, matGilt, -1.315, 1.5, s.z1);
-      box(0.07, 3.0, 0.26, matGilt, 1.315, 1.5, s.z1);
-      box(2.7, 0.07, 0.26, matGilt, 0, 3.03, s.z1);
+  /* floors, ceilings, runners — one per room */
+  rooms.forEach(function (r) {
+    var w = r.x1 - r.x0, d = r.zS - r.zN, cx = (r.x0 + r.x1) / 2, cz = (r.zN + r.zS) / 2;
+    plane(w, d, matFloor, cx, 0, cz, -Math.PI / 2, 0);
+    plane(w, d, matCeil, cx, WALLH, cz, Math.PI / 2, 0);
+    if (r.kind === "annex") plane(2.2, d - 1.4, matRunner, cx, 0.012, cz, -Math.PI / 2, 0);
+    else plane(3.4, d, matRunner, cx, 0.012, cz, -Math.PI / 2, 0);
+  });
+  /* walls: every room side is built from solid segments with
+     the doorways of the door list cut out. A plane shared by
+     two rooms is built once (by the lower-index room) but each
+     room still gets its own wainscot / cornice face. */
+  function sideOpenings(ri, side) {
+    var r = rooms[ri], out = [];
+    doors.forEach(function (d) {
+      if (d.a !== ri && d.b !== ri) return;
+      if (side === "N" && d.axis === "z" && d.at === r.zN) out.push(d);
+      else if (side === "S" && d.axis === "z" && d.at === r.zS) out.push(d);
+      else if (side === "W" && d.axis === "x" && d.at === r.x0) out.push(d);
+      else if (side === "E" && d.axis === "x" && d.at === r.x1) out.push(d);
+    });
+    return out;
+  }
+  function neighborIdx(ri, side) {
+    var r = rooms[ri];
+    for (var i = 0; i < rooms.length; i++) {
+      if (i === ri) continue;
+      var q = rooms[i];
+      if (side === "N" && q.zS === r.zN && q.x0 < r.x1 && q.x1 > r.x0) return i;
+      if (side === "S" && q.zN === r.zS && q.x0 < r.x1 && q.x1 > r.x0) return i;
+      if (side === "W" && q.x1 === r.x0 && q.zN < r.zS && q.zS > r.zN) return i;
+      if (side === "E" && q.x0 === r.x1 && q.zN < r.zS && q.zS > r.zN) return i;
     }
-    /* era sign hanging at the segment entrance */
-    var eraRec = makeCanvasTex(1024, 216, function (ctx, W, H) {
+    return -1;
+  }
+  function buildSide(ri, side) {
+    var r = rooms[ri];
+    var horiz = (side === "N" || side === "S");
+    var planeC = side === "N" ? r.zN : side === "S" ? r.zS : side === "W" ? r.x0 : r.x1;
+    var p0 = horiz ? r.x0 : r.zN, p1 = horiz ? r.x1 : r.zS;
+    var ops = sideOpenings(ri, side).map(function (d) { return { a: d.c - d.w / 2, b: d.c + d.w / 2, w: d.w }; })
+      .sort(function (a, b) { return a.a - b.a; });
+    var segs = [], cur = p0;
+    ops.forEach(function (o) {
+      if (o.a > cur) segs.push([cur, o.a]);
+      cur = Math.max(cur, o.b);
+    });
+    if (cur < p1) segs.push([cur, p1]);
+    var nb = neighborIdx(ri, side);
+    var buildBox = !(nb >= 0 && nb < ri);
+    var inward = side === "N" ? { x: 0, z: 1 } : side === "S" ? { x: 0, z: -1 } : side === "W" ? { x: 1, z: 0 } : { x: -1, z: 0 };
+    var ry = side === "N" ? 0 : side === "S" ? Math.PI : side === "W" ? Math.PI / 2 : -Math.PI / 2;
+    segs.forEach(function (sg) {
+      var len = sg[1] - sg[0]; if (len < 0.04) return;
+      var mid = (sg[0] + sg[1]) / 2;
+      var bx = horiz ? mid : planeC, bz = horiz ? planeC : mid;
+      if (buildBox) {
+        if (horiz) box(len, WALLH, 0.18, matWall, bx, WALLH / 2, bz);
+        else box(0.18, WALLH, len, matWall, bx, WALLH / 2, bz);
+      }
+      var wx = bx + inward.x * 0.103, wz = bz + inward.z * 0.103;
+      plane(len, 0.95, matWains, wx, 0.475, wz, 0, ry);
+      plane(len, 0.16, matCeil, wx, WALLH - 0.08, wz, 0, ry);
+    });
+    ops.forEach(function (o) {
+      var len = o.b - o.a, mid = (o.a + o.b) / 2;
+      var lx = horiz ? mid : planeC, lz = horiz ? planeC : mid;
+      if (buildBox) {
+        if (horiz) box(len, WALLH - 3.02, 0.18, matWall, lx, (WALLH + 3.02) / 2, lz);
+        else box(0.18, WALLH - 3.02, len, matWall, lx, (WALLH + 3.02) / 2, lz);
+      }
+      if (o.w >= 3.0) {
+        var g1 = o.a + 0.035, g2 = o.b - 0.035;
+        if (horiz) {
+          box(0.07, 3.02, 0.26, matGilt, g1, 1.51, lz);
+          box(0.07, 3.02, 0.26, matGilt, g2, 1.51, lz);
+          box(len, 0.07, 0.26, matGilt, lx, 3.05, lz);
+        } else {
+          box(0.26, 3.02, 0.07, matGilt, lx, 1.51, g1);
+          box(0.26, 3.02, 0.07, matGilt, lx, 1.51, g2);
+          box(0.26, 0.07, len, matGilt, lx, 3.05, lz);
+        }
+      }
+    });
+  }
+  rooms.forEach(function (r, ri) {
+    ["N", "S", "W", "E"].forEach(function (side) { buildSide(ri, side); });
+  });
+  /* room signs, in the original canvas style: an era sign
+     hanging at the first hall of each era, region signs on
+     the hall walls and in the side galleries, and the
+     end-of-museum sign on the last hall's far wall */
+  function canvasSign(w, h, draw) {
+    return makeCanvasTex(w, h, function (ctx, W, H) {
       ctx.fillStyle = "#1d1a16"; ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = "#c19a3d"; ctx.lineWidth = 6; ctx.strokeRect(10, 10, W - 20, H - 20);
       ctx.fillStyle = "#efe7d3"; ctx.textAlign = "center";
-      ctx.font = "700 84px Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', serif";
-      ctx.fillText(tt(eraDef(s.era)[4]), W / 2, 108);
-      ctx.font = "42px -apple-system, 'Hiragino Sans', sans-serif";
-      ctx.fillStyle = "#b9ae97";
-      ctx.fillText(eraDef(s.era)[3] + "  ·  " + s.count + " " + tt(T.worksWord), W / 2, 178);
+      draw(ctx, W, H);
       ctx.textAlign = "left";
     });
-    var sign = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: eraRec.tex, side: THREE.DoubleSide }));
-    sign.scale.set(3.8, 0.8, 1); sign.position.set(0, 3.02, s.z0 - 0.4);
-    scene.add(sign);
-    box(0.03, 0.62, 0.03, matGilt, -1.2, 4.1, s.z0 - 0.4);
-    box(0.03, 0.62, 0.03, matGilt, 1.2, 4.1, s.z0 - 0.4);
-    /* region signs at the segment entrance (only where that side hangs works) */
-    [["L", "europe", -1], ["R", "asia", 1]].forEach(function (cfg) {
-      var has = placements.some(function (p) { return p.era === s.era && p.side === cfg[0]; });
-      if (!has) return;
-      var S = cfg[2];
-      var rec = makeCanvasTex(640, 160, function (ctx, W, H) {
-        ctx.fillStyle = "#1d1a16"; ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = "#c19a3d"; ctx.lineWidth = 5; ctx.strokeRect(8, 8, W - 16, H - 16);
-        ctx.fillStyle = "#efe7d3"; ctx.textAlign = "center";
+  }
+  var lastHall = null;
+  rooms.forEach(function (r) { if (r.kind === "hall") lastHall = r; });
+  rooms.forEach(function (r) {
+    var cz = (r.zN + r.zS) / 2;
+    if (r.kind === "hall" && r.eraFirst) {
+      var eraRec = canvasSign(1024, 216, function (ctx, W, H) {
+        ctx.font = "700 84px Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', serif";
+        ctx.fillText(tt(eraDef(r.era)[4]), W / 2, 108);
+        ctx.font = "42px -apple-system, 'Hiragino Sans', sans-serif";
+        ctx.fillStyle = "#b9ae97";
+        var seg = null;
+        segments.forEach(function (sg) { if (sg.era === r.era) seg = sg; });
+        ctx.fillText(eraDef(r.era)[3] + "  ·  " + (seg ? seg.count : 0) + " " + tt(T.worksWord), W / 2, 178);
+      });
+      var sign = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: eraRec.tex, side: THREE.DoubleSide }));
+      sign.scale.set(3.8, 0.8, 1); sign.position.set(0, 3.02, r.zS - 0.4);
+      scene.add(sign);
+      box(0.03, 0.62, 0.03, matGilt, -1.2, 4.1, r.zS - 0.4);
+      box(0.03, 0.62, 0.03, matGilt, 1.2, 4.1, r.zS - 0.4);
+    }
+    function regionSign(text, x, z, ry) {
+      var rec = canvasSign(640, 160, function (ctx, W, H) {
         ctx.font = "700 62px Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', serif";
-        ctx.fillText(tt(REGIONS[cfg[1]]), W / 2, 102);
-        ctx.textAlign = "left";
+        ctx.fillText(text, W / 2, 102);
       });
       var m = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: rec.tex }));
       m.scale.set(1.5, 0.38, 1);
-      m.position.set(S * (CORR / 2 - 0.03), 3.34, s.z0 - 1.75);
-      m.rotation.y = S < 0 ? Math.PI / 2 : -Math.PI / 2;
+      m.position.set(x, 3.34, z);
+      m.rotation.y = ry;
       scene.add(m);
-    });
+    }
+    if (r.kind === "hall") {
+      var hasL = placements.some(function (p) { return p.room === r && p.side === "L"; });
+      var hasR = placements.some(function (p) { return p.room === r && p.side === "R"; });
+      if (hasL) regionSign(tt(REGIONS.europe), r.x0 + 0.12, r.zS - 1.75, Math.PI / 2);
+      if (hasR) regionSign(tt(REGIONS.asia), r.x1 - 0.12, r.zS - 1.75, -Math.PI / 2);
+    }
+    if (r.kind === "annex") {
+      if (r.side > 0) regionSign(tt(T.otherRegions), r.x1 - 0.12, cz, -Math.PI / 2);
+      else regionSign(tt(T.otherRegions), r.x0 + 0.12, cz, Math.PI / 2);
+    }
   });
-
+  if (lastHall) {
+    var exitRec = canvasSign(1024, 256, function (ctx, W, H) {
+      ctx.font = "700 92px Georgia, 'Hiragino Mincho ProN', serif";
+      ctx.fillText(tt(T.exitWord), W / 2, 118);
+      ctx.font = "40px -apple-system, 'Hiragino Sans', sans-serif";
+      ctx.fillStyle = "#b9ae97";
+      ctx.fillText(tt(T.exitLine), W / 2, 196);
+    });
+    var exitMesh = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: exitRec.tex }));
+    exitMesh.scale.set(2.9, 0.72, 1); exitMesh.position.set(0, 2.95, lastHall.zN + 0.12);
+    scene.add(exitMesh);
+  }
   /* works */
   placements.forEach(function (p) {
     var g = new THREE.Group();
@@ -839,6 +1106,7 @@ function buildScene() {
   bindInput(renderer.domElement);
   onResize();
   texTick(true);
+  placements.forEach(sanitizeView);
   buildMaps();
 }
 function setWorkTexture(p, level) {
@@ -870,38 +1138,32 @@ var gltfLoader = null, sharedBoxGeo = null, sharedMatPed = null;
 function setupModel(p) {
   var spec = (window.ART_MODELS || {})[p.w.key];
   if (!spec || p.kind !== "pedestal" || !p.ped) return;
-  p.model = spec; p.modelState = "idle";
+  p.model = spec;
+  p.modelState = "idle";
   var yawR = (spec.yaw || 0) * Math.PI / 180;
   p.modelRotY = p.rotY + yawR;
   if (spec.mode === "pedestal") {
+    /* the object stands on the photo panel's own pedestal */
     p.modelPos = { x: p.ped.x, y: 1.07, z: p.ped.z };
     return;
   }
   var y = spec.mode === "plinth" ? 0.85 : 0;
-  /* The footprint that actually stands in the room is the model's
-     rotated AABB: on the side walls (rotY ±90°) it is the model's
-     DEPTH that faces the wall, not its width. Centring on spec.w
-     pushed deep models (Laocoön, Kamakura Daibutsu, David…)
-     through the wall; centre on the AABB instead, and size the
-     plinth and the collider from it too. */
   var cA = Math.abs(Math.cos(p.modelRotY)), sA = Math.abs(Math.sin(p.modelRotY));
   var ex = (spec.w * cA + spec.d * sA) / 2, ez = (spec.w * sA + spec.d * cA) / 2;
   p.modelHalf = { x: ex, z: ez };
+  /* centre the model on its panel point, pushed inward from
+     the wall along the wall's own normal by its half-extent
+     along that normal (+ clearance), so no rotation can push
+     any part of it through the wall — the old code hard-coded
+     the corridor's side walls and end wall, which the new
+     floor plan no longer has */
+  var halfN = Math.abs(p.nx) > 0.5 ? ex : ez;
+  var cx = p.x + p.nx * (halfN + 0.14), cz = p.z + p.nz * (halfN + 0.14);
+  p.modelPos = { x: cx, y: y, z: cz };
+  p.plinthScale = [ex * 2 + 0.36, 0.85, ez * 2 + 0.36];
+  modelColliders.push({ x: cx, z: cz, hx: ex + 0.22, hz: ez + 0.22 });
   var reach = Math.max(1.7, spec.h * 0.85);
-  if (Math.abs(p.ped.x) > 3.0) { /* side-wall style slot */
-    var S = p.ped.x < 0 ? -1 : 1;
-    var cx = S * (4 - 0.20 - ex); /* 0.20: the plinth is 0.18 wider than the model and must clear the wall too */
-    p.modelPos = { x: cx, y: y, z: p.ped.z };
-    p.plinthScale = [ex * 2 + 0.36, 0.85, ez * 2 + 0.36];
-    modelColliders.push({ x: cx, z: p.ped.z, hx: ex + 0.22, hz: ez + 0.22 });
-    p.view = { x: cx - S * (ex + reach), z: p.ped.z, yaw: S < 0 ? Math.PI / 2 : -Math.PI / 2 };
-  } else { /* end-wall front slot */
-    var cz = p.z + 0.11 + ez;
-    p.modelPos = { x: p.ped.x, y: y, z: cz };
-    p.plinthScale = [ex * 2 + 0.36, 0.85, ez * 2 + 0.36];
-    modelColliders.push({ x: p.ped.x, z: cz, hx: ex + 0.22, hz: ez + 0.22 });
-    p.view = { x: p.ped.x, z: cz + ez + reach, yaw: 0 };
-  }
+  p.view = { x: cx + p.nx * (halfN + reach), z: cz + p.nz * (halfN + reach), yaw: Math.atan2(p.nx, p.nz) };
 }
 function loadModel(p) {
   if (!gltfLoader) { p.modelState = "failed"; return; }
@@ -982,37 +1244,41 @@ function detailIsOpen() {
 
 /* ---------------- movement & collision ---------------- */
 function fwdVec() { return { x: -Math.sin(M.yaw), z: -Math.cos(M.yaw) }; }
-function collide(nx, nz, pz) {
-  nx = Math.max(-3.0, Math.min(3.0, nx));
-  nz = Math.max(CORR_END + 0.55, Math.min(LOBBY - 0.4, nz));
-  for (var i = 0; i < segments.length - 1; i++) {
-    var zb = segments[i].z1;
-    if (Math.abs(nx) > 1.22) {
-      if (pz > zb + 0.42 && nz <= zb + 0.42) nz = zb + 0.42;
-      if (pz < zb - 0.42 && nz >= zb - 0.42) nz = zb - 0.42;
+function resolveColliders(x, z) {
+  for (var pass = 0; pass < 2; pass++) {
+    var i, c, dx, dz;
+    for (i = 0; i < pedColliders.length; i++) {
+      c = pedColliders[i];
+      dx = x - c.x; dz = z - c.z;
+      if (Math.abs(dx) < 0.54 + PRAD && Math.abs(dz) < 0.54 + PRAD) {
+        if (0.54 + PRAD - Math.abs(dx) < 0.54 + PRAD - Math.abs(dz)) x = c.x + (dx >= 0 ? 0.54 + PRAD : -(0.54 + PRAD));
+        else z = c.z + (dz >= 0 ? 0.54 + PRAD : -(0.54 + PRAD));
+      }
+    }
+    for (i = 0; i < modelColliders.length; i++) {
+      c = modelColliders[i];
+      dx = x - c.x; dz = z - c.z;
+      if (Math.abs(dx) < c.hx + PRAD && Math.abs(dz) < c.hz + PRAD) {
+        if (c.hx + PRAD - Math.abs(dx) < c.hz + PRAD - Math.abs(dz)) x = c.x + (dx >= 0 ? c.hx + PRAD : -(c.hx + PRAD));
+        else z = c.z + (dz >= 0 ? c.hz + PRAD : -(c.hz + PRAD));
+      }
     }
   }
-  for (var j = 0; j < pedColliders.length; j++) {
-    var pc = pedColliders[j];
-    if (Math.abs(pc.x) > 3.0) continue;
-    var dx = nx - pc.x, dz = nz - pc.z, H = 0.54;
-    if (Math.abs(dx) < H && Math.abs(dz) < H) {
-      if (H - Math.abs(dx) < H - Math.abs(dz)) nx = pc.x + (dx >= 0 ? H : -H);
-      else nz = pc.z + (dz >= 0 ? H : -H);
-    }
+  return { x: x, z: z };
+}
+function collide(nx, nz, px, pz) {
+  var x = nx, z = nz;
+  if (!insideWalk(x, z)) {
+    if (insideWalk(x, pz)) z = pz;
+    else if (insideWalk(px, z)) x = px;
+    else { x = px; z = pz; }
   }
-  for (var k = 0; k < modelColliders.length; k++) {
-    var mc = modelColliders[k];
-    var mdx = nx - mc.x, mdz = nz - mc.z;
-    if (Math.abs(mdx) < mc.hx && Math.abs(mdz) < mc.hz) {
-      if (mc.hx - Math.abs(mdx) < mc.hz - Math.abs(mdz)) nx = mc.x + (mdx >= 0 ? mc.hx : -mc.hx);
-      else nz = mc.z + (mdz >= 0 ? mc.hz : -mc.hz);
-    }
-  }
-  return { x: nx, z: nz };
+  var r = resolveColliders(x, z);
+  if (insideWalk(r.x, r.z)) return r;
+  return { x: x, z: z };
 }
 function moveBy(dx, dz) {
-  var c = collide(M.x + dx, M.z + dz, M.z);
+  var c = collide(M.x + dx, M.z + dz, M.x, M.z);
   M.x = c.x; M.z = c.z;
 }
 function startGlide(tx, tz, tyaw, p, onDone) {
@@ -1028,8 +1294,11 @@ function glideStep(now) {
   if (g.path) { pathGlideStep(now); return; }
   var t = Math.min(1, (now - g.t0) / g.dur);
   var e = t * t * t * (t * (t * 6 - 15) + 10);
+  var gx0 = M.x, gz0 = M.z;
   M.x = g.x0 + (g.x1 - g.x0) * e;
   M.z = g.z0 + (g.z1 - g.z0) * e;
+  var gc = collide(M.x, M.z, gx0, gz0);
+  M.x = gc.x; M.z = gc.z;
   M.yaw = g.yaw0 + (g.yaw1 - g.yaw0) * e;
   if (t >= 1) {
     M.glide = null;
@@ -1062,7 +1331,12 @@ function focusTarget(p) {
 function enterOrbit(p) {
   if (!camera || !p) return;
   var tgt = focusTarget(p);
-  var off = { x: camera.position.x - tgt.x, y: camera.position.y - tgt.y, z: camera.position.z - tgt.z };
+  /* the offset is taken from the visitor's own position
+     (the view point), not the camera's: after a teleport or
+     a long glide arrival the camera can still be a frame —
+     or a whole museum — behind, and sampling it framed
+     works from inside walls and room corners */
+  var off = { x: M.x - tgt.x, y: (EYE + (M.lift || 0)) - tgt.y, z: M.z - tgt.z };
   var rad = Math.hypot(off.x, off.y, off.z);
   var minR = 0.85;
   if (p.model && p.modelState === "loaded") minR = Math.max(0.85, Math.max(p.model.w, p.model.d) * 0.75);
@@ -1084,10 +1358,12 @@ function orbitStep(dt) {
   var cx = o.tgt.x + o.rad * sp * Math.sin(o.th);
   var cy = o.tgt.y + o.rad * Math.cos(o.ph);
   var cz = o.tgt.z + o.rad * sp * Math.cos(o.th);
-  /* the camera stays inside the corridor even at wide orbits */
-  cx = Math.max(-3.55, Math.min(3.55, cx));
+  /* the camera stays inside the work's own room, even at
+     wide orbits — never inside a wall */
+  var oRoom = o.p.room;
+  cx = Math.max(oRoom.x0 + 0.3, Math.min(oRoom.x1 - 0.3, cx));
   cy = Math.max(0.30, Math.min(4.25, cy));
-  cz = Math.max(CORR_END + 0.4, Math.min(LOBBY - 0.3, cz));
+  cz = Math.max(oRoom.zN + 0.3, Math.min(oRoom.zS - 0.3, cz));
   camera.position.set(cx, cy, cz);
   camera.lookAt(o.tgt.x, o.tgt.y, o.tgt.z);
 }
@@ -1100,30 +1376,34 @@ function focusWork(p, withGlide, openDetail) {
   M.joyOn = false; M.joyX = 0; M.joyY = 0;
   knob.style.transform = "";
   joy.classList.remove("on");
-  if (withGlide) startGlide(p.view.x, p.view.z, p.view.yaw, p, function () {
+  var doneFocus = function () {
     enterOrbit(p);
     if (openDetail) openDetailFor(p);
-  });
-  else {
-    enterOrbit(p);
-    if (openDetail) openDetailFor(p);
+  };
+  if (withGlide) {
+    if (roomAt(M.x, M.z) !== p.room) {
+      var legs = routeLegs(p.view.x, p.view.z, p.room);
+      legs[legs.length - 1].yaw = p.view.yaw;
+      startPathGlide(legs, doneFocus);
+    } else startGlide(p.view.x, p.view.z, p.view.yaw, p, doneFocus);
   }
+  else doneFocus();
 }
 function unfocusToWalk() {
   if (detailIsOpen() && window.ART_closeDetail) window.ART_closeDetail();
-  var p = M.focus;
   M.orb = null;
   clearFocus();
-  if (camera && THREE) {
-    /* resume walking from where the orbit camera actually is */
-    M.x = Math.max(-3.0, Math.min(3.0, camera.position.x));
-    M.z = Math.max(CORR_END + 0.55, Math.min(LOBBY - 0.4, camera.position.z));
+  /* the walk resumes where the orbit camera actually is —
+     resolved into the walkable union — not back at a corridor
+     centre line (there is no single corridor any more) */
+  if (camera) {
+    var uc = collide(camera.position.x, camera.position.z, M.x, M.z);
+    M.x = uc.x; M.z = uc.z;
     var fv = new THREE.Vector3();
     camera.getWorldDirection(fv);
     M.yaw = Math.atan2(-fv.x, -fv.z);
   }
-  var az = p ? (p.side === "E" ? p.z + 3.2 : p.z) : M.z;
-  startGlide(0, az, 0, null, null);
+  M.vx = 0; M.vz = 0;
   if (COARSE) joy.classList.add("on");
 }
 function isDoubleTap(t, x, y) {
@@ -1192,137 +1472,295 @@ function visitWork(key) {
 }
 
 /* ---------------- museum map ----------------
-   The floor plan is generated from the layout itself (segments +
-   placements — the single source of truth), so the map follows
-   the collection as works are added. Map coordinates: x = world
-   x, y = -world z (the entrance is at the top). The minimap
-   (top-left) shows a window around the visitor with a view
-   wedge; tapping it opens the full map, where a work's dot or
-   any floor spot can be tapped to glide there along the
-   corridor's central axis. Works whose detail has been opened
-   turn gold on both maps. */
-var ZONECOLORS = { ancient: "#6b5b3e", medieval: "#55613f", renaissance: "#7a4a3a", earlymodern: "#4a5a6b", c19: "#6b4a5e", c20: "#3f5a5a", contemporary: "#5e5142" };
-var MAPTOP = LOBBY + 1.0, MAPBOT = CORR_END - 1.0;
-var SVGNS = "http://www.w3.org/2000/svg";
-var mmWorld = null, mmPlayer = null, fullSvg = null, fullPlayer = null, fullZoneRects = {}, selRing = null;
-var mmDots = {}, fullDots = {};
-var _fv = null;
+   Both maps are drawn from the layout itself — rooms, doors
+   and placements are the single source of truth, so the plan
+   always matches the building. The full map opens fitted to
+   the WHOLE museum: every room and every work is on screen
+   (the old map drew only the current era's strip — the rest
+   was black). It zooms by pinch / wheel and pans by drag, like
+   a map; work-name labels fade in as you zoom. Dots tap to a
+   name card, open floor taps to a spot card, and "go here"
+   walks the real route through the doorways. The mini-map
+   shows the same plan in a window that follows the visitor. */
+var ZONECOLORS = {
+  ancient: "#6b4f2a", medieval: "#4a5d3a", renaissance: "#7a3b2e",
+  earlymodern: "#2e5a6b", c19: "#5d4a7a", c20: "#7a5a2e",
+  contemporary: "#3a6b5d"
+};
 function svgEl(tag, attrs) {
-  var n = document.createElementNS(SVGNS, tag);
+  var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (var k in attrs) n.setAttribute(k, attrs[k]);
   return n;
 }
 function dotPos(p) {
-  if (p.modelPos && p.model) return { x: p.modelPos.x, z: p.modelPos.z };
+  if (p.modelPos) return { x: p.modelPos.x, z: p.modelPos.z };
   if (p.ped) return { x: p.ped.x, z: p.ped.z };
-  return { x: p.x, z: p.z };
+  return { x: p.x + p.nx * 0.9, z: p.z + p.nz * 0.9 };
 }
-function buildMapWorld(withLabels, registry) {
+function mapLabel(g, x, yMap, text, size, fill) {
+  var t = svgEl("text", { x: x, y: yMap, "text-anchor": "middle", "font-size": size,
+    fill: fill || "#efe7d3", "font-family": "-apple-system, 'Hiragino Sans', sans-serif",
+    "font-weight": "600" });
+  t.textContent = text;
+  g.appendChild(t);
+  return t;
+}
+/* builds the shared plan group; registry (optional) collects
+   work dots by key for the seen-gold refresh */
+function buildMapWorld(registry, withWorkLabels) {
   var g = svgEl("g", {});
-  g.appendChild(svgEl("rect", { x: -4, y: -LOBBY, width: 8, height: LOBBY, fill: "#3a332a" }));
-  segments.forEach(function (s) {
-    var r = svgEl("rect", { x: -4, y: -s.z0, width: 8, height: s.z0 - s.z1, fill: ZONECOLORS[s.era] || "#444" });
-    g.appendChild(r);
-    if (withLabels) {
-      var t = svgEl("text", { x: 0, y: -(s.z0 + s.z1) / 2 + 0.33, "text-anchor": "middle", "font-size": 0.92, textLength: 7.2, lengthAdjust: "spacingAndGlyphs", fill: "#efe7d3", "font-family": "Georgia, 'Hiragino Mincho ProN', serif" });
-      t.textContent = tt(eraDef(s.era)[4]) + " · " + s.count;
-      g.appendChild(t);
+  rooms.forEach(function (r) {
+    var fill = r.kind === "lobby" ? "#3a332a" : (ZONECOLORS[r.era] || "#444");
+    g.appendChild(svgEl("rect", { x: r.x0, y: -r.zS, width: r.x1 - r.x0, height: r.zS - r.zN,
+      fill: fill, stroke: "rgba(232,201,106,.30)", "stroke-width": 0.07 }));
+  });
+  doors.forEach(function (d) {
+    if (d.axis === "z") g.appendChild(svgEl("rect", { x: d.c - d.w / 2, y: -d.at - 0.32, width: d.w, height: 0.64, fill: "#14100d", opacity: 0.9 }));
+    else g.appendChild(svgEl("rect", { x: d.at - 0.32, y: -(d.c + d.w / 2), width: 0.64, height: d.w, fill: "#14100d", opacity: 0.9 }));
+  });
+  var zoneRects = [];
+  rooms.forEach(function (r) {
+    var cx = (r.x0 + r.x1) / 2, cy = -(r.zN + r.zS) / 2;
+    if (r.kind === "lobby") {
+      mapLabel(g, cx, cy + 0.4, tt(T.musTitle), 1.0);
+      zoneRects.push({ x0: cx - tt(T.musTitle).length * 0.34, x1: cx + tt(T.musTitle).length * 0.34, y0: cy - 0.75, y1: cy + 0.75 });
+    } else if (r.kind === "hall") {
+      var name = tt(eraDef(r.era)[4]);
+      mapLabel(g, cx, cy + 0.5, r.eraFirst ? name + " · " + eraCountOf(r.era) : name, r.eraFirst ? 1.25 : 0.95);
+      var txt = r.eraFirst ? name + " · " + eraCountOf(r.era) : name;
+      zoneRects.push({ x0: cx - txt.length * 0.36, x1: cx + txt.length * 0.36, y0: cy - 0.85, y1: cy + 0.85 });
+    } else if (r.kind === "annex") {
+      mapLabel(g, cx, cy + 0.35, tt(T.otherRegions), 0.85);
+      zoneRects.push({ x0: cx - tt(T.otherRegions).length * 0.3, x1: cx + tt(T.otherRegions).length * 0.3, y0: cy - 0.6, y1: cy + 0.6 });
     }
   });
-  segments.forEach(function (s, i) {
-    if (i === segments.length - 1) return;
-    g.appendChild(svgEl("rect", { x: -1.3, y: -s.z1 - 0.35, width: 2.6, height: 0.7, fill: "#14100d", opacity: 0.55 }));
+  if (registry) {
+    placements.forEach(function (p) {
+      var d = dotPos(p);
+      var c = svgEl("circle", { cx: d.x, cy: -d.z, r: 0.42,
+        fill: M.seen[p.w.key] ? "#e8c96a" : "rgba(243,239,227,.85)",
+        stroke: "rgba(10,8,6,.65)", "stroke-width": 0.09 });
+      (registry[p.w.key] = registry[p.w.key] || []).push(c);
+      g.appendChild(c);
+    });
+  }
+  var labels = null;
+  if (withWorkLabels) {
+    labels = svgEl("g", {});
+    var placedRects = zoneRects.slice();
+    var ordered = placements.slice().sort(function (a, b) {
+      return ((b.w.pageviews || 0) - (a.w.pageviews || 0)) || ((b.w.sitelinks || 0) - (a.w.sitelinks || 0));
+    });
+    ordered.forEach(function (p) {
+      var d = dotPos(p);
+      var title = wt(p.w, "title") || p.w.key;
+      var fs = 0.72, wpx = title.length * fs * 0.56 + 0.25, hpx = fs * 1.3;
+      var cands = [
+        { x: d.x + 0.5, y: -d.z - hpx / 2 },
+        { x: d.x - 0.5 - wpx, y: -d.z - hpx / 2 },
+        { x: d.x - wpx / 2, y: -d.z - 0.55 - hpx },
+        { x: d.x - wpx / 2, y: -d.z + 0.55 }
+      ];
+      for (var i = 0; i < cands.length; i++) {
+        var r = { x0: cands[i].x, x1: cands[i].x + wpx, y0: cands[i].y, y1: cands[i].y + hpx };
+        var clash = false;
+        for (var j = 0; j < placedRects.length; j++) {
+          var q = placedRects[j];
+          if (r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0) { clash = true; break; }
+        }
+        if (!clash) {
+          placedRects.push(r);
+          var t = svgEl("text", { x: r.x0, y: r.y0 + fs * 0.98, "font-size": fs,
+            fill: "#efe7d3", "font-family": "-apple-system, 'Hiragino Sans', sans-serif" });
+          t.textContent = title;
+          labels.appendChild(t);
+          break;
+        }
+      }
+    });
+    labels.style.display = "none";
+    g.appendChild(labels);
+  }
+  var pg = svgEl("g", {});
+  var pc = svgEl("circle", { r: 0.62, fill: "#e8c96a", stroke: "#14100d", "stroke-width": 0.14 });
+  var pw = svgEl("path", { d: "M0,-1.9 L0.85,0.5 L-0.85,0.5 Z", fill: "rgba(232,201,106,.5)" });
+  pg.appendChild(pw); pg.appendChild(pc);
+  g.appendChild(pg);
+  return { g: g, player: pg, labels: labels };
+}
+function eraCountOf(era) {
+  for (var i = 0; i < segments.length; i++) if (segments[i].era === era) return segments[i].count;
+  return 0;
+}
+
+var MM_W = 108, MM_H = 168;
+var mmWorld = null, mmPlayer = null, mmDots = null;
+function buildMinimap() {
+  miniMap.innerHTML = "";
+  mmDots = {};
+  var built = buildMapWorld(mmDots, false);
+  mmWorld = built.g; mmPlayer = built.player;
+  var svg = svgEl("svg", { width: MM_W, height: MM_H, viewBox: "0 0 " + MM_W + " " + MM_H });
+  svg.appendChild(mmWorld);
+  miniMap.appendChild(svg);
+}
+function updateMinimap() {
+  if (!M.mapsBuilt || !mmWorld) return;
+  var WINW = 13.5, s = MM_W / WINW, winH = MM_H / s;
+  var ox = Math.max(PLANB.x0, Math.min(PLANB.x1 - WINW, M.x - WINW / 2));
+  var oyT = -M.z - winH / 2;
+  oyT = Math.max(-PLANB.zS, Math.min(-PLANB.zN - winH, oyT));
+  mmWorld.setAttribute("transform", "translate(" + (-ox * s).toFixed(1) + "," + (-oyT * s).toFixed(1) + ") scale(" + s.toFixed(3) + ")");
+  if (mmPlayer) mmPlayer.setAttribute("transform",
+    "translate(" + M.x.toFixed(2) + "," + (-M.z).toFixed(2) + ") rotate(" + (M.yaw * 180 / Math.PI).toFixed(1) + ")");
+  if (M.mapOpen) updateFullMapPlayer();
+}
+
+var fullSvg = null, fullViewG = null, fullPlayer = null, fullDots = null,
+  fullZoneRects = null, selRing = null, fullLabels = null;
+var mapView = { k: 1, kFit: 1, tx: 0, ty: 0 };
+var mapSuppressClick = false;
+function applyMapView() {
+  if (!fullViewG) return;
+  fullViewG.setAttribute("transform", "translate(" + mapView.tx.toFixed(1) + "," + mapView.ty.toFixed(1) + ") scale(" + mapView.k.toFixed(4) + ")");
+  if (fullLabels) fullLabels.style.display = mapView.k >= mapView.kFit * 2.0 ? "" : "none";
+}
+function fitMap() {
+  if (!fullSvg) return;
+  var bw = mapBody.clientWidth, bh = mapBody.clientHeight;
+  if (!bw || !bh) return;
+  var pw = PLANB.x1 - PLANB.x0, ph = PLANB.zS - PLANB.zN;
+  var k = Math.min(bw / pw, bh / ph) * 0.985;
+  mapView.k = k; mapView.kFit = k;
+  mapView.tx = (bw - pw * k) / 2 - PLANB.x0 * k;
+  mapView.ty = (bh - ph * k) / 2 - (-PLANB.zS) * k;
+  applyMapView();
+}
+function zoomMap(nk, cxPx, cyPx) {
+  nk = Math.max(mapView.kFit * 0.8, Math.min(mapView.kFit * 7, nk));
+  var wx = (cxPx - mapView.tx) / mapView.k, wy = (cyPx - mapView.ty) / mapView.k;
+  mapView.k = nk;
+  mapView.tx = cxPx - wx * nk;
+  mapView.ty = cyPx - wy * nk;
+  applyMapView();
+}
+function buildFullMap() {
+  mapBody.innerHTML = "";
+  fullDots = {}; fullZoneRects = {};
+  var built = buildMapWorld(fullDots, true);
+  fullPlayer = built.player; fullLabels = built.labels;
+  rooms.forEach(function (r) {
+    if (!r.era) return;
+    var rc = svgEl("rect", { x: r.x0, y: -r.zS, width: r.x1 - r.x0, height: r.zS - r.zN,
+      fill: "none", stroke: "#e8c96a", "stroke-width": 0.16, opacity: 0 });
+    built.g.appendChild(rc);
+    (fullZoneRects[r.era] = fullZoneRects[r.era] || []).push(rc);
   });
+  selRing = svgEl("circle", { r: 0.95, fill: "none", stroke: "#e8c96a", "stroke-width": 0.16, opacity: 0 });
+  built.g.appendChild(selRing);
   placements.forEach(function (p) {
     var d = dotPos(p);
-    var c = svgEl("circle", { cx: d.x, cy: -d.z, r: 0.30, fill: M.seen[p.w.key] ? "#e8c96a" : "#9a8c6d", stroke: "#14100d", "stroke-width": 0.07 });
-    g.appendChild(c);
-    (registry[p.w.key] = registry[p.w.key] || []).push(c);
+    var hit = svgEl("circle", { cx: d.x, cy: -d.z, r: 1.05, fill: "rgba(0,0,0,0)" });
+    hit.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (mapSuppressClick) return;
+      selectMapWork(p);
+    });
+    built.g.appendChild(hit);
   });
-  var pg = svgEl("g", {});
-  pg.appendChild(svgEl("path", { d: "M0,0 L-0.62,1.15 A1.32,1.32 0 0 1 0.62,1.15 Z", fill: "rgba(255,217,112,.38)" }));
-  pg.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 0.24, fill: "#ffd970", stroke: "#14100d", "stroke-width": 0.08 }));
-  g.appendChild(pg);
-  return { g: g, player: pg };
+  var svg = svgEl("svg", { width: "100%", height: "100%" });
+  var viewG = svgEl("g", {});
+  viewG.appendChild(built.g);
+  svg.appendChild(viewG);
+  svg.addEventListener("click", function (ev) {
+    if (mapSuppressClick) return;
+    var pt = svgPoint(svg, ev);
+    if (pt) selectMapSpot(pt.x, pt.y);
+  });
+  bindMapGestures(svg);
+  mapBody.appendChild(svg);
+  fullSvg = svg; fullViewG = viewG;
+  updateFullMapPlayer();
+  fitMap();
+}
+function svgPoint(svg, ev) {
+  if (!fullViewG || !fullViewG.getScreenCTM) return null;
+  var pt = svg.createSVGPoint();
+  pt.x = ev.clientX; pt.y = ev.clientY;
+  var m = fullViewG.getScreenCTM();
+  if (!m) return null;
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+}
+function bindMapGestures(svg) {
+  var ptrs = {}, pinchD = 0, moved = 0, lastX = 0, lastY = 0;
+  function nPtr() { return Object.keys(ptrs).length; }
+  svg.addEventListener("pointerdown", function (e) {
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    lastX = e.clientX; lastY = e.clientY; moved = 0;
+    mapSuppressClick = false;
+    if (nPtr() === 2) {
+      var ps = Object.values(ptrs);
+      pinchD = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+    }
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (!ptrs[e.pointerId]) return;
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var rect = mapBody.getBoundingClientRect();
+    if (nPtr() === 2) {
+      var ps = Object.values(ptrs);
+      var nd = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+      var mx = (ps[0].x + ps[1].x) / 2 - rect.left, my = (ps[0].y + ps[1].y) / 2 - rect.top;
+      if (pinchD > 0) zoomMap(mapView.k * nd / pinchD, mx, my);
+      pinchD = nd;
+      moved = 99;
+    } else if (nPtr() === 1) {
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (moved > 2) {
+        mapView.tx += dx; mapView.ty += dy;
+        applyMapView();
+      }
+      lastX = e.clientX; lastY = e.clientY;
+    }
+  });
+  function endPtr(e) {
+    delete ptrs[e.pointerId];
+    if (moved > 6) mapSuppressClick = true;
+    if (nPtr() < 2) pinchD = 0;
+  }
+  svg.addEventListener("pointerup", endPtr);
+  svg.addEventListener("pointercancel", endPtr);
+  svg.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var rect = mapBody.getBoundingClientRect();
+    zoomMap(mapView.k * (e.deltaY < 0 ? 1.15 : 0.87), e.clientX - rect.left, e.clientY - rect.top);
+  }, { passive: false });
+}
+function updateFullMapPlayer() {
+  if (!M.mapsBuilt || !fullPlayer) return;
+  fullPlayer.setAttribute("transform",
+    "translate(" + M.x.toFixed(2) + "," + (-M.z).toFixed(2) + ") rotate(" + (M.yaw * 180 / Math.PI).toFixed(1) + ")");
+  if (fullZoneRects) {
+    var cur = roomAt(M.x, M.z);
+    Object.keys(fullZoneRects).forEach(function (era) {
+      fullZoneRects[era].forEach(function (rc) {
+        rc.setAttribute("opacity", cur && cur.era === era ? 0.95 : 0);
+      });
+    });
+  }
 }
 function refreshMapDots() {
   [mmDots, fullDots].forEach(function (reg) {
     if (!reg) return;
-    Object.keys(reg).forEach(function (k) {
-      reg[k].forEach(function (c) { c.setAttribute("fill", M.seen[k] ? "#e8c96a" : "#9a8c6d"); });
+    Object.keys(reg).forEach(function (key) {
+      reg[key].forEach(function (c) {
+        c.setAttribute("fill", M.seen[key] ? "#e8c96a" : "rgba(243,239,227,.85)");
+      });
     });
   });
-}
-function buildMaps() {
-  if (M.mapsBuilt) return;
-  M.mapsBuilt = true;
-  mmDots = {};
-  var ms = svgEl("svg", { viewBox: "0 0 108 168" });
-  var mw = buildMapWorld(false, mmDots);
-  mmWorld = mw.g; mmPlayer = mw.player;
-  ms.appendChild(mmWorld);
-  miniMap.appendChild(ms);
-  buildFullMap();
-}
-function buildFullMap() {
-  mapBody.innerHTML = "";
-  fullDots = {};
-  fullZoneRects = {};
-  var fw = buildMapWorld(true, fullDots);
-  fullPlayer = fw.player;
-  segments.forEach(function (s) {
-    var r = svgEl("rect", { x: -4, y: -s.z0, width: 8, height: s.z0 - s.z1, fill: "none", stroke: "#ffd970", "stroke-width": 0.16, opacity: 0 });
-    fw.g.appendChild(r);
-    fullZoneRects[s.era] = r;
-  });
-  selRing = svgEl("circle", { cx: 0, cy: 0, r: 0.85, fill: "none", stroke: "#ffd970", "stroke-width": 0.14, opacity: 0 });
-  fw.g.appendChild(selRing);
-  placements.forEach(function (p) {
-    var d = dotPos(p);
-    var hit = svgEl("circle", { cx: d.x, cy: -d.z, r: 1.05, fill: "rgba(0,0,0,0)", "pointer-events": "all", cursor: "pointer" });
-    hit.addEventListener("click", function (ev) { ev.stopPropagation(); selectMapWork(p); });
-    fw.g.appendChild(hit);
-  });
-  var fs = svgEl("svg", { viewBox: "-4.9 " + (-MAPTOP) + " 9.8 " + (MAPTOP - MAPBOT) });
-  fs.appendChild(fw.g);
-  fs.addEventListener("click", function (ev) {
-    if (!fs.createSVGPoint) return;
-    var pt = fs.createSVGPoint();
-    pt.x = ev.clientX; pt.y = ev.clientY;
-    var loc = pt.matrixTransform(fs.getScreenCTM().inverse());
-    var wx = Math.max(-3, Math.min(3, loc.x));
-    var wz = Math.max(CORR_END + 0.6, Math.min(LOBBY - 0.5, -loc.y));
-    selectMapSpot(wx, wz);
-  });
-  mapBody.appendChild(fs);
-  fullSvg = fs;
-  updateFullMapPlayer();
-}
-function updateFullMapPlayer() {
-  if (!fullPlayer) return;
-  var deg = facingDeg();
-  fullPlayer.setAttribute("transform", "translate(" + M.x + "," + (-M.z) + ") rotate(" + deg + ")");
-  var s = segAt(M.z);
-  Object.keys(fullZoneRects).forEach(function (era) {
-    fullZoneRects[era].setAttribute("opacity", s && era === s.era ? 1 : 0);
-  });
-}
-function facingDeg() {
-  if (camera && THREE) {
-    if (!_fv) _fv = new THREE.Vector3();
-    camera.getWorldDirection(_fv);
-    return Math.atan2(-_fv.x, -_fv.z) * 180 / Math.PI;
-  }
-  return M.yaw * 180 / Math.PI;
-}
-var MM_W = 108, MM_H = 168;
-function updateMinimap() {
-  if (!mmWorld || !M.open) return;
-  var s = MM_W / 9.8, winH = MM_H / s, py = -M.z;
-  var oy = Math.max(-MAPTOP, Math.min(-MAPBOT - winH, py - winH / 2));
-  mmWorld.setAttribute("transform", "translate(" + (4.9 * s) + "," + (-oy * s) + ") scale(" + s + ")");
-  mmPlayer.setAttribute("transform", "translate(" + M.x + "," + (-M.z) + ") rotate(" + facingDeg() + ")");
-  if (M.mapOpen) updateFullMapPlayer();
 }
 function selectMapWork(p) {
   M.mapSel = { kind: "work", p: p };
@@ -1332,28 +1770,29 @@ function selectMapWork(p) {
   var d = dotPos(p);
   if (selRing) { selRing.setAttribute("cx", d.x); selRing.setAttribute("cy", -d.z); selRing.setAttribute("opacity", 1); }
 }
-function selectMapSpot(x, z) {
+function selectMapSpot(x, zMap) {
+  var z = -zMap;
+  var r = roomAt(x, z);
+  x = Math.max(r.x0 + 0.6, Math.min(r.x1 - 0.6, x));
+  z = Math.max(r.zN + 0.6, Math.min(r.zS - 0.6, z));
   M.mapSel = { kind: "spot", x: x, z: z };
-  var s = segAt(z);
-  mapInfo.textContent = tt(T.mapSpot) + (s ? " · " + tt(eraDef(s.era)[4]) : "");
+  mapInfo.textContent = tt(T.mapSpot) + " · " + (r.era ? tt(eraDef(r.era)[4]) : tt(T.musTitle));
   mapGoBtn.textContent = tt(T.mapGo);
   mapGoBtn.disabled = false;
   if (selRing) { selRing.setAttribute("cx", x); selRing.setAttribute("cy", -z); selRing.setAttribute("opacity", 1); }
 }
 function openMap() {
+  if (!M.open || M.glideLock) return;
   if (!M.mapsBuilt) buildMaps();
   buildFullMap();
   M.mapOpen = true;
   M.mapSel = null;
   mapInfo.textContent = "";
   mapGoBtn.disabled = true;
+  if (selRing) selRing.setAttribute("opacity", 0);
   mapModal.hidden = false;
-  requestAnimationFrame(function () {
-    if (!fullSvg) return;
-    var rect = fullSvg.getBoundingClientRect();
-    var playerY = ((-M.z) + MAPTOP) / (MAPTOP - MAPBOT) * rect.height;
-    mapBody.scrollTop = Math.max(0, playerY - mapBody.clientHeight / 2);
-  });
+  updateFullMapPlayer();
+  if (window.requestAnimationFrame) requestAnimationFrame(fitMap);
 }
 function closeMap() {
   M.mapOpen = false;
@@ -1393,8 +1832,11 @@ function pathGlideStep(now) {
     var sg = g.segs[i];
     if (dist <= acc + sg.d || i === g.segs.length - 1) {
       var lt = sg.d > 0 ? Math.max(0, Math.min(1, (dist - acc) / sg.d)) : 1;
+      var px0 = M.x, pz0 = M.z;
       M.x = sg.x0 + (sg.x1 - sg.x0) * lt;
       M.z = sg.z0 + (sg.z1 - sg.z0) * lt;
+      var pc2 = collide(M.x, M.z, px0, pz0);
+      M.x = pc2.x; M.z = pc2.z;
       break;
     }
     acc += sg.d;
@@ -1414,25 +1856,25 @@ function travelTo(sel) {
   if (COARSE) joy.classList.add("on");
   if (sel.kind === "work") {
     var p = sel.p, v = p.view;
-    startPathGlide([
-      { x: 0, z: M.z },
-      { x: 0, z: v.z },
-      { x: v.x, z: v.z, yaw: v.yaw }
-    ], function () { focusWork(p, false, false); });
+    var legs = routeLegs(v.x, v.z, p.room);
+    legs[legs.length - 1].yaw = v.yaw;
+    startPathGlide(legs, function () { focusWork(p, false, false); });
   } else {
+    var r = roomAt(sel.x, sel.z);
+    var legs2 = routeLegs(sel.x, sel.z, r);
     var dz = sel.z - M.z;
-    var fyaw = Math.abs(dz) > 0.4 ? (dz < 0 ? 0 : Math.PI) : M.yaw;
-    startPathGlide([
-      { x: 0, z: M.z },
-      { x: 0, z: sel.z },
-      { x: sel.x, z: sel.z, yaw: fyaw }
-    ], null);
+    legs2[legs2.length - 1].yaw = Math.abs(dz) > 0.4 ? (dz < 0 ? 0 : Math.PI) : M.yaw;
+    startPathGlide(legs2, null);
   }
 }
 miniMap.addEventListener("click", function () { openMap(); });
 miniMap.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
 mapCloseBtn.addEventListener("click", function () { closeMap(); });
 mapGoBtn.addEventListener("click", function () { travelTo(M.mapSel); });
+function buildMaps() {
+  buildMinimap();
+  M.mapsBuilt = true;
+}
 
 /* ---------------- input ---------------- */
 var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -1579,6 +2021,34 @@ function bindInput(cv) {
     joy.style.bottom = "calc(92px + env(safe-area-inset-bottom,0px))";
     if (!COARSE) joy.classList.remove("on");
   }
+  /* dash (hold) + jump — PHOTOS bindings: the buttons claim
+     their own touches at the source (pointerdown plus a
+     redundant touchstart for iOS WebViews); dash releases on
+     pointerup / cancel / lost capture */
+  function doJump() {
+    if (!M.open || M.focus || M.orb || M.glide || M.glideLock || detailIsOpen() || !panel.hidden || M.mapOpen) return;
+    if (M.yOff <= 0 && M.vy === 0) M.vy = 3.7;
+  }
+  (function () {
+    var off = function () { M.dashBtn = false; dashBtn.classList.remove("on"); };
+    var on = function (e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      M.dashBtn = true;
+      dashBtn.classList.add("on");
+      if (e && e.pointerId !== undefined) { try { dashBtn.setPointerCapture(e.pointerId); } catch (err) {} }
+    };
+    dashBtn.addEventListener("pointerdown", on);
+    dashBtn.addEventListener("touchstart", on, { passive: false });
+    dashBtn.addEventListener("pointerup", off);
+    dashBtn.addEventListener("pointercancel", off);
+    dashBtn.addEventListener("lostpointercapture", off);
+    dashBtn.addEventListener("touchend", off);
+    dashBtn.addEventListener("touchcancel", off);
+    var jmp = function (e) { if (e) { e.preventDefault(); e.stopPropagation(); } doJump(); };
+    jumpBtn.addEventListener("pointerdown", jmp);
+    jumpBtn.addEventListener("touchstart", jmp, { passive: false });
+    jumpBtn.addEventListener("click", jmp);
+  })();
   joy.addEventListener("pointerdown", function (e) {
     e.preventDefault(); e.stopPropagation();
     if (!COARSE || joyClaimed()) return;
@@ -1667,6 +2137,7 @@ window.addEventListener("keydown", function (e) {
     else closeMuseum();
     return;
   }
+  if (k === " " || k === "spacebar") { e.preventDefault(); doJump(); return; }
   M.keys[k] = true;
 });
 window.addEventListener("keyup", function (e) {
@@ -1676,7 +2147,7 @@ window.addEventListener("keyup", function (e) {
 overlay.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 overlay.addEventListener("gesturechange", function (e) { e.preventDefault(); });
 topBar.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
-[guideBtn, fsBtn, closeBtn, enterBtn, errBtn, mapCloseBtn, mapGoBtn].forEach(function (b) {
+[guideBtn, fsBtn, closeBtn, enterBtn, errBtn, mapCloseBtn, mapGoBtn, dashBtn, jumpBtn].forEach(function (b) {
   b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
   b.addEventListener("touchstart", function (e) { e.stopPropagation(); }, { passive: true });
 });
@@ -1690,6 +2161,24 @@ errBtn.addEventListener("click", function () { closeMuseum(); });
 
 /* ---------------- fullscreen (common fs-swipe route) ---------------- */
 var fsFallback = false;
+/* Fallback frame sizing follows the real visible viewport (same
+   pattern as MEDICINE's --m3-vvw/--m3-vvh): --am-vvw / --am-vvh carry
+   the visualViewport size, synced on resize, orientationchange and
+   visualViewport resize, so on WebViews where inset:0 / 100dvh track
+   the layout viewport instead of the visible one (in-app browsers)
+   the frame — and the guide card inside it — still fits the screen
+   the user actually sees. The vars only take effect under
+   .am-fs-fake; every other state keeps the plain CSS sizing. */
+function syncAmVv() {
+  var vv = window.visualViewport;
+  var w = vv ? Math.round(vv.width) : window.innerWidth;
+  var h = vv ? Math.round(vv.height) : window.innerHeight;
+  if (w > 0) overlay.style.setProperty("--am-vvw", w + "px");
+  if (h > 0) overlay.style.setProperty("--am-vvh", h + "px");
+}
+window.addEventListener("resize", syncAmVv);
+window.addEventListener("orientationchange", function () { setTimeout(syncAmVv, 120); });
+if (window.visualViewport) window.visualViewport.addEventListener("resize", syncAmVv);
 function fsActive() { return !!(document.fullscreenElement || document.webkitFullscreenElement || fsFallback); }
 function fsTouchIOS() {
   var p = navigator.platform || "", ua = navigator.userAgent || "";
@@ -1707,6 +2196,7 @@ function fsDisplayFull() { try { return !window.matchMedia || window.matchMedia(
 function enterFsFallback() {
   if (fsFallback) return;
   fsFallback = true;
+  syncAmVv();
   overlay.classList.add("am-fs-fake");
   try { document.documentElement.classList.add("am-fs-lock"); } catch (e) {}
   onFsChange();
@@ -1760,6 +2250,7 @@ function exitFs() {
   } catch (e) {}
 }
 function onFsChange() {
+  syncAmVv();
   M.fs = fsActive();
   fsBtn.innerHTML = M.fs ? SVG_FS_OUT : SVG_FS_IN;
   fsBtn.setAttribute("aria-label", tt(M.fs ? T.fullExit : T.full));
@@ -1797,7 +2288,13 @@ function animate(ts) {
     var rx = -f.z, rz = f.x;
     var tx = 0, tz = 0;
     if (M.joyOn) { tx += (f.x * -M.joyY + rx * M.joyX); tz += (f.z * -M.joyY + rz * M.joyX); }
-    var sp = 3.4;
+    /* PHOTOS dash grammar: the stick pushed to its edge is
+       the 5.2 tier; the held dash button (or Shift) is its
+       own faster tier at 7.8, so the button always makes a
+       perceptible difference. ART's walk tier stays 3.4. */
+    var joyMag = M.joyOn ? Math.hypot(M.joyX, M.joyY) : 0;
+    var sp = (M.dashBtn || M.keys["shift"]) ? 7.8 : (joyMag >= 0.95 ? 5.2 : 3.4);
+    M.dashTier = sp;
     if (M.keys["w"] || M.keys["arrowup"]) { tx += f.x; tz += f.z; }
     if (M.keys["s"] || M.keys["arrowdown"]) { tx -= f.x; tz -= f.z; }
     if (M.keys["a"] || M.keys["arrowleft"]) { tx -= rx; tz -= rz; }
@@ -1809,12 +2306,27 @@ function animate(ts) {
     M.vz += (tz - M.vz) * k;
     if (Math.abs(M.vx) > 0.001 || Math.abs(M.vz) > 0.001) moveBy(M.vx * dt, M.vz * dt);
   }
+  /* jump physics (PHOTOS values): a gravity arc advanced
+     every frame; landing is always the floor */
+  if (M.vy !== 0 || M.yOff > 0) {
+    M.vy -= 12.5 * dt;
+    M.yOff += M.vy * dt;
+    if (M.yOff <= 0) { M.yOff = 0; M.vy = 0; }
+    if (M.yOff > M.peakY) M.peakY = M.yOff;
+  }
   if (M.orb && !M.glide) orbitStep(dt);
   else {
-    camera.position.set(M.x, EYE + (M.lift || 0), M.z);
+    camera.position.set(M.x, EYE + (M.lift || 0) + (M.yOff || 0), M.z);
     camera.rotation.y = M.yaw;
     camera.rotation.x = 0;
   }
+  var actsOn = COARSE && !M.focus && !M.glide && !M.glideLock && !M.mapOpen && panel.hidden && !detailIsOpen();
+  if (actsOn !== M._actsOn) { M._actsOn = actsOn; acts.classList.toggle("on", !!actsOn); }
+  /* the minimap is walk chrome: while the guide panel is up
+     it would sit half under the panel (the owner's overlap
+     screenshot), so it yields until the panel closes */
+  var mmVis = panel.hidden;
+  if (mmVis !== M._mmVis) { M._mmVis = mmVis; miniMap.style.visibility = mmVis ? "" : "hidden"; }
   updateMinimap();
   var s = segAt(M.z);
   if (s && s.era !== lastEra) { lastEra = s.era; refreshHud(); }
@@ -1840,7 +2352,6 @@ function openMuseum() {
   overlay.hidden = false;
   applyTexts();
   if (M.built) {
-    panel.hidden = false;
     relocateDetail();
     onResize();
     lastTs = 0;
@@ -1869,7 +2380,6 @@ function openMuseum() {
     M.built = true;
     veil.hidden = true;
     if (!M.open) return; /* closed while building: finish quietly */
-    panel.hidden = false;
     relocateDetail();
     applyTexts();
     onResize();
@@ -1886,6 +2396,7 @@ function closeMuseum() {
   M.open = false;
   window.__ART_MUSEUM__.open = false;
   M.orb = null; M.pathGlide = null; M.glideLock = false; M.lift = 0;
+  M.yOff = 0; M.vy = 0; M.dashBtn = false; dashBtn.classList.remove("on");
   if (M.mapOpen) closeMap();
   overlay.hidden = true;
   panel.hidden = true;
