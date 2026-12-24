@@ -154,8 +154,10 @@ function buildWall(i){
   var w = byIdx.get(i);
   var html = "";
   if (rec.vols && rec.vols.length) {
+    // 見出しの総数は壁の実データと一致させる。データ側の総数が古い場合は取得済みの実巻数を正とする。
+    var effTotal = Math.max(rec.total || 0, rec.vols.length);
     html += '<div class="vw-sec"><h4 class="vw-h">' + esc(t("wall")) + '</h4>' +
-      '<div class="vw-count">' + esc(countLabel(rec.vols.length, rec.total)) + '</div><div class="vw-grid">';
+      '<div class="vw-count">' + esc(countLabel(rec.vols.length, effTotal)) + '</div><div class="vw-grid">';
     rec.vols.forEach(function(v){
       html += '<button type="button" class="vw-tile" data-vw-vol="' + v.n + '">';
       if (v.cov) html += '<img class="vw-cov" loading="lazy" alt="" src="img/vol/' + i + '-v' + v.n + '.jpg">';
