@@ -1,34 +1,63 @@
-/* STUDIO Universe — constellation view. Layout basis (shown in UI too):
-   - Constellation (room) centre positions: seeded Fibonacci sphere, then pulled
-     together in proportion to real cross-room link counts (index.crossEdges).
-   - Star positions inside a constellation: force layout over the room's real
-     relation edges (index.edges: shared genre/era/author/field etc.), so the
-     constellation's shape IS the shape of the cards' relationships.
-   - Star size/brightness: card.b = per-room log-normalised representative number.
+/* STUDIO Universe — look-up celestial dome edition.
+   Layout basis (shown in UI too):
+   - You stand at the centre and look UP: constellation centres live on a
+     celestial dome (radius DOME). Their directions are a mapping of the
+     original data layout: centres were placed on a sphere by cross-room
+     link density (real data), then azimuth was kept and the sphere's
+     up/down was remapped to dome elevation (10..82 deg), so the data's
+     neighbourhood relations survive the mapping.
+   - Constellation size = card count of the room. Star brightness =
+     per-room log-normalised representative number (card.b).
+   - Star positions / relation lines inside a constellation come only from
+     real field matches (genre / era / author / field) in the index.
+   - The constellation FIGURE of each room is drawn BY the stars and lines
+     themselves: bright figure-stars + connecting lines trace a motif taken
+     from the room's own content (SOUND = record, MEDICINE = capsule, ...),
+     over a very faint filled silhouette. Toggle OFF -> lines & silhouette
+     disappear, only stars remain.
+   - Sun = textured 3D body (portal entrance). Earth = real Blue Marble
+     texture 3D globe; approach it and every place-backed card (ART works
+     + UNESCO World Heritage) stands at its real latitude/longitude with
+     the reason shown on its card.
+   Controls: drag = look around (grab the sky) / rotate globe in earth
+   mode; pinch = smooth focal zoom (sky: fov, earth: dolly); wheel = zoom
+   at cursor; tap = select; double-tap / home button = back to full sky.
    No auto-rotation. */
-// ART globe (place-pin globe) is live inside the ART room page; the globe view
-// is the #globeWrap section of that page (globe.js, published 2026-12-23).
 window.STUDIO_EARTH_GLOBE_URL='https://christopher-studio.github.io/art/#globeWrap';
 const $=s=>document.querySelector(s);
 const qs=new URLSearchParams(location.search);
 let LANG=qs.get('lang')||'ja';
-const T={ja:{basis:'星座の大きさ＝その部屋のカード数。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）。星の明るさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）。星の配置と線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。関係のない星は結ばない。太陽＝ポータル、地球＝場所ピン地球儀への入口。',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',pins:'場所ピン（座標つきカード）'},
-en:{basis:'Constellation size = card count of the room. Distance between constellations = cross-room link density (counted from real data). Star brightness = representative number (citations / popularity / sales...), log-normalised per room. Star positions and lines come only from real field matches (genre / era / author / field). Unrelated stars are never linked. Sun = portal, Earth = place-pin globe entrance.',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',pins:'Place pins (cards with coordinates)'}};
-let IDX, scene, camera, renderer, group, ray;
-let centers={}, roomObjs={}, focusRoom=null, camDist=260, targetDist=260;
-let sunMesh, earthMesh, artPlanes=[], labelEls={}, targetQuat=null;
+const T={ja:{basis:'見上げ配置：あなたを中心に、星座を天球ドームへ写した配置です。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で決めた球面レイアウトの方位と上下関係を保ったまま、高度10〜82度のドームへ移しました。星座の大きさ＝その部屋のカード数。星の明るさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}'},
+en:{basis:'Look-up layout: you stand at the centre and the constellations are mapped onto a celestial dome. Their directions keep the azimuth and up/down order of the original sphere layout, which was computed from real cross-room link density, remapped to dome elevations of 10-82 degrees — so the data neighbourhoods survive. Constellation size = card count of the room. Star brightness = representative number (citations / popularity / sales...), log-normalised per room. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates).',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}'}};
+let IDX, scene, camera, renderer, ray;
+let centers={}, roomObjs={}, focusRoom=null, focusBody=null;
+const DOME=400, ER=30;
+let yaw=0, pitch=0.46, fov=58, tYaw=0, tPitch=0.46, tFov=58;
+const HOME={yaw:0,pitch:0.46,fov:58};
+let sunMesh, sunGlow, earthMesh, earthGroup, earthSpin, earthGlow, pinPts=null, pinData=[];
+let earthReady=false, earthLoading=false, mode='sky', transT=0;
+let earthDist=ER*3.6, tEarthDist=ER*3.6;
+let figOn=qs.get('fig')!=='off';
+let pointMats=[];
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
 function mulberry(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function nearestAngle(a,ref){while(a-ref>Math.PI)a-=2*Math.PI;while(a-ref<-Math.PI)a+=2*Math.PI;return a}
+function latLon(lat,lon,r){var phi=(90-lat)*Math.PI/180,theta=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta))}
 async function load(){ IDX=await (await fetch('universe-index.json')).json(); build(); animate();
   const f=qs.get('focus'); if(f&&centers[f]) focusOn(f);
   if(qs.get('card')){ const [r,i]=qs.get('card').split(':'); const cs=IDX.cards.filter(c=>c.room===r); const c=cs[+i||0]; if(c) showCard(c); }
-  if(qs.get('earth')) showEarth(); if(qs.get('sun')) showSun(); }
+  if(qs.get('earth')) showEarth(); if(qs.get('sun')) showSun();
+  if(qs.get('earthmode')){ focusBody='earth'; enterEarth(); } }
+function pointsMaterial(){ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,uniforms:{uPx:{value:600}},
+  vertexShader:'attribute float psize; varying vec3 vC; uniform float uPx; void main(){vC=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=psize*uPx/max(1.0,-mv.z); gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'varying vec3 vC; void main(){ vec2 d=gl_PointCoord-0.5; float a=smoothstep(0.5,0.05,length(d)); gl_FragColor=vec4(vC,a); }'});
+  pointMats.push(m); return m; }
 function build(){
-  scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x05070f,0.0011);
-  camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3000); camera.position.set(0,30,260);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3000); camera.position.set(0,0,0);
   renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   renderer.setSize(innerWidth,innerHeight); $('#app').prepend(renderer.domElement);
-  group=new THREE.Group(); scene.add(group);
   const cross={}; IDX.crossEdges.forEach(e=>{const a=e.from.split(':')[0],b=e.to.split(':')[0]; if(a===b)return; const k=[a,b].sort().join('|'); cross[k]=(cross[k]||0)+1;});
   const rooms=IDX.rooms; const N=rooms.length; const pos=[];
   rooms.forEach((r,i)=>{ const y=1-(i/Math.max(1,N-1))*2, rad=Math.sqrt(Math.max(0,1-y*y)), th=i*2.39996;
@@ -39,88 +68,325 @@ function build(){
       const f=(d-want)*0.004; const dir=pos[j].clone().sub(pos[i]).normalize();
       pos[i].addScaledVector(dir,f); pos[j].addScaledVector(dir,-f); }); });
     pos.forEach(p=>p.setLength(105)); }
-  rooms.forEach((r,i)=>centers[r.id]=pos[i]);
+  /* map the data sphere onto the look-up dome: keep azimuth, remap the
+     sphere's up/down (unit y in [-1,1]) to dome elevation 10..82 degrees */
+  rooms.forEach((r,i)=>{ const d=pos[i].clone().normalize(); const az=Math.atan2(d.z,d.x);
+    const el=(10+(d.y*0.5+0.5)*(82-10))*Math.PI/180;
+    centers[r.id]=new THREE.Vector3(Math.cos(el)*Math.cos(az),Math.sin(el),Math.cos(el)*Math.sin(az)).multiplyScalar(DOME); });
   const byRoom={}; IDX.cards.forEach(c=>{(byRoom[c.room]=byRoom[c.room]||[]).push(c)});
   const edgesByRoom={}; IDX.edges.forEach(e=>{(edgesByRoom[e.room]=edgesByRoom[e.room]||[]).push(e)});
+  const figGroup=new THREE.Group(); scene.add(figGroup);
   rooms.forEach(r=>{
     const cs=byRoom[r.id]||[]; if(!cs.length)return;
     const idxOf={}; cs.forEach((c,i)=>idxOf[c.id]=i);
     const rnd=mulberry(Math.floor(hash(r.id)*1e9));
-    const R=7+Math.sqrt(cs.length)*1.35;
+    const R=7+Math.sqrt(cs.length)*1.35, S=DOME/105, Rloc=R*S;
     const P=cs.map(()=>{const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*R;return{x:Math.cos(a)*d,y:Math.sin(a)*d}});
     const es=(edgesByRoom[r.id]||[]).filter(e=>idxOf[e.from]!=null&&idxOf[e.to]!=null).map(e=>[idxOf[e.from],idxOf[e.to]]);
     for(let it=0;it<46;it++){ es.forEach(([a,b])=>{const A=P[a],B=P[b];const dx=B.x-A.x,dy=B.y-A.y;A.x+=dx*0.02;A.y+=dy*0.02;B.x-=dx*0.02;B.y-=dy*0.02;});
       P.forEach((p,i)=>{p.x*=0.995;p.y*=0.995; const o=P[(i*7+3)%P.length]; const dx=p.x-o.x,dy=p.y-o.y,d2=dx*dx+dy*dy+4; p.x+=dx/d2*0.6; p.y+=dy/d2*0.6;}); }
-    const C=centers[r.id]; const up=Math.abs(C.y)>90?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0);
+    const C=centers[r.id]; const up=Math.abs(C.y)>DOME*0.92?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0);
     const tx=new THREE.Vector3().crossVectors(up,C).normalize(); const ty=new THREE.Vector3().crossVectors(C,tx).normalize();
     const geo=new THREE.BufferGeometry(); const arr=new Float32Array(cs.length*3); const col=new Float32Array(cs.length*3); const siz=new Float32Array(cs.length);
     const base=new THREE.Color(r.color);
-    cs.forEach((c,i)=>{ const v=C.clone().addScaledVector(tx,P[i].x).addScaledVector(ty,P[i].y); c._v=v;
-      arr.set([v.x,v.y,v.z],i*3); const cc=base.clone().lerp(new THREE.Color('#ffffff'),(c.b||0.4)*0.45); col.set([cc.r,cc.g,cc.b],i*3); siz[i]=1.1+(c.b||0.4)*2.6; });
+    cs.forEach((c,i)=>{ const v=C.clone().addScaledVector(tx,P[i].x*S).addScaledVector(ty,P[i].y*S); c._v=v;
+      arr.set([v.x,v.y,v.z],i*3); const cc=base.clone().lerp(new THREE.Color('#ffffff'),(c.b||0.4)*0.45); col.set([cc.r,cc.g,cc.b],i*3); siz[i]=0.7+(c.b||0.4)*1.5; });
     geo.setAttribute('position',new THREE.BufferAttribute(arr,3)); geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
-    const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,
-      vertexShader:'attribute float psize; varying vec3 vC; void main(){vC=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=psize*(240.0/-mv.z); gl_Position=projectionMatrix*mv;}',
-      fragmentShader:'varying vec3 vC; void main(){ vec2 d=gl_PointCoord-0.5; float a=smoothstep(0.5,0.05,length(d)); gl_FragColor=vec4(vC,a); }'});
-    const pts=new THREE.Points(geo,mat); pts.userData.room=r.id; group.add(pts);
+    const pts=new THREE.Points(geo,pointsMaterial()); pts.userData.room=r.id; scene.add(pts);
     const lg=new THREE.BufferGeometry(); const la=new Float32Array(es.length*6);
     es.forEach((e,i)=>{ const A=cs[e[0]]._v,B=cs[e[1]]._v; la.set([A.x,A.y,A.z,B.x,B.y,B.z],i*6); });
     lg.setAttribute('position',new THREE.BufferAttribute(la,3));
-    const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:r.color,transparent:true,opacity:0.4})); lines.visible=false; group.add(lines);
-    const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); cv.width=cv.height=512; cv.getContext('2d').drawImage(img,0,0,512,512);
-      const tex=new THREE.CanvasTexture(cv); const pm=new THREE.Mesh(new THREE.PlaneGeometry(R*2.5,R*2.5),
-        new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:+$('#rng-op').value/100,depthWrite:false}));
-      pm.position.copy(C).addScaledVector(C.clone().normalize(),-4); pm.lookAt(pm.position.clone().add(C)); group.add(pm); artPlanes.push(pm); };
-    img.src='illustrations/'+r.id+'.svg';
-    roomObjs[r.id]={pts,lines,R};
+    const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:r.color,transparent:true,opacity:0.4})); lines.visible=false; scene.add(lines);
+    const fig=buildFigure(r.id,C,tx,ty,Rloc,r.color); figGroup.add(fig);
+    roomObjs[r.id]={pts,lines,R:Rloc,fig};
     const el=document.createElement('div'); el.className='lbl'; el.textContent=(LANG==='ja'?r.name.ja:r.name.en)+' '+cs.length; el.style.color=r.color;
-    $('#labels').appendChild(el); labelEls[r.id]=el;
+    $('#labels').appendChild(el); roomObjs[r.id].label=el;
     const row=document.createElement('button'); row.className='room-row';
     row.innerHTML='<span class="dot" style="background:'+r.color+'"></span>'+(LANG==='ja'?r.name.ja:r.name.en)+'<span class="cnt">'+cs.length+'</span>';
     row.onclick=()=>focusOn(r.id); $('#rooms').appendChild(row);
   });
-  sunMesh=new THREE.Mesh(new THREE.SphereGeometry(5.5,32,32),new THREE.MeshBasicMaterial({color:0xffc94d})); group.add(sunMesh);
-  const glow=new THREE.Mesh(new THREE.SphereGeometry(8.5,32,32),new THREE.MeshBasicMaterial({color:0xff9d2e,transparent:true,opacity:0.25})); group.add(glow);
-  earthMesh=new THREE.Mesh(new THREE.SphereGeometry(3.4,32,32),new THREE.MeshBasicMaterial({color:0x3d7bd9})); earthMesh.position.set(34,10,18); group.add(earthMesh);
+  /* --- Sun: real-look textured 3D body (procedural solar surface) --- */
+  const sunDir=new THREE.Vector3(-0.38,0.52,-0.76).normalize();
+  sunMesh=new THREE.Mesh(new THREE.SphereGeometry(22,48,32),new THREE.MeshBasicMaterial({map:sunTexture()}));
+  sunMesh.position.copy(sunDir).multiplyScalar(DOME-60); scene.add(sunMesh);
+  sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:0xffb84d,transparent:true,opacity:0.85,depthWrite:false}));
+  sunGlow.scale.set(120,120,1); sunGlow.position.copy(sunMesh.position); scene.add(sunGlow);
+  /* --- Earth: real Blue Marble texture 3D globe (same file ART uses) --- */
+  earthGroup=new THREE.Group(); const earthDir=new THREE.Vector3(0.28,0.34,-0.90).normalize();
+  earthGroup.position.copy(earthDir).multiplyScalar(DOME-110); scene.add(earthGroup);
+  earthSpin=new THREE.Group(); earthGroup.add(earthSpin);
+  const earthMat=new THREE.MeshBasicMaterial({color:0x8fb6e8});
+  earthMesh=new THREE.Mesh(new THREE.SphereGeometry(ER,64,48),earthMat); earthSpin.add(earthMesh);
+  new THREE.TextureLoader().load('../art/img/earth-blue-marble.jpg',t=>{ earthMat.map=t; earthMat.color.set(0xffffff); earthMat.needsUpdate=true; });
+  earthGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:0x4d8dff,transparent:true,opacity:0.5,depthWrite:false}));
+  earthGlow.scale.set(ER*2.9,ER*2.9,1); earthGroup.add(earthGlow);
+  applyFigOpacity(); if(!figOn) figGroup.visible=false;
+  window.__FIGGROUP__=figGroup;
   bindInput();
+  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls}),
+    centers, roomObjs, earthGroup, earthSpin,
+    screenDir:(nx,ny)=>{ const v=new THREE.Vector3(nx*Math.tan(camera.fov*Math.PI/360)*camera.aspect,ny*Math.tan(camera.fov*Math.PI/360),-1).normalize(); return v.applyQuaternion(camera.quaternion); },
+    project:(v)=>{ camera.updateMatrixWorld(); const vv=(v.isVector3?v:new THREE.Vector3(v.x,v.y,v.z)).clone(); const p=vv.project(camera); return {x:(p.x*0.5+0.5)*innerWidth,y:(-p.y*0.5+0.5)*innerHeight,z:p.z}; },
+    pins:()=>pinData.map(p=>({kind:p.kind,lat:p.lat,lng:p.lng,n:p.items?p.items.length:1,pos:p.pos.toArray()})),
+    setView:(y,p2,f)=>{ tYaw=yaw=y; tPitch=pitch=p2; if(f){tFov=fov=f;} } };
 }
-function focusOn(room){ focusRoom=room; targetDist=105+(roomObjs[room]?roomObjs[room].R*2.4:40);
-  targetQuat=new THREE.Quaternion().setFromUnitVectors(centers[room].clone().normalize(),new THREE.Vector3(0,0,1));
+function sunTexture(){ const cv=document.createElement('canvas'); cv.width=512; cv.height=256; const g=cv.getContext('2d');
+  const grad=g.createLinearGradient(0,0,0,256); grad.addColorStop(0,'#ffc65c'); grad.addColorStop(0.5,'#ff9e2c'); grad.addColorStop(1,'#ffc65c');
+  g.fillStyle=grad; g.fillRect(0,0,512,256);
+  const pal=['#ffd97a','#ffb84d','#ff8f1f','#fff3b0','#f78d2e','#ffe9a8'];
+  const rnd=mulberry(20261223);
+  for(let i=0;i<15000;i++){ const x=rnd()*512,y=rnd()*256,r=0.5+rnd()*1.9; g.globalAlpha=0.05+rnd()*0.22; g.fillStyle=pal[Math.floor(rnd()*pal.length)];
+    g.beginPath(); g.arc(x,y,r,0,7); g.fill(); }
+  for(let i=0;i<260;i++){ const x=rnd()*512,y=rnd()*256,r=2+rnd()*6; g.globalAlpha=0.05+rnd()*0.10; g.fillStyle='#e07b16';
+    g.beginPath(); g.arc(x,y,r,0,7); g.fill(); }
+  g.globalAlpha=1; return new THREE.CanvasTexture(cv); }
+function glowTexture(){ const cv=document.createElement('canvas'); cv.width=cv.height=128; const g=cv.getContext('2d');
+  const gr=g.createRadialGradient(64,64,2,64,64,64); gr.addColorStop(0,'rgba(255,255,255,0.9)'); gr.addColorStop(0.35,'rgba(255,255,255,0.28)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=gr; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(cv); }
+/* ---------- constellation figures: the motif drawn BY stars + lines ---------- */
+function figBuilder(){ const g={pts:[],edges:[],fill:null};
+  g.pt=(x,y,b)=>{ g.pts.push([x,y,b==null?1:b]); return g.pts.length-1; };
+  g.ln=(a,b)=>{ g.edges.push([a,b]); };
+  g.seg=(x1,y1,x2,y2,b)=>{ const a=g.pt(x1,y1,b),c=g.pt(x2,y2,b); g.ln(a,c); return [a,c]; };
+  g.poly=(coords,b,close)=>{ const ids=coords.map(c=>g.pt(c[0],c[1],b)); for(let i=0;i<ids.length-1;i++)g.ln(ids[i],ids[i+1]); if(close!==false&&ids.length>2)g.ln(ids[ids.length-1],ids[0]); return ids; };
+  g.ring=(cx,cy,r,n,b,a0,a1)=>{ const ids=[]; const A0=a0||0,A1=a1==null?Math.PI*2:a1; for(let i=0;i<n;i++){ const a=A0+(A1-A0)*(n===1?0:i/(a1==null?n:n-1)); ids.push(g.pt(cx+Math.cos(a)*r,cy+Math.sin(a)*r,b)); }
+    for(let i=0;i<ids.length-1;i++)g.ln(ids[i],ids[i+1]); if(a1==null&&ids.length>2)g.ln(ids[ids.length-1],ids[0]); return ids; };
+  return g; }
+const FIGURES={
+film(){ const g=figBuilder(); const r1=g.ring(-0.28,0.52,0.30,8,1); const c1=g.pt(-0.28,0.52,1.2); for(let i=0;i<8;i+=2)g.ln(c1,r1[i]);
+  const r2=g.ring(0.34,0.58,0.23,8,0.9); const c2=g.pt(0.34,0.58,1.1); for(let i=0;i<8;i+=2)g.ln(c2,r2[i]);
+  g.fill=g.poly([[-0.62,-0.30],[-0.62,0.18],[0.30,0.18],[0.30,-0.30]],1);
+  g.seg(0.30,-0.02,0.80,0.10,0.9); g.seg(0.30,-0.18,0.80,-0.14,0.9); g.seg(0.80,0.10,0.80,-0.14,0.9);
+  g.seg(-0.45,-0.30,-0.58,-0.74,0.7); g.seg(0.10,-0.30,0.16,-0.74,0.7); g.seg(-0.18,-0.30,-0.18,-0.74,0.7); return g; },
+anime(){ const g=figBuilder(); g.fill=g.poly([[-0.70,-0.45],[-0.70,0.45],[0.70,0.45],[0.70,-0.45]],1);
+  g.poly([[-0.52,-0.28],[-0.52,0.30],[0.38,0.30],[0.38,-0.28]],0.8);
+  g.seg(0,0.45,-0.46,0.86,0.9); g.seg(0,0.45,0.44,0.88,0.9); g.pt(-0.46,0.86,1.2); g.pt(0.44,0.88,1.2);
+  g.pt(0.56,0.16,0.8); g.pt(0.56,-0.10,0.8); g.seg(-0.4,-0.45,-0.48,-0.62,0.7); g.seg(0.4,-0.45,0.48,-0.62,0.7); return g; },
+comics(){ const g=figBuilder(); g.fill=g.poly([[-0.75,0.50],[0,0.34],[0.75,0.50],[0.75,-0.42],[0,-0.58],[-0.75,-0.42]],1);
+  g.seg(0,0.34,0,-0.58,0.9); g.seg(-0.68,-0.04,-0.08,-0.12,0.7); g.seg(-0.68,0.22,-0.08,0.14,0.7);
+  g.seg(0.38,0.42,0.38,-0.44,0.7); g.seg(0.07,0.03,0.68,0.09,0.7); return g; },
+art(){ const g=figBuilder(); g.fill=g.poly([[-0.72,-0.55],[-0.72,0.60],[0.45,0.60],[0.45,-0.55]],1);
+  g.poly([[-0.58,-0.41],[-0.58,0.46],[0.31,0.46],[0.31,-0.41]],0.8);
+  g.poly([[-0.58,-0.10],[-0.30,0.18],[-0.12,-0.02],[0.08,0.22],[0.31,-0.05]],0.9,false);
+  g.ring(0.10,0.31,0.07,6,1.1); const pal=g.ring(0.64,-0.36,0.26,9,0.95); g.ring(0.70,-0.28,0.06,5,0.7); return g; },
+papers(){ const g=figBuilder(); g.fill=g.poly([[-0.55,-0.62],[-0.55,0.62],[0.25,0.62],[0.25,-0.62]],1);
+  g.seg(-0.42,0.42,0.12,0.42,0.7); g.seg(-0.42,0.22,0.12,0.22,0.7); g.seg(-0.42,0.02,0.02,0.02,0.7);
+  g.ring(0.33,-0.22,0.34,10,1.1); g.seg(0.57,-0.46,0.86,-0.76,1); return g; },
+brain(){ const g=figBuilder(); const ids=[]; for(let i=0;i<16;i++){ const a=i/16*Math.PI*2; const r=0.62*(1+0.10*Math.sin(3*a+1)+0.07*Math.sin(5*a)); ids.push(g.pt(Math.cos(a)*r,Math.sin(a)*r,1)); }
+  for(let i=0;i<16;i++)g.ln(ids[i],ids[(i+1)%16]); g.fill=ids;
+  const n1=g.pt(-0.25,0.15,1.1),n2=g.pt(0.05,0.32,1),n3=g.pt(0.28,-0.05,1.1),n4=g.pt(-0.08,-0.28,1),n5=g.pt(-0.38,-0.18,0.9);
+  g.ln(n1,n2); g.ln(n2,n3); g.ln(n3,n4); g.ln(n4,n1); g.ln(n1,n5); g.ln(n4,n5); g.ln(n1,n3); return g; },
+sound(){ const g=figBuilder(); g.fill=g.ring(0,0.08,0.70,18,1); g.ring(0,0.08,0.44,12,0.75); g.ring(0,0.08,0.27,10,0.9); g.pt(0,0.08,1.3);
+  g.seg(0.80,0.78,0.30,0.24,0.9); g.pt(0.80,0.78,1.1);
+  const wv=[[-0.70,-0.80],[-0.47,-0.68],[-0.24,-0.86],[-0.01,-0.72],[0.22,-0.88],[0.45,-0.70],[0.68,-0.82]]; g.poly(wv,0.8,false); return g; },
+cocktails(){ const g=figBuilder(); const bowl=g.ring(0,0.30,0.62,9,1,Math.PI,Math.PI*2); g.fill=bowl.concat([]);
+  g.seg(-0.62,0.30,0.62,0.30,0.9); g.seg(0,-0.32,0,-0.62,0.9); g.seg(-0.34,-0.66,0.34,-0.66,0.9);
+  g.ring(0.38,0.52,0.11,7,1.2); g.seg(0.38,0.63,0.54,0.82,0.8); return g; },
+tobacco(){ const g=figBuilder(); g.fill=g.poly([[0,0.86],[0.34,0.45],[0.42,0],[0.30,-0.45],[0,-0.82],[-0.30,-0.45],[-0.42,0],[-0.34,0.45]],1);
+  g.seg(0,0.86,0,-0.82,0.9); g.seg(0,0.30,0.30,0.42,0.65); g.seg(0,0.30,-0.30,0.42,0.65); g.seg(0,-0.10,0.34,-0.02,0.65); g.seg(0,-0.10,-0.34,-0.02,0.65); g.seg(0,-0.45,0.26,-0.36,0.65); g.seg(0,-0.45,-0.26,-0.36,0.65); return g; },
+manner(){ const g=figBuilder(); g.fill=g.poly([[-0.55,0.25],[-0.42,-0.28],[0.42,-0.28],[0.55,0.25]],1);
+  g.seg(-0.55,0.25,0.55,0.25,0.9); g.poly([[0.55,0.12],[0.80,0.02],[0.55,-0.18]],0.9,false);
+  g.poly([[-0.62,-0.46],[-0.2,-0.52],[0.2,-0.52],[0.62,-0.46]],0.8,false);
+  g.poly([[-0.22,0.46],[-0.30,0.62],[-0.20,0.78]],0.75,false); g.poly([[0.14,0.46],[0.06,0.62],[0.16,0.78]],0.75,false); return g; },
+hands(){ const g=figBuilder();
+  /* two raised hands, mirrored: palm + four fingers + thumb + wrist */
+  const mk=(s)=>{ const palm=g.pt(s*0.30,-0.20,1.05);
+    [[0.52,0.36],[0.37,0.52],[0.19,0.54],[0.03,0.44]].forEach(p=>{ const tip=g.pt(s*p[0],p[1],1); g.ln(palm,tip); });
+    const th=g.pt(s*0.06,0.06,0.9); g.ln(palm,th); const wr=g.pt(s*0.36,-0.62,0.8); g.ln(palm,wr); };
+  mk(1); mk(-1); return g; },
+medicine(){ const g=figBuilder(); const a=Math.PI/5, u=[Math.cos(a),Math.sin(a)], n=[-Math.sin(a),Math.cos(a)], L=0.40, r=0.29;
+  const A=[u[0]*L,u[1]*L], B=[-u[0]*L,-u[1]*L]; const ids=[];
+  for(let i=0;i<=5;i++){ const t=a+Math.PI/2-(i/5)*Math.PI; ids.push(g.pt(A[0]+Math.cos(t)*r,A[1]+Math.sin(t)*r,1)); }
+  for(let i=0;i<=5;i++){ const t=a-Math.PI/2-(i/5)*Math.PI; ids.push(g.pt(B[0]+Math.cos(t)*r,B[1]+Math.sin(t)*r,1)); }
+  for(let i=0;i<ids.length;i++)g.ln(ids[i],ids[(i+1)%ids.length]); g.fill=ids;
+  const b1=g.pt(n[0]*r*0.98,n[1]*r*0.98,0.9), b2=g.pt(-n[0]*r*0.98,-n[1]*r*0.98,0.9); g.ln(b1,b2);
+  g.seg(-0.62,0.48,-0.62,0.78,1); g.seg(-0.77,0.63,-0.47,0.63,1); return g; },
+cosmos(){ const g=figBuilder(); const d=[0.83,0.55], nn=[-0.55,0.83];
+  const off=(p,s)=>[p[0]+nn[0]*s,p[1]+nn[1]*s]; const P0=[-0.55,-0.32], P1=[0.32,0.40];
+  const a1=off(P0,0.10),a2=off(P1,0.10),b1=off(P0,-0.10),b2=off(P1,-0.10);
+  g.poly([a1,a2,b2,b1],1); g.seg(-0.10,-0.02,-0.10,-0.30,0.9);
+  g.seg(-0.10,-0.30,-0.48,-0.76,0.85); g.seg(-0.10,-0.30,-0.02,-0.80,0.85); g.seg(-0.10,-0.30,0.40,-0.72,0.85);
+  g.ring(0.64,0.58,0.23,8,1.05,Math.PI*0.45,Math.PI*1.55); g.ring(0.72,0.58,0.17,7,0.8,Math.PI*0.5,Math.PI*1.5); return g; },
+vocab(){ const g=figBuilder(); g.fill=g.poly([[-0.75,0.48],[0,0.32],[0.75,0.48],[0.75,-0.40],[0,-0.56],[-0.75,-0.40]],1);
+  g.seg(0,0.32,0,-0.56,0.9);
+  g.seg(-0.46,-0.24,-0.28,0.26,1); g.seg(-0.28,0.26,-0.10,-0.24,1); g.seg(-0.38,-0.03,-0.18,-0.03,0.9);
+  g.seg(0.10,0.16,0.64,0.22,0.7); g.seg(0.10,-0.10,0.64,-0.04,0.7); return g; },
+atlas(){ const g=figBuilder(); g.fill=g.ring(-0.15,0.05,0.55,16,1);
+  g.poly([[-0.15,0.80],[0.58,0.05],[-0.15,-0.70],[-0.88,0.05]],0.95); g.poly([[-0.15,0.42],[0.20,0.05],[-0.15,-0.32],[-0.50,0.05]],0.8);
+  g.ring(0.64,-0.42,0.13,7,1.1); g.seg(0.64,-0.55,0.64,-0.80,1); return g; },
+photos(){ const g=figBuilder(); g.fill=g.poly([[-0.72,-0.42],[-0.72,0.38],[0.72,0.38],[0.72,-0.42]],1);
+  g.poly([[-0.25,0.38],[-0.25,0.55],[0.02,0.55],[0.02,0.38]],0.85); g.poly([[0.44,0.38],[0.44,0.50],[0.62,0.50],[0.62,0.38]],0.85);
+  g.ring(0,-0.02,0.30,12,1.05); g.ring(0,-0.02,0.17,9,0.9); g.pt(0,-0.02,1.3); g.pt(0.52,0.20,0.9); g.pt(-0.52,0.20,0.8); return g; },
+law(){ const g=figBuilder();
+  g.seg(-0.8,0.55,0.8,0.55,1); g.seg(0,0.72,0,-0.70,1); g.pt(0,0.86,1.25);
+  g.seg(-0.36,-0.70,0.36,-0.70,0.95);
+  g.seg(-0.8,0.55,-0.97,0.04,0.9); g.seg(-0.8,0.55,-0.63,0.04,0.9);
+  g.poly([[-0.97,0.04],[-0.88,-0.10],[-0.72,-0.10],[-0.63,0.04]],0.95,false);
+  g.seg(0.8,0.55,0.97,0.04,0.9); g.seg(0.8,0.55,0.63,0.04,0.9);
+  g.poly([[0.97,0.04],[0.88,-0.10],[0.72,-0.10],[0.63,0.04]],0.95,false);
+  return g; },
+arcade(){ const g=figBuilder(); g.fill=g.poly([[-0.55,-0.62],[0.35,-0.62],[0.22,-0.30],[-0.42,-0.30]],1);
+  g.seg(-0.10,-0.30,0.05,0.26,0.95); g.ring(0.08,0.44,0.17,9,1.15);
+  g.ring(0.02,-0.44,0.055,6,0.8); g.ring(0.20,-0.46,0.055,6,0.8);
+  g.ring(0.68,0.56,0.20,10,1.05); g.ring(0.68,0.56,0.11,7,0.8); return g; }
+};
+function buildFigure(room,C,tx,ty,Rloc,colorHex){
+  const def=(FIGURES[room]||FIGURES.sound)(); const grp=new THREE.Group();
+  const S=Rloc*1.12, base=new THREE.Color(colorHex);
+  const posOf=(p)=>C.clone().addScaledVector(tx,p[0]*S).addScaledVector(ty,p[1]*S);
+  const n=def.pts.length, arr=new Float32Array(n*3), col=new Float32Array(n*3), siz=new Float32Array(n);
+  def.pts.forEach((p,i)=>{ const v=posOf(p); arr.set([v.x,v.y,v.z],i*3);
+    const cc=new THREE.Color('#ffffff').lerp(base,0.45); col.set([cc.r,cc.g,cc.b],i*3); siz[i]=1.05+p[2]*1.5; });
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
+  grp.add(new THREE.Points(geo,pointsMaterial()));
+  const la=new Float32Array(def.edges.length*3*2), lc=new Float32Array(def.edges.length*3*2);
+  const lcCol=base.clone().lerp(new THREE.Color('#ffffff'),0.35);
+  def.edges.forEach((e,i)=>{ const A=posOf(def.pts[e[0]]),B=posOf(def.pts[e[1]]); la.set([A.x,A.y,A.z,B.x,B.y,B.z],i*6);
+    lc.set([lcCol.r,lcCol.g,lcCol.b,lcCol.r,lcCol.g,lcCol.b],i*6); });
+  const lgeo=new THREE.BufferGeometry(); lgeo.setAttribute('position',new THREE.BufferAttribute(la,3)); lgeo.setAttribute('color',new THREE.BufferAttribute(lc,3));
+  const lines=new THREE.LineSegments(lgeo,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.6}));
+  grp.add(lines); grp.userData.lines=lines;
+  if(def.fill&&def.fill.length>2){ const shape=new THREE.Shape(def.fill.map(i=>new THREE.Vector2(def.pts[i][0]*S,def.pts[i][1]*S)));
+    const fm=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshBasicMaterial({color:colorHex,transparent:true,opacity:0.06,side:THREE.DoubleSide,depthWrite:false}));
+    const normal=C.clone().normalize(); const m=new THREE.Matrix4().makeBasis(tx,ty,normal);
+    fm.quaternion.setFromRotationMatrix(m); fm.position.copy(C).addScaledVector(normal,3);
+    grp.add(fm); grp.userData.fill=fm; }
+  return grp; }
+function applyFigOpacity(){ const v=+($('#rng-op')?$('#rng-op').value:16); const k=clamp(v/25,0.08,1);
+  Object.values(roomObjs).forEach(o=>{ if(!o.fig)return; const L=o.fig.userData.lines,F=o.fig.userData.fill;
+    if(L)L.material.opacity=0.9*k; if(F)F.material.opacity=0.10*k; }); }
+/* ---------- Earth pins (real lat/lng) ---------- */
+function loadHeritage(){ if(earthReady||earthLoading)return; earthLoading=true;
+  const s=document.createElement('script'); s.src='../art/heritage-data.js';
+  s.onload=()=>{ buildPins(); earthReady=true; earthLoading=false; if(focusBody==='earth'&&mode==='sky')showEarth(); };
+  s.onerror=()=>{ earthLoading=false; buildPins(); earthReady=true; };
+  document.head.appendChild(s); }
+function buildPins(){ if(pinPts)return; pinData=[];
+  IDX.cards.filter(c=>c.room==='art'&&typeof c.lat==='number').forEach(c=>pinData.push({kind:'work',card:c,lat:c.lat,lng:c.lng}));
+  const H=window.ART_HERITAGE||[];
+  H.forEach(h=>pinData.push({kind:'heritage',items:[h],lat:h.lat,lng:h.lon}));
+  const n=pinData.length, arr=new Float32Array(n*3), col=new Float32Array(n*3), siz=new Float32Array(n);
+  const gold=new THREE.Color('#ffd166'), ice=new THREE.Color('#bfe0ff');
+  pinData.forEach((p,i)=>{ p.pos=latLon(p.lat,p.lng,ER*1.02); arr.set([p.pos.x,p.pos.y,p.pos.z],i*3);
+    const cc=p.kind==='work'?gold:ice; col.set([cc.r,cc.g,cc.b],i*3);
+    siz[i]=p.kind==='work'?1.5:1.05; });
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
+  pinPts=new THREE.Points(geo,pointsMaterial()); pinPts.visible=false; earthSpin.add(pinPts); }
+/* ---------- focus / cards ---------- */
+function viewTargetFor(dir){ const d=dir.clone().normalize(); return {yaw:Math.atan2(-d.x,-d.z), pitch:Math.asin(clamp(d.y,-1,1))}; }
+function focusOn(room){ focusRoom=room; focusBody=null; const vt=viewTargetFor(centers[room]);
+  tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-0.10,1.62);
+  const R=roomObjs[room]?roomObjs[room].R:60; tFov=clamp(2*Math.atan(R*1.18/DOME)*180/Math.PI*1.2,16,72);
   Object.entries(roomObjs).forEach(([id,o])=>o.lines.visible=(id===room)); }
-function goHome(){ focusRoom=null; targetQuat=new THREE.Quaternion(); targetDist=260; Object.values(roomObjs).forEach(o=>o.lines.visible=false); hideCard(); }
+function focusBodyOn(body){ focusBody=body; focusRoom=null; Object.values(roomObjs).forEach(o=>o.lines.visible=false);
+  const vt=viewTargetFor(body==='earth'?earthGroup.position:sunMesh.position);
+  tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-0.10,1.62); tFov=body==='earth'?36:30; }
+function goHome(){ if(mode==='earth'){ mode='sky'; }
+  focusRoom=null; focusBody=null; tYaw=nearestAngle(HOME.yaw,yaw); tPitch=HOME.pitch; tFov=HOME.fov;
+  Object.values(roomObjs).forEach(o=>o.lines.visible=false); hideCard(); }
+function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); hideCard(); }
 function showCard(c){ const r=IDX.rooms.find(x=>x.id===c.room); $('#card').style.display='block';
   $('#card-room').textContent=(LANG==='ja'?r.name.ja:r.name.en)+' — '+(c.id);
-  $('#card-title').textContent=c.title||c.id;
-  $('#card-meta').innerHTML=[c.year?('年 / Year: '+c.year):'',c.author?('作者 / Author: '+c.author):'',(c.tags&&c.tags.length)?('分類 / Tags: '+c.tags.join(' · ')):'',c.num?('代表数字 / Figure: '+c.num.kind+' = '+c.num.value):''].filter(Boolean).join('<br>');
-  $('#card-link').textContent=T[LANG].open; $('#card-link').href=r.url; }
-function showSun(){ $('#card').style.display='block'; $('#card-room').textContent='STUDIO'; $('#card-title').textContent=T[LANG].sun;
+  $('#card-title').textContent=(LANG==='ja'?c.title:c.titleEn)||c.title||c.id;
+  $('#card-meta').innerHTML=[c.year!=null?('年 / Year: '+c.year):'',c.author?('作者 / Author: '+c.author):'',(c.tags&&c.tags.length)?('分類 / Tags: '+c.tags.join(' · ')):'',c.num?('代表数字 / Figure: '+c.num.kind+' = '+c.num.value):''].filter(Boolean).join('<br>');
+  const lk=$('#card-link'); lk.textContent=T[LANG].open; lk.href=r.url; lk.onclick=null; }
+function showSun(){ focusBodyOn('sun'); $('#card').style.display='block'; $('#card-room').textContent='STUDIO'; $('#card-title').textContent=T[LANG].sun;
   $('#card-meta').textContent=LANG==='ja'?'STUDIO全体の入口と、今日のおすすめへ。':'Entrance to all of STUDIO and today\u2019s picks.';
-  $('#card-link').textContent=T[LANG].open; $('#card-link').href='https://christopher-studio.github.io/'; }
-function showEarth(){ const pins=IDX.cards.filter(c=>typeof c.lat==='number'&&typeof c.lng==='number');
+  const lk=$('#card-link'); lk.textContent=T[LANG].open; lk.href='https://christopher-studio.github.io/'; lk.onclick=null; }
+function earthPinCount(){ const works=IDX.cards.filter(c=>c.room==='art'&&typeof c.lat==='number').length; const her=(window.ART_HERITAGE||[]).length; return {works,her,total:works+her}; }
+function showEarth(){ focusBodyOn('earth'); loadHeritage(); const pc=earthPinCount();
   $('#card').style.display='block'; $('#card-room').textContent='STUDIO'; $('#card-title').textContent=T[LANG].earth;
-  $('#card-meta').innerHTML=T[LANG].pins+': '+pins.length+'<br>'+(LANG==='ja'?'地球儀本体は ART 地球儀レーンの成果物と接続する差し込み口（window.STUDIO_EARTH_GLOBE_URL）から開きます。':'The globe itself plugs in from the ART globe lane via window.STUDIO_EARTH_GLOBE_URL.');
-  $('#card-link').textContent=T[LANG].open; $('#card-link').href=window.STUDIO_EARTH_GLOBE_URL||'https://christopher-studio.github.io/art/'; }
+  $('#card-meta').innerHTML=T[LANG].pins+': '+pc.total+'<br>'+T[LANG].earthMeta+'<br>'+(LANG==='ja'?'タップでもう一度地球を選ぶと、そのまま近づけます。':'Tap the Earth once more to approach it right here.');
+  const lk=$('#card-link'); lk.textContent=T[LANG].enter; lk.href='#'; lk.onclick=e=>{ e.preventDefault(); enterEarth(); }; }
+function showPin(p){ const art=IDX.rooms.find(x=>x.id==='art'); $('#card').style.display='block';
+  const lk=$('#card-link'); lk.textContent=T[LANG].open; lk.href=art.url; lk.onclick=null;
+  if(p.kind==='work'){ const c=p.card; $('#card-room').textContent=(LANG==='ja'?art.name.ja:art.name.en)+' — '+(LANG==='ja'?'作品の場所':'Place of a work');
+    $('#card-title').textContent=(LANG==='ja'?c.title:c.titleEn)||c.title;
+    $('#card-meta').innerHTML=T[LANG].workReason.replace('{t}',(LANG==='ja'?c.title:c.titleEn)||c.title)+'<br>'+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); return; }
+  const h=p.items[0]; const catName=h.cat==='N'?T[LANG].catN:(h.cat==='M'?T[LANG].catM:T[LANG].catC);
+  if(p.kind==='heritage'){ $('#card-room').textContent='UNESCO '+(LANG==='ja'?'世界遺産':'World Heritage');
+    $('#card-title').textContent=h.name.en;
+    $('#card-meta').innerHTML=T[LANG].herReason.replace('{t}',h.name.en).replace('{country}',h.country).replace('{y}',h.year).replace('{cat}',catName)+'<br>'+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); return; }
+  $('#card-room').textContent='UNESCO '+(LANG==='ja'?'世界遺産':'World Heritage');
+  $('#card-title').textContent=(LANG==='ja'?'世界遺産 ':'World Heritage ')+p.items.length+(LANG==='ja'?' 件':' sites');
+  $('#card-meta').innerHTML=T[LANG].cluReason.replace('{n}',p.items.length).replace('{t}',h.name.en).replace('{country}',h.country)+'<br>'+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); }
 function hideCard(){ $('#card').style.display='none'; }
-function bindInput(){ const el=renderer.domElement; let drag=false,lx=0,ly=0,pinch=0,moved=0;
-  el.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;moved=0;el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{ if(!drag)return; const dx=e.clientX-lx,dy=e.clientY-ly; moved+=Math.abs(dx)+Math.abs(dy);
-    targetQuat=null; const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(dy*0.005,dx*0.005,0)); group.quaternion.premultiply(q); lx=e.clientX;ly=e.clientY; });
-  el.addEventListener('pointerup',e=>{ drag=false; if(moved<6) pick(e.clientX,e.clientY); });
-  el.addEventListener('wheel',e=>{ e.preventDefault(); targetDist=Math.max(10,Math.min(420,targetDist+e.deltaY*0.25)); },{passive:false});
-  el.addEventListener('touchmove',e=>{ if(e.touches.length===2){ const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-    if(pinch) targetDist=Math.max(10,Math.min(420,targetDist+(pinch-d)*0.3)); pinch=d; } },{passive:true});
-  el.addEventListener('touchend',()=>pinch=0);
+/* ---------- input: unified pointer events, smooth focal pinch ---------- */
+function bindInput(){ const el=renderer.domElement; const pointers=new Map();
+  let moved=0, downAt=0, pinchD=0;
+  const centroid=()=>{ const a=[...pointers.values()]; return {x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}; };
+  const dist2=()=>{ const a=[...pointers.values()]; return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); };
+  function rayDir(yw,pt,fv,nx,ny){ const t=Math.tan(fv*Math.PI/360);
+    const v=new THREE.Vector3(nx*t*camera.aspect,ny*t,-1).normalize();
+    return v.applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(pt,yw,0,'YXZ'))); }
+  function angDiff(a,b){ let d=a-b; while(d>Math.PI)d-=2*Math.PI; while(d<-Math.PI)d+=2*Math.PI; return d; }
+  function pinchFocal(cx,cy,oldFov,newFov){ /* keep the world point under the pinch centre fixed:
+    capture its direction under the old fov, then iterate yaw/pitch until the
+    same screen point under the new fov points along the same direction */
+    const nx=(cx/innerWidth)*2-1, ny=1-(cy/innerHeight)*2;
+    const D=rayDir(tYaw,tPitch,oldFov,nx,ny);
+    const azT=Math.atan2(-D.x,-D.z), elT=Math.asin(clamp(D.y,-1,1));
+    for(let i=0;i<5;i++){ const D2=rayDir(tYaw,tPitch,newFov,nx,ny);
+      tYaw+=angDiff(azT,Math.atan2(-D2.x,-D2.z));
+      tPitch+=elT-Math.asin(clamp(D2.y,-1,1)); }
+    tYaw=nearestAngle(tYaw,yaw); tPitch=clamp(tPitch,-0.10,1.62); }
+  el.addEventListener('pointerdown',e=>{ try{ el.setPointerCapture(e.pointerId); }catch(_){/* synthetic events */} pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===1){ moved=0; downAt=performance.now(); }
+    if(pointers.size===2){ pinchD=dist2(); moved=99; } });
+  el.addEventListener('pointermove',e=>{ if(!pointers.has(e.pointerId))return; const prev=pointers.get(e.pointerId);
+    const dx=e.clientX-prev.x, dy=e.clientY-prev.y; pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===1){ moved+=Math.abs(dx)+Math.abs(dy);
+      if(transT>0.5){ const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(dy*0.005,dx*0.005,0)); earthSpin.quaternion.premultiply(q); }
+      else if(transT<0.05){ const k=2*Math.tan(fov*Math.PI/360)/innerHeight; /* grab gain: the point under the finger tracks the finger */
+        tYaw+=dx*k; tPitch=clamp(tPitch+dy*k,-0.10,1.62); } }
+    else if(pointers.size===2){ const d=dist2(), c=centroid();
+      if(pinchD>0&&d>0){ if(transT>0.5){ tEarthDist=clamp(tEarthDist*pinchD/d,ER*1.7,ER*7); }
+        else { const nf=clamp(tFov*pinchD/d,16,78); pinchFocal(c.x,c.y,tFov,nf); tFov=nf; } }
+      pinchD=d; } });
+  const up=e=>{ if(!pointers.has(e.pointerId))return; pointers.delete(e.pointerId);
+    if(pointers.size<2)pinchD=0;
+    if(pointers.size===0&&moved<6&&performance.now()-downAt<500) pick(e.clientX,e.clientY); };
+  el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+  el.addEventListener('wheel',e=>{ e.preventDefault();
+    if(transT>0.5){ tEarthDist=clamp(tEarthDist*Math.exp(e.deltaY*0.0012),ER*1.7,ER*7); return; }
+    const nf=clamp(tFov*Math.exp(e.deltaY*0.0012),16,78); pinchFocal(e.clientX,e.clientY,tFov,nf); tFov=nf; },{passive:false});
   el.addEventListener('dblclick',()=>goHome());
 }
-function pick(cx,cy){ const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/innerHeight)*2+1); ray=new THREE.Raycaster(); ray.params.Points.threshold=2.2; ray.setFromCamera(pointer,camera);
+function pick(cx,cy){ const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/innerHeight)*2+1);
+  ray=new THREE.Raycaster(); ray.setFromCamera(pointer,camera);
+  if(transT>0.5){ if(pinPts&&pinPts.visible){ ray.params.Points.threshold=2.4; const ph=ray.intersectObject(pinPts,false);
+      if(ph.length&&ph[0].index!=null){ showPin(pinData[ph[0].index]); return; } }
+    hideCard(); return; }
   const hits=ray.intersectObjects([sunMesh,earthMesh],false);
-  if(hits.length){ (hits[0].object===sunMesh?showSun:showEarth)(); return; }
+  if(hits.length){ if(hits[0].object===sunMesh){ showSun(); return; }
+    if(focusBody==='earth'){ enterEarth(); } else { showEarth(); } return; }
+  ray.params.Points.threshold=6;
   const ph=ray.intersectObjects(Object.values(roomObjs).map(o=>o.pts),false);
   if(ph.length){ const room=ph[0].object.userData.room; const cs=IDX.cards.filter(c=>c.room===room); const c=cs[ph[0].index]; if(c){ if(focusRoom!==room) focusOn(room); showCard(c); } return; }
   hideCard(); }
-function animate(){ requestAnimationFrame(animate); if(targetQuat) group.quaternion.slerp(targetQuat,0.07); camDist+=(targetDist-camDist)*0.06;
-  camera.position.setLength(camDist); camera.lookAt(0,0,0); group.updateMatrixWorld();
-  Object.entries(labelEls).forEach(([id,el])=>{ const v=centers[id].clone().applyMatrix4(group.matrixWorld).project(camera);
-    if(v.z>1){el.style.display='none';return;} el.style.display='block';
+let lastT=performance.now();
+function animate(){ requestAnimationFrame(animate); const now=performance.now(); const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
+  const target=mode==='earth'?1:0; const step=dt*0.9;
+  transT+=clamp(target-transT,-step,step); const e=transT*transT*(3-2*transT);
+  yaw+=(tYaw-yaw)*0.16; pitch+=(tPitch-pitch)*0.16; fov+=(tFov-fov)*0.30; earthDist+=(tEarthDist-earthDist)*0.22;
+  const skyQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,0,'YXZ'));
+  const ec=earthGroup.position; const vd=ec.clone().normalize().negate(); vd.y+=0.32; vd.normalize();
+  const ePos=ec.clone().addScaledVector(vd,earthDist);
+  const eQ=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(ePos,ec,new THREE.Vector3(0,1,0)));
+  camera.position.lerpVectors(new THREE.Vector3(0,0,0),ePos,e);
+  camera.quaternion.slerpQuaternions(skyQ,eQ,e);
+  camera.fov=fov*(1-e)+50*e; camera.updateProjectionMatrix();
+  const uPx=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)); pointMats.forEach(m=>m.uniforms.uPx.value=uPx);
+  if(pinPts)pinPts.visible=transT>0.05;
+  const viewDir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+  Object.entries(roomObjs).forEach(([id,o])=>{ const el=o.label; if(!el)return;
+    if(transT>0.4){ el.style.display='none'; return; }
+    const dir=centers[id].clone().normalize();
+    if(dir.dot(viewDir)<0.12){ el.style.display='none'; return; }
+    const v=centers[id].clone().project(camera);
+    if(v.z>1){ el.style.display='none'; return; } el.style.display='block';
     el.style.left=((v.x*0.5+0.5)*innerWidth)+'px'; el.style.top=((-v.y*0.5+0.5)*innerHeight)+'px';
     el.style.opacity=focusRoom&&focusRoom!==id?0.25:0.95; });
   renderer.render(scene,camera); }
@@ -128,8 +394,9 @@ addEventListener('resize',()=>{ if(!renderer)return; camera.aspect=innerWidth/in
 $('#btn-home').onclick=goHome; $('#card-x').onclick=hideCard;
 $('#btn-fs').onclick=()=>{ const a=$('#app'); a.classList.toggle('fs'); if(a.classList.contains('fs')){ if(a.requestFullscreen) a.requestFullscreen().catch(()=>{}); } else if(document.fullscreenElement) document.exitFullscreen();
   setTimeout(()=>{ if(renderer){renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();} },60); };
-$('#chk-art').onchange=e=>artPlanes.forEach(p=>p.visible=e.target.checked);
-$('#rng-op').oninput=e=>artPlanes.forEach(p=>p.material.opacity=+e.target.value/100);
+$('#chk-art').checked=figOn;
+$('#chk-art').onchange=e=>{ figOn=e.target.checked; if(window.__FIGGROUP__)window.__FIGGROUP__.visible=figOn; };
+$('#rng-op').oninput=()=>applyFigOpacity();
 $('#btn-lang').onclick=()=>{ LANG=LANG==='ja'?'en':'ja'; $('#btn-lang').textContent=LANG==='ja'?'EN':'JA'; $('#t-basis').textContent=T[LANG].basis; };
 $('#t-basis').textContent=T.ja.basis;
 load();

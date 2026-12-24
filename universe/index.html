@@ -28,15 +28,15 @@ canvas{display:block;touch-action:none}
 @media(max-width:640px){#side{display:none}#title{max-width:56%}}
 </style></head><body>
 <div id="app">
- <div class="hud" id="topbar"><div id="title"><h1 id="t-title">STUDIO 宇宙 — 星座マップ</h1><p id="t-sub">星座＝部屋／星＝カード。星の並びと線は、カード同士の実データの関係で決まります。</p></div></div>
+ <div class="hud" id="topbar"><div id="title"><h1 id="t-title">STUDIO 宇宙 — 星座マップ</h1><p id="t-sub">星座＝部屋／星＝カード。見上げる天球に、カード同士の実データの関係で星座を配置しています。</p></div></div>
  <div class="hud" id="ctl">
    <button class="btn" id="btn-fs">全画面</button>
    <button class="btn" id="btn-lang">EN</button>
    <button class="btn" id="btn-home">全天に戻る</button>
-   <label><input type="checkbox" id="chk-art" checked> <span id="t-art">星座イラスト</span></label>
+   <label><input type="checkbox" id="chk-art" checked> <span id="t-art">星座絵</span></label>
    <label><span id="t-op">濃さ</span><input type="range" id="rng-op" min="0" max="60" value="16" style="width:80px"></label>
  </div>
- <div class="hud" id="side"><h2 id="t-legend">17星座（部屋）— タップで寄る</h2><div id="rooms"></div></div>
+ <div class="hud" id="side"><h2 id="t-legend">18星座（部屋）— タップで寄る</h2><div id="rooms"></div></div>
  <details id="panel" class="hud"><summary id="t-basis-t">配置と線の根拠</summary><div id="t-basis" style="margin-top:6px"></div></details>
  <div id="card"><button class="btn x" id="card-x">×</button><div class="meta" id="card-room"></div><h3 id="card-title"></h3><div class="meta" id="card-meta"></div><a id="card-link" href="#" target="_blank" rel="noopener">この部屋で詳しく見る</a></div>
  <div id="labels"></div>
