@@ -10746,5 +10746,20 @@ footer{width:min(1240px,100%);margin-left:auto;margin-right:auto}
 @media (max-width:899px){body.sq .ctrl-row{gap:11px}}
 @media (max-width:620px){.ctrl-row{grid-template-columns:1fr}}
 </style>
+<style id="portal-tdgrid-1col-2026-12-24">
+/* ===== today's viewpoints: one full-width column (2026-12-24) =====
+   Per Ryuichi (real-device iPad shot, 2026-12-24 12:58): in the
+   two-column digest grid the cards clustered toward the left column
+   and the right column held a large empty frame / void -- an odd
+   card count (15 in ja) leaves the last row's right cell empty, and
+   a card whose content fails to arrive stretches into a full-height
+   empty frame beside its row-mate. The digest now takes the same
+   measure as the lines-left-behind card below it: one full-width
+   column at every width, so no side cell can ever sit empty.
+   Layout only -- card design, copy, images and the per-language
+   split are unchanged. (The phone form was already one column
+   below 760px; this extends that same form to every width.) */
+.td-grid{grid-template-columns:1fr}
+</style>
 </body>
 </html>
