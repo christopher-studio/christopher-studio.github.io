@@ -53,7 +53,9 @@
   };
   window.detailFlipHtml = function (key) {
     var p = pairFor(key); if (!p || !p.f || !p.b) return "";
-    return '<div class="d-sec">' + pairHtml(p, "flip-detail", "flip-lbl") + '</div>';
+    var inner = pairHtml(p, "flip-detail", "flip-lbl");
+    inner = inner.replace('<span class="flip-lbl">' + esc(L(LBL.head)) + '</span>', '');
+    return '<div class="d-sec"><h3>' + esc(L(LBL.head)) + '</h3>' + inner + '</div>';
   };
   window.suppFlipHtml = function (id) {
     var p = pairFor("s:" + id); if (!p || !p.f || !p.b) return "";
