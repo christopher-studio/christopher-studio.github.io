@@ -362,7 +362,7 @@ body.mk-lock{overflow:hidden}
      PAGE-REPORT mount (#studio-rpt-foot) or any credit line. Static block. -->
 <div class="studio-foot" aria-label="footer signature">
   <div class="sf-sig">THE BACK BAR</div>
-  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain-globe/">BRAIN</a><a href="../signs/">HANDS</a></nav>
+  <nav class="sf-links"><a href="../">STUDIO</a><a href="../film/">FILM</a><a href="../anime/">ANIME</a><a href="../sound/">SOUND</a><a href="../brain/">BRAIN</a><a href="../signs/">HANDS</a></nav>
 </div>
 <style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--line);color:var(--cream)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--cream)}</style>
 
@@ -2103,7 +2103,7 @@ mkEl.addEventListener('click',e=>{ if(e.target===mkEl) mkClose(); });
   ind.textContent=ptrStr()[0];
   function atTop(){var d=document.scrollingElement||document.documentElement;return (window.scrollY||0)<=0&&d.scrollTop<=0;}
   function hardReload(){
-    try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+    try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('studio-core-')===0||k.indexOf('studio-xdom-')===0||k.indexOf('arcade-pwa-')===0)return;caches.delete(k);});});}catch(e){}
     var u=new URL(location.href);u.searchParams.set('_ptr',Date.now().toString());
     location.replace(u.toString());
   }
