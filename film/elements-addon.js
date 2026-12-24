@@ -117,23 +117,25 @@
   }
 
   var renderedFor = null;
+  var renderSeq = 0;
   function render(tmdb) {
     var detail = document.getElementById("detail");
     if (!detail) return;
     var inner = detail.querySelector(".detail-inner");
     if (!inner) return;
+    var mySeq = ++renderSeq;
     var lang = curLang();
     Promise.all([
       load("soundtrack-links.json"), load("filming-locations.json"),
       load("awards.json"), load("series-relations.json"), load("genealogy.json")
     ]).then(function (ds) {
+      if (mySeq !== renderSeq) return; // superseded by a newer render
       // detail may have changed while loading
       var d2 = document.getElementById("detail");
       if (!d2 || currentTmdb(d2) !== tmdb) return;
       var inner2 = d2.querySelector(".detail-inner");
       if (!inner2) return;
-      var old = inner2.querySelector(".re-film-elements");
-      if (old) old.remove();
+      inner2.querySelectorAll(".re-film-elements").forEach(function (x) { x.remove(); });
       var cur = filmByTmdb(tmdb);
       var st = ds[0], loc = ds[1], aw = ds[2], ser = ds[3], gen = ds[4];
       var html = "";
