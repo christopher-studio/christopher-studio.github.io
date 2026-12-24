@@ -241,6 +241,7 @@ function openDetail(key, pushOnly) {
     el.addEventListener("click", function () { openDetail(el.getAttribute("data-key"), true); document.getElementById("detail").scrollTop = 0; });
   });
 }
+window.ART_openDetail = openDetail; // hook for globe.js (ART globe view, 2026-12-23)
 function closeDetail() {
   stack = [];
   document.getElementById("detail").hidden = true;

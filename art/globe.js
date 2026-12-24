@@ -1,0 +1,589 @@
+/* ART — 地球 (Globe) view, 2026-12-23.
+   A real-texture 3D earth; every pin sits at a real latitude/longitude:
+   World Heritage sites at their UNESCO coordinates (heritage-data.js),
+   works at Wikidata-verified places (globe-data.js: holder / depicted /
+   created / artist's birthplace). Controls follow the shared STUDIO map
+   grammar: grab-direction drag to rotate, focal pinch to zoom, tap a pin
+   for its card, tap again (or the card button) for the full detail,
+   empty-space tap closes the card, double-tap resets, no selection ring,
+   no auto-rotation. Fullscreen is a fixed inset-0 layer (not the FS API). */
+(function () {
+  "use strict";
+  var LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
+  var UI = {
+    globeTitle: { ja: "地球 — 作品と世界遺産の場所", en: "The Globe — Where the Works & World Heritage Sites Are", ko: "지구 — 작품과 세계유산의 장소", es: "El globo — dónde están las obras y el Patrimonio Mundial", fr: "Le globe — où se trouvent les œuvres et le patrimoine mondial", zh: "地球 — 作品与世界遗产所在地", zht: "地球 — 作品與世界遺產所在地", pt: "O globo — onde estão as obras e o Patrimônio Mundial", de: "Der Globus — wo die Werke & Welterbestätten sind", it: "Il globo — dove sono le opere e i siti del Patrimonio Mondiale" },
+    globeBasis: { ja: "配置の根拠：全ピンを実際の緯度・経度に配置（世界遺産＝UNESCO公式座標、作品の場所＝Wikidataで裏取りした実座標）", en: "Placement: every pin at its real latitude/longitude (World Heritage = official UNESCO coordinates; work places = Wikidata-verified coordinates)", ko: "배치 근거: 모든 핀을 실제 위도·경도에 배치 (세계유산=UNESCO 공식 좌표, 작품 장소=Wikidata로 확인한 실좌표)", es: "Base: cada marcador en su latitud/longitud real (Patrimonio Mundial = coordenadas oficiales UNESCO; lugares = coordenadas verificadas en Wikidata)", fr: "Base : chaque repère à sa latitude/longitude réelle (patrimoine mondial = coordonnées officielles UNESCO ; lieux = coordonnées vérifiées sur Wikidata)", zh: "布局依据：所有标记均按真实经纬度放置（世界遗产＝UNESCO官方坐标，作品地点＝Wikidata核实坐标）", zht: "佈局依據：所有標記均按真實經緯度放置（世界遺產＝UNESCO官方座標，作品地點＝Wikidata核實座標）", pt: "Base: cada marcador em sua latitude/longitude real (Patrimônio Mundial = coordenadas oficiais da UNESCO; lugares = coordenadas verificadas no Wikidata)", de: "Grundlage: jede Nadel an ihrem echten Breiten-/Längengrad (Welterbe = offizielle UNESCO-Koordinaten; Orte = Wikidata-geprüfte Koordinaten)", it: "Base: ogni segnaposto alla sua reale latitudine/longitudine (Patrimonio Mondiale = coordinate ufficiali UNESCO; luoghi = coordinate verificate su Wikidata)" },
+    globeTip: { ja: "ドラッグで回転 · ピンチでズーム · ピンをタップ", en: "Drag to rotate · pinch to zoom · tap a pin", ko: "드래그로 회전 · 핀치로 확대 · 핀을 탭", es: "Arrastra para girar · pellizca para ampliar · toca un marcador", fr: "Glisser pour pivoter · pincer pour zoomer · toucher un repère", zh: "拖动旋转 · 双指缩放 · 点按标记", zht: "拖動旋轉 · 雙指縮放 · 點按標記", pt: "Arraste para girar · pinçe para ampliar · toque num marcador", de: "Ziehen zum Drehen · Ziehen zum Zoomen · Nadel antippen", it: "Trascina per ruotare · pizzica per zoomare · tocca un segnaposto" },
+    fs: { ja: "全画面", en: "Fullscreen", ko: "전체 화면", es: "Pantalla completa", fr: "Plein écran", zh: "全屏", zht: "全螢幕", pt: "Tela cheia", de: "Vollbild", it: "Schermo intero" },
+    fsExit: { ja: "全画面を終わる", en: "Exit fullscreen", ko: "전체 화면 종료", es: "Salir de pantalla completa", fr: "Quitter le plein écran", zh: "退出全屏", zht: "退出全螢幕", pt: "Sair da tela cheia", de: "Vollbild beenden", it: "Esci da schermo intero" },
+    showAll: { ja: "すべて", en: "All", ko: "전체", es: "Todo", fr: "Tout", zh: "全部", zht: "全部", pt: "Tudo", de: "Alle", it: "Tutto" },
+    showHeritage: { ja: "世界遺産", en: "World Heritage", ko: "세계유산", es: "Patrimonio Mundial", fr: "Patrimoine mondial", zh: "世界遗产", zht: "世界遺產", pt: "Patrimônio Mundial", de: "Welterbe", it: "Patrimonio Mondiale" },
+    showWorks: { ja: "作品", en: "Works", ko: "작품", es: "Obras", fr: "Œuvres", zh: "作品", zht: "作品", pt: "Obras", de: "Werke", it: "Opere" },
+    catC: { ja: "文化遺産", en: "Cultural", ko: "문화유산", es: "Cultural", fr: "Culturel", zh: "文化遗产", zht: "文化遺產", pt: "Cultural", de: "Kulturerbe", it: "Culturale" },
+    catN: { ja: "自然遺産", en: "Natural", ko: "자연유산", es: "Natural", fr: "Naturel", zh: "自然遗产", zht: "自然遺產", pt: "Natural", de: "Naturerbe", it: "Naturale" },
+    catM: { ja: "複合遺産", en: "Mixed", ko: "복합유산", es: "Mixto", fr: "Mixte", zh: "复合遗产", zht: "複合遺產", pt: "Misto", de: "Gemischtes Erbe", it: "Misto" },
+    tHolder: { ja: "所蔵館の場所", en: "Where it is held", ko: "소장관의 장소", es: "Dónde se conserva", fr: "Lieu de conservation", zh: "收藏地", zht: "收藏地", pt: "Onde é conservada", de: "Aufbewahrungsort", it: "Dove è conservata" },
+    tDepicted: { ja: "描かれた場所", en: "Place depicted", ko: "그려진 장소", es: "Lugar representado", fr: "Lieu représenté", zh: "所描绘的地点", zht: "所描繪的地點", pt: "Lugar representado", de: "Abgebildeter Ort", it: "Luogo raffigurato" },
+    tCreated: { ja: "作られた場所", en: "Place of creation", ko: "만들어진 장소", es: "Lugar de creación", fr: "Lieu de création", zh: "创作地", zht: "創作地", pt: "Lugar de criação", de: "Entstehungsort", it: "Luogo di creazione" },
+    tBirth: { ja: "作者の生まれた場所", en: "Artist's birthplace", ko: "작가가 태어난 장소", es: "Lugar de nacimiento del artista", fr: "Lieu de naissance de l'artiste", zh: "作者出生地", zht: "作者出生地", pt: "Local de nascimento do artista", de: "Geburtsort des Künstlers", it: "Luogo di nascita dell'artista" },
+    openWork: { ja: "作品をひらく", en: "Open the work", ko: "작품 열기", es: "Abrir la obra", fr: "Ouvrir l'œuvre", zh: "打开作品", zht: "打開作品", pt: "Abrir a obra", de: "Werk öffnen", it: "Apri l'opera" },
+    descMore: { ja: "説明を見る", en: "Read description", ko: "설명 보기", es: "Leer descripción", fr: "Lire la description", zh: "查看说明", zht: "查看說明", pt: "Ler descrição", de: "Beschreibung lesen", it: "Leggi la descrizione" },
+    descLess: { ja: "説明を閉じる", en: "Hide description", ko: "설명 닫기", es: "Ocultar descripción", fr: "Masquer la description", zh: "收起说明", zht: "收起說明", pt: "Ocultar descrição", de: "Beschreibung schließen", it: "Nascondi descrizione" },
+    close: { ja: "閉じる", en: "Close", ko: "닫기", es: "Cerrar", fr: "Fermer", zh: "关闭", zht: "關閉", pt: "Fechar", de: "Schließen", it: "Chiudi" },
+    inscribed: { ja: "登録", en: "Inscribed", ko: "등록", es: "Inscrito en", fr: "Inscrit en", zh: "登录于", zht: "登錄於", pt: "Inscrito em", de: "Eingetragen", it: "Iscritto nel" },
+    danger: { ja: "危機遺産", en: "In danger", ko: "위험에 처한 유산", es: "En peligro", fr: "En danger", zh: "濒危遗产", zht: "瀕危遺產", pt: "Em perigo", de: "Gefährdet", it: "In pericolo" },
+    noGl: { ja: "この端末では3D表示が使えません", en: "3D is not available on this device", ko: "이 기기에서는 3D를 사용할 수 없습니다", es: "El 3D no está disponible en este dispositivo", fr: "La 3D n'est pas disponible sur cet appareil", zh: "此设备无法使用3D", zht: "此裝置無法使用3D", pt: "O 3D não está disponível neste dispositivo", de: "3D ist auf diesem Gerät nicht verfügbar", it: "Il 3D non è disponibile su questo dispositivo" }
+  };
+  function lang() {
+    var l = "ja";
+    try { l = localStorage.getItem("art-lang") || "ja"; } catch (e) {}
+    return LANGS.indexOf(l) >= 0 ? l : "ja";
+  }
+  function tx(k) { var d = UI[k]; return d ? (d[lang()] || d.en || d.ja || "") : ""; }
+  function txd(d) { return d ? (d[lang()] || d.en || d.ja || "") : ""; }
+
+  var wrap = document.getElementById("globeWrap");
+  if (!wrap) return;
+  var canvas = document.getElementById("globeCanvas");
+
+  /* ---------- filters & legend (built once, relabelled on language change) ---------- */
+  var state = { mode: "all", hC: true, hN: true, hM: true, holder: true, depicted: true, created: true, birth: true };
+  var filterHost = document.getElementById("globeFilters");
+  var legendHost = document.getElementById("globeLegend");
+  var countHost = document.getElementById("globeCount");
+  var chipEls = [];
+  function chip(label, pressed, cb, group) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", pressed ? "true" : "false");
+    b._label = label; b._cb = cb; b._group = group;
+    b.addEventListener("click", function () { cb(); refreshChips(); applyFilters(); });
+    filterHost.appendChild(b); chipEls.push(b); return b;
+  }
+  function refreshChips() {
+    chipEls.forEach(function (b) {
+      b.textContent = tx(b._label);
+      var on = false;
+      if (b._group === "mode") on = state.mode === b._modeVal;
+      else on = !!state[b._key];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    buildLegend();
+  }
+  (function buildFilters() {
+    var rowA = document.createElement("div"); rowA.className = "chips globe-chiprow";
+    var rowB = document.createElement("div"); rowB.className = "chips globe-chiprow";
+    filterHost.appendChild(rowA); filterHost.appendChild(rowB);
+    [["showAll", "all"], ["showHeritage", "heritage"], ["showWorks", "works"]].forEach(function (p) {
+      var b = chip(p[0], false, function () { state.mode = p[1]; }, "mode");
+      b._modeVal = p[1]; rowA.appendChild(b);
+    });
+    [["catC", "hC"], ["catN", "hN"], ["catM", "hM"], ["tHolder", "holder"], ["tDepicted", "depicted"], ["tCreated", "created"], ["tBirth", "birth"]].forEach(function (p) {
+      var b = chip(p[0], true, function () { state[p[1]] = !state[p[1]]; }, "tog");
+      b._key = p[1]; rowB.appendChild(b);
+    });
+  })();
+  var LEGEND = [
+    ["#d9a441", "50%", "catC"], ["#43b581", "50%", "catN"], ["#4f9dd8", "50%", "catM"],
+    ["#a678e0", "50%", "tHolder"],
+    ["#e0524d", "polygon(50% 0,100% 100%,0 100%)", "tDepicted"],
+    ["#39c2d7", "polygon(50% 0,100% 50%,50% 100%,0 50%)", "tCreated"],
+    ["#f08c3c", "polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%)", "tBirth"]
+  ];
+  function buildLegend() {
+    legendHost.innerHTML = "";
+    LEGEND.forEach(function (it) {
+      var s = document.createElement("span"); s.className = "globe-lg-item";
+      var d = document.createElement("i"); d.style.background = it[0];
+      if (it[1] === "50%") d.style.borderRadius = "50%"; else d.style.clipPath = it[1];
+      s.appendChild(d);
+      s.appendChild(document.createTextNode(tx(it[2])));
+      legendHost.appendChild(s);
+    });
+  }
+
+  /* ---------- static texts ---------- */
+  function applyTexts() {
+    document.getElementById("globeTitle").textContent = tx("globeTitle");
+    document.getElementById("globeBasis").textContent = tx("globeBasis");
+    document.getElementById("globeTip").textContent = tx("globeTip");
+    document.getElementById("globeFs").textContent = tx(fsOn ? "fsExit" : "fs");
+    gcClose.textContent = tx("close");
+    refreshChips();
+  }
+
+  /* ---------- data ---------- */
+  var HERITAGE = window.ART_HERITAGE || [];
+  var WORKPLACES = window.ART_GLOBE_WORKS || {};
+  var WORKS = (window.ART_DATA && window.ART_DATA.works) || [];
+  var workByKey = {};
+  WORKS.forEach(function (w) { workByKey[w.key] = w; });
+  var TYPEMETA = {
+    holder: { color: "#a678e0", shape: "circle", label: "tHolder" },
+    depicted: { color: "#e0524d", shape: "triangle", label: "tDepicted" },
+    created: { color: "#39c2d7", shape: "diamond", label: "tCreated" },
+    birth: { color: "#f08c3c", shape: "star", label: "tBirth" }
+  };
+  var HCAT = { C: "#d9a441", N: "#43b581", M: "#4f9dd8" };
+
+  /* ---------- three.js boot (lazy) ---------- */
+  var THREE = null, booted = false, bootFailed = false;
+  function loadThree(cb) {
+    if (window.THREE) { THREE = window.THREE; cb(); return; }
+    var s = document.createElement("script");
+    s.src = "three.min.js";
+    s.onload = function () { THREE = window.THREE; cb(); };
+    s.onerror = function () { bootFailed = true; showNoGl(); };
+    document.head.appendChild(s);
+  }
+  function showNoGl() {
+    var d = document.createElement("div");
+    d.className = "globe-nogl"; d.textContent = tx("noGl");
+    wrap.appendChild(d);
+  }
+
+  var renderer, scene, camera, yawG, pitchG, globeMesh;
+  var dist = 2.95, DIST_MIN = 1.55, DIST_MAX = 4.4;
+  var HOME = { yaw: -3.98, pitch: 0.55 };
+  var vel = { x: 0, y: 0 };
+  var anim = null, animMode = null, animFrom = null, animT0 = 0, animLast = 0;
+  var workSprites = [];      // {sprite, kind:'work', key, type, lat, lon, place}
+  var heritageSprites = [];  // current layer: {sprite, kind:'heritage'|'cluster', items:[...]}
+  var texCache = {};
+  var selected = null;       // sprite record currently shown in the card
+
+  function latLon(lat, lon, r) {
+    var phi = (90 - lat) * Math.PI / 180, theta = (lon + 180) * Math.PI / 180;
+    return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
+  }
+  function makeTex(draw, size) {
+    var key = draw.key;
+    if (texCache[key]) return texCache[key];
+    var c = document.createElement("canvas"); c.width = c.height = size || 96;
+    draw.fn(c.getContext("2d"), c.width);
+    var t = new THREE.CanvasTexture(c);
+    texCache[key] = t; return t;
+  }
+  function shapeTex(shape, color) {
+    return makeTex({ key: shape + color, fn: function (g, S) {
+      g.clearRect(0, 0, S, S);
+      g.fillStyle = color; g.strokeStyle = "rgba(255,255,255,.92)"; g.lineWidth = S * 0.055;
+      var cx = S / 2, cy = S / 2, R = S * 0.36;
+      g.beginPath();
+      if (shape === "circle") g.arc(cx, cy, R, 0, 7);
+      else if (shape === "triangle") { g.moveTo(cx, cy - R); g.lineTo(cx + R, cy + R * 0.85); g.lineTo(cx - R, cy + R * 0.85); g.closePath(); }
+      else if (shape === "diamond") { g.moveTo(cx, cy - R); g.lineTo(cx + R, cy); g.lineTo(cx, cy + R); g.lineTo(cx - R, cy); g.closePath(); }
+      else if (shape === "star") {
+        for (var i = 0; i < 10; i++) {
+          var r = i % 2 ? R * 0.48 : R, a = -Math.PI / 2 + i * Math.PI / 5;
+          var x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+          if (i) g.lineTo(x, y); else g.moveTo(x, y);
+        }
+        g.closePath();
+      }
+      g.fill(); g.stroke();
+    } });
+  }
+  function dotTex(color) {
+    return makeTex({ key: "dot" + color, fn: function (g, S) {
+      g.clearRect(0, 0, S, S);
+      g.fillStyle = color; g.strokeStyle = "rgba(255,255,255,.9)"; g.lineWidth = S * 0.06;
+      g.beginPath(); g.arc(S / 2, S / 2, S * 0.34, 0, 7); g.fill(); g.stroke();
+    } }, 64);
+  }
+  function badgeTex(n) {
+    return makeTex({ key: "badge" + n, fn: function (g, S) {
+      g.clearRect(0, 0, S, S);
+      g.beginPath(); g.arc(S / 2, S / 2, S * 0.42, 0, 7);
+      g.fillStyle = "rgba(16,24,34,.92)"; g.fill();
+      g.lineWidth = S * 0.05; g.strokeStyle = "#d9a441"; g.stroke();
+      g.fillStyle = "#fff"; g.font = "700 " + (n >= 100 ? S * 0.3 : S * 0.38) + "px sans-serif";
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(String(n), S / 2, S / 2 + S * 0.02);
+    } }, 128);
+  }
+  function sprite(tex, scale) {
+    var m = new THREE.SpriteMaterial({ map: tex, depthTest: true, depthWrite: false, transparent: true });
+    var sp = new THREE.Sprite(m);
+    sp.scale.set(scale, scale, 1);
+    return sp;
+  }
+
+  function buildWorkSprites() {
+    workSprites.forEach(function (r) { pitchG.remove(r.sprite); });
+    workSprites = [];
+    Object.keys(WORKPLACES).forEach(function (key) {
+      var rels = WORKPLACES[key];
+      Object.keys(TYPEMETA).forEach(function (type) {
+        if (!state[type]) return;
+        (rels[type] || []).forEach(function (p) {
+          var sp = sprite(shapeTex(TYPEMETA[type].shape, TYPEMETA[type].color), 0.052);
+          sp.position.copy(latLon(p.lat, p.lon, 1.014));
+          pitchG.add(sp);
+          workSprites.push({ sprite: sp, kind: "work", key: key, type: type, lat: p.lat, lon: p.lon, place: p });
+        });
+      });
+    });
+  }
+  function heritageEnabled(h) {
+    return h.cat === "C" ? state.hC : h.cat === "N" ? state.hN : state.hM;
+  }
+  function heritageVisible() {
+    if (state.mode === "works") return [];
+    return HERITAGE.filter(heritageEnabled);
+  }
+  function cellFor() {
+    if (dist > 3.35) return 22;
+    if (dist > 2.75) return 11;
+    if (dist > 2.15) return 5;
+    return 0; // individual pins
+  }
+  function buildHeritageLayer() {
+    heritageSprites.forEach(function (r) { pitchG.remove(r.sprite); });
+    heritageSprites = [];
+    var list = heritageVisible();
+    var cell = cellFor();
+    if (!cell) {
+      list.forEach(function (h) {
+        var sp = sprite(dotTex(HCAT[h.cat]), 0.03);
+        sp.position.copy(latLon(h.lat, h.lon, 1.009));
+        pitchG.add(sp);
+        heritageSprites.push({ sprite: sp, kind: "heritage", items: [h], lat: h.lat, lon: h.lon });
+      });
+    } else {
+      var cells = {};
+      list.forEach(function (h) {
+        var k = Math.floor(h.lat / cell) + ":" + Math.floor(h.lon / cell);
+        (cells[k] = cells[k] || []).push(h);
+      });
+      Object.keys(cells).forEach(function (k) {
+        var items = cells[k];
+        var la = 0, lo = 0;
+        items.forEach(function (h) { la += h.lat; lo += h.lon; });
+        la /= items.length; lo /= items.length;
+        var sp;
+        if (items.length === 1) {
+          sp = sprite(dotTex(HCAT[items[0].cat]), 0.03);
+          la = items[0].lat; lo = items[0].lon;
+        } else {
+          sp = sprite(badgeTex(items.length), 0.085);
+        }
+        sp.position.copy(latLon(la, lo, 1.009));
+        pitchG.add(sp);
+        heritageSprites.push({ sprite: sp, kind: items.length === 1 ? "heritage" : "cluster", items: items, lat: la, lon: lo });
+      });
+    }
+    updateCount();
+  }
+  function visibleWorkCount() {
+    if (state.mode === "heritage") return 0;
+    return workSprites.length;
+  }
+  function updateCount() {
+    var h = state.mode === "works" ? 0 : HERITAGE.filter(heritageEnabled).length;
+    var w = visibleWorkCount();
+    var L = lang();
+    var s;
+    if (L === "ja") s = "ピン " + (h + w) + " 件（世界遺産 " + h + "・作品の場所 " + w + "）";
+    else if (L === "en") s = (h + w) + " pins (World Heritage " + h + " · work places " + w + ")";
+    else s = (h + w) + " · " + h + " · " + w;
+    countHost.textContent = s;
+  }
+  function applyFilters() {
+    if (!booted) return;
+    workSprites.forEach(function (r) { pitchG.remove(r.sprite); });
+    workSprites = [];
+    if (state.mode !== "heritage") buildWorkSprites();
+    buildHeritageLayer();
+    closeCard();
+    draw();
+  }
+
+  /* ---------- card ---------- */
+  var card = document.getElementById("globeCard");
+  var gcImg = document.getElementById("gcImg"), gcType = document.getElementById("gcType"),
+      gcTitle = document.getElementById("gcTitle"), gcMeta = document.getElementById("gcMeta"),
+      gcDesc = document.getElementById("gcDesc"), gcOpen = document.getElementById("gcOpen"),
+      gcClose = document.getElementById("gcClose");
+  gcClose.addEventListener("click", closeCard);
+  function closeCard() { selected = null; card.hidden = true; gcDesc.hidden = true; }
+  function showWorkCard(rec) {
+    var w = workByKey[rec.key]; if (!w) return;
+    selected = rec;
+    gcImg.src = w.img || ""; gcImg.alt = "";
+    gcImg.style.display = w.img ? "" : "none";
+    gcType.textContent = tx(TYPEMETA[rec.type].label);
+    gcType.style.color = TYPEMETA[rec.type].color;
+    gcTitle.textContent = txd(w.title);
+    var place = txd(rec.place.n);
+    var artist = txd(w.artist);
+    gcMeta.textContent = place + (artist ? " · " + artist : "");
+    gcDesc.hidden = true;
+    gcOpen.style.display = "";
+    gcOpen.textContent = tx("openWork");
+    gcOpen.onclick = function () {
+      exitFs();
+      if (window.ART_openDetail) window.ART_openDetail(rec.key, false);
+    };
+    card.hidden = false;
+  }
+  function showHeritageCard(rec) {
+    var h = rec.items[0];
+    selected = rec;
+    gcImg.src = h.img || ""; gcImg.alt = "";
+    gcImg.style.display = h.img ? "" : "none";
+    gcType.textContent = tx("showHeritage") + " · " + tx(h.cat === "C" ? "catC" : h.cat === "N" ? "catN" : "catM");
+    gcType.style.color = HCAT[h.cat];
+    gcTitle.textContent = txd(h.name);
+    gcMeta.textContent = h.country + (h.year ? " · " + tx("inscribed") + " " + h.year : "") + (h.danger ? " · " + tx("danger") : "");
+    gcDesc.textContent = h.desc || "";
+    gcDesc.hidden = true;
+    gcOpen.textContent = tx("descMore");
+    gcOpen.onclick = function () {
+      var open = gcDesc.hidden;
+      gcDesc.hidden = !open;
+      gcOpen.textContent = tx(open ? "descLess" : "descMore");
+    };
+    gcOpen.style.display = h.desc ? "" : "none";
+    card.hidden = false;
+  }
+
+  /* ---------- fullscreen (fixed layer, per STUDIO rule) ---------- */
+  var fsOn = false;
+  function exitFs() {
+    if (!fsOn) return;
+    fsOn = false;
+    wrap.classList.remove("globe-fs-on");
+    document.getElementById("globeFs").textContent = tx("fs");
+    resize();
+  }
+  document.getElementById("globeFs").addEventListener("click", function () {
+    fsOn = !fsOn;
+    wrap.classList.toggle("globe-fs-on", fsOn);
+    this.textContent = tx(fsOn ? "fsExit" : "fs");
+    setTimeout(resize, 60);
+  });
+
+  /* ---------- render loop (on demand, like the ART era map) ---------- */
+  function draw() { if (renderer) renderer.render(scene, camera); }
+  function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; animMode = null; }
+  function startAnim(mode) { if (anim) return; animMode = mode; animLast = 0; anim = requestAnimationFrame(animStep); }
+  function animStep(ts) {
+    anim = null;
+    var dt = animLast ? Math.min(0.05, (ts - animLast) / 1000) : 0.016;
+    animLast = ts;
+    if (animMode === "inertia") {
+      var dk = Math.exp(-3.2 * dt);
+      vel.x *= dk; vel.y *= dk;
+      yawG.rotation.y += vel.x * dt * 60;
+      pitchG.rotation.x = Math.max(-1.15, Math.min(1.15, pitchG.rotation.x + vel.y * dt * 60));
+      draw();
+      if (Math.hypot(vel.x, vel.y) > 0.00004) { anim = requestAnimationFrame(animStep); return; }
+      animMode = null; return;
+    }
+    if (animMode === "reset" && animFrom) {
+      var p = Math.min(1, (ts - animT0) / 600), e = p * p * (3 - 2 * p);
+      yawG.rotation.y = animFrom.yaw + (animFrom.tYaw - animFrom.yaw) * e;
+      pitchG.rotation.x = animFrom.pitch + (HOME.pitch - animFrom.pitch) * e;
+      draw();
+      if (p < 1) { anim = requestAnimationFrame(animStep); return; }
+      animMode = null; animFrom = null; return;
+    }
+  }
+  function startReset() {
+    var twoPi = Math.PI * 2;
+    var tYaw = HOME.yaw + Math.round((yawG.rotation.y - HOME.yaw) / twoPi) * twoPi;
+    animFrom = { yaw: yawG.rotation.y, tYaw: tYaw, pitch: pitchG.rotation.x };
+    animT0 = performance.now();
+    startAnim("reset");
+  }
+
+  function resize() {
+    if (!renderer) return;
+    var r = wrap.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    renderer.setSize(r.width, r.height, false);
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    camera.aspect = r.width / r.height;
+    camera.updateProjectionMatrix();
+    draw();
+  }
+
+  function boot() {
+    if (booted || bootFailed) return;
+    loadThree(function () {
+      if (!THREE) { showNoGl(); return; }
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      } catch (e) { showNoGl(); return; }
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+      camera.position.set(0, 0, dist);
+      yawG = new THREE.Group(); pitchG = new THREE.Group();
+      yawG.add(pitchG); scene.add(yawG);
+      yawG.rotation.y = HOME.yaw; pitchG.rotation.x = HOME.pitch;
+
+      var tex = new THREE.TextureLoader().load("img/earth-blue-marble.jpg", function () { draw(); });
+      tex.encoding = THREE.sRGBEncoding;
+      globeMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1, 64, 48),
+        new THREE.MeshLambertMaterial({ map: tex })
+      );
+      pitchG.add(globeMesh);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+      var dl = new THREE.DirectionalLight(0xffffff, 0.55);
+      dl.position.set(-2.5, 1.2, 3.5);
+      scene.add(dl);
+      // atmosphere halo
+      var halo = new THREE.Mesh(
+        new THREE.SphereGeometry(1.14, 48, 32),
+        new THREE.ShaderMaterial({
+          vertexShader: "varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+          fragmentShader: "varying vec3 vN; void main(){ float i = pow(0.66 - dot(vN, vec3(0.0,0.0,1.0)), 3.2); gl_FragColor = vec4(0.35,0.55,0.95,1.0) * i; }",
+          blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true, depthWrite: false
+        })
+      );
+      scene.add(halo);
+      // stars
+      var sg = new THREE.BufferGeometry(), pts = [];
+      for (var i = 0; i < 900; i++) {
+        var v = new THREE.Vector3().randomDirection().multiplyScalar(40 + Math.random() * 30);
+        pts.push(v.x, v.y, v.z);
+      }
+      sg.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xbdcbe8, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.75 })));
+
+      buildWorkSprites();
+      buildHeritageLayer();
+      booted = true;
+      resize();
+      draw();
+    });
+  }
+
+  /* ---------- interaction (shared map grammar) ---------- */
+  var ptrs = {}, dragging = false, moved = 0, lx = 0, ly = 0, pinchD = 0, lastTap = null, zoomTimer = null;
+  canvas.addEventListener("pointerdown", function (e) {
+    boot();
+    stopAnim();
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (Object.keys(ptrs).length === 2) {
+      dragging = false; moved = 999;
+      var a = ptrs[Object.keys(ptrs)[0]], b = ptrs[Object.keys(ptrs)[1]];
+      pinchD = Math.hypot(a.x - b.x, a.y - b.y);
+    } else {
+      dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; vel = { x: 0, y: 0 };
+    }
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!ptrs[e.pointerId]) return;
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(ptrs);
+    if (ids.length === 2) {
+      var a = ptrs[ids[0]], b = ptrs[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchD > 0 && d > 0) {
+        dist = Math.max(DIST_MIN, Math.min(DIST_MAX, dist * (pinchD / d)));
+        camera.position.z = dist;
+        scheduleClusterRebuild();
+      }
+      pinchD = d;
+      draw();
+      return;
+    }
+    if (!dragging) return;
+    var dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    moved += Math.abs(dx) + Math.abs(dy);
+    yawG.rotation.y += dx * 0.0052;
+    pitchG.rotation.x = Math.max(-1.15, Math.min(1.15, pitchG.rotation.x + dy * 0.0052));
+    vel = { x: dx * 0.0052, y: dy * 0.0052 };
+    draw();
+  });
+  function scheduleClusterRebuild() {
+    if (zoomTimer) clearTimeout(zoomTimer);
+    zoomTimer = setTimeout(function () { buildHeritageLayer(); draw(); }, 180);
+  }
+  function pickPin(e) {
+    var r = canvas.getBoundingClientRect();
+    var px = e.clientX - r.left, py = e.clientY - r.top;
+    var best = null, bd = 30;
+    var v = new THREE.Vector3();
+    var camDir = camera.position.clone().normalize();
+    function consider(rec) {
+      rec.sprite.getWorldPosition(v);
+      // hide pins on the far side of the globe (past the horizon)
+      if (v.clone().normalize().dot(camDir) < 1.03 / dist) return;
+      v.project(camera);
+      if (v.z > 1) return;
+      var sx = (v.x * 0.5 + 0.5) * r.width, sy = (-v.y * 0.5 + 0.5) * r.height;
+      var d = Math.hypot(sx - px, sy - py);
+      if (d < bd) { bd = d; best = rec; }
+    }
+    workSprites.forEach(consider);
+    heritageSprites.forEach(consider);
+    return best;
+  }
+  function onUp(e) {
+    var wasDragging = dragging && ptrs[e.pointerId] && Object.keys(ptrs).length === 1;
+    delete ptrs[e.pointerId];
+    if (Object.keys(ptrs).length < 2) pinchD = 0;
+    if (!wasDragging) return;
+    dragging = false;
+    if (moved < 8) {
+      var now = e.timeStamp;
+      if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 48) {
+        lastTap = null; startReset(); return;
+      }
+      lastTap = { t: now, x: e.clientX, y: e.clientY };
+      if (!booted) return;
+      var rec = pickPin(e);
+      if (!rec) { closeCard(); return; }
+      if (selected && rec.sprite === selected.sprite) {
+        // second tap on the same pin
+        if (rec.kind === "work") { exitFs(); if (window.ART_openDetail) window.ART_openDetail(rec.key, false); }
+        else if (rec.kind === "heritage") showHeritageCard(rec);
+        return;
+      }
+      if (rec.kind === "cluster") {
+        // zoom one step toward the cluster instead of a card
+        dist = Math.max(DIST_MIN, dist * 0.62);
+        camera.position.z = dist;
+        buildHeritageLayer(); draw();
+        closeCard();
+        return;
+      }
+      if (rec.kind === "work") showWorkCard(rec); else showHeritageCard(rec);
+    } else if (Math.hypot(vel.x, vel.y) > 0.0006) {
+      startAnim("inertia");
+    }
+  }
+  canvas.addEventListener("pointerup", onUp);
+  canvas.addEventListener("pointercancel", onUp);
+  canvas.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    boot(); stopAnim();
+    dist = Math.max(DIST_MIN, Math.min(DIST_MAX, dist * (e.deltaY < 0 ? 0.9 : 1.11)));
+    if (camera) { camera.position.z = dist; draw(); }
+    scheduleClusterRebuild();
+  }, { passive: false });
+
+  /* ---------- language follow ---------- */
+  var langSel = document.getElementById("langSel");
+  if (langSel) langSel.addEventListener("change", function () {
+    applyTexts();
+    if (selected) {
+      if (selected.kind === "work") showWorkCard(selected); else if (selected.kind === "heritage") showHeritageCard(selected);
+    }
+    updateCount();
+  });
+
+  applyTexts();
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { boot(); io.disconnect(); } });
+    }, { rootMargin: "200px" });
+    io.observe(wrap);
+  }
+  window.addEventListener("resize", resize);
+})();
