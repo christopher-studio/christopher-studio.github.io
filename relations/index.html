@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>関係の網 — Web of Relations | Christopher Studio</title>
+<meta name="description" content="STUDIO の全レコードの関係を1枚の網で辿る。Every relation between STUDIO records, in one web.">
+<style>
+:root{
+  --coal:#131418; --rack:#1C1D23; --rack2:#22232b; --edge:#33353D;
+  --bone:#EDE8DC; --dim:#A79F8E; --amber:#FFB340;
+  --display:"Bricolage Grotesque","Archivo Black","Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%;}
+body{
+  background:var(--coal); color:var(--bone);
+  font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  display:flex; flex-direction:column; height:100dvh; overflow:hidden;
+}
+header{
+  display:flex; align-items:center; gap:14px; padding:12px 18px 8px;
+  border-bottom:1px solid var(--edge); flex:0 0 auto;
+}
+.back{
+  color:var(--dim); text-decoration:none; font-family:var(--mono); font-size:12px;
+  border:1px solid var(--edge); border-radius:999px; padding:6px 12px; white-space:nowrap;
+}
+.back:hover{color:var(--amber); border-color:var(--amber);}
+.ttl{flex:1 1 auto; min-width:0;}
+h1{font-family:var(--display); font-size:clamp(20px,3.4vw,32px); letter-spacing:.02em; line-height:1.05;}
+.sub{color:var(--dim); font-size:clamp(11px,1.6vw,13.5px); margin-top:3px;}
+#langSel{
+  background:var(--rack); color:var(--bone); border:1px solid var(--edge);
+  border-radius:999px; padding:7px 10px; font-size:13px; flex:0 0 auto;
+}
+.basis{
+  flex:0 0 auto; padding:8px 18px; color:var(--dim); font-size:12px; line-height:1.55;
+  border-bottom:1px solid var(--edge); background:rgba(255,255,255,.015);
+}
+.controls{
+  flex:0 0 auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  padding:10px 18px;
+}
+.chip{
+  background:var(--rack); color:var(--bone); border:1px solid var(--edge);
+  border-radius:999px; padding:7px 13px; font-size:12.5px; cursor:pointer; font-family:inherit;
+}
+.chip:hover{border-color:var(--amber); color:var(--amber);}
+.chip.on{background:var(--amber); color:#131418; border-color:var(--amber); font-weight:700;}
+.spacer{flex:1 1 auto;}
+.zbtn{
+  width:38px; height:38px; border-radius:50%; border:1px solid var(--edge);
+  background:var(--rack); color:var(--bone); font-size:19px; cursor:pointer; line-height:1;
+}
+.zbtn:hover{border-color:var(--amber); color:var(--amber);}
+.searchWrap{position:relative; flex:0 1 300px; min-width:170px;}
+#search{
+  width:100%; background:var(--rack); color:var(--bone); border:1px solid var(--edge);
+  border-radius:999px; padding:8px 14px; font-size:13px; font-family:inherit; outline:none;
+}
+#search:focus{border-color:var(--amber);}
+#searchRes{
+  position:absolute; top:calc(100% + 6px); left:0; right:0; z-index:20;
+  background:var(--rack2); border:1px solid var(--edge); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.55); overflow:hidden; max-height:320px; overflow-y:auto;
+}
+#searchRes button{
+  display:flex; width:100%; align-items:center; gap:8px; background:none; border:none;
+  color:var(--bone); text-align:left; padding:9px 12px; font-size:13px; cursor:pointer; font-family:inherit;
+}
+#searchRes button:hover{background:rgba(255,179,64,.12);}
+#searchRes .dot{width:8px; height:8px; border-radius:50%; flex:0 0 auto;}
+#searchRes .rm{color:var(--dim); font-size:11px; margin-left:auto; white-space:nowrap;}
+#stage{position:relative; flex:1 1 auto; min-height:0; overflow:hidden; touch-action:none; cursor:grab;}
+#stage:active{cursor:grabbing;}
+#cv{position:absolute; inset:0; width:100%; height:100%; display:block;}
+#statRead{
+  position:absolute; top:10px; left:12px; pointer-events:none;
+  background:rgba(19,20,24,.78); border:1px solid var(--edge); border-radius:999px;
+  padding:5px 12px; font-family:var(--mono); font-size:11.5px; color:var(--bone);
+  backdrop-filter:blur(4px); max-width:calc(100% - 24px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#popup{
+  position:absolute; z-index:5; width:min(330px, calc(100% - 24px));
+  background:var(--rack2); border:1px solid var(--edge); border-radius:18px;
+  padding:14px 16px 16px; box-shadow:0 18px 50px rgba(0,0,0,.55);
+  max-height:calc(100% - 24px); overflow-y:auto;
+}
+#popup .prow{display:flex; align-items:center; gap:7px; margin-bottom:7px;}
+#popup .dot{width:9px; height:9px; border-radius:50%; flex:0 0 auto;}
+#popup .rname{font-size:11px; letter-spacing:.14em; color:var(--dim); text-transform:uppercase;}
+#popup .px{margin-left:auto; background:none; border:none; color:var(--dim); font-size:17px; cursor:pointer; padding:2px 4px;}
+#popup h2{font-size:16.5px; line-height:1.4; font-weight:700;}
+#popup .yr{font-family:var(--mono); color:var(--amber); font-size:13px; margin-top:6px;}
+#popup .meta{color:var(--dim); font-size:12px; margin-top:4px;}
+#popup a.go{
+  display:inline-block; margin-top:12px; background:var(--amber); color:#131418;
+  font-weight:700; font-size:13.5px; text-decoration:none; border-radius:999px; padding:9px 18px;
+}
+#popup .expand{
+  display:inline-block; margin-top:12px; margin-left:8px; background:none; color:var(--bone);
+  border:1px solid var(--edge); font-size:13px; border-radius:999px; padding:8px 14px; cursor:pointer; font-family:inherit;
+}
+#popup .expand:hover{border-color:var(--amber); color:var(--amber);}
+#popup .nbh{margin-top:14px; font-size:11px; letter-spacing:.12em; color:var(--dim); text-transform:uppercase;}
+#popup .nb{
+  display:block; width:100%; text-align:left; background:none; border:none; border-top:1px solid var(--edge);
+  color:var(--bone); padding:8px 2px; cursor:pointer; font-family:inherit; font-size:13px; line-height:1.45;
+}
+#popup .nb:hover{color:var(--amber);}
+#popup .nb .k{color:var(--dim); font-size:11.5px; display:block;}
+#popup .nb:hover .k{color:var(--amber);}
+#popup .more{color:var(--dim); font-size:12px; padding-top:8px;}
+.legend{
+  flex:0 0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+  padding:10px 18px; border-top:1px solid var(--edge);
+  max-height:132px; overflow-y:auto;
+}
+.lchip{
+  display:inline-flex; align-items:center; gap:7px; background:var(--rack);
+  border:1px solid var(--edge); border-radius:999px; padding:6px 12px;
+  font-size:12px; color:var(--bone); cursor:pointer; font-family:inherit;
+}
+.lchip .dot{width:9px; height:9px; border-radius:50%;}
+.lchip .n{color:var(--dim); font-family:var(--mono); font-size:11px;}
+.lchip.off{opacity:.38;}
+.lchip.solo{border-color:var(--amber);}
+.kchip{
+  display:inline-flex; align-items:center; gap:6px; background:none;
+  border:1px solid var(--edge); border-radius:999px; padding:5px 10px;
+  font-size:11.5px; color:var(--dim); cursor:pointer; font-family:inherit;
+}
+.kchip .sw{width:14px; height:0; border-top:2px solid var(--dim); flex:0 0 auto;}
+.kchip.off{opacity:.35;}
+.lsep{width:100%; height:0;}
+footer{
+  flex:0 0 auto; padding:8px 18px 12px; color:var(--dim); font-size:11.5px; line-height:1.5;
+}
+@media (max-width:560px){
+  header{padding:10px 12px 6px; gap:10px;}
+  .basis,.controls,.legend,footer{padding-left:12px; padding-right:12px;}
+  .back{padding:5px 9px; font-size:11px;}
+  .searchWrap{flex:1 1 150px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../">← STUDIO</a>
+  <div class="ttl">
+    <h1 id="t-title">関係の網</h1>
+    <p class="sub" id="t-sub"></p>
+  </div>
+  <select id="langSel" aria-label="Language">
+    <option value="ja">日本語</option>
+    <option value="en">English</option>
+    <option value="ko">한국어</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="zh">简体中文</option>
+    <option value="zht">繁體中文</option>
+    <option value="pt">Português</option>
+    <option value="de">Deutsch</option>
+    <option value="it">Italiano</option>
+  </select>
+</header>
+<div class="basis" id="t-basis"></div>
+<div class="controls">
+  <div class="searchWrap">
+    <input id="search" type="search" autocomplete="off">
+    <div id="searchRes" hidden></div>
+  </div>
+  <button class="chip" id="btnHubs"></button>
+  <button class="chip" id="btnAll"></button>
+  <span class="spacer"></span>
+  <button class="zbtn" id="btnOut" aria-label="Zoom out">−</button>
+  <button class="zbtn" id="btnIn" aria-label="Zoom in">+</button>
+</div>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="statRead"></div>
+  <div id="popup" hidden>
+    <div class="prow"><span class="dot" id="p-dot"></span><span class="rname" id="p-room"></span><button class="px" id="p-x" aria-label="Close">✕</button></div>
+    <h2 id="p-title"></h2>
+    <div class="yr" id="p-year"></div>
+    <div class="meta" id="p-meta"></div>
+    <a class="go" id="p-go" href="#" target="_blank" rel="noopener"></a><button class="expand" id="p-expand"></button>
+    <div class="nbh" id="p-nbh"></div>
+    <div id="p-nbs"></div>
+    <div class="more" id="p-more"></div>
+  </div>
+</div>
+<div class="legend" id="legend"></div>
+<footer id="t-foot"></footer>
+
+<script src="relations-data.js"></script>
+<script>
+'use strict';
+/* ===== 関係の網 — Web of Relations =====
+   配置の根拠：点の位置は関係データそのものから計算した力学的配置
+   （直接つながるレコード同士が引き合い、無関係な点は反発する）。
+   線は各室の実データにある関係だけ。作った関係は無い。 */
+var D = window.REL_DATA || { rooms: [], kinds: [], nodes: [], edges: [] };
+var ROOM_COLOR = {
+  film:'#e8b34b', anime:'#ff7a9e', comics:'#f2762e', art:'#c9a227', papers:'#7fd4c1',
+  brain:'#9d7bff', sound:'#4bc3e8', cocktails:'#d45ba0', tobacco:'#a08b6d', manner:'#8fd18b',
+  hands:'#5bd0b0', medicine:'#6ee8a0', cosmos:'#7aa2ff', vocab:'#ffd166', atlas:'#b06ee8',
+  photos:'#e8e3d5', arcade:'#ff5b4d', law:'#7986cb', civ:'#c97b2d'
+};
+var ROOM_NAME = {
+  civ:{ja:'文明',en:'Civilization',ko:'문명',es:'Civilización',fr:'Civilisation',zh:'文明',zht:'文明',pt:'Civilização',de:'Zivilisation',it:'Civiltà'},
+  film:{ja:'映画',en:'Film',ko:'영화',es:'Cine',fr:'Cinéma',zh:'电影',zht:'電影',pt:'Cinema',de:'Film',it:'Cinema'},
+  anime:{ja:'アニメ',en:'Anime',ko:'애니메이션',es:'Anime',fr:'Anime',zh:'动漫',zht:'動漫',pt:'Anime',de:'Anime',it:'Anime'},
+  art:{ja:'美術',en:'Art',ko:'미술',es:'Arte',fr:'Art',zh:'美术',zht:'美術',pt:'Arte',de:'Kunst',it:'Arte'},
+  papers:{ja:'論文',en:'Papers',ko:'논문',es:'Artículos',fr:'Articles',zh:'论文',zht:'論文',pt:'Artigos',de:'Aufsätze',it:'Articoli'},
+  comics:{ja:'漫画',en:'Comics',ko:'만화',es:'Cómics',fr:'Bande dessinée',zh:'漫画',zht:'漫畫',pt:'Quadrinhos',de:'Comics',it:'Fumetti'},
+  sound:{ja:'音楽',en:'Music',ko:'음악',es:'Música',fr:'Musique',zh:'音乐',zht:'音樂',pt:'Música',de:'Musik',it:'Musica'},
+  brain:{ja:'知識',en:'Knowledge',ko:'지식',es:'Conocimiento',fr:'Connaissances',zh:'知识',zht:'知識',pt:'Conhecimento',de:'Wissen',it:'Conoscenza'},
+  cocktails:{ja:'カクテル',en:'Cocktails',ko:'칵테일',es:'Cócteles',fr:'Cocktails',zh:'鸡尾酒',zht:'雞尾酒',pt:'Coquetéis',de:'Cocktails',it:'Cocktail'},
+  tobacco:{ja:'嗜好品',en:'Tobacco & Luxuries',ko:'기호품',es:'Tabaco y placeres',fr:'Tabac et plaisirs',zh:'嗜好品',zht:'嗜好品',pt:'Tabaco e prazeres',de:'Genussmittel',it:'Tabacco e piaceri'},
+  manner:{ja:'マナー',en:'Manners',ko:'매너',es:'Modales',fr:'Manières',zh:'礼仪',zht:'禮儀',pt:'Boas maneiras',de:'Umgangsformen',it:'Buone maniere'},
+  hands:{ja:'手話',en:'Sign Language',ko:'수어',es:'Lengua de señas',fr:'Langue des signes',zh:'手语',zht:'手語',pt:'Língua de sinais',de:'Gebärdensprache',it:'Lingua dei segni'},
+  medicine:{ja:'医薬',en:'Medicine',ko:'의약',es:'Medicina',fr:'Médecine',zh:'医药',zht:'醫藥',pt:'Medicina',de:'Medizin',it:'Medicina'},
+  vocab:{ja:'言葉',en:'Vocabulary',ko:'어휘',es:'Vocabulario',fr:'Vocabulaire',zh:'词汇',zht:'詞彙',pt:'Vocabulário',de:'Wortschatz',it:'Vocabolario'},
+  atlas:{ja:'フリーアトラス',en:'Free Atlas',ko:'프리 아틀라스',es:'Atlas libre',fr:'Atlas libre',zh:'自由图集',zht:'自由圖集',pt:'Atlas livre',de:'Freier Atlas',it:'Atlante libero'},
+  law:{ja:'法律',en:'Law',ko:'법률',es:'Derecho',fr:'Droit',zh:'法律',zht:'法律',pt:'Direito',de:'Recht',it:'Diritto'},
+  cosmos:{ja:'宇宙',en:'Cosmos',ko:'우주',es:'Cosmos',fr:'Cosmos',zh:'宇宙',zht:'宇宙',pt:'Cosmos',de:'Kosmos',it:'Cosmo'},
+  photos:{ja:'写真',en:'Photos',ko:'사진',es:'Fotos',fr:'Photos',zh:'照片',zht:'照片',pt:'Fotos',de:'Fotos',it:'Foto'},
+  arcade:{ja:'アーケード',en:'Arcade',ko:'아케이드',es:'Arcade',fr:'Arcade',zh:'街机',zht:'街機',pt:'Arcade',de:'Arcade',it:'Arcade'}
+};
+var ROOM_PATH = { film:'film/', anime:'anime/', comics:'comics/', art:'art/', papers:'papers/', brain:'brain/', sound:'sound/', cocktails:'cocktails/', tobacco:'tobacco/', manner:'manner/', hands:'signs/', medicine:'medicine-guide/', cosmos:'stars/', vocab:'vocab/', atlas:'free-atlas/', photos:'photo-wall/', arcade:'arcade/', law:'law/', civ:'civ/' };
+var KIND_NAME = {
+  pre:{ja:'前提',en:'Prerequisite',ko:'전제',es:'Prerrequisito',fr:'Prérequis',zh:'前提',zht:'前提',pt:'Pré-requisito',de:'Voraussetzung',it:'Prerequisito'},
+  term:{ja:'共通の概念',en:'Shared concept',ko:'공통 개념',es:'Concepto compartido',fr:'Concept partagé',zh:'共同概念',zht:'共同概念',pt:'Conceito compartilhado',de:'Gemeinsamer Begriff',it:'Concetto condiviso'},
+  fig:{ja:'同じ図の型',en:'Same diagram type',ko:'같은 도식 유형',es:'Mismo tipo de diagrama',fr:'Même type de schéma',zh:'相同图型',zht:'相同圖型',pt:'Mesmo tipo de diagrama',de:'Gleicher Diagrammtyp',it:'Stesso tipo di diagramma'},
+  seq:{ja:'続編・前日譚',en:'Sequel / prequel',ko:'속편·전일담',es:'Secuela / precuela',fr:'Suite / préquelle',zh:'续集·前传',zht:'續集·前傳',pt:'Sequência / prequela',de:'Fortsetzung / Prequel',it:'Sequel / prequel'},
+  spinoff:{ja:'スピンオフ',en:'Spin-off',ko:'스핀오프',es:'Spin-off',fr:'Spin-off',zh:'衍生作品',zht:'衍生作品',pt:'Spin-off',de:'Spin-off',it:'Spin-off'},
+  side:{ja:'外伝',en:'Side story',ko:'외전',es:'Historia paralela',fr:'Histoire parallèle',zh:'外传',zht:'外傳',pt:'História paralela',de:'Nebengeschichte',it:'Storia parallela'},
+  altver:{ja:'別バージョン',en:'Alternative version',ko:'다른 버전',es:'Versión alternativa',fr:'Version alternative',zh:'其他版本',zht:'其他版本',pt:'Versão alternativa',de:'Alternative Version',it:'Versione alternativa'},
+  altset:{ja:'別設定',en:'Alternative setting',ko:'다른 설정',es:'Escenario alternativo',fr:'Univers alternatif',zh:'其他设定',zht:'其他設定',pt:'Cenário alternativo',de:'Alternatives Setting',it:'Ambientazione alternativa'},
+  parent:{ja:'本編',en:'Main story',ko:'본편',es:'Historia principal',fr:'Histoire principale',zh:'主线故事',zht:'主線故事',pt:'História principal',de:'Hauptgeschichte',it:'Storia principale'},
+  series:{ja:'同じシリーズ',en:'Same series',ko:'같은 시리즈',es:'Misma serie',fr:'Même série',zh:'同系列',zht:'同系列',pt:'Mesma série',de:'Gleiche Reihe',it:'Stessa serie'},
+  adapt:{ja:'映像化・原作',en:'Adaptation',ko:'영상화',es:'Adaptación',fr:'Adaptation',zh:'改编',zht:'改編',pt:'Adaptação',de:'Adaption',it:'Adattamento'},
+  motif:{ja:'モチーフ',en:'Motif',ko:'모티프',es:'Motivo',fr:'Motif',zh:'母题',zht:'母題',pt:'Motivo',de:'Motiv',it:'Motivo'},
+  character:{ja:'登場人物',en:'Character',ko:'등장인물',es:'Personaje',fr:'Personnage',zh:'角色',zht:'角色',pt:'Personagem',de:'Figur',it:'Personaggio'},
+  author:{ja:'同じ作り手',en:'Same creator',ko:'같은 창작자',es:'Mismo creador',fr:'Même créateur',zh:'同一创作者',zht:'同一創作者',pt:'Mesmo criador',de:'Gleicher Schöpfer',it:'Stesso creatore'},
+  tag:{ja:'同じタグ',en:'Same tag',ko:'같은 태그',es:'Misma etiqueta',fr:'Même étiquette',zh:'相同标签',zht:'相同標籤',pt:'Mesma etiqueta',de:'Gleiches Schlagwort',it:'Stesso tag'},
+  decade:{ja:'同じ年代',en:'Same decade',ko:'같은 시대',es:'Misma década',fr:'Même décennie',zh:'同年代',zht:'同年代',pt:'Mesma década',de:'Gleiches Jahrzehnt',it:'Stesso decennio'},
+  law:{ja:'同じ法',en:'Same law',ko:'같은 법',es:'Misma ley',fr:'Même loi',zh:'同一法律',zht:'同一法律',pt:'Mesma lei',de:'Gleiches Gesetz',it:'Stessa legge'},
+  cover:{ja:'カバー',en:'Cover',ko:'커버',es:'Versión',fr:'Reprise',zh:'翻唱',zht:'翻唱',pt:'Cover',de:'Coverversion',it:'Cover'},
+  lineage:{ja:'系譜',en:'Lineage',ko:'계보',es:'Linaje',fr:'Lignée',zh:'谱系',zht:'譜系',pt:'Linhagem',de:'Linie',it:'Linea'}
+};
+var T = {
+  title:{ja:'関係の網',en:'Web of Relations',ko:'관계의 그물',es:'La red de relaciones',fr:'La toile des relations',zh:'关系之网',zht:'關係之網',pt:'A teia de relações',de:'Das Netz der Beziehungen',it:'La rete delle relazioni'},
+  sub:{ja:'前提・系譜・同じ作り手——全レコードのつながりを1枚の網で',en:'Prerequisites, lineages, shared creators — every record\u2019s connections in one web',ko:'전제·계보·같은 창작자 — 모든 레코드의 연결을 하나의 그물로',es:'Prerrequisitos, linajes, creadores compartidos: las conexiones de cada registro en una sola red',fr:'Prérequis, lignées, créateurs partagés : les liens de chaque fiche en une seule toile',zh:'前提、谱系、同一创作者——把每条记录的联系织成一张网',zht:'前提、譜系、同一創作者——把每條記錄的聯繫織成一張網',pt:'Pré-requisitos, linhagens, criadores compartilhados — as conexões de cada registro em uma só teia',de:'Voraussetzungen, Linien, gleiche Schöpfer — die Verbindungen aller Einträge in einem Netz',it:'Prerequisiti, linee, stessi creatori — le connessioni di ogni record in un\u2019unica rete'},
+  basis:{ja:'配置の根拠：点の位置は関係そのものから計算した力学的配置（直接つながるレコード同士が引き合い、無関係な点は離れる）。線は各室の実データにある関係だけ——文明の前提リンク、知識の共通概念、作品の続編・映像化、同じ作り手・タグ・年代・法など。作った関係は無い。最初はつながりの多い中心（ハブ）とその近傍だけを表示し、点を選ぶと近傍が広がる。',
+    en:'How this web is laid out: positions come from a force-directed layout computed from the relations themselves (directly related records pull together; unrelated ones drift apart). Lines are only relations that exist in each room\u2019s data — civilization prerequisites, shared knowledge concepts, sequels and adaptations, shared creators, tags, decades and laws. No link was invented. The view opens on the biggest hubs and their neighborhoods; selecting a dot expands around it.',
+    ko:'배치 근거: 점의 위치는 관계 자체에서 계산한 힘 기반 배치(직접 연결된 레코드는 서로 끌리고, 무관한 점은 멀어짐). 선은 각 방의 실제 데이터에 있는 관계뿐 — 문명의 전제 링크, 지식의 공통 개념, 작품의 속편·영상화, 같은 창작자·태그·시대·법 등. 만든 관계는 없습니다. 처음에는 연결이 많은 중심(허브)과 그 근방만 표시하고, 점을 선택하면 근방이 넓어집니다.',
+    es:'Cómo se dispone esta red: las posiciones salen de un diseño por fuerzas calculado desde las propias relaciones (los registros directamente enlazados se atraen; los demás se alejan). Las líneas son solo relaciones que existen en los datos de cada sala: prerrequisitos de civilización, conceptos compartidos, secuelas y adaptaciones, mismos creadores, etiquetas, décadas y leyes. No se inventó ningún enlace. La vista empieza en los centros mayores y su vecindad; al elegir un punto, la vecindad se expande.',
+    fr:'Comment cette toile est disposée : les positions viennent d\u2019un placement par forces calculé depuis les relations elles-mêmes (les fiches directement liées s\u2019attirent, les autres s\u2019éloignent). Les lignes sont uniquement des relations présentes dans les données de chaque salle — prérequis de civilisation, concepts partagés, suites et adaptations, mêmes créateurs, étiquettes, décennies et lois. Aucun lien n\u2019a été inventé. La vue s\u2019ouvre sur les plus grands centres et leur voisinage ; choisir un point élargit le voisinage.',
+    zh:'布局依据：圆点位置由关系本身计算出的力学布局决定（直接相连的记录相互吸引，无关的则彼此远离）。连线仅为各房间真实数据中存在的关系——文明的前提链接、知识的共同概念、作品的续集与改编、同一创作者、标签、年代与法律等。没有虚构任何关系。初始只显示连接最多的中心（枢纽）及其邻域，选中圆点后邻域会展开。',
+    zht:'佈局依據：圓點位置由關係本身計算出的力學佈局決定（直接相連的記錄相互吸引，無關的則彼此遠離）。連線僅為各房間真實資料中存在的關係——文明的前提連結、知識的共同概念、作品的續集與改編、同一創作者、標籤、年代與法律等。沒有虛構任何關係。初始只顯示連接最多的中心（樞紐）及其鄰域，選中圓點後鄰域會展開。',
+    pt:'Como esta teia é disposta: as posições vêm de um layout por forças calculado a partir das próprias relações (registros diretamente ligados se atraem; os demais se afastam). As linhas são apenas relações que existem nos dados de cada sala — pré-requisitos de civilização, conceitos compartilhados, sequências e adaptações, mesmos criadores, etiquetas, décadas e leis. Nenhum vínculo foi inventado. A vista começa nos maiores centros e sua vizinhança; ao escolher um ponto, a vizinhança se expande.',
+    de:'So ist dieses Netz angelegt: Die Positionen stammen aus einem kräftebasierten Layout, das aus den Beziehungen selbst berechnet wurde (direkt verbundene Einträge ziehen sich an, unverbundene driften auseinander). Linien sind nur Beziehungen, die in den Daten jedes Raums existieren — Voraussetzungen der Zivilisation, gemeinsame Wissensbegriffe, Fortsetzungen und Adaptionen, gleiche Schöpfer, Schlagworte, Jahrzehnte und Gesetze. Keine Verbindung wurde erfunden. Die Ansicht beginnt bei den größten Zentren und ihrer Nachbarschaft; ein Punkt erweitert seine Umgebung.',
+    it:'Come è disposta questa rete: le posizioni derivano da un layout a forze calcolato dalle relazioni stesse (i record direttamente collegati si attraggono, gli altri si allontanano). Le linee sono solo relazioni presenti nei dati di ogni stanza — prerequisiti di civiltà, concetti condivisi, sequel e adattamenti, stessi creatori, tag, decenni e leggi. Nessun legame è stato inventato. La vista parte dai centri maggiori e dal loro vicinato; scegliendo un punto, il vicinato si espande.'},
+  searchPh:{ja:'タイトルで探す',en:'Search by title',ko:'제목으로 검색',es:'Buscar por título',fr:'Rechercher par titre',zh:'按标题搜索',zht:'按標題搜尋',pt:'Buscar por título',de:'Nach Titel suchen',it:'Cerca per titolo'},
+  hubs:{ja:'ハブに戻る',en:'Back to hubs',ko:'허브로 돌아가기',es:'Volver a los centros',fr:'Retour aux centres',zh:'回到枢纽',zht:'回到樞紐',pt:'Voltar aos centros',de:'Zu den Zentren',it:'Torna ai centri'},
+  all:{ja:'全体を見る',en:'See all',ko:'전체 보기',es:'Ver todo',fr:'Tout voir',zh:'查看全部',zht:'查看全部',pt:'Ver tudo',de:'Alles sehen',it:'Vedi tutto'},
+  goCard:{ja:'カードに行く',en:'Go to the card',ko:'카드로 가기',es:'Ir a la ficha',fr:'Aller à la fiche',zh:'前往卡片',zht:'前往卡片',pt:'Ir ao cartão',de:'Zur Karte',it:'Vai alla scheda'},
+  goRoom:{ja:'部屋に行く',en:'Go to the room',ko:'방으로 가기',es:'Ir a la sala',fr:'Aller à la salle',zh:'前往房间',zht:'前往房間',pt:'Ir à sala',de:'Zum Raum',it:'Vai alla stanza'},
+  expand:{ja:'近傍を広げる',en:'Expand neighborhood',ko:'근방 넓히기',es:'Expandir la vecindad',fr:'Élargir le voisinage',zh:'展开邻域',zht:'展開鄰域',pt:'Expandir a vizinhança',de:'Nachbarschaft erweitern',it:'Espandi il vicinato'},
+  neighbors:{ja:'つながり',en:'Connections',ko:'연결',es:'Conexiones',fr:'Liens',zh:'联系',zht:'聯繫',pt:'Conexões',de:'Verbindungen',it:'Connessioni'},
+  linksN:{ja:'{n}件のつながり',en:'{n} connections',ko:'연결 {n}개',es:'{n} conexiones',fr:'{n} liens',zh:'{n} 条联系',zht:'{n} 條聯繫',pt:'{n} conexões',de:'{n} Verbindungen',it:'{n} connessioni'},
+  stat:{ja:'表示中 {v} 点 · 線 {e} 本（全体 {tn} 点 / {te} 本）',en:'Showing {v} dots · {e} lines (of {tn} dots / {te} lines)',ko:'표시 중 {v}점 · 선 {e}개 (전체 {tn}점 / {te}개)',es:'Mostrando {v} puntos · {e} líneas (de {tn} puntos / {te} líneas)',fr:'{v} points affichés · {e} lignes (sur {tn} points / {te} lignes)',zh:'显示 {v} 点 · {e} 线（共 {tn} 点 / {te} 线）',zht:'顯示 {v} 點 · {e} 線（共 {tn} 點 / {te} 線）',pt:'Mostrando {v} pontos · {e} linhas (de {tn} pontos / {te} linhas)',de:'{v} Punkte · {e} Linien sichtbar (von {tn} Punkten / {te} Linien)',it:'Visualizzati {v} punti · {e} linee (su {tn} punti / {te} linee)'},
+  more:{ja:'ほか {n} 件',en:'and {n} more',ko:'외 {n}개',es:'y {n} más',fr:'et {n} de plus',zh:'还有 {n} 条',zht:'還有 {n} 條',pt:'e mais {n}',de:'und {n} weitere',it:'e altri {n}'},
+  preOut:{ja:'これを前提とする',en:'Enables',ko:'이것을 전제로 함',es:'Es prerrequisito de',fr:'Prérequis pour',zh:'是其前提',zht:'是其前提',pt:'É pré-requisito de',de:'Voraussetzung für',it:'Prerequisito per'},
+  foot:{ja:'データは各室の現行データから機械生成。関係の遡及が進むと、この網の点と線も自動で増える。',en:'Generated mechanically from each room\u2019s current data. As relations are backfilled, this web gains dots and lines automatically.',ko:'데이터는 각 방의 현재 데이터에서 기계적으로 생성됩니다. 관계가 채워질수록 이 그물의 점과 선도 자동으로 늘어납니다.',es:'Generado mecánicamente a partir de los datos actuales de cada sala. A medida que se completen las relaciones, esta red ganará puntos y líneas automáticamente.',fr:'Généré mécaniquement à partir des données actuelles de chaque salle. À mesure que les relations seront complétées, cette toile gagnera des points et des lignes.',zh:'由各房间的现行数据机械生成。随着关系不断补齐，这张网的圆点和连线也会自动增加。',zht:'由各房間的現行資料機械生成。隨著關係不斷補齊，這張網的圓點和連線也會自動增加。',pt:'Gerado mecanicamente a partir dos dados atuais de cada sala. À medida que as relações forem preenchidas, esta teia ganhará pontos e linhas automaticamente.',de:'Mechanisch aus den aktuellen Daten jedes Raums erzeugt. Je mehr Beziehungen nachgetragen werden, desto mehr Punkte und Linien gewinnt dieses Netz.',it:'Generato meccanicamente dai dati attuali di ogni stanza. Man mano che le relazioni verranno completate, questa rete guadagnerà punti e linee.'}
+};
+var YFMT = {ja:'紀元前{v}年',en:'{v} BCE',ko:'기원전 {v}년',es:'{v} a. C.',fr:'{v} av. J.-C.',zh:'公元前{v}年',zht:'公元前{v}年',pt:'{v} a.C.',de:'{v} v. Chr.',it:'{v} a.C.'};
+var LANGS = ['ja','en','ko','es','fr','zh','zht','pt','de','it'];
+var lang = 'ja';
+try { var q = new URLSearchParams(location.search).get('lang'); if (q && LANGS.indexOf(q) >= 0) lang = q; } catch(e){}
+function tx(d){ return d[lang] || d.en || d.ja; }
+function grp(n){ return Math.round(n).toLocaleString('en-US'); }
+
+/* ===== データ整形 ===== */
+var NODES = D.nodes.map(function(r){
+  return { key:r[0], room:D.rooms[r[1]], ja:r[2], en:r[3], year:r[4], x:r[5], y:r[6], deg:r[7], link:r[8] };
+});
+var EDGES = D.edges.map(function(e){ return { a:e[0], b:e[1], kind:D.kinds[e[2]], basis:e[3] }; });
+var adj = NODES.map(function(){ return []; });
+EDGES.forEach(function(e, i){ adj[e.a].push({ to:e.b, ei:i }); adj[e.b].push({ to:e.a, ei:i }); });
+var roomCounts = {}, kindCounts = {};
+NODES.forEach(function(nd){ roomCounts[nd.room] = (roomCounts[nd.room] || 0) + 1; });
+EDGES.forEach(function(e){ kindCounts[e.kind] = (kindCounts[e.kind] || 0) + 1; });
+function titleOf(nd){ return (lang === 'ja' ? nd.ja : nd.en) || nd.en || nd.ja; }
+function mixColor(hex, boneHex, f){
+  function p(h, i){ return parseInt(h.substr(i, 2), 16); }
+  var r = Math.round(p(hex, 1) * (1 - f) + p(boneHex, 1) * f);
+  var g = Math.round(p(hex, 3) * (1 - f) + p(boneHex, 3) * f);
+  var b = Math.round(p(hex, 5) * (1 - f) + p(boneHex, 5) * f);
+  return 'rgb(' + r + ',' + g + ',' + b + ')';
+}
+NODES.forEach(function(nd){ nd.col = mixColor(ROOM_COLOR[nd.room] || '#EDE8DC', '#A79F8E', 0.38); });
+
+/* ===== ビュー状態 ===== */
+var visible = new Set();
+var overview = false;
+var selected = -1, hovered = -1;
+var roomFilter = null;
+var kindOff = new Set();
+function seedHubs(){
+  visible = new Set();
+  var seeds = new Set();
+  /* 全体の上位ハブだけだと知識（BRAIN）に偏るため、室ごとの上位も種にする */
+  var byRoom = {};
+  NODES.forEach(function(nd, i){ (byRoom[nd.room] = byRoom[nd.room] || []).push(i); });
+  Object.keys(byRoom).forEach(function(rk){
+    byRoom[rk].sort(function(a, b){ return NODES[b].deg - NODES[a].deg; });
+    byRoom[rk].slice(0, 3).forEach(function(i){ seeds.add(i); });
+  });
+  NODES.map(function(nd, i){ return i; }).sort(function(a, b){ return NODES[b].deg - NODES[a].deg; }).slice(0, 20).forEach(function(i){ seeds.add(i); });
+  seeds.forEach(function(i){
+    visible.add(i);
+    adj[i].forEach(function(x){ visible.add(x.to); });
+  });
+}
+function addNeighborhood(i, hops){
+  visible.add(i);
+  var frontier = [i];
+  for (var h = 0; h < hops; h++){
+    var next = [];
+    frontier.forEach(function(u){ adj[u].forEach(function(x){ if (!visible.has(x.to)){ visible.add(x.to); next.push(x.to); } }); });
+    frontier = next;
+  }
+}
+seedHubs();
+
+var stage = document.getElementById('stage');
+var cv = document.getElementById('cv');
+var ctx = cv.getContext('2d');
+var Wpx = 0, Hpx = 0, DPR = 1;
+var view = { cx: 5000, cy: 5000, s: 0.05 }; // s = px per world unit
+function resize(){
+  var r = stage.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  Wpx = Math.max(200, r.width); Hpx = Math.max(200, r.height);
+  cv.width = Wpx * DPR; cv.height = Hpx * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  draw();
+}
+function fitTo(idxs, pad){
+  if (!idxs.length) return;
+  var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+  idxs.forEach(function(i){ var nd = NODES[i]; mnx = Math.min(mnx, nd.x); mxx = Math.max(mxx, nd.x); mny = Math.min(mny, nd.y); mxy = Math.max(mxy, nd.y); });
+  view.cx = (mnx + mxx) / 2; view.cy = (mny + mxy) / 2;
+  var w = Math.max(300, mxx - mnx), h = Math.max(300, mxy - mny);
+  view.s = Math.min(Wpx / (w * (pad || 1.25)), Hpx / (h * (pad || 1.25)));
+  clampView();
+}
+function clampView(){
+  var maxS = Math.min(Wpx, Hpx) / 120, minS = Math.min(Wpx, Hpx) / 16000;
+  if (view.s > maxS) view.s = maxS;
+  if (view.s < minS) view.s = minS;
+}
+function sx(wx){ return (wx - view.cx) * view.s + Wpx / 2; }
+function sy(wy){ return (wy - view.cy) * view.s + Hpx / 2; }
+function wx(pxv){ return (pxv - Wpx / 2) / view.s + view.cx; }
+function wy(pyv){ return (pyv - Hpx / 2) / view.s + view.cy; }
+var needDraw = false;
+function requestDraw(){ if (!needDraw){ needDraw = true; requestAnimationFrame(function(){ needDraw = false; draw(); }); } }
+
+var lastPts = [];
+function draw(){
+  if (!Wpx) return;
+  ctx.clearRect(0, 0, Wpx, Hpx);
+  var visArr = overview ? NODES.map(function(_, i){ return i; }) : Array.from(visible);
+  var inVis = overview ? null : visible;
+  function isVis(i){ return overview || inVis.has(i); }
+  var selNbr = new Set();
+  if (selected >= 0) adj[selected].forEach(function(x){ selNbr.add(x.to); });
+  /* 線 */
+  var drawnE = 0;
+  EDGES.forEach(function(e){
+    if (!isVis(e.a) || !isVis(e.b)) return;
+    if (kindOff.has(e.kind)) return;
+    var a = NODES[e.a], b = NODES[e.b];
+    var x1 = sx(a.x), y1 = sy(a.y), x2 = sx(b.x), y2 = sy(b.y);
+    if ((x1 < -80 && x2 < -80) || (x1 > Wpx + 80 && x2 > Wpx + 80) || (y1 < -80 && y2 < -80) || (y1 > Hpx + 80 && y2 > Hpx + 80)) return;
+    drawnE++;
+    var isSel = selected >= 0 && (e.a === selected || e.b === selected);
+    if (isSel){ ctx.strokeStyle = 'rgba(255,179,64,0.85)'; ctx.lineWidth = 1.6; }
+    else if (e.kind === 'tag' || e.kind === 'decade'){ ctx.strokeStyle = 'rgba(237,232,220,0.07)'; ctx.lineWidth = 1; }
+    else if (a.room !== b.room){ ctx.strokeStyle = 'rgba(255,179,64,0.28)'; ctx.lineWidth = 1; }
+    else { ctx.strokeStyle = 'rgba(237,232,220,0.16)'; ctx.lineWidth = 1; }
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  });
+  /* 点 */
+  lastPts = [];
+  var pts = [];
+  visArr.forEach(function(i){
+    var nd = NODES[i];
+    var x = sx(nd.x), y = sy(nd.y);
+    if (x < -30 || x > Wpx + 30 || y < -30 || y > Hpx + 30) return;
+    pts.push({ i:i, x:x, y:y });
+  });
+  pts.forEach(function(p){
+    var nd = NODES[p.i];
+    var dim = roomFilter && nd.room !== roomFilter;
+    var r = overview ? 1.6 : Math.max(2.2, Math.min(9, 1.6 + Math.sqrt(nd.deg) * 0.85)) * Math.max(0.55, Math.min(1.5, view.s * 14));
+    if (p.i === selected) r = Math.max(r, 7);
+    ctx.globalAlpha = dim ? 0.08 : (p.i === selected || selNbr.has(p.i) ? 1 : 0.85);
+    ctx.fillStyle = p.i === selected ? '#FFB340' : nd.col;
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+    if (p.i === selected){
+      ctx.globalAlpha = 1; ctx.strokeStyle = '#FFB340'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r + 4.5, 0, Math.PI * 2); ctx.stroke();
+    }
+    p.r = r;
+  });
+  ctx.globalAlpha = 1;
+  lastPts = pts;
+  /* ラベル */
+  if (!overview){
+    ctx.font = '11px "Avenir Next", system-ui, sans-serif';
+    var cand = pts.filter(function(p){
+      var nd = NODES[p.i];
+      return p.i === selected || p.i === hovered || selNbr.has(p.i) || nd.deg >= 24;
+    }).sort(function(a, b){ return NODES[b.i].deg - NODES[a.i].deg; });
+    var placed = [];
+    cand.slice(0, 90).forEach(function(p){
+      var title = titleOf(NODES[p.i]);
+      if (title.length > 22) title = title.slice(0, 22) + '…';
+      var tw = ctx.measureText(title).width;
+      var lx = Math.max(2, Math.min(Wpx - tw - 2, p.x - tw / 2));
+      var ly = p.y - p.r - 6;
+      if (ly < 14) ly = p.y + p.r + 14;
+      var hit = false;
+      for (var m = 0; m < placed.length; m++){
+        var q = placed[m];
+        if (Math.abs(q.y - ly) < 13 && lx < q.x + q.w && lx + tw > q.x){ hit = true; break; }
+      }
+      if (hit) return;
+      ctx.fillStyle = 'rgba(19,20,24,0.66)';
+      ctx.fillRect(lx - 3, ly - 10, tw + 6, 14);
+      ctx.fillStyle = p.i === selected ? '#FFB340' : 'rgba(237,232,220,0.92)';
+      ctx.textAlign = 'left';
+      ctx.fillText(title, lx, ly);
+      placed.push({ x: lx, y: ly, w: tw });
+    });
+  }
+  var el = document.getElementById('statRead');
+  el.textContent = tx(T.stat).replace('{v}', grp(pts.length)).replace('{e}', grp(drawnE)).replace('{tn}', grp(NODES.length)).replace('{te}', grp(EDGES.length));
+}
+
+/* ===== 操作 ===== */
+function zoomAt(cx, cy, factor){
+  var wxv = wx(cx), wyv = wy(cy);
+  view.s *= factor; clampView();
+  view.cx = wxv - (cx - Wpx / 2) / view.s;
+  view.cy = wyv - (cy - Hpx / 2) / view.s;
+  requestDraw();
+}
+function animateTo(cx, cy, s){
+  var c0 = view.cx, d0 = view.cy, s0 = view.s, t0 = performance.now(), dur = 450;
+  function step(t){
+    var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    view.cx = c0 + (cx - c0) * e; view.cy = d0 + (cy - d0) * e; view.s = s0 + (s - s0) * e;
+    clampView(); draw();
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function focusNode(i, openPop){
+  addNeighborhood(i, 1);
+  selected = i;
+  var nd = NODES[i];
+  /* 近傍の外れ値（遠方の1点）に引っ張られないよう、距離の75パーセンタイルで枠を決める */
+  var dists = adj[i].map(function(x){
+    var n2 = NODES[x.to];
+    return Math.hypot(n2.x - nd.x, n2.y - nd.y);
+  }).sort(function(a, b){ return a - b; });
+  var rad = dists.length ? dists[Math.min(dists.length - 1, Math.floor(dists.length * 0.75))] : 400;
+  rad = Math.max(320, rad * 1.7);
+  var s = Math.min(Wpx, Hpx) / (rad * 2);
+  animateTo(nd.x, nd.y, Math.max(s, view.s * 0.9));
+  if (openPop) showPopup(i);
+  draw();
+}
+document.getElementById('btnHubs').addEventListener('click', function(){
+  overview = false; document.getElementById('btnAll').classList.remove('on');
+  seedHubs(); selected = -1; hidePopup();
+  fitTo(Array.from(visible), 1.08); draw();
+});
+document.getElementById('btnAll').addEventListener('click', function(){
+  overview = !overview;
+  this.classList.toggle('on', overview);
+  if (overview){ fitTo(NODES.map(function(_, i){ return i; }), 1.05); }
+  draw();
+});
+document.getElementById('btnIn').addEventListener('click', function(){ zoomAt(Wpx / 2, Hpx / 2, 1.5); });
+document.getElementById('btnOut').addEventListener('click', function(){ zoomAt(Wpx / 2, Hpx / 2, 0.66); });
+
+var pointers = new Map();
+var dragMoved = 0, pinchD0 = 0, pinchS0 = 0, pinchW = null;
+stage.addEventListener('pointerdown', function(ev){
+  stage.setPointerCapture(ev.pointerId);
+  pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  dragMoved = 0;
+  if (pointers.size === 2){
+    var ps = Array.from(pointers.values());
+    pinchD0 = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+    pinchS0 = view.s;
+    var rect = stage.getBoundingClientRect();
+    var mxv = (ps[0].x + ps[1].x) / 2 - rect.left, myv = (ps[0].y + ps[1].y) / 2 - rect.top;
+    pinchW = { x: wx(mxv), y: wy(myv), mx: mxv, my: myv };
+  }
+});
+stage.addEventListener('pointermove', function(ev){
+  var rect = stage.getBoundingClientRect();
+  var mxv = ev.clientX - rect.left, myv = ev.clientY - rect.top;
+  if (!pointers.has(ev.pointerId)){
+    var b = nearest(mxv, myv, 14);
+    var nh = b ? b.i : -1;
+    if (nh !== hovered){ hovered = nh; stage.style.cursor = nh >= 0 ? 'pointer' : 'grab'; requestDraw(); }
+    return;
+  }
+  var prev = pointers.get(ev.pointerId);
+  var dx = ev.clientX - prev.x, dy = ev.clientY - prev.y;
+  pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  if (pointers.size === 1){
+    if (dx || dy){ view.cx -= dx / view.s; view.cy -= dy / view.s; dragMoved += Math.abs(dx) + Math.abs(dy); requestDraw(); }
+  } else if (pointers.size === 2){
+    var ps = Array.from(pointers.values());
+    var d = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+    if (pinchD0 > 0 && d > 0 && pinchW){
+      view.s = pinchS0 * (d / pinchD0); clampView();
+      view.cx = pinchW.x - (pinchW.mx - Wpx / 2) / view.s;
+      view.cy = pinchW.y - (pinchW.my - Hpx / 2) / view.s;
+      dragMoved = 99; requestDraw();
+    }
+  }
+});
+function nearest(x, y, maxD){
+  var best = null, bd = maxD * maxD;
+  for (var i = 0; i < lastPts.length; i++){
+    var p = lastPts[i];
+    var d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
+    if (d < bd){ bd = d; best = p; }
+  }
+  return best;
+}
+function endPointer(ev){
+  var wasDrag = dragMoved > 6;
+  pointers.delete(ev.pointerId);
+  if (!wasDrag && ev.type === 'pointerup' && pointers.size === 0){
+    var rect = stage.getBoundingClientRect();
+    var p = nearest(ev.clientX - rect.left, ev.clientY - rect.top, 20);
+    if (p) focusNode(p.i, true);
+    else { selected = -1; hidePopup(); draw(); }
+  }
+}
+stage.addEventListener('pointerup', endPointer);
+stage.addEventListener('pointercancel', function(ev){ pointers.delete(ev.pointerId); });
+stage.addEventListener('wheel', function(ev){
+  ev.preventDefault();
+  var rect = stage.getBoundingClientRect();
+  zoomAt(ev.clientX - rect.left, ev.clientY - rect.top, ev.deltaY > 0 ? 0.85 : 1.18);
+}, { passive: false });
+stage.addEventListener('dblclick', function(ev){
+  var rect = stage.getBoundingClientRect();
+  zoomAt(ev.clientX - rect.left, ev.clientY - rect.top, 1.9);
+});
+document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape'){ hidePopup(); selected = -1; draw(); } });
+
+/* ===== ポップアップ ===== */
+var popup = document.getElementById('popup');
+function hidePopup(){ popup.hidden = true; }
+document.getElementById('p-x').addEventListener('click', hidePopup);
+function kindLabel(e, selNode){
+  var base = tx(KIND_NAME[e.kind] || KIND_NAME.series);
+  if (e.kind === 'pre'){
+    /* pre エッジは a=前提 → b=本体。選択中ノードが b なら相手は「前提」、
+       選択中ノードが a なら相手は「これを前提とする」側 */
+    if (selNode === e.b) return base;
+    return tx(T.preOut);
+  }
+  var b = e.basis || '';
+  if (b){
+    if (e.kind === 'decade') b = b + (lang === 'ja' ? '年代' : 's');
+    return base + '：' + b;
+  }
+  return base;
+}
+function showPopup(i){
+  var nd = NODES[i];
+  document.getElementById('p-dot').style.background = ROOM_COLOR[nd.room] || '#EDE8DC';
+  document.getElementById('p-room').textContent = tx(ROOM_NAME[nd.room] || { ja: nd.room, en: nd.room });
+  document.getElementById('p-title').textContent = titleOf(nd);
+  var yr = document.getElementById('p-year');
+  if (nd.year != null && nd.year !== 0){
+    yr.textContent = nd.year >= 1 ? String(nd.year) : tx(YFMT).replace('{v}', String(1 - nd.year));
+    yr.style.display = '';
+  } else yr.style.display = 'none';
+  document.getElementById('p-meta').textContent = tx(T.linksN).replace('{n}', grp(adj[i].length));
+  var go = document.getElementById('p-go');
+  var roomUrl = '../' + (ROOM_PATH[nd.room] || '');
+  go.href = nd.link || roomUrl;
+  go.textContent = nd.link ? tx(T.goCard) : tx(T.goRoom);
+  document.getElementById('p-expand').textContent = tx(T.expand);
+  document.getElementById('p-nbh').textContent = tx(T.neighbors);
+  var nbs = document.getElementById('p-nbs');
+  nbs.innerHTML = '';
+  var list = adj[i].slice().sort(function(a, b){ return NODES[b.to].deg - NODES[a.to].deg; });
+  var MAX = 16;
+  list.slice(0, MAX).forEach(function(x){
+    var e = EDGES[x.ei];
+    var b = document.createElement('button');
+    b.className = 'nb';
+    var k = document.createElement('span'); k.className = 'k'; k.textContent = kindLabel(e, i);
+    var t = document.createElement('span'); t.textContent = titleOf(NODES[x.to]);
+    b.appendChild(k); b.appendChild(t);
+    b.addEventListener('click', function(){ focusNode(x.to, true); });
+    nbs.appendChild(b);
+  });
+  var more = document.getElementById('p-more');
+  more.textContent = list.length > MAX ? tx(T.more).replace('{n}', grp(list.length - MAX)) : '';
+  popup.hidden = false;
+  var pxv = sx(nd.x), pyv = sy(nd.y);
+  var pw = Math.min(330, Wpx - 24);
+  popup.style.left = Math.max(12, Math.min(Wpx - pw - 12, pxv - pw / 2)) + 'px';
+  popup.style.top = (pyv > Hpx * 0.5 ? 12 : Math.min(Hpx - 120, pyv + 20)) + 'px';
+}
+document.getElementById('p-expand').addEventListener('click', function(){
+  if (selected >= 0){ addNeighborhood(selected, 2); draw(); }
+});
+
+/* ===== 検索 ===== */
+var searchEl = document.getElementById('search');
+var resEl = document.getElementById('searchRes');
+searchEl.addEventListener('input', function(){
+  var q = searchEl.value.trim().toLowerCase();
+  resEl.innerHTML = '';
+  if (!q){ resEl.hidden = true; return; }
+  var hits = [];
+  for (var i = 0; i < NODES.length && hits.length < 60; i++){
+    var nd = NODES[i];
+    if (nd.ja.toLowerCase().indexOf(q) >= 0 || nd.en.toLowerCase().indexOf(q) >= 0) hits.push(i);
+  }
+  hits.sort(function(a, b){ return NODES[b].deg - NODES[a].deg; });
+  if (!hits.length){ resEl.hidden = true; return; }
+  hits.slice(0, 12).forEach(function(i){
+    var nd = NODES[i];
+    var b = document.createElement('button');
+    var d = document.createElement('span'); d.className = 'dot'; d.style.background = ROOM_COLOR[nd.room] || '#EDE8DC';
+    var t = document.createElement('span'); t.textContent = titleOf(nd);
+    var rm = document.createElement('span'); rm.className = 'rm'; rm.textContent = tx(ROOM_NAME[nd.room] || { ja: nd.room, en: nd.room });
+    b.appendChild(d); b.appendChild(t); b.appendChild(rm);
+    b.addEventListener('click', function(){
+      resEl.hidden = true; searchEl.value = '';
+      overview = false; document.getElementById('btnAll').classList.remove('on');
+      focusNode(i, true);
+    });
+    resEl.appendChild(b);
+  });
+  resEl.hidden = false;
+});
+document.addEventListener('click', function(ev){
+  if (!resEl.hidden && !ev.target.closest('.searchWrap')) resEl.hidden = true;
+});
+
+/* ===== 凡例 ===== */
+var legend = document.getElementById('legend');
+function buildLegend(){
+  legend.innerHTML = '';
+  D.rooms.forEach(function(rk){
+    if (!roomCounts[rk]) return;
+    var b = document.createElement('button');
+    b.className = 'lchip' + (roomFilter === rk ? ' solo' : (roomFilter ? ' off' : ''));
+    var d = document.createElement('span'); d.className = 'dot'; d.style.background = ROOM_COLOR[rk] || '#EDE8DC';
+    var nm = document.createElement('span'); nm.textContent = tx(ROOM_NAME[rk] || { ja: rk, en: rk });
+    var n = document.createElement('span'); n.className = 'n'; n.textContent = grp(roomCounts[rk]);
+    b.appendChild(d); b.appendChild(nm); b.appendChild(n);
+    b.addEventListener('click', function(){
+      roomFilter = roomFilter === rk ? null : rk;
+      buildLegend(); draw();
+    });
+    legend.appendChild(b);
+  });
+  var sep = document.createElement('div'); sep.className = 'lsep'; legend.appendChild(sep);
+  D.kinds.forEach(function(kd){
+    if (!kindCounts[kd]) return;
+    var b = document.createElement('button');
+    b.className = 'kchip' + (kindOff.has(kd) ? ' off' : '');
+    var sw = document.createElement('span'); sw.className = 'sw';
+    var nm = document.createElement('span'); nm.textContent = tx(KIND_NAME[kd] || { ja: kd, en: kd });
+    var n = document.createElement('span'); n.className = 'n'; n.textContent = grp(kindCounts[kd]);
+    b.appendChild(sw); b.appendChild(nm); b.appendChild(n);
+    b.addEventListener('click', function(){
+      if (kindOff.has(kd)) kindOff.delete(kd); else kindOff.add(kd);
+      buildLegend(); draw();
+    });
+    legend.appendChild(b);
+  });
+}
+
+/* ===== 言語 ===== */
+var langSel = document.getElementById('langSel');
+langSel.value = lang;
+function applyLang(){
+  document.documentElement.lang = lang === 'zht' ? 'zh-Hant' : lang;
+  document.getElementById('t-title').textContent = tx(T.title);
+  document.getElementById('t-sub').textContent = tx(T.sub);
+  document.getElementById('t-basis').textContent = tx(T.basis);
+  document.getElementById('btnHubs').textContent = tx(T.hubs);
+  document.getElementById('btnAll').textContent = tx(T.all);
+  document.getElementById('t-foot').textContent = tx(T.foot);
+  searchEl.placeholder = tx(T.searchPh);
+  document.title = tx(T.title) + ' | Christopher Studio';
+  buildLegend();
+  if (selected >= 0 && !popup.hidden) showPopup(selected);
+  draw();
+}
+langSel.addEventListener('change', function(){ lang = langSel.value; applyLang(); });
+
+window.addEventListener('resize', resize);
+applyLang();
+resize();
+fitTo(Array.from(visible), 1.08);
+draw();
+</script>
+</body>
+</html>
