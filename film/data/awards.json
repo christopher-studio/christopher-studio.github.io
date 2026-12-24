@@ -1,0 +1,4485 @@
+{
+ "bodies": [
+  "Academy Awards",
+  "Cannes Film Festival",
+  "Venice Film Festival",
+  "Berlin International Film Festival",
+  "BAFTA Awards",
+  "Golden Globe Awards",
+  "Cesar Awards",
+  "Goya Awards",
+  "Japan Academy Film Prize",
+  "Annie Awards"
+ ],
+ "films": {
+  "11": {
+   "filmTitle": "Star Wars",
+   "filmTitleJa": "スター・ウォーズ エピソード４／新たなる希望",
+   "awards": [
+    {
+     "award": "Academy Award for Best Costume Design",
+     "awardJa": "アカデミー衣裳デザイン賞",
+     "body": "Academy Awards",
+     "qid": "Q277536"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    },
+    {
+     "award": "Special Achievement Academy Award",
+     "awardJa": "アカデミー特別業績賞",
+     "body": "Academy Awards",
+     "qid": "Q2032630"
+    },
+    {
+     "award": "BAFTA Award for Best Original Music",
+     "awardJa": "英国アカデミー賞 作曲賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787098"
+    },
+    {
+     "award": "Golden Globe Award for Best Original Score",
+     "awardJa": "ゴールデングローブ賞 作曲賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q1422140"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "9277": {
+   "filmTitle": "The Sting",
+   "filmTitleJa": "スティング",
+   "awards": [
+    {
+     "award": "Academy Award for Best Costume Design",
+     "awardJa": "アカデミー衣裳デザイン賞",
+     "body": "Academy Awards",
+     "qid": "Q277536"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Original Song Score",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22344608"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "642": {
+   "filmTitle": "Butch Cassidy and the Sundance Kid",
+   "filmTitleJa": "明日に向って撃て！",
+   "awards": [
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Original Score, no Musical",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22752734"
+    },
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "829": {
+   "filmTitle": "Chinatown",
+   "filmTitleJa": "チャイナタウン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    },
+    {
+     "award": "BAFTA Award for Best Actor in a Leading Role",
+     "awardJa": "英国アカデミー賞 主演男優賞",
+     "body": "BAFTA Awards",
+     "qid": "Q400007"
+    },
+    {
+     "award": "BAFTA Award for Best Direction",
+     "awardJa": "英国アカデミー賞 監督賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787131"
+    },
+    {
+     "award": "BAFTA Award for Best Screenplay",
+     "awardJa": "英国アカデミー賞 脚本賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787089"
+    },
+    {
+     "award": "Golden Globe Award for Best Actor – Motion Picture Drama",
+     "awardJa": "ゴールデングローブ賞 主演男優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q593098"
+    },
+    {
+     "award": "Golden Globe Award for Best Director",
+     "awardJa": "ゴールデングローブ賞 監督賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q586356"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Drama",
+     "awardJa": "ゴールデングローブ賞 作品賞 (ドラマ部門)",
+     "body": "Golden Globe Awards",
+     "qid": "Q1011509"
+    },
+    {
+     "award": "Golden Globe Award for Best Screenplay",
+     "awardJa": "ゴールデングローブ賞 脚本賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q849124"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "2769": {
+   "filmTitle": "An American in Paris",
+   "filmTitleJa": "巴里のアメリカ人",
+   "awards": [
+    {
+     "award": "Academy Award for Best Art Direction, Color",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22253131"
+    },
+    {
+     "award": "Academy Award for Best Cinematography, Color",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q21995136"
+    },
+    {
+     "award": "Academy Award for Best Costume Design, Color",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22120066"
+    },
+    {
+     "award": "Academy Award for Best Original Musical Score",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q4671338"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "238": {
+   "filmTitle": "The Godfather",
+   "filmTitleJa": "ゴッドファーザー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "Golden Globe Award for Best Actor – Motion Picture Drama",
+     "awardJa": "ゴールデングローブ賞 主演男優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q593098"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Drama",
+     "awardJa": "ゴールデングローブ賞 作品賞 (ドラマ部門)",
+     "body": "Golden Globe Awards",
+     "qid": "Q1011509"
+    },
+    {
+     "award": "Golden Globe Award for Best Screenplay",
+     "awardJa": "ゴールデングローブ賞 脚本賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q849124"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "15121": {
+   "filmTitle": "The Sound of Music",
+   "filmTitleJa": "サウンド・オブ・ミュージック",
+   "awards": [
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Score, Adaptation or Treatment",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22752811"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "289": {
+   "filmTitle": "Casablanca",
+   "filmTitleJa": "カサブランカ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "510": {
+   "filmTitle": "One Flew Over the Cuckoo's Nest",
+   "filmTitleJa": "カッコーの巣の上で",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Actress",
+     "awardJa": "アカデミー主演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q103618"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "BAFTA Award for Best Actor in a Leading Role",
+     "awardJa": "英国アカデミー賞 主演男優賞",
+     "body": "BAFTA Awards",
+     "qid": "Q400007"
+    },
+    {
+     "award": "BAFTA Award for Best Film",
+     "awardJa": "英国アカデミー賞 作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q139184"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "240": {
+   "filmTitle": "The Godfather Part II",
+   "filmTitleJa": "ゴッドファーザー PART II",
+   "awards": [
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Original Dramatic Score",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22235329"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "826": {
+   "filmTitle": "The Bridge on the River Kwai",
+   "filmTitleJa": "戦場にかける橋",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Score, Adaptation or Treatment",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22752811"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "BAFTA Award for Best Film",
+     "awardJa": "英国アカデミー賞 作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q139184"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1725": {
+   "filmTitle": "West Side Story",
+   "filmTitleJa": "ウエスト・サイド物語",
+   "awards": [
+    {
+     "award": "Academy Award for Best Art Direction, Color",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22253131"
+    },
+    {
+     "award": "Academy Award for Best Cinematography, Color",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q21995136"
+    },
+    {
+     "award": "Academy Award for Best Costume Design, Color",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22120066"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Original Musical Score",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q4671338"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actress",
+     "awardJa": "アカデミー助演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q106301"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10784": {
+   "filmTitle": "Cabaret",
+   "filmTitleJa": "キャバレー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actress",
+     "awardJa": "アカデミー主演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q103618"
+    },
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Original Song Score",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22344608"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    },
+    {
+     "award": "BAFTA Award for Best Film",
+     "awardJa": "英国アカデミー賞 作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q139184"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "433": {
+   "filmTitle": "Mary Poppins",
+   "filmTitleJa": "メリー・ポピンズ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actress",
+     "awardJa": "アカデミー主演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q103618"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Academy Award for Best Original Song",
+     "awardJa": "アカデミー歌曲賞",
+     "body": "Academy Awards",
+     "qid": "Q112243"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "288": {
+   "filmTitle": "High Noon",
+   "filmTitleJa": "真昼の決闘",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Original Dramatic or Comedy Score",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22752868"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "995": {
+   "filmTitle": "Stagecoach",
+   "filmTitleJa": "駅馬車",
+   "awards": [
+    {
+     "award": "Academy Award for Best Score, Adaptation or Treatment",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22752811"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "805": {
+   "filmTitle": "Rosemary's Baby",
+   "filmTitleJa": "ローズマリーの赤ちゃん",
+   "awards": [
+    {
+     "award": "Academy Award for Best Supporting Actress",
+     "awardJa": "アカデミー助演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q106301"
+    },
+    {
+     "award": "Golden Globe Award for Best Supporting Actress – Motion Picture",
+     "awardJa": "ゴールデングローブ賞 助演女優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q822907"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "9552": {
+   "filmTitle": "The Exorcist",
+   "filmTitleJa": "エクソシスト",
+   "awards": [
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "Golden Globe Award for Best Director",
+     "awardJa": "ゴールデングローブ賞 監督賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q586356"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Drama",
+     "awardJa": "ゴールデングローブ賞 作品賞 (ドラマ部門)",
+     "body": "Golden Globe Awards",
+     "qid": "Q1011509"
+    },
+    {
+     "award": "Golden Globe Award for Best Screenplay",
+     "awardJa": "ゴールデングローブ賞 脚本賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q849124"
+    },
+    {
+     "award": "Golden Globe Award for Best Supporting Actress – Motion Picture",
+     "awardJa": "ゴールデングローブ賞 助演女優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q822907"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "28": {
+   "filmTitle": "Apocalypse Now",
+   "filmTitleJa": "地獄の黙示録",
+   "awards": [
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Palme d'Or",
+     "awardJa": "パルム・ドール",
+     "body": "Cannes Film Festival",
+     "qid": "Q179808"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "14811": {
+   "filmTitle": "Fiddler on the Roof",
+   "filmTitleJa": "屋根の上のバイオリン弾き",
+   "awards": [
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Original Song Score",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22344608"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "935": {
+   "filmTitle": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+   "filmTitleJa": "博士の異常な愛情 または私は如何にして心配するのを止めて水爆を愛するようになったか",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best British Film",
+     "awardJa": "英国アカデミー賞 英国作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q2663714"
+    },
+    {
+     "award": "BAFTA Award for Best Film",
+     "awardJa": "英国アカデミー賞 作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q139184"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "990": {
+   "filmTitle": "The Hustler",
+   "filmTitleJa": "ハスラー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Art Direction, Black and White",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22253133"
+    },
+    {
+     "award": "Academy Award for Best Cinematography, Black-and-White",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q21995139"
+    },
+    {
+     "award": "BAFTA Award for Best Film",
+     "awardJa": "英国アカデミー賞 作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q139184"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "389": {
+   "filmTitle": "12 Angry Men",
+   "filmTitleJa": "十二人の怒れる男",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Foreign Actor",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q114267430"
+    },
+    {
+     "award": "Golden Bear",
+     "awardJa": "金熊賞",
+     "body": "Berlin International Film Festival",
+     "qid": "Q154590"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "11224": {
+   "filmTitle": "Cinderella",
+   "filmTitleJa": "シンデレラ",
+   "awards": [
+    {
+     "award": "Golden Bear",
+     "awardJa": "金熊賞",
+     "body": "Berlin International Film Festival",
+     "qid": "Q154590"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "5967": {
+   "filmTitle": "The Umbrellas of Cherbourg",
+   "filmTitleJa": "シェルブールの雨傘",
+   "awards": [
+    {
+     "award": "Palme d'Or",
+     "awardJa": "パルム・ドール",
+     "body": "Cannes Film Festival",
+     "qid": "Q179808"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1052": {
+   "filmTitle": "Blow-Up",
+   "filmTitleJa": "欲望",
+   "awards": [
+    {
+     "award": "Palme d'Or",
+     "awardJa": "パルム・ドール",
+     "body": "Cannes Film Festival",
+     "qid": "Q179808"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "872": {
+   "filmTitle": "Singin' in the Rain",
+   "filmTitleJa": "雨に唄えば",
+   "awards": [
+    {
+     "award": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
+     "awardJa": "ゴールデングローブ賞 主演男優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q181883"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "12230": {
+   "filmTitle": "One Hundred and One Dalmatians",
+   "filmTitleJa": "101匹わんちゃん",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Animated Film",
+     "awardJa": "英国アカデミー賞 アニメ映画賞",
+     "body": "BAFTA Awards",
+     "qid": "Q240201"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "62": {
+   "filmTitle": "2001: A Space Odyssey",
+   "filmTitleJa": "2001年宇宙の旅",
+   "awards": [
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    },
+    {
+     "award": "BAFTA Award for Best Sound",
+     "awardJa": "英国アカデミー賞 音響賞",
+     "body": "BAFTA Awards",
+     "qid": "Q739633"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "348": {
+   "filmTitle": "Alien",
+   "filmTitleJa": "エイリアン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    },
+    {
+     "award": "BAFTA Award for Best Sound",
+     "awardJa": "英国アカデミー賞 音響賞",
+     "body": "BAFTA Awards",
+     "qid": "Q739633"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "630": {
+   "filmTitle": "The Wizard of Oz",
+   "filmTitleJa": "オズの魔法使",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10895": {
+   "filmTitle": "Pinocchio",
+   "filmTitleJa": "ピノキオ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "539": {
+   "filmTitle": "Psycho",
+   "filmTitleJa": "サイコ",
+   "awards": [
+    {
+     "award": "Golden Globe Award for Best Supporting Actress – Motion Picture",
+     "awardJa": "ゴールデングローブ賞 助演女優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q822907"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "593": {
+   "filmTitle": "Solaris",
+   "filmTitleJa": "惑星ソラリス",
+   "awards": [
+    {
+     "award": "Cannes Film Festival Grand Prix",
+     "awardJa": "カンヌ国際映画祭 審査員特別グランプリ",
+     "body": "Cannes Film Festival",
+     "qid": "Q844804"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "11360": {
+   "filmTitle": "Dumbo",
+   "filmTitleJa": "ダンボ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Musical Score",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q4671338"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "239": {
+   "filmTitle": "Some Like It Hot",
+   "filmTitleJa": "お熱いのがお好き",
+   "awards": [
+    {
+     "award": "Academy Award for Best Costume Design, Black-and-White",
+     "awardJa": null,
+     "body": "Academy Awards",
+     "qid": "Q22120095"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "601": {
+   "filmTitle": "E.T. the Extra-Terrestrial",
+   "filmTitleJa": "E.T.",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    },
+    {
+     "award": "BAFTA Award for Best Original Music",
+     "awardJa": "英国アカデミー賞 作曲賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787098"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Drama",
+     "awardJa": "ゴールデングローブ賞 作品賞 (ドラマ部門)",
+     "body": "Golden Globe Awards",
+     "qid": "Q1011509"
+    },
+    {
+     "award": "Golden Globe Award for Best Original Score",
+     "awardJa": "ゴールデングローブ賞 作曲賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q1422140"
+    },
+    {
+     "award": "Japan Academy Prize for Outstanding Foreign Language Film",
+     "awardJa": "日本アカデミー賞外国作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q499789"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "105": {
+   "filmTitle": "Back to the Future",
+   "filmTitleJa": "バック・トゥ・ザ・フューチャー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "Japan Academy Prize for Outstanding Foreign Language Film",
+     "awardJa": "日本アカデミー賞外国作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q499789"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "14670": {
+   "filmTitle": "'Round Midnight",
+   "filmTitleJa": "ラウンド・ミッドナイト",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "César Award for Best Music Written for a Film",
+     "awardJa": "セザール賞音楽賞",
+     "body": "Cesar Awards",
+     "qid": "Q23091"
+    },
+    {
+     "award": "César Award for Best Sound",
+     "awardJa": "セザール賞 最優秀録音賞",
+     "body": "Cesar Awards",
+     "qid": "Q900378"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "274": {
+   "filmTitle": "The Silence of the Lambs",
+   "filmTitleJa": "羊たちの沈黙",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Actress",
+     "awardJa": "アカデミー主演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q103618"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "BAFTA Award for Best Actor in a Leading Role",
+     "awardJa": "英国アカデミー賞 主演男優賞",
+     "body": "BAFTA Awards",
+     "qid": "Q400007"
+    },
+    {
+     "award": "BAFTA Award for Best Actress in a Leading Role",
+     "awardJa": "英国アカデミー賞 主演女優賞",
+     "body": "BAFTA Awards",
+     "qid": "Q687123"
+    },
+    {
+     "award": "Golden Globe Award for Best Actress – Motion Picture Drama",
+     "awardJa": "ゴールデングローブ賞 主演女優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q463085"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "792": {
+   "filmTitle": "Platoon",
+   "filmTitleJa": "プラトーン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "BAFTA Award for Best Direction",
+     "awardJa": "英国アカデミー賞 監督賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787131"
+    },
+    {
+     "award": "BAFTA Award for Best Editing",
+     "awardJa": "英国アカデミー賞 編集賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787145"
+    },
+    {
+     "award": "Golden Globe Award for Best Director",
+     "awardJa": "ゴールデングローブ賞 監督賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q586356"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Drama",
+     "awardJa": "ゴールデングローブ賞 作品賞 (ドラマ部門)",
+     "body": "Golden Globe Awards",
+     "qid": "Q1011509"
+    },
+    {
+     "award": "Golden Globe Award for Best Supporting Actor – Motion Picture",
+     "awardJa": "ゴールデングローブ賞 助演男優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q723830"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "279": {
+   "filmTitle": "Amadeus",
+   "filmTitleJa": "アマデウス",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Costume Design",
+     "awardJa": "アカデミー衣裳デザイン賞",
+     "body": "Academy Awards",
+     "qid": "Q277536"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Makeup and Hairstyling",
+     "awardJa": "アカデミーメイクアップ&ヘアメイクアップ賞",
+     "body": "Academy Awards",
+     "qid": "Q487136"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "BAFTA Award for Best Editing",
+     "awardJa": "英国アカデミー賞 編集賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787145"
+    },
+    {
+     "award": "BAFTA Award for Best Makeup and Hair",
+     "awardJa": "英国アカデミー賞 メイクアップ＆ヘア賞",
+     "body": "BAFTA Awards",
+     "qid": "Q918617"
+    },
+    {
+     "award": "BAFTA Award for Best Sound",
+     "awardJa": "英国アカデミー賞 音響賞",
+     "body": "BAFTA Awards",
+     "qid": "Q739633"
+    },
+    {
+     "award": "César Award for Best Foreign Film",
+     "awardJa": "セザール賞 外国語映画賞",
+     "body": "Cesar Awards",
+     "qid": "Q900414"
+    },
+    {
+     "award": "Golden Globe Award for Best Actor – Motion Picture Drama",
+     "awardJa": "ゴールデングローブ賞 主演男優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q593098"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "11873": {
+   "filmTitle": "The Color of Money",
+   "filmTitleJa": "ハスラー2",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "11216": {
+   "filmTitle": "Cinema Paradiso",
+   "filmTitleJa": "ニュー・シネマ・パラダイス",
+   "awards": [
+    {
+     "award": "Academy Award for Best International Feature Film",
+     "awardJa": "アカデミー国際長編映画賞",
+     "body": "Academy Awards",
+     "qid": "Q105304"
+    },
+    {
+     "award": "Cannes Film Festival Grand Prix",
+     "awardJa": "カンヌ国際映画祭 審査員特別グランプリ",
+     "body": "Cannes Film Festival",
+     "qid": "Q844804"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "769": {
+   "filmTitle": "GoodFellas",
+   "filmTitleJa": "グッドフェローズ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10144": {
+   "filmTitle": "The Little Mermaid",
+   "filmTitleJa": "リトル・マーメイド",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Academy Award for Best Original Song",
+     "awardJa": "アカデミー歌曲賞",
+     "body": "Academy Awards",
+     "qid": "Q112243"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "23954": {
+   "filmTitle": "Atlantic City",
+   "filmTitleJa": "アトランティック・シティ",
+   "awards": [
+    {
+     "award": "Golden Lion",
+     "awardJa": "金獅子賞",
+     "body": "Venice Film Festival",
+     "qid": "Q209459"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10337": {
+   "filmTitle": "Bugsy",
+   "filmTitleJa": "バグジー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Costume Design",
+     "awardJa": "アカデミー衣裳デザイン賞",
+     "body": "Academy Awards",
+     "qid": "Q277536"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "85": {
+   "filmTitle": "Raiders of the Lost Ark",
+   "filmTitleJa": "レイダース／失われたアーク《聖櫃》",
+   "awards": [
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "679": {
+   "filmTitle": "Aliens",
+   "filmTitleJa": "エイリアン2",
+   "awards": [
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    },
+    {
+     "award": "BAFTA Award for Best Special Visual Effects",
+     "awardJa": "最優秀特別視覚効果賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787127"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "280": {
+   "filmTitle": "Terminator 2: Judgment Day",
+   "filmTitleJa": "ターミネーター2",
+   "awards": [
+    {
+     "award": "Academy Award for Best Makeup and Hairstyling",
+     "awardJa": "アカデミーメイクアップ&ヘアメイクアップ賞",
+     "body": "Academy Awards",
+     "qid": "Q487136"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "9426": {
+   "filmTitle": "The Fly",
+   "filmTitleJa": "ザ・フライ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Makeup and Hairstyling",
+     "awardJa": "アカデミーメイクアップ&ヘアメイクアップ賞",
+     "body": "Academy Awards",
+     "qid": "Q487136"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10020": {
+   "filmTitle": "Beauty and the Beast",
+   "filmTitleJa": "美女と野獣",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "812": {
+   "filmTitle": "Aladdin",
+   "filmTitleJa": "アラジン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "562": {
+   "filmTitle": "Die Hard",
+   "filmTitleJa": "ダイ・ハード",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Outstanding Foreign Language Film",
+     "awardJa": "日本アカデミー賞外国作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q499789"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "78": {
+   "filmTitle": "Blade Runner",
+   "filmTitleJa": "ブレードランナー",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Cinematography",
+     "awardJa": "英国アカデミー賞 撮影賞",
+     "body": "BAFTA Awards",
+     "qid": "Q778870"
+    },
+    {
+     "award": "BAFTA Award for Best Production Design",
+     "awardJa": "英国アカデミー賞 美術賞",
+     "body": "BAFTA Awards",
+     "qid": "Q508166"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "165": {
+   "filmTitle": "Back to the Future Part II",
+   "filmTitleJa": "バック・トゥ・ザ・フューチャー PART2",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Special Visual Effects",
+     "awardJa": "最優秀特別視覚効果賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787127"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1891": {
+   "filmTitle": "The Empire Strikes Back",
+   "filmTitleJa": "スター・ウォーズ エピソード５／帝国の逆襲",
+   "awards": [
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "24679": {
+   "filmTitle": "Bird",
+   "filmTitleJa": "バード",
+   "awards": [
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "5548": {
+   "filmTitle": "RoboCop",
+   "filmTitleJa": "ロボコップ",
+   "awards": [
+    {
+     "award": "Special Achievement Academy Award",
+     "awardJa": "アカデミー特別業績賞",
+     "body": "Academy Awards",
+     "qid": "Q2032630"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "33": {
+   "filmTitle": "Unforgiven",
+   "filmTitleJa": "許されざる者",
+   "awards": [
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    },
+    {
+     "award": "BAFTA Award for Best Actor in a Supporting Role",
+     "awardJa": "英国アカデミー賞 助演男優賞",
+     "body": "BAFTA Awards",
+     "qid": "Q548389"
+    },
+    {
+     "award": "Golden Globe Award for Best Director",
+     "awardJa": "ゴールデングローブ賞 監督賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q586356"
+    },
+    {
+     "award": "Golden Globe Award for Best Supporting Actor – Motion Picture",
+     "awardJa": "ゴールデングローブ賞 助演男優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q723830"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "98": {
+   "filmTitle": "Gladiator",
+   "filmTitleJa": "グラディエーター",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Costume Design",
+     "awardJa": "アカデミー衣裳デザイン賞",
+     "body": "Academy Awards",
+     "qid": "Q277536"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    },
+    {
+     "award": "BAFTA Award for Best Film",
+     "awardJa": "英国アカデミー賞 作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q139184"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "13": {
+   "filmTitle": "Forrest Gump",
+   "filmTitleJa": "フォレスト・ガンプ／一期一会",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "Golden Globe Award for Best Director",
+     "awardJa": "ゴールデングローブ賞 監督賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q586356"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Drama",
+     "awardJa": "ゴールデングローブ賞 作品賞 (ドラマ部門)",
+     "body": "Golden Globe Awards",
+     "qid": "Q1011509"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "453": {
+   "filmTitle": "A Beautiful Mind",
+   "filmTitleJa": "ビューティフル・マインド",
+   "awards": [
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actress",
+     "awardJa": "アカデミー助演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q106301"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "424": {
+   "filmTitle": "Schindler's List",
+   "filmTitleJa": "シンドラーのリスト",
+   "awards": [
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "BAFTA Award for Best Film",
+     "awardJa": "英国アカデミー賞 作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q139184"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "680": {
+   "filmTitle": "Pulp Fiction",
+   "filmTitleJa": "パルプ・フィクション",
+   "awards": [
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    },
+    {
+     "award": "BAFTA Award for Best Actor in a Supporting Role",
+     "awardJa": "英国アカデミー賞 助演男優賞",
+     "body": "BAFTA Awards",
+     "qid": "Q548389"
+    },
+    {
+     "award": "BAFTA Award for Best Original Screenplay",
+     "awardJa": "英国アカデミー賞 オリジナル脚本賞",
+     "body": "BAFTA Awards",
+     "qid": "Q41375"
+    },
+    {
+     "award": "Palme d'Or",
+     "awardJa": "パルム・ドール",
+     "body": "Cannes Film Festival",
+     "qid": "Q179808"
+    },
+    {
+     "award": "Golden Globe Award for Best Screenplay",
+     "awardJa": "ゴールデングローブ賞 脚本賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q849124"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "137": {
+   "filmTitle": "Groundhog Day",
+   "filmTitleJa": "恋はデジャ・ブ",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Original Screenplay",
+     "awardJa": "英国アカデミー賞 オリジナル脚本賞",
+     "body": "BAFTA Awards",
+     "qid": "Q41375"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "492": {
+   "filmTitle": "Being John Malkovich",
+   "filmTitleJa": "マルコヴィッチの穴",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Original Screenplay",
+     "awardJa": "英国アカデミー賞 オリジナル脚本賞",
+     "body": "BAFTA Awards",
+     "qid": "Q41375"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "629": {
+   "filmTitle": "The Usual Suspects",
+   "filmTitleJa": "ユージュアル・サスペクツ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    },
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "489": {
+   "filmTitle": "Good Will Hunting",
+   "filmTitleJa": "グッド・ウィル・ハンティング／旅立ち",
+   "awards": [
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    },
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "857": {
+   "filmTitle": "Saving Private Ryan",
+   "filmTitleJa": "プライベート・ライアン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "BAFTA Award for Best Sound",
+     "awardJa": "英国アカデミー賞 音響賞",
+     "body": "BAFTA Awards",
+     "qid": "Q739633"
+    },
+    {
+     "award": "Golden Globe Award for Best Director",
+     "awardJa": "ゴールデングローブ賞 監督賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q586356"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Drama",
+     "awardJa": "ゴールデングローブ賞 作品賞 (ドラマ部門)",
+     "body": "Golden Globe Awards",
+     "qid": "Q1011509"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "862": {
+   "filmTitle": "Toy Story",
+   "filmTitleJa": "トイ・ストーリー",
+   "awards": [
+    {
+     "award": "Special Achievement Academy Award",
+     "awardJa": "アカデミー特別業績賞",
+     "body": "Academy Awards",
+     "qid": "Q2032630"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "Annie Award for Best Production Design in an Animated Feature Production",
+     "awardJa": "アニー賞 長編作品美術賞",
+     "body": "Annie Awards",
+     "qid": "Q65121948"
+    },
+    {
+     "award": "Annie Award for Character Animation in a Feature Production",
+     "awardJa": "長編作品キャラクター・アニメーション賞",
+     "body": "Annie Awards",
+     "qid": "Q60760792"
+    },
+    {
+     "award": "Annie Award for Directing in a Feature Production",
+     "awardJa": "アニー賞 長編作品監督賞",
+     "body": "Annie Awards",
+     "qid": "Q4769231"
+    },
+    {
+     "award": "Annie Award for Music in a Feature Production",
+     "awardJa": "アニー賞 長編作品音楽賞",
+     "body": "Annie Awards",
+     "qid": "Q4769232"
+    },
+    {
+     "award": "Annie Award for Writing in a Feature Production",
+     "awardJa": "アニー賞 長編作品脚本賞",
+     "body": "Annie Awards",
+     "qid": "Q4769236"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "843": {
+   "filmTitle": "In the Mood for Love",
+   "filmTitleJa": "花様年華",
+   "awards": [
+    {
+     "award": "Cannes Film Festival Award for Best Actor",
+     "awardJa": "カンヌ国際映画祭 男優賞",
+     "body": "Cannes Film Festival",
+     "qid": "Q586140"
+    },
+    {
+     "award": "César Award for Best Foreign Film",
+     "awardJa": "セザール賞 外国語映画賞",
+     "body": "Cesar Awards",
+     "qid": "Q900414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "128": {
+   "filmTitle": "Princess Mononoke",
+   "filmTitleJa": "もののけ姫",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Picture of the Year",
+     "awardJa": "日本アカデミー賞最優秀作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q378567"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "146": {
+   "filmTitle": "Crouching Tiger, Hidden Dragon",
+   "filmTitleJa": "グリーン・デスティニー",
+   "awards": [
+    {
+     "award": "Academy Award for Best International Feature Film",
+     "awardJa": "アカデミー国際長編映画賞",
+     "body": "Academy Awards",
+     "qid": "Q105304"
+    },
+    {
+     "award": "Golden Globe Award for Best Non-English Language Film",
+     "awardJa": "ゴールデングローブ賞 外国語映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q387380"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "2118": {
+   "filmTitle": "L.A. Confidential",
+   "filmTitleJa": "L.A.コンフィデンシャル",
+   "awards": [
+    {
+     "award": "Academy Award for Best Supporting Actress",
+     "awardJa": "アカデミー助演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q106301"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10386": {
+   "filmTitle": "The Iron Giant",
+   "filmTitleJa": "アイアン・ジャイアント",
+   "awards": [
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "8741": {
+   "filmTitle": "The Thin Red Line",
+   "filmTitleJa": "シン・レッド・ライン",
+   "awards": [
+    {
+     "award": "Golden Bear",
+     "awardJa": "金熊賞",
+     "body": "Berlin International Film Festival",
+     "qid": "Q154590"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "603": {
+   "filmTitle": "The Matrix",
+   "filmTitleJa": "マトリックス",
+   "awards": [
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    },
+    {
+     "award": "BAFTA Award for Best Sound",
+     "awardJa": "英国アカデミー賞 音響賞",
+     "body": "BAFTA Awards",
+     "qid": "Q739633"
+    },
+    {
+     "award": "BAFTA Award for Best Special Visual Effects",
+     "awardJa": "最優秀特別視覚効果賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787127"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "329": {
+   "filmTitle": "Jurassic Park",
+   "filmTitleJa": "ジュラシック・パーク",
+   "awards": [
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "8587": {
+   "filmTitle": "The Lion King",
+   "filmTitleJa": "ライオン・キング",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "37135": {
+   "filmTitle": "Tarzan",
+   "filmTitleJa": "ターザン",
+   "awards": [
+    {
+     "award": "Annie Award",
+     "awardJa": "アニー賞",
+     "body": "Annie Awards",
+     "qid": "Q566905"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "63": {
+   "filmTitle": "Twelve Monkeys",
+   "filmTitleJa": "12モンキーズ",
+   "awards": [
+    {
+     "award": "Golden Globe Award for Best Supporting Actor – Motion Picture",
+     "awardJa": "ゴールデングローブ賞 助演男優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q723830"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10674": {
+   "filmTitle": "Mulan",
+   "filmTitleJa": "ムーラン",
+   "awards": [
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "153": {
+   "filmTitle": "Lost in Translation",
+   "filmTitleJa": "ロスト・イン・トランスレーション",
+   "awards": [
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    },
+    {
+     "award": "BAFTA Award for Best Actor in a Leading Role",
+     "awardJa": "英国アカデミー賞 主演男優賞",
+     "body": "BAFTA Awards",
+     "qid": "Q400007"
+    },
+    {
+     "award": "BAFTA Award for Best Actress in a Leading Role",
+     "awardJa": "英国アカデミー賞 主演女優賞",
+     "body": "BAFTA Awards",
+     "qid": "Q687123"
+    },
+    {
+     "award": "BAFTA Award for Best Editing",
+     "awardJa": "英国アカデミー賞 編集賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787145"
+    },
+    {
+     "award": "César Award for Best Foreign Film",
+     "awardJa": "セザール賞 外国語映画賞",
+     "body": "Cesar Awards",
+     "qid": "Q900414"
+    },
+    {
+     "award": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
+     "awardJa": "ゴールデングローブ賞 主演男優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q181883"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Musical or Comedy",
+     "awardJa": "ゴールデングローブ賞 作品賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q670282"
+    },
+    {
+     "award": "Golden Globe Award for Best Screenplay",
+     "awardJa": "ゴールデングローブ賞 脚本賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q849124"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "38": {
+   "filmTitle": "Eternal Sunshine of the Spotless Mind",
+   "filmTitleJa": "エターナル・サンシャイン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1791": {
+   "filmTitle": "The Piano Teacher",
+   "filmTitleJa": "ピアニスト",
+   "awards": [
+    {
+     "award": "Cannes Film Festival Grand Prix",
+     "awardJa": "カンヌ国際映画祭 審査員特別グランプリ",
+     "body": "Cannes Film Festival",
+     "qid": "Q844804"
+    },
+    {
+     "award": "César Award for Best Supporting Actress",
+     "awardJa": "助演女優賞",
+     "body": "Cesar Awards",
+     "qid": "Q84000"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1574": {
+   "filmTitle": "Chicago",
+   "filmTitleJa": "シカゴ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Costume Design",
+     "awardJa": "アカデミー衣裳デザイン賞",
+     "body": "Academy Awards",
+     "qid": "Q277536"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actress",
+     "awardJa": "アカデミー助演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q106301"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "12": {
+   "filmTitle": "Finding Nemo",
+   "filmTitleJa": "ファインディング・ニモ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "129": {
+   "filmTitle": "Spirited Away",
+   "filmTitleJa": "千と千尋の神隠し",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "Golden Bear",
+     "awardJa": "金熊賞",
+     "body": "Berlin International Film Festival",
+     "qid": "Q154590"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "9806": {
+   "filmTitle": "The Incredibles",
+   "filmTitleJa": "Mr.インクレディブル",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "Annie Award for Best Character Animation",
+     "awardJa": null,
+     "body": "Annie Awards",
+     "qid": "Q24579088"
+    },
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "808": {
+   "filmTitle": "Shrek",
+   "filmTitleJa": "シュレック",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "9675": {
+   "filmTitle": "Sideways",
+   "filmTitleJa": "サイドウェイ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1667": {
+   "filmTitle": "March of the Penguins",
+   "filmTitleJa": "皇帝ペンギン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Documentary Feature Film",
+     "awardJa": "アカデミー長編ドキュメンタリー映画賞",
+     "body": "Academy Awards",
+     "qid": "Q111332"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "585": {
+   "filmTitle": "Monsters, Inc.",
+   "filmTitleJa": "モンスターズ・インク",
+   "awards": [
+    {
+     "award": "Academy Award for Best Original Song",
+     "awardJa": "アカデミー歌曲賞",
+     "body": "Academy Awards",
+     "qid": "Q112243"
+    },
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "824": {
+   "filmTitle": "Moulin Rouge!",
+   "filmTitleJa": "ムーラン・ルージュ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Costume Design",
+     "awardJa": "アカデミー衣裳デザイン賞",
+     "body": "Academy Awards",
+     "qid": "Q277536"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Golden Globe Award for Best Original Score",
+     "awardJa": "ゴールデングローブ賞 作曲賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q1422140"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "855": {
+   "filmTitle": "Black Hawk Down",
+   "filmTitleJa": "ブラックホーク・ダウン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "558": {
+   "filmTitle": "Spider-Man 2",
+   "filmTitleJa": "スパイダーマン2",
+   "awards": [
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "11544": {
+   "filmTitle": "Lilo & Stitch",
+   "filmTitleJa": "リロ・アンド・スティッチ",
+   "awards": [
+    {
+     "award": "Annie Award",
+     "awardJa": "アニー賞",
+     "body": "Annie Awards",
+     "qid": "Q566905"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "670": {
+   "filmTitle": "Oldboy",
+   "filmTitleJa": "オールド・ボーイ",
+   "awards": [
+    {
+     "award": "Cannes Film Festival Grand Prix",
+     "awardJa": "カンヌ国際映画祭 審査員特別グランプリ",
+     "body": "Cannes Film Festival",
+     "qid": "Q844804"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1018": {
+   "filmTitle": "Mulholland Drive",
+   "filmTitleJa": "マルホランド・ドライブ",
+   "awards": [
+    {
+     "award": "César Award for Best Foreign Film",
+     "awardJa": "セザール賞 外国語映画賞",
+     "body": "Cesar Awards",
+     "qid": "Q900414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1933": {
+   "filmTitle": "The Others",
+   "filmTitleJa": "アザーズ",
+   "awards": [
+    {
+     "award": "Goya Award for Best Art Direction",
+     "awardJa": null,
+     "body": "Goya Awards",
+     "qid": "Q2000127"
+    },
+    {
+     "award": "Goya Award for Best Editing",
+     "awardJa": "ゴヤ賞 編集賞",
+     "body": "Goya Awards",
+     "qid": "Q2000087"
+    },
+    {
+     "award": "Goya Award for Best Film",
+     "awardJa": "ゴヤ賞 作品賞",
+     "body": "Goya Awards",
+     "qid": "Q1467554"
+    },
+    {
+     "award": "Goya Award for Best Production Supervision",
+     "awardJa": null,
+     "body": "Goya Awards",
+     "qid": "Q3394360"
+    },
+    {
+     "award": "Goya Award for Best Sound",
+     "awardJa": null,
+     "body": "Goya Awards",
+     "qid": "Q2057262"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1422": {
+   "filmTitle": "The Departed",
+   "filmTitleJa": "ディパーテッド",
+   "awards": [
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "44214": {
+   "filmTitle": "Black Swan",
+   "filmTitleJa": "ブラック・スワン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actress",
+     "awardJa": "アカデミー主演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q103618"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "7345": {
+   "filmTitle": "There Will Be Blood",
+   "filmTitleJa": "ゼア・ウィル・ビー・ブラッド",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "155": {
+   "filmTitle": "The Dark Knight",
+   "filmTitleJa": "ダークナイト",
+   "awards": [
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10681": {
+   "filmTitle": "WALL·E",
+   "filmTitleJa": "ウォーリー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "BAFTA Award for Best Animated Film",
+     "awardJa": "英国アカデミー賞 アニメ映画賞",
+     "body": "BAFTA Awards",
+     "qid": "Q240201"
+    },
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    },
+    {
+     "award": "Golden Globe Award for Best Animated Feature Film",
+     "awardJa": "ゴールデングローブ賞 アニメ映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q878902"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "2062": {
+   "filmTitle": "Ratatouille",
+   "filmTitleJa": "レミーのおいしいレストラン",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "14160": {
+   "filmTitle": "Up",
+   "filmTitleJa": "カールじいさんの空飛ぶ家",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10193": {
+   "filmTitle": "Toy Story 3",
+   "filmTitleJa": "トイ・ストーリー3",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "533": {
+   "filmTitle": "Wallace & Gromit: The Curse of the Were-Rabbit",
+   "filmTitleJa": "ウォレスとグルミット 野菜畑で大ピンチ！",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award",
+     "awardJa": "アニー賞",
+     "body": "Annie Awards",
+     "qid": "Q566905"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "BAFTA Award for Best British Film",
+     "awardJa": "英国アカデミー賞 英国作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q2663714"
+    },
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "37799": {
+   "filmTitle": "The Social Network",
+   "filmTitleJa": "ソーシャル・ネットワーク",
+   "awards": [
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "César Award for Best Foreign Film",
+     "awardJa": "セザール賞 外国語映画賞",
+     "body": "Cesar Awards",
+     "qid": "Q900414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "23128": {
+   "filmTitle": "The Cove",
+   "filmTitleJa": "ザ・コーヴ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Documentary Feature Film",
+     "awardJa": "アカデミー長編ドキュメンタリー映画賞",
+     "body": "Academy Awards",
+     "qid": "Q111332"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "27205": {
+   "filmTitle": "Inception",
+   "filmTitleJa": "インセプション",
+   "awards": [
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "37903": {
+   "filmTitle": "The White Ribbon",
+   "filmTitleJa": "白いリボン",
+   "awards": [
+    {
+     "award": "Palme d'Or",
+     "awardJa": "パルム・ドール",
+     "body": "Cannes Film Festival",
+     "qid": "Q179808"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "12163": {
+   "filmTitle": "The Wrestler",
+   "filmTitleJa": "レスラー",
+   "awards": [
+    {
+     "award": "Golden Lion",
+     "awardJa": "金獅子賞",
+     "body": "Venice Film Festival",
+     "qid": "Q209459"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "8885": {
+   "filmTitle": "Waltz with Bashir",
+   "filmTitleJa": "戦場でワルツを",
+   "awards": [
+    {
+     "award": "César Award for Best Foreign Film",
+     "awardJa": "セザール賞 外国語映画賞",
+     "body": "Cesar Awards",
+     "qid": "Q900414"
+    },
+    {
+     "award": "Golden Globe Award for Best Non-English Language Film",
+     "awardJa": "ゴールデングローブ賞 外国語映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q387380"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "5708": {
+   "filmTitle": "Control",
+   "filmTitleJa": "コントロール",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Newcomer",
+     "awardJa": "英国アカデミー賞 新人賞",
+     "body": "BAFTA Awards",
+     "qid": "Q569979"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "36557": {
+   "filmTitle": "Casino Royale",
+   "filmTitleJa": "007／カジノ・ロワイヤル",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Sound",
+     "awardJa": "英国アカデミー賞 音響賞",
+     "body": "BAFTA Awards",
+     "qid": "Q739633"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "9502": {
+   "filmTitle": "Kung Fu Panda",
+   "filmTitleJa": "カンフー・パンダ",
+   "awards": [
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "10191": {
+   "filmTitle": "How to Train Your Dragon",
+   "filmTitleJa": "ヒックとドラゴン",
+   "awards": [
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "12429": {
+   "filmTitle": "Ponyo",
+   "filmTitleJa": "崖の上のポニョ",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "14069": {
+   "filmTitle": "The Girl Who Leapt Through Time",
+   "filmTitleJa": "時をかける少女",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "51739": {
+   "filmTitle": "Arrietty",
+   "filmTitleJa": "借りぐらしのアリエッティ",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "28874": {
+   "filmTitle": "Summer Wars",
+   "filmTitleJa": "サマーウォーズ",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "14836": {
+   "filmTitle": "Coraline",
+   "filmTitleJa": "コララインとボタンの魔女",
+   "awards": [
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "68718": {
+   "filmTitle": "Django Unchained",
+   "filmTitleJa": "ジャンゴ 繋がれざる者",
+   "awards": [
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    },
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "152601": {
+   "filmTitle": "Her",
+   "filmTitleJa": "her／世界でひとつの彼女",
+   "awards": [
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    },
+    {
+     "award": "Golden Globe Award for Best Screenplay",
+     "awardJa": "ゴールデングローブ賞 脚本賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q849124"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "284293": {
+   "filmTitle": "Still Alice",
+   "filmTitleJa": "アリスのままで",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actress",
+     "awardJa": "アカデミー主演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q103618"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "109445": {
+   "filmTitle": "Frozen",
+   "filmTitleJa": "アナと雪の女王",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "BAFTA Award for Best Animated Film",
+     "awardJa": "英国アカデミー賞 アニメ映画賞",
+     "body": "BAFTA Awards",
+     "qid": "Q240201"
+    },
+    {
+     "award": "Golden Globe Award for Best Animated Feature Film",
+     "awardJa": "ゴールデングローブ賞 アニメ映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q878902"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "177572": {
+   "filmTitle": "Big Hero 6",
+   "filmTitleJa": "ベイマックス",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "84334": {
+   "filmTitle": "Searching for Sugar Man",
+   "filmTitleJa": "Searching for Sugar Man",
+   "awards": [
+    {
+     "award": "Academy Award for Best Documentary Feature Film",
+     "awardJa": "アカデミー長編ドキュメンタリー映画賞",
+     "body": "Academy Awards",
+     "qid": "Q111332"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "159014": {
+   "filmTitle": "20 Feet from Stardom",
+   "filmTitleJa": "20 Feet from Stardom",
+   "awards": [
+    {
+     "award": "Academy Award for Best Documentary Feature Film",
+     "awardJa": "アカデミー長編ドキュメンタリー映画賞",
+     "body": "Academy Awards",
+     "qid": "Q111332"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "157336": {
+   "filmTitle": "Interstellar",
+   "filmTitleJa": "インターステラー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "82690": {
+   "filmTitle": "Wreck-It Ralph",
+   "filmTitleJa": "シュガー・ラッシュ",
+   "awards": [
+    {
+     "award": "Annie Award",
+     "awardJa": "アニー賞",
+     "body": "Annie Awards",
+     "qid": "Q566905"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "149870": {
+   "filmTitle": "The Wind Rises",
+   "filmTitleJa": "風立ちぬ",
+   "awards": [
+    {
+     "award": "Annie Award",
+     "awardJa": "アニー賞",
+     "body": "Annie Awards",
+     "qid": "Q566905"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "96721": {
+   "filmTitle": "Rush",
+   "filmTitleJa": "ラッシュ/プライドと友情",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Editing",
+     "awardJa": "英国アカデミー賞 編集賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787145"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "86829": {
+   "filmTitle": "Inside Llewyn Davis",
+   "filmTitleJa": "インサイド・ルーウィン・デイヴィス 名もなき男の歌",
+   "awards": [
+    {
+     "award": "Cannes Film Festival Grand Prix",
+     "awardJa": "カンヌ国際映画祭 審査員特別グランプリ",
+     "body": "Cannes Film Festival",
+     "qid": "Q844804"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "63311": {
+   "filmTitle": "The Skin I Live In",
+   "filmTitleJa": "私が、生きる肌",
+   "awards": [
+    {
+     "award": "BAFTA Award for Best Film Not in the English Language",
+     "awardJa": "英国アカデミー賞 外国語作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q2925687"
+    },
+    {
+     "award": "Goya Award for Best Actress",
+     "awardJa": "ゴヤ賞 主演女優賞",
+     "body": "Goya Awards",
+     "qid": "Q1379415"
+    },
+    {
+     "award": "Goya Award for Best Makeup and Hairstyles",
+     "awardJa": null,
+     "body": "Goya Awards",
+     "qid": "Q3394364"
+    },
+    {
+     "award": "Goya Award for Best New Actor",
+     "awardJa": "ゴヤ賞 新人男優賞",
+     "body": "Goya Awards",
+     "qid": "Q2708642"
+    },
+    {
+     "award": "Goya Award for Best Original Score",
+     "awardJa": null,
+     "body": "Goya Awards",
+     "qid": "Q2327984"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "110420": {
+   "filmTitle": "Wolf Children",
+   "filmTitleJa": "おおかみこどもの雨と雪",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "419430": {
+   "filmTitle": "Get Out",
+   "filmTitleJa": "ゲット・アウト",
+   "awards": [
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "313369": {
+   "filmTitle": "La La Land",
+   "filmTitleJa": "ラ・ラ・ランド",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actress",
+     "awardJa": "アカデミー主演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q103618"
+    },
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Academy Award for Best Original Song",
+     "awardJa": "アカデミー歌曲賞",
+     "body": "Academy Awards",
+     "qid": "Q112243"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "BAFTA Award for Best Film",
+     "awardJa": "英国アカデミー賞 作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q139184"
+    },
+    {
+     "award": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
+     "awardJa": "ゴールデングローブ賞 主演男優賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q181883"
+    },
+    {
+     "award": "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
+     "awardJa": "ゴールデングローブ賞 主演女優賞 (ミュージカル・コメディ部門)",
+     "body": "Golden Globe Awards",
+     "qid": "Q1011564"
+    },
+    {
+     "award": "Golden Globe Award for Best Director",
+     "awardJa": "ゴールデングローブ賞 監督賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q586356"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Musical or Comedy",
+     "awardJa": "ゴールデングローブ賞 作品賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q670282"
+    },
+    {
+     "award": "Golden Globe Award for Best Original Score",
+     "awardJa": "ゴールデングローブ賞 作曲賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q1422140"
+    },
+    {
+     "award": "Golden Globe Award for Best Original Song",
+     "awardJa": "ゴールデングローブ賞 主題歌賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q1472235"
+    },
+    {
+     "award": "Golden Globe Award for Best Screenplay",
+     "awardJa": "ゴールデングローブ賞 脚本賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q849124"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "244786": {
+   "filmTitle": "Whiplash",
+   "filmTitleJa": "セッション",
+   "awards": [
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Supporting Actor",
+     "awardJa": "アカデミー助演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q106291"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "389015": {
+   "filmTitle": "I, Tonya",
+   "filmTitleJa": "アイ,トーニャ 史上最大のスキャンダル",
+   "awards": [
+    {
+     "award": "Academy Award for Best Supporting Actress",
+     "awardJa": "アカデミー助演女優賞",
+     "body": "Academy Awards",
+     "qid": "Q106301"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "354912": {
+   "filmTitle": "Coco",
+   "filmTitleJa": "リメンバー・ミー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Academy Award for Best Original Song",
+     "awardJa": "アカデミー歌曲賞",
+     "body": "Academy Awards",
+     "qid": "Q112243"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "Annie Award for Best Production Design in an Animated Feature Production",
+     "awardJa": "アニー賞 長編作品美術賞",
+     "body": "Annie Awards",
+     "qid": "Q65121948"
+    },
+    {
+     "award": "Annie Award for Character Animation in a Feature Production",
+     "awardJa": "長編作品キャラクター・アニメーション賞",
+     "body": "Annie Awards",
+     "qid": "Q60760792"
+    },
+    {
+     "award": "Annie Award for Character Design in a Feature Production",
+     "awardJa": "アニー賞 長編作品キャラクター・デザイン賞",
+     "body": "Annie Awards",
+     "qid": "Q65121904"
+    },
+    {
+     "award": "Annie Award for Directing in a Feature Production",
+     "awardJa": "アニー賞 長編作品監督賞",
+     "body": "Annie Awards",
+     "qid": "Q4769231"
+    },
+    {
+     "award": "Annie Award for Music in a Feature Production",
+     "awardJa": "アニー賞 長編作品音楽賞",
+     "body": "Annie Awards",
+     "qid": "Q4769232"
+    },
+    {
+     "award": "Annie Award for Storyboarding in a Feature Production",
+     "awardJa": "長編作品絵コンテ賞",
+     "body": "Annie Awards",
+     "qid": "Q65074045"
+    },
+    {
+     "award": "Annie Award for Voice Acting in a Feature Production",
+     "awardJa": "アニー賞 長編作品声優賞",
+     "body": "Annie Awards",
+     "qid": "Q4769235"
+    },
+    {
+     "award": "Annie Award for Writing in a Feature Production",
+     "awardJa": "アニー賞 長編作品脚本賞",
+     "body": "Annie Awards",
+     "qid": "Q4769236"
+    },
+    {
+     "award": "BAFTA Award for Best Animated Film",
+     "awardJa": "英国アカデミー賞 アニメ映画賞",
+     "body": "BAFTA Awards",
+     "qid": "Q240201"
+    },
+    {
+     "award": "Golden Globe Award for Best Animated Feature Film",
+     "awardJa": "ゴールデングローブ賞 アニメ映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q878902"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "150540": {
+   "filmTitle": "Inside Out",
+   "filmTitleJa": "インサイド・ヘッド",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "269149": {
+   "filmTitle": "Zootopia",
+   "filmTitleJa": "ズートピア",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "205596": {
+   "filmTitle": "The Imitation Game",
+   "filmTitleJa": "イミテーション・ゲーム／エニグマと天才数学者の秘密",
+   "awards": [
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "318846": {
+   "filmTitle": "The Big Short",
+   "filmTitleJa": "マネー・ショート 華麗なる大逆転",
+   "awards": [
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "331781": {
+   "filmTitle": "Amy",
+   "filmTitleJa": "AMY エイミー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Documentary Feature Film",
+     "awardJa": "アカデミー長編ドキュメンタリー映画賞",
+     "body": "Academy Awards",
+     "qid": "Q111332"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "76341": {
+   "filmTitle": "Mad Max: Fury Road",
+   "filmTitleJa": "マッドマックス 怒りのデス・ロード",
+   "awards": [
+    {
+     "award": "Academy Award for Best Costume Design",
+     "awardJa": "アカデミー衣裳デザイン賞",
+     "body": "Academy Awards",
+     "qid": "Q277536"
+    },
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Makeup and Hairstyling",
+     "awardJa": "アカデミーメイクアップ&ヘアメイクアップ賞",
+     "body": "Academy Awards",
+     "qid": "Q487136"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "120467": {
+   "filmTitle": "The Grand Budapest Hotel",
+   "filmTitleJa": "グランド・ブダペスト・ホテル",
+   "awards": [
+    {
+     "award": "Academy Award for Best Costume Design",
+     "awardJa": "アカデミー衣裳デザイン賞",
+     "body": "Academy Awards",
+     "qid": "Q277536"
+    },
+    {
+     "award": "Academy Award for Best Makeup and Hairstyling",
+     "awardJa": "アカデミーメイクアップ&ヘアメイクアップ賞",
+     "body": "Academy Awards",
+     "qid": "Q487136"
+    },
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "Academy Award for Best Production Design",
+     "awardJa": "アカデミー美術賞",
+     "body": "Academy Awards",
+     "qid": "Q277751"
+    },
+    {
+     "award": "Silver Bear Grand Jury Prize",
+     "awardJa": "銀熊賞",
+     "body": "Berlin International Film Festival",
+     "qid": "Q664212"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "374720": {
+   "filmTitle": "Dunkirk",
+   "filmTitleJa": "ダンケルク",
+   "awards": [
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "264660": {
+   "filmTitle": "Ex Machina",
+   "filmTitleJa": "エクス・マキナ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "329865": {
+   "filmTitle": "Arrival",
+   "filmTitleJa": "メッセージ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "291270": {
+   "filmTitle": "Anomalisa",
+   "filmTitleJa": "アノマリサ",
+   "awards": [
+    {
+     "award": "Grand Jury Prize of the Venice Film Festival",
+     "awardJa": "ヴェネツィア国際映画祭 審査員大賞",
+     "body": "Venice Film Festival",
+     "qid": "Q944480"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "99861": {
+   "filmTitle": "Avengers: Age of Ultron",
+   "filmTitleJa": "アベンジャーズ／エイジ・オブ・ウルトロン",
+   "awards": [
+    {
+     "award": "Annie Award for Outstanding Achievement, Animated Effects in a Live Action Production",
+     "awardJa": null,
+     "body": "Annie Awards",
+     "qid": "Q24199549"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "315465": {
+   "filmTitle": "The Boy and the Beast",
+   "filmTitleJa": "バケモノの子",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "496243": {
+   "filmTitle": "Parasite",
+   "filmTitleJa": "パラサイト 半地下の家族",
+   "awards": [
+    {
+     "award": "Academy Award for Best Director",
+     "awardJa": "アカデミー監督賞",
+     "body": "Academy Awards",
+     "qid": "Q103360"
+    },
+    {
+     "award": "Academy Award for Best International Feature Film",
+     "awardJa": "アカデミー国際長編映画賞",
+     "body": "Academy Awards",
+     "qid": "Q105304"
+    },
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    },
+    {
+     "award": "Academy Award for Best Writing, Original Screenplay",
+     "awardJa": "アカデミー脚本賞",
+     "body": "Academy Awards",
+     "qid": "Q41417"
+    },
+    {
+     "award": "BAFTA Award for Best Film Not in the English Language",
+     "awardJa": "英国アカデミー賞 外国語作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q2925687"
+    },
+    {
+     "award": "BAFTA Award for Best Original Screenplay",
+     "awardJa": "英国アカデミー賞 オリジナル脚本賞",
+     "body": "BAFTA Awards",
+     "qid": "Q41375"
+    },
+    {
+     "award": "Palme d'Or",
+     "awardJa": "パルム・ドール",
+     "body": "Cannes Film Festival",
+     "qid": "Q179808"
+    },
+    {
+     "award": "Golden Globe Award for Best Non-English Language Film",
+     "awardJa": "ゴールデングローブ賞 外国語映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q387380"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "776503": {
+   "filmTitle": "CODA",
+   "filmTitleJa": "コーダ あいのうた",
+   "awards": [
+    {
+     "award": "Academy Award for Best Picture",
+     "awardJa": "アカデミー作品賞",
+     "body": "Academy Awards",
+     "qid": "Q102427"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "600354": {
+   "filmTitle": "The Father",
+   "filmTitleJa": "ファーザー",
+   "awards": [
+    {
+     "award": "Academy Award for Best Actor",
+     "awardJa": "アカデミー主演男優賞",
+     "body": "Academy Awards",
+     "qid": "Q103916"
+    },
+    {
+     "award": "Academy Award for Best Writing, Adapted Screenplay",
+     "awardJa": "アカデミー脚色賞",
+     "body": "Academy Awards",
+     "qid": "Q107258"
+    },
+    {
+     "award": "César Award for Best Foreign Film",
+     "awardJa": "セザール賞 外国語映画賞",
+     "body": "Cesar Awards",
+     "qid": "Q900414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "758866": {
+   "filmTitle": "Drive My Car",
+   "filmTitleJa": "ドライブ・マイ・カー",
+   "awards": [
+    {
+     "award": "Academy Award for Best International Feature Film",
+     "awardJa": "アカデミー国際長編映画賞",
+     "body": "Academy Awards",
+     "qid": "Q105304"
+    },
+    {
+     "award": "Golden Globe Award for Best Non-English Language Film",
+     "awardJa": "ゴールデングローブ賞 外国語映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q387380"
+    },
+    {
+     "award": "Japan Academy Prize for Picture of the Year",
+     "awardJa": "日本アカデミー賞最優秀作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q378567"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "301528": {
+   "filmTitle": "Toy Story 4",
+   "filmTitleJa": "トイ・ストーリー4",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "324857": {
+   "filmTitle": "Spider-Man: Into the Spider-Verse",
+   "filmTitleJa": "スパイダーマン：スパイダーバース",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "508442": {
+   "filmTitle": "Soul",
+   "filmTitleJa": "ソウルフル・ワールド",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "568124": {
+   "filmTitle": "Encanto",
+   "filmTitleJa": "ミラベルと魔法だらけの家",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Golden Globe Award for Best Animated Feature Film",
+     "awardJa": "ゴールデングローブ賞 アニメ映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q878902"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "515042": {
+   "filmTitle": "Free Solo",
+   "filmTitleJa": "フリーソロ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Documentary Feature Film",
+     "awardJa": "アカデミー長編ドキュメンタリー映画賞",
+     "body": "Academy Awards",
+     "qid": "Q111332"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "682110": {
+   "filmTitle": "My Octopus Teacher",
+   "filmTitleJa": "オクトパスの神秘: 海の賢者は語る",
+   "awards": [
+    {
+     "award": "Academy Award for Best Documentary Feature Film",
+     "awardJa": "アカデミー長編ドキュメンタリー映画賞",
+     "body": "Academy Awards",
+     "qid": "Q111332"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "438631": {
+   "filmTitle": "Dune",
+   "filmTitleJa": "DUNE／デューン 砂の惑星",
+   "awards": [
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Original Score",
+     "awardJa": "アカデミー作曲賞",
+     "body": "Academy Awards",
+     "qid": "Q488651"
+    },
+    {
+     "award": "BAFTA Award for Best Cinematography",
+     "awardJa": "英国アカデミー賞 撮影賞",
+     "body": "BAFTA Awards",
+     "qid": "Q778870"
+    },
+    {
+     "award": "BAFTA Award for Best Original Music",
+     "awardJa": "英国アカデミー賞 作曲賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787098"
+    },
+    {
+     "award": "BAFTA Award for Best Production Design",
+     "awardJa": "英国アカデミー賞 美術賞",
+     "body": "BAFTA Awards",
+     "qid": "Q508166"
+    },
+    {
+     "award": "BAFTA Award for Best Sound",
+     "awardJa": "英国アカデミー賞 音響賞",
+     "body": "BAFTA Awards",
+     "qid": "Q739633"
+    },
+    {
+     "award": "BAFTA Award for Best Special Visual Effects",
+     "awardJa": "最優秀特別視覚効果賞",
+     "body": "BAFTA Awards",
+     "qid": "Q787127"
+    },
+    {
+     "award": "Golden Globe Award for Best Original Score",
+     "awardJa": "ゴールデングローブ賞 作曲賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q1422140"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "530915": {
+   "filmTitle": "1917",
+   "filmTitleJa": "1917 命をかけた伝令",
+   "awards": [
+    {
+     "award": "Academy Award for Best Cinematography",
+     "awardJa": "アカデミー撮影賞",
+     "body": "Academy Awards",
+     "qid": "Q131520"
+    },
+    {
+     "award": "Academy Award for Best Sound",
+     "awardJa": "アカデミー録音賞",
+     "body": "Academy Awards",
+     "qid": "Q830079"
+    },
+    {
+     "award": "Academy Award for Best Visual Effects",
+     "awardJa": "アカデミー視覚効果賞",
+     "body": "Academy Awards",
+     "qid": "Q393686"
+    },
+    {
+     "award": "BAFTA Award for Best Film",
+     "awardJa": "英国アカデミー賞 作品賞",
+     "body": "BAFTA Awards",
+     "qid": "Q139184"
+    },
+    {
+     "award": "Golden Globe Award for Best Director",
+     "awardJa": "ゴールデングローブ賞 監督賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q586356"
+    },
+    {
+     "award": "Golden Globe Award for Best Motion Picture – Drama",
+     "awardJa": "ゴールデングローブ賞 作品賞 (ドラマ部門)",
+     "body": "Golden Globe Awards",
+     "qid": "Q1011509"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "505192": {
+   "filmTitle": "Shoplifters",
+   "filmTitleJa": "万引き家族",
+   "awards": [
+    {
+     "award": "Palme d'Or",
+     "awardJa": "パルム・ドール",
+     "body": "Cannes Film Festival",
+     "qid": "Q179808"
+    },
+    {
+     "award": "César Award for Best Foreign Film",
+     "awardJa": "セザール賞 外国語映画賞",
+     "body": "Cesar Awards",
+     "qid": "Q900414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "359724": {
+   "filmTitle": "Ford v Ferrari",
+   "filmTitleJa": "フォードVSフェラーリ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Film Editing",
+     "awardJa": "アカデミー編集賞",
+     "body": "Academy Awards",
+     "qid": "Q281939"
+    },
+    {
+     "award": "Academy Award for Best Sound Editing",
+     "awardJa": "アカデミー音響編集賞",
+     "body": "Academy Awards",
+     "qid": "Q488645"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "501929": {
+   "filmTitle": "The Mitchells vs. the Machines",
+   "filmTitleJa": "ミッチェル家とマシンの反乱",
+   "awards": [
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "508965": {
+   "filmTitle": "Klaus",
+   "filmTitleJa": "クロース",
+   "awards": [
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "283566": {
+   "filmTitle": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+   "filmTitleJa": "シン・エヴァンゲリオン劇場版:||",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "475215": {
+   "filmTitle": "Mirai",
+   "filmTitleJa": "未来のミライ",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "568160": {
+   "filmTitle": "Weathering with You",
+   "filmTitleJa": "天気の子",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "635302": {
+   "filmTitle": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
+   "filmTitleJa": "劇場版「鬼滅の刃」無限列車編",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "441130": {
+   "filmTitle": "Wolfwalkers",
+   "filmTitleJa": "ウルフウォーカー",
+   "awards": [
+    {
+     "award": "BAFTA's Children & Young People Award - Feature Film",
+     "awardJa": null,
+     "body": "BAFTA Awards",
+     "qid": "Q115325414"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "508883": {
+   "filmTitle": "The Boy and the Heron",
+   "filmTitleJa": "君たちはどう生きるか",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "BAFTA Award for Best Animated Film",
+     "awardJa": "英国アカデミー賞 アニメ映画賞",
+     "body": "BAFTA Awards",
+     "qid": "Q240201"
+    },
+    {
+     "award": "Golden Globe Award for Best Animated Feature Film",
+     "awardJa": "ゴールデングローブ賞 アニメ映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q878902"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "555604": {
+   "filmTitle": "Guillermo del Toro's Pinocchio",
+   "filmTitleJa": "ギレルモ・デル・トロのピノッキオ",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    },
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    },
+    {
+     "award": "Golden Globe Award for Best Animated Feature Film",
+     "awardJa": "ゴールデングローブ賞 アニメ映画賞",
+     "body": "Golden Globe Awards",
+     "qid": "Q878902"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "823219": {
+   "filmTitle": "Flow",
+   "filmTitleJa": "Flow",
+   "awards": [
+    {
+     "award": "Academy Award for Best Animated Feature",
+     "awardJa": "アカデミー長編アニメ映画賞",
+     "body": "Academy Awards",
+     "qid": "Q106800"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "569094": {
+   "filmTitle": "Spider-Man: Across the Spider-Verse",
+   "filmTitleJa": "スパイダーマン：アクロス・ザ・スパイダーバース",
+   "awards": [
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1184918": {
+   "filmTitle": "The Wild Robot",
+   "filmTitleJa": "野生の島のロズ",
+   "awards": [
+    {
+     "award": "Annie Award for Best Animated Feature",
+     "awardJa": "アニー賞 長編作品賞",
+     "body": "Annie Awards",
+     "qid": "Q1800189"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  },
+  "1244492": {
+   "filmTitle": "Look Back",
+   "filmTitleJa": "ルックバック",
+   "awards": [
+    {
+     "award": "Japan Academy Prize for Animation of the Year",
+     "awardJa": "日本アカデミー賞 アニメーション作品賞",
+     "body": "Japan Academy Film Prize",
+     "qid": "Q2510955"
+    }
+   ],
+   "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P166 (award received), filtered to the major bodies listed in 'bodies'"
+  }
+ }
+}

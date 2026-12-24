@@ -1,0 +1,3039 @@
+{
+ "directors": {
+  "Akira Kurosawa": [
+   346,
+   3782
+  ],
+  "Alex Garland": [
+   264660,
+   300668
+  ],
+  "Alfred Hitchcock": [
+   213,
+   426,
+   539,
+   567
+  ],
+  "Andrei Tarkovsky": [
+   593,
+   1398
+  ],
+  "Andrew Bergman": [
+   10660,
+   12518
+  ],
+  "Andrew Stanton": [
+   12,
+   10681
+  ],
+  "Anna Boden": [
+   299537,
+   309242
+  ],
+  "Anthony Russo": [
+   100402,
+   271110,
+   299534,
+   299536,
+   1003596
+  ],
+  "Ari Aster": [
+   164052,
+   334381,
+   493922,
+   502025,
+   530385,
+   648878,
+   798286
+  ],
+  "Asif Kapadia": [
+   58496,
+   331781
+  ],
+  "Ben Sharpsteen": [
+   756,
+   10895,
+   11360
+  ],
+  "Bill Roberts": [
+   756,
+   10895,
+   11360
+  ],
+  "Bong Joon Ho": [
+   11423,
+   110415,
+   496243
+  ],
+  "Brad Bird": [
+   2062,
+   9806,
+   10386
+  ],
+  "Bryan Singer": [
+   629,
+   36657,
+   36658,
+   127585,
+   246655
+  ],
+  "Byron Howard": [
+   38757,
+   269149,
+   568124
+  ],
+  "Charlie Kaufman": [
+   4960,
+   291270
+  ],
+  "Chris Buck": [
+   37135,
+   109445
+  ],
+  "Chris Sanders": [
+   10191,
+   11544,
+   1184918
+  ],
+  "Christopher Nolan": [
+   77,
+   155,
+   1124,
+   27205,
+   157336,
+   374720
+  ],
+  "Clint Eastwood": [
+   33,
+   24679
+  ],
+  "Clyde Geronimi": [
+   10340,
+   10693,
+   10882,
+   11224,
+   12092,
+   12230
+  ],
+  "Curtis Hanson": [
+   1950,
+   2118
+  ],
+  "Damien Chazelle": [
+   244786,
+   313369
+  ],
+  "Darren Aronofsky": [
+   473,
+   12163,
+   44214,
+   381283
+  ],
+  "David Cronenberg": [
+   837,
+   1946,
+   9426
+  ],
+  "David Fincher": [
+   807,
+   1949,
+   37799,
+   210577
+  ],
+  "David Hand": [
+   408,
+   756,
+   3170
+  ],
+  "David Lynch": [
+   793,
+   985,
+   1018,
+   1730
+  ],
+  "Dean DeBlois": [
+   10191,
+   11544
+  ],
+  "Denis Villeneuve": [
+   46738,
+   146233,
+   181886,
+   329865,
+   438631
+  ],
+  "Doug Liman": [
+   2501,
+   137113
+  ],
+  "Edgar Wright": [
+   747,
+   4638,
+   22538,
+   107985
+  ],
+  "Elizabeth Chai Vasarhelyi": [
+   318279,
+   515042
+  ],
+  "Ethan Coen": [
+   115,
+   44264,
+   86829
+  ],
+  "Francis Ford Coppola": [
+   28,
+   238,
+   240
+  ],
+  "Frank Darabont": [
+   278,
+   497
+  ],
+  "Gary Trousdale": [
+   10020,
+   10545
+  ],
+  "George Roy Hill": [
+   642,
+   9277
+  ],
+  "Goro Miyazaki": [
+   37933,
+   83389,
+   683127
+  ],
+  "Guillermo del Toro": [
+   1433,
+   36586,
+   555604
+  ],
+  "Hamilton Luske": [
+   756,
+   10340,
+   10693,
+   10895,
+   11224,
+   12092,
+   12230
+  ],
+  "Hayao Miyazaki": [
+   81,
+   128,
+   129,
+   4935,
+   8392,
+   10515,
+   11621,
+   12429,
+   15371,
+   16859,
+   149870,
+   508883
+  ],
+  "Henry Selick": [
+   9479,
+   14836
+  ],
+  "Hideaki Anno": [
+   15137,
+   18491,
+   21832,
+   22843,
+   75629,
+   283566
+  ],
+  "Hideo Nakata": [
+   2671,
+   12205,
+   846967
+  ],
+  "Hiromasa Yonebayashi": [
+   51739,
+   242828,
+   430447
+  ],
+  "Hiroyuki Okiura": [
+   823,
+   100271
+  ],
+  "Isao Takahata": [
+   12477,
+   15080,
+   15283,
+   16198,
+   21036,
+   41017,
+   52686,
+   70927,
+   149871
+  ],
+  "Jack Kinney": [
+   10895,
+   11360
+  ],
+  "Jacques Demy": [
+   5967,
+   60773
+  ],
+  "James Cameron": [
+   218,
+   280,
+   679
+  ],
+  "James Gunn": [
+   118340,
+   283995,
+   447365
+  ],
+  "James Mangold": [
+   76170,
+   263115,
+   359724
+  ],
+  "James Wan": [
+   49018,
+   138843
+  ],
+  "Jimmy Chin": [
+   318279,
+   515042
+  ],
+  "Joe Russo": [
+   100402,
+   271110,
+   299534,
+   299536,
+   1003596
+  ],
+  "Joel Coen": [
+   115,
+   44264,
+   86829
+  ],
+  "John Carney": [
+   5723,
+   369557
+  ],
+  "John Carpenter": [
+   948,
+   1091
+  ],
+  "John Ford": [
+   995,
+   3114
+  ],
+  "John Musker": [
+   812,
+   10144,
+   277834
+  ],
+  "Jon Favreau": [
+   1726,
+   10138,
+   212778
+  ],
+  "Jon Watts": [
+   315635,
+   429617,
+   634649
+  ],
+  "Jonathan Demme": [
+   274,
+   24128
+  ],
+  "Jordan Peele": [
+   419430,
+   458723
+  ],
+  "Joss Whedon": [
+   24428,
+   99861
+  ],
+  "Katsuhiro Otomo": [
+   149,
+   8953,
+   42994
+  ],
+  "Kazuya Tsurumaki": [
+   15137,
+   18491,
+   21832,
+   22843,
+   75629,
+   283566
+  ],
+  "Kirk Wise": [
+   10020,
+   10545
+  ],
+  "Kiyoshi Kurosawa": [
+   27324,
+   36095,
+   46164,
+   380620
+  ],
+  "Koji Morimoto": [
+   42994,
+   55931
+  ],
+  "Lee Unkrich": [
+   10193,
+   354912
+  ],
+  "Louis Leterrier": [
+   1724,
+   75656
+  ],
+  "Mahiro Maeda": [
+   55931,
+   75629,
+   283566
+  ],
+  "Makoto Shinkai": [
+   12924,
+   18143,
+   37910,
+   38142,
+   79707,
+   198375,
+   222715,
+   372058,
+   568160,
+   916224
+  ],
+  "Mamoru Hosoda": [
+   14069,
+   28874,
+   44729,
+   75571,
+   110420,
+   315465,
+   475215,
+   776305
+  ],
+  "Mamoru Oshii": [
+   9323,
+   12140,
+   14571,
+   14572,
+   15877,
+   15916,
+   43967
+  ],
+  "Marc Webb": [
+   1930,
+   102382
+  ],
+  "Mark Steven Johnson": [
+   1250,
+   9480
+  ],
+  "Martin Scorsese": [
+   524,
+   769,
+   1422,
+   11324,
+   11873
+  ],
+  "Masaaki Yuasa": [
+   21712,
+   430214,
+   436120,
+   530079,
+   642538
+  ],
+  "Masayuki": [
+   15137,
+   21832,
+   22843,
+   75629
+  ],
+  "Matthew Vaughn": [
+   23483,
+   49538,
+   207703,
+   343668,
+   476669
+  ],
+  "Michael Haneke": [
+   445,
+   1791,
+   1987,
+   10234,
+   32761,
+   37903
+  ],
+  "Miloš Forman": [
+   279,
+   510
+  ],
+  "Morgan Neville": [
+   159014,
+   490003
+  ],
+  "Naoko Yamada": [
+   378064,
+   482150,
+   1056444
+  ],
+  "Nick Park": [
+   533,
+   7443
+  ],
+  "Norman Ferguson": [
+   756,
+   10895,
+   11360
+  ],
+  "Norman Jewison": [
+   886,
+   14811
+  ],
+  "Park Chan-wook": [
+   670,
+   86825
+  ],
+  "Paul Thomas Anderson": [
+   7345,
+   8052
+  ],
+  "Paul Verhoeven": [
+   402,
+   5548
+  ],
+  "Pete Docter": [
+   585,
+   14160,
+   150540,
+   508442
+  ],
+  "Peter Jackson": [
+   -128876,
+   543580
+  ],
+  "Peyton Reed": [
+   102899,
+   363088,
+   640146
+  ],
+  "Quentin Tarantino": [
+   680,
+   68718
+  ],
+  "Rich Moore": [
+   82690,
+   269149
+  ],
+  "Ridley Scott": [
+   78,
+   98,
+   348,
+   855,
+   286217
+  ],
+  "Robert Eggers": [
+   310131,
+   503919
+  ],
+  "Robert Wise": [
+   1725,
+   15121
+  ],
+  "Robert Zemeckis": [
+   13,
+   105,
+   165
+  ],
+  "Roman Polanski": [
+   805,
+   829
+  ],
+  "Ron Clements": [
+   812,
+   10144,
+   277834
+  ],
+  "Ron Howard": [
+   453,
+   96721,
+   205775
+  ],
+  "Ruben Fleischer": [
+   335983,
+   425274
+  ],
+  "Ryan Coogler": [
+   284054,
+   312221,
+   505642
+  ],
+  "Ryan Fleck": [
+   299537,
+   309242
+  ],
+  "Sam Raimi": [
+   557,
+   558,
+   559,
+   453395
+  ],
+  "Samuel Armstrong": [
+   756,
+   11360
+  ],
+  "Satoshi Kon": [
+   4977,
+   10494,
+   13398,
+   33320
+  ],
+  "Sergio Leone": [
+   335,
+   429
+  ],
+  "Severin Fiala": [
+   284303,
+   474764
+  ],
+  "Shawn Levy": [
+   116741,
+   533535
+  ],
+  "Shinichiro Watanabe": [
+   11299,
+   55931
+  ],
+  "Spike Jonze": [
+   492,
+   152601
+  ],
+  "Stanley Kubrick": [
+   62,
+   185,
+   247,
+   600,
+   694,
+   935,
+   975
+  ],
+  "Steven Soderbergh": [
+   161,
+   163,
+   298
+  ],
+  "Steven Spielberg": [
+   85,
+   180,
+   329,
+   424,
+   601,
+   857,
+   333339
+  ],
+  "T. Hee": [
+   756,
+   10895
+  ],
+  "Taika Waititi": [
+   284053,
+   616037
+  ],
+  "Takeshi Koike": [
+   55931,
+   71883
+  ],
+  "Tensai Okamura": [
+   21832,
+   42994
+  ],
+  "Terry Gilliam": [
+   63,
+   68,
+   762
+  ],
+  "Tim Story": [
+   1979,
+   9738
+  ],
+  "Todd Phillips": [
+   18785,
+   45243,
+   109439
+  ],
+  "Tomm Moore": [
+   110416,
+   441130
+  ],
+  "Tōya Satō": [
+   37961,
+   106417,
+   663509
+  ],
+  "Veronika Franz": [
+   284303,
+   474764
+  ],
+  "Wes Anderson": [
+   10315,
+   11545,
+   120467,
+   399174
+  ],
+  "Wilfred Jackson": [
+   756,
+   10340,
+   10693,
+   10895,
+   11224,
+   11360,
+   12092
+  ],
+  "Wolfgang Reitherman": [
+   9325,
+   12230
+  ],
+  "Wong Jing": [
+   16269,
+   45507,
+   57663,
+   118385,
+   252168
+  ],
+  "Yorgos Lanthimos": [
+   38810,
+   399057
+  ],
+  "Yoshiaki Kawajiri": [
+   14282,
+   15999,
+   55931
+  ],
+  "Zach Cregger": [
+   913290,
+   1078605
+  ]
+ },
+ "cast": {
+  "Aaron Taylor-Johnson": [
+   23483,
+   59859,
+   539972
+  ],
+  "Akemi Okamura": [
+   11621,
+   44729,
+   900667
+  ],
+  "Akio Otsuka": [
+   4977,
+   9323,
+   12140
+  ],
+  "Akira Ishida": [
+   15137,
+   75629
+  ],
+  "Al Pacino": [
+   111,
+   238,
+   240,
+   298,
+   949,
+   9910
+  ],
+  "Alec Baldwin": [
+   10744,
+   284293
+  ],
+  "Alec Guinness": [
+   11,
+   826
+  ],
+  "Alexandra Maria Lara": [
+   5708,
+   96721
+  ],
+  "Alfred Molina": [
+   558,
+   9359
+  ],
+  "Andrew Garfield": [
+   1930,
+   37799,
+   102382
+  ],
+  "Andy Lau Tak-wah": [
+   16269,
+   45507,
+   57663,
+   118385
+  ],
+  "Angelina Jolie": [
+   9502,
+   524434
+  ],
+  "Annette Bening": [
+   10337,
+   299537
+  ],
+  "Annie Girardot": [
+   445,
+   1791
+  ],
+  "Anthony Hopkins": [
+   274,
+   10195,
+   76338,
+   600354
+  ],
+  "Anthony Mackie": [
+   146238,
+   271110,
+   822119
+  ],
+  "Anya Taylor-Joy": [
+   -87739,
+   310131,
+   340102,
+   593643
+  ],
+  "Aoi Miyazaki": [
+   110420,
+   315465
+  ],
+  "Aoi Yuki": [
+   372058,
+   378064,
+   1056444
+  ],
+  "Arno Frisch": [
+   1987,
+   10234
+  ],
+  "Arnold Schwarzenegger": [
+   218,
+   280
+  ],
+  "Atsuko Tanaka": [
+   9323,
+   12140
+  ],
+  "Austin Stowell": [
+   244786,
+   586461
+  ],
+  "Awkwafina": [
+   565310,
+   566525
+  ],
+  "Barbara Hershey": [
+   44214,
+   49018
+  ],
+  "Barbara Luddy": [
+   10340,
+   10882
+  ],
+  "Barry Pepper": [
+   857,
+   44264
+  ],
+  "Ben Affleck": [
+   489,
+   9480,
+   146238,
+   210577
+  ],
+  "Ben Kingsley": [
+   424,
+   10337,
+   11324,
+   14291,
+   566525
+  ],
+  "Ben Mendelsohn": [
+   299537,
+   309242,
+   333339
+  ],
+  "Ben Stiller": [
+   953,
+   116745
+  ],
+  "Benedict Cumberbatch": [
+   205596,
+   284052,
+   453395,
+   634649
+  ],
+  "Benedict Wong": [
+   284052,
+   453395,
+   1078605
+  ],
+  "Bill Hader": [
+   8363,
+   150540
+  ],
+  "Bill Murray": [
+   137,
+   153,
+   620,
+   11545,
+   399174
+  ],
+  "Bill Nighy": [
+   74534,
+   1184918
+  ],
+  "Bill Paxton": [
+   137113,
+   242582
+  ],
+  "Bill Thompson": [
+   10340,
+   10693
+  ],
+  "Bobby Cannavale": [
+   102899,
+   212778
+  ],
+  "Bonnie Bedelia": [
+   562,
+   502025
+  ],
+  "Brad Pitt": [
+   63,
+   161,
+   163,
+   298,
+   807,
+   60308,
+   228150,
+   318846
+  ],
+  "Bradley Cooper": [
+   18785,
+   45243,
+   109439,
+   118340,
+   283995,
+   295964
+  ],
+  "Brendan Gleeson": [
+   110416,
+   137113,
+   205775
+  ],
+  "Brian Cox": [
+   2501,
+   11545
+  ],
+  "Brian Tyree Henry": [
+   324857,
+   569094
+  ],
+  "Brie Larson": [
+   284536,
+   299537,
+   609681
+  ],
+  "Bruce Willis": [
+   63,
+   562,
+   680,
+   745,
+   84305
+  ],
+  "Cameron Diaz": [
+   492,
+   808
+  ],
+  "Carmen Ejogo": [
+   327528,
+   418078
+  ],
+  "Carrie Fisher": [
+   11,
+   1891
+  ],
+  "Carrie-Anne Moss": [
+   77,
+   603,
+   55931
+  ],
+  "Catherine Deneuve": [
+   2011,
+   5967
+  ],
+  "Catherine Keener": [
+   492,
+   4960,
+   419430
+  ],
+  "Catherine Zeta-Jones": [
+   163,
+   1574,
+   84305
+  ],
+  "Charles Durning": [
+   9277,
+   39327
+  ],
+  "Charles Heung": [
+   16269,
+   57663
+  ],
+  "Charlize Theron": [
+   76341,
+   313297
+  ],
+  "Chiwetel Ejiofor": [
+   284052,
+   453395,
+   912649
+  ],
+  "Chloë Grace Moretz": [
+   23483,
+   59859
+  ],
+  "Choi Min-sik": [
+   -112486,
+   670
+  ],
+  "Chow Yun-Fat": [
+   146,
+   10835,
+   16269,
+   252168
+  ],
+  "Chris Cooper": [
+   2501,
+   4464
+  ],
+  "Chris Evans": [
+   1771,
+   1979,
+   9738,
+   24428,
+   99861,
+   100402,
+   110415,
+   271110,
+   299534,
+   299536,
+   1003596
+  ],
+  "Chris Hemsworth": [
+   10195,
+   24428,
+   76338,
+   96721,
+   99861,
+   205775,
+   284053,
+   299534,
+   299536,
+   616037,
+   1003596
+  ],
+  "Chris Pratt": [
+   60308,
+   118340,
+   283995,
+   447365
+  ],
+  "Chris Rock": [
+   953,
+   776527
+  ],
+  "Christian Bale": [
+   155,
+   1124,
+   318846,
+   359724,
+   616037
+  ],
+  "Christopher Abbott": [
+   418078,
+   539972
+  ],
+  "Christopher Eccleston": [
+   1933,
+   76338
+  ],
+  "Christopher Lloyd": [
+   105,
+   165,
+   13554
+  ],
+  "Christopher Mintz-Plasse": [
+   8363,
+   59859
+  ],
+  "Christopher Plummer": [
+   63,
+   453,
+   14160,
+   15121
+  ],
+  "Ciarán Hinds": [
+   7345,
+   71676
+  ],
+  "Cillian Murphy": [
+   205775,
+   374720
+  ],
+  "Clint Eastwood": [
+   33,
+   429
+  ],
+  "Clive Owen": [
+   2501,
+   12706
+  ],
+  "Colin Farrell": [
+   180,
+   9480,
+   399057
+  ],
+  "Colin Firth": [
+   207703,
+   343668
+  ],
+  "Connie Nielsen": [
+   98,
+   9357
+  ],
+  "Dafne Keen": [
+   263115,
+   533535
+  ],
+  "Dan Aykroyd": [
+   620,
+   2322
+  ],
+  "Danai Gurira": [
+   284054,
+   505642
+  ],
+  "Daniel Brühl": [
+   96721,
+   295964
+  ],
+  "Danny Aiello": [
+   101,
+   2291
+  ],
+  "Dave Bautista": [
+   118340,
+   283995,
+   447365
+  ],
+  "Dave Franco": [
+   75656,
+   291805
+  ],
+  "David Harbour": [
+   497698,
+   986056
+  ],
+  "David Morse": [
+   63,
+   497
+  ],
+  "David Ogden Stiers": [
+   10020,
+   11544
+  ],
+  "Dev Patel": [
+   74534,
+   353326
+  ],
+  "Domhnall Gleeson": [
+   171372,
+   264660
+  ],
+  "Don Cheadle": [
+   298,
+   10138,
+   68721,
+   316000
+  ],
+  "Don Rickles": [
+   524,
+   862,
+   10193
+  ],
+  "Drew Barrymore": [
+   141,
+   601,
+   1950
+  ],
+  "Ed Asner": [
+   11314,
+   14160
+  ],
+  "Ed Harris": [
+   453,
+   110415,
+   381283
+  ],
+  "Ed Helms": [
+   18785,
+   45243,
+   109439
+  ],
+  "Eddie Murphy": [
+   808,
+   10674
+  ],
+  "Edward Norton": [
+   1724,
+   10220,
+   399174
+  ],
+  "Eleanor Audley": [
+   10882,
+   11224
+  ],
+  "Elijah Wood": [
+   38,
+   12245
+  ],
+  "Elisabeth Shue": [
+   165,
+   7520
+  ],
+  "Elizabeth Banks": [
+   4464,
+   271714
+  ],
+  "Elliott Gould": [
+   10337,
+   32044
+  ],
+  "Emayatzy Corinealdi": [
+   306947,
+   316000
+  ],
+  "Emily Watson": [
+   3933,
+   4960
+  ],
+  "Emma Stone": [
+   1930,
+   102382,
+   313369,
+   648878
+  ],
+  "Eric Bana": [
+   855,
+   1950
+  ],
+  "Ethan Hawke": [
+   782,
+   206487,
+   327528
+  ],
+  "Evan Jonigkeit": [
+   516632,
+   547565
+  ],
+  "Evangeline Lilly": [
+   102899,
+   363088,
+   640146
+  ],
+  "Ewan McGregor": [
+   824,
+   855,
+   316000,
+   555604
+  ],
+  "F. Murray Abraham": [
+   279,
+   120467
+  ],
+  "Famke Janssen": [
+   36657,
+   36658,
+   36668
+  ],
+  "Federico Luppi": [
+   1433,
+   5595
+  ],
+  "Ferdia Walsh-Peelo": [
+   369557,
+   776503
+  ],
+  "Fionnula Flanagan": [
+   1933,
+   10162,
+   110416
+  ],
+  "Florence Pugh": [
+   497698,
+   530385,
+   986056
+  ],
+  "Forest Whitaker": [
+   792,
+   24679,
+   329865
+  ],
+  "Fumi Hirano": [
+   43967,
+   198375,
+   222715
+  ],
+  "Fumihiko Tachiki": [
+   -42951,
+   18491,
+   21832
+  ],
+  "Fumiko Orikasa": [
+   33320,
+   79707
+  ],
+  "Fumiyo Kohinata": [
+   12205,
+   430447
+  ],
+  "Fuyumi Shiraishi": [
+   16157,
+   41017
+  ],
+  "Gabriel Byrne": [
+   629,
+   14576,
+   493922
+  ],
+  "Gemma Arterton": [
+   146238,
+   476669
+  ],
+  "Gen Hoshino": [
+   430214,
+   475215
+  ],
+  "Gene Kelly": [
+   872,
+   2769
+  ],
+  "George C. Scott": [
+   935,
+   990
+  ],
+  "George Clooney": [
+   161,
+   163,
+   298,
+   10315
+  ],
+  "Gorō Naya": [
+   81,
+   15371
+  ],
+  "Grace Kelly": [
+   288,
+   567
+  ],
+  "Gretchen Mol": [
+   1090,
+   10220
+  ],
+  "Guy Pearce": [
+   77,
+   2118,
+   68721
+  ],
+  "Gwyneth Paltrow": [
+   807,
+   1726,
+   8052,
+   10138,
+   68721
+  ],
+  "Hailee Steinfeld": [
+   44264,
+   324857,
+   569094
+  ],
+  "Halle Berry": [
+   36658,
+   36668
+  ],
+  "Harrison Ford": [
+   11,
+   78,
+   85,
+   1891,
+   822119
+  ],
+  "Harry Dean Stanton": [
+   348,
+   1730
+  ],
+  "Haru Kuroki": [
+   110420,
+   475215
+  ],
+  "Heather Graham": [
+   18785,
+   19143
+  ],
+  "Helena Bonham Carter": [
+   533,
+   3933
+  ],
+  "Henry Fonda": [
+   335,
+   37301
+  ],
+  "Henry Jones": [
+   426,
+   642
+  ],
+  "Hidetoshi Nishijima": [
+   149870,
+   380620,
+   758866
+  ],
+  "Hikojiro Matsumura": [
+   35648,
+   35648
+  ],
+  "Hiroyuki Sanada": [
+   2671,
+   155509
+  ],
+  "Hugh Jackman": [
+   1124,
+   2080,
+   36657,
+   36658,
+   36668,
+   76170,
+   127585,
+   146233,
+   263115,
+   533535
+  ],
+  "Hugo Weaving": [
+   603,
+   1771
+  ],
+  "Ian Holm": [
+   68,
+   1946,
+   2062
+  ],
+  "Ian McKellen": [
+   36657,
+   36658,
+   36668,
+   127585
+  ],
+  "Idina Menzel": [
+   109445,
+   473033
+  ],
+  "Idris Elba": [
+   269149,
+   284053,
+   396371
+  ],
+  "Imogen Poots": [
+   458305,
+   600354
+  ],
+  "Ioan Gruffudd": [
+   1979,
+   9738
+  ],
+  "Isabella Rossellini": [
+   793,
+   181886
+  ],
+  "J.K. Simmons": [
+   244786,
+   508965
+  ],
+  "Jack Nicholson": [
+   510,
+   694,
+   829,
+   1422
+  ],
+  "Jack Reynor": [
+   369557,
+   530385
+  ],
+  "Jaeden Martell": [
+   346364,
+   474764
+  ],
+  "Jake Gyllenhaal": [
+   141,
+   1949,
+   146233,
+   181886,
+   242582,
+   429617
+  ],
+  "Jake Johnson": [
+   324857,
+   397442
+  ],
+  "James Caan": [
+   238,
+   12518,
+   44800
+  ],
+  "James Cromwell": [
+   497,
+   2118
+  ],
+  "James Franco": [
+   557,
+   558,
+   559
+  ],
+  "James McAvoy": [
+   49538,
+   127585,
+   246655,
+   320288
+  ],
+  "James Stewart": [
+   426,
+   567,
+   1585
+  ],
+  "James Woods": [
+   524,
+   837,
+   19143
+  ],
+  "Jamie Foxx": [
+   14576,
+   68718,
+   102382,
+   508442
+  ],
+  "Jared Leto": [
+   31011,
+   526896
+  ],
+  "Jason Bateman": [
+   269149,
+   328425
+  ],
+  "Jason Robards": [
+   335,
+   37301
+  ],
+  "Jason Schwartzman": [
+   10315,
+   11545,
+   508965
+  ],
+  "Jeff Bridges": [
+   97,
+   115,
+   1726,
+   4464,
+   44264
+  ],
+  "Jeff Daniels": [
+   286217,
+   321697
+  ],
+  "Jeff Goldblum": [
+   329,
+   9426
+  ],
+  "Jennifer Connelly": [
+   453,
+   2666
+  ],
+  "Jennifer Garner": [
+   9480,
+   9947
+  ],
+  "Jennifer Jason Leigh": [
+   1946,
+   291270,
+   300668
+  ],
+  "Jennifer Lawrence": [
+   49538,
+   246655,
+   381283
+  ],
+  "Jeremy Irons": [
+   1730,
+   8587,
+   353326
+  ],
+  "Jesse Eisenberg": [
+   37799,
+   75656,
+   146015,
+   291805,
+   425274,
+   458305
+  ],
+  "Jessica Alba": [
+   1979,
+   9738
+  ],
+  "Jessica Chastain": [
+   64720,
+   157336,
+   286217,
+   396371
+  ],
+  "Jim Broadbent": [
+   824,
+   4638
+  ],
+  "Jim Carrey": [
+   38,
+   59859
+  ],
+  "Jimmy Chin": [
+   318279,
+   515042
+  ],
+  "Joan Cusack": [
+   10193,
+   508965
+  ],
+  "Joaquin Phoenix": [
+   98,
+   152601,
+   648878,
+   798286
+  ],
+  "Jodie Foster": [
+   274,
+   9359
+  ],
+  "Joe Mantegna": [
+   14291,
+   26719
+  ],
+  "Joe Pantoliano": [
+   77,
+   9480
+  ],
+  "Joe Pesci": [
+   524,
+   769
+  ],
+  "Joel Edgerton": [
+   59440,
+   328425,
+   418078
+  ],
+  "Joel Grey": [
+   10784,
+   39327
+  ],
+  "Joey Wong": [
+   16269,
+   118385
+  ],
+  "John C. Reilly": [
+   1574,
+   8052,
+   71859,
+   82690
+  ],
+  "John Cusack": [
+   492,
+   13554,
+   271714
+  ],
+  "John Goodman": [
+   115,
+   585,
+   284536
+  ],
+  "John Hurt": [
+   348,
+   12245,
+   15394,
+   110415
+  ],
+  "John Leguizamo": [
+   824,
+   212778,
+   568124
+  ],
+  "John Malkovich": [
+   492,
+   10220,
+   473888
+  ],
+  "John Travolta": [
+   621,
+   680,
+   7220
+  ],
+  "John Turturro": [
+   10220,
+   11873
+  ],
+  "John Wayne": [
+   995,
+   3114
+  ],
+  "Johnny Depp": [
+   377,
+   3933
+  ],
+  "Jon Bernthal": [
+   228150,
+   359724,
+   614917
+  ],
+  "Jon Favreau": [
+   212778,
+   315635,
+   429617,
+   634649
+  ],
+  "Jonah Hill": [
+   8363,
+   10191,
+   60308
+  ],
+  "Josh Brolin": [
+   44264,
+   299536,
+   383498,
+   1078605
+  ],
+  "Josh Lucas": [
+   10972,
+   359724
+  ],
+  "Jude Law": [
+   782,
+   1946,
+   299537
+  ],
+  "Judi Dench": [
+   36557,
+   74534
+  ],
+  "Julia Roberts": [
+   161,
+   163
+  ],
+  "Julian McMahon": [
+   1979,
+   9738
+  ],
+  "Julianne Moore": [
+   115,
+   32646,
+   284293,
+   343668
+  ],
+  "Julie Andrews": [
+   433,
+   15121
+  ],
+  "Jun Kunimura": [
+   11075,
+   293670
+  ],
+  "Junichi Okada": [
+   37933,
+   83389
+  ],
+  "Justin Bartha": [
+   18785,
+   45243,
+   109439
+  ],
+  "Justin Theroux": [
+   1018,
+   1730
+  ],
+  "Justin Timberlake": [
+   37799,
+   86829,
+   146238
+  ],
+  "Kana Hanazawa": [
+   198375,
+   430214,
+   810693
+  ],
+  "Kappei Yamaguchi": [
+   16859,
+   44729
+  ],
+  "Kate Bosworth": [
+   8065,
+   284293
+  ],
+  "Kate Winslet": [
+   38,
+   321697
+  ],
+  "Katharine Ross": [
+   642,
+   12223
+  ],
+  "Kathryn Beaumont": [
+   10693,
+   12092
+  ],
+  "Kazuhiko Inoue": [
+   12924,
+   79707
+  ],
+  "Kazuko Sugiyama": [
+   21036,
+   43967
+  ],
+  "Kazuya Nakai": [
+   44729,
+   430214,
+   900667
+  ],
+  "Keanu Reeves": [
+   603,
+   55931,
+   245891
+  ],
+  "Keegan-Michael Key": [
+   301528,
+   397442
+  ],
+  "Keiko Takeshita": [
+   51739,
+   83389
+  ],
+  "Keiko Yokozawa": [
+   10515,
+   41017
+  ],
+  "Keira Knightley": [
+   455,
+   205596
+  ],
+  "Keith David": [
+   1091,
+   14836,
+   24679
+  ],
+  "Kevin Costner": [
+   381284,
+   396371
+  ],
+  "Kevin Spacey": [
+   629,
+   2118,
+   8065
+  ],
+  "Kirsten Dunst": [
+   38,
+   557,
+   558,
+   559,
+   381284
+  ],
+  "Kohsei Hirota": [
+   823,
+   71883
+  ],
+  "Koichi Yamadera": [
+   9323,
+   11299,
+   12140,
+   14282,
+   42994,
+   100271
+  ],
+  "Koji Yakusho": [
+   36095,
+   46164,
+   315465
+  ],
+  "Kotono Mitsuishi": [
+   15137,
+   18491,
+   21832,
+   22843,
+   283566
+  ],
+  "Kris Kristofferson": [
+   36586,
+   36647,
+   36648
+  ],
+  "Kristen Wiig": [
+   116745,
+   286217
+  ],
+  "Kumiko Aso": [
+   27324,
+   475215
+  ],
+  "Kwak Do-won": [
+   290865,
+   293670
+  ],
+  "LaKeith Stanfield": [
+   316000,
+   473033
+  ],
+  "Lance Henriksen": [
+   218,
+   679
+  ],
+  "Laura Dern": [
+   329,
+   793,
+   1730
+  ],
+  "Laura Harring": [
+   1018,
+   7220
+  ],
+  "Laurence Fishburne": [
+   28,
+   603,
+   14291
+  ],
+  "Lea Thompson": [
+   105,
+   165,
+   10658
+  ],
+  "Lee J. Cobb": [
+   389,
+   9552
+  ],
+  "Leonardo DiCaprio": [
+   1422,
+   11324,
+   27205,
+   68718,
+   473888
+  ],
+  "Leslie Carlson": [
+   837,
+   9426
+  ],
+  "Liev Schreiber": [
+   2080,
+   245698
+  ],
+  "Lily Franky": [
+   315465,
+   505192
+  ],
+  "Linda Hamilton": [
+   218,
+   280
+  ],
+  "Lloyd Bridges": [
+   288,
+   813
+  ],
+  "Louis Gossett Jr.": [
+   8867,
+   19143
+  ],
+  "Lupita Nyong'o": [
+   284054,
+   317557,
+   458723,
+   505642,
+   1184918
+  ],
+  "Lyndsy Fonseca": [
+   23483,
+   59859
+  ],
+  "M. Emmet Walsh": [
+   78,
+   39327
+  ],
+  "Maaya Sakamoto": [
+   22843,
+   75629,
+   283566
+  ],
+  "Mads Mikkelsen": [
+   36557,
+   284052
+  ],
+  "Maggie Gyllenhaal": [
+   155,
+   171372
+  ],
+  "Makoto Shinkai": [
+   18143,
+   37910
+  ],
+  "Mami Koyama": [
+   149,
+   33320
+  ],
+  "Manami Konishi": [
+   8953,
+   46164
+  ],
+  "Maria Bello": [
+   10744,
+   146233
+  ],
+  "Marisa Paredes": [
+   1433,
+   63311
+  ],
+  "Marisa Tomei": [
+   12163,
+   315635,
+   318846,
+   429617
+  ],
+  "Mark Hamill": [
+   11,
+   1891
+  ],
+  "Mark Margolis": [
+   473,
+   12163
+  ],
+  "Mark Ruffalo": [
+   38,
+   1949,
+   11324,
+   24428,
+   75656,
+   99861,
+   284053,
+   291805,
+   299534,
+   299536
+  ],
+  "Mark Strong": [
+   23483,
+   207703,
+   343668,
+   530915
+  ],
+  "Mark Wahlberg": [
+   1422,
+   284536
+  ],
+  "Marlon Brando": [
+   28,
+   238
+  ],
+  "Martin Balsam": [
+   389,
+   539
+  ],
+  "Martin Freeman": [
+   107985,
+   284054
+  ],
+  "Martin Sheen": [
+   28,
+   1422,
+   1930
+  ],
+  "Mary Elizabeth Mastrantonio": [
+   111,
+   11873
+  ],
+  "Masahiko Nishimura": [
+   128,
+   149870
+  ],
+  "Masato Hagiwara": [
+   -42951,
+   -42877,
+   12924,
+   36095
+  ],
+  "Matt Damon": [
+   161,
+   163,
+   298,
+   489,
+   1422,
+   2501,
+   10220,
+   44264,
+   286217,
+   359724
+  ],
+  "Matt Smith": [
+   7861,
+   526896,
+   575774
+  ],
+  "Matthew Broderick": [
+   860,
+   8587
+  ],
+  "Matthew Goode": [
+   86825,
+   205596,
+   476669
+  ],
+  "Matthew McConaughey": [
+   9910,
+   157336,
+   313297
+  ],
+  "Maurice Evans": [
+   805,
+   871
+  ],
+  "Max von Sydow": [
+   180,
+   9552,
+   10856,
+   11324
+  ],
+  "Mayumi Tanaka": [
+   10515,
+   44729,
+   900667
+  ],
+  "Megumi Hayashibara": [
+   4977,
+   11299,
+   15137,
+   18491,
+   21832,
+   22843,
+   75629,
+   283566
+  ],
+  "Megumi Ogata": [
+   15137,
+   18491,
+   21832,
+   22843,
+   75629,
+   283566,
+   810693
+  ],
+  "Mel Gibson": [
+   7443,
+   9359
+  ],
+  "Mia Wasikowska": [
+   86825,
+   146015
+  ],
+  "Michael B. Jordan": [
+   166424,
+   284054,
+   312221
+  ],
+  "Michael Biehn": [
+   218,
+   679
+  ],
+  "Michael Caine": [
+   155,
+   1124,
+   157336
+  ],
+  "Michael Cera": [
+   8363,
+   22538,
+   396371
+  ],
+  "Michael Chiklis": [
+   1979,
+   9738
+  ],
+  "Michael Clarke Duncan": [
+   497,
+   9480
+  ],
+  "Michael Douglas": [
+   402,
+   102899,
+   363088,
+   518764,
+   640146
+  ],
+  "Michael Fassbender": [
+   49538,
+   127585,
+   171372,
+   246655,
+   320288,
+   321697
+  ],
+  "Michael J. Fox": [
+   105,
+   165
+  ],
+  "Michael Nouri": [
+   13995,
+   27079
+  ],
+  "Michael Peña": [
+   228150,
+   286217
+  ],
+  "Michael Stuhlbarg": [
+   245698,
+   316000,
+   321697,
+   329865
+  ],
+  "Michelle Pfeiffer": [
+   111,
+   381283,
+   640146
+  ],
+  "Michelle Williams": [
+   4960,
+   11324,
+   335983,
+   580489
+  ],
+  "Mika Shinohara": [
+   18143,
+   37910
+  ],
+  "Miles Teller": [
+   166424,
+   244786
+  ],
+  "Mina Tominaga": [
+   14571,
+   14572
+  ],
+  "Minami Hamabe": [
+   433045,
+   564251
+  ],
+  "Minnie Driver": [
+   489,
+   15394,
+   37135
+  ],
+  "Mitsuki Tanimura": [
+   14069,
+   28874
+  ],
+  "Miyu Irino": [
+   129,
+   79707,
+   198375,
+   378064,
+   476292
+  ],
+  "Morena Baccarin": [
+   293660,
+   383498
+  ],
+  "Morgan Freeman": [
+   33,
+   278,
+   807,
+   1667
+  ],
+  "Mykola Hrynko": [
+   593,
+   1398
+  ],
+  "Nanako Matsushima": [
+   2671,
+   242828
+  ],
+  "Natalie Portman": [
+   101,
+   10195,
+   44214,
+   76338,
+   300668,
+   616037
+  ],
+  "Natalie Wood": [
+   1725,
+   3114
+  ],
+  "Nathan Lane": [
+   8587,
+   798286
+  ],
+  "Nicholas Hoult": [
+   76341,
+   246655,
+   320288,
+   593643
+  ],
+  "Nick Frost": [
+   747,
+   4638,
+   107985
+  ],
+  "Nick Nolte": [
+   6016,
+   8741,
+   59440
+  ],
+  "Nicolas Cage": [
+   1250,
+   10660,
+   12518,
+   23483,
+   71676
+  ],
+  "Nicole Kidman": [
+   824,
+   1933,
+   86825,
+   399057
+  ],
+  "Noah Taylor": [
+   146015,
+   206487
+  ],
+  "Olivia Williams": [
+   745,
+   11545,
+   600354
+  ],
+  "Oscar Isaac": [
+   86829,
+   246655,
+   264660,
+   438631,
+   569094,
+   643532
+  ],
+  "Paddy Considine": [
+   2750,
+   4638,
+   107985
+  ],
+  "Pamela Adlon": [
+   15999,
+   55931
+  ],
+  "Patrick Stewart": [
+   36657,
+   36658,
+   36668,
+   127585,
+   263115
+  ],
+  "Patrick Wilson": [
+   49018,
+   138843
+  ],
+  "Paul Dano": [
+   7345,
+   271714
+  ],
+  "Paul Giamatti": [
+   9675,
+   271714
+  ],
+  "Paul Newman": [
+   642,
+   990,
+   9277,
+   11873
+  ],
+  "Paul Reiser": [
+   679,
+   244786
+  ],
+  "Paul Rudd": [
+   102899,
+   363088,
+   640146,
+   1003596
+  ],
+  "Paul Sorvino": [
+   769,
+   44800
+  ],
+  "Pedro Pascal": [
+   617126,
+   648878,
+   1003596,
+   1184918
+  ],
+  "Philip Seymour Hoffman": [
+   4960,
+   10683,
+   15394,
+   60308
+  ],
+  "Rachel Brosnahan": [
+   334381,
+   502025
+  ],
+  "Rachel House": [
+   277834,
+   508442
+  ],
+  "Ralph Fiennes": [
+   424,
+   533,
+   120467,
+   313297,
+   476669,
+   593643
+  ],
+  "Ralph Ineson": [
+   310131,
+   617126
+  ],
+  "Rebecca Ferguson": [
+   353081,
+   438631
+  ],
+  "Rebecca Hall": [
+   1124,
+   68721,
+   84305,
+   328425,
+   547565
+  ],
+  "Reid Scott": [
+   335983,
+   580489
+  ],
+  "Rene Russo": [
+   9910,
+   242582
+  ],
+  "Rhys Ifans": [
+   1930,
+   31011,
+   476669,
+   912649
+  ],
+  "Rica Matsumoto": [
+   10228,
+   10494
+  ],
+  "Richard Harris": [
+   33,
+   98
+  ],
+  "Richard Haydn": [
+   12092,
+   15121
+  ],
+  "Richard Madden": [
+   524434,
+   530915
+  ],
+  "Richard Ng Man-tat": [
+   40346,
+   57663
+  ],
+  "Riley Keough": [
+   418078,
+   474764
+  ],
+  "Rio Kanno": [
+   12205,
+   21506
+  ],
+  "Riz Ahmed": [
+   242582,
+   335983
+  ],
+  "Robert August": [
+   21,
+   15292
+  ],
+  "Robert De Niro": [
+   68,
+   240,
+   524,
+   769,
+   949
+  ],
+  "Robert Downey Jr.": [
+   1726,
+   1949,
+   10138,
+   24428,
+   68721,
+   99861,
+   271110,
+   299534,
+   299536,
+   315635,
+   1003596
+  ],
+  "Robert Duvall": [
+   238,
+   240,
+   1950
+  ],
+  "Robert Redford": [
+   642,
+   2322,
+   9277,
+   100402
+  ],
+  "Robin Williams": [
+   489,
+   812,
+   9357
+  ],
+  "Robin Wright": [
+   13,
+   60308
+  ],
+  "Ron Livingston": [
+   10744,
+   138843
+  ],
+  "Ron Perlman": [
+   36586,
+   38757,
+   555604
+  ],
+  "Ronny Cox": [
+   5548,
+   13995
+  ],
+  "Rosamund Pike": [
+   210577,
+   425274
+  ],
+  "Rose Byrne": [
+   49018,
+   49538,
+   116741
+  ],
+  "Rumi Hiiragi": [
+   129,
+   83389
+  ],
+  "Russell Crowe": [
+   98,
+   453,
+   2118
+  ],
+  "Ryan Gosling": [
+   313369,
+   318846
+  ],
+  "Ryan Reynolds": [
+   36648,
+   293660,
+   309242,
+   383498,
+   533535
+  ],
+  "Ryo Narita": [
+   372058,
+   776305
+  ],
+  "Ryunosuke Kamiki": [
+   4935,
+   28874,
+   51739,
+   372058,
+   430447
+  ],
+  "Ryusuke Ohbayashi": [
+   14571,
+   14572
+  ],
+  "Sam Neill": [
+   329,
+   21484
+  ],
+  "Samantha Morton": [
+   180,
+   4960,
+   5708
+  ],
+  "Samuel E. Wright": [
+   10144,
+   24679
+  ],
+  "Samuel L. Jackson": [
+   680,
+   8052,
+   68718,
+   100402,
+   207703,
+   299537,
+   429617,
+   609681
+  ],
+  "Sandra Oh": [
+   9675,
+   508947
+  ],
+  "Satomi Hanamura": [
+   38142,
+   222715
+  ],
+  "Satomi Korogi": [
+   10228,
+   13398
+  ],
+  "Scarlett Johansson": [
+   153,
+   10138,
+   24428,
+   97370,
+   99861,
+   100402,
+   152601,
+   212778,
+   271110,
+   299534,
+   497698
+  ],
+  "Sean Penn": [
+   8741,
+   116745
+  ],
+  "Sebastian Stan": [
+   1771,
+   100402,
+   271110,
+   389015,
+   986056
+  ],
+  "Seth Rogen": [
+   8363,
+   9502,
+   321697
+  ],
+  "Shameik Moore": [
+   324857,
+   569094
+  ],
+  "Sharla Cheung  Man": [
+   16269,
+   40346,
+   57663
+  ],
+  "Sharon Stone": [
+   402,
+   524
+  ],
+  "Shota Sometani": [
+   315465,
+   776305,
+   916224
+  ],
+  "Shozo Iizuka": [
+   33320,
+   42994
+  ],
+  "Shuichi Ikeda": [
+   16157,
+   900667
+  ],
+  "Sienna Miller": [
+   295964,
+   309242
+  ],
+  "Sigourney Weaver": [
+   348,
+   620,
+   679
+  ],
+  "Simon Pegg": [
+   747,
+   4638,
+   107985,
+   353081
+  ],
+  "Song Kang-ho": [
+   11423,
+   110415,
+   496243
+  ],
+  "Stellan Skarsgård": [
+   489,
+   10195,
+   438631
+  ],
+  "Stephen Chow": [
+   40346,
+   57663
+  ],
+  "Stephen Graham": [
+   807196,
+   912649
+  ],
+  "Sterling Hayden": [
+   247,
+   935
+  ],
+  "Sterling Holloway": [
+   9325,
+   12092
+  ],
+  "Steve Buscemi": [
+   115,
+   585
+  ],
+  "Sumi Mutoh": [
+   823,
+   37910
+  ],
+  "Sumi Shimamoto": [
+   81,
+   8392
+  ],
+  "Susanne Lothar": [
+   1791,
+   10234
+  ],
+  "Sylvester Stallone": [
+   14576,
+   312221
+  ],
+  "T.J. Miller": [
+   177572,
+   293660,
+   333339
+  ],
+  "Takashi Shimura": [
+   346,
+   3782
+  ],
+  "Takeshi Aono": [
+   14282,
+   71883
+  ],
+  "Takuya Kimura": [
+   4935,
+   71883
+  ],
+  "Taron Egerton": [
+   207703,
+   343668,
+   726759
+  ],
+  "Tatsuya Fujiwara": [
+   37961,
+   106417,
+   663509
+  ],
+  "Terrence Howard": [
+   1726,
+   146233
+  ],
+  "Teruyuki Kagawa": [
+   37933,
+   37961,
+   106417,
+   380620
+  ],
+  "Tessa Thompson": [
+   300668,
+   312221,
+   616037
+  ],
+  "Thomas Haden Church": [
+   559,
+   9675
+  ],
+  "Thomas Mitchell": [
+   288,
+   995,
+   1585
+  ],
+  "Tilda Swinton": [
+   71859,
+   110415
+  ],
+  "Tim Allen": [
+   862,
+   10193,
+   301528
+  ],
+  "Tim Blake Nelson": [
+   1724,
+   822119
+  ],
+  "Tim Robbins": [
+   278,
+   2291,
+   10658
+  ],
+  "Tobey Maguire": [
+   557,
+   558,
+   559,
+   4464,
+   245698
+  ],
+  "Toby Kebbell": [
+   5708,
+   166424
+  ],
+  "Tohru Emori": [
+   4977,
+   13398
+  ],
+  "Tom Cruise": [
+   180,
+   7520,
+   11873,
+   137113,
+   353081
+  ],
+  "Tom Hanks": [
+   13,
+   497,
+   857,
+   862,
+   10193,
+   301528
+  ],
+  "Tom Hardy": [
+   27205,
+   59440,
+   76341,
+   335983,
+   374720,
+   580489,
+   912649
+  ],
+  "Tom Hiddleston": [
+   -84958,
+   10195,
+   76338,
+   284053
+  ],
+  "Tom Holland": [
+   315635,
+   429617,
+   634649
+  ],
+  "Tom Hulce": [
+   279,
+   10545
+  ],
+  "Tom Sizemore": [
+   855,
+   857,
+   949
+  ],
+  "Tommy Lee Jones": [
+   1771,
+   67307
+  ],
+  "Toni Collette": [
+   745,
+   493922
+  ],
+  "Tony Leung Chiu-wai": [
+   843,
+   566525
+  ],
+  "Toru Furuya": [
+   -42877,
+   4977,
+   16157
+  ],
+  "Toshio Furukawa": [
+   14571,
+   14572,
+   43967
+  ],
+  "Tye Sheridan": [
+   320288,
+   333339,
+   643532
+  ],
+  "Ulrich Mühe": [
+   1987,
+   10234
+  ],
+  "Uma Thurman": [
+   680,
+   782
+  ],
+  "Unsho Ishizuka": [
+   11299,
+   12924,
+   71883
+  ],
+  "Vera Miles": [
+   539,
+   3114
+  ],
+  "Verna Felton": [
+   10882,
+   11224,
+   11360
+  ],
+  "Vin Diesel": [
+   10386,
+   118340,
+   283995
+  ],
+  "Vincent Cassel": [
+   808,
+   44214
+  ],
+  "Vincent D'Onofrio": [
+   600,
+   1090
+  ],
+  "Ving Rhames": [
+   680,
+   353081
+  ],
+  "Wallace Shawn": [
+   862,
+   10193,
+   146015
+  ],
+  "Wesley Snipes": [
+   36586,
+   36647,
+   36648
+  ],
+  "Will Patton": [
+   7220,
+   615643
+  ],
+  "Will Yun Lee": [
+   9947,
+   76170
+  ],
+  "Willem Dafoe": [
+   12,
+   557,
+   792,
+   1946,
+   120467,
+   245891,
+   394117,
+   503919,
+   643532
+  ],
+  "William Holden": [
+   576,
+   826
+  ],
+  "William Hurt": [
+   1724,
+   2666
+  ],
+  "Win Morisaki": [
+   585077,
+   846967
+  ],
+  "Winston Duke": [
+   458723,
+   505642
+  ],
+  "Woody Harrelson": [
+   15378,
+   75656,
+   291805,
+   580489
+  ],
+  "Wunmi Mosaku": [
+   -84958,
+   575774
+  ],
+  "Yasuo Yamada": [
+   15371,
+   21036
+  ],
+  "Yoji Matsuda": [
+   81,
+   128
+  ],
+  "Yoko Honna": [
+   15080,
+   37797
+  ],
+  "Yoo Hai-jin": [
+   38015,
+   290865
+  ],
+  "Yoshiko Sakakibara": [
+   81,
+   14571,
+   14572
+  ],
+  "Yu Aoi": [
+   13754,
+   71883,
+   508422
+  ],
+  "Yuki Amami": [
+   12429,
+   37961,
+   430447
+  ],
+  "Yuko Miyamura": [
+   18491,
+   21832,
+   22843,
+   75629,
+   283566
+  ],
+  "Yuko Takeuchi": [
+   2671,
+   380620
+  ],
+  "Yuko Tanaka": [
+   128,
+   37933
+  ],
+  "Yuriko Ishida": [
+   128,
+   15283,
+   83389
+  ],
+  "Yusuke Iseya": [
+   13754,
+   106417
+  ],
+  "Yutaka Nakano": [
+   9323,
+   12140
+  ],
+  "Zach Galifianakis": [
+   18785,
+   45243,
+   109439
+  ],
+  "Zoe Saldaña": [
+   118340,
+   283995,
+   447365
+  ]
+ },
+ "source": "FILM room canonical data films.json (studio-cinema/work, = live 694 works), directors/cast fields, mechanically indexed; only people with >=2 works in the atlas are listed"
+}

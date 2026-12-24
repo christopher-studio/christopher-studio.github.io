@@ -1,0 +1,7416 @@
+{
+ "18148": {
+  "filmTitle": "Tokyo Story",
+  "filmTitleJa": "東京物語",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "593": {
+  "filmTitle": "Solaris",
+  "filmTitleJa": "惑星ソラリス",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q649",
+    "nameEn": "Moscow",
+    "nameJa": "モスクワ"
+   },
+   {
+    "qid": "Q159",
+    "nameEn": "Russia",
+    "nameJa": "ロシア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "346": {
+  "filmTitle": "Seven Samurai",
+  "filmTitleJa": "七人の侍",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "21": {
+  "filmTitle": "The Endless Summer",
+  "filmTitleJa": "エンドレス・サマー",
+  "locations": [
+   {
+    "qid": "Q408",
+    "nameEn": "Australia",
+    "nameJa": "オーストラリア"
+   },
+   {
+    "qid": "Q2151133",
+    "nameEn": "Cape St. Francis",
+    "nameJa": null
+   },
+   {
+    "qid": "Q782",
+    "nameEn": "Hawaii",
+    "nameJa": "ハワイ州"
+   },
+   {
+    "qid": "Q20986963",
+    "nameEn": "La",
+    "nameJa": null
+   },
+   {
+    "qid": "Q387047",
+    "nameEn": "Malibu",
+    "nameJa": "マリブ"
+   },
+   {
+    "qid": "Q32267802",
+    "nameEn": "Manu Bay",
+    "nameJa": null
+   },
+   {
+    "qid": "Q21956350",
+    "nameEn": "Salt Creek Beach",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1041",
+    "nameEn": "Senegal",
+    "nameJa": "セネガル"
+   },
+   {
+    "qid": "Q7605460",
+    "nameEn": "Steamer Lane",
+    "nameJa": null
+   },
+   {
+    "qid": "Q42000",
+    "nameEn": "Tahiti",
+    "nameJa": "タヒチ島"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "429": {
+  "filmTitle": "The Good, the Bad and the Ugly",
+  "filmTitleJa": "続・夕陽のガンマン",
+  "locations": [
+   {
+    "qid": "Q81802",
+    "nameEn": "Almería Province",
+    "nameJa": "アルメリア県"
+   },
+   {
+    "qid": "Q32378156",
+    "nameEn": "Cementerio de Sad Hill",
+    "nameJa": null
+   },
+   {
+    "qid": "Q2807",
+    "nameEn": "Madrid",
+    "nameJa": "マドリード"
+   },
+   {
+    "qid": "Q29",
+    "nameEn": "Spain",
+    "nameJa": "スペイン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "389": {
+  "filmTitle": "12 Angry Men",
+  "filmTitleJa": "十二人の怒れる男",
+  "locations": [
+   {
+    "qid": "Q30",
+    "nameEn": "United States",
+    "nameJa": "アメリカ合衆国"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "12223": {
+  "filmTitle": "The Stepford Wives",
+  "filmTitleJa": "ステップフォード・ワイフ",
+  "locations": [
+   {
+    "qid": "Q779",
+    "nameEn": "Connecticut",
+    "nameJa": "コネチカット州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "15121": {
+  "filmTitle": "The Sound of Music",
+  "filmTitleJa": "サウンド・オブ・ミュージック",
+  "locations": [
+   {
+    "qid": "Q40",
+    "nameEn": "Austria",
+    "nameJa": "オーストリア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "238": {
+  "filmTitle": "The Godfather",
+  "filmTitleJa": "ゴッドファーザー",
+  "locations": [
+   {
+    "qid": "Q18438",
+    "nameEn": "Long Island",
+    "nameJa": "ロング・アイランド"
+   },
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q1460",
+    "nameEn": "Sicily",
+    "nameJa": "シチリア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "240": {
+  "filmTitle": "The Godfather Part II",
+  "filmTitleJa": "ゴッドファーザー PART II",
+  "locations": [
+   {
+    "qid": "Q812",
+    "nameEn": "Florida",
+    "nameJa": "フロリダ州"
+   },
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   },
+   {
+    "qid": "Q8652",
+    "nameEn": "Miami",
+    "nameJa": "マイアミ"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q1460",
+    "nameEn": "Sicily",
+    "nameJa": "シチリア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "213": {
+  "filmTitle": "North by Northwest",
+  "filmTitleJa": "北北西に進路を取れ",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   },
+   {
+    "qid": "Q1340614",
+    "nameEn": "Griffith Park",
+    "nameJa": "グリフィン公園"
+   },
+   {
+    "qid": "Q108047",
+    "nameEn": "Kern County",
+    "nameJa": "カーン郡"
+   },
+   {
+    "qid": "Q3031994",
+    "nameEn": "LaSalle Street Station",
+    "nameJa": "ラサール・ストリート駅"
+   },
+   {
+    "qid": "Q18438",
+    "nameEn": "Long Island",
+    "nameJa": "ロング・アイランド"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "9552": {
+  "filmTitle": "The Exorcist",
+  "filmTitleJa": "エクソシスト",
+  "locations": [
+   {
+    "qid": "Q1468648",
+    "nameEn": "Georgetown",
+    "nameJa": "ジョージタウン"
+   },
+   {
+    "qid": "Q466614",
+    "nameEn": "Hatra",
+    "nameJa": "ハトラ"
+   },
+   {
+    "qid": "Q840133",
+    "nameEn": "Hell's Kitchen",
+    "nameJa": "ヘルズ・キッチン"
+   },
+   {
+    "qid": "Q5886391",
+    "nameEn": "Holy Trinity Catholic Church",
+    "nameJa": "ホーリー・トリニティ・カトリック教会"
+   },
+   {
+    "qid": "Q83317",
+    "nameEn": "Mosul",
+    "nameJa": "モースル"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q18887912",
+    "nameEn": "Warner Brothers Burbank Studios",
+    "nameJa": "ワーナー ブラザーズ バーバンク スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "805": {
+  "filmTitle": "Rosemary's Baby",
+  "filmTitleJa": "ローズマリーの赤ちゃん",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "990": {
+  "filmTitle": "The Hustler",
+  "filmTitleJa": "ハスラー",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "44800": {
+  "filmTitle": "The Gambler",
+  "filmTitleJa": "熱い賭け",
+  "locations": [
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "426": {
+  "filmTitle": "Vertigo",
+  "filmTitleJa": "めまい",
+  "locations": [
+   {
+    "qid": "Q6878725",
+    "nameEn": "Mission San Juan Bautista",
+    "nameJa": null
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "11": {
+  "filmTitle": "Star Wars",
+  "filmTitleJa": "スター・ウォーズ エピソード４／新たなる希望",
+  "locations": [
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q181172",
+    "nameEn": "Tikal",
+    "nameJa": "ティカル"
+   },
+   {
+    "qid": "Q948",
+    "nameEn": "Tunisia",
+    "nameJa": "チュニジア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "995": {
+  "filmTitle": "Stagecoach",
+  "filmTitleJa": "駅馬車",
+  "locations": [
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q829",
+    "nameEn": "Utah",
+    "nameJa": "ユタ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "871": {
+  "filmTitle": "Planet of the Apes",
+  "filmTitleJa": "猿の惑星",
+  "locations": [
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q387047",
+    "nameEn": "Malibu",
+    "nameJa": "マリブ"
+   },
+   {
+    "qid": "Q829",
+    "nameEn": "Utah",
+    "nameJa": "ユタ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "62": {
+  "filmTitle": "2001: A Space Odyssey",
+  "filmTitleJa": "2001年宇宙の旅",
+  "locations": [
+   {
+    "qid": "Q4739371",
+    "nameEn": "Amalgamated Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q1122196",
+    "nameEn": "Harris",
+    "nameJa": "ハリス島"
+   },
+   {
+    "qid": "Q192017",
+    "nameEn": "Monument Valley",
+    "nameJa": "モニュメント・バレー"
+   },
+   {
+    "qid": "Q1030",
+    "nameEn": "Namibia",
+    "nameJa": "ナミビア"
+   },
+   {
+    "qid": "Q2278256",
+    "nameEn": "Shepperton Studios",
+    "nameJa": "シェパートン・スタジオ"
+   },
+   {
+    "qid": "Q829",
+    "nameEn": "Utah",
+    "nameJa": "ユタ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "539": {
+  "filmTitle": "Psycho",
+  "filmTitleJa": "サイコ",
+  "locations": [
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "335": {
+  "filmTitle": "Once Upon a Time in the West",
+  "filmTitleJa": "ウエスタン",
+  "locations": [
+   {
+    "qid": "Q10400",
+    "nameEn": "Almería",
+    "nameJa": "アルメリア"
+   },
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q728399",
+    "nameEn": "Cinecittà",
+    "nameJa": "チネチッタ"
+   },
+   {
+    "qid": "Q558147",
+    "nameEn": "La Calahorra",
+    "nameJa": null
+   },
+   {
+    "qid": "Q829",
+    "nameEn": "Utah",
+    "nameJa": "ユタ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "3114": {
+  "filmTitle": "The Searchers",
+  "filmTitleJa": "捜索者",
+  "locations": [
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q1261",
+    "nameEn": "Colorado",
+    "nameJa": "コロラド州"
+   },
+   {
+    "qid": "Q829",
+    "nameEn": "Utah",
+    "nameJa": "ユタ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "948": {
+  "filmTitle": "Halloween",
+  "filmTitleJa": "ハロウィン",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "621": {
+  "filmTitle": "Grease",
+  "filmTitleJa": "グリース",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q387047",
+    "nameEn": "Malibu",
+    "nameJa": "マリブ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "813": {
+  "filmTitle": "Airplane!",
+  "filmTitleJa": "フライングハイ",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q8731",
+    "nameEn": "Los Angeles International Airport",
+    "nameJa": "ロサンゼルス国際空港"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "642": {
+  "filmTitle": "Butch Cassidy and the Sundance Kid",
+  "filmTitleJa": "明日に向って撃て！",
+  "locations": [
+   {
+    "qid": "Q1261",
+    "nameEn": "Colorado",
+    "nameJa": "コロラド州"
+   },
+   {
+    "qid": "Q96",
+    "nameEn": "Mexico",
+    "nameJa": "メキシコ"
+   },
+   {
+    "qid": "Q1522",
+    "nameEn": "New Mexico",
+    "nameJa": "ニューメキシコ州"
+   },
+   {
+    "qid": "Q829",
+    "nameEn": "Utah",
+    "nameJa": "ユタ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "935": {
+  "filmTitle": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+  "filmTitleJa": "博士の異常な愛情 または私は如何にして心配するのを止めて水爆を愛するようになったか",
+  "locations": [
+   {
+    "qid": "Q25322",
+    "nameEn": "Arctic",
+    "nameJa": "北極"
+   },
+   {
+    "qid": "Q41858",
+    "nameEn": "Banff National Park",
+    "nameJa": "バンフ国立公園"
+   },
+   {
+    "qid": "Q4148644",
+    "nameEn": "Greenland",
+    "nameJa": "グリーンランド島"
+   },
+   {
+    "qid": "Q189",
+    "nameEn": "Iceland",
+    "nameJa": "アイスランド"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q8691",
+    "nameEn": "London Heathrow Airport",
+    "nameJa": "ロンドン・ヒースロー空港"
+   },
+   {
+    "qid": "Q2007",
+    "nameEn": "Northwest Territories",
+    "nameJa": "ノースウエスト準州"
+   },
+   {
+    "qid": "Q494476",
+    "nameEn": "Okaloosa County",
+    "nameJa": "オカルーサ郡"
+   },
+   {
+    "qid": "Q5463",
+    "nameEn": "Rocky Mountains",
+    "nameJa": "ロッキー山脈"
+   },
+   {
+    "qid": "Q2278256",
+    "nameEn": "Shepperton Studios",
+    "nameJa": "シェパートン・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "185": {
+  "filmTitle": "A Clockwork Orange",
+  "filmTitleJa": "時計じかけのオレンジ",
+  "locations": [
+   {
+    "qid": "Q19773",
+    "nameEn": "Borehamwood",
+    "nameJa": "ボアハムウッド"
+   },
+   {
+    "qid": "Q19886",
+    "nameEn": "Bricket Wood",
+    "nameJa": "ブリケット・ウッド"
+   },
+   {
+    "qid": "Q932411",
+    "nameEn": "Brunel University London",
+    "nameJa": "ブルネル大学"
+   },
+   {
+    "qid": "Q2180049",
+    "nameEn": "Chelsea Embankment",
+    "nameJa": null
+   },
+   {
+    "qid": "Q19931",
+    "nameEn": "Elstree",
+    "nameJa": "エルストリー"
+   },
+   {
+    "qid": "Q16992515",
+    "nameEn": "Friars Square",
+    "nameJa": null
+   },
+   {
+    "qid": "Q386707",
+    "nameEn": "HM Prison Wandsworth",
+    "nameJa": "ワンズワース刑務所"
+   },
+   {
+    "qid": "Q3410",
+    "nameEn": "Hertfordshire",
+    "nameJa": "ハートフォードシャー"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q6751359",
+    "nameEn": "Manor Lodge School",
+    "nameJa": null
+   },
+   {
+    "qid": "Q23169",
+    "nameEn": "Oxfordshire",
+    "nameJa": "オックスフォードシャー"
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   },
+   {
+    "qid": "Q7244520",
+    "nameEn": "Princess Alexandra Hospital NHS Trust",
+    "nameJa": null
+   },
+   {
+    "qid": "Q2111981",
+    "nameEn": "Shipton-under-Wychwood",
+    "nameJa": null
+   },
+   {
+    "qid": "Q146774",
+    "nameEn": "Thamesmead",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1052": {
+  "filmTitle": "Blow-Up",
+  "filmTitleJa": "欲望",
+  "locations": [
+   {
+    "qid": "Q4739371",
+    "nameEn": "Amalgamated Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q6781672",
+    "nameEn": "Maryon Park",
+    "nameJa": null
+   },
+   {
+    "qid": "Q7235328",
+    "nameEn": "Pottery Lane",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1123106",
+    "nameEn": "Regent Street",
+    "nameJa": "リージェント・ストリート"
+   },
+   {
+    "qid": "Q146891",
+    "nameEn": "Stockwell",
+    "nameJa": "ストックウェル (ロンドン)"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "14811": {
+  "filmTitle": "Fiddler on the Roof",
+  "filmTitleJa": "屋根の上のバイオリン弾き",
+  "locations": [
+   {
+    "qid": "Q224",
+    "nameEn": "Croatia",
+    "nameJa": "クロアチア"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "28": {
+  "filmTitle": "Apocalypse Now",
+  "filmTitleJa": "地獄の黙示録",
+  "locations": [
+   {
+    "qid": "Q928",
+    "nameEn": "Philippines",
+    "nameJa": "フィリピン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "576": {
+  "filmTitle": "The Wild Bunch",
+  "filmTitleJa": "ワイルドバンチ",
+  "locations": [
+   {
+    "qid": "Q96",
+    "nameEn": "Mexico",
+    "nameJa": "メキシコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "985": {
+  "filmTitle": "Eraserhead",
+  "filmTitleJa": "イレイザーヘッド",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "289": {
+  "filmTitle": "Casablanca",
+  "filmTitleJa": "カサブランカ",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1585": {
+  "filmTitle": "It's a Wonderful Life",
+  "filmTitleJa": "素晴らしき哉、人生！",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "288": {
+  "filmTitle": "High Noon",
+  "filmTitleJa": "真昼の決闘",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "826": {
+  "filmTitle": "The Bridge on the River Kwai",
+  "filmTitleJa": "戦場にかける橋",
+  "locations": [
+   {
+    "qid": "Q145",
+    "nameEn": "United Kingdom",
+    "nameJa": "イギリス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "11906": {
+  "filmTitle": "Suspiria",
+  "filmTitleJa": "サスペリア",
+  "locations": [
+   {
+    "qid": "Q183",
+    "nameEn": "Germany",
+    "nameJa": "ドイツ"
+   },
+   {
+    "qid": "Q1958790",
+    "nameEn": "Müllersches Volksbad",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "32044": {
+  "filmTitle": "California Split",
+  "filmTitleJa": "ジャックポット",
+  "locations": [
+   {
+    "qid": "Q1227",
+    "nameEn": "Nevada",
+    "nameJa": "ネバダ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "9277": {
+  "filmTitle": "The Sting",
+  "filmTitleJa": "スティング",
+  "locations": [
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   },
+   {
+    "qid": "Q3031994",
+    "nameEn": "LaSalle Street Station",
+    "nameJa": "ラサール・ストリート駅"
+   },
+   {
+    "qid": "Q47164",
+    "nameEn": "Santa Monica",
+    "nameJa": "サンタモニカ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "886": {
+  "filmTitle": "The Cincinnati Kid",
+  "filmTitleJa": "シンシナティ・キッド",
+  "locations": [
+   {
+    "qid": "Q34404",
+    "nameEn": "New Orleans",
+    "nameJa": "ニューオーリンズ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1398": {
+  "filmTitle": "Stalker",
+  "filmTitleJa": "ストーカー",
+  "locations": [
+   {
+    "qid": "Q1770",
+    "nameEn": "Tallinn",
+    "nameJa": "タリン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "60773": {
+  "filmTitle": "Bay of Angels",
+  "filmTitleJa": "天使の入江",
+  "locations": [
+   {
+    "qid": "Q20970971",
+    "nameEn": null,
+    "nameJa": null
+   },
+   {
+    "qid": "Q1279896",
+    "nameEn": "Hôtel de Paris Monte-Carlo",
+    "nameJa": "ロテル・ドゥ・パリ"
+   },
+   {
+    "qid": "Q1026520",
+    "nameEn": "Juan-les-Pins",
+    "nameJa": "ジュアン・レ・パン"
+   },
+   {
+    "qid": "Q45240",
+    "nameEn": "Monte Carlo",
+    "nameJa": "モンテカルロ"
+   },
+   {
+    "qid": "Q1849491",
+    "nameEn": "Promenade des Anglais",
+    "nameJa": "プロムナード・デ・ザングレ"
+   },
+   {
+    "qid": "Q3501079",
+    "nameEn": "Studios de la Victorine",
+    "nameJa": "ステュディオス・ド・ラ・ヴィクトリーヌ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "239": {
+  "filmTitle": "Some Like It Hot",
+  "filmTitleJa": "お熱いのがお好き",
+  "locations": [
+   {
+    "qid": "Q16552",
+    "nameEn": "San Diego",
+    "nameJa": "サン・ディエゴ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "829": {
+  "filmTitle": "Chinatown",
+  "filmTitleJa": "チャイナタウン",
+  "locations": [
+   {
+    "qid": "Q4762767",
+    "nameEn": "Angelino Heights",
+    "nameJa": null
+   },
+   {
+    "qid": "Q117284042",
+    "nameEn": "Echo Park Lake",
+    "nameJa": null
+   },
+   {
+    "qid": "Q985346",
+    "nameEn": "Fillmore",
+    "nameJa": "フィルモア"
+   },
+   {
+    "qid": "Q368489",
+    "nameEn": "Los Angeles City Hall",
+    "nameJa": "ロサンゼルス市庁舎"
+   },
+   {
+    "qid": "Q184355",
+    "nameEn": "Mojave Desert",
+    "nameJa": "モハーヴェ砂漠"
+   },
+   {
+    "qid": "Q16668873",
+    "nameEn": "Paramount Pictures Studios",
+    "nameJa": "パラマウント・スタジオ"
+   },
+   {
+    "qid": "Q49544564",
+    "nameEn": "Point Fermin Park",
+    "nameJa": null
+   },
+   {
+    "qid": "Q180226",
+    "nameEn": "Rancho Palos Verdes",
+    "nameJa": "ランチョパロスベルデス"
+   },
+   {
+    "qid": "Q845229",
+    "nameEn": "Santa Catalina Island",
+    "nameJa": "サンタカタリナ島"
+   },
+   {
+    "qid": "Q7372382",
+    "nameEn": "Stone Canyon Reservoir",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "510": {
+  "filmTitle": "One Flew Over the Cuckoo's Nest",
+  "filmTitleJa": "カッコーの巣の上で",
+  "locations": [
+   {
+    "qid": "Q49376202",
+    "nameEn": "Depoe Bay",
+    "nameJa": null
+   },
+   {
+    "qid": "Q331104",
+    "nameEn": "Fayetteville",
+    "nameJa": "ファイエットヴィル"
+   },
+   {
+    "qid": "Q7101361",
+    "nameEn": "Oregon State Hospital",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1725": {
+  "filmTitle": "West Side Story",
+  "filmTitleJa": "ウエスト・サイド物語",
+  "locations": [
+   {
+    "qid": "Q655136",
+    "nameEn": "110th Street",
+    "nameJa": "110丁目"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "975": {
+  "filmTitle": "Paths of Glory",
+  "filmTitleJa": "突撃",
+  "locations": [
+   {
+    "qid": "Q680166",
+    "nameEn": "Schleißheim palace complex",
+    "nameJa": "シュライスハイム宮殿"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "762": {
+  "filmTitle": "Monty Python and the Holy Grail",
+  "filmTitleJa": "モンティ・パイソン・アンド・ホーリー・グレイル",
+  "locations": [
+   {
+    "qid": "Q1252715",
+    "nameEn": "Doune Castle",
+    "nameJa": "ダウン城"
+   },
+   {
+    "qid": "Q124407367",
+    "nameEn": "Tomnadashan Mine",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "348": {
+  "filmTitle": "Alien",
+  "filmTitleJa": "エイリアン",
+  "locations": [
+   {
+    "qid": "Q2924156",
+    "nameEn": "Bray Studios",
+    "nameJa": "ブレイ・スタジオ"
+   },
+   {
+    "qid": "Q2278256",
+    "nameEn": "Shepperton Studios",
+    "nameJa": "シェパートン・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "630": {
+  "filmTitle": "The Wizard of Oz",
+  "filmTitleJa": "オズの魔法使",
+  "locations": [
+   {
+    "qid": "Q2499130",
+    "nameEn": "Sony Pictures Studios",
+    "nameJa": "ソニー・ピクチャーズ・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "756": {
+  "filmTitle": "Fantasia",
+  "filmTitleJa": "ファンタジア",
+  "locations": [
+   {
+    "qid": "Q66783390",
+    "nameEn": "The Annette Funicello Stage",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "433": {
+  "filmTitle": "Mary Poppins",
+  "filmTitleJa": "メリー・ポピンズ",
+  "locations": [
+   {
+    "qid": "Q66783956",
+    "nameEn": "The Julie Andrews Stage",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "5967": {
+  "filmTitle": "The Umbrellas of Cherbourg",
+  "filmTitleJa": "シェルブールの雨傘",
+  "locations": [
+   {
+    "qid": "Q8326",
+    "nameEn": "passage Pommeraye",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "11314": {
+  "filmTitle": "Koyaanisqatsi",
+  "filmTitleJa": "コヤニスカッツィ",
+  "locations": [
+   {
+    "qid": "Q30",
+    "nameEn": "United States",
+    "nameJa": "アメリカ合衆国"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "279": {
+  "filmTitle": "Amadeus",
+  "filmTitleJa": "アマデウス",
+  "locations": [
+   {
+    "qid": "Q543225",
+    "nameEn": "Archbishop Palace",
+    "nameJa": null
+   },
+   {
+    "qid": "Q40",
+    "nameEn": "Austria",
+    "nameJa": "オーストリア"
+   },
+   {
+    "qid": "Q204871",
+    "nameEn": "Charles Bridge",
+    "nameJa": "カレル橋"
+   },
+   {
+    "qid": "Q521155",
+    "nameEn": "Estates Theatre",
+    "nameJa": "スタヴォフスケー劇場"
+   },
+   {
+    "qid": "Q11878512",
+    "nameEn": "Grand Prior's Palace",
+    "nameJa": null
+   },
+   {
+    "qid": "Q2982877",
+    "nameEn": "Invalidovna",
+    "nameJa": null
+   },
+   {
+    "qid": "Q200693",
+    "nameEn": "Kroměříž Castle",
+    "nameJa": "クロミェルジーシュ宮殿"
+   },
+   {
+    "qid": "Q39080410",
+    "nameEn": "Praha",
+    "nameJa": null
+   },
+   {
+    "qid": "Q3487981",
+    "nameEn": "St. Giles' Church",
+    "nameJa": null
+   },
+   {
+    "qid": "Q10719191",
+    "nameEn": "Valdštejnská zahrada",
+    "nameJa": null
+   },
+   {
+    "qid": "Q2164413",
+    "nameEn": "Veltrusy Mansion",
+    "nameJa": "ヴェルトゥルスィー館"
+   },
+   {
+    "qid": "Q1741",
+    "nameEn": "Vienna",
+    "nameJa": "ウィーン"
+   },
+   {
+    "qid": "Q569877",
+    "nameEn": "Wallenstein Palace",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "769": {
+  "filmTitle": "GoodFellas",
+  "filmTitleJa": "グッドフェローズ",
+  "locations": [
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   },
+   {
+    "qid": "Q18749113",
+    "nameEn": "Neir's Tavern",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "111": {
+  "filmTitle": "Scarface",
+  "filmTitleJa": "スカーフェイス",
+  "locations": [
+   {
+    "qid": "Q812",
+    "nameEn": "Florida",
+    "nameJa": "フロリダ州"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q8652",
+    "nameEn": "Miami",
+    "nameJa": "マイアミ"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q159288",
+    "nameEn": "Santa Barbara",
+    "nameJa": "サンタ・バーバラ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "620": {
+  "filmTitle": "Ghostbusters",
+  "filmTitleJa": "ゴーストバスターズ",
+  "locations": [
+   {
+    "qid": "Q4640603",
+    "nameEn": "55 Central Park West",
+    "nameJa": null
+   },
+   {
+    "qid": "Q5451467",
+    "nameEn": "Fire Station No. 23",
+    "nameJa": null
+   },
+   {
+    "qid": "Q21712009",
+    "nameEn": "Firehouse, Hook & Ladder Company 8",
+    "nameJa": null
+   },
+   {
+    "qid": "Q27676389",
+    "nameEn": "Los Angeles Central Library",
+    "nameJa": "リチャード・リオーダン中央図書館"
+   },
+   {
+    "qid": "Q6692918",
+    "nameEn": "Low Memorial Library",
+    "nameJa": "ロウ記念図書館"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q7013887",
+    "nameEn": "New York Public Library Main Branch",
+    "nameJa": "ニューヨーク公共図書館本館"
+   },
+   {
+    "qid": "Q4022491",
+    "nameEn": "Tavern on the Green",
+    "nameJa": "タヴァーン・オン・ザ・グリーン"
+   },
+   {
+    "qid": "Q3857987",
+    "nameEn": "The Biltmore Los Angeles",
+    "nameJa": "ビルトモア ロサンゼルス"
+   },
+   {
+    "qid": "Q18887912",
+    "nameEn": "Warner Brothers Burbank Studios",
+    "nameJa": "ワーナー ブラザーズ バーバンク スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "2291": {
+  "filmTitle": "Jacob's Ladder",
+  "filmTitleJa": "ジェイコブス・ラダー",
+  "locations": [
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "14002": {
+  "filmTitle": "Baraka",
+  "filmTitleJa": "Baraka",
+  "locations": [
+   {
+    "qid": "Q252",
+    "nameEn": "Indonesia",
+    "nameJa": "インドネシア"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q924",
+    "nameEn": "Tanzania",
+    "nameJa": "タンザニア"
+   },
+   {
+    "qid": "Q869",
+    "nameEn": "Thailand",
+    "nameJa": "タイ王国"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "14670": {
+  "filmTitle": "'Round Midnight",
+  "filmTitleJa": "ラウンド・ミッドナイト",
+  "locations": [
+   {
+    "qid": "Q456",
+    "nameEn": "Lyon",
+    "nameJa": "リヨン"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "7520": {
+  "filmTitle": "Cocktail",
+  "filmTitleJa": "カクテル",
+  "locations": [
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "402": {
+  "filmTitle": "Basic Instinct",
+  "filmTitleJa": "氷の微笑",
+  "locations": [
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "85": {
+  "filmTitle": "Raiders of the Lost Ark",
+  "filmTitleJa": "レイダース／失われたアーク《聖櫃》",
+  "locations": [
+   {
+    "qid": "Q2588377",
+    "nameEn": "Anahola",
+    "nameJa": null
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q22001022",
+    "nameEn": "Elstree Studios",
+    "nameJa": "エルスツリー・スタジオ"
+   },
+   {
+    "qid": "Q782",
+    "nameEn": "Hawaii",
+    "nameJa": "ハワイ州"
+   },
+   {
+    "qid": "Q3410",
+    "nameEn": "Hertfordshire",
+    "nameJa": "ハートフォードシャー"
+   },
+   {
+    "qid": "Q179570",
+    "nameEn": "Kairouan",
+    "nameJa": "ケルアン"
+   },
+   {
+    "qid": "Q82185",
+    "nameEn": "La Rochelle",
+    "nameJa": "ラ・ロシェル"
+   },
+   {
+    "qid": "Q495377",
+    "nameEn": "Richmond",
+    "nameJa": "リッチモンド"
+   },
+   {
+    "qid": "Q7374460",
+    "nameEn": "Royal Masonic School for Girls",
+    "nameJa": null
+   },
+   {
+    "qid": "Q984597",
+    "nameEn": "San Anselmo",
+    "nameJa": "サン・アンセルモ"
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   },
+   {
+    "qid": "Q1093944",
+    "nameEn": "San Francisco City Hall",
+    "nameJa": "サンフランシスコ市庁舎"
+   },
+   {
+    "qid": "Q504661",
+    "nameEn": "Tozeur",
+    "nameJa": "トズール"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "10658": {
+  "filmTitle": "Howard the Duck",
+  "filmTitleJa": "ハワード・ザ・ダック/暗黒魔王の陰謀",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "21484": {
+  "filmTitle": "Possession",
+  "filmTitleJa": "ポゼッション",
+  "locations": [
+   {
+    "qid": "Q64",
+    "nameEn": "Berlin",
+    "nameJa": "ベルリン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "601": {
+  "filmTitle": "E.T. the Extra-Terrestrial",
+  "filmTitleJa": "E.T.",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "105": {
+  "filmTitle": "Back to the Future",
+  "filmTitleJa": "バック・トゥ・ザ・フューチャー",
+  "locations": [
+   {
+    "qid": "Q5519656",
+    "nameEn": "Gamble House",
+    "nameJa": "ギャンブル・ハウス"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "562": {
+  "filmTitle": "Die Hard",
+  "filmTitleJa": "ダイ・ハード",
+  "locations": [
+   {
+    "qid": "Q1920322",
+    "nameEn": "Fox Plaza",
+    "nameJa": "フォックス・プラザ"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "165": {
+  "filmTitle": "Back to the Future Part II",
+  "filmTitleJa": "バック・トゥ・ザ・フューチャー PART2",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "218": {
+  "filmTitle": "The Terminator",
+  "filmTitleJa": "ターミネーター",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "78": {
+  "filmTitle": "Blade Runner",
+  "filmTitleJa": "ブレードランナー",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "377": {
+  "filmTitle": "A Nightmare on Elm Street",
+  "filmTitleJa": "エルム街の悪夢",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "13995": {
+  "filmTitle": "Captain America",
+  "filmTitleJa": "Captain America",
+  "locations": [
+   {
+    "qid": "Q224",
+    "nameEn": "Croatia",
+    "nameJa": "クロアチア"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "387": {
+  "filmTitle": "Das Boot",
+  "filmTitleJa": "U・ボート",
+  "locations": [
+   {
+    "qid": "Q97",
+    "nameEn": "Atlantic Ocean",
+    "nameJa": "大西洋"
+   },
+   {
+    "qid": "Q220090",
+    "nameEn": "Grünwald",
+    "nameJa": "グリュンヴァルト"
+   },
+   {
+    "qid": "Q263764",
+    "nameEn": "La Pallice",
+    "nameJa": "ラ・パリス"
+   },
+   {
+    "qid": "Q4127",
+    "nameEn": "Lake Constance",
+    "nameJa": "ボーデン湖"
+   },
+   {
+    "qid": "Q1693",
+    "nameEn": "North Sea",
+    "nameJa": "北海"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "280": {
+  "filmTitle": "Terminator 2: Judgment Day",
+  "filmTitleJa": "ターミネーター2",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q387047",
+    "nameEn": "Malibu",
+    "nameJa": "マリブ"
+   },
+   {
+    "qid": "Q1522",
+    "nameEn": "New Mexico",
+    "nameJa": "ニューメキシコ州"
+   },
+   {
+    "qid": "Q47164",
+    "nameEn": "Santa Monica",
+    "nameJa": "サンタモニカ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "694": {
+  "filmTitle": "The Shining",
+  "filmTitleJa": "シャイニング",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q1261",
+    "nameEn": "Colorado",
+    "nameJa": "コロラド州"
+   },
+   {
+    "qid": "Q3410",
+    "nameEn": "Hertfordshire",
+    "nameJa": "ハートフォードシャー"
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "10337": {
+  "filmTitle": "Bugsy",
+  "filmTitleJa": "バグジー",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "9426": {
+  "filmTitle": "The Fly",
+  "filmTitleJa": "ザ・フライ",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "837": {
+  "filmTitle": "Videodrome",
+  "filmTitleJa": "ヴィデオドローム",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "792": {
+  "filmTitle": "Platoon",
+  "filmTitleJa": "プラトーン",
+  "locations": [
+   {
+    "qid": "Q928",
+    "nameEn": "Philippines",
+    "nameJa": "フィリピン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "860": {
+  "filmTitle": "WarGames",
+  "filmTitleJa": "ウォー・ゲーム",
+  "locations": [
+   {
+    "qid": "Q1261",
+    "nameEn": "Colorado",
+    "nameJa": "コロラド州"
+   },
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "13554": {
+  "filmTitle": "Eight Men Out",
+  "filmTitleJa": "エイトメン・アウト",
+  "locations": [
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "11873": {
+  "filmTitle": "The Color of Money",
+  "filmTitleJa": "ハスラー2",
+  "locations": [
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   },
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "274": {
+  "filmTitle": "The Silence of the Lambs",
+  "filmTitleJa": "羊たちの沈黙",
+  "locations": [
+   {
+    "qid": "Q863476",
+    "nameEn": "Bimini",
+    "nameJa": "ビミニ"
+   },
+   {
+    "qid": "Q1043983",
+    "nameEn": "Carnegie Museum of Natural History",
+    "nameJa": "カーネギー自然史博物館"
+   },
+   {
+    "qid": "Q2822407",
+    "nameEn": "FBI Academy",
+    "nameJa": "FBIアカデミー"
+   },
+   {
+    "qid": "Q6505706",
+    "nameEn": "Layton",
+    "nameJa": null
+   },
+   {
+    "qid": "Q4731292",
+    "nameEn": "Old Allegheny County Jail",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1342",
+    "nameEn": "Pittsburgh",
+    "nameJa": "ピッツバーグ"
+   },
+   {
+    "qid": "Q1421504",
+    "nameEn": "Pittsburgh International Airport",
+    "nameJa": "ピッツバーグ国際空港"
+   },
+   {
+    "qid": "Q2748848",
+    "nameEn": "South Bimini Airport",
+    "nameJa": "サウス・ビミニ空港"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "5548": {
+  "filmTitle": "RoboCop",
+  "filmTitleJa": "ロボコップ",
+  "locations": [
+   {
+    "qid": "Q16557",
+    "nameEn": "Dallas",
+    "nameJa": "ダラス"
+   },
+   {
+    "qid": "Q12439",
+    "nameEn": "Detroit",
+    "nameJa": "デトロイト"
+   },
+   {
+    "qid": "Q1342",
+    "nameEn": "Pittsburgh",
+    "nameJa": "ピッツバーグ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "11216": {
+  "filmTitle": "Cinema Paradiso",
+  "filmTitleJa": "ニュー・シネマ・パラダイス",
+  "locations": [
+   {
+    "qid": "Q2656",
+    "nameEn": "Palermo",
+    "nameJa": "パレルモ"
+   },
+   {
+    "qid": "Q1460",
+    "nameEn": "Sicily",
+    "nameJa": "シチリア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1987": {
+  "filmTitle": "Benny's Video",
+  "filmTitleJa": "Benny's Video",
+  "locations": [
+   {
+    "qid": "Q1741",
+    "nameEn": "Vienna",
+    "nameJa": "ウィーン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1091": {
+  "filmTitle": "The Thing",
+  "filmTitleJa": "遊星からの物体X",
+  "locations": [
+   {
+    "qid": "Q1973",
+    "nameEn": "British Columbia",
+    "nameJa": "ブリティッシュコロンビア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "8867": {
+  "filmTitle": "The Punisher",
+  "filmTitleJa": "The Punisher",
+  "locations": [
+   {
+    "qid": "Q3130",
+    "nameEn": "Sydney",
+    "nameJa": "シドニー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "57663": {
+  "filmTitle": "God of Gamblers II",
+  "filmTitleJa": "賭俠",
+  "locations": [
+   {
+    "qid": "Q8646",
+    "nameEn": "Hong Kong",
+    "nameJa": "香港"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "45507": {
+  "filmTitle": "Casino Raiders",
+  "filmTitleJa": "至尊無上",
+  "locations": [
+   {
+    "qid": "Q8646",
+    "nameEn": "Hong Kong",
+    "nameJa": "香港"
+   },
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "793": {
+  "filmTitle": "Blue Velvet",
+  "filmTitleJa": "ブルーベルベット",
+  "locations": [
+   {
+    "qid": "Q659400",
+    "nameEn": "Wilmington",
+    "nameJa": "ウィルミントン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "679": {
+  "filmTitle": "Aliens",
+  "filmTitleJa": "エイリアン2",
+  "locations": [
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "600": {
+  "filmTitle": "Full Metal Jacket",
+  "filmTitleJa": "フルメタル・ジャケット",
+  "locations": [
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "24128": {
+  "filmTitle": "Stop Making Sense",
+  "filmTitleJa": "ストップ・メイキング・センス",
+  "locations": [
+   {
+    "qid": "Q1584748",
+    "nameEn": "Hollywood Pantages Theatre",
+    "nameJa": "RKOパンテージズ・シアター"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "12518": {
+  "filmTitle": "Honeymoon in Vegas",
+  "filmTitleJa": "ハネムーン・イン・ベガス",
+  "locations": [
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1891": {
+  "filmTitle": "The Empire Strikes Back",
+  "filmTitleJa": "スター・ウォーズ エピソード５／帝国の逆襲",
+  "locations": [
+   {
+    "qid": "Q2381588",
+    "nameEn": "Finse",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "857": {
+  "filmTitle": "Saving Private Ryan",
+  "filmTitleJa": "プライベート・ライアン",
+  "locations": [
+   {
+    "qid": "Q3249",
+    "nameEn": "Calvados",
+    "nameJa": "カルヴァドス県"
+   },
+   {
+    "qid": "Q184599",
+    "nameEn": "County Wexford",
+    "nameJa": "ウェックスフォード県"
+   },
+   {
+    "qid": "Q3007699",
+    "nameEn": "Curracloe",
+    "nameJa": null
+   },
+   {
+    "qid": "Q19788",
+    "nameEn": "Hatfield",
+    "nameJa": "ハットフィールド (ハートフォードシャー)"
+   },
+   {
+    "qid": "Q2134416",
+    "nameEn": "Normandy American Cemetery",
+    "nameJa": "ノルマンディー米軍英霊墓地"
+   },
+   {
+    "qid": "Q27",
+    "nameEn": "Republic of Ireland",
+    "nameJa": "アイルランド"
+   },
+   {
+    "qid": "Q2094727",
+    "nameEn": "Thame",
+    "nameJa": "テーム"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "36657": {
+  "filmTitle": "X-Men",
+  "filmTitleJa": "X-MEN",
+  "locations": [
+   {
+    "qid": "Q1046446",
+    "nameEn": "Casa Loma",
+    "nameJa": "カサロマ"
+   },
+   {
+    "qid": "Q133116",
+    "nameEn": "Hamilton",
+    "nameJa": "ハミルトン"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q1904",
+    "nameEn": "Ontario",
+    "nameJa": "オンタリオ州"
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "629": {
+  "filmTitle": "The Usual Suspects",
+  "filmTitleJa": "ユージュアル・サスペクツ",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q387047",
+    "nameEn": "Malibu",
+    "nameJa": "マリブ"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "10660": {
+  "filmTitle": "It Could Happen to You",
+  "filmTitleJa": "あなたに降る夢",
+  "locations": [
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "101": {
+  "filmTitle": "Léon: The Professional",
+  "filmTitleJa": "レオン",
+  "locations": [
+   {
+    "qid": "Q1069129",
+    "nameEn": "Chelsea",
+    "nameJa": "チェルシー"
+   },
+   {
+    "qid": "Q866332",
+    "nameEn": "Chinatown",
+    "nameJa": "チャイナタウン"
+   },
+   {
+    "qid": "Q1069687",
+    "nameEn": "East Harlem",
+    "nameJa": "スパニッシュ・ハーレム"
+   },
+   {
+    "qid": "Q138578",
+    "nameEn": "Hoboken",
+    "nameJa": "ホーボーケン"
+   },
+   {
+    "qid": "Q240711",
+    "nameEn": "Hotel Chelsea",
+    "nameJa": "チェルシーホテル"
+   },
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q455587",
+    "nameEn": "Upper East Side",
+    "nameJa": "アッパー・イースト・サイド"
+   },
+   {
+    "qid": "Q11690",
+    "nameEn": "Wall Street",
+    "nameJa": "ウォール街"
+   },
+   {
+    "qid": "Q950205",
+    "nameEn": "West New York",
+    "nameJa": "ウェスト・ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "10220": {
+  "filmTitle": "Rounders",
+  "filmTitleJa": "ラウンダーズ",
+  "locations": [
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "603": {
+  "filmTitle": "The Matrix",
+  "filmTitleJa": "マトリックス",
+  "locations": [
+   {
+    "qid": "Q408",
+    "nameEn": "Australia",
+    "nameJa": "オーストラリア"
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   },
+   {
+    "qid": "Q3130",
+    "nameEn": "Sydney",
+    "nameJa": "シドニー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "2322": {
+  "filmTitle": "Sneakers",
+  "filmTitleJa": "スニーカーズ",
+  "locations": [
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "680": {
+  "filmTitle": "Pulp Fiction",
+  "filmTitleJa": "パルプ・フィクション",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q1509",
+    "nameEn": "Tennessee",
+    "nameJa": "テネシー州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "77": {
+  "filmTitle": "Memento",
+  "filmTitleJa": "メメント",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "115": {
+  "filmTitle": "The Big Lebowski",
+  "filmTitleJa": "ビッグ・リボウスキ",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q387047",
+    "nameEn": "Malibu",
+    "nameJa": "マリブ"
+   },
+   {
+    "qid": "Q47164",
+    "nameEn": "Santa Monica",
+    "nameJa": "サンタモニカ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "22059": {
+  "filmTitle": "The Fantastic Four",
+  "filmTitleJa": "The Fantastic Four",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "194": {
+  "filmTitle": "Amélie",
+  "filmTitleJa": "アメリ",
+  "locations": [
+   {
+    "qid": "Q365",
+    "nameEn": "Cologne",
+    "nameJa": "ケルン"
+   },
+   {
+    "qid": "Q2683164",
+    "nameEn": "Gare d'Ermont - Eaubonne",
+    "nameJa": null
+   },
+   {
+    "qid": "Q186115",
+    "nameEn": "Montmartre",
+    "nameJa": "モンマルトル"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q25393560",
+    "nameEn": "Porte des Lilas - Cinéma",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "949": {
+  "filmTitle": "Heat",
+  "filmTitleJa": "ヒート",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   },
+   {
+    "qid": "Q387047",
+    "nameEn": "Malibu",
+    "nameJa": "マリブ"
+   },
+   {
+    "qid": "Q47164",
+    "nameEn": "Santa Monica",
+    "nameJa": "サンタモニカ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "13": {
+  "filmTitle": "Forrest Gump",
+  "filmTitleJa": "フォレスト・ガンプ／一期一会",
+  "locations": [
+   {
+    "qid": "Q456685",
+    "nameEn": "Ambassador Hotel",
+    "nameJa": "アンバサダーホテル"
+   },
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q135668761",
+    "nameEn": "Bovard Administration Building",
+    "nameJa": null
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q34924754",
+    "nameEn": "Chippewa Square",
+    "nameJa": null
+   },
+   {
+    "qid": "Q724",
+    "nameEn": "Maine",
+    "nameJa": "メイン州"
+   },
+   {
+    "qid": "Q135669283",
+    "nameEn": "Marks Tower",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1454",
+    "nameEn": "North Carolina",
+    "nameJa": "ノースカロライナ州"
+   },
+   {
+    "qid": "Q16668873",
+    "nameEn": "Paramount Pictures Studios",
+    "nameJa": "パラマウント・スタジオ"
+   },
+   {
+    "qid": "Q47164",
+    "nameEn": "Santa Monica",
+    "nameJa": "サンタモニカ"
+   },
+   {
+    "qid": "Q1456",
+    "nameEn": "South Carolina",
+    "nameJa": "サウスカロライナ州"
+   },
+   {
+    "qid": "Q829",
+    "nameEn": "Utah",
+    "nameJa": "ユタ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "807": {
+  "filmTitle": "Se7en",
+  "filmTitleJa": "セブン",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "497": {
+  "filmTitle": "The Green Mile",
+  "filmTitleJa": "グリーンマイル",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q1454",
+    "nameEn": "North Carolina",
+    "nameJa": "ノースカロライナ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "9359": {
+  "filmTitle": "Maverick",
+  "filmTitleJa": "マーヴェリック",
+  "locations": [
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q829",
+    "nameEn": "Utah",
+    "nameJa": "ユタ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "36647": {
+  "filmTitle": "Blade",
+  "filmTitleJa": "ブレイド",
+  "locations": [
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   },
+   {
+    "qid": "Q649",
+    "nameEn": "Moscow",
+    "nameJa": "モスクワ"
+   },
+   {
+    "qid": "Q159",
+    "nameEn": "Russia",
+    "nameJa": "ロシア"
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "489": {
+  "filmTitle": "Good Will Hunting",
+  "filmTitleJa": "グッド・ウィル・ハンティング／旅立ち",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "431": {
+  "filmTitle": "Cube",
+  "filmTitleJa": "CUBE",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "14291": {
+  "filmTitle": "Searching for Bobby Fischer",
+  "filmTitleJa": "ボビー・フィッシャーを探して",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1946": {
+  "filmTitle": "eXistenZ",
+  "filmTitleJa": "イグジステンズ",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "98": {
+  "filmTitle": "Gladiator",
+  "filmTitleJa": "グラディエーター",
+  "locations": [
+   {
+    "qid": "Q233",
+    "nameEn": "Malta",
+    "nameJa": "マルタ"
+   },
+   {
+    "qid": "Q1028",
+    "nameEn": "Morocco",
+    "nameJa": "モロッコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "63": {
+  "filmTitle": "Twelve Monkeys",
+  "filmTitleJa": "12モンキーズ",
+  "locations": [
+   {
+    "qid": "Q5092",
+    "nameEn": "Baltimore",
+    "nameJa": "ボルティモア"
+   },
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   },
+   {
+    "qid": "Q2296362",
+    "nameEn": "Musée Gustave Moreau",
+    "nameJa": "ギュスターヴ・モロー美術館"
+   },
+   {
+    "qid": "Q1345",
+    "nameEn": "Philadelphia",
+    "nameJa": "フィラデルフィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "8741": {
+  "filmTitle": "The Thin Red Line",
+  "filmTitleJa": "シン・レッド・ライン",
+  "locations": [
+   {
+    "qid": "Q408",
+    "nameEn": "Australia",
+    "nameJa": "オーストラリア"
+   },
+   {
+    "qid": "Q1900399",
+    "nameEn": "Bramston Beach",
+    "nameJa": null
+   },
+   {
+    "qid": "Q5209517",
+    "nameEn": "Daintree Rainforest",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "329": {
+  "filmTitle": "Jurassic Park",
+  "filmTitleJa": "ジュラシック・パーク",
+  "locations": [
+   {
+    "qid": "Q782",
+    "nameEn": "Hawaii",
+    "nameJa": "ハワイ州"
+   },
+   {
+    "qid": "Q201026",
+    "nameEn": "Kauaʻi",
+    "nameJa": "カウアイ島"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "14275": {
+  "filmTitle": "Hoop Dreams",
+  "filmTitleJa": "フープ・ドリームス",
+  "locations": [
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "745": {
+  "filmTitle": "The Sixth Sense",
+  "filmTitleJa": "シックス・センス",
+  "locations": [
+   {
+    "qid": "Q1345",
+    "nameEn": "Philadelphia",
+    "nameJa": "フィラデルフィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "453": {
+  "filmTitle": "A Beautiful Mind",
+  "filmTitleJa": "ビューティフル・マインド",
+  "locations": [
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q21578",
+    "nameEn": "Princeton University",
+    "nameJa": "プリンストン大学"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "492": {
+  "filmTitle": "Being John Malkovich",
+  "filmTitleJa": "マルコヴィッチの穴",
+  "locations": [
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   },
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "10683": {
+  "filmTitle": "Happiness",
+  "filmTitleJa": "ハピネス",
+  "locations": [
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "33": {
+  "filmTitle": "Unforgiven",
+  "filmTitleJa": "許されざる者",
+  "locations": [
+   {
+    "qid": "Q1951",
+    "nameEn": "Alberta",
+    "nameJa": "アルバータ州"
+   },
+   {
+    "qid": "Q1055838",
+    "nameEn": "Brooks",
+    "nameJa": "ブルックス"
+   },
+   {
+    "qid": "Q1012991",
+    "nameEn": "Drumheller",
+    "nameJa": "ドラムヘラー"
+   },
+   {
+    "qid": "Q1743705",
+    "nameEn": "High River",
+    "nameJa": "ハイリバー"
+   },
+   {
+    "qid": "Q6674405",
+    "nameEn": "Longview",
+    "nameJa": "ロングビュー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "2666": {
+  "filmTitle": "Dark City",
+  "filmTitleJa": "ダークシティ",
+  "locations": [
+   {
+    "qid": "Q3130",
+    "nameEn": "Sydney",
+    "nameJa": "シドニー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "10162": {
+  "filmTitle": "Waking Ned",
+  "filmTitleJa": "ウェイクアップ！ ネッド",
+  "locations": [
+   {
+    "qid": "Q3750807",
+    "nameEn": "Cregneash",
+    "nameJa": null
+   },
+   {
+    "qid": "Q9676",
+    "nameEn": "Isle of Man",
+    "nameJa": "マン島"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "843": {
+  "filmTitle": "In the Mood for Love",
+  "filmTitleJa": "花様年華",
+  "locations": [
+   {
+    "qid": "Q14773",
+    "nameEn": "Macau",
+    "nameJa": "マカオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "524": {
+  "filmTitle": "Casino",
+  "filmTitleJa": "カジノ",
+  "locations": [
+   {
+    "qid": "Q1535845",
+    "nameEn": "Riviera Hotel and Casino",
+    "nameJa": "リヴィエラ"
+   },
+   {
+    "qid": "Q16552",
+    "nameEn": "San Diego",
+    "nameJa": "サン・ディエゴ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "782": {
+  "filmTitle": "Gattaca",
+  "filmTitleJa": "ガタカ",
+  "locations": [
+   {
+    "qid": "Q16552",
+    "nameEn": "San Diego",
+    "nameJa": "サン・ディエゴ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "2118": {
+  "filmTitle": "L.A. Confidential",
+  "filmTitleJa": "L.A.コンフィデンシャル",
+  "locations": [
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1090": {
+  "filmTitle": "The Thirteenth Floor",
+  "filmTitleJa": "13F",
+  "locations": [
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "424": {
+  "filmTitle": "Schindler's List",
+  "filmTitleJa": "シンドラーのリスト",
+  "locations": [
+   {
+    "qid": "Q31487",
+    "nameEn": "Kraków",
+    "nameJa": "クラクフ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "36095": {
+  "filmTitle": "Cure",
+  "filmTitleJa": "CURE",
+  "locations": [
+   {
+    "qid": "Q1075869",
+    "nameEn": "Chūō-ku",
+    "nameJa": "中央区"
+   },
+   {
+    "qid": "Q164234",
+    "nameEn": "Kawasaki",
+    "nameJa": "川崎市"
+   },
+   {
+    "qid": "Q130380748",
+    "nameEn": "Maejuku-cho",
+    "nameJa": "前宿町"
+   },
+   {
+    "qid": "Q1203251",
+    "nameEn": "Oamishirasato",
+    "nameJa": "大網白里市"
+   },
+   {
+    "qid": "Q1048979",
+    "nameEn": "Tsukishima",
+    "nameJa": "月島"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "278": {
+  "filmTitle": "The Shawshank Redemption",
+  "filmTitleJa": "ショーシャンクの空に",
+  "locations": [
+   {
+    "qid": "Q725573",
+    "nameEn": "Ashland",
+    "nameJa": "アシュランド"
+   },
+   {
+    "qid": "Q2551684",
+    "nameEn": "Lucas",
+    "nameJa": "ルーカス"
+   },
+   {
+    "qid": "Q983698",
+    "nameEn": "Mansfield",
+    "nameJa": "マンスフィールド"
+   },
+   {
+    "qid": "Q642481",
+    "nameEn": "Saint Croix",
+    "nameJa": "セント・クロイ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "137": {
+  "filmTitle": "Groundhog Day",
+  "filmTitleJa": "恋はデジャ・ブ",
+  "locations": [
+   {
+    "qid": "Q991162",
+    "nameEn": "Woodstock",
+    "nameJa": "ウッドストック"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "309": {
+  "filmTitle": "The Celebration",
+  "filmTitleJa": "セレブレーション",
+  "locations": [
+   {
+    "qid": "Q12069224",
+    "nameEn": "Skjoldenæsholm Castle",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "153": {
+  "filmTitle": "Lost in Translation",
+  "filmTitleJa": "ロスト・イン・トランスレーション",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q34600",
+    "nameEn": "Kyoto",
+    "nameJa": "京都市"
+   },
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1433": {
+  "filmTitle": "The Devil's Backbone",
+  "filmTitleJa": "デビルズ・バックボーン",
+  "locations": [
+   {
+    "qid": "Q2807",
+    "nameEn": "Madrid",
+    "nameJa": "マドリード"
+   },
+   {
+    "qid": "Q29",
+    "nameEn": "Spain",
+    "nameJa": "スペイン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "2501": {
+  "filmTitle": "The Bourne Identity",
+  "filmTitleJa": "ボーン・アイデンティティー",
+  "locations": [
+   {
+    "qid": "Q213",
+    "nameEn": "Czech Republic",
+    "nameJa": "チェコ共和国"
+   },
+   {
+    "qid": "Q41",
+    "nameEn": "Greece",
+    "nameJa": "ギリシャ"
+   },
+   {
+    "qid": "Q13318",
+    "nameEn": "Imperia",
+    "nameJa": "インペリア"
+   },
+   {
+    "qid": "Q190210",
+    "nameEn": "Mykonos",
+    "nameJa": "ミコノス島"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q1085",
+    "nameEn": "Prague",
+    "nameJa": "プラハ"
+   },
+   {
+    "qid": "Q220",
+    "nameEn": "Rome",
+    "nameJa": "ローマ"
+   },
+   {
+    "qid": "Q39",
+    "nameEn": "Switzerland",
+    "nameJa": "スイス"
+   },
+   {
+    "qid": "Q3496877",
+    "nameEn": "Voie Georges-Pompidou",
+    "nameJa": "ジョルジュ・ポンピドゥー高速道路"
+   },
+   {
+    "qid": "Q72",
+    "nameEn": "Zurich",
+    "nameJa": "チューリッヒ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "36586": {
+  "filmTitle": "Blade II",
+  "filmTitleJa": "ブレイド2",
+  "locations": [
+   {
+    "qid": "Q213",
+    "nameEn": "Czech Republic",
+    "nameJa": "チェコ共和国"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q1085",
+    "nameEn": "Prague",
+    "nameJa": "プラハ"
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "558": {
+  "filmTitle": "Spider-Man 2",
+  "filmTitleJa": "スパイダーマン2",
+  "locations": [
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "38": {
+  "filmTitle": "Eternal Sunshine of the Spotless Mind",
+  "filmTitleJa": "エターナル・サンシャイン",
+  "locations": [
+   {
+    "qid": "Q18438",
+    "nameEn": "Long Island",
+    "nameJa": "ロング・アイランド"
+   },
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "36658": {
+  "filmTitle": "X2",
+  "filmTitleJa": "X-MEN2",
+  "locations": [
+   {
+    "qid": "Q1951",
+    "nameEn": "Alberta",
+    "nameJa": "アルバータ州"
+   },
+   {
+    "qid": "Q1046446",
+    "nameEn": "Casa Loma",
+    "nameJa": "カサロマ"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "9738": {
+  "filmTitle": "Fantastic Four",
+  "filmTitleJa": "ファンタスティック・フォー ［超能力ユニット］",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "557": {
+  "filmTitle": "Spider-Man",
+  "filmTitleJa": "スパイダーマン",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "12722": {
+  "filmTitle": "War Photographer",
+  "filmTitleJa": "War Photographer",
+  "locations": [
+   {
+    "qid": "Q252",
+    "nameEn": "Indonesia",
+    "nameJa": "インドネシア"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "9910": {
+  "filmTitle": "Two for the Money",
+  "filmTitleJa": "Two for the Money",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "180": {
+  "filmTitle": "Minority Report",
+  "filmTitleJa": "マイノリティ・リポート",
+  "locations": [
+   {
+    "qid": "Q812",
+    "nameEn": "Florida",
+    "nameJa": "フロリダ州"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "9480": {
+  "filmTitle": "Daredevil",
+  "filmTitleJa": "デアデビル",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "747": {
+  "filmTitle": "Shaun of the Dead",
+  "filmTitleJa": "ショーン・オブ・ザ・デッド",
+  "locations": [
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "445": {
+  "filmTitle": "Caché",
+  "filmTitleJa": "隠された記憶",
+  "locations": [
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "163": {
+  "filmTitle": "Ocean's Twelve",
+  "filmTitleJa": "オーシャンズ12",
+  "locations": [
+   {
+    "qid": "Q727",
+    "nameEn": "Amsterdam",
+    "nameJa": "アムステルダム"
+   },
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   },
+   {
+    "qid": "Q812",
+    "nameEn": "Florida",
+    "nameJa": "フロリダ州"
+   },
+   {
+    "qid": "Q15523",
+    "nameEn": "Lake Como",
+    "nameJa": "コモ湖"
+   },
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   },
+   {
+    "qid": "Q42942",
+    "nameEn": "Lierna",
+    "nameJa": "リエルナ"
+   },
+   {
+    "qid": "Q235",
+    "nameEn": "Monaco",
+    "nameJa": "モナコ"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q220",
+    "nameEn": "Rome",
+    "nameJa": "ローマ"
+   },
+   {
+    "qid": "Q1460",
+    "nameEn": "Sicily",
+    "nameJa": "シチリア州"
+   },
+   {
+    "qid": "Q891095",
+    "nameEn": "Villa Erba",
+    "nameJa": "ヴィラエルバ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "4464": {
+  "filmTitle": "Seabiscuit",
+  "filmTitleJa": "シービスケット",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "161": {
+  "filmTitle": "Ocean's Eleven",
+  "filmTitleJa": "オーシャンズ11",
+  "locations": [
+   {
+    "qid": "Q244095",
+    "nameEn": "Bellagio",
+    "nameJa": "ベッラージョ"
+   },
+   {
+    "qid": "Q25007",
+    "nameEn": "Bellagio Hotel & Casino",
+    "nameJa": "ベラージオ"
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   },
+   {
+    "qid": "Q15523",
+    "nameEn": "Lake Como",
+    "nameJa": "コモ湖"
+   },
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   },
+   {
+    "qid": "Q42942",
+    "nameEn": "Lierna",
+    "nameJa": "リエルナ"
+   },
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q47164",
+    "nameEn": "Santa Monica",
+    "nameJa": "サンタモニカ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "9675": {
+  "filmTitle": "Sideways",
+  "filmTitleJa": "サイドウェイ",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q16552",
+    "nameEn": "San Diego",
+    "nameJa": "サン・ディエゴ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1574": {
+  "filmTitle": "Chicago",
+  "filmTitleJa": "シカゴ",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   },
+   {
+    "qid": "Q180865",
+    "nameEn": "University of Toronto",
+    "nameJa": "トロント大学"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "15394": {
+  "filmTitle": "Owning Mahowny",
+  "filmTitleJa": "Owning Mahowny",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "8346": {
+  "filmTitle": "My Big Fat Greek Wedding",
+  "filmTitleJa": "マイ・ビッグ・ファット・ウェディング",
+  "locations": [
+   {
+    "qid": "Q738848",
+    "nameEn": "Cabbagetown",
+    "nameJa": null
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "6016": {
+  "filmTitle": "The Good Thief",
+  "filmTitleJa": "The Good Thief",
+  "locations": [
+   {
+    "qid": "Q235",
+    "nameEn": "Monaco",
+    "nameJa": "モナコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "670": {
+  "filmTitle": "Oldboy",
+  "filmTitleJa": "オールド・ボーイ",
+  "locations": [
+   {
+    "qid": "Q664",
+    "nameEn": "New Zealand",
+    "nameJa": "ニュージーランド"
+   },
+   {
+    "qid": "Q8684",
+    "nameEn": "Seoul",
+    "nameJa": "ソウル特別市"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "7220": {
+  "filmTitle": "The Punisher",
+  "filmTitleJa": "パニッシャー",
+  "locations": [
+   {
+    "qid": "Q812",
+    "nameEn": "Florida",
+    "nameJa": "フロリダ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "4552": {
+  "filmTitle": "A Tale of Two Sisters",
+  "filmTitleJa": "箪笥＜たんす＞",
+  "locations": [
+   {
+    "qid": "Q884",
+    "nameEn": "South Korea",
+    "nameJa": "大韓民国"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "11423": {
+  "filmTitle": "Memories of Murder",
+  "filmTitleJa": "殺人の追憶",
+  "locations": [
+   {
+    "qid": "Q884",
+    "nameEn": "South Korea",
+    "nameJa": "大韓民国"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "855": {
+  "filmTitle": "Black Hawk Down",
+  "filmTitleJa": "ブラックホーク・ダウン",
+  "locations": [
+   {
+    "qid": "Q1028",
+    "nameEn": "Morocco",
+    "nameJa": "モロッコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1791": {
+  "filmTitle": "The Piano Teacher",
+  "filmTitleJa": "ピアニスト",
+  "locations": [
+   {
+    "qid": "Q1741",
+    "nameEn": "Vienna",
+    "nameJa": "ウィーン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "824": {
+  "filmTitle": "Moulin Rouge!",
+  "filmTitleJa": "ムーラン・ルージュ",
+  "locations": [
+   {
+    "qid": "Q2807",
+    "nameEn": "Madrid",
+    "nameJa": "マドリード"
+   },
+   {
+    "qid": "Q3130",
+    "nameEn": "Sydney",
+    "nameJa": "シドニー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1933": {
+  "filmTitle": "The Others",
+  "filmTitleJa": "アザーズ",
+  "locations": [
+   {
+    "qid": "Q2807",
+    "nameEn": "Madrid",
+    "nameJa": "マドリード"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "10856": {
+  "filmTitle": "Intacto",
+  "filmTitleJa": "Intacto",
+  "locations": [
+   {
+    "qid": "Q5813",
+    "nameEn": "Canary Islands",
+    "nameJa": "カナリア諸島"
+   },
+   {
+    "qid": "Q2807",
+    "nameEn": "Madrid",
+    "nameJa": "マドリード"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "598": {
+  "filmTitle": "City of God",
+  "filmTitleJa": "シティ・オブ・ゴッド",
+  "locations": [
+   {
+    "qid": "Q8678",
+    "nameEn": "Rio de Janeiro",
+    "nameJa": "リオデジャネイロ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "141": {
+  "filmTitle": "Donnie Darko",
+  "filmTitleJa": "ドニー・ダーコ",
+  "locations": [
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   },
+   {
+    "qid": "Q47164",
+    "nameEn": "Santa Monica",
+    "nameJa": "サンタモニカ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "14293": {
+  "filmTitle": "Poolhall Junkies",
+  "filmTitleJa": "Poolhall Junkies",
+  "locations": [
+   {
+    "qid": "Q23337",
+    "nameEn": "Salt Lake City",
+    "nameJa": "ソルトレイクシティ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "36648": {
+  "filmTitle": "Blade: Trinity",
+  "filmTitleJa": "ブレイド3",
+  "locations": [
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "9947": {
+  "filmTitle": "Elektra",
+  "filmTitleJa": "エレクトラ",
+  "locations": [
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "14337": {
+  "filmTitle": "Primer",
+  "filmTitleJa": "プライマー",
+  "locations": [
+   {
+    "qid": "Q353089",
+    "nameEn": "Addison",
+    "nameJa": "アディソン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "27205": {
+  "filmTitle": "Inception",
+  "filmTitleJa": "インセプション",
+  "locations": [
+   {
+    "qid": "Q1951",
+    "nameEn": "Alberta",
+    "nameJa": "アルバータ州"
+   },
+   {
+    "qid": "Q36312",
+    "nameEn": "Calgary",
+    "nameJa": "カルガリー"
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q5153249",
+    "nameEn": "Commodore Schuyler F. Heim Bridge",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1231271",
+    "nameEn": "Farnborough Airport",
+    "nameJa": "ファーンボロ飛行場"
+   },
+   {
+    "qid": "Q5472723",
+    "nameEn": "Fortress Mountain Resort",
+    "nameJa": null
+   },
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q387047",
+    "nameEn": "Malibu",
+    "nameJa": "マリブ"
+   },
+   {
+    "qid": "Q1028",
+    "nameEn": "Morocco",
+    "nameJa": "モロッコ"
+   },
+   {
+    "qid": "Q1632912",
+    "nameEn": "Palais Galliera",
+    "nameJa": "ガリエラ美術館"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q7275217",
+    "nameEn": "RAF Cardington",
+    "nameJa": "ロイヤル・エアシップ・ワークス"
+   },
+   {
+    "qid": "Q126148",
+    "nameEn": "Tangier",
+    "nameJa": "タンジェ"
+   },
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   },
+   {
+    "qid": "Q193196",
+    "nameEn": "University College London",
+    "nameJa": "ユニヴァーシティ・カレッジ・ロンドン"
+   },
+   {
+    "qid": "Q290355",
+    "nameEn": "pont de Bir-Hakeim",
+    "nameJa": "ビル・アケム橋"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "31011": {
+  "filmTitle": "Mr. Nobody",
+  "filmTitleJa": "ミスター・ノーバディ",
+  "locations": [
+   {
+    "qid": "Q64",
+    "nameEn": "Berlin",
+    "nameJa": "ベルリン"
+   },
+   {
+    "qid": "Q2079",
+    "nameEn": "Leipzig",
+    "nameJa": "ライプツィヒ"
+   },
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   },
+   {
+    "qid": "Q1930",
+    "nameEn": "Ottawa",
+    "nameJa": "オタワ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "13056": {
+  "filmTitle": "Punisher: War Zone",
+  "filmTitleJa": "パニッシャー：ウォー・ゾーン",
+  "locations": [
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "46738": {
+  "filmTitle": "Incendies",
+  "filmTitleJa": "灼熱の魂",
+  "locations": [
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "2080": {
+  "filmTitle": "X-Men Origins: Wolverine",
+  "filmTitleJa": "ウルヴァリン：X-MEN ZERO",
+  "locations": [
+   {
+    "qid": "Q408",
+    "nameEn": "Australia",
+    "nameJa": "オーストラリア"
+   },
+   {
+    "qid": "Q34404",
+    "nameEn": "New Orleans",
+    "nameJa": "ニューオーリンズ"
+   },
+   {
+    "qid": "Q664",
+    "nameEn": "New Zealand",
+    "nameJa": "ニュージーランド"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "26466": {
+  "filmTitle": "Triangle",
+  "filmTitleJa": "トライアングル",
+  "locations": [
+   {
+    "qid": "Q408",
+    "nameEn": "Australia",
+    "nameJa": "オーストラリア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "533": {
+  "filmTitle": "Wallace & Gromit: The Curse of the Were-Rabbit",
+  "filmTitleJa": "ウォレスとグルミット 野菜畑で大ピンチ！",
+  "locations": [
+   {
+    "qid": "Q21",
+    "nameEn": "England",
+    "nameJa": "イングランド"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "38810": {
+  "filmTitle": "Dogtooth",
+  "filmTitleJa": "籠の中の乙女",
+  "locations": [
+   {
+    "qid": "Q41",
+    "nameEn": "Greece",
+    "nameJa": "ギリシャ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1730": {
+  "filmTitle": "Inland Empire",
+  "filmTitleJa": "インランド・エンパイア",
+  "locations": [
+   {
+    "qid": "Q387047",
+    "nameEn": "Malibu",
+    "nameJa": "マリブ"
+   },
+   {
+    "qid": "Q580",
+    "nameEn": "Łódź",
+    "nameJa": "ウッチ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "36557": {
+  "filmTitle": "Casino Royale",
+  "filmTitleJa": "007／カジノ・ロワイヤル",
+  "locations": [
+   {
+    "qid": "Q85825090",
+    "nameEn": "Army Museum Žižkov",
+    "nameJa": null
+   },
+   {
+    "qid": "Q790756",
+    "nameEn": "Barrandov Studios",
+    "nameJa": "バランドフ撮影所"
+   },
+   {
+    "qid": "Q38037021",
+    "nameEn": "Building of Ministry of Transport of the Czech Republic",
+    "nameJa": null
+   },
+   {
+    "qid": "Q213",
+    "nameEn": "Czech Republic",
+    "nameJa": "チェコ共和国"
+   },
+   {
+    "qid": "Q11774269",
+    "nameEn": "Danube House",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1091149",
+    "nameEn": "Grandhotel Pupp",
+    "nameJa": null
+   },
+   {
+    "qid": "Q14565147",
+    "nameEn": "Imperial Spa",
+    "nameJa": null
+   },
+   {
+    "qid": "Q384544",
+    "nameEn": "Karlovy Vary",
+    "nameJa": "カルロヴィ・ヴァリ"
+   },
+   {
+    "qid": "Q15523",
+    "nameEn": "Lake Como",
+    "nameJa": "コモ湖"
+   },
+   {
+    "qid": "Q30026567",
+    "nameEn": "Lenno",
+    "nameJa": null
+   },
+   {
+    "qid": "Q42942",
+    "nameEn": "Lierna",
+    "nameJa": "リエルナ"
+   },
+   {
+    "qid": "Q936145",
+    "nameEn": "Loket",
+    "nameJa": null
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q1054203",
+    "nameEn": "Mill Colonnade",
+    "nameJa": null
+   },
+   {
+    "qid": "Q47668",
+    "nameEn": "Musso",
+    "nameJa": "ムッソ"
+   },
+   {
+    "qid": "Q3333173",
+    "nameEn": "National Monument in Vitkov",
+    "nameJa": null
+   },
+   {
+    "qid": "Q43466536",
+    "nameEn": "Palackého",
+    "nameJa": null
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   },
+   {
+    "qid": "Q1756940",
+    "nameEn": "Planá",
+    "nameJa": "プラナー (チェコ)"
+   },
+   {
+    "qid": "Q1085",
+    "nameEn": "Prague",
+    "nameJa": "プラハ"
+   },
+   {
+    "qid": "Q47650",
+    "nameEn": "San Siro",
+    "nameJa": "サン・シーロ"
+   },
+   {
+    "qid": "Q12056498",
+    "nameEn": "Strahov Library",
+    "nameJa": null
+   },
+   {
+    "qid": "Q778",
+    "nameEn": "The Bahamas",
+    "nameJa": "バハマ"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   },
+   {
+    "qid": "Q1759446",
+    "nameEn": "Villa Balbianello",
+    "nameJa": "ヴィラ・デル・バルビアネッロ"
+   },
+   {
+    "qid": "Q29997039",
+    "nameEn": "Villa La Gaeta",
+    "nameJa": null
+   },
+   {
+    "qid": "Q99172",
+    "nameEn": "Václav Havel Airport Prague",
+    "nameJa": "ヴァーツラフ・ハヴェル・プラハ国際空港"
+   },
+   {
+    "qid": "Q847613",
+    "nameEn": "Wenceslas Square",
+    "nameJa": "ヴァーツラフ広場"
+   },
+   {
+    "qid": "Q43755714",
+    "nameEn": "main building of National Museum in Prague",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "12163": {
+  "filmTitle": "The Wrestler",
+  "filmTitleJa": "レスラー",
+  "locations": [
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "44214": {
+  "filmTitle": "Black Swan",
+  "filmTitleJa": "ブラック・スワン",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1771": {
+  "filmTitle": "Captain America: The First Avenger",
+  "filmTitleJa": "キャプテン・アメリカ／ザ・ファースト・アベンジャー",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q18125",
+    "nameEn": "Manchester",
+    "nameJa": "マンチェスター"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1979": {
+  "filmTitle": "Fantastic Four: Rise of the Silver Surfer",
+  "filmTitleJa": "ファンタスティック・フォー：銀河の危機",
+  "locations": [
+   {
+    "qid": "Q1973",
+    "nameEn": "British Columbia",
+    "nameJa": "ブリティッシュコロンビア州"
+   },
+   {
+    "qid": "Q643215",
+    "nameEn": "Coquitlam",
+    "nameJa": "コキットラム"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1724": {
+  "filmTitle": "The Incredible Hulk",
+  "filmTitleJa": "インクレディブル・ハルク",
+  "locations": [
+   {
+    "qid": "Q815765",
+    "nameEn": "Bella Coola",
+    "nameJa": "ベラクーラ"
+   },
+   {
+    "qid": "Q1973",
+    "nameEn": "British Columbia",
+    "nameJa": "ブリティッシュコロンビア州"
+   },
+   {
+    "qid": "Q1032133",
+    "nameEn": "Canadian Forces Base Trenton",
+    "nameJa": "トレントン空軍基地"
+   },
+   {
+    "qid": "Q5092482",
+    "nameEn": "Cherry Street Strauss Trunnion Bascule Bridge",
+    "nameJa": "チェリー・ストリート・シュトラウス・トラニオン・バスキュール橋"
+   },
+   {
+    "qid": "Q2996437",
+    "nameEn": "Convocation Hall",
+    "nameJa": null
+   },
+   {
+    "qid": "Q133116",
+    "nameEn": "Hamilton",
+    "nameJa": "ハミルトン"
+   },
+   {
+    "qid": "Q593199",
+    "nameEn": "Knox College",
+    "nameJa": null
+   },
+   {
+    "qid": "Q283628",
+    "nameEn": "Lake Shore Boulevard",
+    "nameJa": null
+   },
+   {
+    "qid": "Q12988204",
+    "nameEn": "Morningside Park",
+    "nameJa": null
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q8678",
+    "nameEn": "Rio de Janeiro",
+    "nameJa": "リオデジャネイロ"
+   },
+   {
+    "qid": "Q1238732",
+    "nameEn": "Rocinha",
+    "nameJa": "ホッシーニャ"
+   },
+   {
+    "qid": "Q3949480",
+    "nameEn": "Santo Cristo",
+    "nameJa": null
+   },
+   {
+    "qid": "Q10378400",
+    "nameEn": "Tavares Bastos",
+    "nameJa": null
+   },
+   {
+    "qid": "Q14942956",
+    "nameEn": "Tijuca Forest",
+    "nameJa": null
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   },
+   {
+    "qid": "Q180865",
+    "nameEn": "University of Toronto",
+    "nameJa": "トロント大学"
+   },
+   {
+    "qid": "Q20725",
+    "nameEn": "Yonge Street",
+    "nameJa": "ヤング・ストリート"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "4960": {
+  "filmTitle": "Synecdoche, New York",
+  "filmTitleJa": "脳内ニューヨーク",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1949": {
+  "filmTitle": "Zodiac",
+  "filmTitleJa": "ゾディアック",
+  "locations": [
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "36668": {
+  "filmTitle": "X-Men: The Last Stand",
+  "filmTitleJa": "X-MEN：ファイナル ディシジョン",
+  "locations": [
+   {
+    "qid": "Q1973",
+    "nameEn": "British Columbia",
+    "nameJa": "ブリティッシュコロンビア州"
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1124": {
+  "filmTitle": "The Prestige",
+  "filmTitleJa": "プレステージ",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q1261",
+    "nameEn": "Colorado",
+    "nameJa": "コロラド州"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "155": {
+  "filmTitle": "The Dark Knight",
+  "filmTitleJa": "ダークナイト",
+  "locations": [
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   },
+   {
+    "qid": "Q8646",
+    "nameEn": "Hong Kong",
+    "nameJa": "香港"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "559": {
+  "filmTitle": "Spider-Man 3",
+  "filmTitleJa": "スパイダーマン3",
+  "locations": [
+   {
+    "qid": "Q1050074",
+    "nameEn": "28 Liberty Street",
+    "nameJa": "28 リバティ・ストリート"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1726": {
+  "filmTitle": "Iron Man",
+  "filmTitleJa": "アイアンマン",
+  "locations": [
+   {
+    "qid": "Q1505269",
+    "nameEn": "Alabama Hills",
+    "nameJa": "アラバマヒルズ"
+   },
+   {
+    "qid": "Q569978",
+    "nameEn": "Caesars Palace",
+    "nameJa": "シーザーズ・パレス"
+   },
+   {
+    "qid": "Q217563",
+    "nameEn": "Edwards Air Force Base",
+    "nameJa": "エドワーズ空軍基地"
+   },
+   {
+    "qid": "Q49219",
+    "nameEn": "Irvine",
+    "nameJa": "アーバイン"
+   },
+   {
+    "qid": "Q1854013",
+    "nameEn": "Lone Pine",
+    "nameJa": "ローンパイン"
+   },
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q2510895",
+    "nameEn": "Olancha",
+    "nameJa": null
+   },
+   {
+    "qid": "Q3177723",
+    "nameEn": "Playa Vista",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q7208013",
+    "nameEn": "Point Dume State Beach",
+    "nameJa": null
+   },
+   {
+    "qid": "Q595439",
+    "nameEn": "Santa Monica Pier",
+    "nameJa": "サンタモニカ・ピア"
+   },
+   {
+    "qid": "Q474326",
+    "nameEn": "Walt Disney Concert Hall",
+    "nameJa": "ウォルト・ディズニー・コンサートホール"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "10138": {
+  "filmTitle": "Iron Man 2",
+  "filmTitleJa": "アイアンマン2",
+  "locations": [
+   {
+    "qid": "Q7048038",
+    "nameEn": null,
+    "nameJa": "ピーコックシアター"
+   },
+   {
+    "qid": "Q5303134",
+    "nameEn": "Downey Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q217563",
+    "nameEn": "Edwards Air Force Base",
+    "nameJa": "エドワーズ空軍基地"
+   },
+   {
+    "qid": "Q745296",
+    "nameEn": "Flushing Meadows–Corona Park",
+    "nameJa": "フラッシング・メドウズ・コロナ・パーク"
+   },
+   {
+    "qid": "Q12858813",
+    "nameEn": "Lincoln Heights Jail",
+    "nameJa": null
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q3285815",
+    "nameEn": "Manhattan Beach Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q24074550",
+    "nameEn": "Munger Research Center",
+    "nameJa": null
+   },
+   {
+    "qid": "Q24074171",
+    "nameEn": "Pasadena Masonic Temple",
+    "nameJa": null
+   },
+   {
+    "qid": "Q2130840",
+    "nameEn": "Randy's Donuts",
+    "nameJa": "ランディーズ・ドーナツ"
+   },
+   {
+    "qid": "Q7452396",
+    "nameEn": "Sepulveda Dam",
+    "nameJa": "セプルベダ・ダム"
+   },
+   {
+    "qid": "Q2499130",
+    "nameEn": "Sony Pictures Studios",
+    "nameJa": "ソニー・ピクチャーズ・スタジオ"
+   },
+   {
+    "qid": "Q24074528",
+    "nameEn": "SpaceX Headquarters",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "22492": {
+  "filmTitle": "It Might Get Loud",
+  "filmTitleJa": "It Might Get Loud",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "8363": {
+  "filmTitle": "Superbad",
+  "filmTitleJa": "スーパーバッド 童貞ウォーズ",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "37799": {
+  "filmTitle": "The Social Network",
+  "filmTitleJa": "ソーシャル・ネットワーク",
+  "locations": [
+   {
+    "qid": "Q5092",
+    "nameEn": "Baltimore",
+    "nameJa": "ボルティモア"
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q135669306",
+    "nameEn": "Grace Ford Salvatori Hall",
+    "nameJa": null
+   },
+   {
+    "qid": "Q47164",
+    "nameEn": "Santa Monica",
+    "nameJa": "サンタモニカ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "23483": {
+  "filmTitle": "Kick-Ass",
+  "filmTitleJa": "キック・アス",
+  "locations": [
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "22538": {
+  "filmTitle": "Scott Pilgrim vs. the World",
+  "filmTitleJa": "スコット・ピルグリム VS. 邪悪な元カレ軍団",
+  "locations": [
+   {
+    "qid": "Q1046446",
+    "nameEn": "Casa Loma",
+    "nameJa": "カサロマ"
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "37903": {
+  "filmTitle": "The White Ribbon",
+  "filmTitleJa": "白いリボン",
+  "locations": [
+   {
+    "qid": "Q183",
+    "nameEn": "Germany",
+    "nameJa": "ドイツ"
+   },
+   {
+    "qid": "Q2079",
+    "nameEn": "Leipzig",
+    "nameJa": "ライプツィヒ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1250": {
+  "filmTitle": "Ghost Rider",
+  "filmTitleJa": "ゴーストライダー",
+  "locations": [
+   {
+    "qid": "Q2878215",
+    "nameEn": "Bacchus Marsh",
+    "nameJa": "ビクトリア州"
+   },
+   {
+    "qid": "Q3141",
+    "nameEn": "Melbourne",
+    "nameJa": "メルボルン"
+   },
+   {
+    "qid": "Q1439",
+    "nameEn": "Texas",
+    "nameJa": "テキサス州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "5708": {
+  "filmTitle": "Control",
+  "filmTitleJa": "コントロール",
+  "locations": [
+   {
+    "qid": "Q23064",
+    "nameEn": "Cheshire",
+    "nameJa": "チェシャー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "6537": {
+  "filmTitle": "The Orphanage",
+  "filmTitleJa": "永遠のこどもたち",
+  "locations": [
+   {
+    "qid": "Q1492",
+    "nameEn": "Barcelona",
+    "nameJa": "バルセロナ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "5595": {
+  "filmTitle": "Fermat's Room",
+  "filmTitleJa": "La Habitación de Fermat",
+  "locations": [
+   {
+    "qid": "Q1492",
+    "nameEn": "Barcelona",
+    "nameJa": "バルセロナ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "44264": {
+  "filmTitle": "True Grit",
+  "filmTitleJa": "トゥルー・グリット",
+  "locations": [
+   {
+    "qid": "Q1522",
+    "nameEn": "New Mexico",
+    "nameJa": "ニューメキシコ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "298": {
+  "filmTitle": "Ocean's Thirteen",
+  "filmTitleJa": "オーシャンズ13",
+  "locations": [
+   {
+    "qid": "Q25007",
+    "nameEn": "Bellagio Hotel & Casino",
+    "nameJa": "ベラージオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "27374": {
+  "filmTitle": "Lake Mungo",
+  "filmTitleJa": "Lake Mungo",
+  "locations": [
+   {
+    "qid": "Q626295",
+    "nameEn": "Ararat",
+    "nameJa": "アララト"
+   },
+   {
+    "qid": "Q705829",
+    "nameEn": "Mildura",
+    "nameJa": "ミルデューラ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "8065": {
+  "filmTitle": "21",
+  "filmTitleJa": "ラスベガスをぶっつぶせ",
+  "locations": [
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   },
+   {
+    "qid": "Q1535845",
+    "nameEn": "Riviera Hotel and Casino",
+    "nameJa": "リヴィエラ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1422": {
+  "filmTitle": "The Departed",
+  "filmTitleJa": "ディパーテッド",
+  "locations": [
+   {
+    "qid": "Q1756813",
+    "nameEn": "Charlestown",
+    "nameJa": "チャールズタウン"
+   },
+   {
+    "qid": "Q1759693",
+    "nameEn": "South Boston",
+    "nameJa": "サウス・ボストン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "18785": {
+  "filmTitle": "The Hangover",
+  "filmTitleJa": "ハングオーバー！消えた花ムコと史上最悪の二日酔い",
+  "locations": [
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "63311": {
+  "filmTitle": "The Skin I Live In",
+  "filmTitleJa": "私が、生きる肌",
+  "locations": [
+   {
+    "qid": "Q2807",
+    "nameEn": "Madrid",
+    "nameJa": "マドリード"
+   },
+   {
+    "qid": "Q29",
+    "nameEn": "Spain",
+    "nameJa": "スペイン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "76170": {
+  "filmTitle": "The Wolverine",
+  "filmTitleJa": "ウルヴァリン：SAMURAI",
+  "locations": [
+   {
+    "qid": "Q408",
+    "nameEn": "Australia",
+    "nameJa": "オーストラリア"
+   },
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q3130",
+    "nameEn": "Sydney",
+    "nameJa": "シドニー"
+   },
+   {
+    "qid": "Q8194022",
+    "nameEn": "Tomonoura",
+    "nameJa": "鞆の浦"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "49538": {
+  "filmTitle": "X-Men: First Class",
+  "filmTitleJa": "X-MEN：ファースト・ジェネレーション",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q1428",
+    "nameEn": "Georgia",
+    "nameJa": "ジョージア州"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   },
+   {
+    "qid": "Q159",
+    "nameEn": "Russia",
+    "nameJa": "ロシア"
+   },
+   {
+    "qid": "Q39",
+    "nameEn": "Switzerland",
+    "nameJa": "スイス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "110415": {
+  "filmTitle": "Snowpiercer",
+  "filmTitleJa": "スノーピアサー",
+  "locations": [
+   {
+    "qid": "Q40",
+    "nameEn": "Austria",
+    "nameJa": "オーストリア"
+   },
+   {
+    "qid": "Q213",
+    "nameEn": "Czech Republic",
+    "nameJa": "チェコ共和国"
+   },
+   {
+    "qid": "Q1085",
+    "nameEn": "Prague",
+    "nameJa": "プラハ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "71676": {
+  "filmTitle": "Ghost Rider: Spirit of Vengeance",
+  "filmTitleJa": "ゴーストライダー2",
+  "locations": [
+   {
+    "qid": "Q218",
+    "nameEn": "Romania",
+    "nameJa": "ルーマニア"
+   },
+   {
+    "qid": "Q43",
+    "nameEn": "Turkey",
+    "nameJa": "トルコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "24428": {
+  "filmTitle": "The Avengers",
+  "filmTitleJa": "アベンジャーズ",
+  "locations": [
+   {
+    "qid": "Q18438",
+    "nameEn": "Long Island",
+    "nameJa": "ロング・アイランド"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q1522",
+    "nameEn": "New Mexico",
+    "nameJa": "ニューメキシコ州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q1342",
+    "nameEn": "Pittsburgh",
+    "nameJa": "ピッツバーグ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1930": {
+  "filmTitle": "The Amazing Spider-Man",
+  "filmTitleJa": "アメイジング・スパイダーマン",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "71859": {
+  "filmTitle": "We Need to Talk About Kevin",
+  "filmTitleJa": "少年は残酷な弓を射る",
+  "locations": [
+   {
+    "qid": "Q779",
+    "nameEn": "Connecticut",
+    "nameJa": "コネチカット州"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "75656": {
+  "filmTitle": "Now You See Me",
+  "filmTitleJa": "グランド・イリュージョン",
+  "locations": [
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   },
+   {
+    "qid": "Q18438",
+    "nameEn": "Long Island",
+    "nameJa": "ロング・アイランド"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "86829": {
+  "filmTitle": "Inside Llewyn Davis",
+  "filmTitleJa": "インサイド・ルーウィン・デイヴィス 名もなき男の歌",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "116745": {
+  "filmTitle": "The Secret Life of Walter Mitty",
+  "filmTitleJa": "LIFE！/ライフ",
+  "locations": [
+   {
+    "qid": "Q1973",
+    "nameEn": "British Columbia",
+    "nameJa": "ブリティッシュコロンビア州"
+   },
+   {
+    "qid": "Q189",
+    "nameEn": "Iceland",
+    "nameJa": "アイスランド"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "102382": {
+  "filmTitle": "The Amazing Spider-Man 2",
+  "filmTitleJa": "アメイジング・スパイダーマン2",
+  "locations": [
+   {
+    "qid": "Q18438",
+    "nameEn": "Long Island",
+    "nameJa": "ロング・アイランド"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q49218",
+    "nameEn": "Rochester",
+    "nameJa": "ロチェスター"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "245891": {
+  "filmTitle": "John Wick",
+  "filmTitleJa": "ジョン・ウィック",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "284293": {
+  "filmTitle": "Still Alice",
+  "filmTitleJa": "アリスのままで",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "116741": {
+  "filmTitle": "The Internship",
+  "filmTitleJa": "インターンシップ",
+  "locations": [
+   {
+    "qid": "Q23556",
+    "nameEn": "Atlanta",
+    "nameJa": "アトランタ"
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "68721": {
+  "filmTitle": "Iron Man 3",
+  "filmTitleJa": "アイアンマン3",
+  "locations": [
+   {
+    "qid": "Q956",
+    "nameEn": "Beijing",
+    "nameJa": "北京市"
+   },
+   {
+    "qid": "Q3717506",
+    "nameEn": "EUE/Screen Gems",
+    "nameJa": "EUE/スクリーン・ジェムズ"
+   },
+   {
+    "qid": "Q812",
+    "nameEn": "Florida",
+    "nameJa": "フロリダ州"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q8652",
+    "nameEn": "Miami",
+    "nameJa": "マイアミ"
+   },
+   {
+    "qid": "Q1454",
+    "nameEn": "North Carolina",
+    "nameJa": "ノースカロライナ州"
+   },
+   {
+    "qid": "Q659400",
+    "nameEn": "Wilmington",
+    "nameJa": "ウィルミントン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "10195": {
+  "filmTitle": "Thor",
+  "filmTitleJa": "マイティ・ソー",
+  "locations": [
+   {
+    "qid": "Q24121089",
+    "nameEn": "Cerro Pelon Ranch",
+    "nameJa": null
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q3285815",
+    "nameEn": "Manhattan Beach Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1522",
+    "nameEn": "New Mexico",
+    "nameJa": "ニューメキシコ州"
+   },
+   {
+    "qid": "Q38555",
+    "nameEn": "Santa Fe",
+    "nameJa": "サンタ・フェ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "152601": {
+  "filmTitle": "Her",
+  "filmTitleJa": "her／世界でひとつの彼女",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q8686",
+    "nameEn": "Shanghai",
+    "nameJa": "上海市"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "100402": {
+  "filmTitle": "Captain America: The Winter Soldier",
+  "filmTitleJa": "キャプテン・アメリカ／ウィンター・ソルジャー",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "109439": {
+  "filmTitle": "The Hangover Part III",
+  "filmTitleJa": "ハングオーバー!!! 最後の反省会",
+  "locations": [
+   {
+    "qid": "Q816",
+    "nameEn": "Arizona",
+    "nameJa": "アリゾナ州"
+   },
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q124739",
+    "nameEn": "Tijuana",
+    "nameJa": "ティフアナ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "157336": {
+  "filmTitle": "Interstellar",
+  "filmTitleJa": "インターステラー",
+  "locations": [
+   {
+    "qid": "Q1951",
+    "nameEn": "Alberta",
+    "nameJa": "アルバータ州"
+   },
+   {
+    "qid": "Q1071445",
+    "nameEn": "Cheyenne Mountain",
+    "nameJa": "シャイアン・マウンテン空軍基地"
+   },
+   {
+    "qid": "Q189",
+    "nameEn": "Iceland",
+    "nameJa": "アイスランド"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "228150": {
+  "filmTitle": "Fury",
+  "filmTitleJa": "フューリー",
+  "locations": [
+   {
+    "qid": "Q3410",
+    "nameEn": "Hertfordshire",
+    "nameJa": "ハートフォードシャー"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q23169",
+    "nameEn": "Oxfordshire",
+    "nameJa": "オックスフォードシャー"
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   },
+   {
+    "qid": "Q7275193",
+    "nameEn": "RAF Bovingdon",
+    "nameJa": "ボヴィントン空軍基地"
+   },
+   {
+    "qid": "Q2334989",
+    "nameEn": "Watlington",
+    "nameJa": "ワトリントン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "210577": {
+  "filmTitle": "Gone Girl",
+  "filmTitleJa": "ゴーン・ガール",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "212778": {
+  "filmTitle": "Chef",
+  "filmTitleJa": "シェフ 三ツ星フードトラック始めました",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q8652",
+    "nameEn": "Miami",
+    "nameJa": "マイアミ"
+   },
+   {
+    "qid": "Q34404",
+    "nameEn": "New Orleans",
+    "nameJa": "ニューオーリンズ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "76338": {
+  "filmTitle": "Thor: The Dark World",
+  "filmTitleJa": "マイティ・ソー／ダーク・ワールド",
+  "locations": [
+   {
+    "qid": "Q189",
+    "nameEn": "Iceland",
+    "nameJa": "アイスランド"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q23276",
+    "nameEn": "Surrey",
+    "nameJa": "サリー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "59859": {
+  "filmTitle": "Kick-Ass 2",
+  "filmTitleJa": "キック・アス／ジャスティス・フォーエバー",
+  "locations": [
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "118340": {
+  "filmTitle": "Guardians of the Galaxy",
+  "filmTitleJa": "ガーディアンズ・オブ・ギャラクシー",
+  "locations": [
+   {
+    "qid": "Q1814818",
+    "nameEn": "Lloyd's building",
+    "nameJa": "ロイズ・ビルディング"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q6673670",
+    "nameEn": "Longcross Studios",
+    "nameJa": "ロングクロス・スタジオ"
+   },
+   {
+    "qid": "Q44057",
+    "nameEn": "Millennium Bridge",
+    "nameJa": "ミレニアム・ブリッジ"
+   },
+   {
+    "qid": "Q2278256",
+    "nameEn": "Shepperton Studios",
+    "nameJa": "シェパートン・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "49018": {
+  "filmTitle": "Insidious",
+  "filmTitleJa": "インシディアス",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "45243": {
+  "filmTitle": "The Hangover Part II",
+  "filmTitleJa": "ハングオーバー!! 史上最悪の二日酔い、国境を越える",
+  "locations": [
+   {
+    "qid": "Q1861",
+    "nameEn": "Bangkok",
+    "nameJa": "バンコク"
+   },
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   },
+   {
+    "qid": "Q488134",
+    "nameEn": "Ontario, California",
+    "nameJa": "オンタリオ"
+   },
+   {
+    "qid": "Q869",
+    "nameEn": "Thailand",
+    "nameJa": "タイ王国"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "68718": {
+  "filmTitle": "Django Unchained",
+  "filmTitleJa": "ジャンゴ 繋がれざる者",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "242582": {
+  "filmTitle": "Nightcrawler",
+  "filmTitleJa": "ナイトクローラー",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "181886": {
+  "filmTitle": "Enemy",
+  "filmTitleJa": "複製された男",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "94329": {
+  "filmTitle": "The Raid",
+  "filmTitleJa": "ザ・レイド",
+  "locations": [
+   {
+    "qid": "Q252",
+    "nameEn": "Indonesia",
+    "nameJa": "インドネシア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "96721": {
+  "filmTitle": "Rush",
+  "filmTitleJa": "ラッシュ/プライドと友情",
+  "locations": [
+   {
+    "qid": "Q173202",
+    "nameEn": null,
+    "nameJa": "ドニントン・パーク"
+   },
+   {
+    "qid": "Q598537",
+    "nameEn": "Blackbushe Airport",
+    "nameJa": "ブラックブッシェ"
+   },
+   {
+    "qid": "Q172880",
+    "nameEn": "Brands Hatch",
+    "nameJa": "ブランズ・ハッチ"
+   },
+   {
+    "qid": "Q1025346",
+    "nameEn": "Cadwell Park",
+    "nameJa": "キャドウェルパーク"
+   },
+   {
+    "qid": "Q741400",
+    "nameEn": "Camberley",
+    "nameJa": "キャンバレー"
+   },
+   {
+    "qid": "Q365",
+    "nameEn": "Cologne",
+    "nameJa": "ケルン"
+   },
+   {
+    "qid": "Q5330860",
+    "nameEn": "Easton Neston",
+    "nameJa": "イーストンネストン"
+   },
+   {
+    "qid": "Q1554129",
+    "nameEn": "Louth",
+    "nameJa": "ルース"
+   },
+   {
+    "qid": "Q23109",
+    "nameEn": "Norfolk",
+    "nameJa": "ノーフォーク"
+   },
+   {
+    "qid": "Q152207",
+    "nameEn": "Nürburgring",
+    "nameJa": "ニュルブルクリンク"
+   },
+   {
+    "qid": "Q1741",
+    "nameEn": "Vienna",
+    "nameJa": "ウィーン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "256561": {
+  "filmTitle": "Free to Play",
+  "filmTitleJa": "Free to Play",
+  "locations": [
+   {
+    "qid": "Q956",
+    "nameEn": "Beijing",
+    "nameJa": "北京市"
+   },
+   {
+    "qid": "Q365",
+    "nameEn": "Cologne",
+    "nameJa": "ケルン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "206487": {
+  "filmTitle": "Predestination",
+  "filmTitleJa": "プリデスティネーション",
+  "locations": [
+   {
+    "qid": "Q408",
+    "nameEn": "Australia",
+    "nameJa": "オーストラリア"
+   },
+   {
+    "qid": "Q3141",
+    "nameEn": "Melbourne",
+    "nameJa": "メルボルン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "169607": {
+  "filmTitle": "Finding Vivian Maier",
+  "filmTitleJa": "Finding Vivian Maier",
+  "locations": [
+   {
+    "qid": "Q1297",
+    "nameEn": "Chicago",
+    "nameJa": "シカゴ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "59440": {
+  "filmTitle": "Warrior",
+  "filmTitleJa": "ウォーリアー",
+  "locations": [
+   {
+    "qid": "Q1408",
+    "nameEn": "New Jersey",
+    "nameJa": "ニュージャージー州"
+   },
+   {
+    "qid": "Q1342",
+    "nameEn": "Pittsburgh",
+    "nameJa": "ピッツバーグ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "64720": {
+  "filmTitle": "Take Shelter",
+  "filmTitleJa": "テイク・シェルター",
+  "locations": [
+   {
+    "qid": "Q1397",
+    "nameEn": "Ohio",
+    "nameJa": "オハイオ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "138843": {
+  "filmTitle": "The Conjuring",
+  "filmTitleJa": "死霊館",
+  "locations": [
+   {
+    "qid": "Q1454",
+    "nameEn": "North Carolina",
+    "nameJa": "ノースカロライナ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "171372": {
+  "filmTitle": "Frank",
+  "filmTitleJa": "FRANK ーフランクー",
+  "locations": [
+   {
+    "qid": "Q1522",
+    "nameEn": "New Mexico",
+    "nameJa": "ニューメキシコ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "60308": {
+  "filmTitle": "Moneyball",
+  "filmTitleJa": "マネーボール",
+  "locations": [
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "137113": {
+  "filmTitle": "Edge of Tomorrow",
+  "filmTitleJa": "オール・ユー・ニード・イズ・キル",
+  "locations": [
+   {
+    "qid": "Q19835",
+    "nameEn": "Warner Bros. Studios, Leavesden",
+    "nameJa": "リーブスデン・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "146233": {
+  "filmTitle": "Prisoners",
+  "filmTitleJa": "プリズナーズ",
+  "locations": [
+   {
+    "qid": "Q23556",
+    "nameEn": "Atlanta",
+    "nameJa": "アトランタ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "265189": {
+  "filmTitle": "Force Majeure",
+  "filmTitleJa": "フレンチアルプスで起きたこと",
+  "locations": [
+   {
+    "qid": "Q238039",
+    "nameEn": "Bourg-Saint-Maurice",
+    "nameJa": "ブール＝サン＝モーリス"
+   },
+   {
+    "qid": "Q25287",
+    "nameEn": "Gothenburg",
+    "nameJa": "ヨーテボリ"
+   },
+   {
+    "qid": "Q969723",
+    "nameEn": "La Plagne",
+    "nameJa": "ラ・プラーニュ"
+   },
+   {
+    "qid": "Q636734",
+    "nameEn": "Les Arcs",
+    "nameJa": "レザルク"
+   },
+   {
+    "qid": "Q1653915",
+    "nameEn": "Paradiski",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1334855",
+    "nameEn": "Stelvio Pass",
+    "nameJa": "ステルヴィオ峠"
+   },
+   {
+    "qid": "Q271138",
+    "nameEn": "Åre",
+    "nameJa": "オーレ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "84305": {
+  "filmTitle": "Lay the Favorite",
+  "filmTitleJa": "噂のギャンブラー",
+  "locations": [
+   {
+    "qid": "Q2624848",
+    "nameEn": "Las Vegas Valley",
+    "nameJa": "ラスベガス・バレー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "284052": {
+  "filmTitle": "Doctor Strange",
+  "filmTitleJa": "ドクター・ストレンジ",
+  "locations": [
+   {
+    "qid": "Q1070428",
+    "nameEn": "Chertsey",
+    "nameJa": "チャートシー"
+   },
+   {
+    "qid": "Q81173",
+    "nameEn": "Exeter College",
+    "nameJa": "エクセター・カレッジ"
+   },
+   {
+    "qid": "Q8646",
+    "nameEn": "Hong Kong",
+    "nameJa": "香港"
+   },
+   {
+    "qid": "Q3037",
+    "nameEn": "Kathmandu",
+    "nameJa": "カトマンズ"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q6673670",
+    "nameEn": "Longcross Studios",
+    "nameJa": "ロングクロス・スタジオ"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   },
+   {
+    "qid": "Q2278256",
+    "nameEn": "Shepperton Studios",
+    "nameJa": "シェパートン・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "318846": {
+  "filmTitle": "The Big Short",
+  "filmTitleJa": "マネー・ショート 華麗なる大逆転",
+  "locations": [
+   {
+    "qid": "Q34404",
+    "nameEn": "New Orleans",
+    "nameJa": "ニューオーリンズ"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "315635": {
+  "filmTitle": "Spider-Man: Homecoming",
+  "filmTitleJa": "スパイダーマン：ホームカミング",
+  "locations": [
+   {
+    "qid": "Q121765",
+    "nameEn": "Astoria",
+    "nameJa": "アストリア"
+   },
+   {
+    "qid": "Q5303356",
+    "nameEn": "Downtown",
+    "nameJa": "ダウンタウン・アトランタ"
+   },
+   {
+    "qid": "Q11299",
+    "nameEn": "Manhattan",
+    "nameJa": "マンハッタン区"
+   },
+   {
+    "qid": "Q5729651",
+    "nameEn": "Midtown High School",
+    "nameJa": null
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q24075247",
+    "nameEn": "Pinewood Atlanta Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q7588180",
+    "nameEn": "St. George",
+    "nameJa": "セント・ジョージ (スタテン・アイランド)"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "102899": {
+  "filmTitle": "Ant-Man",
+  "filmTitleJa": "アントマン",
+  "locations": [
+   {
+    "qid": "Q23556",
+    "nameEn": "Atlanta",
+    "nameJa": "アトランタ"
+   },
+   {
+    "qid": "Q2749189",
+    "nameEn": "Buena Vista Park",
+    "nameJa": "ブエナ・ビスタ・パーク"
+   },
+   {
+    "qid": "Q27067895",
+    "nameEn": "Georgia State Archives building",
+    "nameJa": null
+   },
+   {
+    "qid": "Q24075247",
+    "nameEn": "Pinewood Atlanta Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   },
+   {
+    "qid": "Q7464",
+    "nameEn": "Tenderloin",
+    "nameJa": "テンダーロイン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "271714": {
+  "filmTitle": "Love & Mercy",
+  "filmTitleJa": "ラブ＆マーシー 終わらないメロディー",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "245698": {
+  "filmTitle": "Pawn Sacrifice",
+  "filmTitleJa": "完全なるチェックメイト",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   },
+   {
+    "qid": "Q1764",
+    "nameEn": "Reykjavík",
+    "nameJa": "レイキャヴィーク"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "244786": {
+  "filmTitle": "Whiplash",
+  "filmTitleJa": "セッション",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "328425": {
+  "filmTitle": "The Gift",
+  "filmTitleJa": "ザ・ギフト",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "313369": {
+  "filmTitle": "La La Land",
+  "filmTitleJa": "ラ・ラ・ランド",
+  "locations": [
+   {
+    "qid": "Q575901",
+    "nameEn": "Griffith Observatory",
+    "nameJa": "グリフィス天文台"
+   },
+   {
+    "qid": "Q16739",
+    "nameEn": "Long Beach",
+    "nameJa": "ロングビーチ"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "374720": {
+  "filmTitle": "Dunkirk",
+  "filmTitleJa": "ダンケルク",
+  "locations": [
+   {
+    "qid": "Q2817320",
+    "nameEn": "Calais–Dunkerque Airport",
+    "nameJa": null
+   },
+   {
+    "qid": "Q45797",
+    "nameEn": "Dunkirk",
+    "nameJa": "ダンケルク"
+   },
+   {
+    "qid": "Q1433650",
+    "nameEn": "Hoogeveen Airport",
+    "nameJa": "ホーヘフェーン空港"
+   },
+   {
+    "qid": "Q1431875",
+    "nameEn": "Lelystad Airport",
+    "nameJa": "レリスタット空港"
+   },
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q2103611",
+    "nameEn": "Maillé-Brézé",
+    "nameJa": "マイレ＝ブレゼ (駆逐艦)"
+   },
+   {
+    "qid": "Q7653554",
+    "nameEn": "Swanage railway station",
+    "nameJa": null
+   },
+   {
+    "qid": "Q273746",
+    "nameEn": "Urk",
+    "nameJa": "ユルク"
+   },
+   {
+    "qid": "Q24677890",
+    "nameEn": "Weymouth Port",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "146015": {
+  "filmTitle": "The Double",
+  "filmTitleJa": "嗤う分身",
+  "locations": [
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "99861": {
+  "filmTitle": "Avengers: Age of Ultron",
+  "filmTitleJa": "アベンジャーズ／エイジ・オブ・ウルトロン",
+  "locations": [
+   {
+    "qid": "Q28113",
+    "nameEn": "Bourne Wood",
+    "nameJa": "ボーン・ウッド"
+   },
+   {
+    "qid": "Q376749",
+    "nameEn": "Chittagong",
+    "nameJa": "チッタゴン"
+   },
+   {
+    "qid": "Q624714",
+    "nameEn": "Digital Media City",
+    "nameJa": "デジタルメディアシティ"
+   },
+   {
+    "qid": "Q950970",
+    "nameEn": "Dover Castle",
+    "nameJa": "ドーヴァー城"
+   },
+   {
+    "qid": "Q2255867",
+    "nameEn": "Fort Bard",
+    "nameJa": "フォート・バール"
+   },
+   {
+    "qid": "Q3128782",
+    "nameEn": "Hawley",
+    "nameJa": "ホーリー"
+   },
+   {
+    "qid": "Q5713579",
+    "nameEn": "Hendon Police College",
+    "nameJa": null
+   },
+   {
+    "qid": "Q34647",
+    "nameEn": "Johannesburg",
+    "nameJa": "ヨハネスブルグ"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q624409",
+    "nameEn": "Mapo Bridge",
+    "nameJa": "麻浦大橋"
+   },
+   {
+    "qid": "Q1202039",
+    "nameEn": "Royal Holloway, University of London",
+    "nameJa": "ロイヤル・ホロウェイ"
+   },
+   {
+    "qid": "Q7400532",
+    "nameEn": "Sainsbury Centre",
+    "nameJa": null
+   },
+   {
+    "qid": "Q8684",
+    "nameEn": "Seoul",
+    "nameJa": "ソウル特別市"
+   },
+   {
+    "qid": "Q2278256",
+    "nameEn": "Shepperton Studios",
+    "nameJa": "シェパートン・スタジオ"
+   },
+   {
+    "qid": "Q258",
+    "nameEn": "South Africa",
+    "nameJa": "南アフリカ共和国"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "207703": {
+  "filmTitle": "Kingsman: The Secret Service",
+  "filmTitleJa": "キングスマン",
+  "locations": [
+   {
+    "qid": "Q3410",
+    "nameEn": "Hertfordshire",
+    "nameJa": "ハートフォードシャー"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "205775": {
+  "filmTitle": "In the Heart of the Sea",
+  "filmTitleJa": "白鯨との闘い",
+  "locations": [
+   {
+    "qid": "Q105967",
+    "nameEn": "La Gomera",
+    "nameJa": "ラ・ゴメラ島"
+   },
+   {
+    "qid": "Q182432",
+    "nameEn": "Lanzarote",
+    "nameJa": "ランサローテ島"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q19835",
+    "nameEn": "Warner Bros. Studios, Leavesden",
+    "nameJa": "リーブスデン・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "264660": {
+  "filmTitle": "Ex Machina",
+  "filmTitleJa": "エクス・マキナ",
+  "locations": [
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   },
+   {
+    "qid": "Q208495",
+    "nameEn": "Sognefjord",
+    "nameJa": "ソグネ・フィヨルド"
+   },
+   {
+    "qid": "Q6514066",
+    "nameEn": "Valldalen",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "295964": {
+  "filmTitle": "Burnt",
+  "filmTitleJa": "二ツ星の料理人",
+  "locations": [
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q34404",
+    "nameEn": "New Orleans",
+    "nameJa": "ニューオーリンズ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "291805": {
+  "filmTitle": "Now You See Me 2",
+  "filmTitleJa": "グランド・イリュージョン 見破られたトリック",
+  "locations": [
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q14773",
+    "nameEn": "Macau",
+    "nameJa": "マカオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "321697": {
+  "filmTitle": "Steve Jobs",
+  "filmTitleJa": "スティーブ・ジョブズ",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "265297": {
+  "filmTitle": "The Salt of the Earth",
+  "filmTitleJa": "セバスチャン・サルガド／地球へのラブレター",
+  "locations": [
+   {
+    "qid": "Q155",
+    "nameEn": "Brazil",
+    "nameJa": "ブラジル"
+   },
+   {
+    "qid": "Q252",
+    "nameEn": "Indonesia",
+    "nameJa": "インドネシア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "396371": {
+  "filmTitle": "Molly's Game",
+  "filmTitleJa": "モリーズ・ゲーム",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "309242": {
+  "filmTitle": "Mississippi Grind",
+  "filmTitleJa": "ワイルド･ギャンブル",
+  "locations": [
+   {
+    "qid": "Q173",
+    "nameEn": "Alabama",
+    "nameJa": "アラバマ州"
+   },
+   {
+    "qid": "Q79875",
+    "nameEn": "Mobile",
+    "nameJa": "モービル"
+   },
+   {
+    "qid": "Q34404",
+    "nameEn": "New Orleans",
+    "nameJa": "ニューオーリンズ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "120467": {
+  "filmTitle": "The Grand Budapest Hotel",
+  "filmTitleJa": "グランド・ブダペスト・ホテル",
+  "locations": [
+   {
+    "qid": "Q183",
+    "nameEn": "Germany",
+    "nameJa": "ドイツ"
+   },
+   {
+    "qid": "Q31487",
+    "nameEn": "Kraków",
+    "nameJa": "クラクフ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "271110": {
+  "filmTitle": "Captain America: Civil War",
+  "filmTitleJa": "シビル・ウォー／キャプテン・アメリカ",
+  "locations": [
+   {
+    "qid": "Q135926192",
+    "nameEn": null,
+    "nameJa": null
+   },
+   {
+    "qid": "Q23556",
+    "nameEn": "Atlanta",
+    "nameJa": "アトランタ"
+   },
+   {
+    "qid": "Q183",
+    "nameEn": "Germany",
+    "nameJa": "ドイツ"
+   },
+   {
+    "qid": "Q189",
+    "nameEn": "Iceland",
+    "nameJa": "アイスランド"
+   },
+   {
+    "qid": "Q24075247",
+    "nameEn": "Pinewood Atlanta Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1183",
+    "nameEn": "Puerto Rico",
+    "nameJa": "プエルトリコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "76341": {
+  "filmTitle": "Mad Max: Fury Road",
+  "filmTitleJa": "マッドマックス 怒りのデス・ロード",
+  "locations": [
+   {
+    "qid": "Q916",
+    "nameEn": "Angola",
+    "nameJa": "アンゴラ"
+   },
+   {
+    "qid": "Q1030",
+    "nameEn": "Namibia",
+    "nameJa": "ナミビア"
+   },
+   {
+    "qid": "Q258",
+    "nameEn": "South Africa",
+    "nameJa": "南アフリカ共和国"
+   },
+   {
+    "qid": "Q3130",
+    "nameEn": "Sydney",
+    "nameJa": "シドニー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "317557": {
+  "filmTitle": "Queen of Katwe",
+  "filmTitleJa": "奇跡のチェックメイト - クイーン・オブ・カトゥエ -",
+  "locations": [
+   {
+    "qid": "Q258",
+    "nameEn": "South Africa",
+    "nameJa": "南アフリカ共和国"
+   },
+   {
+    "qid": "Q1036",
+    "nameEn": "Uganda",
+    "nameJa": "ウガンダ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "127585": {
+  "filmTitle": "X-Men: Days of Future Past",
+  "filmTitleJa": "X-MEN：フューチャー＆パスト",
+  "locations": [
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "246655": {
+  "filmTitle": "X-Men: Apocalypse",
+  "filmTitleJa": "X-MEN：アポカリプス",
+  "locations": [
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "329865": {
+  "filmTitle": "Arrival",
+  "filmTitleJa": "メッセージ",
+  "locations": [
+   {
+    "qid": "Q809729",
+    "nameEn": "Bas-Saint-Laurent",
+    "nameJa": "バ・サン・ローラン地域"
+   },
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   },
+   {
+    "qid": "Q1326219",
+    "nameEn": "Place des Arts",
+    "nameJa": null
+   },
+   {
+    "qid": "Q392189",
+    "nameEn": "Université de Montréal",
+    "nameJa": "モントリオール大学"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "312221": {
+  "filmTitle": "Creed",
+  "filmTitleJa": "クリード  チャンプを継ぐ男",
+  "locations": [
+   {
+    "qid": "Q1345",
+    "nameEn": "Philadelphia",
+    "nameJa": "フィラデルフィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "263115": {
+  "filmTitle": "Logan",
+  "filmTitleJa": "LOGAN／ローガン",
+  "locations": [
+   {
+    "qid": "Q1588",
+    "nameEn": "Louisiana",
+    "nameJa": "ルイジアナ州"
+   },
+   {
+    "qid": "Q1494",
+    "nameEn": "Mississippi",
+    "nameJa": "ミシシッピ州"
+   },
+   {
+    "qid": "Q1522",
+    "nameEn": "New Mexico",
+    "nameJa": "ニューメキシコ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "286217": {
+  "filmTitle": "The Martian",
+  "filmTitleJa": "オデッセイ",
+  "locations": [
+   {
+    "qid": "Q1781",
+    "nameEn": "Budapest",
+    "nameJa": "ブダペスト"
+   },
+   {
+    "qid": "Q1118890",
+    "nameEn": "Korda Studios",
+    "nameJa": "コルダ・スタジオ"
+   },
+   {
+    "qid": "Q40729",
+    "nameEn": "Wadi Rum",
+    "nameJa": "ワディ・ラム"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "310131": {
+  "filmTitle": "The Witch",
+  "filmTitleJa": "ウィッチ",
+  "locations": [
+   {
+    "qid": "Q1904",
+    "nameEn": "Ontario",
+    "nameJa": "オンタリオ州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "293660": {
+  "filmTitle": "Deadpool",
+  "filmTitleJa": "デッドプール",
+  "locations": [
+   {
+    "qid": "Q12439",
+    "nameEn": "Detroit",
+    "nameJa": "デトロイト"
+   },
+   {
+    "qid": "Q168579",
+    "nameEn": "Joe Louis Arena",
+    "nameJa": "ジョー・ルイス・アリーナ"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   },
+   {
+    "qid": "Q2132",
+    "nameEn": "Victoria",
+    "nameJa": "ビクトリア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "353326": {
+  "filmTitle": "The Man Who Knew Infinity",
+  "filmTitleJa": "奇蹟がくれた数式",
+  "locations": [
+   {
+    "qid": "Q5831",
+    "nameEn": "Melilla",
+    "nameJa": "メリリャ"
+   },
+   {
+    "qid": "Q6670230",
+    "nameEn": "The Charterhouse",
+    "nameJa": "ロンドン・チャーターハウス"
+   },
+   {
+    "qid": "Q332342",
+    "nameEn": "Trinity College",
+    "nameJa": "トリニティ・カレッジ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "205596": {
+  "filmTitle": "The Imitation Game",
+  "filmTitleJa": "イミテーション・ゲーム／エニグマと天才数学者の秘密",
+  "locations": [
+   {
+    "qid": "Q990658",
+    "nameEn": "Aldwych tube station",
+    "nameJa": "アルドウイッチ駅"
+   },
+   {
+    "qid": "Q619674",
+    "nameEn": "Bicester Airfield",
+    "nameJa": null
+   },
+   {
+    "qid": "Q962767",
+    "nameEn": "Chesham",
+    "nameJa": "チェシャム"
+   },
+   {
+    "qid": "Q16995495",
+    "nameEn": "Joyce Grove",
+    "nameJa": "ジョイスグローヴ"
+   },
+   {
+    "qid": "Q219867",
+    "nameEn": "London King's Cross railway station",
+    "nameJa": "キングス・クロス駅"
+   },
+   {
+    "qid": "Q23169",
+    "nameEn": "Oxfordshire",
+    "nameJa": "オックスフォードシャー"
+   },
+   {
+    "qid": "Q2278254",
+    "nameEn": "Sherborne School",
+    "nameJa": "シェルボーン校"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "228194": {
+  "filmTitle": "The Hundred-Foot Journey",
+  "filmTitleJa": "マダム・マロリーと魔法のスパイス",
+  "locations": [
+   {
+    "qid": "Q743565",
+    "nameEn": "Cité du Cinéma",
+    "nameJa": "シテ・ドゥ・シネマ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "394117": {
+  "filmTitle": "The Florida Project",
+  "filmTitleJa": "フロリダ・プロジェクト 真夏の魔法",
+  "locations": [
+   {
+    "qid": "Q1968039",
+    "nameEn": "Greater Orlando",
+    "nameJa": "グレーター・オーランド"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "270303": {
+  "filmTitle": "It Follows",
+  "filmTitleJa": "イット・フォローズ",
+  "locations": [
+   {
+    "qid": "Q5582373",
+    "nameEn": "Goochland",
+    "nameJa": "グーチランド"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "283995": {
+  "filmTitle": "Guardians of the Galaxy Vol. 2",
+  "filmTitleJa": "ガーディアンズ・オブ・ギャラクシー：リミックス",
+  "locations": [
+   {
+    "qid": "Q24075247",
+    "nameEn": "Pinewood Atlanta Studios",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "508422": {
+  "filmTitle": "Penguin Highway",
+  "filmTitleJa": "ペンギン・ハイウェイ",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "497698": {
+  "filmTitle": "Black Widow",
+  "filmTitleJa": "ブラック・ウィドウ",
+  "locations": [
+   {
+    "qid": "Q23556",
+    "nameEn": "Atlanta",
+    "nameJa": "アトランタ"
+   },
+   {
+    "qid": "Q1781",
+    "nameEn": "Budapest",
+    "nameJa": "ブダペスト"
+   },
+   {
+    "qid": "Q5648547",
+    "nameEn": "Hankley Common",
+    "nameJa": "サリー州"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q1028",
+    "nameEn": "Morocco",
+    "nameJa": "モロッコ"
+   },
+   {
+    "qid": "Q20",
+    "nameEn": "Norway",
+    "nameJa": "ノルウェー王国"
+   },
+   {
+    "qid": "Q661896",
+    "nameEn": "Pinewood Studios",
+    "nameJa": "パインウッド・スタジオ"
+   },
+   {
+    "qid": "Q6580",
+    "nameEn": "Rome",
+    "nameJa": "ローム"
+   },
+   {
+    "qid": "Q23035239",
+    "nameEn": "Terminal Station",
+    "nameJa": null
+   },
+   {
+    "qid": "Q940332",
+    "nameEn": "Trollstigen",
+    "nameJa": "トロルスティーゲン"
+   },
+   {
+    "qid": "Q271083",
+    "nameEn": "Åndalsnes",
+    "nameJa": "オンダルスネス"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "335983": {
+  "filmTitle": "Venom",
+  "filmTitleJa": "ヴェノム",
+  "locations": [
+   {
+    "qid": "Q23556",
+    "nameEn": "Atlanta",
+    "nameJa": "アトランタ"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "566525": {
+  "filmTitle": "Shang-Chi and the Legend of the Ten Rings",
+  "filmTitleJa": "シャン・チー／テン・リングスの伝説",
+  "locations": [
+   {
+    "qid": "Q14773",
+    "nameEn": "Macau",
+    "nameJa": "マカオ"
+   },
+   {
+    "qid": "Q62",
+    "nameEn": "San Francisco",
+    "nameJa": "サンフランシスコ"
+   },
+   {
+    "qid": "Q3130",
+    "nameEn": "Sydney",
+    "nameJa": "シドニー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "353081": {
+  "filmTitle": "Mission: Impossible - Fallout",
+  "filmTitleJa": "ミッション：インポッシブル／フォールアウト",
+  "locations": [
+   {
+    "qid": "Q909993",
+    "nameEn": "Brentwood",
+    "nameJa": "ブレントウッド"
+   },
+   {
+    "qid": "Q860172",
+    "nameEn": "Canal Saint-Martin",
+    "nameJa": "サン・マルタン運河"
+   },
+   {
+    "qid": "Q457318",
+    "nameEn": "Grand Palais",
+    "nameJa": "グラン・パレ"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q549376",
+    "nameEn": "Lysefjord",
+    "nameJa": "リーセフィヨルド"
+   },
+   {
+    "qid": "Q26995756",
+    "nameEn": "Ministry of the Economy and Finance building",
+    "nameJa": null
+   },
+   {
+    "qid": "Q664",
+    "nameEn": "New Zealand",
+    "nameJa": "ニュージーランド"
+   },
+   {
+    "qid": "Q1854102",
+    "nameEn": "Palais Brongniart",
+    "nameJa": "パリ旧証券取引所"
+   },
+   {
+    "qid": "Q329948",
+    "nameEn": "Palais-Royal",
+    "nameJa": "パレ・ロワイヤル"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q3367074",
+    "nameEn": "Parvis des droits de l'homme",
+    "nameJa": "トロカデロ広場の人権広場"
+   },
+   {
+    "qid": "Q335277",
+    "nameEn": "Pont Neuf",
+    "nameJa": "ポンヌフ"
+   },
+   {
+    "qid": "Q613602",
+    "nameEn": "Queenstown",
+    "nameJa": "クイーンズタウン"
+   },
+   {
+    "qid": "Q2873947",
+    "nameEn": "avenue de Saxe",
+    "nameJa": null
+   },
+   {
+    "qid": "Q3162586",
+    "nameEn": "jardin du Palais-Royal",
+    "nameJa": "パレ＝ロイヤルの庭"
+   },
+   {
+    "qid": "Q390243",
+    "nameEn": "place Charles-de-Gaulle",
+    "nameJa": "シャルル・ド・ゴール広場"
+   },
+   {
+    "qid": "Q659373",
+    "nameEn": "quai de Conti",
+    "nameJa": "コンティ河岸"
+   },
+   {
+    "qid": "Q3446874",
+    "nameEn": "rue Albert-de-Lapparent",
+    "nameJa": null
+   },
+   {
+    "qid": "Q3447977",
+    "nameEn": "rue François-Miron",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "299537": {
+  "filmTitle": "Captain Marvel",
+  "filmTitleJa": "キャプテン・マーベル",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "359724": {
+  "filmTitle": "Ford v Ferrari",
+  "filmTitleJa": "フォードVSフェラーリ",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "458723": {
+  "filmTitle": "Us",
+  "filmTitleJa": "アス",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "515042": {
+  "filmTitle": "Free Solo",
+  "filmTitleJa": "フリーソロ",
+  "locations": [
+   {
+    "qid": "Q99",
+    "nameEn": "California",
+    "nameJa": "カリフォルニア州"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "340102": {
+  "filmTitle": "The New Mutants",
+  "filmTitleJa": "ニュー・ミュータント",
+  "locations": [
+   {
+    "qid": "Q100",
+    "nameEn": "Boston",
+    "nameJa": "ボストン"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "320288": {
+  "filmTitle": "Dark Phoenix",
+  "filmTitleJa": "X-MEN：ダーク・フェニックス",
+  "locations": [
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "438631": {
+  "filmTitle": "Dune",
+  "filmTitleJa": "DUNE／デューン 砂の惑星",
+  "locations": [
+   {
+    "qid": "Q1781",
+    "nameEn": "Budapest",
+    "nameJa": "ブダペスト"
+   },
+   {
+    "qid": "Q810",
+    "nameEn": "Jordan",
+    "nameJa": "ヨルダン"
+   },
+   {
+    "qid": "Q615949",
+    "nameEn": "Liwa Oasis",
+    "nameJa": "リワ・オアシス"
+   },
+   {
+    "qid": "Q229269",
+    "nameEn": "Rub' al Khali",
+    "nameJa": "ルブアルハリ砂漠"
+   },
+   {
+    "qid": "Q1063180",
+    "nameEn": "Stad",
+    "nameJa": "スタ半島"
+   },
+   {
+    "qid": "Q40729",
+    "nameEn": "Wadi Rum",
+    "nameJa": "ワディ・ラム"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "383498": {
+  "filmTitle": "Deadpool 2",
+  "filmTitleJa": "デッドプール2",
+  "locations": [
+   {
+    "qid": "Q643215",
+    "nameEn": "Coquitlam",
+    "nameJa": "コキットラム"
+   },
+   {
+    "qid": "Q24639",
+    "nameEn": "Vancouver",
+    "nameJa": "バンクーバー"
+   },
+   {
+    "qid": "Q2132",
+    "nameEn": "Victoria",
+    "nameJa": "ビクトリア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "299534": {
+  "filmTitle": "Avengers: Endgame",
+  "filmTitleJa": "アベンジャーズ／エンドゲーム",
+  "locations": [
+   {
+    "qid": "Q23436",
+    "nameEn": "Edinburgh",
+    "nameJa": "エディンバラ"
+   },
+   {
+    "qid": "Q4093",
+    "nameEn": "Glasgow",
+    "nameJa": "グラスゴー"
+   },
+   {
+    "qid": "Q24075247",
+    "nameEn": "Pinewood Atlanta Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q106652",
+    "nameEn": "Scottish Highlands",
+    "nameJa": "ハイランド地方"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "496243": {
+  "filmTitle": "Parasite",
+  "filmTitleJa": "パラサイト 半地下の家族",
+  "locations": [
+   {
+    "qid": "Q42061",
+    "nameEn": "Goyang",
+    "nameJa": "高陽市"
+   },
+   {
+    "qid": "Q42140",
+    "nameEn": "Jeonju",
+    "nameJa": "全州市"
+   },
+   {
+    "qid": "Q8684",
+    "nameEn": "Seoul",
+    "nameJa": "ソウル特別市"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "284054": {
+  "filmTitle": "Black Panther",
+  "filmTitleJa": "ブラックパンサー",
+  "locations": [
+   {
+    "qid": "Q23556",
+    "nameEn": "Atlanta",
+    "nameJa": "アトランタ"
+   },
+   {
+    "qid": "Q16520",
+    "nameEn": "Busan",
+    "nameJa": "釜山広域市"
+   },
+   {
+    "qid": "Q500397",
+    "nameEn": "Bwindi Impenetrable National Park",
+    "nameJa": "ブウィンディ原生国立公園"
+   },
+   {
+    "qid": "Q24075247",
+    "nameEn": "Pinewood Atlanta Studios",
+    "nameJa": null
+   },
+   {
+    "qid": "Q838928",
+    "nameEn": "Rwenzori Mountains National Park",
+    "nameJa": "ルウェンゾリ山地国立公園"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "324857": {
+  "filmTitle": "Spider-Man: Into the Spider-Verse",
+  "filmTitleJa": "スパイダーマン：スパイダーバース",
+  "locations": [
+   {
+    "qid": "Q18419",
+    "nameEn": "Brooklyn",
+    "nameJa": "ブルックリン区"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "284053": {
+  "filmTitle": "Thor: Ragnarok",
+  "filmTitleJa": "マイティ・ソー バトルロイヤル",
+  "locations": [
+   {
+    "qid": "Q1227891",
+    "nameEn": "Dirk Hartog Island",
+    "nameJa": "ダークハートッグ島"
+   },
+   {
+    "qid": "Q36074",
+    "nameEn": "Queensland",
+    "nameJa": "クイーンズランド州"
+   },
+   {
+    "qid": "Q7930680",
+    "nameEn": "Village Roadshow Studios",
+    "nameJa": "ワーナー・ロードショー・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "776503": {
+  "filmTitle": "CODA",
+  "filmTitleJa": "コーダ あいのうた",
+  "locations": [
+   {
+    "qid": "Q49156",
+    "nameEn": "Gloucester",
+    "nameJa": "グロスター"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "530915": {
+  "filmTitle": "1917",
+  "filmTitleJa": "1917 命をかけた伝令",
+  "locations": [
+   {
+    "qid": "Q1414040",
+    "nameEn": "Govan",
+    "nameJa": "ガバン"
+   },
+   {
+    "qid": "Q5648547",
+    "nameEn": "Hankley Common",
+    "nameJa": "サリー州"
+   },
+   {
+    "qid": "Q1674405",
+    "nameEn": "Low Force",
+    "nameJa": null
+   },
+   {
+    "qid": "Q1472049",
+    "nameEn": "Salisbury Plain",
+    "nameJa": "Army Training Estate Salisbury Plain（SPTA）"
+   },
+   {
+    "qid": "Q2278256",
+    "nameEn": "Shepperton Studios",
+    "nameJa": "シェパートン・スタジオ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "526896": {
+  "filmTitle": "Morbius",
+  "filmTitleJa": "モービウス",
+  "locations": [
+   {
+    "qid": "Q23556",
+    "nameEn": "Atlanta",
+    "nameJa": "アトランタ"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q18125",
+    "nameEn": "Manchester",
+    "nameJa": "マンチェスター"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "453395": {
+  "filmTitle": "Doctor Strange in the Multiverse of Madness",
+  "filmTitleJa": "ドクター・ストレンジ/マルチバース・オブ・マッドネス",
+  "locations": [
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q23157",
+    "nameEn": "Somerset",
+    "nameJa": "サマセット"
+   },
+   {
+    "qid": "Q23276",
+    "nameEn": "Surrey",
+    "nameJa": "サリー"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "798286": {
+  "filmTitle": "Beau Is Afraid",
+  "filmTitleJa": "ボーはおそれている",
+  "locations": [
+   {
+    "qid": "Q340",
+    "nameEn": "Montreal",
+    "nameJa": "モントリオール"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "425274": {
+  "filmTitle": "Now You See Me: Now You Don't",
+  "filmTitleJa": "グランド・イリュージョン／ダイヤモンド・ミッション",
+  "locations": [
+   {
+    "qid": "Q12892",
+    "nameEn": "Antwerp",
+    "nameJa": "アントウェルペン"
+   },
+   {
+    "qid": "Q1781",
+    "nameEn": "Budapest",
+    "nameJa": "ブダペスト"
+   },
+   {
+    "qid": "Q840886",
+    "nameEn": "Museum of Fine Arts",
+    "nameJa": "ブダペスト国立西洋美術館"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "555604": {
+  "filmTitle": "Guillermo del Toro's Pinocchio",
+  "filmTitleJa": "ギレルモ・デル・トロのピノッキオ",
+  "locations": [
+   {
+    "qid": "Q6106",
+    "nameEn": "Portland",
+    "nameJa": "ポートランド"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "593643": {
+  "filmTitle": "The Menu",
+  "filmTitleJa": "ザ・メニュー",
+  "locations": [
+   {
+    "qid": "Q83813",
+    "nameEn": "Savannah",
+    "nameJa": "サヴァンナ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "912649": {
+  "filmTitle": "Venom: The Last Dance",
+  "filmTitleJa": "ヴェノム：ザ・ラストダンス",
+  "locations": [
+   {
+    "qid": "Q162615",
+    "nameEn": "Cartagena",
+    "nameJa": "カルタヘナ"
+   },
+   {
+    "qid": "Q5739766",
+    "nameEn": "Parque Regional de Calblanque",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "648878": {
+  "filmTitle": "Eddington",
+  "filmTitleJa": "エディントンへようこそ",
+  "locations": [
+   {
+    "qid": "Q431932",
+    "nameEn": "Truth or Consequences",
+    "nameJa": "トゥルース・オア・コンシクエンシーズ"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "616037": {
+  "filmTitle": "Thor: Love and Thunder",
+  "filmTitleJa": "ソー：ラブ＆サンダー",
+  "locations": [
+   {
+    "qid": "Q919514",
+    "nameEn": "Disney Studios Australia",
+    "nameJa": "FOXスタジオ・オーストラリア"
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ },
+ "1121612": {
+  "filmTitle": "No More Bets",
+  "filmTitleJa": "ノー・モア・ベット: 孤注",
+  "locations": [
+   {
+    "qid": "Q11125742",
+    "nameEn": "Avenida do Infante D. Henrique",
+    "nameJa": null
+   },
+   {
+    "qid": "Q122761997",
+    "nameEn": "Calçada da Igreja de S. Lázaro",
+    "nameJa": null
+   },
+   {
+    "qid": "Q5639382",
+    "nameEn": "Hainan University",
+    "nameJa": "海南大学"
+   },
+   {
+    "qid": "Q121151142",
+    "nameEn": "Iec Long Firecracker Factory",
+    "nameJa": null
+   },
+   {
+    "qid": "Q120909237",
+    "nameEn": "Rua do Almirante Sérgio",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / property P915 (filming location)"
+ }
+}

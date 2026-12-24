@@ -1,0 +1,64 @@
+{
+ "links": [
+  {
+   "filmTmdb": 105,
+   "filmTitle": "Back to the Future",
+   "filmTitleJa": "バック・トゥ・ザ・フューチャー",
+   "filmYear": 1985,
+   "soundSongId": 20,
+   "soundSongTitle": "Johnny B. Goode",
+   "singer": "Chuck Berry",
+   "relation": "featured_in_film",
+   "evidence": "映画『バック・トゥ・ザ・フューチャー』の劇中でも引用された (SOUND facts)",
+   "source": "SOUND room data (sound-trending-order-2026-12-23/site songs-core.js / data-core.js), bg/facts text verified by reading"
+  },
+  {
+   "filmTmdb": 862,
+   "filmTitle": "Toy Story",
+   "filmTitleJa": "トイ・ストーリー",
+   "filmYear": 1995,
+   "soundSongId": 127,
+   "soundSongTitle": "Let It Go",
+   "singer": "Idina Menzel",
+   "relation": "film_song",
+   "evidence": "映画『アナと雪の女王』の劇中歌 (SOUND bg)",
+   "source": "SOUND room data (sound-trending-order-2026-12-23/site songs-core.js / data-core.js), bg/facts text verified by reading"
+  },
+  {
+   "filmTmdb": 372058,
+   "filmTitle": "Your Name.",
+   "filmTitleJa": "君の名は。",
+   "filmYear": 2016,
+   "soundSongId": 147,
+   "soundSongTitle": "前前前世",
+   "singer": "野田洋次郎 (Yojiro Noda / RADWIMPS)",
+   "relation": "written_for_film",
+   "evidence": "RADWIMPS が映画『君の名は。』のために書き下ろした楽曲群の中心曲 (SOUND bg)",
+   "source": "SOUND room data (sound-trending-order-2026-12-23/site songs-core.js / data-core.js), bg/facts text verified by reading"
+  },
+  {
+   "filmTmdb": 630,
+   "filmTitle": "The Wizard of Oz",
+   "filmTitleJa": "オズの魔法使",
+   "filmYear": 1939,
+   "soundSongId": 172,
+   "soundSongTitle": "Over the Rainbow",
+   "singer": "Judy Garland",
+   "relation": "written_for_film",
+   "evidence": "映画『オズの魔法使』(1939) のために書かれ (SOUND bg)",
+   "source": "SOUND room data (sound-trending-order-2026-12-23/site songs-core.js / data-core.js), bg/facts text verified by reading"
+  },
+  {
+   "filmTmdb": 1218925,
+   "filmTitle": "Chainsaw Man - The Movie: Reze Arc",
+   "filmTitleJa": "劇場版 チェンソーマン レゼ篇",
+   "filmYear": 2025,
+   "soundSongId": 140,
+   "soundSongTitle": "IRIS OUT",
+   "singer": "米津玄師 (Kenshi Yonezu)",
+   "relation": "theme_song",
+   "evidence": "劇場版『チェンソーマン レゼ篇』の主題歌 (SOUND bg)",
+   "source": "SOUND room data (sound-trending-order-2026-12-23/site songs-core.js / data-core.js), bg/facts text verified by reading"
+  }
+ ]
+}

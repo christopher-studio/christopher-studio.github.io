@@ -1,0 +1,12 @@
+/* elements-addon.css — FILM 部屋別カード要素追加 (分離アドオン)
+ * 接頭辞 re- のクラスのみを使う。既存デザインには干渉しない。 */
+.re-film-elements { margin-top: 1.2em; padding-top: 1em; border-top: 1px solid rgba(128,128,128,.35); }
+.re-film-elements .re-h { font-size: 1.05em; margin: 0 0 .6em; }
+.re-film-elements .re-block { margin: 0 0 .9em; }
+.re-film-elements .re-block h4 { font-size: .92em; margin: 0 0 .35em; opacity: .85; }
+.re-film-elements .re-row { margin: .15em 0; }
+.re-film-elements .re-note { font-size: .85em; opacity: .75; }
+.re-film-elements .re-by { opacity: .7; font-size: .88em; }
+.re-film-elements .re-chips { display: flex; flex-wrap: wrap; gap: .35em; }
+.re-film-elements .re-chip { border: 1px solid rgba(128,128,128,.45); border-radius: 999px; padding: .12em .6em; font-size: .88em; }
+.re-film-elements .re-src { font-size: .75em; opacity: .55; margin-top: .3em; }

@@ -1,0 +1,4200 @@
+{
+ "433": {
+  "filmTitle": "Mary Poppins",
+  "filmTitleJa": "メリー・ポピンズ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q24273016",
+    "en": "Mary Poppins",
+    "ja": null
+   }
+  ]
+ },
+ "670": {
+  "filmTitle": "Oldboy",
+  "filmTitleJa": "オールド・ボーイ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q483605",
+    "en": "The Vengeance Trilogy",
+    "ja": null
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "353081": {
+  "filmTitle": "Mission: Impossible - Fallout",
+  "filmTitleJa": "ミッション：インポッシブル／フォールアウト",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1356213",
+    "en": "Mission: Impossible",
+    "ja": "ミッション:インポッシブルシリーズ"
+   }
+  ]
+ },
+ "557": {
+  "filmTitle": "Spider-Man",
+  "filmTitleJa": "スパイダーマン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q18636789",
+    "en": "Spider-Man trilogy",
+    "ja": "スパイダーマントリロジー"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 558,
+    "title": "Spider-Man 2"
+   }
+  ]
+ },
+ "630": {
+  "filmTitle": "The Wizard of Oz",
+  "filmTitleJa": "オズの魔法使",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q5433076",
+    "en": "Family Classics",
+    "ja": null
+   }
+  ]
+ },
+ "36557": {
+  "filmTitle": "Casino Royale",
+  "filmTitleJa": "007／カジノ・ロワイヤル",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2484680",
+    "en": "James Bond",
+    "ja": "ジェームス・ボンド"
+   },
+   {
+    "qid": "Q26451486",
+    "en": "Eon James Bond series",
+    "ja": null
+   }
+  ]
+ },
+ "293660": {
+  "filmTitle": "Deadpool",
+  "filmTitleJa": "デッドプール",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q29559108",
+    "en": "Deadpool",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 127585,
+    "title": "X-Men: Days of Future Past"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 246655,
+    "title": "X-Men: Apocalypse"
+   }
+  ]
+ },
+ "105": {
+  "filmTitle": "Back to the Future",
+  "filmTitleJa": "バック・トゥ・ザ・フューチャー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q91558",
+    "en": "Back to the Future",
+    "ja": "バック・トゥ・ザ・フューチャーシリーズ"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 165,
+    "title": "Back to the Future Part II"
+   }
+  ]
+ },
+ "10882": {
+  "filmTitle": "Sleeping Beauty",
+  "filmTitleJa": "眠れる森の美女",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "271110": {
+  "filmTitle": "Captain America: Civil War",
+  "filmTitleJa": "シビル・ウォー／キャプテン・アメリカ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q17385223",
+    "en": "Captain America",
+    "ja": "キャプテン・アメリカ"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   }
+  ]
+ },
+ "81": {
+  "filmTitle": "Warriors of the Wind",
+  "filmTitleJa": "風の谷のナウシカ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "616037": {
+  "filmTitle": "Thor: Love and Thunder",
+  "filmTitleJa": "ソー：ラブ＆サンダー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q62604229",
+    "en": "Marvel Cinematic Universe Phase Four",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ4"
+   },
+   {
+    "qid": "Q88306753",
+    "en": "Thor",
+    "ja": null
+   }
+  ]
+ },
+ "299537": {
+  "filmTitle": "Captain Marvel",
+  "filmTitleJa": "キャプテン・マーベル",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   }
+  ]
+ },
+ "10340": {
+  "filmTitle": "Lady and the Tramp",
+  "filmTitleJa": "わんわん物語",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   },
+   {
+    "qid": "Q123289855",
+    "en": "Lady and the Tramp film series",
+    "ja": null
+   }
+  ]
+ },
+ "329": {
+  "filmTitle": "Jurassic Park",
+  "filmTitleJa": "ジュラシック・パーク",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q17862144",
+    "en": "Jurassic Park",
+    "ja": null
+   }
+  ]
+ },
+ "843": {
+  "filmTitle": "In the Mood for Love",
+  "filmTitleJa": "花様年華",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q18124780",
+    "en": "Love trilogy",
+    "ja": null
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "152601": {
+  "filmTitle": "Her",
+  "filmTitleJa": "her／世界でひとつの彼女",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "948": {
+  "filmTitle": "Halloween",
+  "filmTitleJa": "ハロウィン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1364022",
+    "en": "Halloween",
+    "ja": "ハロウィン"
+   }
+  ]
+ },
+ "150540": {
+  "filmTitle": "Inside Out",
+  "filmTitleJa": "インサイド・ヘッド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q113956747",
+    "en": "Inside Out",
+    "ja": "インサイド・アウト"
+   },
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "756": {
+  "filmTitle": "Fantasia",
+  "filmTitleJa": "ファンタジア",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "1979": {
+  "filmTitle": "Fantastic Four: Rise of the Silver Surfer",
+  "filmTitleJa": "ファンタスティック・フォー：銀河の危機",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q65600626",
+    "en": "Fantastic Four",
+    "ja": null
+   }
+  ]
+ },
+ "431": {
+  "filmTitle": "Cube",
+  "filmTitleJa": "CUBE",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q3497950",
+    "en": "Cube",
+    "ja": null
+   }
+  ]
+ },
+ "1949": {
+  "filmTitle": "Zodiac",
+  "filmTitleJa": "ゾディアック",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "1250": {
+  "filmTitle": "Ghost Rider",
+  "filmTitleJa": "ゴーストライダー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q55664173",
+    "en": "Ghost Rider",
+    "ja": null
+   }
+  ]
+ },
+ "343668": {
+  "filmTitle": "Kingsman: The Golden Circle",
+  "filmTitleJa": "キングスマン：ゴールデン・サークル",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q44099631",
+    "en": "Kingsman",
+    "ja": null
+   }
+  ]
+ },
+ "12092": {
+  "filmTitle": "Alice in Wonderland",
+  "filmTitleJa": "ふしぎの国のアリス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "408": {
+  "filmTitle": "Snow White and the Seven Dwarfs",
+  "filmTitleJa": "白雪姫",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "2501": {
+  "filmTitle": "The Bourne Identity",
+  "filmTitleJa": "ボーン・アイデンティティー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q868683",
+    "en": "Bourne franchise",
+    "ja": "ボーンシリーズ"
+   }
+  ]
+ },
+ "1891": {
+  "filmTitle": "The Empire Strikes Back",
+  "filmTitleJa": "スター・ウォーズ エピソード５／帝国の逆襲",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q22092344",
+    "en": "Star Wars",
+    "ja": "スター・ウォーズ"
+   },
+   {
+    "qid": "Q25540859",
+    "en": "Star Wars original trilogy",
+    "ja": "スター・ウォーズ三部作"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 11,
+    "title": "Star Wars"
+   }
+  ]
+ },
+ "163": {
+  "filmTitle": "Ocean's Twelve",
+  "filmTitleJa": "オーシャンズ12",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q4463076",
+    "en": "Ocean's",
+    "ja": "オーシャンズ"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 161,
+    "title": "Ocean's Eleven"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 298,
+    "title": "Ocean's Thirteen"
+   }
+  ]
+ },
+ "240": {
+  "filmTitle": "The Godfather Part II",
+  "filmTitleJa": "ゴッドファーザー PART II",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q3225260",
+    "en": "The Godfather",
+    "ja": "ゴッドファーザー"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 238,
+    "title": "The Godfather"
+   }
+  ]
+ },
+ "238": {
+  "filmTitle": "The Godfather",
+  "filmTitleJa": "ゴッドファーザー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q3225260",
+    "en": "The Godfather",
+    "ja": "ゴッドファーザー"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 240,
+    "title": "The Godfather Part II"
+   }
+  ]
+ },
+ "76170": {
+  "filmTitle": "The Wolverine",
+  "filmTitleJa": "ウルヴァリン：SAMURAI",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q18286530",
+    "en": "Wolverine",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 2080,
+    "title": "X-Men Origins: Wolverine"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 263115,
+    "title": "Logan"
+   }
+  ]
+ },
+ "161": {
+  "filmTitle": "Ocean's Eleven",
+  "filmTitleJa": "オーシャンズ11",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q4463076",
+    "en": "Ocean's",
+    "ja": "オーシャンズ"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 163,
+    "title": "Ocean's Twelve"
+   }
+  ]
+ },
+ "9480": {
+  "filmTitle": "Daredevil",
+  "filmTitleJa": "デアデビル",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "followedBy": [
+   {
+    "tmdb": 9947,
+    "title": "Elektra"
+   }
+  ]
+ },
+ "14160": {
+  "filmTitle": "Up",
+  "filmTitleJa": "カールじいさんの空飛ぶ家",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   }
+  ]
+ },
+ "4960": {
+  "filmTitle": "Synecdoche, New York",
+  "filmTitleJa": "脳内ニューヨーク",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "102382": {
+  "filmTitle": "The Amazing Spider-Man 2",
+  "filmTitleJa": "アメイジング・スパイダーマン2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q18636794",
+    "en": "The Amazing Spider-Man",
+    "ja": "アメイジング・スパイダーマン"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 1930,
+    "title": "The Amazing Spider-Man"
+   }
+  ]
+ },
+ "447365": {
+  "filmTitle": "Guardians of the Galaxy Vol. 3",
+  "filmTitleJa": "ガーディアンズ・オブ・ギャラクシー：VOLUME 3",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q113292798",
+    "en": "The Multiverse Saga",
+    "ja": "ザ・マルティヴァース・サーガ"
+   },
+   {
+    "qid": "Q104643359",
+    "en": "Marvel Cinematic Universe Phase Five",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ5"
+   },
+   {
+    "qid": "Q29226413",
+    "en": "Guardians of the Galaxy",
+    "ja": null
+   }
+  ]
+ },
+ "298": {
+  "filmTitle": "Ocean's Thirteen",
+  "filmTitleJa": "オーシャンズ13",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q4463076",
+    "en": "Ocean's",
+    "ja": "オーシャンズ"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 163,
+    "title": "Ocean's Twelve"
+   }
+  ]
+ },
+ "14572": {
+  "filmTitle": "Patlabor 2: The Movie",
+  "filmTitleJa": "機動警察パトレイバー2 the Movie",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 14571,
+    "title": "Patlabor: The Movie"
+   }
+  ]
+ },
+ "2062": {
+  "filmTitle": "Ratatouille",
+  "filmTitleJa": "レミーのおいしいレストラン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "335983": {
+  "filmTitle": "Venom",
+  "filmTitleJa": "ヴェノム",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q55537283",
+    "en": "Sony's Spider-Man Universe",
+    "ja": "ソニー・マーベル・ユニバース"
+   },
+   {
+    "qid": "Q109311969",
+    "en": "Venom",
+    "ja": null
+   }
+  ]
+ },
+ "12477": {
+  "filmTitle": "Grave of the Fireflies",
+  "filmTitleJa": "火垂るの墓",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "242828": {
+  "filmTitle": "When Marnie Was There",
+  "filmTitleJa": "思い出のマーニー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "900667": {
+  "filmTitle": "One Piece Film Red",
+  "filmTitleJa": "ONE PIECE FILM RED",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q4431905",
+    "en": "One Piece",
+    "ja": "劇場版ONE PIECE"
+   }
+  ]
+ },
+ "634492": {
+  "filmTitle": "Madame Web",
+  "filmTitleJa": "マダム・ウェブ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q55537283",
+    "en": "Sony's Spider-Man Universe",
+    "ja": "ソニー・マーベル・ユニバース"
+   }
+  ]
+ },
+ "11544": {
+  "filmTitle": "Lilo & Stitch",
+  "filmTitleJa": "リロ・アンド・スティッチ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q6548398",
+    "en": "Lilo & Stitch",
+    "ja": "リロ・アンド・スティッチ"
+   },
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "429617": {
+  "filmTitle": "Spider-Man: Far From Home",
+  "filmTitleJa": "スパイダーマン：ファー・フロム・ホーム",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q99600913",
+    "en": "Spider-Man",
+    "ja": "スパイダーマン"
+   }
+  ]
+ },
+ "679": {
+  "filmTitle": "Aliens",
+  "filmTitleJa": "エイリアン2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1990792",
+    "en": "Alien",
+    "ja": "エイリアン"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 348,
+    "title": "Alien"
+   }
+  ]
+ },
+ "13056": {
+  "filmTitle": "Punisher: War Zone",
+  "filmTitleJa": "パニッシャー：ウォー・ゾーン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 7220,
+    "title": "The Punisher"
+   }
+  ]
+ },
+ "6016": {
+  "filmTitle": "The Good Thief",
+  "filmTitleJa": "The Good Thief",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "basedOn": [
+   {
+    "tmdb": 26030,
+    "title": "Bob le Flambeur"
+   }
+  ]
+ },
+ "585": {
+  "filmTitle": "Monsters, Inc.",
+  "filmTitleJa": "モンスターズ・インク",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q6902872",
+    "en": "Monsters, Inc.",
+    "ja": "モンスターズ・インク"
+   },
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   }
+  ]
+ },
+ "683127": {
+  "filmTitle": "Earwig and the Witch",
+  "filmTitleJa": "アーヤと魔女",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "348": {
+  "filmTitle": "Alien",
+  "filmTitleJa": "エイリアン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1990792",
+    "en": "Alien",
+    "ja": "エイリアン"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 679,
+    "title": "Aliens"
+   }
+  ]
+ },
+ "598": {
+  "filmTitle": "City of God",
+  "filmTitleJa": "シティ・オブ・ゴッド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "100402": {
+  "filmTitle": "Captain America: The Winter Soldier",
+  "filmTitleJa": "キャプテン・アメリカ／ウィンター・ソルジャー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q17385223",
+    "en": "Captain America",
+    "ja": "キャプテン・アメリカ"
+   },
+   {
+    "qid": "Q51963356",
+    "en": "Marvel Cinematic Universe Phase Two",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ2"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   }
+  ]
+ },
+ "277834": {
+  "filmTitle": "Moana",
+  "filmTitleJa": "モアナと伝説の海",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "51739": {
+  "filmTitle": "Arrietty",
+  "filmTitleJa": "借りぐらしのアリエッティ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "10191": {
+  "filmTitle": "How to Train Your Dragon",
+  "filmTitleJa": "ヒックとドラゴン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26196748",
+    "en": "DreamWorks Animation feature films",
+    "ja": null
+   },
+   {
+    "qid": "Q98120630",
+    "en": "How to Train Your Dragon",
+    "ja": null
+   }
+  ]
+ },
+ "822119": {
+  "filmTitle": "Captain America: Brave New World",
+  "filmTitleJa": "キャプテン・アメリカ：ブレイブ・ニュー・ワールド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q17385223",
+    "en": "Captain America",
+    "ja": "キャプテン・アメリカ"
+   },
+   {
+    "qid": "Q113292798",
+    "en": "The Multiverse Saga",
+    "ja": "ザ・マルティヴァース・サーガ"
+   },
+   {
+    "qid": "Q104643359",
+    "en": "Marvel Cinematic Universe Phase Five",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ5"
+   }
+  ]
+ },
+ "9552": {
+  "filmTitle": "The Exorcist",
+  "filmTitleJa": "エクソシスト",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q7732814",
+    "en": "The Exorcist",
+    "ja": "エクソシストシリーズ"
+   }
+  ]
+ },
+ "129": {
+  "filmTitle": "Spirited Away",
+  "filmTitleJa": "千と千尋の神隠し",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "808": {
+  "filmTitle": "Shrek",
+  "filmTitleJa": "シュレック",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q61946928",
+    "en": "Shrek",
+    "ja": null
+   }
+  ]
+ },
+ "559": {
+  "filmTitle": "Spider-Man 3",
+  "filmTitleJa": "スパイダーマン3",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q18636789",
+    "en": "Spider-Man trilogy",
+    "ja": "スパイダーマントリロジー"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 558,
+    "title": "Spider-Man 2"
+   }
+  ]
+ },
+ "49018": {
+  "filmTitle": "Insidious",
+  "filmTitleJa": "インシディアス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q16997013",
+    "en": "Insidious",
+    "ja": null
+   }
+  ]
+ },
+ "617126": {
+  "filmTitle": "The Fantastic 4: First Steps",
+  "filmTitleJa": "ファンタスティック４：ファースト・ステップ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q113292798",
+    "en": "The Multiverse Saga",
+    "ja": "ザ・マルティヴァース・サーガ"
+   },
+   {
+    "qid": "Q113281347",
+    "en": "Marvel Cinematic Universe Phase Six",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ6"
+   }
+  ]
+ },
+ "663509": {
+  "filmTitle": "Kaiji: Final Game",
+  "filmTitleJa": "カイジ ファイナルゲーム",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 106417,
+    "title": "Kaiji 2: The Ultimate Gambler"
+   }
+  ]
+ },
+ "8587": {
+  "filmTitle": "The Lion King",
+  "filmTitleJa": "ライオン・キング",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "83389": {
+  "filmTitle": "From Up on Poppy Hill",
+  "filmTitleJa": "コクリコ坂から",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "37961": {
+  "filmTitle": "Kaiji: The Ultimate Gambler",
+  "filmTitleJa": "カイジ 人生逆転ゲーム",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "followedBy": [
+   {
+    "tmdb": 106417,
+    "title": "Kaiji 2: The Ultimate Gambler"
+   }
+  ]
+ },
+ "21832": {
+  "filmTitle": "Neon Genesis Evangelion: Death and Rebirth",
+  "filmTitleJa": "新世紀エヴァンゲリオン劇場版 シト新生",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "followedBy": [
+   {
+    "tmdb": 18491,
+    "title": "Neon Genesis Evangelion: The End of Evangelion"
+   }
+  ]
+ },
+ "2671": {
+  "filmTitle": "Ring",
+  "filmTitleJa": "リング",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q55642328",
+    "en": "The Ring",
+    "ja": null
+   }
+  ]
+ },
+ "284054": {
+  "filmTitle": "Black Panther",
+  "filmTitleJa": "ブラックパンサー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q76127371",
+    "en": "Black Panther",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 505642,
+    "title": "Black Panther: Wakanda Forever"
+   }
+  ]
+ },
+ "453395": {
+  "filmTitle": "Doctor Strange in the Multiverse of Madness",
+  "filmTitleJa": "ドクター・ストレンジ/マルチバース・オブ・マッドネス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q62604229",
+    "en": "Marvel Cinematic Universe Phase Four",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ4"
+   },
+   {
+    "qid": "Q76126275",
+    "en": "Doctor Strange",
+    "ja": null
+   }
+  ]
+ },
+ "299534": {
+  "filmTitle": "Avengers: Endgame",
+  "filmTitleJa": "アベンジャーズ／エンドゲーム",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q20021634",
+    "en": "Avengers",
+    "ja": null
+   }
+  ]
+ },
+ "7220": {
+  "filmTitle": "The Punisher",
+  "filmTitleJa": "パニッシャー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "followedBy": [
+   {
+    "tmdb": 13056,
+    "title": "Punisher: War Zone"
+   }
+  ]
+ },
+ "38": {
+  "filmTitle": "Eternal Sunshine of the Spotless Mind",
+  "filmTitleJa": "エターナル・サンシャイン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "86829": {
+  "filmTitle": "Inside Llewyn Davis",
+  "filmTitleJa": "インサイド・ルーウィン・デイヴィス 名もなき男の歌",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "953": {
+  "filmTitle": "Madagascar",
+  "filmTitleJa": "マダガスカル",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26196748",
+    "en": "DreamWorks Animation feature films",
+    "ja": null
+   },
+   {
+    "qid": "Q98123293",
+    "en": "Madagascar",
+    "ja": null
+   }
+  ]
+ },
+ "3170": {
+  "filmTitle": "Bambi",
+  "filmTitleJa": "バンビ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "912649": {
+  "filmTitle": "Venom: The Last Dance",
+  "filmTitleJa": "ヴェノム：ザ・ラストダンス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q55537283",
+    "en": "Sony's Spider-Man Universe",
+    "ja": "ソニー・マーベル・ユニバース"
+   },
+   {
+    "qid": "Q109311969",
+    "en": "Venom",
+    "ja": null
+   }
+  ]
+ },
+ "252168": {
+  "filmTitle": "From Vegas to Macau",
+  "filmTitleJa": "ゴッド・ギャンブラー レジェンド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q21015045",
+    "en": "From Vegas to Macau",
+    "ja": null
+   }
+  ]
+ },
+ "11314": {
+  "filmTitle": "Koyaanisqatsi",
+  "filmTitleJa": "コヤニスカッツィ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1377429",
+    "en": "Qatsi trilogy",
+    "ja": null
+   }
+  ]
+ },
+ "37933": {
+  "filmTitle": "Tales from Earthsea",
+  "filmTitleJa": "ゲド戦記",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "76341": {
+  "filmTitle": "Mad Max: Fury Road",
+  "filmTitleJa": "マッドマックス 怒りのデス・ロード",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q3275141",
+    "en": "Mad Max",
+    "ja": "マッドマックス"
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "12": {
+  "filmTitle": "Finding Nemo",
+  "filmTitleJa": "ファインディング・ニモ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   },
+   {
+    "qid": "Q135895766",
+    "en": "Finding Nemo",
+    "ja": null
+   }
+  ]
+ },
+ "37799": {
+  "filmTitle": "The Social Network",
+  "filmTitleJa": "ソーシャル・ネットワーク",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "218": {
+  "filmTitle": "The Terminator",
+  "filmTitleJa": "ターミネーター",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q98063049",
+    "en": "Terminator",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 280,
+    "title": "Terminator 2: Judgment Day"
+   }
+  ]
+ },
+ "1726": {
+  "filmTitle": "Iron Man",
+  "filmTitleJa": "アイアンマン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   }
+  ]
+ },
+ "246655": {
+  "filmTitle": "X-Men: Apocalypse",
+  "filmTitleJa": "X-MEN：アポカリプス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q28865118",
+    "en": "X-Men Beginnings",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 127585,
+    "title": "X-Men: Days of Future Past"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 263115,
+    "title": "Logan"
+   }
+  ]
+ },
+ "269149": {
+  "filmTitle": "Zootopia",
+  "filmTitleJa": "ズートピア",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   },
+   {
+    "qid": "Q137809739",
+    "en": "Zootopia",
+    "ja": null
+   }
+  ]
+ },
+ "106417": {
+  "filmTitle": "Kaiji 2: The Ultimate Gambler",
+  "filmTitleJa": "カイジ2 人生奪回ゲーム",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 37961,
+    "title": "Kaiji: The Ultimate Gambler"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 663509,
+    "title": "Kaiji: Final Game"
+   }
+  ]
+ },
+ "476669": {
+  "filmTitle": "The King's Man",
+  "filmTitleJa": "キングスマン：ファースト・エージェント",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q17018738",
+    "en": "Kingsman",
+    "ja": "キングスマン:ザ・シークレット・サービス"
+   }
+  ]
+ },
+ "7443": {
+  "filmTitle": "Chicken Run",
+  "filmTitleJa": "チキンラン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26196748",
+    "en": "DreamWorks Animation feature films",
+    "ja": null
+   }
+  ]
+ },
+ "10195": {
+  "filmTitle": "Thor",
+  "filmTitleJa": "マイティ・ソー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963292",
+    "en": "Marvel Cinematic Universe Phase One",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ1"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q88306753",
+    "en": "Thor",
+    "ja": null
+   }
+  ]
+ },
+ "312221": {
+  "filmTitle": "Creed",
+  "filmTitleJa": "クリード  チャンプを継ぐ男",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1078084",
+    "en": "Rocky",
+    "ja": "ロッキー"
+   }
+  ]
+ },
+ "9806": {
+  "filmTitle": "The Incredibles",
+  "filmTitleJa": "Mr.インクレディブル",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   },
+   {
+    "qid": "Q55360232",
+    "en": "The Incredibles",
+    "ja": null
+   }
+  ]
+ },
+ "12230": {
+  "filmTitle": "One Hundred and One Dalmatians",
+  "filmTitleJa": "101匹わんちゃん",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "165": {
+  "filmTitle": "Back to the Future Part II",
+  "filmTitleJa": "バック・トゥ・ザ・フューチャー PART2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q91558",
+    "en": "Back to the Future",
+    "ja": "バック・トゥ・ザ・フューチャーシリーズ"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 105,
+    "title": "Back to the Future"
+   }
+  ]
+ },
+ "363088": {
+  "filmTitle": "Ant-Man and the Wasp",
+  "filmTitleJa": "アントマン&ワスプ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q55480935",
+    "en": "Ant-Man",
+    "ja": null
+   }
+  ]
+ },
+ "146": {
+  "filmTitle": "Crouching Tiger, Hidden Dragon",
+  "filmTitleJa": "グリーン・デスティニー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "290865": {
+  "filmTitle": "Tazza: The Hidden Card",
+  "filmTitleJa": "タチャ 神の手",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 38015,
+    "title": "Tazza: The High Rollers"
+   }
+  ]
+ },
+ "37903": {
+  "filmTitle": "The White Ribbon",
+  "filmTitleJa": "白いリボン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "155": {
+  "filmTitle": "The Dark Knight",
+  "filmTitleJa": "ダークナイト",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2111133",
+    "en": "Batman in film",
+    "ja": "バットマンの映画作品"
+   },
+   {
+    "qid": "Q12859908",
+    "en": "The Dark Knight trilogy",
+    "ja": null
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "9502": {
+  "filmTitle": "Kung Fu Panda",
+  "filmTitleJa": "カンフー・パンダ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2081372",
+    "en": "Kung Fu Panda",
+    "ja": "カンフー・パンダシリーズ"
+   }
+  ]
+ },
+ "533": {
+  "filmTitle": "Wallace & Gromit: The Curse of the Were-Rabbit",
+  "filmTitleJa": "ウォレスとグルミット 野菜畑で大ピンチ！",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26196748",
+    "en": "DreamWorks Animation feature films",
+    "ja": null
+   }
+  ]
+ },
+ "497698": {
+  "filmTitle": "Black Widow",
+  "filmTitleJa": "ブラック・ウィドウ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q62604229",
+    "en": "Marvel Cinematic Universe Phase Four",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ4"
+   }
+  ]
+ },
+ "38757": {
+  "filmTitle": "Tangled",
+  "filmTitleJa": "塔の上のラプンツェル",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "501929": {
+  "filmTitle": "The Mitchells vs. the Machines",
+  "filmTitleJa": "ミッチェル家とマシンの反乱",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q65071834",
+    "en": "list of Sony Pictures Animation productions",
+    "ja": "ソニー・ピクチャーズ・アニメーション作品一覧"
+   }
+  ]
+ },
+ "580489": {
+  "filmTitle": "Venom: Let There Be Carnage",
+  "filmTitleJa": "ヴェノム：レット・ゼア・ビー・カーネイジ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q55537283",
+    "en": "Sony's Spider-Man Universe",
+    "ja": "ソニー・マーベル・ユニバース"
+   },
+   {
+    "qid": "Q109311969",
+    "en": "Venom",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 912649,
+    "title": "Venom: The Last Dance"
+   }
+  ]
+ },
+ "10681": {
+  "filmTitle": "WALL·E",
+  "filmTitleJa": "ウォーリー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "315635": {
+  "filmTitle": "Spider-Man: Homecoming",
+  "filmTitleJa": "スパイダーマン：ホームカミング",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q99600913",
+    "en": "Spider-Man",
+    "ja": "スパイダーマン"
+   }
+  ]
+ },
+ "99861": {
+  "filmTitle": "Avengers: Age of Ultron",
+  "filmTitleJa": "アベンジャーズ／エイジ・オブ・ウルトロン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963356",
+    "en": "Marvel Cinematic Universe Phase Two",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ2"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q20021634",
+    "en": "Avengers",
+    "ja": null
+   }
+  ]
+ },
+ "283566": {
+  "filmTitle": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+  "filmTitleJa": "シン・エヴァンゲリオン劇場版:||",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1142690",
+    "en": "Rebuild of Evangelion",
+    "ja": "ヱヴァンゲリヲン新劇場版"
+   }
+  ]
+ },
+ "445": {
+  "filmTitle": "Caché",
+  "filmTitleJa": "隠された記憶",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "45243": {
+  "filmTitle": "The Hangover Part II",
+  "filmTitleJa": "ハングオーバー!! 史上最悪の二日酔い、国境を越える",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1587838",
+    "en": "The Hangover",
+    "ja": "ハングオーバー!シリーズ"
+   }
+  ]
+ },
+ "539972": {
+  "filmTitle": "Kraven the Hunter",
+  "filmTitleJa": "クレイヴン・ザ・ハンター",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q55537283",
+    "en": "Sony's Spider-Man Universe",
+    "ja": "ソニー・マーベル・ユニバース"
+   }
+  ]
+ },
+ "10545": {
+  "filmTitle": "The Hunchback of Notre Dame",
+  "filmTitleJa": "ノートルダムの鐘",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "824": {
+  "filmTitle": "Moulin Rouge!",
+  "filmTitleJa": "ムーラン・ルージュ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q741849",
+    "en": "The Red Curtain Trilogy",
+    "ja": null
+   },
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "505642": {
+  "filmTitle": "Black Panther: Wakanda Forever",
+  "filmTitleJa": "ブラックパンサー／ワカンダ・フォーエバー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   }
+  ]
+ },
+ "97370": {
+  "filmTitle": "Under the Skin",
+  "filmTitleJa": "アンダー・ザ・スキン 種の捕食",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "15283": {
+  "filmTitle": "Pom Poko",
+  "filmTitleJa": "平成狸合戦ぽんぽこ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "526896": {
+  "filmTitle": "Morbius",
+  "filmTitleJa": "モービウス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q55537283",
+    "en": "Sony's Spider-Man Universe",
+    "ja": "ソニー・マーベル・ユニバース"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 580489,
+    "title": "Venom: Let There Be Carnage"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 539972,
+    "title": "Kraven the Hunter"
+   }
+  ]
+ },
+ "30497": {
+  "filmTitle": "The Texas Chain Saw Massacre",
+  "filmTitleJa": "悪魔のいけにえ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q80981",
+    "en": "The Texas Chainsaw Massacre",
+    "ja": "悪魔のいけにえ"
+   }
+  ]
+ },
+ "36657": {
+  "filmTitle": "X-Men",
+  "filmTitleJa": "X-MEN",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q28865116",
+    "en": "X-Men original trilogy",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 36658,
+    "title": "X2"
+   }
+  ]
+ },
+ "10020": {
+  "filmTitle": "Beauty and the Beast",
+  "filmTitleJa": "美女と野獣",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q906232",
+    "en": "Disney Renaissance",
+    "ja": "ディズニー・ルネサンス"
+   },
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "1003596": {
+  "filmTitle": "Avengers: Doomsday",
+  "filmTitleJa": "アベンジャーズ／ドゥームズデイ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q113281347",
+    "en": "Marvel Cinematic Universe Phase Six",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ6"
+   },
+   {
+    "qid": "Q20021634",
+    "en": "Avengers",
+    "ja": null
+   }
+  ]
+ },
+ "11360": {
+  "filmTitle": "Dumbo",
+  "filmTitleJa": "ダンボ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "109439": {
+  "filmTitle": "The Hangover Part III",
+  "filmTitleJa": "ハングオーバー!!! 最後の反省会",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1587838",
+    "en": "The Hangover",
+    "ja": "ハングオーバー!シリーズ"
+   }
+  ]
+ },
+ "102899": {
+  "filmTitle": "Ant-Man",
+  "filmTitleJa": "アントマン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963356",
+    "en": "Marvel Cinematic Universe Phase Two",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ2"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q55480935",
+    "en": "Ant-Man",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 363088,
+    "title": "Ant-Man and the Wasp"
+   }
+  ]
+ },
+ "12140": {
+  "filmTitle": "Ghost in the Shell 2: Innocence",
+  "filmTitleJa": "イノセンス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 9323,
+    "title": "Ghost in the Shell"
+   }
+  ]
+ },
+ "10228": {
+  "filmTitle": "Pokémon: The First Movie",
+  "filmTitleJa": "劇場版ポケットモンスター ミュウツーの逆襲",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q97138261",
+    "en": "Pokémon",
+    "ja": "ポケットモンスター (劇場版)"
+   }
+  ]
+ },
+ "441130": {
+  "filmTitle": "Wolfwalkers",
+  "filmTitleJa": "ウルフウォーカー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q123424328",
+    "en": "Irish Folklore Trilogy",
+    "ja": null
+   }
+  ]
+ },
+ "1930": {
+  "filmTitle": "The Amazing Spider-Man",
+  "filmTitleJa": "アメイジング・スパイダーマン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q18636794",
+    "en": "The Amazing Spider-Man",
+    "ja": "アメイジング・スパイダーマン"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 102382,
+    "title": "The Amazing Spider-Man 2"
+   }
+  ]
+ },
+ "354912": {
+  "filmTitle": "Coco",
+  "filmTitleJa": "リメンバー・ミー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   }
+  ]
+ },
+ "9426": {
+  "filmTitle": "The Fly",
+  "filmTitleJa": "ザ・フライ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q64481575",
+    "en": "The Fly",
+    "ja": null
+   }
+  ]
+ },
+ "36647": {
+  "filmTitle": "Blade",
+  "filmTitleJa": "ブレイド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q4923681",
+    "en": "Blade",
+    "ja": "ブライドシリーズ"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 36586,
+    "title": "Blade II"
+   }
+  ]
+ },
+ "747": {
+  "filmTitle": "Shaun of the Dead",
+  "filmTitleJa": "ショーン・オブ・ザ・デッド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q169604",
+    "en": "Three Flavours Cornetto trilogy",
+    "ja": "スリー・フレーバー・コルネット三部作"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 4638,
+    "title": "Hot Fuzz"
+   }
+  ]
+ },
+ "153": {
+  "filmTitle": "Lost in Translation",
+  "filmTitleJa": "ロスト・イン・トランスレーション",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "37797": {
+  "filmTitle": "Whisper of the Heart",
+  "filmTitleJa": "耳をすませば",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "12429": {
+  "filmTitle": "Ponyo",
+  "filmTitleJa": "崖の上のポニョ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "340102": {
+  "filmTitle": "The New Mutants",
+  "filmTitleJa": "ニュー・ミュータント",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   }
+  ]
+ },
+ "38015": {
+  "filmTitle": "Tazza: The High Rollers",
+  "filmTitleJa": "タチャ イカサマ師",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "followedBy": [
+   {
+    "tmdb": 290865,
+    "title": "Tazza: The Hidden Card"
+   }
+  ]
+ },
+ "9947": {
+  "filmTitle": "Elektra",
+  "filmTitleJa": "エレクトラ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 9480,
+    "title": "Daredevil"
+   }
+  ]
+ },
+ "245891": {
+  "filmTitle": "John Wick",
+  "filmTitleJa": "ジョン・ウィック",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q106544377",
+    "en": "John Wick",
+    "ja": null
+   }
+  ]
+ },
+ "64847": {
+  "filmTitle": "Belladonna of Sadness",
+  "filmTitleJa": "哀しみのベラドンナ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2850086",
+    "en": "Animerama",
+    "ja": "アニメラマ"
+   }
+  ]
+ },
+ "429": {
+  "filmTitle": "The Good, the Bad and the Ugly",
+  "filmTitleJa": "続・夕陽のガンマン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q370180",
+    "en": "Dollars Trilogy",
+    "ja": "ドル箱三部作"
+   }
+  ]
+ },
+ "569094": {
+  "filmTitle": "Spider-Man: Across the Spider-Verse",
+  "filmTitleJa": "スパイダーマン：アクロス・ザ・スパイダーバース",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q99601314",
+    "en": "Spider-Verse",
+    "ja": "スパイダーバース"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 324857,
+    "title": "Spider-Man: Into the Spider-Verse"
+   }
+  ]
+ },
+ "11": {
+  "filmTitle": "Star Wars",
+  "filmTitleJa": "スター・ウォーズ エピソード４／新たなる希望",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q22092344",
+    "en": "Star Wars",
+    "ja": "スター・ウォーズ"
+   },
+   {
+    "qid": "Q25540859",
+    "en": "Star Wars original trilogy",
+    "ja": "スター・ウォーズ三部作"
+   }
+  ]
+ },
+ "149870": {
+  "filmTitle": "The Wind Rises",
+  "filmTitleJa": "風立ちぬ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "44729": {
+  "filmTitle": "One Piece: Baron Omatsuri and the Secret Island",
+  "filmTitleJa": "ワンピース THE MOVIE オマツリ男爵と秘密の島",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q673",
+    "en": "One Piece",
+    "ja": "ONE PIECE"
+   },
+   {
+    "qid": "Q4431905",
+    "en": "One Piece",
+    "ja": "劇場版ONE PIECE"
+   }
+  ]
+ },
+ "123678": {
+  "filmTitle": "The Act of Killing",
+  "filmTitleJa": "アクト・オブ・キリング",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "1771": {
+  "filmTitle": "Captain America: The First Avenger",
+  "filmTitleJa": "キャプテン・アメリカ／ザ・ファースト・アベンジャー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q17385223",
+    "en": "Captain America",
+    "ja": "キャプテン・アメリカ"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q51963292",
+    "en": "Marvel Cinematic Universe Phase One",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ1"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 10195,
+    "title": "Thor"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 24428,
+    "title": "The Avengers"
+   },
+   {
+    "tmdb": 100402,
+    "title": "Captain America: The Winter Soldier"
+   }
+  ]
+ },
+ "1018": {
+  "filmTitle": "Mulholland Drive",
+  "filmTitleJa": "マルホランド・ドライブ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "49538": {
+  "filmTitle": "X-Men: First Class",
+  "filmTitleJa": "X-MEN：ファースト・ジェネレーション",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q28865118",
+    "en": "X-Men Beginnings",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 2080,
+    "title": "X-Men Origins: Wolverine"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 2080,
+    "title": "X-Men Origins: Wolverine"
+   }
+  ]
+ },
+ "990": {
+  "filmTitle": "The Hustler",
+  "filmTitleJa": "ハスラー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "followedBy": [
+   {
+    "tmdb": 11873,
+    "title": "The Color of Money"
+   }
+  ]
+ },
+ "177572": {
+  "filmTitle": "Big Hero 6",
+  "filmTitleJa": "ベイマックス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "68721": {
+  "filmTitle": "Iron Man 3",
+  "filmTitleJa": "アイアンマン3",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963356",
+    "en": "Marvel Cinematic Universe Phase Two",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ2"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q16642701",
+    "en": "Iron Man",
+    "ja": null
+   }
+  ]
+ },
+ "14571": {
+  "filmTitle": "Patlabor: The Movie",
+  "filmTitleJa": "機動警察パトレイバー the Movie",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "followedBy": [
+   {
+    "tmdb": 14572,
+    "title": "Patlabor 2: The Movie"
+   }
+  ]
+ },
+ "11873": {
+  "filmTitle": "The Color of Money",
+  "filmTitleJa": "ハスラー2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 990,
+    "title": "The Hustler"
+   }
+  ]
+ },
+ "8392": {
+  "filmTitle": "My Neighbor Totoro",
+  "filmTitleJa": "となりのトトロ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "36648": {
+  "filmTitle": "Blade: Trinity",
+  "filmTitleJa": "ブレイド3",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q4923681",
+    "en": "Blade",
+    "ja": "ブライドシリーズ"
+   }
+  ]
+ },
+ "299536": {
+  "filmTitle": "Avengers: Infinity War",
+  "filmTitleJa": "アベンジャーズ／インフィニティ・ウォー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q20021634",
+    "en": "Avengers",
+    "ja": null
+   }
+  ]
+ },
+ "71676": {
+  "filmTitle": "Ghost Rider: Spirit of Vengeance",
+  "filmTitleJa": "ゴーストライダー2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q55664173",
+    "en": "Ghost Rider",
+    "ja": null
+   }
+  ]
+ },
+ "1724": {
+  "filmTitle": "The Incredible Hulk",
+  "filmTitleJa": "インクレディブル・ハルク",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q51963292",
+    "en": "Marvel Cinematic Universe Phase One",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ1"
+   }
+  ]
+ },
+ "324857": {
+  "filmTitle": "Spider-Man: Into the Spider-Verse",
+  "filmTitleJa": "スパイダーマン：スパイダーバース",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q65071834",
+    "en": "list of Sony Pictures Animation productions",
+    "ja": "ソニー・ピクチャーズ・アニメーション作品一覧"
+   },
+   {
+    "qid": "Q99601314",
+    "en": "Spider-Verse",
+    "ja": "スパイダーバース"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 569094,
+    "title": "Spider-Man: Across the Spider-Verse"
+   }
+  ]
+ },
+ "603": {
+  "filmTitle": "The Matrix",
+  "filmTitleJa": "マトリックス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1210827",
+    "en": "The Matrix series",
+    "ja": "マトリックス"
+   }
+  ]
+ },
+ "566525": {
+  "filmTitle": "Shang-Chi and the Legend of the Ten Rings",
+  "filmTitleJa": "シャン・チー／テン・リングスの伝説",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q62604229",
+    "en": "Marvel Cinematic Universe Phase Four",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ4"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 497698,
+    "title": "Black Widow"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 524434,
+    "title": "Eternals"
+   }
+  ]
+ },
+ "110416": {
+  "filmTitle": "Song of the Sea",
+  "filmTitleJa": "ソング・オブ・ザ・シー 海のうた",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q123424328",
+    "en": "Irish Folklore Trilogy",
+    "ja": null
+   }
+  ]
+ },
+ "568124": {
+  "filmTitle": "Encanto",
+  "filmTitleJa": "ミラベルと魔法だらけの家",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "24428": {
+  "filmTitle": "The Avengers",
+  "filmTitleJa": "アベンジャーズ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963292",
+    "en": "Marvel Cinematic Universe Phase One",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ1"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q20021634",
+    "en": "Avengers",
+    "ja": null
+   }
+  ]
+ },
+ "127585": {
+  "filmTitle": "X-Men: Days of Future Past",
+  "filmTitleJa": "X-MEN：フューチャー＆パスト",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q28865118",
+    "en": "X-Men Beginnings",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 76170,
+    "title": "The Wolverine"
+   },
+   {
+    "tmdb": 49538,
+    "title": "X-Men: First Class"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 246655,
+    "title": "X-Men: Apocalypse"
+   },
+   {
+    "tmdb": 293660,
+    "title": "Deadpool"
+   }
+  ]
+ },
+ "4638": {
+  "filmTitle": "Hot Fuzz",
+  "filmTitleJa": "ホット・ファズ  - 俺たちスーパーポリスメン！",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q169604",
+    "en": "Three Flavours Cornetto trilogy",
+    "ja": "スリー・フレーバー・コルネット三部作"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 747,
+    "title": "Shaun of the Dead"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 107985,
+    "title": "The World's End"
+   }
+  ]
+ },
+ "10138": {
+  "filmTitle": "Iron Man 2",
+  "filmTitleJa": "アイアンマン2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q51963292",
+    "en": "Marvel Cinematic Universe Phase One",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ1"
+   },
+   {
+    "qid": "Q16642701",
+    "en": "Iron Man",
+    "ja": null
+   }
+  ]
+ },
+ "383498": {
+  "filmTitle": "Deadpool 2",
+  "filmTitleJa": "デッドプール2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q29559108",
+    "en": "Deadpool",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 533535,
+    "title": "Deadpool & Wolverine"
+   }
+  ]
+ },
+ "36586": {
+  "filmTitle": "Blade II",
+  "filmTitleJa": "ブレイド2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q4923681",
+    "en": "Blade",
+    "ja": "ブライドシリーズ"
+   }
+  ]
+ },
+ "976573": {
+  "filmTitle": "Elemental",
+  "filmTitleJa": "マイ・エレメント",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   }
+  ]
+ },
+ "263115": {
+  "filmTitle": "Logan",
+  "filmTitleJa": "LOGAN／ローガン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q18286530",
+    "en": "Wolverine",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 76170,
+    "title": "The Wolverine"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 533535,
+    "title": "Deadpool & Wolverine"
+   }
+  ]
+ },
+ "558": {
+  "filmTitle": "Spider-Man 2",
+  "filmTitleJa": "スパイダーマン2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q18636789",
+    "en": "Spider-Man trilogy",
+    "ja": "スパイダーマントリロジー"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 557,
+    "title": "Spider-Man"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 559,
+    "title": "Spider-Man 3"
+   }
+  ]
+ },
+ "11621": {
+  "filmTitle": "Porco Rosso",
+  "filmTitleJa": "紅の豚",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "425274": {
+  "filmTitle": "Now You See Me: Now You Don't",
+  "filmTitleJa": "グランド・イリュージョン／ダイヤモンド・ミッション",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q37909451",
+    "en": "Now You See Me",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 291805,
+    "title": "Now You See Me 2"
+   }
+  ]
+ },
+ "10693": {
+  "filmTitle": "Peter Pan",
+  "filmTitleJa": "ピーター・パン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "120467": {
+  "filmTitle": "The Grand Budapest Hotel",
+  "filmTitleJa": "グランド・ブダペスト・ホテル",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "609681": {
+  "filmTitle": "The Marvels",
+  "filmTitleJa": "マーベルズ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q113292798",
+    "en": "The Multiverse Saga",
+    "ja": "ザ・マルティヴァース・サーガ"
+   },
+   {
+    "qid": "Q104643359",
+    "en": "Marvel Cinematic Universe Phase Five",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ5"
+   },
+   {
+    "qid": "Q106950912",
+    "en": "Captain Marvel",
+    "ja": null
+   }
+  ]
+ },
+ "11906": {
+  "filmTitle": "Suspiria",
+  "filmTitleJa": "サスペリア",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q3829154",
+    "en": "The Three Mothers",
+    "ja": null
+   }
+  ]
+ },
+ "109445": {
+  "filmTitle": "Frozen",
+  "filmTitleJa": "アナと雪の女王",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q18148065",
+    "en": "Frozen",
+    "ja": "アナと雪の女王シリーズ"
+   },
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "284052": {
+  "filmTitle": "Doctor Strange",
+  "filmTitleJa": "ドクター・ストレンジ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q76126275",
+    "en": "Doctor Strange",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 453395,
+    "title": "Doctor Strange in the Multiverse of Madness"
+   }
+  ]
+ },
+ "1091": {
+  "filmTitle": "The Thing",
+  "filmTitleJa": "遊星からの物体X",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q3998812",
+    "en": "Apocalypse Trilogy",
+    "ja": null
+   }
+  ]
+ },
+ "194": {
+  "filmTitle": "Amélie",
+  "filmTitleJa": "アメリ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "2080": {
+  "filmTitle": "X-Men Origins: Wolverine",
+  "filmTitleJa": "ウルヴァリン：X-MEN ZERO",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q18286530",
+    "en": "Wolverine",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 49538,
+    "title": "X-Men: First Class"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 36657,
+    "title": "X-Men"
+   }
+  ]
+ },
+ "15370": {
+  "filmTitle": "The Cat Returns",
+  "filmTitleJa": "猫の恩返し",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "508883": {
+  "filmTitle": "The Boy and the Heron",
+  "filmTitleJa": "君たちはどう生きるか",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "10895": {
+  "filmTitle": "Pinocchio",
+  "filmTitleJa": "ピノキオ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "207703": {
+  "filmTitle": "Kingsman: The Secret Service",
+  "filmTitleJa": "キングスマン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q44099631",
+    "en": "Kingsman",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 343668,
+    "title": "Kingsman: The Golden Circle"
+   }
+  ]
+ },
+ "508947": {
+  "filmTitle": "Turning Red",
+  "filmTitleJa": "私ときどきレッサーパンダ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   }
+  ]
+ },
+ "82690": {
+  "filmTitle": "Wreck-It Ralph",
+  "filmTitleJa": "シュガー・ラッシュ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   },
+   {
+    "qid": "Q58815184",
+    "en": "Wreck-It Ralph",
+    "ja": null
+   }
+  ]
+ },
+ "533535": {
+  "filmTitle": "Deadpool & Wolverine",
+  "filmTitleJa": "デッドプール＆ウルヴァリン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q113292798",
+    "en": "The Multiverse Saga",
+    "ja": "ザ・マルティヴァース・サーガ"
+   },
+   {
+    "qid": "Q104643359",
+    "en": "Marvel Cinematic Universe Phase Five",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ5"
+   },
+   {
+    "qid": "Q18286530",
+    "en": "Wolverine",
+    "ja": null
+   },
+   {
+    "qid": "Q29559108",
+    "en": "Deadpool",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 263115,
+    "title": "Logan"
+   },
+   {
+    "tmdb": 383498,
+    "title": "Deadpool 2"
+   }
+  ]
+ },
+ "27205": {
+  "filmTitle": "Inception",
+  "filmTitleJa": "インセプション",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "7345": {
+  "filmTitle": "There Will Be Blood",
+  "filmTitleJa": "ゼア・ウィル・ビー・ブラッド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "18148": {
+  "filmTitle": "Tokyo Story",
+  "filmTitleJa": "東京物語",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q96146434",
+    "en": "Noriko Trilogy",
+    "ja": null
+   }
+  ]
+ },
+ "284053": {
+  "filmTitle": "Thor: Ragnarok",
+  "filmTitleJa": "マイティ・ソー バトルロイヤル",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q88306753",
+    "en": "Thor",
+    "ja": null
+   }
+  ]
+ },
+ "508442": {
+  "filmTitle": "Soul",
+  "filmTitleJa": "ソウルフル・ワールド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   }
+  ]
+ },
+ "85": {
+  "filmTitle": "Raiders of the Lost Ark",
+  "filmTitleJa": "レイダース／失われたアーク《聖櫃》",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q98018448",
+    "en": "Indiana Jones",
+    "ja": "インディアナ・ジョーンズ"
+   }
+  ]
+ },
+ "562": {
+  "filmTitle": "Die Hard",
+  "filmTitleJa": "ダイ・ハード",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2716420",
+    "en": null,
+    "ja": "ダイ・ハードシリーズ"
+   }
+  ]
+ },
+ "986056": {
+  "filmTitle": "Thunderbolts*",
+  "filmTitleJa": "サンダーボルツ*",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q113292798",
+    "en": "The Multiverse Saga",
+    "ja": "ザ・マルティヴァース・サーガ"
+   },
+   {
+    "qid": "Q104643359",
+    "en": "Marvel Cinematic Universe Phase Five",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ5"
+   }
+  ]
+ },
+ "640146": {
+  "filmTitle": "Ant-Man and the Wasp: Quantumania",
+  "filmTitleJa": "アントマン＆ワスプ：クアントマニア",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q113292798",
+    "en": "The Multiverse Saga",
+    "ja": "ザ・マルティヴァース・サーガ"
+   },
+   {
+    "qid": "Q104643359",
+    "en": "Marvel Cinematic Universe Phase Five",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ5"
+   },
+   {
+    "qid": "Q55480935",
+    "en": "Ant-Man",
+    "ja": null
+   }
+  ]
+ },
+ "291805": {
+  "filmTitle": "Now You See Me 2",
+  "filmTitleJa": "グランド・イリュージョン 見破られたトリック",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q37909451",
+    "en": "Now You See Me",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 75656,
+    "title": "Now You See Me"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 425274,
+    "title": "Now You See Me: Now You Don't"
+   }
+  ]
+ },
+ "36658": {
+  "filmTitle": "X2",
+  "filmTitleJa": "X-MEN2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q28865116",
+    "en": "X-Men original trilogy",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 36657,
+    "title": "X-Men"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 36668,
+    "title": "X-Men: The Last Stand"
+   }
+  ]
+ },
+ "634649": {
+  "filmTitle": "Spider-Man: No Way Home",
+  "filmTitleJa": "スパイダーマン：ノー・ウェイ・ホーム",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q2307877",
+    "en": "Spider-Man in film",
+    "ja": "スパイダーマンの映画作品"
+   },
+   {
+    "qid": "Q18636794",
+    "en": "The Amazing Spider-Man",
+    "ja": "アメイジング・スパイダーマン"
+   },
+   {
+    "qid": "Q62604229",
+    "en": "Marvel Cinematic Universe Phase Four",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ4"
+   },
+   {
+    "qid": "Q62604229",
+    "en": "Marvel Cinematic Universe Phase Four",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ4"
+   },
+   {
+    "qid": "Q99600913",
+    "en": "Spider-Man",
+    "ja": "スパイダーマン"
+   },
+   {
+    "qid": "Q99600913",
+    "en": "Spider-Man",
+    "ja": "スパイダーマン"
+   }
+  ]
+ },
+ "59859": {
+  "filmTitle": "Kick-Ass 2",
+  "filmTitleJa": "キック・アス／ジャスティス・フォーエバー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 23483,
+    "title": "Kick-Ass"
+   }
+  ]
+ },
+ "438631": {
+  "filmTitle": "Dune",
+  "filmTitleJa": "DUNE／デューン 砂の惑星",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q109300883",
+    "en": "Dune",
+    "ja": null
+   }
+  ]
+ },
+ "4935": {
+  "filmTitle": "Howl's Moving Castle",
+  "filmTitleJa": "ハウルの動く城",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "16198": {
+  "filmTitle": "My Neighbors the Yamadas",
+  "filmTitleJa": "ホーホケキョ となりの山田くん",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "16859": {
+  "filmTitle": "Kiki's Delivery Service",
+  "filmTitleJa": "魔女の宅急便",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "346364": {
+  "filmTitle": "IT",
+  "filmTitleJa": "IT／イット “それ”が見えたら、終わり。",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q78461886",
+    "en": "It",
+    "ja": null
+   }
+  ]
+ },
+ "301528": {
+  "filmTitle": "Toy Story 4",
+  "filmTitleJa": "トイ・ストーリー4",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2316015",
+    "en": "Toy Story",
+    "ja": "トイ・ストーリー"
+   },
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 10193,
+    "title": "Toy Story 3"
+   }
+  ]
+ },
+ "55931": {
+  "filmTitle": "The Animatrix",
+  "filmTitleJa": "アニマトリックス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "basedOn": [
+   {
+    "tmdb": 603,
+    "title": "The Matrix"
+   }
+  ]
+ },
+ "9323": {
+  "filmTitle": "Ghost in the Shell",
+  "filmTitleJa": "GHOST IN THE SHELL / 攻殻機動隊",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "followedBy": [
+   {
+    "tmdb": 12140,
+    "title": "Ghost in the Shell 2: Innocence"
+   }
+  ]
+ },
+ "5548": {
+  "filmTitle": "RoboCop",
+  "filmTitleJa": "ロボコップ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q16673014",
+    "en": "RoboCop",
+    "ja": null
+   }
+  ]
+ },
+ "9738": {
+  "filmTitle": "Fantastic Four",
+  "filmTitleJa": "ファンタスティック・フォー ［超能力ユニット］",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q65600626",
+    "en": "Fantastic Four",
+    "ja": null
+   }
+  ]
+ },
+ "871": {
+  "filmTitle": "Planet of the Apes",
+  "filmTitleJa": "猿の惑星",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q731663",
+    "en": "Planet of the Apes",
+    "ja": "猿の惑星シリーズ"
+   }
+  ]
+ },
+ "812": {
+  "filmTitle": "Aladdin",
+  "filmTitleJa": "アラジン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q906232",
+    "en": "Disney Renaissance",
+    "ja": "ディズニー・ルネサンス"
+   },
+   {
+    "qid": "Q4060426",
+    "en": "Aladdin",
+    "ja": null
+   },
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "10674": {
+  "filmTitle": "Mulan",
+  "filmTitleJa": "ムーラン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "97": {
+  "filmTitle": "Tron",
+  "filmTitleJa": "トロン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q17130203",
+    "en": "Tron",
+    "ja": null
+   }
+  ]
+ },
+ "18785": {
+  "filmTitle": "The Hangover",
+  "filmTitleJa": "ハングオーバー！消えた花ムコと史上最悪の二日酔い",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q1587838",
+    "en": "The Hangover",
+    "ja": "ハングオーバー!シリーズ"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 45243,
+    "title": "The Hangover Part II"
+   }
+  ]
+ },
+ "11224": {
+  "filmTitle": "Cinderella",
+  "filmTitleJa": "シンデレラ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "377": {
+  "filmTitle": "A Nightmare on Elm Street",
+  "filmTitleJa": "エルム街の悪夢",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q617871",
+    "en": "A Nightmare on Elm Street",
+    "ja": "エルム街の悪夢"
+   }
+  ]
+ },
+ "107985": {
+  "filmTitle": "The World's End",
+  "filmTitleJa": "ワールズ・エンド／酔っぱらいが世界を救う！",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q169604",
+    "en": "Three Flavours Cornetto trilogy",
+    "ja": "スリー・フレーバー・コルネット三部作"
+   }
+  ]
+ },
+ "320288": {
+  "filmTitle": "Dark Phoenix",
+  "filmTitleJa": "X-MEN：ダーク・フェニックス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q28865118",
+    "en": "X-Men Beginnings",
+    "ja": null
+   }
+  ]
+ },
+ "36668": {
+  "filmTitle": "X-Men: The Last Stand",
+  "filmTitleJa": "X-MEN：ファイナル ディシジョン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2006869",
+    "en": "X-Men",
+    "ja": "X-MEN"
+   },
+   {
+    "qid": "Q28865116",
+    "en": "X-Men original trilogy",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 2080,
+    "title": "X-Men Origins: Wolverine"
+   }
+  ]
+ },
+ "18491": {
+  "filmTitle": "Neon Genesis Evangelion: The End of Evangelion",
+  "filmTitleJa": "新世紀エヴァンゲリオン劇場版 Air／まごころを、君に",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "follows": [
+   {
+    "tmdb": 21832,
+    "title": "Neon Genesis Evangelion: Death and Rebirth"
+   }
+  ]
+ },
+ "76338": {
+  "filmTitle": "Thor: The Dark World",
+  "filmTitleJa": "マイティ・ソー／ダーク・ワールド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963356",
+    "en": "Marvel Cinematic Universe Phase Two",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ2"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q88306753",
+    "en": "Thor",
+    "ja": null
+   }
+  ]
+ },
+ "280": {
+  "filmTitle": "Terminator 2: Judgment Day",
+  "filmTitleJa": "ターミネーター2",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q98063049",
+    "en": "Terminator",
+    "ja": null
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 218,
+    "title": "The Terminator"
+   }
+  ]
+ },
+ "10193": {
+  "filmTitle": "Toy Story 3",
+  "filmTitleJa": "トイ・ストーリー3",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2316015",
+    "en": "Toy Story",
+    "ja": "トイ・ストーリー"
+   },
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 301528,
+    "title": "Toy Story 4"
+   }
+  ]
+ },
+ "284536": {
+  "filmTitle": "The Gambler",
+  "filmTitleJa": "ザ・ギャンブラー／熱い賭け",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "basedOn": [
+   {
+    "tmdb": 44800,
+    "title": "The Gambler"
+   }
+  ]
+ },
+ "118340": {
+  "filmTitle": "Guardians of the Galaxy",
+  "filmTitleJa": "ガーディアンズ・オブ・ギャラクシー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963356",
+    "en": "Marvel Cinematic Universe Phase Two",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ2"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q29226413",
+    "en": "Guardians of the Galaxy",
+    "ja": null
+   }
+  ]
+ },
+ "15080": {
+  "filmTitle": "Only Yesterday",
+  "filmTitleJa": "おもひでぽろぽろ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "10144": {
+  "filmTitle": "The Little Mermaid",
+  "filmTitleJa": "リトル・マーメイド",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q906232",
+    "en": "Disney Renaissance",
+    "ja": "ディズニー・ルネサンス"
+   },
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "21057": {
+  "filmTitle": "Ocean Waves",
+  "filmTitleJa": "海がきこえる",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "9325": {
+  "filmTitle": "The Jungle Book",
+  "filmTitleJa": "ジャングル・ブック",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "283995": {
+  "filmTitle": "Guardians of the Galaxy Vol. 2",
+  "filmTitleJa": "ガーディアンズ・オブ・ギャラクシー：リミックス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q51963836",
+    "en": "Marvel Cinematic Universe Phase Three",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ3"
+   },
+   {
+    "qid": "Q63405798",
+    "en": "The Infinity Saga",
+    "ja": "ザ・インフィニティー・サーガ"
+   },
+   {
+    "qid": "Q29226413",
+    "en": "Guardians of the Galaxy",
+    "ja": null
+   }
+  ]
+ },
+ "862": {
+  "filmTitle": "Toy Story",
+  "filmTitleJa": "トイ・ストーリー",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q2316015",
+    "en": "Toy Story",
+    "ja": "トイ・ストーリー"
+   },
+   {
+    "qid": "Q2732470",
+    "en": "list of Pixar films",
+    "ja": null
+   }
+  ]
+ },
+ "77": {
+  "filmTitle": "Memento",
+  "filmTitleJa": "メメント",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q26705935",
+    "en": "BBC's 100 Greatest Films of the 21st Century",
+    "ja": null
+   }
+  ]
+ },
+ "524434": {
+  "filmTitle": "Eternals",
+  "filmTitleJa": "エターナルズ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q642878",
+    "en": "Marvel Cinematic Universe",
+    "ja": "マーベル・シネマティック・ユニバース"
+   },
+   {
+    "qid": "Q62604229",
+    "en": "Marvel Cinematic Universe Phase Four",
+    "ja": "マーベル・シネマティック・ユニバース:フェーズ4"
+   }
+  ],
+  "follows": [
+   {
+    "tmdb": 566525,
+    "title": "Shang-Chi and the Legend of the Ten Rings"
+   }
+  ]
+ },
+ "128": {
+  "filmTitle": "Princess Mononoke",
+  "filmTitleJa": "もののけ姫",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ },
+ "23483": {
+  "filmTitle": "Kick-Ass",
+  "filmTitleJa": "キック・アス",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q14948573",
+    "en": "Kick-Ass",
+    "ja": "キック・アスシリーズ"
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 59859,
+    "title": "Kick-Ass 2"
+   }
+  ]
+ },
+ "335": {
+  "filmTitle": "Once Upon a Time in the West",
+  "filmTitleJa": "ウエスタン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q468018",
+    "en": "America trilogy",
+    "ja": null
+   }
+  ]
+ },
+ "37135": {
+  "filmTitle": "Tarzan",
+  "filmTitleJa": "ターザン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q56070713",
+    "en": "Walt Disney Animation Studios feature film",
+    "ja": "ウォルト・ディズニー・アニメーション・スタジオの映画"
+   }
+  ]
+ },
+ "75656": {
+  "filmTitle": "Now You See Me",
+  "filmTitleJa": "グランド・イリュージョン",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q37909451",
+    "en": "Now You See Me",
+    "ja": null
+   }
+  ],
+  "followedBy": [
+   {
+    "tmdb": 291805,
+    "title": "Now You See Me 2"
+   }
+  ]
+ },
+ "10515": {
+  "filmTitle": "Castle in the Sky",
+  "filmTitleJa": "天空の城ラピュタ",
+  "source": "Wikidata (SPARQL, TMDB ID P4947 match, 2026-12-23) / properties P179 (part of series), P155/P156 (follows/followed by), P144 (based on)",
+  "series": [
+   {
+    "qid": "Q104830727",
+    "en": "Studio Ghibli Feature Films",
+    "ja": "スタジオジブリの長編映画"
+   }
+  ]
+ }
+}
