@@ -375,12 +375,76 @@ function computeLayout(){
   }
   var wts = new Array(G).fill(0);
   var cells = null;
-  /* The area fitting is a fixed-point iteration whose trajectory is
-     sensitive near convergence (verified: it settles only near iteration
-     ~500 with the 128-segment disc). Keep the best snapshot seen and, if
-     500 rounds were not enough, keep iterating the same rule — a data
-     refresh must never ship a diverged layout. */
+  /* Area fitting (rewritten 2026-12-24). The previous rule — a fixed
+     absolute gain, w += (target - area) * 0.55 — was not scale-free:
+     early errors are huge next to a small territory's target, so one
+     step could swing a weight by tens of thousands and wipe out many
+     small cells at once; once empty, the tiny per-step boost could
+     never lift a cell back against its neighbours' weight scale, the
+     fit plateaued with a dozen-plus empty cells, and the best-snapshot
+     guard kept the unfitted initial state (worst area error 24x on the
+     35-genre data in some engines, while other engines converged by
+     luck — the trajectory is chaotic, so the rule itself had to go).
+     The step is now scaled by each cell's true sensitivity
+     dA/dw = sum over shared borders of borderLength / (2*seedDistance)
+     (a diagonal Newton step on the concave area functional, damped),
+     and an empty cell is resurrected exactly: its weight is lifted
+     until its own seed wins its own point against every neighbour,
+     plus its target radius squared. Keep the best snapshot seen and
+     stop as soon as it reaches the target tolerance — a data refresh
+     must never ship a diverged layout. The layout cache key moves to
+     vocab-territory-v2 with this rewrite: snapshots stored by the old
+     rule may hold the diverged fit itself and must not be reused. */
   var fitBest = null, fitBestErr = Infinity;
+  function cellSens(cs){
+    var S = new Array(G).fill(0);
+    for (var a = 0; a < G; a++){
+      var poly = cs[a];
+      if (!poly.length) continue;
+      var pa = seed[a];
+      for (var q = 0; q < poly.length; q++){
+        var A = poly[q], B = poly[(q + 1) % poly.length];
+        var mx = (A.x + B.x) / 2, mz = (A.z + B.z) / 2;
+        var pi = (mx - pa.x) * (mx - pa.x) + (mz - pa.z) * (mz - pa.z) - wts[a];
+        var bj = -1, bd = Infinity;
+        for (var b = 0; b < G; b++){
+          if (b === a) continue;
+          var pb = seed[b];
+          var pj = (mx - pb.x) * (mx - pb.x) + (mz - pb.z) * (mz - pb.z) - wts[b];
+          var dd = Math.abs(pj - pi);
+          if (dd < bd){ bd = dd; bj = b; }
+        }
+        if (bj < 0 || bd > 1e-4 * (1 + Math.abs(pi))) continue; /* disc-boundary edge */
+        var d = Math.hypot(seed[bj].x - pa.x, seed[bj].z - pa.z);
+        if (d < 1e-6) continue;
+        S[a] += Math.hypot(B.x - A.x, B.z - A.z) / (2 * d);
+      }
+    }
+    return S;
+  }
+  function fitUpdate(cs){
+    var S = cellSens(cs);
+    var cap = 0.35 * R_MAP * R_MAP;
+    for (var a = 0; a < G; a++){
+      var ar = Math.abs(polyArea(cs[a]));
+      if (!cs[a].length || ar < 1){
+        var need = -Infinity;
+        for (var b = 0; b < G; b++){
+          if (b === a) continue;
+          var dx = seed[b].x - seed[a].x, dz = seed[b].z - seed[a].z;
+          var cand = wts[b] - (dx * dx + dz * dz);
+          if (cand > need) need = cand;
+        }
+        wts[a] = need + radT[a] * radT[a];
+      } else if (S[a] > 1e-9){
+        var dw = (areaT[a] - ar) / S[a] * 0.9;
+        if (dw > cap) dw = cap; else if (dw < -cap) dw = -cap;
+        wts[a] += dw;
+      } else {
+        wts[a] += (areaT[a] - ar) * 0.55;
+      }
+    }
+  }
   function fitStep(){
     cells = computeCells(wts);
     var maxErr = 0, empty = 0;
@@ -393,11 +457,7 @@ function computeLayout(){
       fitBestErr = maxErr;
       fitBest = { seed: seed.map(function(s){ return { x: s.x, z: s.z }; }), wts: wts.slice() };
     }
-    for (i = 0; i < G; i++){
-      var ar2 = Math.abs(polyArea(cells[i]));
-      wts[i] += (areaT[i] - ar2) * 0.55;
-      if (ar2 < 1) wts[i] += areaT[i] * 0.5;
-    }
+    fitUpdate(cells);
     return maxErr;
   }
   function fitDrift(){
@@ -412,8 +472,9 @@ function computeLayout(){
   for (var it2 = 0; it2 < 500; it2++){
     fitErr = fitStep();
     if (it2 % 5 === 4) fitDrift();
+    if (fitBestErr <= 0.03) break;
   }
-  for (var it3 = 0; it3 < 1500 && fitBestErr > 0.05; it3++){
+  for (var it3 = 0; it3 < 1500 && fitBestErr > 0.03; it3++){
     fitErr = fitStep();
     if (it3 % 5 === 4) fitDrift();
   }
@@ -460,11 +521,7 @@ function computeLayout(){
   function refit(n){
     for (var q = 0; q < n; q++){
       var cs = computeCells(wts);
-      for (var a = 0; a < G; a++){
-        var ar = Math.abs(polyArea(cs[a]));
-        wts[a] += (areaT[a] - ar) * 0.55;
-        if (ar < 1) wts[a] += areaT[a] * 0.5;
-      }
+      fitUpdate(cs);
     }
     return computeCells(wts);
   }
@@ -524,7 +581,7 @@ function loadLayout(){
   var count = GENRE_ORDER.map(function(k){ return byGenre[k].length; });
   var fp = layoutFingerprint(count);
   try {
-    var raw = localStorage.getItem('vocab-territory-v1');
+    var raw = localStorage.getItem('vocab-territory-v2');
     if (raw){
       var cached = JSON.parse(raw);
       if (cached && cached.fp === fp && cached.genres && cached.genres.length === GENRE_ORDER.length){
@@ -536,7 +593,7 @@ function loadLayout(){
   } catch (e) { /* cache is an optimisation only */ }
   layout = computeLayout();
   try {
-    localStorage.setItem('vocab-territory-v1', JSON.stringify({
+    localStorage.setItem('vocab-territory-v2', JSON.stringify({
       fp: layout.fingerprint,
       genres: layout.genres.map(function(g){
         return { k: g.k, sx: +g.seed.x.toFixed(2), sz: +g.seed.z.toFixed(2), w: +g.w.toFixed(1), adj: g.adj || [] };
