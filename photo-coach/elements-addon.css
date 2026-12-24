@@ -1,0 +1,5 @@
+/* Photo-coach elements addon — minimal additive styles for .ce-sec sections.
+   Does not override host CSS. */
+.ce-sec{margin-top:12px;border-top:1px solid rgba(127,127,127,.35);padding-top:10px}
+.ce-sec h4{font-size:.95rem;margin:0 0 6px}
+.ce-pair{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;opacity:.85}

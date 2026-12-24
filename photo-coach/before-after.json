@@ -1,0 +1,71 @@
+{
+ "element": "settings before/after pairs",
+ "pairs": [
+  {
+   "id": "portrait-thirds",
+   "situationJa": "人物・三分割",
+   "situationEn": "portrait position / rule of thirds",
+   "beforeFile": "photo-coach/examples/portrait-thirds-before.jpg",
+   "afterFile": "photo-coach/examples/portrait-thirds-after.jpg",
+   "filesExist": true,
+   "origin": "AI-generated same-scene diptych made for photo-coach v2 (photo-coach/NOTES.md v2-①); split from examples-src/ pair WebP. NOT a real camera capture and NOT shot with any specific gear product.",
+   "scope": "coach situation detail (not gear detail)"
+  },
+  {
+   "id": "landscape-level",
+   "situationJa": "風景・水平と前景",
+   "situationEn": "landscape horizon level + foreground",
+   "beforeFile": "photo-coach/examples/landscape-level-before.jpg",
+   "afterFile": "photo-coach/examples/landscape-level-after.jpg",
+   "filesExist": true,
+   "origin": "AI-generated same-scene diptych made for photo-coach v2 (photo-coach/NOTES.md v2-①); split from examples-src/ pair WebP. NOT a real camera capture and NOT shot with any specific gear product.",
+   "scope": "coach situation detail (not gear detail)"
+  },
+  {
+   "id": "food-light",
+   "situationJa": "食べ物・窓サイド光",
+   "situationEn": "food window side light",
+   "beforeFile": "photo-coach/examples/food-light-before.jpg",
+   "afterFile": "photo-coach/examples/food-light-after.jpg",
+   "filesExist": true,
+   "origin": "AI-generated same-scene diptych made for photo-coach v2 (photo-coach/NOTES.md v2-①); split from examples-src/ pair WebP. NOT a real camera capture and NOT shot with any specific gear product.",
+   "scope": "coach situation detail (not gear detail)"
+  },
+  {
+   "id": "backlight-face",
+   "situationJa": "逆光・顔起こし",
+   "situationEn": "backlight face lift",
+   "beforeFile": "photo-coach/examples/backlight-face-before.jpg",
+   "afterFile": "photo-coach/examples/backlight-face-after.jpg",
+   "filesExist": true,
+   "origin": "AI-generated same-scene diptych made for photo-coach v2 (photo-coach/NOTES.md v2-①); split from examples-src/ pair WebP. NOT a real camera capture and NOT shot with any specific gear product.",
+   "scope": "coach situation detail (not gear detail)"
+  },
+  {
+   "id": "water-low",
+   "situationJa": "水辺・低位置の反射",
+   "situationEn": "waterside low position reflection",
+   "beforeFile": "photo-coach/examples/water-low-before.jpg",
+   "afterFile": "photo-coach/examples/water-low-after.jpg",
+   "filesExist": true,
+   "origin": "AI-generated same-scene diptych made for photo-coach v2 (photo-coach/NOTES.md v2-①); split from examples-src/ pair WebP. NOT a real camera capture and NOT shot with any specific gear product.",
+   "scope": "coach situation detail (not gear detail)"
+  },
+  {
+   "id": "architecture-verticals",
+   "situationJa": "建築・垂直線",
+   "situationEn": "architecture vertical lines",
+   "beforeFile": "photo-coach/examples/architecture-verticals-before.jpg",
+   "afterFile": "photo-coach/examples/architecture-verticals-after.jpg",
+   "filesExist": true,
+   "origin": "AI-generated same-scene diptych made for photo-coach v2 (photo-coach/NOTES.md v2-①); split from examples-src/ pair WebP. NOT a real camera capture and NOT shot with any specific gear product.",
+   "scope": "coach situation detail (not gear detail)"
+  }
+ ],
+ "pairsExisting": 6,
+ "perProduct": {
+  "fulfilledProducts": 0,
+  "totalProducts": 16,
+  "excludedReason": "All 16 gear products excluded: the only existing before/after pairs are situation-based AI-generated diptychs; no pair is a real capture made with, or EXIF-proven to involve, any specific product. Attaching them to a product would fabricate product use."
+ }
+}
