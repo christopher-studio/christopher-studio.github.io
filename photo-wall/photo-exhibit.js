@@ -68,7 +68,24 @@
    gesture events change the FOV or the canvas size — that is
    the default behaviour, with no lock toggle. New buttons live
    on the right edge and never overlap the existing UI (rect
-   probe in the v9 verify, phone and tablet, fullscreen too). */
+   probe in the v9 verify, phone and tablet, fullscreen too).
+   v13 (2026-12-23): the standing 3D-room rule is applied to this
+   museum (game-feel controls + a real building's shape + the real
+   objects of the place). The drag look already had yaw AND pitch
+   (v7) and movement is view-based, so the controls are unchanged.
+   What changes is the building: the 65 x 30 m strip (a 64 m hall
+   with five galleries a side) becomes a 38.4 x 40 m near-square —
+   a 3 x 4 grid of the same 12.8 x 10 m white cubes, the entrance
+   hall a double cell at the south-east, a door centred on every
+   shared wall (an enfilade grid, as in real museums), travel by
+   graph route through the doors instead of along one hall axis.
+   The lobby gains the furniture of a real photography museum —
+   a reception desk facing the entrance, two columns, a rope
+   partition before the title wall and a glass case holding a
+   vintage camera — every piece a solid 3D object with a
+   collider, like the benches. Presentation, chapters, hang
+   order, the two-stage tap and the dash/jump grammar are
+   unchanged. */
 (function () {
   "use strict";
   if (/[?&]step=1/.test(location.search)) return;
@@ -457,33 +474,117 @@
   function smURL(p) { return p.file.replace("assets/", "assets-sm-webp/").replace(/\.jpg$/i, ".webp"); }
   function xsURL(p) { return p.file.replace("assets/", "assets-xs-webp/").replace(/\.jpg$/i, ".webp"); }
 
-  /* ----- plan (metres; x east, z south; hall centred on origin) -----
-     North row W->E: still green animals sea sunset (nature arc)
-     South row W->E: indoors city street fullsize night (urban arc) */
-  var RW = 12.8, RD = 10, HALL_D = 9, WT = 0.24;
+  /* ----- plan (metres; x east, z south) -----
+     v13 grid: 3 cols x 4 rows of 12.8 x 10 m cells. Ten galleries
+     keep their chapters (nature arc across the north rows, urban
+     arc across the south rows); the entrance hall ("hall" in the
+     code, as before) is the merged double cell at the south-east.
+     The building is 38.4 x 40 m — aspect 0.96, a near-square, in
+     place of the old 65.2 x 30.2 m strip. */
+  var RW = 12.8, RD = 10, WT = 0.24;
   var CEIL_R = 3.6, CEIL_F = 4.2, CEIL_H = 6.0, EYE = 1.6, HANG = 1.45;
+  var COLS = [-19.2, -6.4, 6.4, 19.2];        /* cell x edges */
+  var ROWS = [-20, -10, 0, 10, 20];           /* cell z edges */
   var PLAN = [
-    { ch: "still", row: "N", slot: 0 }, { ch: "green", row: "N", slot: 1 },
-    { ch: "animals", row: "N", slot: 2 }, { ch: "sea", row: "N", slot: 3 },
-    { ch: "sunset", row: "N", slot: 4 },
-    { ch: "indoors", row: "S", slot: 0 }, { ch: "city", row: "S", slot: 1 },
-    { ch: "street", row: "S", slot: 2 }, { ch: "fullsize", row: "S", slot: 3 },
-    { ch: "night", row: "S", slot: 4 }
+    { ch: "still", col: 0, row: 0 }, { ch: "green", col: 1, row: 0 }, { ch: "animals", col: 2, row: 0 },
+    { ch: "sea", col: 0, row: 1 }, { ch: "sunset", col: 1, row: 1 }, { ch: "indoors", col: 2, row: 1 },
+    { ch: "city", col: 0, row: 2 }, { ch: "street", col: 1, row: 2 }, { ch: "fullsize", col: 2, row: 2 },
+    { ch: "night", col: 0, row: 3 }
   ];
   var ROOMS = {};   /* ch -> room record */
   PLAN.forEach(function (pl, i) {
     var list = PHOTOS.filter(function (p) { return p.chapter === pl.ch; });
-    var x0 = -32 + pl.slot * RW, x1 = x0 + RW;
-    var z0, z1;
-    if (pl.row === "N") { z1 = -HALL_D / 2; z0 = z1 - RD; } else { z0 = HALL_D / 2; z1 = z0 + RD; }
+    var x0 = COLS[pl.col], x1 = COLS[pl.col + 1], z0 = ROWS[pl.row], z1 = ROWS[pl.row + 1];
     ROOMS[pl.ch] = {
-      ch: pl.ch, num: i + 1, row: pl.row, slot: pl.slot, list: list,
+      ch: pl.ch, num: i + 1, col: pl.col, row: pl.row, list: list,
       x0: x0, x1: x1, z0: z0, z1: z1, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2,
       ceil: pl.ch === "fullsize" ? CEIL_F : CEIL_R,
       prints: []
     };
   });
-  var HALL = { x0: -32, x1: 32, z0: -HALL_D / 2, z1: HALL_D / 2 };
+  /* the entrance hall: the merged south-east double cell */
+  var HALL = { x0: COLS[1], x1: COLS[3], z0: ROWS[3], z1: ROWS[4], cx: (COLS[1] + COLS[3]) / 2, cz: (ROWS[3] + ROWS[4]) / 2 };
+  function cellSpace(col, row) {
+    if (row === 3 && col >= 1) return "hall";
+    for (var i = 0; i < PLAN.length; i++) if (PLAN[i].col === col && PLAN[i].row === row) return PLAN[i].ch;
+    return null;
+  }
+  function spaceRect(id) { return id === "hall" ? HALL : ROOMS[id]; }
+  function spaceCeil(id) { return id === "hall" ? CEIL_H : ROOMS[id].ceil; }
+
+  /* ----- doors: one centred on every shared wall (enfilade grid).
+     axis "z": the door sits on a horizontal wall (constant z), its
+     centre c is an x; axis "x": on a vertical wall, c is a z.
+     Gallery-to-gallery doors are 1.2 m, hall doors 1.8 m. ----- */
+  var DOORS = [];
+  (function buildDoors() {
+    var r, c, a, b;
+    for (r = 0; r < 4; r++) for (c = 0; c < 2; c++) {           /* vertical shared walls */
+      a = cellSpace(c, r); b = cellSpace(c + 1, r);
+      if (!a || !b || a === b) continue;
+      DOORS.push({ a: a, b: b, axis: "x", at: COLS[c + 1], c: (ROWS[r] + ROWS[r + 1]) / 2, w: (a === "hall" || b === "hall") ? 1.8 : 1.2, top: (a === "hall" || b === "hall") ? 2.6 : 2.4 });
+    }
+    for (r = 0; r < 3; r++) for (c = 0; c < 3; c++) {           /* horizontal shared walls */
+      a = cellSpace(c, r); b = cellSpace(c, r + 1);
+      if (!a || !b || a === b) continue;
+      DOORS.push({ a: a, b: b, axis: "z", at: ROWS[r + 1], c: (COLS[c] + COLS[c + 1]) / 2, w: (a === "hall" || b === "hall") ? 1.8 : 1.2, top: (a === "hall" || b === "hall") ? 2.6 : 2.4 });
+    }
+  })();
+  function doorOther(D, id) { return D.a === id ? D.b : D.a; }
+  /* the side of room R a door is on: "N" | "S" | "E" | "W" */
+  function doorSide(R, D) {
+    if (D.axis === "z") return D.at === R.z0 ? "N" : "S";
+    return D.at === R.x0 ? "W" : "E";
+  }
+  function doorOnSide(R, side) {
+    for (var i = 0; i < DOORS.length; i++) {
+      var D = DOORS[i];
+      if (D.a !== R.ch && D.b !== R.ch) continue;
+      if (doorSide(R, D) !== side) continue;
+      if (D.axis === "z" ? (D.c > R.x0 && D.c < R.x1) : (D.c > Math.min(R.z0, R.z1) && D.c < Math.max(R.z0, R.z1))) return D;
+    }
+    return null;
+  }
+  /* primary door of each gallery: the door the route from the
+     hall reaches first (BFS over the door graph) — it carries the
+     room's big plate and hanging sign, and the hang order starts
+     on the wall opposite it. */
+  var PRIMARY = {};
+  (function computePrimary() {
+    var prev = { hall: null }, q = ["hall"];
+    while (q.length) {
+      var cur = q.shift();
+      DOORS.forEach(function (D) {
+        var nxt = D.a === cur ? D.b : (D.b === cur ? D.a : null);
+        if (!nxt || prev[nxt] !== undefined) return;
+        prev[nxt] = { from: cur, door: D };
+        q.push(nxt);
+      });
+    }
+    PLAN.forEach(function (pl) { if (prev[pl.ch]) PRIMARY[pl.ch] = prev[pl.ch].door; });
+  })();
+  /* BFS route between two spaces, as a list of doors */
+  function bfsRoute(from, to) {
+    if (from === to) return [];
+    var prev = {}; prev[from] = null;
+    var q = [from];
+    while (q.length) {
+      var cur = q.shift();
+      var found = false;
+      DOORS.forEach(function (D) {
+        var nxt = D.a === cur ? D.b : (D.b === cur ? D.a : null);
+        if (!nxt || prev[nxt] !== undefined) return;
+        prev[nxt] = { from: cur, door: D };
+        if (nxt === to) found = true;
+        q.push(nxt);
+      });
+      if (found) break;
+    }
+    if (prev[to] === undefined) return [];
+    var doors = [], cur2 = to;
+    while (cur2 !== from) { doors.unshift(prev[cur2].door); cur2 = prev[cur2].from; }
+    return doors;
+  }
   var WALL_TINT = {
     sea: [0.930, 0.941, 0.949], sunset: [0.937, 0.914, 0.886], night: [0.137, 0.137, 0.149],
     fullsize: [0.965, 0.961, 0.949]
@@ -500,22 +601,37 @@
       h *= scale * f;
       return { w: Math.min(h * asp, 2.6 * scale), h: h };
     }
-    var hz = R.row === "N" ? R.z1 : R.z0;           /* hall-side wall z */
-    var fz = R.row === "N" ? R.z0 : R.z1;           /* far wall z */
-    var hn = R.row === "N" ? -1 : 1;                /* hall wall normal (into room) */
-    var fn = -hn;
-    var dc = R.cx, dw = 1.8;                        /* hall door */
-    var za = Math.min(R.z0, R.z1) + 0.4, zb = Math.max(R.z0, R.z1) - 0.4;
-    var walls = [
-      { axis: "z", at: fz, n: [0, fn], a: R.x0 + 0.4, b: R.x1 - 0.4 },
-      /* side walls split around the enfilade door (1.2 m at cz) */
-      { axis: "x", at: R.x0, n: [1, 0], a: za, b: R.cz - 0.92 },
-      { axis: "x", at: R.x0, n: [1, 0], a: R.cz + 0.92, b: zb },
-      { axis: "x", at: R.x1, n: [-1, 0], a: za, b: R.cz - 0.92 },
-      { axis: "x", at: R.x1, n: [-1, 0], a: R.cz + 0.92, b: zb },
-      { axis: "z", at: hz, n: [0, hn], a: R.x0 + 0.4, b: dc - dw / 2 - 0.35 },
-      { axis: "z", at: hz, n: [0, hn], a: dc + dw / 2 + 0.35, b: R.x1 - 0.4 }
-    ];
+    /* v13: walls are built per side; a side with a door splits
+       into two segments clear of it. Fill order keeps the old
+       reading order — the wall opposite the primary door first,
+       then the flanking walls, then the primary-door wall. */
+    function sideWalls(side) {
+      var D = doorOnSide(R, side), segs = [];
+      if (side === "N" || side === "S") {
+        var at = side === "N" ? R.z0 : R.z1, nz = side === "N" ? 1 : -1;
+        if (!D) segs.push({ axis: "z", at: at, n: [0, nz], a: R.x0 + 0.4, b: R.x1 - 0.4 });
+        else {
+          segs.push({ axis: "z", at: at, n: [0, nz], a: R.x0 + 0.4, b: D.c - D.w / 2 - 0.35 });
+          segs.push({ axis: "z", at: at, n: [0, nz], a: D.c + D.w / 2 + 0.35, b: R.x1 - 0.4 });
+        }
+      } else {
+        var atx = side === "W" ? R.x0 : R.x1, nx = side === "W" ? 1 : -1;
+        if (!D) segs.push({ axis: "x", at: atx, n: [nx, 0], a: R.z0 + 0.4, b: R.z1 - 0.4 });
+        else {
+          segs.push({ axis: "x", at: atx, n: [nx, 0], a: R.z0 + 0.4, b: D.c - D.w / 2 - 0.35 });
+          segs.push({ axis: "x", at: atx, n: [nx, 0], a: D.c + D.w / 2 + 0.35, b: R.z1 - 0.4 });
+        }
+      }
+      return segs;
+    }
+    var pd = PRIMARY[R.ch];
+    var pSide = pd ? doorSide(R, pd) : "S";
+    var OPP = { N: "S", S: "N", E: "W", W: "E" };
+    var FLANKS = { N: ["W", "E"], S: ["W", "E"], E: ["N", "S"], W: ["N", "S"] };
+    var walls = [];
+    [OPP[pSide]].concat(FLANKS[pSide], [pSide]).forEach(function (s) {
+      walls = walls.concat(sideWalls(s));
+    });
     /* v12 (2026-12-23): spacing is redistributed so FRAMES can never
        touch. The old flow advanced by photo width + a fixed gap, but
        a frame is 0.30 m wider than its photo, so at the tight gap
@@ -768,7 +884,7 @@
   var mapCardEl = null, mapCardName = null, mapCardSub = null, mapGoBtn = null, fmTitle = null;
   var mapLabelEls = [];
   var SVGNS = "http://www.w3.org/2000/svg";
-  var PLAN_BOUNDS = { x0: -32.6, x1: 32.6, z0: -15.1, z1: 15.1 };
+  var PLAN_BOUNDS = { x0: -19.6, x1: 19.6, z0: -20.4, z1: 20.4 };
   function svgEl(tag, attrs) {
     var n = document.createElementNS(SVGNS, tag);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -786,8 +902,7 @@
       var R = ROOMS[pl.ch];
       var zA = Math.min(R.z0, R.z1), zB = Math.max(R.z0, R.z1);
       svg.appendChild(svgEl("rect", { x: R.x0, y: zA, width: R.x1 - R.x0, height: zB - zA, fill: "rgba(243,239,227,.16)", stroke: "rgba(243,239,227,.45)", "stroke-width": 0.14 }));
-      var hz = pl.row === "N" ? R.z1 : R.z0;
-      svg.appendChild(svgEl("rect", { x: R.cx - 0.9, y: hz - 0.14, width: 1.8, height: 0.28, fill: "rgba(13,10,7,.95)" }));
+      /* door marks are drawn once from DOORS, after this loop */
       if (withLabels) {
         var tx = svgEl("text", { x: R.cx, y: R.cz - 0.4, "text-anchor": "middle", fill: "rgba(243,239,227,.88)", "font-size": 1.55, "font-weight": 700, "letter-spacing": ".08em" });
         tx.textContent = t("galleryWord") + " " + R.num;
@@ -806,6 +921,10 @@
           mapDots.push({ rec: rec, el: c });
         });
       }
+    });
+    DOORS.forEach(function (D) {
+      if (D.axis === "z") svg.appendChild(svgEl("rect", { x: D.c - D.w / 2, y: D.at - 0.14, width: D.w, height: 0.28, fill: "rgba(13,10,7,.95)" }));
+      else svg.appendChild(svgEl("rect", { x: D.at - 0.14, y: D.c - D.w / 2, width: 0.28, height: D.w, fill: "rgba(13,10,7,.95)" }));
     });
     var g = svgEl("g", {});
     g.appendChild(svgEl("path", { d: "M0,0 L-1.5,-3.4 A3.65,3.65 0 0 1 1.5,-3.4 Z", fill: "rgba(255,124,128,.30)" }));
@@ -912,19 +1031,11 @@
     });
     if (mapSelRec) mapSelectDot(mapSelRec);
   }
-  /* travel: glide segments along the hall axis and the room lanes */
-  var GLIDE_BOXES = null;
-  function glideBoxes() {
-    if (GLIDE_BOXES) return GLIDE_BOXES;
-    var arr = [
-      { x0: -12.95, x1: -11.05, z0: -0.28, z1: 0.28 },
-      { x0: 11.05, x1: 12.95, z0: -0.28, z1: 0.28 },
-      { x0: -27.45, x1: -26.95, z0: 1.7, z1: 4.1 }
-    ];
-    PLAN.forEach(function (pl) { var R = ROOMS[pl.ch]; arr.push({ x0: R.cx - 0.95, x1: R.cx + 0.95, z0: R.cz - 0.28, z1: R.cz + 0.28 }); });
-    GLIDE_BOXES = arr;
-    return arr;
-  }
+  /* travel: glide routes through the door graph (BFS), never a
+     warp, never through a wall or a piece of furniture — the
+     detour pass below steers segments around the same collider
+     boxes (BOXES) that stop the walking visitor. */
+  function glideBoxes() { return BOXES; }
   function segHitsBox(ax, az, bx, bz, b, pad) {
     var steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 0.2));
     for (var i = 0; i <= steps; i++) {
@@ -934,12 +1045,23 @@
     return false;
   }
   function planPath(tx, tz, tRoom) {
-    function doorIn(R) { var hz = R.row === "N" ? R.z1 : R.z0; return { x: R.cx, z: hz + (R.row === "N" ? -0.9 : 0.9) }; }
-    function lane(R) { return { x: R.cx, z: R.cz + (R.row === "N" ? 1.7 : -1.7) }; }
+    /* a point 1.35 m inside space id from door D */
+    function doorIn(D, id) {
+      var S = spaceRect(id);
+      if (D.axis === "z") return { x: D.c, z: D.at + (S.cz > D.at ? 1.35 : -1.35) };
+      return { x: D.at + (S.cx > D.at ? 1.35 : -1.35), z: D.c };
+    }
     var pts = [{ x: M.x, z: M.z }];
-    var curRoom = roomAt(M.x, M.z);
-    if (curRoom !== "hall" && ROOMS[curRoom]) { var R0 = ROOMS[curRoom]; pts.push(lane(R0)); pts.push(doorIn(R0)); pts.push({ x: R0.cx, z: 0 }); }
-    if (tRoom && tRoom !== "hall" && tRoom !== curRoom && ROOMS[tRoom]) { var R1 = ROOMS[tRoom]; pts.push({ x: R1.cx, z: 0 }); pts.push(doorIn(R1)); pts.push(lane(R1)); }
+    var curRoom = roomAt(M.x, M.z) || "hall";
+    var destRoom = tRoom || roomAt(tx, tz) || curRoom;
+    if (destRoom !== curRoom) {
+      var route = bfsRoute(curRoom, destRoom), cur = curRoom;
+      route.forEach(function (D) {
+        pts.push(doorIn(D, cur));
+        cur = doorOther(D, cur);
+        pts.push(doorIn(D, cur));
+      });
+    }
     pts.push({ x: tx, z: tz });
     var out = [pts[0]];
     pts.forEach(function (p) { var q = out[out.length - 1]; if (Math.hypot(p.x - q.x, p.z - q.z) > 0.05) out.push(p); });
@@ -952,8 +1074,13 @@
           var bx = boxes[bi];
           if (segHitsBox(a.x, a.z, b.x, b.z, bx, 0.5)) {
             var mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2;
-            var side = mz >= (bx.z0 + bx.z1) / 2 ? 1 : -1;
-            det = { x: mx, z: (bx.z0 + bx.z1) / 2 + side * ((bx.z1 - bx.z0) / 2 + 0.8) };
+            if ((bx.x1 - bx.x0) >= (bx.z1 - bx.z0)) {
+              var sideZ = mz >= (bx.z0 + bx.z1) / 2 ? 1 : -1;
+              det = { x: mx, z: (bx.z0 + bx.z1) / 2 + sideZ * ((bx.z1 - bx.z0) / 2 + 0.8) };
+            } else {
+              var sideX = mx >= (bx.x0 + bx.x1) / 2 ? 1 : -1;
+              det = { x: (bx.x0 + bx.x1) / 2 + sideX * ((bx.x1 - bx.x0) / 2 + 0.8), z: mz };
+            }
             break;
           }
         }
@@ -1005,7 +1132,7 @@
   /* ----- state ----- */
   var M = {
     open: false, savedY: 0, built: false, building: false, failed: "",
-    x: -30.4, z: 0, yaw: -Math.PI / 2, pitch: 0, vx: 0, vz: 0,
+    x: -4.0, z: 16.4, yaw: -Math.PI / 2, pitch: 0, vx: 0, vz: 0,
     room: "hall", sel: null, focus: null, glide: null, hinted: false,
     keys: {}, joyOn: false, joyX: 0, joyY: 0, lastRoom: "",
     dashBtn: false, shift: false, dash: false, vy: 0, yOff: 0, fs: false,
@@ -1197,39 +1324,50 @@
     spaces.forEach(function (S) {
       B.box((S.x0 + S.x1) / 2, S.h + 0.06, (S.z0 + S.z1) / 2, S.x1 - S.x0 + 0.24, 0.12, S.z1 - S.z0 + 0.24, S.col);
     });
-    /* hall <-> room boundary walls: built per room segment in the
-       room's own tint at full hall height (the hall reads each
-       gallery's colour around its door — the night gallery's portal
-       is dark, as in a real museum), one 1.8 m door per room */
-    PLAN.forEach(function (pl) {
-      var R = ROOMS[pl.ch], col = roomTint(R.ch);
-      var hz = pl.row === "N" ? R.z1 : R.z0;
-      wallRun(B, "z", hz, R.x0, R.x1, CEIL_H, [{ c: R.cx, w: 1.8, top: 2.6 }], col);
-    });
-    /* room far walls + west side walls (shared walls built once,
-       from the east room's side; the last east wall follows after) */
-    PLAN.forEach(function (pl) {
-      var R = ROOMS[pl.ch], col = roomTint(R.ch);
-      var fz = pl.row === "N" ? R.z0 : R.z1;
-      wallRun(B, "z", fz, R.x0, R.x1, R.ceil, [], col);
+    /* v13: every grid-line segment between two cells (or the
+       outside) is built once, pierced by the doors on it. Height
+       is the taller neighbour's ceiling (the hall's 6 m walls
+       carry each gallery's tint around its door, as before — the
+       night gallery's portal is dark, as in a real museum); the
+       tint is the room on the canonical side — east for vertical
+       walls, south for horizontal ones — else the other side. */
+    function doorsOn(axis, at, a, b) {
       var gaps = [];
-      if (R.x0 !== -32) gaps.push({ c: R.cz, w: 1.2, top: 2.4 });
-      wallRun(B, "x", R.x0, Math.min(R.z0, R.z1), Math.max(R.z0, R.z1), R.ceil, gaps, col);
+      DOORS.forEach(function (D) { if (D.axis === axis && D.at === at && D.c > a && D.c < b) gaps.push({ c: D.c, w: D.w, top: D.top }); });
+      return gaps;
+    }
+    function wallTint(prefer, fallback) {
+      if (prefer && prefer !== "hall") return roomTint(prefer);
+      if (fallback && fallback !== "hall") return roomTint(fallback);
+      return [0.949, 0.937, 0.914];
+    }
+    var LXi, LZi, LR, LC, wA, wB;
+    for (LXi = 0; LXi <= 3; LXi++) {                 /* vertical lines x = COLS[LXi] */
+      for (LR = 0; LR < 4; LR++) {
+        wA = LXi === 0 ? null : cellSpace(LXi - 1, LR);
+        wB = LXi === 3 ? null : cellSpace(LXi, LR);
+        if ((!wA && !wB) || (wA && wA === wB)) continue;
+        wallRun(B, "x", COLS[LXi], ROWS[LR], ROWS[LR + 1],
+          Math.max(wA ? spaceCeil(wA) : 0, wB ? spaceCeil(wB) : 0),
+          doorsOn("x", COLS[LXi], ROWS[LR], ROWS[LR + 1]), wallTint(wB, wA));
+      }
+    }
+    for (LZi = 0; LZi <= 4; LZi++) {                 /* horizontal lines z = ROWS[LZi] */
+      for (LC = 0; LC < 3; LC++) {
+        wA = LZi === 0 ? null : cellSpace(LC, LZi - 1);
+        wB = LZi === 4 ? null : cellSpace(LC, LZi);
+        if ((!wA && !wB) || (wA && wA === wB)) continue;
+        wallRun(B, "z", ROWS[LZi], COLS[LC], COLS[LC + 1],
+          Math.max(wA ? spaceCeil(wA) : 0, wB ? spaceCeil(wB) : 0),
+          doorsOn("z", ROWS[LZi], COLS[LC], COLS[LC + 1]), wallTint(wB, wA));
+      }
+    }
+    /* entrance glass doors on the hall's south wall (the way in) */
+    [-0.62, 0.62].forEach(function (dx) {
+      B.box(HALL.cx + dx, 1.25, 19.86, 1.16, 2.5, 0.1, COL.glass);
+      B.box(HALL.cx + dx + (dx < 0 ? 0.42 : -0.42), 1.25, 19.79, 0.045, 0.62, 0.05, COL.gold);
     });
-    ["N", "S"].forEach(function (row) {
-      var zA = row === "N" ? -HALL_D / 2 - RD : HALL_D / 2;
-      var zB = row === "N" ? -HALL_D / 2 : HALL_D / 2 + RD;
-      wallRun(B, "x", 32, Math.min(zA, zB), Math.max(zA, zB), CEIL_R, [], [0.949, 0.937, 0.914]);
-    });
-    /* hall end walls */
-    wallRun(B, "x", -32, HALL.z0, HALL.z1, CEIL_H, [], [0.949, 0.937, 0.914]);
-    wallRun(B, "x", 32, HALL.z0, HALL.z1, CEIL_H, [], [0.949, 0.937, 0.914]);
-    /* entrance glass doors on the west end (the way you came in) */
-    [-0.62, 0.62].forEach(function (dz) {
-      B.box(-31.86, 1.25, dz, 0.1, 2.5, 1.16, COL.glass);
-      B.box(-31.79, 1.25, dz + (dz < 0 ? 0.42 : -0.42), 0.05, 0.62, 0.045, COL.gold);
-    });
-    B.box(-31.86, 2.72, 0, 0.1, 0.44, 2.6, COL.dark);
+    B.box(HALL.cx, 2.72, 19.86, 2.6, 0.44, 0.1, COL.dark);
     /* benches: hall x2, one per room */
     function bench(cx, cz, alongX) {
       if (alongX) {
@@ -1244,11 +1382,62 @@
         BOXES.push({ x0: cx - 0.28, x1: cx + 0.28, z0: cz - 0.95, z1: cz + 0.95 });
       }
     }
-    bench(-12, 0, true); bench(12, 0, true);
+    bench(HALL.cx - 6, HALL.cz, true); bench(HALL.cx + 6, HALL.cz, true);
     PLAN.forEach(function (pl) { var R = ROOMS[pl.ch]; bench(R.cx, R.cz, true); });
     /* directory panel near the entrance */
-    B.box(-27.2, 1.35, 2.9, 0.12, 2.7, 2.2, COL.dark);
-    BOXES.push({ x0: -27.45, x1: -26.95, z0: 1.7, z1: 4.1 });
+    B.box(0.5, 1.35, 17.6, 2.2, 2.7, 0.12, COL.dark);
+    BOXES.push({ x0: -0.65, x1: 1.65, z0: 17.45, z1: 17.75 });
+
+    /* v13: the furniture of a real photography museum — every
+       piece a solid 3D object with a collider in BOXES. */
+    /* reception desk in the hall, facing the entrance */
+    B.box(6.4, 0.55, 17.05, 3.4, 1.1, 0.55, COL.dark);
+    B.box(6.4, 1.13, 17.05, 3.6, 0.06, 0.75, COL.oak);
+    B.box(6.4, 0.06, 17.05, 3.5, 0.12, 0.65, COL.steel);
+    BOXES.push({ x0: 4.6, x1: 8.2, z0: 16.7, z1: 17.4 });
+    /* two square columns carrying the hall's 6 m ceiling */
+    [1.6, 11.2].forEach(function (px) {
+      B.box(px, 3.0, 12.6, 0.55, 6.0, 0.55, [0.93, 0.92, 0.90]);
+      B.box(px, 0.09, 12.6, 0.8, 0.18, 0.8, COL.dark);
+      B.box(px, 5.91, 12.6, 0.8, 0.18, 0.8, COL.dark);
+      BOXES.push({ x0: px - 0.42, x1: px + 0.42, z0: 12.18, z1: 13.02 });
+    });
+    /* rope partition keeping visitors a step off the title wall */
+    (function () {
+      var rx = 17.9, zA = 12.4, zB = 17.6, rail = [0.36, 0.11, 0.13];
+      [zA, (zA + zB) / 2, zB].forEach(function (pz) {
+        B.box(rx, 0.48, pz, 0.09, 0.96, 0.09, COL.steel);
+        B.box(rx, 0.99, pz, 0.14, 0.06, 0.14, COL.gold);
+        B.box(rx, 0.03, pz, 0.3, 0.06, 0.3, COL.steel);
+      });
+      B.box(rx, 0.86, (3 * zA + zB) / 4, 0.035, 0.055, (zB - zA) / 2, rail);
+      B.box(rx, 0.86, (zA + 3 * zB) / 4, 0.035, 0.055, (zB - zA) / 2, rail);
+      BOXES.push({ x0: rx - 0.2, x1: rx + 0.2, z0: zA, z1: zB });
+    })();
+    /* a display case with a vintage camera, west end of the hall:
+       plinth, corner posts and a top frame — the camera itself is
+       built from solid parts and stays visible in the open frame */
+    (function () {
+      var cx = -3.8, cz = 12.9, blk = [0.05, 0.05, 0.055];
+      B.box(cx, 0.45, cz, 1.5, 0.9, 0.8, COL.dark);
+      B.box(cx, 0.93, cz, 1.56, 0.06, 0.86, COL.steel);
+      B.box(cx - 0.3, 1.13, cz, 0.52, 0.34, 0.3, blk);
+      B.box(cx - 0.3, 1.35, cz, 0.2, 0.1, 0.18, blk);
+      B.box(cx - 0.3, 1.13, cz + 0.26, 0.17, 0.17, 0.22, blk);
+      B.box(cx - 0.3, 1.13, cz + 0.38, 0.13, 0.13, 0.03, COL.glass);
+      B.box(cx - 0.52, 1.33, cz, 0.09, 0.05, 0.09, COL.gold);
+      B.box(cx - 0.08, 1.33, cz, 0.09, 0.05, 0.09, COL.gold);
+      B.box(cx + 0.38, 1.08, cz, 0.34, 0.24, 0.5, COL.oak);
+      [[-0.65, -0.3], [0.65, -0.3], [-0.65, 0.3], [0.65, 0.3]].forEach(function (o) {
+        B.box(cx + o[0], 1.35, cz + o[1], 0.05, 0.78, 0.05, COL.steel);
+      });
+      B.box(cx, 1.72, cz - 0.3, 1.4, 0.05, 0.05, COL.steel);
+      B.box(cx, 1.72, cz + 0.3, 1.4, 0.05, 0.05, COL.steel);
+      B.box(cx - 0.65, 1.72, cz, 0.05, 0.05, 0.65, COL.steel);
+      B.box(cx + 0.65, 1.72, cz, 0.05, 0.05, 0.65, COL.steel);
+      B.box(cx, 1.35, cz - 0.33, 1.35, 0.72, 0.02, COL.glass);
+      BOXES.push({ x0: cx - 0.8, x1: cx + 0.8, z0: cz - 0.45, z1: cz + 0.45 });
+    })();
 
     /* ---- prints: frames + mats merged; photo planes individual ---- */
     var glowTexCv = document.createElement("canvas");
@@ -1335,12 +1524,10 @@
         pv += 4;
       });
       /* lighting tracks along each hang wall of the room */
-      var hz = R.row === "N" ? R.z1 : R.z0, fz = R.row === "N" ? R.z0 : R.z1;
-      var hn = R.row === "N" ? -1 : 1;
-      B.box(R.cx, R.ceil - 0.05, fz - hn * 1.15, RW - 1.2, 0.045, 0.07, COL.track);
+      B.box(R.cx, R.ceil - 0.05, R.z0 + 1.15, RW - 1.2, 0.045, 0.07, COL.track);
+      B.box(R.cx, R.ceil - 0.05, R.z1 - 1.15, RW - 1.2, 0.045, 0.07, COL.track);
       B.box(R.x0 + 1.15, R.ceil - 0.05, R.cz, 0.07, 0.045, RD - 1.2, COL.track);
       B.box(R.x1 - 1.15, R.ceil - 0.05, R.cz, 0.07, 0.045, RD - 1.2, COL.track);
-      B.box(R.cx, R.ceil - 0.05, hz + hn * 1.15, RW - 1.2, 0.045, 0.07, COL.track);
 
       var pg = new THREE.BufferGeometry();
       pg.setAttribute("position", new THREE.Float32BufferAttribute(pPos, 3));
@@ -1355,7 +1542,7 @@
 
     /* hall ceiling tracks (long runs, the hall's line of light) */
     [-1.6, 1.6].forEach(function (dz) {
-      B.box(0, CEIL_H - 0.05, dz, 58, 0.045, 0.07, COL.track);
+      B.box(HALL.cx, CEIL_H - 0.05, HALL.cz + dz, 19.6, 0.045, 0.07, COL.track);
     });
     var arch = B.build(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
     scene.add(arch);
@@ -1367,10 +1554,11 @@
       blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
     });
     glowGeos.forEach(function (m) { m.material = glowMat; scene.add(m); });
-    /* floors */
-    var woodT = floorTexture("wood"); woodT.repeat.set(16, 3);
-    var concT = floorTexture("conc"); concT.repeat.set(16, 3);
-    var concT2 = floorTexture("conc"); concT2.repeat.set(21, 3);
+    /* floors: one per space — oak under the nature arc, polished
+       concrete under the urban arc and in the hall */
+    var woodT = floorTexture("wood"); woodT.repeat.set(3.2, 2.5);
+    var concT = floorTexture("conc"); concT.repeat.set(3.2, 2.5);
+    var concT2 = floorTexture("conc"); concT2.repeat.set(6.4, 2.5);
     function floorPlane(w, d, cx, cz, tex) {
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: tex }));
       m.rotation.x = -Math.PI / 2;
@@ -1378,9 +1566,12 @@
       m.matrixAutoUpdate = false; m.updateMatrix();
       scene.add(m);
     }
-    floorPlane(64.6, RD + 0.4, 0, -HALL_D / 2 - RD / 2, woodT);
-    floorPlane(64.6, RD + 0.4, 0, HALL_D / 2 + RD / 2, concT);
-    floorPlane(64.6, HALL_D + 0.4, 0, 0, concT2);
+    var WOOD_CH = { still: 1, green: 1, animals: 1, sea: 1, sunset: 1 };
+    PLAN.forEach(function (pl) {
+      var R = ROOMS[pl.ch];
+      floorPlane(R.x1 - R.x0 + 0.4, R.z1 - R.z0 + 0.4, R.cx, R.cz, WOOD_CH[pl.ch] ? woodT : concT);
+    });
+    floorPlane(HALL.x1 - HALL.x0 + 0.4, HALL.z1 - HALL.z0 + 0.4, HALL.cx, HALL.cz, concT2);
     buildSignage();
   }
 
@@ -1400,18 +1591,52 @@
     };
   }
   function buildSignage() {
-    PLAN.forEach(function (pl) {
-      var R = ROOMS[pl.ch];
-      var hz = pl.row === "N" ? R.z1 : R.z0;
-      var hallSide = pl.row === "N" ? 1 : -1;   /* hall is at larger z for N rooms */
-      /* room plate on the hall wall, right of the door */
-      var rec = makeSign(512, 224, plateDraw(R.num, R.ch, R.list.length));
-      var plate = signPlane(rec, 0.72, 0.315);
-      plate.position.set(R.cx + 0.9 + 0.51, 1.66, hz + hallSide * (WT / 2 + 0.012));
-      if (hallSide < 0) plate.rotation.y = Math.PI;
+    /* v13: plates are placed from the door graph. Every door
+       carries a small plate on each face naming the space beyond;
+       a gallery's primary door also carries the big room plate
+       and the hanging sign, on the side visitors arrive from. */
+    function plateFor(id) {
+      if (id === "hall") return makeSign(512, 224, function (g, w, h) {
+        g.fillStyle = "#f6f3ec"; g.fillRect(0, 0, w, h);
+        g.strokeStyle = "#2a251e"; g.lineWidth = 3; g.strokeRect(7, 7, w - 14, h - 14);
+        g.fillStyle = "#2a251e"; g.textAlign = "left";
+        g.font = "700 30px 'Helvetica Neue', Arial, sans-serif";
+        g.fillText(t("musSub"), 30, 58);
+        g.font = "700 64px Georgia, 'Hiragino Mincho ProN', serif";
+        g.fillText(t("hallName"), 28, 138);
+        g.font = "400 27px 'Helvetica Neue', Arial, sans-serif";
+        g.fillStyle = "#6d6455";
+        g.fillText(PHOTOS.length + " " + t("worksWord"), 30, 186);
+      });
+      var R = ROOMS[id];
+      return makeSign(512, 224, plateDraw(R.num, R.ch, R.list.length));
+    }
+    function placePlate(D, sideId, off, pw, ph) {
+      var S = spaceRect(sideId);
+      var plate = signPlane(plateFor(doorOther(D, sideId)), pw, ph);
+      if (D.axis === "z") {
+        var s = S.cz > D.at ? 1 : -1;
+        plate.position.set(D.c + off, 1.66, D.at + s * (WT / 2 + 0.012));
+        if (s < 0) plate.rotation.y = Math.PI;
+      } else {
+        var s2 = S.cx > D.at ? 1 : -1;
+        plate.position.set(D.at + s2 * (WT / 2 + 0.012), 1.66, D.c + off);
+        plate.rotation.y = s2 > 0 ? Math.PI / 2 : -Math.PI / 2;
+      }
       plate.matrixAutoUpdate = false; plate.updateMatrix();
       scene.add(plate);
-      /* hanging sign above the door, both faces */
+    }
+    DOORS.forEach(function (D) {
+      var off = D.w / 2 + 0.45;
+      placePlate(D, D.a, off, 0.6, 0.2625);
+      placePlate(D, D.b, off, 0.6, 0.2625);
+    });
+    PLAN.forEach(function (pl) {
+      var R = ROOMS[pl.ch], D = PRIMARY[pl.ch];
+      if (!D) return;
+      var entry = doorOther(D, pl.ch);
+      placePlate(D, entry, -(D.w / 2 + 0.51), 0.72, 0.315);
+      /* hanging sign above the primary door, both faces */
       var hs = makeSign(512, 128, function (g, w, h) {
         g.fillStyle = "#211d17"; g.fillRect(0, 0, w, h);
         g.fillStyle = "#f3efe3"; g.textAlign = "center";
@@ -1419,29 +1644,13 @@
         g.fillText(chName(R.ch), w / 2, 84);
       });
       var sign = signPlane(hs, 1.7, 0.425, true);
-      sign.position.set(R.cx, 3.3, hz + hallSide * 0.9);
+      var ES = spaceRect(entry);
+      if (D.axis === "z") sign.position.set(D.c, 3.3, D.at + (ES.cz > D.at ? 0.9 : -0.9));
+      else { sign.position.set(D.at + (ES.cx > D.at ? 0.9 : -0.9), 3.3, D.c); sign.rotation.y = Math.PI / 2; }
       sign.matrixAutoUpdate = false; sign.updateMatrix();
       scene.add(sign);
-      /* enfilade plate: inside this room, beside the door to the next */
     });
-    /* neighbour plates on shared walls (both faces of each shared wall) */
-    ["N", "S"].forEach(function (row) {
-      var rowRooms = PLAN.filter(function (pl) { return pl.row === row; });
-      for (var i = 0; i < rowRooms.length - 1; i++) {
-        var RA = ROOMS[rowRooms[i].ch], RB = ROOMS[rowRooms[i + 1].ch];
-        var x = RA.x1, cz = RA.cz;
-        [[RA, RB, -1], [RB, RA, 1]].forEach(function (cfg) {
-          var host = cfg[0], dest = cfg[1], side = cfg[2];
-          var rec = makeSign(512, 224, plateDraw(dest.num, dest.ch, dest.list.length));
-          var plate = signPlane(rec, 0.6, 0.2625);
-          plate.position.set(x + side * (WT / 2 + 0.012), 1.66, cz + 1.05);
-          plate.rotation.y = side > 0 ? Math.PI / 2 : -Math.PI / 2;
-          plate.matrixAutoUpdate = false; plate.updateMatrix();
-          scene.add(plate);
-        });
-      }
-    });
-    /* hall title wall (east end) */
+    /* hall title wall (the hall's east wall) */
     var title = makeSign(1024, 512, function (g, w, h) {
       g.fillStyle = "#f2efe9"; g.fillRect(0, 0, w, h);
       g.fillStyle = "#221d16"; g.textAlign = "center";
@@ -1456,11 +1665,11 @@
       g.fillText(PHOTOS.length + " " + t("worksWord") + " · " + PLAN.length + " " + t("galleries"), w / 2, 428);
     });
     var tp = signPlane(title, 5.2, 2.6);
-    tp.position.set(31.86, 3.2, 0);
+    tp.position.set(19.06, 3.2, HALL.cz);
     tp.rotation.y = -Math.PI / 2;
     tp.matrixAutoUpdate = false; tp.updateMatrix();
     scene.add(tp);
-    /* exit sign over the entrance doors (west end) */
+    /* exit sign over the entrance doors (hall south wall) */
     var exitRec = makeSign(512, 128, function (g, w, h) {
       g.fillStyle = "#14532d"; g.fillRect(0, 0, w, h);
       g.fillStyle = "#f3efe3"; g.textAlign = "center";
@@ -1468,8 +1677,8 @@
       g.fillText(t("exitWord"), w / 2, 86);
     });
     var ep = signPlane(exitRec, 1.15, 0.29);
-    ep.position.set(-31.86, 3.05, 0);
-    ep.rotation.y = Math.PI / 2;
+    ep.position.set(HALL.cx, 3.05, 19.86);
+    ep.rotation.y = Math.PI;
     ep.matrixAutoUpdate = false; ep.updateMatrix();
     scene.add(ep);
     /* directory board */
@@ -1494,8 +1703,8 @@
       });
     });
     var dp = signPlane(dir, 1.9, 1.19);
-    dp.position.set(-27.12, 1.5, 2.9);
-    dp.rotation.y = Math.PI / 2;
+    dp.position.set(0.5, 1.5, 17.52);
+    dp.rotation.y = Math.PI;
     dp.matrixAutoUpdate = false; dp.updateMatrix();
     scene.add(dp);
     drawPlates();
@@ -1535,12 +1744,11 @@
       return 2;
     }
     if (room === "hall" || recRoom === "hall") return 1;
-    var a = PLAN.findIndex(function (pl) { return pl.ch === room; });
-    var b = PLAN.findIndex(function (pl) { return pl.ch === recRoom; });
-    if (a >= 0 && b >= 0) {
-      var ra = PLAN[a], rb = PLAN[b];
-      if (ra.row === rb.row && Math.abs(ra.slot - rb.slot) === 1) return 2;
-      if (Math.abs(ra.slot - rb.slot) <= 1) return 1;
+    var ra = ROOMS[room], rb = ROOMS[recRoom];
+    if (ra && rb) {
+      var md = Math.abs(ra.col - rb.col) + Math.abs(ra.row - rb.row);
+      if (md === 1) return 2;
+      if (md <= 2) return 1;
     }
     return 0;
   }
@@ -1632,8 +1840,8 @@
         M.z = pz + dz / d3 * R;
       }
     }
-    M.x = Math.max(-31.6, Math.min(31.6, M.x));
-    M.z = Math.max(-14.1, Math.min(14.1, M.z));
+    M.x = Math.max(-18.9, Math.min(18.9, M.x));
+    M.z = Math.max(-19.7, Math.min(19.7, M.z));
   }
 
   /* ----- selection: two-stage tap (v7 grammar, no ring) ----- */
@@ -2351,7 +2559,7 @@
     M.open = true;
     window.__PX_WALK__.open = true;
     M.savedY = window.scrollY || 0;
-    M.x = -28.5; M.z = 0; M.yaw = -Math.PI / 2; M.pitch = 0;
+    M.x = -4.0; M.z = 16.4; M.yaw = -Math.PI / 2; M.pitch = 0;
     M.vx = 0; M.vz = 0; M.sel = null; M.focus = null; M.glide = null;
     M.vy = 0; M.yOff = 0; M.dashBtn = false; M.dash = false; M.shift = false;
     M.room = "hall";
