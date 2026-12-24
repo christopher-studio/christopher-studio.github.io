@@ -1731,7 +1731,7 @@ document.addEventListener("click",function(e){
   }
 });
 
-window.__STUDIO_APPLY_LANG__=function(lang){var tt=window.__STUDIO_DICT__&&window.__STUDIO_DICT__.title;if(tt)document.title=tt[lang]||tt.en||tt.ja;renderAll();};
+window.__STUDIO_APPLY_LANG__=function(lang){var tt=window.__STUDIO_DICT__&&window.__STUDIO_DICT__.title;if(tt){var l=lang;if(!l){try{l=L();}catch(e){}}if(!l){try{l=localStorage.getItem("studio-lang");}catch(e){}}document.title=tt[l]||tt.en||tt.ja;}renderAll();};
 renderAll();
 })();
 </script>
