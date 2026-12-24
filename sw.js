@@ -96,6 +96,24 @@
    would delete the owner's already-saved files on activate — the
    opposite of what this revision is for.
 
+   Stall fix (2026-12-23): the portal gauge froze at 99% (7,387 of
+   7,451) on the owner's device. Two code causes are fixed in this
+   revision. (1) A rejected cache put (quota / storage pressure) on
+   the precache non-image path was swallowed whole: the item was
+   neither stored nor counted as failed, so every later round
+   silently re-queued it and the download could neither finish nor
+   explain itself. A put failure is now a failed attempt like any
+   HTTP error, so the item lands in givenUp and is reported through
+   the progress reply's failed count (with a failedUrls sample).
+   (2) The fetch timeout was one hard deadline for a whole transfer,
+   so a large file on a slow but healthy link was aborted
+   mid-download and counted as failed; fetches are now buffered
+   through a stall timeout that fires only when no bytes arrive for
+   PRECACHE_FETCH_TIMEOUT_MS. The CORE list also gains the MEDICINE
+   gap-view files (gap-data.js / gapview.js). VERSION stays "v6"
+   for the same reason as above: a bump would delete the owner's
+   already-saved files on activate.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
@@ -166,11 +184,16 @@ self.addEventListener("activate", function (ev) {
 });
 
 function putIn(cacheName, req, res) {
-  if (!res || !(res.ok || res.type === "opaque")) return Promise.resolve();
+  /* Resolves true only when the entry was actually stored. A
+     rejected put (quota / storage pressure) used to be swallowed
+     into silence here, which let callers report a save that never
+     happened (99% stall fix, 2026-12-23). Callers that do not care
+     about the outcome can ignore the value, as before. */
+  if (!res || !(res.ok || res.type === "opaque")) return Promise.resolve(false);
   var copy = res.clone();
   return caches.open(cacheName).then(function (c) { return c.put(req, copy); })
-    .then(function () { noteStored(cacheName, typeof req === "string" ? req : req.url); })
-    .catch(function () {});
+    .then(function () { noteStored(cacheName, typeof req === "string" ? req : req.url); return true; })
+    .catch(function () { return false; });
 }
 
 function trimCache(cacheName, limit) {
@@ -294,7 +317,7 @@ function putVerifiedSized(cacheName, req, res) {
   if (res.type === "opaque" || !isImageReq(u, res)) {
     var cl = null;
     try { var h = res.headers.get("content-length"); if (h) { var n = parseInt(h, 10); if (!isNaN(n)) cl = n; } } catch (e) {}
-    return putIn(cacheName, req, res).then(function () { return { ok: true, size: cl }; });
+    return putIn(cacheName, req, res).then(function (stored) { return { ok: !!stored, size: stored ? cl : null }; });
   }
   var copy = res.clone();
   return copy.arrayBuffer().then(function (buf) {
@@ -553,6 +576,8 @@ var PRECACHE_URLS = [
  "/medicine-guide/adoption.css",
  "/medicine-guide/adoption.js",
  "/medicine-guide/emergency.html",
+ "/medicine-guide/gap-data.js",
+ "/medicine-guide/gapview.js",
  "/medicine-guide/guide.js",
  "/medicine-guide/ing.js",
  "/medicine-guide/lawlens.js",
@@ -8117,51 +8142,119 @@ function precacheRound(navReq, startFull) {
             state.givenUp.push(u);
           }
         }
+        /* Buffered fetch with a STALL timeout (99% stall fix,
+           2026-12-23). The pre-fix code armed ONE hard deadline of
+           PRECACHE_FETCH_TIMEOUT_MS for a whole transfer: a large
+           file on a slow but healthy link (a 30 MB model trickling
+           steadily) was aborted mid-download and counted as a
+           failed attempt, and three such "failures" parked the item
+           in givenUp for good. The deadline now measures SILENCE,
+           not duration: it is rearmed on every chunk, and only a
+           transfer that delivers no bytes for the full timeout —
+           before the headers or mid-body, the 4,423-freeze class —
+           counts as timed out. Resolves one of:
+             { response }      a fully buffered Response (transfer
+                               headers content-length / content-
+                               encoding are dropped: they describe
+                               the wire, not the buffered bytes);
+             { passthrough, disarm, wasTimeout }
+                               an opaque response or an engine with
+                               no readable body stream: the caller
+                               consumes the original response and
+                               must call disarm() when done; the
+                               whole-transfer deadline stays armed
+                               until then (the pre-fix behaviour);
+             "NETERR"          a network-level rejection before any
+                               response (the caller's offline
+                               semantics: no attempt consumed);
+             "FAILED"          a stall timeout or a broken stream
+                               (a failed attempt, like an HTTP
+                               error). */
+        function fetchBuffered(u, opts) {
+          var ctl = ("AbortController" in self) ? new AbortController() : null;
+          if (ctl) opts.signal = ctl.signal;
+          var timedOut = false, timer = null;
+          function arm() {
+            if (!ctl) return;
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () { timedOut = true; ctl.abort(); }, PRECACHE_FETCH_TIMEOUT_MS);
+          }
+          function disarm() { if (timer) { clearTimeout(timer); timer = null; } }
+          arm();
+          return fetch(u, opts).then(function (res) {
+            if (!res || res.type === "opaque" || !res.body || typeof res.body.getReader !== "function") {
+              return { passthrough: res, disarm: disarm, wasTimeout: function () { return timedOut; } };
+            }
+            var reader = res.body.getReader();
+            var chunks = [];
+            function pump() {
+              return reader.read().then(function (step) {
+                if (step.done) return null;
+                chunks.push(step.value);
+                arm();
+                return pump();
+              });
+            }
+            return pump().then(function () {
+              disarm();
+              var headers = {};
+              try {
+                res.headers.forEach(function (v, k) {
+                  var lk = String(k).toLowerCase();
+                  if (lk !== "content-length" && lk !== "content-encoding") headers[k] = v;
+                });
+              } catch (e) {}
+              return { response: new Response(new Blob(chunks), { status: res.status, statusText: res.statusText, headers: headers }) };
+            }).catch(function () {
+              disarm();
+              return "FAILED";
+            });
+          }).catch(function () {
+            disarm();
+            return timedOut ? "FAILED" : "NETERR";
+          });
+        }
         function fetchInto(cacheName, u, noCors) {
           return caches.open(cacheName).then(function (cc) {
-            /* Every fetch carries a hard timeout: a single hung
-               transfer (a proxy or origin that never answers) must
-               not wedge the round — and with it the whole download
-               — forever. A timeout counts as a failed ATTEMPT for
-               that item and the round moves on; after
-               PRECACHE_MAX_ATTEMPTS the item is reported failed,
-               never silently spun on (stall found in verification,
-               2026-12-22: progress froze at 4,423/5,982 with every
-               resume kick no-oping behind a round that never
-               ended). */
-            var timedOut = false;
-            var ctl = ("AbortController" in self) ? new AbortController() : null;
-            var timer = ctl ? setTimeout(function () { timedOut = true; ctl.abort(); }, PRECACHE_FETCH_TIMEOUT_MS) : null;
             var opts = noCors ? { mode: "no-cors" } : {};
-            if (ctl) opts.signal = ctl.signal;
-            /* The abort signal stays armed until the body is fully
-               consumed and stored: fetch() resolves at the headers,
-               and a transfer that stalls MID-BODY (the exact stall
-               behind the 4,423 freeze — the first cross-origin
-               poster through the proxy) would otherwise hang the
-               round forever with the timer already cleared. */
-            return fetch(u, opts).then(function (res) {
-              if (!res || !(res.ok || res.type === "opaque")) { markFailed(u); return null; }
+            return fetchBuffered(u, opts).then(function (fr) {
+              if (fr === "NETERR") return "NETERR";
+              if (fr === "FAILED") { markFailed(u); return null; }
+              var res = fr.response || fr.passthrough;
+              var disarm = fr.disarm || function () {};
+              var wasTimeout = fr.wasTimeout || function () { return false; };
+              function finish(v) { disarm(); return v; }
+              if (!res || !(res.ok || res.type === "opaque")) {
+                /* A passthrough transfer that hit the deadline
+                   before producing a usable response is a timeout,
+                   not a network error: count the attempt. */
+                if (!res && wasTimeout()) { markFailed(u); return finish(null); }
+                if (!res) return "NETERR";
+                markFailed(u); return finish(null);
+              }
               /* Images count as saved only when the stored bytes
                  verify (length + magic + decode where available).
                  A truncated transfer is a failed attempt, never a
                  saved picture (ANIME poster incident, 2026-12-22). */
               if (res.type !== "opaque" && isImageReq(u, res)) {
                 return putVerifiedSized(cacheName, u, res).then(function (r) {
-                  if (!r.ok) { markFailed(u); return null; }
+                  if (!r.ok) { markFailed(u); return finish(null); }
                   if (storeHook) storeHook(u, r.size);
-                  return null;
+                  return finish(null);
                 });
               }
               var clSize = null;
               try { var clh = res.headers.get("content-length"); if (clh) { var cln = parseInt(clh, 10); if (!isNaN(cln)) clSize = cln; } } catch (e) {}
-              return cc.put(u, res).then(function () { noteStored(cacheName, u); if (storeHook) storeHook(u, clSize); }).catch(function () {});
-            }).catch(function () {
-              if (timedOut) { markFailed(u); return null; }
-              return "NETERR";
-            }).then(function (v) {
-              if (timer) clearTimeout(timer);
-              return v;
+              return cc.put(u, res).then(function () {
+                noteStored(cacheName, u); if (storeHook) storeHook(u, clSize); return finish(null);
+              }).catch(function () {
+                /* A rejected put (quota / storage pressure) is a
+                   failed attempt like any other failure: count it,
+                   so the item surfaces in givenUp instead of being
+                   silently re-queued forever (the silent half of
+                   the 99% stall, 2026-12-23). */
+                markFailed(u); return finish(null);
+              });
             });
           });
         }
@@ -8342,6 +8435,7 @@ function precacheProgressRaw() {
             complete: true,
             fullStarted: !!st.fullStarted,
             failed: (st.givenUp || []).length,
+            failedUrls: (st.givenUp || []).slice(0, 20),
             coreTotal: PRECACHE_URLS.length,
             coreSaved: PRECACHE_URLS.length,
             fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
@@ -8361,6 +8455,7 @@ function precacheProgressRaw() {
             complete: false,
             fullStarted: !!st.fullStarted,
             failed: (st.givenUp || []).length,
+            failedUrls: (st.givenUp || []).slice(0, 20),
             coreTotal: PRECACHE_URLS.length,
             coreSaved: st.counts.coreSaved,
             fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
@@ -8380,6 +8475,7 @@ function precacheProgressRaw() {
             complete: !!doneRes,
             fullStarted: !!st.fullStarted,
             failed: (st.givenUp || []).length,
+            failedUrls: (st.givenUp || []).slice(0, 20),
             coreTotal: PRECACHE_URLS.length,
             coreSaved: coreSaved,
             fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
@@ -8392,7 +8488,7 @@ function precacheProgressRaw() {
     return {
       type: "studio-progress", version: VERSION,
       total: PRECACHE_URLS.length + PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length,
-      saved: 0, complete: false, fullStarted: false, failed: 0,
+      saved: 0, complete: false, fullStarted: false, failed: 0, failedUrls: [],
       coreTotal: PRECACHE_URLS.length, coreSaved: 0,
       fullTotal: PRECACHE_FULL_URLS.length + PRECACHE_XDOM_URLS.length, fullSaved: 0
     };
