@@ -1,0 +1,13 @@
+/* elements-addon.css — ANIME 部屋別カード要素追加 (分離アドオン)
+ * 接頭辞 re- のクラスのみを使う。既存デザインには干渉しない。 */
+.re-anime-elements { margin-top: 1.2em; padding-top: 1em; border-top: 1px solid rgba(128,128,128,.35); }
+.re-anime-elements .re-h { font-size: 1.05em; margin: 0 0 .6em; }
+.re-anime-elements .re-block { margin: 0 0 .9em; }
+.re-anime-elements .re-block h4 { font-size: .92em; margin: 0 0 .35em; opacity: .85; }
+.re-anime-elements .re-row { margin: .2em 0; }
+.re-anime-elements .re-by { opacity: .7; font-size: .88em; }
+.re-anime-elements .re-va { font-weight: 600; }
+.re-anime-elements .re-chips { display: flex; flex-wrap: wrap; gap: .35em; }
+.re-anime-elements .re-chip { border: 1px solid rgba(128,128,128,.45); border-radius: 999px; padding: .12em .6em; font-size: .88em; background: none; color: inherit; }
+.re-anime-elements button.re-chip { cursor: pointer; }
+.re-anime-elements .re-src { font-size: .75em; opacity: .55; margin-top: .3em; }

@@ -1,0 +1,2813 @@
+{
+ "w38": {
+  "workTitle": "デジモンアドベンチャー",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   },
+   {
+    "qid": "Q1148256",
+    "nameEn": "Digital World",
+    "nameJa": "デジタルワールド"
+   },
+   {
+    "qid": "Q11388203",
+    "nameEn": "Hikarigaoka",
+    "nameJa": "光が丘"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w544": {
+  "workTitle": "デジモンアドベンチャー02",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   },
+   {
+    "qid": "Q1148256",
+    "nameEn": "Digital World",
+    "nameJa": "デジタルワールド"
+   },
+   {
+    "qid": "Q11388203",
+    "nameEn": "Hikarigaoka",
+    "nameJa": "光が丘"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w94": {
+  "workTitle": "もののけ姫",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w90": {
+  "workTitle": "紅の豚",
+  "locations": [
+   {
+    "qid": "Q38",
+    "nameEn": "Italy",
+    "nameJa": "イタリア"
+   },
+   {
+    "qid": "Q490",
+    "nameEn": "Milan",
+    "nameJa": "ミラノ"
+   },
+   {
+    "qid": "Q13924",
+    "nameEn": "Adriatic Sea",
+    "nameJa": "アドリア海"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w12": {
+  "workTitle": "アルプスの少女ハイジ",
+  "locations": [
+   {
+    "qid": "Q39",
+    "nameEn": "Switzerland",
+    "nameJa": "スイス"
+   },
+   {
+    "qid": "Q183",
+    "nameEn": "Germany",
+    "nameJa": "ドイツ"
+   },
+   {
+    "qid": "Q1286",
+    "nameEn": "Alps",
+    "nameJa": "アルプス山脈"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w6": {
+  "workTitle": "ルパン三世",
+  "locations": [
+   {
+    "qid": "Q79",
+    "nameEn": "Egypt",
+    "nameJa": "エジプト"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q739",
+    "nameEn": "Colombia",
+    "nameJa": "コロンビア"
+   },
+   {
+    "qid": "Q664609",
+    "nameEn": "Caribbean",
+    "nameJa": "カリブ海地域"
+   },
+   {
+    "qid": "Q11299",
+    "nameEn": "Manhattan",
+    "nameJa": "マンハッタン区"
+   },
+   {
+    "qid": "Q46",
+    "nameEn": "Europe",
+    "nameJa": "ヨーロッパ"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w502": {
+  "workTitle": "ルパン三世 PART1",
+  "locations": [
+   {
+    "qid": "Q79",
+    "nameEn": "Egypt",
+    "nameJa": "エジプト"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q739",
+    "nameEn": "Colombia",
+    "nameJa": "コロンビア"
+   },
+   {
+    "qid": "Q664609",
+    "nameEn": "Caribbean",
+    "nameJa": "カリブ海地域"
+   },
+   {
+    "qid": "Q11299",
+    "nameEn": "Manhattan",
+    "nameJa": "マンハッタン区"
+   },
+   {
+    "qid": "Q46",
+    "nameEn": "Europe",
+    "nameJa": "ヨーロッパ"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w505": {
+  "workTitle": "ルパン三世 PART2",
+  "locations": [
+   {
+    "qid": "Q79",
+    "nameEn": "Egypt",
+    "nameJa": "エジプト"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q739",
+    "nameEn": "Colombia",
+    "nameJa": "コロンビア"
+   },
+   {
+    "qid": "Q664609",
+    "nameEn": "Caribbean",
+    "nameJa": "カリブ海地域"
+   },
+   {
+    "qid": "Q11299",
+    "nameEn": "Manhattan",
+    "nameJa": "マンハッタン区"
+   },
+   {
+    "qid": "Q46",
+    "nameEn": "Europe",
+    "nameJa": "ヨーロッパ"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w511": {
+  "workTitle": "ルパン三世 PART3",
+  "locations": [
+   {
+    "qid": "Q79",
+    "nameEn": "Egypt",
+    "nameJa": "エジプト"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q739",
+    "nameEn": "Colombia",
+    "nameJa": "コロンビア"
+   },
+   {
+    "qid": "Q664609",
+    "nameEn": "Caribbean",
+    "nameJa": "カリブ海地域"
+   },
+   {
+    "qid": "Q11299",
+    "nameEn": "Manhattan",
+    "nameJa": "マンハッタン区"
+   },
+   {
+    "qid": "Q46",
+    "nameEn": "Europe",
+    "nameJa": "ヨーロッパ"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w681": {
+  "workTitle": "ルパン三世 PART4",
+  "locations": [
+   {
+    "qid": "Q79",
+    "nameEn": "Egypt",
+    "nameJa": "エジプト"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q739",
+    "nameEn": "Colombia",
+    "nameJa": "コロンビア"
+   },
+   {
+    "qid": "Q664609",
+    "nameEn": "Caribbean",
+    "nameJa": "カリブ海地域"
+   },
+   {
+    "qid": "Q11299",
+    "nameEn": "Manhattan",
+    "nameJa": "マンハッタン区"
+   },
+   {
+    "qid": "Q46",
+    "nameEn": "Europe",
+    "nameJa": "ヨーロッパ"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w723": {
+  "workTitle": "ルパン三世 PART5",
+  "locations": [
+   {
+    "qid": "Q79",
+    "nameEn": "Egypt",
+    "nameJa": "エジプト"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q739",
+    "nameEn": "Colombia",
+    "nameJa": "コロンビア"
+   },
+   {
+    "qid": "Q664609",
+    "nameEn": "Caribbean",
+    "nameJa": "カリブ海地域"
+   },
+   {
+    "qid": "Q11299",
+    "nameEn": "Manhattan",
+    "nameJa": "マンハッタン区"
+   },
+   {
+    "qid": "Q46",
+    "nameEn": "Europe",
+    "nameJa": "ヨーロッパ"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w783": {
+  "workTitle": "ルパン三世 PART6",
+  "locations": [
+   {
+    "qid": "Q79",
+    "nameEn": "Egypt",
+    "nameJa": "エジプト"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q739",
+    "nameEn": "Colombia",
+    "nameJa": "コロンビア"
+   },
+   {
+    "qid": "Q664609",
+    "nameEn": "Caribbean",
+    "nameJa": "カリブ海地域"
+   },
+   {
+    "qid": "Q11299",
+    "nameEn": "Manhattan",
+    "nameJa": "マンハッタン区"
+   },
+   {
+    "qid": "Q46",
+    "nameEn": "Europe",
+    "nameJa": "ヨーロッパ"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w35": {
+  "workTitle": "カウボーイビバップ",
+  "locations": [
+   {
+    "qid": "Q544",
+    "nameEn": "Solar System",
+    "nameJa": "太陽系"
+   },
+   {
+    "qid": "Q111",
+    "nameEn": "Mars",
+    "nameJa": "火星"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w25": {
+  "workTitle": "シティーハンター",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w512": {
+  "workTitle": "シティーハンター",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w513": {
+  "workTitle": "シティーハンター２",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w514": {
+  "workTitle": "シティーハンター３",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w517": {
+  "workTitle": "シティーハンター'91",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w29": {
+  "workTitle": "美少女戦士セーラームーン",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w523": {
+  "workTitle": "美少女戦士セーラームーン",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w526": {
+  "workTitle": "美少女戦士セーラームーンR",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w530": {
+  "workTitle": "美少女戦士セーラームーンS",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w532": {
+  "workTitle": "美少女戦士セーラームーンSuperS",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w533": {
+  "workTitle": "美少女戦士セーラームーン セーラースターズ",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w453": {
+  "workTitle": "名探偵コナン",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q38283",
+    "nameEn": "Yokohama",
+    "nameJa": "横浜市"
+   },
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q35765",
+    "nameEn": "Osaka",
+    "nameJa": "大阪市"
+   },
+   {
+    "qid": "Q334",
+    "nameEn": "Singapore",
+    "nameJa": "シンガポール"
+   },
+   {
+    "qid": "Q34600",
+    "nameEn": "Kyoto",
+    "nameJa": "京都市"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w88": {
+  "workTitle": "AKIRA",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   },
+   {
+    "qid": "Q112613865",
+    "nameEn": "Neo Tokyo",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w84": {
+  "workTitle": "天空の城ラピュタ",
+  "locations": [
+   {
+    "qid": "Q543170",
+    "nameEn": "Laputa",
+    "nameJa": "ラピュタ"
+   },
+   {
+    "qid": "Q138977973",
+    "nameEn": "Laputa",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w33": {
+  "workTitle": "ポケットモンスター",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w537": {
+  "workTitle": "ポケットモンスター セキエイリーグ編",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w539": {
+  "workTitle": "ポケットモンスター オレンジ諸島編",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w540": {
+  "workTitle": "ポケットモンスター 金銀編: シーズン1",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w543": {
+  "workTitle": "ポケットモンスター 金銀編: シーズン2",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w546": {
+  "workTitle": "ポケットモンスター 金銀編: シーズン3",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w553": {
+  "workTitle": "ポケットモンスター アドバンスジェネレーション: シーズン1",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w558": {
+  "workTitle": "ポケットモンスター アドバンスジェネレーション: シーズン2",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w562": {
+  "workTitle": "ポケットモンスター アドバンスジェネレーション: シーズン3",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w570": {
+  "workTitle": "ポケットモンスター アドバンスジェネレーション: シーズン4",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w575": {
+  "workTitle": "ポケットモンスター ダイヤモンド＆パール: シーズン1",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w583": {
+  "workTitle": "ポケットモンスター ダイヤモンド＆パール: シーズン2",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w591": {
+  "workTitle": "ポケットモンスター ダイヤモンド＆パール: シーズン3",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w611": {
+  "workTitle": "ポケットモンスター ダイヤモンド＆パール: シーズン4",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w612": {
+  "workTitle": "ポケットモンスター ベストウィッシュ: シーズン1",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w622": {
+  "workTitle": "ポケットモンスター ベストウィッシュ: シーズン2",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w633": {
+  "workTitle": "ポケットモンスター ベストウィッシュ シーズン2 デコロラアドベンチャー",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w642": {
+  "workTitle": "ポケットモンスター XY: シーズン1",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w662": {
+  "workTitle": "ポケットモンスター XY: シーズン2",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w677": {
+  "workTitle": "ポケットモンスター XY&Z",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w693": {
+  "workTitle": "ポケットモンスター サン＆ムーン: シーズン1",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w704": {
+  "workTitle": "ポケットモンスター サン＆ムーン: シーズン2",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w719": {
+  "workTitle": "ポケットモンスター サン＆ムーン: シーズン3",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w739": {
+  "workTitle": "ポケットモンスター: シーズン1",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w756": {
+  "workTitle": "ポケットモンスター: シーズン2",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w779": {
+  "workTitle": "ポケットモンスター: シーズン3",
+  "locations": [
+   {
+    "qid": "Q607459",
+    "nameEn": "Johto",
+    "nameJa": "ジョウト地方"
+   },
+   {
+    "qid": "Q1155207",
+    "nameEn": "Orange Islands",
+    "nameJa": "オレンジ諸島"
+   },
+   {
+    "qid": "Q1657833",
+    "nameEn": "Kanto",
+    "nameJa": "カントー地方"
+   },
+   {
+    "qid": "Q97051215",
+    "nameEn": "Pokémon world",
+    "nameJa": "ポケモンの世界"
+   },
+   {
+    "qid": "Q641",
+    "nameEn": "Venice",
+    "nameJa": "ヴェネツィア"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w31": {
+  "workTitle": "新世紀エヴァンゲリオン",
+  "locations": [
+   {
+    "qid": "Q2072706",
+    "nameEn": "Mount Ashigara",
+    "nameJa": "金時山"
+   },
+   {
+    "qid": "Q2593075",
+    "nameEn": "Hakone-Yumoto Station",
+    "nameJa": "箱根湯本駅"
+   },
+   {
+    "qid": "Q11601098",
+    "nameEn": "Tokyo‐3",
+    "nameJa": "第3新東京市"
+   },
+   {
+    "qid": "Q11537069",
+    "nameEn": "Tōgendai Station",
+    "nameJa": "桃源台駅"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w23": {
+  "workTitle": "ドラゴンボール",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w27": {
+  "workTitle": "ドラゴンボールゼット",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w515": {
+  "workTitle": "ドラゴンボールゼット サイヤ人編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w516": {
+  "workTitle": "ドラゴンボールゼット ナメック星編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w518": {
+  "workTitle": "ドラゴンボールゼット フリーザ編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w519": {
+  "workTitle": "ドラゴンボールゼット 人造人間編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w520": {
+  "workTitle": "ドラゴンボールゼット セル編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w521": {
+  "workTitle": "ドラゴンボールゼット セルゲーム編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w524": {
+  "workTitle": "ドラゴンボールゼット あの世一武道会編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w527": {
+  "workTitle": "ドラゴンボールゼット 魔人ブウ編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w531": {
+  "workTitle": "ドラゴンボールゼット 魔人ブウ (純粋)編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w451": {
+  "workTitle": "ドラゴンボールGT",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w91": {
+  "workTitle": "平成狸合戦ぽんぽこ",
+  "locations": [
+   {
+    "qid": "Q7680510",
+    "nameEn": "Tama New Town",
+    "nameJa": "多摩ニュータウン"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w86": {
+  "workTitle": "となりのトトロ",
+  "locations": [
+   {
+    "qid": "Q11532294",
+    "nameEn": "Matsugō",
+    "nameJa": "松郷"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w48": {
+  "workTitle": "コードギアス 反逆のルルーシュ",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q218056",
+    "nameEn": "high Earth orbit",
+    "nameJa": "高軌道"
+   },
+   {
+    "qid": "Q12060881",
+    "nameEn": "Chinese Empire",
+    "nameJa": "中華帝国"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w577": {
+  "workTitle": "コードギアス 反逆のルルーシュ R1",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q218056",
+    "nameEn": "high Earth orbit",
+    "nameJa": "高軌道"
+   },
+   {
+    "qid": "Q12060881",
+    "nameEn": "Chinese Empire",
+    "nameJa": "中華帝国"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w594": {
+  "workTitle": "コードギアス 反逆のルルーシュ R2",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q218056",
+    "nameEn": "high Earth orbit",
+    "nameJa": "高軌道"
+   },
+   {
+    "qid": "Q12060881",
+    "nameEn": "Chinese Empire",
+    "nameJa": "中華帝国"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w95": {
+  "workTitle": "千と千尋の神隠し",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w97": {
+  "workTitle": "パプリカ",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w99": {
+  "workTitle": "秒速5センチメートル",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   },
+   {
+    "qid": "Q15674",
+    "nameEn": "Kagoshima",
+    "nameJa": "鹿児島市"
+   },
+   {
+    "qid": "Q44830",
+    "nameEn": "Tochigi",
+    "nameJa": "栃木市"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w96": {
+  "workTitle": "時をかける少女",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w44": {
+  "workTitle": "ケロロ軍曹",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   },
+   {
+    "qid": "Q98",
+    "nameEn": "Pacific Ocean",
+    "nameJa": "太平洋"
+   },
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q3130",
+    "nameEn": "Sydney",
+    "nameJa": "シドニー"
+   },
+   {
+    "qid": "Q538",
+    "nameEn": "Insular Oceania",
+    "nameJa": "オセアニア島嶼部"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w42": {
+  "workTitle": "鋼の錬金術師",
+  "locations": [
+   {
+    "qid": "Q1726",
+    "nameEn": "Munich",
+    "nameJa": "ミュンヘン"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w113": {
+  "workTitle": "カードキャプターさくら",
+  "locations": [
+   {
+    "qid": "Q8646",
+    "nameEn": "Hong Kong",
+    "nameJa": "香港"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w708": {
+  "workTitle": "カードキャプターさくら クリアカード編",
+  "locations": [
+   {
+    "qid": "Q8646",
+    "nameEn": "Hong Kong",
+    "nameJa": "香港"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w122": {
+  "workTitle": "ナルト 疾風伝",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w579": {
+  "workTitle": "ナルト 疾風伝 風影奪還の章",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w580": {
+  "workTitle": "ナルト 疾風伝 遥かなる再会の章",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w586": {
+  "workTitle": "ナルト 疾風伝 守護忍十二士の章",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w587": {
+  "workTitle": "ナルト 疾風伝 飛段・角都編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w588": {
+  "workTitle": "ナルト 疾風伝 三尾出現編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w598": {
+  "workTitle": "ナルト 疾風伝 師の予言と復讐編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w607": {
+  "workTitle": "ナルト 疾風伝 六尾発動編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w608": {
+  "workTitle": "ナルト 疾風伝 二人の救世主編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w609": {
+  "workTitle": "ナルト 疾風伝 過去編 木ノ葉の軌跡",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w617": {
+  "workTitle": "ナルト 疾風伝 五影集結編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w618": {
+  "workTitle": "ナルト 疾風伝 船上のパラダイスライフ編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w626": {
+  "workTitle": "ナルト 疾風伝 九尾掌握と因果なる邂逅編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w627": {
+  "workTitle": "ナルト 疾風伝 忍刀七人衆編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w638": {
+  "workTitle": "ナルト 疾風伝 第四次忍界大戦編 彼方からの攻撃者",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w639": {
+  "workTitle": "ナルト 疾風伝 第四次忍界大戦編 サスケとイタチ",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w650": {
+  "workTitle": "ナルト 疾風伝 カカシ暗部編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w651": {
+  "workTitle": "ナルト 疾風伝 第四次忍界大戦編 第七班再結成",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w652": {
+  "workTitle": "ナルト 疾風伝 第四次忍界大戦編 オビト",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w669": {
+  "workTitle": "ナルト 疾風伝 ナルトの背中 仲間たちの軌跡編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w670": {
+  "workTitle": "ナルト 疾風伝 無限月読編",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w40": {
+  "workTitle": "ナルト",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w555": {
+  "workTitle": "ナルト シーズン1",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w560": {
+  "workTitle": "ナルト シーズン2",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w564": {
+  "workTitle": "ナルト シーズン3",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w572": {
+  "workTitle": "ナルト シーズン4",
+  "locations": [
+   {
+    "qid": "Q379032",
+    "nameEn": "Naruto World",
+    "nameJa": "ナルト世界"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w116": {
+  "workTitle": "犬夜叉",
+  "locations": [
+   {
+    "qid": "Q1262329",
+    "nameEn": "Lake Motosu",
+    "nameJa": "本栖湖"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w596": {
+  "workTitle": "犬夜叉 完結編",
+  "locations": [
+   {
+    "qid": "Q1262329",
+    "nameEn": "Lake Motosu",
+    "nameJa": "本栖湖"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w37": {
+  "workTitle": "ワンピース",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w541": {
+  "workTitle": "ワンピース 東の海編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w547": {
+  "workTitle": "ワンピース グランドライン突入編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w548": {
+  "workTitle": "ワンピース チョッパー登場・冬島編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w549": {
+  "workTitle": "ワンピース アラバスタ編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w554": {
+  "workTitle": "ワンピース TVオリジナル",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w559": {
+  "workTitle": "ワンピース 空島編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w563": {
+  "workTitle": "ワンピース 脱出!海軍要塞&フォクシー海賊団編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w571": {
+  "workTitle": "ワンピース ウォーターセブン編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w576": {
+  "workTitle": "ワンピース エニエス・ロビー編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w592": {
+  "workTitle": "ワンピース スリラーバーク編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w593": {
+  "workTitle": "ワンピース シャボンディ諸島編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w601": {
+  "workTitle": "ワンピース 女ヶ島編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w602": {
+  "workTitle": "ワンピース インペルダウン編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w623": {
+  "workTitle": "ワンピース マリンフォード編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w643": {
+  "workTitle": "ワンピース 魚人島編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w663": {
+  "workTitle": "ワンピース パンクハザード編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w678": {
+  "workTitle": "ワンピース ドレスローザ編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w694": {
+  "workTitle": "ワンピース ゾウ編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w705": {
+  "workTitle": "ワンピース ホールケーキアイランド編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w740": {
+  "workTitle": "ワンピース レヴェリー編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w741": {
+  "workTitle": "ワンピース ワノ国編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w845": {
+  "workTitle": "ワンピース エッグヘッド編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w877": {
+  "workTitle": "ワンピース エルバフ編",
+  "locations": [
+   {
+    "qid": "Q3123281",
+    "nameEn": "geography of One Piece",
+    "nameJa": "ONE PIECEの地理"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w274": {
+  "workTitle": "ジョゼと虎と魚たち",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w275": {
+  "workTitle": "泣きたい私は猫をかぶる",
+  "locations": [
+   {
+    "qid": "Q209683",
+    "nameEn": "Tokoname",
+    "nameJa": "常滑市"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w469": {
+  "workTitle": "ドラゴンボール改「カイ」",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w603": {
+  "workTitle": "ドラゴンボール改「カイ」 サイヤ人編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w613": {
+  "workTitle": "ドラゴンボール改「カイ」 人造人間・セル編（下）",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w664": {
+  "workTitle": "ドラゴンボール改「カイ」 魔人ブウ編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w665": {
+  "workTitle": "ドラゴンボール改「カイ」 魔人ブウ (純粋)編",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w315": {
+  "workTitle": "Cyberpunk: Edgerunners",
+  "locations": [
+   {
+    "qid": "Q102302980",
+    "nameEn": "Night City",
+    "nameJa": "ナイト・シティ"
+   },
+   {
+    "qid": "Q118008484",
+    "nameEn": "Moon",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w801": {
+  "workTitle": "Cyberpunk: Edgerunners サイバーパンク: エッジランナーズ",
+  "locations": [
+   {
+    "qid": "Q102302980",
+    "nameEn": "Night City",
+    "nameJa": "ナイト・シティ"
+   },
+   {
+    "qid": "Q118008484",
+    "nameEn": "Moon",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w871": {
+  "workTitle": "Cyberpunk: Edgerunners 2",
+  "locations": [
+   {
+    "qid": "Q102302980",
+    "nameEn": "Night City",
+    "nameJa": "ナイト・シティ"
+   },
+   {
+    "qid": "Q118008484",
+    "nameEn": "Moon",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w261": {
+  "workTitle": "GREAT PRETENDER",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q334",
+    "nameEn": "Singapore",
+    "nameJa": "シンガポール"
+   },
+   {
+    "qid": "Q884",
+    "nameEn": "South Korea",
+    "nameJa": "大韓民国"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   },
+   {
+    "qid": "Q33959",
+    "nameEn": "Nice",
+    "nameJa": "ニース"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w838": {
+  "workTitle": "GREAT PRETENDER razbliuto",
+  "locations": [
+   {
+    "qid": "Q65",
+    "nameEn": "Los Angeles",
+    "nameJa": "ロサンゼルス"
+   },
+   {
+    "qid": "Q334",
+    "nameEn": "Singapore",
+    "nameJa": "シンガポール"
+   },
+   {
+    "qid": "Q884",
+    "nameEn": "South Korea",
+    "nameJa": "大韓民国"
+   },
+   {
+    "qid": "Q84",
+    "nameEn": "London",
+    "nameJa": "ロンドン"
+   },
+   {
+    "qid": "Q90",
+    "nameEn": "Paris",
+    "nameJa": "パリ"
+   },
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   },
+   {
+    "qid": "Q33959",
+    "nameEn": "Nice",
+    "nameJa": "ニース"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w41": {
+  "workTitle": "攻殻機動隊 STAND ALONE COMPLEX",
+  "locations": [
+   {
+    "qid": "Q8646",
+    "nameEn": "Hong Kong",
+    "nameJa": "香港"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w556": {
+  "workTitle": "攻殻機動隊 STAND ALONE COMPLEX 攻殻機動隊 S.A.C",
+  "locations": [
+   {
+    "qid": "Q8646",
+    "nameEn": "Hong Kong",
+    "nameJa": "香港"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w565": {
+  "workTitle": "攻殻機動隊 STAND ALONE COMPLEX 攻殻機動隊 S.A.C. 2nd GIG",
+  "locations": [
+   {
+    "qid": "Q8646",
+    "nameEn": "Hong Kong",
+    "nameJa": "香港"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w77": {
+  "workTitle": "リコリス・リコイル",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w347": {
+  "workTitle": "スコット・ピルグリム テイクス・オフ",
+  "locations": [
+   {
+    "qid": "Q172",
+    "nameEn": "Toronto",
+    "nameJa": "トロント"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w81": {
+  "workTitle": "薬屋のひとりごと",
+  "locations": [
+   {
+    "qid": "Q80290",
+    "nameEn": "Forbidden City",
+    "nameJa": "紫禁城"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w61": {
+  "workTitle": "PSYCHO-PASS サイコパス",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q110874607",
+    "nameEn": "Shambala Float",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w636": {
+  "workTitle": "PSYCHO-PASS サイコパス",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q110874607",
+    "nameEn": "Shambala Float",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w667": {
+  "workTitle": "PSYCHO-PASS サイコパス２",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q110874607",
+    "nameEn": "Shambala Float",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w743": {
+  "workTitle": "PSYCHO-PASS サイコパス３",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   },
+   {
+    "qid": "Q110874607",
+    "nameEn": "Shambala Float",
+    "nameJa": null
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w63": {
+  "workTitle": "ラブライブ! School idol project",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w648": {
+  "workTitle": "ラブライブ! School idol project 第1期",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w668": {
+  "workTitle": "ラブライブ! School idol project 第2期",
+  "locations": [
+   {
+    "qid": "Q60",
+    "nameEn": "New York City",
+    "nameJa": "ニューヨーク"
+   },
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w476": {
+  "workTitle": "ドラゴンボール超（スーパー）",
+  "locations": [
+   {
+    "qid": "Q2542783",
+    "nameEn": "Dragon World",
+    "nameJa": "ドラゴンワールド"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w103": {
+  "workTitle": "君の名は。",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w204": {
+  "workTitle": "劇場版 魔法科高校の劣等生 星を呼ぶ少女",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w237": {
+  "workTitle": "どろろ",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w171": {
+  "workTitle": "すべてがFになる THE PERFECT INSIDER",
+  "locations": [
+   {
+    "qid": "Q17",
+    "nameEn": "Japan",
+    "nameJa": "日本"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w239": {
+  "workTitle": "キャロル＆チューズデイ",
+  "locations": [
+   {
+    "qid": "Q111",
+    "nameEn": "Mars",
+    "nameJa": "火星"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w104": {
+  "workTitle": "天気の子",
+  "locations": [
+   {
+    "qid": "Q1490",
+    "nameEn": "Tokyo",
+    "nameJa": "東京都"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w232": {
+  "workTitle": "青春ブタ野郎はバニーガール先輩の夢を見ない",
+  "locations": [
+   {
+    "qid": "Q858960",
+    "nameEn": "Shichirigahama Station",
+    "nameJa": "七里ヶ浜駅"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w854": {
+  "workTitle": "青春ブタ野郎はバニーガール先輩の夢を見ない 青春ブタ野郎はサンタクロースの夢を見ない",
+  "locations": [
+   {
+    "qid": "Q858960",
+    "nameEn": "Shichirigahama Station",
+    "nameJa": "七里ヶ浜駅"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ },
+ "w231": {
+  "workTitle": "色づく世界の明日から",
+  "locations": [
+   {
+    "qid": "Q38234",
+    "nameEn": "Nagasaki",
+    "nameJa": "長崎市"
+   }
+  ],
+  "source": "Wikidata (SPARQL) property P840 (narrative location); work matched by IMDb ID (P345) via Fribb anime-lists TMDB<->IMDb mapping"
+ }
+}

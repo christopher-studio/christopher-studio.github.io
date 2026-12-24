@@ -1,0 +1,49 @@
+{
+ "links": [
+  {
+   "anime_song_id": "s66",
+   "anime_song_title": "前前前世",
+   "artist": "RADWIMPS",
+   "composer": "野田洋次郎",
+   "workId": "w103",
+   "workTitle": "君の名は。",
+   "kind": "THEME",
+   "sound_song_id": 147,
+   "sound_song_title": "前前前世",
+   "sound_year": 2016,
+   "sound_singer": "野田洋次郎 (Yojiro Noda / RADWIMPS)",
+   "matchBasis": "exact normalized title match AND artist/singer identity consistent between ANIME songs-data.js and SOUND data",
+   "source": "ANIME songs-data.js (anime-atlas/site) x SOUND data (sound-trending-order-2026-12-23/site songs-core.js + data-core.js singers)"
+  },
+  {
+   "anime_song_id": "s72",
+   "anime_song_title": "残響散歌",
+   "artist": "Aimer",
+   "composer": "飛内将大",
+   "workId": "w70",
+   "workTitle": "鬼滅の刃 遊郭編",
+   "kind": "OP",
+   "sound_song_id": 142,
+   "sound_song_title": "残響散歌",
+   "sound_year": 2021,
+   "sound_singer": "Aimer",
+   "matchBasis": "exact normalized title match AND artist/singer identity consistent between ANIME songs-data.js and SOUND data",
+   "source": "ANIME songs-data.js (anime-atlas/site) x SOUND data (sound-trending-order-2026-12-23/site songs-core.js + data-core.js singers)"
+  },
+  {
+   "anime_song_id": "s77",
+   "anime_song_title": "アイドル",
+   "artist": "YOASOBI",
+   "composer": "Ayase",
+   "workId": "w79",
+   "workTitle": "【推しの子】",
+   "kind": "OP",
+   "sound_song_id": 136,
+   "sound_song_title": "アイドル",
+   "sound_year": 2023,
+   "sound_singer": "ikura (YOASOBI)",
+   "matchBasis": "exact normalized title match AND artist/singer identity consistent between ANIME songs-data.js and SOUND data",
+   "source": "ANIME songs-data.js (anime-atlas/site) x SOUND data (sound-trending-order-2026-12-23/site songs-core.js + data-core.js singers)"
+  }
+ ]
+}
