@@ -301,4 +301,9 @@ function renderStudy(){
 }
 
 renderChips(); renderProgress(); renderWall(); renderTree();
+
+// Universe deep link (2026-12-24): ?card=<node id> opens that node's detail
+// directly, so the universe's "Go to the card" button lands on the knowledge
+// itself. Unknown ids are ignored and the room opens normally.
+try { var _dlCard = new URLSearchParams(window.location.search).get("card"); if (_dlCard && byId[_dlCard]) openDetail(_dlCard, false); } catch (e) {}
 })();
