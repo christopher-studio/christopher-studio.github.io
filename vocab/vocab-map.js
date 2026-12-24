@@ -1,10 +1,27 @@
 /* VOCAB 3D MAP — word-starfield over the harvested VOCAB data.
-   Layout is fully data-driven and deterministic (see RECORD.md):
-   - 21 districts = the 21 genres, ordered by source-room relations, packed greedily.
-   - Distance from a district centre = number of recorded languages (10 = core, 1 = rim).
-   - Height = the entry's category (field "s") level inside its genre.
-   Grammar mirrors MEDICINE's structure map: overview first, walk mode, two-stage tap,
-   empty-tap deselect, no selection ring, fullscreen, basis line always visible.
+   Layout (2026-12-23 rebuild, owner decision): TERRITORIES, not discs.
+   - Each genre is one territory in a weighted Voronoi (power diagram)
+     tessellation of a disc: territories never overlap, by construction.
+   - Territory AREA is proportional to the genre's word count (power
+     weights are fitted until each cell's area matches its share).
+   - NEIGHBOURS are the strongly related genres. The relation weight of
+     a pair is measured from the data itself: the number of words whose
+     ja/en name is recorded in BOTH genres, plus a same-source-room term.
+     Seeds are placed by relation-driven forces (rooms laid out first,
+     genres seated inside their room) so strong pairs end up adjacent.
+   - Inside a territory, distance from its centre = number of recorded
+     languages (10 = core, 1 = rim); height = category (field "s") level.
+   - All 22 genres of the current data are mapped (the previous disc
+     layout silently dropped the "art" genre: it was missing from its
+     hardcoded genre list).
+   The layout is computed deterministically from the data (hashes and
+   golden angles only, no Math.random) and cached in localStorage
+   under a data fingerprint, so later opens are instant.
+   Grammar mirrors MEDICINE's structure map + the PHOTOS/ART museum
+   walk: overview orbit first, first-person walk with the shared walk
+   system (drag look with pitch, floating left stick, dash tiers,
+   glide-to-word on tap), two-stage tap, empty-tap deselect, no
+   selection ring, fullscreen, basis line always visible.
    Loaded lazily, only when the map is opened. */
 (function(){
 'use strict';
@@ -22,17 +39,20 @@ var UI = {
   detail:{ja:'詳細',en:'Details',ko:'상세',es:'Detalles',fr:'Détails',zh:'详情',zht:'詳情',pt:'Detalhes',de:'Details',it:'Dettagli'},
   loading:{ja:'読み込み中…',en:'Loading…',ko:'불러오는 중…',es:'Cargando…',fr:'Chargement…',zh:'加载中…',zht:'載入中…',pt:'Carregando…',de:'Lädt…',it:'Caricamento…'},
   hint:{ja:'ドラッグで移動 · タップで単語を選ぶ',en:'Drag to move · tap a word to select',ko:'드래그로 이동 · 단어를 탭하여 선택',es:'Arrastra para moverte · toca una palabra',fr:'Glissez pour bouger · touchez un mot',zh:'拖动移动 · 点按单词选择',zht:'拖動移動 · 點按單詞選擇',pt:'Arraste para mover · toque numa palavra',de:'Ziehen zum Bewegen · Wort antippen',it:'Trascina per muoverti · tocca una parola'},
+  walkHint:{ja:'スティック／WASDで歩く · ドラッグで見回す · タップで単語の前へ',en:'Stick / WASD to walk · Drag to look around · Tap to go to a word',ko:'스틱/WASD로 걷기 · 드래그로 둘러보기 · 탭하면 단어 앞으로',es:'Stick / WASD para caminar · Arrastra para mirar · Toca para ir a una palabra',fr:'Stick / WASD pour marcher · Glissez pour regarder · Touchez pour aller à un mot',zh:'摇杆/WASD步行 · 拖动环视 · 点按前往单词',zht:'搖桿/WASD步行 · 拖動環視 · 點按前往單詞',pt:'Stick / WASD para caminhar · Arraste para olhar · Toque para ir a uma palavra',de:'Stick / WASD zum Gehen · Ziehen zum Umsehen · Tippen geht zum Wort',it:'Stick / WASD per camminare · Trascina per guardarti intorno · Tocca per andare a una parola'},
+  dash:{ja:'ダッシュ',en:'Dash',ko:'대시',es:'Correr',fr:'Courir',zh:'疾跑',zht:'疾跑',pt:'Correr',de:'Sprinten',it:'Scatto'},
+  mapTitle:{ja:'領地マップ',en:'Territory map',ko:'영지 지도',es:'Mapa de territorios',fr:'Carte des territoires',zh:'领地地图',zht:'領地地圖',pt:'Mapa de territórios',de:'Gebietskarte',it:'Mappa dei territori'},
   langsSuffix:{ja:'言語',en:'languages',ko:'개 언어',es:'idiomas',fr:'langues',zh:'种语言',zht:'種語言',pt:'línguas',de:'Sprachen',it:'lingue'},
-  basis:{ja:'配置の根拠 — 区画はジャンル（出典の部屋の関係順）／中心からの距離は収録言語数（多いほど中心）／高さはジャンル内の分類',
-    en:'Layout basis — Districts are genres (ordered by how the source rooms relate) / Distance from the centre = number of languages recorded (more = closer in) / Height = category within the genre',
-    ko:'배치 근거 — 구역은 장르(출처 방들의 관계 순) / 중심에서의 거리는 수록 언어 수(많을수록 중심) / 높이는 장르 내 분류',
-    es:'Base de la disposición — Los distritos son géneros (ordenados por la relación entre las salas de origen) / La distancia al centro = número de idiomas registrados (más = más cerca) / La altura = la categoría dentro del género',
-    fr:'Base de la disposition — Les districts sont les genres (ordonnés selon les liens entre les salles sources) / La distance au centre = le nombre de langues enregistrées (plus il y en a, plus c\u2019est central) / La hauteur = la catégorie dans le genre',
-    zh:'布局依据 — 分区为类别（按来源房间的关联顺序）／离中心距离＝收录语言数（越多越靠中心）／高度＝类别内的分类',
-    zht:'佈局依據 — 分區為類別（按來源房間的關聯順序）／離中心距離＝收錄語言數（越多越靠中心）／高度＝類別內的分類',
-    pt:'Base da disposição — Os distritos são géneros (ordenados pela relação entre as salas de origem) / A distância ao centro = número de línguas registadas (mais = mais perto do centro) / A altura = a categoria dentro do género',
-    de:'Grundlage der Anordnung — Bezirke sind Genres (geordnet nach den Beziehungen der Herkunftsräume) / Abstand zur Mitte = Zahl der erfassten Sprachen (mehr = näher zur Mitte) / Höhe = Kategorie innerhalb des Genres',
-    it:'Base della disposizione — I distretti sono generi (ordinati secondo le relazioni tra le stanze di origine) / La distanza dal centro = numero di lingue registrate (più sono, più è centrale) / L\u2019altezza = la categoria nel genere'}
+  basis:{ja:'配置の根拠 — 領地はジャンル（重みつきボロノイ分割で敷き詰め、重なりなし）／領地の広さは収録語数に比例／隣り合う領地は関係が強い組み合わせ（同じ出典の部屋・両方に収録される単語の多さ）／領地の中心からの距離は収録言語数（多いほど中心）／高さはジャンル内の分類',
+    en:'Layout basis — Territories are genres (tessellated by weighted Voronoi division, never overlapping) / Territory size is proportional to the number of words recorded / Neighbouring territories are the strongly related pairs (same source room, or many words recorded in both) / Distance from a territory\u2019s centre = number of languages recorded (more = closer in) / Height = category within the genre',
+    ko:'배치 근거 — 구역은 장르(가중 보로노이 분할로 빈틈없이, 겹침 없음) / 구역의 넓이는 수록 단어 수에 비례 / 이웃한 구역은 관계가 강한 조합(같은 출처의 방 · 양쪽에 수록된 단어가 많음) / 구역 중심에서의 거리는 수록 언어 수(많을수록 중심) / 높이는 장르 내 분류',
+    es:'Base de la disposición — Los territorios son géneros (teselados por división de Voronoi ponderada, sin solaparse) / El tamaño del territorio es proporcional al número de palabras registradas / Los territorios vecinos son las parejas con relación fuerte (misma sala de origen, o muchas palabras registradas en ambos) / La distancia al centro del territorio = número de idiomas registrados (más = más cerca) / La altura = la categoría dentro del género',
+    fr:'Base de la disposition — Les territoires sont les genres (pavés par division de Voronoi pondérée, sans chevauchement) / La taille du territoire est proportionnelle au nombre de mots enregistrés / Les territoires voisins sont les paires fortement liées (même salle source, ou beaucoup de mots enregistrés dans les deux) / La distance au centre du territoire = le nombre de langues enregistrées (plus il y en a, plus c\u2019est central) / La hauteur = la catégorie dans le genre',
+    zh:'布局依据 — 领地为类别（以加权 Voronoi 分割铺满，互不重叠）／领地大小与收录词数成正比／相邻领地是关系强的组合（同一来源房间，或在两者中都收录的词很多）／离领地中心的距离＝收录语言数（越多越靠中心）／高度＝类别内的分类',
+    zht:'佈局依據 — 領地為類別（以加權 Voronoi 分割鋪滿，互不重疊）／領地大小與收錄詞數成正比／相鄰領地是關係強的組合（同一來源房間，或在兩者中都收錄的詞很多）／離領地中心的距離＝收錄語言數（越多越靠中心）／高度＝類別內的分類',
+    pt:'Base da disposição — Os territórios são géneros (pavimentados por divisão de Voronoi ponderada, sem sobreposição) / O tamanho do território é proporcional ao número de palavras registadas / Os territórios vizinhos são os pares com relação forte (mesma sala de origem, ou muitas palavras registadas em ambos) / A distância ao centro do território = número de línguas registadas (mais = mais perto do centro) / A altura = a categoria dentro do género',
+    de:'Grundlage der Anordnung — Gebiete sind Genres (mit gewichteter Voronoi-Teilung lückenlos gelegt, ohne Überlappung) / Die Gebietsgröße ist proportional zur Zahl der erfassten Wörter / Benachbarte Gebiete sind die stark verbundenen Paare (gleicher Herkunftsraum oder viele in beiden erfasste Wörter) / Abstand zur Gebietsmitte = Zahl der erfassten Sprachen (mehr = näher zur Mitte) / Höhe = Kategorie innerhalb des Genres',
+    it:'Base della disposizione — I territori sono generi (tassellati con divisione di Voronoi ponderata, senza sovrapposizioni) / La dimensione del territorio è proporzionale al numero di parole registrate / I territori vicini sono le coppie con relazione forte (stessa stanza di origine, o molte parole registrate in entrambi) / La distanza dal centro del territorio = numero di lingue registrate (più sono, più è centrale) / L\u2019altezza = la categoria nel genere'}
 };
 function curLang(){
   var l = localStorage.getItem('vocab-lang') || 'ja';
@@ -44,15 +64,12 @@ function curLearn(){
 }
 function T(k){ var s = UI[k]; var l = curLang(); return (s && (s[l] || s.en)) || k; }
 
-/* ---------------- deterministic layout ---------------- */
-var GENRE_ORDER = ['brain','papers','free-atlas',
-  'film','anime','anime-song','sound-singer','sound-song',
-  'cocktails','medicine-ing','medicine-sym','medicine-supp','tobacco',
-  'hands-sign','hands-world','hands-phrase','manner',
-  'cosmos-const','cosmos-body','cosmos-dso','cosmos-sat'];
+/* ---------------- data prep ---------------- */
 var GN = {};
 window.VOCAB_GENRES.forEach(function(g){ GN[g.k] = g; });
+var GENRE_ORDER = window.VOCAB_GENRES.map(function(g){ return g.k; });
 var DATA = window.VOCAB_DATA;
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
 function langCount(e){ var c = 0; for (var k in e.n) if (e.n[k]) c++; return c; }
 function hash01(str){
   var h = 0x811c9dc5;
@@ -60,14 +77,12 @@ function hash01(str){
   return (h >>> 0) / 4294967296;
 }
 function vidNum(vid){ var n = parseInt(String(vid).replace(/\D/g, ''), 10); return isNaN(n) ? 0 : n; }
-
-/* group entries per genre, in data order */
 var byGenre = {};
 GENRE_ORDER.forEach(function(k){ byGenre[k] = []; });
 DATA.forEach(function(e){ if (byGenre[e.g]) byGenre[e.g].push(e); });
 
 /* height levels: distinct "s" values per genre, ordered by frequency desc, then string asc */
-var heightInfo = {};   // genre -> {levels: Map value->level, k, maxH}
+var heightInfo = {};
 GENRE_ORDER.forEach(function(k){
   var cnt = {};
   byGenre[k].forEach(function(e){ var v = (e.s == null ? '' : String(e.s)); cnt[v] = (cnt[v] || 0) + 1; });
@@ -87,86 +102,560 @@ function heightFor(e){
   return (L / (hi.k - 1)) * hi.maxH;
 }
 
-/* district radii + greedy deterministic packing (largest first) */
-var districts = GENRE_ORDER.map(function(k){
-  return { k: k, n: byGenre[k].length, r: 14 + Math.sqrt(byGenre[k].length) * 5.2, cx: 0, cz: 0 };
-});
-(function pack(){
-  var sorted = districts.slice().sort(function(a, b){ return b.r - a.r; });
-  var placed = [];
-  sorted.forEach(function(d, di){
-    if (di === 0){ placed.push(d); return; }
-    var best = null, scales = [1.0, 1.12, 1.25, 1.4];
-    for (var si = 0; si < scales.length && !best; si++){
-      for (var j = 0; j < placed.length; j++){
-        for (var ai = 0; ai < 48; ai++){
-          var a = ai / 48 * Math.PI * 2;
-          var dist = (placed[j].r + d.r + 10) * scales[si];
-          var x = placed[j].cx + Math.cos(a) * dist;
-          var z = placed[j].cz + Math.sin(a) * dist;
-          var ok = true;
-          for (var q = 0; q < placed.length; q++){
-            var dx = x - placed[q].cx, dz = z - placed[q].cz;
-            if (Math.sqrt(dx * dx + dz * dz) < (placed[q].r + d.r) * 0.8 + 6){ ok = false; break; }
-          }
-          if (!ok) continue;
-          var score = Math.sqrt(x * x + z * z);
-          if (!best || score < best.score) best = { x: x, z: z, score: score };
-        }
+/* ---------------- territory layout (weighted Voronoi) ----------------
+   Deterministic pipeline (same code that produced the verified numbers
+   in this lane's RECORD.md):
+   1. relation matrix from the data (shared ja/en names + same room);
+   2. room-level ring + force layout, genres seated inside their room
+      (largest at the centre, the rest on a ring around it);
+   3. genre-level force toward relation target distances;
+   4. same-room re-seat + tethered, displacement-capped settle;
+   5. power-diagram weight fitting until cell areas match word shares;
+   6. gentle adjacency repair for the strongest pairs (backtracking).
+   Result is cached in localStorage under a data fingerprint. */
+var R_MAP = 340;
+var layout = null;   // {genres:[{k,n,seed,w,poly,cent,area,areaT}], cellsByKey, mapR}
+function computeLayout(){
+  var G = GENRE_ORDER.length;
+  var gIdx = {}; GENRE_ORDER.forEach(function(k, i){ gIdx[k] = i; });
+  var count = GENRE_ORDER.map(function(k){ return byGenre[k].length; });
+  var roomOf = GENRE_ORDER.map(function(k){ return byGenre[k].length ? byGenre[k][0].r : k; });
+  var N = DATA.length;
+  /* relation matrix */
+  function normS(s){ return s ? String(s).trim().toLowerCase() : ''; }
+  var nameToGenres = {};
+  DATA.forEach(function(e){
+    ['ja', 'en'].forEach(function(L){
+      var v = normS(e.n && e.n[L]);
+      if (!v) return;
+      (nameToGenres[v] = nameToGenres[v] || {})[gIdx[e.g]] = true;
+    });
+  });
+  var shared = [], W = [], i, j;
+  for (i = 0; i < G; i++){ shared.push(new Array(G).fill(0)); }
+  Object.keys(nameToGenres).forEach(function(v){
+    var arr = Object.keys(nameToGenres[v]).map(Number);
+    for (var a = 0; a < arr.length; a++) for (var b = a + 1; b < arr.length; b++){
+      shared[arr[a]][arr[b]]++; shared[arr[b]][arr[a]]++;
+    }
+  });
+  var SAME_ROOM_W = 24, wMax = 0;
+  for (i = 0; i < G; i++){
+    W.push([]);
+    for (j = 0; j < G; j++){
+      W[i].push(i === j ? 0 : shared[i][j] + (roomOf[i] === roomOf[j] ? SAME_ROOM_W : 0));
+      if (W[i][j] > wMax) wMax = W[i][j];
+    }
+  }
+  if (!wMax) wMax = 1;
+  var AREA_TOT = Math.PI * R_MAP * R_MAP;
+  var areaT = count.map(function(n){ return AREA_TOT * n / N; });
+  var radT = areaT.map(function(a){ return Math.sqrt(a / Math.PI); });
+  /* rooms */
+  var rooms = [], roomIndex = {};
+  for (i = 0; i < G; i++){
+    var r = roomOf[i];
+    if (!(r in roomIndex)){ roomIndex[r] = rooms.length; rooms.push({ name: r, members: [], n: 0 }); }
+    rooms[roomIndex[r]].members.push(i);
+    rooms[roomIndex[r]].n += count[i];
+  }
+  var R2 = rooms.length;
+  var roomW = rooms.map(function(){ return new Array(R2).fill(0); });
+  for (i = 0; i < G; i++) for (j = 0; j < G; j++) roomW[roomIndex[roomOf[i]]][roomIndex[roomOf[j]]] += W[i][j];
+  var roomRadT = rooms.map(function(rm){ return Math.sqrt(AREA_TOT * rm.n / N / Math.PI); });
+  function greedyRing(items, wOf, nOf){
+    var used = items.map(function(){ return false; });
+    var ord = [], s0 = 0;
+    items.forEach(function(_, ix){ if (nOf(ix) > nOf(s0)) s0 = ix; });
+    ord.push(s0); used[s0] = true;
+    while (ord.length < items.length){
+      var last = ord[ord.length - 1], best = -1, bk = null;
+      items.forEach(function(_, ix){
+        if (used[ix]) return;
+        var key = [wOf(last, ix), nOf(ix), -ix];
+        if (!bk || key[0] > bk[0] || (key[0] === bk[0] && (key[1] > bk[1] || (key[1] === bk[1] && key[2] > bk[2])))){ best = ix; bk = key; }
+      });
+      ord.push(best); used[best] = true;
+    }
+    return ord;
+  }
+  var roomOrder = greedyRing(rooms, function(a, b){ return roomW[a][b]; }, function(ix){ return rooms[ix].n; });
+  var roomC = new Array(R2);
+  roomOrder.forEach(function(ri, k){
+    var a = (k / R2) * Math.PI * 2 - Math.PI / 2;
+    roomC[ri] = { x: Math.cos(a) * R_MAP * 0.52, z: Math.sin(a) * R_MAP * 0.52 };
+  });
+  (function roomForce(){
+    var rwMax = 0;
+    for (var a = 0; a < R2; a++) for (var b = 0; b < R2; b++) rwMax = Math.max(rwMax, roomW[a][b]);
+    if (!rwMax) rwMax = 1;
+    for (var it = 0; it < 500; it++){
+      var damp = 0.15 * (1 - it / 800);
+      var mv = roomC.map(function(){ return { x: 0, z: 0 }; });
+      for (var a = 0; a < R2; a++) for (var b = a + 1; b < R2; b++){
+        var dx = roomC[b].x - roomC[a].x, dz = roomC[b].z - roomC[a].z;
+        var d = Math.max(1e-6, Math.hypot(dx, dz));
+        var td = (roomRadT[a] + roomRadT[b]) * 1.30 * (1 - 0.5 * (roomW[a][b] / rwMax));
+        var f = (d - td) / d * damp * (0.4 + 0.6 * (roomW[a][b] / rwMax) + 0.12);
+        mv[a].x += dx * f; mv[a].z += dz * f;
+        mv[b].x -= dx * f; mv[b].z -= dz * f;
+      }
+      for (var c = 0; c < R2; c++){
+        roomC[c].x += mv[c].x - roomC[c].x * 0.004;
+        roomC[c].z += mv[c].z - roomC[c].z * 0.004;
+        var rr = Math.hypot(roomC[c].x, roomC[c].z);
+        if (rr > R_MAP * 0.9){ roomC[c].x *= R_MAP * 0.9 / rr; roomC[c].z *= R_MAP * 0.9 / rr; }
       }
     }
-    if (!best){
-      var rr = 0;
-      placed.forEach(function(p){ rr = Math.max(rr, Math.sqrt(p.cx * p.cx + p.cz * p.cz) + p.r); });
-      var ga = di * 2.399963229728653;
-      best = { x: Math.cos(ga) * (rr + d.r + 20), z: Math.sin(ga) * (rr + d.r + 20) };
+  })();
+  var seed = new Array(G);
+  rooms.forEach(function(room, ri){
+    var ms = room.members.slice().sort(function(a, b){ return count[b] - count[a] || a - b; });
+    var c = roomC[ri], rr = roomRadT[ri];
+    if (ms.length === 1){ seed[ms[0]] = { x: c.x, z: c.z }; return; }
+    if (ms.length === 2){
+      var off = rr * 0.34, a = Math.atan2(c.z, c.x) + Math.PI / 2;
+      seed[ms[0]] = { x: c.x + Math.cos(a) * off, z: c.z + Math.sin(a) * off };
+      seed[ms[1]] = { x: c.x - Math.cos(a) * off, z: c.z - Math.sin(a) * off };
+      return;
     }
-    d.cx = best.x; d.cz = best.z; placed.push(d);
+    seed[ms[0]] = { x: c.x, z: c.z };
+    ms.slice(1).forEach(function(gi, k){
+      var a = (k / (ms.length - 1)) * Math.PI * 2 - Math.PI / 2 + ri * 0.7;
+      seed[gi] = { x: c.x + Math.cos(a) * rr * 0.52, z: c.z + Math.sin(a) * rr * 0.52 };
+    });
   });
-})();
-/* recentre: shift all district centres so the whole map's bounding centre is the origin */
-(function recentre(){
-  var minX = 1e18, maxX = -1e18, minZ = 1e18, maxZ = -1e18;
-  districts.forEach(function(d){
-    minX = Math.min(minX, d.cx - d.r); maxX = Math.max(maxX, d.cx + d.r);
-    minZ = Math.min(minZ, d.cz - d.r); maxZ = Math.max(maxZ, d.cz + d.r);
+  function targetDist(a, b){
+    var base = (radT[a] + radT[b]) * 1.32;
+    var pull = 1 - 0.52 * (W[a][b] / wMax);
+    if (roomOf[a] === roomOf[b]) pull *= 0.82;
+    return base * pull;
+  }
+  (function genreForce(){
+    for (var it = 0; it < 700; it++){
+      var damp = 0.16 * (1 - it / 900);
+      var mv = seed.map(function(){ return { x: 0, z: 0 }; });
+      for (var a = 0; a < G; a++) for (var b = a + 1; b < G; b++){
+        var dx = seed[b].x - seed[a].x, dz = seed[b].z - seed[a].z;
+        var d = Math.max(1e-6, Math.hypot(dx, dz));
+        var f = (d - targetDist(a, b)) / d * damp * (0.35 + 0.65 * (W[a][b] / wMax) + 0.15);
+        mv[a].x += dx * f; mv[a].z += dz * f;
+        mv[b].x -= dx * f; mv[b].z -= dz * f;
+      }
+      for (var c = 0; c < G; c++){
+        seed[c].x += mv[c].x - seed[c].x * 0.004;
+        seed[c].z += mv[c].z - seed[c].z * 0.004;
+        var rr = Math.hypot(seed[c].x, seed[c].z);
+        if (rr > R_MAP * 0.97){ seed[c].x *= R_MAP * 0.97 / rr; seed[c].z *= R_MAP * 0.97 / rr; }
+      }
+    }
+  })();
+  /* same-room re-seat, anchored on the largest member */
+  rooms.forEach(function(room){
+    var ms = room.members.slice().sort(function(a, b){ return count[b] - count[a] || a - b; });
+    if (ms.length < 2) return;
+    var ri = roomIndex[room.name];
+    var cx = 0, cz = 0;
+    ms.forEach(function(ix){ cx += seed[ix].x; cz += seed[ix].z; });
+    cx /= ms.length; cz /= ms.length;
+    if (ms.length === 2){
+      var a = Math.atan2(seed[ms[1]].z - seed[ms[0]].z, seed[ms[1]].x - seed[ms[0]].x);
+      var off = roomRadT[ri] * 0.34;
+      seed[ms[0]] = { x: cx - Math.cos(a) * off, z: cz - Math.sin(a) * off };
+      seed[ms[1]] = { x: cx + Math.cos(a) * off, z: cz + Math.sin(a) * off };
+      return;
+    }
+    cx = seed[ms[0]].x; cz = seed[ms[0]].z;
+    var rest = ms.slice(1).map(function(ix){
+      return { i: ix, a: Math.atan2(seed[ix].z - cz, seed[ix].x - cx) };
+    }).sort(function(p, q){ return p.a - q.a; });
+    seed[ms[0]] = { x: cx, z: cz };
+    rest.forEach(function(p, k){
+      var a = rest[0].a + (k / rest.length) * Math.PI * 2;
+      seed[p.i] = { x: cx + Math.cos(a) * roomRadT[ri] * 0.5, z: cz + Math.sin(a) * roomRadT[ri] * 0.5 };
+    });
   });
-  var ox = (minX + maxX) / 2, oz = (minZ + maxZ) / 2;
-  districts.forEach(function(d){ d.cx -= ox; d.cz -= oz; });
-})();
-var distByKey = {};
-districts.forEach(function(d){ distByKey[d.k] = d; });
-var MAP_R = 0;
-districts.forEach(function(d){ MAP_R = Math.max(MAP_R, Math.sqrt(d.cx * d.cx + d.cz * d.cz) + d.r); });
+  /* tethered settle: same-room pairs may not drift far past their re-seat distance */
+  var homeDist = {};
+  for (i = 0; i < G; i++) for (j = i + 1; j < G; j++){
+    if (roomOf[i] === roomOf[j]) homeDist[i + '|' + j] = Math.hypot(seed[j].x - seed[i].x, seed[j].z - seed[i].z);
+  }
+  (function settle(){
+    for (var it = 0; it < 160; it++){
+      var damp = 0.05;
+      var mv = seed.map(function(){ return { x: 0, z: 0 }; });
+      for (var a = 0; a < G; a++) for (var b = a + 1; b < G; b++){
+        var dx = seed[b].x - seed[a].x, dz = seed[b].z - seed[a].z;
+        var d = Math.max(1e-6, Math.hypot(dx, dz));
+        var f = (d - targetDist(a, b)) / d * damp * (0.35 + 0.65 * (W[a][b] / wMax) + 0.15);
+        mv[a].x += dx * f; mv[a].z += dz * f;
+        mv[b].x -= dx * f; mv[b].z -= dz * f;
+      }
+      for (var a2 = 0; a2 < G; a2++) for (var b2 = a2 + 1; b2 < G; b2++){
+        var hd = homeDist[a2 + '|' + b2];
+        if (!hd) continue;
+        var dx2 = seed[b2].x - seed[a2].x, dz2 = seed[b2].z - seed[a2].z;
+        var d2 = Math.max(1e-6, Math.hypot(dx2, dz2));
+        if (d2 > hd * 1.2){
+          var f2 = (d2 - hd) / d2 * 0.05;
+          mv[a2].x += dx2 * f2; mv[a2].z += dz2 * f2;
+          mv[b2].x -= dx2 * f2; mv[b2].z -= dz2 * f2;
+        }
+      }
+      for (var c = 0; c < G; c++){
+        var ml = Math.hypot(mv[c].x, mv[c].z), cap = 0.35;
+        if (ml > cap){ mv[c].x *= cap / ml; mv[c].z *= cap / ml; }
+        seed[c].x += mv[c].x; seed[c].z += mv[c].z;
+      }
+    }
+  })();
+  function enforceSeparation(){
+    for (var a = 0; a < G; a++) for (var b = a + 1; b < G; b++){
+      var floor = Math.max(10, 0.30 * (radT[a] + radT[b]));
+      var dx = seed[b].x - seed[a].x, dz = seed[b].z - seed[a].z;
+      var d = Math.hypot(dx, dz);
+      if (d < floor){
+        if (d < 1e-6){ var an = ((a * 37 + b * 91) % 628) / 100; dx = Math.cos(an); dz = Math.sin(an); d = 1; }
+        var push = (floor - d) / 2 + 0.01, ux = dx / d, uz = dz / d;
+        seed[a].x -= ux * push; seed[a].z -= uz * push;
+        seed[b].x += ux * push; seed[b].z += uz * push;
+      }
+    }
+  }
+  enforceSeparation();
+  /* power diagram */
+  function clipPoly(poly, nx, nz, c){
+    var out = [];
+    for (var q = 0; q < poly.length; q++){
+      var A = poly[q], B = poly[(q + 1) % poly.length];
+      var da = nx * A.x + nz * A.z - c, db = nx * B.x + nz * B.z - c;
+      if (da <= 0) out.push(A);
+      if ((da < 0 && db > 0) || (da > 0 && db < 0)){
+        var t = da / (da - db);
+        out.push({ x: A.x + (B.x - A.x) * t, z: A.z + (B.z - A.z) * t });
+      }
+    }
+    return out;
+  }
+  function discPoly(r, seg){
+    var p = [];
+    for (var q = 0; q < seg; q++){ var a = q / seg * Math.PI * 2; p.push({ x: Math.cos(a) * r, z: Math.sin(a) * r }); }
+    return p;
+  }
+  function polyArea(p){
+    var a = 0;
+    for (var q = 0; q < p.length; q++){ var B = p[(q + 1) % p.length]; a += p[q].x * B.z - B.x * p[q].z; }
+    return a / 2;
+  }
+  function polyCentroid(p){
+    var a = 0, cx = 0, cz = 0;
+    for (var q = 0; q < p.length; q++){
+      var B = p[(q + 1) % p.length];
+      var cr = p[q].x * B.z - B.x * p[q].z;
+      a += cr; cx += (p[q].x + B.x) * cr; cz += (p[q].z + B.z) * cr;
+    }
+    a /= 2;
+    if (Math.abs(a) < 1e-9) return { x: 0, z: 0 };
+    return { x: cx / (6 * a), z: cz / (6 * a) };
+  }
+  function computeCells(wts){
+    var cells = [];
+    for (var a = 0; a < G; a++){
+      var poly = discPoly(R_MAP, 128);
+      for (var b = 0; b < G && poly.length; b++){
+        if (b === a) continue;
+        var nx = 2 * (seed[b].x - seed[a].x), nz = 2 * (seed[b].z - seed[a].z);
+        var c = (seed[b].x * seed[b].x + seed[b].z * seed[b].z - seed[a].x * seed[a].x - seed[a].z * seed[a].z) - wts[b] + wts[a];
+        if (Math.abs(nx) < 1e-12 && Math.abs(nz) < 1e-12){ if (c < 0) poly = []; continue; }
+        poly = clipPoly(poly, nx, nz, c);
+      }
+      cells.push(poly);
+    }
+    return cells;
+  }
+  var wts = new Array(G).fill(0);
+  var cells = null;
+  /* The area fitting is a fixed-point iteration whose trajectory is
+     sensitive near convergence (verified: it settles only near iteration
+     ~500 with the 128-segment disc). Keep the best snapshot seen and, if
+     500 rounds were not enough, keep iterating the same rule — a data
+     refresh must never ship a diverged layout. */
+  var fitBest = null, fitBestErr = Infinity;
+  function fitStep(){
+    cells = computeCells(wts);
+    var maxErr = 0, empty = 0;
+    for (i = 0; i < G; i++){
+      var ar = Math.abs(polyArea(cells[i]));
+      if (!cells[i].length || ar < 1) empty++;
+      maxErr = Math.max(maxErr, Math.abs(ar - areaT[i]) / areaT[i]);
+    }
+    if (empty === 0 && maxErr < fitBestErr){
+      fitBestErr = maxErr;
+      fitBest = { seed: seed.map(function(s){ return { x: s.x, z: s.z }; }), wts: wts.slice() };
+    }
+    for (i = 0; i < G; i++){
+      var ar2 = Math.abs(polyArea(cells[i]));
+      wts[i] += (areaT[i] - ar2) * 0.55;
+      if (ar2 < 1) wts[i] += areaT[i] * 0.5;
+    }
+    return maxErr;
+  }
+  function fitDrift(){
+    for (i = 0; i < G; i++){
+      if (!cells[i].length) continue;
+      var cen = polyCentroid(cells[i]);
+      seed[i].x += (cen.x - seed[i].x) * 0.05;
+      seed[i].z += (cen.z - seed[i].z) * 0.05;
+    }
+  }
+  var fitErr = Infinity;
+  for (var it2 = 0; it2 < 500; it2++){
+    fitErr = fitStep();
+    if (it2 % 5 === 4) fitDrift();
+  }
+  for (var it3 = 0; it3 < 1500 && fitBestErr > 0.05; it3++){
+    fitErr = fitStep();
+    if (it3 % 5 === 4) fitDrift();
+  }
+  if (fitBest){
+    fitBest.seed.forEach(function(v, ix){ seed[ix].x = v.x; seed[ix].z = v.z; });
+    fitBest.wts.forEach(function(v, ix){ wts[ix] = v; });
+  }
+  cells = computeCells(wts);
+  /* adjacency repair for the strongest pairs (w >= 20), with backtracking */
+  function segDistR(p, A, B){
+    var vx = B.x - A.x, vz = B.z - A.z;
+    var t = Math.max(0, Math.min(1, ((p.x - A.x) * vx + (p.z - A.z) * vz) / (vx * vx + vz * vz || 1)));
+    return Math.hypot(p.x - (A.x + vx * t), p.z - (A.z + vz * t));
+  }
+  function polyMinDistR(p, q){
+    var m = Infinity, a, b;
+    for (a = 0; a < p.length; a++) for (b = 0; b < q.length; b++) m = Math.min(m, segDistR(p[a], q[b], q[(b + 1) % q.length]));
+    for (a = 0; a < q.length; a++) for (b = 0; b < p.length; b++) m = Math.min(m, segDistR(q[a], p[b], p[(b + 1) % p.length]));
+    return m;
+  }
+  function strongPairs(){
+    var out = [];
+    for (var a = 0; a < G; a++) for (var b = a + 1; b < G; b++) if (W[a][b] >= 20) out.push([a, b]);
+    return out;
+  }
+  function stateScore(cs){
+    var adjN = 0;
+    strongPairs().forEach(function(pr){
+      if (cs[pr[0]].length && cs[pr[1]].length && polyMinDistR(cs[pr[0]], cs[pr[1]]) < 0.75) adjN++;
+    });
+    var maxErr = 0, empty = 0;
+    for (var a = 0; a < G; a++){
+      var ar = Math.abs(polyArea(cs[a]));
+      if (!cs[a].length || ar < 1) empty++;
+      maxErr = Math.max(maxErr, Math.abs(ar - areaT[a]) / areaT[a]);
+    }
+    return { adjN: adjN, maxErr: maxErr, empty: empty };
+  }
+  function snapshot(){ return { seed: seed.map(function(s){ return { x: s.x, z: s.z }; }), wts: wts.slice() }; }
+  function restore(s){
+    s.seed.forEach(function(v, ix){ seed[ix].x = v.x; seed[ix].z = v.z; });
+    s.wts.forEach(function(v, ix){ wts[ix] = v; });
+  }
+  function refit(n){
+    for (var q = 0; q < n; q++){
+      var cs = computeCells(wts);
+      for (var a = 0; a < G; a++){
+        var ar = Math.abs(polyArea(cs[a]));
+        wts[a] += (areaT[a] - ar) * 0.55;
+        if (ar < 1) wts[a] += areaT[a] * 0.5;
+      }
+    }
+    return computeCells(wts);
+  }
+  var bestSnap = snapshot(), bestScore = stateScore(cells);
+  for (var round = 0; round < 24; round++){
+    var missing = strongPairs().filter(function(pr){
+      return !(cells[pr[0]].length && cells[pr[1]].length && polyMinDistR(cells[pr[0]], cells[pr[1]]) < 0.75);
+    });
+    if (!missing.length) break;
+    var pre = snapshot();
+    missing.forEach(function(pr){
+      var a = pr[0], b = pr[1];
+      var big = areaT[a] >= areaT[b] ? a : b, small = big === a ? b : a;
+      var mx = (seed[small].x - seed[big].x) * 0.03, mz = (seed[small].z - seed[big].z) * 0.03;
+      seed[big].x += mx; seed[big].z += mz;
+      if (areaT[small] > AREA_TOT * 0.03){ seed[small].x -= mx * 0.5; seed[small].z -= mz * 0.5; }
+    });
+    enforceSeparation();
+    cells = refit(220);
+    var sc = stateScore(cells);
+    var better = sc.empty === 0 && sc.maxErr <= 0.12 && (sc.adjN > bestScore.adjN || (sc.adjN === bestScore.adjN && sc.maxErr < bestScore.maxErr));
+    if (better){ bestScore = sc; bestSnap = snapshot(); }
+    else { restore(pre); cells = computeCells(wts); break; }
+  }
+  restore(bestSnap);
+  cells = computeCells(wts);
+  /* assemble */
+  var genres = GENRE_ORDER.map(function(k, ix){
+    var poly = cells[ix];
+    return {
+      k: k, n: count[ix], seed: { x: seed[ix].x, z: seed[ix].z }, w: wts[ix],
+      poly: poly, cent: poly.length ? polyCentroid(poly) : { x: seed[ix].x, z: seed[ix].z },
+      area: Math.abs(polyArea(poly)), areaT: areaT[ix]
+    };
+  });
+  var byKey = {};
+  genres.forEach(function(g){ byKey[g.k] = g; });
+  /* adjacency from shared borders */
+  var adj = genres.map(function(){ return []; });
+  for (i = 0; i < G; i++) for (j = i + 1; j < G; j++){
+    if (cells[i].length && cells[j].length && polyMinDistR(cells[i], cells[j]) < 0.75){ adj[i].push(j); adj[j].push(i); }
+  }
+  genres.forEach(function(g, ix){ g.adj = adj[ix].map(function(jx){ return GENRE_ORDER[jx]; }); });
+  return {
+    genres: genres, byKey: byKey, mapR: R_MAP, W: W, shared: shared,
+    fingerprint: layoutFingerprint(count)
+  };
+}
+function layoutFingerprint(count){
+  var h = 0x811c9dc5;
+  var s = DATA.length + '|' + count.join(',');
+  for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+  DATA.forEach(function(e){ h = (h ^ (hash01(e.vid) * 4294967296 | 0)) >>> 0; h = ((h << 5) - h + 7) >>> 0; });
+  return h.toString(36) + '-' + DATA.length;
+}
+function loadLayout(){
+  var count = GENRE_ORDER.map(function(k){ return byGenre[k].length; });
+  var fp = layoutFingerprint(count);
+  try {
+    var raw = localStorage.getItem('vocab-territory-v1');
+    if (raw){
+      var cached = JSON.parse(raw);
+      if (cached && cached.fp === fp && cached.genres && cached.genres.length === GENRE_ORDER.length){
+        /* rebuild polygons from cached seeds+weights (cheap, exact) */
+        layout = rebuildFromCache(cached);
+        if (layout) return layout;
+      }
+    }
+  } catch (e) { /* cache is an optimisation only */ }
+  layout = computeLayout();
+  try {
+    localStorage.setItem('vocab-territory-v1', JSON.stringify({
+      fp: layout.fingerprint,
+      genres: layout.genres.map(function(g){
+        return { k: g.k, sx: +g.seed.x.toFixed(2), sz: +g.seed.z.toFixed(2), w: +g.w.toFixed(1), adj: g.adj || [] };
+      })
+    }));
+  } catch (e) { /* storage full/blocked: compute again next time */ }
+  return layout;
+}
+function rebuildFromCache(cached){
+  /* seeds + weights fully determine the power cells; recompute them with
+     the same clipping code path as computeLayout. */
+  var G = GENRE_ORDER.length;
+  var seed = cached.genres.map(function(g){ return { x: g.sx, z: g.sz }; });
+  var wts = cached.genres.map(function(g){ return g.w; });
+  var count = GENRE_ORDER.map(function(k){ return byGenre[k].length; });
+  var AREA_TOT = Math.PI * R_MAP * R_MAP;
+  function clipPoly(poly, nx, nz, c){
+    var out = [];
+    for (var q = 0; q < poly.length; q++){
+      var A = poly[q], B = poly[(q + 1) % poly.length];
+      var da = nx * A.x + nz * A.z - c, db = nx * B.x + nz * B.z - c;
+      if (da <= 0) out.push(A);
+      if ((da < 0 && db > 0) || (da > 0 && db < 0)){
+        var t = da / (da - db);
+        out.push({ x: A.x + (B.x - A.x) * t, z: A.z + (B.z - A.z) * t });
+      }
+    }
+    return out;
+  }
+  function polyArea(p){
+    var a = 0;
+    for (var q = 0; q < p.length; q++){ var B = p[(q + 1) % p.length]; a += p[q].x * B.z - B.x * p[q].z; }
+    return a / 2;
+  }
+  function polyCentroid(p){
+    var a = 0, cx = 0, cz = 0;
+    for (var q = 0; q < p.length; q++){
+      var B = p[(q + 1) % p.length];
+      var cr = p[q].x * B.z - B.x * p[q].z;
+      a += cr; cx += (p[q].x + B.x) * cr; cz += (p[q].z + B.z) * cr;
+    }
+    a /= 2;
+    if (Math.abs(a) < 1e-9) return { x: 0, z: 0 };
+    return { x: cx / (6 * a), z: cz / (6 * a) };
+  }
+  var genres = GENRE_ORDER.map(function(k, ix){
+    var poly = [];
+    var start = [];
+    for (var q = 0; q < 96; q++){ var an = q / 96 * Math.PI * 2; start.push({ x: Math.cos(an) * R_MAP, z: Math.sin(an) * R_MAP }); }
+    poly = start;
+    for (var b = 0; b < G && poly.length; b++){
+      if (b === ix) continue;
+      var nx = 2 * (seed[b].x - seed[ix].x), nz = 2 * (seed[b].z - seed[ix].z);
+      var c = (seed[b].x * seed[b].x + seed[b].z * seed[b].z - seed[ix].x * seed[ix].x - seed[ix].z * seed[ix].z) - wts[b] + wts[ix];
+      if (Math.abs(nx) < 1e-12 && Math.abs(nz) < 1e-12){ if (c < 0) poly = []; continue; }
+      poly = clipPoly(poly, nx, nz, c);
+    }
+    return {
+      k: k, n: count[ix], seed: seed[ix], w: wts[ix], poly: poly,
+      cent: poly.length ? polyCentroid(poly) : { x: seed[ix].x, z: seed[ix].z },
+      area: Math.abs(polyArea(poly)), areaT: AREA_TOT * count[ix] / DATA.length, adj: cached.genres[ix].adj || []
+    };
+  });
+  if (genres.some(function(g){ return !g.poly.length; })) return null;
+  var byKey = {};
+  genres.forEach(function(g){ byKey[g.k] = g; });
+  return { genres: genres, byKey: byKey, mapR: R_MAP, W: null, shared: null, fingerprint: cached.fp, fromCache: true };
+}
 
-/* entry positions: radius band by language count, golden-angle spread, hash within band */
+/* entry positions: inside the genre's territory — radial band by language
+   count around the territory centroid, radius measured along the ray to
+   the polygon edge, so every word stays inside its own territory. */
 var POS = new Float32Array(DATA.length * 3);
 var META = new Array(DATA.length);
-DATA.forEach(function(e, idx){
-  var d = distByKey[e.g];
-  META[idx] = { vid: e.vid, g: e.g, c: langCount(e), s: (e.s == null ? '' : String(e.s)) };
-});
-GENRE_ORDER.forEach(function(k){
-  var d = distByKey[k];
-  var list = byGenre[k].map(function(e){ return DATA.indexOf(e); });
-  list.sort(function(a, b){
-    if (META[b].c !== META[a].c) return META[b].c - META[a].c;
-    return vidNum(META[a].vid) - vidNum(META[b].vid);
+function rayEdgeDist(cent, poly, ux, uz){
+  var best = Infinity;
+  for (var i = 0; i < poly.length; i++){
+    var A = poly[i], B = poly[(i + 1) % poly.length];
+    var ex = B.x - A.x, ez = B.z - A.z;
+    var den = ux * ez - uz * ex;
+    if (Math.abs(den) < 1e-12) continue;
+    var ax = A.x - cent.x, az = A.z - cent.z;
+    var t = (ax * ez - az * ex) / den;
+    var s = (ax * uz - az * ux) / den;
+    if (t > 0 && s >= 0 && s <= 1 && t < best) best = t;
+  }
+  return best;
+}
+function computePositions(){
+  DATA.forEach(function(e, idx){
+    META[idx] = { vid: e.vid, g: e.g, c: langCount(e), s: (e.s == null ? '' : String(e.s)) };
   });
-  list.forEach(function(idx, i){
-    var e = DATA[idx], c = META[idx].c;
-    var bandLo = (10 - c) / 10, bandHi = (11 - c) / 10;
-    var frac = bandLo + hash01(e.vid + '#r') * (bandHi - bandLo);
-    var rad = d.r * frac;
-    var ang = i * 2.399963229728653 + hash01(e.vid) * 0.9;
-    POS[idx * 3]     = d.cx + Math.cos(ang) * rad;
-    POS[idx * 3 + 1] = heightFor(e);
-    POS[idx * 3 + 2] = d.cz + Math.sin(ang) * rad;
+  GENRE_ORDER.forEach(function(k){
+    var terr = layout.byKey[k];
+    var list = byGenre[k].map(function(e){ return DATA.indexOf(e); });
+    list.sort(function(a, b){
+      if (META[b].c !== META[a].c) return META[b].c - META[a].c;
+      return vidNum(META[a].vid) - vidNum(META[b].vid);
+    });
+    list.forEach(function(idx, i){
+      var e = DATA[idx], c = META[idx].c;
+      var bandLo = (10 - c) / 10, bandHi = (11 - c) / 10;
+      var frac = bandLo + hash01(e.vid + '#r') * (bandHi - bandLo);
+      if (frac > 0.97) frac = 0.97;
+      var ang = i * 2.399963229728653 + hash01(e.vid) * 0.9;
+      var ux = Math.cos(ang), uz = Math.sin(ang);
+      var edge = rayEdgeDist(terr.cent, terr.poly, ux, uz);
+      if (!isFinite(edge)) edge = 0;
+      var rad = frac * edge * 0.96;
+      POS[idx * 3]     = terr.cent.x + ux * rad;
+      POS[idx * 3 + 1] = heightFor(e);
+      POS[idx * 3 + 2] = terr.cent.z + uz * rad;
+    });
   });
-});
+}
 
 /* ---------------- DOM ---------------- */
 var root = document.getElementById('mapView');
+var SVG_DASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h8"/><path d="M1 12h11"/><path d="M2 16h8"/><path d="M16 5l6 7-6 7"/></svg>';
 root.innerHTML =
   '<div class="vm-stage"></div>' +
   '<div class="vm-top">' +
@@ -181,6 +670,11 @@ root.innerHTML =
   '</div>' +
   '<div class="vm-pair"><span class="vm-pairlab"></span><span class="vm-pairsel"><select class="vm-sel" id="vmPairA"></select><select class="vm-sel" id="vmPairB"></select></span><span class="vm-paircount"></span></div>' +
   '<div class="vm-hint"></div>' +
+  '<div class="vm-walkhint"></div>' +
+  '<canvas class="vm-minimap" width="300" height="300"></canvas>' +
+  '<div class="vm-stick"><div class="vm-knob"></div></div>' +
+  '<button class="vm-dash" type="button">' + SVG_DASH + '<span class="vm-dashlab"></span></button>' +
+  '<div class="vm-fullmap" hidden><canvas class="vm-fullcanvas" width="680" height="680"></canvas><button class="vm-fullx" type="button" aria-label="×">×</button></div>' +
   '<div class="vm-basis"></div>' +
   '<div class="vm-card" hidden>' +
     '<button class="vm-cardx" aria-label="×">×</button>' +
@@ -195,10 +689,11 @@ var $ = function(sel){ return root.querySelector(sel); };
 var stageEl = $('.vm-stage'), cardEl = $('.vm-card');
 
 /* ---------------- three.js scene ---------------- */
-var renderer, scene, camera, points, glowSprite, rafId = null, built = false;
+var renderer, scene, camera, points, glowSprite, pillarLines, rafId = null, built = false;
 var baseColor = new Float32Array(DATA.length * 3);
 var baseSize = new Float32Array(DATA.length);
 var pairA = null, pairB = null, pairActive = false;
+var labelSprites = [];
 function hexRGB(hex){
   var n = parseInt(hex.slice(1), 16);
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
@@ -209,8 +704,8 @@ function buildScene(){
   stageEl.appendChild(renderer.domElement);
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0B1026);
-  scene.fog = new THREE.Fog(0x0B1026, MAP_R * 1.6, MAP_R * 5.6);
-  camera = new THREE.PerspectiveCamera(58, 1, 0.5, MAP_R * 9);
+  scene.fog = new THREE.Fog(0x0B1026, R_MAP * 1.7, R_MAP * 6.2);
+  camera = new THREE.PerspectiveCamera(58, 1, 0.5, R_MAP * 10);
   over.dist = fitDist();
 
   var geo = new THREE.BufferGeometry();
@@ -255,48 +750,74 @@ function buildScene(){
   points.frustumCulled = false;
   scene.add(points);
 
+  /* light pillars: in walk mode each word stands in the space as a thin
+     pillar of light rising from the ground to the word's height, so the
+     words are objects you walk among, not paint on the floor. */
+  var pGeo = new THREE.BufferGeometry();
+  var pPos = new Float32Array(DATA.length * 6);
+  var pCol = new Float32Array(DATA.length * 6);
+  DATA.forEach(function(e, i){
+    var rgb = hexRGB(GN[e.g].c || '#FFFFFF');
+    pPos[i * 6] = POS[i * 3]; pPos[i * 6 + 1] = 0; pPos[i * 6 + 2] = POS[i * 3 + 2];
+    pPos[i * 6 + 3] = POS[i * 3]; pPos[i * 6 + 4] = POS[i * 3 + 1]; pPos[i * 6 + 5] = POS[i * 3 + 2];
+    pCol[i * 6] = rgb[0] * 0.25; pCol[i * 6 + 1] = rgb[1] * 0.25; pCol[i * 6 + 2] = rgb[2] * 0.25;
+    pCol[i * 6 + 3] = rgb[0]; pCol[i * 6 + 4] = rgb[1]; pCol[i * 6 + 5] = rgb[2];
+  });
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+  pillarLines = new THREE.LineSegments(pGeo, new THREE.LineBasicMaterial({
+    vertexColors: true, transparent: true, opacity: 0.4, depthWrite: false
+  }));
+  pillarLines.frustumCulled = false;
+  pillarLines.visible = false;
+  scene.add(pillarLines);
+
   /* ground disc */
   var disc = new THREE.Mesh(
-    new THREE.CircleGeometry(MAP_R * 1.12, 72),
+    new THREE.CircleGeometry(R_MAP * 1.1, 72),
     new THREE.MeshBasicMaterial({ color: 0x0E1434, transparent: true, opacity: 0.85 })
   );
   disc.rotation.x = -Math.PI / 2; disc.position.y = -0.6;
   scene.add(disc);
 
-  /* district territory discs, rings + labels */
-  districts.forEach(function(d){
-    var g = GN[d.k];
-    var terr = new THREE.Mesh(
-      new THREE.CircleGeometry(d.r, 48),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(g.c), transparent: true, opacity: 0.055, depthWrite: false })
+  /* territories: filled polygon + border, from the power diagram */
+  layout.genres.forEach(function(t){
+    var g = GN[t.k];
+    if (!t.poly.length) return;
+    var shape = new THREE.Shape();
+    t.poly.forEach(function(p, ix){
+      if (ix === 0) shape.moveTo(p.x, -p.z); else shape.lineTo(p.x, -p.z);
+    });
+    shape.closePath();
+    var fill = new THREE.Mesh(
+      new THREE.ShapeGeometry(shape),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(g.c), transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide })
     );
-    terr.rotation.x = -Math.PI / 2; terr.position.set(d.cx, 0.12, d.cz);
-    scene.add(terr);
-    var pts = [];
-    for (var i = 0; i <= 96; i++){
-      var a = i / 96 * Math.PI * 2;
-      pts.push(new THREE.Vector3(d.cx + Math.cos(a) * d.r, 0.3, d.cz + Math.sin(a) * d.r));
-    }
-    var ring = new THREE.Line(
+    fill.rotation.x = -Math.PI / 2; fill.position.y = 0.1;
+    scene.add(fill);
+    var pts = t.poly.map(function(p){ return new THREE.Vector3(p.x, 0.3, p.z); });
+    var ring = new THREE.LineLoop(
       new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color: new THREE.Color(g.c), transparent: true, opacity: 0.5 })
+      new THREE.LineBasicMaterial({ color: new THREE.Color(g.c), transparent: true, opacity: 0.55 })
     );
     scene.add(ring);
+    /* territory label */
     var cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
     var cx2 = cv.getContext('2d');
     cx2.font = '700 44px sans-serif'; cx2.textAlign = 'center'; cx2.textBaseline = 'middle';
     cx2.shadowColor = 'rgba(0,0,0,0.9)'; cx2.shadowBlur = 10;
     cx2.fillStyle = '#F2ECDC';
-    cx2.fillText((g.n[curLang()] || g.n.en || d.k), 256, 44);
+    cx2.fillText((g.n[curLang()] || g.n.en || t.k), 256, 44);
     cx2.font = '400 32px sans-serif'; cx2.fillStyle = 'rgba(242,236,220,0.75)';
-    cx2.fillText(d.n.toLocaleString() + ' ' + (window.VOCAB_UI.wordsUnit[curLang()] || 'words'), 256, 92);
+    cx2.fillText(t.n.toLocaleString() + ' ' + (window.VOCAB_UI.wordsUnit[curLang()] || 'words'), 256, 92);
     var tex = new THREE.CanvasTexture(cv);
     var spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
-    var w = Math.max(70, Math.min(230, d.r * 1.05));
+    var w = Math.max(30, Math.min(175, Math.sqrt(t.area) * 0.58));
     spr.scale.set(w, w / 4, 1);
-    spr.position.set(d.cx, heightInfo[d.k].maxH + 30, d.cz);
-    spr.name = 'label-' + d.k;
+    spr.position.set(t.cent.x, heightInfo[t.k].maxH + 17, t.cent.z);
+    spr.name = 'label-' + t.k;
     scene.add(spr);
+    labelSprites.push({ key: t.k, sprite: spr, w: w, h: w / 4 });
   });
 
   /* selection glow (soft sprite, not a ring) */
@@ -315,17 +836,29 @@ function buildScene(){
   resize();
 }
 
-/* ---------------- camera control (overview orbit / walk, with inertia) ---------------- */
+/* ---------------- camera control ---------------- */
 var viewMode = 'over';
 function fitDist(){
   var w = root.clientWidth || window.innerWidth, h = root.clientHeight || window.innerHeight;
   var aspect = Math.max(0.3, w / h);
   var t = Math.tan((58 / 2) * Math.PI / 180);
-  var dH = MAP_R / (t * aspect), dV = MAP_R / t;
-  return Math.max(dH * 0.62, dV * 0.72) * 1.06;
+  var dH = R_MAP / (t * aspect), dV = R_MAP / t;
+  /* portrait screens are width-starved: pull back until the edge
+     territories' labels (which extend past their centroids) stay in frame */
+  var fx = aspect >= 1 ? 0.78 : 1.0;
+  return Math.max(dH * fx, dV * 0.78) * 1.06;
 }
 var over = { theta: 0.7, phi: 0.55, dist: 1200, tx: 0, ty: 0, tz: 0, vTheta: 0, vPhi: 0, vDist: 0 };
-var walk = { x: 0, z: MAP_R * 0.92, heading: 0, pitch: 0.02, y: 15, vF: 0, vTurn: 0 };
+/* walk state — the shared museum walk system (PHOTOS/ART grammar):
+   first person at eye height, velocity with eased acceleration,
+   drag look (yaw + pitch), floating left stick, dash tiers. */
+var EYE = 10;
+var WALK_SPEED = 30, DASH_EDGE = 60, DASH_BUTTON = 90;
+var walk = {
+  x: 0, z: R_MAP * 0.9, yaw: 0, pitch: 0, vx: 0, vz: 0,
+  joyX: 0, joyY: 0, joyOn: false, dashBtn: false, shift: false,
+  keys: {}, glide: null
+};
 var tweens = [];
 function tween(obj, prop, to, dur, done){
   tweens = tweens.filter(function(t){ return !(t.obj === obj && t.prop === prop); });
@@ -348,11 +881,12 @@ function applyCamera(){
       over.tz + over.dist * sp * Math.cos(over.theta));
     camera.lookAt(over.tx, over.ty, over.tz);
   } else {
-    camera.position.set(walk.x, walk.y, walk.z);
+    camera.position.set(walk.x, EYE, walk.z);
+    var cp = Math.cos(walk.pitch);
     var look = new THREE.Vector3(
-      walk.x - Math.sin(walk.heading) * Math.cos(walk.pitch),
-      walk.y + Math.sin(walk.pitch) * 60,
-      walk.z - Math.cos(walk.heading) * Math.cos(walk.pitch));
+      walk.x - Math.sin(walk.yaw) * cp,
+      EYE + Math.sin(walk.pitch),
+      walk.z - Math.cos(walk.yaw) * cp);
     camera.lookAt(look);
   }
 }
@@ -366,8 +900,7 @@ function resize(){
 /* Refit on every geometry signal (2026-12-23): window resize alone misses
    device rotation in some WebViews and the mobile browser chrome
    show/hide cycle, so orientationchange and visualViewport resize feed
-   the same refit. The 3D canvas, the HUD (inset-anchored CSS) and the
-   fallback frame all follow the real visible size. */
+   the same refit. */
 function refitSoon(){ resize(); setTimeout(resize, 60); setTimeout(resize, 300); }
 window.addEventListener('resize', refitSoon);
 window.addEventListener('orientationchange', refitSoon);
@@ -526,180 +1059,6 @@ window.addEventListener('popstate', function(){
   if (fsFallback) exitFsFallback(true);
 });
 
-/* pointer handling: drag = move (main), pinch = zoom/forward, tap = select */
-var ptrs = {}, dragMoved = 0, downAt = 0, lastPinch = 0, lastPinchMid = null, lastTap = null;
-/* Common map grammar helpers (2026-12-23, shared with the other
-   STUDIO 3D maps): focal zoom — the world point under the gesture
-   centre stays under it — and two-finger pan of the orbit target. */
-var _fv = null, _fn = null;
-function focalPointOver(cx, cy){
-  if (!camera || !renderer) return null;
-  var rect = renderer.domElement.getBoundingClientRect();
-  if (!rect.width || !rect.height) return null;
-  if (!_fv){ _fv = new THREE.Vector3(); _fn = new THREE.Vector3(); }
-  _fv.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1, 0.5)
-    .unproject(camera).sub(camera.position).normalize();
-  camera.getWorldDirection(_fn);
-  var denom = _fv.dot(_fn);
-  if (Math.abs(denom) < 1e-6) return null;
-  var t = new THREE.Vector3(over.tx, over.ty, over.tz).sub(camera.position).dot(_fn) / denom;
-  return camera.position.clone().addScaledVector(_fv, t);
-}
-function clampTarget(){
-  var m = MAP_R * 1.2, l = Math.hypot(over.tx, over.ty, over.tz);
-  if (l > m){ over.tx *= m / l; over.ty *= m / l; over.tz *= m / l; }
-}
-function focalShiftOver(factor, cx, cy){
-  var W = focalPointOver(cx, cy);
-  if (!W) return;
-  var k = 1 - factor;
-  over.tx += (W.x - over.tx) * k; over.ty += (W.y - over.ty) * k; over.tz += (W.z - over.tz) * k;
-  clampTarget();
-}
-function panOverBy(dx, dy){
-  if (!camera) return;
-  var right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
-  var up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
-  var f = over.dist * 0.0016;
-  over.tx += (-dx * right.x + dy * up.x) * f;
-  over.ty += (-dx * right.y + dy * up.y) * f;
-  over.tz += (-dx * right.z + dy * up.z) * f;
-  clampTarget();
-}
-function stagePos(ev){
-  var r = renderer.domElement.getBoundingClientRect();
-  return { x: ev.clientX - r.left, y: ev.clientY - r.top, w: r.width, h: r.height };
-}
-function bindPointer(){
-  var el = renderer.domElement;
-  el.style.touchAction = 'none';
-  el.addEventListener('pointerdown', function(ev){
-    try { el.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic / already-released pointers */ }
-    ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
-    if (Object.keys(ptrs).length === 1){ dragMoved = 0; downAt = ev.timeStamp; }
-    if (Object.keys(ptrs).length === 2){
-      var ps = Object.values(ptrs);
-      lastPinch = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
-      lastPinchMid = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
-    }
-  });
-  el.addEventListener('pointermove', function(ev){
-    if (!ptrs[ev.pointerId]) return;
-    var prev = ptrs[ev.pointerId];
-    var dx = ev.clientX - prev.x, dy = ev.clientY - prev.y;
-    ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
-    var n = Object.keys(ptrs).length;
-    if (n === 2){
-      var ps = Object.values(ptrs);
-      var d = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
-      var dd = d - lastPinch; lastPinch = d;
-      var mid = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
-      dragMoved += Math.abs(dd);
-      if (viewMode === 'over'){
-        var oldDist = over.dist;
-        over.vDist = -dd * over.dist * 0.0035; over.dist = clampDist(over.dist * (1 - dd * 0.0035));
-        /* focal pinch + two-finger pan (common map grammar,
-           2026-12-23): zoom toward the pinch centre, and the
-           midpoint's own movement pans the orbit target */
-        if (over.dist !== oldDist) focalShiftOver(over.dist / oldDist, mid.x, mid.y);
-        if (lastPinchMid) panOverBy(mid.x - lastPinchMid.x, mid.y - lastPinchMid.y);
-      }
-      else { walk.vF += dd * 0.3; }
-      lastPinchMid = mid;
-      return;
-    }
-    dragMoved += Math.abs(dx) + Math.abs(dy);
-    if (viewMode === 'over'){
-      over.theta -= dx * 0.0052; over.phi = clamp(over.phi - dy * 0.0052, 0.12, 1.45);
-      over.vTheta = -dx * 0.0052 * 60; over.vPhi = -dy * 0.0052 * 60;
-    } else {
-      walk.heading -= dx * 0.0042; walk.vTurn = -dx * 0.0042 * 60;
-      walk.vF += -dy * 0.55;
-      walk.pitch = clamp(walk.pitch - dy * 0.0006, -0.35, 0.5);
-    }
-  });
-  function endPtr(ev){
-    var wasTap = Object.keys(ptrs).length === 1 && dragMoved < 8 && (ev.timeStamp - downAt) < 450;
-    delete ptrs[ev.pointerId];
-    if (wasTap){
-      /* double-tap = reset to the default view (common map
-         grammar, 2026-12-23) */
-      var now = ev.timeStamp; /* event time, not handler time */
-      if (lastTap && now - lastTap.t < 320 && Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) < 48){
-        lastTap = null;
-        resetView();
-        return;
-      }
-      lastTap = { t: now, x: ev.clientX, y: ev.clientY };
-      handleTap(ev);
-    }
-  }
-  el.addEventListener('pointerup', endPtr);
-  el.addEventListener('pointercancel', function(ev){ delete ptrs[ev.pointerId]; });
-  el.addEventListener('wheel', function(ev){
-    ev.preventDefault();
-    if (viewMode === 'over'){
-      var oldDist = over.dist;
-      over.dist = clampDist(over.dist * (1 + ev.deltaY * 0.0011));
-      if (over.dist !== oldDist) focalShiftOver(over.dist / oldDist, ev.clientX, ev.clientY);
-    }
-    else { walk.vF += -ev.deltaY * 0.3; }
-  }, { passive: false });
-}
-function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
-function clampDist(d){ return clamp(d, 26, MAP_R * 4.6); }
-
-/* Double-tap reset (common map grammar, 2026-12-23): ease back to
-   the view the map opens with — over: theta 0.7 / phi 0.55 / dist
-   1200 around the origin; walk: the entry point and heading. */
-var OVER_HOME = { theta: 0.7, phi: 0.55, dist: 1200 };
-function resetView(){
-  if (viewMode === 'over'){
-    over.vTheta = 0; over.vPhi = 0; over.vDist = 0;
-    tween(over, 'theta', OVER_HOME.theta, 0.65);
-    tween(over, 'phi', OVER_HOME.phi, 0.65);
-    tween(over, 'dist', OVER_HOME.dist, 0.65);
-    tween(over, 'tx', 0, 0.65); tween(over, 'ty', 0, 0.65); tween(over, 'tz', 0, 0.65);
-  } else {
-    walk.vF = 0; walk.vTurn = 0;
-    tween(walk, 'x', 0, 0.65); tween(walk, 'z', MAP_R * 0.92, 0.65);
-    tween(walk, 'heading', 0, 0.65); tween(walk, 'pitch', 0.02, 0.65);
-  }
-}
-
-/* inertia + render loop */
-var lastT = 0;
-function animate(ts){
-  rafId = requestAnimationFrame(animate);
-  var dt = Math.min(0.05, lastT ? (ts - lastT) / 1000 : 0.016); lastT = ts;
-  stepTweens(dt);
-  var decay = Math.exp(-3.2 * dt);
-  if (!Object.keys(ptrs).length){
-    if (viewMode === 'over'){
-      over.theta += over.vTheta * dt; over.phi = clamp(over.phi + over.vPhi * dt, 0.12, 1.45);
-      over.dist = clampDist(over.dist + over.vDist * dt * 60);
-      over.vTheta *= decay; over.vPhi *= decay; over.vDist *= decay;
-    } else {
-      walk.heading += walk.vTurn * dt; walk.vTurn *= decay;
-    }
-  }
-  if (viewMode === 'walk'){
-    walk.vF = clamp(walk.vF, -60, 60);
-    var sp = walk.vF * dt * 14;
-    walk.x += -Math.sin(walk.heading) * sp;
-    walk.z += -Math.cos(walk.heading) * sp;
-    walk.vF *= Math.exp(-2.6 * dt);
-    var rr = Math.sqrt(walk.x * walk.x + walk.z * walk.z), maxR = MAP_R * 1.1;
-    if (rr > maxR){ walk.x *= maxR / rr; walk.z *= maxR / rr; }
-  }
-  if (glowSprite && glowSprite.visible){
-    var s = 26 + Math.sin(ts * 0.005) * 5;
-    glowSprite.scale.set(s, s, 1);
-  }
-  applyCamera();
-  renderer.render(scene, camera);
-}
-
 /* ---------------- picking + selection card ---------------- */
 var selected = -1;
 function nameFor(e, want){
@@ -710,7 +1069,7 @@ function nameFor(e, want){
 }
 function handleTap(ev){
   if (!renderer) return;
-  var p = stagePos(ev), best = -1, bestD = 30;
+  var p = stagePos(ev), best = -1, bestD = viewMode === 'walk' ? 36 : 30;
   var v = new THREE.Vector3();
   for (var i = 0; i < DATA.length; i++){
     v.set(POS[i * 3], POS[i * 3 + 1], POS[i * 3 + 2]).project(camera);
@@ -740,21 +1099,18 @@ function select(i){
   root.classList.add('vm-has-card');
   glowSprite.position.set(POS[i * 3], POS[i * 3 + 1], POS[i * 3 + 2]);
   glowSprite.visible = true;
-  /* camera approaches (grammar: first tap = move closer + card) */
   if (viewMode === 'over'){
     tween(over, 'tx', POS[i * 3], 0.7); tween(over, 'tz', POS[i * 3 + 2], 0.7);
     tween(over, 'ty', POS[i * 3 + 1], 0.7);
     tween(over, 'dist', Math.max(70, over.dist * 0.42), 0.7);
   } else {
+    /* walk: glide to stand in front of the word (museum grammar) */
     var dx = POS[i * 3] - walk.x, dz = POS[i * 3 + 2] - walk.z;
-    var targetHeading = Math.atan2(-dx, -dz);
-    tween(walk, 'heading', nearestAngle(walk.heading, targetHeading), 0.7);
+    var L = Math.max(1, Math.hypot(dx, dz));
+    var sx = POS[i * 3] - dx / L * 17, sz = POS[i * 3 + 2] - dz / L * 17;
+    var p1 = clamp(Math.atan2(POS[i * 3 + 1] - EYE, 17), -0.3, 0.62);
+    travelTo(sx, sz, POS[i * 3], POS[i * 3 + 2], p1);
   }
-}
-function nearestAngle(cur, target){
-  while (target - cur > Math.PI) target -= Math.PI * 2;
-  while (target - cur < -Math.PI) target += Math.PI * 2;
-  return target;
 }
 function deselect(){
   selected = -1;
@@ -775,68 +1131,247 @@ cardEl.querySelector('.vm-cdetail').addEventListener('click', function(){
 });
 cardEl.querySelector('.vm-cardx').addEventListener('click', deselect);
 
+/* ---------------- walk: glide (museum travelTo grammar) ---------------- */
+function travelTo(tx, tz, faceX, faceZ, pitchTo){
+  var dist = Math.hypot(tx - walk.x, tz - walk.z);
+  var yaw1 = Math.atan2(-(faceX - tx), -(faceZ - tz));
+  while (yaw1 - walk.yaw > Math.PI) yaw1 -= Math.PI * 2;
+  while (yaw1 - walk.yaw < -Math.PI) yaw1 += Math.PI * 2;
+  walk.glide = {
+    x0: walk.x, z0: walk.z, y0: walk.yaw, p0: walk.pitch,
+    x1: tx, z1: tz, y1: yaw1, p1: (pitchTo == null ? 0.02 : pitchTo),
+    t: 0, dur: Math.max(0.35, Math.min(2.6, dist / 110))
+  };
+  walk.vx = 0; walk.vz = 0;
+}
+function stepGlide(dt){
+  var G = walk.glide;
+  if (!G) return;
+  G.t += dt / G.dur;
+  var k = G.t >= 1 ? 1 : 1 - Math.pow(1 - G.t, 3);
+  walk.x = G.x0 + (G.x1 - G.x0) * k;
+  walk.z = G.z0 + (G.z1 - G.z0) * k;
+  walk.yaw = G.y0 + (G.y1 - G.y0) * k;
+  walk.pitch = G.p0 + (G.p1 - G.p0) * k;
+  if (G.t >= 1) walk.glide = null;
+}
+function stepWalk(dt){
+  if (walk.glide){ stepGlide(dt); return; }
+  var f = 0, s = 0, keys = walk.keys;
+  if (keys.w || keys.arrowup) f += 1;
+  if (keys.s || keys.arrowdown) f -= 1;
+  if (keys.d) s += 1;
+  if (keys.a) s -= 1;
+  if (keys.arrowleft) walk.yaw += dt * 1.7;
+  if (keys.arrowright) walk.yaw -= dt * 1.7;
+  if (walk.joyOn){ f += -walk.joyY; s += walk.joyX; }
+  var mag = Math.hypot(f, s);
+  var dash = !!(f || s) && (walk.dashBtn || walk.shift || (walk.joyOn && mag >= 0.95));
+  if (f || s){
+    var len = Math.hypot(f, s);
+    if (len > 1){ f /= len; s /= len; }
+    var sp = (walk.dashBtn || walk.shift) ? DASH_BUTTON : (dash ? DASH_EDGE : WALK_SPEED);
+    var sy = Math.sin(walk.yaw), cy = Math.cos(walk.yaw);
+    var txv = (-sy * f + cy * s) * sp, tzv = (-cy * f - sy * s) * sp;
+    var kk = Math.min(1, dt * 9);
+    walk.vx += (txv - walk.vx) * kk;
+    walk.vz += (tzv - walk.vz) * kk;
+    walk.x += walk.vx * dt;
+    walk.z += walk.vz * dt;
+    clampWalk();
+  } else {
+    var dec = Math.pow(0.8, dt * 60);
+    walk.vx *= dec; walk.vz *= dec;
+  }
+}
+function clampWalk(){
+  var rr = Math.hypot(walk.x, walk.z), maxR = R_MAP * 1.03;
+  if (rr > maxR){ walk.x *= maxR / rr; walk.z *= maxR / rr; }
+}
+
+/* ---------------- minimap + full map (museum grammar) ---------------- */
+var miniCv = $('.vm-minimap'), fullWrap = $('.vm-fullmap'), fullCv = $('.vm-fullcanvas');
+function drawMap(cv, big){
+  var ctx = cv.getContext('2d');
+  var Wd = cv.width, Hd = cv.height;
+  ctx.clearRect(0, 0, Wd, Hd);
+  ctx.fillStyle = 'rgba(10,14,32,0.92)';
+  ctx.fillRect(0, 0, Wd, Hd);
+  var sc = (Wd / 2) / (R_MAP * 1.08);
+  function px(x){ return Wd / 2 + x * sc; }
+  function pz(z){ return Hd / 2 + z * sc; }
+  layout.genres.forEach(function(t){
+    if (!t.poly.length) return;
+    ctx.beginPath();
+    t.poly.forEach(function(p, ix){
+      if (ix === 0) ctx.moveTo(px(p.x), pz(p.z)); else ctx.lineTo(px(p.x), pz(p.z));
+    });
+    ctx.closePath();
+    ctx.fillStyle = GN[t.k].c || '#888';
+    ctx.globalAlpha = 0.75;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(242,236,220,0.35)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    if (big){
+      ctx.font = '600 ' + (t.area > 9000 ? 19 : 14) + 'px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(8,10,22,0.85)';
+      var name = GN[t.k].n[curLang()] || GN[t.k].n.en || t.k;
+      ctx.fillText(name, px(t.cent.x) + 1, pz(t.cent.z) + 1);
+      ctx.fillStyle = '#F2ECDC';
+      ctx.fillText(name, px(t.cent.x), pz(t.cent.z));
+    }
+  });
+  /* player marker */
+  var x = px(walk.x), y = pz(walk.z);
+  var fx = -Math.sin(walk.yaw), fz = -Math.cos(walk.yaw);
+  ctx.beginPath();
+  ctx.moveTo(x + fx * 11, y + fz * 11);
+  ctx.lineTo(x - fz * 6 - fx * 4, y + fx * 6 - fz * 4);
+  ctx.lineTo(x + fz * 6 - fx * 4, y - fx * 6 - fz * 4);
+  ctx.closePath();
+  ctx.fillStyle = '#FFD66E';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x, y, 3, 0, Math.PI * 2);
+  ctx.fillStyle = '#141B38';
+  ctx.fill();
+}
+miniCv.addEventListener('click', function(){
+  if (viewMode !== 'walk') return;
+  fullWrap.hidden = false;
+  drawMap(fullCv, true);
+});
+$('.vm-fullx').addEventListener('click', function(){ fullWrap.hidden = true; });
+fullCv.addEventListener('click', function(ev){
+  var r = fullCv.getBoundingClientRect();
+  var sx = (ev.clientX - r.left) * (fullCv.width / r.width);
+  var sy = (ev.clientY - r.top) * (fullCv.height / r.height);
+  var sc = (fullCv.width / 2) / (R_MAP * 1.08);
+  var wx = (sx - fullCv.width / 2) / sc, wz = (sy - fullCv.height / 2) / sc;
+  for (var i = 0; i < layout.genres.length; i++){
+    var t = layout.genres[i];
+    if (t.poly.length && pointInPoly(wx, wz, t.poly)){
+      fullWrap.hidden = true;
+      travelTo(t.cent.x, t.cent.z, t.cent.x * 2 - walk.x, t.cent.z * 2 - walk.z, 0.02);
+      return;
+    }
+  }
+});
+function pointInPoly(x, z, poly){
+  var inside = false;
+  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){
+    var xi = poly[i].x, zi = poly[i].z, xj = poly[j].x, zj = poly[j].z;
+    if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / (zj - zi) + xi)) inside = !inside;
+  }
+  return inside;
+}
+
 /* ---------------- language pair filter ---------------- */
 function applyPair(){
   if (!built) return;
-  var colAttr = points.geometry.getAttribute('aColor');
-  var alAttr = points.geometry.getAttribute('aAlpha');
-  var szAttr = points.geometry.getAttribute('aSize');
-  var matchCount = 0;
-  for (var i = 0; i < DATA.length; i++){
-    var e = DATA[i];
-    var match = !pairActive || (((!pairA || e.n[pairA]) && (!pairB || e.n[pairB])));
-    if (!pairActive || match){
-      colAttr.array[i * 3]     = pairActive ? 1.0 : baseColor[i * 3];
-      colAttr.array[i * 3 + 1] = pairActive ? 0.78 : baseColor[i * 3 + 1];
-      colAttr.array[i * 3 + 2] = pairActive ? 0.30 : baseColor[i * 3 + 2];
-      alAttr.array[i] = pairActive ? 1.0 : 0.42 + 0.45 * (META[i].c / 10);
-      szAttr.array[i] = baseSize[i] * (pairActive ? 1.35 : 1.0);
-      if (pairActive) matchCount++;
-    } else {
+  var g = points.geometry;
+  var colAttr = g.getAttribute('aColor'), alAttr = g.getAttribute('aAlpha'), szAttr = g.getAttribute('aSize');
+  var n = 0;
+  DATA.forEach(function(e, i){
+    var both = (!pairA || e.n[pairA]) && (!pairB || e.n[pairB]);
+    var any = (!pairA || e.n[pairA]) || (!pairB || e.n[pairB]);
+    if (pairActive && both) n++;
+    if (!pairActive || both){
       colAttr.array[i * 3] = baseColor[i * 3]; colAttr.array[i * 3 + 1] = baseColor[i * 3 + 1]; colAttr.array[i * 3 + 2] = baseColor[i * 3 + 2];
-      alAttr.array[i] = 0.07;
-      szAttr.array[i] = baseSize[i] * 0.8;
+      alAttr.array[i] = 0.42 + 0.45 * (META[i].c / 10);
+      szAttr.array[i] = baseSize[i];
+    } else if (any){
+      colAttr.array[i * 3] = baseColor[i * 3] * 0.45; colAttr.array[i * 3 + 1] = baseColor[i * 3 + 1] * 0.45; colAttr.array[i * 3 + 2] = baseColor[i * 3 + 2] * 0.45;
+      alAttr.array[i] = 0.16; szAttr.array[i] = baseSize[i] * 0.6;
+    } else {
+      colAttr.array[i * 3] = baseColor[i * 3] * 0.2; colAttr.array[i * 3 + 1] = baseColor[i * 3 + 1] * 0.2; colAttr.array[i * 3 + 2] = baseColor[i * 3 + 2] * 0.2;
+      alAttr.array[i] = 0.05; szAttr.array[i] = baseSize[i] * 0.4;
     }
-  }
-  colAttr.needsUpdate = true; alAttr.needsUpdate = true; szAttr.needsUpdate = true;
-  $('.vm-paircount').textContent = pairActive
-    ? matchCount.toLocaleString() + ' ' + (window.VOCAB_UI.wordsUnit[curLang()] || 'words') : '';
-}
-function fillPairSel(sel, val){
-  var html = '<option value="">' + T('pairAll') + '</option>';
-  LANGS.forEach(function(L){
-    html += '<option value="' + L + '"' + (L === val ? ' selected' : '') + '>' + window.VOCAB_LANG_NAMES[L] + '</option>';
   });
-  sel.innerHTML = html;
+  colAttr.needsUpdate = true; alAttr.needsUpdate = true; szAttr.needsUpdate = true;
+  var cnt = root.querySelector('.vm-paircount');
+  if (cnt) cnt.textContent = pairActive ? (n.toLocaleString() + ' ' + (window.VOCAB_UI.wordsUnit[curLang()] || 'words')) : '';
 }
 function onPairChange(){
-  var a = root.querySelector('#vmPairA').value, b = root.querySelector('#vmPairB').value;
-  pairA = a || null; pairB = b || null;
-  pairActive = !!(pairA || pairB);
+  var a = root.querySelector('#vmPairA').value || null;
+  var b = root.querySelector('#vmPairB').value || null;
+  pairA = a; pairB = b; pairActive = !!(a || b);
   applyPair();
 }
+function fillPairSelects(){
+  var lang = curLang();
+  [['#vmPairA', pairA], ['#vmPairB', pairB]].forEach(function(pair){
+    var sel = root.querySelector(pair[0]);
+    sel.innerHTML = '';
+    var o0 = document.createElement('option'); o0.value = ''; o0.textContent = T('pairAll');
+    sel.appendChild(o0);
+    LANGS.forEach(function(L){
+      var o = document.createElement('option');
+      o.value = L; o.textContent = window.VOCAB_LANG_NAMES[L] + (L === lang ? ' ✓' : '');
+      sel.appendChild(o);
+    });
+    sel.value = pair[1] || '';
+  });
+}
+root.querySelector('#vmPairA').addEventListener('change', onPairChange);
+root.querySelector('#vmPairB').addEventListener('change', onPairChange);
 
-/* ---------------- HUD text + controls ---------------- */
+/* ---------------- texts / view mode ---------------- */
+function redrawLabels(){
+  labelSprites.forEach(function(L){
+    var cv = L.sprite.material.map.image;
+    var cx2 = cv.getContext('2d');
+    var t = null;
+    layout.genres.forEach(function(g){ if (g.k === L.key) t = g; });
+    if (!t) return;
+    var g = GN[L.key];
+    cx2.clearRect(0, 0, cv.width, cv.height);
+    cx2.font = '700 44px sans-serif'; cx2.textAlign = 'center'; cx2.textBaseline = 'middle';
+    cx2.shadowColor = 'rgba(0,0,0,0.9)'; cx2.shadowBlur = 10;
+    cx2.fillStyle = '#F2ECDC';
+    cx2.fillText((g.n[curLang()] || g.n.en || L.key), 256, 44);
+    cx2.font = '400 32px sans-serif'; cx2.fillStyle = 'rgba(242,236,220,0.75)';
+    cx2.fillText(t.n.toLocaleString() + ' ' + (window.VOCAB_UI.wordsUnit[curLang()] || 'words'), 256, 92);
+    L.sprite.material.map.needsUpdate = true;
+  });
+}
 function applyTexts(){
   root.querySelector('[data-vm="over"]').textContent = T('overview');
   root.querySelector('[data-vm="walk"]').textContent = T('walk');
-  root.querySelector('[data-vm="full"]').textContent = T(fsOn() ? 'fullExit' : 'full');
+  root.querySelector('[data-vm="full"]').textContent = fsOn() ? T('fullExit') : T('full');
   root.querySelector('[data-vm="close"]').textContent = T('close');
-  $('.vm-pairlab').textContent = T('pair');
-  $('.vm-hint').textContent = T('hint');
-  $('.vm-basis').textContent = T('basis');
-  $('.vm-loading').textContent = T('loading');
-  fillPairSel(root.querySelector('#vmPairA'), pairA);
-  fillPairSel(root.querySelector('#vmPairB'), pairB);
+  root.querySelector('.vm-pairlab').textContent = T('pair');
+  root.querySelector('.vm-hint').textContent = T('hint');
+  root.querySelector('.vm-walkhint').textContent = T('walkHint');
+  root.querySelector('.vm-dashlab').textContent = T('dash');
+  miniCv.setAttribute('aria-label', T('mapTitle'));
+  var b = root.querySelector('.vm-basis');
+  b.textContent = T('basis');
+  fillPairSelects();
+  applyPair();
+  if (built) redrawLabels();
 }
 function setViewMode(m){
+  if (m === viewMode) return;
   viewMode = m;
   root.querySelector('[data-vm="over"]').classList.toggle('vm-on', m === 'over');
   root.querySelector('[data-vm="walk"]').classList.toggle('vm-on', m === 'walk');
-  deselect();
-  if (m === 'over'){
+  if (m === 'walk'){
+    walk.x = 0; walk.z = R_MAP * 0.9; walk.yaw = 0; walk.pitch = 0;
+    walk.vx = 0; walk.vz = 0; walk.glide = null;
+    root.classList.add('vm-walking');
+    if (pillarLines) pillarLines.visible = true;
+  } else {
+    root.classList.remove('vm-walking');
+    if (pillarLines) pillarLines.visible = false;
+    fullWrap.hidden = true;
+    endJoy();
+    walk.dashBtn = false; walk.keys = {}; walk.shift = false; walk.glide = null;
     tween(over, 'tx', 0, 0.8); tween(over, 'ty', 0, 0.8); tween(over, 'tz', 0, 0.8);
-    tween(over, 'dist', fitDist(), 0.8);
+    tween(over, 'phi', 0.55, 0.8); tween(over, 'dist', fitDist(), 0.8);
   }
 }
 root.querySelector('[data-vm="over"]').addEventListener('click', function(){ setViewMode('over'); });
@@ -846,37 +1381,264 @@ root.querySelector('[data-vm="full"]').addEventListener('click', function(){
 });
 root.querySelector('[data-vm="close"]').addEventListener('click', function(){
   if (window.VOCAB_MAP_LEAVE) window.VOCAB_MAP_LEAVE();
+  else window.VOCAB_MAP.close();
 });
-root.querySelector('#vmPairA').addEventListener('change', onPairChange);
-root.querySelector('#vmPairB').addEventListener('change', onPairChange);
 var langSelEl = document.getElementById('langSel');
 if (langSelEl) langSelEl.addEventListener('change', function(){
   applyTexts();
-  if (selected >= 0) select(selected);
-  /* district label sprites keep the language they were built with; note in RECORD */
+  if (selected >= 0 && viewMode === 'over') select(selected);
 });
+
+/* ---------------- pointer: orbit / look / pinch / tap / stick ---------------- */
+var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+if (coarse) root.classList.add('vm-coarse');
+var ptrs = {}, lookId = null;
+var downX = 0, downY = 0, lastX = 0, lastY = 0, downAt = 0, movedDist = 0, lastTapAt = 0;
+var pinchDist = 0, pinchFocal = null;
+var stickEl = $('.vm-stick'), knobEl = $('.vm-knob'), dashEl = $('.vm-dash');
+var joyId = null, joyCx = 0, joyCy = 0;
+function stagePos(ev){
+  var r = stageEl.getBoundingClientRect();
+  return { x: ev.clientX - r.left, y: ev.clientY - r.top, w: r.width, h: r.height };
+}
+function startJoy(id, x, y, place){
+  joyId = id;
+  walk.glide = null;
+  if (place){ stickEl.style.left = (x - 52) + 'px'; stickEl.style.top = (y - 52) + 'px'; }
+  var r = stickEl.getBoundingClientRect();
+  joyCx = r.left + r.width / 2; joyCy = r.top + r.height / 2;
+  stickEl.classList.add('on');
+  walk.joyOn = true;
+  joyMove(x, y);
+}
+function joyMove(x, y){
+  var dx = x - joyCx, dy = y - joyCy, L = Math.hypot(dx, dy);
+  if (L > 46){ dx *= 46 / L; dy *= 46 / L; }
+  knobEl.style.transform = 'translate(calc(-50% + ' + dx.toFixed(1) + 'px), calc(-50% + ' + dy.toFixed(1) + 'px))';
+  walk.joyX = dx / 46; walk.joyY = dy / 46;
+}
+function endJoy(){
+  if (joyId === null) return;
+  joyId = null;
+  walk.joyOn = false; walk.joyX = 0; walk.joyY = 0;
+  stickEl.classList.remove('on');
+  stickEl.style.left = ''; stickEl.style.top = '';
+  knobEl.style.transform = '';
+}
+stickEl.addEventListener('pointerdown', function(ev){
+  ev.preventDefault();
+  try { stickEl.setPointerCapture(ev.pointerId); } catch (e) {}
+  startJoy(ev.pointerId, ev.clientX, ev.clientY, false);
+});
+stickEl.addEventListener('pointermove', function(ev){
+  if (ev.pointerId === joyId) joyMove(ev.clientX, ev.clientY);
+});
+['pointerup', 'pointercancel'].forEach(function(t){
+  stickEl.addEventListener(t, function(ev){ if (ev.pointerId === joyId) endJoy(); });
+});
+dashEl.addEventListener('pointerdown', function(ev){ ev.preventDefault(); walk.dashBtn = true; });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(function(t){
+  dashEl.addEventListener(t, function(){ walk.dashBtn = false; });
+});
+function bindPointer(){
+  var canvas = renderer.domElement;
+  canvas.style.touchAction = 'none';
+  canvas.addEventListener('pointerdown', function(ev){
+    try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+    if (viewMode === 'walk' && coarse && joyId === null){
+      var r = canvas.getBoundingClientRect();
+      var lx = ev.clientX - r.left, ly = ev.clientY - r.top;
+      if (lx < r.width * 0.55 && ly > r.height * 0.22){
+        startJoy(ev.pointerId, ev.clientX, ev.clientY, true);
+        return;
+      }
+    }
+    ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var ids = Object.keys(ptrs);
+    if (ids.length === 2){
+      var a = ptrs[ids[0]], b = ptrs[ids[1]];
+      pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+      var rp = stageEl.getBoundingClientRect();
+      pinchFocal = { x: (a.x + b.x) / 2 - rp.left, y: (a.y + b.y) / 2 - rp.top, w: rp.width, h: rp.height };
+    }
+    if (lookId === null){
+      lookId = ev.pointerId;
+      downX = lastX = ev.clientX; downY = lastY = ev.clientY;
+      downAt = performance.now(); movedDist = 0;
+    }
+  });
+  canvas.addEventListener('pointermove', function(ev){
+    if (ev.pointerId === joyId){ joyMove(ev.clientX, ev.clientY); return; }
+    if (!ptrs[ev.pointerId]) return;
+    ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var ids = Object.keys(ptrs);
+    if (ids.length === 2){
+      var a = ptrs[ids[0]], b = ptrs[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0){
+        if (viewMode === 'over'){
+          /* focal pinch: keep the world point under the fingers' midpoint
+             fixed on screen while zooming (shared map grammar, 2026-12-23) */
+          var f = pinchDist / d;
+          var before = null;
+          if (pinchFocal){
+            var v = new THREE.Vector3(
+              (pinchFocal.x / pinchFocal.w) * 2 - 1,
+              -((pinchFocal.y / pinchFocal.h) * 2 - 1), 0.5).unproject(camera);
+            var dir = v.sub(camera.position).normalize();
+            var tt = -camera.position.y / dir.y;
+            if (isFinite(tt) && tt > 0) before = camera.position.clone().add(dir.multiplyScalar(tt));
+          }
+          over.dist = clamp(over.dist * f, 40, R_MAP * 6.5);
+          over.vDist = 0;
+          applyCamera();
+          if (before && pinchFocal){
+            var v2 = new THREE.Vector3(
+              (pinchFocal.x / pinchFocal.w) * 2 - 1,
+              -((pinchFocal.y / pinchFocal.h) * 2 - 1), 0.5).unproject(camera);
+            var dir2 = v2.sub(camera.position).normalize();
+            var tt2 = -camera.position.y / dir2.y;
+            if (isFinite(tt2) && tt2 > 0){
+              var after = camera.position.clone().add(dir2.multiplyScalar(tt2));
+              over.tx = clamp(over.tx + before.x - after.x, -R_MAP * 1.2, R_MAP * 1.2);
+              over.tz = clamp(over.tz + before.z - after.z, -R_MAP * 1.2, R_MAP * 1.2);
+            }
+          }
+        } else {
+          var step = (d - pinchDist) * 0.09;
+          walk.glide = null;
+          walk.x += -Math.sin(walk.yaw) * step;
+          walk.z += -Math.cos(walk.yaw) * step;
+          clampWalk();
+        }
+      }
+      pinchDist = d;
+      return;
+    }
+    if (ev.pointerId !== lookId) return;
+    var dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+    lastX = ev.clientX; lastY = ev.clientY;
+    movedDist = Math.max(movedDist, Math.hypot(ev.clientX - downX, ev.clientY - downY));
+    if (movedDist <= 9) return;
+    if (viewMode === 'over'){
+      over.theta -= dx * 0.0052;
+      over.phi = clamp(over.phi - dy * 0.0042, 0.12, 1.45);
+      over.vTheta = -dx * 0.28; over.vPhi = -dy * 0.22;
+    } else {
+      walk.yaw -= dx * 0.0042;
+      walk.pitch = clamp(walk.pitch - dy * 0.0032, -0.62, 0.62);
+    }
+  });
+  function up(ev){
+    if (ev.pointerId === joyId){ endJoy(); return; }
+    delete ptrs[ev.pointerId];
+    if (!Object.keys(ptrs).length) pinchDist = 0;
+    if (ev.pointerId !== lookId) return;
+    lookId = null;
+    if (performance.now() - downAt < 450 && movedDist < 9){
+      var now = performance.now();
+      if (viewMode === 'over' && now - lastTapAt < 320){
+        lastTapAt = 0;
+        tween(over, 'theta', 0.7, 0.65); tween(over, 'phi', 0.55, 0.65);
+        tween(over, 'dist', fitDist(), 0.65);
+        tween(over, 'tx', 0, 0.65); tween(over, 'ty', 0, 0.65); tween(over, 'tz', 0, 0.65);
+        deselect();
+        return;
+      }
+      lastTapAt = now;
+      handleTap(ev);
+    }
+  }
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', function(ev){
+    ev.preventDefault();
+    if (viewMode === 'over'){
+      var f = ev.deltaY > 0 ? 1.13 : 0.885;
+      over.dist = clamp(over.dist * f, 40, R_MAP * 6.5);
+      over.vDist = 0;
+    } else {
+      walk.glide = null;
+      var step = (ev.deltaY > 0 ? -1 : 1) * 7;
+      walk.x += -Math.sin(walk.yaw) * step;
+      walk.z += -Math.cos(walk.yaw) * step;
+      clampWalk();
+    }
+  }, { passive: false });
+}
+window.addEventListener('keydown', function(ev){
+  if (!isOpen || viewMode !== 'walk') return;
+  var k = ev.key.toLowerCase();
+  if (k === 'shift') walk.shift = true;
+  walk.keys[k] = true;
+  if (k.indexOf('arrow') === 0 || k === ' ') ev.preventDefault();
+});
+window.addEventListener('keyup', function(ev){
+  var k = ev.key.toLowerCase();
+  if (k === 'shift') walk.shift = false;
+  walk.keys[k] = false;
+});
+
+/* ---------------- render loop ---------------- */
+var lastT = 0;
+function animate(ts){
+  rafId = requestAnimationFrame(animate);
+  var dt = Math.min(0.05, lastT ? (ts - lastT) / 1000 : 0.016); lastT = ts;
+  stepTweens(dt);
+  var decay = Math.exp(-3.2 * dt);
+  if (viewMode === 'over' && !Object.keys(ptrs).length){
+    over.theta += over.vTheta * dt;
+    over.phi = clamp(over.phi + over.vPhi * dt, 0.12, 1.45);
+    over.dist = clamp(over.dist + over.vDist * dt * 60, 40, R_MAP * 6.5);
+    over.vTheta *= decay; over.vPhi *= decay; over.vDist *= decay;
+  }
+  if (viewMode === 'walk'){
+    stepWalk(dt);
+    drawMap(miniCv, false);
+  }
+  if (glowSprite && glowSprite.visible){
+    var s = 26 + Math.sin(ts * 0.005) * 5;
+    glowSprite.scale.set(s, s, 1);
+  }
+  applyCamera();
+  renderer.render(scene, camera);
+}
 
 /* ---------------- open / close ---------------- */
 var isOpen = false;
 function openMap(){
   isOpen = true;
   if (!built){
-    buildScene();
-    bindPointer();
+    root.querySelector('.vm-loading').style.display = 'flex';
+    setTimeout(function(){
+      try {
+        loadLayout();
+        computePositions();
+        buildScene();
+        bindPointer();
+      } catch (err){
+        root.querySelector('.vm-loading').textContent = String((err && err.message) || err);
+        throw err;
+      }
+      root.querySelector('.vm-loading').style.display = 'none';
+      applyTexts();
+      resize();
+      applyCamera();
+      if (!rafId){ lastT = 0; rafId = requestAnimationFrame(animate); }
+    }, 30);
+    return;
   }
-  /* pair filter starts unset ("All"); it applies as soon as the user picks a pair */
   applyTexts();
-  applyPair();
-  $('.vm-loading').style.display = 'none';
   resize();
   applyCamera();
-  if (!rafId) { lastT = 0; rafId = requestAnimationFrame(animate); }
+  if (!rafId){ lastT = 0; rafId = requestAnimationFrame(animate); }
 }
 function closeMap(){
   isOpen = false;
   if (rafId){ cancelAnimationFrame(rafId); rafId = null; }
   exitFs();
   deselect();
+  endJoy();
 }
 window.VOCAB_MAP = { open: openMap, close: closeMap };
 window.VOCAB_MAP_READY = true;
@@ -885,15 +1647,50 @@ window.VOCAB_MAP_READY = true;
 window.VOCAB_MAP_DEBUG = {
   positions: POS,
   meta: META,
-  districts: districts.map(function(d){ return { k: d.k, cx: d.cx, cz: d.cz, r: d.r, n: d.n }; }),
+  territories: function(){
+    return layout.genres.map(function(t){
+      return { k: t.k, n: t.n, area: t.area, areaT: t.areaT, poly: t.poly,
+        cent: t.cent, seed: { x: t.seed.x, z: t.seed.z }, adj: t.adj || [] };
+    });
+  },
+  adjacencyScore: function(){
+    /* relationship weights recomputed straight from the data (shared
+       ja/en names + same source room), independent of the layout cache */
+    var seen = {}, shared = {};
+    DATA.forEach(function(e){
+      ['ja', 'en'].forEach(function(L){
+        var nm = e.n[L]; if (!nm) return;
+        var key = L + '|' + nm;
+        if (seen[key] && seen[key] !== e.g){
+          var a = seen[key], b = e.g, kk = a < b ? a + '|' + b : b + '|' + a;
+          shared[kk] = (shared[kk] || 0) + 1;
+        } else seen[key] = e.g;
+      });
+    });
+    var roomOf = {};
+    layout.genres.forEach(function(t){
+      DATA.forEach(function(e){ if (e.g === t.k && !roomOf[t.k]) roomOf[t.k] = e.r; });
+    });
+    var tot = 0, hit = 0;
+    layout.genres.forEach(function(a){
+      layout.genres.forEach(function(b){
+        if (a.k >= b.k) return;
+        var kk = a.k + '|' + b.k;
+        var w = (shared[kk] || 0) + (roomOf[a.k] && roomOf[a.k] === roomOf[b.k] ? 24 : 0);
+        if (w >= 20){ tot++; if ((a.adj || []).indexOf(b.k) >= 0) hit++; }
+      });
+    });
+    return { strongPairs: tot, adjacent: hit };
+  },
   heightInfo: heightInfo,
-  mapR: MAP_R,
+  mapR: R_MAP,
   state: function(){
     return { viewMode: viewMode, selected: selected, pairActive: pairActive,
       fsFallback: fsFallback, fsNative: !!fsNativeEl(), fsOn: fsOn(),
       pairA: pairA, pairB: pairB, built: built, open: isOpen,
       camPos: camera ? [camera.position.x, camera.position.y, camera.position.z] : null,
-      walk: { x: walk.x, z: walk.z, heading: walk.heading } };
+      walk: { x: walk.x, z: walk.z, yaw: walk.yaw, pitch: walk.pitch,
+        gliding: !!walk.glide, joyOn: walk.joyOn } };
   },
   selectVid: function(vid){
     for (var i = 0; i < META.length; i++) if (META[i].vid === vid){ select(i); return true; }
@@ -919,6 +1716,24 @@ window.VOCAB_MAP_DEBUG = {
     var v = new THREE.Vector3(POS[i * 3], POS[i * 3 + 1], POS[i * 3 + 2]).project(camera);
     return { x: (v.x * 0.5 + 0.5) * r.width, y: (-v.y * 0.5 + 0.5) * r.height, behind: v.z > 1 || v.z < -1 };
   },
+  labelRects: function(){
+    if (!camera || !renderer) return [];
+    var r = renderer.domElement.getBoundingClientRect();
+    var right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+    var up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
+    function proj(p){
+      var v = p.clone().project(camera);
+      return { x: (v.x * 0.5 + 0.5) * r.width, y: (-v.y * 0.5 + 0.5) * r.height, behind: v.z > 1 || v.z < -1 };
+    }
+    return labelSprites.map(function(L){
+      var c = L.sprite.position;
+      var cPx = proj(c);
+      var rPx = proj(c.clone().add(right.clone().multiplyScalar(L.w / 2)));
+      var uPx = proj(c.clone().add(up.clone().multiplyScalar(L.h / 2)));
+      var hw = Math.abs(rPx.x - cPx.x), hh = Math.abs(uPx.y - cPx.y);
+      return { key: L.key, x0: cPx.x - hw, x1: cPx.x + hw, y0: cPx.y - hh, y1: cPx.y + hh, behind: cPx.behind };
+    });
+  },
   attrAt: function(i){
     if (!built) return null;
     var g = points.geometry;
@@ -928,6 +1743,19 @@ window.VOCAB_MAP_DEBUG = {
       size: g.getAttribute('aSize').array[i]
     };
   },
-  setView: function(m){ setViewMode(m); }
+  setView: function(m){ setViewMode(m); },
+  setWalk: function(x, z, yaw, pitch){
+    walk.x = x; walk.z = z; walk.yaw = yaw || 0; walk.pitch = pitch || 0;
+    walk.vx = 0; walk.vz = 0; walk.glide = null;
+  },
+  tapWord: function(vid){
+    for (var i = 0; i < META.length; i++) if (META[i].vid === vid){
+      var r = renderer.domElement.getBoundingClientRect();
+      var sp = this.screenPos(i);
+      handleTap({ clientX: r.left + sp.x, clientY: r.top + sp.y });
+      return true;
+    }
+    return false;
+  }
 };
 })();
