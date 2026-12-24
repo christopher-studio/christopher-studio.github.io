@@ -11,14 +11,16 @@
   "use strict";
   var LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
   var UI = {
-    globeTitle: { ja: "地球 — 作品と世界遺産の場所", en: "The Globe — Where the Works & World Heritage Sites Are", ko: "지구 — 작품과 세계유산의 장소", es: "El globo — dónde están las obras y el Patrimonio Mundial", fr: "Le globe — où se trouvent les œuvres et le patrimoine mondial", zh: "地球 — 作品与世界遗产所在地", zht: "地球 — 作品與世界遺產所在地", pt: "O globo — onde estão as obras e o Patrimônio Mundial", de: "Der Globus — wo die Werke & Welterbestätten sind", it: "Il globo — dove sono le opere e i siti del Patrimonio Mondiale" },
-    globeBasis: { ja: "配置の根拠：全ピンを実際の緯度・経度に配置（世界遺産＝UNESCO公式座標、作品の場所＝Wikidataで裏取りした実座標）", en: "Placement: every pin at its real latitude/longitude (World Heritage = official UNESCO coordinates; work places = Wikidata-verified coordinates)", ko: "배치 근거: 모든 핀을 실제 위도·경도에 배치 (세계유산=UNESCO 공식 좌표, 작품 장소=Wikidata로 확인한 실좌표)", es: "Base: cada marcador en su latitud/longitud real (Patrimonio Mundial = coordenadas oficiales UNESCO; lugares = coordenadas verificadas en Wikidata)", fr: "Base : chaque repère à sa latitude/longitude réelle (patrimoine mondial = coordonnées officielles UNESCO ; lieux = coordonnées vérifiées sur Wikidata)", zh: "布局依据：所有标记均按真实经纬度放置（世界遗产＝UNESCO官方坐标，作品地点＝Wikidata核实坐标）", zht: "佈局依據：所有標記均按真實經緯度放置（世界遺產＝UNESCO官方座標，作品地點＝Wikidata核實座標）", pt: "Base: cada marcador em sua latitude/longitude real (Patrimônio Mundial = coordenadas oficiais da UNESCO; lugares = coordenadas verificadas no Wikidata)", de: "Grundlage: jede Nadel an ihrem echten Breiten-/Längengrad (Welterbe = offizielle UNESCO-Koordinaten; Orte = Wikidata-geprüfte Koordinaten)", it: "Base: ogni segnaposto alla sua reale latitudine/longitudine (Patrimonio Mondiale = coordinate ufficiali UNESCO; luoghi = coordinate verificate su Wikidata)" },
+    globeTitle: { ja: "地球 — 作品と世界遺産と無形文化遺産の場所", en: "The Globe — Where the Works, World Heritage & Intangible Heritage Are", ko: "지구 — 작품과 세계유산의 장소", es: "El globo — dónde están las obras y el Patrimonio Mundial", fr: "Le globe — où se trouvent les œuvres et le patrimoine mondial", zh: "地球 — 作品与世界遗产所在地", zht: "地球 — 作品與世界遺產所在地", pt: "O globo — onde estão as obras e o Patrimônio Mundial", de: "Der Globus — wo die Werke & Welterbestätten sind", it: "Il globo — dove sono le opere e i siti del Patrimonio Mondiale" },
+    globeBasis: { ja: "配置の根拠：全ピンを実際の緯度・経度に配置（世界遺産＝UNESCO公式座標、作品の場所＝Wikidataで裏取りした実座標、無形文化遺産＝座標を裏取りできた30要素のみ）", en: "Placement: every pin at its real latitude/longitude (World Heritage = official UNESCO coordinates; work places = Wikidata-verified coordinates; Intangible Heritage = only the 30 elements with a verified point)", ko: "배치 근거: 모든 핀을 실제 위도·경도에 배치 (세계유산=UNESCO 공식 좌표, 작품 장소=Wikidata로 확인한 실좌표)", es: "Base: cada marcador en su latitud/longitud real (Patrimonio Mundial = coordenadas oficiales UNESCO; lugares = coordenadas verificadas en Wikidata)", fr: "Base : chaque repère à sa latitude/longitude réelle (patrimoine mondial = coordonnées officielles UNESCO ; lieux = coordonnées vérifiées sur Wikidata)", zh: "布局依据：所有标记均按真实经纬度放置（世界遗产＝UNESCO官方坐标，作品地点＝Wikidata核实坐标）", zht: "佈局依據：所有標記均按真實經緯度放置（世界遺產＝UNESCO官方座標，作品地點＝Wikidata核實座標）", pt: "Base: cada marcador em sua latitude/longitude real (Patrimônio Mundial = coordenadas oficiais da UNESCO; lugares = coordenadas verificadas no Wikidata)", de: "Grundlage: jede Nadel an ihrem echten Breiten-/Längengrad (Welterbe = offizielle UNESCO-Koordinaten; Orte = Wikidata-geprüfte Koordinaten)", it: "Base: ogni segnaposto alla sua reale latitudine/longitudine (Patrimonio Mondiale = coordinate ufficiali UNESCO; luoghi = coordinate verificate su Wikidata)" },
     globeTip: { ja: "ドラッグで回転 · ピンチでズーム · ピンをタップ", en: "Drag to rotate · pinch to zoom · tap a pin", ko: "드래그로 회전 · 핀치로 확대 · 핀을 탭", es: "Arrastra para girar · pellizca para ampliar · toca un marcador", fr: "Glisser pour pivoter · pincer pour zoomer · toucher un repère", zh: "拖动旋转 · 双指缩放 · 点按标记", zht: "拖動旋轉 · 雙指縮放 · 點按標記", pt: "Arraste para girar · pinçe para ampliar · toque num marcador", de: "Ziehen zum Drehen · Ziehen zum Zoomen · Nadel antippen", it: "Trascina per ruotare · pizzica per zoomare · tocca un segnaposto" },
     fs: { ja: "全画面", en: "Fullscreen", ko: "전체 화면", es: "Pantalla completa", fr: "Plein écran", zh: "全屏", zht: "全螢幕", pt: "Tela cheia", de: "Vollbild", it: "Schermo intero" },
     fsExit: { ja: "全画面を終わる", en: "Exit fullscreen", ko: "전체 화면 종료", es: "Salir de pantalla completa", fr: "Quitter le plein écran", zh: "退出全屏", zht: "退出全螢幕", pt: "Sair da tela cheia", de: "Vollbild beenden", it: "Esci da schermo intero" },
     showAll: { ja: "すべて", en: "All", ko: "전체", es: "Todo", fr: "Tout", zh: "全部", zht: "全部", pt: "Tudo", de: "Alle", it: "Tutto" },
     showHeritage: { ja: "世界遺産", en: "World Heritage", ko: "세계유산", es: "Patrimonio Mundial", fr: "Patrimoine mondial", zh: "世界遗产", zht: "世界遺產", pt: "Patrimônio Mundial", de: "Welterbe", it: "Patrimonio Mondiale" },
     showWorks: { ja: "作品", en: "Works", ko: "작품", es: "Obras", fr: "Œuvres", zh: "作品", zht: "作品", pt: "Obras", de: "Werke", it: "Opere" },
+    showIch: { ja: "無形文化遺産", en: "Intangible Heritage", ko: "무형문화유산", es: "Patrimonio inmaterial", fr: "Patrimoine immatériel", zh: "非物质文化遗产", zht: "非物質文化遺產", pt: "Patrimônio imaterial", de: "Immaterielles Kulturerbe", it: "Patrimonio immateriale" },
+    openColl: { ja: "コレクションでひらく", en: "Open in collection", ko: "컬렉션에서 열기", es: "Abrir en la colección", fr: "Ouvrir dans la collection", zh: "在合集中打开", zht: "在合集中打開", pt: "Abrir na coleção", de: "In der Sammlung öffnen", it: "Apri nella collezione" },
     catC: { ja: "文化遺産", en: "Cultural", ko: "문화유산", es: "Cultural", fr: "Culturel", zh: "文化遗产", zht: "文化遺產", pt: "Cultural", de: "Kulturerbe", it: "Culturale" },
     catN: { ja: "自然遺産", en: "Natural", ko: "자연유산", es: "Natural", fr: "Naturel", zh: "自然遗产", zht: "自然遺產", pt: "Natural", de: "Naturerbe", it: "Naturale" },
     catM: { ja: "複合遺産", en: "Mixed", ko: "복합유산", es: "Mixto", fr: "Mixte", zh: "复合遗产", zht: "複合遺產", pt: "Misto", de: "Gemischtes Erbe", it: "Misto" },
@@ -47,7 +49,7 @@
   var canvas = document.getElementById("globeCanvas");
 
   /* ---------- filters & legend (built once, relabelled on language change) ---------- */
-  var state = { mode: "all", hC: true, hN: true, hM: true, holder: true, depicted: true, created: true, birth: true };
+  var state = { mode: "all", hC: true, hN: true, hM: true, holder: true, depicted: true, created: true, birth: true, ich: true };
   var filterHost = document.getElementById("globeFilters");
   var legendHost = document.getElementById("globeLegend");
   var countHost = document.getElementById("globeCount");
@@ -77,13 +79,14 @@
       var b = chip(p[0], false, function () { state.mode = p[1]; }, "mode");
       b._modeVal = p[1]; rowA.appendChild(b);
     });
-    [["catC", "hC"], ["catN", "hN"], ["catM", "hM"], ["tHolder", "holder"], ["tDepicted", "depicted"], ["tCreated", "created"], ["tBirth", "birth"]].forEach(function (p) {
+    [["catC", "hC"], ["catN", "hN"], ["catM", "hM"], ["tHolder", "holder"], ["tDepicted", "depicted"], ["tCreated", "created"], ["tBirth", "birth"], ["showIch", "ich"]].forEach(function (p) {
       var b = chip(p[0], true, function () { state[p[1]] = !state[p[1]]; }, "tog");
       b._key = p[1]; rowB.appendChild(b);
     });
   })();
   var LEGEND = [
     ["#d9a441", "50%", "catC"], ["#43b581", "50%", "catN"], ["#4f9dd8", "50%", "catM"],
+    ["#e77fb0", "50%", "showIch"],
     ["#a678e0", "50%", "tHolder"],
     ["#e0524d", "polygon(50% 0,100% 100%,0 100%)", "tDepicted"],
     ["#39c2d7", "polygon(50% 0,100% 50%,50% 100%,0 50%)", "tCreated"],
@@ -113,6 +116,7 @@
 
   /* ---------- data ---------- */
   var HERITAGE = window.ART_HERITAGE || [];
+  var ICHPINS = window.ART_GLOBE_ICH || [];
   var WORKPLACES = window.ART_GLOBE_WORKS || {};
   var WORKS = (window.ART_DATA && window.ART_DATA.works) || [];
   var workByKey = {};
@@ -147,6 +151,7 @@
   var vel = { x: 0, y: 0 };
   var anim = null, animMode = null, animFrom = null, animT0 = 0, animLast = 0;
   var workSprites = [];      // {sprite, kind:'work', key, type, lat, lon, place}
+  var ichSprites = [];       // {sprite, kind:'ich', pin, lat, lon}
   var heritageSprites = [];  // current layer: {sprite, kind:'heritage'|'cluster', items:[...]}
   var texCache = {};
   var selected = null;       // sprite record currently shown in the card
@@ -224,6 +229,18 @@
       });
     });
   }
+  var ICHCOLOR = "#e77fb0";
+  function buildIchSprites() {
+    ichSprites.forEach(function (r) { pitchG.remove(r.sprite); });
+    ichSprites = [];
+    if (state.mode !== "all" || !state.ich) return;
+    ICHPINS.forEach(function (p) {
+      var sp = sprite(shapeTex("circle", ICHCOLOR), 0.046);
+      sp.position.copy(latLon(p.lat, p.lon, 1.012));
+      pitchG.add(sp);
+      ichSprites.push({ sprite: sp, kind: "ich", pin: p, lat: p.lat, lon: p.lon });
+    });
+  }
   function heritageEnabled(h) {
     return h.cat === "C" ? state.hC : h.cat === "N" ? state.hN : state.hM;
   }
@@ -281,11 +298,12 @@
   function updateCount() {
     var h = state.mode === "works" ? 0 : HERITAGE.filter(heritageEnabled).length;
     var w = visibleWorkCount();
+    var i2 = (state.mode === "all" && state.ich) ? ICHPINS.length : 0;
     var L = lang();
     var s;
-    if (L === "ja") s = "ピン " + (h + w) + " 件（世界遺産 " + h + "・作品の場所 " + w + "）";
-    else if (L === "en") s = (h + w) + " pins (World Heritage " + h + " · work places " + w + ")";
-    else s = (h + w) + " · " + h + " · " + w;
+    if (L === "ja") s = "ピン " + (h + w + i2) + " 件（世界遺産 " + h + "・作品の場所 " + w + "・無形文化遺産 " + i2 + "）";
+    else if (L === "en") s = (h + w + i2) + " pins (World Heritage " + h + " · work places " + w + " · Intangible Heritage " + i2 + ")";
+    else s = (h + w + i2) + " · " + h + " · " + w + " · " + i2;
     countHost.textContent = s;
   }
   function applyFilters() {
@@ -293,6 +311,7 @@
     workSprites.forEach(function (r) { pitchG.remove(r.sprite); });
     workSprites = [];
     if (state.mode !== "heritage") buildWorkSprites();
+    buildIchSprites();
     buildHeritageLayer();
     closeCard();
     draw();
@@ -344,6 +363,27 @@
       gcOpen.textContent = tx(open ? "descLess" : "descMore");
     };
     gcOpen.style.display = h.desc ? "" : "none";
+    card.hidden = false;
+  }
+  function showIchCard(rec) {
+    var p = rec.pin;
+    selected = rec;
+    gcImg.onerror = function () { gcImg.style.display = "none"; };
+    gcImg.src = p.img || ""; gcImg.alt = "";
+    gcImg.style.display = p.img ? "" : "none";
+    gcType.textContent = tx("showIch") + " · " + (lang() === "ja" ? p.listJa : p.listEn);
+    gcType.style.color = ICHCOLOR;
+    gcTitle.textContent = txd(p.name);
+    var country = lang() === "ja" ? p.countryJa : p.countryEn;
+    gcMeta.textContent = country + (p.year ? " · " + tx("inscribed") + " " + p.year : "");
+    gcDesc.textContent = txd(p.desc);
+    gcDesc.hidden = !txd(p.desc);
+    gcOpen.textContent = tx("openColl");
+    gcOpen.style.display = window.ART_openCollItem ? "" : "none";
+    gcOpen.onclick = function () {
+      exitFs();
+      if (window.ART_openCollItem) window.ART_openCollItem("ich", p.key);
+    };
     card.hidden = false;
   }
 
@@ -454,6 +494,7 @@
       scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xbdcbe8, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.75 })));
 
       buildWorkSprites();
+      buildIchSprites();
       buildHeritageLayer();
       booted = true;
       resize();
@@ -521,6 +562,7 @@
       if (d < bd) { bd = d; best = rec; }
     }
     workSprites.forEach(consider);
+    ichSprites.forEach(consider);
     heritageSprites.forEach(consider);
     return best;
   }
@@ -542,6 +584,7 @@
       if (selected && rec.sprite === selected.sprite) {
         // second tap on the same pin
         if (rec.kind === "work") { exitFs(); if (window.ART_openDetail) window.ART_openDetail(rec.key, false); }
+        else if (rec.kind === "ich") { exitFs(); if (window.ART_openCollItem) window.ART_openCollItem("ich", rec.pin.key); }
         else if (rec.kind === "heritage") showHeritageCard(rec);
         return;
       }
@@ -553,7 +596,7 @@
         closeCard();
         return;
       }
-      if (rec.kind === "work") showWorkCard(rec); else showHeritageCard(rec);
+      if (rec.kind === "work") showWorkCard(rec); else if (rec.kind === "ich") showIchCard(rec); else showHeritageCard(rec);
     } else if (Math.hypot(vel.x, vel.y) > 0.0006) {
       startAnim("inertia");
     }
@@ -573,7 +616,7 @@
   if (langSel) langSel.addEventListener("change", function () {
     applyTexts();
     if (selected) {
-      if (selected.kind === "work") showWorkCard(selected); else if (selected.kind === "heritage") showHeritageCard(selected);
+      if (selected.kind === "work") showWorkCard(selected); else if (selected.kind === "ich") showIchCard(selected); else if (selected.kind === "heritage") showHeritageCard(selected);
     }
     updateCount();
   });

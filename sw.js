@@ -123,6 +123,17 @@
    above: a bump would delete the owner's already-saved files
    on activate.
 
+   ART additions (2026-12-24): the ART room gains three
+   collections — UNESCO Intangible Cultural Heritage (903
+   elements), 83 museums and the 14 Seven Wonders — plus the
+   ICH globe pins (30 coordinate-verified elements). The CORE
+   list gains the six module/data files (collections.css /
+   collections.js / ich-data.js / museums-data.js /
+   wonders-data.js / globe-ich-data.js). The 1,000 collection
+   images under /art/img-ich/, /art/img-mus/ and /art/img-won/
+   join the FULL list when those images are published. VERSION
+   stays "v6" for the same reason as above.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
@@ -432,14 +443,20 @@ var PRECACHE_URLS = [
  "/art/GLTFLoader.js",
  "/art/app.js",
  "/art/art-dual.js",
+ "/art/collections.css",
+ "/art/collections.js",
  "/art/data.js",
  "/art/globe-data.js",
  "/art/globe.js",
+ "/art/globe-ich-data.js",
  "/art/heritage-data.js",
+ "/art/ich-data.js",
  "/art/models3d.js",
  "/art/museum.js",
+ "/art/museums-data.js",
  "/art/study.js",
  "/art/three.min.js",
+ "/art/wonders-data.js",
  "/brain/",
  "/brain/apple-touch-icon-b.png",
  "/brain/apple-touch-icon-c.png",

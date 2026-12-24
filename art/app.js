@@ -31,6 +31,8 @@ zoomOpen: { ja: "拡大で見る", en: "View enlarged", ko: "확대해서 보기
 zoomHint: { ja: "スクロール／ピンチで拡大 · ドラッグで移動 · ダブルタップで元に戻す", en: "Scroll or pinch to zoom · drag to pan · double-tap to reset", ko: "스크롤/핀치로 확대 · 드래그로 이동 · 더블탭으로 초기화", es: "Rueda o pellizca para ampliar · arrastra para mover · doble toque para restablecer", fr: "Molette ou pincement pour zoomer · glisser pour déplacer · double toucher pour réinitialiser", zh: "滚动/双指缩放 · 拖动平移 · 双击复位", zht: "滾動/雙指縮放 · 拖動平移 · 雙擊復位", pt: "Role ou pinçe para ampliar · arraste para mover · toque duplo para repor", de: "Scrollen oder ziehen zum Zoomen · ziehen zum Verschieben · Doppeltippen setzt zurück", it: "Scorri o pizzica per zoomare · trascina per spostare · doppio tocco per reimpostare" },
 museumGo: { ja: "美術館へ行く", en: "Go to the Art Museum", ko: "미술관으로 가기", es: "Ir al Museo de Arte", fr: "Aller au musée d'art", zh: "前往美术馆", zht: "前往美術館", pt: "Ir ao Museu de Arte", de: "Ins Kunstmuseum gehen", it: "Vai al Museo d'Arte" },
 museumLine: { ja: "全115点が並ぶ回廊を歩く。時代を進むと、左にヨーロッパ、右にアジアの作品が現れる。", en: "Walk a corridor lined with all 115 works — Europe on your left, Asia on your right, era by era.", ko: "전 115점이 늘어선 회랑을 걷는다. 시대를 나아가면 왼쪽에 유럽, 오른쪽에 아시아 작품이 나타난다.", es: "Recorre un pasillo con las 115 obras: Europa a la izquierda, Asia a la derecha, época tras época.", fr: "Parcourez un couloir bordé des 115 œuvres : l'Europe à gauche, l'Asie à droite, époque après époque.", zh: "沿着陈列全部115件作品的回廊前行——左侧是欧洲，右侧是亚洲，一个时代接一个时代。", zht: "沿著陳列全部115件作品的回廊前行——左側是歐洲，右側是亞洲，一個時代接一個時代。", pt: "Percorra um corredor com as 115 obras: Europa à esquerda, Ásia à direita, época após época.", de: "Gehen Sie einen Gang mit allen 115 Werken entlang — Europa links, Asien rechts, Epoche für Epoche.", it: "Percorri un corridoio con tutte le 115 opere: Europa a sinistra, Asia a destra, epoca dopo epoca." },
+museumCard: { ja: "所蔵館", en: "Holding museum", ko: "소장 박물관", es: "Museo que la conserva", fr: "Musée de conservation", zh: "收藏博物馆", zht: "收藏博物館", pt: "Museu que a conserva", de: "Aufbewahrendes Museum", it: "Museo che la conserva" },
+museumCardBtn: { ja: "美術館カードで見る", en: "View the museum card", ko: "박물관 카드로 보기", es: "Ver la ficha del museo", fr: "Voir la fiche du musée", zh: "查看博物馆卡片", zht: "查看博物館卡片", pt: "Ver o cartão do museu", de: "Museumskarte ansehen", it: "Vedi la scheda del museo" },
 lensTitle: { ja: "あらゆる視点", en: "Every Angle", ko: "모든 시점", es: "Todos los ángulos", fr: "Tous les angles", zh: "多重视角", zht: "多重視角", pt: "Todos os ângulos", de: "Alle Blickwinkel", it: "Ogni angolazione" },
 lensNote: { ja: "この作品を、それぞれの学問の目で読む。", en: "This work, read through the eyes of each discipline.", ko: "이 작품을 각 학문의 눈으로 읽는다.", es: "Esta obra, leída con los ojos de cada disciplina.", fr: "Cette œuvre, lue avec les yeux de chaque discipline.", zh: "用每门学问的眼睛来读这件作品。", zht: "用每門學問的眼睛來讀這件作品。", pt: "Esta obra, lida com os olhos de cada disciplina.", de: "Dieses Werk, mit den Augen jeder Disziplin gelesen.", it: "Quest'opera, letta con gli occhi di ogni disciplina." },
 related: { ja: "関連する作品", en: "Related works", ko: "관련 작품", es: "Obras relacionadas", fr: "Œuvres liées", zh: "相关作品", zht: "相關作品", pt: "Obras relacionadas", de: "Verwandte Werke", it: "Opere correlate" },
@@ -211,6 +213,13 @@ function openDetail(key, pushOnly) {
     + fact("fHolder", esc(wt(w, "holder")))
     + fact("fMovement", esc(wt(w, "movement")))
     + "</dl>";
+  var musCard = window.ART_MUS_BY_WORK && window.ART_MUS_BY_WORK[w.key];
+  if (musCard) {
+    html += '<section class="lens-sec"><h3>' + ui("museumCard") + '</h3><div class="lens"><h4>' +
+      esc(t(musCard.name)) + "</h4><p>" + esc(t(musCard.city) + " · " + t(musCard.country)) +
+      '</p><p><button type="button" class="mus-card-btn" data-mus="' + musCard.key + '">' +
+      ui("museumCardBtn") + "</button></p></div></section>";
+  }
   var keys = LENS_ORDER.filter(function (k) { return w.lenses && w.lenses[k]; });
   if (keys.length) {
     html += '<section class="lens-sec"><h3>' + ui("lensTitle") + '</h3><p class="lens-note">' + ui("lensNote") + "</p>";
@@ -237,6 +246,10 @@ function openDetail(key, pushOnly) {
   document.body.style.overflow = "hidden";
   document.getElementById("dImg").addEventListener("click", function () { openZoom(w); });
   document.getElementById("dZoomBtn").onclick = function () { openZoom(w); };
+  var mb = d.querySelector(".mus-card-btn");
+  if (mb) mb.addEventListener("click", function () {
+    if (window.ART_openCollItem) window.ART_openCollItem("mus", mb.getAttribute("data-mus"), w.key);
+  });
   d.querySelectorAll(".rel").forEach(function (el) {
     el.addEventListener("click", function () { openDetail(el.getAttribute("data-key"), true); document.getElementById("detail").scrollTop = 0; });
   });

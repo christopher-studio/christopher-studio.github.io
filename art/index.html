@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ART — 世界のアート図鑑 | STUDIO</title>
 <meta name="description" content="世界の名作アートを、あらゆる学問の視点で見る図鑑。">
+<link rel="stylesheet" href="collections.css">
 <style>
 :root{
   --wall:#221e1a; --wall2:#2b2620; --panel:#f4eddc; --panel2:#ece2cb;
@@ -206,6 +207,25 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
 
   <div class="art-study-tabs" role="tablist"><button id="artTabMain" class="on" type="button"></button><button id="artTabStudy" type="button"></button></div>
 
+  <div class="art-coll-tabs" role="tablist" aria-label="Collections">
+    <button id="collTabWorks" class="on" type="button"></button>
+    <button id="collTabIch" type="button"></button>
+    <button id="collTabMus" type="button"></button>
+    <button id="collTabWon" type="button"></button>
+  </div>
+
+  <section id="collView" hidden>
+    <div class="controls coll-controls">
+      <div class="search-row">
+        <input id="collSearch" type="search" autocomplete="off">
+      </div>
+      <div class="chip-group"><div class="chips" id="collChips"></div></div>
+      <p class="count-line" id="collCount"></p>
+    </div>
+    <section class="wall" id="collWall" aria-label="Collection"></section>
+    <button id="collMore" class="coll-more" type="button" hidden></button>
+  </section>
+
   <div class="controls">
     <div class="search-row">
       <input id="searchBox" type="search" data-i18n-ph="searchPh" autocomplete="off">
@@ -363,7 +383,12 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
 <script src="entrance-depth.js"></script>
 <script src="heritage-data.js"></script>
 <script src="globe-data.js"></script>
+<script src="ich-data.js"></script>
+<script src="museums-data.js"></script>
+<script src="wonders-data.js"></script>
+<script src="globe-ich-data.js"></script>
 <script src="globe.js"></script>
+<script src="collections.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
   try { navigator.serviceWorker.register("../sw.js"); } catch (e) {}

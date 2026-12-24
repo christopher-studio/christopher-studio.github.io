@@ -1,0 +1,24 @@
+/* ART — collections (ICH / Museums / Wonders) styles, integrated 2026-12-24.
+   Follows the ART room grammar: gilt pill tabs like .art-study-tabs,
+   the shared .wall/.tile poster wall, .controls chips, detail classes. */
+.art-coll-tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.art-coll-tabs button{font:inherit;font-weight:700;font-size:14px;letter-spacing:.05em;
+  padding:9px 18px;border-radius:999px;border:1.5px solid var(--gilt);
+  background:transparent;color:var(--cream);cursor:pointer}
+.art-coll-tabs button.on{background:var(--gilt);border-color:var(--gilt);color:#171410}
+.art-coll-tabs button .n{font-weight:400;font-size:12px;opacity:.75;margin-left:6px}
+.coll-hide{display:none !important}
+.coll-more{display:block;margin:18px auto 6px;background:var(--ink);color:var(--cream);
+  border:1px solid var(--gilt);border-radius:999px;padding:11px 30px;font-size:14px;
+  cursor:pointer;font-family:var(--sans)}
+.mus-card-btn{margin-top:10px;background:var(--gilt);border:1px solid var(--gilt);
+  color:#171410;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:700;
+  cursor:pointer;font-family:var(--sans)}
+.coll-tags{margin:12px 2px 0}
+.coll-tags .tag{display:inline-block;background:var(--wall2);border:1px solid var(--line);
+  border-radius:6px;padding:3px 9px;font-size:12px;margin:2px 5px 2px 0;color:var(--cream)}
+.coll-act{margin:16px 2px 0;display:flex;gap:8px;flex-wrap:wrap}
+.coll-act button,.coll-act a{background:transparent;border:1px solid var(--gilt);
+  color:var(--cream);border-radius:999px;padding:8px 18px;font-size:13.5px;cursor:pointer;
+  text-decoration:none;font-family:var(--sans)}
+.d-sum-en{font-size:14.5px;line-height:1.8;margin:10px 2px 0;color:var(--cream-dim)}
