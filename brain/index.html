@@ -500,7 +500,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       #brainView .subbar .back-btn { background: #131c30; color: #cdd8ee; border-color: #26355a; }
 
-      .bv-root { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; background: radial-gradient(120% 90% at 50% 0%, #0a1122 0%, #05070d 62%); color: #e8ecf4; }
+      .bv-root { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: radial-gradient(120% 90% at 50% 0%, #0a1122 0%, #05070d 62%); color: #e8ecf4; }
 
       /* Header rows never give up height to the main area: the shelf
          list's huge content height otherwise flex-shrinks them (the
@@ -627,6 +627,21 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       .bv-boot-phase { margin-top: 7px; font-size: 12px; font-weight: 700; color: #9fb0cc; min-height: 18px; }
 
       .bv-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 14px 30px; }
+
+      /* 2026-12-24 scroll fix (owner's real-device report: in the
+         shelf list the rows below the search box were unreachable —
+         the feature stack above .bv-main never scrolls away, so the
+         list was trapped in the short leftover strip and swipes
+         starting anywhere else on the page did nothing). In list
+         mode the whole column is now ONE page on the .bv-root
+         scroller: head, feature blocks and the list flow at natural
+         height, and a swipe anywhere walks to the last row. The
+         sticky search / section heads now stick against the root
+         scroller instead of the old inner list scroller. Canvas
+         modes are untouched (their content fits the root exactly,
+         so no scrollbar appears there). */
+      .bv-root.bv-listmode .bv-main { flex: 0 0 auto; height: auto; }
+      .bv-root.bv-listmode .bv-list { flex: 0 0 auto; overflow: visible; }
 
       .bv-search { display: flex; align-items: center; gap: 10px; padding: 8px 2px 8px; position: sticky; top: 0; z-index: 3; background: #070c17; }
 
@@ -3916,7 +3931,7 @@ function geoClassify(title, body, genreCode, idx) {
        leave the stack untouched. */
     var wasOpen = elPanel && elPanel.classList.contains("open");
     if (nav === "conn" && wasOpen && selected >= 0 && selected !== i) readerHist.push(selected);
-    else if (!wasOpen) { readerHist = []; panelMin = true; if (mode === "list" && elList) savedListScroll = elList.scrollTop; }
+    else if (!wasOpen) { readerHist = []; panelMin = true; if (mode === "list" && elList) savedListScroll = Math.max(elList.scrollTop, root.scrollTop); }
     selected = i;
     bvSetHash(i);
     countOpen(i);
@@ -4061,7 +4076,7 @@ function geoClassify(title, body, genreCode, idx) {
     closeFull();
     if (elPanel) elPanel.classList.remove("open");
     syncPanelChrome();
-    if (savedListScroll !== null && elList) { elList.scrollTop = savedListScroll; savedListScroll = null; }
+    if (savedListScroll !== null && elList) { elList.scrollTop = savedListScroll; if (root) root.scrollTop = savedListScroll; savedListScroll = null; }
     if (helixTimer) { cancelAnimationFrame(helixTimer); helixTimer = 0; }
   }
   function drawHelix(t) {
@@ -4255,7 +4270,7 @@ function geoClassify(title, body, genreCode, idx) {
      remain as thin shims for legacy callers and probes. */
   function setView(v) {
     if (!dataReady) return;
-    if (v === viewOf()) { if (v === "list") buildList(); return; }
+    if (v === viewOf()) { root.classList.toggle("bv-listmode", v === "list"); if (v === "list") buildList(); return; }
     stopGlide();
     var prevMode = mode;
     var snap = prevMode !== "list" ? snapshotPos() : null;
@@ -4268,6 +4283,7 @@ function geoClassify(title, body, genreCode, idx) {
     elLabels.style.display = mode === "brain" ? "" : "none";
     elGLabels.style.display = "none"; /* BN-177: per-node titles abolished */
     elList.hidden = mode !== "list";
+    root.classList.toggle("bv-listmode", mode === "list");
     elStage.style.display = mode === "list" ? "none" : "";
     syncModeControls(mode);
     if (v !== "rings" && v !== "globe" && v !== "stars") hideRingLabels();
