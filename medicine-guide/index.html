@@ -1445,6 +1445,7 @@
       suppJpLbl:{"ja":"日本での扱い","en":"In Japan","ko":"일본에서","es":"En Japón","fr":"Au Japon","zh":"在日本","zht":"在日本","pt":"No Japão","de":"In Japan","it":"In Giappone"},
       suppCaLbl:{"ja":"カナダでの扱い","en":"In Canada","ko":"캐나다에서","es":"En Canadá","fr":"Au Canada","zh":"在加拿大","zht":"在加拿大","pt":"No Canadá","de":"In Kanada","it":"In Canada"},
       suppSrcLbl:{"ja":"出典","en":"Sources","ko":"출처","es":"Fuentes","fr":"Sources","zh":"来源","zht":"資料來源","pt":"Fontes","de":"Quellen","it":"Fonti"},
+      suppHistLbl:{"ja":"薬学・医療史の視点","en":"Pharmacy & medical-history view","ko":"약학·의학사의 시각","es":"Perspectiva de farmacia e historia de la medicina","fr":"Regard de pharmacie et d'histoire de la médecine","zh":"药学与医学史视角","zht":"藥學與醫學史視角","pt":"Perspetiva de farmácia e história da medicina","de":"Pharmazie- und medizingeschichtliche Sicht","it":"Prospettiva di farmacia e storia della medicina"},
       suppProdLbl:{"ja":"製品例","en":"Product examples","ko":"제품 예시","es":"Ejemplos de productos","fr":"Exemples de produits","zh":"产品示例","zht":"產品範例","pt":"Exemplos de produtos","de":"Produktbeispiele","it":"Esempi di prodotti"},
       suppAll:{"ja":"すべて","en":"All","ko":"전체","es":"Todo","fr":"Tout","zh":"全部","zht":"全部","pt":"Todos","de":"Alle","it":"Tutto"},
       suppSearchPh:{"ja":"サプリ名で検索（例：GABA、ビタミンB）","en":"Search supplements (e.g. GABA, vitamin B)","ko":"영양제 검색 (예: GABA, 비타민 B)","es":"Buscar suplementos (p. ej., GABA, vitamina B)","fr":"Rechercher des compléments alimentaires (par exemple : GABA, vitamine B)","zh":"搜索营养补充剂（例如：GABA、维生素B）","zht":"搜尋營養補充品（例如：GABA、維生素 B）","pt":"Pesquisar suplementos (por exemplo, GABA, vitamina B)","de":"Nahrungsergänzungsmittel suchen (z. B. GABA, Vitamin B)","it":"Cerca integratori (ad es. GABA, vitamina B)"},
@@ -1459,6 +1460,7 @@
       suppCat_beauty:{"ja":"美容・香り","en":"Beauty & scent","ko":"뷰티 & 향기","es":"Belleza y fragancias","fr":"Beauté et parfums","zh":"美与香气","zht":"美與香氣","pt":"Beleza e fragrâncias","de":"Schönheit & Duft","it":"Bellezza e profumi"},
       suppCat_herb:{"ja":"ハーブ","en":"Herbs","ko":"허브","es":"Hierbas","fr":"Herbes aromatiques","zh":"草药","zht":"香草","pt":"Ervas","de":"Kräuter","it":"Erbe aromatiche"},
       suppCat_other:{"ja":"その他","en":"Other","ko":"기타","es":"Otros","fr":"Autres","zh":"其他","zht":"其他","pt":"Outros","de":"Sonstiges","it":"Altro"},
+      suppCat_trad:{"ja":"伝統医療","en":"Traditional medicine","ko":"전통 의료","es":"Medicina tradicional","fr":"Médecine traditionnelle","zh":"传统医疗","zht":"傳統醫療","pt":"Medicina tradicional","de":"Traditionelle Medizin","it":"Medicina tradizionale"},
       countryChanged:{ja:"国を{COUNTRY}に変えました。買える区分・商品・相談先が{COUNTRY}の内容になっています。", en:"Country changed to {COUNTRY}. Availability, products and where to get help now reflect {COUNTRY}.", ko:"국가를 {COUNTRY}(으)로 바꿨습니다. 구매 구분·제품·상담처가 {COUNTRY} 기준으로 표시됩니다.", es:"País cambiado a {COUNTRY}. La disponibilidad, los productos y dónde obtener ayuda ahora reflejan {COUNTRY}.", fr:"Pays changé pour {COUNTRY}. La disponibilité, les produits et où obtenir de l'aide reflètent désormais {COUNTRY}.", zh:"已将国家更改为{COUNTRY}。购买区分、商品和咨询渠道现在显示的是{COUNTRY}的内容。", zht:"已將國家更改為{COUNTRY}。購買區分、商品和諮詢管道現在顯示的是{COUNTRY}的內容。", pt:"País alterado para {COUNTRY}. Disponibilidade, produtos e onde obter ajuda agora refletem {COUNTRY}.", de:"Land auf {COUNTRY} geändert. Verfügbarkeit, Produkte und Hilfestellen spiegeln jetzt {COUNTRY} wider.", it:"Paese cambiato in {COUNTRY}. Disponibilità, prodotti e dove ottenere aiuto ora riflettono {COUNTRY}."},
       formulaLbl:{ja:"分子式", en:"Molecular formula", ko:"분자식", es:"Fórmula molecular", fr:"Formule moléculaire", zh:"分子式", zht:"分子式", pt:"Fórmula molecular", de:"Summenformel", it:"Formula molecolare"},
       chemNoteLbl:{ja:"構造の読み解き", en:"Reading the structure", ko:"구조 읽는 법", es:"Cómo leer la estructura", fr:"Lire la structure", zh:"结构解读", zht:"結構解讀", pt:"Lendo a estrutura", de:"Die Struktur lesen", it:"Leggere la struttura"},
@@ -3884,7 +3886,7 @@ return out;
     var SUPP47 = window.__SUPP__ || [];
     var SUPPIMG47 = window.__SUPPIMG__ || {};
     var suppState = { cat: "all", grade: "all", q: "" };
-    var SUPP_CATS47 = ["vitamin", "mineral", "amino", "lipid", "microbe", "fiber", "joint", "beauty", "herb", "other"];
+    var SUPP_CATS47 = ["vitamin", "mineral", "amino", "lipid", "microbe", "fiber", "joint", "beauty", "herb", "trad", "other"];
     function suppGradeColor(g){ return g === 1 ? "#2e7d32" : (g === 2 ? "#9a6a00" : "#616161"); }
     function suppCard47(s){
       var prods = "";
@@ -3902,6 +3904,7 @@ return out;
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("suppClaimLbl")) + '</span><p>' + esc(L(s.claim)) + '</p></div>'
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("suppWhyLbl")) + '</span><p>' + esc(L(s.why)) + '</p></div>'
         + '<div class="st-sec" style="background:rgba(127,127,127,.08);border-radius:10px;padding:8px 10px"><span class="st-lbl">' + esc(t("suppGrade" + s.grade)) + '</span><p>' + esc(L(s.gradeWhy)) + '</p></div>'
+        + (s.hist ? '<div class="st-sec"><span class="st-lbl">' + esc(t("suppHistLbl")) + '</span><p>' + esc(L(s.hist)) + '</p></div>' : '')
         + suppFlipHtml(s.id)
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("suppDoseLbl")) + '</span><p>' + esc(L(s.dose)) + '</p></div>'
         + '<div class="st-sec"><span class="st-lbl">' + esc(t("suppCautLbl")) + '</span>' + li(LA(s.caut)) + '</div>'
