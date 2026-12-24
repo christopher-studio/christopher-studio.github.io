@@ -215,6 +215,21 @@
    published. VERSION stays "v6" for the same reason as
    above.
 
+   World Model entrances (2026-12-24): the four entrances to
+   the world model (D phase) are published as their own pages —
+   the entrance page itself (/entrance/), the River of Time
+   (/timeline/), the Web of Relations (/relations/) and the
+   Door of Questions (/questions/). The CORE list gains their
+   pages and data files (16 entries: entrance 2, timeline 3,
+   relations 3, questions 8 including the six qdata chunks;
+   the Earth & Life room's four files were registered with the
+   EARTH room note above). The FULL list gains the 26 Earth &
+   Life card photos under /earth/img/, whose publication the
+   EARTH room note anticipated. VERSION stays "v6" for the
+   same reason as above: the change only grows the lists, and
+   a bump would delete the owner's already-saved files on
+   activate.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
@@ -1245,6 +1260,22 @@ var PRECACHE_URLS = [
 "/vocab/lottie.min.js",
 "/vocab/meanings.js",
 "/vocab/motion.js",
+"/entrance/",
+"/entrance/index.html",
+"/timeline/",
+"/timeline/index.html",
+"/timeline/timeline-data.js",
+"/relations/",
+"/relations/index.html",
+"/relations/relations-data.js",
+"/questions/",
+"/questions/index.html",
+"/questions/qdata-1.js",
+"/questions/qdata-2.js",
+"/questions/qdata-3.js",
+"/questions/qdata-4.js",
+"/questions/qdata-5.js",
+"/questions/qdata-6.js",
 ];
 var PRECACHE_FULL_URLS = [
  "/README.md",
@@ -13707,7 +13738,33 @@ var PRECACHE_FULL_URLS = [
  "/vrm-player/vendor/addons/loaders/GLTFLoader.js",
  "/vrm-player/vendor/addons/utils/BufferGeometryUtils.js",
  "/vrm-player/vendor/three-vrm.module.js",
- "/vrm-player/vendor/three.module.js"
+ "/vrm-player/vendor/three.module.js",
+ "/earth/img/e01.jpg",
+ "/earth/img/e02.jpg",
+ "/earth/img/e03.jpg",
+ "/earth/img/e04.jpg",
+ "/earth/img/e05.jpg",
+ "/earth/img/e06.jpg",
+ "/earth/img/e07.jpg",
+ "/earth/img/e08.jpg",
+ "/earth/img/e09.jpg",
+ "/earth/img/e10.jpg",
+ "/earth/img/e11.jpg",
+ "/earth/img/e12.jpg",
+ "/earth/img/m01.jpg",
+ "/earth/img/m02.jpg",
+ "/earth/img/m03.jpg",
+ "/earth/img/m04.jpg",
+ "/earth/img/m05.jpg",
+ "/earth/img/m06.jpg",
+ "/earth/img/m07.jpg",
+ "/earth/img/m08.jpg",
+ "/earth/img/m09.jpg",
+ "/earth/img/m10.jpg",
+ "/earth/img/m11.jpg",
+ "/earth/img/m12.jpg",
+ "/earth/img/m13.jpg",
+ "/earth/img/m14.jpg"
 ];
 var PRECACHE_XDOM_URLS = [
  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap",

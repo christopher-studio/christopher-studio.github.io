@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>世界の模型 — 4つの入り口 | Christopher Studio</title>
+<meta name="description" content="STUDIO の世界の模型への4つの入り口 — 空間・時間・関係・問い。Four entrances to STUDIO's world model: space, time, bonds, questions.">
+<style>
+:root{
+  --coal:#131418; --rack:#1C1D23; --rack2:#22232b; --edge:#33353D;
+  --bone:#EDE8DC; --dim:#A79F8E; --amber:#FFB340;
+  --display:"Bricolage Grotesque","Archivo Black","Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{min-height:100%;}
+body{
+  background:var(--coal); color:var(--bone);
+  font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  display:flex; flex-direction:column; min-height:100dvh;
+}
+header{
+  display:flex; align-items:center; gap:14px; padding:12px 18px 8px;
+  border-bottom:1px solid var(--edge); flex:0 0 auto;
+}
+.back{
+  color:var(--dim); text-decoration:none; font-family:var(--mono); font-size:12px;
+  border:1px solid var(--edge); border-radius:999px; padding:6px 12px; white-space:nowrap;
+}
+.back:hover{color:var(--amber); border-color:var(--amber);}
+.ttl{flex:1 1 auto; min-width:0;}
+h1{font-family:var(--display); font-size:clamp(20px,3.4vw,32px); letter-spacing:.02em; line-height:1.05;}
+.sub{color:var(--dim); font-size:clamp(11px,1.6vw,13.5px); margin-top:3px;}
+#langSel{
+  background:var(--rack); color:var(--bone); border:1px solid var(--edge);
+  border-radius:999px; padding:7px 10px; font-size:13px; flex:0 0 auto;
+}
+.basis{
+  flex:0 0 auto; padding:8px 18px; color:var(--dim); font-size:12px; line-height:1.55;
+  border-bottom:1px solid var(--edge); background:rgba(255,255,255,.015);
+}
+.modes{
+  flex:0 0 auto; display:flex; gap:8px; flex-wrap:wrap; padding:12px 18px 4px;
+  max-width:1060px; width:100%; margin:0 auto;
+}
+.mtab{
+  flex:1 1 120px; background:var(--rack); color:var(--bone); border:1px solid var(--edge);
+  border-radius:14px; padding:12px 10px 10px; cursor:pointer; font-family:inherit; text-align:center;
+}
+.mtab .mt-name{font-family:var(--display); font-size:clamp(16px,2.4vw,21px); letter-spacing:.03em; display:block;}
+.mtab .mt-dest{color:var(--dim); font-size:11px; display:block; margin-top:3px; line-height:1.35;}
+.mtab:hover{border-color:var(--amber);}
+.mtab:hover .mt-name{color:var(--amber);}
+.mtab.on{background:var(--amber); border-color:var(--amber); color:#131418;}
+.mtab.on .mt-name{color:#131418;}
+.mtab.on .mt-dest{color:rgba(19,20,24,.72);}
+main{flex:1 1 auto; width:100%; max-width:1060px; margin:0 auto; padding:10px 18px 18px;}
+.panel{
+  background:var(--rack); border:1px solid var(--edge); border-radius:20px; overflow:hidden;
+}
+.vis{
+  position:relative; height:118px; background:var(--rack2);
+  border-bottom:1px solid var(--edge); overflow:hidden;
+}
+.vis-space{
+  background:
+    radial-gradient(1.6px 1.6px at 12% 30%, rgba(237,232,220,.95) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 26% 68%, rgba(237,232,220,.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 41% 22%, rgba(255,179,64,.95) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 55% 55%, rgba(237,232,220,.75) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 66% 34%, rgba(127,212,193,.85) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 76% 74%, rgba(237,232,220,.65) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 88% 26%, rgba(255,122,158,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 84%, rgba(237,232,220,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 78%, rgba(237,232,220,.5) 50%, transparent 51%),
+    var(--rack2);
+}
+.vis-space::after{
+  content:""; position:absolute; right:9%; bottom:-46px; width:104px; height:104px; border-radius:50%;
+  background:radial-gradient(circle at 34% 32%, #7fa8c9, #2c4a68 58%, #16283c);
+  box-shadow:0 0 0 1px rgba(237,232,220,.14), 0 0 34px rgba(127,168,201,.25);
+}
+.vis-time{display:flex; align-items:center; padding:0 7%;}
+.vis-time .track{position:relative; flex:1 1 auto; height:2px; background:linear-gradient(90deg, rgba(255,179,64,.25), var(--amber));}
+.vis-time .dia{
+  position:absolute; top:50%; width:11px; height:11px; background:var(--rack2);
+  border:2px solid var(--amber); transform:translate(-50%,-50%) rotate(45deg);
+}
+.vis-bonds svg{position:absolute; inset:0; width:100%; height:100%;}
+.vis-why{display:flex; align-items:center; gap:22px; padding:0 8%;}
+.vis-why .q{
+  font-family:var(--display); font-size:92px; line-height:1; color:var(--amber);
+}
+.vis-why .lines{flex:1 1 auto; display:flex; flex-direction:column; gap:11px;}
+.vis-why .lines i{display:block; height:7px; border-radius:99px; background:rgba(237,232,220,.28);}
+.vis-why .lines i:nth-child(1){width:72%;}
+.vis-why .lines i:nth-child(2){width:92%; background:rgba(255,179,64,.45);}
+.vis-why .lines i:nth-child(3){width:58%;}
+.pbody{padding:18px 20px 20px;}
+.destrow{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; margin-bottom:8px;}
+.destlabel{
+  font-size:10.5px; letter-spacing:.16em; color:var(--dim); text-transform:uppercase;
+  border:1px solid var(--edge); border-radius:999px; padding:3px 9px;
+}
+.destname{font-weight:700; font-size:14.5px;}
+.destpath{font-family:var(--mono); font-size:11.5px; color:var(--dim);}
+.pbody h2{font-family:var(--display); font-size:clamp(26px,4.4vw,40px); letter-spacing:.02em; line-height:1.08;}
+.tag{color:var(--amber); font-size:clamp(13.5px,2vw,16px); font-weight:700; margin-top:6px; line-height:1.45;}
+.desc{color:var(--bone); font-size:14px; line-height:1.75; margin-top:10px; max-width:72ch;}
+.stats{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+.stat{
+  flex:1 1 130px; background:var(--rack2); border:1px solid var(--edge); border-radius:14px;
+  padding:11px 14px 9px;
+}
+.stat .sv{font-family:var(--mono); font-size:clamp(19px,2.8vw,25px); color:var(--amber); line-height:1.15;}
+.stat .sl{color:var(--dim); font-size:11.5px; margin-top:3px; line-height:1.4;}
+.points{list-style:none; margin-top:16px; display:flex; flex-direction:column; gap:8px;}
+.points li{
+  position:relative; padding-left:19px; font-size:13.5px; line-height:1.6; color:var(--bone);
+}
+.points li::before{
+  content:""; position:absolute; left:1px; top:.52em; width:7px; height:7px;
+  background:var(--amber); transform:rotate(45deg);
+}
+a.go{
+  display:inline-block; margin-top:20px; background:var(--amber); color:#131418;
+  font-weight:700; font-size:15px; text-decoration:none; border-radius:999px; padding:12px 26px;
+}
+a.go:hover{filter:brightness(1.07);}
+footer{
+  flex:0 0 auto; padding:8px 18px 14px; color:var(--dim); font-size:11.5px; line-height:1.5;
+  max-width:1060px; width:100%; margin:0 auto;
+}
+@media (max-width:560px){
+  header{padding:10px 12px 6px; gap:10px;}
+  .basis,footer{padding-left:12px; padding-right:12px;}
+  .modes{padding:10px 12px 2px;}
+  main{padding:8px 12px 14px;}
+  .back{padding:5px 9px; font-size:11px;}
+  .pbody{padding:15px 15px 17px;}
+  .vis{height:92px;}
+  .vis-why .q{font-size:68px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../">← STUDIO</a>
+  <div class="ttl">
+    <h1 id="t-title">世界の模型 — 4つの入り口</h1>
+    <p class="sub" id="t-sub"></p>
+  </div>
+  <select id="langSel" aria-label="Language">
+    <option value="ja">日本語</option>
+    <option value="en">English</option>
+    <option value="ko">한국어</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="zh">简体中文</option>
+    <option value="zht">繁體中文</option>
+    <option value="pt">Português</option>
+    <option value="de">Deutsch</option>
+    <option value="it">Italiano</option>
+  </select>
+</header>
+<div class="basis" id="t-basis"></div>
+<nav class="modes" id="modeBar" role="tablist" aria-label="Entrances"></nav>
+<main id="panels"></main>
+<footer id="t-foot"></footer>
+
+<script>
+'use strict';
+/* ===== 世界の模型 — 4つの入り口 =====
+   ポータルは今のまま。ここは同じ世界の模型への別の入り口ページ。
+   空間＝宇宙／時間＝時間の川／関係＝関係の網／問い＝問いの入り口。
+   モード切替のようにタブで切り替える。数字は各ページの実データの実数。 */
+var LANGS = ['ja','en','ko','es','fr','zh','zht','pt','de','it'];
+var lang = 'ja';
+try { var q = new URLSearchParams(location.search).get('lang'); if (q && LANGS.indexOf(q) >= 0) lang = q; } catch(e){}
+function tx(d){ return d[lang] || d.en || d.ja; }
+function grp(n){ return Math.round(n).toLocaleString('en-US'); }
+
+var T = {
+  title:{ja:'世界の模型 — 4つの入り口',en:'The World Model — Four Entrances',ko:'세계의 모형 — 네 개의 입구',es:'El modelo del mundo — Cuatro entradas',fr:'Le modèle du monde — Quatre entrées',zh:'世界模型 — 四个入口',zht:'世界模型 — 四個入口',pt:'O modelo do mundo — Quatro entradas',de:'Das Weltmodell — Vier Eingänge',it:'Il modello del mondo — Quattro ingressi'},
+  sub:{ja:'STUDIO の世界の模型へ、軸を選んで入る',en:"Pick an axis and step into STUDIO's world model",ko:'축을 골라 STUDIO의 세계 모형으로 들어가기',es:'Elige un eje y entra en el modelo del mundo de STUDIO',fr:'Choisissez un axe et entrez dans le modèle du monde de STUDIO',zh:'选择一条轴，进入 STUDIO 的世界模型',zht:'選擇一條軸，進入 STUDIO 的世界模型',pt:'Escolha um eixo e entre no modelo do mundo do STUDIO',de:'Wähle eine Achse und tritt in STUDIOs Weltmodell ein',it:"Scegli un asse ed entra nel modello del mondo di STUDIO"},
+  basis:{ja:'ポータルは今までどおり変わらない。ここは、同じ世界の模型へのもう4つの入り口。空間・時間・関係・問い — モードを切り替えるように選ぶと、その軸に沿って世界が並び直す。各入り口の先は、それぞれ独立したページになっている。',
+    en:'The portal stays exactly as it is. These are four more doors into the same world model — space, time, bonds, questions. Pick one the way you would switch modes, and the world rearranges itself along that axis. Each door leads to a page of its own.',
+    ko:'포털은 지금까지 그대로다. 여기는 같은 세계 모형으로 들어가는 또 다른 네 개의 입구. 공간·시간·관계·질문 — 모드를 바꾸듯 고르면, 그 축을 따라 세계가 다시 배열된다. 각 입구 끝에는 독립된 페이지가 있다.',
+    es:'El portal sigue exactamente igual. Estas son cuatro puertas más al mismo modelo del mundo: espacio, tiempo, vínculos y preguntas. Elige una como quien cambia de modo y el mundo se reordena a lo largo de ese eje. Cada puerta lleva a su propia página.',
+    fr:"Le portail reste exactement tel quel. Voici quatre autres portes vers le même modèle du monde : l'espace, le temps, les liens, les questions. Choisissez-en une comme on change de mode, et le monde se réorganise le long de cet axe. Chaque porte mène à sa propre page.",
+    zh:'门户保持原样不变。这里是通往同一个世界模型的另外四扇门——空间、时间、关系、问题。像切换模式一样选择其一，世界便会沿着那条轴重新排列。每扇门后都是一个独立的页面。',
+    zht:'門戶保持原樣不變。這裡是通往同一個世界模型的另外四扇門——空間、時間、關係、問題。像切換模式一樣選擇其一，世界便會沿著那條軸重新排列。每扇門後都是一個獨立的頁面。',
+    pt:'O portal continua exatamente como está. Estas são mais quatro portas para o mesmo modelo do mundo — espaço, tempo, vínculos e perguntas. Escolha uma como quem troca de modo e o mundo se reorganiza ao longo desse eixo. Cada porta leva à sua própria página.',
+    de:'Das Portal bleibt genau so, wie es ist. Dies sind vier weitere Türen in dasselbe Weltmodell — Raum, Zeit, Verbindungen, Fragen. Wähle eine wie einen Modus, und die Welt ordnet sich entlang dieser Achse neu. Jede Tür führt zu einer eigenen Seite.',
+    it:"Il portale resta esattamente com'è. Queste sono altre quattro porte verso lo stesso modello del mondo — spazio, tempo, legami, domande. Scegline una come si cambia modalità e il mondo si riordina lungo quell'asse. Ogni porta conduce a una pagina propria."},
+  dest:{ja:'行き先',en:'Destination',ko:'목적지',es:'Destino',fr:'Destination',zh:'目的地',zht:'目的地',pt:'Destino',de:'Ziel',it:'Destinazione'},
+  foot:{ja:'4つの入り口は、同じレコードの集まりへの別々の見方。部屋のページもポータルも、変わらない。',
+    en:'The four entrances are four views of the same set of records. The room pages and the portal are unchanged.',
+    ko:'네 개의 입구는 같은 레코드 모음을 보는 서로 다른 시선이다. 방 페이지와 포털은 변하지 않는다.',
+    es:'Las cuatro entradas son cuatro miradas sobre el mismo conjunto de registros. Las salas y el portal no cambian.',
+    fr:'Les quatre entrées sont quatre regards sur le même ensemble de fiches. Les salles et le portail sont inchangés.',
+    zh:'四个入口是同一组记录的四种看法。各个房间页面与门户均保持不变。',
+    zht:'四個入口是同一組記錄的四種看法。各個房間頁面與門戶均保持不變。',
+    pt:'As quatro entradas são quatro olhares sobre o mesmo conjunto de registros. As salas e o portal permanecem inalterados.',
+    de:'Die vier Eingänge sind vier Blicke auf dieselbe Sammlung von Einträgen. Die Räume und das Portal bleiben unverändert.',
+    it:'Le quattro ingressi sono quattro sguardi sullo stesso insieme di record. Le stanze e il portale restano invariati.'}
+};
+var MODES = [
+{ id:'space', href:'../universe/', path:'/universe/', vis:'space',
+  tab:{ja:'空間',en:'Space',ko:'공간',es:'Espacio',fr:'Espace',zh:'空间',zht:'空間',pt:'Espaço',de:'Raum',it:'Spazio'},
+  dest:{ja:'宇宙 — 星座マップ',en:'Universe — Constellation Map',ko:'우주 — 별자리 지도',es:'Universo — Mapa de constelaciones',fr:'Univers — Carte des constellations',zh:'宇宙 — 星座图',zht:'宇宙 — 星座圖',pt:'Universo — Mapa de constelações',de:'Universum — Sternbildkarte',it:'Universo — Mappa delle costellazioni'},
+  tag:{ja:'全てのカードを星にして、全天に配置した宇宙',en:'Every card a star, spread across the whole sky',ko:'모든 카드를 별로 만들어 전천에 배치한 우주',es:'Cada ficha una estrella, repartida por todo el cielo',fr:'Chaque fiche devient une étoile, répartie dans tout le ciel',zh:'把所有卡片变成星星，铺满整个天空',zht:'把所有卡片變成星星，鋪滿整個天空',pt:'Cada cartão é uma estrela, espalhada por todo o céu',de:'Jede Karte ein Stern, über den ganzen Himmel verteilt',it:'Ogni scheda è una stella, sparsa su tutto il cielo'},
+  desc:{ja:'部屋が星座、カードが星。18の部屋のカード12,052件が、カード同士の関係の近さによって全天（360度、真上から真下まで）に配置されている。星をタップすると寄っていけて、そのまま部屋の詳細へ行ける。中心の地球に降りると、作品と遺産の場所がピンで立つ。',
+    en:'Rooms are constellations and cards are stars. 12,052 cards from 18 rooms are laid out across the whole sky — 360 degrees, top to bottom — by how closely the cards relate to one another. Tap a star to fly up to it and on into its room\u2019s details. Descend to the Earth at the centre, and the places of works and heritage sites stand as pins.',
+    ko:'방이 별자리, 카드가 별. 18개 방의 카드 12,052건이 카드끼리의 관계의 가까움에 따라 전천(360도, 위에서 아래까지)에 배치되어 있다. 별을 누르면 가까이 다가가 그 방의 상세로 들어갈 수 있다. 중심의 지구로 내려가면 작품과 유산의 장소가 핀으로 선다.',
+    es:'Las salas son constelaciones y las fichas, estrellas. 12.052 fichas de 18 salas están repartidas por todo el cielo —360 grados, de arriba abajo— según la cercanía entre ellas. Toca una estrella para acercarte y entrar en el detalle de su sala. Baja a la Tierra, en el centro, y los lugares de las obras y del patrimonio aparecerán como pines.',
+    fr:'Les salles sont des constellations, les fiches des étoiles. 12 052 fiches de 18 salles sont disposées dans tout le ciel — 360 degrés, du haut en bas — selon la proximité entre les fiches. Touchez une étoile pour vous en approcher et entrer dans le détail de sa salle. Descendez vers la Terre, au centre, et les lieux des œuvres et du patrimoine se dressent en épingles.',
+    zh:'房间是星座，卡片是星星。18个房间的12,052张卡片，按照卡片之间关系的远近，分布在整个天空（360度，自上而下）。点击一颗星星可以飞近它，并进入其房间的详情。降落到中心的地球，作品与遗产的所在地便会以图钉的形式立起来。',
+    zht:'房間是星座，卡片是星星。18個房間的12,052張卡片，按照卡片之間關係的遠近，分布在整個天空（360度，自上而下）。點按一顆星星可以飛近它，並進入其房間的詳情。降落到中心的地球，作品與遺產的所在地便會以圖釘的形式立起來。',
+    pt:'As salas são constelações e os cartões, estrelas. 12.052 cartões de 18 salas estão dispostos por todo o céu — 360 graus, de cima a baixo — conforme a proximidade entre eles. Toque em uma estrela para se aproximar e entrar no detalhe da sua sala. Desça até a Terra, no centro, e os lugares das obras e do patrimônio surgirão como pinos.',
+    de:'Räume sind Sternbilder, Karten sind Sterne. 12.052 Karten aus 18 Räumen sind über den ganzen Himmel verteilt — 360 Grad, von oben bis unten — je nachdem, wie nah die Karten einander stehen. Tippe einen Stern an, um heran zu fliegen und in die Details seines Raums zu gelangen. Steige zur Erde in der Mitte hinab, und die Orte der Werke und des Erbes stehen als Pins.',
+    it:'Le stanze sono costellazioni e le schede sono stelle. 12.052 schede di 18 stanze sono disposte su tutto il cielo — 360 gradi, dall\u2019alto in basso — secondo la vicinanza tra le schede. Tocca una stella per avvicinarti ed entrare nel dettaglio della sua stanza. Scendi sulla Terra, al centro, e i luoghi delle opere e del patrimonio appariranno come segnaposti.'},
+  stats:[
+    {v:18, l:{ja:'星座（部屋）',en:'constellations (rooms)',ko:'별자리(방)',es:'constelaciones (salas)',fr:'constellations (salles)',zh:'星座（房间）',zht:'星座（房間）',pt:'constelações (salas)',de:'Sternbilder (Räume)',it:'costellazioni (stanze)'}},
+    {v:12052, l:{ja:'星（カード）',en:'stars (cards)',ko:'별(카드)',es:'estrellas (fichas)',fr:'étoiles (fiches)',zh:'星星（卡片）',zht:'星星（卡片）',pt:'estrelas (cartões)',de:'Sterne (Karten)',it:'stelle (schede)'}},
+    {v:1558, l:{ja:'地球のピン',en:'pins on Earth',ko:'지구의 핀',es:'pines en la Tierra',fr:'épingles sur la Terre',zh:'地球上的图钉',zht:'地球上的圖釘',pt:'pinos na Terra',de:'Pins auf der Erde',it:'segnaposti sulla Terra'}}
+  ],
+  points:[
+    {ja:'星は全部カード — タップで寄って、その部屋の詳細へ',en:'Every star is a card — tap to approach and open its room\u2019s detail',ko:'별은 전부 카드 — 누르면 다가가 그 방의 상세로',es:'Cada estrella es una ficha: tócala para acercarte y abrir el detalle de su sala',fr:'Chaque étoile est une fiche : touchez-la pour vous approcher et ouvrir le détail de sa salle',zh:'每颗星星都是一张卡片——点击即可靠近并打开其房间的详情',zht:'每顆星星都是一張卡片——點按即可靠近並打開其房間的詳情',pt:'Cada estrela é um cartão — toque para se aproximar e abrir o detalhe da sua sala',de:'Jeder Stern ist eine Karte — Antippen nähert sich an und öffnet die Details des Raums',it:'Ogni stella è una scheda: toccala per avvicinarti e aprire il dettaglio della sua stanza'},
+    {ja:'星座の配置は関係の近さ — 近い部屋同士は、空でも近くにある',en:'Constellations are placed by closeness — rooms that belong together sit near each other in the sky',ko:'별자리의 배치는 관계의 가까움 — 가까운 방끼리는 하늘에서도 가깝다',es:'Las constelaciones se ubican por cercanía: las salas afines están cerca también en el cielo',fr:'Les constellations sont placées par proximité : les salles proches le sont aussi dans le ciel',zh:'星座的排布依据关系的远近——相近的房间在天空中也彼此靠近',zht:'星座的排布依據關係的遠近——相近的房間在天空中也彼此靠近',pt:'As constelações são posicionadas pela proximidade — salas afins ficam perto também no céu',de:'Sternbilder sind nach Nähe angeordnet — verwandte Räume liegen auch am Himmel nah beieinander',it:'Le costellazioni sono disposte per vicinanza: le stanze affini sono vicine anche nel cielo'},
+    {ja:'地球レイヤーはジャンル色のピン — 世界遺産・博物館・発明の生まれた場所など',en:'The Earth layer uses genre-coloured pins — World Heritage, museums, birthplaces of inventions and more',ko:'지구 층은 장르 색 핀 — 세계유산·박물관·발명이 태어난 장소 등',es:'La capa terrestre usa pines por género: Patrimonio Mundial, museos, lugares donde nacieron inventos y más',fr:'La couche terrestre utilise des épingles par genre : patrimoine mondial, musées, lieux de naissance des inventions…',zh:'地球层使用按类别着色的图钉——世界遗产、博物馆、发明的诞生地等',zht:'地球層使用按類別著色的圖釘——世界遺產、博物館、發明的誕生地等',pt:'A camada da Terra usa pinos coloridos por gênero — Patrimônio Mundial, museus, locais onde nasceram invenções e mais',de:'Die Erdschicht nutzt Pins in Genrefarben — Welterbe, Museen, Geburtsorte von Erfindungen und mehr',it:'Lo strato terrestre usa segnaposti colorati per genere: Patrimonio mondiale, musei, luoghi di nascita delle invenzioni e altro'}
+  ],
+  enter:{ja:'宇宙へ入る',en:'Enter the Universe',ko:'우주로 들어가기',es:'Entrar en el Universo',fr:"Entrer dans l'Univers",zh:'进入宇宙',zht:'進入宇宙',pt:'Entrar no Universo',de:'Ins Universum',it:"Entra nell'Universo"}
+},
+{ id:'time', href:'../timeline/', path:'/timeline/', vis:'time',
+  tab:{ja:'時間',en:'Time',ko:'시간',es:'Tiempo',fr:'Temps',zh:'时间',zht:'時間',pt:'Tempo',de:'Zeit',it:'Tempo'},
+  dest:{ja:'時間の川',en:'River of Time',ko:'시간의 강',es:'El río del tiempo',fr:'Le fleuve du temps',zh:'时间之河',zht:'時間之河',pt:'O rio do tempo',de:'Der Fluss der Zeit',it:'Il fiume del tempo'},
+  tag:{ja:'ビッグバンから今日まで、1本の川',en:'One river, from the Big Bang to today',ko:'빅뱅부터 오늘까지, 하나의 강',es:'Un solo río, del Big Bang a hoy',fr:"Un seul fleuve, du Big Bang à aujourd'hui",zh:'从大爆炸到今天，一条河',zht:'從大爆炸到今天，一條河',pt:'Um só rio, do Big Bang até hoje',de:'Ein Fluss, vom Urknall bis heute',it:'Un solo fiume, dal Big Bang a oggi'},
+  desc:{ja:'年にアンカーのあるレコード5,845件を、1本の年表に流したもの。横軸は「今から何年前か」の対数スケールで、左端がビッグバン（138億年前）、右端が今日。ズームすると普通の年目盛りに切り替わり、点をタップするとそのカードへ行ける。深い時間の区間には、「地球と生命」のカード型の印が並ぶ。',
+    en:'5,845 records that carry a year, poured into a single timeline. The horizontal axis is a logarithmic scale of years before today: the Big Bang, 13.8 billion years ago, at the left edge; today at the right. Zoom in and it switches to an ordinary year scale; tap a dot to go to its card. The deep-time stretch is lined with the card-shaped markers of Earth & Life.',
+    ko:'연도 앵커가 있는 레코드 5,845건을 하나의 연표에 흘린 것. 가로축은 "지금으로부터 몇 년 전인가"의 로그 척도로, 왼쪽 끝이 빅뱅(138억 년 전), 오른쪽 끝이 오늘. 확대하면 보통의 연도 눈금으로 바뀌고, 점을 누르면 그 카드로 이동한다. 깊은 시간 구간에는 "지구와 생명"의 카드 모양 표시가 늘어서 있다.',
+    es:'5.845 registros con año, vertidos en una sola línea de tiempo. El eje horizontal es una escala logarítmica de años antes de hoy: el Big Bang, hace 13.800 millones de años, en el borde izquierdo; hoy, en el derecho. Al acercar, cambia a una escala de años normal; toca un punto para ir a su ficha. El tramo del tiempo profundo está bordeado por los marcadores en forma de tarjeta de La Tierra y la vida.',
+    fr:"5 845 fiches datées, versées dans une seule frise. L'axe horizontal est une échelle logarithmique des années avant aujourd'hui : le Big Bang, il y a 13,8 milliards d'années, au bord gauche ; aujourd'hui, à droite. En zoomant, il devient une échelle d'années ordinaire ; touchez un point pour aller à sa fiche. Le temps profond est bordé des repères en forme de carte de La Terre et la vie.",
+    zh:'把带有年份锚点的5,845条记录汇入一条时间线。横轴是"距今多少年"的对数尺度：左端是大爆炸（138亿年前），右端是今天。放大后会切换为普通的年份刻度；点击圆点即可前往其卡片。深时间区间排列着"地球与生命"的卡片形标记。',
+    zht:'把帶有年份錨點的5,845條記錄匯入一條時間線。橫軸是「距今多少年」的對數尺度：左端是大爆炸（138億年前），右端是今天。放大後會切換為普通的年份刻度；點按圓點即可前往其卡片。深時間區間排列著「地球與生命」的卡片形標記。',
+    pt:'5.845 registros com ano, despejados em uma única linha do tempo. O eixo horizontal é uma escala logarítmica de anos antes de hoje: o Big Bang, há 13,8 bilhões de anos, na borda esquerda; hoje, na direita. Ao ampliar, muda para uma escala comum de anos; toque em um ponto para ir ao seu cartão. O trecho do tempo profundo é ladeado pelos marcadores em forma de cartão de Terra e Vida.',
+    de:'5.845 Einträge mit Jahresanker, in eine einzige Zeitleiste gegossen. Die horizontale Achse ist eine logarithmische Skala der Jahre vor heute: der Urknall vor 13,8 Milliarden Jahren am linken Rand, heute am rechten. Beim Zoomen wechselt sie zu einer gewöhnlichen Jahresskala; tippe einen Punkt an, um zu seiner Karte zu gelangen. Der Abschnitt der Tiefenzeit ist von den kartenförmigen Markierungen von Erde & Leben gesäumt.',
+    it:"5.845 record con un anno, versati in un'unica linea del tempo. L'asse orizzontale è una scala logaritmica degli anni prima di oggi: il Big Bang, 13,8 miliardi di anni fa, al margine sinistro; oggi, a destra. Ingrandendo, passa a una normale scala di anni; tocca un punto per andare alla sua scheda. Il tratto del tempo profondo è costeggiato dai marcatori a forma di scheda di Terra e vita."},
+  stats:[
+    {v:5845, l:{ja:'レコード',en:'records',ko:'레코드',es:'registros',fr:'fiches',zh:'条记录',zht:'條記錄',pt:'registros',de:'Einträge',it:'record'}},
+    {v:{ja:'138億年',en:'13.8 billion yrs',ko:'138억 년',es:'13.800 millones de años',fr:"13,8 milliards d'ans",zh:'138亿年',zht:'138億年',pt:'13,8 bilhões de anos',de:'13,8 Mrd. Jahre',it:'13,8 miliardi di anni'}, l:{ja:'ビッグバンからの幅',en:'span from the Big Bang',ko:'빅뱅으로부터의 폭',es:'desde el Big Bang',fr:'depuis le Big Bang',zh:'自大爆炸以来的跨度',zht:'自大爆炸以來的跨度',pt:'desde o Big Bang',de:'Spannweite seit dem Urknall',it:'dal Big Bang a oggi'}},
+    {v:6, l:{ja:'時代バンド',en:'era bands',ko:'시대 밴드',es:'bandas de era',fr:"bandes d'ères",zh:'个时代带',zht:'個時代帶',pt:'faixas de eras',de:'Zeitbänder',it:'fasce di ere'}}
+  ],
+  points:[
+    {ja:'1目盛りで10倍近づく — 宇宙・地球と生命・生命の拡大・人類・文明・近代を一望',en:'Each step is 10× closer — Universe, Earth & Life, Life Expands, Humanity, Civilization and the Modern Era at a glance',ko:'한 칸에 10배 가까워진다 — 우주·지구와 생명·생명의 확장·인류·문명·근대를 한눈에',es:'Cada paso es 10 veces más cerca: Universo, la Tierra y la vida, la vida se expande, Humanidad, Civilización y la era moderna de un vistazo',fr:"Chaque pas est 10 fois plus proche : Univers, la Terre et la vie, l'essor de la vie, Humanité, Civilisation et ère moderne en un coup d'œil",zh:'每一格靠近10倍——宇宙、地球与生命、生命扩张、人类、文明与近代一目了然',zht:'每一格靠近10倍——宇宙、地球與生命、生命擴張、人類、文明與近代一目了然',pt:'Cada passo é 10 vezes mais perto — Universo, Terra e Vida, Expansão da vida, Humanidade, Civilização e Era moderna de relance',de:'Jeder Schritt ist 10-mal näher — Universum, Erde & Leben, Entfaltung des Lebens, Menschheit, Zivilisation und Moderne auf einen Blick',it:'Ogni passo è 10 volte più vicino: Universo, Terra e vita, Espansione della vita, Umanità, Civiltà ed Era moderna in un colpo d\u2019occhio'},
+    {ja:'深時間の連鎖カード — 水素だけの宇宙から、星の核融合、地球、細胞、人体の元素まで',en:'The deep-time chain — from a universe of only hydrogen, through fusion in stars, to Earth, cells and the elements of the human body',ko:'깊은 시간의 연쇄 카드 — 수소뿐인 우주에서 별의 핵융합, 지구, 세포, 인체의 원소까지',es:'La cadena del tiempo profundo: de un universo de solo hidrógeno, pasando por la fusión en las estrellas, hasta la Tierra, las células y los elementos del cuerpo humano',fr:"La chaîne du temps profond : d'un univers d'hydrogène seul, par la fusion dans les étoiles, jusqu'à la Terre, aux cellules et aux éléments du corps humain",zh:'深时间连锁卡片——从只有氢的宇宙，经恒星核聚变，到地球、细胞与人体的元素',zht:'深時間連鎖卡片——從只有氫的宇宙，經恆星核融合，到地球、細胞與人體的元素',pt:'A cadeia do tempo profundo — de um universo só de hidrogênio, passando pela fusão nas estrelas, até a Terra, as células e os elementos do corpo humano',de:'Die Tiefenzeit-Kette — von einem Universum nur aus Wasserstoff über die Fusion in Sternen bis zur Erde, zu Zellen und den Elementen des menschlichen Körpers',it:'La catena del tempo profondo: da un universo di solo idrogeno, attraverso la fusione nelle stelle, fino alla Terra, alle cellule e agli elementi del corpo umano'},
+    {ja:'年の遡及が進むと、川の点は自動で増える',en:'As year anchors are backfilled, the river gains dots on its own',ko:'연도 앵커가 채워질수록 강의 점은 저절로 늘어난다',es:'A medida que se completen los años, el río ganará puntos por sí solo',fr:'À mesure que les années seront complétées, le fleuve gagnera des points tout seul',zh:'随着年份锚点不断补齐，这条河的圆点会自动增加',zht:'隨著年份錨點不斷補齊，這條河的圓點會自動增加',pt:'À medida que os anos forem preenchidos, o rio ganhará pontos sozinho',de:'Je mehr Jahresanker nachgetragen werden, desto mehr Punkte gewinnt der Fluss von selbst',it:'Man mano che gli anni verranno completati, il fiume guadagnerà punti da solo'}
+  ],
+  enter:{ja:'川へ入る',en:'Enter the River',ko:'강으로 들어가기',es:'Entrar en el río',fr:'Entrer dans le fleuve',zh:'进入河流',zht:'進入河流',pt:'Entrar no rio',de:'In den Fluss',it:'Entra nel fiume'}
+},
+{ id:'bonds', href:'../relations/', path:'/relations/', vis:'bonds',
+  tab:{ja:'関係',en:'Bonds',ko:'관계',es:'Vínculos',fr:'Liens',zh:'关系',zht:'關係',pt:'Vínculos',de:'Verbindungen',it:'Legami'},
+  dest:{ja:'関係の網',en:'Web of Relations',ko:'관계의 그물',es:'La red de relaciones',fr:'Le réseau des relations',zh:'关系之网',zht:'關係之網',pt:'A rede de relações',de:'Das Netz der Beziehungen',it:'La rete delle relazioni'},
+  tag:{ja:'カード同士のつながりを、1枚の網で辿る',en:'Follow how the cards connect, in a single web',ko:'카드끼리의 연결을 하나의 그물로 따라가기',es:'Sigue cómo se conectan las fichas en una sola red',fr:'Suivez les liens entre les fiches dans un seul réseau',zh:'在一张网中追踪卡片之间的联系',zht:'在一張網中追蹤卡片之間的聯繫',pt:'Siga como os cartões se conectam em uma única rede',de:'Folge den Verbindungen der Karten in einem einzigen Netz',it:'Segui come si collegano le schede in un\u2019unica rete'},
+  desc:{ja:'レコード同士の関係だけを集めた網。3,973件の結節点と6,120本のつながりがあり、うち482本は部屋を跨ぐ。前提、原作と映像化、同じ作り手、同じ法 — 関係には全部、元のデータの根拠がある。まずは主要なハブとその近傍だけが広がり、辿りながら広げていける。',
+    en:'A web made only of the relations between records: 3,973 nodes and 6,120 links, 482 of them crossing between rooms. Prerequisites, original works and their adaptations, shared makers, shared laws — every link carries its grounds in the original data. It opens on the main hubs and their neighbourhoods, and you expand it as you explore.',
+    ko:'레코드끼리의 관계만 모은 그물. 3,973개의 결절점과 6,120개의 연결이 있고, 그중 482개는 방을 넘나든다. 전제, 원작과 영상화, 같은 제작자, 같은 법 — 관계에는 전부 원래 데이터의 근거가 있다. 먼저 주요 허브와 그 근방만 펼쳐지고, 따라가며 넓혀 갈 수 있다.',
+    es:'Una red hecha solo de las relaciones entre registros: 3.973 nodos y 6.120 enlaces, 482 de ellos entre salas. Prerrequisitos, obras originales y sus adaptaciones, autores compartidos, mismas leyes: cada enlace lleva su fundamento en los datos originales. Se abre en los nodos principales y su vecindad, y se expande a medida que exploras.',
+    fr:"Un réseau fait uniquement des relations entre fiches : 3 973 nœuds et 6 120 liens, dont 482 traversent les salles. Prérequis, œuvres originales et leurs adaptations, créateurs partagés, mêmes lois — chaque lien porte son fondement dans les données d'origine. Il s'ouvre sur les principaux hubs et leur voisinage, et s'étend au fil de l'exploration.",
+    zh:'一张只由记录之间关系构成的网：3,973个节点与6,120条联系，其中482条跨越房间。前提、原作与影视改编、共同的创作者、共同的法律——每条联系都在原始数据中有其依据。它先展开主要枢纽及其邻近部分，可随着探索逐步扩展。',
+    zht:'一張只由記錄之間關係構成的網：3,973個節點與6,120條聯繫，其中482條跨越房間。前提、原作與影視改編、共同的創作者、共同的法律——每條聯繫都在原始資料中有其依據。它先展開主要樞紐及其鄰近部分，可隨著探索逐步擴展。',
+    pt:'Uma rede feita apenas das relações entre registros: 3.973 nós e 6.120 ligações, 482 delas cruzando salas. Pré-requisitos, obras originais e suas adaptações, criadores compartilhados, mesmas leis — cada ligação carrega seu fundamento nos dados originais. Ela se abre nos principais polos e suas vizinhanças, e se expande conforme você explora.',
+    de:'Ein Netz, das nur aus den Beziehungen zwischen Einträgen besteht: 3.973 Knoten und 6.120 Verbindungen, 482 davon raumübergreifend. Voraussetzungen, Originalwerke und ihre Adaptionen, gemeinsame Schöpfer, gemeinsame Gesetze — jede Verbindung trägt ihre Grundlage in den Originaldaten. Es öffnet sich an den wichtigsten Knotenpunkten und ihrer Nachbarschaft und erweitert sich beim Erkunden.',
+    it:"Una rete fatta solo delle relazioni tra record: 3.973 nodi e 6.120 collegamenti, 482 dei quali attraversano le stanze. Prerequisiti, opere originali e loro adattamenti, creatori condivisi, stesse leggi: ogni collegamento porta il suo fondamento nei dati originali. Si apre sui principali hub e i loro dintorni, e si espande man mano che esplori."},
+  stats:[
+    {v:3973, l:{ja:'結節点',en:'nodes',ko:'결절점',es:'nodos',fr:'nœuds',zh:'个节点',zht:'個節點',pt:'nós',de:'Knoten',it:'nodi'}},
+    {v:6120, l:{ja:'つながり',en:'links',ko:'연결',es:'enlaces',fr:'liens',zh:'条联系',zht:'條聯繫',pt:'ligações',de:'Verbindungen',it:'collegamenti'}},
+    {v:482, l:{ja:'室を跨ぐ関係',en:'cross-room links',ko:'방을 넘는 관계',es:'enlaces entre salas',fr:'liens entre salles',zh:'条跨房间联系',zht:'條跨房間聯繫',pt:'ligações entre salas',de:'raumübergreifende Verbindungen',it:'collegamenti tra stanze'}}
+  ],
+  points:[
+    {ja:'関係の型は19種 — 前提・原作と映像化・同じ作り手・同じタグ・系譜まで、根拠の言葉つき',en:'19 kinds of relation — prerequisites, adaptations, shared makers, shared tags, lineages — each with its grounding word',ko:'관계의 종류는 19가지 — 전제·원작과 영상화·같은 제작자·같은 태그·계보까지, 근거의 말과 함께',es:'19 tipos de relación: prerrequisitos, adaptaciones, autores compartidos, etiquetas compartidas, linajes, cada uno con su palabra fundamento',fr:'19 types de relation — prérequis, adaptations, créateurs partagés, étiquettes partagées, lignées — chacun avec son mot de fondement',zh:'19种关系类型——前提、改编、共同创作者、共同标签、系谱——每种都附有依据之词',zht:'19種關係類型——前提、改編、共同創作者、共同標籤、系譜——每種都附有依據之詞',pt:'19 tipos de relação — pré-requisitos, adaptações, criadores compartilhados, etiquetas compartilhadas, linhagens — cada um com sua palavra de fundamento',de:'19 Arten von Beziehungen — Voraussetzungen, Adaptionen, gemeinsame Schöpfer, gemeinsame Tags, Abstammungslinien — jede mit ihrem Begründungswort',it:'19 tipi di relazione — prerequisiti, adattamenti, creatori condivisi, tag condivisi, linee genealogiche — ciascuno con la sua parola di fondamento'},
+    {ja:'例：ポケットモンスターには32件のつながりがある',en:'Example: Pokémon carries 32 links',ko:'예: 포켓몬스터에는 32건의 연결이 있다',es:'Ejemplo: Pokémon acumula 32 enlaces',fr:'Exemple : Pokémon totalise 32 liens',zh:'例：宝可梦拥有32条联系',zht:'例：寶可夢擁有32條聯繫',pt:'Exemplo: Pokémon reúne 32 ligações',de:'Beispiel: Pokémon trägt 32 Verbindungen',it:'Esempio: Pokémon raccoglie 32 collegamenti'},
+    {ja:'近傍リストをタップして辿り、そのまま各室の詳細へ',en:"Tap through the neighbour list and land in each room's details",ko:'근방 목록을 눌러 따라가면 그대로 각 방의 상세로',es:'Toca la lista de vecinos para recorrerla y llegar al detalle de cada sala',fr:'Touchez la liste des voisins pour la parcourir et arriver au détail de chaque salle',zh:'点击邻近列表逐一追踪，直接到达各房间的详情',zht:'點按鄰近列表逐一追蹤，直接到達各房間的詳情',pt:'Toque na lista de vizinhos para percorrê-la e chegar ao detalhe de cada sala',de:'Tippe dich durch die Nachbarschaftsliste bis in die Details jedes Raums',it:"Tocca l'elenco dei vicini per percorrerlo e arrivare al dettaglio di ogni stanza"}
+  ],
+  enter:{ja:'網へ入る',en:'Enter the Web',ko:'그물로 들어가기',es:'Entrar en la red',fr:'Entrer dans le réseau',zh:'进入关系网',zht:'進入關係網',pt:'Entrar na rede',de:'Ins Netz',it:'Entra nella rete'}
+},
+{ id:'why', href:'../questions/', path:'/questions/', vis:'why',
+  tab:{ja:'問い',en:'Questions',ko:'질문',es:'Preguntas',fr:'Questions',zh:'问题',zht:'問題',pt:'Perguntas',de:'Fragen',it:'Domande'},
+  dest:{ja:'問いの入り口',en:'The Door of Questions',ko:'질문의 입구',es:'La puerta de las preguntas',fr:'La porte des questions',zh:'问题之门',zht:'問題之門',pt:'A porta das perguntas',de:'Die Tür der Fragen',it:'La porta delle domande'},
+  tag:{ja:'「なぜ」から入る',en:'Enter through "why"',ko:'"왜"에서 들어가기',es:'Entrar por el «por qué»',fr:'Entrer par le « pourquoi »',zh:'从"为什么"进入',zht:'從「為什麼」進入',pt:'Entrar pelo "por quê"',de:'Einstieg über das „Warum"',it:'Entrare dal "perché"'},
+  desc:{ja:'「なぜ◯◯は△△なのか」という問い4,712件の入り口。問いは全部、各レコードの仕組み・なぜ・視点・誕生から機械生成され、答えはカード自身の本文の抜粋になっている。検索欄と6つの棚（物質／生命／地球／仕組み／社会・文化／体と薬）から、答えを持つカードへ辿り着ける。',
+    en:'A doorway of 4,712 questions of the form "Why is X Y?" Every question is generated mechanically from a record\u2019s mechanism, its why, its viewpoint or its birth, and the answer is an excerpt from the card\u2019s own text. From the search box and six shelves — Matter, Life, Earth, Mechanisms, Society & Culture, Body & Medicine — you can reach the card that holds the answer.',
+    ko:'"왜 ◯◯는 △△인가"라는 질문 4,712건의 입구. 질문은 전부 각 레코드의 구조·이유·관점·탄생에서 기계적으로 생성되고, 답은 카드 자체 본문의 발췌다. 검색창과 6개의 선반(물질/생명/지구/구조/사회·문화/몸과 약)에서 답을 가진 카드에 닿을 수 있다.',
+    es:'Una puerta de 4.712 preguntas de la forma «¿por qué X es Y?». Cada pregunta se genera mecánicamente del mecanismo, el porqué, el punto de vista o el nacimiento de un registro, y la respuesta es un extracto del propio texto de la ficha. Desde el buscador y seis estantes —Materia, Vida, Tierra, Mecanismos, Sociedad y cultura, Cuerpo y medicina— llegas a la ficha que guarda la respuesta.',
+    fr:"Une porte de 4 712 questions de la forme « Pourquoi X est-il Y ? ». Chaque question est générée mécaniquement à partir du mécanisme, du pourquoi, du point de vue ou de la naissance d'une fiche, et la réponse est un extrait du texte même de la fiche. Depuis la recherche et six étagères — Matière, Vie, Terre, Mécanismes, Société et culture, Corps et médecine — on atteint la fiche qui détient la réponse.",
+    zh:'一扇由4,712个"为什么X是Y"形式的问题构成的门。每个问题都由记录的机制、缘由、视角或诞生机械生成，答案是卡片自身正文的摘录。通过搜索框与六个书架——物质／生命／地球／机制／社会与文化／身体与药物——即可到达藏有答案的卡片。',
+    zht:'一扇由4,712個「為什麼X是Y」形式的問題構成的門。每個問題都由記錄的機制、緣由、視角或誕生機械生成，答案是卡片自身正文的摘錄。透過搜尋框與六個書架——物質／生命／地球／機制／社會與文化／身體與藥物——即可到達藏有答案的卡片。',
+    pt:'Uma porta de 4.712 perguntas da forma "Por que X é Y?". Cada pergunta é gerada mecanicamente a partir do mecanismo, do porquê, do ponto de vista ou do nascimento de um registro, e a resposta é um trecho do próprio texto do cartão. Da caixa de busca e de seis prateleiras — Matéria, Vida, Terra, Mecanismos, Sociedade e cultura, Corpo e medicina — você chega ao cartão que guarda a resposta.',
+    de:'Eine Tür aus 4.712 Fragen der Form „Warum ist X Y?" Jede Frage wird mechanisch aus dem Mechanismus, dem Warum, dem Blickwinkel oder der Entstehung eines Eintrags erzeugt, und die Antwort ist ein Auszug aus dem Text der Karte selbst. Über das Suchfeld und sechs Regale — Materie, Leben, Erde, Mechanismen, Gesellschaft & Kultur, Körper & Medizin — gelangst du zu der Karte, die die Antwort trägt.',
+    it:'Una porta di 4.712 domande nella forma "Perché X è Y?". Ogni domanda è generata meccanicamente dal meccanismo, dal perché, dal punto di vista o dalla nascita di un record, e la risposta è un estratto dal testo stesso della scheda. Dalla casella di ricerca e da sei scaffali — Materia, Vita, Terra, Meccanismi, Società e cultura, Corpo e medicina — raggiungi la scheda che custodisce la risposta.'},
+  stats:[
+    {v:4712, l:{ja:'問い',en:'questions',ko:'질문',es:'preguntas',fr:'questions',zh:'个问题',zht:'個問題',pt:'perguntas',de:'Fragen',it:'domande'}},
+    {v:6, l:{ja:'棚',en:'shelves',ko:'선반',es:'estantes',fr:'étagères',zh:'个书架',zht:'個書架',pt:'prateleiras',de:'Regale',it:'scaffali'}},
+    {v:10, l:{ja:'室の答え',en:'rooms answering',ko:'방의 답',es:'salas que responden',fr:'salles qui répondent',zh:'个房间的答案',zht:'個房間的答案',pt:'salas que respondem',de:'Räume mit Antworten',it:'stanze che rispondono'}}
+  ],
+  points:[
+    {ja:'問いの例：「アセトアミノフェンは体の中でどう働くのか」',en:'Example question: "How does acetaminophen work inside the body?"',ko:'질문의 예: "아세트아미노펜은 몸속에서 어떻게 작용하는가"',es:'Pregunta de ejemplo: «¿Cómo actúa el acetaminofén dentro del cuerpo?»',fr:'Question d\u2019exemple : « Comment le paracétamol agit-il dans le corps ? »',zh:'问题示例："对乙酰氨基酚在体内如何发挥作用"',zht:'問題示例：「對乙酰氨基酚在體內如何發揮作用」',pt:'Pergunta de exemplo: "Como o acetaminofeno age dentro do corpo?"',de:'Beispielfrage: „Wie wirkt Acetaminophen im Körper?"',it:'Domanda di esempio: "Come agisce il paracetamolo nel corpo?"'},
+    {ja:'答えは捏造なし — カード自身の本文の抜粋だけ',en:"No invented answers — only excerpts from the cards' own text",ko:'답은 지어내지 않는다 — 카드 자체 본문의 발췌뿐',es:'Sin respuestas inventadas: solo extractos del propio texto de las fichas',fr:'Aucune réponse inventée — uniquement des extraits du texte des fiches',zh:'答案绝不虚构——只有卡片自身正文的摘录',zht:'答案絕不虛構——只有卡片自身正文的摘錄',pt:'Sem respostas inventadas — apenas trechos do próprio texto dos cartões',de:'Keine erfundenen Antworten — nur Auszüge aus dem eigenen Text der Karten',it:'Nessuna risposta inventata — solo estratti dal testo stesso delle schede'},
+    {ja:'ページの末尾には「矛盾の棚」の入り口 — 正しいのに矛盾して見える話を集める場所（準備中）',en:'At the foot of the page, the doorway to the Shelf of Paradoxes — where true-but-contradictory stories will gather (in preparation)',ko:'페이지 끝에는 "모순의 선반" 입구 — 옳은데 모순처럼 보이는 이야기를 모으는 곳(준비 중)',es:'Al final de la página, la puerta al Estante de las Paradojas, donde se reunirán las historias verdaderas pero contradictorias (en preparación)',fr:"Au bas de la page, la porte de l'Étagère des paradoxes — où se rassembleront les histoires vraies mais contradictoires (en préparation)",zh:'页面末尾有"矛盾之架"的入口——汇集那些真实却看似矛盾的故事（筹备中）',zht:'頁面末尾有「矛盾之架」的入口——匯集那些真實卻看似矛盾的故事（籌備中）',pt:'No fim da página, a porta da Prateleira de Paradoxos — onde se reunirão as histórias verdadeiras mas contraditórias (em preparação)',de:'Am Fuß der Seite die Tür zum Regal der Widersprüche — wo sich wahre, aber widersprüchlich wirkende Geschichten sammeln werden (in Vorbereitung)',it:'In fondo alla pagina, la porta dello Scaffale dei paradossi — dove si raccoglieranno le storie vere ma contraddittorie (in preparazione)'}
+  ],
+  enter:{ja:'問いへ入る',en:'Enter the Questions',ko:'질문으로 들어가기',es:'Entrar en las preguntas',fr:'Entrer dans les questions',zh:'进入问题',zht:'進入問題',pt:'Entrar nas perguntas',de:'Zu den Fragen',it:'Entra nelle domande'}
+}
+];
+/* ===== 描画 ===== */
+var modeBar = document.getElementById('modeBar');
+var panelsEl = document.getElementById('panels');
+var current = 'space';
+try {
+  var h = (location.hash || '').replace('#', '');
+  if (MODES.some(function(m){ return m.id === h; })) current = h;
+} catch(e){}
+
+var BONDS_SVG = '<svg viewBox="0 0 600 118" preserveAspectRatio="none" aria-hidden="true">'
+  + '<g stroke="rgba(237,232,220,.30)" stroke-width="1">'
+  + '<line x1="70" y1="60" x2="170" y2="30"/><line x1="70" y1="60" x2="180" y2="88"/>'
+  + '<line x1="170" y1="30" x2="300" y2="58"/><line x1="180" y1="88" x2="300" y2="58"/>'
+  + '<line x1="300" y1="58" x2="420" y2="26"/><line x1="300" y1="58" x2="430" y2="90"/>'
+  + '<line x1="420" y1="26" x2="530" y2="55"/><line x1="430" y1="90" x2="530" y2="55"/>'
+  + '<line x1="170" y1="30" x2="420" y2="26"/></g>'
+  + '<g fill="#EDE8DC">'
+  + '<circle cx="70" cy="60" r="5"/><circle cx="180" cy="88" r="4"/><circle cx="420" cy="26" r="4"/><circle cx="430" cy="90" r="5"/>'
+  + '</g><circle cx="300" cy="58" r="8" fill="#FFB340"/><circle cx="170" cy="30" r="5.5" fill="#EDE8DC"/><circle cx="530" cy="55" r="6" fill="#EDE8DC"/>'
+  + '</svg>';
+
+function visHTML(m){
+  if (m.vis === 'space') return '<div class="vis vis-space"></div>';
+  if (m.vis === 'time') {
+    var dias = '';
+    for (var i = 0; i < 6; i++) dias += '<span class="dia" style="left:' + (4 + i * 18.4) + '%"></span>';
+    return '<div class="vis vis-time"><div class="track">' + dias + '</div></div>';
+  }
+  if (m.vis === 'bonds') return '<div class="vis vis-bonds">' + BONDS_SVG + '</div>';
+  return '<div class="vis vis-why"><div class="q">?</div><div class="lines"><i></i><i></i><i></i></div></div>';
+}
+function statVal(s){ return (typeof s.v === 'number') ? grp(s.v) : tx(s.v); }
+
+function render(){
+  document.documentElement.lang = lang === 'zht' ? 'zh-Hant' : lang;
+  document.getElementById('t-title').textContent = tx(T.title);
+  document.getElementById('t-sub').textContent = tx(T.sub);
+  document.getElementById('t-basis').textContent = tx(T.basis);
+  document.getElementById('t-foot').textContent = tx(T.foot);
+  document.title = tx(T.title) + ' | Christopher Studio';
+
+  modeBar.innerHTML = '';
+  MODES.forEach(function(m){
+    var b = document.createElement('button');
+    b.className = 'mtab' + (m.id === current ? ' on' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', m.id === current ? 'true' : 'false');
+    var nm = document.createElement('span'); nm.className = 'mt-name'; nm.textContent = tx(m.tab);
+    var ds = document.createElement('span'); ds.className = 'mt-dest'; ds.textContent = tx(m.dest);
+    b.appendChild(nm); b.appendChild(ds);
+    b.addEventListener('click', function(){
+      current = m.id;
+      try { history.replaceState(null, '', '#' + m.id); } catch(e){}
+      render();
+    });
+    modeBar.appendChild(b);
+  });
+
+  panelsEl.innerHTML = '';
+  MODES.forEach(function(m){
+    if (m.id !== current) return;
+    var sec = document.createElement('section');
+    sec.className = 'panel';
+    sec.setAttribute('role', 'tabpanel');
+    var html = visHTML(m) + '<div class="pbody">'
+      + '<div class="destrow"><span class="destlabel"></span><span class="destname"></span><span class="destpath"></span></div>'
+      + '<h2></h2><p class="tag"></p><p class="desc"></p>'
+      + '<div class="stats"></div><ul class="points"></ul>'
+      + '<a class="go" href="' + m.href + '"></a></div>';
+    sec.innerHTML = html;
+    sec.querySelector('.destlabel').textContent = tx(T.dest);
+    sec.querySelector('.destname').textContent = tx(m.dest);
+    sec.querySelector('.destpath').textContent = m.path;
+    sec.querySelector('h2').textContent = tx(m.tab);
+    sec.querySelector('.tag').textContent = tx(m.tag);
+    sec.querySelector('.desc').textContent = tx(m.desc);
+    var statsEl = sec.querySelector('.stats');
+    m.stats.forEach(function(s){
+      var d = document.createElement('div'); d.className = 'stat';
+      var sv = document.createElement('div'); sv.className = 'sv'; sv.textContent = statVal(s);
+      var sl = document.createElement('div'); sl.className = 'sl'; sl.textContent = tx(s.l);
+      d.appendChild(sv); d.appendChild(sl); statsEl.appendChild(d);
+    });
+    var ul = sec.querySelector('.points');
+    m.points.forEach(function(p){
+      var li = document.createElement('li'); li.textContent = tx(p); ul.appendChild(li);
+    });
+    sec.querySelector('a.go').textContent = tx(m.enter);
+    panelsEl.appendChild(sec);
+  });
+}
+
+var langSel = document.getElementById('langSel');
+langSel.value = lang;
+langSel.addEventListener('change', function(){ lang = langSel.value; render(); });
+render();
+</script>
+</body>
+</html>
