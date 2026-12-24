@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>時間の川 — River of Time | Christopher Studio</title>
+<meta name="description" content="ビッグバンから今日まで、STUDIO の全レコードを1本の時間の川で辿る。Every dated record in STUDIO, on one river of time from the Big Bang to today.">
+<style>
+:root{
+  --coal:#131418; --rack:#1C1D23; --rack2:#22232b; --edge:#33353D;
+  --bone:#EDE8DC; --dim:#A79F8E; --amber:#FFB340;
+  --display:"Bricolage Grotesque","Archivo Black","Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%;}
+body{
+  background:var(--coal); color:var(--bone);
+  font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  display:flex; flex-direction:column; height:100dvh; overflow:hidden;
+}
+header{
+  display:flex; align-items:center; gap:14px; padding:12px 18px 8px;
+  border-bottom:1px solid var(--edge); flex:0 0 auto;
+}
+.back{
+  color:var(--dim); text-decoration:none; font-family:var(--mono); font-size:12px;
+  border:1px solid var(--edge); border-radius:999px; padding:6px 12px; white-space:nowrap;
+}
+.back:hover{color:var(--amber); border-color:var(--amber);}
+.ttl{flex:1 1 auto; min-width:0;}
+h1{font-family:var(--display); font-size:clamp(20px,3.4vw,32px); letter-spacing:.02em; line-height:1.05;}
+.sub{color:var(--dim); font-size:clamp(11px,1.6vw,13.5px); margin-top:3px;}
+#langSel{
+  background:var(--rack); color:var(--bone); border:1px solid var(--edge);
+  border-radius:999px; padding:7px 10px; font-size:13px; flex:0 0 auto;
+}
+.basis{
+  flex:0 0 auto; padding:8px 18px; color:var(--dim); font-size:12px; line-height:1.55;
+  border-bottom:1px solid var(--edge); background:rgba(255,255,255,.015);
+}
+.controls{
+  flex:0 0 auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  padding:10px 18px;
+}
+.chip{
+  background:var(--rack); color:var(--bone); border:1px solid var(--edge);
+  border-radius:999px; padding:7px 13px; font-size:12.5px; cursor:pointer; font-family:inherit;
+}
+.chip:hover{border-color:var(--amber); color:var(--amber);}
+.chip.on{background:var(--amber); color:#131418; border-color:var(--amber); font-weight:700;}
+.spacer{flex:1 1 auto;}
+.zbtn{
+  width:38px; height:38px; border-radius:50%; border:1px solid var(--edge);
+  background:var(--rack); color:var(--bone); font-size:19px; cursor:pointer; line-height:1;
+}
+.zbtn:hover{border-color:var(--amber); color:var(--amber);}
+#stage{position:relative; flex:1 1 auto; min-height:0; overflow:hidden; touch-action:none; cursor:grab;}
+#stage:active{cursor:grabbing;}
+#cv{position:absolute; inset:0; width:100%; height:100%; display:block;}
+#rangeRead{
+  position:absolute; top:10px; left:12px; pointer-events:none;
+  background:rgba(19,20,24,.78); border:1px solid var(--edge); border-radius:999px;
+  padding:5px 12px; font-family:var(--mono); font-size:11.5px; color:var(--bone);
+  backdrop-filter:blur(4px); max-width:calc(100% - 24px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#popup{
+  position:absolute; z-index:5; width:min(320px, calc(100% - 24px));
+  background:var(--rack2); border:1px solid var(--edge); border-radius:18px;
+  padding:14px 16px 16px; box-shadow:0 18px 50px rgba(0,0,0,.55);
+}
+#popup .prow{display:flex; align-items:center; gap:7px; margin-bottom:7px;}
+#popup .dot{width:9px; height:9px; border-radius:50%; flex:0 0 auto;}
+#popup .rname{font-size:11px; letter-spacing:.14em; color:var(--dim); text-transform:uppercase;}
+#popup .px{margin-left:auto; background:none; border:none; color:var(--dim); font-size:17px; cursor:pointer; padding:2px 4px;}
+#popup h2{font-size:16.5px; line-height:1.4; font-weight:700;}
+#popup .yr{font-family:var(--mono); color:var(--amber); font-size:13px; margin-top:6px;}
+#popup .kind{color:var(--dim); font-size:11.5px; margin-top:2px;}
+#popup a.go{
+  display:inline-block; margin-top:12px; background:var(--amber); color:#131418;
+  font-weight:700; font-size:13.5px; text-decoration:none; border-radius:999px; padding:9px 18px;
+}
+.legend{
+  flex:0 0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+  padding:10px 18px; border-top:1px solid var(--edge);
+}
+.lchip{
+  display:inline-flex; align-items:center; gap:7px; background:var(--rack);
+  border:1px solid var(--edge); border-radius:999px; padding:6px 12px;
+  font-size:12px; color:var(--bone); cursor:pointer; font-family:inherit;
+}
+.lchip .dot{width:9px; height:9px; border-radius:50%;}
+.lchip .n{color:var(--dim); font-family:var(--mono); font-size:11px;}
+.lchip.off{opacity:.38;}
+.lchip.solo{border-color:var(--amber);}
+footer{
+  flex:0 0 auto; padding:8px 18px 12px; color:var(--dim); font-size:11.5px; line-height:1.5;
+}
+@media (max-width:560px){
+  header{padding:10px 12px 6px; gap:10px;}
+  .basis,.controls,.legend,footer{padding-left:12px; padding-right:12px;}
+  .back{padding:5px 9px; font-size:11px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../">← STUDIO</a>
+  <div class="ttl">
+    <h1 id="t-title">時間の川</h1>
+    <p class="sub" id="t-sub"></p>
+  </div>
+  <select id="langSel" aria-label="Language">
+    <option value="ja">日本語</option>
+    <option value="en">English</option>
+    <option value="ko">한국어</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="zh">简体中文</option>
+    <option value="zht">繁體中文</option>
+    <option value="pt">Português</option>
+    <option value="de">Deutsch</option>
+    <option value="it">Italiano</option>
+  </select>
+</header>
+<div class="basis" id="t-basis"></div>
+<div class="controls" id="eraBar">
+  <span class="spacer"></span>
+  <button class="zbtn" id="btnOut" aria-label="Zoom out">−</button>
+  <button class="zbtn" id="btnIn" aria-label="Zoom in">+</button>
+  <button class="chip" id="btnAll"></button>
+</div>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="rangeRead"></div>
+  <div id="popup" hidden>
+    <div class="prow"><span class="dot" id="p-dot"></span><span class="rname" id="p-room"></span><button class="px" id="p-x" aria-label="Close">✕</button></div>
+    <h2 id="p-title"></h2>
+    <div class="yr" id="p-year"></div>
+    <div class="kind" id="p-kind"></div>
+    <a class="go" id="p-go" href="#" target="_blank" rel="noopener"></a>
+  </div>
+</div>
+<div class="legend" id="legend"></div>
+<footer id="t-foot"></footer>
+
+<script src="timeline-data.js"></script>
+<script>
+'use strict';
+/* ===== 時間の川 — River of Time =====
+   配置の根拠：横軸は「今から何年前か（age）」の対数。w = log10(age+1)。
+   右端が現在（age 0）、左端がビッグバン（age 138億年）。
+   1目盛り（w が 1 減る）ごとに10倍、現在へ近づく。 */
+var NOW = 2026;
+var W_MAX = Math.log10(13800000000 + 1); // ビッグバン
+function wOf(year){ var age = NOW - year; if (age < 0) age = 0; return Math.log10(age + 1); }
+function yearOf(w){ return NOW - (Math.pow(10, w) - 1); }
+
+var ROOMS = {
+  civ:    { color:'#c97b2d', name:{ja:'文明',en:'Civilization',ko:'문명',es:'Civilización',fr:'Civilisation',zh:'文明',zht:'文明',pt:'Civilização',de:'Zivilisation',it:'Civiltà'} },
+  film:   { color:'#e8b34b', name:{ja:'映画',en:'Film',ko:'영화',es:'Cine',fr:'Cinéma',zh:'电影',zht:'電影',pt:'Cinema',de:'Film',it:'Cinema'} },
+  anime:  { color:'#ff7a9e', name:{ja:'アニメ',en:'Anime',ko:'애니메이션',es:'Anime',fr:'Anime',zh:'动漫',zht:'動漫',pt:'Anime',de:'Anime',it:'Anime'} },
+  art:    { color:'#c9a227', name:{ja:'美術',en:'Art',ko:'미술',es:'Arte',fr:'Art',zh:'美术',zht:'美術',pt:'Arte',de:'Kunst',it:'Arte'} },
+  papers: { color:'#7fd4c1', name:{ja:'論文',en:'Papers',ko:'논문',es:'Artículos',fr:'Articles',zh:'论文',zht:'論文',pt:'Artigos',de:'Aufsätze',it:'Articoli'} },
+  comics: { color:'#f2762e', name:{ja:'漫画',en:'Comics',ko:'만화',es:'Cómics',fr:'Bande dessinée',zh:'漫画',zht:'漫畫',pt:'Quadrinhos',de:'Comics',it:'Fumetti'} },
+  sound:  { color:'#4bc3e8', name:{ja:'音楽',en:'Music',ko:'음악',es:'Música',fr:'Musique',zh:'音乐',zht:'音樂',pt:'Música',de:'Musik',it:'Musica'} }
+};
+var ERAS = [
+  { id:'universe', ageLo:4.6e9, ageHi:1.38e10, col:'rgba(84,96,180,0.16)', name:{ja:'宇宙',en:'Universe',ko:'우주',es:'Universo',fr:'Univers',zh:'宇宙',zht:'宇宙',pt:'Universo',de:'Universum',it:'Universo'} },
+  { id:'earthlife', ageLo:5.41e8, ageHi:4.6e9, col:'rgba(38,110,120,0.15)', name:{ja:'地球と生命',en:'Earth & Life',ko:'지구와 생명',es:'La Tierra y la vida',fr:'La Terre et la vie',zh:'地球与生命',zht:'地球與生命',pt:'Terra e Vida',de:'Erde & Leben',it:'Terra e vita'} },
+  { id:'life', ageLo:6.6e7, ageHi:5.41e8, col:'rgba(52,140,84,0.13)', name:{ja:'生命の拡大',en:'Life Expands',ko:'생명의 확장',es:'La vida se expande',fr:"L'essor de la vie",zh:'生命扩张',zht:'生命擴張',pt:'Expansão da vida',de:'Entfaltung des Lebens',it:'Espansione della vita'} },
+  { id:'human', ageLo:12000, ageHi:6.6e7, col:'rgba(190,150,60,0.10)', name:{ja:'人類',en:'Humanity',ko:'인류',es:'Humanidad',fr:'Humanité',zh:'人类',zht:'人類',pt:'Humanidade',de:'Menschheit',it:'Umanità'} },
+  { id:'civilization', ageLo:526, ageHi:12000, col:'rgba(220,120,50,0.10)', name:{ja:'文明',en:'Civilization',ko:'문명',es:'Civilización',fr:'Civilisation',zh:'文明',zht:'文明',pt:'Civilização',de:'Zivilisation',it:'Civiltà'} },
+  { id:'modern', ageLo:0, ageHi:526, col:'rgba(255,179,64,0.10)', name:{ja:'近代・現代',en:'Modern Era',ko:'근대·현대',es:'Era moderna',fr:'Ère moderne',zh:'近代·现代',zht:'近代·現代',pt:'Era moderna',de:'Moderne',it:'Era moderna'} }
+];
+var ANCHORS = [
+  { y:-13800000000, ja:'ビッグバン', en:'Big Bang' },
+  { y:-4540000000, ja:'地球の誕生', en:'Earth forms' },
+  { y:-3800000000, ja:'最初の生命', en:'First life' },
+  { y:-541000000, ja:'カンブリア爆発', en:'Cambrian explosion' },
+  { y:-66000000, ja:'恐竜の絶滅', en:'Dinosaurs go extinct' },
+  { y:-300000, ja:'ホモ・サピエンス', en:'Homo sapiens' }
+];
+var T = {
+  title:{ja:'時間の川',en:'River of Time',ko:'시간의 강',es:'El río del tiempo',fr:'Le fleuve du temps',zh:'时间之河',zht:'時間之河',pt:'O rio do tempo',de:'Der Fluss der Zeit',it:'Il fiume del tempo'},
+  sub:{ja:'ビッグバンから今日まで、全てのレコードを1本の川で辿る',en:'Every record with a year, on one river from the Big Bang to today',ko:'빅뱅부터 오늘까지, 연도가 있는 모든 레코드를 하나의 강으로',es:'Todos los registros con año, en un solo río desde el Big Bang hasta hoy',fr:"Toutes les fiches datées, sur un seul fleuve, du Big Bang à aujourd'hui",zh:'从大爆炸到今天，把所有带年份的记录汇成一条河',zht:'從大爆炸到今天，把所有帶年份的記錄匯成一條河',pt:'Todos os registros com ano, em um só rio, do Big Bang até hoje',de:'Alle datierten Einträge in einem Fluss — vom Urknall bis heute',it:'Tutti i record con un anno, in un solo fiume, dal Big Bang a oggi'},
+  basis:{ja:'配置の根拠：横軸は「今から何年前か」の対数スケール（右へ進むほど現在に近づき、1目盛りで10倍近づく）。点は各室のデータに年のあるレコードだけ。世界遺産・無形遺産・世界の記憶は登録年、それ以外は成立・発表・公開の年。',
+    en:'How to read this river: the horizontal axis is a logarithmic scale of years before today (each step right is 10× closer to now). Dots are only records that carry a year in their room\u2019s data. World Heritage, Intangible Heritage and Memory of the World use their inscription year; everything else uses the year it was made, published or released.',
+    ko:'배치 근거: 가로축은 "지금으로부터 몇 년 전인가"의 로그 척도(오른쪽으로 갈수록 현재에 가까워지고, 한 칸이 10배). 점은 각 방의 데이터에 연도가 있는 레코드뿐. 세계유산·무형유산·세계의 기억은 등재 연도, 그 외는 성립·발표·공개 연도.',
+    es:'Cómo leer este río: el eje horizontal es una escala logarítmica de años antes de hoy (cada paso a la derecha es 10 veces más cerca del presente). Los puntos son solo registros con año en los datos de su sala. El Patrimonio Mundial, el Patrimonio Inmaterial y la Memoria del Mundo usan su año de inscripción; el resto, el año de creación, publicación o estreno.',
+    fr:"Comment lire ce fleuve : l'axe horizontal est une échelle logarithmique des années avant aujourd'hui (chaque pas vers la droite est 10 fois plus proche du présent). Les points sont uniquement les fiches dont les données portent une année. Le patrimoine mondial, immatériel et la Mémoire du monde utilisent leur année d'inscription ; les autres, leur année de création, de publication ou de sortie.",
+    zh:'如何读这条河：横轴是"距今多少年"的对数尺度（向右一格，离现在近10倍）。圆点仅为各房间数据中带有年份的记录。世界遗产、非物质文化遗产与世界记忆使用登录年份，其余使用成立、发表或公开年份。',
+    zht:'如何讀這條河：橫軸是「距今多少年」的對數尺度（向右一格，離現在近10倍）。圓點僅為各房間資料中帶有年份的記錄。世界遺產、非物質文化遺產與世界記憶使用登錄年份，其餘使用成立、發表或公開年份。',
+    pt:'Como ler este rio: o eixo horizontal é uma escala logarítmica de anos antes de hoje (cada passo à direita é 10 vezes mais perto do presente). Os pontos são apenas registros com ano nos dados de sua sala. O Patrimônio Mundial, o Patrimônio Imaterial e a Memória do Mundo usam o ano de inscrição; os demais, o ano de criação, publicação ou lançamento.',
+    de:'So liest man diesen Fluss: Die horizontale Achse ist eine logarithmische Skala der Jahre vor heute (jeder Schritt nach rechts ist 10-mal näher an der Gegenwart). Punkte sind nur Datensätze mit einer Jahresangabe. Welterbe, Immaterielles Erbe und Weltdokumentenerbe nutzen ihr Eintragungsjahr; alle anderen das Jahr ihrer Entstehung, Veröffentlichung oder Aufführung.',
+    it:'Come leggere questo fiume: l\u2019asse orizzontale è una scala logaritmica degli anni prima di oggi (ogni passo a destra è 10 volte più vicino al presente). I punti sono solo le schede con un anno nei dati della loro stanza. Il Patrimonio mondiale, immateriale e la Memoria del mondo usano l\u2019anno di iscrizione; gli altri, l\u2019anno di creazione, pubblicazione o uscita.'},
+  all:{ja:'全体',en:'All',ko:'전체',es:'Todo',fr:'Tout',zh:'全部',zht:'全部',pt:'Tudo',de:'Alles',it:'Tutto'},
+  goCard:{ja:'カードに行く',en:'Go to the card',ko:'카드로 가기',es:'Ir a la ficha',fr:'Aller à la fiche',zh:'前往卡片',zht:'前往卡片',pt:'Ir ao cartão',de:'Zur Karte',it:'Vai alla scheda'},
+  goRoom:{ja:'部屋に行く',en:'Go to the room',ko:'방으로 가기',es:'Ir a la sala',fr:'Aller à la salle',zh:'前往房间',zht:'前往房間',pt:'Ir à sala',de:'Zum Raum',it:'Vai alla stanza'},
+  inscribed:{ja:'登録年',en:'inscription year',ko:'등재 연도',es:'año de inscripción',fr:"année d'inscription",zh:'登录年份',zht:'登錄年份',pt:'ano de inscrição',de:'Eintragungsjahr',it:'anno di iscrizione'},
+  circaW:{ja:'約',en:'c.',ko:'약',es:'hacia',fr:'vers',zh:'约',zht:'約',pt:'cerca de',de:'um',it:'circa'},
+  now:{ja:'現在',en:'Now',ko:'현재',es:'Ahora',fr:'Maintenant',zh:'现在',zht:'現在',pt:'Agora',de:'Jetzt',it:'Ora'},
+  records:{ja:'件のレコード',en:'records',ko:'개의 레코드',es:'registros',fr:'fiches',zh:'条记录',zht:'條記錄',pt:'registros',de:'Einträge',it:'record'},
+  foot:{ja:'データは各室の現行データから機械生成。年アンカーの遡及が進むと、この川の点も自動で増える。',en:'Generated mechanically from each room\u2019s current data. As year anchors are backfilled, this river gains dots automatically.',ko:'데이터는 각 방의 현재 데이터에서 기계적으로 생성됩니다. 연도 앵커가 채워질수록 이 강의 점도 자동으로 늘어납니다.',es:'Generado mecánicamente a partir de los datos actuales de cada sala. A medida que se completen los años, este río ganará puntos automáticamente.',fr:'Généré mécaniquement à partir des données actuelles de chaque salle. À mesure que les années seront complétées, ce fleuve gagnera des points automatiquement.',zh:'由各房间的现行数据机械生成。随着年份锚点不断补齐，这条河的圆点也会自动增加。',zht:'由各房間的現行資料機械生成。隨著年份錨點不斷補齊，這條河的圓點也會自動增加。',pt:'Gerado mecanicamente a partir dos dados atuais de cada sala. À medida que os anos forem preenchidos, este rio ganhará pontos automaticamente.',de:'Mechanisch aus den aktuellen Daten jedes Raums erzeugt. Je mehr Jahresanker nachgetragen werden, desto mehr Punkte gewinnt dieser Fluss automatisch.',it:'Generato meccanicamente dai dati attuali di ogni stanza. Man mano che gli anni verranno completati, questo fiume guadagnerà punti automaticamente.'}
+};
+var AGE_T = {
+  ja:{e8:'{v}億年前',e4:'{v}万年前',ago:'{n}年前',bce:'紀元前{v}年',ce:'{v}年'},
+  en:{e9:'{v} billion years ago',e6:'{v} million years ago',ago:'{n} years ago',bce:'{v} BCE',ce:'{v}'},
+  ko:{e8:'{v}억 년 전',e4:'{v}만 년 전',ago:'{n}년 전',bce:'기원전 {v}년',ce:'{v}년'},
+  es:{e9:'hace {v} mil millones de años',e6:'hace {v} millones de años',ago:'hace {n} años',bce:'{v} a. C.',ce:'{v}'},
+  fr:{e9:"il y a {v} milliards d'années",e6:"il y a {v} millions d'années",ago:'il y a {n} ans',bce:'{v} av. J.-C.',ce:'{v}'},
+  zh:{e8:'{v}亿年前',e4:'{v}万年前',ago:'{n}年前',bce:'公元前{v}年',ce:'{v}年'},
+  zht:{e8:'{v}億年前',e4:'{v}萬年前',ago:'{n}年前',bce:'公元前{v}年',ce:'{v}年'},
+  pt:{e9:'há {v} bilhões de anos',e6:'há {v} milhões de anos',ago:'há {n} anos',bce:'{v} a.C.',ce:'{v}'},
+  de:{e9:'vor {v} Milliarden Jahren',e6:'vor {v} Millionen Jahren',ago:'vor {n} Jahren',bce:'{v} v. Chr.',ce:'{v}'},
+  it:{e9:'{v} miliardi di anni fa',e6:'{v} milioni di anni fa',ago:'{n} anni fa',bce:'{v} a.C.',ce:'{v}'}
+};
+var LANGS = ['ja','en','ko','es','fr','zh','zht','pt','de','it'];
+var lang = 'ja';
+try { var q = new URLSearchParams(location.search).get('lang'); if (q && LANGS.indexOf(q) >= 0) lang = q; } catch(e){}
+function tx(d){ return d[lang] || d.en || d.ja; }
+function num(v){ return parseFloat(v.toFixed(2)).toLocaleString('en-US'); }
+function grp(n){ return Math.round(n).toLocaleString('en-US'); }
+function fmtAge(age){
+  var A = AGE_T[lang] || AGE_T.en;
+  if (A.e8 && age >= 1e8) return A.e8.replace('{v}', num(age/1e8));
+  if (A.e9 && age >= 1e9) return A.e9.replace('{v}', num(age/1e9));
+  if (A.e6 && age >= 1e6) return A.e6.replace('{v}', num(age/1e6));
+  if (A.e4 && age >= 1e4) return A.e4.replace('{v}', num(age/1e4));
+  return A.ago.replace('{n}', grp(age));
+}
+function fmtYear(year){
+  var A = AGE_T[lang] || AGE_T.en;
+  if (year >= 1) return A.ce.replace('{v}', String(year));
+  var age = NOW - year;
+  if (age >= 100000) return fmtAge(age);
+  return A.bce.replace('{v}', String(1 - year));
+}
+
+/* ===== データ整形 ===== */
+var RECS = [];
+(function(){
+  var raw = window.TIMELINE_RECORDS || [];
+  for (var i = 0; i < raw.length; i++){
+    var r = raw[i];
+    var s = (r[1] + '|' + r[2] + '|' + r[0]);
+    var h = 0; for (var j = 0; j < s.length; j++){ h = ((h * 31) + s.charCodeAt(j)) >>> 0; }
+    RECS.push({ y:r[0], room:r[1], ja:r[2], en:r[3], u:r[4], k:r[5], w:wOf(r[0]), h:(h % 10000) / 10000 });
+  }
+})();
+var counts = {};
+RECS.forEach(function(r){ counts[r.room] = (counts[r.room] || 0) + 1; });
+
+/* ===== ビュー状態 ===== */
+var view = { c: W_MAX / 2, s: W_MAX };
+var roomFilter = null;
+var stage = document.getElementById('stage');
+var cv = document.getElementById('cv');
+var ctx = cv.getContext('2d');
+var Wpx = 0, Hpx = 0, DPR = 1;
+function resize(){
+  var r = stage.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  Wpx = Math.max(200, r.width); Hpx = Math.max(200, r.height);
+  cv.width = Wpx * DPR; cv.height = Hpx * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  draw();
+}
+function xOfW(w){ return (view.c + view.s / 2 - w) / view.s * Wpx; }
+function clampView(){
+  if (view.s > W_MAX * 1.05) view.s = W_MAX * 1.05;
+  if (view.s < 0.015) view.s = 0.015;
+  var half = view.s / 2;
+  if (view.c - half < -0.03) view.c = half - 0.03;
+  if (view.c + half > W_MAX + 0.03) view.c = W_MAX + 0.03 - half;
+}
+var needDraw = false;
+function requestDraw(){ if (!needDraw){ needDraw = true; requestAnimationFrame(function(){ needDraw = false; draw(); }); } }
+
+var lastPts = [];
+function draw(){
+  if (!Wpx) return;
+  ctx.clearRect(0, 0, Wpx, Hpx);
+  var axisH = 44, topPad = 26;
+  var riverTop = Hpx * 0.16, riverBot = Hpx - axisH - 8;
+  var riverMid = (riverTop + riverBot) / 2;
+  // 時代バンド
+  ERAS.forEach(function(e){
+    var x1 = xOfW(Math.log10(e.ageHi + 1)), x2 = xOfW(Math.log10(e.ageLo + 1));
+    var xa = Math.min(x1, x2), xb = Math.max(x1, x2);
+    if (xb < 0 || xa > Wpx) return;
+    ctx.fillStyle = e.col;
+    ctx.fillRect(Math.max(0, xa), 0, Math.min(Wpx, xb) - Math.max(0, xa), Hpx - axisH);
+    if (xb - xa > 64){
+      ctx.fillStyle = 'rgba(237,232,220,0.55)';
+      ctx.font = '600 11px "Avenir Next", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(tx(e.name), (Math.max(0, xa) + Math.min(Wpx, xb)) / 2, 16);
+    }
+  });
+  // 川の流れ（帯）
+  var grad = ctx.createLinearGradient(0, riverTop, 0, riverBot);
+  grad.addColorStop(0, 'rgba(90,150,220,0.02)');
+  grad.addColorStop(0.5, 'rgba(90,150,220,0.10)');
+  grad.addColorStop(1, 'rgba(90,150,220,0.02)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, riverTop, Wpx, riverBot - riverTop);
+  ctx.fillStyle = 'rgba(140,190,255,0.13)';
+  ctx.fillRect(0, riverMid - 0.5, Wpx, 1);
+  // アンカー（目盛りの節目）
+  ctx.textAlign = 'center';
+  var lastLblX = -999, lblRow = 0;
+  ANCHORS.forEach(function(a){
+    var x = xOfW(wOf(a.y));
+    if (x < -80 || x > Wpx + 80) return;
+    ctx.strokeStyle = 'rgba(237,232,220,0.20)';
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath(); ctx.moveTo(x, topPad); ctx.lineTo(x, riverBot); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.save();
+    ctx.translate(Math.max(6, Math.min(Wpx - 6, x)), riverMid); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = '#EDE8DC';
+    ctx.fillRect(-4, -4, 8, 8);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(237,232,220,0.85)';
+    ctx.font = '600 11.5px "Avenir Next", system-ui, sans-serif';
+    var label = lang === 'ja' ? a.ja : a.en;
+    var lx = Math.max(46, Math.min(Wpx - 46, x));
+    if (Math.abs(lx - lastLblX) < 112) lblRow = (lblRow + 1) % 3; else lblRow = 0;
+    lastLblX = lx;
+    ctx.fillText(label, lx, riverTop - 8 - lblRow * 15);
+  });
+  // レコード
+  lastPts = [];
+  var showLabels = true;
+  var visCount = 0;
+  var pts = [];
+  for (var i = 0; i < RECS.length; i++){
+    var r = RECS[i];
+    var x = xOfW(r.w);
+    if (x < -6 || x > Wpx + 6) continue;
+    visCount++;
+    var y = riverTop + 14 + r.h * (riverBot - riverTop - 28);
+    pts.push({ r:r, x:x, y:y });
+  }
+  if (visCount > 110) showLabels = false;
+  var rad = view.s < 1.4 ? 3.1 : 2.3;
+  pts.forEach(function(p){
+    var dim = roomFilter && p.r.room !== roomFilter;
+    ctx.globalAlpha = dim ? 0.07 : 0.88;
+    ctx.fillStyle = ROOMS[p.r.room] ? ROOMS[p.r.room].color : '#EDE8DC';
+    ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  lastPts = pts;
+  // ラベル（拡大時）
+  if (showLabels && pts.length){
+    ctx.font = '11px "Avenir Next", system-ui, sans-serif';
+    var placed = [];
+    var sorted = pts.slice().sort(function(a, b){ return a.x - b.x; });
+    for (var k = 0; k < sorted.length; k++){
+      var p = sorted[k];
+      if (roomFilter && p.r.room !== roomFilter) continue;
+      var title = (lang === 'ja' ? p.r.ja : p.r.en) || p.r.en || p.r.ja;
+      if (title.length > 20) title = title.slice(0, 20) + '…';
+      var tw = ctx.measureText(title).width;
+      var lx = Math.max(2, Math.min(Wpx - tw - 2, p.x - tw / 2));
+      var tries = [p.y - 18, p.y + 16, p.y - 32, p.y + 30];
+      var done = false;
+      for (var t = 0; t < tries.length && !done; t++){
+        var ly = tries[t];
+        if (ly < topPad + 12 || ly > riverBot - 2) continue;
+        var hit = false;
+        for (var m = 0; m < placed.length; m++){
+          var q = placed[m];
+          if (Math.abs(q.y - ly) < 13 && lx < q.x + q.w && lx + tw > q.x){ hit = true; break; }
+        }
+        if (!hit){
+          ctx.fillStyle = 'rgba(19,20,24,0.65)';
+          ctx.fillRect(lx - 3, ly - 10, tw + 6, 14);
+          ctx.fillStyle = 'rgba(237,232,220,0.92)';
+          ctx.textAlign = 'left';
+          ctx.fillText(title, lx, ly);
+          placed.push({ x: lx, y: ly, w: tw });
+          done = true;
+        }
+      }
+    }
+  }
+  drawAxis(axisH);
+  updateRange(visCount);
+}
+function drawAxis(axisH){
+  var yBase = Hpx - axisH + 12;
+  ctx.strokeStyle = 'rgba(237,232,220,0.25)';
+  ctx.beginPath(); ctx.moveTo(0, yBase); ctx.lineTo(Wpx, yBase); ctx.stroke();
+  ctx.font = '10.5px "IBM Plex Mono", ui-monospace, monospace';
+  ctx.fillStyle = 'rgba(167,159,142,0.95)';
+  ctx.textAlign = 'center';
+  var drawn = [];
+  function tick(x, label){
+    if (x < 34 || x > Wpx - 34) return;
+    for (var i = 0; i < drawn.length; i++) if (Math.abs(drawn[i] - x) < 66) return;
+    drawn.push(x);
+    ctx.strokeStyle = 'rgba(237,232,220,0.30)';
+    ctx.beginPath(); ctx.moveTo(x, yBase); ctx.lineTo(x, yBase + 5); ctx.stroke();
+    ctx.fillText(label, x, yBase + 20);
+  }
+  if (view.s >= 0.5){
+    for (var k = 0; k <= 10; k++){
+      [1, 2, 5].forEach(function(m){
+        var age = m * Math.pow(10, k);
+        tick(xOfW(Math.log10(age + 1)), fmtAge(age));
+      });
+    }
+    tick(xOfW(0), tx(T.now));
+  } else {
+    var yL = yearOf(view.c + view.s / 2), yR = yearOf(view.c - view.s / 2);
+    var span = Math.max(1, yR - yL);
+    var steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
+    var step = steps[steps.length - 1];
+    for (var i = 0; i < steps.length; i++){ if (span / steps[i] <= Wpx / 76){ step = steps[i]; break; } }
+    var start = Math.ceil(yL / step) * step;
+    for (var y = start; y <= yR; y += step){
+      if (y === 0) continue;
+      tick(xOfW(wOf(y)), fmtYear(y));
+    }
+    tick(xOfW(0), tx(T.now));
+  }
+}
+function updateRange(visCount){
+  var yL = Math.max(yearOf(view.c + view.s / 2), -13800000000), yR = yearOf(view.c - view.s / 2);
+  var el = document.getElementById('rangeRead');
+  el.textContent = fmtYear(Math.floor(yL)) + ' — ' + (yR >= NOW ? tx(T.now) : fmtYear(Math.ceil(yR))) + '  ·  ' + visCount.toLocaleString('en-US') + ' / ' + RECS.length.toLocaleString('en-US');
+}
+
+/* ===== 操作 ===== */
+function zoomAt(cx, factor){
+  var wAt = view.c + view.s / 2 - (cx / Wpx) * view.s;
+  view.s = view.s * factor;
+  clampView();
+  view.c = wAt - view.s / 2 + (cx / Wpx) * view.s;
+  clampView();
+  requestDraw();
+}
+function animateView(c, s){
+  var c0 = view.c, s0 = view.s, t0 = performance.now();
+  var dur = 450;
+  function step(t){
+    var p = Math.min(1, (t - t0) / dur);
+    var e = 1 - Math.pow(1 - p, 3);
+    view.c = c0 + (c - c0) * e;
+    view.s = s0 + (s - s0) * e;
+    clampView(); draw();
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var eraBar = document.getElementById('eraBar');
+ERAS.forEach(function(e){
+  var b = document.createElement('button');
+  b.className = 'chip'; b.dataset.era = e.id;
+  b.textContent = tx(e.name);
+  b.addEventListener('click', function(){
+    var wHi = Math.log10(e.ageHi + 1), wLo = Math.log10(e.ageLo + 1);
+    var span = (wHi - wLo) * 1.12;
+    animateView((wHi + wLo) / 2, span);
+    hidePopup();
+  });
+  eraBar.insertBefore(b, eraBar.querySelector('.spacer'));
+});
+document.getElementById('btnAll').addEventListener('click', function(){ animateView(W_MAX / 2, W_MAX); hidePopup(); });
+document.getElementById('btnIn').addEventListener('click', function(){ animateView(view.c, view.s * 0.45); });
+document.getElementById('btnOut').addEventListener('click', function(){ animateView(view.c, view.s * 2.2); });
+
+var pointers = new Map();
+var dragMoved = 0, pinchD0 = 0, pinchS0 = 0, pinchC0 = 0, pinchMid = 0;
+stage.addEventListener('pointerdown', function(ev){
+  stage.setPointerCapture(ev.pointerId);
+  pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  dragMoved = 0;
+  if (pointers.size === 2){
+    var ps = Array.from(pointers.values());
+    pinchD0 = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+    pinchS0 = view.s; pinchC0 = view.c;
+    var rect = stage.getBoundingClientRect();
+    pinchMid = (ps[0].x + ps[1].x) / 2 - rect.left;
+  }
+});
+stage.addEventListener('pointermove', function(ev){
+  if (!pointers.has(ev.pointerId)) return;
+  var prev = pointers.get(ev.pointerId);
+  var dx = ev.clientX - prev.x;
+  pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  if (pointers.size === 1){
+    if (Math.abs(dx) > 0){ view.c += dx / Wpx * view.s; dragMoved += Math.abs(dx); clampView(); requestDraw(); }
+  } else if (pointers.size === 2){
+    var ps = Array.from(pointers.values());
+    var d = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+    if (pinchD0 > 0 && d > 0){
+      var rect = stage.getBoundingClientRect();
+      var wAt = pinchC0 + pinchS0 / 2 - (pinchMid / Wpx) * pinchS0;
+      view.s = pinchS0 * (pinchD0 / d);
+      clampView();
+      view.c = wAt - view.s / 2 + (pinchMid / Wpx) * view.s;
+      clampView(); dragMoved = 99;
+      requestDraw();
+    }
+  }
+});
+function endPointer(ev){
+  var wasDrag = dragMoved > 6;
+  pointers.delete(ev.pointerId);
+  if (!wasDrag && ev.type === 'pointerup' && pointers.size === 0){
+    var rect = stage.getBoundingClientRect();
+    handleTap(ev.clientX - rect.left, ev.clientY - rect.top);
+  }
+}
+stage.addEventListener('pointerup', endPointer);
+stage.addEventListener('pointercancel', function(ev){ pointers.delete(ev.pointerId); });
+stage.addEventListener('wheel', function(ev){
+  ev.preventDefault();
+  var rect = stage.getBoundingClientRect();
+  var f = ev.deltaY > 0 ? 1.18 : 0.85;
+  zoomAt(ev.clientX - rect.left, f);
+}, { passive: false });
+stage.addEventListener('dblclick', function(ev){
+  var rect = stage.getBoundingClientRect();
+  zoomAt(ev.clientX - rect.left, 0.4);
+});
+
+/* ===== ポップアップ ===== */
+var popup = document.getElementById('popup');
+function hidePopup(){ popup.hidden = true; }
+document.getElementById('p-x').addEventListener('click', hidePopup);
+function handleTap(x, y){
+  var best = null, bd = 20 * 20;
+  for (var i = 0; i < lastPts.length; i++){
+    var p = lastPts[i];
+    if (roomFilter && p.r.room !== roomFilter) continue;
+    var d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
+    if (d < bd){ bd = d; best = p; }
+  }
+  if (!best){ hidePopup(); return; }
+  var r = best.r;
+  document.getElementById('p-dot').style.background = ROOMS[r.room] ? ROOMS[r.room].color : '#EDE8DC';
+  document.getElementById('p-room').textContent = ROOMS[r.room] ? tx(ROOMS[r.room].name) : r.room;
+  document.getElementById('p-title').textContent = (lang === 'ja' ? r.ja : r.en) || r.en || r.ja;
+  var ys = fmtYear(r.y);
+  if (r.k === 'circa') ys = tx(T.circaW) + ' ' + ys;
+  document.getElementById('p-year').textContent = ys;
+  document.getElementById('p-kind').textContent = r.k === 'inscribed' ? tx(T.inscribed) : '';
+  var go = document.getElementById('p-go');
+  go.href = r.u;
+  go.textContent = /[?#]/.test(r.u) ? tx(T.goCard) : tx(T.goRoom);
+  popup.hidden = false;
+  var pw = Math.min(320, Wpx - 24);
+  var lx = Math.max(12, Math.min(Wpx - pw - 12, best.x - pw / 2));
+  var ly = best.y > Hpx * 0.55 ? Math.max(12, best.y - 190) : best.y + 18;
+  popup.style.left = lx + 'px';
+  popup.style.top = ly + 'px';
+}
+
+/* ===== 凡例 ===== */
+var legend = document.getElementById('legend');
+function buildLegend(){
+  legend.innerHTML = '';
+  Object.keys(ROOMS).forEach(function(k){
+    if (!counts[k]) return;
+    var b = document.createElement('button');
+    b.className = 'lchip' + (roomFilter === k ? ' solo' : (roomFilter ? ' off' : ''));
+    b.innerHTML = '';
+    var d = document.createElement('span'); d.className = 'dot'; d.style.background = ROOMS[k].color;
+    var nm = document.createElement('span'); nm.textContent = tx(ROOMS[k].name);
+    var n = document.createElement('span'); n.className = 'n'; n.textContent = counts[k].toLocaleString('en-US');
+    b.appendChild(d); b.appendChild(nm); b.appendChild(n);
+    b.addEventListener('click', function(){
+      roomFilter = roomFilter === k ? null : k;
+      buildLegend(); draw();
+    });
+    legend.appendChild(b);
+  });
+}
+
+/* ===== 言語 ===== */
+var langSel = document.getElementById('langSel');
+langSel.value = lang;
+function applyLang(){
+  document.documentElement.lang = lang === 'zht' ? 'zh-Hant' : lang;
+  document.getElementById('t-title').textContent = tx(T.title);
+  document.getElementById('t-sub').textContent = tx(T.sub);
+  document.getElementById('t-basis').textContent = tx(T.basis);
+  document.getElementById('btnAll').textContent = tx(T.all);
+  document.getElementById('t-foot').textContent = tx(T.foot);
+  document.title = tx(T.title) + ' | Christopher Studio';
+  var chips = eraBar.querySelectorAll('[data-era]');
+  chips.forEach(function(ch){
+    var e = ERAS.filter(function(x){ return x.id === ch.dataset.era; })[0];
+    if (e) ch.textContent = tx(e.name);
+  });
+  buildLegend();
+  hidePopup();
+  draw();
+}
+langSel.addEventListener('change', function(){ lang = langSel.value; applyLang(); });
+
+window.addEventListener('resize', resize);
+applyLang();
+resize();
+</script>
+</body>
+</html>
