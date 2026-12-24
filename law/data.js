@@ -1,4 +1,4 @@
-/* LAW room card data — 56 cards. JP statutes verified against e-Gov; EN law names/titles from Japanese Law Translation where available (enTitle null = no official EN translation confirmed). World diffs sourced from official statutes of each country. */
+/* LAW room card data — 74 cards. JP statutes verified against e-Gov; EN law names/titles from Japanese Law Translation where available (enTitle null = no official EN translation confirmed). World diffs sourced from official statutes of each country. */
 const CARDS = [
  {
   "id": "shop-consumer",
@@ -357,6 +357,56 @@ const CARDS = [
      "en": "In Germany, minors aged 7 and over have limited legal capacity and can contract effectively only within the frame of their legal representatives' consent."
     },
     "source": "https://www.gesetze-im-internet.de/bgb/__106.html"
+   }
+  ]
+ },
+ {
+  "id": "shop-pharma",
+  "scene": "shop",
+  "motif": "shield",
+  "law": "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律",
+  "lawName": {
+   "ja": "医薬品医療機器等法（薬機法）",
+   "en": "Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices"
+  },
+  "articleLabel": {
+   "ja": "第66条",
+   "en": "Art. 66"
+  },
+  "quote": "何人も、医薬品、医薬部外品、化粧品、医療機器又は再生医療等製品の名称、製造方法、効能、効果又は性能に関して、明示的であると暗示的であるとを問わず、虚偽又は誇大な記事を広告し、記述し、又は流布してはならない。",
+  "enTitle": "Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices — Article 66 (Prohibition of false or exaggerated advertising)",
+  "source": "https://laws.e-gov.go.jp/law/335AC0000000145",
+  "title": {
+   "ja": "薬の広告の線引き",
+   "en": "Drawing the line in medicine advertising"
+  },
+  "one": {
+   "ja": "医薬品などの効能について、虚偽や誇大な広告は禁止。『必ず治る』『誰でも痩せる』は、薬機法66条に触れる表現。",
+   "en": "False or exaggerated advertising of a medicine's efficacy is prohibited. 'Guaranteed to cure' or 'anyone can slim down' crosses Article 66 of the PMD Act."
+  },
+  "story": {
+   "ja": "サプリや市販薬の紹介で『飲むだけで治る』と書いたらどうなるか。薬機法66条は、明示でも暗示でも、虚偽・誇大な記事の広告や流布を禁じます。お薬の情報を扱う側にとって、効き目の言い方には法律の物差しがある——紹介文の一文ごとに、その物差しを当てる習慣が要ります。",
+   "en": "What if a post on supplements or OTC medicine says 'just take it and you'll be cured'? Article 66 of the PMD Act bans false or exaggerated advertising, explicit or implied. For anyone publishing medicine information, efficacy claims are measured by a legal ruler — one to apply to every sentence you write."
+  },
+  "view": {
+   "ja": "薬機法（旧・薬事法）は1960年、戦後の薬害の経験を背景に整えられた。66条の誇大広告禁止は、承認された効能効果の範囲を超える表現を封じ、医薬品の情報の信頼を守る砦。SNSの口コミ風広告やインフルエンサー紹介が増えるほど、『広告』の範囲と暗示的表現の認定が、法学と実務の最前線になっている。",
+   "en": "The PMD Act (formerly the Pharmaceutical Affairs Act) was consolidated in 1960 against a backdrop of drug-induced harm. Article 66's ban on exaggerated advertising seals off claims beyond approved efficacy, defending trust in medicine information. As review-style social ads multiply, the reach of 'advertising' and implied claims sits at the front line of scholarship and practice."
+  },
+  "world": [
+   {
+    "c": "DE",
+    "text": {
+     "ja": "ドイツでは、医薬品の流通は薬局に限定されるものが多く、処方薬は薬局でのみ交付できるなど、医薬品法が販売の形を厳格に定める。",
+     "en": "In Germany, many medicines may be dispensed only through pharmacies — prescription medicines exclusively so — with the Medicines Act strictly shaping how drugs are sold."
+    },
+    "source": "https://www.gesetze-im-internet.de/amg_1976/__43.html"
+   }
+  ],
+  "links": [
+   {
+    "u": "../medicine-guide/",
+    "ja": "お薬ガイド",
+    "en": "MEDICINE"
    }
   ]
  },
@@ -741,6 +791,266 @@ const CARDS = [
      "en": "In the United Kingdom, the Employment Rights Act guarantees employees an itemised pay statement showing gross pay, deductions and net pay when wages are paid."
     },
     "source": "https://www.legislation.gov.uk/ukpga/1996/18/section/8"
+   }
+  ]
+ },
+ {
+  "id": "work-food",
+  "scene": "work",
+  "motif": "shield",
+  "law": "食品衛生法",
+  "lawName": {
+   "ja": "食品衛生法",
+   "en": "Food Sanitation Act"
+  },
+  "articleLabel": {
+   "ja": "第55条",
+   "en": "Art. 55"
+  },
+  "quote": "前条に規定する営業を営もうとする者は、厚生労働省令で定めるところにより、都道府県知事の許可を受けなければならない。",
+  "enTitle": "Food Sanitation Act — Article 55 (Business license)",
+  "source": "https://laws.e-gov.go.jp/law/322AC0000000233",
+  "title": {
+   "ja": "飲食店の営業許可",
+   "en": "The food business licence"
+  },
+  "one": {
+   "ja": "飲食店などの営業は、都道府県知事の許可制。カウンターの向こう側は、許可と衛生基準で守られている。",
+   "en": "Restaurants and similar businesses need a prefectural governor's licence. Behind the counter, permits and hygiene standards stand guard."
+  },
+  "story": {
+   "ja": "バーやカフェで働くとき、店の壁のどこかに営業許可証が掲げられている。食品衛生法55条は、飲食店営業などに都道府県知事の許可を求め、施設が基準に合えば許可しなければならないと定めます。2021年改正では許可業種が見直され、届出制の業種も整理されました。",
+   "en": "Work in a bar or café and somewhere on the wall hangs a business licence. Article 55 of the Food Sanitation Act requires a governor's licence for businesses such as restaurants, and says the licence must be granted when the facility meets the standards. The 2021 reform reorganised which trades need licences and which need only notification."
+  },
+  "view": {
+   "ja": "食品衛生法は1947年、戦後の食糧事情の中で生まれた公衆衛生の基幹法。食中毒の防止という目的のために、営業許可・施設基準・食品衛生責任者という仕組みを積み上げてきた。2018年改正ではHACCP（危害分析に基づく衛生管理）が制度化され、許可制の条文の背後にある『予防の科学』が法律に書き込まれた転換点だった。",
+   "en": "The Food Sanitation Act of 1947 is the backbone of public-health law, built amid postwar food scarcity. To prevent food poisoning it layered licences, facility standards and hygiene supervisors. The 2018 reform institutionalised HACCP — hazard-analysis-based hygiene management — writing the science of prevention into the law behind articles like this one."
+  },
+  "world": [
+   {
+    "c": "UK",
+    "text": {
+     "ja": "英国では、食品事業は食品安全法のもとで規制され、事業の登録と衛生基準の遵守が求められる。",
+     "en": "In the United Kingdom, food businesses are regulated under the Food Safety Act 1990, with registration and hygiene standards required."
+    },
+    "source": "https://www.legislation.gov.uk/ukpga/1990/16"
+   }
+  ],
+  "links": [
+   {
+    "u": "../cocktails/",
+    "ja": "カクテルの間",
+    "en": "COCKTAILS"
+   }
+  ]
+ },
+ {
+  "id": "work-liquor",
+  "scene": "work",
+  "motif": "vase",
+  "law": "酒税法",
+  "lawName": {
+   "ja": "酒税法",
+   "en": "Liquor Tax Act"
+  },
+  "articleLabel": {
+   "ja": "第9条",
+   "en": "Art. 9"
+  },
+  "quote": "酒類の販売業又は販売の代理業若しくは媒介業をしようとする者は、政令で定める手続により、販売場ごとにその販売場の所在地の所轄税務署長の免許を受けなければならない。ただし、酒類製造者がその製造免許を受けた製造場においてする酒類の販売業及び酒場、料理店その他酒類をもつぱら自己の営業場において飲用に供する業については、この限りでない。",
+  "enTitle": "Liquor Tax Act — Article 9 (License for selling liquor)",
+  "source": "https://laws.e-gov.go.jp/law/328AC0000000006",
+  "title": {
+   "ja": "酒を売る免許、出す免許",
+   "en": "Licences to sell liquor — and the bar exception"
+  },
+  "one": {
+   "ja": "酒類の販売には税務署長の免許が必要。ただしバーや料理店が店内で飲ませる業は免許の対象外——この線引きが肝。",
+   "en": "Selling liquor requires a tax office licence — but bars and restaurants serving drinks on the premises are expressly outside it. That line is the point."
+  },
+  "story": {
+   "ja": "酒屋を開くには酒類販売業免許が要るのに、バーにはその免許がない。酒税法9条1項ただし書が、酒場・料理店など『営業場で飲用に供する業』を免許の対象から外しているからです。バーテンダーの現場は酒税法の外ではなく、条文の線引きの内側に立っている——知るとカウンターの景色が少し変わります。",
+   "en": "A liquor shop needs a sales licence, yet a bar has none. The proviso to Article 9(1) of the Liquor Tax Act excludes businesses that serve liquor for consumption on their own premises. The bartender's workplace is not outside the Act — it stands inside the line the text draws, and knowing that changes how the counter looks."
+  },
+  "view": {
+   "ja": "酒税法は税法でありながら、免許制を通じて酒の流通全体を設計してきた。販売免許の要件（人的・場所的・経営基礎の基準）は、長く小売店の需給調整の道具にもなった。ただし書の『飲用に供する業』の除外は、販売と提供を分ける日本独特の線引きで、コンビニのイートインや角打ちのような境界事例のたびに議論を呼ぶ。税の法律が暮らしの風景を形作る好例である。",
+   "en": "Though a tax statute, the Liquor Tax Act has designed the whole distribution of alcohol through licensing. Sales-licence criteria long doubled as tools for balancing shop numbers. The proviso excluding on-premises service is a distinctly Japanese line between selling and serving, debated at every borderline case from convenience-store eat-in corners to standing bars. A tax law quietly shaping everyday scenery."
+  },
+  "world": [
+   {
+    "c": "UK",
+    "text": {
+     "ja": "英国では、酒類の販売には拠点ごとの施設免許と個人免許の仕組みがあり、2003年ライセンシング法がその枠組みを定める。",
+     "en": "In the United Kingdom, alcohol sales run on premises and personal licences under the framework of the Licensing Act 2003."
+    },
+    "source": "https://www.legislation.gov.uk/ukpga/2003/17/section/1"
+   }
+  ],
+  "links": [
+   {
+    "u": "../cocktails/",
+    "ja": "カクテルの間",
+    "en": "COCKTAILS"
+   },
+   {
+    "u": "../tobacco/",
+    "ja": "タバコの間",
+    "en": "TOBACCO"
+   }
+  ]
+ },
+ {
+  "id": "work-underage",
+  "scene": "work",
+  "motif": "hourglass",
+  "law": "二十歳未満ノ者ノ飲酒ノ禁止ニ関スル法律",
+  "lawName": {
+   "ja": "二十歳未満ノ者ノ飲酒ノ禁止ニ関スル法律",
+   "en": "Act Prohibiting Minors from Drinking Alcohol"
+  },
+  "articleLabel": {
+   "ja": "第1条",
+   "en": "Art. 1"
+  },
+  "quote": "営業者ニシテ其ノ業態上酒類ヲ販売又ハ供与スル者ハ二十歳未満ノ者ノ飲用ニ供スルコトヲ知リテ酒類ヲ販売又ハ供与スルコトヲ得ス",
+  "enTitle": null,
+  "source": "https://laws.e-gov.go.jp/law/211AC1000000020",
+  "title": {
+   "ja": "二十歳未満には出さない",
+   "en": "Never serve under twenty"
+  },
+  "one": {
+   "ja": "二十歳未満の飲酒は禁止（1項）。知りながら酒を売ったり出したりすることも禁止（3項）、年齢確認の措置も求められる（4項）。",
+   "en": "Drinking under twenty is prohibited (para. 1); knowingly selling or serving alcohol to them is prohibited (para. 3), and age-check measures are required (para. 4)."
+  },
+  "story": {
+   "ja": "若く見えるお客さんにカクテルを出す前、年齢確認をするのはなぜか。この法律1条3項は『飲用に供することを知りながら』の販売・供与を禁じ、4項は年齢確認などの措置を求めます。カウンターの『身分証を見せてください』は、接客の作法であると同時に、法律の要請です。",
+   "en": "Why check ID before serving a cocktail to a young-looking guest? Article 1(3) of this Act forbids selling or serving alcohol knowing it is for an under-twenty drinker, and paragraph (4) calls for age-verification measures. 'May I see your ID?' at the counter is service etiquette and a legal duty at once."
+  },
+  "view": {
+   "ja": "1922年（大正11年）に生まれた、現行法でも最古級の法律のひとつ。片仮名交じりの文語体がそのまま残り、法律の『生きた化石』とも呼ばれる。2022年の成年年齢引下げでも飲酒年齢は二十歳に据え置かれ、法律名も『未成年者飲酒禁止法』から改められた。百年間、若者の健康を守るという一点で社会の合意を保ち続けた稀有な条文である。",
+   "en": "Born in 1922, this is among the oldest statutes still in force, its classical literary style preserved like a living fossil. When the age of majority fell in 2022, the drinking age stayed at twenty and the Act was renamed. For a century it has held society's consensus on a single point: protecting the young from alcohol."
+  },
+  "world": [
+   {
+    "c": "UK",
+    "text": {
+     "ja": "英国では、18歳未満への酒類の販売は犯罪とされ、2003年ライセンシング法146条がこれを定める。",
+     "en": "In the United Kingdom, selling alcohol to a person under 18 is an offence under section 146 of the Licensing Act 2003."
+    },
+    "source": "https://www.legislation.gov.uk/ukpga/2003/17/section/146"
+   }
+  ],
+  "links": [
+   {
+    "u": "../cocktails/",
+    "ja": "カクテルの間",
+    "en": "COCKTAILS"
+   }
+  ]
+ },
+ {
+  "id": "work-smoke",
+  "scene": "work",
+  "motif": "mask",
+  "law": "健康増進法",
+  "lawName": {
+   "ja": "健康増進法",
+   "en": "Health Promotion Act"
+  },
+  "articleLabel": {
+   "ja": "第29条",
+   "en": "Art. 29"
+  },
+  "quote": "何人も、正当な理由がなくて、特定施設等においては、次の各号に掲げる特定施設等の区分に応じ、当該特定施設等の当該各号に定める場所で喫煙をしてはならない。",
+  "enTitle": "Health Promotion Act — Article 29 (Prohibition of smoking in specified facilities, etc.)",
+  "source": "https://laws.e-gov.go.jp/law/414AC0000000103",
+  "title": {
+   "ja": "店内の喫煙ルール",
+   "en": "Smoking rules indoors"
+  },
+  "one": {
+   "ja": "飲食店などの第二種施設は、喫煙専用室など決められた場所以外の屋内では喫煙禁止。受動喫煙防止の柱の条文。",
+   "en": "In restaurants and other type-2 facilities, indoor smoking is banned outside designated rooms such as smoking-only rooms — the pillar rule against passive smoking."
+  },
+  "story": {
+   "ja": "バーや居酒屋の入口に『喫煙専用室あり』『店内禁煙』の表示が増えたのは、2020年4月の改正健康増進法の全面施行から。29条は施設の種類ごとに喫煙禁止場所を定め、飲食店（第二種施設）は喫煙専用室等を除いて屋内禁煙が原則になりました。店の空気の設計は、いま法律と二人三脚です。",
+   "en": "The 'smoking room available' and 'no smoking inside' signs at bar entrances spread with the full enforcement of the amended Health Promotion Act in April 2020. Article 29 sets no-smoking areas by facility type; for restaurants (type-2 facilities), indoor smoking is in principle banned outside smoking-only rooms. Designing a venue's air is now a joint work of management and law."
+  },
+  "view": {
+   "ja": "受動喫煙対策は、2002年の健康増進法の『努力義務』から始まり、東京オリンピックを前にした2018年改正で罰則つきの規制へ転じた。喫煙専用室・喫煙目的施設（シガーバー等）・既存小規模店の経過措置という複雑な例外設計は、健康保護と営業の自由の調整の跡。タバコの文化史と公衆衛生が交差する、現代的な法分野である。",
+   "en": "Passive-smoking rules began as a mere duty of effort in the 2002 Act, then became enforceable regulation in the 2018 reform ahead of the Tokyo Olympics. The intricate exceptions — smoking rooms, smoking-purpose venues such as cigar bars, transitional measures for small existing shops — trace the negotiation between health protection and business freedom: a very modern field where tobacco's cultural history meets public health."
+  },
+  "world": [
+   {
+    "c": "UK",
+    "text": {
+     "ja": "英国では、2006年健康法により職場や飲食店を含む屋内の公共空間が禁煙となり、違反には罰則がある。",
+     "en": "In the United Kingdom, the Health Act 2006 made enclosed public spaces, including workplaces and restaurants, smoke-free, with penalties for breaches."
+    },
+    "source": "https://www.legislation.gov.uk/ukpga/2006/28"
+   }
+  ],
+  "links": [
+   {
+    "u": "../tobacco/",
+    "ja": "タバコの間",
+    "en": "TOBACCO"
+   },
+   {
+    "u": "../cocktails/",
+    "ja": "カクテルの間",
+    "en": "COCKTAILS"
+   }
+  ]
+ },
+ {
+  "id": "work-hotel",
+  "scene": "work",
+  "motif": "house",
+  "law": "旅館業法",
+  "lawName": {
+   "ja": "旅館業法",
+   "en": "Ryokan Business Act"
+  },
+  "articleLabel": {
+   "ja": "第3条",
+   "en": "Art. 3"
+  },
+  "quote": "旅館業を営もうとする者は、都道府県知事（保健所を設置する市又は特別区にあつては、市長又は区長。第四項を除き、以下同じ。）の許可を受けなければならない。",
+  "enTitle": null,
+  "source": "https://laws.e-gov.go.jp/law/323AC0000000138",
+  "title": {
+   "ja": "ホテルを営む許可",
+   "en": "The licence to run a hotel"
+  },
+  "one": {
+   "ja": "旅館・ホテル営業は都道府県知事の許可制。宿泊という『眠りの安全』を、構造設備の基準で支える法律。",
+   "en": "Hotels and ryokan operate under a governor's licence. The safety of sleep is underwritten by structural and equipment standards."
+  },
+  "story": {
+   "ja": "ホスピタリティを学ぶ学生が将来立つホテルのロビー。その営業は、旅館業法3条の許可の上に成り立っています。施設の構造設備が政令の基準に合わなければ許可は出ません。フロントの笑顔の背後には、公衆衛生と安全のための静かな仕組みがあるのです。",
+   "en": "The hotel lobby where a hospitality student will one day stand operates on a licence under Article 3 of the Ryokan Business Act. If the facility's structure and equipment fail the cabinet-order standards, no licence issues. Behind the front desk's smile sits a quiet machinery of public health and safety."
+  },
+  "view": {
+   "ja": "旅館業法は1948年、旅館の衛生と風紀を整えるために生まれた。許可制の核は『施設の基準』で、客室の面積から換気・採光まで政令が細かく定める。2018年改正では旅館・ホテル営業の統合や民泊（住宅宿泊事業法）との役割分担が進み、無許可営業への罰則も強化された。観光立国と地域の暮らしの間で、宿のあり方を調整し続ける法律である。",
+   "en": "The Ryokan Business Act was born in 1948 to order the hygiene and morals of inns. Its licensing core is facility standards, with cabinet orders detailing everything from room size to ventilation and light. The 2018 reform unified the hotel/ryokan categories, divided labour with the private-lodging (minpaku) act, and stiffened penalties for unlicensed operation — a law still mediating between tourism and neighbourhood life."
+  },
+  "world": [
+   {
+    "c": "CA",
+    "text": {
+     "ja": "カナダ・オンタリオ州には宿屋法（Innkeepers Act）があり、宿泊施設の経営者と宿泊客の権利義務を定めている。",
+     "en": "In Ontario, Canada, the Innkeepers Act sets out the rights and duties of innkeepers and their guests."
+    },
+    "source": "https://www.ontario.ca/laws/statute/90i07"
+   }
+  ],
+  "links": [
+   {
+    "u": "../manner/",
+    "ja": "マナーの間",
+    "en": "MANNER"
    }
   ]
  },
@@ -1841,6 +2151,106 @@ const CARDS = [
   ]
  },
  {
+  "id": "crime-voyeur",
+  "scene": "crime",
+  "motif": "eye",
+  "law": "性的な姿態を撮影する行為等の処罰及び押収物に記録された性的な姿態の影像に係る電磁的記録の消去等に関する法律",
+  "lawName": {
+   "ja": "性的姿態撮影等処罰法",
+   "en": "Act on Punishment of Photographing Sexual Postures, etc."
+  },
+  "articleLabel": {
+   "ja": "第2条",
+   "en": "Art. 2"
+  },
+  "quote": "次の各号のいずれかに掲げる行為をした者は、三年以下の拘禁刑又は三百万円以下の罰金に処する。",
+  "enTitle": null,
+  "source": "https://laws.e-gov.go.jp/law/505AC0000000067",
+  "title": {
+   "ja": "盗撮は『撮影罪』",
+   "en": "Secret filming is now a crime of its own"
+  },
+  "one": {
+   "ja": "性的な姿態をひそかに撮影する行為は、2023年に新設された『撮影罪』で処罰される。3年以下の拘禁刑または300万円以下の罰金。",
+   "en": "Secretly photographing a person in a sexual posture is punishable under the offence created in 2023 — up to three years' imprisonment or a fine of up to three million yen."
+  },
+  "story": {
+   "ja": "カメラを向ける側の責任を、法律は年々重くしています。以前は条例や軽犯罪法でしか捕捉できなかった盗撮を、2023年施行の撮影罪が正面から犯罪にしました。写真を撮ること自体は自由でも、人の尊厳を盗む撮影は別——撮影者の倫理を、法律が条文で宣言した形です。",
+   "en": "The responsibility of the person behind the camera grows heavier year by year. Voyeuristic filming, once reachable only through ordinances and minor-offence law, became a crime in its own right in 2023. Photography is free — but filming that steals a person's dignity is something else. The statute declares the photographer's ethics in so many words."
+  },
+  "view": {
+   "ja": "撮影罪は、性犯罪の法体系を『行為の種類ごと』に再編した2023年改正の中核のひとつ。不同意性交等罪の創設と並び、スマートフォンと小型カメラの普及が作った新しい被害の形に、刑法典の外の特別法で応えた。押収した記録の消去まで定める点に、被害の拡散を止めるという現代的な立法の意志が表れている。",
+   "en": "The filming offence is a core of the 2023 reorganisation of sexual-offence law by type of act. Alongside the new non-consensual intercourse offence, it answers — in a special act outside the Penal Code — the new shapes of harm made by smartphones and miniature cameras. That it even provides for erasing seized recordings shows a modern legislative will to stop harm from spreading."
+  },
+  "world": [
+   {
+    "c": "UK",
+    "text": {
+     "ja": "英国では、性的満足のために他人を観察・撮影する行為は2003年性犯罪法の『のぞき（voyeurism）』として処罰される。",
+     "en": "In the United Kingdom, observing or recording another person for sexual gratification is punishable as voyeurism under the Sexual Offences Act 2003."
+    },
+    "source": "https://www.legislation.gov.uk/ukpga/2003/42/section/67"
+   }
+  ],
+  "links": [
+   {
+    "u": "../photo-wall/",
+    "ja": "写真美術館",
+    "en": "PHOTOS"
+   }
+  ]
+ },
+ {
+  "id": "crime-cinema",
+  "scene": "crime",
+  "motif": "eye",
+  "law": "映画の盗撮の防止に関する法律",
+  "lawName": {
+   "ja": "映画の盗撮防止法",
+   "en": "Act on Prevention of Camcording of Films"
+  },
+  "articleLabel": {
+   "ja": "第4条",
+   "en": "Art. 4"
+  },
+  "quote": "映画の盗撮については、著作権法第三十条第一項の規定は、適用せず、映画の盗撮を行った者に対する同法第百十九条第一項の規定の適用については、同項中「第三十条第一項（第百二条第一項において準用する場合を含む。第三項において同じ。）に定める私的使用の目的をもつて自ら著作物若しくは実演等の複製を行つた者、第百十三条第二項」とあるのは、「第百十三条第二項」とする。",
+  "enTitle": null,
+  "source": "https://laws.e-gov.go.jp/law/419AC1000000065",
+  "title": {
+   "ja": "映画館での盗撮",
+   "en": "Camcording in the cinema"
+  },
+  "one": {
+   "ja": "映画館で映画を盗撮したら、『私的利用だから』は通用しない。公開後8か月までは著作権法の特例で処罰の対象になる。",
+   "en": "Camcord a film in a cinema and 'it was for private use' will not save you. For eight months after release, a special rule of copyright law makes it punishable."
+  },
+  "story": {
+   "ja": "上映中のスクリーンをスマホで撮る行為。映画の盗撮防止法4条は、著作権法30条の私的使用目的の複製を盗撮には認めず、公開から8か月以内の盗撮を罰則の対象に残します。映画館の『NO MORE 映画泥棒』の警告が、法律の条文に裏打ちされているのです。",
+   "en": "Filming the screen during a screening. Article 4 of the Camcording Prevention Act denies the private-use copying allowance of Copyright Act Article 30 to camcording, keeping camcording within eight months of release inside the reach of penalties. The 'No More Movie Thieves' warning in Japanese cinemas has a statute behind it."
+  },
+  "view": {
+   "ja": "この法律は2007年、海賊版DVDの出所が映画館の盗撮だった時代に生まれた議員立法。面白いのは、禁止を新設するのではなく『私的使用の例外を外す』という特例の書き方で、著作権法の体系の中に盗撮だけを切り分けた点。技術の変化で被害の形が変わるたび、法律がこうした外科手術的な改正で応じてきた歴史の断面である。",
+   "en": "This act was Diet-member legislation born in 2007, when pirated DVDs traced back to cinema camcording. Its technique is elegant: rather than creating a new prohibition, it carves camcording out of the private-use exception inside the Copyright Act's own system. Each shift in technology's harms has been met by surgical amendments like this one."
+  },
+  "world": [
+   {
+    "c": "US",
+    "text": {
+     "ja": "米国では、映画館などの上映施設で映画を無断で録画する行為は連邦法で犯罪とされ、懲役刑の対象になる。",
+     "en": "In the United States, recording a motion picture without authorisation in an exhibition facility is a federal crime carrying imprisonment."
+    },
+    "source": "https://uscode.house.gov/us/usc/t18/s2319B"
+   }
+  ],
+  "links": [
+   {
+    "u": "../film/",
+    "ja": "映画図鑑",
+    "en": "FILM"
+   }
+  ]
+ },
+ {
   "id": "home-branch",
   "scene": "home",
   "motif": "branch",
@@ -2209,6 +2619,61 @@ const CARDS = [
   ]
  },
  {
+  "id": "home-culture",
+  "scene": "home",
+  "motif": "tree",
+  "law": "文化財保護法",
+  "lawName": {
+   "ja": "文化財保護法",
+   "en": "Act on Protection of Cultural Properties"
+  },
+  "articleLabel": {
+   "ja": "第93条",
+   "en": "Art. 93"
+  },
+  "quote": "土木工事その他埋蔵文化財の調査以外の目的で、貝づか、古墳その他埋蔵文化財を包蔵する土地として周知されている土地を発掘しようとする場合には、前条第一項の規定を準用する。この場合において、同項中「三十日前」とあるのは、「六十日前」と読み替えるものとする。",
+  "enTitle": "Act on Protection of Cultural Properties — Article 93 (Notification of excavation for civil engineering works, etc.)",
+  "source": "https://laws.e-gov.go.jp/law/325AC0100000214",
+  "title": {
+   "ja": "地面の下の文化財",
+   "en": "Cultural property beneath the ground"
+  },
+  "one": {
+   "ja": "遺跡のある土地（周知の埋蔵文化財包蔵地）を工事で掘るなら、60日前までに届出が必要。開発と保存の接点の条文。",
+   "en": "To dig, for construction, in land known to contain buried cultural property, you must notify the authorities 60 days in advance — where development meets preservation."
+  },
+  "story": {
+   "ja": "マンション建設の現場で土器が出てきたら、工事は止まり発掘調査が始まる。文化財保護法93条は、貝塚や古墳などを含むと知られた土地の発掘に、60日前までの届出を求めます。調査のための発掘（92条、30日前）より長い準備期間が、記録保存の調査の時間を生むのです。",
+   "en": "Pottery turns up at an apartment construction site: work stops and an excavation survey begins. Article 93 of the Cultural Properties Act requires 60 days' advance notice before digging land known to hold shell mounds, burial mounds and the like. The longer lead time — against 30 days for research excavation under Article 92 — buys time for record-preserving surveys."
+  },
+  "view": {
+   "ja": "文化財保護法は1950年、法隆寺金堂の火災をきっかけに生まれた。埋蔵文化財の制度は『周知の包蔵地』という考え方で、まだ見ぬ遺跡を地図の上で先回りして守る。開発の自由と保存の公益の調整は、各国の遺跡法が共通して抱える課題で、日本は届出制＋記録保存という穏やかな方式を選んだ。美術館に並ぶ出土品の多くは、この条文の調査を経て来ている。",
+   "en": "The Act was born in 1950 after the fire at Hōryū-ji's Golden Hall. Its buried-property system protects unseen sites in advance, on the map, through the concept of 'known containing land'. Balancing development against preservation is every country's heritage-law problem; Japan chose the gentler route of notification plus preservation by record. Many excavated pieces in museums arrived via surveys this article set in motion."
+  },
+  "world": [
+   {
+    "c": "UK",
+    "text": {
+     "ja": "英国では、指定された古代遺跡（スケジュールド・モニュメント）への工事は国の同意が必要で、1979年法がこれを定める。",
+     "en": "In the United Kingdom, works affecting scheduled ancient monuments require state consent under the Ancient Monuments and Archaeological Areas Act 1979."
+    },
+    "source": "https://www.legislation.gov.uk/ukpga/1979/46"
+   }
+  ],
+  "links": [
+   {
+    "u": "../art/",
+    "ja": "世界美術",
+    "en": "ART"
+   },
+   {
+    "u": "../free-atlas/",
+    "ja": "不思議地図",
+    "en": "FREE ATLAS"
+   }
+  ]
+ },
+ {
   "id": "net-defame",
   "scene": "net",
   "motif": "phone",
@@ -2573,6 +3038,521 @@ const CARDS = [
      "en": "In Germany, passing images from a person's private sphere to a third party without permission is also punishable, with a maximum of 2 years' imprisonment."
     },
     "source": "https://www.gesetze-im-internet.de/stgb/__201a.html"
+   }
+  ]
+ },
+ {
+  "id": "create-rights",
+  "scene": "create",
+  "motif": "copy",
+  "law": "著作権法",
+  "lawName": {
+   "ja": "著作権法",
+   "en": "Copyright Act"
+  },
+  "articleLabel": {
+   "ja": "第17条第2項",
+   "en": "Art. 17(2)"
+  },
+  "quote": "著作者人格権及び著作権の享有には、いかなる方式の履行をも要しない。",
+  "enTitle": "Copyright Act — Article 17 (Rights of author)",
+  "source": "https://laws.e-gov.go.jp/law/345AC0000000048",
+  "title": {
+   "ja": "作れば、もう権利がある",
+   "en": "Created it? The right already exists"
+  },
+  "one": {
+   "ja": "著作権は、作品を作った瞬間に自動で生まれる。登録も申請もいらない——それが著作権法17条2項のルール。",
+   "en": "Copyright arises automatically the moment a work is created. No registration, no application — that is the rule of Article 17(2) of the Copyright Act."
+  },
+  "story": {
+   "ja": "描いたイラスト、撮った写真、書いた文章。誰かに『登録してないから君のものじゃない』と言われても、心配はいりません。著作権は方式を問わず、創作と同時に発生します。映画もアニメも漫画も音楽も、STUDIOの図鑑に並ぶ作品はすべて、この条文の上に立っています。",
+   "en": "An illustration you drew, a photo you took, a text you wrote. If someone says 'you never registered it, so it isn't yours', don't worry. Copyright arises with creation itself, regardless of formalities. Films, anime, manga, music — every work shelved in STUDIO's rooms stands on this article."
+  },
+  "view": {
+   "ja": "著作権法学の出発点は『無方式主義』。特許や商標が登録で権利を生むのに対し、著作権は創作という事実だけで権利を与える。ベルヌ条約（1886年）が採用したこの原則は、表現するすべての人を、専門家でなくても作り手として扱うという思想の表れ。17条1項が著作者人格権と著作権（財産権）の二本立てを宣言し、2項がその発生に手続きを要しないことを定める。",
+   "en": "Copyright scholarship starts with the no-formalities principle. Unlike patents and trademarks, which are born by registration, copyright is granted by the mere fact of creation. Adopted by the Berne Convention (1886), this principle treats everyone who expresses something as a creator, expert or not. Article 17(1) declares the two pillars — moral rights and economic copyright — and paragraph (2) frees their birth from any procedure."
+  },
+  "world": [
+   {
+    "c": "US",
+    "text": {
+     "ja": "米国でも、著作権は独創的な作品が有形の媒体に固定された瞬間に発生し、登録は訴訟のための条件にとどまる。",
+     "en": "In the United States, too, copyright subsists from the moment an original work is fixed in a tangible medium; registration matters mainly for litigation."
+    },
+    "source": "https://www.govinfo.gov/content/pkg/USCODE-2022-title17/html/USCODE-2022-title17-chap1-sec102.htm"
+   }
+  ],
+  "links": [
+   {
+    "u": "../film/",
+    "ja": "映画図鑑",
+    "en": "FILM"
+   },
+   {
+    "u": "../anime/",
+    "ja": "アニメ図鑑",
+    "en": "ANIME"
+   },
+   {
+    "u": "../comics/",
+    "ja": "漫画の間",
+    "en": "COMICS"
+   },
+   {
+    "u": "../sound/",
+    "ja": "音楽の間",
+    "en": "SOUND"
+   },
+   {
+    "u": "../photo-wall/",
+    "ja": "写真美術館",
+    "en": "PHOTOS"
+   },
+   {
+    "u": "../art/",
+    "ja": "世界美術",
+    "en": "ART"
+   },
+   {
+    "u": "../papers/",
+    "ja": "論文の間",
+    "en": "PAPERS"
+   }
+  ]
+ },
+ {
+  "id": "create-upload",
+  "scene": "create",
+  "motif": "cursor",
+  "law": "著作権法",
+  "lawName": {
+   "ja": "著作権法",
+   "en": "Copyright Act"
+  },
+  "articleLabel": {
+   "ja": "第23条",
+   "en": "Art. 23"
+  },
+  "quote": "著作者は、その著作物について、公衆送信（自動公衆送信の場合にあつては、送信可能化を含む。）を行う権利を専有する。",
+  "enTitle": "Copyright Act — Article 23 (Rights of public transmission, etc.)",
+  "source": "https://laws.e-gov.go.jp/law/345AC0000000048",
+  "title": {
+   "ja": "アップロードする権利",
+   "en": "The right to upload"
+  },
+  "one": {
+   "ja": "他人の作品をネットに上げていいのは、原則その作品の著作者だけ。動画投稿の土台にあるのが公衆送信権。",
+   "en": "As a rule, only the author may put a work online for the public. The right of public transmission is the foundation under every video upload."
+  },
+  "story": {
+   "ja": "好きな曲に合わせて編集した動画を投稿したら、削除通知が届いた。音楽にも映像にも、それぞれ著作者がいて、ネットに送る行為は23条の公衆送信権に触れます。プラットフォームの許諾の仕組み（包括ライセンス等）で適法になる場合もありますが、『バズったから大丈夫』という理屈は条文にはありません。",
+   "en": "You edit a video to a favourite song, post it — and a takedown notice arrives. Music and footage each have authors, and sending them to the public engages the Article 23 right of public transmission. Platform licensing schemes can make a use lawful, but 'it went viral, so it's fine' appears nowhere in the statute."
+  },
+  "view": {
+   "ja": "公衆送信権は1997年改正で生まれた、インターネット時代の著作権法の顔。『送信可能化』——サーバーに置いて誰でもアクセスできる状態にすること自体を権利の対象にした点が画期的だった。コピー（複製）ではなく『届ける行為』を捉える発想は、ストリーミングが主役になった現代の著作物流通の設計図になっている。",
+   "en": "The right of public transmission was created by the 1997 reform — the face of copyright in the internet age. Its breakthrough was 'making transmittable': placing a work on a server so anyone can access it is itself within the right. Capturing the act of delivery rather than copying became the blueprint for today's streaming-centred distribution."
+  },
+  "world": [
+   {
+    "c": "DE",
+    "text": {
+     "ja": "ドイツでは、作品を公衆が任意の場所と時間にアクセスできる形で提供する権利（公衆提供権）が著作者に専属する。",
+     "en": "In Germany, the right to make a work available to the public at a place and time of their choosing belongs exclusively to the author."
+    },
+    "source": "https://www.gesetze-im-internet.de/urhg/__19a.html"
+   }
+  ],
+  "links": [
+   {
+    "u": "../sound/",
+    "ja": "音楽の間",
+    "en": "SOUND"
+   },
+   {
+    "u": "../photo-wall/",
+    "ja": "写真美術館",
+    "en": "PHOTOS"
+   },
+   {
+    "u": "../film/",
+    "ja": "映画図鑑",
+    "en": "FILM"
+   }
+  ]
+ },
+ {
+  "id": "create-derivative",
+  "scene": "create",
+  "motif": "branch",
+  "law": "著作権法",
+  "lawName": {
+   "ja": "著作権法",
+   "en": "Copyright Act"
+  },
+  "articleLabel": {
+   "ja": "第27条",
+   "en": "Art. 27"
+  },
+  "quote": "著作者は、その著作物を翻訳し、編曲し、若しくは変形し、又は脚色し、映画化し、その他翻案する権利を専有する。",
+  "enTitle": "Copyright Act — Article 27 (Right of translation, adaptation, etc.)",
+  "source": "https://laws.e-gov.go.jp/law/345AC0000000048",
+  "title": {
+   "ja": "二次創作と翻案権",
+   "en": "Derivative works and the adaptation right"
+  },
+  "one": {
+   "ja": "小説を映画に、漫画をアニメに——原作を別の形に作り替える権利は、原著作者のもの。",
+   "en": "Turning a novel into a film or a manga into anime — the right to remake a work in another form belongs to the original author."
+  },
+  "story": {
+   "ja": "人気漫画のアニメ化も、ファンの二次創作同人誌も、法律の上では同じ『翻案』の土俵にあります。27条は翻訳・編曲・映画化などの権利を原著作者に専有させます。公式の許諾があるアニメ化と、黙認の上に成り立つ同人文化の違いは、この条文の運用のされ方に表れています。",
+   "en": "An official anime adaptation of a hit manga and a fan-made derivative doujinshi stand, in law, on the same ground of 'adaptation'. Article 27 reserves translation, arrangement, filming and other adaptations to the original author. The difference between licensed adaptations and doujin culture resting on tacit tolerance shows in how this article is actually applied."
+  },
+  "view": {
+   "ja": "翻案権は、文化が『積み木』のように積み重なる仕組みを権利で支える条文。原作の表現に依拠しながら新しい創作を加えたものが二次的著作物で、その利用には原著作者と二次的著作者の双方の権利が及ぶ（28条）。シェイクスピアの翻案が自由だった時代から、権利の網が細かくなるまでの歴史は、創作の自由と保護の綱引きそのものである。",
+   "en": "The adaptation right is the legal scaffolding for culture's building-block nature. A derivative work adds new creation while relying on the original's expression, and using it engages the rights of both the original and the derivative author (Art. 28). From the age when Shakespeare could be freely reworked to today's finer net of rights, the history is the tug-of-war between creative freedom and protection itself."
+  },
+  "world": [
+   {
+    "c": "UK",
+    "text": {
+     "ja": "英国では、著作物の翻案（翻訳・編曲・映像化など）も著作権者の排他的権利に含まれ、権利者の許諾なく行えない。",
+     "en": "In the United Kingdom, making an adaptation of a work — translation, arrangement, filming and the like — is among the copyright owner's exclusive rights and requires permission."
+    },
+    "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/16"
+   }
+  ],
+  "links": [
+   {
+    "u": "../anime/",
+    "ja": "アニメ図鑑",
+    "en": "ANIME"
+   },
+   {
+    "u": "../comics/",
+    "ja": "漫画の間",
+    "en": "COMICS"
+   },
+   {
+    "u": "../film/",
+    "ja": "映画図鑑",
+    "en": "FILM"
+   }
+  ]
+ },
+ {
+  "id": "create-trademark",
+  "scene": "create",
+  "motif": "seal",
+  "law": "商標法",
+  "lawName": {
+   "ja": "商標法",
+   "en": "Trademark Act"
+  },
+  "articleLabel": {
+   "ja": "第1条",
+   "en": "Art. 1"
+  },
+  "quote": "この法律は、商標を保護することにより、商標の使用をする者の業務上の信用の維持を図り、もつて産業の発達に寄与し、あわせて需要者の利益を保護することを目的とする。",
+  "enTitle": "Trademark Act — Article 1 (Purpose)",
+  "source": "https://laws.e-gov.go.jp/law/334AC0000000127",
+  "title": {
+   "ja": "ロゴと名前を守る商標",
+   "en": "Trademarks guard names and logos"
+  },
+  "one": {
+   "ja": "商標は登録して守る権利。お店の名前やロゴの『信用』を、他人の便乗から守るための法律。",
+   "en": "A trademark is a right protected by registration. The Act guards the goodwill in a shop's name or logo against free-riding."
+  },
+  "story": {
+   "ja": "カフェのロゴを作り、サイトや動画の看板に使い始めた。似た名前の店が後から現れても、商標登録があれば『自分の看板』を主張できます。著作権が創作と同時に生まれるのと違い、商標権は特許庁への登録で生まれる——作る側が最初に押さえるべき違いです。",
+   "en": "You design a café logo and start using it across your site and videos. If a similar name appears later, a registered trademark lets you claim the sign as yours. Unlike copyright, which arises on creation, trademark rights are born by registration at the Patent Office — a difference creators should grasp first."
+  },
+  "view": {
+   "ja": "商標法1条は、保護の対象が『マークそのもの』ではなく、その裏に蓄積された業務上の信用（グッドウィル）であることを宣言する。老舗の暖簾から世界的ブランドまで、消費者が『あの店のものだ』と見分ける力——出所表示機能——を守ることが、産業の発達と需要者の利益の両方に効く、という設計。登録主義と使用主義の国際的な対比も、法学の視点の見どころである。",
+   "en": "Article 1 declares that what is protected is not the mark itself but the business goodwill accumulated behind it. From a century-old shop curtain to a global brand, protecting the source-identifying function — consumers recognising 'that's theirs' — serves both industrial development and consumers. The international contrast between registration-based and use-based systems is a classic point of legal study."
+  },
+  "world": [
+   {
+    "c": "UK",
+    "text": {
+     "ja": "英国では、登録商標は登録によって得られる財産権であり、商標の所有者に排他的な権利が与えられる。",
+     "en": "In the United Kingdom, a registered trade mark is a property right obtained by registration, giving its owner exclusive rights in the mark."
+    },
+    "source": "https://www.legislation.gov.uk/ukpga/1994/26/section/2"
+   }
+  ],
+  "links": [
+   {
+    "u": "../",
+    "ja": "STUDIO ポータル",
+    "en": "STUDIO portal"
+   },
+   {
+    "u": "../cocktails/",
+    "ja": "カクテルの間",
+    "en": "COCKTAILS"
+   }
+  ]
+ },
+ {
+  "id": "create-portrait",
+  "scene": "create",
+  "motif": "eye",
+  "law": "日本国憲法",
+  "lawName": {
+   "ja": "日本国憲法",
+   "en": "Constitution of Japan"
+  },
+  "articleLabel": {
+   "ja": "第13条",
+   "en": "Art. 13"
+  },
+  "quote": "すべて国民は、個人として尊重される。生命、自由及び幸福追求に対する国民の権利については、公共の福祉に反しない限り、立法その他の国政の上で、最大の尊重を必要とする。",
+  "enTitle": "Constitution of Japan — Article 13",
+  "source": "https://laws.e-gov.go.jp/law/321CONSTITUTION",
+  "title": {
+   "ja": "顔を撮る、顔を出す——肖像権",
+   "en": "Faces in frame: the right of portrait"
+  },
+  "one": {
+   "ja": "自分の顔や姿を、勝手に撮られたり公開されたりしない権利。条文に『肖像権』とは書かれていないのに存在する、判例が育てた権利。",
+   "en": "The right not to have your face photographed or published without permission. The word 'portrait right' appears in no statute — case law grew it."
+  },
+  "story": {
+   "ja": "街で撮った写真に、通りすがりの人の顔が大きく写っていた。そのまま投稿していいのか。肖像権は憲法13条の幸福追求権を根拠に、判例が認めてきた権利です。撮影の状況や公共性で線引きは変わりますが、『写り込んだから自由』ではない——写真や動画を公開する側の基本の心得です。",
+   "en": "A street photo catches a passer-by's face, large and clear. May you post it as-is? The right of portrait rests on the pursuit of happiness in Article 13 of the Constitution, recognised through case law. The line shifts with context and public interest, but 'they walked into frame' is not a free pass — a basic discipline for anyone publishing photos or video."
+  },
+  "view": {
+   "ja": "肖像権は、明文の法律がないのに実在する権利の代表例。1969年の最高裁判決（京都府学連事件）が、個人の私生活の自由として『みだりに容ぼうを撮影されない権利』を認めた。憲法13条を『新しい人権』の源泉と読む解釈が、プライバシー権や環境権と並んでこの権利を生んだ。SNSと顔認識の時代に、その射程はいまも判例で彫り直されている。",
+   "en": "The portrait right is the classic right that exists without a statute. A 1969 Supreme Court decision recognised the freedom not to have one's appearance photographed without due cause, as part of private life. Reading Article 13 as a fountainhead of new rights produced this right alongside privacy. In the age of social media and face recognition, its reach is still being re-carved by the courts."
+  },
+  "world": [
+   {
+    "c": "DE",
+    "text": {
+     "ja": "ドイツでは、肖像は本人の同意がなければ頒布・公開できず、歴史上の人物など限られた例外だけが認められる（肖像権法）。",
+     "en": "In Germany, portraits may be distributed or publicly displayed only with the subject's consent, with narrow exceptions such as figures of contemporary history."
+    },
+    "source": "https://www.gesetze-im-internet.de/kunsturhg/__22.html"
+   }
+  ],
+  "links": [
+   {
+    "u": "../photo-wall/",
+    "ja": "写真美術館",
+    "en": "PHOTOS"
+   },
+   {
+    "u": "../film/",
+    "ja": "映画図鑑",
+    "en": "FILM"
+   }
+  ]
+ },
+ {
+  "id": "create-stema",
+  "scene": "create",
+  "motif": "mega",
+  "law": "不当景品類及び不当表示防止法",
+  "lawName": {
+   "ja": "景品表示法",
+   "en": "Act against Unjustifiable Premiums and Misleading Representations"
+  },
+  "articleLabel": {
+   "ja": "第5条",
+   "en": "Art. 5"
+  },
+  "quote": "事業者は、自己の供給する商品又は役務の取引について、次の各号のいずれかに該当する表示をしてはならない。",
+  "enTitle": "Act against Unjustifiable Premiums and Misleading Representations — Article 5 (Prohibition of misleading representations)",
+  "source": "https://laws.e-gov.go.jp/law/337AC0000000134",
+  "title": {
+   "ja": "広告のうそとステマ",
+   "en": "Misleading ads and stealth marketing"
+  },
+  "one": {
+   "ja": "実際より著しく良く見せる表示は禁止。広告なのに広告と分からない『ステマ』も、5条3号の指定で規制対象になった。",
+   "en": "Representations that make a product look significantly better than it is are banned — and since a 2023 designation under Article 5(iii), so is stealth marketing that hides the fact an ad is an ad."
+  },
+  "story": {
+   "ja": "お店から報酬をもらって紹介動画を作る。『本当に好きだから紹介しています』とだけ言って広告だと明かさなければ、ステルスマーケティングとして景品表示法違反になり得ます。収益化の第一歩は、広告であることを正直に表示すること——法律が求めるのは、見る人の『選ぶ力』を守ることです。",
+   "en": "A shop pays you to make a review video. If you say only 'I genuinely love this' and never disclose the payment, that can be stealth marketing in breach of the Premiums and Representations Act. The first step of monetisation is honest labelling — the law protects the viewer's power to choose."
+  },
+  "view": {
+   "ja": "景品表示法は1962年、粉ミルクの不当表示事件などを背景に生まれた消費者保護法。5条は優良誤認（1号）・有利誤認（2号）と、内閣総理大臣の指定による規制（3号）の三段構え。2023年10月、その3号に初めて『ステマ』が指定され、インフルエンサー経済に法律が追いついた転換点になった。独占禁止法の特別法として、公正な競争と消費者の選択を同時に守る設計である。",
+   "en": "The Act was born in 1962 amid scandals over misleading product claims. Article 5 has three tiers: quality misrepresentation (i), price misrepresentation (ii), and representations designated by the Prime Minister (iii). In October 2023 stealth marketing was designated under item (iii) for the first time — a turning point where the law caught up with the influencer economy. As a special act beside the Antimonopoly Act, it guards fair competition and consumer choice together."
+  },
+  "world": [
+   {
+    "c": "EU",
+    "text": {
+     "ja": "EUでは、不公正取引慣行指令が誤認を招く商慣行を禁じ、広告であることを隠した編集記事風の宣伝（アドバトリアル）は常に不公正とされる。",
+     "en": "In the European Union, the Unfair Commercial Practices Directive bans misleading practices, and advertorials that disguise advertising as editorial content are treated as unfair in all circumstances."
+    },
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32005L0029"
+   }
+  ],
+  "links": [
+   {
+    "u": "../",
+    "ja": "STUDIO ポータル",
+    "en": "STUDIO portal"
+   },
+   {
+    "u": "../cocktails/",
+    "ja": "カクテルの間",
+    "en": "COCKTAILS"
+   }
+  ]
+ },
+ {
+  "id": "create-mailorder",
+  "scene": "create",
+  "motif": "box",
+  "law": "特定商取引に関する法律",
+  "lawName": {
+   "ja": "特定商取引法",
+   "en": "Act on Specified Commercial Transactions"
+  },
+  "articleLabel": {
+   "ja": "第11条",
+   "en": "Art. 11"
+  },
+  "quote": "販売業者又は役務提供事業者は、通信販売をする場合の商品若しくは特定権利の販売条件又は役務の提供条件について広告をするときは、主務省令で定めるところにより、当該広告に、当該商品若しくは当該権利又は当該役務に関する次の事項を表示しなければならない。",
+  "enTitle": "Act on Specified Commercial Transactions — Article 11 (Advertisements of mail order sales)",
+  "source": "https://laws.e-gov.go.jp/law/351AC0000000057",
+  "title": {
+   "ja": "ネット販売の表示義務",
+   "en": "What online sellers must display"
+  },
+  "one": {
+   "ja": "通信販売の広告には、価格・送料・支払時期・引渡時期・解約条件などを表示する義務がある。売る側の名札。",
+   "en": "Mail-order advertising must display the price, shipping, payment and delivery timing, and cancellation terms — the seller's name tag."
+  },
+  "story": {
+   "ja": "自分のサイトで商品やサービスを売り始めた。特定商取引法11条は、通信販売の広告に価格や送料、支払いの時期と方法、解約に関する事項などの表示を求めます。『特定商取引法に基づく表記』というページがECサイトの隅にあるのは、この条文のためです。",
+   "en": "You start selling goods or services through your own site. Article 11 of the Act on Specified Commercial Transactions requires mail-order ads to state prices, shipping charges, when and how payment is made, and cancellation terms. The 'legal notice' page tucked into every online shop exists because of this article."
+  },
+  "view": {
+   "ja": "特定商取引法は1976年の訪問販売法が前身。顔の見えない取引ほど、情報の非対称性が大きい——その発想で、通信販売・訪問販売・連鎖販売取引など取引形態ごとに規制を積み上げてきた。11条の表示義務は『クーリング・オフが通信販売にない』ことと対になる設計で、買う前の情報提供で消費者を守る、という日本型のバランスを示している。",
+   "en": "The Act descends from the 1976 Door-to-Door Sales Act. The faceless the transaction, the greater the information gap — so rules were layered per transaction type. Article 11's display duties pair with the absence of cooling-off for mail order: Japanese consumer law's characteristic balance of protecting buyers through information before purchase."
+  },
+  "world": [
+   {
+    "c": "EU",
+    "text": {
+     "ja": "EUでは、消費者権利指令により、通信販売では契約前に価格・送料・解約権などの情報を明確に提供しなければならない。",
+     "en": "In the European Union, the Consumer Rights Directive requires distance sellers to provide clear pre-contract information on price, delivery charges and withdrawal rights."
+    },
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32011L0083"
+   }
+  ],
+  "links": [
+   {
+    "u": "../",
+    "ja": "STUDIO ポータル",
+    "en": "STUDIO portal"
+   }
+  ]
+ },
+ {
+  "id": "create-freelance",
+  "scene": "create",
+  "motif": "sign",
+  "law": "特定受託事業者に係る取引の適正化等に関する法律",
+  "lawName": {
+   "ja": "フリーランス保護法",
+   "en": "Act on Ensuring Proper Transactions Involving Specified Entrusted Business Operators"
+  },
+  "articleLabel": {
+   "ja": "第3条",
+   "en": "Art. 3"
+  },
+  "quote": "業務委託事業者は、特定受託事業者に対し業務委託をした場合は、直ちに、公正取引委員会規則で定めるところにより、特定受託事業者の給付の内容、報酬の額、支払期日その他の事項を、書面又は電磁的方法により特定受託事業者に対し明示しなければならない。",
+  "enTitle": "Act on Ensuring Proper Transactions Involving Specified Entrusted Business Operators — Article 3 (Clear indication of terms)",
+  "source": "https://laws.e-gov.go.jp/law/505AC0000000025",
+  "title": {
+   "ja": "フリーランスの取引条件",
+   "en": "Fair terms for freelancers"
+  },
+  "one": {
+   "ja": "フリーランスに仕事を頼む側は、仕事内容・報酬額・支払期日を書面やメールで明示しなければならない。2024年施行の新しい法律。",
+   "en": "Clients commissioning freelancers must state the work, the fee and the payment date in writing or by email — a new Act in force since 2024."
+  },
+  "story": {
+   "ja": "動画制作の依頼を受けたが、報酬も支払日も口頭だけ。後から条件が変わって揉めた——そんな立場の弱さを減らすため、フリーランス保護法3条は、発注側に取引条件の明示を義務づけました。受ける側も、明示された書面が自分の身を守る盾になります。",
+   "en": "You take a video commission, but the fee and payment date are only spoken. When the terms shift later, disputes follow. Article 3 of the Freelance Protection Act obliges the client to state the terms in writing — and for the freelancer, that document becomes a shield."
+  },
+  "view": {
+   "ja": "フリーランス保護法（2024年11月施行）は、労働者ではない働き手に、労働法と独占禁止法の『あいだ』の保護を持ち込んだ転換点。下請法の考え方を個人事業者に広げ、条件明示・期日までの支払い・受領拒否や減額の禁止を定めた。雇用によらない働き方が広がる中で、『契約自由』の前提をどう補正するか——各国が同時に悩むテーマの日本版である。",
+   "en": "The Freelance Act (in force November 2024) is a turning point that brought protection 'between' labour law and competition law to non-employee workers. Extending subcontract-law thinking to sole proprietors, it mandates clear terms, timely payment and bans on refusal or fee cuts. As work beyond employment spreads, it is Japan's version of a question every country is asking at once."
+  },
+  "world": [
+   {
+    "c": "EU",
+    "text": {
+     "ja": "EUでは2024年にプラットフォーム労働指令が成立し、ギグワーカーの労働条件の透明性と保護の改善を加盟国に求めている。",
+     "en": "In the European Union, the 2024 Platform Work Directive requires member states to improve transparency and protection for gig and platform workers."
+    },
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024L2831"
+   }
+  ],
+  "links": [
+   {
+    "u": "../",
+    "ja": "STUDIO ポータル",
+    "en": "STUDIO portal"
+   }
+  ]
+ },
+ {
+  "id": "create-sign",
+  "scene": "create",
+  "motif": "sign",
+  "law": "障害者基本法",
+  "lawName": {
+   "ja": "障害者基本法",
+   "en": "Basic Act for Persons with Disabilities"
+  },
+  "articleLabel": {
+   "ja": "第3条",
+   "en": "Art. 3"
+  },
+  "quote": "全て障害者は、可能な限り、言語（手話を含む。）その他の意思疎通のための手段についての選択の機会が確保されるとともに、情報の取得又は利用のための手段についての選択の機会の拡大が図られること。",
+  "enTitle": "Basic Act for Persons with Disabilities — Article 3 (Coexistence in local communities)",
+  "source": "https://laws.e-gov.go.jp/law/345AC1000000084",
+  "title": {
+   "ja": "手話は『言語』である",
+   "en": "Sign language is a language"
+  },
+  "one": {
+   "ja": "障害者基本法3条は、手話を『言語』と明記する。日本の法律の中で、手話が言語として認められた出発点。",
+   "en": "Article 3 of the Basic Act names sign language as a language — the starting point of its legal recognition in Japan."
+  },
+  "story": {
+   "ja": "手話は、音声言語とは別の文法を持つ独立した言語です。ところが日本の法律に公用語の定めはなく、言語として明記されたのは障害者基本法のこの一節が代表例。2011年の改正で『言語（手話を含む。）』と書き込まれ、自治体の手話言語条例が広がる土台になりました。",
+   "en": "Sign languages are independent languages with grammars of their own, distinct from spoken language. Japan has no statute fixing an official language, and this passage of the Basic Act is the representative case of a language being named in law. The 2011 amendment wrote in 'languages (including sign language)', laying the ground for municipal sign-language ordinances."
+  },
+  "view": {
+   "ja": "障害者基本法は1970年の心身障害者対策基本法を源流とし、障害の捉え方を『個人の問題』から『社会の障壁の問題』へ移す（社会モデル）流れの中で育った。3条の共生の理念と手話の言語明記は、国連の障害者権利条約（2006年採択、日本は2014年批准）と響き合う。接客の現場で求められる『合理的配慮』（障害者差別解消法）も、この基本法の理念の具体化である。",
+   "en": "The Basic Act descends from 1970 legislation and grew with the shift from seeing disability as an individual problem to seeing it as a problem of social barriers — the social model. Article 3's ideal of coexistence and the naming of sign language resonate with the UN Convention on the Rights of Persons with Disabilities (2006; ratified by Japan in 2014). The 'reasonable accommodation' expected in service settings is this Act's philosophy made concrete."
+  },
+  "world": [
+   {
+    "c": "UK",
+    "text": {
+     "ja": "英国では2022年の英国手話法が、英国手話（BSL）をイングランド・スコットランド・ウェールズの言語として法的に認めた。",
+     "en": "In the United Kingdom, the British Sign Language Act 2022 legally recognises BSL as a language of England, Scotland and Wales."
+    },
+    "source": "https://www.legislation.gov.uk/ukpga/2022/34"
+   }
+  ],
+  "links": [
+   {
+    "u": "../signs/",
+    "ja": "手話の間",
+    "en": "HANDS"
    }
   ]
  }
