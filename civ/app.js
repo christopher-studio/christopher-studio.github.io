@@ -23,6 +23,8 @@ var stageName = {}; STAGES.forEach(function(s){ stageName[s[0]] = (lang==="ja"? 
 var branchName = {}; BRANCHES.forEach(function(b){ branchName[b[0]] = (lang==="ja"? b[1] : b[2]); });
 var branchIdx = {}; BRANCHES.forEach(function(b,i){ branchIdx[b[0]]=i; });
 var stageIdx = {}; STAGES.forEach(function(s,i){ stageIdx[s[0]]=i; });
+var stageColor = {}; STAGES.forEach(function(s){ if (s[3]) stageColor[s[0]] = s[3]; });
+function sdot(id){ return stageColor[id] ? '<span class="sdot" style="background:' + stageColor[id] + '"></span>' : ""; }
 function nm(n){ return lang==="ja"? n.ja : n.en; }
 function tg(n){ return lang==="ja"? n.tagJa : n.tagEn; }
 function L(o){ return o ? (lang==="ja"? o.j : o.e) : ""; }
@@ -67,7 +69,7 @@ function renderChips(){
   chipsBox.innerHTML = "";
   var mk = function(val, label){
     var b = document.createElement("button");
-    b.textContent = label; if (curStage === val) b.className = "on";
+    b.innerHTML = (val !== "all" ? sdot(val) : "") + esc(label); if (curStage === val) b.className = "on";
     b.addEventListener("click", function(){ curStage = val; renderChips(); renderWall(); renderTree(); });
     chipsBox.appendChild(b);
   };
@@ -87,7 +89,7 @@ function tileHTML(n){
   var art = has(n.id)
     ? '<img loading="lazy" src="img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plate&quot;>' + esc(nm(n).charAt(0)) + '</div>\'">'
     : '<div class="plate">' + esc(nm(n).charAt(0)) + '</div>';
-  var badge = '<span class="badge">' + esc(stageName[n.stage]) + '</span>';
+  var badge = '<span class="badge">' + sdot(n.stage) + esc(stageName[n.stage]) + '</span>';
   var lock = st === "lock" ? '<span class="lock">' + esc(T.lgLock) + '</span>' : (st === "soon" ? '<span class="lock">' + esc(T.lgSoon) + '</span>' : '');
   var rd = readSet.has(n.id) ? '<span class="read">' + esc(T.readDone) + '</span>' : '';
   return '<button class="tile' + (st==="soon" ? " soon" : "") + '" data-open="' + n.id + '">' +
@@ -101,7 +103,7 @@ function renderWall(){
     var list = NODES.filter(function(n){ return n.stage === s[0] && matchStage(n) && matchQ(n); });
     if (!list.length) return;
     var done = list.filter(function(n){ return has(n.id); }).length;
-    html += '<div class="stageHead"><h2>' + esc(lang==="ja"? s[1] : s[2]) + '</h2><span class="cnt">' + done + ' / ' + list.length + '</span></div><div class="wall">' +
+    html += '<div class="stageHead"><h2>' + sdot(s[0]) + esc(lang==="ja"? s[1] : s[2]) + '</h2><span class="cnt">' + done + ' / ' + list.length + '</span></div><div class="wall">' +
       list.map(tileHTML).join("") + '</div>';
   });
   box.innerHTML = html || '<p style="color:var(--mut)">—</p>';
