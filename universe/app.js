@@ -45,8 +45,8 @@ window.STUDIO_EARTH_GLOBE_URL='https://christopher-studio.github.io/art/#globeWr
 const $=s=>document.querySelector(s);
 const qs=new URLSearchParams(location.search);
 let LANG=qs.get('lang')||'ja';
-const T={ja:{basis:'全天配置：あなたを中心に、星座を天球全体（360度・真上から真下まで）へ配置しました。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で、関係の強い星座ほど近づけつつ、星座同士の領域（星の広がりと星座絵の大きさ）が重ならないよう間隔を空けて配置しています。星座の大きさ＝その部屋のカード数。星は立体の球で、星座ごとに奥行き（距離の層）のある3D空間に配置しています。どの星もはっきり見える明るさが下限で、代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）が大きい星ほど大きく強く光ります。背景に敷いた星も全天に立体的に散らしたもので、カードではなく星空の質感のための背景星です。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。星座絵は既定でOFFで、その間は線も出ず星だけが見えます。ONにすると線と星座絵が出ます。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',openCard:'カードに行く',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル',dots:'国ドット',cpTitle:'国を探す',cpSearch:'国名で検索',dotsBasis:' 国ドットモード：地球の陸地を約5.8万個のドットの集まりで表し（国境データ＝Natural Earth 110m）、国を選ぶと他のドットが暗く落ち、その国のドットだけが大きく橙色に光ります。国の形の薄い塗りと輪郭線も重ね、国名はリーダー線つきラベルで示します。地球のドットをタップしても国を特定できます。'},
-en:{basis:'Full-sky layout: you stand at the centre and the constellations are spread over the whole celestial sphere (360 degrees, zenith to nadir). Their distances come from real cross-room link density — strongly linked rooms sit as close as possible, while every pair of constellation regions (star spread plus figure size) keeps a clear gap so nothing overlaps. Constellation size = card count of the room. Each star is a solid sphere placed in real 3D space, with depth layers inside every constellation. Every star keeps a floor of clear visibility; a larger representative number (citations / popularity / sales..., log-normalised per room) makes a star bigger and brighter. The background stars are spread through the whole sky in 3D too — they are not cards, only the texture of the sky. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Figures are OFF by default — while off, no lines are shown either, only stars; turn figures on to see lines and figures. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',openCard:'Go to the card',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal',dots:'Country dots',cpTitle:'Find a country',cpSearch:'Search countries',dotsBasis:' Country-dots mode: the land is drawn as a field of about 58k dots (borders: Natural Earth 110m). Pick a country and every other dot dims down while that country\u2019s dots grow and glow orange, with a thin fill and outline of its shape underneath and its name on a leader-line label. Tapping the dotted globe also identifies a country.'}};
+const T={ja:{basis:'全天配置：あなたを中心に、星座を天球全体（360度・真上から真下まで）へ配置しました。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で、関係の強い星座ほど近づけつつ、星座同士の領域（星の広がりと星座絵の大きさ）が重ならないよう間隔を空けて配置しています。星座の大きさ＝その部屋のカード数。星は立体の球で、星座ごとに奥行き（距離の層）のある3D空間に配置しています。どの星もはっきり見える明るさが下限で、代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）が大きい星ほど大きく強く光ります。背景に敷いた星も全天に立体的に散らしたもので、カードではなく星空の質感のための背景星です。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。星座絵は既定でOFFで、その間は線も出ず星だけが見えます。ONにすると線と星座絵が出ます。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件＋ジャンル別の場所ピン）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。地球を開いている間は、左パネルが地球のジャンル凡例に切り替わり、ピンはジャンル色で分かれ、凡例をタップするとそのジャンルだけを表示できます。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',openCard:'カードに行く',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル',dots:'国ドット',cpTitle:'国を探す',cpSearch:'国名で検索',dotsBasis:' 国ドットモード：地球の陸地を約5.8万個のドットの集まりで表し（国境データ＝Natural Earth 110m）、国を選ぶと他のドットが暗く落ち、その国のドットだけが大きく橙色に光ります。国の形の薄い塗りと輪郭線も重ね、国名はリーダー線つきラベルで示します。地球のドットをタップしても国を特定できます。'},
+en:{basis:'Full-sky layout: you stand at the centre and the constellations are spread over the whole celestial sphere (360 degrees, zenith to nadir). Their distances come from real cross-room link density — strongly linked rooms sit as close as possible, while every pair of constellation regions (star spread plus figure size) keeps a clear gap so nothing overlaps. Constellation size = card count of the room. Each star is a solid sphere placed in real 3D space, with depth layers inside every constellation. Every star keeps a floor of clear visibility; a larger representative number (citations / popularity / sales..., log-normalised per room) makes a star bigger and brighter. The background stars are spread through the whole sky in 3D too — they are not cards, only the texture of the sky. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Figures are OFF by default — while off, no lines are shown either, only stars; turn figures on to see lines and figures. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites + genre place pins) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason. While the Earth is open, the side panel becomes a genre legend, pins are coloured by genre, and tapping a legend row isolates that genre.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',openCard:'Go to the card',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal',dots:'Country dots',cpTitle:'Find a country',cpSearch:'Search countries',dotsBasis:' Country-dots mode: the land is drawn as a field of about 58k dots (borders: Natural Earth 110m). Pick a country and every other dot dims down while that country\u2019s dots grow and glow orange, with a thin fill and outline of its shape underneath and its name on a leader-line label. Tapping the dotted globe also identifies a country.'}};
 let REQ_LANG=LANG; if(!T[LANG])LANG='en'; /* page UI ships ja/en only: an unsupported ?lang must not kill the page. REQ_LANG keeps the visitor's language for country names (all 10 languages). */
 let IDX, scene, camera, renderer, ray;
 let centers={}, roomObjs={}, focusRoom=null, focusBody=null;
@@ -54,6 +54,48 @@ const DOME=400, ER=30;
 let yaw=0, pitch=0.46, fov=58, tYaw=0, tPitch=0.46, tFov=58;
 const HOME={yaw:0,pitch:0.46,fov:58};
 let sunMesh, sunGlow, earthMesh, earthGroup, earthSpin, earthGlow, pinPts=null, pinData=[];
+/* Earth pin genres (2026-12-24, Ryuichi): while the Earth is open, the side
+   panel swaps from the constellation (room) list to this genre legend, pins
+   are coloured by genre, and tapping a legend row isolates that genre
+   (tap again to restore). Genres are the data's own categories only. */
+const GENRES=[
+ {id:'work', ja:'美術作品の場所', en:'Artwork places', color:'#ffd166'},
+ {id:'herC', ja:'世界遺産（文化）', en:'World Heritage · Cultural', color:'#bfe0ff'},
+ {id:'herN', ja:'世界遺産（自然）', en:'World Heritage · Natural', color:'#8fd18b'},
+ {id:'herM', ja:'世界遺産（複合）', en:'World Heritage · Mixed', color:'#d3a6e8'},
+ {id:'ich', ja:'無形文化遺産', en:'Intangible Cultural Heritage', color:'#ffb37f'},
+ {id:'museum', ja:'博物館・美術館', en:'Museums', color:'#e8e3d5'},
+ {id:'wonder', ja:'世界の七不思議', en:'Seven Wonders', color:'#ff8f8f'},
+ {id:'atlas', ja:'国境・飛び地（不思議地図）', en:'Borders & Enclaves (Free Atlas)', color:'#f27fa5'},
+ {id:'mow', ja:'世界の記憶の保管国', en:'Memory of the World — holding countries', color:'#6fc3df'},
+ {id:'civ', ja:'発明・技術の誕生地（文明）', en:'Birthplaces of Inventions (CIV)', color:'#cde86f'},
+ {id:'hands', ja:'手話の使用地域', en:'Sign Language Regions', color:'#7fe8d8'},
+ {id:'cocktail', ja:'カクテルの発祥地', en:'Cocktail Birthplaces', color:'#f2a65a'},
+ {id:'vocab', ja:'言語の使用地域', en:'Language Home Regions', color:'#a2b8f2'},
+ {id:'photo', ja:'写真の撮影地（有名な公共の場所のみ）', en:'Photo Places (famous public places only)', color:'#ffffff'}];
+const GENRE_BY_ID=Object.fromEntries(GENRES.map(g=>[g.id,g]));
+let genreFilter=null, genreReady=false, genreLoading=false;
+function loadGenreData(){ if(genreReady||genreLoading)return; genreLoading=true;
+  const s=document.createElement('script'); s.src='earth-genres-data.js';
+  s.onload=()=>{ genreReady=true; genreLoading=false; if(pinPts){ earthSpin.remove(pinPts); pinPts.geometry.dispose(); pinPts=null; buildPins(); } };
+  s.onerror=()=>{ genreLoading=false; genreReady=true; };
+  document.head.appendChild(s); }
+function applyGenreFilter(){ if(!pinPts)return; const colA=pinPts.geometry.attributes.color, sizA=pinPts.geometry.attributes.psize;
+  pinData.forEach((p,i)=>{ const on=!genreFilter||p.genre===genreFilter; const f=on?1:0.07;
+    colA.setXYZ(i,p._col.r*f,p._col.g*f,p._col.b*f); sizA.setX(i,p._siz*(on?1:0.55)); });
+  colA.needsUpdate=true; sizA.needsUpdate=true;
+  document.querySelectorAll('.genre-row').forEach(r=>r.classList.toggle('active',r.dataset.g===genreFilter)); }
+function setGenreFilter(g){ genreFilter=(genreFilter===g)?null:g; applyGenreFilter(); }
+function buildGenreLegend(){ const box=document.querySelector('#genres'); if(!box)return; box.innerHTML='';
+  const counts={}; pinData.forEach(p=>{ counts[p.genre]=(counts[p.genre]||0)+1; });
+  GENRES.forEach(g=>{ const n=counts[g.id]||0; if(!n)return; const row=document.createElement('button'); row.className='room-row genre-row'; row.dataset.g=g.id;
+    row.innerHTML='<span class="dot" style="background:'+g.color+'"></span>'+(LANG==='ja'?g.ja:g.en)+'<span class="cnt">'+n+'</span>';
+    row.onclick=()=>setGenreFilter(g.id); box.appendChild(row); });
+  box.querySelectorAll('.genre-row').forEach(r=>r.classList.toggle('active',r.dataset.g===genreFilter)); }
+function syncSide(){ const earth=mode==='earth'; const r=document.querySelector('#rooms'), g=document.querySelector('#genres'), h=document.querySelector('#t-legend');
+  if(r)r.style.display=earth?'none':''; if(g)g.style.display=earth?'':'none';
+  if(h)h.textContent=earth?(LANG==='ja'?'地球のジャンル — タップで分ける':'Earth genres — tap to isolate')
+    :(IDX.rooms.length+(LANG==='ja'?'星座（部屋）— タップで寄る':' constellations (rooms) — tap to approach')); }
 let earthReady=false, earthLoading=false, mode='sky', transT=0;
 let earthDist=ER*3.6, tEarthDist=ER*3.6;
 let previewPin=null, pinLbls=null, selStar=null;
@@ -64,6 +106,19 @@ function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i)
 function mulberry(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function nearestAngle(a,ref){while(a-ref>Math.PI)a-=2*Math.PI;while(a-ref<-Math.PI)a+=2*Math.PI;return a}
+/* Continuous look-around (user, 2026-12-24): the view must never dead-stop
+   at the poles. A (pitch, yaw) orientation has two upright representations —
+   (p, y) and (PI-p / -PI-p, y+PI) — plus 2PI shifts of yaw. nearestRep picks
+   the representation closest to a reference orientation, so eased targets can
+   travel past straight up / straight down and keep going the same way
+   instead of sticking at the old +-PI/2 pitch clamp. */
+function nearestRep(p,y,refP,refY){ const alt=p>=0?Math.PI-p:-Math.PI-p;
+  const cand=[[p,y],[alt,y+Math.PI]]; let best=null,bestScore=1e9;
+  for(const c of cand){ const ya=nearestAngle(c[1],refY); const s=Math.abs(c[0]-refP)+Math.abs(ya-refY);
+    if(s<bestScore){ bestScore=s; best=[c[0],ya]; } }
+  return best; }
+function canonicalRep(p,y){ let pr=p%(2*Math.PI); if(pr>Math.PI)pr-=2*Math.PI; if(pr<-Math.PI)pr+=2*Math.PI;
+  if(pr>Math.PI/2)return [Math.PI-pr,y+Math.PI]; if(pr<-Math.PI/2)return [-Math.PI-pr,y+Math.PI]; return [pr,y]; }
 function latLon(lat,lon,r){var phi=(90-lat)*Math.PI/180,theta=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta))}
 async function load(){ IDX=await (await fetch('universe-index.json')).json(); build(); animate();
   const f=qs.get('focus'); if(f&&centers[f]) focusOn(f);
@@ -301,11 +356,12 @@ function build(){
   applyFigOpacity(); if(!figOn) figGroup.visible=false;
   window.__FIGGROUP__=figGroup;
   bindInput();
-  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls,earthDist:+earthDist.toFixed(1),tEarthDist:+tEarthDist.toFixed(1),preview:previewPin?previewPin.kind:null,dotMode,dotSel,dotCount:dotCty?dotCty.length:0,selStar:selStar?String(selStar.id):null}),
+  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls,earthDist:+earthDist.toFixed(1),tEarthDist:+tEarthDist.toFixed(1),preview:previewPin?previewPin.kind:null,dotMode,dotSel,dotCount:dotCty?dotCty.length:0,selStar:selStar?String(selStar.id):null,genreFilter,pinGenres:(()=>{ const c={}; pinData.forEach(p=>c[p.genre]=(c[p.genre]||0)+1); return c; })()}),
     centers, roomObjs, earthGroup, earthSpin,
     screenDir:(nx,ny)=>{ const v=new THREE.Vector3(nx*Math.tan(camera.fov*Math.PI/360)*camera.aspect,ny*Math.tan(camera.fov*Math.PI/360),-1).normalize(); return v.applyQuaternion(camera.quaternion); },
     project:(v)=>{ camera.updateMatrixWorld(); const vv=(v.isVector3?v:new THREE.Vector3(v.x,v.y,v.z)).clone(); const p=vv.project(camera); return {x:(p.x*0.5+0.5)*innerWidth,y:(-p.y*0.5+0.5)*innerHeight,z:p.z}; },
-    pins:()=>pinData.map(p=>({kind:p.kind,lat:p.lat,lng:p.lng,n:p.items?p.items.length:1,pos:p.pos.toArray()})),
+    pins:()=>pinData.map(p=>({kind:p.kind,genre:p.genre,lat:p.lat,lng:p.lng,n:p.items?p.items.length:1,pos:p.pos.toArray()})),
+    setGenre:(g)=>setGenreFilter(g), enterEarth:()=>{ focusBodyOn('earth'); enterEarth(); },
     setView:(y,p2,f)=>{ tYaw=yaw=y; tPitch=pitch=p2; if(f){tFov=fov=f;} },
     starStats:()=>{ const rr=[],ss=[]; Object.values(roomObjs).forEach(o=>{ const a=o.pts.instanceMatrix.array;
       for(let i=0;i<o.pts.count;i++){ rr.push(Math.hypot(a[i*16+12],a[i*16+13],a[i*16+14])); ss.push(Math.hypot(a[i*16],a[i*16+1],a[i*16+2])*2); } });
@@ -486,27 +542,29 @@ function pinMaterial(){ /* screen-clamped pin dots: small and separate at every 
   fragmentShader:'varying vec3 vC; void main(){ vec2 q=gl_PointCoord-0.5; float r=length(q)*2.0; if(r>1.0) discard; vec3 n=vec3(q.x*2.0,-q.y*2.0,sqrt(max(0.0,1.0-r*r))); vec3 L=normalize(vec3(-0.45,0.6,0.65)); float dif=0.5+0.5*max(dot(n,L),0.0); vec3 hv=normalize(L+vec3(0.0,0.0,1.0)); float sp=pow(max(dot(n,hv),0.0),10.0)*0.45; float a=smoothstep(1.0,0.7,r); gl_FragColor=vec4(vC*dif+sp,a); }'});
   pointMats.push(m); return m; }
 function buildPins(){ if(pinPts)return; pinData=[];
-  IDX.cards.filter(c=>c.room==='art'&&typeof c.lat==='number').forEach(c=>pinData.push({kind:'work',card:c,lat:c.lat,lng:c.lng}));
+  IDX.cards.filter(c=>c.room==='art'&&typeof c.lat==='number').forEach(c=>pinData.push({kind:'work',genre:'work',card:c,lat:c.lat,lng:c.lng}));
   const H=window.ART_HERITAGE||[];
-  H.forEach(h=>pinData.push({kind:'heritage',items:[h],lat:h.lat,lng:h.lon}));
+  H.forEach(h=>pinData.push({kind:'heritage',genre:(h.cat==='N'?'herN':(h.cat==='M'?'herM':'herC')),items:[h],lat:h.lat,lng:h.lon}));
+  (window.UNI_EARTH_GENRES||[]).forEach(gp=>pinData.push({kind:'genre',genre:gp.g,ref:gp,lat:gp.lat,lng:gp.lng}));
   const n=pinData.length, arr=new Float32Array(n*3), col=new Float32Array(n*3), siz=new Float32Array(n);
-  const gold=new THREE.Color('#ffd166'), ice=new THREE.Color('#bfe0ff');
   pinData.forEach((p,i)=>{ p.pos=latLon(p.lat,p.lng,ER*1.02); arr.set([p.pos.x,p.pos.y,p.pos.z],i*3);
-    const cc=p.kind==='work'?gold:ice; col.set([cc.r,cc.g,cc.b],i*3);
-    siz[i]=p.kind==='work'?0.62:0.48; });
+    const cc=new THREE.Color((GENRE_BY_ID[p.genre]||{}).color||'#ffffff'); p._col=cc;
+    p._siz=p.kind==='work'?0.62:(p.kind==='heritage'?0.48:0.54); if(p.genre==='photo')p._siz=0.6;
+    col.set([cc.r,cc.g,cc.b],i*3); siz[i]=p._siz; });
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
   geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
-  pinPts=new THREE.Points(geo,pinMaterial()); pinPts.visible=false; earthSpin.add(pinPts); }
+  pinPts=new THREE.Points(geo,pinMaterial()); pinPts.visible=false; earthSpin.add(pinPts);
+  buildGenreLegend(); applyGenreFilter(); }
 /* ---------- focus / cards ---------- */
 function viewTargetFor(dir){ const d=dir.clone().normalize(); return {yaw:Math.atan2(-d.x,-d.z), pitch:Math.asin(clamp(d.y,-1,1))}; }
 function syncLines(){ Object.entries(roomObjs).forEach(([id,o])=>{ o.lines.visible=figOn&&focusRoom===id; }); }
 function focusOn(room){ focusRoom=room; focusBody=null; const vt=viewTargetFor(centers[room]);
-  tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-1.5708,1.5708);
+  const rep=nearestRep(vt.pitch,vt.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1];
   const R=roomObjs[room]?roomObjs[room].R:60; tFov=clamp(2*Math.atan(R*1.18/DOME)*180/Math.PI*1.2,16,72);
   syncLines(); }
 function focusBodyOn(body){ focusBody=body; focusRoom=null; syncLines();
   const vt=viewTargetFor(body==='earth'?earthGroup.position:sunMesh.position);
-  tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-1.5708,1.5708); tFov=body==='earth'?36:30; }
+  const rep=nearestRep(vt.pitch,vt.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; tFov=body==='earth'?36:30; }
 /* Star selection — the MEDICINE 3D-map grammar (user, 2026-12-24): one tap
    selects the star, shows its card AND flies the camera to it. This
    camera sits at the centre of the sky, so the flight centres the star
@@ -519,12 +577,12 @@ function focusBodyOn(body){ focusBody=body; focusRoom=null; syncLines();
    exact clearSelection behaviour of the MEDICINE map. */
 function selectStar(c,room){ if(selStar===c){ showCard(c); return; }
   selStar=c; focusRoom=room; focusBody=null; syncLines();
-  const vt=viewTargetFor(c._v); tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-1.5708,1.5708); tFov=16;
+  const vt=viewTargetFor(c._v); const rep=nearestRep(vt.pitch,vt.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; tFov=16;
   showCard(c); }
 function goHome(){ selStar=null; hidePinPreview(); if(dotMode) setDotMode(false); if(mode==='earth'){ mode='sky'; }
-  focusRoom=null; focusBody=null; tYaw=nearestAngle(HOME.yaw,yaw); tPitch=HOME.pitch; tFov=HOME.fov;
-  syncLines(); hideCard(); }
-function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); hideCard(); hidePinPreview(); }
+  focusRoom=null; focusBody=null; const rep=nearestRep(HOME.pitch,HOME.yaw,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; tFov=HOME.fov;
+  syncLines(); hideCard(); syncSide(); }
+function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); loadGenreData(); hideCard(); hidePinPreview(); syncSide(); }
 /* Deep link to the card itself (2026-12-24, Ryuichi order): the second button
    on the card popup goes to the room with that card's detail already open.
    Each room accepts ?card=<universe card id> (papers uses its existing
@@ -547,7 +605,7 @@ function showCard(c){ const r=IDX.rooms.find(x=>x.id===c.room); $('#card').style
 function showSun(){ selStar=null; focusBodyOn('sun'); $('#card').style.display='block'; $('#card-room').textContent='STUDIO'; $('#card-title').textContent=T[LANG].sun;
   $('#card-meta').textContent=LANG==='ja'?'STUDIO全体の入口と、今日のおすすめへ。':'Entrance to all of STUDIO and today\u2019s picks.';
   const lk=$('#card-link'); lk.textContent=T[LANG].open; lk.href='https://christopher-studio.github.io/'; lk.onclick=null; setCardLink2(null); }
-function earthPinCount(){ const works=IDX.cards.filter(c=>c.room==='art'&&typeof c.lat==='number').length; const her=(window.ART_HERITAGE||[]).length; return {works,her,total:works+her}; }
+function earthPinCount(){ const works=IDX.cards.filter(c=>c.room==='art'&&typeof c.lat==='number').length; const her=(window.ART_HERITAGE||[]).length; const gen=(window.UNI_EARTH_GENRES||[]).length; return {works,her,gen,total:works+her+gen}; }
 function showEarth(){ selStar=null; focusBodyOn('earth'); loadHeritage(); const pc=earthPinCount();
   $('#card').style.display='block'; $('#card-room').textContent='STUDIO'; $('#card-title').textContent=T[LANG].earth;
   $('#card-meta').innerHTML=T[LANG].pins+': '+pc.total+'<br>'+T[LANG].earthMeta+'<br>'+(LANG==='ja'?'タップでもう一度地球を選ぶと、そのまま近づけます。':'Tap the Earth once more to approach it right here.');
@@ -557,6 +615,13 @@ function showPin(p){ selStar=null; hidePinPreview(); const art=IDX.rooms.find(x=
   if(p.kind==='work'){ const c=p.card; $('#card-room').textContent=(LANG==='ja'?art.name.ja:art.name.en)+' — '+(LANG==='ja'?'作品の場所':'Place of a work');
     $('#card-title').textContent=(LANG==='ja'?c.title:c.titleEn)||c.title;
     $('#card-meta').innerHTML=T[LANG].workReason.replace('{t}',(LANG==='ja'?c.title:c.titleEn)||c.title)+'<br>'+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); setCardLink2(art.url+'?card='+encodeURIComponent(c.id)); return; }
+  if(p.kind==='genre'){ const gp=p.ref, g=GENRE_BY_ID[p.genre]||{};
+    $('#card-room').textContent=(LANG==='ja'?g.ja:g.en)||'';
+    $('#card-title').textContent=(LANG==='ja'?gp.name.ja:gp.name.en)||gp.name.en;
+    let meta=((LANG==='ja'?gp.note.ja:gp.note.en)||'')+'<br>'+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2));
+    if(gp.items&&gp.items.length) meta+='<br>'+gp.items.map(it=>((LANG==='ja'?it.name.ja:it.name.en)||'')).join(' · ');
+    $('#card-meta').innerHTML=meta;
+    lk.textContent=T[LANG].open; lk.href=gp.url; lk.onclick=null; setCardLink2(null); return; }
   const h=p.items[0]; const catName=h.cat==='N'?T[LANG].catN:(h.cat==='M'?T[LANG].catM:T[LANG].catC);
   if(p.kind==='heritage'){ $('#card-room').textContent='UNESCO '+(LANG==='ja'?'世界遺産':'World Heritage');
     $('#card-title').textContent=h.name.en;
@@ -567,10 +632,12 @@ function showPin(p){ selStar=null; hidePinPreview(); const art=IDX.rooms.find(x=
 function hideCard(){ $('#card').style.display='none'; }
 /* ---------- close-view pin preview + name labels (far = clean, near = information) ---------- */
 function pinWorldPos(p){ return p.pos.clone().applyQuaternion(earthSpin.quaternion).add(earthGroup.position); }
-function pinTitle(p){ if(p.kind==='work'){ const c=p.card; return (LANG==='ja'?c.title:c.titleEn)||c.title; } return p.items[0].name.en; }
+function pinTitle(p){ if(p.kind==='work'){ const c=p.card; return (LANG==='ja'?c.title:c.titleEn)||c.title; }
+  if(p.kind==='genre'){ return (LANG==='ja'?p.ref.name.ja:p.ref.name.en)||p.ref.name.en; } return p.items[0].name.en; }
 function showPinPreview(p){ previewPin=p; hideCard();
   $('#pin-preview .pp-title').textContent=pinTitle(p);
   if(p.kind==='work'){ $('#pin-preview .pp-meta').textContent=(LANG==='ja'?'作品の場所':'Place of a work')+' · '+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); }
+  else if(p.kind==='genre'){ const g=GENRE_BY_ID[p.genre]||{}; $('#pin-preview .pp-meta').textContent=((LANG==='ja'?g.ja:g.en)||'')+' · '+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); }
   else { const h=p.items[0]; const catName=h.cat==='N'?T[LANG].catN:(h.cat==='M'?T[LANG].catM:T[LANG].catC);
     $('#pin-preview .pp-meta').textContent=h.country+' · '+h.year+' · '+catName+' · '+T[LANG].coords.replace('{lat}',p.lat.toFixed(2)).replace('{lng}',p.lng.toFixed(2)); }
   $('#pin-preview .pp-hint').textContent=T[LANG].pvOpen;
@@ -587,7 +654,7 @@ function updatePinLabels(){ if(!pinLbls){ pinLbls=[]; for(let i=0;i<6;i++){ cons
   const ec=earthGroup.position;
   const cl=camera.position.clone().sub(ec).normalize().applyQuaternion(earthSpin.quaternion.clone().invert());
   const R=ER*1.02, cosT=Math.cos(0.26)*R; const cand=[];
-  for(const p of pinData){ if(p===previewPin)continue; const d=p.pos.x*cl.x+p.pos.y*cl.y+p.pos.z*cl.z; if(d>cosT)cand.push([d,p]); }
+  for(const p of pinData){ if(p===previewPin)continue; if(genreFilter&&p.genre!==genreFilter)continue; const d=p.pos.x*cl.x+p.pos.y*cl.y+p.pos.z*cl.z; if(d>cosT)cand.push([d,p]); }
   cand.sort((a,b)=>b[0]-a[0]);
   const placed=[]; let slot=0;
   for(const [,p] of cand){ if(slot>=pinLbls.length)break;
@@ -609,12 +676,17 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
     capture its direction under the old fov, then iterate yaw/pitch until the
     same screen point under the new fov points along the same direction */
     const nx=(cx/innerWidth)*2-1, ny=1-(cy/innerHeight)*2;
-    const D=rayDir(tYaw,tPitch,oldFov,nx,ny);
+    /* solve in the canonical representation (the asin solver assumes
+       |pitch| <= PI/2), then hand the result back in whichever
+       representation is nearest the live orientation, so a pinch past a
+       pole never snaps the view (user, 2026-12-24) */
+    const cr=canonicalRep(tPitch,tYaw); let py=cr[1], pp=cr[0];
+    const D=rayDir(py,pp,oldFov,nx,ny);
     const azT=Math.atan2(-D.x,-D.z), elT=Math.asin(clamp(D.y,-1,1));
-    for(let i=0;i<5;i++){ const D2=rayDir(tYaw,tPitch,newFov,nx,ny);
-      tYaw+=angDiff(azT,Math.atan2(-D2.x,-D2.z));
-      tPitch+=elT-Math.asin(clamp(D2.y,-1,1)); }
-    tYaw=nearestAngle(tYaw,yaw); tPitch=clamp(tPitch,-1.5708,1.5708); }
+    for(let i=0;i<5;i++){ const D2=rayDir(py,pp,newFov,nx,ny);
+      py+=angDiff(azT,Math.atan2(-D2.x,-D2.z));
+      pp+=elT-Math.asin(clamp(D2.y,-1,1)); }
+    const rep=nearestRep(pp,py,pitch,yaw); tPitch=rep[0]; tYaw=rep[1]; }
   el.addEventListener('pointerdown',e=>{ hidePinPreview(); spinTarget=null; try{ el.setPointerCapture(e.pointerId); }catch(_){/* synthetic events */} pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pointers.size===1){ moved=0; downAt=performance.now(); }
     if(pointers.size===2){ pinchD=dist2(); moved=99; } });
@@ -622,15 +694,28 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
     const dx=e.clientX-prev.x, dy=e.clientY-prev.y; pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pointers.size===1){ moved+=Math.abs(dx)+Math.abs(dy);
       if(transT>0.5){ const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(dy*0.005,dx*0.005,0)); earthSpin.quaternion.premultiply(q); }
-      else if(transT<0.05){ const k=2*Math.tan(fov*Math.PI/360)/innerHeight; /* grab gain: the point under the finger tracks the finger */
-        tYaw+=dx*k; tPitch=clamp(tPitch+dy*k,-1.5708,1.5708); } }
+      else if(transT<0.05){ const k=2*Math.tan(fov*Math.PI/360)/innerHeight; /* grab gain: the point under the finger tracks the finger.
+        The drag delta is applied as a view-space (trackball) rotation of the
+        target orientation, then read back in the (pitch, yaw) representation
+        nearest the previous target — so the view rolls continuously over the
+        poles and never dead-stops looking up or down (user, 2026-12-24).
+        Away from the poles this matches the old Euler drag to first order. */
+        const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(tPitch,tYaw,0,'YXZ'));
+        q.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(dy*k,dx*k,0,'YXZ')));
+        const e=new THREE.Euler().setFromQuaternion(q,'YXZ');
+        const rep=nearestRep(e.x,e.y,tPitch,tYaw); tPitch=rep[0]; tYaw=rep[1]; } }
     else if(pointers.size===2){ const d=dist2(), c=centroid();
       if(pinchD>0&&d>0){ if(transT>0.5){ tEarthDist=clamp(tEarthDist*pinchD/d,EARTH_MIN,EARTH_MAX); }
         else { const nf=clamp(tFov*pinchD/d,16,78); pinchFocal(c.x,c.y,tFov,nf); tFov=nf; } }
       pinchD=d; } });
   const up=e=>{ if(!pointers.has(e.pointerId))return; pointers.delete(e.pointerId);
     if(pointers.size<2)pinchD=0;
-    if(pointers.size===0&&moved<6&&performance.now()-downAt<500) pick(e.clientX,e.clientY); };
+    if(pointers.size===0){ /* keep accumulated angles bounded: shift the live
+      and target angles by the same whole turns (orientations and the gap
+      between them are unchanged) */
+      const sp=Math.round(tPitch/(2*Math.PI))*2*Math.PI; pitch-=sp; tPitch-=sp;
+      const sy=Math.round(tYaw/(2*Math.PI))*2*Math.PI; yaw-=sy; tYaw-=sy;
+      if(moved<6&&performance.now()-downAt<500) pick(e.clientX,e.clientY); } };
   el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
   el.addEventListener('wheel',e=>{ e.preventDefault();
     if(transT>0.5){ tEarthDist=clamp(tEarthDist*Math.exp(e.deltaY*0.0012),EARTH_MIN,EARTH_MAX); return; }
@@ -641,8 +726,8 @@ function pick(cx,cy){ const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/i
   ray=new THREE.Raycaster(); ray.setFromCamera(pointer,camera);
   if(transT>0.5){ if(dotMode){ pickCountry(cx,cy); return; }
     if(pinPts&&pinPts.visible){ ray.params.Points.threshold=clamp((earthDist-ER)*0.06,0.25,2.4); const ph=ray.intersectObject(pinPts,false);
-      if(ph.length&&ph[0].index!=null){ const p=pinData[ph[0].index];
-        if(earthDist<CLOSE_DIST) showPinPreview(p); else { hidePinPreview(); showPin(p); } return; } }
+      let p=null; if(ph.length){ for(const hit of ph){ if(hit.index==null)continue; const cand=pinData[hit.index]; if(!genreFilter||cand.genre===genreFilter){ p=cand; break; } } }
+      if(p){ if(earthDist<CLOSE_DIST) showPinPreview(p); else { hidePinPreview(); showPin(p); } return; } }
     hidePinPreview(); hideCard(); return; }
   const hits=ray.intersectObjects([sunMesh,earthMesh],false);
   if(hits.length){ if(hits[0].object===sunMesh){ showSun(); return; }

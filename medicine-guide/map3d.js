@@ -1784,7 +1784,10 @@
   }
   function clampFree(){
     var F = WK.free; if (!F) return;
-    F.ph = Math.max(0.1, Math.min(Math.PI - 0.1, F.ph));
+    /* ph is deliberately NOT clamped (user, 2026-12-24): the free orbit
+       rolls continuously over the top and underneath, so a vertical drag
+       never dead-stops at the poles. sin/cos keep the position
+       continuous for any ph. */
     F.rad = Math.max(1.7, Math.min(Math.max(120, WK.ovR * 9), F.rad));
     var m = WK.ovR + 26;
     F.tgt.x = Math.max(WK.ovC.x - m, Math.min(WK.ovC.x + m, F.tgt.x));
@@ -1929,7 +1932,6 @@
     var F = WK.free;
     F.th += -dx * 0.0052;
     F.ph += -dy * 0.0052;
-    F.ph = Math.max(0.1, Math.min(Math.PI - 0.1, F.ph));
     F.vth = -dx * 0.30; F.vph = -dy * 0.30;
   }
   vp.addEventListener("pointerdown", function(ev){

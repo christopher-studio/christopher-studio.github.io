@@ -837,7 +837,9 @@ canvas.addEventListener('pointermove', function(e){
     lastX=e.clientX; lastY=e.clientY;
     if(fsOn()){
       rot.y+=dx*0.0052; rot.x+=dy*0.0052;
-      rot.x=Math.max(-1.45, Math.min(1.45, rot.x));
+      /* rot.x is deliberately NOT clamped (user, 2026-12-24): the model
+         can be rolled right over, so a vertical drag never dead-stops
+         just short of the pole */
       vel.y=dx*0.0052; vel.x=dy*0.0052;
     } else {
       /* embedded: horizontal drag rotates; vertical swipes belong

@@ -2285,7 +2285,10 @@
           O.vaz = dAz / dtE; O.vel = dEl / dtE;
         } else {
           M.yaw -= dx * 0.0042;
-          M.pitch = Math.max(-0.62, Math.min(0.62, M.pitch - dy * 0.0032));
+          /* pitch reaches +-1.54 rad (~88 deg, user, 2026-12-24): the old
+             +-0.62 rad (~35 deg) wall stopped a look up/down far short of
+             vertical; matches the ART museum look grammar */
+          M.pitch = Math.max(-1.54, Math.min(1.54, M.pitch - dy * 0.0032));
         }
       }
     });

@@ -1617,11 +1617,14 @@ function bindPointer(){
     if (movedDist <= 9) return;
     if (viewMode === 'over'){
       over.theta -= dx * 0.0052;
-      over.phi = clamp(over.phi - dy * 0.0042, 0.12, 1.45);
+      over.phi = clamp(over.phi - dy * 0.0042, 0.05, 1.52);
       over.vTheta = -dx * 0.28; over.vPhi = -dy * 0.22;
     } else {
       walk.yaw -= dx * 0.0042;
-      walk.pitch = clamp(walk.pitch - dy * 0.0032, -0.62, 0.62);
+      /* walk pitch reaches +-1.54 rad (~88 deg, user, 2026-12-24): the
+         old +-0.62 rad wall stopped a look up/down far short of vertical;
+         matches the museum look grammar */
+      walk.pitch = clamp(walk.pitch - dy * 0.0032, -1.54, 1.54);
     }
   });
   function up(ev){
@@ -1683,7 +1686,7 @@ function animate(ts){
   var decay = Math.exp(-3.2 * dt);
   if (viewMode === 'over' && !Object.keys(ptrs).length){
     over.theta += over.vTheta * dt;
-    over.phi = clamp(over.phi + over.vPhi * dt, 0.12, 1.45);
+    over.phi = clamp(over.phi + over.vPhi * dt, 0.05, 1.52);
     over.dist = clamp(over.dist + over.vDist * dt * 60, 40, R_MAP * 6.5);
     over.vTheta *= decay; over.vPhi *= decay; over.vDist *= decay;
   }

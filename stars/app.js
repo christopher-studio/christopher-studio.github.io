@@ -346,7 +346,7 @@ function drawSky(){
     if(hp>=1) skyHome=null;
   } else if(skyVel && !drag && !holdMode){
     targetView.az=mod360(targetView.az + skyVel.az*dtF);
-    targetView.alt=Math.max(-15, Math.min(88, targetView.alt + skyVel.alt*dtF));
+    targetView.alt=Math.max(-88, Math.min(88, targetView.alt + skyVel.alt*dtF));
     var dk=Math.exp(-3.2*dtF); skyVel.az*=dk; skyVel.alt*=dk;
     if(Math.hypot(skyVel.az, skyVel.alt)<3) skyVel=null;
   }
@@ -354,7 +354,7 @@ function drawSky(){
   var daz=((targetView.az-view.az+540)%360)-180;
   view.az=mod360(view.az+daz*0.18);
   view.alt+=(targetView.alt-view.alt)*0.18;
-  if(view.alt>89) view.alt=89; if(view.alt<-20) view.alt=-20;
+  if(view.alt>89) view.alt=89; if(view.alt<-89) view.alt=-89;
   var f=vec(view.alt, view.az);
   var r=[f[1], -f[0], 0]; var rl=Math.hypot(r[0],r[1]);
   if(rl<1e-4){ r=[1,0,0]; } else { r=[r[0]/rl, r[1]/rl, 0]; }
@@ -666,7 +666,7 @@ function skyFocalShift(mx, my, fovOld, fovNew){
   if(fovOld===fovNew) return;
   var o=skyAngOff(mx, my, fovOld), n=skyAngOff(mx, my, fovNew);
   targetView.az=mod360(targetView.az + (o[0]-n[0]));
-  targetView.alt=Math.max(-15, Math.min(88, targetView.alt + (o[1]-n[1])));
+  targetView.alt=Math.max(-88, Math.min(88, targetView.alt + (o[1]-n[1])));
 }
 function resetSkyView(){
   var cur=targetView.az, dAz=((180-cur+540)%360)-180;
@@ -702,7 +702,7 @@ canvas.addEventListener('pointermove', function(e){
          view with the same signs as a one-finger drag */
       if(skyPinchMid){
         targetView.az=mod360(targetView.az - (nmid.x-skyPinchMid.x)*k2);
-        targetView.alt=Math.max(-15, Math.min(88, targetView.alt + (nmid.y-skyPinchMid.y)*k2));
+        targetView.alt=Math.max(-88, Math.min(88, targetView.alt + (nmid.y-skyPinchMid.y)*k2));
       }
       if(skyPinchD>0 && d>0){
         var fovOld=view.fov;
@@ -725,7 +725,9 @@ canvas.addEventListener('pointermove', function(e){
      so the view azimuth decreases (the projection puts a star's
      screen x at tan(starAz - viewAz); altitude already follows) */
   targetView.az=mod360(drag.az - dx*k);
-  targetView.alt=Math.max(-15, Math.min(88, drag.alt + dy*k));
+  /* the downward range reaches -88 like the upward 88 (user, 2026-12-24):
+     the old -15 floor dead-stopped a downward drag mid-sky */
+  targetView.alt=Math.max(-88, Math.min(88, drag.alt + dy*k));
   /* flick velocity (deg/s), blended per move event */
   var nowT=performance.now(), dts=Math.max(1, nowT-drag.lt)/1000;
   var vAz=-((e.clientX-drag.lx)*k)/dts, vAl=((e.clientY-drag.ly)*k)/dts;

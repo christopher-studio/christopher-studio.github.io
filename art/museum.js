@@ -16,7 +16,7 @@
    front — never as fabricated solids.
    Movement grammar: a drag anywhere off the stick looks around
    like a game — horizontal yaws, vertical pitches (clamped to
-   ±70°) — on touch and mouse alike; the virtual stick (dual
+   ±88°) — on touch and mouse alike; the virtual stick (dual
    pointer+touch claim paths) walks, based on the yaw heading so
    pitch never breaks movement; wheel dollies, tap glides to a
    work and opens this
@@ -2490,7 +2490,9 @@ function bindInput(cv) {
          the stick's / keys' / wheel's job; movement stays
          based on the yaw heading, so pitch never breaks it. */
       M.yaw -= dx * 0.0042;
-      M.pitch = Math.max(-1.22, Math.min(1.22, (M.pitch || 0) - dy * 0.0042));
+      /* pitch reaches +-1.54 rad (~88 deg, user, 2026-12-24): the old
+         +-70 deg wall stopped a look up/down well short of vertical */
+      M.pitch = Math.max(-1.54, Math.min(1.54, (M.pitch || 0) - dy * 0.0042));
       M.hinted = true; hint.classList.add("gone");
     }
   });

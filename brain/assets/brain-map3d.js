@@ -461,7 +461,10 @@
   /* ---------- camera (MEDICINE free-rig grammar) ---------- */
   function clampRig() {
     var F = rig; if (!F) return;
-    F.ph = Math.max(0.06, Math.min(Math.PI - 0.06, F.ph));
+    /* ph is deliberately NOT clamped (user, 2026-12-24): the orbit rolls
+       continuously over the top and underneath, so a vertical drag never
+       dead-stops at the poles the way the universe map used to. sin/cos
+       keep the camera position continuous for any ph. */
     F.rad = Math.max(7, Math.min(430, F.rad));
     var m = 150;
     F.tgt.x = Math.max(-m, Math.min(m, F.tgt.x));
