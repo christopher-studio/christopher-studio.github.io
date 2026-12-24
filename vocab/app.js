@@ -3,6 +3,17 @@
 (function(){
 'use strict';
 var LANGS = window.VOCAB_LANGS, UI = window.VOCAB_UI, GN = {};
+/* Frequency order (standing rule, 2026-12-24): genres sort by gf and
+   words by f, both descending. f = wordfreq zipf of the English
+   headword, gf = median f of the genre; both are stamped into the
+   data (see stamp_freq.py / FREQ-ORDER-RULE.md). Sorting here keeps
+   the rule in force for entries added later: anything carrying f/gf
+   lands in its frequency position automatically.
+   NOTE: window.VOCAB_GENRES itself is NOT mutated — the 3D map's
+   territory layout is seed-sensitive to that array's order, so the
+   book UI sorts its own copy (GENRES) and the map keeps the file
+   order, exactly as before. */
+var GENRES = window.VOCAB_GENRES.slice().sort(function(a, b){ return (b.gf || 0) - (a.gf || 0); });
 window.VOCAB_GENRES.forEach(function(g){ GN[g.k] = g; });
 var DATA = window.VOCAB_DATA || [];
 var byVid = {};
@@ -105,7 +116,7 @@ function applyStatic(){
   $('backBtn').textContent = '← ' + T('back');
   fillLangSel($('langSel'), lang); fillLangSel($('learnSel'), learn);
   var dg = $('deckGenre');
-  dg.innerHTML = window.VOCAB_GENRES.map(function(g){
+  dg.innerHTML = GENRES.map(function(g){
     return '<option value="' + g.k + '">' + esc(g.n[lang] || g.n.en) + '</option>';
   }).join('');
   if (deck.genre) dg.value = deck.genre;
@@ -140,11 +151,14 @@ function renderWallInto(el, list, shown){
 var genreEntries = {};
 window.VOCAB_GENRES.forEach(function(g){ genreEntries[g.k] = []; });
 DATA.forEach(function(e){ if (genreEntries[e.g]) genreEntries[e.g].push(e); });
+Object.keys(genreEntries).forEach(function(k){
+  genreEntries[k].sort(function(a, b){ return (b.f || 0) - (a.f || 0); });
+});
 var secState = {};   // genre -> {open, shown}
 var CHUNK = 120;
 function buildSections(){
   var host = $('genreList'); host.innerHTML = '';
-  window.VOCAB_GENRES.forEach(function(g, gi){
+  GENRES.forEach(function(g, gi){
     var list = genreEntries[g.k];
     secState[g.k] = { open: false, shown: Math.min(CHUNK, list.length) };
     var sec = document.createElement('section');
@@ -293,7 +307,7 @@ document.addEventListener('click', function(ev){
 });
 
 /* ---------- flashcards ---------- */
-var deck = { genre: window.VOCAB_GENRES[0].k, list: [], idx: 0, flipped: false };
+var deck = { genre: GENRES[0].k, list: [], idx: 0, flipped: false };
 function buildDeck(){
   var ro = $('deckReviewOnly') && $('deckReviewOnly').checked;
   deck.list = genreEntries[deck.genre].filter(function(e){ return (e.n[lang] || e.n.en || e.n.ja) && (!ro || !known[e.vid]); });
@@ -406,7 +420,7 @@ var quiz = { list: [], idx: 0, score: 0, missed: [], dir: 'toLearn', locked: fal
 function fillQuizControls(){
   var qg = $('quizGenre'); if (!qg) return;
   var cur = qg.value || 'all';
-  qg.innerHTML = '<option value="all">' + esc(T('allGenres')) + '</option>' + window.VOCAB_GENRES.map(function(g){
+  qg.innerHTML = '<option value="all">' + esc(T('allGenres')) + '</option>' + GENRES.map(function(g){
     return '<option value="' + g.k + '">' + esc(g.n[lang] || g.n.en) + '</option>';
   }).join('');
   qg.value = cur; if (!qg.value) qg.value = 'all';
