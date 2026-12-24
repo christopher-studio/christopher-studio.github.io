@@ -756,7 +756,7 @@ html.is-standalone #appGuideTipPc{ display:none !important; }
   position:relative;isolation:isolate;
   display:flex;align-items:center;gap:11px;
   border:2px solid var(--edge);border-radius:11px;
-  padding:7px 13px 8px;margin-bottom:12px;
+  padding:7px 13px 8px 22px;margin-bottom:12px;   /* title label shifted right 2026-12-24 (user): the field-name label starts clear of the plate's left edge/screw; right inset unchanged so the status pill's fit doctrine is untouched */
   height:37px;   /* card unification (2026-12-21): the header block is the
                     same height on every door, at every width — the fixed
                     heights per breakpoint live with their media queries */
@@ -1388,7 +1388,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
      that even the longest status (EN "RECEIPTS ISSUED", DE "IN
      GEBÄRDENSPRACHE") fits INSIDE the plate — a pill may never stick
      out of its card again */
-  .roomplate{padding:6px 10px 7px}
+  .roomplate{padding:6px 10px 7px 18px}
   .roomplate .no{font-size:16px}
   .onair{font-size:7px;letter-spacing:.05em;padding:3px 8px 4px;gap:5px;max-width:100%}
   .onair i{width:5px;height:5px}
@@ -1909,7 +1909,7 @@ body.sq .screw.tr{top:6.4%;right:6.4%}
 body.sq .screw.bl{bottom:6.4%;left:6.4%}
 body.sq .screw.br{bottom:6.4%;right:6.4%}
 /* plate: one compact line at every width */
-body.sq .roomplate{height:38px;margin-bottom:11px;padding:6px 12px 7px;flex-wrap:nowrap}
+body.sq .roomplate{height:38px;margin-bottom:11px;padding:6px 12px 7px 21px;flex-wrap:nowrap}
 body.sq .roomplate .no{font-size:16px}
 body.sq .onair{font-size:8px;letter-spacing:.1em;padding:3px 8px 4px}
 /* the stage is the hero now: it flexes, the text block does not */
@@ -1942,7 +1942,7 @@ body.sq .tile-sub{height:32px}
 @media (max-width:899px){
   body.sq .doors{gap:11px}
   body.sq .card-in{padding:8px}
-  body.sq .roomplate{height:41px;margin-bottom:5px;padding:4px 8px 5px;border-radius:9px;flex-wrap:wrap;row-gap:1px}
+  body.sq .roomplate{height:41px;margin-bottom:5px;padding:4px 8px 5px 14px;border-radius:9px;flex-wrap:wrap;row-gap:1px}
   body.sq .roomplate .no{flex:0 0 100%;font-size:12.5px;letter-spacing:.03em;line-height:1.15}
   body.sq .onair{font-size:6.5px;letter-spacing:.05em;padding:2px 7px 3px;gap:4px}
   body.sq .onair i{width:4.5px;height:4.5px}
