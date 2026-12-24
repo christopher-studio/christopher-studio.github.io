@@ -1113,6 +1113,66 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .logo-record{cursor:pointer}
 .logo-record:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
 
+/* ---------- universe entrance on the hero logo (2026-12-23) ----------
+   The hero logo card is the door to the STUDIO Universe (the
+   constellation map, universe/). Three ambient motions are added
+   inside the logo's own world, in its own ink: a ringed planet orbits
+   the mark, sparkles ride the film band and one lifts off its end,
+   and now and then the mark spits a star up the note channel. All
+   CSS, transform/opacity only, gated by .inview like every other logo
+   ambient, and still under prefers-reduced-motion. The tap target is
+   the whole hero (script after the hero section); the record keeps
+   its own BGM tap and the offline bar keeps its button. */
+#heroLogo{cursor:pointer}
+#heroLogo:focus-visible{outline:3px solid var(--rec);outline-offset:4px}
+.uv-fstar,.uv-flystar,.uv-spitstar{opacity:0}
+/* publish-rebase addition (2026-12-24): the decorations never take a tap —
+   clicks pass through to whatever sits beneath, so the film-band
+   shortcuts hole (#kbdFilmHole, an <a> inside this same SVG) and the
+   record keep priority everywhere on the card. */
+.uv-orbit,.uv-filmstars,.uv-flystar,.uv-spitstar{pointer-events:none}
+.inview .uv-orbit{animation:uvOrbit 26s linear infinite;transform-box:view-box;transform-origin:380px 400px}
+.inview .uv-planet{animation:uvOrbitRev 26s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes uvOrbit{to{transform:rotate(360deg)}}
+@keyframes uvOrbitRev{to{transform:rotate(-360deg)}}
+.inview .uv-fstar{animation:uvFlow 9s linear infinite;transform-box:fill-box;transform-origin:center}
+.inview .uv-fstar.f2{animation-delay:-3s}
+.inview .uv-fstar.f3{animation-delay:-6s}
+@keyframes uvFlow{
+  0%{transform:translate(846px,618px) rotate(0deg);opacity:0}
+  5%{opacity:1}
+  94%{opacity:1}
+  100%{transform:translate(1754px,618px) rotate(160deg);opacity:0}
+}
+.inview .uv-flystar{animation:uvFly 9s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes uvFly{
+  0%{transform:translate(1756px,618px) scale(.55);opacity:0}
+  4%{opacity:1}
+  26%{transform:translate(1778px,436px) scale(1.1);opacity:0}
+  100%{transform:translate(1778px,436px) scale(1.1);opacity:0}
+}
+.inview .uv-spitstar{animation:uvSpit 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes uvSpit{
+  0%{transform:translate(592px,398px) scale(.45) rotate(0deg);opacity:0}
+  6%{opacity:1}
+  25%{transform:translate(690px,232px) scale(1) rotate(42deg);opacity:1}
+  33%{transform:translate(718px,164px) scale(1.06) rotate(60deg);opacity:0}
+  100%{transform:translate(718px,164px) scale(1.06) rotate(60deg);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .inview .uv-orbit,.inview .uv-planet,.inview .uv-fstar,.inview .uv-flystar,.inview .uv-spitstar{animation:none!important}
+}
+/* the launch: a deep-space disc grows out of the mark's position and
+   swallows the card, then the script navigates. Reduced motion skips
+   it entirely (the script navigates at once). */
+.uv-veil{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:5}
+.uv-veil i{position:absolute;left:20.5%;top:46%;width:130px;height:130px;border-radius:50%;display:block;
+  background:radial-gradient(circle at 38% 34%,#232c47,#0A0C10 68%);
+  transform:translate(-50%,-50%) scale(0)}
+.hero-plate.uv-go .uv-veil{opacity:1;transition:opacity .12s ease}
+.hero-plate.uv-go .uv-veil i{transform:translate(-50%,-50%) scale(15);transition:transform .58s cubic-bezier(.55,0,.75,.4)}
+.hero-plate.uv-go .hero-inner{opacity:.25;transition:opacity .4s ease}
+
 /* the doors' logo stages — each framed by its own logo's construction */
 .logo-stage{
   position:relative;border-radius:var(--r-md);overflow:hidden;height:118px;
@@ -2096,11 +2156,11 @@ body.sq .tile-sub{height:32px}
 </div>
 
 <main class="stage">
-  <section class="hero rv" id="heroLogo" style="--d:.07s" aria-label="Christopher Studio">
+  <section class="hero rv" id="heroLogo" style="--d:.07s" aria-label="Christopher Studio — tap to enter the Universe, every room as a constellation">
     <div class="hero-plate">
       <span class="hero-hint" aria-hidden="true" data-i18n="tapRecord">TAP THE RECORD · STUDIO BGM</span>
       <div class="hero-inner logo-box" data-logo="christopher">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1856 800" class="logo-svg logo-christopher"><g transform="translate(10,0)" class="mark-g"><defs><clipPath id="clipFilmH"><rect x="842.0" y="595" width="927.4" height="46" rx="6" /></clipPath><clipPath id="clipM4"><path d="M 370,400 L 577.3,539.8 A 250,250 0 1 1 577.3,260.2 Z" class="chomp-mark" /></clipPath></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1856 800" class="logo-svg logo-christopher"><circle cx="380" cy="400" r="290" fill="none" stroke="#161616" stroke-width="2" opacity=".13" aria-hidden="true"/><g transform="translate(10,0)" class="mark-g"><defs><clipPath id="clipUvRing"><rect x="-52" y="1" width="104" height="26"/></clipPath><clipPath id="clipFilmH"><rect x="842.0" y="595" width="927.4" height="46" rx="6" /></clipPath><clipPath id="clipM4"><path d="M 370,400 L 577.3,539.8 A 250,250 0 1 1 577.3,260.2 Z" class="chomp-mark" /></clipPath></defs>
   <path d="M 370,400 L 577.3,539.8 A 250,250 0 1 1 577.3,260.2 Z" fill="#161616" class="chomp-mark" />
   <defs><clipPath id="clipB12"><path d="M 165,476 L 248,476 L 248,494 L 294,494 L 294,466 L 336,466 L 336,494 L 362,494 L 362,516 L 448,516 L 448,660 L 165,660 Z" /></clipPath></defs><g clip-path="url(#clipM4)"><polygon points="165,476 248,476 248,494 294,494 294,466 336,466 336,494 362,494 362,516 448,516 448,660 165,660" fill="#EAEAEA" /></g><g clip-path="url(#clipM4)"><g clip-path="url(#clipB12)" class="bldg-wins"><rect x="190" y="505" width="16" height="22" rx="3" fill="#161616" /><rect x="226" y="505" width="16" height="22" rx="3" fill="#161616" /><rect x="262" y="505" width="16" height="22" rx="3" fill="#161616" /><rect x="298" y="505" width="16" height="22" rx="3" fill="#161616" /><rect x="334" y="505" width="16" height="22" rx="3" fill="#161616" /><rect x="190" y="539" width="16" height="22" rx="3" fill="#161616" /><rect x="226" y="539" width="16" height="22" rx="3" fill="#161616" /><rect x="262" y="539" width="16" height="22" rx="3" fill="#161616" /><rect x="298" y="539" width="16" height="22" rx="3" fill="#161616" /><rect x="334" y="539" width="16" height="22" rx="3" fill="#161616" /><rect x="370" y="539" width="16" height="22" rx="3" fill="#161616" /><rect x="406" y="539" width="16" height="22" rx="3" fill="#161616" /><rect x="226" y="573" width="16" height="22" rx="3" fill="#161616" /><rect x="262" y="573" width="16" height="22" rx="3" fill="#161616" /><rect x="298" y="573" width="16" height="22" rx="3" fill="#161616" /><rect x="334" y="573" width="16" height="22" rx="3" fill="#161616" /><rect x="370" y="573" width="16" height="22" rx="3" fill="#161616" /><rect x="406" y="573" width="16" height="22" rx="3" fill="#161616" /><rect x="309" y="473" width="12" height="14" rx="2" fill="#161616" /><rect x="288" y="604" width="64" height="24" rx="4" fill="#161616" /></g></g>
   <circle cx="303" cy="302" r="21" fill="#EAEAEA" />
@@ -2114,8 +2174,9 @@ body.sq .tile-sub{height:32px}
   <line x1="370" y1="634" x2="370" y2="690" stroke="#161616" stroke-width="3.5" />
   <line x1="352" y1="660" x2="388" y2="660" stroke="#161616" stroke-width="3" />
   <rect x="314" y="690" width="112" height="6" fill="#161616" />
-  <rect x="298" y="696" width="144" height="6" fill="#161616" /></g>
-    <g class="song-notes" aria-hidden="true"></g><path d="M1158 583Q1182 583 1182.0 544.5Q1182 506 1165 412Q1152 349 1021 232Q863 92 674 32Q560 -4 451.5 -4.0Q343 -4 253.5 87.5Q164 179 164.0 304.5Q164 430 214.5 564.5Q265 699 350.5 821.5Q436 944 552.5 1057.0Q669 1170 795.0 1253.0Q921 1336 1059.0 1385.0Q1197 1434 1321 1434Q1419 1434 1488 1363Q1524 1325 1524.0 1267.5Q1524 1210 1468.0 1122.5Q1412 1035 1335.5 963.0Q1259 891 1177.5 841.0Q1096 791 1047.0 791.0Q998 791 963.0 821.5Q928 852 928.0 876.0Q928 900 938.5 929.0Q949 958 965 958Q961 953 961 948Q961 936 995.5 936.0Q1030 936 1111.0 997.0Q1192 1058 1257.5 1134.0Q1323 1210 1323 1248Q1323 1274 1288 1274Q1194 1274 1028.5 1186.5Q863 1099 712.0 961.0Q561 823 449.5 633.5Q338 444 338 293Q338 230 371.5 192.0Q405 154 474.5 154.0Q544 154 639.0 194.0Q734 234 819.5 292.0Q905 350 981.0 411.0Q1057 472 1102.5 518.0Q1148 564 1149.0 573.5Q1150 583 1158 583Z" transform="translate(830.84,300.00) scale(0.11683,-0.11683)" fill="#161616" class="script-l" style="--li:0" />
+  <rect x="298" y="696" width="144" height="6" fill="#161616" /></g><g class="uv-orbit" aria-hidden="true"><g transform="translate(380,110)"><g class="uv-planet"><ellipse cx="0" cy="0" rx="47" ry="14" transform="rotate(-16)" fill="none" stroke="#161616" stroke-width="5"/><circle cx="0" cy="0" r="24" fill="#161616"/><circle cx="-8" cy="-9" r="5.5" fill="#EAEAEA" opacity=".85"/><circle cx="8" cy="7" r="3.4" fill="#EAEAEA" opacity=".45"/><g clip-path="url(#clipUvRing)"><ellipse cx="0" cy="0" rx="47" ry="14" transform="rotate(-16)" fill="none" stroke="#161616" stroke-width="5"/></g></g></g></g>
+    
+    <g class="song-notes" aria-hidden="true"></g><g class="uv-spitstar" aria-hidden="true"><path d="M0,-15 C1.9,-4.6 4.6,-1.9 15,0 C4.6,1.9 1.9,4.6 0,15 C-1.9,4.6 -4.6,1.9 -15,0 C-4.6,-1.9 -1.9,-4.6 0,-15 Z" fill="#161616"/></g><path d="M1158 583Q1182 583 1182.0 544.5Q1182 506 1165 412Q1152 349 1021 232Q863 92 674 32Q560 -4 451.5 -4.0Q343 -4 253.5 87.5Q164 179 164.0 304.5Q164 430 214.5 564.5Q265 699 350.5 821.5Q436 944 552.5 1057.0Q669 1170 795.0 1253.0Q921 1336 1059.0 1385.0Q1197 1434 1321 1434Q1419 1434 1488 1363Q1524 1325 1524.0 1267.5Q1524 1210 1468.0 1122.5Q1412 1035 1335.5 963.0Q1259 891 1177.5 841.0Q1096 791 1047.0 791.0Q998 791 963.0 821.5Q928 852 928.0 876.0Q928 900 938.5 929.0Q949 958 965 958Q961 953 961 948Q961 936 995.5 936.0Q1030 936 1111.0 997.0Q1192 1058 1257.5 1134.0Q1323 1210 1323 1248Q1323 1274 1288 1274Q1194 1274 1028.5 1186.5Q863 1099 712.0 961.0Q561 823 449.5 633.5Q338 444 338 293Q338 230 371.5 192.0Q405 154 474.5 154.0Q544 154 639.0 194.0Q734 234 819.5 292.0Q905 350 981.0 411.0Q1057 472 1102.5 518.0Q1148 564 1149.0 573.5Q1150 583 1158 583Z" transform="translate(830.84,300.00) scale(0.11683,-0.11683)" fill="#161616" class="script-l" style="--li:0" />
     <path d="M942 295Q949 249 949.0 222.5Q949 196 939.5 176.5Q930 157 897.5 121.5Q865 86 820 50Q710 -37 595 -37Q430 -37 430 109Q430 236 651 615Q659 629 662 635Q585 581 367.5 340.5Q150 100 78 0Q72 -9 48.0 -20.0Q24 -31 10.5 -31.0Q-3 -31 -18.5 -22.5Q-34 -14 -38 -14Q-51 -14 -51.0 -5.5Q-51 3 -15.5 86.5Q20 170 78 294Q237 636 551 1184Q661 1376 723 1456Q767 1513 871 1513Q893 1513 896.0 1500.0Q899 1487 899.0 1472.0Q899 1457 893 1442L786 1275Q468 779 307 453Q463 643 610 746Q701 811 746.5 811.0Q792 811 829.0 796.5Q866 782 866 727Q866 707 801 579Q606 195 606.0 152.5Q606 110 641 110Q692 110 798 209Q878 284 899 305Q911 314 921 314Q940 314 942 295Z" transform="translate(966.83,300.00) scale(0.11683,-0.11683)" fill="#161616" class="script-l" style="--li:1" />
     <path d="M389 545Q625 813 791 813Q832 813 858.5 788.5Q885 764 885.0 725.0Q885 686 829.5 594.5Q774 503 727 440Q702 408 670.5 408.0Q639 408 621.5 431.0Q604 454 604 485Q604 554 678 641L676 643Q643 640 512.5 513.0Q382 386 290.5 285.5Q199 185 92 41Q61 -2 39.5 -2.0Q18 -2 -17.5 11.5Q-53 25 -60.5 31.0Q-68 37 -68.0 51.0Q-68 65 -60.0 83.5Q-52 102 -30.5 136.0Q-9 170 34.5 246.0Q78 322 170.0 476.0Q262 630 280 662Q318 728 342 758Q387 815 494 815Q518 815 518 785Q518 738 431 608Z" transform="translate(1060.88,300.00) scale(0.11683,-0.11683)" fill="#161616" class="script-l" style="--li:2" />
     <path d="M713 1098Q713 1041 660.0 983.5Q607 926 549.5 926.0Q492 926 492.0 986.0Q492 1046 542.5 1100.5Q593 1155 654 1155Q681 1155 697.0 1140.0Q713 1125 713 1098ZM551 225Q551 195 545 182Q496 82 389.0 20.5Q282 -41 203.0 -41.0Q124 -41 67.0 12.0Q10 65 10.0 120.0Q10 175 65.0 280.0Q120 385 175.0 474.0Q230 563 230.0 570.5Q230 578 209.5 600.0Q189 622 189.0 632.5Q189 643 230.5 687.5Q272 732 331.5 775.5Q391 819 422.5 819.0Q454 819 479.0 791.0Q504 763 504.0 740.0Q504 717 266 307Q263 301 249.5 280.5Q236 260 228.5 246.5Q221 233 211 214Q191 174 191 147Q191 113 237.0 113.0Q283 113 332.5 144.5Q382 176 418 214Q512 315 525 315Q551 315 551 225Z" transform="translate(1144.41,300.00) scale(0.11683,-0.11683)" fill="#161616" class="script-l" style="--li:3" />
@@ -2166,7 +2227,8 @@ body.sq .tile-sub{height:32px}
     <rect x="1688" y="602" width="12" height="12" fill="#EAEAEA" />
     <rect x="1688" y="622" width="12" height="12" fill="#EAEAEA" />
     <rect x="1734" y="602" width="12" height="12" fill="#EAEAEA" />
-    <rect x="1734" y="622" width="12" height="12" fill="#EAEAEA" /></g>
+    <rect x="1734" y="622" width="12" height="12" fill="#EAEAEA" /></g><g class="uv-filmstars" clip-path="url(#clipFilmH)" aria-hidden="true"><path class="uv-fstar f1" d="M0,-11 C1.4,-3.4 3.4,-1.4 11,0 C3.4,1.4 1.4,3.4 0,11 C-1.4,3.4 -3.4,1.4 -11,0 C-3.4,-1.4 -1.4,-3.4 0,-11 Z" fill="#EAEAEA"/><path class="uv-fstar f2" d="M0,-11 C1.4,-3.4 3.4,-1.4 11,0 C3.4,1.4 1.4,3.4 0,11 C-1.4,3.4 -3.4,1.4 -11,0 C-3.4,-1.4 -1.4,-3.4 0,-11 Z" fill="#EAEAEA"/><path class="uv-fstar f3" d="M0,-11 C1.4,-3.4 3.4,-1.4 11,0 C3.4,1.4 1.4,3.4 0,11 C-1.4,3.4 -3.4,1.4 -11,0 C-3.4,-1.4 -1.4,-3.4 0,-11 Z" fill="#EAEAEA"/></g><g class="uv-flystar" aria-hidden="true"><path d="M0,-13 C1.7,-4 4,-1.7 13,0 C4,1.7 1.7,4 0,13 C-1.7,4 -4,1.7 -13,0 C-4,-1.7 -1.7,-4 0,-13 Z" fill="#EAEAEA" opacity=".3" transform="scale(2.3)"/><path d="M0,-13 C1.7,-4 4,-1.7 13,0 C4,1.7 1.7,4 0,13 C-1.7,4 -4,1.7 -13,0 C-4,-1.7 -1.7,-4 0,-13 Z" fill="#EAEAEA"/></g>
+    
     <a id="kbdFilmHole" href="shortcuts/" data-i18n-aria="kbdOpen" aria-label="Open the keyboard shortcuts page"><title>Keyboard shortcuts</title><rect x="1630" y="584" width="70" height="68" fill="rgba(0,0,0,0)"/><rect x="1642" y="595" width="46" height="46" fill="#161616"/><rect x="1642" y="602" width="12" height="12" fill="#EAEAEA"/><rect x="1642" y="622" width="12" height="12" fill="#EAEAEA"/><circle cx="1648" cy="608" r="2.4" fill="#FF3B30"/></a>
     <path d="M355 -10Q25 -10 25 233V239H213V218Q213 183 238.0 172.0Q263 161 355 161Q437 161 459.0 168.5Q481 176 481 200Q481 218 467.0 227.0Q453 236 413 241L203 269Q15 295 15 461Q15 552 93.5 616.0Q172 680 340 680Q496 680 575.5 616.0Q655 552 655 437V431H467V446Q467 484 439.0 497.0Q411 510 320 510Q251 510 227.0 500.5Q203 491 203 468Q203 452 213.5 444.0Q224 436 251 432L461 401Q669 371 669 207Q669 113 591.5 51.5Q514 -10 355 -10Z" transform="translate(856.00,575.00) scale(0.17015,-0.17015)" fill="#161616" class="ltr-s" />
     <g class="tet-b" style="--i:0"><rect x="994.2" y="462.6" width="53.8" height="53.8" rx="3" fill="#161616" />
@@ -2205,6 +2267,7 @@ body.sq .tile-sub{height:32px}
 </g></svg>
       </div>
       <div class="film-edge" aria-hidden="true"></div>
+      <div class="uv-veil" aria-hidden="true"><i></i></div>
 
   <!-- Offline download bar (2026-12-22): a permanent fixture of the
        portal itself, right under the hero. The progress bar and,
@@ -2224,6 +2287,38 @@ body.sq .tile-sub{height:32px}
   </section>
 
   
+  <!-- Universe entrance (2026-12-23): the whole hero logo card is
+       the door to the constellation map. The record (BGM) and the
+       offline bar keep their own controls — taps on them never
+       navigate. Reduced motion navigates at once, no launch veil. -->
+  <script>
+  (function(){
+    /* ★ the Universe's published path — change it here only */
+    var UNIVERSE_URL = "universe/";
+    var hero = document.getElementById("heroLogo");
+    if(!hero) return;
+    var plate = hero.querySelector(".hero-plate");
+    var busy = false;
+    function go(){
+      if(busy) return; busy = true;
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(reduced || !plate){ window.location.href = UNIVERSE_URL; return; }
+      plate.classList.add("uv-go");
+      setTimeout(function(){ window.location.href = UNIVERSE_URL; }, 580);
+    }
+    hero.setAttribute("role", "link");
+    hero.setAttribute("tabindex", "0");
+    hero.addEventListener("click", function(e){
+      if(e.target && e.target.closest && e.target.closest(".logo-record, .sob, a, button, input, select, textarea")) return;
+      go();
+    });
+    hero.addEventListener("keydown", function(e){
+      if(e.target !== hero) return;
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); }
+    });
+  })();
+  </script>
+
   <div class="doors">
 
     <!-- ================= STUDIO A · ARCADE ================= -->
