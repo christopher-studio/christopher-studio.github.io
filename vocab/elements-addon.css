@@ -1,0 +1,10 @@
+/* VOCAB elements addon — inherits the room's existing type/colour; no design change. */
+.vx-elements{margin-top:16px;border-top:1px solid currentColor;padding-top:12px}
+.vx-block{margin-bottom:14px}
+.vx-h{font-size:.95em;margin:0 0 6px}
+.vx-story{margin:0 0 6px;line-height:1.6}
+.vx-src{font-size:.8em;opacity:.75;margin:0}
+.vx-partner{font-weight:600;margin:0 0 6px}
+.vx-memo{width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px}
+.vx-save{font:inherit;margin-top:6px;padding:6px 14px;border-radius:8px;cursor:pointer}
+.vx-saved{margin-left:8px;font-size:.85em}

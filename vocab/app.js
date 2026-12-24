@@ -244,6 +244,8 @@ function openDetail(vid, push){
       (v ? '<td>' + esc(v) + '</td>' : '<td class="miss">— ' + T('notRecorded') + '</td>') + '</tr>';
   }).join('');
   var rel = relatedEntries(e);
+  $('modalBody').setAttribute('data-vocab-sid', e.sid);
+  $('modalBody').setAttribute('data-vocab-group', e.g);
   $('modalBody').innerHTML =
     '<div class="d-genre" style="--gc:' + g.c + '"><span class="motif" style="background:' + g.c + '"><svg><use href="#m-' + g.m + '"/></svg></span>' +
       esc(g.n[lang] || g.n.en) + ' · ' + esc(window.VOCAB_ROOM_NAMES[e.r] || e.r) + '</div>' +

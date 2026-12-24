@@ -1,0 +1,288 @@
+[
+ {
+  "a": {
+   "sid": "sertraline",
+   "group": "medicine-ing",
+   "name_en": "Sertraline",
+   "name_ja": "セルトラリン"
+  },
+  "b": {
+   "sid": "cetirizine",
+   "group": "medicine-ing",
+   "name_en": "Cetirizine",
+   "name_ja": "セチリジン"
+  },
+  "contrast": {
+   "ja": "セルトラリンはSSRI（抗うつ薬）、セトラジン（セチリジン）は抗ヒスタミン薬（アレルギー薬）。名前の響きが似るだけで、薬効も用途も全く別。",
+   "en": "Sertraline is an SSRI antidepressant; cetirizine is an antihistamine for allergies. The names sound alike; the drugs do entirely different jobs."
+  },
+  "source": {
+   "name": "Institute for Safe Medication Practices (ISMP), List of Confused Drug Names; FDA drug name confusion (look-alike / sound-alike) programme",
+   "kind": "confused-drug-name list"
+  }
+ },
+ {
+  "a": {
+   "sid": "x_esomeprazole",
+   "group": "medicine-ing",
+   "name_en": "Esomeprazole",
+   "name_ja": "エソメプラゾール"
+  },
+  "b": {
+   "sid": "omeprazole",
+   "group": "medicine-ing",
+   "name_en": "Omeprazole",
+   "name_ja": "オメプラゾール"
+  },
+  "contrast": {
+   "ja": "どちらもPPI（胃酸を抑える薬）。エソメプラゾールはオメプラゾールのS-エナンチオマー（鏡像異性体の一方）で、同一ではない。用量の単純な置き換えはしない。",
+   "en": "Both are proton-pump inhibitors. Esomeprazole is the S-enantiomer of omeprazole — related, but not the same substance, and doses are not swapped one-for-one."
+  },
+  "source": {
+   "name": "Institute for Safe Medication Practices (ISMP), List of Confused Drug Names; FDA drug name confusion (look-alike / sound-alike) programme",
+   "kind": "confused-drug-name list"
+  }
+ },
+ {
+  "a": {
+   "sid": "x_levocetirizine",
+   "group": "medicine-ing",
+   "name_en": "Levocetirizine",
+   "name_ja": "レボセチリジン"
+  },
+  "b": {
+   "sid": "cetirizine",
+   "group": "medicine-ing",
+   "name_en": "Cetirizine",
+   "name_ja": "セチリジン"
+  },
+  "contrast": {
+   "ja": "レボセチリジンはセチリジンの活性エナンチオマー。通常、セチリジンの半量で用いられる。同じ抗ヒスタミン薬だが別成分として扱う。",
+   "en": "Levocetirizine is the active enantiomer of cetirizine, usually dosed at half the cetirizine dose. Same family, different listed ingredient."
+  },
+  "source": {
+   "name": "Institute for Safe Medication Practices (ISMP), List of Confused Drug Names; FDA drug name confusion (look-alike / sound-alike) programme",
+   "kind": "confused-drug-name list"
+  }
+ },
+ {
+  "a": {
+   "sid": "x_nicotine",
+   "group": "medicine-ing",
+   "name_en": "Nicotine (NRT)",
+   "name_ja": "ニコチン（ニコチン置換療法：NRT）"
+  },
+  "b": {
+   "sid": "x_niacin",
+   "group": "medicine-ing",
+   "name_en": "Niacin",
+   "name_ja": "ナイアシン"
+  },
+  "contrast": {
+   "ja": "ニコチンは依存性のあるタバコ成分（禁煙補助薬の成分）、ナイアシンはビタミンB3。名前が似るため古くから混同注意ペアとして挙がる、全くの別物。",
+   "en": "Nicotine is the addictive tobacco alkaloid (used in cessation aids); niacin is vitamin B3. A classic confused-name pair — completely unrelated substances."
+  },
+  "source": {
+   "name": "Institute for Safe Medication Practices (ISMP), List of Confused Drug Names; FDA drug name confusion (look-alike / sound-alike) programme",
+   "kind": "confused-drug-name list"
+  }
+ },
+ {
+  "a": {
+   "sid": "diphenhydramine",
+   "group": "medicine-ing",
+   "name_en": "Diphenhydramine",
+   "name_ja": "ジフェンヒドラミン"
+  },
+  "b": {
+   "sid": "dimenhydrinate",
+   "group": "medicine-ing",
+   "name_en": "Dimenhydrinate (motion sickness)",
+   "name_ja": "ジメンヒドリナート（酔い止め）"
+  },
+  "contrast": {
+   "ja": "ジメンヒドリナートはジフェンヒドラミンと8-クロロテオフィリンの塩で、主用途は乗り物酔い。ジフェンヒドラミン単独はアレルギー・睡眠補助が主用途。",
+   "en": "Dimenhydrinate is the 8-chlorotheophylline salt of diphenhydramine, used mainly for motion sickness; diphenhydramine itself is used mainly for allergies and as a sleep aid."
+  },
+  "source": {
+   "name": "Institute for Safe Medication Practices (ISMP), List of Confused Drug Names; FDA drug name confusion (look-alike / sound-alike) programme",
+   "kind": "confused-drug-name list"
+  }
+ },
+ {
+  "a": {
+   "sid": "americano/negroni",
+   "group": "cocktails",
+   "name_en": "Negroni",
+   "name_ja": "ネグローニ"
+  },
+  "b": {
+   "sid": "negroni/negroni-sbagliato",
+   "group": "cocktails",
+   "name_en": "Negroni Sbagliato",
+   "name_ja": "ネグローニ・スバリアート"
+  },
+  "contrast": {
+   "ja": "スバリアートはジンの代わりにプロセッコ（スパークリングワイン）を使う。「sbagliato＝間違えた」という逸話で知られるバリエーション。",
+   "en": "The Sbagliato swaps the gin for prosecco (sparkling wine) — the famous \"mistaken\" Negroni variation."
+  },
+  "source": {
+   "name": "IBA (International Bartenders Association) official recipes; Difford's Guide cocktail references",
+   "kind": "official cocktail recipes / variant family"
+  }
+ },
+ {
+  "a": {
+   "sid": "dry-martini",
+   "group": "cocktails",
+   "name_en": "Dry Martini",
+   "name_ja": "ドライ・マティーニ"
+  },
+  "b": {
+   "sid": "dry-martini/gibson",
+   "group": "cocktails",
+   "name_en": "Gibson",
+   "name_ja": "ギブソン"
+  },
+  "contrast": {
+   "ja": "ギブソンはマティーニ系で、飾りがオリーブ／レモンピールではなくピクルドオニオン（カクテルオニオン）になるのが定義の違い。",
+   "en": "A Gibson is the Martini-family drink garnished with a pickled cocktail onion instead of an olive or lemon twist — the garnish is the defining difference."
+  },
+  "source": {
+   "name": "IBA (International Bartenders Association) official recipes; Difford's Guide cocktail references",
+   "kind": "official cocktail recipes / variant family"
+  }
+ },
+ {
+  "a": {
+   "sid": "manhattan",
+   "group": "cocktails",
+   "name_en": "Manhattan",
+   "name_ja": "マンハッタン"
+  },
+  "b": {
+   "sid": "manhattan/rob-roy",
+   "group": "cocktails",
+   "name_en": "Rob Roy",
+   "name_ja": "ロブ・ロイ"
+  },
+  "contrast": {
+   "ja": "ロブ・ロイはマンハッタンのウイスキーをスコッチに替えたもの。ベースの産地が味の違いになる。",
+   "en": "A Rob Roy is a Manhattan built on Scotch whisky instead of American whiskey — the base spirit's origin is the difference."
+  },
+  "source": {
+   "name": "IBA (International Bartenders Association) official recipes; Difford's Guide cocktail references",
+   "kind": "official cocktail recipes / variant family"
+  }
+ },
+ {
+  "a": {
+   "sid": "black-russian",
+   "group": "cocktails",
+   "name_en": "Black Russian",
+   "name_ja": "ブラック・ルシアン"
+  },
+  "b": {
+   "sid": "black-russian/white-russian",
+   "group": "cocktails",
+   "name_en": "White Russian",
+   "name_ja": "ホワイト・ルシアン"
+  },
+  "contrast": {
+   "ja": "ホワイト・ロシアンはブラック・ロシアンに生クリームを加えたもの。加えるかどうかで全く別の飲み口になる。",
+   "en": "A White Russian is a Black Russian with cream added; that single addition changes the drink entirely."
+  },
+  "source": {
+   "name": "IBA (International Bartenders Association) official recipes; Difford's Guide cocktail references",
+   "kind": "official cocktail recipes / variant family"
+  }
+ },
+ {
+  "a": {
+   "sid": "kir",
+   "group": "cocktails",
+   "name_en": "Kir",
+   "name_ja": "キール"
+  },
+  "b": {
+   "sid": "kir/kir-royale",
+   "group": "cocktails",
+   "name_en": "Kir Royale",
+   "name_ja": "キール・ロワイヤル"
+  },
+  "contrast": {
+   "ja": "ロワイヤルは静ワイン（白ワイン）の代わりにシャンパンを使う。キール自体はブルゴーニュの白ワイン＋カシスが基本形。",
+   "en": "Kir Royale replaces the still white wine with Champagne; the original Kir is Burgundy white wine plus crème de cassis."
+  },
+  "source": {
+   "name": "IBA (International Bartenders Association) official recipes; Difford's Guide cocktail references",
+   "kind": "official cocktail recipes / variant family"
+  }
+ },
+ {
+  "a": {
+   "sid": "bloody-mary",
+   "group": "cocktails",
+   "name_en": "Bloody Mary",
+   "name_ja": "ブラッディ・メアリー"
+  },
+  "b": {
+   "sid": "bloody-mary/red-snapper",
+   "group": "cocktails",
+   "name_en": "Red Snapper",
+   "name_ja": "レッド・スナッパー"
+  },
+  "contrast": {
+   "ja": "レッド・スナッパーはブラッディ・マリーのウォッカをジンに替えたもの。同じトマトベースでも香りの方向が変わる。",
+   "en": "A Red Snapper swaps the Bloody Mary's vodka for gin — same tomato base, different aromatic direction."
+  },
+  "source": {
+   "name": "IBA (International Bartenders Association) official recipes; Difford's Guide cocktail references",
+   "kind": "official cocktail recipes / variant family"
+  }
+ },
+ {
+  "a": {
+   "sid": "caipirinha",
+   "group": "cocktails",
+   "name_en": "Caipirinha",
+   "name_ja": "カイピリーニャ"
+  },
+  "b": {
+   "sid": "caipirinha/caipiroska",
+   "group": "cocktails",
+   "name_en": "Caipiroska",
+   "name_ja": "カイピロスカ"
+  },
+  "contrast": {
+   "ja": "カイピロスカはカシャーサの代わりにウォッカを使う。ライムと砂糖の組み立ては同じ。",
+   "en": "A Caipiroska replaces cachaça with vodka, keeping the lime-and-sugar build."
+  },
+  "source": {
+   "name": "IBA (International Bartenders Association) official recipes; Difford's Guide cocktail references",
+   "kind": "official cocktail recipes / variant family"
+  }
+ },
+ {
+  "a": {
+   "sid": "between-the-sheets/sidecar",
+   "group": "cocktails",
+   "name_en": "Sidecar",
+   "name_ja": "サイドカー"
+  },
+  "b": {
+   "sid": "between-the-sheets",
+   "group": "cocktails",
+   "name_en": "Between the Sheets",
+   "name_ja": "ビトウィーン・ザ・シーツ"
+  },
+  "contrast": {
+   "ja": "ビトウィーン・ザ・シーツはサイドカーの組み立てにホワイトラムが加わる。コニャック＋トリプルセック＋レモンに、ラムがもう1層を作る。",
+   "en": "Between the Sheets adds white rum to the Sidecar build — cognac, triple sec and lemon, plus a rum layer."
+  },
+  "source": {
+   "name": "IBA (International Bartenders Association) official recipes; Difford's Guide cocktail references",
+   "kind": "official cocktail recipes / variant family"
+  }
+ }
+]
