@@ -265,8 +265,11 @@ function openModal(w){
   const rp = $("mReport");
   if(rp) rp.innerHTML = window.__STUDIO_REPORT_BTN__ ? window.__STUDIO_REPORT_BTN__("comics", String(w.i), w.t.en || w.t.ja) : "";
   $("modalBg").classList.add("show");
+  window.__COMICS_CUR__ = w.i;
+  document.dispatchEvent(new CustomEvent("comics:open", { detail: { i: w.i } }));
 }
 function closeModal(){ $("modalBg").classList.remove("show"); }
+window.__COMICS_OPEN__ = function(i){ const w = byIdx.get(i); if(w) openModal(w); };
 
 /* ---------- static text + render all ---------- */
 function applyStatic(){

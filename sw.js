@@ -134,6 +134,14 @@
    join the FULL list when those images are published. VERSION
    stays "v6" for the same reason as above.
 
+   COMICS elements addition (2026-12-24): the COMICS room gains
+   the shared card elements (CE_DATA / CE_LINKS) and the COMICS
+   dedicated elements (adaptations, authors, serialization,
+   influences, awards, locations, character charts). The CORE
+   list gains the four module/data files (elements-data.js /
+   elements-links.js / extras-data.js / elements-addon.js).
+   VERSION stays "v6" for the same reason as above.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
@@ -544,6 +552,10 @@ var PRECACHE_URLS = [
  "/comics/",
  "/comics/app.js",
  "/comics/data.js",
+ "/comics/elements-addon.js",
+ "/comics/elements-data.js",
+ "/comics/elements-links.js",
+ "/comics/extras-data.js",
  "/comics/manifest.webmanifest",
  "/fillers/",
  "/film/",
