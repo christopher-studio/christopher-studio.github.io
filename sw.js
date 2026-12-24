@@ -184,6 +184,28 @@
    entries in FULL now total 136. VERSION stays "v6" for the
    same reason as above.
 
+   Crash-resilience fix (2026-12-24): the full-acceptance run
+   found that a browser crash mid-download could leave the
+   persisted precache state with fullStarted and the givenUp list
+   lost (the failed count reset to 0 and the automatic resume
+   stalled until the button was pressed again) — against the
+   owner's rule that once the button starts the download it runs
+   to the end in the background. The ledger is now kept
+   redundantly: every state write lands in TWO entries (the
+   state entry and a backup entry, written one after the other,
+   so a single crash can tear at most one of them), each write
+   carries a savedAt stamp and the reader keeps the newer intact
+   copy, and the started flags are re-derived from the FULL start
+   marker whenever the ledger has lost them — the marker is
+   written the moment the FULL tier starts and is never cleared
+   inside a version, so a download the button started is always
+   recognisable as started. givenUp therefore survives a torn
+   state write; in the worst case (both ledger copies gone) the
+   download still resumes from the marker and re-earns its
+   failures instead of sitting unstated. VERSION stays "v6" for
+   the same reason as above: a bump would delete the owner's
+   already-saved files on activate.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
@@ -11017,6 +11039,7 @@ var PRECACHE_PROGRESS = "/__studio-precache-progress-v5.json";
 var PRECACHE_PROGRESS_LEGACY = "/__studio-precache-progress-v3.json";
 var FULL_MARKER = "/__studio-full-started-v5";
 var FULL_CARRYOVER = "/__studio-full-carryover-v5";
+var PRECACHE_STATE_BACKUP = "/__studio-precache-state-backup-v5.json";
 var PRECACHE_SIZES = "/__studio-precache-sizes-v5.json";
 var PRECACHE_BUDGET_MS = 20000;
 var PRECACHE_CONCURRENCY = 8;
@@ -11168,16 +11191,42 @@ function displayName(u) {
 }
 
 function loadState(c) {
-  return c.match(PRECACHE_STATE).then(function (stRes) {
-    var state = { started: false, fullStarted: false, attempts: {}, givenUp: [] };
-    var base = stRes
-      ? stRes.json().then(function (j) { if (j) state = j; return state; }).catch(function () { return state; })
-      : Promise.resolve(state);
-    return base.then(function (st) {
+  /* The ledger is read from TWO entries (crash-resilience fix,
+     2026-12-24): the state entry and its backup, written one
+     after the other by saveState, so a browser crash mid-write
+     can tear at most one of them. The intact copy with the newer
+     savedAt stamp wins; a copy that is missing or no longer
+     parses is simply skipped. */
+  function readEntry(key) {
+    return c.match(key).then(function (r) {
+      if (!r) return null;
+      return r.json().then(function (j) {
+        return (j && typeof j === "object") ? j : null;
+      }).catch(function () { return null; });
+    }).catch(function () { return null; });
+  }
+  return readEntry(PRECACHE_STATE).then(function (primary) {
+    return readEntry(PRECACHE_STATE_BACKUP).then(function (backup) {
+      var st = primary || backup;
+      if (primary && backup && (backup.savedAt || 0) > (primary.savedAt || 0)) st = backup;
+      if (!st) st = { started: false, fullStarted: false, attempts: {}, givenUp: [] };
+      if (!st.attempts || typeof st.attempts !== "object") st.attempts = {};
+      if (!Array.isArray(st.givenUp)) st.givenUp = [];
       if (st.fullStarted) return st;
-      return c.match(FULL_CARRYOVER).then(function (co) {
-        if (co) st.fullStarted = true;
-        return st;
+      /* The FULL start marker is written the moment the button
+         starts the FULL tier and is never cleared inside a
+         version, so its presence proves the download was
+         started even when both ledger copies lost the flags
+         (the acceptance run's crash case). A start the marker
+         proves was a FULL start, so started is restored with
+         it. The install-time carry-over remains the fallback
+         for versions that predate the marker. */
+      return c.match(FULL_MARKER).then(function (mk) {
+        if (mk) { st.started = true; st.fullStarted = true; return st; }
+        return c.match(FULL_CARRYOVER).then(function (co) {
+          if (co) st.fullStarted = true;
+          return st;
+        }).catch(function () { return st; });
       }).catch(function () { return st; });
     });
   });
@@ -11240,6 +11289,15 @@ function precacheRound(navReq, startFull) {
           state.attempts = {};
           state.givenUp = [];
           fullStartPending = false;
+          /* The start marker is written here as well as in the
+             startFull branch below (crash-resilience fix,
+             2026-12-24): the button's press always travels
+             through this branch, and the marker is the record
+             the state recovery reads when both ledger copies
+             are gone. */
+          c.put(FULL_MARKER, new Response("started", {
+            headers: { "Content-Type": "text/plain" }
+          })).catch(function () {});
         }
         if (startFull && !state.fullStarted) {
           state.fullStarted = true;
@@ -11249,9 +11307,21 @@ function precacheRound(navReq, startFull) {
         }
         var deadline = Date.now() + PRECACHE_BUDGET_MS;
         function saveState() {
-          return c.put(PRECACHE_STATE, new Response(JSON.stringify(state), {
-            headers: { "Content-Type": "application/json" }
-          })).catch(function () {});
+          /* Redundant write (crash-resilience fix, 2026-12-24):
+             the same stamped payload lands in the state entry
+             and then in the backup entry. The writes are
+             sequential, never parallel, so a crash tears at
+             most the one in flight and the reader falls back to
+             the other copy (see loadState). */
+          state.savedAt = Date.now();
+          var body = JSON.stringify(state);
+          var headers = { "Content-Type": "application/json" };
+          return c.put(PRECACHE_STATE, new Response(body, { headers: headers }))
+            .catch(function () {})
+            .then(function () {
+              return c.put(PRECACHE_STATE_BACKUP, new Response(body, { headers: headers }));
+            })
+            .catch(function () {});
         }
         if (!state.started) return saveState();
         /* Persist the flags immediately (the end-of-round save can
