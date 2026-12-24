@@ -772,10 +772,47 @@ function buildScene(){
   pillarLines.visible = false;
   scene.add(pillarLines);
 
+  /* ---- 3D quality pass (2026-12-24): the ground disc and territory
+     fills are the map's only lit surfaces (words are shader points,
+     pillars are lines, labels are sprites — those have no material
+     lighting to upgrade). Give them real lights, per-material
+     roughness and a code-generated grain texture with bump, at the
+     same colours / opacities as before. ---- */
+  scene.add(new THREE.AmbientLight(0xffffff, 0.92));
+  var groundLight = new THREE.DirectionalLight(0xffffff, 0.25);
+  groundLight.position.set(R_MAP * 0.6, R_MAP, R_MAP * 0.3);
+  scene.add(groundLight);
+  function groundGrainCanvas(){
+    var cv = document.createElement('canvas'); cv.width = cv.height = 512;
+    var c = cv.getContext('2d');
+    c.fillStyle = '#0E1434'; c.fillRect(0, 0, 512, 512);
+    var sd = 987654321;
+    function rnd(){ sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; }
+    for (var i = 0; i < 90; i++){
+      var x = rnd() * 512, y = rnd() * 512, r = 20 + rnd() * 90;
+      var g2 = c.createRadialGradient(x, y, 0, x, y, r);
+      var tone = rnd() < 0.6 ? '70,90,160' : '16,20,48';
+      g2.addColorStop(0, 'rgba(' + tone + ',' + (0.05 + rnd() * 0.08).toFixed(3) + ')');
+      g2.addColorStop(1, 'rgba(' + tone + ',0)');
+      c.fillStyle = g2; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill();
+    }
+    for (var j = 0; j < 5200; j++){
+      c.fillStyle = 'rgba(200,215,255,' + (0.03 + rnd() * 0.09).toFixed(3) + ')';
+      c.fillRect(rnd() * 512, rnd() * 512, 1.4, 1.4);
+    }
+    return cv;
+  }
+  var grainCv = groundGrainCanvas();
+  var discTex = new THREE.CanvasTexture(grainCv);
+  var fillBump = new THREE.CanvasTexture(grainCv);
+  fillBump.wrapS = fillBump.wrapT = THREE.RepeatWrapping;
+  fillBump.repeat.set(0.02, 0.02);
+
   /* ground disc */
   var disc = new THREE.Mesh(
-    new THREE.CircleGeometry(R_MAP * 1.1, 72),
-    new THREE.MeshBasicMaterial({ color: 0x0E1434, transparent: true, opacity: 0.85 })
+    new THREE.CircleGeometry(R_MAP * 1.1, 160),
+    new THREE.MeshStandardMaterial({ map: discTex, bumpMap: discTex, bumpScale: 0.5,
+      roughness: 1.0, metalness: 0.0, transparent: true, opacity: 0.85 })
   );
   disc.rotation.x = -Math.PI / 2; disc.position.y = -0.6;
   scene.add(disc);
@@ -791,7 +828,8 @@ function buildScene(){
     shape.closePath();
     var fill = new THREE.Mesh(
       new THREE.ShapeGeometry(shape),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(g.c), transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide })
+      new THREE.MeshStandardMaterial({ color: new THREE.Color(g.c), bumpMap: fillBump, bumpScale: 0.35,
+        roughness: 0.95, metalness: 0.0, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide })
     );
     fill.rotation.x = -Math.PI / 2; fill.position.y = 0.1;
     scene.add(fill);
@@ -802,14 +840,14 @@ function buildScene(){
     );
     scene.add(ring);
     /* territory label */
-    var cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
+    var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256;
     var cx2 = cv.getContext('2d');
-    cx2.font = '700 44px sans-serif'; cx2.textAlign = 'center'; cx2.textBaseline = 'middle';
-    cx2.shadowColor = 'rgba(0,0,0,0.9)'; cx2.shadowBlur = 10;
+    cx2.font = '700 88px sans-serif'; cx2.textAlign = 'center'; cx2.textBaseline = 'middle';
+    cx2.shadowColor = 'rgba(0,0,0,0.9)'; cx2.shadowBlur = 20;
     cx2.fillStyle = '#F2ECDC';
-    cx2.fillText((g.n[curLang()] || g.n.en || t.k), 256, 44);
-    cx2.font = '400 32px sans-serif'; cx2.fillStyle = 'rgba(242,236,220,0.75)';
-    cx2.fillText(t.n.toLocaleString() + ' ' + (window.VOCAB_UI.wordsUnit[curLang()] || 'words'), 256, 92);
+    cx2.fillText((g.n[curLang()] || g.n.en || t.k), 512, 88);
+    cx2.font = '400 64px sans-serif'; cx2.fillStyle = 'rgba(242,236,220,0.75)';
+    cx2.fillText(t.n.toLocaleString() + ' ' + (window.VOCAB_UI.wordsUnit[curLang()] || 'words'), 512, 184);
     var tex = new THREE.CanvasTexture(cv);
     var spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
     var w = Math.max(30, Math.min(175, Math.sqrt(t.area) * 0.58));
@@ -821,13 +859,13 @@ function buildScene(){
   });
 
   /* selection glow (soft sprite, not a ring) */
-  var gc = document.createElement('canvas'); gc.width = gc.height = 128;
+  var gc = document.createElement('canvas'); gc.width = gc.height = 256;
   var g2 = gc.getContext('2d');
-  var grad = g2.createRadialGradient(64, 64, 2, 64, 64, 64);
+  var grad = g2.createRadialGradient(128, 128, 4, 128, 128, 128);
   grad.addColorStop(0, 'rgba(255,214,110,0.95)');
   grad.addColorStop(0.35, 'rgba(255,190,80,0.45)');
   grad.addColorStop(1, 'rgba(255,190,80,0)');
-  g2.fillStyle = grad; g2.fillRect(0, 0, 128, 128);
+  g2.fillStyle = grad; g2.fillRect(0, 0, 256, 256);
   glowSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   glowSprite.visible = false;
   scene.add(glowSprite);
