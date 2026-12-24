@@ -840,30 +840,103 @@ function buildSky3D(){
   var moonLight=new THREE.DirectionalLight(0xffffff, 1.6);
   scene.add(moonLight);
   var tl=new THREE.TextureLoader();
+  /* ---- 3D quality pass (2026-12-24 standing rule): procedural
+     environment reflections so metals read by reflection, not by
+     colour, plus code-generated surface textures (no new files). ---- */
+  function qSeed(seed){ var sd=seed>>>0; return function(){ sd=(sd*1664525+1013904223)>>>0; return sd/4294967296; }; }
+  var ENV_TEX=null;
+  try{
+    var es=new THREE.Scene();
+    var ecv=document.createElement('canvas'); ecv.width=512; ecv.height=256;
+    var ec=ecv.getContext('2d');
+    var egr=ec.createLinearGradient(0,0,0,256);
+    egr.addColorStop(0,'#26314d'); egr.addColorStop(0.52,'#0a0e1c'); egr.addColorStop(0.58,'#3d4c6e'); egr.addColorStop(1,'#05070f');
+    ec.fillStyle=egr; ec.fillRect(0,0,512,256);
+    ec.fillStyle='rgba(255,244,214,0.95)'; ec.fillRect(60,52,150,44);
+    ec.fillStyle='rgba(170,205,255,0.85)'; ec.fillRect(300,40,120,30);
+    ec.fillStyle='rgba(255,255,255,0.55)'; ec.fillRect(190,120,90,18);
+    var etx=new THREE.CanvasTexture(ecv);
+    var esph=new THREE.Mesh(new THREE.SphereGeometry(50,32,16), new THREE.MeshBasicMaterial({map:etx, side:THREE.BackSide}));
+    es.add(esph);
+    var pm=new THREE.PMREMGenerator(renderer);
+    ENV_TEX=pm.fromScene(es, 0.04).texture;
+    pm.dispose();
+  }catch(e){ ENV_TEX=null; }
+  function grainCanvas(w,h,base,stops,seed){
+    var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+    var c=cv.getContext('2d'), rnd=qSeed(seed);
+    c.fillStyle=base; c.fillRect(0,0,w,h);
+    for(var i=0;i<stops;i++){
+      var x=rnd()*w, y=rnd()*h, r=6+rnd()*46;
+      var g2=c.createRadialGradient(x,y,0,x,y,r);
+      var tone=rnd()<0.5? '255,246,230' : '70,52,38';
+      g2.addColorStop(0,'rgba('+tone+','+(0.05+rnd()*0.10).toFixed(3)+')');
+      g2.addColorStop(1,'rgba('+tone+',0)');
+      c.fillStyle=g2; c.beginPath(); c.arc(x,y,r,0,6.2832); c.fill();
+    }
+    return cv;
+  }
+  function panelCanvas(){
+    var cv=document.createElement('canvas'); cv.width=256; cv.height=256;
+    var c=cv.getContext('2d');
+    c.fillStyle='#2c5f9e'; c.fillRect(0,0,256,256);
+    var rnd=qSeed(71);
+    for(var y=0;y<8;y++) for(var x=0;x<4;x++){
+      var px=x*64, py=y*32, l=0.92+rnd()*0.16;
+      c.fillStyle='rgb('+Math.round(44*l)+','+Math.round(95*l)+','+Math.round(158*l)+')';
+      c.fillRect(px+2,py+2,60,28);
+      c.fillStyle='rgba(255,255,255,0.10)'; c.fillRect(px+2,py+2,60,5);
+    }
+    c.strokeStyle='rgba(8,18,36,0.85)'; c.lineWidth=2;
+    for(var gx=0;gx<=4;gx++){ c.beginPath(); c.moveTo(gx*64,0); c.lineTo(gx*64,256); c.stroke(); }
+    for(var gy=0;gy<=8;gy++){ c.beginPath(); c.moveTo(0,gy*32); c.lineTo(256,gy*32); c.stroke(); }
+    return cv;
+  }
+  var PANEL_TEX=null;
   function stdMat(file, extra){
-    var m=new THREE.MeshStandardMaterial(Object.assign({roughness:0.95, metalness:0}, extra||{}));
-    if(file) tl.load(file, function(tx){ m.map=tx; m.needsUpdate=true; });
+    var ex=Object.assign({}, extra||{});
+    var proc=ex.proc; delete ex.proc;
+    var m=new THREE.MeshStandardMaterial(Object.assign({roughness:0.95, metalness:0}, ex));
+    if(ENV_TEX){ m.envMap=ENV_TEX; m.envMapIntensity=0.30; }
+    if(proc){
+      var pcv = proc==='venus'
+        ? (function(){ var cv=grainCanvas(512,256,'#e8cf9f',90,41); var c=cv.getContext('2d');
+            c.globalAlpha=0.16; c.strokeStyle='#fff3d6'; c.lineWidth=7;
+            for(var i=0;i<26;i++){ c.beginPath(); c.moveTo(-20, 10+i*10);
+              c.bezierCurveTo(140, 26+i*10, 340, -6+i*10, 532, 14+i*10); c.stroke(); }
+            c.globalAlpha=1; return cv; })()
+        : grainCanvas(512,256,'#c9b8a6',130,97);
+      var ptx=new THREE.CanvasTexture(pcv);
+      m.map=ptx; m.bumpMap=ptx; m.bumpScale=proc==='venus'? 0.008 : 0.03; m.needsUpdate=true;
+    }
+    if(file) tl.load(file, function(tx){ m.map=tx;
+      if(!m.userData.noSelfBump && !m.bumpMap){ m.bumpMap=tx; m.bumpScale=0.015; }
+      m.needsUpdate=true; });
     return m;
   }
-  function sph(r, mat){ return new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), mat); }
+  function sph(r, mat){ return new THREE.Mesh(new THREE.SphereGeometry(r, 64, 48), mat); }
   function tiltGrp(tiltDeg, inner){
     var g=new THREE.Group(), tg=new THREE.Group();
     if(tiltDeg) tg.rotation.z=tiltDeg*Math.PI/180;
     tg.add(inner); g.add(tg); g.userData.tiltG=tg; return g;
   }
   function ringSky(rIn, rOut, stops, opacity){
-    var W=256, cv=document.createElement('canvas'); cv.width=W; cv.height=4;
-    var c=cv.getContext('2d'), img=c.createImageData(W,4);
+    var W=1024, cv=document.createElement('canvas'); cv.width=W; cv.height=32;
+    var c=cv.getContext('2d'), img=c.createImageData(W,32);
+    var rrnd=qSeed(1234);
     for(var x=0;x<W;x++){
       var f=x/(W-1), a=0, cr=205, cg=192, cb=160;
       for(var i=0;i<stops.length;i++){ var s=stops[i]; if(f>=s[0]&&f<=s[1]){ a=s[2]; if(s[3]){ cr=s[3][0]; cg=s[3][1]; cb=s[3][2]; } } }
-      for(var y=0;y<4;y++){ var o=(y*W+x)*4; img.data[o]=cr; img.data[o+1]=cg; img.data[o+2]=cb; img.data[o+3]=Math.round(a*255); }
+      var grain=0.86+rrnd()*0.28; /* fine radial grain, code-generated */
+      for(var y=0;y<32;y++){ var o=(y*W+x)*4; img.data[o]=Math.min(255,cr*grain); img.data[o+1]=Math.min(255,cg*grain); img.data[o+2]=Math.min(255,cb*grain); img.data[o+3]=Math.round(a*255*Math.min(1,grain+0.06)); }
     }
     c.putImageData(img,0,0);
     var geo=new THREE.RingGeometry(rIn, rOut, 128, 1);
     var posA=geo.attributes.position, uvA=geo.attributes.uv, v=new THREE.Vector3();
     for(var j=0;j<posA.count;j++){ v.fromBufferAttribute(posA,j); uvA.setXY(j, (v.length()-rIn)/(rOut-rIn), 1); }
-    var mesh=new THREE.Mesh(geo, new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(cv),
+    var rtx=new THREE.CanvasTexture(cv);
+    var mesh=new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map:rtx, bumpMap:rtx, bumpScale:0.6,
+      roughness:0.9, metalness:0.0, envMap:ENV_TEX||undefined, envMapIntensity:0.25,
       side:THREE.DoubleSide, transparent:true, opacity:opacity==null?1:opacity, depthWrite:false}));
     mesh.rotation.x=-Math.PI/2;
     return mesh;
@@ -874,13 +947,13 @@ function buildSky3D(){
   addBody('sun', sph(angR(0.533), new THREE.MeshBasicMaterial({})), angR(0.533));
   tl.load('tex/sun.jpg', function(tx){ objs['body-sun'].material.map=tx; objs['body-sun'].material.needsUpdate=true; });
   /* Moon: LOLA height bump, lit by its own sun-direction light (real phase) */
-  var moonMat=stdMat('tex/moon.jpg');
+  var moonMat=stdMat('tex/moon.jpg'); moonMat.userData.noSelfBump=true;
   tl.load('tex/moon-height.jpg', function(tx){ moonMat.bumpMap=tx; moonMat.bumpScale=0.02; moonMat.needsUpdate=true; });
   var moonMesh=sph(angR(0.52), moonMat); moonMesh.rotation.y=-Math.PI/2;
   addBody('moon', tiltGrp(6.68, moonMesh), angR(0.52));
   moonLight.target=objs['body-moon'];
   addBody('mercury', tiltGrp(0.03, sph(angR(1.3), stdMat('tex/mercury.jpg'))), angR(1.3));
-  addBody('venus', tiltGrp(177.4, sph(angR(2.3), stdMat(null, {color:0xe8cf9f, roughness:0.65}))), angR(2.3));
+  addBody('venus', tiltGrp(177.4, sph(angR(2.3), stdMat(null, {color:0xffffff, roughness:0.65, proc:'venus'}))), angR(2.3));
   addBody('mars', tiltGrp(25.19, sph(angR(1.7), stdMat('tex/mars.jpg'))), angR(1.7));
   addBody('jupiter', tiltGrp(3.13, sph(angR(2.7), stdMat('tex/jupiter.jpg'))), angR(2.7));
   var satGrp=tiltGrp(26.73, sph(angR(2.3), stdMat('tex/saturn.jpg')));
@@ -891,7 +964,7 @@ function buildSky3D(){
   uraGrp.userData.tiltG.add(ringSky(angR(1.4)*1.6, angR(1.4)*2.0, [[0,1,0.4,[180,230,230]]], 0.5));
   addBody('uranus', uraGrp, angR(1.4));
   addBody('neptune', tiltGrp(28.32, sph(angR(1.35), stdMat('tex/neptune.jpg'))), angR(1.35));
-  addBody('pluto', sph(angR(1.0), stdMat(null, {color:0xc9b8a6})), angR(1.0));
+  addBody('pluto', sph(angR(1.0), stdMat(null, {color:0xffffff, proc:'pluto'})), angR(1.0));
   /* ---- DSO point volumes (DSP inclinations for the named objects) ---- */
   var DSP_INCL={M31:77, M33:54, M51:22, M81:59, M104:84, LMC:35};
   function seeded(seed){ var s=seed>>>0; return function(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
@@ -947,12 +1020,18 @@ function buildSky3D(){
   /* ---- satellites: dimension-built models (detail viewer's GLBs
      are the reference shapes; sky copies are built from the same
      published dimensions so the sky stays light) ---- */
-  function bm(col, rough, metal){ return new THREE.MeshStandardMaterial({color:col, roughness:rough, metalness:metal}); }
+  function bm(col, rough, metal){
+    var m=new THREE.MeshStandardMaterial({color:col, roughness:rough, metalness:metal});
+    if(ENV_TEX){ m.envMap=ENV_TEX; m.envMapIntensity=metal>0.3? 1.0 : 0.55; }
+    return m;
+  }
   function bx(w,h,dep,mat,x,y,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,dep), mat); m.position.set(x||0,y||0,z||0); return m; }
-  function cy(rt,rb,h,mat,x,y,z,axis){ var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,24), mat);
+  function cy(rt,rb,h,mat,x,y,z,axis){ var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,48), mat);
     m.position.set(x||0,y||0,z||0); if(axis==='x') m.rotation.z=Math.PI/2; if(axis==='z') m.rotation.x=Math.PI/2; return m; }
   function satObj(id){
-    var g=new THREE.Group(), body=bm(0xc9cfda,0.5,0.55), panel=bm(0x2c5f9e,0.45,0.35), gold=bm(0xc9962e,0.4,0.6);
+    if(!PANEL_TEX){ PANEL_TEX=new THREE.CanvasTexture(panelCanvas()); }
+    var g=new THREE.Group(), body=bm(0xc9cfda,0.5,0.55), panel=bm(0xffffff,0.45,0.35), gold=bm(0xc9962e,0.4,0.6);
+    panel.map=PANEL_TEX; panel.bumpMap=PANEL_TEX; panel.bumpScale=0.02; panel.needsUpdate=true;
     if(id==='iss'){ /* 109 m truss, 73 m panel span, module cluster */
       g.add(bx(109,2.2,2.2,body,0,0,0));
       [-40,-24,24,40].forEach(function(x){ g.add(bx(15,0.6,9,panel,x,0,6)); g.add(bx(15,0.6,9,panel,x,0,-6)); });
