@@ -127,3 +127,45 @@
     if (now !== lastLang) { lastLang = now; scan(); }
   }, 900);
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=<room>:<sid>[#n] opens that
+   word's detail. Resolves the entry in VOCAB_DATA, then uses the room's own
+   search + tile (genre-section route as fallback). */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var hi = id.indexOf('#'), base = hi >= 0 ? id.slice(0, hi) : id;
+  var nth = hi >= 0 ? (parseInt(id.slice(hi + 1), 10) || 1) : 1;
+  var ci = base.indexOf(':');
+  if (ci < 0) return;
+  var r = base.slice(0, ci), sid = base.slice(ci + 1);
+  var n = 0, stage = 0, t = setInterval(function () {
+    n++;
+    try {
+      var D = window.VOCAB_DATA;
+      if (!D) { if (n > 40) clearInterval(t); return; }
+      var matches = D.filter(function (e) { return e.r === r && e.sid === sid; });
+      var e = matches[nth - 1] || matches[0];
+      if (!e) { clearInterval(t); return; }
+      var tile = document.querySelector('[data-vid="' + e.vid + '"]');
+      if (tile) { clearInterval(t); tile.click(); return; }
+      if (stage === 0) {
+        stage = 1;
+        var inp = document.getElementById('search');
+        if (inp) {
+          inp.value = (e.n && (e.n.ja || e.n.en)) || sid;
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      } else if (stage === 1 && n > 8) {
+        stage = 2;
+        var head = document.querySelector('#sec-' + e.g + ' .sec-head');
+        if (head) head.click();
+      } else if (stage === 2) {
+        var sec = document.getElementById('sec-' + e.g);
+        var more = sec ? sec.querySelector('.morebtn') : null;
+        if (more && !more.hidden) more.click();
+      }
+    } catch (err) {}
+    if (n > 50) clearInterval(t);
+  }, 400);
+})();

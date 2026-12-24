@@ -115,3 +115,22 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=<ingredient id> opens that
+   ingredient's detail via the library tab's own detail buttons. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var clickedTab = false, n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var b = document.querySelector('[data-detail="' + id + '"]');
+      if (b) { clearInterval(t); b.click(); return; }
+      if (!clickedTab) {
+        var tab = document.getElementById('tab-lib');
+        if (tab) { clickedTab = true; tab.click(); }
+      }
+    } catch (e) {}
+    if (n > 40) clearInterval(t);
+  }, 400);
+})();

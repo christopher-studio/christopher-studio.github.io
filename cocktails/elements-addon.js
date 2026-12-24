@@ -93,3 +93,29 @@
   window.CocktailsElements = { conversionsHTML: conversionsHTML, tasteHTML: tasteHTML, originHTML: originHTML, detailHTML: detailHTML, init: init };
   if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('DOMContentLoaded', function () { init(); });
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=<drink id> opens that drink's card. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var d = (typeof byId !== 'undefined' && byId) ? byId[id] : null;
+      if (d) {
+        var btns = document.querySelectorAll('button.drink');
+        for (var i = 0; i < btns.length; i++) {
+          var nm = btns[i].querySelector('.nm');
+          if (nm && nm.textContent === d.name) { clearInterval(t); btns[i].click(); return; }
+        }
+        if (typeof openCard === 'function') {
+          clearInterval(t);
+          var wrap = (typeof currentCardWrap === 'function') ? currentCardWrap() : document.querySelector('#coll-card');
+          openCard(d, wrap);
+          return;
+        }
+      }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

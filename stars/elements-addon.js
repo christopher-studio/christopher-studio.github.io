@@ -164,3 +164,40 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=<constellation abbr> opens
+   that constellation's detail via the wall search + tile. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var n = 0, searched = false, t = setInterval(function () {
+    n++;
+    try {
+      var sb = document.getElementById('searchBox');
+      if (sb && !searched) {
+        searched = true;
+        sb.value = id;
+        sb.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (searched) {
+        var tiles = document.querySelectorAll('button.tile');
+        if (tiles.length) {
+          var names = [];
+          var cc = (window.CONST_CONTENT || {})[id];
+          if (cc) Object.keys(cc).forEach(function (k) {
+            if (typeof cc[k] === 'string' && cc[k].length < 40) names.push(cc[k]);
+          });
+          var pick = null;
+          for (var i = 0; i < tiles.length && !pick; i++) {
+            var tn = tiles[i].querySelector('.tile-name');
+            if (tn && names.indexOf(tn.textContent) >= 0) pick = tiles[i];
+          }
+          if (!pick && tiles.length === 1) pick = tiles[0];
+          if (!pick && n > 10) pick = tiles[0];
+          if (pick) { clearInterval(t); pick.click(); return; }
+        }
+      }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

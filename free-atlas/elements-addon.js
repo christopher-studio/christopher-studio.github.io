@@ -106,3 +106,30 @@
   document.addEventListener('studio-lang-change', function () { setTimeout(scan, 60); });
   setInterval(scan, 1500);
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=<record id> expands that record.
+   Mirrors the room's own openById DOM effects (fresh load = default filters). */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var el = document.getElementById('rec-' + id) || document.getElementById('disc-' + id);
+      if (el) {
+        clearInterval(t);
+        var kind = el.id.indexOf('disc-') === 0 ? 'disc' : 'rec';
+        var det = el.querySelector(kind === 'disc' ? '.disc-detail' : '.detail');
+        if (det && det.hidden) {
+          det.hidden = false;
+          el.classList.add('open');
+          var fb = el.querySelector('.face');
+          if (fb) fb.setAttribute('aria-expanded', 'true');
+        }
+        setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 60);
+        return;
+      }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

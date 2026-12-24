@@ -236,3 +236,45 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arm);
   else arm();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?film=<title>&y=<year> opens that
+   film's detail. The room re-sorts its film array at runtime, so the film is
+   identified by exact title + year (unique across the whole wall), then its
+   poster-wall card is clicked. */
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var title = qs.get('film');
+  if (!title) return;
+  var year = qs.get('y');
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var F = window.__CINEMA_FILMS__;
+      if (F && F.length) {
+        var f = null;
+        for (var i = 0; i < F.length; i++) {
+          if (F[i].title === title && (year == null || String(F[i].year) === String(year))) { f = F[i]; break; }
+        }
+        if (!f) { clearInterval(t); return; }
+        var tile = document.querySelector('.wcard[data-id="' + f.tmdb + '"] [data-act="open"]')
+          || document.querySelector('[data-openid="' + f.tmdb + '"]');
+        if (tile) { clearInterval(t); tile.click(); return; }
+        if (n > 12) {
+          var inp = document.getElementById('q');
+          if (inp) {
+            clearInterval(t);
+            inp.value = f.title || '';
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+            setTimeout(function () {
+              var t2 = document.querySelector('.wcard[data-id="' + f.tmdb + '"] [data-act="open"]')
+                || document.querySelector('[data-openid="' + f.tmdb + '"]');
+              if (t2) t2.click();
+            }, 900);
+            return;
+          }
+        }
+      }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

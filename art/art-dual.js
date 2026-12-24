@@ -179,3 +179,29 @@ function boot(){
 }
 if (typeof customBoot === "function") customBoot(boot); else boot();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=art-<index> opens that work's
+   detail; ?heritage=<UNESCO id> opens that World Heritage detail. */
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var card = qs.get('card'), her = qs.get('heritage');
+  if (!card && !her) return;
+  var m = card ? /^art-(\d+)$/.exec(card) : null;
+  if (card && !m) return;
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      if (her) {
+        if (typeof window.ART_openHeritage === 'function') {
+          if (window.ART_openHeritage(her)) { clearInterval(t); return; }
+        }
+      } else {
+        var W = window.ART_DATA && window.ART_DATA.works;
+        if (W && W[+m[1]] && typeof window.ART_openDetail === 'function') {
+          clearInterval(t); window.ART_openDetail(W[+m[1]].key); return;
+        }
+      }
+    } catch (e) {}
+    if (n > 40) clearInterval(t);
+  }, 400);
+})();

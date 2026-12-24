@@ -152,3 +152,25 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=brain-<index> selects that
+   topic in the knowledge map. Retried until the selection sticks (the view
+   finishes its async init first). */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var m = /^brain-(\d+)$/.exec(id);
+  if (!m) return;
+  var idx = parseInt(m[1], 10), n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var V = window.__BRAIN_VIEW__;
+      if (V && typeof V.selectNode === 'function' && window.__LIBRARY__ && (window.__LIBRARY__.topics || [])[idx]) {
+        V.selectNode(idx);
+        var st = (typeof V.getState === 'function') ? V.getState() : null;
+        if (st && st.selected === idx) { clearInterval(t); return; }
+      }
+    } catch (e) {}
+    if (n > 40) clearInterval(t);
+  }, 500);
+})();

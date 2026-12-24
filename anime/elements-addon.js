@@ -221,3 +221,16 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arm);
   else arm();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=<work id> opens that work's detail. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      if (typeof openWork === 'function') { clearInterval(t); openWork(id); return; }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

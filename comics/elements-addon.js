@@ -492,3 +492,18 @@ new MutationObserver(function(){
   if (bg && bg.classList.contains("show") && cur != null) render(cur);
 }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=i<N> opens that work's detail. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var m = /^i(\d+)$/.exec(id);
+  if (!m) return;
+  var idx = parseInt(m[1], 10), n = 0, t = setInterval(function () {
+    n++;
+    try {
+      if (typeof window.__COMICS_OPEN__ === 'function') { clearInterval(t); window.__COMICS_OPEN__(idx); return; }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

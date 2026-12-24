@@ -128,3 +128,18 @@
   window.SoundElements = { lineageHTML: lineageHTML, mediaUseHTML: mediaUseHTML, liveLinkHTML: liveLinkHTML, songDetailHTML: songDetailHTML, singerDetailHTML: singerDetailHTML, init: init };
   if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('DOMContentLoaded', function () { init(); });
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=song-<N> opens that song's detail. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var m = /^song-(\d+)$/.exec(id);
+  if (!m) return;
+  var num = parseInt(m[1], 10), n = 0, t = setInterval(function () {
+    n++;
+    try {
+      if (typeof openSong === 'function') { clearInterval(t); openSong(num); return; }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

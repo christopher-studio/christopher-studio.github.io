@@ -186,3 +186,47 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=<sign slug> reveals that sign
+   in the dictionary. Mirrors the room's own jumpToSign flow. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  function slugOf(s, i) {
+    return (String(s.en || ('sign-' + i)).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) || ('sign-' + i);
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var S = window.SIGNS;
+      if (S && S.length) {
+        var used = {}, found = -1;
+        for (var i = 0; i < S.length; i++) {
+          var sid = slugOf(S[i], i);
+          if (used[sid]) sid = sid + '-' + i;
+          used[sid] = 1;
+          if (sid === id) { found = i; break; }
+        }
+        if (found < 0) { clearInterval(t); return; }
+        clearInterval(t);
+        var s = S[found];
+        var tab = document.querySelector('.tab[data-view="dict"]');
+        if (tab) tab.click();
+        var chip = document.querySelector('.chip');
+        if (chip) chip.click();
+        if (typeof window.__dictOpenCat === 'function') window.__dictOpenCat(s.cat);
+        setTimeout(function () {
+          var svg = document.querySelector('#grid svg.sg-fig[data-en="' + s.en + '"]');
+          var card = svg ? svg.closest('.sign') : null;
+          if (card) {
+            card.scrollIntoView({ block: 'center' });
+            card.classList.add('ts-hit');
+            setTimeout(function () { card.classList.remove('ts-hit'); }, 2600);
+          }
+        }, 250);
+        return;
+      }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

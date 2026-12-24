@@ -175,3 +175,79 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=photos-<index> opens that
+   photo in the lightbox. The wall is a chapter gallery (not every photo has
+   a tile), so the receiver opens the lightbox from any tile, then walks the
+   lightbox's own prev/next controls to the target photo, verifying by the
+   photo's file token. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var m = /^photos-(\d+)$/.exec(id);
+  if (!m) return;
+  var idx = parseInt(m[1], 10);
+  function tokenOf(file) {
+    var f = String(file || '');
+    var im = f.match(/IMG_\d+/i);
+    return im ? im[0] : f.split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+  }
+  var phase = 0, steps = 0, n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var P = window.__PHOTOS__;
+      if (!P || !P[idx]) { if (n > 40) clearInterval(t); return; }
+      var target = tokenOf(P[idx].file);
+      var lb = document.querySelector('.lightbox');
+      function lbToken() {
+        if (!lb) return null;
+        var img = lb.querySelector('img');
+        var s = img ? (img.getAttribute('src') || '') + '|' + (img.getAttribute('data-dsrc') || '') : '';
+        var mm = s.match(/IMG_\d+/i);
+        if (mm) return mm[0];
+        var th = lb.querySelector('.pe-thumb');
+        return th ? th.textContent.trim().replace(/\.[a-z0-9]+$/i, '') : null;
+      }
+      if (phase === 0) {
+        if (lb && lb.classList.contains('open')) { phase = 1; return; }
+        var tile = document.querySelector('.tile');
+        if (tile) { tile.click(); phase = 1; }
+        return;
+      }
+      if (phase === 1) {
+        if (!(lb && lb.classList.contains('open'))) { if (n > 50) clearInterval(t); return; }
+        var cur = lbToken();
+        if (cur === target) { clearInterval(t); return; }
+        /* locate current position by token, then jump arithmetically */
+        var curIdx = -1;
+        for (var i = 0; i < P.length; i++) { if (tokenOf(P[i].file) === cur) { curIdx = i; break; } }
+        var nextBtn = document.getElementById('lbNext'), prevBtn = document.getElementById('lbPrev');
+        if (curIdx >= 0 && steps === 0) {
+          var d = (idx - curIdx + P.length) % P.length;
+          var back = P.length - d;
+          var btn = d <= back ? nextBtn : prevBtn;
+          var cnt = Math.min(d, back);
+          if (cnt === 0) { clearInterval(t); return; }
+          steps = cnt;
+          phase = 2;
+          var iv = setInterval(function () {
+            if (steps-- <= 0) { clearInterval(iv); return; }
+            if (btn) btn.click();
+          }, 70);
+          return;
+        }
+        if (steps === 0) {
+          /* token not found in the array: walk forward one by one */
+          if (nextBtn) nextBtn.click();
+          if (n > 300) clearInterval(t);
+        }
+        return;
+      }
+      if (phase === 2 && steps <= 0) {
+        if (lbToken() === target) { clearInterval(t); return; }
+        phase = 1; steps = 0;
+      }
+    } catch (e) {}
+    if (n > 320) clearInterval(t);
+  }, 450);
+})();

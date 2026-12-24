@@ -160,3 +160,23 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=<rule id> opens that rule. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var d = document.querySelector('details.rule[data-rid="' + id + '"]');
+      if (d) {
+        clearInterval(t);
+        var p = d;
+        while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
+        setTimeout(function () { d.scrollIntoView({ block: 'center' }); }, 60);
+        return;
+      }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

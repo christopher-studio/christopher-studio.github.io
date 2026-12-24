@@ -209,3 +209,23 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* universe-deeplink receiver (2026-12-24): ?card=<record id> opens that
+   record. Brands live in the default wall view; products live in the
+   products view, so switch views when the tile is not present. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var switched = false, n = 0, t = setInterval(function () {
+    n++;
+    try {
+      var b = document.querySelector('[data-open="' + id + '"]');
+      if (b) { clearInterval(t); b.click(); return; }
+      if (!switched && n > 4) {
+        var chip = document.querySelector('#chipsView .chip[data-v="products"]');
+        if (chip) { switched = true; chip.click(); }
+      }
+    } catch (e) {}
+    if (n > 40) clearInterval(t);
+  }, 400);
+})();

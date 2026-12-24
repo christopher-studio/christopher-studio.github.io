@@ -378,3 +378,17 @@ langSel.value = LANG; ctrySel.value = CTRY;
 langSel.onchange = () => { LANG = langSel.value; localStorage.setItem("law-lang", LANG); CTRY = HOME_COUNTRY[LANG] || CTRY; localStorage.setItem("law-ctry", CTRY); ctrySel.value = CTRY; applyI18n(); };
 ctrySel.onchange = () => { CTRY = ctrySel.value; localStorage.setItem("law-ctry", CTRY); };
 applyI18n();
+
+/* universe-deeplink receiver (2026-12-24): ?card=law-<id> opens that card's detail. */
+(function () {
+  var id = new URLSearchParams(location.search).get('card');
+  if (!id) return;
+  var local = id.replace(/^law-/, '');
+  var n = 0, t = setInterval(function () {
+    n++;
+    try {
+      if (typeof openCard === 'function') { clearInterval(t); openCard(local); return; }
+    } catch (e) {}
+    if (n > 30) clearInterval(t);
+  }, 400);
+})();

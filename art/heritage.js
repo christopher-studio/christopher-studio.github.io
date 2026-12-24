@@ -296,6 +296,13 @@
     initZoom();
     build();
   }
+  /* universe-deeplink hook (2026-12-24): open a heritage detail by UNESCO id. */
+  window.ART_openHeritage = function (id) {
+    var r = DATA.find(function (x) { return String(x.id) === String(id); });
+    if (!r) return false;
+    openDetail(r);
+    return true;
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
