@@ -1,0 +1,300 @@
+// Civilization Roadmap — app logic. Data: CIV_NODES / CIV_STAGES / CIV_BRANCHES (data.js), CIV_CONTENT (data-content.js).
+(function(){
+"use strict";
+var UI = {
+ja:{tabTree:"テックツリー",tabWall:"カード壁",tabStudy:"学ぶ",searchPh:"技術を検索（例: 火、鉄、トランジスタ）",all:"全ステージ",progCards:"作り方カード {a} / {b}",progRead:"読了 {a}",lgDone:"カードあり",lgOpen:"解放（前提を読了）",lgLock:"前提待ち",lgSoon:"これから",why:"なぜ要るか — 何を解放するか",how:"作り方",needs:"前提条件（材料・道具・環境）",steps:"手順",signs:"うまくいったサイン",fails:"よくある失敗と直し方",failL:"失敗",fixL:"直し方",safety:"安全のために",pre:"前提チェック（前に要る技術）",unlocks:"これを読むと解放される技術",view:"科学史の視点",gloss:"用語",readBtn:"読み終わった（解放に使う）",readDone:"読了済み",coming:"この技術の作り方カードは、これから追加されます。ツリー上の位置と前提関係は確定済みです。",contentNote:"",stage:"時代",branch:"分野",tier:"階層",diff:"難易度",tProduct:"完成品",tMechanism:"機構",tPrinciple:"原理",quizT:"文明クイズ",quizI:"ツリーの前提関係と、カードの作り方から出題します。全10問。",start:"クイズを始める",score:"スコア",best:"ベスト",correct:"正解",wrong:"ちがいます",next:"次の問題",again:"もう一度",finish:"結果を見る",qPre:"「{x}」を作る前提（前に要る技術）はどれ？",qStage:"「{x}」はどの時代ステージの技術？",qSign:"「{x}」がうまくいったサインはどれ？",foot:"文明ロードマップ — STUDIO の部屋の1つ。カードの作り方・年代は一次情報と権威ある出典で裏取りし、裏取りできない項目は載せていません。危険な工程には安全注記を付けています。",rep:"報告・リクエスト",close:"閉じる",back:"戻る",depth:"第{d}段"},
+en:{tabTree:"Tech Tree",tabWall:"Card Wall",tabStudy:"Study",searchPh:"Search technologies (e.g. fire, iron, transistor)",all:"All stages",progCards:"How-to cards {a} / {b}",progRead:"Read {a}",lgDone:"Has a card",lgOpen:"Unlocked (prerequisites read)",lgLock:"Waiting on prerequisites",lgSoon:"Coming later",why:"Why it matters — what it unlocks",how:"How to make it",needs:"Before you start (materials, tools, conditions)",steps:"Steps",signs:"Signs it worked",fails:"Common failures & fixes",failL:"Failure",fixL:"Fix",safety:"Safety",pre:"Prerequisites (learn these first)",unlocks:"Reading this unlocks",view:"History-of-science view",gloss:"Terms",readBtn:"Mark as read (counts toward unlocking)",readDone:"Read",coming:"The how-to card for this technology is coming later. Its place in the tree and its prerequisites are final.",contentNote:"",stage:"Stage",branch:"Field",tier:"Level",diff:"Difficulty",tProduct:"Product",tMechanism:"Mechanism",tPrinciple:"Principle",quizT:"Civilization Quiz",quizI:"Questions come from the tree's prerequisites and the cards' how-to content. 10 questions.",start:"Start the quiz",score:"Score",best:"Best",correct:"Correct",wrong:"Not quite",next:"Next",again:"Try again",finish:"See results",qPre:"Which is a prerequisite for making “{x}”?",qStage:"Which era stage does “{x}” belong to?",qSign:"Which is a sign that “{x}” worked?",foot:"Civilization Roadmap — a STUDIO room. Procedures and dates are checked against primary and authoritative sources; anything unverifiable is left out. Hazardous steps carry safety notes.",rep:"Report / Request",close:"Close",back:"Back",depth:"Layer {d}"},
+ko:{tabTree:"테크 트리",tabWall:"카드 벽",tabStudy:"학습",searchPh:"기술 검색 (예: 불, 철, 트랜지스터)",all:"전체 시대",progCards:"만들기 카드 {a} / {b}",progRead:"읽음 {a}",lgDone:"카드 있음",lgOpen:"해방됨",lgLock:"전제 대기",lgSoon:"준비 중",why:"왜 필요한가 — 무엇을 해방하는가",how:"만드는 법",needs:"전제 조건 (재료·도구·환경)",steps:"순서",signs:"성공 신호",fails:"흔한 실패와 해결",failL:"실패",fixL:"해결",safety:"안전",pre:"전제 체크",unlocks:"이것을 읽으면 해방되는 기술",view:"과학사의 시점",gloss:"용어",readBtn:"다 읽음 (해방에 사용)",readDone:"읽음",coming:"이 기술의 만들기 카드는 나중에 추가됩니다. 트리상의 위치와 전제 관계는 확정되어 있습니다.",contentNote:"카드 본문은 현재 일본어와 영어로 제공됩니다.",stage:"시대",branch:"분야",tier:"계층",diff:"난이도",tProduct:"완성품",tMechanism:"기구",tPrinciple:"원리",quizT:"문명 퀴즈",quizI:"트리의 전제 관계와 카드 내용에서 출제합니다. 총 10문제.",start:"퀴즈 시작",score:"점수",best:"최고",correct:"정답",wrong:"아닙니다",next:"다음 문제",again:"다시",finish:"결과 보기",qPre:"“{x}”을(를) 만들기 위한 전제는?",qStage:"“{x}”은(는) 어느 시대의 기술?",qSign:"“{x}”이(가) 성공했다는 신호는?",foot:"문명 로드맵 — STUDIO의 방 중 하나. 만드는 법과 연대는 1차 자료와 권위 있는 출처로 확인했습니다.",rep:"보고·요청",close:"닫기",back:"뒤로",depth:"{d}단계"},
+es:{tabTree:"Árbol tecnológico",tabWall:"Muro de cartas",tabStudy:"Estudiar",searchPh:"Buscar tecnologías (p. ej. fuego, hierro, transistor)",all:"Todas las eras",progCards:"Cartas {a} / {b}",progRead:"Leídas {a}",lgDone:"Con carta",lgOpen:"Desbloqueado",lgLock:"Esperando requisitos",lgSoon:"Próximamente",why:"Por qué importa — qué desbloquea",how:"Cómo hacerlo",needs:"Antes de empezar (materiales, herramientas, condiciones)",steps:"Pasos",signs:"Señales de éxito",fails:"Fallos comunes y soluciones",failL:"Fallo",fixL:"Solución",safety:"Seguridad",pre:"Requisitos previos",unlocks:"Al leer esto se desbloquea",view:"Mirada desde la historia de la ciencia",gloss:"Términos",readBtn:"Marcar como leído",readDone:"Leído",coming:"La carta de esta tecnología llegará más adelante. Su lugar en el árbol y sus requisitos son definitivos.",contentNote:"El texto de las cartas está disponible por ahora en japonés e inglés.",stage:"Era",branch:"Campo",tier:"Nivel",diff:"Dificultad",tProduct:"Producto",tMechanism:"Mecanismo",tPrinciple:"Principio",quizT:"Quiz de civilización",quizI:"Preguntas sobre los requisitos del árbol y el contenido de las cartas. 10 preguntas.",start:"Empezar el quiz",score:"Puntuación",best:"Récord",correct:"Correcto",wrong:"No exactamente",next:"Siguiente",again:"Otra vez",finish:"Ver resultados",qPre:"¿Cuál es un requisito para crear «{x}»?",qStage:"¿A qué era pertenece «{x}»?",qSign:"¿Cuál es una señal de que «{x}» funcionó?",foot:"Mapa de la civilización — una sala de STUDIO. Los procedimientos y fechas se verifican con fuentes primarias y autorizadas.",rep:"Informe / Solicitud",close:"Cerrar",back:"Atrás",depth:"Nivel {d}"},
+fr:{tabTree:"Arbre technologique",tabWall:"Mur de cartes",tabStudy:"Étudier",searchPh:"Rechercher (ex. feu, fer, transistor)",all:"Toutes les ères",progCards:"Cartes {a} / {b}",progRead:"Lues {a}",lgDone:"Avec carte",lgOpen:"Débloqué",lgLock:"En attente des prérequis",lgSoon:"À venir",why:"Pourquoi c'est important — ce que cela débloque",how:"Comment le fabriquer",needs:"Avant de commencer (matériaux, outils, conditions)",steps:"Étapes",signs:"Signes de réussite",fails:"Échecs fréquents et solutions",failL:"Échec",fixL:"Solution",safety:"Sécurité",pre:"Prérequis",unlocks:"La lecture débloque",view:"Regard d'histoire des sciences",gloss:"Termes",readBtn:"Marquer comme lu",readDone:"Lu",coming:"La carte de cette technologie arrivera plus tard. Sa place dans l'arbre et ses prérequis sont définitifs.",contentNote:"Le texte des cartes est pour l'instant en japonais et en anglais.",stage:"Ère",branch:"Domaine",tier:"Niveau",diff:"Difficulté",tProduct:"Produit",tMechanism:"Mécanisme",tPrinciple:"Principe",quizT:"Quiz de civilisation",quizI:"Questions tirées des prérequis de l'arbre et du contenu des cartes. 10 questions.",start:"Commencer le quiz",score:"Score",best:"Record",correct:"Correct",wrong:"Pas tout à fait",next:"Suivant",again:"Recommencer",finish:"Voir les résultats",qPre:"Quel est un prérequis pour créer « {x} » ?",qStage:"À quelle ère appartient « {x} » ?",qSign:"Quel est un signe que « {x} » a réussi ?",foot:"Carte de la civilisation — une salle de STUDIO. Procédés et dates vérifiés auprès de sources primaires et faisant autorité.",rep:"Rapport / Demande",close:"Fermer",back:"Retour",depth:"Niveau {d}"},
+zh:{tabTree:"科技树",tabWall:"卡片墙",tabStudy:"学习",searchPh:"搜索技术（例：火、铁、晶体管）",all:"全部时代",progCards:"制作卡 {a} / {b}",progRead:"已读 {a}",lgDone:"有卡片",lgOpen:"已解锁",lgLock:"等待前置",lgSoon:"即将推出",why:"为何重要——它解锁什么",how:"制作方法",needs:"开始之前（材料、工具、环境）",steps:"步骤",signs:"成功的迹象",fails:"常见失败与解决",failL:"失败",fixL:"解决",safety:"安全",pre:"前置检查",unlocks:"读完可解锁",view:"科学史的视角",gloss:"术语",readBtn:"标记为已读",readDone:"已读",coming:"这项技术的制作卡将在之后添加。它在树上的位置与前置关系已经确定。",contentNote:"卡片正文目前提供日语和英语版本。",stage:"时代",branch:"领域",tier:"层级",diff:"难度",tProduct:"成品",tMechanism:"机构",tPrinciple:"原理",quizT:"文明测验",quizI:"题目来自科技树的前置关系和卡片内容，共10题。",start:"开始测验",score:"分数",best:"最佳",correct:"正确",wrong:"不对",next:"下一题",again:"再来一次",finish:"查看结果",qPre:"制作“{x}”的前置技术是哪一项？",qStage:"“{x}”属于哪个时代？",qSign:"哪个是“{x}”成功的迹象？",foot:"文明路线图——STUDIO 的一个房间。制作方法和年代均以一手资料和权威来源核实。",rep:"报告·请求",close:"关闭",back:"返回",depth:"第{d}层"},
+zht:{tabTree:"科技樹",tabWall:"卡片牆",tabStudy:"學習",searchPh:"搜尋技術（例：火、鐵、電晶體）",all:"全部時代",progCards:"製作卡 {a} / {b}",progRead:"已讀 {a}",lgDone:"有卡片",lgOpen:"已解鎖",lgLock:"等待前置",lgSoon:"即將推出",why:"為何重要——它解鎖什麼",how:"製作方法",needs:"開始之前（材料、工具、環境）",steps:"步驟",signs:"成功的跡象",fails:"常見失敗與解決",failL:"失敗",fixL:"解決",safety:"安全",pre:"前置檢查",unlocks:"讀完可解鎖",view:"科學史的視角",gloss:"術語",readBtn:"標記為已讀",readDone:"已讀",coming:"這項技術的製作卡將在之後加入。它在樹上的位置與前置關係已經確定。",contentNote:"卡片正文目前提供日語和英語版本。",stage:"時代",branch:"領域",tier:"層級",diff:"難度",tProduct:"成品",tMechanism:"機構",tPrinciple:"原理",quizT:"文明測驗",quizI:"題目來自科技樹的前置關係和卡片內容，共10題。",start:"開始測驗",score:"分數",best:"最佳",correct:"正確",wrong:"不對",next:"下一題",again:"再來一次",finish:"查看結果",qPre:"製作「{x}」的前置技術是哪一項？",qStage:"「{x}」屬於哪個時代？",qSign:"哪個是「{x}」成功的跡象？",foot:"文明路線圖——STUDIO 的一個房間。製作方法和年代均以一手資料和權威來源核實。",rep:"報告·請求",close:"關閉",back:"返回",depth:"第{d}層"},
+pt:{tabTree:"Árvore tecnológica",tabWall:"Mural de cartas",tabStudy:"Estudar",searchPh:"Buscar tecnologias (ex. fogo, ferro, transistor)",all:"Todas as eras",progCards:"Cartas {a} / {b}",progRead:"Lidas {a}",lgDone:"Com carta",lgOpen:"Desbloqueado",lgLock:"Aguardando pré-requisitos",lgSoon:"Em breve",why:"Por que importa — o que desbloqueia",how:"Como fazer",needs:"Antes de começar (materiais, ferramentas, condições)",steps:"Passos",signs:"Sinais de sucesso",fails:"Falhas comuns e soluções",failL:"Falha",fixL:"Solução",safety:"Segurança",pre:"Pré-requisitos",unlocks:"Ler isto desbloqueia",view:"Olhar da história da ciência",gloss:"Termos",readBtn:"Marcar como lido",readDone:"Lido",coming:"A carta desta tecnologia virá depois. Seu lugar na árvore e seus pré-requisitos são definitivos.",contentNote:"O texto das cartas está por enquanto em japonês e inglês.",stage:"Era",branch:"Campo",tier:"Nível",diff:"Dificuldade",tProduct:"Produto",tMechanism:"Mecanismo",tPrinciple:"Princípio",quizT:"Quiz da civilização",quizI:"Perguntas dos pré-requisitos da árvore e do conteúdo das cartas. 10 perguntas.",start:"Começar o quiz",score:"Pontuação",best:"Recorde",correct:"Correto",wrong:"Não exatamente",next:"Próxima",again:"De novo",finish:"Ver resultados",qPre:"Qual é um pré-requisito para criar “{x}”?",qStage:"A que era pertence “{x}”?",qSign:"Qual é um sinal de que “{x}” funcionou?",foot:"Mapa da Civilização — uma sala do STUDIO. Procedimentos e datas verificados em fontes primárias e autorizadas.",rep:"Relato / Pedido",close:"Fechar",back:"Voltar",depth:"Camada {d}"},
+de:{tabTree:"Technologiebaum",tabWall:"Kartenwand",tabStudy:"Lernen",searchPh:"Technologien suchen (z. B. Feuer, Eisen, Transistor)",all:"Alle Epochen",progCards:"Anleitungen {a} / {b}",progRead:"Gelesen {a}",lgDone:"Mit Anleitung",lgOpen:"Freigeschaltet",lgLock:"Wartet auf Voraussetzungen",lgSoon:"Kommt später",why:"Warum es zählt — was es freischaltet",how:"So wird es gemacht",needs:"Vor dem Start (Material, Werkzeug, Bedingungen)",steps:"Schritte",signs:"Erfolgszeichen",fails:"Häufige Fehler & Lösungen",failL:"Fehler",fixL:"Lösung",safety:"Sicherheit",pre:"Voraussetzungen",unlocks:"Wer dies liest, schaltet frei",view:"Blick der Wissenschaftsgeschichte",gloss:"Begriffe",readBtn:"Als gelesen markieren",readDone:"Gelesen",coming:"Die Anleitung zu dieser Technologie folgt später. Platz im Baum und Voraussetzungen stehen fest.",contentNote:"Die Anleitungen liegen derzeit auf Japanisch und Englisch vor.",stage:"Epoche",branch:"Bereich",tier:"Ebene",diff:"Schwierigkeit",tProduct:"Produkt",tMechanism:"Mechanismus",tPrinciple:"Prinzip",quizT:"Zivilisations-Quiz",quizI:"Fragen aus den Voraussetzungen des Baums und den Anleitungen. 10 Fragen.",start:"Quiz starten",score:"Punkte",best:"Rekord",correct:"Richtig",wrong:"Nicht ganz",next:"Weiter",again:"Noch einmal",finish:"Ergebnis ansehen",qPre:"Was ist eine Voraussetzung, um „{x}“ herzustellen?",qStage:"Zu welcher Epoche gehört „{x}“?",qSign:"Was ist ein Zeichen, dass „{x}“ gelungen ist?",foot:"Zivilisations-Roadmap — ein Raum des STUDIO. Verfahren und Daten sind mit Primär- und Fachquellen geprüft.",rep:"Bericht / Wunsch",close:"Schließen",back:"Zurück",depth:"Ebene {d}"},
+it:{tabTree:"Albero tecnologico",tabWall:"Muro di carte",tabStudy:"Studia",searchPh:"Cerca tecnologie (es. fuoco, ferro, transistor)",all:"Tutte le ere",progCards:"Schede {a} / {b}",progRead:"Lette {a}",lgDone:"Con scheda",lgOpen:"Sbloccato",lgLock:"In attesa dei prerequisiti",lgSoon:"In arrivo",why:"Perché conta — cosa sblocca",how:"Come si fa",needs:"Prima di iniziare (materiali, strumenti, condizioni)",steps:"Passaggi",signs:"Segni di riuscita",fails:"Errori comuni e rimedi",failL:"Errore",fixL:"Rimedio",safety:"Sicurezza",pre:"Prerequisiti",unlocks:"Leggendo si sblocca",view:"Sguardo di storia della scienza",gloss:"Termini",readBtn:"Segna come letto",readDone:"Letto",coming:"La scheda di questa tecnologia arriverà in seguito. Posto nell'albero e prerequisiti sono definitivi.",contentNote:"Il testo delle schede è per ora in giapponese e inglese.",stage:"Era",branch:"Campo",tier:"Livello",diff:"Difficoltà",tProduct:"Prodotto",tMechanism:"Meccanismo",tPrinciple:"Principio",quizT:"Quiz di civiltà",quizI:"Domande dai prerequisiti dell'albero e dai contenuti delle schede. 10 domande.",start:"Inizia il quiz",score:"Punteggio",best:"Record",correct:"Corretto",wrong:"Non proprio",next:"Avanti",again:"Riprova",finish:"Vedi risultati",qPre:"Qual è un prerequisito per creare «{x}»?",qStage:"A quale era appartiene «{x}»?",qSign:"Qual è un segno che «{x}» è riuscito?",foot:"Mappa della civiltà — una stanza di STUDIO. Procedure e date verificate con fonti primarie e autorevoli.",rep:"Segnala / Richiedi",close:"Chiudi",back:"Indietro",depth:"Livello {d}"}
+};
+var LANGS = ["ja","en","ko","es","fr","zh","zht","pt","de","it"];
+var lang = localStorage.getItem("studio-lang") || "ja";
+if (LANGS.indexOf(lang) < 0) lang = "ja";
+var T = UI[lang] || UI.en;
+var NODES = window.CIV_NODES, STAGES = window.CIV_STAGES, BRANCHES = window.CIV_BRANCHES, C = window.CIV_CONTENT || {};
+var byId = {}; NODES.forEach(function(n){ byId[n.id]=n; });
+var stageName = {}; STAGES.forEach(function(s){ stageName[s[0]] = (lang==="ja"? s[1] : s[2]); });
+var branchName = {}; BRANCHES.forEach(function(b){ branchName[b[0]] = (lang==="ja"? b[1] : b[2]); });
+var branchIdx = {}; BRANCHES.forEach(function(b,i){ branchIdx[b[0]]=i; });
+var stageIdx = {}; STAGES.forEach(function(s,i){ stageIdx[s[0]]=i; });
+function nm(n){ return lang==="ja"? n.ja : n.en; }
+function tg(n){ return lang==="ja"? n.tagJa : n.tagEn; }
+function L(o){ return o ? (lang==="ja"? o.j : o.e) : ""; }
+function has(id){ return !!C[id]; }
+var readSet = new Set(JSON.parse(localStorage.getItem("civRead")||"[]"));
+function saveRead(){ localStorage.setItem("civRead", JSON.stringify(Array.from(readSet))); }
+function isUnlocked(n){ return n.pre.every(function(p){ return readSet.has(p); }); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function fmt(t, a, b){ return t.replace("{a}", a).replace("{b}", b); }
+
+// header / chrome text
+document.getElementById("langSel").value = lang;
+document.getElementById("langSel").addEventListener("change", function(e){ lang = e.target.value; localStorage.setItem("studio-lang", lang); location.reload(); });
+document.documentElement.lang = lang === "zht" ? "zh-Hant" : lang;
+if (lang !== "ja") {
+  document.getElementById("hTitle").textContent = "Civilization Roadmap";
+  document.getElementById("hSub").textContent = "From the Stone Age to spacecraft — a tech tree for rebuilding civilization";
+  document.getElementById("hSig").textContent = "From fire to spacecraft, every step hangs on the ones before it.";
+  document.getElementById("hBasis").textContent = "Placement basis: tree positions are decided purely by prerequisite relations (vertical = depth from the roots, horizontal = field order within each layer).";
+}
+document.getElementById("tabTree").textContent = T.tabTree;
+document.getElementById("tabWall").textContent = T.tabWall;
+document.getElementById("tabStudy").textContent = T.tabStudy;
+document.getElementById("q").placeholder = T.searchPh;
+document.getElementById("lgDone").textContent = T.lgDone;
+document.getElementById("lgOpen").textContent = T.lgOpen;
+document.getElementById("lgLock").textContent = T.lgLock;
+document.getElementById("lgSoon").textContent = T.lgSoon;
+document.getElementById("footNote").textContent = T.foot;
+document.getElementById("repLink").textContent = T.rep;
+function renderProgress(){
+  var done = NODES.filter(function(n){ return has(n.id); }).length;
+  document.getElementById("progCards").textContent = fmt(T.progCards, done, NODES.length);
+  document.getElementById("progRead").textContent = fmt(T.progRead, readSet.size, "");
+  document.getElementById("progFill").style.width = (done / NODES.length * 100) + "%";
+}
+
+// filters
+var curStage = "all", curQ = "";
+var chipsBox = document.getElementById("stageChips");
+function renderChips(){
+  chipsBox.innerHTML = "";
+  var mk = function(val, label){
+    var b = document.createElement("button");
+    b.textContent = label; if (curStage === val) b.className = "on";
+    b.addEventListener("click", function(){ curStage = val; renderChips(); renderWall(); renderTree(); });
+    chipsBox.appendChild(b);
+  };
+  mk("all", T.all);
+  STAGES.forEach(function(s){ mk(s[0], lang==="ja"? s[1] : s[2]); });
+}
+document.getElementById("q").addEventListener("input", function(e){ curQ = e.target.value.trim().toLowerCase(); renderWall(); renderTree(); });
+function matchQ(n){
+  if (!curQ) return true;
+  return (n.ja + " " + n.en + " " + n.tagJa + " " + n.tagEn).toLowerCase().indexOf(curQ) >= 0;
+}
+function matchStage(n){ return curStage === "all" || n.stage === curStage; }
+
+// ---------- WALL ----------
+function tileHTML(n){
+  var st = has(n.id) ? (readSet.has(n.id) ? "read" : (isUnlocked(n) ? "open" : "lock")) : "soon";
+  var art = has(n.id)
+    ? '<img loading="lazy" src="img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plate&quot;>' + esc(nm(n).charAt(0)) + '</div>\'">'
+    : '<div class="plate">' + esc(nm(n).charAt(0)) + '</div>';
+  var badge = '<span class="badge">' + esc(stageName[n.stage]) + '</span>';
+  var lock = st === "lock" ? '<span class="lock">' + esc(T.lgLock) + '</span>' : (st === "soon" ? '<span class="lock">' + esc(T.lgSoon) + '</span>' : '');
+  var rd = readSet.has(n.id) ? '<span class="read">' + esc(T.readDone) + '</span>' : '';
+  return '<button class="tile' + (st==="soon" ? " soon" : "") + '" data-open="' + n.id + '">' +
+    '<span class="art">' + art + badge + lock + rd + '</span>' +
+    '<span class="tt"><span class="name">' + esc(nm(n)) + '</span><span class="tag">' + esc(tg(n)) + '</span></span></button>';
+}
+function renderWall(){
+  var box = document.getElementById("viewWall");
+  var html = "";
+  STAGES.forEach(function(s){
+    var list = NODES.filter(function(n){ return n.stage === s[0] && matchStage(n) && matchQ(n); });
+    if (!list.length) return;
+    var done = list.filter(function(n){ return has(n.id); }).length;
+    html += '<div class="stageHead"><h2>' + esc(lang==="ja"? s[1] : s[2]) + '</h2><span class="cnt">' + done + ' / ' + list.length + '</span></div><div class="wall">' +
+      list.map(tileHTML).join("") + '</div>';
+  });
+  box.innerHTML = html || '<p style="color:var(--mut)">—</p>';
+  box.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(el.getAttribute("data-open"), false); }); });
+}
+
+// ---------- TREE ----------
+function renderTree(){
+  var wrap = document.getElementById("treeWrap");
+  var NW = 172, NH = 58, ROW = 96, PADX = 24, PADY = 30;
+  var rows = {};
+  NODES.forEach(function(n){ (rows[n.depth] = rows[n.depth] || []).push(n); });
+  var depths = Object.keys(rows).map(Number).sort(function(a,b){ return a-b; });
+  var pos = {}, maxCols = 0;
+  depths.forEach(function(d){
+    var list = rows[d].slice().sort(function(a,b){ return (branchIdx[a.branch]-branchIdx[b.branch]) || (stageIdx[a.stage]-stageIdx[b.stage]) || a.id.localeCompare(b.id); });
+    maxCols = Math.max(maxCols, list.length);
+    list.forEach(function(n, i){ pos[n.id] = { x: PADX + i * NW + NW/2, y: PADY + d * ROW + NH/2, n: n }; });
+  });
+  var W = PADX*2 + maxCols * NW, H = PADY*2 + (depths.length) * ROW;
+  var s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">';
+  depths.forEach(function(d){
+    var y = PADY + d * ROW;
+    s += '<rect x="0" y="' + y + '" width="' + W + '" height="' + (NH+16) + '" fill="' + (d%2? "rgba(255,255,255,0.025)" : "rgba(255,255,255,0)") + '"/>' +
+         '<text x="6" y="' + (y + NH/2 + 4) + '" fill="#7d84a0" font-size="11">' + esc(T.depth.replace("{d}", d)) + '</text>';
+  });
+  NODES.forEach(function(n){
+    n.pre.forEach(function(p){
+      var a = pos[p], b = pos[n.id]; if (!a || !b) return;
+      var my = (a.y + b.y)/2;
+      s += '<path d="M ' + a.x + ' ' + (a.y + NH/2) + ' C ' + a.x + ' ' + my + ', ' + b.x + ' ' + my + ', ' + b.x + ' ' + (b.y - NH/2) + '" stroke="rgba(201,162,39,.38)" stroke-width="1.6" fill="none"/>';
+    });
+  });
+  NODES.forEach(function(n){
+    var p = pos[n.id];
+    var st = has(n.id) ? (readSet.has(n.id) ? "done" : (isUnlocked(n) ? "open" : "lock")) : "soon";
+    var fill = st==="done" ? "#b98a1d" : st==="open" ? "#f4ecd9" : st==="lock" ? "#4a4f63" : "#262a3f";
+    var stroke = st==="soon" ? "#5a6080" : "#c9a227";
+    var tc = (st==="done" || st==="lock") ? "#f4ecd9" : st==="soon" ? "#9aa0bd" : "#1c1710";
+    var dim = (!matchQ(n) || !matchStage(n)) ? ' opacity="0.18"' : '';
+    var title = nm(n); if (title.length > 11) title = title.slice(0, 11) + "…";
+    var sub = branchName[n.branch]; if (sub.length > 12) sub = sub.slice(0, 12) + "…";
+    s += '<g class="tnode" data-open="' + n.id + '"' + dim + '><rect x="' + (p.x - NW/2 + 6) + '" y="' + (p.y - NH/2) + '" width="' + (NW - 12) + '" height="' + NH + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.4" ' + (st==="soon" ? 'stroke-dasharray="5 4"' : '') + '/>' +
+      '<text x="' + p.x + '" y="' + (p.y - 2) + '" text-anchor="middle" font-size="12.5" fill="' + tc + '">' + esc(title) + '</text>' +
+      '<text x="' + p.x + '" y="' + (p.y + 16) + '" text-anchor="middle" font-size="10" fill="' + tc + '" opacity="0.75">' + esc(sub) + '</text>' +
+      '<title>' + esc(nm(n)) + '</title></g>';
+  });
+  s += "</svg>";
+  wrap.innerHTML = s;
+  wrap.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(el.getAttribute("data-open"), false); }); });
+}
+
+// ---------- DETAIL ----------
+var stack = [];
+function tierName(t){ return t==="product" ? T.tProduct : t==="mechanism" ? T.tMechanism : T.tPrinciple; }
+function detailHTML(n){
+  var c = C[n.id];
+  var hero = c ? '<img class="heroimg" src="img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plateHero&quot;>' + esc(nm(n).charAt(0)) + '</div>\'">'
+               : '<div class="plateHero">' + esc(nm(n).charAt(0)) + '</div>';
+  var meta = '<span>' + esc(T.stage) + ': ' + esc(stageName[n.stage]) + '</span><span>' + esc(T.branch) + ': ' + esc(branchName[n.branch]) + '</span><span>' + esc(T.tier) + ': ' + esc(tierName(n.tier)) + '</span><span>' + esc(T.diff) + ' ' + "★".repeat(n.diff) + '</span>';
+  var h = '<div class="topbar"><button data-act="back">' + esc(stack.length ? T.back : T.close) + '</button><span class="ttl">CIVILIZATION ROADMAP</span><button data-act="close">' + esc(T.close) + '</button></div>' +
+    hero + '<div class="body"><h2>' + esc(nm(n)) + '</h2><div class="tagline">' + esc(tg(n)) + '</div><div class="meta">' + meta + '</div>';
+  if (T.contentNote) h += '<div class="note">' + esc(T.contentNote) + '</div>';
+  if (!c) {
+    h += '<div class="sec"><p>' + esc(T.coming) + '</p></div>';
+  } else {
+    h += '<div class="sec"><h3>' + esc(T.why) + '</h3><p>' + esc(L(c.why)) + '</p></div>';
+    h += '<div class="sec"><h3>' + esc(T.how) + '</h3><h4>' + esc(T.needs) + '</h4><p>' + esc(L(c.needs)) + '</p><h4>' + esc(T.steps) + '</h4><ol>' +
+      c.steps.map(function(st){ return '<li>' + esc(L(st)) + '</li>'; }).join("") + '</ol>' +
+      '<h4>' + esc(T.signs) + '</h4><ul>' + c.signs.map(function(sg){ return '<li>' + esc(L(sg)) + '</li>'; }).join("") + '</ul>' +
+      '<h4>' + esc(T.fails) + '</h4>' + c.fails.map(function(f){ return '<div class="failbox"><div class="f">' + esc(T.failL) + ': ' + esc(L(f.f)) + '</div><div>' + esc(T.fixL) + ': ' + esc(L(f.x)) + '</div></div>'; }).join("") +
+      (c.safety ? '<div class="safebox"><b>' + esc(T.safety) + '</b><br>' + esc(L(c.safety)) + '</div>' : '') + '</div>';
+    h += '<div class="sec"><h3>' + esc(T.view) + '</h3><div class="viewbox"><p>' + esc(L(c.view)) + '</p></div></div>';
+    if (c.gloss && c.gloss.length) {
+      h += '<div class="sec"><h3>' + esc(T.gloss) + '</h3><p class="gloss">' + c.gloss.map(function(g){ return '<b>' + esc(g[0]) + '</b>: ' + esc(lang==="ja"? g[1] : g[2]); }).join('　／　') + '</p></div>';
+    }
+  }
+  // prerequisites + unlocks
+  var pre = n.pre.map(function(p){ return byId[p]; }).filter(Boolean);
+  var unl = NODES.filter(function(x){ return x.pre.indexOf(n.id) >= 0; });
+  if (pre.length) h += '<div class="sec"><h3>' + esc(T.pre) + '</h3><div class="linkchips">' + pre.map(function(p){ return '<button data-open="' + p.id + '">' + (readSet.has(p.id) ? "✓ " : "") + esc(nm(p)) + '</button>'; }).join("") + '</div></div>';
+  if (unl.length) h += '<div class="sec"><h3>' + esc(T.unlocks) + '</h3><div class="linkchips">' + unl.map(function(p){ return '<button data-open="' + p.id + '">' + esc(nm(p)) + '</button>'; }).join("") + '</div></div>';
+  if (c) h += '<button class="bigbtn" id="readBtn" data-act="read">' + esc(readSet.has(n.id) ? T.readDone + " ✓" : T.readBtn) + '</button>';
+  h += '</div>';
+  return h;
+}
+function openDetail(id, push){
+  var n = byId[id]; if (!n) return;
+  if (push === false && stack.length && stack[stack.length-1] !== id) { /* opened from a list */ }
+  var ov = document.getElementById("detailOverlay");
+  document.getElementById("sheet").innerHTML = detailHTML(n);
+  ov.classList.add("open"); ov.scrollTop = 0;
+  ov.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ stack.push(id); openDetail(el.getAttribute("data-open"), true); }); });
+  var back = ov.querySelector('[data-act="back"]');
+  back.addEventListener("click", function(){
+    if (stack.length) { openDetail(stack.pop(), true); }
+    else closeDetail();
+  });
+  ov.querySelector('[data-act="close"]').addEventListener("click", closeDetail);
+  var rb = document.getElementById("readBtn");
+  if (rb) rb.addEventListener("click", function(){
+    if (readSet.has(id)) readSet.delete(id); else readSet.add(id);
+    saveRead(); renderProgress(); renderWall(); renderTree();
+    document.getElementById("sheet").innerHTML = detailHTML(n); openDetailRefresh(n);
+  });
+}
+function openDetailRefresh(n){
+  var ov = document.getElementById("detailOverlay");
+  ov.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ stack.push(n.id); openDetail(el.getAttribute("data-open"), true); }); });
+  ov.querySelector('[data-act="back"]').addEventListener("click", function(){ if (stack.length) openDetail(stack.pop(), true); else closeDetail(); });
+  ov.querySelector('[data-act="close"]').addEventListener("click", closeDetail);
+  var rb = document.getElementById("readBtn");
+  if (rb) rb.addEventListener("click", function(){ if (readSet.has(n.id)) readSet.delete(n.id); else readSet.add(n.id); saveRead(); renderProgress(); renderWall(); renderTree(); document.getElementById("sheet").innerHTML = detailHTML(n); openDetailRefresh(n); });
+}
+function closeDetail(){ document.getElementById("detailOverlay").classList.remove("open"); stack = []; }
+document.getElementById("detailOverlay").addEventListener("click", function(e){ if (e.target === this) closeDetail(); });
+
+// ---------- TABS ----------
+var views = { tree: "viewTree", wall: "viewWall", study: "viewStudy" };
+function setTab(k){
+  ["tree","wall","study"].forEach(function(x){ document.getElementById(views[x]).style.display = x===k ? "" : "none"; });
+  document.getElementById("tabTree").className = k==="tree" ? "on" : "";
+  document.getElementById("tabWall").className = k==="wall" ? "on" : "";
+  document.getElementById("tabStudy").className = k==="study" ? "on" : "";
+  document.getElementById("filters").style.display = k==="study" ? "none" : "";
+  if (k === "study") renderStudy();
+}
+document.getElementById("tabTree").addEventListener("click", function(){ setTab("tree"); });
+document.getElementById("tabWall").addEventListener("click", function(){ setTab("wall"); });
+document.getElementById("tabStudy").addEventListener("click", function(){ setTab("study"); });
+
+// ---------- QUIZ ----------
+function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function buildQuiz(){
+  var qs = [];
+  var contentNodes = NODES.filter(function(n){ return has(n.id); });
+  contentNodes.forEach(function(n){
+    if (n.pre.length) {
+      var ans = byId[n.pre[Math.floor(Math.random()*n.pre.length)]];
+      var pool = NODES.filter(function(x){ return x.stage === n.stage && x.id !== n.id && n.pre.indexOf(x.id) < 0; });
+      if (pool.length >= 3 && ans) qs.push({ q: T.qPre.replace("{x}", nm(n)), a: nm(ans), o: shuffle(pool).slice(0,3).map(nm).concat([nm(ans)]) });
+    }
+    var sp = shuffle(STAGES.filter(function(s){ return s[0] !== n.stage; })).slice(0,3).map(function(s){ return lang==="ja"? s[1] : s[2]; });
+    qs.push({ q: T.qStage.replace("{x}", nm(n)), a: stageName[n.stage], o: sp.concat([stageName[n.stage]]) });
+    if (C[n.id].signs && C[n.id].signs.length) {
+      var others = shuffle(contentNodes.filter(function(x){ return x.id !== n.id && C[x.id].signs.length; })).slice(0,3);
+      if (others.length === 3) qs.push({ q: T.qSign.replace("{x}", nm(n)), a: L(C[n.id].signs[0]), o: others.map(function(x){ return L(C[x.id].signs[0]); }).concat([L(C[n.id].signs[0])]) });
+    }
+  });
+  return shuffle(qs).slice(0, 10).map(function(q){ q.o = shuffle(q.o); return q; });
+}
+var quiz = null;
+function renderStudy(){
+  var box = document.getElementById("studyBox");
+  var best = localStorage.getItem("civQuizBest");
+  if (!quiz) {
+    box.innerHTML = '<h2>' + esc(T.quizT) + '</h2><p>' + esc(T.quizI) + '</p>' +
+      (best !== null ? '<p>' + esc(T.best) + ': ' + esc(best) + ' / 10</p>' : '') +
+      '<button class="bigbtn" id="qStart">' + esc(T.start) + '</button>';
+    document.getElementById("qStart").addEventListener("click", function(){ quiz = { list: buildQuiz(), i: 0, score: 0, answered: false }; renderStudy(); });
+    return;
+  }
+  if (quiz.i >= quiz.list.length) {
+    var b = parseInt(localStorage.getItem("civQuizBest") || "-1", 10);
+    if (quiz.score > b) localStorage.setItem("civQuizBest", String(quiz.score));
+    box.innerHTML = '<h2>' + esc(T.quizT) + '</h2><p>' + esc(T.score) + ': ' + quiz.score + ' / ' + quiz.list.length + '</p>' +
+      '<button class="bigbtn" id="qAgain">' + esc(T.again) + '</button>';
+    document.getElementById("qAgain").addEventListener("click", function(){ quiz = null; renderStudy(); });
+    quiz = null; return;
+  }
+  var q = quiz.list[quiz.i];
+  box.innerHTML = '<h2>' + esc(T.quizT) + ' — ' + (quiz.i + 1) + ' / ' + quiz.list.length + '</h2><p style="font-size:17px">' + esc(q.q) + '</p>' +
+    q.o.map(function(o, i){ return '<button class="qopt" data-i="' + i + '">' + esc(o) + '</button>'; }).join("") +
+    '<p id="qMsg" style="min-height:1.6em"></p>' +
+    (quiz.answered ? '<button class="bigbtn" id="qNext">' + esc(quiz.i === quiz.list.length - 1 ? T.finish : T.next) + '</button>' : '');
+  box.querySelectorAll(".qopt").forEach(function(el){
+    el.addEventListener("click", function(){
+      if (quiz.answered) return;
+      quiz.answered = true;
+      var chosen = q.o[parseInt(el.getAttribute("data-i"), 10)];
+      var right = chosen === q.a;
+      if (right) quiz.score++;
+      box.querySelectorAll(".qopt").forEach(function(x){ if (x.textContent === q.a) x.classList.add("right"); });
+      if (!right) el.classList.add("wrong");
+      document.getElementById("qMsg").textContent = right ? T.correct : T.wrong;
+      var nb = document.createElement("button"); nb.className = "bigbtn"; nb.id = "qNext"; nb.textContent = quiz.i === quiz.list.length - 1 ? T.finish : T.next;
+      nb.addEventListener("click", function(){ quiz.i++; quiz.answered = false; renderStudy(); });
+      box.appendChild(nb);
+    });
+  });
+  var nx = document.getElementById("qNext");
+  if (nx) nx.addEventListener("click", function(){ quiz.i++; quiz.answered = false; renderStudy(); });
+}
+
+renderChips(); renderProgress(); renderWall(); renderTree();
+})();
