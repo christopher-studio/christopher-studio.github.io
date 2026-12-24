@@ -851,10 +851,10 @@ document.querySelectorAll('.axis button').forEach(b=>b.addEventListener('click',
 /* ============ recipe card ============ */
 function varHtml(d,v){
   if(v.seeAlso){
-    return `<div class="var"><h4>${v.name}${v._nameEn&&v._nameEn!==v.name?` <span class="von">${v._nameEn}</span>`:''}</h4><p class="vdiff">${v.diff}</p>${v.src?`<p class="vsrc">SPEC — ${v.src}</p>`:''}<button type="button" class="varmake" data-varsee="${v.seeAlso}">${CKT('varSeeCard')||'レシピカードを見る'}</button></div>`;
+    return `<div class="var"><h4>${v.name}${v._nameEn&&v._nameEn!==v.name?` <span class="von">${v._nameEn}</span>`:''}</h4><p class="vdiff">${v.diff}</p>${v.src?`<p class="vsrc">SPEC — ${v.src}</p>`:''}<button type="button" class="varmake" data-varsee="${v.seeAlso}">${CKT('varSeeCard')||'レシピカードを見る'}</button>${window.CocktailsElements?CocktailsElements.detailHTML(v.id):''}</div>`;
   }
   const rows=v.ing.map(i=>`<div class="vrow"><span class="ic">${ingIcon(i.k)}</span><span class="in">${i.n}</span><span class="ia">${i.a}</span></div>`).join('');
-  return `<div class="var"><h4>${v.name}${v._nameEn&&v._nameEn!==v.name?` <span class="von">${v._nameEn}</span>`:''}</h4><p class="vdiff">${v.diff}</p>${rows}<p class="vtext">${v.method||''}</p><p class="vtext"><span class="lab">${CKT('garnishLab')||'Garnish'}:</span> ${v.garnish||'—'}</p>${v.nameOrigin?`<p class="vtext"><span class="lab">${CKT('nameOriginLab')||'Name & origin'}:</span> ${v.nameOrigin}</p>`:''}${v.history?`<p class="vtext"><span class="lab">${CKT('historyLab')||'History'}:</span> ${v.history}</p>`:''}${v.src?`<p class="vsrc">SPEC — ${v.src}</p>`:''}<button type="button" class="varmake" data-makevar="${d.id}::${v.id}">${CKT('varMakeIt')||'このバリエーションを作る'}</button></div>`;
+  return `<div class="var"><h4>${v.name}${v._nameEn&&v._nameEn!==v.name?` <span class="von">${v._nameEn}</span>`:''}</h4><p class="vdiff">${v.diff}</p>${rows}<p class="vtext">${v.method||''}</p><p class="vtext"><span class="lab">${CKT('garnishLab')||'Garnish'}:</span> ${v.garnish||'—'}</p>${v.nameOrigin?`<p class="vtext"><span class="lab">${CKT('nameOriginLab')||'Name & origin'}:</span> ${v.nameOrigin}</p>`:''}${v.history?`<p class="vtext"><span class="lab">${CKT('historyLab')||'History'}:</span> ${v.history}</p>`:''}${v.src?`<p class="vsrc">SPEC — ${v.src}</p>`:''}<button type="button" class="varmake" data-makevar="${d.id}::${v.id}">${CKT('varMakeIt')||'このバリエーションを作る'}</button>${window.CocktailsElements?CocktailsElements.detailHTML(v.id):''}</div>`;
 }
 function varsHtml(d){
   if(!d.vars||!d.vars.length) return '';
@@ -905,6 +905,7 @@ function renderCard(d,wrap){
     ${vhtml}
     <button type="button" class="makebtn" data-make="${d.id}">${CKT('makeIt')||'作ってみる<span class="en">MAKE IT</span>'}</button>
     <div class="studio-rpt-wrap">${window.__STUDIO_REPORT_BTN__('COCKTAILS', d.id, d.name)}</div>
+    ${window.CocktailsElements?CocktailsElements.detailHTML(d.id):''}
   </article>`;
   wrap.querySelector('.x').addEventListener('click',()=>{ wrap.innerHTML=''; histStack.length=0; });
   const bp=wrap.querySelector('[data-backpill]'); if(bp) bp.addEventListener('click',()=>histBack());
@@ -4551,5 +4552,10 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script src="nc1.js"></script>
 <script src="flipside-cocktails.js"></script>
   <script src="cocktails-dual.js" defer></script>
+<link rel="stylesheet" href="elements-addon.css">
+<script src="data-conversions.js"></script>
+<script src="data-taste.js"></script>
+<script src="data-origins.js"></script>
+<script src="elements-addon.js"></script>
 </body>
 </html>
