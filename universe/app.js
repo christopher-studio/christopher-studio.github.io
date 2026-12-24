@@ -8,8 +8,16 @@
      regions (star spread + figure extent) from overlapping — strongly
      linked rooms end up as close as the no-overlap spacing allows.
      Fixed exclusion zones keep the Sun and Earth clear of every region.
-   - Constellation size = card count of the room. Star brightness =
-     per-room log-normalised representative number (card.b).
+   - Constellation size = card count of the room. Star brightness AND
+     point size = per-room log-normalised representative number (card.b),
+     mapped like a real sky's magnitude distribution: the many faint
+     stars stay small and dim, the few bright ones are larger and whiter
+     (card.b has a floor at 0.25, so bn = (b-0.25)/0.75 in [0,1]).
+     Point size is clamped in the shader so stars stay star-like at
+     every zoom. Behind everything sits a faint background starfield
+     (9,000 micro stars, 40% gathered into a soft Milky-Way band): pure
+     sky texture — NOT cards, never pickable, far dimmer and smaller
+     than any card star.
    - Star positions / relation lines inside a constellation come only from
      real field matches (genre / era / author / field) in the index.
    - The constellation FIGURE of each room is drawn BY the stars and lines
@@ -30,8 +38,8 @@ window.STUDIO_EARTH_GLOBE_URL='https://christopher-studio.github.io/art/#globeWr
 const $=s=>document.querySelector(s);
 const qs=new URLSearchParams(location.search);
 let LANG=qs.get('lang')||'ja';
-const T={ja:{basis:'全天配置：あなたを中心に、星座を天球全体（360度・真上から真下まで）へ配置しました。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で、関係の強い星座ほど近づけつつ、星座同士の領域（星の広がりと星座絵の大きさ）が重ならないよう間隔を空けて配置しています。星座の大きさ＝その部屋のカード数。星の明るさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。星座絵は既定でOFFで、その間は線も出ず星だけが見えます。ONにすると線と星座絵が出ます。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル'},
-en:{basis:'Full-sky layout: you stand at the centre and the constellations are spread over the whole celestial sphere (360 degrees, zenith to nadir). Their distances come from real cross-room link density — strongly linked rooms sit as close as possible, while every pair of constellation regions (star spread plus figure size) keeps a clear gap so nothing overlaps. Constellation size = card count of the room. Star brightness = representative number (citations / popularity / sales...), log-normalised per room. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Figures are OFF by default — while off, no lines are shown either, only stars; turn figures on to see lines and figures. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal'}};
+const T={ja:{basis:'全天配置：あなたを中心に、星座を天球全体（360度・真上から真下まで）へ配置しました。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で、関係の強い星座ほど近づけつつ、星座同士の領域（星の広がりと星座絵の大きさ）が重ならないよう間隔を空けて配置しています。星座の大きさ＝その部屋のカード数。星の明るさと大きさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）で、本物の星空と同じ等級の分布にしています（明るい星は少なく大きく、暗い星は多く小さく）。背景に敷いた微かな星はカードではなく、星空の質感のための背景星です。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。星座絵は既定でOFFで、その間は線も出ず星だけが見えます。ONにすると線と星座絵が出ます。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル'},
+en:{basis:'Full-sky layout: you stand at the centre and the constellations are spread over the whole celestial sphere (360 degrees, zenith to nadir). Their distances come from real cross-room link density — strongly linked rooms sit as close as possible, while every pair of constellation regions (star spread plus figure size) keeps a clear gap so nothing overlaps. Constellation size = card count of the room. Star brightness and size = representative number (citations / popularity / sales...), log-normalised per room and distributed like a real sky: bright stars are few and larger, faint stars many and small. The faint background stars are not cards — they only give the sky its texture. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Figures are OFF by default — while off, no lines are shown either, only stars; turn figures on to see lines and figures. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal'}};
 let IDX, scene, camera, renderer, ray;
 let centers={}, roomObjs={}, focusRoom=null, focusBody=null;
 const DOME=400, ER=30;
@@ -55,7 +63,7 @@ async function load(){ IDX=await (await fetch('universe-index.json')).json(); bu
   if(qs.get('earth')) showEarth(); if(qs.get('sun')) showSun();
   if(qs.get('earthmode')){ focusBody='earth'; enterEarth(); } }
 function pointsMaterial(){ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,uniforms:{uPx:{value:600}},
-  vertexShader:'attribute float psize; varying vec3 vC; uniform float uPx; void main(){vC=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=psize*uPx/max(1.0,-mv.z); gl_Position=projectionMatrix*mv;}',
+  vertexShader:'attribute float psize; varying vec3 vC; uniform float uPx; void main(){vC=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(psize*uPx/max(1.0,-mv.z),1.0,11.0); gl_Position=projectionMatrix*mv;}',
   fragmentShader:'varying vec3 vC; void main(){ vec2 d=gl_PointCoord-0.5; float a=smoothstep(0.5,0.05,length(d)); gl_FragColor=vec4(vC,a); }'});
   pointMats.push(m); return m; }
 function build(){
@@ -115,7 +123,15 @@ function build(){
     const idxOf={}; cs.forEach((c,i)=>idxOf[c.id]=i);
     const rnd=mulberry(Math.floor(hash(r.id)*1e9));
     const R=7+Math.sqrt(cs.length)*1.35, S=DOME/105, Rloc=R*S;
-    const P=cs.map(()=>{const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*R;return{x:Math.cos(a)*d,y:Math.sin(a)*d}});
+    /* seed = phyllotaxis (Vogel) disc + jitter: fills the constellation
+       disc evenly with no clumps or empty patches, like a real star
+       field. The phyllotaxis slots are handed out in a shuffled order
+       (data order must not become spatial order, or the relaxation
+       below contracts the disc); the edge-attraction relaxation then
+       bends the even field by the real field-match data, as before. */
+    const _ord=cs.map((c,i)=>i); for(let i=_ord.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); const t=_ord[i]; _ord[i]=_ord[j]; _ord[j]=t; }
+    const P=new Array(cs.length);
+    _ord.forEach((ci,k)=>{ const a=k*2.39996+(rnd()-0.5)*0.35, d=R*Math.sqrt((k+0.5)/cs.length)*(0.90+0.20*rnd()); P[ci]={x:Math.cos(a)*d,y:Math.sin(a)*d}; });
     const es=(edgesByRoom[r.id]||[]).filter(e=>idxOf[e.from]!=null&&idxOf[e.to]!=null).map(e=>[idxOf[e.from],idxOf[e.to]]);
     for(let it=0;it<46;it++){ es.forEach(([a,b])=>{const A=P[a],B=P[b];const dx=B.x-A.x,dy=B.y-A.y;A.x+=dx*0.02;A.y+=dy*0.02;B.x-=dx*0.02;B.y-=dy*0.02;});
       P.forEach((p,i)=>{p.x*=0.995;p.y*=0.995; const o=P[(i*7+3)%P.length]; const dx=p.x-o.x,dy=p.y-o.y,d2=dx*dx+dy*dy+4; p.x+=dx/d2*0.6; p.y+=dy/d2*0.6;}); }
@@ -124,7 +140,12 @@ function build(){
     const geo=new THREE.BufferGeometry(); const arr=new Float32Array(cs.length*3); const col=new Float32Array(cs.length*3); const siz=new Float32Array(cs.length);
     const base=new THREE.Color(r.color);
     cs.forEach((c,i)=>{ const v=C.clone().addScaledVector(tx,P[i].x*S).addScaledVector(ty,P[i].y*S); c._v=v;
-      arr.set([v.x,v.y,v.z],i*3); const cc=base.clone().lerp(new THREE.Color('#ffffff'),(c.b||0.4)*0.45); col.set([cc.r,cc.g,cc.b],i*3); siz[i]=0.7+(c.b||0.4)*1.5; });
+      arr.set([v.x,v.y,v.z],i*3);
+      /* magnitude mapping on the real representative number: bn in [0,1]
+         (card.b floor is 0.25). Most cards sit at the floor -> small,
+         dim stars; the few high-b cards become the large bright ones. */
+      const bn=clamp(((c.b==null?0.25:c.b)-0.25)/0.75,0,1);
+      const cc=base.clone().lerp(new THREE.Color('#ffffff'),bn*0.5).multiplyScalar(0.42+0.58*bn); col.set([cc.r,cc.g,cc.b],i*3); siz[i]=0.40+Math.pow(bn,2.0)*1.45; });
     geo.setAttribute('position',new THREE.BufferAttribute(arr,3)); geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
     const pts=new THREE.Points(geo,pointsMaterial()); pts.userData.room=r.id; scene.add(pts);
     const lg=new THREE.BufferGeometry(); const la=new Float32Array(es.length*6);
@@ -139,6 +160,29 @@ function build(){
     row.innerHTML='<span class="dot" style="background:'+r.color+'"></span>'+(LANG==='ja'?r.name.ja:r.name.en)+'<span class="cnt">'+cs.length+'</span>';
     row.onclick=()=>focusOn(r.id); $('#rooms').appendChild(row);
   });
+  /* --- Background starfield: faint real-sky texture behind everything.
+     9,000 micro stars on a far shell (radius 1500); 40% are pulled
+     toward a tilted great-circle band (a soft Milky Way). Deterministic
+     seed. These are NOT cards: they are not in roomObjs, pick() never
+     tests them, and their colours stay far dimmer than any card star. --- */
+  { const BN=9000, brnd=mulberry(20261224), BR=1500;
+    const NB=_nrm([0.42,0.83,0.36]);
+    const barr=new Float32Array(BN*3), bcol=new Float32Array(BN*3), bsiz=new Float32Array(BN);
+    const tints=[[0.82,0.88,1.0],[1.0,0.98,0.92],[1.0,0.90,0.78],[0.92,0.95,1.0]];
+    for(let i=0;i<BN;i++){ let u; do{ u=[brnd()*2-1,brnd()*2-1,brnd()*2-1]; }while(_dot(u,u)>1||_dot(u,u)<0.01); u=_nrm(u);
+      const inBand=i%5<2;
+      if(inBand){ const d0=_dot(u,NB), k=0.08+0.38*brnd()*brnd(), d1=d0*k;
+        u=_nrm([u[0]-NB[0]*(d0-d1),u[1]-NB[1]*(d0-d1),u[2]-NB[2]*(d0-d1)]); }
+      barr.set([u[0]*BR,u[1]*BR,u[2]*BR],i*3);
+      const t=tints[Math.floor(brnd()*tints.length)];
+      const m=(inBand?0.16:0.10)+Math.pow(brnd(),2.6)*(inBand?0.42:0.30);
+      bcol.set([t[0]*m,t[1]*m,t[2]*m],i*3);
+      bsiz[i]=0.7+Math.pow(brnd(),3.0)*1.9; }
+    const bgeo=new THREE.BufferGeometry();
+    bgeo.setAttribute('position',new THREE.BufferAttribute(barr,3));
+    bgeo.setAttribute('color',new THREE.BufferAttribute(bcol,3));
+    bgeo.setAttribute('psize',new THREE.BufferAttribute(bsiz,1));
+    const bpts=new THREE.Points(bgeo,pointsMaterial()); bpts.userData.background=true; scene.add(bpts); }
   /* --- Sun: real-look textured 3D body (procedural solar surface) --- */
   const sunDir=new THREE.Vector3(-0.38,0.52,-0.76).normalize();
   sunMesh=new THREE.Mesh(new THREE.SphereGeometry(22,48,32),new THREE.MeshBasicMaterial({map:sunTexture()}));
@@ -270,7 +314,7 @@ function buildFigure(room,C,tx,ty,Rloc,colorHex){
   const posOf=(p)=>C.clone().addScaledVector(tx,p[0]*S).addScaledVector(ty,p[1]*S);
   const n=def.pts.length, arr=new Float32Array(n*3), col=new Float32Array(n*3), siz=new Float32Array(n);
   def.pts.forEach((p,i)=>{ const v=posOf(p); arr.set([v.x,v.y,v.z],i*3);
-    const cc=new THREE.Color('#ffffff').lerp(base,0.45); col.set([cc.r,cc.g,cc.b],i*3); siz[i]=1.05+p[2]*1.5; });
+    const cc=new THREE.Color('#ffffff').lerp(base,0.45); col.set([cc.r,cc.g,cc.b],i*3); siz[i]=0.85+p[2]*1.15; });
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
   geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
   grp.add(new THREE.Points(geo,pointsMaterial()));
