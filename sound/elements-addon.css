@@ -1,0 +1,12 @@
+/* SOUND room elements addon — styles for the three added detail sections.
+   Scoped under .snd-el so the room's existing design is untouched. */
+.snd-el { margin: 18px 0; padding: 14px 16px; border: 1px solid rgba(128,128,128,.35); border-radius: 12px; }
+.snd-el-title { margin: 0 0 10px; font-size: 15px; letter-spacing: .04em; }
+.snd-el-row { display: flex; gap: 10px; padding: 8px 0; border-top: 1px dashed rgba(128,128,128,.3); }
+.snd-el-row:first-of-type { border-top: 0; }
+.snd-el-badge { flex: 0 0 auto; align-self: flex-start; font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(128,128,128,.5); white-space: nowrap; }
+.snd-el-main { min-width: 0; font-size: 14px; }
+.snd-el-note { margin: 4px 0; font-size: 13px; opacity: .85; }
+.snd-el-src { margin: 4px 0; font-size: 12px; opacity: .7; }
+.snd-el-xref { font-size: 12px; opacity: .75; }
+.snd-el-official { font-size: 14px; text-decoration: underline; }

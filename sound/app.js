@@ -377,7 +377,8 @@ function openSong(id) {
    <div class="blk"><h4>② ${esc(t("songBg"))}</h4><p>${esc(L(rec, "bg"))}</p></div>
    <div class="blk"><h4>③ ${esc(t("songFacts"))}</h4><p>${esc(L(rec, "facts"))}</p></div>
    ${rec.arrows && rec.arrows.length ? `<div class="blk"><h4>④ ${esc(t("songArrows"))}</h4><p>${rec.arrows.map(a => esc(L(a, "arrow")) + esc(kp(a))).join("<br>")}</p></div>` : ""}
-   ${study ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(study.name))}</h4><p>${esc(msTx(study.text))}</p><p style="margin-top:6px">${esc(msTx(study.note))}</p></div>` : ""}`;
+   ${study ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(study.name))}</h4><p>${esc(msTx(study.text))}</p><p style="margin-top:6px">${esc(msTx(study.note))}</p></div>` : ""}
+   ${window.SoundElements ? SoundElements.songDetailHTML(rec.id, rec.s) : ""}`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
   const shBk = $("#shBack"); if (shBk) shBk.addEventListener("click", sheetBack);
@@ -448,7 +449,8 @@ function openSinger(id) {
    ${(() => { const st = studyOfSinger(s.id); return st ? `<div class="blk"><h4>${esc(msUI("viewH"))}：${esc(msTx(st.name))}</h4><p>${esc(msTx(st.text))}</p><p style="margin-top:6px">${esc(msTx(st.note))}</p></div>` : ""; })()}
    ${s.view ? `<div class="blk"><h4>${esc(msUI("viewH"))}</h4><p>${esc(L(s, "view"))}</p></div>` : ""}
    ${(() => { const ss = SONGS.filter(x => x.s === s.id); return ss.length ? `<div class="blk"><h4>${esc(t("repSongs"))}</h4><p>${ss.map(x => `<button class="chip" data-songlink="${x.id}">「${esc(x.t)}」 (${x.y})</button>`).join(" ")}</p></div>` : ""; })()}
-   <div class="blk"><h4>${esc(t("eraLens"))}</h4><p>${esc(eraPick(ERA_LISTEN, ERA_LISTEN_EN, ERA_LISTEN_X, dec) || "")}</p></div>`;
+   <div class="blk"><h4>${esc(t("eraLens"))}</h4><p>${esc(eraPick(ERA_LISTEN, ERA_LISTEN_EN, ERA_LISTEN_X, dec) || "")}</p></div>
+   ${window.SoundElements ? SoundElements.singerDetailHTML(s.id) : ""}`;
   sheet.classList.add("on"); $("#overlay").classList.add("on");
   $("#shClose").addEventListener("click", closeSheet);
   const shBk = $("#shBack"); if (shBk) shBk.addEventListener("click", sheetBack);
