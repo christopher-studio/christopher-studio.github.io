@@ -1,4 +1,4 @@
-#studyRoot{--stq-surface:#FDFBF5;--stq-text:#33302A;--stq-muted:#7A7263;--stq-border:#CFC4A8;--stq-accent:#A98534}
+#studyRoot{--stq-surface:#FDFBF5;--stq-text:#33302A;--stq-border:#CFC4A8;--stq-accent:#A98534}
 /* ===== STUDIO study system — shared styles (theme via --stq-* vars) ===== */
 #studyRoot, #studyView{
   --stq-bg: transparent;
@@ -11,6 +11,10 @@
   --stq-bad: #c0392b;
   color: var(--stq-text);
 }
+/* Room --stq-muted is declared AFTER the shared defaults block so it wins the cascade
+   (the theme line above the block is overridden by it). Value = this room's corrected
+   toggle tone (#6B6353), measured >=4.5:1 on the live study backgrounds. */
+#studyRoot{--stq-muted:#6B6353}
 .stq-home, .stq-stage, .stq-result{ max-width: 860px; margin: 0 auto; padding: 18px 14px 30px; }
 .stq-h{ font-size: 17px; font-weight: 800; letter-spacing: .06em; margin: 18px 0 10px; }
 .stq-h4{ font-size: 14px; font-weight: 700; margin: 20px 0 8px; }

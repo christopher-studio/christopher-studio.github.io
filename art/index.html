@@ -296,7 +296,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
 
 <script src="data.js"></script>
 <style>
-#studyView{--stq-surface:#f7f2e4;--stq-text:#1d1a16;--stq-muted:#4c463c;--stq-border:#b9ae97;--stq-accent:#c19a3d}
+#studyView{--stq-surface:#f7f2e4;--stq-text:#1d1a16;--stq-border:#b9ae97;--stq-accent:#c19a3d}
 .art-study-tabs{display:flex;gap:8px;margin:22px 0 4px}
 .art-study-tabs button{font:inherit;font-weight:700;font-size:14px;letter-spacing:.05em;padding:9px 20px;border-radius:999px;border:1.5px solid #b9ae97;background:transparent;color:var(--cream);cursor:pointer}
 .art-study-tabs button.on{background:#c19a3d;border-color:#c19a3d;color:#fff}
@@ -313,6 +313,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
   --stq-bad: #c0392b;
   color: var(--stq-text);
 }
+/* Room --stq-muted is declared AFTER the shared defaults block so it wins the cascade
+   (the theme line above the block is overridden by it). Value = this room's corrected
+   toggle tone (#b9ae97), measured >=4.5:1 on the live dark study backgrounds. */
+#studyView{--stq-muted:#b9ae97}
 .stq-home, .stq-stage, .stq-result{ max-width: 860px; margin: 0 auto; padding: 18px 14px 30px; }
 .stq-h{ font-size: 17px; font-weight: 800; letter-spacing: .06em; margin: 18px 0 10px; }
 .stq-h4{ font-size: 14px; font-weight: 700; margin: 20px 0 8px; }
