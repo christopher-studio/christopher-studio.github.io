@@ -4391,6 +4391,18 @@ window.__AG_TEXT__ = {
   "de": "Bisher {saved} von {total} Dateien gespeichert.",
   "it": "{saved} file salvati su {total} finora."
  },
+ "gaugeFailed": {
+  "en": "{n} files could not be saved. Tap Download to retry them.",
+  "ja": "{n} 件は保存できませんでした。「ダウンロード」を押すと再試行します。",
+  "ko": "{n}개 파일을 저장하지 못했습니다. 다운로드를 누르면 다시 시도합니다.",
+  "es": "No se pudieron guardar {n} archivos. Pulsa Descargar para reintentarlos.",
+  "fr": "{n} fichiers n'ont pas pu être enregistrés. Touchez Télécharger pour les réessayer.",
+  "zh": "有 {n} 个文件未能保存。点按下载可重试。",
+  "zht": "有 {n} 個檔案未能儲存。點按下載可重試。",
+  "pt": "Não foi possível salvar {n} arquivos. Toque em Baixar para tentar de novo.",
+  "de": "{n} Dateien konnten nicht gespeichert werden. Tippe auf Download, um sie erneut zu versuchen.",
+  "it": "Impossibile salvare {n} file. Tocca Scarica per riprovare."
+ },
  "gaugeBytes": {
   "en": "{savedSize} of {totalSize} saved so far.",
   "ja": "{totalSize} \u306E\u3046\u3061 {savedSize} \u3092\u4FDD\u5B58\u6E08\u307F\u3002",
@@ -4623,7 +4635,14 @@ window.__AG_TEXT__ = {
           var s = T.gaugeSaving; tpl = s && (s[gLang] || s.en);
           if(tpl) tpl = tpl.split("{saved}").join(saved).split("{total}").join(total);
         }
-        if(gState && tpl) gState.textContent = tpl;
+        if(gState && tpl){
+          if(!doneAll && gProg.failed > 0){
+            var gfe = T.gaugeFailed;
+            var gft = gfe && (gfe[gLang] || gfe.en);
+            if(gft) tpl += " " + gft.split("{n}").join(gProg.failed);
+          }
+          gState.textContent = tpl;
+        }
         if(gLive){
           if(doneAll){ gLive.hidden = true; }
           else{
@@ -9814,7 +9833,16 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       pctEl.textContent = pct + "%";
       fill.style.width = pct + "%";
       var tpl = T("gaugeSaving");
-      stateEl.textContent = tpl ? tpl.split("{saved}").join(saved).split("{total}").join(total) : "";
+      var stxt = tpl ? tpl.split("{saved}").join(saved).split("{total}").join(total) : "";
+      /* Failed items are part of the truth the bar owes the reader:
+         without this, a download parked at 99% by permanently
+         failed files looks identical to one still moving
+         (99% stall, 2026-12-23). */
+      if(p.failed > 0){
+        var ftpl = T("gaugeFailed");
+        if(ftpl) stxt += " " + ftpl.split("{n}").join(p.failed);
+      }
+      stateEl.textContent = stxt;
       if(liveEl){
         var lt = liveText(p);
         liveEl.hidden = !lt;
