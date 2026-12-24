@@ -17,10 +17,6 @@
     "dateTimeOriginal": "2024:04:28 12:10:29",
     "software": "17.4.1"
    },
-   "gps": {
-    "lat": 47.62176,
-    "lon": -122.34807
-   },
    "sourceFiles": [
     "fetched/IMG_5395.jpg"
    ],
@@ -42,10 +38,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2024:06:29 10:54:54",
     "software": "17.5.1"
-   },
-   "gps": {
-    "lat": 49.30076,
-    "lon": -123.1309
    },
    "sourceFiles": [
     "fetched/IMG_6307.jpg"
@@ -69,10 +61,6 @@
     "dateTimeOriginal": "2024:12:13 12:10:13",
     "software": "Instagram"
    },
-   "gps": {
-    "lat": 31.85234,
-    "lon": 130.87697
-   },
    "sourceFiles": [
     "fetched/2A1AAB73-231C-4D36-A139-74F630F410CE.jpg"
    ],
@@ -94,10 +82,6 @@
     "focalLength35mm": 48.0,
     "dateTimeOriginal": "2025:06:14 17:08:35",
     "software": "Instagram"
-   },
-   "gps": {
-    "lat": 49.28141,
-    "lon": -123.11964
    },
    "sourceFiles": [
     "fetched/BB44A64D-85CF-4FFB-B090-FC2032DD2AA6.jpg"
@@ -121,10 +105,6 @@
     "dateTimeOriginal": "2024:12:05 12:06:43",
     "software": "18.1.1"
    },
-   "gps": {
-    "lat": 47.6181,
-    "lon": -122.34734
-   },
    "sourceFiles": [
     "fetched/IMG_0023.jpg"
    ],
@@ -146,10 +126,6 @@
     "focalLength35mm": 120.0,
     "dateTimeOriginal": "2024:12:05 12:11:12",
     "software": "18.1.1"
-   },
-   "gps": {
-    "lat": 47.61824,
-    "lon": -122.34747
    },
    "sourceFiles": [
     "fetched/IMG_0027.jpg"
@@ -173,10 +149,6 @@
     "dateTimeOriginal": "2024:12:05 16:28:48",
     "software": "18.1.1"
    },
-   "gps": {
-    "lat": 47.6559,
-    "lon": -122.30854
-   },
    "sourceFiles": [
     "fetched/IMG_0100.jpg"
    ],
@@ -198,10 +170,6 @@
     "focalLength35mm": 52.0,
     "dateTimeOriginal": "2019:08:27 16:40:32",
     "software": "12.4"
-   },
-   "gps": {
-    "lat": 35.60261,
-    "lon": 139.69141
    },
    "sourceFiles": [
     "fetched/IMG_0101.jpg"
@@ -225,10 +193,6 @@
     "dateTimeOriginal": "2025:01:18 14:08:06",
     "software": "18.1.1"
    },
-   "gps": {
-    "lat": 49.30043,
-    "lon": -123.13116
-   },
    "sourceFiles": [
     "fetched/IMG_0554.jpg"
    ],
@@ -250,10 +214,6 @@
     "focalLength35mm": 54.0,
     "dateTimeOriginal": "2022:08:15 17:38:51",
     "software": "15.6"
-   },
-   "gps": {
-    "lat": 24.37009,
-    "lon": 124.21781
    },
    "sourceFiles": [
     "fetched/IMG_0559.jpg"
@@ -277,10 +237,6 @@
     "dateTimeOriginal": "2025:01:18 14:35:06",
     "software": "18.1.1"
    },
-   "gps": {
-    "lat": 49.30101,
-    "lon": -123.13139
-   },
    "sourceFiles": [
     "fetched/IMG_0564.jpg"
    ],
@@ -302,10 +258,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2025:01:18 15:09:27",
     "software": "18.1.1"
-   },
-   "gps": {
-    "lat": 49.30043,
-    "lon": -123.13126
    },
    "sourceFiles": [
     "fetched/IMG_0627.jpg"
@@ -329,10 +281,6 @@
     "dateTimeOriginal": "2025:01:18 15:33:15",
     "software": "18.1.1"
    },
-   "gps": {
-    "lat": 49.30097,
-    "lon": -123.13139
-   },
    "sourceFiles": [
     "fetched/IMG_0636.jpg"
    ],
@@ -354,10 +302,6 @@
     "focalLength35mm": 57.0,
     "dateTimeOriginal": "2017:07:25 17:24:21",
     "software": "10.3.2"
-   },
-   "gps": {
-    "lat": 35.72948,
-    "lon": 139.75674
    },
    "sourceFiles": [
     "fetched/IMG_0661.jpg"
@@ -381,10 +325,6 @@
     "dateTimeOriginal": "2022:09:11 00:21:11",
     "software": "15.6.1"
    },
-   "gps": {
-    "lat": 35.69442,
-    "lon": 139.68825
-   },
    "sourceFiles": [
     "fetched/IMG_0787.jpg"
    ],
@@ -406,10 +346,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2022:09:16 11:27:46",
     "software": "15.6.1"
-   },
-   "gps": {
-    "lat": 35.69955,
-    "lon": 139.75649
    },
    "sourceFiles": [
     "fetched/IMG_0796.jpg"
@@ -433,10 +369,6 @@
     "dateTimeOriginal": "2022:10:11 17:12:46",
     "software": "16.0.2"
    },
-   "gps": {
-    "lat": 35.67887,
-    "lon": 139.76118
-   },
    "sourceFiles": [
     "fetched/IMG_0945.jpg"
    ],
@@ -458,10 +390,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2022:11:13 05:17:34",
     "software": "16.0.2"
-   },
-   "gps": {
-    "lat": 35.69367,
-    "lon": 139.70007
    },
    "sourceFiles": [
     "fetched/IMG_1123.jpg"
@@ -485,10 +413,6 @@
     "dateTimeOriginal": "2025:04:30 23:30:18",
     "software": "18.4.1"
    },
-   "gps": {
-    "lat": 49.27551,
-    "lon": -123.10909
-   },
    "sourceFiles": [
     "fetched/IMG_1633.jpg"
    ],
@@ -510,10 +434,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2025:05:01 17:30:25",
     "software": "18.4.1"
-   },
-   "gps": {
-    "lat": 49.29834,
-    "lon": -123.14501
    },
    "sourceFiles": [
     "fetched/IMG_1660.jpg"
@@ -537,10 +457,6 @@
     "dateTimeOriginal": "2025:05:04 02:09:30",
     "software": "18.4.1"
    },
-   "gps": {
-    "lat": 49.27653,
-    "lon": -123.10648
-   },
    "sourceFiles": [
     "fetched/IMG_1737.jpg"
    ],
@@ -562,10 +478,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2023:03:06 08:29:32",
     "software": "16.1.2"
-   },
-   "gps": {
-    "lat": 35.15395,
-    "lon": 139.82402
    },
    "sourceFiles": [
     "fetched/IMG_1741.jpg"
@@ -589,10 +501,6 @@
     "dateTimeOriginal": "2023:03:06 09:01:47",
     "software": "16.1.2"
    },
-   "gps": {
-    "lat": 35.15828,
-    "lon": 139.83109
-   },
    "sourceFiles": [
     "fetched/IMG_1764.jpg"
    ],
@@ -614,10 +522,6 @@
     "focalLength35mm": 79.0,
     "dateTimeOriginal": "2025:05:22 03:02:24",
     "software": "18.4.1"
-   },
-   "gps": {
-    "lat": 49.27943,
-    "lon": -123.10096
    },
    "sourceFiles": [
     "fetched/IMG_2009.jpg"
@@ -641,10 +545,6 @@
     "dateTimeOriginal": "2019:11:08 13:23:52",
     "software": "13.2"
    },
-   "gps": {
-    "lat": 21.29948,
-    "lon": -157.85906
-   },
    "sourceFiles": [
     "fetched/IMG_2031.jpg"
    ],
@@ -666,10 +566,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2019:03:08 08:14:07",
     "software": "12.1.4"
-   },
-   "gps": {
-    "lat": 35.65299,
-    "lon": 139.6904
    },
    "sourceFiles": [
     "fetched/IMG_2117.jpg"
@@ -693,10 +589,6 @@
     "dateTimeOriginal": "2023:05:27 15:32:52",
     "software": "16.4.1"
    },
-   "gps": {
-    "lat": 35.23907,
-    "lon": 139.04422
-   },
    "sourceFiles": [
     "fetched/IMG_2232.jpg"
    ],
@@ -718,10 +610,6 @@
     "focalLength35mm": 28.0,
     "dateTimeOriginal": "2017:10:17 14:01:58",
     "software": "11.0.3"
-   },
-   "gps": {
-    "lat": -34.64791,
-    "lon": 150.48256
    },
    "sourceFiles": [
     "fetched/IMG_2285.jpg"
@@ -745,10 +633,6 @@
     "dateTimeOriginal": "2025:06:14 19:13:47",
     "software": "18.5"
    },
-   "gps": {
-    "lat": 49.19483,
-    "lon": -123.12782
-   },
    "sourceFiles": [
     "fetched/IMG_2296.jpg"
    ],
@@ -770,10 +654,6 @@
     "focalLength35mm": 52.0,
     "dateTimeOriginal": "2019:11:09 16:24:42",
     "software": "13.2"
-   },
-   "gps": {
-    "lat": 21.31209,
-    "lon": -157.66054
    },
    "sourceFiles": [
     "fetched/IMG_2337.jpg"
@@ -797,10 +677,6 @@
     "dateTimeOriginal": "2025:07:16 01:43:58",
     "software": "18.5"
    },
-   "gps": {
-    "lat": 49.27078,
-    "lon": -123.10109
-   },
    "sourceFiles": [
     "fetched/IMG_2634.jpg"
    ],
@@ -822,10 +698,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2025:07:17 22:00:36",
     "software": "18.5"
-   },
-   "gps": {
-    "lat": 49.14365,
-    "lon": -122.92498
    },
    "sourceFiles": [
     "fetched/IMG_2681.jpg"
@@ -849,10 +721,6 @@
     "dateTimeOriginal": "2025:07:17 22:09:35",
     "software": "18.5"
    },
-   "gps": {
-    "lat": 49.15004,
-    "lon": -122.93395
-   },
    "sourceFiles": [
     "fetched/IMG_2682.jpg"
    ],
@@ -874,10 +742,6 @@
     "focalLength35mm": 53.0,
     "dateTimeOriginal": "2023:08:24 14:08:34",
     "software": "16.6"
-   },
-   "gps": {
-    "lat": 34.65062,
-    "lon": 135.50566
    },
    "sourceFiles": [
     "fetched/IMG_2814.jpg"
@@ -901,10 +765,6 @@
     "dateTimeOriginal": "2023:09:08 16:17:00",
     "software": "16.6"
    },
-   "gps": {
-    "lat": 35.69012,
-    "lon": 139.70436
-   },
    "sourceFiles": [
     "fetched/IMG_2871.jpg"
    ],
@@ -926,10 +786,6 @@
     "focalLength35mm": 294.0,
     "dateTimeOriginal": "2025:08:07 17:29:52",
     "software": "18.5"
-   },
-   "gps": {
-    "lat": 35.67093,
-    "lon": 139.70538
    },
    "sourceFiles": [
     "fetched/IMG_2962.jpg"
@@ -953,10 +809,6 @@
     "dateTimeOriginal": "2017:12:19 08:35:16",
     "software": "11.1.2"
    },
-   "gps": {
-    "lat": 35.62391,
-    "lon": 139.88733
-   },
    "sourceFiles": [
     "fetched/IMG_3066.jpg"
    ],
@@ -978,10 +830,6 @@
     "focalLength35mm": 14.0,
     "dateTimeOriginal": "2023:10:03 18:33:35",
     "software": "16.6.1"
-   },
-   "gps": {
-    "lat": 35.62601,
-    "lon": 139.88518
    },
    "sourceFiles": [
     "fetched/IMG_3073.jpg"
@@ -1005,10 +853,6 @@
     "dateTimeOriginal": "2025:08:11 16:11:38",
     "software": "18.5"
    },
-   "gps": {
-    "lat": 49.28717,
-    "lon": -123.14318
-   },
    "sourceFiles": [
     "fetched/IMG_3137.jpg"
    ],
@@ -1030,10 +874,6 @@
     "focalLength35mm": 14.0,
     "dateTimeOriginal": "2025:08:12 14:05:20",
     "software": "18.5"
-   },
-   "gps": {
-    "lat": 48.41967,
-    "lon": -123.37025
    },
    "sourceFiles": [
     "fetched/IMG_3206.jpg"
@@ -1057,10 +897,6 @@
     "dateTimeOriginal": "2025:08:12 16:37:18",
     "software": "18.5"
    },
-   "gps": {
-    "lat": 48.42274,
-    "lon": -123.38203
-   },
    "sourceFiles": [
     "fetched/IMG_3225.jpg"
    ],
@@ -1082,10 +918,6 @@
     "focalLength35mm": 120.0,
     "dateTimeOriginal": "2025:08:12 18:08:47",
     "software": "18.5"
-   },
-   "gps": {
-    "lat": 48.4123,
-    "lon": -123.36379
    },
    "sourceFiles": [
     "fetched/IMG_3267.jpg"
@@ -1109,10 +941,6 @@
     "dateTimeOriginal": "2025:08:21 05:42:11",
     "software": "18.6.1"
    },
-   "gps": {
-    "lat": 49.26771,
-    "lon": -123.13244
-   },
    "sourceFiles": [
     "fetched/IMG_3391.jpg"
    ],
@@ -1134,10 +962,6 @@
     "focalLength35mm": 41.0,
     "dateTimeOriginal": "2023:12:01 09:57:33",
     "software": "17.1.1"
-   },
-   "gps": {
-    "lat": 35.18514,
-    "lon": 136.90037
    },
    "sourceFiles": [
     "fetched/IMG_3409.jpg"
@@ -1161,10 +985,6 @@
     "dateTimeOriginal": "2023:12:01 16:58:05",
     "software": "17.1.1"
    },
-   "gps": {
-    "lat": 35.80878,
-    "lon": 137.24609
-   },
    "sourceFiles": [
     "fetched/IMG_3439.jpg"
    ],
@@ -1186,10 +1006,6 @@
     "focalLength35mm": 120.0,
     "dateTimeOriginal": "2025:08:23 01:06:33",
     "software": "18.6.1"
-   },
-   "gps": {
-    "lat": 49.27751,
-    "lon": -123.06814
    },
    "sourceFiles": [
     "fetched/IMG_3452.jpg"
@@ -1213,10 +1029,6 @@
     "dateTimeOriginal": "2025:08:23 06:09:48",
     "software": "18.6.1"
    },
-   "gps": {
-    "lat": 49.27488,
-    "lon": -123.0805
-   },
    "sourceFiles": [
     "fetched/IMG_3476.jpg"
    ],
@@ -1238,10 +1050,6 @@
     "focalLength35mm": 122.0,
     "dateTimeOriginal": "2023:12:31 13:32:24",
     "software": "17.1.2"
-   },
-   "gps": {
-    "lat": 35.00921,
-    "lon": 135.67491
    },
    "sourceFiles": [
     "fetched/IMG_3679.jpg"
@@ -1265,10 +1073,6 @@
     "dateTimeOriginal": "2023:12:31 16:24:34",
     "software": "17.1.2"
    },
-   "gps": {
-    "lat": 35.01739,
-    "lon": 135.67481
-   },
    "sourceFiles": [
     "fetched/IMG_3715__2A47BB9E.jpg"
    ],
@@ -1290,10 +1094,6 @@
     "focalLength35mm": 48.0,
     "dateTimeOriginal": "2025:09:19 23:33:54",
     "software": "26.0"
-   },
-   "gps": {
-    "lat": 49.28674,
-    "lon": -123.02972
    },
    "sourceFiles": [
     "fetched/IMG_3715__736C8F52.jpg"
@@ -1317,10 +1117,6 @@
     "dateTimeOriginal": "2025:09:20 00:43:00",
     "software": "26.0"
    },
-   "gps": {
-    "lat": 49.29175,
-    "lon": -123.13814
-   },
    "sourceFiles": [
     "fetched/IMG_3716.jpg"
    ],
@@ -1342,10 +1138,6 @@
     "focalLength35mm": 120.0,
     "dateTimeOriginal": "2025:09:24 03:44:24",
     "software": "26.0"
-   },
-   "gps": {
-    "lat": 49.28782,
-    "lon": -123.14096
    },
    "sourceFiles": [
     "fetched/IMG_3775.jpg"
@@ -1369,10 +1161,6 @@
     "dateTimeOriginal": "2024:01:08 16:09:24",
     "software": "17.1.2"
    },
-   "gps": {
-    "lat": 35.72885,
-    "lon": 139.72009
-   },
    "sourceFiles": [
     "fetched/IMG_3815.jpg"
    ],
@@ -1394,10 +1182,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2019:07:22 11:10:04",
     "software": "12.3.1"
-   },
-   "gps": {
-    "lat": 44.56811,
-    "lon": -80.91716
    },
    "sourceFiles": [
     "fetched/IMG_3824.jpg"
@@ -1421,10 +1205,6 @@
     "dateTimeOriginal": "2019:07:23 14:40:29",
     "software": "Snapseed 2.19.251832120"
    },
-   "gps": {
-    "lat": 44.57958,
-    "lon": -80.94528
-   },
    "sourceFiles": [
     "fetched/IMG_3876.jpg"
    ],
@@ -1446,10 +1226,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2025:10:04 07:31:58",
     "software": "26.0.1"
-   },
-   "gps": {
-    "lat": 49.28584,
-    "lon": -123.1245
    },
    "sourceFiles": [
     "fetched/IMG_3897.jpg"
@@ -1473,10 +1249,6 @@
     "dateTimeOriginal": "2019:07:23 16:49:13",
     "software": "12.3.1"
    },
-   "gps": {
-    "lat": 44.56094,
-    "lon": -80.94031
-   },
    "sourceFiles": [
     "fetched/IMG_3904.jpg"
    ],
@@ -1498,10 +1270,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2019:07:23 19:09:28",
     "software": "12.3.1"
-   },
-   "gps": {
-    "lat": 44.47542,
-    "lon": -81.04156
    },
    "sourceFiles": [
     "fetched/IMG_3912.jpg"
@@ -1525,10 +1293,6 @@
     "dateTimeOriginal": "2025:10:06 06:44:40",
     "software": "26.0.1"
    },
-   "gps": {
-    "lat": 49.29131,
-    "lon": -123.12312
-   },
    "sourceFiles": [
     "fetched/IMG_3987.jpg"
    ],
@@ -1550,10 +1314,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2019:07:24 14:19:12",
     "software": "12.3.1"
-   },
-   "gps": {
-    "lat": 43.09162,
-    "lon": -79.07559
    },
    "sourceFiles": [
     "fetched/IMG_4013.jpg"
@@ -1577,10 +1337,6 @@
     "dateTimeOriginal": "2025:10:16 23:48:54",
     "software": "26.0.1"
    },
-   "gps": {
-    "lat": 49.27722,
-    "lon": -123.12633
-   },
    "sourceFiles": [
     "fetched/IMG_4073.jpg"
    ],
@@ -1602,10 +1358,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2019:07:28 14:44:28",
     "software": "12.3.1"
-   },
-   "gps": {
-    "lat": 44.57946,
-    "lon": -80.94539
    },
    "sourceFiles": [
     "fetched/IMG_4179.jpg"
@@ -1629,10 +1381,6 @@
     "dateTimeOriginal": "2019:07:28 18:14:10",
     "software": "12.3.1"
    },
-   "gps": {
-    "lat": 44.54731,
-    "lon": -80.92326
-   },
    "sourceFiles": [
     "fetched/IMG_4219.jpg"
    ],
@@ -1654,10 +1402,6 @@
     "focalLength35mm": 48.0,
     "dateTimeOriginal": "2024:02:15 16:37:15",
     "software": "17.2.1"
-   },
-   "gps": {
-    "lat": 49.28202,
-    "lon": -123.10985
    },
    "sourceFiles": [
     "fetched/IMG_4269.jpg"
@@ -1681,10 +1425,6 @@
     "dateTimeOriginal": "2025:12:12 14:45:41",
     "software": "26.1"
    },
-   "gps": {
-    "lat": 36.12011,
-    "lon": -115.16195
-   },
    "sourceFiles": [
     "fetched/IMG_4455.jpg"
    ],
@@ -1706,10 +1446,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2025:12:15 10:56:44",
     "software": "26.1"
-   },
-   "gps": {
-    "lat": 40.70376,
-    "lon": -73.99171
    },
    "sourceFiles": [
     "fetched/IMG_4691.jpg"
@@ -1733,10 +1469,6 @@
     "dateTimeOriginal": "2024:04:03 16:24:28",
     "software": "17.3.1"
    },
-   "gps": {
-    "lat": 49.27934,
-    "lon": -123.10693
-   },
    "sourceFiles": [
     "fetched/IMG_5027.jpg"
    ],
@@ -1758,10 +1490,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2019:08:19 19:06:31",
     "software": "12.4"
-   },
-   "gps": {
-    "lat": 35.30218,
-    "lon": 139.4803
    },
    "sourceFiles": [
     "fetched/IMG_5081.jpg"
@@ -1785,10 +1513,6 @@
     "dateTimeOriginal": "2024:04:21 19:11:28",
     "software": "17.4.1"
    },
-   "gps": {
-    "lat": 49.27469,
-    "lon": -123.10362
-   },
    "sourceFiles": [
     "fetched/IMG_5269.jpg"
    ],
@@ -1810,10 +1534,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2026:02:16 12:08:01",
     "software": "26.2.1"
-   },
-   "gps": {
-    "lat": 47.60705,
-    "lon": -122.34126
    },
    "sourceFiles": [
     "fetched/IMG_5316.jpg"
@@ -1837,10 +1557,6 @@
     "dateTimeOriginal": "2024:04:28 09:21:39",
     "software": "17.4.1"
    },
-   "gps": {
-    "lat": 47.60824,
-    "lon": -122.3402
-   },
    "sourceFiles": [
     "fetched/IMG_5348.jpg"
    ],
@@ -1862,10 +1578,6 @@
     "focalLength35mm": 48.0,
     "dateTimeOriginal": "2026:02:17 11:42:49",
     "software": "26.2.1"
-   },
-   "gps": {
-    "lat": 47.60981,
-    "lon": -122.34144
    },
    "sourceFiles": [
     "fetched/IMG_5366.jpg"
@@ -1889,10 +1601,6 @@
     "dateTimeOriginal": "2026:02:17 12:24:37",
     "software": "26.2.1"
    },
-   "gps": {
-    "lat": 47.60982,
-    "lon": -122.34365
-   },
    "sourceFiles": [
     "fetched/IMG_5384.jpg"
    ],
@@ -1914,10 +1622,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2026:02:17 12:36:20",
     "software": "26.2.1"
-   },
-   "gps": {
-    "lat": 47.6093,
-    "lon": -122.3428
    },
    "sourceFiles": [
     "fetched/IMG_5389.jpg"
@@ -1941,10 +1645,6 @@
     "dateTimeOriginal": "2024:04:28 12:10:29",
     "software": "17.4.1"
    },
-   "gps": {
-    "lat": 47.62176,
-    "lon": -122.34807
-   },
    "sourceFiles": [
     "fetched/IMG_5395.jpg"
    ],
@@ -1966,10 +1666,6 @@
     "focalLength35mm": 48.0,
     "dateTimeOriginal": "2026:02:17 12:46:06",
     "software": "26.2.1"
-   },
-   "gps": {
-    "lat": 47.60798,
-    "lon": -122.34237
    },
    "sourceFiles": [
     "fetched/IMG_5400.jpg"
@@ -1993,10 +1689,6 @@
     "dateTimeOriginal": "2024:04:28 12:26:22",
     "software": "17.4.1"
    },
-   "gps": {
-    "lat": 47.62099,
-    "lon": -122.34849
-   },
    "sourceFiles": [
     "fetched/IMG_5422.jpg"
    ],
@@ -2018,10 +1710,6 @@
     "focalLength35mm": 120.0,
     "dateTimeOriginal": "2026:02:24 15:37:29",
     "software": "26.2.1"
-   },
-   "gps": {
-    "lat": 49.28379,
-    "lon": -123.1105
    },
    "sourceFiles": [
     "fetched/IMG_5486.jpg"
@@ -2045,10 +1733,6 @@
     "dateTimeOriginal": "2024:05:08 18:18:03",
     "software": "17.4.1"
    },
-   "gps": {
-    "lat": 49.3273,
-    "lon": -123.15694
-   },
    "sourceFiles": [
     "fetched/IMG_5534.jpg"
    ],
@@ -2070,10 +1754,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2024:05:20 12:35:40",
     "software": "17.4.1"
-   },
-   "gps": {
-    "lat": 48.56662,
-    "lon": -123.46936
    },
    "sourceFiles": [
     "fetched/IMG_5750.jpg"
@@ -2097,10 +1777,6 @@
     "dateTimeOriginal": "2026:04:25 12:05:07",
     "software": "26.4.1"
    },
-   "gps": {
-    "lat": 49.28831,
-    "lon": -123.12793
-   },
    "sourceFiles": [
     "fetched/IMG_5758.jpg"
    ],
@@ -2122,10 +1798,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2024:05:20 15:47:19",
     "software": "17.4.1"
-   },
-   "gps": {
-    "lat": 48.42051,
-    "lon": -123.36991
    },
    "sourceFiles": [
     "fetched/IMG_5780.jpg"
@@ -2149,10 +1821,6 @@
     "dateTimeOriginal": "2026:05:01 04:55:11",
     "software": "26.4.2"
    },
-   "gps": {
-    "lat": 37.46837,
-    "lon": 126.43292
-   },
    "sourceFiles": [
     "fetched/IMG_5795.jpg"
    ],
@@ -2174,10 +1842,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2020:12:25 17:19:20",
     "software": "14.2"
-   },
-   "gps": {
-    "lat": 37.03226,
-    "lon": 138.82034
    },
    "sourceFiles": [
     "fetched/IMG_6178.jpg"
@@ -2201,10 +1865,6 @@
     "dateTimeOriginal": "2024:06:29 10:54:54",
     "software": "17.5.1"
    },
-   "gps": {
-    "lat": 49.30076,
-    "lon": -123.1309
-   },
    "sourceFiles": [
     "fetched/IMG_6307.jpg"
    ],
@@ -2226,10 +1886,6 @@
     "focalLength35mm": 25.0,
     "dateTimeOriginal": "2024:06:29 10:56:38",
     "software": "17.5.1"
-   },
-   "gps": {
-    "lat": 49.30076,
-    "lon": -123.13088
    },
    "sourceFiles": [
     "fetched/IMG_6312.jpg"
@@ -2253,10 +1909,6 @@
     "dateTimeOriginal": "2024:06:29 12:11:57",
     "software": "17.5.1"
    },
-   "gps": {
-    "lat": 49.30066,
-    "lon": -123.13164
-   },
    "sourceFiles": [
     "fetched/IMG_6349.jpg"
    ],
@@ -2278,10 +1930,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2021:02:03 13:43:51",
     "software": "14.3"
-   },
-   "gps": {
-    "lat": 35.62589,
-    "lon": 139.88772
    },
    "sourceFiles": [
     "fetched/IMG_6365.jpg"
@@ -2305,10 +1953,6 @@
     "dateTimeOriginal": "2026:07:25 16:43:17",
     "software": "26.5.2"
    },
-   "gps": {
-    "lat": 35.5455,
-    "lon": 134.23251
-   },
    "sourceFiles": [
     "fetched/IMG_6760.jpg"
    ],
@@ -2330,10 +1974,6 @@
     "focalLength35mm": 120.0,
     "dateTimeOriginal": "2024:07:10 19:46:04",
     "software": "17.5.1"
-   },
-   "gps": {
-    "lat": 49.29307,
-    "lon": -123.14504
    },
    "sourceFiles": [
     "fetched/IMG_6778.jpg"
@@ -2357,10 +1997,6 @@
     "dateTimeOriginal": "2021:04:05 18:21:48",
     "software": "14.4.2"
    },
-   "gps": {
-    "lat": 35.62414,
-    "lon": 139.88799
-   },
    "sourceFiles": [
     "fetched/IMG_6863.jpg"
    ],
@@ -2382,10 +2018,6 @@
     "focalLength35mm": 48.0,
     "dateTimeOriginal": "2026:08:21 12:37:26",
     "software": "26.6"
-   },
-   "gps": {
-    "lat": -8.5753,
-    "lon": 115.29011
    },
    "sourceFiles": [
     "fetched/IMG_6991.jpg"
@@ -2409,10 +2041,6 @@
     "dateTimeOriginal": "2026:08:27 15:42:21",
     "software": "26.6"
    },
-   "gps": {
-    "lat": 49.27656,
-    "lon": -123.11635
-   },
    "sourceFiles": [
     "fetched/IMG_7080.jpg"
    ],
@@ -2434,10 +2062,6 @@
     "focalLength35mm": 48.0,
     "dateTimeOriginal": "2026:09:16 14:28:52",
     "software": "27.0"
-   },
-   "gps": {
-    "lat": 49.28208,
-    "lon": -123.1105
    },
    "sourceFiles": [
     "fetched/IMG_7130.jpg"
@@ -2461,10 +2085,6 @@
     "dateTimeOriginal": "2026:09:23 14:11:32",
     "software": "27.0"
    },
-   "gps": {
-    "lat": 49.28871,
-    "lon": -123.12877
-   },
    "sourceFiles": [
     "fetched/IMG_7186.jpg"
    ],
@@ -2486,10 +2106,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2021:05:09 17:32:49",
     "software": "14.4.2"
-   },
-   "gps": {
-    "lat": 35.69451,
-    "lon": 139.70146
    },
    "sourceFiles": [
     "fetched/IMG_7323.jpg"
@@ -2513,10 +2129,6 @@
     "dateTimeOriginal": "2026:10:27 11:54:47",
     "software": "27.0.1"
    },
-   "gps": {
-    "lat": 49.28406,
-    "lon": -123.11207
-   },
    "sourceFiles": [
     "fetched/IMG_7446.jpg"
    ],
@@ -2538,10 +2150,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2024:08:08 17:16:46",
     "software": "17.5.1"
-   },
-   "gps": {
-    "lat": 50.35231,
-    "lon": -122.48152
    },
    "sourceFiles": [
     "fetched/IMG_7462.jpg"
@@ -2565,10 +2173,6 @@
     "dateTimeOriginal": "2024:08:29 14:47:07",
     "software": "17.5.1"
    },
-   "gps": {
-    "lat": 34.14069,
-    "lon": -118.35818
-   },
    "sourceFiles": [
     "fetched/IMG_7986.jpg"
    ],
@@ -2590,10 +2194,6 @@
     "focalLength35mm": 14.0,
     "dateTimeOriginal": "2021:07:16 13:38:38",
     "software": "14.6"
-   },
-   "gps": {
-    "lat": 35.10703,
-    "lon": 139.82816
    },
    "sourceFiles": [
     "fetched/IMG_8083.jpg"
@@ -2617,10 +2217,6 @@
     "dateTimeOriginal": "2024:08:31 19:34:07",
     "software": "17.5.1"
    },
-   "gps": {
-    "lat": 34.00862,
-    "lon": -118.49818
-   },
    "sourceFiles": [
     "fetched/IMG_8510.jpg"
    ],
@@ -2642,10 +2238,6 @@
     "focalLength35mm": 120.0,
     "dateTimeOriginal": "2024:09:01 14:46:01",
     "software": "17.5.1"
-   },
-   "gps": {
-    "lat": 34.05167,
-    "lon": -118.24917
    },
    "sourceFiles": [
     "fetched/IMG_8548.jpg"
@@ -2669,10 +2261,6 @@
     "dateTimeOriginal": "2024:09:02 22:07:32",
     "software": "17.5.1"
    },
-   "gps": {
-    "lat": 36.12549,
-    "lon": -115.16824
-   },
    "sourceFiles": [
     "fetched/IMG_8670.jpg"
    ],
@@ -2694,10 +2282,6 @@
     "focalLength35mm": 14.0,
     "dateTimeOriginal": "2024:09:03 13:24:44",
     "software": "17.5.1"
-   },
-   "gps": {
-    "lat": 36.1034,
-    "lon": -115.17263
    },
    "sourceFiles": [
     "fetched/IMG_8753.jpg"
@@ -2721,10 +2305,6 @@
     "dateTimeOriginal": "2024:10:10 22:28:09",
     "software": "18.0.1"
    },
-   "gps": {
-    "lat": 49.29423,
-    "lon": -123.13912
-   },
    "sourceFiles": [
     "fetched/IMG_9224.jpg"
    ],
@@ -2746,10 +2326,6 @@
     "focalLength35mm": 120.0,
     "dateTimeOriginal": "2024:10:10 22:44:17",
     "software": "18.0.1"
-   },
-   "gps": {
-    "lat": 49.29389,
-    "lon": -123.14964
    },
    "sourceFiles": [
     "fetched/IMG_9228.jpg"
@@ -2773,10 +2349,6 @@
     "dateTimeOriginal": "2022:03:08 17:15:31",
     "software": "15.3.1"
    },
-   "gps": {
-    "lat": 35.00563,
-    "lon": 139.85855
-   },
    "sourceFiles": [
     "fetched/IMG_9327.jpg"
    ],
@@ -2798,10 +2370,6 @@
     "focalLength35mm": 14.0,
     "dateTimeOriginal": "2024:10:24 11:04:56",
     "software": "18.0.1"
-   },
-   "gps": {
-    "lat": 49.27909,
-    "lon": -123.11059
    },
    "sourceFiles": [
     "fetched/IMG_9421.jpg"
@@ -2825,10 +2393,6 @@
     "dateTimeOriginal": "2022:03:21 20:06:06",
     "software": "15.3.1"
    },
-   "gps": {
-    "lat": 26.31589,
-    "lon": 127.75437
-   },
    "sourceFiles": [
     "fetched/IMG_9457.jpg"
    ],
@@ -2850,10 +2414,6 @@
     "focalLength35mm": 26.0,
     "dateTimeOriginal": "2022:03:22 10:23:05",
     "software": "15.3.1"
-   },
-   "gps": {
-    "lat": 26.69431,
-    "lon": 127.87783
    },
    "sourceFiles": [
     "fetched/IMG_9507.jpg"
@@ -2877,10 +2437,6 @@
     "dateTimeOriginal": "2024:11:08 13:20:48",
     "software": "18.0.1"
    },
-   "gps": {
-    "lat": 49.28196,
-    "lon": -123.11299
-   },
    "sourceFiles": [
     "fetched/IMG_9588.jpg"
    ],
@@ -2902,10 +2458,6 @@
     "focalLength35mm": 24.0,
     "dateTimeOriginal": "2024:12:04 13:15:44",
     "software": "18.1.1"
-   },
-   "gps": {
-    "lat": 47.60868,
-    "lon": -122.34036
    },
    "sourceFiles": [
     "fetched/IMG_9951.jpg"
@@ -2929,10 +2481,6 @@
     "dateTimeOriginal": "2024:12:04 14:28:59",
     "software": "18.1.1"
    },
-   "gps": {
-    "lat": 47.60829,
-    "lon": -122.34039
-   },
    "sourceFiles": [
     "fetched/IMG_9974.jpg"
    ],
@@ -2953,10 +2501,6 @@
     "focalLength35mm": 13.0,
     "dateTimeOriginal": "2026:09:16 14:41:34"
    },
-   "gps": {
-    "lat": 49.28106,
-    "lon": -123.10844
-   },
    "sourceFiles": [
     "fetched/photo-15827_singular_display_fullPicture.jpg"
    ],
@@ -2976,10 +2520,6 @@
     "focalLengthMm": 2.24,
     "focalLength35mm": 13.0,
     "dateTimeOriginal": "2025:05:01 17:21:06"
-   },
-   "gps": {
-    "lat": 49.29641,
-    "lon": -123.1448
    },
    "sourceFiles": [
     "fetched/photo-643_singular_display_fullPicture.jpg"
