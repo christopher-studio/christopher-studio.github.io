@@ -1,0 +1,16 @@
+/* COCKTAILS room elements addon — styles for the three added detail sections.
+   Scoped under .ck-el so the room's existing design is untouched. */
+.ck-el { margin: 18px 0; padding: 14px 16px; border: 1px solid rgba(128,128,128,.35); border-radius: 12px; }
+.ck-el-title { margin: 0 0 10px; font-size: 15px; letter-spacing: .04em; }
+.ck-el-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ck-el-table th, .ck-el-table td { padding: 5px 6px; border-top: 1px dashed rgba(128,128,128,.3); text-align: left; }
+.ck-el-table thead th { border-top: 0; opacity: .75; font-weight: 600; }
+.ck-el-approx { opacity: .7; font-size: 11px; }
+.ck-el-bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 13px; }
+.ck-el-bar-label { flex: 0 0 9em; }
+.ck-el-bar { flex: 1 1 auto; height: 10px; border-radius: 999px; background: rgba(128,128,128,.25); overflow: hidden; }
+.ck-el-bar-fill { display: block; height: 100%; border-radius: 999px; background: currentColor; opacity: .75; }
+.ck-el-bar-val { flex: 0 0 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.ck-el-note { margin: 6px 0; font-size: 13px; opacity: .85; }
+.ck-el-src { margin: 6px 0; font-size: 12px; opacity: .7; }
+.ck-el-origin-main { font-size: 14px; }
