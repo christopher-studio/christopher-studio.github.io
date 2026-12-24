@@ -1106,16 +1106,83 @@ function buildScene() {
   scene.add(new THREE.HemisphereLight(0xfff3e0, 0x33291d, 1.05));
   scene.add(new THREE.AmbientLight(0xffe9c4, 0.35));
 
+  /* --- 3D quality standard (2026-12-24): code-generated textures,
+     per-material roughness/metalness, generated bump and a generated
+     cube environment map, so metal reads by reflection, not colour.
+     No new image files (offline size unchanged). Textures are drawn
+     near-neutral so the settled palette / theme colours do not move. */
+  function qNoise(ctx, W, H, n, alpha, dark) {
+    var seed = 1234567;
+    function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    for (var i = 0; i < n; i++) {
+      var v = Math.floor(rnd() * 70);
+      ctx.fillStyle = dark && rnd() > 0.5 ? "rgba(0,0,0," + (alpha * rnd()) + ")" : "rgba(255,255,255," + (alpha * rnd()) + ")";
+      ctx.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 3, 1 + rnd() * 3);
+    }
+  }
+  function qTex(size, draw, rx, ry) {
+    var cv = document.createElement("canvas"); cv.width = cv.height = size;
+    draw(cv.getContext("2d"), size, size);
+    var t = new THREE.CanvasTexture(cv);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+    t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    return t;
+  }
+  function qBump(size, draw, rx, ry) {
+    var cv = document.createElement("canvas"); cv.width = cv.height = size;
+    draw(cv.getContext("2d"), size, size);
+    var t = new THREE.CanvasTexture(cv);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+    return t;
+  }
+  var wallTex = qTex(256, function (c, W, H) { c.fillStyle = "#d8d2c8"; c.fillRect(0, 0, W, H); qNoise(c, W, H, 2600, 0.16, true); }, 3, 1);
+  var wallBmp = qBump(256, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); qNoise(c, W, H, 3200, 0.5, true); }, 3, 1);
+  var floorTex = qTex(256, function (c, W, H) {
+    c.fillStyle = "#cbb9a0"; c.fillRect(0, 0, W, H);
+    for (var y = 0; y < H; y += 64) { c.fillStyle = "rgba(60,40,20,0.55)"; c.fillRect(0, y, W, 3); for (var x = 0; x < W; x += 2) { c.fillStyle = "rgba(90,60,30," + (0.05 + Math.random() * 0.10) + ")"; c.fillRect(x, y + 3, 1, 61); } }
+    qNoise(c, W, H, 1500, 0.12, true);
+  }, 5, 5);
+  var floorBmp = qBump(256, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); for (var y = 0; y < H; y += 64) { c.fillStyle = "#2a2a2a"; c.fillRect(0, y, W, 3); } qNoise(c, W, H, 1800, 0.4, true); }, 5, 5);
+  var stoneTex = qTex(256, function (c, W, H) { c.fillStyle = "#d5d0c8"; c.fillRect(0, 0, W, H); qNoise(c, W, H, 3800, 0.20, true); }, 2, 2);
+  var stoneBmp = qBump(256, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); qNoise(c, W, H, 4200, 0.55, true); }, 2, 2);
+  var woodTex = qTex(256, function (c, W, H) {
+    c.fillStyle = "#d9c3a5"; c.fillRect(0, 0, W, H);
+    for (var x = 0; x < W; x += 2) { c.fillStyle = "rgba(110,70,35," + (0.06 + Math.random() * 0.12) + ")"; c.fillRect(x, 0, 1, H); }
+    qNoise(c, W, H, 700, 0.10, true);
+  }, 2, 1);
+  var woodBmp = qBump(256, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); for (var x = 0; x < W; x += 3) { c.fillStyle = "rgba(40,40,40,0.35)"; c.fillRect(x, 0, 1, H); } }, 2, 1);
+  var weaveBmp = qBump(128, function (c, W, H) { c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); for (var i = 0; i < W; i += 6) { c.fillStyle = "#a8a8a8"; c.fillRect(i, 0, 3, H); c.fillRect(0, i, W, 3); } }, 4, 1);
+  /* generated environment: warm ceiling glow, dark floor, bright
+     window strips on the sides — metals reflect this, not flat colour */
+  (function () {
+    function face(top, mid, bot, windows) {
+      var cv = document.createElement("canvas"); cv.width = cv.height = 128;
+      var c = cv.getContext("2d");
+      var gr = c.createLinearGradient(0, 0, 0, 128);
+      gr.addColorStop(0, top); gr.addColorStop(0.55, mid); gr.addColorStop(1, bot);
+      c.fillStyle = gr; c.fillRect(0, 0, 128, 128);
+      if (windows) { c.fillStyle = "rgba(255,240,210,0.95)"; c.fillRect(18, 26, 26, 52); c.fillRect(84, 26, 26, 52); }
+      return cv;
+    }
+    var faces = [
+      face("#6b5b40", "#3a3126", "#171310", true), face("#6b5b40", "#3a3126", "#171310", true),
+      face("#fff0d0", "#e8d5a8", "#8a744c", false), face("#241c14", "#171310", "#0c0a08", false),
+      face("#6b5b40", "#3a3126", "#171310", true), face("#6b5b40", "#3a3126", "#171310", true)
+    ];
+    var envTex = new THREE.CubeTexture(faces);
+    envTex.encoding = THREE.sRGBEncoding; envTex.needsUpdate = true;
+    scene.environment = envTex;
+  })();
   var boxGeo = new THREE.BoxGeometry(1, 1, 1);
   if (THREE.GLTFLoader && !gltfLoader) gltfLoader = new THREE.GLTFLoader();
   var planeGeo = new THREE.PlaneGeometry(1, 1);
-  var matWall = new THREE.MeshLambertMaterial({ color: 0x2e2822 });
-  var matWains = new THREE.MeshLambertMaterial({ color: 0x3a2f22 });
-  var matFloor = new THREE.MeshLambertMaterial({ color: 0x2a2119 });
-  var matRunner = new THREE.MeshLambertMaterial({ color: 0x472723 });
-  var matCeil = new THREE.MeshLambertMaterial({ color: 0x171310 });
-  var matGilt = new THREE.MeshLambertMaterial({ color: 0x8a6d2f });
-  var matPed = new THREE.MeshLambertMaterial({ color: 0x3a332a });
+  var matWall = new THREE.MeshStandardMaterial({ color: 0x37302a, map: wallTex, bumpMap: wallBmp, bumpScale: 0.25, roughness: 0.94, metalness: 0.0 });
+  var matWains = new THREE.MeshStandardMaterial({ color: 0x453723, map: woodTex, bumpMap: woodBmp, bumpScale: 0.15, roughness: 0.72, metalness: 0.0 });
+  var matFloor = new THREE.MeshStandardMaterial({ color: 0x33291f, map: floorTex, bumpMap: floorBmp, bumpScale: 0.2, roughness: 0.62, metalness: 0.0, envMapIntensity: 0.35 });
+  var matRunner = new THREE.MeshStandardMaterial({ color: 0x472723, bumpMap: weaveBmp, bumpScale: 0.2, roughness: 1.0, metalness: 0.0 });
+  var matCeil = new THREE.MeshStandardMaterial({ color: 0x171310, roughness: 0.96, metalness: 0.0 });
+  var matGilt = new THREE.MeshStandardMaterial({ color: 0xa8863c, roughness: 0.32, metalness: 1.0, envMapIntensity: 1.25 });
+  var matPed = new THREE.MeshStandardMaterial({ color: 0x453f35, map: stoneTex, bumpMap: stoneBmp, bumpScale: 0.25, roughness: 0.86, metalness: 0.0 });
   sharedBoxGeo = boxGeo; sharedMatPed = matPed;
   function box(w, h, d, mat, x, y, z) {
     var m = new THREE.Mesh(boxGeo, mat);
@@ -1350,23 +1417,23 @@ function buildScene() {
      3D objects a real museum has (owner, 2026-12-23), never
      flat stand-ins. Geometry and materials are shared; the
      groups are distance-culled with the works. ---- */
-  var matWood = new THREE.MeshLambertMaterial({ color: 0x6e4a2c });
-  var matSteel = new THREE.MeshLambertMaterial({ color: 0x9aa0a6 });
-  var matStone = new THREE.MeshLambertMaterial({ color: 0x8f867a });
-  var matCase = new THREE.MeshLambertMaterial({ color: 0x2c2620 });
-  var matLeaf = new THREE.MeshLambertMaterial({ color: 0x44583a });
-  var matSoil = new THREE.MeshLambertMaterial({ color: 0x241a12 });
-  var matRope = new THREE.MeshLambertMaterial({ color: 0x7a1f24 });
-  var matBronze = new THREE.MeshLambertMaterial({ color: 0x7d6432 });
-  var matGlass = new THREE.MeshLambertMaterial({ color: 0xcfe4e6, transparent: true, opacity: 0.20 });
-  var cylGeo = new THREE.CylinderGeometry(1, 1, 1, 20);
-  var sphGeo = new THREE.SphereGeometry(1, 14, 10);
-  var icoGeo = new THREE.IcosahedronGeometry(1, 1);
+  var matWood = new THREE.MeshStandardMaterial({ color: 0x6e4a2c, map: woodTex, bumpMap: woodBmp, bumpScale: 0.15, roughness: 0.62, metalness: 0.0 });
+  var matSteel = new THREE.MeshStandardMaterial({ color: 0xb9bfc6, roughness: 0.26, metalness: 1.0, envMapIntensity: 1.35 });
+  var matStone = new THREE.MeshStandardMaterial({ color: 0x8f867a, map: stoneTex, bumpMap: stoneBmp, bumpScale: 0.25, roughness: 0.9, metalness: 0.0 });
+  var matCase = new THREE.MeshStandardMaterial({ color: 0x2c2620, roughness: 0.46, metalness: 0.25, envMapIntensity: 0.6 });
+  var matLeaf = new THREE.MeshStandardMaterial({ color: 0x44583a, bumpMap: weaveBmp, bumpScale: 0.12, roughness: 0.92, metalness: 0.0 });
+  var matSoil = new THREE.MeshStandardMaterial({ color: 0x241a12, bumpMap: stoneBmp, bumpScale: 0.3, roughness: 1.0, metalness: 0.0 });
+  var matRope = new THREE.MeshStandardMaterial({ color: 0x7a1f24, bumpMap: weaveBmp, bumpScale: 0.15, roughness: 0.96, metalness: 0.0 });
+  var matBronze = new THREE.MeshStandardMaterial({ color: 0x8f713a, roughness: 0.38, metalness: 1.0, envMapIntensity: 1.15 });
+  var matGlass = new THREE.MeshStandardMaterial({ color: 0xcfe4e6, transparent: true, opacity: 0.20, roughness: 0.06, metalness: 0.0, envMapIntensity: 1.6 });
+  var cylGeo = new THREE.CylinderGeometry(1, 1, 1, 40);
+  var sphGeo = new THREE.SphereGeometry(1, 32, 24);
+  var icoGeo = new THREE.IcosahedronGeometry(1, 2);
   var vasePts = [];
   [[0.001, 0], [0.16, 0], [0.20, 0.06], [0.09, 0.18], [0.07, 0.30], [0.11, 0.42], [0.13, 0.48]].forEach(function (pt) {
     vasePts.push(new THREE.Vector2(pt[0], pt[1]));
   });
-  var vaseGeo = new THREE.LatheGeometry(vasePts, 22);
+  var vaseGeo = new THREE.LatheGeometry(vasePts, 48);
   function fbox(g, w, h, d, mat, x, y, z) {
     var m = new THREE.Mesh(boxGeo, mat);
     m.scale.set(w, h, d); m.position.set(x, y, z);
@@ -1387,7 +1454,7 @@ function buildScene() {
     });
     var curve = new THREE.QuadraticBezierCurve3(
       new THREE.Vector3(-0.95, 0.9, 0), new THREE.Vector3(0, 0.52, 0), new THREE.Vector3(0.95, 0.9, 0));
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.032, 6), matRope));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.032, 12), matRope));
   }
   furniture.forEach(function (f) {
     var g = new THREE.Group();
@@ -1421,7 +1488,7 @@ function buildScene() {
       });
     } else if (f.kind === "bin") {
       fcyl(g, 0.26, 0.62, matSteel, 0, 0.31, 0);
-      var rim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.028, 8, 22), matCase);
+      var rim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.028, 16, 48), matCase);
       rim.rotation.x = Math.PI / 2; rim.position.y = 0.62;
       g.add(rim);
     } else if (f.kind === "desk") {
@@ -1530,7 +1597,8 @@ function loadModel(p) {
       ms.forEach(function (m) {
         if (!m) return;
         if ("metalness" in m) m.metalness = 0.0;
-        if ("roughness" in m) m.roughness = 0.92;
+        if ("roughness" in m) m.roughness = 0.82;
+        if ("envMapIntensity" in m) m.envMapIntensity = 0.55;
         if (m.color && (m.color.r + m.color.g + m.color.b) < 0.12) m.color.set(0xb3aa9c);
         else if (m.color && (m.color.r + m.color.g + m.color.b) > 2.7) m.color.set(0xcfc8ba);
         m.needsUpdate = true;
