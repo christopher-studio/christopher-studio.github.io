@@ -83,7 +83,7 @@ function build(){
   earthMesh=new THREE.Mesh(new THREE.SphereGeometry(3.4,32,32),new THREE.MeshBasicMaterial({color:0x3d7bd9})); earthMesh.position.set(34,10,18); group.add(earthMesh);
   bindInput();
 }
-function focusOn(room){ focusRoom=room; targetDist=Math.max(16,(roomObjs[room]?roomObjs[room].R*2.4:40));
+function focusOn(room){ focusRoom=room; targetDist=105+(roomObjs[room]?roomObjs[room].R*2.4:40);
   targetQuat=new THREE.Quaternion().setFromUnitVectors(centers[room].clone().normalize(),new THREE.Vector3(0,0,1));
   Object.entries(roomObjs).forEach(([id,o])=>o.lines.visible=(id===room)); }
 function goHome(){ focusRoom=null; targetQuat=new THREE.Quaternion(); targetDist=260; Object.values(roomObjs).forEach(o=>o.lines.visible=false); hideCard(); }
