@@ -163,7 +163,9 @@ var ROOMS = {
   art:    { color:'#c9a227', name:{ja:'美術',en:'Art',ko:'미술',es:'Arte',fr:'Art',zh:'美术',zht:'美術',pt:'Arte',de:'Kunst',it:'Arte'} },
   papers: { color:'#7fd4c1', name:{ja:'論文',en:'Papers',ko:'논문',es:'Artículos',fr:'Articles',zh:'论文',zht:'論文',pt:'Artigos',de:'Aufsätze',it:'Articoli'} },
   comics: { color:'#f2762e', name:{ja:'漫画',en:'Comics',ko:'만화',es:'Cómics',fr:'Bande dessinée',zh:'漫画',zht:'漫畫',pt:'Quadrinhos',de:'Comics',it:'Fumetti'} },
-  sound:  { color:'#4bc3e8', name:{ja:'音楽',en:'Music',ko:'음악',es:'Música',fr:'Musique',zh:'音乐',zht:'音樂',pt:'Música',de:'Musik',it:'Musica'} }
+  sound:  { color:'#4bc3e8', name:{ja:'音楽',en:'Music',ko:'음악',es:'Música',fr:'Musique',zh:'音乐',zht:'音樂',pt:'Música',de:'Musik',it:'Musica'} },
+  brain:  { color:'#b48be8', name:{ja:'知識',en:'Knowledge',ko:'지식',es:'Conocimiento',fr:'Savoirs',zh:'知识',zht:'知識',pt:'Conhecimento',de:'Wissen',it:'Conoscenza'} },
+  earth:  { color:'#8a9a5b', name:{ja:'地球と生命',en:'Earth & Life',ko:'지구와 생명',es:'La Tierra y la vida',fr:'La Terre et la vie',zh:'地球与生命',zht:'地球與生命',pt:'Terra e Vida',de:'Erde & Leben',it:'Terra e vita'} }
 };
 var ERAS = [
   { id:'universe', ageLo:4.6e9, ageHi:1.38e10, col:'rgba(84,96,180,0.16)', name:{ja:'宇宙',en:'Universe',ko:'우주',es:'Universo',fr:'Univers',zh:'宇宙',zht:'宇宙',pt:'Universo',de:'Universum',it:'Universo'} },
@@ -194,6 +196,7 @@ var T = {
     pt:'Como ler este rio: o eixo horizontal é uma escala logarítmica de anos antes de hoje (cada passo à direita é 10 vezes mais perto do presente). Os pontos são apenas registros com ano nos dados de sua sala. O Patrimônio Mundial, o Patrimônio Imaterial e a Memória do Mundo usam o ano de inscrição; os demais, o ano de criação, publicação ou lançamento.',
     de:'So liest man diesen Fluss: Die horizontale Achse ist eine logarithmische Skala der Jahre vor heute (jeder Schritt nach rechts ist 10-mal näher an der Gegenwart). Punkte sind nur Datensätze mit einer Jahresangabe. Welterbe, Immaterielles Erbe und Weltdokumentenerbe nutzen ihr Eintragungsjahr; alle anderen das Jahr ihrer Entstehung, Veröffentlichung oder Aufführung.',
     it:'Come leggere questo fiume: l\u2019asse orizzontale è una scala logaritmica degli anni prima di oggi (ogni passo a destra è 10 volte più vicino al presente). I punti sono solo le schede con un anno nei dati della loro stanza. Il Patrimonio mondiale, immateriale e la Memoria del mondo usano l\u2019anno di iscrizione; gli altri, l\u2019anno di creazione, pubblicazione o uscita.'},
+  cardNote:{ja:'カード型の印は「地球と生命」の知識カードで、タップするとそのカードへ行けます。',en:'Card-shaped markers are knowledge cards from Earth & Life — tap one to open that card.',ko:'카드 모양 표시는 "지구와 생명"의 지식 카드로, 누르면 해당 카드로 이동합니다.',es:'Los marcadores con forma de tarjeta son fichas de conocimiento de La Tierra y la vida: tócalos para abrir la ficha.',fr:'Les repères en forme de carte sont les fiches de La Terre et la vie : touchez-les pour ouvrir la fiche.',zh:'卡片形状的标记是"地球与生命"的知识卡片，点击即可打开该卡片。',zht:'卡片形狀的標記是「地球與生命」的知識卡片，點按即可打開該卡片。',pt:'Os marcadores em forma de cartão são cartões de conhecimento de Terra e Vida — toque para abrir o cartão.',de:'Kartenförmige Markierungen sind Wissenskarten aus Erde & Leben — Antippen öffnet die Karte.',it:'I marcatori a forma di scheda sono le schede di Terra e vita: toccali per aprire la scheda.'},
   all:{ja:'全体',en:'All',ko:'전체',es:'Todo',fr:'Tout',zh:'全部',zht:'全部',pt:'Tudo',de:'Alles',it:'Tutto'},
   goCard:{ja:'カードに行く',en:'Go to the card',ko:'카드로 가기',es:'Ir a la ficha',fr:'Aller à la fiche',zh:'前往卡片',zht:'前往卡片',pt:'Ir ao cartão',de:'Zur Karte',it:'Vai alla scheda'},
   goRoom:{ja:'部屋に行く',en:'Go to the room',ko:'방으로 가기',es:'Ir a la sala',fr:'Aller à la salle',zh:'前往房间',zht:'前往房間',pt:'Ir à sala',de:'Zum Raum',it:'Vai alla stanza'},
@@ -245,7 +248,7 @@ var RECS = [];
     var r = raw[i];
     var s = (r[1] + '|' + r[2] + '|' + r[0]);
     var h = 0; for (var j = 0; j < s.length; j++){ h = ((h * 31) + s.charCodeAt(j)) >>> 0; }
-    RECS.push({ y:r[0], room:r[1], ja:r[2], en:r[3], u:r[4], k:r[5], w:wOf(r[0]), h:(h % 10000) / 10000 });
+    RECS.push({ y:r[0], room:r[1], ja:r[2], en:r[3], u:r[4], k:r[5], m:r[6] || '', w:wOf(r[0]), h:(h % 10000) / 10000 });
   }
 })();
 var counts = {};
@@ -349,7 +352,19 @@ function draw(){
     var dim = roomFilter && p.r.room !== roomFilter;
     ctx.globalAlpha = dim ? 0.07 : 0.88;
     ctx.fillStyle = ROOMS[p.r.room] ? ROOMS[p.r.room].color : '#EDE8DC';
-    ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+    if (p.r.m === 'card'){
+      // 知識カードはカード型マーカー（小さな長方形＋骨色の縁）で点と区別する
+      var cw = rad * 4.4, ch = rad * 3.2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(p.x - cw / 2, p.y - ch / 2, cw, ch, 2); else ctx.rect(p.x - cw / 2, p.y - ch / 2, cw, ch);
+      ctx.fill();
+      ctx.globalAlpha = dim ? 0.07 : 0.95;
+      ctx.strokeStyle = '#EDE8DC';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+    }
   });
   ctx.globalAlpha = 1;
   lastPts = pts;
@@ -589,7 +604,7 @@ function applyLang(){
   document.documentElement.lang = lang === 'zht' ? 'zh-Hant' : lang;
   document.getElementById('t-title').textContent = tx(T.title);
   document.getElementById('t-sub').textContent = tx(T.sub);
-  document.getElementById('t-basis').textContent = tx(T.basis);
+  document.getElementById('t-basis').textContent = tx(T.basis) + ' ' + tx(T.cardNote);
   document.getElementById('btnAll').textContent = tx(T.all);
   document.getElementById('t-foot').textContent = tx(T.foot);
   document.title = tx(T.title) + ' | Christopher Studio';
