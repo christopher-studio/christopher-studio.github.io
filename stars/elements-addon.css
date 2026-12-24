@@ -1,0 +1,7 @@
+/* STARS (COSMOS) elements addon — additive styles for the injected sections
+   (.stars-elements), per INTEGRATION.md step 3. Does not override host CSS. */
+.stars-elements{margin-top:1.2em;border-top:1px solid rgba(127,127,127,.35);padding-top:.6em}
+.stars-el-section{padding:.55em 0}
+.stars-el-title{font-size:1rem;margin:0 0 .35em}
+.stars-el-text{margin:.25em 0;line-height:1.65}
+.stars-el-source{font-size:.8rem;opacity:.75;margin:.25em 0}
