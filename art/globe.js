@@ -2,11 +2,16 @@
    A real-texture 3D earth; every pin sits at a real latitude/longitude:
    World Heritage sites at their UNESCO coordinates (heritage-data.js),
    works at Wikidata-verified places (globe-data.js: holder / depicted /
-   created / artist's birthplace). Controls follow the shared STUDIO map
-   grammar: grab-direction drag to rotate, focal pinch to zoom, tap a pin
-   for its card, tap again (or the card button) for the full detail,
-   empty-space tap closes the card, double-tap resets, no selection ring,
-   no auto-rotation. Fullscreen is a fixed inset-0 layer (not the FS API). */
+   created / artist's birthplace). Controls use the SAME trackball model
+   as the ARCADE Rubik's cube (module 08): a quaternion orbit about the
+   view's own axes, so the grabbed surface follows the finger at any
+   orientation — no poles, no pitch clamp, no direction reversal — with
+   the cube's release glide (smoothed flick velocity, ~170ms decay),
+   ratio pinch zoom, two-finger centroid orbit and two-finger twist
+   roll. Tap a pin for its card, tap again (or the card button) for the
+   full detail, empty-space tap closes the card, double-tap resets, no
+   selection ring, no auto-rotation. Fullscreen is a fixed inset-0 layer
+   (not the FS API). */
 (function () {
   "use strict";
   var LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
@@ -145,10 +150,11 @@
     wrap.appendChild(d);
   }
 
-  var renderer, scene, camera, yawG, pitchG, globeMesh;
+  var renderer, scene, camera, spinG, globeMesh;
   var dist = 2.95, DIST_MIN = 1.55, DIST_MAX = 4.4;
   var HOME = { yaw: -3.98, pitch: 0.55 };
-  var vel = { x: 0, y: 0 };
+  var homeQuat = null; // HOME as a quaternion (Euler YXZ = Ry(yaw) * Rx(pitch), the old group nesting)
+  var vel = { yaw: 0, pitch: 0 }; // rad per ms, cube-style smoothed flick velocity
   var anim = null, animMode = null, animFrom = null, animT0 = 0, animLast = 0;
   var workSprites = [];      // {sprite, kind:'work', key, type, lat, lon, place}
   var ichSprites = [];       // {sprite, kind:'ich', pin, lat, lon}
@@ -214,7 +220,7 @@
   }
 
   function buildWorkSprites() {
-    workSprites.forEach(function (r) { pitchG.remove(r.sprite); });
+    workSprites.forEach(function (r) { spinG.remove(r.sprite); });
     workSprites = [];
     Object.keys(WORKPLACES).forEach(function (key) {
       var rels = WORKPLACES[key];
@@ -223,7 +229,7 @@
         (rels[type] || []).forEach(function (p) {
           var sp = sprite(shapeTex(TYPEMETA[type].shape, TYPEMETA[type].color), 0.052);
           sp.position.copy(latLon(p.lat, p.lon, 1.014));
-          pitchG.add(sp);
+          spinG.add(sp);
           workSprites.push({ sprite: sp, kind: "work", key: key, type: type, lat: p.lat, lon: p.lon, place: p });
         });
       });
@@ -231,13 +237,13 @@
   }
   var ICHCOLOR = "#e77fb0";
   function buildIchSprites() {
-    ichSprites.forEach(function (r) { pitchG.remove(r.sprite); });
+    ichSprites.forEach(function (r) { spinG.remove(r.sprite); });
     ichSprites = [];
     if (state.mode !== "all" || !state.ich) return;
     ICHPINS.forEach(function (p) {
       var sp = sprite(shapeTex("circle", ICHCOLOR), 0.046);
       sp.position.copy(latLon(p.lat, p.lon, 1.012));
-      pitchG.add(sp);
+      spinG.add(sp);
       ichSprites.push({ sprite: sp, kind: "ich", pin: p, lat: p.lat, lon: p.lon });
     });
   }
@@ -255,7 +261,7 @@
     return 0; // individual pins
   }
   function buildHeritageLayer() {
-    heritageSprites.forEach(function (r) { pitchG.remove(r.sprite); });
+    heritageSprites.forEach(function (r) { spinG.remove(r.sprite); });
     heritageSprites = [];
     var list = heritageVisible();
     var cell = cellFor();
@@ -263,7 +269,7 @@
       list.forEach(function (h) {
         var sp = sprite(dotTex(HCAT[h.cat]), 0.03);
         sp.position.copy(latLon(h.lat, h.lon, 1.009));
-        pitchG.add(sp);
+        spinG.add(sp);
         heritageSprites.push({ sprite: sp, kind: "heritage", items: [h], lat: h.lat, lon: h.lon });
       });
     } else {
@@ -285,7 +291,7 @@
           sp = sprite(badgeTex(items.length), 0.085);
         }
         sp.position.copy(latLon(la, lo, 1.009));
-        pitchG.add(sp);
+        spinG.add(sp);
         heritageSprites.push({ sprite: sp, kind: items.length === 1 ? "heritage" : "cluster", items: items, lat: la, lon: lo });
       });
     }
@@ -308,7 +314,7 @@
   }
   function applyFilters() {
     if (!booted) return;
-    workSprites.forEach(function (r) { pitchG.remove(r.sprite); });
+    workSprites.forEach(function (r) { spinG.remove(r.sprite); });
     workSprites = [];
     if (state.mode !== "heritage") buildWorkSprites();
     buildIchSprites();
@@ -403,36 +409,77 @@
     setTimeout(resize, 60);
   });
 
+  /* ---------- trackball orbit (the ARCADE Rubik's cube model, module 08) ----------
+     The cube orbits its CAMERA about the camera's own current up/right
+     axes with dYaw=-dx*k, dPitch=-dy*k. With this globe's fixed camera,
+     the identical feel is the inverse rotation applied to the globe
+     itself, premultiplied in world (screen) axes: yaw about +Y by
+     +dx*gain, pitch about +X by +dy*gain. The axes are the screen's, so
+     the grabbed surface follows the finger at ANY orientation — no
+     poles, no clamp, no reversal — and the orientation is a single
+     quaternion, so drags compose freely over the top and underneath.
+     The gain is the cube's 0.008 rad/px expressed for this geometry:
+     0.008 is exactly the cube's 1:1 surface-tracking gain (fov 34,
+     camDist ~9.55, front face ~8.05 from the camera), so here the gain
+     is (dist-1)/fPx with fPx from this view's fov 42 and canvas height,
+     which keeps the surface point under the finger 1:1 at any zoom. */
+  var AXIS_X = null, AXIS_Y = null, AXIS_Z = null; // set in boot (THREE is lazy)
+  function orbitQuat(dYaw, dPitch) {
+    // object-space equivalent of the cube's camera delta, order included:
+    // Qcam = Qy(-dYaw) * Qx(-dPitch)  =>  Qobj = Qcam^-1 = Qx(dPitch) * Qy(dYaw)
+    var qx = new THREE.Quaternion().setFromAxisAngle(AXIS_X, dPitch);
+    var qy = new THREE.Quaternion().setFromAxisAngle(AXIS_Y, dYaw);
+    return qx.multiply(qy);
+  }
+  function applyOrbit(dYaw, dPitch) {
+    if (!spinG || (!dYaw && !dPitch)) return;
+    spinG.quaternion.premultiply(orbitQuat(dYaw, dPitch)).normalize();
+  }
+  function applyRoll(dAng) {
+    if (!spinG || !dAng) return;
+    // inverse of the cube's camera roll (axisAngle(fwd,-dAng), fwd=-Z):
+    // rotate the globe about +Z by -dAng so the surface rolls WITH the fingers.
+    var q = new THREE.Quaternion().setFromAxisAngle(AXIS_Z, -dAng);
+    spinG.quaternion.premultiply(q).normalize();
+  }
+  function dragGain() {
+    var r = canvas.getBoundingClientRect();
+    var h = r.height || 340;
+    var fPx = (h / 2) / Math.tan(21 * Math.PI / 180); // fov 42
+    var g = (dist - 1) / fPx;
+    return Math.max(0.0006, Math.min(0.012, g));
+  }
+
   /* ---------- render loop (on demand, like the ART era map) ---------- */
   function draw() { if (renderer) renderer.render(scene, camera); }
-  function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; animMode = null; }
+  function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; animMode = null; vel.yaw = 0; vel.pitch = 0; }
   function startAnim(mode) { if (anim) return; animMode = mode; animLast = 0; anim = requestAnimationFrame(animStep); }
   function animStep(ts) {
     anim = null;
-    var dt = animLast ? Math.min(0.05, (ts - animLast) / 1000) : 0.016;
+    var dtMs = animLast ? Math.min(50, Math.max(1, ts - animLast)) : 16;
     animLast = ts;
     if (animMode === "inertia") {
-      var dk = Math.exp(-3.2 * dt);
-      vel.x *= dk; vel.y *= dk;
-      yawG.rotation.y += vel.x * dt * 60;
-      pitchG.rotation.x = Math.max(-1.15, Math.min(1.15, pitchG.rotation.x + vel.y * dt * 60));
+      // cube glide: captured flick velocity, ~170ms exponential decay
+      var dYaw = vel.yaw * dtMs, dPitch = vel.pitch * dtMs;
+      if (Math.abs(dYaw) < 0.00004 && Math.abs(dPitch) < 0.00004) { vel.yaw = 0; vel.pitch = 0; animMode = null; return; }
+      applyOrbit(dYaw, dPitch);
+      var dk = Math.exp(-dtMs / 170);
+      vel.yaw *= dk; vel.pitch *= dk;
       draw();
-      if (Math.hypot(vel.x, vel.y) > 0.00004) { anim = requestAnimationFrame(animStep); return; }
-      animMode = null; return;
+      if (Math.abs(vel.yaw) > 0.000015 || Math.abs(vel.pitch) > 0.000015) { anim = requestAnimationFrame(animStep); return; }
+      vel.yaw = 0; vel.pitch = 0; animMode = null; return;
     }
     if (animMode === "reset" && animFrom) {
       var p = Math.min(1, (ts - animT0) / 600), e = p * p * (3 - 2 * p);
-      yawG.rotation.y = animFrom.yaw + (animFrom.tYaw - animFrom.yaw) * e;
-      pitchG.rotation.x = animFrom.pitch + (HOME.pitch - animFrom.pitch) * e;
+      spinG.quaternion.copy(animFrom.q0).slerp(homeQuat, e);
       draw();
       if (p < 1) { anim = requestAnimationFrame(animStep); return; }
       animMode = null; animFrom = null; return;
     }
   }
   function startReset() {
-    var twoPi = Math.PI * 2;
-    var tYaw = HOME.yaw + Math.round((yawG.rotation.y - HOME.yaw) / twoPi) * twoPi;
-    animFrom = { yaw: yawG.rotation.y, tYaw: tYaw, pitch: pitchG.rotation.x };
+    if (!spinG || !homeQuat) return;
+    animFrom = { q0: spinG.quaternion.clone() };
     animT0 = performance.now();
     startAnim("reset");
   }
@@ -459,9 +506,11 @@
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
       camera.position.set(0, 0, dist);
-      yawG = new THREE.Group(); pitchG = new THREE.Group();
-      yawG.add(pitchG); scene.add(yawG);
-      yawG.rotation.y = HOME.yaw; pitchG.rotation.x = HOME.pitch;
+      AXIS_X = new THREE.Vector3(1, 0, 0); AXIS_Y = new THREE.Vector3(0, 1, 0); AXIS_Z = new THREE.Vector3(0, 0, 1);
+      homeQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(HOME.pitch, HOME.yaw, 0, "YXZ"));
+      spinG = new THREE.Group();
+      spinG.quaternion.copy(homeQuat);
+      scene.add(spinG);
 
       var tex = new THREE.TextureLoader().load("img/earth-blue-marble.jpg", function () { draw(); });
       tex.encoding = THREE.sRGBEncoding;
@@ -469,7 +518,7 @@
         new THREE.SphereGeometry(1, 64, 48),
         new THREE.MeshLambertMaterial({ map: tex })
       );
-      pitchG.add(globeMesh);
+      spinG.add(globeMesh);
       scene.add(new THREE.AmbientLight(0xffffff, 0.95));
       var dl = new THREE.DirectionalLight(0xffffff, 0.55);
       dl.position.set(-2.5, 1.2, 3.5);
@@ -502,8 +551,8 @@
     });
   }
 
-  /* ---------- interaction (shared map grammar) ---------- */
-  var ptrs = {}, dragging = false, moved = 0, lx = 0, ly = 0, pinchD = 0, lastTap = null, zoomTimer = null;
+  /* ---------- interaction (Rubik's cube trackball model) ---------- */
+  var ptrs = {}, dragging = false, moved = 0, lx = 0, ly = 0, lastT = 0, pinchD = 0, pinchC = null, pinchAng = null, twistAccum = 0, lastTap = null, zoomTimer = null;
   canvas.addEventListener("pointerdown", function (e) {
     boot();
     stopAnim();
@@ -512,8 +561,12 @@
       dragging = false; moved = 999;
       var a = ptrs[Object.keys(ptrs)[0]], b = ptrs[Object.keys(ptrs)[1]];
       pinchD = Math.hypot(a.x - b.x, a.y - b.y);
+      pinchC = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      // anchor the twist angle so the second finger's landing rolls nothing
+      pinchAng = Math.atan2(b.y - a.y, b.x - a.x);
+      twistAccum = 0;
     } else {
-      dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; vel = { x: 0, y: 0 };
+      dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; lastT = e.timeStamp || performance.now(); vel.yaw = 0; vel.pitch = 0;
     }
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   });
@@ -524,21 +577,46 @@
     if (ids.length === 2) {
       var a = ptrs[ids[0]], b = ptrs[ids[1]];
       var d = Math.hypot(a.x - b.x, a.y - b.y);
+      var dDist = pinchD > 0 ? d - pinchD : 0;
       if (pinchD > 0 && d > 0) {
         dist = Math.max(DIST_MIN, Math.min(DIST_MAX, dist * (pinchD / d)));
         camera.position.z = dist;
         scheduleClusterRebuild();
       }
       pinchD = d;
+      var g2 = dragGain();
+      // two-finger drag: centroid translation orbits with the same trackball mapping
+      var cNow = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      if (pinchC) applyOrbit((cNow.x - pinchC.x) * g2, (cNow.y - pinchC.y) * g2);
+      pinchC = cNow;
+      // two-finger twist: roll about the view axis, with the cube's dead
+      // zone (~2.6deg) and pinch-jitter guard (a pure pinch never rolls)
+      var angNow = Math.atan2(b.y - a.y, b.x - a.x);
+      if (pinchAng === null) { pinchAng = angNow; }
+      else {
+        var dAng = angNow - pinchAng;
+        if (dAng > Math.PI) dAng -= Math.PI * 2; else if (dAng < -Math.PI) dAng += Math.PI * 2;
+        pinchAng = angNow;
+        if (!(Math.abs(dDist) > 2.5 && Math.abs(dAng) < 0.02)) twistAccum += dAng;
+        if (Math.abs(twistAccum) >= 0.045) { applyRoll(twistAccum); twistAccum = 0; }
+      }
       draw();
       return;
     }
     if (!dragging) return;
     var dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
     moved += Math.abs(dx) + Math.abs(dy);
-    yawG.rotation.y += dx * 0.0052;
-    pitchG.rotation.x = Math.max(-1.15, Math.min(1.15, pitchG.rotation.x + dy * 0.0052));
-    vel = { x: dx * 0.0052, y: dy * 0.0052 };
+    var now = e.timeStamp || performance.now();
+    var dtEv = Math.max(1, now - lastT); lastT = now;
+    var g = dragGain();
+    var dYaw = dx * g, dPitch = dy * g;
+    applyOrbit(dYaw, dPitch);
+    // cube-style smoothed flick velocity (rad/ms, capped against jitter spikes)
+    var CAP = 0.007;
+    var instYaw = Math.max(-CAP, Math.min(CAP, dYaw / dtEv));
+    var instPitch = Math.max(-CAP, Math.min(CAP, dPitch / dtEv));
+    vel.yaw = vel.yaw * 0.55 + instYaw * 0.45;
+    vel.pitch = vel.pitch * 0.55 + instPitch * 0.45;
     draw();
   });
   function scheduleClusterRebuild() {
@@ -569,7 +647,7 @@
   function onUp(e) {
     var wasDragging = dragging && ptrs[e.pointerId] && Object.keys(ptrs).length === 1;
     delete ptrs[e.pointerId];
-    if (Object.keys(ptrs).length < 2) pinchD = 0;
+    if (Object.keys(ptrs).length < 2) { pinchD = 0; pinchC = null; pinchAng = null; twistAccum = 0; }
     if (!wasDragging) return;
     dragging = false;
     if (moved < 8) {
@@ -597,7 +675,7 @@
         return;
       }
       if (rec.kind === "work") showWorkCard(rec); else if (rec.kind === "ich") showIchCard(rec); else showHeritageCard(rec);
-    } else if (Math.hypot(vel.x, vel.y) > 0.0006) {
+    } else if (Math.abs(vel.yaw) > 0.00002 || Math.abs(vel.pitch) > 0.00002) {
       startAnim("inertia");
     }
   }
