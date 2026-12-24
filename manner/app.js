@@ -189,5 +189,5 @@ function applyStatic(lang) {
     el.setAttribute("placeholder", entry[lang] || entry.en || entry.ja || el.__slPh);
   });
 }
-window.__STUDIO_APPLY_LANG__ = function (lang) { LANG = lang; render(); applyStatic(lang); };
+window.__STUDIO_APPLY_LANG__ = function (lang) { LANG = lang; document.title = t("title"); render(); applyStatic(lang); };
 render();

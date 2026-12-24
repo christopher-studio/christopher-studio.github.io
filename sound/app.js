@@ -489,7 +489,7 @@ function applyStatic(lang) {
     el.setAttribute("placeholder", entry[lang] || el.__slPh);
   });
 }
-window.__STUDIO_APPLY_LANG__ = function (lang) { LANG = lang; __loadLang(lang, function () { render(); applyStatic(lang); }); };
+window.__STUDIO_APPLY_LANG__ = function (lang) { LANG = lang; document.title = t("title"); __loadLang(lang, function () { render(); applyStatic(lang); }); };
 /* Language-overlay data loading (2026-12-22 lighten): data-core.js /
    songs-core.js carry Japanese + language-neutral fields only. The other
    9 languages live in data-<lang>.js / songs-<lang>.js overlays, fetched

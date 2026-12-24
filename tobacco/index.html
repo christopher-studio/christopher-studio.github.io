@@ -1731,7 +1731,7 @@ document.addEventListener("click",function(e){
   }
 });
 
-window.__STUDIO_APPLY_LANG__=function(){renderAll();};
+window.__STUDIO_APPLY_LANG__=function(lang){var tt=window.__STUDIO_DICT__&&window.__STUDIO_DICT__.title;if(tt)document.title=tt[lang]||tt.en||tt.ja;renderAll();};
 renderAll();
 })();
 </script>
