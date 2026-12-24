@@ -1,0 +1,117 @@
+/* papers-enrich.css — PAPERS enrichment add-on (genealogy / citation map /
+   Nobel / reproducibility / authors). Separate file; loaded after the
+   room's own styles. Uses the room's CSS variables. */
+
+.enr-nav {
+  display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px;
+}
+.enr-nav button {
+  border: 1.6px solid var(--edge, #22304A); background: var(--paper, #FFFDF6);
+  color: var(--ink, #22304A); border-radius: 999px; padding: 8px 14px;
+  font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+  min-height: 40px;
+}
+.enr-nav button:active { transform: scale(.96); }
+
+.enr-sec { margin-top: 8px; }
+.enr-sec .sec-h {
+  font-family: Georgia, 'Hiragino Mincho ProN', serif; font-size: 18px;
+  margin: 30px 0 12px; display: flex; align-items: center; gap: 10px;
+}
+.enr-sec .sec-h::after { content: ""; flex: 1; height: 1.6px; background: rgba(34,48,74,.3); }
+.enr-note { font-size: 14.5px; line-height: 1.85; margin: 0 0 10px; }
+.enr-small { font-size: 12.5px; color: var(--dim, #5A6B84); line-height: 1.7; }
+.enr-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.enr-link {
+  border: 1.4px solid var(--blue, #2E5FA3); color: var(--blue, #2E5FA3);
+  background: #fff; border-radius: 10px; padding: 7px 11px; font-size: 13px;
+  font-weight: 700; font-family: inherit; cursor: pointer; text-align: left;
+  line-height: 1.45; max-width: 100%;
+}
+.enr-link small { display: block; font-weight: 600; color: var(--dim, #5A6B84); font-size: 11.5px; }
+.enr-link:active { transform: scale(.97); }
+.enr-subh { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--blue, #2E5FA3); margin: 14px 0 4px; }
+.enr-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 4px; }
+.enr-stat {
+  border: 1.4px solid rgba(34,48,74,.35); border-radius: 12px; padding: 8px 12px;
+  background: var(--cream, #FDFBF2); min-width: 104px;
+}
+.enr-stat b { display: block; font-size: 19px; font-family: Georgia, serif; }
+.enr-stat span { font-size: 11.5px; color: var(--dim, #5A6B84); font-weight: 700; letter-spacing: .06em; }
+
+.enr-nobel {
+  border: 2px solid var(--red, #D8543E); border-radius: 14px; padding: 14px 16px;
+  background: #FFF8F2; margin-top: 26px;
+}
+.enr-nobel .sec-h { margin-top: 0; }
+.enr-nobel .prize { font-family: Georgia, serif; font-size: 17px; font-weight: 700; margin: 0 0 6px; }
+.enr-nobel .motiv { font-size: 13.5px; line-height: 1.8; color: #444; font-style: italic; margin: 8px 0; }
+.enr-badge-new {
+  border: 1.6px solid var(--red, #D8543E); color: #fff; background: var(--red, #D8543E);
+  transform: rotate(-3deg); border-radius: 999px; padding: 4px 11px;
+  font-size: 12px; font-weight: 800; letter-spacing: .08em; display: inline-block;
+}
+
+.enr-repro { border: 1.4px solid rgba(34,48,74,.35); border-radius: 14px; padding: 12px 16px; margin-top: 26px; background: #fff; }
+.enr-repro .sec-h { margin-top: 0; }
+.enr-repro.bad { border-color: var(--red, #D8543E); background: #FFF3F0; }
+.enr-repro .status { font-weight: 800; font-size: 15px; margin: 0 0 6px; }
+
+/* ---------- full-screen overlay views (map / authors) ---------- */
+.enr-view {
+  position: fixed; inset: 0; z-index: 1200; background: var(--paper, #FFFDF6);
+  display: flex; flex-direction: column; overflow: hidden;
+  /* keep clear of the fixed STUDIO chrome (language pill / BGM disc reserve) */
+  padding-top: calc(58px + env(safe-area-inset-top, 0px));
+}
+.enr-view[hidden] { display: none; }
+.enr-view header {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  border-bottom: 1.6px solid rgba(34,48,74,.25); flex: 0 0 auto;
+}
+.enr-view header h2 {
+  font-family: Georgia, 'Hiragino Mincho ProN', serif; font-size: 19px; margin: 0; flex: 1;
+}
+.enr-view .xbtn, .enr-view .bkbtn {
+  border: 1.6px solid var(--edge, #22304A); background: #fff; color: var(--ink, #22304A);
+  border-radius: 999px; padding: 7px 14px; font-weight: 800; font-size: 13px;
+  font-family: inherit; cursor: pointer; min-height: 38px;
+}
+.enr-view .body { flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; position: relative; }
+.enr-view .body.noscroll { overflow: hidden; }
+
+.enr-map-tools { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 14px 0; }
+.enr-map-info {
+  padding: 10px 14px; font-size: 13.5px; line-height: 1.6; min-height: 44px;
+  border-top: 1.4px solid rgba(34,48,74,.2);
+}
+.enr-map-info b { font-size: 14.5px; }
+.enr-map-info button {
+  margin-left: 10px; border: 1.6px solid var(--blue, #2E5FA3); color: #fff;
+  background: var(--blue, #2E5FA3); border-radius: 999px; padding: 5px 13px;
+  font-weight: 800; font-size: 12.5px; font-family: inherit; cursor: pointer;
+}
+#enr-map-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#enr-map-svg:active { cursor: grabbing; }
+.enr-node { cursor: pointer; }
+.enr-node circle { stroke: #FFFDF6; stroke-width: 1.4; }
+.enr-node.sel circle { stroke: var(--red, #D8543E); stroke-width: 3; }
+.enr-edge { stroke: rgba(46,95,163,.4); fill: none; }
+.enr-edge.hl { stroke: var(--red, #D8543E); stroke-width: 2; }
+.enr-band-label { font-size: 12px; font-weight: 800; fill: var(--dim, #5A6B84); letter-spacing: .08em; }
+.enr-year-label { font-size: 11px; fill: var(--dim, #5A6B84); }
+
+.enr-author-list { padding: 6px 14px 30px; }
+.enr-author-row {
+  display: block; width: 100%; text-align: left; border: 0; border-bottom: 1.2px solid rgba(34,48,74,.14);
+  background: transparent; padding: 11px 4px; font-family: inherit; cursor: pointer; color: var(--ink, #22304A);
+}
+.enr-author-row b { font-size: 15.5px; }
+.enr-author-row small { display: block; color: var(--dim, #5A6B84); font-size: 12px; margin-top: 2px; line-height: 1.5; }
+.enr-search { padding: 12px 14px 2px; }
+.enr-search input {
+  width: 100%; border: 1.6px solid rgba(34,48,74,.4); border-radius: 12px;
+  padding: 10px 14px; font-size: 16px; font-family: inherit; background: #fff; color: var(--ink, #22304A);
+}
+.enr-author-head { padding: 16px 16px 4px; }
+.enr-author-head h3 { font-family: Georgia, 'Hiragino Mincho ProN', serif; font-size: 22px; margin: 0 0 6px; }

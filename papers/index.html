@@ -342,6 +342,7 @@ section.fields .fields-h{cursor:pointer}
 .fld-chev{display:inline-block;font-size:13px;color:var(--blue);transition:transform .2s}
 section.fields:not(.open) .fld-chev{transform:rotate(-90deg)}
 </style>
+<link rel="stylesheet" href="papers-enrich.css">
 </head>
 <body>
 <div class="wrap">
@@ -3265,5 +3266,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 </div>
 <style>.studio-foot{max-width:1180px;margin:26px auto 0;padding:26px 16px 4px;border-top:1px solid var(--edge);color:var(--ink)}.studio-foot .sf-sig{font-size:clamp(30px,6.4vw,58px);font-weight:800;letter-spacing:.16em;line-height:1.05;opacity:.92}.studio-foot .sf-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}.studio-foot .sf-links a{color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-decoration:none}.studio-foot .sf-links a:hover{color:var(--ink)}</style>
 <script>(function(){var h=document.querySelector("section.fields .fields-h");if(!h)return;var c=document.createElement("span");c.className="fld-chev";c.setAttribute("aria-hidden","true");c.textContent="\u25BE";h.appendChild(c);h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-expanded","false");var sec=h.closest("section.fields");function tg(){var o=sec.classList.toggle("open");h.setAttribute("aria-expanded",String(o));}h.addEventListener("click",tg);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg();}});})();</script>
+<script src="papers-enrich-data.js"></script>
+<script src="papers-enrich.js"></script>
 </body>
 </html>
