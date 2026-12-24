@@ -144,9 +144,9 @@
     /* walk overlay (R2, rebuilt 2026-12-22 as a first-person gallery) */
     ".px-walk{position:fixed;inset:0;z-index:1000100;background:#14100d;color:#f3efe3;display:flex;flex-direction:column}",
     ".px-walk[hidden]{display:none}",
-    ".px-wtop{position:absolute;top:0;left:0;right:0;z-index:5500;display:flex;align-items:center;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) 20px 16px;background:linear-gradient(180deg,rgba(20,16,13,.94) 52%,rgba(20,16,13,0))}",
+    ".px-wtop{position:absolute;top:0;left:0;right:0;z-index:5500;display:flex;align-items:center;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) 16px calc(20px + env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(20,16,13,.94) 52%,rgba(20,16,13,0))}",
     ".px-wstop{font-size:12px;font-weight:700;letter-spacing:.22em;white-space:nowrap}",
-    ".px-wname{font-family:Georgia,serif;font-style:italic;font-size:15px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".px-wname{min-width:0;font-family:Georgia,serif;font-style:italic;font-size:15px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".px-wcount{margin-left:auto;font-size:12px;letter-spacing:.18em;font-variant-numeric:tabular-nums;white-space:nowrap}",
     ".px-wclose{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
     ".px-wprog{display:flex;gap:5px;justify-content:center;padding:2px 18px 0}",
@@ -197,7 +197,7 @@
     ".px-wfinal p{opacity:.82;margin:0 0 26px;line-height:1.65}",
     ".px-wfocus{position:absolute;inset:0;z-index:6000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(11,8,5,.88);padding:22px 18px calc(20px + env(safe-area-inset-bottom,0px))}",
     ".px-wfocus[hidden]{display:none}",
-    ".px-wfocus .px-wclose{position:absolute;top:14px;right:14px}",
+    ".px-wfocus .px-wclose{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px))}",
     ".px-wmat{background:#FFF8EB;padding:clamp(8px,1.6vw,16px);border-radius:4px;border:1px solid rgba(20,12,6,.4);max-width:min(92vw,980px)}",
     ".px-wmat img{display:block;max-width:100%;max-height:54svh;width:auto;height:auto;margin:0 auto}",
     ".px-wfocus .px-wcap{margin-top:16px}",
@@ -585,11 +585,16 @@
     while (cur2 !== from) { doors.unshift(prev[cur2].door); cur2 = prev[cur2].from; }
     return doors;
   }
+  /* v14: wall tints are LINEAR vertex colours shown through the
+     sRGB output encoding, so the old 0.93-0.97 values rendered at
+     0.97-0.99 (blown white, no gradation). The values below land at
+     a calm museum greige (about 0.74-0.80 displayed); the night
+     gallery keeps its dark tone. Photo planes are untouched. */
   var WALL_TINT = {
-    sea: [0.930, 0.941, 0.949], sunset: [0.937, 0.914, 0.886], night: [0.137, 0.137, 0.149],
-    fullsize: [0.965, 0.961, 0.949]
+    sea: [0.560, 0.585, 0.600], sunset: [0.600, 0.550, 0.500], night: [0.137, 0.137, 0.149],
+    fullsize: [0.615, 0.605, 0.585]
   };
-  function roomTint(ch) { return WALL_TINT[ch] || [0.949, 0.937, 0.914]; }
+  function roomTint(ch) { return WALL_TINT[ch] || [0.585, 0.560, 0.510]; }
 
   /* ----- print layout: one row, centre 1.45 m, data order,
      walls filled far -> west -> east -> hall-side segments ----- */
@@ -648,7 +653,7 @@
        own frame and the next one. Rooms that cannot fit shrink in
        fine 0.97 steps (the full-size gallery included) instead of
        ever letting frames meet. */
-    var GAP = 0.46;
+    var GAP = 0.52, END = 0.36;   /* v14: GAP widened and both segment ends budgeted (END). END must cover the frame's 0.15 m overhang past the photo edge plus the 0.15 m plate plus clearance: the last print's plate space is END + space - 0.15 >= 0.21 m. (END = 0.21 failed this: 21 last-in-segment plates overlapped their own frames by ~0.04 m — geom audit of the first v14 build.) */
     function attempt(f) {
       var items = R.list.map(function (p) { var s2 = psize(p, f); return { p: p, w: s2.w, h: s2.h }; });
       var segs = walls.map(function () { return []; });
@@ -658,7 +663,7 @@
         var it = items[i];
         for (;;) {
           if (wi >= walls.length) return null;
-          var need = it.w + (segs[wi].length ? GAP : 0);
+          var need = it.w + (segs[wi].length ? GAP : 2 * END);
           if (used[wi] + need <= walls[wi].b - walls[wi].a + 1e-9) {
             segs[wi].push(it); used[wi] += need; break;
           }
@@ -672,13 +677,23 @@
         var totW = 0;
         seg.forEach(function (it2) { totW += it2.w; });
         var n = seg.length;
-        var surplus = segLen - totW - (n - 1) * GAP;
-        var space = surplus / (n + 1), gap = GAP + space, cur = W.a + space;
-        seg.forEach(function (it2) {
+        var surplus = segLen - totW - (n - 1) * GAP - 2 * END;
+        var space = surplus / (n + 1), gap = GAP + space, cur = W.a + END + space;
+        seg.forEach(function (it2, ii) {
           var along = cur + it2.w / 2;
           var rec = { p: it2.p, w: it2.w, h: it2.h, wall: W, along: along, room: R.ch };
           if (W.axis === "z") { rec.x = along; rec.z = W.at; rec.nx = 0; rec.nz = W.n[1]; }
           else { rec.z = along; rec.x = W.at; rec.nx = W.n[0]; rec.nz = 0; }
+          /* v14: the caption plate is centred in the free space on
+             the print's right (bounded by the next frame's left edge,
+             or by the segment end for the last print). Between frames
+             the space is gap - 0.30 >= 0.22 m; at the segment end it
+             is END + space - 0.15 >= 0.21 m, so the 0.15 m plate
+             clears both neighbouring frames by >= 0.03 m, and with
+             exactly one plate per space plates can never meet. */
+          var frR = along + (it2.w + 0.30) / 2;
+          var spR = (ii + 1 < n) ? (along + it2.w / 2 + gap - 0.15) : W.b;
+          rec.plateC = (frR + spR) / 2;
           out.push(rec);
           cur += it2.w + gap;
         });
@@ -693,7 +708,7 @@
 
   /* ----- DOM: overlay, HUD, focus (v7 classes kept) ----- */
   var mcss = [
-    ".pxm-joy{position:absolute;z-index:6100;left:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:116px;height:116px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);display:none;touch-action:none}",
+    ".pxm-joy{position:absolute;z-index:6100;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:116px;height:116px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);display:none;touch-action:none}",
     ".pxm-joy.on{display:block}",
     ".pxm-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(243,239,227,.85);box-shadow:0 2px 10px rgba(0,0,0,.45)}",
     ".pxm-veil{position:absolute;inset:0;z-index:6200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#14100d;color:#f3efe3;text-align:center;padding:24px}",
@@ -707,16 +722,16 @@
        clear of the caption bar (bottom centre), the hint pill and
        the joystick (bottom left). Shown on coarse pointers only,
        like the joystick; PC uses Shift / Space. */
-    ".pxm-acts{position:absolute;z-index:6500;right:20px;bottom:calc(176px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:12px;align-items:center;pointer-events:none}",
+    ".pxm-acts{position:absolute;z-index:6500;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(176px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:12px;align-items:center;pointer-events:none}",
     ".pxm-joy::after{content:\"\";position:absolute;inset:-46px;border-radius:50%}",
     /* action buttons: jump is the primary, larger, lowest (closest to
        the right thumb's rest position); dash sits just above it.
        Portrait keeps the stack raised clear of the centred caption
        bar; landscape lays the pair in a row along the bottom-right
        thumb arc and narrows the caption bar so the two never meet. */
-    "@media (orientation: landscape){.pxm-acts{flex-direction:row;align-items:flex-end;bottom:calc(20px + env(safe-area-inset-bottom,0px))}.px-wcapbar{max-width:min(50vw,600px)}}",
+    "@media (orientation: landscape){.pxm-acts{flex-direction:row;align-items:flex-end;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px))}.px-wcapbar{max-width:min(50vw,600px)}}",
     "@media (orientation: landscape) and (max-height:520px){.px-whint{top:calc(78px + env(safe-area-inset-top,0px))!important;bottom:auto!important}}",
-    "@media (max-width:640px){.px-wtop{flex-wrap:wrap;gap:8px 10px;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px}.px-wcount{margin-left:0}}",
+    "@media (max-width:640px){.px-wtop{flex-wrap:wrap;gap:8px 10px;padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 12px calc(12px + env(safe-area-inset-left,0px))}.px-wcount{margin-left:0}}",
     ".pxm-acts.on{display:flex}",
     ".pxm-actbtn{appearance:none;pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);color:#f3efe3;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;padding:0}",
     ".pxm-actbtn svg{width:27px;height:27px;display:block}",
@@ -758,16 +773,17 @@
     "@media (pointer: coarse) and (max-width:640px){.px-whint{top:calc(298px + env(safe-area-inset-top,0px))}.px-wcapbar.on ~ .px-whint{top:calc(298px + env(safe-area-inset-top,0px))}}",
     /* v12: museum map — minimap top-left (player marker follows by
        transform only), full map with tappable works */
-    ".pxm-minimap{position:absolute;z-index:5900;left:12px;top:calc(78px + env(safe-area-inset-top,0px));width:min(172px,34vw);background:rgba(16,12,9,.55);border:1px solid rgba(243,239,227,.28);border-radius:10px;padding:5px;cursor:pointer}",
+    ".pxm-minimap{position:absolute;z-index:5900;left:calc(12px + env(safe-area-inset-left,0px));top:calc(78px + env(safe-area-inset-top,0px));width:min(160px,32vw);background:rgba(16,12,9,.55);border:1px solid rgba(243,239,227,.28);border-radius:10px;padding:5px;cursor:pointer}",
     ".pxm-minimap svg{display:block;width:100%;height:auto}",
-    "@media (max-width:640px){.pxm-minimap{top:calc(112px + env(safe-area-inset-top,0px))}}",
-    ".pxm-fullmap{position:absolute;inset:0;z-index:6800;background:rgba(13,10,7,.95);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box}",
+    "@media (max-width:640px){.pxm-minimap{top:calc(112px + env(safe-area-inset-top,0px));width:min(148px,36vw)}}",
+    ".pxm-fullmap{position:absolute;inset:0;z-index:6800;background:#130e07;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));box-sizing:border-box}",
     ".pxm-fullmap[hidden]{display:none}",
     ".pxm-fm-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}",
     ".pxm-fm-title{font-size:13px;font-weight:700;letter-spacing:.22em}",
     ".pxm-fm-close{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
     ".pxm-fm-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}",
     ".pxm-fm-stage svg{display:block;max-width:100%;max-height:100%}",
+    "@media (orientation: landscape) and (max-height:520px){.pxm-minimap{width:104px;top:calc(84px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))}.pxm-joy{width:96px;height:96px;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}.pxm-joy::after{inset:-30px}}",
     ".pxm-mapcard{margin-top:10px;background:rgba(243,239,227,.06);border:1px solid rgba(243,239,227,.16);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px}",
     ".pxm-mapcard[hidden]{display:none}",
     ".pxm-mc-name{font-size:15px;font-weight:700;letter-spacing:.03em}",
@@ -897,21 +913,45 @@
   }
   function buildPlanSvg(withDots, withLabels) {
     var svg = svgEl("svg", { viewBox: PLAN_BOUNDS.x0 + " " + PLAN_BOUNDS.z0 + " " + (PLAN_BOUNDS.x1 - PLAN_BOUNDS.x0) + " " + (PLAN_BOUNDS.z1 - PLAN_BOUNDS.z0), "aria-hidden": "true" });
-    svg.appendChild(svgEl("rect", { x: HALL.x0, y: HALL.z0, width: HALL.x1 - HALL.x0, height: HALL.z1 - HALL.z0, fill: "rgba(243,239,227,.10)", stroke: "rgba(243,239,227,.45)", "stroke-width": 0.14 }));
+    function centerChip(cx, cz, roomKey, go) {
+      var g2 = svgEl("g", { "class": "pxm-center-chip", "data-room": roomKey, style: "cursor:pointer" });
+      g2.appendChild(svgEl("circle", { cx: cx, cy: cz, r: 1.05, fill: "rgba(20,16,13,.55)", stroke: "rgba(243,239,227,.55)", "stroke-width": 0.09 }));
+      g2.appendChild(svgEl("circle", { cx: cx, cy: cz, r: 0.46, fill: "none", stroke: "rgba(243,239,227,.9)", "stroke-width": 0.11 }));
+      g2.appendChild(svgEl("circle", { cx: cx, cy: cz, r: 0.15, fill: "rgba(243,239,227,.95)" }));
+      g2.addEventListener("click", function (e) { e.stopPropagation(); go(); });
+      return g2;
+    }
+    var hallRect = svgEl("rect", { x: HALL.x0, y: HALL.z0, width: HALL.x1 - HALL.x0, height: HALL.z1 - HALL.z0, fill: "rgba(243,239,227,.10)", stroke: "rgba(243,239,227,.45)", "stroke-width": 0.14 });
+    if (withLabels) {
+      hallRect.setAttribute("class", "pxm-room-cell"); hallRect.setAttribute("data-room", "hall");
+      hallRect.style.cursor = "pointer";
+      hallRect.addEventListener("click", function () { travelToRoomCenter(HALL, true); });
+    }
+    svg.appendChild(hallRect);
+    if (withLabels) svg.appendChild(centerChip(HALL.cx, HALL.cz, "hall", function () { travelToRoomCenter(HALL, true); }));
     PLAN.forEach(function (pl) {
       var R = ROOMS[pl.ch];
       var zA = Math.min(R.z0, R.z1), zB = Math.max(R.z0, R.z1);
-      svg.appendChild(svgEl("rect", { x: R.x0, y: zA, width: R.x1 - R.x0, height: zB - zA, fill: "rgba(243,239,227,.16)", stroke: "rgba(243,239,227,.45)", "stroke-width": 0.14 }));
+      var roomRect = svgEl("rect", { x: R.x0, y: zA, width: R.x1 - R.x0, height: zB - zA, fill: "rgba(243,239,227,.16)", stroke: "rgba(243,239,227,.45)", "stroke-width": 0.14 });
+      if (withLabels) {
+        roomRect.setAttribute("class", "pxm-room-cell"); roomRect.setAttribute("data-room", pl.ch);
+        roomRect.style.cursor = "pointer";
+        roomRect.addEventListener("click", function () { travelToRoomCenter(R, false); });
+      }
+      svg.appendChild(roomRect);
       /* door marks are drawn once from DOORS, after this loop */
       if (withLabels) {
-        var tx = svgEl("text", { x: R.cx, y: R.cz - 0.4, "text-anchor": "middle", fill: "rgba(243,239,227,.88)", "font-size": 1.55, "font-weight": 700, "letter-spacing": ".08em" });
+        var tx = svgEl("text", { x: R.cx, y: R.cz - 0.4, "text-anchor": "middle", fill: "rgba(243,239,227,.88)", "font-size": 1.55, "font-weight": 700, "letter-spacing": ".08em", style: "cursor:pointer" });
         tx.textContent = t("galleryWord") + " " + R.num;
+        tx.addEventListener("click", function () { travelToRoomCenter(R, false); });
         svg.appendChild(tx);
         mapLabelEls.push({ el: tx, kind: "num", ch: pl.ch });
-        var tx2 = svgEl("text", { x: R.cx, y: R.cz + 1.5, "text-anchor": "middle", fill: "rgba(243,239,227,.65)", "font-size": 1.3, "letter-spacing": ".05em" });
+        var tx2 = svgEl("text", { x: R.cx, y: R.cz + 1.5, "text-anchor": "middle", fill: "rgba(243,239,227,.65)", "font-size": 1.3, "letter-spacing": ".05em", style: "cursor:pointer" });
         tx2.textContent = chName(pl.ch);
+        tx2.addEventListener("click", function () { travelToRoomCenter(R, false); });
         svg.appendChild(tx2);
         mapLabelEls.push({ el: tx2, kind: "name", ch: pl.ch });
+        svg.appendChild(centerChip(R.cx, R.cz + 3.1, pl.ch, function () { travelToRoomCenter(R, false); }));
       }
       if (withDots) {
         R.prints.forEach(function (rec) {
@@ -926,7 +966,7 @@
       if (D.axis === "z") svg.appendChild(svgEl("rect", { x: D.c - D.w / 2, y: D.at - 0.14, width: D.w, height: 0.28, fill: "rgba(13,10,7,.95)" }));
       else svg.appendChild(svgEl("rect", { x: D.at - 0.14, y: D.c - D.w / 2, width: 0.28, height: D.w, fill: "rgba(13,10,7,.95)" }));
     });
-    var g = svgEl("g", {});
+    var g = svgEl("g", { "pointer-events": "none" });
     g.appendChild(svgEl("path", { d: "M0,0 L-1.5,-3.4 A3.65,3.65 0 0 1 1.5,-3.4 Z", fill: "rgba(255,124,128,.30)" }));
     g.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 0.55, fill: "#FF7C80", stroke: "#14100d", "stroke-width": 0.12 }));
     svg.appendChild(g);
@@ -1108,7 +1148,7 @@
     refreshCtrls();
     if (cb) cb();
   }
-  function travelTo(tx, tz, rec) {
+  function travelTo(tx, tz, rec, faceYaw) {
     closeMap();
     if (M.orb) M.orb = null;
     if (M.sel) deselect();
@@ -1119,7 +1159,7 @@
       var a = pts[i - 1], b = pts[i];
       var dx = b.x - a.x, dz = b.z - a.z, dist = Math.hypot(dx, dz);
       if (dist < 0.05) continue;
-      var y1 = (i === pts.length - 1 && rec) ? Math.atan2(rec.nx, rec.nz) : Math.atan2(-dx, -dz);
+      var y1 = (i === pts.length - 1 && rec) ? Math.atan2(rec.nx, rec.nz) : (i === pts.length - 1 && faceYaw != null ? faceYaw : Math.atan2(-dx, -dz));
       segs.push({ x0: a.x, z0: a.z, y0: yaw, p0: i === 1 ? M.pitch : 0, x1: b.x, z1: b.z, y1: y1, p1: 0, t: 0, dur: Math.max(0.3, Math.min(3.0, dist / 3.4)) });
       yaw = y1;
     }
@@ -1127,6 +1167,19 @@
   }
   function travelToPrint(rec) {
     travelTo(rec.x + rec.nx * 1.18, rec.z + rec.nz * 1.18, rec);
+  }
+  /* v14: room-centre travel from the full map — glide to the room's
+     geometric centre and stop facing the room's main hang wall (the
+     wall opposite its primary door); the hall faces the galleries. */
+  function travelToRoomCenter(R2, isHall) {
+    var faceYaw = 0;
+    if (!isHall) {
+      var pd = PRIMARY[R2.ch];
+      var pSide = pd ? doorSide(R2, pd) : "S";
+      var opp = { N: "S", S: "N", E: "W", W: "E" }[pSide];
+      faceYaw = { N: 0, S: Math.PI, W: Math.PI / 2, E: -Math.PI / 2 }[opp];
+    }
+    travelTo(R2.cx, R2.cz, null, faceYaw);
   }
 
   /* ----- state ----- */
@@ -1267,7 +1320,7 @@
         }
       }
     } else {
-      g.fillStyle = "#a9a49b"; g.fillRect(0, 0, 512, 512);
+      g.fillStyle = "#98938a"; g.fillRect(0, 0, 512, 512);
       for (i = 0; i < 2600; i++) {
         var v = 150 + ((i * 89) % 40) - 20;
         g.fillStyle = "rgba(" + v + "," + (v - 4) + "," + (v - 12) + ",.25)";
@@ -1276,9 +1329,9 @@
       g.fillStyle = "rgba(70,66,60,.5)";
       g.fillRect(0, 0, 512, 2); g.fillRect(0, 0, 2, 512);
       var grad = g.createLinearGradient(0, 0, 512, 512);
-      grad.addColorStop(0, "rgba(255,255,255,.10)");
+      grad.addColorStop(0, "rgba(255,255,255,.06)");
       grad.addColorStop(0.5, "rgba(255,255,255,0)");
-      grad.addColorStop(1, "rgba(255,255,255,.07)");
+      grad.addColorStop(1, "rgba(255,255,255,.04)");
       g.fillStyle = grad; g.fillRect(0, 0, 512, 512);
     }
     var tx = new THREE.CanvasTexture(cv);
@@ -1314,7 +1367,7 @@
   function buildArchitecture() {
     var B = new Batch();       /* all static architecture, vertex-coloured */
     var glow = new Batch();    /* lamp faces (warm basic material) */
-    var spaces = [{ x0: HALL.x0, x1: HALL.x1, z0: HALL.z0, z1: HALL.z1, h: CEIL_H, col: [0.949, 0.937, 0.914] }];
+    var spaces = [{ x0: HALL.x0, x1: HALL.x1, z0: HALL.z0, z1: HALL.z1, h: CEIL_H, col: [0.585, 0.560, 0.510] }];
     PLAN.forEach(function (pl) {
       var R = ROOMS[pl.ch];
       spaces.push({ x0: R.x0, x1: R.x1, z0: Math.min(R.z0, R.z1), z1: Math.max(R.z0, R.z1), h: R.ceil, col: roomTint(R.ch) });
@@ -1339,7 +1392,7 @@
     function wallTint(prefer, fallback) {
       if (prefer && prefer !== "hall") return roomTint(prefer);
       if (fallback && fallback !== "hall") return roomTint(fallback);
-      return [0.949, 0.937, 0.914];
+      return [0.585, 0.560, 0.510];
     }
     var LXi, LZi, LR, LC, wA, wB;
     for (LXi = 0; LXi <= 3; LXi++) {                 /* vertical lines x = COLS[LXi] */
@@ -1397,7 +1450,7 @@
     BOXES.push({ x0: 4.6, x1: 8.2, z0: 16.7, z1: 17.4 });
     /* two square columns carrying the hall's 6 m ceiling */
     [1.6, 11.2].forEach(function (px) {
-      B.box(px, 3.0, 12.6, 0.55, 6.0, 0.55, [0.93, 0.92, 0.90]);
+      B.box(px, 3.0, 12.6, 0.55, 6.0, 0.55, [0.560, 0.550, 0.535]);
       B.box(px, 0.09, 12.6, 0.8, 0.18, 0.8, COL.dark);
       B.box(px, 5.91, 12.6, 0.8, 0.18, 0.8, COL.dark);
       BOXES.push({ x0: px - 0.42, x1: px + 0.42, z0: 12.18, z1: 13.02 });
@@ -1444,7 +1497,7 @@
     glowTexCv.width = glowTexCv.height = 128;
     var gg = glowTexCv.getContext("2d");
     var grd = gg.createRadialGradient(64, 64, 6, 64, 64, 62);
-    grd.addColorStop(0, "rgba(255,238,196,.85)");
+    grd.addColorStop(0, "rgba(255,238,196,.7)");
     grd.addColorStop(1, "rgba(255,238,196,0)");
     gg.fillStyle = grd; gg.fillRect(0, 0, 128, 128);
     var glowTex = new THREE.CanvasTexture(glowTexCv);
@@ -1509,10 +1562,10 @@
         var slot = idx, scol = slot % cols, srow = Math.floor(slot / cols);
         var u0 = scol / cols, u1 = (scol + 1) / cols, v1 = 1 - srow / rowsN, v0 = 1 - (srow + 1) / rowsN;
         var pw2 = 0.15, ph2 = 0.115;
-        var along = rec.w / 2 + 0.235;   /* v12: plate clears its own frame (0.16) and the next frame at the redistributed spacing */
-        var tot = (rec.wall.axis === "z") ? (rec.x + along > rec.wall.b - 0.2 ? -along : along) : (rec.z + along > rec.wall.b - 0.2 ? -along : along);
+        /* v14: plate centre comes from the layout pass (rec.plateC) */
+        var pc = (rec.plateC != null) ? rec.plateC : ((rec.wall.axis === "z" ? rec.x : rec.z) + rec.w / 2 + 0.235);
         var plx = rec.x + rec.nx * 0.126, plz = rec.z + rec.nz * 0.126;
-        if (rec.wall.axis === "z") plx += tot; else plz += tot;
+        if (rec.wall.axis === "z") plx = pc; else plz = pc;
         var c0, c1, c2, c3, nx = rec.nx, nz = rec.nz;
         if (nz === 1) { c0 = [plx - pw2 / 2, HANG - ph2 / 2, plz]; c1 = [plx + pw2 / 2, HANG - ph2 / 2, plz]; c2 = [plx + pw2 / 2, HANG + ph2 / 2, plz]; c3 = [plx - pw2 / 2, HANG + ph2 / 2, plz]; }
         else if (nz === -1) { c0 = [plx + pw2 / 2, HANG - ph2 / 2, plz]; c1 = [plx - pw2 / 2, HANG - ph2 / 2, plz]; c2 = [plx - pw2 / 2, HANG + ph2 / 2, plz]; c3 = [plx + pw2 / 2, HANG + ph2 / 2, plz]; }
@@ -1550,7 +1603,7 @@
     scene.add(glowMesh);
     /* wall light pools */
     var glowMat = new THREE.MeshBasicMaterial({
-      map: glowTex, transparent: true, opacity: 0.34,
+      map: glowTex, transparent: true, opacity: 0.22,
       blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
     });
     glowGeos.forEach(function (m) { m.material = glowMat; scene.add(m); });
@@ -2200,8 +2253,9 @@
       if (M.travel || M.orb) return;   /* v12: stick rests during travel glides and print focus */
       var r = wView.getBoundingClientRect();
       joyCx = cx; joyCy = cy;
-      joy.style.left = (cx - r.left - 58) + "px";
-      joy.style.top = (cy - r.top - 58) + "px";
+      var hw = joy.offsetWidth / 2;   /* v14: centre on the touch with the stick's actual size (96px in landscape-compact, not always 116px) */
+      joy.style.left = (cx - r.left - hw) + "px";
+      joy.style.top = (cy - r.top - hw) + "px";
       joy.style.bottom = "auto";
       joy.classList.add("on");
       M.joyOn = true;
@@ -2220,8 +2274,11 @@
       joyId = null; joyTouchId = null;
       M.joyOn = false; M.joyX = 0; M.joyY = 0;
       knob.style.transform = "";
-      joy.style.left = "20px"; joy.style.top = "auto";
-      joy.style.bottom = "calc(92px + env(safe-area-inset-bottom,0px))";
+      /* v14: the rest position belongs to the stylesheet (the base
+         rule carries the safe-area insets; the landscape-compact
+         rule tucks the stick under the shrunken minimap). The old
+         hardcoded inline reset overrode both. */
+      joy.style.left = ""; joy.style.top = ""; joy.style.bottom = "";
     }
     joy.addEventListener("pointerdown", function (e) {
       e.preventDefault(); e.stopPropagation();
