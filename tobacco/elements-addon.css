@@ -1,0 +1,10 @@
+.tob-addon-section{border-top:1px solid var(--border,#ddd);padding:12px 0}
+.tob-addon-title{font-size:1rem;margin:0 0 6px}
+.tob-origin-map{width:100%;background:var(--surface-muted,#f4f1ea)}
+.tob-origin-map circle{fill:#b3543f}
+.tob-flavor-wheel{width:200px;max-width:100%}
+.tob-flavor-wheel .wheel-on{fill:#b3543f}
+.tob-flavor-wheel .wheel-off{fill:#bbb}
+.tob-flavor-wheel text{font-size:9px;fill:currentColor}
+.tob-addon-src{font-size:.8rem;opacity:.75}
+.tob-addon-note{font-size:.8rem;opacity:.75}
