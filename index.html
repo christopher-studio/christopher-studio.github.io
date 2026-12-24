@@ -1835,16 +1835,16 @@ html[data-pr-season="summer"] #prAmb{filter:saturate(1.15)}
 .pr-meta .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto;max-width:100%}
 .pr-meta .nx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim,#A79F8E);opacity:.85;flex:0 0 auto;max-width:100%}
 .pr-meta .nx b{color:var(--rec,#FF3B30);font-weight:700}
-.pr-block{margin-top:26px}
+.pr-block{margin-top:20px}
 .pr-block h3{font-family:var(--mono,monospace);font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--dim,#A79F8E)}
 .pr-cont{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .pr-cont a{display:block;background:var(--rack,#1E1F24);border:1.5px solid var(--edge,#2A2B31);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--bone,#EDE8DC);font-size:13.5px}
 .pr-cont a:hover{border-color:var(--rec,#FF3B30)}
 .pr-cont a .k{font-family:var(--mono,monospace);font-size:9px;letter-spacing:.18em;color:var(--rec,#FF3B30);font-weight:700;margin-right:8px}
 .pr-share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.pr-share select{background:var(--coal,#17181C);color:var(--bone,#EDE8DC);border:1.5px solid var(--edge,#2A2B31);border-radius:10px;padding:9px 12px;font-size:14px}
-.pr-share button{background:var(--rec,#FF3B30);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}
-.pr-note{font-size:12px;color:var(--dim,#A79F8E);line-height:1.6;margin-top:8px}
+.pr-share select{background:var(--coal,#17181C);color:var(--bone,#EDE8DC);border:1.5px solid var(--edge,#2A2B31);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.pr-share button{background:var(--rec,#FF3B30);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
+.pr-note{font-size:12px;color:var(--dim,#A79F8E);line-height:1.6;margin-top:6px}
 #prAppSlot{margin-top:26px}
 #prAppSlot #appGuideBtn{position:static!important;transform:none!important}
 #prBgmLab{display:inline-block;margin-left:10px;font-family:var(--mono,monospace);font-size:9.5px;letter-spacing:.14em;color:var(--dim,#A79F8E)}
@@ -8188,7 +8188,7 @@ window.__STUDIO_APPLY_LANG__=function(lang){
     'free-atlas/':     ['0-free',     'FREE ATLAS'],
     'sound/':          ['S-sound',    'SOUND'],
     'manner/':         ['N-manner',   'MANNER'],
-    'anime/':          ['A-anime',    'ANIME']
+    'anime/':          ['A-anime',    'ANIME'],
     'law/':            ['L-law',      'LAW']
   };
   function fill(){
@@ -9647,7 +9647,7 @@ var S={
  cont:{ja:'続きから',en:'PICK UP WHERE YOU LEFT OFF',ko:'이어서',es:'CONTINÚA DONDE IBAS',fr:'REPRENDRE',zh:'继续',zht:'繼續',pt:'CONTINUE DE ONDE PAROU',de:'WEITER GEHT\u2019S',it:'RIPRENDI DA QUI'},
  share:{ja:'部屋カードを書き出す',en:'EXPORT A ROOM CARD',ko:'방 카드 내보내기',es:'EXPORTAR TARJETA',fr:'EXPORTER UNE CARTE',zh:'导出房间卡',zht:'匯出房間卡',pt:'EXPORTAR CARTÃO',de:'RAUMKARTE EXPORTIEREN',it:'ESPORTA UNA SCHEDA'},
  shareBtn:{ja:'画像カードを作る',en:'Make the image card',ko:'이미지 카드 만들기',es:'Crear la tarjeta',fr:'Créer la carte',zh:'生成图片卡',zht:'產生圖片卡',pt:'Criar o cartão',de:'Bildkarte erstellen',it:'Crea la scheda'},
- shareNote:{ja:'各部屋の代表1件を、署名の一文入りの画像として保存・共有できます。リンク先はその項目の深い位置です。',en:'Save or share one representative piece from a room as an image card with its signature line. The printed link lands deep on that piece.',ko:'각 방의 대표 1건을 서명의 한 줄과 함께 이미지 카드로 저장·공유할 수 있습니다.',es:'Guarda una pieza representativa de cada sala como tarjeta con su frase firma.',fr:'Enregistrez une pièce représentative d\u2019une salle en carte image avec sa phrase signature.',zh:'把每个房间的代表作存成带签名句的图片卡。',zht:'把每個房間的代表作存成帶簽名句的圖片卡。',pt:'Salve uma peça representativa de cada sala como cartão com sua frase assinatura.',de:'Eine Vertreter-Karte pro Raum als Bild mit Signatursatz speichern.',it:'Salva un pezzo rappresentativo di ogni stanza come scheda con la sua frase firma.'},
+ shareNote:{ja:'各部屋の代表1件を、署名の一文入りの画像として保存・共有できます。',en:'Save or share one representative piece from a room as an image card with its signature line.',ko:'각 방의 대표 1건을 서명의 한 줄과 함께 이미지 카드로 저장·공유할 수 있습니다.',es:'Guarda una pieza representativa de cada sala como tarjeta con su frase firma.',fr:'Enregistrez une pièce représentative d\u2019une salle en carte image avec sa phrase signature.',zh:'把每个房间的代表作存成带签名句的图片卡。',zht:'把每個房間的代表作存成帶簽名句的圖片卡。',pt:'Salve uma peça representativa de cada sala como cartão com sua frase assinatura.',de:'Eine Vertreter-Karte pro Raum als Bild mit Signatursatz speichern.',it:'Salva un pezzo rappresentativo di ogni stanza come scheda con la sua frase firma.'},
  bgmLab:{ja:'STUDIO の音',en:'THE STUDIO SOUND',ko:'STUDIO의 소리',es:'EL SONIDO DEL STUDIO',fr:'LE SON DU STUDIO',zh:'STUDIO 之声',zht:'STUDIO 之聲',pt:'O SOM DO STUDIO',de:'DER STUDIO-SOUND',it:'IL SUONO DELLO STUDIO'},
  bgmFrom:{ja:'ポータルのデッキから',en:'from the portal deck',ko:'포털 데크에서',es:'desde la mesa del portal',fr:'depuis la platine du portail',zh:'来自门户唱机',zht:'來自入口唱機',pt:'da mesa do portal',de:'vom Portal-Deck',it:'dal piatto del portale'},
  soundIn:{ja:'音の部屋 SOUND へ',en:'Enter SOUND, the room of sound',ko:'소리의 방 SOUND으로',es:'Entrar en SOUND',fr:'Entrer dans SOUND',zh:'进入声音之屋 SOUND',zht:'進入聲音之屋 SOUND',pt:'Entrar em SOUND',de:'SOUND betreten',it:'Entra in SOUND'}

@@ -93,32 +93,47 @@ body.scz-editing .scz-editbar{ display:flex; }
 }
 
 /* ---------- settings section (in-flow, page end) ---------- */
+/* 2026-12-23 simplification (Ryuichi order): the whole section
+   starts collapsed to one slim header bar; tap it to open the
+   body (intro + groups). Quieter frame: thinner border, smaller
+   radius and padding, smaller title. No function removed. */
 .scz-settings{
-  margin:34px auto 8px; max-width:1060px;
+  margin:26px auto 8px; max-width:1060px;
   /* when anything scrolls this panel into view, stop below the
      portal's fixed top-left cluster reserve instead of under it */
   scroll-margin-top:76px;
-  padding:22px 20px 18px;
-  background:#131418; border:1.5px solid #33353D; border-radius:22px;
+  padding:15px 18px 13px;
+  background:#131418; border:1px solid #2B2C33; border-radius:16px;
   color:#EDE8DC;
   font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;
 }
 .scz-settings *{ box-sizing:border-box; }
+.scz-settings.scz-collapsed{ padding:12px 18px; }
+.scz-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  cursor:pointer;
+}
+.scz-head::after{
+  content:"▸"; font-size:12px; color:#A79F8E; flex:none;
+  transition:transform .18s ease;
+}
+.scz-settings:not(.scz-collapsed) .scz-head::after{ transform:rotate(90deg); }
+.scz-settings.scz-collapsed .scz-body{ display:none; }
 .scz-kick{
   font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  font-size:10.5px; font-weight:700; letter-spacing:.3em; color:#FFB340;
+  font-size:10px; font-weight:700; letter-spacing:.26em; color:#FFB340;
 }
 .scz-title{
   font-family:"Bricolage Grotesque","Avenir Next",sans-serif;
-  font-size:clamp(22px,3.4vw,32px); font-weight:800; line-height:1.1;
-  margin:6px 0 4px;
+  font-size:clamp(18px,2.6vw,23px); font-weight:800; line-height:1.15;
+  margin:4px 0 0;
 }
-.scz-intro{ color:#A79F8E; font-size:13.5px; line-height:1.55; margin:0 0 16px; }
+.scz-intro{ color:#A79F8E; font-size:12.5px; line-height:1.55; margin:10px 0 4px; }
 .scz-group{
-  border-top:1px solid #26272E; padding:14px 0 4px; margin-top:6px;
+  border-top:1px solid #26272E; padding:11px 0 2px; margin-top:4px;
 }
 .scz-group > h3{
-  font-size:12px; letter-spacing:.22em; margin:0 0 10px; color:#EDE8DC;
+  font-size:12px; letter-spacing:.22em; margin:0 0 8px; color:#EDE8DC;
   font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-weight:700;
 }
 /* groups start collapsed to this heading bar; tap to expand */
@@ -179,7 +194,8 @@ body.scz-editing .scz-editbar{ display:flex; }
 
 /* long rows must wrap, never clip (390px check in verify) */
 @media (max-width:560px){
-  .scz-settings{ padding:18px 14px 14px; border-radius:18px; }
+  .scz-settings{ padding:13px 13px 11px; border-radius:14px; }
+  .scz-settings.scz-collapsed{ padding:11px 13px; }
   .scz-row label{ min-width:0; width:100%; }
   .scz-seg{ max-width:100%; }
   .scz-seg button{ padding:8px 11px; font-size:12.5px; }

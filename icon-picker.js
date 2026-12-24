@@ -23,7 +23,7 @@
 
   var STR = {
     ja: { title: "アプリアイコン", a: "クラシック", b: "エンブレム", c: "ポスター",
-      note: "デザインを選んだら、このページをホーム画面に追加すると、そのアイコンで追加されます。すでに追加済みの場合は、ホーム画面のアイコンを削除してから、追加し直してください。",
+      note: "デザインを選んだら、このページをホーム画面に追加すると、そのアイコンで追加されます。",
       create: "自分の写真で作る", choose: "写真を選ぶ", zoom: "拡大",
       frame: "フレーム", fNone: "なし", fRing: "リング", fBand: "名前帯",
       namePh: "名前（任意）", export: "PNGを書き出す",
@@ -38,7 +38,7 @@
       applied: "設定しました — ホーム画面に追加するとこのアイコンになります。",
       expNote: "PNGを書き出し、このページのURLをコピーしました。あとは下の3ステップだけです。" },
     en: { title: "App icon", a: "Classic", b: "Emblem", c: "Poster",
-      note: "Pick a design, then add this page to your Home Screen — it will be added with that icon. If it is already on your Home Screen, remove it first, then add it again.",
+      note: "Pick a design, then add this page to your Home Screen — it will be added with that icon.",
       create: "Make your own from a photo", choose: "Choose a photo", zoom: "Zoom",
       frame: "Frame", fNone: "None", fRing: "Ring", fBand: "Name band",
       namePh: "Name (optional)", export: "Download PNG",
@@ -53,7 +53,7 @@
       applied: "Set — add to Home Screen now to use this icon.",
       expNote: "PNG downloaded, and this page's URL copied. Just the 3 steps below are left." },
     ko: { title: "앱 아이콘", a: "클래식", b: "엠블럼", c: "포스터",
-      note: "디자인을 고른 뒤 이 페이지를 홈 화면에 추가하면 그 아이콘으로 추가됩니다. 이미 추가되어 있다면 홈 화면의 아이콘을 삭제한 뒤 다시 추가하세요.",
+      note: "디자인을 고른 뒤 이 페이지를 홈 화면에 추가하면 그 아이콘으로 추가됩니다.",
       create: "내 사진으로 만들기", choose: "사진 선택", zoom: "확대",
       frame: "프레임", fNone: "없음", fRing: "링", fBand: "이름 띠",
       namePh: "이름 (선택)", export: "PNG 다운로드",
@@ -68,7 +68,7 @@
       applied: "설정됨 — 지금 홈 화면에 추가하면 이 아이콘이 됩니다.",
       expNote: "PNG를 다운로드하고 이 페이지의 URL을 복사했습니다. 아래 3단계만 남았습니다." },
     es: { title: "Icono de la app", a: "Clásico", b: "Emblema", c: "Póster",
-      note: "Elige un diseño y añade esta página a tu pantalla de inicio: se añadirá con ese icono. Si ya está en tu pantalla de inicio, elimínala primero y vuelve a añadirla.",
+      note: "Elige un diseño y añade esta página a tu pantalla de inicio: se añadirá con ese icono.",
       create: "Crear el tuyo con una foto", choose: "Elegir una foto", zoom: "Zoom",
       frame: "Marco", fNone: "Ninguno", fRing: "Anillo", fBand: "Banda con nombre",
       namePh: "Nombre (opcional)", export: "Descargar PNG",
@@ -83,7 +83,7 @@
       applied: "Listo: añade ahora a la pantalla de inicio para usar este icono.",
       expNote: "PNG descargado y URL de esta página copiada. Solo quedan los 3 pasos de abajo." },
     fr: { title: "Icône de l'app", a: "Classique", b: "Emblème", c: "Affiche",
-      note: "Choisissez un motif, puis ajoutez cette page à votre écran d'accueil : elle sera ajoutée avec cette icône. Si elle y est déjà, supprimez-la d'abord, puis ajoutez-la à nouveau.",
+      note: "Choisissez un motif, puis ajoutez cette page à votre écran d'accueil : elle sera ajoutée avec cette icône.",
       create: "Créer le vôtre avec une photo", choose: "Choisir une photo", zoom: "Zoom",
       frame: "Cadre", fNone: "Aucun", fRing: "Anneau", fBand: "Bandeau de nom",
       namePh: "Nom (facultatif)", export: "Télécharger le PNG",
@@ -98,7 +98,7 @@
       applied: "C'est défini — ajoutez maintenant à l'écran d'accueil pour utiliser cette icône.",
       expNote: "PNG téléchargé et URL de cette page copiée. Il ne reste que les 3 étapes ci-dessous." },
     zh: { title: "应用图标", a: "经典", b: "徽章", c: "海报",
-      note: "选好设计后，把本页添加到主屏幕，就会以该图标添加。如果已经在主屏幕上，请先删除，再重新添加。",
+      note: "选好设计后，把本页添加到主屏幕，就会以该图标添加。",
       create: "用自己的照片制作", choose: "选择照片", zoom: "缩放",
       frame: "边框", fNone: "无", fRing: "圆环", fBand: "名字条",
       namePh: "名字（可选）", export: "下载 PNG",
@@ -113,7 +113,7 @@
       applied: "已设置——现在添加到主屏幕即可使用此图标。",
       expNote: "已下载 PNG，并复制了本页 URL。只剩下面 3 步。" },
     zht: { title: "應用圖示", a: "經典", b: "徽章", c: "海報",
-      note: "選好設計後，把本頁加入主畫面，就會以該圖示加入。如果已在主畫面上，請先刪除，再重新加入。",
+      note: "選好設計後，把本頁加入主畫面，就會以該圖示加入。",
       create: "用自己的照片製作", choose: "選擇照片", zoom: "縮放",
       frame: "邊框", fNone: "無", fRing: "圓環", fBand: "名字條",
       namePh: "名字（可選）", export: "下載 PNG",
@@ -128,7 +128,7 @@
       applied: "已設定——現在加入主畫面即可使用此圖示。",
       expNote: "已下載 PNG，並複製了本頁 URL。只剩下面 3 步。" },
     pt: { title: "Ícone do app", a: "Clássico", b: "Emblema", c: "Pôster",
-      note: "Escolha um design e adicione esta página à sua tela inicial — ela será adicionada com esse ícone. Se já estiver na tela inicial, remova primeiro e adicione de novo.",
+      note: "Escolha um design e adicione esta página à sua tela inicial — ela será adicionada com esse ícone.",
       create: "Criar o seu com uma foto", choose: "Escolher uma foto", zoom: "Zoom",
       frame: "Moldura", fNone: "Nenhuma", fRing: "Anel", fBand: "Faixa com nome",
       namePh: "Nome (opcional)", export: "Baixar PNG",
@@ -143,7 +143,7 @@
       applied: "Definido — adicione agora à tela inicial para usar este ícone.",
       expNote: "PNG baixado e URL desta página copiada. Restam só os 3 passos abaixo." },
     de: { title: "App-Symbol", a: "Klassisch", b: "Emblem", c: "Poster",
-      note: "Wähle ein Design und füge diese Seite dann zum Startbildschirm hinzu — sie wird mit diesem Symbol hinzugefügt. Ist sie schon auf dem Startbildschirm, entferne sie zuerst und füge sie erneut hinzu.",
+      note: "Wähle ein Design und füge diese Seite dann zum Startbildschirm hinzu — sie wird mit diesem Symbol hinzugefügt.",
       create: "Eigenes aus einem Foto machen", choose: "Foto wählen", zoom: "Zoom",
       frame: "Rahmen", fNone: "Keiner", fRing: "Ring", fBand: "Namensband",
       namePh: "Name (optional)", export: "PNG herunterladen",
@@ -158,7 +158,7 @@
       applied: "Gesetzt — jetzt zum Startbildschirm hinzufügen, um dieses Symbol zu nutzen.",
       expNote: "PNG heruntergeladen und URL dieser Seite kopiert. Nur noch die 3 Schritte unten." },
     it: { title: "Icona dell'app", a: "Classica", b: "Emblema", c: "Poster",
-      note: "Scegli un design, poi aggiungi questa pagina alla schermata Home: verrà aggiunta con quell'icona. Se è già sulla schermata Home, rimuovila prima e aggiungila di nuovo.",
+      note: "Scegli un design, poi aggiungi questa pagina alla schermata Home: verrà aggiunta con quell'icona.",
       create: "Crea la tua con una foto", choose: "Scegli una foto", zoom: "Zoom",
       frame: "Cornice", fNone: "Nessuna", fRing: "Anello", fBand: "Fascia col nome",
       namePh: "Nome (facoltativo)", export: "Scarica PNG",
@@ -219,14 +219,14 @@
   }
 
   var CSS = ""
-    + ".sip{max-width:560px;margin:30px auto;padding:18px;border:1px solid rgba(237,232,220,.18);border-radius:16px;background:rgba(19,20,24,.72);color:#EDE8DC;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif}"
-    + ".sip h3{font-size:15px;letter-spacing:.14em;margin:0 0 12px;font-weight:700}"
+    + ".sip{max-width:560px;margin:24px auto;padding:14px;border:1px solid rgba(237,232,220,.18);border-radius:16px;background:rgba(19,20,24,.72);color:#EDE8DC;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif}"
+    + ".sip h3{font-size:14px;letter-spacing:.14em;margin:0 0 10px;font-weight:700}"
     + ".sip .sip-row{display:flex;gap:12px}"
     + ".sip .sip-opt{flex:1;background:transparent;border:1px solid rgba(237,232,220,.22);border-radius:12px;padding:10px 6px 8px;cursor:pointer;color:#EDE8DC}"
     + ".sip .sip-opt[aria-pressed='true']{border-color:#FFB340;box-shadow:0 0 0 1px #FFB340}"
-    + ".sip .sip-opt img{width:64px;height:64px;border-radius:14px;display:block;margin:0 auto 6px}"
+    + ".sip .sip-opt img{width:52px;height:52px;border-radius:12px;display:block;margin:0 auto 5px}"
     + ".sip .sip-opt span{font-size:12px;letter-spacing:.06em}"
-    + ".sip p{font-size:12.5px;line-height:1.65;color:#CFC9BA;margin:12px 0 0}"
+    + ".sip p{font-size:12px;line-height:1.6;color:#CFC9BA;margin:10px 0 0}"
     + ".sip .sip-applied{color:#FFB340;min-height:1.2em}"
     + ".sip .sip-create-btn{margin-top:14px;width:100%;background:rgba(237,232,220,.08);border:1px solid rgba(237,232,220,.25);color:#EDE8DC;border-radius:10px;padding:11px;font-size:13.5px;cursor:pointer}"
     + ".sip .sip-maker{margin-top:14px;border-top:1px solid rgba(237,232,220,.14);padding-top:14px}"
