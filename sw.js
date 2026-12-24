@@ -706,6 +706,7 @@ var PRECACHE_URLS = [
  "/medicine-guide/emergency.html",
  "/medicine-guide/gap-data.js",
  "/medicine-guide/gapview.js",
+ "/medicine-guide/detail3d.js",
  "/medicine-guide/guide.js",
  "/medicine-guide/ing.js",
  "/medicine-guide/lawlens.js",
