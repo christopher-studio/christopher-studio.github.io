@@ -206,6 +206,15 @@
    the same reason as above: a bump would delete the owner's
    already-saved files on activate.
 
+   EARTH room (2026-12-24): the portal gains the Earth &
+   Life room — 26 deep-time cards in two chains (how matter
+   changed, and the Earth in every era). The CORE list gains
+   the room's four files (/earth/, /earth/index.html,
+   /earth/app.js, /earth/data.js). The 26 card photos under
+   /earth/img/ join the FULL list when those images are
+   published. VERSION stays "v6" for the same reason as
+   above.
+
    Versioning: bump VERSION whenever this file changes. On activate,
    every older "studio-*" cache is deleted; other workers' caches
    (arcade-pwa-*) are never touched. */
@@ -1144,6 +1153,10 @@ var PRECACHE_URLS = [
   "/civ/app.js",
   "/civ/data.js",
   "/civ/data-content.js",
+  "/earth/",
+  "/earth/index.html",
+  "/earth/app.js",
+  "/earth/data.js",
  "/vocab/",
  "/vocab/app.js",
  "/vocab/data.js",
