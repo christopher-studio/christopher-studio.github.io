@@ -1,6 +1,8 @@
 /* ART Museum — a walkable 3D gallery for the ART room (2026-12-23).
-   Era suites arranged on a roughly square floor plan, holding all
-   115 works (owner, 2026-12-23: the strip plan was far too long).
+   Uniform square galleries on a 5 x 5 grid, holding all 115
+   works (owner, 2026-12-23: lay the art museum out the way
+   the PHOTOS museum is laid out — same-size square rooms in
+   a grid, one theme per room, the whole plan near-square).
    Placement basis (shown in the entrance panel): the galleries are
    visited by era, oldest first; Europe hangs on the west wall and
    wraps onto the west half of the north wall, Asia mirrors it on
@@ -30,7 +32,7 @@ var LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
 var T = {
 musTitle: { ja: "世界美術館", en: "Art Museum", ko: "세계 미술관", es: "Museo de Arte", fr: "Musée d'Art", zh: "世界美术馆", zht: "世界美術館", pt: "Museu de Arte", de: "Kunstmuseum", it: "Museo d'Arte" },
 basisTitle: { ja: "配置の根拠", en: "How the rooms are arranged", ko: "배치 근거", es: "Cómo se ordenan las salas", fr: "L'ordre des salles", zh: "布局依据", zht: "佈局依據", pt: "Como as salas se organizam", de: "So sind die Säle geordnet", it: "Come sono ordinate le sale" },
-basis: { ja: "配置の根拠：展示室は時代の古い順に巡っていく配置で、館全体はほぼ正方形の平面に収まります。各時代はヨーロッパ（西の壁）とアジア（東の壁）の本展示室に加え、その他の地域（アフリカ・アメリカ・オセアニア・宇宙）の脇展示室を持ち、2つの出入口で回遊できます。", en: "How the museum is laid out: the galleries are visited in chronological order, and the whole building fits into a roughly square plan. Each era has a main hall — Europe on the west wall, Asia on the east — plus a side gallery for the other regions (Africa, the Americas, Oceania, Space) joined by two doorways, so every suite can be walked as a loop.", ko: "배치의 근거: 전시실은 시대 순으로 둘러보는 배치이며, 건물 전체는 거의 정사각형 평면에 들어갑니다. 각 시대는 유럽(서쪽 벽)과 아시아(동쪽 벽)의 본 전시실에, 아프리카·아메리카·오세아니아·우주의 기타 지역을 위한 곁 전시실을 더하고, 두 개의 출입구로 순환할 수 있습니다.", es: "Cómo está organizado el museo: las salas se recorren en orden cronológico y todo el edificio cabe en una planta casi cuadrada. Cada época tiene una sala principal —Europa en la pared oeste, Asia en la este— y una galería lateral para las demás regiones (África, América, Oceanía, el Espacio) unida por dos puertas, para recorrer cada conjunto en circuito.", fr: "Comment le musée est organisé : les salles se visitent par ordre chronologique et l'ensemble du bâtiment tient dans un plan presque carré. Chaque époque a une salle principale — l'Europe sur le mur ouest, l'Asie sur le mur est — et une galerie latérale pour les autres régions (Afrique, Amériques, Océanie, Espace) reliée par deux portes, pour un parcours en boucle.", zh: "布局依据：展厅按时代先后依次参观，整座建筑收纳在近乎正方形的平面内。每个时代设主展厅——欧洲在西墙、亚洲在东墙——另设侧展厅陈列其他地区（非洲、美洲、大洋洲、太空），由两道门连通，可环游一周。", zht: "佈局依據：展廳按時代先後依次參觀，整座建築收納在近乎正方形的平面內。每個時代設主展廳——歐洲在西牆、亞洲在東牆——另設側展廳陳列其他地區（非洲、美洲、大洋洲、太空），由兩道門連通，可環遊一週。", pt: "Como o museu está organizado: as salas são percorridas em ordem cronológica e todo o edifício cabe numa planta quase quadrada. Cada época tem uma sala principal — Europa na parede oeste, Ásia na leste — e uma galeria lateral para as outras regiões (África, Américas, Oceania, Espaço) ligada por duas portas, para percorrer cada conjunto em circuito.", de: "So ist das Museum aufgebaut: Die Säle werden in chronologischer Reihenfolge durchschritten, und das ganze Gebäude passt in einen annähernd quadratischen Grundriss. Jede Epoche hat einen Hauptsaal — Europa an der Westwand, Asien an der Ostwand — plus eine Seitengalerie für die übrigen Regionen (Afrika, Amerika, Ozeanien, Weltraum), verbunden durch zwei Türen, sodass jede Suite als Rundgang begehbar ist.", it: "Come è organizzato il museo: le sale si percorrono in ordine cronologico e l'intero edificio sta in una pianta quasi quadrata. Ogni epoca ha una sala principale — l'Europa sulla parete ovest, l'Asia su quella est — e una galleria laterale per le altre regioni (Africa, Americhe, Oceania, Spazio) collegata da due porte, per un percorso ad anello." },
+basis: { ja: "配置の根拠：展示室はすべて同じ大きさの正方形で、格子状に並び、館全体もほぼ正方形の平面に収まります。各室のテーマは「時代×地域」で、時代の古い順に巡ります。隣り合う部屋とは共有する壁の中央の出入口でつながり、どこからでも全室を歩いて回れます。入口ロビーは南側の2室分の広さです。", en: "How the museum is laid out: every gallery is the same square size, arranged in a grid, and the whole building fits into a roughly square plan. Each room has one theme — an era crossed with a region — and the rooms are visited oldest first. Neighbouring rooms connect through a doorway centred on their shared wall, so every room can be reached on foot from anywhere. The entrance lobby spans two cells on the south side.", ko: "배치의 근거: 전시실은 모두 같은 크기의 정사각형이며 격자로 배열되고, 건물 전체도 거의 정사각형 평면에 들어갑니다. 각 방의 주제는 '시대 × 지역'이며, 시대 순으로 둘러봅니다. 이웃한 방은 공유하는 벽 중앙의 출입구로 이어져 어디서든 걸어서 모든 방에 닿을 수 있습니다. 입구 로비는 남쪽 두 칸 넓이입니다.", es: "Cómo está organizado el museo: todas las salas son cuadrados del mismo tamaño, dispuestos en cuadrícula, y todo el edificio cabe en una planta casi cuadrada. Cada sala tiene un tema —una época cruzada con una región— y se recorren de la más antigua a la más reciente. Las salas vecinas se comunican por una puerta centrada en la pared compartida, así que se puede llegar a pie a todas desde cualquier punto. El vestíbulo de entrada ocupa dos celdas en el lado sur.", fr: "Comment le musée est organisé : toutes les salles sont des carrés de même taille, disposés en grille, et l'ensemble du bâtiment tient dans un plan presque carré. Chaque salle a un thème — une époque croisée avec une région — et l'on visite de la plus ancienne à la plus récente. Les salles voisines communiquent par une porte centrée sur le mur partagé, si bien que toutes sont accessibles à pied depuis partout. Le hall d'entrée couvre deux cellules côté sud.", zh: "布局依据：所有展厅都是同样大小的正方形，呈网格状排列，整座建筑收纳在近乎正方形的平面内。每个展厅有一个主题——“时代×地区”，按时代从古到今参观。相邻展厅由共用墙中央的门连通，从任何地方都能步行到达所有展厅。入口大厅位于南侧，占两格的宽度。", zht: "佈局依據：所有展廳都是同樣大小的正方形，呈網格狀排列，整座建築收納在近乎正方形的平面內。每個展廳有一個主題——「時代×地區」，按時代從古到今參觀。相鄰展廳由共用牆中央的門連通，從任何地方都能步行到達所有展廳。入口大廳位於南側，佔兩格的寬度。", pt: "Como o museu está organizado: todas as salas são quadrados do mesmo tamanho, dispostos em grelha, e todo o edifício cabe numa planta quase quadrada. Cada sala tem um tema — uma época cruzada com uma região — e percorrem-se da mais antiga à mais recente. As salas vizinhas ligam-se por uma porta centrada na parede partilhada, pelo que se pode chegar a pé a todas a partir de qualquer ponto. O saguão de entrada ocupa duas células no lado sul.", de: "So ist das Museum aufgebaut: Alle Säle sind gleich große Quadrate, in einem Raster angeordnet, und das ganze Gebäude passt in einen annähernd quadratischen Grundriss. Jeder Saal hat ein Thema — eine Epoche kombiniert mit einer Region — und man durchschreitet sie von der ältesten zur jüngsten. Benachbarte Säle sind durch eine Tür in der Mitte der gemeinsamen Wand verbunden, sodass jeder Saal von überall zu Fuß erreichbar ist. Die Eingangshalle erstreckt sich über zwei Zellen auf der Südseite.", it: "Come è organizzato il museo: tutte le sale sono quadrati della stessa dimensione, disposti a griglia, e l'intero edificio sta in una pianta quasi quadrada. Ogni sala ha un tema — un'epoca incrociata con una regione — e si percorrono dalla più antica alla più recente. Le sale vicine sono collegate da una porta centrata sulla parete condivisa, così ogni sala è raggiungibile a piedi da qualsiasi punto. L'atrio d'ingresso occupa due celle sul lato sud." },
 pedestalNote: { ja: "彫刻・建築・工芸は、実物の3Dデータが公開されている作品はそのデータで立体展示し、公開されていない作品は台座と実物写真のパネルで展示している。", en: "Sculptures, architecture and craft works with published 3D data of the real object are shown as 3D models; works without published 3D data are shown as photo panels on pedestals.", ko: "조각·건축·공예는 실물의 3D 데이터가 공개된 작품은 그 데이터로 입체 전시하고, 공개되지 않은 작품은 받침대와 실물 사진 패널로 전시합니다.", es: "Las esculturas, la arquitectura y la artesanía con datos 3D publicados del objeto real se muestran como modelos 3D; las obras sin datos 3D publicados se muestran como paneles fotográficos sobre pedestales.", fr: "Les sculptures, l'architecture et l'artisanat dont les données 3D de l'objet réel sont publiées sont présentés en modèles 3D ; les œuvres sans données 3D publiées sont présentées en panneaux photo sur socles.", zh: "雕塑、建筑与工艺作品中，已公开真实物体3D数据的以3D模型立体展示；未公开3D数据的作品以基座加实物照片面板展示。", zht: "雕塑、建築與工藝作品中，已公開真實物體3D數據的以3D模型立體展示；未公開3D數據的作品以基座加實物照片面板展示。", pt: "Esculturas, arquitetura e artesanato com dados 3D publicados do objeto real são exibidos como modelos 3D; obras sem dados 3D publicados são exibidas como painéis fotográficos sobre pedestais.", de: "Skulpturen, Architektur und Kunsthandwerk mit veröffentlichten 3D-Daten des realen Objekts werden als 3D-Modelle gezeigt; Werke ohne veröffentlichte 3D-Daten werden als Fototafeln auf Sockeln gezeigt.", it: "Sculture, architettura e artigianato con dati 3D pubblicati dell'oggetto reale sono mostrati come modelli 3D; le opere senza dati 3D pubblicati sono mostrate come pannelli fotografici su piedistalli." },
 how: { ja: "歩き方：左のスティックで歩き、スティックをいっぱいに倒すと速歩き、右のボタン長押しでダッシュ、丸ボタンでジャンプ。作品をタップすると近づき、もう一度タップで詳細。空の床をタップで歩行に戻ります。全体マップで部屋と作品を選んで移動もできます。画面の右側をドラッグすると、上下左右を見回せます。", en: "How to walk: left stick to move; push it fully for a brisk pace, hold the right button to dash, tap the round button to jump. Tap a work to approach it, tap again for details. Tap empty floor to walk again. The full map lets you pick a room or a work and glide there.Drag on the right side of the screen to look up, down and around.", ko: "걷는 법: 왼쪽 스틱으로 이동, 스틱을 끝까지 밀면 빠르게 걷고, 오른쪽 버튼을 누르고 있으면 대시, 둥근 버튼으로 점프. 작품을 탭하면 다가가고, 다시 탭하면 상세 정보. 빈 바닥을 탭하면 걷기로 돌아갑니다. 전체 지도에서 방과 작품을 골라 이동할 수도 있습니다.화면 오른쪽을 드래그하면 위아래와 주변을 둘러볼 수 있습니다.", es: "Cómo caminar: palanca izquierda para moverte; empújala del todo para andar rápido, mantén el botón derecho para correr y toca el botón redondo para saltar. Toca una obra para acercarte y otra vez para ver los detalles. Toca el suelo vacío para volver a caminar. El mapa completo permite elegir una sala o una obra y deslizarte hasta allí.Arrastra en el lado derecho de la pantalla para mirar arriba, abajo y alrededor.", fr: "Comment marcher : stick gauche pour avancer ; poussé à fond, marche rapide ; bouton droit maintenu pour sprinter, bouton rond pour sauter. Touchez une œuvre pour vous en approcher, touchez-la à nouveau pour les détails. Touchez le sol vide pour remarcher. La carte complète permet de choisir une salle ou une œuvre et d'y glisser.Faites glisser sur le côté droit de l'écran pour regarder en haut, en bas et autour.", zh: "行走方式：左摇杆移动；推满为快走，按住右侧按钮冲刺，点圆形按钮跳跃。点作品可走近，再点查看详情。点空地板恢复行走。在全馆地图中也可选择房间或作品滑行前往。拖动屏幕右侧可环视上下左右。", zht: "行走方式：左搖桿移動；推滿為快走，按住右側按鈕衝刺，點圓形按鈕跳躍。點作品可走近，再點查看詳情。點空地板恢復行走。在全館地圖中也可選擇房間或作品滑行前往。拖動屏幕右側可環視上下左右。", pt: "Como caminhar: manípulo esquerdo para andar; empurre totalmente para andar rápido, segure o botão direito para correr e toque no botão redondo para saltar. Toque numa obra para se aproximar e outra vez para os detalhes. Toque no chão vazio para voltar a andar. O mapa completo permite escolher uma sala ou uma obra e deslizar até lá.Arraste no lado direito da tela para olhar para cima, para baixo e ao redor.", de: "So geht's: linker Stick zum Gehen; ganz durchgedrückt schnelles Gehen, rechte Taste gedrückt halten zum Sprinten, runde Taste zum Springen. Ein Werk antippen, um heranzugehen, noch einmal für Details. Auf leeren Boden tippen, um weiterzugehen. Auf der Gesamtkarte Raum oder Werk wählen und dorthin gleiten.Ziehen auf der rechten Bildschirmseite, um dich nach oben, unten und umher umzusehen.", it: "Come camminare: stick sinistro per muoverti; spinto a fondo, passo svelto; tieni premuto il pulsante destro per scattare, tocca il pulsante rotondo per saltare. Tocca un'opera per avvicinarti, toccala di nuovo per i dettagli. Tocca il pavimento vuoto per tornare a camminare. La mappa completa permette di scegliere una sala o un'opera e scivolare fin lì.Trascina sul lato destro dello schermo per guardare in alto, in basso e intorno." },
 enter: { ja: "入る", en: "Enter", ko: "들어가기", es: "Entrar", fr: "Entrer", zh: "进入", zht: "進入", pt: "Entrar", de: "Betreten", it: "Entra" },
@@ -51,8 +53,9 @@ dirTitle: { ja: "展示室のご案内", en: "Gallery guide", ko: "전시실 안
 mapTitle: { ja: "館内マップ", en: "Museum map", ko: "관내 지도", es: "Mapa del museo", fr: "Plan du musée", zh: "馆内地图", zht: "館內地圖", pt: "Mapa do museu", de: "Museumsplan", it: "Mappa del museo" },
 mapGo: { ja: "ここへ行く", en: "Go here", ko: "여기로 가기", es: "Ir aquí", fr: "Aller ici", zh: "去这里", zht: "去這裡", pt: "Ir para cá", de: "Hierhin gehen", it: "Vai qui" },
 mapToWork: { ja: "この作品の前へ", en: "Go to this work", ko: "이 작품 앞으로", es: "Ir a esta obra", fr: "Aller à cette œuvre", zh: "前往这件作品", zht: "前往這件作品", pt: "Ir para esta obra", de: "Zu diesem Werk", it: "Vai a quest'opera" },
-mapHint: { ja: "作品の点や、行きたい場所をタップ", en: "Tap a work's dot, or a spot you want to visit", ko: "작품의 점이나 가고 싶은 장소를 탭", es: "Toca el punto de una obra o un lugar", fr: "Touchez le point d'une œuvre ou un lieu", zh: "点按作品的圆点或想去的位置", zht: "點按作品的圓點或想去的位置", pt: "Toque no ponto de uma obra ou num local", de: "Tippen Sie auf einen Werkpunkt oder einen Ort", it: "Tocca il punto di un'opera o un luogo" },
+mapHint: { ja: "作品の点、部屋の中心、行きたい場所をタップ", en: "Tap a work's dot, a room's centre, or a spot you want to visit", ko: "작품의 점, 방의 중심, 가고 싶은 장소를 탭", es: "Toca el punto de una obra, el centro de una sala o un lugar", fr: "Touchez le point d'une œuvre, le centre d'une salle ou un lieu", zh: "点按作品的圆点、房间的中心或想去的位置", zht: "點按作品的圓點、房間的中心或想去的位置", pt: "Toque no ponto de uma obra, no centro de uma sala ou num local", de: "Tippen Sie auf einen Werkpunkt, eine Raummitte oder einen Ort", it: "Tocca il punto di un'opera, il centro di una sala o un luogo" },
 mapSpot: { ja: "館内のこの場所", en: "This spot in the museum", ko: "관내의 이 장소", es: "Este lugar del museo", fr: "Cet endroit du musée", zh: "馆内的这个位置", zht: "館內的這個位置", pt: "Este lugar do museu", de: "Diese Stelle im Museum", it: "Questo punto del museo" },
+mapCentre: { ja: "部屋の中心", en: "Room centre", ko: "방의 중심", es: "Centro de la sala", fr: "Centre de la salle", zh: "房间中心", zht: "房間中心", pt: "Centro da sala", de: "Raummitte", it: "Centro della sala" },
 dash: { ja: "ダッシュ", en: "Dash", ko: "대시", es: "Correr", fr: "Courir", zh: "疾跑", zht: "疾跑", pt: "Correr", de: "Sprinten", it: "Scatto" },
 jump: { ja: "ジャンプ", en: "Jump", ko: "점프", es: "Saltar", fr: "Sauter", zh: "跳跃", zht: "跳躍", pt: "Saltar", de: "Springen", it: "Salta" },
 };
@@ -90,33 +93,25 @@ function yearLabel(y) {
 }
 
 /* ---------------- layout ----------------
-   A real museum floor plan on a roughly square footprint
-   (owner, 2026-12-23: the suite strip was far too long —
-   lay the rooms out on a plan about as wide as it is deep,
-   and furnish it like a real museum). A lobby, then one
-   suite of rooms per era, oldest first. Each suite is a
-   main hall — Europe on the west wall wrapping onto the
-   north wall's west half, Asia mirrored on the east —
-   split into a sequence of near-square halls when an era
-   is large, plus, for the eras that have them, a side
-   gallery for the other regions (Africa, the Americas,
-   Oceania, Space). The side gallery hangs off alternating
-   sides of the suite's last hall and joins it through TWO
-   doorways, so every suite can be walked as a loop. Halls
-   are packed into horizontal bands that snake back and
-   forth (era order is the visit order), bands join at
-   centre-aligned turn doorways, and the chunking + band
-   width are chosen so the whole plan's width/depth lands
-   near 1. Rooms, doors and
+   The PHOTOS grammar (owner, 2026-12-23): every gallery is
+   the same 16 m square, the squares sit in a 5 x 5 grid, and
+   the entrance lobby is a merged double cell on the south
+   row, so the whole footprint is about as wide as it is
+   deep. One theme per room: an era crossed with a region
+   group (Europe / Asia / other regions), rooms visited
+   oldest first, works in year order inside a room. Doors
+   sit centred on every shared wall (an enfilade grid), so
+   the room graph is fully connected. Rooms, doors and
    placements below are the single source of truth: the 3D
    builder, the collision union, the glide router and both
    maps all read them. Paintings / prints / photographs hang
-   framed at close to real size where dimension data exists;
-   works without usable dims use a genre-standard size.
-   Sculpture, architecture and craft have no real 3D models
-   unless published scan data exists (models3d.js), so they are
-   shown honestly as photo panels with a pedestal in front —
-   never as fabricated solids. */
+   framed at close to real size where dimension data exists
+   (height from the recorded dims, width from the image's own
+   aspect, capped to the room); works without usable dims use
+   a genre-standard size. Sculpture, architecture and craft
+   have no real 3D models unless published scan data exists
+   (models3d.js), so they are shown honestly as photo panels
+   with a pedestal in front — never as fabricated solids. */
 var WALLH = 4.4, EYE = 1.6, LOBBY = 8;
 var WALLCATS = { painting: 1, print: 1, photography: 1 };
 function dispSize(w) {
@@ -139,7 +134,7 @@ function dispSize(w) {
 }
 
 var DATA = (window.ART_DATA && window.ART_DATA.works) || [];
-var rooms = [];       /* {id, era, kind:'lobby'|'hall'|'annex', x0, x1, zN, zS, hub:{x,z}, eraFirst} */
+var rooms = [];       /* {id, era, region, kind:'lobby'|'hall'|'annex', x0, x1, zN, zS, hub:{x,z}, eraFirst, side} */
 var doors = [];       /* {a, b (room indices), axis:'x'|'z', at (plane), c (centre along), w} */
 var placements = [];  /* {w, era, room, side, kind, src, dw, dh, x, y, z, rotY, nx, nz, plate, ped, view} */
 var pedColliders = []; /* {x, z} — square, half 0.54 */
@@ -147,6 +142,7 @@ var furniture = [];    /* {kind, x, z, rotY} — gallery furniture from buildLay
 var furnColliders = []; /* {x, z, hx, hz} — furniture collider rects */
 var segments = [];     /* per-era compat {era, z0, z1, count} for the guide + HUD */
 var PLANB = { x0: 0, x1: 0, zN: 0, zS: 0 };
+var SPAWN = { x: 0, z: 6.5 };   /* visitor spawn; buildLayout sets it to the lobby */
 
 function slotWOf(s) { return s.kind === "wall" ? s.w + 0.55 : Math.max(s.w, 0.9) + 0.5; }
 /* Lay a list of works along a chain of walls. Each wall:
@@ -248,272 +244,220 @@ function sanitizeView(p) {
 }
 
 (function buildLayout() {
-  var lobby = { id: "lobby", era: null, kind: "lobby", x0: -6, x1: 6, zN: 0, zS: LOBBY, hub: { x: 0, z: LOBBY / 2 }, eraFirst: false };
-  rooms.push(lobby);
   function snap(v) { return Math.round(v * 20) / 20; }
-  function runAdvance(list) {
-    var a = 0;
-    list.forEach(function (w) { a += slotWOf(dispSize(w)) + 0.65; });
-    return a;
+
+  /* ---- the grid: 5 x 5 cells of 16 m square (the PHOTOS
+     grammar, owner 2026-12-23: lay the art museum out the
+     same way). The lobby is the merged double cell on the
+     south row (columns 1-2, as PHOTOS' entrance hall is a
+     merged double cell); the other 23 cells are galleries,
+     one theme per room. Doors sit centred on every shared
+     wall — an enfilade grid — so the room graph is fully
+     connected and every room can be reached on foot. ---- */
+  var S = 16;
+  var COLS = [-40, -24, -8, 8, 24, 40];      /* cell x edges, west -> east */
+  /* cell rows run north -> south: row 0 is the north row
+     (z -80..-64), row 4 the south row (z -16..0) */
+  /* gallery cells in visit order: start west of the lobby,
+     snake north row by row, end east of the lobby */
+  var SEQ = [
+    [0, 4],
+    [0, 3], [1, 3], [2, 3], [3, 3], [4, 3],
+    [4, 2], [3, 2], [2, 2], [1, 2], [0, 2],
+    [0, 1], [1, 1], [2, 1], [3, 1], [4, 1],
+    [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+    [4, 4], [3, 4]
+  ];
+  function cellRect(col, row) {
+    var zN = -80 + row * S;
+    return { x0: COLS[col], x1: COLS[col + 1], zN: zN, zS: zN + S };
   }
-  function chunkByRun(list, cap) {
-    var chunks = [], cur = [], acc = 0;
-    list.forEach(function (w) {
-      var a = slotWOf(dispSize(w)) + 0.65;
-      if (cur.length && acc + a > cap) { chunks.push(cur); cur = []; acc = 0; }
-      cur.push(w); acc += a;
-    });
-    if (cur.length) chunks.push(cur);
-    return chunks.length ? chunks : [[]];
+  /* spaces: index 0 is the lobby, then the gallery cells in
+     visit order. A space becomes a room once its theme is
+     assigned below. */
+  var spaces = [{ rect: { x0: COLS[1], x1: COLS[3], zN: -S, zS: 0 }, lobby: true }];
+  SEQ.forEach(function (cr) { spaces.push({ rect: cellRect(cr[0], cr[1]), lobby: false }); });
+  var lobby = { id: "lobby", era: null, kind: "lobby",
+    x0: spaces[0].rect.x0, x1: spaces[0].rect.x1, zN: spaces[0].rect.zN, zS: spaces[0].rect.zS,
+    hub: { x: (spaces[0].rect.x0 + spaces[0].rect.x1) / 2, z: (spaces[0].rect.zN + spaces[0].rect.zS) / 2 },
+    eraFirst: false };
+  rooms.push(lobby);
+  spaces[0].room = lobby;
+  SPAWN.x = lobby.hub.x; SPAWN.z = lobby.zS - 1.8;
+
+  /* ---- doors: one centred on every shared wall between two
+     spaces (lobby doors wider). A pair of spaces can share
+     two segments (the lobby's long north wall meets two
+     cells) — one door per segment. ---- */
+  var spaceDoors = spaces.map(function () { return []; });
+  function addDoor(ai, bi, axis, at, c, w) {
+    var d = { a: ai, b: bi, axis: axis, at: at, c: c, w: w };
+    doors.push(d);
+    spaceDoors[ai].push(d); spaceDoors[bi].push(d);
   }
-  var DBLK = 1.85; /* doorway block half-width on a work wall (door/2 + margin) */
-  /* one side of a hall = a two-wall chain: the long side wall,
-     then the matching half of the north wall (Europe wraps
-     west -> north-west, Asia east -> north-east). The south
-     wall stays work-free: entry doorways and the era sign
-     live there, and the north wall keeps a centred gap for
-     the doorway to the next band. */
-  function sideFit(list, depth, halfN, blocks) {
-    return runSlots(list, [{ len: depth, blocked: blocks || [] }, { len: halfN, blocked: [] }], 1.6, 1.2);
-  }
-  function annexFit(E, AW, AD, blockCenter) {
-    var walls = [{ len: AD, blocked: blockCenter == null ? [] : [[blockCenter - DBLK, blockCenter + DBLK]] },
-      { len: AW, blocked: [] }, { len: AW, blocked: [] }];
-    return runSlots(E, walls, 1.3, 1.0);
-  }
-  function planAnnex(E, S) {
-    for (var AW = 7; AW <= 10; AW += 1)
-      for (var AD = 7; AD <= Math.min(16, S - 2); AD += 1) {
-        var centres = [AD / 2, AD - 3.5, (AD / 2 + AD - 3.5) / 2], ok = true;
-        for (var ci2 = 0; ci2 < centres.length; ci2++)
-          if (!annexFit(E, AW, AD, centres[ci2])) { ok = false; break; }
-        if (ok) return { AW: AW, AD: AD };
+  for (var si = 0; si < spaces.length; si++) {
+    for (var sj = si + 1; sj < spaces.length; sj++) {
+      var A = spaces[si].rect, B = spaces[sj].rect, wDoor = (si === 0 || sj === 0) ? 3.0 : 2.4;
+      if (A.x1 === B.x0 || B.x1 === A.x0) {           /* vertical shared wall */
+        var atx = A.x1 === B.x0 ? A.x1 : B.x1;
+        var oz0 = Math.max(A.zN, B.zN), oz1 = Math.min(A.zS, B.zS);
+        if (oz1 - oz0 >= 8) addDoor(si, sj, "x", atx, snap((oz0 + oz1) / 2), wDoor);
       }
-    return null;
-  }
-  /* Worst-case sizing, so any doorway the packing later
-     assigns is already accounted for: a side wall must fit
-     its chain with a doorway block centred (hall-to-hall
-     door), with a block at either annex-centre position
-     (a neighbour's side gallery facing this hall), or — on
-     the side carrying this era's own annex — with the two
-     annex doorway blocks; the north half-walls stop short
-     of a centred doorway gap. */
-  function planHall(Lc, Rc, E, annexSide) {
-    for (var S = 11; S <= 36; S += 0.5) {
-      var halfN = S / 2 - 2.2;
-      var scenarios = [
-        [[S / 2 - DBLK, S / 2 + DBLK]],
-        [[S - 8 - DBLK, S - 8 + DBLK]],
-        [[S - 3.5 - DBLK, S - 3.5 + DBLK]]
-      ];
-      var an = null, annexBlocks = null;
-      if (annexSide) {
-        an = planAnnex(E, S);
-        if (!an) continue;
-        annexBlocks = [[S - an.AD + 1.7 - 1.65, S - an.AD + 1.7 + 1.65], [S - 1.7 - 1.65, S - 1.7 + 1.65]];
+      if (A.zS === B.zN || B.zS === A.zN) {           /* horizontal shared wall */
+        var atz = A.zS === B.zN ? A.zS : B.zS;
+        var ox0 = Math.max(A.x0, B.x0), ox1 = Math.min(A.x1, B.x1);
+        if (ox1 - ox0 >= 8) addDoor(si, sj, "z", atz, snap((ox0 + ox1) / 2), wDoor);
       }
-      var okL = true, okR = true;
-      scenarios.forEach(function (bl) {
-        if (!sideFit(Lc, S, halfN, annexSide < 0 ? annexBlocks : bl)) okL = false;
-        if (!sideFit(Rc, S, halfN, annexSide > 0 ? annexBlocks : bl)) okR = false;
-      });
-      if (!okL || !okR) continue;
-      return { S: S, annex: an };
     }
-    return null;
   }
-  function buildUnits(chunkCap) {
-    var units = [];
-    ERAS.forEach(function (e, ei) {
-      var era = e[0];
-      var items = DATA.filter(function (w) { return eraOf(w.year) === era; })
-        .slice().sort(function (a, b) { return a.year - b.year; });
-      var L = items.filter(function (w) { return w.region === "europe"; });
-      var R = items.filter(function (w) { return w.region === "asia"; });
-      var E = items.filter(function (w) { return w.region !== "europe" && w.region !== "asia"; });
-      var chunksL = chunkByRun(L, chunkCap), chunksR = chunkByRun(R, chunkCap);
-      var nH = Math.max(chunksL.length, chunksR.length);
-      for (var ci = 0; ci < nH; ci++) {
-        var annexSide = (ci === nH - 1 && E.length) ? ((ei % 2 === 0) ? 1 : -1) : 0;
-        var plan = planHall(chunksL[ci] || [], chunksR[ci] || [], E, annexSide);
-        if (!plan && annexSide) { annexSide = 0; plan = planHall(chunksL[ci] || [], chunksR[ci] || [], E, 0); }
-        if (!plan) { if (window.console && console.warn) console.warn("ART museum: no hall fits era chunk", era, ci); continue; }
-        units.push({ era: era, ci: ci, Lc: chunksL[ci] || [], Rc: chunksR[ci] || [],
-          E: annexSide ? E : [], S: plan.S, annexSide: annexSide,
-          AW: plan.annex ? plan.annex.AW : 0, AD: plan.annex ? plan.annex.AD : 0,
-          eraFirst: ci === 0 });
-      }
-    });
-    return units;
+  /* entry side of each space: the side its primary door is
+     on — the door the BFS route from the lobby reaches first
+     (the PHOTOS primary-door rule). The hang order starts on
+     the wall opposite the entry. */
+  var SIDES = ["W", "N", "E", "S"];
+  function doorSideOf(rect, d) {
+    if (d.axis === "x") return d.at === rect.x0 ? "W" : "E";
+    return d.at === rect.zN ? "N" : "S";
   }
-  function unitWidth(u) { return u.S + (u.annexSide ? u.AW : 0); }
-  function hallCenterOff(u) { return (u.annexSide < 0 ? u.AW : 0) + u.S / 2; }
-  /* Bands are horizontal strips of halls in era order,
-     snaking left-to-right then right-to-left, so the visit
-     order is one continuous route. Consecutive bands are
-     aligned hall-centre to hall-centre at the turn, which
-     puts the band doorway at the centre of both halls'
-     shared wall. */
-  function pack(units, targetW) {
-    var bands = [], cur = [], curW = 0;
-    units.forEach(function (u) {
-      var uw = unitWidth(u);
-      if (cur.length && curW + uw > targetW) { bands.push(cur); cur = []; curW = 0; }
-      cur.push(u); curW += uw;
-    });
-    if (cur.length) bands.push(cur);
-    var zS = 0, prevLastCenter = 0;
-    return bands.map(function (band, bi) {
-      var depth = 0;
-      band.forEach(function (u) { depth = Math.max(depth, u.S); });
-      var zN = snap(zS - depth);
-      var dir = bi % 2 === 0 ? 1 : -1;
-      var firstCenter = bi === 0 ? 0 : prevLastCenter;
-      var xs = [], x;
-      if (dir > 0) {
-        x = snap(firstCenter - hallCenterOff(band[0]));
-        band.forEach(function (u) { xs.push(x); x = snap(x + unitWidth(u)); });
-      } else {
-        x = snap(firstCenter - hallCenterOff(band[0]) + unitWidth(band[0]));
-        band.forEach(function (u) { xs.push(snap(x - unitWidth(u))); x = snap(x - unitWidth(u)); });
-      }
-      var lastU = band[band.length - 1], lastX = xs[xs.length - 1];
-      prevLastCenter = snap(lastX + hallCenterOff(lastU));
-      var out = { band: band, xs: xs, zS: snap(zS), zN: zN, depth: depth, dir: dir };
-      zS = zN;
-      return out;
-    });
-  }
-  function planRatio(placedBands) {
-    var x0 = Infinity, x1 = -Infinity;
-    placedBands.forEach(function (pb) {
-      pb.band.forEach(function (u, i) {
-        x0 = Math.min(x0, pb.xs[i]); x1 = Math.max(x1, pb.xs[i] + unitWidth(u));
-      });
-    });
-    x0 = Math.min(x0, -6); x1 = Math.max(x1, 6);
-    var zN = placedBands.length ? placedBands[placedBands.length - 1].zN : 0;
-    var w = x1 - x0, d = LOBBY - zN;
-    return { w: w, d: d, ratio: w / d };
-  }
-  /* choose the chunking + band width that lands the whole
-     plan closest to square (owner, 2026-12-23: the museum
-     is far too long — make the plan roughly square) */
-  var best = null;
-  [22, 26, 30, 34].forEach(function (cap) {
-    var units = buildUnits(cap);
-    [52, 62, 72, 82, 92].forEach(function (tw) {
-      var pb = pack(units, tw);
-      var pr = planRatio(pb);
-      var score = Math.abs(Math.log(pr.ratio));
-      if (!best || score < best.score) best = { score: score, units: units, bands: pb };
-    });
-  });
-  var units = best.units, placedBands = best.bands;
-  /* ---- rooms + doors ---- */
-  placedBands.forEach(function (pb) {
-    pb.band.forEach(function (u, ui) {
-      var ux = pb.xs[ui];
-      var hx0 = snap(ux + (u.annexSide < 0 ? u.AW : 0)), hx1 = snap(hx0 + u.S);
-      var hall = { id: "hall-" + u.era + "-" + u.ci, era: u.era, kind: "hall",
-        x0: hx0, x1: hx1, zN: pb.zN, zS: pb.zS,
-        hub: { x: snap((hx0 + hx1) / 2), z: snap((pb.zN + pb.zS) / 2) }, eraFirst: u.eraFirst };
-      u.hallIdx = rooms.length; u.hall = hall;
-      rooms.push(hall);
-      if (u.annexSide) {
-        var ax0 = u.annexSide > 0 ? hx1 : ux, ax1 = u.annexSide > 0 ? snap(hx1 + u.AW) : hx0;
-        var an = { id: "annex-" + u.era, era: u.era, kind: "annex",
-          x0: ax0, x1: ax1, zN: pb.zN, zS: snap(pb.zN + u.AD),
-          hub: { x: snap((ax0 + ax1) / 2), z: snap(pb.zN + u.AD / 2) }, eraFirst: false, side: u.annexSide };
-        u.annexIdx = rooms.length; u.annex = an;
-        rooms.push(an);
-        var sharedX = u.annexSide > 0 ? hx1 : hx0;
-        doors.push({ a: u.hallIdx, b: u.annexIdx, axis: "x", at: sharedX, c: snap(pb.zN + 1.7), w: 2.6 });
-        doors.push({ a: u.hallIdx, b: u.annexIdx, axis: "x", at: sharedX, c: snap(pb.zN + u.AD - 1.7), w: 2.6 });
-      }
-    });
-  });
-  function touchRoom(u, sideSign) {
-    if (sideSign > 0) return u.annexSide > 0 ? { idx: u.annexIdx, room: u.annex } : { idx: u.hallIdx, room: u.hall };
-    return u.annexSide < 0 ? { idx: u.annexIdx, room: u.annex } : { idx: u.hallIdx, room: u.hall };
-  }
-  placedBands.forEach(function (pb, bi) {
-    var band = pb.band;
-    var order = band.map(function (u, i) { return i; });
-    if (pb.dir < 0) order.reverse();
-    for (var oi = 0; oi + 1 < order.length; oi++) {
-      var uA = band[order[oi]], uB = band[order[oi + 1]];
-      var ra = touchRoom(uA, 1), rb = touchRoom(uB, -1);
-      var ov0 = Math.max(ra.room.zN, rb.room.zN), ov1 = Math.min(ra.room.zS, rb.room.zS);
-      doors.push({ a: ra.idx, b: rb.idx, axis: "x", at: rb.room.x0, c: snap((ov0 + ov1) / 2), w: 3.0 });
-    }
-    if (bi + 1 < placedBands.length) {
-      var lastU = band[band.length - 1];
-      var nextFirst = placedBands[bi + 1].band[0];
-      doors.push({ a: lastU.hallIdx, b: nextFirst.hallIdx, axis: "z", at: pb.zN,
-        c: snap((lastU.hall.x0 + lastU.hall.x1) / 2), w: 3.4 });
-    }
-  });
-  if (placedBands.length) {
-    var firstU = placedBands[0].band[0];
-    doors.push({ a: 0, b: firstU.hallIdx, axis: "z", at: 0, c: 0, w: 3.4 });
-  }
-  /* ---- placements (phase B: real doorway blocks) ---- */
-  function doorBlocksFor(roomIdx, room, side) {
-    var plane = side === "W" ? room.x0 : room.x1, out = [];
-    doors.forEach(function (d) {
-      if (d.axis !== "x" || d.at !== plane) return;
-      if (d.a !== roomIdx && d.b !== roomIdx) return;
-      var along = room.zS - d.c;
-      out.push([along - DBLK, along + DBLK]);
-    });
-    return out;
-  }
-  function northDoorC(roomIdx, room) {
-    var c = null;
-    doors.forEach(function (d) {
-      if (d.axis === "z" && d.at === room.zN && (d.a === roomIdx || d.b === roomIdx)) c = d.c;
-    });
-    return c;
-  }
-  units.forEach(function (u) {
-    var hall = u.hall, hi = u.hallIdx;
-    var D = hall.zS - hall.zN, W = hall.x1 - hall.x0;
-    var ndc = northDoorC(hi, hall);
-    var halfNW = ndc == null ? W / 2 - 0.3 : (ndc - hall.x0) - 2.2;
-    var halfNE = ndc == null ? W / 2 - 0.3 : (hall.x1 - ndc) - 2.2;
-    var gW = { len: D, px: hall.x0, pz: hall.zS, dx: 0, dz: -1, nx: 1, nz: 0 };
-    var gE = { len: D, px: hall.x1, pz: hall.zS, dx: 0, dz: -1, nx: -1, nz: 0 };
-    var gNW = { len: halfNW, px: hall.x0, pz: hall.zN, dx: 1, dz: 0, nx: 0, nz: 1 };
-    var gNE = { len: halfNE, px: hall.x1, pz: hall.zN, dx: -1, dz: 0, nx: 0, nz: 1 };
-    var recsL = runSlots(u.Lc, [{ len: D, blocked: doorBlocksFor(hi, hall, "W") }, { len: halfNW, blocked: [] }], 1.6, 1.2);
-    var recsR = runSlots(u.Rc, [{ len: D, blocked: doorBlocksFor(hi, hall, "E") }, { len: halfNE, blocked: [] }], 1.6, 1.2);
-    if (!recsL || !recsR) { if (window.console && console.warn) console.warn("ART museum: hall chain does not fit", hall.id); }
-    (recsL || []).forEach(function (rec) { emit(rec, rec.wall === 0 ? gW : gNW, hall, "L"); });
-    (recsR || []).forEach(function (rec) { emit(rec, rec.wall === 0 ? gE : gNE, hall, "R"); });
-    if (u.annexSide) {
-      var an = u.annex, ai = u.annexIdx, aS = u.annexSide;
-      var farPlane = aS > 0 ? an.x1 : an.x0, ablocks = [];
+  var entrySide = spaces.map(function () { return "S"; });
+  (function computeEntry() {
+    var prev = { 0: true }, q = [0];
+    while (q.length) {
+      var cur = q.shift();
       doors.forEach(function (d) {
-        if (d.axis === "x" && d.at === farPlane && (d.a === ai || d.b === ai)) {
-          var along = an.zS - d.c;
-          ablocks.push([along - DBLK, along + DBLK]);
-        }
+        var nx = d.a === cur ? d.b : (d.b === cur ? d.a : -1);
+        if (nx < 0 || prev[nx]) return;
+        prev[nx] = true;
+        entrySide[nx] = doorSideOf(spaces[nx].rect, d);
+        q.push(nx);
       });
-      var aGeos = [
-        aS > 0 ? { len: u.AD, px: an.x1, pz: an.zS, dx: 0, dz: -1, nx: -1, nz: 0 }
-               : { len: u.AD, px: an.x0, pz: an.zS, dx: 0, dz: -1, nx: 1, nz: 0 },
-        aS > 0 ? { len: u.AW, px: an.x1, pz: an.zN, dx: -1, dz: 0, nx: 0, nz: 1 }
-               : { len: u.AW, px: an.x0, pz: an.zN, dx: 1, dz: 0, nx: 0, nz: 1 },
-        aS > 0 ? { len: u.AW, px: an.x1, pz: an.zS, dx: -1, dz: 0, nx: 0, nz: -1 }
-               : { len: u.AW, px: an.x0, pz: an.zS, dx: 1, dz: 0, nx: 0, nz: -1 }
-      ];
-      var arecs = runSlots(u.E, [{ len: u.AD, blocked: ablocks }, { len: u.AW, blocked: [] }, { len: u.AW, blocked: [] }], 1.3, 1.0);
-      if (!arecs) { if (window.console && console.warn) console.warn("ART museum: annex chain does not fit", an.id); }
-      (arecs || []).forEach(function (rec) { emit(rec, aGeos[rec.wall], an, "E"); });
+    }
+  })();
+  /* the four walls of a space, in perimeter order W -> N ->
+     E -> S, each with its emit geometry and the blocked
+     interval of its door (if any) */
+  function wallsOf(si2) {
+    var r = spaces[si2].rect;
+    var geos = {
+      W: { len: S, px: r.x0, pz: r.zS, dx: 0, dz: -1, nx: 1, nz: 0 },
+      N: { len: S, px: r.x0, pz: r.zN, dx: 1, dz: 0, nx: 0, nz: 1 },
+      E: { len: S, px: r.x1, pz: r.zN, dx: 0, dz: 1, nx: -1, nz: 0 },
+      S: { len: S, px: r.x1, pz: r.zS, dx: -1, dz: 0, nx: 0, nz: -1 }
+    };
+    var blocks = { W: [], N: [], E: [], S: [] };
+    spaceDoors[si2].forEach(function (d) {
+      var side = doorSideOf(r, d), along;
+      if (side === "W") along = r.zS - d.c;
+      else if (side === "E") along = d.c - r.zN;
+      else if (side === "N") along = d.c - r.x0;
+      else along = r.x1 - d.c;
+      var hb = d.w / 2 + 0.35;
+      blocks[side].push([along - hb, along + hb]);
+    });
+    return SIDES.map(function (side) {
+      var g = geos[side];
+      return { side: side, len: S, blocked: blocks[side], geo: g };
+    });
+  }
+  /* wall order for a room: opposite the entry first, then
+     the flanks, then the entry wall (the PHOTOS hang order);
+     cyclic rotations are tried as fallbacks */
+  function wallOrder(si2) {
+    var walls = wallsOf(si2);
+    var ei = SIDES.indexOf(entrySide[si2]);
+    var oi = (ei + 2) % 4;
+    var order = [walls[oi], walls[(oi + 1) % 4], walls[(oi + 3) % 4], walls[ei]];
+    return order;
+  }
+  function tryFit(list, order) {
+    for (var rot = 0; rot < 4; rot++) {
+      var ws = order.slice(rot).concat(order.slice(0, rot));
+      var recs = runSlots(list, ws.map(function (w2) { return { len: w2.len, blocked: w2.blocked }; }), 1.6, 1.2);
+      if (recs) return { recs: recs, walls: ws };
+    }
+    return null;
+  }
+
+  /* ---- themed groups: era, oldest first; inside an era,
+     Europe, then Asia, then the other regions — the grouping
+     logic of the previous plan, unchanged. Each group is
+     chunked greedily against the real next gallery space,
+     so a chunk always fits the room it will hang in. ---- */
+  var groups = [];
+  ERAS.forEach(function (e) {
+    var era = e[0];
+    var items = DATA.filter(function (w) { return eraOf(w.year) === era; })
+      .slice().sort(function (a, b) { return a.year - b.year; });
+    var defs = [
+      { region: "europe", kind: "hall", side: "L", list: items.filter(function (w) { return w.region === "europe"; }) },
+      { region: "asia", kind: "hall", side: "R", list: items.filter(function (w) { return w.region === "asia"; }) },
+      { region: "other", kind: "annex", side: "E", list: items.filter(function (w) { return w.region !== "europe" && w.region !== "asia"; }) }
+    ];
+    defs.forEach(function (d) {
+      if (d.list.length) groups.push({ era: era, region: d.region, kind: d.kind, side: d.side, list: d.list });
+    });
+  });
+  var chunks = [];   /* {group, list} in visit order */
+  var nextSpace = 1;
+  groups.forEach(function (g) {
+    var rest = g.list.slice();
+    while (rest.length) {
+      if (nextSpace >= spaces.length) {
+        if (window.console && console.warn) console.warn("ART museum grid: out of rooms for", g.era, g.region);
+        break;
+      }
+      var order = wallOrder(nextSpace);
+      var chunk = [], i = 0;
+      while (i < rest.length) {
+        var trial = chunk.concat([rest[i]]);
+        if (tryFit(trial, order)) { chunk = trial; i++; } else break;
+      }
+      if (!chunk.length) {   /* a single work that fits nowhere: should not happen at 16 m */
+        if (window.console && console.warn) console.warn("ART museum grid: work fits no wall chain", rest[0].key);
+        chunk = [rest[0]];
+      }
+      chunks.push({ group: g, list: chunk, space: nextSpace });
+      nextSpace++;
+      rest = rest.slice(chunk.length);
     }
   });
+  /* use every gallery cell: while cells remain, split the
+     fullest chunk (kept in year order) into two rooms */
+  while (nextSpace < spaces.length) {
+    var bi = -1, bn = 1;
+    chunks.forEach(function (c, i2) { if (c.list.length > bn) { bn = c.list.length; bi = i2; } });
+    if (bi < 0) break;
+    var src = chunks[bi], half = Math.ceil(src.list.length / 2);
+    chunks.splice(bi, 1,
+      { group: src.group, list: src.list.slice(0, half) },
+      { group: src.group, list: src.list.slice(half) });
+    nextSpace++;
+  }
+  chunks.forEach(function (c, i2) { c.space = i2 + 1; });
+
+  /* ---- rooms + placements ---- */
+  var eraSeen = {};
+  var groupCount = {};
+  chunks.forEach(function (c) {
+    var g = c.group, si3 = c.space, r = spaces[si3].rect;
+    var gk = g.era + "/" + g.region;
+    groupCount[gk] = (groupCount[gk] || 0) + 1;
+    var room = { id: "room-" + g.era + "-" + g.region + "-" + groupCount[gk],
+      era: g.era, region: g.region, kind: g.kind,
+      x0: r.x0, x1: r.x1, zN: r.zN, zS: r.zS,
+      hub: { x: snap((r.x0 + r.x1) / 2), z: snap((r.zN + r.zS) / 2) },
+      eraFirst: !eraSeen[g.era], side: 1 };
+    eraSeen[g.era] = true;
+    spaces[si3].room = room;
+    rooms.push(room);
+    var fit = tryFit(c.list, wallOrder(si3));
+    if (!fit) { if (window.console && console.warn) console.warn("ART museum grid: chunk does not fit", room.id); return; }
+    fit.recs.forEach(function (rec) { emit(rec, fit.walls[rec.wall].geo, room, g.side); });
+  });
+  /* door room indices (doors were built over space indices;
+     spaces and rooms share the same order: lobby first, then
+     the gallery cells in visit order) — already identical. */
+
   /* ---- era segments (guide + HUD) ---- */
   ERAS.forEach(function (e) {
     var era = e[0], z0 = null, z1 = null, first = null, count = 0;
@@ -542,14 +486,19 @@ function sanitizeView(p) {
     furniture.push({ kind: kind, x: x, z: z, rotY: rotY || 0 });
     furnColliders.push({ x: x, z: z, hx: hx, hz: hz });
   }
-  addFurn("desk", -4.55, 4.0, Math.PI / 2, 0.62, 1.8);
-  addFurn("rope", -3.55, 4.0, Math.PI / 2, 0.2, 1.85);
-  addFurn("signboard", 2.9, 1.7, -0.35, 0.5, 0.5);
-  addFurn("planter", 5.0, 1.25, 0, 0.52, 0.52);
-  addFurn("planter", -5.0, 1.25, 0, 0.52, 0.52);
-  addFurn("bench", 5.3, 4.8, Math.PI / 2, 0.4, 1.32);
-  addFurn("bench", -5.3, 6.9, Math.PI / 2, 0.4, 1.32);
-  addFurn("bin", 5.35, 6.9, 0, 0.3, 0.3);
+  /* the lobby (a 32 x 16 m double cell): desk and rope on the
+     west side, the sign board by the north doors, benches
+     along the east wall, planters in the corners */
+  addFurn("desk", -21.5, -8.0, Math.PI / 2, 0.62, 1.8);
+  addFurn("rope", -20.4, -8.0, Math.PI / 2, 0.2, 1.85);
+  addFurn("signboard", 1.5, -13.8, -0.35, 0.5, 0.5);
+  addFurn("planter", -22.6, -14.6, 0, 0.52, 0.52);
+  addFurn("planter", 6.6, -14.6, 0, 0.52, 0.52);
+  addFurn("planter", -22.6, -1.4, 0, 0.52, 0.52);
+  addFurn("planter", 6.6, -1.4, 0, 0.52, 0.52);
+  addFurn("bench", 5.6, -4.6, Math.PI / 2, 0.4, 1.32);
+  addFurn("bench", 5.6, -11.4, Math.PI / 2, 0.4, 1.32);
+  addFurn("bin", 6.3, -1.6, 0, 0.3, 0.3);
   var hallCount = 0;
   rooms.forEach(function (r) {
     if (r.kind === "hall") {
@@ -564,18 +513,77 @@ function sanitizeView(p) {
         addFurn("column", snap(cx + W * 0.25), cz, 0, 0.48, 0.48);
       }
       var hasPed = placements.some(function (p) { return p.room === r && p.kind === "pedestal"; });
-      if (hasPed) {
-        var caseX = snap(cx + W * 0.25), caseZ = snap(r.zS - D * 0.34);
-        addFurn("case", caseX, caseZ, 0, 0.98, 0.58);
-        addFurn("rope", caseX, snap(caseZ + 1.08), 0, 1.02, 0.2);
-      }
+      if (hasPed) placeCase(r, cx, cz);
       addFurn("planter", hallCount % 2 ? r.x0 + 1.2 : r.x1 - 1.2, r.zS - 1.2, 0, 0.52, 0.52);
     } else if (r.kind === "annex") {
       var acx = (r.x0 + r.x1) / 2, acz = (r.zN + r.zS) / 2;
       addFurn("bench", r.side > 0 ? acx - 1.15 : acx + 1.15, acz, Math.PI / 2, 0.42, 1.05);
     }
   });
+  /* the glass case (with its rope) goes to the first of a few
+     candidate spots that stays clear of the room's view
+     points, pedestals and other furniture — in a 16 m room
+     the old fixed spot can sit inside a view corridor and
+     trap the view point between the case and its rope */
+  function rectClear(x, z, hx, hz, r) {
+    var ok = true;
+    placements.forEach(function (p) {
+      if (p.room !== r || !ok) return;
+      if (Math.abs(p.view.x - x) < hx + 0.5 && Math.abs(p.view.z - z) < hz + 0.5) ok = false;
+    });
+    if (!ok) return false;
+    pedColliders.forEach(function (c) {
+      if (!ok) return;
+      if (Math.abs(c.x - x) < hx + 0.84 && Math.abs(c.z - z) < hz + 0.84) ok = false;
+    });
+    furnColliders.forEach(function (c) {
+      if (!ok) return;
+      if (c.x < r.x0 || c.x > r.x1 || c.z < r.zN || c.z > r.zS) return;
+      if (Math.abs(c.x - x) < hx + c.hx + 0.25 && Math.abs(c.z - z) < hz + c.hz + 0.25) ok = false;
+    });
+    return ok;
+  }
+  function placeCase(r, cx, cz) {
+    var spots = [[4, 2.56], [-4, 2.56], [4, -2.56], [-4, -2.56], [4, 0], [-4, 0]];
+    for (var i = 0; i < spots.length; i++) {
+      var x = snap(cx + spots[i][0]), z = snap(cz + spots[i][1]);
+      if (!rectClear(x, z, 0.98, 0.58, r)) continue;
+      var ropeZ = null;
+      if (rectClear(x, snap(z + 1.08), 1.02, 0.2, r)) ropeZ = snap(z + 1.08);
+      else if (rectClear(x, snap(z - 1.08), 1.02, 0.2, r)) ropeZ = snap(z - 1.08);
+      addFurn("case", x, z, 0, 0.98, 0.58);
+      if (ropeZ != null) addFurn("rope", x, ropeZ, 0, 1.02, 0.2);
+      return;
+    }
+  }
+  /* last-resort view repair: if a view point still sits in a
+     collider after sanitising (trapped in a pocket between
+     two pieces of furniture), walk it toward its panel until
+     it clears */
+  function viewClearOf(v) {
+    var ok = true;
+    pedColliders.forEach(function (c) {
+      if (Math.abs(v.x - c.x) < 0.54 + 0.45 && Math.abs(v.z - c.z) < 0.54 + 0.45) ok = false;
+    });
+    if (!ok) return false;
+    furnColliders.forEach(function (c) {
+      if (Math.abs(v.x - c.x) < c.hx + 0.45 && Math.abs(v.z - c.z) < c.hz + 0.45) ok = false;
+    });
+    return ok;
+  }
+  function repairViews() {
+    placements.forEach(function (p) {
+      var v = p.view, r = p.room, guard = 0;
+      while (!viewClearOf(v) && guard++ < 20) {
+        if (Math.hypot(v.x - p.x, v.z - p.z) <= 1.05) break;
+        v.x -= p.nx * 0.25; v.z -= p.nz * 0.25;
+        v.x = Math.max(r.x0 + 0.55, Math.min(r.x1 - 0.55, v.x));
+        v.z = Math.max(r.zN + 0.55, Math.min(r.zS - 0.55, v.z));
+      }
+    });
+  }
   placements.forEach(sanitizeView);
+  repairViews();
 })();
 var CORR_END = PLANB.zN;
 
@@ -689,7 +697,7 @@ var css = [
 ".am-wrap{box-sizing:border-box;height:100svh;height:100dvh;touch-action:none;overscroll-behavior:none}",
 ".am-wrap.am-fs-fake{position:fixed;inset:0;z-index:1000100;width:var(--am-vvw,100dvw);height:var(--am-vvh,100dvh);background:#14100d}",
 "html.am-fs-lock,html.am-fs-lock body{overflow:hidden!important}",
-".am-top{display:flex;align-items:center;gap:10px;padding:10px 12px 8px;flex:0 0 auto}",
+".am-top{display:flex;align-items:center;gap:10px;padding:10px calc(12px + env(safe-area-inset-right,0px)) 8px calc(12px + env(safe-area-inset-left,0px));flex:0 0 auto}",
 ".am-brand{font-family:Georgia,'Hiragino Mincho ProN',serif;font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}",
 ".am-brand small{display:block;font-family:inherit;font-size:10px;letter-spacing:.3em;color:#b9ae97;font-weight:700}",
 ".am-era{flex:1;text-align:center;min-width:0}",
@@ -706,7 +714,7 @@ var css = [
 ".am-focusbar[hidden]{display:none}",
 ".am-focusbar b{display:block;font-family:Georgia,'Hiragino Mincho ProN',serif;font-size:15px;line-height:1.35}",
 ".am-focusbar span{font-size:11.5px;color:#4c463c;letter-spacing:.06em}",
-".am-joy{position:absolute;z-index:60;left:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:116px;height:116px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);display:none;touch-action:none}",
+".am-joy{position:absolute;z-index:60;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:116px;height:116px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);display:none;touch-action:none}",
 ".am-joy.on{display:block}",
 ".am-joy::after{content:'';position:absolute;inset:-46px;border-radius:50%}",
 ".am-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(243,239,227,.85);box-shadow:0 2px 10px rgba(0,0,0,.45)}",
@@ -727,19 +735,19 @@ var css = [
 ".am-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(243,239,227,.25);border-top-color:#f3efe3;animation:amspin 1s linear infinite}",
 "@keyframes amspin{to{transform:rotate(360deg)}}",
 "@media (prefers-reduced-motion: reduce){.am-spin{animation:none}}",
-".am-minimap{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:57;width:108px;height:168px;background:rgba(16,12,9,.74);border:1px solid rgba(193,154,61,.65);border-radius:10px;overflow:hidden;cursor:pointer}",
+".am-minimap{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:57;width:108px;height:168px;background:rgba(16,12,9,.74);border:1px solid rgba(193,154,61,.65);border-radius:10px;overflow:hidden;cursor:pointer}",
 ".am-minimap svg{display:block;width:100%;height:100%}",
 ".am-mapmodal{position:absolute;inset:0;z-index:65;background:rgba(12,9,7,.94);display:flex;flex-direction:column}",
 ".am-mapmodal[hidden]{display:none}",
-".am-maphead{display:flex;align-items:center;gap:10px;padding:12px 12px 6px}",
+".am-maphead{display:flex;align-items:center;gap:10px;padding:12px calc(12px + env(safe-area-inset-right,0px)) 6px calc(12px + env(safe-area-inset-left,0px))}",
 ".am-maphead b{flex:1;font-family:Georgia,'Hiragino Mincho ProN',serif;font-size:16px;letter-spacing:.08em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
 ".am-maphint{padding:0 14px 6px;font-size:12px;color:#b9ae97;letter-spacing:.04em}",
 ".am-mapbody{flex:1;min-height:0;overflow:hidden;position:relative;touch-action:none}",
 ".am-mapbody svg{display:block}",
-".am-mapfoot{display:flex;align-items:center;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(193,154,61,.35)}",
+".am-mapfoot{display:flex;align-items:center;gap:10px;padding:10px calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));border-top:1px solid rgba(193,154,61,.35)}",
 ".am-mapinfo{flex:1;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
 "@media (pointer: coarse){.am-hint{top:calc(190px + env(safe-area-inset-top,0px))}}",
-".am-acts{position:absolute;z-index:60;right:20px;bottom:calc(176px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:12px;align-items:center;pointer-events:none}",
+".am-acts{position:absolute;z-index:60;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(176px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:12px;align-items:center;pointer-events:none}",
 ".am-acts.on{display:flex}",
 ".am-actbtn{appearance:none;pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);color:#f3efe3;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;padding:0}",
 ".am-actbtn svg{width:27px;height:27px;display:block}",
@@ -748,7 +756,8 @@ var css = [
 ".am-actbtn.on{background:rgba(243,239,227,.88);color:#14100d}",
 ".am-actbtn:active{background:rgba(243,239,227,.88);color:#14100d}",
 ".am-actbtn:focus-visible{outline:2px solid #c19a3d;outline-offset:3px}",
-"@media (orientation: landscape){.am-acts{flex-direction:row;align-items:flex-end;bottom:calc(20px + env(safe-area-inset-bottom,0px))}}",
+"@media (orientation: landscape){.am-acts{flex-direction:row;align-items:flex-end;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px))}}",
+"@media (orientation: landscape) and (max-height:520px){.am-minimap{width:84px;height:131px;left:calc(10px + env(safe-area-inset-left,0px))}.am-joy{width:96px;height:96px;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}.am-joy::after{inset:-30px}}",
 ].join("\n");
 var styleEl = document.createElement("style");
 styleEl.id = "am-css";
@@ -865,7 +874,7 @@ document.body.appendChild(overlay);
 /* ---------------- state ---------------- */
 var M = {
   open: false, built: false, building: false, failed: "",
-  x: 0, z: LOBBY - 1.5, yaw: 0, pitch: 0, vx: 0, vz: 0,
+  x: SPAWN.x, z: SPAWN.z, yaw: 0, pitch: 0, vx: 0, vz: 0,
   focus: null, glide: null, keys: {},
   joyOn: false, joyX: 0, joyY: 0, fs: false,
   dashBtn: false, dashTier: 3.4, yOff: 0, vy: 0, peakY: 0, _actsOn: null,
@@ -1881,14 +1890,13 @@ function buildMapWorld(registry, withWorkLabels) {
     if (r.kind === "lobby") {
       mapLabel(g, cx, cy + 0.4, tt(T.musTitle), 1.0);
       zoneRects.push({ x0: cx - tt(T.musTitle).length * 0.34, x1: cx + tt(T.musTitle).length * 0.34, y0: cy - 0.75, y1: cy + 0.75 });
-    } else if (r.kind === "hall") {
-      var name = tt(eraDef(r.era)[4]);
-      mapLabel(g, cx, cy + 0.5, r.eraFirst ? name + " · " + eraCountOf(r.era) : name, r.eraFirst ? 1.25 : 0.95);
-      var txt = r.eraFirst ? name + " · " + eraCountOf(r.era) : name;
-      zoneRects.push({ x0: cx - txt.length * 0.36, x1: cx + txt.length * 0.36, y0: cy - 0.85, y1: cy + 0.85 });
-    } else if (r.kind === "annex") {
-      mapLabel(g, cx, cy + 0.35, tt(T.otherRegions), 0.85);
-      zoneRects.push({ x0: cx - tt(T.otherRegions).length * 0.3, x1: cx + tt(T.otherRegions).length * 0.3, y0: cy - 0.6, y1: cy + 0.6 });
+    } else {
+      var eraName = tt(eraDef(r.era)[4]);
+      var regionName = roomRegionName(r);
+      mapLabel(g, cx, cy + 0.15, eraName, r.eraFirst ? 1.2 : 0.98);
+      mapLabel(g, cx, cy + 1.2, regionName, 0.76, "#b9ae97");
+      var half = Math.max(eraName.length * 0.36, regionName.length * 0.3);
+      zoneRects.push({ x0: cx - half, x1: cx + half, y0: cy - 1.05, y1: cy + 1.45 });
     }
   });
   if (registry) {
@@ -2025,6 +2033,19 @@ function buildFullMap() {
     });
     built.g.appendChild(hit);
   });
+  rooms.forEach(function (r) {
+    var v = roomCentreTarget(r);
+    var mark = svgEl("circle", { cx: v.x, cy: -v.z, r: 0.55, fill: "none",
+      stroke: "rgba(232,201,106,.85)", "stroke-width": 0.13 });
+    built.g.appendChild(mark);
+    var hit = svgEl("circle", { cx: v.x, cy: -v.z, r: 2.6, fill: "rgba(0,0,0,0)" });
+    hit.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (mapSuppressClick) return;
+      selectMapRoom(r);
+    });
+    built.g.appendChild(hit);
+  });
   var svg = svgEl("svg", { width: "100%", height: "100%" });
   var viewG = svgEl("g", {});
   viewG.appendChild(built.g);
@@ -2138,6 +2159,64 @@ function selectMapSpot(x, zMap) {
   mapGoBtn.disabled = false;
   if (selRing) { selRing.setAttribute("cx", x); selRing.setAttribute("cy", -z); selRing.setAttribute("opacity", 1); }
 }
+function roomRegionName(r) {
+  if (!r || r.kind === "lobby") return tt(T.musTitle);
+  return r.region === "other" ? tt(T.otherRegions) : tt(REGIONS[r.region] || {});
+}
+function roomThemeName(r) {
+  if (!r || r.kind === "lobby") return tt(T.musTitle);
+  return tt(eraDef(r.era)[4]) + " · " + roomRegionName(r);
+}
+/* the room-centre map action (owner, 2026-12-23): the target
+   is the room's geometric centre, pushed clear of pedestals,
+   furniture and models and clamped inside the room — the
+   same sanitising the works' view points get */
+function roomCentreTarget(r) {
+  var v = { x: (r.x0 + r.x1) / 2, z: (r.zN + r.zS) / 2 };
+  function clampRoom() {
+    v.x = Math.max(r.x0 + 0.55, Math.min(r.x1 - 0.55, v.x));
+    v.z = Math.max(r.zN + 0.55, Math.min(r.zS - 0.55, v.z));
+  }
+  function push(list, square) {
+    list.forEach(function (c) {
+      var hx = square ? 0.54 : c.hx, hz = square ? 0.54 : c.hz;
+      var dx = v.x - c.x, dz = v.z - c.z;
+      if (Math.abs(dx) < hx + 0.48 && Math.abs(dz) < hz + 0.48) {
+        if (hx + 0.48 - Math.abs(dx) < hz + 0.48 - Math.abs(dz)) v.x = c.x + (dx >= 0 ? hx + 0.48 : -(hx + 0.48));
+        else v.z = c.z + (dz >= 0 ? hz + 0.48 : -(hz + 0.48));
+      }
+    });
+  }
+  for (var pass = 0; pass < 2; pass++) {
+    push(pedColliders, true);
+    push(furnColliders, false);
+    if (typeof modelColliders !== "undefined" && modelColliders) push(modelColliders, false);
+  }
+  clampRoom();
+  return v;
+}
+/* face the room's works on arrival: look along the average
+   inward normal of the room's placements, reversed; the
+   lobby faces north, toward the galleries */
+function roomFaceYaw(r) {
+  var sx = 0, sz = 0, n = 0;
+  placements.forEach(function (p) {
+    if (p.room !== r) return;
+    sx += p.nx; sz += p.nz; n++;
+  });
+  if (!n) return 0;
+  var dx = -sx / n, dz = -sz / n;
+  if (Math.hypot(dx, dz) < 0.05) return 0;
+  return Math.atan2(-dx, -dz);
+}
+function selectMapRoom(r) {
+  var v = roomCentreTarget(r);
+  M.mapSel = { kind: "room", x: v.x, z: v.z, room: r, yaw: roomFaceYaw(r) };
+  mapInfo.textContent = roomThemeName(r) + " · " + tt(T.mapCentre);
+  mapGoBtn.textContent = tt(T.mapGo);
+  mapGoBtn.disabled = false;
+  if (selRing) { selRing.setAttribute("cx", v.x); selRing.setAttribute("cy", -v.z); selRing.setAttribute("opacity", 1); }
+}
 function openMap() {
   if (!M.open || M.glideLock) return;
   if (!M.mapsBuilt) buildMaps();
@@ -2218,6 +2297,10 @@ function travelTo(sel) {
     var legs = routeLegs(v.x, v.z, p.room);
     legs[legs.length - 1].yaw = v.yaw;
     startPathGlide(legs, function () { focusWork(p, false, false); });
+  } else if (sel.kind === "room") {
+    var legsR = routeLegs(sel.x, sel.z, sel.room);
+    legsR[legsR.length - 1].yaw = sel.yaw;
+    startPathGlide(legsR, null);
   } else {
     var r = roomAt(sel.x, sel.z);
     var legs2 = routeLegs(sel.x, sel.z, r);
@@ -2365,8 +2448,9 @@ function bindInput(cv) {
     if (M.focus || M.glideLock) return; /* the stick belongs to walking only */
     var r = view.getBoundingClientRect();
     joyCx = cx; joyCy = cy;
-    joy.style.left = (cx - r.left - 58) + "px";
-    joy.style.top = (cy - r.top - 58) + "px";
+    var hw = joy.offsetWidth / 2;   /* centre on the touch with the stick's actual size (96px under the compact rule, not always 116px) */
+    joy.style.left = (cx - r.left - hw) + "px";
+    joy.style.top = (cy - r.top - hw) + "px";
     joy.style.bottom = "auto";
     joy.classList.add("on");
     M.joyOn = true;
@@ -2385,8 +2469,7 @@ function bindInput(cv) {
     joyId = null; joyTouchId = null; joyPointerId = null;
     M.joyOn = false; M.joyX = 0; M.joyY = 0;
     knob.style.transform = "";
-    joy.style.left = "20px"; joy.style.top = "auto";
-    joy.style.bottom = "calc(92px + env(safe-area-inset-bottom,0px))";
+    joy.style.left = ""; joy.style.top = ""; joy.style.bottom = "";   /* rest position is the stylesheet's (safe-area + compact rules), never an inline pin */
     if (!COARSE) joy.classList.remove("on");
   }
   /* dash (hold) + jump — PHOTOS bindings: the buttons claim
