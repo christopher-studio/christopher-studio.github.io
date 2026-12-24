@@ -475,6 +475,7 @@
      centroid -> PCA axes -> unit-radius normalisation. The math is the
      original buildView computation, extracted unchanged. */
   function molLocal(item){
+    if (item.__loc) return item.__loc;
     var atoms = item.atoms;
     var cx = 0, cy = 0, cz = 0, i;
     for (i = 0; i < atoms.length; i++){ cx += atoms[i].x; cy += atoms[i].y; cz += atoms[i].z; }
@@ -520,7 +521,11 @@
     }
     var s = 1 / R;
     var P = rp.map(function(p){ return new THREE.Vector3(p[0] * s, p[1] * s, p[2] * s); });
-    return { P: P, s: s };
+    /* pure function of the item's atom data — cache it: the LOD build
+       and every full view of the same molecule share one result
+       instead of re-running the PCA/Jacobi solve per consumer */
+    item.__loc = { P: P, s: s };
+    return item.__loc;
   }
   function buildView(item, lo){
     var sphereGeo = lo ? GL.sphereGeoLo : GL.sphereGeo;
@@ -709,6 +714,7 @@
   /* ---------- wall ---------- */
   var nodes = [];
   var fields = [];
+  var wallIO = null;
   function buildLegend(){
     legendEl.innerHTML = "";
     var title = document.createElement("span");
@@ -839,6 +845,9 @@
     var nodeByEl = new Map();
     nodes.forEach(function(n){ nodeByEl.set(n.el, n); });
     if ("IntersectionObserver" in window){
+      /* rebuilds (language switches) must retire the previous observer:
+         it kept watching detached nodes and accumulated per rebuild */
+      if (wallIO){ wallIO.disconnect(); wallIO = null; }
       var io = new IntersectionObserver(function(entries){
         entries.forEach(function(e){
           var rec = nodeByEl.get(e.target);
@@ -848,6 +857,7 @@
         });
       }, { threshold: 0.12 });
       nodes.forEach(function(n){ io.observe(n.el); });
+      wallIO = io;
     } else {
       nodes.forEach(function(n){ n.visible = true; });
     }
@@ -1246,7 +1256,7 @@
        zoom 0 = walk, 1 = overview; LOD = instanced ball-and-stick for
        every molecule, full views only near the focus. */
     zoom: 0, zoomTarget: 0, ovC: null, ovR: 60, ovClean: false, ovClassOn: false, ovStatic: false, zoomT: 0,
-    lodBuilt: false, lodItems: [], lodHidden: {}, labelsDirty: true, labelSig: "",
+    lodBuilt: false, lodBuilding: false, lodChunks: null, lodItems: [], lodHidden: {}, labelsDirty: true, labelSig: "",
     /* free camera (user orbit / pan / dolly) + camera flights + selection.
        camMode: "rail" (walk path) | "ov" (overview framing) | "free".
        WK.fly is a camera tween between modes; WK.zoom is derived from
@@ -1376,7 +1386,7 @@
     Object.keys(touched).forEach(function(u){ touched[u].instanceMatrix.needsUpdate = true; });
   }
   function lodSyncWindow(){
-    if (!WK.lodBuilt) return;
+    if (!WK.lodChunks) return;
     var want = {};
     Object.keys(WK.views).forEach(function(k){ want[k] = true; });
     /* distance culling while walking: LOD molecules far from the focus
@@ -1390,84 +1400,168 @@
       if (shouldHide === !!WK.lodHidden[k]) return;
       lodSetItem(k, !shouldHide);
     });
+    /* chunk gate (perf, 2026-12-24): a chunk whose molecules are all
+       LOD-hidden is skipped wholesale by updateLodVis — its instances
+       then cost no vertex processing at all, unlike zero-scaling
+       them inside one always-drawn mesh */
+    if (WK.lodChunks.length){
+      for (var ci = 0; ci < WK.lodChunks.length; ci++) WK.lodChunks[ci].anyVis = false;
+      WK.items.forEach(function(_, k){
+        if (WK.lodHidden[k]) return;
+        var ch = WK.lodChunks[Math.floor(k / LOD_CHUNK)];
+        if (ch) ch.anyVis = true;
+      });
+    }
+  }
+  var _frustum = null, _pm4 = null, _iv4 = null;
+  function updateLodVis(){
+    if (!WK.lodChunks || !WK.lodChunks.length || !WK.camera) return;
+    if (!_frustum){ _frustum = new THREE.Frustum(); _pm4 = new THREE.Matrix4(); _iv4 = new THREE.Matrix4(); }
+    WK.camera.updateMatrixWorld();
+    _iv4.copy(WK.camera.matrixWorld).invert();
+    _pm4.multiplyMatrices(WK.camera.projectionMatrix, _iv4);
+    _frustum.setFromProjectionMatrix(_pm4);
+    for (var i = 0; i < WK.lodChunks.length; i++){
+      var ch = WK.lodChunks[i];
+      var vis = ch.anyVis && _frustum.intersectsSphere(ch.sphere);
+      for (var j = 0; j < ch.meshes.length; j++) ch.meshes[j].visible = vis;
+    }
+  }
+  /* LOD construction, restructured for responsiveness (perf fix,
+     2026-12-24). Two changes, neither touches geometry, materials,
+     instance transforms or the layout:
+     (1) Time-sliced build: molecules are processed LOD_CHUNK at a
+     time and the builder yields to the event loop between slices,
+     so opening the map no longer parks the main thread on ~36k
+     matrix compositions in one synchronous block. Chunks appear
+     progressively; the near full views are built independently by
+     ensureWalkViews and are on screen from the first frame.
+     (2) Chunked meshes: instances live in per-chunk InstancedMeshes
+     (one per element per chunk + one bond mesh per chunk) instead
+     of one mesh per element for the whole sky. A chunk that is
+     fully LOD-hidden or outside the camera frustum is skipped via
+     mesh.visible (updateLodVis) and costs zero vertex processing;
+     zero-scaling its instances inside an always-drawn mesh (the old
+     arrangement) still processed every vertex of all 36,096
+     instances on every frame. */
+  var LOD_CHUNK = 6;
+  function lodAtomMat(e){
+    var col = new THREE.Color(elemOf(e).c);
+    col.convertSRGBToLinear();
+    return new THREE.MeshStandardMaterial({
+      color: col, roughness: 0.34, metalness: 0.05, envMapIntensity: 0.85, bumpMap: (typeof GL !== "undefined" && GL.bumpTex) || null, bumpScale: 0.01, toneMapped: false
+    });
   }
   function buildLOD(){
-    if (WK.lodBuilt || !WK.scene) return;
-    WK.lodBuilt = true;
+    if (WK.lodBuilt || WK.lodBuilding || !WK.scene) return;
+    WK.lodBuilding = true;
     LOD_ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
     var RB = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(-0.32, 0.62, 0.05));
-    var perEl = {}, bondList = [];
     var UP = new THREE.Vector3(0, 1, 0);
-    WK.items.forEach(function(item, k){
-      var rec = { base: new THREE.Matrix4().makeTranslation(WK.pos[k].x, WK.pos[k].y, WK.pos[k].z).multiply(RB), atoms: [], bonds: [] };
-      WK.lodItems[k] = rec;
-      if (!item.atoms) return;
-      var loc = molLocal(item), P = loc.P, s = loc.s;
-      item.atoms.forEach(function(a, i){
-        var arr = perEl[a.e] || (perEl[a.e] = []);
-        arr.push({ rec: rec, k: k, off: P[i], rad: elemOf(a.e).r * s });
-      });
-      item.bonds.forEach(function(b){
-        var pa = P[b[0]], pb = P[b[1]], ord = b[2] || 1;
-        var dir = new THREE.Vector3().subVectors(pb, pa);
-        var len = dir.length(); dir.normalize();
-        var perp = new THREE.Vector3().crossVectors(dir, Math.abs(dir.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0)).normalize();
-        var offs = ord === 2 ? [-0.13 * s, 0.13 * s] : [0];
-        var brad = (ord === 2 ? 0.09 : 0.13) * s;
-        var q = new THREE.Quaternion().setFromUnitVectors(UP, dir);
-        offs.forEach(function(off){
-          var mid = new THREE.Vector3().addVectors(pa, pb).multiplyScalar(0.5).addScaledVector(perp, off);
-          bondList.push({ rec: rec, k: k, mid: mid, q: q, len: len, rad: brad });
-        });
-      });
-    });
     var sphereGeo = new THREE.SphereGeometry(1, 18, 13);
-    var m4 = new THREE.Matrix4(), sc = new THREE.Vector3();
-    Object.keys(perEl).forEach(function(e){
-      var list = perEl[e];
-      var col = new THREE.Color(elemOf(e).c);
-      col.convertSRGBToLinear();
-      var mat = new THREE.MeshStandardMaterial({
-        color: col, roughness: 0.34, metalness: 0.05, envMapIntensity: 0.85, bumpMap: (typeof GL !== "undefined" && GL.bumpTex) || null, bumpScale: 0.01, toneMapped: false
-      });
-      var mesh = new THREE.InstancedMesh(sphereGeo, mat, list.length);
-      mesh.frustumCulled = false;
-      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      list.forEach(function(en, idx){
-        m4.makeTranslation(en.off.x, en.off.y, en.off.z);
-        sc.set(en.rad, en.rad, en.rad);
-        m4.scale(sc);
-        en.rec.atoms.push({ mesh: mesh, idx: idx, local: m4.clone() });
-        mesh.setMatrixAt(idx, en.rec.base.clone().multiply(m4));
-      });
-      mesh.instanceMatrix.needsUpdate = true;
-      WK.scene.add(mesh);
-      var aRec = { mesh: mesh, itemOf: list.map(function(en){ return en.k; }) };
-      (WK.lodMeshes || (WK.lodMeshes = [])).push(aRec);
-      (WK.lodByUuid || (WK.lodByUuid = {}))[mesh.uuid] = aRec;
-    });
     var cylGeo = new THREE.CylinderGeometry(1, 1, 1, 12, 1, true);
+    var atomMats = {};
     var stickMat = new THREE.MeshStandardMaterial({
       color: 0xb9c0c8, metalness: 0.9, roughness: 0.3, envMapIntensity: 0.6,
       bumpMap: (typeof GL !== "undefined" && GL.bumpTex) || null, bumpScale: 0.008
     });
     stickMat.color.convertSRGBToLinear();
-    var bmesh = new THREE.InstancedMesh(cylGeo, stickMat, bondList.length);
-    bmesh.frustumCulled = false;
-    bmesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    bondList.forEach(function(en, idx){
-      m4.compose(en.mid, en.q, sc.set(en.rad, en.len, en.rad));
-      en.rec.bonds.push({ mesh: bmesh, idx: idx, local: m4.clone() });
-      bmesh.setMatrixAt(idx, en.rec.base.clone().multiply(m4));
-    });
-    bmesh.instanceMatrix.needsUpdate = true;
-    WK.scene.add(bmesh);
-    var bRec = { mesh: bmesh, itemOf: bondList.map(function(en){ return en.k; }) };
-    (WK.lodMeshes || (WK.lodMeshes = [])).push(bRec);
-    (WK.lodByUuid || (WK.lodByUuid = {}))[bmesh.uuid] = bRec;
-    WK.lodAtoms = 0; WK.lodBonds = bondList.length;
-    WK.lodItems.forEach(function(r){ WK.lodAtoms += r.atoms.length; });
-    buildOvAnchors();
+    WK.lodChunks = [];
+    WK.lodAtoms = 0; WK.lodBonds = 0;
+    var st = { k: 0, perEl: {}, bonds: [], mols: [] };
+    function finishChunk(){
+      if (!st.mols.length) return;
+      var m4 = new THREE.Matrix4(), sc = new THREE.Vector3();
+      var cen = new THREE.Vector3();
+      st.mols.forEach(function(k){ cen.add(WK.pos[k]); });
+      cen.multiplyScalar(1 / st.mols.length);
+      var rad = 0;
+      st.mols.forEach(function(k){ var d = WK.pos[k].distanceTo(cen); if (d > rad) rad = d; });
+      var chunk = { meshes: [], sphere: new THREE.Sphere(cen, rad + 1.3), anyVis: true };
+      Object.keys(st.perEl).forEach(function(e){
+        var list = st.perEl[e];
+        var mat = atomMats[e] || (atomMats[e] = lodAtomMat(e));
+        var mesh = new THREE.InstancedMesh(sphereGeo, mat, list.length);
+        mesh.frustumCulled = false; /* culling is per chunk, via visible (updateLodVis) */
+        mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        list.forEach(function(en, idx){
+          m4.makeTranslation(en.off.x, en.off.y, en.off.z);
+          sc.set(en.rad, en.rad, en.rad);
+          m4.scale(sc);
+          en.rec.atoms.push({ mesh: mesh, idx: idx, local: m4.clone() });
+          mesh.setMatrixAt(idx, (WK.views[en.k] || WK.lodHidden[en.k]) ? LOD_ZERO : en.rec.base.clone().multiply(m4));
+        });
+        mesh.instanceMatrix.needsUpdate = true;
+        WK.scene.add(mesh);
+        chunk.meshes.push(mesh);
+        var aRec = { mesh: mesh, itemOf: list.map(function(en){ return en.k; }) };
+        (WK.lodMeshes || (WK.lodMeshes = [])).push(aRec);
+        (WK.lodByUuid || (WK.lodByUuid = {}))[mesh.uuid] = aRec;
+        WK.lodAtoms += list.length;
+      });
+      if (st.bonds.length){
+        var bmesh = new THREE.InstancedMesh(cylGeo, stickMat, st.bonds.length);
+        bmesh.frustumCulled = false;
+        bmesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        st.bonds.forEach(function(en, idx){
+          m4.compose(en.mid, en.q, sc.set(en.rad, en.len, en.rad));
+          en.rec.bonds.push({ mesh: bmesh, idx: idx, local: m4.clone() });
+          bmesh.setMatrixAt(idx, (WK.views[en.k] || WK.lodHidden[en.k]) ? LOD_ZERO : en.rec.base.clone().multiply(m4));
+        });
+        bmesh.instanceMatrix.needsUpdate = true;
+        WK.scene.add(bmesh);
+        chunk.meshes.push(bmesh);
+        var bRec = { mesh: bmesh, itemOf: st.bonds.map(function(en){ return en.k; }) };
+        (WK.lodMeshes || (WK.lodMeshes = [])).push(bRec);
+        (WK.lodByUuid || (WK.lodByUuid = {}))[bmesh.uuid] = bRec;
+        WK.lodBonds += st.bonds.length;
+      }
+      WK.lodChunks.push(chunk);
+      st.perEl = {}; st.bonds = []; st.mols = [];
+      lodSyncWindow();
+    }
+    function step(){
+      var t0 = performance.now();
+      while (st.k < WK.items.length){
+        var k = st.k, item = WK.items[k];
+        var rec = { base: new THREE.Matrix4().makeTranslation(WK.pos[k].x, WK.pos[k].y, WK.pos[k].z).multiply(RB), atoms: [], bonds: [] };
+        WK.lodItems[k] = rec;
+        st.mols.push(k);
+        if (item.atoms){
+          var loc = molLocal(item), P = loc.P, s = loc.s;
+          item.atoms.forEach(function(a, i){
+            var arr = st.perEl[a.e] || (st.perEl[a.e] = []);
+            arr.push({ rec: rec, k: k, off: P[i], rad: elemOf(a.e).r * s });
+          });
+          item.bonds.forEach(function(b){
+            var pa = P[b[0]], pb = P[b[1]], ord = b[2] || 1;
+            var dir = new THREE.Vector3().subVectors(pb, pa);
+            var len = dir.length(); dir.normalize();
+            var perp = new THREE.Vector3().crossVectors(dir, Math.abs(dir.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0)).normalize();
+            var offs = ord === 2 ? [-0.13 * s, 0.13 * s] : [0];
+            var brad = (ord === 2 ? 0.09 : 0.13) * s;
+            var q = new THREE.Quaternion().setFromUnitVectors(UP, dir);
+            offs.forEach(function(off){
+              var mid = new THREE.Vector3().addVectors(pa, pb).multiplyScalar(0.5).addScaledVector(perp, off);
+              st.bonds.push({ rec: rec, k: k, mid: mid, q: q, len: len, rad: brad });
+            });
+          });
+        }
+        st.k++;
+        if (st.mols.length >= LOD_CHUNK) finishChunk();
+        if (st.k < WK.items.length && performance.now() - t0 > 10){
+          setTimeout(step, 0);
+          return;
+        }
+      }
+      finishChunk();
+      WK.lodBuilding = false;
+      WK.lodBuilt = true;
+      buildOvAnchors();
+      lodSyncWindow();
+      kick();
+    }
+    step();
   }
   function disposeWalkView(k){
     var v = WK.views[k];
@@ -1580,6 +1674,15 @@
         if (!WK.fly && WK.camMode !== "free"){
           var wf = Math.exp(-Math.pow(c - Math.round(c), 2) / 0.22);
           var dist = WK_DIST / Math.min(1, wpx / hpx) * (1 - 0.13 * wf);
+          /* the focus molecule is boosted to 1.38x (plus breathing
+             bob), and at the old closest distance it overflowed the
+             38° frame and clipped in landscape / fullscreen
+             (user report, 2026-12-23). Never come closer than the
+             distance at which the whole boosted molecule fits the
+             frame's limiting dimension. */
+          var tFit = Math.tan(THREE.MathUtils.degToRad(WK.camera.fov / 2));
+          var needD = ((1.028 * (1 + 0.38 * wf)) + 0.05) * 1.04 / (tFit * Math.min(1, wpx / hpx));
+          if (dist < needD) dist = needD;
           if (!_wp){ _wp = new THREE.Vector3(); _op = new THREE.Vector3(); _lt = new THREE.Vector3(); }
           _wp.copy(_lk).addScaledVector(_dv, dist);
           /* overview camera: pull straight back until the whole
@@ -1599,6 +1702,7 @@
            next interaction (kick clears ovStatic) or a size change */
         var settledOv = (WK.camMode === "free" && !WK.dragging && !WK.fly && WK.zoom > 0.55 && freeCalm());
         if (!(settledOv && WK.ovStatic && !sizeChanged)){
+          updateLodVis();
           GL.renderer.setSize(wpx, hpx, false);
           GL.renderer.render(WK.scene, WK.camera);
           var ctx = walkCanvas.getContext("2d");
@@ -1644,6 +1748,11 @@
   function railCamFor(idx){
     var aspect = (walkCanvas.clientHeight > 0) ? walkCanvas.clientWidth / walkCanvas.clientHeight : 1;
     var dist = WK_DIST / Math.min(1, aspect) * (1 - 0.13);
+    /* same focus-fit floor as walkFrameInner (2026-12-23 clipping):
+       a flight must not end closer than the fit distance either */
+    var tFit = Math.tan(THREE.MathUtils.degToRad((WK.camera ? WK.camera.fov : 38) / 2));
+    var needD = ((1.028 * 1.38) + 0.05) * 1.04 / (tFit * Math.min(1, aspect));
+    if (dist < needD) dist = needD;
     var look = WK.pos[idx].clone();
     return { pos: look.clone().addScaledVector(wkDir(idx), dist), look: look };
   }
@@ -2641,9 +2750,10 @@
 
   /* ---------- init ---------- */
   state.booted = true;
-  buildLegend();
-  buildWall();
-  buildListControls();
+  /* applyLang() itself runs buildLegend + buildWall + buildListControls.
+     This block used to run all three once more before it, so first boot
+     built the entire wall DOM (446 nodes + the rest list) twice inside
+     the map tab's unresponsive window. One pass is enough. */
   applyLang();
   if (initGL()){
     document.querySelectorAll("[data-m3-gl-fallback]").forEach(function(f){ f.style.display = "none"; });
