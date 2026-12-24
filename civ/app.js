@@ -164,7 +164,7 @@ function detailHTML(n){
   var hero = c ? '<img class="heroimg" src="img/' + n.id + '.jpg" alt="' + esc(nm(n)) + '" onerror="this.outerHTML=\'<div class=&quot;plateHero&quot;>' + esc(nm(n).charAt(0)) + '</div>\'">'
                : '<div class="plateHero">' + esc(nm(n).charAt(0)) + '</div>';
   var meta = '<span>' + esc(T.stage) + ': ' + esc(stageName[n.stage]) + '</span><span>' + esc(T.branch) + ': ' + esc(branchName[n.branch]) + '</span><span>' + esc(T.tier) + ': ' + esc(tierName(n.tier)) + '</span><span>' + esc(T.diff) + ' ' + "★".repeat(n.diff) + '</span>';
-  var h = '<div class="topbar"><button data-act="back">' + esc(stack.length ? T.back : T.close) + '</button><span class="ttl">CIVILIZATION ROADMAP</span><button data-act="close">' + esc(T.close) + '</button></div>' +
+  var h = '<div class="topbar"><button data-act="back"' + (stack.length ? '' : ' style="visibility:hidden" aria-hidden="true" tabindex="-1"') + '>' + esc(stack.length ? T.back : T.close) + '</button><span class="ttl">CIVILIZATION ROADMAP</span><button data-act="close">' + esc(T.close) + '</button></div>' +
     hero + '<div class="body"><h2>' + esc(nm(n)) + '</h2><div class="tagline">' + esc(tg(n)) + '</div><div class="meta">' + meta + '</div>';
   if (T.contentNote) h += '<div class="note">' + esc(T.contentNote) + '</div>';
   if (!c) {
