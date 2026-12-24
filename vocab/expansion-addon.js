@@ -1,6 +1,9 @@
 /* VOCAB expansion addon (2026-12-23): illustrations + meanings for word entries.
    Data: window.VOCAB_ILLUS  (illustrations.js)  vid -> "img/<vid>.webp"
          window.VOCAB_MEANINGS (meanings.js)    "sid|genre" -> {pos, def_en, def_ja, ex_en, ex_ja, src}
+         Meanings may also carry view_en / view_ja (the discipline's
+         viewpoint reading; 2026-12-24 lang-special entries). When present,
+         a viewpoint section is appended at the end of the meaning block.
    Both files are optional: if absent or an entry is missing, the UI is
    exactly as before (no broken images, no empty blocks).
    - Tiles: a small thumb is prepended when an illustration exists.
@@ -12,11 +15,11 @@
   var ILLUS = window.VOCAB_ILLUS || {};
   var MEAN = window.VOCAB_MEANINGS || {};
   var LBL = {
-    ja: { def: '意味', ex: '例文' }, en: { def: 'Meaning', ex: 'Example' },
-    ko: { def: '의미', ex: '예문' }, es: { def: 'Significado', ex: 'Ejemplo' },
-    fr: { def: 'Sens', ex: 'Exemple' }, zh: { def: '释义', ex: '例句' },
-    zht: { def: '釋義', ex: '例句' }, pt: { def: 'Significado', ex: 'Exemplo' },
-    de: { def: 'Bedeutung', ex: 'Beispiel' }, it: { def: 'Significato', ex: 'Esempio' }
+    ja: { def: '意味', ex: '例文', view: '言語学の視点' }, en: { def: 'Meaning', ex: 'Example', view: 'Linguistics viewpoint' },
+    ko: { def: '의미', ex: '예문', view: '언어학의 관점' }, es: { def: 'Significado', ex: 'Ejemplo', view: 'Perspectiva lingüística' },
+    fr: { def: 'Sens', ex: 'Exemple', view: 'Point de vue linguistique' }, zh: { def: '释义', ex: '例句', view: '语言学视角' },
+    zht: { def: '釋義', ex: '例句', view: '語言學視角' }, pt: { def: 'Significado', ex: 'Exemplo', view: 'Perspectiva linguística' },
+    de: { def: 'Bedeutung', ex: 'Beispiel', view: 'Sprachwissenschaftliche Perspektive' }, it: { def: 'Significato', ex: 'Esempio', view: 'Prospettiva linguistica' }
   };
   function uiLang() {
     var s = document.querySelector('select');
@@ -64,6 +67,13 @@
       if (m.ex_en) {
         frag += '<div class="d-sec">' + esc(L.ex) + '</div><div class="d-ex">' + esc(m.ex_en) +
           (m.ex_ja ? '<span class="d-ex-ja">' + esc(m.ex_ja) + '</span>' : '') + '</div>';
+      }
+      if (m.view_en || m.view_ja) {
+        var vw = (uiLang() === 'ja' ? m.view_ja : m.view_en) || m.view_en || m.view_ja || '';
+        if (vw) {
+          frag += '<div class="d-sec">' + esc(L.view) + '</div><div class="d-def">' + esc(vw) + '</div>';
+          if (m.view_en && m.view_ja && uiLang() !== 'ja') frag += '<div class="d-def sub">' + esc(m.view_ja) + '</div>';
+        }
       }
     }
     if (frag) {
