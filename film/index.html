@@ -1866,7 +1866,7 @@ window.__CINEMA_TEST__ = { films: FILMS, state: F, matches: matches, setState: f
 /* ===== STUDIO fresh-review apply 2026-12-21 — FILM F-01..F-10 ===== */
 var WATCH_CHECKED = "2026-12-19"; /* the day the provider data in this page was retrieved (see watchSrc) */
 function watchCheckedHTML(){
-  var days = Math.floor((Date.now() - new Date(WATCH_CHECKED + "T00:00:00Z").getTime()) / 86400000);
+  var _wc = new Date(WATCH_CHECKED + "T00:00:00"); var _now = new Date(); _now.setHours(0, 0, 0, 0); var days = Math.round((_now.getTime() - _wc.getTime()) / 86400000);
   if (!(days >= 0)) days = 0;
   var stale = days > 30;
   return '<p class="prov-checked' + (stale ? " stale" : "") + '">' + esc(t("checkedLabel")) + ": " + WATCH_CHECKED + " (" + esc(t("daysAgo").replace("{n}", days)) + ")" + (stale ? " · " + esc(t("staleTag")) : "") + '</p>';
