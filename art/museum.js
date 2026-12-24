@@ -1,20 +1,23 @@
 /* ART Museum — a walkable 3D gallery for the ART room (2026-12-23).
-   A single corridor of era halls holding all 115 works.
-   Placement basis (shown in the entrance panel): the corridor runs
-   by era, oldest first; Europe hangs on the left wall, Asia on the
-   right wall, and each era's end wall (the partition around the
-   doorway to the next era) holds the other regions — Africa, the
-   Americas, Oceania, Space. Paintings / prints / photographs hang
+   Era suites arranged on a roughly square floor plan, holding all
+   115 works (owner, 2026-12-23: the strip plan was far too long).
+   Placement basis (shown in the entrance panel): the galleries are
+   visited by era, oldest first; Europe hangs on the west wall and
+   wraps onto the west half of the north wall, Asia mirrors it on
+   the east, and each era's side gallery holds the other regions —
+   Africa, the Americas, Oceania, Space. Paintings / prints / photographs hang
    framed at close to real size where dimension data exists (height
    from the recorded dims, width from the image's own aspect, capped
    to the room); works without usable dims use a genre-standard
    size. Sculpture, architecture and craft have no real 3D models,
    so they are shown honestly as photo panels with a pedestal in
    front — never as fabricated solids.
-   Movement grammar follows the Photo Museum v11: swipe drag moves
-   the visitor (vertical = forward/back along the facing direction,
-   horizontal = turn), a virtual stick with the dual pointer+touch
-   claim paths, wheel dollies, tap glides to a work and opens this
+   Movement grammar: a drag anywhere off the stick looks around
+   like a game — horizontal yaws, vertical pitches (clamped to
+   ±70°) — on touch and mouse alike; the virtual stick (dual
+   pointer+touch claim paths) walks, based on the yaw heading so
+   pitch never breaks movement; wheel dollies, tap glides to a
+   work and opens this
    page's own detail view (moved inside the museum subtree so it
    also lives inside fullscreen). Fullscreen uses the common
    fs-swipe route: pseudo-fullscreen on Apple touch devices, native
@@ -27,9 +30,9 @@ var LANGS = ["ja", "en", "ko", "es", "fr", "zh", "zht", "pt", "de", "it"];
 var T = {
 musTitle: { ja: "世界美術館", en: "Art Museum", ko: "세계 미술관", es: "Museo de Arte", fr: "Musée d'Art", zh: "世界美术馆", zht: "世界美術館", pt: "Museu de Arte", de: "Kunstmuseum", it: "Museo d'Arte" },
 basisTitle: { ja: "配置の根拠", en: "How the rooms are arranged", ko: "배치 근거", es: "Cómo se ordenan las salas", fr: "L'ordre des salles", zh: "布局依据", zht: "佈局依據", pt: "Como as salas se organizam", de: "So sind die Säle geordnet", it: "Come sono ordinate le sale" },
-basis: { ja: "配置の根拠：時代の古い順に展示室が連なります。各時代はヨーロッパ（西の壁）とアジア（東の壁）の本展示室に加え、その他の地域（アフリカ・アメリカ・オセアニア・宇宙）の脇展示室を持ち、2つの出入口で回遊できます。", en: "How the museum is laid out: the rooms run in chronological order. Each era has a main hall — Europe on the west wall, Asia on the east — plus a side gallery for the other regions (Africa, the Americas, Oceania, Space) joined by two doorways, so every suite can be walked as a loop.", ko: "배치의 근거: 전시실은 시대 순으로 이어집니다. 각 시대는 유럽(서쪽 벽)과 아시아(동쪽 벽)의 본 전시실에, 아프리카·아메리카·오세아니아·우주의 기타 지역을 위한 곁 전시실을 더하고, 두 개의 출입구로 순환할 수 있습니다.", es: "Cómo está organizado el museo: las salas siguen el orden cronológico. Cada época tiene una sala principal —Europa en la pared oeste, Asia en la este— y una galería lateral para las demás regiones (África, América, Oceanía, el Espacio) unida por dos puertas, para recorrer cada conjunto en circuito.", fr: "Comment le musée est organisé : les salles se succèdent par ordre chronologique. Chaque époque a une salle principale — l'Europe sur le mur ouest, l'Asie sur le mur est — et une galerie latérale pour les autres régions (Afrique, Amériques, Océanie, Espace) reliée par deux portes, pour un parcours en boucle.", zh: "布局依据：展厅按时代先后相连。每个时代设主展厅——欧洲在西墙、亚洲在东墙——另设侧展厅陈列其他地区（非洲、美洲、大洋洲、太空），由两道门连通，可环游一周。", zht: "佈局依據：展廳按時代先後相連。每個時代設主展廳——歐洲在西牆、亞洲在東牆——另設側展廳陳列其他地區（非洲、美洲、大洋洲、太空），由兩道門連通，可環遊一週。", pt: "Como o museu está organizado: as salas seguem a ordem cronológica. Cada época tem uma sala principal — Europa na parede oeste, Ásia na leste — e uma galeria lateral para as outras regiões (África, Américas, Oceania, Espaço) ligada por duas portas, para percorrer cada conjunto em circuito.", de: "So ist das Museum aufgebaut: Die Räume folgen der chronologischen Reihenfolge. Jede Epoche hat einen Hauptsaal — Europa an der Westwand, Asien an der Ostwand — plus eine Seitengalerie für die übrigen Regionen (Afrika, Amerika, Ozeanien, Weltraum), verbunden durch zwei Türen, sodass jede Suite als Rundgang begehbar ist.", it: "Come è organizzato il museo: le sale seguono l'ordine cronologico. Ogni epoca ha una sala principale — l'Europa sulla parete ovest, l'Asia su quella est — e una galleria laterale per le altre regioni (Africa, Americhe, Oceania, Spazio) collegata da due porte, per un percorso ad anello." },
+basis: { ja: "配置の根拠：展示室は時代の古い順に巡っていく配置で、館全体はほぼ正方形の平面に収まります。各時代はヨーロッパ（西の壁）とアジア（東の壁）の本展示室に加え、その他の地域（アフリカ・アメリカ・オセアニア・宇宙）の脇展示室を持ち、2つの出入口で回遊できます。", en: "How the museum is laid out: the galleries are visited in chronological order, and the whole building fits into a roughly square plan. Each era has a main hall — Europe on the west wall, Asia on the east — plus a side gallery for the other regions (Africa, the Americas, Oceania, Space) joined by two doorways, so every suite can be walked as a loop.", ko: "배치의 근거: 전시실은 시대 순으로 둘러보는 배치이며, 건물 전체는 거의 정사각형 평면에 들어갑니다. 각 시대는 유럽(서쪽 벽)과 아시아(동쪽 벽)의 본 전시실에, 아프리카·아메리카·오세아니아·우주의 기타 지역을 위한 곁 전시실을 더하고, 두 개의 출입구로 순환할 수 있습니다.", es: "Cómo está organizado el museo: las salas se recorren en orden cronológico y todo el edificio cabe en una planta casi cuadrada. Cada época tiene una sala principal —Europa en la pared oeste, Asia en la este— y una galería lateral para las demás regiones (África, América, Oceanía, el Espacio) unida por dos puertas, para recorrer cada conjunto en circuito.", fr: "Comment le musée est organisé : les salles se visitent par ordre chronologique et l'ensemble du bâtiment tient dans un plan presque carré. Chaque époque a une salle principale — l'Europe sur le mur ouest, l'Asie sur le mur est — et une galerie latérale pour les autres régions (Afrique, Amériques, Océanie, Espace) reliée par deux portes, pour un parcours en boucle.", zh: "布局依据：展厅按时代先后依次参观，整座建筑收纳在近乎正方形的平面内。每个时代设主展厅——欧洲在西墙、亚洲在东墙——另设侧展厅陈列其他地区（非洲、美洲、大洋洲、太空），由两道门连通，可环游一周。", zht: "佈局依據：展廳按時代先後依次參觀，整座建築收納在近乎正方形的平面內。每個時代設主展廳——歐洲在西牆、亞洲在東牆——另設側展廳陳列其他地區（非洲、美洲、大洋洲、太空），由兩道門連通，可環遊一週。", pt: "Como o museu está organizado: as salas são percorridas em ordem cronológica e todo o edifício cabe numa planta quase quadrada. Cada época tem uma sala principal — Europa na parede oeste, Ásia na leste — e uma galeria lateral para as outras regiões (África, Américas, Oceania, Espaço) ligada por duas portas, para percorrer cada conjunto em circuito.", de: "So ist das Museum aufgebaut: Die Säle werden in chronologischer Reihenfolge durchschritten, und das ganze Gebäude passt in einen annähernd quadratischen Grundriss. Jede Epoche hat einen Hauptsaal — Europa an der Westwand, Asien an der Ostwand — plus eine Seitengalerie für die übrigen Regionen (Afrika, Amerika, Ozeanien, Weltraum), verbunden durch zwei Türen, sodass jede Suite als Rundgang begehbar ist.", it: "Come è organizzato il museo: le sale si percorrono in ordine cronologico e l'intero edificio sta in una pianta quasi quadrata. Ogni epoca ha una sala principale — l'Europa sulla parete ovest, l'Asia su quella est — e una galleria laterale per le altre regioni (Africa, Americhe, Oceania, Spazio) collegata da due porte, per un percorso ad anello." },
 pedestalNote: { ja: "彫刻・建築・工芸は、実物の3Dデータが公開されている作品はそのデータで立体展示し、公開されていない作品は台座と実物写真のパネルで展示している。", en: "Sculptures, architecture and craft works with published 3D data of the real object are shown as 3D models; works without published 3D data are shown as photo panels on pedestals.", ko: "조각·건축·공예는 실물의 3D 데이터가 공개된 작품은 그 데이터로 입체 전시하고, 공개되지 않은 작품은 받침대와 실물 사진 패널로 전시합니다.", es: "Las esculturas, la arquitectura y la artesanía con datos 3D publicados del objeto real se muestran como modelos 3D; las obras sin datos 3D publicados se muestran como paneles fotográficos sobre pedestales.", fr: "Les sculptures, l'architecture et l'artisanat dont les données 3D de l'objet réel sont publiées sont présentés en modèles 3D ; les œuvres sans données 3D publiées sont présentées en panneaux photo sur socles.", zh: "雕塑、建筑与工艺作品中，已公开真实物体3D数据的以3D模型立体展示；未公开3D数据的作品以基座加实物照片面板展示。", zht: "雕塑、建築與工藝作品中，已公開真實物體3D數據的以3D模型立體展示；未公開3D數據的作品以基座加實物照片面板展示。", pt: "Esculturas, arquitetura e artesanato com dados 3D publicados do objeto real são exibidos como modelos 3D; obras sem dados 3D publicados são exibidas como painéis fotográficos sobre pedestais.", de: "Skulpturen, Architektur und Kunsthandwerk mit veröffentlichten 3D-Daten des realen Objekts werden als 3D-Modelle gezeigt; Werke ohne veröffentlichte 3D-Daten werden als Fototafeln auf Sockeln gezeigt.", it: "Sculture, architettura e artigianato con dati 3D pubblicati dell'oggetto reale sono mostrati come modelli 3D; le opere senza dati 3D pubblicati sono mostrate come pannelli fotografici su piedistalli." },
-how: { ja: "歩き方：左のスティックで歩き、スティックをいっぱいに倒すと速歩き、右のボタン長押しでダッシュ、丸ボタンでジャンプ。作品をタップすると近づき、もう一度タップで詳細。空の床をタップで歩行に戻ります。全体マップで部屋と作品を選んで移動もできます。", en: "How to walk: left stick to move; push it fully for a brisk pace, hold the right button to dash, tap the round button to jump. Tap a work to approach it, tap again for details. Tap empty floor to walk again. The full map lets you pick a room or a work and glide there.", ko: "걷는 법: 왼쪽 스틱으로 이동, 스틱을 끝까지 밀면 빠르게 걷고, 오른쪽 버튼을 누르고 있으면 대시, 둥근 버튼으로 점프. 작품을 탭하면 다가가고, 다시 탭하면 상세 정보. 빈 바닥을 탭하면 걷기로 돌아갑니다. 전체 지도에서 방과 작품을 골라 이동할 수도 있습니다.", es: "Cómo caminar: palanca izquierda para moverte; empújala del todo para andar rápido, mantén el botón derecho para correr y toca el botón redondo para saltar. Toca una obra para acercarte y otra vez para ver los detalles. Toca el suelo vacío para volver a caminar. El mapa completo permite elegir una sala o una obra y deslizarte hasta allí.", fr: "Comment marcher : stick gauche pour avancer ; poussé à fond, marche rapide ; bouton droit maintenu pour sprinter, bouton rond pour sauter. Touchez une œuvre pour vous en approcher, touchez-la à nouveau pour les détails. Touchez le sol vide pour remarcher. La carte complète permet de choisir une salle ou une œuvre et d'y glisser.", zh: "行走方式：左摇杆移动；推满为快走，按住右侧按钮冲刺，点圆形按钮跳跃。点作品可走近，再点查看详情。点空地板恢复行走。在全馆地图中也可选择房间或作品滑行前往。", zht: "行走方式：左搖桿移動；推滿為快走，按住右側按鈕衝刺，點圓形按鈕跳躍。點作品可走近，再點查看詳情。點空地板恢復行走。在全館地圖中也可選擇房間或作品滑行前往。", pt: "Como caminhar: manípulo esquerdo para andar; empurre totalmente para andar rápido, segure o botão direito para correr e toque no botão redondo para saltar. Toque numa obra para se aproximar e outra vez para os detalhes. Toque no chão vazio para voltar a andar. O mapa completo permite escolher uma sala ou uma obra e deslizar até lá.", de: "So geht's: linker Stick zum Gehen; ganz durchgedrückt schnelles Gehen, rechte Taste gedrückt halten zum Sprinten, runde Taste zum Springen. Ein Werk antippen, um heranzugehen, noch einmal für Details. Auf leeren Boden tippen, um weiterzugehen. Auf der Gesamtkarte Raum oder Werk wählen und dorthin gleiten.", it: "Come camminare: stick sinistro per muoverti; spinto a fondo, passo svelto; tieni premuto il pulsante destro per scattare, tocca il pulsante rotondo per saltare. Tocca un'opera per avvicinarti, toccala di nuovo per i dettagli. Tocca il pavimento vuoto per tornare a camminare. La mappa completa permette di scegliere una sala o un'opera e scivolare fin lì." },
+how: { ja: "歩き方：左のスティックで歩き、スティックをいっぱいに倒すと速歩き、右のボタン長押しでダッシュ、丸ボタンでジャンプ。作品をタップすると近づき、もう一度タップで詳細。空の床をタップで歩行に戻ります。全体マップで部屋と作品を選んで移動もできます。画面の右側をドラッグすると、上下左右を見回せます。", en: "How to walk: left stick to move; push it fully for a brisk pace, hold the right button to dash, tap the round button to jump. Tap a work to approach it, tap again for details. Tap empty floor to walk again. The full map lets you pick a room or a work and glide there.Drag on the right side of the screen to look up, down and around.", ko: "걷는 법: 왼쪽 스틱으로 이동, 스틱을 끝까지 밀면 빠르게 걷고, 오른쪽 버튼을 누르고 있으면 대시, 둥근 버튼으로 점프. 작품을 탭하면 다가가고, 다시 탭하면 상세 정보. 빈 바닥을 탭하면 걷기로 돌아갑니다. 전체 지도에서 방과 작품을 골라 이동할 수도 있습니다.화면 오른쪽을 드래그하면 위아래와 주변을 둘러볼 수 있습니다.", es: "Cómo caminar: palanca izquierda para moverte; empújala del todo para andar rápido, mantén el botón derecho para correr y toca el botón redondo para saltar. Toca una obra para acercarte y otra vez para ver los detalles. Toca el suelo vacío para volver a caminar. El mapa completo permite elegir una sala o una obra y deslizarte hasta allí.Arrastra en el lado derecho de la pantalla para mirar arriba, abajo y alrededor.", fr: "Comment marcher : stick gauche pour avancer ; poussé à fond, marche rapide ; bouton droit maintenu pour sprinter, bouton rond pour sauter. Touchez une œuvre pour vous en approcher, touchez-la à nouveau pour les détails. Touchez le sol vide pour remarcher. La carte complète permet de choisir une salle ou une œuvre et d'y glisser.Faites glisser sur le côté droit de l'écran pour regarder en haut, en bas et autour.", zh: "行走方式：左摇杆移动；推满为快走，按住右侧按钮冲刺，点圆形按钮跳跃。点作品可走近，再点查看详情。点空地板恢复行走。在全馆地图中也可选择房间或作品滑行前往。拖动屏幕右侧可环视上下左右。", zht: "行走方式：左搖桿移動；推滿為快走，按住右側按鈕衝刺，點圓形按鈕跳躍。點作品可走近，再點查看詳情。點空地板恢復行走。在全館地圖中也可選擇房間或作品滑行前往。拖動屏幕右側可環視上下左右。", pt: "Como caminhar: manípulo esquerdo para andar; empurre totalmente para andar rápido, segure o botão direito para correr e toque no botão redondo para saltar. Toque numa obra para se aproximar e outra vez para os detalhes. Toque no chão vazio para voltar a andar. O mapa completo permite escolher uma sala ou uma obra e deslizar até lá.Arraste no lado direito da tela para olhar para cima, para baixo e ao redor.", de: "So geht's: linker Stick zum Gehen; ganz durchgedrückt schnelles Gehen, rechte Taste gedrückt halten zum Sprinten, runde Taste zum Springen. Ein Werk antippen, um heranzugehen, noch einmal für Details. Auf leeren Boden tippen, um weiterzugehen. Auf der Gesamtkarte Raum oder Werk wählen und dorthin gleiten.Ziehen auf der rechten Bildschirmseite, um dich nach oben, unten und umher umzusehen.", it: "Come camminare: stick sinistro per muoverti; spinto a fondo, passo svelto; tieni premuto il pulsante destro per scattare, tocca il pulsante rotondo per saltare. Tocca un'opera per avvicinarti, toccala di nuovo per i dettagli. Tocca il pavimento vuoto per tornare a camminare. La mappa completa permette di scegliere una sala o un'opera e scivolare fin lì.Trascina sul lato destro dello schermo per guardare in alto, in basso e intorno." },
 enter: { ja: "入る", en: "Enter", ko: "들어가기", es: "Entrar", fr: "Entrer", zh: "进入", zht: "進入", pt: "Entrar", de: "Betreten", it: "Entra" },
 guide: { ja: "ご案内", en: "Guide", ko: "안내", es: "Guía", fr: "Guide", zh: "导览", zht: "導覽", pt: "Guia", de: "Führung", it: "Guida" },
 close: { ja: "閉じる", en: "Close", ko: "닫기", es: "Cerrar", fr: "Fermer", zh: "关闭", zht: "關閉", pt: "Fechar", de: "Schließen", it: "Chiudi" },
@@ -42,7 +45,7 @@ otherRegions: { ja: "その他の地域", en: "Other regions", ko: "기타 지�
 exitLine: { ja: "美術館の終わり — 歩いてきた順路の向こうに、入口ロビーがあります", en: "The end of the museum — the entrance lobby lies back along the way you came", ko: "미술관의 끝 — 걸어온 길 너머에 입구 로비가 있습니다", es: "El final del museo: el vestíbulo de entrada queda volviendo por donde viniste", fr: "La fin du musée — le hall d'entrée se trouve en revenant sur vos pas", zh: "美术馆的尽头——沿来路回去便是入口大厅", zht: "美術館的盡頭——沿來路回去便是入口大廳", pt: "O fim do museu — o saguão de entrada fica voltando pelo caminho percorrido", de: "Das Ende des Museums — die Eingangshalle liegt den Weg zurück, den du gekommen bist", it: "La fine del museo: l'atrio d'ingresso si raggiunge tornando sui propri passi" },
 exitWord: { ja: "出口", en: "EXIT", ko: "출구", es: "SALIDA", fr: "SORTIE", zh: "出口", zht: "出口", pt: "SAÍDA", de: "AUSGANG", it: "USCITA" },
 tapDetail: { ja: "タップで詳細", en: "Tap for details", ko: "탭하면 상세", es: "Toca para ver detalles", fr: "Touchez pour les détails", zh: "点按查看详情", zht: "點按查看詳情", pt: "Toque para detalhes", de: "Tippen für Details", it: "Tocca per i dettagli" },
-hintShort: { ja: "スワイプで歩く · 作品をタップ", en: "Swipe to walk · tap a work", ko: "스와이프로 걷기 · 작품 탭", es: "Desliza para caminar · toca una obra", fr: "Glissez pour marcher · touchez une œuvre", zh: "滑动行走 · 点按作品", zht: "滑動行走 · 點按作品", pt: "Deslize para caminhar · toque numa obra", de: "Wischen zum Gehen · Werk antippen", it: "Scorri per camminare · tocca un'opera" },
+hintShort: { ja: "ドラッグで見回す · 作品をタップ", en: "Drag to look · tap a work", ko: "드래그로 둘러보기 · 작품 탭", es: "Arrastra para mirar · toca una obra", fr: "Glissez pour regarder · touchez une œuvre", zh: "拖动环视 · 点按作品", zht: "拖動環視 · 點按作品", pt: "Arraste para olhar · toque numa obra", de: "Ziehen zum Umsehen · Werk antippen", it: "Trascina per guardarti intorno · tocca un'opera" },
 howTitle: { ja: "歩き方", en: "How to walk", ko: "걷는 법", es: "Cómo caminar", fr: "Comment marcher", zh: "如何行走", zht: "如何行走", pt: "Como caminhar", de: "So geht es", it: "Come camminare" },
 dirTitle: { ja: "展示室のご案内", en: "Gallery guide", ko: "전시실 안내", es: "Guía de salas", fr: "Plan des salles", zh: "展厅指南", zht: "展廳指南", pt: "Guia de salas", de: "Saalplan", it: "Guida alle sale" },
 mapTitle: { ja: "館内マップ", en: "Museum map", ko: "관내 지도", es: "Mapa del museo", fr: "Plan du musée", zh: "馆内地图", zht: "館內地圖", pt: "Mapa do museu", de: "Museumsplan", it: "Mappa del museo" },
@@ -87,17 +90,24 @@ function yearLabel(y) {
 }
 
 /* ---------------- layout ----------------
-   A real museum floor plan, not a single corridor (owner,
-   2026-12-23: stop the straight-line layout, use a real museum
-   plan). A lobby, then one suite of rooms per era, oldest
-   first. Each suite is a main hall — Europe on the west wall,
-   Asia on the east wall — split into a sequence of halls when
-   an era is large, plus, for the eras that have them, a side
+   A real museum floor plan on a roughly square footprint
+   (owner, 2026-12-23: the suite strip was far too long —
+   lay the rooms out on a plan about as wide as it is deep,
+   and furnish it like a real museum). A lobby, then one
+   suite of rooms per era, oldest first. Each suite is a
+   main hall — Europe on the west wall wrapping onto the
+   north wall's west half, Asia mirrored on the east —
+   split into a sequence of near-square halls when an era
+   is large, plus, for the eras that have them, a side
    gallery for the other regions (Africa, the Americas,
    Oceania, Space). The side gallery hangs off alternating
    sides of the suite's last hall and joins it through TWO
-   doorways, so every suite can be walked as a loop. Suites
-   connect through wide central doorways. Rooms, doors and
+   doorways, so every suite can be walked as a loop. Halls
+   are packed into horizontal bands that snake back and
+   forth (era order is the visit order), bands join at
+   centre-aligned turn doorways, and the chunking + band
+   width are chosen so the whole plan's width/depth lands
+   near 1. Rooms, doors and
    placements below are the single source of truth: the 3D
    builder, the collision union, the glide router and both
    maps all read them. Paintings / prints / photographs hang
@@ -133,6 +143,8 @@ var rooms = [];       /* {id, era, kind:'lobby'|'hall'|'annex', x0, x1, zN, zS, 
 var doors = [];       /* {a, b (room indices), axis:'x'|'z', at (plane), c (centre along), w} */
 var placements = [];  /* {w, era, room, side, kind, src, dw, dh, x, y, z, rotY, nx, nz, plate, ped, view} */
 var pedColliders = []; /* {x, z} — square, half 0.54 */
+var furniture = [];    /* {kind, x, z, rotY} — gallery furniture from buildLayout */
+var furnColliders = []; /* {x, z, hx, hz} — furniture collider rects */
 var segments = [];     /* per-era compat {era, z0, z1, count} for the guide + HUD */
 var PLANB = { x0: 0, x1: 0, zN: 0, zS: 0 };
 
@@ -221,21 +233,24 @@ function sanitizeView(p) {
     list.forEach(function (c) {
       var hx = square ? 0.54 : c.hx, hz = square ? 0.54 : c.hz;
       var dx = v.x - c.x, dz = v.z - c.z;
-      if (Math.abs(dx) < hx + 0.45 && Math.abs(dz) < hz + 0.45) {
-        if (hx + 0.45 - Math.abs(dx) < hz + 0.45 - Math.abs(dz)) v.x = c.x + (dx >= 0 ? hx + 0.45 : -(hx + 0.45));
-        else v.z = c.z + (dz >= 0 ? hz + 0.45 : -(hz + 0.45));
+      if (Math.abs(dx) < hx + 0.48 && Math.abs(dz) < hz + 0.48) {
+        if (hx + 0.48 - Math.abs(dx) < hz + 0.48 - Math.abs(dz)) v.x = c.x + (dx >= 0 ? hx + 0.48 : -(hx + 0.48));
+        else v.z = c.z + (dz >= 0 ? hz + 0.48 : -(hz + 0.48));
       }
     });
   }
-  push(pedColliders, true);
-  if (typeof modelColliders !== "undefined" && modelColliders) push(modelColliders, false);
+  for (var pass = 0; pass < 2; pass++) {
+    push(pedColliders, true);
+    push(furnColliders, false);
+    if (typeof modelColliders !== "undefined" && modelColliders) push(modelColliders, false);
+  }
   clampRoom();
 }
 
 (function buildLayout() {
   var lobby = { id: "lobby", era: null, kind: "lobby", x0: -6, x1: 6, zN: 0, zS: LOBBY, hub: { x: 0, z: LOBBY / 2 }, eraFirst: false };
   rooms.push(lobby);
-  var zCursor = 0;
+  function snap(v) { return Math.round(v * 20) / 20; }
   function runAdvance(list) {
     var a = 0;
     list.forEach(function (w) { a += slotWOf(dispSize(w)) + 0.65; });
@@ -251,104 +266,315 @@ function sanitizeView(p) {
     if (cur.length) chunks.push(cur);
     return chunks.length ? chunks : [[]];
   }
-  ERAS.forEach(function (e, ei) {
-    var era = e[0];
-    var items = DATA.filter(function (w) { return eraOf(w.year) === era; })
-      .slice().sort(function (a, b) { return a.year - b.year; });
-    var L = items.filter(function (w) { return w.region === "europe"; });
-    var R = items.filter(function (w) { return w.region === "asia"; });
-    var E = items.filter(function (w) { return w.region !== "europe" && w.region !== "asia"; });
-    var chunksL = chunkByRun(L, 24), chunksR = chunkByRun(R, 24);
-    var nHalls = Math.max(chunksL.length, chunksR.length);
-    var eraFirstZ = null, eraLastZ = null;
-    for (var ci = 0; ci < nHalls; ci++) {
-      var lastHall = ci === nHalls - 1;
-      var hall = null, annexPlan = null;
-      for (var MD = 11; MD <= 64 && !hall; MD += 1) {
-        var MW = 10 + ((ei + ci) % 3);
-        var hx0 = -MW / 2, hx1 = MW / 2, hzS = zCursor, hzN = zCursor - MD;
-        annexPlan = null;
-        var blockedW = [], blockedE = [];
-        if (lastHall && E.length) {
-          var S = (ei % 2 === 0) ? 1 : -1;
-          var AW = 7, plan = null;
-          for (var AWtry = 7; AWtry <= 10 && !plan; AWtry += 1) {
-            for (var AD = 7; AD <= Math.min(16, MD - 1); AD += 1) {
-              var azN = hzN, azS = hzN + AD;
-              var ax0 = S > 0 ? hx1 : hx0 - AWtry, ax1 = S > 0 ? hx1 + AWtry : hx0;
-              var aWalls = [
-                { len: AD, blocked: [] },
-                { len: AWtry, blocked: [] },
-                { len: AWtry, blocked: [] }
-              ];
-              var recs = runSlots(E, aWalls, 1.3, 1.0);
-              if (recs) { plan = { S: S, AW: AWtry, AD: AD, ax0: ax0, ax1: ax1, azN: azN, azS: azS, recs: recs }; break; }
-            }
-          }
-          if (!plan) continue; /* a deeper hall may fit the annex */
-          annexPlan = plan;
-          /* the two doorways block the hall's shared side wall */
-          var doorAlong = [hzS - (plan.azN + 1.7), hzS - (plan.azS - 1.7)];
-          var blocks = doorAlong.map(function (a) { return [a - 1.3 - 0.35, a + 1.3 + 0.35]; });
-          if (S < 0) blockedW = blocks; else blockedE = blocks;
-        }
-        var wallsW = [{ len: MD, blocked: blockedW }];
-        var wallsE = [{ len: MD, blocked: blockedE }];
-        var recsW = runSlots(chunksL[ci] || [], wallsW, 1.6, 1.2);
-        var recsE = runSlots(chunksR[ci] || [], wallsE, 1.6, 1.2);
-        if (!recsW || !recsE) continue;
-        hall = { id: "hall-" + era + "-" + ci, era: era, kind: "hall",
-          x0: hx0, x1: hx1, zN: hzN, zS: hzS,
-          hub: { x: 0, z: (hzN + hzS) / 2 }, eraFirst: ci === 0 };
-        var prevIdx = prevHallIdx();
-        var hallIdx = rooms.length;
-        rooms.push(hall);
-        if (ci === 0) doors.push({ a: prevIdx, b: hallIdx, axis: "z", at: hzS, c: 0, w: 3.4 });
-        else doors.push({ a: prevIdx, b: hallIdx, axis: "z", at: hzS, c: 0, w: 3.2 });
-        var gW = { len: MD, px: hx0, pz: hzS, dx: 0, dz: -1, nx: 1, nz: 0 };
-        var gE = { len: MD, px: hx1, pz: hzS, dx: 0, dz: -1, nx: -1, nz: 0 };
-        recsW.forEach(function (rec) { emit(rec, gW, hall, "L"); });
-        recsE.forEach(function (rec) { emit(rec, gE, hall, "R"); });
-        if (annexPlan) {
-          var an = { id: "annex-" + era, era: era, kind: "annex",
-            x0: annexPlan.ax0, x1: annexPlan.ax1, zN: annexPlan.azN, zS: annexPlan.azS,
-            hub: { x: (annexPlan.ax0 + annexPlan.ax1) / 2, z: (annexPlan.azN + annexPlan.azS) / 2 },
-            eraFirst: false, side: annexPlan.S };
-          var anIdx = rooms.length;
-          rooms.push(an);
-          var sharedX = annexPlan.S > 0 ? hx1 : hx0;
-          doors.push({ a: hallIdx, b: anIdx, axis: "x", at: sharedX, c: annexPlan.azN + 1.7, w: 2.6 });
-          doors.push({ a: hallIdx, b: anIdx, axis: "x", at: sharedX, c: annexPlan.azS - 1.7, w: 2.6 });
-          var aS = annexPlan.S;
-          var aGeos = [
-            aS > 0 ? { len: annexPlan.AD, px: annexPlan.ax1, pz: annexPlan.azS, dx: 0, dz: -1, nx: -1, nz: 0 }
-                   : { len: annexPlan.AD, px: annexPlan.ax0, pz: annexPlan.azS, dx: 0, dz: -1, nx: 1, nz: 0 },
-            aS > 0 ? { len: annexPlan.AW, px: annexPlan.ax1, pz: annexPlan.azN, dx: -1, dz: 0, nx: 0, nz: 1 }
-                   : { len: annexPlan.AW, px: annexPlan.ax0, pz: annexPlan.azN, dx: 1, dz: 0, nx: 0, nz: 1 },
-            aS > 0 ? { len: annexPlan.AW, px: annexPlan.ax1, pz: annexPlan.azS, dx: -1, dz: 0, nx: 0, nz: -1 }
-                   : { len: annexPlan.AW, px: annexPlan.ax0, pz: annexPlan.azS, dx: 1, dz: 0, nx: 0, nz: -1 }
-          ];
-          annexPlan.recs.forEach(function (rec) { emit(rec, aGeos[rec.wall], an, "E"); });
-        }
-        if (eraFirstZ === null) eraFirstZ = hzS;
-        eraLastZ = hzN;
-        zCursor = hzN;
-      }
-      if (!hall) { /* cannot happen with the data on hand; fail loud in the console, never silently */
-        if (window.console && console.warn) console.warn("ART museum: no hall fits era chunk", era, ci);
-      }
-    }
-    segments.push({ era: era, z0: eraFirstZ || 0, z1: eraLastZ || 0, count: items.length });
-  });
-  function prevHallIdx() {
-    for (var i = rooms.length - 1; i >= 0; i--) if (rooms[i].kind === "hall") return i;
-    return 0;
+  var DBLK = 1.85; /* doorway block half-width on a work wall (door/2 + margin) */
+  /* one side of a hall = a two-wall chain: the long side wall,
+     then the matching half of the north wall (Europe wraps
+     west -> north-west, Asia east -> north-east). The south
+     wall stays work-free: entry doorways and the era sign
+     live there, and the north wall keeps a centred gap for
+     the doorway to the next band. */
+  function sideFit(list, depth, halfN, blocks) {
+    return runSlots(list, [{ len: depth, blocked: blocks || [] }, { len: halfN, blocked: [] }], 1.6, 1.2);
   }
+  function annexFit(E, AW, AD, blockCenter) {
+    var walls = [{ len: AD, blocked: blockCenter == null ? [] : [[blockCenter - DBLK, blockCenter + DBLK]] },
+      { len: AW, blocked: [] }, { len: AW, blocked: [] }];
+    return runSlots(E, walls, 1.3, 1.0);
+  }
+  function planAnnex(E, S) {
+    for (var AW = 7; AW <= 10; AW += 1)
+      for (var AD = 7; AD <= Math.min(16, S - 2); AD += 1) {
+        var centres = [AD / 2, AD - 3.5, (AD / 2 + AD - 3.5) / 2], ok = true;
+        for (var ci2 = 0; ci2 < centres.length; ci2++)
+          if (!annexFit(E, AW, AD, centres[ci2])) { ok = false; break; }
+        if (ok) return { AW: AW, AD: AD };
+      }
+    return null;
+  }
+  /* Worst-case sizing, so any doorway the packing later
+     assigns is already accounted for: a side wall must fit
+     its chain with a doorway block centred (hall-to-hall
+     door), with a block at either annex-centre position
+     (a neighbour's side gallery facing this hall), or — on
+     the side carrying this era's own annex — with the two
+     annex doorway blocks; the north half-walls stop short
+     of a centred doorway gap. */
+  function planHall(Lc, Rc, E, annexSide) {
+    for (var S = 11; S <= 36; S += 0.5) {
+      var halfN = S / 2 - 2.2;
+      var scenarios = [
+        [[S / 2 - DBLK, S / 2 + DBLK]],
+        [[S - 8 - DBLK, S - 8 + DBLK]],
+        [[S - 3.5 - DBLK, S - 3.5 + DBLK]]
+      ];
+      var an = null, annexBlocks = null;
+      if (annexSide) {
+        an = planAnnex(E, S);
+        if (!an) continue;
+        annexBlocks = [[S - an.AD + 1.7 - 1.65, S - an.AD + 1.7 + 1.65], [S - 1.7 - 1.65, S - 1.7 + 1.65]];
+      }
+      var okL = true, okR = true;
+      scenarios.forEach(function (bl) {
+        if (!sideFit(Lc, S, halfN, annexSide < 0 ? annexBlocks : bl)) okL = false;
+        if (!sideFit(Rc, S, halfN, annexSide > 0 ? annexBlocks : bl)) okR = false;
+      });
+      if (!okL || !okR) continue;
+      return { S: S, annex: an };
+    }
+    return null;
+  }
+  function buildUnits(chunkCap) {
+    var units = [];
+    ERAS.forEach(function (e, ei) {
+      var era = e[0];
+      var items = DATA.filter(function (w) { return eraOf(w.year) === era; })
+        .slice().sort(function (a, b) { return a.year - b.year; });
+      var L = items.filter(function (w) { return w.region === "europe"; });
+      var R = items.filter(function (w) { return w.region === "asia"; });
+      var E = items.filter(function (w) { return w.region !== "europe" && w.region !== "asia"; });
+      var chunksL = chunkByRun(L, chunkCap), chunksR = chunkByRun(R, chunkCap);
+      var nH = Math.max(chunksL.length, chunksR.length);
+      for (var ci = 0; ci < nH; ci++) {
+        var annexSide = (ci === nH - 1 && E.length) ? ((ei % 2 === 0) ? 1 : -1) : 0;
+        var plan = planHall(chunksL[ci] || [], chunksR[ci] || [], E, annexSide);
+        if (!plan && annexSide) { annexSide = 0; plan = planHall(chunksL[ci] || [], chunksR[ci] || [], E, 0); }
+        if (!plan) { if (window.console && console.warn) console.warn("ART museum: no hall fits era chunk", era, ci); continue; }
+        units.push({ era: era, ci: ci, Lc: chunksL[ci] || [], Rc: chunksR[ci] || [],
+          E: annexSide ? E : [], S: plan.S, annexSide: annexSide,
+          AW: plan.annex ? plan.annex.AW : 0, AD: plan.annex ? plan.annex.AD : 0,
+          eraFirst: ci === 0 });
+      }
+    });
+    return units;
+  }
+  function unitWidth(u) { return u.S + (u.annexSide ? u.AW : 0); }
+  function hallCenterOff(u) { return (u.annexSide < 0 ? u.AW : 0) + u.S / 2; }
+  /* Bands are horizontal strips of halls in era order,
+     snaking left-to-right then right-to-left, so the visit
+     order is one continuous route. Consecutive bands are
+     aligned hall-centre to hall-centre at the turn, which
+     puts the band doorway at the centre of both halls'
+     shared wall. */
+  function pack(units, targetW) {
+    var bands = [], cur = [], curW = 0;
+    units.forEach(function (u) {
+      var uw = unitWidth(u);
+      if (cur.length && curW + uw > targetW) { bands.push(cur); cur = []; curW = 0; }
+      cur.push(u); curW += uw;
+    });
+    if (cur.length) bands.push(cur);
+    var zS = 0, prevLastCenter = 0;
+    return bands.map(function (band, bi) {
+      var depth = 0;
+      band.forEach(function (u) { depth = Math.max(depth, u.S); });
+      var zN = snap(zS - depth);
+      var dir = bi % 2 === 0 ? 1 : -1;
+      var firstCenter = bi === 0 ? 0 : prevLastCenter;
+      var xs = [], x;
+      if (dir > 0) {
+        x = snap(firstCenter - hallCenterOff(band[0]));
+        band.forEach(function (u) { xs.push(x); x = snap(x + unitWidth(u)); });
+      } else {
+        x = snap(firstCenter - hallCenterOff(band[0]) + unitWidth(band[0]));
+        band.forEach(function (u) { xs.push(snap(x - unitWidth(u))); x = snap(x - unitWidth(u)); });
+      }
+      var lastU = band[band.length - 1], lastX = xs[xs.length - 1];
+      prevLastCenter = snap(lastX + hallCenterOff(lastU));
+      var out = { band: band, xs: xs, zS: snap(zS), zN: zN, depth: depth, dir: dir };
+      zS = zN;
+      return out;
+    });
+  }
+  function planRatio(placedBands) {
+    var x0 = Infinity, x1 = -Infinity;
+    placedBands.forEach(function (pb) {
+      pb.band.forEach(function (u, i) {
+        x0 = Math.min(x0, pb.xs[i]); x1 = Math.max(x1, pb.xs[i] + unitWidth(u));
+      });
+    });
+    x0 = Math.min(x0, -6); x1 = Math.max(x1, 6);
+    var zN = placedBands.length ? placedBands[placedBands.length - 1].zN : 0;
+    var w = x1 - x0, d = LOBBY - zN;
+    return { w: w, d: d, ratio: w / d };
+  }
+  /* choose the chunking + band width that lands the whole
+     plan closest to square (owner, 2026-12-23: the museum
+     is far too long — make the plan roughly square) */
+  var best = null;
+  [22, 26, 30, 34].forEach(function (cap) {
+    var units = buildUnits(cap);
+    [52, 62, 72, 82, 92].forEach(function (tw) {
+      var pb = pack(units, tw);
+      var pr = planRatio(pb);
+      var score = Math.abs(Math.log(pr.ratio));
+      if (!best || score < best.score) best = { score: score, units: units, bands: pb };
+    });
+  });
+  var units = best.units, placedBands = best.bands;
+  /* ---- rooms + doors ---- */
+  placedBands.forEach(function (pb) {
+    pb.band.forEach(function (u, ui) {
+      var ux = pb.xs[ui];
+      var hx0 = snap(ux + (u.annexSide < 0 ? u.AW : 0)), hx1 = snap(hx0 + u.S);
+      var hall = { id: "hall-" + u.era + "-" + u.ci, era: u.era, kind: "hall",
+        x0: hx0, x1: hx1, zN: pb.zN, zS: pb.zS,
+        hub: { x: snap((hx0 + hx1) / 2), z: snap((pb.zN + pb.zS) / 2) }, eraFirst: u.eraFirst };
+      u.hallIdx = rooms.length; u.hall = hall;
+      rooms.push(hall);
+      if (u.annexSide) {
+        var ax0 = u.annexSide > 0 ? hx1 : ux, ax1 = u.annexSide > 0 ? snap(hx1 + u.AW) : hx0;
+        var an = { id: "annex-" + u.era, era: u.era, kind: "annex",
+          x0: ax0, x1: ax1, zN: pb.zN, zS: snap(pb.zN + u.AD),
+          hub: { x: snap((ax0 + ax1) / 2), z: snap(pb.zN + u.AD / 2) }, eraFirst: false, side: u.annexSide };
+        u.annexIdx = rooms.length; u.annex = an;
+        rooms.push(an);
+        var sharedX = u.annexSide > 0 ? hx1 : hx0;
+        doors.push({ a: u.hallIdx, b: u.annexIdx, axis: "x", at: sharedX, c: snap(pb.zN + 1.7), w: 2.6 });
+        doors.push({ a: u.hallIdx, b: u.annexIdx, axis: "x", at: sharedX, c: snap(pb.zN + u.AD - 1.7), w: 2.6 });
+      }
+    });
+  });
+  function touchRoom(u, sideSign) {
+    if (sideSign > 0) return u.annexSide > 0 ? { idx: u.annexIdx, room: u.annex } : { idx: u.hallIdx, room: u.hall };
+    return u.annexSide < 0 ? { idx: u.annexIdx, room: u.annex } : { idx: u.hallIdx, room: u.hall };
+  }
+  placedBands.forEach(function (pb, bi) {
+    var band = pb.band;
+    var order = band.map(function (u, i) { return i; });
+    if (pb.dir < 0) order.reverse();
+    for (var oi = 0; oi + 1 < order.length; oi++) {
+      var uA = band[order[oi]], uB = band[order[oi + 1]];
+      var ra = touchRoom(uA, 1), rb = touchRoom(uB, -1);
+      var ov0 = Math.max(ra.room.zN, rb.room.zN), ov1 = Math.min(ra.room.zS, rb.room.zS);
+      doors.push({ a: ra.idx, b: rb.idx, axis: "x", at: rb.room.x0, c: snap((ov0 + ov1) / 2), w: 3.0 });
+    }
+    if (bi + 1 < placedBands.length) {
+      var lastU = band[band.length - 1];
+      var nextFirst = placedBands[bi + 1].band[0];
+      doors.push({ a: lastU.hallIdx, b: nextFirst.hallIdx, axis: "z", at: pb.zN,
+        c: snap((lastU.hall.x0 + lastU.hall.x1) / 2), w: 3.4 });
+    }
+  });
+  if (placedBands.length) {
+    var firstU = placedBands[0].band[0];
+    doors.push({ a: 0, b: firstU.hallIdx, axis: "z", at: 0, c: 0, w: 3.4 });
+  }
+  /* ---- placements (phase B: real doorway blocks) ---- */
+  function doorBlocksFor(roomIdx, room, side) {
+    var plane = side === "W" ? room.x0 : room.x1, out = [];
+    doors.forEach(function (d) {
+      if (d.axis !== "x" || d.at !== plane) return;
+      if (d.a !== roomIdx && d.b !== roomIdx) return;
+      var along = room.zS - d.c;
+      out.push([along - DBLK, along + DBLK]);
+    });
+    return out;
+  }
+  function northDoorC(roomIdx, room) {
+    var c = null;
+    doors.forEach(function (d) {
+      if (d.axis === "z" && d.at === room.zN && (d.a === roomIdx || d.b === roomIdx)) c = d.c;
+    });
+    return c;
+  }
+  units.forEach(function (u) {
+    var hall = u.hall, hi = u.hallIdx;
+    var D = hall.zS - hall.zN, W = hall.x1 - hall.x0;
+    var ndc = northDoorC(hi, hall);
+    var halfNW = ndc == null ? W / 2 - 0.3 : (ndc - hall.x0) - 2.2;
+    var halfNE = ndc == null ? W / 2 - 0.3 : (hall.x1 - ndc) - 2.2;
+    var gW = { len: D, px: hall.x0, pz: hall.zS, dx: 0, dz: -1, nx: 1, nz: 0 };
+    var gE = { len: D, px: hall.x1, pz: hall.zS, dx: 0, dz: -1, nx: -1, nz: 0 };
+    var gNW = { len: halfNW, px: hall.x0, pz: hall.zN, dx: 1, dz: 0, nx: 0, nz: 1 };
+    var gNE = { len: halfNE, px: hall.x1, pz: hall.zN, dx: -1, dz: 0, nx: 0, nz: 1 };
+    var recsL = runSlots(u.Lc, [{ len: D, blocked: doorBlocksFor(hi, hall, "W") }, { len: halfNW, blocked: [] }], 1.6, 1.2);
+    var recsR = runSlots(u.Rc, [{ len: D, blocked: doorBlocksFor(hi, hall, "E") }, { len: halfNE, blocked: [] }], 1.6, 1.2);
+    if (!recsL || !recsR) { if (window.console && console.warn) console.warn("ART museum: hall chain does not fit", hall.id); }
+    (recsL || []).forEach(function (rec) { emit(rec, rec.wall === 0 ? gW : gNW, hall, "L"); });
+    (recsR || []).forEach(function (rec) { emit(rec, rec.wall === 0 ? gE : gNE, hall, "R"); });
+    if (u.annexSide) {
+      var an = u.annex, ai = u.annexIdx, aS = u.annexSide;
+      var farPlane = aS > 0 ? an.x1 : an.x0, ablocks = [];
+      doors.forEach(function (d) {
+        if (d.axis === "x" && d.at === farPlane && (d.a === ai || d.b === ai)) {
+          var along = an.zS - d.c;
+          ablocks.push([along - DBLK, along + DBLK]);
+        }
+      });
+      var aGeos = [
+        aS > 0 ? { len: u.AD, px: an.x1, pz: an.zS, dx: 0, dz: -1, nx: -1, nz: 0 }
+               : { len: u.AD, px: an.x0, pz: an.zS, dx: 0, dz: -1, nx: 1, nz: 0 },
+        aS > 0 ? { len: u.AW, px: an.x1, pz: an.zN, dx: -1, dz: 0, nx: 0, nz: 1 }
+               : { len: u.AW, px: an.x0, pz: an.zN, dx: 1, dz: 0, nx: 0, nz: 1 },
+        aS > 0 ? { len: u.AW, px: an.x1, pz: an.zS, dx: -1, dz: 0, nx: 0, nz: -1 }
+               : { len: u.AW, px: an.x0, pz: an.zS, dx: 1, dz: 0, nx: 0, nz: -1 }
+      ];
+      var arecs = runSlots(u.E, [{ len: u.AD, blocked: ablocks }, { len: u.AW, blocked: [] }, { len: u.AW, blocked: [] }], 1.3, 1.0);
+      if (!arecs) { if (window.console && console.warn) console.warn("ART museum: annex chain does not fit", an.id); }
+      (arecs || []).forEach(function (rec) { emit(rec, aGeos[rec.wall], an, "E"); });
+    }
+  });
+  /* ---- era segments (guide + HUD) ---- */
+  ERAS.forEach(function (e) {
+    var era = e[0], z0 = null, z1 = null, first = null, count = 0;
+    rooms.forEach(function (r) {
+      if (r.era !== era) return;
+      z0 = z0 == null ? r.zS : Math.max(z0, r.zS);
+      z1 = z1 == null ? r.zN : Math.min(z1, r.zN);
+      if (r.kind === "hall" && r.eraFirst) first = r;
+    });
+    DATA.forEach(function (w) { if (eraOf(w.year) === era) count++; });
+    if (z0 == null) return;
+    segments.push({ era: era, z0: z0, z1: z1, count: count,
+      tx: first ? first.hub.x : 0, tz: first ? first.hub.z : 0 });
+  });
   rooms.forEach(function (r) {
     PLANB.x0 = Math.min(PLANB.x0, r.x0); PLANB.x1 = Math.max(PLANB.x1, r.x1);
     PLANB.zN = Math.min(PLANB.zN, r.zN); PLANB.zS = Math.max(PLANB.zS, r.zS);
   });
   PLANB.x0 -= 1.2; PLANB.x1 += 1.2; PLANB.zN -= 1.2; PLANB.zS += 1.2;
+  /* ---- museum furniture (owner, 2026-12-23): the objects a
+     real gallery has — benches, columns, a glass case with a
+     rope barrier, planters, bins, an information desk — each
+     a true 3D build with a collider, kept clear of doorways,
+     room hubs and the wall works' view points */
+  function addFurn(kind, x, z, rotY, hx, hz) {
+    furniture.push({ kind: kind, x: x, z: z, rotY: rotY || 0 });
+    furnColliders.push({ x: x, z: z, hx: hx, hz: hz });
+  }
+  addFurn("desk", -4.55, 4.0, Math.PI / 2, 0.62, 1.8);
+  addFurn("rope", -3.55, 4.0, Math.PI / 2, 0.2, 1.85);
+  addFurn("signboard", 2.9, 1.7, -0.35, 0.5, 0.5);
+  addFurn("planter", 5.0, 1.25, 0, 0.52, 0.52);
+  addFurn("planter", -5.0, 1.25, 0, 0.52, 0.52);
+  addFurn("bench", 5.3, 4.8, Math.PI / 2, 0.4, 1.32);
+  addFurn("bench", -5.3, 6.9, Math.PI / 2, 0.4, 1.32);
+  addFurn("bin", 5.35, 6.9, 0, 0.3, 0.3);
+  var hallCount = 0;
+  rooms.forEach(function (r) {
+    if (r.kind === "hall") {
+      hallCount++;
+      var cx = (r.x0 + r.x1) / 2, cz = (r.zN + r.zS) / 2;
+      var W = r.x1 - r.x0, D = r.zS - r.zN;
+      var frs = D >= 16 ? [0.34, 0.66] : [0.36];
+      frs.forEach(function (fr) { addFurn("bench", cx, snap(r.zS - D * fr), 0, 1.32, 0.42); });
+      if (D >= 14) addFurn("bin", cx + 1.8, snap(r.zS - D * frs[0]), 0, 0.3, 0.3);
+      if (W >= 17 && D >= 17) {
+        addFurn("column", snap(cx - W * 0.25), cz, 0, 0.48, 0.48);
+        addFurn("column", snap(cx + W * 0.25), cz, 0, 0.48, 0.48);
+      }
+      var hasPed = placements.some(function (p) { return p.room === r && p.kind === "pedestal"; });
+      if (hasPed) {
+        var caseX = snap(cx + W * 0.25), caseZ = snap(r.zS - D * 0.34);
+        addFurn("case", caseX, caseZ, 0, 0.98, 0.58);
+        addFurn("rope", caseX, snap(caseZ + 1.08), 0, 1.02, 0.2);
+      }
+      addFurn("planter", hallCount % 2 ? r.x0 + 1.2 : r.x1 - 1.2, r.zS - 1.2, 0, 0.52, 0.52);
+    } else if (r.kind === "annex") {
+      var acx = (r.x0 + r.x1) / 2, acz = (r.zN + r.zS) / 2;
+      addFurn("bench", r.side > 0 ? acx - 1.15 : acx + 1.15, acz, Math.PI / 2, 0.42, 1.05);
+    }
+  });
   placements.forEach(sanitizeView);
 })();
 var CORR_END = PLANB.zN;
@@ -639,7 +865,7 @@ document.body.appendChild(overlay);
 /* ---------------- state ---------------- */
 var M = {
   open: false, built: false, building: false, failed: "",
-  x: 0, z: LOBBY - 1.5, yaw: 0, vx: 0, vz: 0,
+  x: 0, z: LOBBY - 1.5, yaw: 0, pitch: 0, vx: 0, vz: 0,
   focus: null, glide: null, keys: {},
   joyOn: false, joyX: 0, joyY: 0, fs: false,
   dashBtn: false, dashTier: 3.4, yOff: 0, vy: 0, peakY: 0, _actsOn: null,
@@ -664,6 +890,10 @@ window.__ART_MUSEUM__ = {
   doors: doors.map(function (d) {
     return { axis: d.axis, at: d.at, c: d.c, w: d.w };
   }),
+  furniture: furniture.map(function (f, i) {
+    var c = furnColliders[i];
+    return { kind: f.kind, x: f.x, z: f.z, rotY: f.rotY || 0, hx: c.hx, hz: c.hz };
+  }),
   dumpPlacements: function () {
     return placements.map(function (p) {
       return { key: p.w.key, era: p.era, side: p.side, kind: p.kind, src: p.src,
@@ -683,7 +913,7 @@ window.__ART_MUSEUM__ = {
       mapOpen: !!M.mapOpen, detailOpen: detailIsOpen(),
       cam: camera ? { x: +camera.position.x.toFixed(2), y: +camera.position.y.toFixed(2), z: +camera.position.z.toFixed(2) } : null,
       speed: +Math.hypot(M.vx, M.vz).toFixed(2), yOff: +M.yOff.toFixed(3), dashTier: M.dashTier,
-      pos: { x: +M.x.toFixed(2), z: +M.z.toFixed(2), yaw: +M.yaw.toFixed(3) } };
+      pos: { x: +M.x.toFixed(2), z: +M.z.toFixed(2), yaw: +M.yaw.toFixed(3), pitch: +(M.pitch || 0).toFixed(3) } };
   },
   segments: segments.map(function (s) { return { era: s.era, z0: +s.z0.toFixed(1), z1: +s.z1.toFixed(1), count: s.count }; }),
   focusKey: null, fps: 0, cam: null,
@@ -744,7 +974,7 @@ function buildDirs() {
       panel.hidden = true;
       M.glide = null;
       M.pathGlide = null; M.glideLock = false; M.lift = 0;
-      M.x = 0; M.z = s.z0 - 2.2; M.yaw = 0; M.vx = 0; M.vz = 0;
+      M.x = (s.tx != null ? s.tx : 0); M.z = (s.tz != null ? s.tz : s.z0 - 2.2); M.yaw = 0; M.pitch = 0; M.vx = 0; M.vz = 0;
       clearFocus();
     });
     dirs.appendChild(b);
@@ -789,6 +1019,7 @@ focusBar.addEventListener("click", function () {
 var THREE = null, renderer = null, scene = null, camera = null, rayc = null;
 var plates = [];
 var artMeshes = [];
+var furnGroups = [];
 var texLoader = null;
 function loadThree(cb) {
   if (window.THREE) { THREE = window.THREE; loadModelAssets(cb); return; }
@@ -1016,10 +1247,11 @@ function buildScene() {
         ctx.fillText(eraDef(r.era)[3] + "  ·  " + (seg ? seg.count : 0) + " " + tt(T.worksWord), W / 2, 178);
       });
       var sign = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: eraRec.tex, side: THREE.DoubleSide }));
-      sign.scale.set(3.8, 0.8, 1); sign.position.set(0, 3.02, r.zS - 0.4);
+      var signCx = (r.x0 + r.x1) / 2;
+      sign.scale.set(3.8, 0.8, 1); sign.position.set(signCx, 3.02, r.zS - 0.4);
       scene.add(sign);
-      box(0.03, 0.62, 0.03, matGilt, -1.2, 4.1, r.zS - 0.4);
-      box(0.03, 0.62, 0.03, matGilt, 1.2, 4.1, r.zS - 0.4);
+      box(0.03, 0.62, 0.03, matGilt, signCx - 1.2, 4.1, r.zS - 0.4);
+      box(0.03, 0.62, 0.03, matGilt, signCx + 1.2, 4.1, r.zS - 0.4);
     }
     function regionSign(text, x, z, ry) {
       var rec = canvasSign(640, 160, function (ctx, W, H) {
@@ -1052,7 +1284,7 @@ function buildScene() {
       ctx.fillText(tt(T.exitLine), W / 2, 196);
     });
     var exitMesh = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: exitRec.tex }));
-    exitMesh.scale.set(2.9, 0.72, 1); exitMesh.position.set(0, 2.95, lastHall.zN + 0.12);
+    exitMesh.scale.set(2.9, 0.72, 1); exitMesh.position.set((lastHall.x0 + lastHall.x1) / 2, 2.95, lastHall.zN + 0.12);
     scene.add(exitMesh);
   }
   /* works */
@@ -1102,6 +1334,116 @@ function buildScene() {
     p.group = g;
     scene.add(g);
     setupModel(p);
+  });
+  /* ---- gallery furniture: benches, columns, glass cases
+     with a lathe-turned vase inside, rope barriers, planters,
+     bins, the lobby information desk and sign board — real
+     3D objects a real museum has (owner, 2026-12-23), never
+     flat stand-ins. Geometry and materials are shared; the
+     groups are distance-culled with the works. ---- */
+  var matWood = new THREE.MeshLambertMaterial({ color: 0x6e4a2c });
+  var matSteel = new THREE.MeshLambertMaterial({ color: 0x9aa0a6 });
+  var matStone = new THREE.MeshLambertMaterial({ color: 0x8f867a });
+  var matCase = new THREE.MeshLambertMaterial({ color: 0x2c2620 });
+  var matLeaf = new THREE.MeshLambertMaterial({ color: 0x44583a });
+  var matSoil = new THREE.MeshLambertMaterial({ color: 0x241a12 });
+  var matRope = new THREE.MeshLambertMaterial({ color: 0x7a1f24 });
+  var matBronze = new THREE.MeshLambertMaterial({ color: 0x7d6432 });
+  var matGlass = new THREE.MeshLambertMaterial({ color: 0xcfe4e6, transparent: true, opacity: 0.20 });
+  var cylGeo = new THREE.CylinderGeometry(1, 1, 1, 20);
+  var sphGeo = new THREE.SphereGeometry(1, 14, 10);
+  var icoGeo = new THREE.IcosahedronGeometry(1, 1);
+  var vasePts = [];
+  [[0.001, 0], [0.16, 0], [0.20, 0.06], [0.09, 0.18], [0.07, 0.30], [0.11, 0.42], [0.13, 0.48]].forEach(function (pt) {
+    vasePts.push(new THREE.Vector2(pt[0], pt[1]));
+  });
+  var vaseGeo = new THREE.LatheGeometry(vasePts, 22);
+  function fbox(g, w, h, d, mat, x, y, z) {
+    var m = new THREE.Mesh(boxGeo, mat);
+    m.scale.set(w, h, d); m.position.set(x, y, z);
+    g.add(m); return m;
+  }
+  function fcyl(g, r, h, mat, x, y, z) {
+    var m = new THREE.Mesh(cylGeo, mat);
+    m.scale.set(r, h, r); m.position.set(x, y, z);
+    g.add(m); return m;
+  }
+  function buildRopeRun(g) {
+    [-0.95, 0.95].forEach(function (px) {
+      fcyl(g, 0.16, 0.03, matSteel, px, 0.015, 0);
+      fcyl(g, 0.045, 0.95, matSteel, px, 0.475, 0);
+      var knobM = new THREE.Mesh(sphGeo, matSteel);
+      knobM.scale.set(0.07, 0.07, 0.07); knobM.position.set(px, 0.99, 0);
+      g.add(knobM);
+    });
+    var curve = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(-0.95, 0.9, 0), new THREE.Vector3(0, 0.52, 0), new THREE.Vector3(0.95, 0.9, 0));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.032, 6), matRope));
+  }
+  furniture.forEach(function (f) {
+    var g = new THREE.Group();
+    g.position.set(f.x, 0, f.z);
+    g.rotation.y = f.rotY || 0;
+    if (f.kind === "bench") {
+      fbox(g, 2.5, 0.1, 0.55, matWood, 0, 0.46, 0);
+      fbox(g, 0.08, 0.44, 0.5, matSteel, -1.05, 0.22, 0);
+      fbox(g, 0.08, 0.44, 0.5, matSteel, 1.05, 0.22, 0);
+    } else if (f.kind === "column") {
+      fbox(g, 0.95, 0.18, 0.95, matStone, 0, 0.09, 0);
+      fcyl(g, 0.35, WALLH - 0.64, matStone, 0, 0.18 + (WALLH - 0.64) / 2, 0);
+      fbox(g, 0.95, 0.22, 0.95, matStone, 0, WALLH - 0.35, 0);
+    } else if (f.kind === "case") {
+      fbox(g, 1.7, 0.8, 0.85, matCase, 0, 0.4, 0);
+      fbox(g, 1.56, 0.72, 0.72, matGlass, 0, 1.16, 0);
+      fbox(g, 1.66, 0.06, 0.82, matCase, 0, 1.55, 0);
+      fbox(g, 0.3, 0.5, 0.3, matCase, 0, 1.05, 0);
+      var vase = new THREE.Mesh(vaseGeo, matBronze);
+      vase.position.set(0, 1.3, 0);
+      g.add(vase);
+    } else if (f.kind === "rope") {
+      buildRopeRun(g);
+    } else if (f.kind === "planter") {
+      fbox(g, 0.95, 0.5, 0.95, matBronze, 0, 0.25, 0);
+      fbox(g, 0.85, 0.06, 0.85, matSoil, 0, 0.52, 0);
+      [[0, 0.92, 0, 0.44], [-0.22, 0.78, 0.14, 0.33], [0.24, 0.8, -0.12, 0.3]].forEach(function (s) {
+        var m = new THREE.Mesh(icoGeo, matLeaf);
+        m.scale.set(s[3], s[3] * 0.82, s[3]); m.position.set(s[0], s[1], s[2]);
+        g.add(m);
+      });
+    } else if (f.kind === "bin") {
+      fcyl(g, 0.26, 0.62, matSteel, 0, 0.31, 0);
+      var rim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.028, 8, 22), matCase);
+      rim.rotation.x = Math.PI / 2; rim.position.y = 0.62;
+      g.add(rim);
+    } else if (f.kind === "desk") {
+      fbox(g, 3.3, 1.04, 0.78, matWood, 0, 0.52, 0);
+      fbox(g, 3.44, 0.06, 0.9, matGilt, 0, 1.07, 0);
+      var deskSign = canvasSign(1024, 216, function (ctx, W, H) {
+        ctx.font = "700 96px Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', serif";
+        ctx.fillText(tt(T.guide), W / 2, 140);
+      });
+      var dsm = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: deskSign.tex, side: THREE.DoubleSide }));
+      dsm.scale.set(1.5, 0.32, 1); dsm.position.set(0, 1.32, 0.3);
+      g.add(dsm);
+    } else if (f.kind === "signboard") {
+      fbox(g, 0.05, 1.0, 0.05, matSteel, -0.4, 0.5, 0);
+      fbox(g, 0.05, 1.0, 0.05, matSteel, 0.4, 0.5, 0);
+      fbox(g, 1.0, 1.2, 0.04, matCase, 0, 1.12, 0);
+      var sbSign = canvasSign(512, 608, function (ctx, W, H) {
+        ctx.font = "700 300px Georgia, serif";
+        ctx.fillText("i", W / 2, 300);
+        ctx.font = "700 54px Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', serif";
+        ctx.fillText(tt(T.guide), W / 2, 440);
+        ctx.font = "40px -apple-system, 'Hiragino Sans', sans-serif";
+        ctx.fillStyle = "#b9ae97";
+        ctx.fillText(tt(T.mapTitle), W / 2, 520);
+      });
+      var sbm = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: sbSign.tex }));
+      sbm.scale.set(0.94, 1.13, 1); sbm.position.set(0, 1.12, 0.026);
+      g.add(sbm);
+    }
+    scene.add(g);
+    furnGroups.push({ g: g, x: f.x, z: f.z });
   });
   bindInput(renderer.domElement);
   onResize();
@@ -1217,6 +1559,10 @@ function texTick(force) {
       if (dm < 34) loadModel(p);
     }
   });
+  for (var fi = 0; fi < furnGroups.length; fi++) {
+    var fg = furnGroups[fi];
+    fg.g.visible = Math.hypot(fg.x - cp.x, fg.z - cp.z) < 46;
+  }
 }
 
 /* detail relocation: the page's own detail + zoom move inside the
@@ -1263,6 +1609,14 @@ function resolveColliders(x, z) {
         else z = c.z + (dz >= 0 ? c.hz + PRAD : -(c.hz + PRAD));
       }
     }
+    for (i = 0; i < furnColliders.length; i++) {
+      c = furnColliders[i];
+      dx = x - c.x; dz = z - c.z;
+      if (Math.abs(dx) < c.hx + PRAD && Math.abs(dz) < c.hz + PRAD) {
+        if (c.hx + PRAD - Math.abs(dx) < c.hz + PRAD - Math.abs(dz)) x = c.x + (dx >= 0 ? c.hx + PRAD : -(c.hx + PRAD));
+        else z = c.z + (dz >= 0 ? c.hz + PRAD : -(c.hz + PRAD));
+      }
+    }
   }
   return { x: x, z: z };
 }
@@ -1286,6 +1640,7 @@ function startGlide(tx, tz, tyaw, p, onDone) {
   while (dy > Math.PI) dy -= Math.PI * 2;
   while (dy < -Math.PI) dy += Math.PI * 2;
   M.glide = { x0: M.x, z0: M.z, yaw0: M.yaw, x1: tx, z1: tz, yaw1: M.yaw + dy,
+    p0: M.pitch || 0, p1: 0,
     t0: performance.now(), dur: 880, p: p || null, onDone: onDone || null };
   M.vx = 0; M.vz = 0;
 }
@@ -1300,6 +1655,7 @@ function glideStep(now) {
   var gc = collide(M.x, M.z, gx0, gz0);
   M.x = gc.x; M.z = gc.z;
   M.yaw = g.yaw0 + (g.yaw1 - g.yaw0) * e;
+  M.pitch = g.p0 + (g.p1 - g.p0) * e;
   if (t >= 1) {
     M.glide = null;
     if (g.onDone) g.onDone();
@@ -1402,6 +1758,7 @@ function unfocusToWalk() {
     var fv = new THREE.Vector3();
     camera.getWorldDirection(fv);
     M.yaw = Math.atan2(-fv.x, -fv.z);
+    M.pitch = Math.asin(Math.max(-1, Math.min(1, fv.y)));
   }
   M.vx = 0; M.vz = 0;
   if (COARSE) joy.classList.add("on");
@@ -1465,7 +1822,7 @@ function visitWork(key) {
     panel.hidden = true;
     M.glide = null;
     M.pathGlide = null; M.glideLock = false; M.lift = 0;
-    M.x = p.view.x; M.z = p.view.z; M.yaw = p.view.yaw; M.vx = 0; M.vz = 0;
+    M.x = p.view.x; M.z = p.view.z; M.yaw = p.view.yaw; M.pitch = 0; M.vx = 0; M.vz = 0;
     focusWork(p, false, true);
   })();
   return true;
@@ -1817,6 +2174,7 @@ function startPathGlide(legs, onArrive) {
   }
   M.pathGlide = { segs: segs, total: total, t0: performance.now(),
     dur: Math.max(900, Math.min(3400, total / 7 * 1000)),
+    pitch0: M.pitch || 0,
     onArrive: onArrive || null, yaw0: M.yaw, yaw1: M.yaw + dy, hasYaw: finalYaw !== undefined };
   M.glide = { path: true };
   M.glideLock = true;
@@ -1842,6 +2200,7 @@ function pathGlideStep(now) {
     acc += sg.d;
   }
   if (g.hasYaw) M.yaw = g.yaw0 + (g.yaw1 - g.yaw0) * e;
+  M.pitch = (g.pitch0 || 0) * (1 - e);
   M.lift = Math.sin(Math.PI * t) * 0.85;
   if (t >= 1) {
     M.glide = null; M.pathGlide = null; M.glideLock = false; M.lift = 0;
@@ -1880,6 +2239,12 @@ function buildMaps() {
 var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 var joyPointerId = null;
 function orbitActive() { return !!(M.focus && M.orb && !M.glide && !detailIsOpen()); }
+/* jump (button + Space): defined at module scope — the keydown
+   handler lives outside bindInput and must reach it too */
+function doJump() {
+  if (!M.open || M.focus || M.orb || M.glide || M.glideLock || detailIsOpen() || !panel.hidden || M.mapOpen) return;
+  if (M.yOff <= 0 && M.vy === 0) M.vy = 3.7;
+}
 function bindInput(cv) {
   var lookId = null, lookLast = null, downAt = 0, downPos = null, moved = 0;
   var ptrs = {};
@@ -1959,10 +2324,13 @@ function bindInput(cv) {
     lookLast = { x: e.clientX, y: e.clientY };
     if (downPos) moved = Math.max(moved, Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y));
     if (moved > 8) {
+      /* game-style look (owner, 2026-12-23): a drag turns the
+         head — horizontal yaws, vertical pitches within a
+         natural ±70° — on touch and mouse alike. Walking is
+         the stick's / keys' / wheel's job; movement stays
+         based on the yaw heading, so pitch never breaks it. */
       M.yaw -= dx * 0.0042;
-      var f = fwdVec();
-      var dz = -dy * 0.014;
-      moveBy(f.x * dz, f.z * dz);
+      M.pitch = Math.max(-1.22, Math.min(1.22, (M.pitch || 0) - dy * 0.0042));
       M.hinted = true; hint.classList.add("gone");
     }
   });
@@ -2025,10 +2393,6 @@ function bindInput(cv) {
      their own touches at the source (pointerdown plus a
      redundant touchstart for iOS WebViews); dash releases on
      pointerup / cancel / lost capture */
-  function doJump() {
-    if (!M.open || M.focus || M.orb || M.glide || M.glideLock || detailIsOpen() || !panel.hidden || M.mapOpen) return;
-    if (M.yOff <= 0 && M.vy === 0) M.vy = 3.7;
-  }
   (function () {
     var off = function () { M.dashBtn = false; dashBtn.classList.remove("on"); };
     var on = function (e) {
@@ -2210,8 +2574,22 @@ function exitFsFallback() {
   onFsChange();
 }
 function toggleFs() {
+  /* self-healing sync: once the event queue settles, recompute
+     the button state from the ground truth (audit R3) */
+  setTimeout(function () { if (M.open) onFsChange(); }, 1500);
+  var wantFs = !(fsFallback || document.fullscreenElement || document.webkitFullscreenElement || M._fsPending);
   try {
-    if (fsFallback) { exitFsFallback(); }
+    if ((fsFallback || document.fullscreenElement || document.webkitFullscreenElement) && M._fsPending) M._fsExitOnLand = true;
+    if (fsFallback) {
+      exitFsFallback();
+      /* a native fullscreen can be stacked under the fallback
+         (the delayed guard below races it): one click must
+         leave both, or the button looks dead (audit R3) */
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        var ex0 = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex0) ex0.call(document);
+      }
+    }
     else if (document.fullscreenElement || document.webkitFullscreenElement) {
       toggleFs._n = (toggleFs._n || 0) + 1;
       var ex = document.exitFullscreen || document.webkitExitFullscreen;
@@ -2222,10 +2600,15 @@ function toggleFs() {
       var rq = overlay.requestFullscreen || overlay.webkitRequestFullscreen;
       if (rq) {
         var pr = rq.call(overlay);
+        if (pr && pr.then) {
+          M._fsPending = true;
+          var clearPending = function () { M._fsPending = false; };
+          pr.then(clearPending, clearPending);
+        }
         if (pr && pr.catch) pr.catch(function () { enterFsFallback(); });
         var attempt = (toggleFs._n = (toggleFs._n || 0) + 1);
         setTimeout(function () {
-          if (toggleFs._n === attempt && M.open && !fsActive()) enterFsFallback();
+          if (toggleFs._n === attempt && M.open && !fsActive() && !fsFallback && !M._fsPending) enterFsFallback();
         }, 450);
         setTimeout(function () {
           if (toggleFs._n === attempt && M.open && !fsFallback &&
@@ -2233,12 +2616,31 @@ function toggleFs() {
               !(fsCoversVp(overlay) && fsDisplayFull())) {
             var ex2 = document.exitFullscreen || document.webkitExitFullscreen;
             try { if (ex2) ex2.call(document); } catch (e) {}
-            enterFsFallback();
+            /* the fallback waits until the native exit has
+               actually landed — entering it while the native
+               fullscreen is still up stacks the two states
+               and desyncs the toggle (audit R3) */
+            var waited = 0;
+            var iv = setInterval(function () {
+              waited += 60;
+              if (!fsActive() || waited > 900) {
+                clearInterval(iv);
+                if (M.open && !fsActive() && toggleFs._n === attempt && !fsFallback) enterFsFallback();
+              }
+            }, 60);
           }
         }, 800);
       } else enterFsFallback();
     }
   } catch (e) { enterFsFallback(); }
+  /* reflect the intent at once: under a slow event queue the
+     fullscreenchange can lag seconds behind the click, and a
+     button that does not react reads as dead (audit R3).
+     onFsChange remains the ground-truth corrector. */
+  M.fs = wantFs;
+  fsBtn.innerHTML = wantFs ? SVG_FS_OUT : SVG_FS_IN;
+  fsBtn.setAttribute("aria-label", tt(wantFs ? T.fullExit : T.full));
+  onResize();
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
 function exitFs() {
@@ -2250,6 +2652,13 @@ function exitFs() {
   } catch (e) {}
 }
 function onFsChange() {
+  if (M._fsExitOnLand) {
+    M._fsExitOnLand = false;
+    if (fsActive()) {
+      var exL = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exL) { try { exL.call(document); } catch (e) {} }
+    }
+  }
   syncAmVv();
   M.fs = fsActive();
   fsBtn.innerHTML = M.fs ? SVG_FS_OUT : SVG_FS_IN;
@@ -2318,7 +2727,7 @@ function animate(ts) {
   else {
     camera.position.set(M.x, EYE + (M.lift || 0) + (M.yOff || 0), M.z);
     camera.rotation.y = M.yaw;
-    camera.rotation.x = 0;
+    camera.rotation.x = M.pitch || 0;
   }
   var actsOn = COARSE && !M.focus && !M.glide && !M.glideLock && !M.mapOpen && panel.hidden && !detailIsOpen();
   if (actsOn !== M._actsOn) { M._actsOn = actsOn; acts.classList.toggle("on", !!actsOn); }
@@ -2396,7 +2805,7 @@ function closeMuseum() {
   M.open = false;
   window.__ART_MUSEUM__.open = false;
   M.orb = null; M.pathGlide = null; M.glideLock = false; M.lift = 0;
-  M.yOff = 0; M.vy = 0; M.dashBtn = false; dashBtn.classList.remove("on");
+  M.yOff = 0; M.vy = 0; M.pitch = 0; M.dashBtn = false; dashBtn.classList.remove("on");
   if (M.mapOpen) closeMap();
   overlay.hidden = true;
   panel.hidden = true;
