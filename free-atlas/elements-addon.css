@@ -1,0 +1,11 @@
+/* FREE ATLAS elements addon — inherits the room's eerie settled styling; no design change. */
+.fa-elements{margin-top:16px;border-top:1px solid currentColor;padding-top:12px}
+.fa-block{margin-bottom:14px}
+.fa-h{font-size:.95em;margin:0 0 6px}
+.fa-fig{margin:0 0 8px}
+.fa-fig img{width:100%;height:auto;display:block;border-radius:6px}
+.fa-fig figcaption{font-size:.78em;opacity:.75;margin-top:4px}
+.fa-place{font-weight:600;margin:0 0 6px}
+.fa-access,.fa-ver{margin:0 0 6px;line-height:1.6}
+.fa-k{font-weight:600}
+.fa-src{font-size:.8em;opacity:.75;margin:0}

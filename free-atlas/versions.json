@@ -1,0 +1,315 @@
+{
+ "commons": {
+  "id": "commons",
+  "entry_name": {
+   "en": "The commons",
+   "ja": "共有地（コモンズ）"
+  },
+  "title": {
+   "ja": "共有地の悲劇は必然か",
+   "en": "Is the tragedy of the commons inevitable?"
+  },
+  "version_a": {
+   "ja": "Hardin (1968) の版：共有資源は各人の自由な利用によって必然的に荒廃する（悲劇）。",
+   "en": "Hardin (1968): a shared resource is inevitably ruined by free, uncoordinated use — the tragedy."
+  },
+  "version_b": {
+   "ja": "Ostrom (1990) の版：共同体がルールと監視を設計すれば、共有資源は長期に自治できる。悲劇は必然ではない。",
+   "en": "Ostrom (1990): communities can govern shared resources for the long term by designing rules and monitoring — the tragedy is not inevitable."
+  },
+  "difference": {
+   "ja": "同じ「共有地」をめぐり、必然の悲劇とする版と、自治可能とする反証の版が対になっている。レコードの出典2点がそのまま両版。",
+   "en": "The same commons, told two ways: inevitable tragedy vs. workable self-governance. The record's two sources are exactly the two versions."
+  },
+  "sources": [
+   {
+    "b": "Hardin, Science",
+    "n": "The Tragedy of the Commons (1968)"
+   },
+   {
+    "b": "Ostrom, Cambridge University Press",
+    "n": "Governing the Commons (1990)"
+   }
+  ]
+ },
+ "prime-trial": {
+  "id": "prime-trial",
+  "entry_name": {
+   "en": "Amazon Prime free trial",
+   "ja": "Amazon Prime 無料体験"
+  },
+  "title": {
+   "ja": "「無料体験」の入口と出口",
+   "en": "The free trial: entrance vs exit"
+  },
+  "version_a": {
+   "ja": "提供者版：一定期間の無料体験として案内される。",
+   "en": "Provider version: presented as a free trial period."
+  },
+  "version_b": {
+   "ja": "FTC版：FTC v. Amazon の和解（2025）に至った訴えでは、登録と解約をめぐるダークパターンが問題とされた。",
+   "en": "FTC version: the FTC case that ended in the 2025 settlement centred on dark patterns around enrolment and cancellation."
+  },
+  "difference": {
+   "ja": "「無料」の中身ではなく、入り方と出方の設計が争点になった点が両版の差。",
+   "en": "The dispute was not the word \"free\" but the design of signing up and cancelling."
+  },
+  "sources": [
+   {
+    "b": "US Federal Trade Commission",
+    "n": "FTC v. Amazon settlement (2025)"
+   },
+   {
+    "b": "Mathur et al., ACM CSCW",
+    "n": "Dark Patterns at Scale (2019)"
+   }
+  ]
+ },
+ "turbotax-free-edition": {
+  "id": "turbotax-free-edition",
+  "entry_name": {
+   "en": "TurboTax Free Edition (US)",
+   "ja": "TurboTax Free Edition（米国）"
+  },
+  "title": {
+   "ja": "「無料版」は誰のものか",
+   "en": "Who is the \"Free Edition\" actually for?"
+  },
+  "version_a": {
+   "ja": "提供者版：Free Editionとして、簡易な申告は無料とうたわれる。",
+   "en": "Provider version: marketed as a Free Edition for simple returns."
+  },
+  "version_b": {
+   "ja": "規制側の版：ニューヨーク州司法長官の発表（2022）では、無料と誤認させて有料へ誘導したとして$141Mの和解が公表された。",
+   "en": "Regulator version: the NY Attorney General (2022) announced a $141 million settlement over steering people who believed filing was free into paid products."
+  },
+  "difference": {
+   "ja": "「無料」の対象条件の説明の仕方が、両版の差そのもの。",
+   "en": "The difference is how the eligibility for \"free\" was explained."
+  },
+  "sources": [
+   {
+    "b": "Intuit / TurboTax",
+    "n": "Free Edition 公式ページ（FAQ・対象条件、2026-12-22確認）"
+   },
+   {
+    "b": "New York Attorney General",
+    "n": "Attorney General James Secures $141 Million for Millions of Americans Deceived by TurboTax（2022年5月4日）"
+   },
+   {
+    "b": "Federal Trade Commission",
+    "n": "Intuit 事件の経過（2024年命令と2026年の取消しは裁判所記録による）"
+   }
+  ]
+ },
+ "credit-karma": {
+  "id": "credit-karma",
+  "entry_name": {
+   "en": "Credit Karma (free credit scores)",
+   "ja": "Credit Karma（無料クレジットスコア）"
+  },
+  "title": {
+   "ja": "「pre-approved（事前承認済み）」の意味",
+   "en": "What \"pre-approved\" meant"
+  },
+  "version_a": {
+   "ja": "提供者版：クレジットスコア無料提供と、カード等の「事前承認」表示。",
+   "en": "Provider version: free credit scores, with offers shown as \"pre-approved\"."
+  },
+  "version_b": {
+   "ja": "FTC版：FTCの措置（命令確定2023年1月）では、「pre-approved」表示が実際には承認と異なったケースが問題とされた。",
+   "en": "FTC version: the FTC action (order finalised January 2023) challenged \"pre-approved\" claims that did not match actual approvals."
+  },
+  "difference": {
+   "ja": "言葉の版の違い——日常語の「承認済み」と、制度上の承認は別物だった。",
+   "en": "A wording difference: \"approved\" in everyday language was not approval in the institutional sense."
+  },
+  "sources": [
+   {
+    "b": "Intuit Credit Karma",
+    "n": "How does Credit Karma work?（公式、2026-12-22確認）"
+   },
+   {
+    "b": "Federal Trade Commission",
+    "n": "Credit Karma, LLC — FTC action on 'pre-approved' claims（命令確定 2023年1月）"
+   },
+   {
+    "b": "Intuit",
+    "n": "Form 10-K（Credit Karma セグメント、2025年度）"
+   }
+  ]
+ },
+ "robinhood": {
+  "id": "robinhood",
+  "entry_name": {
+   "en": "Robinhood commission-free trading",
+   "ja": "Robinhood 手数料無料"
+  },
+  "title": {
+   "ja": "手数料無料の請求書はどこへ",
+   "en": "Where the commission-free bill goes"
+  },
+  "version_a": {
+   "ja": "提供者版：株式売買の手数料無料。",
+   "en": "Provider version: commission-free stock trading."
+  },
+  "version_b": {
+   "ja": "規制側の版：FINRAの制裁（2021）では、情報開示やシステム面の問題が指摘され、制裁金等が課された。収益源は注文フローの対価（PFOF）側にある。",
+   "en": "Regulator version: FINRA sanctions (2021) cited disclosure and systems failures; the revenue sits on the payment-for-order-flow side."
+  },
+  "difference": {
+   "ja": "「手数料ゼロ」と「対価ゼロ」は別、という版の違い。",
+   "en": "\"Zero commission\" and \"zero cost\" are different claims — that is the gap between the versions."
+  },
+  "sources": [
+   {
+    "b": "Robinhood Markets (SEC filing)",
+    "n": "Form 10-K FY2025"
+   },
+   {
+    "b": "FINRA",
+    "n": "FINRA sanctions Robinhood (2021)"
+   }
+  ]
+ },
+ "cash-app": {
+  "id": "cash-app",
+  "entry_name": {
+   "en": "Cash App (free transfers)",
+   "ja": "Cash App（無料送金）"
+  },
+  "title": {
+   "ja": "無料送金の裏側の責任",
+   "en": "Free transfers, and who answers for fraud"
+  },
+  "version_a": {
+   "ja": "提供者版：個人間送金は無料。",
+   "en": "Provider version: person-to-person transfers are free."
+  },
+  "version_b": {
+   "ja": "規制側の版：CFPBの命令（2025年1月）では、詐欺被害への対応不備を理由に$175Mの支払い等が命じられた。",
+   "en": "Regulator version: the CFPB order (January 2025) required $175 million in redress and penalties over failures in handling fraud."
+  },
+  "difference": {
+   "ja": "無料の送金そのものではなく、事故時の責任の所在が両版の差。",
+   "en": "The versions differ not on the free transfer itself, but on who carries responsibility when fraud happens."
+  },
+  "sources": [
+   {
+    "b": "Cash App（Block）",
+    "n": "Send Money 公式ページ（手数料FAQ、2026-12-22確認）"
+   },
+   {
+    "b": "Cash App（Block）",
+    "n": "Terms of Service（手数料表、2026年9月更新版）"
+   },
+   {
+    "b": "Consumer Financial Protection Bureau",
+    "n": "CFPB Orders Operator of Cash App to Pay $175 Million and Fix Its Failures on Fraud（2025年1月）"
+   },
+   {
+    "b": "Block, Inc.",
+    "n": "Form 10-K（Cash App の収益構成の記述）"
+   }
+  ]
+ },
+ "fortnite": {
+  "id": "fortnite",
+  "entry_name": {
+   "en": "Fortnite",
+   "ja": "Fortnite（フォートナイト）"
+  },
+  "title": {
+   "ja": "無料ゲームと課金の設計",
+   "en": "Free-to-play, and how the charges were designed"
+  },
+  "version_a": {
+   "ja": "提供者版：基本プレイ無料のゲーム。",
+   "en": "Provider version: a free-to-play game."
+  },
+  "version_b": {
+   "ja": "規制側の版：Epic Games settlement (2022) では、課金へ誘導する画面設計（ダークパターン）と子どものプライバシーが問題とされた。",
+   "en": "Regulator version: the Epic Games settlement (2022) addressed interface design that steered purchases (dark patterns) and children's privacy."
+  },
+  "difference": {
+   "ja": "「無料で遊べる」と「課金の設計」は別の話、という版の違い。",
+   "en": "\"Free to play\" and \"how purchases are designed\" are separate questions."
+  },
+  "sources": [
+   {
+    "b": "US FTC",
+    "n": "Epic Games settlement (2022)"
+   },
+   {
+    "b": "Ofcom",
+    "n": "Children's online spending and potential financial harm (2025)"
+   }
+  ]
+ },
+ "genshin": {
+  "id": "genshin",
+  "entry_name": {
+   "en": "Genshin Impact",
+   "ja": "原神"
+  },
+  "title": {
+   "ja": "ガチャの確率表示と年齢",
+   "en": "Gacha odds, and the age line"
+  },
+  "version_a": {
+   "ja": "提供者版：ゲーム内の公式表示で祈願（ガチャ）の詳細・確率が示される。",
+   "en": "Provider version: in-game official pages state the gacha (\"wish\") details and rates."
+  },
+  "version_b": {
+   "ja": "規制側の版：Cognosphere settlement (2025) では、16歳未満へのルートボックス販売のあり方などが問題とされた。",
+   "en": "Regulator version: the Cognosphere settlement (2025) addressed, among other things, selling loot boxes to players under 16."
+  },
+  "difference": {
+   "ja": "確率の版と、誰に売ってよいかの版——争点の層が違う。",
+   "en": "Different layers: the odds version, and the who-may-buy version."
+  },
+  "sources": [
+   {
+    "b": "HoYoverse",
+    "n": "祈願の詳細（ゲーム内公式表示）"
+   },
+   {
+    "b": "US FTC",
+    "n": "Cognosphere settlement (2025)"
+   }
+  ]
+ },
+ "tallinn-free-transport": {
+  "id": "tallinn-free-transport",
+  "entry_name": {
+   "en": "Tallinn's free transport for residents (Estonia)",
+   "ja": "タリンの住民無料交通（エストニア）"
+  },
+  "title": {
+   "ja": "無料交通は街を変えたか",
+   "en": "Did free transport change the city?"
+  },
+  "version_a": {
+   "ja": "市側の版：2013年1月1日から登録住民は無料、という制度の事実が市の資料に示される。",
+   "en": "City version: city materials state the fact of the scheme — free for registered residents since 1 January 2013."
+  },
+  "version_b": {
+   "ja": "研究側の版：学術論文「The prospects of fare-free public transport: evidence from Tallinn」は、効果を実証研究の対象として検証する立場を取る。",
+   "en": "Research version: the academic paper \"The prospects of fare-free public transport: evidence from Tallinn\" treats the effects as a question to be tested, not assumed."
+  },
+  "difference": {
+   "ja": "制度の「ある」という版と、効果の「どれほどか」という版の違い。",
+   "en": "One version states that the scheme exists; the other asks how much it changed."
+  },
+  "sources": [
+   {
+    "b": "Tallinn City（公式資料）",
+    "n": "Facts About Tallinn／市交通資料（無料交通は2013年1月1日から登録住民）"
+   },
+   {
+    "b": "Cats, Susilo & Reimal, Transportation (Springer, 2017)",
+    "n": "The prospects of fare-free public transport: evidence from Tallinn"
+   }
+  ]
+ }
+}

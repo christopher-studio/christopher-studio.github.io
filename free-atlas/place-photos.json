@@ -1,0 +1,179 @@
+{
+ "central-park": {
+  "id": "central-park",
+  "entry_name": {
+   "en": "Central Park (New York)",
+   "ja": "セントラルパーク（ニューヨーク）"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Central_Park_New_York_City_New_York_23_cropped.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Central_Park_New_York_City_New_York_23_cropped.jpg/960px-Central_Park_New_York_City_New_York_23_cropped.jpg",
+   "license": "Public domain",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Central Park",
+   "name_ja": "セントラル・パーク",
+   "location_en": "Manhattan, New York City, USA",
+   "location_ja": "米国ニューヨーク市マンハッタン"
+  },
+  "access": {
+   "ja": "地下鉄59th St–Columbus Circle駅（1/A/B/C/D線）ほか、公園の各辺に入口がある。園内は無料・開園時間は公式案内に従う。",
+   "en": "Multiple entrances on all sides; 59th St–Columbus Circle station (1/A/B/C/D) serves the south-west corner. Entry is free; see the Conservancy for hours.",
+   "source": {
+    "name": "Central Park Conservancy (official)",
+    "url": "https://www.centralparknyc.org/"
+   }
+  },
+  "record_sources": [
+   {
+    "b": "Central Park Conservancy",
+    "n": "Fundraising（公式：予算の約80%が寄付、年間費用 約1億2,000万ドル）"
+   }
+  ]
+ },
+ "smithsonian-museums": {
+  "id": "smithsonian-museums",
+  "entry_name": {
+   "en": "Smithsonian museums (free admission)",
+   "ja": "スミソニアン博物館（無料入館）"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Smithsonian_Castle_June_2024.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Smithsonian_Castle_June_2024.jpg/960px-Smithsonian_Castle_June_2024.jpg",
+   "license": "CC0",
+   "artist": "ThatOtherGuy1985",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Smithsonian Institution museums (National Mall)",
+   "name_ja": "スミソニアン博物館群（ナショナル・モール）",
+   "location_en": "Washington, D.C., USA",
+   "location_ja": "米国ワシントンD.C."
+  },
+  "access": {
+   "ja": "メトロ Smithsonian駅（Blue/Orange/Silver線）がナショナル・モール側の最寄り。常設展は無料（公式の入館案内に従う）。",
+   "en": "Smithsonian station (Blue/Orange/Silver lines) serves the National Mall side. General admission is free; follow the official visitor guidance.",
+   "source": {
+    "name": "Smithsonian Institution — Visit (official)",
+    "url": "https://www.si.edu/visit"
+   }
+  },
+  "record_sources": [
+   {
+    "b": "Smithsonian Institution",
+    "n": "Facts About the Smithsonian Institution（公式ファクトシート、SI-121A-2026）"
+   }
+  ]
+ },
+ "luxembourg-free-transport": {
+  "id": "luxembourg-free-transport",
+  "entry_name": {
+   "en": "Luxembourg's nationwide free public transport",
+   "ja": "ルクセンブルクの全国無料公共交通"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Luxembourg-Stater_Tram-04ASD.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Luxembourg-Stater_Tram-04ASD.jpg/960px-Luxembourg-Stater_Tram-04ASD.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Asurnipal",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Luxembourg nationwide public transport network",
+   "name_ja": "ルクセンブルク国内公共交通網",
+   "location_en": "Grand Duchy of Luxembourg",
+   "location_ja": "ルクセンブルク大公国全域"
+  },
+  "access": {
+   "ja": "2020年3月1日から国内の電車・トラム・バスは全員無料（1等車と越境分は除く）。玄関口はルクセンブルク中央駅。",
+   "en": "Trains, trams and buses have been free for everyone nationwide since 1 March 2020 (first class and cross-border legs excluded). Luxembourg Central Station is the main hub.",
+   "source": {
+    "name": "transports.public.lu — Free public transport and fares (official)",
+    "url": "https://transports.public.lu/"
+   }
+  },
+  "record_sources": [
+   {
+    "b": "Mobilitéit（ルクセンブルク公共交通ポータル）",
+    "n": "Free public transport and fares（公式）"
+   },
+   {
+    "b": "Ministère de la Mobilité et des Travaux publics",
+    "n": "Free mobility（transports.public.lu、公式）"
+   }
+  ]
+ },
+ "tallinn-free-transport": {
+  "id": "tallinn-free-transport",
+  "entry_name": {
+   "en": "Tallinn's free transport for residents (Estonia)",
+   "ja": "タリンの住民無料交通（エストニア）"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Tallinn_asv2022-04_img48_Tram_at_Kanuti.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Tallinn_asv2022-04_img48_Tram_at_Kanuti.jpg/960px-Tallinn_asv2022-04_img48_Tram_at_Kanuti.jpg",
+   "license": "Free Art License (FAL)",
+   "artist": "A.Savin",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Tallinn city public transport",
+   "name_ja": "タリン市公共交通",
+   "location_en": "Tallinn, Estonia",
+   "location_ja": "エストニア・タリン"
+  },
+  "access": {
+   "ja": "無料なのはタリンに住民登録した人（2013年1月1日から）。市中心部をトラム網が走り、空港へはトラム4番が向かう。訪問者は通常運賃。",
+   "en": "Free travel applies to registered Tallinn residents (since 1 January 2013). Trams serve the centre, and tram 4 runs to the airport. Visitors pay the normal fare.",
+   "source": {
+    "name": "City of Tallinn — transport (official)",
+    "url": "https://www.tallinn.ee/eng/transport"
+   }
+  },
+  "record_sources": [
+   {
+    "b": "Tallinn City（公式資料）",
+    "n": "Facts About Tallinn／市交通資料（無料交通は2013年1月1日から登録住民）"
+   },
+   {
+    "b": "Cats, Susilo & Reimal, Transportation (Springer, 2017)",
+    "n": "The prospects of fare-free public transport: evidence from Tallinn"
+   }
+  ]
+ },
+ "langar": {
+  "id": "langar",
+  "entry_name": {
+   "en": "Langar (the Sikh community kitchen)",
+   "ja": "ランガル（シク教の共同食堂）"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Langar_,_participatory_community_kitchen_,_Golden_Temple_,Amritsar_01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Langar_%2C_participatory_community_kitchen_%2C_Golden_Temple_%2CAmritsar_01.jpg/960px-Langar_%2C_participatory_community_kitchen_%2C_Golden_Temple_%2CAmritsar_01.jpg",
+   "license": "CC BY 4.0",
+   "artist": "Harvinder Chandigarh",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "The Golden Temple langar (Sri Harmandir Sahib)",
+   "name_ja": "黄金寺院のランガル（アムリトサル）",
+   "location_en": "Amritsar, Punjab, India",
+   "location_ja": "インド・パンジャーブ州アムリトサル"
+  },
+  "access": {
+   "ja": "アムリトサル駅／空港から市内中心の黄金寺院へ。ランガルは宗教を問わず誰でも無料で食事を受けられる（寺院の作法に従う）。写真は代表例として世界最大級の黄金寺院のランガル。",
+   "en": "The Golden Temple sits in central Amritsar, reached from Amritsar Junction or the airport. Its langar serves a free meal to anyone, regardless of faith (follow temple etiquette). Photo: the Golden Temple langar, the best-known example.",
+   "source": {
+    "name": "SGPC — Sri Guru Ram Das / Golden Temple official information",
+    "url": "https://sgpc.net/"
+   }
+  },
+  "record_sources": [
+   {
+    "b": "Sri Harmandir Sahib（公式）／学術概説",
+    "n": "Langar の解説"
+   }
+  ]
+ }
+}
