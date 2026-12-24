@@ -98,6 +98,59 @@ function updatePtScale(){
   var s=dbH/(2*Math.tan(camera.fov*Math.PI/360));
   for(var i=0;i<ptMats.length;i++) ptMats[i].uniforms.uScale.value=s;
 }
+/* ---- 3D quality pass (2026-12-24): procedural environment for
+   reflections + code-generated solar-cell panel texture ---- */
+var ENV_RT=null, PANEL_TX=null;
+function qSeedV(seed){ var sd=seed>>>0; return function(){ sd=(sd*1664525+1013904223)>>>0; return sd/4294967296; }; }
+function envTexture(){
+  if(ENV_RT) return ENV_RT;
+  if(!renderer || typeof THREE==='undefined') return null;
+  try{
+    var es=new THREE.Scene();
+    var ecv=document.createElement('canvas'); ecv.width=512; ecv.height=256;
+    var ec=ecv.getContext('2d');
+    var egr=ec.createLinearGradient(0,0,0,256);
+    egr.addColorStop(0,'#26314d'); egr.addColorStop(0.52,'#0a0e1c'); egr.addColorStop(0.58,'#3d4c6e'); egr.addColorStop(1,'#05070f');
+    ec.fillStyle=egr; ec.fillRect(0,0,512,256);
+    ec.fillStyle='rgba(255,244,214,0.95)'; ec.fillRect(60,52,150,44);
+    ec.fillStyle='rgba(170,205,255,0.85)'; ec.fillRect(300,40,120,30);
+    ec.fillStyle='rgba(255,255,255,0.55)'; ec.fillRect(190,120,90,18);
+    var etx=new THREE.CanvasTexture(ecv);
+    es.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16), new THREE.MeshBasicMaterial({map:etx, side:THREE.BackSide})));
+    var pm=new THREE.PMREMGenerator(renderer);
+    ENV_RT=pm.fromScene(es, 0.04).texture;
+    pm.dispose();
+  }catch(e){ ENV_RT=null; }
+  return ENV_RT;
+}
+function panelTextureV(){
+  if(PANEL_TX) return PANEL_TX;
+  var cv=document.createElement('canvas'); cv.width=256; cv.height=256;
+  var c=cv.getContext('2d');
+  c.fillStyle='#2c5f9e'; c.fillRect(0,0,256,256);
+  var rnd=qSeedV(71);
+  for(var y=0;y<8;y++) for(var x=0;x<4;x++){
+    var px=x*64, py=y*32, l=0.92+rnd()*0.16;
+    c.fillStyle='rgb('+Math.round(44*l)+','+Math.round(95*l)+','+Math.round(158*l)+')';
+    c.fillRect(px+2,py+2,60,28);
+    c.fillStyle='rgba(255,255,255,0.10)'; c.fillRect(px+2,py+2,60,5);
+  }
+  c.strokeStyle='rgba(8,18,36,0.85)'; c.lineWidth=2;
+  for(var gx=0;gx<=4;gx++){ c.beginPath(); c.moveTo(gx*64,0); c.lineTo(gx*64,256); c.stroke(); }
+  for(var gy=0;gy<=8;gy++){ c.beginPath(); c.moveTo(0,gy*32); c.lineTo(256,gy*32); c.stroke(); }
+  PANEL_TX=new THREE.CanvasTexture(cv);
+  return PANEL_TX;
+}
+function applyEnv(root){
+  var env=envTexture(); if(!env || !root) return;
+  root.traverse(function(o){
+    if(o.isMesh && o.material && o.material.isMeshStandardMaterial){
+      o.material.envMap=env;
+      o.material.envMapIntensity=o.material.metalness>0.3? 0.95 : 0.35;
+      o.material.needsUpdate=true;
+    }
+  });
+}
 function sunLight(dir){
   var l=new THREE.DirectionalLight(0xffffff, 1.5);
   l.position.copy(dir||new THREE.Vector3(4,1.6,3.2));
@@ -112,7 +165,7 @@ function atmoShell(radius, hex, strength, power){
       "void main(){ float i=pow(max(0.0, 0.68 - dot(vN, vec3(0.0,0.0,1.0))), p)*s; gl_FragColor=vec4(c,1.0)*i; }",
     blending:THREE.AdditiveBlending, side:THREE.BackSide, transparent:true, depthWrite:false
   });
-  return new THREE.Mesh(new THREE.SphereGeometry(radius, 48, 32), mat);
+  return new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 48), mat);
 }
 /* ---- textured sphere with real height data / tilt / atmosphere ---- */
 function texSphere(texFile, opts){
@@ -123,6 +176,7 @@ function texSphere(texFile, opts){
   grp.add(tiltG);
   var seg=opts.seg||[96,64];
   var mat=new THREE.MeshStandardMaterial({roughness:opts.rough!=null?opts.rough:0.95, metalness:0.0});
+  var env0=envTexture(); if(env0){ mat.envMap=env0; mat.envMapIntensity=0.30; }
   if(opts.emissive){ mat.emissive=new THREE.Color(0xffffff); mat.emissiveIntensity=0.9; }
   var mesh=new THREE.Mesh(new THREE.SphereGeometry(1.55, seg[0], seg[1]), mat);
   tiltG.add(mesh);
@@ -148,16 +202,18 @@ function texSphere(texFile, opts){
 /* ---- rings from published radial structure ----
    Profile rows: [innerRs, outerRs, alpha, [r,g,b]] in planet radii, drawn on canvas. */
 function ringTexture(profile, rMin, rMax){
-  var W=1024, cv=document.createElement('canvas'); cv.width=W; cv.height=8;
+  var W=1024, cv=document.createElement('canvas'); cv.width=W; cv.height=32;
   var c=cv.getContext('2d');
-  var img=c.createImageData(W,8);
+  var img=c.createImageData(W,32);
+  var rrnd=qSeedV(1234);
   for(var x=0;x<W;x++){
     var rs=rMin+(x/(W-1))*(rMax-rMin), a=0, cr=200, cg=186, cb=158;
     for(var i=0;i<profile.length;i++){
       var p=profile[i];
       if(rs>=p[0]&&rs<=p[1]){ a=p[2]; if(p[3]){ cr=p[3][0]; cg=p[3][1]; cb=p[3][2]; } }
     }
-    for(var y=0;y<8;y++){ var o=(y*W+x)*4; img.data[o]=cr; img.data[o+1]=cg; img.data[o+2]=cb; img.data[o+3]=Math.round(a*255); }
+    var grain=0.86+rrnd()*0.28; /* fine radial grain, code-generated */
+    for(var y=0;y<32;y++){ var o=(y*W+x)*4; img.data[o]=Math.min(255,cr*grain); img.data[o+1]=Math.min(255,cg*grain); img.data[o+2]=Math.min(255,cb*grain); img.data[o+3]=Math.round(a*255*Math.min(1,grain+0.06)); }
   }
   c.putImageData(img,0,0);
   return new THREE.CanvasTexture(cv);
@@ -169,8 +225,10 @@ function ringMesh(profile, rMin, rMax){
     v.fromBufferAttribute(posA,i);
     uvA.setXY(i, (v.length()/1.55 - rMin)/(rMax-rMin), 1);
   }
-  var m=new THREE.Mesh(geo, new THREE.MeshLambertMaterial({map:ringTexture(profile, rMin, rMax),
-    side:THREE.DoubleSide, transparent:true, depthWrite:false}));
+  var rtx2=ringTexture(profile, rMin, rMax);
+  var m=new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map:rtx2, bumpMap:rtx2, bumpScale:0.6,
+    roughness:0.9, metalness:0.0, side:THREE.DoubleSide, transparent:true, depthWrite:false}));
+  var envR=envTexture(); if(envR){ m.material.envMap=envR; m.material.envMapIntensity=0.25; }
   m.rotation.x=-Math.PI/2;
   return m;
 }
@@ -222,6 +280,7 @@ function loadGLB(file, fallbackFn){
     var s=3.1/maxDim;
     obj.scale.setScalar(s);
     obj.position.sub(center.multiplyScalar(s));
+    applyEnv(obj);
     grp.add(obj);
     loadEl.style.display='none';
     if(current===grp) refitView();
@@ -232,12 +291,16 @@ function loadGLB(file, fallbackFn){
   return grp;
 }
 /* ---- procedural satellites (fallback only, if a GLB fails to load) ---- */
-function panelMat(){ return new THREE.MeshStandardMaterial({color:0x2c5f9e, roughness:0.45, metalness:0.35}); }
-function bodyMat(){ return new THREE.MeshStandardMaterial({color:0xc9cfda, roughness:0.5, metalness:0.55}); }
-function goldMat(){ return new THREE.MeshStandardMaterial({color:0xc9962e, roughness:0.4, metalness:0.6}); }
+function panelMat(){ var m=new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.45, metalness:0.35});
+  var pt=panelTextureV(); m.map=pt; m.bumpMap=pt; m.bumpScale=0.02;
+  var e1=envTexture(); if(e1){ m.envMap=e1; m.envMapIntensity=0.7; } return m; }
+function bodyMat(){ var m=new THREE.MeshStandardMaterial({color:0xc9cfda, roughness:0.5, metalness:0.55});
+  var e2=envTexture(); if(e2){ m.envMap=e2; m.envMapIntensity=1.0; } return m; }
+function goldMat(){ var m=new THREE.MeshStandardMaterial({color:0xc9962e, roughness:0.4, metalness:0.6});
+  var e3=envTexture(); if(e3){ m.envMap=e3; m.envMapIntensity=1.0; } return m; }
 function box(w,h,d,mat,x,y,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat); m.position.set(x||0,y||0,z||0); return m; }
 function cyl(rt,rb,h,mat,x,y,z,rz){
-  var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,24), mat);
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,48), mat);
   m.position.set(x||0,y||0,z||0); if(rz) m.rotation.z=rz; return m;
 }
 function tiangongModel(){
