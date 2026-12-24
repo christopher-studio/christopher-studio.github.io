@@ -329,20 +329,25 @@
   #m3-detail .m3-detail-card{ animation-duration:.01s; }
 }
 
-/* ---------- fullscreen (2026-12-22) ----------
-   The map view fills the screen; the walk panel becomes a flex
-   column so the viewport takes every leftover pixel. Controls stay
-   in the normal flow (subbar above the viewport, info card inside
-   it), so nothing overlaps the card. The explanation paragraphs
-   under the viewport step aside while fullscreen. */
+/* ---------- fullscreen (2026-12-22; full-bleed since 2026-12-23) ----------
+   Fullscreen means the drawing area itself covers the whole
+   viewport (100dvw x 100dvh, no page chrome visible). The walk
+   viewport is stretched over the entire frame and the viewer's
+   own controls (back-to-wall / close) float inside that layer as
+   an overlay row at the top-right; everything else that lives in
+   the section — the explanation paragraphs and the structure–
+   effect gap panel — steps aside while fullscreen. (Before this
+   change the frame covered the screen but the viewport sat in it
+   as a rounded card between the in-flow subbar and the gap panel:
+   measured 366x676 of 390x844 on a phone. User report 2026-12-23.) */
 #view-map3d.active:fullscreen,
 #view-map3d.active:-webkit-full-screen,
 #view-map3d.active.m3-fs-fallback{
   background:#05080f; display:flex; flex-direction:column;
-  padding:10px 12px; box-sizing:border-box; overflow:hidden;
+  padding:0; box-sizing:border-box; overflow:hidden;
 }
 #view-map3d.active.m3-fs-fallback{
-  position:fixed; inset:0; z-index:1000100; overflow:auto;
+  position:fixed; inset:0; z-index:1000100; overflow:hidden;
   /* the frame is sized from the real visible viewport (JS keeps
      --m3-vvw/--m3-vvh synced to visualViewport on resize,
      orientationchange and visualViewport resize), so on devices
@@ -356,18 +361,23 @@
 #view-map3d.active:-webkit-full-screen #m3-panel-walk:not([hidden]),
 #view-map3d.active.m3-fs-fallback #m3-panel-walk:not([hidden]){
   flex:1 1 auto; display:flex; flex-direction:column; min-height:0;
+  position:relative;
 }
 #view-map3d.active:fullscreen .m3-walk-viewport,
 #view-map3d.active:-webkit-full-screen .m3-walk-viewport,
 #view-map3d.active.m3-fs-fallback .m3-walk-viewport{
-  flex:1 1 auto; height:auto; min-height:0;
+  position:absolute; inset:0; width:100%; height:100%; min-height:0;
+  border-radius:0;
 }
 #view-map3d.active:fullscreen .m3-chart-hint,
 #view-map3d.active:fullscreen .m3-chart-basis,
+#view-map3d.active:fullscreen .gap-panel,
 #view-map3d.active:-webkit-full-screen .m3-chart-hint,
 #view-map3d.active:-webkit-full-screen .m3-chart-basis,
+#view-map3d.active:-webkit-full-screen .gap-panel,
 #view-map3d.active.m3-fs-fallback .m3-chart-hint,
-#view-map3d.active.m3-fs-fallback .m3-chart-basis{ display:none; }
+#view-map3d.active.m3-fs-fallback .m3-chart-basis,
+#view-map3d.active.m3-fs-fallback .gap-panel{ display:none; }
 /* fullscreen refinements: the mode bar and trust slot step aside so
    the map itself gets the room, and the walk hint moves to the top
    of the viewport where it can never collide with the info card */
@@ -379,33 +389,25 @@
 #view-map3d.active.m3-fs-fallback .trustslot{ display:none; }
 #view-map3d.active:fullscreen .m3-walk-hint,
 #view-map3d.active:-webkit-full-screen .m3-walk-hint,
-#view-map3d.active.m3-fs-fallback .m3-walk-hint{ bottom:auto; top:12px; }
-/* fallback frame only (2026-12-23, user screenshot): the frame sits
-   at z-index 1400 while the fixed STUDIO cluster (back pill,
-   z-index 100002, and the account button under it) stays painted
-   above the frame, so the subbar row slid under the pill and the
-   close button overlapped it. The subbar steps right of the
-   cluster's reserved rect (pill right edge = safe-area + ~123px at
-   tablet width, ~51px at phone width) for as long as the fallback
-   frame is up. Native fullscreen never paints the pill (it lives
-   outside the fullscreen subtree), so it needs no offset, and
-   normal-mode layout is untouched. */
+#view-map3d.active.m3-fs-fallback .m3-walk-hint{ bottom:auto; top:calc(env(safe-area-inset-top,0px) + 62px); }
+/* the viewer's own controls float inside the fullscreen layer,
+   top-right, over the drawing area (they no longer take a flow
+   row out of it). The STUDIO pill cluster lives at the top-LEFT
+   and, at z-index 100002, under this frame (1000100), so the
+   top-right corner needs no reserved-rect offset. */
+#view-map3d.active:fullscreen .m3-subbar,
+#view-map3d.active:-webkit-full-screen .m3-subbar,
 #view-map3d.active.m3-fs-fallback .m3-subbar{
-  margin-left:calc(env(safe-area-inset-left,0px) + 120px);
+  position:absolute; z-index:20; margin:0;
+  top:calc(env(safe-area-inset-top,0px) + 10px);
+  right:calc(env(safe-area-inset-right,0px) + 12px);
 }
-/* same fallback frame, detail card open (measured 2026-12-23, phone
-   width): the card spans nearly the full frame, so its top-left
-   corner ran under the cluster's second row (account button,
-   bottom edge = safe-area top + 98px) and the button covered the
-   first characters of the item name. Keep the card below the
-   cluster's reserved rect while the fallback frame is up; the
-   overlay backdrop still covers the whole frame. Selector only
-   matches while the detail sits inside the fullscreen section
-   (it is re-parented there during fullscreen), so normal mode
-   and native fullscreen are untouched. */
-#view-map3d.active.m3-fs-fallback #m3-detail{
-  padding-top:calc(env(safe-area-inset-top,0px) + 106px);
-}
-#view-map3d.active.m3-fs-fallback #m3-detail .m3-detail-card{
-  max-height:calc(var(--m3-vvh,100dvh) - 122px);
-}
+/* Removed 2026-12-23 (full-bleed fix): the two fallback-only
+   offsets that used to sit here — the subbar's 120px left step
+   and the detail card's 106px top padding — dated from when the
+   fallback frame sat at z-index 1400 and the fixed STUDIO
+   cluster (z-index 100002) painted above it. The frame is at
+   z-index 1000100 now, so the cluster paints UNDER the frame
+   (grid-scan verified: zero page-chrome points above the frame),
+   the offsets only ate into the drawing area, and both are gone.
+   The detail overlay keeps its own base padding inside the frame. */
