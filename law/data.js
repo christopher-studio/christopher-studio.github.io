@@ -1094,6 +1094,14 @@ const CARDS = [
      "en": "In the United Kingdom, the Children Act makes the child's welfare the court's paramount consideration — the starting point is not dividing parental rights."
     },
     "source": "https://www.legislation.gov.uk/ukpga/1989/41/section/1"
+   },
+   {
+    "c": "AU",
+    "text": {
+     "ja": "オーストラリアでは、子に関する裁判を申し立てる前に、まず家族紛争解決（調停）を試みたことを示す証明書が必要だと家族法が定める（60I条）。裁判より話し合いを先に置く「調停文化」を、制度として義務づけた設計である。背景には、1975年の家族法とともに生まれた家庭裁判所の理念——親同士の対立をあおるのではなく、家族の修復を目指す——があり、今も手続の入口を形づくっている。",
+     "en": "In Australia, the Family Law Act (s 60I) requires a certificate showing that family dispute resolution — mediation — was attempted before a parenting case may be filed in court. The design makes a \"mediation culture\" compulsory: talk before litigation. Behind it stands the founding ideal of the family court created under the 1975 Act — to repair families rather than inflame parental conflict — still shaping the doorway into the process today."
+    },
+    "source": "https://www.legislation.gov.au/C2004A00275"
    }
   ]
  },
@@ -1411,6 +1419,14 @@ const CARDS = [
      "en": "In Germany, the date on a handwritten will is only something that should be included; if it is missing but the time can be determined otherwise, the will is not immediately void."
     },
     "source": "https://www.gesetze-im-internet.de/bgb/__2247.html"
+   },
+   {
+    "c": "FR",
+    "text": {
+     "ja": "フランスでは、公証人（ノテール）の前で作る「公正証書遺言」が民法典971条に定められ、遺言者が口述し、公証人が書き取って読み上げる。公証人は中世以来のラテン式公証人文化の担い手で、国家から認証の権限を委ねられた法律家として、文書に強い証明力を与える。日本の公証人が主に公正証書の作成を担うのとは、制度の成り立ちが重なるようでいて役割の広がりが違う。",
+     "en": "In France, the Civil Code (Art. 971) provides the notarial will: the testator dictates it, and a notaire writes it down and reads it back. The notaire carries the Latin notarial tradition dating to the Middle Ages — a legal professional delegated public authority, whose instruments carry strong evidentiary force. The institution resembles Japan's notaries, yet the breadth of the role, rooted in that history, is quite different."
+    },
+    "source": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070721/LEGISCTA000006150547/?anchor=LEGIARTI000006434040#LEGIARTI000006434040"
    }
   ]
  },
@@ -1497,6 +1513,14 @@ const CARDS = [
      "en": "In Germany, the general tort provision of the Civil Code takes the form of enumerating the protected rights: life, body, ownership and others."
     },
     "source": "https://www.gesetze-im-internet.de/bgb/__823.html"
+   },
+   {
+    "c": "UK",
+    "text": {
+     "ja": "イギリスには、不法行為の注意義務を一般条文として書いた法典がなく、1932年のドノヒュー対スティーブンソン判決が「隣人への注意義務」という一般原則を判例のなかから打ち立てた。ジンジャービール瓶の中のカタツムリという一つの事件が、製造物責任の出発点になった。条文ではなく判例の積み重ねで法が育つ——英米法の考え方が凝縮された転換点だった。",
+     "en": "Britain has no code article stating a general duty of care in tort; instead, the 1932 judgment in Donoghue v Stevenson built the general \"neighbour principle\" out of precedent. A single snail in a bottle of ginger beer became the starting point of product liability. Law growing case by case rather than from a written article — a turning point that condenses the common-law way of thinking."
+    },
+    "source": "https://www.bailii.org/uk/cases/UKHL/1932/100.html"
    }
   ]
  },
@@ -1806,6 +1830,14 @@ const CARDS = [
      "en": "In the United Kingdom, the Criminal Attempts Act sets the maximum penalty for an attempt at the same level as the completed offence — there is no discretionary reduction like Japan's."
     },
     "source": "https://www.legislation.gov.uk/ukpga/1981/47/section/4"
+   },
+   {
+    "c": "DE",
+    "text": {
+     "ja": "ドイツ刑法24条は、犯行を自らの意思でやめた者（中止犯）を罰しないと定め、日本の刑法43条ただし書が「自己の意思により中止した」場合に刑を減軽・免除する仕組みのモデルになった。明治期にドイツ法を継受した日本では、中止犯をめぐる理論もドイツ刑法学の議論を輸入して育った。一つの条文の背後に、「法の移植」の歴史が透けて見える。",
+     "en": "Section 24 of the German Criminal Code exempts from punishment a person who voluntarily abandons the offence — the model for the proviso to Article 43 of Japan's Penal Code, which reduces or exempts punishment where the offender stopped \"of their own volition\". Japan received German law in the Meiji era, and its doctrine of abandonment likewise grew by importing German criminal-law scholarship: behind a single article, one can see the history of a legal transplant."
+    },
+    "source": "https://www.gesetze-im-internet.de/stgb/__24.html"
    }
   ]
  },
@@ -2147,6 +2179,22 @@ const CARDS = [
      "en": "In Canada, the Charter states the right to a fair and public hearing and the presumption of innocence together in a single constitutional provision."
     },
     "source": "https://laws-lois.justice.gc.ca/eng/const/page-12.html"
+   },
+   {
+    "c": "US",
+    "text": {
+     "ja": "アメリカでは、刑事裁判で有罪かどうかを決めるのは地域から無作為に選ばれた市民の陪審で、合衆国憲法修正第6条が「公平な陪審による裁判」を権利として保障する。陪審は英国法を受け継いだ制度で、「裁くのは国家ではなく隣人」という民主主義の装置として根づいた。市民と職業裁判官が一緒に評議する日本の裁判員制度とは、設計思想が大きく違う。",
+     "en": "In the United States, guilt in a criminal trial is decided by a jury of citizens chosen at random from the community, and the Sixth Amendment guarantees trial \"by an impartial jury\". Inherited from English law, the jury took root as a democratic device — neighbours, not the state, do the judging. Its design philosophy differs sharply from Japan's saiban-in, where citizens deliberate together with professional judges."
+    },
+    "source": "https://constitution.congress.gov/constitution/amendment-6/"
+   },
+   {
+    "c": "UK",
+    "text": {
+     "ja": "イギリス（イングランド・ウェールズ）では、重大な刑事事件は選挙人名簿から無作為に選ばれた12人の陪審が審理し、事実の認定と有罪・無罪の評決を担う。陪審は中世以来の伝統で、1670年のブシェル事件で「陪審員は自らの確信に従って評決できる」ことが確立し、市民が国家権力に抗する盾として法文化に刻まれた。",
+     "en": "In England and Wales, serious criminal cases are tried by a jury of 12 people chosen at random from the electoral register, who find the facts and deliver the verdict. A tradition reaching back to the Middle Ages, the jury's independence was settled in Bushell's Case in 1670 — jurors may vote their conscience — engraving the jury into legal culture as the citizen's shield against state power."
+    },
+    "source": "https://www.gov.uk/jury-service"
    }
   ]
  },
