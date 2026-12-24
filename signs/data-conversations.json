@@ -1,0 +1,404 @@
+{
+ "meta": {
+  "element": "会話例文 / Conversation examples",
+  "honestyNote": "Every turn is an assembly of existing dictionary entries: either a gloss sequence taken verbatim from the canonical PHRASES data, or a concatenation of such sequences / single ASL entries. No new sign-language grammar is asserted; word order follows the source PHRASES data only. Turns are for vocabulary practice, and this note must stay visible in the UI.",
+  "totalSigns": 185,
+  "phrasesCovered": 10,
+  "dialogues": 6,
+  "sourceNote": "HANDS canonical signs/index.html (local mirror: ~/workspace/github-sync-hands/signs/index.html, live: https://christopher-studio.github.io/signs/). SIGNS=185 entries, WORLD_LANGS=31 profiles — both match the stated current counts. Each sign entry's hand/place/move/note fields are the source; sources named inside entries (e.g. Auslan Signbank, Japanese Federation of the Deaf dictionary) are preserved in the `note` field where present."
+ },
+ "phrases": [
+  {
+   "glossSequence": [
+    "HELLO"
+   ],
+   "entryIndices": [
+    0
+   ],
+   "en": "Hello",
+   "ja": "こんにちは",
+   "localizations": {
+    "en": "Hello",
+    "ja": "こんにちは",
+    "fr": "Bonjour",
+    "de": "Hallo",
+    "es": "Hola",
+    "pt": "Olá",
+    "it": "Ciao",
+    "ko": "안녕하세요",
+    "zh": "你好",
+    "zht": "你好"
+   },
+   "allEntriesResolved": true
+  },
+  {
+   "glossSequence": [
+    "THANK YOU"
+   ],
+   "entryIndices": [
+    2
+   ],
+   "en": "Thank you",
+   "ja": "ありがとうございます",
+   "localizations": {
+    "en": "Thank you",
+    "ja": "ありがとうございます",
+    "fr": "Merci",
+    "de": "Danke",
+    "es": "Gracias",
+    "pt": "Obrigado / Obrigada",
+    "it": "Grazie",
+    "ko": "감사합니다",
+    "zh": "谢谢",
+    "zht": "謝謝"
+   },
+   "allEntriesResolved": true
+  },
+  {
+   "glossSequence": [
+    "PLEASE"
+   ],
+   "entryIndices": [
+    3
+   ],
+   "en": "Please",
+   "ja": "お願いします",
+   "localizations": {
+    "en": "Please",
+    "ja": "お願いします",
+    "fr": "S'il vous plaît",
+    "de": "Bitte",
+    "es": "Por favor",
+    "pt": "Por favor",
+    "it": "Per favore",
+    "ko": "부탁합니다",
+    "zh": "请",
+    "zht": "請"
+   },
+   "allEntriesResolved": true
+  },
+  {
+   "glossSequence": [
+    "SORRY"
+   ],
+   "entryIndices": [
+    4
+   ],
+   "en": "Sorry",
+   "ja": "すみません",
+   "localizations": {
+    "en": "Sorry",
+    "ja": "すみません",
+    "fr": "Pardon",
+    "de": "Entschuldigung",
+    "es": "Perdón",
+    "pt": "Desculpe",
+    "it": "Scusi",
+    "ko": "죄송합니다",
+    "zh": "对不起",
+    "zht": "對不起"
+   },
+   "allEntriesResolved": true
+  },
+  {
+   "glossSequence": [
+    "HELP"
+   ],
+   "entryIndices": [
+    28
+   ],
+   "en": "Help!",
+   "ja": "助けてください",
+   "localizations": {
+    "en": "Help!",
+    "ja": "助けてください",
+    "fr": "À l'aide !",
+    "de": "Hilfe!",
+    "es": "¡Ayuda!",
+    "pt": "Socorro!",
+    "it": "Aiuto!",
+    "ko": "도와주세요",
+    "zh": "帮帮我",
+    "zht": "幫幫我"
+   },
+   "allEntriesResolved": true
+  },
+  {
+   "glossSequence": [
+    "NOT",
+    "UNDERSTAND"
+   ],
+   "entryIndices": [
+    128,
+    32
+   ],
+   "en": "I don't understand",
+   "ja": "わかりません",
+   "localizations": {
+    "en": "I don't understand",
+    "ja": "わかりません",
+    "fr": "Je ne comprends pas",
+    "de": "Ich verstehe nicht",
+    "es": "No entiendo",
+    "pt": "Não entendo",
+    "it": "Non capisco",
+    "ko": "이해하지 못해요",
+    "zh": "我不明白",
+    "zht": "我不明白"
+   },
+   "allEntriesResolved": true
+  },
+  {
+   "glossSequence": [
+    "WHERE",
+    "BATHROOM"
+   ],
+   "entryIndices": [
+    35,
+    68
+   ],
+   "en": "Where is the bathroom?",
+   "ja": "トイレはどこですか",
+   "localizations": {
+    "en": "Where is the bathroom?",
+    "ja": "トイレはどこですか",
+    "fr": "Où sont les toilettes ?",
+    "de": "Wo ist die Toilette?",
+    "es": "¿Dónde está el baño?",
+    "pt": "Onde fica o banheiro?",
+    "it": "Dov'è il bagno?",
+    "ko": "화장실이 어디예요?",
+    "zh": "洗手间在哪儿？",
+    "zht": "洗手間在哪兒？"
+   },
+   "allEntriesResolved": true
+  },
+  {
+   "glossSequence": [
+    "HOW MANY",
+    "MONEY"
+   ],
+   "entryIndices": [
+    100,
+    104
+   ],
+   "en": "How much is it?",
+   "ja": "いくらですか",
+   "localizations": {
+    "en": "How much is it?",
+    "ja": "いくらですか",
+    "fr": "C'est combien ?",
+    "de": "Wie viel kostet das?",
+    "es": "¿Cuánto cuesta?",
+    "pt": "Quanto custa?",
+    "it": "Quanto costa?",
+    "ko": "얼마예요?",
+    "zh": "多少钱？",
+    "zht": "多少錢？"
+   },
+   "allEntriesResolved": true
+  },
+  {
+   "glossSequence": [
+    "DOCTOR",
+    "HOSPITAL"
+   ],
+   "entryIndices": [
+    50,
+    112
+   ],
+   "en": "I need a doctor",
+   "ja": "医者が必要です",
+   "localizations": {
+    "en": "I need a doctor",
+    "ja": "医者が必要です",
+    "fr": "J'ai besoin d'un médecin",
+    "de": "Ich brauche einen Arzt",
+    "es": "Necesito un médico",
+    "pt": "Preciso de um médico",
+    "it": "Ho bisogno di un medico",
+    "ko": "의사가 필요해요",
+    "zh": "我需要医生",
+    "zht": "我需要醫生"
+   },
+   "allEntriesResolved": true
+  },
+  {
+   "glossSequence": [
+    "AGAIN"
+   ],
+   "entryIndices": [
+    49
+   ],
+   "en": "Once more, please",
+   "ja": "もう一度お願いします",
+   "localizations": {
+    "en": "Once more, please",
+    "ja": "もう一度お願いします",
+    "fr": "Encore une fois, s'il vous plaît",
+    "de": "Noch einmal, bitte",
+    "es": "Otra vez, por favor",
+    "pt": "Mais uma vez, por favor",
+    "it": "Ancora una volta, per favore",
+    "ko": "한 번 더 부탁합니다",
+    "zh": "请再说一遍",
+    "zht": "請再說一遍"
+   },
+   "allEntriesResolved": true
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "dlg-1",
+   "sceneJa": "挨拶の応酬",
+   "sceneEn": "Greeting exchange",
+   "turns": [
+    {
+     "glossSequence": [
+      "HELLO"
+     ],
+     "entryIndices": [
+      0
+     ]
+    },
+    {
+     "glossSequence": [
+      "HELLO"
+     ],
+     "entryIndices": [
+      0
+     ]
+    }
+   ],
+   "allEntriesResolved": true
+  },
+  {
+   "id": "dlg-2",
+   "sceneJa": "聞き取れなかったとき",
+   "sceneEn": "When you did not catch it",
+   "turns": [
+    {
+     "glossSequence": [
+      "NOT",
+      "UNDERSTAND"
+     ],
+     "entryIndices": [
+      128,
+      32
+     ]
+    },
+    {
+     "glossSequence": [
+      "AGAIN"
+     ],
+     "entryIndices": [
+      49
+     ]
+    }
+   ],
+   "allEntriesResolved": true
+  },
+  {
+   "id": "dlg-3",
+   "sceneJa": "助けを求める",
+   "sceneEn": "Asking for help",
+   "turns": [
+    {
+     "glossSequence": [
+      "HELP"
+     ],
+     "entryIndices": [
+      28
+     ]
+    },
+    {
+     "glossSequence": [
+      "DOCTOR",
+      "HOSPITAL"
+     ],
+     "entryIndices": [
+      50,
+      112
+     ]
+    }
+   ],
+   "allEntriesResolved": true
+  },
+  {
+   "id": "dlg-4",
+   "sceneJa": "場所を尋ねる",
+   "sceneEn": "Asking where something is",
+   "turns": [
+    {
+     "glossSequence": [
+      "WHERE",
+      "BATHROOM"
+     ],
+     "entryIndices": [
+      35,
+      68
+     ]
+    },
+    {
+     "glossSequence": [
+      "THANK YOU"
+     ],
+     "entryIndices": [
+      2
+     ]
+    }
+   ],
+   "allEntriesResolved": true
+  },
+  {
+   "id": "dlg-5",
+   "sceneJa": "値段を尋ねる",
+   "sceneEn": "Asking the price",
+   "turns": [
+    {
+     "glossSequence": [
+      "HOW MANY",
+      "MONEY"
+     ],
+     "entryIndices": [
+      100,
+      104
+     ]
+    },
+    {
+     "glossSequence": [
+      "THANK YOU"
+     ],
+     "entryIndices": [
+      2
+     ]
+    }
+   ],
+   "allEntriesResolved": true
+  },
+  {
+   "id": "dlg-6",
+   "sceneJa": "謝って頼む",
+   "sceneEn": "Apologising and asking",
+   "turns": [
+    {
+     "glossSequence": [
+      "SORRY"
+     ],
+     "entryIndices": [
+      4
+     ]
+    },
+    {
+     "glossSequence": [
+      "PLEASE"
+     ],
+     "entryIndices": [
+      3
+     ]
+    }
+   ],
+   "allEntriesResolved": true
+  }
+ ]
+}

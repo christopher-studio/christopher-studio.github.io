@@ -1,0 +1,1200 @@
+{
+ "meta": {
+  "element": "似た形の手話の見分け方 / Telling similar signs apart",
+  "groupingRule": "Two entries group together when (a) the first clause of hand[0] (EN) is identical AND (b) place[0] (EN) contains the same location keyword; group size 2-8. Differences are the entries' own place/move texts, shown verbatim — no difference was written by hand.",
+  "totalSigns": 185,
+  "groups": 17,
+  "covered": 44,
+  "excluded": 141,
+  "sourceNote": "HANDS canonical signs/index.html (local mirror: ~/workspace/github-sync-hands/signs/index.html, live: https://christopher-studio.github.io/signs/). SIGNS=185 entries, WORLD_LANGS=31 profiles — both match the stated current counts. Each sign entry's hand/place/move/note fields are the source; sources named inside entries (e.g. Auslan Signbank, Japanese Federation of the Deaf dictionary) are preserved in the `note` field where present."
+ },
+ "groups": [
+  {
+   "groupId": "sim-1",
+   "sharedHandshapeEn": "a flat hand",
+   "sharedLocationEn": "chest",
+   "members": [
+    {
+     "index": 3,
+     "en": "PLEASE",
+     "ja": "お願いします",
+     "lang": "ASL",
+     "hand": [
+      "A flat hand, fingers together",
+      "平手、指をそろえる"
+     ],
+     "place": [
+      "Flat against the centre of your chest",
+      "胸の真ん中に平らに当てる"
+     ],
+     "move": [
+      "Rub in a small circle, two or three times",
+      "小さな円を描くように2〜3回こする"
+     ],
+     "cap": [
+      "FLAT ON THE CHEST — RUB IN A CIRCLE",
+      "胸に当てて円を描く"
+     ],
+     "note": null
+    },
+    {
+     "index": 10,
+     "en": "HAPPY",
+     "ja": "嬉しい・幸せ",
+     "lang": "ASL",
+     "hand": [
+      "A flat hand, palm against your chest",
+      "平手、手のひらを胸に当てる"
+     ],
+     "place": [
+      "The middle of your chest",
+      "胸の真ん中"
+     ],
+     "move": [
+      "Brush the hand upward off the chest, twice — joy bubbling up",
+      "胸を下から上へ2回はらう（喜びが湧き上がるイメージ）"
+     ],
+     "cap": [
+      "BRUSH UP OFF THE CHEST, TWICE",
+      "胸を上へ2回はらう"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-2",
+   "sharedHandshapeEn": "a flat hand",
+   "sharedLocationEn": "forehead",
+   "members": [
+    {
+     "index": 31,
+     "en": "KNOW",
+     "ja": "知っている",
+     "lang": "ASL",
+     "hand": [
+      "A flat hand, fingertips together",
+      "平手、指先をそろえる"
+     ],
+     "place": [
+      "Fingertips tap the side of your forehead",
+      "指先を額の横に当てる"
+     ],
+     "move": [
+      "Tap once or twice — it is in your head",
+      "1〜2回タップする（頭の中にある、のイメージ）"
+     ],
+     "cap": [
+      "FINGERTIPS TAP THE FOREHEAD",
+      "指先を額にタップ"
+     ],
+     "note": null
+    },
+    {
+     "index": 172,
+     "en": "HELLO (STS)",
+     "ja": "こんにちは（スウェーデン手話）",
+     "lang": "STS · SVENSKT TECKENSPRÅK",
+     "hand": [
+      "A flat hand, palm up and facing forward",
+      "平手、手のひらは上向き・前方向き"
+     ],
+     "place": [
+      "Touching beside the forehead",
+      "額の横に触れる位置"
+     ],
+     "move": [
+      "Move the hand forward and to the right, away from the forehead",
+      "額の横から前方かつ右へ動かす"
+     ],
+     "cap": [
+      "A flat hand leaves the forehead, forward-right",
+      "平手が額の横から前・右へ"
+     ],
+     "note": [
+      "Verified in the Swedish Sign Language Lexicon (Stockholm University), entry 00032 — form description read in text.",
+      "ストックホルム大学 Svenskt teckenspråkslexikon 項目 00032（Formbeskrivning の文章）で確認。"
+     ]
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-3",
+   "sharedHandshapeEn": "a flat hand",
+   "sharedLocationEn": "head",
+   "members": [
+    {
+     "index": 63,
+     "en": "CHILD",
+     "ja": "子ども",
+     "lang": "ASL",
+     "hand": [
+      "A flat hand, palm down",
+      "平手、手のひらを下に"
+     ],
+     "place": [
+      "In front of you, at a child's head height",
+      "体の前、子どもの頭の高さ"
+     ],
+     "move": [
+      "Move the hand along, patting the air as if patting a child's head",
+      "子どもの頭を撫でるように、手を進めながら軽く叩く"
+     ],
+     "cap": [
+      "PAT ALONG AN INVISIBLE HEAD",
+      "見えない頭を撫でながら進む"
+     ],
+     "note": null
+    },
+    {
+     "index": 177,
+     "en": "DON'T UNDERSTAND (STS)",
+     "ja": "わかりません（スウェーデン手話）",
+     "lang": "STS · SVENSKT TECKENSPRÅK",
+     "hand": [
+      "A flat hand, palm facing inward and down",
+      "平手、手のひらは内向き・下向き"
+     ],
+     "place": [
+      "Above the top of the head",
+      "頭頂の上"
+     ],
+     "move": [
+      "Move the hand backward over the top of the head — it goes clean over",
+      "頭頂の上を後方へ動かす。頭の上を越えていく動き"
+     ],
+     "cap": [
+      "A flat hand passes over the top of the head",
+      "平手が頭頂の上を越えていく"
+     ],
+     "note": [
+      "Verified in the Swedish Sign Language Lexicon (Stockholm University), entry 00006 — form description read in text.",
+      "ストックホルム大学 Svenskt teckenspråkslexikon 項目 00006 で確認。"
+     ]
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-4",
+   "sharedHandshapeEn": "an a hand",
+   "sharedLocationEn": "cheek",
+   "members": [
+    {
+     "index": 60,
+     "en": "AUNT",
+     "ja": "叔母・伯母",
+     "lang": "ASL",
+     "hand": [
+      "An A hand (a fist with the thumb up)",
+      "Aの手（親指を立てた拳）"
+     ],
+     "place": [
+      "Beside the cheek",
+      "頬の横"
+     ],
+     "move": [
+      "Twist the hand twice, small and quick",
+      "手を2回、小さく速くひねる"
+     ],
+     "cap": [
+      "TWIST TWICE BY THE CHEEK",
+      "頬の横で2回ひねる"
+     ],
+     "note": null
+    },
+    {
+     "index": 116,
+     "en": "TOMORROW",
+     "ja": "明日",
+     "lang": "ASL",
+     "hand": [
+      "An A hand — the thumb does the work",
+      "Aの手——親指が主役"
+     ],
+     "place": [
+      "Thumb at the cheek",
+      "親指を頬に"
+     ],
+     "move": [
+      "Arc the hand forward, away from the face — into tomorrow (twice would mean 'every day')",
+      "顔から前方へ弧を描いて出す——明日へ（2回繰り返すと「毎日」）"
+     ],
+     "cap": [
+      "CHEEK → ARC FORWARD",
+      "頬 → 前方へ弧を描く"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-5",
+   "sharedHandshapeEn": "an a hand",
+   "sharedLocationEn": "chin",
+   "members": [
+    {
+     "index": 52,
+     "en": "GIRL",
+     "ja": "女の子",
+     "lang": "ASL",
+     "hand": [
+      "An A hand — the thumb does the tracing",
+      "Aの手——親指でなぞる"
+     ],
+     "place": [
+      "Along the cheek, from ear toward chin",
+      "頬に沿って、耳側からあごへ"
+     ],
+     "move": [
+      "Slide the thumb down along the cheek — tracing a bonnet string",
+      "親指を頬に沿って下へ滑らせる（ボンネットの紐をなぞる）"
+     ],
+     "cap": [
+      "THUMB TRACES THE CHEEK",
+      "親指が頬をなぞる"
+     ],
+     "note": null
+    },
+    {
+     "index": 117,
+     "en": "YESTERDAY",
+     "ja": "昨日",
+     "lang": "ASL",
+     "hand": [
+      "An A hand — the thumb does the work",
+      "Aの手——親指が主役"
+     ],
+     "place": [
+      "Thumb at the chin",
+      "親指をあごに"
+     ],
+     "move": [
+      "Move the hand back toward the ear — into yesterday",
+      "手を耳の方へ後ろへ動かす——昨日へ"
+     ],
+     "cap": [
+      "CHIN → BACK TOWARD THE EAR",
+      "あご → 耳の方へ後ろへ"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-6",
+   "sharedHandshapeEn": "an open 5 hand",
+   "sharedLocationEn": "chin",
+   "members": [
+    {
+     "index": 20,
+     "en": "MOTHER",
+     "ja": "母",
+     "lang": "ASL",
+     "hand": [
+      "An open 5 hand",
+      "開いた5の手"
+     ],
+     "place": [
+      "The thumb taps your chin",
+      "親指をあごに当てる"
+     ],
+     "move": [
+      "Tap twice",
+      "2回タップする"
+     ],
+     "cap": [
+      "THUMB TAPS THE CHIN TWICE",
+      "親指であごを2回タップ"
+     ],
+     "note": [
+      "Parents live on the face: MOTHER low (chin), FATHER high (forehead).",
+      "両親は顔の上が基準。母は下（あご）、父は上（額）です。"
+     ]
+    },
+    {
+     "index": 54,
+     "en": "WOMAN",
+     "ja": "女性",
+     "lang": "ASL",
+     "hand": [
+      "An open 5 hand — the thumb touches",
+      "開いた5の手——親指が触れる"
+     ],
+     "place": [
+      "Chin, then the chest",
+      "あご、次に胸"
+     ],
+     "move": [
+      "Touch the thumb to the chin, then bring it down to the chest",
+      "親指をあごに当て、次に胸へ下ろす"
+     ],
+     "cap": [
+      "CHIN → CHEST",
+      "あご → 胸"
+     ],
+     "note": null
+    },
+    {
+     "index": 58,
+     "en": "GRANDMOTHER",
+     "ja": "祖母",
+     "lang": "ASL",
+     "hand": [
+      "An open 5 hand — the thumb touches the chin",
+      "開いた5の手——親指があごに触れる"
+     ],
+     "place": [
+      "Starts at the chin (the MOTHER position)",
+      "あごから始める（MOTHER と同じ位置）"
+     ],
+     "move": [
+      "Bounce the hand forward in two small arcs, away from the chin",
+      "あごから前方へ、小さな弧を2回描いて進む"
+     ],
+     "cap": [
+      "CHIN → TWO SMALL ARCS FORWARD",
+      "あご → 前方へ小さな弧を2回"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-7",
+   "sharedHandshapeEn": "an open 5 hand",
+   "sharedLocationEn": "forehead",
+   "members": [
+    {
+     "index": 21,
+     "en": "FATHER",
+     "ja": "父",
+     "lang": "ASL",
+     "hand": [
+      "An open 5 hand",
+      "開いた5の手"
+     ],
+     "place": [
+      "The thumb taps your forehead",
+      "親指を額に当てる"
+     ],
+     "move": [
+      "Tap twice",
+      "2回タップする"
+     ],
+     "cap": [
+      "THUMB TAPS THE FOREHEAD TWICE",
+      "親指で額を2回タップ"
+     ],
+     "note": null
+    },
+    {
+     "index": 53,
+     "en": "MAN",
+     "ja": "男性",
+     "lang": "ASL",
+     "hand": [
+      "An open 5 hand — the thumb touches",
+      "開いた5の手——親指が触れる"
+     ],
+     "place": [
+      "Forehead, then the chest",
+      "額、次に胸"
+     ],
+     "move": [
+      "Touch the thumb to the forehead, then bring it down to the chest (BOY + FINE combined)",
+      "親指を額に当て、次に胸へ下ろす（BOY と FINE の複合）"
+     ],
+     "cap": [
+      "FOREHEAD → CHEST",
+      "額 → 胸"
+     ],
+     "note": null
+    },
+    {
+     "index": 59,
+     "en": "GRANDFATHER",
+     "ja": "祖父",
+     "lang": "ASL",
+     "hand": [
+      "An open 5 hand — the thumb touches the forehead",
+      "開いた5の手——親指が額に触れる"
+     ],
+     "place": [
+      "Starts at the forehead (the FATHER position)",
+      "額から始める（FATHER と同じ位置）"
+     ],
+     "move": [
+      "Bounce the hand forward in two small arcs, away from the forehead",
+      "額から前方へ、小さな弧を2回描いて進む"
+     ],
+     "cap": [
+      "FOREHEAD → TWO SMALL ARCS FORWARD",
+      "額 → 前方へ小さな弧を2回"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-8",
+   "sharedHandshapeEn": "both hands flat",
+   "sharedLocationEn": "chest",
+   "members": [
+    {
+     "index": 161,
+     "en": "PLEASE (LSM)",
+     "ja": "お願いします（メキシコ手話）",
+     "lang": "LSM · LENGUA DE SEÑAS MEXICANA",
+     "hand": [
+      "Both hands flat, palms pressed together",
+      "両手の平手を合わせる"
+     ],
+     "place": [
+      "In front of the chest",
+      "胸の前"
+     ],
+     "move": [
+      "Move the pressed palms forward and back",
+      "合わせた手のひらを前後に動かす"
+     ],
+     "cap": [
+      "Pressed palms rock forward and back",
+      "合わせた手のひらが前後に揺れる"
+     ],
+     "note": [
+      "Verified in 『Manos con voz』 (CONAPRED, 2011), entry FAVOR — the dictionary lists the request under FAVOR.",
+      "『Manos con voz』(CONAPRED, 2011) の FAVOR 項目で確認（辞典では頼み事を FAVOR に収載）。"
+     ]
+    },
+    {
+     "index": 183,
+     "en": "HELLO (ThSL)",
+     "ja": "こんにちは（タイ手話・年長者向け）",
+     "lang": "ThSL · THAI SIGN LANGUAGE",
+     "hand": [
+      "Both hands flat, palms pressed together",
+      "両手を平手で合わせる（合掌の形）"
+     ],
+     "place": [
+      "In front of the chest",
+      "胸の前"
+     ],
+     "move": [
+      "Bow with the palms pressed together, then lower and part the hands as you straighten up",
+      "両手を合わせたままお辞儀をし、起き上がってから手を下ろして離す"
+     ],
+     "cap": [
+      "Pressed palms bow at the chest",
+      "胸の前で合わせた手がお辞儀する"
+     ],
+     "note": [
+      "Verified via the NADT Thai Sign Language Dictionary entry 919, as described in text (form used to elders; the form for equals and juniors differs).",
+      "NADT タイ手話辞典 entry 919 の文章記述で確認（年長者向けの形。同等・年下向けは別形）。"
+     ]
+    },
+    {
+     "index": 184,
+     "en": "THANK YOU (ThSL)",
+     "ja": "ありがとう（タイ手話）",
+     "lang": "ThSL · THAI SIGN LANGUAGE",
+     "hand": [
+      "Both hands flat, starting pressed together",
+      "両手を平手で、合わせた状態から始める"
+     ],
+     "place": [
+      "In front of the chest",
+      "胸の前"
+     ],
+     "move": [
+      "Open the pressed palms toward the other person, with a slight bow",
+      "合わせた手を開くように相手の方向へ向け、軽くお辞儀をする"
+     ],
+     "cap": [
+      "Pressed palms open toward the person, with a bow",
+      "合わせた手が相手へ開く、お辞儀つき"
+     ],
+     "note": [
+      "Verified via the NADT Thai Sign Language Dictionary entry 941, as described in text.",
+      "NADT タイ手話辞典 entry 941 の文章記述で確認。"
+     ]
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-9",
+   "sharedHandshapeEn": "fingertips pinched together",
+   "sharedLocationEn": "mouth",
+   "members": [
+    {
+     "index": 24,
+     "en": "EAT",
+     "ja": "食べる",
+     "lang": "ASL",
+     "hand": [
+      "Fingertips pinched together — a flattened O",
+      "指先を全部つまんだ形（平らなO）"
+     ],
+     "place": [
+      "In front of your mouth",
+      "口の前に"
+     ],
+     "move": [
+      "Tap the fingertips to your lips, twice",
+      "指先を唇に2回タップする"
+     ],
+     "cap": [
+      "PINCHED FINGERTIPS TAP THE LIPS TWICE",
+      "つまんだ指先を唇に2回タップ"
+     ],
+     "note": null
+    },
+    {
+     "index": 40,
+     "en": "HOME",
+     "ja": "家",
+     "lang": "ASL",
+     "hand": [
+      "Fingertips pinched together — a flattened O",
+      "指先をつまんだ形（平らなO）"
+     ],
+     "place": [
+      "Touch your cheek beside your mouth",
+      "口の横の頬に触れる"
+     ],
+     "move": [
+      "Lift and touch the cheek again beside your ear — where you eat and where you sleep",
+      "持ち上げて、耳の横の頬にもう一度触れる（食べる場所と寝る場所）"
+     ],
+     "cap": [
+      "MOUTH SIDE → EAR SIDE OF THE CHEEK",
+      "口の横 → 耳の横（食べる場所と寝る場所）"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-10",
+   "sharedHandshapeEn": "one flat hand in a salute shape",
+   "sharedLocationEn": "forehead",
+   "members": [
+    {
+     "index": 178,
+     "en": "HELLO (ArabSL)",
+     "ja": "こんにちは（アラブ手話）",
+     "lang": "ArabSL · ARAB SIGN LANGUAGES",
+     "hand": [
+      "One flat hand in a salute shape",
+      "片手の平手で敬礼の形"
+     ],
+     "place": [
+      "At the forehead",
+      "額"
+     ],
+     "move": [
+      "Move the hand outward from the forehead",
+      "額から外側へ動かす"
+     ],
+     "cap": [
+      "A salute at the forehead moves outward",
+      "額の敬礼が外側へ動く"
+     ],
+     "note": [
+      "Verified in Qatar Foundation International's Arabic Sign Language infographic (form described in text). Arab sign languages vary by country; the source itself notes regional differences, and this is an overview form, not one national dictionary's entry.",
+      "Qatar Foundation International のアラビア手話インフォグラフィック（形が文章で記載）で確認。アラブの手話は国ごとに異なり、出典自体も地域差を明記。これは概観の形で、一国の辞典項目ではない。"
+     ]
+    },
+    {
+     "index": 179,
+     "en": "THANK YOU (ArabSL)",
+     "ja": "ありがとう（アラブ手話）",
+     "lang": "ArabSL · ARAB SIGN LANGUAGES",
+     "hand": [
+      "One flat hand in a salute shape",
+      "片手の平手で敬礼の形"
+     ],
+     "place": [
+      "At the forehead",
+      "額"
+     ],
+     "move": [
+      "Move the hand outward from the forehead, twice — the same form as HELLO, told apart by repetition and context",
+      "額から外側へ、2回動かす。HELLO と同形で、繰り返しと文脈で区別すると資料に明記"
+     ],
+     "cap": [
+      "The forehead salute, twice",
+      "額の敬礼を2回"
+     ],
+     "note": [
+      "Verified in Qatar Foundation International's Arabic Sign Language infographic (form described in text). Arab sign languages vary by country; the source itself notes regional differences.",
+      "Qatar Foundation International のインフォグラフィックで確認。アラブの手話は国ごとに異なり、出典自体も地域差を明記。"
+     ]
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-11",
+   "sharedHandshapeEn": "the open hand",
+   "sharedLocationEn": "head",
+   "members": [
+    {
+     "index": 151,
+     "en": "HELLO (BSL)",
+     "ja": "こんにちは（英国手話）",
+     "lang": "BSL · BRITISH SIGN LANGUAGE",
+     "hand": [
+      "The open hand, fingers spread",
+      "開いた手、指を広げる"
+     ],
+     "place": [
+      "Beside the head",
+      "頭の横"
+     ],
+     "move": [
+      "Wave the open hand from side to side next to the head",
+      "頭の横で開いた手を左右に振る"
+     ],
+     "cap": [
+      "An open hand waves beside the head",
+      "頭の横で開いた手が振れる"
+     ],
+     "note": [
+      "Verified in Signature's BSL Greetings flashcards (form described in text).",
+      "Signature の BSL Greetings フラッシュカード（形が文章で明記）で確認。"
+     ]
+    },
+    {
+     "index": 153,
+     "en": "HELLO (Auslan)",
+     "ja": "こんにちは（オーストラリア手話）",
+     "lang": "Auslan · AUSTRALIAN SIGN LANGUAGE",
+     "hand": [
+      "The open hand, fingers spread",
+      "開いた手、指を広げる"
+     ],
+     "place": [
+      "At head height",
+      "頭の高さ"
+     ],
+     "move": [
+      "Arc the hand to the left, ending with the fingertips pointing down — a wave tipping over",
+      "手を左方向へ弧を描いて動かし、最後は指先が下を向く"
+     ],
+     "cap": [
+      "A spread hand arcs left and tips over",
+      "広げた手が左へ弧を描いて倒れる"
+     ],
+     "note": [
+      "Verified in the Auslan Signbank entry HELLO (phonology described in text).",
+      "Auslan Signbank の HELLO 項目（Phonology の文章記述）で確認。"
+     ]
+    },
+    {
+     "index": 167,
+     "en": "HELLO (DGS)",
+     "ja": "こんにちは（ドイツ手話）",
+     "lang": "DGS · DEUTSCHE GEBÄRDENSPRACHE",
+     "hand": [
+      "The open hand, fingers spread",
+      "開いた手、指を広げる"
+     ],
+     "place": [
+      "Beside the head, palm facing forward",
+      "頭の横、手のひらは前方"
+     ],
+     "move": [
+      "Wave the hand side to side several times",
+      "手を左右に数回振る"
+     ],
+     "cap": [
+      "A spread open hand waves beside the head",
+      "頭の横で広げた手が振れる"
+     ],
+     "note": [
+      "Verified in Duomano's DGS everyday-signs guide (text description), matching Aktion Mensch's DGS explainer.",
+      "Duomano の DGS 日常サイン解説（文章記述）で確認。Aktion Mensch の DGS 解説とも一致。"
+     ]
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-12",
+   "sharedHandshapeEn": "two flat b hands",
+   "sharedLocationEn": "body",
+   "members": [
+    {
+     "index": 82,
+     "en": "OPEN",
+     "ja": "開ける",
+     "lang": "ASL",
+     "hand": [
+      "Two flat B hands, fingers pointing forward, edges touching",
+      "平らなBの手2つ、指は前向き、縁同士が触れている"
+     ],
+     "place": [
+      "In front of your body",
+      "体の前"
+     ],
+     "move": [
+      "Swing the hands apart, like opening a book or a door",
+      "本や扉を開くように、両手を左右へ開く"
+     ],
+     "cap": [
+      "HANDS SWING APART",
+      "両手が左右へ開く"
+     ],
+     "note": [
+      "ASL 'open' changes with the thing being opened — this is the general two-handed form (books, doors, boxes).",
+      "ASL の「開ける」は開ける物によって形が変わります。これは本・扉・箱などに使う一般形です。"
+     ]
+    },
+    {
+     "index": 83,
+     "en": "CLOSE",
+     "ja": "閉める",
+     "lang": "ASL",
+     "hand": [
+      "Two flat B hands, fingers pointing forward",
+      "平らなBの手2つ、指は前向き"
+     ],
+     "place": [
+      "In front of your body, apart",
+      "体の前、左右に離して"
+     ],
+     "move": [
+      "Swing the hands together until their edges meet — the reverse of OPEN",
+      "縁同士が合うまで両手を寄せる——OPEN の逆"
+     ],
+     "cap": [
+      "HANDS SWING TOGETHER",
+      "両手が寄って合う"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-13",
+   "sharedHandshapeEn": "two flat hands",
+   "sharedLocationEn": "body",
+   "members": [
+    {
+     "index": 8,
+     "en": "NICE",
+     "ja": "素敵・気持ちいい",
+     "lang": "ASL",
+     "hand": [
+      "Two flat hands, one resting above the other palm",
+      "平手2つ。1つはもう一方の手のひらの上"
+     ],
+     "place": [
+      "In front of your body, one hand over the other",
+      "体の前、手を重ねて"
+     ],
+     "move": [
+      "Slide the top hand smoothly across the palm and off the fingertips",
+      "上の手を手のひらの上ですべらせ、指先へ抜く"
+     ],
+     "cap": [
+      "SLIDE SMOOTHLY ACROSS THE PALM",
+      "手のひらの上をなめらかにすべらせる"
+     ],
+     "note": [
+      "Half of the phrase NICE-TO-MEET-YOU.",
+      "「はじめまして（NICE TO MEET YOU）」の前半でもあります。"
+     ]
+    },
+    {
+     "index": 72,
+     "en": "WALK",
+     "ja": "歩く",
+     "lang": "ASL",
+     "hand": [
+      "Two flat hands, palms down, fingers pointing forward",
+      "平手2つ、手のひらを下に、指は前向き"
+     ],
+     "place": [
+      "In front of your body",
+      "体の前"
+     ],
+     "move": [
+      "Move the hands forward alternately, like two feet stepping",
+      "足が歩くように、両手を交互に前へ出す"
+     ],
+     "cap": [
+      "HANDS STEP ALTERNATELY",
+      "両手が交互に歩く"
+     ],
+     "note": null
+    },
+    {
+     "index": 106,
+     "en": "BOOK",
+     "ja": "本",
+     "lang": "ASL",
+     "hand": [
+      "Two flat hands, palms together",
+      "平手2つ、手のひら同士を合わせる"
+     ],
+     "place": [
+      "In front of your body",
+      "体の前"
+     ],
+     "move": [
+      "Open the hands like opening a book — twice for the noun BOOK (once means 'open a book')",
+      "本を開くように両手を開く。名詞の BOOK は2回（1回だけだと「本を開く」）"
+     ],
+     "cap": [
+      "OPEN LIKE A BOOK, TWICE",
+      "本のように開く。2回"
+     ],
+     "note": null
+    },
+    {
+     "index": 125,
+     "en": "BIG",
+     "ja": "大きい",
+     "lang": "ASL",
+     "hand": [
+      "Two flat hands, palms facing each other",
+      "平手2つ、手のひら同士を向かい合わせる"
+     ],
+     "place": [
+      "In front of your body",
+      "体の前"
+     ],
+     "move": [
+      "Move the hands apart, wide — the further apart, the bigger the thing",
+      "両手を大きく左右へ離す——離すほど「より大きい」"
+     ],
+     "cap": [
+      "HANDS MOVE WIDE APART",
+      "両手が大きく開く"
+     ],
+     "note": null
+    },
+    {
+     "index": 129,
+     "en": "MAYBE",
+     "ja": "たぶん",
+     "lang": "ASL",
+     "hand": [
+      "Two flat hands, palms up",
+      "平手2つ、手のひらを上"
+     ],
+     "place": [
+      "In front of your body",
+      "体の前"
+     ],
+     "move": [
+      "Seesaw the hands — one rises while the other falls, and repeat. Maybe, maybe not",
+      "片方が上がれば片方が下がる、シーソーの動きを繰り返す。なるかもしれないし、ならないかもしれない"
+     ],
+     "cap": [
+      "HANDS SEESAW",
+      "両手がシーソーする"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-14",
+   "sharedHandshapeEn": "two flat hands",
+   "sharedLocationEn": "chest",
+   "members": [
+    {
+     "index": 15,
+     "en": "TIRED",
+     "ja": "疲れた",
+     "lang": "ASL",
+     "hand": [
+      "Two flat hands, fingertips pointing up",
+      "平手2つ、指先を上に向ける"
+     ],
+     "place": [
+      "Fingertips rest on the upper chest, near the shoulders",
+      "指先を胸の上部、肩の近くに当てる"
+     ],
+     "move": [
+      "Let both hands droop downward — shoulders slumping",
+      "両手をぐったりと垂らす（肩が落ちる様子）"
+     ],
+     "cap": [
+      "BOTH HANDS DROOP — SHOULDERS SLUMP",
+      "両手がぐったり垂れる"
+     ],
+     "note": null
+    },
+    {
+     "index": 41,
+     "en": "SCHOOL",
+     "ja": "学校",
+     "lang": "ASL",
+     "hand": [
+      "Two flat hands, one above the other",
+      "平手2つ、上下に重ねる"
+     ],
+     "place": [
+      "In front of your chest",
+      "胸の前に"
+     ],
+     "move": [
+      "Clap the top hand down onto the lower palm, twice — a teacher calling for attention",
+      "上の手を下の手のひらに2回打ち下ろす（先生が注意を引く拍手）"
+     ],
+     "cap": [
+      "TOP HAND CLAPS DOWN, TWICE",
+      "上の手が2回打ち下りる"
+     ],
+     "note": null
+    },
+    {
+     "index": 111,
+     "en": "HOUSE",
+     "ja": "家",
+     "lang": "ASL",
+     "hand": [
+      "Two flat hands, fingertips touching",
+      "平手2つ、指先同士を合わせる"
+     ],
+     "place": [
+      "In front of your face and chest",
+      "顔と胸の前"
+     ],
+     "move": [
+      "Trace the roof peak, then run the hands down the walls",
+      "屋根の頂点を描いてから、壁に沿って両手を下ろす"
+     ],
+     "cap": [
+      "TRACE THE ROOF, DOWN THE WALLS",
+      "屋根を描いて壁を下りる"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-15",
+   "sharedHandshapeEn": "two index fingers pointing forward",
+   "sharedLocationEn": "body",
+   "members": [
+    {
+     "index": 26,
+     "en": "GO",
+     "ja": "行く",
+     "lang": "ASL",
+     "hand": [
+      "Two index fingers pointing forward",
+      "人差し指2本、前を指す"
+     ],
+     "place": [
+      "In front of your body, pointing away from you",
+      "体の前、自分から離れる向き"
+     ],
+     "move": [
+      "Roll both hands forward, arcing away from you",
+      "両手を前へ転がすように弧を描いて出す"
+     ],
+     "cap": [
+      "BOTH INDEX FINGERS ROLL FORWARD, AWAY",
+      "両手の人差し指が前へ転がる"
+     ],
+     "note": null
+    },
+    {
+     "index": 27,
+     "en": "COME",
+     "ja": "来る",
+     "lang": "ASL",
+     "hand": [
+      "Two index fingers pointing forward",
+      "人差し指2本、前を指す"
+     ],
+     "place": [
+      "Pointing away from your body",
+      "体から離れた向きに指す"
+     ],
+     "move": [
+      "Curl the fingers in toward yourself twice — beckoning",
+      "指を自分の方へ2回、手招きするように曲げる"
+     ],
+     "cap": [
+      "BECKON — FINGERS CURL IN TOWARD YOU",
+      "手招き — 指を自分へ曲げる"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-16",
+   "sharedHandshapeEn": "two open hands",
+   "sharedLocationEn": "chest",
+   "members": [
+    {
+     "index": 80,
+     "en": "FINISH",
+     "ja": "終わった",
+     "lang": "ASL",
+     "hand": [
+      "Two open hands, palms facing you, fingers up",
+      "開いた手2つ、手のひらは自分向き、指は上"
+     ],
+     "place": [
+      "In front of your chest",
+      "胸の前"
+     ],
+     "move": [
+      "Twist both hands quickly, ending with the palms facing forward — done, all done (before a verb, FINISH also marks 'already / have done')",
+      "両手を速くひねり、手のひらを前向きにして終わる——「終わった・もう済んだ」。動詞の前に置くと「もう〜した」の完了も表す"
+     ],
+     "cap": [
+      "TWIST — PALMS END FORWARD",
+      "ひねって、手のひらは前向きに終わる"
+     ],
+     "note": null
+    },
+    {
+     "index": 96,
+     "en": "AFRAID",
+     "ja": "怖い",
+     "lang": "ASL",
+     "hand": [
+      "Two open hands, fingers spread",
+      "開いた手2つ、指を広げる"
+     ],
+     "place": [
+      "At the sides of the chest",
+      "胸の両側"
+     ],
+     "move": [
+      "Tremble the hands while they draw in toward each other — a wave of fear through the body",
+      "両手を震わせながら内側へ寄せる（体を駆け抜ける恐怖の波）"
+     ],
+     "cap": [
+      "TREMBLING HANDS DRAW INWARD",
+      "震える手が内側へ寄る"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  },
+  {
+   "groupId": "sim-17",
+   "sharedHandshapeEn": "two s hands",
+   "sharedLocationEn": "body",
+   "members": [
+    {
+     "index": 69,
+     "en": "COFFEE",
+     "ja": "コーヒー",
+     "lang": "ASL",
+     "hand": [
+      "Two S hands (fists), one stacked on the other",
+      "Sの手（拳）2つ、上下に重ねる"
+     ],
+     "place": [
+      "In front of your body",
+      "体の前"
+     ],
+     "move": [
+      "Circle the top fist over the bottom one — cranking an old coffee grinder; only the top hand moves (compare MAKE, where both hands twist)",
+      "上の拳を下の拳の上で円く回す（昔のコーヒーミルのハンドル）。動くのは上の手だけ（両手がひねる MAKE と対比）"
+     ],
+     "cap": [
+      "TOP FIST CRANKS A CIRCLE",
+      "上の拳が円を描く"
+     ],
+     "note": null
+    },
+    {
+     "index": 79,
+     "en": "MAKE",
+     "ja": "作る",
+     "lang": "ASL",
+     "hand": [
+      "Two S hands (fists), one on top of the other",
+      "Sの手（拳）2つ、上下に重ねる"
+     ],
+     "place": [
+      "In front of your body",
+      "体の前"
+     ],
+     "move": [
+      "Twist BOTH fists against each other, as if screwing something together — in COFFEE only the top hand moves",
+      "何かをねじ込むように、両方の拳を互いにひねる——COFFEE は上の手だけが動く"
+     ],
+     "cap": [
+      "BOTH FISTS TWIST TOGETHER",
+      "両方の拳がひねり合う"
+     ],
+     "note": null
+    },
+    {
+     "index": 85,
+     "en": "DRIVE",
+     "ja": "運転する",
+     "lang": "ASL",
+     "hand": [
+      "Two S hands (fists), as if gripping a steering wheel",
+      "Sの手（拳）2つ、ハンドルを握る形"
+     ],
+     "place": [
+      "In front of your body",
+      "体の前"
+     ],
+     "move": [
+      "Move the hands as if turning a small steering wheel, side to side (a bigger, forward version means driving along)",
+      "小さなハンドルを回すように両手を左右へ動かす（大きく前へ出すと「運転していく」）"
+     ],
+     "cap": [
+      "GRIP AND TURN THE WHEEL",
+      "ハンドルを握って回す"
+     ],
+     "note": null
+    },
+    {
+     "index": 120,
+     "en": "YEAR",
+     "ja": "年",
+     "lang": "ASL",
+     "hand": [
+      "Two S hands (fists)",
+      "Sの手（拳）2つ"
+     ],
+     "place": [
+      "In front of your body, one fist ahead of the other",
+      "体の前、一方の拳が前"
+     ],
+     "move": [
+      "Circle the front fist completely around the other and land it on top — the earth going around the sun",
+      "前の拳をもう一方の拳の周りに一周させ、上に重ねる（地球が太陽を回る）"
+     ],
+     "cap": [
+      "ONE FIST ORBITS THE OTHER",
+      "一方の拳がもう一方を一周する"
+     ],
+     "note": null
+    }
+   ],
+   "howToTellApart": "Compare each member's place and move fields side by side (shown verbatim from the dictionary). The shared handshape and location are what make these confusable; the differing place/move text is the distinguishing evidence in the source data."
+  }
+ ]
+}

@@ -1,0 +1,540 @@
+{
+ "meta": {
+  "element": "指文字練習モード / Fingerspelling practice",
+  "rule": "Practice data is the canonical ALPHA (ASL manual alphabet, 26 letters) and NUMS (10 digits) arrays verbatim, including each letter's finger-configuration object {f, th, spread} and EN/JA descriptions.",
+  "letters": 26,
+  "digits": 10,
+  "sourceNote": "HANDS canonical signs/index.html (local mirror: ~/workspace/github-sync-hands/signs/index.html, live: https://christopher-studio.github.io/signs/). SIGNS=185 entries, WORLD_LANGS=31 profiles — both match the stated current counts. Each sign entry's hand/place/move/note fields are the source; sources named inside entries (e.g. Auslan Signbank, Japanese Federation of the Deaf dictionary) are preserved in the `note` field where present."
+ },
+ "alpha": [
+  [
+   "A",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "th": "up"
+   },
+   "Thumb rests up along the fist.",
+   "親指は拳の側面に沿って立てる。"
+  ],
+  [
+   "B",
+   {
+    "f": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "th": "across"
+   },
+   "Four fingers up together; thumb folds across the palm.",
+   "4本の指をそろえて立て、親指は手のひらに折り込む。"
+  ],
+  [
+   "C",
+   {
+    "f": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "th": "diag"
+   },
+   "Hand curves into a C — fingers and thumb both bent.",
+   "手をCの形に曲げる——指も親指も湾曲させる。"
+  ],
+  [
+   "D",
+   {
+    "f": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "pinch": "d",
+    "th": "none"
+   },
+   "Index up; the other fingertips meet the thumb.",
+   "人差し指を立て、他の指先を親指に合わせる。"
+  ],
+  [
+   "E",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "th": "fronte"
+   },
+   "All fingers folded tight; thumb across the front.",
+   "全ての指をきつく折り、親指は前面に横たえる。"
+  ],
+  [
+   "F",
+   {
+    "f": [
+     0,
+     2,
+     2,
+     2
+    ],
+    "pinch": "f",
+    "th": "none"
+   },
+   "Thumb and index make a circle; three fingers up.",
+   "親指と人差し指で輪を作り、3本の指を立てる。"
+  ],
+  [
+   "G",
+   {
+    "f": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "th": "up",
+    "rot": -90
+   },
+   "Index points sideways, like pointing at the horizon.",
+   "人差し指を横に向け、地平線を指すように。"
+  ],
+  [
+   "H",
+   {
+    "f": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "th": "tuck",
+    "rot": -90
+   },
+   "Index and middle together, pointing sideways.",
+   "人差し指と中指をそろえて横に向ける。"
+  ],
+  [
+   "I",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     2
+    ],
+    "th": "frontmid"
+   },
+   "Only the pinky stands.",
+   "小指だけを立てる。"
+  ],
+  [
+   "J",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     2
+    ],
+    "th": "frontmid",
+    "arrow": "M78 62 q14 10 6 26 q-6 11 -20 10"
+   },
+   "I with motion — the pinky traces a J curve.",
+   "I に動きを加えた形——小指で J の曲線を描く。"
+  ],
+  [
+   "K",
+   {
+    "f": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "spread": 1,
+    "th": "peekV"
+   },
+   "V with the thumb rising between the two fingers.",
+   "V の形に、2本の指の間から親指を立てる。"
+  ],
+  [
+   "L",
+   {
+    "f": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "th": "out"
+   },
+   "Index up, thumb out — an L shape.",
+   "人差し指を立て親指を広げて L の形に。"
+  ],
+  [
+   "M",
+   {
+    "f": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "th": "tucktip"
+   },
+   "Thumb tucked under three folded fingers.",
+   "親指を、折った3本の指の下に隠す。"
+  ],
+  [
+   "N",
+   {
+    "f": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "th": "tucktip"
+   },
+   "Like M, but the thumb hides under two fingers.",
+   "M と似ているが、親指は2本の指の下に隠れる。"
+  ],
+  [
+   "O",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "oval": 1,
+    "th": "none"
+   },
+   "Fingertips meet the thumb — a round O.",
+   "指先を親指に合わせて、丸い O の形に。"
+  ],
+  [
+   "P",
+   {
+    "f": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "spread": 1,
+    "th": "peekV",
+    "rot": 140
+   },
+   "K tipped downward — the fingers point at the floor.",
+   "K を下に傾けた形——指は床を指す。"
+  ],
+  [
+   "Q",
+   {
+    "f": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "th": "up",
+    "rot": 168
+   },
+   "G pointing down.",
+   "G を下に向けた形。"
+  ],
+  [
+   "R",
+   {
+    "f": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "cross": 1,
+    "th": "frontmid"
+   },
+   "Index and middle crossed over each other.",
+   "人差し指と中指を交差させる。"
+  ],
+  [
+   "S",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "th": "frontdiag"
+   },
+   "A fist with the thumb lying across the fingers.",
+   "拳の前面に親指を横たえた形。"
+  ],
+  [
+   "T",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "th": "peekT"
+   },
+   "Thumb peeks up between index and middle.",
+   "親指が人差し指と中指の間から覗く。"
+  ],
+  [
+   "U",
+   {
+    "f": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "th": "tuck"
+   },
+   "Index and middle up, held together.",
+   "人差し指と中指をそろえて立てる。"
+  ],
+  [
+   "V",
+   {
+    "f": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "spread": 1,
+    "th": "tuck"
+   },
+   "Index and middle up, spread into a V.",
+   "人差し指と中指を開いて V の形に。"
+  ],
+  [
+   "W",
+   {
+    "f": [
+     2,
+     2,
+     2,
+     0
+    ],
+    "spread": 1,
+    "th": "front"
+   },
+   "Three fingers up and spread.",
+   "3本の指を開いて立てる。"
+  ],
+  [
+   "X",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hook": 1,
+    "th": "frontmid"
+   },
+   "Index bent into a hook; the rest folded.",
+   "人差し指をフック状に曲げ、他は折る。"
+  ],
+  [
+   "Y",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     2
+    ],
+    "th": "out"
+   },
+   "Thumb out and pinky up — the “hang loose” shape.",
+   "親指を広げ小指を立てた、いわゆる「ハングルース」の形。"
+  ],
+  [
+   "Z",
+   {
+    "f": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "th": "frontmid",
+    "arrow": "M22 16 H62 L26 46 H64"
+   },
+   "Index draws the letter Z in the air.",
+   "人差し指で空中に Z の文字を描く。"
+  ]
+ ],
+ "nums": [
+  [
+   "1",
+   {
+    "f": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "th": "tuck"
+   },
+   "Index up alone.",
+   "人差し指だけを立てる。"
+  ],
+  [
+   "2",
+   {
+    "f": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "spread": 1,
+    "th": "tuck"
+   },
+   "V for two.",
+   "2 を表す V の形。"
+  ],
+  [
+   "3",
+   {
+    "f": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "spread": 1,
+    "th": "out"
+   },
+   "Thumb joins index and middle — three digits up.",
+   "親指・人差し指・中指の3本を立てる。"
+  ],
+  [
+   "4",
+   {
+    "f": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "spread": 1,
+    "th": "across"
+   },
+   "Four fingers up, thumb folded in.",
+   "4本の指を立て、親指は折り込む。"
+  ],
+  [
+   "5",
+   {
+    "f": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "spread": 1,
+    "th": "out"
+   },
+   "The whole hand open — all five.",
+   "手全体を開く——5本全て。"
+  ],
+  [
+   "6",
+   {
+    "f": [
+     2,
+     2,
+     2,
+     1
+    ],
+    "touch": 3,
+    "th": "touch"
+   },
+   "Pinky tip touches the thumb; three fingers up.",
+   "小指の先を親指に触れ、3本の指を立てる。"
+  ],
+  [
+   "7",
+   {
+    "f": [
+     2,
+     2,
+     1,
+     2
+    ],
+    "touch": 2,
+    "th": "touch"
+   },
+   "Ring fingertip touches the thumb.",
+   "薬指の先を親指に触れる。"
+  ],
+  [
+   "8",
+   {
+    "f": [
+     2,
+     1,
+     2,
+     2
+    ],
+    "touch": 1,
+    "th": "touch"
+   },
+   "Middle fingertip touches the thumb.",
+   "中指の先を親指に触れる。"
+  ],
+  [
+   "9",
+   {
+    "f": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "touch": 0,
+    "th": "touch"
+   },
+   "Index fingertip touches the thumb — like F.",
+   "人差し指の先を親指に触れる——F と似た形。"
+  ],
+  [
+   "10",
+   {
+    "f": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "th": "up"
+   },
+   "An A with the thumb up — give it a small shake.",
+   "親指を立てた A の形——小さく振る。"
+  ]
+ ]
+}

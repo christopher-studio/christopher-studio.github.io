@@ -1,0 +1,12 @@
+/* HANDS elements addon — additive only; does not override existing styles. */
+.hx-addon{border-top:1px solid rgba(127,127,127,.35);padding:.8em 0;margin-top:1em}
+.hx-note{opacity:.8;font-size:.85rem}
+.hx-turn{padding:.3em 0}
+.hx-speaker{display:inline-block;min-width:1.4em;font-weight:700}
+.hx-entry-link{text-decoration:underline}
+.hx-letter{font-size:3rem;font-weight:700;line-height:1.1}
+.hx-table{border-collapse:collapse;width:100%;font-size:.9rem}
+.hx-table th,.hx-table td{border-top:1px solid rgba(127,127,127,.3);padding:.4em;text-align:left;vertical-align:top}
+
+.hx-stage{max-width:220px;margin:.4em 0}
+.hx-stage svg{width:100%;height:auto;display:block}
