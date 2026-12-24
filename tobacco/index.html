@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOBACCO — 世界のタバコ図鑑 | The Tobacco Atlas</title>
-<meta name="description" content="世界のタバコを、実物のパッケージと公的記録で読む図鑑。銘柄・形態・国別の販売と規制。購入の案内はしない。">
+<title>TOBACCO — 世界の嗜好品図鑑 | An Atlas of Pleasure Goods</title>
+<meta name="description" content="世界の嗜好品を、実物の記録と公的資料で読む図鑑。タバコ、コーヒー、茶、カカオ、香辛料、砂糖、香、酒——分野・形態・国別の販売と規制。購入の案内はしない。">
 <!-- STUDIO MOTION — shared transition vocabulary (v1, 2026-12-06)
      Source of record for the STUDIO-wide motion tokens. Paste this <style>
      block into <head> (id="studio-motion") on every STUDIO page, then use
@@ -401,6 +401,8 @@ body.cmp .pack .pick{display:block}
 .formcard.flash{animation:flashring 1.15s ease .1s 2}
 /* ---------- forms ---------- */
 .forms{display:flex;flex-direction:column;gap:12px}
+.chaphead{font-family:var(--serif,serif);font-size:19px;letter-spacing:.14em;color:var(--bone);margin:26px 2px 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.chaphead:first-child{margin-top:2px}
 .formcard{border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel));border-radius:14px;overflow:hidden;
   box-shadow:inset 0 1px 0 rgba(248,240,220,.06),0 10px 22px rgba(0,0,0,.28)}
 .formcard[open ] .formbody{animation:fadeSlide .3s cubic-bezier(.16,1,.3,1) both}
@@ -594,6 +596,7 @@ details.fold .fin p+p{margin-top:9px}
       <div class="searchrow">
         <input id="q" class="search" type="search" data-kph="searchPh" placeholder="銘柄・メーカーで探す">
       </div>
+      <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsChapter"><span class="flabel" data-k="fChapter">分野</span><span class="fcur" id="fcurChapter"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsChapter" hidden></div></div>
       <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsForm"><span class="flabel" data-k="fForm">形態</span><span class="fcur" id="fcurForm"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsForm" hidden></div></div>
       <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsMaker"><span class="flabel" data-k="fMaker">メーカー</span><span class="fcur" id="fcurMaker"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsMaker" hidden></div></div>
       <div class="frow"><button class="fhead" type="button" aria-expanded="false" aria-controls="chipsCountry"><span class="flabel" data-k="fCountry">国</span><span class="fcur" id="fcurCountry"></span><span class="fchev" aria-hidden="true"></span></button><div class="chips" id="chipsCountry" hidden></div></div>
@@ -690,13 +693,17 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 window.__STUDIO_DICT__={};
 Object.keys(D.ui||{}).forEach(function(k){window.__STUDIO_DICT__[k]=D.ui[k];});
 
-var state={view:"wall",q:"",form:"all",maker:"all",country:"all",era:"all",view2:"brands",capsule:"all"};
+var state={view:"wall",q:"",chapter:"all",form:"all",maker:"all",country:"all",era:"all",view2:"brands",capsule:"all"};
 var RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 var viewed=[];try{viewed=JSON.parse(localStorage.getItem("tobacco-viewed")||"[]")||[];}catch(e){viewed=[];}
 var cmpMode=false,cmpSel=[],featId=null,counted=false;
 function brandById(id){return D.brands.filter(function(x){return x.id===id;})[0];}
-var FORM_ORDER=["cigarette","cigar","pipe","kiseru","shisha","snuff","chewing","snus","pouch","ryo","heated","vape"];
+var FORM_ORDER=["cigarette","cigar","pipe","kiseru","shisha","snuff","chewing","snus","pouch","ryo","heated","vape","coffee","tea","cacao","spice","sugar","incense","alcohol","novel","betel","khat","cannabis"];
+var HEAT_ORDER=["cigarette","cigar","pipe","kiseru","shisha","snuff","chewing","snus","pouch","ryo","heated","vape"];
+var CHAPTER_ORDER=["tobacco","coffee","tea","cacao","spice","sugar","incense","alcohol","modern","culture"];
 function formName(f){var r=(D.forms||[]).filter(function(x){return x.form===f;})[0];return r?T(r.name):f;}
+function formChapter(f){var r=(D.forms||[]).filter(function(x){return x.form===f;})[0];return r?(r.chapter||"tobacco"):"tobacco";}
+function chapterName(k){var c=(D.chapters||[]).filter(function(x){return x.k===k;})[0];return c?T(c.name):k;}
 function brandName(b){return b.name||"";}
 function brandSub(b){var n=b.names&&b.names[L()];if(n&&n!==b.name)return n;if(L()==="ja"&&b.name_ja)return b.name_ja;return "";}
 function isEnd(b){var vs=Object.keys(b.countries||{});return vs.length&&vs.every(function(k){return b.countries[k]==="end";});}
@@ -729,6 +736,7 @@ function capText(b){
   return base+(c.n>0?" ×"+c.n:"");
 }
 function baseMatch(b){
+  if(state.chapter!=="all"&&formChapter(b.form)!==state.chapter)return false;
   if(state.form!=="all"&&b.form!==state.form)return false;
   if(state.maker!=="all"&&b.maker_key!==state.maker)return false;
   if(state.country!=="all"&&!(b.countries&&b.countries[state.country]==="sale"))return false;
@@ -862,7 +870,11 @@ function chipRow(el,items,cur,cb){
   }
 }
 function renderChips(){
+  var chapsWithBrands=CHAPTER_ORDER.filter(function(c){return D.brands.some(function(b){return formChapter(b.form)===c;});});
+  var chaps=[{v:"all",t:U("all")}].concat(chapsWithBrands.map(function(c){return{v:c,t:chapterName(c)};}));
+  chipRow(document.getElementById("chipsChapter"),chaps,state.chapter,function(v){state.chapter=v;if(v!=="all"&&state.form!=="all"&&formChapter(state.form)!==v)state.form="all";renderChips();renderWall();});
   var formsWithBrands=FORM_ORDER.filter(function(f){return D.brands.some(function(b){return b.form===f;});});
+  if(state.chapter!=="all")formsWithBrands=formsWithBrands.filter(function(f){return formChapter(f)===state.chapter;});
   var forms=[{v:"all",t:U("all")}].concat(formsWithBrands.map(function(f){return{v:f,t:formName(f)};}));
   chipRow(document.getElementById("chipsForm"),forms,state.form,function(v){state.form=v;renderChips();renderWall();});
   var makers={},order=[];
@@ -882,9 +894,15 @@ function renderChips(){
 }
 function renderForms(){
   var box=document.getElementById("forms");
-  box.innerHTML=(D.forms||[]).map(function(f,i){
+  var orderedForms=[];
+  CHAPTER_ORDER.forEach(function(c){(D.forms||[]).forEach(function(f){if((f.chapter||"tobacco")===c)orderedForms.push(f);});});
+  (D.forms||[]).forEach(function(f){if(orderedForms.indexOf(f)<0)orderedForms.push(f);});
+  var lastChapter=null;
+  box.innerHTML=orderedForms.map(function(f,i){
     var brands=D.brands.filter(function(b){return b.form===f.form&&!b.family;});
-    return '<details class="formcard" id="form-'+esc(f.form)+'" data-form="'+esc(f.form)+'"><summary>'
+    var chHead="";
+    if((f.chapter||"tobacco")!==lastChapter){lastChapter=f.chapter||"tobacco";chHead='<h3 class="chaphead">'+esc(chapterName(lastChapter))+'</h3>';}
+    return chHead+'<details class="formcard" id="form-'+esc(f.form)+'" data-form="'+esc(f.form)+'"><summary>'
       +'<span class="fno">'+String(i+1).padStart(2,"0")+'</span>'
       +(f.img&&f.img.status==="found"&&f.img.file
         ?'<span class="fthumb"><img src="'+esc(f.img.file)+'" alt="'+esc(T(f.name))+'" loading="lazy"></span>'
@@ -1005,7 +1023,7 @@ function renderHeat(){
   document.getElementById("heatS").textContent=U("ux_heat_sub");
   document.getElementById("heatBurn").textContent=U("ux_burning");
   document.getElementById("heatNone").textContent=U("ux_noheat");
-  var forms=D.forms||[];
+  var forms=HEAT_ORDER.map(function(k){return (D.forms||[]).filter(function(x){return x.form===k;})[0];}).filter(Boolean);
   document.getElementById("heatNodes").innerHTML=forms.map(function(f,i){
     var pct=((i+0.5)/forms.length*100).toFixed(2);
     var cls=i===0?" first":(i===forms.length-1?" last":"");
@@ -1440,6 +1458,7 @@ var CURE_MAP={
   heated:{k:"cureVaries",label:"5–56",unit:"unitD",days:20}
 };
 function formTimelineHTML(f){
+  if(HEAT_ORDER.indexOf(f.form)<0)return "";
   if(f.form==="vape"||f.form==="pouch"){
     return '<div class="fsec"><h4>'+esc(S2("timelineTitle"))+'</h4><p>'+esc(S2("noLeaf"))+'</p></div>';
   }
@@ -2062,7 +2081,8 @@ function prof(b){
   var era=(b.status==="discontinued"||end)?"end":"live";
   return {form3:form3,tar:tarB,menthol:menthol,flavor:flavor,cap:capY,price:priceB,market:market,maker:maker,era:era};
 }
-var RECS=D.brands.map(function(b){return {b:b,p:prof(b)};});
+var GAME_FORMS=["cigarette","cigar","pipe","kiseru","shisha","snuff","chewing","snus","pouch","ryo","heated","vape"];
+var RECS=D.brands.filter(function(b){return GAME_FORMS.indexOf(b.form)>=0;}).map(function(b){return {b:b,p:prof(b)};});
 var N=RECS.length;
 var AXVALS={form3:["cig","heat","other"],tar:["t1","t2","t3","t4","tn"],menthol:["yes","no"],flavor:["yes","no"],cap:["yes","no"],price:["p1","p2","p3","pn"],market:["jp","nonjp"],maker:["jt","pmi","bat","other"],era:["live","end"]};
 
