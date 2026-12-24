@@ -336,7 +336,12 @@
         var cs = window.getComputedStyle(el);
         if (cs.position !== "fixed") continue;
         var br = el.getBoundingClientRect();
-        if (br.height >= 36 && br.width >= window.innerWidth * 0.6 &&
+        /* A bottom bar is short. Full-viewport fixed overlays (mood tints,
+           ambient washes: position:fixed inset:0) also satisfy the naive
+           test and once produced an 858px spacer on the portal — cap the
+           height so only genuine bars qualify. */
+        if (br.height >= 36 && br.height <= Math.min(200, window.innerHeight * 0.3) &&
+            br.width >= window.innerWidth * 0.6 &&
             Math.abs(br.bottom - window.innerHeight) <= 4 && br.height > barH) {
           barH = br.height;
         }
