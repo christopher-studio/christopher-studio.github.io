@@ -1,11 +1,13 @@
-/* STUDIO Universe — look-up celestial dome edition.
+/* STUDIO Universe — full celestial sphere edition.
    Layout basis (shown in UI too):
-   - You stand at the centre and look UP: constellation centres live on a
-     celestial dome (radius DOME). Their directions are a mapping of the
-     original data layout: centres were placed on a sphere by cross-room
-     link density (real data), then azimuth was kept and the sphere's
-     up/down was remapped to dome elevation (10..82 deg), so the data's
-     neighbourhood relations survive the mapping.
+   - You stand at the centre and can look in EVERY direction (360 deg,
+     zenith to nadir): constellation centres live on the whole celestial
+     sphere (radius DOME). Centres are placed by cross-room link density
+     (real data): a Fibonacci-sphere start + link-density attraction,
+     then a constrained relaxation that keeps every pair of constellation
+     regions (star spread + figure extent) from overlapping — strongly
+     linked rooms end up as close as the no-overlap spacing allows.
+     Fixed exclusion zones keep the Sun and Earth clear of every region.
    - Constellation size = card count of the room. Star brightness =
      per-room log-normalised representative number (card.b).
    - Star positions / relation lines inside a constellation come only from
@@ -13,8 +15,9 @@
    - The constellation FIGURE of each room is drawn BY the stars and lines
      themselves: bright figure-stars + connecting lines trace a motif taken
      from the room's own content (SOUND = record, MEDICINE = capsule, ...),
-     over a very faint filled silhouette. Toggle OFF -> lines & silhouette
-     disappear, only stars remain.
+     over a very faint filled silhouette. Figures are OFF by default:
+     while OFF, relation lines and silhouettes are hidden too and only
+     stars are shown; ON restores lines + figures.
    - Sun = textured 3D body (portal entrance). Earth = real Blue Marble
      texture 3D globe; approach it and every place-backed card (ART works
      + UNESCO World Heritage) stands at its real latitude/longitude with
@@ -27,8 +30,8 @@ window.STUDIO_EARTH_GLOBE_URL='https://christopher-studio.github.io/art/#globeWr
 const $=s=>document.querySelector(s);
 const qs=new URLSearchParams(location.search);
 let LANG=qs.get('lang')||'ja';
-const T={ja:{basis:'見上げ配置：あなたを中心に、星座を天球ドームへ写した配置です。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で決めた球面レイアウトの方位と上下関係を保ったまま、高度10〜82度のドームへ移しました。星座の大きさ＝その部屋のカード数。星の明るさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル'},
-en:{basis:'Look-up layout: you stand at the centre and the constellations are mapped onto a celestial dome. Their directions keep the azimuth and up/down order of the original sphere layout, which was computed from real cross-room link density, remapped to dome elevations of 10-82 degrees — so the data neighbourhoods survive. Constellation size = card count of the room. Star brightness = representative number (citations / popularity / sales...), log-normalised per room. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal'}};
+const T={ja:{basis:'全天配置：あなたを中心に、星座を天球全体（360度・真上から真下まで）へ配置しました。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で、関係の強い星座ほど近づけつつ、星座同士の領域（星の広がりと星座絵の大きさ）が重ならないよう間隔を空けて配置しています。星座の大きさ＝その部屋のカード数。星の明るさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。星座絵は既定でOFFで、その間は線も出ず星だけが見えます。ONにすると線と星座絵が出ます。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル'},
+en:{basis:'Full-sky layout: you stand at the centre and the constellations are spread over the whole celestial sphere (360 degrees, zenith to nadir). Their distances come from real cross-room link density — strongly linked rooms sit as close as possible, while every pair of constellation regions (star spread plus figure size) keeps a clear gap so nothing overlaps. Constellation size = card count of the room. Star brightness = representative number (citations / popularity / sales...), log-normalised per room. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Figures are OFF by default — while off, no lines are shown either, only stars; turn figures on to see lines and figures. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal'}};
 let IDX, scene, camera, renderer, ray;
 let centers={}, roomObjs={}, focusRoom=null, focusBody=null;
 const DOME=400, ER=30;
@@ -39,7 +42,7 @@ let earthReady=false, earthLoading=false, mode='sky', transT=0;
 let earthDist=ER*3.6, tEarthDist=ER*3.6;
 let previewPin=null, pinLbls=null;
 const EARTH_MIN=ER*1.15, EARTH_MAX=ER*7, CLOSE_DIST=ER*2.2; /* deep zoom: pins separate; below CLOSE_DIST pins get name labels + tap previews */
-let figOn=qs.get('fig')!=='off';
+let figOn=qs.get('fig')==='on';
 let pointMats=[];
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
 function mulberry(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -61,20 +64,49 @@ function build(){
   renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   renderer.setSize(innerWidth,innerHeight); $('#app').prepend(renderer.domElement);
   const cross={}; IDX.crossEdges.forEach(e=>{const a=e.from.split(':')[0],b=e.to.split(':')[0]; if(a===b)return; const k=[a,b].sort().join('|'); cross[k]=(cross[k]||0)+1;});
-  const rooms=IDX.rooms; const N=rooms.length; const pos=[];
-  rooms.forEach((r,i)=>{ const y=1-(i/Math.max(1,N-1))*2, rad=Math.sqrt(Math.max(0,1-y*y)), th=i*2.39996;
-    pos.push(new THREE.Vector3(Math.cos(th)*rad*105,y*105,Math.sin(th)*rad*105)); });
-  for(let it=0;it<160;it++){ rooms.forEach((r,i)=>{ rooms.forEach((q,j)=>{ if(i>=j)return;
-      const w=(cross[[r.id,q.id].sort().join('|')]||0); if(!w)return;
-      const d=pos[i].distanceTo(pos[j]); const want=Math.max(46,120-Math.min(70,w*0.09));
-      const f=(d-want)*0.004; const dir=pos[j].clone().sub(pos[i]).normalize();
-      pos[i].addScaledVector(dir,f); pos[j].addScaledVector(dir,-f); }); });
-    pos.forEach(p=>p.setLength(105)); }
-  /* map the data sphere onto the look-up dome: keep azimuth, remap the
-     sphere's up/down (unit y in [-1,1]) to dome elevation 10..82 degrees */
-  rooms.forEach((r,i)=>{ const d=pos[i].clone().normalize(); const az=Math.atan2(d.z,d.x);
-    const el=(10+(d.y*0.5+0.5)*(82-10))*Math.PI/180;
-    centers[r.id]=new THREE.Vector3(Math.cos(el)*Math.cos(az),Math.sin(el),Math.cos(el)*Math.sin(az)).multiplyScalar(DOME); });
+  const rooms=IDX.rooms; const N=rooms.length;
+  const counts={}; IDX.cards.forEach(c=>{counts[c.room]=(counts[c.room]||0)+1;});
+  /* Full-sphere layout (plain arrays, deterministic):
+     phase 1 = Fibonacci sphere + cross-link attraction (the data basis);
+     phase 2 = constrained relaxation on the sphere — every pair of
+     constellation regions (star spread + figure extent = angular radius
+     alpha) keeps a clear gap, linked pairs stay as close as that allows,
+     and fixed exclusion zones keep the Sun / Earth directions clear. */
+  const _nrm=v=>{const l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l];};
+  const _dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const _ang=(a,b)=>Math.acos(clamp(_dot(a,b),-1,1));
+  const _sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const _add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+  const _mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+  const _tang=(v,u)=>{const d=_dot(v,u);return [v[0]-d*u[0],v[1]-d*u[1],v[2]-d*u[2]];};
+  const _pairW=(a,b)=>cross[[a,b].sort().join('|')]||0;
+  const _figMax={}; Object.entries(FIGURES).forEach(([id,fn])=>{ const d=fn(); let m=0; d.pts.forEach(pt=>{ const h=Math.hypot(pt[0],pt[1]); if(h>m)m=h; }); _figMax[id]=m; });
+  const _alpha=rooms.map(r=>{ const fm=_figMax[r.id]!=null?_figMax[r.id]:_figMax.sound; return Math.atan(Math.max(1.05,1.12*fm)*(7+Math.sqrt(counts[r.id]||0)*1.35)/105); });
+  const _SUN=_nrm([-0.38,0.52,-0.76]), _EARTH=_nrm([0.28,0.34,-0.90]);
+  let _P=rooms.map((r,i)=>{ const y=1-(i/Math.max(1,N-1))*2, rad=Math.sqrt(Math.max(0,1-y*y)), th=i*2.39996;
+    return [Math.cos(th)*rad*105,y*105,Math.sin(th)*rad*105]; });
+  for(let it=0;it<160;it++){ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+      const w=_pairW(rooms[i].id,rooms[j].id); if(!w)continue;
+      const d=Math.hypot(_P[i][0]-_P[j][0],_P[i][1]-_P[j][1],_P[i][2]-_P[j][2]);
+      const want=Math.max(46,120-Math.min(70,w*0.09));
+      const f=(d-want)*0.004; const dir=_nrm(_sub(_P[j],_P[i]));
+      _P[i]=_add(_P[i],_mul(dir,f)); _P[j]=_add(_P[j],_mul(dir,-f)); }
+    _P=_P.map(p=>_mul(_nrm(p),105)); }
+  let _pos=_P.map(p=>_nrm(p));
+  const _wantAng=(i,j)=>{ const chord=Math.max(46,120-Math.min(70,_pairW(rooms[i].id,rooms[j].id)*0.09)); return 2*Math.asin(Math.min(1,chord/210)); };
+  for(let it=0;it<4000;it++){ const t=it/4000, step=0.72*(1-t*0.85);
+    const F=_pos.map(()=>[0,0,0]);
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){ const a=_ang(_pos[i],_pos[j]); const sm=_alpha[i]+_alpha[j]+0.03;
+      if(a<sm){ const push=(sm-a)*1.4+0.004;
+        F[i]=_add(F[i],_mul(_nrm(_tang(_pos[j],_pos[i])),-push));
+        F[j]=_add(F[j],_mul(_nrm(_tang(_pos[i],_pos[j])),-push)); }
+      else if(_pairW(rooms[i].id,rooms[j].id)>0){ const wa=Math.max(_wantAng(i,j),sm); const pull=(a-wa)*0.05;
+        F[i]=_add(F[i],_mul(_nrm(_tang(_pos[j],_pos[i])),pull));
+        F[j]=_add(F[j],_mul(_nrm(_tang(_pos[i],_pos[j])),pull)); } }
+    for(let i=0;i<N;i++){ [[_SUN,_alpha[i]+0.21],[_EARTH,_alpha[i]+0.175]].forEach(([obs,sm])=>{ const a=_ang(_pos[i],obs);
+      if(a<sm){ const push=(sm-a)*1.4+0.004; F[i]=_add(F[i],_mul(_nrm(_tang(obs,_pos[i])),-push)); } }); }
+    _pos=_pos.map((p,i)=>_nrm(_add(p,_mul(_tang(F[i],p),step)))); }
+  rooms.forEach((r,i)=>{ centers[r.id]=new THREE.Vector3(_pos[i][0],_pos[i][1],_pos[i][2]).multiplyScalar(DOME); });
   const byRoom={}; IDX.cards.forEach(c=>{(byRoom[c.room]=byRoom[c.room]||[]).push(c)});
   const edgesByRoom={}; IDX.edges.forEach(e=>{(edgesByRoom[e.room]=edgesByRoom[e.room]||[]).push(e)});
   const figGroup=new THREE.Group(); scene.add(figGroup);
@@ -283,16 +315,17 @@ function buildPins(){ if(pinPts)return; pinData=[];
   pinPts=new THREE.Points(geo,pinMaterial()); pinPts.visible=false; earthSpin.add(pinPts); }
 /* ---------- focus / cards ---------- */
 function viewTargetFor(dir){ const d=dir.clone().normalize(); return {yaw:Math.atan2(-d.x,-d.z), pitch:Math.asin(clamp(d.y,-1,1))}; }
+function syncLines(){ Object.entries(roomObjs).forEach(([id,o])=>{ o.lines.visible=figOn&&focusRoom===id; }); }
 function focusOn(room){ focusRoom=room; focusBody=null; const vt=viewTargetFor(centers[room]);
-  tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-0.10,1.62);
+  tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-1.5708,1.5708);
   const R=roomObjs[room]?roomObjs[room].R:60; tFov=clamp(2*Math.atan(R*1.18/DOME)*180/Math.PI*1.2,16,72);
-  Object.entries(roomObjs).forEach(([id,o])=>o.lines.visible=(id===room)); }
-function focusBodyOn(body){ focusBody=body; focusRoom=null; Object.values(roomObjs).forEach(o=>o.lines.visible=false);
+  syncLines(); }
+function focusBodyOn(body){ focusBody=body; focusRoom=null; syncLines();
   const vt=viewTargetFor(body==='earth'?earthGroup.position:sunMesh.position);
-  tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-0.10,1.62); tFov=body==='earth'?36:30; }
+  tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-1.5708,1.5708); tFov=body==='earth'?36:30; }
 function goHome(){ hidePinPreview(); if(mode==='earth'){ mode='sky'; }
   focusRoom=null; focusBody=null; tYaw=nearestAngle(HOME.yaw,yaw); tPitch=HOME.pitch; tFov=HOME.fov;
-  Object.values(roomObjs).forEach(o=>o.lines.visible=false); hideCard(); }
+  syncLines(); hideCard(); }
 function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); hideCard(); hidePinPreview(); }
 function showCard(c){ const r=IDX.rooms.find(x=>x.id===c.room); $('#card').style.display='block';
   $('#card-room').textContent=(LANG==='ja'?r.name.ja:r.name.en)+' — '+(c.id);
@@ -369,7 +402,7 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
     for(let i=0;i<5;i++){ const D2=rayDir(tYaw,tPitch,newFov,nx,ny);
       tYaw+=angDiff(azT,Math.atan2(-D2.x,-D2.z));
       tPitch+=elT-Math.asin(clamp(D2.y,-1,1)); }
-    tYaw=nearestAngle(tYaw,yaw); tPitch=clamp(tPitch,-0.10,1.62); }
+    tYaw=nearestAngle(tYaw,yaw); tPitch=clamp(tPitch,-1.5708,1.5708); }
   el.addEventListener('pointerdown',e=>{ hidePinPreview(); try{ el.setPointerCapture(e.pointerId); }catch(_){/* synthetic events */} pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pointers.size===1){ moved=0; downAt=performance.now(); }
     if(pointers.size===2){ pinchD=dist2(); moved=99; } });
@@ -378,7 +411,7 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
     if(pointers.size===1){ moved+=Math.abs(dx)+Math.abs(dy);
       if(transT>0.5){ const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(dy*0.005,dx*0.005,0)); earthSpin.quaternion.premultiply(q); }
       else if(transT<0.05){ const k=2*Math.tan(fov*Math.PI/360)/innerHeight; /* grab gain: the point under the finger tracks the finger */
-        tYaw+=dx*k; tPitch=clamp(tPitch+dy*k,-0.10,1.62); } }
+        tYaw+=dx*k; tPitch=clamp(tPitch+dy*k,-1.5708,1.5708); } }
     else if(pointers.size===2){ const d=dist2(), c=centroid();
       if(pinchD>0&&d>0){ if(transT>0.5){ tEarthDist=clamp(tEarthDist*pinchD/d,EARTH_MIN,EARTH_MAX); }
         else { const nf=clamp(tFov*pinchD/d,16,78); pinchFocal(c.x,c.y,tFov,nf); tFov=nf; } }
@@ -435,7 +468,7 @@ $('#btn-home').onclick=goHome; $('#card-x').onclick=hideCard;
 $('#btn-fs').onclick=()=>{ const a=$('#app'); a.classList.toggle('fs'); if(a.classList.contains('fs')){ if(a.requestFullscreen) a.requestFullscreen().catch(()=>{}); } else if(document.fullscreenElement) document.exitFullscreen();
   setTimeout(()=>{ if(renderer){renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();} },60); };
 $('#chk-art').checked=figOn;
-$('#chk-art').onchange=e=>{ figOn=e.target.checked; if(window.__FIGGROUP__)window.__FIGGROUP__.visible=figOn; };
+$('#chk-art').onchange=e=>{ figOn=e.target.checked; if(window.__FIGGROUP__)window.__FIGGROUP__.visible=figOn; syncLines(); };
 $('#rng-op').oninput=()=>applyFigOpacity();
 $('#btn-lang').onclick=()=>{ LANG=LANG==='ja'?'en':'ja'; $('#btn-lang').textContent=LANG==='ja'?'EN':'JA'; $('#t-basis').textContent=T[LANG].basis; $('#studio-back').textContent='\u2039 '+T[LANG].portal; };
 $('#t-basis').textContent=T.ja.basis;

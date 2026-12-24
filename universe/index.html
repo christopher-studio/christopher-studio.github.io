@@ -35,12 +35,12 @@ canvas{display:block;touch-action:none}
 </style></head><body>
 <div id="app">
  <a id="studio-back" href="../" aria-label="STUDIOポータルに戻る">‹ STUDIO ポータル</a>
- <div class="hud" id="topbar"><div id="title"><h1 id="t-title">STUDIO 宇宙 — 星座マップ</h1><p id="t-sub">星座＝部屋／星＝カード。見上げる天球に、カード同士の実データの関係で星座を配置しています。</p></div></div>
+ <div class="hud" id="topbar"><div id="title"><h1 id="t-title">STUDIO 宇宙 — 星座マップ</h1><p id="t-sub">星座＝部屋／星＝カード。全天（360度・真上から真下まで）に、カード同士の実データの関係で、重ならないよう星座を配置しています。</p></div></div>
  <div class="hud" id="ctl">
    <button class="btn" id="btn-fs">全画面</button>
    <button class="btn" id="btn-lang">EN</button>
    <button class="btn" id="btn-home">全天に戻る</button>
-   <label><input type="checkbox" id="chk-art" checked> <span id="t-art">星座絵</span></label>
+   <label><input type="checkbox" id="chk-art"> <span id="t-art">星座絵</span></label>
    <label><span id="t-op">濃さ</span><input type="range" id="rng-op" min="0" max="60" value="16" style="width:80px"></label>
  </div>
  <div class="hud" id="side"><h2 id="t-legend">18星座（部屋）— タップで寄る</h2><div id="rooms"></div></div>
