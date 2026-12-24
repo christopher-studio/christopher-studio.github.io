@@ -33,7 +33,25 @@ canvas{display:block;touch-action:none}
 #pin-preview .pp-hint{font-size:10px;color:#ffd166;margin-top:4px}
 #ctl{top:64px;right:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 #ctl label{background:rgba(10,13,24,.85);border:1px solid #2a3050;border-radius:999px;padding:6px 10px;font-size:12px;display:flex;gap:6px;align-items:center}
-@media(max-width:640px){#side{display:none}#title{max-width:56%}}
+#btn-dots.on{border-color:#ff9e2c;color:#ffb84d}
+#country-panel{right:12px;bottom:12px;width:252px;max-height:54%;display:none;flex-direction:column;background:rgba(10,13,24,.93);border:1px solid #2a3050;border-radius:12px;padding:10px;z-index:26}
+#country-panel.open{display:flex}
+.cp-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a9adc0;margin-bottom:6px}
+.cp-head .btn{padding:2px 9px}
+#cp-search{background:#0d1120;border:1px solid #2a3050;border-radius:8px;color:#e8e6df;padding:7px 9px;font-size:13px;width:100%;margin-bottom:4px;outline:none}
+#cp-search:focus{border-color:#ff9e2c}
+#cp-list{overflow:auto;-webkit-overflow-scrolling:touch}
+.cp-group h4{font-size:11px;color:#8f96b8;margin:8px 2px 4px;letter-spacing:.06em}
+.cp-row{display:flex;width:100%;text-align:left;background:none;border:none;color:#e8e6df;font-size:12.5px;padding:5px 6px;cursor:pointer;border-radius:6px;align-items:center;gap:6px}
+.cp-row:hover{background:#1a2038}
+.cp-row.sel{background:rgba(255,158,44,.18);color:#ffb84d}
+#country-label{position:absolute;transform:translate(-50%,-100%);background:rgba(10,13,24,.92);border:1px solid #ff9e2c;color:#ffd9a0;font-size:14px;font-weight:700;letter-spacing:.12em;padding:5px 12px;border-radius:8px;pointer-events:none;display:none;white-space:nowrap;z-index:25}
+#leader-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;z-index:24}
+#leader-line{stroke:#ff9e2c;stroke-width:1.5}
+#leader-dot{fill:#ff9e2c}
+@media(max-width:640px){#side{display:none}#title{max-width:56%}
+#country-panel{left:12px;right:12px;width:auto;max-height:42%}
+#app.dotmode #panel{display:none}}
 </style></head><body>
 <div id="app">
  <a id="studio-back" href="../" aria-label="STUDIOポータルに戻る">‹ STUDIO ポータル</a>
@@ -42,6 +60,7 @@ canvas{display:block;touch-action:none}
    <button class="btn" id="btn-fs">全画面</button>
    <button class="btn" id="btn-lang">EN</button>
    <button class="btn" id="btn-home">全天に戻る</button>
+   <button class="btn" id="btn-dots">国ドット</button>
    <label><input type="checkbox" id="chk-art"> <span id="t-art">星座絵</span></label>
    <label><span id="t-op">濃さ</span><input type="range" id="rng-op" min="0" max="60" value="16" style="width:80px"></label>
  </div>
@@ -49,6 +68,13 @@ canvas{display:block;touch-action:none}
  <details id="panel" class="hud"><summary id="t-basis-t">配置と線の根拠</summary><div id="t-basis" style="margin-top:6px"></div></details>
  <div id="card"><button class="btn x" id="card-x">×</button><div class="meta" id="card-room"></div><h3 id="card-title"></h3><div class="meta" id="card-meta"></div><div class="links"><a id="card-link" href="#" target="_blank" rel="noopener">この部屋で詳しく見る</a><a id="card-link2" href="#" target="_blank" rel="noopener" style="display:none">カードに行く</a></div></div>
  <div id="pin-preview"><div class="pp-title"></div><div class="pp-meta"></div><div class="pp-hint"></div></div>
+ <div id="country-panel" class="hud">
+   <div class="cp-head"><span id="cp-title">国を探す</span><button class="btn" id="cp-x">×</button></div>
+   <input id="cp-search" type="search" placeholder="国名で検索">
+   <div id="cp-list"></div>
+ </div>
+ <svg id="leader-svg"><line id="leader-line" x1="0" y1="0" x2="0" y2="0"/><circle id="leader-dot" r="3" cx="0" cy="0"/></svg>
+ <div id="country-label"></div>
  <div id="labels"></div>
 </div>
 <script src="three.min.js"></script><script src="app.js"></script>

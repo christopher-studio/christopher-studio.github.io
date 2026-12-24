@@ -38,8 +38,9 @@ window.STUDIO_EARTH_GLOBE_URL='https://christopher-studio.github.io/art/#globeWr
 const $=s=>document.querySelector(s);
 const qs=new URLSearchParams(location.search);
 let LANG=qs.get('lang')||'ja';
-const T={ja:{basis:'全天配置：あなたを中心に、星座を天球全体（360度・真上から真下まで）へ配置しました。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で、関係の強い星座ほど近づけつつ、星座同士の領域（星の広がりと星座絵の大きさ）が重ならないよう間隔を空けて配置しています。星座の大きさ＝その部屋のカード数。星の明るさと大きさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）で、本物の星空と同じ等級の分布にしています（明るい星は少なく大きく、暗い星は多く小さく）。背景に敷いた微かな星はカードではなく、星空の質感のための背景星です。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。星座絵は既定でOFFで、その間は線も出ず星だけが見えます。ONにすると線と星座絵が出ます。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',openCard:'カードに行く',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル'},
-en:{basis:'Full-sky layout: you stand at the centre and the constellations are spread over the whole celestial sphere (360 degrees, zenith to nadir). Their distances come from real cross-room link density — strongly linked rooms sit as close as possible, while every pair of constellation regions (star spread plus figure size) keeps a clear gap so nothing overlaps. Constellation size = card count of the room. Star brightness and size = representative number (citations / popularity / sales...), log-normalised per room and distributed like a real sky: bright stars are few and larger, faint stars many and small. The faint background stars are not cards — they only give the sky its texture. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Figures are OFF by default — while off, no lines are shown either, only stars; turn figures on to see lines and figures. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',openCard:'Go to the card',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal'}};
+const T={ja:{basis:'全天配置：あなたを中心に、星座を天球全体（360度・真上から真下まで）へ配置しました。星座同士の近さ＝部屋間の横断リンク密度（実データ集計）で、関係の強い星座ほど近づけつつ、星座同士の領域（星の広がりと星座絵の大きさ）が重ならないよう間隔を空けて配置しています。星座の大きさ＝その部屋のカード数。星の明るさと大きさ＝代表数字（被引用数・人気度・売上等を部屋ごとに log 正規化）で、本物の星空と同じ等級の分布にしています（明るい星は少なく大きく、暗い星は多く小さく）。背景に敷いた微かな星はカードではなく、星空の質感のための背景星です。星座内の星の並びと線＝同じジャンル／年代／作者／分野など実フィールドの一致で結んだ関係のみ。星座絵＝その部屋の内容に由来するモチーフ（音楽＝レコード盤、お薬＝カプセル等）を、明るい星と結線そのもので描いたもの（薄い図像は補助）。星座絵は既定でOFFで、その間は線も出ず星だけが見えます。ONにすると線と星座絵が出ます。太陽＝ポータルへの入口、地球＝実テクスチャの3D地球儀。地球に近づくと、場所の裏取りがあるカード（美術の作品115件＋世界遺産1,271件）が実際の緯度・経度の位置に立ち、カードにその理由が出ます（世界遺産＝UNESCO公式座標、作品＝Wikidataで裏取りした実座標）。地球には近くまで寄ることができ、近づくと密集したピンが1件ずつに分かれて見え、近くのピンの名前が出ます。ピンをタップするとその場で要約プレビューが開き、プレビューをタップすると理由つきの詳細カードになります。',pvOpen:'タップで詳細カード',sun:'太陽 — STUDIOポータル',earth:'地球 — 全STUDIO場所ピン地球儀',open:'この部屋で詳しく見る',openCard:'カードに行く',pins:'場所ピン（座標つきカード）',enter:'地球に近づく',earthMeta:'場所の裏取りがあるカードが、実在の緯度経度の位置に立っています。',workReason:'この場所は作品『{t}』に結びつく実在の場所です。裏取り済みの緯度・経度どおり、地球上のこの位置に配置されています。',herReason:'{country}のUNESCO世界遺産『{t}』（{y}年登録・{cat}）。UNESCO公式座標の緯度・経度どおりに配置されています。',cluReason:'この一帯の世界遺産 {n} 件を、代表点にまとめたピンです。例：『{t}』（{country}）。各遺産の公式座標は ART の地球儀で1件ずつ見られます。',catC:'文化遺産',catN:'自然遺産',catM:'複合遺産',coords:'緯度 {lat} / 経度 {lng}',portal:'STUDIOポータル',dots:'国ドット',cpTitle:'国を探す',cpSearch:'国名で検索',dotsBasis:' 国ドットモード：地球の陸地を約5.8万個のドットの集まりで表し（国境データ＝Natural Earth 110m）、国を選ぶと他のドットが暗く落ち、その国のドットだけが大きく橙色に光ります。国の形の薄い塗りと輪郭線も重ね、国名はリーダー線つきラベルで示します。地球のドットをタップしても国を特定できます。'},
+en:{basis:'Full-sky layout: you stand at the centre and the constellations are spread over the whole celestial sphere (360 degrees, zenith to nadir). Their distances come from real cross-room link density — strongly linked rooms sit as close as possible, while every pair of constellation regions (star spread plus figure size) keeps a clear gap so nothing overlaps. Constellation size = card count of the room. Star brightness and size = representative number (citations / popularity / sales...), log-normalised per room and distributed like a real sky: bright stars are few and larger, faint stars many and small. The faint background stars are not cards — they only give the sky its texture. Star positions and lines inside a constellation come only from real field matches (genre / era / author / field). The constellation figure is drawn BY stars and lines themselves, tracing a motif from the room\u2019s own content (MUSIC = a record, MEDICINE = a capsule...), over a faint silhouette. Figures are OFF by default — while off, no lines are shown either, only stars; turn figures on to see lines and figures. Sun = portal entrance; Earth = a real-texture 3D globe. Approach the Earth and every place-backed card (115 ART works + 1,271 World Heritage sites) stands at its real latitude/longitude, with the reason on its card (Heritage = official UNESCO coordinates; works = Wikidata-verified coordinates). You can move in close to the Earth: zoomed in, dense pins separate into individual places and nearby pins show their names. Tapping a pin opens a small summary preview right there; tapping the preview opens the full card with the reason.',pvOpen:'Tap for the full card',sun:'Sun — STUDIO portal',earth:'Earth — place-pin globe of all STUDIO',open:'Open in this room',openCard:'Go to the card',pins:'Place pins (cards with coordinates)',enter:'Approach the Earth',earthMeta:'Cards with verified places stand at their real latitude/longitude.',workReason:'This is the real place tied to the work \u201c{t}\u201d, placed at its verified latitude/longitude on the globe.',herReason:'UNESCO World Heritage \u201c{t}\u201d in {country} (inscribed {y}, {cat}), placed at the official UNESCO coordinates.',cluReason:'A pin grouping {n} World Heritage sites of this area at a representative point, e.g. \u201c{t}\u201d ({country}). Each site\u2019s own coordinates are on the ART globe.',catC:'Cultural',catN:'Natural',catM:'Mixed',coords:'Lat {lat} / Lng {lng}',portal:'STUDIO Portal',dots:'Country dots',cpTitle:'Find a country',cpSearch:'Search countries',dotsBasis:' Country-dots mode: the land is drawn as a field of about 58k dots (borders: Natural Earth 110m). Pick a country and every other dot dims down while that country\u2019s dots grow and glow orange, with a thin fill and outline of its shape underneath and its name on a leader-line label. Tapping the dotted globe also identifies a country.'}};
+let REQ_LANG=LANG; if(!T[LANG])LANG='en'; /* page UI ships ja/en only: an unsupported ?lang must not kill the page. REQ_LANG keeps the visitor's language for country names (all 10 languages). */
 let IDX, scene, camera, renderer, ray;
 let centers={}, roomObjs={}, focusRoom=null, focusBody=null;
 const DOME=400, ER=30;
@@ -201,12 +202,13 @@ function build(){
   applyFigOpacity(); if(!figOn) figGroup.visible=false;
   window.__FIGGROUP__=figGroup;
   bindInput();
-  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls,earthDist:+earthDist.toFixed(1),tEarthDist:+tEarthDist.toFixed(1),preview:previewPin?previewPin.kind:null}),
+  window.__UNI__={ state:()=>({mode,transT:+transT.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),fov:+fov.toFixed(3),tYaw:+tYaw.toFixed(4),tPitch:+tPitch.toFixed(4),tFov:+tFov.toFixed(3),focusRoom,focusBody,figOn,earthReady,pinCount:pinData.length,drawCalls:renderer.info.render.calls,earthDist:+earthDist.toFixed(1),tEarthDist:+tEarthDist.toFixed(1),preview:previewPin?previewPin.kind:null,dotMode,dotSel,dotCount:dotCty?dotCty.length:0}),
     centers, roomObjs, earthGroup, earthSpin,
     screenDir:(nx,ny)=>{ const v=new THREE.Vector3(nx*Math.tan(camera.fov*Math.PI/360)*camera.aspect,ny*Math.tan(camera.fov*Math.PI/360),-1).normalize(); return v.applyQuaternion(camera.quaternion); },
     project:(v)=>{ camera.updateMatrixWorld(); const vv=(v.isVector3?v:new THREE.Vector3(v.x,v.y,v.z)).clone(); const p=vv.project(camera); return {x:(p.x*0.5+0.5)*innerWidth,y:(-p.y*0.5+0.5)*innerHeight,z:p.z}; },
     pins:()=>pinData.map(p=>({kind:p.kind,lat:p.lat,lng:p.lng,n:p.items?p.items.length:1,pos:p.pos.toArray()})),
-    setView:(y,p2,f)=>{ tYaw=yaw=y; tPitch=pitch=p2; if(f){tFov=fov=f;} } };
+    setView:(y,p2,f)=>{ tYaw=yaw=y; tPitch=pitch=p2; if(f){tFov=fov=f;} },
+    dots:{ set:setDotMode, select:(en)=>{ if(!dotData)return -2; const i=dotData.countries.findIndex(c=>c.names.en===en); if(i>=0)selectCountry(i); return i; }, sel:()=>dotSel, ready:()=>!!dotPts, mode:()=>dotMode } };
 }
 function sunTexture(){ const cv=document.createElement('canvas'); cv.width=512; cv.height=256; const g=cv.getContext('2d');
   const grad=g.createLinearGradient(0,0,0,256); grad.addColorStop(0,'#ffc65c'); grad.addColorStop(0.5,'#ff9e2c'); grad.addColorStop(1,'#ffc65c');
@@ -367,7 +369,7 @@ function focusOn(room){ focusRoom=room; focusBody=null; const vt=viewTargetFor(c
 function focusBodyOn(body){ focusBody=body; focusRoom=null; syncLines();
   const vt=viewTargetFor(body==='earth'?earthGroup.position:sunMesh.position);
   tYaw=nearestAngle(vt.yaw,yaw); tPitch=clamp(vt.pitch,-1.5708,1.5708); tFov=body==='earth'?36:30; }
-function goHome(){ hidePinPreview(); if(mode==='earth'){ mode='sky'; }
+function goHome(){ hidePinPreview(); if(dotMode) setDotMode(false); if(mode==='earth'){ mode='sky'; }
   focusRoom=null; focusBody=null; tYaw=nearestAngle(HOME.yaw,yaw); tPitch=HOME.pitch; tFov=HOME.fov;
   syncLines(); hideCard(); }
 function enterEarth(){ if(mode==='earth')return; mode='earth'; loadHeritage(); hideCard(); hidePinPreview(); }
@@ -429,7 +431,7 @@ function positionPreview(){ if(!previewPin)return; const el=$('#pin-preview'); i
   el.style.left=clamp((v.x*0.5+0.5)*innerWidth,110,innerWidth-110)+'px';
   el.style.top=clamp((-v.y*0.5+0.5)*innerHeight,120,innerHeight-30)+'px'; }
 function updatePinLabels(){ if(!pinLbls){ pinLbls=[]; for(let i=0;i<6;i++){ const d=document.createElement('div'); d.className='pin-lbl'; $('#labels').appendChild(d); pinLbls.push(d); } }
-  if(transT<0.5||earthDist>=CLOSE_DIST||!pinData.length){ pinLbls.forEach(el=>el.style.display='none'); return; }
+  if(transT<0.5||earthDist>=CLOSE_DIST||!pinData.length||dotMode){ pinLbls.forEach(el=>el.style.display='none'); return; }
   const ec=earthGroup.position;
   const cl=camera.position.clone().sub(ec).normalize().applyQuaternion(earthSpin.quaternion.clone().invert());
   const R=ER*1.02, cosT=Math.cos(0.26)*R; const cand=[];
@@ -461,7 +463,7 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
       tYaw+=angDiff(azT,Math.atan2(-D2.x,-D2.z));
       tPitch+=elT-Math.asin(clamp(D2.y,-1,1)); }
     tYaw=nearestAngle(tYaw,yaw); tPitch=clamp(tPitch,-1.5708,1.5708); }
-  el.addEventListener('pointerdown',e=>{ hidePinPreview(); try{ el.setPointerCapture(e.pointerId); }catch(_){/* synthetic events */} pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  el.addEventListener('pointerdown',e=>{ hidePinPreview(); spinTarget=null; try{ el.setPointerCapture(e.pointerId); }catch(_){/* synthetic events */} pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pointers.size===1){ moved=0; downAt=performance.now(); }
     if(pointers.size===2){ pinchD=dist2(); moved=99; } });
   el.addEventListener('pointermove',e=>{ if(!pointers.has(e.pointerId))return; const prev=pointers.get(e.pointerId);
@@ -485,7 +487,8 @@ function bindInput(){ const el=renderer.domElement; const pointers=new Map();
 }
 function pick(cx,cy){ const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/innerHeight)*2+1);
   ray=new THREE.Raycaster(); ray.setFromCamera(pointer,camera);
-  if(transT>0.5){ if(pinPts&&pinPts.visible){ ray.params.Points.threshold=clamp((earthDist-ER)*0.06,0.25,2.4); const ph=ray.intersectObject(pinPts,false);
+  if(transT>0.5){ if(dotMode){ pickCountry(cx,cy); return; }
+    if(pinPts&&pinPts.visible){ ray.params.Points.threshold=clamp((earthDist-ER)*0.06,0.25,2.4); const ph=ray.intersectObject(pinPts,false);
       if(ph.length&&ph[0].index!=null){ const p=pinData[ph[0].index];
         if(earthDist<CLOSE_DIST) showPinPreview(p); else { hidePinPreview(); showPin(p); } return; } }
     hidePinPreview(); hideCard(); return; }
@@ -496,11 +499,140 @@ function pick(cx,cy){ const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/i
   const ph=ray.intersectObjects(Object.values(roomObjs).map(o=>o.pts),false);
   if(ph.length){ const room=ph[0].object.userData.room; const cs=IDX.cards.filter(c=>c.room===room); const c=cs[ph[0].index]; if(c){ if(focusRoom!==room) focusOn(room); showCard(c); } return; }
   hideCard(); }
+/* ---------- country dots mode (Natural Earth borders) ----------
+   The land is a field of ~58k dots (Fibonacci sphere samples, each assigned
+   to a country by point-in-polygon over Natural Earth 110m borders, baked
+   into country-data.js). Selecting a country: every other dot dims hard,
+   the country's dots grow and glow orange, a thin fill + outline of the
+   country's real shape is drawn under them (equirect canvas texture), and
+   the country name rides on a leader-line label. Tapping the dotted globe
+   identifies the country under the finger (nearest-dot reverse lookup). */
+const DOT_LANGS=['ja','en','ko','es','fr','zh','zht','pt','de','it'];
+function CLANG(){ if(DOT_LANGS.includes(REQ_LANG))return REQ_LANG; return DOT_LANGS.includes(LANG)?LANG:'en'; }
+let dotMode=false, dotData=null, dotLoading=false, dotPts=null, dotFill=null, dotDark=null, dotSel=-1, dotPos=null, dotCty=null, spinTarget=null;
+const DOT_HI=new THREE.Color('#ff9e2c'), DOT_BASE=new THREE.Color('#cfe0f4'), DOT_DIM=new THREE.Color('#252e47');
+function fibPoint(i,n){ const y=1-(i/(n-1))*2; const r=Math.sqrt(Math.max(0,1-y*y)); const th=i*2.399963229728653; return [Math.cos(th)*r,y,Math.sin(th)*r]; }
+function b64ToU8(s){ const bin=atob(s); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i); return a; }
+function loadCountryData(cb){ if(dotData){ cb&&cb(); return; } if(dotLoading)return; dotLoading=true;
+  const s=document.createElement('script'); s.src='country-data.js';
+  s.onload=()=>{ dotData=window.UNI_COUNTRY_DATA; dotLoading=false; buildDots(); buildCountryPanel(); cb&&cb(); };
+  s.onerror=()=>{ dotLoading=false; };
+  document.head.appendChild(s); }
+function dotMaterial(){ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,uniforms:{uPx:{value:600}},
+  vertexShader:'attribute float psize; varying vec3 vC; uniform float uPx; void main(){vC=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(psize*uPx/max(1.0,-mv.z),2.0,11.0); gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'varying vec3 vC; void main(){ vec2 d=gl_PointCoord-0.5; float a=smoothstep(0.5,0.08,length(d)); gl_FragColor=vec4(vC,a); }'});
+  pointMats.push(m); return m; }
+function buildDots(){ if(dotPts||!dotData)return; const D=dotData;
+  const mask=b64ToU8(D.mask), idx=b64ToU8(D.idx), n=D.meta.n, land=D.meta.land;
+  const arr=new Float32Array(land*3), col=new Float32Array(land*3), siz=new Float32Array(land);
+  dotPos=new Float32Array(land*3); dotCty=new Uint16Array(land);
+  let k=0;
+  for(let i=0;i<n;i++){ if(!(mask[i>>3]&(1<<(i&7))))continue; const p=fibPoint(i,n), R=ER*1.03;
+    arr[k*3]=p[0]*R; arr[k*3+1]=p[1]*R; arr[k*3+2]=p[2]*R;
+    dotPos[k*3]=p[0]; dotPos[k*3+1]=p[1]; dotPos[k*3+2]=p[2];
+    dotCty[k]=idx[k]; col[k*3]=DOT_BASE.r; col[k*3+1]=DOT_BASE.g; col[k*3+2]=DOT_BASE.b; siz[k]=0.5; k++; }
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('psize',new THREE.BufferAttribute(siz,1));
+  dotPts=new THREE.Points(geo,dotMaterial()); dotPts.visible=dotMode; dotPts.renderOrder=3; earthSpin.add(dotPts);
+  dotDark=new THREE.Mesh(new THREE.SphereGeometry(ER*1.002,64,48),new THREE.MeshBasicMaterial({color:0x05080f}));
+  dotDark.visible=dotMode; earthSpin.add(dotDark);
+  const cv=document.createElement('canvas'); cv.width=4096; cv.height=2048;
+  const tex=new THREE.CanvasTexture(cv);
+  dotFill=new THREE.Mesh(new THREE.SphereGeometry(ER*1.012,64,48),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+  dotFill.visible=dotMode; dotFill.renderOrder=2; earthSpin.add(dotFill); dotFill.userData.cv=cv; dotFill.userData.tex=tex; }
+function drawCountryFill(){ if(!dotFill||!dotData)return; const cv=dotFill.userData.cv, g=cv.getContext('2d'), W=cv.width, H=cv.height;
+  g.clearRect(0,0,W,H);
+  if(dotSel>=0){ const c=dotData.countries[dotSel];
+    const X=lon=>(lon+180)/360*W, Y=lat=>(90-lat)/180*H;
+    const build=()=>{ g.beginPath();
+      for(const poly of c.poly){ for(const ring of poly){ let prev=null;
+        for(let i=0;i<ring.length;i+=2){ let x=ring[i]; const y=ring[i+1];
+          if(prev!==null){ while(x-prev>180)x-=360; while(x-prev<-180)x+=360; } prev=x;
+          if(i===0)g.moveTo(X(x),Y(y)); else g.lineTo(X(x),Y(y)); }
+        g.closePath(); } } };
+    g.fillStyle='rgba(255,158,44,0.30)';
+    for(const off of [-W,0,W]){ g.save(); g.translate(off,0); build(); g.fill('evenodd'); g.restore(); }
+    g.strokeStyle='#ffb84d'; g.lineWidth=3; g.lineJoin='round';
+    for(const off of [-W,0,W]){ g.save(); g.translate(off,0); build(); g.stroke(); g.restore(); } }
+  dotFill.userData.tex.needsUpdate=true; }
+function glideToCountry(ci){ const c=dotData.countries[ci]; if(!c)return;
+  const a=latLon(c.ly,c.lx,1).normalize().applyQuaternion(earthSpin.quaternion); /* anchor dir as currently rotated */
+  const ec=earthGroup.position; const vd=ec.clone().normalize().negate(); vd.y+=0.32; vd.normalize();
+  const q=new THREE.Quaternion().setFromUnitVectors(a,vd);
+  spinTarget=q.multiply(earthSpin.quaternion.clone()); }
+function selectCountry(ci,fromTap){ dotSel=ci;
+  if(dotPts&&dotCty){ const colA=dotPts.geometry.attributes.color, sizA=dotPts.geometry.attributes.psize;
+    for(let k=0;k<dotCty.length;k++){ const mine=dotCty[k]===ci;
+      const cc=ci<0?DOT_BASE:(mine?DOT_HI:DOT_DIM);
+      colA.setXYZ(k,cc.r,cc.g,cc.b); sizA.setX(k,ci<0?0.5:(mine?1.35:0.4)); }
+    colA.needsUpdate=true; sizA.needsUpdate=true; }
+  drawCountryFill();
+  document.querySelectorAll('.cp-row').forEach(r=>r.classList.toggle('sel',+r.dataset.ci===ci));
+  if(ci>=0&&dotData){ $('#country-label').textContent=dotData.countries[ci].names[CLANG()];
+    if(!fromTap) glideToCountry(ci); }
+  if(ci<0){ $('#country-label').style.display='none'; $('#leader-svg').style.display='none'; } }
+function setDotMode(on){ if(on&&mode!=='earth'){ focusBodyOn('earth'); enterEarth(); }
+  if(on===dotMode){ if(on)$('#country-panel').classList.add('open'); return; }
+  dotMode=on; $('#app').classList.toggle('dotmode',on); $('#btn-dots').classList.toggle('on',on);
+  $('#country-panel').classList.toggle('open',on);
+  if(on){ hideCard(); hidePinPreview();
+    const show=()=>{ if(dotPts)dotPts.visible=true; if(dotDark)dotDark.visible=true; if(dotFill)dotFill.visible=true; };
+    if(dotData){ buildDots(); buildCountryPanel(); show(); } else loadCountryData(show);
+    applyDotLang(); }
+  else { if(dotPts)dotPts.visible=false; if(dotDark)dotDark.visible=false; if(dotFill)dotFill.visible=false;
+    spinTarget=null; if(dotData)selectCountry(-1); else { dotSel=-1; $('#country-label').style.display='none'; $('#leader-svg').style.display='none'; } } }
+function pickCountry(cx,cy){ if(!dotPts||!dotCty)return;
+  const pointer=new THREE.Vector2((cx/innerWidth)*2-1,-(cy/innerHeight)*2+1);
+  ray=new THREE.Raycaster(); ray.setFromCamera(pointer,camera);
+  const hits=ray.intersectObject(earthMesh,false);
+  if(!hits.length){ selectCountry(-1); return; }
+  const dir=earthSpin.worldToLocal(hits[0].point.clone()).normalize();
+  let best=-1, bd=0.99966; /* cos(1.5 deg): nearest dot within reach */
+  for(let k=0;k<dotCty.length;k++){ const d=dir.x*dotPos[k*3]+dir.y*dotPos[k*3+1]+dir.z*dotPos[k*3+2]; if(d>bd){ bd=d; best=k; } }
+  if(best>=0) selectCountry(dotCty[best],true); else selectCountry(-1); }
+function buildCountryPanel(){ const list=$('#cp-list'); if(!list||!dotData)return; list.innerHTML='';
+  const cl=CLANG();
+  dotData.contOrder.forEach(cc=>{ const cs=dotData.countries.map((c,i)=>[c,i]).filter(([c])=>c.cont===cc);
+    if(!cs.length)return;
+    cs.sort((a,b)=>a[0].names[cl].localeCompare(b[0].names[cl],cl));
+    const gEl=document.createElement('div'); gEl.className='cp-group';
+    const h=document.createElement('h4'); h.textContent=dotData.contNames[cc][cl]; gEl.appendChild(h);
+    cs.forEach(([c,i])=>{ const b=document.createElement('button'); b.className='cp-row'; b.dataset.ci=i;
+      const nm=document.createElement('span'); nm.textContent=c.names[cl]; b.appendChild(nm);
+      if(c.dots){ const cnt=document.createElement('span'); cnt.className='cnt'; cnt.textContent=c.dots; b.appendChild(cnt); }
+      b.onclick=()=>selectCountry(i); gEl.appendChild(b); });
+    list.appendChild(gEl); });
+  if(dotSel>=0)document.querySelectorAll('.cp-row').forEach(r=>r.classList.toggle('sel',+r.dataset.ci===dotSel)); }
+function filterCountries(q){ if(!dotData)return; q=(q||'').trim().toLowerCase();
+  document.querySelectorAll('.cp-group').forEach(gEl=>{ let any=false;
+    gEl.querySelectorAll('.cp-row').forEach(r=>{ const c=dotData.countries[+r.dataset.ci];
+      const hit=!q||Object.values(c.names).some(nm=>nm&&nm.toLowerCase().includes(q))||c.a3.toLowerCase()===q;
+      r.style.display=hit?'':'none'; if(hit)any=true; });
+    gEl.style.display=any?'':'none'; }); }
+function applyDotLang(){ const t=T[LANG]||T.ja; $('#btn-dots').textContent=t.dots; $('#cp-title').textContent=t.cpTitle; $('#cp-search').placeholder=t.cpSearch;
+  if(dotData){ buildCountryPanel(); if(dotSel>=0)$('#country-label').textContent=dotData.countries[dotSel].names[CLANG()]; } }
+function updateCountryLabel(){ const lbl=$('#country-label'), svg=$('#leader-svg');
+  if(!dotMode||dotSel<0||!dotData||!earthGroup){ lbl.style.display='none'; svg.style.display='none'; return; }
+  const c=dotData.countries[dotSel];
+  const anchor=latLon(c.ly,c.lx,ER*1.03).applyQuaternion(earthSpin.quaternion).add(earthGroup.position);
+  const toCam=camera.position.clone().sub(earthGroup.position).normalize();
+  const aDir=anchor.clone().sub(earthGroup.position).normalize();
+  if(aDir.dot(toCam)<0.10){ lbl.style.display='none'; svg.style.display='none'; return; }
+  const v=anchor.clone().project(camera);
+  if(v.z>1){ lbl.style.display='none'; svg.style.display='none'; return; }
+  const sx=(v.x*0.5+0.5)*innerWidth, sy=(-v.y*0.5+0.5)*innerHeight;
+  const lx=clamp(sx,86,innerWidth-86), ly=clamp(sy-88,104,innerHeight-70);
+  lbl.style.display='block'; lbl.style.left=lx+'px'; lbl.style.top=ly+'px';
+  svg.style.display='block';
+  const line=$('#leader-line'), dot=$('#leader-dot');
+  line.setAttribute('x1',sx); line.setAttribute('y1',sy); line.setAttribute('x2',lx); line.setAttribute('y2',ly+14);
+  dot.setAttribute('cx',sx); dot.setAttribute('cy',sy); }
 let lastT=performance.now();
 function animate(){ requestAnimationFrame(animate); const now=performance.now(); const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
   const target=mode==='earth'?1:0; const step=dt*0.9;
   transT+=clamp(target-transT,-step,step); const e=transT*transT*(3-2*transT);
   yaw+=(tYaw-yaw)*0.16; pitch+=(tPitch-pitch)*0.16; fov+=(tFov-fov)*0.30; earthDist+=(tEarthDist-earthDist)*0.22;
+  if(spinTarget&&transT>0.5){ earthSpin.quaternion.slerp(spinTarget,0.14); if(earthSpin.quaternion.angleTo(spinTarget)<0.002){ earthSpin.quaternion.copy(spinTarget); spinTarget=null; } }
   const skyQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,0,'YXZ'));
   const ec=earthGroup.position; const vd=ec.clone().normalize().negate(); vd.y+=0.32; vd.normalize();
   const ePos=ec.clone().addScaledVector(vd,earthDist);
@@ -509,8 +641,8 @@ function animate(){ requestAnimationFrame(animate); const now=performance.now();
   camera.quaternion.slerpQuaternions(skyQ,eQ,e);
   camera.fov=fov*(1-e)+50*e; camera.updateProjectionMatrix();
   const uPx=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)); pointMats.forEach(m=>m.uniforms.uPx.value=uPx);
-  if(pinPts)pinPts.visible=transT>0.05;
-  updatePinLabels(); positionPreview();
+  if(pinPts)pinPts.visible=transT>0.05&&!dotMode;
+  updatePinLabels(); positionPreview(); updateCountryLabel();
   const viewDir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
   Object.entries(roomObjs).forEach(([id,o])=>{ const el=o.label; if(!el)return;
     if(transT>0.4){ el.style.display='none'; return; }
@@ -528,8 +660,11 @@ $('#btn-fs').onclick=()=>{ const a=$('#app'); a.classList.toggle('fs'); if(a.cla
 $('#chk-art').checked=figOn;
 $('#chk-art').onchange=e=>{ figOn=e.target.checked; if(window.__FIGGROUP__)window.__FIGGROUP__.visible=figOn; syncLines(); };
 $('#rng-op').oninput=()=>applyFigOpacity();
-$('#btn-lang').onclick=()=>{ LANG=LANG==='ja'?'en':'ja'; $('#btn-lang').textContent=LANG==='ja'?'EN':'JA'; $('#t-basis').textContent=T[LANG].basis; $('#studio-back').textContent='\u2039 '+T[LANG].portal; };
-$('#t-basis').textContent=T.ja.basis;
+$('#btn-lang').onclick=()=>{ LANG=LANG==='ja'?'en':'ja'; REQ_LANG=LANG; $('#btn-lang').textContent=LANG==='ja'?'EN':'JA'; $('#t-basis').textContent=T[LANG].basis+T[LANG].dotsBasis; $('#studio-back').textContent='\u2039 '+T[LANG].portal; applyDotLang(); };
+$('#t-basis').textContent=T.ja.basis+T.ja.dotsBasis;
 $('#studio-back').textContent='\u2039 '+T[LANG].portal;
 $('#pin-preview').onclick=()=>{ if(previewPin){ const p=previewPin; showPin(p); } };
+$('#btn-dots').onclick=()=>setDotMode(!dotMode);
+$('#cp-x').onclick=()=>setDotMode(false);
+$('#cp-search').addEventListener('input',e=>filterCountries(e.target.value));
 load();
