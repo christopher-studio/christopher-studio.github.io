@@ -239,6 +239,40 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
 
   <section class="wall" id="wall" aria-label="Collection"></section>
 
+<style>
+.heritage-sec{margin:44px 0 0}
+.h-sub{color:var(--cream-dim);font-size:13.5px;line-height:1.7;margin:8px 2px 0;max-width:720px}
+.h-controls{margin-top:4px}
+.h-more{grid-column:1/-1;justify-self:center;background:var(--ink);color:var(--cream);border:1px solid var(--gilt);border-radius:999px;padding:12px 26px;font-size:14px;cursor:pointer;margin-top:4px}
+.tile-img.h-nophoto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(150deg,#3a332a,#241f19);color:var(--gilt)}
+.tile-img.h-nophoto span{font-family:var(--serif);font-size:44px;line-height:1}
+.tile-img.h-nophoto em{font-style:normal;font-size:11px;color:var(--cream-dim);letter-spacing:.1em}
+.h-nophoto-hero{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--gilt2)}
+.h-nophoto-hero span{font-family:var(--serif);font-size:64px;line-height:1}
+.h-nophoto-hero em{font-style:normal;font-size:12px;color:var(--ink-soft)}
+.h-danger{margin:14px 2px 0;background:#5a1f1a;color:#f3d9c8;border:1px solid #a34a3a;border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700}
+.h-links{margin:22px 2px 0;font-size:14px}
+.h-links a{color:var(--gilt);text-decoration:underline}
+.h-note{margin-top:8px;font-size:12px;color:var(--cream-dim)}
+.rel-img.h-nophoto{display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#3a332a,#241f19);color:var(--gilt)}
+.rel-img.h-nophoto span{font-family:var(--serif);font-size:26px}
+</style>
+
+  <section class="heritage-sec" id="heritageSec" aria-label="World Heritage">
+    <div class="sec-head"><h2 id="hTitle"></h2></div>
+    <p class="h-sub" id="hSub"></p>
+    <div class="controls h-controls">
+      <div class="search-row"><input id="hSearch" type="search" autocomplete="off"></div>
+      <div class="chip-group"><h5 id="hGrpRegion"></h5><div class="chips" id="hRegionChips"></div></div>
+      <div class="chip-group"><h5 id="hGrpCat"></h5><div class="chips" id="hCatChips"></div></div>
+      <div class="chip-group"><h5 id="hGrpState"></h5><div class="chips"><button type="button" class="chip" id="hDangerChip" aria-pressed="false"></button></div></div>
+      <div class="chip-group"><h5 id="hGrpSort"></h5><div class="chips" id="hSortChips"></div></div>
+      <p class="count-line" id="hCount"></p>
+    </div>
+    <section class="wall" id="hWall" aria-label="World Heritage"></section>
+  </section>
+
+
   <section id="studyView" hidden></section>
 
   <section class="map-sec">
@@ -286,6 +320,23 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
     <button id="dClose" data-i18n="close"></button>
   </div>
   <div class="detail-in" id="detailIn"></div>
+</div>
+
+
+<div class="detail" id="hDetail" hidden data-ptr-off>
+  <div class="d-nav">
+    <button id="hBack"></button>
+    <span class="sp"></span>
+    <button id="hZoomBtn"></button>
+    <button id="hClose"></button>
+  </div>
+  <div class="detail-in" id="hDetailIn"></div>
+</div>
+
+<div class="zoom" id="hZoom" hidden data-ptr-off>
+  <div class="zoom-bar"><span class="zt" id="hZoomTitle"></span><button id="hZoomClose"></button></div>
+  <div class="zoom-stage" id="hZoomStage"><img id="hZoomImg" alt=""></div>
+  <div class="zoom-hint" id="hZoomHint"></div>
 </div>
 
 <div class="zoom" id="zoom" hidden>
@@ -385,6 +436,9 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 4px 8px;col
 <script src="flipside-art.js"></script>
 <script src="museum.js"></script>
 <script src="entrance-depth.js"></script>
+<script src="whc-data.js"></script>
+<script src="heritage.js"></script>
+
 <script src="heritage-data.js"></script>
 <script src="globe-data.js"></script>
 <script src="ich-data.js"></script>
