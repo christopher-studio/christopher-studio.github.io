@@ -2188,6 +2188,12 @@ body.sq .tile-sub{height:32px}
 .hg-exit{width:84px;top:10px}
 }
 </style>
+<style>
+/* audit 2026-12-24: at >=1200px the fixed account button (top-right) overlaps the
+   signbar's right-hand text (ON AIR / studio). Inset the signbar's right side so the
+   text ends before the button, mirroring the existing left-side chrome inset. */
+@media (min-width:1200px){ .signbar{ padding-right:124px; } }
+</style>
 </head>
 <body class="sq">
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
