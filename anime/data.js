@@ -58,7 +58,7 @@ window.ANIME_WORKS = [
    "de": "Astro Boy (1963) gilt als Ausgangspunkt der japanischen TV-Anime-Geschichte, die erste vollwertige Fernsehzeichentrickserie des Landes. Mushi Production unter Osamu Tezuka etablierte die Limited Animation – weniger Zeichnungen und eine stilisierte, zeichenhaft reduzierte Bewegung – als das Verfahren, das einen wöchentlichen Sendebetrieb möglich machte, und schuf damit das Produktionsmodell des japanischen TV-Anime selbst: Serienfertigung mit kleinem Budget. Das Thema eines Roboters, der Fragen nach Herz und Ethik des Menschen stellt, war für seine Zeit wegweisend und wurde zur thematischen Grundlage des gesamten späteren Roboter-Anime. Die Serie wurde auch in die USA exportiert und ist der erste große Fall, in dem japanische Animation ausländische Märkte erreichte – ein Wendepunkt der Industriegeschichte.",
    "it": "Astro Boy (1963) è considerato il punto di partenza della storia dell'anime televisivo giapponese, la prima vera serie animata per la televisione del paese. La Mushi Production, guidata da Osamu Tezuka, stabilì l'animazione limitata — meno disegni e un movimento stilizzato e simbolico — come il metodo che rese possibile una programmazione settimanale, creando così il modello stesso di produzione dell'anime televisivo giapponese, realizzato in serie a basso costo. Il suo tema, un robot che pone domande sul cuore e sull'etica umani, fu pionieristico per l'epoca e divenne la base tematica di tutto l'anime di robot successivo. Esportata anche negli Stati Uniti, la serie è il primo grande caso di animazione giapponese giunta sui mercati esteri, una svolta nella storia dell'industria."
   },
-  "popularity": 37.976,
+  "popularity": 34.698,
   "rating": 7.0,
   "providers": {
    "CA": {
@@ -158,7 +158,7 @@ window.ANIME_WORKS = [
    "de": "Tetsujin 28-go (1963) nach dem Manga von Mitsuteru Yokoyama gilt als Japans erster Anime mit Riesenroboter. Bemerkenswert ist, dass der Held den Roboter nicht von innen steuert, sondern per Fernbedienung von außen – der Roboter wird daher als Werkzeug dargestellt, als Waffe ohne eigene Persönlichkeit. Die Vorlage, der zufolge der Roboter aus der Waffenentwicklung in Kriegszeiten stammt, lässt sich als Beispiel dafür lesen, wie Nachkriegsjapans Erinnerungen an Krieg und Technik in Kinderunterhaltung eingewoben wurden. In den USA lief die Serie als Gigantor mit geänderten Figurennamen und abgemilderter Gewalt – ein frühes Beispiel für die Veränderungen durch Lokalisierung, die sich in der Exportgeschichte des Anime immer wieder zeigen sollten.",
    "it": "Tetsujin 28-go (1963), tratto dal manga di Mitsuteru Yokoyama, è considerato il primo anime giapponese di robot giganti. Da notare che il protagonista non pilota il robot dall'interno, ma lo comanda a distanza dall'esterno: il robot è quindi raffigurato come uno strumento, un'arma senza una propria personalità. La premessa originale, secondo cui il robot nasce dallo sviluppo di armi in tempo di guerra, può essere letta come un esempio di come i ricordi della guerra e la tecnologia del Giappone del dopoguerra siano stati intrecciati nell'intrattenimento per bambini. Negli Stati Uniti fu trasmesso come Gigantor, con i nomi dei personaggi cambiati e la violenza attenuata: un esempio precoce delle trasformazioni dovute alla localizzazione, destinate a ripetersi in tutta la storia dell'esportazione dell'anime."
   },
-  "popularity": 5.733,
+  "popularity": 6.344,
   "rating": 6.625,
   "providers": {
    "AU": {
@@ -270,7 +270,7 @@ window.ANIME_WORKS = [
    "de": "Sally the Witch (1966) von Toei Animation gilt als das Pionierwerk des Magical-Girl-Genres im TV-Anime. Zu einer Zeit, in der sich Fernseh­animation vor allem an Jungen richtete, erschloss die Serie Mädchen als Publikum, und ihre Zeichen – Verwandlung und Magie – wurden zum Ausgangspunkt der Grammatik des Mädchen-Anime. Ihre Struktur eines Doppellebens, in dem Magie als Geheimnis verborgen bleibt, während sie als gewöhnliche Schülerin lebt, ist die Vorlage, auf die spätere Magical-Girl-Serien immer wieder zurückgriffen. Auch industriegeschichtlich ist sie bedeutsam, weil sie zur Entstehung eines Marktes für Mädchen beitrug, Merchandising eingeschlossen.",
    "it": "Sally la maga (1966), della Toei Animation, è posizionata come l'opera pioniera del genere delle ragazze magiche nell'anime televisivo. In un'epoca in cui l'animazione televisiva si rivolgeva soprattutto ai bambini maschi, aprì le bambine come pubblico, e i suoi segni — la trasformazione e la magia — divennero il punto di partenza della grammatica dell'anime per ragazze. La sua struttura di doppia vita, in cui la magia resta un segreto mentre lei vive da scolara comune, è il modello a cui le serie di ragazze magiche successive hanno fatto riferimento di continuo. È significativa anche nella storia dell'industria per aver contribuito a creare un mercato per le bambine, prodotti derivati inclusi."
   },
-  "popularity": 11.323,
+  "popularity": 9.364,
   "rating": 7.0,
   "providers": {
    "JP": {
@@ -336,7 +336,7 @@ window.ANIME_WORKS = [
    "de": "Star of the Giants (1968) nach dem Manga von Ikki Kajiwara ist das repräsentative Werk des „Spokon“-Genres (Sport und Durchhaltewillen) und ein Wendepunkt, an dem sich TV-Anime mit nationaler Volksunterhaltung verband. Das brutale Trainingsregime des Vaters und die erfundenen „magischen Würfe“, symbolisiert durch den „Major-League-Ball“, verwandelten Anstrengung und Ausdauer in einen Mythos jenseits der Grenzen des realen Baseballs und spiegelten die Werte der japanischen Hochwachstumsära stark wider. Die Serie stellte sich auch früh der darstellerischen Aufgabe, sportliche Körperbewegung wie die Wurfform in Animation zu zeigen. Ihr Erfolg im Gleichklang mit der Popularität des Profibaseballs demonstrierte ein industrielles Modell der Synergie zwischen realem Sport und Anime.",
    "it": "Star of the Giants (1968), dal manga di Ikki Kajiwara, è l'opera rappresentativa del genere «spokon» (sport e perseveranza) e una svolta in cui l'anime televisivo si unì all'intrattenimento popolare nazionale. Il brutale regime di allenamento imposto dal padre e l'invenzione dei «lanci magici», simboleggiati dalla «palla delle Grandi Leghe», trasformarono lo sforzo e la perseveranza in mito oltre i limiti del baseball reale, riflettendo fortemente i valori dell'era di alta crescita del Giappone. Affrontò anche precocemente il problema espressivo di come mostrare in animazione il movimento corporeo sportivo, come la forma del lancio. Il suo successo in sintonia con la popolarità del baseball professionistico dimostrò un modello industriale di sinergia tra sport reale e anime."
   },
-  "popularity": 25.143,
+  "popularity": 20.24,
   "rating": 7.8,
   "providers": {
    "JP": {
@@ -409,8 +409,8 @@ window.ANIME_WORKS = [
    "de": "Tomorrow's Joe (1970), angesiedelt in einem Tokioter Viertel billiger Absteigen, ist bemerkenswert als TV-Anime, der Armut und die Ränder der Gesellschaft frontal darstellte. Die Handlung um den Tod eines Rivalen löste eine solche Resonanz aus, dass Berichten zufolge eine echte Trauerfeier für die fiktive Figur abgehalten wurde – in der Anime-Geschichte verzeichnet als Fall, in dem emotionale Bindung an Fiktion zu einem gesellschaftlichen Ereignis wurde. Sein rauer Zeichenstil und seine schattenreichen Bilder erreichten ein Gewicht jenseits des Rahmens „für Kinder“. Weil die Serie mit der Stimmung der Jugendkultur um 1970 mitschwang, bleibt sie ein kulturhistorisches Dokument, das über einen bloßen Box-Anime hinausgeht.",
    "it": "Tomorrow's Joe (1970), ambientato in un quartiere di pensioni economiche di Tokyo, si distingue come anime televisivo che affrontò di petto la povertà e i margini della società. La vicenda legata alla morte di un rivale suscitò una tale risposta che, secondo la tradizione, fu celebrato un vero funerale per il personaggio di finzione — un fatto registrato nella storia dell'anime come caso in cui il coinvolgimento emotivo nella finzione divenne un evento sociale. Il suo disegno ruvido e le immagini cariche d'ombra raggiunsero un peso che superava l'etichetta «per bambini». Risuonando con l'atmosfera della cultura giovanile intorno al 1970, l'opera resta un documento storico-culturale che va oltre un semplice anime di pugilato."
   },
-  "popularity": 36.841,
-  "rating": 8.4,
+  "popularity": 32.514,
+  "rating": 8.411,
   "providers": {
    "AR": {
     "flatrate": [
@@ -647,7 +647,7 @@ window.ANIME_WORKS = [
    "de": "Die erste Serie von Lupin III. (1971) wurde mit einem hartgesottenen, bewusst auf Erwachsene zielenden Ton produziert – ein Versuch, das Zielalter des TV-Anime anzuheben. Sie soll mit den Einschaltquoten gekämpft und ihren Kurs angepasst haben, doch ohne dieses Experiment für Erwachsene ließe sich die spätere Ausbreitung von Late-Night-Anime und Kinowerken kaum erklären. Ihre jazzbasierte Musik und ihr urbaner Kriminalstil gaben dem Anime ein Gesicht, das sich von Jungenabenteuern unterschied. Die Langlebigkeit des Franchise – über ein halbes Jahrhundert mit Besetzungswechseln – zeigt selbst, wie Japan nationale Figuren durch Media Mix am Leben hält.",
    "it": "La prima serie di Lupin III (1971) fu realizzata con un tono duro, consapevolmente rivolto agli adulti, nel tentativo di alzare l'età di riferimento dell'anime televisivo. Si dice che abbia sofferto negli ascolti e aggiustato la rotta, ma senza questo esperimento per adulti sarebbe difficile spiegare la successiva espansione dell'anime notturno e delle opere cinematografiche. La sua musica a base jazz e il suo stile da dramma criminale urbano diedero all'anime un volto distinto da quello delle avventure per ragazzi. La longevità del franchise — oltre mezzo secolo, con cambi di cast — dimostra di per sé come il Giappone mantenga i personaggi nazionali attraverso il media mix."
   },
-  "popularity": 75.813,
+  "popularity": 63.884,
   "rating": 8.0,
   "providers": {
    "AR": {
@@ -977,7 +977,7 @@ window.ANIME_WORKS = [
    "de": "Mazinger Z (1972) nach dem Manga von Go Nagai, produziert von Toei Animation, etablierte den pilotierten Typ – der Held dockt mit einem Fluggerät an den Kopf des Roboters an, um ihn zu steuern – und schuf die Grundform des Super-Roboter-Anime. Indem der Roboter als Verlängerung des Körpers des Piloten dargestellt wurde, wurden das Vergnügen und das Einheitsgefühl des Steuerns zu einem zentralen Genuss des Genres. Seine an Druckgusslegierung erinnernden Spielzeuglinien, vor allem der Hit der Chogokin-Spielzeuge, gelten als der Fall, der das Geschäftsmodell der Verknüpfung von Anime und Spielzeugverkauf festigte. Signaturangriffe wie die Rocket Punch wurden ebenfalls zur Grammatik späterer Roboter-Anime.",
    "it": "Mazinger Z (1972), dal manga di Go Nagai e prodotto dalla Toei Animation, stabilì il tipo pilotato — l'eroe aggancia un velivolo alla testa del robot per controllarlo — creando la forma base dell'anime di super robot. Rappresentando il robot come un'estensione del corpo del pilota, il piacere e il senso di unità nel pilotarlo divennero un godimento centrale del genere. Le sue linee di giocattoli che evocavano la lega pressofusa, soprattutto il successo dei giocattoli Chogokin, sono note come il caso che consolidò il modello di business che lega l'anime alla vendita di giocattoli. Anche mosse emblematiche come il Rocket Punch divennero grammatica per gli anime di robot successivi."
   },
-  "popularity": 23.58,
+  "popularity": 17.899,
   "rating": 7.986,
   "providers": {
    "CO": {
@@ -1065,7 +1065,7 @@ window.ANIME_WORKS = [
    "de": "Science Ninja Team Gatchaman (1972) von Tatsunoko zeigte im Anime den Prototyp des fünfköpfigen Teamhelden-Formats um einen Anführer. Jedem Mitglied eine Rolle und Persönlichkeit zu geben und vogelthematische Kostüme mit Science-Fiction-Maschinerie zu verbinden, prägte nach allgemeiner Einschätzung das Design späterer Sentai- und Teamserien breit. Seine Schurken, die Umweltzerstörung planten, spiegelten die gesellschaftlichen Themen der Zeit. Die amerikanische Fassung Battle of the Planets nahm umfangreiche Schnitte und zusätzliches Material vor und wurde zu einem Lokalisierungsfall, der so weit vom Original abweicht, dass er als solcher untersucht wird.",
    "it": "Science Ninja Team Gatchaman (1972), della Tatsunoko, presentò in anime il prototipo del formato di eroi in squadra di cinque membri incentrato su un leader. Dare a ciascun membro un ruolo e una personalità, e combinare costumi a tema uccello con macchinari fantascientifici, è uno stile che si ritiene abbia influenzato ampiamente il design delle successive serie sentai e di squadra. I suoi nemici, che tramavano la distruzione dell'ambiente, riflettevano le questioni sociali dell'epoca. La versione americana, Battle of the Planets, applicò ampie modifiche e filmati aggiuntivi, diventando un caso di localizzazione così divergente dall'originale da essere studiato come tale."
   },
-  "popularity": 36.192,
+  "popularity": 30.273,
   "rating": 8.374,
   "providers": {
    "CA": {
@@ -1173,7 +1173,7 @@ window.ANIME_WORKS = [
    "de": "Devilman (1972) von Toei Animation brachte die umgekehrte Heldenfigur in den TV-Anime: einen Dämon, der für die Menschheit kämpft. Die TV-Fassung soll in einem Gut-gegen-Böse-Rahmen entstanden sein, der sich vom apokalyptischen Verlauf des Mangas unterschied, und gerade diese Abweichung zwischen Original und Adaption veranschaulicht die unterschiedlichen Ausdrucksregeln und die Popularisierung je nach Medium in jener Zeit. Ein Held, dessen eigene Gestalt monströs ist, erschütterte das bis dahin saubere Bild des gerechten Kämpfers. Die Serie ist ein Wendepunkt, der oft für seinen Einfluss auf spätere dunkle Helden und Werke über den Schrecken der Verwandlung angeführt wird.",
    "it": "Devilman (1972), della Toei Animation, portò nell'anime televisivo la figura invertita dell'eroe: un demone che combatte per l'umanità. Si ritiene che la versione televisiva sia stata realizzata in una cornice di bene contro male, diversa dalla traiettoria apocalittica del manga, e proprio quella divergenza tra originale e adattamento illustra le diverse regole espressive e il processo di popolarizzazione a seconda del medium nell'epoca. Un eroe la cui forma stessa è mostruosa scosse l'immagine fino ad allora pulita del paladino giusto. È una svolta spesso citata per la sua influenza sugli eroi oscuri successivi e sulle opere che ritraggono l'orrore della trasformazione."
   },
-  "popularity": 9.422,
+  "popularity": 10.427,
   "rating": 7.2,
   "providers": {
    "JP": {
@@ -1245,7 +1245,7 @@ window.ANIME_WORKS = [
    "de": "Aim for the Ace (1973) unter der Regie von Osamu Dezaki war ein Wendepunkt: ein Mädchen-Sportmanga, mit filmischer Regie adaptiert. Techniken, die zu Dezakis Markenzeichen wurden – häufige Standbilder, geteilte Bilder und dreifach überlagerte Bilder –, etablierten sich als Lösungen, um emotionale Höhepunkte mit begrenzten Animationsmitteln zu visualisieren, und beeinflussten als „Dezaki-Regie“ die Inszenierung im Anime insgesamt. Seine Methode, Eifersucht von Mädchen und die Mentor-Schülerin-Bindung als dichtes Melodram darzustellen, erweiterte die Ausdrucksspanne des Mädchen-Anime. Über sein Tennis-Thema hinaus wird das Werk weiterhin als Lehrbuch der Regietechnik herangezogen.",
    "it": "Aim for the Ace (1973), diretto da Osamu Dezaki, fu una svolta nell'adattare con regia cinematografica un manga sportivo per ragazze. Le tecniche divenute firma di Dezaki — uso frequente di fermi immagine, schermi divisi e immagini a triplo strato — si affermarono come soluzioni per visualizzare i picchi emotivi con risorse d'animazione limitate e, come «regia Dezaki», influenzarono la messa in scena dell'anime nel suo complesso. Il suo metodo di rendere la gelosia delle ragazze e il legame mentore-allieva come denso melodramma ampliò la gamma espressiva dell'anime per ragazze. Oltre il tema tennistico, continua a essere citata come un manuale di tecnica registica."
   },
-  "popularity": 5.612,
+  "popularity": 4.942,
   "rating": 6.4,
   "providers": {
    "JP": {
@@ -1321,7 +1321,7 @@ window.ANIME_WORKS = [
    "de": "Space Battleship Yamato (1974) kämpfte anfangs mit den Einschaltquoten, gewann aber durch Wiederholungen und einen Kinofilm glühende Unterstützung und erzeugte das gesellschaftliche Phänomen des „Yamato-Booms“. Dass eine Fangemeinde sichtbar wurde, die auch junge Erwachsene umfasste, brach mit der Annahme, TV-Anime sei nur für Kinder, und gilt als der Moment, in dem Anime-Fandom zu einer öffentlichen kulturellen Gruppe wurde. Der Erfolg seines gewichtigen SF-Dramas über eine sterbende Erde und generationelle Verantwortung öffnete den Weg zum „Anime, den auch Erwachsene sehen“, der zu Mobile Suit Gundam führte. Es war zudem das erste Anime-Werk, das den Seiun-Preis gewann – ein Zeichen für den Wandel der gesellschaftlichen Stellung des Genres.",
    "it": "Space Battleship Yamato (1974) all'inizio soffrì negli ascolti, ma attraverso repliche e un film cinematografico ottenne un sostegno fervido e produsse il fenomeno sociale noto come «boom Yamato». Rendere visibile una base di fan che includeva giovani adulti ruppe il presupposto che l'anime televisivo fosse solo per bambini, ed è considerato il momento in cui il fandom dell'anime divenne un gruppo culturale pubblico. Il successo del suo denso dramma fantascientifico su una Terra morente e la responsabilità generazionale aprì la strada all'«anime che guardano anche gli adulti» che condusse a Mobile Suit Gundam. Fu anche la prima opera anime a vincere il Premio Seiun, segno di un cambiamento nella posizione sociale del genere."
   },
-  "popularity": 19.566,
+  "popularity": 20.019,
   "rating": 7.575,
   "providers": {
    "JP": {
@@ -1392,7 +1392,7 @@ window.ANIME_WORKS = [
    "de": "Heidi: Girl of the Alps (1974), produziert von Zuiyo, hob den Realismus des TV-Anime durch Naturdarstellung auf Grundlage von Recherchen vor Ort in der Schweiz und sorgfältige Aufmerksamkeit für den Alltag eines Kindes. Seine Erzählweise – Mahlzeiten, Spiel und den Wechsel der Jahreszeiten anzuhäufen statt dramatischer Zwischenfälle – wurde zur methodischen Grundlage der folgenden World-Masterpiece-Theater-Reihe (der Fuji-TV-Reihe, die jedes Jahr einen Klassiker der Kinderliteratur adaptierte). Seine Dichte an Layout und Regie wird als über dem TV-Anime-Standard der Zeit stehend gelobt, und viele seiner Mitarbeiter führten später die japanische Animation an. In ganz Europa ausgestrahlt, war es ein früher Erfolg, bei dem japanischer Anime durch alltägliche Emotion ausländische Zuschauer erreichte.",
    "it": "Heidi: Girl of the Alps (1974), prodotta dalla Zuiyo, elevò il realismo dell'anime televisivo attraverso una rappresentazione della natura basata su ricerche sul campo in Svizzera e un'attenzione accurata alla vita quotidiana di una bambina. La sua narrazione — accumulare pasti, giochi e cambi di stagione invece di incidenti drammatici — divenne il fondamento metodologico della linea World Masterpiece Theater (la serie di Fuji TV che adattava ogni anno un classico della letteratura per l'infanzia) che seguì. La sua densità di layout e regia è lodata come superiore agli standard dell'anime televisivo dell'epoca, e molti membri del suo staff in seguito guidarono l'animazione giapponese. Trasmessa in tutta Europa, fu un successo precoce in cui l'anime giapponese raggiunse il pubblico straniero attraverso l'emozione quotidiana."
   },
-  "popularity": 16.895,
+  "popularity": 18.812,
   "rating": 7.5,
   "providers": {
    "AT": {
@@ -1485,7 +1485,7 @@ window.ANIME_WORKS = [
    "de": "A Dog of Flanders (1975) von Nippon Animation eröffnete den Rahmen des World Masterpiece Theater (der Fuji-TV-Reihe, die jedes Jahr einen Klassiker der Kinderliteratur adaptierte), indem es als erster Beitrag Kinderliteratur sorgfältig über ein ganzes Jahr adaptierte. Das tragische Schicksal eines Jungen, der in Armut Maler werden will, in einer Sendung für Kinder bis zum Ende darzustellen, erweiterte den zulässigen Stoff des TV-Anime. Seine kulturelle Rezeption ist auffallend asymmetrisch: Eine Geschichte, die in Belgien, ihrem Schauplatz, lange nahezu unbekannt war, wurde in Japan zu einer nationalen Erzählung und beeinflusste Berichten zufolge dort Tourismus und Denkmäler. Es ist eine Umkehrung, in der japanischer Anime zum Hüter der Erinnerung an ausländische Literatur wurde.",
    "it": "A Dog of Flanders (1975), della Nippon Animation, aprì il quadro del World Masterpiece Theater (la serie di Fuji TV che adattava ogni anno un classico della letteratura per l'infanzia), adattando con cura la letteratura per l'infanzia nell'arco di un intero anno come sua prima opera. Rappresentare fino in fondo il tragico destino di un ragazzo che aspira a dipingere nella povertà, in una trasmissione rivolta ai bambini, ampliò la materia ammissibile dell'anime televisivo. La sua ricezione culturale è vistosamente asimmetrica: una storia a lungo quasi sconosciuta in Belgio, il suo scenario, divenne un racconto nazionale in Giappone, influenzando a quanto si dice turismo e memoriali sul posto. È un'inversione in cui l'anime giapponese divenne custode della memoria di una letteratura straniera."
   },
-  "popularity": 11.685,
+  "popularity": 12.961,
   "rating": 7.6,
   "providers": {
    "AT": {
@@ -1573,7 +1573,7 @@ window.ANIME_WORKS = [
    "de": "3000 Leagues in Search of Mother (1976) unter der Regie von Isao Takahata folgt einem Jungen, der von Italien nach Argentinien reist, um seine als Arbeitsmigrantin fortgegangene Mutter zu finden, und brachte die Realitäten von Arbeit und Familie im Zeitalter der Auswanderung in den Kinder-Anime. Seine Roadmovie-Struktur aus Begegnungen und Abschieden und die Dichte seiner Darstellung lokaler Landschaften und Lebensweisen bestimmten den realistischen Kurs des World Masterpiece Theater (der Fuji-TV-Reihe, die jedes Jahr einen Klassiker der Kinderliteratur adaptierte). Seine emotional direkte Inszenierung gilt als Methode, die zu Takahatas späteren Werken führt. Lange zusammen mit seinem Titelsong erinnert, wurde es in Japan auch zu einem Einstieg in das Interesse an der Geschichte der italienischen Auswanderung.",
    "it": "3000 Leagues in Search of Mother (1976), diretto da Isao Takahata, segue un ragazzo che viaggia dall'Italia all'Argentina per trovare la madre partita come lavoratrice migrante, portando le realtà del lavoro e della famiglia nell'era dell'emigrazione nell'anime per bambini. La sua struttura da road movie, di incontri e separazioni, e lo spessore della rappresentazione di paesaggi e modi di vita locali definirono la rotta realista del World Masterpiece Theater (la serie di Fuji TV che adattava ogni anno un classico della letteratura per l'infanzia). La sua messa in scena emotivamente diretta è considerata un metodo che conduce alle opere successive di Takahata. Ricordata a lungo insieme alla sua sigla, divenne anche in Giappone una porta d'ingresso all'interesse per la storia dell'emigrazione italiana."
   },
-  "popularity": 2.354,
+  "popularity": 1.949,
   "rating": 0.0,
   "providers": {}
  },
@@ -1633,8 +1633,8 @@ window.ANIME_WORKS = [
    "de": "Future Boy Conan (1978), produziert von Nippon Animation und auf NHK ausgestrahlt, war auch hinsichtlich seines Sendeplatzes ein Wendepunkt – als vollwertiger Abenteuer-TV-Anime beim öffentlich-rechtlichen Sender. Nach einem letzten Krieg angesiedelt, machte die Serie ohne Predigtton Unterhaltung aus dynamischer Action, die die Körperlichkeit eines Jungen nutzt, und aus dem Gegensatz von Natur und Technik. Ihr Tempo innerhalb der Episoden und ihr Streben nach angenehmer Grundbewegung – Laufen, Springen – werden dafür gelobt, Standards für späteren Action-Anime gesetzt zu haben. Die Grammatik des Abenteuererzählens in eine kompakte, abgeschlossene Serie von 26 Episoden verdichtend, ist sie ein Klassiker der in sich geschlossenen Form.",
    "it": "Future Boy Conan (1978), prodotto dalla Nippon Animation e trasmesso dalla NHK, fu una svolta anche per la sua collocazione, come anime televisivo d'avventura a pieno titolo sull'emittente pubblica. Ambientato dopo una guerra finale, fece intrattenimento — senza prediche — di un'azione dinamica che sfrutta la fisicità di un ragazzo e dell'opposizione tra natura e tecnologia. Il suo ritmo all'interno degli episodi e la ricerca di un movimento di base piacevole — correre, saltare — sono lodati per aver fissato standard per l'anime d'azione successivo. Comprimendo la grammatica del racconto d'avventura in una serie completa e compatta di 26 episodi, è un classico della forma autonoma."
   },
-  "popularity": 16.192,
-  "rating": 8.364,
+  "popularity": 18.308,
+  "rating": 8.371,
   "providers": {
    "AE": {
     "flatrate": [
@@ -1842,7 +1842,7 @@ window.ANIME_WORKS = [
    "de": "Galaxy Express 999 (1978) nach dem Werk von Leiji Matsumoto brachte einem jungen Publikum ein philosophisches Thema – den Wunsch nach ewigem Leben in einem mechanischen Körper gegenüber der Endlichkeit des Fleisches – in Form eigenständiger Fabeln auf jedem Planeten. Sein romantisches Design eines Weltraumzugs in Form einer Dampflokomotive zeigte, dass SF-Zukünfte nicht anorganisch sein müssen, und festigte Matsumotos lyrischen SF-Stil. Der Erfolg seiner Kinofilme neben der TV-Serie half, den Anime-Boom nach Yamato in die Kinos zu tragen. Die Figur Maetel gilt als einer der Prototypen der „geheimnisvollen älteren Frau“ im späteren Anime.",
    "it": "Galaxy Express 999 (1978), dall'opera di Leiji Matsumoto, portò a un pubblico giovane un tema filosofico — il desiderio di vita eterna in un corpo meccanico contro la finitezza della carne — attraverso favole autoconclusive su ogni pianeta. Il suo romantico design di un treno spaziale a forma di locomotiva a vapore mostrò che i futuri fantascientifici non devono essere inorganici, consolidando lo stile lirico fantascientifico di Matsumoto. Il successo dei suoi film cinematografici, accanto alla serie TV, contribuì a estendere ai cinema il boom dell'anime post-Yamato. Il personaggio di Maetel è considerato uno dei prototipi della figura della «donna più grande e misteriosa» nell'anime successivo."
   },
-  "popularity": 15.522,
+  "popularity": 16.895,
   "rating": 7.8,
   "providers": {
    "AR": {
@@ -1983,7 +1983,7 @@ window.ANIME_WORKS = [
    "de": "The Rose of Versailles (1979) nach dem Mädchenmanga von Riyoko Ikeda war ein ehrgeiziges Werk, das die Französische Revolution selbst ins Zentrum eines TV-Anime stellte. Oscar, eine als Mann erzogene Frau und Palastgardistin, warf innerhalb der Volksunterhaltung Fragen zu Geschlechterrollen auf und wurde zu einem Wendepunkt für die Geschlechterdarstellung in Mädchenmanga und -anime. Der Regiewechsel von Tadao Nagahama zu Osamu Dezaki, dessen dramatische Bildinszenierung die zweite Hälfte prägte, ist auch ein beliebter Fall der Regieforschung. Zusammen mit der Popularität der Takarazuka-Bühnenfassung hob die Serie die gesellschaftliche Anerkennung des historischen Mädchenmangas als Genre.",
    "it": "The Rose of Versailles (1979), dal manga per ragazze di Riyoko Ikeda, fu un'opera ambiziosa che pose la Rivoluzione francese stessa al centro di un anime televisivo. Oscar, una donna cresciuta come uomo e guardia di palazzo, pose domande sui ruoli di genere all'interno dell'intrattenimento popolare, diventando una svolta per la rappresentazione di genere nel manga e nell'anime per ragazze. Il cambio di registi, da Tadao Nagahama a Osamu Dezaki, la cui drammatica messa in scena visiva definì la seconda metà, è anche un caso prediletto negli studi sui registi. Accanto alla popolarità della versione teatrale Takarazuka, innalzò il riconoscimento sociale del manga storico per ragazze come genere."
   },
-  "popularity": 13.676,
+  "popularity": 15.1,
   "rating": 8.3,
   "providers": {
    "AE": {
@@ -2122,7 +2122,7 @@ window.ANIME_WORKS = [
    "de": "Mobile Suit Gundam (1979) unter der Regie von Yoshiyuki Tomino, produziert von Sunrise, behandelte Roboter als Waffen namens Mobile Suits und eröffnete den Real-Robot-Weg, der Kriegspolitik und menschliches Drama darstellte. Quoten und Spielzeugverkäufe waren in der Erstausstrahlung schwach, doch Wiederholungen und Kinofilme gewannen explosive Unterstützung unter jungen Erwachsenen und führten zum Gunpla-Modellbauboom – ein Lehrbuchfall der Industriegeschichte dafür, wie sich die Bewertung eines Werks mit der Zeit umkehrt. Seine Kriegserzählung, die beiden Seiten Motive und Überzeugungen gibt, wurde zum Standard späteren Roboter-Anime. Einschließlich der Art, wie der Begriff Newtype in den Wortschatz der Fankultur einging, ist die Serie ein Wendepunkt des japanischen Anime.",
    "it": "Mobile Suit Gundam (1979), diretto da Yoshiyuki Tomino e prodotto dalla Sunrise, trattò i robot come armi chiamate «mobile suit» e aprì la via del robot realistico, raffigurando la politica della guerra e il dramma umano. Ascolti e vendite di giocattoli furono deboli alla prima trasmissione, ma repliche e film cinematografici ottennero un sostegno esplosivo tra i giovani adulti, portando al boom dei kit Gunpla — un caso industriale da manuale di un'opera la cui valutazione si rovescia col tempo. La sua narrazione di guerra, che dà a entrambi gli schieramenti motivi e convinzioni, divenne lo standard dell'anime di robot successivo. Incluso il modo in cui il concetto di Newtype entrò nel vocabolario della cultura dei fan, è uno spartiacque nell'anime giapponese."
   },
-  "popularity": 15.165,
+  "popularity": 16.316,
   "rating": 7.9,
   "providers": {
    "AD": {
@@ -2716,7 +2716,7 @@ window.ANIME_WORKS = [
    "de": "Urusei Yatsura (1981) nach dem Manga von Rumiko Takahashi machte aus einer wöchentlich erscheinenden Slapstick-Liebeskomödie einen TV-Anime und trieb den Anime-Boom der 1980er Jahre an. Seine Heldin Lum mit stark symbolischem Design – Tigerstreifen-Bikini und ihre charakteristische Sprechweise – präsentierte einen neuen Heldinnentyp, der im Zentrum von Charakter-Merchandising und Fankultur stand. Die experimentelle Regie der frühen Episoden und markante Animatoren machten die Rolle des TV-Anime als Sprungbrett für junge Talente sichtbar. Die Serie gilt auch als reifes Beispiel für Media Mix, in dem Manga, TV, Filme und Musik ineinandergriffen.",
    "it": "Urusei Yatsura (1981), dal manga di Rumiko Takahashi, adattò una commedia romantica slapstick a pubblicazione settimanale in anime televisivo e guidò il boom dell'anime degli anni Ottanta. La sua eroina Lum, dal design fortemente simbolico — bikini a strisce di tigre e il suo caratteristico modo di parlare — presentò un nuovo tipo di eroina al centro dei prodotti di personaggio e della cultura dei fan. La regia sperimentale dei primi episodi e i suoi animatori distintivi resero visibile il ruolo dell'anime televisivo come trampolino per giovani talenti. È anche considerata un esempio maturo di media mix, in cui manga, TV, film e musica si intrecciarono."
   },
-  "popularity": 59.751,
+  "popularity": 50.703,
   "rating": 7.3,
   "providers": {
    "CA": {
@@ -2833,8 +2833,8 @@ window.ANIME_WORKS = [
    "de": "Super Dimension Fortress Macross (1982) war bahnbrechend, weil die Serie drei unterschiedliche Elemente in einem Werk verband: realistische variable Kampfjets, die Lieder einer Idol-Sängerin und ein Liebesdreieck-Drama. Ihre Prämisse – dass Gesang den Verlauf des Krieges gegen Außerirdische beeinflusst – stellte das Thema vor, dass Kultur eine Waffe sein kann, und öffnete den Weg, Musik als vollwertiges narratives Mittel im Anime zu nutzen. Die überzeugenden Verwandlungsmechanismen waren Ergebnis der Zusammenarbeit mit dem Spielzeugdesign, auch ein industrieller Wendepunkt in der Verknüpfung von Mecha-Design und Produktentwicklung. Ihre amerikanische Neubearbeitung Robotech ist ein klassischer Fall in Debatten über Adaption.",
    "it": "Super Dimension Fortress Macross (1982) fu innovativa nell'integrare in un'unica opera tre elementi disparati: la rappresentazione realistica di caccia variabili, le canzoni di una cantante idol e un dramma di triangolo amoroso. La sua premessa — che la canzone influenzi il corso della guerra contro gli alieni — presentò il tema che la cultura può essere un'arma, aprendo la strada all'uso della musica come dispositivo narrativo a pieno titolo nell'anime. I convincenti meccanismi di trasformazione furono frutto della collaborazione con il design dei giocattoli, anche una svolta industriale nel legare il design dei mecha e lo sviluppo dei prodotti. La sua riedizione americana, Robotech, è un caso classico nei dibattiti sull'adattamento."
   },
-  "popularity": 14.903,
-  "rating": 7.886,
+  "popularity": 15.854,
+  "rating": 7.918,
   "providers": {
    "JP": {
     "flatrate": [
@@ -2902,7 +2902,7 @@ window.ANIME_WORKS = [
    "de": "Armored Trooper VOTOMS (1983) von Sunrise trieb die Real-Robot-Linie auf die Spitze und stellte Roboter nicht als heroische Fahrzeuge dar, sondern als entbehrliche Waffen – Armored Troopers, bedeckt mit Schlamm und Öl. Der wortkarge Protagonist Chirico und sein Umherirren als Mann, der das Schlachtfeld auch nach Kriegsende nicht verlassen kann, symbolisieren einen Stil, der die trockene Realität des Krieges über Unterhaltung stellt. Seine lange Fortsetzung über OVAs nach der TV-Ausstrahlung zeigte den Anbruch einer Ära, in der der Heimvideomarkt Fernsehfortsetzungen aufnahm. Die Serie wird auch als ernsthafter Berührungspunkt zwischen Militärhobby und Anime geschätzt.",
    "it": "Armored Trooper VOTOMS (1983), della Sunrise, spinse la linea del robot realistico all'estremo, raffigurando i robot non come veicoli eroici ma come armi sacrificabili — Armored Trooper coperti di fango e olio. Il taciturno protagonista Chirico, e il suo vagare da uomo che non riesce a lasciare il campo di battaglia nemmeno dopo la fine della guerra, simboleggiano uno stile che privilegia la secca realtà della guerra sull'intrattenimento. La sua lunga continuazione in OVA dopo la trasmissione TV mostrò l'arrivo di un'era in cui il mercato dell'home video accoglieva i seguiti televisivi. È anche apprezzata come un serio punto d'incontro tra l'hobbistica militare e l'anime."
   },
-  "popularity": 40.882,
+  "popularity": 36.758,
   "rating": 6.882,
   "providers": {
    "JP": {
@@ -2975,7 +2975,7 @@ window.ANIME_WORKS = [
    "de": "Fist of the North Star (1984) von Toei Animation definierte das Körperbild des Jungen-Anime der 1980er Jahre durch seine postnukleare Ödnis und die von übermäßig muskulösen Körpern ausgeübte Gewalt. Seine Gewaltdarstellungen im Fernsehen lösten schon damals Debatten aus – ein Fall, der die Spannung zwischen Ausdrucksregulierung und Volksbegeisterung zeigt. Seine Signatursätze, verkörpert durch „Du bist bereits tot“, und sein stilisierter Kampf sickerten durch Parodie und Zitat in die japanische Alltagskultur ein. Das Wort und die Bildwelt vom „Ende des Jahrhunderts“ zu popularisieren, war ein kultureller Einfluss über den Anime hinaus.",
    "it": "Fist of the North Star (1984), della Toei Animation, definì l'immagine corporea dell'anime per ragazzi degli anni Ottanta attraverso la sua landa post-nucleare e la violenza esercitata da corpi eccessivamente muscolosi. Le sue rappresentazioni violente in televisione suscitarono dibattito all'epoca, un caso che mostra la tensione tra regolazione dell'espressione ed entusiasmo popolare. Le sue frasi emblematiche, esemplificate da «Sei già morto», e il suo combattimento stilizzato penetrarono nella cultura giapponese quotidiana attraverso la parodia e la citazione. Popolarizzare la stessa parola e immaginario della «fine del secolo» fu un'influenza culturale che va oltre l'anime stesso."
   },
-  "popularity": 46.155,
+  "popularity": 41.996,
   "rating": 8.0,
   "providers": {
    "AE": {
@@ -3307,8 +3307,8 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball (1986) nach dem Manga von Akira Toriyama, produziert von Toei Animation, begann als Abenteuer-Gag-Geschichte nach dem Vorbild der Reise nach Westen und verlagerte seinen Schwerpunkt dann auf Kampfsportturniere – und baute so das Skelett einer Langzeitserie. Seine Struktur, die sich um Gokus Wachstum und generationelle Kontinuität dreht, zeigte, wie Jungenmanga-Anime als nie endende Geschichte funktionieren konnte. Die Verbindung von abgerundetem Figurendesign mit schneller Kampf­animation machte auch seinen Zeichenstil sehr einflussreich. Die Serie ist der Ausgangspunkt, der über Z zu weltweiter Popularität führte, und einer der Ursprünge in jeder Darstellung der Globalisierung des Anime.",
    "it": "Dragon Ball (1986), dal manga di Akira Toriyama e prodotto dalla Toei Animation, iniziò come storia d'avventura e umorismo modellata sul Viaggio in Occidente, poi spostò il suo peso verso i tornei di arti marziali, costruendo lo scheletro di una serie di lunga durata. La sua struttura, incentrata sulla crescita di Goku e sulla continuità generazionale, mostrò come l'anime da manga per ragazzi potesse funzionare come una storia senza fine. Combinare un design dei personaggi arrotondato con un'animazione di combattimento veloce rese anche il suo stile di disegno molto influente. È il punto di partenza che condusse, attraverso Z, alla popolarità mondiale, e una delle origini in ogni racconto della globalizzazione dell'anime."
   },
-  "popularity": 5.02,
-  "rating": 8.281,
+  "popularity": 4.722,
+  "rating": 8.282,
   "providers": {
    "AR": {
     "flatrate": [
@@ -3682,7 +3682,7 @@ window.ANIME_WORKS = [
    "de": "Saint Seiya (1986) nach dem Manga von Masami Kurumada wurde zu einem Hit, der mit Produktdesign verwoben war: Sternbilder und griechischer Mythos als Motive und Rüstungen namens „Cloths“, die als Spielzeug realisiert werden sollten. Sein Stil – schöne Jungen, die unter Einsatz ihres Lebens kämpfen – zog trotz der Ausrichtung auf Jungen eine dicke weibliche Fangemeinde an und zeigte eine doppelte Publikumsstruktur. Spielzeuge, deren Rüstung sich von der Objektform zur humanoiden Form umbauen lässt, symbolisieren eine Ära, in der Anime-Design selbst mit Produkttechnik verschmolz. Seine anhaltende Popularität, besonders in Lateinamerika und Europa, zeigt, wie japanischer Anime in jeder Region anders Wurzeln schlug.",
    "it": "Saint Seiya (1986), dal manga di Masami Kurumada, divenne un successo integrato con il design dei prodotti: costellazioni e mito greco come motivi, e armature «Cloth» progettate per essere realizzate come giocattoli. Il suo stile — giovani belli che combattono rischiando la vita — attirò una folta base di fan femminili nonostante fosse rivolto ai ragazzi, mostrando una doppia struttura di pubblico. I giocattoli la cui armatura si riconfigura da forma a oggetto a forma umanoide simboleggiano un'era in cui il design stesso dell'anime si fuse con l'ingegneria dei prodotti. La sua popolarità duratura, soprattutto in America Latina e in Europa, mostra come l'anime giapponese abbia messo radici in modo diverso in ogni regione."
   },
-  "popularity": 39.129,
+  "popularity": 34.359,
   "rating": 8.5,
   "providers": {
    "AR": {
@@ -3894,7 +3894,7 @@ window.ANIME_WORKS = [
    "de": "City Hunter (1987) von Sunrise, angesiedelt in der Atmosphäre der realen Stadt Shinjuku, schuf die Vorlage des urbanen Actionformats, in dem hartgesottene Elemente und Gags koexistieren. Seine Struktur – episodische Klientenfälle, die sich um die Dualität des Helden als meisterhafter Profi und lüsterner Clown drehen – funktionierte als flotte Unterhaltung für erwachsene Zuschauer. „Get Wild“ von TM NETWORK im Abspann wird noch immer als das repräsentative Tie-up angeführt, das einen Song an die Erinnerung an einen Anime bindet. Seine Verschmelzung von nächtlicher Stadtlandschaft mit Jazz und Pop symbolisiert die urbane Sensibilität des japanischen Anime der späten 1980er Jahre.",
    "it": "City Hunter (1987), della Sunrise, ambientato nell'atmosfera della città reale di Shinjuku, creò il modello d'azione urbana in cui elementi duri e gag coesistono. La sua struttura — casi episodici di clienti che ruotano intorno alla dualità dell'eroe come professionista maestro e buffone lascivo — funzionò come intrattenimento vivace rivolto a spettatori adulti. «Get Wild» dei TM NETWORK, nella sigla finale, è ancora citata come il tie-up rappresentativo che lega una canzone alla memoria di un anime. La sua fusione del paesaggio notturno urbano con jazz e pop simboleggia la sensibilità urbana dell'anime giapponese della fine degli anni Ottanta."
   },
-  "popularity": 34.935,
+  "popularity": 32.518,
   "rating": 7.8,
   "providers": {
    "AU": {
@@ -4047,7 +4047,7 @@ window.ANIME_WORKS = [
    "de": "Die TV-Serie Patlabor (1989) war neuartig darin, Roboter als „Labors“ darzustellen, Verlängerungen von Baumaschinen, und das Roboter-Genre als Polizei- und Arbeitsplatzdrama funktionieren zu lassen. In einer Welt, in der Riesenroboter Werkzeuge alltäglicher Arbeit und Kriminalität sind, werden Organisationsbeziehungen und Verfahren, mehr als der Kampf, zum Zentrum des Dramas. Die parallele Entwicklung über Manga, OVA, Film und TV durch die Schöpfergruppe Headgear markierte einen Wandel im Media-Mix-Designdenken. Das Nebeneinander des Realismus der Filme und der Leichtigkeit der TV-Serie setzte einen Präzedenzfall dafür, Werke unterschiedlicher Temperatur innerhalb einer Welt zu schaffen.",
    "it": "La serie televisiva Patlabor (1989) fu innovativa nel raffigurare i robot come «Labor», estensioni delle macchine da costruzione, e nel far funzionare il genere robotico come procedura poliziesca e dramma lavorativo. In un mondo in cui i robot giganti sono strumenti del lavoro e del crimine quotidiani, le relazioni organizzative e le procedure, più che il combattimento, diventano il centro del dramma. Lo sviluppo parallelo su manga, OVA, cinema e TV da parte del collettivo creatore Headgear segnò un cambiamento nel pensiero progettuale del media mix. La coesistenza del realismo dei film e della leggerezza della serie TV creò un precedente per realizzare opere di temperature diverse all'interno di un unico mondo."
   },
-  "popularity": 14.579,
+  "popularity": 16.141,
   "rating": 7.094,
   "providers": {
    "JP": {
@@ -4119,7 +4119,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z (1989) etablierte weltweit den „inflationären Kampf“-Stil, in dem die Stärke der Gegner grenzenlos steigt. Die Visualisierung gestufter Power-ups durch Verwandlung veränderte, wie Animation und Regie ihre Schaustücke konstruieren, und wurde zum Zentrum der Grammatik des Jungen-Kampf-Anime. Durch Ausstrahlungen im Ausland, besonders in Nordamerika, wurde die Serie zum Gesicht des japanischen Anime und prägte lange, was „Anime“ in der lokalen Jugendkultur bedeutete. Ihre ununterbrochene Ausweitung auf Spiele und neue Animationen nach dem Ende des Mangas symbolisiert ein industrielles Modell langfristiger Verwaltung von Charakterwerten.",
    "it": "Dragon Ball Z (1989) stabilì in tutto il mondo lo stile della «battaglia inflazionistica», in cui la forza del nemico aumenta senza limite. Visualizzare i potenziamenti a tappe attraverso la trasformazione cambiò il modo in cui animazione e regia costruiscono i loro momenti di spicco, diventando centrale nella grammatica dell'anime di battaglia per ragazzi. Attraverso le trasmissioni all'estero, soprattutto in Nord America, divenne il volto dell'anime giapponese e a lungo plasmò ciò che «anime» significava nella cultura giovanile locale. La sua espansione ininterrotta verso giochi e nuove animazioni dopo la fine del manga simboleggia un modello industriale di gestione a lungo termine degli asset dei personaggi."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -4505,7 +4505,7 @@ window.ANIME_WORKS = [
    "de": "Yu Yu Hakusho (1992) nach dem Manga von Yoshihiro Togashi, produziert von Studio Pierrot, hob die Ausarbeitung des Jungen-Kampf-Anime der 1990er Jahre mit einem Auftakt, in dem der Held stirbt, und einer Struktur, die von Geisterdetektivfällen zu einem Kampfsportturnier übergeht. Seinen vier Hauptfiguren unterschiedliche Kampfstile und Hintergründe zu geben und Teamkämpfe als Wettbewerbe im Lesen des Gegners darzustellen, wurde zu einem Bezugspunkt für spätere Kampfwerke. Psychologische Kriegsführung und das Gewicht von Opfern in Sieg und Niederlage einzuweben, wird als Abkehr von einfachen Kraftproben gelobt. Zusammen mit seinen Titelsongs repräsentiert die Serie auch die Anime-Song-Kultur ihrer Zeit.",
    "it": "Yu Yu Hakusho (1992), dal manga di Yoshihiro Togashi e prodotto dallo Studio Pierrot, elevò la rifinitura dell'anime di battaglia per ragazzi degli anni Novanta con un'apertura in cui l'eroe muore e una struttura che passa dai casi da detective spirituale a un torneo di arti marziali. Dare ai suoi quattro protagonisti stili di lotta e trascorsi diversi, e raffigurare le battaglie di squadra come gare di lettura dell'avversario, divenne un punto di riferimento per le opere di battaglia successive. Intrecciare la guerra psicologica e il peso del sacrificio nelle vittorie e nelle sconfitte è lodato come un superamento dei semplici confronti di forza. Insieme alle sue sigle, rappresenta anche la cultura della canzone anime della sua epoca."
   },
-  "popularity": 56.996,
+  "popularity": 46.886,
   "rating": 8.468,
   "providers": {
    "AE": {
@@ -5094,8 +5094,8 @@ window.ANIME_WORKS = [
    "de": "Sailor Moon (1992) verschmolz das sich verwandelnde Magical Girl des Mädchenmangas mit Sentai-artigem Teamkampf und formte die Gestalt des Mädchen-Anime von Grund auf neu. Ihr wiederverwendetes Verwandlungsmaterial und ihre Signatursprüche wirkten stark als Symbole und bildeten, verbunden mit Spielzeug- und Schreibwaren-Merchandising, einen riesigen Mädchenmarkt. Der Umfang ihrer Geschichte – Liebe und Freundschaft, Reinkarnation und Feinde kosmischen Ausmaßes – soll die Annahmen der Industrie darüber verändert haben, was „für Mädchen“ umfassen kann. Im Ausland breit rezipiert, ist sie ein internationaler Fall, der in Diskussionen über Mädchenkultur und Gender in vielen Ländern herangezogen wird.",
    "it": "Sailor Moon (1992) fuse la ragazza magica che si trasforma, del manga per ragazze, con il combattimento di squadra in stile sentai, rifacendo fondamentalmente la forma dell'anime per bambine. Le sue sequenze di trasformazione in stock e le sue frasi emblematiche funzionarono potentemente come simboli e, combinate con il merchandising di giocattoli e cancelleria, formarono un enorme mercato per le bambine. L'ampiezza della sua storia — amore e amicizia, reincarnazione e nemici su scala cosmica — avrebbe cambiato i presupposti dell'industria su ciò che «per bambine» poteva contenere. Accolta ampiamente all'estero, è un caso internazionale citato nelle discussioni sulla cultura delle ragazze e sul genere in molti paesi."
   },
-  "popularity": 62.505,
-  "rating": 8.349,
+  "popularity": 57.299,
+  "rating": 8.351,
   "providers": {
    "AR": {
     "flatrate": [
@@ -5333,7 +5333,7 @@ window.ANIME_WORKS = [
    "de": "Slam Dunk (1993) nach dem Manga von Takehiko Inoue hob den Realismusstandard des Sport-Anime, indem die Serie übermenschliche Techniken vermied und Regeln, Taktiken und Wachstumsphasen der Spieler sorgfältig darstellte. Ihre Perspektive eines Anfängers, der mit Grundübungen beginnt, funktionierte auch als Einführung in den Sport, und es heißt weithin, sie habe die Popularität des Basketballs und die Teilnahme an Schulclubs in Japan und ganz Asien gefördert. Ihre Zeitlupen-Dehnung der Spielzeit rief Lob und Kritik hervor, wird aber als Stil der Spiel­darstellung im TV-Anime erinnert. Dass der Anime vor dem finalen Handlungsbogen des Mangas endet, ist auch ein Fall, um über Manga-Anime-Beziehungen nachzudenken.",
    "it": "Slam Dunk (1993), dal manga di Takehiko Inoue, elevò lo standard di realismo dell'anime sportivo evitando tecniche sovrumane e rappresentando con cura regole, tattiche e fasi di crescita dei giocatori. Il suo punto di vista di un principiante che inizia dagli esercizi di base funzionò anche come introduzione allo sport, e si dice ampiamente che abbia stimolato la popolarità della pallacanestro e la partecipazione ai club scolastici in Giappone e in tutta l'Asia. La sua dilatazione del tempo di gioco al rallentatore suscitò tanto lodi quanto critiche, ma è ricordata come uno stile di rappresentazione delle partite nell'anime televisivo. La fine dell'anime prima dell'arco finale del manga è anche un caso per riflettere sulle relazioni manga-anime."
   },
-  "popularity": 35.201,
+  "popularity": 32.591,
   "rating": 8.7,
   "providers": {
    "AG": {
@@ -5676,8 +5676,8 @@ window.ANIME_WORKS = [
    "de": "Neon Genesis Evangelion (1995), produziert von GAINAX, packte jugendliche Innerlichkeit und religiös-philosophische Symbole in die Hülle eines Roboter-Anime und brachte die Prämissen des Genres von innen zum Einsturz. Seine introspektive Inszenierung und seine abstrakten Passagen in der zweiten Hälfte lösten eine große Debatte über Grenzen und Möglichkeiten des Ausdrucks im TV-Anime aus. Der Boom nach der Ausstrahlung wurde als gesellschaftliches Phänomen bezeichnet und gilt als Wendepunkt, an dem Anime zu einem Thema in den allgemeinen Medien wurde. Die Langlebigkeit seines Merchandisings und seiner späteren Filmentwicklungen nahm den industriellen Stil nach 2000 vorweg, die Welt eines Werks selbst als Vermögenswert zu verwalten.",
    "it": "Neon Genesis Evangelion (1995), prodotto dalla GAINAX, stipò l'interiorità adolescenziale e simboli religioso-filosofici dentro il guscio di un anime di robot, facendo crollare le premesse del genere dall'interno. La sua messa in scena introspettiva e i suoi passaggi astratti nella seconda metà suscitarono un grande dibattito sui limiti e le possibilità dell'espressione nell'anime televisivo. Il boom post-trasmissione fu chiamato fenomeno sociale, posizionato come una svolta in cui l'anime divenne un argomento discusso nei media generalisti. La longevità del suo merchandising e dei suoi successivi sviluppi cinematografici anticipò lo stile industriale post-2000 di gestire il mondo stesso di un'opera come un asset."
   },
-  "popularity": 33.34,
-  "rating": 8.558,
+  "popularity": 37.119,
+  "rating": 8.6,
   "providers": {
    "AD": {
     "flatrate": [
@@ -6437,8 +6437,8 @@ window.ANIME_WORKS = [
    "de": "Rurouni Kenshin (1996), angesiedelt an der historischen Wende vom Bakumatsu zur Meiji-Zeit, verband das Historiendrama mit dem Jungen-Anime durch den paradoxen Helden eines Schwertkämpfers, der geschworen hat, niemals zu töten. Sein Umgang mit Geschichte, der reale Ereignisse und Figuren einwebt, bot den Zuschauern das Vergnügen der Grenze zwischen Fiktion und Tatsache. Seine Struktur, einschließlich TV-originaler Entwicklungen, lässt sich auch als typischer Fall des Streckens und Veränderns lesen, das die Adaption eines laufenden Mangas mit sich bringt. Der spätere Erfolg der Realfilmreihe bewies den langfristigen Wert der Ausgangsstoffe des Anime der 1990er Jahre.",
    "it": "Rurouni Kenshin (1996), ambientato alla svolta storica dal Bakumatsu a Meiji, collegò il dramma in costume all'anime per ragazzi attraverso l'eroe paradossale di uno spadaccino che ha giurato di non uccidere mai. Il suo trattamento della storia, intrecciando eventi e figure reali, offrì agli spettatori il piacere del confine tra finzione e realtà. La sua struttura, inclusi sviluppi originali per la TV, può anche essere letta come un caso tipico dell'allungamento e dell'alterazione implicati nell'adattare un manga in corso. Il successivo successo della serie di film live-action dimostrò il valore a lungo termine delle proprietà originali dell'anime degli anni Novanta."
   },
-  "popularity": 36.676,
-  "rating": 8.52,
+  "popularity": 32.905,
+  "rating": 8.5,
   "providers": {
    "BR": {
     "flatrate": [
@@ -6452,8 +6452,7 @@ window.ANIME_WORKS = [
      "U-NEXT",
      "Anime Times Amazon Channel",
      "dAnime Amazon Channel",
-     "Amazon Prime Video with Ads",
-     "FOD"
+     "Amazon Prime Video with Ads"
     ],
     "rent": [
      "Amazon Video"
@@ -6523,8 +6522,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon (1997) steht an der Spitze des spielezentrierten Media Mix und zeigt, wie ein TV-Anime zum Herz einer riesigen Charakterindustrie werden konnte. Der Vorfall von 1997, bei dem blinkende Bilder in einer ausgestrahlten Episode viele Zuschauer unwohl werden ließen, wurde zu einem gesellschaftlichen Problem und veranlasste branchenweit freiwillige Sorgfalt und Richtlinien zu Blinklicht – ein großer Wendepunkt in der Geschichte des Ausdrucks. Dass Pikachu zu einem Maskottchen über Grenzen hinweg wurde, veränderte die Form der Exporte japanischer Charakterkultur selbst. Seine lange Laufzeit und der spätere Protagonistenwechsel machen die Serie auch zu einem Fall generationeller Nachfolge im nationalen Anime.",
    "it": "Pokémon (1997) si trova all'apice del media mix incentrato sui giochi, mostrando come un anime televisivo potesse diventare il cuore di un'enorme industria di personaggi. L'incidente del 1997, in cui le immagini lampeggianti di un episodio trasmesso fecero sentire male molti spettatori, divenne una questione sociale e spinse l'intera industria a una cura volontaria e a linee guida sulla luce lampeggiante — una grande svolta nella storia dell'espressione. Il processo per cui Pikachu divenne una mascotte oltre i confini cambiò la stessa forma delle esportazioni della cultura giapponese dei personaggi. La sua lunga serializzazione e l'eventuale cambio di protagonista ne fanno anche un caso di successione generazionale nell'anime nazionale."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -7281,7 +7280,7 @@ window.ANIME_WORKS = [
    "de": "Revolutionary Girl Utena (1997) unter der Regie von Kunihiko Ikuhara stellte ihr Thema der Revolution eines Mädchens in experimenteller Form dar, durch das wiederholte Ritual der Duelle und dichte Symbolik. Ihr Spiel im Spiel durch die Schattengirls und Episodenstrukturen, die endlos dasselbe Muster variieren, stechen als Experimente in der Erzählform des TV-Anime hervor. Die Heldin, die sich als Junge kleidet und ein Prinz werden will, erzeugte viele Lesarten zu Gender und Normen des Mädchenmangas und wurde Gegenstand akademischer Analyse. In der Balance von Schwierigkeit und Massen­ausstrahlung repräsentiert die Serie den Autoren-Anime der späten 1990er Jahre.",
    "it": "Revolutionary Girl Utena (1997), diretta da Kunihiko Ikuhara, raffigurò il suo tema della rivoluzione di una ragazza in forma sperimentale, attraverso il rituale ripetuto dei duelli e un denso simbolismo. Il suo teatro nel teatro delle ragazze ombra e le sue strutture episodiche che variano senza sosta lo stesso schema spiccano come esperimenti nella forma narrativa dell'anime televisivo. L'eroina che si veste da ragazzo aspirando a essere un principe generò molte letture sul genere e sulle norme del manga per ragazze, diventando oggetto di analisi accademica. Equilibrando difficoltà e trasmissione di massa, rappresenta l'anime d'autore della fine degli anni Novanta."
   },
-  "popularity": 20.012,
+  "popularity": 22.903,
   "rating": 8.1,
   "providers": {
    "AT": {
@@ -7390,8 +7389,8 @@ window.ANIME_WORKS = [
    "de": "Cowboy Bebop (1998), produziert von Sunrise, hob den Ruf des Anime im Ausland durch die Ausarbeitung seiner in sich geschlossenen Episoden, die jeweils einen Genre-Filmstil innerhalb einer Struktur wie eine Jazz-Session variieren. Seine Müdigkeit und seine Bindung an die Vergangenheit erreichten trotz des Weltraumschauplatzes ein erwachsenes Publikum als Science-Fiction, die nicht für Kinder bestimmt ist. Besonders durch Late-Night-Ausstrahlungen in Nordamerika wurde die Serie zu einem Einstieg in den japanischen Anime und soll weithin die lokale Wahrnehmung verändert haben, Anime sei für Kinder. Ihre Ästhetik der Musik-Bild-Synchronisation wurde zu einem der Stilstandards für späteren Anime.",
    "it": "Cowboy Bebop (1998), prodotto dalla Sunrise, elevò la reputazione dell'anime all'estero attraverso la rifinitura dei suoi episodi autoconclusivi, ciascuno dei quali varia uno stile di cinema di genere all'interno di una struttura simile a una sessione jazz. La sua stanchezza e il suo attaccamento al passato, nonostante l'ambientazione spaziale, raggiunsero il pubblico adulto come fantascienza non rivolta ai bambini. Soprattutto attraverso le trasmissioni notturne in Nord America, divenne una porta d'ingresso all'anime giapponese e si dice ampiamente che abbia cambiato la percezione locale che l'anime sia per bambini. La sua estetica di sincronizzazione tra musica e immagine divenne uno degli standard di stile per l'anime successivo."
   },
-  "popularity": 72.544,
-  "rating": 8.5,
+  "popularity": 63.197,
+  "rating": 8.486,
   "providers": {
    "AD": {
     "flatrate": [
@@ -8192,8 +8191,8 @@ window.ANIME_WORKS = [
    "de": "Serial Experiments Lain (1998) war ein vorausschauendes Werk, das die Auflösung der Grenze zwischen Netzwerk und Realität darstellte, gerade als das Internet in gewöhnliche Haushalte einzog. Als experimentelle Late-Night-Produktion wich ihre Inszenierung – mit starkem Einsatz von Stille und fragmentarischer Information – bewusst von der Erzählgrammatik des TV-Anime ab. Ihre philosophischen Themen, darunter Gott und das kollektive Unbewusste, wurden neu bewertet, als die Internetkultur Wirklichkeit wurde, und bildeten eine kultige internationale Anhängerschaft. Ihre zusammengesetzte Medienentwicklung über Spiele und Musik nahm auch einen Rezeptionsstil vorweg, bei dem Zuschauer eine Welt aus Fragmenten zusammensetzen.",
    "it": "Serial Experiments Lain (1998) fu un'opera preveggente che raffigurò la dissoluzione del confine tra rete e realtà proprio quando internet stava entrando nelle case comuni. Come produzione sperimentale notturna, la sua messa in scena — con ampio uso di silenzio e di informazioni frammentarie — si discostò deliberatamente dalla grammatica narrativa dell'anime televisivo. I suoi temi filosofici, tra cui Dio e l'inconscio collettivo, sono stati rivalutati man mano che la cultura di internet diventava realtà, formando un seguito internazionale di culto. Il suo sviluppo mediatico composito, attraverso giochi e musica, anticipò anche uno stile di ricezione in cui gli spettatori assemblano un mondo a partire da frammenti."
   },
-  "popularity": 12.07,
-  "rating": 8.191,
+  "popularity": 10.942,
+  "rating": 8.2,
   "providers": {
    "CA": {
     "buy": [
@@ -8282,8 +8281,8 @@ window.ANIME_WORKS = [
    "de": "One Piece (1999), produziert von Toei Animation, zeigt ein tragfähiges Produktionsmodell für einen Anime, der seit über einem Vierteljahrhundert parallel zu seinem Manga läuft. Seine Geschichte, die gewichtige Themen – Weltregierung, Diskriminierung, leere Geschichte – in einer Abenteuererzählung trägt, enthält Leseschichten jenseits des Jungenrahmens. Während sich Sendeplatz und Zeichenstil mit den Epochen änderten, hat die Kontinuität seiner Hauptsprecherriege die Identität des Werks garantiert, bemerkenswert als Kultur der Stimme in langen Serien. Sein Wachstum im Ausland in der Streaming-Ära zeigt, wie Japans langlebige Anime auf globalen Märkten wiederentdeckt werden.",
    "it": "One Piece (1999), prodotto dalla Toei Animation, dimostra un modello di produzione sostenibile per un anime che corre in parallelo con il suo manga da oltre un quarto di secolo. La sua storia, che porta temi pesanti — governo mondiale, discriminazione, storia in bianco — dentro un racconto d'avventura, contiene strati di lettura oltre la cornice per ragazzi. Sebbene la sua fascia di trasmissione e il suo stile di disegno siano cambiati con le epoche, la continuità del suo cast vocale principale ha garantito l'identità dell'opera, fatto notevole come cultura della voce nelle serie lunghe. La sua crescita all'estero nell'era dello streaming mostra come gli anime longevi del Giappone vengano riscoperti nei mercati globali."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -9108,8 +9107,8 @@ window.ANIME_WORKS = [
    "de": "Digimon Adventure (1999), produziert von Toei Animation, zeigte das Niveau, das ein Ensemble-Drama für Kinder erreichen kann, indem es jedem seiner sieben Kinder eine persönliche Wachstumsaufgabe zuwies, die zur Evolution eines Partners passte. Seine Digitale Welt lässt sich als Metapher für die Netzwerkgesellschaft für Kinder am Vorabend der Internetverbreitung lesen. Der Mechanismus, der Evolution mit emotionalem Wachstum verbindet und Verwandlung und Power-up an eine Geschichte der Gefühle bindet, beeinflusste spätere Kinderwerke. Die spätere hohe Neubewertung ihres Kinokurzfilms aus Autorengründen ist ein weiterer markanter Punkt dieser Serie.",
    "it": "Digimon Adventure (1999), prodotto dalla Toei Animation, mostrò il livello raggiungibile dal dramma corale per bambini, assegnando a ciascuno dei suoi sette bambini una sfida di crescita personale abbinata all'evoluzione di un partner. Il suo scenario del Mondo Digitale può essere letto come una metafora della società in rete per i bambini alla vigilia dell'adozione di internet. Il meccanismo che lega l'evoluzione alla crescita emotiva, vincolando trasformazione e potenziamento a una storia di sentimenti, influenzò le opere per bambini successive. La successiva alta rivalutazione del suo cortometraggio cinematografico per motivi autoriali è un altro punto distintivo di questa serie."
   },
-  "popularity": 36.037,
-  "rating": 8.064,
+  "popularity": 31.881,
+  "rating": 8.1,
   "providers": {
    "AL": {
     "flatrate": [
@@ -9582,7 +9581,7 @@ window.ANIME_WORKS = [
    "de": "Fruits Basket (2001), produziert von Studio Deen, ist ein psychologisches Drama des Mädchen-Anime, das seine Prämisse des Tierkreisfluchs als Metapher für familiäre Kontrolle und Trauma lesbar macht. Die Kluft zwischen seiner komischen Außenseite – sich bei Umarmung durch das andere Geschlecht in Tiere zu verwandeln – und seiner Darstellung häuslicher Unterdrückung ist der Kern seines Ausdrucks. Die Fassung von 2001, mitten im Manga mit eigenem Landepunkt adaptiert, und die Fassung von 2019, die das ganze Original neu adaptierte, bilden zusammen einen Musterfall für den Industrietrend vollständiger Remakes. Die Serie zeigte auch, wie weit innere Darstellung aus Mädchenmanga im Anime gehen kann.",
    "it": "Fruits Basket (2001), prodotto dallo Studio Deen, è un dramma psicologico dell'anime per ragazze che lascia leggere la sua premessa della maledizione dello zodiaco come metafora del controllo familiare e del trauma. Il divario tra il suo esterno comico — trasformarsi in animali quando si viene abbracciati dal sesso opposto — e la sua rappresentazione dell'oppressione domestica è il nucleo della sua espressione. La versione del 2001, adattata a metà del manga con un proprio punto di approdo, e la versione del 2019 che riadattò l'intero originale, formano insieme un caso primario per la tendenza industriale dei remake completi. Mostrò anche fin dove può arrivare nell'anime la rappresentazione interiore tratta dal manga per ragazze."
   },
-  "popularity": 10.43,
+  "popularity": 11.747,
   "rating": 7.024,
   "providers": {
    "AR": {
@@ -9837,7 +9836,7 @@ window.ANIME_WORKS = [
    "de": "Naruto (2002), produziert von Studio Pierrot, ist eines der Werke, die das Ninja-Thema in eine auf Weltmärkten tragfähige Form übersetzten und die globale Durchdringung des japanischen Anime festigten. Seine Geschichte eines Versagerhelden, der Anerkennung gewinnt, und seine Schreibweise, die selbst Feinden ihre Gründe gibt, schufen Kanäle der Empathie über Grenzen hinweg. Die vielen Originalepisoden („Filler“), die seine lange Laufzeit begleiteten, werden als Fall diskutiert, der das strukturelle Problem des dem Manga hinterherlaufenden Anime sichtbar macht. Die Nachahmung und Verbreitung des Laufstils des Helden im Netz macht die Serie auch zum Symbol der Bindung des Anime an die Meme-Kultur im Social-Media-Zeitalter.",
    "it": "Naruto (2002), prodotto dallo Studio Pierrot, è una delle opere che tradussero il tema ninja in una forma praticabile sui mercati mondiali e consolidarono la penetrazione globale dell'anime giapponese. La sua storia di un eroe bocciato che conquista il riconoscimento, e la sua scrittura che dà persino ai nemici le loro ragioni, crearono canali di empatia attraverso le frontiere. I molti episodi originali («filler») che accompagnarono la sua lunga trasmissione sono discussi come un caso che visualizza il problema strutturale dell'anime che insegue il manga. L'imitazione e la diffusione on-line dello stile di corsa dell'eroe la rendono anche simbolica del legame dell'anime con la cultura dei meme nell'era dei social media."
   },
-  "popularity": 115.758,
+  "popularity": 86.846,
   "rating": 8.359,
   "providers": {
    "AD": {
@@ -10503,8 +10502,8 @@ window.ANIME_WORKS = [
    "de": "Ghost in the Shell: Stand Alone Complex (2002) von Production I.G baute eine aus Filmen bekannte Welt als TV-Serie neu auf und übernahm eine zweischichtige Erzählstruktur, die eigenständige Fälle neben dem Lachender-Mann-Handlungsbogen (dem „Complex“) laufen lässt. Diese Verschachtelung versuchte, das Thema des Originals – das Individuum und das Kollektiv in einer Informationsgesellschaft – durch die Form einer TV-Serie selbst auszudrücken. Der Charme der Tachikoma, der mit schwerem politischen Drama koexistiert, wirkte, um die Schwelle harter SF zu senken. Budget und visuelle Dichte sind als Ehrgeiz verzeichnet, der die TV-Anime-Standards der Zeit übertraf.",
    "it": "Ghost in the Shell: Stand Alone Complex (2002), della Production I.G, ricostruì un mondo noto dai film come serie televisiva, adottando una struttura narrativa a due strati che fa correre casi autonomi accanto all'arco dell'Uomo che ride (il «Complex»). Questo annidamento tentò di esprimere il tema dell'originale — l'individuo e il collettivo in una società dell'informazione — attraverso la stessa forma di una serie televisiva. Il fascino dei Tachikoma, coesistente con un pesante dramma politico, funzionò per abbassare la soglia della fantascienza dura. Il suo budget e la sua densità visiva sono registrati come un'ambizione che superò gli standard dell'anime televisivo dell'epoca."
   },
-  "popularity": 17.87,
-  "rating": 8.227,
+  "popularity": 16.832,
+  "rating": 8.219,
   "providers": {
    "AT": {
     "flatrate": [
@@ -10727,8 +10726,8 @@ window.ANIME_WORKS = [
    "de": "Fullmetal Alchemist (2003), produziert von BONES, wurde zu einem repräsentativen Fall der Adaptionsforschung, indem die Serie ihren laufenden Manga überholte und eine originale zweite Hälfte konstruierte. Ihre kühne Veränderung – das Thema des äquivalenten Tauschs mit einem anderen Schluss als im Manga zu verbinden – rief Lob und Kritik hervor, und die spätere werkgetreue Neuadaption schuf einen seltenen Vergleich: zwei verschiedene Anime aus einer Quelle. Die Geschichte von den Körpern und der Sünde zweier Brüder wird dafür gelobt, ethische Fragen innerhalb des Jungenrahmens aufrechtzuerhalten. Sein europäisch anmutendes Setting und seine Darstellung eines Militärstaats zeigten auch die politische Dimension der Fantasy.",
    "it": "Fullmetal Alchemist (2003), prodotto dalla BONES, divenne un caso rappresentativo negli studi sull'adattamento superando il suo manga in corso e costruendo una seconda metà originale. La sua audace alterazione — collegare il tema dello scambio equivalente a una conclusione diversa da quella del manga — attirò tanto lodi quanto critiche, e la successiva riadattazione fedele creò un confronto raro: due anime diversi nati da una stessa fonte. La storia dei corpi e del peccato di due fratelli è lodata per sostenere questioni etiche all'interno della cornice per ragazzi. Il suo scenario in stile europeo e la rappresentazione di uno Stato militare mostrarono anche la dimensione politica della fantasy."
   },
-  "popularity": 23.208,
-  "rating": 8.205,
+  "popularity": 23.883,
+  "rating": 8.209,
   "providers": {
    "AT": {
     "flatrate": [
@@ -10887,8 +10886,8 @@ window.ANIME_WORKS = [
    "de": "Planetes (2003) von Sunrise ist ein eigenwilliges Werk, das Hard-SF-Recherche mit Salaryman-Drama verbindet und den unglamourösen Beruf des Sammelns von Weltraumschrott ins Zentrum stellt. Seine Sichtweise – nicht den Ruhm der Weltraumentwicklung, sondern Unfallrisiken, Ungleichheit und Terrorismus darzustellen – erweiterte das Themenspektrum des SF-Anime. Sein Beharren auf technischer Genauigkeit wird als Modell einer Produktion angeführt, die Expertenwissen einbezieht. Dass ein SF-Werk ohne auffällige Kämpfe in einem Late-Night-Slot Unterstützung fand, zeigte auch die Reifung des Publikums der 2000er Jahre.",
    "it": "Planetes (2003), della Sunrise, è un'opera distintiva che fonde la ricerca fantascientifica dura con il dramma dei colletti bianchi, incentrata sul poco affascinante lavoro di raccolta dei detriti spaziali. Il suo punto di vista — raffigurare non la gloria dello sviluppo spaziale ma i rischi di incidenti, la disuguaglianza e il terrorismo — ampliò la gamma di argomenti dell'anime di fantascienza. La sua insistenza sull'accuratezza tecnica è citata come modello di produzione che attinge alla conoscenza esperta. Che un'opera di fantascienza senza combattimenti appariscenti abbia ottenuto sostegno in una fascia notturna mostrò anche la maturazione del pubblico degli anni Duemila."
   },
-  "popularity": 11.682,
-  "rating": 7.904,
+  "popularity": 12.785,
+  "rating": 7.895,
   "providers": {
    "AE": {
     "flatrate": [
@@ -11278,7 +11277,7 @@ window.ANIME_WORKS = [
    "de": "Keroro Gunso (2004) von Sunrise kehrte das SF-Klischee der Alien-Invasion in eine häusliche Komödie um einen eingezogenen Untermieter um. Seine ausgedehnte Parodie auf Gundam und andere Sunrise-Roboter-Anime sowie militärisches Material schuf eine Doppelstruktur, die eine Leseschicht für erwachsene Fans in ein Kinderprogramm einbettete. Die Serie ist auch für die tiefe Beteiligung des Originalautors an der Produktion bekannt, die den Stil des Werks durch die Nähe von Manga und Anime befreit haben soll. Die zugänglichen Frosch-Alien-Designs und starkes Merchandising waren industrielle Faktoren, die ihre lange Laufzeit stützten.",
    "it": "Keroro Gunso (2004), della Sunrise, invertì il cliché fantascientifico dell'invasione aliena in una commedia domestica di un ospite che si installa in una casa. La sua vasta parodia di Gundam e di altri anime robotici della Sunrise e di materiale militare creò una struttura duale, inserendo uno strato di lettura per i fan adulti dentro un programma per bambini. È anche nota per il profondo coinvolgimento dell'autore originale nella produzione, che si dice abbia liberato lo stile dell'opera grazie alla vicinanza tra manga e anime. I design amichevoli di alieni a forma di rana e il suo forte merchandising furono fattori industriali che sostennero la sua lunga trasmissione."
   },
-  "popularity": 44.261,
+  "popularity": 45.172,
   "rating": 7.0,
   "providers": {
    "AE": {
@@ -11556,8 +11555,8 @@ window.ANIME_WORKS = [
    "de": "Eureka Seven (2005) von BONES schuf als originaler TV-Roboter-Anime einen einzigartigen Actionstil im „Lifting“ – dem Gleiten auf Wellen am Himmel. Verweise auf die Club- und Rave-Kultur der 1990er Jahre und die subkulturelle Benennung seiner Mechas und Begriffe schrieben die Vorlieben der Schöpfergeneration markant direkt in die Welt ein. Ein 50 Episoden langes Original-Epos im Fernsehen zu verwirklichen, steht als Gegenpol in einer Ära, die sich Adaptionen zuneigte. Seine Geschichte, die die Liebe eines Jungen zu einem Mädchen einer anderen Spezies mit Weltveränderung verknüpft, ist auch ein Verzweigungspunkt für Roboter-Anime nach der Sekai-kei-Weise.",
    "it": "Eureka Seven (2005), della BONES, come anime di robot originale per la TV, creò uno stile d'azione unico nel «lifting» — scivolare su onde nel cielo. I riferimenti alla cultura club e rave degli anni Novanta, e la nomenclatura subculturale dei suoi mecha e termini, inscrissero distintivamente i gusti della generazione dei suoi creatori direttamente nel mondo. Realizzare un'epopea originale di 50 episodi in televisione si pone come un contrappunto in un'era che si inclinava verso gli adattamenti. La sua storia, che lega l'amore di un ragazzo per una ragazza di un'altra specie alla trasformazione del mondo, è anche un punto di ramificazione per l'anime di robot dopo la modalità sekai-kei."
   },
-  "popularity": 35.923,
-  "rating": 7.4,
+  "popularity": 39.361,
+  "rating": 7.43,
   "providers": {
    "AU": {
     "flatrate": [
@@ -11705,8 +11704,8 @@ window.ANIME_WORKS = [
    "de": "The Melancholy of Haruhi Suzumiya (2006) von Kyoto Animation traf eine experimentelle Präsentationswahl: die Episoden in anderer Reihenfolge als der Chronologie der Vorlage auszustrahlen und die Zuschauer so zum Schlussfolgern und Wiedersehen anzuregen. Diese Ausstrahlungsordnung symbolisierte ein verändertes Sehumfeld, das auf Aufzeichnung und Online-Diskussion beruht. Die Dichte von Zeichnung und Inszenierung in Szenen wie dem Auftritt beim Schulfest festigte den Aufstieg eines regionalen Studios zu nationaler Anerkennung. Die massenhafte Nachahmung ihres Charaktertanzes im Netz kündigte eine Ära an, in der fanbetriebene Sekundärverbreitung das Leben eines Werks verlängert.",
    "it": "The Melancholy of Haruhi Suzumiya (2006), della Kyoto Animation, fece una scelta di presentazione sperimentale: trasmettere gli episodi in un ordine diverso da quello cronologico della fonte, spingendo gli spettatori a dedurre e rivedere. Questo dispositivo dell'ordine di trasmissione simboleggiò un ambiente di visione cambiato, basato su registrazione e discussione on-line. La densità di disegno e messa in scena in scene come l'esibizione al festival scolastico consolidò l'ascesa di uno studio regionale al riconoscimento nazionale. L'imitazione di massa on-line della danza dei suoi personaggi annunciò un'era in cui la diffusione secondaria guidata dai fan prolunga la vita di un'opera."
   },
-  "popularity": 16.366,
-  "rating": 7.8,
+  "popularity": 16.37,
+  "rating": 7.822,
   "providers": {
    "AE": {
     "flatrate": [
@@ -12061,8 +12060,8 @@ window.ANIME_WORKS = [
    "de": "Death Note (2006), produziert von Madhouse, ist ein Suspense-Werk, das einen Wettstreit der Köpfe um ein übernatürliches Werkzeug als ethische Frage darstellt. Seine Schreibweise, die Spannung durch Schlussfolgern und psychologischen Austausch statt auffälliger Action aufbaut, zeigte die Breite des Jungenmanga-Anime. Stilistisch brachte seine dramatische Aufblähung alltäglicher Handlungen viele Parodien hervor und machte den inszenatorischen Exzess selbst zum Gegenstand von Kritik und Zuneigung. Seine Bekanntheit beim allgemeinen ausländischen Publikum gilt als ein Beweis dafür, dass dunkler, stark narrativer japanischer Anime auf Weltmärkten Erfolg haben kann.",
    "it": "Death Note (2006), prodotto dalla Madhouse, è un'opera di suspense che raffigura una battaglia di ingegni intorno a uno strumento soprannaturale come una questione etica. La sua scrittura, che costruisce la tensione attraverso il ragionamento e lo scambio psicologico invece dell'azione appariscente, mostrò l'ampiezza dell'anime tratto da manga per ragazzi. Stilisticamente, la sua drammatizzazione esagerata delle azioni quotidiane generò molte parodie, rendendo lo stesso eccesso registico un oggetto di critica e affetto. Il suo riconoscimento presso il pubblico generale straniero è considerato una prova che l'anime giapponese oscuro e fortemente narrativo può avere successo sui mercati mondiali."
   },
-  "popularity": 42.914,
-  "rating": 8.615,
+  "popularity": 38.115,
+  "rating": 8.613,
   "providers": {
    "AD": {
     "flatrate": [
@@ -12904,7 +12903,7 @@ window.ANIME_WORKS = [
    "de": "Code Geass: Lelouch of the Rebellion (2006) von Sunrise verfolgte gründlich ein Design, das die Hitze des wöchentlichen Sehens durch starke Cliffhanger in jeder Episode aufrechterhält, in einem originalen Roboter-Politikdrama. Sein Setting eines besetzten Japan löste Diskussionen aus, als Verarbeitung der Erinnerungen an Krieg und Kolonialherrschaft durch die Generation seiner Schöpfer. Seine Tie-up-Methode, Produkte eines realen Unternehmens in der Geschichte zu platzieren, zog industrielle Aufmerksamkeit als ein Einnahmemodell für Late-Night-Anime auf sich. Seinen Protagonisten als schurkischen Revolutionär aufzubauen, beeinflusste Heldenfiguren in späteren Original-Anime.",
    "it": "Code Geass: Lelouch of the Rebellion (2006), della Sunrise, perseguì a fondo un disegno volto a sostenere il calore della visione settimanale attraverso forti cliffhanger in ogni episodio, in un dramma politico robotico originale. La sua ambientazione di un Giappone occupato suscitò dibattito come rielaborazione, da parte della generazione dei suoi creatori, dei ricordi della guerra e del dominio coloniale. Il suo metodo di tie-up, che colloca i prodotti di un'azienda reale nella storia, attirò attenzione industriale come un modello di ricavo per l'anime notturno. Costruire il suo protagonista come un rivoluzionario di tipo cattivo influenzò le figure di eroe negli anime originali successivi."
   },
-  "popularity": 39.623,
+  "popularity": 36.601,
   "rating": 8.354,
   "providers": {
    "AD": {
@@ -13466,8 +13465,8 @@ window.ANIME_WORKS = [
    "de": "Gurren Lagann (2007) von GAINAX nahm die Geschichte des Super-Roboter-Anime selbst in seine Erzählstruktur auf und thematisierte das Vergnügen der spiralförmigen Eskalation des Maßstabs. Seine Komposition, die den Einsatz von einer kleinen Dorfgeschichte zu einer kosmischen Endschlacht steigert, lässt sich als kritische Hommage an die Abstammungslinie des Roboter-Anime lesen. In Animationshinsicht beschleunigte seine Art, Schaustücke zu bauen, in denen die Persönlichkeiten einzelner Schlüsselanimatoren hervortreten, die Sakuga-Bewertungskultur des Internetzeitalters. Die Serie gilt als Wendepunkt, der den heißblütigen Stil in den 2000er Jahren neu entfachte.",
    "it": "Gurren Lagann (2007), della GAINAX, incorporò la stessa storia dell'anime di super robot nella sua struttura narrativa, tematizzando il piacere dell'escalation a spirale della scala. La sua composizione, che alza la posta dalla storia di un piccolo villaggio a una battaglia finale cosmica, può essere letta come un omaggio critico alla linea dell'anime di robot. In termini di animazione, il suo modo di costruire scene di spicco in cui le personalità dei singoli animatori chiave emergono accelerò la cultura di valutazione del sakuga nell'era di internet. È posizionata come la svolta che riaccese lo stile ardente negli anni Duemila."
   },
-  "popularity": 28.738,
-  "rating": 8.187,
+  "popularity": 28.453,
+  "rating": 8.186,
   "providers": {
    "AE": {
     "flatrate": [
@@ -13940,7 +13939,7 @@ window.ANIME_WORKS = [
    "de": "Lucky Star (2007) von Kyoto Animation stellte die Otaku-Konversation selbst ins Zentrum der Alltags­komödie und etablierte einen Meta-Stil, der auf geteilten Vorlieben zwischen Machern und Zuschauern beruht. Seine „atmosphärische“ Form, die narrative Höhen und Tiefen ausschließt, symbolisiert die Blüte des Slice-of-Life-Anime in den späten 2000er Jahren. Fanbesuche am Schrein, der als Vorbild diente, wurden zu einem repräsentativen Fall, der Begriff und Praxis der „Pilgerfahrt“ (seichi junrei) verallgemeinerte und in Anime-Tourismus-Studien wiederholt angeführt wird. Die nachahmende Verbreitung ihres Eröffnungstanzes ist ein frühes Symbol der Fankultur im Zeitalter der Video-Sharing-Seiten.",
    "it": "Lucky Star (2007), della Kyoto Animation, pose la stessa conversazione otaku al centro della commedia quotidiana, stabilendo uno stile meta basato su gusti condivisi tra creatori e spettatori. La sua forma «atmosferica», che esclude gli alti e bassi narrativi, simboleggia la fioritura dell'anime slice-of-life alla fine degli anni Duemila. Le visite dei fan al santuario che servì da modello divennero un caso rappresentativo che generalizzò il termine e la pratica del «pellegrinaggio» (seichi junrei), citato ripetutamente negli studi sul turismo anime. La diffusione imitativa della sua danza di apertura è un simbolo precoce della cultura dei fan nell'era dei siti di condivisione video."
   },
-  "popularity": 18.345,
+  "popularity": 18.673,
   "rating": 7.5,
   "providers": {
    "AE": {
@@ -14180,8 +14179,8 @@ window.ANIME_WORKS = [
    "de": "Clannad (2007) von Kyoto Animation ist ein repräsentativer Fall dafür, die Mehrroutenstruktur einer romantischen Visual Novel in ein kontinuierliches TV-Drama zu übersetzen. Der Ruf des Quellspiels als „Tränenspiel“ stellte die Familie auch im Anime ins Zentrum und gab ihm eine Position, die sich vom bloßen Schulroman unterscheidet. Die Darstellung von Familienzeit in der Fortsetzung After Story wird dafür gelobt, die Kraft der Serienkomposition zu zeigen, Emotion über lange Zeit anzuhäufen. Die Serie wird als Beweis angeführt, dass Spieleadaptionen ihre eigene bewegende Erfahrung gestalten können, über das bloße Visualisieren der Quelle hinaus.",
    "it": "Clannad (2007), della Kyoto Animation, è un caso rappresentativo di traduzione della struttura a più rotte di una visual novel romantica in un dramma televisivo continuo. La reputazione del gioco originale come «gioco da piangere» pose la famiglia al centro anche dell'anime, dandogli una posizione distinta da quella di un semplice romance scolastico. La rappresentazione del tempo familiare nel suo seguito After Story è lodata per mostrare il potere della composizione seriale di accumulare emozione nel lungo termine. È citata come prova che gli adattamenti di giochi possono progettare una propria esperienza commovente oltre la semplice visualizzazione della fonte."
   },
-  "popularity": 31.952,
-  "rating": 8.3,
+  "popularity": 27.849,
+  "rating": 8.278,
   "providers": {
    "AT": {
     "flatrate": [
@@ -14326,7 +14325,7 @@ window.ANIME_WORKS = [
    "de": "Macross Frontier (2008), produziert von Satelight, erneuerte die Trilogie aus Gesang, Liebe und variablen Jägern zum 25. Jubiläum des Franchise mit zeitgenössischer Bildtechnik. Seine Verschmelzung von 3DCG-Kampfszenen mit handgezeichneten Figuren und seine Konzertinszenierung zeigten das Niveau, das die Bilder des TV-Anime der späten 2000er Jahre erreicht hatten. Die Zwei-Diven-Konfiguration gestaltete Macross' Thema – Gesang bewegt die Geschichte – auch als Struktur der Charakterpopularität neu. Dass eine Debütsängerin und die Lieder der Serie reale Musikcharts erreichten, macht sie zu einem bekannten Erfolg des Musik-Media-Mix.",
    "it": "Macross Frontier (2008), prodotto dalla Satelight, rinnovò la trilogia di canzone, amore e caccia variabili al 25.º anniversario del franchise utilizzando la tecnologia visiva contemporanea. La sua fusione di scene di battaglia in 3DCG con personaggi disegnati a mano, e la sua messa in scena dei concerti, mostrarono il livello raggiunto dai visivi dell'anime televisivo alla fine degli anni Duemila. La configurazione a due dive ridisegnò il tema di Macross — la canzone muove la storia — anche come struttura di popolarità dei personaggi. Che una cantante esordiente e le canzoni dell'opera abbiano raggiunto le classifiche musicali reali ne fa un successo noto del media mix musicale."
   },
-  "popularity": 21.08,
+  "popularity": 17.686,
   "rating": 7.988,
   "providers": {
    "AU": {
@@ -14445,8 +14444,8 @@ window.ANIME_WORKS = [
    "de": "Toradora (2008) von J.C.STAFF gewann als schulische Liebeskomödie nach einer Light Novel großes Lob für seine Schreibweise, die die Feinheiten der Gefühle seiner Figuren sorgfältig anhäuft. Seine Neuzeichnung des sogenannten Tsundere-Typs – als Geschichte von Umständen und Wachstum hinter der Aggression – lässt sich als Erneuerung eines Charakterarchetyps lesen. Die Vollständigkeit seiner 25-Episoden-Struktur, die eine einzige Liebesbeziehung abschließt, wurde zu einem Maßstab für spätere Liebeskomödien. Seine fortgesetzte Gewinnung neuer Fans, auch im Ausland, durch Streaming nach der Ausstrahlung zeigt eine Ära, in der Late-Night-Anime ihre Sendezeit überleben.",
    "it": "Toradora (2008), della J.C.STAFF, ottenne grandi elogi come commedia romantica scolastica da light novel per la sua scrittura che accumula con cura le sottigliezze dei sentimenti dei suoi personaggi. Il suo ridisegno del cosiddetto tipo tsundere — come una storia di circostanze e crescita dietro l'aggressività — può essere letto come un rinnovamento di un archetipo di personaggio. La completezza della sua struttura di 25 episodi che conclude un'unica relazione romantica divenne un riferimento per le commedie romantiche successive. La sua continua acquisizione di nuovi fan, anche all'estero, tramite lo streaming dopo la trasmissione mostra un'era in cui gli anime notturni sopravvivono alla loro messa in onda."
   },
-  "popularity": 19.322,
-  "rating": 8.18,
+  "popularity": 21.083,
+  "rating": 8.181,
   "providers": {
    "AR": {
     "flatrate": [
@@ -14640,8 +14639,8 @@ window.ANIME_WORKS = [
    "de": "K-ON (2009) von Kyoto Animation markierte den Gipfel des „atmosphärischen“ Anime mit seiner entspannten Alltagsdarstellung, die die Teezeit im Clubraum über das Üben stellt. Sein Einfluss auf reale Verkäufe der in der Serie vorkommenden Instrumente und das gestiegene Interesse an Mädchenbandaktivitäten wurden in den Medien berichtet und zogen gesellschaftliche Aufmerksamkeit als Fall dafür auf sich, wie Anime das Konsumverhalten beeinflusst. Besuche der Schule, die als Vorbild für seinen Schauplatz diente, bestätigten die Verfestigung der Pilgerkultur. Dass die Lieder der Band aus der Geschichte reale Musikcharts belebten, ist auch als kommerzieller Höhepunkt für Charaktersongs verzeichnet.",
    "it": "K-ON (2009), della Kyoto Animation, segnò l'apice dell'anime «atmosferico» con la sua rilassata rappresentazione quotidiana incentrata sull'ora del tè nella sala del club invece che sulle prove. La sua influenza sulle vendite reali degli strumenti che compaiono nell'opera, e il maggiore interesse per l'attività delle band femminili, furono riportati dai media, attirando attenzione sociale come caso di come l'anime influenzi il comportamento di consumo. Le visite alla scuola che modellò la sua ambientazione confermarono il radicamento della cultura del pellegrinaggio. Che le canzoni della band della storia abbiano animato le classifiche musicali reali è anche registrato come un punto culminante commerciale per le canzoni dei personaggi."
   },
-  "popularity": 30.311,
-  "rating": 8.0,
+  "popularity": 28.835,
+  "rating": 8.014,
   "providers": {
    "AT": {
     "flatrate": [
@@ -14806,8 +14805,8 @@ window.ANIME_WORKS = [
    "de": "Bakemonogatari (2009), produziert von SHAFT, visualisierte Nisio Isins dialogzentrierte Light Novel durch Bildschirmtext, extreme Winkel und einen Rhythmus aus Standbildern und Schnitten und etablierte entscheidend den „SHAFT-Stil“. Die Serie zeigte, dass Ausdruck mit zurückhaltender Zeichenzahl als stilistische Schönheit statt als Schwäche bestehen kann, und erneuerte die Ästhetik der Limited Animation für die Gegenwart. Jeder Heldin ihren eigenen Titelsong und eigene Bilder zu geben, war auch als Produktdesign pro Charaktereinheit wegweisend. Das Konversationsdrama selbst ins Zentrum der Unterhaltung zu stellen, beeinflusste, wie spätere Light-Novel-Adaptionen gemacht werden.",
    "it": "Bakemonogatari (2009), prodotta dalla SHAFT, visualizzò la light novel incentrata sui dialoghi di Nisio Isin attraverso testo a schermo, angolazioni estreme e un ritmo di fermi immagine e tagli, stabilendo decisivamente lo «stile SHAFT». Mostrò che l'espressione con un numero contenuto di disegni poteva reggersi come bellezza stilistica invece che come debolezza, rinnovando l'estetica dell'animazione limitata per il presente. Fornire a ciascuna eroina la propria sigla e i propri visivi fu anche pionieristico come design di prodotto per unità di personaggio. Porre lo stesso dramma conversazionale al centro dell'intrattenimento influenzò il modo in cui vengono realizzati gli adattamenti successivi di light novel."
   },
-  "popularity": 67.394,
-  "rating": 8.072,
+  "popularity": 61.294,
+  "rating": 8.1,
   "providers": {
    "AE": {
     "flatrate": [
@@ -15109,8 +15108,8 @@ window.ANIME_WORKS = [
    "de": "Dieses Werk von 2010 lässt sich als Wendepunkt lesen, der die Tradition der Limited Animation – eine Geschichte mit wenigen Zeichnungen zu bewegen – bewusst in einen übertriebenen Inszenierungsstil verwandelte. Die kühne Wiederholung von Gesichtsausdrücken und Bildkompositionen machte den Dialog selbst zum visuellen Rhythmus und etablierte die Budgetbeschränkungen des Fernsehanime nicht als Schwäche, sondern als Stil. Seine Struktur aus Wiederholung und Variation im geschlossenen Raum eines Kyoter Tatami-Zimmers verband die Parallelwelt-Struktur der Science-Fiction mit dem Bedauern eines Studentenlebens und machte die Schleifenform selbst zum Thema – ein Bezugspunkt für spätere Zeit­schleifen-Werke.",
    "it": "Quest'opera del 2010 può essere letta come un punto di svolta che ha deliberatamente trasformato la tradizione dell'animazione limitata — far avanzare una storia con pochi disegni — in uno stile registico esagerato. La sua audace ripetizione di espressioni e composizioni ha trasformato il dialogo stesso in ritmo visivo, facendo dei vincoli di budget dell'anime televisivo uno stile anziché una debolezza. La sua struttura di ripetizione e variazione all'interno dello spazio chiuso di una stanza di tatami a Kyoto ha legato la struttura dei mondi paralleli della fantascienza ai rimpianti della vita studentesca e ha reso la forma circolare il suo stesso tema, diventando un punto di riferimento per le successive opere sui loop temporali."
   },
-  "popularity": 8.846,
-  "rating": 8.3,
+  "popularity": 10.666,
+  "rating": 8.273,
   "providers": {
    "GB": {
     "flatrate": [
@@ -15195,8 +15194,8 @@ window.ANIME_WORKS = [
    "de": "Dieses Werk von 2011 funktioniert als Selbstkritik der Genre­geschichte, indem es die Konventionen des Magical-Girl-Genres eine nach der anderen umkehrt. Der Abstand zwischen den niedlichen Charakterdesigns und dem grausamen Vertragssystem schockierte die Zuschauer und stellte zugleich die Erzählungen von Hingabe und Selbstaufopferung infrage, die Magical-Girl-Geschichten seit den 1990er Jahren trugen. Sein collageartiges Artdesign für fremde Räume erweiterte das visuelle Vokabular des Fernsehanime, und seine große Resonanz gilt als ein Beispiel dafür, wie Late-Night-Anime zu einem gesellschaftlichen Phänomen wurde.",
    "it": "Quest'opera del 2011 funziona come un'autocritica della storia del genere, rovesciando una a una le convenzioni delle ragazze magiche. Il divario tra i suoi graziosi design dei personaggi e il suo crudele sistema di contratti ha scioccato gli spettatori e, allo stesso tempo, ha messo in discussione le narrazioni di devozione e sacrificio di sé che le storie di ragazze magiche portavano con sé dagli anni Novanta. Il suo design artistico a collage per gli spazi ultraterreni ha ampliato il vocabolario visivo dell'anime televisivo, e la sua enorme risonanza è ricordata come un esempio di come l'anime notturno sia diventato un fenomeno sociale."
   },
-  "popularity": 11.244,
-  "rating": 8.1,
+  "popularity": 15.198,
+  "rating": 8.072,
   "providers": {
    "AR": {
     "flatrate": [
@@ -15472,8 +15471,8 @@ window.ANIME_WORKS = [
    "de": "Dieses Werk von 2011 ist wichtig dafür, wie es die verzweigte Struktur seiner Spielvorlage in der Anime-Adaption zu einer Wiederholung entlang einer einzigen Zeitlinie umbaute. Seine Prämisse, die Vergangenheit durch Handy-Nachrichten zu verändern, machte die alltägliche Verbreitung mobiler Medien zum Motor der Science-Fiction und spiegelte eine Zeit, in der Kommunikationsgeräte zu Erzählgeräten wurden. Die solide Animation von White Fox und die aufrechterhaltene Spannung zeigten, dass komplexes Erzählen mit Vorausdeutungen und Auflösungen auch in einer Fernsehserie funktionieren konnte, und beeinflussten spätere Zeitschleifen- und Suspense-Anime.",
    "it": "Quest'opera del 2011 è importante per come ha ricostruito la struttura ramificata del suo gioco originale in una ripetizione lungo un'unica linea temporale nel suo adattamento anime. La sua premessa — cambiare il passato tramite messaggi di cellulare — ha trasformato la diffusione quotidiana dei media mobili nel motore della fantascienza, riflettendo un'epoca in cui i dispositivi di comunicazione diventavano dispositivi narrativi. La solida animazione di White Fox e la sua tensione costante hanno dimostrato che una narrazione intricata di anticipazioni e risoluzioni poteva funzionare in una serie televisiva, influenzando le successive storie di loop e gli anime di suspense."
   },
-  "popularity": 24.707,
-  "rating": 8.466,
+  "popularity": 21.731,
+  "rating": 8.469,
   "providers": {
    "AR": {
     "flatrate": [
@@ -15737,8 +15736,8 @@ window.ANIME_WORKS = [
    "de": "Dieser originale Fernsehanime von 2011 machte Nostalgie zum Erzählantrieb, indem er den Tod einer Kindheitsfreundin als etwas darstellte, um das herum die heutige Gruppe ihre Beziehungen reparieren muss. Seine sorgfältig gezeichneten Hintergründe der realen Stadt Chichibu verbanden sich mit der Ausbreitung des Anime-Pilgertourismus und machten ihn zu einer Fallstudie für das Verhältnis von Regionen und Anime. Die auf emotionale Nuancen achtende Animation von A-1 Pictures und die wiederholte Rückkehr zum geheimen Kinderversteck verorten ihn in einer Linie von Jugenddramen der 2010er Jahre, die Verlust als etwas darstellen, mit dem man lebt, statt ihn zu überwinden.",
    "it": "Questo anime televisivo originale del 2011 ha trasformato la nostalgia in forza narrativa, raffigurando la morte di un'amica d'infanzia come qualcosa attorno a cui il gruppo di oggi deve riparare le proprie relazioni. I suoi fondali accuratamente disegnati della città reale di Chichibu si sono collegati alla diffusione del pellegrinaggio nei luoghi degli anime, rendendolo un caso di studio del rapporto tra regioni e anime. L'animazione di A-1 Pictures, attenta alle sfumature emotive, e il suo ritorno ripetuto alla base segreta dell'infanzia lo collocano in una linea di drammi giovanili degli anni 2010 che ritraggono la perdita come qualcosa con cui convivere, piuttosto che da superare."
   },
-  "popularity": 10.548,
-  "rating": 8.171,
+  "popularity": 13.798,
+  "rating": 8.155,
   "providers": {
    "AE": {
     "flatrate": [
@@ -16129,7 +16128,7 @@ window.ANIME_WORKS = [
    "de": "Dieses Werk von 2011 ist ein Wendepunkt, an dem ufotables vollständige Verschmelzung von digitalem Compositing und 3DCG den Maßstab für die visuelle Dichte im Fernsehanime anhob. Sein Prequel-Format verlieh einer Geschichte mit bekanntem Ende die Unausweichlichkeit der Tragödie und präsentierte die Politik und den Verrat hinter der Heldenlegende als Fantasy für erwachsene Zuschauer. Sein gewichtiger, autorenzentrierter Ansatz – Gen Urobuchi wird auch in den Produktionsdaten genannt – verstärkte die Tendenz, Light-Novel- und Spieladaptionen unter dem Gesichtspunkt der Autorschaft zu diskutieren, und half, die Marke ufotable zu etablieren, die spätere Werke erbten.",
    "it": "Quest'opera del 2011 è un punto di svolta in cui la piena fusione di compositing digitale e 3DCG da parte di ufotable ha innalzato lo standard di densità visiva dell'anime televisivo. Il suo formato di prequel ha dato a una storia dal finale noto l'inevitabilità della tragedia, presentando la politica e il tradimento dietro la leggenda eroica come fantasy per un pubblico adulto. Il suo approccio pesante e centrato sullo sceneggiatore, con Gen Urobuchi accreditato nei dati di produzione, ha rafforzato la tendenza a discutere gli adattamenti di light novel e videogiochi in termini di autorialità e ha contribuito a stabilire il marchio ufotable che le opere successive avrebbero ereditato."
   },
-  "popularity": 20.638,
+  "popularity": 19.22,
   "rating": 8.0,
   "providers": {
    "AR": {
@@ -16460,8 +16459,8 @@ window.ANIME_WORKS = [
    "de": "Diese 2012 ausgestrahlte Serie von Production I.G gilt als Science-Fiction, die Überwachungsgesellschaft und Verbrechensvorhersage im Format eines Polizeidramas behandelt. Ihre Prämisse quantifizierter psychischer Zustände wurde als Vorwegnahme der Ängste vor Big Data und sozialem Scoring diskutiert, die sich im folgenden Jahrzehnt ausbreiteten. Die Ausstrahlung im noitaminA-Sendeplatz (dem Late-Night-Anime-Block von Fuji TV) zeigte, dass Late-Night-Anime zu einem Zuhause für gesellschaftlich engagierte Dramen für junge Erwachsene geworden war, und ihre Fortsetzungen und Filme bewiesen eine ungewöhnliche Beständigkeit als Franchise.",
    "it": "Trasmessa nel 2012, questa serie di Production I.G si colloca come fantascienza che affronta la società della sorveglianza e la previsione dei crimini nel formato del dramma poliziesco. La sua premessa di stati mentali quantificati è stata discussa come un'anticipazione delle ansie su big data e punteggio sociale diffuse nel decennio successivo. Trasmessa nella fascia noitaminA (il blocco notturno di anime di Fuji TV), ha mostrato che l'anime notturno era diventato uno spazio per drammi sociali rivolti a giovani adulti, e i suoi sequel e film ne hanno dimostrato un'insolita longevità come franchise."
   },
-  "popularity": 25.728,
-  "rating": 7.754,
+  "popularity": 20.703,
+  "rating": 7.8,
   "providers": {
    "AD": {
     "flatrate": [
@@ -17394,7 +17393,7 @@ window.ANIME_WORKS = [
    "de": "Diese 2013 begonnene Serie machte die 3D-Manöver-Action von WIT STUDIO durch dreidimensionale Kameraführung und Zeichnung weltweit bekannt. Ihre ummauerte Stadt und der Schrecken der Titanen wurden oft vor dem Hintergrund einer Stimmung von Katastrophe und Angst gelesen, als Spiegel zeitgenössischen Empfindens. Ihre internationale Popularität, die sich mit dem Streaming im Ausland ausbreitete, wurde zu einem symbolischen Fall für den Übergang des japanischen Anime zu einer Distribution, die von Anfang an einen globalen Markt voraussetzte.",
    "it": "Iniziata nel 2013, questa serie ha fatto conoscere in tutto il mondo l'azione delle manovre tridimensionali di WIT STUDIO attraverso un lavoro di camera e un disegno tridimensionali. La sua città circondata da mura e il terrore dei Giganti sono stati spesso letti in relazione a un clima di disastro e ansia, come uno specchio del sentire contemporaneo. La sua popolarità internazionale, diffusasi insieme alla distribuzione all'estero, è diventata un caso simbolico del passaggio dell'anime giapponese a una distribuzione che presupponeva fin dall'inizio un mercato globale."
   },
-  "popularity": 42.387,
+  "popularity": 38.953,
   "rating": 8.7,
   "providers": {
    "AD": {
@@ -18224,7 +18223,7 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2013 machte School Idols zu einem Media-Mix-Experiment, das die Popularität der Gruppe in der Geschichte mit den realen Aktivitäten ihrer Synchronsprecherinnen-Einheit verknüpfte. Die Bühnenauftritte von SUNRISE mit Live-Gefühl beschleunigten die Etablierung von Gesang und Tanz als zentrale Spektakel im Anime. Ihr Erzählmotiv einer von Schließung bedrohten Schule brachte das reale gesellschaftliche Problem sinkender Geburtenraten in einen Unterhaltungsrahmen und gab der Serie einen eigenen Platz in der Linie der Idol-Anime.",
    "it": "Questa serie del 2013 ha trasformato le idol scolastiche in un esperimento di media mix, collegando la popolarità del gruppo nella storia alle attività reali della sua unità di doppiatrici. Le esibizioni dal vivo di SUNRISE, dal sapore di concerto, hanno accelerato il consolidamento di canto e danza come spettacoli centrali dell'anime. Il suo motivo narrativo di una scuola a rischio chiusura ha portato il problema sociale reale del calo delle nascite dentro un quadro di intrattenimento, dandole un posto distintivo nella linea degli anime di idol."
   },
-  "popularity": 20.367,
+  "popularity": 15.123,
   "rating": 7.3,
   "providers": {
    "AR": {
@@ -18470,8 +18469,8 @@ window.ANIME_WORKS = [
    "de": "Als die Fernsehserie, die 2013 die Gründung von TRIGGER symbolisierte, verwandelte dieses Werk die Bewegung der Animation selbst in Vergnügen – durch Zeichnung, die Schwung vor alles stellt, und übertriebene Inszenierung. Seine Geschichte einer Rebellion gegen die Schulhierarchie, erzählt durch Kostümverwandlungen und Duelle, lädt zu Lesarten ein, die es mit früheren Werken über revolutionäre Mädchen verbinden. In einer Übergangszeit zur digitalen Zeichnung etablierte sein Beharren auf der Hitze handgezeichneter Animation TRIGGERs Autorenidentität in der Sakuga-Fankultur.",
    "it": "Come la serie televisiva che ha simboleggiato la fondazione di TRIGGER nel 2013, quest'opera ha trasformato il movimento stesso dell'animazione in piacere, attraverso un disegno che privilegia lo slancio e una regia esagerata. La sua storia di ribellione contro la gerarchia scolastica, raccontata attraverso trasformazioni di costume e duelli, invita a letture che la collegano a opere precedenti sulle ragazze rivoluzionarie. In un momento di transizione al disegno digitale, la sua insistenza sul calore dell'animazione disegnata a mano ha stabilito l'identità autoriale di TRIGGER nella cultura dei fan dell'animazione."
   },
-  "popularity": 20.108,
-  "rating": 8.1,
+  "popularity": 22.97,
+  "rating": 8.147,
   "providers": {
    "AE": {
     "flatrate": [
@@ -19038,8 +19037,8 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2014 nahm die Anime-Produktion selbst zum Thema und stellte die Arbeitsteilung von Produktionsassistenten, Animatoren und Tonpersonal als Ensemble-Drama der Branchen-Selbstreflexion dar. P.A.WORKS' sorgfältiges Alltagsspiel stützte eine Darstellung des von Fristen getriebenen Kompromissalltags, die den Arbeitsplatz nicht übermäßig beschönigte. Indem sie die Arbeit der Schöpfer sichtbar machte, vertiefte sie das Interesse der Fans am Produktionsprozess und förderte eine Sehkultur, die Werke nach den Namen der Mitarbeiter auswählt – ein großer Teil ihrer Bedeutung.",
    "it": "Questa serie del 2014 ha preso come soggetto la produzione stessa degli anime, ritraendo la divisione del lavoro di assistenti di produzione, animatori e personale del suono come un dramma corale di autoriflessione del settore. La recitazione quotidiana accurata di P.A.WORKS ha sostenuto una rappresentazione dei compromessi imposti dalle scadenze che ha evitato di abbellire troppo il luogo di lavoro. Rendendo visibile il lavoro dei creatori, ha approfondito l'interesse dei fan per il processo produttivo e ha incoraggiato una cultura di visione che sceglie le opere in base ai nomi dello staff, il che è gran parte della sua importanza."
   },
-  "popularity": 28.905,
-  "rating": 7.823,
+  "popularity": 26.316,
+  "rating": 7.838,
   "providers": {
    "AT": {
     "flatrate": [
@@ -19077,11 +19076,6 @@ window.ANIME_WORKS = [
     "flatrate": [
      "Watcha",
      "TVING"
-    ]
-   },
-   "LI": {
-    "flatrate": [
-     "Amazon Prime Video"
     ]
    }
   }
@@ -19141,8 +19135,8 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2015 liest sich als Parodie, die die Grammatik der wachstumsbasierten Kampfgeschichte umkehrt – mit einem unbesiegbaren Helden, der Kämpfe mit einem Schlag beendet. Der Kontrast zwischen Madhouses flüssiger Action-Animation und den ernüchterten Alltagsszenen wirkte als Selbstkritik eines Genres, das der Machtinflation müde war. Ihr Ursprung als Webmanga zeigte die Ausweitung des Weges, auf dem Werke außerhalb kommerzieller Magazine zu großen Anime-Adaptionen gelangen konnten, und symbolisierte die Diversifizierung des Ausgangsmaterials in den 2010er Jahren.",
    "it": "Questa serie del 2015 si legge come una parodia che rovescia la grammatica della storia di battaglie basata sulla crescita, con un eroe invincibile che chiude i combattimenti con un solo pugno. Il contrasto tra la fluida animazione d'azione di Madhouse e le sue scene quotidiane sgonfiate ha funzionato come autocritica di un genere stanco dell'inflazione di potenza. La sua origine come manga web ha mostrato l'ampliamento del percorso con cui opere esterne alle riviste commerciali potevano arrivare a grandi adattamenti anime, simboleggiando la diversificazione delle fonti negli anni 2010."
   },
-  "popularity": 32.972,
-  "rating": 8.354,
+  "popularity": 31.345,
+  "rating": 8.352,
   "providers": {
    "AD": {
     "flatrate": [
@@ -19953,8 +19947,8 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2016 nutzte ihre Schleife der Rückkehr durch den Tod, um psychische Abnutzung und Abhängigkeit von anderen darzustellen und die spielartige Idee eines Neustarts in eine Anhäufung von Emotion zu verwandeln. Die Regie von White Fox gab den Unterschieden in wiederholten Szenen Bedeutung und schuf eine Dichte, die erneutes Sehen belohnt. Innerhalb des Isekai-Booms machte ihr Beharren auf der Machtlosigkeit des Protagonisten sie zu einer Selbstkritik des Genres und zu einem repräsentativen Erfolg der Web-Novel-Adaptionen.",
    "it": "Questa serie del 2016 ha usato il suo loop di ritorno dalla morte per ritrarre il logoramento psicologico e la dipendenza dagli altri, convertendo l'idea ludica del reset in un accumulo di emozioni. La regia di White Fox ha dato senso alle differenze all'interno delle scene ripetute, creando una densità che premia la visione ripetuta. Nel boom dell'isekai, la sua insistenza sull'impotenza del protagonista l'ha resa un'autocritica del genere e un successo rappresentativo degli adattamenti di web novel."
   },
-  "popularity": 83.081,
-  "rating": 8.109,
+  "popularity": 70.589,
+  "rating": 8.111,
   "providers": {
    "AE": {
     "flatrate": [
@@ -20485,8 +20479,8 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2017 baute ihr visuelles Design auf der Kluft zwischen schöner Naturkunst und einem grausamen Abenteuer auf und überraschte die Zuschauer hinter ihren niedlichen Charakterdesigns. Die Hintergrundkunst und das Kreaturendesign von Kinema Citrus rückten den vertikal absteigenden Abyss selbst in die Rolle des Protagonisten. Ihre Bereitschaft, gnadenlose Gefahr um Kinder als Hauptfiguren darzustellen, warf Fragen nach Altersgrenzen auf und wurde zu einem Beispiel für die Ausdrucksbreite des Late-Night-Anime.",
    "it": "Questa serie del 2017 ha costruito il suo design visivo sul divario tra una bella arte della natura e un'avventura crudele, cogliendo gli spettatori alla sprovvista dietro i suoi graziosi design dei personaggi. L'arte degli sfondi e il design delle creature di Kinema Citrus hanno spinto lo stesso Abisso, che scende verticalmente, nel ruolo di protagonista. La sua volontà di raffigurare un pericolo spietato attorno a protagonisti bambini ha sollevato questioni sui confini di età del pubblico ed è diventata un esempio dell'ampiezza espressiva dell'anime notturno."
   },
-  "popularity": 27.644,
-  "rating": 8.346,
+  "popularity": 27.328,
+  "rating": 8.342,
   "providers": {
    "AR": {
     "flatrate": [
@@ -20859,8 +20853,8 @@ window.ANIME_WORKS = [
    "de": "Diese 2018 erschienene Serie von Kyoto Animation verband akribische Zeichnung und Lichtgestaltung mit einer Geschichte über eine Protagonistin, die ihre Gefühle nicht in Worte fassen kann, vermittelt durch Briefe. In einer an den Wiederaufbau der Nachkriegszeit erinnernden Kulisse stützen Kriegsverlust und der Beruf des Briefeschreibens im Auftrag ein Thema der Wiederherstellung von Kommunikation. Ihre weltweite Rezeption über Streaming zeigte, wie Kyoto Animations visuelles Handwerk zu einem internationalen Bewertungsmaßstab wurde – ein Ruf, den ihre Kinofortsetzung bewahrte.",
    "it": "Uscita nel 2018, questa serie di Kyoto Animation ha unito un disegno meticoloso e un'attenta espressione della luce a una storia su una protagonista incapace di mettere i sentimenti in parole, mediata dalle lettere. In un'ambientazione che ricorda la ripresa del dopoguerra, la perdita bellica e il lavoro di scrittura di lettere su commissione sostengono un tema di recupero della comunicazione. La sua ricezione mondiale tramite streaming ha mostrato come l'artigianato visivo di Kyoto Animation stesse diventando uno standard internazionale di valutazione, reputazione che la sua continuazione cinematografica ha mantenuto."
   },
-  "popularity": 20.299,
-  "rating": 8.508,
+  "popularity": 23.079,
+  "rating": 8.507,
   "providers": {
    "AD": {
     "flatrate": [
@@ -21592,7 +21586,7 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2019 erregte breite Aufmerksamkeit für ufotables Verschmelzung von digitaler Technik und handgezeichneter Animation in ihrem fließenden Schwertkampf, der als Höhepunkt der Fernseh-Action galt. Ihre Visualisierung der Wasser- und Feuer-Atemeffekte durch Muster, die an Ukiyo-e erinnern, lässt sich als Einbringung traditionellen japanischen Kunstdesigns in das moderne Anime-Bild lesen. Dass ihre Familiengeschichte aus der Taisho-Zeit eine breite Altersspanne erreichte, zeigte einen Weg, auf dem Late-Night-Anime zu einem nationalen Hit wachsen konnte.",
    "it": "Questa serie del 2019 ha attirato ampia attenzione per la fusione di ufotable tra tecnologia digitale e animazione disegnata a mano nella sua fluida scherma, considerata un punto culminante dell'azione televisiva. La sua visualizzazione degli effetti del respiro dell'acqua e del fuoco attraverso motivi che ricordano l'ukiyo-e può essere letta come un'incorporazione del design dell'arte tradizionale giapponese nel quadro dell'anime moderno. Il modo in cui la sua storia familiare dell'era Taisho ha raggiunto un'ampia fascia d'età ha mostrato un percorso con cui l'anime notturno poteva crescere fino a diventare un successo nazionale."
   },
-  "popularity": 20.092,
+  "popularity": 18.228,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -22600,7 +22594,7 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2019 kehrte die Bekenntnis-Grammatik der romantischen Komödie um, indem sie Liebe als Kampf der Köpfe darstellte. Die Regie von A-1 Pictures nutzte Erzählung und inneren Monolog ausgiebig, um den psychologischen Krieg als temporeiche Komödie funktionieren zu lassen. Ihre Prämisse, dass verliert, wer sich zuerst bekennt, lässt sich auch als Spiegel eines modernen Zögerns gegenüber emotionaler Ehrlichkeit lesen und verortet die Serie als Aktualisierung der Standardstruktur der Schul-Romantikkomödie.",
    "it": "Questa serie del 2019 ha rovesciato la grammatica della confessione della commedia romantica raffigurando l'amore come una battaglia di ingegno. La regia di A-1 Pictures ha usato abbondantemente narrazione e monologo interiore per far funzionare la guerra psicologica come commedia dal ritmo serrato. La sua premessa — chi si confessa per primo perde — può anche essere letta come un riflesso di una moderna esitazione verso l'onestà emotiva, posizionandola come un aggiornamento della struttura standard della commedia romantica scolastica."
   },
-  "popularity": 42.042,
+  "popularity": 39.999,
   "rating": 8.5,
   "providers": {
    "AE": {
@@ -23215,8 +23209,8 @@ window.ANIME_WORKS = [
    "de": "Diese MAPPA-Serie von 2020 verband dynamische Animation mit dem folkloristischen Thema der Zauberei und setzte einen neuen Standard für Shonen-Manga-Adaptionen. Ihre Behandlung schwerer Themen wie Tod und Flüche durch temporeiche Action und Ensemble-Drama verortet sie in der dunkleren Shonen-Strömung seit den späten 2010er Jahren. Ihre gleichzeitige Popularität durch Streaming im Ausland symbolisiert ein Produktions- und Distributionsmodell, in dem wöchentliche Manga-Adaptionen direkt mit dem globalen Markt verbunden sind.",
    "it": "Questa serie MAPPA del 2020 ha unito un'animazione dinamica al tema folkloristico della stregoneria, stabilendo un nuovo standard per gli adattamenti di manga shonen. Il suo trattamento di temi pesanti come la morte e le maledizioni attraverso un'azione dal ritmo serrato e un dramma corale la colloca nella corrente più cupa dello shonen dalla fine degli anni 2010. La sua popolarità simultanea tramite la distribuzione all'estero simboleggia un modello di produzione e distribuzione in cui gli adattamenti di manga settimanali si collegano direttamente al mercato globale."
   },
-  "popularity": 99.472,
-  "rating": 8.572,
+  "popularity": 89.945,
+  "rating": 8.573,
   "providers": {
    "AD": {
     "flatrate": [
@@ -23986,7 +23980,6 @@ window.ANIME_WORKS = [
    "OM": {
     "flatrate": [
      "Amazon Prime Video",
-     "TOD",
      "Crunchyroll"
     ]
    },
@@ -24343,8 +24336,8 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2021 erregte industrielles Interesse, weil eine Web-Novel, die als eine der Quellen des Isekai-Wiedergeburtsgenres gilt, zusammen mit der Gründung von Studio Bind für sie eine groß angelegte Adaption erhielt. Ihre Struktur, die das Leben des Protagonisten sorgfältig von der Kindheit an verfolgt, nahm sich Zeit für den Wachstumsprozess, den Wiedergeburtsgeschichten oft komprimieren, und versuchte, den Prototyp des Genres neu zu definieren. Ihre Investition in Animations- und Weltbau-Dichte wird als Beispiel für den Qualitätswettbewerb bei Web-Novel-Adaptionen diskutiert.",
    "it": "Questa serie del 2021 ha attirato l'attenzione dell'industria perché una web novel considerata una delle fonti del genere della reincarnazione isekai ha ricevuto un adattamento su larga scala insieme alla fondazione di Studio Bind per essa. La sua struttura, che segue con cura la vita del protagonista dall'infanzia, ha dedicato tempo al processo di crescita che le storie di reincarnazione spesso comprimono, tentando di ridefinire il prototipo del genere. Il suo investimento nella densità dell'animazione e della costruzione del mondo è discusso come un esempio della competizione di qualità nell'adattamento di web novel."
   },
-  "popularity": 67.869,
-  "rating": 8.439,
+  "popularity": 63.752,
+  "rating": 8.44,
   "providers": {
    "AD": {
     "flatrate": [
@@ -25254,8 +25247,8 @@ window.ANIME_WORKS = [
    "de": "Diese Koproduktion von WIT STUDIO und CloverWorks aus dem Jahr 2022 zeigte eine Arbeitsteilung, die den unterschiedlichen Anforderungen von Action und häuslicher Komödie gerecht wurde. Ihre Geschichte einer vorgetäuschten Familie, die in einer fiktiven Stadt des Kalten Krieges echte Zuneigung entwickelt, brachte das zeitgenössische Thema der Familie jenseits von Blutsbanden zu einem breiten Publikum. Die Animation, die die einfache Zeichnung des Mangas in reiche Ausdrücke übersetzte, stützte eine Rezeption, die die Grenze zwischen Familienpublikum und Late-Night-Anime überschritt.",
    "it": "Questa coproduzione del 2022 di WIT STUDIO e CloverWorks ha mostrato una divisione del lavoro che rispondeva alle diverse esigenze dell'azione e della commedia domestica. La sua storia di una famiglia finta che sviluppa un affetto reale in una città fittizia della Guerra Fredda ha portato il tema contemporaneo della famiglia oltre i legami di sangue a un pubblico ampio. L'animazione, che ha tradotto il disegno semplice del manga in espressioni ricche, ha sostenuto una ricezione che ha attraversato il confine tra visione familiare e anime notturno."
   },
-  "popularity": 74.275,
-  "rating": 8.5,
+  "popularity": 69.345,
+  "rating": 8.489,
   "providers": {
    "AD": {
     "flatrate": [
@@ -26219,8 +26212,8 @@ window.ANIME_WORKS = [
    "de": "Diese Band-Serie von 2022 fiel dadurch auf, dass sie die soziale Angst ihrer Protagonistin durch übertriebene Inszenierung und vielfältige visuelle Formate in Komödie verwandelte. CloverWorks fügte experimentelles Material ein, darunter realistisch wirkende Schnitte und physische Objekte, und demonstrierte die Freiheit, die der Fernsehkomödie zur Verfügung steht. Ihre Darstellung von Selbstausdruck und dem Wunsch nach Anerkennung im Zeitalter der sozialen Medien, durch eine Protagonistin, die Videos veröffentlicht, macht sie zu einem interessanten Fall für das Nachdenken über die Verbindung von Internetkultur und Anime-Ausdruck.",
    "it": "Questa serie musicale del 2022 si è distinta per aver trasformato l'ansia sociale della sua protagonista in commedia attraverso una regia esagerata e formati visivi variati. CloverWorks ha inserito materiale sperimentale, inclusi tagli dall'aspetto realistico e oggetti fisici, dimostrando la libertà disponibile per la commedia televisiva. La sua rappresentazione dell'autoespressione e del desiderio di riconoscimento nell'era dei social media, attraverso una protagonista che pubblica video, la rende un caso interessante per pensare al legame tra cultura di internet ed espressione dell'anime."
   },
-  "popularity": 17.504,
-  "rating": 8.433,
+  "popularity": 17.578,
+  "rating": 8.438,
   "providers": {
    "AD": {
     "flatrate": [
@@ -26977,8 +26970,8 @@ window.ANIME_WORKS = [
    "de": "Diese MAPPA-Adaption von 2022 wurde dafür diskutiert, dass sie ihre Zeichnungs- und Compositing-Texturen bewusst rau hielt, um den Schwung der groben Linien und der Gewalt des Mangas in den Anime zu übertragen. Eine Inszenierung voller Verweise auf eine Liebe zum Kino machte die Filmkultur der Mitarbeiter als Quelle der Anime-Autorschaft sichtbar. Zusammen mit der Aufmerksamkeit für ihre Produktion und Finanzierung durch ein einziges Studio lässt sich die Serie als Frage an eine Industrie lesen, die lange vom Produktionskomitee-System dominiert wurde.",
    "it": "Questo adattamento MAPPA del 2022 è stato discusso per aver deliberatamente mantenuto ruvide le sue texture di disegno e compositing per trasferire nell'anime lo slancio delle linee grezze e della violenza del manga. Una regia piena di riferimenti a un amore per il cinema ha reso visibile la cultura cinematografica dello staff come fonte dell'autorialità nell'anime. Insieme all'attenzione prestata alla sua produzione e finanziamento da parte di un unico studio, la serie può essere letta come una domanda posta a un'industria a lungo dominata dal sistema dei comitati di produzione."
   },
-  "popularity": 31.174,
-  "rating": 8.5,
+  "popularity": 31.092,
+  "rating": 8.511,
   "providers": {
    "AD": {
     "flatrate": [
@@ -27755,8 +27748,8 @@ window.ANIME_WORKS = [
    "de": "Dieser originale Anime von A-1 Pictures aus dem Jahr 2022 zeichnete sich dadurch aus, dass er die Kombination von Mädchen und Waffen in leuchtende Farben und leichte Alltagsszenen hüllte. Die Kluft zwischen seiner dunklen Prämisse der öffentlichen Ordnung und seinen fröhlichen Figuren löste eine Diskussion darüber aus, wie Gewalt dargestellt werden sollte, und wurde zu Material für Überlegungen zur Ethik von Waffenaction als Unterhaltung. Seine Aufmerksamkeit für die realistische Darstellung von Schusswaffen zeigt die Verbindung zwischen militärischer Hobbykultur und der Referenzmaterial-Kultur des Anime.",
    "it": "Questo anime originale di A-1 Pictures del 2022 si è caratterizzato per aver avvolto la combinazione di ragazze e armi in colori brillanti e leggere scene quotidiane. Il divario tra la sua cupa premessa di ordine pubblico e i suoi personaggi allegri ha suscitato un dibattito su come la violenza dovrebbe essere rappresentata, diventando materiale per riflettere sull'etica dell'azione con armi come intrattenimento. La sua attenzione alla rappresentazione realistica delle armi da fuoco mostra il legame tra la cultura degli appassionati militari e la cultura del materiale di riferimento dell'anime."
   },
-  "popularity": 17.186,
-  "rating": 8.11,
+  "popularity": 16.163,
+  "rating": 8.1,
   "providers": {
    "AE": {
     "flatrate": [
@@ -28339,7 +28332,7 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2022 gilt als Wendepunkt für Gundam, als erster Fernseheintrag mit einer weiblichen Hauptfigur. Unter der Regie von Hiroshi Kobayashi angesiedelt, spielte ihre Geschichte in einer Schule innerhalb einer von Konzernen dominierten Weltraumgesellschaft und trieb die Handlung durch formelle Duelle voran – ein anderer Einstieg als das traditionelle Kriegsepos. Ihre Prämisse eines Gundam als Firmeneigentum brachte das zeitgenössische Thema von Kapital und Technologie in den Roboter-Anime, und sie wird als Versuch der Selbsterneuerung der Franchise diskutiert.",
    "it": "Questa serie del 2022 si colloca come un punto di svolta per Gundam, in quanto primo capitolo televisivo con una protagonista femminile. Accreditata al regista Hiroshi Kobayashi, ha ambientato la sua storia in una scuola all'interno di una società spaziale dominata dalle corporazioni e ha fatto avanzare la trama attraverso duelli formali, offrendo un ingresso diverso dalla tradizionale epopea bellica. La sua premessa di un Gundam come proprietà aziendale ha portato il tema contemporaneo del capitale e della tecnologia nell'anime di robot, ed è discussa come un tentativo di autorinnovamento della franchise."
   },
-  "popularity": 29.262,
+  "popularity": 28.039,
   "rating": 7.5,
   "providers": {
    "AE": {
@@ -29052,8 +29045,8 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2023 nutzte einen Wiedergeburts-Fantasy-Rahmen, um Licht und Dunkelheit der Unterhaltungsindustrie darzustellen und diese Industrie selbst zum Gegenstand der Kritik zu machen. Die Animation von Doga Kobo stellte glamouröse Live-Szenen kalten Darstellungen von sozialen Medien und Boulevardberichterstattung gegenüber und brachte die moderne Medienumgebung ins Bild. Ihre verlängerte erste Episode wurde auch als Veränderung im Episodendesign des Fernsehanime bemerkt, angepasst an die Sehgewohnheiten des Streaming-Zeitalters.",
    "it": "Questa serie del 2023 ha usato un quadro fantasy di reincarnazione per raffigurare la luce e l'oscurità dell'industria dell'intrattenimento, rendendo quell'industria stessa oggetto di critica. L'animazione di Doga Kobo ha contrapposto il glamour delle scene dal vivo a fredde rappresentazioni dei social media e della stampa scandalistica, portando l'ambiente mediatico moderno nel quadro. Il suo primo episodio esteso è stato anche notato come un cambiamento nel design degli episodi dell'anime televisivo adattato alle abitudini di visione dell'era dello streaming."
   },
-  "popularity": 35.047,
-  "rating": 8.283,
+  "popularity": 32.855,
+  "rating": 8.281,
   "providers": {
    "AD": {
     "flatrate": [
@@ -29887,8 +29880,8 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2023 machte den Zeitsinn der Fantasy selbst zu ihrem Thema – durch die umgekehrte Idee, darzustellen, was nach dem Ende des Abenteuers kommt. Die ruhige Regie von Madhouse und ihre Naturdarstellung wählten, die Kluft zwischen der Zeit einer langlebigen Protagonistin und der menschlichen Zeit durch angesammelte Alltagsmomente statt durch spektakuläre Ereignisse darzustellen. Indem sie das Nachglühen der Heldenlegende behandelt, liest sie sich als stille Kritik an höhepunktzentriertem Erzählen und gilt als Zeichen der Reife des jüngeren Fantasy-Anime.",
    "it": "Questa serie del 2023 ha reso il senso del tempo proprio della fantasy il suo stesso tema, attraverso l'idea rovesciata di raffigurare ciò che viene dopo la fine dell'avventura. La regia calma di Madhouse e la sua rappresentazione della natura hanno scelto di ritrarre il divario tra il tempo di una protagonista longeva e il tempo umano attraverso momenti quotidiani accumulati, piuttosto che eventi spettacolari. Trattando il bagliore residuo della leggenda eroica, si legge come una critica silenziosa della narrazione centrata sul climax ed è considerata un segno di maturità nel recente anime fantasy."
   },
-  "popularity": 85.559,
-  "rating": 8.83,
+  "popularity": 81.429,
+  "rating": 8.8,
   "providers": {
    "AD": {
     "flatrate": [
@@ -30755,8 +30748,8 @@ window.ANIME_WORKS = [
    "de": "Diese Serie von 2023 zeigte die Möglichkeiten des Anime als historischer Krimi, indem sie ihre Geschichte durch die Schlussfolgerungen einer in Medizin und Giften bewanderten Protagonistin im geschlossenen Raum eines inneren Palastes vorantrieb. Die Koproduktion von OLM und TOHO animation STUDIO stellte prächtige Kostüme und Einrichtungsgegenstände sorgfältig dar und verwandelte den materiellen Reichtum der Hofkultur in visuelle Glaubwürdigkeit. Dass sie Intellekt und berufliche Fähigkeit einer weiblichen Hauptfigur ins Zentrum stellt, spiegelt einen Wandel im Protagonistendesign, der jüngeren populären Werken gemeinsam ist.",
    "it": "Questa serie del 2023 ha mostrato le possibilità dell'anime come mistero storico, facendo avanzare la sua storia attraverso il ragionamento di una protagonista esperta di medicina e veleni all'interno dello spazio chiuso di un palazzo interno. La coproduzione di OLM e TOHO animation STUDIO ha raffigurato con cura costumi e arredi sontuosi, trasformando la ricchezza materiale della cultura di corte in credibilità visiva. Porre l'intelletto e l'abilità professionale di una protagonista femminile al centro riflette un cambiamento nel design dei protagonisti comune alle opere popolari recenti."
   },
-  "popularity": 108.794,
-  "rating": 8.682,
+  "popularity": 102.609,
+  "rating": 8.678,
   "providers": {
    "AE": {
     "flatrate": [
@@ -31608,8 +31601,8 @@ window.ANIME_WORKS = [
    "de": "Diese Science-SARU-Serie von 2024 brachte die Mischung aus Okkultismus und Science-Fiction ihrer Vorlage durch schnelle, fließende Bildbewegung zum Ausdruck. Ihre Inszenierung, die Horrormaterial im komödiantischen Tempo verarbeitet, verwischte die Grenze zwischen Angst und Lachen und verwandelte die Genreüberschreitung selbst in Vergnügen. Einschließlich ihrer Popfarben und Musik, die gut zu ausländischen Zuschauern reisen, ist die Serie ein Beispiel für den Anime-Stil in einer Ära, in der Werke von Anfang an für globales Streaming entworfen werden.",
    "it": "Questa serie di Science SARU del 2024 ha espresso la miscela di occulto e fantascienza della sua fonte attraverso un movimento dello schermo rapido e fluido. La sua regia, che elabora il materiale horror a un ritmo comico, ha sfumato il confine tra paura e risata e ha trasformato l'attraversamento dei generi stesso in piacere. Incluse le sue tinte pop e il suo uso della musica, che viaggiano bene verso il pubblico straniero, la serie è un esempio dello stile dell'anime in un'epoca in cui le opere sono progettate fin dall'inizio per lo streaming globale."
   },
-  "popularity": 31.898,
-  "rating": 8.518,
+  "popularity": 29.293,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -32534,8 +32527,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 1984 erschienene Film unter der Regie von Hayao Miyazaki steht am Ausgangspunkt des Produktionssystems, das zur Gründung von Studio Ghibli führen sollte. Indem er Umweltzerstörung und menschliches Überleben im Abenteuerformat behandelte, eröffnete er eine Linie in der japanischen Animation, in der Natur eine ethische Frage und nicht bloß Hintergrund ist. Die Animation von Topcraft balancierte die Euphorie des Fliegens mit der Unheimlichkeit des giftigen Dschungels und wird noch immer als einer der Höhepunkte handgezeichneter Animation zitiert.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 1984, questo film si colloca al punto di partenza del sistema di produzione che avrebbe portato allo Studio Ghibli. Trattando la distruzione ambientale e la sopravvivenza umana in un formato d'avventura, ha aperto una linea nell'animazione giapponese in cui la natura è una questione etica e non un mero sfondo. L'animazione di Topcraft ha bilanciato l'euforia del volo con l'inquietudine della giungla tossica, ed è ancora citata come uno dei punti più alti dell'animazione disegnata a mano."
   },
-  "popularity": 11.797,
-  "rating": 7.94,
+  "popularity": 14.462,
+  "rating": 7.938,
   "providers": {
    "AD": {
     "flatrate": [
@@ -33537,8 +33530,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 1986 als zweiter Spielfilm von Studio Ghibli erschienene Abenteuerfilm machte die Sehnsucht nach dem Fliegen zu seinem Erzählmotor. Die Liebe von Regisseur Hayao Miyazaki zu Flugzeugen lebte in den Details von Bergbaustädten und dem Leben der Luftpiraten und gab der fiktiven Welt eine materielle Textur, die spätere Ghibli-Filme erbten. Während er eine klassische Geschichte von Begegnung und Abschied eines Jungen und eines Mädchens erzählt, machte seine Überlagerung der Trauer um eine untergegangene antike Zivilisation ihn zu einem der Prototypen des Ghibli-Abenteuerfilms.",
    "it": "Uscito nel 1986 come secondo lungometraggio dello Studio Ghibli, questo film d'avventura ha fatto del desiderio di volare il suo motore narrativo. L'amore del regista Hayao Miyazaki per gli aerei viveva nei dettagli delle città minerarie e della vita dei pirati del cielo, dando al mondo fittizio una consistenza materiale che i film Ghibli successivi hanno ereditato. Pur raccontando una storia classica di incontro e separazione tra un ragazzo e una ragazza, la sua sovrapposizione del lutto per un'antica civiltà caduta ne ha fatto uno dei prototipi del film d'avventura Ghibli."
   },
-  "popularity": 10.273,
-  "rating": 7.97,
+  "popularity": 11.931,
+  "rating": 7.971,
   "providers": {
    "AD": {
     "flatrate": [
@@ -34473,8 +34466,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 1987 erschienene Film, GAINAX' Spielfilmdebüt, ist dafür bekannt, dass eine junge Gruppe von Schöpfern die Welt der Raumfahrtentwicklung mit gründlicher Recherche darstellte. Unter Regisseur Hiroyuki Yamaga vermittelten seine Startverfahren und Schwerelosigkeit Respekt vor realer Raumfahrttechnik und hoben den Realismusstandard im Science-Fiction-Anime. Abgesehen von seinem kommerziellen Erfolg gilt er als Symbol des Generationswechsels unter den Schöpfern und als Brücke zu späteren GAINAX-Werken und dem Anime-Autorismus der 1990er Jahre.",
    "it": "Uscito nel 1987 come debutto in lungometraggio di GAINAX, questo film è noto perché un giovane gruppo di creatori ha raffigurato il mondo dello sviluppo spaziale con una ricerca approfondita. Sotto il regista Hiroyuki Yamaga, le sue procedure di lancio e l'assenza di gravità hanno trasmesso rispetto per la vera ingegneria spaziale e hanno innalzato lo standard di realismo nell'anime di fantascienza. A parte la sua performance commerciale, è ricordato come un simbolo del cambio generazionale tra i creatori e un ponte verso le opere successive di GAINAX e l'autorialità dell'anime degli anni Novanta."
   },
-  "popularity": 2.959,
-  "rating": 6.922,
+  "popularity": 3.109,
+  "rating": 6.935,
   "providers": {
    "GB": {
     "rent": [
@@ -34584,8 +34577,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 1988 unter der Regie von Hayao Miyazaki erschienene Film stellte die Wunder der Natur auf Augenhöhe eines Kindes im ländlichen Japan der Showa-Zeit dar. Seine Methode, die Geschichte durch kleine Alltagsereignisse statt durch dramatische Vorfälle voranzutreiben, bestätigte die Animation als Medium für die Nuancen kindlicher Gefühle. Zusammen mit dem kontrastierenden Die letzten Glühwürmchen erschienen, zeigte er die Breite von Studio Ghibli, und Totoros Design setzte sich als eine der repräsentativsten Figuren Japans durch.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 1988, questo film ha raffigurato le meraviglie della natura all'altezza degli occhi di un bambino nel Giappone rurale dell'era Showa. Il suo metodo di far avanzare la storia attraverso piccoli eventi quotidiani anziché incidenti drammatici ha riaffermato l'animazione come mezzo per le sfumature dei sentimenti dei bambini. Uscito insieme al contrastante Una tomba per le lucciole, ha mostrato l'ampiezza dello Studio Ghibli, e il design di Totoro si è affermato come uno dei personaggi più rappresentativi del Giappone."
   },
-  "popularity": 17.604,
-  "rating": 8.071,
+  "popularity": 19.485,
+  "rating": 8.07,
   "providers": {
    "AD": {
     "flatrate": [
@@ -35550,7 +35543,7 @@ window.ANIME_WORKS = [
    "it": "Diretto da Isao Takahata e uscito nel 1988, questo film è un classico del cinema contro la guerra che raffigura la vita dei bambini in tempo di guerra con una sobrietà osservativa anziché con sensazionalismo. La sua insistenza sul dettaglio quotidiano realistico, pur essendo animazione, è stata discussa come una messa in questione del confine tra finzione disegnata e documento. Inclusa la sua storia come doppio programma con Il mio vicino Totoro, ha mostrato fin dall'inizio che la Ghibli era uno studio che portava sia l'intrattenimento sia i temi sociali."
   },
   "popularity": 0.014,
-  "rating": 8.45,
+  "rating": 8.451,
   "providers": {
    "AD": {
     "flatrate": [
@@ -36313,8 +36306,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 1988 unter der Regie von Katsuhiro Otomo erschienene Film, eine Adaption seines eigenen Mangas, setzte durch sein Zeichnungsvolumen und seine Hintergrunddichte den Maßstab für japanische Animationsfilme neu. Seine Sequenzen der zusammenstürzenden Stadt und der Motorradfahrt werden noch immer als technische Herausforderungen zitiert, die die Grenzen der Cel-Animation erweiterten. Seine Rolle, die erwachsene Seite der japanischen Animation im Ausland bekannt zu machen, war groß, und er soll die spätere Science-Fiction- und Cyberpunk-Bildsprache weiterhin beeinflusst haben.",
    "it": "Diretto da Katsuhiro Otomo e uscito nel 1988, questo adattamento del suo stesso manga ha ridefinito lo standard dei lungometraggi d'animazione giapponesi per il suo volume di disegno e la densità dei suoi sfondi. Le sue sequenze della città in crollo e della corsa in moto sono ancora citate come sfide tecniche che hanno spinto i limiti dell'animazione su rodovetro. Il suo ruolo nel mostrare all'estero il lato adulto dell'animazione giapponese è stato grande, e si dice che abbia continuato a influenzare l'immaginario successivo della fantascienza e del cyberpunk."
   },
-  "popularity": 13.286,
-  "rating": 7.939,
+  "popularity": 13.505,
+  "rating": 7.936,
   "providers": {
    "AR": {
     "flatrate": [
@@ -36813,7 +36806,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 1989 unter der Regie von Hayao Miyazaki erschienene Film wurde zu einem Wendepunkt in Ghiblis Coming-of-Age-Geschichten, indem er die Unabhängigkeit einer jungen Hexe durch Arbeit und Rückschläge statt durch ein großes Abenteuer darstellte. Seine Hafenstadt im europäischen Stil, die aus Verweisen auf mehrere reale Städte gebaut worden sein soll, etablierte eine Hintergrundkunst-Methode, um fiktiven Welten ein bewohntes Gefühl zu geben. Die klassische Vorstellung, auf einem Besen zu fliegen, mit Berufen und Alltagsleben zu verbinden, beeinflusste spätere Werke über Mädchen, die unabhängig werden, stark.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 1989, questo film è diventato un punto di svolta nelle storie di formazione della Ghibli, raffigurando l'indipendenza di una giovane strega attraverso il lavoro e le battute d'arresto anziché una grande avventura. La sua città portuale in stile europeo, che si dice sia stata costruita a partire da riferimenti a diverse città reali, ha stabilito un metodo di arte degli sfondi per dare ai mondi fittizi una sensazione di vissuto. Collegare l'immagine classica del volo su una scopa a lavori e vita quotidiana ha influenzato molto le opere successive sulle ragazze che diventano indipendenti."
   },
-  "popularity": 12.523,
+  "popularity": 13.219,
   "rating": 7.842,
   "providers": {
    "AD": {
@@ -37858,8 +37851,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 1992 erschienene Film ist der Abenteuerfilm für Erwachsene, in dem die Liebe von Regisseur Hayao Miyazaki zu Flugzeugen und Italien am stärksten zum Ausdruck kommt. An der Adria der Zwischenkriegszeit angesiedelt, nimmt seine Darstellung des Alltags eines Kopfgeldjägers im Schatten des Krieges, mit Leichtigkeit und Melancholie zugleich, einen eigenen Platz unter den Ghibli-Werken ein. Seine Struktur, die die Freude am Fliegen gründlich feiert und zugleich eine unruhige Ära dahinter platziert, lässt sich als Methode lesen, einen historischen Wendepunkt im Unterhaltungskino darzustellen.",
    "it": "Uscito nel 1992, questo è il film d'avventura per adulti in cui l'amore del regista Hayao Miyazaki per gli aerei e l'Italia appare più fortemente. Ambientato sull'Adriatico tra le due guerre, la sua rappresentazione della vita quotidiana di un cacciatore di taglie sotto l'ombra della guerra, con leggerezza e malinconia insieme, occupa un posto distintivo tra le opere Ghibli. La sua struttura, che celebra a fondo la gioia di volare ponendo dietro di essa un'epoca inquieta, può essere letta come un modo di raffigurare un punto di svolta storico all'interno del cinema d'intrattenimento."
   },
-  "popularity": 8.432,
-  "rating": 7.789,
+  "popularity": 8.912,
+  "rating": 7.788,
   "providers": {
    "AD": {
     "flatrate": [
@@ -38864,8 +38857,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 1994 unter der Regie von Isao Takahata erschienene Film stellte Tanuki, die ihre Hügel an die Erschließung verlieren, durch eine Mischung aus volkstümlicher Erzählung und dokumentarisch anmutender Beobachtung dar. Sein Versuch, die Verwandlung der Tanuki im japanischen Volksgut neu zu verorten, eröffnete eine Art, Umweltprobleme mit Lachen und Traurigkeit statt mit Predigten zu behandeln. Einschließlich seines eingefügten Realfilmmaterials und seines Aspekts als Zeitzeugnis wird er als Experiment geschätzt, das die formalen Grenzen der Animation erweiterte.",
    "it": "Diretto da Isao Takahata e uscito nel 1994, questo film ha raffigurato i tanuki che perdono le loro colline a causa dello sviluppo attraverso una miscela di narrazione folklorica e osservazione di tipo documentaristico. Il suo tentativo di ricollocare la trasformazione dei tanuki nel folklore giapponese ha aperto un modo di trattare le questioni ambientali con risate e tristezza anziché con prediche. Incluse le sue immagini dal vivo inserite e il suo aspetto come testimonianza della sua epoca, è apprezzato come un esperimento che ha ampliato i confini formali dell'animazione."
   },
-  "popularity": 4.504,
-  "rating": 7.179,
+  "popularity": 5.591,
+  "rating": 7.176,
   "providers": {
    "AD": {
     "flatrate": [
@@ -39786,7 +39779,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 1995 erschienene Jugendfilm, Yoshifumi Kondos Spielfilm, legte eine Sehnsucht nach dem Lesen und Schreiben von Büchern über eine zarte jugendliche Romanze. Seine sorgfältige Aufmerksamkeit für Alltagslandschaft und Zukunftsängste repräsentiert Ghiblis realistische Linie, die nicht auf große Vorfälle angewiesen ist. Seine Struktur, in der eine adaptierte Version von Take Me Home, Country Roads zum Kern der Geschichte wird, ist auch deshalb interessant, weil sie den Akt der Übersetzung vorhandener Musik in einen japanischen Jugendkontext selbst zum Thema macht.",
    "it": "Uscito nel 1995 come lungometraggio di Yoshifumi Kondo, questo film giovanile ha sovrapposto un desiderio di leggere e scrivere libri a un tenue romance adolescenziale. La sua attenta cura per il paesaggio quotidiano e le ansie sul futuro rappresenta la linea realistica della Ghibli, che non dipende da grandi incidenti. La sua struttura, in cui una versione adattata di Take Me Home, Country Roads diventa il nucleo della storia, è anche interessante per aver reso suo tema l'atto stesso di tradurre musica esistente in un contesto giovanile giapponese."
   },
-  "popularity": 6.858,
+  "popularity": 6.994,
   "rating": 7.937,
   "providers": {
    "AD": {
@@ -40701,7 +40694,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 1995 unter der Regie von Mamoru Oshii erschienene Film war ein Wendepunkt, der philosophische Science-Fiction über die Grenze zwischen Körper und Bewusstsein in dem Moment präsentierte, als Cel-Animation und digitale Technik verschmolzen. Seine nach Hongkong modellierte verfallende Stadt und seine Anhäufung anorganischer Dialoge etablierten Oshiis Methode, realistische Kameraführung in den Anime zu bringen. Durch seinen Ruf im Ausland etablierte er die intellektuelle, erwachsene Seite des japanischen Anime weltweit und wurde von späteren Cyberpunk-Werken in Film und Animation breit zitiert.",
    "it": "Diretto da Mamoru Oshii e uscito nel 1995, questo film è stato un punto di svolta che ha presentato una fantascienza filosofica sul confine tra corpo e coscienza nel momento in cui l'animazione su rodovetro e la tecnologia digitale si fondevano. La sua città decadente modellata su Hong Kong e il suo accumulo di dialoghi inorganici hanno stabilito il metodo di Oshii di portare il lavoro di camera realistico nell'anime. Attraverso la sua reputazione all'estero ha stabilito in tutto il mondo il lato intellettuale e adulto dell'anime giapponese ed è stato ampiamente citato dalle opere cyberpunk successive nel cinema e nell'animazione."
   },
-  "popularity": 10.315,
+  "popularity": 11.317,
   "rating": 7.93,
   "providers": {
    "AR": {
@@ -40716,6 +40709,9 @@ window.ANIME_WORKS = [
     ]
    },
    "AT": {
+    "flatrate": [
+     "Lionsgate+ Amazon Channel"
+    ],
     "rent": [
      "Amazon Video",
      "Rakuten TV",
@@ -41408,8 +41404,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 1997 unter der Regie von Hayao Miyazaki erschienene Film wurde zu einem Rekordhit, indem er sich weigerte, den Konflikt zwischen Natur und Menschheit auf ein einfaches Schema von Gut und Böse zu reduzieren, und die Gewalt und Logik beider Seiten darstellte. Seine teilweise Einführung früher CG innerhalb handgezeichneter Animation markiert einen Übergangsmoment in Ghiblis Produktionstechnik. Seine Sicht des Waldes als mythische Präsenz resonierte mit wachsender Umweltbesorgnis und zeigte, dass Anime eine nationale Diskussion über ein gesellschaftliches Thema auslösen konnte.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 1997, questo film è diventato un successo da record rifiutandosi di ridurre il conflitto tra natura e umanità a un semplice schema di bene e male, raffigurando la violenza e la logica di entrambe le parti. La sua parziale introduzione della prima CG all'interno dell'animazione disegnata a mano segna un momento di transizione nella tecnologia di produzione della Ghibli. La sua visione della foresta come presenza mitica ha risuonato con la crescente preoccupazione ambientale e ha mostrato che l'anime poteva suscitare un dibattito nazionale su un tema sociale."
   },
-  "popularity": 20.733,
-  "rating": 8.323,
+  "popularity": 21.52,
+  "rating": 8.322,
   "providers": {
    "AD": {
     "flatrate": [
@@ -42472,7 +42468,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 2001 unter der Regie von Hayao Miyazaki erschienene Film versammelte japanische Gottheiten und folkloristische Motive am Arbeitsplatz eines Badehauses und stellte das Wachstum eines Mädchens durch Arbeit und die Wiedererlangung ihres Namens dar. Sein Oscar für den besten Animationsfilm symbolisierte die Ankunft einer Ära, in der japanische Animationsfilme im Zentrum der weltweiten Filmpreise geehrt wurden. Indem er Ghiblis Kassenrekorde brach, gilt sein Erfolg als Wendepunkt, der den kulturellen Status der Animation hob, die lange dazu neigte, als Kinderunterhaltung abgetan zu werden.",
    "it": "Diretto da Hayao Miyazaki e uscito nel 2001, questo film ha riunito divinità giapponesi e motivi folkloristici nel luogo di lavoro di uno stabilimento termale, raffigurando la crescita di una ragazza attraverso il lavoro e il recupero del suo nome. Il suo Oscar per il miglior film d'animazione ha simboleggiato l'arrivo di un'epoca in cui i film d'animazione giapponesi venivano onorati al centro dei premi cinematografici mondiali. Infrangendo i record al botteghino della Ghibli, il suo successo è ricordato come un punto di svolta che ha elevato lo status culturale dell'animazione, a lungo incline a essere liquidata come intrattenimento per bambini."
   },
-  "popularity": 46.918,
+  "popularity": 47.155,
   "rating": 8.536,
   "providers": {
    "AD": {
@@ -43546,7 +43542,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 2006 unter der Regie von Mamoru Hosoda erschienene Spielfilm baute Yasutaka Tsutsuis klassischen Science-Fiction-Roman um den Alltag eines modernen Oberschulmädchens und das Gefühl der Sommerzeit neu auf. Während er einen wiederholten Tag in leichtem Tempo darstellt, balancierte er die Unterhaltung des Zeitsprungs mit dem Thema, dass angesammelte Entscheidungen ein Leben verändern. Innerhalb einer Produktionslinie, die von Madhouse zu Studio Chizu führt, etablierte sein Erfolg Hosodas Autorenmarke und eröffnete eine Linie nahezu originaler Jugend-Science-Fiction.",
    "it": "Diretto da Mamoru Hosoda e uscito nel 2006, questo lungometraggio ha ricostruito il classico romanzo di fantascienza di Yasutaka Tsutsui attorno alla vita quotidiana di una moderna liceale e alla sensazione del tempo estivo. Pur raffigurando una giornata ripetuta a un ritmo leggero, ha bilanciato l'intrattenimento del salto temporale con il tema che le scelte accumulate cambiano una vita. All'interno di una linea di produzione che porta da Madhouse a Studio Chizu, il suo successo ha stabilito il marchio autoriale di Hosoda e ha aperto una linea di fantascienza giovanile quasi originale."
   },
-  "popularity": 5.613,
+  "popularity": 5.429,
   "rating": 7.772,
   "providers": {
    "AR": {
@@ -43867,8 +43863,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 2006 unter der Regie von Satoshi Kon erschienene Film ist eine Vollendung seiner Schnitttechnik, die Grenze zwischen Traum und Wirklichkeit zu überschreiten, ohne die visuelle Kontinuität zu brechen. Seine Methode, verschachtelte Träume durch match-cut-artige visuelle Verbindungen zu behandeln, wurde als eine der Animation eigene Schnittgrammatik hoch gelobt. Obwohl er einen Roman von Yasutaka Tsutsui adaptiert, nahm er die Liebe zum Kino selbst als Thema auf und nimmt einen selbstreferenziellen Platz in Kons Filmografie ein.",
    "it": "Diretto da Satoshi Kon e uscito nel 2006, questo film è un culmine della sua tecnica di montaggio per attraversare il confine tra sogno e realtà senza rompere la continuità visiva. Il suo metodo di trattare i sogni annidati attraverso connessioni visive simili al match cut è stato molto elogiato come una grammatica di montaggio propria dell'animazione. Pur adattando un romanzo di Yasutaka Tsutsui, ha incorporato l'amore per il cinema stesso come tema, occupando un posto autoreferenziale nella filmografia di Kon."
   },
-  "popularity": 7.778,
-  "rating": 7.81,
+  "popularity": 9.459,
+  "rating": 7.8,
   "providers": {
    "AE": {
     "rent": [
@@ -44658,8 +44654,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 2007 als erster von kharas Rebuild-Filmen erschienene Film übersetzte die Fernsehserie der 1990er Jahre durch erneuerte Zeichnung und digitale Technik in eine moderne Bildsprache. Unter Regisseuren wie Hideaki Anno wurden seine Kämpfe durch eine Verschmelzung von 3DCG und Handzeichnung neu gestaltet und die visuelle Grammatik der Serie aktualisiert. Seine Rekonstruktionsmethode, die sich sowohl an bestehende Fans als auch an neue Zuschauer richtete, beeinflusste spätere Ansätze zum Neustart langlebiger Franchises.",
    "it": "Uscito nel 2007 come il primo dei film Rebuild di khara, quest'opera ha tradotto la serie televisiva degli anni Novanta in un linguaggio visivo moderno attraverso un disegno e una tecnologia digitale rinnovati. Sotto registi tra cui Hideaki Anno, le sue battaglie sono state riprogettate attraverso una fusione di 3DCG e disegno a mano, aggiornando la grammatica visiva della serie. Il suo metodo di ricostruzione, rivolto sia ai fan esistenti sia ai nuovi pubblici, ha influenzato gli approcci successivi al riavvio di franchise di lunga durata."
   },
-  "popularity": 6.869,
-  "rating": 7.593,
+  "popularity": 7.665,
+  "rating": 7.6,
   "providers": {
    "AD": {
     "flatrate": [
@@ -45494,8 +45490,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 2007 unter der Regie von Makoto Shinkai erschienene, verbundene Kurzfilm etablierte seine Autorschaft – Distanz und verpasste Begegnungen durch schöne Landschaft darzustellen –, während er von einer nahezu individuellen Produktion zu kommerziellen Spielfilmen überging. Seine präzise, auf fotografischen Vorlagen basierende Hintergrundkunst und sein Licht erregten Aufmerksamkeit als Methode für einzelne Schöpfer im Zeitalter der digitalen Produktion. Indem er seine Geschichte um Handy-Mail, das Kommunikationsmittel seiner Zeit, aufbaut, zeichnet er das Gefühl einer Zeit auf, in der Technologie emotionale Distanz nicht vollständig schließen konnte.",
    "it": "Diretto da Makoto Shinkai e uscito nel 2007, questa opera di cortometraggi collegati ha stabilito la sua autorialità — raffigurare la distanza e gli incontri mancati attraverso la bellezza del paesaggio — mentre passava da una produzione quasi individuale ai lungometraggi commerciali. La sua precisa arte degli sfondi e della luce, basata su riferimenti fotografici, ha attirato l'attenzione come metodo per i creatori individuali nell'era della produzione digitale. Costruendo la sua storia attorno alla posta del cellulare, lo strumento di comunicazione del suo tempo, registra la sensazione di un'epoca in cui la tecnologia non poteva colmare del tutto la distanza emotiva."
   },
-  "popularity": 6.032,
-  "rating": 7.309,
+  "popularity": 6.832,
+  "rating": 7.31,
   "providers": {
    "AT": {
     "rent": [
@@ -45791,8 +45787,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 2009 unter der Regie von Mamoru Hosoda erschienene Madhouse-Film stellte die Beziehungen einer Großfamilie parallel zu einem virtuellen Netzwerkraum dar und präsentierte ein Bild der Familie in der Internetgesellschaft. Das weiße, flache Design seiner virtuellen Welt OZ war eine charakteristische Visualisierung des plattformartigen Online-Raums der Zeit. Seine Struktur, die eine alte Gemeinschaftsform – die ländliche Großfamilie – mit modernsten Netzwerken verbindet, wurde für ihre bejahende Sicht auf Technologie und Gemeinschaft begrüßt.",
    "it": "Diretto da Mamoru Hosoda e uscito nel 2009, questo film di Madhouse ha raffigurato le relazioni di una famiglia allargata in parallelo con uno spazio virtuale in rete, presentando un'immagine della famiglia nella società di internet. Il design bianco e piatto del suo mondo virtuale OZ era una visualizzazione distintiva dello spazio online di tipo piattaforma dell'epoca. La sua struttura, che collega un'antica forma di comunità — la famiglia allargata rurale — a reti all'avanguardia, è stata accolta per la sua visione affermativa della tecnologia e della comunità."
   },
-  "popularity": 4.725,
-  "rating": 7.464,
+  "popularity": 4.503,
+  "rating": 7.46,
   "providers": {
    "AR": {
     "flatrate": [
@@ -46115,8 +46111,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 2013 als SHAFT-Fortsetzung der Fernsehserie erschienene Film brach die kreisförmige Struktur der Geschichte bewusst und machte das Wesen des Fortsetzungsfilms selbst zum Thema. Unter Regisseur Yukihiro Miyamoto erweiterte er die Kunstwelt der Fernsehversion und schrieb zugleich die Regeln seiner Welt um eine neue Figur herum um, wodurch er das Verhältnis von Fan-Erwartung und Verrat in das Werk hineinholte. Als Fall eines Late-Night-Anime-Films mit großen Kassenerfolgen zeigte er die Reife des Media Mix aus Fernsehen und Kino.",
    "it": "Uscito nel 2013 come sequel di SHAFT alla serie televisiva, questo film ha deliberatamente rotto la struttura circolare della storia e ha reso la natura stessa del film sequel un tema. Sotto il regista Yukihiro Miyamoto, ha ampliato il mondo artistico della versione televisiva riscrivendo al contempo le regole del suo mondo attorno a un nuovo personaggio, portando all'interno dell'opera il rapporto tra aspettativa dei fan e tradimento. Come caso di un film di anime notturno che ha ottenuto grandi risultati al botteghino, ha mostrato la maturità del media mix tra televisione e cinema."
   },
-  "popularity": 3.58,
-  "rating": 7.776,
+  "popularity": 4.274,
+  "rating": 7.752,
   "providers": {
    "AT": {
     "flatrate": [
@@ -46315,7 +46311,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 2016 unter der Regie von Sunao Katabuchi erschienene Film stellte das Alltagsleben im kriegszeitlichen Hiroshima und Kure durch umfangreiche historische Recherche und einen weichen, handgezeichneten Strich dar. Die Ausbreitung der Crowdfunding-Unterstützung für seine Produktion erregte Aufmerksamkeit und zeigte, dass direkte Publikumsunterstützung beeinflussen kann, wie Kino-Anime gemacht wird. Seine Methode, den Verlust des Alltags durch den Blickwinkel seiner Protagonistin anzuhäufen, reiht sich in eine Linie japanischer Filme ein, die Krieg als Bruch des täglichen Lebens statt als große Ereignisse darstellen.",
    "it": "Diretto da Sunao Katabuchi e uscito nel 2016, questo film ha raffigurato la vita quotidiana nella Hiroshima e nella Kure in tempo di guerra attraverso un'ampia ricerca storica e un tocco morbido disegnato a mano. La diffusione del sostegno tramite crowdfunding alla sua produzione ha attirato l'attenzione e ha mostrato che il sostegno diretto del pubblico poteva influenzare il modo in cui viene realizzato l'anime teatrale. Il suo metodo di accumulare la perdita della vita quotidiana attraverso il punto di vista della sua protagonista si unisce a una linea di film giapponesi che raffigurano la guerra come la rottura della vita quotidiana anziché come grandi eventi."
   },
-  "popularity": 3.307,
+  "popularity": 3.566,
   "rating": 7.939,
   "providers": {
    "AR": {
@@ -46491,6 +46487,7 @@ window.ANIME_WORKS = [
    },
    "IN": {
     "flatrate": [
+     "Crunchyroll",
      "Sony Liv",
      "Crunchyroll Amazon Channel"
     ]
@@ -46680,8 +46677,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 2016 unter der Regie von Makoto Shinkai erschienene Film kombinierte Körpertausch und Zeitverschiebung, um die Distanz zwischen einer ländlichen Stadt und Tokio als Jugendgeschichte darzustellen, und wurde zu einem gesellschaftlichen Phänomen. Die präzise Landschaft von CoMix Wave Films und ihre Synchronisation mit Popmusik sollen ein neues Muster für Musik im Animationsfilm gezeigt haben. Sein Eindringen in ein breites Publikum, das Shinkais frühere Werke nicht erreicht hatten, bewies, dass autorengetriebener Animationsfilm zu einem nationalen Hit werden konnte – ein Wendepunkt.",
    "it": "Diretto da Makoto Shinkai e uscito nel 2016, questo film ha combinato lo scambio di corpi e lo spostamento temporale per raffigurare la distanza tra una città rurale e Tokyo come una storia adolescenziale, diventando un fenomeno sociale. Il preciso paesaggio di CoMix Wave Films e la sua sincronizzazione con la musica pop avrebbero mostrato un nuovo modello per la musica nel cinema d'animazione. La sua penetrazione in un pubblico ampio che le opere precedenti di Shinkai non avevano raggiunto ha dimostrato che il cinema d'animazione d'autore poteva diventare un successo nazionale, in un punto di svolta."
   },
-  "popularity": 29.703,
-  "rating": 8.491,
+  "popularity": 30.007,
+  "rating": 8.492,
   "providers": {
    "AR": {
     "flatrate": [
@@ -46706,6 +46703,7 @@ window.ANIME_WORKS = [
      "Sky Store"
     ],
     "buy": [
+     "Amazon Video",
      "Apple TV Store",
      "Rakuten TV",
      "maxdome Store",
@@ -46818,6 +46816,7 @@ window.ANIME_WORKS = [
     ],
     "buy": [
      "Apple TV Store",
+     "Amazon Video",
      "YouTube",
      "MagentaTV",
      "maxdome Store",
@@ -47236,7 +47235,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 2019 unter der Regie von Makoto Shinkai erschienene Film verortete seine Geschichte in einem Tokio anomalen Wetters und verband die unkontrollierbare Natur mit den Entscheidungen junger Menschen. Die Präzision seines Regens und das Licht seiner Stadt erregten Aufmerksamkeit als Höhepunkt der Verschmelzung von digitaler Hintergrundkunst und Zeichnung. Nach dem riesigen Erfolg seines Vorgängers wird die Wahl eines spaltenden Endes durch den Film manchmal als selbstkritische Wende für Shinkai als Autor von nationalem Rang diskutiert.",
    "it": "Diretto da Makoto Shinkai e uscito nel 2019, questo film ha ambientato la sua storia in una Tokyo dal clima anomalo, collegando la natura incontrollabile alle scelte dei giovani. La precisione della sua pioggia e la luce della sua città hanno attirato l'attenzione come punto culminante nella fusione dell'arte digitale degli sfondi e del disegno. Dopo l'enorme successo del suo predecessore, la scelta del film di un finale divisivo è talvolta discussa come una svolta autocritica per Shinkai come autore di livello nazionale."
   },
-  "popularity": 10.834,
+  "popularity": 11.466,
   "rating": 7.964,
   "providers": {
    "AE": {
@@ -47758,7 +47757,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 2020 unter der Regie von Haruo Sotozaki erschienene ufotable-Film erweiterte die visuelle Schönheit der Fernsehserie auf die große Leinwand und brach Berichten zufolge die Kassenrekorde des japanischen Kinos. Seine Methode, kontinuierliche Kämpfe im geschlossenen Raum eines Zuges durch eine Verschmelzung von Zeichnung und digitalen Effekten darzustellen, hob den Qualitätsstandard für Kinoversionen von Fernsehserien an. Dass er selbst während der Pandemiezeit ein großes Publikum anzog, gilt als Ereignis, das den veränderten gesellschaftlichen Status des Animationsfilms symbolisiert.",
    "it": "Diretto da Haruo Sotozaki e uscito nel 2020, questo film di ufotable ha esteso la bellezza visiva della serie televisiva al grande schermo e, secondo quanto riportato, ha infranto i record al botteghino del cinema giapponese. Il suo metodo di raffigurare battaglie continue nello spazio chiuso di un treno, attraverso una fusione di disegno ed effetti digitali, ha innalzato lo standard di qualità delle versioni cinematografiche di serie televisive. Aver attirato un vasto pubblico anche durante il periodo della pandemia è ricordato come un evento che simboleggia il cambiato status sociale del cinema d'animazione."
   },
-  "popularity": 9.298,
+  "popularity": 9.88,
   "rating": 8.229,
   "providers": {
    "AR": {
@@ -48331,8 +48330,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 2021 erschienene khara-Film unter der Regie von Hideaki Anno und anderen schloss die Evangelion-Geschichte nach einem Vierteljahrhundert ab. Seine Mischung aus 3DCG, handgezeichneter Animation und realistisch wirkender Kameraführung war als Summe der visuellen Methoden komponiert, die die Serie angesammelt hatte. Die Art, wie die Geschichte selbst endet, thematisiert ihr Verhältnis zur Fankultur, und der Abschluss einer prägenden Serie der 1990er Jahre wurde als Ende einer Ära aufgenommen.",
    "it": "Uscito nel 2021, questo film di khara, diretto da Hideaki Anno e altri, ha concluso la storia di Evangelion dopo un quarto di secolo. La sua miscela di 3DCG, animazione disegnata a mano e lavoro di camera dall'aspetto realistico è stata composta come una somma dei metodi visivi che la serie aveva accumulato. Il modo stesso in cui la storia finisce tematizza il suo rapporto con la cultura dei fan, e la chiusura di una serie definitoria degli anni Novanta è stata accolta come la fine di un'epoca."
   },
-  "popularity": 6.929,
-  "rating": 8.214,
+  "popularity": 7.722,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -49171,8 +49170,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 2022 unter der Regie von Makoto Shinkai erschienene Film setzte sich mit den Erinnerungen an das Große Ostjapanische Erdbeben in der Fantasy-Form einer Reise zum Schließen von Türen gegen die Katastrophe direkt auseinander. Seine sorgfältige Hintergrundkunst von Ruinen und Regionalstädten in ganz Japan fügte Shinkais Landschaftsmethode als Blick auf verlorene Orte eine neue Bedeutung hinzu. Einschließlich der Debatte darüber, die Katastrophe zum Thema zu machen, wurde er zu Material für die Diskussion darüber, wie sich der Animationsfilm der gesellschaftlichen Erinnerung stellen sollte.",
    "it": "Diretto da Makoto Shinkai e uscito nel 2022, questo film ha affrontato i ricordi del Grande Terremoto del Giappone orientale attraverso la forma fantastica di un viaggio per chiudere porte contro il disastro. La sua attenta arte degli sfondi di rovine e città regionali in tutto il Giappone ha aggiunto un nuovo significato al metodo paesaggistico di Shinkai, come uno sguardo verso i luoghi perduti. Incluso il dibattito sul prendere il disastro come soggetto, è diventato materiale per la discussione su come il cinema d'animazione debba affrontare la memoria sociale."
   },
-  "popularity": 10.319,
-  "rating": 7.888,
+  "popularity": 9.486,
+  "rating": 7.883,
   "providers": {
    "AD": {
     "flatrate": [
@@ -50118,7 +50117,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 2022 erschienene Film unter der Regie des Originalautors Takehiko Inoue selbst baute die Präsenz der Basketballspiele des Mangas durch eine Verschmelzung von 3DCG und Handzeichnung neu auf. Seine Aufmerksamkeit für die Körperbewegung der Spieler, den Schweiß und die Geräusche des Spielfelds wurde als neuer Realismusstandard für Sport-Anime diskutiert. Dass ein Fortsetzungswerk, das lange nach dem Ende des Mangas eintraf, Zuschauer über Generationen hinweg versammelte, zeigte die kulturelle Beständigkeit eines populären Mangas der 1990er Jahre.",
    "it": "Uscito nel 2022 e diretto dallo stesso autore originale, Takehiko Inoue, questo film ha ricostruito la presenza delle partite di basket del manga attraverso una fusione di 3DCG e disegno a mano. La sua attenzione al movimento corporeo dei giocatori, al sudore e ai suoni del campo è stata discussa come un nuovo standard di realismo per l'anime sportivo. Il modo in cui un'opera di seguito, arrivata molto dopo la fine del manga, ha riunito pubblici di diverse generazioni ha mostrato il potere di permanenza culturale di un manga popolare degli anni Novanta."
   },
-  "popularity": 4.857,
+  "popularity": 4.551,
   "rating": 7.794,
   "providers": {
    "AG": {
@@ -50628,7 +50627,7 @@ window.ANIME_WORKS = [
    "de": "Dieser 2022 unter der Regie von Goro Taniguchi erschienene Film stellte Musik und Live-Auftritt ins Zentrum seiner Geschichte und erweiterte die Form eines Kinoeintrags durch die Zusammenarbeit mit realen Künstlern. Seine Struktur, in der der Film einer langlebigen Serie sowohl neue Handlungsentwicklungen als auch den Charakter eines Musikereignisses trug, erregte Aufmerksamkeit als reife Form des Media Mix. Seine Prämisse, das Singen selbst als narrative Kraft zu behandeln, spiegelt eine Ära wider, in der Musik die globale Popularität des Anime antreibt.",
    "it": "Diretto da Goro Taniguchi e uscito nel 2022, questo film ha posto la musica e l'esibizione dal vivo al centro della sua storia e ha ampliato la forma di un capitolo cinematografico attraverso la collaborazione con artisti reali. La sua struttura, in cui il film di una serie di lunga durata portava sia nuovi sviluppi della storia sia il carattere di un evento musicale, ha attirato l'attenzione come una forma matura di media mix. La sua premessa di trattare il canto stesso come un potere narrativo riflette un'epoca in cui la musica guida la popolarità globale dell'anime."
   },
-  "popularity": 5.386,
+  "popularity": 5.184,
   "rating": 7.2,
   "providers": {
    "AD": {
@@ -51022,7 +51021,6 @@ window.ANIME_WORKS = [
    },
    "IT": {
     "flatrate": [
-     "Timvision",
      "Crunchyroll",
      "Crunchyroll Amazon Channel"
     ],
@@ -51369,8 +51367,8 @@ window.ANIME_WORKS = [
    "de": "Dieser 2024 erschienene Film von Studio Durian unter der Leitung von Regisseur Kiyotaka Oshiyama adaptierte Tatsuki Fujimotos kurzen Manga zu einem 58-minütigen Werk mit handgezeichneten Linien, die ihre Rauheit behalten. Seine Geschichte von der Leidenschaft für das Zeichnen und von Verlust lädt zu einer selbstreferenziellen Lesart ein, die sich mit der Erfahrung der Schöpfer selbst überschneidet, und seine Dichte, die durch seine kurze Länge möglich wurde, wurde gelobt. Einschließlich seines Kino-Veröffentlichungsformats gilt er als Werk, das die Möglichkeiten eigenständiger Kino-Anime außerhalb großer Franchises zeigt.",
    "it": "Uscito nel 2024, questo film di Studio Durian, guidato dal regista Kiyotaka Oshiyama, ha adattato il manga breve di Tatsuki Fujimoto in un'opera di 58 minuti con linee disegnate a mano che conservano la loro ruvidità. La sua storia di passione per il disegno e di perdita invita a una lettura autoreferenziale che si sovrappone all'esperienza degli stessi creatori, e la sua densità, possibile grazie alla sua breve durata, è stata elogiata. Incluso il suo formato di uscita nelle sale, è posizionato come un'opera che mostra le possibilità dell'anime teatrale autonomo, al di fuori delle grandi franchise."
   },
-  "popularity": 9.956,
-  "rating": 8.244,
+  "popularity": 9.745,
+  "rating": 8.235,
   "providers": {
    "AD": {
     "flatrate": [
@@ -52083,7 +52081,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie und seit 1989 die am längsten laufende im US-Fernsehen: Über die Stadt Springfield und die Familie Simpson satirisiert sie seit über drei Jahrzehnten die amerikanische Gesellschaft selbst. Die Anime-Forschung sieht in ihr den Wendepunkt, an dem Prime-Time-Animation den Rahmen „für Kinder“ sprengte und erwachsenes Publikum sowie Gesellschaftskritik übernahm — das Gegenstück zum japanischen Late-Night-Anime (im späten Nachtprogramm ausgestrahlter Anime), eine Animation, die im Zentrum der Massenkultur blieb.",
    "it": "Una serie animata americana, la più longeva della TV statunitense dal 1989: attraverso Springfield e la famiglia Simpson ha fatto satira della società americana stessa per oltre tre decenni. Gli studi sull'animazione la considerano il punto di svolta in cui l'animazione in prima serata ruppe la cornice «per bambini» e si fece carico di pubblico adulto e critica sociale — l'inverso del modello giapponese dell'anime notturno (anime trasmesso in fascia notturna), un'animazione rimasta al centro della cultura di massa."
   },
-  "popularity": 324.959,
+  "popularity": 256.479,
   "rating": 8.03,
   "providers": {
    "AD": {
@@ -52566,8 +52564,8 @@ window.ANIME_WORKS = [
    "de": "Ein parallel zum TV-Finale entstandener Kinofilm: Hideaki Anno und Kazuya Tsurumaki bauten die introspektiven letzten beiden Episoden im Kinoformat neu auf und mischten groß angelegte Animation mit Fragmenten von Realfilm. Die Anime-Forschung sieht in diesem Akt selbst — ein durch Budget und Zeitplan begrenztes TV-Ende als Film neu zu machen — ein Ereignis, das das Verhältnis zwischen Werk und Publikum neu zu denken zwang, und einen Wendepunkt darin, dass japanischer Anime zum Gegenstand weltweiter Debatten wurde.",
    "it": "Un lungometraggio realizzato in parallelo al finale TV: Hideaki Anno e Kazuya Tsurumaki ricostruirono i due ultimi episodi introspettivi in scala cinematografica, mescolando animazione su larga scala e frammenti di live action. Gli studi sull'animazione considerano l'atto stesso — rifare come film un finale televisivo vincolato da budget e tempi — un evento che costrinse a ripensare il rapporto tra opera e pubblico, e una svolta nel diventare dell'anime giapponese oggetto di dibattito mondiale."
   },
-  "popularity": 18.294,
-  "rating": 8.254,
+  "popularity": 15.125,
+  "rating": 8.253,
   "providers": {
    "AD": {
     "flatrate": [
@@ -53366,7 +53364,7 @@ window.ANIME_WORKS = [
    "de": "Madhouse' Adaption von CLAMPs Manga, ein Meilenstein des Magical-Girl-Genres. Unter Morio Asakas sorgfältiger Regie steht das Versiegeln und Sammeln von Karten statt des Kampfes im Mittelpunkt, was die Magical-Girl-Figur über das Modell von Verwandlung und Kampf hinaus erweiterte. Die Anime-Forschung liest sie als den Punkt, an dem Mädchen-Anime der 1990er Charakter-Merchandising und echtes Erzählen in Balance brachte — und als Tor, das japanischen Anime zu jungen weiblichen Zuschauern im Ausland trug.",
    "it": "L'adattamento Madhouse del manga delle CLAMP, una pietra miliare del genere delle ragazze magiche. Sotto l'attenta regia di Morio Asaka, la storia si concentra sul sigillare e collezionare carte più che sul combattere, ampliando la figura della ragazza magica oltre il modello trasformati-e-combatti. Gli studi sull'animazione lo leggono come il punto in cui l'anime per ragazze degli anni Novanta bilanciò merchandising dei personaggi e narrazione vera — e come una porta che portò l'anime giapponese al giovane pubblico femminile all'estero."
   },
-  "popularity": 34.104,
+  "popularity": 31.928,
   "rating": 8.6,
   "providers": {
    "AT": {
@@ -53588,8 +53586,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie von Matt Groening, dem Schöpfer von The Simpsons: Ein 1999 eingefrorener Lieferbote erwacht im 31. Jahrhundert, und die Zukunft wird zur Linse der Satire. Die Anime-Forschung führt sie dafür an, dass sie Science-Fiction-Maschinerie zum Gefäß für Alltagskomödie machte — und dafür, wie sich die Lebensdauer einer TV-Zeichentrickserie streckte, die dank eines Kultpublikums Absetzung und Wiederkehr überlebte.",
    "it": "Una serie animata americana di Matt Groening, creatore di The Simpsons: un fattorino congelato nel 1999 si risveglia nel XXXI secolo e il futuro diventa una lente di satira. Gli studi sull'animazione la citano per aver trasformato l'apparato fantascientifico in veicolo di commedia quotidiana — e per il modo in cui la vita di un cartone TV si è allungata, sopravvivendo a cancellazione e ritorno grazie a un pubblico di culto."
   },
-  "popularity": 79.796,
-  "rating": 8.36,
+  "popularity": 73.055,
+  "rating": 8.358,
   "providers": {
    "AD": {
     "flatrate": [
@@ -54057,8 +54055,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie von Seth MacFarlane, gebaut auf provokanten Gags und schnellem Cutaway-Humor (eingeschobene Szenen). Sie wurde zu einem frühen Fall einer abgesetzten Zeichentrickserie, die durch ihre DVD-Verkäufe wiederbelebt wurde. Die Anime-Forschung sieht in ihr den Beleg für eine Ära, in der der Heimvideo-Zweitmarkt über das Schicksal einer Serie zu entscheiden begann — und eine Serie, die die Grenzen dessen verschob, was Erwachsenenanimation sagen durfte.",
    "it": "Una serie animata americana di Seth MacFarlane, costruita su gag provocatorie e un rapido umorismo a scene intercalate (cutaway). Divenne un caso precoce di cartone cancellato e poi revivido dalle vendite in DVD. Gli studi sull'animazione la considerano la prova di un'epoca in cui il mercato secondario dell'home video iniziò a decidere il destino delle serie — e una serie che spinse i confini di ciò che l'animazione adulta poteva dire."
   },
-  "popularity": 241.976,
-  "rating": 7.419,
+  "popularity": 210.516,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -54520,8 +54518,8 @@ window.ANIME_WORKS = [
    "de": "Sunrises Adaption von Rumiko Takahashis Sengoku-Märchen, die über vier Jahre in einem Sendeplatz am Sonntagabend lief und Folklore und Epochengeschichte einem breiten Kinderpublikum nahebrachte. Die Anime-Forschung liest sie als Standardform der langen Jungen- und Mädchenserien um 2000, synchronisiert mit einem langen wöchentlichen Manga — und ihre Struktur der Scherben-Sammelquest als Motor, der diese Länge trug.",
    "it": "L'adattamento Sunrise della fiaba Sengoku di Rumiko Takahashi, trasmesso per oltre quattro anni in una fascia della domenica sera, che portò folclore e storia d'epoca a un vasto pubblico di bambini. Gli studi sull'animazione lo leggono come la forma standard delle lunghe serie per ragazzi e ragazze intorno al 2000, sincronizzate con un lungo manga settimanale — e la sua struttura di ricerca dei frammenti come il motore che ne sostenne la durata."
   },
-  "popularity": 53.636,
-  "rating": 8.565,
+  "popularity": 45.776,
+  "rating": 8.564,
   "providers": {
    "AR": {
     "flatrate": [
@@ -54794,8 +54792,8 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs Adaption von Kiyohiko Azumas Vier-Panel-Manga, ein Ursprungspunkt der „Slice of Life“-Schule. Ihre Methode — ereignislose Schultage, getragen von Timing und Synchronspiel — wurde zur Vorlage des Genres, das später in Japan nichijō-kei oder „iyashikei“ (wohltuend) genannt wurde. Die Anime-Forschung sieht darin eine Methodik, Vier-Panel-Gags auf TV-Länge zu übersetzen, und einen Ausgangspunkt einer Fankultur, die Charakterbeziehungen selbst konsumiert.",
    "it": "L'adattamento J.C.STAFF del manga a quattro vignette di Kiyohiko Azuma, un punto d'origine della scuola «slice of life» (vita quotidiana). Il suo metodo — giornate scolastiche senza eventi rette da tempi e recitazione vocale — divenne il modello del genere poi chiamato nichijō-kei o «iyashikei» (rilassante) in Giappone. Gli studi sull'animazione lo considerano una metodologia per tradurre gag a quattro vignette nella durata televisiva, e un punto di partenza di una cultura fan che consuma le relazioni stesse tra i personaggi."
   },
-  "popularity": 17.213,
-  "rating": 7.888,
+  "popularity": 14.137,
+  "rating": 7.9,
   "providers": {
    "AT": {
     "flatrate": [
@@ -54896,8 +54894,8 @@ window.ANIME_WORKS = [
    "de": "Madhouse' getreue, 74 Folgen umfassende Adaption von Naoki Urasawas Spannungsmanga, die Dr. Tenmas Sühne-Reise durch Europa am Ende des Kalten Krieges folgt. Die Anime-Forschung sieht darin den Beweis, dass Late-Night-Anime (für Erwachsene im Nachtprogramm ausgestrahlte Serien) vollwertiges Drama tragen konnte, wobei die Treue ihrer Übertragung von der Seite auf den Bildschirm den Kern ihres Rufs bildet — eine Stellung, die im Streaming-Zeitalter nur wuchs.",
    "it": "Il fedele adattamento Madhouse in 74 episodi del manga di suspense di Naoki Urasawa, che segue il viaggio di espiazione del Dr. Tenma nell'Europa della fine della Guerra Fredda. Gli studi sull'animazione lo considerano la prova che l'anime notturno (serie trasmesse in fascia notturna per adulti) poteva reggere un dramma a pieno titolo, con la fedeltà della trasposizione dalla pagina allo schermo al centro della sua reputazione — una posizione cresciuta ulteriormente nell'era dello streaming."
   },
-  "popularity": 55.44,
-  "rating": 8.5,
+  "popularity": 47.448,
+  "rating": 8.516,
   "providers": {
    "AD": {
     "flatrate": [
@@ -55600,8 +55598,8 @@ window.ANIME_WORKS = [
    "de": "Pierrots langlaufende Adaption von Tite Kubos Manga. Ihre Schwertkämpfe in der Soul Society — der Welt der Soul Reaper (Seelenmäher) — und die in Kubos Modesinn verwurzelten Charakterdesigns gewannen ihr eine treue Anhängerschaft im Ausland. Die Anime-Forschung liest sie als Vertreterin der 2000er, als Adaptionen aus dem Weekly Shōnen Jump einen Weltmarkt vorauszusetzen begannen, und als Modell des Medienmix, der einen langen TV-Lauf mit Filmen und Spielen verbindet.",
    "it": "Il longevo adattamento Pierrot del manga di Tite Kubo. I suoi combattimenti con la spada nella Soul Society — il mondo dei Soul Reaper (mietitori di anime) — e i design dei personaggi radicati nel senso della moda di Kubo le valsero un pubblico devoto all'estero. Gli studi sull'animazione la leggono come rappresentativa degli anni 2000, quando gli adattamenti di Weekly Shōnen Jump iniziarono a presupporre un mercato mondiale, e come modello del media mix che lega una lunga messa in onda TV a film e giochi."
   },
-  "popularity": 135.506,
-  "rating": 8.347,
+  "popularity": 124.201,
+  "rating": 8.346,
   "providers": {
    "AD": {
     "flatrate": [
@@ -56135,8 +56133,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie: eine Familienkomödie über CIA-Agent Stan Smith, seine Familie und den Außerirdischen Roger, der auf ihrem Dachboden lebt. Aus demselben Seth-MacFarlane-Stall wie Family Guy, setzt sie stattdessen auf kumulatives Charaktererzählen. Die Anime-Forschung nutzt sie, um die innere Differenzierung der Erwachsenenanimation zu zeigen — eine Spaltung zwischen Gagdichte-Maschinen und Serien, die von Charakterdrama getragen werden.",
    "it": "Una serie animata americana: una commedia domestica sull'agente della CIA Stan Smith, la sua famiglia e l'alieno Roger che vive nella loro soffitta. Dalla stessa scuderia di Seth MacFarlane di Family Guy, si appoggia invece a una narrazione cumulativa dei personaggi. Gli studi sull'animazione la usano per mostrare la differenziazione interna dell'animazione adulta — una divisione tra macchine a densità di gag e serie sostenute dal dramma dei personaggi."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -56599,7 +56597,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie auf doppelter Spur — die Sommerprojekte zweier erfinderischer Brüder und die Geheimagenten-Missionen ihres Schnabeltiers — mit einer Musiknummer in fast jeder Folge. Die Anime-Forschung schätzt ihr Design dafür, dass es ein starres, wiederholtes Format zum Stil statt zum Makel macht: ein Modell für das Vertrauen, das eine Formel im Kinderfernsehen gewinnen kann. 2025 kehrte sie mit einer neuen Staffel zurück.",
    "it": "Una serie animata americana costruita su un doppio binario — i progetti estivi di due fratelli inventivi e le missioni da agente segreto del loro ornitorinco domestico — con un numero musicale in quasi ogni episodio. Gli studi sull'animazione ne apprezzano il disegno per aver trasformato un formato ripetuto e rigido in uno stile anziché un difetto: un modello della fiducia che una formula può guadagnarsi nella TV per bambini. È tornata con una nuova stagione nel 2025."
   },
-  "popularity": 106.295,
+  "popularity": 94.588,
   "rating": 7.887,
   "providers": {
    "AD": {
@@ -57067,7 +57065,7 @@ window.ANIME_WORKS = [
    "de": "Die siebenjährige Fortsetzung von Naruto, die parallel zur zweiten Hälfte des Mangas lief, während sich die Geschichte zu einem totalen Krieg in der Ninja-Welt ausweitete. Die Anime-Forschung sieht darin ein Paradebeispiel der Ära, in der anime-originale Episoden — Geschichten, die erfunden wurden, um das Tempo gegenüber einer wöchentlichen Vorlage anzupassen — die Lebensader langer Serien waren, und ein Zeugnis dafür, wie sich diese Praxis mit der Verbreitung gleichzeitigen Auslands-Streamings veränderte.",
    "it": "Il seguito settennale di Naruto, andato in onda accanto alla seconda metà del manga mentre la storia si espandeva in una guerra totale nel mondo ninja. Gli studi sull'animazione lo considerano un esempio primario dell'epoca in cui gli episodi originali dell'anime — storie inventate per regolare il ritmo rispetto a una fonte settimanale — erano l'ancora di salvezza delle lunghe serie, e una testimonianza di come quella pratica cambiò con la diffusione dello streaming simultaneo all'estero."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -57941,7 +57939,7 @@ window.ANIME_WORKS = [
    "de": "Das entscheidende Werk bei der Herausbildung des Hausstils von Akiyuki Shinbo und Shaft: Gespräche zwischen einem verzweifelten Lehrer und seiner exzentrischen Klasse, inszeniert mit extremen Kompositionen, kühner Hintergrundkunst und eingefügtem Text — die als „Shaft-Regie“ bekannte Handschrift. Die Anime-Forschung sieht darin den Wendepunkt, an dem die Autorschaft eines Regisseurs zur Studiomarke wurde, und eine gelungene Übersetzung verbaler Komödie in visuellen Stil.",
    "it": "L'opera decisiva nella formazione dello stile di casa di Akiyuki Shinbo e Shaft: conversazioni tra un insegnante disperato e la sua eccentrica classe, messe in scena con composizioni estreme, un'audace arte degli sfondi e testo inserito — la firma chiamata «regia Shaft». Gli studi sull'animazione la collocano come il punto di svolta in cui l'autorialità di un regista divenne marchio di studio, e una riuscita traduzione della comicità verbale in stile visivo."
   },
-  "popularity": 20.785,
+  "popularity": 20.869,
   "rating": 7.2,
   "providers": {
    "JP": {
@@ -58017,7 +58015,7 @@ window.ANIME_WORKS = [
    "de": "Madhouse' Adaption von Nobuyuki Fukumotos Glücksspiel-Manga: tödliche Spiele, um eine Schuld zu begleichen, und eine psychologische Erzählung, symbolisiert durch den berühmten, als Text gerenderten Soundeffekt „zawa… zawa…“. Die Anime-Forschung analysiert, wie ihre Regelerklärungen und gedehnte innere Zeit aus minimalen Einheiten Spannung aufbauen — und markiert sie als Ausgangspunkt des Fukumoto-Adaptionsbooms, Realfilme eingeschlossen.",
    "it": "L'adattamento Madhouse del manga sul gioco d'azzardo di Nobuyuki Fukumoto: giochi mortali per saldare un debito e una narrazione psicologica simboleggiata dal famoso effetto sonoro «zawa… zawa…» reso in testo. Gli studi sull'animazione analizzano come le sue spiegazioni delle regole e il tempo interiore dilatato costruiscano la suspense a partire da unità minime — e lo segnano come il punto di partenza del boom di adattamenti di Fukumoto, film live action inclusi."
   },
-  "popularity": 23.651,
+  "popularity": 23.157,
   "rating": 8.083,
   "providers": {
    "AD": {
@@ -58482,8 +58480,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die als Film-Tie-in begann und in sieben Staffeln die Lücken der Klonkriege füllte. Die Anime-Forschung diskutiert sie als führenden Fall medienübergreifenden Weltbaus: Eine TV-Zeichentrickserie erweiterte eine Realfilm-Saga, bis ihre eigenen Figuren — vor allem Ahsoka Tano — in den Realfilm zurückimportiert wurden. Ihre finale Staffel war selbst eine für das Streaming-Zeitalter gemachte Wiederkehr.",
    "it": "Una serie animata americana iniziata come tie-in dei film e durata sette stagioni a colmare i vuoti delle Guerre dei Cloni. Gli studi sull'animazione la discutono come caso di spicco di costruzione di mondo transmediale: un cartone TV che espande una saga cinematografica live action finché i suoi stessi personaggi — Ahsoka Tano soprattutto — furono reimportati nel live action. La sua stagione finale fu essa stessa un ritorno realizzato per l'era dello streaming."
   },
-  "popularity": 81.937,
-  "rating": 8.454,
+  "popularity": 68.787,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -58944,8 +58942,8 @@ window.ANIME_WORKS = [
    "de": "Der zweite Teil der Rebuild-of-Evangelion-Tetralogie, die mehr als ein Jahrzehnt nach der TV-Serie begann. Er durchläuft vertraute Szenen, während die Geschichte still abweicht und die eigene Erinnerung des Publikums zum Mittel macht. Die Anime-Forschung sieht in seiner „Rebuild“-Methode — Remake und Fortsetzung zu verwischen — einen Wendepunkt darin, wie Franchises gemacht werden konnten, untrennbar vom Experiment, sie über eine neue Firma, Khara, zu betreiben.",
    "it": "Il secondo della tetralogia Rebuild of Evangelion, avviata più di un decennio dopo la serie TV. Ripercorre scene familiari mentre la storia diverge in silenzio, trasformando la memoria stessa del pubblico in un dispositivo. Gli studi sull'animazione considerano il suo metodo «rebuild» — sfumare remake e sequel — un punto di svolta nel modo di fare le franchise, inseparabile dall'esperimento di gestirlo tramite una nuova società, Khara."
   },
-  "popularity": 4.572,
-  "rating": 7.823,
+  "popularity": 6.043,
+  "rating": 7.822,
   "providers": {
    "AD": {
     "flatrate": [
@@ -59781,7 +59779,7 @@ window.ANIME_WORKS = [
    "de": "Eine zweite Adaption, die im Schritt mit dem Abschluss von Hiromu Arakawas Manga entstand: Wo die Version von 2003 ihre Vorlage überholte und abwich, konnte diese von Anfang an gegen die ganze Geschichte entworfen werden. Die Anime-Forschung schätzt den seltenen kontrollierten Vergleich — zwei Anime derselben Vorlage, die definieren, was Adaption bedeutet — und schreibt Bones' Action-Animation und ihrem Langform-Aufbau zu, den Weltstandard für Shōnen-Manga-Anime angehoben zu haben.",
    "it": "Un secondo adattamento realizzato al passo con la conclusione del manga di Hiromu Arakawa: dove la versione del 2003 superò la fonte e divergé, questa poté essere progettata fin dall'inizio sull'intera storia. Gli studi sull'animazione apprezzano il raro confronto controllato — due anime della stessa fonte che definiscono cosa significa adattare — e attribuiscono all'animazione d'azione di Bones e alla sua costruzione di lungo formato l'aver alzato lo standard mondiale dell'anime da manga shōnen."
   },
-  "popularity": 59.501,
+  "popularity": 49.18,
   "rating": 8.721,
   "providers": {
    "AE": {
@@ -60272,8 +60270,8 @@ window.ANIME_WORKS = [
    "de": "Ein Original-Anime von Jun Maeda vom Visual-Novel-Studio Key: eine Schule im Jenseits und Live-Szenen der fiktiven Mädchenband Girls Dead Monster zogen große Aufmerksamkeit auf sich. Die Anime-Forschung liest ihn als Symbol der Bewegung der späten 2000er, in der Autoren von Spielmarken zum originalen TV-Anime wechselten, und als Werk, das das Musik-Medienmix-Modell verbreitete, in dem Songs einer fiktiven Band in den realen CD-Markt-Charts landen.",
    "it": "Un anime originale scritto da Jun Maeda dello studio di visual novel Key: una scuola nell'aldilà e le scene dal vivo della girl band di finzione Girls Dead Monster attirarono ampia attenzione. Gli studi sull'animazione lo leggono come simbolo del movimento di fine anni 2000 degli autori di marchi di giochi verso l'anime TV originale, e come opera che diffuse il modello di media mix musicale in cui le canzoni di una band fittizia entrano nelle classifiche del mercato reale dei CD."
   },
-  "popularity": 11.589,
-  "rating": 7.9,
+  "popularity": 10.374,
+  "rating": 7.869,
   "providers": {
    "AG": {
     "flatrate": [
@@ -60607,7 +60605,7 @@ window.ANIME_WORKS = [
    "de": "Eine Familienrestaurant-Komödie nach Karino Takatsus Vier-Panel-Manga, die in Hokkaido spielt und ihren Humor aus dem Zusammenspiel des Personals zieht. Die Anime-Forschung zählt sie zu den Werken, die Vier-Panel-Alltagskomödie zu einem stabilen Bestandteil des Late-Night-Anime machten, bemerkenswert auch für ihr Lokalkolorit — eine reale regionale Kulisse — und für eine sanfte Serienerweiterung in Fortsetzungen und Spin-offs.",
    "it": "Una commedia da ristorante familiare tratta dal manga a quattro vignette di Karino Takatsu, ambientata in Hokkaido, che ricava il suo umorismo dall'interazione del personale. Gli studi sull'animazione la collocano tra le opere che resero la commedia quotidiana a quattro vignette un elemento stabile dell'anime notturno, notevole anche per il colore locale — un'ambientazione regionale reale — e per una dolce espansione in sequel e spin-off."
   },
-  "popularity": 20.477,
+  "popularity": 18.615,
   "rating": 8.1,
   "providers": {
    "AR": {
@@ -60781,8 +60779,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie über die Familie Belcher und ihr Burger-Restaurant, gezeichnet mit handgemachter Textur und getaktet wie improvisierte Konversation. Die Anime-Forschung führt sie als Beweis an, dass Erwachsenenanimation Langlebigkeit nicht nur durch scharfe Satire, sondern durch familiäre Wärme und Musiknummern gewinnen kann — ein Modell von TV-Animation, getragen von Synchronspiel und Drehbuch.",
    "it": "Una serie animata americana sulla famiglia Belcher e la loro hamburgheria, disegnata con una texture artigianale e ritmata come una conversazione improvvisata. Gli studi sull'animazione la citano come prova che l'animazione adulta può guadagnarsi la longevità non solo con la satira tagliente, ma con il calore familiare e i numeri musicali — un modello di animazione TV retta da recitazione vocale e scrittura."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -60926,7 +60924,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -60965,7 +60965,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -61234,7 +61235,7 @@ window.ANIME_WORKS = [
    "de": "Toei Animations Adaption von Mitsutoshi Shimabukuro Gourmet-Abenteuer-Manga, die fast drei Jahre in einem Sendeplatz am Sonntagmorgen lief. Die Anime-Forschung liest sie als Fall, in dem Toei — ein Studio mit langer Kinderprogramm-Tradition — einen Shōnen-Jump-Titel zum Gesicht seiner Morgenreihe machte, und als Zeugnis dafür, wie eine Essens-und-Abenteuer-Prämisse Tie-ins von Spielzeug bis Snacks erzeugte. Die Besetzung des Veteranen Yuji Mitsuya als Held wurde selbst viel diskutiert.",
    "it": "L'adattamento Toei Animation del manga di avventura gastronomica di Mitsutoshi Shimabukuro, trasmesso per quasi tre anni in una fascia della domenica mattina. Gli studi sull'animazione lo leggono come il caso di Toei — uno studio con lunga tradizione di fasce per bambini — che colloca un titolo Shōnen Jump come volto della sua offerta mattutina, e come testimonianza di come una premessa di cibo e avventura abbia generato tie-in dai giocattoli agli snack. La scelta del veterano Yuji Mitsuya come eroe fu di per sé molto discussa."
   },
-  "popularity": 42.858,
+  "popularity": 36.626,
   "rating": 7.5,
   "providers": {
    "AR": {
@@ -61500,7 +61501,7 @@ window.ANIME_WORKS = [
    "de": "Sunrises originale Heldenserie, deren Helden echte Sponsorenlogos tragen — ein kühnes Design, das Werbung innerhalb der Fiktion mit Werbung außerhalb überlagert. Die Anime-Forschung schätzt diese Selbstreferenz, die die kommerzielle Struktur von Heldenshows in die Geschichte selbst faltet, und markiert die Serie als Rezeptions-Wendepunkt: Die Intensität ihrer weiblichen Fangemeinde trieb Fortsetzungen und Bühnenadaptionen an. Ihre Mischung aus CG und handgezeichneten Heldenanzügen dokumentiert auch die Technik der Zeit.",
    "it": "La serie originale di eroi di Sunrise, i cui eroi indossano loghi di sponsor reali — un disegno audace che sovrappone la pubblicità dentro la finzione a quella fuori. Gli studi sull'animazione apprezzano questa autoreferenzialità, che piega la struttura commerciale degli show di eroi dentro la storia stessa, e segnano la serie come una svolta nella ricezione: l'intensità del suo pubblico femminile spinse sequel e adattamenti teatrali. Il suo mix di CG e costumi da eroe disegnati a mano documenta anche la tecnica del periodo."
   },
-  "popularity": 26.276,
+  "popularity": 21.258,
   "rating": 6.8,
   "providers": {
    "AD": {
@@ -62243,8 +62244,8 @@ window.ANIME_WORKS = [
    "de": "Kyoto Animations Umsetzung von Keiichi Arawis Manga, ein Extrempunkt der Alltagskomödie: Ketten surrealer Gags, gezeichnet mit der vollen Präzision des Studios, wobei die Lücke zwischen trivialem Inhalt und ernstem Handwerk den Witz selbst bildet. Die Anime-Forschung sieht darin den Moment, in dem „exzessive Animation“ zum Stil der Alltagskomödie wurde — und man erinnert sich ihrer als Slow-Burn-Hit, dessen Ruf nach der Ausstrahlung durch Mundpropaganda wuchs.",
    "it": "La versione Kyoto Animation del manga di Keiichi Arawi, un punto estremo della commedia quotidiana: catene di gag surreali disegnate con tutta la precisione dello studio, il divario tra contenuto banale e mestiere serio a formare la battuta stessa. Gli studi sull'animazione lo considerano il momento in cui l'«animazione eccessiva» divenne uno stile nella commedia quotidiana — ed è ricordato come un successo a lenta combustione, la cui reputazione crebbe per passaparola dopo la trasmissione."
   },
-  "popularity": 14.435,
-  "rating": 8.4,
+  "popularity": 11.959,
+  "rating": 8.453,
   "providers": {
    "AE": {
     "flatrate": [
@@ -62597,8 +62598,8 @@ window.ANIME_WORKS = [
    "de": "Madhouse' zweite Adaption von Yoshihiro Togashis Manga, die trotz der langen Pausen der Vorlage über alle 148 Episoden bis zum Ende der Geschichte geführt wurde — eine ungewöhnliche planerische Leistung. Die Anime-Forschung würdigt ihre stabile Versorgung mit hochwertiger Animation über einen langen Lauf und ihre visuelle Organisation komplexer Systeme wie der Nen-Kräfte des Mangas; durch Auslands-Streaming wurde sie weltweit zu einem der Referenzwerke des Shōnen-Anime.",
    "it": "Il secondo adattamento Madhouse del manga di Yoshihiro Togashi, portato lungo tutti i 148 episodi fino alla fine della storia nonostante le lunghe pause della fonte — un'insolita impresa di programmazione. Gli studi sull'animazione ne apprezzano la fornitura stabile di animazione di qualità in una lunga messa in onda e l'organizzazione visiva di sistemi complessi come i poteri Nen del manga; tramite lo streaming estero divenne una delle opere di riferimento dell'anime shōnen nel mondo."
   },
-  "popularity": 103.259,
-  "rating": 8.665,
+  "popularity": 80.523,
+  "rating": 8.664,
   "providers": {
    "AD": {
     "flatrate": [
@@ -63370,8 +63371,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie: Der Sommerurlaub von Zwillingen, verwoben mit Chiffren und urbanen Legenden, der zugleich eine Kinderoberfläche und einen Erwachsenenmechanismus hält. Die Anime-Forschung schätzt ihr Design — ein kompakter, auf Abschluss geplanter Lauf über zwei Staffeln — dafür, dass es ihre gepflanzten Rätsel einlösbar machte, und diskutiert sie als führenden Fall partizipativer Rezeption, bei der Zuschauer Hinweise Bild für Bild entschlüsselten und so in die TV-Animation eintraten.",
    "it": "Una serie animata americana: la vacanza estiva di due gemelli intrecciata a cifrari e leggende urbane, che tiene insieme una superficie per bambini e un meccanismo adulto. Gli studi sull'animazione ne apprezzano il disegno — una corsa compatta di due stagioni pianificata per concludersi — per aver reso riscattabili i suoi misteri seminati, e la discutono come caso di spicco di ricezione partecipativa, con spettatori che decodificano indizi fotogramma per fotogramma, entrando nell'animazione TV."
   },
-  "popularity": 60.038,
-  "rating": 8.623,
+  "popularity": 60.704,
+  "rating": 8.622,
   "providers": {
    "AD": {
     "flatrate": [
@@ -63832,7 +63833,7 @@ window.ANIME_WORKS = [
    "de": "david productions Adaption von Cocoa Fujiwaras Manga, die in einem Herrenhaus von Menschen mit Yōkai-Abstammung (übernatürliche Wesen) spielt. Die Anime-Forschung ordnet sie in die Zeit ein, in der sich Shōjo-Manga-Adaptionen im Late-Night-Anime ausbreiteten, und merkt an, wie ihre „Secret Service“-Leibwächter-Anlage zum Mittel für Geschichten über Beschützer und Beschützte wurde. Ihre polierten Bilder und dekadente Atmosphäre gewannen ihr eine treue Anhängerschaft.",
    "it": "L'adattamento david production del manga di Cocoa Fujiwara, ambientato in una villa di umani con ascendenza yōkai (creatura soprannaturale). Gli studi sull'animazione lo collocano nel periodo in cui gli adattamenti di manga shōjo si diffusero nell'anime notturno, e notano come il suo dispositivo di guardie del corpo «Secret Service» sia diventato uno strumento per storie su protettori e protetti. Le sue immagini curate e l'atmosfera decadente le guadagnarono un pubblico devoto."
   },
-  "popularity": 5.192,
+  "popularity": 4.904,
   "rating": 7.846,
   "providers": {
    "JP": {
@@ -63917,7 +63918,7 @@ window.ANIME_WORKS = [
    "de": "Nach Reki Kawaharas Light Novels: Ein Todesspiel in einer VR-Welt wurde zum Welthit, indem es die Grenze zwischen Online-Spielen und Realität infrage stellte. Die Anime-Forschung verortet es an der Wasserscheide kurz vor dem Isekai-Boom (in eine andere Welt versetzt), wobei seine Spiel-UI und Werte auf dem Bildschirm die Grammatik des folgenden Genres setzten. A-1 Pictures' urbane Action-Animation steht im Zentrum seines Rufs.",
    "it": "Dalle light novel di Reki Kawahara: un gioco mortale dentro un mondo in VR divenne un successo mondiale mettendo in questione il confine tra giochi online e realtà. Gli studi sull'animazione lo collocano allo spartiacque appena prima del boom isekai (trasportato in un altro mondo), con la sua UI di gioco e le statistiche a schermo a fissare la grammatica del genere seguito. L'animazione d'azione urbana di A-1 Pictures è centrale nella sua reputazione."
   },
-  "popularity": 47.334,
+  "popularity": 43.698,
   "rating": 8.144,
   "providers": {
    "AD": {
@@ -64112,7 +64113,6 @@ window.ANIME_WORKS = [
      "Akibapass"
     ],
     "buy": [
-     "Amazon Video",
      "Akibapass"
     ]
    },
@@ -64742,8 +64742,8 @@ window.ANIME_WORKS = [
    "de": "Der Ausgangspunkt von david productions Teil-für-Teil-Adaption von Hirohiko Arakis langlaufendem Manga. Die Übersetzung der Soundeffekt-Schriftzüge und Posen der Vorlage in visuellen Stil — und der Wechsel von Zeichnung und Musik mit jedem Teil — spiegelt die Generationenstruktur des Mangas selbst. Die Anime-Forschung markiert sie als Symbol der Ära, in der „die ganze Serie zu adaptieren“ zu einem tragfähigen Langzeitplan wurde, gelobt für die Balance zwischen Treue zur Zeichnung und erfinderischer Regie.",
    "it": "Il punto di partenza dell'adattamento parte per parte di david production del longevo manga di Hirohiko Araki. Tradurre le scritte degli effetti sonori e le pose della fonte in stile visivo — e cambiare disegno e musica a ogni parte — rispecchia la struttura generazionale del manga stesso. Gli studi sull'animazione lo segnano come simbolo dell'era in cui «adattare l'intera serie» divenne un piano praticabile a lungo termine, lodato per l'equilibrio tra fedeltà al disegno e regia inventiva."
   },
-  "popularity": 98.706,
-  "rating": 8.5,
+  "popularity": 88.353,
+  "rating": 8.54,
   "providers": {
    "AD": {
     "flatrate": [
@@ -65705,7 +65705,7 @@ window.ANIME_WORKS = [
    "de": "Kyoto Animations Adaption von Honobu Yonezawas Romanen des Clubs für klassische Literatur unter Regie von Yasuhiro Takemoto: kleine Alltagsrätsel, mit akribischer Regie und Animation dargestellt, die den langsamen Wandel eines energiesparenden Helden verfolgen. Die Anime-Forschung schätzt, wie sie die feine Körnung jugendlichen Gefühls statt Rätsellösens zum eigentlichen Thema machte — eine Linie von „Alltagsmysterien“ eröffnend — und markiert sie als Höhepunkt von KyoAnis Regieästhetik.",
    "it": "L'adattamento Kyoto Animation dei romanzi del Club di Letteratura Classica di Honobu Yonezawa, diretto da Yasuhiro Takemoto: piccoli misteri quotidiani resi con regia e animazione meticolose, seguendo il lento cambiamento di un eroe risparmiatore di energia. Gli studi sull'animazione apprezzano come abbia reso la grana fine del sentimento adolescenziale, più che la risoluzione di enigmi, il suo vero tema — aprendo una linea di opere di «mistero quotidiano» — e lo segnano come un punto alto dell'estetica registica di KyoAni."
   },
-  "popularity": 17.298,
+  "popularity": 17.459,
   "rating": 8.086,
   "providers": {
    "AT": {
@@ -65973,8 +65973,8 @@ window.ANIME_WORKS = [
    "de": "Der dritte Rebuild-Film, ein absichtlich desorientierendes Werk, das weit von der ursprünglichen Spur in eine ruinierte Welt vierzehn Jahre später abweicht. Die Anime-Forschung diskutiert seine selbstreferenzielle Wendung — eine Reboot-Erzählung, die die eigenen Erwartungen des Publikums zu ihrem Thema macht — und wie die Meinungsspaltung den Status der Franchise als „Ereignis“ erneuerte. Das Verhältnis zwischen den Produktionsumständen und der Rauheit des Films wird selbst untersucht.",
    "it": "Il terzo film di Rebuild, un'opera deliberatamente disorientante che si allontana molto dalla pista originale verso un mondo in rovina quattordici anni dopo. Gli studi sull'animazione discutono la sua svolta autoreferenziale — una narrativa di reboot che rende le aspettative stesse del pubblico il suo tema — e come la divisione delle opinioni abbia rinnovato lo status della franchise come «evento». Il rapporto tra le circostanze della produzione e la ruvidità del film è esso stesso studiato."
   },
-  "popularity": 4.013,
-  "rating": 7.192,
+  "popularity": 4.766,
+  "rating": 7.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -66776,8 +66776,8 @@ window.ANIME_WORKS = [
    "de": "Nach Satoshi Wagaharas Light Novels: eine umgekehrte Prämisse, in der ein Dämonenlord aus einer anderen Welt an der Theke eines Tokioter Fast-Food-Ladens arbeitet, animiert von White Fox. Die Anime-Forschung schreibt ihrem „Reverse-Isekai“-Muster — einen Fantasy-Herrscher in die Realitäten japanischer Löhne und Mieten fallen zu lassen — zu, die spätere Diversifizierung der Isekai-Geschichten vorweggenommen zu haben. Ihre Aufmerksamkeit für Geld und Arbeit zog über die Komödie hinaus Sympathie an.",
    "it": "Dalle light novel di Satoshi Wagahara: una premessa rovesciata in cui un signore dei demoni di un altro mondo lavora al banco di un fast food a Tokyo, animata da White Fox. Gli studi sull'animazione attribuiscono al suo schema di «isekai inverso» — far cadere un sovrano fantasy nelle realtà di salari e affitti giapponesi — l'aver anticipato la successiva diversificazione delle storie isekai. La sua attenzione a denaro e lavoro attirò simpatia oltre la commedia."
   },
-  "popularity": 19.078,
-  "rating": 7.363,
+  "popularity": 17.535,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -67440,7 +67440,7 @@ window.ANIME_WORKS = [
    "de": "Gonzos Komödien-Adaption von Gen Sarashinas Light Novel: Ein bücherbesessener junger Mann wird als Dackel wiedergeboren und trifft die Autorin, die er verehrt. Die Anime-Forschung verzeichnet sie als typischen Late-Night-Titel der frühen 2010er, der mit einem einzigen ausgefallenen Hook konkurrierte, und bewahrt die Atmosphäre einer Zeit, in der eine High-Concept-Prämisse mehr Aufmerksamkeit zog als Handwerk — ein Dokument ihres Moments ebenso wie eine Komödie.",
    "it": "L'adattamento comico Gonzo della light novel di Gen Sarashina: un giovane ossessionato dai libri rinasce come bassotto e incontra l'autrice che idolatra. Gli studi sull'animazione lo registrano come un tipico titolo notturno dei primi anni 2010 in gara con un unico gancio stravagante, preservando l'atmosfera di un periodo in cui una premessa ad alto concetto attirava più attenzione del mestiere — un documento del suo momento oltre che una commedia."
   },
-  "popularity": 3.123,
+  "popularity": 3.595,
   "rating": 6.306,
   "providers": {
    "AD": {
@@ -67961,7 +67961,7 @@ window.ANIME_WORKS = [
    "de": "Ein Kurzformat-Gag-Anime unter Regie des Manga-Autors selbst, Itsuki Imazaki, in Episoden von wenigen Minuten. Er nimmt die lockere Luft der Vier-Panel-Vorlage an, einschließlich ihres handgemachten Low-Budget-Gefühls. Die Anime-Forschung verortet ihn im Ökosystem der Kurz-Anime der 2010er — kurze Komödienformate für TV-Streifen und Streaming — und als Beispiel dōjin-artiger Produktion, bei der der Originalautor persönlich die Adaption übernimmt.",
    "it": "Un anime di gag in formato breve diretto dall'autore stesso del manga, Itsuki Imazaki, in episodi di pochi minuti. Abbraccia l'aria rilassata della fonte a quattro vignette, inclusa la sua sensazione artigianale a basso budget. Gli studi sull'animazione lo collocano nell'ecosistema degli anime brevi degli anni 2010 — brevi formati comici per strisce TV e streaming — e come esempio di produzione di tipo dōjin, in cui l'autore originale si occupa personalmente dell'adattamento."
   },
-  "popularity": 6.61,
+  "popularity": 5.578,
   "rating": 5.769,
   "providers": {
    "AD": {
@@ -68703,7 +68703,7 @@ window.ANIME_WORKS = [
    "de": "AIC Classics Adaption von Enokizus Manga, ein Schuldorama über ein Mädchen, das Gedanken lesen kann, eingehüllt in die leichte komische Handschrift von Regisseur Masahiko Ohta. Die Anime-Forschung liest ihre Behandlung der Telepathie nicht als bequeme Kraft, sondern als schmerzhafte Art, Distanz zu anderen zu messen — ein Beispiel für Fähigkeitsgeschichten, die sich nach innen wenden. Der Kontrast zwischen ihrer niedlichen Oberfläche und dem schweren Thema ist charakteristisch für die Alltagsdramen der Zeit.",
    "it": "L'adattamento AIC Classic del manga di Enokizu, un dramma scolastico su una ragazza che può leggere le menti, avvolto nel leggero tocco comico del regista Masahiko Ohta. Gli studi sull'animazione leggono il suo trattamento della telepatia non come un potere comodo, ma come un modo doloroso di misurare la distanza dagli altri — un esempio di storie di abilità che si rivolgono verso l'interno. Il contrasto tra la sua superficie carina e il tema pesante è caratteristico dei drammi quotidiani del periodo."
   },
-  "popularity": 6.572,
+  "popularity": 8.528,
   "rating": 7.0,
   "providers": {
    "AR": {
@@ -68964,8 +68964,8 @@ window.ANIME_WORKS = [
    "de": "A-1 Pictures' Adaption von Karino Takatsus Rathaus-Komödie — ein seltener Anime über Beamte, der seinen Humor in den Details der Schalterarbeit findet. Die Anime-Forschung ordnet sie in die Ausbreitung des „Arbeitsplatz-Anime“ von Fantasy- und Schulschauplätzen zu realen Berufen ein und merkt die locker geteilte Welt mit Wagnaria!! derselben Autorin als Beispiel dafür an, wie sich Serienrezeption über die Werke eines Autors erweiterte.",
    "it": "L'adattamento A-1 Pictures della commedia municipale di Karino Takatsu — un raro anime sui dipendenti pubblici, che trova il suo umorismo nei dettagli del lavoro allo sportello. Gli studi sull'animazione lo collocano nell'espansione dell'«anime lavorativo» da ambientazioni fantasy e scolastiche a lavori reali, e notano il mondo vagamente condiviso con Wagnaria!! della stessa autrice come esempio di come la ricezione delle serie si allargò attraverso le opere di un autore."
   },
-  "popularity": 6.959,
-  "rating": 6.92,
+  "popularity": 5.777,
+  "rating": 6.923,
   "providers": {
    "AR": {
     "flatrate": [
@@ -69193,7 +69193,7 @@ window.ANIME_WORKS = [
    "de": "Ein Kurzfilm von Yuzuru Tachikawa für Anime Mirai 2013, das Nachwuchs-Ausbildungsprojekt: ein einaktiges Billardmatch zwischen zwei toten Männern, das zum Prototyp der TV-Serie Death Parade wurde. Die Anime-Forschung sieht darin eine Erfolgsgeschichte des Ausbildungswegs vom Kurzfilm zur kommerziellen Serie und schreibt ihm zu, das Format „Spiel und Urteil“ etabliert zu haben, das in knapper Laufzeit die menschliche Natur offenlegt.",
    "it": "Un corto diretto da Yuzuru Tachikawa per Anime Mirai 2013, il progetto di formazione per giovani animatori: una partita di biliardo in un atto tra due uomini morti, diventato il prototipo della serie TV Death Parade. Gli studi sull'animazione lo considerano una storia di successo del percorso dei progetti di formazione, dal corto alla serie commerciale, e gli attribuiscono l'aver stabilito il formato «gioco e giudizio» che espone la natura umana in una durata contenuta."
   },
-  "popularity": 0.826,
+  "popularity": 1.355,
   "rating": 7.243,
   "providers": {
    "JP": {
@@ -69262,8 +69262,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie von Dave Filoni, bekannt aus The Clone Wars und anderen, die die ersten Funken der Rebellion unter dem Imperium zeigt. Die Anime-Forschung verortet sie als ein Glied in einem großen Franchise-Zyklus: TV-Animation füllt die Lücken der Filmsaga und übergibt dann Stab und Schauplätze an Realfilm-Streamingserien. Auch der Einfluss japanischen Roboter-Anime-Designs auf ihre Maschinen wurde bemerkt.",
    "it": "Una serie animata americana di Dave Filoni, di The Clone Wars e altri, che raffigura le prime scintille della ribellione sotto l'Impero. Gli studi sull'animazione la collocano come un anello in un grande ciclo di franchise: l'animazione TV colma i vuoti della saga cinematografica, poi consegna staff e ambientazioni a serie streaming live action. È stata notata anche l'influenza del design dell'anime giapponese di robot sulle sue macchine."
   },
-  "popularity": 36.837,
-  "rating": 7.724,
+  "popularity": 30.429,
+  "rating": 7.721,
   "providers": {
    "AD": {
     "flatrate": [
@@ -69733,8 +69733,8 @@ window.ANIME_WORKS = [
    "de": "SILVER LINK.s Adaption von Shiro Shiratoris Light Novel, eine Komödie an einer Landwirtschaftsschule, gebaut um den Wechsel eines Idols. Die Anime-Forschung verzeichnet sie in der kleinen Linie von Anime an spezialisierten regionalen Schulen — ein landwirtschaftliches Setting ist wirklich selten — und als Beleg für eine Zeit, in der Light-Novel-Schulkomödien um die Neuheit ihrer Schauplätze wetteiferten.",
    "it": "L'adattamento SILVER LINK. della light novel di Shiro Shiratori, una commedia ambientata in un istituto agrario costruita attorno al trasferimento di un'idol. Gli studi sull'animazione la registrano nella piccola linea di anime ambientati in scuole regionali specialistiche — un'ambientazione agraria è genuinamente rara — e come prova di un periodo in cui le commedie scolastiche da light novel competevano sulla novità delle ambientazioni."
   },
-  "popularity": 4.447,
-  "rating": 6.522,
+  "popularity": 4.003,
+  "rating": 6.583,
   "providers": {
    "CA": {
     "buy": [
@@ -69817,8 +69817,8 @@ window.ANIME_WORKS = [
    "de": "Madhouse' Adaption von Yū Kamiyas Light Novels unter Regie von Atsuko Ishizuka: der Wettstreit der Köpfe eines Geschwisterduos in einer durch Spiele entschiedenen Welt, dargestellt in auffallend gesättigtem Farbdesign. Die Anime-Forschung zählt ihre Methode — eine andere Welt durch reine Farbinformation auszudrücken — zu den visuellen Wendepunkten des Isekai-Anime der 2010er. Auch ihre Rezeptionsgeschichte mit hoher Auslandspopularität bei schwierigen Bedingungen für eine Fortsetzung wird viel diskutiert.",
    "it": "L'adattamento Madhouse delle light novel di Yū Kamiya, diretto da Atsuko Ishizuka: la battaglia di ingegno di un duo di fratelli in un mondo deciso dai giochi, resa con un design cromatico sorprendentemente saturo. Gli studi sull'animazione contano il suo metodo — esprimere un altro mondo tramite pura informazione cromatica — come uno dei punti di svolta visivi dell'anime isekai degli anni 2010. Anche la sua storia di ricezione, con alta popolarità estera ma condizioni difficili per un sequel, è molto discussa."
   },
-  "popularity": 13.236,
-  "rating": 7.989,
+  "popularity": 15.844,
+  "rating": 7.991,
   "providers": {
    "AR": {
     "flatrate": [
@@ -70107,8 +70107,8 @@ window.ANIME_WORKS = [
    "de": "Polygon Pictures' ambitionierte 3DCG-Adaption von Tsutomu Niheis SF-Manga. Als vollständig in CG produzierte Fernsehserie trieb sie die Entwicklung von „Cel-Look“-Techniken voran, die auf die Textur handgezeichneter Animation zielten. Die Anime-Forschung markiert sie als Wendepunkt im Übergang des japanischen TV-Anime zu 3DCG und diskutiert, wie die trockene Linie des Mangas mit CG-Volumen verhandelt wurde, als Frage der Autorschaft im digitalen Zeitalter.",
    "it": "L'ambizioso adattamento in 3DCG di Polygon Pictures del manga di fantascienza di Tsutomu Nihei. Come serie TV interamente in CG, spinse lo sviluppo di tecniche «cel-look» mirate alla texture dell'animazione disegnata a mano. Gli studi sull'animazione la segnano come un punto di svolta nel passaggio dell'anime TV giapponese al 3DCG, e discutono come la linea secca del manga sia stata negoziata con il volume CG come questione di autorialità nell'era digitale."
   },
-  "popularity": 12.959,
-  "rating": 7.6,
+  "popularity": 11.201,
+  "rating": 7.607,
   "providers": {
    "AD": {
     "flatrate": [
@@ -70728,7 +70728,7 @@ window.ANIME_WORKS = [
    "de": "Nach Tsutomu Satōs Light Novels: eine Welt, in der Magie als Ingenieurwesen systematisiert ist, getragen von einer Geschwistergeschichte zu großer Popularität. Die Anime-Forschung sieht darin einen Fall des Adaptionsproblems, das Web-Novel-Vorlagen mit enormen Setting-Dokumenten stellen — was behalten, was schneiden. Der spätere Wechsel der Produktion von Madhouse zu 8bit für Film und Fortsetzungen dokumentiert auch, wie sich Produktionsstrukturen langer Serien ändern.",
    "it": "Dalle light novel di Tsutomu Satō: un mondo in cui la magia è sistematizzata come ingegneria, portato da una storia di fratello e sorella a grande popolarità. Gli studi sull'animazione lo considerano un caso del problema di adattamento posto dalle fonti web novel con enormi documenti di ambientazione — cosa tenere, cosa tagliare. Il successivo passaggio della produzione da Madhouse a 8bit per il film e i sequel documenta anche come cambiano le strutture produttive delle lunghe serie."
   },
-  "popularity": 35.195,
+  "popularity": 31.509,
   "rating": 7.7,
   "providers": {
    "AD": {
@@ -71383,7 +71383,7 @@ window.ANIME_WORKS = [
    "de": "White Fox' Adaption von Kois Vier-Panel-Manga, eine Café-Komödie in den Fachwerkstraßen des Cafés Rabbit House. Die Anime-Forschung ordnet sie in die Manga-Time-Kirara-Tradition von Alltags-Anime ein, die auf der Behaglichkeit eines Arbeitsplatzes bauen, und merkt an, wie ihre Hintergrundkunst — modelliert nach realen Städten wie Colmar — pilgerartigen Fantourismus erzeugte.",
    "it": "L'adattamento White Fox del manga a quattro vignette di Koi, una commedia da caffè ambientata nelle strade a graticcio della caffetteria Rabbit House. Gli studi sull'animazione la collocano nella tradizione Manga Time Kirara di anime quotidiani costruiti sul comfort di un luogo di lavoro, e notano come la sua arte degli sfondi — modellata su città reali come Colmar — abbia generato un turismo fan di tipo pellegrinaggio."
   },
-  "popularity": 14.773,
+  "popularity": 11.547,
   "rating": 7.292,
   "providers": {
    "AU": {
@@ -71617,7 +71617,7 @@ window.ANIME_WORKS = [
    "de": "Production I.Gs Adaption von Haruichi Furudates Volleyball-Manga unter Regie von Susumu Mitsunaka — ein Goldstandard des Sport-Anime, der Spielfluss und Körpergefühl sorgfältig darstellte und realen Volleyball messbar belebte. Die Anime-Forschung schreibt ihrer Ausrichtung der Animationskunst auf Gewicht und Timing einen technischen Höhepunkt des Genres zu; ihr Weg von der langen Serie zum Kinofinale ist eine Programmier-Erfolgsgeschichte.",
    "it": "L'adattamento Production I.G del manga di pallavolo di Haruichi Furudate, diretto da Susumu Mitsunaka — uno standard d'oro dell'anime sportivo che raffigurò con cura il flusso delle partite e la sensazione corporea, e diede una spinta misurabile alla pallavolo reale. Gli studi sull'animazione attribuiscono alla sua direzione dell'abilità animata verso peso e ritmo un punto alto tecnico del genere; il suo percorso da lunga serie a finale cinematografico è una storia di successo di programmazione."
   },
-  "popularity": 56.93,
+  "popularity": 47.515,
   "rating": 8.6,
   "providers": {
    "AE": {
@@ -72370,8 +72370,8 @@ window.ANIME_WORKS = [
    "de": "Doga Kobos Adaption von Izumi Tsubakis Manga: eine Schulkomödie der Missverständnisse um einen männlichen Oberschüler, der heimlich Shōjo-Manga-Autor ist. Die Anime-Forschung merkt ihre zweite Identität als „Branchen-Geschichte“ an — den Zeichenprozess und die Editorenbeziehungen des Shōjo-Manga darzustellen —, die dem Interesse des Publikums daran begegnet, wie Dinge gemacht werden, und markiert sie als Werk, das Doga Kobos leichten Komödienstil der 2010er festigte.",
    "it": "L'adattamento Doga Kobo del manga di Izumi Tsubaki: una commedia scolastica di malintesi intorno a uno studente maschio segretamente autore di manga shōjo. Gli studi sull'animazione notano la sua seconda identità di «storia dell'industria» — raffigurare il processo di disegno e i rapporti con gli editori del manga shōjo — incontrando l'interesse del pubblico per come si fanno le cose, e la segnano come l'opera che fissò lo stile comico leggero di Doga Kobo negli anni 2010."
   },
-  "popularity": 10.093,
-  "rating": 7.3,
+  "popularity": 12.57,
+  "rating": 7.278,
   "providers": {
    "AR": {
     "flatrate": [
@@ -72573,8 +72573,8 @@ window.ANIME_WORKS = [
    "de": "Shin-Ei Animations Adaption von Miruku Morinagas Manga, eine Buchhandlungs-Komödie in einem Akihabara-Dōjin-Laden. Die Anime-Forschung merkt ihre selbstreferenzielle Prämisse an — den Arbeitsplatz der Otaku-Kultur selbst als Bühne — und ihren dokumentarischen Wert als „Arbeitsplatz-Anime“: Die Details von Schrumpffolien-Verpackung, Einsortieren neuer Ausgaben und Bedienen der Kernfans stammen aus dem realen Gewerbe.",
    "it": "L'adattamento Shin-Ei Animation del manga di Miruku Morinaga, una commedia da libreria ambientata in un negozio dōjin di Akihabara. Gli studi sull'animazione notano la sua premessa autoreferenziale — il luogo di lavoro stesso della cultura otaku come palco — e il suo valore documentario come «anime lavorativo»: i dettagli di cellofanatura, scaffalatura delle novità e servizio ai fan più accaniti sono tratti dal mestiere reale."
   },
-  "popularity": 5.751,
-  "rating": 6.621,
+  "popularity": 7.796,
+  "rating": 6.733,
   "providers": {
    "AE": {
     "flatrate": [
@@ -73210,7 +73210,7 @@ window.ANIME_WORKS = [
    "de": "Ein Original-Anime von Regisseur Shinichiro Watanabe mit Musik von Yoko Kanno, ausgestrahlt in Fuji TVs Late-Night-Block noitaminA: Terrorismus in Tokio und das Rätselspiel zweier Jungen. Die Anime-Forschung schätzt die Reife von Watanabes Regie, die soziale Themen in Unterhaltungstempo trägt, und diskutiert seine Prämisse — auf Video-Seiten gepostete Verbrechensankündigungen — als Spiegel der Medienumgebung der 2010er. Auch Kannos in Island aufgenommene Klanglandschaft zog Aufmerksamkeit auf sich.",
    "it": "Un anime originale del regista Shinichiro Watanabe con musica di Yoko Kanno, trasmesso nel blocco notturno noitaminA di Fuji TV: terrorismo a Tokyo e il gioco di enigmi di due ragazzi. Gli studi sull'animazione apprezzano la maturità della regia di Watanabe, che porta temi sociali a velocità di intrattenimento, e discutono la sua premessa — annunci di crimini postati su siti video — come specchio dell'ambiente mediatico degli anni 2010. Anche il paesaggio sonoro di Kanno, registrato in Islanda, attirò attenzione."
   },
-  "popularity": 10.401,
+  "popularity": 9.974,
   "rating": 7.722,
   "providers": {
    "AD": {
@@ -73490,7 +73490,7 @@ window.ANIME_WORKS = [
    "de": "Pierrot Plus' Adaption von Hidekichi Matsumotos Vier-Panel-Manga, eine Survival-Game-Club-Komödie, angetrieben von Regisseur Masahiko Ohtas flinkem Gag-Timing, der scharfen Zunge ihrer Heldin und den Ausschweifungen ihrer Clubkameradinnen. Die Anime-Forschung findet darin Ohtas etablierte Methode, Vier-Panel-Humor auf TV-Länge zu übersetzen, und ein Zeugnis der 2010er-Mode, Schulmädchen mit Militärhobbys zu paaren.",
    "it": "L'adattamento Pierrot Plus del manga a quattro vignette di Hidekichi Matsumoto, una commedia di club di giochi di sopravvivenza guidata dal ritmo svelto di gag del regista Masahiko Ohta, dalla lingua tagliente della sua eroina e dalle intemperanze delle sue compagne. Gli studi sull'animazione vi trovano il metodo consolidato di Ohta per tradurre l'umorismo a quattro vignette nella durata TV, e una testimonianza della moda anni 2010 di abbinare studentesse a hobby militari."
   },
-  "popularity": 5.721,
+  "popularity": 7.584,
   "rating": 7.4,
   "providers": {
    "AE": {
@@ -73963,7 +73963,7 @@ window.ANIME_WORKS = [
    "de": "MAPPAs Fantasy-Adaption von Cygames' Social Game, von Regisseur Keiichi Sato zu einer vollwertigen Abenteuerserie statt zu einer Werbung für ihre Vorlage umstrukturiert. Die Anime-Forschung markiert sie als Wendepunkt, an dem Social-Game-Adaptionen zu eigenständigen Werken wurden — und als frühen MAPPA-Signaturtitel, bei dem das Volumen animierter Bewegung und die Dichte der Welt den Ruf des Studios festigten.",
    "it": "L'adattamento fantasy di MAPPA del gioco social di Cygames, ristrutturato dal regista Keiichi Sato in una serie d'avventura completa anziché in una pubblicità della sua fonte. Gli studi sull'animazione lo segnano come un punto di svolta in cui gli adattamenti di giochi social divennero opere a sé — e come il titolo emblematico della prima MAPPA, dove il volume di movimento animato e la densità del mondo fissarono la reputazione dello studio."
   },
-  "popularity": 15.458,
+  "popularity": 14.943,
   "rating": 7.6,
   "providers": {
    "ID": {
@@ -74055,8 +74055,8 @@ window.ANIME_WORKS = [
    "de": "A-1 Pictures' noitaminA-Adaption von Naoshi Arakawas Manga, ein Musikdrama, dessen Klavier- und Violinaufführungen synchron zu realem Spiel animiert wurden. Die Anime-Forschung schreibt ihr zu, klassische Aufführung ins Zentrum des Anime gestellt und Konzertkultur zu jungen Zuschauern getragen zu haben; ihre Zusammenarbeit mit realen Musikern und die Fan-Pilgerreisen zu ihrem Schauplatz machen sie zu einem Referenzfall für das Verhältnis von Musik und Anime.",
    "it": "L'adattamento in noitaminA di A-1 Pictures del manga di Naoshi Arakawa, un dramma musicale le cui esecuzioni al pianoforte e al violino furono animate in sincronia con l'esecuzione reale. Gli studi sull'animazione le attribuiscono l'aver posto l'esecuzione classica al centro dell'anime e portato la cultura dei concerti al pubblico giovane; la sua collaborazione con musicisti reali e i pellegrinaggi dei fan verso la sua ambientazione la rendono un caso di riferimento per il rapporto tra musica e anime."
   },
-  "popularity": 25.064,
-  "rating": 8.567,
+  "popularity": 24.242,
+  "rating": 8.566,
   "providers": {
    "AE": {
     "flatrate": [
@@ -74473,7 +74473,7 @@ window.ANIME_WORKS = [
    "de": "A-1 Pictures' Adaption von Nakaba Suzukis Fantasy-Manga, später an Studio Deen übergeben — eine lange Serie, deren Studiowechsel auf halbem Weg zur Fallstudie wurde, wie Veränderungen in Animation und Regie das Fan-Urteil beeinflussen. Die Anime-Forschung sieht sie, Filme und Fortsetzungen eingeschlossen, als Zeugnis sowohl der Stärken als auch der Belastungen einer langen Medienentwicklung aus einer Shōnen-Magazin-Vorlage.",
    "it": "L'adattamento A-1 Pictures del manga fantasy di Nakaba Suzuki, poi trasferito a Studio Deen — una lunga serie il cui cambio di studio a metà percorso divenne un caso di studio su come i cambiamenti in animazione e regia influenzino il giudizio dei fan. Gli studi sull'animazione la collocano, film e sequel inclusi, come testimonianza sia dei punti di forza sia delle tensioni di un lungo sviluppo mediatico da una fonte di rivista shōnen."
   },
-  "popularity": 5.713,
+  "popularity": 5.241,
   "rating": 8.404,
   "providers": {
    "AD": {
@@ -75234,7 +75234,7 @@ window.ANIME_WORKS = [
    "de": "Ein Kino-Original von Regisseur Seiji Mizushima und Autor Gen Urobuchi, bei dem Graphinica 3DCG-Figuren mit handgezeichneten Elementen über seine virtuellen und irdischen Welten hinweg verschmilzt. Die Anime-Forschung merkt die ungewöhnliche Produktionsanordnung an — Toei Animation tat sich für einen Originalfilm mit externen Schöpfern und einem CG-Studio zusammen — und markiert ihn als Meilenstein darin, dass vollständige 3DCG-Charakterdarstellung im japanischen Kino-Anime Akzeptanz gewann.",
    "it": "Un originale cinematografico del regista Seiji Mizushima e dello sceneggiatore Gen Urobuchi, con Graphinica che fonde personaggi in 3DCG con elementi disegnati a mano attraverso i suoi mondi virtuale e terrestre. Gli studi sull'animazione notano l'insolito assetto produttivo — Toei Animation che si associa a creatori esterni e a uno studio CG per un film originale — e lo segnano come una pietra miliare nell'accettazione della recitazione di personaggi interamente in 3DCG nell'animazione cinematografica giapponese."
   },
-  "popularity": 2.168,
+  "popularity": 2.204,
   "rating": 6.5,
   "providers": {
    "AT": {
@@ -75352,8 +75352,8 @@ window.ANIME_WORKS = [
    "de": "Die aus dem Kurzfilm Death Billiards gewachsene TV-Serie: Unter Yuzuru Tachikawa vertieft sie das Barspiel-Format zu einer Erkundung der eigenen schwankenden Gefühle des Richters. Die Anime-Forschung sieht darin eine gelungene Erweiterung eines Ausbildungs-Kurzfilms zur Serie und lobt eine Struktur, die in sich geschlossene „Urteils“-Episoden mit einer vertikalen Durchgangsgeschichte ausbalanciert — ein Modell des Original-Anime-Designs der 2010er. Auch ihre tanzende Eröffnungssequenz wurde zum Gesprächsthema.",
    "it": "La serie TV nata dal corto Death Billiards: sotto Yuzuru Tachikawa approfondisce il formato del gioco da bar in un'esplorazione delle emozioni vacillanti del giudice stesso. Gli studi sull'animazione la considerano un'espansione riuscita di un corto da progetto di formazione in serie, lodando una struttura che bilancia episodi autonomi di «giudizio» con una storia verticale che la attraversa — un modello di design dell'anime originale degli anni 2010. Anche la sua sequenza di apertura danzante divenne argomento di discussione."
   },
-  "popularity": 9.829,
-  "rating": 8.0,
+  "popularity": 11.857,
+  "rating": 7.967,
   "providers": {
    "AG": {
     "flatrate": [
@@ -75587,7 +75587,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie: eine magische Prinzessin im Homestay auf der Erde, getragen von heller Zeichnung und schnellem Tempo, die sich in späteren Staffeln zu serialisiertem Erzählen vertieft. Die Anime-Forschung diskutiert sie als Vertreterin von Disneys TV-Animations-Wende zum Seriendrama und als Beispiel für den Wandel der amerikanischen TV-Animation, bei dem die Autorschaft einer Schöpferin in den Vordergrund gerückt wird.",
    "it": "Una serie animata americana: una principessa magica in soggiorno sulla Terra, retta da un disegno luminoso e un ritmo veloce, che si approfondisce in narrazione serializzata nelle stagioni successive. Gli studi sull'animazione la discutono come rappresentativa della svolta dell'animazione TV Disney verso il dramma serializzato, e come esempio di cambiamento nell'animazione TV americana, con l'autorialità di una creatrice messa in primo piano."
   },
-  "popularity": 49.938,
+  "popularity": 41.345,
   "rating": 8.4,
   "providers": {
    "AD": {
@@ -76031,8 +76031,8 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs Adaption von Yūto Tsukudas und Shun Saekis Koch-Manga: Schul-Kochduelle, berühmt für ihre Essensdarstellung und die übertriebenen Geschmacksreaktionen, symbolisiert durch den „Foodgasm“. Die Anime-Forschung ordnet sie in die Linie der Erfindungen ein, Geschmack in visuelles Vergnügen zu verwandeln, und merkt an, wie Details aus realer Kochtechnik das Authentizitätsgefühl von Gourmet-Anime stützen. Sie lief lange genug, um einen Generationswechsel darzustellen.",
    "it": "L'adattamento J.C.STAFF del manga di cucina di Yūto Tsukuda e Shun Saeki: battaglie culinarie scolastiche famose per la rappresentazione del cibo e le esagerate reazioni di gusto simboleggiate dal «foodgasm». Gli studi sull'animazione la collocano nella linea di invenzioni per convertire il sapore in piacere visivo, e notano come i dettagli ricercati dalla tecnica culinaria reale sostengano il senso di autenticità dell'anime gastronomico. Durò abbastanza da raffigurare un passaggio generazionale."
   },
-  "popularity": 22.404,
-  "rating": 8.4,
+  "popularity": 18.38,
+  "rating": 8.425,
   "providers": {
    "AD": {
     "flatrate": [
@@ -76784,7 +76784,7 @@ window.ANIME_WORKS = [
    "de": "Ein Doga-Kobo-Original nach einer Geschichte von Naotaka Hayashi (MAGES.): ein junger Mann, dessen Job es ist, Androiden mit fester Lebensdauer zurückzuholen, gepaart mit einer, deren Zeit fast um ist. Die Anime-Forschung präsentiert ihn als das „Tränendrüsen-Original“-Muster der 2010er — eine Prämisse endlichen Lebens, durch SF-Mittel in Alltagsdrama geerdet — und merkt die strukturelle Fertigkeit eines Visual-Novel-Autors im TV-Anime an.",
    "it": "Un originale Doga Kobo da una storia di Naotaka Hayashi (MAGES.): un giovane il cui lavoro è recuperare androidi con durata di vita fissa, in coppia con una il cui tempo è quasi finito. Gli studi sull'animazione lo presentano come lo schema dell'«originale strappalacrime» degli anni 2010 — una premessa di vita finita ancorata tramite dispositivi fantascientifici nel dramma quotidiano — e notano l'abilità strutturale di uno scrittore di visual novel al lavoro nell'anime TV."
   },
-  "popularity": 12.009,
+  "popularity": 11.71,
   "rating": 8.177,
   "providers": {
    "AD": {
@@ -77208,8 +77208,8 @@ window.ANIME_WORKS = [
    "de": "Ein Fähigkeits-Schuldorama von Jun Maeda, animiert von P.A.WORKS, der Paarung, die auf Angel Beats! folgte: ein Ensemble junger Menschen mit unvollständigen Kräften. Die Anime-Forschung sieht darin zugleich Höhepunkt und Grenzen der Ära, in der Visual-Novel-Autoren originalen TV-Anime anführten, und liest seine Kräfte als Metaphern für jugendliche Instabilität — eine Deutung, die spätere Fähigkeitsdramen beeinflusste.",
    "it": "Un dramma scolastico di utilizzatori di abilità scritto da Jun Maeda e animato da P.A.WORKS, la coppia che seguì Angel Beats!: un insieme di giovani con poteri incompleti. Gli studi sull'animazione vi vedono insieme il vertice e i limiti dell'era in cui gli scrittori di visual novel guidavano l'anime TV originale, e leggono i suoi poteri come metafore dell'instabilità adolescenziale — un'interpretazione che influenzò i drammi di abilità successivi."
   },
-  "popularity": 11.228,
-  "rating": 8.222,
+  "popularity": 10.33,
+  "rating": 8.214,
   "providers": {
    "AG": {
     "flatrate": [
@@ -77594,8 +77594,8 @@ window.ANIME_WORKS = [
    "de": "Passiones Adaption von Ishio Yamagatas Light Novels unter der Regie von Takeo Takahashi: ein Locked-Room-Mystery im Fantasy-Gewand, in dem aus sechs Helden, die sechs sein sollten, sieben werden und der Verdacht die Oberhand gewinnt. Die Anime-Forschung würdigt das genreübergreifende Experiment – die Whodunit-Logik in eine Fantasy-Welt zu importieren –, während der Umfang der Adaption im Verhältnis zum langen Ausgangswerk unter Fans, die auf mehr warten, weiterhin umstritten ist.",
    "it": "Adattamento di Passione dei light novel di Ishio Yamagata, diretto da Takeo Takahashi: un mistero a camera chiusa in abiti fantasy, in cui sei eroi che dovrebbero essere sei diventano sette e il sospetto prende il sopravvento. Gli studi sull'anime ne apprezzano l'esperimento di contaminazione tra generi — importare la logica del whodunit in un mondo fantasy —, mentre l'ampiezza dell'adattamento rispetto alla lunga opera originale resta un tema di dibattito tra i fan in attesa di altro."
   },
-  "popularity": 5.941,
-  "rating": 6.811,
+  "popularity": 5.315,
+  "rating": 6.794,
   "providers": {
    "JP": {
     "flatrate": [
@@ -77670,8 +77670,8 @@ window.ANIME_WORKS = [
    "de": "Lerches Adaption von Okayados Manga, eine Wohngemeinschafts-Komödie mit Monstermädchen in einem Japan, in dem der Austausch zwischen den Arten gesetzlich geregelt ist. Sie verwandelt die körperlichen Unterschiede jeder Art in Animation und Gags. Die Anime-Forschung sieht darin das repräsentative Werk für die Entstehung des „Monster-Girl“-Genres: Ihre Methode, nicht-menschliche Körper in der Grammatik der romantischen Komödie darzustellen, wurde zum Bezugspunkt für die folgenden Demi-Human-Geschichten. Tatsuya Yoshiharas scharfe Animationsregie ist ebenfalls ein Markenzeichen.",
    "it": "Adattamento di Lerche del manga di Okayado, una commedia di convivenza con ragazze mostro in un Giappone in cui gli scambi tra specie sono legge. Trasforma le differenze corporee di ogni specie in animazione e gag. Gli studi sull'anime la considerano l'opera rappresentativa della formazione del genere delle «monster girl»: il suo metodo di rappresentare corpi non umani con la grammatica della commedia romantica è diventato un punto di riferimento per le storie di semiumani successive. Anche la tagliente regia d'animazione di Tatsuya Yoshihara è un tratto distintivo."
   },
-  "popularity": 9.435,
-  "rating": 6.9,
+  "popularity": 10.804,
+  "rating": 6.939,
   "providers": {
    "AU": {
     "flatrate": [
@@ -77772,8 +77772,8 @@ window.ANIME_WORKS = [
    "de": "A-1 Pictures' Adaption von Takumi Yanais Romanen: ein ungewöhnlicher Militär-Isekai, in dem Japans Selbstverteidigungsstreitkräfte in eine Fantasy-Welt überwechseln, was eine große Debatte mit Für und Wider auslöste. Die Anime-Forschung ordnet ihn als Beispiel dafür ein, dass Isekai sein Thema von der individuellen Reinkarnation auf den Kontakt zwischen Staaten und Organisationen ausweitete, und seine Darstellung einer realen Militärorganisation innerhalb einer Fiktion wurde zum Material für die Diskussion über Medien und Gesellschaft.",
    "it": "Adattamento di A-1 Pictures dei romanzi di Takumi Yanai: un insolito isekai militare in cui le Forze di Autodifesa del Giappone passano in un mondo fantasy, suscitando un ampio dibattito, pro e contro. Gli studi sull'anime lo collocano come esempio di isekai che amplia il proprio tema dalla reincarnazione individuale al contatto tra Stati e organizzazioni, e la sua rappresentazione di una forza militare reale all'interno della finzione è diventata materiale per discutere il rapporto tra media e società."
   },
-  "popularity": 16.019,
-  "rating": 7.498,
+  "popularity": 20.073,
+  "rating": 7.516,
   "providers": {
    "AT": {
     "flatrate": [
@@ -77933,8 +77933,8 @@ window.ANIME_WORKS = [
    "de": "Madhouse' Adaption von Kugane Maruyamas Romanen: Ein in einer Spielwelt gestrandeter Spieler wird zu deren absolutem Herrscher – eine „Bösewicht-Seiten“-Geschichte, die eine große Anhängerschaft gewann. Die Anime-Forschung markiert sie als den Punkt, an dem sich der Isekai-Held vom aufsteigenden Außenseiter zum überwältigenden Souverän erweiterte, und schreibt ihrem Ensemble-Umgang mit den loyalen NPC-Gefolgsleuten zu, eine lange Serie zu tragen.",
    "it": "Adattamento di Madhouse dei romanzi di Kugane Maruyama: un giocatore bloccato in un mondo di gioco che ne diventa il sovrano assoluto — una storia «dalla parte del cattivo» che ha conquistato un ampio seguito. Gli studi sull'anime la indicano come il punto in cui l'eroe isekai si è allargato dallo sfavorito in ascesa al sovrano schiacciante, e attribuiscono alla sua gestione corale dei fedeli servitori NPC il merito di sostenere una lunga serie."
   },
-  "popularity": 41.424,
-  "rating": 8.411,
+  "popularity": 38.22,
+  "rating": 8.409,
   "providers": {
    "AE": {
     "flatrate": [
@@ -78644,8 +78644,8 @@ window.ANIME_WORKS = [
    "de": "A-1 Pictures' noitaminA-Adaption von Hiroshi Moris Mystery-Roman unter der Regie von Mamoru Kanbe, der mit ruhiger Inszenierung der Logik eines verschlossenen Raums folgt. Die Anime-Forschung sieht darin einen konzentrierten Fall des Adaptionsproblems, das dialoglastige, argumentationsreiche Romane stellen, und innerhalb der Tradition ernsthafter Mystery im Late-Night-Anime ein Werk, das die Beziehung zwischen den Lesern des Originals und der Bildschirmdeutung zur Diskussion stellt.",
    "it": "Adattamento di A-1 Pictures, nel blocco noitaminA, del romanzo giallo di Hiroshi Mori, diretto da Mamoru Kanbe con una regia sobria che segue la logica di una camera chiusa. Gli studi sull'anime lo vedono come un caso concentrato del problema di adattamento posto dai romanzi dialogici ricchi di ragionamenti e, nella linea dei gialli seri dell'anime notturno, come un'opera che invita a discutere il rapporto tra i lettori dell'originale e l'interpretazione sullo schermo."
   },
-  "popularity": 7.575,
-  "rating": 6.678,
+  "popularity": 6.601,
+  "rating": 6.7,
   "providers": {
    "AE": {
     "flatrate": [
@@ -79082,7 +79082,7 @@ window.ANIME_WORKS = [
    "de": "Ein Kurzformat-Anime von wenigen Minuten pro Folge nach Chie Shinkyus Manga: das Glück der Büroangestellten Wakako beim alleinigen Trinken und bei Bar-Essen nach der Arbeit, getragen von Miyuki Sawashiros Monolog. Die Anime-Forschung vermerkt den besonderen Platz des Themas „allein trinkende Frau“ in Gourmet-Manga und -Anime und wie seine Verdichtung des Ess- und Trinkvergnügens in kurze Folgen in die Tradition der nächtlichen „Food-Terror“-Sendeplätze einreiht. Auch eine Live-Action-Drama-Version wurde populär.",
    "it": "Un anime in formato breve, di pochi minuti a episodio, dal manga di Chie Shinkyu: la felicità dell'impiegata Wakako nel bere da sola e nel cibo da izakaya dopo il lavoro, affidata al monologo di Miyuki Sawashiro. Gli studi sull'anime rilevano il posto distintivo del tema della «donna che beve da sola» nel manga e nell'anime gastronomici, e come la sua compressione del piacere di mangiare e bere in episodi brevi si inserisca nella linea delle fasce notturne di «terrorismo gastronomico». Anche una versione in drama live-action divenne popolare."
   },
-  "popularity": 2.865,
+  "popularity": 4.119,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -79751,7 +79751,7 @@ window.ANIME_WORKS = [
    "de": "Polygon Pictures' 3DCG-Adaption von Gamon Sakurais Manga unter Chefregisseur Hiroyuki Seshita: der Zusammenprall von Staat und Individuum um die unsterblichen Ajin. Die Anime-Forschung liest sie als einen Prüfstein von Polygons Cel-Look-CG nach Knights of Sidonia und vermerkt ihr Veröffentlichungsmuster – eine Kino-Trilogie, die zu einer TV-Serie umgeschnitten wurde – als Experiment damit, wie CG-Anime veröffentlicht wird. Auch ihre Eignung für ausländisches Streaming fand Beachtung.",
    "it": "Adattamento in 3DCG di Polygon Pictures del manga di Gamon Sakurai, sotto la direzione generale di Hiroyuki Seshita: lo scontro tra Stato e individuo intorno agli immortali Ajin. Gli studi sull'anime lo leggono come una tappa della CG in stile cel di Polygon dopo Knights of Sidonia, e ne rilevano il modello di uscita — una trilogia cinematografica rimontata come serie TV — come un esperimento sul modo in cui l'anime in CG viene pubblicato. Anche la sua affinità con lo streaming estero attirò attenzione."
   },
-  "popularity": 14.036,
+  "popularity": 16.748,
   "rating": 7.823,
   "providers": {
    "AD": {
@@ -80466,8 +80466,8 @@ window.ANIME_WORKS = [
    "de": "Studio Deens Adaption von Natsume Akatsukis Light Novels unter der Regie von Takaomi Kanasaki – die definitive Isekai-Komödie, deren „hoffnungslose“ Gruppe aus einer nutzlosen Göttin und einer Chuunibyou-Magierin begeisterte Unterstützung gewann. Die Anime-Forschung betrachtet ihre Parodie, geschrieben aus voller Beherrschung der Isekai-Grammatik, als Beweis für die Reife des Genres, und ihre Rezeption – in der selbst holprige Animation beliebt wurde – als Sinnbild der Fankultur der 2010er Jahre.",
    "it": "Adattamento di Studio Deen dei light novel di Natsume Akatsuki, diretto da Takaomi Kanasaki — la commedia isekai definitiva, il cui gruppo «disperato» formato da una dea inutile e una maga chuunibyou ha conquistato un sostegno fervoroso. Gli studi sull'anime considerano la sua parodia, scritta con piena padronanza della grammatica isekai, una prova della maturità del genere, e la sua ricezione — in cui perfino un'animazione irregolare è diventata amata — emblematica della cultura dei fan degli anni 2010."
   },
-  "popularity": 32.585,
-  "rating": 8.53,
+  "popularity": 29.554,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -81127,7 +81127,7 @@ window.ANIME_WORKS = [
    "de": "Bones' Adaption von Kōhei Horikoshis Manga unter der Regie von Kenji Nagasaki – ein weltweiter Hit, der den amerikanischen Superhelden mit der japanischen Shōnen-Wachstumsgeschichte verbindet. Die Anime-Forschung markiert sie als Symbol der 2010er Jahre, als japanischer Jungen-Anime auf ausländischen Märkten zu einer zeitgenössischen Hauptfigur wurde, und als Wendepunkt, an dem die Rezeption über soziale Medien – Clips herausragender „Sakuga-Episoden“, die sich online verbreiteten – die Maßstäbe veränderte, nach denen Anime beurteilt wird.",
    "it": "Adattamento di Bones del manga di Kōhei Horikoshi, diretto da Kenji Nagasaki — un successo mondiale che fonde il supereroe americano con la storia di crescita dello shōnen giapponese. Gli studi sull'anime lo indicano come il simbolo degli anni 2010, quando l'anime giapponese per ragazzi divenne protagonista contemporaneo sui mercati esteri, e come un punto di svolta in cui la ricezione tramite i social media — clip di notevoli «episodi sakuga» diffuse online — cambiò i criteri stessi con cui si giudica l'anime."
   },
-  "popularity": 23.775,
+  "popularity": 20.002,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -82177,7 +82177,7 @@ window.ANIME_WORKS = [
    "de": "Ein WIT-STUDIO-Original unter der Regie von Tetsuro Araki: untote Monster in einem dampfbetriebenen Meiji-Japan, inszeniert mit der kinetischen Action des Attack-on-Titan-Teams. Die Anime-Forschung würdigt seinen Ehrgeiz als noitaminA-Original, das sich einer groß angelegten Welt stellte, und sieht darin – einschließlich seiner Filme und späteren Fortsetzung – einen Maßstab sowohl für die Möglichkeiten als auch für die Schwierigkeit von Original-Anime Mitte der 2010er Jahre.",
    "it": "Un originale di WIT STUDIO diretto da Tetsuro Araki: mostri non morti in un Giappone Meiji a vapore, messi in scena con l'azione cinetica del team di Attack on Titan. Gli studi sull'anime ne apprezzano l'ambizione come originale noitaminA che affronta un mondo su larga scala e — con i suoi film e il seguito successivo — lo presentano come una misura sia delle possibilità sia della difficoltà dell'anime originale a metà degli anni 2010."
   },
-  "popularity": 8.469,
+  "popularity": 11.075,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -82839,7 +82839,7 @@ window.ANIME_WORKS = [
    "de": "ZEXCS' noitaminA-Adaption von Shion Miuras Roman über die Erstellung eines Wörterbuchs unter der Regie von Toshimasa Kuroyanagi, der die geduldige Arbeit der Wortwahl in stille Rührung verwandelt. Die Anime-Forschung betrachtet sie als einen Höhepunkt des Anime, der eine „unscheinbare Arbeit“ zum Thema macht, und würdigt ihre Anhänglichkeit an das Papierwörterbuch als ein Werkzeug, das den Sprachsinn des digitalen Zeitalters hinterfragt. Auch der Vergleich mit dem Live-Action-Film wird diskutiert.",
    "it": "Adattamento di ZEXCS, in noitaminA, del romanzo di Shion Miura sulla creazione di un dizionario, diretto da Toshimasa Kuroyanagi, che trasforma il paziente lavoro della scelta delle parole in un'emozione quieta. Gli studi sull'anime lo considerano un punto alto dell'anime che assume un «lavoro poco appariscente» come tema, e ne apprezzano l'attaccamento al dizionario cartaceo come strumento che mette in discussione il senso del linguaggio nell'era digitale. Viene discusso anche il confronto con il film live-action."
   },
-  "popularity": 8.387,
+  "popularity": 8.449,
   "rating": 7.0,
   "providers": {
    "AO": {
@@ -82952,8 +82952,8 @@ window.ANIME_WORKS = [
    "de": "Bones' Adaption von ONEs Web-Manga unter der Regie von Yuzuru Tachikawa: eine Regie, die emotionale Explosion auf psychisches Durchdrehen abbildet, mit flüssiger Action-Animation, die weltweit gelobt wurde. Die Anime-Forschung sieht darin ein führendes Werk für die Ankunft des im Web geborenen Autors im Zentrum des kommerziellen Anime, und seine Struktur – die Kluft zwischen ultimativer Kraft und gewöhnlicher Jugend in Komödie und Gefühl zu verwandeln – als neues Muster für Fähigkeitsgeschichten. Auch die sichtbar individualistische Animator-Besetzung ist charakteristisch.",
    "it": "Adattamento di Bones del web manga di ONE, diretto da Yuzuru Tachikawa: una regia che sovrappone l'esplosione emotiva alla perdita di controllo psichico, con un'animazione d'azione fluida lodata in tutto il mondo. Gli studi sull'anime lo collocano come opera di spicco dell'arrivo dell'autore nato sul web al centro dell'anime commerciale, e la sua struttura — trasformare il divario tra potere supremo e adolescenza ordinaria in commedia ed emozione — come un nuovo modello per le storie di abilità. È caratteristica anche la sua squadra di animatori visibilmente individualista."
   },
-  "popularity": 39.421,
-  "rating": 8.47,
+  "popularity": 35.987,
+  "rating": 8.469,
   "providers": {
    "AD": {
     "flatrate": [
@@ -83828,7 +83828,7 @@ window.ANIME_WORKS = [
    "de": "Eine TV-Prequel-Serie zu den Danganronpa-Spielen, ausgestrahlt in einem experimentellen Muster, das wöchentlich mit ihrer Begleitserie Future Arc abwechselte. Produziert von Lerche unter Seiji Kishi. Die Anime-Forschung vermerkt ihre Media-Mix-Form – TV-Anime, der die Geschichte eines Spiels vervollständigt – und den Versuch, aus zwei gleichzeitigen Serien ein Seherlebnis zu weben, was sie zum Material für die Diskussion macht, wie sich narrative Arbeit zwischen Spielen und Anime aufteilt.",
    "it": "Una serie TV prequel dei giochi Danganronpa, trasmessa con uno schema sperimentale che alternava settimanalmente con la serie compagna, l'Arco del Futuro. Realizzata da Lerche sotto Seiji Kishi. Gli studi sull'anime ne rilevano la forma di media mix — l'anime TV che completa la storia di un gioco — e il tentativo di intrecciare un'esperienza di visione da due serie simultanee, rendendola materiale per discutere come il lavoro narrativo si divide tra giochi e anime."
   },
-  "popularity": 8.648,
+  "popularity": 7.45,
   "rating": 6.4,
   "providers": {
    "AG": {
@@ -84171,8 +84171,8 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs und EGG FIRMs Adaption von Shūichi Asōs Gag-Manga unter Hiroaki Sakurai: schnelle Schlagabtäusche und das Tempo des inneren Monologs des Helden bilden den Kern seiner Komik. Die Anime-Forschung führt sein Tempo-Design als Erfolg bei der Adaption von Weekly-Shōnen-Jump-Gag-Manga an und seine Ausbreitung über Medien hinweg – einschließlich einer Netflix-Live-Action-Version – als Beleg dafür, wie Gag-Werke heute zirkulieren. Auch das Ensemble-Timing der Synchronsprecher wird gelobt.",
    "it": "Adattamento di J.C.STAFF ed EGG FIRM del manga gag di Shūichi Asō, sotto Hiroaki Sakurai: le battute a raffica e la velocità del monologo interiore dell'eroe formano il nucleo della sua comicità. Gli studi sull'anime citano la sua progettazione del ritmo come un successo nell'adattamento dei manga gag di Weekly Shōnen Jump, e la sua diffusione tra i media — inclusa una versione live-action Netflix — come prova di come le opere gag circolino oggi. Apprezzata anche la sincronia d'insieme del cast vocale."
   },
-  "popularity": 22.57,
-  "rating": 8.26,
+  "popularity": 23.952,
+  "rating": 8.259,
   "providers": {
    "AD": {
     "flatrate": [
@@ -84892,7 +84892,7 @@ window.ANIME_WORKS = [
    "de": "Ein dreiteiliges OVA-Prequel zu Kore Yamazakis The Ancient Magus' Bride, inszeniert von Norihiro Naganuma bei WIT STUDIO und vor der TV-Serie mit Sonderausgaben der Manga-Bände veröffentlicht. Die Anime-Forschung führt es als Beleg dafür an, wie die OVA (als Video verkaufte Animation) in den 2010er Jahren als Buchbeigabe überlebte, und als eine Methode des Serienstarts – die Welt vor der Fernsehadaption zu präsentieren.",
    "it": "Un prequel OVA in tre parti di The Ancient Magus' Bride di Kore Yamazaki, diretto da Norihiro Naganuma presso WIT STUDIO e pubblicato con le edizioni speciali dei volumi del manga prima della serie TV. Gli studi sull'anime lo citano come prova di come l'OVA (animazione venduta in video) sia sopravvissuta negli anni 2010 come bonus di un libro, e come metodo di lancio di una serie — presentare il mondo prima dell'adattamento televisivo."
   },
-  "popularity": 7.258,
+  "popularity": 6.877,
   "rating": 7.446,
   "providers": {
    "KR": {
@@ -84960,8 +84960,8 @@ window.ANIME_WORKS = [
    "de": "Eine weitere Wagnaria-Geschichte nach Karino Takatsus Web-Manga, produziert von A-1 Pictures unter Yumi Kamakura. Die Anime-Forschung verzeichnet ihre Anordnung – die Parallelwelt einer Autorin, die als eigene Serie etabliert wird – als neue Form des Spin-offs, und das Werk dokumentiert auch, wie sich der Geburtsort des Manga ins Web verlagerte und damit veränderte, wie Serien beginnen.",
    "it": "Un'altra storia di Wagnaria, dal web manga di Karino Takatsu, realizzata da A-1 Pictures sotto Yumi Kamakura. Gli studi sull'anime registrano la sua impostazione — il mondo parallelo di un'autrice stabilito come serie a sé — come una nuova forma di spin-off, e l'opera documenta anche come il luogo di nascita del manga si sia spostato sul web, cambiando il modo in cui le serie iniziano."
   },
-  "popularity": 4.541,
-  "rating": 6.218,
+  "popularity": 3.626,
+  "rating": 6.288,
   "providers": {
    "AR": {
     "flatrate": [
@@ -85135,7 +85135,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die den Film Big Hero 6 fortsetzt und Hiro und Baymax' Alltag und Heldenarbeit in TV-Länge verfolgt. Die Anime-Forschung diskutiert ihre Stilübersetzung – die Umwandlung einer 3DCG-Filmwelt in 2D-Fernsehanimation – und ordnet sie in Disneys Programmpraxis ein, die Popularität eines Films mit einer langen TV-Ausstrahlung zu verbinden. Es handelt sich um eine amerikanische Produktion.",
    "it": "Una serie animata americana che prosegue il film Big Hero 6, seguendo la vita quotidiana e l'attività eroica di Hiro e Baymax in formato televisivo. Gli studi sull'anime ne discutono la traduzione di stile — convertire un mondo cinematografico in 3DCG in animazione televisiva 2D — e la collocano nella pratica di programmazione Disney di collegare la popolarità di un film a una lunga messa in onda TV. È una produzione americana."
   },
-  "popularity": 26.055,
+  "popularity": 21.072,
   "rating": 7.569,
   "providers": {
    "AD": {
@@ -85575,7 +85575,7 @@ window.ANIME_WORKS = [
    "de": "Lerches noitaminA-Adaption von Mengo Yokoyaris Manga unter der Regie von Masaomi Ando: eine feinfühlige Darstellung zweier Menschen in unerwiderten Lieben, die eine Vertragsbeziehung eingehen. Die Anime-Forschung ordnet sie in die Tradition des Late-Night-Anime ein, der sich der dunklen Seite der Liebe – Abhängigkeit und Ersatz – stellt, und diskutiert, wie die Adaption, die sowohl Shōjo-ähnliche Psychologie als auch Seinen-Rohheit in sich trägt, Empathie über Generationen und Geschlechter hinweg weckte.",
    "it": "Adattamento di Lerche, in noitaminA, del manga di Mengo Yokoyari, diretto da Masaomi Ando: una delicata rappresentazione di due persone con amori non corrisposti che formano una relazione contrattuale. Gli studi sull'anime la collocano nella linea dell'anime notturno che affronta il lato oscuro dell'amore — dipendenza e sostituzione — e discutono come l'adattamento, che unisce psicologia da shōjo e crudezza seinen, abbia suscitato empatia attraverso generazioni e generi."
   },
-  "popularity": 9.053,
+  "popularity": 12.728,
   "rating": 6.5,
   "providers": {
    "AD": {
@@ -85941,8 +85941,8 @@ window.ANIME_WORKS = [
    "de": "Eine Zauberschulgeschichte unter der Regie von Yoh Yoshinari bei TRIGGER, die die angehende Hexe Akko durch einen Kurzfilm und die TV-Serie begleitet. Die Anime-Forschung sieht darin Yoshinaris Hingabe an handgezeichnete Animation, die auf die Ghibli-Tradition der Sehnsucht nach Magie trifft, und markiert ihren Weg – im Ausland über Festivals und Crowdfunding Unterstützung zu sammeln – als Wendepunkt dafür, wie japanischer Anime die Welt erreicht.",
    "it": "Una storia di scuola di magia diretta da Yoh Yoshinari presso TRIGGER, che segue l'aspirante strega Akko attraverso un cortometraggio e la serie TV. Gli studi sull'anime vi vedono l'incontro tra la devozione di Yoshinari per l'animazione disegnata a mano e la linea ghibliana del desiderio di magia, e ne rilevano il percorso — raccogliere sostegno all'estero tramite festival e crowdfunding — come un punto di svolta nel modo in cui l'anime giapponese raggiunge il mondo."
   },
-  "popularity": 15.235,
-  "rating": 7.95,
+  "popularity": 16.778,
+  "rating": 7.951,
   "providers": {
    "AD": {
     "flatrate": [
@@ -86651,7 +86651,7 @@ window.ANIME_WORKS = [
    "de": "Ein Original-Anime nach einer Idee von Rei Hiroe, produziert von TROYCA: Fiktive Figuren erscheinen in der realen Welt und hinterfragen das Verhältnis zwischen Schöpfern und ihren Geschöpfen. Die Anime-Forschung liest ihn als eine ehrgeizige, selbstreferenzielle Kritik an der Kreativkultur der 2010er Jahre – einschließlich derivativer Werke und Web-Novel-Phänomene –, deren Versuch, das Verhältnis von Dōjin und Kommerz innerhalb der eigenen Geschichte zu debattieren, es wert ist, festgehalten zu werden, geteilte Meinungen eingeschlossen.",
    "it": "Un anime originale da un'idea di Rei Hiroe, realizzato da TROYCA: personaggi di finzione appaiono nel mondo reale, mettendo in discussione il rapporto tra creatori e creature. Gli studi sull'anime lo leggono come un'ambiziosa critica autoreferenziale alla cultura creativa degli anni 2010 — incluse le opere derivate e i fenomeni delle web novel — il cui tentativo di dibattere il rapporto tra dōjin e commerciale all'interno della propria storia merita di essere registrato, opinioni divise incluse."
   },
-  "popularity": 19.769,
+  "popularity": 18.662,
   "rating": 6.735,
   "providers": {
    "AO": {
@@ -86746,7 +86746,7 @@ window.ANIME_WORKS = [
    "de": "Liden Films' Adaption von Tarō Hitsujis Light Novels, eine Schulmagie-Geschichte, die auch wegen des ungewöhnlichen Credits Gesprächsthema war, bei dem sich das Pseudonym des Autors selbst mit der Regierolle überschneidet. Die Anime-Forschung behandelt sie als ein Werk der Light-Novel-Flutjahre, das die Frage aufwirft, wie die Beteiligung eines Autors den Charakter einer Serie prägt, und verzeichnet ihre Umkehrung der Genre-Hauptfigur – ein unmotivierter Dozent – innerhalb der Schul-Fantasy-Schablone.",
    "it": "Adattamento di Liden Films dei light novel di Tarō Hitsuji, una storia di magia scolastica di cui si è parlato anche per l'insolito credito in cui lo pseudonimo dell'autore stesso si sovrappone al ruolo di regia. Gli studi sull'anime la trattano come un'opera degli anni dell'ondata di light novel, sollevando la questione di come il coinvolgimento di un autore plasmi il carattere di una serie, e ne registrano l'inversione del protagonista del genere — un istruttore demotivato — all'interno del modello del fantasy scolastico."
   },
-  "popularity": 13.203,
+  "popularity": 12.414,
   "rating": 8.3,
   "providers": {
    "AD": {
@@ -87464,7 +87464,7 @@ window.ANIME_WORKS = [
    "de": "Ein Kurzformat-Anime nach einem Otome-Spiel (Romance-Spiele für Frauen), produziert von project No.9 und A-Real: Ein Mädchen verkleidet sich als Junge, um eine reine Jungen-Delinquentenschule zu besuchen. Die Anime-Forschung verzeichnet ihn als Beispiel für Otome-Spiel-Adaptionen im Kurzformat, dessen Anordnung den Charme der Figuren in wenige Minuten lange Folgen verdichtet – eine der vielfältigen Media-Mix-Formen der späten 2010er Jahre.",
    "it": "Un anime in formato breve tratto da un gioco otome (giochi romantici per donne), realizzato da project No.9 e A-Real: una ragazza si traveste per entrare in una scuola maschile di delinquenti. Gli studi sull'anime lo registrano come un esempio di adattamenti di giochi otome in formato breve, la cui impostazione condensa il fascino dei personaggi in episodi di pochi minuti — una delle varie forme di media mix della fine degli anni 2010."
   },
-  "popularity": 5.036,
+  "popularity": 3.698,
   "rating": 5.9,
   "providers": {
    "AD": {
@@ -87790,7 +87790,7 @@ window.ANIME_WORKS = [
    "de": "Ein Teil von TYPE-MOONs Fate-Reihe: A-1 Pictures' Adaption von Yūichirō Higashides Romanen, die einen groß angelegten Heiligen-Gral-Krieg von sieben gegen sieben darstellt. Die Anime-Forschung betrachtet ihn als typischen Fall dafür, wie ein großes Franchise seine Welt durch Spin-offs erweitert, und als Beleg für die Produktionslast – eine große Besetzung von Servants zu zeichnen und zu planen –, die der Betrieb einer großen Serie mit sich bringt.",
    "it": "Un capitolo della serie Fate di TYPE-MOON: l'adattamento di A-1 Pictures dei romanzi di Yūichirō Higashide, che raffigura una Guerra del Santo Graal su larga scala, sette contro sette. Gli studi sull'anime lo considerano un caso tipico di come un grande franchise espanda il suo mondo attraverso spin-off, e come prova del carico produttivo — disegnare e organizzare un ampio cast di Servant — che la gestione di una grande serie comporta."
   },
-  "popularity": 13.092,
+  "popularity": 11.263,
   "rating": 7.413,
   "providers": {
    "BR": {
@@ -87870,8 +87870,8 @@ window.ANIME_WORKS = [
    "de": "MAPPA Adaption von Homura Kawamotos und Tōru Naomuras Manga unter der Regie von Yūichirō Hayashi: eine Schul-Glücksspielgeschichte, deren psychologische Duelle und Gesichtsschauspiel einen starken Eindruck hinterließen. Die Anime-Forschung vermerkt, wie ihre Inszenierung des Glücksspiels als ekstatischer Wahnsinn im In- und Ausland Begeisterung entfachte und – zusammen mit ihren Live-Action-Adaptionen – ein Erfolgsmuster der späten 2010er Jahre zeigt. Die Übertreibung ihrer Gesichtsausdrücke wird als Stil geschätzt.",
    "it": "Adattamento di MAPPA del manga di Homura Kawamoto e Tōru Naomura, diretto da Yūichirō Hayashi: una storia di gioco d'azzardo scolastico i cui duelli psicologici e la recitazione facciale hanno lasciato un segno forte. Gli studi sull'anime rilevano come la sua messa in scena del gioco come follia estatica abbia acceso l'entusiasmo in patria e all'estero e — insieme ai suoi adattamenti live-action — mostri un modello di successo della fine degli anni 2010. L'eccesso delle sue espressioni facciali è apprezzato come stile."
   },
-  "popularity": 12.96,
-  "rating": 8.123,
+  "popularity": 13.718,
+  "rating": 8.121,
   "providers": {
    "AD": {
     "flatrate": [
@@ -88604,7 +88604,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die das Original von 1987 neu startet und die Abenteuer des Milliardärs Scrooge McDuck und seiner Neffen als modernes serielles Drama neu erzählt. Die Anime-Forschung diskutiert sie als einen verfeinerten Fall des Reboots als „Wiederentdeckung“ eines vergangenen TV-Assets, dessen Umstrukturierung um eine familiäre Durchgangsgeschichte sowohl nostalgische Fans als auch ein neues Kinderpublikum hielt. Es handelt sich um eine amerikanische Produktion.",
    "it": "Una serie animata americana che riavvia l'originale del 1987, raccontando di nuovo le avventure del miliardario Scrooge McDuck e dei suoi nipoti come dramma serializzato moderno. Gli studi sull'anime la discutono come un caso raffinato del reboot come «riscoperta» di un patrimonio televisivo del passato, la cui ristrutturazione intorno a una storia familiare continua ha trattenuto sia i fan nostalgici sia il nuovo pubblico di bambini. È una produzione americana."
   },
-  "popularity": 35.977,
+  "popularity": 31.774,
   "rating": 7.853,
   "providers": {
    "AD": {
@@ -89066,8 +89066,8 @@ window.ANIME_WORKS = [
    "de": "Production I.Gs Adaption von Tomo Takeuchis Manga über wettkampfmäßigen Gesellschaftstanz unter der Regie von Yoshimi Itazu, die die Bewegung und Hitze des Körpers durch Animation wiedergibt. Die Anime-Forschung würdigt über die Seltenheit ihres Themas hinaus die technische Herausforderung, zwei Körper zu animieren, die sich als Paar bewegen, und zeigt, wie die Recherche mit echten Wettbewerben und Tänzern das Authentizitätsgefühl des Sport-Anime stützt.",
    "it": "Adattamento di Production I.G del manga di Tomo Takeuchi sulla danza sportiva, diretto da Yoshimi Itazu, che rende il movimento e il calore del corpo attraverso l'animazione. Gli studi sull'anime apprezzano, oltre alla rarità del tema, la sfida tecnica di animare due corpi che si muovono in coppia, e mostrano come la ricerca svolta con gare e ballerini reali sostenga il senso di autenticità dell'anime sportivo."
   },
-  "popularity": 6.778,
-  "rating": 7.593,
+  "popularity": 8.752,
+  "rating": 7.606,
   "providers": {
    "AT": {
     "buy": [
@@ -89197,8 +89197,8 @@ window.ANIME_WORKS = [
    "de": "SILVER LINK.s Adaption von Junpei Inuzukas Romanen, eine Isekai-Gourmet-Geschichte: ein Restaurant, das sich einen Tag pro Woche mit einer anderen Welt verbindet und seine Geschichten aus Mahlzeiten und Gastfreundschaft statt aus Kampf webt. Die Anime-Forschung präsentiert sie als Vertreterin einer sanften Linie innerhalb eines abenteuerdominierten Genres und lobt die Regie, die Essensanimation und Klang direkt mit dem Appetit des Zuschauers verbindet.",
    "it": "Adattamento di SILVER LINK. dei romanzi di Junpei Inuzuka, una storia gastronomica isekai: un ristorante che si collega a un altro mondo un giorno alla settimana, intrecciando i suoi racconti con pasti e ospitalità invece che con la battaglia. Gli studi sull'anime la presentano come la rappresentante di una linea gentile all'interno di un genere dominato dall'avventura, lodando la regia che lega direttamente l'animazione del cibo e il suono all'appetito dello spettatore."
   },
-  "popularity": 11.915,
-  "rating": 7.37,
+  "popularity": 11.966,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -89800,7 +89800,7 @@ window.ANIME_WORKS = [
    "de": "Production Reeds Adaption von Patora Fuyuharas Web-Roman: ein Isekai, dessen Smartphone-Prämisse sofort verständlich ist und sinnbildlich für die Popularisierung des Genres steht. Die Anime-Forschung verzeichnet ihn als typisch für die Zeit, in der Web-Roman-Quellen zu einer festen Versorgungslinie für Late-Night-Anime wurden, und die Akzeptanz eines allmächtigen Helden durch das Publikum – das als „ore TUEEE“ (ich bin übermächtig) bezeichnete Vergnügen – als Zeichen der Reifung des Genres.",
    "it": "Adattamento di Production Reed della web novel di Patora Fuyuhara: un isekai la cui premessa dello smartphone è immediatamente leggibile, emblematico della popolarizzazione del genere. Gli studi sull'anime lo registrano come tipico del periodo in cui le fonti da web novel divennero una linea di approvvigionamento stabile per l'anime notturno, e l'accettazione da parte del pubblico di un eroe onnipotente — il divertimento soprannominato «ore TUEEE» (sono strapotente) — come un segno della maturazione del genere."
   },
-  "popularity": 17.61,
+  "popularity": 16.658,
   "rating": 7.2,
   "providers": {
    "AD": {
@@ -90536,7 +90536,7 @@ window.ANIME_WORKS = [
    "de": "Lerches Adaption von Shōgo Kinugasas Light Novels, ein Schul-Suspense über Schüler, die in einer leistungsorientierten Akademie um Punkte und Bewertungen spielen. Die Anime-Forschung ordnet sie in die Etablierung des „Duells der Köpfe“ als beliebtes Late-Night-Genre ein und verzeichnet, wie ihre Zwei-Regisseure-Anordnung unter Seiji Kishi und Hiroyuki Hashimoto das Problem anging, einen bewusst emotionslosen Helden in Szene zu setzen.",
    "it": "Adattamento di Lerche dei light novel di Shōgo Kinugasa, un suspense scolastico su studenti che si contendono punti e valutazioni in un'accademia meritocratica. Gli studi sull'anime lo collocano nel consolidamento della «battaglia di ingegni» come genere popolare dell'anime notturno, e registrano come il suo assetto a due registi, con Seiji Kishi e Hiroyuki Hashimoto, abbia affrontato il problema di mettere in scena un eroe deliberatamente privo di emozioni."
   },
-  "popularity": 41.246,
+  "popularity": 37.54,
   "rating": 8.41,
   "providers": {
    "AD": {
@@ -91352,7 +91352,7 @@ window.ANIME_WORKS = [
    "de": "Pierrots langlaufende Adaption von Yūki Tabatas Manga: ein Junge ohne Magie, der durch Anstrengung und Ausdauer die Spitze anstrebt, in einer klassischen Wachstumsgeschichte, die über 170 Episoden lief. Die Anime-Forschung betrachtet sie als Übergangswerk, als lange Jump-Adaptionen dazu übergingen, vor dem Abschluss ihrer Vorlagen zu enden, und als Ausbildungsstätte, in der eine Generation junger Action-Animatoren, darunter Tatsuya Yoshihara, heranreifte.",
    "it": "Lungo adattamento di Pierrot del manga di Yūki Tabata: un ragazzo senza magia che punta alla vetta con impegno e resistenza, in una classica storia di crescita andata oltre i 170 episodi. Gli studi sull'anime la trattano come un'opera di transizione, nel momento in cui i lunghi adattamenti Jump passarono a concludersi prima che le opere originali finissero, e come un terreno di formazione in cui maturò una generazione di giovani animatori d'azione, tra cui Tatsuya Yoshihara."
   },
-  "popularity": 38.999,
+  "popularity": 33.817,
   "rating": 8.537,
   "providers": {
    "AD": {
@@ -91516,7 +91516,7 @@ window.ANIME_WORKS = [
    "de": "Oranges 3DCG-Adaption von Haruko Ichikawas Manga unter der Regie von Takahiko Kyogoku: die Geschichte von Edelsteinwesen, dargestellt durch die CG-eigene Lichttransmission und -brechung, um die Mineraltextur einzufangen. Die Anime-Forschung würdigt sie als den Wendepunkt, an dem japanisches 3DCG aufhörte, ein Ersatz für Handzeichnung zu sein, und einen Ausdruck erreichte, den nur CG leisten kann – ein Werk, das die Autorschaft des CG-Studios Orange begründete und die Maßstäbe für CG-Anime danach veränderte.",
    "it": "Adattamento in 3DCG di Orange del manga di Haruko Ichikawa, diretto da Takahiko Kyogoku: la storia di esseri di gemme, resa attraverso la trasmissione e la rifrazione della luce proprie della CG per cogliere la texture minerale. Gli studi sull'anime lo acclamano come il punto di svolta in cui il 3DCG giapponese smise di essere un sostituto del disegno a mano e raggiunse un'espressione possibile solo con la CG — un'opera che ha stabilito l'autorialità dello studio di CG Orange e ha cambiato i criteri per l'anime in CG in seguito."
   },
-  "popularity": 7.445,
+  "popularity": 8.415,
   "rating": 8.1,
   "providers": {
    "AT": {
@@ -91630,8 +91630,8 @@ window.ANIME_WORKS = [
    "de": "Lerches zweite Adaption von Keiichi Sigsawas Romanen unter der Regie von Tomohisa Taguchi: die allegorischen Episoden der Reisenden Kino, die drei Tage in jedem Land bleibt. Die Anime-Forschung betrachtet sie als einen Fall, in dem eine Neuadaption die Deutung über Epochen hinweg verändert – der Vergleich mit der Version von 2003 zeigt, wie Geschichten von Reise und Andersartigkeit neu gelesen werden. Auch Besetzungswechsel in ihrer Produktion sorgten für Diskussionen.",
    "it": "Secondo adattamento di Lerche dei romanzi di Keiichi Sigsawa, diretto da Tomohisa Taguchi: gli episodi allegorici della viaggiatrice Kino, che resta tre giorni in ogni paese. Gli studi sull'anime lo trattano come un caso in cui il riadattamento cambia l'interpretazione tra epoche — il confronto con la versione del 2003 inquadra come le storie di viaggio e alterità vengano rilette. Anche i cambi di cast nella sua produzione suscitarono discussioni."
   },
-  "popularity": 7.864,
-  "rating": 7.28,
+  "popularity": 6.513,
+  "rating": 7.3,
   "providers": {
    "AD": {
     "flatrate": [
@@ -92261,7 +92261,7 @@ window.ANIME_WORKS = [
    "de": "White Fox' Adaption von Tsukumizus Manga unter der Regie von Takaharu Ozaki: zwei Mädchen, die in ruhiger Zeit durch eine zerstörte Welt reisen. Die Anime-Forschung markiert sie als den Punkt, an dem postapokalyptische Geschichten ihr Gewicht vom Kampf auf die Kostbarkeit ereignisloser Zeit verlagerten, und würdigt, wie ruinierte Hintergrundkunst und Umgebungssound-Design zu den eigentlichen Protagonisten werden. Auch die Treue zum Zeichenstil der Autorin selbst wurde viel diskutiert.",
    "it": "Adattamento di White Fox del manga di Tsukumizu, diretto da Takaharu Ozaki: due ragazze che viaggiano in un mondo in rovina in un tempo quieto. Gli studi sull'anime lo indicano come il punto in cui le storie post-apocalittiche spostarono il loro peso dalla battaglia alla preziosità del tempo senza eventi, e apprezzano come l'arte degli sfondi in rovina e il sound design ambientale diventino i veri protagonisti. Anche la fedeltà allo stile di disegno dell'autrice stessa fu molto discussa."
   },
-  "popularity": 10.097,
+  "popularity": 13.309,
   "rating": 8.068,
   "providers": {
    "CA": {
@@ -92358,7 +92358,7 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs Adaption der Fortsetzung von Ken Akamatsus Negima!, die die frühere Welt Jahrzehnte später durch ihre unvergänglichen „UQ Holders“ neu erzählt. Die Anime-Forschung präsentiert sie als einen Fall, in dem die Fortsetzung eines langen Franchises den Generationenwechsel zu ihrem eigentlichen Thema macht, und verzeichnet die Schwierigkeit der Serienerbschaft – eine Produktion, die zwischen den Lesern des Originals und neuen Zuschauern hin- und hergerissen ist.",
    "it": "Adattamento di J.C.STAFF del seguito di Negima! di Ken Akamatsu, che racconta di nuovo il mondo precedente decenni dopo attraverso i suoi imperituri «UQ Holders». Gli studi sull'anime lo presentano come un caso in cui il seguito di un lungo franchise fa del passaggio generazionale il suo stesso tema, e registrano la difficoltà dell'eredità di una serie — una produzione divisa tra i lettori dell'originale e i nuovi spettatori."
   },
-  "popularity": 5.061,
+  "popularity": 3.747,
   "rating": 7.148,
   "providers": {
    "AT": {
@@ -92580,7 +92580,7 @@ window.ANIME_WORKS = [
    "de": "Eine Kurzgeschichten-Serie mit Kishibe Rohan aus JoJo's Bizarre Adventure in der Hauptrolle, produziert von david production als OVAs und später durch Streaming weit verbreitet. Die Anime-Forschung würdigt sie als Spin-off, in dem eine beliebte Figur durch die Form der verknüpften Kurzgeschichte Unabhängigkeit gewinnt, wobei ihre Erzählweise zwischen Horror und Mystery eine Spannung erzeugt, die sich von den Kämpfen der Hauptserie unterscheidet.",
    "it": "Una serie di racconti brevi con protagonista Kishibe Rohan di JoJo's Bizarre Adventure, prodotta da david production come OVA e poi ampiamente diffusa in streaming. Gli studi sull'anime la apprezzano come uno spin-off in cui un personaggio popolare acquista indipendenza attraverso la forma del racconto breve collegato, con una narrazione tra horror e mistero che crea una tensione distinta dalle battaglie della serie principale."
   },
-  "popularity": 5.246,
+  "popularity": 7.029,
   "rating": 8.1,
   "providers": {
    "AD": {
@@ -93332,7 +93332,7 @@ window.ANIME_WORKS = [
    "de": "Geno Studios Kino-Adaption von Project Itohs SF-Roman unter der Regie von Shukō Murase als Teil der Project-Itoh-Filme, die die Meditation des Originals über Sprache und Genozid visualisiert. Die Anime-Forschung verzeichnet das Projekt selbst – das posthume Werk eines früh verstorbenen Autors als Animationskino zu verwirklichen – als kulturelles Ereignis, und seine wechselvolle Produktionsgeschichte, einschließlich eines Studio-Wechsels, bildet einen Teil seines Platzes an der Schnittstelle von Literatur und Anime.",
    "it": "Adattamento cinematografico di Geno Studio del romanzo di fantascienza di Project Itoh, diretto da Shukō Murase come parte dei film Project Itoh, che visualizza la meditazione dell'originale su linguaggio e genocidio. Gli studi sull'anime registrano il progetto stesso — realizzare l'opera postuma di un autore scomparso prematuramente come cinema d'animazione — come un evento culturale, e la sua travagliata storia produttiva, incluso un cambio di studio, fa parte del suo posto all'incrocio tra letteratura e anime."
   },
-  "popularity": 2.624,
+  "popularity": 2.92,
   "rating": 6.6,
   "providers": {
    "AT": {
@@ -93543,7 +93543,7 @@ window.ANIME_WORKS = [
    "de": "Polygon Pictures' Kino-Adaption von Tsutomu Niheis Manga unter Chefregisseur Hiroyuki Seshita: der überwältigende Maßstab einer endlos wachsenden Megastruktur, in CG dargestellt. Die Anime-Forschung ordnet sie als Herausforderung an ein Material ein, das lange als nahezu unverfilmbar galt, und schreibt ihrem Kontrast – ein fast stummer Held gegenüber kolossaler Architektur – zu, einen Ausdruck von „Stille und Maßstab“ in der CG-Animation eröffnet zu haben.",
    "it": "Adattamento cinematografico di Polygon Pictures del manga di Tsutomu Nihei, sotto la direzione generale di Hiroyuki Seshita: la scala schiacciante di una megastruttura in crescita infinita, resa in CG. Gli studi sull'anime lo collocano come una sfida a un materiale a lungo ritenuto quasi impossibile da filmare, e attribuiscono al suo contrasto — un eroe quasi silenzioso di fronte a un'architettura colossale — l'apertura di un'espressione di «silenzio e scala» nell'animazione in CG."
   },
-  "popularity": 2.034,
+  "popularity": 2.23,
   "rating": 6.51,
   "providers": {
    "AD": {
@@ -94291,8 +94291,8 @@ window.ANIME_WORKS = [
    "de": "Der Kinofilm zu The Irregular at Magic High School: Die Produktion wechselte von Madhouse zu 8bit, wobei Risako Yoshida eine Originalgeschichte inszenierte. Die Anime-Forschung betrachtet ihn als typisch für die TV-zu-Film-Anordnung, bei der ein Film die Lücken seiner Vorlage als Ergänzung füllt, und verzeichnet ihn als einen Fall, in dem die praktischen Probleme des Betriebs einer langen Serie – Studio wechseln und dabei einen Stil erben – an die Oberfläche traten.",
    "it": "Il film cinematografico di The Irregular at Magic High School: la produzione passò da Madhouse a 8bit, con Risako Yoshida alla regia di una storia originale. Gli studi sull'anime lo considerano tipico dell'assetto TV-cinema in cui un film colma le lacune dell'opera originale come complemento, e lo registrano come un caso in cui emersero i problemi pratici della gestione di una lunga serie — cambiare studio ereditando uno stile."
   },
-  "popularity": 1.888,
-  "rating": 6.387,
+  "popularity": 2.031,
+  "rating": 6.4,
   "providers": {
    "AT": {
     "rent": [
@@ -94405,7 +94405,7 @@ window.ANIME_WORKS = [
    "de": "Ein Kino-Prequel zu No Game No Life: Regisseurin Atsuko Ishizuka behält das Farbdesign der TV-Serie bei und verleiht der Liebe und dem Krieg der dem Untergang geweihten Menschheit ein ernstes Gewicht. Die Anime-Forschung würdigt die Umkehr – ein Film, der Tragik übernimmt, wo die Serie leicht war – als Mittel, das die Tiefe der Welt offenbart, und ordnet ihn als gelungenen Fall ein, in dem ein Film das Register seiner Geschichte über das Fernsehen hinaus anhebt.",
    "it": "Un prequel cinematografico di No Game No Life: la regista Atsuko Ishizuka mantiene il design cromatico della serie TV dando al contempo un peso grave all'amore e alla guerra di un'umanità condannata. Gli studi sull'anime apprezzano il rovesciamento — un film che si fa carico della tragedia dove la serie era leggera — come un dispositivo che rivela la profondità del mondo, e lo collocano come un caso riuscito di film che eleva il registro della sua storia oltre la televisione."
   },
-  "popularity": 2.794,
+  "popularity": 3.259,
   "rating": 7.835,
   "providers": {
    "AG": {
@@ -94756,8 +94756,8 @@ window.ANIME_WORKS = [
    "de": "Der erste Teil der ersten animierten Godzilla-Spielfilm-Trilogie: eine CG-Produktion von Polygon Pictures mit Gen Urobuchi als Serienkomponist. Die Anime-Forschung behandelt ihn als die symbolische Migration von Japans prägendem Live-Action-Monsterfilm-Franchise in die Animation und diskutiert seinen Sprung zu einer Erde in 20.000 Jahren sowie seine CG-Godzilla-Textur als Methode zur Erneuerung einer traditionellen Reihe.",
    "it": "Il primo della prima trilogia animata di lungometraggi di Godzilla: produzione in CG di Polygon Pictures con Gen Urobuchi come compositore della serie. Gli studi sull'anime lo trattano come la migrazione simbolica del franchise definitorio del cinema giapponese di mostri live-action verso l'animazione, discutendo il suo salto a una Terra tra 20.000 anni e la texture in CG del suo Godzilla come metodo per rinnovare una serie tradizionale."
   },
-  "popularity": 3.682,
-  "rating": 6.371,
+  "popularity": 3.547,
+  "rating": 6.4,
   "providers": {
    "AT": {
     "rent": [
@@ -94952,8 +94952,8 @@ window.ANIME_WORKS = [
    "de": "Masaaki Yuasas und Science SARUs explosive Interpretation von Go Nagais Manga, auf Netflix auf einmal veröffentlicht. Die Anime-Forschung ordnet sie als den Wendepunkt ein, an dem Streaming-Plattformen zugleich die Ausdrucksfreiheit und die Veröffentlichungsform veränderten: Yuasas ungezügelte Animation und die Themen des Originals – Gewalt, Sex und Erlösung – wurden direkt und außerhalb des Fernsehens behandelt. Sie symbolisiert die Ära, in der japanischer Anime zu einem weltweiten gleichzeitigen Sehereignis wurde.",
    "it": "L'esplosiva interpretazione di Masaaki Yuasa e Science SARU del manga di Go Nagai, pubblicata tutta in una volta su Netflix. Gli studi sull'anime la collocano come il punto di svolta in cui le piattaforme di streaming cambiarono insieme libertà espressiva e forma di uscita: l'animazione sfrenata di Yuasa e i temi dell'originale — violenza, sesso e salvezza — affrontati direttamente, fuori dalla cornice televisiva. Simboleggia l'era in cui l'anime giapponese divenne un evento di visione mondiale simultanea."
   },
-  "popularity": 16.166,
-  "rating": 7.729,
+  "popularity": 14.098,
+  "rating": 7.723,
   "providers": {
    "AD": {
     "flatrate": [
@@ -95661,7 +95661,7 @@ window.ANIME_WORKS = [
    "de": "WIT STUDIOs noitaminA-Adaption von Jun Mayuzukis Manga unter der Regie von Ayumu Watanabe: die ruhige Romanze mit Altersunterschied zwischen einem ehemaligen Leichtathletik-Mädchen und einem Manager mittleren Alters. Die Anime-Forschung würdigt ihre Ehrlichkeit, die Geschichte nicht als Effekthascherei, sondern als Neustart zweier Leben zu erzählen, und markiert sie – zusammen mit ihrem Küstenlicht – als Beleg für die Reife des Late-Night-Anime-Dramas.",
    "it": "Adattamento di WIT STUDIO, in noitaminA, del manga di Jun Mayuzuki, diretto da Ayumu Watanabe: la quieta storia d'amore con differenza d'età tra un'ex atleta e un manager di mezza età. Gli studi sull'anime ne apprezzano l'onestà nel raccontare la storia non come ammiccamento ma come la ripartenza di due vite e — insieme alla sua luce sul mare — la indicano come prova della maturità del dramma dell'anime notturno."
   },
-  "popularity": 9.952,
+  "popularity": 10.508,
   "rating": 7.154,
   "providers": {
    "AO": {
@@ -95786,7 +95786,7 @@ window.ANIME_WORKS = [
    "de": "Eine Doga-Kobo-Original-Romantikkomödie unter der Regie von Mitsue Yamazaki: Ein Junge aus dem Fotoclub trifft eine Austauschschülerin in einer von Cafés gesäumten Stadt. Die Anime-Forschung ordnet sie in Doga Kobos Reihe von Originalen ein, die Alltagskomfort verkaufen, und vermerkt das selbstreferenzielle Vergnügen ihres Kamera-und-Fotografie-Themas, das sich mit dem Bewusstsein für die Komposition des Bildschirms selbst überschneidet.",
    "it": "Una commedia romantica originale di Doga Kobo diretta da Mitsue Yamazaki: un ragazzo del club di fotografia incontra una studentessa in scambio in una cittadina piena di caffè. Gli studi sull'anime la collocano nella linea degli originali di Doga Kobo che vendono il comfort quotidiano, e ne rilevano il piacere autoreferenziale del tema della macchina fotografica e della fotografia, che si sovrappone alla consapevolezza della composizione dello schermo stesso."
   },
-  "popularity": 10.597,
+  "popularity": 13.488,
   "rating": 7.4,
   "providers": {
    "AT": {
@@ -95889,8 +95889,8 @@ window.ANIME_WORKS = [
    "de": "C-Stations Adaption von Afros Manga unter der Regie von Yoshiaki Kyōgoku: nahezu dokumentarische Hintergründe des Fuji und seiner Seen sowie die ruhigen Abläufe des Solo-Campings bilden ihren heilenden Kern. Die Anime-Forschung verzeichnet sie als ein soziales Phänomen, das einen echten Camping-Boom beförderte, und würdigt sie als Höhepunkt des „Anime als Einführungshandbuch“ – das tatsächliche Know-how ihres Themas innerhalb der Fiktion zu vermitteln.",
    "it": "Adattamento di C-Station del manga di Afro, diretto da Yoshiaki Kyōgoku: sfondi quasi documentaristici del Monte Fuji e dei suoi laghi, e le quiete procedure del campeggio in solitaria, formano il suo nucleo curativo. Gli studi sull'anime lo registrano come un fenomeno sociale che alimentò un vero boom del campeggio, e lo apprezzano come un punto alto dell'«anime come manuale introduttivo» — insegnare il sapere pratico reale del suo tema all'interno della finzione."
   },
-  "popularity": 40.08,
-  "rating": 8.196,
+  "popularity": 36.1,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -96626,7 +96626,7 @@ window.ANIME_WORKS = [
    "de": "Production IMS' Kurzformat-Adaption von Haruto Hinos Manga: Mitbewohnerinnen, die zu Hause echte Alkoholmarken genießen, wobei die Getränke auf dem Bildschirm erklärt werden. Die Anime-Forschung vermerkt, wie die Nennung tatsächlicher Produkte als Realismusmittel im Gourmet-Anime funktioniert, und verzeichnet die Serie in der Tradition kurzer nächtlicher Werke, die den Alltag erwachsener Frauen darstellen.",
    "it": "Adattamento in formato breve di Production IMS del manga di Haruto Hino: coinquiline che gustano marche reali di alcol a casa, con le bevande spiegate sullo schermo. Gli studi sull'anime rilevano come nominare prodotti reali funzioni come un dispositivo di realismo nell'anime gastronomico, e registrano la serie nella linea delle brevi opere notturne che raffigurano la vita quotidiana di donne adulte."
   },
-  "popularity": 5.032,
+  "popularity": 5.936,
   "rating": 5.4,
   "providers": {
    "JP": {
@@ -96695,7 +96695,7 @@ window.ANIME_WORKS = [
    "de": "SILVER LINK.s und CONNECTs Adaption von Hiro Ainanas Web-Roman: Ein über das Bild gelegtes Spiel-UI drückt den Blickwinkel des Programmierer-Helden aus. Die Anime-Forschung ordnet sie als Standardproduktion der Massenproduktionsphase des Web-Roman-Isekai ein und als Zeugnis einer Ära, in der die Regiegrammatik der Visualisierung von Spielsystemen die eigene Spielerfahrung des Publikums voraussetzte.",
    "it": "Adattamento di SILVER LINK. e CONNECT della web novel di Hiro Ainana: un'interfaccia di gioco sovrapposta all'immagine esprime il punto di vista dell'eroe programmatore. Gli studi sull'anime lo collocano come una produzione standard della fase di produzione di massa dell'isekai da web novel, e come testimonianza di un'epoca in cui la grammatica registica della visualizzazione dei sistemi di gioco presupponeva l'esperienza di gioco del pubblico stesso."
   },
-  "popularity": 11.988,
+  "popularity": 10.108,
   "rating": 7.7,
   "providers": {
    "AD": {
@@ -97395,7 +97395,7 @@ window.ANIME_WORKS = [
    "de": "Satelights Adaption von Chiaki Kisakis Romanen unter der Regie von Kenji Yasuda: ein Ensemble von Auftragsmördern in Fukuokas Unterwelt, gezeichnet durch die Lokalität ihrer Orte und Esskultur. Die Anime-Forschung präsentiert sie als einen Fall, in dem der „lokale Anime“ den touristischen Rahmen überschritt, um die Unterseite einer Stadt darzustellen, und vermerkt, wie das Essenssymbol in ihrem Titel die Marke der Stadt mit dem Gesicht des Werks verbindet.",
    "it": "Adattamento di Satelight dei romanzi di Chiaki Kisaki, diretto da Kenji Yasuda: un insieme di sicari nella malavita di Fukuoka, disegnato attraverso la località dei suoi luoghi e della sua cultura gastronomica. Gli studi sull'anime lo presentano come un caso in cui l'«anime locale» superò la cornice turistica per raffigurare il lato nascosto di una città, e rilevano come il simbolo gastronomico nel suo titolo leghi il marchio della città al volto dell'opera."
   },
-  "popularity": 5.158,
+  "popularity": 7.137,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -97534,7 +97534,7 @@ window.ANIME_WORKS = [
    "de": "Geno Studios Adaption von Abi Umedas Manga unter der Regie von Yoshimitsu Ohashi: Spannung innerhalb der „Stasis“, einer Welt, in der die Zeit stehen geblieben ist. Die Anime-Forschung findet ihren Kern in der Herausforderung, angehaltene Zeit durch eingefrorene Bilder und Sounddesign auszudrücken, und ordnet Geno Studios frühes Programm als Ausgangspunkt für die autorengetriebenen Werke der Twin-Engine-Gruppe ein.",
    "it": "Adattamento di Geno Studio del manga di Abi Umeda, diretto da Yoshimitsu Ohashi: suspense all'interno della «Stasi», un mondo in cui il tempo si è fermato. Gli studi sull'anime ne individuano il nucleo nella sfida di esprimere il tempo fermo attraverso fotogrammi congelati e sound design, e collocano la prima fase di Geno Studio come punto di partenza per le opere d'autore del gruppo Twin Engine."
   },
-  "popularity": 7.25,
+  "popularity": 7.842,
   "rating": 6.9,
   "providers": {
    "AO": {
@@ -97642,7 +97642,7 @@ window.ANIME_WORKS = [
    "de": "Geno Studios (später Brain's Base) Adaption von Satoru Nodas Manga unter der Regie von Hitoshi Nanba: eine Schatzsuche im Hokkaido der Meiji-Ära, die Ainu-Sprache, -Essen und -Jagd sorgfältig darstellt, durch die Reise mit dem Ainu-Mädchen Asirpa. Die Anime-Forschung würdigt ihre beaufsichtigte Darstellung einer indigenen Kultur als Erneuerung der Praxis des historischen Anime und diskutiert die Dualität, mit der ihre reale Esskultur auch als köstliches Spektakel aufgenommen wurde.",
    "it": "Adattamento di Geno Studio (poi Brain's Base) del manga di Satoru Noda, diretto da Hitoshi Nanba: una caccia al tesoro nell'Hokkaido dell'era Meiji che raffigura con cura lingua, cibo e caccia ainu, attraverso il viaggio con la ragazza ainu Asirpa. Gli studi sull'anime apprezzano la sua rappresentazione supervisionata di una cultura indigena come un rinnovamento della pratica dell'anime storico, e discutono la dualità per cui la sua reale cultura gastronomica fu accolta anche come delizioso spettacolo."
   },
-  "popularity": 44.65,
+  "popularity": 41.949,
   "rating": 7.6,
   "providers": {
    "AD": {
@@ -98341,7 +98341,7 @@ window.ANIME_WORKS = [
    "de": "feel.s Adaption von Masao Ohtakes Manga unter der Regie von Kei Oikawa: das Lachen und die Tränen der Behelfsfamilie eines Yakuza und eines übersinnlichen Mädchens. Die Anime-Forschung präsentiert sie als reifes Beispiel für das Comedy-Thema der 2010er Jahre der „Familien aus Nicht-Familie“ und ordnet ihre Balance aus scharfen Gags und tiefem Gefühl als Erfolg ein, die Popularität ihrer Vorlage auf dem Bildschirm zu verstärken.",
    "it": "Adattamento di feel. del manga di Masao Ohtake, diretto da Kei Oikawa: le risate e le lacrime della famiglia improvvisata di uno yakuza e di una ragazza psichica. Gli studi sull'anime lo presentano come un esempio maturo del tema comico degli anni 2010 delle «famiglie fatte di non-famiglia», e collocano il suo equilibrio tra gag taglienti e sentimento profondo come un successo nell'amplificare sullo schermo la popolarità dell'opera originale."
   },
-  "popularity": 5.309,
+  "popularity": 6.845,
   "rating": 7.9,
   "providers": {
    "AD": {
@@ -98987,8 +98987,8 @@ window.ANIME_WORKS = [
    "de": "Ein Production-I.G- und Netflix-Original unter Chefregisseur Kazuto Nakazawa, das eine Serienmord-Ermittlung mit dem verborgenen Krieg eines Jungen verwebt. Die Anime-Forschung behandelt es als repräsentativ für die Zeit, in der im Streaming geborener japanischer Anime für gleichzeitiges in- und ausländisches Sehen konzipiert wurde, und diskutiert das Produktionssystem, das Animation auf Kinoniveau in TV-Serienlänge lieferte.",
    "it": "Un originale di Production I.G e Netflix sotto la direzione generale di Kazuto Nakazawa, che intreccia un'indagine su omicidi seriali con la guerra nascosta di un ragazzo. Gli studi sull'anime lo trattano come rappresentativo del periodo in cui l'anime giapponese nato in streaming cominciò a essere progettato per una visione simultanea nazionale ed estera, e discutono il sistema produttivo che fornì animazione di livello cinematografico in formato di serie TV."
   },
-  "popularity": 6.817,
-  "rating": 7.585,
+  "popularity": 5.596,
+  "rating": 7.6,
   "providers": {
    "AD": {
     "flatrate": [
@@ -99722,7 +99722,7 @@ window.ANIME_WORKS = [
    "de": "Studio Lings' und Creators in Packs Kurzformat-Adaption von CIRONs Manga: Wohnheim-Slapstick in wenigen Minuten langen Folgen. Die Anime-Forschung verzeichnet sie als Beispiel für die Ausweitung des Kurz-Anime-Angebots in den späten 2010er Jahren und zeigt, wie ein kurzes Format, das zur Web-Serialisierung der Vorlage passte, dazu kam, zu bestimmen, wie das Werk sein Publikum erreichte.",
    "it": "Adattamento in formato breve di Studio Lings e Creators in Pack del manga di CIRON: slapstick in un dormitorio femminile in episodi di pochi minuti. Gli studi sull'anime lo registrano come un esempio dell'espansione dell'offerta di anime brevi alla fine degli anni 2010, mostrando come un formato breve, adatto alla serializzazione web dell'originale, sia arrivato a determinare il modo in cui l'opera ha raggiunto il suo pubblico."
   },
-  "popularity": 5.33,
+  "popularity": 5.192,
   "rating": 5.3,
   "providers": {
    "AD": {
@@ -100167,7 +100167,7 @@ window.ANIME_WORKS = [
    "de": "Ein Bones-Original-SF-Anime unter der Regie von Kazuya Murata: die Reise eines Mädchens durch ein von künstlichen Lebensformen überranntes Japan, von Netflix in einem einzigen Drop geliefert. Die Anime-Forschung präsentiert ihn als ein im Streaming geborenes Original, das weltbauliche und animationstechnische Dichte auf Kinoniveau versucht, und würdigt Muratas „die Welt durchwandernde“ Regie dafür, SF-Bühnendesign mit der Reise einer Figur zu verbinden.",
    "it": "Un anime di fantascienza originale di Bones diretto da Kazuya Murata: il viaggio di una ragazza attraverso un Giappone invaso da forme di vita artificiali, distribuito da Netflix in un'unica uscita. Gli studi sull'anime lo presentano come un originale nato in streaming che tenta una costruzione del mondo e una densità animativa cinematografiche, e apprezzano la regia di Murata del «camminare per il mondo» per legare la scenografia fantascientifica al viaggio di un personaggio."
   },
-  "popularity": 5.833,
+  "popularity": 5.565,
   "rating": 6.5,
   "providers": {
    "AD": {
@@ -100878,7 +100878,7 @@ window.ANIME_WORKS = [
    "de": "A-1 Pictures' noitaminA-Adaption von Fujitas Manga unter der Regie von Yoshimasa Hiraike: die unbeholfene Romanze zweier Otaku, einer Fujoshi und eines Gamers, lebensnah gezeichnet. Die Anime-Forschung zeigt sie als Beleg dafür, dass Otaku-Kultur vom Insider-Code zur Bühne der Mainstream-Romanze wurde, und vermerkt, wie ihre vielen Verweise auf reale Werke und Ereignisse auch als Zeugnis der Fankultur funktionieren.",
    "it": "Adattamento di A-1 Pictures, in noitaminA, del manga di Fujita, diretto da Yoshimasa Hiraike: la goffa storia d'amore di due otaku, una fujoshi e un gamer, disegnata in modo realistico. Gli studi sull'anime la mostrano come prova del passaggio della cultura otaku da codice interno a palcoscenico del romance mainstream, e rilevano come i suoi numerosi riferimenti a opere ed eventi reali funzionino anche come testimonianza della cultura dei fan."
   },
-  "popularity": 8.351,
+  "popularity": 8.965,
   "rating": 7.5,
   "providers": {
    "AO": {
@@ -100981,7 +100981,7 @@ window.ANIME_WORKS = [
    "de": "Sunrises Adaption von Natsuya Semikawas Romanen unter der Regie von Katsumi Ono: ein Kyoto-Izakaya, verbunden mit der alten Hauptstadt einer anderen Welt, das Geschichten von Essen und Gastfreundschaft erzählt. Die Anime-Forschung ordnet sie neben Restaurant to Another World bei der Etablierung der Isekai-Linie von „Essen und Zugehörigkeit“ ein und würdigt, wie sich der Kontrast zwischen realistischer Kochdarstellung und den Reaktionen der Gäste aus der anderen Welt in der Grammatik des Gourmet-Anime festsetzte.",
    "it": "Adattamento di Sunrise dei romanzi di Natsuya Semikawa, diretto da Katsumi Ono: un izakaya di Kyoto collegato all'antica capitale di un altro mondo, che racconta storie di cibo e ospitalità. Gli studi sull'anime lo collocano accanto a Restaurant to Another World nello stabilire la linea isekai di «cibo e appartenenza», e apprezzano come il contrasto tra la rappresentazione realistica della cucina e le reazioni degli ospiti dell'altro mondo si sia sedimentato nella grammatica dell'anime gastronomico."
   },
-  "popularity": 7.185,
+  "popularity": 6.969,
   "rating": 6.3,
   "providers": {
    "AD": {
@@ -101188,6 +101188,7 @@ window.ANIME_WORKS = [
    },
    "KR": {
     "flatrate": [
+     "wavve",
      "Watcha",
      "Crunchyroll",
      "TVING"
@@ -101452,7 +101453,7 @@ window.ANIME_WORKS = [
    "de": "Eine ungewöhnliche Serie, die Fanworks für Netflix aus einer Sanrio-Figur entwickelte, unter der Regie von Rareko: Die Büroangestellte Retsuko lässt ihren Frust beim Death-Metal-Karaoke heraus und gewann weltweite Empathie. Die Anime-Forschung ordnet sie als neue Nutzung des Charaktergeschäfts ein – die Kluft zwischen niedlichem Design und der Realität erwachsener Arbeit – und als einen Fall, in dem Kritik an der japanischen Bürokultur über Grenzen hinweg reiste. Es handelt sich um eine japanische Produktion.",
    "it": "Una serie insolita sviluppata da Fanworks per Netflix a partire da un personaggio Sanrio, diretta da Rareko: l'impiegata Retsuko sfoga le sue frustrazioni con il karaoke death metal, conquistando empatia in tutto il mondo. Gli studi sull'anime la collocano come un nuovo uso del business dei personaggi — il divario tra un design carino e la realtà del lavoro adulto — e come un caso in cui la critica alla cultura d'ufficio giapponese ha viaggiato oltre i confini. È una produzione giapponese."
   },
-  "popularity": 9.754,
+  "popularity": 11.399,
   "rating": 7.5,
   "providers": {
    "AD": {
@@ -102181,7 +102182,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die um die Ära der Fortsetzungen spielt und in hellem Stil für jüngere Zuschauer die Spionage eines jungen Piloten erzählt. Die Animeforschung behandelt sie als Fall einer riesigen Franchise, die ihre Welt auf eine jüngere Altersgruppe ausdehnt, und diskutiert ihre Flugzeugentwürfe – sichtlich vom japanischen Mecha-Design beeinflusst – als Zeugnis kultureller Wechselwirkung in beide Richtungen. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana ambientata intorno all'era dei sequel, che segue lo spionaggio di un giovane pilota con uno stile luminoso pensato per spettatori più giovani. Gli studi sugli anime la trattano come un caso di un enorme franchise che estende il suo mondo a un pubblico più giovane, e analizzano il design dei suoi velivoli — visibilmente influenzato dal design dei mecha giapponesi — come testimonianza di un'influenza culturale reciproca. È una produzione americana."
   },
-  "popularity": 19.093,
+  "popularity": 16.556,
   "rating": 6.1,
   "providers": {
    "AD": {
@@ -102603,7 +102604,7 @@ window.ANIME_WORKS = [
    "de": "Zero-Gs Adaption des Mangas von Itsuki Inokita und Kimitake Yoshioka unter der Regie von Shinji Takamatsu: eine universitäre Tauchkomödie. Die Animeforschung merkt an, dass gerade die Kluft den Charakter des Werks ausmacht – Tauchen ist die Eingangstür, doch die Substanz ist eine jugendliche Gag-Komödie über Alkohol und nackte Männer –, und reiht es in die Tradition der Werke über universitäre Clubkultur ein, wobei echtes Tauchwissen als Mittel dient, das Lachen und Information zusammenhält.",
    "it": "L'adattamento Zero-G del manga di Itsuki Inokita e Kimitake Yoshioka, diretto da Shinji Takamatsu: una commedia universitaria sulle immersioni. Gli studi sugli anime osservano che il divario stesso è il carattere dell'opera — le immersioni sono la porta d'ingresso, ma la sostanza è una commedia giovanile di gag su alcol e uomini nudi — e la collocano nella linea delle opere che ritraggono la cultura dei club universitari, con conoscenze reali di immersione che funzionano come dispositivo capace di tenere insieme risate e informazione."
   },
-  "popularity": 20.724,
+  "popularity": 19.361,
   "rating": 7.8,
   "providers": {
    "AE": {
@@ -102968,8 +102969,8 @@ window.ANIME_WORKS = [
    "de": "MAPPAs noitaminA-Adaption von Akimi Yoshidas Shōjo-Manga unter der Regie von Hiroko Utsumi: ein Kriminaldrama, das das New York der 1980er Jahre und die Atmosphäre des Originals in moderner Animation nachschafft. Die Animeforschung wertet die Konstellation selbst – ein Shōjo-Klassiker, von einer Regisseurin in einem späten Sendeplatz wiederbelebt – als bahnbrechend und sieht darin, zusammen mit seiner internationalen Aufnahme, einen Wendepunkt in der Shōjo-Manga-Adaption, dreißig Jahre nach dem Ende des Mangas.",
    "it": "L'adattamento MAPPA nel blocco noitaminA del manga shōjo di Akimi Yoshida, diretto da Hiroko Utsumi: un dramma criminale che ricrea la New York degli anni '80 e l'atmosfera dell'originale con animazione moderna. Gli studi sugli anime considerano rivoluzionaria la formula stessa — un classico shōjo fatto rivivere da una regista in una fascia oraria notturna — e lo collocano, insieme alla sua accoglienza internazionale, come un punto di svolta nell'adattamento dei manga shōjo, arrivato trent'anni dopo la fine del manga."
   },
-  "popularity": 15.941,
-  "rating": 8.5,
+  "popularity": 17.389,
+  "rating": 8.547,
   "providers": {
    "AO": {
     "flatrate": [
@@ -103157,7 +103158,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie über eine Familie vom Land, die in die Großstadt zieht, in warmem handgezeichnetem Stil. Die Animeforschung diskutiert sie als Beispiel dafür, wie Disneys Fernsehanimation ihre Familienkomödie auf dem Stadt-Land-Gegensatz aufbaut, und als Fall, in dem das erlebte Ortsgefühl der Schöpferbrüder die Autorschaft innerhalb eines Massenproduktionssystems bewahrt. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana su una famiglia di campagna che si trasferisce nella grande città, in un caldo stile disegnato a mano. Gli studi sugli anime la discutono come un caso in cui l'animazione televisiva Disney costruisce la sua commedia familiare sul contrasto città-campagna, e in cui il senso del luogo vissuto dai fratelli creatori preserva l'autorialità dentro un sistema di produzione di massa. È una produzione americana."
   },
-  "popularity": 44.094,
+  "popularity": 35.298,
   "rating": 7.595,
   "providers": {
    "AD": {
@@ -103597,8 +103598,8 @@ window.ANIME_WORKS = [
    "de": "TMS Entertainments Netflix-Adaption von Keisuke Itagakis Kampfsport-Manga unter der Regie von Toshiki Hirano, beginnend mit dem Handlungsbogen der Todeskandidaten. Die Animeforschung behandelt sie als führenden Fall einer Streamingplattform, die einen lang laufenden Kampfmanga ausgräbt und direkt an einen Weltmarkt liefert, und sieht den Kern ihres Rufs bei den Fans in der Herausforderung, die dichte Körperdarstellung und die Dialoge des Originals in Animationsstil zu übersetzen.",
    "it": "L'adattamento Netflix di TMS Entertainment del manga di arti marziali di Keisuke Itagaki, diretto da Toshiki Hirano e iniziato con l'arco dei condannati a morte. Gli studi sugli anime la trattano come un caso di primo piano di una piattaforma di streaming che riesuma un manga di combattimento di lunga serializzazione e lo consegna direttamente a un mercato mondiale, e individuano il nucleo della sua reputazione tra i fan nella sfida di tradurre nello stile dell'animazione la densa rappresentazione dei corpi e i dialoghi dell'originale."
   },
-  "popularity": 18.797,
-  "rating": 8.078,
+  "popularity": 17.758,
+  "rating": 8.1,
   "providers": {
    "AD": {
     "flatrate": [
@@ -104323,7 +104324,7 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs Adaption von Yuki Amamiyas Manga unter der Regie von Yoshiki Yamakawa: eine Liebeskomödie in den Spielhallen der 1990er Jahre, die echte Automaten und den Boom der Kampfspiele mit zeitgenössischer Sorgfalt zeigt. Die Animeforschung schätzt, wie sie die Spielkultur selbst zum Gegenstand von Nostalgie und Aufzeichnung macht – und damit als Subkulturgeschichte fungiert – und verweist auf die Verhandlungen, die echte Spieletitel auf die Leinwand brachten.",
    "it": "L'adattamento J.C.STAFF del manga di Yuki Amamiya, diretto da Yoshiki Yamakawa: una commedia romantica ambientata nelle sale giochi degli anni '90, che ritrae cabinati reali e il boom dei picchiaduro con accuratezza d'epoca. Gli studi sugli anime apprezzano il modo in cui tratta la cultura del gioco stessa come oggetto di nostalgia e di documentazione — funzionando come storia della sottocultura — e segnalano le trattative che hanno reso possibile portare sullo schermo titoli reali."
   },
-  "popularity": 9.116,
+  "popularity": 8.205,
   "rating": 8.1,
   "providers": {
    "AD": {
@@ -105042,7 +105043,7 @@ window.ANIME_WORKS = [
    "de": "Ezōlas Adaption von Tomiyaki Kagisoras Manga unter Chefregisseur Keizō Kusakawa: ein Psychohorror, dessen süßer Titel eine reine Liebe aus Einsperren und Mord Lügen straft. Die Animeforschung diskutiert ihn als Werk, das den Charaktertypus der „Yandere“ ins Zentrum stellt und sowohl stilisierte als auch kritische Lesarten des Archetyps einlädt; seine Darstellung von Liebe und Abhängigkeit zwischen Mädchen ist darauf angelegt, das ethische Empfinden der Zuschauer zu erschüttern.",
    "it": "L'adattamento Ezōla del manga di Tomiyaki Kagisora, sotto la direzione generale di Keizō Kusakawa: un horror psicologico il cui titolo dolce smentisce un amore puro di reclusione e omicidio. Gli studi sugli anime lo discutono come un'opera che pone al centro il tipo di personaggio «yandere», invitando sia a letture stilizzate dell'archetipo sia a letture critiche, con la sua rappresentazione dell'amore e della dipendenza tra ragazze pensata per turbare l'etica dello spettatore."
   },
-  "popularity": 9.124,
+  "popularity": 11.005,
   "rating": 7.471,
   "providers": {
    "AO": {
@@ -105133,8 +105134,8 @@ window.ANIME_WORKS = [
    "de": "8bits Adaption von Fuses Romanen: eine Isekai-Fantasy, die mit der Wiedergeburt als niederer Schleim beginnt und sich bis zum Aufbau einer Nation weitet und breite Unterstützung gewann. Die Animeforschung präsentiert sie als das repräsentative Werk dafür, wie Isekai seinen Schwerpunkt vom Kampf hin zum Gemeinschaftsaufbau verlagerte, und schreibt der sorgfältigen Weltkonstruktion unter Regisseur Yasuhito Kikuchi zu, die Grundlage für einen Medienmix aus langen Serien, Filmen und Spin-offs geschaffen zu haben.",
    "it": "L'adattamento 8bit dei romanzi di Fuse: una fantasy isekai che inizia con la reincarnazione in un umile slime e si allarga fino alla costruzione di una nazione, ottenendo un ampio sostegno. Gli studi sugli anime la presentano come l'opera rappresentativa dello spostamento del centro dell'isekai dalla battaglia alla costruzione di comunità, e attribuiscono all'attenta costruzione del mondo sotto il regista Yasuhito Kikuchi il merito di aver fondato un media mix di lunghe serie, film e spin-off."
   },
-  "popularity": 34.773,
-  "rating": 8.434,
+  "popularity": 32.168,
+  "rating": 8.431,
   "providers": {
    "AD": {
     "flatrate": [
@@ -105784,7 +105785,7 @@ window.ANIME_WORKS = [
    "de": "Ein P.A.WORKS-Original unter der Regie von Toshiya Shinohara: Ein Mädchen, das die Farbe verloren hat, gewinnt sie im Nagasaki der Vergangenheit zurück, gezeichnet mit der gefeierten Hintergrundkunst des Studios. Die Animeforschung sieht seinen Kern in dem Ehrgeiz, die Farbwahrnehmung zum Thema sowohl der Geschichte als auch der Bildgestaltung zu machen, und positioniert es als Werk, in dem P.A.WORKS' Stil der Regionalstädte durch nachgebildetes echtes Licht die Farbe selbst in eine Sprache des Gefühls verwandelt.",
    "it": "Un originale P.A.WORKS diretto da Toshiya Shinohara: una ragazza che ha perso il colore lo ritrova nella Nagasaki del passato, disegnata con la celebrata arte dei fondali dello studio. Gli studi sugli anime individuano il suo nucleo nell'ambizione di rendere la percezione del colore il tema sia della storia sia del design visivo, e lo collocano come un'opera in cui lo stile delle città regionali di P.A.WORKS trasforma il colore stesso in un linguaggio del sentimento attraverso la riproduzione della luce reale."
   },
-  "popularity": 8.443,
+  "popularity": 10.131,
   "rating": 7.1,
   "providers": {
    "AO": {
@@ -105890,7 +105891,7 @@ window.ANIME_WORKS = [
    "de": "CloverWorks' Adaption von Hajime Kamoshidas Light Novels unter der Regie von Sōichi Masui: jugendlicher Schmerz, dargestellt durch das als „Pubertätssyndrom“ bezeichnete Phänomen. Die Animeforschung schätzt ihre Konstruktion – das Vokabular der Quantenmechanik als Metapher für die Adoleszenz zu entlehnen – als Methode, eine SF-Oberfläche und lebensnahes Gefühl zusammenzuhalten, und zählt sie, einschließlich ihrer Kinofortsetzung, zu den Höhepunkten der Light-Novel-Dramaadaption.",
    "it": "L'adattamento CloverWorks delle light novel di Hajime Kamoshida, diretto da Sōichi Masui: il dolore adolescenziale raffigurato attraverso il fenomeno chiamato «sindrome della pubertà». Gli studi sugli anime apprezzano la sua costruzione — prendere in prestito il vocabolario della meccanica quantistica come metafora dell'adolescenza — come un metodo per tenere insieme una superficie fantascientifica e un sentimento fedele alla vita, e la annoverano, con la sua continuazione cinematografica, tra i punti più alti dell'adattamento drammatico delle light novel."
   },
-  "popularity": 23.668,
+  "popularity": 22.296,
   "rating": 8.514,
   "providers": {
    "AE": {
@@ -106416,7 +106417,7 @@ window.ANIME_WORKS = [
    "de": "Ein Originalprojekt von MAPPA, Cygames und avex pictures unter der Regie von Munehisa Sakai: Zombie-Mädchen, die die Präfektur Saga als lokale Idolgruppe retten wollen, aufgenommen mit großer Resonanz aus Lachen und Tränen. Die Animeforschung präsentiert es als neue Form des mit Regionalförderung verbundenen „lokalen Anime“, dessen Gestaltung – die reale Orte und sogar die Heimatpräfektur der Sprecher einbezieht – die Bindung zwischen Werk und Land vertiefte.",
    "it": "Un progetto originale di MAPPA, Cygames e avex pictures, diretto da Munehisa Sakai: ragazze zombie che mirano a salvare la prefettura di Saga come gruppo idol locale, accolto con una grande risposta di risate e lacrime. Gli studi sugli anime lo presentano come una nuova forma di «anime locale» legato alla rivitalizzazione regionale, il cui design — che incorpora luoghi reali e persino la prefettura d'origine del cast vocale — ha approfondito il legame tra opera e territorio."
   },
-  "popularity": 18.653,
+  "popularity": 17.254,
   "rating": 8.0,
   "providers": {
    "AE": {
@@ -106999,7 +107000,7 @@ window.ANIME_WORKS = [
    "de": "Studio VOLNs Adaption von Kazuhiro Fujitas langem Manga, mit dem Autor selbst in der Serienkomposition, die die gewaltige Geschichte auf 36 Episoden verdichtet. Die Animeforschung diskutiert die dafür nötige Auswahl – einen beliebten Manga in einem Zug bis zu seinem Ende zu verfilmen – und stellt die Tiefe der Beteiligung des Autors als grundlegende Adaptionsfrage dar: wie sich Fanvertrauen und erzählerische Dichte zugleich halten lassen.",
    "it": "L'adattamento dello Studio VOLN del lungo manga di Kazuhiro Fujita, con l'autore stesso alla composizione della serie, che comprime la vasta storia in 36 episodi. Gli studi sugli anime discutono la selezione che ciò ha richiesto — filmare un manga popolare fino alla sua conclusione in un'unica soluzione — e collocano la profondità del coinvolgimento dell'autore come una questione fondamentale dell'adattamento: come mantenere insieme la fiducia dei fan e la densità narrativa."
   },
-  "popularity": 12.804,
+  "popularity": 14.447,
   "rating": 8.1,
   "providers": {
    "AD": {
@@ -107770,7 +107771,7 @@ window.ANIME_WORKS = [
    "de": "Eine 3DCG-Netflix-Rekonstruktion von Tsuburayas Tokusatsu-Serie durch Production I.G und Sola Digital Arts unter der Regie von Kenji Kamiyama und Shinji Aramaki: ein neuer Ultraman, der einen Anzug trägt. Die Animeforschung diskutiert die Übersetzung von „Präsenz“, wenn eine Realfilm-Effektserie in CG-Animation übergeht, und zeigt – über ihren Weg durch eine Manga-Version – eine Methode zur Erneuerung japanischer Helden-Franchises.",
    "it": "Una ricostruzione Netflix in 3DCG della serie tokusatsu di Tsuburaya, realizzata da Production I.G e Sola Digital Arts e diretta da Kenji Kamiyama e Shinji Aramaki: un nuovo Ultraman che indossa una tuta. Gli studi sugli anime discutono la traduzione della «presenza» quando una serie di effetti speciali dal vivo passa all'animazione CG, e mostrano — attraverso il suo passaggio per una versione manga — un metodo per rinnovare i franchise di eroi giapponesi."
   },
-  "popularity": 11.7,
+  "popularity": 10.188,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -108513,7 +108514,7 @@ window.ANIME_WORKS = [
    "de": "Kinema Citrus' Adaption von Aneko Yusagis Romanen unter der Regie von Takao Abo: das Comeback eines verratenen Schildhelden, besonders im Ausland beliebt. Die Animeforschung diskutiert, wie das Isekai-Muster aus Verrat und Genugtuung vom Weltmarkt gelesen wurde, und verzeichnet seine internationale Koproduktionsstruktur, Crunchyroll eingeschlossen, als Beleg für die Industrie der späten 2010er Jahre.",
    "it": "L'adattamento Kinema Citrus dei romanzi di Aneko Yusagi, diretto da Takao Abo: il ritorno di un eroe dello scudo tradito, particolarmente popolare all'estero. Gli studi sugli anime discutono come il modello isekai di tradimento e rivalsa sia stato letto dal mercato mondiale, e registrano la sua struttura di coproduzione internazionale, Crunchyroll inclusa, come testimonianza dell'industria della fine degli anni 2010."
   },
-  "popularity": 19.023,
+  "popularity": 19.207,
   "rating": 8.44,
   "providers": {
    "AD": {
@@ -109361,7 +109362,7 @@ window.ANIME_WORKS = [
    "de": "MAPPA und Tezuka Productions' Neuadaption von Osamu Tezukas Manga unter der Regie von Kazuhiro Furuhashi: Hyakkimaru, dem 48 Körperteile geraubt wurden, gezeichnet mit moderner Animation und Grausamkeit. Die Animeforschung diskutiert die Balance von Ehrfurcht und Verrat, wenn ein Manga-Klassiker nach einem halben Jahrhundert neu interpretiert wird, und positioniert sie als gelungene Adaption, die Tezukas Menschenbild heutigen Zuschauern vermittelt. Selbst die Formulierung der Regieangabe wurde zu einer beachteten Geste des Respekts.",
    "it": "Il nuovo adattamento di MAPPA e Tezuka Productions del manga di Osamu Tezuka, diretto da Kazuhiro Furuhashi: Hyakkimaru, derubato di 48 parti del corpo, disegnato con animazione moderna e crudeltà. Gli studi sugli anime discutono l'equilibrio tra reverenza e tradimento quando un classico del manga viene reinterpretato dopo mezzo secolo, e lo collocano come un adattamento riuscito che consegna la visione dell'umanità di Tezuka agli spettatori di oggi. Anche la formulazione del credito del regista divenne un gesto di rispetto molto notato."
   },
-  "popularity": 20.309,
+  "popularity": 19.467,
   "rating": 8.51,
   "providers": {
    "AD": {
@@ -110151,7 +110152,7 @@ window.ANIME_WORKS = [
    "de": "Lesprits Kurzformat-Adaption von tugenekos Manga unter der Regie von Tomohiro Tsukimisato: eine Vorsitzende des Wissenschaftsclubs, die Erfindungen einsetzt, um ihren Schwarm zu gewinnen. Die Animeforschung verzeichnet sie als Beispiel für die Maximierung der Gagdichte im Kurzformat; ihr Einfallsreichtum, wissenschaftliche Requisiten durch Design und Setting zu präsentieren, verleiht ihr eine eigene Identität als Wissenschaftskomödie.",
    "it": "L'adattamento in formato breve di Lesprit del manga di tugeneko, diretto da Tomohiro Tsukimisato: una presidentessa di club scientifico che impiega invenzioni per conquistare la sua cotta. Gli studi sugli anime lo registrano come un esempio di massimizzazione della densità di gag nel formato breve, il cui ingegno nel presentare oggetti scientifici attraverso design e ambientazione gli conferisce un'identità distinta come commedia scientifica."
   },
-  "popularity": 5.926,
+  "popularity": 6.288,
   "rating": 6.3,
   "providers": {
    "AD": {
@@ -110438,7 +110439,7 @@ window.ANIME_WORKS = [
    "de": "Ein Bones-Original-Musikanime unter Chefregisseur Shinichiro Watanabe: Auf dem Mars fordern in einer Zeit, in der KI die Musik verwaltet, zwei Mädchen das System mit Gesang heraus. Die Animeforschung schätzt die Besetzung echter Singer-Songwriter für die Gesangsstimmen – einen Schritt über die Konvention des von Synchronsprechern gesungenen Animesongs hinaus – und diskutiert Watanabes musikalisches Gespür als Kern seiner Autorschaft, in der Linie seit Cowboy Bebop.",
    "it": "Un anime musicale originale Bones sotto la direzione generale di Shinichiro Watanabe: su Marte, in un'epoca in cui l'IA gestisce la musica, due ragazze sfidano il sistema con il canto. Gli studi sugli anime apprezzano la scelta di veri cantautori per le voci cantate — un passo oltre la convenzione delle canzoni interpretate dai doppiatori — e discutono la competenza musicale di Watanabe come nucleo della sua autorialità, nella linea che risale a Cowboy Bebop."
   },
-  "popularity": 15.829,
+  "popularity": 14.375,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -111162,7 +111163,7 @@ window.ANIME_WORKS = [
    "de": "Doga Kobos Adaption von Nanatsu Mukunokis Manga, eine Komödie unter der Regie von Daisuke Hiramaki über eine schüchterne Studentin und die Grundschülerinnen um sie herum. Die Animeforschung verzeichnet sie als Werk aus der Zeit, in der sich Doga Kobos Alltagscomedy-Stil stabilisierte; ihre Kunst, „Niedlichkeit“ durch Animation und Timing zu vermitteln, gilt als handwerkliches Können des Studios. Auch der Umgang mit Distanz in ihrer Prämisse gab Anlass zu Diskussionen.",
    "it": "L'adattamento Doga Kobo del manga di Nanatsu Mukunoki, una commedia diretta da Daisuke Hiramaki su una timida studentessa universitaria e le bambine delle elementari intorno a lei. Gli studi sugli anime lo registrano come un'opera del periodo in cui lo stile di commedia quotidiana di Doga Kobo si stabilizzò, la cui arte di trasmettere la «carineria» attraverso animazione e tempismo rappresenta l'abilità artigianale dello studio. Anche il trattamento della distanza nella sua premessa suscitò discussioni."
   },
-  "popularity": 7.959,
+  "popularity": 9.181,
   "rating": 8.2,
   "providers": {
    "AD": {
@@ -111702,7 +111703,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, bemerkenswert für ihre thailändisch-amerikanische Heldin Anne, die sich in einer Welt der Frösche verirrt. Die Animeforschung präsentiert sie als Beleg für den Wandel der Disney-Fernsehanimation – serielles Erzählen und Hauptfiguren unterschiedlicher Herkunft rückten in den Vordergrund – und diskutiert ihren kulturellen Ausdruck, der in der gelebten Erfahrung ihres Schöpfers wurzelt, als Teil dessen, wie sich ein neuer Standard in der Kinderanimation bildete. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana notevole per la sua eroina thailandese-americana, Anne, persa in un mondo di rane. Gli studi sugli anime la presentano come prova del cambiamento dell'animazione televisiva Disney — la narrazione serializzata e i protagonisti di origini diverse sono passati in primo piano — e discutono la sua espressione culturale, radicata nell'esperienza vissuta del suo creatore, come parte del modo in cui si è formato un nuovo standard nell'animazione per bambini. È una produzione americana."
   },
-  "popularity": 28.764,
+  "popularity": 23.869,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -112140,7 +112141,7 @@ window.ANIME_WORKS = [
    "de": "SILVER LINK.s Adaption von Tsuyoshi Yoshiokas Romanen unter der Regie von Masafumi Tamura: das Akademieleben des von einem Weisen aufgezogenen Enkels von unermesslicher Stärke. Die Animeforschung positioniert sie als Standardwerk der Zeit, in der sich der Webroman-Genuss an „unermesslicher Macht“ festsetzte, und als Zeugnis dafür, wie die Isekai-Grammatik innerhalb der Massenproduktion zur Formel wurde.",
    "it": "L'adattamento SILVER LINK. dei romanzi di Tsuyoshi Yoshioka, diretto da Masafumi Tamura: la vita accademica del nipote di un saggio, di una forza fuori scala. Gli studi sugli anime lo collocano come un'opera standard del periodo in cui il piacere delle web novel per il «potere incommensurabile» si consolidò, e come una testimonianza di come la grammatica isekai sia diventata formula all'interno della produzione di massa."
   },
-  "popularity": 6.536,
+  "popularity": 7.458,
   "rating": 7.962,
   "providers": {
    "AD": {
@@ -112806,7 +112807,7 @@ window.ANIME_WORKS = [
    "de": "Gonzo und Studio KAIs Adaption von Yumi Tamuras Manga, postapokalyptische SF, ausgeliefert auf Netflix: Jugendliche, die per Kälteschlaf in eine zerstörte Zukunft geschickt wurden, kämpfen ums Überleben. Die Animeforschung präsentiert sie als einen Weg, auf dem lange Shōjo-Manga-Serien im Streaming-Zeitalter auf die Leinwand kamen, und verzeichnet ihre wechselvolle Produktion – einschließlich des Studiowechsels von Gonzo zu Studio KAI – als Dokument der Produktionsrealitäten langer Serien.",
    "it": "L'adattamento di Gonzo e Studio KAI del manga di Yumi Tamura, una fantascienza post-apocalittica distribuita su Netflix: giovani criodormienti in un futuro in rovina lottano per sopravvivere. Gli studi sugli anime la presentano come una via attraverso cui le lunghe serializzazioni di manga shōjo sono arrivate sullo schermo nell'era dello streaming, e registrano la sua tormentata produzione — incluso il cambio di studio da Gonzo a Studio KAI — come un documento delle realtà produttive delle serie lunghe."
   },
-  "popularity": 9.297,
+  "popularity": 7.616,
   "rating": 7.7,
   "providers": {
    "AD": {
@@ -113516,8 +113517,8 @@ window.ANIME_WORKS = [
    "de": "TMS Entertainments Adaption des Mangas von Riichiro Inagaki und Boichi unter der Regie von Shunsuke Imaizumi: ein Wissenschaftsabenteuer über die versteinerte Menschheit und den Wiederaufbau der Zivilisation. Die Animeforschung schätzt ihre Struktur dafür, wissenschaftliches Vorgehen in erzählerisches Vergnügen zu verwandeln – eine gelungene Verbindung von Bildungsinhalt und Unterhaltung – und zeigt, wie ihre recherchierte Wissenschaft, gebunden an die Animation, eine neue Art von „Klugheit“ im Shōnen-Anime formte.",
    "it": "L'adattamento TMS Entertainment del manga di Riichiro Inagaki e Boichi, diretto da Shunsuke Imaizumi: un'avventura scientifica sull'umanità pietrificata e la ricostruzione della civiltà. Gli studi sugli anime apprezzano la sua struttura per aver trasformato il procedimento scientifico in piacere narrativo — un'unione riuscita di contenuto educativo e intrattenimento — e mostrano come la sua scienza documentata, legata all'animazione, abbia formato un nuovo tipo di «intelligenza» nell'anime shōnen."
   },
-  "popularity": 9.619,
-  "rating": 8.532,
+  "popularity": 8.168,
+  "rating": 8.533,
   "providers": {
    "AD": {
     "flatrate": [
@@ -114452,8 +114453,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, vollständig in Rotoskopie – dem Abpausen von Realfilm – gezeichnet, über eine Frau, deren Zeitgefühl sich nach einem beinahe tödlichen Unfall verändert. Die Animeforschung schätzt, wie ihre Technik, die Realfilm und Animation verwischt, ihr eigentliches Thema von Erinnerung und Zeit verkörpert, und zählt sie zu den führenden Beispielen dafür, warum Animation im Streaming-Zeitalter für Erwachsenendrama gewählt wird. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana disegnata interamente in rotoscopia — ricalco su riprese dal vivo — che segue una donna il cui senso del tempo cambia dopo un incidente quasi mortale. Gli studi sugli anime apprezzano come la sua tecnica, che sfuma riprese dal vivo e animazione, incarni il suo stesso tema della memoria e del tempo, e la annoverano tra gli esempi principali del perché l'animazione venga scelta per il dramma adulto nell'era dello streaming. È una produzione americana."
   },
-  "popularity": 7.608,
-  "rating": 7.696,
+  "popularity": 6.701,
+  "rating": 7.697,
   "providers": {
    "AD": {
     "flatrate": [
@@ -115196,7 +115197,7 @@ window.ANIME_WORKS = [
    "de": "Lerches Adaption von Natsuki Kizus BL-Manga – das erste BL-Werk im noitaminA-Block – unter der Regie von Hikaru Yamaguchi: Jungen, die durch Gitarre und eine Singstimme zueinanderfinden. Die Animeforschung markiert sie als Wendepunkt, an dem der Block sich erweiterte und BL als vollwertiges Drama behandelte, und schätzt ihre Auftrittsanimation und realistische Instrumentendarstellung als Handwerk des Musikanime.",
    "it": "L'adattamento Lerche del manga BL di Natsuki Kizu — la prima opera BL nel blocco noitaminA — diretto da Hikaru Yamaguchi: ragazzi avvicinati dalla chitarra e da una voce cantante. Gli studi sugli anime lo segnano come un punto di svolta in cui il blocco si è ampliato per trattare il BL come dramma a pieno titolo, e apprezzano la sua animazione delle esibizioni e la rappresentazione realistica degli strumenti come mestiere dell'anime musicale."
   },
-  "popularity": 6.878,
+  "popularity": 8.008,
   "rating": 8.5,
   "providers": {
    "AD": {
@@ -115984,8 +115985,8 @@ window.ANIME_WORKS = [
    "de": "Lerches Adaption von Kenta Shinoharas Manga unter der Regie von Masaomi Ando: ein SF-Mystery über im Weltraum verlorene Schulkinder. Die Animeforschung schätzt die Vollständigkeit ihrer Struktur, die SF-Setting und Mystery-Logik zusammenhält, und behandelt sie als Modell für die Adaption einer abgeschlossenen Vorlage ohne Überschuss oder Auslassung – seither ein Bezugspunkt für ähnliche Werke.",
    "it": "L'adattamento Lerche del manga di Kenta Shinohara, diretto da Masaomi Ando: un mistero fantascientifico su scolari perduti nello spazio. Gli studi sugli anime apprezzano la completezza della sua struttura, che tiene insieme ambientazione fantascientifica e logica del mistero, e lo trattano come un modello di adattamento di una fonte conclusa senza eccessi né omissioni — un punto di riferimento per opere simili da allora."
   },
-  "popularity": 8.785,
-  "rating": 7.774,
+  "popularity": 9.089,
+  "rating": 7.8,
   "providers": {
    "AD": {
     "flatrate": [
@@ -116699,7 +116700,7 @@ window.ANIME_WORKS = [
    "de": "EKACHI EPILKAs Adaption von Kurone Kanzakis Romanen unter der Regie von Hiroshi Kimura: ein erwachsener Held, der den Endboss seines eigenen Spiels in einer anderen Welt bewohnt. Die Animeforschung positioniert sie als Beispiel für die Produktion eines kleinen Studios innerhalb der Isekai-Massenproduktionszeit – ein Zeugnis dafür, wie breit die Angebotsbasis geworden war – und als Fall, in dem das Verhältnis zwischen der Popularität einer Vorlage und dem Umfang ihrer Adaption die Struktur der Industrie widerspiegelt.",
    "it": "L'adattamento EKACHI EPILKA dei romanzi di Kurone Kanzaki, diretto da Hiroshi Kimura: un eroe adulto che abita il boss finale del suo stesso gioco in un altro mondo. Gli studi sugli anime lo collocano come un esempio di produzione di un piccolo studio nel periodo di produzione di massa dell'isekai — una testimonianza di quanto si fosse allargata la base dell'offerta — e come un caso in cui la relazione tra la popolarità di una fonte e la scala del suo adattamento riflette la struttura dell'industria."
   },
-  "popularity": 5.584,
+  "popularity": 5.389,
   "rating": 7.504,
   "providers": {
    "AE": {
@@ -117091,7 +117092,7 @@ window.ANIME_WORKS = [
    "de": "Passiones Adaption von Binos Manga unter der Regie von Takeo Takahashi: die vergeudeten Tage von Mädchen mit den Spitznamen „Baka“, „Ota“ und „Robo“. Die Animeforschung merkt an, wie der Stil der Vorlage, Figuren mit symbolischen Spitznamen zu benennen, das Verhältnis zwischen Figur-als-Zeichen und Zuneigung veranschaulicht, und verzeichnet die Serie innerhalb der Tradition der Schulmädchenkomödie als Werk, das über Animationsstabilität und Gagtempo konkurriert.",
    "it": "L'adattamento Passione del manga di Bino, diretto da Takeo Takahashi: le giornate sprecate di ragazze soprannominate «Baka», «Ota» e «Robo». Gli studi sugli anime osservano come lo stile della fonte di chiamare i personaggi con soprannomi simbolici illustri il rapporto tra personaggio-segno e affetto, e registrano la serie nella linea della commedia sulle scolare come un'opera che compete in stabilità dell'animazione e velocità delle gag."
   },
-  "popularity": 6.127,
+  "popularity": 6.921,
   "rating": 7.667,
   "providers": {
    "AR": {
@@ -117293,8 +117294,8 @@ window.ANIME_WORKS = [
    "de": "WIT STUDIOs Adaption von Makoto Yukimuras Manga unter der Regie von Shūhei Yabuta: das Heranwachsen Thorfinns, eines Jungen, der für Rache lebt, und die Leere des Kampfes. Die Animeforschung schätzt ihr ernstes Thema – historische Gewalt und ihre Verneinung – als Höhepunkt des Seinen-Spätabend-Anime und verzeichnet sie, einschließlich des späteren Produktionswechsels zu MAPPA, als Beleg dafür, wie sich Produktionsstrukturen langer Serien verändern.",
    "it": "L'adattamento WIT STUDIO del manga di Makoto Yukimura, diretto da Shūhei Yabuta: la crescita di Thorfinn, un ragazzo che vive per la vendetta, e il vuoto della battaglia. Gli studi sugli anime apprezzano il suo tema grave — la violenza storica e la sua negazione — come un punto alto dell'anime notturno da riviste seinen, e lo registrano, incluso il successivo trasferimento di produzione a MAPPA, come testimonianza di come cambiano le strutture produttive delle serie lunghe."
   },
-  "popularity": 16.054,
-  "rating": 8.505,
+  "popularity": 15.06,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -118392,8 +118393,8 @@ window.ANIME_WORKS = [
    "de": "Larx Entertainments Netflix-Adaption des Mangas von Yabako Sandrovich und Daromeon unter der Regie von Seiji Kishi: die Kengan-Kämpfe, von Kampfkünstlern ausgetragene Stellvertreterkriege von Unternehmen. Die Animeforschung sieht ihren Kern in dem Experiment, 3DCG und 2D für den Kampf zu mischen, und verzeichnet sie – als streaminggeborene Serie – für die Herausforderung, die dichten Körper und Techniken des Kampfmangas in einen CG-Stil zu übersetzen.",
    "it": "L'adattamento Netflix di Larx Entertainment del manga di Yabako Sandrovich e Daromeon, diretto da Seiji Kishi: gli incontri Kengan, guerre per procura tra aziende combattute da artisti marziali. Gli studi sugli anime individuano il suo nucleo nell'esperimento di mescolare 3DCG e 2D per il combattimento, e la registrano — come serie nata dallo streaming — per la sfida di tradurre in uno stile CG i densi corpi e le tecniche del manga di combattimento."
   },
-  "popularity": 18.128,
-  "rating": 8.351,
+  "popularity": 18.72,
+  "rating": 8.352,
   "providers": {
    "AD": {
     "flatrate": [
@@ -119121,7 +119122,7 @@ window.ANIME_WORKS = [
    "de": "Toei Animations 3DCG-Netflix-Rekonstruktion von Masami Kurumadas Manga unter der Regie von Yoshiharu Ashino, die die Geschichte der Saints mit moderner CG neu erzählt. Die Animeforschung positioniert sie als Fall, in dem eine nationale Institution der 1980er Jahre vor allem für Auslandsmärkte neu aufgelegt wurde und eine Debatte über die Kluft zwischen dem gezeichneten Stil des Originals und der CG-Textur auslöste – ein Beleg dafür, wie schwierig die Aktualisierung eines Klassikers sein kann.",
    "it": "La ricostruzione Netflix in 3DCG di Toei Animation del manga di Masami Kurumada, diretta da Yoshiharu Ashino, che racconta di nuovo la storia dei Saint con la CG moderna. Gli studi sugli anime la collocano come un caso in cui un'istituzione nazionale degli anni '80 è stata rifatta principalmente per i mercati esteri, suscitando un dibattito sul divario tra lo stile disegnato dell'originale e la texture CG — prova di quanto possa essere difficile aggiornare un classico."
   },
-  "popularity": 16.831,
+  "popularity": 12.975,
   "rating": 7.4,
   "providers": {
    "AD": {
@@ -119974,8 +119975,8 @@ window.ANIME_WORKS = [
    "de": "Oranges Adaption von Paru Itagakis Manga unter der Regie von Shinichi Matsumi: Spannungen in einer Gesellschaft, in der Fleisch- und Pflanzenfresser koexistieren, gespielt durch Gesichtsanimation in vollem 3DCG. Die Animeforschung behandelt sie als Höhepunkt von Tierkörper und Emotion in der CG-Animation und als im In- und Ausland gefeierten Wendepunkt für ihre fabelartige Behandlung von Diskriminierung und Verlangen durch das Thema der Prädation.",
    "it": "L'adattamento Orange del manga di Paru Itagaki, diretto da Shinichi Matsumi: le tensioni in una società in cui convivono carnivori ed erbivori, interpretate attraverso la recitazione facciale in 3DCG completo. Gli studi sugli anime lo trattano come un punto alto del corpo e dell'emozione animale nell'animazione CG, e come un punto di svolta acclamato in patria e all'estero per il suo trattamento favolistico della discriminazione e del desiderio attraverso il tema della predazione."
   },
-  "popularity": 23.474,
-  "rating": 8.4,
+  "popularity": 22.581,
+  "rating": 8.39,
   "providers": {
    "AD": {
     "flatrate": [
@@ -120713,7 +120714,7 @@ window.ANIME_WORKS = [
    "de": "Liden Films' Periodendrama, die zweite vollständige Adaption von Hiroaki Samuras Manga unter der Regie von Hiroshi Hamasaki: die Reise des unsterblichen Schwertkämpfers Manji, in einem einzigen Streaming-Drop ausgeliefert. Die Animeforschung präsentiert sie als Fall, in dem das Erreichen des Endes der Vorlage – über die Reichweite der Version von 2008 hinaus – durch die Veröffentlichungsform des Streaming-Zeitalters möglich wurde, und schätzt ihre Weigerung, die Grausamkeit des Originals abzumildern.",
    "it": "Il dramma in costume di Liden Films, secondo adattamento completo del manga di Hiroaki Samura, diretto da Hiroshi Hamasaki: il viaggio dello spadaccino immortale Manji, consegnato in un'unica uscita in streaming. Gli studi sugli anime lo presentano come un caso in cui raggiungere la fine della fonte — oltre la portata della versione del 2008 — è stato reso possibile dalla forma di distribuzione dell'era dello streaming, e apprezzano il suo rifiuto di attenuare la crudeltà dell'originale."
   },
-  "popularity": 12.503,
+  "popularity": 11.826,
   "rating": 7.2,
   "providers": {
    "AD": {
@@ -121287,7 +121288,7 @@ window.ANIME_WORKS = [
    "de": "Neue Episoden von The Disastrous Life of Saiki K., veröffentlicht auf Netflix, die Regisseur Hiroaki Sakurai und die Produktion von J.C.STAFF/EGG FIRM übernehmen, um die Geschichte über das Ende des Mangas hinaus zu führen. Die Animeforschung präsentiert sie als Beleg für einen Programmwandel – TV-Fortsetzungen wandern zum Streaming – und als Zeugnis der Ära, in der der Ort, um die Fortsetzung einer beliebten Komödie zu liefern, von Sendeplätzen zu Plattformen wechselte.",
    "it": "Nuovi episodi di The Disastrous Life of Saiki K. usciti su Netflix, che ereditano il regista Hiroaki Sakurai e la produzione J.C.STAFF/EGG FIRM per portare la storia oltre la fine del manga. Gli studi sugli anime li presentano come prova di un cambiamento di programmazione — i sequel televisivi migrano allo streaming — e come testimonianza dell'epoca in cui il luogo per consegnare il seguito di una commedia popolare passò dalle fasce di trasmissione alle piattaforme."
   },
-  "popularity": 6.138,
+  "popularity": 8.584,
   "rating": 7.475,
   "providers": {
    "AD": {
@@ -122010,7 +122011,7 @@ window.ANIME_WORKS = [
    "de": "Ein vollständiger 3DCG-Netflix-Neustart der SAC-Linie von Ghost in the Shell durch Production I.G und Sola Digital Arts unter der Regie von Kenji Kamiyama und Shinji Aramaki. Die Animeforschung behandelt die Vererbung des Stils – ein handgezeichneter Klassiker, der zu CG übergeht – als ihre zentrale Frage, und die Debatte darüber, was die Serie selbst ausmacht, wird zum Zeugnis des Werks über eine Übergangsära.",
    "it": "Un riavvio Netflix in 3DCG completo della linea SAC di Ghost in the Shell, di Production I.G e Sola Digital Arts, diretto da Kenji Kamiyama e Shinji Aramaki. Gli studi sugli anime trattano l'eredità dello stile — un classico disegnato a mano che passa alla CG — come la sua questione centrale, e il dibattito su ciò che rende la serie se stessa diventa la testimonianza dell'opera di un'era di transizione."
   },
-  "popularity": 9.453,
+  "popularity": 7.765,
   "rating": 6.5,
   "providers": {
    "AD": {
@@ -122751,7 +122752,7 @@ window.ANIME_WORKS = [
    "de": "8bits Adaption von Auri Hiraos Manga unter der Regie von Yusuke Yamamoto: eine Underground-Idol-Otaku-Komödie über einen Fan, der ihr gesamtes Einkommen ihrem Favoriten widmet. Die Animeforschung präsentiert sie als frühes repräsentatives Werk, das „Oshikatsu“ – die Hingabekultur an einen Favoriten der späten 2010er Jahre – zu seinem direkten Thema macht, und schätzt ihre Darstellung der regionalen Underground-Idol-Szene als selbstreferenzielles Zeugnis der Otaku-Kultur.",
    "it": "L'adattamento 8bit del manga di Auri Hirao, diretto da Yusuke Yamamoto: una commedia otaku sugli idol underground, su una fan che dedica tutto il suo reddito alla sua preferita. Gli studi sugli anime la presentano come un'opera rappresentativa precoce che prende l'«oshikatsu» — la cultura di devozione a un preferito della fine degli anni 2010 — come tema diretto, e apprezzano la sua rappresentazione della scena regionale degli idol underground come testimonianza autoreferenziale della cultura otaku."
   },
-  "popularity": 5.178,
+  "popularity": 5.883,
   "rating": 7.8,
   "providers": {
    "AD": {
@@ -123371,7 +123372,7 @@ window.ANIME_WORKS = [
    "de": "Ein TRIGGER-Original unter der Regie von Yoh Yoshinari, von Netflix in einem Drop ausgeliefert: eine Stadt der Tiermenschen, die das Zusammenleben von Menschen und Tiermenschen hinterfragt. Die Animeforschung sieht seinen Kern in Yoshinaris animationsgeführter Regie und seiner modernen Erneuerung des klassischen Mittels, Rasse und Diskriminierung durch Tiermetaphern zu behandeln, und verzeichnet seine Konstellation als streaminggeborenes Original, das Weltpublikum direkt erreichte.",
    "it": "Un originale TRIGGER diretto da Yoh Yoshinari, consegnato da Netflix in un'unica uscita: una città di uomini-bestia che interroga la coesistenza tra umani e uomini-bestia. Gli studi sugli anime individuano il suo nucleo nella regia guidata dall'animazione di Yoshinari e nel suo rinnovamento moderno del dispositivo classico di trattare razza e discriminazione attraverso la metafora animale, e registrano la sua formula come originale nato dallo streaming che ha raggiunto direttamente il pubblico mondiale."
   },
-  "popularity": 20.56,
+  "popularity": 18.826,
   "rating": 8.131,
   "providers": {
    "AD": {
@@ -124097,8 +124098,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie über Luz, ein in einer Hexenwelt verlorenes Mädchen, die auch für eine Geschichte der Selbstfindung einschließlich der Sexualität ihrer Heldin beachtet wurde. Die Animeforschung diskutiert sie als Wendepunkt dessen, was Disneys Kinderanimation ausdrücken konnte, und – einschließlich der Reibung zwischen der Autorschaft ihrer Schöpferin und der Senderprogrammierung – als Werk, das die Lage der zeitgenössischen amerikanischen TV-Animation erzählt. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana che segue Luz, una ragazza persa in un mondo di streghe, notata anche per una storia di scoperta di sé che include la sessualità della sua eroina. Gli studi sugli anime la discutono come un punto di svolta in ciò che l'animazione per bambini Disney poteva esprimere e — inclusa la frizione tra l'autorialità della sua creatrice e la programmazione della rete — come un'opera che racconta la situazione dell'animazione televisiva americana contemporanea. È una produzione americana."
   },
-  "popularity": 29.572,
-  "rating": 8.679,
+  "popularity": 26.956,
+  "rating": 8.678,
   "providers": {
    "AD": {
     "flatrate": [
@@ -124511,7 +124512,7 @@ window.ANIME_WORKS = [
    "de": "Brain's Bases Adaption des Mangas von Kyō Shirodaira und Chasiba Katase unter der Regie von Keiji Goto: Ein Mädchen, das übernatürlichen Wesen als Göttin der Weisheit dient, löst Fälle durch erfundene Schlussfolgerungen. Die Animeforschung liest sie als ehrgeizige Kritik an der Mystery-Grammatik – die Wahrheit mit einer konstruierten Lüge zu besiegen – und verweist auf die Breite ihrer Wesen, die von japanischer Folklore bis zur modernen Großstadtlegende reichen.",
    "it": "L'adattamento Brain's Base del manga di Kyō Shirodaira e Chasiba Katase, diretto da Keiji Goto: una ragazza che funge da dea della saggezza per gli esseri soprannaturali risolve i casi attraverso ragionamenti fabbricati. Gli studi sugli anime la leggono come un'ambiziosa critica della grammatica del mistero — sconfiggere la verità con una menzogna costruita — e ne segnalano l'ampiezza degli esseri, che attraversano il folklore giapponese fino alla leggenda urbana moderna."
   },
-  "popularity": 20.303,
+  "popularity": 19.613,
   "rating": 7.7,
   "providers": {
    "AD": {
@@ -125209,8 +125210,8 @@ window.ANIME_WORKS = [
    "de": "Ein WIT STUDIO-Original unter der Regie von Hiro Kaburagi: Betrüger, die sich weltweit gegenseitig überlisten, von Netflix in einem Drop global ausgeliefert. Die Animeforschung präsentiert es als führenden Fall eines japanischen Studios, das ein Original vor allem für Auslandsmärkte entwirft – sein westlicher Musiktitelsong und seine multinationalen Schauplätze zeigen eine neue Form der „Exportspezifikation“ für Anime. Auch Episoden nach realen Fällen erregten Aufmerksamkeit.",
    "it": "Un originale WIT STUDIO diretto da Hiro Kaburagi: truffatori che si raggirano a vicenda in tutto il mondo, consegnato globalmente da Netflix in un'unica uscita. Gli studi sugli anime lo presentano come un caso di primo piano di uno studio giapponese che progetta un originale principalmente per i mercati esteri — la sua canzone tema di musica occidentale e le sue ambientazioni multinazionali mostrano una nuova forma di «specifica di esportazione» per gli anime. Anche gli episodi basati su casi reali attirarono l'attenzione."
   },
-  "popularity": 22.058,
-  "rating": 7.482,
+  "popularity": 19.488,
+  "rating": 7.485,
   "providers": {
    "AD": {
     "flatrate": [
@@ -125946,8 +125947,8 @@ window.ANIME_WORKS = [
    "de": "MAPPAs Adaption von Q Hayashidas dunkler Fantasy unter der Regie von Yūichirō Hayashi: ein Mann, dessen Kopf von Zauberern in einen Reptilienkopf verwandelt wurde, gezeichnet mit einer schmutzigen Textur, die 3DCG und Handzeichnung mischt. Die Animeforschung sieht ihren Kern in der Wiedergabe der schäbigen Welt der Vorlage durch diese Hybridmethode und schätzt das Nebeneinander des Grotesken mit dem alltäglichen Vergnügen des Essens als Maß für die Bandbreite der Seinen-Adaption.",
    "it": "L'adattamento MAPPA della dark fantasy di Q Hayashida, diretto da Yūichirō Hayashi: un uomo la cui testa è stata trasformata in quella di un rettile da stregoni, disegnato con una texture sporca che mescola 3DCG e disegno a mano. Gli studi sugli anime individuano il suo nucleo nella riproduzione del mondo squallido della fonte attraverso quel metodo ibrido, e apprezzano la coesistenza del grottesco con il piacere quotidiano del cibo come misura dell'ampiezza dell'adattamento seinen."
   },
-  "popularity": 18.062,
-  "rating": 8.312,
+  "popularity": 18.585,
+  "rating": 8.316,
   "providers": {
    "AD": {
     "flatrate": [
@@ -126815,7 +126816,7 @@ window.ANIME_WORKS = [
    "de": "Sunrises Adaption von Hiroaki Samuras Manga unter der Regie von Tatsuo Kobayashi: ein Radiobranchen-Drama, in dem eine Frau, deren Trennungsklage live gesendet wurde, Radiomoderatorin wird. Die Animeforschung sieht seinen Kern im selbstreferenziellen Vergnügen der Animation – eines Mediums der Stimmen –, das Radio, ein weiteres Medium der Stimmen, darzustellen, und verzeichnet seinen Schauplatz eines Lokalsenders in Hokkaido als neue Form des regionalen Anime.",
    "it": "L'adattamento Sunrise del manga di Hiroaki Samura, diretto da Tatsuo Kobayashi: un dramma sull'industria radiofonica in cui una donna il cui sfogo per una rottura è stato trasmesso in diretta diventa conduttrice radiofonica. Gli studi sugli anime individuano il suo nucleo nel piacere autoreferenziale dell'animazione — un medium di voci — nel raffigurare la radio, un altro medium di voci, e registrano la sua ambientazione in una stazione locale di Hokkaido come una nuova forma di anime regionale."
   },
-  "popularity": 7.846,
+  "popularity": 8.664,
   "rating": 6.2,
   "providers": {
    "AE": {
@@ -127417,8 +127418,8 @@ window.ANIME_WORKS = [
    "de": "Science SARUs Netflix-Rekonstruktion von Sakyo Komatsus SF-Roman unter Chefregisseur Masaaki Yuasa, für die Gegenwart als Flucht einer Familie neu inszeniert. Die Animeforschung diskutiert sie als Versuch, einen nationalen SF-Klassiker für das Streaming-Zeitalter neu zu interpretieren – einen, der eine große, geteilte Debatte auslöste – und untersucht ihre Adaptionsentscheidung, den nationalen Maßstab der Vorlage auf den Blickwinkel einer Familie zu verkleinern, als Methode der Modernisierung eines Klassikers.",
    "it": "La ricostruzione Netflix di Science SARU del romanzo di fantascienza di Sakyo Komatsu, sotto la direzione generale di Masaaki Yuasa, riproposta nel presente come la fuga di una famiglia. Gli studi sugli anime la discutono come un tentativo di reinterpretare un classico nazionale della fantascienza per l'era dello streaming — che suscitò un ampio dibattito diviso — ed esaminano la sua scelta di adattamento di ridurre la scala nazionale della fonte al punto di vista di una famiglia come metodo di modernizzazione di un classico."
   },
-  "popularity": 3.988,
-  "rating": 7.151,
+  "popularity": 4.46,
+  "rating": 7.126,
   "providers": {
    "AD": {
     "flatrate": [
@@ -128138,7 +128139,7 @@ window.ANIME_WORKS = [
    "de": "Ein kurzes Spin-off von Laid-Back Camp von C-Station unter der Regie von Masato Jinbo: kleine Geschichten im Raum des Outdoor-Aktivitäten-Clubs. Die Animeforschung präsentiert es als Fall, in dem eine Ergänzung im Kurzformat die Alltagswelt einer beliebten Serie ohne Unterbrechung aufrechterhielt, und verzeichnet seine Technik – die Atmosphäre des Hauptwerks in kurze Episoden zu verdichten – als Spin-off-Handwerk.",
    "it": "Uno spin-off breve di Laid-Back Camp di C-Station, diretto da Masato Jinbo: piccole storie nella stanza del Club di Attività all'Aperto. Gli studi sugli anime lo presentano come un caso in cui un supplemento in formato breve ha sostenuto il mondo quotidiano di una serie popolare senza interruzione, e registrano la sua tecnica — condensare l'atmosfera dell'opera principale in episodi brevi — come mestiere dello spin-off."
   },
-  "popularity": 9.767,
+  "popularity": 9.673,
   "rating": 7.0,
   "providers": {
    "AD": {
@@ -128719,7 +128720,7 @@ window.ANIME_WORKS = [
    "de": "Passiones Adaption von Amaharas Manga unter der Regie von Yuki Ogawa: eine Erwachsenenkomödie, deren Prämisse – Bordelle anderer Spezies zu „bewerten“ – durch heikle Verhandlungen mit den Sendecodes ins Fernsehen gelangte. Die Animeforschung verzeichnet sie als Experiment, das testete, wie weit Erwachsenenstoff innerhalb des Fernsehanime gehen kann, und als Material für die Debatte über die Grenze zwischen Regulierung und Schöpfung.",
    "it": "L'adattamento Passione del manga di Amahara, diretto da Yuki Ogawa: una commedia adulta la cui premessa — recensire bordelli di altre specie — è arrivata in TV attraverso una delicata trattativa con i codici di trasmissione. Gli studi sugli anime la registrano come un esperimento che ha testato fino a che punto il materiale adulto possa spingersi dentro l'anime televisivo, e come materiale per il dibattito sul confine tra regolamentazione e creazione."
   },
-  "popularity": 14.746,
+  "popularity": 15.891,
   "rating": 7.941,
   "providers": {
    "DE": {
@@ -128806,7 +128807,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische animierte Sitcom von Schöpfern aus der Rick-and-Morty-Linie über eine auf der Erde notgelandete Alienfamilie. Die Animeforschung behandelt sie als Teil des Übergangs der Erwachsenen-Animationskomödie vom Kabel zum Streaming und diskutiert, wie ihre Gestaltung – eine Familiengeschichte als vertikale Achse wachsen zu lassen – mit Salven extremer Gags koexistiert. Es ist eine amerikanische Produktion.",
    "it": "Una sitcom animata americana di creatori della linea di Rick and Morty, su una famiglia aliena precipitata sulla Terra. Gli studi sugli anime la trattano come parte del passaggio della commedia animata adulta dalla TV via cavo allo streaming, e discutono come il suo design — far crescere una storia familiare come asse verticale — coesista con raffiche di gag estreme. È una produzione americana."
   },
-  "popularity": 35.111,
+  "popularity": 30.087,
   "rating": 7.77,
   "providers": {
    "AD": {
@@ -129480,7 +129481,6 @@ window.ANIME_WORKS = [
    "US": {
     "flatrate": [
      "Netflix",
-     "Disney Plus",
      "Hulu",
      "Netflix Standard with Ads"
     ],
@@ -129583,7 +129583,7 @@ window.ANIME_WORKS = [
    "de": "Doga Kobos Adaption von Kagiji Kumanomatas Manga unter der Regie von Yoshiki Yamakawa: eine Schlaffantasy-Komödie über eine Prinzessin, die auf der Suche nach besserem Schlaf durch die Dämonenburg streift. Die Animeforschung sieht ihren Kern in der umgekehrten Idee, das „Schlafen“ zum Motor der Geschichte zu machen, und verzeichnet sie als Werk, in dem Doga Kobos Alltagskomödien-Handwerk in Darstellungen der Ruhe, entlehnt aus der Fantasy-Grammatik, kristallisierte.",
    "it": "L'adattamento Doga Kobo del manga di Kagiji Kumanomata, diretto da Yoshiki Yamakawa: una commedia fantasy del sonno su una principessa che vaga per il castello del re demone in cerca di un riposo migliore. Gli studi sugli anime individuano il suo nucleo nell'idea invertita di rendere il «dormire» il motore della storia, e la registrano come un'opera in cui il mestiere di commedia quotidiana di Doga Kobo si è cristallizzato in rappresentazioni del riposo prese dalla grammatica della fantasy."
   },
-  "popularity": 9.994,
+  "popularity": 11.094,
   "rating": 8.262,
   "providers": {
    "AD": {
@@ -130194,7 +130194,7 @@ window.ANIME_WORKS = [
    "de": "Sublimations Netflix-Adaption von Capcoms Spiel unter der Regie von Shinya Sugai: eine düstere Fantasy-Reise der Rache an dem Drachen, der dem Helden das Herz nahm. Die Animeforschung präsentiert sie als Beispiel dafür, wie japanische Spielvorlagen als streaminggeborener CG-Anime die Welt erreichen, und verzeichnet ihre Strukturierung um die sieben Todsünden als Methode, die Geschichte eines Spiels auf Anime-Länge neu zu ordnen.",
    "it": "L'adattamento Netflix di Sublimation del gioco Capcom, diretto da Shinya Sugai: un viaggio dark fantasy di vendetta contro il drago che ha preso il cuore dell'eroe. Gli studi sugli anime lo presentano come un esempio di fonti videoludiche giapponesi che raggiungono il mondo come anime CG nato dallo streaming, e registrano la sua strutturazione intorno ai sette peccati capitali come un metodo per riorganizzare la storia di un gioco nella durata dell'anime."
   },
-  "popularity": 3.827,
+  "popularity": 5.501,
   "rating": 6.9,
   "providers": {
    "AD": {
@@ -130918,7 +130918,7 @@ window.ANIME_WORKS = [
    "de": "MAPPAs Adaption eines koreanischen Webtoons unter der Regie von Sunghoo Park, weltweit als Crunchyroll Original veröffentlicht: ein Turnier von Oberschul-Kämpfern. Die Animeforschung markiert sie als Wendepunkt, der eine neue internationale Arbeitsteilung zeigt – ein koreanischer Webcomic, animiert von einem japanischen Studio mit einer amerikanischen Plattform – und sieht den Kern ihres Rufs in Parks Aktionsanimation.",
    "it": "L'adattamento MAPPA di un webtoon coreano, diretto da Sunghoo Park e pubblicato in tutto il mondo come Crunchyroll Original: un torneo di combattenti liceali. Gli studi sugli anime lo segnano come un punto di svolta che mostra una nuova divisione internazionale del lavoro — un fumetto web coreano animato da uno studio giapponese con una piattaforma americana — e individuano il nucleo della sua reputazione nell'animazione d'azione di Park."
   },
-  "popularity": 14.722,
+  "popularity": 13.573,
   "rating": 8.138,
   "providers": {
    "AE": {
@@ -131530,7 +131530,7 @@ window.ANIME_WORKS = [
    "de": "Ein Kurzformat-Anime aus Kazuki Funatsus Dōjinshi, hergestellt von Adonero: Gags über einen Helden, der auf Knien fleht. Die Animeforschung positioniert ihn als Beleg für die Breite des Weges vom Dōjin zum Kommerziellen und verzeichnet ihn als Dokument der Diversifizierung der Angebotsformen der späten 2010er Jahre, in denen das wenige Minuten kurze Format zu einem Auffangbecken für Nischenmaterial wurde.",
    "it": "Un anime in formato breve tratto dal dōjinshi di Kazuki Funatsu, realizzato da Adonero: gag su un eroe che implora in ginocchio. Gli studi sugli anime lo collocano come prova dell'ampiezza della via dal dōjin al commerciale, e lo registrano come un documento della diversificazione delle forme di offerta della fine degli anni 2010, in cui il formato breve di pochi minuti divenne un ricettacolo per materiale di nicchia."
   },
-  "popularity": 6.06,
+  "popularity": 6.158,
   "rating": 4.9,
   "providers": {
    "AD": {
@@ -132234,7 +132234,7 @@ window.ANIME_WORKS = [
    "de": "Kyoto Animations abschließender Violet-Evergarden-Film unter der Regie von Taichi Ishidate, der die Geschichte der Auto Memory Doll und des Majors zu ihrem Ende bringt. Die Animeforschung merkt an, dass der Film, veröffentlicht nach dem Brandanschlag auf Kyoto Animation 2019, gesellschaftlich als Symbol der Erholung des Studios aufgenommen wurde – seine handgezeichnete Kunst und sein Briefthema, gelesen vor dem Hintergrund von Verlust und Erneuerung der Produktion selbst, machen ihn zu einem einzigartigen Werk.",
    "it": "Il film conclusivo di Violet Evergarden di Kyoto Animation, diretto da Taichi Ishidate, che porta a chiusura la storia dell'Auto Memory Doll e del Maggiore. Gli studi sugli anime osservano che, uscito dopo l'attacco incendiario del 2019 contro Kyoto Animation, il film fu accolto socialmente come un simbolo della ripresa dello studio — il suo artigianato disegnato a mano e il suo tema delle lettere, letti sullo sfondo della perdita e del rinnovamento propri della produzione, ne fanno un'opera singolare."
   },
-  "popularity": 6.541,
+  "popularity": 7.294,
   "rating": 8.281,
   "providers": {
    "AD": {
@@ -133065,7 +133065,7 @@ window.ANIME_WORKS = [
    "de": "Der Kinofilm zu Given unter der Regie von Hikaru Yamaguchi, der das erwachsene Paar Haruki und Akihiko in den Mittelpunkt stellt. Die Animeforschung merkt an, wie seine Konstellation – einen Film zu nutzen, um nach einem erfolgreichen TV-Lauf die Nebenfiguren ins Licht zu rücken – die Tiefe der Welt demonstriert, und sein Kassenerfolg als BL-Kinoanime die wachsende Reichweite des Genres verzeichnet.",
    "it": "Il film cinematografico di Given, diretto da Hikaru Yamaguchi, incentrato sulla coppia adulta Haruki e Akihiko. Gli studi sugli anime osservano come la sua formula — usare un film per mettere in luce il cast di supporto dopo un successo televisivo — dimostri la profondità del mondo, e la sua posizione al botteghino come anime BL cinematografico registri la crescente portata del genere."
   },
-  "popularity": 3.452,
+  "popularity": 3.818,
   "rating": 8.223,
   "providers": {
    "AE": {
@@ -133360,7 +133360,7 @@ window.ANIME_WORKS = [
    "de": "Bones' Kinoadaption von Seiko Tanabes Roman unter der Regie von Kotaro Tamura, die die Romanze eines Mädchens im Rollstuhl und eines Studenten mit zeitgenössischem Gespür neu erzählt. Die Animeforschung diskutiert – durch den Vergleich mit dem Realfilm von 2003 –, wie sich Darstellungen von Behinderung und Liebe mit der Zeit verändert haben, und sieht den Kern der Adaption in der eigenen Kraft der Animation: Josees innere Vorstellungswelt zu visualisieren.",
    "it": "L'adattamento cinematografico Bones del romanzo di Seiko Tanabe, diretto da Kotaro Tamura, che racconta di nuovo la storia d'amore di una ragazza in sedia a rotelle e uno studente con sensibilità contemporanea. Gli studi sugli anime discutono — attraverso il confronto con il film dal vivo del 2003 — come le rappresentazioni della disabilità e dell'amore siano cambiate con i tempi, e individuano il nucleo dell'adattamento nel potere proprio dell'animazione: visualizzare il mondo interiore di immaginazione di Josee."
   },
-  "popularity": 5.395,
+  "popularity": 5.264,
   "rating": 8.237,
   "providers": {
    "AT": {
@@ -133753,8 +133753,8 @@ window.ANIME_WORKS = [
    "de": "Ein Studio-Colorido-Originalspielfilm unter der Regie von Junichi Sato und Tomotaka Shibayama: ein Mädchen, das sich in eine Katze verwandelt, um ihren Schwarm zu besuchen, weltweit auf Netflix parallel zum Kinostart veröffentlicht. Die Animeforschung positioniert ihn als frühen Fall des neuen gleichzeitigen Veröffentlichungsmusters und als Werk, in dem Coloridos leichte digitale Animation eine Form des Animefilms zeigte, die zur Sensibilität einer jungen Generation passt.",
    "it": "Un lungometraggio originale di Studio Colorido, diretto da Junichi Sato e Tomotaka Shibayama: una ragazza che diventa una gatta per far visita alla sua cotta, pubblicato in tutto il mondo su Netflix in contemporanea con l'uscita nelle sale. Gli studi sugli anime lo collocano come un caso precoce del nuovo modello di uscita simultanea, e come un'opera in cui la leggera animazione digitale di Colorido ha mostrato una forma di film anime adatta alla sensibilità di una giovane generazione."
   },
-  "popularity": 3.789,
-  "rating": 7.852,
+  "popularity": 4.369,
+  "rating": 7.851,
   "providers": {
    "AD": {
     "flatrate": [
@@ -134483,7 +134483,7 @@ window.ANIME_WORKS = [
    "de": "Ein Kompilationsfilm, der die Staffeln eins bis drei von Attack on Titan neu schneidet – 59 Episoden, von WIT STUDIO unter Tetsuro Araki und Masashi Koizuka zu einem einzigen Spielfilm verdichtet. Die Animeforschung behandelt ihn als typisch für die Kompilationsformel, die zugleich als Eingang für neue Zuschauer und als Wiedererleben für Fans dient, und als Zeugnis dafür, wie Neuschnitt-Entscheidungen den Umriss des „Kanons“ einer Serie definieren.",
    "it": "Un film di montaggio che rimonta le stagioni da uno a tre di Attack on Titan — 59 episodi compressi in un unico lungometraggio da WIT STUDIO sotto Tetsuro Araki e Masashi Koizuka. Gli studi sugli anime lo trattano come tipico della formula compilativa che serve sia come ingresso per i nuovi spettatori sia come riesperienza per i fan, e come una testimonianza di come le scelte di rimontaggio definiscano il contorno del «canone» di una serie."
   },
-  "popularity": 3.195,
+  "popularity": 3.051,
   "rating": 7.551,
   "providers": {
    "JP": {
@@ -134558,7 +134558,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die Pixars Monsters, Inc. fortsetzt und den Wandel des Unternehmens von Schrecken zu Lachen als Energie zeigt. Die Animeforschung diskutiert die Übersetzung von Produktionssystemen, wenn eine Kino-CG-Welt ins Fernsehen übergeht, und zeigt, wie ihre Konstellation – die beliebten Filmfiguren und die Geschichte eines Neuankömmlings zusammenzuhalten – eine Franchise aufrechterhält. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana che prosegue Monsters, Inc. della Pixar, raffigurando il passaggio dell'azienda dagli spaventi alle risate come energia. Gli studi sugli anime discutono la traduzione dei sistemi produttivi quando un mondo di CG cinematografico passa alla televisione, e mostrano come la sua formula — tenere insieme i personaggi popolari del film e la storia di un nuovo arrivato — sostenga un franchise. È una produzione americana."
   },
-  "popularity": 15.092,
+  "popularity": 13.484,
   "rating": 7.151,
   "providers": {
    "AD": {
@@ -134979,7 +134979,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische animierte Anthologie, die verzweigte Welten des Marvel Cinematic Universe darstellt, unter der Regie von Bryan Andrews, die berühmte Filmmomente mit anderen Ausgängen neu inszeniert. Die Animeforschung präsentiert ihre Konstellation – Animation übernimmt die „Was wäre wenn“ der Realfilm-Saga – als neue Arbeitsteilung zwischen Medien und verweist auf ihre cel-shaded CG als Technik, das Aussehen von Filmschauspielern in Animation zu übersetzen. Es ist eine amerikanische Produktion.",
    "it": "Un'antologia animata americana che raffigura mondi ramificati del Marvel Cinematic Universe, diretta da Bryan Andrews, che rimette in scena momenti famosi dei film con esiti diversi. Gli studi sugli anime presentano la sua formula — l'animazione che si assume i «cosa succederebbe se» della saga dal vivo — come una nuova divisione del lavoro tra media, e segnalano la sua CG in cel-shading come una tecnica per tradurre l'aspetto degli attori cinematografici in animazione. È una produzione americana."
   },
-  "popularity": 37.257,
+  "popularity": 34.286,
   "rating": 8.015,
   "providers": {
    "AD": {
@@ -135406,8 +135406,8 @@ window.ANIME_WORKS = [
    "de": "Eine internationale Koproduktion – Amerikas Qubic Pictures mit Taiwans CGCG, inszeniert von Justin Leach – eine ruhige SF-Kurzserie, in der Farmroboter in einer Welt ohne Menschen ein menschliches Baby großziehen, weltweit von Netflix veröffentlicht. Die Animeforschung stellt sie als Beispiel für die grenzüberschreitende Produktionsform dar, ein in Japan entstandenes Projekt, das von einem internationalen Team verwirklicht wurde, und als Versuch einer ‚stillen SF‘ in 3DCG-Textur.",
    "it": "Una serie breve di fantascienza in coproduzione internazionale — l'americana Qubic Pictures con la taiwanese CGCG, diretta da Justin Leach — in cui robot agricoli allevano un neonato umano in un mondo senza persone, distribuita in tutto il mondo da Netflix. Gli studi sull'anime la presentano come un esempio di forma produttiva transfrontaliera, un progetto nato in Giappone e realizzato da un team internazionale, e come un tentativo di «fantascienza silenziosa» con una texture in 3DCG."
   },
-  "popularity": 3.57,
-  "rating": 6.674,
+  "popularity": 3.941,
+  "rating": 6.7,
   "providers": {
    "AD": {
     "flatrate": [
@@ -136133,7 +136133,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie nach Robert Kirkmans Comic: das Erwachsenwerden und der Verrat des Sohnes des stärksten Helden, in TV-Länge und mit schonungsloser Gewalt erzählt. Die Animeforschung diskutiert sie als führenden Beleg für die Nachfrage nach Erwachsenenanimation im Streaming-Zeitalter, die das Thema der Bluterbschaft im Superheldengenre direkt angeht, und verweist auf eine von japanischer Anime-Grammatik beeinflusste Action-Animation. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana tratta dal fumetto di Robert Kirkman: la crescita e il tradimento del figlio dell'eroe più forte, raccontati in formato televisivo e con violenza senza sconti. Gli studi sull'anime la discutono come una prova di primo piano della domanda di animazione per adulti nell'era dello streaming, che affronta direttamente il tema dell'eredità di sangue nel genere supereroistico, e ne segnalano l'animazione d'azione influenzata dalla grammatica dell'anime giapponese. È una produzione americana."
   },
-  "popularity": 46.86,
+  "popularity": 46.499,
   "rating": 8.621,
   "providers": {
    "AD": {
@@ -136876,8 +136876,8 @@ window.ANIME_WORKS = [
    "de": "Studio Blanc.s Adaption von Gaku Kuzes Manga unter Nobuyoshi Nagayama: eine schwarze Komödie, in der ein Gymnastik-Animateur einer Kindersendung seinem jungen Publikum die Erwachsenenwirklichkeit durchsickern lässt. Die Animeforschung sieht ihren Kern in der selbstreferenziellen Struktur – das Format einer Sendung für ‚brave Kinder‘ zu entlehnen, um über Arbeit und Frustration zu sprechen – und hält fest, wie die persona-nahe Darstellung des Hauptdarstellers Teil ihrer Rezeption wurde.",
    "it": "L'adattamento di Studio Blanc. del manga di Gaku Kuze, diretto da Nobuyoshi Nagayama: una commedia nera in cui un istruttore di ginnastica di un programma per bambini lascia trapelare la realtà degli adulti davanti al suo giovane pubblico. Gli studi sull'anime ne individuano il nucleo nella struttura autoreferenziale — prendere in prestito il formato di un programma per «bravi bambini» per parlare di lavoro e frustrazione — e registrano come l'interpretazione dell'attore protagonista, vicina alla sua persona, sia entrata a far parte della sua ricezione."
   },
-  "popularity": 11.173,
-  "rating": 7.107,
+  "popularity": 11.879,
+  "rating": 7.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -137254,8 +137254,8 @@ window.ANIME_WORKS = [
    "de": "Brain's Bases Adaption von Yoshitoki Ōimas Manga unter Masahiko Murata, ausgestrahlt von NHK: die Reise von Fushi, der von einer Kugel zum Menschen heranwächst. Die Animeforschung würdigt ihre Struktur – die Vererbung des Lebens selbst durch einen Helden zu zeigen, der stirbt und wiedergeboren wird – als Höhepunkt des jüngeren emotionalen Dramas und hebt die Programmierung hervor, die die schweren Themen eines Seinen-Magazins in den Sendeplatz eines öffentlich-rechtlichen Senders trug.",
    "it": "L'adattamento di Brain's Base del manga di Yoshitoki Ōima, diretto da Masahiko Murata e trasmesso da NHK: il viaggio di Fushi, che cresce da una sfera fino a diventare umano. Gli studi sull'anime ne apprezzano la struttura — rappresentare l'eredità della vita stessa attraverso un eroe che muore e rinasce — come un vertice del dramma emotivo recente, e ne sottolineano la programmazione che ha portato i temi pesanti di una rivista seinen nella fascia di un'emittente pubblica."
   },
-  "popularity": 38.496,
-  "rating": 8.136,
+  "popularity": 37.923,
+  "rating": 8.141,
   "providers": {
    "AE": {
     "flatrate": [
@@ -137873,7 +137873,7 @@ window.ANIME_WORKS = [
    "de": "REVOROOTs Adaption von Kisetsu Moritas Romanen unter Nobutaka Kimura: eine Isekai-Slow-Life-Geschichte, in der eine an Überarbeitung gestorbene Frau 300 sanfte Jahre als Hexe verbringt. Die Animeforschung stellt sie als Symbol für die thematische Verschiebung des Isekai von ‚Stärke‘ zu ‚Erholung von der Arbeit‘ dar; ihre Prämisse des Todes durch Überarbeitung liest sich als Kritik am heutigen Arbeitsleben.",
    "it": "L'adattamento di REVOROOT dei romanzi di Kisetsu Morita, diretto da Nobutaka Kimura: una storia isekai di vita lenta in cui una donna morta per eccesso di lavoro trascorre 300 anni sereni come strega. Gli studi sull'anime la presentano come simbolo dello spostamento tematico dell'isekai dalla «forza» al «recupero dal lavoro», e la sua premessa di morte per superlavoro si legge come una critica alla vita lavorativa contemporanea."
   },
-  "popularity": 13.3,
+  "popularity": 10.92,
   "rating": 7.8,
   "providers": {
    "AD": {
@@ -138567,8 +138567,8 @@ window.ANIME_WORKS = [
    "de": "Millepensees Adaption von Okina Babas Romanen unter Shin Itagaki: eine Isekai-Überlebensgeschichte, die den Monolog ihrer als Spinne wiedergeborenen Heldin parallel zum Ensemble-Drama ihrer Klassenkameraden laufen lässt. Die Animeforschung sieht ihren Kern darin, die innere Stimme der Heldin zum Hauptmotor der Erzählung zu machen, und hält – zusammen mit ihrer CG-Monsterarbeit – den Einfallsreichtum der Webroman-Adaption fest. Auch ihre versetzten Doppel-Zeitlinien wurden diskutiert.",
    "it": "L'adattamento di Millepensee dei romanzi di Okina Baba, diretto da Shin Itagaki: una storia di sopravvivenza isekai che fa correre in parallelo il monologo della sua eroina rinata come ragno e il dramma corale dei suoi compagni di classe. Gli studi sull'anime ne individuano il nucleo nel rendere la voce interiore dell'eroina il motore principale del racconto e registrano — insieme al suo lavoro in CG sui mostri — l'ingegnosità dell'adattamento di web novel. Anche le sue due linee temporali sfasate hanno suscitato discussione."
   },
-  "popularity": 10.072,
-  "rating": 7.793,
+  "popularity": 10.374,
+  "rating": 7.8,
   "providers": {
    "AD": {
     "flatrate": [
@@ -139193,7 +139193,7 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs Adaption von Dojyomarus Romanen unter Takashi Watanabe: ein Isekai der inneren Staatsführung, in dem der beschworene Held ein Königreich durch Finanzen und institutionelle Reform statt durch Kampf wiederaufbaut. Die Animeforschung positioniert ihn als Vertreter der Ausweitung des Isekai vom Kampf zu Regierung und Wirtschaft, der Politikwissenschaft – symbolisiert durch seine Machiavelli-Zitate – in die Grammatik der Unterhaltung übersetzt.",
    "it": "L'adattamento di J.C.STAFF dei romanzi di Dojyomaru, diretto da Takashi Watanabe: un isekai di governo interno, in cui l'eroe evocato ricostruisce un regno attraverso le finanze e la riforma istituzionale anziché la battaglia. Gli studi sull'anime lo collocano come rappresentante dell'ampliamento dell'isekai dal combattimento al governo e all'economia, traducendo la scienza politica — simboleggiata dalle sue citazioni di Machiavelli — nella grammatica dell'intrattenimento."
   },
-  "popularity": 14.66,
+  "popularity": 12.857,
   "rating": 7.674,
   "providers": {
    "AD": {
@@ -139649,8 +139649,8 @@ window.ANIME_WORKS = [
    "de": "EMT Squareds Adaption der Romane von Kennoji unter Masafumi Sato: die sanften Tage eines Apothekers, der in einer anderen Welt eine Drogerie eröffnet. Die Animeforschung stellt sie als Teil der Alltäglichkeitswende des Isekai dar – die Bühne verlagert sich vom Schlachtfeld zum Laden – und hält ihre Anordnung fest, das Spezialthema der Arzneimittelherstellung zum Kern einer ruhigen Komödie zu machen.",
    "it": "L'adattamento di EMT Squared dei romanzi di Kennoji, diretto da Masafumi Sato: le giornate serene di un farmacista che apre una drogheria in un altro mondo. Gli studi sull'anime la presentano come parte della svolta quotidiana dell'isekai — la scena si sposta dal campo di battaglia al negozio — e ne registrano la scelta di rendere il tema specialistico della preparazione dei farmaci il nucleo di una commedia tranquilla."
   },
-  "popularity": 6.497,
-  "rating": 6.478,
+  "popularity": 6.829,
+  "rating": 6.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -140332,7 +140332,7 @@ window.ANIME_WORKS = [
    "de": "Bridges zweite Adaption von Hiroyuki Takeis Manga unter Jōji Furuta: eine Kampffantasie, die diesmal bis zum Ende der Geschichte geführt wird, das die frühere Version unvollendet ließ. Die Animeforschung stellt sie als führenden Fall einer unterbrochenen Adaption dar, die Jahre später in ‚vollständiger‘ Form wiederbelebt wurde, und diskutiert – einschließlich ihrer gleichzeitigen Streaming-Veröffentlichung –, wie sie die Erinnerungen alter Fans mit neuen Zuschauern verbindet.",
    "it": "Il secondo adattamento di Bridge del manga di Hiroyuki Takei, diretto da Jōji Furuta: una fantasy di battaglie portata questa volta fino alla fine della storia, che la versione precedente aveva lasciato incompiuta. Gli studi sull'anime la presentano come un caso di primo piano di un adattamento interrotto ripreso anni dopo in forma «completa», e discutono — insieme alla sua uscita simultanea in streaming — come unisca i ricordi dei vecchi fan ai nuovi spettatori."
   },
-  "popularity": 22.19,
+  "popularity": 18.724,
   "rating": 8.2,
   "providers": {
    "AD": {
@@ -141067,8 +141067,8 @@ window.ANIME_WORKS = [
    "de": "Liden Films' Adaption von Ken Wakuis Manga unter Koichi Hatsumi: eine Delinquenten-und-Zeitschleifen-Geschichte von Bandenkonflikten und zurückgespulter Erlösung, die gesellschaftsphänomenale Popularität erreichte. Die Animeforschung sieht ihren Kern in der Verbindung der Shōnen-Delinquenten-Manga-Linie mit der Zeitschleifen-Grammatik und positioniert ihre Medienexpansion – einschließlich Realfilm und Bühnenstück – als Modell des Hitmusters der 2020er Jahre.",
    "it": "L'adattamento di Liden Films del manga di Ken Wakui, diretto da Koichi Hatsumi: una storia di teppisti e salti temporali, di conflitti tra bande e redenzione riavvolta, che ha raggiunto una popolarità da fenomeno sociale. Gli studi sull'anime ne individuano il nucleo nell'unione della linea del manga shōnen sui delinquenti con la grammatica del salto temporale, e ne collocano l'espansione mediatica — inclusi film dal vero e adattamento teatrale — come modello dello schema di successo degli anni 2020."
   },
-  "popularity": 44.178,
-  "rating": 8.404,
+  "popularity": 37.997,
+  "rating": 8.405,
   "providers": {
    "AD": {
     "flatrate": [
@@ -141811,8 +141811,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie über eine Elite-Kloneinheit, die bis in die ersten Tage des Imperiums überlebt. Die Animeforschung hebt ihre Anordnung hervor – TV-Animation gräbt die Ränder der Filmsaga aus und verwebt die Welt durch die späteren Leben früherer Figuren neu – sowie den vererbten Stil von Lucasfilm Animation als Beleg dafür, wie sich eine lange Franchise erhält. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana che segue una squadra clone d'élite sopravvissuta fino ai primi giorni dell'Impero. Gli studi sull'anime ne sottolineano la disposizione — l'animazione televisiva scava i margini della saga cinematografica e ritesse il mondo attraverso le vite successive di personaggi precedenti — e lo stile ereditato di Lucasfilm Animation come prova di come una lunga franchise si sostenga. È una produzione americana."
   },
-  "popularity": 21.979,
-  "rating": 8.129,
+  "popularity": 18.738,
+  "rating": 8.128,
   "providers": {
    "AD": {
     "flatrate": [
@@ -142237,8 +142237,8 @@ window.ANIME_WORKS = [
    "de": "Eine CG-Animeserie zu Capcoms Resident Evil-Spielen unter Eiichiro Hasumi, die Leon und Claires Geschichte in Dramaserienlänge erzählt. Die Animeforschung stellt ihre Form – ein serielles CG-Drama mit beliebten Spielfiguren in der Hauptrolle – als neue Gestalt der Grenze zwischen Spiel und Anime dar und hält das fotorealistische CG des japanischen Studios Quebico als Streben nach einer anderen ‚Echtheit‘ als die der Realfilme fest.",
    "it": "Una serie anime in CG dai giochi Resident Evil di Capcom, diretta da Eiichiro Hasumi, che racconta la storia di Leon e Claire in formato di serie drammatica. Gli studi sull'anime ne presentano la forma — un dramma in CG a puntate con protagonisti personaggi popolari di un gioco — come una nuova configurazione del confine tra gioco e anime, e registrano la CG fotorealistica dello studio giapponese Quebico come ricerca di una «verosimiglianza» diversa da quella dei film dal vero."
   },
-  "popularity": 8.092,
-  "rating": 7.522,
+  "popularity": 8.029,
+  "rating": 7.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -142979,8 +142979,8 @@ window.ANIME_WORKS = [
    "de": "C2Cs Adaption von Kei Azumis Romanen unter Shinji Ishihira: ein von der Göttin verbannter Held sammelt Gefährten an der Grenze. Die Animeforschung stellt sie als Beleg für die Mode des ‚Verbannungs‘-Motivs im Isekai dar und hält ihre Verteilung der maßlosen Kraft des Helden auf Komödie und Abenteuer als Reife der Grammatik der Massenproduktionsära fest.",
    "it": "L'adattamento di C2C dei romanzi di Kei Azumi, diretto da Shinji Ishihira: un eroe bandito dalla dea raccoglie compagni alla frontiera. Gli studi sull'anime la presentano come prova della voga del motivo del «bando» nell'isekai, e ne registrano la distribuzione del potere fuori scala dell'eroe tra commedia e avventura come una maturità della grammatica dell'era della produzione di massa."
   },
-  "popularity": 17.441,
-  "rating": 8.383,
+  "popularity": 16.355,
+  "rating": 8.385,
   "providers": {
    "AE": {
     "flatrate": [
@@ -143639,7 +143639,7 @@ window.ANIME_WORKS = [
    "de": "PINE JAMs Adaption von Kumiko Saikis Manga unter Kazuhiro Yoneda: ein Ensemble-Jugenddrama an einer Opernschule nach dem Vorbild der Takarazuka Revue. Die Animeforschung diskutiert ihr Distanzproblem – eine reale Truppe zu evozieren und zugleich eine eigenständige Welt zu bauen – und die Debatte, die sie über das Verhältnis von Bühnenperformance und animiertem Körperausdruck auslöste.",
    "it": "L'adattamento di PINE JAM del manga di Kumiko Saiki, diretto da Kazuhiro Yoneda: un dramma giovanile corale in una scuola d'opera modellata sulla Takarazuka Revue. Gli studi sull'anime ne discutono il problema della distanza — evocare una compagnia reale costruendo al contempo un mondo indipendente — e il dibattito che ha suscitato sul rapporto tra interpretazione scenica ed espressione corporea animata."
   },
-  "popularity": 11.569,
+  "popularity": 10.546,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -144275,8 +144275,8 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs Adaption von Kousuke Oonos Manga unter Chiaki Kon: der Alltag eines ehemaligen Yakuza, der Hausmann wurde. Die Animeforschung hält fest, wie ihre rasche Häufung kurzer Episoden den Gag-Rhythmus der Vorlage wiedergab – während eben diese Form, von manchen als ‚reduzierte Animation‘ kritisiert, sie zu einem Fall machte, der hinterfragt, was Bewegung in der Adaption bedeutet.",
    "it": "L'adattamento di J.C.STAFF del manga di Kousuke Oono, diretto da Chiaki Kon: la vita quotidiana di un ex yakuza diventato casalingo. Gli studi sull'anime registrano come il suo rapido accumulo di episodi brevi abbia riprodotto il ritmo comico dell'opera originale — mentre quella stessa forma, criticata da alcuni come «animazione ridotta», ne ha fatto un caso che interroga cosa significhi il movimento nell'adattamento."
   },
-  "popularity": 14.139,
-  "rating": 8.298,
+  "popularity": 12.692,
+  "rating": 8.3,
   "providers": {
    "AD": {
     "flatrate": [
@@ -145004,8 +145004,8 @@ window.ANIME_WORKS = [
    "de": "Zero-Gs Netflix-Adaption des Mangas von Tsuina Miura und Takahiro Oba unter Toshihiko Masuda: ein Überlebensthriller über Morde in einer Welt aus Hochhäusern. Die Animeforschung stellt sie als Beispiel für extremes Webmanga-Material dar, das unter der Freiheit einer Streaming-Plattform verfilmt wurde, und zeigt einen Weg, auf dem die Grammatik des Überlebens in geschlossenen Räumen von japanischen Werken in die Welt gelangt.",
    "it": "L'adattamento Netflix di Zero-G del manga di Tsuina Miura e Takahiro Oba, diretto da Toshihiko Masuda: un thriller di sopravvivenza fatto di uccisioni in un mondo di grattacieli. Gli studi sull'anime lo presentano come un esempio di materiale estremo da webmanga portato sullo schermo sotto la libertà di una piattaforma di streaming, mostrando una via attraverso cui la grammatica della sopravvivenza in spazi chiusi viaggia dalle opere giapponesi al mondo."
   },
-  "popularity": 7.072,
-  "rating": 8.189,
+  "popularity": 7.836,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -145737,7 +145737,7 @@ window.ANIME_WORKS = [
    "de": "Ein Netflix-Original, geschaffen und inszeniert vom Amerikaner LeSean Thomas und animiert von MAPPA: der reale schwarze Samurai Yasuke, mit Fantasy-Elementen neu gedacht. Die Animeforschung behandelt es als symbolischen Fall grenzüberschreitender Produktion – ein internationaler Schöpfer und ein japanisches Studio stellen gemeinsam eine Figur der japanischen Geschichte dar – und diskutiert seine Methode, die Lücken der Geschichte mit Fiktion zu füllen.",
    "it": "Un originale Netflix creato e diretto dall'americano LeSean Thomas e animato da MAPPA: il vero samurai nero Yasuke reimmaginato con elementi fantasy. Gli studi sull'anime lo trattano come un caso simbolico di produzione transfrontaliera — un creatore internazionale e uno studio giapponese che raffigurano insieme una figura della storia giapponese — e ne discutono il metodo di colmare i vuoti della storia con la finzione."
   },
-  "popularity": 6.951,
+  "popularity": 5.804,
   "rating": 7.272,
   "providers": {
    "AD": {
@@ -146467,7 +146467,7 @@ window.ANIME_WORKS = [
    "de": "Wolfsbanes und Studio Flads Adaption von Zappons Romanen unter Makoto Hoshino: ein aus der Heldengruppe verstoßener Mann eröffnet eine Apotheke an der Grenze. Die Animeforschung hält sie als Fall fest, in dem die Webroman-Grammatik – ein Titel, der selbst die Geschichte zusammenfasst – unverändert zum Gesicht des Anime wurde, und als Vertreterin der Beliebtheit des Musters ‚Verbannung und Slow Life‘.",
    "it": "L'adattamento di Wolfsbane e Studio Flad dei romanzi di Zappon, diretto da Makoto Hoshino: un uomo espulso dal gruppo dell'eroe apre una farmacia alla frontiera. Gli studi sull'anime lo registrano come un caso in cui la grammatica della web novel — un titolo che di per sé riassume la storia — è diventata invariata il volto dell'anime, e come rappresentante della popolarità dello schema «bando e vita lenta»."
   },
-  "popularity": 12.954,
+  "popularity": 12.345,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -147213,7 +147213,7 @@ window.ANIME_WORKS = [
    "de": "TMS Entertainments Adaption von Yuri Kitayamas Romanen unter Osamu Yamasaki: ein Junge mit zwei Erinnerungssätzen wächst in einer anderen Welt heran. Die Animeforschung hebt ihre orthodoxe Anordnung hervor – die Grundgrammatik des Isekai aus Wiedergeburt und Erinnerung an ein früheres Leben durch sorgfältigen Weltenbau zu tragen – und zeigt, einschließlich ihrer späteren Fortsetzung, die Standardform der Adaption eines Mainstream-Webromans.",
    "it": "L'adattamento di TMS Entertainment dei romanzi di Yuri Kitayama, diretto da Osamu Yamasaki: un ragazzo con due insiemi di ricordi cresce in un altro mondo. Gli studi sull'anime ne sottolineano la disposizione ortodossa — trasportare la grammatica di base dell'isekai, reincarnazione e memoria della vita precedente, attraverso una costruzione del mondo accurata — e, con la sua prosecuzione successiva, mostrano la forma standard di adattamento di una web novel mainstream."
   },
-  "popularity": 21.313,
+  "popularity": 19.532,
   "rating": 8.203,
   "providers": {
    "AD": {
@@ -147831,7 +147831,7 @@ window.ANIME_WORKS = [
    "de": "Eine Kurzfilm-Anthologie, in der Japans führende Studios die Star Wars-Welt jeweils in eigenem Stil zeichneten und sie mit japanischer Kultur vom Historiendrama bis zur Rockmusik verschmolzen. Die Animeforschung positioniert sie als Wendepunkt: Eine riesige ausländische IP nimmt die Autorschaft japanischer Schöpfer vollständig an und zeigt in Form von ‚offizieller Fanarbeit‘ eine neue Beziehung zwischen Franchise und Autor.",
    "it": "Un'antologia di corti in cui i principali studi giapponesi hanno disegnato ciascuno il mondo di Star Wars nel proprio stile, fondendolo con la cultura giapponese, dal dramma d'epoca alla musica rock. Gli studi sull'anime la collocano come un punto di svolta: una gigantesca IP straniera che accetta in blocco l'autorialità dei creatori giapponesi, mostrando una nuova relazione tra franchise e autore nella forma di «opera derivata ufficiale»."
   },
-  "popularity": 19.931,
+  "popularity": 18.481,
   "rating": 7.081,
   "providers": {
    "AD": {
@@ -148245,8 +148245,8 @@ window.ANIME_WORKS = [
    "de": "Graphinicas und Yumeta Companys Netflix-Adaption des Mangas, gezeichnet von Ryoichi Ikegami, geschrieben von Shinya Umemura und komponiert von Takumi Fukui: Götter gegen die Menschheit im Einzelkampf. Die Animeforschung sieht ihren Kern in einem Entwurf, bei dem eine einfache Kette von Duellen als Abfolge von Animationsschauwerten funktioniert, und diskutiert die Übersetzung des Zeichenstils eines Veteranen in Anime zusammen mit ihrer weltweiten Simultan-Rezeption.",
    "it": "L'adattamento Netflix di Graphinica e Yumeta Company del manga disegnato da Ryoichi Ikegami, scritto da Shinya Umemura e composto da Takumi Fukui: dèi contro l'umanità in combattimento singolo. Gli studi sull'anime ne individuano il nucleo in un disegno in cui una semplice catena di duelli funziona come una sequenza di esibizioni d'animazione, e dibattono la traduzione dello stile di disegno di un artista veterano in anime insieme alla sua ricezione in streaming mondiale simultaneo."
   },
-  "popularity": 15.746,
-  "rating": 8.4,
+  "popularity": 15.887,
+  "rating": 8.401,
   "providers": {
    "AD": {
     "flatrate": [
@@ -148981,8 +148981,8 @@ window.ANIME_WORKS = [
    "de": "Diomedéas Adaption von Yuka Tachibanas Romanen unter Shōta Ihata: eine sanfte Geschichte einer beschworenen, dann beiseitegelassenen Frau, die Arbeit an einem Forschungsinstitut findet. Die Animeforschung hebt ihre umgekehrte Eröffnung hervor – die Prämisse ‚beschworen und ignoriert‘ verbindet die Geschichte nicht mit Kampf, sondern mit der Freude an der Arbeit – und verzeichnet sie im sich weitenden Feld des frauengeführten Isekai.",
    "it": "L'adattamento di Diomedéa dei romanzi di Yuka Tachibana, diretto da Shōta Ihata: una storia serena di una donna evocata e lasciata da parte, che trova lavoro in un istituto di ricerca. Gli studi sull'anime ne sottolineano l'apertura invertita — la premessa di «evocata e ignorata» collega la storia non alla battaglia, ma al piacere di lavorare — e la registrano nel campo in espansione dell'isekai a protagonista femminile."
   },
-  "popularity": 15.294,
-  "rating": 7.832,
+  "popularity": 15.085,
+  "rating": 7.8,
   "providers": {
    "AE": {
     "flatrate": [
@@ -149642,8 +149642,8 @@ window.ANIME_WORKS = [
    "de": "Ein Spin-off von The Irregular at Magic High School, das die Hauptgeschichte aus der Sicht der Schwester Miyuki neu erzählt, hergestellt von CONNECT unter Hideki Tachibana. Die Animeforschung positioniert es als Beispiel für die Anordnung des ‚Perspektivwechsels‘, bei der eine bestehende Geschichte aus den Augen einer anderen Figur neue Bedeutung gewinnt – und zeigt, wie ein Spin-off als Mittel wirken kann, das Hauptwerk zu vertiefen.",
    "it": "Uno spin-off di The Irregular at Magic High School che racconta di nuovo la storia principale dal punto di vista della sorella Miyuki, realizzato da CONNECT con la regia di Hideki Tachibana. Gli studi sull'anime lo collocano come un esempio del dispositivo dello «spostamento di punto di vista», in cui una storia esistente acquista un nuovo significato attraverso gli occhi di un altro personaggio — mostrando come uno spin-off possa funzionare come uno strumento che approfondisce l'opera principale."
   },
-  "popularity": 8.196,
-  "rating": 6.778,
+  "popularity": 8.105,
+  "rating": 6.8,
   "providers": {
    "AR": {
     "flatrate": [
@@ -149877,7 +149877,7 @@ window.ANIME_WORKS = [
    "de": "Seven Arcs' Adaption von Tsubasa Yamaguchis Manga unter Chefregisseur Kōji Masunari: ein Kunst-Jugenddrama über einen Jungen, der eine Kunstuniversität anstrebt. Die Animeforschung sieht ihren Kern in der selbstreferenziellen Struktur, ‚das Zeichnen selbst‘ zum Thema zu machen, und würdigt ihre Darstellung realer Kunstvorbereitungsschulen und Materialien als Aufzeichnung des kreativen Arbeitsplatzes – ein Thema, das sich mit dem Beruf der Animatoren selbst überschneidet.",
    "it": "L'adattamento di Seven Arcs del manga di Tsubasa Yamaguchi, sotto la direzione generale di Kōji Masunari: un dramma giovanile artistico su un ragazzo che punta a un'università d'arte. Gli studi sull'anime ne individuano il nucleo nella struttura autoreferenziale che assume «il disegnare stesso» come soggetto, e ne apprezzano la rappresentazione di scuole preparatorie d'arte e materiali reali come testimonianza del luogo di lavoro creativo — un tema che si sovrappone alla professione stessa degli animatori."
   },
-  "popularity": 10.471,
+  "popularity": 10.097,
   "rating": 7.2,
   "providers": {
    "AD": {
@@ -150605,7 +150605,7 @@ window.ANIME_WORKS = [
    "de": "Eine kurze Erwachsenenkomödie nach Kashiko Amanes Manga, in vereinfachtem Anime-Comic-Stil für einen nächtlichen Spezial-Sendeplatz produziert. Die Animeforschung positioniert sie als Beleg für die Angebotsbreite des Late-Night-Anime (spät nachts ausgestrahlter Anime) um 2020 – als Beispiel für die Form, in der Nischenmaterial für Erwachsene in kurzem, kostengünstigem Format ins Fernsehen gelangt.",
    "it": "Una breve commedia per adulti tratta dal manga di Kashiko Amane, prodotta in uno stile semplificato da anime-comic per una fascia notturna specializzata. Gli studi sull'anime la collocano come testimonianza dell'ampiezza dell'offerta dell'anime notturno (anime trasmesso a tarda notte) intorno al 2020 — un esempio della forma con cui materiale adulto di nicchia raggiunge la televisione in formato breve e a basso budget."
   },
-  "popularity": 14.355,
+  "popularity": 14.723,
   "rating": 6.217,
   "providers": {
    "JP": {
@@ -150674,7 +150674,7 @@ window.ANIME_WORKS = [
    "de": "SILVER LINK.s und Studio Palettes Adaption von Rui Tsukiyos Romanen unter Masafumi Tamura: ein Attentäter, wiedergeboren als Aristokrat. Die Animeforschung verzeichnet sie in der Unterteilung des Isekai-Helden in ‚wiedergeborene Profis‘ und würdigt das ingenieurhafte Vergnügen, die Technik eines früheren Lebens mit der Magie einer anderen Welt zu verbinden, als Zeichen der Reife der Grammatik.",
    "it": "L'adattamento di SILVER LINK. e Studio Palette dei romanzi di Rui Tsukiyo, diretto da Masafumi Tamura: un assassino rinato come aristocratico. Gli studi sull'anime lo registrano nella suddivisione dell'eroe isekai in «professionisti reincarnati», apprezzando il piacere ingegneristico di combinare la tecnica di una vita precedente con la magia di un altro mondo come segno della maturità della grammatica."
   },
-  "popularity": 10.274,
+  "popularity": 11.185,
   "rating": 8.0,
   "providers": {
    "AE": {
@@ -151312,7 +151312,7 @@ window.ANIME_WORKS = [
    "de": "Bones' Netflix-Adaption von Mark Millars Comic: eine in Japan angesiedelte Krimi-Action über den Raubüberfall superbegabter Krimineller. Die Animeforschung positioniert sie als führenden Fall grenzüberschreitender Produktion – ein amerikanischer Comic, verfilmt von einem japanischen Studio – und als Teil von Millars ‚Millarworld‘, die den heutigen Stand der internationalen Arbeitsteilung in den Medien zeigt. Ihre Vorlage ist amerikanisch; ihre Produktion ist japanisch.",
    "it": "L'adattamento Netflix di Bones del fumetto di Mark Millar: un'azione criminale ambientata in Giappone, che segue la rapina di criminali con superpoteri. Gli studi sull'anime la collocano come un caso di primo piano di produzione transfrontaliera — un fumetto americano filmato da uno studio giapponese — e come parte del «Millarworld» dell'autore, mostrando lo stato attuale della divisione internazionale del lavoro nei media. La sua fonte è americana; la sua produzione è giapponese."
   },
-  "popularity": 10.773,
+  "popularity": 10.719,
   "rating": 7.0,
   "providers": {
    "AD": {
@@ -152041,8 +152041,8 @@ window.ANIME_WORKS = [
    "de": "Die Fortsetzungsserie zu BAKI von TMS Entertainment unter Toshiki Hirano: Bakis Weg zum entscheidenden Kampf mit seinem Vater Yujiro. Die Animeforschung stellt sie als lange Serie dar, die innerhalb einer Streaming-Plattform weiterläuft; ihre Anordnung – die berühmten Kämpfe der Vorlage in moderner Animation zu erneuern – spricht für die Dauerhaftigkeit von Kampf-Manga auf dem Bildschirm. Die Stilisierung ihrer Körper wird unverändert übernommen.",
    "it": "La serie sequel di BAKI, di TMS Entertainment con la regia di Toshiki Hirano: il cammino di Baki verso la battaglia decisiva con suo padre Yujiro. Gli studi sull'anime la presentano come una lunga serie che prosegue all'interno di una piattaforma di streaming, e la sua disposizione — rinnovare i celebri combattimenti dell'opera originale con animazione moderna — testimonia la durabilità del manga di combattimento sullo schermo. La stilizzazione dei suoi corpi è ereditata intatta."
   },
-  "popularity": 21.896,
-  "rating": 8.053,
+  "popularity": 22.147,
+  "rating": 8.049,
   "providers": {
    "AD": {
     "flatrate": [
@@ -152777,7 +152777,7 @@ window.ANIME_WORKS = [
    "de": "Eine kurze Erwachsenenromanze von Rabbit Gate nach Shuhei Nishizawas Manga: eine singende Kinderprogramm-Moderatorin und ein alleinerziehender Vater. Die Animeforschung hält ihre Prämisse – das Leben abseits der Kamera hinter einer TV-Figur für Kinder – als Beleg für das Interesse an Doppelleben fest und als Beispiel für das Erwachsenenmaterial, das kurze Late-Night-Sendeplätze tragen.",
    "it": "Un breve romance per adulti di Rabbit Gate tratto dal manga di Shuhei Nishizawa: una presentatrice cantante di un programma per bambini e un padre single. Gli studi sull'anime ne registrano la premessa — la vita fuori scena dietro un personaggio televisivo per bambini — come prova dell'interesse per le doppie vite, e come esempio del materiale adulto veicolato dalle brevi fasce notturne."
   },
-  "popularity": 6.596,
+  "popularity": 6.697,
   "rating": 7.2,
   "providers": {}
  },
@@ -152839,7 +152839,7 @@ window.ANIME_WORKS = [
    "de": "Ein Original-Kinofilm unter Kyōhei Ishiguro von Signal.MD und Sublimation: ein Sommer zwischen einem Haiku schreibenden Jungen und einem Video-Streaming-Mädchen. Die Animeforschung würdigt seine Wahl des Haiku – einer Form für das, was Worte nicht direkt sagen können – als Kern der Geschichte und hebt seine Kulisse eines Einkaufszentrums in einer Regionalstadt als Aufzeichnung zeitgenössischer lokaler Landschaft hervor. Auch seine verschobene Veröffentlichung bleibt Teil seiner Geschichte.",
    "it": "Un lungometraggio originale diretto da Kyōhei Ishiguro, di Signal.MD e Sublimation: un'estate tra un ragazzo che scrive haiku e una ragazza streamer video. Gli studi sull'anime ne apprezzano la scelta dell'haiku — una forma per ciò che le parole non possono dire direttamente — come nucleo della storia, e ne sottolineano l'ambientazione in un centro commerciale di una città regionale come testimonianza del paesaggio locale contemporaneo. Anche la sua uscita posticipata rimane parte della sua storia."
   },
-  "popularity": 2.572,
+  "popularity": 2.79,
   "rating": 7.327,
   "providers": {
    "AD": {
@@ -153586,7 +153586,7 @@ window.ANIME_WORKS = [
    "de": "Teil 1 von Toei Animations und Studio Deens zweiteiliger Kino-Adaption von Naoko Takeuchis Sailor Moon-‚Dead Moon‘-Bogen unter Chiaki Kon im treuen Stil der Crystal-Linie. Die Animeforschung behandelt ihn als Etappe in der fortlaufenden originaltreuen Rekonstruktion der nationalen Serie der 1990er Jahre und hält seine Form – ein TV-artiges Angebot, geliefert als Kinofilme – als Wandel darin fest, wie Serien ihr Publikum erreichen.",
    "it": "Parte 1 dell'adattamento cinematografico in due parti di Toei Animation e Studio Deen dell'arco «Dead Moon» di Sailor Moon di Naoko Takeuchi, diretto da Chiaki Kon nello stile fedele della linea Crystal. Gli studi sull'anime lo trattano come una tappa nella continua ricostruzione fedele della serie nazionale degli anni Novanta, e ne registrano la forma — un'offerta di tipo televisivo consegnata come lungometraggi cinematografici — come un cambiamento nel modo in cui le serie raggiungono il pubblico."
   },
-  "popularity": 2.314,
+  "popularity": 1.954,
   "rating": 7.9,
   "providers": {
    "BR": {
@@ -153666,7 +153666,7 @@ window.ANIME_WORKS = [
    "de": "Sunrises Kino-Adaption von Yoshiyuki Tominos Roman unter Shukō Murase: der Widerstand von Hathaway, Brights Sohn, in der Gundam-Saga. Die Animeforschung stellt den Transfer des Universal-Century-Kanons vom Roman zum Film als Beleg dafür dar, dass die Geschichte der Serie ihre Tiefe ständig erneuert, und würdigt ihren fast dokumentarischen Stadtkampf als Modernisierung von Gundams Tradition, Krieg darzustellen.",
    "it": "L'adattamento cinematografico di Sunrise del romanzo di Yoshiyuki Tomino, diretto da Shukō Murase: la resistenza di Hathaway, figlio di Bright, nella saga Gundam. Gli studi sull'anime presentano il trasferimento del canone dell'Universal Century dal romanzo al film come prova che la storia della serie rinnova continuamente la sua profondità, e ne apprezzano il combattimento urbano quasi documentaristico come una modernizzazione della tradizione di Gundam di rappresentare la guerra."
   },
-  "popularity": 4.93,
+  "popularity": 4.668,
   "rating": 7.157,
   "providers": {
    "AD": {
@@ -154410,7 +154410,7 @@ window.ANIME_WORKS = [
    "de": "Teil 2 der Sailor Moon Eternal-Filme: Die zehn Wächterinnen versammeln sich zum Endkampf mit Nehelenia und vollenden den Dead Moon-Bogen des Mangas. Die Animeforschung behandelt ihn als Fall, in dem ‚die gesamte Vorlage darzustellen‘ zum Kern des Fanvertrauens in der Rekonstruktion einer langen Serie wurde, und hält den Wechsel von der TV-Serie zum Kino-Zweiteiler als Beleg für die Diversifizierung der Ausspielung fest.",
    "it": "Parte 2 dei film Sailor Moon Eternal: le dieci guardiane si riuniscono per la battaglia finale con Nehelenia, completando l'arco Dead Moon del manga. Gli studi sull'anime lo trattano come un caso in cui «rappresentare l'intera opera originale» è diventato il nucleo della fiducia dei fan nella ricostruzione di una lunga serie, e registrano il passaggio da serie televisiva a dittico cinematografico come prova della diversificazione della distribuzione."
   },
-  "popularity": 1.479,
+  "popularity": 1.533,
   "rating": 8.2,
   "providers": {}
  },
@@ -154472,7 +154472,7 @@ window.ANIME_WORKS = [
    "de": "Ein Spin-off-Kinofilm, der Netflix' Bright ins Meiji-Japan verpflanzt, inszeniert von Kyōhei Ishiguro bei ARECT: die Reise eines Ronin und eines Orks. Die Animeforschung hält ihn als grenzüberschreitende Produktion fest – eine ausländische Realfilm-IP, von einem japanischen Studio abgespalten – und seine Verschmelzung von Historiendrama-Grammatik mit Fantasy als Methode der IP-Welterweiterung. Die IP ist amerikanisch; die Produktion ist japanisch.",
    "it": "Un lungometraggio spin-off che trapianta Bright di Netflix nel Giappone Meiji, diretto da Kyōhei Ishiguro presso ARECT: il viaggio di un ronin e di un orco. Gli studi sull'anime lo registrano come una produzione transfrontaliera — un'IP straniera dal vero derivata da uno studio giapponese — e la sua fusione della grammatica del dramma d'epoca con la fantasy come un metodo di espansione del mondo di un'IP. L'IP è americana; la produzione è giapponese."
   },
-  "popularity": 1.381,
+  "popularity": 1.604,
   "rating": 5.645,
   "providers": {
    "AD": {
@@ -155202,7 +155202,7 @@ window.ANIME_WORKS = [
    "de": "david productions Netflix-Adaption des Mangas von Ryōji Minagawa und Hiroshi Takashige unter Hiroshi Kobayashi: Agenten, die superantike Relikte bewachen. Die Animeforschung stellt sie als Fall eines in den 1990ern als OVA (Original Video Animation) beliebten Werks dar, das im Streaming-Zeitalter als TV-Serie wiederbelebt wurde, und sieht den Kern seines Fanrufs in der Übersetzung der Dichte der Vorlagenzeichnung in animierte Bewegung.",
    "it": "L'adattamento Netflix di david production del manga di Ryōji Minagawa e Hiroshi Takashige, diretto da Hiroshi Kobayashi: agenti che custodiscono reliquie superantiche. Gli studi sull'anime lo presentano come un caso di un'opera popolare come OVA (animazione video originale) negli anni Novanta, ripresa come serie televisiva nell'era dello streaming, e ne individuano il nucleo della reputazione tra i fan nella traduzione della densità del disegno originale in movimento animato."
   },
-  "popularity": 5.973,
+  "popularity": 7.024,
   "rating": 6.718,
   "providers": {
    "AD": {
@@ -155932,7 +155932,7 @@ window.ANIME_WORKS = [
    "de": "Eine originale Kurzserie von WIT STUDIO und Production I.G unter Ryōtarō Makihara, auf Netflix veröffentlicht: ein menschliches Mädchen und eine Vampirkönigin auf gemeinsamer Reise. Die Animeforschung positioniert sie als Fall einer streaminggeborenen Kurzserie, die Animationsdichte auf Kinoniveau versucht; ihre Struktur – das Thema Koexistenz in eine Zweierreise zu verdichten – zeigt die Möglichkeiten der Kurzserie.",
    "it": "Una serie breve originale di WIT STUDIO e Production I.G diretta da Ryōtarō Makihara, uscita su Netflix: una ragazza umana e una regina vampira in viaggio insieme. Gli studi sull'anime la collocano come un caso di serie breve nata dallo streaming che tenta una densità d'animazione di livello cinematografico, e la sua struttura — comprimere il tema della coesistenza in un viaggio a due — mostra le possibilità della serie breve."
   },
-  "popularity": 6.779,
+  "popularity": 7.112,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -156661,8 +156661,8 @@ window.ANIME_WORKS = [
    "de": "TRIGGERs Netflix-Animation der Welt von CD PROJEKT REDs Spiel Cyberpunk 2077 unter Hiroyuki Imaishi: der ruinöse Sprint eines Jungen durch Night City. Die Animeforschung positioniert sie als führenden Fall medienübergreifender Synergie – ein Anime erweitert die Welt eines Spiels und löst sogar dessen Neubewertung aus – und als Wendepunkt, an dem die Zusammenarbeit eines japanischen Studios mit einer ausländischen Spielefirma den Platz des Anime auf dem Weltmarkt veränderte.",
    "it": "L'animazione Netflix di TRIGGER del mondo del gioco Cyberpunk 2077 di CD PROJEKT RED, diretta da Hiroyuki Imaishi: la corsa rovinosa di un ragazzo attraverso Night City. Gli studi sull'anime la collocano come il caso di primo piano di sinergia transmediale — un anime che espande il mondo di un gioco e provoca persino la rivalutazione del gioco stesso — e come un punto di svolta in cui la collaborazione di uno studio giapponese con una società di giochi straniera ha cambiato il posto dell'anime nel mercato mondiale."
   },
-  "popularity": 39.954,
-  "rating": 8.501,
+  "popularity": 43.461,
+  "rating": 8.495,
   "providers": {
    "AD": {
     "flatrate": [
@@ -157390,8 +157390,8 @@ window.ANIME_WORKS = [
    "de": "NAZs Netflix-Adaption von Mari Yamazakis Manga: ein antiker römischer Badeingenieur, der von modernen japanischen Bädern lernt, erneut verfilmt. Die Animeforschung zeigt den Weg, auf dem ein Manga nach einem erfolgreichen Realfilm nun als Anime ins weltweite Streaming gelangt – ein Beleg dafür, dass die Erfindung der Vorlage, die Alltagskultur des Badens in vergleichende Kulturkomödie zu verwandeln, medienübergreifend Bestand hat.",
    "it": "L'adattamento Netflix di NAZ del manga di Mari Yamazaki: un ingegnere termale dell'antica Roma che impara dai bagni del Giappone moderno, filmato ancora una volta. Gli studi sull'anime mostrano la via attraverso cui un manga, dopo un film dal vero di successo, approda ora allo streaming mondiale come anime — prova che l'invenzione dell'opera originale, trasformare la cultura quotidiana del bagno in commedia di confronto culturale, perdura attraverso i media."
   },
-  "popularity": 5.902,
-  "rating": 6.313,
+  "popularity": 6.625,
+  "rating": 6.3,
   "providers": {
    "AD": {
     "flatrate": [
@@ -158119,7 +158119,7 @@ window.ANIME_WORKS = [
    "de": "OLMs Adaption von Yasuki Tanakas Manga unter Ayumu Watanabe: ein Insel-Suspense aus Zeitschleifen und Schattenrätseln, in 25 Episoden vollendet. Die Animeforschung würdigt die Vollständigkeit ihrer Adaption einer abgeschlossenen Vorlage und positioniert ihre exklusive Streaming-Veröffentlichung als Fall, in dem sich die Verbreitung der Zuschauerschaft von der TV-Ausstrahlung unterschied. Charakteristisch ist auch ihre fast dokumentarische Darstellung ihrer Inselkulisse in Wakayama.",
    "it": "L'adattamento di OLM del manga di Yasuki Tanaka, diretto da Ayumu Watanabe: un suspense insulare di loop temporali e misteri d'ombra, completato in 25 episodi. Gli studi sull'anime ne apprezzano la completezza dell'adattamento di un'opera originale conclusa, e ne collocano l'uscita in esclusiva streaming come un caso in cui la diffusione del pubblico è differita dalla trasmissione televisiva. È caratteristica anche la sua rappresentazione quasi documentaristica dell'ambientazione insulare di Wakayama."
   },
-  "popularity": 23.834,
+  "popularity": 21.079,
   "rating": 8.141,
   "providers": {
    "AD": {
@@ -158469,8 +158469,8 @@ window.ANIME_WORKS = [
    "de": "Nexus' Adaption von Daisuke Aizawas Romanen unter Kazuya Nakanishi: eine Isekai-Komödie, in der die Fantasie eines Jungen, eine ‚Eminenz im Schatten‘ zu sein, ständig an der Realität vorbeigeht. Die Animeforschung stellt ihr Spiel mit den Settings – gerichtet an Zuschauer, die der Isekai-Grammatik mächtig sind – als Zeichen der Reife des Genres dar und ihre Struktur, in der die Wahnvorstellungen des Helden gegen ernste Animation die Welt bewegen, als gelungene Stilisierung.",
    "it": "L'adattamento di Nexus dei romanzi di Daisuke Aizawa, diretto da Kazuya Nakanishi: una commedia isekai in cui la fantasia di un ragazzo di essere un'«eminenza nell'ombra» continua a mancare la realtà. Gli studi sull'anime ne presentano il gioco con le ambientazioni — rivolto a spettatori esperti della grammatica isekai — come un segno della maturità del genere, e la sua struttura, in cui le illusioni dell'eroe muovono il mondo a fronte di un'animazione seria, come una stilizzazione riuscita."
   },
-  "popularity": 38.092,
-  "rating": 8.043,
+  "popularity": 34.239,
+  "rating": 8.048,
   "providers": {
    "AD": {
     "flatrate": [
@@ -159148,8 +159148,8 @@ window.ANIME_WORKS = [
    "de": "CloverWorks' Adaption von Shinichi Fukudas Manga unter Keisuke Shinohara: eine Cosplay-Liebeskomödie zwischen einem Hina-Puppen-Handwerkerjungen und einem Cosplay-begeisterten Mädchen. Die Animeforschung markiert es als bahnbrechend, Cosplay selbst – eine Praxis der Fankultur – ins Zentrum zu stellen, und hebt hervor, wie ihre sorgfältige Darstellung der Kostümherstellung zugleich als Aufzeichnung des Handwerks dient. Ihre Animationsqualität verbreitete sich durch Mundpropaganda.",
    "it": "L'adattamento di CloverWorks del manga di Shinichi Fukuda, diretto da Keisuke Shinohara: una commedia romantica sul cosplay tra un ragazzo artigiano di bambole hina e una ragazza appassionata di cosplay. Gli studi sull'anime segnano come innovativo il fatto di porre al centro il cosplay stesso — una pratica della cultura dei fan — e notano come la sua accurata rappresentazione della confezione dei costumi funzioni anche come testimonianza dell'artigianato. La sua qualità d'animazione si è diffusa con il passaparola."
   },
-  "popularity": 29.214,
-  "rating": 8.42,
+  "popularity": 27.532,
+  "rating": 8.419,
   "providers": {
    "AD": {
     "flatrate": [
@@ -160033,7 +160033,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die The Proud Family von 2001 wiederbelebt und das Leben der Familie für die Gegenwart neu zeichnet. Die Animeforschung diskutiert ihre Methode, gesellschaftlichen Wandel in die Geschichte selbst einzufalten, wenn ein früherer TV-Cartoon im Streaming-Zeitalter zurückkehrt, und behandelt sie als Aktualisierung – in zeitgenössischer Sensibilität – der Linie, die den Alltag einer schwarzen Familie darstellt. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana che fa rivivere The Proud Family del 2001, ridisegnando la vita della famiglia per il presente. Gli studi sull'anime ne discutono il metodo di incorporare il cambiamento sociale nella storia stessa quando un cartone televisivo del passato ritorna nell'era dello streaming, e la trattano come un aggiornamento — con sensibilità contemporanea — della linea che raffigura la vita quotidiana di una famiglia nera. È una produzione americana."
   },
-  "popularity": 12.98,
+  "popularity": 10.464,
   "rating": 5.1,
   "providers": {
    "AD": {
@@ -160452,8 +160452,8 @@ window.ANIME_WORKS = [
    "de": "Atelier Pontdarcs Adaption von Hotondoshindeirus Manga unter Shigeki Kawai: Ein Onkel erwacht aus einem 17-jährigen Koma mit Erzählungen aus einer anderen Welt, und sein Neffe reagiert. Die Animeforschung sieht ihren Kern im Perspektivwechsel – das Leben nach der Rückkehr aus dem Isekai darzustellen – und zeigt, wie ihre dichten Verweise auf Segas Spielkultur Rezeption durch geteilte Generationserinnerung schaffen. Auch ihre Produktionsverzögerungen und ihre Wiederaufnahme bleiben in ihrer Geschichte.",
    "it": "L'adattamento di Atelier Pontdarc del manga di Hotondoshindeiru, diretto da Shigeki Kawai: uno zio si risveglia da un coma di 17 anni con racconti di un altro mondo, e suo nipote reagisce. Gli studi sull'anime ne individuano il nucleo nel cambio di punto di vista — rappresentare la vita dopo il ritorno dall'isekai — e mostrano come i suoi densi riferimenti alla cultura videoludica Sega creino una ricezione attraverso la memoria generazionale condivisa. Anche i suoi ritardi di produzione e la sua ripresa rimangono nella sua storia."
   },
-  "popularity": 12.745,
-  "rating": 7.527,
+  "popularity": 13.339,
+  "rating": 7.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -161188,8 +161188,8 @@ window.ANIME_WORKS = [
    "de": "Diomedéas Adaption von Liz Takayamas Romanen unter Chefregisseur Keizō Kusakawa: ein Apotheker, der die Medizin einer anderen Welt mit moderner Pharmakologie verändert. Die Animeforschung verzeichnet sie in der Linie, die Spezialwissen – hier Medizin und Pharmazie – in den Isekai bringt; ihre Darstellungen von Behandlung und Arzneimittelzubereitung übersetzen Expertise in Unterhaltung. Auch die Ethik der Krankheitsdarstellung wird zum Diskussionspunkt.",
    "it": "L'adattamento di Diomedéa dei romanzi di Liz Takayama, sotto la direzione generale di Keizō Kusakawa: un farmacista che cambia la medicina di un altro mondo con la farmacologia moderna. Gli studi sull'anime lo registrano nella linea che porta conoscenze specialistiche — qui medicina e farmacia — nell'isekai, e le sue rappresentazioni del trattamento e della preparazione traducono la competenza in intrattenimento. Anche l'etica della rappresentazione della malattia diventa un punto di discussione."
   },
-  "popularity": 9.222,
-  "rating": 7.005,
+  "popularity": 8.671,
+  "rating": 7.0,
   "providers": {
    "AD": {
     "flatrate": [
@@ -161856,7 +161856,7 @@ window.ANIME_WORKS = [
    "de": "Madhouse' Adaption von Miko Yasus Manga – ihre Autorin ist eine ehemalige Polizistin – unter Yuzo Sato: die alltägliche Arbeit und die Einsatzrealitäten junger Polizistinnen. Die Animeforschung würdigt, wie die beruflichen Details der Autorin aus erster Hand den Realismus des Arbeitsplatz-Anime erhöhen, und ihre Haltung, die Polizei sowohl durch Komödie als auch durch Kritik darzustellen, zeigt die Breite des Berufsgenres.",
    "it": "L'adattamento di Madhouse del manga di Miko Yasu — la sua autrice, ex poliziotta — diretto da Yuzo Sato: il lavoro quotidiano e le realtà sul campo di giovani poliziotte. Gli studi sull'anime apprezzano come i dettagli lavorativi di prima mano dell'autrice elevino il realismo dell'anime sul lavoro, e la sua postura di rappresentare la polizia sia attraverso la commedia sia attraverso la critica mostra l'ampiezza del genere occupazionale."
   },
-  "popularity": 6.682,
+  "popularity": 7.081,
   "rating": 7.4,
   "providers": {
    "AD": {
@@ -162505,7 +162505,7 @@ window.ANIME_WORKS = [
    "de": "Science SARUs Adaption von Tomihiko Morimis Roman unter Shingo Natsume: eine Zeitmaschinen-Farce mit der Besetzung von The Tatami Galaxy. Die Animeforschung hebt hervor, dass schon ihre Herkunft – ein Fortsetzungsroman, entstanden über ein Bühnenstück – Medienzirkulation zeigt, und positioniert sie als Form der Serienerbschaft: Masaaki Yuasas Stil wird weitergetragen, während der Charakter eines neuen Regisseurs hinzukommt.",
    "it": "L'adattamento di Science SARU del romanzo di Tomihiko Morimi, diretto da Shingo Natsume: una farsa con la macchina del tempo con il cast di The Tatami Galaxy. Gli studi sull'anime sottolineano che la sua stessa origine — un romanzo sequel nato attraverso un'opera teatrale — mostra la circolazione dei media, e la collocano come una forma di eredità di serie: lo stile di Masaaki Yuasa viene portato avanti mentre si aggiunge il carattere di un nuovo regista."
   },
-  "popularity": 15.105,
+  "popularity": 11.266,
   "rating": 7.844,
   "providers": {
    "AD": {
@@ -162864,7 +162864,7 @@ window.ANIME_WORKS = [
    "de": "8bits Adaption des Fußball-Mangas von Muneyuki Kaneshiro und Yusuke Nomura unter Tetsuaki Watanabe: eine Ausbildungseinrichtung, die das ‚Ego‘ bejaht, mit riesiger Resonanz aufgenommen. Die Animeforschung sieht ihren Kern in der bewussten Rebellion gegen die Teamwork-Tradition des japanischen Sport-Mangas und positioniert Lob und Kritik – unter Einbeziehung der realen Fußballwelt – als Fall einer Begegnung von Werk und Gesellschaft. Auch ihr Timing mit der Weltmeisterschaft zog Aufmerksamkeit auf sich.",
    "it": "L'adattamento di 8bit del manga calcistico di Muneyuki Kaneshiro e Yusuke Nomura, diretto da Tetsuaki Watanabe: un centro di formazione che afferma l'«ego», accolto con un'enorme risposta. Gli studi sull'anime ne individuano il nucleo nella deliberata ribellione contro la tradizione del manga sportivo giapponese che venera il lavoro di squadra, e collocano elogi e critiche — che coinvolgono il mondo reale del calcio — come un caso di incontro tra un'opera e la società. Anche la sua coincidenza con la Coppa del Mondo ha attirato l'attenzione."
   },
-  "popularity": 30.254,
+  "popularity": 29.267,
   "rating": 8.293,
   "providers": {
    "AD": {
@@ -163795,7 +163795,7 @@ window.ANIME_WORKS = [
    "de": "Eine neue TV-Serie von Black Rock Shooter, geboren aus hukes Illustration, hergestellt von Bibury Animation Studios: Kämpfe in einer zerstörten Zukunft. Die Animeforschung stellt sie als Fall einer aus Illustration und Song geborenen Figur dar, die über Medien und Macher hinweg überlebt, und als Werk, das eine zeitgenössische Frage des Charaktergeschäfts enthält – wie weit sich eine IP ohne einen einzigen Ursprungsautor entwickeln kann.",
    "it": "Una nuova serie televisiva di Black Rock Shooter, nata dall'illustrazione di huke, realizzata da Bibury Animation Studios: battaglie in un futuro in rovina. Gli studi sull'anime la presentano come un caso di un personaggio nato da un'illustrazione e da una canzone che sopravvive attraverso media e creatori, e come un'opera che contiene una questione contemporanea del business dei personaggi — fino a che punto un'IP può svilupparsi senza un unico autore originario."
   },
-  "popularity": 5.814,
+  "popularity": 4.869,
   "rating": 8.0,
   "providers": {
    "AD": {
@@ -164116,8 +164116,8 @@ window.ANIME_WORKS = [
    "de": "Liden Films' Adaption von Mami Tsumuras Manga unter Tomoe Makino: ein vierjähriger, allein lebender Junge und die Erwachsenen um ihn herum. Die Animeforschung würdigt ihre Haltung – die prekäre Prämisse als Geschichte einer Gemeinschaft zu erzählen, die über ein Kind wacht – und hebt die stille Empathie hervor, die sie im In- und Ausland als Werk sammelte, das moderne Familienformen und Nachbarschaftsbindungen hinterfragt.",
    "it": "L'adattamento di Liden Films del manga di Mami Tsumura, diretto da Tomoe Makino: un bambino di quattro anni che vive da solo e gli adulti intorno a lui. Gli studi sull'anime ne apprezzano la postura — raccontare la premessa precaria come una storia di una comunità che veglia su un bambino — e ne sottolineano la silenziosa empatia raccolta in patria e all'estero come opera che interroga le forme familiari moderne e i legami di vicinato."
   },
-  "popularity": 4.343,
-  "rating": 7.851,
+  "popularity": 4.519,
+  "rating": 7.9,
   "providers": {
    "AD": {
     "flatrate": [
@@ -164845,8 +164845,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie: Titmouse' Adaption der Kampagne des TRPG-Streamingprogramms (Tabletop-Rollenspiel) Critical Role. Die Animeforschung diskutiert den Weg, auf dem eine aus der Streaming-Kultur geborene Geschichte zu einer vollwertigen Animationsserie wurde – wobei ihr Crowdfunding-Erfolg eine neue Produktionsform zeigt – als führendes Beispiel dafür, wie Spielaufzeichnungen in Erzählwerke verwandelt werden. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana: l'adattamento di Titmouse della campagna del programma in streaming di GDR da tavolo (gioco di ruolo da tavolo) Critical Role. Gli studi sull'anime discutono la via attraverso cui una storia nata dalla cultura dello streaming è diventata una serie animata completa — con il suo successo di crowdfunding a mostrare una nuova forma di produzione — come un esempio di primo piano di registrazioni di gioco convertite in opere narrative. È una produzione americana."
   },
-  "popularity": 29.753,
-  "rating": 8.197,
+  "popularity": 28.874,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -165586,7 +165586,7 @@ window.ANIME_WORKS = [
    "de": "Liden Films' noitaminA-Adaption von Kotoyamas Manga unter Tomoyuki Itamura: ein schlafloser Mittelschüler und ein Vampir, die die ganze Nacht aufbleiben. Die Animeforschung sieht ihren Kern darin, ‚die Nacht‘ selbst als Ort der Zugehörigkeit darzustellen, und positioniert sie als glückliche Übereinstimmung von Form und Thema – ein Late-Night-Anime (spät nachts ausgestrahlter Anime) über die Nacht, deren Stadtlichter und Stille sorgfältig gezeichnet sind.",
    "it": "L'adattamento noitaminA di Liden Films del manga di Kotoyama, diretto da Tomoyuki Itamura: uno studente insonne e una vampira che restano svegli tutta la notte. Gli studi sull'anime ne individuano il nucleo nel rappresentare «la notte» stessa come un luogo a cui appartenere, e la collocano come una felice coincidenza di forma e tema — un anime notturno (anime trasmesso a tarda notte) sulla notte, con le sue luci cittadine e la sua quiete disegnate con cura."
   },
-  "popularity": 27.923,
+  "popularity": 25.412,
   "rating": 7.6,
   "providers": {
    "AD": {
@@ -166118,8 +166118,8 @@ window.ANIME_WORKS = [
    "de": "ENGIs Adaption von Yomu Mishimas Romanen unter Kazuhiro Yoneda: ein als Mob-Figur (Nebenfigur) in einem Otome-Spiel wiedergeborener Mann steigt in dessen Welt auf. Die Animeforschung zeigt, wie der mit Spielwissen bewaffnete Held zu einer gefestigten Grammatik des gereiften Isekai wurde, und hält ihre Umkehrung fest – eine auf Frauen ausgerichtete Spielwelt, dargestellt durch einen männlichen Protagonisten.",
    "it": "L'adattamento di ENGI dei romanzi di Yomu Mishima, diretto da Kazuhiro Yoneda: un uomo rinato come personaggio di sfondo (mob) in un gioco otome scala il suo mondo. Gli studi sull'anime mostrano come l'eroe armato di conoscenze di gioco sia diventato una grammatica consolidata dell'isekai maturo, e ne registrano l'inversione — un mondo di gioco orientato al pubblico femminile rappresentato attraverso un protagonista maschile."
   },
-  "popularity": 11.408,
-  "rating": 7.396,
+  "popularity": 11.513,
+  "rating": 7.384,
   "providers": {
    "AE": {
     "flatrate": [
@@ -166724,7 +166724,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische animierte Anthologie, abgespalten von der Realserie The Boys, die Kurzfilme in vielfältigen Stilen sammelt. Die Animeforschung diskutiert ihre Anordnung – eine Realfilmwelt durch animierte Kurzfilme zu erweitern – als Experiment, das gerade den Stilunterschied zwischen den Episoden verkauft, und als Versuch, die dunkle Seite des Superheldengenres mit der Freiheit der Animation zu zeichnen. Es ist eine amerikanische Produktion.",
    "it": "Un'antologia animata americana spin-off della serie dal vero The Boys, che raccoglie corti in stili vari. Gli studi sull'anime ne discutono la disposizione — espandere un mondo dal vero attraverso corti animati — come un esperimento che vende la stessa differenza di stili tra gli episodi, e come un tentativo di disegnare il lato oscuro del genere supereroistico con la libertà dell'animazione. È una produzione americana."
   },
-  "popularity": 9.428,
+  "popularity": 9.643,
   "rating": 7.127,
   "providers": {
    "AD": {
@@ -167463,8 +167463,8 @@ window.ANIME_WORKS = [
    "de": "Eine Netflix-Serie zu Bandai Namcos Kampfspiel Tekken, hergestellt von Studio Hibari und Larx Entertainment: Jin Kazamas Rachegeschichte. Die Animeforschung hält sie als Werk fest, in dem das zentrale Problem der Spieladaption – Kämpfe und Geschichte in einem Seriendrama auszubalancieren – an die Oberfläche tritt, und als Form internationaler Koproduktion für spielbasierten Anime.",
    "it": "Una serie Netflix dal gioco di combattimento Tekken di Bandai Namco, realizzata da Studio Hibari e Larx Entertainment: la storia di vendetta di Jin Kazama. Gli studi sull'anime la registrano come un'opera in cui affiora il problema centrale dell'adattamento videoludico — bilanciare incontri e storia in un dramma seriale — e come una forma di coproduzione internazionale per l'anime basato su giochi."
   },
-  "popularity": 7.737,
-  "rating": 7.4,
+  "popularity": 8.46,
+  "rating": 7.349,
   "providers": {
    "AD": {
     "flatrate": [
@@ -168186,7 +168186,7 @@ window.ANIME_WORKS = [
    "de": "Studio Flads Adaption von Mana Miyabaras Manga unter Makoto Hoshino: eine Schulkomödie über vier Mädchen, die je eine Identität verbergen. Die Animeforschung hebt ihre Idee hervor, den Schulkomödien-Mechanismus des ‚geteilten Geheimnisses‘ mit übergroßen Settings – einer Außerirdischen, einer Esper – zu betreiben, und hält ihre Technik fest, die kurzen Gags des Vier-Panel-Mangas zu TV-Länge zu verweben.",
    "it": "L'adattamento di Studio Flad del manga di Mana Miyabara, diretto da Makoto Hoshino: una commedia scolastica di quattro ragazze che nascondono ciascuna un'identità. Gli studi sull'anime ne sottolineano l'idea di far funzionare il meccanismo comico scolastico del «segreto condiviso» con ambientazioni smisurate — un'aliena, un'esper — e ne registrano la tecnica di intrecciare le gag brevi del manga a quattro vignette in durata televisiva."
   },
-  "popularity": 10.218,
+  "popularity": 8.728,
   "rating": 6.4,
   "providers": {
    "AE": {
@@ -168723,7 +168723,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animations-Kurzfilmserie über die jungen Jahre von Ahsoka Tano und Count Dooku, hergestellt von Lucasfilm Animation. Die Animeforschung hebt hervor, wie eine riesige Franchise durch verknüpfte Kurzfilme, die das Innenleben der Figuren ausgraben, eine Zeitdichte erreicht, die langen Serien nicht zur Verfügung steht – eine Form, deren Nähe zur japanischen Kurzanimationskultur ebenfalls hervorgehoben wurde. Es ist eine amerikanische Produktion.",
    "it": "Una serie americana di corti animati che raffigura gli anni giovanili di Ahsoka Tano e del Conte Dooku, realizzata da Lucasfilm Animation. Gli studi sull'anime sottolineano come una gigantesca franchise, usando corti collegati per scavare l'interiorità dei personaggi, raggiunga una densità temporale non disponibile per le lunghe serie — una forma la cui vicinanza alla cultura giapponese del corto animato è stata anch'essa evidenziata. È una produzione americana."
   },
-  "popularity": 8.159,
+  "popularity": 6.561,
   "rating": 7.937,
   "providers": {
    "AD": {
@@ -169149,7 +169149,7 @@ window.ANIME_WORKS = [
    "de": "Eine Isekai-Fantasy, in der EMT Squared die Romane von Suzu Miyama adaptierte: Ein aus der Heldengruppe verbannter Bestienzähmer trifft auf ein Mädchen der ultimativen Spezies. Aus Sicht der Anime-Forschung zeigt sie die Standardkomposition jener Phase, in der die „Verbannungsgeschichte“ zu einem etablierten Isekai-Typ wurde, und dokumentiert, wie sich die Struktur – die Verbannung, die sich in den Gewinn eines neuen Zugehörigkeitsortes umkehrt – als Rezeptionsmuster festigte.",
    "it": "Una fantasia isekai in cui EMT Squared ha adattato i romanzi di Suzu Miyama: un domatore di bestie espulso dal gruppo dell'eroe incontra una ragazza della specie suprema. Dal punto di vista degli studi sugli anime, presenta la composizione standard del periodo in cui la «storia di esilio» divenne un tipo consolidato dell'isekai, e registra come la struttura — l'espulsione che si rovescia nell'ottenere un nuovo luogo di appartenenza — si sia affermata come schema di ricezione."
   },
-  "popularity": 9.555,
+  "popularity": 9.594,
   "rating": 7.7,
   "providers": {
    "AD": {
@@ -169908,8 +169908,8 @@ window.ANIME_WORKS = [
    "de": "Ein Netflix-Anime nach dem Manga von Kumiko Saiki, produziert vom japanischen Studio domerica: eine romantische Komödie, in der ein Mädchen, das die Liebe ablehnt, durch Magie in eine Dating-Spiel-Situation geworfen wird. Aus Sicht der Anime-Forschung zeigt er den Weg, auf dem Shōjo-Manga-Vorlagen zu streaminggeborenen Anime werden, und seine selbstreferenzielle Prämisse – die Grammatik der Romantik selbst zum Witz zu machen – gilt als Beleg für die Reife des Genres.",
    "it": "Un anime Netflix tratto dal manga di Kumiko Saiki, prodotto dallo studio giapponese domerica: una commedia romantica in cui una ragazza che rifiuta l'amore viene gettata dalla magia in una situazione da gioco di appuntamenti. Dal punto di vista degli studi sugli anime, mostra il percorso per cui i manga shōjo diventano anime nati dallo streaming, e la sua premessa autoreferenziale — rendere la grammatica stessa del romanticismo oggetto di risata — è considerata una prova della maturità del genere."
   },
-  "popularity": 7.419,
-  "rating": 8.305,
+  "popularity": 8.464,
+  "rating": 8.3,
   "providers": {
    "AD": {
     "flatrate": [
@@ -170637,8 +170637,8 @@ window.ANIME_WORKS = [
    "de": "Der erste Kinofilm zu That Time I Got Reincarnated as a Slime, von 8bit unter der Regie von Yasuhito Kikuchi: eine Originalgeschichte, die unter Aufsicht des Autors entstand. Aus Sicht der Anime-Forschung zeigt er, wie sich das Arrangement – der Film einer TV-Serie schafft unter der Aufsicht des Autors neues Material – als Methode zur Erweiterung einer Serienwelt etablierte, und dokumentiert die moderne Veröffentlichungsform, in der ein Film als Fanfest fungiert.",
    "it": "Il primo film cinematografico di That Time I Got Reincarnated as a Slime, prodotto da 8bit e diretto da Yasuhito Kikuchi: una storia originale creata sotto la supervisione dell'autore. Dal punto de vista degli studi sugli anime, mostra come la formula — il film di una serie TV che genera materiale nuovo con la supervisione dell'autore — si sia affermata come metodo per espandere il mondo di una serie, e registra la moderna forma di uscita in cui un film funziona come una festa per i fan."
   },
-  "popularity": 4.285,
-  "rating": 7.423,
+  "popularity": 4.452,
+  "rating": 7.424,
   "providers": {
    "AE": {
     "flatrate": [
@@ -171134,8 +171134,8 @@ window.ANIME_WORKS = [
    "de": "Der dritte Langfilm von Studio Colorido unter der Regie von Hiroyasu Ishida: ein Sommer, in dem Kinder an Bord ihres zum Abriss bestimmten Wohnkomplexes über das Meer treiben. Aus Sicht der Anime-Forschung liegt sein Kern im Danchi – der Wohnsiedlung der Shōwa-Ära – als Bühne von Nostalgie und Abschied, und man schätzt, wie Coloridos transparente digitale Animation durch Wasser und Licht das Ende der Kindheitszeit darstellt. Er erschien auch weltweit auf Netflix.",
    "it": "Il terzo lungometraggio di Studio Colorido, diretto da Hiroyasu Ishida: un'estate in cui dei bambini vanno alla deriva sul mare a bordo del loro complesso residenziale destinato alla demolizione. Dal punto di vista degli studi sugli anime, il suo nucleo sta nel danchi — il complesso abitativo dell'era Shōwa — come palcoscenico di nostalgia e addio, e si apprezza come la trasparente animazione digitale di Colorido, attraverso l'acqua e la luce, raffiguri la fine del tempo dell'infanzia. È stato distribuito anche in tutto il mondo su Netflix."
   },
-  "popularity": 2.742,
-  "rating": 7.377,
+  "popularity": 2.853,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -171864,8 +171864,8 @@ window.ANIME_WORKS = [
    "de": "Ein Original-Kinofilm von WIT STUDIO unter der Regie von Tetsuro Araki: Jugendliche, die in einem Tokio mit gebrochener Schwerkraft im Parkour wetteifern, und ein meerjungfrauenartiges Mädchen. Aus Sicht der Anime-Forschung liegt sein Kern darin, die körperliche Bewegung selbst vor einem realen Tokio zum Protagonisten der Animation zu machen; sein großes Drehbuch- und Musikteam – darunter Gen Urobuchi – steht für eine festliche Kinoproduktionsstruktur. Auch die Debatte um seine Veröffentlichungsform ist Teil seiner Geschichte.",
    "it": "Un lungometraggio originale di WIT STUDIO diretto da Tetsuro Araki: giovani che gareggiano nel parkour in una Tokyo dalla gravità spezzata, e una ragazza simile a una sirena. Dal punto di vista degli studi sugli anime, il suo nucleo sta nel porre il movimento corporeo stesso, sullo sfondo di una Tokyo reale, come protagonista dell'animazione, e il suo ampio team di sceneggiatura e musica — con Gen Urobuchi tra loro — mostra una struttura produttiva cinematografica festosa. Anche il dibattito sulla sua forma di distribuzione resta nella sua storia."
   },
-  "popularity": 4.044,
-  "rating": 7.25,
+  "popularity": 3.755,
+  "rating": 7.249,
   "providers": {
    "AD": {
     "flatrate": [
@@ -172590,8 +172590,8 @@ window.ANIME_WORKS = [
    "de": "Die achtteilige Netflix-Adaption von Studio M2 zu Naoki Urasawas Manga, der selbst eine Neubearbeitung einer Astro-Boy-Geschichte von Osamu Tezuka ist, unter der Regie von Toshio Kawaguchi: die schwergewichtige Ermittlung eines Roboter-Detektivs. Aus Sicht der Anime-Forschung ist sie ein seltener Fall, in dem Anime eine Kette von Adaptionen zwischen Manga-Klassikern erbt, und der Ankunftspunkt einer stillen, schweren Science-Fiction, die nach Jahren der Versuche erst durch das Gefäß des Streamings möglich wurde.",
    "it": "L'adattamento Netflix in otto episodi di Studio M2 del manga di Naoki Urasawa, a sua volta una rielaborazione di una storia di Astro Boy di Osamu Tezuka, diretto da Toshio Kawaguchi: una grave indagine di un detective robot. Dal punto di vista degli studi sugli anime, è un raro caso in cui l'anime eredita una catena di adattamenti tra classici del manga, ed è il punto di arrivo di una fantascienza silenziosa e pesante resa possibile — dopo anni di tentativi — dal contenitore dello streaming."
   },
-  "popularity": 15.048,
-  "rating": 7.847,
+  "popularity": 13.088,
+  "rating": 7.831,
   "providers": {
    "AD": {
     "flatrate": [
@@ -173320,7 +173320,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die Marvels geniales Mädchen Lunella und ihren Dinosaurier-Partner in leuchtenden Farben und mit Hip-Hop-Sensibilität darstellt. Aus Sicht der Anime-Forschung zeigt sie, wie das Superheldengenre seinen Schwerpunkt hin zu alltäglichen Kindergeschichten verlagert, und ihre kulturelle Ausdrucksform in der New Yorker Lower East Side wird als neue Form einer Protagonistin vielfältiger Herkunft diskutiert. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana che ritrae Lunella, la bambina genio della Marvel, e il suo compagno dinosauro, con colori vivaci e sensibilità hip-hop. Dal punto di vista degli studi sugli anime, mostra il genere supereroistico spostare il proprio centro verso le storie quotidiane per bambini, e la sua espressione culturale ambientata nel Lower East Side di New York è discussa come una nuova forma di protagonista dalle origini diverse. È una produzione americana."
   },
-  "popularity": 22.712,
+  "popularity": 17.745,
   "rating": 7.402,
   "providers": {
    "AD": {
@@ -173744,7 +173744,7 @@ window.ANIME_WORKS = [
    "de": "Ein neuer Anime zu Shigeru Mizukis Akuma Kun, entwickelt von Encourage Films und Toei Animation für Netflix und mit Charakterdesigns von Shingo Umoregi für die Gegenwart wiederbelebt. Aus Sicht der Anime-Forschung wird er als Fall der Rekonstruktion eines Kinder-Manga-Klassikers der Shōwa-Ära für das Streaming-Zeitalter verzeichnet; die Verbindung von Mizukis Yōkai-Weltbild mit der Grammatik des modernen Mystery gilt als Methode zur Aktualisierung einer klassischen IP.",
    "it": "Un nuovo anime di Akuma Kun di Shigeru Mizuki, sviluppato da Encourage Films e Toei Animation per Netflix e riportato in vita per l'epoca attuale con i character design di Shingo Umoregi. Dal punto di vista degli studi sugli anime, è registrato come un caso di ricostruzione di un classico del manga per bambini dell'era Shōwa nell'era dello streaming, e l'unione della visione yōkai di Mizuki con la grammatica del mistero moderno è annotata come metodo per aggiornare una IP classica."
   },
-  "popularity": 6.01,
+  "popularity": 6.998,
   "rating": 7.051,
   "providers": {
    "AD": {
@@ -174474,7 +174474,7 @@ window.ANIME_WORKS = [
    "de": "Tezuka Productions' Adaption von Kengo Hanazawas Manga unter der Regie von Yuji Kumazawa: eine moderne Ninja-Geschichte, in der ein arbeitsloser Ninja in der heutigen Gesellschaft Missionen übernimmt. Aus Sicht der Anime-Forschung liegt ihr Kern darin, das Ninja-Thema mit modernen Problemen von Arbeit und Organisation zu verknüpfen; das Nebeneinander von trockenem Seinen-Humor und Gewalt wird als Methode geschätzt, die Kehrseite des heutigen Japan darzustellen. Auch der Vergleich mit der Verfilmung von Hanazawas früherem Werk wird diskutiert.",
    "it": "L'adattamento di Tezuka Productions del manga di Kengo Hanazawa, diretto da Yuji Kumazawa: una storia di ninja moderni in cui un ninja disoccupato accetta missioni nella società contemporanea. Dal punto di vista degli studi sugli anime, il suo nucleo sta nel collegare il tema del ninja ai problemi moderni del lavoro e delle organizzazioni, e la coesistenza dell'umorismo secco seinen e della violenza è apprezzata come un modo per ritrarre il rovescio del Giappone contemporaneo. Viene discusso anche il confronto con l'adattamento dell'opera precedente di Hanazawa."
   },
-  "popularity": 6.546,
+  "popularity": 5.503,
   "rating": 6.9,
   "providers": {
    "AE": {
@@ -175132,8 +175132,8 @@ window.ANIME_WORKS = [
    "de": "Actas' Adaption der Romane von Itsuki Akata unter der Regie von Keiichiro Kawaguchi: ein ehemaliger Held, der ein „gewöhnlicher Schüler“ werden will. Aus Sicht der Anime-Forschung zeigt ihre Epilogform – die Nachgeschichte des Helden im Rahmen des Schulgenres zu erzählen – die Ausweitung der Fantasy-Grammatik, und ihr Thema, die Rückkehr aus einer Geschichte der Stärke in den Alltag, dokumentiert die Diversifizierung der Stoffe in der Ära der Massenproduktion.",
    "it": "L'adattamento di Actas dei romanzi di Itsuki Akata, diretto da Keiichiro Kawaguchi: un ex eroe che mira a diventare uno «studente ordinario». Dal punto di vista degli studi sugli anime, la sua forma di epilogo — raccontare il dopo della storia dell'eroe all'interno del genere scolastico — mostra l'ampliamento della grammatica fantasy, e il suo tema, il ritorno da una storia di forza alla vita quotidiana, registra la diversificazione dei soggetti nell'era della produzione di massa."
   },
-  "popularity": 6.99,
-  "rating": 7.66,
+  "popularity": 7.537,
+  "rating": 7.7,
   "providers": {
    "AE": {
     "flatrate": [
@@ -175809,8 +175809,8 @@ window.ANIME_WORKS = [
    "de": "P.A.WORKS' Adaption von Misaki Takamatsus Manga unter der Regie von Kotomi Deai: das Schulleben eines Mädchens, das frisch vom Land in die Stadt gezogen ist, in weicher Animation und Inszenierung gezeichnet und im In- und Ausland hoch gelobt. Aus Sicht der Anime-Forschung gilt sie als Wendepunkt – eine Geschichte von Freundschaft und Wachstum, die nicht in Romantik mündet und als neuer Standard des Schuldramas aufgenommen wurde – und als Frucht von P.A.WORKS' angesammelter Alltagsdarstellung.",
    "it": "L'adattamento di P.A.WORKS del manga di Misaki Takamatsu, diretto da Kotomi Deai: la vita scolastica di una ragazza appena arrivata dalla campagna, disegnata con un'animazione e una regia morbide, molto apprezzate in patria e all'estero. Dal punto di vista degli studi sugli anime, è considerata una svolta — una storia di amicizia e crescita che non viene raccolta nel romanticismo, accolta come nuovo standard del dramma scolastico — e il frutto dell'accumulo di P.A.WORKS nella rappresentazione del quotidiano."
   },
-  "popularity": 13.673,
-  "rating": 7.879,
+  "popularity": 13.59,
+  "rating": 7.9,
   "providers": {
    "AE": {
     "flatrate": [
@@ -176462,8 +176462,8 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs Adaption der Light Novels von Bokuto Uno, bei der der Autor selbst die Serienkomposition übernahm: eine Rachegeschichte unter der Oberfläche einer Magieakademie. Aus Sicht der Anime-Forschung ist sie ein Fall, in dem die tiefe Einbindung des Autors in die Struktur der Adaption die Dichte des Settings und die narrative Konsistenz bewahrte; ihre Haltung, die dunkle Seite der Magieschule darzustellen, lässt sich als Merkmal festhalten.",
    "it": "L'adattamento di J.C.STAFF delle light novel di Bokuto Uno, con l'autore stesso alla composizione della serie: una storia di vendetta sotto la superficie di un'accademia di magia. Dal punto di vista degli studi sugli anime, è presentato come un caso in cui il profondo coinvolgimento dell'autore nella struttura dell'adattamento ha preservato la densità dell'ambientazione e la coerenza narrativa, e si può registrare la sua scelta di raffigurare il lato oscuro della scuola di magia."
   },
-  "popularity": 7.804,
-  "rating": 6.76,
+  "popularity": 7.647,
+  "rating": 6.8,
   "providers": {
    "AE": {
     "flatrate": [
@@ -177096,7 +177096,7 @@ window.ANIME_WORKS = [
    "de": "Science SARUs Netflix-Adaption des kanadischen Comics unter Beteiligung des Autors Bryan Lee O'Malley selbst: eine Geschichte, die vom Realfilm abweicht. Aus Sicht der Anime-Forschung gilt sie als führender Fall grenzüberschreitender Produktion – ein japanisches Studio animiert einen nordamerikanischen Comic – und als gelungene Adaption, deren Umstrukturierung, die den Nebenfiguren ins Licht rückte, eine neue Lesart der Vorlage erzeugte. Die Vorlage ist kanadisch, die Produktion japanisch.",
    "it": "L'adattamento Netflix di Science SARU del fumetto canadese, con la partecipazione dello stesso autore Bryan Lee O'Malley: una storia che diverge dal film in live-action. Dal punto di vista degli studi sugli anime, è considerato un caso di primo piano di produzione transfrontaliera — uno studio giapponese che anima un fumetto nordamericano — e un adattamento riuscito la cui ristrutturazione, mettendo in luce il cast di supporto, ha generato una nuova lettura dell'opera originale. La fonte è canadese; la produzione è giapponese."
   },
-  "popularity": 10.491,
+  "popularity": 10.338,
   "rating": 7.913,
   "providers": {
    "AD": {
@@ -177825,7 +177825,7 @@ window.ANIME_WORKS = [
    "de": "C2Cs Adaption von Kazutomo Ichitomos Manga unter der Regie von Toshiyuki Kubooka: ein Handwerker, dessen Fertigkeiten in einer anderen Welt geschätzt werden. Aus Sicht der Anime-Forschung steht sie für die Erweiterung des Isekai-Helden – vom „Kämpfer“ zum „Reparierer und Unterstützer“ –, und ihr Respekt vor alltäglichen Fertigkeiten schafft eine Geschichte der Nützlichkeit, die sich von Cheat-Kräften unterscheidet.",
    "it": "L'adattamento di C2C del manga di Kazutomo Ichitomo, diretto da Toshiyuki Kubooka: un tuttofare le cui abilità sono apprezzate in un altro mondo. Dal punto di vista degli studi sugli anime, è presentato come parte dell'ampliamento dell'eroe isekai — da «colui che combatte» a «colui che ripara e sostiene» — e si nota come il suo rispetto per le abilità quotidiane costruisca una storia dell'utilità distinta dai poteri cheat (poteri barati)."
   },
-  "popularity": 8.608,
+  "popularity": 8.231,
   "rating": 7.2,
   "providers": {
    "AD": {
@@ -178542,8 +178542,8 @@ window.ANIME_WORKS = [
    "de": "Studio Blanc.s Adaption der Romane von Kosuzu Kiichi unter der Regie von Ryosuke Shibuya: der stärkste Onmyōji, in einer anderen Welt wiedergeboren. Aus Sicht der Anime-Forschung wird seine Konstruktion – das Onmyōdō, Japans traditionelles Kunstsystem, neben die Magie einer anderen Welt zu stellen – als Eigenheit japanisch geprägter Fantasy diskutiert, und das Werk lässt sich als Beleg für die Untergliederung des Reinkarnationsgenres verzeichnen.",
    "it": "L'adattamento di Studio Blanc. dei romanzi di Kosuzu Kiichi, diretto da Ryosuke Shibuya: l'onmyōji più forte rinato in un altro mondo. Dal punto di vista degli studi sugli anime, la sua costruzione — porre l'onmyōdō, il sistema tradizionale giapponese di arti, accanto alla magia di un altro mondo — è discussa come una peculiarità della fantasy nata in Giappone, e l'opera può essere registrata come testimonianza della suddivisione del genere della reincarnazione."
   },
-  "popularity": 11.113,
-  "rating": 6.93,
+  "popularity": 11.58,
+  "rating": 6.9,
   "providers": {
    "AE": {
     "flatrate": [
@@ -179159,8 +179159,8 @@ window.ANIME_WORKS = [
    "de": "Studio Comets Adaption der Romane von Hayaken: ein Heldenkönig, als Mädchen wiedergeboren, auf dem Weg, die Kampfkünste zu meistern. Aus Sicht der Anime-Forschung wird ihre Kombination aus Reinkarnation und Geschlechtswechsel als Vorrichtung präsentiert, die den Durst des Helden nach Stärke läutert, und sie wird in die Landschaft der Massenproduktionsära eingeordnet, in der sich die Isekai-Grammatik in vielfältigen Kombinationen entfaltet.",
    "it": "L'adattamento di Studio Comet dei romanzi di Hayaken: un re eroe rinato come ragazza, che percorre la via del perfezionamento delle arti marziali. Dal punto di vista degli studi sugli anime, la sua combinazione di reincarnazione e cambio di genere è presentata come un dispositivo che purifica la sete di forza dell'eroe, e l'opera è registrata nel panorama dell'era della produzione di massa, in cui la grammatica isekai si dispiega in combinazioni diverse."
   },
-  "popularity": 12.012,
-  "rating": 6.717,
+  "popularity": 11.624,
+  "rating": 6.7,
   "providers": {
    "AD": {
     "flatrate": [
@@ -179817,8 +179817,8 @@ window.ANIME_WORKS = [
    "de": "Zero-Gs Adaption der Romane von Kinosuke Naito unter der Regie von Ryoichi Kuraya: eine sanfte Geschichte vom Roden eines Waldes zum Aufbau einer Farm. Aus Sicht der Anime-Forschung gilt sie als Vertreterin der Slow-Life-Linie, in der das Isekai-Thema vom Kampf zur Arbeit des Landerschließens übergeht, und ihre Darstellung landwirtschaftlicher Abläufe wird als Methode geschätzt, die Freude am Schaffen ins Zentrum der Geschichte zu stellen.",
    "it": "L'adattamento di Zero-G dei romanzi di Kinosuke Naito, diretto da Ryoichi Kuraya: una storia serena di disboscamento per costruire una fattoria. Dal punto di vista degli studi sugli anime, è presentato come un rappresentante della linea slow-life in cui il tema dell'isekai passa dalla battaglia al lavoro di apertura della terra, e la sua rappresentazione delle procedure agricole è apprezzata come un metodo per porre la gioia del creare al centro della storia."
   },
-  "popularity": 15.141,
-  "rating": 7.7,
+  "popularity": 15.402,
+  "rating": 7.71,
   "providers": {
    "AT": {
     "flatrate": [
@@ -180025,7 +180025,7 @@ window.ANIME_WORKS = [
    "de": "Kinema Citrus' Adaption der Romane von Akumi Agitogi unter der Regie von Takehiro Kubota: eine Romanze im Taishō-Stil zwischen einem misshandelten Mädchen und einem Soldaten, die im In- und Ausland große Unterstützung fand. Aus Sicht der Anime-Forschung wird ihre Erneuerung des Cinderella-Musters durch ein japanisches Zeitsetting und sorgfältige Gefühlsdarstellung geschätzt, und sie zeigt, wie Streaming das Werk zu ausländischen Zuschauern trug – als neue Art, wie sich Liebesdramen verbreiten.",
    "it": "L'adattamento di Kinema Citrus dei romanzi di Akumi Agitogi, diretto da Takehiro Kubota: una storia d'amore dal sapore Taishō tra una ragazza maltrattata e un soldato, che ha ottenuto un ampio sostegno in patria e all'estero. Dal punto di vista degli studi sugli anime, si apprezza il suo rinnovamento dello schema di Cenerentola attraverso un'ambientazione d'epoca giapponese e una curata rappresentazione emotiva, e si mostra come lo streaming lo abbia portato agli spettatori stranieri come un nuovo modo di diffusione del dramma romantico."
   },
-  "popularity": 25.424,
+  "popularity": 25.337,
   "rating": 8.3,
   "providers": {
    "AD": {
@@ -180763,7 +180763,7 @@ window.ANIME_WORKS = [
    "de": "Studio Binds Adaption von Nekotofus Manga unter der Regie von Shingo Fujii: eine Gender-Swap-Komödie über einen zurückgezogen lebenden jungen Mann, der zum Mädchen wird. Aus Sicht der Anime-Forschung fällt ihr Arrangement als Experimentierfeld eines aufstrebenden Studios auf, in dem die Inszenierung jeder Episode für sich heraussticht, und ihre Haltung – Geschlecht und Körper im Tempo der Komödie zu behandeln – wird als Berührungspunkt mit zeitgenössischer Sensibilität diskutiert.",
    "it": "L'adattamento di Studio Bind del manga di Nekotofu, diretto da Shingo Fujii: una commedia di scambio di genere su un giovane recluso che diventa una ragazza. Dal punto di vista degli studi sugli anime, si nota la sua impostazione come banco di prova per uno studio emergente, in cui la regia di ogni episodio spicca individualmente, e la sua scelta — trattare il genere e il corpo alla velocità della commedia — è discussa come punto di contatto con la sensibilità contemporanea."
   },
-  "popularity": 15.18,
+  "popularity": 13.635,
   "rating": 7.4,
   "providers": {
    "AE": {
@@ -181159,8 +181159,8 @@ window.ANIME_WORKS = [
    "de": "CLOUDHEARTS' Adaption der Romane von Nana Mikoshiba und Kikka Fujiwara unter der Regie von Masahiro Takata: der stärkste Zauberer, der inkognito eine Akademie besucht. Aus Sicht der Anime-Forschung zeigt sie ein Standardarrangement, das die Light-Novel-Formel des „verborgenen Stärksten“ mit der Grammatik des Schulgenres verbindet, und dokumentiert die Stilisierung der Stoffe in der Ära der Massenproduktion.",
    "it": "L'adattamento di CLOUDHEARTS dei romanzi di Nana Mikoshiba e Kikka Fujiwara, diretto da Masahiro Takata: il mago più forte che frequenta un'accademia sotto mentite spoglie. Dal punto di vista degli studi sugli anime, è presentato come un assetto standard che unisce la formula della light novel del «più forte nascosto» alla grammatica del genere scolastico, registrando la stilizzazione dei soggetti nell'era della produzione di massa."
   },
-  "popularity": 11.922,
-  "rating": 7.0,
+  "popularity": 11.402,
+  "rating": 6.979,
   "providers": {
    "AD": {
     "flatrate": [
@@ -181791,7 +181791,7 @@ window.ANIME_WORKS = [
    "de": "Studio Deens Netflix-Anthologie zu Junji Itos Horror-Manga unter der Regie von Shinobu Tagashira, mit Meisterwerken wie Tomie. Aus Sicht der Anime-Forschung steht im Zentrum das Übersetzungsproblem – Itos dichte Linie und den Schrecken des Umblätterns in Zeit und Klang der Animation zu übertragen –, und die Schwierigkeit wie die Möglichkeit der Horror-Manga-Adaption wurden durch ihre Resonanz im In- und Ausland erneut diskutiert.",
    "it": "L'antologia Netflix di Studio Deen del manga horror di Junji Ito, diretta da Shinobu Tagashira, che seleziona capolavori tra cui Tomie. Dal punto di vista degli studi sugli anime, il suo centro è il problema della traduzione — trasferire la linea densa di Ito e il terrore del voltapagina nel tempo e nel suono dell'animazione — e la difficoltà e la possibilità di adattare i manga horror sono state ridiscusse attraverso la sua accoglienza in patria e all'estero."
   },
-  "popularity": 9.208,
+  "popularity": 10.47,
   "rating": 7.0,
   "providers": {
    "AD": {
@@ -182520,7 +182520,7 @@ window.ANIME_WORKS = [
    "de": "Zero-Gs und Libers Adaption von Miyuki Tonogayas Manga: eine Büro-Liebeskomödie, in der sich die Gefühle eines Schneefrauen-Nachkommen als Wetter manifestieren. Aus Sicht der Anime-Forschung fällt ihre sanfte Form der „modernen Fantasy“ auf, die eine Yōkai-Abstammungsprämisse im heutigen Büroalltag auflöst, und ihre Vorrichtung – die Visualisierung von Emotion – lässt sich als funktionierendes Stück romantischer Grammatik verzeichnen.",
    "it": "L'adattamento di Zero-G e Liber del manga di Miyuki Tonogaya: una commedia romantica d'ufficio in cui i sentimenti di un discendente della donna delle nevi si manifestano come meteo. Dal punto di vista degli studi sugli anime, si nota la sua forma gentile di «fantasy moderna», che dissolve una premessa da discendente di yōkai nella vita d'ufficio contemporanea, e il suo dispositivo — la visualizzazione dell'emozione — può essere registrato come un elemento funzionante della grammatica romantica."
   },
-  "popularity": 8.584,
+  "popularity": 8.572,
   "rating": 6.7,
   "providers": {
    "AD": {
@@ -183166,7 +183166,7 @@ window.ANIME_WORKS = [
    "de": "C2Cs Adaption des Mangas von Katarina und Ryosuke Fuji unter der Regie von Toshiyuki Kubooka: ein Liebhaber schlechter Spiele, der sich an ein göttliches Spiel wagt. Aus Sicht der Anime-Forschung liegt ihr Kern in der Grammatik, das Spielgefühl – Versuchen, Scheitern und die Freude am Bezwingen – in die Anime-Erzählung zu übertragen, und ihre Aufmerksamkeit für reale Spielkultur setzte einen neuen Standard für Werke mit Spielthematik. Auch ihre Popularität im Sendeplatz am Sonntagabend fand Beachtung.",
    "it": "L'adattamento di C2C del manga di Katarina e Ryosuke Fuji, diretto da Toshiyuki Kubooka: un amante dei giochi terribili che affronta un gioco di livello divino. Dal punto di vista degli studi sugli anime, il suo nucleo sta nella grammatica del trasferire la sensazione di gioco — tentativi, errori e la gioia della conquista — nella narrazione dell'anime, e la sua attenzione alla cultura videoludica reale ha stabilito un nuovo standard per le opere a tema ludico. Anche la sua popolarità in una fascia domenicale serale ha attirato l'attenzione."
   },
-  "popularity": 28.506,
+  "popularity": 25.618,
   "rating": 0.0,
   "providers": {
    "AD": {
@@ -184056,8 +184056,8 @@ window.ANIME_WORKS = [
    "de": "Encourage Films' Adaption der Light Novels (von Kazuki Karasawa und Ro Mizoguchi): das zweite Leben eines entlassenen Soldaten der Dämonenarmee in einem Menschendorf. Aus Sicht der Anime-Forschung zeigt ihre Prämisse – die moderne Arbeitserfahrung der Entlassung mit Fantasy zu verbinden – die Ausweitung des Isekai hin zu Themen wie Arbeit und Zugehörigkeit, und auch ihr Neustart-Alter in den Dreißigern lässt sich als kennzeichnendes Merkmal verzeichnen.",
    "it": "L'adattamento di Encourage Films delle light novel (di Kazuki Karasawa e Ro Mizoguchi): la seconda vita di un soldato dell'esercito demoniaco licenziato, in un villaggio umano. Dal punto di vista degli studi sugli anime, la sua premessa — collegare la moderna esperienza lavorativa del licenziamento alla fantasy — mostra l'ampliamento dell'isekai verso i temi del lavoro e dell'appartenenza, e anche la sua età di ripartenza, la trentina, può essere registrata come tratto distintivo."
   },
-  "popularity": 9.574,
-  "rating": 7.38,
+  "popularity": 7.952,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -184803,8 +184803,8 @@ window.ANIME_WORKS = [
    "de": "FelixFilms Adaption der Romane von FUNA: ein verwaistes Mädchen, das 80.000 Goldmünzen für seinen Ruhestand sparen will. Aus Sicht der Anime-Forschung ist ihr Kennzeichen, dass die Isekai-Motivation nicht im Abenteuer liegt, sondern im realistischen wirtschaftlichen Sinn der „Altersvorsorge“, und sie lässt sich als Werk verzeichnen, das zeigt, wie zeitgenössische wirtschaftliche Unsicherheit in die Fantasy-Grammatik einfließt.",
    "it": "L'adattamento di FelixFilm dei romanzi di FUNA: una ragazza orfana che progetta di risparmiare 80.000 monete d'oro per la sua pensione. Dal punto di vista degli studi sugli anime, il suo tratto distintivo è che la motivazione isekai non è l'avventura, ma il realistico senso economico del «prepararsi alla vecchiaia», e può essere registrata come un'opera che mostra come l'ansia economica contemporanea fluisca nella grammatica della fantasy."
   },
-  "popularity": 11.226,
-  "rating": 6.268,
+  "popularity": 11.79,
+  "rating": 6.3,
   "providers": {
    "AD": {
     "flatrate": [
@@ -185472,8 +185472,8 @@ window.ANIME_WORKS = [
    "de": "Studio Gokumis und AXsiZ' Adaption der Romane von Hirukuma unter der Regie von Noriaki Akitaya: die Abenteuer eines Helden, der als Verkaufsautomat wiedergeboren wurde. Aus Sicht der Anime-Forschung wird der Sprung ihrer Prämisse – Reinkarnation als unbelebter Gegenstand – als viel diskutierter Extrempunkt des Reinkarnations-Prämissenwettlaufs verzeichnet, und die Überwindung der Einschränkung eines unbeweglichen, sprachlosen Helden gilt als Einfallsreichtum der Adaption.",
    "it": "L'adattamento di Studio Gokumi e AXsiZ dei romanzi di Hirukuma, diretto da Noriaki Akitaya: le avventure di un eroe rinato come distributore automatico. Dal punto di vista degli studi sugli anime, il salto della sua premessa — la reincarnazione in un oggetto inanimato — è registrato come un punto estremo molto discusso della corsa alle premesse della reincarnazione, e il superamento del vincolo di un eroe immobile e muto è annotato come ingegnosità dell'adattamento."
   },
-  "popularity": 11.729,
-  "rating": 6.84,
+  "popularity": 10.153,
+  "rating": 6.8,
   "providers": {
    "AE": {
     "flatrate": [
@@ -186111,8 +186111,8 @@ window.ANIME_WORKS = [
    "de": "Millepensees Adaption der Romane von Miku: ein Junge, der sowohl in einer anderen Welt als auch in der Realität unübertroffen ist. Aus Sicht der Anime-Forschung zeigt sie, wie sich ihre „Hin-und-zurück“-Struktur – Wachstum in der anderen Welt, das sich in der Realität widerspiegelt – als neue Variante der Reinkarnationsgeschichte festigte, und ihre Anordnung, reales Schulleben und Anderswelt-Abenteuer parallel laufen zu lassen, lässt sich festhalten.",
    "it": "L'adattamento di Millepensee dei romanzi di Miku: un ragazzo senza rivali sia in un altro mondo sia nella realtà. Dal punto di vista degli studi sugli anime, mostra come la sua struttura di «andata e ritorno» — la crescita nell'altro mondo che si riflette nella realtà — si sia affermata come una nuova variante della storia di reincarnazione, e si può registrare la sua impostazione che fa correre in parallelo la vita scolastica reale e l'avventura nell'altro mondo."
   },
-  "popularity": 13.224,
-  "rating": 8.112,
+  "popularity": 12.455,
+  "rating": 8.1,
   "providers": {
    "AD": {
     "flatrate": [
@@ -186818,10 +186818,15 @@ window.ANIME_WORKS = [
    "de": "Production I.Gs Adaption von Masakazu Ishiguros Manga unter der Regie von Hirotaka Mori: ein postapokalyptisches Science-Fiction-Mystery, das zwei Zeitlinien parallel führt – Jugendliche, die durch ein zerstörtes Japan reisen, und Kinder, die in einer Einrichtung aufwachsen. Aus Sicht der Anime-Forschung wird die Vollendung seiner versetzten Zeitlinienkonstruktion gerühmt, und zusammen mit seinen fast dokumentarischen Ruinen gilt es als einer der Höhepunkte des jüngeren Science-Fiction-Anime. Auch seine Veröffentlichung auf Disney+ fand Beachtung.",
    "it": "L'adattamento di Production I.G del manga di Masakazu Ishiguro, diretto da Hirotaka Mori: un mistero fantascientifico post-apocalittico che fa correre in parallelo due linee temporali — giovani che viaggiano in un Giappone in rovina e bambini cresciuti in una struttura. Dal punto di vista degli studi sugli anime, si loda la completezza della sua costruzione a linee temporali sfasate e, con le sue rovine quasi documentaristiche, è considerata uno dei vertici dell'anime fantascientifico recente. Anche la sua uscita su Disney+ ha attirato l'attenzione."
   },
-  "popularity": 17.882,
+  "popularity": 17.113,
   "rating": 8.0,
   "providers": {
    "AD": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "AL": {
     "flatrate": [
      "Disney Plus"
     ]
@@ -187238,7 +187243,7 @@ window.ANIME_WORKS = [
    "de": "david productions Adaption von Yoshifumi Tozukas Manga unter der Regie von Yūki Yase: Kämpfe zwischen Negatoren, Fähigkeitsnutzern, die die Regeln der Welt negieren. Aus Sicht der Anime-Forschung liegt ihr Kern in der Herausforderung, die Shōnen-Grammatik logisch konstruierter Kräfte durch Animation und Tempo zu reproduzieren, und sie gilt als etabliertes Action-Studio, das eine neue Welle von Weekly-Shōnen-Jump-Adaptionen trägt.",
    "it": "L'adattamento di david production del manga di Yoshifumi Tozuka, diretto da Yūki Yase: battaglie tra Negatori, utilizzatori di abilità che negano le regole del mondo. Dal punto di vista degli studi sugli anime, il suo nucleo sta nella sfida di riprodurre — attraverso l'animazione e la velocità — la grammatica shōnen dei poteri costruiti logicamente, ed è considerata uno studio d'azione affermato che si fa carico di una nuova ondata di adattamenti della Weekly Shōnen Jump."
   },
-  "popularity": 16.723,
+  "popularity": 15.624,
   "rating": 8.0,
   "providers": {
    "AD": {
@@ -187687,8 +187692,8 @@ window.ANIME_WORKS = [
    "de": "Staple Entertainments Adaption der Romane von Saikyo und Ginga Isshiki unter der Regie von Hideaki Ōba: eine Isekai-Komödie über ein Baby, das zu stark ist, um gemessen zu werden. Aus Sicht der Anime-Forschung zeigt sie, wie der Held, der „der Stärkste ist, sich aber verstecken will“, zu einer stilisierten Isekai-Formel wurde, und sie lässt sich als selbstreferenzielles Spiel der Massenära mit ihrer eigenen Grammatik verzeichnen.",
    "it": "L'adattamento di Staple Entertainment dei romanzi di Saikyo e Ginga Isshiki, diretto da Hideaki Ōba: una commedia isekai su un bambino troppo forte per essere misurato. Dal punto di vista degli studi sugli anime, mostra come l'eroe che è «il più forte ma vuole nascondersi» sia diventato una formula isekai stilizzata, ed è registrata come il gioco autoreferenziale dell'era di massa con la propria grammatica."
   },
-  "popularity": 6.361,
-  "rating": 7.348,
+  "popularity": 7.289,
+  "rating": 7.3,
   "providers": {
    "AE": {
     "flatrate": [
@@ -188390,7 +188395,7 @@ window.ANIME_WORKS = [
    "de": "Marvy Jacks Netflix-Adaption von Baku Yumemakuras Onmyōji-Romanen unter der Regie von So-bi Yamamoto: Heian-zeitliche Erzählungen um Abe no Seimei und Minamoto no Hiromasa in einem neuen visuellen Stil. Aus Sicht der Anime-Forschung ist sie ein Fall einer lange geliebten Romanreihe, die im Streaming-Zeitalter das Gefäß des Anime erhält, und im Vergleich mit ihren vielen Adaptionen, darunter Realfilme, wird die Interpretationsbreite diskutiert, die ein klassischer Stoff erlaubt.",
    "it": "L'adattamento Netflix di Marvy Jack dei romanzi Onmyōji di Baku Yumemakura, diretto da So-bi Yamamoto: racconti dell'era Heian su Abe no Seimei e Minamoto no Hiromasa in un nuovo stile visivo. Dal punto di vista degli studi sugli anime, è presentato come un caso di una serie di romanzi a lungo amata che ottiene il contenitore dell'anime nell'era dello streaming, e si discute — attraverso il confronto con i suoi molti adattamenti, inclusi i film in live-action — l'ampiezza di interpretazione che un soggetto classico consente."
   },
-  "popularity": 5.483,
+  "popularity": 5.394,
   "rating": 6.5,
   "providers": {
    "AD": {
@@ -189120,8 +189125,8 @@ window.ANIME_WORKS = [
    "de": "MAPPAs Adaption der Romane von Ren Eguchi unter der Regie von Kiyoshi Matsuda: ein Mann, der in einer anderen Welt moderne Lebensmittel über einen Online-Supermarkt bestellt und mit dem legendären Wolf Fenrir reist. Aus Sicht der Anime-Forschung wird ihre Erneuerung – innerhalb des Isekai-Rahmens – der Gourmet-Linie geschätzt, in der Kochanimation und der Akt des Fütterns zum Zentrum der Geschichte werden, und ihre Zusammenarbeit mit echten Lebensmittelherstellern fand Beachtung.",
    "it": "L'adattamento di MAPPA dei romanzi di Ren Eguchi, diretto da Kiyoshi Matsuda: un uomo che ordina cibo moderno tramite un supermercato online in un altro mondo, in viaggio con il leggendario lupo Fenrir. Dal punto di vista degli studi sugli anime, si apprezza il suo rinnovamento — all'interno della cornice isekai — della linea gourmet in cui l'animazione della cucina e l'atto di nutrire diventano il centro della storia, e si nota la sua collaborazione con veri produttori alimentari."
   },
-  "popularity": 21.078,
-  "rating": 8.252,
+  "popularity": 20.865,
+  "rating": 8.251,
   "providers": {
    "AD": {
     "flatrate": [
@@ -189912,8 +189917,8 @@ window.ANIME_WORKS = [
    "de": "GEEKTOYS' Adaption der Romane von Ryohgo Narita unter der Regie von Manabu Ono: ein Reverse-Reinkarnations-Noir, in dem ein Nekromant aus einer anderen Welt im modernen Shinjuku wiedergeboren wird. Aus Sicht der Anime-Forschung liegt ihr Kern darin, die Struktur des „umgekehrten Isekai“ mit Naritas Grammatik des Ensembledramas zu verbinden, und die Wiedergabe ihrer sich kreuzenden Blickpunkte wird als Adaptionstechnik geschätzt.",
    "it": "L'adattamento di GEEKTOYS dei romanzi di Ryohgo Narita, diretto da Manabu Ono: un noir di reincarnazione inversa in cui un negromante di un altro mondo rinasce nella Shinjuku moderna. Dal punto di vista degli studi sugli anime, il suo nucleo sta nell'unire la struttura dell'«isekai inverso» alla grammatica del dramma corale di Narita, e la riproduzione dei suoi punti di vista intrecciati è apprezzata come tecnica di adattamento."
   },
-  "popularity": 12.354,
-  "rating": 6.788,
+  "popularity": 11.669,
+  "rating": 6.804,
   "providers": {
    "AD": {
     "flatrate": [
@@ -190679,8 +190684,8 @@ window.ANIME_WORKS = [
    "de": "Eine 3DCG-Netflix-Serie von ENGI, die den Tokusatsu-Kaiju Gamera rekonstruiert, unter der Gesamtregie von Hiroyuki Seshita: die Geschichte von Jungen und Gamera im Tokio von 1989. Aus Sicht der Anime-Forschung wird sie als Fall eines nationalen Realfilm-Monsters diskutiert, das in die CG-Animation übergeht; die Aushandlung zwischen der Kostümtextur (Suit Acting) des Tokusatsu und dem physikalischen Ausdruck der CG bildet ihre Frage – eine Form, die Tradition des Kaiju-Films zu erben.",
    "it": "Una serie Netflix in 3DCG di ENGI che ricostruisce il kaiju tokusatsu Gamera, sotto la direzione generale di Hiroyuki Seshita: la storia di alcuni ragazzi e Gamera nella Tokyo del 1989. Dal punto di vista degli studi sugli anime, è discussa come un caso di un mostro nazionale in live-action che passa all'animazione CG, dove la negoziazione tra la texture del costume (suit acting) del tokusatsu e l'espressione fisica della CG ne costituisce la questione — una forma di eredità della tradizione del cinema kaiju."
   },
-  "popularity": 2.687,
-  "rating": 7.776,
+  "popularity": 2.562,
+  "rating": 7.8,
   "providers": {
    "AD": {
     "flatrate": [
@@ -191407,8 +191412,8 @@ window.ANIME_WORKS = [
    "de": "BUG FILMS' Adaption des Mangas von Haro Aso und Kotaro Takata: eine Zombie-Komödie, in der ein Angestellter einer ausbeuterischen Firma (Black Company) in einer Zombie-Welt eine Wunschliste beginnt. Aus Sicht der Anime-Forschung liegt ihr Kern darin, das Zombie-Genre als Arbeitskritik zu lesen, und sie wird – einschließlich ihrer Produktionsverzögerungen und Sendeunterbrechungen – als Werk verzeichnet, das die Realitäten der zeitgenössischen Produktion widerspiegelt. Auch die lebhafte Animation des neuen Studios fand Beachtung.",
    "it": "L'adattamento di BUG FILMS del manga di Haro Aso e Kotaro Takata: una commedia zombie in cui un impiegato di un'azienda sfruttatrice (black company) inizia una lista dei desideri in un mondo zombie. Dal punto di vista degli studi sugli anime, il suo nucleo sta nel leggere il genere zombie come critica del lavoro, ed è registrata — inclusi i suoi ritardi di produzione e le pause di trasmissione — come un'opera che riflette le realtà della produzione contemporanea. Anche l'animazione vivace del nuovo studio ha attirato l'attenzione."
   },
-  "popularity": 14.127,
-  "rating": 7.513,
+  "popularity": 12.855,
+  "rating": 7.502,
   "providers": {
    "AE": {
     "flatrate": [
@@ -192074,7 +192079,7 @@ window.ANIME_WORKS = [
    "de": "ARVO ANIMATIONs Adaption eines koreanischen Web-Romans und Webtoons unter der Regie von Keiichiro Kawaguchi: ein Magier, der vom Ende der Welt dreizehn Jahre zurückkehrt. Aus Sicht der Anime-Forschung steht sie für die Ausweitung der internationalen Arbeitsteilung – koreanische Webinhalte, animiert von einem japanischen Studio –, und ihre Übersetzung spielartiger Weltmechaniken (die Schattenwelt) in die Anime-Grammatik lässt sich festhalten.",
    "it": "L'adattamento di ARVO ANIMATION di una web novel e di un webtoon coreani, diretto da Keiichiro Kawaguchi: un mago che ritorna indietro di tredici anni dalla fine del mondo. Dal punto di vista degli studi sugli anime, è presentato come prova dell'ampliamento della divisione internazionale del lavoro — contenuti web coreani animati da uno studio giapponese — e si può registrare la sua traduzione delle meccaniche di mondo tipiche dei giochi (il Mondo delle Ombre) nella grammatica dell'anime."
   },
-  "popularity": 10.984,
+  "popularity": 13.216,
   "rating": 7.1,
   "providers": {
    "AE": {
@@ -192094,20 +192099,17 @@ window.ANIME_WORKS = [
    },
    "AR": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "AT": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "AU": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ],
     "buy": [
      "Apple TV Store"
@@ -192125,8 +192127,7 @@ window.ANIME_WORKS = [
    },
    "BE": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "BF": {
@@ -192156,8 +192157,7 @@ window.ANIME_WORKS = [
    },
    "BR": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "BS": {
@@ -192177,7 +192177,6 @@ window.ANIME_WORKS = [
    },
    "CA": {
     "flatrate": [
-     "Crunchyroll Amazon Channel",
      "Crunchyroll"
     ],
     "buy": [
@@ -192191,8 +192190,7 @@ window.ANIME_WORKS = [
    },
    "CH": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "CI": {
@@ -192202,14 +192200,12 @@ window.ANIME_WORKS = [
    },
    "CL": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "CO": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "CR": {
@@ -192229,20 +192225,17 @@ window.ANIME_WORKS = [
    },
    "CZ": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "DE": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "DK": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "DO": {
@@ -192272,14 +192265,12 @@ window.ANIME_WORKS = [
    },
    "ES": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "FI": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "FJ": {
@@ -192289,8 +192280,7 @@ window.ANIME_WORKS = [
    },
    "FR": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "GB": {
@@ -192329,8 +192319,7 @@ window.ANIME_WORKS = [
    },
    "GR": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "GT": {
@@ -192355,14 +192344,12 @@ window.ANIME_WORKS = [
    },
    "HR": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "HU": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "ID": {
@@ -192373,8 +192360,7 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "IL": {
@@ -192384,8 +192370,7 @@ window.ANIME_WORKS = [
    },
    "IN": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "IQ": {
@@ -192400,8 +192385,7 @@ window.ANIME_WORKS = [
    },
    "IT": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "JM": {
@@ -192499,8 +192483,7 @@ window.ANIME_WORKS = [
    },
    "MX": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "MY": {
@@ -192530,8 +192513,7 @@ window.ANIME_WORKS = [
    },
    "NL": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "NO": {
@@ -192542,8 +192524,7 @@ window.ANIME_WORKS = [
    },
    "NZ": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "OM": {
@@ -192579,8 +192560,7 @@ window.ANIME_WORKS = [
    },
    "PT": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "PY": {
@@ -192595,8 +192575,7 @@ window.ANIME_WORKS = [
    },
    "RO": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "RS": {
@@ -192611,7 +192590,6 @@ window.ANIME_WORKS = [
    },
    "SE": {
     "flatrate": [
-     "Crunchyroll Amazon Channel",
      "Crunchyroll"
     ]
    },
@@ -192628,8 +192606,7 @@ window.ANIME_WORKS = [
    },
    "SK": {
     "flatrate": [
-     "Crunchyroll",
-     "Crunchyroll Amazon Channel"
+     "Crunchyroll"
     ]
    },
    "SM": {
@@ -192777,7 +192754,7 @@ window.ANIME_WORKS = [
    "de": "NAZ' Netflix-Adaption von Uru Okabes Manga: eine VR-Spiel-Geschichte, in der eine zerbrochene Familie innerhalb eines Spiels unwissentlich wieder zur Familie wird. Aus Sicht der Anime-Forschung liegt ihr Kern darin, das Online-Spiel als „einen weiteren Ort für Familie“ darzustellen und so an zeitgenössische Fragen von Familie und Zugehörigkeit anzuknüpfen; als kurze streaminggeborene Serie genießt sie einen stillen Ruf.",
    "it": "L'adattamento Netflix di NAZ del manga di Uru Okabe: una storia di gioco VR in cui una famiglia distrutta torna a essere una famiglia all'interno di un gioco, senza saperlo. Dal punto di vista degli studi sugli anime, il suo nucleo sta nel raffigurare il gioco online come «un altro luogo per la famiglia», collegandosi alle questioni contemporanee di famiglia e appartenenza, e si nota la sua discreta reputazione come breve serie nata dallo streaming."
   },
-  "popularity": 5.068,
+  "popularity": 4.468,
   "rating": 6.767,
   "providers": {
    "AD": {
@@ -193507,7 +193484,7 @@ window.ANIME_WORKS = [
    "de": "Der Kinofilm zu Black Clover, von Pierrot unter der Regie von Ayatane Tanemura, weltweit gleichzeitig auf Netflix veröffentlicht: ein Kampf gegen ehemalige Magierkönige. Aus Sicht der Anime-Forschung ist er ein Beispiel für die sich wandelnde Veröffentlichungsform – der Film einer TV-Serie debütiert auf einer Streamingplattform –, und es lässt sich festhalten, wie das über die lange Serie angesammelte Animationshandwerk in Kinolänge aufblühte und als Serienfest fungierte.",
    "it": "Il film cinematografico di Black Clover, prodotto da Pierrot e diretto da Ayatane Tanemura, uscito simultaneamente in tutto il mondo su Netflix: una battaglia contro ex Re Maghi. Dal punto di vista degli studi sugli anime, è presentato come un esempio della forma di distribuzione in mutamento — il film di una serie TV che debutta su una piattaforma di streaming — e si registra come l'artigianato d'animazione accumulato dalla lunga serie sia fiorito alla durata cinematografica, funzionando come una festa della serie."
   },
-  "popularity": 7.586,
+  "popularity": 7.054,
   "rating": 8.093,
   "providers": {
    "AD": {
@@ -194237,8 +194214,8 @@ window.ANIME_WORKS = [
    "de": "Ein amerikanischer Animationsfilm: Batmans Sohn Damian verteidigt allein Weihnachten, gezeichnet in einem hellen Familienstil. Aus Sicht der Anime-Forschung zeigt sich sein Arrangement als Rückkehr zu familiären Ursprüngen innerhalb einer Batman-Animationsgeschichte, die lange zu Erwachsenen neigte, und seine Hommage an klassische Weihnachtsfilme wird diskutiert. Es ist eine amerikanische Produktion.",
    "it": "Un film d'animazione americano: Damian, il figlio di Batman, che difende il Natale da solo, disegnato in uno stile familiare e luminoso. Dal punto di vista degli studi sugli anime, il suo assetto è mostrato come un ritorno alle origini familiari all'interno di una storia dell'animazione di Batman a lungo inclinata verso gli adulti, e si discute il suo omaggio ai classici film natalizi. È una produzione americana."
   },
-  "popularity": 2.257,
-  "rating": 6.689,
+  "popularity": 2.316,
+  "rating": 6.662,
   "providers": {
    "AD": {
     "flatrate": [
@@ -195144,7 +195121,7 @@ window.ANIME_WORKS = [
    "de": "Teil 1 von Toei Animations und Studio Deens zweiteiliger Kino-Adaption des finalen Shadow-Galactica-Arcs von Sailor Moon, unter der Regie von Tomoya Takahashi. Aus Sicht der Anime-Forschung gilt er als Ankunftspunkt der mit Crystal begonnenen getreuen Rekonstruktion – die nun endlich das Ende der Vorlage erreicht – und die Ausdauer des langen Rekonstruktionsprojekts als eine Form von Fanvertrauen.",
    "it": "La prima parte dell'adattamento cinematografico in due parti di Toei Animation e Studio Deen dell'arco finale di Sailor Moon, Shadow Galactica, diretta da Tomoya Takahashi. Dal punto di vista degli studi sugli anime, è trattata come il punto di arrivo della fedele ricostruzione iniziata con Crystal — che raggiunge finalmente la fine dell'opera originale — e la tenuta del lungo progetto di ricostruzione come una forma di fiducia dei fan."
   },
-  "popularity": 1.869,
+  "popularity": 1.871,
   "rating": 7.336,
   "providers": {}
  },
@@ -195207,7 +195184,7 @@ window.ANIME_WORKS = [
    "de": "Teil 2 von Sailor Moon Cosmos: der Endkampf mit Galaxia und die Zukunft, die Usagi wählt, womit Naoko Takeuchis Geschichte auf der Leinwand vollendet wird. Aus Sicht der Anime-Forschung gilt der Film selbst als kulturelles Ereignis – das Ende des Mangas, das im Anime der 1990er Jahre nicht dargestellt wurde, wurde rund dreißig Jahre später verfilmt – und als Abschluss, der das Ausmaß dessen zeigt, was das lange Rekonstruktionsprojekt geleistet hat.",
    "it": "La seconda parte di Sailor Moon Cosmos: la battaglia finale con Galaxia e il futuro che Usagi sceglie, completando sullo schermo la storia di Naoko Takeuchi. Dal punto di vista degli studi sugli anime, il film stesso è trattato come un evento culturale — il finale del manga, non raffigurato nell'anime degli anni Novanta, filmato circa trent'anni dopo — e come la conclusione che dimostra la portata di ciò che il lungo progetto di ricostruzione ha realizzato."
   },
-  "popularity": 1.574,
+  "popularity": 1.467,
   "rating": 8.0,
   "providers": {}
  },
@@ -195269,7 +195246,7 @@ window.ANIME_WORKS = [
    "de": "Ein Original-Kinofilm von P.A.WORKS in seiner „Arbeitsreihe“, unter der Regie von Masayuki Yoshihara: eine junge Präsidentin, die um den Wiederaufbau einer Whisky-Destillerie kämpft. Aus Sicht der Anime-Forschung wird ihre recherchierte Darstellung realer Destillerien und der Arbeit ihrer Handwerker als Methode geschätzt, regionale Industrie mit einer Familiengeschichte zu verbinden, und sie zeigt, wie Animation zu einem Medium wird, das lokales Handwerk festhält. Weit entfernt von einem dünnen Werk, ist sie dicht an der Dokumentation des Handwerks.",
    "it": "Un lungometraggio originale di P.A.WORKS nella sua «serie del lavoro», diretto da Masayuki Yoshihara: una giovane presidente che lotta per ricostruire una distilleria di whisky. Dal punto di vista degli studi sugli anime, si apprezza la sua rappresentazione documentata di distillerie reali e del lavoro dei loro artigiani come metodo per legare l'industria regionale a una storia familiare, e mostra l'animazione diventare un mezzo che registra il fare locale. Tutt'altro che un'opera esile, è densa della documentazione dell'artigianato."
   },
-  "popularity": 0.916,
+  "popularity": 1.32,
   "rating": 6.8,
   "providers": {
    "AT": {
@@ -195423,7 +195400,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie: eine Musical-Komödie, in der die Prinzessin der Hölle ein Rehabilitationshotel für Dämonen eröffnet, gewachsen aus einem Web-Piloten zu einer vollen Serie. Aus Sicht der Anime-Forschung gilt sie als führender Fall des Weges von unabhängiger Webanimation zur kommerziellen Serie, und ihre Verschmelzung von Musicalform und Erwachsenenkomödie zeigte eine neue Nachfrage bei Streaming und Rundfunk. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana: una commedia musicale in cui la principessa dell'Inferno apre un hotel di riabilitazione per demoni, cresciuta da un pilota web a una serie completa. Dal punto di vista degli studi sugli anime, è presentata come un caso di primo piano del percorso dall'animazione web indipendente alla serie commerciale, e la sua fusione di forma musicale e commedia per adulti ha mostrato una nuova domanda nello streaming e nella trasmissione. È una produzione americana."
   },
-  "popularity": 26.131,
+  "popularity": 24.007,
   "rating": 8.532,
   "providers": {
    "AD": {
@@ -196147,7 +196124,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, in der Bruce Timm und andere Batman als Detektiv in einer Noir-Atmosphäre der 1940er Jahre neu zeichneten. Aus Sicht der Anime-Forschung wird ihr Arrangement – die Linie der Animated Series der 1990er Jahre zu erben und zugleich die Zeitepoche zu ihrem Ursprung zurückzuführen – als Methode der Neuinterpretation eines Klassikers diskutiert und als Beleg für die Nachfrage nach Erwachsenenanimation im Streaming-Zeitalter gewertet. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana in cui Bruce Timm e altri hanno ridisegnato Batman come detective in un'atmosfera noir degli anni Quaranta. Dal punto di vista degli studi sugli anime, il suo assetto — ereditare la linea della Serie Animata degli anni Novanta e allo stesso tempo riportare l'ambientazione d'epoca alla sua origine — è discusso come un metodo di reinterpretazione di un classico, e come prova della domanda di animazione per adulti nell'era dello streaming. È una produzione americana."
   },
-  "popularity": 18.054,
+  "popularity": 19.515,
   "rating": 7.31,
   "providers": {
    "AD": {
@@ -196897,8 +196874,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die die X-Men-Zeichentrickserie von 1992 als direkte Fortsetzung wiederbelebt, mit ihrem Epochenstil und ihrer Besetzung für die Gegenwart restauriert. Aus Sicht der Anime-Forschung gilt sie als führende „Legacy-Fortsetzung“ (legacy sequel) des Streaming-Zeitalters, und ihre Balance – den ursprünglichen Animationsstil zu reproduzieren und zugleich ein zeitgenössisches Erzählempfinden zu tragen – wird als Verwendung von Nostalgie diskutiert. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana che fa rivivere il cartone degli X-Men del 1992 come sequel diretto, con il suo stile d'epoca e il suo cast ripristinati per il presente. Dal punto di vista degli studi sugli anime, è presentata come un importante «sequel ereditario» (legacy sequel) dell'era dello streaming, e il suo equilibrio — riprodurre lo stile di animazione originale portando al contempo una sensibilità narrativa contemporanea — è discusso come un uso della nostalgia. È una produzione americana."
   },
-  "popularity": 27.333,
-  "rating": 8.7,
+  "popularity": 25.797,
+  "rating": 8.696,
   "providers": {
    "AD": {
     "flatrate": [
@@ -197321,7 +197298,7 @@ window.ANIME_WORKS = [
    "de": "EMT Squareds Adaption der Romane von Himawari und Ran Takahashi: das sanfte Leben eines Mädchens, das von allen nichtmenschlichen Kreaturen geliebt wird. Aus Sicht der Anime-Forschung wird sie innerhalb der Gruppe von Werken eingeordnet, die das taktile Vergnügen der „Flauschigkeit“ (fluffiness) zum Thema nehmen – ein Entwurf, der das Gefühl der Heilung selbst ins Zentrum der Geschichte stellt –, als Beleg für die Diversifizierung des Isekai.",
    "it": "L'adattamento di EMT Squared dei romanzi di Himawari e Ran Takahashi: la vita serena di una ragazza amata da tutte le creature non umane. Dal punto di vista degli studi sugli anime, è collocata all'interno del gruppo di opere che assumono il piacere tattile della «morbidezza» (fluffiness) come tema — un progetto che pone la sensazione stessa di guarigione al centro della storia — come una testimonianza della diversificazione dell'isekai."
   },
-  "popularity": 6.316,
+  "popularity": 6.621,
   "rating": 6.8,
   "providers": {
    "AE": {
@@ -198018,7 +197995,7 @@ window.ANIME_WORKS = [
    "de": "Atelier Pontdarcs Adaption des Mangas von Hiroshi Noda und Takahiro Wakamatsu unter der Regie von Shigeki Kawai: eine an Dazai erinnernde Literatenfigur, die in einer anderen Welt einen Ort zum Sterben sucht. Aus Sicht der Anime-Forschung fungiert ihre Prämisse – das Bild eines realen Autors zu entlehnen, um die Isekai-Grammatik rückwärts zu beleuchten – als Genrekritik, und zusammen mit ihrem provokanten Titel wurde sie zu einem viel diskutierten Wendewerk.",
    "it": "L'adattamento di Atelier Pontdarc del manga di Hiroshi Noda e Takahiro Wakamatsu, diretto da Shigeki Kawai: una figura letteraria che evoca Dazai alla ricerca di un luogo dove morire in un altro mondo. Dal punto di vista degli studi sugli anime, la sua premessa — prendere in prestito l'immagine di un autore reale per illuminare a rovescio la grammatica isekai — funziona come critica del genere, e, insieme al suo titolo provocatorio, ne ha fatto un'opera di svolta molto dibattuta."
   },
-  "popularity": 6.451,
+  "popularity": 6.431,
   "rating": 7.2,
   "providers": {
    "AE": {
@@ -198447,8 +198424,8 @@ window.ANIME_WORKS = [
    "de": "Telecom Animation Films Adaption von Kouji Miuras Manga unter der Regie von Yuichiro Yano: ein Sport-Jugenddrama, das einen Badminton-Jungen mit der Romanze einer älteren Basketballspielerin verbindet. Aus Sicht der Anime-Forschung wird ihre Grammatik – sowohl Sport als auch Liebe sorgfältig darzustellen – als neue Welle der Shōnen-Magazin-Adaption geschätzt, und die Genauigkeit ihrer Darstellung realer Clubaktivitäten fungiert als Beleg innerhalb des Sport-Anime.",
    "it": "L'adattamento di Telecom Animation Film del manga di Kouji Miura, diretto da Yuichiro Yano: un dramma sportivo giovanile che unisce un ragazzo del badminton alla storia d'amore di una senpai del basket. Dal punto di vista degli studi sugli anime, la sua grammatica — raffigurare con cura sia lo sport sia l'amore — è apprezzata come una nuova ondata dell'adattamento di riviste shōnen, e l'accuratezza della sua rappresentazione delle reali attività dei club funziona come una testimonianza all'interno dell'anime sportivo."
   },
-  "popularity": 32.541,
-  "rating": 7.9,
+  "popularity": 31.357,
+  "rating": 7.916,
   "providers": {
    "AD": {
     "flatrate": [
@@ -199187,8 +199164,8 @@ window.ANIME_WORKS = [
    "de": "Production I.Gs Adaption von Naoya Matsumotos Manga unter der Regie von Shigeyuki Miya und Tomomi Kamiya: ein Mann, der zum Kaiju wird und weiterkämpft. Aus Sicht der Anime-Forschung liegt ihr Kern in der Verbindung der Kaiju-Filmtradition mit der Grammatik des Shōnen-Manga, und sie gilt – ihr erwachsener Held erschloss ein neues Publikum, und ihr Kaiju-Design entstand in der Zusammenarbeit von I.G und Khara – als Höhepunkt zeitgenössischer Kaiju-Werke.",
    "it": "L'adattamento di Production I.G del manga di Naoya Matsumoto, diretto da Shigeyuki Miya e Tomomi Kamiya: un uomo che diventa un kaiju e continua a combattere. Dal punto di vista degli studi sugli anime, il suo nucleo sta nell'unione della tradizione del cinema kaiju con la grammatica del manga shōnen, ed è considerata — con il suo eroe adulto che apre un nuovo pubblico e il suo design dei kaiju frutto della collaborazione I.G–Khara — un vertice delle opere kaiju contemporanee."
   },
-  "popularity": 33.73,
-  "rating": 8.419,
+  "popularity": 34.15,
+  "rating": 8.418,
   "providers": {
    "AE": {
     "flatrate": [
@@ -199717,7 +199694,7 @@ window.ANIME_WORKS = [
    "de": "TRIGGERs Adaption von Ryoko Kuis Manga unter der Regie von Yoshihiro Miyajima: Abenteurer, die die Monster des Dungeons kochen und essen. Aus Sicht der Anime-Forschung wird geschätzt, wie sie die Erfindung der Vorlage – ein Fantasy-Ökosystem durch die Logik des Essens neu zu bauen – durch Animation und Kochklang-Gestaltung verstärkt, mit großer Resonanz im In- und Ausland. Sie ist ein führender Fall von Weltbau, in dem Küche und das System der Welt eins sind.",
    "it": "L'adattamento di TRIGGER del manga di Ryoko Kui, diretto da Yoshihiro Miyajima: avventurieri che cucinano e mangiano i mostri del dungeon. Dal punto di vista degli studi sugli anime, si apprezza come amplifichi l'invenzione dell'opera originale — ricostruire un ecosistema fantasy attraverso la logica del cibo — mediante l'animazione e il sound design della cucina, con una grande risposta in patria e all'estero. È un caso di primo piano di costruzione del mondo in cui la cucina e il sistema del mondo sono una cosa sola."
   },
-  "popularity": 21.599,
+  "popularity": 21.802,
   "rating": 8.378,
   "providers": {
    "AD": {
@@ -200455,8 +200432,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die den Film Sausage Party fortsetzt: eine Gesellschaft von Lebensmitteln in Erwachsenenkomödie. Aus Sicht der Anime-Forschung wird sie als Fall einer Kinowelt behandelt, die von einer TV-Serie übernommen wird, und ihre Methode – gesellschaftliche Systeme durch Essen zu satirisieren – wird innerhalb der Linie der Erwachsenenanimation diskutiert. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana che prosegue il film Sausage Party: una società di alimenti in commedia per adulti. Dal punto di vista degli studi sugli anime, è trattata come un caso di un mondo cinematografico ereditato da una serie TV, e il suo metodo — satireggiare i sistemi sociali attraverso il cibo — è discusso all'interno della linea dell'animazione per adulti. È una produzione americana."
   },
-  "popularity": 11.53,
-  "rating": 6.699,
+  "popularity": 10.269,
+  "rating": 6.7,
   "providers": {
    "AD": {
     "flatrate": [
@@ -201166,8 +201143,8 @@ window.ANIME_WORKS = [
    "de": "Tsumugi Akita Animation Labs Adaption der Romane von Kenkyo na Circle unter der Regie von Jin Tamamura: ein siebter Prinz, der schlicht seine Magie vervollkommnen will. Aus Sicht der Anime-Forschung wird ihr Motiv – das Verlangen nach dem Lernen selbst – als das präsentiert, was der Geschichte der Stärke eine intellektuelle Achse verleiht, und ihre Animationsdichte wurde als Höhepunkt einer kleinen Produktion zum Gesprächsthema.",
    "it": "L'adattamento di Tsumugi Akita Animation Lab dei romanzi di Kenkyo na Circle, diretto da Jin Tamamura: un settimo principe che vuole semplicemente perfezionare la sua magia. Dal punto di vista degli studi sugli anime, il suo motivo — il desiderio di imparare in sé — è presentato come ciò che dà alla storia della forza un asse intellettuale, e si nota come la sua densità di animazione sia diventata argomento di discussione come il vertice di una piccola produzione."
   },
-  "popularity": 14.264,
-  "rating": 7.695,
+  "popularity": 13.969,
+  "rating": 7.713,
   "providers": {
    "AE": {
     "flatrate": [
@@ -201681,7 +201658,7 @@ window.ANIME_WORKS = [
    "de": "Yostar Pictures' Adaption von Negi Harubas Manga unter der Regie von Keiichi Sato: eine Sentai-Parodie, in der ein zum Verlieren bestimmter Fußsoldat rebelliert. Aus Sicht der Anime-Forschung liegt ihr Kern in der selbstreferenziellen Prämisse, die die Sentai-Grammatik – die wöchentliche Invasion und Niederlage – von innen kritisiert, und sie gilt als ambitioniertes Werk, das die Struktur des „abgekarteten Kampfes“ der Heldenshow in Komödie und Drama verwandelt.",
    "it": "L'adattamento di Yostar Pictures del manga di Negi Haruba, diretto da Keiichi Sato: una parodia sentai in cui un soldato semplice destinato a perdere si ribella. Dal punto di vista degli studi sugli anime, il suo nucleo sta nella premessa autoreferenziale che critica dall'interno la grammatica sentai — l'invasione e la sconfitta settimanali — ed è considerata un'opera ambiziosa che trasforma la struttura del «combattimento combinato» dello spettacolo eroico in commedia e dramma."
   },
-  "popularity": 18.914,
+  "popularity": 17.355,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -202108,7 +202085,7 @@ window.ANIME_WORKS = [
    "de": "SILVER LINK.s Adaption von Hitsuji Gondairas Manga unter der Regie von Mirai Minato: eine Spionage-Familienkomödie aus Alltag und Aufruhr. Aus Sicht der Anime-Forschung wird sie in die Linie der Familienkomödie der Weekly Shōnen Jump eingeordnet, als Fall, in dem sich der Gag-Mechanismus des „Familiengeheimnisses“ glücklich mit dem Spionagethema verbindet. Ihr Sendeplatz am Sonntagmorgen trug sie zu einem breiten Publikum.",
    "it": "L'adattamento di SILVER LINK. del manga di Hitsuji Gondaira, diretto da Mirai Minato: una commedia di famiglia di spie, tra vita quotidiana e trambusto. Dal punto di vista degli studi sugli anime, è registrata nella linea della commedia familiare della Weekly Shōnen Jump, come un caso in cui il meccanismo comico del «segreto di famiglia» si unisce felicemente al tema dello spionaggio. La sua fascia della domenica mattina l'ha portata a un vasto pubblico."
   },
-  "popularity": 35.723,
+  "popularity": 31.338,
   "rating": 7.5,
   "providers": {
    "AD": {
@@ -202534,7 +202511,7 @@ window.ANIME_WORKS = [
    "de": "Passiones Adaption der Romane von Keiso unter den Regisseuren Yuki Ogawa und Takeo Takahashi: ein Kampf der Anwärter auf den Titel des Stärksten. Aus Sicht der Anime-Forschung wird ihre Struktur – Duelle zwischen jenen zu stapeln, die sich jeweils als die Stärksten bezeichnen – als Kampffiktion in reiner Form präsentiert, und die Animationslast, die Fähigkeiten vieler Figuren zu differenzieren, tritt als sichtbare Produktionsherausforderung hervor.",
    "it": "L'adattamento di Passione dei romanzi di Keiso, sotto i registi Yuki Ogawa e Takeo Takahashi: una battaglia tra candidati al titolo di più forte. Dal punto di vista degli studi sugli anime, la sua struttura — impilare duelli tra coloro che ciascuno si proclama il più forte — è presentata come narrativa di battaglia in forma pura, e si registra il carico di animazione necessario a differenziare le abilità di molti personaggi come una sfida produttiva visibile."
   },
-  "popularity": 14.784,
+  "popularity": 13.227,
   "rating": 6.6,
   "providers": {
    "AD": {
@@ -202962,8 +202939,8 @@ window.ANIME_WORKS = [
    "de": "Jumondous Adaption der Romane von Satori Tanabata und Tea unter der Regie von Mirai Minato: ein Mädchen, wiedergeboren als verborgene Boss-Schurkin, das sich dem Aufleveln widmet. Aus Sicht der Anime-Forschung wird sie als Variante innerhalb des massenproduzierten Otome-Spiel-Schurkinnen-Genres eingeordnet – kombiniert mit dem Element der „Stärke“ – und zeigt die Diversifizierung der Verschmelzungen von Spielgrammatik und Mädchenerzählung.",
    "it": "L'adattamento di Jumondou dei romanzi di Satori Tanabata e Tea, diretto da Mirai Minato: una ragazza rinata come la cattiva boss nascosta che si dedica a salire di livello. Dal punto di vista degli studi sugli anime, è collocata come una variante all'interno del genere prodotto in massa della cattiva dei giochi otome — combinandolo con l'elemento della «forza» —, mostrando la diversificazione delle fusioni tra la grammatica del gioco e la narrativa per ragazze."
   },
-  "popularity": 6.383,
-  "rating": 7.276,
+  "popularity": 6.691,
+  "rating": 7.3,
   "providers": {
    "AE": {
     "flatrate": [
@@ -203578,7 +203555,7 @@ window.ANIME_WORKS = [
    "de": "Ein Erwachsenendrama von Liber, das Araki Johs und Kenji Nagatomos Manga Bartender neu adaptiert, inszeniert von Ryoichi Kuraya: Ein als „Glas Gottes“ bezeichnetes Getränk löst die Knoten im Leben der Gäste. Die Anime-Forschung würdigt, wie das Bar- und Cocktail-Thema zugleich als Aufzeichnung von Getränkewissen dient, und ordnet das Werk – im Vergleich mit der Realfilmversion von 2006 und anderen – in die Tradition von Anime ein, die den Alltag Erwachsener darstellen.",
    "it": "Un dramma adulto di Liber che riadatta il manga Bartender di Araki Joh e Kenji Nagatomo, diretto da Ryoichi Kuraya: un bicchiere chiamato il «Calice di Dio» scioglie i nodi della vita dei clienti. Gli studi sugli anime apprezzano il modo in cui il tema di bar e cocktail funge anche da registro delle conoscenze sulle bevande e lo collocano — attraverso il confronto con la versione live-action del 2006 e altre — nella linea degli anime che ritraggono la vita quotidiana degli adulti."
   },
-  "popularity": 5.053,
+  "popularity": 5.898,
   "rating": 6.9,
   "providers": {
    "AE": {
@@ -204093,7 +204070,7 @@ window.ANIME_WORKS = [
    "de": "Ein Netflix-Werk von SAFEHOUSE und Sunrise, produziert in der Unreal Engine als erste abendfüllende Voll-3DCG-Produktion der Gundam-Reihe. Die Anime-Forschung markiert es als Wendepunkt, an dem das Filmemachen mit Spiele-Engines in eine Serie auf Kinoniveau einzog, und ordnet seine Sicht der Zeon-Seite auf den Einjährigen Krieg als Erneuerung – mit neuer Technik – der Tradition der Reihe ein, beide Seiten eines Krieges zu zeigen. Regie führte der Deutsche Erasmus Brosdau.",
    "it": "Un'opera Netflix di SAFEHOUSE e Sunrise, prodotta in Unreal Engine come prima produzione di lungometraggio interamente in 3DCG del franchise Gundam. Gli studi sugli anime la indicano come il punto di svolta in cui la produzione cinematografica con motori di gioco è entrata in una serie di livello cinematografico, e collocano la sua visione dal lato di Zeon della Guerra di un anno come un rinnovamento — con nuova tecnologia — della tradizione della serie di raffigurare entrambi i lati di una guerra. È stata diretta dal tedesco Erasmus Brosdau."
   },
-  "popularity": 3.178,
+  "popularity": 3.176,
   "rating": 7.117,
   "providers": {
    "AD": {
@@ -204822,7 +204799,7 @@ window.ANIME_WORKS = [
    "de": "MAPPAs Adaption von Eko Mikawas Manga: ein Baseballdrama über Gedächtnisverlust und Comeback einer genialen Battery. Die Anime-Forschung würdigt, wie sich das Thema Erinnerung und Technik mit der Körperanimation verbindet, und ordnet die Haltung des Werks – die klassische Baseballform als Geschichte von Rückschlag und Rückkehr neu zu erzählen – als Beleg für die Reife des jüngeren Sport-Anime ein.",
    "it": "L'adattamento MAPPA del manga di Eko Mikawa: un dramma sul baseball che racconta l'amnesia e il ritorno di una batteria geniale. Gli studi sugli anime apprezzano il modo in cui il tema della memoria e della tecnica si unisce all'animazione dei corpi e collocano la sua impostazione — raccontare di nuovo la forma classica del baseball come storia di battuta d'arresto e ritorno — come prova della maturità dei recenti anime sportivi."
   },
-  "popularity": 7.845,
+  "popularity": 8.079,
   "rating": 8.3,
   "providers": {
    "AE": {
@@ -205268,8 +205245,8 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs Adaption von Daigo Murasakis Romanen: ein Dämonenlord, der im Shinjuku des Jahres 2099 wiedererweckt wird und als Streamer Glauben sammelt. Die Anime-Forschung hebt den Aufbau – eine cyberpunkige Zukunftsstadt mit einem Fantasy-Dämonenlord zu verbinden – als Versuch hervor, Genregrenzen aufzulösen, und liest die Idee eines quantifizierten „Glaubens“ als Kritik an der zeitgenössischen Social-Media-Kultur.",
    "it": "L'adattamento di J.C.STAFF dei romanzi di Daigo Murasaki: un signore dei demoni risorto nella Shinjuku del 2099, che raccoglie fede come streamer. Gli studi sugli anime ne rilevano la costruzione — collegare una città futura cyberpunk a un signore dei demoni fantasy — come un tentativo di dissolvere i confini di genere, e leggono la sua idea di «fede» quantificata come critica alla cultura contemporanea dei social media."
   },
-  "popularity": 4.53,
-  "rating": 7.622,
+  "popularity": 4.166,
+  "rating": 7.6,
   "providers": {
    "AE": {
     "flatrate": [
@@ -205723,7 +205700,7 @@ window.ANIME_WORKS = [
    "de": "Okuruto Noborus Adaption von Tsuyoshi Fujitakas Romanen unter der Regie von Masakazu Hishida: ein Junge, dessen Fähigkeit jeden Feind sofort tötet. Die Anime-Forschung stellt die extreme Prämisse als kritisches Mittel dar, das die Kampfspannung selbst demontiert, und verzeichnet sie als selbstreferenziellen Endpunkt der Inflation von Isekai-Cheat-Fähigkeiten.",
    "it": "L'adattamento di Okuruto Noboru dei romanzi di Tsuyoshi Fujitaka, diretto da Masakazu Hishida: un ragazzo la cui abilità uccide istantaneamente qualsiasi nemico. Gli studi sugli anime presentano la sua premessa estrema come un dispositivo critico che smantella la tensione stessa della battaglia, e la registrano come un punto di arrivo autoreferenziale dell'inflazione dei poteri cheat dell'isekai."
   },
-  "popularity": 5.627,
+  "popularity": 6.038,
   "rating": 6.368,
   "providers": {
    "AT": {
@@ -205955,7 +205932,7 @@ window.ANIME_WORKS = [
    "de": "Bones’ Netflix-Adaption von Fujiko F. Fujios T・P BON unter der Regie von Masahiro Ando: ein Junge der Zeitpatrouille, der quer durch die Geschichte Leben rettet. Die Anime-Forschung hält die Anordnung selbst – ein unvollendetes Fujiko-Meisterwerk, wiederbelebt in moderner Animation – für kulturell bedeutsam und erörtert, wie die Haltung des Originals, das Gewicht von Leben und Geschichte hinter einem Kindergesicht zu zeigen, die heutigen Zuschauer erreicht.",
    "it": "L'adattamento Netflix di Bones di T・P BON di Fujiko F. Fujio, diretto da Masahiro Ando: un ragazzo della pattuglia del tempo che salva vite attraverso la storia. Gli studi sugli anime considerano culturalmente significativa la formula stessa — un capolavoro incompiuto di Fujiko riportato in vita con l'animazione moderna — e discutono come la postura dell'opera originale, che ritrae il peso della vita e della storia dietro un volto infantile, raggiunga gli spettatori di oggi."
   },
-  "popularity": 19.037,
+  "popularity": 15.269,
   "rating": 7.3,
   "providers": {
    "AD": {
@@ -206684,7 +206661,7 @@ window.ANIME_WORKS = [
    "de": "Studio Mothers Adaption von Miraijins Romanen: ein junger Herr mit nur einem Blick für Talente, der begabte Menschen sammelt, um sein Gebiet zu entwickeln. Die Anime-Forschung ordnet das Werk in die Tradition der Verwaltungsgeschichten ein, die nicht den Kampf, sondern das Entdecken und Fördern von Menschen ins Zentrum stellen, und verzeichnet seine Darstellung der Freude am Aufbau einer Organisation als Beleg für die Diversifizierung des Isekai.",
    "it": "L'adattamento di Studio Mother dei romanzi di Miraijin: un giovane signore dotato solo di occhio per il talento, che raccoglie persone dotate per far crescere il suo dominio. Gli studi sugli anime lo collocano nella linea delle opere di governo che pongono al centro non il combattimento, ma la scoperta e la formazione delle persone, e registrano il suo ritratto del piacere di costruire un'organizzazione come prova della diversificazione dell'isekai."
   },
-  "popularity": 20.6,
+  "popularity": 17.837,
   "rating": 7.4,
   "providers": {
    "AE": {
@@ -207190,7 +207167,7 @@ window.ANIME_WORKS = [
    "de": "Tezuka Productions’ Adaption von Katsuhisa Minamis Manga: Ein legendärer Auftragskiller erhält den Befehl, ein Jahr lang niemanden zu töten. Die Anime-Forschung sieht den Kern in der umgekehrten Struktur – ein hartes Seinen-Thema über das Motiv der zurückgehaltenen Gewalt zu behandeln – und würdigt, wie die Darstellung des Alltags in Kansai den Abstand zwischen Killer-Grammatik und Lebens-Grammatik in Komik und Spannung verwandelt.",
    "it": "L'adattamento di Tezuka Productions del manga di Katsuhisa Minami: un leggendario sicario riceve l'ordine di non uccidere nessuno per un anno. Gli studi sugli anime ne trovano il nucleo nella struttura rovesciata — trattare un duro tema seinen attraverso il tema della violenza trattenuta — e apprezzano il modo in cui il ritratto della vita quotidiana del Kansai trasforma il divario tra grammatica del sicario e grammatica della vita in comicità e tensione."
   },
-  "popularity": 15.528,
+  "popularity": 14.1,
   "rating": 7.7,
   "providers": {
    "AD": {
@@ -207620,7 +207597,7 @@ window.ANIME_WORKS = [
    "de": "OLMs Adaption der Romane von Nabeshima Tetsuhiro: ein Mann, der über ein Jahrzehnt lang nur die niedrigste Fertigkeit, Parieren, geschliffen hat. Die Anime-Forschung merkt an, wie die Geschichte – Stärke in der Meisterschaft einer einzigen Technik zu begründen – als Kritik am Zeitalter der Cheat-Fähigkeiten lesbar ist, und verzeichnet ihre Struktur, in der der Abstand zwischen der Selbsteinschätzung des Helden und der der Welt die Komik antreibt.",
    "it": "L'adattamento di OLM dei romanzi di Nabeshima Tetsuhiro: un uomo che per oltre un decennio ha affinato solo l'abilità più bassa, Parry (la parata). Gli studi sugli anime rilevano come la sua storia — fondare la forza sulla padronanza di una singola tecnica — si legga come critica all'era dei poteri cheat, e registrano la sua struttura, in cui il divario tra l'autovalutazione dell'eroe e quella del mondo alimenta la comicità."
   },
-  "popularity": 7.409,
+  "popularity": 7.374,
   "rating": 7.9,
   "providers": {
    "AT": {
@@ -207870,7 +207847,7 @@ window.ANIME_WORKS = [
    "de": "Eine Serienadaption von Akira Toriyamas SAND LAND durch Sunrise, Kamikaze Douga und ANIMA, die der Filmgeschichte neue Episoden hinzufügt, für Disney+. Die Anime-Forschung merkt an, wie die Erweiterung vom Kinofilm zur fortlaufenden Serie die Tiefe der Welt des Autors zeigt, und würdigt die Nachbildung von Toriyamas Zeichenstil durch die Verbindung von 3DCG und Handzeichnung als Adaptionstechnik.",
    "it": "Un adattamento in serie di SAND LAND di Akira Toriyama realizzato da Sunrise, Kamikaze Douga e ANIMA, che aggiunge nuovi episodi alla storia del film per Disney+. Gli studi sugli anime rilevano come l'espansione da film cinematografico a serie dimostri la profondità del mondo dell'autore e apprezzano la riproduzione dello stile di disegno di Toriyama attraverso la fusione di 3DCG e disegno a mano come tecnica di adattamento."
   },
-  "popularity": 5.643,
+  "popularity": 4.392,
   "rating": 8.064,
   "providers": {
    "AD": {
@@ -208286,7 +208263,7 @@ window.ANIME_WORKS = [
    "de": "Lay-duces Netflix-Adaption von Nakaba Suzukis Golf-Manga unter der Regie von Hitoshi Nanba: die Herausforderung eines genialen jungen Golfers. Die Anime-Forschung stellt sie als Fall eines lange unverfilmten beliebten Mangas dar, der im Streaming-Zeitalter das Gefäß Anime erhält, und verzeichnet ihre Technik – Golf, eine statische Sportart, durch animierte Bewegung und Psychologie zu tragen – als Übersetzung des Stoffs.",
    "it": "L'adattamento Netflix di Lay-duce del manga sul golf di Nakaba Suzuki, diretto da Hitoshi Nanba: la sfida di un ragazzo golfista geniale. Gli studi sugli anime lo presentano come il caso di un manga popolare a lungo non adattato che ottiene il recipiente dell'anime nell'era dello streaming, e registrano la sua tecnica — sostenere il golf, uno sport statico, attraverso il movimento animato e la psicologia — come traduzione del soggetto."
   },
-  "popularity": 26.559,
+  "popularity": 24.67,
   "rating": 8.5,
   "providers": {
    "AD": {
@@ -209015,8 +208992,8 @@ window.ANIME_WORKS = [
    "de": "Seven Arcs’ und SynergySPs Adaption von Yoshi Shinozakis Romanen unter der Regie von Michio Fukuda: eine Rachegeschichte, die mit einer verachteten Statuseffekt-Fertigkeit aufsteigt. Die Anime-Forschung stellt ihre Struktur – die Neubewertung einer als Niete abgetanen Fähigkeit – als lesbare Kritik an der Machtinflation des Isekai dar und verzeichnet ihren Umgang mit Rache als Werk, das die dunkle Seite des Genres zeigt.",
    "it": "L'adattamento di Seven Arcs e SynergySP dei romanzi di Yoshi Shinozaki, diretto da Michio Fukuda: un racconto di vendetta che sale grazie a un'abilità di alterazione di stato disprezzata. Gli studi sugli anime presentano la sua struttura — la rivalutazione di un'abilità scartata come un fiasco — come critica leggibile all'inflazione dei poteri dell'isekai, e registrano il suo trattamento della vendetta come un'opera che mostra il lato oscuro del genere."
   },
-  "popularity": 6.918,
-  "rating": 7.366,
+  "popularity": 7.003,
+  "rating": 7.346,
   "providers": {
    "AE": {
     "flatrate": [
@@ -209503,7 +209480,7 @@ window.ANIME_WORKS = [
    "de": "Eine Netflix-Anthologie von WIT STUDIO mit CLAMP: sechs moderne Bearbeitungen von Grimms Märchen, jede im Stil eines anderen Regisseurs. Die Anime-Forschung zeigt, wie die Anthologieform – das gemeinsame Gut der Märchen durch die Autorschaft jeder Episode neu zu deuten – als Labor für Kurzfilme funktioniert, und wie ihre Besetzung mit CLAMP für die Charakterentwürfe die Aufgabe stellt, Einheit und Individualität zusammenzuhalten.",
    "it": "Un'antologia Netflix di WIT STUDIO con CLAMP: sei arrangiamenti moderni delle fiabe dei Grimm, ciascuno nello stile di un regista diverso. Gli studi sugli anime mostrano come la forma antologica — reinterpretare il patrimonio condiviso delle fiabe attraverso l'autorialità di ogni episodio — funzioni come laboratorio per i cortometraggi, e come la sua formula, con CLAMP ai disegni originali dei personaggi, ponga il problema di tenere insieme unità e individualità."
   },
-  "popularity": 7.124,
+  "popularity": 6.753,
   "rating": 6.964,
   "providers": {
    "AD": {
@@ -210226,8 +210203,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie aus Kurzfilmen, Schwesterwerk zu Tales of the Jedi, die Figuren aufseiten des Imperiums zeigt. Die Anime-Forschung würdigt, wie eine riesige Franchise in der Kurzform das Innere ihrer Schurken ausgräbt und Niedergänge verdichtet, die lange Serien nicht zeichnen können, und erörtert sie als Fall, in dem die Grammatik der Kurzanimation innerhalb einer Blockbuster-Franchise lebt. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana di cortometraggi, sorella di Tales of the Jedi, che ritrae figure dalla parte dell'Impero. Gli studi sugli anime apprezzano il modo in cui un franchise gigante, usando la forma breve per scavare nell'interiorità dei suoi cattivi, condensa cadute che le lunghe serie non possono disegnare, e la discutono come un caso di grammatica dell'animazione breve che vive dentro un franchise di grande successo. È una produzione americana."
   },
-  "popularity": 5.781,
-  "rating": 7.336,
+  "popularity": 5.322,
+  "rating": 7.332,
   "providers": {
    "AD": {
     "flatrate": [
@@ -210650,7 +210627,7 @@ window.ANIME_WORKS = [
    "de": "NAZs Netflix-Adaption von Baku Yumemakuras Garouden-Romanen: ein Flüchtiger, der in Untergrund-Martial-Arts-Kämpfe geworfen wird. Die Anime-Forschung stellt sie als Fall eines Klassikers des Kampf-Romans dar, der im Streaming-Zeitalter das Gefäß Anime erhält, und verzeichnet sie als Werk, in dem das grundlegende Adaptionsproblem von Kampfgeschichten – wie sich Kampfformen und Körper in Animation wiedergeben lassen – an die Oberfläche tritt.",
    "it": "L'adattamento Netflix di NAZ dei romanzi Garouden di Baku Yumemakura: un fuggitivo gettato in combattimenti clandestini di arti marziali. Gli studi sugli anime lo presentano come il caso di un classico del romanzo di combattimento che ottiene il recipiente dell'anime nell'era dello streaming, e lo registrano come un'opera in cui affiora il problema fondamentale di adattamento delle storie di lotta: come riprodurre forme marziali e corpi in animazione."
   },
-  "popularity": 7.007,
+  "popularity": 5.815,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -211380,8 +211357,8 @@ window.ANIME_WORKS = [
    "de": "Ein amerikanisches Animations-Spin-off, das Pixars Inside Out (Alles steht Kopf) über ein Traumproduktionsstudio erweitert. Die Anime-Forschung hebt die Anordnung hervor – eine TV-Serie, die eine Kinowelt aus der „Hinter-den-Kulissen“-Perspektive erweitert – und erörtert die Struktur als Filmindustrie-Parodie als Methode, ein Kindergesicht und Erwachsenenhumor zusammenzuhalten. Es ist eine amerikanische Produktion.",
    "it": "Uno spin-off animato americano che espande Inside Out della Pixar attraverso uno studio di produzione dei sogni. Gli studi sugli anime ne rilevano la formula — una serie TV che amplia un mondo cinematografico da un punto di vista «dietro le quinte» — e discutono la sua struttura di parodia dell'industria cinematografica come metodo per tenere insieme un volto infantile e l'umorismo adulto. È una produzione americana."
   },
-  "popularity": 5.054,
-  "rating": 7.7,
+  "popularity": 4.485,
+  "rating": 7.746,
   "providers": {
    "AD": {
     "flatrate": [
@@ -211805,7 +211782,7 @@ window.ANIME_WORKS = [
    "de": "FelixFilms und GA-CREWs Adaption der OVERLAP-Romane: ein Junge der am schwächsten eingestuften Unterstützungsklasse, des Talkers, der schließlich den stärksten Clan anführt. Die Anime-Forschung stellt seinen Helden – mit Worten bewaffnet – als lesbare Kritik an der kampfzentrierten Grammatik dar und sein Thema, die Neubewertung einer Unterstützungsklasse, als Beleg für Diversifizierung innerhalb der Ära der Fantasy-Massenproduktion.",
    "it": "L'adattamento di FelixFilm e GA-CREW dei romanzi OVERLAP: un ragazzo della classe di supporto peggio valutata, il Talker, che arriva a guidare il clan più forte. Gli studi sugli anime presentano il suo eroe — armato di parole — come critica leggibile alla grammatica centrata sul combattimento, e il suo tema, la rivalutazione di una classe di supporto, come prova di diversificazione nell'era della produzione di massa del fantasy."
   },
-  "popularity": 8.274,
+  "popularity": 7.584,
   "rating": 7.7,
   "providers": {
    "AE": {
@@ -212244,8 +212221,8 @@ window.ANIME_WORKS = [
    "de": "MAPPAs Neuadaption von Rumiko Takahashis Ranma ½ unter der Regie von Konosuke Uda: eine Martial-Arts-Liebeskomödie, neu gezeichnet in moderner Animation. Die Anime-Forschung würdigt die Anordnung – ein Remake der nationalen Institution von 1989, dem Original verpflichtet, das sowohl langjährige Fans als auch neue Zuschauer hielt – und die Wiedervereinigung eines großen Teils der ursprünglichen Sprecherbesetzung als Erbe der Erinnerung der Serie.",
    "it": "Il riadattamento MAPPA di Ranma ½ di Rumiko Takahashi, diretto da Konosuke Uda: una commedia romantica di arti marziali ridisegnata con animazione moderna. Gli studi sugli anime apprezzano la sua formula — un remake dell'istituzione nazionale del 1989, fedele all'opera originale, che ha trattenuto sia i fan veterani sia i nuovi spettatori — e la riunione di gran parte del cast vocale originale come eredità della memoria della serie."
   },
-  "popularity": 35.738,
-  "rating": 8.069,
+  "popularity": 31.652,
+  "rating": 8.1,
   "providers": {
    "AD": {
     "flatrate": [
@@ -212974,7 +212951,7 @@ window.ANIME_WORKS = [
    "de": "Hayabusa Films und Passiones Adaption von Shoji Gojis Romanen: ein Held mit der Fertigkeit „Loner“, der eine andere Welt allein erobert. Die Anime-Forschung hebt den Perspektivwechsel hervor – die Geschichte der Gruppenbeschwörung von der Seite der einzelnen Person neu zu erzählen – und verzeichnet die Haltung, Einsamkeit nicht als Schwäche, sondern als Strategie darzustellen, als Beleg für die Diversifizierung des Isekai-Helden.",
    "it": "L'adattamento di Hayabusa Film e Passione dei romanzi di Shoji Goji: un eroe con l'abilità «Loner» che conquista un altro mondo da solo. Gli studi sugli anime rilevano il suo cambio di punto di vista — raccontare di nuovo la storia dell'evocazione di gruppo dal lato della persona singola — e registrano la sua postura, che ritrae la solitudine non come debolezza ma come strategia, come prova della diversificazione dell'eroe isekai."
   },
-  "popularity": 9.036,
+  "popularity": 8.664,
   "rating": 7.038,
   "providers": {
    "AT": {
@@ -213192,7 +213169,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsanthologie, in der das Team von Love, Death & Robots die Welten von fünfzehn realen Spielen in Kurzfilmen darstellt. Die Anime-Forschung stellt die Anordnung – Spiele-IPs durch Animationskurzfilme zu erweitern – als neue Form der Grenze zwischen Spiel und Anime dar, und die stilistische Vielfalt der Episoden als erneute Darlegung der Möglichkeiten der Anthologieform. Es ist eine amerikanische Produktion.",
    "it": "Un'antologia animata americana in cui il team di Love, Death & Robots ritrae i mondi di quindici giochi reali in cortometraggi. Gli studi sugli anime presentano la sua formula — espandere IP di videogiochi attraverso corti animati — come una nuova forma del confine tra gioco e anime, e la diversità stilistica dei suoi episodi come riaffermazione delle possibilità della forma antologica. È una produzione americana."
   },
-  "popularity": 14.596,
+  "popularity": 13.412,
   "rating": 7.389,
   "providers": {
    "AD": {
@@ -213925,7 +213902,7 @@ window.ANIME_WORKS = [
    "de": "Ein Kino-Anime von Netflix und Tsuburaya Productions unter der Regie von Shannon Tindle: ein Baseball spielender Ultraman, der ein Kaiju-Baby aufzieht. Die Anime-Forschung stellt ihn als Fall eines japanischen Tokusatsu-Helden dar, der als internationaler Familienfilm neu gestaltet wurde, und würdigt seine thematische Wendung – vom kämpfenden zum aufziehenden Helden – als Form grenzüberschreitender Empathie. Es ist eine japanisch-amerikanische Koproduktion.",
    "it": "Un anime cinematografico di Netflix e Tsuburaya Productions, diretto da Shannon Tindle: un Ultraman giocatore di baseball che alleva un cucciolo di kaiju. Gli studi sugli anime lo presentano come il caso di un eroe tokusatsu giapponese ricostruito come film familiare internazionale, e apprezzano la sua svolta tematica — da eroe che combatte a eroe che alleva — come una forma di empatia che attraversa i confini. È una collaborazione Giappone–USA."
   },
-  "popularity": 2.963,
+  "popularity": 2.717,
   "rating": 8.0,
   "providers": {
    "AD": {
@@ -214654,8 +214631,8 @@ window.ANIME_WORKS = [
    "de": "Der erste Mononoke-Film, inszeniert von Kenji Nakamura bei EOTA: Der Medizinverkäufer stellt sich einem Mononoke im Ōoku. Die Anime-Forschung sieht den Kern in der Übernahme des Stils der TV-Serie – Washi-Papier-Textur und Ukiyo-e-Farben – in Kinolänge und ordnet den Film, der mehr als fünfzehn Jahre später kommt, als eine Idealform der Seriennachfolge ein: eine neue Geschichte zu spinnen und dabei die Erinnerung des Stils intakt zu halten.",
    "it": "Il primo film di Mononoke, diretto da Kenji Nakamura presso EOTA: il venditore di medicine affronta un mononoke nell'ōoku. Gli studi sugli anime ne trovano il nucleo nell'eredità dello stile della serie TV — consistenza della carta washi e colori ukiyo-e — in durata cinematografica, e lo collocano, arrivando più di quindici anni dopo, come una forma ideale di successione di una serie: intrecciare una nuova storia mantenendo intatta la memoria dello stile."
   },
-  "popularity": 3.157,
-  "rating": 7.274,
+  "popularity": 3.738,
+  "rating": 7.3,
   "providers": {
    "AD": {
     "flatrate": [
@@ -215383,7 +215360,7 @@ window.ANIME_WORKS = [
    "de": "Ein Versus-Film, der die Welten von Baki Hanma und Kengan Ashura verbindet, von TMS Entertainment unter Toshiki Hirano. Die Anime-Forschung stellt ihn als Fall eines Crossovers dar – beliebte Kampf-Manga verschiedener Verlage treffen auf dem Feld des Anime aufeinander –, das sich als festliches Streaming-Projekt etabliert hat, und verzeichnet ihn als die Leinwand, die eine Antwort auf die langjährige Fan-Debatte „Wer ist stärker“ gibt.",
    "it": "Un film di scontro che unisce i mondi di Baki Hanma e Kengan Ashura, di TMS Entertainment sotto la direzione di Toshiki Hirano. Gli studi sugli anime lo presentano come un caso di crossover — manga di lotta popolari di editori diversi che si incontrano sul campo dell'anime — affermatosi come progetto festivo dell'era dello streaming, e lo registrano come lo schermo che dà una risposta al lungo dibattito dei fan su «chi è più forte»."
   },
-  "popularity": 2.703,
+  "popularity": 2.695,
   "rating": 7.654,
   "providers": {
    "AD": {
@@ -216113,7 +216090,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie: Pixars erste abendfüllende TV-Serie, ein Ensembledrama über acht Mitglieder eines Softballteams, jede Episode aus einer anderen Perspektive. Die Anime-Forschung stellt die Anordnung – ein Kinostudio, das sich an langer serieller Erzählung versucht – als neues Experiment dar, eine Geschichte durch wechselnde Perspektiven zu vervielfachen, und sieht darin eine Erweiterung der Möglichkeiten des Alltagsensembles in der Animation. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana: la prima serie TV di lunga durata della Pixar, un dramma corale che ritrae otto membri di una squadra di softball, ogni episodio da un punto di vista diverso. Gli studi sugli anime presentano la sua formula — uno studio cinematografico che tenta la narrazione seriale di lunga durata — come un nuovo esperimento di moltiplicazione di una storia attraverso punti di vista rotanti, ampliando le possibilità dell'insieme quotidiano nell'animazione. È una produzione americana."
   },
-  "popularity": 5.946,
+  "popularity": 7.9,
   "rating": 8.08,
   "providers": {
    "AD": {
@@ -216529,7 +216506,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die die Highschool-Jahre von Marvels Spider-Man in einem Stil neu zeichnet, der an die klassischen Comics erinnert. Die Anime-Forschung stellt die Anordnung – eine riesige Franchise kehrt zum Gefühl ihrer Ursprungsära zurück, verbunden mit Cel-Shading-Technik – als erneute Darlegung der Rolle der TV-Animation als „Einstieg“ für junge Zuschauer dar. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana che ridisegna gli anni di liceo dello Spider-Man della Marvel in uno stile che richiama i fumetti classici. Gli studi sugli anime presentano la sua formula — un franchise gigante che torna alla sensazione della sua epoca d'origine, unita alla tecnica del cel shading — come riaffermazione del ruolo dell'animazione televisiva come «ingresso» per i giovani spettatori. È una produzione americana."
   },
-  "popularity": 16.796,
+  "popularity": 15.232,
   "rating": 7.8,
   "providers": {
    "DE": {
@@ -216613,8 +216590,8 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie, die aus der Zombie-Episode von What If...? hervorging: eine Welt zombifizierter Helden. Die Anime-Forschung zeigt ihre Anordnung – Superhelden-Grammatik kreuzt sich mit Zombie-Grammatik – als Beleg für die wachsende Nachfrage nach Erwachsenenanimation und verzeichnet sie als eine Form der Serienentwicklung im Streaming-Zeitalter, bei der eine Anthologie-Episode zu einer eigenen Serie heranwächst. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana nata dall'episodio zombie di What If...?: un mondo di eroi zombificati. Gli studi sugli anime mostrano la sua formula — la grammatica dei supereroi che si incrocia con quella degli zombie — come prova della crescente domanda di animazione per adulti, e la registrano come una forma di sviluppo delle serie dell'era dello streaming, in cui un episodio antologico cresce fino a diventare una serie a sé. È una produzione americana."
   },
-  "popularity": 13.291,
-  "rating": 7.3,
+  "popularity": 13.313,
+  "rating": 7.286,
   "providers": {
    "AD": {
     "flatrate": [
@@ -217034,7 +217011,7 @@ window.ANIME_WORKS = [
    "de": "TMS Entertainments Adaption von Yuto Suzukis Manga unter der Regie von Masaki Watanabe: eine Actionkomödie über Alltag und Kämpfe eines legendären Killers im Ruhestand. Die Anime-Forschung würdigt sie als Trägerin der neuen Welle der Weekly Shōnen Jump dafür, Alltagswärme und Actionschärfe zusammenzuhalten, und zeigt ihr Thema – Stärke, die eine Familie schützt – als eine Form des zeitgenössischen Helden.",
    "it": "L'adattamento di TMS Entertainment del manga di Yuto Suzuki, diretto da Masaki Watanabe: una commedia d'azione sulla vita quotidiana e le battaglie di un leggendario sicario in pensione. Gli studi sugli anime la apprezzano, in quanto portatrice della nuova ondata di Weekly Shōnen Jump, per tenere insieme il calore quotidiano e la nitidezza dell'azione, e mostrano il suo tema — la forza che protegge una famiglia — come una forma dell'eroe contemporaneo."
   },
-  "popularity": 22.545,
+  "popularity": 20.068,
   "rating": 8.019,
   "providers": {
    "AD": {
@@ -217774,7 +217751,7 @@ window.ANIME_WORKS = [
    "de": "Studio Clutchs und anderer Adaption der Romane: ein Schwertkämpfer, der im Moment des Sieges über den Dämonenkönig in die Vergangenheit zurückkehrt und ein zweites Leben lebt. Die Anime-Forschung zeigt, wie sich die „Neustart“-Geschichte als etablierte Grammatik der Fantasy festsetzte, und verzeichnet ihren Helden – der mit der Erinnerung an das Scheitern wählt – innerhalb der Reifung der Stoffe der Massenära.",
    "it": "L'adattamento di Studio Clutch e altri dei romanzi: uno spadaccino che torna nel passato nel momento in cui sconfigge il re dei demoni, vivendo una seconda vita. Gli studi sugli anime mostrano come il racconto del «rifare» si sia affermato come grammatica consolidata del fantasy, e registrano il suo eroe — che sceglie con il ricordo del fallimento — nella maturazione dei temi dell'era della produzione di massa."
   },
-  "popularity": 11.462,
+  "popularity": 12.571,
   "rating": 6.923,
   "providers": {
    "AE": {
@@ -218125,7 +218102,7 @@ window.ANIME_WORKS = [
    "de": "Studio A-CATs Adaption der Romane: Ein als „klassenlos“ gebrandmarkter Junge erlangt durch Anstrengung Macht. Die Anime-Forschung liest das Werk als Kritik an einer Welt, in der Klasse und Fertigkeiten ein Leben bestimmen – eine Geschichte, die Stärke in Training statt in verliehenem Talent begründet, als Antwort auf ein Zeitalter der Cheat-Fähigkeiten.",
    "it": "L'adattamento di Studio A-CAT dei romanzi: un ragazzo bollato come «senza classe» ottiene il potere con lo sforzo. Gli studi sugli anime lo leggono come critica a un mondo in cui classe e abilità decidono una vita — una storia che fonda la forza sull'allenamento anziché sul talento concesso, in risposta a un'era di poteri cheat."
   },
-  "popularity": 5.025,
+  "popularity": 6.393,
   "rating": 6.197,
   "providers": {
    "AT": {
@@ -218335,7 +218312,7 @@ window.ANIME_WORKS = [
    "de": "ENGIs Adaption von Tsurara Eshūs Manga unter der Regie von Yasufumi Nakayama: ein Eiskunstlaufdrama über einen gescheiterten Läufer, der Trainer wird, und ein junges Mädchen. Die Anime-Forschung preist das Werk im In- und Ausland als Höhepunkt des Sport-Anime, der Technik und Gefühl darstellt, und erörtert seine Besessenheit, echte Laufbewegungen wiederzugeben, als Form des Respekts vor dem Stoff.",
    "it": "L'adattamento di ENGI del manga di Tsurara Eshū, diretto da Yasufumi Nakayama: un dramma sul pattinaggio artistico su un pattinatore fallito diventato allenatore e una ragazzina. Gli studi sugli anime lo acclamano, in patria e all'estero, come un punto alto dell'anime sportivo che ritrae tecnica e sentimento, e discutono la sua ossessione per la riproduzione del movimento reale del pattinaggio come forma di rispetto per il soggetto."
   },
-  "popularity": 18.282,
+  "popularity": 16.829,
   "rating": 8.21,
   "providers": {
    "AD": {
@@ -218757,10 +218734,15 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie: Marvel-Kurzfilme über Wakanda-Krieger, die durch die Geschichte Vibranium-Artefakte bergen. Die Anime-Forschung zeigt, wie eine riesige Franchise in der Kurzform die Geschichte ihrer eigenen Welt ausgräbt und damit die Möglichkeiten der Anthologie demonstriert, wobei unterschiedliche Stile jede Ära unterscheiden. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana: cortometraggi Marvel che seguono guerrieri del Wakanda nel recupero di artefatti di vibranio attraverso la storia. Gli studi sugli anime mostrano come un franchise gigante, usando la forma breve per scavare nella storia del proprio mondo, dimostri le possibilità dell'antologia, con stili diversi che distinguono ogni era. È una produzione americana."
   },
-  "popularity": 10.327,
-  "rating": 6.232,
+  "popularity": 9.953,
+  "rating": 6.22,
   "providers": {
    "AD": {
+    "flatrate": [
+     "Disney Plus"
+    ]
+   },
+   "AL": {
     "flatrate": [
      "Disney Plus"
     ]
@@ -219176,8 +219158,8 @@ window.ANIME_WORKS = [
    "de": "Lay-duces Adaption von Yuji Iwaharas Manga unter der Regie von Kiyotaka Taguchi: eine düstere Fantasy, in der einem König der Bestien ein Baby anvertraut wird. Die Anime-Forschung sieht den Kern in einer Struktur, die das Shōnen-Heldenbild von hinten kritisiert, und zeigt die Adaptionstechnik – eine schwere Seinen-Welt in TV-Grammatik zu tragen – als Aufgabe, Dunkelheit und Zugänglichkeit zusammenzuhalten.",
    "it": "L'adattamento di Lay-duce del manga di Yuji Iwahara, diretto da Kiyotaka Taguchi: un dark fantasy in cui a un re delle bestie viene affidato un bambino. Gli studi sugli anime ne trovano il nucleo in una struttura che critica da dietro l'immagine dell'eroe shōnen, e mostrano la sua tecnica di adattamento — portare un pesante mondo seinen nella grammatica televisiva — come il problema di tenere insieme oscurità e facilità di visione."
   },
-  "popularity": 10.327,
-  "rating": 8.0,
+  "popularity": 10.78,
+  "rating": 8.02,
   "providers": {
    "AE": {
     "flatrate": [
@@ -219539,8 +219521,8 @@ window.ANIME_WORKS = [
    "de": "Ajiados Adaption von Michiro Ueyamas Manga unter der Regie von Tetsuya Takeuchi: Ein 52-jähriger Beamter wird als Schurkin eines Otome-Spiels wiedergeboren. Die Anime-Forschung verzeichnet das Werk als Variante des Schurkinnen-Genres, deren Mittel – die Lebenserfahrung eines Mannes mittleren Alters kreuzt sich mit der Position eines Mädchens – über Generation und Geschlecht hinweg wirkt und die Breite des Genres zeigt.",
    "it": "L'adattamento di Ajiado del manga di Michiro Ueyama, diretto da Tetsuya Takeuchi: un funzionario di 52 anni rinato come la cattiva di un gioco otome. Gli studi sugli anime lo registrano come una variante del genere della villainess il cui dispositivo — l'esperienza di vita di un uomo di mezza età che si incrocia con la posizione di una ragazza — funziona attraverso generazione e genere, mostrando l'ampiezza del genere."
   },
-  "popularity": 7.885,
-  "rating": 7.384,
+  "popularity": 7.821,
+  "rating": 7.4,
   "providers": {
    "AT": {
     "flatrate": [
@@ -219750,8 +219732,8 @@ window.ANIME_WORKS = [
    "de": "Studio Comets Adaption der Alphapolis-Romane: Ein Mann in den Vierzigern, gefangen in einer missglückten Beschwörung, versucht das Leben durch Alchemie neu. Die Anime-Forschung ordnet das Werk in die Tradition des „Dinge-Machens“ ein, die eine Produktionsklasse zum Helden macht, und verzeichnet die Bejahung eines kampflosen Lebens als Beleg für die sich diversifizierenden Werte des Isekai.",
    "it": "L'adattamento di Studio Comet dei romanzi Alphapolis: un uomo sulla quarantina, coinvolto in un'evocazione riuscita male, riprova la vita attraverso l'alchimia. Gli studi sugli anime lo collocano nella linea del «fare cose» che pone una classe produttiva come eroe, e registrano la sua affermazione di una vita senza combattimento come prova della diversificazione dei valori dell'isekai."
   },
-  "popularity": 6.931,
-  "rating": 7.554,
+  "popularity": 6.526,
+  "rating": 7.6,
   "providers": {
    "AE": {
     "flatrate": [
@@ -220170,8 +220152,8 @@ window.ANIME_WORKS = [
    "de": "Studio Deens und Marvy Jacks Adaption der TO-Books-Romane: ein adliger Junge am Rand des Ruins, der aus Langeweile Magie meistert. Die Anime-Forschung stellt die Leichtigkeit seines Motivs – Zeitvertreib – als Schaffung eines Helden dar, der sich vom Durst nach Stärke unterscheidet, und verzeichnet das Nebeneinander von Slow-Life- und Aufstiegsgrammatik in der Ära der Massenproduktion.",
    "it": "L'adattamento di Studio Deen e Marvy Jack dei romanzi TO Books: un ragazzo nobile sull'orlo della rovina che padroneggia la magia per noia. Gli studi sugli anime presentano la leggerezza del suo motivo — ammazzare il tempo — come creatrice di un eroe distinto dalla sete di forza, e registrano la coesistenza delle grammatiche della vita lenta e dell'ascesa nell'era della produzione di massa."
   },
-  "popularity": 5.799,
-  "rating": 6.567,
+  "popularity": 7.325,
+  "rating": 6.6,
   "providers": {
    "AE": {
     "flatrate": [
@@ -220600,8 +220582,8 @@ window.ANIME_WORKS = [
    "de": "East Fish Studios Adaption der Romane: ein Mann in den Vierzigern, der durch eine Online-Shopping-Fähigkeit in einer anderen Welt Handel treibt. Die Anime-Forschung merkt an, wie die Idee – moderne Konsuminfrastruktur selbst als Cheat-Fähigkeit in die Fantasy zu tragen – den Berührungspunkt zwischen zeitgenössischem Lebensgefühl und Fantasy zeigt, und verzeichnet die Freuden des Werks als Geschichte des Handels.",
    "it": "L'adattamento di East Fish Studio dei romanzi: un uomo sulla quarantina che inizia a commerciare in un altro mondo grazie a un potere di acquisti online. Gli studi sugli anime rilevano come la sua idea — portare la stessa infrastruttura moderna dei consumi nella fantasy come abilità cheat — mostri il punto di contatto tra il senso della vita contemporanea e la fantasy, e registrano i suoi piaceri come storia di commercio."
   },
-  "popularity": 6.895,
-  "rating": 6.684,
+  "popularity": 5.92,
+  "rating": 6.7,
   "providers": {
    "AE": {
     "flatrate": [
@@ -221020,7 +221002,7 @@ window.ANIME_WORKS = [
    "de": "Bibury Animation Studios’ Adaption von Kenta Shinoharas Manga unter der Regie von Hiroshi Ikehata: ein Hexenmädchen und ein Junge mit Ogerkraft, die zusammenleben. Die Anime-Forschung ordnet das Werk in die Tradition der Liebeskomödien der Weekly Shōnen Jump ein und würdigt die Handwerkskunst, Gag und Romantik auszubalancieren – einschließlich der losen Verbindungen zum früheren Werk des Autors, SKET DANCE – als Technik der Adaption einer langen Serie.",
    "it": "L'adattamento di Bibury Animation Studios del manga di Kenta Shinohara, diretto da Hiroshi Ikehata: una ragazza strega e un ragazzo con il potere di un orco che vivono insieme. Gli studi sugli anime lo collocano nella linea della commedia romantica di Weekly Shōnen Jump e apprezzano la sua maestria nell'equilibrare gag e romance — inclusi i suoi legami sciolti con l'opera precedente dell'autore, SKET DANCE — come tecnica di adattamento di una lunga serializzazione."
   },
-  "popularity": 12.169,
+  "popularity": 11.895,
   "rating": 7.6,
   "providers": {
    "AD": {
@@ -221866,7 +221848,7 @@ window.ANIME_WORKS = [
    "de": "Studio Binds Adaption von Keiichiro Shibuyas Manga unter der Regie von Yoichi Fujita: ein Schulmädchen, das in die Welt des Mineraliensammelns hineingezogen wird. Die Anime-Forschung würdigt die Sorgfalt des Werks – als Eingang zur Mineralogie – bei der Darstellung von Sammelverfahren und der Schönheit der Stücke und erörtert die Verbindung von Bildungswert und Unterhaltung als neuen Endpunkt für Werke zum Thema Freude am Lernen.",
    "it": "L'adattamento di Studio Bind del manga di Keiichiro Shibuya, diretto da Yoichi Fujita: una studentessa attratta dal mondo della raccolta di minerali. Gli studi sugli anime apprezzano la sua cura — come ingresso alla mineralogia — nel ritrarre la procedura di raccolta e la bellezza degli esemplari, e discutono la sua unione di valore educativo e intrattenimento come un nuovo punto di arrivo per le opere sul tema della gioia di imparare."
   },
-  "popularity": 13.127,
+  "popularity": 11.417,
   "rating": 7.4,
   "providers": {
    "AE": {
@@ -222213,8 +222195,8 @@ window.ANIME_WORKS = [
    "de": "Quads Adaption von Nazuna Mikis Romanen: eine SF-Fantasy-Komödie, in der die Pläne eines Möchtegern-Bösewichts immer wieder zum Guten nach hinten losgehen. Die Anime-Forschung verzeichnet die große interstellare Bühne und die Struktur – über den Abstand zwischen Absicht und Ergebnis des Helden zu lachen – als Verschmelzung von SF-Grammatik mit Isekai-Grammatik, wobei auch die robotererfüllte Welt charakteristisch ist.",
    "it": "L'adattamento di Quad dei romanzi di Nazuna Miki: una commedia fantasy fantascientifica in cui i piani di un aspirante signore malvagio continuano a ritorcersi in bene. Gli studi sugli anime registrano il suo grande palcoscenico interstellare e la sua struttura — ridere del divario tra intenzione dell'eroe e risultati — come fusione della grammatica della fantascienza con quella dell'isekai, essendo caratteristico anche il suo mondo pieno di robot."
   },
-  "popularity": 6.734,
-  "rating": 7.148,
+  "popularity": 7.029,
+  "rating": 7.107,
   "providers": {
    "AE": {
     "flatrate": [
@@ -222659,7 +222641,7 @@ window.ANIME_WORKS = [
    "de": "Asahi Productions Adaption der Romane: ein Junge mit der Nieten-Fertigkeit „Fruitmaster“, der in Wahrheit unbegrenzt Fertigkeitsfrüchte essen kann. Die Anime-Forschung hebt das Design hervor – die etablierte Isekai-Struktur der „Nieten-Neubewertung“ durch das konkrete Mittel der Fertigkeitsfrüchte laufen zu lassen – und verzeichnet das Werk als Beleg dafür, dass die Grammatik der Massenära zur Formel wird.",
    "it": "L'adattamento di Asahi Production dei romanzi: un ragazzo con l'abilità scadente «Fruitmaster» che in realtà può mangiare frutti delle abilità illimitati. Gli studi sugli anime rilevano il suo design — far funzionare la struttura consolidata dell'isekai della «rivalutazione dello scadente» attraverso il dispositivo concreto dei frutti delle abilità — e lo registrano come prova che la grammatica dell'era di massa diventa formula."
   },
-  "popularity": 6.565,
+  "popularity": 6.872,
   "rating": 6.8,
   "providers": {
    "AE": {
@@ -223104,7 +223086,7 @@ window.ANIME_WORKS = [
    "de": "Makarias Adaption der Romane: ein verstoßener Heiler, der als lizenzloser „Dark Healer“ lebt. Die Anime-Forschung verzeichnet das Werk als Variante innerhalb des Verbannungsgenres, die auf medizinischer Expertise aufbaut, deren Geschichte – die Anerkennung der Fertigkeit eines Praktikers ohne Lizenz – zugleich Respekt vor dem Beruf und Kritik am System enthält.",
    "it": "L'adattamento di Makaria dei romanzi: un guaritore espulso che vive come «guaritore oscuro» senza licenza. Gli studi sugli anime lo registrano come una variante all'interno del genere dell'esilio costruita sull'esperienza medica, la cui storia — l'abilità di un praticante senza licenza che viene riconosciuta — contiene sia il rispetto per la professione sia la critica al sistema."
   },
-  "popularity": 9.765,
+  "popularity": 9.762,
   "rating": 7.349,
   "providers": {
    "AE": {
@@ -223488,8 +223470,8 @@ window.ANIME_WORKS = [
    "de": "J.C.STAFFs Adaption von Chisato Akatsukis Romanen: Ein in einem Dungeon verratener Junge gewinnt durch ein unbegrenztes Gacha Gefährten und nimmt Rache. Die Anime-Forschung verzeichnet das Werk als Fall, in dem der Stil des Web-Romans – ein Titel, der die ganze Geschichte erzählt – unverändert zum Gesicht des Anime wurde, und als Vertreter der dunklen Seite des Isekai in seiner Struktur aus Verrat und Rache.",
    "it": "L'adattamento di J.C.STAFF dei romanzi di Chisato Akatsuki: un ragazzo tradito in un dungeon ottiene compagni attraverso un gacha illimitato e si vendica. Gli studi sugli anime lo registrano come un caso in cui lo stile del web novel — un titolo che narra l'intera storia — è diventato immutato il volto dell'anime, e come rappresentante del lato oscuro dell'isekai nella sua struttura di tradimento e vendetta."
   },
-  "popularity": 7.82,
-  "rating": 8.158,
+  "popularity": 7.844,
+  "rating": 8.2,
   "providers": {
    "AT": {
     "flatrate": [
@@ -223700,8 +223682,8 @@ window.ANIME_WORKS = [
    "de": "MAHO FILMs Adaption von Fehu Kazunos Romanen unter der Regie von Tetsuya Yanagisawa: eine Zivilisation des Untergangs in der Welt eines Nation-Simulationsspiels zu führen. Die Anime-Forschung hebt den Versuch hervor, den „Management“-Blickwinkel des Simulationsspiels in die Anime-Erzählung zu übertragen, und verzeichnet die umgekehrte Komposition – eine böse Zivilisation als Protagonist – als neue Form der Strategiegeschichte.",
    "it": "L'adattamento di MAHO FILM dei romanzi di Fehu Kazuno, diretto da Tetsuya Yanagisawa: guidare una civiltà della rovina all'interno del mondo di un gioco di simulazione di nazioni. Gli studi sugli anime rilevano il suo tentativo di trasferire il punto di vista della «gestione» del gioco di simulazione nella narrativa anime, e registrano la sua composizione invertita — una civiltà malvagia come protagonista — come una nuova forma di racconto di strategia."
   },
-  "popularity": 5.068,
-  "rating": 7.369,
+  "popularity": 4.968,
+  "rating": 7.267,
   "providers": {
    "AE": {
     "flatrate": [
@@ -224081,7 +224063,7 @@ window.ANIME_WORKS = [
    "de": "Ein originaler Alltags-Anime von P.A.WORKS: Essen und Campusleben von Studentinnen, gezeichnet mit realen regionalen Landschaften. Die Anime-Forschung stellt das Werk als Frucht von P.A.WORKS’ angesammelter Darstellung von Arbeiten und Leben dar, gemacht als Originalprojekt, und bestätigt die Grammatik des Studios – Essensdarstellung als Schmiermittel von Beziehungen – als dessen Kernstil.",
    "it": "Un anime quotidiano originale di P.A.WORKS: il cibo e la vita universitaria di studentesse universitarie, disegnati con paesaggi regionali reali. Gli studi sugli anime lo presentano come il frutto della rappresentazione accumulata da P.A.WORKS del lavoro e della vita, realizzato come progetto originale, e confermano la grammatica dello studio — la rappresentazione del cibo come lubrificante delle relazioni — come suo stile centrale."
   },
-  "popularity": 9.71,
+  "popularity": 7.847,
   "rating": 7.6,
   "providers": {
    "AE": {
@@ -224495,7 +224477,7 @@ window.ANIME_WORKS = [
    "de": "domericas Adaption von Yūgo Kobayashis Manga unter der Regie von Kazuya Ichikawa: Ein Junge, der an Mathematik gescheitert ist, bringt Mathematik ins Kochen. Die Anime-Forschung markiert als bahnbrechend, dass die Verbindung der Felder – Mathematik und Küche – ins Zentrum der Geschichte gestellt wird, und ordnet das Werk als eines ein, das ein neues intellektuelles Vergnügen für Gourmetgeschichten schuf: Rezepte wie Formeln zu lesen.",
    "it": "L'adattamento di domerica del manga di Yūgo Kobayashi, diretto da Kazuya Ichikawa: un ragazzo che ha fallito in matematica porta la matematica in cucina. Gli studi sugli anime indicano come innovativo il posizionamento della connessione tra campi — matematica e cucina — al centro della storia, e lo collocano come un'opera che ha creato un nuovo piacere intellettuale per i racconti gastronomici: leggere le ricette come formule."
   },
-  "popularity": 7.442,
+  "popularity": 8.68,
   "rating": 7.4,
   "providers": {
    "AR": {
@@ -224730,8 +224712,8 @@ window.ANIME_WORKS = [
    "de": "ENISHIYAs Adaption von Taizan 5s Manga unter der Regie von Shinya Iino: ein schockierendes Werk, das Mobbing und Familienprobleme direkt konfrontiert und große Debatten und Empathie auslöste. Die Anime-Forschung behandelt es als Werk, das die Ethik der Darstellung von Gewalt und Hilflosigkeit um Kinder aufwarf, und verzeichnet seine Intensität – verdichtet in wenigen Episoden – als Höhepunkt der Adaption kurzer Web-Manga. Es wurde mit einem Hinweis zur Zuschauer-Diskretion ausgeliefert.",
    "it": "L'adattamento di ENISHIYA del manga di Taizan 5, diretto da Shinya Iino: un'opera scioccante che affronta direttamente bullismo e problemi familiari, suscitando ampio dibattito ed empatia. Gli studi sugli anime la trattano come un'opera che ha sollevato l'etica del ritrarre violenza e impotenza intorno ai bambini, e registrano la sua intensità — compressa in pochi episodi — come un punto alto dell'adattamento di brevi manga web. È stata diffusa con un avviso di discrezione per lo spettatore."
   },
-  "popularity": 10.991,
-  "rating": 8.8,
+  "popularity": 11.927,
+  "rating": 8.726,
   "providers": {
    "AE": {
     "flatrate": [
@@ -225111,8 +225093,8 @@ window.ANIME_WORKS = [
    "de": "FelixFilms Adaption der Romane: ein verbannter Weißmagier, der von einem S-Rang-Abenteurer aufgenommen wird. Die Anime-Forschung verzeichnet das Werk als Variante innerhalb des Verbannungsgenres mit dem Thema der Neubewertung einer Unterstützungsklasse und zeigt ihren Helden – der seine eigene Macht unterschätzt – als Formel der Massenproduktionsära, die zum Stil wurde.",
    "it": "L'adattamento di FelixFilm dei romanzi: un mago bianco bandito accolto da un avventuriero di rango S. Gli studi sugli anime lo registrano come una variante all'interno del genere dell'esilio a tema rivalutazione di una classe di supporto, e mostrano il suo eroe — che sottovaluta il proprio potere — come una formula dell'era della produzione di massa diventata stile."
   },
-  "popularity": 6.617,
-  "rating": 6.838,
+  "popularity": 6.361,
+  "rating": 6.8,
   "providers": {
    "AE": {
     "flatrate": [
@@ -225467,7 +225449,7 @@ window.ANIME_WORKS = [
    "de": "Eine amerikanische Animationsserie aus Kurzfilmen über zwei Gesetzlose, Asajj Ventress und Cad Bane. Die Anime-Forschung zeigt, wie eine riesige Franchise mit Kurzfilmen die persönlichen Geschichten ihrer Unterwelt ausgräbt und Lücken in der Geschichte der langen Serie füllt, wobei jede Episode mit unterschiedlicher Ära und Stil die Tiefe der Welt demonstriert. Es ist eine amerikanische Produktion.",
    "it": "Una serie animata americana di cortometraggi che ritrae due fuorilegge, Asajj Ventress e Cad Bane. Gli studi sugli anime mostrano come un franchise gigante, usando i cortometraggi per scavare nelle storie personali del suo mondo criminale, colmi le lacune nella storia della lunga serie, con l'era e lo stile diversi di ogni corto a dimostrare la profondità del mondo. È una produzione americana."
   },
-  "popularity": 6.238,
+  "popularity": 5.273,
   "rating": 7.191,
   "providers": {
    "AD": {
@@ -225891,7 +225873,7 @@ window.ANIME_WORKS = [
    "de": "BENTEN Films Adaption von Mikihisa Konishis Manga: Kämpfe zwischen denen, die die Talente vergangener Leben erben. Die Anime-Forschung hebt die Erfindung hervor – die Talente historischer Größen durch Wiedergeburt zu erben –, die historisches Wissen in ein narratives Mittel verwandelt, und beobachtet, wie sich die Verbindung von geschichtsdidaktischen Elementen mit der Shōnen-Kampfgrammatik durch die Adaption erweitert.",
    "it": "L'adattamento di BENTEN Film del manga di Mikihisa Konishi: battaglie tra coloro che ereditano i talenti di vite passate. Gli studi sugli anime rilevano la sua invenzione — ereditare i talenti di grandi figure storiche attraverso la reincarnazione — che trasforma la conoscenza storica in un dispositivo narrativo, e osservano come la sua unione di elementi di educazione storica alla grammatica di battaglia shōnen si ampli attraverso l'adattamento."
   },
-  "popularity": 7.983,
+  "popularity": 6.427,
   "rating": 4.85,
   "providers": {
    "AT": {
@@ -225935,6 +225917,9 @@ window.ANIME_WORKS = [
    "GG": {
     "flatrate": [
      "Hidive Amazon Channel"
+    ],
+    "buy": [
+     "Amazon Video"
     ]
    },
    "HK": {
@@ -226088,8 +226073,8 @@ window.ANIME_WORKS = [
    "de": "lapintracks Adaption von Agasawa Kouchas Manga: eine Schul-Liebeskomödie, in der zwei Gegensätze einander zu verstehen lernen, gezeichnet in weicher Animation. Die Anime-Forschung erwartet das Werk als Höhepunkt der jüngeren Liebeskomödie, die den Prozess des Verstehens selbst statt der Erfüllung der Liebe zum Thema nimmt, und hebt den Weg – ein in sozialen Medien geborener Manga wird verfilmt – als zeitgenössische Entstehungsweise von Werken hervor.",
    "it": "L'adattamento di lapintrack del manga di Agasawa Koucha: una commedia romantica scolastica in cui due opposti arrivano a comprendersi, disegnata con animazione morbida. Gli studi sugli anime la anticipano come un punto alto della recente commedia romantica che assume il processo stesso della comprensione, anziché il compimento dell'amore, come tema, e rilevano il suo percorso — un manga nato sui social media adattato per lo schermo — come un modo contemporaneo di nascere delle opere."
   },
-  "popularity": 19.22,
-  "rating": 8.643,
+  "popularity": 19.464,
+  "rating": 8.6,
   "providers": {
    "AE": {
     "flatrate": [
@@ -226484,8 +226469,8 @@ window.ANIME_WORKS = [
    "de": "NAZs Adaption der OVERLAP-Romane: ein Herr, der ein Dorf mit Produktionsmagie zu einer Festungsstadt heranwachsen lässt. Die Anime-Forschung stellt die Idee – die Kraft der „Produktion“ in Verteidigung und Entwicklung umzuwandeln – als lesbare Kritik an der kampfzentrierten Grammatik dar und verzeichnet das Werk als Beleg dafür, dass die Tradition der Verwaltungsgeschichten ihre Bühne erweitert.",
    "it": "L'adattamento di NAZ dei romanzi OVERLAP: un signore che fa crescere un villaggio fino a farne una città-fortezza con la magia della produzione. Gli studi sugli anime presentano la sua idea — convertire il potere della «produzione» in difesa e sviluppo — come critica leggibile alla grammatica centrata sul combattimento, e lo registrano come prova che la linea delle opere di governo amplia il suo palcoscenico."
   },
-  "popularity": 7.02,
-  "rating": 7.565,
+  "popularity": 9.469,
+  "rating": 7.6,
   "providers": {
    "AE": {
     "flatrate": [
@@ -226834,8 +226819,8 @@ window.ANIME_WORKS = [
    "de": "Bibury Animation Studios’ Adaption von NyanNyanFactorys Manga: die schlampigen Tage eines kettenrauchenden Katzen-Tiermenschen. Die Anime-Forschung stellt das Werk – ein in sozialen Medien beliebter Manga, verfilmt – als Versuch dar, eine Tradition des „schlampigen Alltags“ im Gegensatz zum sauberen Slice-of-Life aufzubauen, indem Schmutz und Faulheit in Komik verwandelt werden. Auch der Umgang mit einem Stoff, der Tabak einschließt, wird zum Diskussionspunkt.",
    "it": "L'adattamento di Bibury Animation Studios del manga di NyanNyanFactory: le giornate trasandate di un uomo-bestia gatto fumatore accanito. Gli studi sugli anime lo presentano — un manga popolare sui social media adattato per lo schermo — come un tentativo di costruire una linea della «vita quotidiana trasandata» opposta alla pulita slice of life, trasformando sporcizia e pigrizia in comicità. Anche il suo trattamento di un soggetto che include il tabacco diventa un punto di discussione."
   },
-  "popularity": 10.796,
-  "rating": 7.972,
+  "popularity": 12.01,
+  "rating": 7.973,
   "providers": {
    "AD": {
     "flatrate": [
@@ -227505,7 +227490,7 @@ window.ANIME_WORKS = [
    "de": "Die direkte Fortsetzung von „Mazinger Z“, die Go Nagai’s Reihe über Riesenroboter fortsetzt. Neben neuen Kombinationen und Waffen thematisierte die Serie einen Generationswechsel im Forschungslabor und etablierte damit das Format der Protagonistenfolge für Fortsetzungen. In der Anime-Forschung gilt sie als der Punkt, an dem die Roboter-Animes der 1970er Jahre lernten, eine Serie durch neue Bewaffnung und Generationswechsel am Leben zu erhalten.",
    "it": "Il sequel diretto di Mazinger Z, che porta avanti la serie sui robot giganti di Go Nagai. Oltre a introdurre nuove combinazioni e armi, la serie ha messo in scena un cambio della guardia presso il laboratorio di ricerca, consolidando il modello di successione dei protagonisti per i sequel. Gli studi sull’anime lo considerano il punto di svolta in cui gli anime sui robot degli anni ’70 hanno imparato a sostenere una serie attraverso nuovi armamenti e il ricambio generazionale."
   },
-  "popularity": 11.795,
+  "popularity": 14.719,
   "rating": 8.31,
   "providers": {
    "JP": {
@@ -227577,7 +227562,7 @@ window.ANIME_WORKS = [
    "de": "Entstanden durch Go Nagai und Toei Animation. Die Serie ist dafür bekannt, dass sie in Frankreich, Italien und anderen Teilen Europas zu einem weitaus größeren gesellschaftlichen Phänomen wurde als in ihrem Heimatland. In der Anime-Forschung wird sie als klassisches Beispiel dafür angeführt, dass sich die Bedeutung eines Werks beim heimischen und beim ausländischen Publikum umkehren kann – und dafür, wie die Sendeplanung eines Senders im Ausland den Ruf einer Serie prägen kann.",
    "it": "Creato da Go Nagai e Toei Animation. È famoso per essere diventato un fenomeno sociale di gran lunga più importante in Francia, in Italia e in altre parti d’Europa che nel proprio Paese d’origine. Gli studi sugli anime lo citano come il classico esempio di come la reputazione di un’opera possa essere diametralmente opposta tra il pubblico nazionale e quello estero — e di come la programmazione di un’emittente all’estero possa determinare la reputazione di una serie."
   },
-  "popularity": 21.423,
+  "popularity": 18.104,
   "rating": 7.7,
   "providers": {
    "BE": {
@@ -227660,8 +227645,8 @@ window.ANIME_WORKS = [
    "de": "Yoshiyuki Tominos Fortsetzung zu „Mobile Suit Gundam“: ein düsteres Ensemble-Drama, in dem ein Kriegsheld zusammenbricht und die Seiten ständig wechseln, wodurch das Bild vom Kampf zwischen Gut und Böse in Roboter-Animes entscheidend auf den Kopf gestellt wird. In der Anime-Forschung gilt der Film als Wendepunkt, an dem Roboter-Animes zu Dramen für ein erwachsenes Publikum wurden, und als Maßstab für die darauf folgende „Real-Robot“-Reihe.",
    "it": "Il sequel di *Mobile Suit Gundam* di Yoshiyuki Tomino: un cupo dramma corale in cui un eroe di guerra crolla psicologicamente e gli schieramenti cambiano continuamente, ribaltando definitivamente l’immagine del bene contro il male tipica degli anime sui robot. Gli studi sugli anime lo indicano come il punto di svolta in cui gli anime sui robot sono diventati drammi adatti a un pubblico adulto, nonché il punto di riferimento per la linea dei “real-robot” che ne è seguita."
   },
-  "popularity": 17.003,
-  "rating": 7.827,
+  "popularity": 15.387,
+  "rating": 7.717,
   "providers": {
    "AE": {
     "flatrate": [
@@ -228273,7 +228258,7 @@ window.ANIME_WORKS = [
    "de": "Eine direkte Fortsetzung von „Zeta Gundam“, deren Rückkehr zu einem leichteren Ton in den ersten Episoden das Publikum spaltete. Anhand von Judau Ashta und anderen Jungen wird der Krieg auf der Ebene des Alltags dargestellt. In der Anime-Forschung wird die Serie herangezogen, um das „Problem des Tons in Fortsetzungen“ zu untersuchen – nämlich wie der Stil einer Serie zwischen den Absichten des Regisseurs und den Anforderungen des Marktes schwankt.",
    "it": "Un sequel diretto di *Zeta Gundam*, il cui ritorno a un tono più leggero nei primi episodi ha diviso il pubblico. Attraverso Judau Ashta e gli altri ragazzi, la serie descrive la guerra dal punto di vista della vita quotidiana. Gli studi sull’anime la utilizzano per analizzare il “problema del tono nei sequel”, ovvero il modo in cui lo stile di una serie oscilla tra l’intento del regista e le esigenze del mercato."
   },
-  "popularity": 17.423,
+  "popularity": 16.813,
   "rating": 7.159,
   "providers": {
    "AE": {
@@ -228865,7 +228850,7 @@ window.ANIME_WORKS = [
    "de": "Der letzte TV-Gundam unter der Regie von Yoshiyuki Tomino im Universal Century, geprägt von miniaturisierten Mobile Suits und der Perspektive eines Jungen, der Opfer des Krieges ist. In der Anime-Forschung wird die Serie als langlaufende Serie interpretiert, die gleichzeitig eine Rückkehr zu den Ursprüngen und einen Generationswechsel anstrebt – eine Aufzeichnung des Gundam der 1990er Jahre, der zwischen Kommerz und Autorenfilm schwankt.",
    "it": "L’ultimo Gundam televisivo diretto da Yoshiyuki Tomino nell’Universal Century, caratterizzato da mobile suit in miniatura e dal punto di vista di un ragazzo vittima della guerra. Gli studi sull’anime lo interpretano come una serie di lunga durata che tenta al tempo stesso un ritorno alle origini e un passaggio generazionale — una testimonianza del Gundam degli anni ’90 in bilico tra commercialità e autorevolezza."
   },
-  "popularity": 14.358,
+  "popularity": 13.808,
   "rating": 7.0,
   "providers": {
    "JP": {
@@ -228935,7 +228920,7 @@ window.ANIME_WORKS = [
    "de": "Ein Nachfolger von „Super Dimension Fortress Macross“, in dem die Songs der Rockband Fire Bomber nicht mehr als Waffe, sondern als Kraft dienen, die die Herzen bewegt. Die Musik in den Mittelpunkt der Handlung zu stellen, wurde zum Maßstab für spätere Macross-Serien. In der Anime-Forschung gilt die Serie als Bindeglied zwischen der Idol-/Diva-Tradition und der Erzählgrammatik der „Kraft des Gesangs“.",
    "it": "Il seguito di *Super Dimension Fortress Macross* che ha trasformato le canzoni della rock band Fire Bomber in una forza capace di commuovere i cuori, piuttosto che in un'arma. Porre la musica al centro della trama è diventato lo standard per le successive serie di *Macross*. Gli studi sull'anime lo considerano il trait d'union tra la tradizione delle idol e delle dive e la grammatica narrativa del “potere della canzone”."
   },
-  "popularity": 19.919,
+  "popularity": 20.026,
   "rating": 6.9,
   "providers": {
    "AU": {
@@ -229060,8 +229045,8 @@ window.ANIME_WORKS = [
    "de": "Ein Gundam, der außerhalb von Tominos „Universal Century“ angesiedelt ist und Kampfkunst mit Krieg verbindet – ein Beweis dafür, dass das Gundam-Franchise die Erzählstrukturen von Kampfgeschichten, Sport und Jungen-Manga in sich aufnehmen kann. Die Anime-Forschung wertet dies als Ausgangspunkt des „alternativen Weges“ ein, auf dem eine langlebige Marke überlebt, indem sie Genres miteinander verbindet, anstatt sich auf eine einzige Welt festzulegen.",
    "it": "Un Gundam ambientato al di fuori dell’Universal Century di Tomino, che fondeva le arti marziali con la guerra — a dimostrazione del fatto che il marchio Gundam fosse in grado di assorbire gli elementi caratteristici delle storie di combattimento, dello sport e dei manga per ragazzi. Gli studi sull’anime lo considerano il punto di partenza del “percorso alternativo”, in cui un marchio di lunga durata sopravvive attraversando i generi invece di limitarsi a un unico universo."
   },
-  "popularity": 15.945,
-  "rating": 7.581,
+  "popularity": 14.215,
+  "rating": 7.6,
   "providers": {
    "AE": {
     "flatrate": [
@@ -229639,8 +229624,8 @@ window.ANIME_WORKS = [
    "de": "Die Serie, die Gundams Popularität im Ausland, vor allem in den Vereinigten Staaten, beflügelte. Die Geschichte von fünf Jungen, die sich mit Terrorismus und Krieg auseinandersetzen, sowie die ansprechenden Charakterdesigns erschlossen ein neues Publikum, darunter auch viele Frauen. In der Anime-Forschung gilt sie als internationaler Wendepunkt für Gundam – ein Beispiel dafür, wie japanische Anime durch eine Neubewertung im lokalen Kontext im Ausland an Bedeutung gewannen.",
    "it": "La serie che ha dato il via alla popolarità di Gundam all’estero, soprattutto negli Stati Uniti. La sua storia, incentrata sul terrorismo e sulla guerra vissuti da cinque ragazzi, e il fascino del design dei personaggi, hanno conquistato un nuovo pubblico, tra cui molte donne. Gli studi sugli anime la considerano il punto di svolta internazionale di Gundam: un esempio di espansione degli anime giapponesi grazie alla loro rivalutazione nei contesti locali all’estero."
   },
-  "popularity": 20.103,
-  "rating": 7.898,
+  "popularity": 19.857,
+  "rating": 7.9,
   "providers": {
    "AE": {
     "flatrate": [
@@ -230236,8 +230221,8 @@ window.ANIME_WORKS = [
    "de": "Eine Fortsetzung, die nach dem Ende von Akira Toriyamas Manga als eigenständige Anime-Fortsetzung produziert wurde und in der Goku erneut in einem Kinderkörper auf Abenteuerreise geht. Sie ist vor allem wegen der Diskussionen darüber in Erinnerung geblieben, inwieweit der ursprüngliche Autor noch Einfluss auf die Produktion hatte. In der Anime-Forschung wird sie als frühes Beispiel dafür diskutiert, wie im Zeitalter des Media-Mix die Frage aufkam, wer die Legitimität einer Geschichte trägt, sobald die Vorlage endet.",
    "it": "Un sequel realizzato come continuazione originale dell’anime dopo la conclusione del manga di Akira Toriyama, che vede Goku nuovamente impegnato in un’avventura nel corpo di un bambino. È ricordato anche per le discussioni su fino a che punto si sia estesa la supervisione dell’autore originale. Gli studi sull’anime lo considerano uno dei primi casi in cui, nell’era del media mix, è emersa la questione di chi detenga la legittimità di una storia una volta terminata l’opera originale."
   },
-  "popularity": 3.285,
-  "rating": 7.68,
+  "popularity": 2.825,
+  "rating": 7.7,
   "providers": {
    "AR": {
     "flatrate": [
@@ -230515,7 +230500,7 @@ window.ANIME_WORKS = [
    "de": "Die Handlung spielt in einer Welt, die nach einem Krieg verwüstet ist, und greift den Gundam selbst als „Erinnerung an den Krieg“ auf. Trotz der kurzen Ausstrahlungsdauer wuchs sein Ansehen im Nachhinein. In der Anime-Forschung gilt die Serie als Beispiel dafür, wie die „Gundam“-Reihe der 1990er Jahre eine selbstkritische Haltung gegenüber ihrer eigenen Geschichte einnahm – und für die Kluft, die sich zwischen der kommerziellen Resonanz während der Ausstrahlung und der späteren Neubewertung auftun kann.",
    "it": "Ambientato in un mondo devastato dalla guerra, la serie presenta lo stesso Gundam come un “ricordo della guerra”. Nonostante la breve durata della messa in onda, la sua fama è cresciuta in seguito. Gli studi sull’anime lo considerano un esempio di come il Gundam degli anni ’90 abbia assunto un atteggiamento autocritico nei confronti della propria storia — e del divario che può crearsi tra l’accoglienza commerciale durante la messa in onda e la successiva rivalutazione."
   },
-  "popularity": 12.131,
+  "popularity": 13.207,
   "rating": 7.0,
   "providers": {
    "JP": {
@@ -230587,7 +230572,7 @@ window.ANIME_WORKS = [
    "de": "Die langjährige Adaption von Gosho Aoyamas Krimi-Manga: eine nationale Institution. Ihr Konzept – in jeder Folge eigenständige Fälle, die parallel zu einem lang angelegten Handlungsbogen über eine geheimnisvolle Organisation verlaufen – hat dafür gesorgt, dass die Serie seit fast drei Jahrzehnten ausgestrahlt wird. Da die Kinofilme zu einem jährlichen Kassenschlager geworden sind, wird die Serie in der Anime-Forschung als repräsentatives Beispiel dafür angesehen, wie eine Langzeitserie als „ein Alltag, der niemals endet“ gestaltet wird.",
    "it": "L'adattamento di lunga durata del manga poliziesco di Gosho Aoyama: un'istituzione nazionale. La sua struttura — casi autonomi in ogni episodio che si intrecciano con un arco narrativo di ampio respiro incentrato su un'organizzazione misteriosa — ha garantito alla serie quasi tre decenni di presenza in onda. Con i suoi film diventati un appuntamento annuale al botteghino, gli studi sull'anime la considerano il caso emblematico di come gestire una serie di lunga durata come “una quotidianità che non finisce mai”."
   },
-  "popularity": 124.137,
+  "popularity": 99.609,
   "rating": 8.0,
   "providers": {
    "AE": {
@@ -231353,7 +231338,7 @@ window.ANIME_WORKS = [
    "de": "Eine „Dark-Hero“-Serie, die an Go Nagai’s „Devilman“-Universum anknüpft und eine Frau als Protagonistin in den Mittelpunkt stellt. Sie thematisiert die Grenze zwischen Mensch und Dämon sowohl auf körperlicher als auch auf gesellschaftlicher Ebene. In der Anime-Forschung wird sie als Beispiel dafür angesehen, wie ein Klassiker durch das Geschlechterbewusstsein einer neuen Ära neu interpretiert wird, und als Zeugnis für die sich erweiternden Ausdrucksmöglichkeiten des Late-Night-Anime.",
    "it": "Una serie dedicata a un eroe oscuro che riprende l’universo di Devilman di Go Nagai, con una donna come protagonista. Il racconto esplora il confine tra umano e demone sia a livello fisico che sociale. Gli studi sull’anime la considerano un esempio di rilettura di un titolo classico alla luce della consapevolezza di genere di una nuova era, nonché una testimonianza dell’ampliamento del territorio espressivo degli anime in seconda serata."
   },
-  "popularity": 10.619,
+  "popularity": 13.002,
   "rating": 7.4,
   "providers": {
    "JP": {
@@ -231431,8 +231416,8 @@ window.ANIME_WORKS = [
    "de": "Das Werk, das Yoshiyuki Tomino als Zusammenfassung von zwanzig Jahren „Gundam“ positionierte, basierte auf der kühnen Prämisse, alle bisherigen „Gundam“-Welten zu einer einzigen Geschichte zu vereinen. In der Anime-Forschung wird es als Versuch einer langjährigen Serie gewertet, ihr Multiversum zu einer einzigen „korrekten Geschichte“ zusammenzufügen, sowie als Wendepunkt in der künstlerischen Gestaltung durch die Mitwirkung des Industriedesigners Syd Mead.",
    "it": "L'opera che Yoshiyuki Tomino ha definito come la sintesi di vent'anni di Gundam, con l'audace premessa di unificare tutti i mondi di Gundam precedenti in un'unica storia. Gli studi sull'anime la considerano come il tentativo di una lunga serie di ricucire il proprio multiverso in un'unica \"storia corretta\" e come una svolta nella direzione artistica grazie alla partecipazione del designer industriale Syd Mead."
   },
-  "popularity": 14.463,
-  "rating": 6.632,
+  "popularity": 16.398,
+  "rating": 6.6,
   "providers": {
    "JP": {
     "flatrate": [
@@ -231504,7 +231489,7 @@ window.ANIME_WORKS = [
    "de": "Die erste TV-Adaption des Mangas von Yoshihiro Togashi. Unter der Regie von Kazuhiro Furuhashi wurden die Kämpfe und die psychologischen Auseinandersetzungen der Vorlage sorgfältig umgesetzt, wobei insbesondere der Handlungsbogen um das „Dark Tournament“ großes Lob erhielt. In der Anime-Forschung dient diese Adaption als Maßstab für Vergleiche mit der Version von 2011 – eine gelungene „Wiedergabe des Atems der Vorlage“ bei der Adaption eines Boys'-Mangas.",
    "it": "Il primo adattamento televisivo del manga di Yoshihiro Togashi. Sotto la regia di Kazuhiro Furuhashi, ha saputo rappresentare con cura le battaglie e le dinamiche psicologiche dell’opera originale, ottenendo particolari elogi per l’arco narrativo del Torneo Oscuro. Gli studi sull’anime lo utilizzano come punto di riferimento nei confronti con la versione del 2011: una riuscita “riproduzione del respiro dell’opera originale” nell’adattamento di un manga per ragazzi."
   },
-  "popularity": 42.017,
+  "popularity": 35.503,
   "rating": 8.368,
   "providers": {}
  },
@@ -231566,8 +231551,8 @@ window.ANIME_WORKS = [
    "de": "Der „Digimon“-Beitrag, der erstmals ein Kartenspiel und den Alltag von Kindern in den Vordergrund rückte und damit den Ton der Serie grundlegend veränderte. Chiaki J. Konakas bodenständige Drehbucharbeit wurde über den Rahmen einer Kindersendung hinaus gelobt. In der Anime-Forschung wird dies als repräsentatives Beispiel dafür diskutiert, wie ein Anime zur Spielzeugwerbung echte Autorenschaft erlangte.",
    "it": "L'episodio di Digimon che per primo ha messo in primo piano un gioco di carte e la realtà quotidiana dei bambini, cambiando profondamente il tono della serie. La sceneggiatura realistica di Chiaki J. Konaka ha ottenuto elogi che vanno ben oltre l'ambito di un programma per bambini. Gli studi sull'anime lo considerano un caso emblematico di anime promozionale per giocattoli che ha acquisito una vera e propria identità autoriale."
   },
-  "popularity": 15.066,
-  "rating": 8.554,
+  "popularity": 18.371,
+  "rating": 8.6,
   "providers": {
    "AE": {
     "flatrate": [
@@ -231955,7 +231940,7 @@ window.ANIME_WORKS = [
    "de": "Die erste TV-Adaption von Hiroyuki Takeis Manga, in deren Mittelpunkt Manta und sein Geistpartner Amidamaru stehen und die die für die Vorlage charakteristische Lässigkeit sowie deren Sichtweise auf Leben und Tod vermittelt. In der Anime-Forschung wird sie im Zusammenhang mit dem für diese Ära typischen Problem des „Aufholens mit einer unvollendeten Vorlage“ betrachtet – und als Ausgangspunkt für Überlegungen zu den Umständen, die später zur Entstehung eines Remakes führten, das der vollendeten Ausgabe treu blieb.",
    "it": "Il primo adattamento televisivo del manga di Hiroyuki Takei, incentrato su Manta e sul suo compagno spirituale Amidamaru, che trasmette la caratteristica disinvoltura dell’opera originale e la sua visione della vita e della morte. Gli studi sull’anime lo collocano nel contesto del problema tipico di quell’epoca, ovvero il “dover recuperare il ritardo rispetto a un’opera originale incompiuta”, e lo considerano un materiale utile per riflettere sulle condizioni che in seguito hanno portato alla realizzazione di un remake fedele all’edizione completa."
   },
-  "popularity": 22.648,
+  "popularity": 21.804,
   "rating": 8.5,
   "providers": {
    "AR": {
@@ -232157,8 +232142,8 @@ window.ANIME_WORKS = [
    "de": "Die erste TV-Adaption von Keisuke Itagakis Kampf-Manga, die die Todeskämpfe in der Untergrundarena und Bakis Entwicklung mit kräftigem Strich darstellt. In der Anime-Forschung wird sie im Vergleich zur späteren Netflix-Version als Beispiel dafür herangezogen, wie sich der körperliche Ausdruck in Kampf-Mangas – die Darstellung von „Gewicht“ bei Muskeln und Schlägen – im Laufe der Zeit weiterentwickelt hat.",
    "it": "Il primo adattamento televisivo del manga di combattimenti di Keisuke Itagaki, che descrive con mano pesante gli incontri all’ultimo sangue nelle arene clandestine e la crescita di Baki. Gli studi sull’anime lo citano, mettendolo a confronto con la successiva versione di Netflix, come testimonianza di come l’espressività corporea dei manga di combattimenti — che conferisce “peso” grafico ai muscoli e agli impatti — si sia evoluta nel tempo."
   },
-  "popularity": 16.821,
-  "rating": 7.845,
+  "popularity": 18.896,
+  "rating": 7.832,
   "providers": {}
  },
  {
@@ -232219,7 +232204,7 @@ window.ANIME_WORKS = [
    "de": "Ein mutiger Ansatz, bei dem sich die Kinder selbst in Digimon verwandeln und so die zentrale „Partner“-Beziehung der Serie von Grund auf neu gestalten. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie eine langjährige Serie bewusst ihre zentrale Beziehung aufbricht, um sich neu zu erfinden – und als Verschmelzung der Erzählstruktur des sich verwandelnden Helden mit der Erzählstruktur der Monsterzucht.",
    "it": "Un'opera audace in cui sono proprio i bambini a trasformarsi in Digimon, ricostruendo da zero il rapporto fondamentale di “partenariato” che è alla base della serie. Gli studi sull’anime la analizzano come un caso in cui una serie di lunga durata rompe deliberatamente il proprio rapporto centrale per rinnovarsi — e come un incrocio tra la logica dell’eroe che si trasforma e quella dell’allevamento dei mostri."
   },
-  "popularity": 15.403,
+  "popularity": 19.148,
   "rating": 8.0,
   "providers": {
    "AE": {
@@ -232619,8 +232604,8 @@ window.ANIME_WORKS = [
    "de": "Ein Spin-off von Studio Ghibli, in dem Baron, die Katzenfigur aus „Whisper of the Heart“, zur Hauptfigur erhoben wird. Als leichtes Abenteuer von Hiroyuki Morita nimmt der Film innerhalb des Ghibli-Katalogs die ungewöhnliche Position einer Fortsetzung bzw. Nebengeschichte ein. In der Anime-Forschung wird er als Beispiel dafür herangezogen, wie die Wiederverwendung von Figuren und die Erweiterung des Universums im Gesamtwerk eines nationalen Studios funktionierten.",
    "it": "Uno spin-off dello Studio Ghibli che vede come protagonista Baron, la statuetta di gatto apparsa in *Il sussurro del cuore*. Essendo un’avventura leggera firmata da Hiroyuki Morita, occupa la posizione insolita di sequel/storia parallela all’interno del catalogo dello Studio Ghibli. Gli studi sull’anime lo considerano un esempio di come il riutilizzo dei personaggi e l’espansione dell’universo narrativo abbiano funzionato all’interno dell’opera di uno studio nazionale."
   },
-  "popularity": 6.883,
-  "rating": 7.147,
+  "popularity": 7.274,
+  "rating": 7.145,
   "providers": {
    "AD": {
     "flatrate": [
@@ -233524,8 +233509,8 @@ window.ANIME_WORKS = [
    "de": "Die Serie, die den Erfolg von Gundam im 21. Jahrhundert begründete, schilderte den Krieg aus der Perspektive von Jungen auf gegnerischen Seiten und erreichte damit ein breites Publikum, darunter auch viele Frauen. In der Anime-Forschung gilt sie als Wendepunkt: Es begann die ernsthafte Verknüpfung mit anderen Medien wie Mobiltelefonen und dem Internet, und es brach eine Ära an, in der die Beliebtheit der Figuren maßgeblich über die Langlebigkeit eines Werks entschied.",
    "it": "La serie che ha determinato la popolarità di Gundam nel XXI secolo, raccontando la guerra attraverso le vicende di ragazzi schierati su fronti opposti e conquistando un vasto pubblico, tra cui molte donne. Gli studi sull’anime la considerano un punto di svolta: l’inizio di una vera e propria integrazione con i media, in particolare i telefoni cellulari e Internet, e l’avvento di un’era in cui la popolarità dei personaggi è diventata determinante per la longevità di un’opera."
   },
-  "popularity": 36.962,
-  "rating": 7.6,
+  "popularity": 32.022,
+  "rating": 7.478,
   "providers": {
    "AE": {
     "flatrate": [
@@ -234124,7 +234109,7 @@ window.ANIME_WORKS = [
    "de": "Ein umfassendes „Astro Boy“-Remake, das im 21. Jahrhundert nach dem Tod von Osamu Tezuka entstand. Durch die Verschmelzung von 3DCG und handgezeichneter Animation wurde das Grundthema der Koexistenz von Mensch und Roboter für ein neues technologisches Umfeld neu erzählt. In der Anime-Forschung wird es als Beispiel dafür herangezogen, wie ein nationaler Klassiker für jede Generation neu interpretiert wird und wie sein Thema des „Herzens“ für jedes technologische Zeitalter neu umgesetzt wird.",
    "it": "Un remake completo di Astro Boy realizzato nel XXI secolo, dopo la morte di Osamu Tezuka. Combinando la computer grafica 3D con l’animazione disegnata a mano, il film ha riproposto il tema fondamentale della convivenza tra esseri umani e robot in un nuovo contesto tecnologico. Gli studi sull’anime lo considerano un esempio di come un classico nazionale venga riproposto per ogni generazione e di come il suo tema del “cuore” venga reinterpretato in ogni era tecnologica."
   },
-  "popularity": 16.952,
+  "popularity": 17.207,
   "rating": 7.9,
   "providers": {
    "AR": {
@@ -234273,7 +234258,7 @@ window.ANIME_WORKS = [
    "de": "Eine Fortsetzung, die die Zukunft des City Hunter schildert und dabei Tsukasa Hojo’s eigenen Manga adaptiert, der als „eine andere Zukunft“ gezeichnet wurde. In der Anime-Forschung wird dies als seltener Fall diskutiert, in dem die Figuren einer beliebten Serie älter werden durften – und als Beispiel für die vom Autor gebilligte „parallele Zukunft“ als Methode der Handlungsgestaltung.",
    "it": "Un sequel che descrive il futuro del protagonista di City Hunter, tratto dal manga dello stesso Tsukasa Hojo, concepito come “un altro futuro”. Gli studi sull’anime lo considerano un caso raro in cui ai personaggi di una serie popolare è stato permesso di invecchiare — e un esempio di “futuro parallelo” approvato dall’autore come metodo di gestione della trama."
   },
-  "popularity": 10.568,
+  "popularity": 12.035,
   "rating": 6.3,
   "providers": {
    "IT": {
@@ -234350,7 +234335,7 @@ window.ANIME_WORKS = [
    "de": "Die erste TV-Adaption der „Fate“-Reihe, die sich von einem Doujin-Spiel von TYPE-MOON zu einem kommerziellen Franchise entwickelte. Sie machte das Konzept des Heiligen-Gral-Kriegs und die Beschwörung von Heldengeistern populär und wurde zum Ausgangspunkt für die spätere groß angelegte Erweiterung der Serie. In der Anime-Forschung wird sie als Wendepunkt angesehen: Ein aus der Doujin-Kultur stammendes IP, das in den Mittelpunkt des kommerziellen Anime-Geschäfts rückte.",
    "it": "Il primo adattamento televisivo della saga di Fate, nata da un gioco doujin di TYPE-MOON e poi trasformata in un franchise commerciale. Ha reso popolare l’ambientazione della Guerra del Santo Graal e l’evocazione degli spiriti eroici, diventando il punto di partenza per la successiva espansione su larga scala della serie. Gli studi sull’anime lo considerano un punto di svolta: un’opera nata nella cultura doujin che si è fatta strada fino a diventare protagonista dell’anime commerciale."
   },
-  "popularity": 18.591,
+  "popularity": 24.947,
   "rating": 7.244,
   "providers": {
    "AT": {
@@ -234489,7 +234474,7 @@ window.ANIME_WORKS = [
    "de": "Die fünfte Digimon-Serie, in der Jungen vorgestellt werden, die einer Organisation angehören, sowie ein neuer Evolutionsmechanismus namens „Digi-Soul“. In der Anime-Forschung wird sie als Teil der Entwicklung des Generationswechsels innerhalb der Serie betrachtet – ein Beispiel dafür, wie schwierig es ist, gleichzeitig ein älteres Publikum anzusprechen und zu den Wurzeln zurückzukehren.",
    "it": "La quinta serie di Digimon, che presenta dei ragazzi appartenenti a un’organizzazione e un nuovo meccanismo di evoluzione, il “Digi-Soul”. Gli studi sull’anime la considerano parte della storia del ricambio generazionale della serie: un caso che evidenzia la difficoltà di rivolgersi a un pubblico più adulto e, al contempo, di tornare alle origini."
   },
-  "popularity": 14.29,
+  "popularity": 15.768,
   "rating": 7.8,
   "providers": {
    "AE": {
@@ -234824,7 +234809,7 @@ window.ANIME_WORKS = [
    "de": "Eine Adaption des Prequel-Mangas, der vor den Ereignissen von „Fist of the North Star“ spielt und anhand der Kämpfe von Kenshiro Kasumi in Shanghai Einblicke in die Vergangenheit der Welt der Hauptgeschichte gewährt. In der Anime-Forschung wird dies als Beispiel für die „Prequel-Methode“ angesehen – die Erweiterung der Welt eines beliebten Werks in die Vergangenheit –, die sich zu einer etablierten Strategie zur Fortführung einer Serie entwickelt hat.",
    "it": "Un adattamento del manga prequel ambientato prima di “Fist of the North Star”, che approfondisce il passato dell’universo narrativo della storia principale attraverso le battaglie di Kenshiro Kasumi a Shanghai. Gli studi sull’anime lo considerano un esempio del “metodo prequel” — ovvero l’espansione a ritroso nel tempo dell’universo narrativo di un’opera popolare — che è diventato una strategia consolidata per garantire la continuità di una serie."
   },
-  "popularity": 11.5,
+  "popularity": 11.288,
   "rating": 6.7,
   "providers": {
    "BR": {
@@ -234939,7 +234924,7 @@ window.ANIME_WORKS = [
    "de": "Die erste „Gundam“-Serie wurde hauptsächlich von einem jungen Kreativteam gestaltet, dessen Mitglieder im 21. Jahrhundert geboren wurden, und setzt sich direkt mit aktuellen internationalen politischen Themen und Ressourcenfragen auseinander. In der Anime-Forschung wird sie als Serie gewürdigt, die wieder eine Verbindung zur heutigen Realität herstellt – und als Beispiel dafür, wie sich das neue „Split-Cour“-Ausstrahlungsformat auf die Erzählstruktur ausgewirkt hat.",
    "it": "La prima serie di Gundam, guidata principalmente da un giovane team creativo nato nel XXI secolo, affronta senza mezzi termini le questioni di politica internazionale contemporanea e quelle relative alle risorse. Gli studi sull’anime la considerano una serie che ristabilisce un legame con la realtà odierna, nonché un esempio di come il nuovo formato di trasmissione “split-cour” abbia influenzato la struttura narrativa."
   },
-  "popularity": 22.218,
+  "popularity": 18.761,
   "rating": 7.723,
   "providers": {
    "AE": {
@@ -235522,7 +235507,7 @@ window.ANIME_WORKS = [
    "de": "Eine digital remasterte, neu geschnittene Version von „Dragon Ball Z“, die sich enger an den Manga hält – eine seltene Serie, bei der der Protagonist eher der Schnitt als neues Filmmaterial ist. In der Anime-Forschung gilt sie als Symbol für eine Ära, in der die Wiederverwendung von Archivmaterial neben der Neuproduktion an Bedeutung gewann, und als Ausgangspunkt für Überlegungen zur Filmkonservierung und Wiedervermarktung.",
    "it": "Una versione di *Dragon Ball Z* rimasterizzata digitalmente e rimontata, che segue più fedelmente il manga — una serie rara il cui protagonista è il montaggio piuttosto che le nuove riprese. Gli studi sull’anime la considerano un simbolo dell’epoca in cui il riutilizzo di materiale d’archivio acquisì valore al pari delle nuove produzioni, nonché uno spunto di riflessione sulla conservazione e la ricommercializzazione dei film."
   },
-  "popularity": 20.711,
+  "popularity": 19.125,
   "rating": 7.5,
   "providers": {
    "AG": {
@@ -235838,7 +235823,7 @@ window.ANIME_WORKS = [
    "de": "Die sechste Digimon-Serie, die auf „DigiXros“-Kombinationen basiert und als Krieg zwischen Armeen dargestellt wird. In der Anime-Forschung gilt sie als Extremfall einer direkten Verknüpfung von Spielzeug-Gimmicks und erzählerischen Strategien – und als Teil der Geschichte, wie die Serie mit der Verlegung ihres Sendeplatzes ihr Publikum neu zusammensetzte.",
    "it": "La sesta serie di Digimon, incentrata sulle combinazioni “DigiXros” e rappresentata come una guerra tra eserciti. Gli studi sull’anime la considerano il caso estremo in cui gli espedienti legati ai giocattoli e le strategie narrative sono direttamente collegati, nonché parte della storia di come la serie abbia ridefinito il proprio pubblico con il cambiamento della fascia oraria di trasmissione."
   },
-  "popularity": 20.931,
+  "popularity": 20.123,
   "rating": 8.2,
   "providers": {
    "AR": {
@@ -236010,7 +235995,7 @@ window.ANIME_WORKS = [
    "de": "Ein ungewöhnlicher Gundam, der gemeinsam mit dem Spielehersteller Level-5 konzipiert wurde und eine Geschichte erzählt, die sich über ein Jahrhundert und drei Generationen einer Familie erstreckt. In der Anime-Forschung wird dies als Beispiel dafür angesehen, dass die Spannung im Hinblick auf die Urheberschaft umso größer ist, je enger die Verknüpfung zwischen Spielzeug und Spiel ist – und als Beleg dafür, wie eine langlebige Marke mit externen Partnern zusammenarbeitet.",
    "it": "Un insolito Gundam ideato in collaborazione con la società di videogiochi Level-5, che racconta una storia che abbraccia un secolo e tre generazioni di una stessa famiglia. Gli studi sull’anime lo considerano un caso in cui più il design è strettamente legato ai prodotti derivati (giocattoli e videogiochi), più forte è la tensione con la paternità artistica — e come testimonianza di come un marchio di lunga data pianifichi le proprie iniziative con partner esterni."
   },
-  "popularity": 17.287,
+  "popularity": 13.645,
   "rating": 8.5,
   "providers": {
    "JP": {
@@ -236079,7 +236064,7 @@ window.ANIME_WORKS = [
    "de": "Ein humorvolles Spin-off mit dem beliebten Rock Lee aus „Naruto“, das die ernste Welt der Vorlage durch Chibi-Darstellungen und Alltags-Komik neu interpretiert. In der Anime-Forschung wird es als Beispiel dafür herangezogen, wie ein Spin-off bei einer langjährigen Serie die Schwere der Hauptgeschichte relativiert und als Einstieg für jüngere Zuschauer dient.",
    "it": "Uno spin-off comico con protagonista il popolare Rock Lee di Naruto, che ricostruisce il mondo serio dell’opera originale attraverso la stilizzazione chibi e la comicità quotidiana. Gli studi sull’anime lo considerano un esempio di come, nel corso di una lunga serie, uno spin-off possa alleggerire la serietà della trama principale e fungere da punto di accesso per gli spettatori più giovani."
   },
-  "popularity": 28.166,
+  "popularity": 21.057,
   "rating": 6.4,
   "providers": {
    "AD": {
@@ -236832,7 +236817,7 @@ window.ANIME_WORKS = [
    "de": "Ein Remake des Films „Space Battleship Yamato“ aus dem Jahr 1974 mit moderner Bildtechnik und einer überarbeiteten Handlungslogik, das sowohl alte Fans als auch ein neues Publikum für sich gewinnen konnte; es wird oft als erfolgreiches Remake bezeichnet. In der Anime-Forschung wird es wegen der Ausgewogenheit zwischen Respekt vor dem Original und Erneuerung geschätzt und gilt als Wendepunkt bei der Kombination von Kinostart und anschließender Ausstrahlung im Fernsehen.",
    "it": "Un remake della serie “Space Battleship Yamato” del 1974, realizzato con tecnologie visive moderne e una logica narrativa rivisitata, che ha conquistato sia i fan di vecchia data che un nuovo pubblico; viene spesso citato come un remake di successo. Gli studi sull’anime lo apprezzano per l’equilibrio tra il rispetto per l’originale e il rinnovamento, e lo considerano un punto di svolta nella combinazione tra l’uscita nelle sale e la trasmissione televisiva."
   },
-  "popularity": 18.387,
+  "popularity": 19.323,
   "rating": 7.3,
   "providers": {
    "AR": {
@@ -237036,8 +237021,8 @@ window.ANIME_WORKS = [
    "de": "Die erste Anime-Adaption der „Danganronpa“-Spiele, bei der versucht wurde, die Deduktions- und Debattenelemente der Klassenprozesse in die zeitliche Struktur eines Animes einzubinden. In der Anime-Forschung wird sie im Rahmen der Media-Mix-Forschung als Beispiel für die Probleme der Komprimierung und Auswahl herangezogen, die entstehen, wenn die Spielregeln für Dialoge und die Darstellung von Beweisen aus einem Spiel in eine Animation übertragen werden.",
    "it": "Il primo adattamento anime dei videogiochi della serie Danganronpa, che ha cercato di adattare i processi di deduzione e dibattito delle “class trials” alla struttura temporale tipica degli anime. Gli studi sull’anime lo utilizzano, nell’ambito della ricerca sul media mix, come caso esemplificativo dei problemi di compressione e selezione che sorgono quando si traduce la grammatica del dialogo e la presentazione delle prove propria di un videogioco in un’animazione."
   },
-  "popularity": 14.491,
-  "rating": 7.58,
+  "popularity": 12.243,
+  "rating": 7.581,
   "providers": {
    "AG": {
     "flatrate": [
@@ -237366,7 +237351,7 @@ window.ANIME_WORKS = [
    "de": "Eine neue „Sailor Moon“-Serie, die originalgetreu nach dem Manga von Naoko Takeuchi neu adaptiert wurde. Das Bestreben, dem Original treu zu bleiben, ging einher mit einer Neubewertung der Version aus den 1990er Jahren. In der Anime-Forschung steht diese Serie im Mittelpunkt der Debatten über die Rückkehr zu den künstlerischen Elementen und der Handlung eines klassischen Shojo-Mangas bei Adaptionen.",
    "it": "Una nuova serie di Sailor Moon, fedelmente riadattata dal manga originale di Naoko Takeuchi. La scelta di rimanere fedeli all’opera originale è andata di pari passo con una rivalutazione della versione degli anni ’90. Gli studi sull’anime la collocano al centro dei dibattiti sul ritorno allo stile grafico e alla trama di un classico manga shojo negli adattamenti."
   },
-  "popularity": 17.666,
+  "popularity": 16.535,
   "rating": 8.143,
   "providers": {
    "AR": {
@@ -237635,7 +237620,7 @@ window.ANIME_WORKS = [
    "de": "Eine kanonische Fortsetzung von „Dragon Ball“ mit Storyentwürfen und Charakterdesigns von Akira Toriyama, die nach dem Erfolg der Kinofilme als Fernsehserie neu aufgelegt wurde und der Franchise weltweit wieder zu zeitgemäßer Beliebtheit verhalf. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie ein globales IP seine Legitimität wiederherstellt, indem die Beteiligung des ursprünglichen Autors in den Vordergrund gerückt wird, sowie als Beispiel für eine gleichzeitige internationale Markteinführung im Zeitalter des Streamings.",
    "it": "Un sequel canonico di Dragon Ball, con bozze della trama e disegni dei personaggi realizzati da Akira Toriyama, che è stato rilanciato come serie televisiva dopo il successo dei film, riportando il franchise alla popolarità mondiale di cui gode oggi. Gli studi sull’anime lo analizzano come un caso in cui un IP globale ha ricostruito la propria legittimità mettendo in primo piano il coinvolgimento dell’autore originale, nonché come esempio di lancio internazionale simultaneo nell’era dello streaming."
   },
-  "popularity": 24.397,
+  "popularity": 21.626,
   "rating": 8.205,
   "providers": {
    "AD": {
@@ -238209,8 +238194,8 @@ window.ANIME_WORKS = [
    "de": "Ein Spin-off, das die Welt von „Attack on Titan“ als Schulkomödie neu erschafft und dabei den zentralen Schrecken der Titanen aus der Hauptgeschichte gewagt durch Lacher über Schulessen und AGs ersetzt. In der Anime-Forschung wird dies als Beispiel dafür angesehen, welche Funktionen ein parodistisches Spin-off innerhalb einer ernsten Hauptserie erfüllt: Es baut Spannungen ab und verstärkt die Zuneigung zu den Figuren.",
    "it": "Uno spin-off che ricostruisce l’universo di “L’attacco dei giganti” sotto forma di commedia scolastica, sostituendo audacemente il terrore dei giganti, elemento centrale della trama principale, con risate sui pasti scolastici e sui club. Gli studi sull’anime lo considerano un esempio delle funzioni che uno spin-off parodistico può svolgere all’interno di una serie principale dal tono cupo: allentare la tensione e amplificare l’affetto per i personaggi."
   },
-  "popularity": 10.019,
-  "rating": 7.8,
+  "popularity": 11.749,
+  "rating": 7.84,
   "providers": {
    "AG": {
     "flatrate": [
@@ -238546,7 +238531,7 @@ window.ANIME_WORKS = [
    "de": "Ein „Gundam“, der die Perspektive von Kindersoldaten einnahm – unter der Regie von Tatsuyuki Nagai und nach einem Drehbuch von Mari Okada; seine schonungslosen Kampfszenen und die Geschichte einer Kindergemeinschaft brachten ihm innerhalb der Serie herausragende Anerkennung ein. In der Anime-Forschung gilt er als „Gundam des 21. Jahrhunderts“, der die Darstellung von Krieg neu definiert, sowie als hervorragendes Beispiel für das Spannungsfeld zwischen der künstlerischen Freiheit des Kreativteams und den Vorgaben der Marke.",
    "it": "Un Gundam che ha scelto di raccontare la storia dal punto di vista dei bambini soldato, con il regista Tatsuyuki Nagai e la sceneggiatrice Mari Okada; i suoi combattimenti crudi e la storia di una comunità di bambini gli hanno valso un successo eccezionale all’interno della serie. Gli studi sull’anime lo considerano un Gundam del XXI secolo che ha rinnovato il “modo di rappresentare la guerra” e un ottimo esempio della tensione tra l’autorealità del team creativo e il marchio."
   },
-  "popularity": 17.976,
+  "popularity": 17.825,
   "rating": 7.556,
   "providers": {
    "AE": {
@@ -239080,7 +239065,7 @@ window.ANIME_WORKS = [
    "de": "Ein neues „Macross“-Projekt, das sich um die Live-Auftritte der Gesangsgruppe Walküre dreht. In der Anime-Forschung wird es als der Punkt gewertet, an dem die Tradition der Diven mit den Regeln der Group-Idol-Ära verschmolz – und als Beispiel für einen Medienmix, bei dem sich die realen Live-Auftritte und der Anime gegenseitig verstärkten.",
    "it": "Un nuovo Macross incentrato sulle esibizioni dal vivo del gruppo musicale Walküre. Gli studiosi di anime lo considerano il punto di incontro tra la tradizione delle dive e la grammatica dell’era degli idol di gruppo, nonché un esempio di media-mix in cui le attività dal vivo nel mondo reale e l’anime stesso si sono rafforzati a vicenda."
   },
-  "popularity": 12.856,
+  "popularity": 12.385,
   "rating": 6.3,
   "providers": {
    "AU": {
@@ -239200,8 +239185,8 @@ window.ANIME_WORKS = [
    "de": "Eine neue Serie der nächsten Generation mit Boruto, dem Sohn der Hauptfigur aus „Naruto“, die sowohl für Zuschauer, die die Geschichte der Eltern kennen, als auch für ein neues junges Publikum konzipiert ist. In der Anime-Forschung wird sie als Beispiel dafür angesehen, dass der Generationswechsel einer langjährigen Serie sowohl innerhalb der Handlung als auch beim Publikum gleichzeitig stattfindet – und als ein Werk, das wegen des hohen Anteils an Anime-Originalmaterial kontrovers diskutiert wird.",
    "it": "Una nuova serie incentrata su Boruto, figlio del protagonista di Naruto, pensata sia per gli spettatori che conoscono la storia dei genitori sia per un nuovo pubblico di bambini. Gli studi sull’anime la considerano un caso in cui il passaggio generazionale di una lunga serie avviene contemporaneamente sia all’interno della trama che tra il pubblico, nonché un’opera oggetto di dibattito per l’ampia percentuale di contenuti originali rispetto all’anime."
   },
-  "popularity": 12.924,
-  "rating": 7.818,
+  "popularity": 10.581,
+  "rating": 7.8,
   "providers": {
    "AD": {
     "flatrate": [
@@ -240076,7 +240061,7 @@ window.ANIME_WORKS = [
    "de": "Die Verfilmung von Kore Yamazakis Fantasy-Roman durch WIT Studio schildert auf zurückhaltende Weise das Leben eines Mädchens, das an der Grenze zwischen der menschlichen und der magischen Welt steht, sowie das eines langlebigen Magiers, der sie bei sich aufnimmt. In der Anime-Forschung wird die Serie als Beispiel aus den späten 2010er Jahren gewürdigt, das die Vorstellung eines „achtsamen Lebens“ mit Fantasy verbindet, wobei die Bildsprache der Animation im Einklang mit der Ethik der Geschichte steht.",
    "it": "L'adattamento realizzato da WIT Studio del romanzo fantasy di Kore Yamazaki, che descrive con delicatezza la storia di una ragazza in bilico tra il mondo umano e quello magico e del mago longevo che la accoglie. Gli studiosi di anime lo considerano un esempio della fine degli anni 2010 che coniuga l'immaginario di una “vita attenta” con il genere fantasy, in cui la qualità dell'animazione è in sintonia con l'etica della storia."
   },
-  "popularity": 46.933,
+  "popularity": 42.793,
   "rating": 8.4,
   "providers": {
    "AD": {
@@ -240775,7 +240760,7 @@ window.ANIME_WORKS = [
    "de": "Der Anime entstand anlässlich des 50. Jahrestags des Debüts von „Ashita no Joe“ und übertrug dessen Erzählstruktur auf den in der nahen Zukunft angesiedelten Kampfsport „Megalobox“. Damit gelang es, gleichzeitig eine Hommage zu zollen und eine Erneuerung zu schaffen. In der Anime-Forschung wird er als Adaptionsmethode geschätzt, die den „Geist“ eines Klassikers zusammen mit dessen Schauplatz überträgt – sowie für ein visuelles Design, das bewusst eine handgezeichnete Textur beibehielt.",
    "it": "Realizzato in occasione del cinquantesimo anniversario dell’uscita di *Ashita no Joe*, il film ne riprende la struttura narrativa trasponendola nell’universo di *Megalobox*, uno sport da combattimento ambientato in un futuro prossimo. L’opera è riuscita a essere al tempo stesso un omaggio e un’opera di rinnovamento. Gli studiosi di anime la considerano un esempio di adattamento che trasferisce lo “spirito” di un classico insieme alla sua ambientazione, oltre che per un design visivo che ha volutamente mantenuto una texture disegnata a mano."
   },
-  "popularity": 15.596,
+  "popularity": 16.403,
   "rating": 7.9,
   "providers": {
    "AD": {
@@ -241505,7 +241490,7 @@ window.ANIME_WORKS = [
    "de": "Eine Fortsetzung, die eine alternative Zeitlinie von „Steins;Gate“ schildert und die Geschichte mutig aus einer Zukunft neu aufgreift, in der der Held gescheitert ist. Im Mittelpunkt steht der Versuch, die verzweigte Struktur eines Spiels in die Erzählstruktur eines Animes zu übertragen. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie der „Kanon“ innerhalb der „Science Adventure“-Werke konstruiert wird, deren Thema Verzweigungen und Entscheidungen sind.",
    "it": "Un sequel che descrive un’altra linea temporale di *Steins;Gate*, riprendendo con coraggio la storia da un futuro in cui il protagonista ha fallito. Il suo fulcro è il tentativo di tradurre la struttura ramificata di un videogioco nell’ordine narrativo di un anime. Gli studi sull’anime lo analizzano come un caso esemplare di come si costruisca il “canone” all’interno delle opere del genere “Science Adventure”, il cui tema centrale è proprio la ramificazione e la scelta."
   },
-  "popularity": 12.575,
+  "popularity": 14.497,
   "rating": 8.1,
   "providers": {
    "AR": {
@@ -241809,8 +241794,8 @@ window.ANIME_WORKS = [
    "de": "Ein Spin-off von „Sword Art Online“, das sich um das Schießspiel „Gun Gale Online“ und dessen zierliche Protagonistin LLENN dreht. Es basiert auf den Romanen von Keiichi Sigsawa und ist im Gegensatz zur Schwere der Hauptserie als rasante Wettkampfgeschichte konzipiert. In der Anime-Forschung wird es als Beispiel für das Spin-off-System betrachtet, bei dem ein anderer Autor die Welt eines großen IPs übernimmt – und dafür, wie eine gemeinsame Welt aufrechterhalten wird.",
    "it": "Uno spin-off di Sword Art Online incentrato sul gioco sparatutto Gun Gale Online e sulla sua minuta protagonista LLENN, tratto dai romanzi di Keiichi Sigsawa e realizzato come una vivace storia di competizione, in netto contrasto con la pesantezza della serie principale. Gli studi sull'anime lo considerano un esempio del sistema degli spin-off, in cui un altro autore eredita l'universo di un grande franchise, e di come venga mantenuto un universo condiviso."
   },
-  "popularity": 19.443,
-  "rating": 7.697,
+  "popularity": 14.774,
+  "rating": 7.7,
   "providers": {
    "AE": {
     "flatrate": [
@@ -242262,7 +242247,7 @@ window.ANIME_WORKS = [
    "de": "Eine Neuverfilmung des Shojo-Mangas von Natsuki Takaya, die nach Fertigstellung der Vorlage entstand und die zweite Hälfte des Mangas verfilmt, die in der Version von 1998 noch nicht behandelt wurde; sie gilt als gelungenes „vollständiges Remake“. In der Anime-Forschung wird sie als Beispiel dafür herangezogen, welche Voraussetzungen ein Remake erfüllt, wenn es auf der Grundlage einer abgeschlossenen Vorlage konzipiert werden kann – sowie für Praktiken der Weitergabe, einschließlich eines Generationswechsels bei den Synchronsprechern.",
    "it": "Un riadattamento del manga shojo di Natsuki Takaya realizzato dopo il completamento dell'opera originale, che porta sullo schermo la seconda metà della storia, mai trattata nella versione del 1998; è considerato un \"remake completo\" di successo. Gli studi sull'anime lo considerano un esempio delle condizioni che un remake può raggiungere quando viene concepito sulla base di un'opera originale già completata, nonché delle pratiche di eredità che includono un ricambio generazionale del cast di doppiatori."
   },
-  "popularity": 44.407,
+  "popularity": 38.829,
   "rating": 8.0,
   "providers": {
    "AD": {
@@ -243044,7 +243029,7 @@ window.ANIME_WORKS = [
    "de": "Eine Nebenhandlung, die die Welt von „Puella Magi Madoka Magica“ durch weitere Magical Girls erweitert und auf dem Smartphone-Spiel „Magia Record“ basiert. In der Anime-Forschung wird dies als Beispiel für einen Medienmix-Kreislauf diskutiert, bei dem eine aus einem Social Game stammende Geschichte wieder in einen TV-Anime einfließt – und wie das Thema „Erlösung“ des Hauptwerks in dieser Nebenhandlung variiert wird.",
    "it": "Una storia secondaria che amplia l’universo di *Puella Magi Madoka Magica* attraverso altre ragazze magiche, basata sul gioco per smartphone *Magia Record*. Gli studi sull’anime la analizzano come un caso di circolazione crossmediale in cui una storia nata in un social game torna a confluire in un anime televisivo — e di come il tema della “salvezza”, centrale nell’opera principale, venga reinterpretato in questa storia secondaria."
   },
-  "popularity": 24.244,
+  "popularity": 23.129,
   "rating": 6.9,
   "providers": {
    "AE": {
@@ -243686,7 +243671,7 @@ window.ANIME_WORKS = [
    "de": "Ein Reboot der Serie „Digimon Adventure“ aus dem Jahr 1999, der in der Smartphone-Ära angesiedelt ist, dabei jedoch das Grundgerüst der ursprünglichen Handlung beibehält und das Thema der vernetzten Gesellschaft neu aufgreift. In der Anime-Forschung wird dies als Beispiel dafür angesehen, wie bei einem Reboot einer klassischen Kinderserie die Themen angepasst werden, um sie an „die Realität der Kinder von heute“ anzupassen.",
    "it": "Un reboot di *Digimon Adventure* del 1999, ambientato nell’era degli smartphone, che mantiene la struttura narrativa dell’originale e ne rinnova il tema della società interconnessa. Gli studi sull’anime lo considerano un esempio di come il reboot di una serie classica per bambini sostituisca i propri temi per adattarli alla “realtà dei bambini di oggi”."
   },
-  "popularity": 22.614,
+  "popularity": 23.106,
   "rating": 7.6,
   "providers": {
    "AD": {
@@ -244374,8 +244359,8 @@ window.ANIME_WORKS = [
    "de": "Eine Fortsetzung von Rumiko Takahashis „Inuyasha“, in der die Töchter von Inuyasha und Sesshomaru die Hauptrollen spielen. Takahashi steuerte die Charakterentwürfe bei, während die Geschichte unter der Federführung der Anime-Produktion entstand. In der Anime-Forschung wird dies als Beispiel für das System der „nächsten Generation“ betrachtet – bei dem die Welt eines Hits aus der Heisei-Ära von einer Produktion der Reiwa-Ära übernommen wird – sowie für die sich wandelnden Formen der Beteiligung der ursprünglichen Autorin.",
    "it": "Un sequel di *Inuyasha* di Rumiko Takahashi, con protagoniste le figlie di Inuyasha e Sesshomaru. Takahashi ha contribuito alla creazione dei personaggi, mentre la trama è stata ideata dagli autori dell’anime. Gli studi sull’anime lo considerano un esempio del sistema del “capitolo di nuova generazione” — ovvero l’eredità dell’universo di un successo dell’era Heisei a una produzione dell’era Reiwa — e dell’evoluzione delle forme di coinvolgimento dell’autore originale."
   },
-  "popularity": 26.389,
-  "rating": 8.3,
+  "popularity": 24.561,
+  "rating": 8.29,
   "providers": {
    "AE": {
     "flatrate": [
@@ -244874,7 +244859,7 @@ window.ANIME_WORKS = [
    "de": "Ein Spin-off im Tagebuchformat, das den Alltagsaspekt von „That Time I Got Reincarnated as a Slime“ in den Vordergrund rückt; im Gegensatz zum Aufbau einer Nation in der Hauptgeschichte schildert es auf ruhige Weise das Essen und das Leben im Wechsel der Jahreszeiten. In der Anime-Forschung wird es als Beispiel dafür herangezogen, wie ein „Alltags-Spin-off“ die Tiefe einer Welt und die Verweildauer der Zuschauer innerhalb einer großen Serie verstärkt.",
    "it": "Uno spin-off in formato diario che tralascia l’aspetto quotidiano di *That Time I Got Reincarnated as a Slime*; in contrasto con la costruzione di una nazione presente nella storia principale, descrive con calma il cibo e la vita stagionale. Gli studi sull’anime lo considerano un esempio di come uno “spin-off quotidiano” contribuisca a dare spessore a un mondo e ad aumentare il tempo di permanenza degli spettatori all’interno di una grande serie."
   },
-  "popularity": 12.663,
+  "popularity": 13.223,
   "rating": 7.906,
   "providers": {
    "BA": {
@@ -245017,7 +245002,7 @@ window.ANIME_WORKS = [
    "de": "Der Film zum Prequel-Arc von „Jujutsu Kaisen“ mit Yuta Okkotsu in der Hauptrolle, der die Geschichte vor der Hauptserie in einem einzigen Film abschließt; er diente als Einstieg in die Fernsehserie. In der Anime-Forschung wird er als Beispiel für einen Prequel-Film diskutiert, der das gesamte Publikum einer Serie neu zusammenmischt, sowie für eine Ära, in der die Dichte der Animationen selbst den Erfolg an den Kinokassen bestimmt.",
    "it": "Il film dedicato all'arco narrativo prequel di *Jujutsu Kaisen*, con protagonista Yuta Okkotsu, che completa in un unico film la storia che precede la serie principale; ha fatto da trampolino di lancio per la serie televisiva. Gli studi sull'anime lo analizzano come un caso in cui un film prequel ha ridefinito l'intero pubblico di una serie, e come esempio di un'epoca in cui è proprio la densità dell'animazione a determinare il successo al botteghino."
   },
-  "popularity": 8.88,
+  "popularity": 9.892,
   "rating": 8.095,
   "providers": {
    "AD": {
@@ -246138,8 +246123,8 @@ window.ANIME_WORKS = [
    "de": "Die erste vollständige Neuverfilmung von Rumiko Takahashis Durchbruchwerk seit vierzig Jahren. Das Format, bei dem mehrere Kurzgeschichten in einer Folge zusammengefasst werden, sowie der Versuch, das Tempo der Gags aus der Vorlage mit modernen Produktionsmitteln wiederzugeben, sorgten für Aufsehen. In der Anime-Forschung wird die Serie als Beispiel dafür herangezogen, wie die Erzählweise romantischer Komödien aus der Showa-Ära vom Publikum der Reiwa-Ära aufgenommen wird – und als Beispiel für die Weitergabe klassischer Traditionen, einschließlich eines Generationswechsels bei den Synchronsprechern.",
    "it": "Il primo adattamento completo in quarant'anni dell'opera che ha segnato la svolta nella carriera di Rumiko Takahashi. Il suo formato, che consiste nel riunire diversi racconti brevi in un unico episodio, e il tentativo di riprodurre il ritmo serrato delle gag originali con le tecniche di produzione moderne, hanno attirato l'attenzione. Gli studi sull'anime lo considerano un caso esemplare di come la grammatica della commedia romantica dell'era Showa venga recepita dal pubblico dell'era Reiwa, nonché un esempio di eredità classica che include un ricambio generazionale dei doppiatori."
   },
-  "popularity": 35.377,
-  "rating": 6.8,
+  "popularity": 32.366,
+  "rating": 6.804,
   "providers": {
    "AG": {
     "flatrate": [
@@ -246488,7 +246473,7 @@ window.ANIME_WORKS = [
    "de": "Eine Fortsetzung von „The Seven Deadly Sins“, die sich um Percival und die vier Reiter der Apokalypse dreht und die Welt sowie die Figuren des Vorgängers übernimmt. In der Anime-Forschung wird dies als Beispiel für das „Erbschaftssystem“ betrachtet, bei dem eine langjährige wöchentliche Boys'-Manga-Serie in eine neue Serie und einen neuen Anime übergeht, die auf der Geschichte der „Elterngeneration“ aufbauen – sowie als Beispiel für die doppelte Struktur ihrer Leser und Zuschauer.",
    "it": "Un sequel di *The Seven Deadly Sins* incentrato su Percival e i Quattro Cavalieri dell’Apocalisse, che riprende l’universo narrativo e i personaggi dell’opera precedente. Gli studi sull’anime lo considerano un esempio del sistema di eredità attraverso il quale una lunga serie settimanale di manga per ragazzi dà vita a una nuova serializzazione e a un anime basati sulla “storia della generazione dei genitori” — nonché della doppia struttura del suo pubblico di lettori e spettatori."
   },
-  "popularity": 21.341,
+  "popularity": 19.516,
   "rating": 8.1,
   "providers": {
    "AD": {
@@ -247223,8 +247208,8 @@ window.ANIME_WORKS = [
    "de": "Ein neues „Dragon Ball“-Werk mit Story und Charakterdesigns von Akira Toriyama – eines der letzten Werke, an denen er mitgewirkt hat und das nach seinem Tod veröffentlicht wurde. Es handelt von Goku und seinen Freunden, die durch eine Verschwörung in Kinder verwandelt wurden, ganz im Stil der frühen Abenteuergeschichten. In der Anime-Forschung wird es als „Rückkehr zu den Wurzeln“ eines globalen IP und als Wendepunkt diskutiert, an dem das Serienmanagement begann, die Abwesenheit des Autors vorauszusetzen.",
    "it": "Una nuova opera di Dragon Ball con la trama e il design dei personaggi di Akira Toriyama — una delle ultime opere a cui ha collaborato, pubblicata dopo la sua morte. Racconta di Goku e dei suoi amici, trasformati in bambini a causa di un complotto, nello stile delle prime storie d’avventura. Gli studi sull’anime la considerano un “ritorno alle origini” di un franchise globale e un punto di svolta, in cui la gestione della serie ha iniziato a fare i conti con l’assenza dell’autore."
   },
-  "popularity": 32.732,
-  "rating": 8.201,
+  "popularity": 28.194,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -248081,7 +248066,7 @@ window.ANIME_WORKS = [
    "de": "Ein Gundam, der aus der ungewöhnlichen Zusammenarbeit zwischen Studio Khara und Sunrise hervorgegangen ist und sich durch eine gewagte Struktur auszeichnet, die Elemente einer alternativen Geschichte enthält, die „Mobile Suit Gundam“ selbst betreffen und das Kanon-Verständnis der Serie ins Wanken bringen. In der Anime-Forschung wird er als selbstreferenzieller Versuch einer langjährigen Marke gewertet, ihre eigene Entstehungsgeschichte neu zu schreiben – und als Beispiel für eine stilistische Verschmelzung, die durch die grenzüberschreitende Zusammenarbeit der Studios entstanden ist.",
    "it": "Un Gundam frutto dell’insolita collaborazione tra Studio Khara e Sunrise, caratterizzato da una struttura audace che include elementi di storia alternativa che toccano lo stesso *Mobile Suit Gundam*, scuotendo il canone della serie. Gli studi sull’anime lo considerano un tentativo autoreferenziale di un marchio di lunga data di riscrivere le proprie origini — nonché un esempio di fusione stilistica scaturita dalla collaborazione tra studi che superano i confini."
   },
-  "popularity": 17.53,
+  "popularity": 20.033,
   "rating": 7.292,
   "providers": {
    "AD": {
@@ -248790,8 +248775,8 @@ window.ANIME_WORKS = [
    "de": "Eine Adaption des „My Hero Academia“-Spin-off-Mangas, der die Randbereiche des Heldensystems der Hauptgeschichte anhand von nicht lizenzierten Selbstjustizlern beleuchtet. In der Anime-Forschung wird dies als Beispiel für die Funktion einer Nebenhandlung betrachtet – die Darstellung der Welt eines riesigen IP in zwei Ebenen, innerhalb und außerhalb des Systems – sowie dafür, wie eine Welt auch nach dem Ende der Hauptgeschichte weiterbesteht.",
    "it": "Un adattamento del manga spin-off di *My Hero Academia*, che descrive i margini del sistema eroico della storia principale attraverso figure di giustizieri senza licenza. Gli studi sull’anime lo considerano un esempio della funzione della storia secondaria — che delinea il mondo di un grande franchise in due livelli, all’interno e all’esterno del sistema — e di come un mondo continui a esistere anche dopo la conclusione della storia principale."
   },
-  "popularity": 24.375,
-  "rating": 7.7,
+  "popularity": 23.686,
+  "rating": 7.693,
   "providers": {
    "AD": {
     "flatrate": [
@@ -249625,8 +249610,8 @@ window.ANIME_WORKS = [
    "de": "Die Verfilmung des „Reze“-Arcs von „Chainsaw Man“. Der Wechsel des Regisseurs gegenüber der Fernsehserie und die Hinwendung zu einem künstlerischen Ansatz, der den Zeichnungen des Mangas näherkommt, sorgten für großes Aufsehen. In der Anime-Forschung steht der Film im Mittelpunkt der Debatten über die „Rückkehr zur Linie der Vorlage“ bei Adaptionen – und gilt als Beispiel dafür, wie ein Film das Ansehen einer Serie neu gestalten kann.",
    "it": "L'adattamento cinematografico dell'arco narrativo dedicato a Reze di *Chainsaw Man*. Il cambio di regista rispetto alla serie TV e il passaggio a un approccio artistico più vicino allo stile grafico del manga sono stati al centro dell'attenzione. Gli studi sull'anime lo collocano al centro dei dibattiti sul “ritorno alla linea originale” negli adattamenti — e lo considerano un caso in cui un film ha ridefinito la reputazione di una serie."
   },
-  "popularity": 21.642,
-  "rating": 8.557,
+  "popularity": 23.29,
+  "rating": 8.556,
   "providers": {
    "AE": {
     "flatrate": [
@@ -250247,8 +250232,8 @@ window.ANIME_WORKS = [
    "de": "Der erste Teil einer Kinofilm-Trilogie, die den letzten Handlungsbogen „Infinity Castle“ von „Demon Slayer“ adaptiert. Der Abschluss der Geschichte einer Fernsehserie durch eine Filmreihe erregte sowohl hinsichtlich der Einspielergebnisse als auch der erzählerischen Gestaltung Aufmerksamkeit. In der Anime-Forschung wird dies als ein Fall diskutiert, der den Übergang in eine Ära markiert, in der das letzte Kapitel eines TV-Animes „im Kino endet“, einschließlich des Zusammenhangs zwischen Animationsdichte und Laufzeit.",
    "it": "Il primo capitolo di una trilogia cinematografica tratta dall’arco narrativo finale di *Demon Slayer*, intitolato “Infinity Castle”. La scelta di concludere la storia di una serie televisiva attraverso una sequenza di film ha suscitato grande interesse sia dal punto di vista del botteghino che di quello della struttura narrativa. Gli studi sull’anime lo considerano un caso emblematico del passaggio a un’era in cui il capitolo finale di un anime televisivo “si conclude al cinema”, tenendo conto anche del rapporto tra densità animativa e durata del film."
   },
-  "popularity": 23.311,
-  "rating": 8.8,
+  "popularity": 23.997,
+  "rating": 8.784,
   "providers": {
    "AD": {
     "flatrate": [
@@ -251308,7 +251293,7 @@ window.ANIME_WORKS = [
    "de": "Eine Adaption von Keisuke Itagakis „Baki-Dou“ als Netflix-Streaming-Serie, in deren Mittelpunkt der geklonte Schwertkämpfer Musashi Miyamoto steht. In der Anime-Forschung wird dies als Beispiel dafür angesehen, wie eine langjährige Kampf-Manga-Serie sich weiterentwickelt, nachdem ihr Hauptschauplatz auf Streaming-Plattformen verlagert wurde – und als Beispiel dafür, welche Rolle das Motiv der „stärksten Figur der Geschichte“ bei der Fortführung einer Serie spielt.",
    "it": "Un adattamento di *Baki-Dou* di Keisuke Itagaki sotto forma di serie in streaming su Netflix, incentrata sul spadaccino clonato Musashi Miyamoto. Gli studi sull’anime la considerano l’evoluzione che una lunga serie di manga di combattimento assume dopo aver spostato il proprio campo di battaglia principale sulle piattaforme di streaming — e un esempio del ruolo che il espediente della “figura più forte della storia” svolge nel sostenere una serie."
   },
-  "popularity": 11.163,
+  "popularity": 12.551,
   "rating": 9.036,
   "providers": {
    "AD": {
@@ -252037,8 +252022,8 @@ window.ANIME_WORKS = [
    "de": "Ein Gedenkprojekt, das den „Beerus“-Handlungsbogen aus „Dragon Ball Super“ in einer überarbeiteten Form mit neuem Filmmaterial nacherzählt und als Aktualisierung der visuellen Elemente der Serie im Sinne des Vermächtnisses von Akira Toriyama präsentiert wird. In der Anime-Forschung wird dies als Wendepunkt für die „Neugestaltung“ von Archiven innerhalb eines globalen geistigen Eigentums sowie für den Umgang mit Legitimität nach dem Tod des Autors angesehen.",
    "it": "Un progetto commemorativo che ripropone l’arco narrativo dedicato al Dio della Distruzione Beerus di *Dragon Ball Super* in una versione rielaborata che include nuove scene, presentata come un aggiornamento degli elementi visivi della serie in linea con l’eredità di Akira Toriyama. Gli studiosi di anime lo considerano un punto di svolta per la “ricreazione” degli archivi all’interno di un IP globale e per la gestione della legittimità dopo la morte dell’autore."
   },
-  "popularity": 29.454,
-  "rating": 9.607,
+  "popularity": 30.336,
+  "rating": 9.603,
   "providers": {
    "AD": {
     "flatrate": [
@@ -252874,7 +252859,7 @@ window.ANIME_WORKS = [
    "de": "Der erste Film der Reihe „The Apothecary Diaries“ unter der Regie von Norihiro Naganuma wurde als nahezu eigenständige Geschichte im Spielfilmformat umgesetzt. In der Anime-Forschung wird er als Beispiel dafür angesehen, wie ein Hit des Streaming-Zeitalters mithilfe eines Films „die Reichweite“ und das Publikum erweitert – und wie die alltägliche Atmosphäre einer Serie in einem Film bewahrt werden kann.",
    "it": "Il primo film della serie *The Apothecary Diaries*, diretto da Norihiro Naganuma e realizzato come una storia quasi originale all’interno di una struttura da lungometraggio. Gli studi sull’animazione lo considerano un esempio di come un successo dell’era dello streaming utilizzi un film per ampliare “la portata del fenomeno” e il proprio pubblico, nonché di come l’atmosfera quotidiana di una serie possa essere preservata in un film."
   },
-  "popularity": 12.42,
+  "popularity": 10.87,
   "rating": 5.8,
   "providers": {}
  },
@@ -252937,8 +252922,8 @@ window.ANIME_WORKS = [
    "de": "Die erste Serie von „Tomorrow’s Joe“. Als Adaption des Mangas von Ikki Kajiwara und Tetsuya Chiba brachte sie die Geschichte eines jungen Mannes, der im Ring alles aufs Spiel setzt – sowie eine Erzählung über Durchhaltevermögen und Niederlage – in die TV-Anime-Welt der 1970er Jahre. In der Anime-Forschung gilt sie als Ursprung des „Sports-Guts“-Genres und als Wendepunkt, an dem das Wachstum eines Helden eher an Niederlagen als an Siegen gemessen wird.",
    "it": "La prima serie di *Tomorrow's Joe*. Adattamento del manga di Ikki Kajiwara e Tetsuya Chiba, ha portato sulla scena degli anime televisivi degli anni '70 la storia di un giovane che mette tutto in gioco sul ring — e un racconto di grinta e sconfitta. Gli studi sugli anime la considerano l'origine del genere \"sport-grinta\" e un punto di svolta in cui la crescita dell'eroe si misura attraverso la sconfitta piuttosto che attraverso la vittoria."
   },
-  "popularity": 36.841,
-  "rating": 8.4,
+  "popularity": 32.514,
+  "rating": 8.411,
   "providers": {
    "AR": {
     "flatrate": [
@@ -253176,7 +253161,7 @@ window.ANIME_WORKS = [
    "de": "„Lupin the Third – Teil I“, die Serie mit der grünen Jacke. Sie begann als knallharte Krimikomödie für Erwachsene, wandelte sich dann aber in den späteren Folgen deutlich, als Hayao Miyazaki und Isao Takahata zum Team stießen. In der Anime-Forschung wird sie als seltenes Beispiel für den Konflikt und die Weiterentwicklung der Autorenrollen innerhalb einer einzigen frühen Fernsehserie gewürdigt.",
    "it": "Lupin III - Parte I, la serie della giacca verde. Nata come una serie poliziesca dal tono crudo e cruda destinata a un pubblico adulto, ha subito un netto cambiamento negli episodi successivi con l’ingresso nello staff di Hayao Miyazaki e Isao Takahata. Gli studi sull’anime la considerano una testimonianza rara dello scontro e dell’evoluzione della paternità artistica all’interno di una singola serie televisiva degli esordi."
   },
-  "popularity": 75.813,
+  "popularity": 63.884,
   "rating": 8.0,
   "providers": {
    "AR": {
@@ -253507,7 +253492,7 @@ window.ANIME_WORKS = [
    "de": "Die erste Staffel von „Science Ninja Team Gatchaman“. Das fünfköpfige Team, die Mechas und der Kampf gegen ein Verbrechersyndikat prägten das Genre der sich verwandelnden Teamhelden im Fernsehen. In der Anime-Forschung gilt die Serie als Prototyp für die gesamte Reihe nachfolgender Teamhelden-Serien.",
    "it": "La prima serie “Science Ninja Team Gatchaman”. La sua squadra composta da cinque membri, i mecha e la lotta contro un’organizzazione criminale hanno definito le regole del genere delle serie televisive dedicate alle squadre di eroi trasformabili. Gli studi sugli anime la considerano il prototipo di tutta la tradizione delle serie dedicate alle squadre di eroi che sono seguite."
   },
-  "popularity": 36.192,
+  "popularity": 30.273,
   "rating": 8.374,
   "providers": {
    "CA": {
@@ -253616,7 +253601,7 @@ window.ANIME_WORKS = [
    "de": "Das erste „Space Battleship Yamato“. Seine Hin- und Rückreise nach Iscandar verwandelte die zunächst niedrigen Einschaltquoten durch Wiederholungen und eine Kinofassung in ein landesweites Phänomen. In der Anime-Forschung wird der Film als zentraler Wendepunkt angesehen, an dem Anime sich von Kinderunterhaltung zu Werken entwickelte, die auch von jungen Erwachsenen geschätzt wurden.",
    "it": "La prima “Nave da guerra spaziale Yamato”. Il suo viaggio di andata e ritorno verso Iscandar ha trasformato gli ascolti modesti in un vero e proprio fenomeno nazionale grazie alle repliche e alla versione cinematografica. Gli studi sull’anime la collocano al centro di quella svolta in cui l’anime è passato dall’essere un intrattenimento per bambini a diventare un genere apprezzato dai giovani adulti."
   },
-  "popularity": 19.566,
+  "popularity": 20.019,
   "rating": 7.575,
   "providers": {
    "JP": {
@@ -253688,7 +253673,7 @@ window.ANIME_WORKS = [
    "de": "„Lupin the Third Teil II“, die Serie mit der roten Jacke. Mit insgesamt 155 Folgen prägte sie das öffentliche Image von Lupin und machte ihn in Japan zu einem Begriff. In der Anime-Forschung gilt sie als repräsentatives Beispiel dafür, wie eine langlaufende Serie ihre Figur durch einen Kreislauf aus Wiederholungen und Kinofilmen zu einem nationalen Kulturgut macht.",
    "it": "Lupin III Parte II, la serie della giacca rossa. Con i suoi 155 episodi, ha consolidato l’immagine pubblica di Lupin e lo ha reso un personaggio famoso in tutto il Giappone. Gli studi sull’anime la considerano il caso emblematico di una serie di lunga durata che ha trasformato il proprio personaggio in un bene nazionale attraverso un ciclo di repliche e film cinematografici."
   },
-  "popularity": 75.813,
+  "popularity": 63.884,
   "rating": 8.0,
   "providers": {
    "AR": {
@@ -254019,7 +254004,7 @@ window.ANIME_WORKS = [
    "de": "„Space Battleship Yamato II“. Der Film überarbeitete die Bedrohung durch das Kometenreich und die Bedeutung von Kapitän Okitas Tod und legte damit die Themen der Serie – Liebe und Tod – fest. In der Anime-Forschung wird erörtert, wie das Ende des Films gegenüber dem Film „Farewell to Space Battleship Yamato“ umgestaltet wurde, was als frühes Beispiel für konkurrierende Erzählungen über verschiedene Medien hinweg gilt.",
    "it": "\"La nave da guerra spaziale Yamato II\". Il film ha rivisitato la minaccia dell'Impero delle Comete e il significato della morte del capitano Okita, definendo i temi dell'amore e della morte che caratterizzano la serie. Gli studi sull'anime analizzano come il finale sia stato rielaborato rispetto al film \"Addio alla nave da guerra spaziale Yamato\", considerandolo uno dei primi esempi di narrazioni concorrenti tra diversi media."
   },
-  "popularity": 19.566,
+  "popularity": 20.019,
   "rating": 7.575,
   "providers": {
    "JP": {
@@ -254091,7 +254076,7 @@ window.ANIME_WORKS = [
    "de": "Gatchaman II. Die Fortsetzung brachte Sosai X zurück und führte die schwerwiegenden Themen des Todes und der Rückkehr einer Figur ein. In der Anime-Forschung gilt die Serie als frühes Beispiel für eine Kinderheldenserie, die ihre narrative Ethik im Laufe einer Fortsetzung vertieft.",
    "it": "Gatchaman II. Il sequel ha riportato in scena Sosai X e ha introdotto temi impegnativi come la morte e il ritorno di un personaggio. Gli studi sull’anime lo considerano uno dei primi esempi di serie animata per bambini in cui l’etica narrativa viene approfondita nel corso di un sequel."
   },
-  "popularity": 36.192,
+  "popularity": 30.273,
   "rating": 8.374,
   "providers": {
    "CA": {
@@ -254200,7 +254185,7 @@ window.ANIME_WORKS = [
    "de": "„Gatchaman Fighter“, die dritte Serie. Neue Mechas und ein neuer Gegner bildeten den Abschluss der Saga. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie eine langjährige Helden-Franchise aus den 1970er Jahren den Spagat zwischen Spielzeugvermarktung und dem Abschluss ihrer Geschichte gemeistert hat.",
    "it": "Gatchaman Fighter, la terza serie. Nuovi mecha e un nuovo nemico hanno concluso la saga. Gli studi sull’anime la considerano un caso esemplare di come una longeva serie di supereroi degli anni ’70 sia riuscita a trovare un equilibrio tra il merchandising dei giocattoli e la conclusione della propria storia."
   },
-  "popularity": 36.192,
+  "popularity": 30.273,
   "rating": 8.374,
   "providers": {
    "CA": {
@@ -254309,7 +254294,7 @@ window.ANIME_WORKS = [
    "de": "„Space Battleship Yamato III“. Die dritte Staffel erweiterte den Handlungsrahmen auf galaktische Dimensionen, ausgehend von einer Krise im Sonnensystem. In der Anime-Forschung wird das Werk als Beispiel dafür angesehen, an dem sich sowohl die Erweiterung des Weltentwurfs, die mit der Langlebigkeit einer erfolgreichen Serie einhergeht, als auch deren Grenzen ablesen lassen.",
    "it": "Space Battleship Yamato III. La terza serie ha ampliato l'ambientazione su scala galattica, incentrata su una crisi nel sistema solare. Gli studi sull'anime la considerano un'opera in cui è possibile cogliere sia l'espansione della costruzione del mondo che deriva dalla longevità di una serie di successo, sia i suoi limiti."
   },
-  "popularity": 19.566,
+  "popularity": 20.019,
   "rating": 7.575,
   "providers": {
    "JP": {
@@ -254381,8 +254366,8 @@ window.ANIME_WORKS = [
    "de": "„Tomorrow’s Joe 2“, die ein Jahrzehnt später gedrehte Fortsetzung. Der Film erzählt von Joes Comeback, bei dem er noch immer unter den Folgen seines tödlichen Kampfes gegen Toru Rikiishi leidet, wobei Osamu Dezaki als Regisseur die Ästhetik von Standbildern und Nachbildern noch weiter vorantreibt. In der Anime-Forschung wird der Film als Beispiel dafür angeführt, wie eine lange aufgeschobene Fortsetzung die Erinnerung des Publikums an das Original zum eigentlichen Thema des Werks machte.",
    "it": "“Tomorrow’s Joe 2”, il sequel realizzato un decennio dopo. Il film racconta il ritorno di Joe, ancora segnato dalle ferite riportate nel fatale incontro con Toru Rikiishi, con la regia di Osamu Dezaki che spinge ancora oltre l’estetica dei fotogrammi fissi e delle immagini residue. Gli studi sull’anime lo citano come un caso in cui un sequel a lungo rimandato ha trasformato il ricordo che il pubblico aveva dell’originale nel tema centrale dell’opera stessa."
   },
-  "popularity": 36.841,
-  "rating": 8.4,
+  "popularity": 32.514,
+  "rating": 8.411,
   "providers": {
    "AR": {
     "flatrate": [
@@ -254620,7 +254605,7 @@ window.ANIME_WORKS = [
    "de": "„Lupin III, Teil III“, die Serie mit der rosa Jacke. Ein experimenteller Beitrag, der die Pop-Ästhetik der 1980er Jahre aufgriff und die Regeln für Zeichnung und Regie lockerte. In der Anime-Forschung gilt er als Wendepunkt, der verdeutlicht, wie sich der Hausstil einer Serie mit den Modetrends ihrer Zeit wandelt.",
    "it": "Lupin III - Parte III, la serie della giacca rosa. Un episodio sperimentale che ha assorbito le tendenze pop degli anni ’80 e ha allentato le regole del disegno e della regia. Gli studi sull’anime lo considerano un punto di svolta che mostra come lo stile caratteristico di un franchise si trasformi seguendo le mode del proprio tempo."
   },
-  "popularity": 75.813,
+  "popularity": 63.884,
   "rating": 8.0,
   "providers": {
    "AR": {
@@ -254952,7 +254937,7 @@ window.ANIME_WORKS = [
    "de": "Der erste „City Hunter“. Ryo Saebas Mischung aus Lüsternheit und Ernsthaftigkeit prägte den Stil der urbanen Anime der späten 1980er Jahre. Die Anime-Forschung schätzt den unverwechselbaren Rhythmus, der dadurch entsteht, dass der Charakter des Mangas an die Sendezeiten und Sendevorgaben des Fernsehens angepasst wird.",
    "it": "Il primo City Hunter. Il mix di lascivia e serietà di Ryo Saeba ha dato vita allo stile degli anime urbani della fine degli anni ’80. Gli studi sugli anime apprezzano il ritmo caratteristico nato dalla trasposizione dell’atmosfera del manga nei tempi di trasmissione televisiva e nei codici di messa in onda."
   },
-  "popularity": 34.935,
+  "popularity": 32.518,
   "rating": 7.8,
   "providers": {
    "AU": {
@@ -255107,7 +255092,7 @@ window.ANIME_WORKS = [
    "de": "City Hunter 2. Die Fortsetzung vertiefte die Beziehung zwischen Ryo und Kaori und verlieh den Dramen rund um den „Auftraggeber der Woche“ mehr Gewicht. In der Anime-Forschung wird dies als eine Technik langjähriger Serien diskutiert, mit der das episodische Format aufrechterhalten wird, während ausschließlich die Beziehungen zwischen den Figuren weiterentwickelt werden.",
    "it": "City Hunter 2. Il sequel ha approfondito il rapporto tra Ryo e Kaori e ha dato maggiore risalto alle vicende legate al “cliente della settimana”. Gli studi sull’anime lo considerano una tecnica tipica delle serie di lunga durata per mantenere un formato episodico, concentrandosi esclusivamente sull’evoluzione delle relazioni tra i personaggi."
   },
-  "popularity": 34.935,
+  "popularity": 32.518,
   "rating": 7.8,
   "providers": {
    "AU": {
@@ -255262,7 +255247,7 @@ window.ANIME_WORKS = [
    "de": "„City Hunter 3“ ist eine kompakte dritte Staffel, die in einem kürzeren „Cour“ produziert wurde. In der Anime-Forschung wird die Serie als Beispiel dafür angesehen, wie eine beliebte Franchise ihren Stil beibehält und sich gleichzeitig an veränderte Sendeformate anpasst.",
    "it": "City Hunter 3, una terza stagione compatta realizzata in un formato più breve. Gli studi sull’anime la considerano un esempio di franchise popolare che ha saputo mantenere il proprio stile pur adattandosi ai mutevoli formati di trasmissione."
   },
-  "popularity": 34.935,
+  "popularity": 32.518,
   "rating": 7.8,
   "providers": {
    "AU": {
@@ -255416,7 +255401,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z: Die Saiyajin-Saga. Gokus Tod und die Ankunft seines Sohnes Gohan verliehen der Geschichte neue Dynamik und eine neue Dimension. In der Anime-Forschung gilt dies als Wendepunkt, an dem eine Shonen-Manga-Adaption den Tod des Helden gleich zu Beginn ihrer Geschichte einführte.",
    "it": "Dragon Ball Z: la Saga dei Saiyan. La morte di Goku e l'arrivo di suo figlio Gohan hanno dato nuovo slancio alla storia, ampliandone la portata. Gli studi sull'anime la considerano il punto di svolta in cui un adattamento di un manga shonen ha collocato la morte dell'eroe all'inizio della propria storia."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -255803,7 +255788,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z: Die Namek-Saga. Durch die Verlagerung des Handlungsschauplatzes ins Weltall wurde die Jagd nach den Dragon Balls zu einem Kampf von planetarem Ausmaß. In der Anime-Forschung wird dies als klassisches Verfahren bezeichnet, mit dem eine lange Serie durch die Erweiterung ihres Handlungsschauplatzes ihre Lebensdauer verlängert.",
    "it": "Dragon Ball Z: la saga di Namek. Lo spostamento dell'ambientazione nello spazio ha trasformato la caccia alle sfere del drago in una lotta su scala planetaria. Gli studi sull'anime lo descrivono come il metodo classico con cui una serie di lunga durata prolunga la propria vita attraverso l'espansione dell'ambientazione."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -256191,7 +256176,7 @@ window.ANIME_WORKS = [
    "de": "„City Hunter ’91“, die vierte Staffel, mit der die Fernsehserie endete. In der Anime-Forschung wird sie als ein Werk betrachtet, an dem sich ablesen lässt, wie sich das Modell des urbanen Hardboiled-Anime der 1980er Jahre vor dem Hintergrund des gewandelten Zeitgeistes der 1990er Jahre verabschiedete.",
    "it": "City Hunter '91, la quarta serie che ha concluso la trasmissione televisiva. Gli studi sull'anime la considerano un'opera in cui è possibile cogliere come il modello di anime urbano hard-boiled degli anni '80 abbia fatto il suo addio nel clima mutato degli anni '90."
   },
-  "popularity": 34.935,
+  "popularity": 32.518,
   "rating": 7.8,
   "providers": {
    "AU": {
@@ -256345,7 +256330,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z: Die Freezer-Saga. Gokus Erwachen als Super-Saiyajin hat die Regeln der Verwandlung und der Kraftsteigerung in Manga-Adaptionen als Kampfmanga festgeschrieben. Die Anime-Forschung befasst sich mit der Frage, wie der Anime die berühmten Szenen des Mangas ausweitete, um die Spannung aufrechtzuerhalten.",
    "it": "Dragon Ball Z: la saga di Freezer. Il risveglio di Goku come Super Saiyan ha ridefinito le regole della trasformazione e dell’escalation di potenza negli adattamenti manga dedicati ai combattimenti. Gli studi sull’anime considerano come questione fondamentale il modo in cui l’anime abbia ampliato le famose scene del manga per mantenere vivo l’entusiasmo."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -256732,7 +256717,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z: Die Android-Saga. Trunks’ Warnung aus der Zukunft und das Zeitreisegerät verliehen der Geschichte eine Science-Fiction-Dimension. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie sich eine auf Kämpfe ausgerichtete Serie durch die Komplexifizierung ihrer Erzählstruktur neu erfindet.",
    "it": "Dragon Ball Z: la saga degli Androidi. L'avvertimento di Trunks dal futuro e il dispositivo per viaggiare nel tempo hanno conferito alla storia una dimensione fantascientifica. Gli studi sull'anime la citano come esempio di serie incentrata sui combattimenti che si rinnova complicando la propria struttura narrativa."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -257119,7 +257104,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z: Die erste Hälfte der Cell-Saga. Zahlreiche Androiden und Cell, ein Gegner, der sich weiterentwickelt, sorgten dafür, dass sich die Machtverhältnisse ständig neu ordneten. In der Anime-Forschung wird das Konzept gewürdigt, bei dem die Verwandlungen des Gegners selbst zur strukturellen Grundlage der Handlung werden.",
    "it": "Dragon Ball Z: la prima metà della saga di Cell. I numerosi androidi e Cell, un nemico in continua evoluzione, hanno continuamente stravolto la gerarchia di potere. Gli studi sull’anime apprezzano la struttura narrativa in cui le trasformazioni del nemico stesso diventano il fulcro della trama."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -257506,7 +257491,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z: Die Cell-Games-Saga. Der Generationswechsel zugunsten von Gohan erreichte seinen Höhepunkt und brachte die Vater-Sohn-Geschichte zum Abschluss. In der Anime-Forschung gilt dies als repräsentativer Höhepunkt der Nachfolge in langjährigen Kampf-Animes.",
    "it": "Dragon Ball Z: la saga dei Giochi di Cell. Il passaggio di testimone generazionale a Gohan ha raggiunto il suo culmine, portando a compimento la storia tra padre e figlio. Gli studi sull’anime la considerano il culmine rappresentativo del tema della successione negli anime di combattimento di lunga durata."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -257893,7 +257878,7 @@ window.ANIME_WORKS = [
    "de": "Yu Yu Hakusho: Die Saga des Geisterdetektivs. Die Eröffnungsszene – ein toter Held, der als Geisterdetektiv wieder zum Leben erweckt wird – hat die Art und Weise verändert, wie Shonen-Geschichten ihr Publikum in ihren Bann ziehen. In der Anime-Forschung gilt die Serie als Ausgangspunkt für die Kampf-Animes der 1990er Jahre, die auf Tod und Wiedergeburt basieren.",
    "it": "Yu Yu Hakusho: la saga del detective degli spiriti. La sua trama iniziale — un eroe defunto che torna in vita come detective degli spiriti — ha rivoluzionato il modo in cui le storie shonen catturano il pubblico. Gli studi sugli anime lo considerano il punto di partenza degli anime di combattimento degli anni ’90 incentrati sulla morte e la rinascita."
   },
-  "popularity": 56.996,
+  "popularity": 46.886,
   "rating": 8.468,
   "providers": {
    "AE": {
@@ -258483,8 +258468,8 @@ window.ANIME_WORKS = [
    "de": "Die erste „Sailor Moon“-Serie. Ihr Team aus kämpfenden Mädchen und ihre Verwandlungssequenzen haben die Regeln des Mädchen-Anime neu definiert. In der Anime-Forschung wird die Serie – zusammen mit ihrer internationalen Wirkung – als Wendepunkt diskutiert, an dem Sentai-Formate mit der Sensibilität des Shojo-Manga verschmolzen sind.",
    "it": "La prima Sailor Moon. Il suo gruppo di ragazze combattenti e le sue trasformazioni hanno ridefinito le regole degli anime per ragazze. Gli studi sugli anime la considerano, insieme al suo impatto internazionale, come il punto di svolta che ha fuso i formati sentai con la sensibilità dei manga shojo."
   },
-  "popularity": 62.505,
-  "rating": 8.349,
+  "popularity": 57.299,
+  "rating": 8.351,
   "providers": {
    "AR": {
     "flatrate": [
@@ -258724,7 +258709,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z: Die Weltmeisterschafts-Saga. Eine siebenjährige Lücke und der Alltag des erwachsenen Gohan ließen die Geschichte für eine Weile wieder in ruhige Bahnen zurückkehren. In der Anime-Forschung wird die Einbindung eines Alltags-Handlungsbogens nach einer großen Schlacht als „Atemrhythmus“ einer langen Serie diskutiert.",
    "it": "Dragon Ball Z: la saga del Torneo Mondiale. Un salto temporale di sette anni e la vita quotidiana di Gohan, ormai cresciuto, hanno riportato per un po’ la storia a un ritmo più tranquillo. Gli studi sull’anime analizzano l’inserimento di un arco narrativo incentrato sulla vita quotidiana dopo una grande battaglia come ritmo di respiro di una lunga serie."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -259111,7 +259096,7 @@ window.ANIME_WORKS = [
    "de": "Yu Yu Hakusho: Die „Dark Tournament“-Saga. Dieser lange Handlungsbogen gilt als Höhepunkt des Turnierformats, wobei Toguro im Mittelpunkt steht. In der Anime-Forschung wird er als die vollendete Form der Turnier-Stilisierung und der Erhebung des Gegners zum zweiten Protagonisten diskutiert.",
    "it": "Yu Yu Hakusho: la saga del Torneo Oscuro. Il lungo arco narrativo considerato l’apice del formato del torneo, con Toguro come figura centrale. Gli studi sull’anime lo descrivono come la forma perfezionata della stilizzazione del torneo e dell’elevazione del nemico al ruolo di secondo protagonista."
   },
-  "popularity": 56.996,
+  "popularity": 46.886,
   "rating": 8.468,
   "providers": {
    "AE": {
@@ -259701,8 +259686,8 @@ window.ANIME_WORKS = [
    "de": "Sailor Moon R. Mit der Ankunft von Chibi-Usa, einer Tochter aus der Zukunft, wurde die Mutter-Tochter-Geschichte zum neuen Kern der Serie. In der Anime-Forschung gilt dies als frühes Beispiel dafür, wie eine langjährige Mädchenserie eine generationsübergreifende Erzählung aufgreift.",
    "it": "Sailor Moon R. L'arrivo di Chibi-Usa, una figlia proveniente dal futuro, ha fatto della storia tra madre e figlia il nuovo fulcro della serie. Gli studi sull'anime la considerano uno dei primi esempi di una serie per ragazze di lunga durata che ha incorporato una narrativa generazionale."
   },
-  "popularity": 62.505,
-  "rating": 8.349,
+  "popularity": 57.299,
+  "rating": 8.351,
   "providers": {
    "AR": {
     "flatrate": [
@@ -259942,7 +259927,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z: Die erste Hälfte der Majin-Buu-Saga. Die Auferstehung des Zauberers Babidi und von Buu läutete das letzte Kapitel ein. In der Anime-Forschung wird Buus eigentümlicher Wechsel von Schrecken zu Komik als Wendepunkt in der Art und Weise interpretiert, wie eine langjährige Serie ihre Bösewichte gestaltet.",
    "it": "Dragon Ball Z: la prima metà della saga di Majin Buu. La resurrezione del mago Babidi e di Buu ha dato il via al capitolo finale. Gli studi sull’anime interpretano il peculiare passaggio di Buu dal terrore alla comicità come una svolta nel modo in cui una lunga serie caratterizza i propri antagonisti."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -260329,7 +260314,7 @@ window.ANIME_WORKS = [
    "de": "Yu Yu Hakusho: Chapter Black. Die Konfrontation mit dem ehemaligen Geisterdetektiv Shinobu Sensui ließ die einfache Gegenüberstellung von Gut und Böse zusammenbrechen. In der Anime-Forschung wird dies als Wendepunkt gewertet, an dem Kampf-Animes eine moralische Relativierung einführten.",
    "it": "Yu Yu Hakusho: Chapter Black. Il confronto con l’ex detective degli spiriti Shinobu Sensui ha mandato in frantumi la semplice contrapposizione tra bene e male. Gli studi sull’anime lo considerano il punto di svolta in cui gli anime di combattimento hanno introdotto il relativismo morale."
   },
-  "popularity": 56.996,
+  "popularity": 46.886,
   "rating": 8.468,
   "providers": {
    "AE": {
@@ -260917,7 +260902,7 @@ window.ANIME_WORKS = [
    "de": "Yu Yu Hakusho: Die Saga der drei Könige. Der Krieg der drei Dämonenkönige und das Geheimnis um Yusukes Geburt bildeten den Abschluss der Geschichte. In der Anime-Forschung wird erörtert, wie der Anime das überstürzte Ende des Mangas ergänzte, um die Serie zu einem Abschluss zu bringen.",
    "it": "Yu Yu Hakusho: La saga dei tre re. La guerra dei tre re demoni e il segreto della nascita di Yusuke hanno concluso la storia. Gli studi sull'anime analizzano come l'anime abbia integrato il finale affrettato del manga per portare a termine la serie."
   },
-  "popularity": 56.996,
+  "popularity": 46.886,
   "rating": 8.468,
   "providers": {
    "AE": {
@@ -261507,8 +261492,8 @@ window.ANIME_WORKS = [
    "de": "Sailor Moon S. Mit den „Outer Guardians“ und dem Thema des Weltuntergangs wandte sich die Serie ihren schwerwiegendsten Themen zu. In der Anime-Forschung gilt sie als das Werk, mit dem Regisseure wie Kunihiko Ikuhara die Ausdrucksgrenzen des Mädchen-Anime erweitert haben.",
    "it": "Sailor Moon S. Con le Guardiane Esterne e il tema della fine del mondo, la serie ha affrontato i temi più impegnativi. Gli studi sull'anime la considerano l'opera in cui registi come Kunihiko Ikuhara hanno spinto ai limiti le possibilità espressive degli anime per ragazze."
   },
-  "popularity": 62.505,
-  "rating": 8.349,
+  "popularity": 57.299,
+  "rating": 8.351,
   "providers": {
    "AR": {
     "flatrate": [
@@ -261748,7 +261733,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Z: Die Kid-Buu-Saga. Der finale Kampf voller Fusionen und Absorptionen bildete den Abschluss der Fernsehserie. In der Anime-Forschung wird das Ende, das durch die „Spirit Bomb“ – das Sammeln der Energie aller – symbolisiert wird, als die Art und Weise diskutiert, wie eine landesweit beliebte Serie ihren Abschluss fand.",
    "it": "Dragon Ball Z: la saga di Kid Buu. La battaglia finale, caratterizzata da fusioni e assorbimenti, ha portato a termine la storia televisiva. Gli studi sull’anime analizzano il finale, simboleggiato dalla Bomba Spirituale — che raccoglie l’energia di tutti — come il modo in cui una serie nazionale ha scelto di concludersi."
   },
-  "popularity": 95.057,
+  "popularity": 78.459,
   "rating": 8.386,
   "providers": {
    "AR": {
@@ -262137,8 +262122,8 @@ window.ANIME_WORKS = [
    "de": "Sailor Moon SuperS. Mit Chibi-Usa und Pegasus im Mittelpunkt verlagerten sich die Themen hin zu Träumen und der inneren Welt eines Kindes. In der Anime-Forschung wird erörtert, inwiefern dieser Fokuswechsel mit Veränderungen im Publikum der Serie zusammenhing.",
    "it": "Sailor Moon SuperS. Con Chibi-Usa e Pegasus come protagonisti, i temi trattati si sono spostati verso i sogni e il mondo interiore di una bambina. Gli studi sull’anime analizzano come questo cambiamento di prospettiva sia legato ai mutamenti nel pubblico della serie."
   },
-  "popularity": 62.505,
-  "rating": 8.349,
+  "popularity": 57.299,
+  "rating": 8.351,
   "providers": {
    "AR": {
     "flatrate": [
@@ -262380,8 +262365,8 @@ window.ANIME_WORKS = [
    "de": "Sailor Moon Sailor Stars. Die letzte Staffel schloss die Geschichte mit einem Krieg von galaktischem Ausmaß und neuen Wächterinnen ab. Die Anime-Forschung befasst sich damit, wie die fünfjährige Serie zu Ende ging und inwiefern sich ihr Ende vom Manga unterscheidet.",
    "it": "Sailor Moon Sailor Stars. La serie finale ha concluso la storia con una guerra su scala galattica e nuove guardiane. Gli studi sull'anime analizzano come si sia conclusa una serie durata cinque anni e in che modo il finale differisca da quello del manga."
   },
-  "popularity": 62.505,
-  "rating": 8.349,
+  "popularity": 57.299,
+  "rating": 8.351,
   "providers": {
    "AR": {
     "flatrate": [
@@ -262621,8 +262606,8 @@ window.ANIME_WORKS = [
    "de": "Die erste Staffel von „Rurouni Kenshin“, der Tokio-Handlungsbogen. Das Gelübde eines ehemaligen Mörders, nie wieder zu töten, und seine Fragen zur Meiji-Ära treiben die Handlung voran. In der Anime-Forschung wird die Komposition der Serie dafür geschätzt, dass sie die Kampfelemente des Shonen-Mangas zurückhält und stattdessen die Atmosphäre eines historischen Dramas in den Vordergrund rückt.",
    "it": "La prima stagione di Rurouni Kenshin, l’arco narrativo di Tokyo. Il giuramento di un ex assassino di non uccidere mai più e i suoi interrogativi sull’era Meiji sono il motore della storia. Gli studi sull’anime apprezzano la sua composizione per aver limitato gli elementi di combattimento tipici dei manga shonen e aver messo in primo piano l’atmosfera di un dramma d’epoca."
   },
-  "popularity": 36.676,
-  "rating": 8.52,
+  "popularity": 32.905,
+  "rating": 8.5,
   "providers": {
    "BR": {
     "flatrate": [
@@ -262636,8 +262621,7 @@ window.ANIME_WORKS = [
      "U-NEXT",
      "Anime Times Amazon Channel",
      "dAnime Amazon Channel",
-     "Amazon Prime Video with Ads",
-     "FOD"
+     "Amazon Prime Video with Ads"
     ],
     "rent": [
      "Amazon Video"
@@ -262709,8 +262693,8 @@ window.ANIME_WORKS = [
    "de": "Der Kyoto-Handlungsbogen von „Rurouni Kenshin“. Der Kampf auf Leben und Tod mit Makoto Shishio ist der Höhepunkt des Werks und geht mit der anspruchsvollsten Animation und Regie einher. In der Anime-Forschung wird dieser Kampf als der Höhepunkt angesehen, den die Kampfregie Ende der 1990er Jahre in einem Sendeplatz außerhalb der Late-Night-Zeit erreicht hatte.",
    "it": "L'arco narrativo di Kyoto di *Rurouni Kenshin*. La lotta all'ultimo sangue con Makoto Shishio rappresenta il culmine dell'opera e coincide con i momenti di maggiore ricchezza dal punto di vista dell'animazione e della regia. Gli studi sull'anime la considerano il massimo livello di maturità raggiunto dalla regia delle scene di combattimento in una fascia oraria non notturna alla fine degli anni '90."
   },
-  "popularity": 36.676,
-  "rating": 8.52,
+  "popularity": 32.905,
+  "rating": 8.5,
   "providers": {
    "BR": {
     "flatrate": [
@@ -262724,8 +262708,7 @@ window.ANIME_WORKS = [
      "U-NEXT",
      "Anime Times Amazon Channel",
      "dAnime Amazon Channel",
-     "Amazon Prime Video with Ads",
-     "FOD"
+     "Amazon Prime Video with Ads"
     ],
     "rent": [
      "Amazon Video"
@@ -262797,8 +262780,8 @@ window.ANIME_WORKS = [
    "de": "Die dritte Staffel von „Rurouni Kenshin“: „Tales of the Meiji“. Im Mittelpunkt standen dabei Anime-eigene Geschichten, wodurch die Beziehung zwischen dem verfügbaren Material eines Mangas und seiner Adaption im Zeitalter des Media-Mix deutlich wurde. In der Anime-Forschung wird erörtert, wie sich die Norm der Originaltreue durch den sich wandelnden Ruf solcher eigenständiger Handlungsbögen herausgebildet hat.",
    "it": "La terza stagione di *Rurouni Kenshin*, intitolata *Tales of the Meiji*. Incentrata su storie originali dell’anime, ha messo in luce il rapporto tra il materiale disponibile del manga e il suo adattamento nell’era del media mix. Gli studi sull’anime analizzano come la norma della fedeltà alla fonte si sia consolidata attraverso l’evoluzione della reputazione di tali archi narrativi originali."
   },
-  "popularity": 36.676,
-  "rating": 8.52,
+  "popularity": 32.905,
+  "rating": 8.5,
   "providers": {
    "BR": {
     "flatrate": [
@@ -262812,8 +262795,7 @@ window.ANIME_WORKS = [
      "U-NEXT",
      "Anime Times Amazon Channel",
      "dAnime Amazon Channel",
-     "Amazon Prime Video with Ads",
-     "FOD"
+     "Amazon Prime Video with Ads"
     ],
     "rent": [
      "Amazon Video"
@@ -262884,8 +262866,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon: Die Indigo-Liga. Die Serie profitierte von der weltweiten Beliebtheit der Spiele und überstand zudem die Ausstrahlungssperre im Zuge des „Pokémon-Schocks“, durch die die Darstellungsregeln geändert wurden. In der Anime-Forschung gilt sie als Wendepunkt im Bereich der Kinder-Animes, an dem eine Explosion des Media-Mix auf Fragen der sozialen Verantwortung traf.",
    "it": "Pokémon: la Lega Indaco. Sull’onda del successo mondiale dei videogiochi, la serie ha attraversato anche la sospensione delle trasmissioni nota come “Pokémon Shock”, che ha modificato le regole relative alle espressioni. Gli studi sull’anime la considerano una svolta epocale nell’ambito degli anime per bambini, in cui l’esplosione del media mix si è scontrata con questioni di responsabilità sociale."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -263641,8 +263623,8 @@ window.ANIME_WORKS = [
    "de": "„Family Guy“, Staffel 1. Der Ausgangspunkt, der extreme Gags und rasante Anspielungen in den Alltag der Familie Griffin brachte. In der Anime-Forschung wird dies als der Wendepunkt angesehen, ab dem amerikanische Prime-Time-Zeichentrickserien nach den „Simpsons“ begannen, sich in der Geschwindigkeit ihrer Anspielungen zu messen.",
    "it": "Family Guy, stagione 1. Il punto di partenza che ha introdotto gag esilaranti e riferimenti a raffica nella vita quotidiana della famiglia Griffin. Gli studi sull’animazione la considerano la svolta che ha segnato l’inizio della competizione, in termini di velocità dei riferimenti, tra i cartoni animati americani in prima serata successivi ai Simpson."
   },
-  "popularity": 241.976,
-  "rating": 7.419,
+  "popularity": 210.516,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -264104,8 +264086,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon: Abenteuer auf den Orange-Inseln. Eine experimentelle Serie, die in einer eigens für den Anime erfundenen Region spielt und damit endet, dass Ash die Orange-Liga gewinnt. In der Anime-Forschung wird sie als früher Versuch einer eigens für den Anime entwickelten Handlung angesehen, die unabhängig vom Material der Spiele ist.",
    "it": "Pokémon: Avventure nelle Isole Arancioni. Una serie sperimentale ambientata in una regione inventata per l'anime, che si conclude con la vittoria di Ash nella Lega Arancione. Gli studi sull'anime la considerano uno dei primi tentativi di creare una narrazione originale per l'anime, indipendente dal materiale dei videogiochi."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -264861,8 +264843,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon: Die Johto-Reisen. In Anlehnung an die Spiele „Gold“ und „Silber“ wurde die Geschichte mit neuen Pokémon und einer neuen Region neu aufgelegt. In der Anime-Forschung gilt diese Zeit als der Zeitraum, in dem sich der Media-Mix-Standard – also die Abstimmung des Animes auf die jeweilige Spielegeneration – etablierte.",
    "it": "Pokémon: Le avventure di Johto. In linea con i giochi Oro e Argento, questa serie ha rinnovato la trama con nuovi Pokémon e una nuova regione. Gli studi sull’anime considerano questo periodo come quello in cui si è consolidato lo standard del media mix, ovvero l’allineamento dell’anime con ogni generazione di giochi."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -265619,8 +265601,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die East-Blue-Saga. Von Ruffys Aufbruch bis zum Arlong-Arc wurden hier das Format der Crewzusammenstellung und der Prototyp des rührenden Hintergrundgeschichten-Arcs etabliert. In der Anime-Forschung wird darauf hingewiesen, dass die gesamte Struktur der folgenden riesigen Serie bereits in diesem ersten Kapitel vorhanden ist.",
    "it": "One Piece: la saga dell’East Blue. Dalla partenza di Rufy fino all’arco narrativo di Arlong, questa saga ha definito lo schema di formazione della ciurma e il prototipo dell’arco narrativo dedicato al passato straziante dei personaggi. Gli studi sull’anime sottolineano che l’intera struttura narrativa della gigantesca serie che seguirà è già presente in questo capitolo iniziale."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -266447,8 +266429,8 @@ window.ANIME_WORKS = [
    "de": "Die erste Staffel von „Turn A Gundam“. Yoshiyuki Tominos ehrgeiziger Versuch, die gesamte Gundam-Geschichte zu vereinen, zeichnet sich durch den Kontrast zwischen idyllischem Landleben und Krieg aus. In der Anime-Forschung wird die Serie als Versuch einer Zusammenfassung angesehen – eine langjährige Franchise, die ihre gesamte Geschichte in einer einzigen Erzählung zusammenfasst.",
    "it": "La prima stagione di *Turn A Gundam*. L’ambizioso tentativo di Yoshiyuki Tomino di unificare l’intera storia di *Gundam*, caratterizzato dal contrasto tra la vita rurale idilliaca e la guerra. Gli studi sull’anime lo definiscono un tentativo di sintesi: un lungo franchise che racchiude tutta la propria storia in un’unica narrazione."
   },
-  "popularity": 14.463,
-  "rating": 6.632,
+  "popularity": 16.398,
+  "rating": 6.6,
   "providers": {
    "JP": {
     "flatrate": [
@@ -266518,8 +266500,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon: Die Champions der Johto-Liga. Der lange Weg zur Johto-Liga ging weiter, während sich das episodische Reiseformat weiterentwickelte. Anime-Forscher sehen darin ein Konzept, bei dem die angesammelten Nebenhandlungen die Tiefe der Serienwelt ausmachen.",
    "it": "Pokémon: I campioni della Lega di Johto. Il lungo percorso verso la Lega di Johto è proseguito man mano che il formato episodico del viaggio si affermava. Gli studi sull’anime individuano in esso una struttura in cui gli episodi dedicati alle deviazioni dal percorso principale contribuiscono a dare spessore all’universo della serie."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -267277,8 +267259,8 @@ window.ANIME_WORKS = [
    "de": "„Digimon Adventure 02“, die direkte Fortsetzung, die einige Jahre später spielt und die Geschichte von den Kindern der ersten Staffel an eine neue Generation weitergibt. In der Anime-Forschung wird die Darstellung des Generationswechsels in einer langjährigen Kinderserie sowie die Frage diskutiert, wie die Erinnerung an die Vorgänger weitergegeben wird.",
    "it": "Digimon Adventure 02, il sequel diretto ambientato diversi anni dopo, che passa il testimone dai bambini della serie originale a una nuova generazione. Gli studi sull’anime analizzano come viene rappresentata la successione generazionale in una serie per bambini di lunga durata e come viene tramandato il ricordo dei personaggi precedenti."
   },
-  "popularity": 36.037,
-  "rating": 8.064,
+  "popularity": 31.881,
+  "rating": 8.1,
   "providers": {
    "AL": {
     "flatrate": [
@@ -267751,8 +267733,8 @@ window.ANIME_WORKS = [
    "de": "Die dritte Staffel von „Family Guy“, die kurz vor der Absetzung der Serie entstand, als deren Kontroversen ihren Höhepunkt erreichten. Zusammen mit ihrer späteren Wiederbelebung durch DVD-Verkäufe wird sie in der Anime-Forschung als Beleg für eine Ära angesehen, in der andere Kennzahlen als die Einschaltquoten eine Zeichentrickserie retten konnten.",
    "it": "La terza stagione di *Family Guy*, realizzata mentre incombeva la cancellazione della serie, nel momento in cui la sua natura estrema raggiunse il culmine. Insieme alla sua successiva rinascita grazie alle vendite dei DVD, gli studi sull’animazione la considerano una testimonianza di un’epoca in cui parametri diversi dagli indici di ascolto potevano salvare una serie animata."
   },
-  "popularity": 241.976,
-  "rating": 7.419,
+  "popularity": 210.516,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -268214,8 +268196,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon: Master Quest. Die Aussöhnung mit Gary und der Abschied von Misty bildeten den Abschluss der Originalserie. In der Anime-Forschung wird dies als Wendepunkt diskutiert, an dem sich eine langjährige Kinderserie zum ersten Mal direkt mit dem Abschied eines Begleiters auseinandersetzte.",
    "it": "Pokémon: Master Quest. L'accordo con Gary e l'addio a Misty hanno segnato la conclusione della serie originale. Gli studi sull'anime lo considerano il punto di svolta in cui una serie per bambini di lunga durata ha affrontato per la prima volta in modo diretto l'addio di un compagno di avventure."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -268972,8 +268954,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Der Eintritt in die Grand Line. Der Übergang in die Grand Line und die Begegnung mit Vivi erweiterten die Geschichte von einem Abenteuer zu einer Erzählung über Nationen. In der Anime-Forschung wird dies als der Moment angesehen, in dem eine langjährige Serie die Dimension ihrer Welt veränderte.",
    "it": "One Piece: l’ingresso nella Grand Line. L’attraversamento della Grand Line e l’incontro con Vivi hanno ampliato la trama, trasformandola da semplice avventura a una storia che coinvolge intere nazioni. Gli studi sull’anime lo definiscono il momento in cui una lunga serie ha cambiato la portata del proprio mondo."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -269798,8 +269780,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Der „Drum Island“-Handlungsbogen. Choppers Beitritt zur Crew und Dr. Hiriluks Kirschblüten gelten als eines der bewegendsten Kapitel der Serie. In der Anime-Forschung wird dieser Handlungsbogen als Abschluss des Handlungsstrangs „Die Vergangenheit der Crewmitglieder“ betrachtet, der dazu dient, die Emotionen des Publikums zu steuern.",
    "it": "One Piece: l'arco narrativo dell'Isola di Drum. L'ingresso di Chopper nella ciurma e i fiori di ciliegio del dottor Hiriluk sono considerati tra i momenti più commoventi della serie. Gli studi sull'anime lo considerano il coronamento dell'arco narrativo dedicato al \"passato dei membri della ciurma\", inteso come espediente per guidare le emozioni del pubblico."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -270624,8 +270606,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Alabasta-Saga. Der Abschied von Vivi und das „X“ auf ihrem Arm wurden zum ersten großen Höhepunkt der langjährigen Serie. In der Anime-Forschung wird erörtert, wie das Tempo und die Zeichnungen des Animes die berühmten Szenen des Mangas zu einem Teil des kollektiven Gedächtnisses der Nation gemacht haben.",
    "it": "One Piece: la saga di Alabasta. L’addio a Vivi e il segno a forma di X sul braccio hanno rappresentato il primo grande momento culminante di questa lunga serie. \"Anime Studies\" analizza come il ritmo narrativo e lo stile grafico dell’anime abbiano trasformato le famose scene del manga in un ricordo collettivo."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -271450,8 +271432,8 @@ window.ANIME_WORKS = [
    "de": "Die erste Staffel von „Grappler Baki“ – die „Kindheit“- und die „Underground-Arena“-Sagas. Bakis Kindheit und die Underground-Arena brachten die körperliche Intensität von Kampf-Mangas in den Anime. In der Anime-Forschung wird die Serie als Brücke angesehen, die die Energie der OVA-Kultur der 1990er Jahre in eine Fernsehserie überträgt.",
    "it": "La prima stagione di *Grappler Baki*, le saghe “Infanzia” e “Arena clandestina”. L’infanzia di Baki e l’arena clandestina hanno portato nell’anime la fisicità tipica dei manga di combattimento. Gli studi sull’anime lo definiscono un ponte che trasporta l’energia della cultura OVA degli anni ’90 in una serie televisiva."
   },
-  "popularity": 16.821,
-  "rating": 7.845,
+  "popularity": 18.896,
+  "rating": 7.832,
   "providers": {}
  },
  {
@@ -271513,8 +271495,8 @@ window.ANIME_WORKS = [
    "de": "Grappler Baki: Die „Maximum Tournament“-Saga. Kämpfer aus aller Welt versammelten sich, während die Distanz zwischen Baki und Yujiro immer wieder gemessen wurde. „Anime Studies“ befasst sich mit dem Turnierformat in Kampf-Animes und dem langen Weg, der zur Vater-Sohn-Konfrontation führte.",
    "it": "Grappler Baki: la saga del Torneo Massimo. Combattenti provenienti da tutto il mondo si sono riuniti mentre la distanza tra Baki e Yujiro continuava a essere misurata. \"Anime Studies\" analizza il formato dei tornei negli anime di combattimento e il lungo percorso che ha portato allo scontro tra padre e figlio."
   },
-  "popularity": 16.821,
-  "rating": 7.845,
+  "popularity": 18.896,
+  "rating": 7.832,
   "providers": {}
  },
  {
@@ -271576,8 +271558,8 @@ window.ANIME_WORKS = [
    "de": "Die fünfte Staffel von „Futurama“ umfasst den Wechsel zu Comedy Central und die Phase der Direct-to-Video-Filme, die die Serie grundlegend verändert hat. In der Anime-Forschung gilt sie als typisches Beispiel dafür, wie amerikanische Zeichentrickserien überleben, indem sie ihre Form nach den Vorgaben der Sender anpassen.",
    "it": "La quinta stagione di Futurama, che abbraccia il passaggio a Comedy Central e il periodo dei film usciti direttamente in home video che hanno ridefinito la serie, è considerata dagli studi sull’anime un esempio tipico di come le serie animate americane riescano a sopravvivere cambiando forma in base alle esigenze delle reti televisive."
   },
-  "popularity": 79.796,
-  "rating": 8.36,
+  "popularity": 73.055,
+  "rating": 8.358,
   "providers": {
    "AD": {
     "flatrate": [
@@ -272046,8 +272028,8 @@ window.ANIME_WORKS = [
    "de": "„Pokémon Advanced“. Mays Ankunft und die Einführung der Wettbewerbe verliehen der Geschichte neben den Kämpfen ein zweites Ziel. In der Anime-Forschung wird die gestalterische Wende gewürdigt, durch die Mädchen als Zuschauerinnen gewonnen wurden, indem parallel zu den Kämpfen ein Wettbewerb ohne Kämpfe veranstaltet wurde.",
    "it": "Pokémon Advanced. L’arrivo di May e l’introduzione dei Concorsi hanno dato alla storia un secondo obiettivo oltre alle lotte. Gli studi sull’anime sottolineano l’importanza della svolta stilistica che ha attirato il pubblico femminile grazie all’introduzione, in parallelo, di una competizione non legata alle lotte."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -272804,8 +272786,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die TV-Original-Staffel. Ausschließlich im Anime erzählte Geschichten, die zwischen den Manga-Handlungsbögen angesiedelt sind und den zeitlichen Abstand zwischen Ausstrahlung und Vorlage ausgleichen. Die Anime-Forschung sieht darin die Funktion sogenannter „Filler“-Episoden zur Aufrechterhaltung einer Serie und untersucht, wie sich deren Ruf im Laufe der Zeit gewandelt hat.",
    "it": "One Piece: la stagione originale per la TV. Storie presenti solo nell’anime che si inseriscono tra gli archi narrativi del manga, colmando il divario tra la trasmissione televisiva e il materiale originale. Gli studi sull’anime individuano in esse la funzione dei cosiddetti “filler” nel sostenere una serie e analizzano come la loro reputazione sia cambiata."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -273630,7 +273612,7 @@ window.ANIME_WORKS = [
    "de": "Die erste Staffel von „Naruto“. Sie legte den Grundstein für die Geschichte eines Schulabbrechers, der nach Anerkennung durch sein Dorf strebt, und zeigte im Land der Wellen den emotionalen Kern des Werks. In der Anime-Forschung gilt sie als Ausgangspunkt für Shōnen-Animes der 2000er Jahre, die begannen, sich ernsthaft dem Weltmarkt zuzuwenden.",
    "it": "La prima stagione di Naruto. Ha gettato le basi della storia di un ragazzo emarginato alla ricerca del riconoscimento del proprio villaggio, mettendo in luce il nucleo emotivo dell’opera nella Terra delle Onde. Gli studi sull’anime la considerano un punto di partenza per gli anime shonen degli anni 2000, che hanno iniziato ad affacciarsi seriamente al mercato mondiale."
   },
-  "popularity": 115.758,
+  "popularity": 86.846,
   "rating": 8.359,
   "providers": {
    "AD": {
@@ -274297,8 +274279,8 @@ window.ANIME_WORKS = [
    "de": "„Ghost in the Shell: Stand Alone Complex“, Staffel 1. Seine parallele Struktur – der Handlungsbogen um den „Laughing Man“ neben einzelnen, in sich abgeschlossenen Fällen – hat die narrative Dichte von TV-Anime erhöht. In der Anime-Forschung gilt das Konzept der Serie, das die philosophischen Themen der Filme mit TV-Unterhaltung in Einklang bringt, als bahnbrechend.",
    "it": "Ghost in the Shell: Stand Alone Complex, stagione 1. La sua struttura parallela — l’arco narrativo dedicato a Laughing Man affiancato da casi autonomi — ha accresciuto la densità narrativa degli anime televisivi. Gli studi sugli anime considerano rivoluzionaria la sua concezione, che concilia i temi filosofici dei film con l’intrattenimento televisivo."
   },
-  "popularity": 17.87,
-  "rating": 8.227,
+  "popularity": 16.832,
+  "rating": 8.219,
   "providers": {
    "AT": {
     "flatrate": [
@@ -274523,8 +274505,8 @@ window.ANIME_WORKS = [
    "de": "Mobile Suit Gundam SEED. Als erste Gundam-Fernsehserie des 21. Jahrhunderts gelang es ihr, ein junges Publikum zurückzugewinnen. In der Anime-Forschung wird die Neuverknüpfung der Franchise-Grammatik mit zeitgenössischen Shonen-Elementen sowie ihr kommerzieller Erfolg als Wendepunkt diskutiert.",
    "it": "Mobile Suit Gundam SEED. Prima serie TV di Gundam del XXI secolo, è riuscita a riconquistare il pubblico giovane. Gli studi sull’anime analizzano la sua fusione tra la grammatica del franchise e la sensibilità shonen contemporanea, nonché il suo successo commerciale, considerandola un punto di svolta."
   },
-  "popularity": 36.962,
-  "rating": 7.6,
+  "popularity": 32.022,
+  "rating": 7.478,
   "providers": {
    "AE": {
     "flatrate": [
@@ -275120,8 +275102,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon: Advanced Challenge. Die Reise durch Hoenn ging weiter, wobei sich die beiden Schwerpunkte „Wettbewerbe“ und „Arenakämpfe“ etablierten. Anime-Forscher sehen darin eine bewährte Methode von Langzeit-Serien, zwischen den Zielen zweier Protagonisten abzuwechseln.",
    "it": "Pokémon: Sfida Avanzata. Il viaggio nella regione di Hoenn è proseguito con l’affermarsi dei due assi portanti: i Concorsi e le lotte nelle Palestre. Gli studiosi di anime vi vedono la strategia tipica delle serie di lunga durata, che consiste nell’alternare gli obiettivi dei due protagonisti."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -275878,8 +275860,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Skypiea-Saga. Das Abenteuer auf einer Himmelsinsel knüpfte an die Abenteuerwurzeln der Serie an und enthielt zugleich zahlreiche Andeutungen auf spätere Geheimnisse. In der Anime-Forschung wird dieser Handlungsbogen als ein Beispiel dafür diskutiert, bei dem sich die kurzfristige Beliebtheit und der langfristige Wert der Andeutungen umgekehrt haben.",
    "it": "One Piece: la saga di Skypiea. L'avventura verso un'isola volante ha ribadito le origini avventurose della serie, disseminando al contempo una miriade di anticipazioni sui misteri futuri. Gli studi sull'anime la descrivono come un arco narrativo in cui la popolarità a breve termine e il valore delle anticipazioni a lungo termine si sono invertiti."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -276704,7 +276686,7 @@ window.ANIME_WORKS = [
    "de": "Die zweite Staffel von Naruto. Die Chunin-Prüfungen brachten eine ganze Generation von Ninja zum Wettstreit und weiteten das Beziehungsgeflecht rasch aus. In der Anime-Forschung gilt das Format des Prüfungsturniers als ausgereiftes Mittel, um zahlreiche Charaktere vorzustellen und sie gleichzeitig in eine Rangfolge zu bringen.",
    "it": "La seconda stagione di Naruto. Gli Esami Chunin hanno messo in competizione un’intera generazione di ninja, ampliando rapidamente la rete di relazioni tra i personaggi. Gli studi sull’anime considerano il formato “torneo-esame” uno strumento perfetto per presentare numerosi personaggi e classificarli al contempo."
   },
-  "popularity": 115.758,
+  "popularity": 86.846,
   "rating": 8.359,
   "providers": {
    "AD": {
@@ -277370,8 +277352,8 @@ window.ANIME_WORKS = [
    "de": "Die erste Staffel von „Bleach“. Vom „Substitute Soul Reaper“-Arc bis hin zur „Soul Society“ wurden die stilvollen Schwertkämpfe und das Charakterdesign zum Aushängeschild des Werks. Die Anime-Forschung würdigt, wie diese „coole“ Ästhetik die Formensprache der Shonen-Kampf-Animes unter den „Jump“-Adaptionen der 2000er Jahre neu geprägt hat.",
    "it": "La prima stagione di *Bleach*. Dall’arco narrativo dei “Shinigami sostitutivi” fino alla *Soul Society*, i suoi eleganti duelli con la spada e il design dei personaggi sono diventati il biglietto da visita dell’opera. Gli studi sull’anime sottolineano come la sua estetica “cool” abbia rinnovato la grammatica degli anime shonen di combattimento tra gli adattamenti di *Jump* degli anni 2000."
   },
-  "popularity": 135.506,
-  "rating": 8.347,
+  "popularity": 124.201,
+  "rating": 8.346,
   "providers": {
    "AD": {
     "flatrate": [
@@ -277906,8 +277888,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon: Advanced Battle. Die Herausforderung der Kampffront begann, als die Handlung wieder nach Kanto zurückkehrte. In der Anime-Forschung wird dies als Beispiel für die Kunst des Media-Mix angesehen: die Umsetzung einer Spiel-Erweiterung in ein neues Anime-Kapitel.",
    "it": "Pokémon: Advanced Battle. La sfida della Battle Frontier ha avuto inizio quando la scena è tornata a Kanto. Gli studi sull’anime la definiscono un esempio di strategia media-mix: la trasformazione di un’espansione del videogioco in un nuovo capitolo dell’anime."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -278664,8 +278646,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die G-8- und Long-Ring-Long-Land-Staffel. Der im Anime eigens entwickelte G-8-Handlungsbogen gilt als Meisterwerk, das den Manga-Handlungsbögen in nichts nachsteht – ein seltener Fall. In der Anime-Forschung wird er als die Ausnahme angesehen, die den Ruf von „Filler“-Episoden auf den Kopf gestellt hat.",
    "it": "One Piece: la stagione del G-8 e di Long Ring Long Land. L’arco narrativo del G-8, originale dell’anime, è ricordato come un capolavoro che non ha nulla da invidiare agli archi narrativi del manga — un caso raro. Gli studi sull’anime lo considerano l’eccezione che ha ribaltato la reputazione dei filler."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -279490,7 +279472,7 @@ window.ANIME_WORKS = [
    "de": "Die dritte Staffel von Naruto. Orochimarus Angriff und das Zusammentreffen der Sannin weiteten den Konflikt zu einem Krieg zwischen den Dörfern aus. In der Anime-Forschung wird diese Phase als der Zeitpunkt angesehen, in dem sich die Meister-Schüler-Linie als vertikale Achse der Handlung festigte.",
    "it": "La terza stagione di Naruto. L'attacco di Orochimaru e il raduno dei Sannin hanno ampliato la portata degli eventi fino a sfociare in una guerra tra villaggi. Gli studi sull'anime la collocano come il periodo in cui il rapporto maestro-allievo si è consolidato come asse verticale della narrazione."
   },
-  "popularity": 115.758,
+  "popularity": 86.846,
   "rating": 8.359,
   "providers": {
    "AD": {
@@ -280157,8 +280139,8 @@ window.ANIME_WORKS = [
    "de": "Ghost in the Shell: S.A.C. 2nd GIG. Mit den Themen Flüchtlingsproblematik und Individualismus griff die TV-Anime-Serie direkt aktuelle politische Themen auf. In der Anime-Forschung wird sie als Beispiel hoch geschätzt, bei dem die Autorenschaft des Autorenteams die thematische Ausrichtung der Serie maßgeblich prägte.",
    "it": "Ghost in the Shell: S.A.C. 2nd GIG. Affrontando tematiche quali la questione dei rifugiati e l’individualismo, questa serie anime televisiva si è addentrata direttamente nella politica contemporanea. Gli studi sull’anime la considerano un caso esemplare in cui la visione artistica dello staff di sceneggiatori ha determinato il tema centrale della serie."
   },
-  "popularity": 17.87,
-  "rating": 8.227,
+  "popularity": 16.832,
+  "rating": 8.219,
   "providers": {
    "AT": {
     "flatrate": [
@@ -280383,8 +280365,8 @@ window.ANIME_WORKS = [
    "de": "Mobile Suit Gundam SEED Destiny. Die Sichtweisen der bisherigen Helden und des neuen Protagonisten prallten aufeinander, wodurch die Relativität von Gerechtigkeit zum zentralen Thema wurde. In der Anime-Forschung gilt die Serie als zentrales Werk in der Debatte über die Nachfolge von Protagonisten und die Rezeption durch die Fans bei populären Fortsetzungen.",
    "it": "Mobile Suit Gundam SEED Destiny. I punti di vista degli eroi precedenti e del nuovo protagonista si sono scontrati, ponendo al centro del tema la relatività della giustizia. Gli studi sull’anime lo considerano un’opera al centro del dibattito sulla successione del protagonista e sull’accoglienza da parte dei fan nei sequel di grande successo."
   },
-  "popularity": 36.962,
-  "rating": 7.6,
+  "popularity": 32.022,
+  "rating": 7.478,
   "providers": {
    "AE": {
     "flatrate": [
@@ -280980,8 +280962,8 @@ window.ANIME_WORKS = [
    "de": "Die vierte Staffel von „Family Guy“ – eine durch den DVD-Erfolg ermöglichte Neuauflage, in der die Absetzung und die Rückkehr der Serie selbst zum Gegenstand selbstironischer Witze wurden. In der Anime-Forschung wird sie als frühes Beispiel dafür diskutiert, wie das Kaufverhalten der Fans über das Schicksal eines Werks entscheidet.",
    "it": "La quarta stagione di *Family Guy*, la stagione di ritorno resa possibile dal successo dei DVD, che ha trasformato la propria cancellazione e il proprio ritorno in battute autoironiche. Gli studi sugli anime la considerano uno dei primi casi rappresentativi in cui il comportamento d’acquisto dei fan ha determinato il destino di un’opera."
   },
-  "popularity": 241.976,
-  "rating": 7.419,
+  "popularity": 210.516,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -281443,8 +281425,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 1. Die Serie begann als Satire auf den amerikanischen Patriotismus und die Sicherheitspolitik nach dem 11. September und drehte sich um einen konservativen CIA-Vater. In der Anime-Forschung gilt sie als Ausgangspunkt eines langwierigen Wandels, in dessen Verlauf sich der Schwerpunkt der Serie von der politischen Satire hin zur Darstellung der Familie verlagerte.",
    "it": "American Dad, stagione 1. La serie è nata come satira sul patriottismo americano e sulle politiche di sicurezza successive all’11 settembre, incentrata su un padre conservatore che lavora per la CIA. Gli studi sugli anime la considerano il punto di partenza di un lungo processo di trasformazione, nel corso del quale il fulcro della serie si è spostato dalla satira politica alla costruzione della sua famiglia."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -281906,8 +281888,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 2. Roger, der Außerirdische, und Klaus, der Goldfisch, haben sich als Familienmitglieder eingelebt, und der Schwerpunkt der Serie verlagerte sich zunehmend von aktuellen Themen hin zu den Charakteren. Die Anime-Forschung sieht darin eine satirische Zeichentrickserie, die sich der Familiendynamik zuwendet, um langfristig bestehen zu können.",
    "it": "Stagione 2 di “American Dad”. Roger, l’alieno, e Klaus, il pesciolino rosso, si sono integrati come membri della famiglia, e il fulcro della commedia ha iniziato a spostarsi dall’attualità ai personaggi. Gli studi sull’anime vedono in questa serie un cartone animato satirico che si orienta verso le dinamiche familiari per garantire la propria longevità."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -282369,8 +282351,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon: Battle Frontier. Mit dem Abschluss der Frontier und Mays Abschied ging die „Advanced Generation“ zu Ende. In der Anime-Forschung wird erörtert, wie sich das Muster, dass sich die Begleiter mit jeder Region ändern, zu einem festen Bestandteil des Erneuerungsmechanismus der Serie entwickelt hat.",
    "it": "Pokémon: Battle Frontier. Il completamento della Frontiera e la partenza di May hanno segnato la conclusione della serie “Advanced Generation”. Gli studi sull’anime analizzano come lo schema della rotazione dei compagni di viaggio a ogni regione si sia consolidato come meccanismo di rinnovamento della serie."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -283127,8 +283109,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Water-Seven-Saga. Die Grenzen der „Going Merry“ und der Konflikt mit Usopp lassen den ersten echten Riss in der Geschichte der Crew entstehen. In der Anime-Forschung wird die Art und Weise, wie die langjährige Serie ihr Schiff zu einer Figur gemacht hat, als bahnbrechend diskutiert.",
    "it": "One Piece: la saga di Water Seven. I limiti della Going Merry e lo scontro con Usop hanno segnato la prima vera frattura nella storia dell'equipaggio. Gli studi sull'anime definiscono rivoluzionario il modo in cui questa lunga serie ha trasformato la nave in un personaggio a tutti gli effetti."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -283953,7 +283935,7 @@ window.ANIME_WORKS = [
    "de": "Die vierte Staffel von „Naruto“. Sasukes Abkehr und die Schlacht im Tal des Endes führten die Geschichte der beiden Jungen zu ihrem größten Wendepunkt. In der Anime-Forschung wird diese Struktur – der Abschluss einer Ära, in der es dem Helden nicht gelingt, seinen Freund zurückzugewinnen – als Wendepunkt im Shonen-Anime diskutiert.",
    "it": "La quarta stagione di Naruto. La defezione di Sasuke e la battaglia nella Valle della Fine hanno segnato la svolta più importante nella storia di questi ragazzi. Gli studi sull’anime analizzano la sua struttura — la chiusura di un’era in cui l’eroe non riesce a riconquistare l’amico — come una svolta negli anime shonen."
   },
-  "popularity": 115.758,
+  "popularity": 86.846,
   "rating": 8.359,
   "providers": {
    "AD": {
@@ -284618,8 +284600,8 @@ window.ANIME_WORKS = [
    "de": "„Family Guy“, Staffel 5. Brian und Stewie entwickelten sich zum zentralen Duo der Serie, und ihre Road-Movie-Episoden wurden zu einem Markenzeichen. Die Anime-Forschung sieht darin den Prozess, durch den Figuren aus Gag-Animationen im Laufe einer Serie Beziehungen zueinander aufbauen.",
    "it": "Stagione 5 di *Family Guy*. Brian e Stewie sono diventati la coppia protagonista della serie, e i loro episodi in stile road movie ne sono diventati un tratto distintivo. Gli studi sull’anime individuano in questo fenomeno il processo attraverso il quale i personaggi delle animazioni comiche sviluppano relazioni man mano che la serie va avanti."
   },
-  "popularity": 241.976,
-  "rating": 7.419,
+  "popularity": 210.516,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -285081,8 +285063,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 3. Die Abgrenzung zu Seth MacFarlanes anderen Serien schritt voran, und ein absurder, theatralischer Komödienstil festigte sich. In der Anime-Forschung wird dies als Beispiel dafür angesehen, wie sich die verschiedenen Serien eines einzelnen Schöpfers stilistisch voneinander unterscheiden.",
    "it": "Stagione 3 di “American Dad”. Si è accentuata la differenziazione rispetto alle altre serie di Seth MacFarlane e si è consolidato uno stile comico assurdo e teatrale. Gli studi sugli anime la considerano un caso in cui le diverse serie di un unico autore divergono nello stile."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -285544,8 +285526,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon Diamant und Perl. Mit Dawns Ankunft rückten die Wettbewerbe stärker in den Mittelpunkt der Handlung. Die Anime-Forschung würdigt den strukturellen Wandel von Ashs Solo-Geschichte hin zu einer Reise zweier Co-Protagonisten.",
    "it": "Pokémon Diamante e Perla. Con l’arrivo di Dawn, i Concorsi hanno assunto un ruolo più centrale nella trama. Gli studi sull’anime sottolineano l’importanza del cambiamento strutturale che ha portato dal racconto incentrato esclusivamente su Ash a un viaggio con due coprotagonisti."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -286302,8 +286284,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Enies-Lobby-Saga. Robins Ausruf „Ich will leben“ wurde zu einem der emotionalen Höhepunkte der Serie. Die Anime-Forschung würdigt die thematische Wendung, bei der das Überleben einer einzelnen Person der Weltregierung als System der Gerechtigkeit gegenübergestellt wird.",
    "it": "One Piece: la saga dell’Enies Lobby. Il grido di Robin «Voglio vivere» è diventato uno dei momenti più toccanti della serie. Gli studi sull’anime apprezzano questa svolta tematica che contrappone la sopravvivenza di un singolo individuo al Governo Mondiale inteso come sistema di giustizia."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -287128,7 +287110,7 @@ window.ANIME_WORKS = [
    "de": "Code Geass: Lelouch of the Rebellion, Staffel 1. Die Geass-Kraft und ein Doppelleben in der Schule fesselten die Zuschauer mit wöchentlichen Cliffhangern. In der Anime-Forschung gilt die Serie als repräsentatives Beispiel dafür, wie Ende der 2000er Jahre wöchentlich für Aufsehen gesorgt wurde.",
    "it": "Code Geass: Lelouch of the Rebellion, stagione 1. Il potere del Geass e una doppia vita a scuola hanno affascinato gli spettatori con colpi di scena settimanali. Gli studi sull’anime lo considerano un esempio rappresentativo di come si creasse interesse settimanale alla fine degli anni 2000."
   },
-  "popularity": 39.623,
+  "popularity": 36.601,
   "rating": 8.354,
   "providers": {
    "AD": {
@@ -287690,8 +287672,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 4. Zeitgleich mit dem Autorenstreik fand der Stil zu seiner endgültigen Form, und jedes Familienmitglied übernahm nun eigene Handlungsstränge. In der Anime-Forschung wird dies als die Phase betrachtet, in der eine langjährige Sitcom in der Lage ist, mit jeder beliebigen Figur in der Hauptrolle weiterzulaufen.",
    "it": "American Dad, stagione 4. In concomitanza con lo sciopero degli sceneggiatori, lo stile si è stabilizzato e ogni membro della famiglia ha iniziato a essere protagonista di storie proprie. Gli studi sull’anime considerano questa fase come il momento in cui una sitcom di lunga durata diventa in grado di andare avanti con qualsiasi personaggio come protagonista."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -288154,7 +288136,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der „Kazekage-Rettungs“-Handlungsbogen. Naruto kehrte nach zweieinhalb Jahren Training zurück, und die Akatsuki begannen, ernsthaft aktiv zu werden. In der Anime-Forschung wird dieser Zeitraum als der Moment angesehen, in dem die Fortsetzung etabliert wurde, indem sie die Entwicklung des Helden im Laufe der Zeit darstellte.",
    "it": "Naruto Shippuden: l'arco narrativo del salvataggio del Kazekage. Naruto è tornato dopo due anni e mezzo di addestramento e l'Akatsuki ha iniziato a muoversi sul serio. Gli studi sull'anime considerano questo periodo come quello in cui il sequel ha consolidato la propria identità, mostrando la crescita dell'eroe attraverso il passare del tempo."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -289030,7 +289012,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Sasuke- und Sai-Handlungsbogen. Das Wiedersehen mit Sasuke gelang zwar, blieb aber hinter den Erwartungen zurück und wurde so zum zentralen Handlungsstrang der Geschichte. In der Anime-Forschung wird diskutiert, wie das Scheitern des Wiedersehens immer wieder als narrativer Antrieb genutzt wird.",
    "it": "Naruto Shippuden: l'arco narrativo dedicato a Sasuke e Sai. Il ricongiungimento con Sasuke è avvenuto, ma si è rivelato incompleto, diventando così l'asse portante della trama nel lungo periodo. Gli studi sull'anime analizzano la scelta narrativa di utilizzare continuamente un ricongiungimento fallito come motore narrativo."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -289905,7 +289887,7 @@ window.ANIME_WORKS = [
    "de": "„Sayonara, Zetsubou-Sensei“, Staffel 1. Hier kristallisierte sich der Stil von Akiyuki Shinbo und Shaft heraus, wobei die typografische Gestaltung und das auf Timing basierende Komödienelement das Markenzeichen des Werks bildeten. In der Anime-Forschung wird die Serie als Wendepunkt angesehen, an dem die Autorenpräsenz eines Regisseurs zum Markenzeichen des Studios selbst wurde.",
    "it": "Sayonara, Zetsubou-Sensei, stagione 1. Lo stile di Akiyuki Shinbo e dello studio Shaft ha trovato qui la sua piena espressione, con la direzione tipografica e la comicità basata sul tempismo come elementi distintivi dell’opera. Gli studi sull’anime la considerano il punto di svolta in cui l’impronta autoriale del regista è diventata il marchio distintivo dello studio stesso."
   },
-  "popularity": 20.785,
+  "popularity": 20.869,
   "rating": 7.2,
   "providers": {
    "JP": {
@@ -289982,7 +289964,7 @@ window.ANIME_WORKS = [
    "de": "„Kaiji: Ultimate Survivor“. Durch die „Zawa-Zawa“-Regie und Erzählweise wurde die psychologische Kriegsführung eines Glücksspiel-Mangas in einen Fernsehstil verwandelt. Die Anime-Forschung würdigt, wie der übermäßige Einsatz von Lautmalerei und Erzählung zu einem Mittel perfektioniert wurde, um Spannung aufrechtzuerhalten.",
    "it": "Kaiji: Ultimate Survivor. La sua regia e la sua narrazione “zawa zawa” hanno trasformato la guerra psicologica di un manga sul gioco d’azzardo in uno stile televisivo. Gli studi sull’anime sottolineano come l’uso smisurato di onomatopee e narrazione sia stato perfezionato fino a diventare uno strumento per mantenere alta la tensione."
   },
-  "popularity": 23.651,
+  "popularity": 23.157,
   "rating": 8.083,
   "providers": {
    "AD": {
@@ -290445,8 +290427,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon DP: Battle Dimension. Die Rivalität mit Paul entwickelte sich zu einer Philosophie des Gewinnens und Verlierens, die den Kern der Geschichte bildet. In der Anime-Forschung wird die Tiefe, die der Ideologie eines Rivalen verliehen wird, als Wendepunkt für Kinder-Anime diskutiert.",
    "it": "Pokémon DP: Battle Dimension. La rivalità con Paul si è trasformata in una riflessione filosofica sulla vittoria e la sconfitta, che costituisce il fulcro della trama. Gli studi sull’anime considerano la profondità attribuita all’ideologia del rivale come un punto di svolta per gli anime destinati ai bambini."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -291203,8 +291185,8 @@ window.ANIME_WORKS = [
    "de": "Clannad, Staffel 1. Eine Geschichte über Schule und Familie, die mit Nagisa beginnt und die Darstellung des Alltags durch Kyoto Animation auf den Punkt bringt. In der Anime-Forschung gilt sie als Wendepunkt, an dem Adaptionen von Visual Novels den Stil des „Tearjerkers“ etablierten.",
    "it": "Clannad, stagione 1. Una storia che ruota attorno alla scuola e alla famiglia, incentrata su Nagisa, che incarna alla perfezione la rappresentazione della vita quotidiana tipica della Kyoto Animation. Gli studi sull’anime la considerano il punto di svolta in cui gli adattamenti dei visual novel hanno definito lo stile dei drammi strappalacrime."
   },
-  "popularity": 31.952,
-  "rating": 8.3,
+  "popularity": 27.849,
+  "rating": 8.278,
   "providers": {
    "AT": {
     "flatrate": [
@@ -291350,8 +291332,8 @@ window.ANIME_WORKS = [
    "de": "In der 5. Staffel von „American Dad“ wurden Rogers verschiedene Identitäten zum zentralen Motor für den Aufbau der Geschichten. Die Anime-Forschung schätzt diese Struktur, bei der die Verkleidungen einer Figur zum narrativen Motor der gesamten Serie werden.",
    "it": "La quinta stagione di “American Dad”, il periodo in cui i personaggi interpretati da Roger sono diventati il motore principale per l’avvio delle trame. Gli studi sugli anime apprezzano la struttura in cui la recita di un personaggio sotto mentite spoglie diventa il motore narrativo dell’intera serie."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -291814,7 +291796,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Tenchi-Brücken-Handlungsbogen. Team 7 wurde mit Yamato und Sai neu formiert, und die Gefahr von Narutos Verwandlung in den Neunschwänzigen kam zum Vorschein. Anime-Forscher sehen darin den Wendepunkt, der das Thema der Kosten von Macht in den Shonen-Kampf einbringt.",
    "it": "Naruto Shippuden: l’arco narrativo del Ponte Tenchi. La Squadra 7 è stata ricostituita con Yamato e Sai, ed è emerso il pericolo della trasformazione di Naruto nella Volpe a Nove Code. Gli studi sull’anime vedono in questo evento la svolta che introduce il tema del costo del potere nelle battaglie shonen."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -292690,7 +292672,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Hidan- und Kakuzu-Handlungsbogen. Asumas Tod und Shikamarus Rache bildeten eine der ergreifendsten Geschichten der Serie. In der Anime-Forschung wird ein Handlungsbogen, in dessen Mittelpunkt der Tod und die Entwicklung einer Nebenfigur stehen, als wesentlicher Bestandteil einer langen Serie angesehen.",
    "it": "Naruto Shippuden: l’arco narrativo di Hidan e Kakuzu. La morte di Asuma e la vendetta di Shikamaru hanno dato vita a una delle storie più intense della serie. Gli studi sull’anime considerano la struttura di un arco narrativo incentrato sulla morte e sulla crescita di un personaggio secondario come uno degli elementi che conferiscono spessore a una serie di lunga durata."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -293566,7 +293548,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der „Drei-Schwänze“-Handlungsbogen. Ein Handlungsbogen mit Anime-eigenen Inhalten, der die Geschichte der Schwanzbestien erweitert hat. In der Anime-Forschung wird diskutiert, wie Anime-eigene Geschichten, die Lücken im Manga füllen, mit dem Kanon umgehen.",
    "it": "Naruto Shippuden: l'arco narrativo delle Tre Code. Un arco narrativo che contiene materiale originale dell'anime e che ha ampliato la trama delle Bestie con la Coda. Gli studi sull'anime analizzano il modo in cui le storie originali dell'anime, che colmano le lacune del manga, gestiscono il loro rapporto con il canone."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -294441,7 +294423,7 @@ window.ANIME_WORKS = [
    "de": "Zoku Sayonara Zetsubou-Sensei. In der zweiten Staffel wurde der Stil weiter verfeinert, wodurch die Parodiedichte und die Aktualität noch gesteigert wurden. In der Anime-Forschung wird die Serie als Beispiel dafür angesehen, wie weit die Selbstvervielfachung des Stils in Gag-Animes gehen kann.",
    "it": "Zoku Sayonara Zetsubou-Sensei. La seconda stagione ha affinato ulteriormente lo stile, aumentando la densità della parodia e l’attualità dei temi trattati. Gli studi sull’anime la considerano un esempio di quanto possa spingersi lontano l’automoltiplicazione dello stile negli anime comici."
   },
-  "popularity": 20.785,
+  "popularity": 20.869,
   "rating": 7.2,
   "providers": {
    "JP": {
@@ -294523,8 +294505,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars: The Clone Wars“, Staffel 1. Die Handlung setzt nach dem Kinofilm ein, und die Einführung der Figur Ahsoka Tano bildete den Ankerpunkt einer Geschichte, die die Lücke in der Saga füllte. In der Anime-Forschung gilt die Serie als repräsentatives Beispiel für transmediales Storytelling, bei dem Fernsehanimationen die Lücken zwischen den Filmen ausfüllen.",
    "it": "Star Wars: The Clone Wars, stagione 1. Ambientata dopo il film uscito al cinema, l’introduzione del personaggio di Ahsoka Tano ha dato vita a una storia che colma una lacuna della saga. Gli studi sull’animazione la considerano un caso rappresentativo di narrazione transmediale, in cui l’animazione televisiva amplia gli spazi tra un film e l’altro."
   },
-  "popularity": 81.937,
-  "rating": 8.454,
+  "popularity": 68.787,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -294984,8 +294966,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon DP: Galaktische Kämpfe. Die Serie schloss den „Team Galaktik“-Handlungsbogen ab und führte Dawns Reise durch die Wettbewerbe zu ihrem Höhepunkt. In der Anime-Forschung gilt sie als Musterbeispiel für die Gestaltung später Serienabschnitte, in denen mehrere Handlungsstränge gleichzeitig verflochten werden.",
    "it": "Pokémon DP: Battaglie Galattiche. Questo episodio ha risolto l’arco narrativo dedicato al Team Galactic e ha portato al culmine il percorso di Dawn nei concorsi. Gli studi sull’anime lo considerano un modello di struttura narrativa tipica delle ultime stagioni, in grado di intrecciare più trame contemporaneamente."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -295742,8 +295724,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Thriller-Bark-Saga. Brooks Beitritt und der Horror-Comedy-Stil brachten wieder Verspieltheit in eine zunehmend düstere Geschichte. Die Anime-Forschung betrachtet dies als Teil der Genregestaltung innerhalb einer langen Serie.",
    "it": "One Piece: la saga della Thriller Bark. L’ingresso di Brook e lo stile horror-comico hanno riportato un tocco di giocosità in una storia sempre più cupa. Gli studi sull’anime lo definiscono come un espediente di ritmo di genere all’interno di una lunga serie."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -296568,8 +296550,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Sabaody-Archipel-Saga. Der schockierende Handlungsbogen, in dem die Strohhut-Bande eine vernichtende Niederlage erlitt und auseinandergetrieben wurde. In der Anime-Forschung gilt dies als Wendepunkt, an dem eine langjährige Serie die Niederlage ihrer Helden als treibende Kraft der Erzählung nutzte.",
    "it": "One Piece: la saga dell'Arcipelago di Sabaody. L'arco narrativo scioccante in cui i Cappelli di Paglia sono stati completamente sconfitti e dispersi. Gli studi sull'anime lo considerano il punto di svolta in cui una lunga serie ha trasformato la sconfitta dei propri eroi in una forza trainante della narrazione."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -297394,7 +297376,7 @@ window.ANIME_WORKS = [
    "de": "Code Geass: Lelouch of the Rebellion R2. Lelouchs Ende, das sich zu einem weltweiten Krieg ausweitete, löste enorme Resonanz aus. In der Anime-Forschung wird die Struktur der Serie – bei der die Sühne des Protagonisten den Abschluss der Geschichte bildet – als Wendepunkt in der Thematik von Roboter-Animes diskutiert.",
    "it": "Code Geass: Lelouch of the Rebellion R2. Con la guerra che si estende su scala mondiale, il finale di Lelouch ha suscitato un’enorme risonanza. Gli studi sull’anime analizzano la sua struttura — che pone l’espiazione del protagonista come conclusione della storia — come una svolta nei temi degli anime sui robot."
   },
-  "popularity": 39.623,
+  "popularity": 36.601,
   "rating": 8.354,
   "providers": {
    "AD": {
@@ -297956,8 +297938,8 @@ window.ANIME_WORKS = [
    "de": "Staffel 8 von „Family Guy“ – eine Phase, die durch formale Experimente wie die zwischen verschiedenen Multiversen hin- und herspringende Folge „Road to the Multiverse“ geprägt war. Die Anime-Forschung untersucht, wie das episodische Sitcom-Format zu einem Medium wurde, das experimentelle Episoden aufnehmen konnte.",
    "it": "L'ottava stagione di *Family Guy*, un periodo caratterizzato da sperimentazioni formali come l'episodio \"Road to the Multiverse\", in cui i personaggi viaggiano tra i multiversi. Gli studi sull'anime sottolineano come il formato della sitcom a episodi sia diventato un contenitore in grado di accogliere episodi sperimentali."
   },
-  "popularity": 241.976,
-  "rating": 7.419,
+  "popularity": 210.516,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -298420,8 +298402,8 @@ window.ANIME_WORKS = [
    "de": "Inuyasha: The Final Act. Der Film fasste den letzten Abschnitt des Mangas zusammen, um die langjährige Serie zu einem Abschluss zu bringen. In der Anime-Forschung wird die besondere Stellung einer abschließenden Fortsetzung diskutiert, die nach einer längeren Pause ausschließlich zu dem Zweck produziert wurde, die Geschichte zu Ende zu erzählen.",
    "it": "Inuyasha: The Final Act. Ha sintetizzato la parte finale del manga per portare a termine la lunga serie. Gli studi sull’anime analizzano la posizione particolare di un sequel conclusivo realizzato, dopo una pausa, al solo scopo di portare a termine la storia."
   },
-  "popularity": 53.636,
-  "rating": 8.565,
+  "popularity": 45.776,
+  "rating": 8.564,
   "providers": {
    "AR": {
     "flatrate": [
@@ -298695,8 +298677,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 6. Die 100. Folge mit dem Titel „100 A.D.“ sorgte dafür, dass eine ganze Reihe von Nebenfiguren aus der Serie verschwand. In der Anime-Forschung wird dies als Experiment diskutiert, bei dem eine auf einem Neustart basierende Sitcom das Prinzip der Unumkehrbarkeit einführte.",
    "it": "American Dad, stagione 6. Il centesimo episodio, intitolato “100 A.D.”, ha attirato l’attenzione per aver eliminato una serie di personaggi secondari. Gli studi sugli anime lo descrivono come un esperimento in cui una sitcom basata sul “reset” ha introdotto l’irreversibilità."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -299159,7 +299141,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Handlungsbogen „Die Prophezeiung und Rache des Meisters“. Jiraiyas Tod und Sasukes Wahrheit wurden parallel dargestellt, wodurch die beiden Pole der Geschichte bis an ihre Grenzen ausgereizt wurden. In der Anime-Forschung gilt dies als Höhepunkt einer Struktur, in der sich der Untergang zweier protagonistischer Figuren abwechselt.",
    "it": "Naruto Shippuden: l’arco narrativo “La profezia e la vendetta del Maestro”. La morte di Jiraiya e la verità su Sasuke sono state raccontate in parallelo, spingendo i due poli della storia al limite. Gli studi sull’anime lo considerano il culmine di una struttura che alterna la rovina di due figure simili a protagonisti."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -300034,7 +300016,7 @@ window.ANIME_WORKS = [
    "de": "Zan Sayonara Zetsubou-Sensei. In der dritten Staffel erreichten die stilistischen Experimente und die Satire des Mangas ihre volle Reife. In der Anime-Forschung wird die Langlebigkeit einer Serie diskutiert, die mit stilistischer Schönheit punktet, sowie die Verbundenheit, die sie zu ihrem Publikum aufbaut.",
    "it": "Zan Sayonara Zetsubou-Sensei. Nella terza stagione, la sperimentazione stilistica e la satira del manga hanno raggiunto la maturità. Gli studi sull’anime analizzano la longevità di una serie che punta sulla bellezza stilistica e la complicità che instaura con il proprio pubblico."
   },
-  "popularity": 20.785,
+  "popularity": 20.869,
   "rating": 7.2,
   "providers": {
    "JP": {
@@ -300116,8 +300098,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars: The Clone Wars“, Staffel 2. Die Geschichten um Kopfgeldjäger nahmen zu und erweiterten den Blickwinkel auf die Randbereiche des Krieges. Die Anime-Forschung sieht darin eine Art Spin-off, das Figuren außerhalb der Hauptlinie der Saga in den Vordergrund rückt.",
    "it": "Star Wars: The Clone Wars, stagione 2. Le storie dei cacciatori di taglie si sono moltiplicate, ampliando la prospettiva alle zone periferiche della guerra. Gli studi sull’anime vedono in questo un metodo di espansione di tipo “spin-off” che mette in luce personaggi al di fuori della trama principale della saga."
   },
-  "popularity": 81.937,
-  "rating": 8.454,
+  "popularity": 68.787,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -300578,8 +300560,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Amazon-Lily-Saga. Eine Solo-Geschichte für Ruffy, dessen Begegnung mit Hancock den Übergang zum nächsten großen Handlungsbogen bildete. Anime-Forscher sehen darin die Technik dieser langjährigen Serie, die Abwesenheit der Crew selbst als erzählerisches Mittel einzusetzen.",
    "it": "One Piece: la saga di Amazon Lily. Una storia incentrata esclusivamente su Rufy, il cui incontro con Hancock ha fatto da ponte verso il successivo grande arco narrativo. Gli studiosi di anime vi riconoscono la tecnica tipica di questa serie di lunga durata di trasformare l’assenza stessa dell’equipaggio in una risorsa narrativa."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -301404,8 +301386,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Impel-Down-Saga. Die Infiltration und der Ausbruch aus dem Gefängnis bauten Spannung für den Kampf um die Rettung von Ace auf. In der Anime-Forschung wird die Gestaltung dieses Handlungsbogens dafür gewürdigt, dass immer wieder das Motiv der Katharsis genutzt wird, bei dem ehemalige Feinde als Verbündete zurückkehren.",
    "it": "One Piece: la saga di Impel Down. L’infiltrazione e l’evasione hanno alimentato la tensione in vista della battaglia per salvare Ace. Gli studi sull’anime apprezzano la struttura di questo arco narrativo per il ricorso ripetuto alla catarsi rappresentata dal ritorno di ex nemici come alleati."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -302231,7 +302213,7 @@ window.ANIME_WORKS = [
    "de": "Die erste Staffel von „Dragon Ball Kai“. Das Experiment, das Filmmaterial von „Z“ näher an das Tempo des Mangas anzupassen, begann. In der Anime-Forschung wird diskutiert, ab wann eine Neuschnittfassung als neues Werk gilt und wie mit Klassikern im Zeitalter der Remaster-Ausgaben umgegangen wird.",
    "it": "La prima stagione di Dragon Ball Kai. È iniziato l’esperimento di rimontare le scene di Z per avvicinarle al ritmo del manga. Gli studi sull’anime analizzano il confine oltre il quale un rimontaggio viene considerato un’opera nuova e il modo in cui i classici vengono trattati nell’era del remaster."
   },
-  "popularity": 20.711,
+  "popularity": 19.125,
   "rating": 7.5,
   "providers": {
    "AG": {
@@ -302547,8 +302529,8 @@ window.ANIME_WORKS = [
    "de": "K-On! Staffel 1. Der Alltag des Leichtmusik-Clubs und die „Fuwa-Fuwa-Zeit“ lösten ein gesellschaftliches Phänomen aus und beschleunigten die Verknüpfung von Musik und Merchandising-Artikeln. In der Anime-Forschung gilt dies als Wendepunkt, an dem der „Slice-of-Life“-Stil zu einer branchenweiten Bewegung wurde.",
    "it": "K-On! Stagione 1. La vita quotidiana del club di musica leggera e il “Fuwa Fuwa Time” hanno dato vita a un vero e proprio fenomeno sociale, accelerando il legame tra musica e merchandising. Gli studi sull’anime lo considerano il punto di svolta in cui lo stile “slice-of-life” si è collegato a un movimento su scala industriale."
   },
-  "popularity": 30.311,
-  "rating": 8.0,
+  "popularity": 28.835,
+  "rating": 8.014,
   "providers": {
    "AT": {
     "flatrate": [
@@ -302714,8 +302696,8 @@ window.ANIME_WORKS = [
    "de": "„Bakemonogatari“. Nisio Isins Dialogdrama, umgesetzt im Stil von Akiyuki Shinbo, das schon allein durch sein Ausstrahlungsformat – das Finale wurde online veröffentlicht – Aufmerksamkeit erregte. In der Anime-Forschung gilt es als Höhepunkt des Experiments, einen sprachzentrierten Text durch visuellen Stil zu übersetzen.",
    "it": "Bakemonogatari. Il dramma dialogico di Nisio Isin reinterpretato nello stile di Akiyuki Shinbo, che ha attirato l’attenzione anche per il suo formato di trasmissione — con il finale diffuso online. Gli studi sull’anime lo considerano un punto culminante dell’esperimento di traduzione di un testo incentrato sul linguaggio attraverso lo stile visivo."
   },
-  "popularity": 67.394,
-  "rating": 8.072,
+  "popularity": 61.294,
+  "rating": 8.1,
   "providers": {
    "AE": {
     "flatrate": [
@@ -303016,8 +302998,8 @@ window.ANIME_WORKS = [
    "de": "Die 7. Staffel von „American Dad“ zeichnete sich durch formale Experimente wie die Musical-Folge „Hot Water“ aus. In der Anime-Forschung wird dies als Methode einer langjährigen Serie angesehen, Generexperimente innerhalb eines episodischen Formats durchzuführen.",
    "it": "La settima stagione di “American Dad”, caratterizzata da sperimentazioni formali come l’episodio musicale “Hot Water”. Gli studi sull’anime la considerano un esempio di come una serie di lunga durata possa condurre sperimentazioni di genere all’interno di un formato episodico."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -303480,7 +303462,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der „Sechs-Schwänze“-Handlungsbogen. Ein kurzer, speziell für den Anime geschaffener Handlungsbogen, der die Geschichten der Jinchūriki ergänzt. In der Anime-Forschung wird davon ausgegangen, dass kurze, eigens für den Anime geschaffene Handlungsbögen dazu dienen, die Welt der Hauptgeschichte zu ergänzen.",
    "it": "Naruto Shippuden: l'arco narrativo della Sesta Coda. Un breve arco narrativo originale dell'anime che integra le storie dei jinchuriki. Gli studi sull'anime ritengono che i brevi archi narrativi originali servano a integrare l'universo della trama principale."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -304356,7 +304338,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Handlungsbogen „Die beiden Retter“. Pains Angriff und Narutos Verwandlung zum Helden bildeten einen der emotionalen Höhepunkte der Serie. Die Anime-Forschung wertet die Auflösung dieser Geschichte durch den Dialog vor dem Hintergrund des zerstörten Dorfes als Wendepunkt für Shonen-Kämpfe.",
    "it": "Naruto Shippuden: l'arco narrativo dei \"Due Salvatori\". L'attacco di Pain e la trasformazione di Naruto in un eroe hanno costituito uno dei momenti più intensi della serie. Gli studi sull'anime considerano la risoluzione di questa vicenda, attraverso il dialogo e il confronto con il villaggio distrutto, come un punto di svolta per il genere shonen di combattimento."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -305232,7 +305214,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Die Vergangenheit – Der „Locus of Konoha“-Handlungsbogen. Eine Sammlung von kurzen Rückblenden, die zwischen den Haupthandlungsbögen eingefügt sind und die ruhige Zeit vor dem Krieg schildern. Die Anime-Forschung sieht darin die redaktionelle Kunst, emotionale Kontraste zu erzeugen, indem die Vergangenheit unmittelbar vor einem großen Handlungsbogen platziert wird.",
    "it": "Naruto Shippuden: il passato — Arco narrativo “Locus of Konoha”. Una raccolta di brevi flashback inseriti tra gli archi narrativi principali, che descrivono i momenti di tranquillità precedenti alla guerra. Gli studi sull’anime individuano in questo la strategia editoriale volta a creare un contrasto emotivo, collocando il passato proprio prima di un arco narrativo di grande rilievo."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -306110,8 +306092,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars: The Clone Wars“, Staffel 3. Geschichten wie die Mortis-Trilogie befassten sich mit den Ursprüngen der Macht. In der Anime-Forschung wird dies als der Wendepunkt gewertet, an dem eine Serie, die als Kinderunterhaltung galt, mythische Tiefe entwickelte.",
    "it": "Star Wars: The Clone Wars, stagione 3. Storie come la trilogia di Mortis hanno approfondito le origini della Forza. Gli studiosi di anime la considerano il punto di svolta in cui una serie considerata per bambini ha introdotto una profondità mitica."
   },
-  "popularity": 81.937,
-  "rating": 8.454,
+  "popularity": 68.787,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -306571,8 +306553,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon DP: Die Sieger der Sinnoh-Liga. Die Liga endete mit dem Kampf gegen Tobias und sein legendäres Pokémon, womit die DP-Ära zu Ende ging. In der Anime-Forschung wird erörtert, wie die Einführung eines unbesiegbaren Gegners die Serie dazu veranlasste, ihre eigene Sichtweise auf den Sieg zu überdenken.",
    "it": "Pokémon DP: I vincitori della Lega di Sinnoh. Il campionato si è concluso con la sfida contro Tobias e i suoi Pokémon leggendari, chiudendo così l’era DP. Gli studi sull’anime analizzano come l’introduzione di un avversario imbattibile abbia portato la serie a riconsiderare la propria visione della vittoria."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -307328,8 +307310,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon Schwarz & Weiß. Ein Neuanfang in Einall mit neuem Stil, begleitet von Iris und Cilan. Die Anime-Forschung untersucht, wie der sanfte Neustart einer langjährigen Serie bei bestehenden Fans und neuen Zuschauern aufgenommen wurde.",
    "it": "Pokémon Nero e Bianco. Un nuovo inizio nella regione di Unova con uno stile rinnovato, in compagnia di Iris e Cilan. L’analisi dell’anime esamina come il soft reboot di questa lunga serie sia stato accolto dai fan di vecchia data e dai nuovi spettatori."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -308087,7 +308069,7 @@ window.ANIME_WORKS = [
    "de": "Der Teil von „Dragon Ball Kai“, der sich auf die Cell-Ära bezieht. Durch die Straffung im Rahmen der Neufassung wurde ein Tempo wiederhergestellt, das dem Manga treu bleibt. Anime-Experten sehen darin eine Selbstreferenz einer Serie, die dafür bekannt ist, ihre Neufassungen in die Länge zu ziehen.",
    "it": "La parte di *Dragon Ball Kai* dedicata all’era di Cell. La sua compressione, in seguito a un nuovo montaggio, ha ripristinato un ritmo fedele al manga. Gli studiosi di anime vi leggono l’autoreferenzialità di una serie famosa proprio per aver allungato eccessivamente il proprio montaggio."
   },
-  "popularity": 20.711,
+  "popularity": 19.125,
   "rating": 7.5,
   "providers": {
    "AG": {
@@ -308404,7 +308386,7 @@ window.ANIME_WORKS = [
    "de": "Digimon Xros Wars, Staffel 1. DigiXros, die Verschmelzung von Digimon untereinander, wurde zu einem neuen Kampfstil in einer Geschichte über kriegerische Auseinandersetzungen. Die Anime-Forschung sieht darin den Erneuerungsmechanismus, durch den die Serie ihre Kampfgrammatik mit jeder Generation neu definiert.",
    "it": "Digimon Xros Wars, stagione 1. Il DigiXros, ovvero la fusione tra Digimon, è diventato un nuovo stile di combattimento in una storia incentrata sulle guerre tra eserciti. Gli studiosi di anime vi individuano il meccanismo di rinnovamento attraverso il quale la serie riscrive la propria grammatica di combattimento ad ogni generazione."
   },
-  "popularity": 20.931,
+  "popularity": 20.123,
   "rating": 8.2,
   "providers": {
    "AR": {
@@ -308575,8 +308557,8 @@ window.ANIME_WORKS = [
    "de": "K-On! Staffel 2. Der Lauf der Zeit bis zum Schulabschluss der Drittklässler brachte das Thema des Endes in den „Slice-of-Life“-Genre ein. Die Anime-Forschung schätzt das Paradoxon eines Stils, in dem nichts passiert und dennoch durch den Schulabschluss ein emotionaler Höhepunkt erzeugt wird.",
    "it": "K-On! Stagione 2. Lo scorrere del tempo verso il diploma delle ragazze del terzo anno ha introdotto il tema della conclusione in questa serie slice-of-life. Gli studi sull’anime apprezzano il paradosso di uno stile in cui non accade nulla, ma che riesce comunque a creare un picco emotivo proprio attraverso il diploma."
   },
-  "popularity": 30.311,
-  "rating": 8.0,
+  "popularity": 28.835,
+  "rating": 8.014,
   "providers": {
    "AT": {
     "flatrate": [
@@ -308740,8 +308722,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 8. Veränderungen in den familiären Beziehungen, wie beispielsweise das Eheleben von Hayley und Jeff, häuften sich zunehmend in den Geschichten an. Die Anime-Forschung interpretiert dies als einen Fall, in dem eine normalerweise von Neuanfängen geprägte Sitcom ausnahmsweise zulässt, dass sich Veränderungen ansammeln.",
    "it": "Stagione 8 di “American Dad”. Le storie hanno iniziato a mettere in luce i cambiamenti nei rapporti familiari, come ad esempio la vita matrimoniale di Hayley e Jeff. Gli studi sull’anime interpretano questo fenomeno come un caso in cui una sitcom, solitamente incentrata sul “reset”, permetta eccezionalmente che i cambiamenti si accumulino."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -309204,7 +309186,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Handlungsbogen um das Gipfeltreffen der Fünf Kage. Das Gipfeltreffen und Sasukes Abstieg legten eine weltumspannende Konfliktstruktur fest. In der Anime-Forschung wird die Erweiterung des Blickfelds der Geschichte vom Persönlichen hin zur internationalen Politik im Zusammenhang mit dem Wachstum der weltweiten Leserschaft diskutiert.",
    "it": "Naruto Shippuden: l'arco narrativo del Vertice dei Cinque Kage. Il vertice e la caduta di Sasuke hanno definito una struttura di conflitto su scala mondiale. Gli studi sull'anime analizzano l'ampliamento della prospettiva narrativa, che passa dal piano personale alla politica internazionale, parallelamente alla crescita del pubblico globale."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -310080,7 +310062,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Handlungsbogen „Das paradiesische Leben auf einem Boot“. Die Anime-eigenen Episoden, die Reisen während des Krieges thematisieren, wurden fortgesetzt. In der Anime-Forschung wird diese Phase als eine Zeit beschrieben, in der sich Anpassungen des Erzählrhythmus an den Fortschritt des Mangas sichtbar auf die Rezeption des Werks auswirkten.",
    "it": "Naruto Shippuden: l'arco narrativo \"La vita paradisiaca in barca\". Sono proseguiti gli episodi originali dell'anime che descrivono i viaggi in tempo di guerra. Gli studi sull'anime indicano questo periodo come quello in cui gli adeguamenti al ritmo di avanzamento del manga hanno influito in modo evidente sull'accoglienza riservata all'opera."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -310953,7 +310935,7 @@ window.ANIME_WORKS = [
    "de": "Kaiji: Gegen alle Regeln. Kämpfe gegen Vorrichtungen – den Sumpf, den Pachinko-Automaten – machten die Maschinerie des Begehrens selbst zum Feind. Die Anime-Forschung sieht darin eine thematische Verlagerung des Antagonisten von einer Person hin zu einem System.",
    "it": "Kaiji: Against All Rules. Le battaglie contro i dispositivi — la palude, la macchina da pachinko — hanno trasformato lo stesso meccanismo del desiderio in un nemico. Gli studi sull’anime individuano in questo un cambiamento tematico dell’antagonista, che da persona diventa sistema."
   },
-  "popularity": 23.651,
+  "popularity": 23.157,
   "rating": 8.083,
   "providers": {
    "AD": {
@@ -311419,8 +311401,8 @@ window.ANIME_WORKS = [
    "de": "Star Wars: The Clone Wars, Staffel 4. Die Darstellung des Krieges im Umbara-Handlungsbogen gilt als eine der düstersten der Serie. In der Anime-Forschung wird sie als Höhepunkt des ethischen Themas angesehen: Klonkrieger werden als massenhaft produzierte Leben dargestellt.",
    "it": "Star Wars: The Clone Wars, stagione 4. La rappresentazione della guerra nell'arco narrativo di Umbara è ricordata come una delle più cupe della serie. Gli studi sull'anime la considerano l'apice del tema etico trattato: i soldati cloni sono raffigurati come vite prodotte in serie."
   },
-  "popularity": 81.937,
-  "rating": 8.454,
+  "popularity": 68.787,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -311882,7 +311864,7 @@ window.ANIME_WORKS = [
    "de": "Tiger & Bunny, Staffel 1. Helden mit echten Firmenlogos, eingebettet in eine klassische Buddy-Story. Die Anime-Forschung würdigt, wie das Sponsoring-System selbst in die Wirtschaft der Fiktion integriert wurde, als Wendepunkt im Medienmix.",
    "it": "Tiger & Bunny, stagione 1. Eroi che indossano veri loghi aziendali inseriti in una classica storia di amicizia. Gli studi sull’anime sottolineano come la serie abbia integrato il sistema delle sponsorizzazioni nell’economia narrativa, segnando una svolta nel media mix."
   },
-  "popularity": 26.276,
+  "popularity": 21.258,
   "rating": 6.8,
   "providers": {
    "AD": {
@@ -312626,8 +312608,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon Schwarz & Weiß: Schicksale der Rivalen. Die Rückkehr älterer Pokémon und Figuren hat das Bewusstsein für die Kontinuität der Serie wiederbelebt. Die Anime-Forschung sieht darin den Prozess, wie ein neu aufgelegtes Werk seine eigenen historischen Elemente wiederbelebt.",
    "it": "Pokémon Nero e Bianco: Destini rivali. Il ritorno di Pokémon e personaggi del passato ha riportato in primo piano la continuità della serie. Gli studi sull’anime vedono in questo il processo attraverso cui un’opera rilanciata riattiva il proprio patrimonio storico."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -313384,8 +313366,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Marineford-Saga. Der Krieg auf dem Gipfel und der Tod von Ace und Whitebeard wurden als nationales Ereignis wahrgenommen. Die Anime-Forschung betrachtet dies als einen seltenen Fall, in dem der Epochenwechsel einer langjährigen Serie als gesellschaftliches Phänomen beobachtet werden kann.",
    "it": "One Piece: la saga di Marineford. La Guerra del Vertice e la morte di Ace e Barbabianca sono state accolte come un evento di portata nazionale. Gli studi sull’anime la considerano un caso raro in cui il volgere di un’era in una serie di lunga durata può essere osservato come un fenomeno sociale."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -314210,7 +314192,7 @@ window.ANIME_WORKS = [
    "de": "Digimon Xros Wars: Die jungen Jäger, die durch die Zeit sprangen. Die Handlung spielt ein Jahr nach der vorherigen Serie und vereint die Protagonisten vergangener Staffeln in einem Crossover. Anime-Studien bezeichnen das All-Star-Konzept – bei dem die eigene Geschichte der Serie zu einem Fest wird – als Meilenstein einer langjährigen Franchise.",
    "it": "Digimon Xros Wars: I giovani cacciatori che hanno attraversato il tempo. Ambientato un anno dopo la serie precedente, ha dato vita a un crossover che ha riunito i protagonisti delle serie precedenti. Gli studi sull’anime descrivono il suo cast stellare — che trasforma la storia stessa della serie in una festa — come un vero e proprio monumento a un franchise di lunga data."
   },
-  "popularity": 20.931,
+  "popularity": 20.123,
   "rating": 8.2,
   "providers": {
    "AR": {
@@ -314381,8 +314363,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 9. Es kam zu einer Reihe von Ereignissen, die das Ende der Ära der Ausstrahlung im frei empfangbaren Fernsehen symbolisierten, darunter die Ausstrahlung der lange aufgeschobenen „Krampus“-Folge. In der Anime-Forschung wird diese Zeit als eine Phase beschrieben, in der sich der Inhalt eines Werks und die Umstände seiner Ausstrahlung überschneiden.",
    "it": "Stagione 9 di “American Dad”. Si sono susseguiti eventi che hanno segnato la fine della sua era televisiva, tra cui la messa in onda dell’episodio “Krampus”, a lungo rinviata. Gli studi sugli anime descrivono questo periodo come un momento in cui il contenuto di un’opera e le circostanze della sua messa in onda si sono intrecciati."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -314845,7 +314827,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Handlungsbogen „Die Zähmung des Neunschwänzigen Fuchses und karmische Begegnungen“. Naruto begegnete seiner Mutter Kushina und meisterte die Kraft des Neunschwänzigen Fuchses. In der Anime-Forschung wird die Gestaltung des Moments diskutiert, in dem eine lange verborgene Geburtsgeschichte ans Licht kommt – als Belohnung für eine lange Serienlaufzeit.",
    "it": "Naruto Shippuden: l’arco narrativo “L’addomesticamento della Volpe a Nove Code e gli incontri karmici”. Naruto ha incontrato sua madre Kushina e ha imparato a padroneggiare il potere della Volpe a Nove Code. Gli studi sull’anime analizzano la costruzione di quel momento in cui viene svelata una storia di nascita a lungo nascosta, come ricompensa per una lunga serializzazione."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -315721,7 +315703,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Handlungsbogen „Die sieben Ninja-Schwertkämpfer“. Der Vierte Große Ninja-Krieg brach aus, mit Kämpfen gegen wiederbelebte Ninja aus der Vergangenheit. Die Anime-Forschung untersucht, inwiefern die Auferweckung der Toten als Mittel diente, um die gesamte Besetzung der Serie wieder in Bewegung zu bringen.",
    "it": "Naruto Shippuden: l'arco narrativo dei Sette Spadaccini Ninja. È scoppiata la Quarta Grande Guerra Ninja, con battaglie contro ninja del passato riportati in vita. Questo studio sull'anime analizza come la resurrezione dei morti abbia funzionato come espediente per rimobilitare l'intero cast della serie."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -316599,8 +316581,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars: The Clone Wars“, Staffel 5. Die Staffel endete mit Ahsokas Abschied, dem emotionalen Höhepunkt der Serie. In der Anime-Forschung wird dies als Vollendung einer Struktur diskutiert, in der eine Fernsehserie den Abschied einer Figur thematisiert, der in den Filmen nie dargestellt wurde.",
    "it": "Star Wars: The Clone Wars, stagione 5. Si è conclusa con l'addio di Ahsoka, il momento di massima intensità emotiva della serie. Gli studi sull'anime la considerano il coronamento di una struttura in cui una serie TV porta a termine l'uscita di scena di un personaggio che i film non hanno mai rappresentato."
   },
-  "popularity": 81.937,
-  "rating": 8.454,
+  "popularity": 68.787,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -317060,8 +317042,8 @@ window.ANIME_WORKS = [
    "de": "„Bob’s Burgers“, Staffel 2. Die Stimmen und das komödiantische Timing der Familie Belcher hatten sich eingespielt, und der herzliche Alltag einer Arbeiterfamilie rückte in den Mittelpunkt der Serie. In der Anime-Forschung wird die Hervorhebung familiärer Zuneigung gegenüber dem Zynismus der Erwachsenenanimation als Unterscheidungsmerkmal zu zeitgenössischen Sitcoms diskutiert.",
    "it": "Bob's Burgers, stagione 2. Una volta stabilizzate le voci e la comicità della famiglia Belcher, la calorosa vita quotidiana di una famiglia della classe operaia è diventata il fulcro della serie. Gli studi sull'anime sottolineano come la serie si distingua dalle sitcom contemporanee per aver messo in primo piano l'affetto familiare piuttosto che il cinismo tipico dell'animazione per adulti."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -317205,7 +317187,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -317244,7 +317228,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -317513,8 +317498,8 @@ window.ANIME_WORKS = [
    "de": "„Bob’s Burgers“, Staffel 3. Ein eigener Song in fast jeder Folge wurde zum Markenzeichen der Serie, und die Begeisterung verbreitete sich durch Mundpropaganda. Die Anime-Forschung sieht darin den Prozess, durch den kleine Musikstücke die Marke einer Serie prägen.",
    "it": "Bob's Burgers, stagione 3. Una canzone originale in quasi ogni episodio è diventata il segno distintivo della serie, e il passaparola ha iniziato a diffondersi. Gli studi sull’anime individuano in questo fenomeno il processo attraverso il quale piccoli brani musicali contribuiscono a definire l’identità di una serie."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -317658,7 +317643,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -317697,7 +317684,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -317968,8 +317956,8 @@ window.ANIME_WORKS = [
    "de": "Gravity Falls, Staffel 1. Die in den Sommer der Zwillinge eingebetteten Rätsel und Geheimnisse führten zu einer partizipativen Kultur des Theoretisierens. Die Anime-Forschung betrachtet dieses Konzept – bei dem kindliche Zuschauer als Entschlüssler behandelt werden – als einen Fall, der die Rezeption von TV-Animationen verändert hat.",
    "it": "Gravity Falls, stagione 1. Gli indizi e i misteri disseminati nell’estate dei gemelli hanno dato vita a una cultura partecipativa basata sull’elaborazione di teorie. Gli studi sull’anime considerano la sua impostazione — che vede i piccoli spettatori come decodificatori — come un caso che ha cambiato il modo di percepire l’animazione televisiva."
   },
-  "popularity": 60.038,
-  "rating": 8.623,
+  "popularity": 60.704,
+  "rating": 8.622,
   "providers": {
    "AD": {
     "flatrate": [
@@ -318430,8 +318418,8 @@ window.ANIME_WORKS = [
    "de": "„JoJo’s Bizarre Adventure“, Teile 1 und 2. „Phantom Blood“ und „Battle Tendency“ in einer Staffel, wobei onomatopoeische Typografie und imposante Posen den Stil des Animes prägen. In der Anime-Forschung gilt diese Serie als Ausgangspunkt für die adaptierte Verfilmung eines langen Klassikers in einzelnen Teilen.",
    "it": "JoJo's Bizarre Adventure, parti 1 e 2. Phantom Blood e Battle Tendency in un'unica stagione, con una tipografia onomatopeica e pose maestose che definiscono lo stile dell'anime. Gli studi sull'anime lo considerano il punto di partenza dell'adattamento per parti di un classico di lunga data."
   },
-  "popularity": 98.706,
-  "rating": 8.5,
+  "popularity": 88.353,
+  "rating": 8.54,
   "providers": {
    "AD": {
     "flatrate": [
@@ -319394,8 +319382,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon Schwarz & Weiß: Abenteuer in Einall (Decolore-Inseln). Eine kleine Seereise nach dem Ende der BW-Ära durch die Liga. In der Anime-Forschung wird die Gestaltung der Resonanz einer „Heimreise“ diskutiert, die auf eine große Geschichte folgt.",
    "it": "Pokémon Nero e Bianco: Avventure nell’Unova (Isole Decolore). Un breve viaggio per mare dopo che la Lega ha chiuso l’era BW. Gli studi sull’anime analizzano il tema della risonanza in un “viaggio di ritorno a casa” ambientato al termine di una grande storia."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -320153,8 +320141,8 @@ window.ANIME_WORKS = [
    "de": "Eureka Seven: Astral Ocean. Eine Fortsetzung, die mehr als ein Jahrzehnt später in Okinawa spielt und bei der sich die Meinungen der Kritiker stark spalteten. In der Anime-Forschung wird sie als Beispiel dafür herangezogen, wie schwierig es ist, die Themen eines gefeierten Vorgängers fortzuführen.",
    "it": "Eureka Seven: Astral Ocean. Un sequel ambientato più di un decennio dopo a Okinawa, che ha suscitato pareri nettamente contrastanti tra la critica. Gli studi sull’anime lo considerano un caso emblematico della difficoltà di raccogliere l’eredità tematica di un predecessore acclamato."
   },
-  "popularity": 35.923,
-  "rating": 7.4,
+  "popularity": 39.361,
+  "rating": 7.43,
   "providers": {
    "AU": {
     "flatrate": [
@@ -320304,8 +320292,8 @@ window.ANIME_WORKS = [
    "de": "„Nisemonogatari“. Mit den Araragi-Schwestern im Mittelpunkt wurden der Dialogstil und die provokative Art des Werks noch weiter geschärft. In der Anime-Forschung wird es als Fortsetzung diskutiert, die den Stil ihres Vorgängers nicht durch Nachahmung, sondern durch Verstärkung weiterführt.",
    "it": "Nisemonogatari. Con le sorelle Araragi al centro della trama, ha affinato ulteriormente lo stile dei dialoghi e la provocazione. Gli studi sull’anime lo considerano un sequel che eredita lo stile del predecessore amplificandolo, piuttosto che imitandolo."
   },
-  "popularity": 67.394,
-  "rating": 8.072,
+  "popularity": 61.294,
+  "rating": 8.1,
   "providers": {
    "AE": {
     "flatrate": [
@@ -320608,8 +320596,8 @@ window.ANIME_WORKS = [
    "de": "„Psycho-Pass“, Staffel 1. Gen Urobuchis als Drehbuch verfasste Fabel über das Sibyl-System fand als sozialkritische Science-Fiction großen Anklang. In der Anime-Forschung gilt sie als Symbol für die Wiederbelebung der Autorenrolle in den Original-Animes der 2010er Jahre.",
    "it": "Psycho-Pass, stagione 1. La favola sul Sistema Sibyl, scritta da Gen Urobuchi, ha suscitato grande interesse come opera di fantascienza sociale. Gli studi sull’anime la considerano un simbolo della rinascita dell’autore negli anime originali degli anni 2010."
   },
-  "popularity": 25.728,
-  "rating": 7.754,
+  "popularity": 20.703,
+  "rating": 7.8,
   "providers": {
    "AD": {
     "flatrate": [
@@ -321542,8 +321530,8 @@ window.ANIME_WORKS = [
    "de": "Staffel 10 von „American Dad“ – die letzte Staffel bei Fox, als der Wechsel zum Kabelfernsehen beschlossen wurde. In der Anime-Forschung wird dies als Beispiel für die Branchenstruktur angesehen, durch die amerikanische Zeichentrickserien ihr Überleben sichern, indem sie den Sender wechseln.",
    "it": "La decima stagione di “American Dad”, la sua ultima stagione su Fox, quando fu deciso il passaggio alla TV via cavo. Gli studi sugli anime la considerano un esempio della struttura industriale grazie alla quale le serie animate americane sopravvivono cambiando rete."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -322006,7 +321994,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Vierte Große Ninja-Krieg – Angreifer aus der Ferne. Die Front dehnte sich aus, und Madaras Eintreffen veränderte das Ausmaß des Krieges. In der Anime-Forschung wird die Handhabung der Machtinflation im letzten Krieg einer langen Serie diskutiert.",
    "it": "Naruto Shippuden: La Quarta Grande Guerra Ninja — Aggressori da lontano. Il fronte si è ampliato e l'arrivo di Madara ha cambiato le proporzioni della guerra. Gli studi sull'anime analizzano la gestione dell'inflazione di potere nella guerra finale di una lunga serie."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -322882,7 +322870,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der vierte große Ninja-Krieg – Konfrontation. Die Kämpfe spitzten sich im Zuge der Wiederbelebung des Zehnschwänzigen zu. Die Anime-Forschung sieht darin die Platzierung von Wendepunkten, um die Spannung des Publikums während eines langwierigen Kriegs-Handlungsbogens aufrechtzuerhalten.",
    "it": "Naruto Shippuden: La Quarta Grande Guerra Ninja — Il Confronto. I combattimenti si sono intensificati in vista della resurrezione della Diecicaude. Gli studi sull’anime individuano in questo la strategia di inserire punti di svolta per mantenere alta la tensione del pubblico durante un arco narrativo incentrato su una guerra prolungata."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -323757,8 +323745,8 @@ window.ANIME_WORKS = [
    "de": "Die vierte Staffel von „Bob’s Burgers“ – die Zeit, in der sich der Erfolg der Serie festigte, einschließlich eines Emmys für die beste Zeichentrickserie. Aus Sicht der Anime-Forschung stellt dies einen Weg dar, auf dem eine Familien-Sitcom ohne auffällige Satire allgemeine Anerkennung erlangte.",
    "it": "La quarta stagione di “Bob’s Burgers”, il periodo in cui la serie si è affermata, aggiudicandosi tra l’altro un Emmy come Miglior programma d’animazione. Gli studi sull’anime la considerano un esempio di come una sitcom familiare priva di satira appariscente sia riuscita a ottenere un riconoscimento convenzionale."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -323902,7 +323890,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -323941,7 +323931,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -324212,8 +324203,8 @@ window.ANIME_WORKS = [
    "de": "„The Devil Is a Part-Timer!“ Staffel 1. Eine „Reverse-Isekai“-Komödie, in der ein Dämonenfürst in Tokio einen Nebenjob ausübt, wurde zum Hit. In der Anime-Forschung gilt sie als herausragendes Beispiel für die Umkehrung des Isekai-Trends – das Eintreten in unsere Welt – inmitten des Isekai-Booms.",
    "it": "\"The Devil Is a Part-Timer!\" - Stagione 1. Una commedia \"isekai al contrario\", in cui un signore dei demoni lavora part-time a Tokyo, è diventata un vero e proprio successo. Gli studi sull'anime la considerano l'esempio più significativo di questo ribaltamento di prospettiva — l'arrivo nel nostro mondo — nel contesto del boom degli isekai."
   },
-  "popularity": 19.078,
-  "rating": 7.363,
+  "popularity": 17.535,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -324878,8 +324869,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon XY. Die Serie spielt in Kalos und hat sich in Bezug auf Zeichnungsstil und Regie grundlegend erneuert, wobei Serena als Figur aus der Kindheit hinzugefügt wurde. In der Anime-Forschung gilt sie als der Wendepunkt, an dem eine Kinderserie ihren Animationsstandard auf Kinoqualität angehoben hat.",
    "it": "Pokémon XY. Ambientato nella regione di Kalos, ha rinnovato radicalmente lo stile grafico e la regia, introducendo Serena come figura di riferimento tra gli amici d’infanzia. Gli studiosi di anime lo considerano il punto di svolta in cui una serie per bambini ha innalzato il proprio standard animativo fino a raggiungere una qualità da film."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -325636,8 +325627,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Fischmenscheninsel-Saga. Die Crew kam nach zwei Jahren des Trainings wieder zusammen, womit die „Neue Welt“-Saga begann. In der Anime-Forschung wird die Darstellung des Zeitablaufs und der Entwicklung der Figuren in einer langen Serie diskutiert.",
    "it": "One Piece: la saga dell’Isola degli Uomini-Pesce. La ciurma si è riunita dopo due anni di addestramento, dando il via alla saga del Nuovo Mondo. Gli studi sull’anime analizzano il modo in cui vengono rappresentati il tempo trascorso e la crescita dei personaggi in una serie di lunga durata."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -326464,7 +326455,7 @@ window.ANIME_WORKS = [
    "de": "Star Blazers: Space Battleship Yamato 2199. Eine Neuverfilmung des nationalen Klassikers von 1974 im zeitgenössischen Stil, bei der ein gestaffelter Kinostart mit einer Ausstrahlung im Fernsehen kombiniert wurde. In der Anime-Forschung gilt der Film als gelungenes Remake eines Klassikers, das Ehrfurcht vor dem Original und Erneuerung in Einklang bringt.",
    "it": "Star Blazers: Space Battleship Yamato 2199. Un remake in chiave contemporanea del classico nazionale del 1974, che combina uscite cinematografiche a puntate con la trasmissione televisiva. Gli studiosi di anime lo considerano un remake classico di successo, in grado di trovare il giusto equilibrio tra rispetto per l’originale e rinnovamento."
   },
-  "popularity": 18.387,
+  "popularity": 19.323,
   "rating": 7.3,
   "providers": {
    "AR": {
@@ -326669,8 +326660,8 @@ window.ANIME_WORKS = [
    "de": "„Danganronpa: The Animation“. Die Serie stellte sich der Herausforderung, die Klassenprozesse des Spiels auf die Länge einer Anime-Folge zu komprimieren. In der Anime-Forschung wird dies als Beispiel für die Schwierigkeit angesehen, eine Spielhandlung, die auf der Spielzeit der Spieler basiert, in passive Sehzeit zu übertragen.",
    "it": "Danganronpa: The Animation. Ha affrontato la sfida di condensare i “processi di classe” del videogioco nella durata tipica di un anime. Gli studi sull’anime lo considerano un esempio della difficoltà di tradurre la trama di un videogioco, basata sul tempo di gioco del giocatore, in tempo di visione passiva."
   },
-  "popularity": 14.491,
-  "rating": 7.58,
+  "popularity": 12.243,
+  "rating": 7.581,
   "providers": {
    "AG": {
     "flatrate": [
@@ -327002,8 +326993,8 @@ window.ANIME_WORKS = [
    "de": "„Monogatari-Serie: Zweite Staffel“. Die Serie, die sich über mehrere Romane erstreckt, experimentierte mit wechselnden Erzählern und umgekehrten Perspektiven. Die Anime-Forschung würdigt die redaktionale Kunst, eine lange Romanreihe in Fernsehstaffeln neu zu strukturieren.",
    "it": "Serie Monogatari: Seconda stagione. Attraverso una serie di romanzi, l’opera ha sperimentato il cambio di narratori e l’inversione dei punti di vista. Gli studi sull’anime apprezzano l’abilità editoriale nel riorganizzare una lunga serie di romanzi in stagioni televisive."
   },
-  "popularity": 67.394,
-  "rating": 8.072,
+  "popularity": 61.294,
+  "rating": 8.1,
   "providers": {
    "AE": {
     "flatrate": [
@@ -327305,7 +327296,7 @@ window.ANIME_WORKS = [
    "de": "„Attack on Titan“, Staffel 1. Der Schrecken der Titanen und die rasante, in alle Richtungen gerichtete Action lösten ein weltweites Phänomen aus. In der Anime-Forschung gilt die Serie als Symbol für den Beginn einer Ära, in der japanische Anime über Streaming-Dienste gleichzeitig weltweit zum Thema werden.",
    "it": "Attack on Titan, stagione 1. Il terrore dei Titani e la rapidità delle loro mosse in tutte le direzioni hanno dato vita a un fenomeno mondiale. Gli studi sull’anime lo considerano il simbolo dell’avvento di un’era in cui gli anime giapponesi diventano un argomento di attualità globale grazie allo streaming."
   },
-  "popularity": 42.387,
+  "popularity": 38.953,
   "rating": 8.7,
   "providers": {
    "AD": {
@@ -328136,7 +328127,7 @@ window.ANIME_WORKS = [
    "de": "„Love Live!“ Staffel 1. Die Geschichte von Schul-Idols, die ihre Schule retten, entwickelte sich parallel zu den Live-Auftritten in der realen Welt. In der Anime-Forschung gilt dies als Wendepunkt im Bereich des Media-Mix, bei dem sich ein Idol-Anime und die reale Band der Synchronsprecher gegenseitig verstärkten.",
    "it": "Love Live! Stagione 1. La storia di alcune idol scolastiche impegnate a salvare la propria scuola si è sviluppata di pari passo con le attività live nel mondo reale. Gli studi sull’anime la considerano una svolta nel campo del media mix, in cui un anime dedicato alle idol e il gruppo musicale reale formato dal cast di doppiatori si sono rafforzati a vicenda."
   },
-  "popularity": 20.367,
+  "popularity": 15.123,
   "rating": 7.3,
   "providers": {
    "AR": {
@@ -328381,8 +328372,8 @@ window.ANIME_WORKS = [
    "de": "Die 12. Staffel von „American Dad“, die erste der TBS-Ära, fiel dadurch auf, wie wenig sich ihr Stil nach dem Senderwechsel verändert hatte. In der Anime-Forschung wird dies als Beleg dafür angeführt, wie gering der Einfluss eines Senderwechsels auf die Identität eines Werks sein kann.",
    "it": "La dodicesima stagione di *American Dad*, la prima dell’era TBS, si è distinta per quanto poco sia cambiato il suo stile dopo il passaggio a un’altra rete. Gli studi sugli anime la citano come esempio di quanto possa essere limitato l’effetto di un trasferimento sull’identità di un’opera."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -328845,7 +328836,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Vierte Große Ninja-Krieg – Der Höhepunkt. Obitos Identität verlieh dem Krieg eine neue Bedeutung. Die Anime-Forschung würdigt, wie die Platzierung des Spiegelbilds des Helden unter der Maske des Feindes das Thema der Geschichte in den Mittelpunkt rückte.",
    "it": "Naruto Shippuden: La Quarta Grande Guerra Ninja — Il culmine. L’identità di Obito ha ridefinito il significato della guerra. Gli studi sull’anime sottolineano come il fatto di collocare l’immagine speculare dell’eroe sotto la maschera del nemico abbia rafforzato il tema centrale della storia."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -329721,7 +329712,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der „Kakashis ANBU“-Handlungsbogen. Ein speziell für den Anime geschaffener Handlungsbogen, der Kakashis Vergangenheit inmitten des Krieges schildert. In der Anime-Forschung wird erörtert, wie der Handlungsbogen über die Vergangenheit einer beliebten Nebenfigur die Spannung der Hauptgeschichte sowohl auflockert als auch vertieft.",
    "it": "Naruto Shippuden: l’arco narrativo dell’Anbu di Kakashi. Un arco narrativo originale dell’anime che descrive il passato di Kakashi, ambientato nel contesto della guerra. Gli studi sull’anime analizzano come l’arco narrativo dedicato al passato di un popolare personaggio secondario riesca sia ad alleviare che ad accentuare la tensione della trama principale."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -330597,7 +330588,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der vierte große Ninja-Krieg – Abschied. Die letzte Schlacht gegen Madara rückte näher, während sich Kaguyas Schatten näherte. Die Anime-Forschung sieht darin ein Muster, wonach sich der Feind eines letzten Krieges von einer einzelnen Person bis zum Ursprung der Welt ausweitet.",
    "it": "Naruto Shippuden: La Quarta Grande Guerra Ninja — Addio. La battaglia finale contro Madara si avvicinava, mentre l’ombra di Kaguya si faceva sempre più incombente. Gli studi sull’anime individuano in questo lo schema secondo cui il nemico di una guerra finale si espande da una singola persona fino all’origine stessa del mondo."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -331475,8 +331466,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars: The Clone Wars“, Staffel 6: „The Lost Missions“. Nach der Absetzung der Serie wurden die Folgen per Streaming veröffentlicht; Yodas Reise bildete eine Brücke zu „Die Rache der Sith“. In der Anime-Forschung gilt dies als eines der ersten Beispiele dafür, wie Streaming eine unvollendete Serie teilweise retten konnte.",
    "it": "Star Wars: The Clone Wars, stagione 6, “The Lost Missions”. Pubblicata in streaming dopo la cancellazione, la storia di Yoda fungeva da ponte verso “La vendetta dei Sith”. Gli studi sull’animazione la considerano uno dei primi casi in cui lo streaming ha in parte salvato una serie rimasta incompiuta."
   },
-  "popularity": 81.937,
-  "rating": 8.454,
+  "popularity": 68.787,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -331936,8 +331927,8 @@ window.ANIME_WORKS = [
    "de": "„Bob’s Burgers“, Staffel 5. Die drei Geschwister – Tina, Gene und Louise – wurden weiter vertieft, wobei es mehr Episoden aus der Perspektive der Kinder gab. In der Anime-Forschung wird der Prozess diskutiert, durch den Nebenfiguren im Kindesalter in den emotionalen Mittelpunkt eines Werks rücken.",
    "it": "Bob's Burgers, stagione 5. I tre fratelli — Tina, Gene e Louise — sono stati approfonditi ulteriormente, con un maggior numero di episodi raccontati dal punto di vista dei bambini. Gli studi sull'anime analizzano il processo attraverso il quale i personaggi secondari infantili diventano il fulcro emotivo di un'opera."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -332081,7 +332072,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -332120,7 +332113,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -332391,8 +332385,8 @@ window.ANIME_WORKS = [
    "de": "Gravity Falls, Staffel 2. Das Finale „Weirdmageddon“ rundete die Geschichte ab, sodass die Serie nach dem Willen ihres Schöpfers nach zwei Staffeln endete. In der Anime-Forschung wird diskutiert, wie selten es ist – und wie hoch geschätzt –, dass ein Hit sich dafür entscheidet, wie geplant zu enden, anstatt verlängert zu werden.",
    "it": "Gravity Falls, stagione 2. Il finale “Weirdmageddon” ha portato a termine la storia, concludendo la serie in due stagioni secondo la volontà del suo creatore. Gli studi sugli anime analizzano la rarità — e il successo — di una serie di successo che sceglie di concludersi come previsto anziché essere prolungata."
   },
-  "popularity": 60.038,
-  "rating": 8.623,
+  "popularity": 60.704,
+  "rating": 8.622,
   "providers": {
    "AD": {
     "flatrate": [
@@ -332853,7 +332847,7 @@ window.ANIME_WORKS = [
    "de": "Sword Art Online II. Die Schießereien in „Gun Gale Online“ stehen im Kontrast zum bewegenden „Mother’s Rosario“-Handlungsbogen. In der Anime-Forschung wird die Diversifizierung der Spielwelten und die Vertiefung des Themas „Tod“ als Voraussetzungen für den Fortbestand der Serie diskutiert.",
    "it": "Sword Art Online II. Gli scontri a fuoco di Gun Gale Online si affiancano al commovente arco narrativo di “Mother’s Rosario”. Gli studi sull’anime analizzano la diversificazione dei mondi di gioco e l’approfondimento del tema della morte come fattori determinanti per la longevità della serie."
   },
-  "popularity": 47.334,
+  "popularity": 43.698,
   "rating": 8.144,
   "providers": {
    "AD": {
@@ -333048,7 +333042,6 @@ window.ANIME_WORKS = [
      "Akibapass"
     ],
     "buy": [
-     "Amazon Video",
      "Akibapass"
     ]
    },
@@ -333679,8 +333672,8 @@ window.ANIME_WORKS = [
    "de": "JoJo’s Bizarre Adventure: Stardust Crusaders. Das Konzept von „The Stand“ rückte in den Vordergrund, und der Stil wurde als Reiseerzählung vollendet. In der Anime-Forschung wird das Werk als Quelle gewürdigt, die die Grammatik der Kämpfe mit übernatürlichen Kräften in alle späteren Shonen-Mangas übertragen hat.",
    "it": "JoJo's Bizarre Adventure: Stardust Crusaders. Il concetto di “Stand” è venuto alla ribalta e lo stile si è consolidato come narrazione di viaggio. Gli studi sull’anime lo considerano la fonte che ha diffuso la grammatica delle battaglie tra poteri in tutti i manga shonen successivi."
   },
-  "popularity": 98.706,
-  "rating": 8.5,
+  "popularity": 88.353,
+  "rating": 8.54,
   "providers": {
    "AD": {
     "flatrate": [
@@ -334643,7 +334636,7 @@ window.ANIME_WORKS = [
    "de": "Ai-Mai-Mi: Mousou Catastrophe. Als zweite Staffel mit kurzen Gag-Episoden gab sie die chaotische Komik des Mangas originalgetreuer wieder. In der Anime-Forschung wird darin gesehen, wie gut sich die Form des Kurz-Animes dafür eignet, die Dichte und das Tempo der Vorlage zu übertragen.",
    "it": "Ai-Mai-Mi: Mousou Catastrophe. Essendo la seconda stagione di episodi brevi e comici, ha riprodotto in modo più fedele la commedia caotica del manga. Gli studi sull’anime evidenziano come il formato dell’anime breve si presti a trasporre la densità e il ritmo dell’opera originale."
   },
-  "popularity": 6.61,
+  "popularity": 5.578,
   "rating": 5.769,
   "providers": {
    "AD": {
@@ -335386,8 +335379,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars Rebels“, Staffel 1. Die Geschichte einer kleinen Rebellenzelle, die einige Jahre vor „Eine neue Hoffnung“ spielt, nahm ihren Anfang. In der Anime-Forschung wird erörtert, inwiefern die Rolle der TV-Animation als Träger der Vorgeschichte einer Saga von „The Clone Wars“ übernommen wurde.",
    "it": "Star Wars Rebels, stagione 1. Ambientata alcuni anni prima di Una nuova speranza, ha avuto inizio la storia di una piccola cellula ribelle. Gli studi sull’anime analizzano come il ruolo dell’animazione televisiva nel raccontare la preistoria di una saga sia stato ereditato da The Clone Wars."
   },
-  "popularity": 36.837,
-  "rating": 7.724,
+  "popularity": 30.429,
+  "rating": 7.721,
   "providers": {
    "AD": {
     "flatrate": [
@@ -335857,7 +335850,7 @@ window.ANIME_WORKS = [
    "de": "„Is the Order a Rabbit?“ Staffel 1. Der sanfte, alltägliche Stil, der in einem Café spielt, hat die Serie zu einem repräsentativen Werk von Kirara gemacht. In der Anime-Forschung wird besonders geschätzt, wie sich der beruhigende Stil aus der Farbgestaltung und dem Timing-Design ergibt.",
    "it": "\"Is the Order a Rabbit?\" - Stagione 1. Il suo stile delicato e quotidiano, ambientato in un caffè, l'ha resa un'opera rappresentativa della Kirara. Gli studi sull'anime apprezzano il modo in cui il suo stile rasserenante si basa sul design dei colori e sul ritmo narrativo."
   },
-  "popularity": 14.773,
+  "popularity": 11.547,
   "rating": 7.292,
   "providers": {
    "AU": {
@@ -336095,7 +336088,7 @@ window.ANIME_WORKS = [
    "de": "„The Seven Deadly Sins“, Staffel 1. Im Sinne der klassischen Shonen-Konventionen schildert die Serie Meliodas und die Versammlung der „Sins“. In der Anime-Forschung wird sie als Fortführung des klassischen Stils in den wöchentlichen Shonen-Adaptionen der 2010er Jahre eingestuft.",
    "it": "La prima stagione di “I sette peccati capitali”. Secondo la grammatica ortodossa dello shonen, la serie raccontava le vicende di Meliodas e della formazione dei Peccati. Gli studi sull’anime la collocano come erede dello stile ortodosso negli adattamenti shonen settimanali degli anni 2010."
   },
-  "popularity": 5.713,
+  "popularity": 5.241,
   "rating": 8.404,
   "providers": {
    "AD": {
@@ -336855,8 +336848,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon XY: Kalos Quest. Serenas Jagd nach dem TriPokalon hat den Aspekt des Leistungswettbewerbs in der Serie noch verstärkt. Die Anime-Forschung sieht darin den Kontrast zwischen zwei Formen der Darbietung: Kampf und Performance.",
    "it": "Pokémon XY: Kalos Quest. La ricerca del TriPokalon da parte di Serena ha approfondito l'aspetto della competizione e dello spettacolo della serie. Gli studi sull'anime vi individuano il contrasto tra due forme di rappresentazione: la battaglia e lo spettacolo."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -337613,8 +337606,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Punk-Hazard-Saga. Das Bündnis mit Trafalgar Law war der Startschuss für die große Strategie gegen die Vier Kaiser. Anime-Forscher sehen darin eine Verlagerung des Handlungsschwerpunkts von persönlichen Abenteuern hin zu strategischen Machtkämpfen.",
    "it": "One Piece: la saga di Punk Hazard. L'alleanza con Trafalgar Law ha dato il via alla grande strategia contro i Quattro Imperatori. Gli studi sull'anime individuano in questo evento il passaggio del fulcro della trama dall'avventura personale alla strategia tra potenze."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -338440,7 +338433,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Kai: Die erste Hälfte der letzten Kapitel der Majin-Buu-Geschichte, die über die internationale Version ihren Weg in die japanische Ausstrahlung fand. Die Anime-Branche sieht darin eine Umkehrung der üblichen Situation, bei der die Produktion einer heimischen Serie durch die Nachfrage aus dem Ausland vorangetrieben wurde.",
    "it": "Dragon Ball Kai: la prima metà degli episodi finali dedicati a Majin Buu, che sono stati trasmessi in Giappone grazie alla versione internazionale. Gli esperti di anime lo considerano un caso in cui la produzione di una serie nazionale è stata trainata dalla domanda estera."
   },
-  "popularity": 20.711,
+  "popularity": 19.125,
   "rating": 7.5,
   "providers": {
    "AG": {
@@ -338758,7 +338751,7 @@ window.ANIME_WORKS = [
    "de": "Dragon Ball Kai: die zweite Hälfte der Majin-Buu-Kapitel. Die neu bearbeitete Serie fand ihren Abschluss und präsentierte die Geschichte von Z als Einstieg für eine neue Generation. In der Anime-Forschung wird die Erstellung einer „Einsteigerausgabe“ eines Klassikers als Möglichkeit diskutiert, die Lebensdauer einer Serie zu verlängern.",
    "it": "Dragon Ball Kai: la seconda metà degli episodi dedicati a Majin Buu. La serie rieditata si è conclusa, presentando la storia di Z come punto di accesso per una nuova generazione. Gli studi sull’anime analizzano la realizzazione di un’“edizione d’ingresso” di un classico come strategia per prolungare la vita di una serie."
   },
-  "popularity": 20.711,
+  "popularity": 19.125,
   "rating": 7.5,
   "providers": {
    "AG": {
@@ -339074,7 +339067,7 @@ window.ANIME_WORKS = [
    "de": "Pretty Guardian Sailor Moon Crystal, Staffel I: Das Dunkle Königreich. Eine neue, dem Manga treu bleibende Version, deren stilistische Unterschiede zur Fassung aus den 1990er Jahren Diskussionen auslösten. In der Anime-Forschung wird sie als Fallbeispiel herangezogen, um zu hinterfragen, was „Treue“ bei der Neuverfilmung eines nationalen Klassikers bedeutet.",
    "it": "Pretty Guardian Sailor Moon Crystal - Stagione I: Il Regno delle Tenebre. Una nuova versione fedele al manga, le cui differenze stilistiche rispetto alla versione degli anni '90 hanno suscitato un dibattito. Gli studi sull'anime la considerano un caso che mette in discussione il significato stesso di \"fedeltà\" nel rifacimento di un classico nazionale."
   },
-  "popularity": 17.666,
+  "popularity": 16.535,
   "rating": 8.143,
   "providers": {
    "AR": {
@@ -339345,8 +339338,8 @@ window.ANIME_WORKS = [
    "de": "Psycho-Pass 2. Indem die Serie tiefer in die Logik des Systems eintauchte, führte sie eine Struktur ein, die die Prämissen der Serie auf den Kopf stellte. In der Anime-Forschung werden die Schwierigkeiten und die Bedeutung einer Fortsetzung diskutiert, die darauf abzielt, ihren Vorgänger in Frage zu stellen.",
    "it": "Psycho-Pass 2. Approfondendo ulteriormente la logica intrinseca del sistema, la serie ha introdotto una struttura che ribalta le premesse della serie originale. Gli studi sull’anime analizzano la difficoltà e il significato di un sequel concepito per mettere in discussione il proprio predecessore."
   },
-  "popularity": 25.728,
-  "rating": 7.754,
+  "popularity": 20.703,
+  "rating": 7.8,
   "providers": {
    "AD": {
     "flatrate": [
@@ -340280,7 +340273,7 @@ window.ANIME_WORKS = [
    "de": "„Love Live!“ Staffel 2. Die Handlung, die auf den Schulabschluss der Drittklässlerinnen und das Ende von μ’s zusteuerte, überschneidete sich auf bewegende Weise mit den Ereignissen in der realen Welt. In der Anime-Forschung wird das Phänomen diskutiert, dass das Ende einer fiktionalen Geschichte mit dem Ende realer Ereignisse zusammenfällt.",
    "it": "Love Live! Stagione 2. La trama, incentrata sul diploma delle ragazze del terzo anno e sulla fine delle μ's, si è intrecciata con gli eventi del mondo reale creando un effetto commovente. Gli studi sull'anime analizzano il fenomeno della sincronizzazione tra il finale di un'opera di finzione e la conclusione di eventi reali."
   },
-  "popularity": 20.367,
+  "popularity": 15.123,
   "rating": 7.3,
   "providers": {
    "AR": {
@@ -340526,7 +340519,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Der Handlungsbogen „Naruto ist zurück“. Hier wurden Kurzfilme eingefügt, die die Geschichte aus der Perspektive seiner Kameraden nacherzählen. In der Anime-Forschung wird dies als eine Art Bestandsaufnahme betrachtet, die vor dem Abschluss einen Überblick über das Ensemble der Serie gibt.",
    "it": "Naruto Shippuden: l'arco narrativo \"Il ritorno di Naruto\". Qui sono stati inseriti dei cortometraggi che raccontano la storia dal punto di vista dei suoi compagni. Gli studi sull'anime lo definiscono un montaggio in stile \"inventario\" che passa in rassegna l'ensemble della serie prima della conclusione."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -341402,7 +341395,7 @@ window.ANIME_WORKS = [
    "de": "Naruto Shippuden: Das „Unendliche Tsukuyomi“ und das Ende der Geschichte. Mit dem Kampf gegen Kaguya und dem letzten Duell mit Sasuke fand eine fünfzehnjährige Geschichte ihren Abschluss. In der Anime-Forschung wird das Ende dieses weltweiten Hits als deutliches Zeichen für das Ende einer Ära gewertet.",
    "it": "Naruto Shippuden: l’Infinite Tsukuyomi e la conclusione della storia. Con la battaglia contro Kaguya e il duello finale con Sasuke, si è conclusa una storia durata quindici anni. Gli studi sull’anime considerano la conclusione di un successo mondiale come un punto di riferimento che segna la fine di un’era."
   },
-  "popularity": 91.168,
+  "popularity": 84.11,
   "rating": 8.527,
   "providers": {
    "AD": {
@@ -342277,8 +342270,8 @@ window.ANIME_WORKS = [
    "de": "„Bob’s Burgers“, Staffel 6. Durch die wiederholte Darstellung von Krisen im Restaurant und in der Familie entsteht der Eindruck einer Familie, die niemals auseinanderbricht. Die Anime-Forschung interpretiert die Wiederholung von Scheitern und Neuanfang als die Struktur, die den Realismus der Arbeiterklasse in dieser Serie stützt.",
    "it": "Bob's Burgers, stagione 6. Pur descrivendo ripetutamente le crisi del ristorante e della famiglia, lo stile della serie è quello di una famiglia che non si spezza mai. Gli studi sull’anime interpretano la ripetizione dei fallimenti e delle rinascite come la struttura portante del suo realismo operaio."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -342422,7 +342415,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -342461,7 +342456,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -342731,8 +342727,8 @@ window.ANIME_WORKS = [
    "de": "„Knights of Sidonia: Battle for Planet Nine“. Der vollständig in 3DCG realisierte Stil wurde weiter verfeinert und die Weltraumschlachten an Umfang erweitert. In der Anime-Forschung gilt die Serie als eine der Produktionen, die die Standardisierung von 3DCG im japanischen TV-Anime vorangetrieben haben.",
    "it": "Knights of Sidonia: Battle for Planet Nine. Lo stile interamente in 3DCG è stato ulteriormente perfezionato e le battaglie spaziali sono state ampliate. Gli studi sull’anime lo collocano tra le serie che hanno contribuito a standardizzare l’uso del 3DCG negli anime televisivi giapponesi."
   },
-  "popularity": 12.959,
-  "rating": 7.6,
+  "popularity": 11.201,
+  "rating": 7.607,
   "providers": {
    "AD": {
     "flatrate": [
@@ -343352,7 +343348,7 @@ window.ANIME_WORKS = [
    "de": "„Is the Order a Rabbit??“, Staffel 2. Die Vertiefung der schwesterlichen Beziehungen und die sich im Laufe der Staffel ansammelnden Ereignisse prägten den Verlauf der Serie. In der Anime-Forschung wird ein Konzept diskutiert, bei dem eine Geschichte ohne besondere Ereignisse allein durch Veränderungen in den Beziehungen Bestand hat.",
    "it": "\"Is the Order a Rabbit??\" - Stagione 2. L'approfondirsi dei rapporti tra sorelle e il susseguirsi degli eventi stagionali hanno plasmato il corso della serie. Gli studi sull'anime analizzano una struttura narrativa in cui una storia priva di colpi di scena si regge esclusivamente sull'evoluzione dei rapporti tra i personaggi."
   },
-  "popularity": 14.773,
+  "popularity": 11.547,
   "rating": 7.292,
   "providers": {
    "AU": {
@@ -343590,7 +343586,7 @@ window.ANIME_WORKS = [
    "de": "„Star vs. the Forces of Evil“, Staffel 1. Eine magische Prinzessin, die auf der Erde zu Gast ist, stellte eine neue Art von Heldin für die Disney-Fernsehanimationsserien dar. Die Anime-Forschung ordnet die Serie in den Kontext der Diversifizierung der Protagonisten in westlichen TV-Animationsserien der 2010er Jahre ein.",
    "it": "Star contro le forze del male, stagione 1. Una principessa magica in soggiorno presso una famiglia sulla Terra ha introdotto un nuovo tipo di eroina nell’animazione televisiva Disney. Gli studi sull’anime la collocano nel contesto della diversificazione dei protagonisti nell’animazione televisiva occidentale degli anni 2010."
   },
-  "popularity": 49.938,
+  "popularity": 41.345,
   "rating": 8.4,
   "providers": {
    "AD": {
@@ -344035,8 +344031,8 @@ window.ANIME_WORKS = [
    "de": "„Food Wars! Shokugeki no Soma“, Staffel 1. Der Slogan der Serie und die sinnliche Darstellung des Kochens haben einen neuen Stil für Food-Animes geprägt. Die Anime-Forschung würdigt die innovative Inszenierung, durch die der unsichtbare Geschmackssinn in visuelles Vergnügen verwandelt wird.",
    "it": "Food Wars! Shokugeki no Soma, stagione 1. Il suo slogan e la sensuale rappresentazione della cucina hanno dato vita a un nuovo stile per gli anime dedicati al cibo. Gli studi sugli anime apprezzano la sua innovativa regia, che trasforma l’invisibile senso del gusto in piacere visivo."
   },
-  "popularity": 22.404,
-  "rating": 8.4,
+  "popularity": 18.38,
+  "rating": 8.425,
   "providers": {
    "AD": {
     "flatrate": [
@@ -344789,8 +344785,8 @@ window.ANIME_WORKS = [
    "de": "Overlord, Staffel 1. Der Perspektivwechsel – gefangen in einem Spiel auf der Seite des Dämonenlords – schuf einen neuen Isekai-Stil. Die Anime-Forschung würdigt die ethische Unheimlichkeit eines Protagonisten, der gleichzeitig der stärkste Bösewicht ist, als zentrales Thema.",
    "it": "Overlord, stagione 1. Il ribaltamento della prospettiva — ritrovarsi intrappolati in un gioco dalla parte del signore dei demoni — ha dato vita a un nuovo stile isekai. Gli studi sull’anime considerano come tema centrale la straniante dimensione etica di un protagonista che è il cattivo più potente."
   },
-  "popularity": 41.424,
-  "rating": 8.411,
+  "popularity": 38.22,
+  "rating": 8.409,
   "providers": {
    "AE": {
     "flatrate": [
@@ -345500,8 +345496,8 @@ window.ANIME_WORKS = [
    "de": "„Pokémon XYZ“. Der Handlungsbogen um Ash, Greninja und Team Flare brachte die Geschichte zu ihrem Höhepunkt, während das Ergebnis des Ligafinals heftige Diskussionen auslöste. In der Anime-Forschung wird dies als repräsentatives Beispiel dafür diskutiert, wie Erwartungsmanagement in einer langjährigen Serie mit der Fan-Kultur kollidiert.",
    "it": "Pokémon XYZ. L'arco narrativo dedicato ad Ash-Greninja e al Team Flare ha portato la storia al suo apice, mentre l'esito della finale del campionato ha scatenato un acceso dibattito. Gli studi sull'anime lo analizzano come un caso emblematico dello scontro tra la gestione delle aspettative e la cultura dei fan in una serie di lunga durata."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -346258,8 +346254,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Dressrosa-Saga. Ein umfangreicher Handlungsbogen, der den Showdown mit Doflamingo und das Debüt von Gear 4 umfasst. In der Anime-Forschung werden beide Aspekte diskutiert: zum einen das Problem des Tempos der Anime-Adaption im Vergleich zur Dichte des Mangas, zum anderen die Regie, die dennoch für anhaltende Begeisterung sorgte.",
    "it": "One Piece: la saga di Dressrosa. Un ampio arco narrativo che comprende lo scontro finale con Doflamingo e il debutto del Gear 4. Gli studi sull’anime analizzano entrambi gli aspetti: il problema del ritmo dell’anime rispetto alla densità del manga e la regia che, nonostante tutto, ha saputo mantenere vivo l’entusiasmo."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -347083,7 +347079,7 @@ window.ANIME_WORKS = [
    "de": "Pretty Guardian Sailor Moon Crystal, Staffel II: Black Moon. Mit Chibiusas Erscheinen kam das Thema der Eltern-Kind-Beziehung hinzu. Die Anime-Forschung sieht darin den Prozess, durch den sich die Rezeption eines Remakes stabilisiert, je weiter es in die späteren Themen des Mangas vordringt.",
    "it": "Pretty Guardian Sailor Moon Crystal Stagione II: Black Moon. L’arrivo di Chibiusa ha introdotto il tema del rapporto genitore-figlio. Gli studi sull’anime individuano in questo il processo attraverso il quale l’accoglienza riservata a un remake si stabilizza man mano che la serie affronta i temi più avanzati del manga."
   },
-  "popularity": 17.666,
+  "popularity": 16.535,
   "rating": 8.143,
   "providers": {
    "AR": {
@@ -347354,8 +347350,8 @@ window.ANIME_WORKS = [
    "de": "Owarimonogatari. Ein Wendepunkt auf dem Weg zum Abschluss von Koyomi Araragis Geschichte, in deren Mittelpunkt seine Beziehung zu Ougi steht. In der Anime-Forschung wird die selbstreferenzielle Struktur der Serie diskutiert, in der die erzählerischen Mittel der Serie selbst zum Rätsel der Geschichte werden.",
    "it": "Owarimonogatari. Una svolta verso la conclusione della storia di Koyomi Araragi, incentrata sul suo rapporto con Ougi. Gli studi sull’anime analizzano la sua struttura autoreferenziale, in cui gli stessi espedienti narrativi della serie vengono riproposti come mistero della storia."
   },
-  "popularity": 67.394,
-  "rating": 8.072,
+  "popularity": 61.294,
+  "rating": 8.1,
   "providers": {
    "AE": {
     "flatrate": [
@@ -347657,7 +347653,7 @@ window.ANIME_WORKS = [
    "de": "Lupin III, Teil IV. Nach 30 Jahren kehrte die Serie mit einem Lupin in blauer Jacke in Italien ins Fernsehen zurück. In der Anime-Forschung wird dies als Beispiel für einen zeitgemäßen Neustart diskutiert: eine langlebige Marke, die durch internationale Koproduktion und einen Wechsel des Schauplatzes neu belebt wurde.",
    "it": "Lupin III - Parte IV. La serie è tornata in TV dopo 30 anni con un Lupin in giacca blu ambientato in Italia. Gli studi sull’anime lo analizzano come un esempio di reboot contemporaneo: un marchio di lunga tradizione rinnovato grazie a una coproduzione internazionale e a un cambio di ambientazione."
   },
-  "popularity": 75.813,
+  "popularity": 63.884,
   "rating": 8.0,
   "providers": {
    "AR": {
@@ -347985,8 +347981,8 @@ window.ANIME_WORKS = [
    "de": "„One-Punch Man“, Staffel 1. Die Herausforderung, Yusuke Muratas Zeichnungen in einer Animationsserie umzusetzen, sowie die ironische Komik eines Helden, der Kämpfe mit einem einzigen Schlag beendet, fanden weltweit Anklang. In der Anime-Forschung gilt die Serie als repräsentatives Beispiel dafür, wie die Qualität der Animation selbst zur Werbung für ein Werk wird.",
    "it": "One-Punch Man, stagione 1. La sfida di riprodurre i disegni di Yusuke Murata nell’animazione e la comicità contorta di un eroe che conclude i combattimenti con un solo pugno hanno conquistato il mondo. Gli studi sull’anime lo considerano un caso emblematico in cui la qualità stessa dell’animazione diventa la pubblicità dell’opera."
   },
-  "popularity": 32.972,
-  "rating": 8.354,
+  "popularity": 31.345,
+  "rating": 8.352,
   "providers": {
    "AD": {
     "flatrate": [
@@ -348795,8 +348791,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 13. Der Stil hat sich an seinem neuen Ort etabliert, wobei verstärkt Experimente mit auf Kontinuität ausgerichteten Handlungssträngen unternommen wurden. Anime-Forscher erkennen darin die Ausgewogenheit einer langjährigen Serie in ihrer Spätphase: stilistische Stabilität gepaart mit kleinen Abenteuern.",
    "it": "American Dad, stagione 13. Lo stile si è consolidato nella sua nuova veste, con ulteriori tentativi di sperimentare trame basate sulla continuità. Gli studiosi di anime vi riconoscono l’equilibrio tipico della fase finale di una lunga serie: stabilità stilistica accompagnata da piccole avventure."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -349258,8 +349254,8 @@ window.ANIME_WORKS = [
    "de": "Staffel 14 von „American Dad“ – eine Zeit, in der sich weitere Familiengeschichten ansammeln und die Nebenfiguren an Tiefe gewinnen. Die Anime-Forschung sieht darin eine Methode, mit der eine langjährige Sitcom ihr Universum durch die Vielschichtigkeit ihrer Nebenfiguren erweitert.",
    "it": "La 14ª stagione di “American Dad”, un periodo caratterizzato dall’ulteriore arricchimento delle vicende familiari e dall’approfondimento dei personaggi secondari. Gli studi sull’anime la definiscono come il metodo utilizzato da una sitcom di lunga durata per ampliare il proprio universo attraverso la ricchezza del cast di personaggi secondari."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -349721,8 +349717,8 @@ window.ANIME_WORKS = [
    "de": "„Bob’s Burgers“, Staffel 7: Erneuter Emmy-Gewinn und der Weg zu einer langen Laufzeit. In der Anime-Forschung werden die Bedingungen für langjährige Sitcoms diskutiert, bei denen gerade die Beibehaltung des Stils zum Markenzeichen wird.",
    "it": "La settima stagione di “Bob’s Burgers” ha vinto nuovamente un Emmy, assicurandosi così un futuro duraturo. Gli studi sull’anime analizzano le caratteristiche delle sitcom di lunga durata, per le quali il fatto di non modificare lo stile stesso diventa un elemento distintivo del marchio."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -349866,7 +349862,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -349905,7 +349903,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -350175,8 +350174,8 @@ window.ANIME_WORKS = [
    "de": "JoJo’s Bizarre Adventure: Diamond Is Unbreakable. Die Handlung spielt in der einzigen Stadt Morioh und zeichnet sich durch einen Stil aus, in dem das Alltägliche und das Unheimliche nebeneinander existieren. In der Anime-Forschung wird erörtert, wie der Wechsel von großen Abenteuern hin zu einer Stadtgeschichte paradoxerweise die Langlebigkeit der Serie gesteigert hat.",
    "it": "JoJo's Bizarre Adventure: Diamond Is Unbreakable. Ambientata nella piccola cittadina di Morioh, la serie ha adottato uno stile in cui il quotidiano e il soprannaturale coesistono. Gli studi sull'anime analizzano come il passaggio da una grande avventura a una storia ambientata in una cittadina abbia paradossalmente aumentato la longevità della serie."
   },
-  "popularity": 98.706,
-  "rating": 8.5,
+  "popularity": 88.353,
+  "rating": 8.54,
   "providers": {
    "AD": {
     "flatrate": [
@@ -351140,8 +351139,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars Rebels“, Staffel 3. Mit der Ankunft von Großadmiral Thrawn wurde ein Stratege zum Feind der Rebellion. In der Anime-Forschung wird dies als repräsentatives Beispiel dafür angesehen, wie eine in anderen Medien populär gewordene Figur in den Kanon integriert wird.",
    "it": "Stagione 3 di *Star Wars Rebels*. L'arrivo del Gran Ammiraglio Thrawn ha portato un abile stratega a diventare il nemico della Ribellione. Gli studi sull'anime lo considerano un caso emblematico di come un personaggio reso popolare da altri media possa essere incorporato nel canone."
   },
-  "popularity": 36.837,
-  "rating": 7.724,
+  "popularity": 30.429,
+  "rating": 7.721,
   "providers": {
    "AD": {
     "flatrate": [
@@ -351609,7 +351608,7 @@ window.ANIME_WORKS = [
    "de": "Haikyu!! Karasuno High School gegen Shiratorizawa Academy. Die gewagte Struktur – ein einziges Spiel über einen ganzen „Cour“ hinweg – sorgte für Aufsehen. In der Anime-Forschung wird die Verlängerung der Spielzeit in Sport-Animes als Versuch gewertet, das Erlebnis des Zuschauens selbst nachzubilden.",
    "it": "Haikyu!! Liceo Karasuno contro Accademia Shiratorizawa. La sua struttura audace — un’unica partita che si svolge nell’arco di un intero cour — ha attirato l’attenzione. Gli studi sugli anime considerano l’allungamento della durata delle partite negli anime sportivi come un tentativo di riprodurre l’esperienza stessa di assistere a una partita."
   },
-  "popularity": 56.93,
+  "popularity": 47.515,
   "rating": 8.6,
   "providers": {
    "AE": {
@@ -352364,8 +352363,8 @@ window.ANIME_WORKS = [
    "de": "Food Wars! The Second Plate. Im Zuge der Herbstwahlen festigte sich die Hierarchie an der Totsuki-Akademie als zentraler Handlungsstrang der Geschichte. Die Anime-Forschung sieht darin die Methode, Kochduelle nach den Regeln eines Turniers zu organisieren.",
    "it": "Food Wars! The Second Plate. Con le Elezioni d’Autunno, la gerarchia della Totsuki si è consolidata come asse portante della storia. Gli studi sull’anime vi individuano il metodo di organizzazione delle sfide culinarie secondo la logica dei tornei."
   },
-  "popularity": 22.404,
-  "rating": 8.4,
+  "popularity": 18.38,
+  "rating": 8.425,
   "providers": {
    "AD": {
     "flatrate": [
@@ -353118,7 +353117,7 @@ window.ANIME_WORKS = [
    "de": "Ajin, Staffel 2. Im Vorfeld der entscheidenden Konfrontation mit Sato trat Kei Nagais kühle Berechnung noch deutlicher hervor. In der Anime-Forschung wird eine vollständig in 3DCG realisierte Fernsehserie, die Live-Action-Kameraführung einbezieht, als Fall an der Grenze des Ausdrucks diskutiert.",
    "it": "Ajin, stagione 2. In vista dello scontro finale con Sato, il freddo calcolo di Kei Nagai è emerso ancora di più. La rivista \"Anime Studies\" analizza una serie TV interamente realizzata in 3DCG che integra riprese live-action come un caso al confine delle possibilità espressive."
   },
-  "popularity": 14.036,
+  "popularity": 16.748,
   "rating": 7.823,
   "providers": {
    "AD": {
@@ -353830,7 +353829,7 @@ window.ANIME_WORKS = [
    "de": "„My Hero Academia“, Staffel 1. Ein Junge ohne Superkraft, der Held werden will, schlug eine Brücke zwischen den Stilelementen japanischer Shonen-Mangas und amerikanischer Comics. In der Anime-Forschung gilt die Serie als Ausgangspunkt für die weltweite Expansion der Shonen-Animes Ende der 2010er Jahre.",
    "it": "My Hero Academia, stagione 1. La storia di un ragazzo privo di Quirk che sogna di diventare un eroe ha creato un ponte tra la tradizione dei manga shonen giapponesi e quella dei fumetti americani. Gli studi sull’anime la considerano il punto di partenza dell’espansione globale degli anime shonen alla fine degli anni 2010."
   },
-  "popularity": 23.775,
+  "popularity": 20.002,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -354880,8 +354879,8 @@ window.ANIME_WORKS = [
    "de": "Mob Psycho 100, Staffel 1. Die Animationsexperimente von Bones verbanden sich mit einem Thema, bei dem emotionale Reife Vorrang vor übersinnlichen Kräften hatte. In der Anime-Forschung werden die Experimente in den einzelnen Episoden – darunter auch der an Ölmalerei erinnernde Stil – als Beispiel für die Bandbreite des TV-Anime angesehen.",
    "it": "Mob Psycho 100, stagione 1. Gli esperimenti animativi di Bones si sono integrati con un tema incentrato sulla crescita emotiva piuttosto che sui poteri psichici. Gli studi sull’anime considerano questi esperimenti, presenti in ogni episodio, tra cui lo stile grafico che ricorda la pittura a olio, come una dimostrazione della vastità del panorama degli anime televisivi."
   },
-  "popularity": 39.421,
-  "rating": 8.47,
+  "popularity": 35.987,
+  "rating": 8.469,
   "providers": {
    "AD": {
     "flatrate": [
@@ -355757,8 +355756,8 @@ window.ANIME_WORKS = [
    "de": "„Pokémon Sonne & Mond“. Im Mittelpunkt steht das Schulleben in Alola, wobei sich der Zeichenstil deutlich abgeschwächt und verändert hat. In der Anime-Forschung wird diese Erneuerung als Wendepunkt angesehen, durch den sich der Schwerpunkt der Geschichte von der Reise hin zum Alltag verlagert hat.",
    "it": "Pokémon Sole e Luna. Incentrato sulla vita scolastica ad Alola, lo stile grafico è diventato più morbido e ha subito notevoli cambiamenti. Gli studi sull’anime definiscono questo rinnovamento come una svolta che ha spostato il fulcro della storia dal viaggio alla vita quotidiana."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -356515,8 +356514,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Zou-Saga. Ein kurzer Überbrückungsbogen, der dennoch Informationen enthielt, die den Kern der Welt betreffen – die Road Ponegliffs. Die Anime-Forschung betrachtet ihn als Beispiel für die Informationsdichte kurzer Handlungsbögen in einer langen Serie.",
    "it": "One Piece: la saga di Zou. Un breve arco narrativo di transizione che, ciononostante, ha fornito informazioni fondamentali sul mondo: le Road Ponegliff. Gli studi sull’anime lo considerano un caso di studio sulla densità informativa degli archi narrativi brevi all’interno di una serie di lunga durata."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -357342,8 +357341,8 @@ window.ANIME_WORKS = [
    "de": "Danganronpa 3: Das Ende der Hope’s Peak High School – Future Arc. Teil des ungewöhnlichen Versuchs, die Serie nicht in Form eines Spiels, sondern als Anime zu beenden. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, dass das Recht auf einen Abschluss eines Media-Mix-Werks außerhalb seines ursprünglichen Mediums liegt.",
    "it": "Danganronpa 3: The End of Hope's Peak High School — Future Arc. Fa parte dell'insolito tentativo di concludere la serie con un anime anziché con un videogioco. Gli studi sull'anime lo analizzano come un caso in cui il diritto alla conclusione di un'opera multimediale si sposta al di fuori del suo mezzo di comunicazione originale."
   },
-  "popularity": 14.491,
-  "rating": 7.58,
+  "popularity": 12.243,
+  "rating": 7.581,
   "providers": {
    "AG": {
     "flatrate": [
@@ -357673,7 +357672,7 @@ window.ANIME_WORKS = [
    "de": "Pretty Guardian Sailor Moon Crystal, Staffel III: Death Busters. Mit dem Wechsel zur TV-Ausstrahlung und überarbeiteten Zeichnungen stieg die Beliebtheit der Serie. Anime Studies untersucht, wie sich die Änderung der Veröffentlichungsform – von „Streaming-First“ zum Fernsehen – auf den Produktionsstil ausgewirkt hat.",
    "it": "Pretty Guardian Sailor Moon Crystal Stagione III: Death Busters. Con il passaggio alla trasmissione televisiva e una grafica rinnovata, il successo della serie è cresciuto. Gli studi sull’anime analizzano come il cambiamento della modalità di distribuzione — dal debutto in streaming alla televisione — abbia influenzato lo stile di produzione."
   },
-  "popularity": 17.666,
+  "popularity": 16.535,
   "rating": 8.143,
   "providers": {
    "AR": {
@@ -357942,8 +357941,8 @@ window.ANIME_WORKS = [
    "de": "Bob’s Burgers, Staffel 8. Feiertagsfolgen wie zu Halloween und Thanksgiving wurden zu einem festen Bestandteil, der die Entwicklungsschritte der Familie dokumentiert. In der Anime-Forschung wird die saisonale Wiederholung als Methode betrachtet, mit der lange Serien ein Zeitgefühl erzeugen.",
    "it": "Bob's Burgers, stagione 8. Gli episodi dedicati alle festività, come quelli di Halloween e del Giorno del Ringraziamento, sono diventati un espediente ricorrente che segna le tappe della crescita della famiglia. Gli studi sull’anime considerano la ripetizione stagionale come un metodo attraverso il quale le serie di lunga durata creano un senso del tempo."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -358087,7 +358086,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -358126,7 +358127,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -358395,7 +358397,7 @@ window.ANIME_WORKS = [
    "de": "Ai-Mai-Mi: Surgical Friends. In ihrer dritten Staffel wurde die Fortsetzung dieser kleinen Kurzserie selbst zu einem Charakter des Werks. Die Anime-Forschung sieht darin ein Konzept der Leichtigkeit, das es einer kleinen Serie ermöglicht, Bestand zu haben.",
    "it": "Ai-Mai-Mi: Surgical Friends. Giunta alla terza stagione, la stessa continuazione di questa piccola serie di corti è diventata un elemento caratteristico dell’opera. Gli studi sull’anime la definiscono un modello di leggerezza che permette a una piccola serie di durare nel tempo."
   },
-  "popularity": 6.61,
+  "popularity": 5.578,
   "rating": 5.769,
   "providers": {
    "AD": {
@@ -359138,7 +359140,7 @@ window.ANIME_WORKS = [
    "de": "Rage of Bahamut: Virgin Soul. In einer Welt, die zehn Jahre nach der ersten Serie spielt, wurden die Liebe und der Krieg der neuen Protagonistin Nina dargestellt. In der Anime-Forschung wird die Freiheit gewürdigt, mit der ein auf einem Spiel basierender Anime in seiner Fortsetzung eine eigenständige Geschichte erzählte.",
    "it": "Rage of Bahamut: Virgin Soul. In un mondo ambientato dieci anni dopo la prima serie, vengono raccontate le vicende amorose e belliche della nuova protagonista, Nina. Gli studiosi di anime apprezzano la libertà con cui un anime tratto da un videogioco abbia saputo sviluppare una storia originale nel suo sequel."
   },
-  "popularity": 15.458,
+  "popularity": 14.943,
   "rating": 7.6,
   "providers": {
    "ID": {
@@ -359232,8 +359234,8 @@ window.ANIME_WORKS = [
    "de": "Food Wars! The Third Plate. Im Konflikt mit der Azami-Verwaltung rückte die Philosophie der Akademie selbst in den Mittelpunkt. In der Anime-Forschung wird die Wendung diskutiert, durch die sich eine Kampfgeschichte zu einem Aufeinandertreffen unterschiedlicher Bildungsphilosophien entwickelt.",
    "it": "Food Wars! The Third Plate. Nel conflitto con l’amministrazione Azami, è stata messa in discussione la stessa filosofia dell’accademia. Gli studi sull’anime analizzano il modo in cui una storia di battaglia si trasforma in uno scontro tra filosofie educative."
   },
-  "popularity": 22.404,
-  "rating": 8.4,
+  "popularity": 18.38,
+  "rating": 8.425,
   "providers": {
    "AD": {
     "flatrate": [
@@ -359986,8 +359988,8 @@ window.ANIME_WORKS = [
    "de": "KonoSuba, Staffel 2. Der Comedy-Stil der ersten Staffel hat sich etabliert, und das Zusammenspiel der Darsteller hat weiter an Schärfe gewonnen. In der Anime-Forschung wird dies als seltener Fall diskutiert, in dem selbst eine lockere Zeichenweise als Teil des Comedy-Stils wahrgenommen wird.",
    "it": "KonoSuba, stagione 2. Lo stile comico della prima stagione si è consolidato e l’interazione tra i personaggi si è ulteriormente affinata. Gli studi sull’anime lo descrivono come un caso raro in cui anche uno stile di disegno approssimativo viene percepito come parte integrante dello stile comico."
   },
-  "popularity": 32.585,
-  "rating": 8.53,
+  "popularity": 29.554,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -360648,7 +360650,7 @@ window.ANIME_WORKS = [
    "de": "„My Hero Academia“, Staffel 2. Im Verlauf des Sportfestes und des „Stain“-Handlungsbogens wurden die Ideale der Helden-Gesellschaft selbst zunehmend in Frage gestellt. Die Anime-Forschung schätzt den Ansatz, ein gesellschaftliches Thema in einen Turnier-Handlungsbogen einzubinden.",
    "it": "My Hero Academia, stagione 2. Attraverso l’arco narrativo dedicato alla Festa dello Sport e a Stain, gli ideali stessi della società degli eroi hanno cominciato a essere messi in discussione. Gli studi sull’anime apprezzano la scelta di inserire un tema sociale all’interno di un arco narrativo incentrato su un torneo."
   },
-  "popularity": 23.775,
+  "popularity": 20.002,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -361697,8 +361699,8 @@ window.ANIME_WORKS = [
    "de": "„Restaurant to Another World“, Staffel 1. Ein Restaurant, das samstags eine Verbindung zu einer anderen Welt herstellt, machte die Darstellung der Mahlzeiten selbst zum Thema der Geschichte. In der Anime-Forschung wird dies als eine Form der „Heilung durch Essen“ eingestuft, bei der das Essen selbst im Mittelpunkt steht und nicht etwa bestimmte Ereignisse.",
    "it": "\"Restaurant to Another World\", stagione 1. Una tavola calda che ogni sabato si collega a un altro mondo ha fatto della rappresentazione dei pasti stessi la trama della storia. Gli studi sull’anime la definiscono uno stile di \"guarigione attraverso il cibo\" incentrato sul mangiare piuttosto che sugli eventi."
   },
-  "popularity": 11.915,
-  "rating": 7.37,
+  "popularity": 11.966,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -362299,8 +362301,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon Sonne & Mond: Ultra-Abenteuer. Die Bedrohung durch die Ultra-Bestien verstärkte den Kontrast zwischen Alltag und Krise. In der Anime-Forschung wird die Gestaltung der Einbindung von Material im Kinoformat in einen entspannten Alltagsstil diskutiert.",
    "it": "Pokémon Sole e Luna: Ultra Avventure. La minaccia delle Ultra Bestie ha accentuato il contrasto tra vita quotidiana e situazioni di crisi. Gli studi sull’anime analizzano la scelta di inserire elementi tipici dei film in uno stile rilassato e quotidiano."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -363057,8 +363059,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Whole-Cake-Island-Saga. Sanjis Geburt und seine arrangierte Ehe – dabei stechen Big Moms Schrecken und der opernhafte Stil besonders hervor. In der Anime-Forschung wird erörtert, wie das Thema der Familie eines Crewmitglieds in der zweiten Hälfte der Serie neu positioniert wurde.",
    "it": "One Piece: la saga dell’Isola di Whole Cake. La nascita e il matrimonio combinato di Sanji, con il terrore di Big Mom e uno stile operistico che spicca. Gli studi sull’anime analizzano come il tema della famiglia di un membro dell’equipaggio sia stato riproposto nella seconda metà della serie."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -363883,7 +363885,7 @@ window.ANIME_WORKS = [
    "de": "„The Ancient Magus’ Bride“, Staffel 1. Die Beziehung zwischen Chise und Elias wurde mit der stilistischen Schönheit des Fantasy-Genres dargestellt. Die Anime-Forschung würdigt die kunstvolle Umsetzung, mit der die Atmosphäre eines Shojo-Mangas durch die Farbgebung und das Timing des Animes wiedergegeben wird.",
    "it": "La prima stagione di *The Ancient Magus' Bride*. La relazione tra Chise ed Elias è stata rappresentata con la bellezza stilistica tipica del genere fantasy. Gli studi sull'anime attribuiscono grande importanza all'abilità traduttiva necessaria per riprodurre l'atmosfera di un manga shojo attraverso i colori e i tempi dell'anime."
   },
-  "popularity": 46.933,
+  "popularity": 42.793,
   "rating": 8.4,
   "providers": {
    "AD": {
@@ -364582,7 +364584,7 @@ window.ANIME_WORKS = [
    "de": "„Attack on Titan“, Staffel 2. Nach rund vier Jahren wurden die Hinweise auf die wahre Natur der Titanen noch deutlicher. „Anime Studies“ befasst sich mit dem Konzept, wie die Spannung über eine lange Pause hinweg aufrechterhalten wurde, sowie mit der veränderten Art und Weise, wie die Geschichte ihre Geheimnisse enthüllt.",
    "it": "Attack on Titan, stagione 2. Dopo circa quattro anni, gli indizi sulla vera natura dei Titani si sono fatti più chiari. Anime Studies analizza la strategia adottata per mantenere vivo l’interesse del pubblico durante una lunga pausa e il cambiamento nel modo in cui la storia svela i misteri."
   },
-  "popularity": 42.387,
+  "popularity": 38.953,
   "rating": 8.7,
   "providers": {
    "AD": {
@@ -365413,7 +365415,7 @@ window.ANIME_WORKS = [
    "de": "Cardcaptor Sakura: Clear Card. Eine Fortsetzung nach rund 18 Jahren, in der Sakura in der Mittelstufe mit einem neuen Kartenrätsel konfrontiert wird. In der Anime-Forschung wird dies als Beispiel für einen Mädchen-Anime aus den 1990er Jahren diskutiert, der in einer Form wiederbelebt wurde, die gemeinsam mit seinem ursprünglichen kindlichen Publikum erwachsen geworden ist.",
    "it": "Cardcaptor Sakura: Clear Card. Un sequel a distanza di circa 18 anni, che segue Sakura alle scuole medie mentre affronta un nuovo mistero legato alle carte. Gli studi sull’anime lo considerano un esempio di anime per ragazze degli anni ’90 riportato in auge in una forma che è cresciuta insieme al suo pubblico infantile originario."
   },
-  "popularity": 34.104,
+  "popularity": 31.928,
   "rating": 8.6,
   "providers": {
    "AT": {
@@ -365635,8 +365637,8 @@ window.ANIME_WORKS = [
    "de": "„Bob’s Burgers“, Staffel 9. Neben den Vorbereitungen für den Kinofilm nahm der Alltag der Fernsehserie seinen Lauf. Die Anime-Forschung sieht darin ein Beispiel für zeitgenössisches Serienmanagement, bei dem sich Film- und Fernsehversionen gegenseitig beeinflussen.",
    "it": "Bob's Burgers, stagione 9. Parallelamente ai preparativi per il film cinematografico, la vita quotidiana della serie TV ha continuato a svolgersi. Gli studi sull'animazione individuano in questo fenomeno una gestione contemporanea delle serie, in cui la versione cinematografica e quella televisiva si influenzano a vicenda."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -365780,7 +365782,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -365819,7 +365823,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -366089,7 +366094,7 @@ window.ANIME_WORKS = [
    "de": "Sword Art Online: Alicization. Die Serie, die den längsten Handlungsbogen der Romane über mehrere Staffeln hinweg adaptierte, setzte sich direkt mit der Frage nach der Persönlichkeit von KI auseinander. In der Anime-Forschung gilt sie als repräsentatives Beispiel für eine zeitgenössische Produktionsform, bei der ein sehr langer Handlungsbogen aus einer Light-Novel in Abschnitten verfilmt wird.",
    "it": "Sword Art Online: Alicization. Adattando l’arco narrativo più lungo dei romanzi in più stagioni, la serie ha affrontato direttamente il tema della personalità dell’intelligenza artificiale. Gli studi sull’anime la considerano una forma rappresentativa della produzione contemporanea per l’adattamento in segmenti di un arco narrativo molto lungo tratto da un light novel."
   },
-  "popularity": 47.334,
+  "popularity": 43.698,
   "rating": 8.144,
   "providers": {
    "AD": {
@@ -366284,7 +366289,6 @@ window.ANIME_WORKS = [
      "Akibapass"
     ],
     "buy": [
-     "Amazon Video",
      "Akibapass"
     ]
    },
@@ -366915,8 +366919,8 @@ window.ANIME_WORKS = [
    "de": "JoJo’s Bizarre Adventure: Golden Wind. In Italien: der Aufstieg innerhalb einer Gang und eine bis zum Äußersten getriebene Ästhetik. In der Anime-Forschung gilt dieser Teil als der Höhepunkt der künstlerischen Gestaltung der Serie in Bezug auf Farben und Musik.",
    "it": "JoJo's Bizarre Adventure: Golden Wind. In Italia, un'ascesa all'interno di una banda criminale e un'estetica portata all'estremo. Gli studi sull'anime la considerano la parte in cui l'originalità della serie, in termini di colori e musica, ha raggiunto il suo apice."
   },
-  "popularity": 98.706,
-  "rating": 8.5,
+  "popularity": 88.353,
+  "rating": 8.54,
   "providers": {
    "AD": {
     "flatrate": [
@@ -367880,7 +367884,7 @@ window.ANIME_WORKS = [
    "de": "Die sieben Todsünden: Die Wiederkehr der Gebote. Der umfassende Krieg mit den Zehn Geboten begann, und der Umfang der Geschichte weitete sich aus. Die Anime-Forschung sieht darin das Muster einer Eskalation der Gegner – eine „Machtinflation“ – in einer langjährigen Serie.",
    "it": "I sette peccati capitali: Il risveglio dei Comandamenti. È scoppiata la guerra su vasta scala contro i Dieci Comandamenti e la portata della storia si è ampliata. Gli studi sull’anime vi individuano la struttura tipica dell’escalation dei nemici — l’inflazione di potere — in una serie di lunga durata."
   },
-  "popularity": 5.713,
+  "popularity": 5.241,
   "rating": 8.404,
   "providers": {
    "AD": {
@@ -368641,8 +368645,8 @@ window.ANIME_WORKS = [
    "de": "Overlord II. Die Perspektiven außerhalb von Nazarick – Echsenmenschen, Bewohner des Königreichs – haben sich erheblich erweitert. In der Anime-Forschung wird die Struktur erörtert, durch die die Geschichte eines absoluten Herrschers durch das Ensemble der Beherrschten an Tiefe gewinnt.",
    "it": "Overlord II. Le prospettive al di fuori di Nazarick — uomini lucertola, abitanti del regno — si sono notevolmente ampliate. Gli studi sull’anime analizzano la struttura attraverso la quale la storia di un sovrano assoluto acquista spessore grazie all’insieme dei governati."
   },
-  "popularity": 41.424,
-  "rating": 8.411,
+  "popularity": 38.22,
+  "rating": 8.409,
   "providers": {
    "AE": {
     "flatrate": [
@@ -369353,8 +369357,8 @@ window.ANIME_WORKS = [
    "de": "Overlord III. Die Grundlagen für Ainz’ Staatsaufbau und die Tragödie der Arbeiter wurden dargestellt. Die Anime-Forschung wertet diese Herangehensweise – das bewusste Untergraben der Sympathie des Publikums – als Kernmerkmal des „Bösewicht-Protagonisten“-Genres.",
    "it": "Overlord III. Sono stati descritti i primi passi di Ainz nella costruzione della sua nazione e la tragedia dei lavoratori. Gli studi sull’anime considerano la sua regia — che tradisce deliberatamente la simpatia del pubblico — come l’elemento centrale di un’opera incentrata su un protagonista-antagonista."
   },
-  "popularity": 41.424,
-  "rating": 8.411,
+  "popularity": 38.22,
+  "rating": 8.409,
   "providers": {
    "AE": {
     "flatrate": [
@@ -370061,7 +370065,7 @@ window.ANIME_WORKS = [
    "de": "„My Hero Academia“, Staffel 3. All Mights Rücktritt und die Szene „Als Nächstes bist du dran“ wurden zum symbolischen Höhepunkt der Serie. In der Anime-Forschung wird eine Struktur diskutiert, die das Ende der Ära des Meisters im nationalen Anime-Gedächtnis verankert hat.",
    "it": "My Hero Academia, stagione 3. Il ritiro di All Might e la scena “Adesso tocca a te” sono diventati il momento simbolico di massimo splendore della serie. Gli studi sull’anime analizzano una struttura che ha impresso la fine dell’era del maestro nella memoria collettiva nazionale legata agli anime."
   },
-  "popularity": 23.775,
+  "popularity": 20.002,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -371110,7 +371114,7 @@ window.ANIME_WORKS = [
    "de": "„Grand Blue“, Staffel 1. Obwohl es vordergründig um das Tauchen ging, handelte es sich um eine Komödie rund um das Trinken an der Universität, die den Humor des Mangas originalgetreu umsetzte. In der Anime-Forschung wird gerade diese Diskrepanz zwischen dem Thema und dem komischen Kern als charakteristisches Merkmal des Werks gewertet.",
    "it": "Grand Blue, stagione 1. Sebbene apparentemente incentrata sulle immersioni subacquee, si è rivelata una commedia universitaria incentrata sul bere, che ha saputo trasporre fedelmente l’umorismo del manga. Gli studi sull’anime considerano proprio il divario tra il tema trattato e il suo nucleo comico come la caratteristica distintiva dell’opera."
   },
-  "popularity": 20.724,
+  "popularity": 19.361,
   "rating": 7.8,
   "providers": {
    "AE": {
@@ -371475,8 +371479,8 @@ window.ANIME_WORKS = [
    "de": "„That Time I Got Reincarnated as a Slime“, Staffel 1. Die Kombination aus Reinkarnation als Schleim und dem Aufbau einer Nation hat als repräsentative Adaption eines Web-Romans große Popularität erlangt. In der Anime-Forschung wird die Struktur der Serie – Management und Diplomatie neben den Kämpfen – als Erweiterung der Isekai-Thematik gewürdigt.",
    "it": "\"That Time I Got Reincarnated as a Slime\" - Stagione 1. La reincarnazione in uno slime, unita alla costruzione di una nazione, ha riscosso grande successo come adattamento rappresentativo di un romanzo web. Gli studi sull'anime apprezzano la sua struttura — gestione e diplomazia affiancate alle battaglie — come un'estensione dei temi isekai."
   },
-  "popularity": 34.773,
-  "rating": 8.434,
+  "popularity": 32.168,
+  "rating": 8.431,
   "providers": {
    "AD": {
     "flatrate": [
@@ -372127,7 +372131,7 @@ window.ANIME_WORKS = [
    "de": "„Zombie Land Saga“, Staffel 1. Die Kombination aus Zombies, Idols und der Präfektur Saga sowie die ernsthafte Darstellung von Live-Auftritten gegen Ende der Staffel sorgten für Aufsehen. In der Anime-Forschung wird die Serie als Beispiel dafür angesehen, wie regionale Werbung mit den Stilmitteln des Idol-Genres verbunden wird.",
    "it": "Zombie Land Saga, stagione 1. La combinazione di zombie, idol e la prefettura di Saga, con una rappresentazione autentica delle esibizioni dal vivo verso il finale, ha attirato l’attenzione. Gli studi sull’anime la considerano un caso che collega la promozione regionale con la grammatica del genere idol."
   },
-  "popularity": 18.653,
+  "popularity": 17.254,
   "rating": 8.0,
   "providers": {
    "AE": {
@@ -372708,8 +372712,8 @@ window.ANIME_WORKS = [
    "de": "Pokémon Sonne & Mond: Ultra-Legenden. Ash hat die Alola-Liga gewonnen – sein erster Sieg nach 22 Jahren. In der Anime-Forschung wird die kulturelle Bedeutung des Moments diskutiert, in dem ein „Held, der nie gewinnt“ endlich gewonnen hat.",
    "it": "Pokémon Sole e Luna: Ultra Legends. Ash ha vinto la Lega di Alola: una vittoria attesa da 22 anni. La rivista \"Anime Studies\" analizza il significato culturale del momento in cui un \"eroe che non vince mai\" ha finalmente trionfato."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -373465,7 +373469,7 @@ window.ANIME_WORKS = [
    "de": "„Fist of the Blue Sky: Regenesis“. Die Prequel-Saga der „Hokuto“-Reihe, neu aufgelegt in einem überwiegend computergenerierten Stil. Die Anime-Forschung sieht darin sowohl die Fortführung als auch den Bruch in der Ausdrucksweise, wenn ein klassisches Kampf-Werk in 3DCG neu aufgelegt wird.",
    "it": "Fist of the Blue Sky: Regenesis. La saga prequel della serie Hokuto rivisitata in uno stile prevalentemente in CG. Gli studi sull’anime vi individuano sia l’eredità che la rottura espressiva che si verificano quando un classico del genere combattimento viene riproposto in 3DCG."
   },
-  "popularity": 11.5,
+  "popularity": 11.288,
   "rating": 6.7,
   "providers": {
    "BR": {
@@ -373581,7 +373585,7 @@ window.ANIME_WORKS = [
    "de": "Star Blazers: Space Battleship Yamato 2202. Eine Fortsetzung, die den Kampf gegen das Imperium des Weißen Kometen schildert und die Welt der Remake-Reihe erweitert. In der Anime-Forschung wird darin untersucht, wie ein Remake die Darstellung der eigentlichen Fortsetzung des Originals neu gestaltet.",
    "it": "Star Blazers: Space Battleship Yamato 2202. Un sequel che racconta la battaglia contro l’Impero della Cometa Bianca, ampliando l’universo della serie remake. Gli studi sull’anime individuano in quest’opera il modo in cui un remake ridefinisce l’approccio al sequel dell’opera originale."
   },
-  "popularity": 18.387,
+  "popularity": 19.323,
   "rating": 7.3,
   "providers": {
    "AR": {
@@ -373784,8 +373788,8 @@ window.ANIME_WORKS = [
    "de": "„Sword Art Online Alternative: Gun Gale Online“, Staffel 1. Die Serie nutzte das Universum der Hauptserie für die Schießereien der zierlichen Protagonistin LLENN und entwickelte sich zu einem erfolgreichen Spin-off. In der Anime-Forschung wird sie als zeitgenössische Form des Media-Mix gewertet, bei der ein Spin-off eines anderen Autors auf die Elemente des bestehenden Universums zurückgreift.",
    "it": "Sword Art Online Alternative: Gun Gale Online, stagione 1. Attingendo all’universo della serie principale per le scene di sparatorie della minuta protagonista LLENN, è diventato uno spin-off di grande successo. Gli studi sull’anime lo considerano una forma contemporanea di media-mix in cui uno spin-off realizzato da un autore diverso condivide gli elementi dell’universo narrativo originale."
   },
-  "popularity": 19.443,
-  "rating": 7.697,
+  "popularity": 14.774,
+  "rating": 7.7,
   "providers": {
    "AE": {
     "flatrate": [
@@ -374238,7 +374242,7 @@ window.ANIME_WORKS = [
    "de": "Lupin the Third, Teil V. Die Handlung spielt in Frankreich und thematisiert Kriminalität im digitalen Zeitalter – soziale Medien, Kryptowährungen –, während gleichzeitig Anspielungen auf die eigene Vergangenheit der Serie eingeflochten werden. In der Anime-Forschung wird die Serie als Beispiel für ein ein halbes Jahrhundert altes Franchise gewürdigt, das Selbstreferenz und Modernisierung in Einklang bringt.",
    "it": "Lupin III - Parte V. Ambientata in Francia, la serie ha affrontato il tema della criminalità nell’era digitale — social media, criptovalute — intrecciando al contempo riferimenti al passato della serie stessa. Gli studi sull’anime la considerano un esempio di franchise lungo mezzo secolo che riesce a conciliare l’autoreferenzialità con la modernizzazione."
   },
-  "popularity": 75.813,
+  "popularity": 63.884,
   "rating": 8.0,
   "providers": {
    "AR": {
@@ -374569,7 +374573,7 @@ window.ANIME_WORKS = [
    "de": "„Attack on Titan“, Staffel 3. Vom politischen Drama des Aufstands bis hin zur Wahrheit jenseits der Mauern hat sich der Charakter der Geschichte gewandelt. Die Anime-Forschung untersucht neben den Veränderungen in der Rezeption auch, wie sich ein actionorientiertes Werk zu einer Geschichte über Information und Politik gewandelt hat.",
    "it": "Attack on Titan, stagione 3. Dal dramma politico della rivolta alla verità al di fuori delle mura, il carattere della storia si è trasformato. Gli studi sull’anime analizzano, insieme ai cambiamenti nella ricezione, come un’opera incentrata sull’azione si sia trasformata in una storia di informazione e politica."
   },
-  "popularity": 42.387,
+  "popularity": 38.953,
   "rating": 8.7,
   "providers": {
    "AD": {
@@ -375399,8 +375403,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 16. In den vergangenen fünfzehn Jahren, in denen die Serie ausgestrahlt wurde, wurde die Ansammlung von Rogers verschiedenen Persönlichkeiten selbst zur Geschichte der Serie. In der Anime-Forschung wird die Struktur diskutiert, in der ein Fundus an Gags zu den Jahresringen eines Serienbaums wird.",
    "it": "American Dad, stagione 16. Nei quindici anni di messa in onda, l’accumularsi dei vari personaggi interpretati da Roger è diventato di per sé la storia stessa della serie. Gli studi sull’anime analizzano la struttura in cui un repertorio di gag diventa gli anelli dell’albero di una serie."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -375863,7 +375867,7 @@ window.ANIME_WORKS = [
    "de": "Sword Art Online: Alicization – War of Underworld. Der erbitterte Krieg der Unterwelt bildete den Abschluss des Alicization-Arcs. Die Anime-Forschung würdigt, wie dessen Festival-Struktur, bei der die gesamte bisherige Besetzung zum Einsatz kam, als Knotenpunkt einer langen Serie fungierte.",
    "it": "Sword Art Online: Alicization — War of Underworld. La guerra totale dell’Underworld ha concluso l’arco narrativo di Alicization. Gli studi sull’anime valutano come la sua struttura festosa, che ha mobilitato l’intero cast delle stagioni precedenti, abbia funzionato da punto di snodo in una serie di lunga durata."
   },
-  "popularity": 47.334,
+  "popularity": 43.698,
   "rating": 8.144,
   "providers": {
    "AD": {
@@ -376058,7 +376062,6 @@ window.ANIME_WORKS = [
      "Akibapass"
     ],
     "buy": [
-     "Amazon Video",
      "Akibapass"
     ]
    },
@@ -376689,7 +376692,7 @@ window.ANIME_WORKS = [
    "de": "„Die sieben Todsünden: Der Zorn der Götter“. Die Produktionsstruktur änderte sich, und unter den Fans entbrannte eine breite Debatte über den Zeichenstil. In der Anime-Forschung gilt dies als Beispiel dafür, wie stark sich Produktionsänderungen auf die Rezeption eines Werks auswirken.",
    "it": "I sette peccati capitali: L'ira imperiale degli dei. La struttura produttiva è cambiata e il dibattito sullo stile grafico ha suscitato ampio dibattito tra i fan. Gli studi sull'anime lo citano come un caso che dimostra quanto i cambiamenti nella produzione possano influenzare la ricezione di un'opera."
   },
-  "popularity": 5.713,
+  "popularity": 5.241,
   "rating": 8.404,
   "providers": {
    "AD": {
@@ -377450,8 +377453,8 @@ window.ANIME_WORKS = [
    "de": "Food Wars! The Fourth Plate. Auf dem Weg zu „THE BLUE“ hat Asahis Erscheinen den Rahmen der Geschichte erweitert. Die Anime-Forschung sieht darin das für die späten Staffeln typische Konzept der Erweiterung und Neubelebung durch einen neuen Antagonisten.",
    "it": "Food Wars! Il quarto piatto. Verso THE BLUE: l’arrivo di Asahi ha ampliato gli orizzonti della storia. Gli studi sull’anime individuano in questo elemento la strategia tipica delle fasi finali delle serie, volta all’espansione e al rilancio della trama attraverso l’introduzione di un nuovo antagonista."
   },
-  "popularity": 22.404,
-  "rating": 8.4,
+  "popularity": 18.38,
+  "rating": 8.425,
   "providers": {
    "AD": {
     "flatrate": [
@@ -378200,7 +378203,7 @@ window.ANIME_WORKS = [
    "de": "„My Hero Academia“, Staffel 4. Die Schwere des „Overhaul“-Arcs stand im Kontrast zur Heiterkeit des Schulfestes. Die Anime-Forschung interpretiert darin, wie schwere und leichte Handlungsbögen einer langen Serie die emotionale Erholung des Publikums gestalten.",
    "it": "My Hero Academia, stagione 4. Il peso dell’arco narrativo dedicato a Overhaul si contrappone alla spensieratezza del Festival scolastico. Gli studi sull’anime individuano in questo come gli archi narrativi più cupi e quelli più leggeri di una lunga serie contribuiscano al recupero emotivo del pubblico."
   },
-  "popularity": 23.775,
+  "popularity": 20.002,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -379250,8 +379253,8 @@ window.ANIME_WORKS = [
    "de": "Mob Psycho 100 II. Mobs innere Veränderungen wurden mit viel Feingefühl dargestellt, was der Serie als Geschichte über Abschied und Reifeprozesse großes Lob einbrachte. In der Anime-Forschung wird sie als Fortsetzung diskutiert, die ihren Vorgänger eher durch emotionale Auflösung als durch das Ausmaß der Kämpfe übertrifft.",
    "it": "Mob Psycho 100 II. I cambiamenti interiori di Mob sono stati descritti con cura, guadagnandosi grandi consensi come storia di addio e crescita. Gli studi sull’anime lo considerano un sequel che supera il suo predecessore grazie alla risoluzione emotiva piuttosto che alla portata delle battaglie."
   },
-  "popularity": 39.421,
-  "rating": 8.47,
+  "popularity": 35.987,
+  "rating": 8.469,
   "providers": {
    "AD": {
     "flatrate": [
@@ -380130,7 +380133,7 @@ window.ANIME_WORKS = [
    "de": "„Big Hero 6: Die Serie“, Staffel 2. Als Fernsehserie, die die Welt des Films weiter ausbaut, häufen sich die alltäglichen Abenteuer von Hiro und Baymax. Die Anime-Forschung sieht darin die Etablierung eines westlichen Musters, bei dem das Fernsehen die Fortsetzung eines Kinofilms übernimmt.",
    "it": "Big Hero 6: La serie, stagione 2. Ampliando l’universo del film in formato serie TV, si sono susseguite le avventure quotidiane di Hiro e Baymax. Gli studi sull’animazione vedono in questo fenomeno l’affermarsi di un modello occidentale in cui la televisione rappresenta la continuazione di un’opera cinematografica."
   },
-  "popularity": 26.055,
+  "popularity": 21.072,
   "rating": 7.569,
   "providers": {
    "AD": {
@@ -380573,8 +380576,8 @@ window.ANIME_WORKS = [
    "de": "Kakegurui xx. Yumekos Konflikt mit der Schülervertretung weitete sich zu einem Wahl-Handlungsbogen aus, wodurch sich der Stil des wahnwitzigen Glücksspiels noch weiter verschärfte. Die Anime-Forschung schätzt die Etablierung eines Stils, bei dem übertrieben verzerrte Ausdrucksformen zum Markenzeichen eines Werks werden.",
    "it": "Kakegurui xx. Lo scontro di Yumeko con il consiglio studentesco si è trasformato in un arco narrativo incentrato sulle elezioni, accentuando lo stile caratterizzato dalla follia del gioco d’azzardo. Gli studi sull’anime attribuiscono grande importanza alla definizione di uno stile in cui le espressioni eccessivamente distorte diventano il tratto distintivo di un’opera."
   },
-  "popularity": 12.96,
-  "rating": 8.123,
+  "popularity": 13.718,
+  "rating": 8.121,
   "providers": {
    "AD": {
     "flatrate": [
@@ -381307,7 +381310,7 @@ window.ANIME_WORKS = [
    "de": "„The Rising of the Shield Hero“, Staffel 1. Die Geschichte vom Comeback eines misshandelten Helden wurde zu einem Paradebeispiel für den Erfolg von Adaptionen von Web-Romanen. In der Anime-Forschung wird ihre Struktur diskutiert – sie beginnt mit Verrat und Misstrauen und dreht sich thematisch um die Wiederherstellung des Vertrauens.",
    "it": "The Rising of the Shield Hero, stagione 1. La storia di una svolta nella vita di un eroe maltrattato è diventata un successo emblematico tra gli adattamenti di romanzi online. Gli studi sull’anime ne analizzano la struttura: una storia che ha inizio tra tradimenti e sfiducia, incentrata sul recupero della fiducia."
   },
-  "popularity": 19.023,
+  "popularity": 19.207,
   "rating": 8.44,
   "providers": {
    "AD": {
@@ -382159,7 +382162,7 @@ window.ANIME_WORKS = [
    "de": "Amphibia, Staffel 1. Anne, ein Mädchen, das sich in einer Welt voller Frösche verirrt hat, begibt sich auf ein Abenteuer, das zu einer Geschichte über Familie und Freundschaft wird. In der Anime-Forschung wird die Serie im Kontext des Trends zu Serienformaten in der westlichen TV-Animation der späten 2010er Jahre eingeordnet.",
    "it": "Amphibia, stagione 1. Anne, una ragazza sperduta in un mondo di rane, ha intrapreso un’avventura che si è trasformata in una storia di famiglia e amicizia. Gli studi sull’animazione la collocano all’interno della tendenza delle serie televisive occidentali degli ultimi anni della decade 2010."
   },
-  "popularity": 28.764,
+  "popularity": 23.869,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -382598,8 +382601,8 @@ window.ANIME_WORKS = [
    "de": "„Dr. Stone“, Staffel 1. Angesichts einer versteinerten Menschheit und des Wiederaufbaus der Wissenschaft wurde das wissenschaftliche Wissen selbst zum Motor der Handlung. In der Anime-Forschung wird die Serie als eine neue Form des Shonen-Anime gewürdigt, die darauf abzielt, pädagogische Elemente mit Unterhaltung zu verbinden.",
    "it": "Dr. Stone, stagione 1. Con l’umanità pietrificata e la rinascita della scienza, la conoscenza scientifica stessa è diventata il motore della storia. Gli studi sugli anime la considerano una nuova forma di anime shonen pensata per coniugare elementi educativi e intrattenimento."
   },
-  "popularity": 9.619,
-  "rating": 8.532,
+  "popularity": 8.168,
+  "rating": 8.533,
   "providers": {
    "AD": {
     "flatrate": [
@@ -383535,8 +383538,8 @@ window.ANIME_WORKS = [
    "de": "„Undone“, Staffel 1. Almas Geschichte – ihre Wahrnehmung von Zeit, die sich nach einem Autounfall verändert hat – wurde im Rotoskop-Verfahren gezeichnet. Die Anime-Forschung würdigt, wie diese Technik des Nachzeichnens von Live-Aufnahmen die Grenze zwischen Realität und Halluzination verwischt und sich damit mit dem eigentlichen Thema des Werks überschneidet.",
    "it": "Stagione 1 di *Undone*. La storia di Alma — la cui percezione del tempo è cambiata in seguito a un incidente stradale — è stata realizzata con la tecnica del rotoscopio. Gli studi sull’anime sottolineano come questa tecnica, che consiste nel ricalcare le immagini dal vivo, sfumi il confine tra realtà e allucinazione, intrecciandosi con il tema stesso dell’opera."
   },
-  "popularity": 7.608,
-  "rating": 7.696,
+  "popularity": 6.701,
+  "rating": 7.697,
   "providers": {
    "AD": {
     "flatrate": [
@@ -384282,7 +384285,7 @@ window.ANIME_WORKS = [
    "de": "„Demon Lord, Retry!“ Staffel 1. Ein erwachsener Protagonist, der in seiner Spielgestalt in einer anderen Welt ankommt, hat seinen Platz unter den Adaptionen von Web-Romanen eingenommen. Anime-Forscher sehen darin die Gelassenheit eines Erwachsenen, die in den Isekai-Stil eingebracht wird.",
    "it": "“Demon Lord, Retry!” stagione 1. Un protagonista adulto che arriva in un altro mondo nelle vesti del suo personaggio di gioco si è fatto strada tra gli adattamenti tratti dai romanzi web. Gli studiosi di anime vi riconoscono la compostezza tipica degli adulti introdotta nello stile isekai."
   },
-  "popularity": 5.584,
+  "popularity": 5.389,
   "rating": 7.504,
   "providers": {
    "AE": {
@@ -384674,8 +384677,8 @@ window.ANIME_WORKS = [
    "de": "„Vinland Saga“, Staffel 1. Thorfinns Rachegeschichte wurde vor dem Hintergrund der Wikinger-Geschichte erzählt. In der Anime-Forschung wird dies als ein Beispiel dafür angesehen, wie sich die Weiterentwicklung einer Vorlage, die von einem Shonen-Magazin in ein Seinen-Magazin wechselte, auch in der Rezeption des Animes widerspiegelte.",
    "it": "Vinland Saga, stagione 1. La storia di vendetta di Thorfinn è stata raccontata con tutto il peso della storia vichinga. Gli studi sull’anime la considerano un caso in cui la maturazione di un’opera originale, passata da una rivista shonen a una seinen, si è riflessa anche nell’accoglienza riservata all’anime."
   },
-  "popularity": 16.054,
-  "rating": 8.505,
+  "popularity": 15.06,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -385777,8 +385780,8 @@ window.ANIME_WORKS = [
    "de": "„Pokémon Journeys“. Eine Struktur mit zwei Hauptfiguren – Goh und einem Format, das alle Regionen durchläuft. In der Anime-Forschung wird dies als der Wendepunkt angesehen, an dem eine seit einem Vierteljahrhundert laufende Serie den Generationswechsel durch die Aufteilung der Hauptrolle versucht hat.",
    "it": "Pokémon Journeys. Una struttura con due protagonisti, Goh e un personaggio itinerante che attraversa tutte le regioni. Gli studi sull’anime la considerano la svolta in cui una serie che dura da un quarto di secolo ha tentato il passaggio generazionale condividendo il ruolo di protagonista."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -386535,8 +386538,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Levely-Saga. Ein kurzer Handlungsbogen rund um den Weltgipfel, in dem die Staats- und Regierungschefs der Welt sowie die Revolutionsarmee im Mittelpunkt stehen. In der Anime-Forschung wird darin die Funktion eines „Overhead-View“-Handlungsbogens gesehen, der die Welt auf den Kopf stellt, während der Protagonist abwesend ist.",
    "it": "One Piece: la saga di Levely. Un breve arco narrativo incentrato sul vertice mondiale, che vede protagonisti i leader mondiali e l’Esercito Rivoluzionario. Gli studiosi di anime vi individuano la funzione di un arco narrativo che offre una visione d’insieme e che trasforma il mondo mentre il protagonista è assente."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -387361,8 +387364,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Wano-Saga. Ein umfangreicher Handlungsbogen, der in einem Land im japanischen Stil spielt und den visuellen Stil der Serie bis hin zum Showdown mit Kaidou neu geprägt hat. In der Anime-Forschung wird diese Saga als eine Geschichte betrachtet, die für japanische Zuschauer „unser eigenes Land“ darstellt, verbunden mit einer visuellen Neugestaltung.",
    "it": "One Piece: la saga del Paese di Wano. Un ampio arco narrativo ambientato in un paese in stile giapponese che ha rinnovato lo stile visivo della serie fino allo scontro finale con Kaidou. Gli studi sull’anime lo descrivono come una storia che raffigura il “nostro Paese” per gli spettatori giapponesi, insieme alla sua reinvenzione visiva."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -388187,7 +388190,7 @@ window.ANIME_WORKS = [
    "de": "Fruits Basket, Staffel 1 (2019). Eine neue Adaption des gesamten Mangas, die die emotionalen Wunden der Familie Sohma einfühlsam darstellt. In der Anime-Forschung wird die Bedeutung einer vollständigen Adaption diskutiert, die auch das Ende einbezieht, das die frühere Version nie erreicht hat.",
    "it": "Fruits Basket, stagione 1 (2019). Una nuova versione che adatta l’intero manga, descrivendo con delicatezza le ferite emotive della famiglia Sohma. Gli studi sull’anime analizzano il significato di un adattamento completo che include il finale che la versione precedente non era mai riuscita a raggiungere."
   },
-  "popularity": 44.407,
+  "popularity": 38.829,
   "rating": 8.0,
   "providers": {
    "AD": {
@@ -388970,8 +388973,8 @@ window.ANIME_WORKS = [
    "de": "Psycho-Pass 3. Mit neuen Protagonisten wurden die Themen auf Wirtschafts- und Informationskriminalität ausgeweitet. In der Anime-Forschung wird dies als Methode des Generationswechsels in einer langjährigen Serie angesehen, bei der die dargestellte Welt als wertvolles Kapital genutzt wird.",
    "it": "Psycho-Pass 3. Con nuovi protagonisti, la serie ha ampliato i temi trattati, includendo la criminalità economica e informatica. Gli studi sugli anime la considerano un esempio di come una serie di lunga durata possa gestire il ricambio generazionale, valorizzando il proprio universo narrativo."
   },
-  "popularity": 25.728,
-  "rating": 7.754,
+  "popularity": 20.703,
+  "rating": 7.8,
   "providers": {
    "AD": {
     "flatrate": [
@@ -389902,8 +389905,8 @@ window.ANIME_WORKS = [
    "de": "„One-Punch Man“, Staffel 2. Mit dem Wechsel des Studios rückte Garou – ein Protagonist auf der Seite der Monster – in den Mittelpunkt der Handlung. „Anime Studies“ beleuchtet sowohl die Auswirkungen des Studiowechsels auf den Stil als auch die zusätzliche Tiefe, die durch die Perspektive des Feindes entsteht.",
    "it": "One-Punch Man, stagione 2. Con il cambio di studio, Garou — un protagonista schierato dalla parte dei mostri — è entrato a far parte dell'asse narrativo. Gli studi sull'anime analizzano parallelamente l'effetto del cambio di studio sullo stile e l'approfondimento offerto dal punto di vista del nemico."
   },
-  "popularity": 32.972,
-  "rating": 8.354,
+  "popularity": 31.345,
+  "rating": 8.352,
   "providers": {
    "AD": {
     "flatrate": [
@@ -390712,7 +390715,7 @@ window.ANIME_WORKS = [
    "de": "Demon Slayer: Tanjiro Kamado – Der Bogen der unerschütterlichen Entschlossenheit. Die visuelle Kunst von Ufotable und eine Familiengeschichte bildeten den Ausgangspunkt für einen Hit, der zu einem gesellschaftlichen Phänomen wurde. In der Anime-Forschung wird die Serie als Neudefinition des visuellen Standards für Fernsehserien angesehen, die zu einem Erfolg an den Kinokassen führte.",
    "it": "Demon Slayer: Tanjiro Kamado, l’arco narrativo “La determinazione incrollabile”. La maestria visiva di Ufotable e una storia familiare sono state il punto di partenza di un successo che ha raggiunto le dimensioni di un fenomeno sociale. Gli studi sull’anime lo definiscono un rinnovamento degli standard visivi per le serie televisive, che ha portato al successo al cinema."
   },
-  "popularity": 20.092,
+  "popularity": 18.228,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -391721,8 +391724,8 @@ window.ANIME_WORKS = [
    "de": "In der 17. Staffel von „American Dad“, in der die Serie ihre 300. Folge erreichte, blieb der Stil auch während der Produktion unter Pandemiebedingungen erhalten. Die Anime-Forschung sieht darin die Kultur langjähriger Serien widergespiegelt, in denen Meilenstein-Folgen selbst zu einem Teil des Charmes werden.",
    "it": "La 17ª stagione di “American Dad”, il periodo in cui la serie ha raggiunto il suo 300° episodio, mantenendo il proprio stile anche durante la produzione in tempi di pandemia. Gli studi sull’anime vi individuano la cultura delle serie di lunga durata, in cui le pietre miliari degli episodi diventano esse stesse elementi decorativi."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -392187,8 +392190,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars: The Clone Wars“, Staffel 7 – die letzte Staffel. Ein würdiger Abschluss, der zwölf Jahre später zustande kam, wobei sich die Belagerung von Mandalore parallel zum dritten Film abspielte. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie anhaltende Unterstützung durch die Fans die Fertigstellung eines Werks ermöglicht hat.",
    "it": "Star Wars: The Clone Wars, stagione 7, l'ultima stagione. Una conclusione degna di questo nome, arrivata dopo dodici anni, con l'assedio di Mandalore che si svolge in parallelo al terzo film. Gli studi sull'anime la considerano un caso in cui il sostegno costante dei fan ha reso possibile il completamento dell'opera."
   },
-  "popularity": 81.937,
-  "rating": 8.454,
+  "popularity": 68.787,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -392648,8 +392651,8 @@ window.ANIME_WORKS = [
    "de": "„Bob’s Burgers“, Staffel 11. Der Alltag der Familie wurde trotz der Produktionsbedingungen während der Pandemie aufrechterhalten und begleitete das Leben der Zuschauer. Die Anime-Forschung befasst sich mit der gesellschaftlichen Rolle von Sitcoms, die in außergewöhnlichen Zeiten einen unveränderlichen Alltag vermitteln.",
    "it": "Bob's Burgers, stagione 11. La vita quotidiana della famiglia è stata mantenuta anche durante le riprese in periodo di pandemia, accompagnando così la vita degli spettatori. Gli studi sull'animazione analizzano il ruolo sociale delle sitcom nel fornire un'immagine immutabile della quotidianità in tempi straordinari."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -392793,7 +392796,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -392832,7 +392837,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -393102,7 +393108,7 @@ window.ANIME_WORKS = [
    "de": "„The Irregular at Magic High School“: Der „Visitor“-Arc. Eine Fortsetzung nach sechs Jahren, in der Linas Ankunft eine neue Dimension einbringt. In der Anime-Forschung wird dies als eine Form der Beständigkeit bei langjährigen Adaptionen von Web-Romanen angesehen.",
    "it": "\"L'irregolare al liceo di magia\": l'arco narrativo \"Il visitatore\". Un sequel a distanza di sei anni, in cui l'arrivo di Lina aggiunge una nuova dimensione alla trama. Gli studi sull'anime lo definiscono un esempio di longevità per gli adattamenti tratti da web novel di lunga durata."
   },
-  "popularity": 35.195,
+  "popularity": 31.509,
   "rating": 7.7,
   "providers": {
    "AD": {
@@ -393758,7 +393764,7 @@ window.ANIME_WORKS = [
    "de": "„Is the Order a Rabbit?“ BLOOM. Eine dritte Staffel nach fünf Jahren, die still und leise die Zukunft auf Chinos Weg einführt. Die Anime-Forschung schätzt die Ausgewogenheit zwischen der stillstehenden Zeit des „Slice-of-Life“-Genres und der Darstellung eines sanften Reifeprozesses.",
    "it": "\"Is the Order a Rabbit?\" BLOOM. Una terza stagione dopo cinque anni, che introduce con discrezione il futuro nel percorso di Chino. Gli studi sull'anime apprezzano il suo equilibrio tra il tempo sospeso dello \"slice-of-life\" e la rappresentazione di una leggera crescita."
   },
-  "popularity": 14.773,
+  "popularity": 11.547,
   "rating": 7.292,
   "providers": {
    "AU": {
@@ -393993,7 +393999,7 @@ window.ANIME_WORKS = [
    "de": "Haikyu!! To The Top. Ein neues Kapitel auf dem Weg zur nationalen Meisterschaft, mit neuem Zeichenstil und einer Aufteilung in zwei Cour. „Anime Studies“ befasst sich mit der stilistischen Erneuerung und der Ausweitung der Zielgruppe auf verschiedene Generationen in dieser langjährigen Sportserie.",
    "it": "Haikyu!! To The Top. Un nuovo capitolo in vista dei campionati nazionali, con una grafica rinnovata e una struttura suddivisa in due cour. \"Anime Studies\" analizza il rinnovamento stilistico e l'ampliamento del pubblico intergenerazionale in una lunga serie sportiva."
   },
-  "popularity": 56.93,
+  "popularity": 47.515,
   "rating": 8.6,
   "providers": {
    "AE": {
@@ -394748,8 +394754,8 @@ window.ANIME_WORKS = [
    "de": "Food Wars! The Fifth Plate. Als abschließendes Kapitel fand die Geschichte von Soma und Erina ihren Abschluss. In der Anime-Forschung wird eine Struktur geschätzt, die das Thema Talent und Herkunft im Zusammenhang mit dem Kochen konsequent bis zum Ende durchzieht.",
    "it": "Food Wars! The Fifth Plate. Con questo capitolo finale, la storia di Soma ed Erina è giunta al termine. Gli studi sull’anime apprezzano una struttura che ha saputo portare a compimento il tema del talento e della nascita nell’ambito della cucina."
   },
-  "popularity": 22.404,
-  "rating": 8.4,
+  "popularity": 18.38,
+  "rating": 8.425,
   "providers": {
    "AD": {
     "flatrate": [
@@ -395503,8 +395509,8 @@ window.ANIME_WORKS = [
    "de": "Baki: Die Saga vom Großen Raitai-Turnier. Als zweite Staffel der Netflix-Serie „Baki“ schildert sie die Auseinandersetzungen mit chinesischen Kampfkünsten und Bakis Entwicklung. Die Anime-Forschung betrachtet darin zeitgenössische Produktions- und Vertriebsstrukturen, in denen Streaming-Plattformen Adaptionen von Kampf-Mangas erhalten.",
    "it": "Baki: la saga del Grande Torneo di Raitai. Come seconda stagione della serie Netflix “Baki”, ha raccontato gli scontri con le arti marziali cinesi e la crescita di Baki. Gli studi sull’anime individuano in essa una produzione e una distribuzione contemporanee, in cui le piattaforme di streaming ospitano adattamenti di manga dedicati alle arti marziali."
   },
-  "popularity": 18.797,
-  "rating": 8.078,
+  "popularity": 17.758,
+  "rating": 8.1,
   "providers": {
    "AD": {
     "flatrate": [
@@ -396233,7 +396239,7 @@ window.ANIME_WORKS = [
    "de": "Amphibia, Staffel 2. Im Rahmen einer Reise erweiterte sich die Welt, und die Schatten von Geheimnissen und Verrat wurden immer tiefer. Die Anime-Forschung schätzt das Design der Serie, das die Dramatik der Serie verstärkt und gleichzeitig ein junges Publikum anspricht.",
    "it": "Amphibia, stagione 2. Attraverso un percorso narrativo, l’universo della serie si è ampliato e le ombre del mistero e del tradimento si sono fatte più fitte. Gli studi sull’anime ne apprezzano la struttura, che accresce la densità narrativa della serie pur rivolgendosi a un pubblico infantile."
   },
-  "popularity": 28.764,
+  "popularity": 23.869,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -396672,8 +396678,8 @@ window.ANIME_WORKS = [
    "de": "Dorohedoro, Staffel 1. Die chaotische Welt der Serie, in der Gewalt und Komik nebeneinander existieren, wurde dafür gelobt, dass sie die Atmosphäre des Mangas erfolgreich umgesetzt hat. In der Anime-Forschung wird die Kraft der Kunst diskutiert, die Textur des Schmutzes als Anime-Stil zu etablieren.",
    "it": "Dorohedoro, stagione 1. Il suo mondo caotico, in cui violenza e commedia convivono, è stato elogiato per aver saputo ricreare l’atmosfera del manga. Gli studi sull’anime analizzano il potere dell’arte di rendere la sporcizia come elemento distintivo dello stile anime."
   },
-  "popularity": 18.062,
-  "rating": 8.312,
+  "popularity": 18.585,
+  "rating": 8.316,
   "providers": {
    "AD": {
     "flatrate": [
@@ -397541,8 +397547,8 @@ window.ANIME_WORKS = [
    "de": "„Pokémon Master Journeys“. Die Rangliste der „World Coronation Series“ wurde zum zentralen Thema der Geschichte. Die Anime-Forschung analysiert darin, wie eine sichtbare Weltrangliste die Zielsetzung in einer langjährigen Serie verändert hat.",
    "it": "Pokémon Master Journeys. La classifica della World Coronation Series è diventata il fulcro della trama. Gli studi sull’anime individuano in questo fenomeno come una classifica mondiale visibile abbia modificato la definizione degli obiettivi in una serie di lunga durata."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -398299,7 +398305,7 @@ window.ANIME_WORKS = [
    "de": "„Fruits Basket“, Staffel 2. Die Beziehung zwischen Kyo und Tohru vertiefte sich und führte bis zum Kern des Sohma-Fluchs. Die Anime-Forschung schätzt die Präzision der Übersetzung, die die Psychologie eines Shojo-Mangas durch das Timing und die Farbgebung des Animes vermittelt.",
    "it": "Fruits Basket, stagione 2. Il rapporto tra Kyo e Tohru si è approfondito fino a toccare il cuore della maledizione dei Sohma. Gli studi sull’anime apprezzano la precisione della sua traduzione, che riesce a trasmettere la psicologia di un manga shojo attraverso i tempi e i colori dell’anime."
   },
-  "popularity": 44.407,
+  "popularity": 38.829,
   "rating": 8.0,
   "providers": {
    "AD": {
@@ -399082,7 +399088,7 @@ window.ANIME_WORKS = [
    "de": "Magia Record: Puella Magi Madoka Magica Side Story, Staffel 1. Ausgehend von einem Social Game entstand eine weitere Geschichte im Universum von Madoka Magica. Die Anime-Forschung befasst sich mit der Gestaltung einer Nebenhandlung, die das Universum eines nationalen Meisterwerks sowohl im Spiel als auch im Anime vereint.",
    "it": "Magia Record: Puella Magi Madoka Magica Side Story, stagione 1. Da un social game è nata un’altra storia ambientata nell’universo di Madoka Magica. Gli studi sull’anime analizzano la struttura di questa storia parallela che condivide l’universo di un’opera di grande successo tra il mondo dei videogiochi e quello degli anime."
   },
-  "popularity": 24.244,
+  "popularity": 23.129,
   "rating": 6.9,
   "providers": {
    "AE": {
@@ -399724,7 +399730,7 @@ window.ANIME_WORKS = [
    "de": "Attack on Titan: Die letzte Staffel. Die Produktion wurde von WIT zu MAPPA verlagert, und der Blickwinkel hat sich auf die Welt außerhalb der Mauern verlagert. In der Anime-Forschung wird diese doppelte Wende diskutiert: ein Studiowechsel auf dem Höhepunkt der Popularität und die Umkehrung der Position des Protagonisten.",
    "it": "L'attacco dei giganti: l'ultima stagione. La produzione è passata da WIT a MAPPA e il punto di vista si è spostato all'esterno delle mura. Anime Studies analizza questa doppia svolta: il cambio di studio nel momento di massima popolarità e l'inversione della posizione del protagonista."
   },
-  "popularity": 42.387,
+  "popularity": 38.953,
   "rating": 8.7,
   "providers": {
    "AD": {
@@ -400554,7 +400560,7 @@ window.ANIME_WORKS = [
    "de": "„Kaguya-sama: Love Is War?“ Staffel 2. Der Stil des geistreichen Wettstreits wurde weiter verfeinert, ergänzt durch tiefgründigere Nebenhandlungen wie die von Ishigami. Die Anime-Forschung schätzt die Ausgewogenheit, mit der jugendliche Leiden in einen humoristischen Stil eingebettet werden.",
    "it": "Kaguya-sama: Love Is War? Stagione 2. Lo stile basato sulla battaglia di ingegno è stato ulteriormente affinato, con storie secondarie più approfondite come quella di Ishigami. Gli studi sull’anime apprezzano il suo equilibrio nel trasmettere le sofferenze giovanili all’interno di uno stile comico."
   },
-  "popularity": 42.042,
+  "popularity": 39.999,
   "rating": 8.5,
   "providers": {
    "AE": {
@@ -401171,8 +401177,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 18. Die Familiengeschichten wurden in einer Form fortgesetzt, die neue Zuschauergenerationen erreichte. In der Anime-Forschung wird erörtert, wie die ständige Verfügbarkeit früherer Episoden im Zeitalter des Streamings die Rezeption langjähriger Serien verändert hat.",
    "it": "American Dad, stagione 18. Le vicende della famiglia sono proseguite in una forma in grado di raggiungere nuove generazioni di spettatori. Gli studi sull’anime analizzano come la costante disponibilità degli episodi precedenti nell’era dello streaming abbia cambiato il modo in cui vengono recepite le serie di lunga durata."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -401634,8 +401640,8 @@ window.ANIME_WORKS = [
    "de": "Staffel 12 von „Bob’s Burgers“ – die Staffel, in der der Kinofilm erschien und in der es zu einer Bewegung zwischen der Welt des Fernsehens und der Welt des Films kam. Die Anime-Forschung sieht darin den Trend, dass lange Sitcom-Filme als erweiterter Alltag konzipiert werden.",
    "it": "La dodicesima stagione di “Bob’s Burgers”, quella in cui è uscito il film per il grande schermo, ha visto un’interazione tra il mondo della TV e quello del cinema. Gli studi sull’anime individuano in questo fenomeno la tendenza dei lungometraggi tratti da sitcom a essere concepiti come una versione amplificata della vita quotidiana."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -401779,7 +401785,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -401818,7 +401826,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -402088,7 +402097,7 @@ window.ANIME_WORKS = [
    "de": "„Die sieben Todsünden: Das Urteil des Drachen“. Als letztes Kapitel fand Meliodas’ Geschichte ihren Abschluss. In der Anime-Forschung wird die Bandbreite der Meinungen zum Ende einer langen Serie diskutiert sowie die heutige Praxis, eine Serie ungeachtet dessen bis zum Ende fortzusetzen.",
    "it": "I sette peccati capitali: Il giudizio del drago. Con questo capitolo finale, la storia di Meliodas è giunta al termine. Gli studi sull’anime analizzano la diffusione delle opinioni sul finale di una lunga serie e la pratica contemporanea di portare a termine l’adattamento a prescindere da tutto."
   },
-  "popularity": 5.713,
+  "popularity": 5.241,
   "rating": 8.404,
   "providers": {
    "AD": {
@@ -402845,7 +402854,7 @@ window.ANIME_WORKS = [
    "de": "„My Hero Academia“, Staffel 5. Das gemeinsame Training verlief parallel zur Geschichte der Bösewichte und trug dazu bei, das Ensemble der Gegner zu verdichten. In der Anime-Forschung wird erörtert, wie ein Handlungsbogen, in dem die Bösewichte die Hauptrolle spielen, dazu dient, das Thema der Serie umzukehren.",
    "it": "My Hero Academia, stagione 5. L'addestramento congiunto si è svolto in parallelo alla trama dei cattivi, arricchendo il cast dei nemici. \"Anime Studies\" analizza come un arco narrativo incentrato sui cattivi riesca a ribaltare il tema della serie."
   },
-  "popularity": 23.775,
+  "popularity": 20.002,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -403894,8 +403903,8 @@ window.ANIME_WORKS = [
    "de": "„Restaurant to Another World 2“. Die Geschichten der Stammgäste weiteten sich weiter aus, und sogar die Geschichte der anderen Welt wurde durch die Tische des Restaurants nachgezeichnet. Die Anime-Forschung sieht darin eine Langzeitserie, in der sich einzelne, für sich stehende Episoden zu einer facettenreichen Welt verdichten.",
    "it": "Ristorante in un altro mondo 2. Le storie dei clienti abituali si sono ulteriormente ampliate e persino la storia dell’altro mondo è stata delineata attraverso i suoi tavoli. Gli studi sugli anime vi leggono un metodo di serie lunga in cui episodi autonomi accumulati contribuiscono a dare spessore a un mondo."
   },
-  "popularity": 11.915,
-  "rating": 7.37,
+  "popularity": 11.966,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -404496,8 +404505,8 @@ window.ANIME_WORKS = [
    "de": "„Laid-Back Camp“, Staffel 2. Hier wurden die ruhige Atmosphäre des Wintercampings und Nadeshikos Entwicklung beim Solo-Camping dargestellt. In der Anime-Forschung wird dies als Höhepunkt eines Stils gewertet, in dem nichts passiert und die Handlung allein durch den Wechsel der Jahreszeiten vorangetrieben wird.",
    "it": "La seconda stagione di *Laid-Back Camp*. La serie ha descritto la tranquillità del campeggio invernale e la crescita di Nadeshiko nel campeggio in solitaria. Gli studiosi di anime la considerano un punto di arrivo di uno stile in cui non accade nulla, che porta avanti la storia basandosi esclusivamente sul susseguirsi delle stagioni."
   },
-  "popularity": 40.08,
-  "rating": 8.196,
+  "popularity": 36.1,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -405236,8 +405245,8 @@ window.ANIME_WORKS = [
    "de": "B: Die erste Fortsetzung. Die Geschichte von Koku wird nach dem Fall der ersten Staffel fortgesetzt. In der Anime-Forschung wird dies als Beispiel für die Gestaltung von Serien im Streaming-Zeitalter betrachtet: Wie ein Streaming-Original-Anime seine Welt in einer Fortsetzung erweitert.",
    "it": "B: The Beginning Succession. Il seguito della storia di Koku dopo il caso della prima stagione. Gli studi sull’anime lo considerano un esempio di progettazione di una serie nell’era dello streaming: come un anime originale per lo streaming amplia il proprio universo in un sequel."
   },
-  "popularity": 6.817,
-  "rating": 7.585,
+  "popularity": 5.596,
+  "rating": 7.6,
   "providers": {
    "AD": {
     "flatrate": [
@@ -405974,8 +405983,8 @@ window.ANIME_WORKS = [
    "de": "„That Time I Got Reincarnated as a Slime“, Staffel 2. Der Weg zum Dämonenfürsten und die Last des Krieges standen im Kontrast zum sanften Aufbau einer Nation. In der Anime-Forschung wird erörtert, wie sich der Wechsel zwischen hellen und dunklen Stilrichtungen auf die Langlebigkeit einer Serie auswirkt.",
    "it": "\"That Time I Got Reincarnated as a Slime\" - Stagione 2. Il percorso verso il dominio dei demoni e il peso della guerra si contrappongono alla pacifica costruzione di una nazione. Gli studi sugli anime analizzano come l'alternanza tra stili leggeri e cupi influisca sulla longevità di una serie."
   },
-  "popularity": 34.773,
-  "rating": 8.434,
+  "popularity": 32.168,
+  "rating": 8.431,
   "providers": {
    "AD": {
     "flatrate": [
@@ -406626,7 +406635,7 @@ window.ANIME_WORKS = [
    "de": "„Zombie Land Saga Revenge“. Mit dem Thema „Wiederaufstieg nach einem Misserfolg“ hat die Serie das Ausmaß der Leben der Figuren und die Spannung der Handlung noch gesteigert. In der Anime-Forschung wird ein Fortsetzungskonzept geschätzt, das das Wort „Rache“ selbst zum Thema der Serie erhebt.",
    "it": "Zombie Land Saga Revenge. Con il tema del riscatto dopo il fallimento, la serie ha ampliato la portata delle vite dei personaggi e intensificato la tensione narrativa. Gli studi di anime apprezzano una trama del sequel che pone la parola “vendetta” stessa come tema centrale della serie."
   },
-  "popularity": 18.653,
+  "popularity": 17.254,
   "rating": 8.0,
   "providers": {
    "AE": {
@@ -407210,7 +407219,7 @@ window.ANIME_WORKS = [
    "de": "Amphibia, Staffel 3. Mit der Rückkehr zur Erde und der letzten Schlacht fand die Trilogie ihren Abschluss. In der Anime-Forschung wird dies als eine Form der Vollendung für westliche TV-Animationsserien diskutiert, die von Anfang an als abgeschlossene Geschichte konzipiert wurden.",
    "it": "Amphibia, stagione 3. Con il ritorno sulla Terra e la battaglia finale, la trilogia si è conclusa. Gli studi sull’anime la considerano una forma di completamento per l’animazione televisiva occidentale, concepita fin dall’inizio come una storia a conclusione definita."
   },
-  "popularity": 28.764,
+  "popularity": 23.869,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -407649,8 +407658,8 @@ window.ANIME_WORKS = [
    "de": "Dr. Stone: Stone Wars. Der Konflikt zwischen Senku und Tsukasa wurde als Zusammenprall zweier Weltanschauungen dargestellt – Wissenschaft gegen Stärke. Die Anime-Forschung sieht darin ein thematisches Konzept, das die Gestalt der Zivilisation in den Mittelpunkt des Konflikts rückt.",
    "it": "Dr. Stone: Stone Wars. Il conflitto tra Senku e Tsukasa è stato rappresentato come uno scontro tra filosofie: la scienza contro la forza. Gli studi sull’anime vi individuano un disegno tematico che pone la forma della civiltà sull’asse del conflitto."
   },
-  "popularity": 9.619,
-  "rating": 8.532,
+  "popularity": 8.168,
+  "rating": 8.533,
   "providers": {
    "AD": {
     "flatrate": [
@@ -408586,8 +408595,8 @@ window.ANIME_WORKS = [
    "de": "Beastars, Staffel 2. Der Kontrast zwischen Legoshi und Louis vertiefte sich, und das Thema einer Gesellschaft aus Fressern und Gefressenen gewann an Bedeutung. Die Anime-Forschung schätzt die Methode, emotionale Nuancen durch den Ausdruck der 3DCG-Tiere zu vermitteln.",
    "it": "Beastars, stagione 2. Il contrasto tra Legoshi e Louis si è accentuato e il tema di una società divisa tra predatori e prede ha assunto maggiore rilevanza. Gli studi sull’anime apprezzano il modo in cui l’animazione 3DCG degli animali riesce a trasmettere sfumature emotive."
   },
-  "popularity": 23.474,
-  "rating": 8.4,
+  "popularity": 22.581,
+  "rating": 8.39,
   "providers": {
    "AD": {
     "flatrate": [
@@ -409323,7 +409332,7 @@ window.ANIME_WORKS = [
    "de": "„Invincible“, Staffel 1. Die schockierende Enthüllung der wahren Natur von Omni-Man setzte neue Maßstäbe für Superhelden-Animationsserien. In der Anime-Forschung wird die unstilisierte Darstellung der Schwere von Gewalt als Dekonstruktion des Heldenbildes gewürdigt.",
    "it": "Invincible, stagione 1. La sconvolgente rivelazione della vera natura di Omni-Man ha stabilito un nuovo standard per l’animazione sui supereroi. Gli studi sull’anime apprezzano la sua rappresentazione non stilizzata del peso della violenza come decostruzione dell’immagine dell’eroe."
   },
-  "popularity": 46.86,
+  "popularity": 46.499,
   "rating": 8.621,
   "providers": {
    "AD": {
@@ -410068,8 +410077,8 @@ window.ANIME_WORKS = [
    "de": "„To Your Eternity“, Staffel 1. Fushis Entwicklung vom Orb zum Menschen fand als Geschichte über Tod und Verlust großen Anklang. In der Anime-Forschung wird die Struktur gewürdigt, in der die Unsterblichkeit des Protagonisten als Spiegel fungiert, der das Leben anderer beleuchtet.",
    "it": "To Your Eternity, stagione 1. Il percorso di crescita di Fushi, da sfera a essere umano, ha suscitato una profonda risonanza come storia di morte e perdita. Gli studi sull’anime apprezzano la struttura in cui l’immortalità del protagonista funge da specchio che illumina le vite degli altri."
   },
-  "popularity": 38.496,
-  "rating": 8.136,
+  "popularity": 37.923,
+  "rating": 8.141,
   "providers": {
    "AE": {
     "flatrate": [
@@ -410688,7 +410697,7 @@ window.ANIME_WORKS = [
    "de": "„Ich töte schon seit 300 Jahren Schleime“, Staffel 1. Eine wachsende Familie im Zeichen des „Slow Life“ machte die Serie zum Inbegriff des „Isekai ohne großen Aufwand“. Die Anime-Forschung sieht darin die Funktion des Genres als Rezept für Zuschauer, die der Arbeit überdrüssig sind.",
    "it": "\"I've Been Killing Slimes for 300 Years\" - Stagione 1. Una famiglia in crescita all'insegna dello \"slow life\" ne ha fatto il simbolo degli isekai \"senza sforzo\". Gli studi sull'anime vi individuano la funzione del genere come \"ricetta\" per gli spettatori stanchi del lavoro."
   },
-  "popularity": 13.3,
+  "popularity": 10.92,
   "rating": 7.8,
   "providers": {
    "AD": {
@@ -411383,7 +411392,7 @@ window.ANIME_WORKS = [
    "de": "„Banished from the Hero’s Party“, Staffel 1. Die Kombination aus der Geschichte der Verbannung und dem „Slow Life“ sorgte für große Beliebtheit. In der Anime-Forschung wird das Thema des Stempels „nutzlos“ und der Selbstbestätigung im Zusammenhang mit zeitgenössischen Vorstellungen von Arbeit diskutiert.",
    "it": "“Banished from the Hero’s Party”, stagione 1. La combinazione tra la trama dell’esilio e lo stile di vita tranquillo ha riscosso grande successo. Gli studi sugli anime analizzano il tema dell’etichetta di “inutile” e dell’affermazione di sé, alla luce delle percezioni contemporanee sul mondo del lavoro."
   },
-  "popularity": 12.954,
+  "popularity": 12.345,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -412130,7 +412139,7 @@ window.ANIME_WORKS = [
    "de": "„Spirit Chronicles“, Staffel 1. Reinkarnation, Rache und Akademie-Elemente verschmelzen zu einem vielschichtigen Erfolg unter den Adaptionen von Web-Romanen. Die Anime-Forschung sieht darin den Prozess, durch den eine Kombination populärer Elemente zu einem Stil wird.",
    "it": "Spirit Chronicles, stagione 1. Reincarnazione, vendetta ed elementi tipici delle accademie si intrecciano in un successo composito tra gli adattamenti di romanzi web. Gli studi sull’anime individuano in questa serie il processo attraverso il quale una combinazione di elementi popolari diventa uno stile."
   },
-  "popularity": 21.313,
+  "popularity": 19.532,
   "rating": 8.203,
   "providers": {
    "AD": {
@@ -412754,8 +412763,8 @@ window.ANIME_WORKS = [
    "de": "„Die magische Kraft des Heiligen ist allmächtig“, Staffel 1. Das gemächliche Leben einer beschworenen erwachsenen Frau erschloss dem Isekai-Genre eine neue Leserschaft. In der Anime-Forschung wird die Serie als Begründer eines Isekai-Stils für Frauen angesehen.",
    "it": "La serie “Il potere magico del santo è onnipotente”, stagione 1. La vita tranquilla di una donna adulta evocata in un altro mondo ha aperto le porte a un nuovo pubblico per il genere isekai. Gli studi sull’anime la considerano l’inizio di un nuovo stile di isekai rivolto alle donne."
   },
-  "popularity": 15.294,
-  "rating": 7.832,
+  "popularity": 15.085,
+  "rating": 7.8,
   "providers": {
    "AE": {
     "flatrate": [
@@ -413415,8 +413424,8 @@ window.ANIME_WORKS = [
    "de": "„Pokémon: Ultimate Journeys“. Ash wurde Weltmeister und schloss damit seine 25-jährige Reise ab. In der Anime-Forschung gilt dies – einschließlich der Tatsache, dass der „Abschluss“ einer nationalen Figur als gesellschaftliches Phänomen dargestellt wurde – als der Goldstandard für den Abschluss einer langjährigen Serie.",
    "it": "Pokémon: Viaggi definitivi. Ash è diventato campione del mondo, portando a termine il suo viaggio durato 25 anni. Gli studi sull’anime considerano questo evento — compreso il modo in cui la “laurea” di un personaggio nazionale è stata descritta come un fenomeno sociale — come il modello di riferimento per la conclusione di una serie di lunga durata."
   },
-  "popularity": 176.839,
-  "rating": 7.996,
+  "popularity": 140.763,
+  "rating": 7.999,
   "providers": {
    "AD": {
     "flatrate": [
@@ -414174,7 +414183,7 @@ window.ANIME_WORKS = [
    "de": "Megalo Box 2: Nomad. Sieben Jahre nach der ersten Staffel wurden die Irrwege und die Genesung des gescheiterten Joe dargestellt. In der Anime-Forschung wird die Kühnheit dieser Fortsetzung gewürdigt, die den Elan des Vorgängers auf den Kopf stellte und sich für die Geschichte nach der Niederlage entschied.",
    "it": "Megalo Box 2: Nomad. A sette anni dalla prima serie, vengono raccontate le vicissitudini e il percorso di rinascita di Joe, ormai caduto in disgrazia. Gli studiosi di anime apprezzano l’audacia di un sequel che ha ribaltato il fervore del predecessore, scegliendo di raccontare la storia del periodo successivo alla sconfitta."
   },
-  "popularity": 15.596,
+  "popularity": 16.403,
   "rating": 7.9,
   "providers": {
    "AD": {
@@ -414905,7 +414914,7 @@ window.ANIME_WORKS = [
    "de": "Fruits Basket: The Final. Als abschließendes Kapitel schilderte der Film die Aufhebung des Fluchs und den Neuanfang der Figuren. In der Anime-Forschung wird die Tatsache, dass ein Manga erst rund zwanzig Jahre nach seinem Ende verfilmt wurde, als Zeugnis für die Zeit des Media-Mix gewertet.",
    "it": "Fruits Basket: The Final. In quanto capitolo conclusivo, il film ha rappresentato la rottura della maledizione e il rinnovamento dei personaggi. Gli studi sull’anime interpretano il fatto stesso che un manga giunga al termine e venga adattato per il grande schermo a distanza di circa vent’anni come una testimonianza dell’evoluzione del media mix."
   },
-  "popularity": 44.407,
+  "popularity": 38.829,
   "rating": 8.0,
   "providers": {
    "AD": {
@@ -415688,7 +415697,7 @@ window.ANIME_WORKS = [
    "de": "Magia Record, Staffel 2: „The Eve of Awakening“. Die Geschichte von Iroha und Yachiyo näherte sich ihrem Kern, und die Verbindung zum Hauptwerk zeichnete sich ab. Die Anime-Forschung sieht darin eine Struktur, in der eine Nebenhandlung die Themen des Hauptwerks – Hoffnung und Verzweiflung – aus einem anderen Blickwinkel aufgreift.",
    "it": "Magia Record, stagione 2, “La vigilia del risveglio”. La storia di Iroha e Yachiyo si avvicinava al culmine e il legame con l’opera principale cominciava a delinearsi. Gli studi sull’anime individuano in essa una struttura in cui una storia secondaria riprende i temi dell’opera principale — speranza e disperazione — da una prospettiva diversa."
   },
-  "popularity": 24.244,
+  "popularity": 23.129,
   "rating": 6.9,
   "providers": {
    "AE": {
@@ -416330,7 +416339,7 @@ window.ANIME_WORKS = [
    "de": "Lupin III, Teil 6. Diese zum 50-jährigen Jubiläum der Reihe produzierte Folge spielt in London und greift Elemente des britischen Krimis auf, darunter auch Sherlock Holmes. In der Anime-Forschung wird darauf hingewiesen, dass dieses Jubiläumswerk strukturell an die Literatur über den Gentleman-Dieb anknüpft, aus der die Reihe ursprünglich hervorgegangen ist.",
    "it": "Lupin III - Parte 6. Realizzata in occasione del 50° anniversario della serie e ambientata a Londra, l’opera attinge ai canoni del giallo britannico, tra cui Sherlock Holmes. Gli studi sull’anime sottolineano come questa opera celebrativa torni alle origini della letteratura sul ladro gentiluomo da cui la serie stessa ha tratto ispirazione."
   },
-  "popularity": 75.813,
+  "popularity": 63.884,
   "rating": 8.0,
   "providers": {
    "AR": {
@@ -416660,7 +416669,7 @@ window.ANIME_WORKS = [
    "de": "Demon Slayer: Mugen Train Arc (TV-Fassung). Die Neuschnittfassung des Kinofilms als Fernsehserie mit neuem Filmmaterial erregte als Veröffentlichungsform Aufmerksamkeit. In der Anime-Forschung gilt sie als repräsentatives Beispiel dafür, wie sich die Grenzen zwischen Kino und Fernsehen in der heutigen Zeit auflösen.",
    "it": "Demon Slayer: Arco del Treno Mugen (versione TV). Il rimontaggio del film cinematografico in una serie TV con nuove scene ha suscitato grande interesse come forma di distribuzione. Gli studi sull’anime lo considerano un caso rappresentativo dell’epoca in cui i confini tra cinema e televisione si stanno dissolvendo."
   },
-  "popularity": 20.092,
+  "popularity": 18.228,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -417669,7 +417678,7 @@ window.ANIME_WORKS = [
    "de": "„Demon Slayer“: Der „Entertainment District“-Arc. Uzuis spektakulärer Kampf und eine Herausforderung an die Grenzen der TV-Animation stachen besonders hervor. In der Anime-Forschung wird dies als Meilenstein im Prozess der Steigerung des Produktionsumfangs und der Zeichendichte von TV-Animes diskutiert.",
    "it": "Demon Slayer: Arco narrativo del Quartiere dei Divertimenti. Si sono distinti lo scontro spettacolare di Uzui e una sfida ai limiti dell'animazione televisiva. Gli studi sull'anime lo considerano un traguardo raggiunto nel processo di ampliamento della scala di produzione e della densità dei disegni degli anime televisivi."
   },
-  "popularity": 20.092,
+  "popularity": 18.228,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -418678,8 +418687,8 @@ window.ANIME_WORKS = [
    "de": "„Mushoku Tensei“, Staffel 1. Als Gründungswerk von Studio Bind hat die Serie den visuellen Standard des Isekai-Genres erheblich angehoben. In der Anime-Forschung wird die Produktionsstruktur selbst – die Gründung eines eigenen Studios – als Wendepunkt angesehen.",
    "it": "Mushoku Tensei, stagione 1. In quanto opera di esordio dello Studio Bind, ha notevolmente innalzato gli standard visivi del genere isekai. Gli studi sull’anime indicano proprio la struttura produttiva stessa — la fondazione di uno studio dedicato — come punto di svolta."
   },
-  "popularity": 67.869,
-  "rating": 8.439,
+  "popularity": 63.752,
+  "rating": 8.44,
   "providers": {
    "AD": {
     "flatrate": [
@@ -419591,8 +419600,8 @@ window.ANIME_WORKS = [
    "de": "Bleach: Thousand-Year Blood War. Nach rund einem Jahrzehnt wurde der letzte Handlungsbogen des Mangas mit einem umfassend erneuerten visuellen Stil adaptiert. In der Anime-Forschung gilt dies als repräsentatives Beispiel für eine zeitgenössische Produktionsform: die Adaption nur des letzten Handlungsbogens einer erfolgreichen Serie nach einer langen Pause.",
    "it": "Bleach: Thousand-Year Blood War. Dopo circa un decennio, l’arco narrativo finale del manga è stato adattato con uno stile visivo completamente rinnovato. Gli studi sull’anime lo considerano un esempio rappresentativo della produzione contemporanea: l’adattamento dell’arco narrativo finale di una serie di successo dopo una lunga pausa."
   },
-  "popularity": 135.506,
-  "rating": 8.347,
+  "popularity": 124.201,
+  "rating": 8.346,
   "providers": {
    "AD": {
     "flatrate": [
@@ -420127,8 +420136,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 19. Auch nach siebzehn Jahren stand weiterhin die Familiendynamik im Mittelpunkt. In der Anime-Forschung wird die Beständigkeit der Figuren – das, was bleibt, wenn die aktuelle Satire verblasst – als Voraussetzung für Langlebigkeit diskutiert.",
    "it": "American Dad, stagione 19. A diciassette anni dal debutto, lo stile incentrato sulle dinamiche familiari è rimasto immutato. Gli studi sull’anime considerano la “durata dei personaggi” — ciò che rimane una volta svanita la satira di attualità — come la condizione fondamentale per la longevità."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -420590,8 +420599,8 @@ window.ANIME_WORKS = [
    "de": "„Bob’s Burgers“, Staffel 13. Nach dem Kinofilm blieb der Stil unverändert, und es kamen immer wieder kleine Familiengeschichten hinzu. In der Anime-Forschung wird eine Ästhetik der Beständigkeit diskutiert, die nach dem Höhepunkt einer Verfilmung wieder zum Alltäglichen zurückkehrt.",
    "it": "Bob's Burgers, stagione 13. Dopo il film, lo stile è rimasto immutato e le piccole storie di famiglia hanno continuato ad accumularsi. Gli studi sull’animazione analizzano un’estetica della perseveranza che torna alla quotidianità dopo aver superato il culmine di un adattamento cinematografico."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -420735,7 +420744,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -420774,7 +420785,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -421045,7 +421057,7 @@ window.ANIME_WORKS = [
    "de": "Tiger & Bunny 2. Nach elf Jahren auf einer Streaming-Plattform wiederbelebt, erzählt die Serie die Geschichte von Helden, die gealtert sind. In der Anime-Forschung wird dies als Beispiel für eine Wiederbelebung im Streaming-Zeitalter angesehen, die den Lauf der Zeit selbst zum Thema macht.",
    "it": "Tiger & Bunny 2. Riproposto su una piattaforma di streaming dopo undici anni, racconta la storia di eroi ormai invecchiati. Gli studi sull’anime lo considerano un caso di revival dell’era dello streaming che ha come tema proprio il passare del tempo."
   },
-  "popularity": 26.276,
+  "popularity": 21.258,
   "rating": 6.8,
   "providers": {
    "AD": {
@@ -421790,8 +421802,8 @@ window.ANIME_WORKS = [
    "de": "JoJo’s Bizarre Adventure: Stone Ocean. Mit der ersten weiblichen Hauptfigur der Serie wurde die Serie in einer neuen Form der Veröffentlichung – dem sogenannten „Batch-Streaming“ – präsentiert. In der Anime-Forschung wird dies als Beispiel dafür herangezogen, wie sich die Batch-Veröffentlichung von der wöchentlichen Begeisterung im Internet unterscheidet.",
    "it": "JoJo's Bizarre Adventure: Stone Ocean. Con l'arrivo della prima protagonista femminile della serie, la serie è stata distribuita con una nuova modalità di visione: lo streaming in blocco. Gli studi sull'anime la considerano un caso esemplare che illustra come la distribuzione in blocco si distingua dalla creazione di buzz settimanale."
   },
-  "popularity": 98.706,
-  "rating": 8.5,
+  "popularity": 88.353,
+  "rating": 8.54,
   "providers": {
    "AD": {
     "flatrate": [
@@ -422756,8 +422768,8 @@ window.ANIME_WORKS = [
    "de": "„The Devil Is a Part-Timer!!“, Staffel 2. Nach rund neun Jahren mit einem Studiowechsel wiederbelebt. „Anime Studies“ befasst sich mit der Kontinuität und dem Stilwandel in einer Fortsetzung nach einer langen Pause sowie mit der Resonanz bei den Fans.",
    "it": "\"The Devil Is a Part-Timer!!\" - Stagione 2. Il series è tornato in onda dopo circa nove anni, con un cambio di studio di produzione. \"Anime Studies\" analizza l'eredità e il cambiamento di stile in un sequel che arriva dopo una lunga pausa, insieme alla reazione dei fan."
   },
-  "popularity": 19.078,
-  "rating": 7.363,
+  "popularity": 17.535,
+  "rating": 7.4,
   "providers": {
    "AD": {
     "flatrate": [
@@ -423423,8 +423435,8 @@ window.ANIME_WORKS = [
    "de": "Overlord IV. Die Grundlagen für den „Holy Kingdom“-Handlungsbogen und das politische Drama um Ainz’ Staatskunst wurden weiter vertieft. Anime-Experten sehen darin einen Beweis für die Reife der Serie, in der Verhandlungstaktik und Angst eine größere Rolle spielen als der Kampf selbst.",
    "it": "Overlord IV. Si approfondiscono le basi per l’arco narrativo del Regno Sacro e il dramma politico legato all’arte di governare di Ainz. Gli studiosi di anime vi vedono la maturità della serie, in cui la politica della negoziazione e della paura prevale sulla battaglia."
   },
-  "popularity": 41.424,
-  "rating": 8.411,
+  "popularity": 38.22,
+  "rating": 8.409,
   "providers": {
    "AE": {
     "flatrate": [
@@ -424131,7 +424143,7 @@ window.ANIME_WORKS = [
    "de": "„My Hero Academia“, Staffel 6. Der totale Krieg zeigte den Zusammenbruch der Helden-Gesellschaft und veränderte damit den Ton der Geschichte. In der Anime-Forschung wird dies als Meilenstein gewertet, den Shonen-Animes bei der direkten Darstellung von gesellschaftlichem Zusammenbruch und Verantwortung erreicht haben.",
    "it": "My Hero Academia, stagione 6. La guerra totale ha messo in luce il crollo della società degli eroi, trasformando il tono della storia. Gli studiosi di anime la considerano un punto di riferimento raggiunto dagli anime shonen nel rappresentare in modo diretto il crollo sociale e il tema della responsabilità."
   },
-  "popularity": 23.775,
+  "popularity": 20.002,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -425181,8 +425193,8 @@ window.ANIME_WORKS = [
    "de": "Mob Psycho 100 III. Als abschließendes Kapitel brachte es Mobs Amoklauf und seine Beziehung zu Reigen zum Abschluss. In der Anime-Forschung wird gewürdigt, wie die Meister-Schüler-Geschichte in einem einheitlichen Stil zu Ende geführt wurde.",
    "it": "Mob Psycho 100 III. In quanto capitolo conclusivo, ha risolto la furia omicida di Mob e il suo rapporto con Reigen. Gli studi sull’anime apprezzano il modo in cui la storia del maestro e dell’allievo è stata portata a compimento con uno stile coerente."
   },
-  "popularity": 39.421,
-  "rating": 8.47,
+  "popularity": 35.987,
+  "rating": 8.469,
   "providers": {
    "AD": {
     "flatrate": [
@@ -426059,7 +426071,7 @@ window.ANIME_WORKS = [
    "de": "„Classroom of the Elite“, Staffel 2. Eine Fortsetzung nach fünf Jahren, in der Ayanokojis kühle Strategie voll zur Geltung kam. „Anime Studies“ diskutiert die Darstellung von Begabung und Hierarchie in einer Schulgeschichte vor dem Hintergrund zeitgenössischer Wettbewerbsvorstellungen.",
    "it": "Classroom of the Elite, stagione 2. Un seguito ambientato cinque anni dopo, in cui la fredda strategia di Ayanokoji ha raggiunto il suo apice. \"Anime Studies\" analizza la rappresentazione delle capacità e della gerarchia in una storia ambientata in ambito scolastico, alla luce delle concezioni contemporanee di competizione."
   },
-  "popularity": 41.246,
+  "popularity": 37.54,
   "rating": 8.41,
   "providers": {
    "AD": {
@@ -426875,7 +426887,7 @@ window.ANIME_WORKS = [
    "de": "„The Rising of the Shield Hero“, Staffel 2. Eine Expedition in die Welt jenseits der Schildkröte hat den Handlungsrahmen der Geschichte erheblich erweitert. In der Anime-Forschung wird diskutiert, wie sich die Erweiterung der Welt einer Serie auf ihre narrative Dichte auswirkt.",
    "it": "The Rising of the Shield Hero, stagione 2. Una spedizione nel mondo oltre la tartaruga ha notevolmente ampliato l'ambito narrativo della storia. Gli studi sull'anime analizzano come l'espansione dell'universo di una serie influisca sulla sua densità narrativa."
   },
-  "popularity": 19.023,
+  "popularity": 19.207,
   "rating": 8.44,
   "providers": {
    "AD": {
@@ -427724,8 +427736,8 @@ window.ANIME_WORKS = [
    "de": "„Undone“, Staffel 2. Die Handlung vertiefte sich in die Wahrheit über den Tod ihres Vaters und die Familiengeschichte und brachte die Zeitreise ihrem Abschluss näher. In der Anime-Forschung gilt die Serie als repräsentativ für die Ästhetik des Streaming-Zeitalters, in der kurze Serien als in sich abgeschlossene Geschichten konzipiert werden.",
    "it": "Undone, stagione 2. La trama si è approfondita, svelando la verità sulla morte del padre e sulla storia della famiglia, portando il viaggio nel tempo verso il suo epilogo. Gli studi sugli anime la considerano un esempio rappresentativo dell’estetica dell’era dello streaming, caratterizzata da serie brevi concepite come storie a sé stanti."
   },
-  "popularity": 7.608,
-  "rating": 7.696,
+  "popularity": 6.701,
+  "rating": 7.697,
   "providers": {
    "AD": {
     "flatrate": [
@@ -428470,7 +428482,7 @@ window.ANIME_WORKS = [
    "de": "Saint Seiya: Knights of the Zodiac – Battle for Sanctuary. Der Versuch, einen Klassiker in 3DCG neu zu verfilmen, wurde fortgesetzt. In der Anime-Forschung werden die stilistische Kontinuität und die Marktunterschiede bei weltweiten Neuverfilmungen von Klassikern diskutiert.",
    "it": "Saint Seiya: Knights of the Zodiac — Battle for Sanctuary. È proseguito il tentativo di ricostruire un grande classico in 3DCG. Gli studi sull’anime analizzano l’eredità stilistica e le differenze di mercato nei remake globali dei classici."
   },
-  "popularity": 16.831,
+  "popularity": 12.975,
   "rating": 7.4,
   "providers": {
    "AD": {
@@ -429325,8 +429337,8 @@ window.ANIME_WORKS = [
    "de": "„To Your Eternity“, Staffel 2. Nach einem Zeitsprung von mehreren Jahrzehnten begann Fushis Kampf im „Guardians“-Handlungsbogen erst richtig. In der Anime-Forschung wird das Konzept diskutiert, bei dem Zeitsprünge die Beziehung zwischen Protagonist und Welt neu gestalten.",
    "it": "To Your Eternity, stagione 2. Con un salto temporale di diversi decenni, la battaglia di Fushi è entrata nel vivo nell’arco narrativo dei Guardiani. Gli studi sull’anime analizzano la struttura narrativa in cui i salti temporali ridefiniscono il rapporto tra il protagonista e il mondo."
   },
-  "popularity": 38.496,
-  "rating": 8.136,
+  "popularity": 37.923,
+  "rating": 8.141,
   "providers": {
    "AE": {
     "flatrate": [
@@ -429945,8 +429957,8 @@ window.ANIME_WORKS = [
    "de": "Cyberpunk: Edgerunners. Triggers Stil fügte sich nahtlos in die Spielwelt ein und erntete weltweit Beifall. In der Anime-Forschung wird dies als Beispiel dafür diskutiert, wie Anime die Welt eines Spiels durch eine originelle Geschichte erweitert und das Interesse zurück auf das Original gelenkt hat.",
    "it": "Cyberpunk: Edgerunners. Lo stile di Trigger si è integrato nell'universo del gioco riscuotendo successo a livello mondiale. Gli studi sull'anime lo considerano un esempio di come l'anime abbia ampliato l'universo di un gioco con una storia originale, suscitando un rinnovato interesse per l'opera originale."
   },
-  "popularity": 39.954,
-  "rating": 8.501,
+  "popularity": 43.461,
+  "rating": 8.495,
   "providers": {
    "AD": {
     "flatrate": [
@@ -430676,8 +430688,8 @@ window.ANIME_WORKS = [
    "de": "„Eminence in Shadow“, Staffel 1. Die umgekehrte Komik, die sich aus der Vermischung von Chuunibyou-Wahnvorstellungen und der Realität ergibt, sorgte für große Beliebtheit. Die Anime-Forschung würdigt diese doppelte Struktur – das Missverständnis des Helden und die Fehleinschätzung aller anderen – als neuen komischen Stil unter den Adaptionen von Web-Romanen.",
    "it": "La prima stagione di *Eminence in Shadow*. La commedia “invertita”, in cui le fantasie tipiche della sindrome di *chuunibyou* si intrecciano con la realtà, ha riscosso grande successo. Gli studi sull’anime apprezzano la sua doppia struttura — il malinteso del protagonista e l’errata percezione da parte di tutti gli altri — come un nuovo stile comico tra gli adattamenti tratti dai romanzi online."
   },
-  "popularity": 38.092,
-  "rating": 8.043,
+  "popularity": 34.239,
+  "rating": 8.048,
   "providers": {
    "AD": {
     "flatrate": [
@@ -431359,8 +431371,8 @@ window.ANIME_WORKS = [
    "de": "„The Legend of Vox Machina“, Staffel 1. Eine Geschichte, die aus einem Live-Stream eines Tabletop-Rollenspiels hervorgegangen ist und durch Crowdfunding animiert wurde. In der Anime-Forschung wird dies als neue Produktionsform angesehen, bei der die Finanzierung durch Fans die Anime-Produktion direkt vorantreibt.",
    "it": "La prima stagione di *The Legend of Vox Machina*. Una storia nata da uno streaming di una partita dal vivo di un gioco di ruolo da tavolo, realizzata grazie al crowdfunding. Gli studi sul mondo degli anime la definiscono una nuova forma di produzione in cui il finanziamento da parte dei fan influenza direttamente la realizzazione degli anime."
   },
-  "popularity": 29.753,
-  "rating": 8.197,
+  "popularity": 28.874,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -432104,8 +432116,8 @@ window.ANIME_WORKS = [
    "de": "„Gefangen in einem Dating-Sim“ – Staffel 1. Eine auf den Kopf gestellte Otome-Game-Welt und der Aufstieg einer Nebenfigur sorgten für große Beliebtheit. Die Anime-Forschung sieht darin eine zeitgenössische Darstellung von Macht: die Absurdität einer Spielwelt wird mit Geld und Wissen überwunden.",
    "it": "\"Trapped in a Dating Sim\", stagione 1. Un mondo da gioco otome capovolto e l’ascesa di un personaggio della malavita hanno conquistato il pubblico. Gli studi sull’anime vi leggono una rappresentazione contemporanea del potere: il ribaltamento dell’assurdità di un mondo di gioco grazie al denaro e alla conoscenza."
   },
-  "popularity": 11.408,
-  "rating": 7.396,
+  "popularity": 11.513,
+  "rating": 7.384,
   "providers": {
    "AE": {
     "flatrate": [
@@ -432719,7 +432731,7 @@ window.ANIME_WORKS = [
    "de": "„Magia Record: Final Season – Dawn of a Shallow Dream“. Als abschließendes Kapitel fand die Geschichte der Magical Girls von Kamihama ihren Abschluss. In der Anime-Forschung wird die Rolle des Animes bei der Umsetzung der Geschichte eines Spiels bis zu ihrem Ende diskutiert.",
    "it": "Magia Record: Final Season, Dawn of a Shallow Dream. Con questo capitolo conclusivo, la storia delle ragazze magiche di Kamihama è giunta al termine. Gli studi sull’anime analizzano il ruolo che l’anime svolge nel portare a termine la trama di un videogioco."
   },
-  "popularity": 24.244,
+  "popularity": 23.129,
   "rating": 6.9,
   "providers": {
    "AE": {
@@ -433359,8 +433371,8 @@ window.ANIME_WORKS = [
    "de": "Made in Abyss: Die goldene Stadt der sengenden Sonne. Im Dorf der Hollows wurde eine Geschichte von unumkehrbaren Entscheidungen erzählt. In der Anime-Forschung wurde erneut die Kluft zwischen dem niedlichen Zeichenstil und der grausamen Handlung als Kern der unheimlichen Atmosphäre des Werks diskutiert.",
    "it": "Made in Abyss: La città dorata del sole cocente. Nel villaggio degli Hollows è stata raccontata una storia di scelte irreversibili. Gli studi sull’anime hanno riesaminato il divario tra il suo stile grafico accattivante e la trama crudele, individuando in esso l’essenza dell’atmosfera inquietante dell’opera."
   },
-  "popularity": 27.644,
-  "rating": 8.346,
+  "popularity": 27.328,
+  "rating": 8.342,
   "providers": {
    "AR": {
     "flatrate": [
@@ -433732,7 +433744,7 @@ window.ANIME_WORKS = [
    "de": "Kaguya-sama: Love Is War – Ultra Romantic. Der Weg zum Liebesgeständnis löste große Resonanz aus und wurde als Höhepunkt der romantischen Komödie bezeichnet. In der Anime-Forschung wird die Gestaltung des Moments diskutiert, in dem stilisierte Komik in ernsthafte Emotionen übergeht.",
    "it": "Kaguya-sama: Love Is War -Ultra Romantic-. Il percorso verso la confessione ha suscitato grande risonanza ed è stato definito uno dei momenti salienti della commedia romantica. Gli studi sull’anime analizzano la costruzione di quel momento in cui la commedia stilizzata si trasforma in emozione sincera."
   },
-  "popularity": 42.042,
+  "popularity": 39.999,
   "rating": 8.5,
   "providers": {
    "AE": {
@@ -434350,8 +434362,8 @@ window.ANIME_WORKS = [
    "de": "„Futurama“, Staffel 8 – die Neuauflage auf Hulu nach einer zehnjährigen Pause –, testet, ob der Hype der Streaming-Ära mit dem alten Stil der Serie vereinbar ist. In der Anime-Forschung wird dies als Beispiel für das zeitgenössische Produktionsmodell diskutiert, bei dem Streaming-Plattformen ältere Serien wiederbeleben.",
    "it": "L'ottava stagione di Futurama, il ritorno su Hulu dopo una pausa di dieci anni, mette alla prova la possibilità che l'entusiasmo dell'era dello streaming possa coesistere con il vecchio stile della serie. Gli studi sull'anime la analizzano come un esempio del modello di produzione contemporaneo in cui le piattaforme di streaming riportano in vita serie classiche."
   },
-  "popularity": 79.796,
-  "rating": 8.36,
+  "popularity": 73.055,
+  "rating": 8.358,
   "providers": {
    "AD": {
     "flatrate": [
@@ -434820,8 +434832,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 20. Mit dem Erreichen der zwanzigsten Staffel wurde deutlich, wie weit sich die Serie von ihrer ursprünglichen politischen Satire entfernt hat. Die Anime-Forschung würdigt, wie die Veränderungen der Serie selbst als Spiegelbild der Veränderungen in der amerikanischen Gesellschaft gelesen werden können.",
    "it": "Stagione 20 di “American Dad”. Con il raggiungimento delle venti stagioni, è emersa chiaramente la distanza che separa la serie dalla satira politica dei primi tempi. Gli studi sugli anime sottolineano come i cambiamenti della serie stessa possano essere interpretati come una testimonianza dei mutamenti avvenuti nella società americana."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -435283,8 +435295,8 @@ window.ANIME_WORKS = [
    "de": "„Bob’s Burgers“, Staffel 14. Nach mehr als zwölf Jahren hat sich die Serie zu einer Familien-Sitcom entwickelt, die drei Generationen von Zuschauern anspricht. In der Anime-Forschung wird sie als Beispiel dafür angeführt, wie ein freundlicher Stil in der Erwachsenenanimation langfristige Beliebtheit erlangt hat.",
    "it": "Bob's Burgers, stagione 14. A distanza di oltre dodici anni, è diventata una sitcom per famiglie che ha conquistato tre generazioni di spettatori. Gli studi sull'animazione la considerano un esempio di come uno stile improntato alla gentilezza nell'animazione per adulti abbia saputo conquistare un seguito duraturo."
   },
-  "popularity": 114.994,
-  "rating": 7.8,
+  "popularity": 101.208,
+  "rating": 7.841,
   "providers": {
    "AD": {
     "flatrate": [
@@ -435428,7 +435440,9 @@ window.ANIME_WORKS = [
    },
    "GB": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go",
+     "ITVX Premium"
     ],
     "buy": [
      "Apple TV Store",
@@ -435467,7 +435481,8 @@ window.ANIME_WORKS = [
    },
    "IE": {
     "flatrate": [
-     "Disney Plus"
+     "Disney Plus",
+     "Sky Go"
     ]
    },
    "IL": {
@@ -435735,7 +435750,7 @@ window.ANIME_WORKS = [
    "de": "Ultraman, Staffel 3 (Finale). Mit dem Abschluss der Netflix-Serie „Ultraman“ fand Shinjiro’s Kampf seinen Abschluss. In der Anime-Forschung wird dies als Zusammenfassung des Versuchs gewertet, einen nationalen Tokusatsu-Helden als 3DCG-Anime neu zu interpretieren.",
    "it": "Ultraman, stagione 3 (finale). Con la conclusione della serie Ultraman di Netflix, la battaglia di Shinjiro è giunta al termine. Gli studiosi di anime la interpretano come la sintesi del tentativo di reinterpretare un eroe tokusatsu nazionale sotto forma di anime in 3DCG."
   },
-  "popularity": 11.7,
+  "popularity": 10.188,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -436479,7 +436494,7 @@ window.ANIME_WORKS = [
    "de": "„The Rising of the Shield Hero“, Staffel 3. Themen der Regierungsführung – das Sklavensystem, der Wiederaufbau eines Dorfes – rückten in den Vordergrund. Die Anime-Forschung sieht darin eine Verschiebung des Themas des „Rise-up“-Genres vom „Gewinnen“ hin zum „Regieren“.",
    "it": "Stagione 3 di *The Rising of the Shield Hero*. Sono venuti alla ribalta temi legati al governo: il sistema schiavista e la ricostruzione di un villaggio. Gli studi sull’anime individuano in questo il passaggio del tema del genere “rise-up” dalla vittoria al governo."
   },
-  "popularity": 19.023,
+  "popularity": 19.207,
   "rating": 8.44,
   "providers": {
    "AD": {
@@ -437330,8 +437345,8 @@ window.ANIME_WORKS = [
    "de": "Dr. Stone: Neue Welt. Die Überquerung des Ozeans und die Entdeckung eines neuen Kontinents erweiterten den Rahmen der Geschichte auf weltweite Ebene. In der Anime-Forschung wird die Verbindung zwischen einer Geschichte über den Wiederaufbau der Wissenschaft und den Erzählmustern von Abenteuern auf großen Seereisen diskutiert.",
    "it": "Dr. Stone: New World. Attraversare l’oceano e scoprire un nuovo continente ha ampliato l’ambito della storia a livello mondiale. Gli studi sull’anime analizzano il nesso tra una storia di ricostruzione della scienza e la struttura narrativa dell’avventura dei grandi viaggi."
   },
-  "popularity": 9.619,
-  "rating": 8.532,
+  "popularity": 8.168,
+  "rating": 8.533,
   "providers": {
    "AD": {
     "flatrate": [
@@ -438264,8 +438279,8 @@ window.ANIME_WORKS = [
    "de": "Kengan Ashura, Staffel 2. Im Vorfeld des Kengan-Annihilation-Turniers spitzten sich Ohmas Kämpfe zu. In der Anime-Forschung wird die Serie als exklusiv im Streaming verfügbarer Kampf-Anime eingestuft, der den körperlichen Ausdruck durch eine Mischung aus 3DCG und 2D-Animation erkundet.",
    "it": "Kengan Ashura, stagione 2. Con l’avvicinarsi della conclusione del Torneo di Annientamento Kengan, gli scontri di Ohma si fanno sempre più intensi. Secondo Anime Studies, si tratta di un anime di combattimento in esclusiva per lo streaming che esplora l’espressività fisica attraverso un mix di 3DCG e 2D."
   },
-  "popularity": 18.128,
-  "rating": 8.351,
+  "popularity": 18.72,
+  "rating": 8.352,
   "providers": {
    "AD": {
     "flatrate": [
@@ -438990,7 +439005,7 @@ window.ANIME_WORKS = [
    "de": "„What If…?“ Staffel 2. Marvels Parallelwelt-Geschichten wurden in Anlehnung an die Filmreihe weiter ausgebaut. Die Anime-Forschung untersucht, inwiefern die animierte Version einer Realfilm-Reihe als Experimentierfeld für „Was-wäre-wenn“-Szenarien fungiert.",
    "it": "\"What If...?\" - Stagione 2. Le storie dei mondi paralleli della Marvel si sono ampliate in sincronia con la serie cinematografica. Gli studi sull'anime valorizzano il modo in cui la versione animata di un franchise live-action funge da laboratorio per gli scenari ipotetici."
   },
-  "popularity": 37.257,
+  "popularity": 34.286,
   "rating": 8.015,
   "providers": {
    "AD": {
@@ -439416,7 +439431,7 @@ window.ANIME_WORKS = [
    "de": "„Invincible“, Staffel 2. Hier wurden eine Bedrohung aus dem Multiversum und die Folgen von Marks Konfrontation mit seinem Vater dargestellt. Die Anime-Forschung ordnet die Serie in den aktuellen Trend westlicher Animationsfilme ein, das Trauma eines Helden thematisch zu behandeln.",
    "it": "Invincible, stagione 2. Sono stati rappresentati una minaccia proveniente dal multiverso e le conseguenze dello scontro tra Mark e suo padre. Gli studi sull’anime collocano questa serie all’interno della recente tendenza dell’animazione occidentale a mettere in primo piano il trauma dell’eroe."
   },
-  "popularity": 46.86,
+  "popularity": 46.499,
   "rating": 8.621,
   "providers": {
    "AD": {
@@ -440158,8 +440173,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars: The Bad Batch“, Staffel 2. Der Flug der Clone Force 99 fand im Schatten der Gründungszeit des Imperiums statt. In der Anime-Forschung wird die Art und Weise diskutiert, wie die Schattenseiten des Kanons durch die Darstellung von Nebenfiguren in Form von Klonen dargestellt werden.",
    "it": "Star Wars: The Bad Batch, stagione 2. La missione della Clone Force 99 si è svolta all’ombra dell’era fondatrice dell’Impero. Gli studi sull’anime analizzano il modo in cui la serie ritrae il lato oscuro del canone, mettendo in primo piano i cloni secondari."
   },
-  "popularity": 21.979,
-  "rating": 8.129,
+  "popularity": 18.738,
+  "rating": 8.128,
   "providers": {
    "AD": {
     "flatrate": [
@@ -440581,8 +440596,8 @@ window.ANIME_WORKS = [
    "de": "„The Way of the Househusband“, Staffel 2. Die Komödie über einen ehemaligen Yakuza, der nun Hausmann ist, wurde fortgesetzt und behielt ihren Stil bei, alltägliche Details in Komik zu verwandeln. „Anime Studies“ beleuchtet die Debatte über die Inszenierung der Standbilder im Kontext der Ausdrucksvielfalt erneut.",
    "it": "The Way of the Househusband, stagione 2. La commedia sull’ex yakuza casalingo prosegue, consolidando il proprio stile basato sulla trasformazione dei dettagli quotidiani in momenti esilaranti. Anime Studies rilegge il dibattito sulla regia delle immagini fisse nel contesto della diversità espressiva."
   },
-  "popularity": 14.139,
-  "rating": 8.298,
+  "popularity": 12.692,
+  "rating": 8.3,
   "providers": {
    "AD": {
     "flatrate": [
@@ -441311,8 +441326,8 @@ window.ANIME_WORKS = [
    "de": "„Record of Ragnarok II“. Mit Buddhas Einstieg und weiteren Entwicklungen spitzten sich die Kämpfe zwischen Menschen und Göttern weiter zu. Die Anime-Forschung würdigt, wie die Aneinanderreihung von Einzelduellen den einfachsten Reiz von Kampf-Mangas stilisiert.",
    "it": "Record of Ragnarok II. Con l’entrata in scena di Buddha e altri personaggi, le battaglie tra l’umanità e gli dei si sono ulteriormente infiammate. Gli studi sull’anime sottolineano come l’accumulo di duelli uno contro uno abbia saputo valorizzare il piacere più semplice dei manga di combattimento."
   },
-  "popularity": 15.746,
-  "rating": 8.4,
+  "popularity": 15.887,
+  "rating": 8.401,
   "providers": {
    "AD": {
     "flatrate": [
@@ -442050,8 +442065,8 @@ window.ANIME_WORKS = [
    "de": "„The Eminence in Shadow“, Staffel 2. Die Kämpfe im Schattengarten weiteten sich aus, und die Kette der Missverständnisse wurde immer länger. In der Anime-Forschung wird die Stärke eines Designs diskutiert, dessen Missverständnisstruktur auch bei zunehmendem Umfang nicht zusammenbricht.",
    "it": "La seconda stagione di “Eminence in Shadow”. Le battaglie a Shadow Garden si sono estese e la catena di malintesi si è ampliata. “Anime Studies” analizza la forza di un progetto la cui struttura basata sui malintesi non crolla nonostante la sua espansione."
   },
-  "popularity": 38.092,
-  "rating": 8.043,
+  "popularity": 34.239,
+  "rating": 8.048,
   "providers": {
    "AD": {
     "flatrate": [
@@ -442733,8 +442748,8 @@ window.ANIME_WORKS = [
    "de": "„The Legend of Vox Machina“, Staffel 2. Die Bedrohung durch das Chroma-Konklave hat den Umfang der Geschichte erweitert. In der Anime-Forschung wird die redaktionelle Kunst erörtert, Aufzeichnungen von tatsächlichen Spielverläufen in Drehbücher zu übertragen.",
    "it": "La seconda stagione di *The Legend of Vox Machina*. La minaccia rappresentata dal Conclave di Chroma ha ampliato la portata della storia. Gli studi sull’anime analizzano l’arte editoriale di tradurre le registrazioni delle sessioni di gioco reali in sceneggiature."
   },
-  "popularity": 29.753,
-  "rating": 8.197,
+  "popularity": 28.874,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -443477,8 +443492,8 @@ window.ANIME_WORKS = [
    "de": "„Farming Life in Another World“, Staffel 1. Das gemächliche Leben auf dem Bauernhof und beim Aufbau eines Dorfes zeigte eine Form von Isekai ohne Kämpfe. In der Anime-Forschung wird dieser Stil als eine Gattung eingestuft, bei der der Akt der Produktion selbst im Mittelpunkt der Handlung steht.",
    "it": "\"Farming Life in Another World\", stagione 1. La vita tranquilla dedicata all'agricoltura e alla costruzione di un villaggio ha mostrato una forma di isekai priva di battaglie. Gli studi sugli anime la definiscono uno stile che pone l'atto stesso della produzione al centro della narrazione."
   },
-  "popularity": 15.141,
-  "rating": 7.7,
+  "popularity": 15.402,
+  "rating": 7.71,
   "providers": {
    "AT": {
     "flatrate": [
@@ -443687,8 +443702,8 @@ window.ANIME_WORKS = [
    "de": "„Der Eisklingen-Zauberer wird die Welt beherrschen“, Staffel 1. Der stärkste Zauberer, der seine Identität an einer Akademie verbirgt, hat seinen Platz unter den Schulgeschichten im Web-Roman-Genre eingenommen. Anime-Experten sehen darin die Wiederholung und Variation des „versteckte-Stärkste“-Stils.",
    "it": "Stagione 1 di “The Iceblade Sorcerer Shall Rule the World”. Il mago più potente, che nasconde la propria identità in un’accademia, si è fatto strada tra i romanzi web ambientati in contesti scolastici. Gli studiosi di anime vi riconoscono la ripetizione e la variazione dello stile “il più forte nascosto”."
   },
-  "popularity": 11.922,
-  "rating": 7.0,
+  "popularity": 11.402,
+  "rating": 6.979,
   "providers": {
    "AD": {
     "flatrate": [
@@ -444326,8 +444341,8 @@ window.ANIME_WORKS = [
    "de": "„Reborn as a Vending Machine“, Staffel 1. Die extreme Prämisse der Reinkarnation als Verkaufsautomat symbolisierte die Diversifizierung der Isekai-Reinkarnation. In der Anime-Forschung wird diskutiert, wie weit die Ausweitung der Reinkarnationsziele als selbstreferentielles Spiel des Genres bereits fortgeschritten ist.",
    "it": "\"Reborn as a Vending Machine\" - Stagione 1. L'estrema premessa della reincarnazione in un distributore automatico simboleggiava la diversificazione della reincarnazione nel genere isekai. Gli studi sugli anime analizzano fino a che punto si sia spinta l'espansione degli oggetti di reincarnazione come gioco autoreferenziale del genere."
   },
-  "popularity": 11.729,
-  "rating": 6.84,
+  "popularity": 10.153,
+  "rating": 6.8,
   "providers": {
    "AE": {
     "flatrate": [
@@ -444972,7 +444987,7 @@ window.ANIME_WORKS = [
    "de": "„The Ancient Magus’ Bride“, Staffel 2. Im „College“-Handlungsbogen entwickelte sich Chises Geschichte in Richtung einer Selbstfindung im Umgang mit anderen. In der Anime-Forschung wird die Gestaltung diskutiert, durch die ein Wechsel des Schauplatzes – vom Zuhause zum College – das Wachstum der Protagonistin kennzeichnet.",
    "it": "La seconda stagione di *The Ancient Magus' Bride*. Nell'arco narrativo dedicato all'università, la storia di Chise ha fatto passi avanti verso la scelta di sé stessa all'interno delle relazioni con gli altri. Gli studi sull'anime analizzano il modo in cui il cambiamento di ambientazione — dalla casa all'università — segna la crescita della protagonista."
   },
-  "popularity": 46.933,
+  "popularity": 42.793,
   "rating": 8.4,
   "providers": {
    "AD": {
@@ -445670,7 +445685,7 @@ window.ANIME_WORKS = [
    "de": "„Demon Slayer“: Der „Schmiededorf“-Arc. Im Schmiededorf wurden Tanjiro’s Schwert und die Entwicklung seiner Gefährten dargestellt. Die Anime-Forschung untersucht daran, wie der visuelle Stil einer Serie über einen langen Zeitraum hinweg beibehalten und erneuert wird.",
    "it": "Demon Slayer: l’arco narrativo del Villaggio dei Fabbri. Nel villaggio dei fabbri sono stati rappresentati la spada di Tanjiro e la crescita dei suoi compagni. Gli studi sull’anime individuano in questo arco narrativo come lo stile visivo di una serie venga mantenuto e rinnovato nel corso di una lunga serie."
   },
-  "popularity": 20.092,
+  "popularity": 18.228,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -446679,8 +446694,8 @@ window.ANIME_WORKS = [
    "de": "„Spy x Family“, Staffel 2. Der Alltag der Familie Forger verlief parallel zu einer Mission auf einem Luxusliner, bei der Yor ganz in ihrem Element war. In der Anime-Forschung wird die gelungene Verknüpfung von Familienalltag und Spionage-Action als Grund für den anhaltenden Erfolg der Serie gewertet.",
    "it": "Spy x Family, stagione 2. La vita quotidiana dei Forger procedeva parallelamente a una missione a bordo di una nave da crociera di lusso, in cui Yor si trovava perfettamente a suo agio. Gli studi sull’anime considerano la fusione tra la vita quotidiana della famiglia e l’azione di spionaggio come la chiave del successo della serie."
   },
-  "popularity": 74.275,
-  "rating": 8.5,
+  "popularity": 69.345,
+  "rating": 8.489,
   "providers": {
    "AD": {
     "flatrate": [
@@ -447647,8 +447662,8 @@ window.ANIME_WORKS = [
    "de": "In der 9. Staffel von „Futurama“, der zweiten Staffel nach der Wiederaufnahme der Serie, wird die gesellschaftliche Satire im Rahmen des Science-Fiction-Genres weiter aktualisiert. Die Anime-Forschung sieht darin eine Verlagerung des Schwerpunkts der wiederbelebten Serie von Nostalgie hin zu Satire in der Gegenwart.",
    "it": "La nona stagione di Futurama, la seconda stagione del rilancio, continua ad attualizzare la sua satira sociale all’interno di un contesto fantascientifico. Gli studi sull’anime individuano in essa lo spostamento del baricentro di una serie rilanciata dalla nostalgia alla satira al presente."
   },
-  "popularity": 79.796,
-  "rating": 8.36,
+  "popularity": 73.055,
+  "rating": 8.358,
   "providers": {
    "AD": {
     "flatrate": [
@@ -448117,8 +448132,8 @@ window.ANIME_WORKS = [
    "de": "„American Dad“, Staffel 21. Die Serie, die seit fast einem Vierteljahrhundert ausgestrahlt wird, zeichnet sich durch stilistische Beständigkeit und ein generationsübergreifendes Publikum aus. In der Anime-Forschung gilt sie als Beispiel für den endlosen Alltag in der amerikanischen Erwachsenenanimation.",
    "it": "Stagione 21 di “American Dad”. Con quasi un quarto di secolo di presenza in onda, la serie si contraddistingue per la stabilità stilistica e per un pubblico che abbraccia diverse generazioni. Gli studi sull’animazione la considerano un modello della quotidianità senza fine nell’animazione americana per adulti."
   },
-  "popularity": 175.438,
-  "rating": 7.027,
+  "popularity": 152.321,
+  "rating": 7.026,
   "providers": {
    "AD": {
     "flatrate": [
@@ -448581,8 +448596,8 @@ window.ANIME_WORKS = [
    "de": "KonoSuba, Staffel 3. Nach sieben Jahren wurde die Serie mit einem neuen Studio wiederbelebt, wobei die Beibehaltung des bisherigen Stils für Aufsehen sorgte. „Anime Studies“ erörtert, wie weit die Wiederherstellung der Identität einer erfolgreichen Komödie bei einer Neuauflage gehen kann.",
    "it": "KonoSuba, stagione 3. Tornata in onda dopo sette anni con un cambio di studio di produzione, ha attirato l’attenzione per la fedeltà allo stile originale. Anime Studies analizza fino a che punto sia possibile riprodurre l’identità di una commedia di successo in un revival."
   },
-  "popularity": 32.585,
-  "rating": 8.53,
+  "popularity": 29.554,
+  "rating": 8.5,
   "providers": {
    "AD": {
     "flatrate": [
@@ -449243,7 +449258,7 @@ window.ANIME_WORKS = [
    "de": "„My Hero Academia“, Staffel 7. Als Auftakt zur entscheidenden Schlacht wurde ein weltweites Treffen der Helden dargestellt. „Anime Studies“ befasst sich mit der Gestaltung dieser Versammlung der gesamten Besetzung am Ende einer langen Serie und ihrer emotionalen Wirkung.",
    "it": "My Hero Academia, stagione 7. Come preludio alla battaglia finale, è stato rappresentato un raduno di eroi su scala mondiale. \"Anime Studies\" analizza la struttura di questa scena che riunisce l’intero cast nel finale di una lunga serie e il suo impatto emotivo."
   },
-  "popularity": 23.775,
+  "popularity": 20.002,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -450293,7 +450308,7 @@ window.ANIME_WORKS = [
    "de": "„Classroom of the Elite“, Staffel 3. Gegen Ende des ersten Schuljahres näherte sich der Klassenkampf seinem Höhepunkt. Die Anime-Forschung interpretiert darin die Bedeutung, die die Einteilung in Schuljahre für die Struktur einer langen Serie hat.",
    "it": "Classroom of the Elite, stagione 3. Verso la conclusione dell’arco narrativo dedicato al primo anno, la lotta tra le classi giunge alla sua risoluzione. Gli studi sull’anime individuano in questo il significato che la suddivisione per anno scolastico conferisce alla struttura di una serie di lunga durata."
   },
-  "popularity": 41.246,
+  "popularity": 37.54,
   "rating": 8.41,
   "providers": {
    "AD": {
@@ -451109,8 +451124,8 @@ window.ANIME_WORKS = [
    "de": "„Laid-Back Camp“, Staffel 3. Mit dem Wechsel des Studios sorgten die Weiterführung und die Veränderung des Stils für Aufsehen. „Anime Studies“ erörtert die Schwierigkeiten und Möglichkeiten, die damit verbunden sind, wenn ein anderes Studio die Atmosphäre eines „Slice-of-Life“-Werks übernimmt.",
    "it": "Laid-Back Camp, stagione 3. Il cambio di studio, l’eredità ricevuta e il cambiamento di stile hanno attirato l’attenzione. Anime Studies analizza la difficoltà e la possibilità che un altro studio riesca a cogliere l’atmosfera di un’opera slice-of-life."
   },
-  "popularity": 40.08,
-  "rating": 8.196,
+  "popularity": 36.1,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -451849,8 +451864,8 @@ window.ANIME_WORKS = [
    "de": "„That Time I Got Reincarnated as a Slime“, Staffel 3. Im Mittelpunkt stand das Gründungsfest, um das sich eine Geschichte voller Diplomatie und Feierlichkeiten entfaltete. Die Anime-Forschung interpretiert diese Konzeption – bei der nicht der Kampf, sondern das Fest und die Verhandlungen den Höhepunkt der Handlung bilden – als Reifungsprozess des Genres des „Nation-Building“.",
    "it": "\"That Time I Got Reincarnated as a Slime\", stagione 3. Con al centro la festa della fondazione, si è snodata una storia all’insegna della diplomazia e dei festeggiamenti. Gli studi sull’anime interpretano questa scelta narrativa — che pone la festa e la negoziazione, anziché la battaglia, al culmine della trama — come la maturazione del genere dedicato alla costruzione di una nazione."
   },
-  "popularity": 34.773,
-  "rating": 8.434,
+  "popularity": 32.168,
+  "rating": 8.431,
   "providers": {
    "AD": {
     "flatrate": [
@@ -452502,7 +452517,7 @@ window.ANIME_WORKS = [
    "de": "„Demon Lord, Retry! R.“ – Nach fünf Jahren kehrt die Serie mit einer komplett überarbeiteten Produktion zurück. In der Anime-Forschung wird diese Art von Fortsetzung, die fast schon einem Remake gleicht, als Fallbeispiel herangezogen, um die Beziehung zwischen der anhaltenden Beliebtheit einer Vorlage und dem Anime-Stil neu zu beleuchten.",
    "it": "Demon Lord, Retry! R. Torna in scena dopo cinque anni con una produzione completamente rinnovata. Gli studi sull’anime considerano questa forma di sequel, simile a un remake, come un caso che rimette in discussione il rapporto tra la popolarità duratura dell’opera originale e lo stile dell’anime."
   },
-  "popularity": 5.584,
+  "popularity": 5.389,
   "rating": 7.504,
   "providers": {
    "AE": {
@@ -452896,7 +452911,7 @@ window.ANIME_WORKS = [
    "de": "Saint Seiya: Knights of the Zodiac – Battle for Sanctuary, Teil II. Die Handlung näherte sich dem Abschluss des Sanctuary-Arcs. In der Anime-Forschung wird dies als eine Art „Ausdauer“ für Remakes angesehen, die auf eine langfristige globale Expansion abzielen.",
    "it": "Saint Seiya: I Cavalieri dello Zodiaco — La battaglia per il Santuario, Parte II. La trama si è sviluppata verso la conclusione dell’arco narrativo del Santuario. Gli studi sull’anime lo considerano una sorta di “prova di resistenza” per i remake che mirano a un’espansione globale a lungo termine."
   },
-  "popularity": 16.831,
+  "popularity": 12.975,
   "rating": 7.4,
   "providers": {
    "AD": {
@@ -453750,8 +453765,8 @@ window.ANIME_WORKS = [
    "de": "Die letzte Staffel von „Beastars“. Als abschließendes Kapitel werden Legoshis Entscheidungen und die Zukunft der Gesellschaft dargestellt. In der Anime-Forschung wird die Serie als Vollendung einer Fabel betrachtet, die moderne gesellschaftliche Spaltungen in einer Welt anthropomorpher Tiere thematisiert.",
    "it": "L'ultima stagione di Beastars. In questo capitolo conclusivo vengono messe in luce le scelte di Legoshi e il futuro della società. Gli studiosi di anime la considerano il coronamento di una favola che descrive le divisioni sociali moderne in un mondo popolato da animali antropomorfi."
   },
-  "popularity": 23.474,
-  "rating": 8.4,
+  "popularity": 22.581,
+  "rating": 8.39,
   "providers": {
    "AD": {
     "flatrate": [
@@ -454490,8 +454505,8 @@ window.ANIME_WORKS = [
    "de": "„Great Pretender: Razbliuto“. Dorothys Geschichte wurde als Nachgeschichte zum Los-Angeles-Handlungsbogen erzählt. In der Anime-Forschung wird sie als Beispiel dafür herangezogen, wie eine Nachgeschichte, die nach dem Ende des Hauptwerks angesiedelt ist, den Nachhall der Serie prägt.",
    "it": "Il grande simulatore: Razbliuto. La storia di Dorothy è stata raccontata come un seguito dell’arco narrativo di Los Angeles. Gli studi sull’anime la considerano un caso esemplare di come un seguito, collocato oltre la conclusione dell’opera principale, contribuisca a plasmare il retrogusto della serie."
   },
-  "popularity": 22.058,
-  "rating": 7.482,
+  "popularity": 19.488,
+  "rating": 7.485,
   "providers": {
    "AD": {
     "flatrate": [
@@ -455221,7 +455236,7 @@ window.ANIME_WORKS = [
    "de": "„Monsters at Work“, Staffel 2. Der Versuch, „Monsters, Inc.“ nach dem Film als Arbeitsplatzkomödie darzustellen, wurde fortgesetzt. Die Anime-Forschung stuft dies als ein westliches Muster ein, bei dem eine Kinofilmwelt in eine Fernseh-Arbeitsplatz-Sitcom übertragen wird.",
    "it": "Monsters at Work, stagione 2. È proseguito il tentativo di rappresentare “Monsters & Co.” dopo il film come una commedia ambientata sul posto di lavoro. Gli studi sull’animazione lo definiscono un modello occidentale di trasposizione di un mondo cinematografico in una sitcom televisiva ambientata sul posto di lavoro."
   },
-  "popularity": 15.092,
+  "popularity": 13.484,
   "rating": 7.151,
   "providers": {
    "AD": {
@@ -455644,8 +455659,8 @@ window.ANIME_WORKS = [
    "de": "„Star Wars: The Bad Batch“, Staffel 3. Als abschließendes Kapitel fand die Geschichte von Omega und den Klonen ihren Abschluss. In der Anime-Forschung wird die Serie als Zusammenfassung der Klon-Erzählung angesehen, die an „The Clone Wars“ anknüpft.",
    "it": "Star Wars: The Bad Batch, stagione 3. In questo capitolo conclusivo, la storia di Omega e dei cloni è giunta al termine. Gli studi sull’anime la considerano la sintesi della narrazione sui cloni che prosegue da The Clone Wars."
   },
-  "popularity": 21.979,
-  "rating": 8.129,
+  "popularity": 18.738,
+  "rating": 8.128,
   "providers": {
    "AD": {
     "flatrate": [
@@ -456071,7 +456086,7 @@ window.ANIME_WORKS = [
    "de": "„Verbannt aus der Heldengruppe“, Staffel 2. Der Alltag des Apothekers an der Grenze verflechtet sich mit der Geschichte seiner Schwester als Heldin. Anime-Forscher sehen darin den Versuch, eine weltweite Krise in einen „Slow-Life“-Kontext einzubinden.",
    "it": "“Bandito dal gruppo dell’eroe”, stagione 2. La vita quotidiana dello speziale di frontiera si intreccia con la storia di sua sorella nei panni dell’eroe. Gli studiosi di anime vi leggono la scelta di intrecciare una crisi mondiale all’interno di una vita tranquilla."
   },
-  "popularity": 12.954,
+  "popularity": 12.345,
   "rating": 7.1,
   "providers": {
    "AD": {
@@ -456818,7 +456833,7 @@ window.ANIME_WORKS = [
    "de": "„Spirit Chronicles“, Staffel 2. Nach drei Jahren setzten sich Rios Reise und seine Begegnungen fort. In der Anime-Forschung wird dies als eine Art „Ausdauer“ für Serien mit langjährigem Ausgangsmaterial angesehen.",
    "it": "Spirit Chronicles, stagione 2. Dopo tre anni, il viaggio e le avventure di Rio sono proseguiti. Gli studi sull’anime la definiscono una forma di “resilienza” per le serie basate su opere originali di lunga durata."
   },
-  "popularity": 21.313,
+  "popularity": 19.532,
   "rating": 8.203,
   "providers": {
    "AD": {
@@ -457443,8 +457458,8 @@ window.ANIME_WORKS = [
    "de": "„The Legend of Vox Machina“, Staffel 3. Die Beziehungen und Opfer der Gefährten haben an Tiefe gewonnen. Die Anime-Forschung sieht darin den Prozess, durch den eine aus improvisiertem Spiel entstandene Geschichte durch das Verfassen eines Drehbuchs eine emotionale Struktur erhält.",
    "it": "La terza stagione di *The Legend of Vox Machina*. I rapporti e i sacrifici tra i compagni si sono intensificati. Gli studi sull’anime individuano in questo il processo attraverso il quale una storia nata dal gioco improvvisato acquisisce una struttura emotiva grazie alla sceneggiatura."
   },
-  "popularity": 29.753,
-  "rating": 8.197,
+  "popularity": 28.874,
+  "rating": 8.2,
   "providers": {
    "AD": {
     "flatrate": [
@@ -458189,7 +458204,7 @@ window.ANIME_WORKS = [
    "de": "Marvels „Moon Girl and Devil Dinosaur“, Staffel 2. Lunellas Doppelleben und der musikalische Stil der Serie wurden weiter verfeinert. Die Anime-Forschung schätzt diese Mischung aus Comic-Farbigkeit und Popkultur als Stil der zeitgenössischen westlichen TV-Animation.",
    "it": "La seconda stagione di “Moon Girl and Devil Dinosaur” della Marvel. La doppia vita di Lunella e lo stile musicale della serie sono stati ulteriormente perfezionati. Gli studi sull’anime apprezzano questo mix di colori tipici dei fumetti e cultura pop come uno stile caratteristico dell’animazione televisiva occidentale contemporanea."
   },
-  "popularity": 22.712,
+  "popularity": 17.745,
   "rating": 7.402,
   "providers": {
    "AD": {
@@ -458613,8 +458628,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Egghead-Saga. Dr. Vegapunk und die Suche nach der Wahrheit über die Welt – mit erneut überarbeiteten Zeichnungen und einer neuen Regie. „Anime Studies“ beleuchtet die Beständigkeit einer Serie, die auch nach einem Vierteljahrhundert noch immer ihren Stil erneuert.",
    "it": "One Piece: la saga di Egghead. Il dottor Vegapunk e un approccio alla verità del mondo, con uno stile grafico e una regia ancora una volta rinnovati. La rivista “Anime Studies” analizza la longevità di una serie che, dopo un quarto di secolo, continua a rinnovare il proprio stile."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -459436,7 +459451,7 @@ window.ANIME_WORKS = [
    "de": "Batman: Caped Crusader, Staffel 1. Batman wurde im Noir-Stil der 1940er Jahre neu gestaltet. In der Anime-Forschung wird die interpretative Methode diskutiert, einen Nationalhelden an den Stil seiner Epoche anzupassen.",
    "it": "Batman: Caped Crusader, stagione 1. Batman è stato ridisegnato nello stile noir degli anni ’40. Gli studi sull’anime analizzano il metodo interpretativo utilizzato per riportare un eroe nazionale allo stile della sua epoca."
   },
-  "popularity": 18.054,
+  "popularity": 19.515,
   "rating": 7.31,
   "providers": {
    "AD": {
@@ -460187,8 +460202,8 @@ window.ANIME_WORKS = [
    "de": "X-Men ’97, Staffel 1. Die Neuauflage der Erfolgsserie aus den 1990er Jahren, die in ihrem ursprünglichen historischen Setting spielt, stieß weltweit auf große Resonanz. In der Anime-Forschung gilt sie als Beispiel dafür, dass die Wiederbelebung des Stils der Vergangenheit an sich bereits Anerkennung über die Nostalgie hinaus erlangte.",
    "it": "X-Men '97, stagione 1. La serie di successo degli anni '90, riproposta nell'ambientazione dell'epoca, ha riscosso un grande successo in tutto il mondo. Gli studi sugli anime la considerano un caso in cui il recupero dello stile del passato ha ottenuto un successo che va oltre la semplice nostalgia."
   },
-  "popularity": 27.333,
-  "rating": 8.7,
+  "popularity": 25.797,
+  "rating": 8.696,
   "providers": {
    "AD": {
     "flatrate": [
@@ -460611,8 +460626,8 @@ window.ANIME_WORKS = [
    "de": "Sword Art Online Alternative: Gun Gale Online II. Eine Fortsetzung nach sechs Jahren, in der LLENN erneut in den Kampf zieht. Die Anime-Forschung sieht darin eine Erweiterung der Serienstrukturen, in denen ein Spin-off parallel zur Hauptreihe fortbesteht.",
    "it": "Sword Art Online Alternative: Gun Gale Online II. Un sequel a distanza di sei anni, che riporta in scena le battaglie di LLENN. Gli studi sull’anime vi leggono un ampliamento delle strutture seriali, in cui uno spin-off coesiste con la linea principale."
   },
-  "popularity": 19.443,
-  "rating": 7.697,
+  "popularity": 14.774,
+  "rating": 7.7,
   "providers": {
    "AE": {
     "flatrate": [
@@ -461066,8 +461081,8 @@ window.ANIME_WORKS = [
    "de": "„Monogatari“-Reihe: „Off & Monster“-Staffel. Ein neues Kapitel, das die Geschichten nach dem Ende der Serie im Streaming-Format weiterführt. In der Anime-Forschung wird dies als die Form angesehen, mit der eine abgeschlossene Serie im Streaming-Zeitalter ihr „Danach“ weiter spinnt.",
    "it": "Serie Monogatari: Off & Monster Season. Un nuovo capitolo che racconta le vicende successive alla conclusione della serie in formato streaming. Gli studi sull’anime la definiscono come la forma attraverso cui una serie conclusa continua a raccontare il suo “dopo” nell’era dello streaming."
   },
-  "popularity": 67.394,
-  "rating": 8.072,
+  "popularity": 61.294,
+  "rating": 8.1,
   "providers": {
    "AE": {
     "flatrate": [
@@ -461368,7 +461383,7 @@ window.ANIME_WORKS = [
    "de": "Demon Slayer: Der Hashira-Trainingsbogen. Als Vorbereitung auf die entscheidende Schlacht wurden das Training und die Beziehungen zu den Hashira dargestellt. In der Anime-Forschung wird untersucht, wie ein ruhiger Handlungsbogen, der einem großen vorangeht, als emotionale Vorbereitung auf den Abschluss fungiert.",
    "it": "Demon Slayer: l’arco narrativo dell’addestramento degli Hashira. Come preludio alla battaglia finale, sono stati descritti l’addestramento e i legami con gli Hashira. Gli studi sull’anime sottolineano come un arco narrativo tranquillo, posto prima di uno più imponente, funga da preparazione emotiva per il finale."
   },
-  "popularity": 20.092,
+  "popularity": 18.228,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -462378,8 +462393,8 @@ window.ANIME_WORKS = [
    "de": "Die 10. Staffel von „Futurama“ setzt das Revival fort und vertieft dabei die Beziehungen zwischen den Figuren, gepaart mit aktueller Satire. In der Anime-Forschung wird darauf hingewiesen, dass die Unendlichkeit der Serie selbst – die seit Jahrzehnten mit Unterbrechungen fortbesteht – zu einem ihrer Themen geworden ist.",
    "it": "La decima stagione di Futurama prosegue il rilancio della serie, approfondendo le relazioni tra i personaggi e proponendo una satira di attualità. Gli studi sull’anime sottolineano come la stessa natura senza fine della serie — che è sopravvissuta a intermittenza per decenni — sia diventata essa stessa uno dei suoi temi."
   },
-  "popularity": 79.796,
-  "rating": 8.36,
+  "popularity": 73.055,
+  "rating": 8.358,
   "providers": {
    "AD": {
     "flatrate": [
@@ -462845,7 +462860,7 @@ window.ANIME_WORKS = [
    "de": "„My Hero Academia“: Die letzte Staffel. Der Abschluss einer Geschichte, die sich über rund zehn Jahre erstreckt und den Kampf der Generation von Deku zu Ende bringt. Die Anime-Forschung betrachtet das Ende dieses repräsentativen Shonen-Animes der 2010er Jahre als Meilenstein einer Ära.",
    "it": "My Hero Academia: Stagione finale. La conclusione di una storia che si estende su un arco temporale di circa dieci anni, che porta a termine la battaglia della generazione di Deku. Anime Studies osserva il finale di uno shonen anime rappresentativo degli anni 2010 come punto di riferimento di un’epoca."
   },
-  "popularity": 23.775,
+  "popularity": 20.002,
   "rating": 8.6,
   "providers": {
    "AD": {
@@ -463894,7 +463909,7 @@ window.ANIME_WORKS = [
    "de": "„Grand Blue“, Staffel 2. Eine Neuauflage nach sieben Jahren, die den Comic-Stil des Mangas unverändert wiedergibt. „Anime Studies“ erörtert, wie bei der Neuauflage eines Gag-Werks gerade die stilistische Kontinuität selbst zum Vertrauensbeweis wird.",
    "it": "Grand Blue, stagione 2. Un ritorno dopo sette anni che ripropone immutato lo stile comico del manga. Gli studi sull’anime analizzano come, nel caso del ritorno di un’opera umoristica, la coerenza stilistica stessa diventi una prova di affidabilità."
   },
-  "popularity": 20.724,
+  "popularity": 19.361,
   "rating": 7.8,
   "providers": {
    "AE": {
@@ -464258,7 +464273,7 @@ window.ANIME_WORKS = [
    "de": "„Rascal Does Not Dream of Santa Claus“. Mit dem Universitätsbogen wechselte die Geschichte um das „Adoleszenz-Syndrom“ in einen neuen Schauplatz. Anime-Forscher sehen darin die Flexibilität einer Serienstruktur, die zum Fernsehen zurückkehrt, während dazwischen Kinofilme eingeflochten werden.",
    "it": "“Rascal non sogna Babbo Natale”. Con l’arco narrativo ambientato all’università, la storia di “Adolescence Syndrome” si è spostata in un nuovo contesto. Gli studiosi di anime vi leggono la flessibilità di una struttura seriale che torna in televisione, intrecciandosi al contempo con i film per il grande schermo."
   },
-  "popularity": 23.668,
+  "popularity": 22.296,
   "rating": 8.514,
   "providers": {
    "AE": {
@@ -464784,7 +464799,7 @@ window.ANIME_WORKS = [
    "de": "„The Rising of the Shield Hero“, Staffel 4. Die Geschichte der vier himmlischen Bestien entwickelt sich weiter. In der Anime-Forschung wird die Langlebigkeit langer Web-Roman-Serien und deren Verwandlung in politische Dramen ihrer jeweiligen Welten diskutiert.",
    "it": "The Rising of the Shield Hero, stagione 4. La storia delle Quattro Bestie Celesti prosegue. Gli studi sull’anime analizzano la longevità delle lunghe serie di romanzi online e la loro trasformazione in drammi politici all’interno dei rispettivi mondi."
   },
-  "popularity": 19.023,
+  "popularity": 19.207,
   "rating": 8.44,
   "providers": {
    "AD": {
@@ -465635,8 +465650,8 @@ window.ANIME_WORKS = [
    "de": "Dr. Stone: Science Future. Im letzten Kapitel konzentriert sich die Handlung auf das Geheimnis der Versteinerung und eine Reise zum Mond. In der Anime-Forschung wird dies als Vollendung einer Struktur betrachtet, in der die Aneignung wissenschaftlicher Erkenntnisse selbst die Treppe der Geschichte bildet.",
    "it": "Dr. Stone: Science Future. Nel capitolo finale, la storia converge sul mistero della pietrificazione e su un viaggio sulla Luna. Gli studiosi di anime lo considerano il coronamento di una struttura in cui l’accumulo della scienza stessa costituisce la scala che porta alla trama."
   },
-  "popularity": 9.619,
-  "rating": 8.532,
+  "popularity": 8.168,
+  "rating": 8.533,
   "providers": {
    "AD": {
     "flatrate": [
@@ -466572,7 +466587,7 @@ window.ANIME_WORKS = [
    "de": "„Solar Opposites“, Staffel 6. Die Geschichte einer auf der Erde gestrandeten Außerirdischenfamilie wurde als Langzeitserie fortgesetzt. In der Anime-Forschung wird darin untersucht, wie eine fortlaufende Nebenhandlung – wie beispielsweise die „Leute in der Wand“ – in Sitcoms für Erwachsene als Mittel zur Verlängerung der Laufzeit dient.",
    "it": "Solar Opposites, stagione 6. La storia di una famiglia aliena bloccata sulla Terra è proseguita come serie di lunga durata. Gli studi sull’anime individuano in essa come una trama secondaria ricorrente, come quella delle persone nel muro, funga da strumento di longevità nelle sitcom per adulti."
   },
-  "popularity": 35.111,
+  "popularity": 30.087,
   "rating": 7.77,
   "providers": {
    "AD": {
@@ -467246,7 +467261,6 @@ window.ANIME_WORKS = [
    "US": {
     "flatrate": [
      "Netflix",
-     "Disney Plus",
      "Hulu",
      "Netflix Standard with Ads"
     ],
@@ -467348,7 +467362,7 @@ window.ANIME_WORKS = [
    "de": "„Invincible“, Staffel 3. Im Vorfeld des Krieges gegen das Viltrum-Imperium wurden Marks Macht und Verantwortung immer wieder in Frage gestellt. In der Anime-Forschung wird die Darstellung der ethischen Wandlung des Protagonisten über eine lange Serie hinweg diskutiert.",
    "it": "Invincible, stagione 3. Sulla soglia della guerra con l’Impero di Viltrum, il potere e la responsabilità di Mark venivano continuamente messi in discussione. Gli studi sull’anime analizzano il modo in cui la serie segue l’evoluzione etica del protagonista nel corso di una lunga serie."
   },
-  "popularity": 46.86,
+  "popularity": 46.499,
   "rating": 8.621,
   "providers": {
    "AD": {
@@ -468093,8 +468107,8 @@ window.ANIME_WORKS = [
    "de": "„To Your Eternity“, Staffel 3. Im Handlungsbogen, der in der Gegenwart spielt, beginnt eine neue Geschichte, in der Fushi im modernen Japan auftaucht. Die Anime-Forschung untersucht die Bedeutung einer Fantasy-Erzählung, die einen Bezug zur Gegenwart herstellt.",
    "it": "To Your Eternity, stagione 3. Nell’arco narrativo ambientato ai giorni nostri, ha inizio una nuova storia con l’apparizione di Fushi nel Giappone contemporaneo. Gli studi sull’anime analizzano il significato di una narrazione fantasy che si collega al presente."
   },
-  "popularity": 38.496,
-  "rating": 8.136,
+  "popularity": 37.923,
+  "rating": 8.141,
   "providers": {
    "AE": {
     "flatrate": [
@@ -468713,7 +468727,7 @@ window.ANIME_WORKS = [
    "de": "„Ich töte schon seit 300 Jahren Schleime“ – Staffel 2. Nach vier Jahren kehrte der Alltag im Highland-Haus zurück. Die Anime-Forschung befasst sich mit der Form, in der sich ein „Healing“-Stil durch die Wertschätzung der Unveränderlichkeit selbst behauptet.",
    "it": "\"Uccido gli slime da 300 anni\" - Stagione 2. Dopo quattro anni, la vita quotidiana nella dimora delle Highlands è tornata alla normalità. Gli studi sull'anime analizzano la forma in cui uno stile \"rasserenante\" perdura valorizzando proprio l'immutabilità stessa."
   },
-  "popularity": 13.3,
+  "popularity": 10.92,
   "rating": 7.8,
   "providers": {
    "AD": {
@@ -469407,8 +469421,8 @@ window.ANIME_WORKS = [
    "de": "„Record of Ragnarok III“. Während der Kampf um das Überleben der Menschheit weiterging, erweiterte sich die Liste der Kämpfer weiter. In der Anime-Forschung wird die Grundprämisse – die Zusammenführung verschiedener Weltmythologien in einer Arena – als eine Art „datenbankähnlicher Genuss des Mythos“ diskutiert.",
    "it": "Record of Ragnarok III. Mentre la battaglia per la sopravvivenza dell'umanità proseguiva, il roster dei combattenti si ampliava ulteriormente. Gli studi sull'anime descrivono la premessa stessa — riunire le mitologie del mondo in un'unica arena — come un piacere mitologico simile a quello offerto da un database."
   },
-  "popularity": 15.746,
-  "rating": 8.4,
+  "popularity": 15.887,
+  "rating": 8.401,
   "providers": {
    "AD": {
     "flatrate": [
@@ -470142,7 +470156,7 @@ window.ANIME_WORKS = [
    "de": "„Call of the Night“, Staffel 2. Die Nachtwelt gewann an Tiefe, und die Vergangenheit der Vampire wurde nach und nach enthüllt. Die Anime-Forschung sieht darin die Vertiefung eines Stils, der die Nacht selbst in Szene setzt.",
    "it": "Call of the Night, stagione 2. Il mondo notturno si è arricchito e si è iniziato a svelare il passato dei vampiri. Gli studi sull’anime vi leggono l’approfondimento di uno stile che mette in scena la notte stessa."
   },
-  "popularity": 27.923,
+  "popularity": 25.412,
   "rating": 7.6,
   "providers": {
    "AD": {
@@ -470676,8 +470690,8 @@ window.ANIME_WORKS = [
    "de": "„Reborn as a Vending Machine“, Staffel 2. Hakkons Abenteuer gingen weiter und vertieften die Kunst, eine Geschichte zu erzählen, deren Protagonist nicht sprechen kann. Die Anime-Forschung sieht darin die Erfindung neuer Ausdrucksmöglichkeiten für einen stark eingeschränkten Protagonisten.",
    "it": "\"Rinato come distributore automatico\" - Stagione 2. Le avventure di Hakkon sono proseguite, approfondendo l'arte di raccontare una storia il cui protagonista non può parlare. Gli studi sull'anime vedono in questo la creazione di forme espressive per un protagonista fortemente limitato."
   },
-  "popularity": 11.729,
-  "rating": 6.84,
+  "popularity": 10.153,
+  "rating": 6.8,
   "providers": {
    "AE": {
     "flatrate": [
@@ -471322,8 +471336,8 @@ window.ANIME_WORKS = [
    "de": "„Clevatess“, Staffel 1. Eine düstere Fantasy-Geschichte voller Wendungen, in der ein Herr der Bestien ein menschliches Kleinkind großzieht. Die Anime-Forschung schätzt die Art und Weise, wie durch die Paarung des stärksten Wesens mit dem hilflosesten Spannungen und Zuneigung entstehen.",
    "it": "Clevatess, stagione 1. Un fantasy cupo incentrato sul ribaltamento dei ruoli, in cui un signore delle bestie alleva un neonato umano. Gli studi sull’anime apprezzano il modo in cui la serie crea tensione e affetto dall’accostamento tra l’essere più forte e quello più indifeso."
   },
-  "popularity": 10.327,
-  "rating": 8.0,
+  "popularity": 10.78,
+  "rating": 8.02,
   "providers": {
    "AE": {
     "flatrate": [
@@ -471683,8 +471697,8 @@ window.ANIME_WORKS = [
    "de": "„One-Punch Man“, Staffel 3. Während der „Monster Association“-Handlungsbogen in vollem Gange ist, kommt es zu einer erbitterten Konfrontation mit der „Hero Association“. Die Anime-Forschung interpretiert gerade die Debatte über den Zeichenstil und die Gestaltung dieses langjährigen Erfolgs als Zeugnis der zeitgenössischen Fan-Kultur.",
    "it": "One-Punch Man, stagione 3. Con l’arco narrativo dell’Associazione dei Mostri in pieno svolgimento, si scatena uno scontro senza esclusione di colpi con l’Associazione degli Eroi. Gli studi sull’anime interpretano proprio il dibattito sul disegno e lo stile di questa serie di lungo corso come una testimonianza della cultura contemporanea dei fan."
   },
-  "popularity": 32.972,
-  "rating": 8.354,
+  "popularity": 31.345,
+  "rating": 8.352,
   "providers": {
    "AD": {
     "flatrate": [
@@ -472493,8 +472507,8 @@ window.ANIME_WORKS = [
    "de": "„Spy x Family“, Staffel 3. Die Geschichten, die sich den Geheimnissen der Familie nähern – wie beispielsweise Loids Vergangenheit –, gewinnen an Tiefe. In der Anime-Forschung wird erörtert, wie eine langjährige Serie den Prozess darstellt, in dem sich eine Scheinfamilie der echten Familie annähert.",
    "it": "Spy x Family, stagione 3. Le vicende che ruotano attorno ai segreti della famiglia, come il passato di Loid, si fanno sempre più intense. Gli studi sull’anime analizzano come una serie di lunga durata descriva il processo attraverso il quale una famiglia fittizia si avvicina a quella reale."
   },
-  "popularity": 74.275,
-  "rating": 8.5,
+  "popularity": 69.345,
+  "rating": 8.489,
   "providers": {
    "AD": {
     "flatrate": [
@@ -473461,8 +473475,8 @@ window.ANIME_WORKS = [
    "de": "JoJo’s Bizarre Adventure: Steel Ball Run. Mit der Adaption von Teil 7, einem Rennen quer durch Amerika, wird die Welt der Serie neu belebt. Anime-Experten betrachten dies als Ergebnis des mutigen Vorhabens einer langjährigen Serie, ihre eigene Welt neu zu gestalten.",
    "it": "JoJo's Bizarre Adventure: Steel Ball Run. Con l'adattamento della settima parte, una corsa attraverso l'America, l'universo della serie viene rinnovato. Gli studiosi di anime la considerano il risultato dell'audacia dimostrata da una lunga serie nel rilanciare il proprio stesso universo."
   },
-  "popularity": 98.706,
-  "rating": 8.5,
+  "popularity": 88.353,
+  "rating": 8.54,
   "providers": {
    "AD": {
     "flatrate": [
@@ -474426,7 +474440,7 @@ window.ANIME_WORKS = [
    "de": "„Classroom of the Elite“, Staffel 4, zweites Jahr, erstes Semester. Das Schuljahr schreitet voran und die Geschichte erreicht eine neue Wettbewerbsphase. In der Anime-Forschung wird dies als eine Art Ausdauerwettbewerb betrachtet, bei dem eine Schulserie ihre Themen im Laufe der Jahre immer wieder neu aufgreift.",
    "it": "Classroom of the Elite, stagione 4, secondo anno, primo semestre. L’anno scolastico procede e la storia entra in una nuova fase di competizione. Gli studi sull’anime la definiscono una forma di resistenza, in cui una serie scolastica rinnova i propri temi con il passare degli anni."
   },
-  "popularity": 41.246,
+  "popularity": 37.54,
   "rating": 8.41,
   "providers": {
    "AD": {
@@ -475242,7 +475256,7 @@ window.ANIME_WORKS = [
    "de": "„Grand Blue“, Staffel 3. Die wiederbelebte Serie wurde fortgesetzt und bot weitere Komödien rund um das Studentenleben. In der Anime-Forschung wird dies als der Prozess bezeichnet, in dem sich eine unterbrochene Serie nach ihrer Wiederbelebung wieder einpendelt.",
    "it": "Grand Blue, stagione 3. La serie, ripresa dopo una pausa, è proseguita con la produzione, proponendo altre commedie ambientate nella vita universitaria. Gli studi sull’anime definiscono questo fenomeno come il processo attraverso il quale una serie interrotta riprende il proprio corso dopo essere stata ripresa."
   },
-  "popularity": 20.724,
+  "popularity": 19.361,
   "rating": 7.8,
   "providers": {
    "AE": {
@@ -475607,8 +475621,8 @@ window.ANIME_WORKS = [
    "de": "„That Time I Got Reincarnated as a Slime“, Staffel 4. Im Laufe dieser langjährigen Serie erweitert sich die Machtlandschaft ihrer Welt immer weiter. In der Anime-Forschung wird erörtert, in welcher Form eine Web-Roman-Reihe als politisches Drama ihrer Welt fortbesteht.",
    "it": "\"That Time I Got Reincarnated as a Slime\" - Stagione 4. Trattandosi di una serie di lunga durata, la mappa dei poteri del suo mondo si amplia ulteriormente. Gli studi sull'anime analizzano il modo in cui una serie di web novel si configura come un dramma politico all'interno del proprio mondo."
   },
-  "popularity": 34.773,
-  "rating": 8.434,
+  "popularity": 32.168,
+  "rating": 8.431,
   "providers": {
    "AD": {
     "flatrate": [
@@ -476259,8 +476273,8 @@ window.ANIME_WORKS = [
    "de": "Cyberpunk: Edgerunners 2. Eine neue Geschichte, die nach dem Erfolg des ersten Teils entstanden ist. Die Anime-Forschung befasst sich mit der Anthologie-Form einer Serie, bei der die Fortsetzung eines bereits abgeschlossenen Werks als eigenständige Geschichte im selben Universum konzipiert ist.",
    "it": "Cyberpunk: Edgerunners 2. Una nuova storia nata sulla scia del successo del primo capitolo. Gli studi sull’anime analizzano la forma antologica di una serie in cui il sequel di un’opera già conclusa viene concepito come una nuova storia ambientata nello stesso universo."
   },
-  "popularity": 39.954,
-  "rating": 8.501,
+  "popularity": 43.461,
+  "rating": 8.495,
   "providers": {
    "AD": {
     "flatrate": [
@@ -476989,7 +477003,7 @@ window.ANIME_WORKS = [
    "de": "„The Proud Family: Louder and Prouder“, Staffel 4. Eine Familienzeichentrickserie aus den 2000er Jahren, die für die heutige Zeit neu aufgelegt wurde, wurde fortgesetzt. „Anime Studies“ befasst sich mit der Wiederbelebung älterer Werke im Streaming-Zeitalter und der Anpassung von Familienbildern über Generationen hinweg.",
    "it": "The Proud Family: Louder and Prouder, stagione 4. Una serie animata per famiglie degli anni 2000, riproposta in chiave moderna, ha proseguito la sua messa in onda. La rivista “Anime Studies” analizza il rilancio di opere del passato nell’era dello streaming e l’evoluzione dell’immagine della famiglia nel corso delle generazioni."
   },
-  "popularity": 12.98,
+  "popularity": 10.464,
   "rating": 5.1,
   "providers": {
    "AD": {
@@ -477409,8 +477423,8 @@ window.ANIME_WORKS = [
    "de": "„Trapped in a Dating Sim“, Staffel 2. Nach vier Jahren gehen Leons Kämpfe und die Geschichte an der Akademie weiter. „Anime Studies“ befasst sich mit der Beständigkeit und der weltweiten Verbreitung einer Web-Roman-Reihe.",
    "it": "\"Trapped in a Dating Sim\" - Stagione 2. Dopo quattro anni, le avventure di Leon e la storia dell'accademia continuano. \"Anime Studies\" analizza la longevità e l'espansione a livello mondiale di una serie di romanzi online."
   },
-  "popularity": 11.408,
-  "rating": 7.396,
+  "popularity": 11.513,
+  "rating": 7.384,
   "providers": {
    "AE": {
     "flatrate": [
@@ -478022,8 +478036,8 @@ window.ANIME_WORKS = [
    "de": "„Farming Life in Another World“, Staffel 2. Das Dorf des Großen Baums wuchs, und der Alltag der neuen Bewohner nahm Gestalt an. In der Anime-Forschung wird ein Konzept diskutiert, bei dem das Wachstum des Dorfes selbst zum Fortgang der Geschichte wird – als eine Form des „Slow Life“ und der Ausdauer.",
    "it": "\"Farming Life in Another World\" - Stagione 2. Il Villaggio del Grande Albero si è ampliato e la vita quotidiana dei nuovi abitanti ha preso forma. \"Anime Studies\" analizza una struttura narrativa in cui la crescita stessa del villaggio diventa lo sviluppo della storia, come una forma di resistenza all'insegna dello \"slow life\"."
   },
-  "popularity": 15.141,
-  "rating": 7.7,
+  "popularity": 15.402,
+  "rating": 7.71,
   "providers": {
    "AT": {
     "flatrate": [
@@ -478232,8 +478246,8 @@ window.ANIME_WORKS = [
    "de": "„Der Eisklingen-Zauberer wird die Welt beherrschen II“. Eine Fortsetzung, in der Rays Vergangenheit und der Schatten des Krieges für zusätzliche Tiefe sorgen. In der Anime-Forschung wird die Struktur des Werks diskutiert, die die Erinnerung an den Krieg in eine Schulgeschichte einbindet.",
    "it": "“L’incantatore della lama di ghiaccio dominerà il mondo II”. Un sequel in cui il passato di Ray e l’ombra della guerra conferiscono maggiore profondità alla storia. Gli studi sull’anime analizzano la struttura narrativa che integra il ricordo della guerra in una storia ambientata in ambito scolastico."
   },
-  "popularity": 11.922,
-  "rating": 7.0,
+  "popularity": 11.402,
+  "rating": 6.979,
   "providers": {
    "AD": {
     "flatrate": [
@@ -478871,8 +478885,8 @@ window.ANIME_WORKS = [
    "de": "„Reborn as a Vending Machine“, Staffel 3. Die Serie setzte sich in den Tiefen des Verlieses fort. In der Anime-Forschung wird im Zusammenhang mit einer veränderten Rezeption des Genres erörtert, wie aus einem Werk, das ursprünglich als „One-Gag-Prämisse“ angesehen wurde, eine langlebige Serie wurde.",
    "it": "\"Reborn as a Vending Machine\" - Stagione 3. La serie è proseguita nelle profondità del dungeon. \"Anime Studies\" analizza, in relazione all'evoluzione della percezione del genere, come un'opera inizialmente considerata una semplice trovata umoristica sia diventata una serie di lunga durata."
   },
-  "popularity": 11.729,
-  "rating": 6.84,
+  "popularity": 10.153,
+  "rating": 6.8,
   "providers": {
    "AE": {
     "flatrate": [
@@ -479517,8 +479531,8 @@ window.ANIME_WORKS = [
    "de": "One Piece: Die Elbaph-Saga. Das neueste Kapitel spielt im Land der Riesen, wo die Protagonisten nach Jahren der Vorankündigungen endlich Elbaph erreichen. „Anime Studies“ untersucht, wie ein Ziel, das schon seit Beginn der Geschichte versprochen wurde, das Versprechen dieser langen Erzählung einlöst.",
    "it": "One Piece: la saga di Elbaph. L'ultimo capitolo, ambientato nella terra dei giganti, vede finalmente il gruppo arrivare a Elbaph dopo anni di anticipazioni. Anime Studies analizza come una destinazione promessa fin dagli esordi della storia mantenga la promessa di questa lunga narrazione."
   },
-  "popularity": 85.954,
-  "rating": 8.754,
+  "popularity": 75.255,
+  "rating": 8.753,
   "providers": {
    "AD": {
     "flatrate": [
@@ -480339,7 +480353,7 @@ window.ANIME_WORKS = [
    "de": "„Medalist“, Staffel 2. Nach dem großen Erfolg der ersten Staffel geht die Eiskunstlauf-Geschichte von Inori und Tsukasa weiter. „Anime Studies“ beleuchtet die Vertiefung des Themas „Talent und Umstände“ in Sport-Animes.",
    "it": "Medalist, stagione 2. Sulla scia del successo della prima stagione, la storia di Inori e Tsukasa nel mondo del pattinaggio continua. Anime Studies analizza l’approfondimento del tema del talento e delle circostanze negli anime sportivi."
   },
-  "popularity": 18.282,
+  "popularity": 16.829,
   "rating": 8.21,
   "providers": {
    "AD": {
@@ -480764,7 +480778,7 @@ window.ANIME_WORKS = [
    "de": "„Spider-Man – Der Freund aus der Nachbarschaft“, Staffel 2. Die Geschichte des jungen Peter Parker geht in einer neuen Kontinuität weiter. In der Anime-Forschung wird die Serie als das Werk einer Generation angesehen, das die Entstehungsgeschichte eines Nationalhelden neu interpretiert.",
    "it": "Spider-Man: Il tuo amichevole vicino, stagione 2. La storia del giovane Peter Parker prosegue in una nuova continuity. Gli studi sull’anime la definiscono l’opera generazionale che ridefinisce le origini di un eroe nazionale."
   },
-  "popularity": 16.796,
+  "popularity": 15.232,
   "rating": 7.8,
   "providers": {
    "DE": {
