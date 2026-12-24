@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>COMICS 表紙の間 — STUDIO</title>
+<meta name="description" content="世界のマンガとコミック387作品を、背表紙の棚とロングボックスで辿る図鑑。全作品に漫画学の視点つき。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#3d2b18">
+<style>
+  :root{
+    --wood:#8a5a33; --wood-dark:#6e4525; --wood-light:#a9743f;
+    --paper:#f7f1e3; --ink:#2b2118; --ink-soft:#5d4c39; --accent:#b3402a;
+    --shelf-shadow:0 10px 18px rgba(43,26,8,.35);
+    --red:#c23b2a; --blue:#2456a6; --yellow:#f2c230;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:#3d2b18}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);
+    background:#3d2b18;min-height:100vh;transition:background .3s}
+  body.dig{background:#efe7d6}
+  .wrap{max-width:1180px;margin:0 auto;padding:calc(64px + env(safe-area-inset-top,0px)) 14px 40px}
+  /* room masthead (clears the fixed top-left cluster and the top-right BGM disc) */
+  .mast{display:flex;align-items:flex-end;gap:12px;padding:2px 70px 4px 2px;flex-wrap:wrap}
+  .mast .rt{color:#f7f1e3;font-weight:900;font-size:24px;letter-spacing:.05em;line-height:1.1}
+  .mast .rt small{display:block;font-size:13px;font-weight:800;letter-spacing:.22em;color:#e8cf9f;margin-top:3px}
+  body.dig .mast .rt{color:#26221c}
+  body.dig .mast .rt small{color:#8a6a35}
+  .mast .sig{color:#cbb894;font-size:12.5px;line-height:1.7;max-width:560px}
+  body.dig .mast .sig{color:#6b5f4c}
+  .mast .counts{color:#e8cf9f;font-size:12px;font-weight:700;letter-spacing:.08em}
+  body.dig .mast .counts{color:#8a6a35}
+  /* mode tabs + search */
+  .modebar{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .mtab{background:rgba(247,241,227,.1);color:#e9dcbc;border:1.5px solid #6b543a;border-radius:999px;
+    padding:9px 18px;font-size:13.5px;font-weight:800;cursor:pointer;letter-spacing:.05em}
+  .mtab.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  body.dig .mtab{background:#fff;color:#6b5f4c;border-color:#26221c}
+  body.dig .mtab.on{background:#26221c;color:#fff}
+  .searchbox{flex:1;min-width:170px;display:flex}
+  .searchbox input{flex:1;background:rgba(247,241,227,.94);border:1.5px solid #6b543a;border-radius:999px;
+    padding:9px 16px;font-size:13.5px;color:var(--ink);outline:none;min-width:0}
+  body.dig .searchbox input{border-color:#26221c;background:#fff}
+  /* featured face-out */
+  .featured{background:linear-gradient(180deg,#efe6d0,#e7dcc2);border-radius:14px;padding:14px 14px 10px;box-shadow:var(--shelf-shadow);margin-top:14px}
+  .featured h2{font-size:13px;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:4px}
+  .featured .fsub{font-size:11.5px;color:var(--ink-soft);margin-bottom:10px}
+  .feat-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .feat-row::-webkit-scrollbar{display:none}
+  .feat{flex:0 0 auto;width:128px;cursor:pointer;position:relative;background:none;border:0;text-align:left;padding:0}
+  @media (min-width:900px){ .feat{flex:1 1 0;width:auto} .feat img{width:100%!important;height:auto!important;aspect-ratio:500/711} }
+  .feat img{width:128px;height:182px;object-fit:cover;border-radius:3px;box-shadow:0 6px 14px rgba(43,26,8,.4);display:block;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+  .feat:hover img,.feat:focus-visible img{transform:translateY(-6px) rotate(-1deg)}
+  .feat .pop{background:#fffdf4;border:1px solid #d8c9a3;border-radius:4px;font-size:10.5px;line-height:1.55;
+    padding:5px 7px;margin-top:7px;color:var(--ink);box-shadow:0 2px 5px rgba(43,26,8,.18);transform:rotate(-1.2deg)}
+  .feat .pop b{color:var(--accent)}
+  /* poster wall (first view — same grammar as FILM's poster wall:
+     uniform 2/3 tiles, 3 columns on phone / 5 on wide, cover fills the tile) */
+  .wallzone{display:none;margin-top:14px}
+  body.wall .wallzone{display:block}
+  .wallgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (min-width:700px){ .wallgrid{grid-template-columns:repeat(5,1fr);gap:14px} }
+  .wtile{display:block;width:100%;aspect-ratio:2/3;padding:0;overflow:hidden;cursor:pointer;
+    background:#241708;border:1.5px solid rgba(247,241,227,.28);border-radius:3px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 10px 22px rgba(20,10,2,.42)}
+  .wtile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
+  .wtile:hover{border-color:#e8cf9f}
+  .wtile:hover img,.wtile:focus-visible img{transform:scale(1.045)}
+  .wtile:focus-visible{outline:2px solid #ffd76a;outline-offset:2px;transform:translateY(-4px)}
+  .wtile:active{transform:translateY(-1px) scale(.985);transition-duration:.12s}
+  /* shelves */
+  .shelveszone{display:none}
+  body.shelf .shelveszone{display:block}
+  .shelf-block{margin-top:26px}
+  .shelf-head{display:flex;align-items:baseline;gap:10px;color:#f7f1e3;padding:0 2px 8px;flex-wrap:wrap}
+  .shelf-head h2{font-size:16px;letter-spacing:.1em}
+  .shelf-head span{font-size:11px;color:#cbb894}
+  .shelf-head .cnt{margin-left:auto;font-size:11px;color:#cbb894}
+  .shelfbox{background:linear-gradient(180deg,#77502c,#6e4525);border-radius:10px;padding:14px 10px 0;box-shadow:var(--shelf-shadow)}
+  .books{display:flex;gap:16px;overflow-x:auto;align-items:flex-end;padding:16px 6px 0;scrollbar-width:none;scroll-snap-type:x proximity}
+  .books::-webkit-scrollbar{display:none}
+  .book{flex:0 0 auto;width:106px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-align:left;
+    scroll-snap-align:start;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+  .book img{width:100%;aspect-ratio:500/711;object-fit:cover;display:block;border-radius:3px 7px 7px 3px;
+    box-shadow:0 8px 16px rgba(43,26,8,.42);border:1px solid rgba(60,40,10,.35);background:#e9ddc0}
+  .book:hover{transform:translateY(-5px)}
+  .book:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}
+  .book.sel{transform:translateY(-8px)}
+  .book.sel img{outline:3px solid var(--accent);outline-offset:2px}
+  .book .cap{display:block;margin-top:7px;font-size:11px;font-weight:700;color:#fdf6e3;line-height:1.4;max-height:2.8em;overflow:hidden}
+  .book .cap small{display:block;font-weight:500;font-size:9.5px;color:#d9c69c;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (min-width:900px){ .books{flex-wrap:wrap;overflow-x:visible;row-gap:22px} .book{width:124px} }
+  .shelf-board{height:14px;background:linear-gradient(180deg,var(--wood-light),var(--wood-dark));border-radius:0 0 6px 6px;
+    box-shadow:0 8px 12px rgba(0,0,0,.35);margin:0 -10px}
+  .noresults{background:linear-gradient(180deg,#efe6d0,#e7dcc2);border-radius:14px;padding:22px;margin-top:22px;color:var(--ink-soft);font-size:14px}
+  /* stage (pulled-out book) */
+  .stage{margin-top:26px;background:linear-gradient(180deg,#efe6d0,#e9ddc0);border-radius:14px;box-shadow:var(--shelf-shadow);
+    padding:16px;display:flex;gap:18px;align-items:stretch}
+  .stage .cover{flex:0 0 auto;perspective:700px}
+  .stage .cover img{width:172px;height:245px;object-fit:cover;border-radius:3px;box-shadow:0 12px 24px rgba(43,26,8,.45);display:block}
+  .stage.flip .cover img{animation:flipin .55s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes flipin{from{transform:rotateY(-72deg);opacity:.2}to{transform:rotateY(0);opacity:1}}
+  .stage .info{flex:1;min-width:0;display:flex;flex-direction:column}
+  .stage .info h3{font-size:22px;line-height:1.25}
+  .stage .meta{font-size:12.5px;color:var(--ink-soft);margin-top:5px;line-height:1.7}
+  .stage .syn{font-size:13.5px;line-height:1.8;margin-top:9px}
+  .stage .fig{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:3px 11px;margin-top:10px;align-self:flex-start}
+  .stage .open{align-self:flex-start;margin-top:auto;padding-top:12px}
+  .btn{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:10px 20px;font-size:13.5px;font-weight:700;cursor:pointer}
+  .btn:active{transform:scale(.97)}
+  /* dig mode (longbox) */
+  .diglayout{display:none;gap:20px;margin-top:14px;align-items:flex-start}
+  body.dig .diglayout{display:flex}
+  body.dig .shelveszone{display:none}
+  .box-zone{flex:1.25;min-width:0}
+  .longbox{background:linear-gradient(180deg,#c8a06a 0%,#a87f4c 100%);border-radius:10px;
+    box-shadow:0 16px 30px rgba(60,40,10,.35), inset 0 2px 0 rgba(255,255,255,.35);padding:16px 16px 0;position:relative}
+  .longbox::before{content:"";position:absolute;left:0;right:0;top:44px;height:8px;background:rgba(0,0,0,.14)}
+  .box-label{display:inline-block;background:var(--yellow);border:2px solid #26221c;border-radius:4px;color:#26221c;
+    font-weight:900;letter-spacing:.12em;font-size:13px;padding:4px 12px;transform:rotate(-1.5deg);box-shadow:2px 3px 0 rgba(0,0,0,.3)}
+  .box-label small{font-weight:700;letter-spacing:.02em}
+  .stack{position:relative;height:400px;margin-top:14px;perspective:900px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .stack.drag{cursor:grabbing}
+  .card3d{position:absolute;left:50%;top:6px;width:min(272px,72%);aspect-ratio:500/711;transform-origin:50% 100%;will-change:transform;
+    border-radius:3px;overflow:hidden;box-shadow:0 10px 26px rgba(40,25,5,.45);background:#fff;border:0;padding:0;cursor:pointer}
+  .card3d img{width:100%;height:100%;object-fit:cover;display:block}
+  .card3d.behind1{transform:translateX(calc(-50% + 36px)) translateY(8px) rotate(2.6deg) scale(.97);filter:brightness(.9);pointer-events:none}
+  .card3d.behind2{transform:translateX(calc(-50% + 68px)) translateY(15px) rotate(5deg) scale(.94);filter:brightness(.78);pointer-events:none}
+  .card3d.front{transform:translateX(-50%) rotate(-.6deg);z-index:3}
+  .card3d.leaving{animation:flipback .45s ease-in forwards;z-index:4}
+  @keyframes flipback{to{transform:translateX(-58%) translateY(-16px) rotateX(58deg) rotate(-7deg);opacity:0}}
+  .card3d.entering{animation:risein .5s cubic-bezier(.2,1.5,.4,1);z-index:3}
+  @keyframes risein{from{transform:translateX(-50%) translateY(26px) scale(.94);opacity:.4}to{transform:translateX(-50%) rotate(-.6deg);opacity:1}}
+  .divider-card{position:absolute;left:50%;top:6px;width:min(272px,72%);aspect-ratio:500/711;transform:translateX(-50%) rotate(-.6deg);
+    background:repeating-linear-gradient(180deg,#f3ead2 0 34px,#eadfc2 34px 35px);border:2px solid #26221c;border-radius:3px;z-index:5;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 26px rgba(40,25,5,.45)}
+  .divider-card .tag{background:var(--red);color:#fff;font-weight:900;letter-spacing:.14em;padding:5px 14px;border-radius:3px;font-size:15px;text-align:center}
+  .divider-card p{font-size:12px;color:#6b5f4c;padding:0 18px;text-align:center;line-height:1.7}
+  .box-front{background:linear-gradient(180deg,#a87f4c,#8a6538);margin:6px -16px 0;padding:12px 16px 14px;border-radius:0 0 10px 10px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .counter{background:#fff;border:2px solid #26221c;border-radius:999px;font-weight:800;font-size:13px;padding:4px 13px;color:#26221c}
+  .nav-btn{background:#26221c;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:800;cursor:pointer}
+  .nav-btn:active{transform:scale(.96)}
+  .nav-btn.ghost{background:#fff;color:#26221c;border:2px solid #26221c}
+  .dig-hint{font-size:11.5px;color:#3d2c12;font-weight:700}
+  .side{flex:1;min-width:280px;background:#fffdf6;border:2px solid #26221c;border-radius:10px;box-shadow:5px 6px 0 rgba(38,34,28,.85);padding:16px;color:#26221c}
+  .side h3{font-size:20px;line-height:1.3}
+  .side .meta{font-size:12.5px;color:#6b5f4c;line-height:1.8;margin-top:5px}
+  .side .syn{font-size:13.5px;line-height:1.85;margin-top:9px}
+  .side .fig{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:3px 11px;margin-top:10px}
+  .side .btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:14px}
+  .dividers{margin-top:18px;border-top:2px dashed #cbbfa4;padding-top:12px}
+  .dividers h4{font-size:11.5px;letter-spacing:.16em;color:#6b5f4c;margin-bottom:8px}
+  .dividers button{display:block;width:100%;text-align:left;background:#f3ead2;border:1.5px solid #26221c;border-radius:5px;color:#26221c;
+    padding:8px 12px;font-size:13px;font-weight:700;margin-bottom:7px;cursor:pointer;font-family:inherit}
+  .dividers button.on{background:var(--yellow)}
+  .dividers button small{font-weight:400;color:#6b5f4c}
+  /* modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(20,12,4,.66);display:none;align-items:flex-end;justify-content:center;z-index:900}
+  .modal-bg.show{display:flex}
+  .modal{background:var(--paper);width:min(680px,100%);max-height:88vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:20px 20px 30px;color:var(--ink)}
+  .modal .top{display:flex;gap:16px}
+  .modal .top img{width:128px;height:182px;object-fit:cover;border-radius:3px;box-shadow:0 8px 18px rgba(43,26,8,.4)}
+  .modal h3{font-size:21px;line-height:1.3}
+  .modal .alt{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
+  .modal .meta{font-size:12.5px;color:var(--ink-soft);line-height:1.8;margin-top:6px}
+  .modal .figs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .modal .figs span{background:#efe6d0;border:1px solid #d8c9a3;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700}
+  .modal .sec{margin-top:16px}
+  .modal .sec h4{font-size:12px;letter-spacing:.16em;color:var(--ink-soft);margin-bottom:6px}
+  .modal .sec p{font-size:14px;line-height:1.9}
+  .viewpoint{background:#fffdf4;border:1px solid #d8c9a3;border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px}
+  .viewpoint p{font-size:14px;line-height:1.9}
+  .viewpoint .vp{margin-top:12px}
+  .viewpoint .vp:first-child{margin-top:0}
+  .viewpoint .vp h5{font-size:11.5px;letter-spacing:.14em;color:var(--accent);margin-bottom:4px}
+  .gloss{font-size:12px;color:var(--ink-soft);line-height:1.8;margin-top:10px;border-top:1px dashed #d8c9a3;padding-top:9px}
+  .close-row{display:flex;justify-content:flex-end}
+  .close-x{background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink-soft);padding:2px 6px}
+  footer{color:#a68d64;font-size:11px;text-align:center;padding:22px 0 4px;line-height:1.7}
+  body.dig footer{color:#8a7a5c}
+  @media (min-width:900px){
+    .diglayout{align-items:stretch}
+  }
+  @media (max-width:820px){
+    .diglayout{flex-direction:column}
+    .side{min-width:0;width:100%}
+    .stack{height:340px}
+  }
+  @media (max-width:640px){
+    .stage{flex-direction:row;gap:13px;padding:13px}
+    .stage .cover img{width:118px;height:168px}
+    .stage .info h3{font-size:17px}
+    .feat{width:104px}.feat img{width:104px;height:148px}
+    .book{width:92px}
+    .mast .rt{font-size:20px}
+    .modal{padding-top:66px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stage.flip .cover img{animation:none}
+    .feat:hover img{transform:none}
+    .card3d.leaving,.card3d.entering{animation:none}
+  }
+</style>
+</head>
+<body class="wall">
+<div class="wrap">
+  <div class="mast">
+    <div class="rt">COMICS <small id="roomName"></small></div>
+    <div>
+      <div class="sig" id="roomSig"></div>
+      <div class="counts" id="roomCounts"></div>
+    </div>
+  </div>
+
+  <div class="modebar">
+    <button class="mtab on" id="tabWall"></button>
+    <button class="mtab" id="tabShelf"></button>
+    <button class="mtab" id="tabDig"></button>
+    <label class="searchbox"><input id="search" type="search" autocomplete="off"></label>
+  </div>
+
+  <div class="wallzone" id="wallZone">
+    <div class="wallgrid" id="wall"></div>
+    <div class="noresults" id="wallNo" style="display:none"></div>
+  </div>
+
+  <div class="shelveszone" id="shelvesZone">
+    <section class="featured" id="featuredBox">
+      <h2 id="featTitle"></h2>
+      <div class="fsub" id="featSub"></div>
+      <div class="feat-row" id="featRow"></div>
+    </section>
+    <div id="shelves"></div>
+    <div class="noresults" id="noResults" style="display:none"></div>
+    <section class="stage" id="stage">
+      <div class="cover"><img id="stageImg" alt=""></div>
+      <div class="info">
+        <h3 id="stageTitle"></h3>
+        <div class="meta" id="stageMeta"></div>
+        <p class="syn" id="stageSyn"></p>
+        <span class="fig" id="stageFig"></span>
+        <div class="open"><button class="btn" id="stageOpen"></button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="diglayout" id="digLayout">
+    <div class="box-zone">
+      <div class="longbox">
+        <span class="box-label">BACK ISSUES <small id="boxLabel"></small></span>
+        <div class="stack" id="stack"></div>
+        <div class="box-front">
+          <span class="counter" id="counter"></span>
+          <button class="nav-btn" id="prevBtn"></button>
+          <button class="nav-btn" id="nextBtn"></button>
+          <button class="nav-btn ghost" id="shuffleBtn"></button>
+          <span class="dig-hint" id="digHint"></span>
+        </div>
+      </div>
+    </div>
+    <aside class="side">
+      <h3 id="sTitle"></h3>
+      <div class="meta" id="sMeta"></div>
+      <p class="syn" id="sSyn"></p>
+      <span class="fig" id="sFig"></span><br>
+      <button class="btn" id="sOpen"></button>
+      <div class="dividers">
+        <h4 id="divH"></h4>
+        <div id="dividerBtns"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer id="footNote"></footer>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="close-row"><button class="close-x" id="modalClose" aria-label="Close">×</button></div>
+    <div class="top">
+      <img id="mImg" alt="">
+      <div><h3 id="mTitle"></h3><div class="alt" id="mAlt"></div><div class="meta" id="mMeta"></div>
+      <div class="figs" id="mFigs"></div></div>
+    </div>
+    <div class="sec"><h4 id="synH"></h4><p id="mSyn"></p></div>
+    <div class="sec"><h4 id="viewH"></h4><div class="viewpoint"><div class="vp" id="vpTech"><h5 id="viewTechH"></h5><p id="mViewTech"></p></div><div class="vp" id="vpInd"><h5 id="viewIndH"></h5><p id="mViewInd"></p></div><div class="vp" id="vpCult"><h5 id="viewCultH"></h5><p id="mViewCult"></p></div><p id="mView"></p></div></div>
+    <div class="gloss" id="mGloss"></div>
+    <div class="studio-rpt-wrap" id="mReport"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+<!-- LANG-SNIPPET v2 (v1 2026-12-05, Ryuichi order; geo v2 2026-12-19): the global STUDIO language
+     switcher + the universal back-to-STUDIO button. Shared across ALL STUDIO
+     pages (portal, BRAIN, PHOTOS, HANDS, NOBEL, COCKTAILS, and every future
+     room). Do not remove. New STUDIO pages include this block before </body>,
+     after the PTR-SNIPPET block.
+     - The language pill is fixed at the TOP-LEFT and never moves on scroll
+       or swipe (position:fixed + safe-area inset, same pattern as the
+       portal's install pill).
+     - Languages: ja / en / ko / es / fr / zh / pt / de. The choice persists
+       in localStorage "studio-lang" (shared across the whole origin, so it
+       follows the reader from room to room). First visit defaults to ja.
+       zht / it values written by the BRAIN/NOBEL in-page selectors are
+       honoured as-is (their tables cover them).
+     - Pages translate themselves: BRAIN/NOBEL through their own
+       __studioSetLang tables; other pages register window.__STUDIO_DICT__
+       ({key: {lang: text}}) + data-i18n attributes, or a page hook
+       window.__STUDIO_APPLY_LANG__(lang). Elements carrying a Japanese
+       secondary line ([lang="ja"] inside a [data-i18n] element, or any
+       [data-ja2] element) are shown only in ja / en modes — the site's
+       designed bilingual presentation — and hidden in the other languages,
+       where the primary line carries the translation.
+     - The back-to-STUDIO pill is fixed at the TOP-LEFT, in the same row
+       as the language pill (its right-hand neighbour), visible in all
+       states, and is omitted only on the portal entrance itself.
+     - If a page's own header starts at the top-left, give it left clearance
+       for the pill (see STUDIO-CHROME.md) so nothing is ever covered.
+     - GEO v2 (2026-12-19, Ryuichi order): the portal's clock asks the
+       browser for a location (with permission) and reverse-geocodes it;
+       window.__studioApplyGeo then stores {cc, lang, city, tz, ts} under
+       localStorage "studio-geo" — on this device only. The coordinates
+       themselves are never stored, and nothing is sent anywhere new.
+       While localStorage "studio-lang-auto" is present, the current
+       studio-lang value is location-derived (or the untouched default)
+       and follows the reader when they move. Picking a language by hand
+       — this pill, or a room's own selector — clears the flag and the
+       choice is never overridden. Rooms read "studio-geo" for their own
+       location-derived defaults (medicine country, film availability
+       country, photo-coach language). -->
+<style>
+#studio-lang-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:600 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-lang-btn:active{transform:scale(.96)}
+#studio-lang-btn svg{flex:none}
+#studio-lang-btn .sl-code{display:none}
+@media (max-width:559px){#studio-lang-btn .sl-name{display:none}#studio-lang-btn .sl-code{display:inline}}
+#studio-lang-menu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:100003;display:none;flex-direction:column;min-width:176px;padding:6px;border-radius:14px;border:1px solid rgba(237,232,220,.3);background:rgba(14,14,18,.95);box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#studio-lang-menu.open{display:flex}
+#studio-lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#EDE8DC;font:600 13.5px/1.25 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;text-align:left;cursor:pointer;min-height:42px}
+#studio-lang-menu button:hover{background:rgba(237,232,220,.1)}
+#studio-lang-menu button .sl-dot{width:7px;height:7px;border-radius:50%;background:#FFB340;flex:none;visibility:hidden}
+#studio-lang-menu button.on .sl-dot{visibility:visible}
+#studio-back-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 136px);z-index:100002;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(237,232,220,.38);background:rgba(14,14,18,.82);color:#EDE8DC;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#studio-back-btn:active{transform:scale(.96)}
+#studio-back-btn svg{flex:none}
+@media (max-width:559px){#studio-back-btn{left:calc(env(safe-area-inset-left,0px) + 90px);padding:8px 12px}#studio-back-btn .sl-back-name{display:none}}
+</style>
+<button type="button" id="studio-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 言語">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+  <span class="sl-name">日本語</span><span class="sl-code">JA</span>
+</button>
+<div id="studio-lang-menu" role="listbox" aria-label="Language / 言語"></div>
+<a id="studio-back-btn" href="../" aria-label="Back to Studio">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+  <span class="sl-back-name">STUDIO</span>
+</a>
+<script>
+(function(){
+  var KEY="studio-lang";
+  var GEOKEY="studio-geo", AUTOKEY="studio-lang-auto";
+  var CCLANG={JP:"ja",KR:"ko",CN:"zh",TW:"zht",HK:"zht",MO:"zht",FR:"fr",BE:"fr",LU:"fr",MC:"fr",DE:"de",AT:"de",LI:"de",CH:"de",IT:"it",SM:"it",VA:"it",ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es",VE:"es",UY:"es",PY:"es",BO:"es",EC:"es",GT:"es",CU:"es",DO:"es",HN:"es",SV:"es",NI:"es",CR:"es",PA:"es",PT:"pt",BR:"pt",AO:"pt",MZ:"pt",CV:"pt",US:"en",GB:"en",CA:"en",AU:"en",NZ:"en",IE:"en"};
+  function ccToLang(cc){
+    if(cc&&CCLANG[cc])return CCLANG[cc];
+    try{
+      var full=navigator.language||"", p=full.split("-")[0];
+      if(p==="zh")return (/-(TW|HK|MO)/i.test(full)||/Hant/i.test(full))?"zht":"zh";
+      if(p&&(isMenu(p)||EXTRA[p]))return p;
+    }catch(e){}
+    return "en";
+  }
+  function readGeo(){
+    try{var g=JSON.parse(localStorage.getItem(GEOKEY)||"null");if(g&&typeof g==="object"&&g.cc)return g;}catch(e){}
+    return null;
+  }
+  function geoLang(){
+    var g=readGeo();if(!g)return null;
+    if(g.lang&&(isMenu(g.lang)||EXTRA[g.lang]))return g.lang;
+    if(g.cc)return ccToLang(g.cc);
+    return null;
+  }
+  function clearAuto(){try{localStorage.removeItem(AUTOKEY);}catch(e){}}
+  function isAuto(){try{return !!localStorage.getItem(AUTOKEY);}catch(e){return false;}}
+  var LANGS=[
+    {c:"ja",n:"日本語",s:"JA"},{c:"en",n:"English",s:"EN"},{c:"ko",n:"한국어",s:"KO"},
+    {c:"es",n:"Español",s:"ES"},{c:"fr",n:"Français",s:"FR"},{c:"zh",n:"中文",s:"ZH"},
+    {c:"zht",n:"繁體中文",s:"ZHT"},{c:"pt",n:"Português",s:"PT"},{c:"de",n:"Deutsch",s:"DE"},
+    {c:"it",n:"Italiano",s:"IT"}
+  ];
+  var EXTRA={zht:"繁體中文",it:"Italiano"};
+  var HTMLLANG={zh:"zh-CN",zht:"zh-TW"};
+  var BACKLABEL={ja:"スタジオに戻る",en:"Back to Studio",ko:"스튜디오로 돌아가기",es:"Volver al Studio",fr:"Retour au Studio",zh:"返回 Studio",zht:"返回 Studio",pt:"Voltar ao Studio",de:"Zurück zum Studio",it:"Torna allo Studio"};
+  function stored(){
+    try{var v=localStorage.getItem(KEY);if(v)return v;}catch(e){}
+    return null;
+  }
+  function getLang(){
+    var v=stored();
+    if(v&&(isMenu(v)||EXTRA[v]))return v;
+    var gl=geoLang();
+    if(gl){
+      try{localStorage.setItem(KEY,gl);localStorage.setItem(AUTOKEY,"1");}catch(e){}
+      return gl;
+    }
+    try{localStorage.setItem(KEY,"ja");localStorage.setItem(AUTOKEY,"1");}catch(e){}
+    return "ja";
+  }
+  function isMenu(c){for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return true;return false;}
+  function nameOf(c){
+    for(var i=0;i<LANGS.length;i++)if(LANGS[i].c===c)return LANGS[i];
+    if(EXTRA[c])return{c:c,n:EXTRA[c],s:c.toUpperCase()};
+    return LANGS[0];
+  }
+  var btn=document.getElementById("studio-lang-btn");
+  var menu=document.getElementById("studio-lang-menu");
+  var back=document.getElementById("studio-back-btn");
+  /* the back pill is omitted on the portal entrance itself */
+  (function(){
+    var seg=location.pathname.split("/").filter(function(x){return x.length>0;});
+    var isRoot=seg.length===0||(seg.length===1&&seg[0]==="index.html");
+    if(isRoot){if(back)back.style.display="none";return;}
+    if(back){
+      var depth=seg.length-(seg[seg.length-1]==="index.html"?1:0);
+      var href="";for(var i=0;i<depth;i++)href+="../";
+      back.setAttribute("href",href||"../");
+    }
+  })();
+  function buildMenu(){
+    if(!menu)return;
+    var cur=getLang(),h="";
+    LANGS.forEach(function(L){
+      h+='<button type="button" role="option" data-lang="'+L.c+'" aria-selected="'+(L.c===cur)+'" class="'+(L.c===cur?"on":"")+'"><span>'+L.n+'</span><span class="sl-dot" aria-hidden="true"></span></button>';
+    });
+    menu.innerHTML=h;
+    Array.prototype.forEach.call(menu.querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));closeMenu();});
+    });
+  }
+  function openMenu(){buildMenu();menu.classList.add("open");btn.setAttribute("aria-expanded","true");}
+  function closeMenu(){if(menu)menu.classList.remove("open");btn.setAttribute("aria-expanded","false");}
+  if(btn)btn.addEventListener("click",function(e){e.stopPropagation();if(menu.classList.contains("open"))closeMenu();else openMenu();});
+  document.addEventListener("click",function(e){if(menu&&menu.classList.contains("open")&&!menu.contains(e.target))closeMenu();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+
+  /* ---- generic dictionary application (pages register __STUDIO_DICT__) ---- */
+  function primaryNodes(el){
+    var out=[];
+    Array.prototype.forEach.call(el.childNodes,function(n){
+      if(n.nodeType===3)out.push(n);
+      else if(n.nodeType===1&&!n.hasAttribute("lang")&&!n.hasAttribute("data-i18n")&&!n.hasAttribute("data-ja2"))out.push.apply(out,primaryNodes(n));
+    });
+    return out;
+  }
+  function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function applyDict(lang){
+    var D=window.__STUDIO_DICT__;if(!D)return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n],[data-i18n-ph],[data-i18n-aria]"),function(el){
+      var key=el.getAttribute("data-i18n"),entry=key?D[key]:null;
+      if(entry&&el.hasAttribute("data-i18n-rich")){
+        /* rich elements (inline <b>/<span> ornaments): the designed
+           bilingual HTML is restored verbatim in ja/en; other languages
+           get the plain translated text. */
+        if(el.__slOrigHTML===undefined)el.__slOrigHTML=el.innerHTML;
+        if(lang==="ja"||lang==="en")el.innerHTML=el.__slOrigHTML;
+        else if(entry[lang])el.innerHTML=escHtml(entry[lang]);
+        entry=null;
+      }
+      if(entry){
+      if(el.__slOrig===undefined){
+        el.__slOrig=primaryNodes(el).map(function(n){return n.nodeValue;});
+      }
+      var nodes=primaryNodes(el);
+      var ja2=el.querySelectorAll('[lang="ja"],[data-ja2]');
+      if(el.hasAttribute("data-i18n-full")&&(lang==="ja"||lang==="en")&&entry[lang]){
+        /* element whose original text exists in only one of ja/en
+           (e.g. a Japanese-only label): use the dictionary value. */
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(lang==="ja"||lang==="en"){
+        nodes.forEach(function(n,i){if(el.__slOrig[i]!==undefined)n.nodeValue=el.__slOrig[i];});
+        Array.prototype.forEach.call(ja2,function(x){x.style.removeProperty("display");});
+      }else if(entry[lang]){
+        nodes.forEach(function(n,i){n.nodeValue=i===0?entry[lang]:"";});
+        Array.prototype.forEach.call(ja2,function(x){x.style.display="none";});
+      }
+      }
+      var ph=el.getAttribute("data-i18n-ph");
+      if(ph&&D[ph]){
+        if(el.__slPhOrig===undefined)el.__slPhOrig=el.getAttribute("placeholder")||"";
+        if(D[ph][lang])el.setAttribute("placeholder",D[ph][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("placeholder",el.__slPhOrig);
+      }
+      var ar=el.getAttribute("data-i18n-aria");
+      if(ar&&D[ar]){
+        if(el.__slAriaOrig===undefined)el.__slAriaOrig=el.getAttribute("aria-label")||"";
+        if(D[ar][lang])el.setAttribute("aria-label",D[ar][lang]);
+        else if(lang==="ja"||lang==="en")el.setAttribute("aria-label",el.__slAriaOrig);
+      }
+    });
+    if(D.title&&D.title[lang])document.title=D.title[lang];
+  }
+  var lastApplied=null;
+  function apply(lang){
+    lastApplied=lang;
+    var info=nameOf(lang);
+    if(btn){
+      btn.querySelector(".sl-name").textContent=info.n;
+      btn.querySelector(".sl-code").textContent=info.s;
+    }
+    if(back)back.setAttribute("aria-label",BACKLABEL[lang]||BACKLABEL.en);
+    document.documentElement.lang=HTMLLANG[lang]||lang;
+    window.__studioApplyDict=applyDict;
+    if(typeof window.__studioSetLang==="function"){
+      try{window.__studioSetLang(lang);}catch(e){}
+    }
+    if(typeof window.__STUDIO_APPLY_LANG__==="function"){
+      try{window.__STUDIO_APPLY_LANG__(lang);}catch(e){}
+    }else{
+      applyDict(lang);
+    }
+    try{document.dispatchEvent(new CustomEvent("studio-lang-change",{detail:{lang:lang}}));}catch(e){}
+  }
+  function setLang(l){
+    if(!isMenu(l))l="ja";
+    try{localStorage.setItem(KEY,l);}catch(e){}
+    clearAuto();
+    apply(l);
+  }
+  window.__studioLang=function(){return getLang();};
+  window.__studioSetLangGlobal=setLang;
+  /* sync with in-page selectors (BRAIN / NOBEL) that change <html lang> */
+  if("MutationObserver" in window){
+    new MutationObserver(function(){
+      var l=stored();
+      if(l&&l!==lastApplied&&(isMenu(l)||EXTRA[l])){
+        if(l!==geoLang())clearAuto();
+        apply(l);
+      }
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  }
+  window.addEventListener("storage",function(e){
+    if(e.key===KEY&&e.newValue&&(isMenu(e.newValue)||EXTRA[e.newValue])){
+      if(e.newValue!==geoLang())clearAuto();
+      apply(e.newValue);
+    }
+    if(e.key===GEOKEY&&e.newValue&&isAuto()){
+      var gl=geoLang();
+      if(gl&&gl!==stored()){
+        try{localStorage.setItem(KEY,gl);}catch(err){}
+        apply(gl);
+      }
+    }
+  });
+  window.__studioGeo=readGeo;
+  window.__studioApplyGeo=function(g){
+    if(!g||!g.cc)return readGeo();
+    var cc=String(g.cc).toUpperCase();
+    var rec={cc:cc,lang:ccToLang(cc),city:g.city||"",tz:g.tz||"",ts:Date.now()};
+    try{localStorage.setItem(GEOKEY,JSON.stringify(rec));}catch(e){}
+    if(isAuto()||!stored()){
+      try{localStorage.setItem(KEY,rec.lang);localStorage.setItem(AUTOKEY,"1");}catch(e){}
+      if(rec.lang!==lastApplied)apply(rec.lang);
+    }
+    return rec;
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){apply(getLang());});
+  else apply(getLang());
+})();
+</script>
+<!-- /LANG-SNIPPET v2 -->
+<!-- BGM-SNIPPET v1.1 (2026-12-06): fresh-visit default track is now
+     WONDER AMBIENT (index 2), not CHIPTUNE — T1 is a manual pick only,
+     matching the portal deck's time-of-day lean (MORNING -> ambient).
+     BGM-SNIPPET v1 (2026-12-05, Ryuichi order): the STUDIO BGM mini deck
+     for room pages. A small vinyl-record button fixed at the TOP-RIGHT of
+     every room page (opposite the language / back pills at the top-left);
+     it spins only while the BGM is really playing. Tapping it opens a
+     control panel: play / pause, stop, prev / next, volume, sleep timer.
+     Playback state (track, position, volume, mood, sleep deadline) is
+     shared with the portal deck through localStorage "studio-bgm-v1",
+     so the music picks up where it left off across rooms. Autoplay
+     limits mean a page load may need one tap to resume — the button
+     pulses in that case rather than faking playback.
+     Include right before </body>, after the LANG-SNIPPET block.
+     Track files resolve against window.__BGM_BASE__ (default
+     "../portal-bgm/", right for pages one directory deep).
+     RESERVE (BN-625, 2026-12-07): the disc occupies top:10-56 /
+     right:12-58 on every page. Pages must keep that rectangle free of
+     their own elements (header padding, modal offsets) — contract in
+     STUDIO-CHROME.md section 3, gated by probe-bgm-overlap.cjs. -->
+<style>
+#bgmBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);z-index:100003;width:46px;height:46px;border-radius:50%;border:1px solid rgba(237,232,220,.35);padding:0;cursor:pointer;background:repeating-radial-gradient(circle at 50% 50%,#101116 0 1.6px,#1B1C22 1.6px 3.2px);box-shadow:0 4px 16px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+#bgmBtn .bgm-disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 6px,rgba(237,232,220,.05) 6px 6.8px,rgba(0,0,0,0) 6.8px 11px)}
+#bgmBtn.spinning .bgm-disc{animation:bgmspin 1.8s linear infinite}
+#bgmBtn .bgm-label{position:relative;width:19px;height:19px;border-radius:50%;background:#FF3B30;color:#14100C;font:800 6.4px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;text-align:center}
+#bgmBtn .bgm-label::after{content:"";position:absolute;left:50%;top:50%;width:3.6px;height:3.6px;margin:-1.8px 0 0 -1.8px;border-radius:50%;background:#0B0C0E}
+#bgmBtn.tone-2 .bgm-label{background:#FFB340}#bgmBtn.tone-3 .bgm-label{background:#8FD0C5}#bgmBtn.tone-4 .bgm-label{background:#E8C476}#bgmBtn.tone-5 .bgm-label{background:#B9A7E6}
+#bgmBtn.resume-ready{animation:bgmpulse 1.6s ease-in-out infinite}
+@keyframes bgmspin{to{transform:rotate(360deg)}}
+@keyframes bgmpulse{0%,100%{box-shadow:0 4px 16px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 5px rgba(255,59,48,.35),0 4px 16px rgba(0,0,0,.45)}}
+#bgmPanel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);right:calc(env(safe-area-inset-right,0px) + 12px);z-index:100003;width:248px;max-width:calc(100vw - 24px);border-radius:14px;border:1px solid rgba(237,232,220,.28);background:rgba(13,13,17,.92);color:#EDE8DC;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 38px rgba(0,0,0,.5);padding:12px 13px 11px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+#bgmPanel[hidden]{display:none}
+#bgmPanel .bp-title{font-size:11.5px;font-weight:800;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bgmPanel .bp-state{font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#A79F8E;margin-top:3px}
+#bgmPanel .bp-row{display:flex;align-items:center;gap:6px;margin-top:10px}
+#bgmPanel .bp-btn{flex:1;min-height:36px;border-radius:9px;border:1px solid rgba(237,232,220,.3);background:rgba(237,232,220,.06);color:#EDE8DC;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#bgmPanel .bp-btn:active{background:rgba(237,232,220,.16)}
+#bgmPanel .bp-btn.main{border-color:rgba(255,59,48,.65);color:#FF6B62;font-size:15px}
+#bgmPanel .bp-vol{display:flex;align-items:center;gap:8px;margin-top:11px}
+#bgmPanel .bp-vol span{font-size:9px;font-weight:700;letter-spacing:.2em;color:#A79F8E}
+#bgmPanel .bp-vol input{flex:1;accent-color:#FF3B30;height:22px}
+#bgmPanel .bp-sleep{display:flex;align-items:center;gap:8px;margin-top:9px}
+#bgmPanel .bp-sleep button{border-radius:999px;border:1px solid rgba(237,232,220,.3);background:transparent;color:#EDE8DC;font:700 9.5px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;letter-spacing:.14em;padding:7px 10px;cursor:pointer}
+#bgmPanel .bp-sleep button.on{border-color:#FFB340;color:#FFB340}
+#bgmPanel .bp-sleep span{font-size:9.5px;letter-spacing:.12em;color:#A79F8E}
+#bgmTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease,background-color .8s ease}
+body.mood-focus #bgmTint{background:#7FB2FF;opacity:.07}
+body.mood-relax #bgmTint{background:#FF9E57;opacity:.085}
+body.mood-work #bgmTint{background:#FFE9A8;opacity:.05}
+@media (prefers-reduced-motion: reduce){#bgmBtn.spinning .bgm-disc{animation-duration:6s}}
+</style>
+<button id="bgmBtn" type="button" aria-label="Studio BGM — open the player" aria-haspopup="true" aria-expanded="false">
+  <span class="bgm-disc" aria-hidden="true"></span>
+  <span class="bgm-label" id="bgmBtnLabel" aria-hidden="true">BGM</span>
+</button>
+<div id="bgmPanel" hidden role="dialog" aria-label="Studio BGM player">
+  <div class="bp-title" id="bgmTitle">TRACK 1 — CHIPTUNE PLAYFUL</div>
+  <div class="bp-state" id="bgmState">STOPPED</div>
+  <div class="bp-row">
+    <button class="bp-btn" id="bgmPrev" type="button" aria-label="Previous track">&#9198;</button>
+    <button class="bp-btn main" id="bgmPlay" type="button" aria-label="Play or pause">&#9654;</button>
+    <button class="bp-btn" id="bgmStop" type="button" aria-label="Stop">&#9632;</button>
+    <button class="bp-btn" id="bgmNext" type="button" aria-label="Next track">&#9197;</button>
+  </div>
+  <div class="bp-vol"><span>VOL</span><input id="bgmVol" type="range" min="0" max="100" step="1" value="85" aria-label="Volume"></div>
+  <div class="bp-sleep"><button id="bgmSleep" type="button">SLEEP OFF</button><span id="bgmSleepNote"></span></div>
+</div>
+<div id="bgmTint" aria-hidden="true"></div>
+<script>
+(function(){
+  try{
+    var KEY = "studio-bgm-v1";
+    var BASE = window.__BGM_BASE__ || "../portal-bgm/";
+    var TRACKS = [
+      { file: "track1-chiptune.mp3",   title: "CHIPTUNE PLAYFUL",    short: "CHIPTUNE",   tone: "tone-1" },
+      { file: "track2-funk.mp3",       title: "FUNK UPBEAT",         short: "FUNK",       tone: "tone-2" },
+      { file: "track3-ambient.mp3",    title: "WONDER AMBIENT",      short: "AMBIENT",    tone: "tone-3" },
+      { file: "track4-bossa.mp3",      title: "CAFE BOSSA",          short: "BOSSA",      tone: "tone-4" },
+      { file: "track5-orchestral.mp3", title: "ORCHESTRAL ADVENTURE", short: "ORCHESTRAL", tone: "tone-5" }
+    ];
+    function load(){
+      try{ var s = JSON.parse(localStorage.getItem(KEY) || "null"); if(s && typeof s === "object") return s; }catch(e){}
+      return {};
+    }
+    function save(){
+      S.pos = el ? el.currentTime || 0 : (S.pos || 0);
+      S.track = cur; S.vol = vol; S.playing = playing; S.mood = mood; S.sleepEndsAt = sleepEndsAt; S.ts = Date.now();
+      try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+    }
+    var S = load();
+    var cur = (typeof S.track === "number" && S.track >= 0 && S.track < TRACKS.length) ? S.track : 2;  /* fresh default: WONDER AMBIENT (2026-12-06 — T1 chiptune is manual-pick only, matching the portal deck's morning lean) */
+    var vol = (typeof S.vol === "number") ? Math.min(1, Math.max(0, S.vol)) : 0.85;
+    var mood = S.mood || "";
+    var sleepEndsAt = S.sleepEndsAt || 0;
+    var playing = false, needTap = false, fadeTimer = null;
+
+    var btn = document.getElementById("bgmBtn");
+    var btnLabel = document.getElementById("bgmBtnLabel");
+    var panel = document.getElementById("bgmPanel");
+    var titleEl = document.getElementById("bgmTitle");
+    var stateEl = document.getElementById("bgmState");
+    var playBtn = document.getElementById("bgmPlay");
+    var volEl = document.getElementById("bgmVol");
+    var sleepBtn = document.getElementById("bgmSleep");
+    var sleepNote = document.getElementById("bgmSleepNote");
+    if(!btn || !panel) return;
+
+    var el = new Audio();
+    el.loop = true; el.preload = "none"; el.src = BASE + TRACKS[cur].file;
+    el.volume = vol;
+    try{ el.preservesPitch = false; }catch(e){}
+    if(typeof S.pos === "number" && S.pos > 1){
+      var seekPos = S.pos;
+      el.addEventListener("loadedmetadata", function(){ try{ el.currentTime = seekPos; }catch(e){} }, { once: true });
+    }
+
+    function applyMood(){
+      document.body.classList.remove("mood-focus", "mood-relax", "mood-work");
+      if(mood) document.body.classList.add("mood-" + mood);
+    }
+    function fmtClock(ms){
+      var s = Math.max(0, Math.round(ms / 1000));
+      return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+    }
+    function refresh(){
+      var t = TRACKS[cur];
+      btn.className = t.tone + (playing ? " spinning" : "") + (needTap ? " resume-ready" : "");
+      btn.id = "bgmBtn";
+      btnLabel.textContent = t.short.slice(0, 3);
+      titleEl.textContent = "TRACK " + (cur + 1) + " — " + t.title;
+      stateEl.textContent = needTap ? "TAP TO RESUME" : (playing ? "NOW PLAYING · " + t.short : (el.currentTime > 0.5 ? "PAUSED" : "STOPPED"));
+      playBtn.innerHTML = playing ? "&#10073;&#10073;" : "&#9654;";
+      if(document.activeElement !== volEl) volEl.value = Math.round(vol * 100);
+      if(sleepEndsAt > Date.now()){
+        sleepBtn.textContent = "SLEEP " + fmtClock(sleepEndsAt - Date.now());
+        sleepBtn.classList.add("on");
+        sleepNote.textContent = "then the music fades out";
+      } else {
+        sleepBtn.textContent = "SLEEP OFF";
+        sleepBtn.classList.remove("on");
+        sleepNote.textContent = "";
+      }
+    }
+    function rampTo(target, done){
+      if(fadeTimer) clearInterval(fadeTimer);
+      var step = (target - el.volume) / 14;
+      if(Math.abs(step) < 0.004){ el.volume = target; if(done) done(); return; }
+      fadeTimer = setInterval(function(){
+        var v = el.volume + step;
+        if((step > 0 && v >= target) || (step < 0 && v <= target)){ v = target; clearInterval(fadeTimer); fadeTimer = null; if(done) done(); }
+        el.volume = Math.min(1, Math.max(0, v));
+      }, 30);
+    }
+    function play(){
+      var p = el.play();
+      if(p && p.catch) p.catch(function(){ needTap = true; playing = false; refresh(); save(); });
+      playing = true; needTap = false;
+      el.volume = vol;
+      refresh(); save();
+    }
+    function pausePlayback(){
+      rampTo(0, function(){ el.pause(); el.volume = vol; });
+      playing = false; refresh(); save();
+    }
+    function stopPlayback(){
+      rampTo(0, function(){ el.pause(); try{ el.currentTime = 0; }catch(e){} el.volume = vol; refresh(); });
+      playing = false; refresh(); save();
+    }
+    function select(n, keepPos){
+      cur = ((n % TRACKS.length) + TRACKS.length) % TRACKS.length;
+      el.src = BASE + TRACKS[cur].file;
+      if(!keepPos){ try{ el.currentTime = 0; }catch(e){} }
+      if(playing) play(); else refresh();
+      save();
+    }
+    btn.addEventListener("click", function(){
+      if(panel.hidden){ panel.hidden = false; btn.setAttribute("aria-expanded", "true"); if(needTap) play(); }
+      else { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+      refresh();
+    });
+    document.addEventListener("pointerdown", function(e){
+      if(!panel.hidden && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)){
+        panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && !panel.hidden){ panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    });
+    playBtn.addEventListener("click", function(){ if(playing) pausePlayback(); else play(); });
+    document.getElementById("bgmStop").addEventListener("click", stopPlayback);
+    document.getElementById("bgmPrev").addEventListener("click", function(){ select(cur - 1); });
+    document.getElementById("bgmNext").addEventListener("click", function(){ select(cur + 1); });
+    volEl.addEventListener("input", function(){
+      vol = volEl.value / 100;
+      if(!fadeTimer) el.volume = vol;
+      save();
+    });
+    var SLEEP_STEPS = [0, 15, 30, 45, 60];
+    sleepBtn.addEventListener("click", function(){
+      var remain = sleepEndsAt > Date.now() ? Math.round((sleepEndsAt - Date.now()) / 60000) : 0;
+      var idx = 0;
+      for(var i = 0; i < SLEEP_STEPS.length; i++) if(Math.abs(SLEEP_STEPS[i] - remain) <= 7) idx = i;
+      idx = (idx + 1) % SLEEP_STEPS.length;
+      sleepEndsAt = SLEEP_STEPS[idx] ? Date.now() + SLEEP_STEPS[idx] * 60000 : 0;
+      refresh(); save();
+    });
+    el.addEventListener("error", function(){
+      /* a missing file must not spin forever: advance once, then rest */
+      if(playing){ select(cur + 1); }
+    });
+    setInterval(function(){
+      if(sleepEndsAt){
+        if(Date.now() >= sleepEndsAt){
+          sleepEndsAt = 0;
+          if(playing) stopPlayback(); else refresh();
+          save();
+        } else if(playing && sleepEndsAt - Date.now() < 12000){
+          el.volume = vol * Math.max(0, (sleepEndsAt - Date.now()) / 12000);
+        }
+      }
+      if(playing) save();
+      refresh();
+    }, 1000);
+    window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", function(){ if(document.hidden) save(); });
+
+    applyMood();
+    refresh();
+    if(S.playing){ play(); }   /* resumes if the browser allows it; otherwise the button pulses for one tap */
+    window.__bgm = { state: function(){
+      return { track: cur, playing: playing, needTap: needTap, pos: Math.round((el.currentTime || 0) * 10) / 10,
+               vol: vol, mood: mood, sleepEndsAt: sleepEndsAt, src: el.src, paused: el.paused };
+    }, play: play, pause: pausePlayback, select: select };
+  }catch(e){ /* the mini deck is a guest — never break the room */ }
+})();
+</script>
+<!-- REPORT-SNIPPET v1 (2026-12-19, Ryuichi directive — standing rule in
+     STUDIO-CHROME.md: "全カードに報告・リクエストフォーム"): the per-card
+     Report / Request entry shared across ALL STUDIO pages (portal, BRAIN,
+     PHOTOS / photo-wall, HANDS / signs, NOBEL, COCKTAILS, PAPERS, FILM,
+     medicine-guide, photo-coach, and every future room). Do not remove.
+     New STUDIO pages include this block before </body>, after the
+     LANG-SNIPPET block. New cards are built with the entry from the start.
+
+     Behaviour:
+     - Each card renders one small chip via
+         window.__STUDIO_REPORT_BTN__(surface, cardId, cardTitle)
+       (typically inside the card's detail view / panel, bound to the card
+       being shown). The chip is inline in the card's own flow — never
+       fixed-position — so it cannot overlap other information, and it
+       stays clear of the §3 / §3b reserved chrome bands by construction.
+     - Clicking opens ONE shared Google Form in a new tab with the Card
+       field prefilled as "surface | cardId | cardTitle", so the sender
+       only picks a type (入れてほしい情報 / バグ報告 / アップデート希望 /
+       修正依頼 / その他) and writes the message. Responses land in the
+       form's response inbox, which Ronly reads via the Forms connector.
+     - Form: "STUDIO カード 報告・リクエスト | STUDIO Card Report & Request"
+       formId 14FBjvKMNT4MGUu4bcuGBOZJ_ktzlThkZbmzivccHTDs
+       Card question entry.1596403552 (questionId 5f272f60, verified by a
+       live test submission 2026-12-19).
+     - The chip label follows localStorage "studio-lang" in all 10
+       languages (ja/en/ko/es/fr/zh/zht/pt/de/it) from the snippet's own
+       dictionary, so it works on pages with any of the STUDIO i18n
+       wirings. The Google Form body itself is bilingual ja/en (platform
+       constraint: question text is fixed at authoring time).
+-->
+<style>
+.studio-rpt-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;
+  font-size:11px;line-height:1.3;letter-spacing:.02em;padding:5px 11px;
+  border-radius:999px;border:1px solid rgba(140,140,140,.45);
+  background:rgba(127,127,127,.10);color:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;white-space:nowrap}
+.studio-rpt-btn:hover{background:rgba(127,127,127,.20)}
+.studio-rpt-btn svg{flex:none;display:block}
+.studio-rpt-wrap{margin-top:10px}
+/* card unification (2026-12-21): on narrow cards the longest labels
+   (e.g. DE "Melden / Wünschen") wrap inside the chip instead of
+   pushing it outside the card — a chip may never overflow its card */
+@media (max-width:620px){.studio-rpt-btn{white-space:normal;max-width:100%}}
+</style>
+<script>
+(function(){
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSebTCQQIVVt8AAU9rRVa0eDISQtyBpkN14BrClhLfMWQhAzDw/viewform';
+  var LBL={ja:'報告・リクエスト',en:'Report / Request',ko:'신고·요청',
+    es:'Reportar / Solicitar',fr:'Signaler / Demander',zh:'报告·请求',
+    zht:'報告·請求',pt:'Reportar / Pedir',de:'Melden / Wünschen',
+    it:'Segnala / Richiedi'};
+  var ICON='<svg width="11" height="12" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 13V1.5M2 2h8l-2.5 3L10 8.5H2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function lang(){try{return localStorage.getItem('studio-lang')||'ja';}catch(e){return 'ja';}}
+  function label(){return LBL[lang()]||LBL.en;}
+  window.__STUDIO_REPORT_URL__=function(surface,id,title){
+    var v=String(surface||'')+' | '+String(id||'')+' | '+String(title||'');
+    return FORM+'?entry.1596403552='+encodeURIComponent(v);};
+  window.__STUDIO_REPORT_BTN__=function(surface,id,title){
+    var v=String(surface||'')+' | '+String(id||'')+' | '+String(title||'');
+    return '<button type="button" class="studio-rpt-btn" data-rpt="'
+      +encodeURIComponent(v)+'" aria-label="'+label()+'">'+ICON
+      +'<span class="rpt-t">'+label()+'</span></button>';};
+  function applyLabels(){
+    var t=label(),bs=document.querySelectorAll('.studio-rpt-btn');
+    for(var i=0;i<bs.length;i++){
+      var s=bs[i].querySelector('.rpt-t'); if(s&&s.textContent!==t)s.textContent=t;
+      if(bs[i].getAttribute('aria-label')!==t)bs[i].setAttribute('aria-label',t);}}
+  window.__STUDIO_REPORT_APPLY__=applyLabels;
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('.studio-rpt-btn'):null;
+    if(!b)return;
+    var v=''; try{v=decodeURIComponent(b.getAttribute('data-rpt')||'');}catch(_){}
+    var parts=v.split(' | ');
+    window.open(window.__STUDIO_REPORT_URL__(parts[0]||'',parts[1]||'',parts.slice(2).join(' | ')),'_blank');});
+  var last=lang();
+  function tick(){var l=lang(); if(l!==last){last=l; applyLabels();}}
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',applyLabels);
+  else applyLabels();
+  window.addEventListener('storage',tick);
+  setInterval(tick,1000);
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){applyLabels();});
+    function watch(){if(document.body)mo.observe(document.body,{childList:true,subtree:true});}
+    if(document.readyState==='loading')
+      document.addEventListener('DOMContentLoaded',watch); else watch();}
+})();
+</script>
+<!-- PAGE-REPORT-SNIPPET v3 (2026-12-21, Ryuichi directive — standing spec
+     in STUDIO-CHROME.md 「全カードに報告・リクエストフォーム」):
+     the PAGE-LEVEL Report / Request entry shared across STUDIO pages.
+
+     2026-12-21 spec change: the floating always-visible pill of
+     v1.5/v2.5 (position:fixed next to the top-left cluster, placement
+     re-measured continuously) is ABOLISHED — Ryuichi: 「報告リクエスト
+     ボタン全ページ表示方法邪魔。目立たない配置にして、常に表示とかは
+     しなくて良い」. The entry is now ONE quiet static element at the
+     very end of the page (footer position, normal document flow):
+     it never follows the scroll, never overlaps content, and does
+     not assert itself on load — it is simply there when looked for.
+     Every page keeps the entry (removing it entirely is not allowed);
+     only the presentation changed. The per-card chips
+     (REPORT-SNIPPET.html) are unchanged.
+
+     Usage: paste this block before </body>, AFTER the REPORT-SNIPPET
+     block, and replace comics / COMICS 表紙の間 with the page's surface
+     name and title (the same values the old pill used). The chip is
+     rendered by window.__STUDIO_REPORT_BTN__(surface, 'page', title),
+     so the shared click handler (Google Form with
+     "surface | page | title" prefilled) and the 10-language label
+     sync apply as-is. On pages with a fixed bottom bar (e.g.
+     medicine-guide #runBar), the block measures the bar and adds
+     bottom padding so the entry stays reachable; the bar test only
+     counts short, wide elements sitting on the viewport's bottom
+     edge, so full-screen fixed shells/loaders never inflate it.
+-->
+<style>
+#studio-rpt-foot{display:flex;justify-content:center;margin:0;padding:22px 12px calc(26px + env(safe-area-inset-bottom,0px))}
+#studio-rpt-foot .studio-rpt-btn{opacity:.72}
+#studio-rpt-foot .studio-rpt-btn:hover{opacity:1}
+</style>
+<script>
+(function(){
+  var SURFACE='comics', TITLE='COMICS 表紙の間';
+  function bottomBarClearance(){
+    var extra=0, els=document.querySelectorAll('body *');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.id==='studio-rpt-foot') continue;
+      if(el.closest && el.closest('#studio-rpt-foot')) continue;
+      var cs=getComputedStyle(el);
+      if(cs.position==='fixed' && (cs.bottom==='0px'||cs.bottom==='0')){
+        var r=el.getBoundingClientRect();
+        if(r.height>0 && r.height<=160 && r.width>window.innerWidth*0.5 &&
+           r.bottom>=window.innerHeight-2 && r.top>=window.innerHeight*0.4 &&
+           r.height>extra) extra=r.height;
+      }
+    }
+    return extra;
+  }
+  function build(){
+    if(!window.__STUDIO_REPORT_BTN__) return false;
+    if(document.getElementById('studio-rpt-foot')) return true;
+    var d=document.createElement('div');
+    d.id='studio-rpt-foot';
+    d.innerHTML=window.__STUDIO_REPORT_BTN__(SURFACE,'page',TITLE);
+    document.body.appendChild(d);
+    applyClearance();
+    setTimeout(applyClearance,1200);
+    setTimeout(applyClearance,3000);
+    return true;
+  }
+  function applyClearance(){
+    var d=document.getElementById('studio-rpt-foot'); if(!d) return;
+    var ex=bottomBarClearance();
+    if(ex>0) d.style.paddingBottom='calc('+(26+ex+10)+'px + env(safe-area-inset-bottom,0px))';
+  }
+  var n=0, iv=setInterval(function(){ if(build()||++n>60){ clearInterval(iv); } },150);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ build(); });
+})();
+</script>
+<script>/* STUDIO offline (2026-12-21): register the root service worker so rooms visited once keep working offline. */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});}</script>
+</body>
+</html>
