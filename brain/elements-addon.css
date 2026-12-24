@@ -1,0 +1,9 @@
+/* BRAIN elements addon — additive styles for the injected sections
+   (.brain-elements), per INTEGRATION.md step 4. Does not override host CSS. */
+.brain-elements{margin-top:1.2em;border-top:1px solid rgba(127,127,127,.35);padding-top:.6em}
+.brain-el-section{padding:.5em 0}
+.brain-el-title{font-size:1rem;margin:0 0 .4em}
+.brain-el-prereq{margin:0;padding-left:1.1em;line-height:1.7}
+.brain-el-link{text-decoration:underline;cursor:pointer}
+.brain-el-shared{opacity:.75;font-size:.88em}
+.brain-el-text{margin:.3em 0;line-height:1.7}
