@@ -4949,7 +4949,7 @@ window.__AG_TEXT__ = {
               ch.port1.onmessage = function(ev){ fin(ev.data); };
               sw.postMessage({type:"studio-progress-query"}, [ch.port2]);
             }catch(e){ fin(null); return; }
-            setTimeout(function(){ fin(null); }, 2500);
+            setTimeout(function(){ fin(null); }, 25000);
           });
         }).catch(function(){ return null; });
       }
@@ -4962,9 +4962,12 @@ window.__AG_TEXT__ = {
           }
           if(!name) return null;
           return caches.open(name).then(function(c){
-            return c.match("/__studio-precache-progress-v3.json").then(function(r){
-              if(!r) return null;
-              return r.json().catch(function(){ return null; });
+            return c.match("/__studio-precache-progress-v5.json").then(function(r){
+              if(r) return r.json().catch(function(){ return null; });
+              return c.match("/__studio-precache-progress-v3.json").then(function(r3){
+                if(!r3) return null;
+                return r3.json().catch(function(){ return null; });
+              });
             });
           });
         }).catch(function(){ return null; });
@@ -5034,7 +5037,7 @@ window.__AG_TEXT__ = {
       if(gBtn && dlText && gStandalone()){
         document.addEventListener("studio-lang-change", function(){ gBtnRender(); });
         gBtnTick();
-        setInterval(function(){ if(!document.hidden) gBtnTick(); }, 5000);
+        setInterval(function(){ if(!document.hidden) gBtnTick(); }, 2500);
         document.addEventListener("visibilitychange", function(){ if(!document.hidden) gBtnTick(); });
       }
     }
@@ -10200,7 +10203,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       last = p;
       var total = p.total || 0;
       var saved = Math.min(p.saved || 0, total);
-      var pct = total ? Math.floor(saved * 100 / total) : 0;
+      var pct = total ? Math.round(saved * 100 / total) : 0;
       if(p.complete){
         if(flagAtStart === p.version){ bar.hidden = true; stop(); return; }
         label.textContent = T("gaugeLabel");
@@ -10217,7 +10220,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       /* Self-healing start: if the button was pressed but the
          worker never picked the start up (first-visit races),
          send it again, throttled. */
-      if(startedLocal && !p.fullStarted && Date.now() - lastSend > 5000) sendStart();
+      if(startedLocal && !p.started && !p.fullStarted && Date.now() - lastSend > 5000) sendStart();
       bar.hidden = false;
       btn.hidden = false;
       label.textContent = T("gaugeLabel");
@@ -10240,7 +10243,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
         if(lt) liveEl.textContent = lt;
       }
       if(saved !== lastSaved){ lastSaved = saved; lastMove = Date.now(); }
-      var saving = !!p.fullStarted || startedLocal;
+      var saving = !!p.started || !!p.fullStarted || startedLocal;
       var stalled = Date.now() - lastMove > 30000;
       if(saving && !stalled){
         btn.disabled = true;
