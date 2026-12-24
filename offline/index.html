@@ -82,12 +82,11 @@ function render(){
   updBtn.textContent=T(DICT.offline.updateBtn);
   if(!last){return;}
   var p=last;
-  var pct=p.total?Math.floor(100*p.saved/p.total):0;
-  var bpct=(p.totalBytes&&p.savedBytes!=null)?Math.floor(100*p.savedBytes/p.totalBytes):pct;
-  var status=p.complete?T(DICT.offline.complete):(p.fullStarted?T(DICT.offline.partial):T(DICT.offline.notStarted));
+  var pct=p.total?Math.round(100*p.saved/p.total):0;
+  var status=p.complete?T(DICT.offline.complete):((p.started||p.fullStarted)?T(DICT.offline.partial):T(DICT.offline.notStarted));
   var h='<div class="card"><div class="big">'+esc(status)+'</div>';
-  h+='<div class="bar"><i style="width:'+bpct+'%"></i></div>';
-  h+='<div class="kv"><span class="k">'+esc(T(DICT.offline.saved))+'</span><span class="v num">'+p.saved.toLocaleString()+" / "+p.total.toLocaleString()+" "+esc(T(DICT.offline.filesWord))+" ("+bpct+'%)</span></div>';
+  h+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
+  h+='<div class="kv"><span class="k">'+esc(T(DICT.offline.saved))+'</span><span class="v num">'+p.saved.toLocaleString()+" / "+p.total.toLocaleString()+" "+esc(T(DICT.offline.filesWord))+" ("+pct+'%)</span></div>';
   h+='<div class="kv"><span class="k">'+esc(T(DICT.offline.core))+'</span><span class="v num">'+p.coreSaved.toLocaleString()+" / "+p.coreTotal.toLocaleString()+'</span></div>';
   h+='<div class="kv"><span class="k">'+esc(T(DICT.offline.full))+'</span><span class="v num">'+p.fullSaved.toLocaleString()+" / "+p.fullTotal.toLocaleString()+'</span></div>';
   if(p.totalBytes)h+='<div class="kv"><span class="k">'+esc(T(DICT.offline.bytes))+'</span><span class="v num">'+fmtMB(p.savedBytes)+" / "+fmtMB(p.totalBytes)+'</span></div>';
@@ -104,13 +103,14 @@ function renderBreak(sizes,counts,est,state){
     h+='<div class="card"><div class="rlabel">'+esc(T(DICT.offline.breakdown))+'</div><table>'+rows.map(function(r){return '<tr><td>'+esc(r)+'</td><td class="num" style="text-align:right">'+fmtMB(byRoom[r])+'</td></tr>';}).join("")+'<tr><td><b>Total</b></td><td class="num" style="text-align:right"><b>'+fmtMB(tot)+'</b></td></tr></table></div>';}
   brk.innerHTML=h;
 }
+function refreshState(){ if(!("serviceWorker" in navigator))return; querySW().then(function(p){ if(p){last=p;render();} }); }
 function refresh(){ if(!("caches" in window)||!("serviceWorker" in navigator)){out.innerHTML='<p class="small">'+esc(T(DICT.offline.noCache))+'</p>';return;}
   querySW().then(function(p){ if(p){last=p;render();} });
   Promise.all([measureSizes(),navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().catch(function(){return null;}):Promise.resolve(null),measureState()]).then(function(r){renderBreak(r[0],null,r[1],r[2]);});
 }
-function sendStart(){function send(sw){try{sw.postMessage({type:"studio-full-start"});}catch(e){}} if(navigator.serviceWorker.controller)send(navigator.serviceWorker.controller); navigator.serviceWorker.ready.then(function(reg){var sw=reg.active||reg.waiting||reg.installing;if(sw&&sw!==navigator.serviceWorker.controller)send(sw);}).catch(function(){}); stateEl.textContent=T(DICT.offline.updating); if(poll)clearInterval(poll); poll=setInterval(refresh,2500); setTimeout(refresh,700);}
+function sendStart(){function send(sw){try{sw.postMessage({type:"studio-full-start"});}catch(e){}} if(navigator.serviceWorker.controller)send(navigator.serviceWorker.controller); navigator.serviceWorker.ready.then(function(reg){var sw=reg.active||reg.waiting||reg.installing;if(sw&&sw!==navigator.serviceWorker.controller)send(sw);}).catch(function(){}); stateEl.textContent=T(DICT.offline.updating); if(poll)clearInterval(poll); poll=setInterval(refreshState,2500); setTimeout(refresh,700);}
 updBtn.addEventListener("click",sendStart);
-applyStatic();render();refresh();
+applyStatic();render();refresh();setInterval(refreshState,2500);
 </script>
 <!-- PTR-SNIPPET v1.3 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. v1.3 (2026-12-19, panel-close fix): touches starting inside an open overlay panel (#studio-acct-panel, #bgmPanel, #studio-lang-menu) are hard-excluded too, zones included — a pull that begins inside a panel must never reload the page and destroy what is being typed in it. v1.4 (2026-12-23): touches are also ignored while the STUDIO customize editor is open (body.scz-editing / window.__sczEditing) -- a downward drag that reorders cards near the top of the portal must never reload the page mid-edit. -->
 <style>
