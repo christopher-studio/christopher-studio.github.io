@@ -1847,25 +1847,6 @@ html[data-pr-season="summer"] #prAmb{filter:saturate(1.15)}
 .pr-share select{background:var(--coal,#17181C);color:var(--bone,#EDE8DC);border:1.5px solid var(--edge,#2A2B31);border-radius:10px;padding:8px 10px;font-size:13.5px}
 .pr-share button{background:var(--rec,#FF3B30);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
 .pr-note{font-size:12px;color:var(--dim,#A79F8E);line-height:1.6;margin-top:6px}
-/* ---- bottom control row (2026-12-23, Ryuichi order): the customize
-   entry, the room-card export and the app-icon picker share ONE design
-   — the customize head (dark panel, mono caps kick, bold title, right
-   chevron) — start collapsed, and sit side by side in a single row. ---- */
-.ctrl-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;width:min(1060px,100%);max-width:1060px;margin:26px auto 8px;padding:0 clamp(12px,3vw,28px);box-sizing:border-box;position:relative;z-index:1}
-.ctrl-row>.scz-settings,.ctrl-row>#prShare,.ctrl-row>.sip{flex:1 1 300px;min-width:0;margin:0}
-.ctrl-row>.scz-settings{max-width:none}
-.ctrl-panel{background:#131418;border:1px solid #2B2C33;border-radius:16px;color:#EDE8DC;font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif}
-.ctrl-row>#prShare{width:auto;padding:15px 18px 13px}
-.ctrl-row>#prShare.ctrl-collapsed{padding:12px 18px}
-.ctrl-row>.sip{max-width:none;background:#131418;border:1px solid #2B2C33;padding:15px 18px 13px}
-.ctrl-row>.sip.sip-collapsed{padding:12px 18px}
-.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
-.ctrl-head::after{content:"\25B8";font-size:12px;color:#A79F8E;flex:none;transition:transform .18s ease}
-.ctrl-panel:not(.ctrl-collapsed) .ctrl-head::after,.sip:not(.sip-collapsed) .ctrl-head::after{transform:rotate(90deg)}
-.ctrl-kick{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;letter-spacing:.26em;color:#FFB340}
-.ctrl-row .ctrl-title{font-family:"Bricolage Grotesque","Avenir Next",sans-serif;font-size:clamp(18px,2.6vw,23px);font-weight:800;line-height:1.15;letter-spacing:normal;margin:4px 0 0;color:#EDE8DC}
-#prShare.ctrl-collapsed .ctrl-body{display:none}
-.sip.sip-collapsed .ctrl-body{display:none}
 #prAppSlot{margin-top:26px}
 #prAppSlot #appGuideBtn{position:static!important;transform:none!important}
 #prBgmLab{display:inline-block;margin-left:10px;font-family:var(--mono,monospace);font-size:9.5px;letter-spacing:.14em;color:var(--dim,#A79F8E)}
@@ -2895,15 +2876,45 @@ body.sq .tile-sub{height:32px}
 @media (prefers-reduced-motion: reduce){
   #cardInW .logo-art .mot-spot{animation:none!important}
 }
+/* icon fix 2026-12-23: the easel breathes (a barely-there float) and a
+   light pass crosses the little canvas; the whole-card tilt is damped
+   in the portal-iconfix block, so the living motion lives in the icon */
+#cardInW .logo-art .art-easel{transform-box:fill-box;transform-origin:50% 100%;animation:artFloat 6.5s ease-in-out infinite}
+@keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+#cardInW .logo-art .art-sheen{animation:artSheen 7.5s ease-in-out infinite}
+@keyframes artSheen{0%,55%{transform:translateX(-48px);opacity:0}63%{opacity:.9}80%,100%{transform:translateX(54px);opacity:0}}
+[data-logo="art"]:hover .art-sheen{animation-duration:3.4s}
+@media (prefers-reduced-motion: reduce){
+  #cardInW .logo-art .art-easel,#cardInW .logo-art .art-sheen{animation:none!important}
+}
 
+    </style>
+    <style id="portal-iconfix-2026-12-23">
+/* ===== icon fix 2026-12-23 (ART / LAW / CIV doors only) =====
+   The pointer tilt on these three doors is damped to under a third so
+   the lettering never leans far enough to look warped, and the logo
+   face's parallax drift is damped with it — the living motion moves
+   inside the icons themselves (per-card style blocks). The caption
+   block is inset so its lowest line and the LAW report chip clear the
+   bottom-left corner screw, and the two light doors get the dark
+   plate ink their light siblings (HANDS / PAPERS / MANNER) already
+   carry, so the STUDIO word on their plates actually reads. */
+a.card:has(#cardInW).lux-tilt,a.card:has(#cardInL).lux-tilt,a.card:has(#cardInG).lux-tilt{transform:perspective(1200px) rotateX(calc(var(--lrx,0deg)*.3)) rotateY(calc(var(--lry,0deg)*.3))}
+a.card:has(#cardInW) .logo-box,a.card:has(#cardInL) .logo-box,a.card:has(#cardInG) .logo-box{transform:translate3d(calc(var(--lpx,0px)*.3),calc(var(--lpy,0px)*.3),0)}
+body.sq #cardInW .tile-main,body.sq #cardInL .tile-main,body.sq #cardInG .tile-main{padding-left:30px}
+@media (max-width:899px){body.sq #cardInL .studio-rpt-wrap{right:27px}}
+#cardInL .roomplate .no{color:#252E49}
+#cardInG .roomplate .no{color:#272C49}
     </style>
 <!-- ================= STUDIO W · ART (世界のアート図鑑) =================
      Portal card patch for the ART room (art/).
      Insert as a new card in the portal card grid, after the last room card.
      Same size / 2-column grid as every other card — no size overrides.
-     Title art: the A of ART is a gilt picture frame holding a tiny painted
-     canvas (sky gradient + a dark hill line + craquelure); a soft gallery
-     spotlight sweeps across the frame, gilt glints. R and T are plain letters.
+     Title art: the A of ART is a gilt-framed canvas standing on a wooden
+     easel — the easel's splayed legs and ledge are the A's own skeleton,
+     so the symbol reads as the letter; the canvas holds a tiny painted
+     landscape (sky gradient, sun, hill lines, craquelure), a light pass
+     crosses it, and R and T are engraved museum capitals in gilt bone.
      Requires: card-art.css (append to portal CSS) and the i18n keys in
      i18n-keys.json (merge into window.__STUDIO_DICT__).
      Base portal recorded in ../RECORD.md (raw main md5 at build time).
@@ -2923,7 +2934,7 @@ body.sq .tile-sub{height:32px}
         </div>
 
         <div class="logo-stage st-w">
-          <div class="logo-box has-compact" data-logo="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-art" role="img" aria-label="ART"><defs><clipPath id="artClipW"><rect x="6" y="14" width="548" height="92" rx="10"/></clipPath><linearGradient id="artSkyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA3BF"/><stop offset=".55" stop-color="#D9C08A"/><stop offset="1" stop-color="#5C4A2E"/></linearGradient></defs><rect x="6" y="14" width="548" height="92" rx="10" fill="#221E1A" stroke="#4A3F2A" stroke-width="2"/><g clip-path="url(#artClipW)"><polygon points="196,14 268,14 226,106 154,106" fill="#F5E7BC" opacity=".07" class="mot-spot"/><g transform="translate(196 60)"><rect x="-27" y="-31" width="54" height="62" fill="none" stroke="#C19A3D" stroke-width="5"/><rect x="-21" y="-25" width="42" height="50" fill="url(#artSkyW)"/><path d="M-21 12 Q-8 2 2 9 T21 6 L21 25 L-21 25 Z" fill="#3A3125"/><path d="M-14 -18 L-4 4 M-2 -22 L4 8 M8 -14 L14 10" stroke="#2E2A24" stroke-width=".7" opacity=".5" fill="none"/></g><text x="238" y="82" font-family="'Bricolage Grotesque',sans-serif" font-size="56" font-weight="800" letter-spacing="5" fill="#EFE7D3">RT</text></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 118" class="logo-compact logo-art" role="img" aria-label="ART"><defs><clipPath id="artClipWC"><rect x="4" y="6" width="292" height="106" rx="10"/></clipPath><linearGradient id="artSkyWC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA3BF"/><stop offset=".55" stop-color="#D9C08A"/><stop offset="1" stop-color="#5C4A2E"/></linearGradient></defs><rect x="4" y="6" width="292" height="106" rx="10" fill="#221E1A" stroke="#4A3F2A" stroke-width="2"/><g clip-path="url(#artClipWC)"><polygon points="86,6 140,6 112,112 60,112" fill="#F5E7BC" opacity=".07" class="mot-spot"/><g transform="translate(96 59)"><rect x="-25" y="-29" width="50" height="58" fill="none" stroke="#C19A3D" stroke-width="4.6"/><rect x="-19" y="-23" width="38" height="46" fill="url(#artSkyWC)"/><path d="M-19 11 Q-7 2 2 8 T19 5 L19 23 L-19 23 Z" fill="#3A3125"/><path d="M-12 -16 L-3 3 M0 -20 L4 7" stroke="#2E2A24" stroke-width=".7" opacity=".5" fill="none"/></g><text x="132" y="80" font-family="'Bricolage Grotesque',sans-serif" font-size="52" font-weight="800" letter-spacing="3" fill="#EFE7D3">RT</text></g></svg></div>
+          <div class="logo-box has-compact" data-logo="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-art" role="img" aria-label="ART"><defs><clipPath id="artClipW"><rect x="6" y="14" width="548" height="92" rx="10"/></clipPath><clipPath id="artCv2"><rect x="175" y="29" width="42" height="33"/></clipPath><linearGradient id="artWall2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2820"/><stop offset="1" stop-color="#1D1A16"/></linearGradient><linearGradient id="artGold2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D47A"/><stop offset=".48" stop-color="#C19A3D"/><stop offset="1" stop-color="#8A6410"/></linearGradient><linearGradient id="artWood2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6A3C"/><stop offset="1" stop-color="#5E4525"/></linearGradient><linearGradient id="artSky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E97BC"/><stop offset=".55" stop-color="#D9C08A"/><stop offset="1" stop-color="#6B5433"/></linearGradient><linearGradient id="artSheen2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6D8" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6D8" stop-opacity=".5"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></linearGradient><linearGradient id="artInk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFDA"/><stop offset="1" stop-color="#DDBB6E"/></linearGradient></defs><rect x="6" y="14" width="548" height="92" rx="10" fill="url(#artWall2)" stroke="#4A3F2A" stroke-width="2"/><g clip-path="url(#artClipW)"><polygon points="148,14 252,14 234,106 166,106" fill="#F5E7BC" opacity=".07" class="mot-spot"/><g class="art-easel"><ellipse cx="196" cy="103" rx="40" ry="4" fill="#000" opacity=".35"/><path d="M196 24 L212 101" stroke="#3E2F1D" stroke-width="5" stroke-linecap="round"/><path d="M196 20 L162 103 M196 20 L230 103" stroke="url(#artWood2)" stroke-width="6.5" stroke-linecap="round"/><path d="M172 88 H220" stroke="#4E3A20" stroke-width="4" stroke-linecap="round"/><rect x="160" y="70" width="72" height="6" rx="3" fill="#6E5230" stroke="#3E2F1D" stroke-width=".6"/><rect x="168" y="22" width="56" height="47" fill="url(#artGold2)"/><rect x="172" y="26" width="48" height="39" fill="none" stroke="#F7E9BE" stroke-width="1" opacity=".65"/><rect x="175" y="29" width="42" height="33" fill="url(#artSky2)"/><circle cx="187" cy="40" r="4" fill="#F8E5A8"/><path d="M175 51 Q187 43 196 49 T217 47 L217 62 L175 62 Z" fill="#3A3125"/><path d="M175 56 Q189 50 200 55 T217 53 L217 62 L175 62 Z" fill="#57482F" opacity=".85"/><path d="M182 32 L188 45 M196 31 L200 46 M208 34 L211 47" stroke="#2E2A24" stroke-width=".6" opacity=".4" fill="none"/><g clip-path="url(#artCv2)"><rect class="art-sheen" x="198" y="27" width="13" height="37" fill="url(#artSheen2)"/></g><circle cx="196" cy="19" r="3.2" fill="url(#artGold2)" stroke="#6E5210" stroke-width=".6"/></g><text x="241.2" y="85.6" font-family="Georgia,'Times New Roman',serif" font-size="58" font-weight="700" letter-spacing="4" fill="#000" opacity=".45">RT</text><text x="240" y="84" font-family="Georgia,'Times New Roman',serif" font-size="58" font-weight="700" letter-spacing="4" fill="url(#artInk2)">RT</text></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 118" class="logo-compact logo-art" role="img" aria-label="ART"><defs><clipPath id="artClipWC"><rect x="4" y="6" width="292" height="106" rx="10"/></clipPath><clipPath id="artCv2C"><rect x="79" y="30" width="34" height="31"/></clipPath><linearGradient id="artWall2C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2820"/><stop offset="1" stop-color="#1D1A16"/></linearGradient><linearGradient id="artGold2C" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D47A"/><stop offset=".48" stop-color="#C19A3D"/><stop offset="1" stop-color="#8A6410"/></linearGradient><linearGradient id="artWood2C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6A3C"/><stop offset="1" stop-color="#5E4525"/></linearGradient><linearGradient id="artSky2C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E97BC"/><stop offset=".55" stop-color="#D9C08A"/><stop offset="1" stop-color="#6B5433"/></linearGradient><linearGradient id="artSheen2C" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6D8" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6D8" stop-opacity=".5"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></linearGradient><linearGradient id="artInk2C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFDA"/><stop offset="1" stop-color="#DDBB6E"/></linearGradient></defs><rect x="4" y="6" width="292" height="106" rx="10" fill="url(#artWall2C)" stroke="#4A3F2A" stroke-width="2"/><g clip-path="url(#artClipWC)"><polygon points="58,6 138,6 122,112 48,112" fill="#F5E7BC" opacity=".07" class="mot-spot"/><g class="art-easel"><ellipse cx="96" cy="103" rx="34" ry="3.5" fill="#000" opacity=".35"/><path d="M96 26 L108 100" stroke="#3E2F1D" stroke-width="4.5" stroke-linecap="round"/><path d="M96 22 L66 102 M96 22 L126 102" stroke="url(#artWood2C)" stroke-width="6" stroke-linecap="round"/><path d="M74 86 H118" stroke="#4E3A20" stroke-width="3.6" stroke-linecap="round"/><rect x="64" y="68" width="64" height="6" rx="3" fill="#6E5230" stroke="#3E2F1D" stroke-width=".6"/><rect x="72" y="24" width="48" height="44" fill="url(#artGold2C)"/><rect x="76" y="28" width="40" height="36" fill="none" stroke="#F7E9BE" stroke-width="1" opacity=".65"/><rect x="79" y="30" width="34" height="31" fill="url(#artSky2C)"/><circle cx="90" cy="40" r="3.6" fill="#F8E5A8"/><path d="M79 50 Q89 43 96 48 T113 46 L113 61 L79 61 Z" fill="#3A3125"/><path d="M79 54 Q90 49 99 53 T113 52 L113 61 L79 61 Z" fill="#57482F" opacity=".85"/><path d="M85 33 L90 44 M98 32 L101 45" stroke="#2E2A24" stroke-width=".6" opacity=".4" fill="none"/><g clip-path="url(#artCv2C)"><rect class="art-sheen" x="94" y="28" width="12" height="35" fill="url(#artSheen2C)"/></g><circle cx="96" cy="21" r="3" fill="url(#artGold2C)" stroke="#6E5210" stroke-width=".6"/></g><text x="131.2" y="83.6" font-family="Georgia,'Times New Roman',serif" font-size="54" font-weight="700" letter-spacing="3" fill="#000" opacity=".45">RT</text><text x="130" y="82" font-family="Georgia,'Times New Roman',serif" font-size="54" font-weight="700" letter-spacing="3" fill="url(#artInk2C)">RT</text></g></svg></div>
           <div class="mot-sweep" aria-hidden="true"></div>
         </div>
 
@@ -2997,14 +3008,25 @@ body.sq .tile-sub{height:32px}
          Added 2026-12-23 (law-room lane): Japan's six codes retold through
          scenes of everyday life, with the actual statute text and how other
          countries handle the same moment. Title art follows the settled
-         letter-replacement grammar: the A of LAW is the scales of justice,
-         navy / gold / paper palette matching the room. -->
+         letter-replacement grammar: the A of LAW is the scales of justice
+         whose stand is an A-frame (two bronze struts + crossbar = the
+         letter's skeleton); pans swing from the beam ends in opposite
+         phase. Navy / gold / paper palette matching the room. -->
     <style id="law-card-style">
       #cardInL{background:linear-gradient(160deg,#FBF7EC,#F1E8D2)}
       #cardInL{--acc:#B8862B;color:#1D2433}
-      .law-scales{transform-origin:280px 55px;animation:lawsway 6s ease-in-out infinite}
-      @keyframes lawsway{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
-      @media (prefers-reduced-motion: reduce){.law-scales{animation:none}}
+      /* icon fix 2026-12-23: the stand is an A-frame now, so only the
+         pans move — each pan swings from its own beam end, in opposite
+         phase, the way a real balance settles; the finial breathes */
+      .law-pan-l{transform-origin:172px 30px;animation:lawPan 5.6s ease-in-out infinite alternate}
+      .law-pan-r{transform-origin:388px 30px;animation:lawPan 5.6s ease-in-out -2.8s infinite alternate}
+      .law-pan-lc{transform-origin:88px 27.75px;animation:lawPan 5.6s ease-in-out infinite alternate}
+      .law-pan-rc{transform-origin:212px 27.75px;animation:lawPan 5.6s ease-in-out -2.8s infinite alternate}
+      @keyframes lawPan{from{transform:rotate(1.25deg)}to{transform:rotate(-1.25deg)}}
+      .law-finial{transform-box:fill-box;transform-origin:center;animation:lawGlow 4.8s ease-in-out infinite}
+      @keyframes lawGlow{0%,100%{opacity:.7}50%{opacity:1}}
+      [data-logo="law"]:hover .law-pan-l,[data-logo="law"]:hover .law-pan-r,[data-logo="law"]:hover .law-pan-lc,[data-logo="law"]:hover .law-pan-rc{animation-duration:2.6s}
+      @media (prefers-reduced-motion: reduce){.law-pan-l,.law-pan-r,.law-pan-lc,.law-pan-rc,.law-finial{animation:none}}
     </style>
     <a class="card rv tilt-c" style="--d:.82s" href="law/" aria-label="Enter Studio L, LAW, the plain-words six codes — everyday scenes from shopping to SNS, each with the real statute text, a legal-studies view and how other countries handle the same moment">
       <span class="plate back" aria-hidden="true"></span>
@@ -3021,7 +3043,7 @@ body.sq .tile-sub{height:32px}
         </div>
 
         <div class="logo-stage st-l">
-          <div class="logo-box has-compact" data-logo="law"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-law" role="img" aria-label="LAW"><g font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="#1E2A44"><text x="88" y="82" font-size="62" text-anchor="middle">L</text><text x="472" y="82" font-size="62" text-anchor="middle">W</text></g><g class="law-scales"><g stroke="#B8862B" stroke-width="5" stroke-linecap="round"><path d="M280 26 V84" fill="none"/><path d="M224 36 H336" fill="none"/><path d="M224 36 L206 66 M224 36 L242 66" fill="none"/><path d="M336 36 L318 66 M336 36 L354 66" fill="none"/></g><path d="M192 66 A32 12 0 0 0 256 66 Z" fill="#B8862B"/><path d="M304 66 A32 12 0 0 0 368 66 Z" fill="#B8862B"/><circle cx="280" cy="20" r="7" fill="#B8862B"/><path d="M258 92 H302" stroke="#B8862B" stroke-width="6" stroke-linecap="round"/></g><g transform="rotate(-1.2 280 100)"><rect x="-6" y="90" width="572" height="18" fill="#1E2A44"/><text x="280" y="103.5" font-size="11" font-weight="700" letter-spacing="3.5" fill="#F6F1E7" text-anchor="middle">暮らしの場面で読む · THE SIX CODES IN PLAIN WORDS</text></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 118" class="logo-compact logo-law" role="img" aria-label="LAW"><g font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="#1E2A44"><text x="42" y="76" font-size="52" text-anchor="middle">L</text><text x="258" y="76" font-size="52" text-anchor="middle">W</text></g><g class="law-scales"><g stroke="#B8862B" stroke-width="5" stroke-linecap="round"><path d="M150 24 V78" fill="none"/><path d="M102 33 H198" fill="none"/><path d="M102 33 L88 58 M102 33 L116 58" fill="none"/><path d="M198 33 L184 58 M198 33 L212 58" fill="none"/></g><path d="M76 58 A26 10 0 0 0 128 58 Z" fill="#B8862B"/><path d="M172 58 A26 10 0 0 0 224 58 Z" fill="#B8862B"/><circle cx="150" cy="18" r="6" fill="#B8862B"/><path d="M132 86 H168" stroke="#B8862B" stroke-width="6" stroke-linecap="round"/></g><g transform="rotate(-1.2 150 98)"><rect x="-4" y="90" width="308" height="16" fill="#1E2A44"/><text x="150" y="102" font-size="10.5" font-weight="700" letter-spacing="3" fill="#F6F1E7" text-anchor="middle">やさしい六法</text></g></svg></div>
+          <div class="logo-box has-compact" data-logo="law"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-law" role="img" aria-label="LAW"><defs><linearGradient id="lawGold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFCB6D"/><stop offset=".55" stop-color="#C79A35"/><stop offset="1" stop-color="#8A6410"/></linearGradient><radialGradient id="lawPan2" cx=".5" cy=".25" r=".95"><stop offset="0" stop-color="#F2D67E"/><stop offset=".6" stop-color="#C79A35"/><stop offset="1" stop-color="#7C5410"/></radialGradient><linearGradient id="lawStand2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#96702A"/><stop offset="1" stop-color="#5E430C"/></linearGradient><linearGradient id="lawInk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3A63"/><stop offset="1" stop-color="#141F38"/></linearGradient></defs><g font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="url(#lawInk2)" stroke="#0E1730" stroke-width=".8" paint-order="stroke"><text x="88" y="82" font-size="62" text-anchor="middle">L</text><text x="472" y="82" font-size="62" text-anchor="middle">W</text></g><g><path d="M280 24 L234 88 M280 24 L326 88" stroke="url(#lawStand2)" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M256 64 H304" stroke="url(#lawStand2)" stroke-width="5.5" stroke-linecap="round"/><rect x="226" y="86" width="108" height="8" rx="4" fill="url(#lawStand2)"/><g class="law-pan-l"><path d="M172 33 L152 58 M172 33 L192 58" stroke="#8A6410" stroke-width="1.8" fill="none"/><path d="M148 58 A24 11 0 0 0 196 58 Z" fill="url(#lawPan2)"/><ellipse cx="172" cy="58" rx="24" ry="4" fill="#8A6410" opacity=".5"/><path d="M157 63 A16 6.5 0 0 0 187 63" stroke="#F7E9BE" stroke-width="1.4" opacity=".7" fill="none"/></g><g class="law-pan-r"><path d="M388 33 L368 58 M388 33 L408 58" stroke="#8A6410" stroke-width="1.8" fill="none"/><path d="M364 58 A24 11 0 0 0 412 58 Z" fill="url(#lawPan2)"/><ellipse cx="388" cy="58" rx="24" ry="4" fill="#8A6410" opacity=".5"/><path d="M373 63 A16 6.5 0 0 0 403 63" stroke="#F7E9BE" stroke-width="1.4" opacity=".7" fill="none"/></g><rect x="172" y="27" width="216" height="6" rx="3" fill="url(#lawGold2)"/><circle cx="172" cy="30" r="4" fill="url(#lawGold2)" stroke="#7C5410" stroke-width=".7"/><circle cx="388" cy="30" r="4" fill="url(#lawGold2)" stroke="#7C5410" stroke-width=".7"/><circle cx="280" cy="30" r="5" fill="#8A6410" stroke="#F0D47A" stroke-width="1"/><g class="law-finial"><path d="M280 6 L285.5 18 L280 25 L274.5 18 Z" fill="url(#lawGold2)" stroke="#7C5410" stroke-width=".7"/></g><path d="M280 20 V27" stroke="#8A6410" stroke-width="3"/></g><g transform="rotate(-1.2 280 100)"><rect x="-6" y="90" width="572" height="18" fill="#1E2A44"/><text x="280" y="103.5" font-size="11" font-weight="700" letter-spacing="3.5" fill="#F6F1E7" text-anchor="middle">暮らしの場面で読む · THE SIX CODES IN PLAIN WORDS</text></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 118" class="logo-compact logo-law" role="img" aria-label="LAW"><defs><linearGradient id="lawGold2C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFCB6D"/><stop offset=".55" stop-color="#C79A35"/><stop offset="1" stop-color="#8A6410"/></linearGradient><radialGradient id="lawPan2C" cx=".5" cy=".25" r=".95"><stop offset="0" stop-color="#F2D67E"/><stop offset=".6" stop-color="#C79A35"/><stop offset="1" stop-color="#7C5410"/></radialGradient><linearGradient id="lawStand2C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#96702A"/><stop offset="1" stop-color="#5E430C"/></linearGradient><linearGradient id="lawInk2C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3A63"/><stop offset="1" stop-color="#141F38"/></linearGradient></defs><g font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="url(#lawInk2C)" stroke="#0E1730" stroke-width=".7" paint-order="stroke"><text x="42" y="76" font-size="52" text-anchor="middle">L</text><text x="258" y="76" font-size="52" text-anchor="middle">W</text></g><g><path d="M150 22 L124 86 M150 22 L176 86" stroke="url(#lawStand2C)" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M133 62 H167" stroke="url(#lawStand2C)" stroke-width="5" stroke-linecap="round"/><rect x="116" y="84" width="68" height="7" rx="3.5" fill="url(#lawStand2C)"/><g class="law-pan-lc"><path d="M88 30.5 L72 54 M88 30.5 L104 54" stroke="#8A6410" stroke-width="1.6" fill="none"/><path d="M68 54 A20 9 0 0 0 108 54 Z" fill="url(#lawPan2C)"/><ellipse cx="88" cy="54" rx="20" ry="3.4" fill="#8A6410" opacity=".5"/><path d="M75 58.5 A13 5.5 0 0 0 101 58.5" stroke="#F7E9BE" stroke-width="1.2" opacity=".7" fill="none"/></g><g class="law-pan-rc"><path d="M212 30.5 L196 54 M212 30.5 L228 54" stroke="#8A6410" stroke-width="1.6" fill="none"/><path d="M192 54 A20 9 0 0 0 232 54 Z" fill="url(#lawPan2C)"/><ellipse cx="212" cy="54" rx="20" ry="3.4" fill="#8A6410" opacity=".5"/><path d="M199 58.5 A13 5.5 0 0 0 225 58.5" stroke="#F7E9BE" stroke-width="1.2" opacity=".7" fill="none"/></g><rect x="88" y="25" width="124" height="5.5" rx="2.75" fill="url(#lawGold2C)"/><circle cx="88" cy="27.75" r="3.4" fill="url(#lawGold2C)" stroke="#7C5410" stroke-width=".6"/><circle cx="212" cy="27.75" r="3.4" fill="url(#lawGold2C)" stroke="#7C5410" stroke-width=".6"/><circle cx="150" cy="27.75" r="4.4" fill="#8A6410" stroke="#F0D47A" stroke-width=".9"/><g class="law-finial"><path d="M150 5 L154.5 16 L150 22 L145.5 16 Z" fill="url(#lawGold2C)" stroke="#7C5410" stroke-width=".6"/></g><path d="M150 18 V25" stroke="#8A6410" stroke-width="2.6"/></g><g transform="rotate(-1.2 150 98)"><rect x="-4" y="90" width="308" height="16" fill="#1E2A44"/><text x="150" y="102" font-size="10.5" font-weight="700" letter-spacing="3" fill="#F6F1E7" text-anchor="middle">やさしい六法</text></g></svg></div>
           <div class="mot-sweep" aria-hidden="true"></div>
         </div>
 
@@ -3043,14 +3065,31 @@ body.sq .tile-sub{height:32px}
          practical how-to cards (quantities, success signs, failure fixes)
          and a history-of-science view on every card. Title art follows
          the settled letter-replacement grammar: the I of CIV is a
-         technology tree rising to a star, indigo / gold / paper palette
-         matching the room. -->
+         technology tree built as a capital I (canopy bar = top serif,
+         ground line = bottom serif), a flame at its roots (fire, the
+         first technology) and a star at its crown; indigo / gold /
+         paper palette matching the room. -->
     <style id="civ-card-style">
       #cardInG{background:linear-gradient(160deg,#F7F1DE,#E9DFC4)}
       #cardInG{--acc:#B98A1D;color:#232842}
-      .civ-star{transform-origin:280px 18px;animation:civpulse 5s ease-in-out infinite}
-      @keyframes civpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-      @media (prefers-reduced-motion: reduce){.civ-star{animation:none}}
+      /* icon fix 2026-12-23: the tree is a capital I now (canopy bar =
+         top serif, ground line = bottom serif); nodes twinkle, a light
+         rises from the flame at the roots to the star, the flame
+         flickers. Star pulse origin is set per variant (the old single
+         origin sat off-centre in the compact art and made it drift) */
+      .logo-svg.logo-civ .civ-star{transform-origin:280px 13px;animation:civpulse 5s ease-in-out infinite}
+      .logo-compact.logo-civ .civ-star{transform-origin:150px 13px;animation:civpulse 5s ease-in-out infinite}
+      @keyframes civpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+      .civ-node{animation:civTw 3.8s ease-in-out infinite}
+      @keyframes civTw{0%,100%{opacity:.5}50%{opacity:1}}
+      .civ-rise{animation:civRise 5.2s linear infinite}
+      @keyframes civRise{0%{transform:translateY(0);opacity:0}14%{opacity:.95}72%{opacity:.85}100%{transform:translateY(-58px);opacity:0}}
+      .civ-rise-c{animation:civRiseC 5.2s linear infinite}
+      @keyframes civRiseC{0%{transform:translateY(0);opacity:0}14%{opacity:.95}72%{opacity:.85}100%{transform:translateY(-56px);opacity:0}}
+      .civ-flame{transform-box:fill-box;transform-origin:50% 100%;animation:civFl 1.9s ease-in-out infinite alternate}
+      @keyframes civFl{from{transform:scaleY(1) skewX(0deg)}to{transform:scaleY(1.1) skewX(-2.5deg)}}
+      [data-logo="civ"]:hover .civ-rise,[data-logo="civ"]:hover .civ-rise-c{animation-duration:2.4s}
+      @media (prefers-reduced-motion: reduce){.civ-star,.civ-node,.civ-rise,.civ-rise-c,.civ-flame{animation:none}}
     </style>
     <a class="card rv tilt-c" style="--d:.86s" href="civ/" aria-label="Enter Studio G, CIV, the civilization roadmap — a tech tree of 136 technologies from fire to spacecraft, each with a practical how-to card and a history-of-science view">
       <span class="plate back" aria-hidden="true"></span>
@@ -3067,7 +3106,7 @@ body.sq .tile-sub{height:32px}
         </div>
 
         <div class="logo-stage st-g">
-          <div class="logo-box has-compact" data-logo="civ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-civ" role="img" aria-label="CIV"><g font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="#232842"><text x="88" y="82" font-size="62" text-anchor="middle">C</text><text x="472" y="82" font-size="62" text-anchor="middle">V</text></g><g stroke="#8A6410" stroke-width="4" stroke-linecap="round"><path d="M280 86 V50" fill="none"/><path d="M280 66 L240 52" fill="none"/><path d="M280 66 L320 52" fill="none"/><path d="M280 50 L258 32" fill="none"/><path d="M280 50 L302 32" fill="none"/></g><g fill="#B98A1D"><circle cx="240" cy="50" r="6"/><circle cx="320" cy="50" r="6"/><circle cx="256" cy="30" r="6"/><circle cx="304" cy="30" r="6"/></g><g class="civ-star"><path d="M280 4 L283.5 14.5 L294 18 L283.5 21.5 L280 32 L276.5 21.5 L266 18 L276.5 14.5 Z" fill="#B98A1D"/></g><g transform="rotate(-1.2 280 100)"><rect x="-6" y="90" width="572" height="18" fill="#232842"/><text x="280" y="103.5" font-size="10" font-weight="700" letter-spacing="2.5" fill="#F6F1E7" text-anchor="middle">文明ロードマップ · FROM FIRE TO SPACECRAFT</text></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 118" class="logo-compact logo-civ" role="img" aria-label="CIV"><g font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="#232842"><text x="42" y="76" font-size="52" text-anchor="middle">C</text><text x="258" y="76" font-size="52" text-anchor="middle">V</text></g><g stroke="#8A6410" stroke-width="4" stroke-linecap="round"><path d="M150 80 V48" fill="none"/><path d="M150 62 L118 50" fill="none"/><path d="M150 62 L182 50" fill="none"/><path d="M150 48 L132 32" fill="none"/><path d="M150 48 L168 32" fill="none"/></g><g fill="#B98A1D"><circle cx="116" cy="48" r="5"/><circle cx="184" cy="48" r="5"/><circle cx="130" cy="30" r="5"/><circle cx="170" cy="30" r="5"/><path d="M150 2 L152.8 10.2 L161 13 L152.8 15.8 L150 24 L147.2 15.8 L139 13 L147.2 10.2 Z"/></g><g transform="rotate(-1.2 150 98)"><rect x="-4" y="90" width="308" height="16" fill="#232842"/><text x="150" y="102" font-size="10.5" font-weight="700" letter-spacing="3" fill="#F6F1E7" text-anchor="middle">文明ロードマップ</text></g></svg></div>
+          <div class="logo-box has-compact" data-logo="civ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" class="logo-svg logo-civ" role="img" aria-label="CIV"><defs><linearGradient id="civTrunk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A87C22"/><stop offset="1" stop-color="#5E430C"/></linearGradient><radialGradient id="civNode2" cx=".42" cy=".38" r=".8"><stop offset="0" stop-color="#FFEFB5"/><stop offset=".55" stop-color="#E3B84F"/><stop offset="1" stop-color="#A87C22"/></radialGradient><linearGradient id="civInk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#323A68"/><stop offset="1" stop-color="#171D33"/></linearGradient><radialGradient id="civFlame2" cx=".5" cy=".75" r=".75"><stop offset="0" stop-color="#FFD76A"/><stop offset=".55" stop-color="#F08A2E"/><stop offset="1" stop-color="#D84E1E"/></radialGradient></defs><g font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="url(#civInk2)" stroke="#10152A" stroke-width=".8" paint-order="stroke"><text x="88" y="82" font-size="62" text-anchor="middle">C</text><text x="472" y="82" font-size="62" text-anchor="middle">V</text></g><g><path d="M280 58 C258 51 242 47 228 43 M280 58 C302 51 318 47 332 43 M280 42 C264 35 254 32 246 29 M280 42 C296 35 306 32 314 29" stroke="#8A6410" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M242 28 H318" stroke="url(#civTrunk2)" stroke-width="5" stroke-linecap="round"/><rect x="275" y="28" width="10" height="60" rx="4.5" fill="url(#civTrunk2)"/><path d="M279 36 V80" stroke="#2E2008" stroke-width="1.2" opacity=".35"/><path d="M280 84 C268 86 262 88 254 90.5 M280 84 C292 86 298 88 306 90.5" stroke="#7A5A14" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/><path d="M246 90.5 H314" stroke="url(#civTrunk2)" stroke-width="5" stroke-linecap="round"/><g class="civ-node"><circle cx="228" cy="43" r="8.5" fill="#B98A1D" opacity=".26"/><circle cx="228" cy="43" r="5" fill="url(#civNode2)"/></g><g class="civ-node" style="animation-delay:1.1s"><circle cx="332" cy="43" r="8.5" fill="#B98A1D" opacity=".26"/><circle cx="332" cy="43" r="5" fill="url(#civNode2)"/></g><g class="civ-node" style="animation-delay:2s"><circle cx="246" cy="29" r="7.5" fill="#B98A1D" opacity=".26"/><circle cx="246" cy="29" r="4.4" fill="url(#civNode2)"/></g><g class="civ-node" style="animation-delay:.6s"><circle cx="314" cy="29" r="7.5" fill="#B98A1D" opacity=".26"/><circle cx="314" cy="29" r="4.4" fill="url(#civNode2)"/></g><circle class="civ-rise" cx="280" cy="84" r="3" fill="#FFE9A8" opacity="0"/><g class="civ-flame"><path d="M280 73 C285.5 79.5 286.5 84 280 90.5 C273.5 84 274.5 79.5 280 73 Z" fill="url(#civFlame2)"/></g><g class="civ-star"><circle cx="280" cy="13" r="8" fill="#B98A1D" opacity=".18"/><path d="M280 1.5 L284 9.8 L292.5 13 L284 16.2 L280 24.5 L276 16.2 L267.5 13 L276 9.8 Z" fill="url(#civNode2)"/></g></g><g transform="rotate(-1.2 280 100)"><rect x="-6" y="90" width="572" height="18" fill="#232842"/><text x="280" y="103.5" font-size="10" font-weight="700" letter-spacing="2.5" fill="#F6F1E7" text-anchor="middle">文明ロードマップ · FROM FIRE TO SPACECRAFT</text></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 118" class="logo-compact logo-civ" role="img" aria-label="CIV"><defs><linearGradient id="civTrunk2C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A87C22"/><stop offset="1" stop-color="#5E430C"/></linearGradient><radialGradient id="civNode2C" cx=".42" cy=".38" r=".8"><stop offset="0" stop-color="#FFEFB5"/><stop offset=".55" stop-color="#E3B84F"/><stop offset="1" stop-color="#A87C22"/></radialGradient><linearGradient id="civInk2C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#323A68"/><stop offset="1" stop-color="#171D33"/></linearGradient><radialGradient id="civFlame2C" cx=".5" cy=".75" r=".75"><stop offset="0" stop-color="#FFD76A"/><stop offset=".55" stop-color="#F08A2E"/><stop offset="1" stop-color="#D84E1E"/></radialGradient></defs><g font-family="Georgia,'Times New Roman',serif" font-weight="700" fill="url(#civInk2C)" stroke="#10152A" stroke-width=".7" paint-order="stroke"><text x="42" y="76" font-size="52" text-anchor="middle">C</text><text x="258" y="76" font-size="52" text-anchor="middle">V</text></g><g><path d="M150 56 C134 49 124 46 114 42 M150 56 C166 49 176 46 186 42 M150 41 C138 34 131 31 123 28 M150 41 C162 34 169 31 177 28" stroke="#8A6410" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M120 27 H180" stroke="url(#civTrunk2C)" stroke-width="4.5" stroke-linecap="round"/><rect x="145.5" y="27" width="9" height="59" rx="4" fill="url(#civTrunk2C)"/><path d="M149 34 V78" stroke="#2E2008" stroke-width="1.1" opacity=".35"/><path d="M150 82 C140 84 135 85.5 128 88 M150 82 C160 84 165 85.5 172 88" stroke="#7A5A14" stroke-width="2.7" stroke-linecap="round" fill="none" opacity=".85"/><path d="M124 88.5 H176" stroke="url(#civTrunk2C)" stroke-width="4.5" stroke-linecap="round"/><g class="civ-node"><circle cx="114" cy="42" r="7.5" fill="#B98A1D" opacity=".26"/><circle cx="114" cy="42" r="4.4" fill="url(#civNode2C)"/></g><g class="civ-node" style="animation-delay:1.1s"><circle cx="186" cy="42" r="7.5" fill="#B98A1D" opacity=".26"/><circle cx="186" cy="42" r="4.4" fill="url(#civNode2C)"/></g><g class="civ-node" style="animation-delay:2s"><circle cx="123" cy="28" r="6.6" fill="#B98A1D" opacity=".26"/><circle cx="123" cy="28" r="3.9" fill="url(#civNode2C)"/></g><g class="civ-node" style="animation-delay:.6s"><circle cx="177" cy="28" r="6.6" fill="#B98A1D" opacity=".26"/><circle cx="177" cy="28" r="3.9" fill="url(#civNode2C)"/></g><circle class="civ-rise-c" cx="150" cy="82" r="2.6" fill="#FFE9A8" opacity="0"/><g class="civ-flame"><path d="M150 72 C154.8 77.8 155.6 82 150 87.8 C144.4 82 145.2 77.8 150 72 Z" fill="url(#civFlame2C)"/></g><g class="civ-star"><circle cx="150" cy="13" r="7.5" fill="#B98A1D" opacity=".18"/><path d="M150 2.5 L153.4 9.6 L160.5 13 L153.4 16.4 L150 23.5 L146.6 16.4 L139.5 13 L146.6 9.6 Z" fill="url(#civNode2C)"/></g></g><g transform="rotate(-1.2 150 98)"><rect x="-4" y="90" width="308" height="16" fill="#232842"/><text x="150" y="102" font-size="10.5" font-weight="700" letter-spacing="3" fill="#F6F1E7" text-anchor="middle">文明ロードマップ</text></g></svg></div>
           <div class="mot-sweep" aria-hidden="true"></div>
         </div>
 
@@ -9898,14 +9937,10 @@ function buildBgm(){
 /* ---- P-12: a shareable room card (canvas PNG, deep link printed) ---- */
 function buildShare(){
   var foot=document.querySelector('footer'); if(!foot||document.getElementById('prShare')) return;
-  var sec=document.createElement('div'); sec.className='pr-wrap pr-block ctrl-panel ctrl-collapsed'; sec.id='prShare';
+  var sec=document.createElement('div'); sec.className='pr-wrap pr-block'; sec.id='prShare';
   var opts=Object.keys(NAME).filter(function(h){ return h!=='photo-coach/'; }).map(function(h){ return '<option value="'+h+'">'+NAME[h]+'</option>'; }).join('');
-  sec.innerHTML='<div class="ctrl-head" role="button" tabindex="0" aria-expanded="false"><div class="ctrl-headtext"><div class="ctrl-kick">EXPORT</div><h3 class="ctrl-title">'+esc(t(S.share))+'</h3></div></div><div class="ctrl-body"><div class="pr-share"><select id="prShareSel">'+opts+'</select><button type="button" id="prShareBtn">'+esc(t(S.shareBtn))+'</button></div><p class="pr-note">'+esc(t(S.shareNote))+'</p></div>';
+  sec.innerHTML='<h3>'+esc(t(S.share))+'</h3><div class="pr-share"><select id="prShareSel">'+opts+'</select><button type="button" id="prShareBtn">'+esc(t(S.shareBtn))+'</button></div><p class="pr-note">'+esc(t(S.shareNote))+'</p>';
   foot.parentNode.insertBefore(sec,foot);
-  var prHead=sec.querySelector('.ctrl-head');
-  function prToggle(){ var c=sec.classList.toggle('ctrl-collapsed'); prHead.setAttribute('aria-expanded',c?'false':'true'); }
-  prHead.addEventListener('click',prToggle);
-  prHead.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); prToggle(); } });
   document.getElementById('prShareBtn').addEventListener('click',function(){
     var h=document.getElementById('prShareSel').value; var s=serial();
     loadIdx().then(function(d){
@@ -9931,35 +9966,7 @@ function buildShare(){
   function wrap(x,text,cx,y,maxW,lh){ var words=String(text).split(/\s+/); var line='',yy=y; for(var i=0;i<words.length;i++){ var test=line?line+' '+words[i]:words[i]; if(x.measureText(test).width>maxW&&line){ x.fillText(line,cx,yy); yy+=lh; line=words[i]; } else line=test; } if(line) x.fillText(line,cx,yy); return yy; }
 }
 
-/* ---- bottom control row: gather customize / export / app-icon into
-   one row, in that order. Idempotent; retries while the deferred
-   builders (customize on DOMContentLoaded, icon picker on load) land. */
-var ctrlRowTries=0;
-function buildCtrlRow(){
-  var scz=document.querySelector('.scz-settings');
-  var sip=document.querySelector('.sip');
-  var share=document.getElementById('prShare');
-  if(!scz&&!sip&&!share) return;
-  var row=document.querySelector('.ctrl-row');
-  if(!row){
-    row=document.createElement('div'); row.className='ctrl-row';
-    var foot=document.querySelector('footer');
-    var first=scz||share||sip;
-    if(foot&&foot.parentNode) foot.parentNode.insertBefore(row,foot);
-    else if(first&&first.parentNode) first.parentNode.insertBefore(row,first);
-    else (document.querySelector('main')||document.body).appendChild(row);
-  }
-  /* the icon picker may have parked a bottom-bar spacer right after
-     .sip; keep it trailing the row instead of stranded before it */
-  var sp=null;
-  if(sip&&sip.parentNode!==row&&sip.nextElementSibling&&sip.nextElementSibling.tagName==='DIV'&&sip.nextElementSibling.getAttribute('aria-hidden')==='true'&&sip.nextElementSibling.style.height) sp=sip.nextElementSibling;
-  [scz,share,sip].forEach(function(e){ if(e) row.appendChild(e); });
-  if(sp&&row.parentNode) row.parentNode.insertBefore(sp,row.nextSibling);
-  if(!(scz&&share&&sip)&&ctrlRowTries<14){ ctrlRowTries++; setTimeout(buildCtrlRow,700); }
-}
-window.addEventListener('load',function(){ try{ buildCtrlRow(); }catch(e){} });
-
-function buildAll(){ [buildTop,buildShelf,buildMeta,buildAppSlot,buildContinue,buildBgm,buildShare].forEach(function(f){ try{ f(); }catch(e){} }); try{ buildCtrlRow(); }catch(e){} }
+function buildAll(){ [buildTop,buildShelf,buildMeta,buildAppSlot,buildContinue,buildBgm,buildShare].forEach(function(f){ try{ f(); }catch(e){} }); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',buildAll); else buildAll();
 document.addEventListener('studio-lang-change',function(){ ['prTop','prShelf','prContinue','prShare'].forEach(function(id){ var e=document.getElementById(id); if(e) e.remove(); }); buildAll(); });
 })();
