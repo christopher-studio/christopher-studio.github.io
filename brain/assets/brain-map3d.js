@@ -146,8 +146,21 @@
        the safe-area insets, so nothing sits under a notch or home
        indicator in either orientation. Normal (non-fullscreen) layout
        is untouched: every rule below is scoped to :fullscreen or to
-       the fallback frame class. */
-    ".bv-stagewrap.bm3-fs-frame{position:fixed;inset:0;z-index:100010;background:#05070d;height:100vh;height:100dvh;touch-action:none}",
+       the fallback frame class.
+       Margin reset (2026-12-23, user report): the host reserves a
+       right strip for the reader panel on this shared stage element
+       (.bv-root.bv-panel-min .bv-stagewrap{margin-right:46px/60px},
+       .bv-panel-open{margin-right:408px} -- specificity (0,3,0),
+       above this rule's (0,2,0)). position:fixed + inset:0 does NOT
+       cancel margins: with a margin in force the frame's right edge
+       lands that many px short of the viewport edge and a strip of
+       the page behind (restore tab, article reader, BGM disc) stays
+       visible -- the map is then not fullscreen at all. The host's
+       own figure fullscreen solves the same collision with
+       margin-right:0 !important (.bv-fs-on); the frame does the same
+       here for all four margins, and kills the stage's margin
+       transition so the frame covers from the first frame on. */
+    ".bv-stagewrap.bm3-fs-frame{position:fixed;inset:0;z-index:100010;background:#05070d;height:100vh;height:100dvh;touch-action:none;margin:0 !important;transition:none !important}",
     ":fullscreen .bm3-top,.bm3-fs-frame .bm3-top{top:calc(8px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px))}",
     ":fullscreen .bm3-basis,.bm3-fs-frame .bm3-basis{bottom:calc(8px + env(safe-area-inset-bottom,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px))}",
     ":fullscreen .bm3-card,.bm3-fs-frame .bm3-card{bottom:calc(58px + env(safe-area-inset-bottom,0px))}",
@@ -836,6 +849,25 @@
     }
     syncFs();
   }
+  /* The two tiers are mutually exclusive: if the native request was
+     still in flight when the 450ms watchdog took the fallback frame
+     and the native tier then engages after all, the frame must come
+     off -- otherwise exiting the native tier later leaves the frame
+     behind, claiming fullscreen over the normal layout (measured in
+     headless Chromium, where native entry can be slow). fsWanted
+     stays true: the native tier is the active fullscreen now. */
+  function dropFsFallbackForNative() {
+    if (!fsFallback) return;
+    fsFallback = false;
+    if (stage) stage.classList.remove("bm3-fs-frame");
+    document.documentElement.style.overflow = fsSavedOverflow || "";
+    fsSavedOverflow = null;
+    if (fsHistArmed) {
+      fsHistArmed = false; fsSelfPop = true;
+      try { history.back(); } catch (e) {}
+    }
+    syncFs();
+  }
   function toggleFS() {
     if (fsElement()) {
       fsWanted = false;
@@ -872,10 +904,12 @@
     }, 800);
   }
   document.addEventListener("fullscreenchange", function () {
+    if (fsElement() && fsFallback) dropFsFallbackForNative();
     if (!fsElement() && !fsFallback) fsWanted = false;
     syncFs();
   });
   document.addEventListener("webkitfullscreenchange", function () {
+    if (fsElement() && fsFallback) dropFsFallbackForNative();
     if (!fsElement() && !fsFallback) fsWanted = false;
     syncFs();
   });
@@ -1063,6 +1097,6 @@
       };
     },
     toggleFS: toggleFS,
-    version: "2026-12-23-fs2"
+    version: "2026-12-23-fs3"
   };
 })();
