@@ -3,10 +3,10 @@
 const LANGS = ["ja","en","ko","es","fr","zh","zht","pt","de","it"];
 const LANG_NAMES = {ja:"日本語",en:"English",ko:"한국어",es:"Español",fr:"Français",zh:"中文（简体）",zht:"中文（繁體）",pt:"Português",de:"Deutsch",it:"Italiano"};
 const HOME_COUNTRY = {ja:"JP",en:"CA",ko:"KR",es:"ES",fr:"FR",zh:"CN",zht:"TW",pt:"BR",de:"DE",it:"IT"};
-const COUNTRIES = ["JP","CA","US","UK","DE","FR","EU","KR","CN","AU"];
+const COUNTRIES = ["JP","CA","US","UK","DE","FR","EU","KR","CN","AU","ZA","PH","NZ","TR"];
 const COUNTRY_NAMES = {
-  ja:{JP:"日本",CA:"カナダ",US:"アメリカ",UK:"イギリス",DE:"ドイツ",FR:"フランス",EU:"EU",KR:"韓国",CN:"中国",AU:"オーストラリア"},
-  en:{JP:"Japan",CA:"Canada",US:"United States",UK:"United Kingdom",DE:"Germany",FR:"France",EU:"EU",KR:"South Korea",CN:"China",AU:"Australia"}
+  ja:{JP:"日本",CA:"カナダ",US:"アメリカ",UK:"イギリス",DE:"ドイツ",FR:"フランス",EU:"EU",KR:"韓国",CN:"中国",AU:"オーストラリア",ZA:"南アフリカ",PH:"フィリピン",NZ:"ニュージーランド",TR:"トルコ"},
+  en:{JP:"Japan",CA:"Canada",US:"United States",UK:"United Kingdom",DE:"Germany",FR:"France",EU:"EU",KR:"South Korea",CN:"China",AU:"Australia",ZA:"South Africa",PH:"Philippines",NZ:"New Zealand",TR:"Türkiye"}
 };
 const UI = {
 ja:{roomTitle:"やさしい六法",roomSub:"六法全書を、条文の順番ではなく暮らしの場面から読む図鑑。日本のルールの「実物」と、世界の国々との違いを並べました。",disclaimer:"これは法律を学ぶための図鑑で、法律相談ではありません。具体的な困りごとは、弁護士などの専門家に相談してください。条文は各国の公式データで確認したものを載せています。",tabWall:"場面カード",tabMap:"六法マップ",tabWorld:"世界の法家族",tabStudy:"学ぶ",searchPh:"場面・法律・キーワードでさがす（例：解雇、敷金、相続）",back:"戻る",close:"閉じる",one:"一言で言うと",story:"たとえば、こんな場面",statute:"条文の実物",view:"法学の視点",world:"世界の違い",source:"出典（公式）",related:"同じ場面のカード",links:"関連する部屋",officialEn:"公式英訳（法務省 Japanese Law Translation）",summaryOnly:"この言語では条文の要旨を表示しています（公式訳がない言語のため）。",allScenes:"すべて",cards:"枚",mapBasis:"配置の根拠：横軸は「国と人の関係（公法）⇄ 人と人の関係（私法）」、縦軸は「権利と義務そのもの（実体法）⇄ 実現の手順（手続法）」。憲法は最高法規として頂点に置き、民法は私法の一般法として中心に、商法はその特別法として隣に置いた。労働法や消費者法は、公と私の間に立つ「社会法」として中央の帯に置いている。",worldIntro:"世界の法律は、大きく分けて「成文法を中心に組み立てる大陸法」「判例の積み重ねを中心にする英米法」「イスラム法」「慣習法」と、それらが混ざり合った「混合法」に分かれます。日本は大陸法を土台に慣習法が混ざる混合法。国を選ぶと、その国のカード比較が先頭に出ます。",worldBasis:"分類の出典：オタワ大学 JuriGlobe（世界の法体系分類）。ドットの位置は国の経度・緯度をそのまま平面に写したもので、色は法家族を表します（模式図）。",footSrc:"出典：日本＝e-Gov法令検索・法務省 Japanese Law Translation／カナダ＝Justice Laws Website／イギリス＝legislation.gov.uk／アメリカ＝govinfo.gov／ドイツ＝gesetze-im-internet.de／フランス＝legifrance.gouv.fr／EU＝EUR-Lex／法家族分類＝JuriGlobe（オタワ大学）。",report:"報告・リクエスト",qPrompt:"この場面のルールは、どの法律の何条でしょう？",correct:"正解！",wrong:"残念、正解はこちら",next:"次の問題",review:"復習する",learned:"覚えた",markLearned:"覚えたことにする",progress:"進み具合",quizDone:"全問ひととおり終わりました。復習で定着させましょう。",nodeCards:"この法律のカードを見る",famCivil:"大陸法",famCommon:"英米法",famMuslim:"イスラム法",famCustom:"慣習法",famMixed:"混合法",countries:"か国・地域",urCountry:"あなたの国",noDiff:"このカードには、公式データで裏取りできた他国の比較がまだありません。",studyQ:"場面クイズ"},

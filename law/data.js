@@ -83,6 +83,22 @@ const CARDS = [
      "en": "In Germany, the Civil Code provides that a person who makes an offer is bound by it, unless they excluded being bound."
     },
     "source": "https://www.gesetze-im-internet.de/bgb/__145.html"
+   },
+   {
+    "c": "TR",
+    "text": {
+     "ja": "トルコは1926年、建国直後にスイス民法典をほぼそのまま翻訳して自国の民法典とし、宗教法に基づく身分法から世俗の法典へ一挙に切り替えた。法移植の歴史でも最大級の事例で、「法律は文化ごと輸入できるのか」という問いを今に残す。現在の民法典（4721号）も、その系譜の上に立っている。",
+     "en": "In 1926, soon after its founding, Turkey adopted the Swiss Civil Code almost wholesale in translation as its own civil code, switching personal-status law from religious law to a secular code at a stroke. It remains one of the largest legal transplants in history, still posing the question whether a law can be imported together with its culture; today's Civil Code (No. 4721) stands in the same lineage."
+    },
+    "source": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf"
+   },
+   {
+    "c": "KR",
+    "text": {
+     "ja": "韓国では、民法1条が「民事について法律に規定がなければ慣習法による」と定め、成文法の国でありながら慣習法を正式な法源として条文の中に書き込んでいる。日本の民法にはない明文で、法典の隙間を社会の慣行が埋める余地を、制度として残した設計が際立つ。",
+     "en": "In South Korea, Article 1 of the Civil Act provides that where no statutory provision governs a civil matter, customary law applies — a codified state writing custom into the code itself as a formal source of law. Japan's Civil Code has no such clause; the Korean design deliberately leaves room for social practice to fill the code's gaps."
+    },
+    "source": "https://elaw.klri.re.kr/eng_service/lawView.do?hseq=29453&lang=ENG"
    }
   ]
  },
@@ -1145,6 +1161,14 @@ const CARDS = [
      "en": "In Germany, divorce is possible only where the marriage has broken down, and separation of under one year qualifies only in cases of unreasonable hardship."
     },
     "source": "https://www.gesetze-im-internet.de/bgb/__1565.html"
+   },
+   {
+    "c": "PH",
+    "text": {
+     "ja": "フィリピンには一般の離婚法がなく、結婚の解消は原則として認められないが、1977年のムスリム身分法典（大統領令1083号）は、ムスリムの結婚についてイスラム法に基づく離婚（タラークなど）を認めている（45条）。一つの国のなかに宗教法と世俗法が併存する「法の多元性」の実例で、多数派のカトリック文化の影響と、少数派の宗教自治が交差する地点にこの法典はある。",
+     "en": "The Philippines has no general divorce law, yet the Code of Muslim Personal Laws of 1977 (Presidential Decree No. 1083) permits divorce under Islamic law — such as talaq — for marriages under the Code (Art. 45). It is a working example of legal pluralism, religious law and secular law side by side in one state, standing where the Catholic culture of the majority meets the religious autonomy of a minority."
+    },
+    "source": "https://www.officialgazette.gov.ph/1977/02/04/presidential-decree-no-1083-s-1977-2/"
    }
   ]
  },
@@ -1290,6 +1314,14 @@ const CARDS = [
      "en": "In Canada, federal law sets the floor at 16, and the Civil Marriage Act provides that no person under 16 may marry."
     },
     "source": "https://laws-lois.justice.gc.ca/eng/acts/C-31.5/page-1.html"
+   },
+   {
+    "c": "ZA",
+    "text": {
+     "ja": "南アフリカでは、1998年の慣習婚承認法が、先住民族の慣習に基づいて結ばれた結婚を国家法上の婚姻として認め、登録の仕組みや配偶者の平等な地位を定めた。アパルトヘイト期に劣位に置かれた慣習法を、憲法のもとで成文法と並ぶ法源として引き上げた転換点であり、「法は一つではない」という多元的な法文化の宣言でもある。",
+     "en": "In South Africa, the Recognition of Customary Marriages Act 120 of 1998 recognises marriages concluded under indigenous customary law as marriages in state law, providing for registration and the equal status and capacity of spouses. It was a turning point that raised customary law — subordinated under apartheid — to a source of law standing alongside statute under the Constitution: a declaration that law is not one."
+    },
+    "source": "https://www.gov.za/documents/recognition-customary-marriages-act"
    }
   ]
  },
@@ -2136,6 +2168,14 @@ const CARDS = [
      "en": "In the United Kingdom, the Theft Act sets the maximum for theft at 7 years' imprisonment — lower than Japan's 10."
     },
     "source": "https://www.legislation.gov.uk/ukpga/1968/60/section/7"
+   },
+   {
+    "c": "NZ",
+    "text": {
+     "ja": "ニュージーランドでは、少年が罪を犯すと、家族・被害者・警察が集まる「家族集団会議」が償いの計画を話し合い、法律はその会議が修復的司法の行動を検討すべきことを定める（1989年オランガ・タマリキ法258条）。先住民マオリの集団の話し合いの伝統を取り込んだこの仕組みは、罰より関係の修復を優先する修復的司法の発祥地として、世界の少年司法に広がった。",
+     "en": "In New Zealand, when a young person offends, a family group conference — family, victim and police together — meets to agree a plan of repair, and the law requires the conference to consider restorative justice actions (Oranga Tamariki Act 1989, s 258). Drawing on Māori traditions of collective deliberation, the model made New Zealand the birthplace of restorative justice, an approach that has since spread through youth justice worldwide."
+    },
+    "source": "https://classic.legislation.govt.nz/act/public/1989/0024/178.0/DLM152998.html"
    }
   ]
  },
