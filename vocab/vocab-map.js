@@ -15,6 +15,7 @@ var UI = {
   overview:{ja:'全体図',en:'Overview',ko:'전체도',es:'Vista general',fr:"Vue d'ensemble",zh:'全景',zht:'全景',pt:'Vista geral',de:'Übersicht',it:'Panoramica'},
   walk:{ja:'歩く',en:'Walk',ko:'걷기',es:'Caminar',fr:'Marcher',zh:'步行',zht:'步行',pt:'Caminhar',de:'Gehen',it:'Cammina'},
   full:{ja:'全画面',en:'Fullscreen',ko:'전체 화면',es:'Pantalla completa',fr:'Plein écran',zh:'全屏',zht:'全螢幕',pt:'Tela cheia',de:'Vollbild',it:'Schermo intero'},
+  fullExit:{ja:'全画面を終了',en:'Exit fullscreen',ko:'전체 화면 종료',es:'Salir de pantalla completa',fr:'Quitter le plein écran',zh:'退出全屏',zht:'退出全螢幕',pt:'Sair da tela cheia',de:'Vollbild beenden',it:'Esci da schermo intero'},
   close:{ja:'閉じる',en:'Close',ko:'닫기',es:'Cerrar',fr:'Fermer',zh:'关闭',zht:'關閉',pt:'Fechar',de:'Schließen',it:'Chiudi'},
   pair:{ja:'言語ペア',en:'Language pair',ko:'언어 쌍',es:'Par de idiomas',fr:'Paire de langues',zh:'语言对',zht:'語言對',pt:'Par de línguas',de:'Sprachpaar',it:'Coppia di lingue'},
   pairAll:{ja:'すべて',en:'All',ko:'전체',es:'Todos',fr:'Tous',zh:'全部',zht:'全部',pt:'Todas',de:'Alle',it:'Tutte'},
@@ -456,10 +457,22 @@ function syncModalHome(){
 }
 document.addEventListener('fullscreenchange', syncModalHome);
 document.addEventListener('webkitfullscreenchange', syncModalHome);
+/* The full button's label is state display: it must read as the
+   action it will actually perform, so it follows fsOn() on every
+   transition (fallback enter/exit here, native transitions via the
+   fullscreenchange listeners below). Measured 2026-12-23: the label
+   stayed on the enter text while fullscreen was on. */
+function syncFsBtn(){
+  var b = root.querySelector('[data-vm="full"]');
+  if (b) b.textContent = T(fsOn() ? 'fullExit' : 'full');
+}
+document.addEventListener('fullscreenchange', syncFsBtn);
+document.addEventListener('webkitfullscreenchange', syncFsBtn);
 function enterFsFallback(){
   if (fsFallback) return;
   fsFallback = true;
   root.classList.add('vm-fs-fallback');
+  syncFsBtn();
   fitFallbackFrame();
   syncModalHome();
   try { history.pushState({ vmfs: true }, ''); fsHistArmed = true; } catch (e) {}
@@ -469,6 +482,7 @@ function exitFsFallback(fromPop){
   if (!fsFallback) return;
   fsFallback = false;
   root.classList.remove('vm-fs-fallback');
+  syncFsBtn();
   root.style.width = ''; root.style.height = '';
   syncModalHome();
   if (fsHistArmed && !fromPop){
@@ -806,7 +820,7 @@ function onPairChange(){
 function applyTexts(){
   root.querySelector('[data-vm="over"]').textContent = T('overview');
   root.querySelector('[data-vm="walk"]').textContent = T('walk');
-  root.querySelector('[data-vm="full"]').textContent = T('full');
+  root.querySelector('[data-vm="full"]').textContent = T(fsOn() ? 'fullExit' : 'full');
   root.querySelector('[data-vm="close"]').textContent = T('close');
   $('.vm-pairlab').textContent = T('pair');
   $('.vm-hint').textContent = T('hint');
