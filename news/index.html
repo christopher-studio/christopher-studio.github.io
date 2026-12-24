@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio news — Christopher Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--coal:#131418;--panel:#1B1D22;--panel2:#212329;--bone:#EDE8DC;--dim:#A49E90;--edge:#2C2E36;--rec:#FF3B30;--gold:#E8C476}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--coal);color:var(--bone);font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--bone)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 18px 64px}
+.top{display:flex;align-items:center;gap:14px;margin:6px 0 26px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge);background:var(--panel);color:var(--bone);text-decoration:none;border-radius:999px;padding:7px 16px 8px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em}
+.pill:hover{border-color:var(--dim)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--rec);flex:none}
+.wm{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.3em;color:var(--dim)}
+h1{font-family:"Bricolage Grotesque","Avenir Next",sans-serif;font-weight:800;font-size:clamp(26px,5.4vw,40px);line-height:1.15;margin:0 0 10px}
+.lede{color:var(--dim);font-size:15px;margin:0 0 24px;max-width:640px}
+.found{color:var(--dim);font-size:12px;border-top:1px dashed var(--edge);margin-top:44px;padding-top:14px;font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px 18px 16px;margin:0 0 14px}
+input[type=search],input[type=text],select{background:var(--panel2);border:1px solid var(--edge);border-radius:10px;color:var(--bone);font-size:16px;padding:12px 14px;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.btn{display:inline-block;background:var(--bone);color:#161616;border:0;border-radius:999px;padding:11px 22px;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--bone);border:1px solid var(--edge)}
+.chip{display:inline-block;border:1px solid var(--edge);background:var(--panel);border-radius:999px;padding:5px 13px;font-size:12.5px;margin:0 6px 8px 0;cursor:pointer;color:var(--bone)}
+.chip.on{background:var(--bone);color:#161616;font-weight:700}
+.rlabel{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.row{display:block;text-decoration:none;padding:11px 4px;border-bottom:1px solid var(--edge)}
+.row:hover{background:var(--panel)}
+.row .t{font-size:16.5px;font-weight:600}
+.row .e{color:var(--dim);font-size:13.5px}
+.row .s{color:var(--dim);font-size:12.5px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+details{border:1px solid var(--edge);border-radius:12px;background:var(--panel);margin:0 0 12px;padding:4px 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .n{color:var(--dim);font-weight:400;font-size:13px;margin-left:8px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--edge);font-size:15px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--dim)} .kv .v{font-family:"IBM Plex Mono",ui-monospace,monospace;text-align:right}
+.big{font-size:clamp(21px,4.6vw,30px);font-weight:800;line-height:1.4}
+.bar{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.small{font-size:13px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top}
+.num{font-variant-numeric:tabular-nums}
+@media (max-width:560px){.wrap{padding:16px 14px 56px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="pill" href="../"><span class="dot" aria-hidden="true"></span>STUDIO</a><span class="wm">CHRISTOPHER STUDIO</span></header>
+<h1 data-t="news.title"></h1><p class="lede" data-t="news.lede"></p><div id="out"></div><p><a class="btn ghost" href="../changelog/" data-t="news.fullLog"></a></p>
+<p class="found" data-t="common.foundNote"></p>
+</div>
+<script src="../changelog/changelog-data.js"></script><script>
+var DICT={"common":{"back":{"ja":"STUDIO へ戻る","en":"Back to STUDIO","ko":"STUDIO로 돌아가기","es":"Volver a STUDIO","fr":"Retour à STUDIO","zh":"返回 STUDIO","zht":"返回 STUDIO","pt":"Voltar ao STUDIO","de":"Zurück zu STUDIO","it":"Torna a STUDIO"},"foundNote":{"ja":"このページは、ポータルの機材に隠れた入口から見つけたページです。","en":"You found this page through a hidden entrance in the portal’s studio gear.","ko":"이 페이지는 포털의 스튜디오 장비에 숨은 입구로 찾은 페이지입니다.","es":"Encontraste esta página por una entrada oculta en el equipo del estudio del portal.","fr":"Vous avez trouvé cette page par une entrée cachée dans le matériel du studio du portail.","zh":"你是通过门户录音棚设备中的隐藏入口找到这个页面的。","zht":"你是透過入口錄音棚設備中的隱藏入口找到這個頁面的。","pt":"Você encontrou esta página por uma entrada oculta no equipamento do estúdio do portal.","de":"Du hast diese Seite über einen versteckten Eingang in der Studioausrüstung des Portals gefunden.","it":"Hai trovato questa pagina da un ingresso nascosto nell’attrezzatura dello studio del portale."}},"__titleEn":"Studio news","news":{"title":{"ja":"スタジオのお知らせ","en":"Studio news","ko":"스튜디오 소식","es":"Noticias del estudio","fr":"Nouvelles du studio","zh":"工作室消息","zht":"工作室消息","pt":"Notícias do estúdio","de":"Studio-Neuigkeiten","it":"Notizie dello studio"},"lede":{"ja":"最近のセッションで何が追加・更新されたか。更新履歴の、来た人向けの版です。","en":"What the recent sessions added and updated — the visitor’s edition of the session log.","ko":"최근 세션에서 무엇이 추가·업데이트되었는지. 업데이트 기록의 방문자용 버전입니다.","es":"Lo que agregaron y actualizaron las sesiones recientes: la edición para visitantes del registro.","fr":"Ce que les sessions récentes ont ajouté et mis à jour — l’édition visiteur du journal.","zh":"最近几次会话添加、更新了什么——更新历史的访客版。","zht":"最近幾次工作階段新增、更新了什麼——更新歷史的訪客版。","pt":"O que as sessões recentes adicionaram e atualizaram — a edição para visitantes do registro.","de":"Was die letzten Sessions hinzugefügt und aktualisiert haben — die Besucher-Ausgabe des Logs.","it":"Cosa hanno aggiunto e aggiornato le sessioni recenti: l’edizione per visitatori del registro."},"fullLog":{"ja":"更新履歴を全部見る","en":"See the full session log","ko":"업데이트 기록 전체 보기","es":"Ver el registro completo","fr":"Voir le journal complet","zh":"查看完整更新历史","zht":"查看完整更新歷史","pt":"Ver o registro completo","de":"Das vollständige Log ansehen","it":"Vedi il registro completo"}},"changelog":{"title":{"ja":"更新履歴（セッションログ）","en":"Session log — update history","ko":"업데이트 기록(세션 로그)","es":"Registro de sesión: historial de actualizaciones","fr":"Journal de session — historique des mises à jour","zh":"更新历史（会话日志）","zht":"更新歷史（工作階段日誌）","pt":"Registro de sessão — histórico de atualizações","de":"Session-Log — Aktualisierungsverlauf","it":"Registro di sessione — cronologia aggiornamenti"},"lede":{"ja":"いつ何が追加・更新されたか。リポジトリの記録（git履歴）から作っています。","en":"What was added and updated, and when — built from the repository’s own record (git history).","ko":"언제 무엇이 추가·업데이트되었는지. 리포지토리의 기록(git 히스토리)으로 만들었습니다.","es":"Qué se agregó y actualizó, y cuándo: construido desde el propio registro del repositorio (historial git).","fr":"Ce qui a été ajouté et mis à jour, et quand — construit depuis l’historique propre du dépôt (historique git).","zh":"何时添加、更新了什么——据仓库自身的记录（git 历史）生成。","zht":"何時新增、更新了什麼——據倉庫自身的記錄（git 歷史）生成。","pt":"O que foi adicionado e atualizado, e quando — construído a partir do próprio registro do repositório (histórico git).","de":"Was wann hinzugefügt und aktualisiert wurde — aus dem eigenen Verlauf des Repos (Git-Historie) gebaut.","it":"Cosa è stato aggiunto e aggiornato, e quando — costruito dalla cronologia stessa del repository (git)."},"note":{"ja":"直近 {n} 件の記録を表示しています（{date} 時点）。","en":"Showing the latest {n} entries (as of {date}).","ko":"최근 {n}건의 기록을 표시합니다({date} 기준).","es":"Se muestran las últimas {n} entradas (al {date}).","fr":"Affichage des {n} dernières entrées (au {date}).","zh":"显示最近 {n} 条记录（截至 {date}）。","zht":"顯示最近 {n} 條記錄（截至 {date}）。","pt":"Mostrando as últimas {n} entradas (em {date}).","de":"Anzeige der neuesten {n} Einträge (Stand {date}).","it":"Visualizzate le ultime {n} voci (al {date})."},"updatesWord":{"ja":"件の更新","en":"updates","ko":"건의 업데이트","es":"actualizaciones","fr":"mises à jour","zh":"次更新","zht":"次更新","pt":"atualizações","de":"Aktualisierungen","it":"aggiornamenti"}}};
+
+var LANGS=["ja","en","ko","es","fr","zh","zht","pt","de","it"];
+function curLang(){try{var l=localStorage.getItem("studio-lang");if(LANGS.indexOf(l)>=0)return l;}catch(e){}return "ja";}
+function T(o){if(!o)return "";var l=curLang();return o[l]||o.en||o.ja||"";}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function applyStatic(){document.querySelectorAll("[data-t]").forEach(function(el){var p=el.getAttribute("data-t").split(".");var o=DICT;for(var i=0;i<p.length;i++)o=o&&o[p[i]];if(o)el.textContent=T(o);});document.querySelectorAll("[data-tph]").forEach(function(el){var p=el.getAttribute("data-tph").split(".");var o=DICT;for(var i=0;i<p.length;i++)o=o&&o[p[i]];if(o)el.setAttribute("placeholder",T(o));});}
+document.addEventListener("studio-lang-change",function(){applyStatic();if(window.render)render();});
+
+
+var CL=window.__STUDIO_CHANGELOG__||{days:[]};
+function render(){
+  var h="";
+  CL.days.slice(0,5).forEach(function(day,i){
+    h+='<details'+(i===0?" open":"")+'><summary>'+esc(day.d)+'<span class="n">'+day.items.length+" "+esc(T(DICT.changelog.updatesWord))+'</span></summary>';
+    day.items.slice(0,30).forEach(function(it){h+='<div class="row" style="cursor:default"><span class="s">'+esc(it.t)+'</span> <span style="font-size:14.5px">'+esc(it.m)+'</span></div>';});
+    h+='</details>';
+  });
+  document.getElementById("out").innerHTML=h;
+}
+applyStatic();render();
+</script>
+<!-- PTR-SNIPPET v1.3 (2026-12-05, Ryuichi order): pull-to-refresh with cache-busting reload. Shared across STUDIO pages. Do not remove; new STUDIO pages include this block before </body>. Pages with drag surfaces set window.__ptrExclude before this block. v1.1: the indicator's two labels follow the global language (localStorage "studio-lang", set by LANG-SNIPPET). v1.2: a page may set window.__ptrZone (selector for its top chrome zone, e.g. a header bar) before this block — touches starting inside the zone are tracked even when the target matches __ptrExclude, because a long downward drag never activates the underlying control; canvas and form controls (input/select/textarea) stay hard-excluded everywhere, zones included. v1.3 (2026-12-19, panel-close fix): touches starting inside an open overlay panel (#studio-acct-panel, #bgmPanel, #studio-lang-menu) are hard-excluded too, zones included — a pull that begins inside a panel must never reload the page and destroy what is being typed in it. v1.4 (2026-12-23): touches are also ignored while the STUDIO customize editor is open (body.scz-editing / window.__sczEditing) -- a downward drag that reorders cards near the top of the portal must never reload the page mid-edit. -->
+<style>
+#ptr-ind{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:99999;background:rgba(18,18,22,.93);color:#f5efe2;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:.08em}
+</style>
+<div id="ptr-ind" aria-hidden="true">引っぱって更新</div>
+<script>
+(function(){
+  var TH=80,startY=null,startX=0,dy=0,tracking=false;
+  var ind=document.getElementById('ptr-ind');
+  function editing(){return (document.body&&document.body.classList.contains('scz-editing'))||!!window.__sczEditing;}
+  var EXCLUDE='canvas,[data-ptr-off]';
+  if(window.__ptrExclude)EXCLUDE+=','+window.__ptrExclude;
+  var ZONE=window.__ptrZone||'';
+  var HARDBLOCK='canvas,input,select,textarea';
+  var PANELS='#studio-acct-panel,#bgmPanel,#studio-lang-menu';
+  var STR={ja:['引っぱって更新','はなすと更新'],en:['Pull to refresh','Release to refresh'],ko:['당겨서 새로고침','놓으면 새로고침'],es:['Tira para actualizar','Suelta para actualizar'],fr:['Tirez pour actualiser','Relâchez pour actualiser'],zh:['下拉刷新','松开刷新'],zht:['下拉刷新','放開刷新'],pt:['Puxe para atualizar','Solte para atualizar'],de:['Ziehen zum Aktualisieren','Loslassen zum Aktualisieren'],it:['Tira per aggiornare','Rilascia per aggiornare']};
+  function ptrStr(){try{var l=localStorage.getItem('studio-lang');if(l&&STR[l])return STR[l];}catch(e){}return STR.ja;}
+  ind.textContent=ptrStr()[0];
+  function atTop(){var d=document.scrollingElement||document.documentElement;return (window.scrollY||0)<=0&&d.scrollTop<=0;}
+  function hardReload(){
+    try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+    var u=new URL(location.href);u.searchParams.set('_ptr',Date.now().toString());
+    location.replace(u.toString());
+  }
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){tracking=false;return;}
+    if(editing()){tracking=false;return;}
+    var t=e.target;
+    if(t&&t.closest){
+      if(t.closest(HARDBLOCK)){tracking=false;return;}
+      if(t.closest(PANELS)){tracking=false;return;}
+      if(t.closest(EXCLUDE)&&!(ZONE&&t.closest(ZONE))){tracking=false;return;}
+    }
+    if(!atTop()){tracking=false;return;}
+    startY=e.touches[0].clientY;startX=e.touches[0].clientX;dy=0;tracking=true;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!tracking||startY===null)return;
+    if(editing()){tracking=false;ind.style.transform='translate(-50%,-160%)';return;}
+    var dx=e.touches[0].clientX-startX;dy=e.touches[0].clientY-startY;
+    if(Math.abs(dx)>Math.abs(dy)){ind.style.transform='translate(-50%,-160%)';return;}
+    if(dy>8){
+      ind.style.transition='none';
+      ind.style.transform='translate(-50%,'+Math.min(dy*0.55,76)+'px)';
+      ind.textContent=dy>=TH?ptrStr()[1]:ptrStr()[0];
+    }
+  },{passive:true});
+  function end(){
+    if(!tracking)return;tracking=false;
+    ind.style.transition='transform .18s ease-out';
+    ind.style.transform='translate(-50%,-160%)';
+    if(dy>=TH&&!editing())hardReload();
+    dy=0;startY=null;
+  }
+  document.addEventListener('touchend',end);
+  document.addEventListener('touchcancel',end);
+})();
+</script>
+<!-- /PTR-SNIPPET v1.3 -->
+</body>
+</html>
