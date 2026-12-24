@@ -735,7 +735,7 @@ var css = [
 ".am-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(243,239,227,.25);border-top-color:#f3efe3;animation:amspin 1s linear infinite}",
 "@keyframes amspin{to{transform:rotate(360deg)}}",
 "@media (prefers-reduced-motion: reduce){.am-spin{animation:none}}",
-".am-minimap{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:57;width:108px;height:168px;background:rgba(16,12,9,.74);border:1px solid rgba(193,154,61,.65);border-radius:10px;overflow:hidden;cursor:pointer}",
+".am-minimap{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:57;width:124px;height:124px;background:rgba(16,12,9,.74);border:1px solid rgba(193,154,61,.65);border-radius:50%;overflow:hidden;cursor:pointer}",
 ".am-minimap svg{display:block;width:100%;height:100%}",
 ".am-mapmodal{position:absolute;inset:0;z-index:65;background:rgba(12,9,7,.94);display:flex;flex-direction:column}",
 ".am-mapmodal[hidden]{display:none}",
@@ -746,7 +746,7 @@ var css = [
 ".am-mapbody svg{display:block}",
 ".am-mapfoot{display:flex;align-items:center;gap:10px;padding:10px calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));border-top:1px solid rgba(193,154,61,.35)}",
 ".am-mapinfo{flex:1;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-"@media (pointer: coarse){.am-hint{top:calc(190px + env(safe-area-inset-top,0px))}}",
+"@media (pointer: coarse){.am-hint{top:calc(148px + env(safe-area-inset-top,0px))}}",
 ".am-acts{position:absolute;z-index:60;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(176px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:12px;align-items:center;pointer-events:none}",
 ".am-acts.on{display:flex}",
 ".am-actbtn{appearance:none;pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(243,239,227,.4);background:rgba(16,12,9,.34);color:#f3efe3;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;padding:0}",
@@ -757,7 +757,7 @@ var css = [
 ".am-actbtn:active{background:rgba(243,239,227,.88);color:#14100d}",
 ".am-actbtn:focus-visible{outline:2px solid #c19a3d;outline-offset:3px}",
 "@media (orientation: landscape){.am-acts{flex-direction:row;align-items:flex-end;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px))}}",
-"@media (orientation: landscape) and (max-height:520px){.am-minimap{width:84px;height:131px;left:calc(10px + env(safe-area-inset-left,0px))}.am-joy{width:96px;height:96px;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}.am-joy::after{inset:-30px}}",
+"@media (orientation: landscape) and (max-height:520px){.am-minimap{width:96px;height:96px;left:calc(10px + env(safe-area-inset-left,0px))}.am-joy{width:96px;height:96px;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}.am-joy::after{inset:-30px}}",
 ].join("\n");
 var styleEl = document.createElement("style");
 styleEl.id = "am-css";
@@ -2016,7 +2016,11 @@ function buildMapWorld(registry, withWorkLabels) {
   }
   var pg = svgEl("g", {});
   var pc = svgEl("circle", { r: 0.62, fill: "#e8c96a", stroke: "#14100d", "stroke-width": 0.14 });
-  var pw = svgEl("path", { d: "M0,-1.9 L0.85,0.5 L-0.85,0.5 Z", fill: "rgba(232,201,106,.5)" });
+  /* view fan: a 70-degree sector ahead of the marker. The map is
+     drawn in (x, -z) space, so the fan's local -y axis must be
+     rotated by yaw + 180 to point where the visitor actually
+     looks — see updateMinimap / updateFullMapPlayer. */
+  var pw = svgEl("path", { d: "M0,0 L-1.25,-1.78 A2.18,2.18 0 0 1 1.25,-1.78 Z", fill: "rgba(232,201,106,.45)" });
   pg.appendChild(pw); pg.appendChild(pc);
   g.appendChild(pg);
   return { g: g, player: pg, labels: labels };
@@ -2026,7 +2030,7 @@ function eraCountOf(era) {
   return 0;
 }
 
-var MM_W = 108, MM_H = 168;
+var MM_W = 124, MM_H = 124;
 var mmWorld = null, mmPlayer = null, mmDots = null;
 function buildMinimap() {
   miniMap.innerHTML = "";
@@ -2039,13 +2043,18 @@ function buildMinimap() {
 }
 function updateMinimap() {
   if (!M.mapsBuilt || !mmWorld) return;
-  var WINW = 13.5, s = MM_W / WINW, winH = MM_H / s;
-  var ox = Math.max(PLANB.x0, Math.min(PLANB.x1 - WINW, M.x - WINW / 2));
+  /* circular minimap (2026-12-24): the window stays centred on
+     the visitor, so the marker sits at the middle of the circle
+     and its view fan reads directly against the rooms around it.
+     The fan rotation is yaw + 180: in the map's (x, -z) space the
+     visitor's forward vector is (-sin yaw, +cos yaw), which is
+     where rotate(yaw + 180) aims the fan's local -y axis. */
+  var WINW = 15, s = MM_W / WINW, winH = MM_H / s;
+  var ox = M.x - WINW / 2;
   var oyT = -M.z - winH / 2;
-  oyT = Math.max(-PLANB.zS, Math.min(-PLANB.zN - winH, oyT));
   mmWorld.setAttribute("transform", "translate(" + (-ox * s).toFixed(1) + "," + (-oyT * s).toFixed(1) + ") scale(" + s.toFixed(3) + ")");
   if (mmPlayer) mmPlayer.setAttribute("transform",
-    "translate(" + M.x.toFixed(2) + "," + (-M.z).toFixed(2) + ") rotate(" + (M.yaw * 180 / Math.PI).toFixed(1) + ")");
+    "translate(" + M.x.toFixed(2) + "," + (-M.z).toFixed(2) + ") rotate(" + ((M.yaw * 180 / Math.PI) + 180).toFixed(1) + ")");
   if (M.mapOpen) updateFullMapPlayer();
 }
 
@@ -2188,7 +2197,7 @@ function bindMapGestures(svg) {
 function updateFullMapPlayer() {
   if (!M.mapsBuilt || !fullPlayer) return;
   fullPlayer.setAttribute("transform",
-    "translate(" + M.x.toFixed(2) + "," + (-M.z).toFixed(2) + ") rotate(" + (M.yaw * 180 / Math.PI).toFixed(1) + ")");
+    "translate(" + M.x.toFixed(2) + "," + (-M.z).toFixed(2) + ") rotate(" + ((M.yaw * 180 / Math.PI) + 180).toFixed(1) + ")");
   if (fullZoneRects) {
     var cur = roomAt(M.x, M.z);
     Object.keys(fullZoneRects).forEach(function (era) {
@@ -2508,12 +2517,29 @@ function bindInput(cv) {
   }, { passive: false });
 
   /* virtual stick — dual claim paths (pointer + touch), mirroring
-     the Photo Museum v11 stick: the base element itself, plus a
-     scene-side claim zone (left 55% / lower 78% of the view). */
+     the Photo Museum stick: the base element itself, plus a small
+     scene-side pad around the base's fixed home at the lower-left
+     corner. (2026-12-24: the old floating claim zone — left 55% /
+     lower 78% of the view — swallowed centre taps meant for works,
+     so the base now stays at its corner and only a touch that
+     starts on or near the base may claim the stick; the rest of
+     the scene, centre included, belongs to look / tap.) */
   var joyId = null, joyCx = 0, joyCy = 0, joyTouchId = null;
   function joyClaimed() { return joyId !== null || joyTouchId !== null; }
+  var JOY_PAD = 44;
+  function inJoyHome(cx, cy) {
+    var jr = joy.getBoundingClientRect();
+    if (!jr.width) return false;
+    return cx >= jr.left - JOY_PAD && cx <= jr.right + JOY_PAD &&
+           cy >= jr.top - JOY_PAD && cy <= jr.bottom + JOY_PAD;
+  }
+  function joyHomeCentre() {
+    var jr = joy.getBoundingClientRect();
+    if (!jr.width) return null;
+    return { x: jr.left + jr.width / 2, y: jr.top + jr.height / 2 };
+  }
   function startJoyAt(cx, cy) {
-    if (M.focus || M.glideLock) return; /* the stick belongs to walking only */
+    if (M.focus || M.glideLock) return false; /* the stick belongs to walking only */
     var r = view.getBoundingClientRect();
     joyCx = cx; joyCy = cy;
     var hw = joy.offsetWidth / 2;   /* centre on the touch with the stick's actual size (96px under the compact rule, not always 116px) */
@@ -2523,6 +2549,7 @@ function bindInput(cv) {
     joy.classList.add("on");
     M.joyOn = true;
     M.glide = null;
+    return true;
   }
   function joyDeflect(x, y) {
     var dx = x - joyCx, dy = y - joyCy;
@@ -2567,19 +2594,18 @@ function bindInput(cv) {
   joy.addEventListener("pointerdown", function (e) {
     e.preventDefault(); e.stopPropagation();
     if (!COARSE || joyClaimed()) return;
-    joyId = e.pointerId; joyPointerId = e.pointerId;
     var jr = joy.getBoundingClientRect();
-    startJoyAt(jr.left + jr.width / 2, jr.top + jr.height / 2);
+    if (!startJoyAt(jr.left + jr.width / 2, jr.top + jr.height / 2)) return;
+    joyId = e.pointerId; joyPointerId = e.pointerId;
     if (Math.hypot(e.clientX - joyCx, e.clientY - joyCy) > 4) joyDeflect(e.clientX, e.clientY);
   });
   glHost.addEventListener("pointerdown", function (e) {
     if (!COARSE || joyClaimed()) return;
-    var r = view.getBoundingClientRect();
-    var lx = e.clientX - r.left, ly = e.clientY - r.top;
-    if (lx < r.width * 0.55 && ly > r.height * 0.22) {
-      joyId = e.pointerId; joyPointerId = e.pointerId;
-      startJoyAt(e.clientX, e.clientY);
-    }
+    if (!inJoyHome(e.clientX, e.clientY)) return;
+    var c = joyHomeCentre();
+    if (!c || !startJoyAt(c.x, c.y)) return;
+    joyId = e.pointerId; joyPointerId = e.pointerId;
+    if (Math.hypot(e.clientX - joyCx, e.clientY - joyCy) > 4) joyDeflect(e.clientX, e.clientY);
   }, true);
   window.addEventListener("pointermove", function (e) {
     if (joyId === null || e.pointerId !== joyId) return;
@@ -2595,8 +2621,8 @@ function bindInput(cv) {
     return null;
   }
   function claimTouch(t, cx, cy) {
+    if (!startJoyAt(cx, cy)) return;
     joyTouchId = t.identifier;
-    startJoyAt(cx, cy);
     if (Math.hypot(t.clientX - joyCx, t.clientY - joyCy) > 4) joyDeflect(t.clientX, t.clientY);
   }
   joy.addEventListener("touchstart", function (e) {
@@ -2611,9 +2637,9 @@ function bindInput(cv) {
     if (!COARSE || joyClaimed()) return;
     var t = e.changedTouches && e.changedTouches[0];
     if (!t) return;
-    var r = view.getBoundingClientRect();
-    var lx = t.clientX - r.left, ly = t.clientY - r.top;
-    if (lx < r.width * 0.55 && ly > r.height * 0.22) claimTouch(t, t.clientX, t.clientY);
+    if (!inJoyHome(t.clientX, t.clientY)) return;
+    var c = joyHomeCentre();
+    if (c) claimTouch(t, c.x, c.y);
   }, { capture: true, passive: true });
   window.addEventListener("touchmove", function (e) {
     if (joyTouchId === null) return;

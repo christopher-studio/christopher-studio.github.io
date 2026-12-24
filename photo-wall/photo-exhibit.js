@@ -772,10 +772,13 @@
     "@media (pointer: coarse){.px-whint{bottom:auto;top:calc(264px + env(safe-area-inset-top,0px))}.px-wcapbar.on ~ .px-whint{bottom:auto;top:calc(264px + env(safe-area-inset-top,0px))}}",
     "@media (pointer: coarse) and (max-width:640px){.px-whint{top:calc(298px + env(safe-area-inset-top,0px))}.px-wcapbar.on ~ .px-whint{top:calc(298px + env(safe-area-inset-top,0px))}}",
     /* v12: museum map — minimap top-left (player marker follows by
-       transform only), full map with tappable works */
-    ".pxm-minimap{position:absolute;z-index:5900;left:calc(12px + env(safe-area-inset-left,0px));top:calc(78px + env(safe-area-inset-top,0px));width:min(160px,32vw);background:rgba(16,12,9,.55);border:1px solid rgba(243,239,227,.28);border-radius:10px;padding:5px;cursor:pointer}",
-    ".pxm-minimap svg{display:block;width:100%;height:auto}",
-    "@media (max-width:640px){.pxm-minimap{top:calc(112px + env(safe-area-inset-top,0px));width:min(148px,36vw)}}",
+       transform only), full map with tappable works.
+       v16 (2026-12-24): the minimap is a circle, matching the Art
+       Museum — the marker's view fan already turns with the camera
+       (rotate(-yaw) in this plan's (x, z) space). */
+    ".pxm-minimap{position:absolute;z-index:5900;left:calc(12px + env(safe-area-inset-left,0px));top:calc(78px + env(safe-area-inset-top,0px));width:min(150px,34vw);aspect-ratio:1;background:rgba(16,12,9,.55);border:1px solid rgba(243,239,227,.28);border-radius:50%;overflow:hidden;padding:0;cursor:pointer}",
+    ".pxm-minimap svg{display:block;width:100%;height:100%}",
+    "@media (max-width:640px){.pxm-minimap{top:calc(112px + env(safe-area-inset-top,0px));width:min(140px,36vw)}}",
     ".pxm-fullmap{position:absolute;inset:0;z-index:6800;background:#130e07;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));box-sizing:border-box}",
     ".pxm-fullmap[hidden]{display:none}",
     ".pxm-fm-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}",
@@ -2306,7 +2309,7 @@
       M.z += -Math.cos(M.yaw) * step;
       collide();
     }, { passive: false });
-    /* joystick: floating base where the left thumb lands.
+    /* joystick: base fixed at the lower-left corner.
        v10: the hit side is far wider than the visible base — the
        base element itself (plus its 46px transparent ::after halo)
        starts a drag centred on the base, and the scene-side claim
@@ -2317,11 +2320,30 @@
        pointer events AND touch events (see the touch fallback
        block) — so a touch that starts dead-centre on the stick
        starts a drag no matter which event family the engine
-       delivers. */
+       delivers.
+       v16 (2026-12-24): the floating scene-side claim zone is
+       gone — it swallowed centre taps meant for works (the same
+       complaint fixed in the Art Museum the same day). The base
+       stays at its corner, and only a touch that starts on the
+       base or in the small pad around it may claim the stick;
+       the rest of the scene, centre included, belongs to
+       look / tap. */
     var joyId = null, joyCx = 0, joyCy = 0, joyTouchId = null;
     function joyClaimed() { return joyId !== null || joyTouchId !== null; }
+    var JOY_PAD = 44;
+    function inJoyHome(cx, cy) {
+      var jr = joy.getBoundingClientRect();
+      if (!jr.width) return false;
+      return cx >= jr.left - JOY_PAD && cx <= jr.right + JOY_PAD &&
+             cy >= jr.top - JOY_PAD && cy <= jr.bottom + JOY_PAD;
+    }
+    function joyHomeCentre() {
+      var jr = joy.getBoundingClientRect();
+      if (!jr.width) return null;
+      return { x: jr.left + jr.width / 2, y: jr.top + jr.height / 2 };
+    }
     function startJoyAt(cx, cy) {
-      if (M.travel || M.orb) return;   /* v12: stick rests during travel glides and print focus */
+      if (M.travel || M.orb) return false;   /* v12: stick rests during travel glides and print focus */
       var r = wView.getBoundingClientRect();
       joyCx = cx; joyCy = cy;
       var hw = joy.offsetWidth / 2;   /* v14: centre on the touch with the stick's actual size (96px in landscape-compact, not always 116px) */
@@ -2331,6 +2353,7 @@
       joy.classList.add("on");
       M.joyOn = true;
       M.glide = null;
+      return true;
     }
     function joyDeflect(x, y) {
       if (M.travel || M.orb) return;
@@ -2354,21 +2377,20 @@
     joy.addEventListener("pointerdown", function (e) {
       e.preventDefault(); e.stopPropagation();
       if (!COARSE || joyClaimed()) return;
-      joyId = e.pointerId;
       var jr = joy.getBoundingClientRect();
-      startJoyAt(jr.left + jr.width / 2, jr.top + jr.height / 2);
+      if (!startJoyAt(jr.left + jr.width / 2, jr.top + jr.height / 2)) return;
+      joyId = e.pointerId;
       /* replay this first touch as an immediate deflection toward
          where on the halo it actually landed */
       if (Math.hypot(e.clientX - joyCx, e.clientY - joyCy) > 4) joyDeflect(e.clientX, e.clientY);
     });
     wScene.addEventListener("pointerdown", function (e) {
       if (!COARSE || joyClaimed() || M.orb || M.travel) return;   /* v12: in print focus the drag orbits — the stick must not claim the touch */
-      var r = wView.getBoundingClientRect();
-      var lx = e.clientX - r.left, ly = e.clientY - r.top;
-      if (lx < r.width * 0.55 && ly > r.height * 0.22) {
-        joyId = e.pointerId;
-        startJoyAt(e.clientX, e.clientY);
-      }
+      if (!inJoyHome(e.clientX, e.clientY)) return;
+      var c = joyHomeCentre();
+      if (!c || !startJoyAt(c.x, c.y)) return;
+      joyId = e.pointerId;
+      if (Math.hypot(e.clientX - joyCx, e.clientY - joyCy) > 4) joyDeflect(e.clientX, e.clientY);
     }, true);
     window.addEventListener("pointermove", function (e) {
       if (joyId === null || e.pointerId !== joyId) return;
@@ -2396,8 +2418,8 @@
       return null;
     }
     function claimTouch(t, cx, cy) {
+      if (!startJoyAt(cx, cy)) return;
       joyTouchId = t.identifier;
-      startJoyAt(cx, cy);
       if (Math.hypot(t.clientX - joyCx, t.clientY - joyCy) > 4) joyDeflect(t.clientX, t.clientY);
     }
     joy.addEventListener("touchstart", function (e) {
@@ -2412,9 +2434,9 @@
       if (!COARSE || joyClaimed() || M.orb || M.travel) return;   /* v12: same as the pointer claim */
       var t = e.changedTouches && e.changedTouches[0];
       if (!t) return;
-      var r = wView.getBoundingClientRect();
-      var lx = t.clientX - r.left, ly = t.clientY - r.top;
-      if (lx < r.width * 0.55 && ly > r.height * 0.22) claimTouch(t, t.clientX, t.clientY);
+      if (!inJoyHome(t.clientX, t.clientY)) return;
+      var c = joyHomeCentre();
+      if (c) claimTouch(t, c.x, c.y);
     }, { capture: true, passive: true });
     window.addEventListener("touchmove", function (e) {
       if (joyTouchId === null) return;
