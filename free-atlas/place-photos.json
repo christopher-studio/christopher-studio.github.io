@@ -175,5 +175,356 @@
     "n": "Langar の解説"
    }
   ]
+ },
+ "baarle-enclaves": {
+  "id": "baarle-enclaves",
+  "entry_name": {
+   "en": "Baarle (Baarle-Nassau / Baarle-Hertog)",
+   "ja": "バールレ（バールレ＝ナッサウ／バールレ＝ヘルトフ）"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Gemeentehuis_Baarle-Hertog.jpg",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Gemeentehuis_Baarle-Hertog.jpg?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Baarle (Baarle-Nassau / Baarle-Hertog)",
+   "name_ja": "バールレ（バールレ＝ナッサウ／バールレ＝ヘルトフ）",
+   "location_en": "Baarle, on the Netherlands–Belgium border",
+   "location_ja": "オランダ・ベルギー国境のバールレ"
+  },
+  "access": {
+   "ja": "ブレダ（オランダ）／トゥルンハウト（ベルギー）からバス。歩道の白十字と金属ピンが国境を示し、番地プレートにはオランダ／ベルギーの小旗が付く。",
+   "en": "Reached by bus from Breda (NL) or Turnhout (BE). The border is marked in the streets with white crosses and metal pins; house numbers carry a small Dutch or Belgian flag.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "llivia": {
+  "id": "llivia",
+  "entry_name": {
+   "en": "Llívia",
+   "ja": "リビア"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Ll%C3%ADvia_des_del_castell.jpg",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ll%C3%ADvia_des_del_castell.jpg?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Llívia",
+   "name_ja": "リビア",
+   "location_en": "Llívia, Pyrenees, surrounded by France",
+   "location_ja": "ピレネー山脈、フランスに囲まれたリビア"
+  },
+  "access": {
+   "ja": "プッチサルダー（スペイン）からの回廊道路で、フランス領セルダーニャを抜けて到達。シェンゲン圏内のため国境検査はない。",
+   "en": "By road through French Cerdanya, via the corridor road from Puigcerdà (Spain). No border checks inside Schengen.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "kaliningrad": {
+  "id": "kaliningrad",
+  "entry_name": {
+   "en": "Kaliningrad",
+   "ja": "カリーニングラード"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Kaliningrad_05-2017_img07_Fishery_Village.jpg",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaliningrad_05-2017_img07_Fishery_Village.jpg?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Kaliningrad",
+   "name_ja": "カリーニングラード",
+   "location_en": "Kaliningrad, Baltic coast, between Poland and Lithuania",
+   "location_ja": "バルト海沿岸、ポーランドとリトアニアの間のカリーニングラード"
+  },
+  "access": {
+   "ja": "飛び地のため、陸路はポーランド／リトアニア経由、海路・空路もある。ビザと通過の規則は情勢で変わるため、渡航前に公式情報を確認すること。",
+   "en": "An exclave: overland access is via Poland or Lithuania, or by Baltic ferry/flight. Visa and transit rules change with the political situation — check official sources before travel.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "busingen": {
+  "id": "busingen",
+  "entry_name": {
+   "en": "Büsingen am Hochrhein",
+   "ja": "ビュージンゲン"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Buesingen_am_Hochrhein_083.JPG",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Buesingen_am_Hochrhein_083.JPG?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Büsingen am Hochrhein",
+   "name_ja": "ビュージンゲン",
+   "location_en": "Büsingen, surrounded by canton Schaffhausen, Switzerland",
+   "location_ja": "スイス・シャフハウゼン州に囲まれたビュージンゲン"
+  },
+  "access": {
+   "ja": "シャフハウゼン（スイス）からバス。ドイツ領ながらスイスの関税圏に含まれ、日常の通貨はスイスフラン。",
+   "en": "By bus from Schaffhausen (Switzerland). The village is German territory inside the Swiss customs area; everyday currency is the Swiss franc.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "campione": {
+  "id": "campione",
+  "entry_name": {
+   "en": "Campione d'Italia",
+   "ja": "カンピオーネ・ディターリア"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Campione_d%E2%80%99Italia_%282006%29.jpg",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Campione_d%E2%80%99Italia_%282006%29.jpg?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Campione d'Italia",
+   "name_ja": "カンピオーネ・ディターリア",
+   "location_en": "Campione d'Italia, Lake Lugano, surrounded by Switzerland",
+   "location_ja": "ルガーノ湖畔、スイスに囲まれたカンピオーネ・ディターリア"
+  },
+  "access": {
+   "ja": "ルガーノ（スイス）から湖畔道路または船で到達。スイスの生活圏の中にあるイタリア領。",
+   "en": "Reached by road or boat across Lake Lugano from Lugano (Switzerland). Italian territory within the Swiss living sphere.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "jungholz": {
+  "id": "jungholz",
+  "entry_name": {
+   "en": "Jungholz",
+   "ja": "ユングホルツ"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:BlickAufJungholz.jpg",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/BlickAufJungholz.jpg?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Jungholz",
+   "name_ja": "ユングホルツ",
+   "location_en": "Jungholz, Tyrol, Austria — road access from Germany only",
+   "location_ja": "オーストリア・チロルのユングホルツ（道路はドイツ側からのみ）"
+  },
+  "access": {
+   "ja": "唯一の道路はドイツ側（ヴェルタハ／オーバーヨッホ方面）から入る。本土とはゾルクシュローフェン山頂の一点でのみ接する。",
+   "en": "The only road enters from Germany (via Wertach / Oberjoch area). The village touches Austria only at the Sorgschrofen summit.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "bir-tawil": {
+  "id": "bir-tawil",
+  "entry_name": {
+   "en": "Bir Tawil",
+   "ja": "ビル・タウィール"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Topographic_Map_of_Bir_Tawil.png",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Topographic_Map_of_Bir_Tawil.png?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Bir Tawil",
+   "name_ja": "ビル・タウィール",
+   "location_en": "Bir Tawil, Egypt–Sudan border, claimed by neither state",
+   "location_ja": "エジプト・スーダン国境、両国とも主張しないビル・タウィール"
+  },
+  "access": {
+   "ja": "定住地も行政もない砂漠地帯。観光地ではなく、国境地域の移動には公式の案内と許可が必要。",
+   "en": "Remote desert with no permanent settlements and no administration. Not a tourist destination; travel in the border region requires official guidance and permits.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "neutral-moresnet": {
+  "id": "neutral-moresnet",
+  "entry_name": {
+   "en": "Kelmis (La Calamine), former Neutral Moresnet",
+   "ja": "ケルミス（旧・中立モレネ）"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Moresnet.svg.png",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Moresnet.svg.png?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Kelmis (La Calamine), former Neutral Moresnet",
+   "name_ja": "ケルミス（旧・中立モレネ）",
+   "location_en": "Kelmis, Belgium, near Aachen",
+   "location_ja": "ベルギーのケルミス、アーヘン近郊"
+  },
+  "access": {
+   "ja": "現在のベルギーの自治体ケルミス。アーヘン（ドイツ）／リエージュ（ベルギー）から到達。旧中立地帯の物語はヴィエイユ・モンターニュ博物館で展示されている。",
+   "en": "Today the Belgian municipality of Kelmis, reached from Aachen (Germany) or Liège (Belgium). The former neutral zone's museum (Museum Vieille Montagne) tells its story.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "cooch-behar": {
+  "id": "cooch-behar",
+  "entry_name": {
+   "en": "Cooch Behar district",
+   "ja": "クーチ・ベハール地区"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Cooch-behar-enclaves-schematisch.png",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Cooch-behar-enclaves-schematisch.png?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Cooch Behar district",
+   "name_ja": "クーチ・ベハール地区",
+   "location_en": "Cooch Behar, West Bengal, India — enclaves exchanged in 2015",
+   "location_ja": "インド西ベンガル州クーチ・ベハール（飛び地は2015年に交換済み）"
+  },
+  "access": {
+   "ja": "飛び地は2015年に交換され、現在は飛び地としては存在しない。地区へは西ベンガルのクーチ・ベハール町から。ダハグラム＝アンゴルポタはティン・ビガ回廊でつながる。",
+   "en": "The enclaves were exchanged in 2015 and no longer exist as enclaves; the district is reached from Cooch Behar town, West Bengal. Dahagram-Angarpota remains linked by the Tin Bigha Corridor.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "llanfair-name": {
+  "id": "llanfair-name",
+  "entry_name": {
+   "en": "Llanfairpwllgwyngyll",
+   "ja": "スランヴァイルプールグウィンギル"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Llanfair_Pwllgwyngyll_roofscape_%281%29_-_geograph.org.uk_-_1058331.jpg",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Llanfair_Pwllgwyngyll_roofscape_%281%29_-_geograph.org.uk_-_1058331.jpg?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Llanfairpwllgwyngyll",
+   "name_ja": "スランヴァイルプールグウィンギル",
+   "location_en": "Anglesey, Wales",
+   "location_ja": "ウェールズ・アングルシー島"
+  },
+  "access": {
+   "ja": "村の駅（スランヴァイルプール駅）はノース・ウェールズ海岸線にあり、長い名前は駅の看板に表示されている。",
+   "en": "The village station, Llanfairpwll, is on the North Wales coast line; the long name is displayed on the station sign.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "taumata-name": {
+  "id": "taumata-name",
+  "entry_name": {
+   "en": "Taumata hill",
+   "ja": "タウマタの丘"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Taumatawhakatangi%C2%ADhangakoauauotamatea%C2%ADturipukakapikimaunga%C2%ADhoronukupokaiwhen%C2%ADuakitanatahu_sign.jpg",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Taumatawhakatangi%C2%ADhangakoauauotamatea%C2%ADturipukakapikimaunga%C2%ADhoronukupokaiwhen%C2%ADuakitanatahu_sign.jpg?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Taumata hill",
+   "name_ja": "タウマタの丘",
+   "location_en": "Near Waipukurau, Hawke's Bay, New Zealand",
+   "location_ja": "ニュージーランド・ホークスベイ地方、ワイプクラウ近郊"
+  },
+  "access": {
+   "ja": "ワイプクラウ近郊の丘。長い名前は道路沿いの看板に表示される。頂上付近は私有の農地のため、見学は道路から。",
+   "en": "A rural hill near Waipukurau; the long name is displayed on the roadside sign. The summit area is private farmland — view from the road.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "chargogg-name": {
+  "id": "chargogg-name",
+  "entry_name": {
+   "en": "Lake Chaubunagungamaug (Webster Lake)",
+   "ja": "チャウブナグンガマウグ湖（ウェブスター湖）"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:Southbridge_Branch_causeway_on_Lake_Chaubunagungamaug%2C_August_2022.JPG",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Southbridge_Branch_causeway_on_Lake_Chaubunagungamaug%2C_August_2022.JPG?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Lake Chaubunagungamaug (Webster Lake)",
+   "name_ja": "チャウブナグンガマウグ湖（ウェブスター湖）",
+   "location_en": "Webster, Massachusetts, USA",
+   "location_ja": "米国マサチューセッツ州ウェブスター"
+  },
+  "access": {
+   "ja": "地元ではウェブスター湖と呼ばれる、マサチューセッツ州ウェブスターの湖。長い名前は湖畔の看板や土産物に使われる。",
+   "en": "Known locally as Webster Lake, in Webster, Massachusetts. The long name appears on signs and souvenirs around the lake.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
+ },
+ "one-letter-places": {
+  "id": "one-letter-places",
+  "entry_name": {
+   "en": "Å, Lofoten / Y, Somme",
+   "ja": "Å（ロフォーテン）／Y（ソンム）"
+  },
+  "photo": {
+   "file_page": "https://commons.wikimedia.org/wiki/File:A_view_2009.JPG",
+   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/A_view_2009.JPG?width=960",
+   "license": "See file page (Wikimedia Commons)",
+   "source_name": "Wikimedia Commons"
+  },
+  "place": {
+   "name_en": "Å, Lofoten / Y, Somme",
+   "name_ja": "Å（ロフォーテン）／Y（ソンム）",
+   "location_en": "Å in Moskenes, Lofoten, Norway; Y in Somme, France",
+   "location_ja": "ノルウェー・ロフォーテン諸島モスケネスのÅ／フランス・ソンム県のY"
+  },
+  "access": {
+   "ja": "Åはノルウェー・ロフォーテン諸島を走るE10号線の終点にある。Yはフランス北部ソンム県の小さなコミューン。どちらも公式地名として日常に使われている。",
+   "en": "Å is at the end of the E10 road through Lofoten, Norway. Y is a small commune in Somme, northern France. Both names are official and in daily use.",
+   "source": {
+    "name": "Wikipedia (place article)"
+   }
+  },
+  "record_sources": []
  }
 }
